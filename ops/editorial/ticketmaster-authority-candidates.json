@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-11-27T20:00:47.210Z",
+  "fetchedAt": "2026-11-28T18:59:12.117Z",
   "candidates": [
     {
       "name": "Big 12 Football Championship",
@@ -125,30 +125,6 @@
       "publicationAllowed": false
     },
     {
-      "name": "Concacaf W Championship Quarterfinals 1 & 4: USA vs SLV and JAM vs CRC",
-      "city": "Mansfield",
-      "dates": [
-        "2026-11-27"
-      ],
-      "venues": [
-        "Texas Health Mansfield Stadium"
-      ],
-      "ticketmasterIds": [
-        "Z7r9jZ1AAvaaz"
-      ],
-      "officialTicketUrls": [
-        "https://www.ticketmaster.com/event/Z7r9jZ1AAvaaz"
-      ],
-      "status": "requires-organizer-verification",
-      "evidence": {
-        "organizerUrl": null,
-        "recurrenceVerified": false,
-        "currentScheduleVerified": false,
-        "imageRightsVerified": false
-      },
-      "publicationAllowed": false
-    },
-    {
       "name": "Concacaf W Championship Quarterfinals 2 & 3: CAN vs PAN and MEX vs HAI",
       "city": "Mansfield",
       "dates": [
@@ -176,39 +152,20 @@
       "name": "FESTIVAL OF BLACK DANCE - Student Performance",
       "city": "Dallas",
       "dates": [
-        "2027-02-25"
+        "2027-02-25",
+        "2027-02-26"
       ],
       "venues": [
         "Bruton Theatre"
       ],
       "ticketmasterIds": [
-        "vvG1YZ_f1DZQND"
+        "vvG1YZ_f1DZQND",
+        "vvG1YZ_f1Dv10d"
       ],
       "officialTicketUrls": [
-        "https://www.ticketmaster.com/festival-of-black-dance-student-performance-dallas-texas-02-25-2027/event/0C006542BB01A8FB"
+        "https://www.ticketmaster.com/festival-of-black-dance-student-performance-dallas-texas-02-25-2027/event/0C006542BB01A8FB",
+        "https://www.ticketmaster.com/festival-of-black-dance-student-performance-dallas-texas-02-26-2027/event/0C006542BB04A903"
       ],
-      "status": "requires-organizer-verification",
-      "evidence": {
-        "organizerUrl": null,
-        "recurrenceVerified": false,
-        "currentScheduleVerified": false,
-        "imageRightsVerified": false
-      },
-      "publicationAllowed": false
-    },
-    {
-      "name": "Ford Holiday River Parade & Lighting Ceremony",
-      "city": "San Antonio",
-      "dates": [
-        "2026-11-27"
-      ],
-      "venues": [
-        "Hard Rock Cafe - San Antonio"
-      ],
-      "ticketmasterIds": [
-        "rZ7HnEZ1Af78uV"
-      ],
-      "officialTicketUrls": [],
       "status": "requires-organizer-verification",
       "evidence": {
         "organizerUrl": null,
@@ -937,6 +894,30 @@
       "publicationAllowed": false
     },
     {
+      "name": "San Antonio Stock Show & Rodeo Semi-Finals followed by ZZ Top",
+      "city": "San Antonio",
+      "dates": [
+        "2027-02-25"
+      ],
+      "venues": [
+        "Frost Bank Center"
+      ],
+      "ticketmasterIds": [
+        "G5dIZ_8rnh1wq"
+      ],
+      "officialTicketUrls": [
+        "https://www.ticketmaster.com/san-antonio-stock-show-rodeo-semifinals-san-antonio-texas-02-25-2027/event/3A006507AA6CAC9D"
+      ],
+      "status": "requires-organizer-verification",
+      "evidence": {
+        "organizerUrl": null,
+        "recurrenceVerified": false,
+        "currentScheduleVerified": false,
+        "imageRightsVerified": false
+      },
+      "publicationAllowed": false
+    },
+    {
       "name": "South Pole Illuminated Festival",
       "city": "McAllen",
       "dates": [
@@ -1066,7 +1047,6 @@
       "name": "Stockyards Championship Rodeo",
       "city": "Fort Worth",
       "dates": [
-        "2026-11-27",
         "2026-11-28",
         "2026-11-29",
         "2026-12-04",
@@ -1106,7 +1086,6 @@
       "ticketmasterIds": [
         "Z7r9jZ1A7OYp6",
         "Z7r9jZ1A7OYpF",
-        "Z7r9jZ1A7OYpZ",
         "Z7r9jZ1A7OYpa",
         "Z7r9jZ1A7OYpv",
         "Z7r9jZ1A7OpPE",
@@ -1150,7 +1129,6 @@
       "officialTicketUrls": [
         "https://www.ticketmaster.com/event/Z7r9jZ1A7OYp6",
         "https://www.ticketmaster.com/event/Z7r9jZ1A7OYpF",
-        "https://www.ticketmaster.com/event/Z7r9jZ1A7OYpZ",
         "https://www.ticketmaster.com/event/Z7r9jZ1A7OYpa",
         "https://www.ticketmaster.com/event/Z7r9jZ1A7OYpv",
         "https://www.ticketmaster.com/event/Z7r9jZ1A7OpPE",
