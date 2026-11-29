@@ -13,8 +13,23 @@ const rights={
  "historic-driskill-hotel":{hero:"https://creativecommons.org/licenses/by/4.0/",label:"CC BY 4.0 license",gallery:"https://creativecommons.org/licenses/by-sa/3.0/"}
 };
 const origin="https://texasdefined.com",out="artifacts/austin-authority-live",inbound=["/city/austin","/county/travis","/explore/near/austin"];
+// Exact candidate variants from the independently verified owner-review run
+// 46278192109; do not turn guessed aliases into public redirects.
+const candidateAliases={
+ "congress-avenue-bridge-bats":["congress-avenue-bridge","austin-bats","austin-bat-bridge","ann-w-richards-congress-avenue-bridge"],
+ "texas-governors-mansion":["governors-mansion","governors-mansion-austin","texas-governor-mansion","austin-governors-mansion"],
+ "historic-driskill-hotel":["driskill","driskill-hotel","driskill-hotel-austin","the-driskill"]
+};
+const routeFamilies=["destination","article","event","experience","hotel","hotels","stay"];
+function competingPaths(slug){
+ const canonical="/destination/"+slug;
+ const paths=routeFamilies.flatMap(prefix=>[slug,...candidateAliases[slug]].map(value=>"/"+prefix+"/"+value)).filter(value=>value!==canonical);
+ if(slug==="congress-avenue-bridge-bats")paths.push("/article/facts-about-the-mexican-free-tailed-bats-in-austin");
+ return paths;
+}
+
 await mkdir(out,{recursive:true});
-const evidence={sourceSha:execFileSync("git",["rev-parse","HEAD"],{encoding:"utf8"}).trim(),workflowSha:process.env.GITHUB_SHA,checks:[],pages:[]};
+const evidence={sourceSha:execFileSync("git",["rev-parse","HEAD"],{encoding:"utf8"}).trim(),workflowSha:process.env.GITHUB_SHA,checks:[],pages:[],duplicateRoutes:[]};
 async function get(path){return fetch(origin+path,{headers:{"user-agent":"TexasDefined-AuthorityReview/1.0","cache-control":"no-cache"},redirect:"manual",signal:AbortSignal.timeout(30000)});}
 const browser=await chromium.launch({headless:true,executablePath:process.env.CHROME_BIN||"/usr/bin/google-chrome",args:["--no-sandbox","--disable-dev-shm-usage"]});
 try{
@@ -22,6 +37,20 @@ try{
  while(queue.length){const path=queue.shift();if(seen.has(path))continue;seen.add(path);assert.ok(seen.size<=30,"sitemap bound");const response=await get(path);assert.equal(response.status,200,path);const xml=await response.text();const parsed=parseGscSitemapXml(xml);queue.push(...parsed.children);if(parsed.kind==="urlset"){for(const m of xml.matchAll(/<loc\b[^>]*>\s*([^<]+?)\s*<\/loc>/gi)){const u=new URL(m[1].trim().replaceAll("&amp;","&"));if(u.origin===origin)counts.set(u.pathname,(counts.get(u.pathname)||0)+1);}}}
  for(const record of records){
   const path="/destination/"+record.slug,canonical=origin+path;assert.equal(counts.get(path),1,"exactly one canonical across advertised XML: "+path);
+  const variants=competingPaths(record.slug);
+  assert.equal(variants.length,record.slug==="congress-avenue-bridge-bats"?35:34,"exact preflight variant coverage");
+  for(let offset=0;offset<variants.length;offset+=4){
+   await Promise.all(variants.slice(offset,offset+4).map(async variant=>{
+    assert.equal(counts.get(variant)||0,0,"competing path in sitemap: "+variant);
+    const response=await get(variant);
+    const location=response.headers.get("location");
+    evidence.duplicateRoutes.push({path:variant,status:response.status,location,sitemapCount:counts.get(variant)||0});
+    await response.body?.cancel();
+    const retired=response.status===404||response.status===410;
+    const consolidated=[301,308].includes(response.status)&&location&&new URL(location,origin).href===canonical;
+    assert.ok(retired||consolidated,"competing route returned "+response.status+": "+variant+" -> "+location);
+   }));
+  }
   for(const suffix of ["?utm_source=authority-review","/"]){const response=await get(path+suffix);assert.equal(response.status,301,path+suffix);assert.equal(response.headers.get("location"),canonical);}
   const ssr=await get(path);assert.equal(ssr.status,200,path);assert.ok(!/noindex/i.test(ssr.headers.get("x-robots-tag")||""),path);
   const html=(await ssr.text()).replaceAll("&amp;","&");assert.ok(html.includes(canonical),path+" SSR canonical");
