@@ -8,7 +8,7 @@ const origin='https://texasdefined.com', path='/destination/'+record.slug, canon
 const out='artifacts/suti-live';
 await mkdir(out,{recursive:true});
 const evidence={revision:process.env.GITHUB_SHA,checkedAt:new Date().toISOString(),checks:[],viewports:[]};
-const inbound=['/county/tarrant','/made-in-texas','/explore/near/fort-worth','/destination/fort-worth-water-gardens','/destination/garrison-brothers-distillery-hye'];
+const inbound=['/county/tarrant','/made-in-texas','/explore/near/fort-worth','/destination/fort-worth-water-gardens','/destination/garrison-brothers-distillery-hye','/destination/arlington-museum-of-art'];
 const get=async url=>fetch(url,{redirect:'manual',cache:'no-store',signal:AbortSignal.timeout(45000),headers:{'user-agent':'TexasDefined-AuthorityReview/1.0','cache-control':'no-cache'}});
 let browser;
 try {
@@ -42,8 +42,12 @@ try {
       const result=await page.evaluate(({alt,canonical})=>{
         const nodes=[];for(const s of document.querySelectorAll('script[type="application/ld+json"]'))try{const p=JSON.parse(s.textContent);nodes.push(...(p['@graph']||[p]));}catch{}
         const attraction=nodes.find(n=>[n['@type']].flat().includes('TouristAttraction')&&(n.url===canonical||String(n['@id']).startsWith(canonical+'#')));
+        const relatedList=nodes.find(n=>n['@type']==='ItemList'&&n['@id']===canonical+'#related-places');
+        const webpage=nodes.find(n=>n['@type']==='WebPage'&&n['@id']===canonical);
+        const contextImage=nodes.find(n=>n['@type']==='ImageObject'&&n['@id']===canonical+'#primaryimage');
+        const sourceSections=document.querySelectorAll('#destination-research-sources,#destination-authority-sources').length;
         const hero=[...document.images].find(i=>i.alt===alt);
-        return {canonical:document.querySelector('link[rel="canonical"]')?.href,robots:document.querySelector('meta[name="robots"]')?.content||'',title:document.title,h1:[...document.querySelectorAll('h1')].map(n=>n.textContent.trim()),overflow:Math.max(0,document.documentElement.scrollWidth-innerWidth),attraction:attraction||null,hero:{width:hero?.naturalWidth,height:hero?.naturalHeight,alt:hero?.alt,src:hero?.currentSrc},links:[...document.querySelectorAll('a[href]')].map(a=>a.href),text:document.body.innerText};
+        return {canonical:document.querySelector('link[rel="canonical"]')?.href,robots:document.querySelector('meta[name="robots"]')?.content||'',title:document.title,h1:[...document.querySelectorAll('h1')].map(n=>n.textContent.trim()),overflow:Math.max(0,document.documentElement.scrollWidth-innerWidth),attraction:attraction||null,relatedList,webpage,contextImage,sourceSections,hero:{width:hero?.naturalWidth,height:hero?.naturalHeight,alt:hero?.alt,src:hero?.currentSrc},links:[...document.querySelectorAll('a[href]')].map(a=>a.href),text:document.body.innerText};
       },{alt:record.hero.alt,canonical});
       const {links,text,...details}=result;
       evidence.viewports.push({...viewport,...details,errors,sourceCount:record.authorityGuide.sources.filter(s=>links.includes(s.url)).length});
@@ -53,6 +57,19 @@ try {
       assert.ok(result.attraction?.name?.includes(record.name),'TouristAttraction JSON-LD');
       assert.ok(result.attraction.geo?.latitude&&result.attraction.geo?.longitude,'schema geo');
       assert.match(text,/not the SuTi property|not the distillery/i,'visible contextual image disclosure');
+      assert.ok(!result.attraction.image,'context photo must not describe attraction entity');
+      assert.equal(result.attraction.telephone,'+1-817-330-3976');
+      assert.ok(result.contextImage?.caption?.includes('not the SuTi distillery'),'explicit page-only contextual ImageObject');
+      assert.equal(result.webpage?.primaryImageOfPage?.['@id'],canonical+'#primaryimage');
+      assert.equal(result.sourceSections,1,'one full research source section');
+      assert.ok(links.includes('tel:+18173303976'),'click-to-call');
+      assert.ok(links.includes(origin+'/authors/a-hollis'),'visible editorial accountability');
+      assert.ok(result.relatedList?.itemListElement?.length>0,'related schema');
+      assert.equal(result.relatedList.numberOfItems,result.relatedList.itemListElement.length);
+      for(const item of result.relatedList.itemListElement)assert.ok(links.includes(item.item.url),'schema item has actual rendered link: '+item.item.url);
+      assert.ok(links.includes(origin+'/fishing/lakes/lake-arlington'),'local recreation context');
+      assert.match(text,/Golden Dragon/);assert.match(text,/Best of Category/i);
+      assert.ok(!text.includes('Texas Thanksgiving Recipes: Pepper Turkey'),'irrelevant seasonal recommendations');
       assert.match(text,/Kennedale/i);assert.match(text,/complimentary|free tastings/i);
       for(const target of inbound.slice(0,3)) assert.ok(links.includes(origin+target),'outbound '+target);
       assert.deepEqual(errors,[]);
