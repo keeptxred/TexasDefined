@@ -33,7 +33,7 @@ export function MuseumDossierContent({ dossier, faqs, children }: { dossier: Mus
                 </ol>
               </article>)}
             </div>
-            <div className="mt-12" aria-labelledby={`museum-faq-${dossier.slug}`}>
+            <div role="region" className="mt-12" aria-labelledby={`museum-faq-${dossier.slug}`}>
               <h3 id={`museum-faq-${dossier.slug}`} className="font-display text-3xl">Frequently asked questions about {dossier.name}</h3>
               <p className="mt-3 text-sm leading-6 text-muted-foreground">Questions drawn from museum information, visitor discussions and independent visitor research. Answers are checked against linked sources; check the museum for today's operating details.</p>
               <div className="mt-5 border-t border-border">
