@@ -18,6 +18,9 @@ export type CountyVisitorPlace = {
 };
 
 export const COUNTY_VISITOR_PLACES: readonly CountyVisitorPlace[] = [
+  {"county":"travis","name":"Congress Avenue Bridge bats","category":"Parks & recreation","description":"Seasonal urban maternity colony; public viewing is free and emergence depends on weather and colony activity.","sourceUrl":"https://tpwd.texas.gov/huntwild/wild/species/bats/bat-watching-sites/congress-avenue-bridge.phtml","relatedGuideHref":"/destination/congress-avenue-bridge-bats"},
+  {"county":"travis","name":"Texas Governor's Mansion","category":"History & heritage","description":"1856 executive residence; free guided tours require advance confirmed reservations.","sourceUrl":"https://tspb.texas.gov/prop/tgm/tgm/mansion.html","relatedGuideHref":"/destination/texas-governors-mansion"},
+  {"county":"travis","name":"Historic Driskill Hotel","category":"Art & architecture","description":"Operating 1886 hotel and Romanesque landmark; confirm access to hotel experiences separately.","sourceUrl":"https://www.hyatt.com/unbound-collection/en-US/aushd-the-driskill/history","relatedGuideHref":"/destination/historic-driskill-hotel"},
   {
     "county": "travis",
     "name": "Mount Bonnell (Covert Park)",
