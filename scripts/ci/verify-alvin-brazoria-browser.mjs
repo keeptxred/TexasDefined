@@ -81,7 +81,7 @@ try {
             navigationMs: performance.getEntriesByType('navigation')[0]?.domContentLoadedEventEnd ?? null,
             lcpElement: window.__tdLabLcpDetail ?? null,
             navigationTiming: (() => { const n = performance.getEntriesByType('navigation')[0]; return n ? {responseStart:n.responseStart,responseEnd:n.responseEnd,domInteractive:n.domInteractive,loadEventEnd:n.loadEventEnd,transferSize:n.transferSize} : null; })(),
-            imagesTiming: performance.getEntriesByType('resource').filter(r => r.initiatorType === 'img').map(r=>({name:r.name,startTime:r.startTime,responseStart:r.responseStart,responseEnd:r.responseEnd,duration:r.duration,transferSize:r.transferSize,decodedBodySize:r.decodedBodySize}))
+            imagesTiming: performance.getEntriesByType('resource').filter(r => ['img','link'].includes(r.initiatorType)).map(r=>({name:r.name,startTime:r.startTime,responseStart:r.responseStart,responseEnd:r.responseEnd,duration:r.duration,transferSize:r.transferSize,decodedBodySize:r.decodedBodySize}))
           };
         });
         const d = report.details;
@@ -137,7 +137,7 @@ try {
         report.accessibility = await page.evaluate(() => ({
           landmarks: [...document.querySelectorAll('main,nav,header,footer,[role=main],[role=navigation]')].map(el => ({tag:el.tagName,role:el.getAttribute('role'),label:el.getAttribute('aria-label')})),
           headings: [...document.querySelectorAll('h1,h2,h3,h4,h5,h6')].map(el => ({level:Number(el.tagName.slice(1)),text:el.innerText.trim()})),
-          unnamedControls: [...document.querySelectorAll('button,a[href],input:not([type=hidden]),select,textarea')].filter(el => el.getClientRects().length && !(el.getAttribute('aria-label') || el.getAttribute('aria-labelledby') || el.getAttribute('title') || el.innerText?.trim() || el.querySelector('img[alt]')?.alt || el.labels?.length)).map(el=>({tag:el.tagName,href:el.getAttribute('href'),id:el.id}))
+          unnamedControls: [...document.querySelectorAll('button,a[href],input:not([type=hidden]),select,textarea')].filter(el => el.checkVisibility({checkOpacity:true,checkVisibilityCSS:true}) && ![...document.querySelectorAll('details:not([open])')].some(details => details.contains(el) && !details.querySelector(':scope > summary')?.contains(el)) && !(el.getAttribute('aria-label') || el.getAttribute('aria-labelledby') || el.getAttribute('title') || el.innerText?.trim() || el.querySelector('img[alt]')?.alt || el.labels?.length)).map(el=>({tag:el.tagName,href:el.getAttribute('href'),id:el.id}))
         }));
         if (mode.javaScriptEnabled) {
           // Axe runs after initial lab timing and before final screenshot; no
@@ -149,7 +149,23 @@ try {
             return {passes:r.passes.length,violations:r.violations.map(v=>({id:v.id,impact:v.impact,description:v.description,helpUrl:v.helpUrl,nodes:v.nodes.map(n=>({target:n.target,summary:n.failureSummary}))})),incomplete:r.incomplete.map(v=>({id:v.id,nodes:v.nodes.map(n=>({target:n.target,summary:n.failureSummary}))}))};
           });
           report.accessibility.axe = audit;
-          await page.evaluate(() => { document.activeElement?.blur(); window.scrollTo(0,0); });
+          // Closed native details hide their descendants from the accessibility tree.
+          // Audit those links and rates in the expanded state too, then restore.
+          report.accessibility.expanded = await page.evaluate(async () => {
+            const closed = [...document.querySelectorAll('details:not([open])')];
+            closed.forEach(el=>el.open=true);
+            try {
+              const r = await window.axe.run(document, {runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa']}});
+              return {opened:closed.length,violations:r.violations.map(v=>({id:v.id,impact:v.impact,nodes:v.nodes.map(n=>({target:n.target,summary:n.failureSummary}))})),incomplete:r.incomplete.map(v=>({id:v.id,nodes:v.nodes.map(n=>({target:n.target,summary:n.failureSummary}))}))};
+            } finally { closed.forEach(el=>el.open=false); }
+          });
+          await page.evaluate(() => {
+            const prior=document.body.getAttribute('tabindex');
+            document.body.setAttribute('tabindex','-1');
+            document.body.focus({preventScroll:true});
+            if(prior===null)document.body.removeAttribute('tabindex');else document.body.setAttribute('tabindex',prior);
+            window.scrollTo(0,0);
+          });
           const keyboard = [];
           for (let i=0;i<8;i++) {
             await page.keyboard.press('Tab');
@@ -159,7 +175,7 @@ try {
             }));
           }
           report.accessibility.keyboard = keyboard;
-          console.log('ACCESSIBILITY '+target.path+' '+mode.label+' '+JSON.stringify({unnamed:report.accessibility.unnamedControls,axeViolations:audit.violations,axeIncomplete:audit.incomplete,keyboard}));
+          console.log('ACCESSIBILITY '+target.path+' '+mode.label+' '+JSON.stringify({unnamed:report.accessibility.unnamedControls,axeViolations:audit.violations,axeIncomplete:audit.incomplete,expanded:report.accessibility.expanded,keyboard}));
           console.log('PERFORMANCE '+target.path+' '+mode.label+' '+JSON.stringify({lcp:d.lcpElement,navigation:d.navigationTiming,images:d.imagesTiming.filter(r=>r.name===d.lcpElement?.url || r.name===d.lcpElement?.src)}));
         }
         // Recheck after the lazy gallery has been revealed. Retain both
