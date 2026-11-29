@@ -9,7 +9,8 @@ permissions:
   contents: read
 jobs:
   review:
-    if: github.event.pull_request.number == 7912 && github.event.pull_request.draft == true && github.event.pull_request.head.repo.full_name == github.repository
+    # Completed evidence preserved in run 46278192109; do not repeat all 105 probes.
+    if: false && github.event.pull_request.number == 7912 && github.event.pull_request.draft == true && github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
@@ -38,14 +39,14 @@ jobs:
 
   mount_bonnell_release:
     # Run independent acceptance against the exact protected release that
-    # includes #7913. The public page was already approved in #6380.
+    # includes #7915's final mobile correction. The public page was already approved in #6380.
     if: github.event.pull_request.number == 7912 && github.event.pull_request.draft == true && github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: '3217ae3c4b85aa39a79e3c33e01665a1dc5b087f'
+          ref: 'c4bea46de75c2fbc9a7febc1e370d7e077d80c9c'
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
@@ -57,7 +58,7 @@ jobs:
           npm install --prefix /tmp/texasdefined-wp-qa --no-save --no-package-lock --ignore-scripts playwright-core@1.56.1
       - name: Verify the newly deployed Mount Bonnell correction on three screen widths
         env:
-          GITHUB_SHA: '3217ae3c4b85aa39a79e3c33e01665a1dc5b087f'
+          GITHUB_SHA: 'c4bea46de75c2fbc9a7febc1e370d7e077d80c9c'
         run: node scripts/ci/verify-mount-bonnell-browser.mjs
       - name: Preserve exact release evidence
         if: always()
