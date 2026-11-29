@@ -7,6 +7,11 @@ import { parseGscSitemapXml, GSC_SITEMAP_SEEDS } from "./gsc-404-sitemap.mjs";
 const require=createRequire(import.meta.url);
 const {chromium}=require(process.env.PLAYWRIGHT_CORE_PATH||"/tmp/texasdefined-wp-qa/node_modules/playwright-core");
 const records=JSON.parse(readFileSync("src/data/owner-reviewed-austin-authorities.ts","utf8").split("export const ownerReviewedAustinDestinations: Destination[] = ")[1].trim().replace(/;$/,""));
+const rights={
+ "congress-avenue-bridge-bats":{hero:"https://creativecommons.org/licenses/by-sa/4.0/",label:"CC BY-SA 4.0 license",gallery:"https://creativecommons.org/licenses/by-sa/3.0/"},
+ "texas-governors-mansion":{hero:"https://commons.wikimedia.org/wiki/File:Texas_Governors_Mansion_Highsmith.jpg#Licensing",label:"Public domain and reuse terms",gallery:"https://creativecommons.org/licenses/by/4.0/"},
+ "historic-driskill-hotel":{hero:"https://creativecommons.org/licenses/by/4.0/",label:"CC BY 4.0 license",gallery:"https://creativecommons.org/licenses/by-sa/3.0/"}
+};
 const origin="https://texasdefined.com",out="artifacts/austin-authority-live",inbound=["/city/austin","/county/travis","/explore/near/austin"];
 await mkdir(out,{recursive:true});
 const evidence={sourceSha:execFileSync("git",["rev-parse","HEAD"],{encoding:"utf8"}).trim(),workflowSha:process.env.GITHUB_SHA,checks:[],pages:[]};
@@ -19,7 +24,7 @@ try{
   const path="/destination/"+record.slug,canonical=origin+path;assert.equal(counts.get(path),1,"exactly one canonical across advertised XML: "+path);
   for(const suffix of ["?utm_source=authority-review","/"]){const response=await get(path+suffix);assert.equal(response.status,301,path+suffix);assert.equal(response.headers.get("location"),canonical);}
   const ssr=await get(path);assert.equal(ssr.status,200,path);assert.ok(!/noindex/i.test(ssr.headers.get("x-robots-tag")||""),path);
-  const html=await ssr.text();assert.ok(html.includes(canonical),path+" SSR canonical");
+  const html=(await ssr.text()).replaceAll("&amp;","&");assert.ok(html.includes(canonical),path+" SSR canonical");
   for(const source of record.authorityGuide.sources)assert.ok(html.includes(source.url),path+" SSR citation "+source.url);
   for(const from of inbound){const res=await get(from);assert.equal(res.status,200,from);assert.ok((await res.text()).includes(path),"missing inbound "+from+" -> "+path);}
   for(const width of [1365,390,320]){
@@ -33,21 +38,28 @@ try{
     for(const image of images){await page.getByAltText(image.alt,{exact:true}).first().scrollIntoViewIfNeeded();await page.waitForFunction(alt=>[...document.images].some(i=>i.alt===alt&&i.complete&&i.naturalWidth>300&&i.naturalHeight>300),image.alt,{timeout:25000});}
     await page.waitForFunction(urls=>urls.every(u=>[...document.querySelectorAll("a[href]")].some(a=>a.href===u)),record.authorityGuide.sources.map(s=>s.url),{timeout:25000});
     await page.waitForFunction(urls=>urls.every(u=>[...document.querySelectorAll("a[href]")].some(a=>a.href===u)),inbound.map(p=>origin+p),{timeout:25000});
-    const result=await page.evaluate(({alts,canonical})=>{
+    const result=await page.evaluate(({alts,canonical,slug})=>{
      const nodes=[];for(const tag of document.querySelectorAll('script[type="application/ld+json"]')){try{const parsed=JSON.parse(tag.textContent);nodes.push(...(parsed["@graph"]||[parsed]));}catch{}}
      const item=nodes.find(n=>[n["@type"]].flat().includes("TouristAttraction")&&(n.url===canonical||n["@id"]===canonical+"#attraction"));
      const links=[...document.querySelectorAll("a[href]")].map(a=>a.href);
-     return {h1s:[...document.querySelectorAll("h1")].map(x=>x.textContent.trim()),canonical:document.querySelector('link[rel="canonical"]')?.href,robots:document.querySelector('meta[name="robots"]')?.content||"",title:document.title,overflow:Math.max(0,document.documentElement.scrollWidth-innerWidth),links,attraction:item||null,images:alts.map(alt=>{const i=[...document.images].find(n=>n.alt===alt);return {alt,width:i?.naturalWidth,height:i?.naturalHeight};}),sourceSections:document.querySelectorAll("#destination-authority-sources").length,legacySourceSections:document.querySelectorAll("#destination-research-sources").length};
-    },{alts:images.map(i=>i.alt),canonical});
+     const credit=document.querySelector("[data-attraction-photo-credit]");
+     const creditLinks=[...credit?.querySelectorAll("a[href]")||[]].map(a=>({href:a.href,label:a.innerText.trim(),visible:a.getClientRects().length>0}));
+     const creditBounds=credit?[...credit.querySelectorAll("a,span")].flatMap(a=>[...a.getClientRects()].map(r=>({left:r.left,right:r.right}))).every(r=>r.left>=-1&&r.right<=innerWidth+1):false;
+     return {creditLinks,creditBounds,h1s:[...document.querySelectorAll("h1")].map(x=>x.textContent.trim()),canonical:document.querySelector('link[rel="canonical"]')?.href,robots:document.querySelector('meta[name="robots"]')?.content||"",title:document.title,overflow:Math.max(0,document.documentElement.scrollWidth-innerWidth),links,attraction:item||null,images:alts.map(alt=>{const i=[...document.images].find(n=>n.alt===alt);return {alt,width:i?.naturalWidth,height:i?.naturalHeight};}),sourceSections:document.querySelectorAll("#destination-authority-sources, #"+slug+"-sources").length,legacySourceSections:document.querySelectorAll("#destination-research-sources").length};
+    },{alts:images.map(i=>i.alt),canonical,slug:record.slug});
     await page.screenshot({path:out+"/"+record.slug+"-"+width+".png",fullPage:true});
     evidence.pages.push({slug:record.slug,width,...result,links:result.links.filter(l=>l.startsWith(origin)||l.includes("wikimedia.org")||l.includes("creativecommons.org")),errors});
     assert.equal(result.h1s.length,1);assert.equal(result.canonical,canonical);assert.ok(!/noindex/i.test(result.robots));assert.ok(result.overflow<=2,"overflow "+record.slug+" "+width);
     assert.ok(result.attraction?.name&&result.attraction?.geo?.latitude&&result.attraction?.geo?.longitude,"attraction schema");
-    assert.ok(result.attraction.image?.[0]?.license,"exact hero license in schema");
+    const expected=rights[record.slug];
+    assert.equal(result.attraction.image?.[0]?.license,expected.hero,"exact hero license in schema");
+    assert.ok(result.creditLinks.some(l=>l.href===expected.hero&&l.label===expected.label&&l.visible),"accurate visible hero license label and link");
+    assert.ok(result.creditBounds,"hero credit must remain within viewport");
+    assert.ok(result.links.includes(expected.gallery),"gallery license link");
     for(const img of result.images)assert.ok(img.width>300&&img.height>300,"image delivery "+img.alt);
     assert.ok(result.links.includes(record.gallery[0].sourceUrl),"gallery original file link");
     assert.ok(result.links.includes(result.attraction.image[0].acquireLicensePage),"hero original file link");
-    assert.equal(result.legacySourceSections,0,"duplicate legacy source section");
+    assert.equal(result.legacySourceSections,0,"duplicate legacy source section");assert.equal(result.sourceSections,1,"one authoritative citation section");
     for(const target of inbound)assert.ok(result.links.includes(origin+target),"outbound "+target);
     assert.equal(errors.length,0,errors.join("; "));
    }finally{await context.close();}
