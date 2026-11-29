@@ -68,7 +68,7 @@ test("supplier-derived new authority pages cannot index before owner approval an
   reviewUrl:"https://github.com/repository-owner/TexasDefined/issues/6380#issuecomment-123456"};
  const duplicateReview: DiscoveryDuplicateReview = {
   canonicalPath: candidate.canonicalPath!, checkedAt:"2026-11-29", decision:"new-canonical",
-  evidenceUrl:"https://github.com/keeptxred/TexasDefined/issues/6380#issuecomment-123456",
+  evidenceUrl:"https://github.com/repository-owner/TexasDefined/issues/6380#issuecomment-123456",
   checks:{repositoryCatalog:"reviewed",remoteCatalog:"reviewed",articleAndLodgingInventory:"reviewed",redirectHistory:"reviewed",productionRoutes:"reviewed",productionSitemaps:"reviewed",intentOverlap:"reviewed"},
  };
  const officialIdentity={...officialEditorial,purpose:"identity" as const};
