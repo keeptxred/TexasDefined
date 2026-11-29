@@ -410,7 +410,9 @@ export const Route = createFileRoute("/sitemap-explore.xml")({
           "houston-botanic-garden",
           "san-antonio-japanese-tea-garden",
         ]);
+        const { mountBonnellAuthority } = await import("@/data/mount-bonnell-authority");
         const editorialCanonicalSources = [
+          mountBonnellAuthority,
           ...originalEditorialDestinations.filter((item) => coreGuideSlugs.has(item.slug)),
           ...preservedExploreDestinations.filter((item) => item.slug === "blanco"),
           ...reviewedAttractionDestinations.filter((item) => reviewedAttractionSlugs.has(item.slug)),

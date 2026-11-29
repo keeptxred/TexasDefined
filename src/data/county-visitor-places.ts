@@ -19,6 +19,14 @@ export type CountyVisitorPlace = {
 
 export const COUNTY_VISITOR_PLACES: readonly CountyVisitorPlace[] = [
   {
+    "county": "travis",
+    "name": "Mount Bonnell (Covert Park)",
+    "category": "Parks & recreation",
+    "description": "Historic limestone overlook above Lake Austin; steep hiking-only route, free access and a summit pavilion.",
+    "sourceUrl": "https://www.austintexas.gov/parks/programs/historic-austin-parks",
+    "relatedGuideHref": "/destination/mount-bonnell"
+  },
+  {
     "county": "anderson",
     "name": "Davey Dogwood Park",
     "category": "Parks & recreation",

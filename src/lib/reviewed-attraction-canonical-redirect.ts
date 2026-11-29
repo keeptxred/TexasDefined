@@ -1,11 +1,12 @@
-/** Request-time canonical consolidation for the three published, owner-approved attraction guides.
+/** Request-time canonical consolidation for the four published, owner-approved attraction guides.
  * This occurs before the TanStack SSR handler and never rewrites other destinations or non-navigation methods.
  * Tracking parameters are not separate crawlable documents; the clean page keeps its SEO metadata.
  */
 export const REVIEWED_ATTRACTION_CANONICAL_PATHS = [
   "/destination/san-antonio-japanese-tea-garden",
   "/destination/fort-worth-water-gardens",
-  "/destination/houston-botanic-garden"
+  "/destination/houston-botanic-garden",
+  "/destination/mount-bonnell"
 ] as const;
 const canonicalPaths = new Set<string>(REVIEWED_ATTRACTION_CANONICAL_PATHS);
 

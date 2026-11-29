@@ -253,7 +253,7 @@ export const Route = createFileRoute("/destination/$slug")({
     // These three canonical reviewed Commons heroes have exact-source licenses
     // in image-rights.ts. Lazy-load the registry only for those real photos,
     // retaining the bounded main-client performance budget.
-    const imageRights = /South_Padre_Island_beach_panorama|San_Antonio_Japanese_Tea_Garden_2022|Fort_Worth_Water_Gardens_01|Houston_Botanic_Garden|heritage-center-cherokee-county-rusk-station-2004[.]jpg/.test(destination.hero.src)
+    const imageRights = /Mount_Bonnell_2008|South_Padre_Island_beach_panorama|San_Antonio_Japanese_Tea_Garden_2022|Fort_Worth_Water_Gardens_01|Houston_Botanic_Garden|heritage-center-cherokee-county-rusk-station-2004[.]jpg/.test(destination.hero.src)
       ? (await import("@/data/image-rights")).imageRightsFor(destination.hero.src) : null;
     // Exact-file image rights are destination-only. Do not import the photo
     // registry into the critical site-wide main client bundle.
@@ -474,7 +474,7 @@ function DestinationPage() {
   const oliveCompanyOwnerPhoto = destination.slug === "texas-hill-country-olive-co"
     && destination.hero.src === "/images/destinations/texas-hill-country-olive-co-bistro.webp";
   const museumArchivePhotoRights = destination.hero.src === "/images/heritage-center-cherokee-county-rusk-station-2004.jpg" ? imageRights : null;
-  const primaryPhotoSourceUrl = documentaryPhotoSource?.url ?? corridorHeroRights?.sourceUrl ?? devilsRiverPhotoRights?.sourceUrl ?? localStateParkPhotoRights?.fileUrl ?? commonsHeroRights?.sourceUrl ?? museumArchivePhotoRights?.acquireLicensePage ?? (oliveCompanyOwnerPhoto ? "https://texashillcountryoliveco.com/" : undefined);
+  const primaryPhotoSourceUrl = documentaryPhotoSource?.url ?? corridorHeroRights?.sourceUrl ?? devilsRiverPhotoRights?.sourceUrl ?? localStateParkPhotoRights?.fileUrl ?? commonsHeroRights?.sourceUrl ?? museumArchivePhotoRights?.acquireLicensePage ?? (destination.slug === "mount-bonnell" ? imageRights?.acquireLicensePage : undefined) ?? (oliveCompanyOwnerPhoto ? "https://texashillcountryoliveco.com/" : undefined);
   const countySlug = countyRouteSlug(destination.county);
   const countyLabel = destination.county ? countyDisplayName(destination.county) : "";
   const isChokeCanyon = destination.slug === "choke-canyon-state-park";

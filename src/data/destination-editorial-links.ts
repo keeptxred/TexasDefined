@@ -9,6 +9,12 @@ export type DestinationEditorialLink = {
 };
 
 const DESTINATION_EDITORIAL_LINKS: Record<string, DestinationEditorialLink[]> = {
+  "mount-bonnell": [
+    { href: "/city/austin", label: "Austin city guide", description: "Plan a west Austin overlook alongside central-city sightseeing." },
+    { href: "/county/travis", label: "Travis County guide", description: "Explore the Colorado River and limestone Hill Country landscape." },
+    { href: "/explore/near/austin", label: "Explore near Austin", description: "Compare short outdoor stops and longer Hill Country hikes." },
+    { href: "/destination/texas-state-capitol", label: "Texas State Capitol", description: "Pair the historic outdoor landmark with Austin's civic history." },
+  ],
   "albert-bessie-kronkosky-state-natural-area": [
     { href: "/destination/boerne", label: "Boerne weekend base", description: "Use Boerne for dining and lodging while the protected natural area remains a separate reservation." },
     { href: "/destination/guadalupe-river-state-park", label: "Guadalupe River State Park", description: "Compare a river-focused state park with Kronkosky’s new hiking and nature-center experience." },

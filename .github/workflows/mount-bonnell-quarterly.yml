@@ -1,0 +1,39 @@
+name: Mount Bonnell authority source and production review
+on:
+  schedule:
+    - cron: '43 14 2 1,4,7,10 *'
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'src/data/mount-bonnell-authority.ts'
+      - 'scripts/ci/verify-mount-bonnell.mjs'
+      - '.github/workflows/mount-bonnell-quarterly.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/ci/verify-mount-bonnell.mjs
+        env:
+          VERIFY_LIVE: ${{ github.event_name != 'pull_request' && '1' || '0' }}
+  followup:
+    if: failure() && github.event_name == 'schedule'
+    needs: verify
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          title='Mount Bonnell quarterly authority review needs research'
+          if [ -z "$(gh issue list --state open --search "\"$title\" in:title" --json number --jq '.[0].number // empty')" ]; then
+            gh issue create --title "$title" --body 'Review the failed quarterly authority checks, independently verify city hours, trail access, sources and public rendering. Do not restamp until confirmed.'
+          fi
