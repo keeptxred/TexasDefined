@@ -34,7 +34,10 @@ try {
       page.on('response', response => { if (response.url().startsWith(origin + '/') && response.status() >= 400) network.push({ url: response.url(), status: response.status() }); });
       if (mode.javaScriptEnabled) await page.addInitScript(() => {
         window.__tdLabLcp = null;
-        try { new PerformanceObserver(list => { for (const e of list.getEntries()) window.__tdLabLcp = e.startTime; }).observe({ type: 'largest-contentful-paint', buffered: true }); } catch {}
+        try { new PerformanceObserver(list => { for (const e of list.getEntries()) {
+          window.__tdLabLcp = e.startTime;
+          window.__tdLabLcpDetail = { startTime:e.startTime, renderTime:e.renderTime, loadTime:e.loadTime, url:e.url, size:e.size, tag:e.element?.tagName, id:e.element?.id, alt:e.element?.getAttribute('alt'), src:e.element?.currentSrc };
+        } }).observe({ type: 'largest-contentful-paint', buffered: true }); } catch {}
       });
       try {
         const response = await page.goto(origin + target.path, {waitUntil:'domcontentloaded', timeout:45000});
@@ -75,7 +78,10 @@ try {
             images: [...document.images].map(img=>({ src:img.getAttribute('src'), alt:img.alt })),
             fcpMs: performance.getEntriesByName('first-contentful-paint')[0]?.startTime ?? null,
             observedLcpMs: window.__tdLabLcp ?? null,
-            navigationMs: performance.getEntriesByType('navigation')[0]?.domContentLoadedEventEnd ?? null
+            navigationMs: performance.getEntriesByType('navigation')[0]?.domContentLoadedEventEnd ?? null,
+            lcpElement: window.__tdLabLcpDetail ?? null,
+            navigationTiming: (() => { const n = performance.getEntriesByType('navigation')[0]; return n ? {responseStart:n.responseStart,responseEnd:n.responseEnd,domInteractive:n.domInteractive,loadEventEnd:n.loadEventEnd,transferSize:n.transferSize} : null; })(),
+            imagesTiming: performance.getEntriesByType('resource').filter(r => r.initiatorType === 'img').map(r=>({name:r.name,startTime:r.startTime,responseStart:r.responseStart,responseEnd:r.responseEnd,duration:r.duration,transferSize:r.transferSize,decodedBodySize:r.decodedBodySize}))
           };
         });
         const d = report.details;
@@ -133,6 +139,29 @@ try {
           headings: [...document.querySelectorAll('h1,h2,h3,h4,h5,h6')].map(el => ({level:Number(el.tagName.slice(1)),text:el.innerText.trim()})),
           unnamedControls: [...document.querySelectorAll('button,a[href],input:not([type=hidden]),select,textarea')].filter(el => el.getClientRects().length && !(el.getAttribute('aria-label') || el.getAttribute('aria-labelledby') || el.getAttribute('title') || el.innerText?.trim() || el.querySelector('img[alt]')?.alt || el.labels?.length)).map(el=>({tag:el.tagName,href:el.getAttribute('href'),id:el.id}))
         }));
+        if (mode.javaScriptEnabled) {
+          // Axe runs after initial lab timing and before final screenshot; no
+          // performance measurement includes this injected diagnostic script.
+          const axePath = createRequire(import.meta.url).resolve('/tmp/td-alvin-browser/node_modules/axe-core/axe.min.js');
+          await page.addScriptTag({path:axePath});
+          const audit = await page.evaluate(async () => {
+            const r = await window.axe.run(document, {runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa']}});
+            return {passes:r.passes.length,violations:r.violations.map(v=>({id:v.id,impact:v.impact,description:v.description,helpUrl:v.helpUrl,nodes:v.nodes.map(n=>({target:n.target,summary:n.failureSummary}))})),incomplete:r.incomplete.map(v=>({id:v.id,nodes:v.nodes.map(n=>({target:n.target,summary:n.failureSummary}))}))};
+          });
+          report.accessibility.axe = audit;
+          await page.evaluate(() => { document.activeElement?.blur(); window.scrollTo(0,0); });
+          const keyboard = [];
+          for (let i=0;i<8;i++) {
+            await page.keyboard.press('Tab');
+            keyboard.push(await page.evaluate(() => {
+              const el=document.activeElement;
+              return {tag:el?.tagName,text:el?.innerText?.trim().slice(0,100),label:el?.getAttribute('aria-label'),href:el?.getAttribute('href'),outline:getComputedStyle(el).outlineStyle,outlineWidth:getComputedStyle(el).outlineWidth,boxShadow:getComputedStyle(el).boxShadow};
+            }));
+          }
+          report.accessibility.keyboard = keyboard;
+          console.log('ACCESSIBILITY '+target.path+' '+mode.label+' '+JSON.stringify({unnamed:report.accessibility.unnamedControls,axeViolations:audit.violations,axeIncomplete:audit.incomplete,keyboard}));
+          console.log('PERFORMANCE '+target.path+' '+mode.label+' '+JSON.stringify({lcp:d.lcpElement,navigation:d.navigationTiming,images:d.imagesTiming.filter(r=>r.name===d.lcpElement?.url || r.name===d.lcpElement?.src)}));
+        }
         // Recheck after the lazy gallery has been revealed. Retain both
         // measurements; do not accept persistent overflow at either point.
         d.finalLayout = await page.evaluate(() => ({
