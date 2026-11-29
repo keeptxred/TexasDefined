@@ -453,6 +453,9 @@ function DestinationPage() {
     "san-antonio-japanese-tea-garden",
     "fort-worth-water-gardens",
     "houston-botanic-garden",
+    "congress-avenue-bridge-bats",
+    "texas-governors-mansion",
+    "historic-driskill-hotel",
   ].includes(destination.slug);
   const reviewedAttractionFacts = destination.slug === "san-antonio-japanese-tea-garden" ? [
     { question: "Free admission and hours", answer: "Free daily admission, 7 a.m.–5 p.m. Allow about 30–60 minutes." },
