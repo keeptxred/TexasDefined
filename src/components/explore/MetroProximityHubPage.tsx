@@ -47,6 +47,15 @@ export function MetroProximityHubPage({ pageData }: { pageData: HubPageData }) {
       </div>
     </section>
 
+    {metro.slug === "fort-worth" && !highlights.slice(0, 9).some((row) => row.destination.slug === "suti-craft-distillery") && (
+      <Container className="border-b border-border py-8 sm:py-10">
+        <p className="eyebrow text-primary">Kennedale · Vietnamese-American manufacturing heritage</p>
+        <h2 className="mt-2 font-display text-3xl">SuTi Craft Distillery</h2>
+        <p className="mt-3 max-w-3xl text-sm leading-7 text-muted-foreground">Learn how a Vietnamese rice-spirit tradition became a North Texas production business. The operator advertises complimentary tours and tastings; check the visitor hours and call ahead for a guided tour.</p>
+        <Link to="/destination/$slug" params={{ slug: "suti-craft-distillery" }} className="mt-4 inline-block border-b border-primary pb-1 text-sm font-semibold text-primary">Read the SuTi visitor guide →</Link>
+      </Container>
+    )}
+
     {metro.slug === "austin" && !highlights.slice(0, 9).some((row) => row.destination.slug === "mount-bonnell") && (
       <Container className="border-b border-border py-8 sm:py-10">
         <p className="eyebrow text-primary">Close to central Austin · Outdoor landmark</p>

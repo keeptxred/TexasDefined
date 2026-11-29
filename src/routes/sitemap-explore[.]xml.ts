@@ -411,7 +411,9 @@ export const Route = createFileRoute("/sitemap-explore.xml")({
           "san-antonio-japanese-tea-garden",
         ]);
         const { mountBonnellAuthority } = await import("@/data/mount-bonnell-authority");
+        const { sutiCraftDistilleryAuthority } = await import("@/data/suti-craft-distillery-authority");
         const editorialCanonicalSources = [
+          sutiCraftDistilleryAuthority,
           mountBonnellAuthority,
           ...originalEditorialDestinations.filter((item) => coreGuideSlugs.has(item.slug)),
           ...preservedExploreDestinations.filter((item) => item.slug === "blanco"),

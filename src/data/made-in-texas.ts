@@ -54,6 +54,7 @@ export const MADE_IN_TEXAS_ENTRIES: TexasMadeEntry[] = [
   entry('Fischer & Wieser', 'Fredericksburg', 'gillespie', 'food-drink', 'made-or-processed', 'Hill Country specialty-food producer known for sauces, preserves and jellies.'),
   entry('Circle E Candles', 'Fredericksburg', 'gillespie', 'home-outdoors', 'major-operations', 'Factory showroom and retail location; the company describes U.S. manufacture without providing product-specific Texas origin.'),
   entry('Altstadt Brewery', 'Fredericksburg', 'gillespie', 'food-drink', 'made-or-processed', 'German-style brewery in the Fredericksburg area.'),
+  entry('SuTi Craft Distillery', 'Kennedale', 'tarrant', 'food-drink', 'made-or-processed', 'Vietnamese rice spirits and rice whisky produced in Kennedale; some grain comes from Southeast Texas, not all grain is Texas-grown.', '/destination/suti-craft-distillery'),
   entry('Garrison Brothers Distillery', 'Hye', 'blanco', 'food-drink', 'made-or-processed', 'Hill Country bourbon distillery in Hye.', '/destination/garrison-brothers-distillery-hye'),
   entry('Real Ale Brewing Company', 'Blanco', 'blanco', 'food-drink', 'made-or-processed', 'Long-running Texas craft brewery and distillery based in Blanco.', '/destination/real-ale-brewing-company-blanco'),
   entry('Texas Hill Country Olive Co.', 'Dripping Springs', 'hays', 'food-drink', 'made-or-processed', 'Dripping Springs producer associated with Texas olive oil and balsamic products.'),

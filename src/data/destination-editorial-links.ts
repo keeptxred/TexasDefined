@@ -27,7 +27,15 @@ const DESTINATION_EDITORIAL_LINKS: Record<string, DestinationEditorialLink[]> = 
     { href: "/city/san-antonio", label: "San Antonio city guide", description: "Connect the garden to the Broadway, Brackenridge Park and Museum Reach visitor districts." },
     { href: "/county/bexar", label: "Bexar County attractions", description: "Explore the local museum, park and historic-site network without an unnecessary cross-city drive." },
   ],
+  "suti-craft-distillery": [
+    { href: "/explore/near/fort-worth", label: "Things to do near Fort Worth", description: "Compare nearby cultural outings and day trips with the Kennedale production visit." },
+    { href: "/county/tarrant", label: "Tarrant County guide", description: "Explore Kennedale and the county's urban and industrial heritage." },
+    { href: "/made-in-texas", label: "Made in Texas", description: "Compare Texas production with local ingredient sourcing." },
+    { href: "/city/fort-worth", label: "Fort Worth city guide", description: "Plan a separate cultural stop in Fort Worth." },
+    { href: "/destination/garrison-brothers-distillery-hye", label: "Garrison Brothers Distillery", description: "Compare a Hill Country bourbon producer with Kennedale's Vietnamese rice-spirit tradition." },
+  ],
   "fort-worth-water-gardens": [
+    { href: "/destination/suti-craft-distillery", label: "SuTi Craft Distillery in Kennedale", description: "Explore a separate Tarrant County manufacturing and Vietnamese-American heritage attraction; check visitor hours." },
     { href: "/city/fort-worth", label: "Fort Worth city guide", description: "Build a downtown architecture walk around the free Water Gardens and nearby convention-center district." },
     { href: "/destination/amon-carter-museum-american-art-fort-worth", label: "Amon Carter Museum of American Art", description: "Compare the Water Gardens' public architecture with a separate free museum visit in the Cultural District." },
     { href: "/county/tarrant", label: "Tarrant County attractions", description: "Continue to Fort Worth museums, parks and nearby visitor places with confirmed local context." },
@@ -338,6 +346,7 @@ const DESTINATION_EDITORIAL_LINKS: Record<string, DestinationEditorialLink[]> = 
     },
   ],
   "garrison-brothers-distillery-hye": [
+    { href: "/destination/suti-craft-distillery", label: "SuTi Craft Distillery in Kennedale", description: "Compare Texas rice spirits and whisky with Hill Country bourbon production." },
     {
       href: "/destination/william-chris-vineyards-hye",
       label: "Add William Chris Vineyards",

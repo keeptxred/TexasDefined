@@ -4,8 +4,8 @@ import { pathToFileURL } from "node:url";
 import offers from "../../../src/data/authority/experience-offers.json" with { type: "json" };
 import operators from "../../../src/data/authority/independent-operators.json" with { type: "json" };
 
-// 48 URLs / 3 concurrent probes * 12s timeout = 192s maximum network wait.
-const MAX_SOURCES = 48;
+// At most 50 URLs / 4 concurrent probes * 12s timeout = 156s maximum network wait.
+const MAX_SOURCES = 50;
 const MAX_BYTES = 850_000;
 // These directly approved Wix pages exceed the ordinary source budget because
 // their server-rendered HTML includes large application scripts. Keep the
@@ -99,6 +99,8 @@ export function reviewedAttractionMonitorRows(sourceText) {
  * A failed source remains a research flag rather than silently passing.
  */
 export const heritageDestinationMonitorRows = [
+  { id: "suti-craft-distillery", sourceUrl: "https://www.sutiusa.com/", checkedAt: "2026-11-29" },
+  { id: "suti-craft-distillery", sourceUrl: "https://www.traveltexas.com/articles/post/texas-distillery-tours/", checkedAt: "2026-11-29" },
   { id: "alvin-historical-museum", sourceUrl: "https://frobergsfarm.com/", checkedAt: "2026-11-24" },
   { id: "alvin-historical-museum", sourceUrl: "https://alvinmuseum.org/", checkedAt: "2026-11-24" },
   { id: "alvin-historical-museum", sourceUrl: "https://alvinmuseum.org/alvin-musuem/", checkedAt: "2026-11-24" },
@@ -181,6 +183,19 @@ export function reconcile(previous, source, fingerprint, asOf) {
   return { value, event: changed ? "SOURCE_CHANGED" : pendingReviewSince ? "SOURCE_REVIEW" : "UNCHANGED" };
 }
 
+/** An unchanged webpage is not a quarterly editorial fact review. */
+export function sutiQuarterlyReviewDue(sourceText, asOf) {
+  const marker = "export const sutiCraftDistilleryAuthority: Destination = ";
+  const start = sourceText.indexOf(marker);
+  if (start < 0) throw Error("SuTi canonical source missing");
+  const record = JSON.parse(sourceText.slice(start + marker.length).trim().replace(/;\s*$/, ""));
+  const checked = Date.parse(record.sourceCheckedAt);
+  const now = Date.parse(asOf);
+  if (record.slug !== "suti-craft-distillery" || !Number.isFinite(checked) || !Number.isFinite(now) || checked > now)
+    throw Error("SuTi source review date invalid");
+  return (now - checked) / 86_400_000 >= 90;
+}
+
 async function fetchFingerprint(url) {
   const response = await fetch(url, {
     headers: { Accept: "text/html,application/xhtml+xml" },
@@ -210,8 +225,8 @@ async function main() {
   const sources = sourceIndex(offers, [...operators, ...reviewedAttractionMonitorRows(reviewed), ...heritageDestinationMonitorRows]);
   const state = { version: 1, asOf, sources: {} };
   let alerts = 0;
-  for (let i = 0; i < sources.length; i += 3) {
-    const chunk = sources.slice(i, i + 3);
+  for (let i = 0; i < sources.length; i += 4) {
+    const chunk = sources.slice(i, i + 4);
     const outcomes = await Promise.all(chunk.map(async (source) => {
       const last = previous.sources?.[source.url] ?? null;
       try {
@@ -229,6 +244,11 @@ async function main() {
         (item.reason ? " (" + item.reason + ")" : "") +
         (item.value?.pendingReviewSince ? " pending since " + item.value.pendingReviewSince : ""));
     }
+  }
+  const suti = await readFile(new URL("../../../src/data/suti-craft-distillery-authority.ts", import.meta.url), "utf8");
+  if (sutiQuarterlyReviewDue(suti, asOf)) {
+    alerts += 1;
+    console.log("SOURCE_REVIEW https://www.sutiusa.com/ (suti-craft-distillery: quarterly editorial review due; recheck visitor hours, tour policies and production claims)");
   }
   // Date-triggered refresh is necessary when an event ends without any HTML change.
   const museum = await readFile(new URL("../../../src/data/museum-authority-network.ts", import.meta.url), "utf8");
