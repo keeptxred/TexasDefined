@@ -1,0 +1,36 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+const read=p=>readFileSync(p,"utf8");
+const records=JSON.parse(read("src/data/owner-reviewed-austin-authorities.ts").split("export const ownerReviewedAustinDestinations: Destination[] = ")[1].trim().replace(/;$/,""));
+const slugs=["congress-avenue-bridge-bats","texas-governors-mansion","historic-driskill-hotel"];
+assert.deepEqual(records.map(r=>r.slug),slugs);
+const ledger=JSON.parse(read("ops/editorial/discovery-duplicate-review-ledger.json"));
+for(const r of records){
+ const path="/destination/"+r.slug,review=ledger.reviews.find(x=>x.canonicalPath===path);
+ assert.equal(review?.decision,"new-canonical",path);
+ assert.ok(r.body.length>=9&&r.body.join(" ").split(/\s+/).length>=550,path+" body");
+ assert.ok(r.visitorFaqs.length>=5&&r.authorityGuide.itineraries.length===3&&r.authorityGuide.sources.length>=5,path+" visitor depth");
+ assert.ok(r.gallery.length===1&&r.hero.alt&&r.gallery[0].image.alt,path+" photographs");
+ assert.equal(r.county,"Travis");assert.equal(r.nearestTown,"Austin");
+ assert.ok(r.visitorFaqs.every(f=>f.sourceUrl.startsWith("https://")),path+" FAQ sources");
+ assert.ok(read("src/data/image-rights.ts").includes(decodeURIComponent(r.hero.src.split("/file/")[1].split("?")[0])),path+" hero rights");
+ assert.ok(read("src/lib/reviewed-attraction-gallery-rights.ts").includes(r.gallery[0].sourceUrl),path+" gallery rights");
+ for(const file of ["src/data/city-authority-profiles.ts","src/data/county-visitor-places.ts","src/lib/reviewed-attraction-canonical-redirect.ts","src/lib/hashed-asset-document-cache-policy.ts","scripts/ci/purge-cloudflare-cache.mjs"]) assert.ok(read(file).includes(path),file+" "+path);
+ assert.ok(read("src/components/explore/MetroProximityHubPage.tsx").includes('slug: "'+r.slug+'"'),"metro backlink "+path);
+ assert.ok(read("src/data/destination-editorial-links.ts").includes('"'+r.slug+'"'),"editorial links "+path);
+}
+for(const file of ["src/data/destination-query-runtime.ts","src/routes/sitemap-explore[.]xml.ts"]) assert.ok(read(file).includes("ownerReviewedAustinDestinations"),file);
+if(process.env.VERIFY_LIVE==="1"){
+ const origin="https://texasdefined.com";
+ async function get(url){const res=await fetch(url,{headers:{"user-agent":"TexasDefined-AuthorityReview/1.0","cache-control":"no-cache"},signal:AbortSignal.timeout(25000)});assert.equal(res.status,200,url);return res.text();}
+ const sitemap=await get(origin+"/sitemap-explore.xml");
+ for(const r of records){
+  const url=origin+"/destination/"+r.slug;const html=await get(url);
+  assert.ok(html.includes(r.name.replace("'","&#x27;"))||html.includes(r.name)||html.includes(r.name.replace("'","&#39;")),url+" title");
+  assert.equal(sitemap.split("<loc>"+url+"</loc>").length-1,1,url+" sitemap");
+  const age=(Date.now()-Date.parse(r.sourceCheckedAt))/86400000;assert.ok(age<=100,"Editorial review due: "+url);
+  // Reachability is not a substantive fact refresh; keep the recorded date until a human checks claims.
+  for(const source of r.authorityGuide.sources.filter(s=>!/(?:wikipedia|wikimedia)/i.test(s.url))) await get(source.url);
+ }
+}
+console.log("Three owner-approved Austin guides passed static duplicate, editorial, image and route contract"+(process.env.VERIFY_LIVE==="1"?" plus live source reachability and sitemap checks":""));
