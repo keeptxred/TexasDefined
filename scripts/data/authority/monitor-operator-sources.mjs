@@ -4,8 +4,8 @@ import { pathToFileURL } from "node:url";
 import offers from "../../../src/data/authority/experience-offers.json" with { type: "json" };
 import operators from "../../../src/data/authority/independent-operators.json" with { type: "json" };
 
-// 48 URLs / 3 concurrent probes * 12s timeout = 192s maximum network wait.
-const MAX_SOURCES = 48;
+// At most 50 URLs / 4 concurrent probes * 12s timeout = 156s maximum network wait.
+const MAX_SOURCES = 50;
 const MAX_BYTES = 850_000;
 // These directly approved Wix pages exceed the ordinary source budget because
 // their server-rendered HTML includes large application scripts. Keep the
@@ -212,8 +212,8 @@ async function main() {
   const sources = sourceIndex(offers, [...operators, ...reviewedAttractionMonitorRows(reviewed), ...heritageDestinationMonitorRows]);
   const state = { version: 1, asOf, sources: {} };
   let alerts = 0;
-  for (let i = 0; i < sources.length; i += 3) {
-    const chunk = sources.slice(i, i + 3);
+  for (let i = 0; i < sources.length; i += 4) {
+    const chunk = sources.slice(i, i + 4);
     const outcomes = await Promise.all(chunk.map(async (source) => {
       const last = previous.sources?.[source.url] ?? null;
       try {
