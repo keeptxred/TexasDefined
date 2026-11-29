@@ -3,6 +3,9 @@
  * generic topic-based image grants. Keep each license paired with its source.
  */
 const galleryRights = {
+  "https://commons.wikimedia.org/wiki/File:CongressAveBridge-Jun2010.JPG": { creator: "LoneStarMike", license: "https://creativecommons.org/licenses/by-sa/3.0/", licenseLabel: "CC BY-SA 3.0" },
+  "https://commons.wikimedia.org/wiki/File:Texas_governors_mansion.jpg": { creator: "Larry D. Moore", license: "https://creativecommons.org/licenses/by/4.0/", licenseLabel: "CC BY 4.0" },
+  "https://commons.wikimedia.org/wiki/File:Driskill_Hotel_Exterior.jpg": { creator: "Kenneth C. Zirkel", license: "https://creativecommons.org/licenses/by-sa/3.0/", licenseLabel: "CC BY-SA 3.0" },
   "https://commons.wikimedia.org/wiki/File:Mount_Bonnell,_Austin,_Texas_Historical_Marker_(8465061347).jpg": {
     creator: "Nicolas Henderson", license: "https://creativecommons.org/licenses/by/2.0/", licenseLabel: "CC BY 2.0",
   },
