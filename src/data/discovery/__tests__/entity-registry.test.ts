@@ -3,7 +3,7 @@ import test from "node:test";
 import {
   matchSourceCandidate, mayIndexDiscoveryEntity, reconcileConfirmedOccurrence,
   verifiedCalendarOccurrences, deduplicateBookingOffers, hasRecordedOwnerApproval,
-  type DiscoveryEntity, type DiscoveryEvidence, type DiscoveryOccurrence,
+  type DiscoveryEntity, type DiscoveryEvidence, type DiscoveryOccurrence, type DiscoveryDuplicateReview,
 } from "../entity-registry.ts";
 
 const officialEditorial: DiscoveryEvidence = {
@@ -66,6 +66,11 @@ test("supplier-derived new authority pages cannot index before owner approval an
  const approval={batchId:"td-2026-11-batch-01",approvedBy:"editorial-owner" as const,
   approvedAt:"2026-10-29",decision:"approved" as const,
   reviewUrl:"https://github.com/repository-owner/TexasDefined/issues/6380#issuecomment-123456"};
+ const duplicateReview: DiscoveryDuplicateReview = {
+  canonicalPath: candidate.canonicalPath!, checkedAt:"2026-11-29", decision:"new-canonical",
+  evidenceUrl:"https://github.com/keeptxred/TexasDefined/issues/6380#issuecomment-123456",
+  checks:{repositoryCatalog:"reviewed",remoteCatalog:"reviewed",articleAndLodgingInventory:"reviewed",redirectHistory:"reviewed",productionRoutes:"reviewed",productionSitemaps:"reviewed",intentOverlap:"reviewed"},
+ };
  const officialIdentity={...officialEditorial,purpose:"identity" as const};
  const officialLocation={...officialEditorial,purpose:"location" as const};
  assert.equal(hasRecordedOwnerApproval(approval),true);
@@ -74,9 +79,18 @@ test("supplier-derived new authority pages cannot index before owner approval an
  assert.equal(mayIndexDiscoveryEntity({...candidate,ownerApproval:approval}),false,
   "Owner approval alone never substitutes for independently verified operator identity and location");
  assert.equal(mayIndexDiscoveryEntity({...candidate,ownerApproval:approval,
+  evidence:[officialEditorial,officialIdentity,officialLocation]}),false,"Duplicate review is mandatory even with owner approval");
+ assert.equal(mayIndexDiscoveryEntity({...candidate,ownerApproval:approval,duplicateReview,
   evidence:[officialEditorial,officialIdentity,officialLocation]}),true);
- assert.equal(mayIndexDiscoveryEntity({...candidate,ownerApproval:approval,
+ assert.equal(mayIndexDiscoveryEntity({...candidate,ownerApproval:approval,duplicateReview:{...duplicateReview,decision:"hold"},
+  evidence:[officialEditorial,officialIdentity,officialLocation]}),false);
+ assert.equal(mayIndexDiscoveryEntity({...candidate,ownerApproval:approval,duplicateReview:{...duplicateReview,checks:{...duplicateReview.checks,remoteCatalog:"unavailable"}},
+  evidence:[officialEditorial,officialIdentity,officialLocation]}),false);
+ assert.equal(mayIndexDiscoveryEntity({...event,discoveryOrigin:"independent-editorial"}),false);
+ assert.equal(mayIndexDiscoveryEntity({...event,discoveryOrigin:"independent-editorial",duplicateReview}),true);
+ assert.equal(mayIndexDiscoveryEntity({...event,discoveryOrigin:"independent-editorial",duplicateReview:{...duplicateReview,canonicalPath:"/fixture/unrelated"}}),false);
+ assert.equal(mayIndexDiscoveryEntity({...candidate,ownerApproval:approval,duplicateReview,
   evidence:[officialEditorial,{...officialIdentity,provider:"viator",official:false},officialLocation]}),false);
- assert.equal(mayIndexDiscoveryEntity({...candidate,ownerApproval:approval,
+ assert.equal(mayIndexDiscoveryEntity({...candidate,ownerApproval:approval,duplicateReview,
   evidence:[officialEditorial,officialIdentity,officialLocation],qualityApproved:false}),false);
 });
