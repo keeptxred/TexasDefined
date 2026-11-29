@@ -61,6 +61,8 @@ The operator's FAQ lists guided history and self-guided art experiences for gues
 - [Handbook of Texas founder biography](https://www.tshaonline.org/handbook/entries/driskill-jesse-lincoln): founder and opening.
 - Hero: [Driskill Hotel Exterior.jpg](https://commons.wikimedia.org/wiki/File:Driskill_Hotel_Exterior.jpg), ©2011 Kenneth C. Zirkel, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). Retain original attribution and license on the resized image; caption 2011 exterior, not present-day renovation or access evidence.
 
+- Preferred newer exterior candidate: [Driskill Hotel (54986346667).jpg](https://commons.wikimedia.org/wiki/File:Driskill_Hotel_(54986346667).jpg), ajay_suresh, December 11, 2025, 7424×4949, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Commons recorded a successful Flickr license review December 22, 2025. Keep the 2011 image as a historical comparison. Label both dates, use web-sized derivatives, and do not infer current access or renovations from either image.
+
 ## Implementation notes — not public copy
 
 Distinct architectural and heritage visitor intent; no duplicate lodging directory or claim of public interior access. Verify exact existing hotel/attraction route ownership before selecting canonical. Link from Austin, Travis County, downtown architectural/history material and relevant LBJ guide. Direct booking only if appropriate and accurately labeled; a nearby sightseeing tour does not constitute hotel admission. Quarterly operator source review; update dates only for genuine researched changes. Verify the actual photo dimensions, delivery, rights metadata, all inbound/outbound links and live rendering before publication.

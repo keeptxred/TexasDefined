@@ -58,6 +58,8 @@ Keep walkways clear for other people, avoid shining lights at the roost and do n
 - [Bat viewing etiquette](https://austinbatrefuge.org/bat-viewing-etiquette/): wildlife-safe viewing.
 - Hero: [Congress Avenue Bats.jpg](https://commons.wikimedia.org/wiki/File:Congress_Avenue_Bats.jpg), Jerry Stratton (Capvideo), https://hoboes.com/Mimsy, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), February 20, 2014, original 4032×3024. Web-sized derivative retains license and change notice. Historical photo, not today's flight.
 
+- Additional documentary view: [CongressAveBridge-Jun2010.JPG](https://commons.wikimedia.org/wiki/File:CongressAveBridge-Jun2010.JPG), LoneStarMike, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), June 25, 2010, 2783×1773. Shows spectators waiting rather than a guaranteed emergence; retain date and license on resized derivative.
+
 ## Implementation notes — not public copy
 
 Use one canonical wildlife-visit guide rather than a second generic bat facts page; reconcile existing Texas bats content and the unpublished Austin bats backlog draft. Link from Austin, Travis County, Lady Bird Lake coverage and the statewide bat authority; link back contextually. No paid attraction offer or guaranteed wildlife schedule. Quarterly source review plus seasonal flight-information review before spring; never invent flight times or republish a supplier image. Confirm accessible viewing routes and exact live URL ownership before release.
