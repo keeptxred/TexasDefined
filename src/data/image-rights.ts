@@ -13,6 +13,9 @@ const commonsRights = [
 ] as const;
 
 const REVIEWED_ATTRACTION_IMAGE_RIGHTS = [
+  { file: "Congress_Avenue_Bats.jpg", creator: "Jerry Stratton (Capvideo)", license: "https://creativecommons.org/licenses/by-sa/4.0/", copyrightNotice: "© Jerry Stratton (Capvideo)" },
+  { file: "Texas_Governors_Mansion_Highsmith.jpg", creator: "Carol M. Highsmith", license: "https://commons.wikimedia.org/wiki/File:Texas_Governors_Mansion_Highsmith.jpg#Licensing", copyrightNotice: "Public domain dedication; Library of Congress, Carol M. Highsmith Archive" },
+  { file: "Driskill_Hotel_(54986346667).jpg", creator: "ajay_suresh", license: "https://creativecommons.org/licenses/by/4.0/", copyrightNotice: "© ajay_suresh" },
   { file: "Mount_Bonnell_2008.jpg", creator: "Leaflet", license: "https://commons.wikimedia.org/wiki/File:Mount_Bonnell_2008.jpg#Licensing", copyrightNotice: "Public domain dedication by Leaflet; no copyright claim" },
   { file: "Locomotive_125_Texas_State_Railroad_2024.jpg", creator: "Larry D. Moore", license: "https://creativecommons.org/licenses/by/4.0/", copyrightNotice: "© 2024 Larry D. Moore" },
   { file: "Southern_Pine_Lumber_Co._No._28_at_Rusk_station_on_the_Texas_State_Rail_Road_-_October_2004.jpg", creator: "gnomonic", license: "https://creativecommons.org/licenses/by/2.0/", copyrightNotice: "© gnomonic" },
