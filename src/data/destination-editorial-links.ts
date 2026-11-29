@@ -27,6 +27,9 @@ const DESTINATION_EDITORIAL_LINKS: Record<string, DestinationEditorialLink[]> = 
     { href: "/city/san-antonio", label: "San Antonio city guide", description: "Connect the garden to the Broadway, Brackenridge Park and Museum Reach visitor districts." },
     { href: "/county/bexar", label: "Bexar County attractions", description: "Explore the local museum, park and historic-site network without an unnecessary cross-city drive." },
   ],
+  "arlington-museum-of-art": [
+    { href: "/destination/suti-craft-distillery", label: "SuTi Craft Distillery in Kennedale", description: "For a separate adult-focused cultural and production visit, explore the Vietnamese rice-spirit tradition in nearby Kennedale." },
+  ],
   "suti-craft-distillery": [
     { href: "/explore/near/fort-worth", label: "Things to do near Fort Worth", description: "Compare nearby cultural outings and day trips with the Kennedale production visit." },
     { href: "/county/tarrant", label: "Tarrant County guide", description: "Explore Kennedale and the county's urban and industrial heritage." },
