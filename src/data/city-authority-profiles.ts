@@ -102,8 +102,8 @@ const profiles: Record<string, CityAuthorityProfile> = {
         { title: 'Separate Alvin from the Brazoria Bridge', summary: 'The National Register-listed Brazoria Bridge is near the town of Brazoria, not in downtown Alvin. Save it for a different county route.', href: '/county/brazoria' },
       ],
       stayAreas: [
-        { title: 'Historic downtown', summary: 'Good starting area for the depot, museum, local shops and a short on-foot heritage visit; lodging inventory should be checked separately.' },
-        { title: 'Highway 6 corridor', summary: 'Convenient for farm-market stops and onward travel; traffic and timing depend on the particular destination.' },
+        { title: 'Historic downtown', summary: 'Choose this area for the former post office museum at 300 W. Sealy and the depot at 200 Depot Centre Boulevard. Schedule the museum for its Tuesday–Saturday public hours; the outdoor park is a separate stop. Check actual lodging availability rather than assuming there is a hotel beside the depot.' },
+        { title: 'Highway 6 corridor', summary: 'Choose a Highway 6 base if the seasonal fields and market at Froberg’s Farm (3601 West Highway 6) are the priority. Confirm field opening before booking around strawberry picking; a downtown museum or cottage visit needs its own schedule.' },
       ],
       freeThings: [
         { title: 'National Oak Park and depot exterior', summary: 'Enjoy the outdoor setting beside the depot; interior access depends on rentals and events.', href: 'https://www.visitalvin.com/business/alvin-train-depot' },
@@ -116,7 +116,7 @@ const profiles: Record<string, CityAuthorityProfile> = {
       ],
       gettingAround: [
         { title: 'Historic core', summary: 'Start at National Oak Park (118 S. Magnolia), where designated parking serves the picnic area and trail. Visit the depot at 200 Depot Centre Boulevard and the museum at 300 W. Sealy as separate stops if walking conditions are unsuitable. City park rules list hours of 6:30 a.m. to 10:30 p.m.; use designated parking and check temporary closures. Museum and depot interior access have separate schedules.', href: 'https://www.alvin.gov/482/Park-Rules' },
-        { title: 'Farm and park stops', summary: 'Froberg’s Farm and Bob Briscoe Park are separate stops from the downtown heritage area; verify addresses before driving.' },
+        { title: 'Farm and park stops', summary: 'For the farm, navigate to 3601 West Highway 6; for Bob Briscoe Park, use 3625 Briscoe Drive. Neither is part of the downtown depot and museum walking circuit. Check crop status for the farm and city park hours for Briscoe before leaving.' },
       ],
       shoppingEntertainment: [
         { title: 'Farm market and festivals', summary: 'The produce market, Strawberry Festival and fall events have distinct opening schedules; confirm the latest operator calendar.', href: 'https://frobergsfarm.com/about_us/' },
