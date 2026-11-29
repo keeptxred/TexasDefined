@@ -5,8 +5,8 @@ import { reviewedAttractionCanonicalRedirect, REVIEWED_ATTRACTION_CANONICAL_PATH
 const host = "https://texasdefined.com";
 const request = (url: string, method = "GET") => new Request(url, { method });
 
-test("the four reviewed attraction canonical documents remain 200-ready (no redirect)", () => {
-  assert.equal(REVIEWED_ATTRACTION_CANONICAL_PATHS.length, 4);
+test("the seven reviewed attraction canonical documents remain 200-ready (no redirect)", () => {
+  assert.equal(REVIEWED_ATTRACTION_CANONICAL_PATHS.length, 7);
   for (const path of REVIEWED_ATTRACTION_CANONICAL_PATHS) {
     assert.equal(reviewedAttractionCanonicalRedirect(request(host + path)), null, path);
   }
