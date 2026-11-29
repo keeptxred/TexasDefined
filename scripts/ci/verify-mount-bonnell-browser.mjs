@@ -43,18 +43,18 @@ try{
     const images=[heroAlt,markerAlt].map(alt=>{const i=[...document.images].find(n=>n.alt===alt);return {alt,width:i?.naturalWidth||0,height:i?.naturalHeight||0,src:i?.currentSrc||''};});
     return {canonical:document.querySelector('link[rel="canonical"]')?.href,robots:document.querySelector('meta[name="robots"]')?.content||'',title:document.title,h1s:[...document.querySelectorAll('h1')].map(n=>n.textContent.trim()),overflow:Math.max(0,document.documentElement.scrollWidth-innerWidth),attraction:attraction?{name:attraction.name,geo:attraction.geo,address:attraction.address,image:attraction.image}:null,images,links:[...document.querySelectorAll('a[href]')].map(a=>a.href),text:document.body.innerText};
    },{heroAlt:record.hero.alt,markerAlt:record.gallery[0].image.alt,canonical});
+   await page.screenshot({path:out+'/'+viewport.label+'.png',fullPage:true});
+   const {text,links,...summary}=facts;evidence.viewports.push({...viewport,...summary,sourceCount:record.authorityGuide.sources.length,errors,creditText:text.split('\n').filter(line=>/leaflet|nicolas henderson|photography:|public domain/i.test(line)).slice(0,12),sourceLinks:links.filter(url=>/wikimedia\.org|creativecommons\.org/i.test(url))});
    assert.equal(facts.canonical,canonical);assert.ok(!/noindex/i.test(facts.robots));assert.match(facts.title,/Mount Bonnell/i);
    assert.equal(facts.h1s.length,1);assert.match(facts.h1s[0],/Mount Bonnell/i);assert.ok(facts.overflow<=2,'horizontal overflow '+facts.overflow);
    assert.ok(facts.attraction?.name?.includes('Mount Bonnell'),'TouristAttraction JSON-LD');
    assert.ok(facts.attraction.geo?.latitude&&facts.attraction.geo?.longitude,'schema coordinates');
    for(const im of facts.images)assert.ok(im.width>300&&im.height>300,'image not delivered '+im.alt);
-   assert.ok(facts.text.includes('Leaflet'),'hero credit');assert.ok(facts.text.includes('Nicolas Henderson'),'marker credit');
+   assert.match(facts.text,/\bLeaflet\b/i,'hero credit (including CSS uppercase presentation)');assert.match(facts.text,/Nicolas Henderson/i,'marker credit');
    assert.ok(facts.links.includes(record.gallery[0].sourceUrl),'exact marker file link');
    assert.ok(facts.links.includes('https://commons.wikimedia.org/wiki/File:Mount_Bonnell_2008.jpg'),'exact hero source link');
    for(const target of ['/city/austin','/county/travis','/explore/near/austin'])assert.ok(facts.links.includes(origin+target),'outbound '+target);
    assert.ok(facts.text.includes('0.32'),'verified trail detail');assert.ok(!errors.length,'browser page errors '+errors.join('; '));
-   await page.screenshot({path:out+'/'+viewport.label+'.png',fullPage:true});
-   const {text,links,...summary}=facts;evidence.viewports.push({...viewport,...summary,sourceCount:record.authorityGuide.sources.length,errors});
    if(viewport.label==='desktop'){
     for(const inbound of ['/city/austin','/county/travis','/explore/near/austin']){
      const result=await page.goto(origin+inbound,{waitUntil:'domcontentloaded',timeout:45000});assert.equal(result?.status(),200,inbound);
