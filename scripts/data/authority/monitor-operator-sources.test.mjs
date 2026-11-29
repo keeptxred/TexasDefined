@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {
-  sourceIndex, normalizedSourceFingerprint, reconcile, sourceByteLimit, readBoundedHtml, reviewedAttractionMonitorRows, heritageDestinationMonitorRows, heritageExhibitionDeadlineAlerts,
+  sourceIndex, normalizedSourceFingerprint, reconcile, sourceByteLimit, readBoundedHtml, reviewedAttractionMonitorRows, heritageDestinationMonitorRows, heritageExhibitionDeadlineAlerts, sutiQuarterlyReviewDue,
 } from "./monitor-operator-sources.mjs";
 
 const html = (text) => "<html><body><main><h1>Operator experience</h1><p>" +
@@ -160,4 +160,10 @@ test("SuTi operator and state tourism sources are monitored with verified dates"
   const rows = heritageDestinationMonitorRows.filter(row => row.id === "suti-craft-distillery");
   assert.deepEqual(rows.map(row => row.sourceUrl).sort(), ["https://www.sutiusa.com/", "https://www.traveltexas.com/articles/post/texas-distillery-tours/"]);
   assert.ok(rows.every(row => row.checkedAt === "2026-11-29"));
+});
+
+test("SuTi quarterly editorial review is due even without an operator fingerprint change", () => {
+  const source = 'export const sutiCraftDistilleryAuthority: Destination = {"slug":"suti-craft-distillery","sourceCheckedAt":"2026-11-29"};';
+  assert.equal(sutiQuarterlyReviewDue(source, "2027-02-26"), false);
+  assert.equal(sutiQuarterlyReviewDue(source, "2027-02-27"), true);
 });
