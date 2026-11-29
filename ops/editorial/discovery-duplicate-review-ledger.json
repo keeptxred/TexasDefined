@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "existingReviewedAttractionSlugs": [
+    "san-antonio-japanese-tea-garden",
+    "fort-worth-water-gardens",
+    "houston-botanic-garden",
+    "mount-bonnell"
+  ],
+  "reviews": [
+    {
+      "entityKey": "austin-congress-avenue-bridge-bats",
+      "canonicalPath": "/destination/congress-avenue-bridge-bats",
+      "decision": "hold",
+      "checkedAt": "2026-11-29",
+      "evidenceUrl": "https://github.com/keeptxred/TexasDefined/issues/6380#issuecomment-7257970945",
+      "reason": "Existing statewide wildlife guide has separate species intent. Unpublished Austin bat article td-list-112 overlaps and must be consolidated. Complete remote/lodging and all-prefix sitemap review before clearing."
+    },
+    {
+      "entityKey": "austin-texas-governors-mansion",
+      "canonicalPath": "/destination/texas-governors-mansion",
+      "decision": "hold",
+      "checkedAt": "2026-11-29",
+      "evidenceUrl": "https://github.com/keeptxred/TexasDefined/issues/6380#issuecomment-7257970945",
+      "reason": "Hogg family history mentions the mansion; distinct heritage intent. Complete all-prefix sitemap and route review before clearing."
+    },
+    {
+      "entityKey": "austin-historic-driskill-hotel",
+      "canonicalPath": "/destination/historic-driskill-hotel",
+      "decision": "hold",
+      "checkedAt": "2026-11-29",
+      "evidenceUrl": "https://github.com/keeptxred/TexasDefined/issues/6380#issuecomment-7257970945",
+      "reason": "Texas uniqueness mention is not a dedicated hotel guide. Verify lodging inventory and all-prefix sitemap review before clearing."
+    }
+  ],
+  "suppressedDrafts": [
+    {
+      "id": "td-list-112",
+      "slug": "facts-about-the-mexican-free-tailed-bats-in-austin",
+      "canonicalPath": "/destination/congress-avenue-bridge-bats",
+      "reason": "Overlapping Austin bridge colony visitor intent; retain unpublished source research and consolidate substantive material into approved guide."
+    }
+  ]
+}
