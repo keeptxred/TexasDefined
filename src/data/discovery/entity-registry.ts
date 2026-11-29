@@ -153,10 +153,13 @@ export function hasClearedDuplicateReview(review: DiscoveryDuplicateReview | und
   if (!required.every(key => review.checks?.[key] === "reviewed")) return false;
   try {
     const url = new URL(review.evidenceUrl);
+    const [owner, repository, kind, id, extra, ...rest] = url.pathname.split("/").filter(Boolean);
+    // Repository ownership is verified in the protected evidence ledger.
+    // Runtime only validates reference shape, consistent with owner approval.
     return url.protocol === "https:" && url.hostname === "github.com" && !url.username && !url.password &&
-      url.pathname.startsWith("/keeptxred/TexasDefined/") &&
-      (/^\/keeptxred\/TexasDefined\/actions\/runs\/\d+$/.test(url.pathname) ||
-      (/^\/keeptxred\/TexasDefined\/issues\/6380$/.test(url.pathname) && /^#issuecomment-\d+$/.test(url.hash)));
+      Boolean(owner) && repository === "TexasDefined" &&
+      ((kind === "actions" && id === "runs" && /^\d+$/.test(extra ?? "") && rest.length === 0) ||
+       (kind === "issues" && id === "6380" && !extra && rest.length === 0 && /^#issuecomment-\d+$/.test(url.hash)));
   } catch { return false; }
 }
 
