@@ -36,10 +36,11 @@ export const sutiCraftDistilleryAuthority: Destination = {
     "The founders, Suy Dinh and Tien Ngo, came from Vietnam to the United States and combined parts of their first names to create SuTi. CultureMap's December 2020 reporting dates the public opening to November 23, 2020. The partners built a production business around a drink they had missed after emigrating. Their story belongs alongside other Texas immigrant traditions that became local industries, rather than being treated as a novelty imported from somewhere else.",
     "Rượu đế is a distilled rice spirit with roots in southern Vietnam. Rice is the grain; distillation is what distinguishes it from an ordinary fermented rice beverage. It is not simply another name for Japanese sake, nor is every rice whisky the same drink. SuTi's clear rice spirits and its whisky line give visitors a way to understand how ingredients, fermentation, distillation and maturation can produce different results from a related agricultural starting point.",
     "Texas Highways reported in 2024 that the Lion 45 rice spirit used long-grain rice grown in Southeast Texas, while Old Man used the aromatic Jazzman variety developed at Louisiana State University. Travel Texas also identifies a Texas-grown grain and a Louisiana-grown grain in the two rượu đế offerings. That distinction is important: the products are made in Kennedale, but not all their grain is necessarily Texas-grown. A USDA photograph of a rice harvest near El Campo illustrates the regional crop, not SuTi's actual supplier or property.",
-    "The product names also tell part of the cultural story. Texas Highways describes Old Man's label as a portrait of Ngo's father. A separate line of rice whiskies includes Bolero and Rising Phoenix; Golden Dragon appears in the current company catalog. The Tasting Alliance's 2024 San Francisco World Spirits Competition results independently list silver medals for Old Man and Rising Phoenix. The company lists additional American Distilling Institute honors, including awards in 2026; those later accolades are company-reported rather than a complete independently checked competition record.",
+    "The product names also tell part of the cultural story. Texas Highways describes Old Man's label as a portrait of Ngo's father. A separate line of rice whiskies includes Bolero and Rising Phoenix; Golden Dragon appears in the current company catalog. The Tasting Alliance's 2024 San Francisco World Spirits Competition results independently list silver medals for Old Man and Rising Phoenix. Independent coverage of the American Distilling Institute competition names Rising Phoenix as Best New American Spirit in 2025. The Whiskey Wash's 2026 results list Golden Dragon as a gold medalist and Best of Category in rice whiskey. These are competition-specific distinctions, not an overall ranking of Texas distilleries.",
     "During an earlier visit documented by Texas Highways, the production area contained grain-handling and fermentation equipment, with vintage Vietnamese music and memorabilia in the tasting room. A tour can put those objects and the founders' heritage in context. This is a working facility, so the equipment in operation, the people available to guide a visit and what rooms can be entered may differ from a published description. Ask staff before photographing production or touching equipment.",
     "SuTi's own website advertises complimentary tours and tastings. The regular posted tasting-room schedule is Tuesday through Thursday from 1 to 6 p.m. and Friday and Saturday from noon to 5 p.m.; it lists both Sunday and Monday as closed. The operator's footer still lists 1–6 p.m. Tuesday–Saturday, while its detailed visitor section gives the shorter Friday and Saturday hours. Use the detailed schedule as a starting point and call before traveling, especially on Fridays and Saturdays. The website does not publish a guaranteed departure timetable, maximum group size, duration or detailed reservation policy. A spontaneous visit during open hours is reasonable, but call ahead for a guided tour, group visit or late arrival rather than assuming a guide is immediately available.",
     "Use the Kennedale Parkway street address, not a generic Fort Worth search result. Allow roughly 45–90 minutes as a planning estimate if a tour is available; actual length depends on staff and the day's production. Confirm wheelchair routes, seating, restrooms, rules for minors and whether non-drinking visitors may join the tour directly with SuTi. A published tasting-room schedule alone does not establish these accommodations. Bring identification if tasting and arrange a driver who will not drink.",
+    "For a shorter local outing, Kennedale's TownCenter Park at 405 Municipal Drive is a separate municipal park between City Hall and the public library. The city lists a playground, picnic tables, memorials and an 850-foot walking path; posted park hours are 6 a.m.–10 p.m. daily. The pavilion can be reserved, but the remainder of the park stays available. These are park amenities and parking arrangements, not evidence of distillery access. Visitors interested in outdoor recreation can also use our Lake Arlington fishing guide to plan a separate trip with its own access rules.",
     "For a half-day itinerary, choose a separate public attraction in Fort Worth or Arlington rather than trying to make the tasting room an all-day destination. Fort Worth Water Gardens is a contrasting civic-design stop; the Texas Defined Tarrant County guide connects Kennedale to other communities in the region. For travelers interested in where Texas goods are made, the Made in Texas directory provides a comparison with other local production businesses, including bourbon distilleries in the Hill Country. Those places have their own hours and access policies.",
     "Coverage is based on the operator's published information, state tourism material, independently reported founder and production history, and a competition results list. It is not a first-person tasting review or an official SuTi booking page. The date below records the source review, not a promise that the tasting room is open on any particular holiday or that a tour will depart on arrival."
   ],
@@ -84,6 +85,11 @@ export const sutiCraftDistilleryAuthority: Destination = {
       "question": "Can minors or wheelchair users join the tour?",
       "answer": "Specific access and minor-admission policies were not found in the current operator information. Call before visiting; tasting is restricted to people 21 and older.",
       "sourceUrl": "https://www.sutiusa.com/"
+    },
+    {
+      "question": "What else can I do in Kennedale before the distillery opens?",
+      "answer": "TownCenter Park is a separate municipal recreation stop at 405 Municipal Drive with a walking path, playground and picnic area. The city lists daily hours of 6 a.m.–10 p.m.; check its facility notices.",
+      "sourceUrl": "https://www.cityofkennedale.com/facilities/facility/details/TownCenter-Park-11"
     }
   ],
   "visitorFacts": [
@@ -120,59 +126,37 @@ export const sutiCraftDistilleryAuthority: Destination = {
     "intro": "Build a southeastern Tarrant County outing around the production visit rather than treating the distillery as a full-day attraction.",
     "nearbyAttractions": [
       {
-        "name": "Fort Worth Water Gardens",
-        "description": "Compare a working distillery with downtown Fort Worth's public landscape and architecture.",
-        "proximity": "Fort Worth",
-        "href": "/destination/fort-worth-water-gardens"
-      }
-    ],
-    "foodAndDrink": [
+        "name": "Arlington Museum of Art",
+        "description": "A separate ticketed museum with changing exhibits; check its own admission and hours.",
+        "proximity": "Arlington",
+        "href": "/destination/arlington-museum-of-art"
+      },
       {
-        "name": "Made in Texas",
-        "description": "Explore Texas manufacturers and the distinction between local production and local ingredient sourcing.",
-        "proximity": "Statewide",
-        "href": "/made-in-texas"
+        "name": "Lake Arlington",
+        "description": "Plan an independent fishing or shoreline recreation outing using verified access information.",
+        "proximity": "Arlington and Fort Worth",
+        "href": "/fishing/lakes/lake-arlington"
       }
     ],
-    "lodging": [
-      {
-        "name": "Tarrant County",
-        "description": "Choose Fort Worth or Arlington as a base for a multi-stop visit.",
-        "proximity": "Countywide",
-        "href": "/county/tarrant"
-      }
-    ],
-    "neighborhoods": [
-      {
-        "name": "Kennedale and Tarrant County",
-        "description": "Place the distillery in the county's southeastern communities.",
-        "proximity": "Local",
-        "href": "/county/tarrant"
-      }
-    ],
+    "foodAndDrink": [],
+    "lodging": [],
+    "neighborhoods": [],
     "familyStops": [
       {
-        "name": "Fort Worth Water Gardens",
-        "description": "An independent public park stop; supervise children near water and check access.",
-        "proximity": "Fort Worth",
-        "href": "/destination/fort-worth-water-gardens"
+        "name": "Kennedale TownCenter Park",
+        "description": "Separate municipal playground, walking path and picnic area near City Hall; check the city's facility notices.",
+        "proximity": "Kennedale",
+        "href": "https://www.cityofkennedale.com/facilities/facility/details/TownCenter-Park-11"
       }
     ],
-    "sideTrips": [
-      {
-        "name": "Garrison Brothers Distillery",
-        "description": "Compare the rice-spirit production story with a Hill Country bourbon operation on a separate trip.",
-        "proximity": "Hye",
-        "href": "/destination/garrison-brothers-distillery-hye"
-      }
-    ]
+    "sideTrips": []
   },
   "authorityGuide": {
     "whyItMatters": "SuTi ties Vietnamese-American heritage to present-day Texas manufacturing and regional agriculture in a way that a generic whiskey-tasting listing would miss.",
     "assessment": {
       "recommendedVisit": "45–90 minutes if a tour is available (editorial estimate)",
-      "physicalEffort": "Low",
-      "weatherExposure": "Mostly indoors",
+      "physicalEffort": "Tour walking and standing requirements unconfirmed; ask staff.",
+      "weatherExposure": "Tasting room indoors; production-tour route not verified.",
       "planningLevel": "Moderate",
       "familyFit": "Adult-focused; confirm whether minors can enter or join a tour.",
       "firstTimeValue": "Best for learning how a Vietnamese rice-spirit tradition became a Texas production business."
@@ -200,9 +184,9 @@ export const sutiCraftDistilleryAuthority: Destination = {
         "label": "Tarrant County heritage half day",
         "duration": "Half day (estimate)",
         "steps": [
-          "Plan a separate Fort Worth or Arlington attraction around the distillery's afternoon hours.",
-          "Visit SuTi if a guide is available.",
-          "Continue to a separate public attraction such as Fort Worth Water Gardens."
+          "Start with a separate public stop at Kennedale TownCenter Park or a ticketed Arlington museum.",
+          "Confirm SuTi's afternoon tour availability before departing for Kennedale Parkway.",
+          "Use the Fort Worth or Lake Arlington guide for a separate onward outing; arrange sober transportation."
         ]
       }
     ],
@@ -246,6 +230,21 @@ export const sutiCraftDistilleryAuthority: Destination = {
         "label": "USDA NRCS rice harvest photograph — Wikimedia Commons",
         "url": "https://commons.wikimedia.org/wiki/File:20200724-NRCS-LSC-0038-Rice_Harvesting.jpg",
         "scope": "Public-domain contextual image; no claim of SuTi supplier relationship."
+      },
+      {
+        "label": "Imbibe — 2025 American Distilling Institute competition results",
+        "url": "https://imbibemagazine.com/event/2025-american-distilling-institute-international-spirits-competition/",
+        "scope": "Independent reporting of Rising Phoenix's Best New American Spirit award."
+      },
+      {
+        "label": "The Whiskey Wash — 2026 ADI whiskey competition results",
+        "url": "https://thewhiskeywash.com/whiskey-awards/all-winning-whiskies-from-the-adi-international-spirits-competition-2026/",
+        "scope": "Golden Dragon gold medal and Best of Category, rice whiskey."
+      },
+      {
+        "label": "City of Kennedale — TownCenter Park",
+        "url": "https://www.cityofkennedale.com/facilities/facility/details/TownCenter-Park-11",
+        "scope": "Municipal park address, public hours, amenities and pavilion access."
       }
     ]
   }
