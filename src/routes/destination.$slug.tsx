@@ -474,7 +474,7 @@ function DestinationPage() {
   const oliveCompanyOwnerPhoto = destination.slug === "texas-hill-country-olive-co"
     && destination.hero.src === "/images/destinations/texas-hill-country-olive-co-bistro.webp";
   const museumArchivePhotoRights = destination.hero.src === "/images/heritage-center-cherokee-county-rusk-station-2004.jpg" ? imageRights : null;
-  const primaryPhotoSourceUrl = documentaryPhotoSource?.url ?? corridorHeroRights?.sourceUrl ?? devilsRiverPhotoRights?.sourceUrl ?? localStateParkPhotoRights?.fileUrl ?? commonsHeroRights?.sourceUrl ?? museumArchivePhotoRights?.acquireLicensePage ?? (oliveCompanyOwnerPhoto ? "https://texashillcountryoliveco.com/" : undefined);
+  const primaryPhotoSourceUrl = documentaryPhotoSource?.url ?? corridorHeroRights?.sourceUrl ?? devilsRiverPhotoRights?.sourceUrl ?? localStateParkPhotoRights?.fileUrl ?? commonsHeroRights?.sourceUrl ?? museumArchivePhotoRights?.acquireLicensePage ?? (destination.slug === "mount-bonnell" ? imageRights?.acquireLicensePage : undefined) ?? (oliveCompanyOwnerPhoto ? "https://texashillcountryoliveco.com/" : undefined);
   const countySlug = countyRouteSlug(destination.county);
   const countyLabel = destination.county ? countyDisplayName(destination.county) : "";
   const isChokeCanyon = destination.slug === "choke-canyon-state-park";

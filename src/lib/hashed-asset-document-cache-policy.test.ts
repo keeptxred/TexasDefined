@@ -29,7 +29,7 @@ test("football team HTML uses no-store without affecting SEO or source content",
 });
 
 test("three owner-approved attraction documents and their exact city/county inbound HTML are never cached stale", async () => {
-  for (const path of ["/destination/san-antonio-japanese-tea-garden","/destination/fort-worth-water-gardens","/destination/houston-botanic-garden","/city/san-antonio","/city/fort-worth","/city/houston","/county/bexar","/county/tarrant","/county/harris"]) {
+  for (const path of ["/destination/san-antonio-japanese-tea-garden","/destination/fort-worth-water-gardens","/destination/houston-botanic-garden","/city/san-antonio","/city/fort-worth","/city/houston","/county/bexar","/county/tarrant","/county/harris","/destination/mount-bonnell","/city/austin","/county/travis"]) {
     const result = applyHashedModuleDocumentCachePolicy(req(path), html());
     assert.equal(result.headers.get("Cache-Control"), "no-store, max-age=0", path);
     assert.equal(result.headers.get("CDN-Cache-Control"), "no-store", path);

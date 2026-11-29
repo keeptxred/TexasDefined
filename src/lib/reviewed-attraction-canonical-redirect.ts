@@ -1,4 +1,4 @@
-/** Request-time canonical consolidation for the three published, owner-approved attraction guides.
+/** Request-time canonical consolidation for the four published, owner-approved attraction guides.
  * This occurs before the TanStack SSR handler and never rewrites other destinations or non-navigation methods.
  * Tracking parameters are not separate crawlable documents; the clean page keeps its SEO metadata.
  */

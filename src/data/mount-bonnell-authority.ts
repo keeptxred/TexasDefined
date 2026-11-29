@@ -32,15 +32,15 @@ export const mountBonnellAuthority: Destination = {
   ],
   "body": [
     "Mount Bonnell is a scenic stop rather than a long-distance hike. The elevated ridge separates the view of the Colorado River reservoir from the surrounding residential streets. The view changes with direction: look northwest along Lake Austin toward the Pennybacker Bridge, then turn toward the city's skyline and hills. The park is not a lakeside swimming or boat-launch facility.",
-    "Austin's trail directory records a hiking-only route of 0.32 mile and does not identify it as ADA accessible. The main stone staircase is steep; the alternate gravel approach is also uneven and climbs quickly. Visit Austin's publications differ on the exact number of steps, so plan for roughly a hundred rather than relying on an exact count. A short distance does not mean an easy outing for someone with limited mobility.",
+    "Austin's trail directory records a hiking-only route of 0.32 mile and does not identify it as ADA accessible. The main stone staircase is steep; the alternate gravel approach is also uneven and climbs quickly. Visit Austin describes 102 steps and an alternate rocky path; plan for a steep climb rather than treating the staircase count as a measure of accessibility. A short distance does not mean an easy outing for someone with limited mobility.",
     "For a first visit, allow an editorial estimate of 30–60 minutes, including the climb, time at the pavilion and descent. Give faster walkers room to pass without leaving the established path. Shoes with traction matter on the limestone, particularly after rain. Bring water and sun protection; do not count on a drinking fountain or a visitor center.",
-    "Parking is free, but the park is embedded in a residential neighborhood and spaces are finite. Use the marked public parking area, obey signs and keep driveways clear. If the lot is full, return at a quieter time rather than creating an unsafe roadside stop. Austin Police have documented vehicle burglaries at the park; remove valuables from sight and preferably from the vehicle entirely.",
+    "Parking is free, but the park is embedded in a residential neighborhood and spaces are finite. Use the marked public parking area, obey signs and keep driveways clear. If the lot is full, return at a quieter time rather than creating an unsafe roadside stop. Austin Police included Covert Park in a 2025 park vehicle-burglary enforcement operation; lock the car and take valuables with you.",
     "The city lists daily hours from 5 a.m. to 10 p.m. Early daylight is a useful choice for cooler conditions and a less hurried visit. Sunset is popular, but bring a light for the return and leave before closing. Avoid the ridge during thunderstorms and stay back from cliff edges; supervise children closely even on a short outing.",
     "The Covert family gave the original park land to Travis County in 1939 and added land in 1957, according to the Travis County Archives. In 1967 the park passed to the City of Austin. A state historical marker followed in 1969, and the park was listed on the National Register of Historic Places in 2015. The historic park is a public landscape, not a commercial attraction requiring a ticket.",
-    "The city's history describes gatherings and entertainment on the ridge in the nineteenth century. The site has served as an outdoor meeting place for generations, well before the present reservoir and neighborhood scenery. The historical marker and federal listing are useful starting points for distinguishing documented park history from local legends.",
+    "The city's history records Maypole celebrations in the 1850s and 1860s and a cable-slide stunt in 1898. The city describes the summit as 784 feet above sea level. The site has served as an outdoor meeting place for generations, well before the present reservoir and neighborhood scenery. The historical marker and federal listing are useful starting points for distinguishing documented park history from local legends.",
     "Lake Austin is an impounded reach of the Texas Colorado River, distinct from Lady Bird Lake downtown and Lake Travis upstream. The views of the river bends explain why this short stop feels different from a waterfront walk; visitors are high above the water rather than beside it.",
     "For a west Austin half-day, combine the overlook with Mayfield Park and Nature Preserve or the Contemporary Austin's Laguna Gloria. Each operates separately; verify its hours, entry rules and mobility conditions before adding it. A downtown lake trail is a better choice for a longer, flatter waterfront walk than trying to stretch Mount Bonnell into an all-day hike.",
-    "The photographs show the landscape in 2008 and 2014, not a real-time view of foliage, railings, path maintenance or current access. Check city information and posted signs for temporary restrictions before leaving."
+    "The photographs show the landscape in 2008 and the historical marker in 2012, not a real-time view of foliage, railings, path maintenance or current access. Check city information and posted signs for temporary restrictions before leaving."
   ],
   "managingAuthority": "Austin Parks and Recreation",
   "officialUrl": "https://www.austintexas.gov/parks/programs/historic-austin-parks",
@@ -177,14 +177,14 @@ export const mountBonnellAuthority: Destination = {
   "gallery": [
     {
       "image": {
-        "src": "https://commons.wikimedia.org/wiki/Special:Redirect/file/A_view_of_Lake_Austin_from_Mount_Bonnell%2C_above_Austin%2C_Texas_LCCN2014632038.tif?width=1280",
-        "alt": "Lake Austin and wooded residential hills from Mount Bonnell in April 2014",
-        "width": 1280,
-        "height": 854,
-        "credit": "Carol M. Highsmith · The Lyda Hill Texas Collection, Library of Congress Prints and Photographs Division · no known restrictions on publication · public domain · web-sized derivative"
+        "src": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Mount_Bonnell%2C_Austin%2C_Texas_Historical_Marker_(8465061347).jpg?width=960",
+        "alt": "1969 Texas historical marker at Mount Bonnell, photographed in 2012",
+        "width": 960,
+        "height": 1440,
+        "credit": "Nicolas Henderson · Wikimedia Commons · CC BY 2.0 · https://creativecommons.org/licenses/by/2.0/ · resized for web"
       },
-      "caption": "Carol M. Highsmith's April 16, 2014 photograph of the Lake Austin landscape; not a current access report.",
-      "sourceUrl": "https://www.loc.gov/item/2014632038/"
+      "caption": "The 1969 historical marker photographed September 2, 2012. Its historical accounts and legends should be read in their period context.",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mount_Bonnell,_Austin,_Texas_Historical_Marker_(8465061347).jpg"
     }
   ]
 };
