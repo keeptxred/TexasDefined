@@ -15,7 +15,7 @@ const records: MajorEventAuthorityRecord[] = [
     venue: "Marfa",
     officialUrl: "https://visitmarfa.com/events/39th-annual-marfa-lights-festival",
     sourceCheckedAt: "2026-10-21",
-    whyItMatters: "The 39th Annual Marfa Lights Festival gives travelers an organizer-confirmed Labor Day weekend reason to build a West Texas trip around Marfa, with three days of music, food, vendors and entertainment in one of the Big Bend region's best-known small towns.",
+    whyItMatters: "Visit Marfa listed music, food, vendors and entertainment for the 39th Annual Marfa Lights Festival, which ran September 4–6, 2026. The festival anchors a West Texas trip around one of the Big Bend region's best-known small towns.",
     quickFacts: [
       { label: "Last confirmed festival", value: "September 4–6, 2026 (39th annual, completed)" },
       { label: "Host town", value: "Marfa, Presidio County" },
