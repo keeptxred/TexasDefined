@@ -53,6 +53,16 @@ export interface DiscoveryBookingOffer {
   lastVerifiedAt: string;
 }
 
+/** Recorded evidence of a completed entity and search-intent review. A
+ * format-valid reference is not itself proof; the protected ledger and
+ * editorial review are responsible for inspecting the actual evidence. */
+export interface DiscoveryDuplicateReview {
+  canonicalPath: string;
+  checkedAt: string;
+  evidenceUrl: string;
+  decision: "new-canonical" | "reuse-existing" | "hold";
+  checks: Record<"repositoryCatalog" | "remoteCatalog" | "articleAndLodgingInventory" | "redirectHistory" | "productionRoutes" | "productionSitemaps" | "intentOverlap", "reviewed" | "unavailable">;
+}
 export interface DiscoveryEntity {
   id: string; // stable TexasDefined-owned ID, not Viator productCode
   kind: DiscoveryKind;
@@ -72,6 +82,7 @@ export interface DiscoveryEntity {
   /** No supplier-discovered new page can publish without owner's decision. */
   discoveryOrigin?: "independent-editorial" | "supplier-candidate";
   ownerApproval?: EditorialOwnerApproval;
+  duplicateReview?: DiscoveryDuplicateReview;
 }
 
 export interface SourceCandidate {
@@ -135,6 +146,23 @@ export function hasRecordedOwnerApproval(approval: EditorialOwnerApproval | unde
   }
 }
 
+export function hasClearedDuplicateReview(review: DiscoveryDuplicateReview | undefined, canonicalPath: string | undefined): boolean {
+  if (!review || !canonicalPath || review.canonicalPath !== canonicalPath ||
+      !["new-canonical", "reuse-existing"].includes(review.decision) || !isoDate(review.checkedAt)) return false;
+  const required = ["repositoryCatalog", "remoteCatalog", "articleAndLodgingInventory", "redirectHistory", "productionRoutes", "productionSitemaps", "intentOverlap"] as const;
+  if (!required.every(key => review.checks?.[key] === "reviewed")) return false;
+  try {
+    const url = new URL(review.evidenceUrl);
+    const [owner, repository, kind, id, extra, ...rest] = url.pathname.split("/").filter(Boolean);
+    // Repository ownership is verified in the protected evidence ledger.
+    // Runtime only validates reference shape, consistent with owner approval.
+    return url.protocol === "https:" && url.hostname === "github.com" && !url.username && !url.password &&
+      Boolean(owner) && repository === "TexasDefined" &&
+      ((kind === "actions" && id === "runs" && /^\d+$/.test(extra ?? "") && rest.length === 0) ||
+       (kind === "issues" && id === "6380" && !extra && rest.length === 0 && /^#issuecomment-\d+$/.test(url.hash)));
+  } catch { return false; }
+}
+
 /** Indexability cannot be earned merely by a valid affiliate link. */
 export function mayIndexDiscoveryEntity(entity: DiscoveryEntity) {
   if (entity.status !== "published" || !entity.qualityApproved || !entity.editorialOriginal ||
@@ -142,6 +170,9 @@ export function mayIndexDiscoveryEntity(entity: DiscoveryEntity) {
   if (!entity.evidence.some((e) =>
     (e.official || e.provider === "texasdefined") && e.purpose === "editorial" &&
     isoDate(e.checkedAt) && trustedHttpUrl(e.url))) return false;
+  // Previously published legacy entities without a discovery origin retain their existing contract.
+  // Every explicitly classified discovery origin must carry completed duplicate review.
+  if (entity.discoveryOrigin && !hasClearedDuplicateReview(entity.duplicateReview, entity.canonicalPath)) return false;
   if (entity.discoveryOrigin === "supplier-candidate") {
     if (!hasRecordedOwnerApproval(entity.ownerApproval)) return false;
     if (!entity.evidence.some((e) => e.official && e.provider !== "viator" &&

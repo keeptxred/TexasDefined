@@ -63,6 +63,37 @@ assistant must actively bring a small, fully researched batch to the user
 in ChatGPT and ask for approval before publishing new source-discovered
 indexable authority pages.
 
+
+## Mandatory duplicate and canonical review before every publication batch
+
+Before a new attraction, event, experience or related editorial page is released,
+record a disposition in `ops/editorial/discovery-duplicate-review-ledger.json`.
+Owner approval is necessary but not sufficient. Review entity aliases, alternate
+names, address/official identity, and search intent across static repository
+catalogs, remote Explore and article/lodging inventories, redirect/slug history,
+production route variants across relevant route families, and all applicable
+XML sitemaps. Check related unpublished drafts too. An empty remote table or a
+404 on one proposed path does not prove absence. Record dated evidence with
+the actual successful checks, candidate paths and resolution rationale. If a
+check is inaccessible or inconclusive, keep the decision at `hold`.
+
+Use `reuse-existing` for an equivalent existing canonical; enhance that page
+instead of publishing a second one. Use `new-canonical` only for a genuinely
+distinct page. Consolidate overlapping drafts, redirect actual duplicate
+published aliases (not unrelated mentions), and preserve distinct broader
+species/history/collection intents with contextual links. Never create an
+alias redirect without confirming the existing URL's ownership and intent.
+After release, verify a self-canonical indexable 200, permanent alias behavior
+where applicable, exactly one canonical sitemap location and reciprocal links.
+No supplier records or copied supplier content in the ledger.
+
+The protected unified discovery validator runs the duplicate-review contract,
+including reviewed-attraction records and new supplier ledger entries.
+Other discovery-derived article/event/experience publication paths must
+also use this editorial procedure; extending automated enforcement to
+additional publishing entry points is required before they are used for a new
+batch. Do not treat a ledger's format validation as proof that research occurred.
+
 ## Existing approved pages and emergency fixes
 
 Improvements to a previously approved guide (current official date,
