@@ -42,7 +42,64 @@ function verifyAnchor(html, partner, expected) {
   evidence.push({ partner, href, inspectedOnly: true });
 }
 
+async function verifySchoolDisclosure() {
+  const schoolPath = '/article/texas-school-districts-explained';
+  const school = await read(schoolPath);
+  // This visitor-only rail is React.lazy with a null SSR Suspense fallback.
+  // A raw HTML absence is not proof that its browser-rendered link is missing.
+  // Keep the raw response non-affiliate check, then verify the real client DOM.
+  assert.ok(!school.includes('click-101876465-17106455') && !school.includes('data-commercial-partner="really-good-stuff"'), 'Expired RGS relationship must remain non-affiliate in SSR');
+  const { createRequire } = await import('node:module');
+  const { chromium } = createRequire(import.meta.url)(
+    process.env.PLAYWRIGHT_CORE_PATH || '/tmp/texasdefined-wp-qa/node_modules/playwright-core',
+  );
+  const browser = await chromium.launch({
+    headless: true,
+    executablePath: process.env.CHROME_BIN || '/usr/bin/google-chrome',
+    args: ['--no-sandbox', '--disable-dev-shm-usage'],
+  });
+  try {
+    const page = await browser.newPage();
+    const schoolUrl = new URL(schoolPath, origin);
+    schoolUrl.searchParams.set('td_cj_verify', process.env.GITHUB_SHA || 'manual');
+    const navigation = await page.goto(schoolUrl.href, { waitUntil: 'domcontentloaded', timeout: 45000 });
+    assert.equal(navigation?.status(), 200, 'School article browser HTTP status');
+    // Wait for the actual lazy-rendered partner module, not an unrelated
+    // editorial link that may already be visible before hydration finishes.
+    const module = page.locator('aside[aria-labelledby="school-supplies-heading"]');
+    try {
+      await module.waitFor({ state: 'visible', timeout: 30000 });
+      const retailer = module.locator('a[href="https://www.reallygoodstuff.com/"]');
+      await retailer.waitFor({ state: 'visible', timeout: 30000 });
+      const disclosure = module.getByText('TexasDefined does not earn an affiliate commission from this link', { exact: false });
+      await disclosure.waitFor({ state: 'visible', timeout: 30000 });
+      assert.equal(await module.count(), 1, 'Exactly one school supply module');
+      assert.equal(await retailer.count(), 1, 'Exactly one direct editorial retailer link');
+      assert.ok((await disclosure.innerText()).includes('TexasDefined does not earn an affiliate commission from this link'), 'Non-affiliate disclosure must render in Chrome');
+      assert.equal(await retailer.getAttribute('rel'), 'noopener noreferrer', 'Direct link must not carry sponsored or tracking rel');
+    } catch (error) {
+      evidence.push({
+        path: schoolPath, schoolModuleCount: await module.count(),
+        matchingRetailerLinks: await page.locator('a[href="https://www.reallygoodstuff.com/"]').count(),
+        visibleModuleText: (await module.first().innerText({ timeout: 1000 }).catch(() => '')).slice(0, 2000),
+        error: String(error), affiliateClicksGenerated: 0,
+      });
+      throw error;
+    }
+    const markup = await page.content();
+    assert.ok(!markup.includes('click-101876465-17106455') && !markup.includes('data-commercial-partner="really-good-stuff"'), 'Expired RGS relationship must remain non-affiliate in browser DOM');
+    evidence.push({ path: schoolPath, browserRendered: true, nonAffiliate: true, retailer: 'https://www.reallygoodstuff.com/', affiliateClicksGenerated: 0 });
+  } finally {
+    await browser.close();
+  }
+}
+
 try {
+  if (process.argv.includes('--school-only')) {
+    await verifySchoolDisclosure();
+    passed = true;
+    console.log('School-supply production disclosure PASS (no affiliate clicks).');
+  } else {
   const source = await read('/stay-affiliate-options.js');
   const expectedSource = readFileSync('public/stay-affiliate-options.js', 'utf8');
   const hash = value => createHash('sha256').update(value.replace(/\r\n/g, '\n')).digest('hex');
@@ -65,38 +122,7 @@ try {
   const roadTrips = '/explore/road-trips';
   verifyAnchor(await read(roadTrips), 'booking.com', expectedCjAccountClick('booking.com', roadTrips));
   for (const path of ['/gaming/latency', '/gaming/why-dallas-matters-online-gaming']) verifyAnchor(await read(path), 'gearup', expectedCjAccountClick('gearup-17255582', path));
-  const schoolPath = '/article/texas-school-districts-explained';
-  const school = await read(schoolPath);
-  // This visitor-only rail is React.lazy with a null SSR Suspense fallback.
-  // A raw HTML absence is not proof that its browser-rendered link is missing.
-  // Keep the raw response non-affiliate check, then verify the real client DOM.
-  assert.ok(!school.includes('click-101876465-17106455') && !school.includes('data-commercial-partner="really-good-stuff"'), 'Expired RGS relationship must remain non-affiliate in SSR');
-  const { createRequire } = await import('node:module');
-  const { chromium } = createRequire(import.meta.url)(
-    process.env.PLAYWRIGHT_CORE_PATH || '/tmp/texasdefined-wp-qa/node_modules/playwright-core',
-  );
-  const browser = await chromium.launch({
-    headless: true,
-    executablePath: process.env.CHROME_BIN || '/usr/bin/google-chrome',
-    args: ['--no-sandbox', '--disable-dev-shm-usage'],
-  });
-  try {
-    const page = await browser.newPage();
-    const schoolUrl = new URL(schoolPath, origin);
-    schoolUrl.searchParams.set('td_cj_verify', process.env.GITHUB_SHA || 'manual');
-    const navigation = await page.goto(schoolUrl.href, { waitUntil: 'domcontentloaded', timeout: 45000 });
-    assert.equal(navigation?.status(), 200, 'School article browser HTTP status');
-    const retailer = page.locator('a[href="https://www.reallygoodstuff.com/"]');
-    await retailer.first().waitFor({ state: 'visible', timeout: 20000 });
-    assert.ok((await retailer.count()) > 0, 'Direct editorial retailer link must render in Chrome');
-    const rendered = await page.locator('body').innerText();
-    assert.ok(rendered.includes('TexasDefined does not earn an affiliate commission from this link'), 'Non-affiliate disclosure must render in Chrome');
-    const markup = await page.content();
-    assert.ok(!markup.includes('click-101876465-17106455') && !markup.includes('data-commercial-partner="really-good-stuff"'), 'Expired RGS relationship must remain non-affiliate in browser DOM');
-    evidence.push({ path: schoolPath, browserRendered: true, nonAffiliate: true, retailer: 'https://www.reallygoodstuff.com/', affiliateClicksGenerated: 0 });
-  } finally {
-    await browser.close();
-  }
+  await verifySchoolDisclosure();
   // Match the first actual governed Kings Camo hub card (lightweight shirts),
   // not an unused general-shop creative. Never click advertiser redirects.
   // Check only first-party SSR HTML; do not follow CJ redirects or generate paid clicks.
@@ -114,6 +140,7 @@ try {
   assert.equal(hash(angi), hash(readFileSync('public/angi-home-services.js', 'utf8')), 'Angi production code must match its verified service-specific registry');
   passed = true;
   console.log('CJ account production PASS: exact source, advertiser-specific links, destinations, SIDs and expired relationship fallback. No affiliate redirects were requested.');
+  }
 } finally {
   mkdirSync('.artifacts', { recursive: true });
   writeFileSync('.artifacts/cj-account-production.json', JSON.stringify({ passed, revision: process.env.GITHUB_SHA, checkedAt: new Date().toISOString(), affiliateClicksGenerated: 0, evidence }, null, 2));
