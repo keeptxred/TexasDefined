@@ -5,7 +5,8 @@
 export const REVIEWED_ATTRACTION_CANONICAL_PATHS = [
   "/destination/san-antonio-japanese-tea-garden",
   "/destination/fort-worth-water-gardens",
-  "/destination/houston-botanic-garden"
+  "/destination/houston-botanic-garden",
+  "/destination/mount-bonnell"
 ] as const;
 const canonicalPaths = new Set<string>(REVIEWED_ATTRACTION_CANONICAL_PATHS);
 

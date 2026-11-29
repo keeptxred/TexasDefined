@@ -13,6 +13,7 @@ const commonsRights = [
 ] as const;
 
 const REVIEWED_ATTRACTION_IMAGE_RIGHTS = [
+  { file: "Mount_Bonnell_2008.jpg", creator: "Leaflet", license: "https://commons.wikimedia.org/wiki/File:Mount_Bonnell_2008.jpg#Licensing", copyrightNotice: "Public domain dedication by Leaflet; no copyright claim" },
   { file: "Locomotive_125_Texas_State_Railroad_2024.jpg", creator: "Larry D. Moore", license: "https://creativecommons.org/licenses/by/4.0/", copyrightNotice: "© 2024 Larry D. Moore" },
   { file: "Southern_Pine_Lumber_Co._No._28_at_Rusk_station_on_the_Texas_State_Rail_Road_-_October_2004.jpg", creator: "gnomonic", license: "https://creativecommons.org/licenses/by/2.0/", copyrightNotice: "© gnomonic" },
   { file: "San_Antonio_Japanese_Tea_Garden_2022.jpg", creator: "Jouaienttoi", license: "https://creativecommons.org/licenses/by-sa/4.0/", copyrightNotice: "© Jouaienttoi" },

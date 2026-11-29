@@ -466,7 +466,7 @@ const profiles: Record<string, CityAuthorityProfile> = {
       freeThings: [
         { title: 'Texas State Capitol grounds', summary: 'Explore the grounds and public civic setting; confirm current tour and building-access procedures before visiting.', href: '/destination/texas-state-capitol' },
         { title: 'Ann and Roy Butler Hike-and-Bike Trail', summary: 'Walk or bike the public Lady Bird Lake trail for skyline and waterfront views.' },
-        { title: 'Mount Bonnell overlook', summary: 'A short climb reaches a classic public overlook above the Colorado River and west Austin.' },
+        { title: 'Mount Bonnell overlook', summary: 'A short, steep climb reaches a free historic overlook above Lake Austin; the trail is not ADA accessible.', href: '/destination/mount-bonnell' },
       ],
       family: [
         { title: 'Zilker + Barton Springs area', summary: 'Build a family outdoor day around the park, trail and swimming-area corridor, with heat and water-safety planning in warmer months.' },
