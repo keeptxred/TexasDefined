@@ -671,7 +671,7 @@
     // The two booking integrations share one real panel on this historic-site
     // route. Move the original Expedia button (including its existing click
     // handler), NOT a clone or new unaudited affiliate link.
-    if (window.location.pathname.replace(/\/+$/, "") !== "/destination/fort-mckavett") return;
+    if (!["/destination/fort-mckavett", "/destination/mount-bonnell"].includes(window.location.pathname.replace(/\/+$/, ""))) return;
     const panel = choice.querySelector(".td-stay-affiliate-panel");
     const actions = panel?.querySelector(".td-stay-affiliate-actions");
     const vrbo = Array.from(actions?.querySelectorAll("a") || [])

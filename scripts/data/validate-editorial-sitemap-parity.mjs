@@ -29,8 +29,8 @@ assert.ok(hbgReview.body.some((paragraph) => paragraph.includes("Museums for All
 assert.ok(hbgReview.visitorFaqs.some((faq) => faq.sourceUrl === "https://hbg.gardenexplorer.org/" && /plant/i.test(faq.question)),
   "Houston guide must provide actionable official plant-collection search instead of generalized copy");
 const routeCopy = read("src/routes/destination.$slug.tsx");
-assert.ok(routeCopy.includes('!isReviewedAttraction && <section aria-labelledby="destination-research-sources"'),
-  "Exactly three reviewed attractions must omit duplicate citation panels while keeping dated authority source list");
+assert.ok(routeCopy.includes('!isReviewedAttraction && destination.slug !== "mount-bonnell" && <section aria-labelledby="destination-research-sources"'),
+  "Three reviewed attractions and Mount Bonnell must omit duplicate citation panels while keeping the dated authority source list");
 const fortWorth = reviewedRecords.find((item) => item.slug === "fort-worth-water-gardens");
 const visitorBureau = "https://www.fortworth.com/things-to-do/attractions/fort-worth-water-gardens/";
 const freeAdmission = fortWorth.visitorFacts.find((fact) => fact.topic === "admission");
