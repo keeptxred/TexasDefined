@@ -140,7 +140,7 @@ const records: MajorEventAuthorityRecord[] = [
     planningSections: [
       {
         title: "Do not confuse the January ball with the February festival",
-        body: "Krewe of Hebe lists the ticketed Queen Mab Ball for January 23; the T-Shirt & Poster Party for Sunday, January 31, 5–7 p.m. at Jefferson Fire Hall, across from the Transportation Building; and the main Mardi Gras Upriver celebration for February 5–7. These are different gatherings with different venues and access expectations; attending a public downtown parade does not imply ball admission."
+        body: "Krewe of Hebe lists the ticketed Queen Mab Ball for January 23 at the Jefferson Convention and Visitors Bureau, 305 East Austin Street; the T-Shirt & Poster Party for Sunday, January 31, 5–7 p.m. at Jefferson Fire Hall, across from the Transportation Building; and the main Mardi Gras Upriver celebration for February 5–7. These are different gatherings with different venues and access expectations; attending a public downtown parade does not imply ball admission."
       },
       {
         title: "Make the historic district your base",
