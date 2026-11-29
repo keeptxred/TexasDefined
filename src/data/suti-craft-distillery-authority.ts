@@ -23,7 +23,7 @@ export const sutiCraftDistilleryAuthority: Destination = {
     "credit": "Lance Cheung / USDA NRCS · public domain · Texas rice harvest near El Campo, 2020; not the distillery or a verified SuTi supplier"
   },
   "bestSeason": "Year-round during posted tasting-room hours; call before holiday or special trips.",
-  "entryNote": "Free tastings and tours advertised by SuTi. Tuesday–Thursday 1–6 p.m.; Friday–Saturday noon–5 p.m.; Sunday–Monday closed. Confirm tour timing and group arrangements at 817-330-3976. Alcohol service is for adults 21 and older.",
+  "entryNote": "Free tastings and tours advertised by SuTi. Tuesday–Thursday 1–6 p.m.; Friday–Saturday noon–5 p.m.; Sunday–Monday closed. The site's footer lists 1–6 p.m. Tuesday–Saturday, conflicting with its detailed Friday–Saturday hours; confirm before travel. Confirm tour timing and group arrangements at 817-330-3976. Alcohol service is for adults 21 and older.",
   "highlights": [
     "Vietnamese rice spirit rượu đế and rice whisky made in Kennedale",
     "Founders Suy Dinh and Tien Ngo opened the distillery in 2020",
@@ -38,7 +38,7 @@ export const sutiCraftDistilleryAuthority: Destination = {
     "Texas Highways reported in 2024 that the Lion 45 rice spirit used long-grain rice grown in Southeast Texas, while Old Man used the aromatic Jazzman variety developed at Louisiana State University. Travel Texas also identifies a Texas-grown grain and a Louisiana-grown grain in the two rượu đế offerings. That distinction is important: the products are made in Kennedale, but not all their grain is necessarily Texas-grown. A USDA photograph of a rice harvest near El Campo illustrates the regional crop, not SuTi's actual supplier or property.",
     "The product names also tell part of the cultural story. Texas Highways describes Old Man's label as a portrait of Ngo's father. A separate line of rice whiskies includes Bolero and Rising Phoenix; Golden Dragon appears in the current company catalog. The Tasting Alliance's 2024 San Francisco World Spirits Competition results independently list silver medals for Old Man and Rising Phoenix. The company lists additional American Distilling Institute honors, including awards in 2026; those later accolades are company-reported rather than a complete independently checked competition record.",
     "During an earlier visit documented by Texas Highways, the production area contained grain-handling and fermentation equipment, with vintage Vietnamese music and memorabilia in the tasting room. A tour can put those objects and the founders' heritage in context. This is a working facility, so the equipment in operation, the people available to guide a visit and what rooms can be entered may differ from a published description. Ask staff before photographing production or touching equipment.",
-    "SuTi's own website advertises complimentary tours and tastings. The regular posted tasting-room schedule is Tuesday through Thursday from 1 to 6 p.m. and Friday and Saturday from noon to 5 p.m.; it lists both Sunday and Monday as closed. Older tourism listings show different hours, so use the operator's current schedule. The website does not publish a guaranteed departure timetable, maximum group size, duration or detailed reservation policy. A spontaneous visit during open hours is reasonable, but call ahead for a guided tour, group visit or late arrival rather than assuming a guide is immediately available.",
+    "SuTi's own website advertises complimentary tours and tastings. The regular posted tasting-room schedule is Tuesday through Thursday from 1 to 6 p.m. and Friday and Saturday from noon to 5 p.m.; it lists both Sunday and Monday as closed. The operator's footer still lists 1–6 p.m. Tuesday–Saturday, while its detailed visitor section gives the shorter Friday and Saturday hours. Use the detailed schedule as a starting point and call before traveling, especially on Fridays and Saturdays. The website does not publish a guaranteed departure timetable, maximum group size, duration or detailed reservation policy. A spontaneous visit during open hours is reasonable, but call ahead for a guided tour, group visit or late arrival rather than assuming a guide is immediately available.",
     "Use the Kennedale Parkway street address, not a generic Fort Worth search result. Allow roughly 45–90 minutes as a planning estimate if a tour is available; actual length depends on staff and the day's production. Confirm wheelchair routes, seating, restrooms, rules for minors and whether non-drinking visitors may join the tour directly with SuTi. A published tasting-room schedule alone does not establish these accommodations. Bring identification if tasting and arrange a driver who will not drink.",
     "For a half-day itinerary, choose a separate public attraction in Fort Worth or Arlington rather than trying to make the tasting room an all-day destination. Fort Worth Water Gardens is a contrasting civic-design stop; the Texas Defined Tarrant County guide connects Kennedale to other communities in the region. For travelers interested in where Texas goods are made, the Made in Texas directory provides a comparison with other local production businesses, including bourbon distilleries in the Hill Country. Those places have their own hours and access policies.",
     "Coverage is based on the operator's published information, state tourism material, independently reported founder and production history, and a competition results list. It is not a first-person tasting review or an official SuTi booking page. The date below records the source review, not a promise that the tasting room is open on any particular holiday or that a tour will depart on arrival."
@@ -57,7 +57,7 @@ export const sutiCraftDistilleryAuthority: Destination = {
     },
     {
       "question": "What are SuTi's tasting-room hours?",
-      "answer": "Tuesday–Thursday 1–6 p.m.; Friday–Saturday noon–5 p.m.; closed Sunday and Monday. Check holiday changes directly.",
+      "answer": "The detailed visitor section lists Tuesday–Thursday 1–6 p.m. and Friday–Saturday noon–5 p.m.; Sunday and Monday closed. The site footer gives different Friday–Saturday hours, so confirm directly before traveling.",
       "sourceUrl": "https://www.sutiusa.com/"
     },
     {
@@ -78,7 +78,7 @@ export const sutiCraftDistilleryAuthority: Destination = {
     {
       "question": "Is all the rice grown in Texas?",
       "answer": "No blanket Texas-origin claim is supported. Reporting identifies Southeast Texas long-grain rice for Lion 45 and a Louisiana-developed aromatic variety for Old Man.",
-      "sourceUrl": "https://www.traveltexas.com/articles/post/texas-distillery-tours/"
+      "sourceUrl": "https://texashighways.com/food-drink/the-new-north-texas-distillery-resurrecting-a-vietnamese-spirit/"
     },
     {
       "question": "Can minors or wheelchair users join the tour?",
@@ -90,7 +90,7 @@ export const sutiCraftDistilleryAuthority: Destination = {
     {
       "topic": "hours",
       "label": "Tasting room",
-      "detail": "Tue–Thu 1–6 p.m.; Fri–Sat noon–5 p.m.; Sun–Mon closed.",
+      "detail": "Detailed visitor section: Tue–Thu 1–6 p.m.; Fri–Sat noon–5 p.m.; Sun–Mon closed. Footer conflicts for Fri–Sat; call to confirm.",
       "sourceUrl": "https://www.sutiusa.com/",
       "checkedAt": "2026-11-29"
     },
