@@ -1,0 +1,32 @@
+name: Austin editorial review read-only evidence
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/austin-owner-review-evidence.yml'
+      - 'scripts/ci/probe-austin-owner-review.mjs'
+      - 'ops/editorial/owner-review-batch-austin-20261129/**'
+permissions:
+  contents: read
+jobs:
+  review:
+    if: github.event.pull_request.number == 7912 && github.event.pull_request.draft == true && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --check scripts/ci/probe-austin-owner-review.mjs
+      - run: node scripts/ci/probe-austin-owner-review.mjs
+      - name: Preserve research-only evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: austin-owner-review-evidence-${{ github.run_id }}
+          path: artifacts/austin-owner-review/
+          retention-days: 30
+          if-no-files-found: warn
