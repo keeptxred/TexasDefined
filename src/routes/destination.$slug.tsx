@@ -548,11 +548,11 @@ function DestinationPage() {
     {isReviewedAttraction && imageRights && (
       <div data-attraction-photo-credit className="border-b border-border bg-surface py-3 text-sm leading-6 text-muted-foreground">
         <Container>
-          <span>Photo: {imageRights.creator.name}. </span>
+          <span>Photo: {imageRights.creator.name} · resized for web. </span>
           <a href={imageRights.acquireLicensePage} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 break-words">Original photograph and attribution</a>
           <span aria-hidden="true"> · </span>
           <a href={imageRights.license} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">
-            {imageRights.license.includes("/zero/") ? "CC0 1.0 dedication" : "CC BY-SA 4.0 license"}
+            {imageRights.license.includes("/zero/") ? "CC0 1.0 dedication" : imageRights.license.includes("/licenses/by-sa/4.0/") ? "CC BY-SA 4.0 license" : imageRights.license.includes("/licenses/by/4.0/") ? "CC BY 4.0 license" : "Public domain and reuse terms"}
           </a>
         </Container>
       </div>
