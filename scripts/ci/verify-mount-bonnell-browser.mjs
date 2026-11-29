@@ -1,0 +1,68 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { mkdir, writeFile } from 'node:fs/promises';
+import { createRequire } from 'node:module';
+const require=createRequire(import.meta.url);
+const {chromium}=require(process.env.PLAYWRIGHT_CORE_PATH || '/tmp/texasdefined-wp-qa/node_modules/playwright-core');
+const record=JSON.parse(readFileSync('src/data/mount-bonnell-authority.ts','utf8').split('export const mountBonnellAuthority: Destination = ')[1].trim().replace(/;$/,''));
+const origin='https://texasdefined.com';
+const path='/destination/'+record.slug, canonical=origin+path;
+const out='artifacts/mount-bonnell-live';
+await mkdir(out,{recursive:true});
+const evidence={sourceSha:process.env.GITHUB_SHA || null,expectedRecordDate:record.sourceCheckedAt,checks:[],viewports:[]};
+const agent={'user-agent':'TexasDefined-AuthorityReview/1.0','cache-control':'no-cache'};
+async function get(url,opts={}){return fetch(url,{headers:agent,signal:AbortSignal.timeout(25000),...opts});}
+const browser=await chromium.launch({headless:true,executablePath:process.env.CHROME_BIN||'/usr/bin/google-chrome',args:['--no-sandbox','--disable-dev-shm-usage']});
+try{
+ const res=await get(canonical,{redirect:'manual'});assert.equal(res.status,200,'canonical HTTP');assert.ok(!/noindex/i.test(res.headers.get('x-robots-tag')||''),'HTTP robots');
+ const html=await res.text();assert.match(html,/Mount Bonnell/i);evidence.checks.push({name:'canonical SSR',status:res.status});
+ for(const suffix of ['?utm_source=authority-review','/']){
+  const redirect=await get(canonical+suffix,{redirect:'manual'});
+  assert.equal(redirect.status,301,'canonical redirect '+suffix);assert.equal(redirect.headers.get('location'),canonical);
+ }
+ const sitemap=await get(origin+'/sitemap-explore.xml');assert.equal(sitemap.status,200);
+ const xml=await sitemap.text(),entries=[...xml.matchAll(/<url\b[^>]*>[\s\S]*?<\/url>/g)].map(m=>m[0]).filter(row=>row.includes('<loc>'+canonical+'</loc>'));
+ assert.equal(entries.length,1,'exactly one canonical sitemap row');
+ assert.ok(entries[0].includes('<lastmod>'+record.updatedAt+'</lastmod>'),'truthful sitemap lastmod');
+ evidence.checks.push({name:'canonical redirects and sitemap',lastmod:record.updatedAt});
+ for(const viewport of [{width:1365,height:864,label:'desktop'},{width:390,height:844,label:'mobile'},{width:320,height:740,label:'narrow-mobile'}]){
+  const context=await browser.newContext({viewport:{width:viewport.width,height:viewport.height},deviceScaleFactor:1,isMobile:viewport.width<500,hasTouch:viewport.width<500});
+  try{
+   await context.route(/(?:google-analytics|googletagmanager|connect\.facebook\.net|facebook\.com\/tr|\/api\/analytics|\/api\/track)/i,r=>r.abort());
+   const page=await context.newPage(), errors=[];
+   page.on('pageerror',e=>errors.push(String(e)));
+   const response=await page.goto(canonical,{waitUntil:'domcontentloaded',timeout:45000});assert.equal(response?.status(),200);
+   await page.locator('h1').filter({hasText:'Mount Bonnell'}).waitFor({state:'visible',timeout:25000});
+   await page.waitForFunction(alt=>[...document.images].some(i=>i.alt===alt&&i.complete&&i.naturalWidth>400&&i.naturalHeight>300),record.hero.alt,{timeout:25000});
+   await page.waitForFunction(urls=>urls.every(url=>[...document.querySelectorAll('a[href]')].some(a=>a.href===url)),record.authorityGuide.sources.map(s=>s.url),{timeout:25000});
+   const marker=page.getByAltText(record.gallery[0].image.alt,{exact:true});await marker.scrollIntoViewIfNeeded();
+   await page.waitForFunction(alt=>[...document.images].some(i=>i.alt===alt&&i.complete&&i.naturalWidth>300&&i.naturalHeight>300),record.gallery[0].image.alt,{timeout:25000});
+   const facts=await page.evaluate(({heroAlt,markerAlt,canonical})=>{
+    const nodes=[];for(const tag of document.querySelectorAll('script[type="application/ld+json"]')){try{const parsed=JSON.parse(tag.textContent);nodes.push(...(parsed['@graph']||[parsed]));}catch{}}
+    const attraction=nodes.find(n=>[n['@type']].flat().includes('TouristAttraction')&&(n.url===canonical||String(n['@id']).startsWith(canonical+'#')));
+    const images=[heroAlt,markerAlt].map(alt=>{const i=[...document.images].find(n=>n.alt===alt);return {alt,width:i?.naturalWidth||0,height:i?.naturalHeight||0,src:i?.currentSrc||''};});
+    return {canonical:document.querySelector('link[rel="canonical"]')?.href,robots:document.querySelector('meta[name="robots"]')?.content||'',title:document.title,h1s:[...document.querySelectorAll('h1')].map(n=>n.textContent.trim()),overflow:Math.max(0,document.documentElement.scrollWidth-innerWidth),attraction:attraction?{name:attraction.name,geo:attraction.geo,address:attraction.address,image:attraction.image}:null,images,links:[...document.querySelectorAll('a[href]')].map(a=>a.href),text:document.body.innerText};
+   },{heroAlt:record.hero.alt,markerAlt:record.gallery[0].image.alt,canonical});
+   assert.equal(facts.canonical,canonical);assert.ok(!/noindex/i.test(facts.robots));assert.match(facts.title,/Mount Bonnell/i);
+   assert.equal(facts.h1s.length,1);assert.match(facts.h1s[0],/Mount Bonnell/i);assert.ok(facts.overflow<=2,'horizontal overflow '+facts.overflow);
+   assert.ok(facts.attraction?.name?.includes('Mount Bonnell'),'TouristAttraction JSON-LD');
+   assert.ok(facts.attraction.geo?.latitude&&facts.attraction.geo?.longitude,'schema coordinates');
+   for(const im of facts.images)assert.ok(im.width>300&&im.height>300,'image not delivered '+im.alt);
+   assert.ok(facts.text.includes('Leaflet'),'hero credit');assert.ok(facts.text.includes('Nicolas Henderson'),'marker credit');
+   assert.ok(facts.links.includes(record.gallery[0].sourceUrl),'exact marker file link');
+   assert.ok(facts.links.includes('https://commons.wikimedia.org/wiki/File:Mount_Bonnell_2008.jpg'),'exact hero source link');
+   for(const target of ['/city/austin','/county/travis','/explore/near/austin'])assert.ok(facts.links.includes(origin+target),'outbound '+target);
+   assert.ok(facts.text.includes('0.32'),'verified trail detail');assert.ok(!errors.length,'browser page errors '+errors.join('; '));
+   await page.screenshot({path:out+'/'+viewport.label+'.png',fullPage:true});
+   const {text,links,...summary}=facts;evidence.viewports.push({...viewport,...summary,sourceCount:record.authorityGuide.sources.length,errors});
+   if(viewport.label==='desktop'){
+    for(const inbound of ['/city/austin','/county/travis','/explore/near/austin']){
+     const result=await page.goto(origin+inbound,{waitUntil:'domcontentloaded',timeout:45000});assert.equal(result?.status(),200,inbound);
+     await page.locator('a[href="'+path+'"], a[href="'+canonical+'"]').first().waitFor({state:'attached',timeout:25000});
+     evidence.checks.push({name:'inbound '+inbound,status:200});
+    }
+   }
+  } finally {await context.close();}
+ }
+} finally {await browser.close();await writeFile(out+'/evidence.json',JSON.stringify(evidence,null,2)+'\n');}
+console.log('Mount Bonnell live canonical, sitemap, images, links and three responsive viewports passed');
