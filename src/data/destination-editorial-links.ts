@@ -9,6 +9,72 @@ export type DestinationEditorialLink = {
 };
 
 const DESTINATION_EDITORIAL_LINKS: Record<string, DestinationEditorialLink[]> = {
+  "congress-avenue-bridge-bats": [
+    {
+      "href": "/city/austin",
+      "label": "Austin city guide",
+      "description": "Plan your downtown Austin visit and compare its visitor districts."
+    },
+    {
+      "href": "/county/travis",
+      "label": "Travis County guide",
+      "description": "Place this landmark within the county’s historic and natural visitor network."
+    },
+    {
+      "href": "/explore/near/austin",
+      "label": "Explore near Austin",
+      "description": "Compare other central Austin destinations and regional outings."
+    },
+    {
+      "href": "/wildlife-species/texas-bats",
+      "label": "Texas bat species and conservation",
+      "description": "Learn how the urban colony fits the statewide wildlife story."
+    }
+  ],
+  "texas-governors-mansion": [
+    {
+      "href": "/city/austin",
+      "label": "Austin city guide",
+      "description": "Plan your downtown Austin visit and compare its visitor districts."
+    },
+    {
+      "href": "/county/travis",
+      "label": "Travis County guide",
+      "description": "Place this landmark within the county’s historic and natural visitor network."
+    },
+    {
+      "href": "/explore/near/austin",
+      "label": "Explore near Austin",
+      "description": "Compare other central Austin destinations and regional outings."
+    },
+    {
+      "href": "/destination/texas-state-capitol",
+      "label": "Texas State Capitol",
+      "description": "Compare the landmark with the Capitol’s civic architecture."
+    }
+  ],
+  "historic-driskill-hotel": [
+    {
+      "href": "/city/austin",
+      "label": "Austin city guide",
+      "description": "Plan your downtown Austin visit and compare its visitor districts."
+    },
+    {
+      "href": "/county/travis",
+      "label": "Travis County guide",
+      "description": "Place this landmark within the county’s historic and natural visitor network."
+    },
+    {
+      "href": "/explore/near/austin",
+      "label": "Explore near Austin",
+      "description": "Compare other central Austin destinations and regional outings."
+    },
+    {
+      "href": "/destination/texas-state-capitol",
+      "label": "Texas State Capitol",
+      "description": "Compare the landmark with the Capitol’s civic architecture."
+    }
+  ],
   "mount-bonnell": [
     { href: "/city/austin", label: "Austin city guide", description: "Plan a west Austin overlook alongside central-city sightseeing." },
     { href: "/county/travis", label: "Travis County guide", description: "Explore the Colorado River and limestone Hill Country landscape." },
