@@ -10,26 +10,87 @@
     {
       "entityKey": "austin-congress-avenue-bridge-bats",
       "canonicalPath": "/destination/congress-avenue-bridge-bats",
-      "decision": "hold",
+      "decision": "new-canonical",
       "checkedAt": "2026-11-29",
-      "evidenceUrl": "https://github.com/keeptxred/TexasDefined/issues/6380#issuecomment-7257970945",
-      "reason": "Existing statewide wildlife guide has separate species intent. Unpublished Austin bat article td-list-112 overlaps and must be consolidated. Complete remote/lodging and all-prefix sitemap review before clearing."
+      "evidenceUrl": "https://github.com/keeptxred/TexasDefined/actions/runs/46278192109",
+      "reason": "Current main 3217ae3c4b85aa39a79e3c33e01665a1dc5b087f entity search reviewed; 35 cross-family paths per entity return 404/noindex, all six advertised XML files checked with zero entity matches, and connected database entity/article/redirect search found no match. Only distinct broader coverage or held draft overlaps. No verified historical alias to redirect.",
+      "checks": {
+        "repositoryCatalog": "reviewed",
+        "remoteCatalog": "reviewed",
+        "articleAndLodgingInventory": "reviewed",
+        "redirectHistory": "reviewed",
+        "productionRoutes": "reviewed",
+        "productionSitemaps": "reviewed",
+        "intentOverlap": "reviewed"
+      },
+      "aliases": [],
+      "overlapResolutions": [
+        {
+          "existingPathOrDraft": "td-list-112 / facts-about-the-mexican-free-tailed-bats-in-austin",
+          "action": "consolidate",
+          "reason": "Same Austin bridge colony; do not create a second article. Preserve the useful migration, ecology and responsible viewing material."
+        },
+        {
+          "existingPathOrDraft": "Statewide Texas wildlife and bat-species authority; separate cave destinations",
+          "action": "distinct-intent",
+          "reason": "Statewide taxonomy and other roost sites serve separate needs; use reciprocal context."
+        },
+        {
+          "existingPathOrDraft": "Unpublished statewide historic bridges draft",
+          "action": "distinct-intent",
+          "reason": "Statewide bridge history comparison, not a dedicated Austin colony visitor guide."
+        }
+      ]
     },
     {
       "entityKey": "austin-texas-governors-mansion",
       "canonicalPath": "/destination/texas-governors-mansion",
-      "decision": "hold",
+      "decision": "new-canonical",
       "checkedAt": "2026-11-29",
-      "evidenceUrl": "https://github.com/keeptxred/TexasDefined/issues/6380#issuecomment-7257970945",
-      "reason": "Hogg family history mentions the mansion; distinct heritage intent. Complete all-prefix sitemap and route review before clearing."
+      "evidenceUrl": "https://github.com/keeptxred/TexasDefined/actions/runs/46278192109",
+      "reason": "Current main 3217ae3c4b85aa39a79e3c33e01665a1dc5b087f entity search reviewed; 35 cross-family paths per entity return 404/noindex, all six advertised XML files checked with zero entity matches, and connected database entity/article/redirect search found no match. Only distinct broader coverage or held draft overlaps. No verified historical alias to redirect.",
+      "checks": {
+        "repositoryCatalog": "reviewed",
+        "remoteCatalog": "reviewed",
+        "articleAndLodgingInventory": "reviewed",
+        "redirectHistory": "reviewed",
+        "productionRoutes": "reviewed",
+        "productionSitemaps": "reviewed",
+        "intentOverlap": "reviewed"
+      },
+      "aliases": [],
+      "overlapResolutions": [
+        {
+          "existingPathOrDraft": "Hogg family and Sallie Hogg Texas legacy guides; Texas history hub",
+          "action": "distinct-intent",
+          "reason": "Biographical and statewide historical coverage is distinct from the official residence and tour guide."
+        }
+      ]
     },
     {
       "entityKey": "austin-historic-driskill-hotel",
       "canonicalPath": "/destination/historic-driskill-hotel",
-      "decision": "hold",
+      "decision": "new-canonical",
       "checkedAt": "2026-11-29",
-      "evidenceUrl": "https://github.com/keeptxred/TexasDefined/issues/6380#issuecomment-7257970945",
-      "reason": "Texas uniqueness mention is not a dedicated hotel guide. Verify lodging inventory and all-prefix sitemap review before clearing."
+      "evidenceUrl": "https://github.com/keeptxred/TexasDefined/actions/runs/46278192109",
+      "reason": "Current main 3217ae3c4b85aa39a79e3c33e01665a1dc5b087f entity search reviewed; 35 cross-family paths per entity return 404/noindex, all six advertised XML files checked with zero entity matches, and connected database entity/article/redirect search found no match. Only distinct broader coverage or held draft overlaps. No verified historical alias to redirect.",
+      "checks": {
+        "repositoryCatalog": "reviewed",
+        "remoteCatalog": "reviewed",
+        "articleAndLodgingInventory": "reviewed",
+        "redirectHistory": "reviewed",
+        "productionRoutes": "reviewed",
+        "productionSitemaps": "reviewed",
+        "intentOverlap": "reviewed"
+      },
+      "aliases": [],
+      "overlapResolutions": [
+        {
+          "existingPathOrDraft": "Texas uniqueness guide",
+          "action": "distinct-intent",
+          "reason": "Statewide list mention does not own the dedicated heritage hotel visitor intent. No standalone lodging inventory table or public hotel detail match."
+        }
+      ]
     }
   ],
   "suppressedDrafts": [
