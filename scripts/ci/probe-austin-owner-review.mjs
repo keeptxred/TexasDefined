@@ -1,6 +1,8 @@
 /** Read-only, independently researched owner-review probes. No catalog writes,
  * supplier material, new public routes, indexing request or production deployment. */
 import { mkdir, writeFile } from "node:fs/promises";
+import { execFileSync, spawnSync } from "node:child_process";
+import { parseGscSitemapXml, GSC_SITEMAP_SEEDS } from "./gsc-404-sitemap.mjs";
 const origin="https://texasdefined.com";
 const candidates=[
  {slug:"congress-avenue-bridge-bats",aliases:["congress-avenue-bridge","austin-bats","austin-bat-bridge","ann-w-richards-congress-avenue-bridge"],photos:[
@@ -14,7 +16,7 @@ const candidates=[
  {file:"Driskill_Hotel_Exterior.jpg",credit:"Kenneth C. Zirkel",license:"https://creativecommons.org/licenses/by-sa/3.0/"}]}
 ];
 const headers={"user-agent":"TexasDefined-EditorialReview/1.0 (owner-approved research; contact admin@texasdefined.com)","cache-control":"no-cache"};
-const evidence={checkedAt:new Date().toISOString(),sourceSha:process.env.GITHUB_SHA||null,control:null,sitemaps:[],candidates:[]};
+const evidence={checkedAt:new Date().toISOString(),sourceSha:execFileSync("git",["rev-parse","HEAD"],{encoding:"utf8"}).trim(),workflowSha:process.env.GITHUB_SHA||null,mainSha:null,control:null,sitemaps:[],candidates:[]};
 async function request(url,extra={}){return fetch(url,{headers,redirect:"follow",signal:AbortSignal.timeout(30000),...extra});}
 async function page(path){
  try{
@@ -41,14 +43,31 @@ async function photo(item){
 }
 try{
  evidence.control=await page("/destination/mount-bonnell");
- for(const path of ["/sitemap-explore.xml","/sitemap.xml"]){
-  try{const res=await request(origin+path);const xml=await res.text();const slugs=candidates.flatMap(c=>[c.slug,...c.aliases]);const locations=[...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]);evidence.sitemaps.push({path,status:res.status,count:locations.length,matchingLocations:locations.filter(u=>slugs.some(s=>u.endsWith("/"+s)))});}
-  catch(error){evidence.sitemaps.push({path,error:String(error)});}
+ const patterns=[/congress.{0,25}bridge|austin.{0,20}bat|mexican.{0,10}free.{0,12}tailed.{0,15}bat|bat.{0,12}bridge/i,/governor.{0,15}mansion/i,/driskill/i];
+ const mainDir="current-main";
+ evidence.mainSha=execFileSync("git",["-C",mainDir,"rev-parse","HEAD"],{encoding:"utf8"}).trim();
+ const queue=[...GSC_SITEMAP_SEEDS],seen=new Set();
+ while(queue.length){
+  const path=queue.shift();if(seen.has(path))continue;seen.add(path);
+  if(seen.size>30)throw Error("Sitemap traversal exceeded reviewed bound");
+  try{
+   const res=await request(origin+path);if(!res.ok)throw Error("HTTP "+res.status);
+   const xml=await res.text();const parsed=parseGscSitemapXml(xml);
+   const matchingLocations=parsed.paths.filter(p=>patterns.some(re=>re.test(p.replace(/-/g," "))));
+   evidence.sitemaps.push({path,status:res.status,kind:parsed.kind,count:parsed.paths.length,matchingLocations,children:parsed.children});
+   queue.push(...parsed.children);
+  }catch(error){evidence.sitemaps.push({path,error:String(error)});}
  }
- for(const c of candidates){
-  const row={slug:c.slug,routes:[],photos:[]};evidence.candidates.push(row);
-  // Limit concurrent network requests and preserve results for every candidate.
-  for(const slug of [c.slug,...c.aliases])row.routes.push(await page("/destination/"+slug));
+ const prefixes=["destination","article","event","experience","hotel","hotels","stay"];
+ for(const [i,c] of candidates.entries()){
+  const row={slug:c.slug,routes:[],photos:[],repositoryMatches:[]};evidence.candidates.push(row);
+  // Search current tracked repository source, not just the earlier draft branch.
+  // Preserve file paths only; never export supplier or raw catalog content.
+  const grep=spawnSync("git",["-C",mainDir,"grep","-ilE",patterns[i].source,"--","src","public","ops/editorial"],{encoding:"utf8",maxBuffer:4*1024*1024});
+  if(grep.status!==0&&grep.status!==1)throw Error("Repository search failed: "+String(grep.stderr));
+  row.repositoryMatches=(grep.stdout||"").split(/\r?\n/).filter(Boolean);
+  const paths=prefixes.flatMap(prefix=>[c.slug,...c.aliases].map(slug=>"/"+prefix+"/"+slug));
+  for(let n=0;n<paths.length;n+=4)row.routes.push(...await Promise.all(paths.slice(n,n+4).map(page)));
   for(const item of c.photos)row.photos.push(await photo(item));
  }
 }finally{
@@ -57,5 +76,5 @@ try{
  console.log(JSON.stringify(evidence,null,2));
 }
 if(evidence.control?.status!==200)throw new Error("Public-site control failed; route absence is not certified");
-if(evidence.sitemaps.some(s=>s.status!==200)||evidence.candidates.some(c=>c.routes.some(r=>r.error||r.status>=500||r.status===429)))throw new Error("One or more route or sitemap probes were inconclusive; retain evidence and investigate");
-if(evidence.candidates.some(c=>c.photos.some(p=>p.delivery?.status!==200||!p.delivery?.jpeg||p.delivery?.bytes<20000)))throw new Error("One or more photo deliveries failed verification; retain candidate evidence");
+if(evidence.sitemaps.some(s=>s.status!==200)||evidence.candidates.some(c=>c.routes.some(r=>r.error||r.status>=500||r.status===429||r.status===401||r.status===403)))throw new Error("One or more route or sitemap probes were inconclusive; retain evidence and investigate");
+if(evidence.candidates.some(c=>c.photos.some(p=>p.sourceStatus!==200||!p.descriptionReadable||p.delivery?.status!==200||!p.delivery?.jpeg||p.delivery?.bytes<20000)))throw new Error("One or more photo deliveries failed verification; retain candidate evidence");
