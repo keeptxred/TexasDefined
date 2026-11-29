@@ -374,7 +374,7 @@ const records: ChristmasExtendedRecord[] = [
       },
       {
         title: "December 3 has a different departure station",
-        "body": "The organizer's current date-by-date 2026 schedule explicitly lists December 3 departures from Historic Stockyards Station in Fort Worth at 1:30, 3:00, 4:30, 6:00 and 7:30 p.m.—not from Grapevine. An earlier September announcement described December 3 as a no-service date for the regular Grapevine operation; the detailed dated schedule is the more specific guidance for these Fort Worth departures. Check the station on your purchased ticket before traveling."
+        "body": "The organizer's current date-by-date 2026 schedule explicitly lists December 3 departures from Historic Stockyards Station in Fort Worth at 1:30, 3:00, 4:30, 6:00 and 7:30 p.m.—not from Grapevine. An earlier September announcement described December 3 as a no-service date for the regular Grapevine operation; the detailed dated schedule is the more specific guidance for these Fort Worth departures. All December 3 trains return to Historic Stockyards Station in Fort Worth. Check the station on your purchased ticket before traveling."
       },
       {
         title: "Do not book for Christmas Eve or Christmas Day",
