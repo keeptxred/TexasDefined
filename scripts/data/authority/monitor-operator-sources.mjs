@@ -183,6 +183,19 @@ export function reconcile(previous, source, fingerprint, asOf) {
   return { value, event: changed ? "SOURCE_CHANGED" : pendingReviewSince ? "SOURCE_REVIEW" : "UNCHANGED" };
 }
 
+/** An unchanged webpage is not a quarterly editorial fact review. */
+export function sutiQuarterlyReviewDue(sourceText, asOf) {
+  const marker = "export const sutiCraftDistilleryAuthority: Destination = ";
+  const start = sourceText.indexOf(marker);
+  if (start < 0) throw Error("SuTi canonical source missing");
+  const record = JSON.parse(sourceText.slice(start + marker.length).trim().replace(/;\s*$/, ""));
+  const checked = Date.parse(record.sourceCheckedAt);
+  const now = Date.parse(asOf);
+  if (record.slug !== "suti-craft-distillery" || !Number.isFinite(checked) || !Number.isFinite(now) || checked > now)
+    throw Error("SuTi source review date invalid");
+  return (now - checked) / 86_400_000 >= 90;
+}
+
 async function fetchFingerprint(url) {
   const response = await fetch(url, {
     headers: { Accept: "text/html,application/xhtml+xml" },
@@ -231,6 +244,11 @@ async function main() {
         (item.reason ? " (" + item.reason + ")" : "") +
         (item.value?.pendingReviewSince ? " pending since " + item.value.pendingReviewSince : ""));
     }
+  }
+  const suti = await readFile(new URL("../../../src/data/suti-craft-distillery-authority.ts", import.meta.url), "utf8");
+  if (sutiQuarterlyReviewDue(suti, asOf)) {
+    alerts += 1;
+    console.log("SOURCE_REVIEW https://www.sutiusa.com/ (suti-craft-distillery: quarterly editorial review due; recheck visitor hours, tour policies and production claims)");
   }
   // Date-triggered refresh is necessary when an event ends without any HTML change.
   const museum = await readFile(new URL("../../../src/data/museum-authority-network.ts", import.meta.url), "utf8");
