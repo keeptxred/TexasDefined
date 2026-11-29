@@ -2,6 +2,7 @@
 backlog_id: td-list-112
 status: draft
 publish_approved: no
+# Duplicate-intent hold: consolidate into the approved bridge visitor guide; never publish independently.
 target_slug: facts-about-the-mexican-free-tailed-bats-in-austin
 primary_keyword: Austin bats
 secondary_keywords:
@@ -14,6 +15,8 @@ target_cluster: outdoors
 ---
 
 # 12 Facts About Austin’s Mexican Free-Tailed Bats
+
+**Editorial hold:** Consolidate useful source-checked material into the approved Congress Avenue Bridge bats guide. Do not publish this overlapping draft under a separate indexable URL.
 
 Austin’s bat story is one of the best examples of a city learning to value wildlife it once feared. The Ann W. Richards Congress Avenue Bridge is now a major wildlife-viewing destination, but the colony exists because bridge design, migration, maternity behavior and public education all lined up in an unusually visible place.
 
