@@ -1,0 +1,58 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { mkdir, writeFile } from "node:fs/promises";
+import { execFileSync } from "node:child_process";
+import { createRequire } from "node:module";
+import { parseGscSitemapXml, GSC_SITEMAP_SEEDS } from "./gsc-404-sitemap.mjs";
+const require=createRequire(import.meta.url);
+const {chromium}=require(process.env.PLAYWRIGHT_CORE_PATH||"/tmp/texasdefined-wp-qa/node_modules/playwright-core");
+const records=JSON.parse(readFileSync("src/data/owner-reviewed-austin-authorities.ts","utf8").split("export const ownerReviewedAustinDestinations: Destination[] = ")[1].trim().replace(/;$/,""));
+const origin="https://texasdefined.com",out="artifacts/austin-authority-live",inbound=["/city/austin","/county/travis","/explore/near/austin"];
+await mkdir(out,{recursive:true});
+const evidence={sourceSha:execFileSync("git",["rev-parse","HEAD"],{encoding:"utf8"}).trim(),workflowSha:process.env.GITHUB_SHA,checks:[],pages:[]};
+async function get(path){return fetch(origin+path,{headers:{"user-agent":"TexasDefined-AuthorityReview/1.0","cache-control":"no-cache"},redirect:"manual",signal:AbortSignal.timeout(30000)});}
+const browser=await chromium.launch({headless:true,executablePath:process.env.CHROME_BIN||"/usr/bin/google-chrome",args:["--no-sandbox","--disable-dev-shm-usage"]});
+try{
+ const queue=[...GSC_SITEMAP_SEEDS],seen=new Set(),counts=new Map();
+ while(queue.length){const path=queue.shift();if(seen.has(path))continue;seen.add(path);assert.ok(seen.size<=30,"sitemap bound");const response=await get(path);assert.equal(response.status,200,path);const xml=await response.text();const parsed=parseGscSitemapXml(xml);queue.push(...parsed.children);if(parsed.kind==="urlset"){for(const m of xml.matchAll(/<loc\b[^>]*>\s*([^<]+?)\s*<\/loc>/gi)){const u=new URL(m[1].trim().replaceAll("&amp;","&"));if(u.origin===origin)counts.set(u.pathname,(counts.get(u.pathname)||0)+1);}}}
+ for(const record of records){
+  const path="/destination/"+record.slug,canonical=origin+path;assert.equal(counts.get(path),1,"exactly one canonical across advertised XML: "+path);
+  for(const suffix of ["?utm_source=authority-review","/"]){const response=await get(path+suffix);assert.equal(response.status,301,path+suffix);assert.equal(response.headers.get("location"),canonical);}
+  const ssr=await get(path);assert.equal(ssr.status,200,path);assert.ok(!/noindex/i.test(ssr.headers.get("x-robots-tag")||""),path);
+  const html=await ssr.text();assert.ok(html.includes(canonical),path+" SSR canonical");
+  for(const source of record.authorityGuide.sources)assert.ok(html.includes(source.url),path+" SSR citation "+source.url);
+  for(const from of inbound){const res=await get(from);assert.equal(res.status,200,from);assert.ok((await res.text()).includes(path),"missing inbound "+from+" -> "+path);}
+  for(const width of [1365,390,320]){
+   const context=await browser.newContext({viewport:{width,height:width===1365?864:844},isMobile:width<500,hasTouch:width<500,deviceScaleFactor:1});
+   try{
+    await context.route(/(?:google-analytics|googletagmanager|connect\.facebook\.net|facebook\.com\/tr|\/api\/analytics|\/api\/track)/i,r=>r.abort());
+    const page=await context.newPage(),errors=[];page.on("pageerror",e=>errors.push(String(e)));
+    const response=await page.goto(canonical,{waitUntil:"domcontentloaded",timeout:45000});assert.equal(response?.status(),200);
+    await page.locator("h1").waitFor({state:"visible",timeout:25000});
+    const images=[record.hero,record.gallery[0].image];
+    for(const image of images){await page.getByAltText(image.alt,{exact:true}).first().scrollIntoViewIfNeeded();await page.waitForFunction(alt=>[...document.images].some(i=>i.alt===alt&&i.complete&&i.naturalWidth>300&&i.naturalHeight>300),image.alt,{timeout:25000});}
+    await page.waitForFunction(urls=>urls.every(u=>[...document.querySelectorAll("a[href]")].some(a=>a.href===u)),record.authorityGuide.sources.map(s=>s.url),{timeout:25000});
+    await page.waitForFunction(urls=>urls.every(u=>[...document.querySelectorAll("a[href]")].some(a=>a.href===u)),inbound.map(p=>origin+p),{timeout:25000});
+    const result=await page.evaluate(({alts,canonical})=>{
+     const nodes=[];for(const tag of document.querySelectorAll('script[type="application/ld+json"]')){try{const parsed=JSON.parse(tag.textContent);nodes.push(...(parsed["@graph"]||[parsed]));}catch{}}
+     const item=nodes.find(n=>[n["@type"]].flat().includes("TouristAttraction")&&(n.url===canonical||n["@id"]===canonical+"#attraction"));
+     const links=[...document.querySelectorAll("a[href]")].map(a=>a.href);
+     return {h1s:[...document.querySelectorAll("h1")].map(x=>x.textContent.trim()),canonical:document.querySelector('link[rel="canonical"]')?.href,robots:document.querySelector('meta[name="robots"]')?.content||"",title:document.title,overflow:Math.max(0,document.documentElement.scrollWidth-innerWidth),links,attraction:item||null,images:alts.map(alt=>{const i=[...document.images].find(n=>n.alt===alt);return {alt,width:i?.naturalWidth,height:i?.naturalHeight};}),sourceSections:document.querySelectorAll("#destination-authority-sources").length,legacySourceSections:document.querySelectorAll("#destination-research-sources").length};
+    },{alts:images.map(i=>i.alt),canonical});
+    await page.screenshot({path:out+"/"+record.slug+"-"+width+".png",fullPage:true});
+    evidence.pages.push({slug:record.slug,width,...result,links:result.links.filter(l=>l.startsWith(origin)||l.includes("wikimedia.org")||l.includes("creativecommons.org")),errors});
+    assert.equal(result.h1s.length,1);assert.equal(result.canonical,canonical);assert.ok(!/noindex/i.test(result.robots));assert.ok(result.overflow<=2,"overflow "+record.slug+" "+width);
+    assert.ok(result.attraction?.name&&result.attraction?.geo?.latitude&&result.attraction?.geo?.longitude,"attraction schema");
+    assert.ok(result.attraction.image?.[0]?.license,"exact hero license in schema");
+    for(const img of result.images)assert.ok(img.width>300&&img.height>300,"image delivery "+img.alt);
+    assert.ok(result.links.includes(record.gallery[0].sourceUrl),"gallery original file link");
+    assert.ok(result.links.includes(result.attraction.image[0].acquireLicensePage),"hero original file link");
+    assert.equal(result.legacySourceSections,0,"duplicate legacy source section");
+    for(const target of inbound)assert.ok(result.links.includes(origin+target),"outbound "+target);
+    assert.equal(errors.length,0,errors.join("; "));
+   }finally{await context.close();}
+  }
+  evidence.checks.push({path,sitemapCount:counts.get(path),canonical,reciprocalInbound:inbound});
+ }
+}finally{await browser.close();await writeFile(out+"/evidence.json",JSON.stringify(evidence,null,2)+"\n");}
+console.log("Three Austin guides passed actual live canonical, all XML, images, source links, reciprocal links and three viewport tests");
