@@ -73,6 +73,8 @@ const alwaysPurgeUrls = [
     "/destination/fort-worth-water-gardens",
     "/destination/houston-botanic-garden",
     "/destination/mount-bonnell",
+    "/expedia-travel.js",
+    "/stay-affiliate-options.js",
     "/explore/near/austin",
     "/city/austin",
     "/county/travis",

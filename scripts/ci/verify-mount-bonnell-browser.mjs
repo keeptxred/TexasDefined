@@ -16,7 +16,7 @@ async function get(url,opts={}){return fetch(url,{headers:agent,signal:AbortSign
 const browser=await chromium.launch({headless:true,executablePath:process.env.CHROME_BIN||'/usr/bin/google-chrome',args:['--no-sandbox','--disable-dev-shm-usage']});
 try{
  const res=await get(canonical,{redirect:'manual'});assert.equal(res.status,200,'canonical HTTP');assert.ok(!/noindex/i.test(res.headers.get('x-robots-tag')||''),'HTTP robots');
- const html=await res.text();assert.match(html,/Mount Bonnell/i);evidence.checks.push({name:'canonical SSR',status:res.status});
+ const html=await res.text();assert.match(html,/Mount Bonnell/i);for(const source of record.authorityGuide.sources)assert.ok(html.includes(source.url),'SSR source link '+source.url);evidence.checks.push({name:'canonical SSR',status:res.status});
  for(const suffix of ['?utm_source=authority-review','/']){
   const redirect=await get(canonical+suffix,{redirect:'manual'});
   assert.equal(redirect.status,301,'canonical redirect '+suffix);assert.equal(redirect.headers.get('location'),canonical);
@@ -38,6 +38,7 @@ try{
    await page.waitForFunction(urls=>urls.every(url=>[...document.querySelectorAll('a[href]')].some(a=>a.href===url)),record.authorityGuide.sources.map(s=>s.url),{timeout:25000});
    const marker=page.getByAltText(record.gallery[0].image.alt,{exact:true});await marker.scrollIntoViewIfNeeded();
    await page.waitForFunction(alt=>[...document.images].some(i=>i.alt===alt&&i.complete&&i.naturalWidth>300&&i.naturalHeight>300),record.gallery[0].image.alt,{timeout:25000});
+   await page.waitForFunction(()=>document.querySelectorAll('#destination-authority-sources').length===1&&document.querySelector('#expedia-travel-surface .td-stay-affiliate-panel button[data-expedia-stays-search="true"]'),null,{timeout:25000});
    const facts=await page.evaluate(({heroAlt,markerAlt,canonical})=>{
     const nodes=[];for(const tag of document.querySelectorAll('script[type="application/ld+json"]')){try{const parsed=JSON.parse(tag.textContent);nodes.push(...(parsed['@graph']||[parsed]));}catch{}}
     const attraction=nodes.find(n=>[n['@type']].flat().includes('TouristAttraction')&&(n.url===canonical||String(n['@id']).startsWith(canonical+'#')));
@@ -47,7 +48,9 @@ try{
     const creditRects=heroCredit?[...creditRange.getClientRects()].map(r=>({left:r.left,right:r.right,width:r.width})):[];
     const heroCreditLayout={text:heroCredit?.textContent||'',rects:creditRects,clipped:creditRects.some(r=>r.left<0||r.right>innerWidth+1)};
     const images=[heroAlt,markerAlt].map(alt=>{const i=[...document.images].find(n=>n.alt===alt);return {alt,width:i?.naturalWidth||0,height:i?.naturalHeight||0,src:i?.currentSrc||''};});
-    return {canonical:document.querySelector('link[rel="canonical"]')?.href,robots:document.querySelector('meta[name="robots"]')?.content||'',title:document.title,h1s:[...document.querySelectorAll('h1')].map(n=>n.textContent.trim()),overflow:Math.max(0,document.documentElement.scrollWidth-innerWidth),attraction:attraction?{name:attraction.name,geo:attraction.geo,address:attraction.address,image:attraction.image}:null,heroCreditLayout,images,links:[...document.querySelectorAll('a[href]')].map(a=>a.href),text:document.body.innerText};
+    const lodgingPanel=document.querySelector('#expedia-travel-surface .td-stay-affiliate-panel');
+    const lodging={panels:document.querySelectorAll('#expedia-travel-surface .td-stay-affiliate-panel').length,headings:[...document.querySelectorAll('#expedia-travel-surface h2')].map(h=>h.textContent.trim()),providers:[...lodgingPanel?.querySelectorAll('a[data-affiliate-partner]')||[]].map(a=>a.dataset.affiliatePartner),expedia:!!lodgingPanel?.querySelector('button[data-expedia-stays-search="true"]'),afterSources:!!(document.querySelector('#destination-authority-sources')?.compareDocumentPosition(lodgingPanel)&Node.DOCUMENT_POSITION_FOLLOWING)};
+    return {lodging,sourceSections:document.querySelectorAll('#destination-authority-sources').length,duplicateSourceSection:!!document.querySelector('#destination-research-sources'),canonical:document.querySelector('link[rel="canonical"]')?.href,robots:document.querySelector('meta[name="robots"]')?.content||'',title:document.title,h1s:[...document.querySelectorAll('h1')].map(n=>n.textContent.trim()),overflow:Math.max(0,document.documentElement.scrollWidth-innerWidth),attraction:attraction?{name:attraction.name,geo:attraction.geo,address:attraction.address,image:attraction.image}:null,heroCreditLayout,images,links:[...document.querySelectorAll('a[href]')].map(a=>a.href),text:document.body.innerText};
    },{heroAlt:record.hero.alt,markerAlt:record.gallery[0].image.alt,canonical});
    await page.screenshot({path:out+'/'+viewport.label+'.png',fullPage:true});
    const {text,links,...summary}=facts;evidence.viewports.push({...viewport,...summary,sourceCount:record.authorityGuide.sources.length,errors,creditText:text.split('\n').filter(line=>/leaflet|nicolas henderson|photography:|public domain/i.test(line)).slice(0,12),sourceLinks:links.filter(url=>/wikimedia\.org|creativecommons\.org/i.test(url))});
@@ -56,6 +59,9 @@ try{
    assert.ok(facts.attraction?.name?.includes('Mount Bonnell'),'TouristAttraction JSON-LD');
    assert.ok(facts.attraction.geo?.latitude&&facts.attraction.geo?.longitude,'schema coordinates');
    for(const im of facts.images)assert.ok(im.width>300&&im.height>300,'image not delivered '+im.alt);
+   assert.equal(facts.sourceSections,1,'one complete source section');assert.ok(!facts.duplicateSourceSection,'duplicate research panel');
+   assert.equal(facts.lodging.panels,1,'one optional lodging panel');assert.equal(facts.lodging.headings.length,1,'one lodging heading');assert.ok(facts.lodging.expedia&&facts.lodging.afterSources,'retain Expedia choice after visitor research');
+   for(const provider of ['hotels','travelocity','vrbo'])assert.ok(facts.lodging.providers.some(p=>p.includes(provider)),'preserve lodging provider '+provider);
    assert.ok(facts.heroCreditLayout.rects.length>0,'visible linked hero credit');
    assert.ok(!facts.heroCreditLayout.clipped,'hero credit visually clipped: '+JSON.stringify(facts.heroCreditLayout));
    assert.ok(!/https?:\/\//i.test(facts.heroCreditLayout.text),'hero credit must not display long literal URL');

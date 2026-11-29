@@ -530,7 +530,7 @@
     section.id = SURFACE_ID;
     // Fort McKavett and the camping guide use a single CJ-owned lodging panel.
     // Suppress the redundant Expedia border while preserving its search widget.
-    section.className = (normalizePath() === "/destination/fort-mckavett" || normalizePath() === "/best-places-to-go-camping-in-texas")
+    section.className = (normalizePath() === "/destination/fort-mckavett" || normalizePath() === "/destination/mount-bonnell" || normalizePath() === "/best-places-to-go-camping-in-texas")
       ? "py-2" : "border-y border-border py-8";
     section.dataset.surfaceType = "generic";
     // On SPA route transitions, do not carry the camping-specific single-panel
@@ -552,7 +552,7 @@
     search.textContent = "Search Expedia stays →";
     // The CJ integration reuses this same Expedia button on Fort McKavett,
     // preserving its intent-gated vendor widget and analytics listener.
-    if (normalizePath() === "/destination/fort-mckavett" || normalizePath() === "/best-places-to-go-camping-in-texas") search.dataset.expediaStaysSearch = "true";
+    if (normalizePath() === "/destination/fort-mckavett" || normalizePath() === "/destination/mount-bonnell" || normalizePath() === "/best-places-to-go-camping-in-texas") search.dataset.expediaStaysSearch = "true";
     search.addEventListener("click", () => {
       trackStayAction({ provider: "expedia", label: "Search Expedia stays", placement: "stay-nearby-end-fallback" });
       activateWidget(section);
@@ -560,11 +560,11 @@
     const disclosure = document.createElement("p");
     disclosure.className = "mt-3 text-xs text-muted-foreground";
     disclosure.textContent = DISCLOSURE;
-    if (normalizePath() === "/destination/fort-mckavett" || normalizePath() === "/best-places-to-go-camping-in-texas") disclosure.dataset.expediaDisclosure = "true";
+    if (normalizePath() === "/destination/fort-mckavett" || normalizePath() === "/destination/mount-bonnell" || normalizePath() === "/best-places-to-go-camping-in-texas") disclosure.dataset.expediaDisclosure = "true";
 
     // The unified CJ panel owns one heading on Fort McKavett and camping.
     // Keep Expedia search and its original on-demand click handler intact.
-    if (normalizePath() !== "/destination/fort-mckavett" && normalizePath() !== "/best-places-to-go-camping-in-texas") container.append(eyebrow, heading);
+    if (normalizePath() !== "/destination/fort-mckavett" && normalizePath() !== "/destination/mount-bonnell" && normalizePath() !== "/best-places-to-go-camping-in-texas") container.append(eyebrow, heading);
     container.append(search, createWidgetHost(), disclosure);
     section.appendChild(container);
     return section;
@@ -666,7 +666,7 @@
       // A destination can hydrate its explicit slot after the bootstrap first
       // created the fallback at #main's end. Move the existing surface rather
       // than rebuilding it (which would drop the CJ affiliate choices).
-      if (normalizePath() === "/destination/fort-mckavett") {
+      if (normalizePath() === "/destination/fort-mckavett" || normalizePath() === "/destination/mount-bonnell") {
         const slot = main.querySelector(SLOT_SELECTOR);
         if (slot && current.parentElement !== slot) placeSurface(current, main);
       }
