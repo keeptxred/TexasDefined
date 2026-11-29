@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 const read=p=>readFileSync(p,'utf8');
 const d=JSON.parse(read('src/data/mount-bonnell-authority.ts').split('export const mountBonnellAuthority: Destination = ')[1].trim().replace(/;$/,''));
 assert.equal(d.slug,'mount-bonnell');
+assert.ok(d.hero.credit.includes('Leaflet') && !/https?:\/\//i.test(d.hero.credit),'Hero credit must be concise and linked, not a clipped literal URL');
 assert.equal(d.county,'Travis');
 assert.equal(d.authorityGuide.itineraries.length,3);
 assert.ok(d.body.length>=9 && d.visitorFaqs.length>=5);

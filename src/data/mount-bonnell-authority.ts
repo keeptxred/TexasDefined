@@ -20,7 +20,7 @@ export const mountBonnellAuthority: Destination = {
     "alt": "Lake Austin and wooded hills viewed northwest from Mount Bonnell toward Pennybacker Bridge in 2008",
     "width": 1280,
     "height": 960,
-    "credit": "Leaflet · Wikimedia Commons · public domain dedication · 2008 · https://commons.wikimedia.org/wiki/File:Mount_Bonnell_2008.jpg"
+    "credit": "Leaflet · Wikimedia Commons · public domain dedication · 2008"
   },
   "bestSeason": "Cool mornings in spring and fall; avoid midday heat and wet limestone.",
   "entryNote": "Free entry and parking; City of Austin publishes 5 a.m.–10 p.m. daily. The trail directory marks the 0.32-mile hiking route as not ADA accessible.",

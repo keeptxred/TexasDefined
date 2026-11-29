@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
+import { execFileSync } from 'node:child_process';
 const require=createRequire(import.meta.url);
 const {chromium}=require(process.env.PLAYWRIGHT_CORE_PATH || '/tmp/texasdefined-wp-qa/node_modules/playwright-core');
 const record=JSON.parse(readFileSync('src/data/mount-bonnell-authority.ts','utf8').split('export const mountBonnellAuthority: Destination = ')[1].trim().replace(/;$/,''));
@@ -9,7 +10,7 @@ const origin='https://texasdefined.com';
 const path='/destination/'+record.slug, canonical=origin+path;
 const out='artifacts/mount-bonnell-live';
 await mkdir(out,{recursive:true});
-const evidence={sourceSha:process.env.GITHUB_SHA || null,expectedRecordDate:record.sourceCheckedAt,checks:[],viewports:[]};
+const evidence={sourceSha:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),workflowSha:process.env.GITHUB_SHA || null,expectedRecordDate:record.sourceCheckedAt,checks:[],viewports:[]};
 const agent={'user-agent':'TexasDefined-AuthorityReview/1.0','cache-control':'no-cache'};
 async function get(url,opts={}){return fetch(url,{headers:agent,signal:AbortSignal.timeout(25000),...opts});}
 const browser=await chromium.launch({headless:true,executablePath:process.env.CHROME_BIN||'/usr/bin/google-chrome',args:['--no-sandbox','--disable-dev-shm-usage']});
@@ -40,8 +41,13 @@ try{
    const facts=await page.evaluate(({heroAlt,markerAlt,canonical})=>{
     const nodes=[];for(const tag of document.querySelectorAll('script[type="application/ld+json"]')){try{const parsed=JSON.parse(tag.textContent);nodes.push(...(parsed['@graph']||[parsed]));}catch{}}
     const attraction=nodes.find(n=>[n['@type']].flat().includes('TouristAttraction')&&(n.url===canonical||String(n['@id']).startsWith(canonical+'#')));
+    const heroCredit=[...document.querySelectorAll('a[href]')].find(a=>a.href==='https://commons.wikimedia.org/wiki/File:Mount_Bonnell_2008.jpg'&&a.closest('section')?.querySelector('h1'));
+    const creditRange=document.createRange();
+    if(heroCredit)creditRange.selectNodeContents(heroCredit);
+    const creditRects=heroCredit?[...creditRange.getClientRects()].map(r=>({left:r.left,right:r.right,width:r.width})):[];
+    const heroCreditLayout={text:heroCredit?.textContent||'',rects:creditRects,clipped:creditRects.some(r=>r.left<0||r.right>innerWidth+1)};
     const images=[heroAlt,markerAlt].map(alt=>{const i=[...document.images].find(n=>n.alt===alt);return {alt,width:i?.naturalWidth||0,height:i?.naturalHeight||0,src:i?.currentSrc||''};});
-    return {canonical:document.querySelector('link[rel="canonical"]')?.href,robots:document.querySelector('meta[name="robots"]')?.content||'',title:document.title,h1s:[...document.querySelectorAll('h1')].map(n=>n.textContent.trim()),overflow:Math.max(0,document.documentElement.scrollWidth-innerWidth),attraction:attraction?{name:attraction.name,geo:attraction.geo,address:attraction.address,image:attraction.image}:null,images,links:[...document.querySelectorAll('a[href]')].map(a=>a.href),text:document.body.innerText};
+    return {canonical:document.querySelector('link[rel="canonical"]')?.href,robots:document.querySelector('meta[name="robots"]')?.content||'',title:document.title,h1s:[...document.querySelectorAll('h1')].map(n=>n.textContent.trim()),overflow:Math.max(0,document.documentElement.scrollWidth-innerWidth),attraction:attraction?{name:attraction.name,geo:attraction.geo,address:attraction.address,image:attraction.image}:null,heroCreditLayout,images,links:[...document.querySelectorAll('a[href]')].map(a=>a.href),text:document.body.innerText};
    },{heroAlt:record.hero.alt,markerAlt:record.gallery[0].image.alt,canonical});
    await page.screenshot({path:out+'/'+viewport.label+'.png',fullPage:true});
    const {text,links,...summary}=facts;evidence.viewports.push({...viewport,...summary,sourceCount:record.authorityGuide.sources.length,errors,creditText:text.split('\n').filter(line=>/leaflet|nicolas henderson|photography:|public domain/i.test(line)).slice(0,12),sourceLinks:links.filter(url=>/wikimedia\.org|creativecommons\.org/i.test(url))});
@@ -50,6 +56,9 @@ try{
    assert.ok(facts.attraction?.name?.includes('Mount Bonnell'),'TouristAttraction JSON-LD');
    assert.ok(facts.attraction.geo?.latitude&&facts.attraction.geo?.longitude,'schema coordinates');
    for(const im of facts.images)assert.ok(im.width>300&&im.height>300,'image not delivered '+im.alt);
+   assert.ok(facts.heroCreditLayout.rects.length>0,'visible linked hero credit');
+   assert.ok(!facts.heroCreditLayout.clipped,'hero credit visually clipped: '+JSON.stringify(facts.heroCreditLayout));
+   assert.ok(!/https?:\/\//i.test(facts.heroCreditLayout.text),'hero credit must not display long literal URL');
    assert.match(facts.text,/\bLeaflet\b/i,'hero credit (including CSS uppercase presentation)');assert.match(facts.text,/Nicolas Henderson/i,'marker credit');
    assert.ok(facts.links.includes(record.gallery[0].sourceUrl),'exact marker file link');
    assert.ok(facts.links.includes('https://creativecommons.org/licenses/by/2.0/'),'clickable marker license');
