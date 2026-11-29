@@ -52,13 +52,14 @@ try{
    for(const im of facts.images)assert.ok(im.width>300&&im.height>300,'image not delivered '+im.alt);
    assert.match(facts.text,/\bLeaflet\b/i,'hero credit (including CSS uppercase presentation)');assert.match(facts.text,/Nicolas Henderson/i,'marker credit');
    assert.ok(facts.links.includes(record.gallery[0].sourceUrl),'exact marker file link');
+   assert.ok(facts.links.includes('https://creativecommons.org/licenses/by/2.0/'),'clickable marker license');
    assert.ok(facts.links.includes('https://commons.wikimedia.org/wiki/File:Mount_Bonnell_2008.jpg'),'exact hero source link');
    for(const target of ['/city/austin','/county/travis','/explore/near/austin'])assert.ok(facts.links.includes(origin+target),'outbound '+target);
    assert.ok(facts.text.includes('0.32'),'verified trail detail');assert.ok(!errors.length,'browser page errors '+errors.join('; '));
    if(viewport.label==='desktop'){
     for(const inbound of ['/city/austin','/county/travis','/explore/near/austin']){
      const result=await page.goto(origin+inbound,{waitUntil:'domcontentloaded',timeout:45000});assert.equal(result?.status(),200,inbound);
-     await page.locator('a[href="'+path+'"], a[href="'+canonical+'"]').first().waitFor({state:'attached',timeout:25000});
+     await page.locator('a[href="'+path+'"], a[href="'+canonical+'"]').first().waitFor({state:'attached',timeout:25000}).catch(async error=>{await page.screenshot({path:out+'/missing-inbound-'+inbound.split('/').pop()+'.png',fullPage:true});throw new Error('Missing visible-route backlink from '+inbound,{cause:error});});
      evidence.checks.push({name:'inbound '+inbound,status:200});
     }
    }

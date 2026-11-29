@@ -8,6 +8,8 @@ assert.equal(d.authorityGuide.itineraries.length,3);
 assert.ok(d.body.length>=9 && d.visitorFaqs.length>=5);
 assert.ok(d.gallery[0].image.credit.includes('creativecommons.org/licenses/by/2.0/'));
 for(const [p,needle] of [['src/data/destination-query-runtime.ts','mountBonnellAuthority'],['src/routes/sitemap-explore[.]xml.ts','mountBonnellAuthority'],['src/data/city-authority-profiles.ts','/destination/mount-bonnell'],['src/data/county-visitor-places.ts','/destination/mount-bonnell'],['src/lib/reviewed-attraction-canonical-redirect.ts','/destination/mount-bonnell']]) assert.ok(read(p).includes(needle),p);
+assert.ok(read('src/components/explore/MetroProximityHubPage.tsx').includes('slug: "mount-bonnell"'),'Austin hub direct link must not depend solely on ranked highlights');
+assert.ok(read('src/lib/reviewed-attraction-gallery-rights.ts').includes(d.gallery[0].sourceUrl),'verified marker credit and license registry');
 const sources=[
  [d.officialUrl,/Mount Bonnell/i,/5:00\s*a\.m\./i,/10:00\s*p\.m\./i],
  ['https://www.austintexas.gov/parks/locations/trail-directory',/Mount Bonnell at Covert Park Trail/i,/0\.32/],

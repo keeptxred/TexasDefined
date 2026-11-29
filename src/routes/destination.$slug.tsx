@@ -718,7 +718,7 @@ function DestinationPage() {
                   <img src={editorialImageSrc(item.image.src)} alt={item.image.alt} width={item.image.width} height={item.image.height} loading="lazy" decoding="async" className="aspect-[4/3] w-full bg-surface object-contain" onError={(event) => recoverOrHideImage(event.currentTarget)} />
                   <figcaption className="space-y-2 p-4 text-sm leading-6">
                     <p>{item.caption}</p>
-                    {isReviewedAttraction && verifiedReviewedAttractionGalleryRights(item.sourceUrl) ? (
+                    {(isReviewedAttraction || destination.slug === "mount-bonnell") && verifiedReviewedAttractionGalleryRights(item.sourceUrl) ? (
                       <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-primary">
                         <span>Photo: {verifiedReviewedAttractionGalleryRights(item.sourceUrl)!.creator} · resized for web</span>
                         <a href={item.sourceUrl} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">Original image</a>
