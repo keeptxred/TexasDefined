@@ -85,7 +85,7 @@ test("three approved attraction sources are monitored from real canonical record
 
 
 test("all three historic destination canonical guides have bounded, verified operator-source watch", () => {
-  const heritage = heritageDestinationMonitorRows.filter(r => r.id !== "alvin-historical-museum");
+  const heritage = heritageDestinationMonitorRows.filter(r => !["alvin-historical-museum", "suti-craft-distillery"].includes(r.id));
   assert.equal(heritage.length, 14);
   assert.deepEqual([...new Set(heritage.map((r) => r.id))].sort(), [
     "lbj-presidential-library-austin", "mission-san-jose-san-antonio", "texas-state-capitol",
@@ -135,7 +135,7 @@ test("Alvin museum and shared city/county visitor sources retain bounded weekly 
   const offers = await read("../../../src/data/authority/experience-offers.json");
   const operators = await read("../../../src/data/authority/independent-operators.json");
   const attraction = reviewedAttractionMonitorRows(await readFile(new URL("../../../src/data/reviewed-attraction-authorities.ts", import.meta.url), "utf8"));
-  assert.ok(sourceIndex(offers, [...operators, ...attraction, ...heritageDestinationMonitorRows]).length <= 48);
+  assert.ok(sourceIndex(offers, [...operators, ...attraction, ...heritageDestinationMonitorRows]).length <= 50);
 });
 
 
@@ -154,4 +154,10 @@ test("operator response budget is scoped and enforces streamed bytes, including 
     controller.close();
   }});
   assert.equal(await readBoundedHtml(new Response(stream), bytes.length), "Texas — travel");
+});
+
+test("SuTi operator and state tourism sources are monitored with verified dates", () => {
+  const rows = heritageDestinationMonitorRows.filter(row => row.id === "suti-craft-distillery");
+  assert.deepEqual(rows.map(row => row.sourceUrl).sort(), ["https://www.sutiusa.com/", "https://www.traveltexas.com/articles/post/texas-distillery-tours/"]);
+  assert.ok(rows.every(row => row.checkedAt === "2026-11-29"));
 });
