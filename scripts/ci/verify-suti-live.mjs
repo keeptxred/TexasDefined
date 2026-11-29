@@ -34,6 +34,11 @@ try {
       await page.locator('h1').filter({hasText:record.name}).waitFor({state:'visible',timeout:25000});
       await page.waitForFunction(alt=>[...document.images].some(i=>i.alt===alt&&i.complete&&i.naturalWidth>300&&i.naturalHeight>200),record.hero.alt,{timeout:25000});
       await page.waitForFunction(urls=>urls.every(url=>[...document.querySelectorAll('a[href]')].some(a=>a.href===url)),record.authorityGuide.sources.map(s=>s.url),{timeout:25000});
+      // Research sources can be SSR-visible before the lazy visit-planner mounts.
+      // Wait for the actual reciprocal navigation, not unrelated early content.
+      const related=page.getByRole('navigation',{name:'Related editorial guides for '+record.name});
+      await related.waitFor({state:'visible',timeout:30000});
+      await related.locator('a[href="/explore/near/fort-worth"]').waitFor({state:'visible',timeout:30000});
       const result=await page.evaluate(({alt,canonical})=>{
         const nodes=[];for(const s of document.querySelectorAll('script[type="application/ld+json"]'))try{const p=JSON.parse(s.textContent);nodes.push(...(p['@graph']||[p]));}catch{}
         const attraction=nodes.find(n=>[n['@type']].flat().includes('TouristAttraction')&&(n.url===canonical||String(n['@id']).startsWith(canonical+'#')));
