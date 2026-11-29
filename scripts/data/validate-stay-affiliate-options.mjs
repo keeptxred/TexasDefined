@@ -62,7 +62,7 @@ function hotelsEvergreenMatches(value, destination, sid) {
 
 // Fort McKavett is a history-and-visitor guide, so lodging belongs with
 // practical visit planning. Avoid two near-identical hotel headings at page end.
-if (!destinationPlanner.includes('destination.slug !== "fort-mckavett" && (') ||
+if (!destinationPlanner.includes('destination.slug !== "fort-mckavett" && destination.slug !== "mount-bonnell" && (') ||
     !destinationPlanner.includes('<div data-stay-nearby-slot aria-label={`Places to stay near ${destination.name}`} />')) {
   errors.push('Destination Visit Planner must not duplicate Fort McKavett\'s earlier contextual lodging slot.');
 }
@@ -76,11 +76,21 @@ if (!(routePlanning >= 0 && routePlanning < routeSlot && routeSlot < routeResear
   errors.push('Fort McKavett lodging slot must be after visitor planning and before research citations.');
 }
 for (const snippet of [
-  'if (normalizePath() !== "/destination/fort-mckavett" && normalizePath() !== "/best-places-to-go-camping-in-texas") container.append(eyebrow, heading);',
-  'if (normalizePath() === "/destination/fort-mckavett") {',
+  'if (normalizePath() !== "/destination/fort-mckavett" && normalizePath() !== "/destination/mount-bonnell" && normalizePath() !== "/best-places-to-go-camping-in-texas") container.append(eyebrow, heading);',
+  'if (normalizePath() === "/destination/fort-mckavett" || normalizePath() === "/destination/mount-bonnell") {',
   'if (slot && current.parentElement !== slot) placeSurface(current, main);',
 ]) if (!expediaBootstrap.includes(snippet)) {
-  errors.push('Fort McKavett consolidated lodging heading or late-hydration repositioning missing: ' + snippet);
+  errors.push('Fort McKavett or Mount Bonnell consolidated lodging heading or late-hydration repositioning missing: ' + snippet);
+}
+
+// Mount Bonnell's optional lodging follows its authority content, not the hero.
+const mountSlot = destinationPlanner.indexOf('destination.slug === "mount-bonnell" && <div role="group" data-stay-nearby-slot');
+const authorityContent = destinationPlanner.indexOf('<DestinationAuthoritySections');
+if (!(authorityContent >= 0 && mountSlot > authorityContent)) {
+  errors.push('Mount Bonnell must have exactly one late contextual lodging slot after visitor authority content.');
+}
+if (!source.includes('["/destination/fort-mckavett", "/destination/mount-bonnell"].includes(window.location.pathname.replace(')) {
+  errors.push('Both approved guides must retain the consolidated booking actions.');
 }
 
 // The Expedia button must be the SAME click-loaded button, inside the CJ
