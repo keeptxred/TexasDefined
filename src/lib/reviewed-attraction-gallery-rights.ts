@@ -3,6 +3,9 @@
  * generic topic-based image grants. Keep each license paired with its source.
  */
 const galleryRights = {
+  "https://commons.wikimedia.org/wiki/File:Mount_Bonnell,_Austin,_Texas_Historical_Marker_(8465061347).jpg": {
+    creator: "Nicolas Henderson", license: "https://creativecommons.org/licenses/by/2.0/", licenseLabel: "CC BY 2.0",
+  },
   "https://commons.wikimedia.org/wiki/File:Bridge_to_the_Falls.jpg": {
     creator: "Corey Leopold", license: "https://creativecommons.org/licenses/by/2.0/", licenseLabel: "CC BY 2.0",
   },

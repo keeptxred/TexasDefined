@@ -47,6 +47,15 @@ export function MetroProximityHubPage({ pageData }: { pageData: HubPageData }) {
       </div>
     </section>
 
+    {metro.slug === "austin" && !highlights.slice(0, 9).some((row) => row.destination.slug === "mount-bonnell") && (
+      <Container className="border-b border-border py-8 sm:py-10">
+        <p className="eyebrow text-primary">Close to central Austin · Outdoor landmark</p>
+        <h2 className="mt-2 font-display text-3xl">Mount Bonnell and Covert Park</h2>
+        <p className="mt-3 max-w-3xl text-sm leading-7 text-muted-foreground">For a short outing without a Hill Country drive, this free limestone overlook offers views above Lake Austin. The stairs and rocky approach are steep; check the trail and accessibility details before visiting.</p>
+        <Link to="/destination/$slug" params={{ slug: "mount-bonnell" }} className="mt-4 inline-block border-b border-primary pb-1 text-sm font-semibold text-primary">Read the Mount Bonnell visitor guide →</Link>
+      </Container>
+    )}
+
     {metro.slug === "mcallen" && <section className="border-b border-border" aria-labelledby="mcallen-world-birding-center">
       <Container className="py-14 sm:py-20">
         <div className="grid gap-8 lg:grid-cols-[1.15fr_0.85fr] lg:items-end">
