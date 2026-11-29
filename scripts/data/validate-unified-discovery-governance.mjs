@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
 const read=(p)=>fs.readFileSync(p,"utf8");
 const server=read("src/server.ts");
 const robots=read("public/robots.txt");
@@ -44,4 +45,5 @@ assert.ok(workflow.includes("No Viator names, product IDs"),"Never paste supplie
 assert.ok(ownerPolicy.includes("approve, reject, or request edits") && ownerPolicy.includes("in ChatGPT"),"Owner decisions must be presented in chat");
 assert.ok(registry.includes("hasRecordedOwnerApproval") && registry.includes('entity.discoveryOrigin === "supplier-candidate"'),"Supplier-derived new pages must fail closed without recorded owner approval");
 assert.ok(read("scripts/ci/verify-viator-discovery-live.mjs").includes("x-robots-tag"),"Source-only live proof must verify noindex");
+execFileSync(process.execPath, ["scripts/data/validate-discovery-publication-duplicates.mjs", "--self-test"], {stdio:"inherit"});
 console.log("Unified event, attraction and Viator governance passed: non-indexable supplier research; original-authority quality gates; optional calendar offers; official event occurrence independence.");
