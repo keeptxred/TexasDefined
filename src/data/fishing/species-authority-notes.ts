@@ -84,12 +84,14 @@ export const FISH_AUTHORITY_SOURCES = {
   "trout": {
     "url": "https://tpwd.texas.gov/fishboat/fish/management/stocking/trout_stocking.phtml",
     "label": "Current rainbow trout stocking schedule",
-    "witness": "Trout Stocking Schedule"
+    "witness": "Trout Stocking Schedule",
+    "checkedAt": "2026-11-30"
   },
   "neighborhood": {
     "url": "https://tpwd.texas.gov/fishboat/fish/programs/neighborhood-fishin/stocking.phtml",
     "label": "Neighborhood Fishin' stocking locations",
-    "witness": "Rainbow trout"
+    "witness": "Rainbow trout",
+    "checkedAt": "2026-11-30"
   },
   "records": {
     "url": "https://tpwd.texas.gov/fishboat/fish/action/staterecords.php?age_group=all&browse=Submit&env=FW&list=4",
@@ -120,9 +122,40 @@ export const FISH_AUTHORITY_SOURCES = {
     "url": "https://tpwd.texas.gov/fishboat/fish/action/waterecords.php?WB_code=0743",
     "label": "Lake Travis historical fish records",
     "witness": "Cichlid, Rio Grande"
+  },
+  "whitebassRun": {
+    "url": "https://tpwd.texas.gov/newsmedia/releases/?req=20260223a",
+    "label": "February 2026 white bass run and public access",
+    "witness": "Chandler River Park",
+    "checkedAt": "2026-11-30"
+  },
+  "trout2026": {
+    "url": "https://tpwd.texas.gov/newsmedia/releases/?req=20261117a",
+    "label": "November 2026 winter trout stocking announcement",
+    "witness": "319,915",
+    "checkedAt": "2026-11-30"
+  },
+  "guadalupe": {
+    "url": "https://tpwd.texas.gov/huntwild/wild/species/gdb/",
+    "label": "Guadalupe bass biology and native range",
+    "witness": "Edwards Plateau",
+    "checkedAt": "2026-11-30"
+  },
+  "lbjFish": {
+    "url": "https://tpwd.texas.gov/fishboat/fish/recreational/lakes/lbj/index.phtml",
+    "label": "Lake LBJ fishing opportunities",
+    "witness": "Guadalupe bass",
+    "checkedAt": "2026-11-30"
+  },
+  "travisFish": {
+    "url": "https://tpwd.texas.gov/fishboat/fish/recreational/lakes/travis/",
+    "label": "Lake Travis fishing opportunities",
+    "witness": "Guadalupe bass",
+    "checkedAt": "2026-11-30"
   }
 } as const;
-export interface FishAuthorityNote { title: string; description: string; guidance: string; source: keyof typeof FISH_AUTHORITY_SOURCES; extraSources?: readonly (keyof typeof FISH_AUTHORITY_SOURCES)[]; related: readonly string[]; lakes: readonly string[]; riverGuides?: readonly {slug:string; name:string}[]; }
+export function fishAuthoritySourceCheckedAt(key: keyof typeof FISH_AUTHORITY_SOURCES) { const source: { checkedAt?: string } = FISH_AUTHORITY_SOURCES[key] as { checkedAt?: string }; return source.checkedAt ?? FISH_AUTHORITY_EDITORIAL_UPDATED_AT; }
+export interface FishAuthorityNote { editorialUpdatedAt?: string; title: string; description: string; guidance: string; source: keyof typeof FISH_AUTHORITY_SOURCES; extraSources?: readonly (keyof typeof FISH_AUTHORITY_SOURCES)[]; related: readonly string[]; lakes: readonly string[]; riverGuides?: readonly {slug:string; name:string}[]; }
 export const FISH_AUTHORITY_NOTES: Record<string,FishAuthorityNote> = {
   "largemouth-bass": {
     "title": "Largemouth Bass in Texas: Lakes, Tackle & Identification",
@@ -163,23 +196,30 @@ export const FISH_AUTHORITY_NOTES: Record<string,FishAuthorityNote> = {
   "guadalupe-bass": {
     "title": "Guadalupe Bass: Texas State Fish & Hill Country Fishing",
     "description": "Find the Texas state fish in flowing Hill Country waters; compare black bass markings and explore documented river access.",
-    "guidance": "The South Llano River public-access reach is specifically identified by TPWD for Guadalupe bass. In clear flowing water, cast across a riffle seam or behind a rock, letting a small lure drift naturally. The restoration initiative is a better starting point for selecting an access reach than assuming an entire reservoir supports this fish. Check current access and local limits.",
+    "guidance": "The South Llano River public-access reach is specifically identified by TPWD for Guadalupe bass. In clear flowing water, cast across a riffle seam or behind a rock, letting a small lure drift naturally. The restoration initiative is a better starting point for selecting an access reach than assuming an entire reservoir supports this fish. Check current access and local limits. Texas' state fish is native to parts of the Edwards Plateau and its surrounding drainages, rather than every Texas river. TPWD's Lake LBJ and Lake Travis fishery pages also identify Guadalupe bass; use their access guides to compare reservoir and river-arm fishing. Begin with small presentations beside flowing-water cover; compare any fish with smallmouth or spotted bass before identifying it. A stocking or restoration record does not establish present abundance.",
     "source": "llano",
     "related": [
       "smallmouth-bass",
       "largemouth-bass",
       "spotted-bass"
     ],
-    "lakes": [],
+    "lakes": [
+      "lake-lbj",
+      "lake-travis"
+    ],
     "extraSources": [
-      "conservation"
+      "conservation",
+      "guadalupe",
+      "lbjFish",
+      "travisFish"
     ],
     "riverGuides": [
       {
         "slug": "texas-llano-river-guide",
         "name": "Llano River access and visitor guide"
       }
-    ]
+    ],
+    "editorialUpdatedAt": "2026-11-30"
   },
   "spotted-bass": {
     "title": "Spotted Bass in Texas: Identification & Fishing Habitat",
@@ -294,17 +334,22 @@ export const FISH_AUTHORITY_NOTES: Record<string,FishAuthorityNote> = {
   "white-bass": {
     "title": "White Bass in Texas: Spring Runs & Identification",
     "description": "Plan a white bass trip around seasonal movement; compare it with striped and hybrid striped bass.",
-    "guidance": "TPWD's Central Texas white bass biology guide explains the relationship between white, striped and hybrid striped bass. Look for moving schools and tributary access when fish are migrating; outside the run, search for schooling fish rather than assuming they remain in a creek. Examine tongue tooth patches together with other traits before using a species-specific limit.",
+    "guidance": "TPWD's Central Texas white bass biology guide explains the relationship between white, striped and hybrid striped bass. Look for moving schools and tributary access when fish are migrating; outside the run, search for schooling fish rather than assuming they remain in a creek. Examine tongue tooth patches together with other traits before using a species-specific limit. For spring bank fishing, compare the Neches River above Lake Palestine at Chandler River Park with the Colorado River above Lake Buchanan at Colorado Bend State Park. TPWD's February 2026 report identified these as access options and explained that upstream migration depends on river flow and reservoir connectivity; that report is not a forecast for 2027. When fish are moving through a tributary, try a small jig along current seams. If low water interrupts the run, consider reservoir schooling opportunities instead. Check current access and river levels before traveling.",
     "source": "whitebass",
     "related": [
       "striped-bass",
       "hybrid-striped-bass",
       "freshwater-drum"
     ],
-    "lakes": [],
+    "lakes": [
+      "lake-palestine",
+      "lake-buchanan"
+    ],
     "extraSources": [
-      "blackBass"
-    ]
+      "blackBass",
+      "whitebassRun"
+    ],
+    "editorialUpdatedAt": "2026-11-30"
   },
   "striped-bass": {
     "title": "Striped Bass in Texas: Open-Water Fishing & Identification",
@@ -397,13 +442,21 @@ export const FISH_AUTHORITY_NOTES: Record<string,FishAuthorityNote> = {
   "rainbow-trout": {
     "title": "Rainbow Trout in Texas: Winter Stocking & Fishing",
     "description": "Find TPWD's seasonal stocking schedule, distinguish stocked trout waters and plan a cold-season trip.",
-    "guidance": "TPWD's 2026–2027 schedule includes Possum Kingdom Tailrace and Neighborhood Fishin' ponds; stocking dates are plans, not evidence of fish being present on the day you arrive. Match a small presentation to the current and available depth; check the latest schedule, public access and site-specific restrictions before traveling. The tailrace differs from the reservoir itself.",
+    "guidance": "TPWD's 2026–2027 schedule includes Possum Kingdom Tailrace and Neighborhood Fishin' ponds; stocking dates are plans, not evidence of fish being present on the day you arrive. Match a small presentation to the current and available depth; check the latest schedule, public access and site-specific restrictions before traveling. The tailrace differs from the reservoir itself. For the 2026–27 season, TPWD announced a planned 319,915 trout statewide in November. Examples in the schedule reviewed November 30 include Mary Jo Peckham Park in Katy, Blanco State Park and the Llano River at Castell. A neighborhood pond is a sensible first outing for a beginner with light tackle; a flowing river calls for a presentation that drifts naturally and extra care around current. At the Possum Kingdom tailrace, check dam releases and river access separately from the reservoir. Use the live schedule to confirm the next stocking date rather than interpreting a scheduled date as a completed release.",
     "source": "trout",
     "related": [],
     "lakes": [],
     "extraSources": [
-      "neighborhood"
-    ]
+      "neighborhood",
+      "trout2026"
+    ],
+    "riverGuides": [
+      {
+        "slug": "texas-llano-river-guide",
+        "name": "Llano River access and visitor guide"
+      }
+    ],
+    "editorialUpdatedAt": "2026-11-30"
   },
   "bowfin": {
     "title": "Bowfin in Texas: Identification & East Texas Backwaters",
@@ -545,3 +598,5 @@ export const FISH_AUTHORITY_NOTES: Record<string,FishAuthorityNote> = {
     ]
   }
 };
+
+export function fishAuthorityEditorialDate(slug: string) { return FISH_AUTHORITY_NOTES[slug]?.editorialUpdatedAt ?? FISH_AUTHORITY_EDITORIAL_UPDATED_AT; }
