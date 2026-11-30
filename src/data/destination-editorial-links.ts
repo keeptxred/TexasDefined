@@ -9,7 +9,22 @@ export type DestinationEditorialLink = {
 };
 
 const DESTINATION_EDITORIAL_LINKS: Record<string, DestinationEditorialLink[]> = {
+  "texas-state-capitol": [
+    { href: "/destination/texas-governors-mansion", label: "Texas Governor's Mansion tours", description: "Compare the public legislative building with the executive residence, which requires advance reservations." },
+    { href: "/destination/historic-driskill-hotel", label: "Historic Driskill Hotel", description: "Continue the downtown architectural comparison with the nineteenth-century Romanesque hotel." },
+  ],
+  "lbj-presidential-library-austin": [
+    { href: "/destination/historic-driskill-hotel", label: "Historic Driskill Hotel", description: "Connect the Johnson family's Austin history with a separate operating historic hotel." },
+    { href: "/destination/texas-governors-mansion", label: "Texas Governor's Mansion", description: "Compare the presidential archive with the historic state executive residence." },
+  ],
+  "austin-nature-and-science-center": [
+    { href: "/destination/mount-bonnell", label: "Mount Bonnell geology overlook", description: "Continue a nature outing with a short steep ridge visit and summit geology interpretation." },
+    { href: "/destination/congress-avenue-bridge-bats", label: "Congress Avenue Bridge bats", description: "Compare a nature education center with responsible viewing of a living urban bat colony." },
+  ],
   "congress-avenue-bridge-bats": [
+    {"href":"/destination/austin-nature-and-science-center","label":"Austin Nature & Science Center","description":"Plan a separate nature-learning outing when bat flight conditions are unsuitable."},
+    {"href":"/destination/mount-bonnell","label":"Mount Bonnell overlook","description":"Compare a high limestone viewpoint with the downtown river corridor."},
+    {"href":"/destination/historic-driskill-hotel","label":"Historic Driskill Hotel","description":"Pair a free evening wildlife stop with a separate downtown architecture visit."},
     {
       "href": "/city/austin",
       "label": "Austin city guide",
@@ -32,6 +47,8 @@ const DESTINATION_EDITORIAL_LINKS: Record<string, DestinationEditorialLink[]> = 
     }
   ],
   "texas-governors-mansion": [
+    {"href":"/destination/historic-driskill-hotel","label":"Driskill Hotel architecture","description":"Compare Greek Revival civic domestic architecture with Romanesque commercial architecture."},
+    {"href":"/destination/lbj-presidential-library-austin","label":"LBJ Presidential Library","description":"Explore presidential and state civic history in a separately ticketed museum."},
     {
       "href": "/city/austin",
       "label": "Austin city guide",
@@ -54,6 +71,9 @@ const DESTINATION_EDITORIAL_LINKS: Record<string, DestinationEditorialLink[]> = 
     }
   ],
   "historic-driskill-hotel": [
+    {"href":"/destination/texas-governors-mansion","label":"Texas Governor's Mansion","description":"Contrast the hotel's Romanesque facade with the reserved-tour Greek Revival residence."},
+    {"href":"/destination/lbj-presidential-library-austin","label":"LBJ Presidential Library","description":"Follow the Johnson family's history through archival exhibits rather than hotel anecdotes."},
+    {"href":"/destination/congress-avenue-bridge-bats","label":"Congress Avenue Bridge bat viewing","description":"Plan a separate free waterfront evening stop."},
     {
       "href": "/city/austin",
       "label": "Austin city guide",
@@ -76,6 +96,9 @@ const DESTINATION_EDITORIAL_LINKS: Record<string, DestinationEditorialLink[]> = 
     }
   ],
   "mount-bonnell": [
+    {"href":"/destination/austin-nature-and-science-center","label":"Austin Nature & Science Center","description":"Choose a separate nature-education stop with its own accessible facilities and posted hours."},
+    {"href":"/destination/congress-avenue-bridge-bats","label":"Congress Avenue Bridge bats","description":"Compare the Lake Austin ridge with the downtown Lady Bird Lake wildlife colony."},
+    {"href":"/fishing/lakes/lake-austin","label":"Lake Austin fishing and access","description":"Find actual water-access facilities rather than treating the overlook as a boat launch."},
     { href: "/city/austin", label: "Austin city guide", description: "Plan a west Austin overlook alongside central-city sightseeing." },
     { href: "/county/travis", label: "Travis County guide", description: "Explore the Colorado River and limestone Hill Country landscape." },
     { href: "/explore/near/austin", label: "Explore near Austin", description: "Compare short outdoor stops and longer Hill Country hikes." },
