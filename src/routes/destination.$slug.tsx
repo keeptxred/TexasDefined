@@ -18,6 +18,7 @@ import { ArticleCard } from "@/components/editorial/ArticleCard";
 import { DestinationCard } from "@/components/editorial/DestinationCard";
 import { MuseumDossierContent } from "@/components/editorial/MuseumDossierContent";
 import { DestinationRelationships } from "@/components/editorial/DestinationRelationships";
+import { SutiEditorialIllustrations } from "@/components/editorial/SutiEditorialIllustrations";
 import { MoodyGardensSpotlights } from "@/components/editorial/MoodyGardensSpotlights";
 import { moodyGardensEditorialDates } from "@/data/destination-curation-moody-gardens";
 import { ElPasoAreaCrossLinks } from "@/components/content/ElPasoAreaAuthority";
@@ -306,7 +307,7 @@ const indexable = audit.readyForIndexing && (isPrimaryTripPlannerDestination(des
     // The reviewed Comanche museum record can retain an older source-check date
     // even after a substantive editorial revision. Its sitemap already uses updatedAt;
     // WebPage.dateModified must use that same verified revision date, never stale review metadata.
-    const substantiveModifiedAt = ["comanche-county-historical-museum", "heritage-center-cherokee-county-rusk"].includes(destination.slug)
+    const substantiveModifiedAt = ["comanche-county-historical-museum", "heritage-center-cherokee-county-rusk"].includes(destination.slug) || isSuti
       ? (destination.updatedAt && destination.updatedAt > (destination.sourceCheckedAt ?? "")
         ? destination.updatedAt : destination.sourceCheckedAt)
       : destination.slug === "moody-gardens"
@@ -714,6 +715,7 @@ function DestinationPage() {
             <a href="/explore/tierra-blanca-creek" className="mt-4 inline-block text-sm font-semibold text-primary underline underline-offset-4">Explore Tierra Blanca Creek and Canyon's historic watershed</a>
           </aside>}
         </section>
+        {destination.slug === "suti-craft-distillery" && <SutiEditorialIllustrations />}
         {destination.gallery && destination.gallery.length > 0 && (
           <section aria-labelledby="destination-photo-archive" className="mt-12 border-t border-border pt-8">
             <p className="eyebrow text-primary">{oliveCompanyOwnerPhoto ? "Photos supplied by the business" : "Documentary photographs"}</p>

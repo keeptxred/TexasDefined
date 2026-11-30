@@ -47,7 +47,7 @@ export const sutiCraftDistilleryAuthority: Destination = {
   "managingAuthority": "SuTi Craft Distillery",
   "officialUrl": "https://www.sutiusa.com/",
   "sourceCheckedAt": "2026-11-29",
-  "updatedAt": "2026-11-29",
+  "updatedAt": "2026-11-30",
   "directions": "Use 528 W Kennedale Pkwy, Kennedale, TX 76060. Texas Highways described a parking lot at the distillery in April 2024; current parking capacity, accessible spaces and entrance arrangements have not been confirmed. Follow onsite signs or call before arrival.",
   "accessibilityNotes": "The 2024 independent report describes a parking lot but does not establish current accessible spaces, step-free routes, restrooms, seating or minor admission. Call SuTi at 817-330-3976 before visiting if these affect your plans.",
   "visitorFaqs": [
