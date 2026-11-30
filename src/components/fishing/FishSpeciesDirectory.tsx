@@ -23,6 +23,13 @@ export function FishSpeciesDirectory({ pageData }: { pageData: DirectoryData }) 
 
         <p className="mt-7 max-w-4xl border-l-2 border-primary pl-5 text-sm leading-7 text-muted-foreground">Scope note: This is a curated freshwater fishing directory, not a complete biological inventory or a complete list of Texas-regulated game fish. For example, Alabama bass has its own directory entry because it is distinct from spotted bass; see the Alan Henry fisheries survey for the introduced population. <a href="https://tpwd.texas.gov/regulations/outdoor-annual/fishing/general-rules-regulations/general-fishing-regulations" target="_blank" rel="noreferrer noopener" className="border-b border-primary text-primary">Consult TPWD's complete current game-fish list</a>.</p>
 
+        <section className="mt-8 border-y border-border py-6" aria-labelledby="species-quick-links">
+          <h2 id="species-quick-links" className="font-display text-2xl">Find your fish by name</h2>
+          <p className="mt-2 text-sm text-muted-foreground">Choose any of the {pageData.completeSpeciesGuides} illustrated guides for identification, habitat, fishing advice and sources. No scrolling through lake lists required.</p>
+          <ul className="mt-4 grid grid-cols-2 gap-x-4 gap-y-3 sm:grid-cols-3 lg:grid-cols-4">
+            {pageData.groups.flatMap(group => group.species).filter(row => row.completeGuide).sort((a,b) => a.commonName.localeCompare(b.commonName)).map(row => <li key={row.id}><a data-species-quick-link={row.slug} href={fishingFoundationAnchor("species", row.slug)} className="text-sm font-semibold underline decoration-border underline-offset-4 hover:text-primary">{row.commonName}</a></li>)}
+          </ul>
+        </section>
         <nav className="mt-8 flex flex-wrap gap-3" aria-label="Jump to fish group">{pageData.groups.map(group => <a key={group.id} className="border border-border px-3 py-2 text-sm font-semibold hover:text-primary" href={`#family-${group.id}`}>{group.name}</a>)}</nav>
         <div className="mt-12 space-y-14">
           {pageData.groups.map((group) => (
@@ -44,12 +51,12 @@ export function FishSpeciesDirectory({ pageData }: { pageData: DirectoryData }) 
                     {row.scientificName && <p className="mt-1 text-xs italic text-muted-foreground">{row.scientificName}</p>}
                     <p className="mt-3 text-sm leading-6 text-muted-foreground">{row.summary}</p>
 
-                    {row.completeLakes.length > 0 ? <div className="mt-5">
-                      <p className="eyebrow text-muted-foreground">In complete lake guides</p>
+                    {row.completeLakes.length > 0 ? <details className="mt-5 border-t border-border pt-3">
+                      <summary className="cursor-pointer text-sm font-semibold">Browse {row.completeLakes.length} documented lake {row.completeLakes.length === 1 ? "guide" : "guides"}</summary>
                       <ul className="mt-3 space-y-2">
                         {row.completeLakes.map((lake) => <li key={lake.slug} className="text-sm"><a href={lake.href} className="font-semibold underline decoration-primary/40 underline-offset-4 hover:text-primary">{lake.name}</a><span className="ml-2 text-xs text-muted-foreground">{titleCase(lake.quality)} · {titleCase(lake.prominence)}</span></li>)}
                       </ul>
-                    </div> : null}
+                    </details> : null}
 
                     <div className="mt-5 flex flex-wrap gap-4">
                       {row.completeGuide ? <a href={fishingFoundationAnchor("species", row.slug)} className="eyebrow border-b border-primary pb-1 text-primary">Open species guide →</a> : <a href={`#species-${row.slug}`} className="eyebrow border-b border-primary pb-1 text-primary">Directory entry</a>}

@@ -264,7 +264,7 @@ export const riverRecreationGuideRecords = [
     "route": "For a structured first visit, use South Llano River State Park near Junction. TPWD describes a designated South Llano paddling route with access at the state park, Flatrock Lane and Junction City Park; confirm which put-ins are open and note the park's specific bridge/portage warnings. For a main-stem experience, compare official TPWD leased-access listings near Castell and Kingsland; never assume every low-water crossing is a permitted parking lot or public campsite.",
     "access": "TPWD's river-fishing access directory includes maps for Llano near Junction, Castell and Kingsland, and a separate South Llano route. Use those site-specific maps, park advisories and on-the-ground signage. A paid commercial RV park that offers state-leased fishing access may have separate rules for fishing visitors and overnight guests. Avoid treating a lease as permanent or applying its terms to adjoining private properties.",
     "float": "The South Llano trail is described by TPWD as roughly six miles with several access options, but float times are estimates—not guarantees under drought, strong flow or obstruction conditions. The main Llano can have very different water depth and portage needs; verify the exact section rather than generalizing from the spring-fed South Llano. Look for low-water bridges, snags and upstream rain before launching.",
-    "fish": "TPWD's South Llano material identifies Guadalupe and largemouth bass, sunfish and catfish. Fishing within state park boundaries has the usual state-park licensing exemption, but park-specific gear and protected-water rules may apply. Elsewhere check the state fishing license, species limits and local rules. Consider catch-and-release where native Guadalupe bass populations are under restoration efforts; verify site-specific programs instead of claiming all river reaches are managed identically.",
+    "fish": "TPWD's South Llano material identifies Guadalupe and largemouth bass, sunfish and catfish. Fishing within state park boundaries has the usual state-park licensing exemption, but park-specific gear and protected-water rules may apply. Elsewhere check the state fishing license, species limits and local rules. Consider catch-and-release where native Guadalupe bass populations are under restoration efforts; verify site-specific programs instead of claiming all river reaches are managed identically. TPWD's 2026–27 winter stocking schedule reviewed November 30 lists the Llano at Castell and the South Llano River State Park as separate planned rainbow trout sites. Confirm the precise location and current stocking date before traveling; stocked trout are a seasonal opportunity rather than a year-round population claim.",
     "camp": "South Llano River State Park is the most straightforward official camping base, with reservations and park notices that should be checked for the visit date. Other campgrounds and RV options near Junction, Mason, Llano and Kingsland vary in hookups, river frontage and overnight permission. A useful comparison asks whether the site is on the South Llano, North Llano, main river or a lake; those are not interchangeable locations.",
     "nearby": "An outdoors-centered weekend can combine the state park's hiking, birding and stargazing with a short permitted paddle. Another itinerary follows small-town Llano and Mason heritage while stopping only at identified river access. Farther east, Kingsland connects to the Highland Lakes; distinguish lake recreation from free-flowing river stretches when suggesting boating or fishing.",
     "history": "Limestone country, the broader Colorado basin and the North and South Llano forks shaped early routes and settlements across the region. The river corridor also supports riparian habitat for birds and native fish. Historical accounts of crossings and older public-access descriptions require modern verification because highways, property ownership and access leases can change.",
@@ -292,6 +292,7 @@ export const riverRecreationGuideRecords = [
       ]
     ],
     "extraLinks": [
+      ["/fishing/species/rainbow-trout","Rainbow trout identification and winter stocking guide"],
       ["/fishing/species/guadalupe-bass","Identify Guadalupe bass"],
       ["/fishing/species/largemouth-bass","Identify largemouth bass"],
       ["/fishing/species/channel-catfish","Identify channel catfish"],
@@ -317,6 +318,7 @@ export const riverRecreationGuideRecords = [
       ]
     ],
     "official": [
+      ["TPWD current winter trout stocking schedule","https://tpwd.texas.gov/fishboat/fish/management/stocking/trout_stocking.phtml"],
       ["TPWD South Llano River County Road 150 angling access","https://tpwd.texas.gov/fishboat/fish/recreational/rivers/lease_access/south_llano.phtml"],
       [
         "TPWD South Llano park",
@@ -484,7 +486,7 @@ export const texasRiverRecreationGuideArticles: Article[] = riverRecreationGuide
   hero: { src: river.hero, alt: river.heroAlt, width: river.heroWidth, height: river.heroHeight, credit: river.heroCredit },
   authorId: "a-marisol",
   publishedAt: "2026-10-12",
-  updatedAt: "2026-10-12",
+  updatedAt: river.slug === "texas-llano-river-guide" ? "2026-11-30" : "2026-10-12",
   readingMinutes: 11,
   tags: [river.name, river.region, "Texas rivers", "river fishing", "river camping", "river access", "river paddling"],
   featured: false,
