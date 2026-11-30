@@ -20,7 +20,7 @@ export const galvestonCountyIslandPortJuneteenthArticle: Article = {
   },
   authorId: "a-hollis",
   publishedAt: "2026-08-11",
-  updatedAt: "2026-11-22",
+  updatedAt: "2026-11-30",
   readingMinutes: 16,
   tags: ["Galveston County", "Galveston", "Juneteenth", "Port of Galveston", "Battleship Texas", "Galveston Island State Park", "Texas City"],
   featured: false,
