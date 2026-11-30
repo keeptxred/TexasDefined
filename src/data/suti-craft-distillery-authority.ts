@@ -16,11 +16,11 @@ export const sutiCraftDistilleryAuthority: Destination = {
   },
   "address": "528 W Kennedale Pkwy, Kennedale, TX 76060",
   "hero": {
-    "src": "https://commons.wikimedia.org/wiki/Special:Redirect/file/20200724-NRCS-LSC-0038-Rice_Harvesting.jpg?width=1280",
-    "alt": "Context photograph of a rice harvest near El Campo, Texas, not the SuTi distillery",
-    "width": 1280,
-    "height": 720,
-    "credit": "Lance Cheung / USDA NRCS · public domain · Texas rice harvest near El Campo, 2020; not the distillery or a verified SuTi supplier"
+    "src": "/images/explore/suti/suti-exterior-mapillary-2023.webp",
+    "alt": "Actual white SuTi Craft Distillery building and driveway photographed from Kennedale Parkway on February 12, 2023",
+    "width": 1024,
+    "height": 576,
+    "credit": "kartograf / Mapillary · CC BY-SA 4.0 · February 12, 2023 · converted to WebP"
   },
   "bestSeason": "Year-round during posted tasting-room hours; call before holiday or special trips.",
   "entryNote": "Free tastings and tours advertised by SuTi. Tuesday–Thursday 1–6 p.m.; Friday–Saturday noon–5 p.m.; Sunday–Monday closed. The site's footer lists 1–6 p.m. Tuesday–Saturday, conflicting with its detailed Friday–Saturday hours; confirm before travel. Confirm tour timing and group arrangements at 817-330-3976. Alcohol service is for adults 21 and older.",
@@ -35,7 +35,7 @@ export const sutiCraftDistilleryAuthority: Destination = {
     "Kennedale is easy to pass on a trip between Fort Worth and Arlington, but SuTi offers a reason to make a deliberate stop: a local manufacturing story rooted in Vietnamese-American culture. The distillery makes spirits from rice rather than following the familiar Texas bourbon-centered visitor circuit. The attraction is the production story as much as the tasting counter. Travelers who do not drink can ask whether a production tour without samples is available.",
     "The founders, Suy Dinh and Tien Ngo, came from Vietnam to the United States and combined parts of their first names to create SuTi. CultureMap's December 2020 reporting dates the public opening to November 23, 2020. The partners built a production business around a drink they had missed after emigrating. Their story belongs alongside other Texas immigrant traditions that became local industries, rather than being treated as a novelty imported from somewhere else.",
     "Rượu đế is a distilled rice spirit with roots in southern Vietnam. Rice is the grain; distillation is what distinguishes it from an ordinary fermented rice beverage. It is not simply another name for Japanese sake, nor is every rice whisky the same drink. SuTi's clear rice spirits and its whisky line give visitors a way to understand how ingredients, fermentation, distillation and maturation can produce different results from a related agricultural starting point.",
-    "Texas Highways reported in 2024 that the Lion 45 rice spirit used long-grain rice grown in Southeast Texas, while Old Man used the aromatic Jazzman variety developed at Louisiana State University. Travel Texas also identifies a Texas-grown grain and a Louisiana-grown grain in the two rượu đế offerings. That distinction is important: the products are made in Kennedale, but not all their grain is necessarily Texas-grown. A USDA photograph of a rice harvest near El Campo illustrates the regional crop, not SuTi's actual supplier or property.",
+    "Texas Highways reported in 2024 that the Lion 45 rice spirit used long-grain rice grown in Southeast Texas, while Old Man used the aromatic Jazzman variety developed at Louisiana State University. Travel Texas also identifies a Texas-grown grain and a Louisiana-grown grain in the two rượu đế offerings. That distinction is important: the products are made in Kennedale, but not all their grain is necessarily Texas-grown.",
     "The product names also tell part of the cultural story. Texas Highways describes Old Man's label as a portrait of Ngo's father. A separate line of rice whiskies includes Bolero and Rising Phoenix; Golden Dragon appears in the current company catalog. The Tasting Alliance's 2024 San Francisco World Spirits Competition results independently list silver medals for Old Man and Rising Phoenix. Independent coverage of the American Distilling Institute competition names Rising Phoenix as Best New American Spirit in 2025. The Whiskey Wash's 2026 results list Golden Dragon as a gold medalist and Best of Category in rice whiskey. These are competition-specific distinctions, not an overall ranking of Texas distilleries.",
     "A 2024 Texas Highways report describes the distillery's 2,500-square-foot production warehouse behind the tasting room and equipment including fermentation tanks, a still and a mash tun for cooking rice. Its published photographs show the people and process at the actual distillery; those photographs are linked as documentary research, not reproduced without permission. A visit today may differ depending on staff and the production schedule. Ask before entering work areas, taking photographs or touching equipment.",
     "SuTi's own website advertises complimentary tours and tastings. The regular posted tasting-room schedule is Tuesday through Thursday from 1 to 6 p.m. and Friday and Saturday from noon to 5 p.m.; it lists both Sunday and Monday as closed. The operator's footer still lists 1–6 p.m. Tuesday–Saturday, while its detailed visitor section gives the shorter Friday and Saturday hours. Use the detailed schedule as a starting point and call before traveling, especially on Fridays and Saturdays. The website does not publish a guaranteed departure timetable, maximum group size, duration or detailed reservation policy. A spontaneous visit during open hours is reasonable, but call ahead for a guided tour, group visit or late arrival rather than assuming a guide is immediately available.",
@@ -232,9 +232,9 @@ export const sutiCraftDistilleryAuthority: Destination = {
         "scope": "Approximate location; use operator hours and street address."
       },
       {
-        "label": "USDA NRCS rice harvest photograph — Wikimedia Commons",
-        "url": "https://commons.wikimedia.org/wiki/File:20200724-NRCS-LSC-0038-Rice_Harvesting.jpg",
-        "scope": "Public-domain contextual image; no claim of SuTi supplier relationship."
+        "label": "Mapillary — SuTi exterior photograph by kartograf, February 12, 2023",
+        "url": "https://www.mapillary.com/app/?pKey=159043160275640",
+        "scope": "Actual street-level exterior, captured after the distillery opened; CC BY-SA 4.0, converted to WebP. Does not establish current access, amenities or opening hours."
       },
       {
         "label": "Imbibe — 2025 American Distilling Institute competition results",

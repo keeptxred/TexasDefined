@@ -21,3 +21,14 @@ assert.match(component,/fetchPriority="low"/);
 const route=readFileSync("src/routes/destination.$slug.tsx","utf8");
 assert.ok(route.includes('{destination.slug === "suti-craft-distillery" && <SutiEditorialIllustrations />}'));
 console.log("Three approved, integrity-checked WebP illustrations, explicit provenance and lazy-loading verified.");
+
+const documentary=JSON.parse(readFileSync('src/data/suti-documentary-photo.json','utf8'));
+const photoBytes=readFileSync('public'+documentary.src);
+assert.equal(createHash('sha256').update(photoBytes).digest('hex'),documentary.sha256);
+assert.equal(photoBytes.length,documentary.bytes);
+assert.equal(photoBytes.subarray(0,4).toString(),'RIFF');assert.equal(photoBytes.subarray(8,12).toString(),'WEBP');
+const record=JSON.parse(readFileSync('src/data/suti-craft-distillery-authority.ts','utf8').split('export const sutiCraftDistilleryAuthority: Destination = ')[1].trim().replace(/;$/,''));
+assert.deepEqual(record.hero,{src:documentary.src,alt:documentary.alt,width:documentary.width,height:documentary.height,credit:documentary.credit});
+assert.ok(record.authorityGuide.sources.some(x=>x.url===documentary.sourceUrl));
+assert.ok(route.includes('sutiExteriorPhoto.license'));assert.ok(route.includes('sutiExteriorPhoto.creatorUrl'));
+console.log('Verified licensed exact-site hero bytes, capture date, provenance and source registry.');

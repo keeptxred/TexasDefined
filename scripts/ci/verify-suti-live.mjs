@@ -4,6 +4,7 @@ import { mkdir, writeFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import { createHash } from 'node:crypto';
 const illustrations=JSON.parse(readFileSync('src/data/suti-editorial-illustrations.json','utf8'));
+const documentary=JSON.parse(readFileSync('src/data/suti-documentary-photo.json','utf8'));
 const { chromium } = createRequire(import.meta.url)(process.env.PLAYWRIGHT_CORE_PATH || '/tmp/texasdefined-wp-qa/node_modules/playwright-core');
 const record = JSON.parse(readFileSync('src/data/suti-craft-distillery-authority.ts','utf8').split('export const sutiCraftDistilleryAuthority: Destination = ')[1].trim().replace(/;$/,''));
 const origin='https://texasdefined.com', path='/destination/'+record.slug, canonical=origin+path;
@@ -20,7 +21,7 @@ try {
   const html=await response.text();
   assert.match(html,/SuTi Craft Distillery/i,'SSR destination identity');
   for(const source of record.authorityGuide.sources) assert.ok(html.includes(source.url),'SSR research link '+source.url);
-  for(const illustration of illustrations) {
+  for(const illustration of [documentary,...illustrations]) {
     assert.ok(html.includes(illustration.src),'SSR illustration '+illustration.src);
     const media=await get(origin+illustration.src);
     assert.equal(media.status,200,'public illustration HTTP '+illustration.src);
@@ -81,12 +82,20 @@ try {
       assert.deepEqual(result.h1,[record.name]);assert.ok(result.overflow<=8,'horizontal overflow');
       assert.ok(result.attraction?.name?.includes(record.name),'TouristAttraction JSON-LD');
       assert.ok(result.attraction.geo?.latitude&&result.attraction.geo?.longitude,'schema geo');
-      assert.match(text,/not the SuTi property|not the distillery/i,'visible contextual image disclosure');
-      assert.ok(!result.attraction.image,'context photo must not describe attraction entity');
+      assert.match(text,/Actual SuTi exterior, photographed February 12, 2023/i,'visible documentary capture date');
+      assert.match(text,/not photographs of the actual SuTi property/i,'visible synthetic gallery disclosure');
+      for(const href of [documentary.sourceUrl,documentary.creatorUrl,documentary.license]) assert.ok(links.includes(href),'photo attribution '+href);
+      assert.equal(result.hero.width,documentary.width);assert.equal(result.hero.height,documentary.height);
+      assert.equal(result.attraction.image?.['@id'],canonical+'#primaryimage','authentic image reference');
       assert.equal(result.webpage?.dateModified,record.updatedAt,'substantive modification date');
       for(const item of illustrations) assert.ok(!JSON.stringify(result.attraction).includes(item.src),'synthetic images must not be attraction photos');
       assert.equal(result.attraction.telephone,'+1-817-330-3976');
-      assert.ok(result.contextImage?.caption?.includes('not the SuTi distillery'),'explicit page-only contextual ImageObject');
+      assert.equal(result.contextImage?.caption,documentary.alt);
+      assert.equal(result.contextImage?.url,origin+documentary.src);
+      assert.equal(result.contextImage?.creator?.name,documentary.creator);
+      assert.equal(result.contextImage?.license,documentary.license);
+      assert.equal(result.contextImage?.acquireLicensePage,documentary.sourceUrl);
+      assert.equal(result.contextImage?.dateCreated,documentary.capturedAt);
       assert.equal(result.webpage?.primaryImageOfPage?.['@id'],canonical+'#primaryimage');
       assert.equal(result.sourceSections,1,'one full research source section');
       assert.ok(links.includes('tel:+18173303976'),'click-to-call');
