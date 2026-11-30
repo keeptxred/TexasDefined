@@ -11,6 +11,9 @@ on:
       - '.github/workflows/mount-bonnell-live-acceptance.yml'
       - 'src/components/explore/MetroProximityHubPage.tsx'
       - 'src/data/mount-bonnell-authority.ts'
+      - 'src/routes/destination.$slug.tsx'
+      - 'src/data/destination-editorial-links.ts'
+      - 'src/data/destination-curated-pairings.ts'
       - 'src/lib/reviewed-attraction-gallery-rights.ts'
 permissions:
   contents: read

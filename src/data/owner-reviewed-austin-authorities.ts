@@ -255,8 +255,8 @@ export const ownerReviewedAustinDestinations: Destination[] = [
           "label": "Trail closures and detours"
         },
         {
-          "href": "/fishing/lakes/lady-bird-lake",
-          "label": "Lady Bird Lake guide"
+          "href": "/texas-paddling-guide",
+          "label": "Texas paddling guide: Lady Bird Lake"
         }
       ]
     }
