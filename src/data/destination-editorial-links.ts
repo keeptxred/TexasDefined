@@ -79,7 +79,7 @@ const DESTINATION_EDITORIAL_LINKS: Record<string, DestinationEditorialLink[]> = 
     { href: "/city/austin", label: "Austin city guide", description: "Plan a west Austin overlook alongside central-city sightseeing." },
     { href: "/county/travis", label: "Travis County guide", description: "Explore the Colorado River and limestone Hill Country landscape." },
     { href: "/explore/near/austin", label: "Explore near Austin", description: "Compare short outdoor stops and longer Hill Country hikes." },
-    { href: "/destination/texas-state-capitol", label: "Texas State Capitol", description: "Pair the historic outdoor landmark with Austin's civic history." },
+    { href: "/texas-paddling-guide", label: "Texas paddling guide", description: "Compare a land-based overlook with named paddling routes and water access." },
   ],
   "albert-bessie-kronkosky-state-natural-area": [
     { href: "/destination/boerne", label: "Boerne weekend base", description: "Use Boerne for dining and lodging while the protected natural area remains a separate reservation." },
