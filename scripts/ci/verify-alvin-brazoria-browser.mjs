@@ -196,6 +196,7 @@ try {
           });
           console.log('CONTRAST '+target.path+' '+mode.label+' '+JSON.stringify(report.accessibility.contrast));
           if (process.env.GITHUB_EVENT_NAME !== 'pull_request') {
+            assert.ok(report.accessibility.contrast.some(x=>x.label==='visible header links'&&x.count>0&&x.failures.length===0),'Header visible link contrast must meet 4.5:1 even over worst-case backdrop');
             if(target.path.includes('alvin-historical-museum'))assert.ok(report.accessibility.contrast.some(x=>x.label==='museum solid hero text and credits'&&x.opaque&&x.count>0&&x.failures.length===0),'Museum contrast backing and text must pass');
             if(target.path==='/county/brazoria')assert.ok(report.accessibility.contrast.filter(x=>x.label!=='visible header links').length===4 && report.accessibility.contrast.filter(x=>x.label!=='visible header links').every(x=>x.opaque&&x.count>0&&x.failures.length===0),'All four tax tables must meet 4.5:1');
           }
