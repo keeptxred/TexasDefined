@@ -14,6 +14,8 @@ for(const r of records){
  assert.equal(r.county,"Travis");assert.equal(r.nearestTown,"Austin");
  assert.ok(r.visitorFaqs.every(f=>f.sourceUrl.startsWith("https://")),path+" FAQ sources");
  assert.ok(read("src/data/image-rights.ts").includes(decodeURIComponent(r.hero.src.split("/file/")[1].split("?")[0])),path+" hero rights");
+ const loaderRightsPattern=read("src/routes/destination.$slug.tsx").match(/const imageRights = (\/[^\n]+\/)\.test\(destination\.hero\.src\)/);
+ assert.ok(loaderRightsPattern&&new RegExp(loaderRightsPattern[1].slice(1,-1)).test(r.hero.src),path+" loader must actually resolve verified hero rights");
  assert.ok(read("src/lib/reviewed-attraction-gallery-rights.ts").includes(r.gallery[0].sourceUrl),path+" gallery rights");
  for(const file of ["src/data/city-authority-profiles.ts","src/data/county-visitor-places.ts","src/lib/reviewed-attraction-canonical-redirect.ts","src/lib/hashed-asset-document-cache-policy.ts","scripts/ci/purge-cloudflare-cache.mjs"]) assert.ok(read(file).includes(path),file+" "+path);
  assert.ok(read("src/components/explore/MetroProximityHubPage.tsx").includes('slug: "'+r.slug+'"'),"metro backlink "+path);
