@@ -20,7 +20,7 @@ export const brazoriaCountyBrazosGulfAngletonArticle: Article = {
   },
   authorId: "a-hollis",
   publishedAt: "2026-08-13",
-  updatedAt: "2026-11-24",
+  updatedAt: "2026-11-30",
   readingMinutes: 24,
   tags: ["Brazoria County", "Angleton", "Alvin", "Alvin Morgan", "Froberg’s Farm", "Nolan Ryan", "Brazos River", "West Columbia", "Lake Jackson", "Freeport", "Surfside Beach", "Brazoria National Wildlife Refuge", "Texas Gulf Coast", "Texas history"],
   featured: false,
