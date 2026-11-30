@@ -80,7 +80,7 @@ try {
             observedLcpMs: window.__tdLabLcp ?? null,
             navigationMs: performance.getEntriesByType('navigation')[0]?.domContentLoadedEventEnd ?? null,
             lcpElement: window.__tdLabLcpDetail ?? null,
-            navigationTiming: (() => { const n = performance.getEntriesByType('navigation')[0]; return n ? {responseStart:n.responseStart,responseEnd:n.responseEnd,domInteractive:n.domInteractive,loadEventEnd:n.loadEventEnd,transferSize:n.transferSize} : null; })(),
+            navigationTiming: (() => { const n = performance.getEntriesByType('navigation')[0]; return n ? {responseStart:n.responseStart,responseEnd:n.responseEnd,domInteractive:n.domInteractive,loadEventEnd:n.loadEventEnd,transferSize:n.transferSize,decodedBodySize:n.decodedBodySize,serverTiming:n.serverTiming.map(t=>({name:t.name,duration:t.duration,description:t.description}))} : null; })(),
             imagesTiming: performance.getEntriesByType('resource').filter(r => ['img','link'].includes(r.initiatorType)).map(r=>({name:r.name,startTime:r.startTime,responseStart:r.responseStart,responseEnd:r.responseEnd,duration:r.duration,transferSize:r.transferSize,decodedBodySize:r.decodedBodySize}))
           };
         });
@@ -91,6 +91,9 @@ try {
         assert.ok(d.types.includes(target.schema), 'Expected entity schema');
         for (const marker of target.markers) assert.ok(d.bodyText.includes(marker), 'Missing visitor-visible marker ' + marker);
         for (const href of target.links) assert.ok(d.links.includes(href) || d.links.includes(origin + href), 'Missing link ' + href);
+        if (target.path === '/destination/alvin-historical-museum') {
+          assert.ok(await page.locator('a[data-entity-id="city:alvin"][href="/city/alvin"]').count(), 'Preserve editorial Alvin auto-links after scoped graph lookup');
+        }
         for (const id of imageIds) {
           const matching = page.locator('img[src*="' + id + '"]').first();
           assert.ok(await matching.count(), 'Missing archive photo ' + id);
