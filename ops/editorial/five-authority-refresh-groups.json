@@ -10,8 +10,8 @@
         3
       ],
       "maxReviewAgeDays": 14,
-      "lastFactReviewAt": "2026-11-14",
-      "lastFactReviewScope": "TPWD 2026–27 APH/LPU/daily permit terms and public-land applicability",
+      "lastFactReviewAt": "2026-11-30",
+      "lastFactReviewScope": "Compared TPWD 2026–27 APH/LPU program and daily-permit official text: permit-year dates, $48/$12/$20, license and endorsements, exemptions, daily check-in/out, cancellation authority and final printed booklet. Canonical directory URL used after legacy index fetch timeout.",
       "requiredLiveMarkers": [
         "Which public-land access route fits the hunt?",
         "TPWD",
@@ -20,7 +20,7 @@
       "officialSources": [
         {
           "name": "TPWD APH access",
-          "url": "https://tpwd.texas.gov/huntwild/hunt/public/annual_public_hunting/index.phtml",
+          "url": "https://tpwd.texas.gov/huntwild/hunt/public/annual_public_hunting/",
           "containsAny": [
             "Annual Public Hunting",
             "2026-27"
@@ -237,8 +237,8 @@
         5
       ],
       "maxReviewAgeDays": 14,
-      "lastFactReviewAt": "2026-11-14",
-      "lastFactReviewScope": "Named venue tailgate area distinctions and FoodSafety.gov guidance; game-specific availability not asserted",
+      "lastFactReviewAt": "2026-11-30",
+      "lastFactReviewScope": "Reverified AT&T stadium designated lot/footprint, end time and cooking restrictions, A&M variable open-access areas, and federal serving, cooking and reheating temperatures. Other venues not represented as newly checked.",
       "requiredLiveMarkers": [
         "Three trips, three very different packing decisions",
         "FoodSafety.gov",
