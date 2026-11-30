@@ -74,6 +74,7 @@ export function ShowcaseLakeGuide({
       />}
       {section === "fish" && <Fish pageData={pageData} />}
       {(!section || section === "fish") && <LakeFishEvidenceLinks lakeSlug={pageData.slug} />}
+      {pageData.slug === "lake-austin" && (!section || section === "nearby") && <aside aria-label="Lake Austin geological viewpoint" className="border-t border-border py-6"><h2 className="font-display text-2xl">See Lake Austin from above</h2><p className="mt-3 text-sm leading-7 text-muted-foreground">Mount Bonnell offers a limestone-ridge overlook and geological interpretation rather than water access. Use the lake access guide for fishing and launching, and plan the steep overlook as a separate outing.</p><a href="/destination/mount-bonnell" className="mt-3 inline-block font-semibold text-primary underline underline-offset-4">Mount Bonnell hiking and visitor guide</a></aside>}
       {section === "access" && <Access pageData={pageData} />}
       {section === "boating" && <Boating pageData={pageData} />}
       {section === "regulations" && <Regulations pageData={pageData} />}
