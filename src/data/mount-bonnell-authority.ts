@@ -33,13 +33,13 @@ export const mountBonnellAuthority: Destination = {
   "body": [
     "Mount Bonnell is a scenic stop rather than a long-distance hike. The elevated ridge separates the view of the Colorado River reservoir from the surrounding residential streets. The view changes with direction: look northwest along Lake Austin toward the Pennybacker Bridge, then turn toward the city's skyline and hills. The park is not a lakeside swimming or boat-launch facility.",
     "Austin's trail directory records a hiking-only route of 0.32 mile and does not identify it as ADA accessible. The main stone staircase is steep; the alternate gravel approach is also uneven and climbs quickly. Visit Austin describes 102 steps and an alternate rocky path; plan for a steep climb rather than treating the staircase count as a measure of accessibility. A short distance does not mean an easy outing for someone with limited mobility.",
-    "For a first visit, allow an editorial estimate of 30–60 minutes, including the climb, time at the pavilion and descent. Give faster walkers room to pass without leaving the established path. Shoes with traction matter on the limestone, particularly after rain. Bring water and sun protection; do not count on a drinking fountain or a visitor center.",
+    "For a first visit, allow an editorial estimate of 30–60 minutes, including the climb, time at the pavilion and descent. Give faster walkers room to pass without leaving the established path. Shoes with traction matter on the limestone, particularly after rain. Bring water and sun protection; do not count on a drinking fountain or a visitor center. Covert Park occupies only 5.36 acres in the city's park inventory. Public restrooms and water service are not confirmed by that inventory; make a restroom stop beforehand and carry drinking water.",
     "Parking is free, but the park is embedded in a residential neighborhood and spaces are finite. Use the marked public parking area, obey signs and keep driveways clear. If the lot is full, return at a quieter time rather than creating an unsafe roadside stop. Austin Police included Covert Park in a 2025 park vehicle-burglary enforcement operation; lock the car and take valuables with you.",
     "The city lists daily hours from 5 a.m. to 10 p.m. Early daylight is a useful choice for cooler conditions and a less hurried visit. Sunset is popular, but bring a light for the return and leave before closing. Avoid the ridge during thunderstorms and stay back from cliff edges; supervise children closely even on a short outing.",
     "The Covert family gave the original park land to Travis County in 1939 and added land in 1957, according to the Travis County Archives. In 1967 the park passed to the City of Austin. A state historical marker followed in 1969, and the park was listed on the National Register of Historic Places in 2015. The historic park is a public landscape, not a commercial attraction requiring a ticket.",
     "The city's history records Maypole celebrations in the 1850s and 1860s and a cable-slide stunt in 1898. The city describes the summit as 784 feet above sea level. The site has served as an outdoor meeting place for generations, well before the present reservoir and neighborhood scenery. The historical marker and federal listing are useful starting points for distinguishing documented park history from local legends.",
     "Lake Austin is an impounded reach of the Texas Colorado River, distinct from Lady Bird Lake downtown and Lake Travis upstream. The views of the river bends explain why this short stop feels different from a waterfront walk; visitors are high above the water rather than beside it.",
-    "For a west Austin half-day, combine the overlook with Mayfield Park and Nature Preserve or the Contemporary Austin's Laguna Gloria. Each operates separately; verify its hours, entry rules and mobility conditions before adding it. A downtown lake trail is a better choice for a longer, flatter waterfront walk than trying to stretch Mount Bonnell into an all-day hike.",
+    "For a west Austin half-day, combine the overlook with Mayfield Park and Nature Preserve or the Contemporary Austin's Laguna Gloria. Each operates separately; verify its hours, entry rules and mobility conditions before adding it. A downtown lake trail is a better choice for a longer, flatter waterfront walk than trying to stretch Mount Bonnell into an all-day hike. Visit Austin identifies parking on Mount Bonnell Road for the overlook and separate Mayfield Park parking reached from West 35th Street. Do not assume the two properties share parking or a continuous accessible path.",
     "The photographs show the landscape in 2008 and the historical marker in 2012, not a real-time view of foliage, railings, path maintenance or current access. Check city information and posted signs for temporary restrictions before leaving.",
     "The limestone ridge and the water below tell two different stories. Austin's park history identifies the bluff as limestone and gives a summit elevation of 784 feet; LCRA records Tom Miller Dam, completed in 1940, as the structure forming Lake Austin. The reservoir therefore postdates the nineteenth-century gatherings at the overlook. The city elevation is measured above sea level, not the vertical height of the staircase. Do not use it as a climb estimate.",
     "Choose the outing based on the least mobile person in your group. Mount Bonnell is a short steep viewpoint; the Lady Bird Lake boardwalk is a separately managed waterfront route with accessible entrances. The Trail Conservancy describes its 1.3-mile boardwalk as ADA-compliant, but temporary detours can change continuity. Confirm the entrances and closures before leaving, rather than assuming the gravel alternative at Mount Bonnell is a wheelchair route."
@@ -79,6 +79,11 @@ export const mountBonnellAuthority: Destination = {
       "question": "Is the alternate path a wheelchair route?",
       "answer": "No accessible route to the summit is confirmed. The city classifies the hiking trail as not ADA accessible; consider the separate Lady Bird Lake boardwalk after checking detours.",
       "sourceUrl": "https://thetrailconservancy.org/visit-the-trail/amenity/boardwalk-entrances-boardwalk-entrances/"
+    },
+    {
+      "question": "What facilities should I plan for at Covert Park?",
+      "answer": "The municipal park directory records 5.36 acres. The park inventory does not confirm visitor restrooms or water service, so use a restroom beforehand and carry water.",
+      "sourceUrl": "https://www.austintexas.gov/parks/locations/park-directory"
     }
   ],
   "authorityGuide": {
@@ -170,6 +175,11 @@ export const mountBonnellAuthority: Destination = {
         "label": "Trail Conservancy detours",
         "url": "https://thetrailconservancy.org/visit/detours/",
         "scope": "Check temporary route closures before a waterfront visit"
+      },
+      {
+        "label": "Visit Austin: Mount Bonnell and Mayfield Park",
+        "url": "https://www.austintexas.org/austin-insider-blog/blog/post/mayfield-park-mount-bonnell/",
+        "scope": "Separate parking areas and local outing pairing"
       }
     ]
   },
@@ -194,6 +204,13 @@ export const mountBonnellAuthority: Destination = {
       "detail": "0.32 mile, hiking only; city directory marks it not ADA accessible.",
       "sourceUrl": "https://www.austintexas.gov/parks/locations/trail-directory",
       "checkedAt": "2026-11-29"
+    },
+    {
+      "topic": "access",
+      "label": "Park size and facilities",
+      "detail": "City inventory records 5.36 acres. Restroom and water service are not confirmed there; plan ahead.",
+      "sourceUrl": "https://www.austintexas.gov/parks/locations/park-directory",
+      "checkedAt": "2026-11-30"
     }
   ],
   "gallery": [
@@ -216,6 +233,12 @@ export const mountBonnellAuthority: Destination = {
         "label": "City trail inventory"
       }
     ],
+    "2": [
+      {
+        "href": "https://www.austintexas.gov/parks/locations/park-directory",
+        "label": "Municipal park inventory and acreage"
+      }
+    ],
     "5": [
       {
         "href": "https://traviscountyhistory.org/online-exhibits/parkshistory/covert-park-former-park/",
@@ -224,6 +247,12 @@ export const mountBonnellAuthority: Destination = {
       {
         "href": "https://npgallery.nps.gov/AssetDetail/NRIS/15000619",
         "label": "National Register listing"
+      }
+    ],
+    "8": [
+      {
+        "href": "https://www.austintexas.org/austin-insider-blog/blog/post/mayfield-park-mount-bonnell/",
+        "label": "Visit Austin's two-park itinerary"
       }
     ],
     "10": [
