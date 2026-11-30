@@ -307,7 +307,7 @@ const indexable = audit.readyForIndexing && (isPrimaryTripPlannerDestination(des
     // The reviewed Comanche museum record can retain an older source-check date
     // even after a substantive editorial revision. Its sitemap already uses updatedAt;
     // WebPage.dateModified must use that same verified revision date, never stale review metadata.
-    const substantiveModifiedAt = ["comanche-county-historical-museum", "heritage-center-cherokee-county-rusk", "suti-craft-distillery"].includes(destination.slug)
+    const substantiveModifiedAt = ["comanche-county-historical-museum", "heritage-center-cherokee-county-rusk"].includes(destination.slug) || isSuti
       ? (destination.updatedAt && destination.updatedAt > (destination.sourceCheckedAt ?? "")
         ? destination.updatedAt : destination.sourceCheckedAt)
       : destination.slug === "moody-gardens"
