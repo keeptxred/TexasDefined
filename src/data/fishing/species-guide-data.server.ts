@@ -4,7 +4,7 @@ import { buildMeta, canonicalLink } from "@/lib/seo";
 import { fishingPlatform, fishingScope } from "./index";
 import { isFishingCurrentlyClosed } from "./operational-closures";
 import { getFishingFishImage } from "./image-library";
-import { FISH_AUTHORITY_NOTES, FISH_AUTHORITY_SOURCES, FISH_AUTHORITY_EDITORIAL_UPDATED_AT } from "./species-authority-notes";
+import { FISH_AUTHORITY_NOTES, FISH_AUTHORITY_SOURCES, fishAuthorityEditorialDate, fishAuthoritySourceCheckedAt } from "./species-authority-notes";
 import { fishSpeciesFamilies } from "./species-catalog";
 import { fishIdentification, FISH_IDENTIFICATION_EDITORIAL_UPDATED_AT } from "./species-identification";
 import {
@@ -52,7 +52,7 @@ function buildFishingSpeciesProfileHead(entry: NonNullable<SpeciesProfileHeadEnt
         url,
         name: title,
         description,
-        dateModified: note ? FISH_AUTHORITY_EDITORIAL_UPDATED_AT : fishIdentification[species.slug] ? FISH_IDENTIFICATION_EDITORIAL_UPDATED_AT : FISHING_SPECIES_VERIFIED_AT,
+        dateModified: note ? fishAuthorityEditorialDate(species.slug) : fishIdentification[species.slug] ? FISH_IDENTIFICATION_EDITORIAL_UPDATED_AT : FISHING_SPECIES_VERIFIED_AT,
         isPartOf: { "@id": `${origin}/#website` },
         mainEntity: { "@id": `${url}#species` },
         citation: sources.map((source) => source.url),
@@ -189,7 +189,7 @@ async function buildSpeciesProfileEntry(slug: CompleteFishingSpeciesSlug) {
   const sources = uniqueByUrl([
     ...species.sources,
     ...(identification ? [{ id: `tpwd-${species.slug}-identification`, name: "Texas Parks & Wildlife Department — Freshwater Fish Identification", url: identification.sourceUrl, checkedAt: species.sources.find(source => source.url === identification.sourceUrl)?.checkedAt ?? "2026-11-15", sourceType: "state" as const }] : []),
-    ...authoritySourceKeys.map(key => ({ id: `authority-${key}`, name: `TPWD — ${FISH_AUTHORITY_SOURCES[key].label}`, url: FISH_AUTHORITY_SOURCES[key].url, checkedAt: FISH_AUTHORITY_EDITORIAL_UPDATED_AT, sourceType: "state" as const })),
+    ...authoritySourceKeys.map(key => ({ id: `authority-${key}`, name: `TPWD — ${FISH_AUTHORITY_SOURCES[key].label}`, url: FISH_AUTHORITY_SOURCES[key].url, checkedAt: fishAuthoritySourceCheckedAt(key), sourceType: "state" as const })),
     ...lakes.flatMap((row) => row.relation.sources),
     ...techniqueApplications.flatMap((row) => [...row.profile.sources, ...row.technique.sources]),
   ]);
