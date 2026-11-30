@@ -70,9 +70,11 @@ try{
    assert.ok(facts.links.includes('https://creativecommons.org/licenses/by/2.0/'),'clickable marker license');
    assert.ok(facts.links.includes('https://commons.wikimedia.org/wiki/File:Mount_Bonnell_2008.jpg'),'exact hero source link');
    for(const target of ['/city/austin','/county/travis','/explore/near/austin'])assert.ok(facts.links.includes(origin+target),'outbound '+target);
+   for(const target of ['/destination/austin-nature-and-science-center','/destination/congress-avenue-bridge-bats','/fishing/lakes/lake-austin'])assert.ok(facts.links.includes(origin+target),'subject outbound '+target);
+   assert.match(facts.text,/GeoSign/i,'geology interpretation');assert.match(facts.text,/restroom stop/i,'facilities advice');
    assert.ok(facts.text.includes('0.32'),'verified trail detail');assert.ok(!errors.length,'browser page errors '+errors.join('; '));
    if(viewport.label==='desktop'){
-    for(const inbound of ['/city/austin','/county/travis','/explore/near/austin']){
+    for(const inbound of ['/city/austin','/county/travis','/explore/near/austin','/destination/austin-nature-and-science-center','/destination/congress-avenue-bridge-bats','/fishing/lakes/lake-austin']){
      const result=await page.goto(origin+inbound,{waitUntil:'domcontentloaded',timeout:45000});assert.equal(result?.status(),200,inbound);
      await page.locator('a[href="'+path+'"], a[href="'+canonical+'"]').first().waitFor({state:'attached',timeout:25000}).catch(async error=>{await page.screenshot({path:out+'/missing-inbound-'+inbound.split('/').pop()+'.png',fullPage:true});throw new Error('Missing visible-route backlink from '+inbound,{cause:error});});
      evidence.checks.push({name:'inbound '+inbound,status:200});
