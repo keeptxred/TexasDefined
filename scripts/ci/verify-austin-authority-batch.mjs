@@ -22,6 +22,17 @@ for(const r of records){
  assert.ok(read("src/data/destination-editorial-links.ts").includes('"'+r.slug+'"'),"editorial links "+path);
 }
 for(const file of ["src/data/destination-query-runtime.ts","src/routes/sitemap-explore[.]xml.ts"]) assert.ok(read(file).includes("ownerReviewedAustinDestinations"),file);
+
+const mount=JSON.parse(read("src/data/mount-bonnell-authority.ts").split("export const mountBonnellAuthority: Destination = ")[1].trim().replace(/;$/,""));
+for(const r of [mount,...records]){
+ assert.ok(r.body.length>=12&&r.visitorFaqs.length>=6,r.slug+" original visitor research");
+ assert.ok(Object.keys(r.bodyReferences||{}).length>=4,r.slug+" contextual citations");
+ for(const [idx,refs] of Object.entries(r.bodyReferences)){
+  assert.ok(r.body[Number(idx)]&&refs.length,r.slug+" paragraph reference");
+  for(const ref of refs) assert.ok(ref.label&&(ref.href.startsWith("/")||r.authorityGuide.sources.some(s=>s.url===ref.href)),r.slug+" verified source registration "+ref.href);
+ }
+}
+assert.ok(read("src/routes/destination.$slug.tsx").includes("data-reviewed-editorial-byline")&&read("src/routes/destination.$slug.tsx").includes("data-reviewed-paragraph-references"),"visible editorial methodology and contextual citations");
 if(process.env.VERIFY_LIVE==="1"){
  const origin="https://texasdefined.com";
  async function get(url){const res=await fetch(url,{headers:{"user-agent":"TexasDefined-AuthorityReview/1.0","cache-control":"no-cache"},signal:AbortSignal.timeout(25000)});assert.equal(res.status,200,url);return res.text();}

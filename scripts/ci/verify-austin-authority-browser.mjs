@@ -63,6 +63,10 @@ try{
     const page=await context.newPage(),errors=[];page.on("pageerror",e=>errors.push(String(e)));
     const response=await page.goto(canonical,{waitUntil:"domcontentloaded",timeout:45000});assert.equal(response?.status(),200);
     await page.locator("h1").waitFor({state:"visible",timeout:25000});
+    assert.equal(await page.locator("[data-reviewed-editorial-byline]").count(),1,"visible editorial methodology");
+    assert.ok(await page.locator("[data-reviewed-paragraph-references]").count()>=4,"contextual research citations");
+    for(const ref of Object.values(record.bodyReferences).flat()){const link=page.locator("[data-reviewed-paragraph-references] a").filter({hasText:ref.label});assert.ok(await link.count(),record.slug+" contextual link "+ref.label);}
+    assert.ok(!await page.locator(".editorial-body a").filter({hasText:/^Austin$/}).count(),"no ambiguous partial Austin links");
     const images=[record.hero,record.gallery[0].image];
     for(const image of images){await page.getByAltText(image.alt,{exact:true}).first().scrollIntoViewIfNeeded();await page.waitForFunction(alt=>[...document.images].some(i=>i.alt===alt&&i.complete&&i.naturalWidth>300&&i.naturalHeight>300),image.alt,{timeout:25000});}
     await page.waitForFunction(urls=>urls.every(u=>[...document.querySelectorAll("a[href]")].some(a=>a.href===u)),record.authorityGuide.sources.map(s=>s.url),{timeout:25000});

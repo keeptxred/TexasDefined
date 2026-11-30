@@ -1285,10 +1285,91 @@ const HISTORIC_SITE_CROSS_LINKS: Record<string, DestinationEditorialLink[]> = {
   ]
 };
 
+const AUSTIN_RESEARCH_LINKS: Record<string, DestinationEditorialLink[]> = {
+  "mount-bonnell": [
+    {
+      "href": "/fishing/lakes/lake-austin",
+      "label": "Lake Austin",
+      "description": "Understand the reservoir below the overlook and actual water access."
+    },
+    {
+      "href": "/destination/congress-avenue-bridge-bats",
+      "label": "Congress Avenue Bridge bats",
+      "description": "Compare a downtown wildlife evening with the west Austin ridge."
+    }
+  ],
+  "congress-avenue-bridge-bats": [
+    {
+      "href": "/fishing/lakes/lady-bird-lake",
+      "label": "Lady Bird Lake",
+      "description": "Compare water access and the downtown reservoir."
+    },
+    {
+      "href": "/destination/mount-bonnell",
+      "label": "Mount Bonnell",
+      "description": "Choose a different Austin outdoor experience."
+    },
+    {
+      "href": "/destination/historic-driskill-hotel",
+      "label": "Historic Driskill Hotel",
+      "description": "Combine a downtown architecture stop with the seasonal wildlife evening."
+    }
+  ],
+  "texas-governors-mansion": [
+    {
+      "href": "/destination/historic-driskill-hotel",
+      "label": "Historic Driskill Hotel",
+      "description": "Compare Greek Revival executive architecture with Romanesque commercial architecture."
+    },
+    {
+      "href": "/destination/lbj-presidential-library-austin",
+      "label": "LBJ Presidential Library",
+      "description": "Continue Texas government history with archival exhibits."
+    }
+  ],
+  "historic-driskill-hotel": [
+    {
+      "href": "/destination/texas-governors-mansion",
+      "label": "Texas Governor’s Mansion",
+      "description": "Compare two distinct nineteenth-century Austin landmarks."
+    },
+    {
+      "href": "/destination/lbj-presidential-library-austin",
+      "label": "LBJ Presidential Library",
+      "description": "Explore the documentary record behind the hotel's Johnson-era connections."
+    }
+  ],
+  "texas-state-capitol": [
+    {
+      "href": "/destination/texas-governors-mansion",
+      "label": "Texas Governor’s Mansion",
+      "description": "Compare the executive residence with the legislative building; reserve mansion tours separately."
+    },
+    {
+      "href": "/destination/historic-driskill-hotel",
+      "label": "Historic Driskill Hotel",
+      "description": "Compare civic architecture with the city's historic commercial hotel."
+    }
+  ],
+  "lbj-presidential-library-austin": [
+    {
+      "href": "/destination/historic-driskill-hotel",
+      "label": "Historic Driskill Hotel",
+      "description": "Read about the hotel’s connection to Lyndon and Lady Bird Johnson."
+    },
+    {
+      "href": "/destination/texas-governors-mansion",
+      "label": "Texas Governor’s Mansion",
+      "description": "Compare the Texas executive residence and presidential history."
+    }
+  ]
+};
+
 export function destinationEditorialLinks(slug: string): DestinationEditorialLink[] {
   // Historic, river, and destination navigation all share one deduplicated
   // editorial link graph; retain newer river links when adding historic links.
   const combined = [
+    ...(AUSTIN_RESEARCH_LINKS[slug] ?? []),
     ...(DESTINATION_EDITORIAL_LINKS[slug] ?? []),
     ...(HISTORIC_SITE_CROSS_LINKS[slug] ?? []),
     ...fullHistoricSiteCrosslinks(slug),

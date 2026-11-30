@@ -5,7 +5,7 @@ export const mountBonnellAuthority: Destination = {
   "brandId": "texasdefined",
   "slug": "mount-bonnell",
   "name": "Mount Bonnell (Covert Park)",
-  "summary": "A free West Austin limestone overlook above Lake Austin, reached by a steep staircase or uneven gravel path. The historic 5.36-acre city park offers a short but strenuous climb, river views and a pavilion.",
+  "summary": "Mount Bonnell in Austin: free Covert Park overlook, 0.32-mile steep trail, 5 a.m.–10 p.m. hours, Lake Austin views, parking and accessibility advice.",
   "category": "outdoors",
   "region": "hill-country",
   "nearestTown": "Austin",
@@ -40,12 +40,14 @@ export const mountBonnellAuthority: Destination = {
     "The city's history records Maypole celebrations in the 1850s and 1860s and a cable-slide stunt in 1898. The city describes the summit as 784 feet above sea level. The site has served as an outdoor meeting place for generations, well before the present reservoir and neighborhood scenery. The historical marker and federal listing are useful starting points for distinguishing documented park history from local legends.",
     "Lake Austin is an impounded reach of the Texas Colorado River, distinct from Lady Bird Lake downtown and Lake Travis upstream. The views of the river bends explain why this short stop feels different from a waterfront walk; visitors are high above the water rather than beside it.",
     "For a west Austin half-day, combine the overlook with Mayfield Park and Nature Preserve or the Contemporary Austin's Laguna Gloria. Each operates separately; verify its hours, entry rules and mobility conditions before adding it. A downtown lake trail is a better choice for a longer, flatter waterfront walk than trying to stretch Mount Bonnell into an all-day hike.",
-    "The photographs show the landscape in 2008 and the historical marker in 2012, not a real-time view of foliage, railings, path maintenance or current access. Check city information and posted signs for temporary restrictions before leaving."
+    "The photographs show the landscape in 2008 and the historical marker in 2012, not a real-time view of foliage, railings, path maintenance or current access. Check city information and posted signs for temporary restrictions before leaving.",
+    "The limestone ridge and the water below tell two different stories. Austin's park history identifies the bluff as limestone and gives a summit elevation of 784 feet; LCRA records Tom Miller Dam, completed in 1940, as the structure forming Lake Austin. The reservoir therefore postdates the nineteenth-century gatherings at the overlook. The city elevation is measured above sea level, not the vertical height of the staircase. Do not use it as a climb estimate.",
+    "Choose the outing based on the least mobile person in your group. Mount Bonnell is a short steep viewpoint; the Lady Bird Lake boardwalk is a separately managed waterfront route with accessible entrances. The Trail Conservancy describes its 1.3-mile boardwalk as ADA-compliant, but temporary detours can change continuity. Confirm the entrances and closures before leaving, rather than assuming the gravel alternative at Mount Bonnell is a wheelchair route."
   ],
   "managingAuthority": "Austin Parks and Recreation",
   "officialUrl": "https://www.austintexas.gov/parks/programs/historic-austin-parks",
   "sourceCheckedAt": "2026-11-29",
-  "updatedAt": "2026-11-29",
+  "updatedAt": "2026-11-30",
   "accessibilityNotes": "City trail inventory says not ADA accessible; both the staircase and unpaved alternate route have substantial grade.",
   "visitorFaqs": [
     {
@@ -72,6 +74,11 @@ export const mountBonnellAuthority: Destination = {
       "question": "Who donated Covert Park?",
       "answer": "Travis County Archives records donations from the Covert family in 1939 and 1957 and transfer to the city in 1967.",
       "sourceUrl": "https://traviscountyhistory.org/online-exhibits/parkshistory/covert-park-former-park/"
+    },
+    {
+      "question": "Is the alternate path a wheelchair route?",
+      "answer": "No accessible route to the summit is confirmed. The city classifies the hiking trail as not ADA accessible; consider the separate Lady Bird Lake boardwalk after checking detours.",
+      "sourceUrl": "https://thetrailconservancy.org/visit-the-trail/amenity/boardwalk-entrances-boardwalk-entrances/"
     }
   ],
   "authorityGuide": {
@@ -148,6 +155,21 @@ export const mountBonnellAuthority: Destination = {
         "label": "Austin Police vehicle burglary advisory",
         "url": "https://www.austintexas.gov/police/news/apd-arrests-multiple-suspects-two-separate-burglary-vehicle-incidents",
         "scope": "Documented local parking security concern"
+      },
+      {
+        "label": "LCRA Highland Lakes and dam history",
+        "url": "https://www.lcra.org/water/dams-and-lakes/",
+        "scope": "Tom Miller Dam, reservoir history and water management"
+      },
+      {
+        "label": "Trail Conservancy accessible boardwalk entrances",
+        "url": "https://thetrailconservancy.org/visit-the-trail/amenity/boardwalk-entrances-boardwalk-entrances/",
+        "scope": "Alternative accessible waterfront route"
+      },
+      {
+        "label": "Trail Conservancy detours",
+        "url": "https://thetrailconservancy.org/visit/detours/",
+        "scope": "Check temporary route closures before a waterfront visit"
       }
     ]
   },
@@ -186,5 +208,51 @@ export const mountBonnellAuthority: Destination = {
       "caption": "The 1969 historical marker photographed September 2, 2012. Its historical accounts and legends should be read in their period context.",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mount_Bonnell,_Austin,_Texas_Historical_Marker_(8465061347).jpg"
     }
-  ]
+  ],
+  "bodyReferences": {
+    "1": [
+      {
+        "href": "https://www.austintexas.gov/parks/locations/trail-directory",
+        "label": "City trail inventory"
+      }
+    ],
+    "5": [
+      {
+        "href": "https://traviscountyhistory.org/online-exhibits/parkshistory/covert-park-former-park/",
+        "label": "Travis County Archives"
+      },
+      {
+        "href": "https://npgallery.nps.gov/AssetDetail/NRIS/15000619",
+        "label": "National Register listing"
+      }
+    ],
+    "10": [
+      {
+        "href": "https://www.austintexas.gov/parks/programs/historic-austin-parks",
+        "label": "Austin park history"
+      },
+      {
+        "href": "https://www.lcra.org/water/dams-and-lakes/",
+        "label": "LCRA dam history"
+      },
+      {
+        "href": "/fishing/lakes/lake-austin",
+        "label": "Lake Austin guide"
+      }
+    ],
+    "11": [
+      {
+        "href": "https://thetrailconservancy.org/visit-the-trail/amenity/boardwalk-entrances-boardwalk-entrances/",
+        "label": "Boardwalk entrances"
+      },
+      {
+        "href": "https://thetrailconservancy.org/visit/detours/",
+        "label": "Current trail detours"
+      },
+      {
+        "href": "/destination/congress-avenue-bridge-bats",
+        "label": "Downtown bat-viewing alternative"
+      }
+    ]
+  }
 };
