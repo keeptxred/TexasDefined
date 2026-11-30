@@ -449,6 +449,16 @@ export const ownerReviewedAustinDestinations: Destination[] = [
           "label": "Historic register geographic reference",
           "url": "https://commons.wikimedia.org/wiki/Category:Texas_Governor%27s_Mansion",
           "scope": "General landmark location"
+        },
+        {
+          "label": "Handbook of Texas: Abner Hugh Cook",
+          "url": "https://www.tshaonline.org/handbook/entries/cook-abner-hugh",
+          "scope": "Builder's career and Greek Revival design"
+        },
+        {
+          "label": "Handbook of Texas: Governor's Mansion",
+          "url": "https://www.tshaonline.org/handbook/entries/governors-mansion",
+          "scope": "Construction, preservation and architectural history"
         }
       ]
     },
@@ -464,7 +474,8 @@ export const ownerReviewedAustinDestinations: Destination[] = [
       "The tour is free, but no place is guaranteed until confirmed. As the property is an official residence, schedules can change. Review the official requirements before departing; do not assume that the Capitol's entry policies apply here. If touring with children, check the operator's rules for carriers and strollers. The Board also advises planning restroom breaks ahead of the visit.",
       "Combine the house with a separate visit to the Texas State Capitol to compare the executive residence with the state's legislative architecture. The Capitol visitor information is administered separately, and its hours and tour access should be checked on their own terms. If mansion reservations are unavailable, choose a Capitol or state-history museum visit instead; the mansion should not be treated as an unrestricted interior attraction.",
       "A reservation checklist: select a date on the Board's official tour page and use its request form or contact the reservationist at 512-305-8524. Screening information is due by noon one week before the tour, so allow more than seven days if possible. Submit sensitive information only through the Board's approved process; secure forms can be requested. Verify the confirmation before adding the mansion to a fixed itinerary.",
-      "The mansion is wheelchair accessible according to the Board. Ask in advance about the appropriate entrance, drop-off and accessible parking; ASL interpretation can be arranged with a week's notice. The published tour rules prohibit strollers and large personal belongings but allow baby carriers. There is no sheltered waiting area or alternate indoor plan for bad weather. This makes a separately planned Capitol visit a more flexible alternative if weather or reservations interfere."
+      "The mansion is wheelchair accessible according to the Board. Ask in advance about the appropriate entrance, drop-off and accessible parking; ASL interpretation can be arranged with a week's notice. The published tour rules prohibit strollers and large personal belongings but allow baby carriers. There is no sheltered waiting area or alternate indoor plan for bad weather. This makes a separately planned Capitol visit a more flexible alternative if weather or reservations interfere.",
+      "The builder was Abner Hugh Cook, whose Austin work helped establish Greek Revival architecture in early statehood. The Handbook of Texas connects his work on the mansion to other substantial houses, including Woodlawn and the Neill-Cochran House. Rather than treating the columns as decorative alone, compare the symmetry, formal entrance and domestic scale with the larger legislative Capitol and the later Romanesque Driskill. They express different civic and private functions through their architecture."
     ],
     "bodyReferences": {
       "0": [
@@ -497,6 +508,16 @@ export const ownerReviewedAustinDestinations: Destination[] = [
         {
           "href": "/destination/texas-state-capitol",
           "label": "Texas State Capitol visitor guide"
+        }
+      ],
+      "12": [
+        {
+          "href": "https://www.tshaonline.org/handbook/entries/cook-abner-hugh",
+          "label": "Abner Cook biography"
+        },
+        {
+          "href": "https://www.tshaonline.org/handbook/entries/governors-mansion",
+          "label": "Mansion historical record"
         }
       ]
     }

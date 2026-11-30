@@ -236,8 +236,8 @@ export const mountBonnellAuthority: Destination = {
         "label": "LCRA dam history"
       },
       {
-        "href": "/destination/lake-austin",
-        "label": "Lake Austin visitor guide"
+        "href": "/fishing/lakes/lake-austin",
+        "label": "Lake Austin fishing and access guide"
       }
     ],
     "11": [

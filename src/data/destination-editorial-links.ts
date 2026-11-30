@@ -1286,12 +1286,10 @@ const HISTORIC_SITE_CROSS_LINKS: Record<string, DestinationEditorialLink[]> = {
 };
 
 const AUSTIN_RESEARCH_LINKS: Record<string, DestinationEditorialLink[]> = {
-  "lake-austin": [{ href: "/destination/mount-bonnell", label: "Mount Bonnell overlook", description: "See the lake from a historic limestone ridge; not a water-access point." }],
   "mount-bonnell": [
-    { "href": "/destination/lake-austin", "label": "Lake Austin visitor guide", "description": "Compare the reservoir’s public access with the ridge overlook." },
     {
       "href": "/fishing/lakes/lake-austin",
-      "label": "Lake Austin",
+      "label": "Lake Austin fishing and access guide",
       "description": "Understand the reservoir below the overlook and actual water access."
     },
     {

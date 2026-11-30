@@ -8,6 +8,11 @@ on:
   pull_request:
     paths:
       - 'src/data/owner-reviewed-austin-authorities.ts'
+      - 'src/data/mount-bonnell-authority.ts'
+      - 'src/data/destination-editorial-links.ts'
+      - 'src/data/destination-curated-pairings.ts'
+      - 'src/routes/texas-paddling-guide.lazy.tsx'
+      - 'src/routes/fishing.lakes.$slug.tsx'
       - 'scripts/ci/verify-austin-authority-browser.mjs'
       - 'scripts/ci/verify-austin-authority-batch.mjs'
       - 'src/routes/destination.$slug.tsx'

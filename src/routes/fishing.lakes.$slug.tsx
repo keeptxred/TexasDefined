@@ -113,5 +113,6 @@ function FishingLakeOverviewRoute() {
     {isLiveLakeLevelSource(data.pageData.sources.liveLevel.url) && <LiveLakeLevelStrip lakeName={data.pageData.overview.name} sourceUrl={data.pageData.sources.liveLevel.url} snapshot={data.liveLakeLevel} />}
     {data.pageData.slug === "sam-rayburn-reservoir" ? <SamRayburnContext surface="reservoir" /> : null}
     <ShowcaseLakeGuide reports={data.reports} guides={data.guides} businesses={data.businesses} placements={data.placements} pageData={data.pageData} />
+    {data.pageData.slug === "lake-austin" && <Container className="border-t border-border py-8"><section aria-labelledby="lake-austin-overlook"><h2 id="lake-austin-overlook" className="font-display text-2xl">See Lake Austin from above</h2><p className="mt-3 max-w-3xl leading-7 text-muted-foreground">For a separate land-based visit, <a href="/destination/mount-bonnell" className="font-semibold text-primary underline underline-offset-4">Mount Bonnell and Covert Park</a> offer a historic limestone overlook and steep hiking route. The park is not a boat ramp or shoreline fishing access point.</p></section></Container>}
   </>;
 }
