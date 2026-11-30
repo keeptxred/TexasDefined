@@ -12,6 +12,7 @@ on:
       - 'src/components/explore/MetroProximityHubPage.tsx'
       - 'src/data/suti-craft-distillery-authority.ts'
       - 'src/data/suti-editorial-illustrations.json'
+      - 'src/data/suti-documentary-photo.json'
       - 'src/components/editorial/SutiEditorialIllustrations.tsx'
       - 'scripts/ci/check-suti-illustration-assets.mjs'
       - 'public/images/explore/suti/**'
