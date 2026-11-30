@@ -491,7 +491,19 @@ async function verifyRecurringLeaf() {
   const path = '/event/texas-renaissance-festival';
   const html = await fetchProduction(path, 'texas-renaissance-festival');
   assert(canonicalHref(html) === `${origin}${path}`, `Texas Renaissance Festival canonical must be ${origin}${path}`);
-  assert(html.includes('Tickets and admission'), 'Texas Renaissance Festival visible page must expose occurrence-backed admission options');
+  // An evergreen recurring guide must not display admission offers from a
+  // completed season. Read the independently reviewed occurrence windows.
+  const source = readFileSync('src/data/major-event-page.server.ts', 'utf8');
+  const record = source.split('if (event.slug === "texas-renaissance-festival") {')[1]?.split('if (event.slug === "mardi-gras-galveston")')[0];
+  const ends = [...(record ?? '').matchAll(/endDate:\s*"(20\d{2}-\d{2}-\d{2})"/g)].map(m=>m[1]).sort();
+  assert(ends.length > 1, 'Texas Renaissance Festival reviewed multi-window schedule is missing');
+  const latestEnd = ends.at(-1);
+  if (currentEventDateKey() > latestEnd) {
+    assert(html.includes('Latest confirmed occurrence has ended.'), 'Texas Renaissance Festival expired page must expose the expired-occurrence warning');
+    assert(!html.includes('Tickets and admission'), 'Texas Renaissance Festival expired page must suppress stale admission pricing');
+  } else {
+    assert(html.includes('Tickets and admission'), 'Texas Renaissance Festival current page must expose occurrence-backed admission options');
+  }
 
   const blocks = extractJsonLd(html);
   assert(blocks.length > 0, 'Texas Renaissance Festival multi-window guide must expose JSON-LD');
