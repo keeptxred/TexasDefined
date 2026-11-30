@@ -154,7 +154,7 @@ export const FISH_AUTHORITY_SOURCES = {
     "checkedAt": "2026-11-30"
   }
 } as const;
-export function fishAuthoritySourceCheckedAt(key: keyof typeof FISH_AUTHORITY_SOURCES) { const source: { checkedAt?: string } = FISH_AUTHORITY_SOURCES[key] as { checkedAt?: string }; return source.checkedAt ?? FISH_AUTHORITY_EDITORIAL_UPDATED_AT; }
+export function fishAuthoritySourceCheckedAt(key: keyof typeof FISH_AUTHORITY_SOURCES) { const source = FISH_AUTHORITY_SOURCES[key]; return "checkedAt" in source ? source.checkedAt : FISH_AUTHORITY_EDITORIAL_UPDATED_AT; }
 export interface FishAuthorityNote { editorialUpdatedAt?: string; title: string; description: string; guidance: string; source: keyof typeof FISH_AUTHORITY_SOURCES; extraSources?: readonly (keyof typeof FISH_AUTHORITY_SOURCES)[]; related: readonly string[]; lakes: readonly string[]; riverGuides?: readonly {slug:string; name:string}[]; }
 export const FISH_AUTHORITY_NOTES: Record<string,FishAuthorityNote> = {
   "largemouth-bass": {
