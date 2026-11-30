@@ -35,7 +35,7 @@ export function DestinationAuthorityGuide({
   // decision and publishes three distinct, operator-sourced visitor FAQs.
   // Avoid a second full-width 'Common visitor questions' section containing
   // nothing but the same duration repeated as one question.
-  const showSeparateVisitorQuestions = destination.slug !== "san-antonio-japanese-tea-garden";
+  const showSeparateVisitorQuestions = !["san-antonio-japanese-tea-garden", "texas-governors-mansion", "historic-driskill-hotel"].includes(destination.slug);
   const nearby = destination.areaGuide?.nearbyAttractions[0];
   const sideTrip = destination.areaGuide?.sideTrips[0];
   const questions = [
