@@ -166,6 +166,45 @@ async function worker() {
   }
 }
 await Promise.all(Array.from({length:concurrency},()=>worker()));
+
+// Verify actual inbound discovery independently of outbound species URLs.
+const discoveryFailures=[];
+let discoveryChecked=0;
+if(speciesOnly) {
+  const byPath=new Map();
+  const expect=(path,slug)=>{const slugs=byPath.get(path)??new Set();slugs.add(slug);byPath.set(path,slugs);};
+  for(const [slug,note] of Object.entries(authorityNotes)){
+    expect("/fishing/species",slug);
+    for(const lake of note.lakes) expect("/fishing/lakes/"+lake,slug);
+    for(const river of note.riverGuides??[]) expect("/article/"+river.slug,slug);
+  }
+  expect("/fishing/seasons","rainbow-trout");
+  expect("/fishing/seasons","white-bass");
+  const entries=[...byPath];
+  for(let i=0;i<entries.length;i+=concurrency){
+    await Promise.all(entries.slice(i,i+concurrency).map(async ([path,slugs])=>{
+      discoveryChecked++;
+      try {
+        const fetched=await fetchText(path);
+        if(fetched.status!==200) throw Error("HTTP "+fetched.status);
+        const actual=new Set(extractHrefLinks(fetched.text).map(originPath).filter(Boolean));
+        for(const slug of slugs) if(!actual.has("/fishing/species/"+slug)) discoveryFailures.push(path+": missing reciprocal link to "+slug);
+        if(path==="/fishing/species"){
+          const quick=tags(fetched.text,"a").filter(tag=>getAttr(tag,"data-species-quick-link"));
+          const expected=new Set(Object.keys(authorityNotes));
+          for(const tag of quick){
+            const slug=getAttr(tag,"data-species-quick-link");
+            if(!expected.delete(slug)||originPath(decode(getAttr(tag,"href")))!=="/fishing/species/"+slug) discoveryFailures.push(path+": duplicate or incorrect quick link "+slug);
+          }
+          for(const slug of expected) discoveryFailures.push(path+": missing prominent quick link "+slug);
+        }
+      }catch(error){discoveryFailures.push(path+": "+String(error));}
+    }));
+  }
+  discoveryFailures.sort();
+  console.log(JSON.stringify({speciesDiscoveryPages:discoveryChecked,failures:discoveryFailures},null,2));
+}
+
 results.sort((a,b)=>a.url.localeCompare(b.url));
 const failed = results.filter((r)=>r.critical.length);
 const noindex = results.filter((r)=>r.acceptance === "NOINDEX_NOT_AUTHORITY");
@@ -175,6 +214,7 @@ const report = {
   sitemapDiscoveryError: sitemap.error, urlCount: fullList.length,
   batch, totalBatches, speciesOnly, scanned: results.length, failures: failed.length,
   noindexNotAuthority: noindex.length,
+  discoveryChecked, discoveryFailures,
   fullAuthorityAccepted: 0,
   explanation: "Passing HTML screen is not proof of accurate original facts, source freshness, real photography, mobile UX or Google acceptance.",
   results,
@@ -198,4 +238,4 @@ fs.writeFileSync(out.replace(/\.json$/,".md"),summary);
 if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,summary);
 console.log(JSON.stringify({urlCount:fullList.length,scanned:results.length,failed:failed.length,noindex:noindex.length,dynamic:sitemap.pages.length,output:out},null,2));
 for (const row of failed) console.error(row.url + ": " + row.critical.join(", "));
-if (failed.length) process.exitCode=1;
+if (failed.length || discoveryFailures.length) process.exitCode=1;
