@@ -5,7 +5,7 @@ export const mountBonnellAuthority: Destination = {
   "brandId": "texasdefined",
   "slug": "mount-bonnell",
   "name": "Mount Bonnell (Covert Park)",
-  "summary": "A free West Austin limestone overlook above Lake Austin, reached by a steep staircase or uneven gravel path. The historic 5.36-acre city park offers a short but strenuous climb, river views and a pavilion.",
+  "summary": "Plan a free Mount Bonnell visit in Austin: 102-step staircase, 0.32-mile hiking trail, hours, parking, accessibility, limestone geology and Lake Austin overlooks.",
   "category": "outdoors",
   "region": "hill-country",
   "nearestTown": "Austin",
@@ -38,14 +38,17 @@ export const mountBonnellAuthority: Destination = {
     "The city lists daily hours from 5 a.m. to 10 p.m. Early daylight is a useful choice for cooler conditions and a less hurried visit. Sunset is popular, but bring a light for the return and leave before closing. Avoid the ridge during thunderstorms and stay back from cliff edges; supervise children closely even on a short outing.",
     "The Covert family gave the original park land to Travis County in 1939 and added land in 1957, according to the Travis County Archives. In 1967 the park passed to the City of Austin. A state historical marker followed in 1969, and the park was listed on the National Register of Historic Places in 2015. The historic park is a public landscape, not a commercial attraction requiring a ticket.",
     "The city's history records Maypole celebrations in the 1850s and 1860s and a cable-slide stunt in 1898. The city describes the summit as 784 feet above sea level. The site has served as an outdoor meeting place for generations, well before the present reservoir and neighborhood scenery. The historical marker and federal listing are useful starting points for distinguishing documented park history from local legends.",
+    "The University of Texas Bureau of Economic Geology installed an interpretive GeoSign on the summit in 2021. Its explanation connects the overlook to the Balcones Escarpment, the associated fault system and regional groundwater. The steep limestone landscape is more than a scenic backdrop: it marks the transition from the higher Hill Country toward the lower lands to the east. Read the sign before comparing the river valley and skyline; do not climb outside the established paths to inspect exposed rock.",
+    "The Handbook of Texas records the overlook's popularity even in the nineteenth century, including picnics held by George and Elizabeth Custer after the Civil War. These documented accounts are distinct from the site's romantic folklore. The city's elevation figure is 784 feet; other historic descriptions report slightly different elevations, which should not be mistaken for the height of the cliff above the water.",
+    "Choose between the stone stairs for a direct climb and the rocky alternate approach for a different footing pattern; neither is a verified accessible route. Plan a restroom stop before arriving and bring drinking water. The city directories do not establish a currently available restroom or drinking fountain at the overlook, so do not count on either. If a visitor needs a reliably accessible trail or restroom, choose a separately confirmed facility instead. Visit Austin describes Mayfield Park as a nearby nature outing with different pet rules: it prohibits pets, while Mount Bonnell welcomes them under applicable park rules.",
     "Lake Austin is an impounded reach of the Texas Colorado River, distinct from Lady Bird Lake downtown and Lake Travis upstream. The views of the river bends explain why this short stop feels different from a waterfront walk; visitors are high above the water rather than beside it.",
     "For a west Austin half-day, combine the overlook with Mayfield Park and Nature Preserve or the Contemporary Austin's Laguna Gloria. Each operates separately; verify its hours, entry rules and mobility conditions before adding it. A downtown lake trail is a better choice for a longer, flatter waterfront walk than trying to stretch Mount Bonnell into an all-day hike.",
     "The photographs show the landscape in 2008 and the historical marker in 2012, not a real-time view of foliage, railings, path maintenance or current access. Check city information and posted signs for temporary restrictions before leaving."
   ],
   "managingAuthority": "Austin Parks and Recreation",
   "officialUrl": "https://www.austintexas.gov/parks/programs/historic-austin-parks",
-  "sourceCheckedAt": "2026-11-29",
-  "updatedAt": "2026-11-29",
+  "sourceCheckedAt": "2026-11-30",
+  "updatedAt": "2026-11-30",
   "accessibilityNotes": "City trail inventory says not ADA accessible; both the staircase and unpaved alternate route have substantial grade.",
   "visitorFaqs": [
     {
@@ -72,6 +75,21 @@ export const mountBonnellAuthority: Destination = {
       "question": "Who donated Covert Park?",
       "answer": "Travis County Archives records donations from the Covert family in 1939 and 1957 and transfer to the city in 1967.",
       "sourceUrl": "https://traviscountyhistory.org/online-exhibits/parkshistory/covert-park-former-park/"
+    },
+    {
+      "question": "How many steps are there?",
+      "answer": "Visit Austin describes 102 steps and an alternative rocky approach; neither is a verified accessible route.",
+      "sourceUrl": "https://www.austintexas.org/austin-insider-blog/blog/post/mount-bonnell-for-beginners/"
+    },
+    {
+      "question": "Are there restrooms and drinking fountains?",
+      "answer": "Current city listings do not confirm these facilities at the overlook. Plan a restroom stop and carry water.",
+      "sourceUrl": "https://www.austintexas.gov/parks/locations/park-directory"
+    },
+    {
+      "question": "What geology can I see?",
+      "answer": "The Bureau of Economic Geology's summit GeoSign explains the Balcones Escarpment, fault zone and groundwater.",
+      "sourceUrl": "https://www.jsg.utexas.edu/news/2021/11/mount-bonnell-gets-geosign/"
     }
   ],
   "authorityGuide": {
@@ -148,6 +166,26 @@ export const mountBonnellAuthority: Destination = {
         "label": "Austin Police vehicle burglary advisory",
         "url": "https://www.austintexas.gov/police/news/apd-arrests-multiple-suspects-two-separate-burglary-vehicle-incidents",
         "scope": "Documented local parking security concern"
+      },
+      {
+        "label": "University of Texas Mount Bonnell GeoSign",
+        "url": "https://www.jsg.utexas.edu/news/2021/11/mount-bonnell-gets-geosign/",
+        "scope": "Interpretive sign installation and geological context"
+      },
+      {
+        "label": "Handbook of Texas Mount Bonnell",
+        "url": "https://www.tshaonline.org/handbook/entries/mount-bonnell",
+        "scope": "Historical visitors and local accounts"
+      },
+      {
+        "label": "Bureau of Economic Geology GeoSign project",
+        "url": "https://www.beg.utexas.edu/geosign",
+        "scope": "Regional limestone geology"
+      },
+      {
+        "label": "Visit Austin Mayfield Park and Mount Bonnell",
+        "url": "https://www.austintexas.org/austin-insider-blog/blog/post/mayfield-park-mount-bonnell/",
+        "scope": "Nearby nature pairing and pet-rule distinction"
       }
     ]
   },
