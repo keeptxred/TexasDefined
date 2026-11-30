@@ -117,7 +117,7 @@ const records: ChristmasAuthorityRecord[] = [
     endDate: "2026-12-23",
     venue: "Zilker Metropolitan Park",
     officialUrl: "https://austintrailoflights.org/event-faqs",
-    sourceCheckedAt: "2026-11-21",
+    sourceCheckedAt: "2026-11-30",
     whyItMatters: "Austin's Trail of Lights fills Zilker Park with illuminated displays, family-friendly traditions and a citywide holiday atmosphere. The most important decision is not which decorations to see, but how the selected night changes admission and how visitors reach the car-restricted park.",
     quickFacts: [
       {
@@ -156,7 +156,7 @@ const records: ChristmasAuthorityRecord[] = [
       },
       {
         title: "Know the walk and weather implications",
-        body: "Plan for roughly one mile of displays plus the distance from parking. The organizer provides an accessible entrance at Lou Neff and Barton Springs roads, accessible toilets and an accessibility center, but not loan wheelchairs or accessible event shuttles. Guests with disabilities and up to three companions can enter from 6 p.m.; required admission still applies on paid nights. Purchase accessible parking in advance and follow the placard instructions. Some trail surfaces may become muddy in rain; check weather and contact the organizer about accommodation needs."
+        body: "The organizer measures the trail at 1.25 miles and estimates a typical visit involves about 2.5 miles of walking including parking and activities. Platinum golf carts only connect designated access points; they do not carry guests through the display route. The organizer provides an accessible entrance at Lou Neff and Barton Springs roads, accessible toilets and an accessibility center, but not loan wheelchairs or accessible event shuttles. Guests with disabilities and up to three companions can enter from 6 p.m.; required admission still applies on paid nights. Purchase accessible parking in advance and follow the placard instructions. The November 10 advance accommodation-request deadline has passed; contact the organizer directly about late requests, which are not guaranteed. The accessibility center has power outlets for mobility devices; bring the appropriate charger. Some trail surfaces may become muddy in rain; check weather and contact the organizer about accommodation needs."
       },
       {
         title: "Pets are restricted",
@@ -164,7 +164,7 @@ const records: ChristmasAuthorityRecord[] = [
       },
       {
         title: "Pair with Austin without overpacking the night",
-        body: "Choose the afternoon around your actual entry and transport plan. A free-night visit avoids admission costs, but it is not one of the scheduled shuttle nights. A south Austin shuttle visit on a paid night can remove the need to reserve Zilker parking. The separate December 4 Night Lights Preview Party is not a regular GA night. The official FAQ also identifies paid wheel and carousel rides and a family privacy tent near Santa's House."
+        body: "Choose the afternoon around your actual entry and transport plan. A free-night visit avoids admission costs, but it is not one of the scheduled shuttle nights. A south Austin shuttle visit on a paid night can remove the need to reserve Zilker parking. The separate December 4 Night Lights Preview Party is not a regular GA night. Budget $8 per Ferris wheel or carousel ride on regular public nights, in addition to any admission and transportation costs. A family privacy tent near Santa's House provides a place for feeding or changing a child. The published disabled-veteran offer includes free admission for the veteran and up to three family members from 6 p.m.; verify eligibility and the separate parking terms with the organizer."
       }
     ],
     relatedLinks: [
@@ -192,7 +192,7 @@ const records: ChristmasAuthorityRecord[] = [
     sources: [
       {
         label: "Austin Trail of Lights 2026 official FAQ",
-        url: "https://austintrailoflights.org/event-faqs/-2026-dates-time-gate-ticket-information-and-location"
+        url: "https://austintrailoflights.org/event-faqs"
       },
       {
         label: "City of Austin event permit information (permit period differs from public admissions)",
@@ -686,7 +686,7 @@ const records: ChristmasAuthorityRecord[] = [
     dateNote: "Concho Christmas Celebration confirms the San Angelo drive-through Tour of Lights December 5–31, 2026, daily 6–10 p.m. Sunday–Thursday and 6 p.m.–midnight Friday–Saturday. The 2.5-mile route enters at Bryant Boulevard and First Street (598 W. First Street). There is no mandatory entry ticket, and any voluntary donation must not be presented as a required fee.",
     venue: "Concho River / 598 W. First Street",
     officialUrl: "https://www.conchochristmascelebration.com/tour-of-lights",
-    sourceCheckedAt: "2026-11-21",
+    sourceCheckedAt: "2026-11-30",
     whyItMatters: "Concho Christmas is a long-running San Angelo community tradition built around a 2.5-mile drive of roughly three million lights along the Concho River. Unlike timed walk-through ticket destinations, the Tour of Lights is vehicle-based with no required admission charge and a suggested donation.",
     quickFacts: [
       {
@@ -733,7 +733,7 @@ const records: ChristmasAuthorityRecord[] = [
       },
       {
         title: "Add downtown San Angelo",
-        body: "Explore Concho Avenue and the riverfront before sunset. On the tour, look for community-sponsored oversized Christmas cards, animated Twelve Days of Christmas and the illuminated poinsettia hillside by the Convention and Visitors Bureau. An overnight stay makes it easier to combine the light tour with downtown San Angelo."
+        body: "Explore Concho Avenue and the riverfront before sunset. On the tour, look for the 78 community-sponsored oversized Christmas cards reported by the organizer, animated Twelve Days of Christmas scenes and the illuminated poinsettia hillside by the Convention and Visitors Bureau. A car carrying four people can budget the suggested $8 vehicle donation rather than four individual admission fees. An overnight stay makes it easier to combine the light tour with downtown San Angelo."
       },
       {
         title: "Respect local traffic controls",
