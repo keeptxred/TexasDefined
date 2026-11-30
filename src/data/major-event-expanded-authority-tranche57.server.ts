@@ -542,7 +542,7 @@ const records: ChristmasAuthorityRecord[] = [
     planningSections: [
       {
         title: "This is the final 12 Days gazebo season",
-        body: "The Dallas Arboretum says 2026 is the last holiday season for the glass-sided 12 Days of Christmas gazebos after twelve years. Do not treat the attraction as a permanent fixture guaranteed to continue into 2027–28."
+        body: "The Dallas Arboretum says 2026 is the last holiday season for the glass-sided 12 Days of Christmas gazebos after twelve years. The Arboretum says the Christmas Village and decorated DeGolyer House will continue in future holiday seasons."
       },
       {
         title: "Select daytime or nighttime access",
