@@ -1,7 +1,7 @@
 import { TEXAS_ENTITY_REGISTRY, findTexasEntity, relationshipsFor, validateTexasEntityRegistry } from '../texas-entity-registry';
 import { countyProfileDescription } from '../county-profile';
 import { loadCountyProfile } from '../county-profile.remote';
-import { hasCountySeriesProfile } from '../county-series';
+import { hasCountySeriesProfile, loadCountySeriesArticle } from '../county-series';
 import { loadLocalGovernmentProfile, localOfficeDescription } from '../local-government-profile';
 import { getCountyPropertyRecordBySlug } from '../property/county-property-data';
 import { isCountyPropertyIndexReady } from '../property/county-property-schema';
@@ -232,13 +232,8 @@ async function enrichAuthoritativeEntity(entity: TexasEntityRecord): Promise<Tex
   return entity;
 }
 
-async function enrichCountyGeographyEntity(entity: TexasEntityRecord): Promise<TexasEntityRecord> {
-  try {
-    const [profile, editorialComplete] = await Promise.all([
-      loadCountyProfile(entity.slug, entity.name),
-      hasCountySeriesProfile(entity.slug),
-    ]);
-    return {
+function applyCountyGeography(entity: TexasEntityRecord, profile: Awaited<ReturnType<typeof loadCountyProfile>>, editorialComplete: boolean): TexasEntityRecord {
+  return {
       ...entity,
       description: editorialComplete ? countyProfileDescription(entity.name, profile) : undefined,
       coordinates: profile.latitude != null && profile.longitude != null
@@ -250,6 +245,40 @@ async function enrichCountyGeographyEntity(entity: TexasEntityRecord): Promise<T
         editorialComplete ? 'county-series-complete' : 'county-guide-in-progress',
       ])],
     };
+}
+
+function applyCountyGovernment(geographic: TexasEntityRecord, localGovernment: Awaited<ReturnType<typeof loadLocalGovernmentProfile>>): TexasEntityRecord {
+  return {
+      ...geographic,
+      officialUrl: localGovernment.countyWebsiteUrl ?? geographic.officialUrl,
+      sourceCheckedAt: geographic.sourceCheckedAt,
+      tags: [...new Set([...(geographic.tags ?? []), 'county-government', 'county-reference'])],
+    };
+}
+
+// The detail route already needs these three values. Read them once, in
+// parallel, and derive the same canonical entity metadata from those results.
+// Restrict callers to reviewed static counties; the normal graph lookup
+// remains available for all other entity kinds and dynamic county records.
+export async function loadStaticCountyDetail(slug: string) {
+  const entity = findTexasEntity(`county:${slug}`);
+  if (!entity || entity.kind !== 'county') return undefined;
+  const [countyProfile, localGovernment, countySeriesArticle] = await Promise.all([
+    loadCountyProfile(slug, entity.name),
+    loadLocalGovernmentProfile(slug, entity.name),
+    loadCountySeriesArticle(slug),
+  ]);
+  const geographic = applyCountyGeography(entity, countyProfile, countySeriesArticle !== null);
+  return { entity: applyCountyGovernment(geographic, localGovernment), countyProfile, localGovernment, countySeriesArticle };
+}
+
+async function enrichCountyGeographyEntity(entity: TexasEntityRecord): Promise<TexasEntityRecord> {
+  try {
+    const [profile, editorialComplete] = await Promise.all([
+      loadCountyProfile(entity.slug, entity.name),
+      hasCountySeriesProfile(entity.slug),
+    ]);
+    return applyCountyGeography(entity, profile, editorialComplete);
   } catch {
     return entity;
   }
@@ -259,12 +288,7 @@ async function enrichCountyEntity(entity: TexasEntityRecord): Promise<TexasEntit
   const geographic = await enrichCountyGeographyEntity(entity);
   try {
     const localGovernment = await loadLocalGovernmentProfile(entity.slug, entity.name);
-    return {
-      ...geographic,
-      officialUrl: localGovernment.countyWebsiteUrl ?? geographic.officialUrl,
-      sourceCheckedAt: geographic.sourceCheckedAt,
-      tags: [...new Set([...(geographic.tags ?? []), 'county-government', 'county-reference'])],
-    };
+    return applyCountyGovernment(geographic, localGovernment);
   } catch (error) {
     console.error(`County government enrichment unavailable for ${entity.slug}`, error);
     return geographic;
