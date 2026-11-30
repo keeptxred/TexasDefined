@@ -125,7 +125,14 @@ try {
           assert.equal(await region.evaluate(el => el === document.activeElement), true, 'Tax table keyboard focus');
           const rates = await rows.locator('td:nth-child(2)').allTextContents();
           assert.ok(rates.some(rate => /[0-9]+\.[0-9]{6}/.test(rate)), 'No numeric county rate');
-          report.taxTable = { countyRows: count, headers, rates, focusable: true };
+          const scrollable = await region.evaluate(el=>el.scrollWidth>el.clientWidth+3);
+          if (scrollable) {
+            await region.evaluate(el=>el.scrollLeft=0);
+            await page.keyboard.press('ArrowRight');
+            await page.waitForTimeout(300);
+            assert.ok(await region.evaluate(el=>el.scrollLeft>0),'Tax table must scroll with keyboard');
+          }
+          report.taxTable = { countyRows: count, headers, rates, focusable: true, scrollable, keyboardScrollVerified:scrollable ? true : null };
         }
         if (target.path === '/county/brazoria' && !mode.javaScriptEnabled && process.env.GITHUB_EVENT_NAME !== 'pull_request') {
           assert.ok(d.bodyText.includes('Interactive rate tables load when JavaScript is available'), 'Missing meaningful tax SSR fallback');
@@ -149,6 +156,50 @@ try {
             return {passes:r.passes.length,violations:r.violations.map(v=>({id:v.id,impact:v.impact,description:v.description,helpUrl:v.helpUrl,nodes:v.nodes.map(n=>({target:n.target,summary:n.failureSummary}))})),incomplete:r.incomplete.map(v=>({id:v.id,nodes:v.nodes.map(n=>({target:n.target,summary:n.failureSummary}))}))};
           });
           report.accessibility.axe = audit;
+          // Resolve axe's indeterminate image/overflow contrast using actual CSS
+          // foreground and composited background colors, not a screenshot guess.
+          // For translucent header surfaces check both black and white backdrop
+          // extremes. For the museum require the real opaque backing panel.
+          report.accessibility.contrast = await page.evaluate(() => {
+            const canvas=document.createElement('canvas');canvas.width=1;canvas.height=1;
+            const ctx=canvas.getContext('2d',{willReadFrequently:true});
+            function pixel(color) {
+              ctx.clearRect(0,0,1,1);ctx.fillStyle='transparent';ctx.fillStyle=color;ctx.fillRect(0,0,1,1);
+              const [r,g,b,a]=ctx.getImageData(0,0,1,1).data;return [r/255,g/255,b/255,a/255];
+            }
+            function over(f,b){return [0,1,2].map(i=>f[i]*f[3]+b[i]*(1-f[3])).concat(1);}
+            function luminance(c){return [0.2126,0.7152,0.0722].reduce((s,w,i)=>s+w*(c[i]<=0.04045?c[i]/12.92:((c[i]+0.055)/1.055)**2.4),0);}
+            function ratio(a,b){const x=luminance(a),y=luminance(b);return (Math.max(x,y)+0.05)/(Math.min(x,y)+0.05);}
+            function test(elements,surface,label) {
+              if(!surface)return {label,count:0,min:null,failures:[],missingSurface:true};
+              const bg=pixel(getComputedStyle(surface).backgroundColor);
+              const backgrounds=[over(bg,[0,0,0,1]),over(bg,[1,1,1,1])];
+              const rows=elements.filter(e=>e.innerText?.trim()).map(e=>{
+                const fg=pixel(getComputedStyle(e).color);
+                return {text:e.innerText.trim().slice(0,120),ratio:Math.min(...backgrounds.map(b=>ratio(over(fg,b),b)))};
+              });
+              return {label,count:rows.length,opaque:bg[3]===1,min:rows.length?Math.min(...rows.map(r=>r.ratio)):null,failures:rows.filter(r=>r.ratio<4.5)};
+            }
+            const results=[];
+            const header=document.querySelector('header');
+            if(header)results.push(test([...header.querySelectorAll('a')].filter(e=>e.checkVisibility()),header,'visible header links'));
+            const panel=document.querySelector('[data-alvin-hero-contrast="solid"]');
+            if(panel)results.push(test([...panel.querySelectorAll('h1,p,a')],panel,'museum solid hero text and credits'));
+            const groups=[...document.querySelectorAll('details')].filter(e=>e.querySelector('[aria-label$="property tax rates table"]'));
+            for(const details of groups){
+              const prior=details.open;details.open=true;
+              const table=details.querySelector('table');
+              if(table)results.push(test([...table.querySelectorAll('th,td,td a')],table,details.querySelector('summary').innerText));
+              details.open=prior;
+            }
+            return results;
+          });
+          console.log('CONTRAST '+target.path+' '+mode.label+' '+JSON.stringify(report.accessibility.contrast));
+          if (process.env.GITHUB_EVENT_NAME !== 'pull_request') {
+            if(target.path.includes('alvin-historical-museum'))assert.ok(report.accessibility.contrast.some(x=>x.label==='museum solid hero text and credits'&&x.opaque&&x.count>0&&x.failures.length===0),'Museum contrast backing and text must pass');
+            if(target.path==='/county/brazoria')assert.ok(report.accessibility.contrast.filter(x=>x.label!=='visible header links').length===4 && report.accessibility.contrast.filter(x=>x.label!=='visible header links').every(x=>x.opaque&&x.count>0&&x.failures.length===0),'All four tax tables must meet 4.5:1');
+          }
+
           // Closed native details hide their descendants from the accessibility tree.
           // Audit those links and rates in the expanded state too, then restore.
           report.accessibility.expanded = await page.evaluate(async () => {
