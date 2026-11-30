@@ -11,6 +11,10 @@ on:
       - '.github/workflows/suti-live-acceptance.yml'
       - 'src/components/explore/MetroProximityHubPage.tsx'
       - 'src/data/suti-craft-distillery-authority.ts'
+      - 'src/data/suti-editorial-illustrations.json'
+      - 'src/components/editorial/SutiEditorialIllustrations.tsx'
+      - 'scripts/ci/check-suti-illustration-assets.mjs'
+      - 'public/images/explore/suti/**'
 permissions:
   contents: read
   statuses: read
@@ -27,7 +31,9 @@ jobs:
         with:
           node-version: '22'
       - name: Syntax check live verifier
-        run: node --check scripts/ci/verify-suti-live.mjs
+        run: |
+          node --check scripts/ci/verify-suti-live.mjs
+          node scripts/ci/check-suti-illustration-assets.mjs
       # Content-changing PRs cannot be tested against the previous production release.
       # Validate source and syntax on PR; exact live assertions run after protected deployment.
       - name: Prepare existing Chrome

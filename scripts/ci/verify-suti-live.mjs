@@ -2,6 +2,8 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
+import { createHash } from 'node:crypto';
+const illustrations=JSON.parse(readFileSync('src/data/suti-editorial-illustrations.json','utf8'));
 const { chromium } = createRequire(import.meta.url)(process.env.PLAYWRIGHT_CORE_PATH || '/tmp/texasdefined-wp-qa/node_modules/playwright-core');
 const record = JSON.parse(readFileSync('src/data/suti-craft-distillery-authority.ts','utf8').split('export const sutiCraftDistilleryAuthority: Destination = ')[1].trim().replace(/;$/,''));
 const origin='https://texasdefined.com', path='/destination/'+record.slug, canonical=origin+path;
@@ -18,6 +20,16 @@ try {
   const html=await response.text();
   assert.match(html,/SuTi Craft Distillery/i,'SSR destination identity');
   for(const source of record.authorityGuide.sources) assert.ok(html.includes(source.url),'SSR research link '+source.url);
+  for(const illustration of illustrations) {
+    assert.ok(html.includes(illustration.src),'SSR illustration '+illustration.src);
+    const media=await get(origin+illustration.src);
+    assert.equal(media.status,200,'public illustration HTTP '+illustration.src);
+    assert.match(media.headers.get('content-type')||'',/image\/webp/i);
+    const bytes=Buffer.from(await media.arrayBuffer());
+    assert.equal(createHash('sha256').update(bytes).digest('hex'),illustration.sha256,'public approved asset '+illustration.src);
+    evidence.checks.push({path:illustration.src,status:200,bytes:bytes.length,sha256:illustration.sha256});
+  }
+  assert.match(html,/AI-generated illustration — not an actual site photograph/);
   const sitemap=await get(origin+'/sitemap-explore.xml'); assert.equal(sitemap.status,200);
   const xml=await sitemap.text(), entries=[...xml.matchAll(/<url\b[^>]*>[\s\S]*?<\/url>/g)].map(m=>m[0]).filter(row=>row.includes('<loc>'+canonical+'</loc>'));
   evidence.checks.push({path:'/sitemap-explore.xml',entries});
@@ -39,6 +51,19 @@ try {
       const related=page.getByRole('navigation',{name:'Related editorial guides for '+record.name});
       await related.waitFor({state:'visible',timeout:30000});
       await related.locator('a[href="/explore/near/fort-worth"]').waitFor({state:'visible',timeout:30000});
+      const gallery=page.locator('#suti-editorial-illustrations');
+      await gallery.waitFor({state:'visible',timeout:25000});
+      assert.match(await gallery.innerText(),/not photographs of the actual SuTi property/);
+      assert.equal(await gallery.locator('figure').count(),3);
+      for(const item of illustrations) {
+        const figure=gallery.locator('figure').filter({has:page.locator('img[src="'+item.src+'"]')});
+        const image=figure.locator('img');
+        await image.scrollIntoViewIfNeeded();
+        await page.waitForFunction(src=>[...document.images].some(i=>i.getAttribute('src')===src&&i.complete&&i.naturalWidth===1439&&i.naturalHeight===810),item.src,{timeout:25000});
+        assert.match(await figure.innerText(),/AI-generated illustration — not an actual site photograph/);
+        assert.equal(await image.getAttribute('alt'),item.alt);
+        assert.equal(await image.getAttribute('loading'),'lazy');
+      }
       const result=await page.evaluate(({alt,canonical})=>{
         const nodes=[];for(const s of document.querySelectorAll('script[type="application/ld+json"]'))try{const p=JSON.parse(s.textContent);nodes.push(...(p['@graph']||[p]));}catch{}
         const attraction=nodes.find(n=>[n['@type']].flat().includes('TouristAttraction')&&(n.url===canonical||String(n['@id']).startsWith(canonical+'#')));
@@ -58,6 +83,8 @@ try {
       assert.ok(result.attraction.geo?.latitude&&result.attraction.geo?.longitude,'schema geo');
       assert.match(text,/not the SuTi property|not the distillery/i,'visible contextual image disclosure');
       assert.ok(!result.attraction.image,'context photo must not describe attraction entity');
+      assert.equal(result.webpage?.dateModified,record.updatedAt,'substantive modification date');
+      for(const item of illustrations) assert.ok(!JSON.stringify(result.attraction).includes(item.src),'synthetic images must not be attraction photos');
       assert.equal(result.attraction.telephone,'+1-817-330-3976');
       assert.ok(result.contextImage?.caption?.includes('not the SuTi distillery'),'explicit page-only contextual ImageObject');
       assert.equal(result.webpage?.primaryImageOfPage?.['@id'],canonical+'#primaryimage');
