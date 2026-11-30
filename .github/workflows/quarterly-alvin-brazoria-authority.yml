@@ -20,9 +20,13 @@ on:
       - 'src/components/editorial/AlvinHistoricalPhotographs.tsx'
       - 'src/components/editorial/MuseumAuthorityNetworkSection.tsx'
       - 'src/routes/$kind.$slug.lazy.tsx'
+      - 'src/routes/$kind.$slug.tsx'
+      - 'src/data/knowledge-graph/index.ts'
+      - 'src/data/destination-query-runtime.ts'
       - 'src/routes/destination.$slug.tsx'
-      - 'src/routes/sitemap[.]xml.ts'
-      - 'src/routes/sitemap-explore[.]xml.ts'
+      # TanStack route filenames contain literal square brackets. Use a
+      # supported wildcard instead of an ambiguous GitHub glob character class.
+      - 'src/routes/sitemap*.ts'
       - 'src/data/texas-entity-registry.ts'
       - 'src/data/fixtures/galveston-county-island-port-juneteenth.ts'
       - 'src/components/layout/Header.tsx'
@@ -41,8 +45,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Validate review script syntax
-        run: node --check scripts/data/verify-alvin-brazoria-authority.mjs
+      - name: Validate review and browser script syntax
+        run: |
+          node --check scripts/data/verify-alvin-brazoria-authority.mjs
+          node --check scripts/ci/verify-alvin-brazoria-browser.mjs
       - name: Install isolated Chrome for public source retrieval and scheduled browser acceptance
         id: chrome
         if: github.event_name != 'pull_request'
@@ -65,11 +71,11 @@ jobs:
           retention-days: 90
       - name: Verify all three guides in scheduled SSR, desktop and mobile Chrome
         id: browser
-        if: always() && github.event_name != 'pull_request' && steps.chrome.outcome == 'success'
+        if: ${{ always() && github.event_name != 'pull_request' && steps.chrome.outcome == 'success' }}
         continue-on-error: true
         run: node scripts/ci/verify-alvin-brazoria-browser.mjs
       - name: Preserve scheduled browser evidence
-        if: always() && github.event_name != 'pull_request' && steps.chrome.outcome == 'success'
+        if: ${{ always() && github.event_name != 'pull_request' && steps.chrome.outcome == 'success' }}
         uses: actions/upload-artifact@v4
         with:
           name: alvin-brazoria-browser-${{ github.run_id }}
@@ -77,11 +83,11 @@ jobs:
           if-no-files-found: error
           retention-days: 90
       - name: Notify owner via existing implementation PR on scheduled drift
-        if: always() && github.event_name != 'pull_request' && (steps.check.outcome == 'failure' || steps.browser.outcome == 'failure' || steps.chrome.outcome == 'failure')
+        if: ${{ always() && github.event_name != 'pull_request' && (steps.check.outcome == 'failure' || steps.browser.outcome == 'failure' || steps.chrome.outcome == 'failure') }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh issue comment 7673 --repo "$GITHUB_REPOSITORY" --body "Monthly Alvin/Brazoria authority check found missing page data, a live/source mismatch or a browser acceptance failure. Review run $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID and its dated evidence artifact. Fix and redeploy; this audit does not automatically rewrite editorial facts."
       - name: Fail on unresolved drift
-        if: always() && (steps.check.outcome == 'failure' || steps.browser.outcome == 'failure' || steps.chrome.outcome == 'failure')
+        if: ${{ always() && (steps.check.outcome == 'failure' || steps.browser.outcome == 'failure' || steps.chrome.outcome == 'failure') }}
         run: exit 1

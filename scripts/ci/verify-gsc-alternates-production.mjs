@@ -51,7 +51,10 @@ async function fetchPage(path, normalizedPath) {
   let last = "";
   for (let attempt = 0; attempt < 3; attempt++) {
     const url = new URL(path, origin);
-    url.searchParams.set("_gsc_proof", String(process.env.GITHUB_SHA || "local").slice(0, 9) + "-" + attempt);
+    // Keep the proof nonce a string even if the SHA prefix ends in 'e':
+    // 99509791e-2 otherwise parses as the JSON number 995097.91 and causes
+    // TanStack search normalization to issue a 307 before the actual check.
+    url.searchParams.set("_gsc_proof", "td-" + String(process.env.GITHUB_SHA || "local").slice(0, 9) + "-" + attempt);
     try {
       const options = {
         signal: AbortSignal.timeout(20_000),
@@ -134,7 +137,7 @@ async function verifyPrimarySitemap() {
   let last = "";
   for (let attempt = 0; attempt < 3; attempt++) {
     const url = new URL("/sitemap.xml", origin);
-    url.searchParams.set("_gsc_proof", String(process.env.GITHUB_SHA || "local").slice(0, 9) + "-" + attempt);
+    url.searchParams.set("_gsc_proof", "td-" + String(process.env.GITHUB_SHA || "local").slice(0, 9) + "-" + attempt);
     try {
       const response = await fetch(url, {
         signal: AbortSignal.timeout(25_000),

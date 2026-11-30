@@ -17,8 +17,14 @@ import { buildMeta, canonicalLink } from '@/lib/seo';
 
 export const Route = createFileRoute('/$kind/$slug')({
   loader: async ({ params }) => {
-    const { findCompleteTexasEntity, TEXAS_ENTITY_REGISTRY } = await import('@/data/knowledge-graph');
-    const entity = await findCompleteTexasEntity(`${params.kind}:${params.slug}`) ?? await findCompleteTexasEntity(params.slug);
+    const { findCompleteTexasEntity, loadStaticCountyDetail, TEXAS_ENTITY_REGISTRY } = await import('@/data/knowledge-graph');
+    // Brazoria's civic and geography sources are reviewed local snapshots.
+    // Reuse the detail data for entity enrichment instead of serially
+    // loading the same profile, government record and county article twice.
+    const countyDetail = params.kind === 'county' && params.slug === 'brazoria'
+      ? await loadStaticCountyDetail(params.slug)
+      : undefined;
+    const entity = countyDetail?.entity ?? await findCompleteTexasEntity(`${params.kind}:${params.slug}`) ?? await findCompleteTexasEntity(params.slug);
     if (!entity || entity.kind !== params.kind) throw notFound();
     const graph = TEXAS_ENTITY_REGISTRY.some((candidate) => candidate.id === entity.id)
       ? TEXAS_ENTITY_REGISTRY.map((candidate) => candidate.id === entity.id ? entity : candidate)
@@ -31,19 +37,20 @@ export const Route = createFileRoute('/$kind/$slug')({
         .filter(isIndexableEntityPage)
         .sort((left, right) => sportsVenuePriority(left) - sportsVenuePriority(right) || left.name.localeCompare(right.name))
       : [];
-    const countySportsEditorial = countySportsCandidates.length
-      ? await getSportsVenueEditorialDescriptions({ data: { ids: countySportsCandidates.map((venue) => venue.id) } })
-      : {};
-    const countySportsVenues = countySportsCandidates.map((venue) => {
-      const description = countySportsEditorial[venue.id];
-      return description ? { ...venue, description } : venue;
-    });
+    const countySportsVenuesPromise = (countySportsCandidates.length
+      ? getSportsVenueEditorialDescriptions({ data: { ids: countySportsCandidates.map((venue) => venue.id) } })
+      : Promise.resolve({} as Record<string, string>))
+      .then((countySportsEditorial) => countySportsCandidates.map((venue) => {
+        const description = countySportsEditorial[venue.id];
+        return description ? { ...venue, description } : venue;
+      }));
     const foodDestinationsPromise = entity.kind === 'county' || entity.kind === 'city'
       ? import('@/data/food-destination-entity-index').then(({ loadEntityFoodDestinations }) => loadEntityFoodDestinations(entity.kind, entity.slug))
       : Promise.resolve([]);
     if (entity.kind !== 'county') {
-      const [foodDestinations, countyStateParks] = await Promise.all([
+      const [foodDestinations, countySportsVenues, countyStateParks] = await Promise.all([
         foodDestinationsPromise,
+        countySportsVenuesPromise,
         entity.kind === 'city'
           ? import('@/data/state-park-county-index').then(({ getCityStateParkLinks }) => getCityStateParkLinks(entity.slug))
           : Promise.resolve([]),
@@ -57,15 +64,16 @@ export const Route = createFileRoute('/$kind/$slug')({
       .filter((park) => park.county?.toLowerCase().replace(/\s+/g, '-') === entity.slug)
       .map(({ slug, name, city, setting, kind, admission }) => ({ slug, name, city, setting, kind, admission })));
 
-    const [countyProfile, localGovernment, countySeriesArticle, countyRvParks, countyMajorEvents, foodDestinations, countyStateParks, countyWaterParks] = await Promise.all([
-      loadCountyProfile(entity.slug, entity.name),
-      loadLocalGovernmentProfile(entity.slug, entity.name),
-      loadCountySeriesArticle(entity.slug),
+    const [countyProfile, localGovernment, countySeriesArticle, countyRvParks, countyMajorEvents, foodDestinations, countyStateParks, countyWaterParks, countySportsVenues] = await Promise.all([
+      countyDetail ? Promise.resolve(countyDetail.countyProfile) : loadCountyProfile(entity.slug, entity.name),
+      countyDetail ? Promise.resolve(countyDetail.localGovernment) : loadLocalGovernmentProfile(entity.slug, entity.name),
+      countyDetail ? Promise.resolve(countyDetail.countySeriesArticle) : loadCountySeriesArticle(entity.slug),
       countyRvParksPromise,
       countyMajorEventsPromise,
       foodDestinationsPromise,
       countyStateParksPromise,
       countyWaterParksPromise,
+      countySportsVenuesPromise,
     ]);
     const countyEntity = { ...entity, rvParks: countyRvParks, majorEvents: countyMajorEvents };
     return { entity: countyEntity, related, countyProfile, localGovernment, countySeriesArticle, countySportsVenues, foodDestinations, countyStateParks, countyWaterParks };
