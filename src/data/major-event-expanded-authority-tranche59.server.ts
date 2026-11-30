@@ -472,7 +472,7 @@ const records: ChristmasExtendedRecord[] = [
     "endDate": "2027-01-03",
     "venue": "Dallas Zoo · 650 South R.L. Thornton Freeway, Dallas",
     "officialUrl": "https://www.dallaszoo.com/event/lights/",
-    "sourceCheckedAt": "2026-11-21",
+    "sourceCheckedAt": "2026-11-30",
     "seoTitle": "Dallas Zoo Lights 2026: Select Dates, Tickets, Parking & Hours",
     "seoDescription": "Plan Dallas Zoo Lights 2026–27 on select nights Nov. 13–Jan. 3, 5:30–9 p.m. Check ticketed nights, Combo Ticket options, parking and Christmas closures.",
     "whyItMatters": "Dallas Zoo Lights is a nighttime walk-through holiday attraction using illuminated themes, lanterns and more than two million lights. It does not operate on every night between November 13 and January 3. The Zoo's official schedule and your exact ticket date are essential because Christmas Eve and Christmas Day are closed.",
@@ -517,7 +517,7 @@ const records: ChristmasExtendedRecord[] = [
       },
       {
         title: "Compare timed add-on extras separately",
-        "body": "An igloo is an optional reservation, not an admission ticket: the Zoo lists a basic public rental at $200 for up to six guests, with 90-minute slots from 5:30–7 p.m. or 7:30–9 p.m. Food packages cost extra unless specifically included. Compare the total cost of admission plus the rental before booking, and do not reserve an igloo that overlaps your arrival window."
+        "body": "An igloo is an optional reservation, not an admission ticket: the Zoo lists a basic public rental at $200 for up to six guests, with 90-minute slots from 5:30–7 p.m. or 7:30–9 p.m. The member rate for the basic igloo is $180; packages with refreshments cost more. At the listed starting public admission, four nonmembers arriving in one car would budget at least $91 for tickets and parking before fees, food or extras; adding the basic igloo raises that illustrative total to $291. Actual dated admission prices can be higher. Do not reserve an igloo that overlaps your arrival window."
       },
       {
         title: "Check group mobility and outdoor weather",
