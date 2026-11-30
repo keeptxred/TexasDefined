@@ -3,7 +3,7 @@ import { lazy, Suspense } from "react";
 
 import { texasDefinedBrand } from "@/brand/texasdefined";
 import { getFishingSeasonData } from "@/data/fishing/season-data.functions";
-import { FISHING_SEASONS_PATH, isFishingSeasonFilter, type FishingSeasonFilter } from "@/data/fishing/season-routing";
+import { FISHING_SEASONS_PATH, FISHING_SEASONS_EDITORIAL_UPDATED_AT, isFishingSeasonFilter, type FishingSeasonFilter } from "@/data/fishing/season-routing";
 import { buildMeta, canonicalLink } from "@/lib/seo";
 
 const FishingSeasonDirectory = lazy(() => import("@/components/fishing/FishingSeasonDirectory").then((module) => ({ default: module.FishingSeasonDirectory })));
@@ -38,7 +38,7 @@ export const Route = createFileRoute("/fishing/seasons")({
     const jsonLd = {
       "@context": "https://schema.org",
       "@graph": [
-        { "@type": "CollectionPage", url: `${siteUrl}${FISHING_SEASONS_PATH}`, name: "Texas Lake Fishing Seasons", description, mainEntity: { "@id": `${siteUrl}${FISHING_SEASONS_PATH}#lakes` } },
+        { "@type": "CollectionPage", url: `${siteUrl}${FISHING_SEASONS_PATH}`, name: "Texas Lake Fishing Seasons", description, dateModified: FISHING_SEASONS_EDITORIAL_UPDATED_AT, mainEntity: { "@id": `${siteUrl}${FISHING_SEASONS_PATH}#lakes` } },
         { "@type": "ItemList", "@id": `${siteUrl}${FISHING_SEASONS_PATH}#lakes`, numberOfItems: lakes.length, itemListElement: lakes.map((lake, index) => ({ "@type": "ListItem", position: index + 1, name: lake.name, url: `${siteUrl}/fishing/lakes/${lake.slug}` })) },
         { "@type": "FAQPage", mainEntity: faq.map((item) => ({ "@type": "Question", name: item.question, acceptedAnswer: { "@type": "Answer", text: item.answer } })) },
         { "@type": "BreadcrumbList", itemListElement: [
