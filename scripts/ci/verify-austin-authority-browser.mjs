@@ -13,6 +13,17 @@ const rights={
  "historic-driskill-hotel":{hero:"https://creativecommons.org/licenses/by/4.0/",label:"CC BY 4.0 license",gallery:"https://creativecommons.org/licenses/by-sa/3.0/"}
 };
 const origin="https://texasdefined.com",out="artifacts/austin-authority-live",inbound=["/city/austin","/county/travis","/explore/near/austin"];
+const upgradedLinks={
+ "congress-avenue-bridge-bats":["/wildlife-species/texas-bats","/destination/austin-nature-and-science-center","/destination/mount-bonnell","/destination/historic-driskill-hotel"],
+ "texas-governors-mansion":["/destination/texas-state-capitol","/destination/historic-driskill-hotel","/destination/lbj-presidential-library-austin"],
+ "historic-driskill-hotel":["/destination/texas-state-capitol","/destination/texas-governors-mansion","/destination/lbj-presidential-library-austin","/destination/congress-avenue-bridge-bats"],
+};
+const visitorWitnesses={
+ "congress-avenue-bridge-bats":[/south-bank lawn/i,/north shoreline/i,/boardwalk trailhead/i,/\$22–\$39/],
+ "texas-governors-mansion":[/20 people/i,/wheelchair accessible/i,/512-305-8524/,/no visitor restrooms/i,/baby carriers/i],
+ "historic-driskill-hotel":[/1970/,/604 Brazos Street/i,/512-439-1234/,/accessible public entry/i,/valet/i],
+};
+
 // Exact candidate variants from the independently verified owner-review run
 // 46278192109; do not turn guessed aliases into public redirects.
 const candidateAliases={
@@ -29,7 +40,7 @@ function competingPaths(slug){
 }
 
 await mkdir(out,{recursive:true});
-const evidence={sourceSha:execFileSync("git",["rev-parse","HEAD"],{encoding:"utf8"}).trim(),workflowSha:process.env.GITHUB_SHA,checks:[],pages:[],duplicateRoutes:[]};
+const evidence={sourceSha:execFileSync("git",["rev-parse","HEAD"],{encoding:"utf8"}).trim(),workflowSha:process.env.GITHUB_SHA,checks:[],pages:[],duplicateRoutes:[],subjectLinks:[]};
 async function get(path){return fetch(origin+path,{headers:{"user-agent":"TexasDefined-AuthorityReview/1.0","cache-control":"no-cache"},redirect:"manual",signal:AbortSignal.timeout(30000)});}
 const browser=await chromium.launch({headless:true,executablePath:process.env.CHROME_BIN||"/usr/bin/google-chrome",args:["--no-sandbox","--disable-dev-shm-usage"]});
 try{
@@ -56,6 +67,12 @@ try{
   const html=(await ssr.text()).replaceAll("&amp;","&");assert.ok(html.includes(canonical),path+" SSR canonical");
   for(const source of record.authorityGuide.sources)assert.ok(html.includes(source.url),path+" SSR citation "+source.url);
   for(const from of inbound){const res=await get(from);assert.equal(res.status,200,from);assert.ok((await res.text()).includes(path),"missing inbound "+from+" -> "+path);}
+  for(const from of upgradedLinks[record.slug]){
+   const response=await get(from);assert.equal(response.status,200,"subject link HTTP "+from);
+   const targetHtml=await response.text();
+   assert.ok(targetHtml.includes(path),"missing subject backlink "+from+" -> "+path);
+   evidence.subjectLinks.push({from,to:path,status:response.status});
+  }
   for(const width of [1365,390,320]){
    const context=await browser.newContext({viewport:{width,height:width===1365?864:844},isMobile:width<500,hasTouch:width<500,deviceScaleFactor:1});
    try{
@@ -74,7 +91,7 @@ try{
      const credit=document.querySelector("[data-attraction-photo-credit]");
      const creditLinks=[...credit?.querySelectorAll("a[href]")||[]].map(a=>({href:a.href,label:a.innerText.trim(),visible:a.getClientRects().length>0}));
      const creditBounds=credit?[...credit.querySelectorAll("a,span")].flatMap(a=>[...a.getClientRects()].map(r=>({left:r.left,right:r.right}))).every(r=>r.left>=-1&&r.right<=innerWidth+1):false;
-     return {creditLinks,creditBounds,h1s:[...document.querySelectorAll("h1")].map(x=>x.textContent.trim()),canonical:document.querySelector('link[rel="canonical"]')?.href,robots:document.querySelector('meta[name="robots"]')?.content||"",title:document.title,overflow:Math.max(0,document.documentElement.scrollWidth-innerWidth),links,attraction:item||null,images:alts.map(alt=>{const i=[...document.images].find(n=>n.alt===alt);return {alt,width:i?.naturalWidth,height:i?.naturalHeight};}),sourceSections:document.querySelectorAll("#destination-authority-sources, #"+slug+"-sources").length,legacySourceSections:document.querySelectorAll("#destination-research-sources").length};
+     return {bodyText:document.querySelector("main")?.innerText||document.body.innerText,visitorFaqSections:document.querySelectorAll("#destination-visitor-faqs").length,duplicateVisitorFaqSections:document.querySelectorAll("#"+slug+"-traveler-questions").length,creditLinks,creditBounds,h1s:[...document.querySelectorAll("h1")].map(x=>x.textContent.trim()),canonical:document.querySelector('link[rel="canonical"]')?.href,robots:document.querySelector('meta[name="robots"]')?.content||"",title:document.title,overflow:Math.max(0,document.documentElement.scrollWidth-innerWidth),links,attraction:item||null,images:alts.map(alt=>{const i=[...document.images].find(n=>n.alt===alt);return {alt,width:i?.naturalWidth,height:i?.naturalHeight};}),sourceSections:document.querySelectorAll("#destination-authority-sources, #"+slug+"-sources").length,legacySourceSections:document.querySelectorAll("#destination-research-sources").length};
     },{alts:images.map(i=>i.alt),canonical,slug:record.slug});
     await page.screenshot({path:out+"/"+record.slug+"-"+width+".png",fullPage:true});
     evidence.pages.push({slug:record.slug,width,...result,links:result.links.filter(l=>l.startsWith(origin)||l.includes("wikimedia.org")||l.includes("creativecommons.org")),errors});
@@ -90,6 +107,11 @@ try{
     assert.ok(result.links.includes(result.attraction.image[0].acquireLicensePage),"hero original file link");
     assert.equal(result.legacySourceSections,0,"duplicate legacy source section");assert.equal(result.sourceSections,1,"one authoritative citation section");
     for(const target of inbound)assert.ok(result.links.includes(origin+target),"outbound "+target);
+    for(const target of upgradedLinks[record.slug])assert.ok(result.links.includes(origin+target),"missing subject outbound "+target);
+    for(const witness of visitorWitnesses[record.slug])assert.match(result.bodyText,witness,"missing rendered visitor answer "+record.slug);
+    assert.equal(result.visitorFaqSections,1,"one sourced visitor FAQ section");
+    assert.equal(result.duplicateVisitorFaqSections,0,"duplicate generic visitor question section");
+    if(record.slug==="historic-driskill-hotel"){assert.ok([result.attraction["@type"]].flat().includes("Hotel"),"operating hotel schema");assert.equal(result.attraction.telephone,"+1-512-439-1234");}
     assert.equal(errors.length,0,errors.join("; "));
    }finally{await context.close();}
   }
