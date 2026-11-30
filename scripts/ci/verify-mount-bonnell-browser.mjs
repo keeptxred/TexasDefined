@@ -35,6 +35,7 @@ try{
    const response=await page.goto(canonical,{waitUntil:'domcontentloaded',timeout:45000});assert.equal(response?.status(),200);
    await page.locator('h1').filter({hasText:'Mount Bonnell'}).waitFor({state:'visible',timeout:25000});
    assert.equal(await page.locator('[data-reviewed-editorial-byline]').count(),1,'editorial byline');
+   assert.equal(await page.getByRole('heading',{name:'Museums to explore nearby',exact:true}).count(),0,'omit generic museum recommendations on Mount Bonnell');
    assert.ok(await page.locator('[data-reviewed-paragraph-references]').count()>=4,'contextual citations');
    assert.ok(!await page.locator('.editorial-body a').filter({hasText:/^Austin$/}).count(),'no ambiguous partial city link');
    for(const ref of Object.values(record.bodyReferences).flat()) assert.ok(await page.locator('[data-reviewed-paragraph-references] a').filter({hasText:ref.label}).count(),'contextual reference '+ref.label);
