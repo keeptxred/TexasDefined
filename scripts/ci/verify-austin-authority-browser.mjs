@@ -69,8 +69,17 @@ try{
   for(const from of inbound){const res=await get(from);assert.equal(res.status,200,from);assert.ok((await res.text()).includes(path),"missing inbound "+from+" -> "+path);}
   for(const from of upgradedLinks[record.slug]){
    const response=await get(from);assert.equal(response.status,200,"subject link HTTP "+from);
-   const targetHtml=await response.text();
-   assert.ok(targetHtml.includes(path),"missing subject backlink "+from+" -> "+path);
+   await response.body?.cancel();
+   // Inspect a real public anchor, not an incidental path in serialized data.
+   const targetContext=await browser.newContext({viewport:{width:1365,height:864}});
+   try{
+    await targetContext.route(/(?:google-analytics|googletagmanager|connect\.facebook\.net|facebook\.com\/tr|\/api\/analytics|\/api\/track)/i,r=>r.abort());
+    const targetPage=await targetContext.newPage();
+    const navigation=await targetPage.goto(origin+from,{waitUntil:"domcontentloaded",timeout:45000});
+    assert.equal(navigation?.status(),200,"subject page browser HTTP "+from);
+    assert.equal(new URL(targetPage.url()).pathname,from,"subject target canonical path");
+    await targetPage.locator('a[href="'+path+'"], a[href="'+canonical+'"]').first().waitFor({state:"visible",timeout:25000});
+   }finally{await targetContext.close();}
    evidence.subjectLinks.push({from,to:path,status:response.status});
   }
   for(const width of [1365,390,320]){
