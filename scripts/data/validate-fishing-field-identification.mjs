@@ -80,7 +80,7 @@ assert(flagshipUI.includes("identification={pageData.identification}") && flagsh
   "Flagship bass UI missing identification and comparison links");
 assert(flagshipServer.includes("comparisonGuides,") && flagshipServer.includes("isCompleteFishingSpeciesSlug"),
   "Flagship bass server missing published-guide lookalike resolution");
-assert(sitemap.includes("FISH_AUTHORITY_EDITORIAL_UPDATED_AT"), "Species sitemap editorial refresh date missing");
+assert(sitemap.includes("lastmod: fishAuthorityEditorialDate(slug)") && server.includes("dateModified: note ? fishAuthorityEditorialDate(species.slug)"), "Species sitemap and schema must use the same individual editorial date");
 assert(directory.includes("row.verifiedAt"), "Directory falsely presents uniform source-review freshness");
 console.log("TPWD freshwater fish identification validation passed: all 22 species covered, nine new canonical guides, licensed illustrations, verified habitat and source fields, contextual published-guide lookalike links and sitemap freshness.");
 
@@ -103,3 +103,11 @@ for(const slug of complete) assert(slug==="rainbow-trout" || Object.values(notes
 assert(read("src/components/fishing/FishingSeasonDirectory.tsx").includes("/fishing/species/rainbow-trout"),"Stocking guide inbound link missing");
 assert(component.includes("FishAuthorityNote") && flagshipUI.includes("FishAuthorityNote"),"Practical source guidance must render in both templates");
 console.log("PASS: 28 distinct editorial notes, titles, descriptions, official sources and contextual incoming links.");
+
+const directoryUI = read("src/components/fishing/FishSpeciesDirectory.tsx");
+assert(directoryUI.includes("data-species-quick-link={row.slug}") && directoryUI.includes(".filter(row => row.completeGuide)") && directoryUI.includes('href={fishingFoundationAnchor("species", row.slug)}'), "Every standalone guide must have a prominent direct HTML link");
+assert(directoryUI.includes("<details") && directoryUI.includes("row.completeLakes.map"), "Lake lists must remain accessible without burying later fish");
+assert(read("src/components/fishing/FishingSeasonDirectory.tsx").includes("/fishing/species/white-bass"), "White bass seasonal inbound link missing");
+assert(server.includes("checkedAt: fishAuthoritySourceCheckedAt(key)"), "Use source-specific review dates independently of page modifications");
+for (const [slug,row] of Object.entries(notes)) if (row.editorialUpdatedAt) assert(/^2026-\d{2}-\d{2}$/.test(row.editorialUpdatedAt), slug+": malformed editorial date");
+for (const [key,source] of Object.entries(sources)) if (source.checkedAt) assert(/^2026-\d{2}-\d{2}$/.test(source.checkedAt), key+": malformed source date");
