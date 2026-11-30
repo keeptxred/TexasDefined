@@ -6,12 +6,15 @@ assert.equal(d.slug,'mount-bonnell');
 assert.ok(d.hero.credit.includes('Leaflet') && !/https?:\/\//i.test(d.hero.credit),'Hero credit must be concise and linked, not a clipped literal URL');
 assert.equal(d.county,'Travis');
 assert.equal(d.authorityGuide.itineraries.length,3);
-assert.ok(d.body.length>=9 && d.visitorFaqs.length>=5);
+assert.ok(d.body.length>=12 && d.body.join(' ').split(/\s+/).length>=800 && d.visitorFaqs.length>=8);
 assert.ok(d.gallery[0].image.credit.includes('creativecommons.org/licenses/by/2.0/'));
 for(const [p,needle] of [['src/data/destination-query-runtime.ts','mountBonnellAuthority'],['src/routes/sitemap-explore[.]xml.ts','mountBonnellAuthority'],['src/data/city-authority-profiles.ts','/destination/mount-bonnell'],['src/data/county-visitor-places.ts','/destination/mount-bonnell'],['src/lib/reviewed-attraction-canonical-redirect.ts','/destination/mount-bonnell']]) assert.ok(read(p).includes(needle),p);
 assert.ok(read('src/components/explore/MetroProximityHubPage.tsx').includes('slug: "mount-bonnell"'),'Austin hub direct link must not depend solely on ranked highlights');
 assert.ok(read('src/lib/reviewed-attraction-gallery-rights.ts').includes(d.gallery[0].sourceUrl),'verified marker credit and license registry');
+assert.ok(d.body.join(' ').includes('GeoSign')&&d.body.join(' ').includes('Balcones Escarpment')&&d.body.join(' ').includes('restroom stop'),'Site-specific geology and facilities planning');
 const sources=[
+ ['https://www.jsg.utexas.edu/news/2021/11/mount-bonnell-gets-geosign/',/GeoSign/i,/Balcones Escarpment/i,/groundwater/i],
+ ['https://www.tshaonline.org/handbook/entries/mount-bonnell',/Custer/i,/picnic/i],
  [d.officialUrl,/Mount Bonnell/i,/5:00\s*a\.m\./i,/10:00\s*p\.m\./i],
  ['https://www.austintexas.gov/parks/locations/trail-directory',/Mount Bonnell at Covert Park Trail/i,/0\.32/],
  ['https://www.austintexas.gov/parks/locations/park-directory',/Covert Park at Mount Bonnell/i,/5\.36/],
@@ -29,6 +32,6 @@ if(process.env.VERIFY_LIVE==='1'){
  const xml=await get(origin+'/sitemap-explore.xml');assert.equal(xml.split('<loc>'+origin+path+'</loc>').length-1,1,'sitemap canonical');
  const redirect=await fetch(origin+path+'?utm_source=authority-review',{redirect:'manual',signal:AbortSignal.timeout(20000)});assert.equal(redirect.status,301);assert.equal(redirect.headers.get('location'),origin+path);
  // A quarterly review requires a human/editorial reassessment even if source anchors remain intact.
- const age=(Date.now()-Date.parse(d.sourceCheckedAt))/86400000;assert.ok(age<=100,'Quarterly editorial fact review due; never automatically restamp');
+ const age=(Date.now()-Date.parse(d.sourceCheckedAt))/86400000;assert.ok(age<=92,'Quarterly editorial fact review due; never automatically restamp');
 }
 console.log('Mount Bonnell authority contract passed',process.env.VERIFY_LIVE==='1'?'with live source and page checks':'(static only)');
