@@ -69,7 +69,7 @@ export const ownerReviewedAustinDestinations: Destination[] = [
       },
       {
         "question": "Do I have to pay to park?",
-        "answer": "Public viewing is free, but the nearby viewing-area lot has separately posted charges; the refuge reports $22–$39 for a three-hour minimum.",
+        "answer": "Public viewing is free. Austin Bat Refuge reported $22–$39 for a three-hour minimum on November 30, 2026; check current posted rates.",
         "sourceUrl": "https://austinbatrefuge.org/congress-avenue-bridge/"
       },
       {
