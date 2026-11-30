@@ -2362,6 +2362,7 @@ export const LAKE_AUTHORITY_RESEARCH_WAVE1: Record<string, LakeAuthorityResearch
       }
     ],
     "nearby": [
+      {"label":"Mount Bonnell — Lake Austin overlook","description":"Visit the limestone ridge for a high view of the reservoir and the summit geology sign; this city park has no fishing or launching access.","href":"/destination/mount-bonnell","external":false},
       {
         "label": "Emma Long Park — lakeshore picnic and walking areas",
         "description": "Austin Parks operates Emma Long Metropolitan Park with reserved group picnic locations, open space, campground access and a designated lake swim area. The swimming area and ramp are temporarily closed through November 30, 2026, and the water system is off through mid-January 2027; verify before visiting.",
