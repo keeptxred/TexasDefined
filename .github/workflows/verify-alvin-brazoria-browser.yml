@@ -55,7 +55,7 @@ jobs:
               import {readFileSync, appendFileSync} from "node:fs";
               const plan = JSON.parse(readFileSync(".artifacts/deployed-change-plan/production-change-plan.json", "utf8"));
               if (plan.head !== process.env.EXPECTED_HEAD || !Array.isArray(plan.changedFiles) || !plan.changedFiles.every(file => typeof file === "string")) throw new Error("Deployment plan missing or does not match verified source SHA");
-              const relevant = /alvin-brazoria|brazoria-county|city-authority-profiles|county-profile|local-government-profile|CountyGuideSections|CountyTaxRateSection|EntityDepthSections|texas-icons-research-sports-1|galveston-county-island-port-juneteenth|AlvinHistoricalPhotographs|MuseumAuthorityNetworkSection|museum-authority-new-destinations|museum-authority-network|museum-visitor-faqs|museum-verification-manifest/;
+              const relevant = /alvin-brazoria|brazoria-county|city-authority-profiles|county-profile|local-government-profile|CountyGuideSections|CountyTaxRateSection|EntityDepthSections|texas-icons-research-sports-1|galveston-county-island-port-juneteenth|AlvinHistoricalPhotographs|MuseumAuthorityNetworkSection|MuseumDossierContent|DestinationVisitPlanner|destination\.\$slug|museum-authority-new-destinations|museum-authority-network|museum-visitor-faqs|museum-verification-manifest/;
               const run = plan.changedFiles.some(file => relevant.test(file));
               appendFileSync(process.env.GITHUB_OUTPUT, `run=${run}\n`);
               console.log(`Browser acceptance ${run ? "required" : "not in deployment scope"}; baseline ${plan.baseline ?? "unknown"}, head ${plan.head}`);

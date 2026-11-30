@@ -79,7 +79,7 @@ const profiles: Record<string, CityAuthorityProfile> = {
       license: 'CC BY 2.0',
     },
     districts: [
-      { name: 'Historic downtown and the railroad depot', summary: 'The restored 1907 Gulf, Colorado and Santa Fe railway depot and National Oak Park form a compact railroad-history stop. The depot is used as a historic venue, not an active passenger station.' },
+      { name: 'Historic downtown and the railroad depot', summary: 'The restored 1910 Gulf, Colorado and Santa Fe railway depot and National Oak Park form a compact railroad-history stop. The depot is used as a historic venue, not an active passenger station.' },
       { name: 'Mustang Bayou and the Maury Maverick Bridge', summary: 'A preserved 1932 Warren pony-truss bridge was moved from its original San Antonio River crossing in Karnes County to span Mustang Bayou in Alvin’s National Oak Park in 2003. The pedestrian crossing connects to the Tom Blakeney Jr. Hike and Bike Trail.' },
       { name: 'West Sealy museum district', summary: 'The Alvin Historical Museum occupies the former 1940 post office. The Nolan Ryan exhibit, restored post-office mural and regional-history displays make this a distinct destination from the separately booked Slover–Rogers Cottage.' },
       { name: 'Highway 6 farm corridor', summary: 'Froberg’s Farm, 3601 West Highway 6, offers seasonal pick-your-own produce and family events. Fields, crop availability, festival dates and admission may change.' },
@@ -87,7 +87,7 @@ const profiles: Record<string, CityAuthorityProfile> = {
     ],
     featured: [
       { title: 'Alvin Historical Museum', eyebrow: 'Local history', href: '/destination/alvin-historical-museum', summary: 'Former 1940 post office at 300 W Sealy with a Nolan Ryan collection, restored mural and exhibits on local railroad and agricultural life.' },
-      { title: 'Alvin Train Depot', eyebrow: 'Railroad heritage', href: 'https://www.visitalvin.com/business/alvin-train-depot', summary: 'Restored 1907 passenger depot beside National Oak Park; verify public access and event rentals with Visit Alvin.' },
+      { title: 'Alvin Train Depot', eyebrow: 'Railroad heritage', href: 'https://www.visitalvin.com/business/alvin-train-depot', summary: 'Restored 1910 passenger depot beside National Oak Park; verify public access and event rentals with Visit Alvin.' },
       { title: 'Maury Maverick Bridge and National Oak Park', eyebrow: 'Historic pedestrian bridge', href: 'https://www.alvin.gov/Facilities/Facility/Details/National-Oak-Park-8', summary: 'See the restored 1932 truss bridge over Mustang Bayou on the Tom Blakeney Jr. Hike and Bike Trail. Moved to Alvin in 2003 from Karnes County; not the historic Brazoria Bridge near Brazoria.' },
       { title: 'Froberg’s Farm', eyebrow: 'Seasonal agriculture', href: 'https://frobergsfarm.com/', summary: 'Fourth-generation farm market and strawberry picking when the fields are open, with separate seasonal festivals.' },
       { title: 'Bob Briscoe Park', eyebrow: 'Parks and recreation', href: 'https://www.alvin.gov/Facilities/Facility/Details/Bob-Briscoe-Park-3', summary: 'Inclusive play space, dog park and an 18-hole lighted disc-golf course; confirm park rules and any pavilion reservations.' },
@@ -96,7 +96,7 @@ const profiles: Record<string, CityAuthorityProfile> = {
     ],
     tripPlanning: {
       firstTime: [
-        { title: 'Start in historic downtown', summary: 'See the 1907 depot and National Oak Park, then visit the Alvin Historical Museum at 300 West Sealy during verified opening hours.', href: '/destination/alvin-historical-museum' },
+        { title: 'Start in historic downtown', summary: 'See the 1910 depot and National Oak Park, then visit the Alvin Historical Museum at 300 West Sealy during verified opening hours.', href: '/destination/alvin-historical-museum' },
         { title: 'Walk the relocated Maury Maverick Bridge', summary: 'Begin at National Oak Park, 118 S. Magnolia Street; the city also identifies a Sidnor Street parking area used to reach the pedestrian bridge and nature area. The bridge originally crossed the San Antonio River in Karnes County before moving here in 2003. Check current trail and parking notices.', href: 'https://www.alvin.gov/Facilities/Facility/Details/National-Oak-Park-8' },
         { title: 'Plan strawberries around the farm', summary: 'Froberg’s U-pick dates, harvest conditions and festival admission are seasonal; check the operator before making a special trip.', href: 'https://frobergsfarm.com/' },
         { title: 'Separate Alvin from the Brazoria Bridge', summary: 'The National Register-listed Brazoria Bridge is near the town of Brazoria, not in downtown Alvin. Save it for a different county route.', href: '/county/brazoria' },
@@ -130,9 +130,9 @@ const profiles: Record<string, CityAuthorityProfile> = {
         links: [{ label: 'City of Alvin historical account', href: 'https://www.alvin.gov/342/History-of-Alvin' }, { label: 'Texas State Historical Association', href: 'https://www.tshaonline.org/handbook/entries/alvin-tx' }],
       },
       {
-        title: '1907 railroad depot and downtown',
-        summary: 'Alvin’s restored Gulf, Colorado and Santa Fe depot speaks to the livestock, agriculture and transport economy that developed around the railroad. The historic building at 200 Depot Centre Boulevard now hosts events beside National Oak Park; it is not an operating passenger railway depot. The city lists rental inquiries at 281-388-4299.',
-        links: [{ label: 'City depot and trail information', href: 'https://www.alvin.gov/Facilities/Facility/Details/Historic-Depot-Centre-and-Tom-Blakeney-J-1' }, { label: 'Visit Alvin depot guide', href: 'https://www.visitalvin.com/business/alvin-train-depot' }, { label: 'National Register nomination', href: 'https://atlas.thc.texas.gov/NR/pdfs/100003467/100003467.pdf' }],
+        title: '1910 railroad depot and downtown',
+        summary: 'The National Register nomination dates construction to March 1910 and public opening to October 25, 1910, citing contemporary newspaper accounts. City visitor information gives 1907; the documented construction and opening chronology is stronger evidence for the surviving building. Listed March 6, 2019, the depot reflects the agricultural and transport economy and retained segregated waiting-room layout of its era. The historic building at 200 Depot Centre Boulevard now hosts events beside National Oak Park; it is not an operating passenger railway depot. The city lists rental inquiries at 281-388-4299.',
+        links: [{ label: 'City depot and trail information', href: 'https://www.alvin.gov/Facilities/Facility/Details/Historic-Depot-Centre-and-Tom-Blakeney-J-1' }, { label: 'Visit Alvin depot guide', href: 'https://www.visitalvin.com/business/alvin-train-depot' }, { label: 'National Register nomination', href: 'https://atlas.thc.texas.gov/NR/pdfs/100003467/100003467.pdf' }, { label: 'Texas Historical Commission listing', href: 'https://atlas.thc.texas.gov/Details/2100003467' }],
       },
       {
         title: 'Maury Maverick Bridge: a relocated 1932 truss',
