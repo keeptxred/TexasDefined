@@ -48,7 +48,7 @@ export const Route = createFileRoute('/$kind/$slug')({
       ? import('@/data/food-destination-entity-index').then(({ loadEntityFoodDestinations }) => loadEntityFoodDestinations(entity.kind, entity.slug))
       : Promise.resolve([]);
     if (entity.kind !== 'county') {
-      const [foodDestinations, countyStateParks, countySportsVenues] = await Promise.all([
+      const [foodDestinations, countySportsVenues, countyStateParks] = await Promise.all([
         foodDestinationsPromise,
         countySportsVenuesPromise,
         entity.kind === 'city'
