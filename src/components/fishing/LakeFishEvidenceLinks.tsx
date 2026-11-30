@@ -19,6 +19,9 @@ const links: Record<string, readonly { slug: string; name: string; context: stri
     { slug: "common-carp", name: "Common carp", context: "TPWD historical catch, July 2022" },
     { slug: "rio-grande-cichlid", name: "Rio Grande cichlid", context: "TPWD historical catch, May 1993" },
   ],
+  "lake-houston": [
+    { slug: "catfish", name: "Catfish identification guide", context: "Compare blue, channel and flathead catfish before applying species-specific rules" },
+  ],
   "lake-lbj": [
     { slug: "guadalupe-bass", name: "Guadalupe bass", context: "TPWD Lake LBJ fishery description identifies Guadalupe bass; no separate quality grade is published" },
   ],
