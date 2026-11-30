@@ -65,6 +65,17 @@ export function MetroProximityHubPage({ pageData }: { pageData: HubPageData }) {
       </Container>
     )}
 
+    {metro.slug === "austin" && <section className="border-b border-border" aria-labelledby="austin-central-authority">
+      <Container className="py-8 sm:py-10">
+        <h2 id="austin-central-authority" className="font-display text-3xl">Central Austin: wildlife and historic architecture</h2>
+        <div className="mt-5 grid gap-5 sm:grid-cols-3">
+          <article><h3 className="font-semibold"><Link to="/destination/$slug" params={{ slug: "congress-avenue-bridge-bats" }}>Congress Avenue Bridge bats</Link></h3><p className="mt-2 text-sm text-muted-foreground">Seasonal wildlife; check recent flight observations and weather before visiting.</p></article>
+          <article><h3 className="font-semibold"><Link to="/destination/$slug" params={{ slug: "texas-governors-mansion" }}>Texas Governor's Mansion</Link></h3><p className="mt-2 text-sm text-muted-foreground">Historic executive residence; tours require confirmed advance reservations.</p></article>
+          <article><h3 className="font-semibold"><Link to="/destination/$slug" params={{ slug: "historic-driskill-hotel" }}>Historic Driskill Hotel</Link></h3><p className="mt-2 text-sm text-muted-foreground">Romanesque landmark and operating hotel, not an unrestricted museum.</p></article>
+        </div>
+      </Container>
+    </section>}
+
     {metro.slug === "mcallen" && <section className="border-b border-border" aria-labelledby="mcallen-world-birding-center">
       <Container className="py-14 sm:py-20">
         <div className="grid gap-8 lg:grid-cols-[1.15fr_0.85fr] lg:items-end">

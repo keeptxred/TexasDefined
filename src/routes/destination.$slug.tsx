@@ -456,6 +456,9 @@ function DestinationPage() {
     "san-antonio-japanese-tea-garden",
     "fort-worth-water-gardens",
     "houston-botanic-garden",
+    "congress-avenue-bridge-bats",
+    "texas-governors-mansion",
+    "historic-driskill-hotel",
   ].includes(destination.slug);
   const reviewedAttractionFacts = destination.slug === "san-antonio-japanese-tea-garden" ? [
     { question: "Free admission and hours", answer: "Free daily admission, 7 a.m.–5 p.m. Allow about 30–60 minutes." },
@@ -549,11 +552,11 @@ function DestinationPage() {
     {isReviewedAttraction && imageRights && (
       <div data-attraction-photo-credit className="border-b border-border bg-surface py-3 text-sm leading-6 text-muted-foreground">
         <Container>
-          <span>Photo: {imageRights.creator.name}. </span>
+          <span>Photo: {imageRights.creator.name} · resized for web. </span>
           <a href={imageRights.acquireLicensePage} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 break-words">Original photograph and attribution</a>
           <span aria-hidden="true"> · </span>
           <a href={imageRights.license} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">
-            {imageRights.license.includes("/zero/") ? "CC0 1.0 dedication" : "CC BY-SA 4.0 license"}
+            {imageRights.license.includes("/zero/") ? "CC0 1.0 dedication" : imageRights.license.includes("/licenses/by-sa/4.0/") ? "CC BY-SA 4.0 license" : imageRights.license.includes("/licenses/by/4.0/") ? "CC BY 4.0 license" : "Public domain and reuse terms"}
           </a>
         </Container>
       </div>

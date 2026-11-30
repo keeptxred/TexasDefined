@@ -38,6 +38,7 @@ export const texasWildlifeGuideArticle: Article = {
   sourceName: "Texas Parks and Wildlife Department",
   sourceUrl: "https://tpwd.texas.gov/huntwild/wild/species/",
   internalLinks: [
+    { href: "/destination/congress-avenue-bridge-bats", label: "Austin Congress Avenue Bridge bats", description: "Site-specific viewing choices, seasonal emergence and responsible urban wildlife observation." },
     {
       href: "/explore/outdoors",
       label: "Explore Texas outdoors",

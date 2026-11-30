@@ -448,6 +448,9 @@ const profiles: Record<string, CityAuthorityProfile> = {
     ],
     featured: [
       { eyebrow: 'Texas history', title: 'Texas State Capitol', summary: 'Start with the Capitol and nearby state-history corridor for the clearest introduction to Austin’s civic role.', href: '/destination/texas-state-capitol' },
+      { eyebrow: 'Architecture', title: 'Texas Governor’s Mansion', summary: 'Compare executive residence architecture with the Capitol; free tours require advance confirmation.', href: '/destination/texas-governors-mansion' },
+      { eyebrow: 'Historic hotel', title: 'The Driskill', summary: 'Explore the Romanesque hotel exterior and history; confirm non-guest access with the operator.', href: '/destination/historic-driskill-hotel' },
+      { eyebrow: 'Urban wildlife', title: 'Congress Avenue Bridge bats', summary: 'Check seasonal emergence and public viewing options before a Lady Bird Lake evening.', href: '/destination/congress-avenue-bridge-bats' },
       { eyebrow: 'Art', title: 'Blanton Museum of Art', summary: 'Use the UT campus museum as part of a compact Capitol-and-university cultural day.', href: '/destination/blanton-museum-of-art-austin' },
       { eyebrow: 'Nearby trips', title: 'Explore near Austin', summary: 'Continue into swimming holes, state parks, Hill Country towns and day trips.', href: '/explore/near/austin' },
       { eyebrow: 'Moving', title: 'Moving to Austin & Central Texas', summary: 'Compare total monthly cost, municipal limits, utility territories, schools and real commute patterns.', href: '/article/moving-to-austin-guide' },

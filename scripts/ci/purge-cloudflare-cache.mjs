@@ -73,8 +73,6 @@ const alwaysPurgeUrls = [
     "/destination/fort-worth-water-gardens",
     "/destination/houston-botanic-garden",
     "/destination/mount-bonnell",
-    "/expedia-travel.js",
-    "/stay-affiliate-options.js",
     "/explore/near/austin",
     "/city/austin",
     "/county/travis",
@@ -84,6 +82,9 @@ const alwaysPurgeUrls = [
     "/county/bexar",
     "/county/tarrant",
     "/county/harris",
+    "/destination/congress-avenue-bridge-bats",
+    "/destination/texas-governors-mansion",
+    "/destination/historic-driskill-hotel",
     "/sitemap-explore.xml",
   ].map((path) => `https://${zoneName}${path}`),
   // Google-specific indexing changes must not leave a stale primary XML sitemap
