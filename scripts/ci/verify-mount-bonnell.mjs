@@ -20,6 +20,7 @@ const sources=[
  ['https://traviscountyhistory.org/online-exhibits/parkshistory/covert-park-former-park/',/1939/,/1957/,/1967/],
  ['https://npgallery.nps.gov/AssetDetail/NRIS/15000619',/Covert Park at Mount Bonnell/i],
  ['https://www.lcra.org/water/dams-and-lakes/',/Tom Miller Dam/i,/1940/],
+ ['https://www.austintexas.org/austin-insider-blog/blog/post/mayfield-park-mount-bonnell/',/Mount Bonnell/i,/Mayfield Park/i,/35th/i],
 ];
 async function get(url){const res=await fetch(url,{signal:AbortSignal.timeout(25000),headers:{'user-agent':'TexasDefined-AuthorityReview/1.0'}});assert.equal(res.status,200,url);return res.text();}
 if(process.env.VERIFY_LIVE==='1'){

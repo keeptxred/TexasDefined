@@ -39,7 +39,12 @@ assert.ok(read("src/routes/destination.$slug.tsx").includes("data-reviewed-edito
 const volatileSources = [
  {slug:"congress-avenue-bridge-bats",url:"https://austinbatrefuge.org/congress-avenue-bridge/",patterns:[/free/i,/parking/i,/south bank/i]},
  {slug:"texas-governors-mansion",url:"https://tspb.texas.gov/prop/tgm/tgm-tour/tgm-tour.html",patterns:[/free guided tours/i,/one week in advance/i,/no walk-up tours/i,/30 minutes/i]},
- {slug:"historic-driskill-hotel",url:"https://www.hyatt.com/unbound-collection/en-US/aushd-the-driskill/faqs",patterns:[/guided history tour/i,/destination fee/i,/cash-free/i]}
+ {slug:"historic-driskill-hotel",url:"https://www.hyatt.com/unbound-collection/en-US/aushd-the-driskill/faqs",patterns:[/guided history tour/i,/destination fee/i,/cash-free/i]},
+ {slug:"congress-avenue-bridge-bats",url:"https://austinbatrefuge.org/congress-avenue-bridge/",patterns:[/\$22\s*[-–—]\s*\$39/i,/3\s*hours/i,/minimum/i]},
+ {slug:"congress-avenue-bridge-bats",url:"https://thetrailconservancy.org/visit/maps-parking/",patterns:[/restrooms/i,/parking/i,/map/i]},
+ {slug:"texas-governors-mansion",url:"https://tspb.texas.gov/prop/tgm/tgm-tour/tgm-guidelines.html",patterns:[/20[- ]person maximum/i,/no restrooms on site/i,/wheelchair accessible/i]},
+ {slug:"historic-driskill-hotel",url:"https://www.hyatt.com/unbound-collection/en-US/aushd-the-driskill/hotel-info",patterns:[/32\s*in/i,/clear width/i,/accessible transportation with advance notice/i]},
+ {slug:"historic-driskill-hotel",url:"https://www.hyatt.com/unbound-collection/en-US/aushd-the-driskill/parking-and-transportation",patterns:[/valet parking/i,/vehicle height clearance/i,/6\s*['’′]\s*6\s*["”″]/i]}
 ];
 const normalizeSource = html => html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi," ").replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi," ").replace(/<[^>]*>/g," ").replace(/&nbsp;|&#160;|&amp;|&#x27;|&#39;/g," ").replace(/\s+/g," ");
 for(const item of volatileSources){
