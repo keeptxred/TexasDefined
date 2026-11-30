@@ -274,7 +274,10 @@ for (const [path, sitemap] of targets.map(t => [t.path, t.schema === 'Museum' ? 
   const rows = [...xml.matchAll(/<url(?:\s[^>]*)?>[\s\S]*?<\/url>/g)].map(m => m[0]).filter(row => row.includes('<loc>' + origin + path + '</loc>'));
   assert.equal(rows.length, 1, 'Unique sitemap row ' + path);
   const lastmod = rows[0].match(/<lastmod>([^<]+)<\/lastmod>/)?.[1];
-  assert.ok(lastmod && lastmod.slice(0,10) >= '2026-11-24', 'Sitemap lastmod ' + path);
+  // PR diagnostics exercise the older deployed release; scheduled and post-release
+  // acceptance must prove the substantive November 30 editorial revision is live.
+  const minimumLastmod = process.env.GITHUB_EVENT_NAME === 'pull_request' ? '2026-11-24' : '2026-11-30';
+  assert.ok(lastmod && /^\d{4}-\d{2}-\d{2}/.test(lastmod) && lastmod.slice(0,10) >= minimumLastmod && lastmod.slice(0,10) <= new Date().toISOString().slice(0,10), 'Sitemap lastmod ' + path + ': ' + lastmod);
   console.log('PASS sitemap ' + path + ' ' + lastmod);
 }
 if (reports.length !== 9 || reports.some(r=>!r.passed)) process.exitCode = 1;
