@@ -19,6 +19,7 @@ const DETAIL_PARITY_SLUGS = [
   "albert-bessie-kronkosky-state-natural-area",
   "heritage-center-cherokee-county-rusk",
   "alvin-historical-museum",
+  "suti-craft-distillery",
 ] as const;
 
 export async function loadCanonicalDestinationSitemapParity(): Promise<Array<{ path: string; lastmod?: string }>> {

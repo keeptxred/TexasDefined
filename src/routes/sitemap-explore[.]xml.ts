@@ -412,7 +412,9 @@ export const Route = createFileRoute("/sitemap-explore.xml")({
         ]);
         const { mountBonnellAuthority } = await import("@/data/mount-bonnell-authority");
         const { ownerReviewedAustinDestinations } = await import("@/data/owner-reviewed-austin-authorities");
+        const { sutiCraftDistilleryAuthority } = await import("@/data/suti-craft-distillery-authority");
         const editorialCanonicalSources = [
+          sutiCraftDistilleryAuthority,
           mountBonnellAuthority,
           ...ownerReviewedAustinDestinations,
           ...originalEditorialDestinations.filter((item) => coreGuideSlugs.has(item.slug)),

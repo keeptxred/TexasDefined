@@ -67,6 +67,13 @@ export const MADE_IN_TEXAS_EVIDENCE: MadeInTexasEvidence[] = [
     checkedAt: '2026-08-19',
   },
   {
+    entryName: 'SuTi Craft Distillery',
+    claim: 'Travel Texas identifies SuTi as a Kennedale distillery producing Vietnamese rice spirits and rice whiskies, including spirits made from Texas and Louisiana rice.',
+    sourceLabel: 'Travel Texas — Texas Distillery Tours',
+    sourceUrl: 'https://www.traveltexas.com/articles/post/texas-distillery-tours/',
+    checkedAt: '2026-11-29',
+  },
+  {
     entryName: 'Garrison Brothers Distillery',
     claim: 'Garrison Brothers says every bottle is milled, cooked, distilled, barreled and aged at its distillery in Hye, Texas.',
     sourceLabel: 'Garrison Brothers Distillery',

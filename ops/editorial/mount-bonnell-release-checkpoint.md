@@ -3,3 +3,9 @@ Owner explicitly approved this guide on November 24 and reiterated publication a
 
 ## November 29 verification
 Rechecked city historic park, park and trail directories, Visit Austin, Travis County Archives, NPS listing and police advisory. Replaced unverified LOC image candidate with independently licensed Nicolas Henderson historical-marker photograph (https://commons.wikimedia.org/wiki/File:Mount_Bonnell,_Austin,_Texas_Historical_Marker_(8465061347).jpg, CC BY 2.0). Existing hero Leaflet public-domain dedication and 1280×960 thumbnail confirmed. Added explicit Travis County visitor-directory link, cache purge coverage and a bounded quarterly workflow. Next: protected checks and production acceptance; then return to private source artifact, independently verify next candidates, and hold new publication for owner approval.
+
+## November 29 mobile visual refinement
+
+Independent live Chrome run #46276304190 passed the canonical, schema, images, explicit license and reciprocal-link checks at 1365/390/320 px, but direct review of the saved screenshots exposed a clipped literal URL inside the overflow-hidden hero. Retain exact linked source and public-domain credit while shortening visible attribution. Add per-line credit bounds checks and record actual git checkout SHA (not event SHA) in evidence. Do not label responsive visual acceptance complete until the fixed release and all screenshots are verified. Existing quarterly schedule remains unchanged.
+
+Full mobile screenshot review also identified repeated source lists and two consecutive affiliate lodging headings before the visitor research. Consolidate the exact-source panel and reuse the existing Fort McKavett single-panel integration on this route only; preserve all four affiliate choices, disclosures, source URLs, and move optional lodging after the substantive guide. Real-browser check verifies the single source section, one combined booking panel and retained choices.

@@ -151,6 +151,7 @@ const TEXASDEFINED_TECHNICAL_SEO_OVERRIDES: Record<string, TechnicalSeoOverride>
     ["/events", "Texas Events & Festivals"],
     ["/destination/palo-duro-canyon-state-park", "Palo Duro Canyon State Park Guide"],
     ["/destination/hye", "Hye, Texas: Post Office, Wineries & Hill Country Guide", "Explore Hye, Texas with the historic post office, Garrison Brothers, William Chris, Hye Meadow, LBJ country and the U.S. 290 Hill Country corridor."],
+    ["/destination/suti-craft-distillery", "SuTi Craft Distillery, Kennedale: Tours, Hours & History", "Plan a visit to SuTi Craft Distillery in Kennedale, Texas: free tours and tastings, hours, Vietnamese rice spirits, founder history and visitor tips."],
     ["/destination/garrison-brothers-distillery-hye", "Garrison Brothers Distillery: Tours, Tastings & Hye Guide", "Plan Garrison Brothers Distillery in Hye with current tour prices, hours, reserve tastings, Whiskey Shack food, U.S. 290 context and official booking links."],
     ["/destination/william-chris-vineyards-hye", "William Chris Vineyards Hye: Tastings, Hours & Guide", "Plan William Chris Vineyards in Hye with current tasting prices, hours, Chef's Table details, Texas-grown vineyard context and U.S. 290 trip planning."],
     ["/destination/lyndon-b-johnson-state-park-historic-site", "LBJ State Park & Sauer-Beckmann Farm: Hours & Guide", "Plan LBJ State Park near Stonewall with free admission, current Sauer-Beckmann Farm hours, closures, longhorns, bison, trails and LBJ Ranch connections."],

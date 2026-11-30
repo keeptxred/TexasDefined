@@ -1,0 +1,49 @@
+name: SuTi protected live browser acceptance
+on:
+  workflow_run:
+    workflows:
+      - Deploy TexasDefined production
+    types: [completed]
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'scripts/ci/verify-suti-live.mjs'
+      - '.github/workflows/suti-live-acceptance.yml'
+      - 'src/components/explore/MetroProximityHubPage.tsx'
+      - 'src/data/suti-craft-distillery-authority.ts'
+permissions:
+  contents: read
+  statuses: read
+jobs:
+  browser:
+    if: github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main')
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.head_sha || github.event_name == 'pull_request' && github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Syntax check live verifier
+        run: node --check scripts/ci/verify-suti-live.mjs
+      # Content-changing PRs cannot be tested against the previous production release.
+      # Validate source and syntax on PR; exact live assertions run after protected deployment.
+      - name: Prepare existing Chrome
+        if: github.event_name != 'pull_request'
+        run: |
+          set -euo pipefail
+          echo "CHROME_BIN=$(command -v google-chrome || command -v chromium || command -v chromium-browser)" >> "$GITHUB_ENV"
+          npm install --prefix /tmp/texasdefined-wp-qa --no-save --no-package-lock --ignore-scripts playwright-core@1.56.1
+      - name: Verify the live approved guide in real Chrome and inspect sitemap
+        if: github.event_name != 'pull_request'
+        run: node scripts/ci/verify-suti-live.mjs
+      - name: Preserve real browser evidence
+        if: always() && github.event_name != 'pull_request'
+        uses: actions/upload-artifact@v4
+        with:
+          name: suti-live-${{ github.run_id }}
+          path: artifacts/suti-live/
+          retention-days: 30
+          if-no-files-found: warn

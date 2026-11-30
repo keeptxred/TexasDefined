@@ -32,7 +32,7 @@ export function DestinationVisitPlanner({ destination }: Props) {
     <>
       {/* Fort McKavett already has its single lodging slot between visit
           planning and research sources, rather than down in this planner. */}
-      {destination.slug !== "fort-mckavett" && (
+      {destination.slug !== "fort-mckavett" && destination.slug !== "mount-bonnell" && (
         <div role="group" data-stay-nearby-slot aria-label={`Places to stay near ${destination.name}`} />
       )}
       <StateParkVisitorEssentials destination={destination} />
@@ -61,6 +61,7 @@ export function DestinationVisitPlanner({ destination }: Props) {
           </div>
         </nav>
       ) : null}
+      {destination.slug === "mount-bonnell" && <div role="group" data-stay-nearby-slot aria-label="Optional places to stay near Mount Bonnell" />}
     </>
   );
 }

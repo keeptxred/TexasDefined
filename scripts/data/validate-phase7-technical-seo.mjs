@@ -142,7 +142,11 @@ if (compactMetadataEntries.length) {
     }
     compactOverrides.set(canonicalPath, { title, description });
   }
-  if (compactOverrides.size !== 107) throw new Error('Technical SEO override count unexpectedly changed.');
+  if (compactOverrides.size !== 108) throw new Error('Technical SEO override count unexpectedly changed.');
+  const suti = compactOverrides.get('/destination/suti-craft-distillery');
+  if (suti?.title !== 'SuTi Craft Distillery, Kennedale: Tours, Hours & History' ||
+      suti?.description !== 'Plan a visit to SuTi Craft Distillery in Kennedale, Texas: free tours and tastings, hours, Vietnamese rice spirits, founder history and visitor tips.')
+    throw new Error('SuTi canonical metadata override missing or changed.');
 }
 
 if (!seoSource.includes('brand.identity.id === "texasdefined" && page.canonicalPath')) {

@@ -1,0 +1,89 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { mkdir, writeFile } from 'node:fs/promises';
+import { createRequire } from 'node:module';
+const { chromium } = createRequire(import.meta.url)(process.env.PLAYWRIGHT_CORE_PATH || '/tmp/texasdefined-wp-qa/node_modules/playwright-core');
+const record = JSON.parse(readFileSync('src/data/suti-craft-distillery-authority.ts','utf8').split('export const sutiCraftDistilleryAuthority: Destination = ')[1].trim().replace(/;$/,''));
+const origin='https://texasdefined.com', path='/destination/'+record.slug, canonical=origin+path;
+const out='artifacts/suti-live';
+await mkdir(out,{recursive:true});
+const evidence={revision:process.env.GITHUB_SHA,checkedAt:new Date().toISOString(),checks:[],viewports:[]};
+const inbound=['/county/tarrant','/made-in-texas','/explore/near/fort-worth','/destination/fort-worth-water-gardens','/destination/garrison-brothers-distillery-hye','/destination/arlington-museum-of-art'];
+const get=async url=>fetch(url,{redirect:'manual',cache:'no-store',signal:AbortSignal.timeout(45000),headers:{'user-agent':'TexasDefined-AuthorityReview/1.0','cache-control':'no-cache'}});
+let browser;
+try {
+  const response=await get(canonical);
+  evidence.checks.push({path,status:response.status,robots:response.headers.get('x-robots-tag')});
+  assert.equal(response.status,200,'canonical HTTP'); assert.ok(!/noindex/i.test(response.headers.get('x-robots-tag')||''),'HTTP indexability');
+  const html=await response.text();
+  assert.match(html,/SuTi Craft Distillery/i,'SSR destination identity');
+  for(const source of record.authorityGuide.sources) assert.ok(html.includes(source.url),'SSR research link '+source.url);
+  const sitemap=await get(origin+'/sitemap-explore.xml'); assert.equal(sitemap.status,200);
+  const xml=await sitemap.text(), entries=[...xml.matchAll(/<url\b[^>]*>[\s\S]*?<\/url>/g)].map(m=>m[0]).filter(row=>row.includes('<loc>'+canonical+'</loc>'));
+  evidence.checks.push({path:'/sitemap-explore.xml',entries});
+  assert.equal(entries.length,1,'canonical sitemap entry'); assert.ok(entries[0].includes('<lastmod>'+record.updatedAt+'</lastmod>'),'editorial lastmod');
+  browser=await chromium.launch({headless:true,executablePath:process.env.CHROME_BIN||'/usr/bin/google-chrome',args:['--no-sandbox','--disable-dev-shm-usage']});
+  for(const viewport of [{width:1365,height:864,label:'desktop'},{width:390,height:844,label:'mobile'},{width:320,height:740,label:'narrow-mobile'}]){
+    const ctx=await browser.newContext({viewport:{width:viewport.width,height:viewport.height},deviceScaleFactor:1,isMobile:viewport.width<500,hasTouch:viewport.width<500});
+    try {
+      await ctx.route(/(?:google-analytics|googletagmanager|connect\.facebook\.net|facebook\.com\/tr|\/api\/analytics|\/api\/track)/i,r=>r.abort());
+      const page=await ctx.newPage(), errors=[];
+      page.on('pageerror',e=>errors.push(String(e)));
+      const nav=await page.goto(canonical,{waitUntil:'domcontentloaded',timeout:45000});
+      assert.equal(nav?.status(),200);
+      await page.locator('h1').filter({hasText:record.name}).waitFor({state:'visible',timeout:25000});
+      await page.waitForFunction(alt=>[...document.images].some(i=>i.alt===alt&&i.complete&&i.naturalWidth>300&&i.naturalHeight>200),record.hero.alt,{timeout:25000});
+      await page.waitForFunction(urls=>urls.every(url=>[...document.querySelectorAll('a[href]')].some(a=>a.href===url)),record.authorityGuide.sources.map(s=>s.url),{timeout:25000});
+      // Research sources can be SSR-visible before the lazy visit-planner mounts.
+      // Wait for the actual reciprocal navigation, not unrelated early content.
+      const related=page.getByRole('navigation',{name:'Related editorial guides for '+record.name});
+      await related.waitFor({state:'visible',timeout:30000});
+      await related.locator('a[href="/explore/near/fort-worth"]').waitFor({state:'visible',timeout:30000});
+      const result=await page.evaluate(({alt,canonical})=>{
+        const nodes=[];for(const s of document.querySelectorAll('script[type="application/ld+json"]'))try{const p=JSON.parse(s.textContent);nodes.push(...(p['@graph']||[p]));}catch{}
+        const attraction=nodes.find(n=>[n['@type']].flat().includes('TouristAttraction')&&(n.url===canonical||String(n['@id']).startsWith(canonical+'#')));
+        const relatedList=nodes.find(n=>n['@type']==='ItemList'&&n['@id']===canonical+'#related-places');
+        const webpage=nodes.find(n=>n['@type']==='WebPage'&&n['@id']===canonical);
+        const contextImage=nodes.find(n=>n['@type']==='ImageObject'&&n['@id']===canonical+'#primaryimage');
+        const sourceSections=document.querySelectorAll('#destination-research-sources,#destination-authority-sources').length;
+        const hero=[...document.images].find(i=>i.alt===alt);
+        return {canonical:document.querySelector('link[rel="canonical"]')?.href,robots:document.querySelector('meta[name="robots"]')?.content||'',title:document.title,h1:[...document.querySelectorAll('h1')].map(n=>n.textContent.trim()),overflow:Math.max(0,document.documentElement.scrollWidth-innerWidth),attraction:attraction||null,relatedList,webpage,contextImage,sourceSections,hero:{width:hero?.naturalWidth,height:hero?.naturalHeight,alt:hero?.alt,src:hero?.currentSrc},links:[...document.querySelectorAll('a[href]')].map(a=>a.href),text:document.body.innerText};
+      },{alt:record.hero.alt,canonical});
+      const {links,text,...details}=result;
+      evidence.viewports.push({...viewport,...details,errors,sourceCount:record.authorityGuide.sources.filter(s=>links.includes(s.url)).length});
+      await page.screenshot({path:out+'/'+viewport.label+'.png',fullPage:true});
+      assert.equal(result.canonical,canonical);assert.ok(!/noindex/i.test(result.robots));assert.match(result.title,/SuTi Craft Distillery/i);
+      assert.deepEqual(result.h1,[record.name]);assert.ok(result.overflow<=8,'horizontal overflow');
+      assert.ok(result.attraction?.name?.includes(record.name),'TouristAttraction JSON-LD');
+      assert.ok(result.attraction.geo?.latitude&&result.attraction.geo?.longitude,'schema geo');
+      assert.match(text,/not the SuTi property|not the distillery/i,'visible contextual image disclosure');
+      assert.ok(!result.attraction.image,'context photo must not describe attraction entity');
+      assert.equal(result.attraction.telephone,'+1-817-330-3976');
+      assert.ok(result.contextImage?.caption?.includes('not the SuTi distillery'),'explicit page-only contextual ImageObject');
+      assert.equal(result.webpage?.primaryImageOfPage?.['@id'],canonical+'#primaryimage');
+      assert.equal(result.sourceSections,1,'one full research source section');
+      assert.ok(links.includes('tel:+18173303976'),'click-to-call');
+      assert.ok(links.includes(origin+'/authors/a-hollis'),'visible editorial accountability');
+      assert.ok(result.relatedList?.itemListElement?.length>0,'related schema');
+      assert.equal(result.relatedList.numberOfItems,result.relatedList.itemListElement.length);
+      for(const item of result.relatedList.itemListElement)assert.ok(links.includes(item.item.url),'schema item has actual rendered link: '+item.item.url);
+      assert.ok(links.includes(origin+'/fishing/lakes/lake-arlington'),'local recreation context');
+      assert.match(text,/Golden Dragon/);assert.match(text,/Best of Category/i);
+      assert.ok(!text.includes('Texas Thanksgiving Recipes: Pepper Turkey'),'irrelevant seasonal recommendations');
+      assert.match(text,/Kennedale/i);assert.match(text,/complimentary|free tastings/i);
+      for(const target of inbound.slice(0,3)) assert.ok(links.includes(origin+target),'outbound '+target);
+      assert.deepEqual(errors,[]);
+      if(viewport.label==='desktop')for(const target of inbound){
+        const linkResponse=await page.goto(origin+target,{waitUntil:'domcontentloaded',timeout:45000});
+        assert.equal(linkResponse?.status(),200,target+' HTTP');
+        await page.locator('a[href="'+path+'"], a[href="'+canonical+'"]').first().waitFor({state:'attached',timeout:25000});
+        evidence.checks.push({inbound:target,status:200,linked:true});
+      }
+    }finally{await ctx.close();}
+  }
+  evidence.passed=true;
+}finally{
+  if(browser)await browser.close();
+  await writeFile(out+'/evidence.json',JSON.stringify(evidence,null,2)+'\n');
+}
+console.log('SuTi live canonical, dated sitemap, three responsive browser sizes, image disclosure, source links, JSON-LD and reciprocal backlinks passed.');
