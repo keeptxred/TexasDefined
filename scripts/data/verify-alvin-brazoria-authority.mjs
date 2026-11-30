@@ -5,7 +5,7 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 const targets = [
   {
     path: '/city/alvin',
-    phrases: ['Alvin Morgan', 'Froberg', 'Bob Briscoe Park', 'Nolan Ryan', '1907'],
+    phrases: ['Alvin Morgan', 'Froberg', 'Bob Briscoe Park', 'Nolan Ryan', '1910'],
     links: ['/county/brazoria', '/destination/alvin-historical-museum'],
     schema: 'City',
   },
@@ -25,6 +25,7 @@ const source = {
   county: await readFile('src/data/county-profile.ts', 'utf8'),
   feature: await readFile('src/data/fixtures/brazoria-county-brazos-gulf-angleton.ts', 'utf8'),
 };
+check('Alvin depot primary-record date', source.city.includes('October 25, 1910') && source.city.includes('1907') && source.feature.includes('1910') && source.city.includes('2100003467'), 'National Register nomination: 1910 construction/opening, distinguish municipal 1907 claim');
 check('Alvin verified Census estimate', /alvin: \{\s*population2020: 27_098,\s*censusUrl: '[^']+PST045225',\s*populationEstimate: \{ value: 30_115, year: 2025, asOf: 'July 1, 2025' \}/.test(source.city), '2020 decennial count and July 2025 Census estimate');
 check('Brazoria county roster source', source.county.includes("brazoria: ['Alvin', 'Angleton', 'Pearland', 'Lake Jackson', 'Freeport', 'Brazoria', 'West Columbia', 'Surfside Beach']"), 'Explicit verified communities including Alvin');
 for (const term of ['Alvin Morgan', 'Froberg', 'Bob Briscoe Park', 'Nolan Ryan', 'Slover', 'Maury Maverick Bridge']) {

@@ -46,7 +46,7 @@ function primarySitemapCacheRequest(request: Request): Request {
   // Rusk county source-backed syrup designation, museum and archived event all changed on November 22.
   cacheUrl.searchParams.set("rusk-syrup-20261122", "county-museum-festival-v1");
   cacheUrl.searchParams.set("comanche-county-editorial-lastmod", "2026-11-26");
-  cacheUrl.searchParams.set("alvin-brazoria-editorial-lastmod", "2026-11-24");
+  cacheUrl.searchParams.set("alvin-brazoria-editorial-lastmod", "2026-11-30");
   // Substantive Cass and statewide music editorial revisions reviewed Nov 24.
   // Separate cache key ensures the sitemap cannot retain August county lastmod.
   cacheUrl.searchParams.set("linden-music-editorial-lastmod", "2026-11-24");
@@ -84,8 +84,8 @@ const STATIC_LASTMOD_BY_PATH: Readonly<Record<string, string>> = {
   "/texas-stargazing-guide": STARGAZING_GUIDE_LASTMOD,
   "/county/dallas": "2026-11-22", // November 22 Old Red, Allen Brooks and Trinity history; verified Nov 15 Institute of Letters context retained.
   "/county/rusk": "2026-11-22", // Substantive H.C.R. 83 syrup, 1989 festival and Depot Museum history revision.
-  "/county/brazoria": "2026-11-24", // Substantive museum, art trail and local-history revision.
-  "/city/alvin": "2026-11-24", // Substantive depot, farm and mural visitor guidance.
+  "/county/brazoria": "2026-11-30", // National Register depot chronology corrected.
+  "/city/alvin": "2026-11-30", // National Register depot chronology and source discrepancy corrected.
   "/county/comanche": "2026-11-26", // Independently sourced Nov 24 depot chronology, NPS listing and preservation evidence.
   "/county/cass": "2026-11-24", // Cass/Linden sourced theater, Barn, biographies and county history updated Nov 24.
   "/texas-music-venues": "2026-11-24", // Researched Music Barn, citations and licensed editorial photograph.
