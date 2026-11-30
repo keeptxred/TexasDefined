@@ -491,7 +491,15 @@ async function verifyRecurringLeaf() {
   const path = '/event/texas-renaissance-festival';
   const html = await fetchProduction(path, 'texas-renaissance-festival');
   assert(canonicalHref(html) === `${origin}${path}`, `Texas Renaissance Festival canonical must be ${origin}${path}`);
-  assert(html.includes('Tickets and admission'), 'Texas Renaissance Festival visible page must expose occurrence-backed admission options');
+  // The final verified 2026 festival window ended November 29. An expired
+  // guide must not promise stale ticket options. Future editions require new
+  // organizer-confirmed occurrence evidence; update the expected window with it.
+  if (currentEventDateKey() > '2026-11-29') {
+    assert(html.includes('Latest confirmed occurrence has ended.'), 'Texas Renaissance Festival must disclose expired confirmed occurrence');
+    assert(!html.includes('Tickets and admission'), 'Texas Renaissance Festival expired guide must not expose stale admission options');
+  } else {
+    assert(html.includes('Tickets and admission'), 'Texas Renaissance Festival visible page must expose occurrence-backed admission options');
+  }
 
   const blocks = extractJsonLd(html);
   assert(blocks.length > 0, 'Texas Renaissance Festival multi-window guide must expose JSON-LD');
