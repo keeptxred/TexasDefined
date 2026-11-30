@@ -54,6 +54,18 @@ try {
         await details.locator("summary").click();
         assert((await details.locator('a[href^="/fishing/lakes/"]').count())>0,`${path}: full lake relationships cannot be explored`);
       }
+      if(path==="/fishing/species") {
+        const quickLinks=page.locator("[data-species-quick-link]");
+        assert.equal(await quickLinks.count(),28,"species directory: all standalone guides must be directly reachable");
+        const slugs=await quickLinks.evaluateAll(links=>links.map(a=>({slug:a.getAttribute("data-species-quick-link"),href:a.getAttribute("href")})));
+        assert.equal(new Set(slugs.map(row=>row.slug)).size,28,"species directory: duplicate quick link");
+        assert(slugs.every(row=>row.href==="/fishing/species/"+row.slug),"species directory: canonical direct links required");
+        const list=page.locator("article details").first();
+        assert.equal(await list.getAttribute("open"),null,"lake lists must initially be collapsed");
+        await list.locator("summary").click();
+        assert((await list.locator('a[href^="/fishing/lakes/"]').count())>0,"expanded lake links missing");
+        result.speciesQuickLinksVerified=true;
+      }
       if(path==="/fishing/species/largemouth-bass") {
         const rows=page.locator("[data-bass-lake]");
         const initialCount=await rows.count();

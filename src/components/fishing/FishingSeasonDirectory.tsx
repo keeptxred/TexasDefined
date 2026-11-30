@@ -2,7 +2,7 @@ import { Container } from "@/components/layout/Container";
 import consumptionAdvisories from "@/data/fishing/consumption-advisories.json";
 import { MONTHLY_FISHING_GUIDANCE } from "@/data/fishing/monthly-editorial";
 import type { FishingSeasonData } from "@/data/fishing/season-data.server";
-import { FISHING_SEASON_FILTERS, FISHING_SEASONS_PATH, FISHING_SEASONS_PAGE_REVIEWED_AT, type FishingSeasonFilter } from "@/data/fishing/season-routing";
+import { FISHING_SEASON_FILTERS, FISHING_SEASONS_PATH, FISHING_SEASONS_PAGE_REVIEWED_AT, FISHING_SEASONS_EDITORIAL_UPDATED_AT, type FishingSeasonFilter } from "@/data/fishing/season-routing";
 
 type SeasonSearch = { season?: FishingSeasonFilter; species?: string; month?: string; region?: string };
 
@@ -86,7 +86,7 @@ export function FishingSeasonDirectory({ data, search }: { data: FishingSeasonDa
         </div>
       </section>
 
-      <aside className="mt-8 border-y border-border py-5 text-sm leading-7"><strong>Winter stocking:</strong> Find the official schedule and practical cold-season advice in our <a className="font-semibold underline text-primary" href="/fishing/species/rainbow-trout">Texas rainbow trout guide</a>. Stocking sites are separate from routine lake fishery listings.</aside>
+      <aside className="mt-8 border-y border-border py-5 text-sm leading-7"><strong>Winter stocking:</strong> Find the official schedule and practical cold-season advice in our <a className="font-semibold underline text-primary" href="/fishing/species/rainbow-trout">Texas rainbow trout guide</a>. Stocking sites are separate from routine lake fishery listings. <strong>Spring river fishing:</strong> our <a className="font-semibold underline text-primary" href="/fishing/species/white-bass">white bass guide</a> compares documented public access and explains why river flow matters more than a fixed calendar date.</aside>
       <section id="month-checklist" className="mt-12 border-t border-border pt-10" aria-labelledby="month-checklist-heading">
         <p className="eyebrow text-primary">Independent planning notes</p>
         <h2 id="month-checklist-heading" className="mt-2 font-display text-3xl">What to check in each Texas fishing month</h2>
@@ -244,7 +244,7 @@ export function FishingSeasonDirectory({ data, search }: { data: FishingSeasonDa
         <div className="max-w-3xl space-y-4 text-sm leading-7 text-muted-foreground">
           <p>{data.policy.conditions}</p><p>{data.policy.yearRound}</p>
           <p>Before traveling, check <a href="/fishing/reports" className="border-b border-primary text-primary">fresh fishing reports</a>, <a href="/fishing/regulations" className="border-b border-primary text-primary">current regulations</a>, weather, lake levels, access and closures.</p>
-          <p className="text-xs">Lake-and-species source dataset last reviewed: {formatDate(data.verifiedAt)}. Page editorial and safety presentation reviewed: {formatDate(FISHING_SEASONS_PAGE_REVIEWED_AT)}. New page updates do not automatically re-verify every lake record.</p>
+          <p className="text-xs">Lake-and-species source dataset last reviewed: {formatDate(data.verifiedAt)}. Page editorial and safety presentation reviewed: {formatDate(FISHING_SEASONS_PAGE_REVIEWED_AT)}. Seasonal navigation last updated: {formatDate(FISHING_SEASONS_EDITORIAL_UPDATED_AT)}. New page updates do not automatically re-verify every lake record.</p>
           <p>Before eating a catch, check <a href="https://tpwd.texas.gov/regulations/outdoor-annual/fishing/general-rules-regulations/fish-consumption-bans-and-advisories" className="border-b border-primary text-primary">TPWD's fish-consumption advisories</a>. An absent warning here is not confirmation that a fish or lake is safe for consumption. For legal bag limits and exceptions, confirm the <a href="https://tpwd.texas.gov/regulations/outdoor-annual/fishing/freshwater-fishing/freshwater-fishing-laws-and-exceptions" className="border-b border-primary text-primary">official freshwater regulations</a>.</p>
         </div>
       </section>

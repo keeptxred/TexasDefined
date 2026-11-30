@@ -16,6 +16,7 @@ const full = process.env.FISHING_AUDIT_FULL === "1";
 const speciesOnly = process.env.FISHING_AUDIT_SPECIES_ONLY === "1";
 const authorityRegistry = fs.readFileSync("src/data/fishing/species-authority-notes.ts","utf8");
 const authorityNotes = JSON.parse(authorityRegistry.split("export const FISH_AUTHORITY_NOTES: Record<string,FishAuthorityNote> = ")[1].split(";\n")[0]);
+const defaultEditorialDate = authorityRegistry.match(/FISH_AUTHORITY_EDITORIAL_UPDATED_AT = "([^"]+)"/)[1];
 const authoritySources = JSON.parse(authorityRegistry.split("export const FISH_AUTHORITY_SOURCES = ")[1].split(" as const;")[0]);
 const concurrency = Math.min(3, Math.max(1, Number(process.env.FISHING_AUDIT_CONCURRENCY || "2")));
 const timeoutMs = 12000;
@@ -55,7 +56,8 @@ async function dynamicSitemap() {
       .map((m) => decode(m[1].trim())).filter((href) => href.startsWith(base+"/fishing/"))
       .map((href) => new URL(href).pathname);
     const dynamic = pages.filter((p) => /^\/fishing\/(?:access|services|guides|reports)\/[a-z0-9-]+$/.test(p));
-    return { pages: [...new Set(dynamic)], allPaths: [...new Set(pages)], error: null };
+    const lastmods = Object.fromEntries([...text.matchAll(/<url\b[^>]*>([\s\S]*?)<\/url>/g)].flatMap(([,entry])=>{const loc=entry.match(/<loc>\s*([^<]+)\s*<\/loc>/)?.[1];const date=entry.match(/<lastmod>\s*([^<]+)\s*<\/lastmod>/)?.[1];return loc&&date&&loc.startsWith(base+"/fishing/")?[[new URL(decode(loc)).pathname,date.trim().slice(0,10)]]:[];}));
+    return { pages: [...new Set(dynamic)], allPaths: [...new Set(pages)], lastmods, error: null };
   } catch (e) { return { pages: [], error: String(e) }; }
 }
 function auditHtml(row, fetched) {
@@ -107,7 +109,12 @@ function auditHtml(row, fetched) {
         try { const parsed=JSON.parse(match[1]); return parsed["@graph"]??[parsed]; }
         catch { critical.push("malformed_species_jsonld"); return []; }
       });
-      if (!schema.some(x=>x["@type"]==="WebPage" && x.url===base+row.path)) critical.push("missing_canonical_WebPage_schema");
+      const pageSchema=schema.find(x=>x["@type"]==="WebPage" && x.url===base+row.path);
+      if (!pageSchema) critical.push("missing_canonical_WebPage_schema");
+      const expectedDate=note.editorialUpdatedAt??defaultEditorialDate;
+      if (pageSchema?.dateModified?.slice(0,10)!==expectedDate) critical.push("species_schema_editorial_date_mismatch");
+      if (sitemap.lastmods?.[row.path]!==expectedDate) critical.push("species_sitemap_editorial_date_mismatch");
+      for(const river of note.riverGuides??[]) if (!internal.includes("/article/"+river.slug)) critical.push("missing_river_guide_"+river.slug);
       if (schema.some(x=>x["@type"]==="ItemList" && (!x.numberOfItems || !x.itemListElement?.length))) critical.push("empty_species_ItemList");
     }
   }
@@ -159,6 +166,45 @@ async function worker() {
   }
 }
 await Promise.all(Array.from({length:concurrency},()=>worker()));
+
+// Verify actual inbound discovery independently of outbound species URLs.
+const discoveryFailures=[];
+let discoveryChecked=0;
+if(speciesOnly) {
+  const byPath=new Map();
+  const expect=(path,slug)=>{const slugs=byPath.get(path)??new Set();slugs.add(slug);byPath.set(path,slugs);};
+  for(const [slug,note] of Object.entries(authorityNotes)){
+    expect("/fishing/species",slug);
+    for(const lake of note.lakes) expect("/fishing/lakes/"+lake,slug);
+    for(const river of note.riverGuides??[]) expect("/article/"+river.slug,slug);
+  }
+  expect("/fishing/seasons","rainbow-trout");
+  expect("/fishing/seasons","white-bass");
+  const entries=[...byPath];
+  for(let i=0;i<entries.length;i+=concurrency){
+    await Promise.all(entries.slice(i,i+concurrency).map(async ([path,slugs])=>{
+      discoveryChecked++;
+      try {
+        const fetched=await fetchText(path);
+        if(fetched.status!==200) throw Error("HTTP "+fetched.status);
+        const actual=new Set(extractHrefLinks(fetched.text).map(originPath).filter(Boolean));
+        for(const slug of slugs) if(!actual.has("/fishing/species/"+slug)) discoveryFailures.push(path+": missing reciprocal link to "+slug);
+        if(path==="/fishing/species"){
+          const quick=tags(fetched.text,"a").filter(tag=>getAttr(tag,"data-species-quick-link"));
+          const expected=new Set(Object.keys(authorityNotes));
+          for(const tag of quick){
+            const slug=getAttr(tag,"data-species-quick-link");
+            if(!expected.delete(slug)||originPath(decode(getAttr(tag,"href")))!=="/fishing/species/"+slug) discoveryFailures.push(path+": duplicate or incorrect quick link "+slug);
+          }
+          for(const slug of expected) discoveryFailures.push(path+": missing prominent quick link "+slug);
+        }
+      }catch(error){discoveryFailures.push(path+": "+String(error));}
+    }));
+  }
+  discoveryFailures.sort();
+  console.log(JSON.stringify({speciesDiscoveryPages:discoveryChecked,failures:discoveryFailures},null,2));
+}
+
 results.sort((a,b)=>a.url.localeCompare(b.url));
 const failed = results.filter((r)=>r.critical.length);
 const noindex = results.filter((r)=>r.acceptance === "NOINDEX_NOT_AUTHORITY");
@@ -168,6 +214,7 @@ const report = {
   sitemapDiscoveryError: sitemap.error, urlCount: fullList.length,
   batch, totalBatches, speciesOnly, scanned: results.length, failures: failed.length,
   noindexNotAuthority: noindex.length,
+  discoveryChecked, discoveryFailures,
   fullAuthorityAccepted: 0,
   explanation: "Passing HTML screen is not proof of accurate original facts, source freshness, real photography, mobile UX or Google acceptance.",
   results,
@@ -191,4 +238,4 @@ fs.writeFileSync(out.replace(/\.json$/,".md"),summary);
 if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,summary);
 console.log(JSON.stringify({urlCount:fullList.length,scanned:results.length,failed:failed.length,noindex:noindex.length,dynamic:sitemap.pages.length,output:out},null,2));
 for (const row of failed) console.error(row.url + ": " + row.critical.join(", "));
-if (failed.length) process.exitCode=1;
+if (failed.length || discoveryFailures.length) process.exitCode=1;

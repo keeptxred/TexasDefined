@@ -1,7 +1,8 @@
 name: Austin attraction authority review
 on:
   schedule:
-    - cron: '19 15 2 1,4,7,10 *'
+    # Monthly volatile-source watch; editorial reassessment remains quarterly.
+    - cron: '19 15 2 * *'
   workflow_dispatch:
   pull_request:
     paths:
@@ -35,5 +36,5 @@ jobs:
         run: |
           title='Austin attraction quarterly authority review needs research'
           if [ -z "$(gh issue list --state open --search "\"$title\" in:title" --json number --jq '.[0].number // empty')" ]; then
-            gh issue create --title "$title" --body 'Independently review the three Austin visitor guides, exact sources, current claims, public canonical and photographs. Never automatically restamp the source review date.'
+            gh issue create --title "$title" --body 'Monthly source-watch or quarterly editorial due-date check failed. Review the failed assertion and independently verify the three Austin visitor guides, current visitor claims, canonical and photographs. Never automatically restamp the source review date.'
           fi

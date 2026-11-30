@@ -1,4 +1,4 @@
-// These links identify the context of historical observations and surveys;
+// These links identify the context of documented fishery descriptions, historical observations and surveys;
 // they must never be converted into current fishery quality grades.
 const links: Record<string, readonly { slug: string; name: string; context: string }[]> = {
   "lake-fork": [
@@ -19,6 +19,12 @@ const links: Record<string, readonly { slug: string; name: string; context: stri
     { slug: "common-carp", name: "Common carp", context: "TPWD historical catch, July 2022" },
     { slug: "rio-grande-cichlid", name: "Rio Grande cichlid", context: "TPWD historical catch, May 1993" },
   ],
+  "lake-houston": [
+    { slug: "catfish", name: "Catfish identification guide", context: "Compare blue, channel and flathead catfish before applying species-specific rules" },
+  ],
+  "lake-lbj": [
+    { slug: "guadalupe-bass", name: "Guadalupe bass", context: "TPWD Lake LBJ fishery description identifies Guadalupe bass; no separate quality grade is published" },
+  ],
   "lake-travis": [
     { slug: "rio-grande-cichlid", name: "Rio Grande cichlid", context: "TPWD historical catch, June 2024" },
   ],
@@ -30,7 +36,7 @@ export function LakeFishEvidenceLinks({ lakeSlug }: { lakeSlug: string }) {
   const rows = links[lakeSlug];
   if (!rows?.length) return null;
   return <section className="mt-10 border-t border-border pt-7" aria-label="Additional fish identification and records">
-    <h2 className="font-display text-3xl">Fish identification and historical evidence</h2>
+    <h2 className="font-display text-3xl">Fish identification and source evidence</h2>
     <p className="mt-3 max-w-3xl text-sm leading-6 text-muted-foreground">The following guides explain source-specific observations and identification distinctions. They are not a current catch forecast or fishery rating.</p>
     <ul className="mt-4 space-y-3">{rows.map(row => <li key={row.slug}><a className="font-semibold underline text-primary" href={"/fishing/species/" + row.slug}>{row.name}</a><span className="ml-2 text-sm text-muted-foreground">{row.context}</span></li>)}</ul>
   </section>;
