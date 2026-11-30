@@ -16,7 +16,7 @@ async function get(url,opts={}){return fetch(url,{headers:agent,signal:AbortSign
 const browser=await chromium.launch({headless:true,executablePath:process.env.CHROME_BIN||'/usr/bin/google-chrome',args:['--no-sandbox','--disable-dev-shm-usage']});
 try{
  const res=await get(canonical,{redirect:'manual'});assert.equal(res.status,200,'canonical HTTP');assert.ok(!/noindex/i.test(res.headers.get('x-robots-tag')||''),'HTTP robots');
- const html=await res.text();assert.match(html,/Mount Bonnell/i);for(const source of record.authorityGuide.sources)assert.ok(html.includes(source.url),'SSR source link '+source.url);evidence.checks.push({name:'canonical SSR',status:res.status});
+ const html=await res.text();for(const target of ['/destination/congress-avenue-bridge-bats','/fishing/lakes/lake-austin']){const linked=await get(origin+target,{redirect:'manual'});assert.equal(linked.status,200,'contextual link '+target);await linked.body?.cancel();}const lake=await get(origin+'/fishing/lakes/lake-austin');assert.equal(lake.status,200);assert.ok((await lake.text()).includes(path),'Lake Austin reciprocal backlink');assert.match(html,/Mount Bonnell/i);for(const source of record.authorityGuide.sources)assert.ok(html.includes(source.url),'SSR source link '+source.url);evidence.checks.push({name:'canonical SSR',status:res.status});
  for(const suffix of ['?utm_source=authority-review','/']){
   const redirect=await get(canonical+suffix,{redirect:'manual'});
   assert.equal(redirect.status,301,'canonical redirect '+suffix);assert.equal(redirect.headers.get('location'),canonical);
@@ -34,6 +34,10 @@ try{
    page.on('pageerror',e=>errors.push(String(e)));
    const response=await page.goto(canonical,{waitUntil:'domcontentloaded',timeout:45000});assert.equal(response?.status(),200);
    await page.locator('h1').filter({hasText:'Mount Bonnell'}).waitFor({state:'visible',timeout:25000});
+   assert.equal(await page.locator('[data-reviewed-editorial-byline]').count(),1,'editorial byline');
+   assert.ok(await page.locator('[data-reviewed-paragraph-references]').count()>=4,'contextual citations');
+   assert.ok(!await page.locator('.editorial-body a').filter({hasText:/^Austin$/}).count(),'no ambiguous partial city link');
+   for(const ref of Object.values(record.bodyReferences).flat()) assert.ok(await page.locator('[data-reviewed-paragraph-references] a').filter({hasText:ref.label}).count(),'contextual reference '+ref.label);
    await page.waitForFunction(alt=>[...document.images].some(i=>i.alt===alt&&i.complete&&i.naturalWidth>400&&i.naturalHeight>300),record.hero.alt,{timeout:25000});
    await page.waitForFunction(urls=>urls.every(url=>[...document.querySelectorAll('a[href]')].some(a=>a.href===url)),record.authorityGuide.sources.map(s=>s.url),{timeout:25000});
    const marker=page.getByAltText(record.gallery[0].image.alt,{exact:true});await marker.scrollIntoViewIfNeeded();

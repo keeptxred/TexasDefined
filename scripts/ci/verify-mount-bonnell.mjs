@@ -6,7 +6,8 @@ assert.equal(d.slug,'mount-bonnell');
 assert.ok(d.hero.credit.includes('Leaflet') && !/https?:\/\//i.test(d.hero.credit),'Hero credit must be concise and linked, not a clipped literal URL');
 assert.equal(d.county,'Travis');
 assert.equal(d.authorityGuide.itineraries.length,3);
-assert.ok(d.body.length>=9 && d.visitorFaqs.length>=5);
+assert.ok(d.body.length>=12 && d.visitorFaqs.length>=6);
+assert.ok(Object.keys(d.bodyReferences).length>=4,'visible contextual research references');
 assert.ok(d.gallery[0].image.credit.includes('creativecommons.org/licenses/by/2.0/'));
 for(const [p,needle] of [['src/data/destination-query-runtime.ts','mountBonnellAuthority'],['src/routes/sitemap-explore[.]xml.ts','mountBonnellAuthority'],['src/data/city-authority-profiles.ts','/destination/mount-bonnell'],['src/data/county-visitor-places.ts','/destination/mount-bonnell'],['src/lib/reviewed-attraction-canonical-redirect.ts','/destination/mount-bonnell']]) assert.ok(read(p).includes(needle),p);
 assert.ok(read('src/components/explore/MetroProximityHubPage.tsx').includes('slug: "mount-bonnell"'),'Austin hub direct link must not depend solely on ranked highlights');
@@ -18,6 +19,7 @@ const sources=[
  ['https://www.austintexas.org/austin-insider-blog/blog/post/mount-bonnell-for-beginners/',/102/,/free parking/i],
  ['https://traviscountyhistory.org/online-exhibits/parkshistory/covert-park-former-park/',/1939/,/1957/,/1967/],
  ['https://npgallery.nps.gov/AssetDetail/NRIS/15000619',/Covert Park at Mount Bonnell/i],
+ ['https://www.lcra.org/water/dams-and-lakes/',/Tom Miller Dam/i,/1940/],
 ];
 async function get(url){const res=await fetch(url,{signal:AbortSignal.timeout(25000),headers:{'user-agent':'TexasDefined-AuthorityReview/1.0'}});assert.equal(res.status,200,url);return res.text();}
 if(process.env.VERIFY_LIVE==='1'){

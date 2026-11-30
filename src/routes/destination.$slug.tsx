@@ -156,6 +156,10 @@ function destinationExperienceTitle(name: string, categoryName: string) {
 // exceeded the internal 90-character live audit limit after brand suffixing.
 // Preserve the full institutional names in H1, schema and body copy.
 const DESTINATION_EDITORIAL_SEO_TITLES: Readonly<Record<string,string>> = {
+  "mount-bonnell": "Mount Bonnell Austin: Hours, Parking, Hike & Lake Views",
+  "congress-avenue-bridge-bats": "Austin Congress Avenue Bridge Bats: When & Where to Watch",
+  "texas-governors-mansion": "Texas Governor’s Mansion: Free Tours, Reservations & History",
+  "historic-driskill-hotel": "Historic Driskill Hotel Austin: History, Architecture & Visits",
   "heritage-center-cherokee-county-rusk": "Heritage Center of Cherokee County, Rusk TX: Hours & Exhibits",
   "comanche": "Comanche Texas: Old Cora Courthouse, Historic Square & Museum",
   "comanche-county-historical-museum": "Comanche County Historical Museum: Free Admission & Hours",
@@ -307,7 +311,7 @@ const indexable = audit.readyForIndexing && (isPrimaryTripPlannerDestination(des
     // The reviewed Comanche museum record can retain an older source-check date
     // even after a substantive editorial revision. Its sitemap already uses updatedAt;
     // WebPage.dateModified must use that same verified revision date, never stale review metadata.
-    const substantiveModifiedAt = ["comanche-county-historical-museum", "heritage-center-cherokee-county-rusk"].includes(destination.slug) || isSuti
+    const substantiveModifiedAt = ["comanche-county-historical-museum", "heritage-center-cherokee-county-rusk"].includes(destination.slug) || isSuti || Boolean(destination.bodyReferences)
       ? (destination.updatedAt && destination.updatedAt > (destination.sourceCheckedAt ?? "")
         ? destination.updatedAt : destination.sourceCheckedAt)
       : destination.slug === "moody-gardens"
@@ -687,7 +691,8 @@ function DestinationPage() {
         <section aria-labelledby="why-go" className="border-t border-border pt-8">
           <p className="eyebrow text-primary">{destination.slug === "moody-gardens" ? "Inside the pyramids" : "The experience"}</p>
           <h2 id="why-go" className="mt-3 font-display text-4xl leading-tight">{destination.slug === "moody-gardens" ? "Aquarium, Rainforest or Discovery: how to choose" : destinationExperienceTitle(destination.name, categoryName)}</h2>
-          <div className="editorial-body mt-7 text-foreground/90">{destination.body.map((paragraph) => <p key={paragraph} className="mt-6 first:mt-0"><AutoEntityLinks text={paragraph} entities={graph} maxLinks={spend(4)} policy={destinationPolicy} /></p>)}</div>
+          {destination.bodyReferences && <p className="mt-4 text-sm leading-6 text-muted-foreground" data-reviewed-editorial-byline>Researched by the <a href="/authors/a-hollis" className="underline underline-offset-4">Texas Defined Editorial Desk</a> · Updated <time dateTime={destination.updatedAt}>{destination.updatedAt}</time> · <a href="/editorial-policy" className="underline underline-offset-4">Editorial methodology</a> · <a href="/corrections-policy" className="underline underline-offset-4">Corrections</a>. Based on official records and documented photographs, not an on-site inspection.</p>}
+          <div className="editorial-body mt-7 text-foreground/90">{destination.body.map((paragraph, index) => <p key={paragraph} className="mt-6 first:mt-0">{destination.bodyReferences ? paragraph : <AutoEntityLinks text={paragraph} entities={graph} maxLinks={spend(4)} policy={destinationPolicy} />}{destination.bodyReferences?.[index]?.length ? <span data-reviewed-paragraph-references className="mt-2 block text-sm leading-6 text-muted-foreground">{destination.bodyReferences[index].map((reference, refIndex) => <span key={reference.href}>{refIndex > 0 && " · "}<a href={reference.href} className="text-primary underline underline-offset-4" {...(reference.href.startsWith("https://") ? { target: "_blank", rel: "noopener noreferrer" } : {})}>{reference.label}</a></span>)}</span> : null}</p>)}</div>
           {destination.slug === "heritage-center-cherokee-county-rusk" && <aside aria-label="Rusk prison ironworks and Texas State Railroad historical guide" className="mt-8 rounded-xl border border-border bg-surface p-6">
             <h3 className="font-display text-2xl">Explore Rusk's prison, ironworks and railroad history</h3>
             <p className="mt-3 leading-7 text-muted-foreground">The railroad began as an industrial line built with prison labor. Rusk's foundry produced cast iron for the Texas Capitol in the 1880s, decades before the route reached Palestine in 1909. The former penitentiary later became part of the Rusk State Hospital campus, which is not an open-air prison museum.</p>

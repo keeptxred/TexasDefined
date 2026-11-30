@@ -9,9 +9,10 @@ import type { Destination } from "./types";
  * gives state parks and adjacent attractions a reverse link back to the cavern.
  */
 const CURATED_PAIRINGS: Readonly<Record<string, readonly string[]>> = {
+  "mount-bonnell": ["congress-avenue-bridge-bats"],
   "congress-avenue-bridge-bats": ["historic-driskill-hotel", "mount-bonnell"],
-  "texas-governors-mansion": ["texas-state-capitol", "historic-driskill-hotel"],
-  "historic-driskill-hotel": ["texas-state-capitol", "texas-governors-mansion", "congress-avenue-bridge-bats"],
+  "texas-governors-mansion": ["texas-state-capitol", "historic-driskill-hotel", "lbj-presidential-library-austin"],
+  "historic-driskill-hotel": ["texas-state-capitol", "texas-governors-mansion", "congress-avenue-bridge-bats", "lbj-presidential-library-austin"],
   // December 2026 park opening: realistic town base and complementary public lands.
   "albert-bessie-kronkosky-state-natural-area": ["boerne", "guadalupe-river-state-park", "government-canyon-state-natural-area", "hill-country-state-natural-area"],
   // Waco editorial visitor routes: deliberate reciprocal pairings, not arbitrary proximity.

@@ -37,6 +37,10 @@ try{
  while(queue.length){const path=queue.shift();if(seen.has(path))continue;seen.add(path);assert.ok(seen.size<=30,"sitemap bound");const response=await get(path);assert.equal(response.status,200,path);const xml=await response.text();const parsed=parseGscSitemapXml(xml);queue.push(...parsed.children);if(parsed.kind==="urlset"){for(const m of xml.matchAll(/<loc\b[^>]*>\s*([^<]+?)\s*<\/loc>/gi)){const u=new URL(m[1].trim().replaceAll("&amp;","&"));if(u.origin===origin)counts.set(u.pathname,(counts.get(u.pathname)||0)+1);}}}
  for(const record of records){
   const path="/destination/"+record.slug,canonical=origin+path;assert.equal(counts.get(path),1,"exactly one canonical across advertised XML: "+path);
+  const internalReferences=[...new Set(Object.values(record.bodyReferences).flat().filter(r=>r.href.startsWith("/")).map(r=>r.href))];
+  for(const target of internalReferences){const linked=await get(target);assert.equal(linked.status,200,"contextual link must be a canonical HTTP 200: "+target);assert.ok(!/noindex/i.test(linked.headers.get("x-robots-tag")||""),target);await linked.body?.cancel();}
+  if(record.slug==="congress-avenue-bridge-bats"){const linked=await get("/texas-paddling-guide");assert.equal(linked.status,200);assert.ok((await linked.text()).includes(path),"paddling guide reciprocal link");}
+  if(record.slug!=="congress-avenue-bridge-bats")for(const from of ["/destination/texas-state-capitol","/destination/lbj-presidential-library-austin"]){const linked=await get(from);assert.equal(linked.status,200,from);const html=await linked.text();assert.ok(html.includes(path),"missing reciprocal historical link "+from+" -> "+path);}
   const variants=competingPaths(record.slug);
   assert.equal(variants.length,record.slug==="congress-avenue-bridge-bats"?35:34,"exact preflight variant coverage");
   for(let offset=0;offset<variants.length;offset+=4){
@@ -63,6 +67,10 @@ try{
     const page=await context.newPage(),errors=[];page.on("pageerror",e=>errors.push(String(e)));
     const response=await page.goto(canonical,{waitUntil:"domcontentloaded",timeout:45000});assert.equal(response?.status(),200);
     await page.locator("h1").waitFor({state:"visible",timeout:25000});
+    assert.equal(await page.locator("[data-reviewed-editorial-byline]").count(),1,"visible editorial methodology");
+    assert.ok(await page.locator("[data-reviewed-paragraph-references]").count()>=4,"contextual research citations");
+    for(const ref of Object.values(record.bodyReferences).flat()){const link=page.locator("[data-reviewed-paragraph-references] a").filter({hasText:ref.label});assert.ok(await link.count(),record.slug+" contextual link "+ref.label);}
+    assert.ok(!await page.locator(".editorial-body a").filter({hasText:/^Austin$/}).count(),"no ambiguous partial Austin links");
     const images=[record.hero,record.gallery[0].image];
     for(const image of images){await page.getByAltText(image.alt,{exact:true}).first().scrollIntoViewIfNeeded();await page.waitForFunction(alt=>[...document.images].some(i=>i.alt===alt&&i.complete&&i.naturalWidth>300&&i.naturalHeight>300),image.alt,{timeout:25000});}
     await page.waitForFunction(urls=>urls.every(u=>[...document.querySelectorAll("a[href]")].some(a=>a.href===u)),record.authorityGuide.sources.map(s=>s.url),{timeout:25000});

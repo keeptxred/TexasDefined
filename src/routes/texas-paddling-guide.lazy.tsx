@@ -531,6 +531,7 @@ function TexasPaddlingGuidePage() {
           <section className="border-b border-border py-10" aria-labelledby="planning">
             <p className="eyebrow text-primary">Keep planning</p>
             <h2 id="planning" className="mt-2 font-display text-3xl">Build the paddle into the wider Texas trip</h2>
+            <p className="mt-4 text-sm leading-7 text-muted-foreground">For a separate land-based wildlife outing on Lady Bird Lake, see the <a href="/destination/congress-avenue-bridge-bats" className="font-semibold text-primary underline underline-offset-4">Congress Avenue Bridge bat-viewing guide</a>. Public shoreline viewing does not require a paddle; check seasonal activity and safe access independently.</p>
             <nav aria-label="Texas paddling related guides" className="mt-6 grid gap-px overflow-hidden border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
               {planningPaths.map((item) => (
                 <Link key={item.to} to={item.to} className="group bg-background p-5">

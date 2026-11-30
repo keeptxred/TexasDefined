@@ -9,9 +9,9 @@ export const ownerReviewedAustinDestinations: Destination[] = [
     "nearestTown": "Austin",
     "county": "Travis",
     "sourceCheckedAt": "2026-11-29",
-    "updatedAt": "2026-11-29",
+    "updatedAt": "2026-11-30",
     "name": "Congress Avenue Bridge bats",
-    "summary": "Austin’s seasonal Mexican free-tailed bat maternity colony roosts beneath the Congress Avenue Bridge over Lady Bird Lake. Free public viewing is weather-dependent; check current emergence observations before going.",
+    "summary": "See Austin's Congress Avenue Bridge bats: free seasonal viewing, best viewing locations, variable emergence, parking and responsible wildlife watching.",
     "category": "outdoors",
     "coordinates": {
       "lat": 30.26126,
@@ -61,6 +61,11 @@ export const ownerReviewedAustinDestinations: Destination[] = [
         "question": "Can I touch a grounded bat?",
         "answer": "No. Keep away and contact qualified local wildlife or public-health staff.",
         "sourceUrl": "https://austinbatrefuge.org/bat-viewing-etiquette/"
+      },
+      {
+        "question": "Which side is best if bats emerge after dark?",
+        "answer": "Austin Bat Refuge favors the south shoreline for visibility in low light; check open public approaches and do not rely on a fixed emergence time.",
+        "sourceUrl": "https://austinbatrefuge.org/choose-your-view/"
       }
     ],
     "visitorFacts": [
@@ -173,6 +178,26 @@ export const ownerReviewedAustinDestinations: Destination[] = [
           "label": "Bridge geographic reference",
           "url": "https://en.wikipedia.org/wiki/Ann_W._Richards_Congress_Avenue_Bridge",
           "scope": "Approximate bridge midpoint; not a viewing access point"
+        },
+        {
+          "label": "Austin Bat Refuge viewing-location comparison",
+          "url": "https://austinbatrefuge.org/choose-your-view/",
+          "scope": "Bridge versus shoreline visibility in different light"
+        },
+        {
+          "label": "TPWD Mexican free-tailed bat life cycle",
+          "url": "https://tpwd.texas.gov/education/resources/keep-texas-wild/keep-texas-wild/hanging-around-with-bats/a-year-in-the-life-of-a-mexican-free-tailed-bat",
+          "scope": "Migration and maternity biology"
+        },
+        {
+          "label": "CapMetro trip planner",
+          "url": "https://www.capmetro.org/ride",
+          "scope": "Current transit routing and service planning"
+        },
+        {
+          "label": "Trail Conservancy detours",
+          "url": "https://thetrailconservancy.org/visit/detours/",
+          "scope": "Waterfront approach closures"
         }
       ]
     },
@@ -186,8 +211,55 @@ export const ownerReviewedAustinDestinations: Destination[] = [
       "Keep walkways clear for other people, avoid shining lights at the roost and do not fly a drone near emerging bats. Keep pets away from wildlife and never pick up a bat found on the ground. Contact a wildlife rehabilitator or local animal-control authority if an animal needs assistance. Anyone who may have had direct contact with a bat should obtain medical or public-health advice promptly. For a water-based excursion, follow the actual boat or kayak operator's safety requirements; an outing does not guarantee proximity to the colony.",
       "Short wildlife evening: Arrive before the likely viewing period, locate a lawful parking or transit option, choose the designated south-bank lawn, and allow time to watch without obstructing the trail. Leave when the wildlife activity and light conditions no longer justify staying.",
       "Austin river afternoon: Spend part of the afternoon on the Lady Bird Lake trail, then move to a permitted viewing point. If the forecast or recent colony activity is unfavorable, continue with a downtown walk rather than treating the bats as a scheduled show.",
-      "The colony's Mexican free-tailed bats, also called Brazilian free-tailed bats, are one of many Texas bat species. TPWD records seasonal arrival around mid-March and migration toward Mexico by early November. The urban colony is a nursery, so its conservation value extends beyond tourism: roost disturbance is especially harmful when females are raising young."
-    ]
+      "The colony's Mexican free-tailed bats, also called Brazilian free-tailed bats, are one of many Texas bat species. TPWD records seasonal arrival around mid-March and migration toward Mexico by early November. The urban colony is a nursery, so its conservation value extends beyond tourism: roost disturbance is especially harmful when females are raising young.",
+      "Why the summer colony changes: TPWD estimates that the bridge's females raise about 750,000 young annually. A nursery does not grow at a steady rate throughout the season: births and later juvenile flight increase the visible population, while autumn migration reduces it. A late-summer trip may offer a large colony, but the timing and visibility on any individual night are still uncertain. Compare observations for the preceding nights rather than treating a peak population estimate as an evening head count.",
+      "Which viewpoint should you choose? The bridge sidewalk offers a higher, wider perspective when bats leave in daylight but can be crowded and provides poor contrast after dark. The south shoreline is Austin Bat Refuge's preferred viewing location when emergence occurs near or after dark, because the viewing angle and illumination make bats easier to distinguish. The north shoreline is another option, but dark water and trees may obscure the flight. These are differences in visibility, not different colonies or guaranteed access.",
+      "Getting there without a parking search: use CapMetro's trip planner for your actual departure point and return time. Check walking approaches and the Trail Conservancy's current detours; allow extra time for a crowded sidewalk or a changed path. If a group needs an accessible waterfront approach, confirm the specific route rather than assuming the bridge or lawn has unobstructed wheelchair access."
+    ],
+    "bodyReferences": {
+      "1": [
+        {
+          "href": "https://tpwd.texas.gov/huntwild/wild/species/bats/bat-watching-sites/congress-avenue-bridge.phtml",
+          "label": "TPWD bridge colony research"
+        }
+      ],
+      "5": [
+        {
+          "href": "https://austinbatrefuge.org/radar/",
+          "label": "Recent flight observations"
+        }
+      ],
+      "10": [
+        {
+          "href": "https://tpwd.texas.gov/huntwild/wild/species/bats/bat-watching-sites/congress-avenue-bridge.phtml",
+          "label": "TPWD bridge colony"
+        },
+        {
+          "href": "https://tpwd.texas.gov/education/resources/keep-texas-wild/keep-texas-wild/hanging-around-with-bats/a-year-in-the-life-of-a-mexican-free-tailed-bat",
+          "label": "TPWD annual life cycle"
+        }
+      ],
+      "11": [
+        {
+          "href": "https://austinbatrefuge.org/choose-your-view/",
+          "label": "Austin Bat Refuge viewpoint guidance"
+        }
+      ],
+      "12": [
+        {
+          "href": "https://www.capmetro.org/ride",
+          "label": "CapMetro trip planner"
+        },
+        {
+          "href": "https://thetrailconservancy.org/visit/detours/",
+          "label": "Trail closures and detours"
+        },
+        {
+          "href": "/texas-paddling-guide",
+          "label": "Texas paddling guide: Lady Bird Lake"
+        }
+      ]
+    }
   },
   {
     "id": "reviewed-attraction-texas-governors-mansion",
@@ -197,9 +269,9 @@ export const ownerReviewedAustinDestinations: Destination[] = [
     "nearestTown": "Austin",
     "county": "Travis",
     "sourceCheckedAt": "2026-11-29",
-    "updatedAt": "2026-11-29",
+    "updatedAt": "2026-11-30",
     "name": "Texas Governor's Mansion",
-    "summary": "The historic 1856 Greek Revival executive residence in Austin remains an official home. Free guided tours require advance reservation and confirmation from the State Preservation Board.",
+    "summary": "Plan a free Texas Governor's Mansion tour in Austin: advance reservations, wheelchair access, visitor rules, Greek Revival architecture and restoration history.",
     "category": "historic-sites",
     "coordinates": {
       "lat": 30.272778,
@@ -224,7 +296,7 @@ export const ownerReviewedAustinDestinations: Destination[] = [
     "managingAuthority": "Texas State Preservation Board",
     "officialUrl": "https://tspb.texas.gov/prop/tgm/tgm/mansion.html",
     "reservationUrl": "https://tspb.texas.gov/prop/tgm/tgm-tour/tgm-tour.html",
-    "accessibilityNotes": "Contact the State Preservation Board about accommodations when requesting a tour.",
+    "accessibilityNotes": "Wheelchair accessible according to the State Preservation Board; contact the reservationist in advance for accessible parking, drop-off, entrance and accommodation details.",
     "visitorFaqs": [
       {
         "question": "Is the tour free?",
@@ -254,6 +326,11 @@ export const ownerReviewedAustinDestinations: Destination[] = [
       {
         "question": "How do I arrange accessibility accommodations?",
         "answer": "Contact the Board through official reservation or accessibility channels.",
+        "sourceUrl": "https://tspb.texas.gov/plan/access/access.html"
+      },
+      {
+        "question": "Can I tour the mansion in a wheelchair or request ASL interpretation?",
+        "answer": "Yes, the Board identifies the mansion as wheelchair accessible and can arrange ASL interpretation with one week's notice. Contact the reservationist in advance.",
         "sourceUrl": "https://tspb.texas.gov/plan/access/access.html"
       }
     ],
@@ -372,6 +449,16 @@ export const ownerReviewedAustinDestinations: Destination[] = [
           "label": "Historic register geographic reference",
           "url": "https://commons.wikimedia.org/wiki/Category:Texas_Governor%27s_Mansion",
           "scope": "General landmark location"
+        },
+        {
+          "label": "Handbook of Texas: Abner Hugh Cook",
+          "url": "https://www.tshaonline.org/handbook/entries/cook-abner-hugh",
+          "scope": "Builder's career and Greek Revival design"
+        },
+        {
+          "label": "Handbook of Texas: Governor's Mansion",
+          "url": "https://www.tshaonline.org/handbook/entries/governors-mansion",
+          "scope": "Construction, preservation and architectural history"
         }
       ]
     },
@@ -385,8 +472,55 @@ export const ownerReviewedAustinDestinations: Destination[] = [
       "A maintenance project had already prompted the removal of valuable furnishings and artwork in 2007 when a fire in June 2008 severely damaged the building. Many objects therefore survived away from the property. The disaster presented a difficult conservation problem: preserving surviving nineteenth-century elements while repairing extensive damage and improving modern building systems.",
       "The state's restoration record describes work involving the State Preservation Board, preservation specialists and the Texas Historical Commission, supported by public appropriations and private fundraising. The project used a historic structures report to guide decisions rather than simply reproducing the appearance of an older house. The collections returned and major grounds work was completed in 2012. For a visitor looking at the residence today, its significance lies in both its original construction and the deliberate decision to conserve it after severe damage.",
       "The tour is free, but no place is guaranteed until confirmed. As the property is an official residence, schedules can change. Review the official requirements before departing; do not assume that the Capitol's entry policies apply here. If touring with children, check the operator's rules for carriers and strollers. The Board also advises planning restroom breaks ahead of the visit.",
-      "Combine the house with a separate visit to the Texas State Capitol to compare the executive residence with the state's legislative architecture. The Capitol visitor information is administered separately, and its hours and tour access should be checked on their own terms. If mansion reservations are unavailable, choose a Capitol or state-history museum visit instead; the mansion should not be treated as an unrestricted interior attraction."
-    ]
+      "Combine the house with a separate visit to the Texas State Capitol to compare the executive residence with the state's legislative architecture. The Capitol visitor information is administered separately, and its hours and tour access should be checked on their own terms. If mansion reservations are unavailable, choose a Capitol or state-history museum visit instead; the mansion should not be treated as an unrestricted interior attraction.",
+      "A reservation checklist: select a date on the Board's official tour page and use its request form or contact the reservationist at 512-305-8524. Screening information is due by noon one week before the tour, so allow more than seven days if possible. Submit sensitive information only through the Board's approved process; secure forms can be requested. Verify the confirmation before adding the mansion to a fixed itinerary.",
+      "The mansion is wheelchair accessible according to the Board. Ask in advance about the appropriate entrance, drop-off and accessible parking; ASL interpretation can be arranged with a week's notice. The published tour rules prohibit strollers and large personal belongings but allow baby carriers. There is no sheltered waiting area or alternate indoor plan for bad weather. This makes a separately planned Capitol visit a more flexible alternative if weather or reservations interfere.",
+      "The builder was Abner Hugh Cook, whose Austin work helped establish Greek Revival architecture in early statehood. The Handbook of Texas connects his work on the mansion to other substantial houses, including Woodlawn and the Neill-Cochran House. Rather than treating the columns as decorative alone, compare the symmetry, formal entrance and domestic scale with the larger legislative Capitol and the later Romanesque Driskill. They express different civic and private functions through their architecture."
+    ],
+    "bodyReferences": {
+      "0": [
+        {
+          "href": "https://tspb.texas.gov/prop/tgm/tgm-tour/tgm-tour.html",
+          "label": "Official tour reservations"
+        }
+      ],
+      "8": [
+        {
+          "href": "https://tspb.texas.gov/prop/tgm/tgm-tour/tgm-guidelines.html",
+          "label": "Visitor rules"
+        }
+      ],
+      "10": [
+        {
+          "href": "https://tspb.texas.gov/prop/tgm/tgm-tour/tgm-tour.html",
+          "label": "Official reservation instructions"
+        }
+      ],
+      "11": [
+        {
+          "href": "https://tspb.texas.gov/prop/tgm/tgm-tour/tgm-guidelines.html",
+          "label": "Official visitor guidelines"
+        },
+        {
+          "href": "https://tspb.texas.gov/plan/access/access.html",
+          "label": "Accessibility services"
+        },
+        {
+          "href": "/destination/texas-state-capitol",
+          "label": "Texas State Capitol visitor guide"
+        }
+      ],
+      "12": [
+        {
+          "href": "https://www.tshaonline.org/handbook/entries/cook-abner-hugh",
+          "label": "Abner Cook biography"
+        },
+        {
+          "href": "https://www.tshaonline.org/handbook/entries/governors-mansion",
+          "label": "Mansion historical record"
+        }
+      ]
+    }
   },
   {
     "id": "reviewed-attraction-historic-driskill-hotel",
@@ -396,9 +530,9 @@ export const ownerReviewedAustinDestinations: Destination[] = [
     "nearestTown": "Austin",
     "county": "Travis",
     "sourceCheckedAt": "2026-11-29",
-    "updatedAt": "2026-11-29",
+    "updatedAt": "2026-11-30",
     "name": "Historic Driskill Hotel",
-    "summary": "An operating downtown Austin hotel opened in 1886, the Driskill is a Romanesque architectural landmark tied to Texas civic and social history. Confirm current public-facing access and guest-only experiences with the hotel.",
+    "summary": "Explore Austin's historic Driskill Hotel: 1886 architecture, preservation timeline, guest versus public access, and how to plan a visit or stay.",
     "category": "historic-sites",
     "coordinates": {
       "lat": 30.268056,
@@ -448,6 +582,11 @@ export const ownerReviewedAustinDestinations: Destination[] = [
         "question": "Is it free to visit?",
         "answer": "Exterior sightseeing is free; hotel services and activities have separate terms.",
         "sourceUrl": "https://www.hyatt.com/unbound-collection/en-US/aushd-the-driskill/faqs"
+      },
+      {
+        "question": "Can I visit the Driskill without staying overnight?",
+        "answer": "The exterior can be viewed from public sidewalks. Contact the hotel about current dining or heritage experience access; guest-only benefits are not public tours.",
+        "sourceUrl": "https://www.hyatt.com/unbound-collection/en-US/aushd-the-driskill/hotel-info"
       }
     ],
     "visitorFacts": [
@@ -553,6 +692,16 @@ export const ownerReviewedAustinDestinations: Destination[] = [
           "label": "Historic image record",
           "url": "https://commons.wikimedia.org/wiki/File:Driskill_Hotel_Exterior.jpg",
           "scope": "Documented exterior and geographic reference"
+        },
+        {
+          "label": "Hyatt hotel information and accessibility",
+          "url": "https://www.hyatt.com/unbound-collection/en-US/aushd-the-driskill/hotel-info",
+          "scope": "Current property information and accessibility"
+        },
+        {
+          "label": "Hyatt hotel policies",
+          "url": "https://www.hyatt.com/unbound-collection/en-US/aushd-the-driskill/policies",
+          "scope": "Current guest terms"
         }
       ]
     },
@@ -563,10 +712,58 @@ export const ownerReviewedAustinDestinations: Destination[] = [
       "The Texas State Historical Association describes architect Jasper Newton Preston's design as Richardsonian Romanesque. Look at the massing of the building, its masonry arches and the prominent entrance details. These features give the hotel a stronger street presence than the lighter Greek Revival style of the Governor's Mansion. Austin offers a particularly useful architectural comparison between these two landmarks and the Renaissance Revival Capitol: each represented a different institution and a different stage of the city's development.",
       "The historic exterior dates from the nineteenth century, while twentieth-century enlargement and restoration contributed to the property visible today. Not every wing or room dates from 1886. A visitor studying its architecture should distinguish original fabric, later additions and modern operating facilities rather than assuming the entire complex is one preserved period.",
       "The hotel was associated with an inaugural celebration for Governor Lawrence Sullivan Ross in 1887. Its location near state government made it a natural place for political and social gatherings. The operator's history also records a 1934 first date between Lyndon and Lady Bird Johnson. These connections help explain why the hotel remains part of Austin's civic memory, but it is not a presidential library or a substitute for the historical records held by the LBJ Library.",
-      "The Texas State Historical Association documents the role of the hotel as an important social center. Its survival was not inevitable. A preservation campaign in the late 1960s helped save the property during a period when older downtown buildings faced redevelopment pressure. The hotel closed and reopened in the ensuing years and later underwent substantial restoration. Its continued use as lodging illustrates adaptive preservation: the building remains commercially active rather than being frozen as a static exhibit.",
+      "The Texas State Historical Association documents the role of the hotel as an important social center. Its survival was not inevitable. A preservation campaign in 1970 helped save the property during a period when older downtown buildings faced redevelopment pressure. The hotel closed and reopened in the ensuing years and later underwent substantial restoration. Its continued use as lodging illustrates adaptive preservation: the building remains commercially active rather than being frozen as a static exhibit.",
       "The operator's FAQ lists guided history and self-guided art experiences for guests. Do not assume those are daily public tours. A destination fee can apply to stays, and its inclusions and amount can change. Use the property's actual booking conditions, not a cached room-rate quote. The operator also states that the hotel is cash-free, so arrange a suitable payment method before traveling.",
       "Short stop: View the historic facade from a lawful pedestrian area while visiting Sixth Street. If you want to enter for dining or an advertised experience, check the operator's access rules separately.",
-      "History afternoon: Combine the Driskill with the Capitol and other downtown historic buildings. The Governor's Mansion requires advance reservations for interior tours, so keep that component separate from an informal walk. For presidential history, plan a distinct LBJ Presidential Library visit rather than relying only on hotel anecdotes."
-    ]
+      "History afternoon: Combine the Driskill with the Capitol and other downtown historic buildings. The Governor's Mansion requires advance reservations for interior tours, so keep that component separate from an informal walk. For presidential history, plan a distinct LBJ Presidential Library visit rather than relying only on hotel anecdotes.",
+      "A preservation timeline helps identify the building you see: Jesse Driskill bought the site in 1885 and opened the hotel on December 20, 1886. Rooms were subdivided in 1923; a fifteen-story addition to the north was completed in 1930. In 1970 the Heritage Society of Austin rallied private investment to rehabilitate the threatened hotel. Compare the original lower building with the taller annex to see how the city's lodging business changed across generations. The continued operation of the property is part of its preservation story, not proof that every historic interior is publicly accessible.",
+      "For an overnight stay, use the operator's property information for accessibility and booking conditions. For a non-guest architecture stop, start outdoors and independently confirm dining or tour access with the hotel at 512-439-1234. Do not treat a guest benefit as a public ticket or assume the advertised hotel history experience is included with restaurant access. Check the property's current policies before paying for any experience."
+    ],
+    "bodyReferences": {
+      "3": [
+        {
+          "href": "https://www.tshaonline.org/handbook/entries/driskill-hotel",
+          "label": "Handbook of Texas architectural history"
+        }
+      ],
+      "5": [
+        {
+          "href": "https://www.hyatt.com/unbound-collection/en-US/aushd-the-driskill/history",
+          "label": "Hotel history"
+        },
+        {
+          "href": "/destination/lbj-presidential-library-austin",
+          "label": "LBJ Presidential Library"
+        }
+      ],
+      "10": [
+        {
+          "href": "https://www.tshaonline.org/handbook/entries/driskill-jesse-lincoln",
+          "label": "Founder biography"
+        },
+        {
+          "href": "https://www.tshaonline.org/handbook/entries/driskill-hotel",
+          "label": "Hotel architectural history"
+        }
+      ],
+      "11": [
+        {
+          "href": "https://www.hyatt.com/unbound-collection/en-US/aushd-the-driskill/hotel-info",
+          "label": "Hotel information and accessibility"
+        },
+        {
+          "href": "https://www.hyatt.com/unbound-collection/en-US/aushd-the-driskill/policies",
+          "label": "Current hotel policies"
+        },
+        {
+          "href": "/destination/texas-governors-mansion",
+          "label": "Governor's Mansion architecture"
+        },
+        {
+          "href": "/destination/lbj-presidential-library-austin",
+          "label": "LBJ Presidential Library"
+        }
+      ]
+    }
   }
 ];
