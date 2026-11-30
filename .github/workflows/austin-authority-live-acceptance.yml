@@ -9,6 +9,10 @@ on:
     paths:
       - 'src/data/owner-reviewed-austin-authorities.ts'
       - 'scripts/ci/verify-austin-authority-browser.mjs'
+      - 'scripts/ci/verify-austin-authority-batch.mjs'
+      - 'src/routes/destination.$slug.tsx'
+      - 'src/data/image-rights.ts'
+      - 'src/lib/reviewed-attraction-gallery-rights.ts'
       - '.github/workflows/austin-authority-live-acceptance.yml'
 permissions:
   contents: read
