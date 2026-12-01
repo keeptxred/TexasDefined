@@ -39,12 +39,22 @@ try{
    assert.ok(await page.locator('[data-reviewed-paragraph-references]').count()>=4,'contextual citations');
    assert.ok(!await page.locator('.editorial-body a').filter({hasText:/^Austin$/}).count(),'no ambiguous partial city link');
    for(const ref of Object.values(record.bodyReferences).flat()) assert.ok(await page.locator('[data-reviewed-paragraph-references] a').filter({hasText:ref.label}).count(),'contextual reference '+ref.label);
-   await page.waitForFunction(alt=>[...document.images].some(i=>i.alt===alt&&i.complete&&i.naturalWidth>400&&i.naturalHeight>300),record.hero.alt,{timeout:25000});
+   await page.waitForFunction(alt=>[...document.images].some(i=>i.alt===alt&&i.complete&&i.naturalWidth>0&&i.naturalHeight>0),record.hero.alt,{timeout:25000});
    await page.waitForFunction(urls=>urls.every(url=>[...document.querySelectorAll('a[href]')].some(a=>a.href===url)),record.authorityGuide.sources.map(s=>s.url),{timeout:25000});
    const marker=page.getByAltText(record.gallery[0].image.alt,{exact:true});await marker.scrollIntoViewIfNeeded();
-   await page.waitForFunction(alt=>[...document.images].some(i=>i.alt===alt&&i.complete&&i.naturalWidth>300&&i.naturalHeight>300),record.gallery[0].image.alt,{timeout:25000});
+   await page.waitForFunction(alt=>[...document.images].some(i=>i.alt===alt&&i.complete&&i.naturalWidth>0&&i.naturalHeight>0),record.gallery[0].image.alt,{timeout:25000});
    await page.waitForFunction(()=>document.querySelectorAll('#destination-authority-sources').length===1&&document.querySelector('#expedia-travel-surface .td-stay-affiliate-panel button[data-expedia-stays-search="true"]'),null,{timeout:25000});
-   const facts=await page.evaluate(({heroAlt,markerAlt,canonical})=>{
+   const facts=await page.evaluate(async ({heroAlt,markerAlt,canonical})=>{
+    async function decodedLocalImage(i) {
+ if(!i?.currentSrc)throw Error("Image source missing");
+ const response=await fetch(i.currentSrc);
+ if(!response.ok)throw Error("Image HTTP "+response.status+" "+i.currentSrc);
+ const blob=await response.blob();
+ const bitmap=await createImageBitmap(blob);
+ const result={alt:i.alt,width:bitmap.width,height:bitmap.height,src:i.currentSrc,mime:blob.type,bytes:blob.size};
+ bitmap.close();
+ return result;
+}
     const nodes=[];for(const tag of document.querySelectorAll('script[type="application/ld+json"]')){try{const parsed=JSON.parse(tag.textContent);nodes.push(...(parsed['@graph']||[parsed]));}catch{}}
     const attraction=nodes.find(n=>[n['@type']].flat().includes('TouristAttraction')&&(n.url===canonical||String(n['@id']).startsWith(canonical+'#')));
     const heroCredit=[...document.querySelectorAll('a[href]')].find(a=>a.href==='https://commons.wikimedia.org/wiki/File:Mount_Bonnell_2008.jpg'&&a.closest('section')?.querySelector('h1'));
@@ -52,7 +62,7 @@ try{
     if(heroCredit)creditRange.selectNodeContents(heroCredit);
     const creditRects=heroCredit?[...creditRange.getClientRects()].map(r=>({left:r.left,right:r.right,width:r.width})):[];
     const heroCreditLayout={text:heroCredit?.textContent||'',rects:creditRects,clipped:creditRects.some(r=>r.left<0||r.right>innerWidth+1)};
-    const images=[heroAlt,markerAlt].map(alt=>{const i=[...document.images].find(n=>n.alt===alt);return {alt,width:i?.naturalWidth||0,height:i?.naturalHeight||0,src:i?.currentSrc||''};});
+    const images=await Promise.all([heroAlt,markerAlt].map(alt=>decodedLocalImage([...document.images].find(n=>n.alt===alt))));
     const lodgingPanel=document.querySelector('#expedia-travel-surface .td-stay-affiliate-panel');
     const lodging={panels:document.querySelectorAll('#expedia-travel-surface .td-stay-affiliate-panel').length,headings:[...document.querySelectorAll('#expedia-travel-surface h2')].map(h=>h.textContent.trim()),providers:[...lodgingPanel?.querySelectorAll('a[data-affiliate-partner]')||[]].map(a=>a.dataset.affiliatePartner),expedia:!!lodgingPanel?.querySelector('button[data-expedia-stays-search="true"]'),afterSources:!!(document.querySelector('#destination-authority-sources')?.compareDocumentPosition(lodgingPanel)&Node.DOCUMENT_POSITION_FOLLOWING)};
     return {lodging,sourceSections:document.querySelectorAll('#destination-authority-sources').length,duplicateSourceSection:!!document.querySelector('#destination-research-sources'),canonical:document.querySelector('link[rel="canonical"]')?.href,robots:document.querySelector('meta[name="robots"]')?.content||'',title:document.title,h1s:[...document.querySelectorAll('h1')].map(n=>n.textContent.trim()),overflow:Math.max(0,document.documentElement.scrollWidth-innerWidth),attraction:attraction?{name:attraction.name,geo:attraction.geo,address:attraction.address,image:attraction.image}:null,heroCreditLayout,images,links:[...document.querySelectorAll('a[href]')].map(a=>a.href),text:document.body.innerText};
@@ -63,7 +73,7 @@ try{
    assert.equal(facts.h1s.length,1);assert.match(facts.h1s[0],/Mount Bonnell/i);assert.ok(facts.overflow<=2,'horizontal overflow '+facts.overflow);
    assert.ok(facts.attraction?.name?.includes('Mount Bonnell'),'TouristAttraction JSON-LD');
    assert.ok(facts.attraction.geo?.latitude&&facts.attraction.geo?.longitude,'schema coordinates');
-   for(const im of facts.images)assert.ok(im.width>300&&im.height>300,'image not delivered '+im.alt);
+   for(const im of facts.images){assert.ok(im.width>300&&im.height>300,'image not delivered '+im.alt);assert.equal(im.mime,'image/webp');assert.ok(im.src.startsWith(origin+'/images/editorial/optimized/austin-v1/mount-bonnell-'),'exact first-party image delivery');if(viewport.width<500&&im.alt===record.hero.alt){assert.equal(im.width,768,'mobile hero rendition');assert.ok(im.bytes<=120000,'mobile hero byte budget');}}
    assert.equal(facts.sourceSections,1,'one complete source section');assert.ok(!facts.duplicateSourceSection,'duplicate research panel');
    assert.equal(facts.lodging.panels,1,'one optional lodging panel');assert.equal(facts.lodging.headings.length,1,'one lodging heading');assert.ok(facts.lodging.expedia&&facts.lodging.afterSources,'retain Expedia choice after visitor research');
    for(const provider of ['hotels','travelocity','vrbo'])assert.ok(facts.lodging.providers.some(p=>p.includes(provider)),'preserve lodging provider '+provider);
