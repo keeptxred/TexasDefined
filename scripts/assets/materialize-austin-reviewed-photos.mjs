@@ -26,9 +26,11 @@ for(const r of records){
  const sourceMeta=await sharp(bytes).metadata();
  const assets=[];
  for(const w of r.widths){
-   const limit=w<=768?110_000:210_000;
+   // Portrait historical marker text must remain legible. Its larger full-height
+   // derivative is lazy, and still saves bytes versus the 611 KB original.
+   const limit=r.kind==="gallery"&&r.slug==="mount-bonnell"&&w===960?420_000:w<=768?120_000:240_000;
    let data;
-   for(const quality of [78,74,70,66,62]) {
+   for(const quality of [78,74,70,66,62,58,54]) {
      data=await sharp(bytes).rotate().resize({width:w,withoutEnlargement:true}).webp({quality,effort:6}).toBuffer();
      if(data.length<=limit)break;
    }
