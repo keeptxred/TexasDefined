@@ -5,6 +5,7 @@ on:
     paths:
       - '.github/workflows/austin-exact-release-independent-diagnostic.yml'
       - 'scripts/ci/audit-austin-four-lighthouse-diagnostic.mjs'
+      - 'scripts/ci/austin-targeted-image-diagnostic.mjs'
 permissions:
   contents: read
 jobs:
@@ -30,20 +31,10 @@ jobs:
           echo "CHROME_BIN=$(command -v google-chrome || command -v chromium || command -v chromium-browser)" >> "$GITHUB_ENV"
           npm install --prefix /tmp/texasdefined-austin-four-lighthouse --no-save --no-package-lock --ignore-scripts lighthouse@13.6.0
           npm install --prefix /tmp/texasdefined-wp-qa --no-save --no-package-lock --ignore-scripts playwright-core@1.56.1
-      - name: Fresh Lighthouse mobile and desktop including technical SEO
-        id: lh
-        continue-on-error: true
-        run: node scripts/ci/audit-austin-four-lighthouse-diagnostic.mjs
-      - name: Verify actual Chrome at all three widths for all four guides
+      - name: Diagnose the four missing viewports and retain all image request evidence
         id: browser
         continue-on-error: true
-        run: |
-          set +e
-          node scripts/ci/verify-mount-bonnell-browser.mjs
-          MOUNT=$?
-          node scripts/ci/verify-austin-authority-browser.mjs
-          AUSTIN=$?
-          test "$MOUNT" = 0 && test "$AUSTIN" = 0
+        run: node scripts/ci/austin-targeted-image-diagnostic.mjs
       - name: Verify Worker version remained unchanged
         if: always()
         run: |
@@ -65,5 +56,5 @@ jobs:
           retention-days: 30
           if-no-files-found: warn
       - name: Retain unresolved measured issues
-        if: steps.lh.outcome == 'failure' || steps.browser.outcome == 'failure'
+        if: steps.browser.outcome == 'failure'
         run: exit 1
