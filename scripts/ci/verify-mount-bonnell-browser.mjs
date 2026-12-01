@@ -10,7 +10,7 @@ const origin='https://texasdefined.com';
 const path='/destination/'+record.slug, canonical=origin+path;
 const out='artifacts/mount-bonnell-live';
 await mkdir(out,{recursive:true});
-const evidence={sourceSha:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),workflowSha:process.env.GITHUB_SHA || null,expectedRecordDate:record.sourceCheckedAt,checks:[],viewports:[]};
+const evidence={failures:[],sourceSha:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),workflowSha:process.env.GITHUB_SHA || null,expectedRecordDate:record.sourceCheckedAt,checks:[],viewports:[]};
 const agent={'user-agent':'TexasDefined-AuthorityReview/1.0','cache-control':'no-cache'};
 async function get(url,opts={}){return fetch(url,{headers:agent,signal:AbortSignal.timeout(25000),...opts});}
 const browser=await chromium.launch({headless:true,executablePath:process.env.CHROME_BIN||'/usr/bin/google-chrome',args:['--no-sandbox','--disable-dev-shm-usage']});
@@ -28,9 +28,11 @@ try{
  evidence.checks.push({name:'canonical redirects and sitemap',lastmod:record.updatedAt});
  for(const viewport of [{width:1365,height:864,label:'desktop'},{width:390,height:844,label:'mobile'},{width:320,height:740,label:'narrow-mobile'}]){
   const context=await browser.newContext({viewport:{width:viewport.width,height:viewport.height},deviceScaleFactor:1,isMobile:viewport.width<500,hasTouch:viewport.width<500});
+  let page;const network=[];
   try{
    await context.route(/(?:google-analytics|googletagmanager|connect\.facebook\.net|facebook\.com\/tr|\/api\/analytics|\/api\/track)/i,r=>r.abort());
-   const page=await context.newPage(), errors=[];
+   page=await context.newPage();const errors=[];
+   page.on('response',r=>{if(r.request().resourceType()==='image')network.push({url:r.url(),status:r.status()});});page.on('requestfailed',r=>{if(r.resourceType()==='image')network.push({url:r.url(),failure:r.failure()});});
    page.on('pageerror',e=>errors.push(String(e)));
    const response=await page.goto(canonical,{waitUntil:'domcontentloaded',timeout:45000});assert.equal(response?.status(),200);
    await page.locator('h1').filter({hasText:'Mount Bonnell'}).waitFor({state:'visible',timeout:25000});
@@ -39,10 +41,17 @@ try{
    assert.ok(await page.locator('[data-reviewed-paragraph-references]').count()>=4,'contextual citations');
    assert.ok(!await page.locator('.editorial-body a').filter({hasText:/^Austin$/}).count(),'no ambiguous partial city link');
    for(const ref of Object.values(record.bodyReferences).flat()) assert.ok(await page.locator('[data-reviewed-paragraph-references] a').filter({hasText:ref.label}).count(),'contextual reference '+ref.label);
-   await page.waitForFunction(alt=>[...document.images].some(i=>i.alt===alt&&i.complete&&i.naturalWidth>0&&i.naturalHeight>0),record.hero.alt,{timeout:25000});
+   for(const image of [record.hero,record.gallery[0].image]){
+    const locator=page.getByAltText(image.alt,{exact:true}).first();
+    let loaded=false;
+    for(let attempt=0;attempt<5;attempt++){
+     await locator.scrollIntoViewIfNeeded({timeout:10000});
+     try{await page.waitForFunction(alt=>[...document.images].some(i=>i.alt===alt&&i.complete&&i.naturalWidth>0&&i.naturalHeight>0),image.alt,{timeout:6000});loaded=true;break;}
+     catch(error){if(error.name!=="TimeoutError")throw error;}
+    }
+    assert.ok(loaded,"Mount Bonnell "+viewport.label+" actual image failed to load: "+image.alt);
+   }
    await page.waitForFunction(urls=>urls.every(url=>[...document.querySelectorAll('a[href]')].some(a=>a.href===url)),record.authorityGuide.sources.map(s=>s.url),{timeout:25000});
-   const marker=page.getByAltText(record.gallery[0].image.alt,{exact:true});await marker.scrollIntoViewIfNeeded();
-   await page.waitForFunction(alt=>[...document.images].some(i=>i.alt===alt&&i.complete&&i.naturalWidth>0&&i.naturalHeight>0),record.gallery[0].image.alt,{timeout:25000});
    await page.waitForFunction(()=>document.querySelectorAll('#destination-authority-sources').length===1&&document.querySelector('#expedia-travel-surface .td-stay-affiliate-panel button[data-expedia-stays-search="true"]'),null,{timeout:25000});
    const facts=await page.evaluate(async ({heroAlt,markerAlt,canonical})=>{
     async function decodedLocalImage(i) {
@@ -73,6 +82,7 @@ try{
    assert.equal(facts.h1s.length,1);assert.match(facts.h1s[0],/Mount Bonnell/i);assert.ok(facts.overflow<=2,'horizontal overflow '+facts.overflow);
    assert.ok(facts.attraction?.name?.includes('Mount Bonnell'),'TouristAttraction JSON-LD');
    assert.ok(facts.attraction.geo?.latitude&&facts.attraction.geo?.longitude,'schema coordinates');
+   assert.equal(facts.attraction.image?.[0]?.url,origin+'/images/editorial/optimized/austin-v1/mount-bonnell-hero-1280.webp','schema points to actual locally served image');
    for(const im of facts.images){assert.ok(im.width>300&&im.height>300,'image not delivered '+im.alt);assert.equal(im.mime,'image/webp');assert.ok(im.src.startsWith(origin+'/images/editorial/optimized/austin-v1/mount-bonnell-'),'exact first-party image delivery');if(viewport.width<500&&im.alt===record.hero.alt){assert.equal(im.width,768,'mobile hero rendition');assert.ok(im.bytes<=120000,'mobile hero byte budget');}}
    assert.equal(facts.sourceSections,1,'one complete source section');assert.ok(!facts.duplicateSourceSection,'duplicate research panel');
    assert.equal(facts.lodging.panels,1,'one optional lodging panel');assert.equal(facts.lodging.headings.length,1,'one lodging heading');assert.ok(facts.lodging.expedia&&facts.lodging.afterSources,'retain Expedia choice after visitor research');
@@ -93,7 +103,13 @@ try{
      evidence.checks.push({name:'inbound '+inbound,status:200});
     }
    }
-  } finally {await context.close();}
+  }catch(error){
+   const failure={viewport,error:String(error),network,images:await page?.evaluate(()=>Array.from(document.images).map(i=>({alt:i.alt,src:i.src,currentSrc:i.currentSrc,complete:i.complete,naturalWidth:i.naturalWidth,loading:i.loading,rect:i.getBoundingClientRect().toJSON()}))).catch(()=>[])};
+   evidence.failures.push(failure);console.error(JSON.stringify(failure));
+   await page?.screenshot({path:out+'/'+viewport.label+'-failure.png',fullPage:true}).catch(()=>{});
+  }finally{await context.close();}
  }
 } finally {await browser.close();await writeFile(out+'/evidence.json',JSON.stringify(evidence,null,2)+'\n');}
+assert.equal(evidence.failures.length,0,'All Mount Bonnell viewport checks must pass');
+assert.equal(evidence.viewports.length,3,'All three viewport results required');
 console.log('Mount Bonnell live canonical, sitemap, images, links and three responsive viewports passed');

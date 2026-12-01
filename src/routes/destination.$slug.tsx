@@ -29,7 +29,7 @@ import YsletaDelSurMuseumAuthority from "@/components/editorial/YsletaDelSurMuse
 import { isPrimaryTripPlannerDestination, isEditoriallyIndexablePreopeningDestination } from "@/data/destination-availability";
 import { riverAuthorityLinksForDestination } from "@/data/river-authority-relations";
 import { destinationLocationAnswer } from "@/data/destination-location-answer";
-import { auditDestination } from "@/data/destination-audit";
+import type { DestinationAuditResult } from "@/data/destination-audit";
 import { showSeasonDecision, showAdvancePlanningDecision } from "@/data/destination-editorial-relevance";
 import { distanceMiles, featuredDestinationRelationships } from "@/data/destination-relationships";
 import { getDestinationRelationshipGroups } from "@/data/destination-relationships.functions";
@@ -281,7 +281,11 @@ export const Route = createFileRoute("/destination/$slug")({
       ? (await import("@/data/three-heritage-hero-image-rights")).verifiedHeritageHeroImageRights(destination.slug, destination.hero)
       : null;
     const ruskMuseum = destination.slug === "heritage-center-cherokee-county-rusk" ? await Promise.all([import("@/data/museum-authority-network"), import("@/data/museum-visitor-faqs")]).then(([network, faq]) => ({ dossier: network.museumDossierFor(destination.slug), faqs: faq.museumVisitorFaqFor(destination.slug) })) : null;
-    return { destination, graph, categories, regions, relatedArticles, relationshipGroups: relevantRelationshipGroups, dallasHeritage, imageRights, rights, ruskMuseum };
+    // Preserve the full indexing audit, including the RV curation overlays, but
+    // do not load unrelated statewide datasets into every initial client bundle.
+    const { auditDestination } = await import("@/data/destination-audit");
+    const audit: DestinationAuditResult = auditDestination(destination);
+    return { destination, graph, categories, regions, relatedArticles, relationshipGroups: relevantRelationshipGroups, dallasHeritage, imageRights, rights, ruskMuseum, audit };
   },
   head: ({ loaderData, params }) => {
     if (!loaderData) return { meta: [{ title: "Unavailable" }, { name: "robots", content: "noindex, nofollow" }] };
@@ -296,7 +300,7 @@ export const Route = createFileRoute("/destination/$slug")({
     const isOldSocorro = destination.slug === "old-socorro-mission";
     const authorityGuide = destination.authorityGuide;
     const authorityCitations = [...new Set([...(authorityGuide?.sources.map((source) => source.url) ?? []), ...(ruskMuseum?.dossier?.sources.map((source) => source.url) ?? []), ...(dallasHeritage?.sources.map((source) => source.url) ?? []), ...(destination.slug === "martin-creek-lake-state-park" && destination.officialUrl ? [destination.officialUrl, destination.officialUrl + "/trails-info", destination.officialUrl + "/history/", "https://tpwd.texas.gov/fishboat/fish/recreational/lakes/martin_creek/", ...(destination.visitorFacts?.map(fact => fact.sourceUrl) ?? [])] : [])].filter(validExternalUrl))];
-    const audit = auditDestination(destination);
+    const audit = loaderData.audit;
     const isHistoricalMuseumReference = ["1940-air-terminal-museum-houston", "elisabet-ney-museum-austin", "buffalo-soldiers-national-museum-houston", "first-capitol-of-texas", "battleship-texas", "davis-hill-state-park"].includes(destination.slug);
 // This closed museum's researched historical guide is indexable even though the
 // institution must remain excluded from visit planning and attraction recommendations.
@@ -305,7 +309,9 @@ const indexable = audit.readyForIndexing && (isPrimaryTripPlannerDestination(des
     const hasUsableHero = !audit.issues.some((issue) => issue.code === "hero-placeholder");
     const canonicalPath = `/destination/${params.slug}`;
     const url = `${siteUrl}${canonicalPath}`;
-    const imageUrl = hasUsableHero ? absoluteUrl(texasDefinedBrand, destination.hero.src) : undefined;
+    const reviewedHero = reviewedAustinImage(destination.slug, destination.hero.src, "hero");
+    const deliveredHeroSrc = reviewedHero?.src ?? destination.hero.src;
+    const imageUrl = hasUsableHero ? absoluteUrl(texasDefinedBrand, deliveredHeroSrc) : undefined;
     // Exact local photo/photographer/license triple is vetted in the source
     // registry. Never infer rights from a page slug or generic Commons credit.
     const verifiedParkPhoto = verifiedLocalParkCredit(destination.hero);
@@ -430,7 +436,7 @@ const indexable = audit.readyForIndexing && (isPrimaryTripPlannerDestination(des
           : destination.summary,
         canonicalPath,
         robots: indexable ? undefined : "noindex, follow",
-        ...(hasUsableHero ? { image: destination.hero.src, imageAlt: destination.hero.alt } : {}),
+        ...(hasUsableHero ? { image: deliveredHeroSrc, imageAlt: destination.hero.alt } : {}),
       }),
       links: [canonicalLink(texasDefinedBrand, canonicalPath)],
       scripts: [{ type: "application/ld+json", children: JSON.stringify({ "@context": "https://schema.org", "@graph": [webPageSchema, attractionSchema, ...(sutiContextImage ? [sutiContextImage] : []), ...(relatedPlaces.length > 0 ? [relatedSchema] : []), ...(dallasHeritage ? [{ "@type": "FAQPage", "@id": `${url}#faq`, mainEntity: dallasHeritage.faqs.map((item) => ({ "@type": "Question", name: item.question, acceptedAnswer: { "@type": "Answer", text: item.answer } })) }] : []), ...(destination.slug === "franklin-mountains-state-park" && destination.visitorFaqs?.length ? [{ "@type": "FAQPage", "@id": `${url}#franklin-faq`, mainEntity: destination.visitorFaqs.map((item) => ({ "@type": "Question", name: item.question, acceptedAnswer: { "@type": "Answer", text: item.answer } })) }] : []), ...(destination.slug === "magoffin-home" && destination.visitorFaqs?.length ? [{ "@type": "FAQPage", "@id": `${url}#visitor-faq`, mainEntity: destination.visitorFaqs.map((item) => ({ "@type": "Question", name: item.question, acceptedAnswer: { "@type": "Answer", text: item.answer } })) }] : []), breadcrumbSchema] }) }],
