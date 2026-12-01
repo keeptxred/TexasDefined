@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { collectAustinSourceEvidence,persistAustinSourceEvidence } from './austin-source-watch.mjs';
 import { readFileSync } from 'node:fs';
 const read=p=>readFileSync(p,'utf8');
 const d=JSON.parse(read('src/data/mount-bonnell-authority.ts').split('export const mountBonnellAuthority: Destination = ')[1].trim().replace(/;$/,''));
@@ -24,7 +25,8 @@ const sources=[
 ];
 async function get(url){const res=await fetch(url,{signal:AbortSignal.timeout(25000),headers:{'user-agent':'TexasDefined-AuthorityReview/1.0'}});assert.equal(res.status,200,url);return res.text();}
 if(process.env.VERIFY_LIVE==='1'){
- for(const [url,...patterns] of sources){const html=await get(url);const visible=html.replace(/<[^>]*>/g,' ').replace(/&nbsp;|&#160;/g,' ').replace(/\s+/g,' ');for(const pattern of patterns)assert.match(visible,pattern,url);}
+ const report=await collectAustinSourceEvidence([d],sources.map(([url,...patterns])=>({slug:d.slug,url,patterns})));
+ await persistAustinSourceEvidence('artifacts/mount-bonnell-source-watch/report.json',report);
  const origin='https://texasdefined.com',path='/destination/mount-bonnell';
  const html=await get(origin+path);
  assert.match(html,/Mount Bonnell/i);assert.ok(html.includes(origin+path));assert.match(html,/TouristAttraction/);assert.match(html,/0\.32/);
@@ -33,5 +35,6 @@ if(process.env.VERIFY_LIVE==='1'){
  const redirect=await fetch(origin+path+'?utm_source=authority-review',{redirect:'manual',signal:AbortSignal.timeout(20000)});assert.equal(redirect.status,301);assert.equal(redirect.headers.get('location'),origin+path);
  // A quarterly review requires a human/editorial reassessment even if source anchors remain intact.
  const age=(Date.now()-Date.parse(d.sourceCheckedAt))/86400000;assert.ok(age<=100,'Quarterly editorial fact review due; never automatically restamp');
+ assert.equal(report.unresolved.length,0,'Source watch requires editorial follow-up; review every outcome in report.json');
 }
 console.log('Mount Bonnell authority contract passed',process.env.VERIFY_LIVE==='1'?'with live source and page checks':'(static only)');

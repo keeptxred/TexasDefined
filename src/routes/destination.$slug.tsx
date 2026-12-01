@@ -253,7 +253,12 @@ export const Route = createFileRoute("/destination/$slug")({
       context.queryClient.ensureQueryData(categoriesQuery()),
       getDestinationRelationshipGroups({ data: { slug: params.slug } }),
       context.queryClient.ensureQueryData(regionsQuery()),
-      context.queryClient.ensureQueryData(articlesQuery({ category: destination.category, limit: 3 })),
+      // These four reviewed guides already have verified, contextual related-place
+      // links and reciprocal city/county discovery. Do not delay their first
+      // byte on unrelated remote article search and per-card reading-time queries.
+      AUSTIN_REVIEWED_SLUGS.has(destination.slug)
+        ? Promise.resolve([])
+        : context.queryClient.ensureQueryData(articlesQuery({ category: destination.category, limit: 3 })),
     ]);
     const graph = destinationAutoLinkGraph(destination, completeGraph);
     const dallasHeritage = destination.nearestTown === "Dallas" && destination.category === "historic-sites" ? (await import("@/data/dallas-black-history-research")).dallasBlackHistoryFor(destination.slug) : undefined;

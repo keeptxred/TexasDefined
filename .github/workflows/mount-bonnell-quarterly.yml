@@ -6,6 +6,8 @@ on:
   pull_request:
     paths:
       - 'src/data/mount-bonnell-authority.ts'
+      - 'scripts/ci/austin-source-watch.mjs'
+      - 'scripts/ci/austin-source-watch.test.mjs'
       - 'scripts/ci/verify-mount-bonnell.mjs'
       - '.github/workflows/mount-bonnell-quarterly.yml'
 permissions:
@@ -13,15 +15,23 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - run: node --test scripts/ci/austin-source-watch.test.mjs
       - run: node scripts/ci/verify-mount-bonnell.mjs
         env:
           VERIFY_LIVE: ${{ github.event_name != 'pull_request' && '1' || '0' }}
+      - uses: actions/upload-artifact@v4
+        if: always() && github.event_name != 'pull_request'
+        with:
+          name: mount-bonnell-source-watch-${{ github.run_id }}
+          path: artifacts/mount-bonnell-source-watch/
+          retention-days: 30
+          if-no-files-found: warn
   followup:
     if: failure() && github.event_name == 'schedule'
     needs: verify
