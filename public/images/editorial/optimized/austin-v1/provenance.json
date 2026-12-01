@@ -1,0 +1,262 @@
+{
+  "version": 1,
+  "method": "Exact licensed source, resized and encoded as WebP; no crop or subject substitution",
+  "records": [
+    {
+      "slug": "mount-bonnell",
+      "kind": "hero",
+      "file": "Mount_Bonnell_2008.jpg",
+      "sourceWidth": 1280,
+      "widths": [
+        768,
+        1280
+      ],
+      "source": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Mount_Bonnell_2008.jpg?width=1280",
+      "deliveredFrom": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Mount_Bonnell_2008.jpg?width=1280",
+      "sourceWidthActual": 1280,
+      "sourceHeightActual": 960,
+      "sourceBytes": 396330,
+      "sourceSha256": "c0a63fbcae6775bed73ea45a209f54059f6b901e5e2182039d448c9a466959b0",
+      "assets": [
+        {
+          "path": "public/images/editorial/optimized/austin-v1/mount-bonnell-hero-768.webp",
+          "width": 768,
+          "height": 576,
+          "bytes": 83470,
+          "sha256": "0f187c6ac44fc6510282fad583ef402ec74988ad5361252dea46c03571f79f84"
+        },
+        {
+          "path": "public/images/editorial/optimized/austin-v1/mount-bonnell-hero-1280.webp",
+          "width": 1280,
+          "height": 960,
+          "bytes": 225482,
+          "sha256": "bda8fb7c6a8af35cda31e5ea0ffe46464c21fdc48a0bddb1db5897ede24c4856"
+        }
+      ]
+    },
+    {
+      "slug": "mount-bonnell",
+      "kind": "gallery",
+      "file": "Mount_Bonnell,_Austin,_Texas_Historical_Marker_(8465061347).jpg",
+      "sourceWidth": 960,
+      "widths": [
+        480,
+        960
+      ],
+      "source": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Mount_Bonnell%2C_Austin%2C_Texas_Historical_Marker_(8465061347).jpg?width=960",
+      "deliveredFrom": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Mount_Bonnell%2C_Austin%2C_Texas_Historical_Marker_(8465061347).jpg?width=960",
+      "sourceWidthActual": 960,
+      "sourceHeightActual": 1440,
+      "sourceBytes": 611091,
+      "sourceSha256": "f0d21c37fad1407af17cc05411f7b1990322358fb2809540782aa1c747027b1e",
+      "assets": [
+        {
+          "path": "public/images/editorial/optimized/austin-v1/mount-bonnell-gallery-480.webp",
+          "width": 480,
+          "height": 720,
+          "bytes": 112460,
+          "sha256": "2addc9129db59872d6a64b9ab97650fe4540acb9479b47fba3d4da332105a5f6"
+        },
+        {
+          "path": "public/images/editorial/optimized/austin-v1/mount-bonnell-gallery-960.webp",
+          "width": 960,
+          "height": 1440,
+          "bytes": 406242,
+          "sha256": "742ad30af82db64761a307f7951dec75a92ae3cffe5d76e6328845537181216e"
+        }
+      ]
+    },
+    {
+      "slug": "congress-avenue-bridge-bats",
+      "kind": "hero",
+      "file": "Congress_Avenue_Bats.jpg",
+      "sourceWidth": 1280,
+      "widths": [
+        768,
+        1280
+      ],
+      "source": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Congress_Avenue_Bats.jpg?width=1280",
+      "deliveredFrom": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Congress_Avenue_Bats.jpg?width=1280",
+      "sourceWidthActual": 1280,
+      "sourceHeightActual": 960,
+      "sourceBytes": 227174,
+      "sourceSha256": "6198540f5d3a2e5149ff69acaa1f87ebbaf103a658dd459469f3841c3af3a2bf",
+      "assets": [
+        {
+          "path": "public/images/editorial/optimized/austin-v1/congress-avenue-bridge-bats-hero-768.webp",
+          "width": 768,
+          "height": 576,
+          "bytes": 28140,
+          "sha256": "d63479b82a75591bc05e046c6730cc1079e1c263937bf3b90a555c66f94741cc"
+        },
+        {
+          "path": "public/images/editorial/optimized/austin-v1/congress-avenue-bridge-bats-hero-1280.webp",
+          "width": 1280,
+          "height": 960,
+          "bytes": 93002,
+          "sha256": "8ceb362bd7f54b04ea940fa9b22bf9d9e89b5863457130330d7a0060aa9bf10c"
+        }
+      ]
+    },
+    {
+      "slug": "congress-avenue-bridge-bats",
+      "kind": "gallery",
+      "file": "CongressAveBridge-Jun2010.JPG",
+      "sourceWidth": 1280,
+      "widths": [
+        480,
+        768
+      ],
+      "source": "https://commons.wikimedia.org/wiki/Special:Redirect/file/CongressAveBridge-Jun2010.JPG?width=1280",
+      "deliveredFrom": "https://commons.wikimedia.org/wiki/Special:Redirect/file/CongressAveBridge-Jun2010.JPG?width=1280",
+      "sourceWidthActual": 1280,
+      "sourceHeightActual": 815,
+      "sourceBytes": 306068,
+      "sourceSha256": "91fccf4dadd030aa916d42300a333e3bac8632922b54f9d0517d15c335677649",
+      "assets": [
+        {
+          "path": "public/images/editorial/optimized/austin-v1/congress-avenue-bridge-bats-gallery-480.webp",
+          "width": 480,
+          "height": 306,
+          "bytes": 15274,
+          "sha256": "8fc77c0370730f50d869e68912bc3bca5323dc9b25114457c47dd7fb362fbb35"
+        },
+        {
+          "path": "public/images/editorial/optimized/austin-v1/congress-avenue-bridge-bats-gallery-768.webp",
+          "width": 768,
+          "height": 489,
+          "bytes": 44458,
+          "sha256": "fb85603f22c1855cae2b28594194c3c66ce7d24a700c7f9c6a7a92a1a6b8c729"
+        }
+      ]
+    },
+    {
+      "slug": "texas-governors-mansion",
+      "kind": "hero",
+      "file": "Texas_Governors_Mansion_Highsmith.jpg",
+      "sourceWidth": 1280,
+      "widths": [
+        768,
+        1280
+      ],
+      "source": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Texas_Governors_Mansion_Highsmith.jpg?width=1280",
+      "deliveredFrom": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Texas_Governors_Mansion_Highsmith.jpg?width=1280",
+      "sourceWidthActual": 1280,
+      "sourceHeightActual": 535,
+      "sourceBytes": 285736,
+      "sourceSha256": "21fcb1deb7a7d86377662dbf3a9e2a4c22e5b1c4b3474423caf489160b360e61",
+      "assets": [
+        {
+          "path": "public/images/editorial/optimized/austin-v1/texas-governors-mansion-hero-768.webp",
+          "width": 768,
+          "height": 321,
+          "bytes": 68708,
+          "sha256": "a73561069aed86e1054071bebba678b8a6be2313f76ee31d281fcc59c245d70b"
+        },
+        {
+          "path": "public/images/editorial/optimized/austin-v1/texas-governors-mansion-hero-1280.webp",
+          "width": 1280,
+          "height": 535,
+          "bytes": 195412,
+          "sha256": "2226782bee3acdc232f3240d0e6f07a11471efc1e6847511ffd493674ac10cc5"
+        }
+      ]
+    },
+    {
+      "slug": "texas-governors-mansion",
+      "kind": "gallery",
+      "file": "Texas_governors_mansion.jpg",
+      "sourceWidth": 1280,
+      "widths": [
+        480,
+        768
+      ],
+      "source": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Texas_governors_mansion.jpg?width=1280",
+      "deliveredFrom": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Texas_governors_mansion.jpg?width=1280",
+      "sourceWidthActual": 1280,
+      "sourceHeightActual": 979,
+      "sourceBytes": 435253,
+      "sourceSha256": "984f37defd38c8300bf380c2bba32e843da45e98faa22b74cdc249ac6721bb7f",
+      "assets": [
+        {
+          "path": "public/images/editorial/optimized/austin-v1/texas-governors-mansion-gallery-480.webp",
+          "width": 480,
+          "height": 367,
+          "bytes": 44182,
+          "sha256": "b98c88c34bd74bf2b7f61f1744a25885a3cf5a43e86eff4fa84a2556ec51454b"
+        },
+        {
+          "path": "public/images/editorial/optimized/austin-v1/texas-governors-mansion-gallery-768.webp",
+          "width": 768,
+          "height": 587,
+          "bytes": 106702,
+          "sha256": "0a827e752a92041b2f35c77289ab37d28c8280991a8e50dc4e259d5ae6e28e00"
+        }
+      ]
+    },
+    {
+      "slug": "historic-driskill-hotel",
+      "kind": "hero",
+      "file": "Driskill_Hotel_(54986346667).jpg",
+      "sourceWidth": 1280,
+      "widths": [
+        768,
+        1280
+      ],
+      "source": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Driskill_Hotel_(54986346667).jpg?width=1280",
+      "deliveredFrom": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Driskill_Hotel_(54986346667).jpg?width=1280",
+      "sourceWidthActual": 1280,
+      "sourceHeightActual": 853,
+      "sourceBytes": 395698,
+      "sourceSha256": "81ab327df8b2c4fc6dfcf4b8a7632f1913b8ae07f0c4d2da4925ab0051a00576",
+      "assets": [
+        {
+          "path": "public/images/editorial/optimized/austin-v1/historic-driskill-hotel-hero-768.webp",
+          "width": 768,
+          "height": 512,
+          "bytes": 90376,
+          "sha256": "f3113fb3ab073871698c6e9bc282210ad5a46fac92c3ff3d2502ef4911c606e5"
+        },
+        {
+          "path": "public/images/editorial/optimized/austin-v1/historic-driskill-hotel-hero-1280.webp",
+          "width": 1280,
+          "height": 853,
+          "bytes": 227516,
+          "sha256": "25bb6911aba09da381187cb0e259e87c45e430fb20ccd99a8e259ee231602e27"
+        }
+      ]
+    },
+    {
+      "slug": "historic-driskill-hotel",
+      "kind": "gallery",
+      "file": "Driskill_Hotel_Exterior.jpg",
+      "sourceWidth": 1280,
+      "widths": [
+        480,
+        768
+      ],
+      "source": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Driskill_Hotel_Exterior.jpg?width=1280",
+      "deliveredFrom": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Driskill_Hotel_Exterior.jpg?width=1280",
+      "sourceWidthActual": 1280,
+      "sourceHeightActual": 1066,
+      "sourceBytes": 622572,
+      "sourceSha256": "3376ff79cc4f118cb7416d1f9593d129f16c9c7a8afd52e7bfb84e888d113d3c",
+      "assets": [
+        {
+          "path": "public/images/editorial/optimized/austin-v1/historic-driskill-hotel-gallery-480.webp",
+          "width": 480,
+          "height": 400,
+          "bytes": 57508,
+          "sha256": "20b20da5d9d738d9ee747852211aecc54d2e70213f893702f6eddbd9f244b045"
+        },
+        {
+          "path": "public/images/editorial/optimized/austin-v1/historic-driskill-hotel-gallery-768.webp",
+          "width": 768,
+          "height": 640,
+          "bytes": 145672,
+          "sha256": "191446dcb182d436bec118c049b8358c99e67781566d06cf5c2b97fd5602efc8"
+        }
+      ]
+    }
+  ]
+}
