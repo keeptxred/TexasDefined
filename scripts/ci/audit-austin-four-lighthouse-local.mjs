@@ -18,6 +18,7 @@ export function summarizeLhr(lhr,url,strategy) {
     performance:lhr?.categories?.performance?.score??null,
     accessibility:lhr?.categories?.accessibility?.score??null,
     bestPractices:lhr?.categories?.["best-practices"]?.score??null,
+    seo:lhr?.categories?.seo?.score??null,
   };
   const audits=lhr?.audits||{};
   const lab={
@@ -29,12 +30,14 @@ export function summarizeLhr(lhr,url,strategy) {
   const errors=[];
   if(!isSameCanonical(actual,url))errors.push("Lighthouse final URL differs from requested canonical");
   if(lhr?.runtimeError?.message)errors.push("Lighthouse runtime: "+lhr.runtimeError.message);
-  if(scores.performance===null || scores.accessibility===null)
-    errors.push("Lighthouse performance/accessibility category missing");
+  if(scores.performance===null || scores.accessibility===null || scores.seo===null)
+    errors.push("Lighthouse performance/accessibility/SEO category missing");
   const concerns=[];
-  if(scores.performance!==null && scores.performance<.70)concerns.push("lab performance below 70");
-  if(scores.accessibility!==null && scores.accessibility<.90)concerns.push("automated accessibility below 90; not a manual WCAG audit");
-  if(lab.lcpMs!==null && lab.lcpMs>4000)concerns.push("lab LCP exceeds 4000 ms");
+  if(scores.performance!==null && scores.performance<.95)concerns.push("lab performance below 95 internal target");
+  if(scores.accessibility!==null && scores.accessibility<.95)concerns.push("automated accessibility below 95; not a manual WCAG audit");
+  if(scores.seo!==null && scores.seo<.95)concerns.push("technical SEO below 95 internal target");
+  if(scores.bestPractices!==null && scores.bestPractices<.95)concerns.push("best practices below 95; inspect first-party and provider findings separately");
+  if(lab.lcpMs!==null && lab.lcpMs>2500)concerns.push("lab LCP exceeds 2500 ms");
   if(lab.cls!==null && lab.cls>.25)concerns.push("lab CLS above 0.25");
   return {url,strategy,finalUrl:actual,lighthouseVersion:lhr?.lighthouseVersion||null,
     fetchTime:lhr?.fetchTime||null,scores,lab,errors,concerns,
@@ -43,7 +46,7 @@ export function summarizeLhr(lhr,url,strategy) {
 if(process.argv.includes("--self-test")) {
   if(PAGES.length!==4 || STRATEGIES.length!==2)throw Error("Four Austin guide x two device contract failed");
   const demo=summarizeLhr({finalUrl:ORIGIN+PAGES[0],
-    categories:{performance:{score:.95},accessibility:{score:.98},"best-practices":{score:1}},
+    categories:{performance:{score:.95},accessibility:{score:.98},"best-practices":{score:1},seo:{score:1}},
     audits:{"largest-contentful-paint":{numericValue:1200},"cumulative-layout-shift":{numericValue:0}}},ORIGIN+PAGES[0],"mobile");
   if(demo.errors.length || demo.concerns.length || demo.lab.lcpMs!==1200)
     throw Error("Local Lighthouse result interpretation failed");
@@ -60,7 +63,7 @@ const report={observedAt:new Date().toISOString(),engine:"Lighthouse "+LIGHTHOUS
 for(const path of PAGES)for(const strategy of STRATEGIES) {
   const url=ORIGIN+path,slug=path.split("/").at(-1),filename=join(DIR,slug+"-"+strategy+".json");
   const args=[CLI,url,"--quiet","--output=json","--output-path="+filename,
-    "--only-categories=performance,accessibility,best-practices",
+    "--only-categories=performance,accessibility,best-practices,seo",
     "--chrome-flags=--headless --no-sandbox --disable-dev-shm-usage"];
   if(strategy==="desktop")args.push("--preset=desktop");
   try{
