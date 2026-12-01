@@ -7,10 +7,10 @@ on:
 permissions:
   contents: read
 jobs:
-  mount-targeted:
+  main-links:
     if: github.event.pull_request.draft == true && github.event.pull_request.head.ref == 'audit/austin-four-exact-release-evidence-20261201' && github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
         with:
@@ -19,24 +19,16 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Verify exact current production version
+      - name: Prepare one browser cohort
         run: |
-          set -euo pipefail
-          version="$(curl -fsSI --max-time 30 https://texasdefined.com/destination/mount-bonnell | tr -d '\r' | sed -n 's/^x-texasdefined-worker-version: //Ip')"
-          test "$version" = "a5174600-fecc-476c-ab6a-9edd4f3a72ab"
           echo "CHROME_BIN=$(command -v google-chrome || command -v chromium || command -v chromium-browser)" >> "$GITHUB_ENV"
           npm install --prefix /tmp/texasdefined-wp-qa --no-save --no-package-lock --ignore-scripts playwright-core@1.56.1
-      - name: Recheck all three Mount Bonnell actual lazy image viewports
-        run: node scripts/ci/verify-mount-bonnell-browser.mjs
-      - name: Confirm Worker version remained unchanged
-        if: always()
-        run: |
-          version="$(curl -fsSI --max-time 30 https://texasdefined.com/destination/mount-bonnell | tr -d '\r' | sed -n 's/^x-texasdefined-worker-version: //Ip')"
-          test "$version" = "a5174600-fecc-476c-ab6a-9edd4f3a72ab"
+      - name: Check every actual main-content internal link and on-page anchor
+        run: node scripts/ci/austin-exact-main-link-audit.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: mount-bonnell-targeted-lazy-image-evidence-${{ github.run_id }}
-          path: artifacts/mount-bonnell-live/
+          name: austin-all-main-link-evidence-${{ github.run_id }}
+          path: artifacts/austin-main-links/
           retention-days: 30
           if-no-files-found: error
