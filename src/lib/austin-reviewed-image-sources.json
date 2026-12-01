@@ -1,0 +1,82 @@
+[
+  {
+    "slug": "mount-bonnell",
+    "kind": "hero",
+    "file": "Mount_Bonnell_2008.jpg",
+    "sourceWidth": 1280,
+    "widths": [
+      768,
+      1280
+    ]
+  },
+  {
+    "slug": "mount-bonnell",
+    "kind": "gallery",
+    "file": "Mount_Bonnell,_Austin,_Texas_Historical_Marker_(8465061347).jpg",
+    "sourceWidth": 960,
+    "widths": [
+      480,
+      960
+    ]
+  },
+  {
+    "slug": "congress-avenue-bridge-bats",
+    "kind": "hero",
+    "file": "Congress_Avenue_Bats.jpg",
+    "sourceWidth": 1280,
+    "widths": [
+      768,
+      1280
+    ]
+  },
+  {
+    "slug": "congress-avenue-bridge-bats",
+    "kind": "gallery",
+    "file": "CongressAveBridge-Jun2010.JPG",
+    "sourceWidth": 1280,
+    "widths": [
+      480,
+      1280
+    ]
+  },
+  {
+    "slug": "texas-governors-mansion",
+    "kind": "hero",
+    "file": "Texas_Governors_Mansion_Highsmith.jpg",
+    "sourceWidth": 1280,
+    "widths": [
+      768,
+      1280
+    ]
+  },
+  {
+    "slug": "texas-governors-mansion",
+    "kind": "gallery",
+    "file": "Texas_governors_mansion.jpg",
+    "sourceWidth": 1280,
+    "widths": [
+      480,
+      1280
+    ]
+  },
+  {
+    "slug": "historic-driskill-hotel",
+    "kind": "hero",
+    "file": "Driskill_Hotel_(54986346667).jpg",
+    "sourceWidth": 1280,
+    "widths": [
+      768,
+      1280
+    ]
+  },
+  {
+    "slug": "historic-driskill-hotel",
+    "kind": "gallery",
+    "file": "Driskill_Hotel_Exterior.jpg",
+    "sourceWidth": 1280,
+    "widths": [
+      480,
+      1280
+    ]
+  }
+]

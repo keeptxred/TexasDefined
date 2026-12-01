@@ -1,6 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 
 import { preservedExploreDestinations } from "./destination-preserved-catalog";
+import { AUSTIN_REVIEWED_SLUGS } from "@/lib/austin-reviewed-images";
 import type { DestinationRelationshipGroup } from "./destination-relationships";
 
 export const getDestinationRelationshipGroups = createServerFn({ method: "GET" })
@@ -12,7 +13,7 @@ export const getDestinationRelationshipGroups = createServerFn({ method: "GET" }
 
     const [
       { getResolvedDestination },
-      { buildDestinationRelationshipGroups },
+      { buildDestinationRelationshipGroups, featuredDestinationRelationships },
       { prepareDestinationForDelivery },
     ] = await Promise.all([
       import("./destination-query-runtime"),
@@ -30,8 +31,13 @@ export const getDestinationRelationshipGroups = createServerFn({ method: "GET" }
 
     const catalog = preservedExploreDestinations.map(prepareDestinationForDelivery);
 
-    return buildDestinationRelationshipGroups(
-      prepareDestinationForDelivery(destination),
-      catalog,
-    );
+    const origin = prepareDestinationForDelivery(destination);
+    const groups = buildDestinationRelationshipGroups(origin, catalog);
+    if (AUSTIN_REVIEWED_SLUGS.has(data.slug)) {
+      // Both visible related cards and the matching schema use these same six.
+      // Do not serialize dozens of unused full destination records into SSR.
+      const displayed = featuredDestinationRelationships(origin, groups);
+      return displayed.length ? [{ id: "curated-pairings", title: "Related places", eyebrow: "Plan the route", description: "Editorial pairings and nearby destinations", destinations: displayed }] : [];
+    }
+    return groups;
   });

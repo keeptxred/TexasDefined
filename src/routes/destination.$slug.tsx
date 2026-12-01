@@ -40,6 +40,7 @@ import { museumAuthoritySlugs } from "@/data/museum-authority-slugs";
 import { coastalHeritageAuthoritySlugs } from "@/data/coastal-heritage-discovery";
 import { hideImageFallbackLabel, recoverOrHideImage } from "@/lib/image-fallback";
 import { editorialImageSrc } from "@/lib/editorial-image-delivery";
+import { AUSTIN_REVIEWED_SLUGS, reviewedAustinImage } from "@/lib/austin-reviewed-images";
 import { absoluteUrl, buildMeta, canonicalLink } from "@/lib/seo";
 import { INTERNAL_LINK_POLICIES, policyForSurface } from "@/platform/internal-link-policies";
 
@@ -244,7 +245,9 @@ export const Route = createFileRoute("/destination/$slug")({
       // Avoid statewide remote graph pagination and enrichment of every county
       // solely to resolve those mentions. The same authority gate still
       // applies to the city record, and retain a fallback if it disappears.
-      destination.slug === "alvin-historical-museum"
+      AUSTIN_REVIEWED_SLUGS.has(destination.slug)
+        ? Promise.resolve([])
+        : destination.slug === "alvin-historical-museum"
         ? findCompleteTexasEntity("city:alvin").then((entity) => entity?.id === "city:alvin" ? [entity] : loadTexasKnowledgeGraph())
         : loadTexasKnowledgeGraph(),
       context.queryClient.ensureQueryData(categoriesQuery()),
@@ -312,7 +315,7 @@ const indexable = audit.readyForIndexing && (isPrimaryTripPlannerDestination(des
     const validGeo = hasValidCoordinates(destination.coordinates.lat, destination.coordinates.lng);
     const isSuti = destination.slug === "suti-craft-distillery";
     // Match the actual visible recommendation cards, not the full discovery candidate pool.
-    const relatedPlaces = isSuti ? featuredDestinationRelationships(destination, relationshipGroups) : [...new Map(relationshipGroups.flatMap((group) => group.destinations).map((item) => [item.slug, item])).values()];
+    const relatedPlaces = isSuti || AUSTIN_REVIEWED_SLUGS.has(destination.slug) ? featuredDestinationRelationships(destination, relationshipGroups) : [...new Map(relationshipGroups.flatMap((group) => group.destinations).map((item) => [item.slug, item])).values()];
     const sutiContextImage = isSuti && imageUrl ? { "@type": "ImageObject", "@id": `${url}#primaryimage`, url: imageUrl, contentUrl: imageUrl, caption: destination.hero.alt, width: destination.hero.width, height: destination.hero.height, creditText: destination.hero.credit, creator: { "@type": "Person", name: "Lance Cheung" }, license: "https://creativecommons.org/publicdomain/mark/1.0/", acquireLicensePage: "https://commons.wikimedia.org/wiki/File:20200724-NRCS-LSC-0038-Rice_Harvesting.jpg" } : null;
     // Source-review date and substantive page modification are distinct events.
     // The reviewed Comanche museum record can retain an older source-check date
@@ -538,6 +541,7 @@ function DestinationPage() {
       .slice(0, 3)
     : [];
 
+  const responsiveHero = reviewedAustinImage(destination.slug, destination.hero.src, "hero");
   const heroFallback = destination.slug === "caddo-lake-national-wildlife-refuge"
     ? { src: caddoLake, alt: "Bald cypress trees draped in Spanish moss across the Caddo Lake ecosystem in East Texas" }
     : undefined;
@@ -547,7 +551,7 @@ function DestinationPage() {
 
     <section className="relative isolate mt-5 overflow-hidden bg-ink text-ink-foreground">
       <div data-image-fallback-label aria-hidden className="absolute inset-0 bg-ink" />
-      <img src={destination.hero.src} alt={destination.hero.alt} width={destination.hero.width} height={destination.hero.height} fetchPriority="high" decoding="async" className="absolute inset-0 size-full object-cover opacity-65" onLoad={(event) => hideImageFallbackLabel(event.currentTarget)} onError={(event) => recoverOrHideImage(event.currentTarget, heroFallback)} />
+      <img src={responsiveHero?.src ?? destination.hero.src} srcSet={responsiveHero?.srcSet} sizes={responsiveHero?.sizes} alt={destination.hero.alt} width={destination.hero.width} height={destination.hero.height} fetchPriority="high" decoding="async" className="absolute inset-0 size-full object-cover opacity-65" onLoad={(event) => hideImageFallbackLabel(event.currentTarget)} onError={(event) => { if (responsiveHero) event.currentTarget.removeAttribute("srcset"); recoverOrHideImage(event.currentTarget, responsiveHero ? { src: destination.hero.src, alt: destination.hero.alt } : heroFallback); }} />
       <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/65 to-ink/15" />
       <Container className="relative flex flex-col justify-end" style={{ minHeight: "clamp(24rem, 52vw, 32rem)", paddingTop: "6rem", paddingBottom: "3rem" }}>
         <div className={destination.slug === "alvin-historical-museum" ? "w-fit max-w-full bg-ink p-4 sm:p-6" : "contents"} data-alvin-hero-contrast={destination.slug === "alvin-historical-museum" ? "solid" : undefined}>
@@ -736,9 +740,10 @@ function DestinationPage() {
             <h2 id="destination-photo-archive" className="mt-3 font-display text-3xl">{isHotelPasoDelNorte ? "Hotel Paso del Norte: historic exterior and postcard" : destination.slug === "magoffin-home" ? "Magoffin family: historical portraits" : destination.slug === "fort-mckavett" ? "Fort McKavett: buildings, exhibits and historical interpretation" : oliveCompanyOwnerPhoto ? "A closer look at the bistro exterior" : destination.slug === "medal-of-honor-host-city-museum-gainesville" ? "Gainesville’s separate Medal of Honor Park: 2017 photos" : isReviewedAttraction ? `Additional documentary views of ${destination.name}` : `Historical photographs of ${destination.name}`}</h2>
             <p className="mt-3 text-sm leading-6 text-muted-foreground">{destination.slug === "magoffin-home" ? "These public-domain nineteenth-century portraits document the family behind the adobe house. They do not depict current rooms or visitor access." : destination.slug === "fort-mckavett" ? "Six exact-site photographs from 2013–2017, each linked to its individual Wikimedia Commons source, photographer and Creative Commons license. They document the site at the time of photography, not the condition or exhibitions available today." : oliveCompanyOwnerPhoto ? "This additional exact-property exterior image was supplied directly by Texas Hill Country Olive Co. for noncommercial editorial presentation. Exterior photographs do not establish current menus, tour availability or operating hours." : destination.slug === "medal-of-honor-host-city-museum-gainesville" ? "These 2017 Creative Commons–licensed photographs by Michael Barera document Gainesville’s separate Medal of Honor Park, not the museum that opened on the NCTC campus in 2025. Neither image shows the college museum building or its exhibitions." : isReviewedAttraction ? "Each image documents a named feature at the actual attraction, with its own photographer, original Commons source, and verified Creative Commons license. Photo dates are not proof of current access or operations." : "Images are individually dated and licensed. Archival views do not establish current amenities, renovations or visitor access."}</p>
             <div className="mt-7 grid gap-6 sm:grid-cols-2">
-              {destination.gallery.filter((_, index) => !isHotelPasoDelNorte || index > 0).map((item) => (
-                <figure key={item.image.src} className="min-w-0 overflow-hidden border border-border">
-                  <img src={editorialImageSrc(item.image.src)} alt={item.image.alt} width={item.image.width} height={item.image.height} loading="lazy" decoding="async" className="aspect-[4/3] w-full bg-surface object-contain" onError={(event) => recoverOrHideImage(event.currentTarget)} />
+              {destination.gallery.filter((_, index) => !isHotelPasoDelNorte || index > 0).map((item) => {
+                const responsiveGallery = reviewedAustinImage(destination.slug, item.image.src, "gallery");
+                return <figure key={item.image.src} className="min-w-0 overflow-hidden border border-border">
+                  <img src={responsiveGallery?.src ?? editorialImageSrc(item.image.src)} srcSet={responsiveGallery?.srcSet} sizes={responsiveGallery?.sizes} alt={item.image.alt} width={item.image.width} height={item.image.height} loading="lazy" decoding="async" className="aspect-[4/3] w-full bg-surface object-contain" onError={(event) => { if (responsiveGallery) event.currentTarget.removeAttribute("srcset"); recoverOrHideImage(event.currentTarget, responsiveGallery ? { src: editorialImageSrc(item.image.src), alt: item.image.alt } : undefined); }} />
                   <figcaption className="space-y-2 p-4 text-sm leading-6">
                     <p>{item.caption}</p>
                     {(isReviewedAttraction || destination.slug === "mount-bonnell") && verifiedReviewedAttractionGalleryRights(item.sourceUrl) ? (
@@ -752,8 +757,8 @@ function DestinationPage() {
                       <a href={item.sourceUrl} target="_blank" rel="noopener noreferrer" className="text-xs text-primary underline underline-offset-2">{oliveCompanyOwnerPhoto ? "Photo: Texas Hill Country Olive Co." : `Image source and reuse terms — ${item.image.credit}`}</a>
                     )}
                   </figcaption>
-                </figure>
-              ))}
+                </figure>;
+              })}
             </div>
           </section>
         )}
@@ -763,7 +768,7 @@ function DestinationPage() {
           <p className="eyebrow text-primary">{destination.slug === "moody-gardens" ? "Getting there" : "The details"}</p>
           <h2 id="before-you-go" className="mt-3 font-display text-3xl">{destination.slug === "moody-gardens" ? "Address, access and arrival" : "Planning your visit"}</h2>
           <dl className="mt-8 grid border-y border-border sm:grid-cols-2">
-            <div className="border-b border-border py-5 sm:border-r sm:pr-6"><dt className="eyebrow text-muted-foreground">Area</dt><dd className="mt-2 text-base"><AutoEntityLinks text={destination.nearestTown} entities={graph} maxLinks={spend(1)} policy={destinationPolicy} />, Texas</dd></div>
+            <div className="border-b border-border py-5 sm:border-r sm:pr-6"><dt className="eyebrow text-muted-foreground">Area</dt><dd className="mt-2 text-base">{AUSTIN_REVIEWED_SLUGS.has(destination.slug) ? <Link to="/$kind/$slug" params={{ kind: "city", slug: "austin" }} className="underline decoration-primary/40 underline-offset-4 hover:text-primary">Austin</Link> : <AutoEntityLinks text={destination.nearestTown} entities={graph} maxLinks={spend(1)} policy={destinationPolicy} />}, Texas</dd></div>
             {showSeason && destination.slug !== "moody-gardens" && <div className="border-b border-border py-5 sm:pl-6"><dt className="eyebrow text-muted-foreground">Best season</dt><dd className="mt-2 text-base">{destination.bestSeason}</dd></div>}
             {destination.county && <div className="border-b border-border py-5 sm:border-r sm:pr-6"><dt className="eyebrow text-muted-foreground">{isChokeCanyon ? "Counties" : "County"}</dt><dd className="mt-2 text-base">{isChokeCanyon ? "McMullen County (Calliham) · Live Oak County (South Shore)" : countySlug ? <Link to="/$kind/$slug" params={{ kind: "county", slug: countySlug }} className="underline decoration-primary/40 underline-offset-4 hover:text-primary">{countyLabel}</Link> : countyLabel}</dd></div>}
             {destination.address && <div className="border-b border-border py-5 sm:pl-6"><dt className="eyebrow text-muted-foreground">Address</dt><dd className="mt-2 text-base">{destination.address}</dd></div>}
