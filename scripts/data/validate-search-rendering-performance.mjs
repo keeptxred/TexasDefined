@@ -215,3 +215,6 @@ if (errors.length) {
 console.log('Homepage payload bounds, detail and collection hydration bounds, destination query caching, progressive comparison rendering, complete destination crawl discovery, sitemap resilience, and primary hero rendering contracts passed validation.');
 
 if (!/AUSTIN_REVIEWED_SLUGS\.has\(destination\.slug\)\s*\? Promise\.resolve\(\[\]\)\s*:\s*context\.queryClient\.ensureQueryData\(articlesQuery\(\{ category: destination\.category, limit: 3 \}\)\)/.test(destination)) throw new Error("Reviewed Austin pages must not await unrelated article searches; retain ordinary behavior for all other destinations.");
+
+// Preserve exact indexing rules while separating the large RV overlays from the initial route module.
+if (destination.includes('import { auditDestination } from "@/data/destination-audit"') || !destination.includes('const { auditDestination } = await import("@/data/destination-audit")') || !destination.includes('const audit = loaderData.audit;')) throw new Error("Destination head must consume the same complete audit evaluated in its async loader.");

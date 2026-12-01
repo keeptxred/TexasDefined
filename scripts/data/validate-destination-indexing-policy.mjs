@@ -28,7 +28,8 @@ if (!route.includes('"battleship-texas-state-historic-site": "battleship-texas"'
 
 
 for (const marker of [
-  'const audit = auditDestination(destination)',
+  'const audit: DestinationAuditResult = auditDestination(destination)',
+  'const audit = loaderData.audit;',
   'const indexable = audit.readyForIndexing && (isPrimaryTripPlannerDestination(destination) || isHistoricalMuseumReference || isEditoriallyIndexablePreopeningDestination(destination))',
   'const isHistoricalMuseumReference = ',
   'robots: indexable ? undefined : "noindex, follow"',
