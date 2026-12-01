@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-11-29T19:22:33.364Z",
+  "fetchedAt": "2026-12-01T00:07:48.883Z",
   "candidates": [
     {
       "name": "Big 12 Football Championship",
@@ -128,16 +128,19 @@
       "name": "Festival of Black Dance",
       "city": "Dallas",
       "dates": [
-        "2027-02-26"
+        "2027-02-26",
+        "2027-02-27"
       ],
       "venues": [
         "Bruton Theatre"
       ],
       "ticketmasterIds": [
-        "vvG1YZ_f1H-1wV"
+        "vvG1YZ_f1H-1wV",
+        "vvG1YZ_f1H-BwT"
       ],
       "officialTicketUrls": [
-        "https://www.ticketmaster.com/festival-of-black-dance-dallas-texas-02-26-2027/event/0C006542BC84ACB4"
+        "https://www.ticketmaster.com/festival-of-black-dance-dallas-texas-02-26-2027/event/0C006542BC84ACB4",
+        "https://www.ticketmaster.com/festival-of-black-dance-dallas-texas-02-27-2027/event/0C006542BC87ACBF"
       ],
       "status": "requires-organizer-verification",
       "evidence": {
@@ -188,6 +191,30 @@
         "rZ7HnEZ1Afo8ZV"
       ],
       "officialTicketUrls": [],
+      "status": "requires-organizer-verification",
+      "evidence": {
+        "organizerUrl": null,
+        "recurrenceVerified": false,
+        "currentScheduleVerified": false,
+        "imageRightsVerified": false
+      },
+      "publicationAllowed": false
+    },
+    {
+      "name": "Ft Worth Stock Show All Western Parade",
+      "city": "Fort Worth",
+      "dates": [
+        "2027-01-16"
+      ],
+      "venues": [
+        "Stock Show Parade Route"
+      ],
+      "ticketmasterIds": [
+        "vvG1YZ_9EaWPlJ"
+      ],
+      "officialTicketUrls": [
+        "https://www.ticketmaster.com/ft-worth-stock-show-all-western-fort-worth-texas-01-16-2027/event/0C006579C9F65AE6"
+      ],
       "status": "requires-organizer-verification",
       "evidence": {
         "organizerUrl": null,
@@ -497,6 +524,30 @@
       ],
       "officialTicketUrls": [
         "https://www.ticketmaster.com/sa-stock-show-rodeo-xbulls-w-san-antonio-texas-02-21-2027/event/3A006507AA54AC72"
+      ],
+      "status": "requires-organizer-verification",
+      "evidence": {
+        "organizerUrl": null,
+        "recurrenceVerified": false,
+        "currentScheduleVerified": false,
+        "imageRightsVerified": false
+      },
+      "publicationAllowed": false
+    },
+    {
+      "name": "San Antonio Stock Show & Rodeo Finals Followed By Wade Bowen",
+      "city": "San Antonio",
+      "dates": [
+        "2027-02-27"
+      ],
+      "venues": [
+        "Frost Bank Center"
+      ],
+      "ticketmasterIds": [
+        "G5dIZ_8rnLQwM"
+      ],
+      "officialTicketUrls": [
+        "https://www.ticketmaster.com/san-antonio-stock-show-rodeo-finals-san-antonio-texas-02-27-2027/event/3A006507AA7DACB7"
       ],
       "status": "requires-organizer-verification",
       "evidence": {
@@ -975,7 +1026,6 @@
       "name": "South Pole Illuminated Festival  - McAllen Convention Center",
       "city": "McAllen",
       "dates": [
-        "2026-11-29",
         "2026-12-02",
         "2026-12-03",
         "2026-12-04",
@@ -996,7 +1046,6 @@
         "McAllen Convention Center"
       ],
       "ticketmasterIds": [
-        "G5dIZ_2Ri1sI1",
         "G5dIZ_pCQ-4b1",
         "G5dIZ_pCQ0gbx",
         "G5dIZ_pCQNPbj",
@@ -1014,7 +1063,6 @@
         "G5dIZ_piaszZi"
       ],
       "officialTicketUrls": [
-        "https://www.ticketmaster.com/south-pole-illuminated-festival-2026-mcallen-mcallen-texas-11-29-2026/event/3A0064FBEC2B1A0A",
         "https://www.ticketmaster.com/south-pole-illuminated-festival-2026-mcallen-mcallen-texas-12-02-2026/event/3A0065639A815605",
         "https://www.ticketmaster.com/south-pole-illuminated-festival-2026-mcallen-mcallen-texas-12-03-2026/event/3A0065639A85560A",
         "https://www.ticketmaster.com/south-pole-illuminated-festival-2026-mcallen-mcallen-texas-12-04-2026/event/3A0065639A8A5613",
@@ -1068,7 +1116,6 @@
       "name": "Stockyards Championship Rodeo",
       "city": "Fort Worth",
       "dates": [
-        "2026-11-29",
         "2026-12-04",
         "2026-12-05",
         "2026-12-06",
@@ -1099,7 +1146,9 @@
         "2027-02-19",
         "2027-02-20",
         "2027-02-21",
-        "2027-02-26"
+        "2027-02-26",
+        "2027-02-27",
+        "2027-02-28"
       ],
       "venues": [
         "Cowtown Coliseum"
@@ -1108,7 +1157,6 @@
         "Z7r9jZ1A7OYp6",
         "Z7r9jZ1A7OYpF",
         "Z7r9jZ1A7OYpa",
-        "Z7r9jZ1A7OpPE",
         "Z7r9jZ1A7OpPI",
         "Z7r9jZ1A7OpPY",
         "Z7r9jZ1A7OpPs",
@@ -1138,6 +1186,8 @@
         "Z7r9jZ1AA7KjF",
         "Z7r9jZ1AA7KjZ",
         "Z7r9jZ1AA7Kje",
+        "Z7r9jZ1AA7Kjk",
+        "Z7r9jZ1AA7Kjv",
         "Z7r9jZ1AA7KqP",
         "Z7r9jZ1AAAfbK",
         "Z7r9jZ1AAAfbY",
@@ -1150,7 +1200,6 @@
         "https://www.ticketmaster.com/event/Z7r9jZ1A7OYp6",
         "https://www.ticketmaster.com/event/Z7r9jZ1A7OYpF",
         "https://www.ticketmaster.com/event/Z7r9jZ1A7OYpa",
-        "https://www.ticketmaster.com/event/Z7r9jZ1A7OpPE",
         "https://www.ticketmaster.com/event/Z7r9jZ1A7OpPI",
         "https://www.ticketmaster.com/event/Z7r9jZ1A7OpPY",
         "https://www.ticketmaster.com/event/Z7r9jZ1A7OpPs",
@@ -1180,6 +1229,8 @@
         "https://www.ticketmaster.com/event/Z7r9jZ1AA7KjF",
         "https://www.ticketmaster.com/event/Z7r9jZ1AA7KjZ",
         "https://www.ticketmaster.com/event/Z7r9jZ1AA7Kje",
+        "https://www.ticketmaster.com/event/Z7r9jZ1AA7Kjk",
+        "https://www.ticketmaster.com/event/Z7r9jZ1AA7Kjv",
         "https://www.ticketmaster.com/event/Z7r9jZ1AA7KqP",
         "https://www.ticketmaster.com/event/Z7r9jZ1AAAfbK",
         "https://www.ticketmaster.com/event/Z7r9jZ1AAAfbY",
