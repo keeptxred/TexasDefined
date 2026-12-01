@@ -16,7 +16,7 @@ try{
   const url=origin+"/destination/"+slug;
   const response=await page.goto(url,{waitUntil:"domcontentloaded",timeout:45000});assert.equal(response.status(),200);assert.equal(response.headers()["x-texasdefined-worker-version"],version,"exact production version");
   await page.locator("main h1").waitFor({state:"visible"});
-  await page.locator("#destination-authority-sources").waitFor({state:"attached",timeout:25000});
+  await page.locator(`#destination-authority-sources, #${slug}-sources`).first().waitFor({state:"attached",timeout:25000});
   // Wait for React streaming and the root hydration event; keep SSR-native links.
   await page.waitForFunction(()=>document.documentElement.dataset.tdRootHydrated==="1",null,{timeout:30000});
   const result=await page.evaluate(()=>{
