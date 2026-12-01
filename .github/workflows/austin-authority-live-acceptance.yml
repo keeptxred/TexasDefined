@@ -7,6 +7,11 @@ on:
   workflow_dispatch:
   pull_request:
     paths:
+      - 'src/lib/austin-reviewed-images.ts'
+      - 'src/lib/austin-reviewed-image-sources.json'
+      - 'src/data/destination-relationships.functions.ts'
+      - 'public/images/editorial/optimized/austin-v1/**'
+      - 'scripts/ci/verify-austin-responsive-assets.mjs'
       - 'src/data/owner-reviewed-austin-authorities.ts'
       - 'src/data/mount-bonnell-authority.ts'
       - 'src/data/destination-editorial-links.ts'
@@ -34,6 +39,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - run: node scripts/ci/verify-austin-responsive-assets.mjs
       - run: node scripts/ci/verify-austin-authority-batch.mjs
       - run: node --check scripts/ci/verify-austin-authority-browser.mjs
       - name: Prepare existing Chrome

@@ -73,17 +73,28 @@ try{
     for(const ref of Object.values(record.bodyReferences).flat()){const link=page.locator("[data-reviewed-paragraph-references] a").filter({hasText:ref.label});assert.ok(await link.count(),record.slug+" contextual link "+ref.label);}
     assert.ok(!await page.locator(".editorial-body a").filter({hasText:/^Austin$/}).count(),"no ambiguous partial Austin links");
     const images=[record.hero,record.gallery[0].image];
-    for(const image of images){await page.getByAltText(image.alt,{exact:true}).first().scrollIntoViewIfNeeded();await page.waitForFunction(alt=>[...document.images].some(i=>i.alt===alt&&i.complete&&i.naturalWidth>300&&i.naturalHeight>300),image.alt,{timeout:25000});}
+    for(const image of images){await page.getByAltText(image.alt,{exact:true}).first().scrollIntoViewIfNeeded();await page.waitForFunction(alt=>[...document.images].some(i=>i.alt===alt&&i.complete&&i.naturalWidth>0&&i.naturalHeight>0),image.alt,{timeout:25000});}
     await page.waitForFunction(urls=>urls.every(u=>[...document.querySelectorAll("a[href]")].some(a=>a.href===u)),record.authorityGuide.sources.map(s=>s.url),{timeout:25000});
     await page.waitForFunction(urls=>urls.every(u=>[...document.querySelectorAll("a[href]")].some(a=>a.href===u)),inbound.map(p=>origin+p),{timeout:25000});
-    const result=await page.evaluate(({alts,canonical,slug})=>{
+    const result=await page.evaluate(async ({alts,canonical,slug})=>{
+     async function decodedLocalImage(i) {
+ if(!i?.currentSrc)throw Error("Image source missing");
+ const response=await fetch(i.currentSrc);
+ if(!response.ok)throw Error("Image HTTP "+response.status+" "+i.currentSrc);
+ const blob=await response.blob();
+ const bitmap=await createImageBitmap(blob);
+ const result={alt:i.alt,width:bitmap.width,height:bitmap.height,src:i.currentSrc,mime:blob.type,bytes:blob.size};
+ bitmap.close();
+ return result;
+}
+     const decodedImages=await Promise.all(alts.map(alt=>decodedLocalImage([...document.images].find(n=>n.alt===alt))));
      const nodes=[];for(const tag of document.querySelectorAll('script[type="application/ld+json"]')){try{const parsed=JSON.parse(tag.textContent);nodes.push(...(parsed["@graph"]||[parsed]));}catch{}}
      const item=nodes.find(n=>[n["@type"]].flat().includes("TouristAttraction")&&(n.url===canonical||n["@id"]===canonical+"#attraction"));
      const links=[...document.querySelectorAll("a[href]")].map(a=>a.href);
      const credit=document.querySelector("[data-attraction-photo-credit]");
      const creditLinks=[...credit?.querySelectorAll("a[href]")||[]].map(a=>({href:a.href,label:a.innerText.trim(),visible:a.getClientRects().length>0}));
      const creditBounds=credit?[...credit.querySelectorAll("a,span")].flatMap(a=>[...a.getClientRects()].map(r=>({left:r.left,right:r.right}))).every(r=>r.left>=-1&&r.right<=innerWidth+1):false;
-     return {creditLinks,creditBounds,h1s:[...document.querySelectorAll("h1")].map(x=>x.textContent.trim()),canonical:document.querySelector('link[rel="canonical"]')?.href,robots:document.querySelector('meta[name="robots"]')?.content||"",title:document.title,overflow:Math.max(0,document.documentElement.scrollWidth-innerWidth),links,attraction:item||null,images:alts.map(alt=>{const i=[...document.images].find(n=>n.alt===alt);return {alt,width:i?.naturalWidth,height:i?.naturalHeight};}),sourceSections:document.querySelectorAll("#destination-authority-sources, #"+slug+"-sources").length,legacySourceSections:document.querySelectorAll("#destination-research-sources").length};
+     return {creditLinks,creditBounds,h1s:[...document.querySelectorAll("h1")].map(x=>x.textContent.trim()),canonical:document.querySelector('link[rel="canonical"]')?.href,robots:document.querySelector('meta[name="robots"]')?.content||"",title:document.title,overflow:Math.max(0,document.documentElement.scrollWidth-innerWidth),links,attraction:item||null,images:decodedImages,sourceSections:document.querySelectorAll("#destination-authority-sources, #"+slug+"-sources").length,legacySourceSections:document.querySelectorAll("#destination-research-sources").length};
     },{alts:images.map(i=>i.alt),canonical,slug:record.slug});
     await page.screenshot({path:out+"/"+record.slug+"-"+width+".png",fullPage:true});
     evidence.pages.push({slug:record.slug,width,...result,links:result.links.filter(l=>l.startsWith(origin)||l.includes("wikimedia.org")||l.includes("creativecommons.org")),errors});
@@ -94,7 +105,7 @@ try{
     assert.ok(result.creditLinks.some(l=>l.href===expected.hero&&l.label===expected.label&&l.visible),"accurate visible hero license label and link");
     assert.ok(result.creditBounds,"hero credit must remain within viewport");
     assert.ok(result.links.includes(expected.gallery),"gallery license link");
-    for(const img of result.images)assert.ok(img.width>300&&img.height>300,"image delivery "+img.alt);
+    for(const img of result.images){assert.ok(img.width>300&&img.height>300,"image delivery "+img.alt);assert.equal(img.mime,"image/webp","local WebP content type");assert.ok(img.src.startsWith(origin+"/images/editorial/optimized/austin-v1/"+record.slug+"-"),"exact first-party image delivery "+img.src);if(width<500&&img.alt===record.hero.alt){assert.equal(img.width,768,"mobile hero rendition");assert.ok(img.bytes<=120000,"mobile hero byte budget");}}
     assert.ok(result.links.includes(record.gallery[0].sourceUrl),"gallery original file link");
     assert.ok(result.links.includes(result.attraction.image[0].acquireLicensePage),"hero original file link");
     assert.equal(result.legacySourceSections,0,"duplicate legacy source section");assert.equal(result.sourceSections,1,"one authoritative citation section");
