@@ -4,15 +4,13 @@ on:
     types: [synchronize]
     paths:
       - '.github/workflows/austin-exact-release-independent-diagnostic.yml'
-      - 'scripts/ci/audit-austin-four-lighthouse-diagnostic.mjs'
-      - 'scripts/ci/austin-targeted-image-diagnostic.mjs'
 permissions:
   contents: read
 jobs:
-  fresh-browser:
+  current-production:
     if: github.event.pull_request.draft == true && github.event.pull_request.head.ref == 'audit/austin-four-exact-release-evidence-20261201' && github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
         with:
@@ -21,40 +19,82 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Verify exact active release and prepare one sequential browser cohort
+      - name: Verify precise live worker version and prepare browser
         run: |
           set -euo pipefail
           for slug in mount-bonnell congress-avenue-bridge-bats texas-governors-mansion historic-driskill-hotel; do
             version="$(curl -fsSI --max-time 30 "https://texasdefined.com/destination/$slug" | tr -d '\r' | sed -n 's/^x-texasdefined-worker-version: //Ip')"
-            test "$version" = "a34c2973-7aca-4cbd-aeea-eed9a59e1e44"
+            test "$version" = "a5174600-fecc-476c-ab6a-9edd4f3a72ab"
           done
+          mkdir -p artifacts/austin-diagnostic
+          printf '%s\n' '11c0d0bb2e9359a218ff8810f3e3bf21a5c8a2b8' > artifacts/austin-diagnostic/exact-source-sha.txt
           echo "CHROME_BIN=$(command -v google-chrome || command -v chromium || command -v chromium-browser)" >> "$GITHUB_ENV"
-          npm install --prefix /tmp/texasdefined-austin-four-lighthouse --no-save --no-package-lock --ignore-scripts lighthouse@13.6.0
           npm install --prefix /tmp/texasdefined-wp-qa --no-save --no-package-lock --ignore-scripts playwright-core@1.56.1
-      - name: Diagnose the four missing viewports and retain all image request evidence
+      - name: Measure all twelve browser observations using improved wait and evidence capture
         id: browser
         continue-on-error: true
-        run: node scripts/ci/austin-targeted-image-diagnostic.mjs
-      - name: Verify Worker version remained unchanged
+        run: |
+          set +e
+          node scripts/ci/verify-mount-bonnell-browser.mjs
+          MOUNT=$?
+          node scripts/ci/verify-austin-authority-browser.mjs
+          AUSTIN=$?
+          test "$MOUNT" = 0 && test "$AUSTIN" = 0
+      - name: Verify exact worker version remained unchanged
         if: always()
         run: |
           set -euo pipefail
           for slug in mount-bonnell congress-avenue-bridge-bats texas-governors-mansion historic-driskill-hotel; do
             version="$(curl -fsSI --max-time 30 "https://texasdefined.com/destination/$slug" | tr -d '\r' | sed -n 's/^x-texasdefined-worker-version: //Ip')"
-            test "$version" = "a34c2973-7aca-4cbd-aeea-eed9a59e1e44"
+            test "$version" = "a5174600-fecc-476c-ab6a-9edd4f3a72ab"
           done
-          printf '%s\n' '56b60b512e8742f08cef593bf2934df3c8ffe5c8' > .artifacts/austin-exact-source-sha.txt
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: austin-exact-chrome-lighthouse-${{ github.run_id }}
+          name: austin-all-responsive-evidence-${{ github.run_id }}
           path: |
-            .artifacts/austin-four-lighthouse/
-            .artifacts/austin-exact-source-sha.txt
+            artifacts/austin-diagnostic/
             artifacts/mount-bonnell-live/
             artifacts/austin-authority-live/
           retention-days: 30
-          if-no-files-found: warn
-      - name: Retain unresolved measured issues
+          if-no-files-found: error
+      - name: Enforce actual browser checks
         if: steps.browser.outcome == 'failure'
+        run: exit 1
+  source-watch:
+    if: github.event.pull_request.draft == true && github.event.pull_request.head.ref == 'audit/austin-four-exact-release-evidence-20261201' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test scripts/ci/austin-source-watch.test.mjs
+      - name: Measure actual scheduled source watch behavior
+        id: sources
+        continue-on-error: true
+        env:
+          VERIFY_LIVE: '1'
+        run: |
+          set +e
+          node scripts/ci/verify-mount-bonnell.mjs
+          MOUNT=$?
+          node scripts/ci/verify-austin-authority-batch.mjs
+          AUSTIN=$?
+          test "$MOUNT" = 0 && test "$AUSTIN" = 0
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: austin-scheduled-source-watch-evidence-${{ github.run_id }}
+          path: |
+            artifacts/mount-bonnell-source-watch/
+            artifacts/austin-source-watch/
+          retention-days: 30
+          if-no-files-found: error
+      - name: Retain access-restricted or changed sources for editorial review
+        if: steps.sources.outcome == 'failure'
         run: exit 1

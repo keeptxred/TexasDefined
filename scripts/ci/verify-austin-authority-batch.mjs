@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { collectAustinSourceEvidence,persistAustinSourceEvidence } from "./austin-source-watch.mjs";
 import { readFileSync } from "node:fs";
 const read=p=>readFileSync(p,"utf8");
 const records=JSON.parse(read("src/data/owner-reviewed-austin-authorities.ts").split("export const ownerReviewedAustinDestinations: Destination[] = ")[1].trim().replace(/;$/,""));
@@ -46,7 +47,6 @@ const volatileSources = [
  {slug:"historic-driskill-hotel",url:"https://www.hyatt.com/unbound-collection/en-US/aushd-the-driskill/hotel-info",patterns:[/32\s*in/i,/clear width/i,/accessible transportation with advance notice/i]},
  {slug:"historic-driskill-hotel",url:"https://www.hyatt.com/unbound-collection/en-US/aushd-the-driskill/parking-and-transportation",patterns:[/valet parking/i,/vehicle height clearance/i,/6\s*['’′]\s*6\s*["”″]/i]}
 ];
-const normalizeSource = html => html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi," ").replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi," ").replace(/<[^>]*>/g," ").replace(/&nbsp;|&#160;|&amp;|&#x27;|&#39;/g," ").replace(/\s+/g," ");
 for(const item of volatileSources){
  assert.ok(records.some(r=>r.slug===item.slug && r.authorityGuide.sources.some(source=>source.url===item.url)),"Volatile source must belong to its canonical guide: "+item.slug);
  assert.ok(item.patterns.length>=3,"Missing visitor-claim witnesses");
@@ -54,20 +54,15 @@ for(const item of volatileSources){
 if(process.env.VERIFY_LIVE==="1"){
  const origin="https://texasdefined.com";
  async function get(url){const res=await fetch(url,{headers:{"user-agent":"TexasDefined-AuthorityReview/1.0","cache-control":"no-cache"},signal:AbortSignal.timeout(25000)});assert.equal(res.status,200,url);return res.text();}
+ const report=await collectAustinSourceEvidence(records,volatileSources);
+ await persistAustinSourceEvidence("artifacts/austin-source-watch/report.json",report);
  const sitemap=await get(origin+"/sitemap-explore.xml");
- // Verify the existing public facts against current operator content before the
- // quarterly due-date check; a missing witness calls for research, not restamping.
- for(const item of volatileSources){
-  const visible=normalizeSource(await get(item.url));
-  for(const witness of item.patterns) assert.match(visible,witness,"Source claim changed or unavailable: "+item.slug+" "+item.url);
- }
  for(const r of records){
   const url=origin+"/destination/"+r.slug;const html=await get(url);
   assert.ok(html.includes(r.name.replace("'","&#x27;"))||html.includes(r.name)||html.includes(r.name.replace("'","&#39;")),url+" title");
   assert.equal(sitemap.split("<loc>"+url+"</loc>").length-1,1,url+" sitemap");
   const age=(Date.now()-Date.parse(r.sourceCheckedAt))/86400000;assert.ok(age<=92,"Quarterly editorial review due: "+url);
-  // Reachability is not a substantive fact refresh; keep the recorded date until a human checks claims.
-  for(const source of r.authorityGuide.sources.filter(s=>!/(?:wikipedia|wikimedia)/i.test(s.url))) await get(source.url);
  }
+ assert.equal(report.unresolved.length,0,"Source watch requires editorial follow-up; review every outcome in report.json");
 }
 console.log("Three owner-approved Austin guides passed static duplicate, editorial, image and route contract"+(process.env.VERIFY_LIVE==="1"?" plus live source reachability and sitemap checks":""));

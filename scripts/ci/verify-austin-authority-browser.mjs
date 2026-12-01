@@ -29,7 +29,7 @@ function competingPaths(slug){
 }
 
 await mkdir(out,{recursive:true});
-const evidence={sourceSha:execFileSync("git",["rev-parse","HEAD"],{encoding:"utf8"}).trim(),workflowSha:process.env.GITHUB_SHA,checks:[],pages:[],duplicateRoutes:[]};
+const evidence={failures:[],sourceSha:execFileSync("git",["rev-parse","HEAD"],{encoding:"utf8"}).trim(),workflowSha:process.env.GITHUB_SHA,checks:[],pages:[],duplicateRoutes:[]};
 async function get(path){return fetch(origin+path,{headers:{"user-agent":"TexasDefined-AuthorityReview/1.0","cache-control":"no-cache"},redirect:"manual",signal:AbortSignal.timeout(30000)});}
 const browser=await chromium.launch({headless:true,executablePath:process.env.CHROME_BIN||"/usr/bin/google-chrome",args:["--no-sandbox","--disable-dev-shm-usage"]});
 try{
@@ -62,9 +62,10 @@ try{
   for(const from of inbound){const res=await get(from);assert.equal(res.status,200,from);assert.ok((await res.text()).includes(path),"missing inbound "+from+" -> "+path);}
   for(const width of [1365,390,320]){
    const context=await browser.newContext({viewport:{width,height:width===1365?864:844},isMobile:width<500,hasTouch:width<500,deviceScaleFactor:1});
+   let page; const network=[];
    try{
     await context.route(/(?:google-analytics|googletagmanager|connect\.facebook\.net|facebook\.com\/tr|\/api\/analytics|\/api\/track)/i,r=>r.abort());
-    const page=await context.newPage(),errors=[];page.on("pageerror",e=>errors.push(String(e)));
+    page=await context.newPage();const errors=[];page.on("pageerror",e=>errors.push(String(e)));page.on("response",r=>{if(r.request().resourceType()==="image")network.push({url:r.url(),status:r.status()});});page.on("requestfailed",r=>{if(r.resourceType()==="image")network.push({url:r.url(),failure:r.failure()});});
     const response=await page.goto(canonical,{waitUntil:"domcontentloaded",timeout:45000});assert.equal(response?.status(),200);
     await page.locator("h1").waitFor({state:"visible",timeout:25000});
     assert.equal(await page.locator("[data-reviewed-editorial-byline]").count(),1,"visible editorial methodology");
@@ -73,7 +74,19 @@ try{
     for(const ref of Object.values(record.bodyReferences).flat()){const link=page.locator("[data-reviewed-paragraph-references] a").filter({hasText:ref.label});assert.ok(await link.count(),record.slug+" contextual link "+ref.label);}
     assert.ok(!await page.locator(".editorial-body a").filter({hasText:/^Austin$/}).count(),"no ambiguous partial Austin links");
     const images=[record.hero,record.gallery[0].image];
-    for(const image of images){await page.getByAltText(image.alt,{exact:true}).first().scrollIntoViewIfNeeded();await page.waitForFunction(alt=>[...document.images].some(i=>i.alt===alt&&i.complete&&i.naturalWidth>0&&i.naturalHeight>0),image.alt,{timeout:25000});}
+    for(const image of images){
+      const locator=page.getByAltText(image.alt,{exact:true}).first();
+      // Streaming/hydration can move the lazy gallery after the first scroll.
+      // Re-scroll the real element while waiting; never force eager loading,
+      // override currentSrc, or count an unloaded image as success.
+      let loaded=false;
+      for(let attempt=0;attempt<5;attempt++){
+       await locator.scrollIntoViewIfNeeded({timeout:10000});
+       try{await page.waitForFunction(alt=>[...document.images].some(i=>i.alt===alt&&i.complete&&i.naturalWidth>0&&i.naturalHeight>0),image.alt,{timeout:6000});loaded=true;break;}
+       catch(error){if(error.name!=="TimeoutError")throw error;}
+      }
+      assert.ok(loaded,record.slug+" "+width+" actual image failed to load: "+image.alt);
+    }
     await page.waitForFunction(urls=>urls.every(u=>[...document.querySelectorAll("a[href]")].some(a=>a.href===u)),record.authorityGuide.sources.map(s=>s.url),{timeout:25000});
     await page.waitForFunction(urls=>urls.every(u=>[...document.querySelectorAll("a[href]")].some(a=>a.href===u)),inbound.map(p=>origin+p),{timeout:25000});
     const result=await page.evaluate(async ({alts,canonical,slug})=>{
@@ -111,9 +124,15 @@ try{
     assert.equal(result.legacySourceSections,0,"duplicate legacy source section");assert.equal(result.sourceSections,1,"one authoritative citation section");
     for(const target of inbound)assert.ok(result.links.includes(origin+target),"outbound "+target);
     assert.equal(errors.length,0,errors.join("; "));
+   }catch(error){
+    const failure={slug:record.slug,width,error:String(error),network,images:await page?.evaluate(()=>Array.from(document.images).map(i=>({alt:i.alt,src:i.src,currentSrc:i.currentSrc,complete:i.complete,naturalWidth:i.naturalWidth,loading:i.loading,rect:i.getBoundingClientRect().toJSON()}))).catch(()=>[])};
+    evidence.failures.push(failure);console.error(JSON.stringify(failure));
+    await page?.screenshot({path:out+"/"+record.slug+"-"+width+"-failure.png",fullPage:true}).catch(()=>{});
    }finally{await context.close();}
   }
   evidence.checks.push({path,sitemapCount:counts.get(path),canonical,reciprocalInbound:inbound});
  }
 }finally{await browser.close();await writeFile(out+"/evidence.json",JSON.stringify(evidence,null,2)+"\n");}
+assert.equal(evidence.failures.length,0,"All responsive cases must pass; inspect preserved failure evidence");
+assert.equal(evidence.pages.length,9,"All nine responsive cases must be recorded");
 console.log("Three Austin guides passed actual live canonical, all XML, images, source links, reciprocal links and three viewport tests");
