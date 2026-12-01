@@ -45,7 +45,7 @@ const volatileSources = [
  {slug:"congress-avenue-bridge-bats",url:"https://thetrailconservancy.org/visit/maps-parking/",patterns:[/restrooms/i,/parking/i,/map/i]},
  {slug:"texas-governors-mansion",url:"https://tspb.texas.gov/prop/tgm/tgm-tour/tgm-guidelines.html",patterns:[/20[- ]person maximum/i,/no restrooms on site/i,/wheelchair accessible/i]},
  {slug:"historic-driskill-hotel",url:"https://www.hyatt.com/unbound-collection/en-US/aushd-the-driskill/hotel-info",patterns:[/32\s*in/i,/clear width/i,/accessible transportation with advance notice/i]},
- {slug:"historic-driskill-hotel",url:"https://www.hyatt.com/unbound-collection/en-US/aushd-the-driskill/parking-and-transportation",patterns:[/valet parking/i,/vehicle height clearance/i,/6\s*['’′]\s*6\s*["”″]/i]}
+ {slug:"historic-driskill-hotel",url:"https://www.hyatt.com/unbound-collection/en-US/aushd-the-driskill/policies",patterns:[/\$30/i,/destination fee/i,/valet parking/i,/Brazos Street entrance/i]}
 ];
 for(const item of volatileSources){
  assert.ok(records.some(r=>r.slug===item.slug && r.authorityGuide.sources.some(source=>source.url===item.url)),"Volatile source must belong to its canonical guide: "+item.slug);

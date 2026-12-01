@@ -115,6 +115,7 @@ try{
     assert.ok(result.attraction?.name&&result.attraction?.geo?.latitude&&result.attraction?.geo?.longitude,"attraction schema");
     const expected=rights[record.slug];
     assert.equal(result.attraction.image?.[0]?.license,expected.hero,"exact hero license in schema");
+    assert.equal(result.attraction.image?.[0]?.url,origin+"/images/editorial/optimized/austin-v1/"+record.slug+"-hero-1280.webp","structured data references the actual locally served image");
     assert.ok(result.creditLinks.some(l=>l.href===expected.hero&&l.label===expected.label&&l.visible),"accurate visible hero license label and link");
     assert.ok(result.creditBounds,"hero credit must remain within viewport");
     assert.ok(result.links.includes(expected.gallery),"gallery license link");

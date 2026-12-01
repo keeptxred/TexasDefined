@@ -564,7 +564,7 @@ export const ownerReviewedAustinDestinations: Destination[] = [
     "nearestTown": "Austin",
     "county": "Travis",
     "sourceCheckedAt": "2026-11-29",
-    "updatedAt": "2026-11-30",
+    "updatedAt": "2026-12-01",
     "name": "Historic Driskill Hotel",
     "summary": "Explore Austin's historic Driskill Hotel: 1886 architecture, preservation timeline, guest versus public access, and how to plan a visit or stay.",
     "category": "historic-sites",
@@ -634,28 +634,28 @@ export const ownerReviewedAustinDestinations: Destination[] = [
         "label": "Heritage experiences",
         "detail": "The official FAQ describes guest experiences. Confirm eligibility and availability directly.",
         "sourceUrl": "https://www.hyatt.com/unbound-collection/en-US/aushd-the-driskill/faqs",
-        "checkedAt": "2026-11-29"
+        "checkedAt": "2026-12-01"
       },
       {
         "topic": "admission",
         "label": "Cost",
-        "detail": "No museum admission is implied; lodging, dining and activities have separate terms.",
-        "sourceUrl": "https://www.hyatt.com/unbound-collection/en-US/aushd-the-driskill/faqs",
-        "checkedAt": "2026-11-29"
+        "detail": "Public sidewalk sightseeing is free. Hyatt's December 1 policy listed a $30 daily destination fee per guest room, subject to change; lodging, dining and other activities have separate terms.",
+        "sourceUrl": "https://www.hyatt.com/unbound-collection/en-US/aushd-the-driskill/policies",
+        "checkedAt": "2026-12-01"
       },
       {
         "topic": "accessibility",
         "label": "Accessible hotel facilities",
         "detail": "Hyatt reports accessible routes to dining, registration and guest rooms, with mobility-feature rooms and advance transportation arrangements.",
         "sourceUrl": "https://www.hyatt.com/unbound-collection/en-US/aushd-the-driskill/hotel-info",
-        "checkedAt": "2026-11-30"
+        "checkedAt": "2026-12-01"
       },
       {
         "topic": "parking",
         "label": "Vehicle arrival",
-        "detail": "Valet is available; the listed vehicle height limit is 6 ft 6 in. Contact the hotel about oversized vehicles and current charges.",
-        "sourceUrl": "https://www.hyatt.com/unbound-collection/en-US/aushd-the-driskill/parking-and-transportation",
-        "checkedAt": "2026-11-30"
+        "detail": "The December 1 hotel policy confirms valet at the Brazos Street entrance and nearby self-parking options. Ask the hotel about current vehicle clearance, oversized vehicles and rates before arriving.",
+        "sourceUrl": "https://www.hyatt.com/unbound-collection/en-US/aushd-the-driskill/policies",
+        "checkedAt": "2026-12-01"
       }
     ],
     "gallery": [
@@ -759,7 +759,7 @@ export const ownerReviewedAustinDestinations: Destination[] = [
         {
           "label": "Driskill parking and transportation",
           "url": "https://www.hyatt.com/unbound-collection/en-US/aushd-the-driskill/parking-and-transportation",
-          "scope": "Valet availability and vehicle-clearance information"
+          "scope": "Earlier published vehicle clearance; confirm current limits directly with hotel"
         }
       ]
     },
@@ -771,11 +771,11 @@ export const ownerReviewedAustinDestinations: Destination[] = [
       "The historic exterior dates from the nineteenth century, while twentieth-century enlargement and restoration contributed to the property visible today. Not every wing or room dates from 1886. A visitor studying its architecture should distinguish original fabric, later additions and modern operating facilities rather than assuming the entire complex is one preserved period.",
       "The hotel was associated with an inaugural celebration for Governor Lawrence Sullivan Ross in 1887. Its location near state government made it a natural place for political and social gatherings. The operator's history also records a 1934 first date between Lyndon and Lady Bird Johnson. These connections help explain why the hotel remains part of Austin's civic memory, but it is not a presidential library or a substitute for the historical records held by the LBJ Library.",
       "The Texas State Historical Association documents the role of the hotel as an important social center. Its survival was not inevitable. A preservation campaign in 1970 helped save the property during a period when older downtown buildings faced redevelopment pressure. The hotel closed and reopened in the ensuing years and later underwent substantial restoration. Its continued use as lodging illustrates adaptive preservation: the building remains commercially active rather than being frozen as a static exhibit.",
-      "The operator's FAQ lists guided history and self-guided art experiences for guests. Do not assume those are daily public tours. A destination fee can apply to stays, and its inclusions and amount can change. Use the property's actual booking conditions, not a cached room-rate quote. The operator also states that the hotel is cash-free, so arrange a suitable payment method before traveling.",
+      "The operator's FAQ lists guided history and self-guided art experiences for guests. Do not assume those are daily public tours. On December 1, 2026, Hyatt's published hotel policy listed a $30 daily destination fee per room, subject to change; its inclusions can change as well. Use the property's actual booking conditions, not a cached room-rate quote. The operator also states that the hotel is cash-free, so arrange a suitable payment method before traveling.",
       "Short stop: View the historic facade from a lawful pedestrian area while visiting Sixth Street. If you want to enter for dining or an advertised experience, check the operator's access rules separately.",
       "History afternoon: Combine the Driskill with the Capitol and other downtown historic buildings. The Governor's Mansion requires advance reservations for interior tours, so keep that component separate from an informal walk. For presidential history, plan a distinct LBJ Presidential Library visit rather than relying only on hotel anecdotes.",
-      "A preservation timeline helps identify the building you see: Jesse Driskill bought the site in 1885 and opened the hotel on December 20, 1886. Rooms were subdivided in 1923; a fifteen-story addition to the north was completed in 1930. In 1970 the Heritage Society of Austin rallied private investment to rehabilitate the threatened hotel. Compare the original lower building with the taller annex to see how the city's lodging business changed across generations. The continued operation of the property is part of its preservation story, not proof that every historic interior is publicly accessible.",
-      "For an overnight stay, use the operator's property information for accessibility and booking conditions. For a non-guest architecture stop, start outdoors and independently confirm dining or tour access with the hotel at 512-439-1234. Do not treat a guest benefit as a public ticket or assume the advertised hotel history experience is included with restaurant access. Check the property's current policies before paying for any experience. Hyatt lists accessible routes from a public accessible entrance to the registration desk, dining areas and guest rooms, and transportation arrangements with advance notice. Mobility-feature guest rooms have a published 32-inch clear doorway width. For arrival by car, the operator lists valet service and a 6-foot-6-inch vehicle-height limit; contact the hotel about oversized vehicles and current parking charges. These are operator-described accommodations, not an independent accessibility inspection."
+      "A preservation timeline helps identify the building you see: the two Handbook of Texas accounts place the site purchase in different years, 1884 in the hotel entry and 1885 in the founder's biography. The Texas Historical Commission marker dates construction to 1885–86, and both accounts agree that the hotel opened December 20, 1886. Rooms were subdivided in 1923; the north annex was completed in 1930. In 1970 the Heritage Society of Austin rallied private investment to rehabilitate the threatened hotel. Compare the original lower building with the taller annex to see how the city's lodging business changed across generations. The continued operation of the property is part of its preservation story, not proof that every historic interior is publicly accessible.",
+      "For an overnight stay, use the operator's property information for accessibility and booking conditions. For a non-guest architecture stop, start outdoors and independently confirm dining or tour access with the hotel at 512-439-1234. Do not treat a guest benefit as a public ticket or assume the advertised hotel history experience is included with restaurant access. Check the property's current policies before paying for any experience. Hyatt lists accessible routes from a public accessible entrance to the registration desk, dining areas and guest rooms, and transportation arrangements with advance notice. Mobility-feature guest rooms have a published 32-inch clear doorway width. For arrival by car, the operator confirms valet at the Brazos Street entrance and nearby paid self-parking options. The previously published parking information reviewed November 30 listed a 6-foot-6-inch vehicle clearance, but the current accessible operator policy does not confirm that number. Contact the hotel about actual clearance, oversized vehicles and current charges before arrival. These are operator-described accommodations, not an independent accessibility inspection."
     ],
     "bodyReferences": {
       "3": [
@@ -794,6 +794,16 @@ export const ownerReviewedAustinDestinations: Destination[] = [
           "label": "LBJ Presidential Library"
         }
       ],
+      "7": [
+        {
+          "href": "https://www.hyatt.com/unbound-collection/en-US/aushd-the-driskill/policies",
+          "label": "Hotel destination fee and policies"
+        },
+        {
+          "href": "https://www.hyatt.com/unbound-collection/en-US/aushd-the-driskill/faqs",
+          "label": "Current guest FAQ"
+        }
+      ],
       "10": [
         {
           "href": "https://www.tshaonline.org/handbook/entries/driskill-jesse-lincoln",
@@ -802,6 +812,10 @@ export const ownerReviewedAustinDestinations: Destination[] = [
         {
           "href": "https://www.tshaonline.org/handbook/entries/driskill-hotel",
           "label": "Hotel architectural history"
+        },
+        {
+          "href": "https://atlas.thc.texas.gov/Details?atlasnumber=5507013931&fn=print",
+          "label": "State historic marker construction dates"
         }
       ],
       "11": [

@@ -73,6 +73,7 @@ try{
    assert.equal(facts.h1s.length,1);assert.match(facts.h1s[0],/Mount Bonnell/i);assert.ok(facts.overflow<=2,'horizontal overflow '+facts.overflow);
    assert.ok(facts.attraction?.name?.includes('Mount Bonnell'),'TouristAttraction JSON-LD');
    assert.ok(facts.attraction.geo?.latitude&&facts.attraction.geo?.longitude,'schema coordinates');
+   assert.equal(facts.attraction.image?.[0]?.url,origin+'/images/editorial/optimized/austin-v1/mount-bonnell-hero-1280.webp','schema points to actual locally served image');
    for(const im of facts.images){assert.ok(im.width>300&&im.height>300,'image not delivered '+im.alt);assert.equal(im.mime,'image/webp');assert.ok(im.src.startsWith(origin+'/images/editorial/optimized/austin-v1/mount-bonnell-'),'exact first-party image delivery');if(viewport.width<500&&im.alt===record.hero.alt){assert.equal(im.width,768,'mobile hero rendition');assert.ok(im.bytes<=120000,'mobile hero byte budget');}}
    assert.equal(facts.sourceSections,1,'one complete source section');assert.ok(!facts.duplicateSourceSection,'duplicate research panel');
    assert.equal(facts.lodging.panels,1,'one optional lodging panel');assert.equal(facts.lodging.headings.length,1,'one lodging heading');assert.ok(facts.lodging.expedia&&facts.lodging.afterSources,'retain Expedia choice after visitor research');
