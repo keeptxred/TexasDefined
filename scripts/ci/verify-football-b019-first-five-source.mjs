@@ -21,7 +21,8 @@ for (const [slug,county,coach,address,...facts] of entries) {
   assert.ok(p.campus.address.includes(address));
   assert.equal(p.campus.verifiedAt,'2026-12-02');
   assert.equal(p.coach?.name,coach??undefined);
-  assert.ok(p.overview.length>=4 && p.faq.length>=6 && p.milestones.length>=3);
+  assert.ok(p.overview.length>=5 && new Set(p.overview).size===p.overview.length && p.faq.length>=6 && p.milestones.length>=3);
+  assert.ok(JSON.stringify(p).replace(/https?:\/\/[^\"]+/g,'').match(/[A-Za-zÀ-ÿ0-9’-]+/g).length>=460, 'Thin editorial '+slug);
   assert.ok(p.milestones.every(m=>m.sourceUrl.startsWith('https://')));
   for (const f of facts) assert.ok(JSON.stringify(p).includes(f),slug+': missing '+f);
   assert.ok(!p.photo && !p.season,'Do not assert unlicensed images or unsupported current results');
