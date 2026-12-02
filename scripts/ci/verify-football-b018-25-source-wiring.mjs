@@ -1,8 +1,9 @@
+import { batch019HistoricalView } from './football-b019-source-state.mjs';
 import assert from 'node:assert/strict';
 import { certifiedBatch018 } from './verified-football-b018-certificate.mjs';
 import { readFileSync } from 'node:fs';
 const read = path => readFileSync(new URL('../../' + path, import.meta.url), 'utf8');
-const registry = JSON.parse(read('docs/football-authority/REGISTRY.json'));
+const registry = batch019HistoricalView(JSON.parse(read('docs/football-authority/REGISTRY.json')));
 const expected = ["fabens","fairfield","falfurrias","falls-city","farmersville","farwell","ferris","first-baptist-dallas","flatonia","florence","floresville","floydada","follett","forestburg","forney","forsan","fort-bend-austin","fort-bend-bush","fort-bend-christian","fort-bend-clements","fort-bend-crawford","fort-bend-dulles","fort-bend-elkins","fort-bend-hightower","fort-bend-kempner"];
 const historicalB018 = registry.batch.number === 18 ? registry.batch : registry.completedBatches?.find(batch => batch.number === 18);
 assert.ok(historicalB018, 'Batch018 active or archived certificate required');
