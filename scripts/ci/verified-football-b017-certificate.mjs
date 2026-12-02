@@ -1,3 +1,4 @@
+import { batch019HistoricalView } from './football-b019-source-state.mjs';
 import { certifiedBatch018 } from './verified-football-b018-certificate.mjs';
 // Immutable source/Worker-pinned Batch017 technical graduation witness.
 // Do not infer Google indexing, licensed school photos, scores or human signoff.
@@ -36,6 +37,7 @@ const SIGNED=Object.freeze({
   cloudflareDeploymentId:'81948b24-7ca1-4f5c-bf0b-1210d02f2cb0',
 });
 export function certifiedBatch017(registry) {
+  registry=batch019HistoricalView(registry);
   if(!SIGNED.runId || !SIGNED.artifactId || !SIGNED.ledgerId ||
      !/^[a-f0-9]{64}$/.test(SIGNED.artifactSha256) ||
      !/^[a-f0-9]{40}$/.test(SIGNED.sourceSha) ||
