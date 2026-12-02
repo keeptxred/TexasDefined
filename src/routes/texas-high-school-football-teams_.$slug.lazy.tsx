@@ -26,6 +26,7 @@ import { BATCH018_SECOND_FIVE_COUNTY_EDGES } from '@/data/high-school-football/b
 import { BATCH019_FIRST_FIVE_COUNTY_EDGES } from '@/data/high-school-football/batch019-first-five-county-edges';
 import { BATCH019_SECOND_FIVE_COUNTY_EDGES } from '@/data/high-school-football/batch019-second-five-county-edges';
 import { BATCH019_THIRD_FIVE_COUNTY_EDGES } from '@/data/high-school-football/batch019-third-five-county-edges';
+import { BATCH019_FOURTH_FIVE_COUNTY_EDGES } from '@/data/high-school-football/batch019-fourth-five-county-edges';
 import { BATCH018_FOOTBALL_COUNTY_EDGES } from '@/data/high-school-football/batch018-county-edges';
 
 // Original, school-specific source-derived visual finals; no unlicensed school photos, logos or seals.
@@ -216,6 +217,7 @@ function Page() {
   const researchedCampusCounty: Record<string, string> = {
     ...Object.fromEntries(BATCH016_FOOTBALL_COUNTY_EDGES.map(({ slug, county }) => [slug, county])), // shared B016 school-campus county edges
     ...Object.fromEntries(BATCH017_FOOTBALL_COUNTY_EDGES.map(({ slug, county }) => [slug, county])), // shared B017 school-campus county edges
+    ...Object.fromEntries(BATCH019_FOURTH_FIVE_COUNTY_EDGES.map(({ slug, county }) => [slug, county])),
     ...Object.fromEntries(BATCH019_THIRD_FIVE_COUNTY_EDGES.map(({ slug, county }) => [slug, county])),
     ...Object.fromEntries(BATCH019_SECOND_FIVE_COUNTY_EDGES.map(({ slug, county }) => [slug, county])),
     ...Object.fromEntries(BATCH019_FIRST_FIVE_COUNTY_EDGES.map(({ slug, county }) => [slug, county])), // Batch019 individually verified physical campuses
