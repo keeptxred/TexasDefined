@@ -11,8 +11,8 @@
     "other": 24,
     "total": 1292,
     "VERIFIED": 430,
-    "IMPLEMENTED": 10,
-    "NOT_REVIEWED": 852
+    "IMPLEMENTED": 15,
+    "NOT_REVIEWED": 847
   },
   "batch": {
     "number": 19,
@@ -43,7 +43,7 @@
       "frankston",
       "fredericksburg"
     ],
-    "state": "BATCH_019_TEN_UNIQUE_SOURCE_IMPLEMENTATIONS_PENDING_RELEASE_QA",
+    "state": "BATCH_019_FIFTEEN_DISTINCT_INDIVIDUAL_SCHOOL_IMPLEMENTATIONS_UNVERIFIED",
     "dateAssigned": "2026-12-01",
     "selectionRule": "First 25 unassigned NOT_REVIEWED canonical records from signed Batch018 main baseline (430 technically VERIFIED) in fixed registry order; do not infer 2026 coaching/scores from identity",
     "individuallyVerified": 0,
@@ -51,12 +51,12 @@
     "assignmentBranch": "football-authority-batch-019-20261201",
     "repositoryMainAtAssignment": "c661a984f8fa3e7fceaabc22045942e8496d9e7b",
     "maxSchoolsPerBatch": 25,
-    "currentSchool": "fort-worth-chisholm-trail",
-    "nextSchool": "fort-worth-diamond-hill-jarvis",
-    "implementedOnBranch": 10,
-    "remainingToImplement": 15,
+    "currentSchool": "fort-worth-paschal",
+    "nextSchool": "fort-worth-polytechnic",
+    "implementedOnBranch": 15,
+    "remainingToImplement": 10,
     "remainingToVerify": 25,
-    "notes": "10/25 individually authored and source-audited current football guides in PR #7947; Fort Hancock five-title UIL summary correction documented. First two 5-school cohorts have true campus county reciprocity, source-based original results illustrations and unique histories. 430 prior VERIFIED unchanged. Do not claim merged or production accepted."
+    "notes": "15 original individual school program guides across three five-school cohorts authored on draft PR 7947 with dated citations and material score disagreement caveats, school campus Tarrant/Fort Bend/Hudspeth/Pecos county reciprocity, rights-safe 2026 reported-score graphics. 430 historical VERIFIED unchanged; zero new release-verified school pages."
   },
   "statusValues": [
     "NOT_REVIEWED",
@@ -16379,8 +16379,17 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/5AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/fort-worth-chisholm-trail",
-      "status": "NOT_REVIEWED",
-      "batch": 19
+      "status": "IMPLEMENTED",
+      "batch": 19,
+      "audit": "docs/football-authority/schools/fort-worth-chisholm-trail.md",
+      "auditCompletedAt": "2026-12-01",
+      "researchCompletedAt": "2026-12-01",
+      "implementedAt": "2026-12-01",
+      "implementedOnBranch": "football-authority-batch-019-20261201",
+      "actualProductionVerified": false,
+      "implementationNotes": "EMS ISD 3100 NW College campus (1600 Mustang Rock = office), 2024 school first winning/playoff under Ricklan Holmes, 2025 head coach Marvin Nash first-party hire, 2026 6–5 after 24–22 Arlington Heights playoff loss.",
+      "mediaStatus": "Original dated/source-attributed score illustration, no school-owned logo/photo/player likeness rights asserted",
+      "technicalVerification": "PENDING source contract, protected merge, actual production Worker and one 75 viewport/25 county Chrome live release, robots/SEO/FAQ/sitemap."
     },
     {
       "id": "uil:fort-worth-diamond-hill-jarvis",
@@ -16393,8 +16402,17 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/4AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/fort-worth-diamond-hill-jarvis",
-      "status": "NOT_REVIEWED",
-      "batch": 19
+      "status": "IMPLEMENTED",
+      "batch": 19,
+      "audit": "docs/football-authority/schools/fort-worth-diamond-hill-jarvis.md",
+      "auditCompletedAt": "2026-12-01",
+      "researchCompletedAt": "2026-12-01",
+      "implementedAt": "2026-12-01",
+      "implementedOnBranch": "football-authority-batch-019-20261201",
+      "actualProductionVerified": false,
+      "implementationNotes": "FWISD 1411 Maydell campus, head coach Irwin Garcia first-party, 2026 reported 2–8, independent 38–6 A+ and 36–8 Polytechnic wins, school Dunbar 14–21 vs MaxPreps 14–35 and North Side headline/numeric conflict disclosed.",
+      "mediaStatus": "Original dated/source-attributed score illustration, no school-owned logo/photo/player likeness rights asserted",
+      "technicalVerification": "PENDING source contract, protected merge, actual production Worker and one 75 viewport/25 county Chrome live release, robots/SEO/FAQ/sitemap."
     },
     {
       "id": "uil:fort-worth-dunbar",
@@ -16407,8 +16425,17 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/4AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/fort-worth-dunbar",
-      "status": "NOT_REVIEWED",
-      "batch": 19
+      "status": "IMPLEMENTED",
+      "batch": 19,
+      "audit": "docs/football-authority/schools/fort-worth-dunbar.md",
+      "auditCompletedAt": "2026-12-01",
+      "researchCompletedAt": "2026-12-01",
+      "implementedAt": "2026-12-01",
+      "implementedOnBranch": "football-authority-batch-019-20261201",
+      "actualProductionVerified": false,
+      "implementationNotes": "FWISD Dunbar Wildcats Todd Lawson first party, TEA 5700 Ramey vs athletic Ramay address spelling, source-disputed only 2026 win over DHJ 21–14 school vs 35–14 MaxPreps, reported 1–9.",
+      "mediaStatus": "Original dated/source-attributed score illustration, no school-owned logo/photo/player likeness rights asserted",
+      "technicalVerification": "PENDING source contract, protected merge, actual production Worker and one 75 viewport/25 county Chrome live release, robots/SEO/FAQ/sitemap."
     },
     {
       "id": "uil:fort-worth-eastern-hills",
@@ -16421,8 +16448,17 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/4AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/fort-worth-eastern-hills",
-      "status": "NOT_REVIEWED",
-      "batch": 19
+      "status": "IMPLEMENTED",
+      "batch": 19,
+      "audit": "docs/football-authority/schools/fort-worth-eastern-hills.md",
+      "auditCompletedAt": "2026-12-01",
+      "researchCompletedAt": "2026-12-01",
+      "implementedAt": "2026-12-01",
+      "implementedOnBranch": "football-authority-batch-019-20261201",
+      "actualProductionVerified": false,
+      "implementationNotes": "2025 first playoff win since 1999, coach Devvin Anderson documented 2026 playoff source; 2026 8–3 with Nov6 34–22 loss to Kennedale for district, Nov13 33–28 playoff loss Wilmer-Hutchins; campus 5701 Shelton Tarrant.",
+      "mediaStatus": "Original dated/source-attributed score illustration, no school-owned logo/photo/player likeness rights asserted",
+      "technicalVerification": "PENDING source contract, protected merge, actual production Worker and one 75 viewport/25 county Chrome live release, robots/SEO/FAQ/sitemap."
     },
     {
       "id": "uil:fort-worth-north-side",
@@ -16435,8 +16471,17 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/5AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/fort-worth-north-side",
-      "status": "NOT_REVIEWED",
-      "batch": 19
+      "status": "IMPLEMENTED",
+      "batch": 19,
+      "audit": "docs/football-authority/schools/fort-worth-north-side.md",
+      "auditCompletedAt": "2026-12-01",
+      "researchCompletedAt": "2026-12-01",
+      "implementedAt": "2026-12-01",
+      "implementedOnBranch": "football-authority-batch-019-20261201",
+      "actualProductionVerified": false,
+      "implementationNotes": "FWISD Steers 2211 McKinley campus, third-party 2026 JJ Resendez coach, official rotating stadium schedule with blank scores, reported 2–8, contradictory Sep4 DHJ 10–2 numeric vs opponent announcement.",
+      "mediaStatus": "Original dated/source-attributed score illustration, no school-owned logo/photo/player likeness rights asserted",
+      "technicalVerification": "PENDING source contract, protected merge, actual production Worker and one 75 viewport/25 county Chrome live release, robots/SEO/FAQ/sitemap."
     },
     {
       "id": "uil:fort-worth-paschal",
