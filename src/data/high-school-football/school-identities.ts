@@ -14,6 +14,12 @@ export type VerifiedFootballSchoolIdentity = {
 // Verify identities classification-first (6A, then 5A through 1A); the original user-supplied seed list
 // must never control profile availability, public order, or enrichment priority.
 export const VERIFIED_FOOTBALL_SCHOOL_IDENTITIES: readonly VerifiedFootballSchoolIdentity[] = [
+  // Batch019 fifth cohort first-party identities, not a brand/photo reuse license.
+  { slug: 'fort-worth-western-hills', mascot: 'Cougars', sourceUrl: 'https://www.fwwesternhillscougars.com/', sourceLabel: 'Western Hills school Athletics officially identifies Cougars and current Blake Moilan', verifiedAt: '2026-12-01' },
+  { slug: 'fort-worth-wyatt', mascot: 'Chaparrals', sourceUrl: 'https://www.fwodwyattchaparrals.com/', sourceLabel: 'O.D. Wyatt school Athletics identifies Chaparrals and staff; Criss current-role conflict independently disclosed', verifiedAt: '2026-12-01' },
+  { slug: 'franklin', mascot: 'Lions', sourceUrl: 'https://fhs.franklinisd.net/', sourceLabel: 'Franklin ISD first-party high-school Lions identity and 1252 W FM 1644 campus', verifiedAt: '2026-12-01' },
+  { slug: 'frankston', mascot: 'Indians', sourceUrl: 'https://www.frankstonisd.net/athletics', sourceLabel: 'Frankston ISD first-party school Indians athletics and coach Paul Gould', verifiedAt: '2026-12-01' },
+  { slug: 'fredericksburg', mascot: 'Battlin\' Billies', sourceUrl: 'https://fhs.fisd.org/cteathletics-homepage/athletics', sourceLabel: 'Fredericksburg High School first-party Battlin Billies athletics and coach directory', verifiedAt: '2026-12-01' },
   // Independently researched Batch019 fourth five school identities, first party.
   { slug: 'fort-worth-paschal', mascot: 'Panthers', sourceUrl: 'https://www.fwpaschalpanthers.com/directory', sourceLabel: 'Paschal school Athletics official current John Killough Panthers and 2026 school directory', verifiedAt: '2026-12-01' },
   { slug: 'fort-worth-polytechnic', mascot: 'Parrots', sourceUrl: 'https://www.fwpolyparrots.com/directory', sourceLabel: 'Polytechnic official Parrots school athletics and CJ Wilson team head coach', verifiedAt: '2026-12-01' },
