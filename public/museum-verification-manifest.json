@@ -149,6 +149,11 @@
           "label": "FAQ source: Does Alvin Museum have a café or gift shop?"
         },
         {
+          "sourceUrl": "https://alvinmuseum.org/about-the-museum/",
+          "fetchUrl": "https://alvinmuseum.org/about-the-museum/",
+          "label": "FAQ source: Nolan Ryan Little League home plate and last-game jersey; Alvin railroad and museum history"
+        },
+        {
           "sourceUrl": "https://alvinmuseum.org/tour-01_intro-to-museum/",
           "fetchUrl": "https://alvinmuseum.org/tour-01_intro-to-museum/",
           "label": "FAQ source: Can wheelchair users visit the former Alvin post office building?"
@@ -177,6 +182,11 @@
           "sourceUrl": "https://www.alvin.gov/Facilities/Facility/Details/Historic-Depot-Centre-and-Tom-Blakeney-J-1",
           "fetchUrl": "https://www.alvin.gov/Facilities/Facility/Details/Historic-Depot-Centre-and-Tom-Blakeney-J-1",
           "label": "Depot and trail visitor access"
+        },
+        {
+          "sourceUrl": "https://atlas.thc.texas.gov/NR/pdfs/100003467/100003467.pdf",
+          "fetchUrl": "https://atlas.thc.texas.gov/NR/pdfs/100003467/100003467.pdf",
+          "label": "FAQ source: National Register nomination, section 8 pages 9–10; construction and opening in 1910"
         },
         {
           "sourceUrl": "https://www.visitalvin.com/business/alvin-art-trail",

@@ -1093,23 +1093,50 @@
     "alvin-historical-museum": {
       "name": "Alvin Historical Museum",
       "operatorStrengths": [
-        "Operator-backed visitor location, opening-hours and research context",
-        "Visitor-focused family/group and exhibit questions"
+        "Official society homepage identifies current museum hours, address and phone; separately booked cottage",
+        "Museum exhibit and audio-tour pages identify local railroad, farm, school, Nolan Ryan and restored mural history",
+        "Operator building introduction documents the accessible east-wall entrance; cottage page describes separate booked tours"
       ],
       "openGaps": [
-        "Rights-cleared exact-site museum photograph: no approved reusable image found, placeholder is not publication-quality",
-        "Post-deployment browser, schema and accessibility QA",
-        "Independent side-by-side benchmarking before most-useful-guide certification"
+        "Current admission after the documented 2026 Summer Passport, detailed parking, gallery-by-gallery wheelchair access, restroom and sensory arrangements, and group charges remain operator-confirmation items; guide explicitly distinguishes these uncertainties",
+        "Independent visitor-intent question research is documented; no measured query frequency or external visitor-Q&A prevalence is claimed",
+        "Complete protected postdeployment nine-mode acceptance and repeated performance assessment before most-useful-guide certification"
       ],
       "decision": "not-certified",
-      "dimensionEvidence": {},
+      "dimensionEvidence": {
+        "museumIdentityAndExhibitThemesWithUpToTenBriefHighlights": {
+          "status": "reviewed",
+          "evidence": "Official society homepage, exhibits, building introduction, mural audio tour and cottage page compared with the existing dossier: six selected highlights and distinct site identities; independent UNT archival context and 2024 municipal ownership agreement. Prior verified source evidence: PR #7771 comments 7281432844 and 7284395825."
+        },
+        "familyFriendlySuitabilityAndAgeSpecificExperience": {
+          "status": "qualified",
+          "evidence": "Two independent visitor plans (60-minute family highlights and deeper local-history visit) prioritize baseball, mural, railroad/school stories. No unsupported age policy or sensory accommodation claim."
+        },
+        "ticketsParkingTravelTimeAndDiningType": {
+          "status": "qualified",
+          "evidence": "2026 Summer Passport $5, free through age 12, is explicitly seasonal evidence, not today's price; 60–90 minutes is an editorial estimate; gift shop confirmed with free entry and Tuesday–Saturday 11 a.m.–3 p.m. hours directly rechecked December 2; food service not confirmed; parking and holiday/group details referred to operator."
+        },
+        "mobilitySensoryAccessAndGroupPolicies": {
+          "status": "qualified",
+          "evidence": "Operator documents east-wall accessible door; guide distinguishes separate cottage and discloses unverified gallery routes, restroom, mobility equipment and sensory support; appointment arrangements and phone given."
+        },
+        "researchBackedMuseumSpecificVisitorFAQ": {
+          "status": "reviewed",
+          "evidence": "Ten museum-specific editorial-research questions with answer and provenance URLs and review cycles; no invented query popularity. Railroad companion answer uses primary National Register nomination verified 2026-11-30; official city listing is retained as visit-logistics source and discrepancy disclosed."
+        },
+        "licensedMediaContextualCrosslinksAndTechnicalQA": {
+          "status": "qualified",
+          "evidence": "Exact former post office Larry D. Moore CC BY 4.0 photo independently verified, three archive images with explicit source/rights, reciprocal city/county and four independent indexable museum discovery pages verified. Historical production run 46516446019 passed full non-PR checks; 46889919984 passed nine browser cases and measured contrast on Worker 668dafc5, but repeat performance and post-correction acceptance remain pending."
+        }
+      },
       "independentReviewer": null,
       "certifiedAt": null,
       "operatorPagesToBenchmark": [
         "https://alvinmuseum.org/",
         "https://alvinmuseum.org/alvin-musuem/",
         "https://alvinmuseum.org/tour-01_intro-to-museum/",
-        "https://alvinmuseum.org/slover-rogers-cottage/"
+        "https://alvinmuseum.org/slover-rogers-cottage/",
+        "https://alvinmuseum.org/tour-18_emigrants-at-nightfall-mural/"
       ]
     },
     "el-paso-holocaust-museum": {

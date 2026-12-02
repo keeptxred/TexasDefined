@@ -332,7 +332,7 @@ const indexable = audit.readyForIndexing && (isPrimaryTripPlannerDestination(des
     // The reviewed Comanche museum record can retain an older source-check date
     // even after a substantive editorial revision. Its sitemap already uses updatedAt;
     // WebPage.dateModified must use that same verified revision date, never stale review metadata.
-    const substantiveModifiedAt = ["comanche-county-historical-museum", "heritage-center-cherokee-county-rusk"].includes(destination.slug) || isSuti || Boolean(destination.bodyReferences)
+    const substantiveModifiedAt = ["comanche-county-historical-museum", "heritage-center-cherokee-county-rusk", "alvin-historical-museum"].includes(destination.slug) || isSuti || Boolean(destination.bodyReferences)
       ? (destination.updatedAt && destination.updatedAt > (destination.sourceCheckedAt ?? "")
         ? destination.updatedAt : destination.sourceCheckedAt)
       : destination.slug === "moody-gardens"
@@ -552,7 +552,14 @@ function DestinationPage() {
       .slice(0, 3)
     : [];
 
-  const responsiveHero = reviewedAustinImage(destination.slug, destination.hero.src, "hero");
+  // Preserve the exact licensed museum photograph; use a smaller measured
+  // Wikimedia rendition for mobile instead of always transferring 1600px.
+  const alvinMuseumOriginal = "https://commons.wikimedia.org/wiki/Special:Redirect/file/Former_alvin_tx_post_office.jpg?width=1600";
+  const alvinMuseumResponsive = destination.slug === "alvin-historical-museum" &&
+    (destination.hero.src === alvinMuseumOriginal || destination.hero.src === editorialImageSrc(alvinMuseumOriginal))
+    ? { src: editorialImageSrc(alvinMuseumOriginal), srcSet: editorialImageSrc(alvinMuseumOriginal.replace("width=1600", "width=960")) + " 960w, " + editorialImageSrc(alvinMuseumOriginal) + " 1600w", sizes: "100vw" }
+    : undefined;
+  const responsiveHero = reviewedAustinImage(destination.slug, destination.hero.src, "hero") ?? alvinMuseumResponsive;
   const heroFallback = destination.slug === "caddo-lake-national-wildlife-refuge"
     ? { src: caddoLake, alt: "Bald cypress trees draped in Spanish moss across the Caddo Lake ecosystem in East Texas" }
     : undefined;

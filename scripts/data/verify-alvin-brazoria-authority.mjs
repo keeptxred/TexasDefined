@@ -40,6 +40,9 @@ const museumRecord = museumFiles[0].split('slug: "alvin-historical-museum"')[1]?
 const museumDossier = museumFiles[1].split('"alvin-historical-museum": {')[1]?.split('\n  },')[0] ?? '';
 check('Alvin museum documented seasonal admission', museumRecord.includes('2026 Summer Museum Passport') && museumRecord.includes('$5 admission') && museumDossier.includes('https://bcsummerpassport.org/sites/') && museumDossier.includes('confirm current'), 'Published 2026 admission with explicit current-price caveat');
 check('Museum visitor copy', !!museumRecord && !!museumDossier && !/Explain the difference|its exhibi"|inventing a fr"/.test(museumRecord + museumDossier), 'No known truncated text or editorial instruction');
+const alvinFaqSource = await readFile('src/data/museum-visitor-faqs.ts', 'utf8');
+const alvinFaq = alvinFaqSource.split('"alvin-historical-museum": [')[1]?.split('\n  "el-paso-holocaust-museum": [')[0] ?? '';
+check('Alvin museum depot FAQ primary-record date', alvinFaq.includes('October 25, 1910') && alvinFaq.includes('100003467.pdf') && alvinFaq.includes('city visitor listing instead says 1907') && !alvinFaq.includes('the 1907 depot'), 'Preserve primary National Register chronology in visitor FAQs');
 const photos = await readFile('src/components/editorial/AlvinHistoricalPhotographs.tsx', 'utf8');
 for (const id of ['25635261034', '26147334682', '5822129305']) check('Alvin photograph source ' + id, photos.includes(id), 'Exact archival original');
 check('Alvin photo delivery and attribution', photos.includes('/media/remote?url=') && photos.includes('DeGolyer Library') && photos.includes('No known copyright restrictions') && photos.includes('CC BY 2.0'), 'First-party broker with explicit source and rights captions');
@@ -61,12 +64,17 @@ if (process.env.GITHUB_EVENT_NAME !== 'pull_request') {
     check('Brazoria live property-tax API', !!valid, 'HTTP ' + response.status + '; finalized year ' + (summary?.year ?? 'missing') + '; group counts ' + groups.map(group => group + '=' + (summary?.[group]?.length ?? 'missing')).join(', '));
   } catch (error) { check('Brazoria live property-tax API', false, String(error)); }
   // Direct source checks run away from visitor request paths; drift is reported, not silently restamped.
+  const rankSnapshot = JSON.parse(await readFile('src/data/county-statewide-context.brazoria.json', 'utf8'));
   const civicSources = [
     ['https://bcsummerpassport.org/sites/', ['Alvin Historical Museum', 'Admission: $5, 12 and under free']],
     ['https://www.alvin.gov/482/Park-Rules', ['6:30 a.m. to 10:30 p.m.', 'designated parking areas', 'No overnight parking']],
     ['https://www.alvin.gov/Facilities/Facility/Details/National-Oak-Park-8', ['118 S Magnolia', 'Parking', 'Picnic Tables', 'Playground']],
     ['https://www.alvin.gov/Facilities/Facility/Details/Historic-Depot-Centre-and-Tom-Blakeney-J-1', ['200 Depot Centre Boulevard', '1907', '281-388-4299']],
     ['https://alvinmuseum.org/', ['300 West Sealy', '2813314469', '11am3pm', 'appointment']],
+    ['https://alvinmuseum.org/about-the-museum/', ['Home plate pitched over by Nolan Ryan in Little League', 'Jersey worn by Nolan Ryan in the last game', '1879 Santa Fe railroad loading site']],
+    ['https://alvinmuseum.org/alvin-musuem/', ['Nolan Ryan Exhibit', 'There is no charge to visit the gift shop', 'open during the museum’s visiting hours']],
+    ['https://alvinmuseum.org/slover-rogers-cottage/', ['1909 Victorian style house', '113 East Dumble', 'Tours are by appointment only']],
+    ['https://alvinmuseum.org/tour-01_intro-to-museum/', ['accessible door was added on the East wall', 'terrazzo floors are original', 'opened in May of 2007']],
     ['https://www.census.gov/quickfacts/alvincitytexas', ['30,115','27,098','July 1, 2025']],
     ['https://www.census.gov/quickfacts/brazoriacountytexas', ['419,080','372,031','July 1, 2025']],
     ['https://brazoriacad.org/contact-us/', ['849-7792','help@brazoriacad.org','500 N Chenango St','Marcel Pierel III']],
@@ -172,6 +180,36 @@ if (process.env.GITHUB_EVENT_NAME !== 'pull_request') {
   try {
     // Sequential browser fallback avoids concurrent launches; direct source checks
     // use the original URL and retain the direct status in the dated artifact.
+    // Recompute from the complete official dataset off the visitor request path.
+    // Any missing/invalid source rows or changed rank fail closed for editorial review.
+    try {
+      let payload;
+      try {
+        const response = await fetch(rankSnapshot.sourceUrl, { signal: AbortSignal.timeout(25000) });
+        if (!response.ok) throw new Error('HTTP ' + response.status);
+        payload = await response.json();
+      } catch (error) {
+        const browser = await readSourceInBrowser(rankSnapshot.sourceUrl);
+        if (!browser || browser.status !== 200) throw error;
+        payload = JSON.parse(browser.visible);
+      }
+      const rows = payload.features?.map(feature => feature.attributes) ?? [];
+      const unique = new Set(rows.map(row => String(row.COUNTY).padStart(3,'0')));
+      const complete = rows.length === 254 && unique.size === 254 && rows.every(row =>
+        typeof row.NAME === 'string' && ['POP100','AREALAND','AREAWATER'].every(key => row[key] != null && Number.isFinite(Number(row[key])) && Number(row[key]) >= 0) && Number(row.AREALAND) > 0);
+      if (!complete) throw new Error('Expected all 254 unique Texas county rows with complete Census metrics');
+      const metrics = {
+        population: row => Number(row.POP100),
+        landArea: row => Number(row.AREALAND),
+        density: row => Number(row.POP100) / Number(row.AREALAND),
+        waterShare: row => Number(row.AREAWATER) / (Number(row.AREALAND) + Number(row.AREAWATER)),
+      };
+      const actual = Object.fromEntries(Object.entries(metrics).map(([metric, value]) => {
+        const ordered = [...rows].sort((a,b) => value(b)-value(a) || a.NAME.localeCompare(b.NAME));
+        return [metric, { rank: ordered.findIndex(row => String(row.COUNTY).padStart(3,'0') === rankSnapshot.countyCode)+1, comparedCount: ordered.length }];
+      }));
+      check('Brazoria statewide Census rank snapshot', JSON.stringify(actual) === JSON.stringify(rankSnapshot.context), '254 official Census2020 rows; expected ' + JSON.stringify(rankSnapshot.context) + '; observed ' + JSON.stringify(actual));
+    } catch (error) { check('Brazoria statewide Census rank snapshot', false, String(error)); }
     for (const [url, markers] of civicSources) {
       const name = 'Brazoria civic source ' + url;
       let directStatus = 0;
@@ -241,6 +279,7 @@ for (const target of targets) {
       for (const official of ['https://esearch.brazoriacad.org/','https://brazoriacad.org/property-tax-exemption-forms/','https://brazoriacad.org/how-to-efile-a-protest/','https://tax.brazoriacountytx.gov/']) check(url + ' official service ' + official, anchors.includes(official), 'Rendered direct service link');
     }
     if (target.path === '/destination/alvin-historical-museum' && process.env.GITHUB_EVENT_NAME !== 'pull_request') check(url + ' dated admission evidence', visible.includes('2026') && visible.includes('$5') && visible.includes('12 and under') && anchors.includes('https://bcsummerpassport.org/sites/'), 'Dated sourced price, not guaranteed current tariff');
+    if (target.path === '/destination/alvin-historical-museum' && process.env.GITHUB_EVENT_NAME !== 'pull_request') check(url + ' depot FAQ primary chronology', visible.includes('October 25, 1910') && !visible.includes('the 1907 depot') && anchors.includes('https://atlas.thc.texas.gov/NR/pdfs/100003467/100003467.pdf'), 'Published FAQ agrees with National Register and links primary record');
     if (target.path.startsWith('/destination/')) check(url + ' no editorial instruction', !/Explain the difference between the main historic museum/.test(visible), 'No internal editorial language');
     if (process.env.GITHUB_EVENT_NAME !== 'pull_request') {
       for (const id of ['25635261034', '26147334682', '5822129305']) check(url + ' photograph ' + id, html.includes(id), 'Visible page includes exact archival record');

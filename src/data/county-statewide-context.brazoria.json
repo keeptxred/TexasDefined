@@ -1,0 +1,25 @@
+{
+  "slug": "brazoria",
+  "verifiedAt": "2026-12-02",
+  "sourceUrl": "https://tigerweb.geo.census.gov/arcgis/rest/services/Census2020/State_County/MapServer/1/query?where=STATE%3D%2748%27&outFields=COUNTY%2CNAME%2CPOP100%2CAREALAND%2CAREAWATER&returnGeometry=false&f=json",
+  "dataset": "U.S. Census Bureau TIGERweb Census2020 State_County MapServer 1, all 254 Texas counties",
+  "countyCode": "039",
+  "context": {
+    "population": {
+      "rank": 14,
+      "comparedCount": 254
+    },
+    "landArea": {
+      "rank": 27,
+      "comparedCount": 254
+    },
+    "density": {
+      "rank": 24,
+      "comparedCount": 254
+    },
+    "waterShare": {
+      "rank": 12,
+      "comparedCount": 254
+    }
+  }
+}

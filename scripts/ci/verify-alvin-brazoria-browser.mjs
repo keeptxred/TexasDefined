@@ -2,7 +2,7 @@
 // Lab timings are observations, not field Core Web Vitals or Google indexing proof.
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
-import { mkdir, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 
 const { chromium } = createRequire(import.meta.url)('/tmp/td-alvin-browser/node_modules/playwright-core');
 const origin = (process.env.PRODUCTION_ORIGIN || 'https://texasdefined.com').replace(/\/$/, '');
@@ -13,6 +13,7 @@ const targets = [
   { path: '/destination/alvin-historical-museum', schema: 'Museum', markers: ['$5','12 and under','Emigrants at Nightfall'], links: ['/city/alvin','/county/brazoria','https://bcsummerpassport.org/sites/'] }
 ];
 const imageIds = ['25635261034','26147334682','5822129305'];
+const rankSnapshot = JSON.parse(await readFile('src/data/county-statewide-context.brazoria.json', 'utf8'));
 const reports = [];
 let workerVersion;
 await mkdir(output, { recursive: true });
@@ -87,6 +88,8 @@ try {
             robots: document.querySelector('meta[name=robots]')?.content ?? '',
             h1: [...document.querySelectorAll('h1')].map(el=>el.innerText.trim()),
             headingContinuity: window.__tdHeadingContinuity ?? null,
+            countyRankSnapshot: document.querySelector('[data-county-rank-snapshot]')?.getAttribute('data-county-rank-snapshot') ?? null,
+            countyRankValues: [...document.querySelectorAll('#county-statewide-context-heading + p + p + dl > div')].map(el=>[...el.querySelectorAll('dd')].map(dd=>dd.textContent.trim())),
             types: schemas.flatMap(node=>[node['@type']].flat()),
             links: [...document.querySelectorAll('a[href]')].map(el=>el.getAttribute('href')),
             bodyText: document.body.innerText,
@@ -106,6 +109,10 @@ try {
         assert.equal(d.canonical, origin + target.path);
         assert.ok(d.title && d.description && !/noindex/i.test(d.robots), 'SEO metadata/indexability');
         assert.equal(d.h1.length, 1);
+        if (target.path === '/county/brazoria' && process.env.GITHUB_EVENT_NAME !== 'pull_request') {
+          assert.equal(d.countyRankSnapshot, rankSnapshot.verifiedAt, 'County must render the reviewed Census snapshot on the server and client');
+          assert.deepEqual(d.countyRankValues, ['population','landArea','density','waterShare'].map(key=>['#'+rankSnapshot.context[key].rank,'of '+rankSnapshot.context[key].comparedCount+' counties with source data']), 'All four verified ranks must be rendered');
+        }
         if (mode.javaScriptEnabled && target.path === '/county/brazoria') {
           console.log('HEADING_CONTINUITY ' + mode.label + ' ' + JSON.stringify(d.headingContinuity));
           // PR runs inspect the previously deployed release, not the candidate.
@@ -119,6 +126,21 @@ try {
         for (const href of target.links) assert.ok(d.links.includes(href) || d.links.includes(origin + href), 'Missing link ' + href);
         if (target.path === '/destination/alvin-historical-museum') {
           assert.ok(await page.locator('a[data-entity-id="city:alvin"][href="/city/alvin"]').count(), 'Preserve editorial Alvin auto-links after scoped graph lookup');
+          if (process.env.GITHUB_EVENT_NAME !== 'pull_request') {
+            const hero = page.locator('img[src*="Former_alvin_tx_post_office.jpg"]').first();
+            const deadline = Date.now() + 15000;
+            let image;
+            do {
+              image = await hero.evaluate(el => ({ src:el.currentSrc, srcset:el.getAttribute('srcset'), complete:el.complete, naturalWidth:el.naturalWidth, dpr:devicePixelRatio, width:innerWidth }));
+              if (image.complete && image.naturalWidth > 0) break;
+              await new Promise(resolve => setTimeout(resolve,200));
+            } while (Date.now() < deadline);
+            assert.ok(image.complete && image.naturalWidth > 0 && image.srcset?.includes('960w') && image.srcset.includes('1600w'), 'Exact responsive museum hero must decode: ' + JSON.stringify(image));
+            const upstream = new URL(image.src).searchParams.get('url');
+            assert.ok(upstream && new URL(upstream).pathname.endsWith('/Former_alvin_tx_post_office.jpg'), 'Museum hero must retain the exact licensed original');
+            if (mode.label === 'mobile' && image.width * image.dpr <= 960) assert.equal(new URL(upstream).searchParams.get('width'),'960','Mobile must select the smaller exact source image');
+            report.responsiveMuseumHero = image;
+          }
         }
         for (const id of imageIds) {
           const matching = page.locator('img[src*="' + id + '"]').first();

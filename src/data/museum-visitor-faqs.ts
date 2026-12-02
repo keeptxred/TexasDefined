@@ -6953,11 +6953,11 @@ export const museumVisitorFaqs: Record<string, MuseumVisitorFaq[]> = {
     {
       "question": "Is the Nolan Ryan exhibit part of the Alvin Historical Museum?",
       "answer": "Yes. The museum lists personal objects covering Nolan Ryan's youth and career, including a Little League home plate and a jersey associated with his final professional appearance. Which individual objects are on display can change.",
-      "verificationUrl": "https://alvinmuseum.org/alvin-musuem/",
+      "verificationUrl": "https://alvinmuseum.org/about-the-museum/",
       "questionOrigin": "editorial-research",
       "questionEvidenceUrl": "https://alvinmuseum.org/alvin-musuem/",
       "reviewCycle": "quarterly",
-      "reviewed": "2026-11-24"
+      "reviewed": "2026-12-02"
     },
     {
       "question": "Where is Alvin Historical Museum and is it still in the old post office?",
@@ -6988,12 +6988,12 @@ export const museumVisitorFaqs: Record<string, MuseumVisitorFaq[]> = {
     },
     {
       "question": "Does Alvin Museum have a café or gift shop?",
-      "answer": "The building tour identifies a gift shop at the former postal-service windows. Shop hours and food service are not confirmed; plan meals elsewhere.",
+      "answer": "Yes, the volunteer-run gift shop occupies the former postal counter area and sells books, memorabilia and local crafts. The operator lists free shop entry and opening hours of Tuesday–Saturday, 11 a.m.–3 p.m. Food service is not confirmed; plan meals elsewhere.",
       "verificationUrl": "https://alvinmuseum.org/alvin-musuem/",
       "questionOrigin": "editorial-research",
       "questionEvidenceUrl": "https://alvinmuseum.org/alvin-musuem/",
       "reviewCycle": "monthly",
-      "reviewed": "2026-11-24"
+      "reviewed": "2026-12-02"
     },
     {
       "question": "Is there an admission fee to Alvin Historical Museum?",
@@ -7015,12 +7015,12 @@ export const museumVisitorFaqs: Record<string, MuseumVisitorFaq[]> = {
     },
     {
       "question": "Can I visit the railroad depot on the same outing?",
-      "answer": "Yes, the 1907 depot at 200 Depot Centre Boulevard and the adjacent park are natural companions to the museum. The depot is a rental venue; confirm interior access separately with the city.",
-      "verificationUrl": "https://www.alvin.gov/Facilities/Facility/Details/Historic-Depot-Centre-and-Tom-Blakeney-J-1",
+      "answer": "Yes. The National Register nomination documents construction beginning March 21, 1910 and the opening on October 25, 1910; the city visitor listing instead says 1907. Use 200 Depot Centre Boulevard for the depot exterior and adjacent park. The depot is a rental venue; confirm interior access separately with the city.",
+      "verificationUrl": "https://atlas.thc.texas.gov/NR/pdfs/100003467/100003467.pdf",
       "questionOrigin": "editorial-research",
       "questionEvidenceUrl": "https://www.alvin.gov/Facilities/Facility/Details/Historic-Depot-Centre-and-Tom-Blakeney-J-1",
       "reviewCycle": "quarterly",
-      "reviewed": "2026-11-24"
+      "reviewed": "2026-11-30"
     }
   ],
   "el-paso-holocaust-museum": [
