@@ -29,7 +29,7 @@ for (const [slug,county,coach,address,...facts] of entries) {
   assert.equal(edgeRows.filter(e=>e.slug===slug&&e.county===county).length,1);
   assert.ok(ids.includes("slug: '"+slug+"'"));
   const dossier=read('docs/football-authority/schools/'+slug+'.md');
-  assert.ok(dossier.includes('NOT production certified') && (dossier.includes('https://nces.ed.gov/') || dossier.includes('https://txschools.gov/') || dossier.includes('https://www.fisd.org/community-resources')) && dossier.includes('https://realignment.uiltexas.org/'));
+  assert.ok(dossier.includes('NOT production certified') && (dossier.includes('https://nces.ed.gov/') || dossier.includes('https://txschools.gov/') || dossier.includes('https://rptsvr1.tea.texas.gov/')) && dossier.includes('https://realignment.uiltexas.org/'));
   assert.ok(reg.schoolRecords.some(r=>r.slug===slug&&r.batch===19),'Missing canonical Batch019 assignment');
 }
 const server=read('src/data/high-school-football/football-program-profile.server.ts');
