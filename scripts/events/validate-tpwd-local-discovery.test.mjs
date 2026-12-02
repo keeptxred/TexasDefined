@@ -13,7 +13,7 @@ test("TPWD snapshot contains uniquely dated, source-linked short facts only", ()
   const urls = new Set();
   for (const event of catalog.events) {
     assert.match(event.startDate, /^\d{4}-\d{2}-\d{2}$/);
-    assert.match(event.officialUrl, /^https:\/\/tpwd\.texas\.gov\/calendar\/[a-z0-9-]+\/[^/?#]+\/\d{4}-\d{2}-\d{2}$/);
+    assert.match(event.officialUrl, /^https:\/\/tpwd\.texas\.gov\/calendar\/[a-z0-9-]+\/(?:[^/?#]+\/){0,5}[^/?#]+\/\d{4}-\d{2}-\d{2}$/);
     assert.equal(event.startDate, event.officialUrl.slice(-10));
     assert.doesNotMatch(event.title, /cancelled|canceled|postponed|rescheduled/i);
     assert.ok(!urls.has(event.officialUrl), "duplicate official URL: " + event.officialUrl);
@@ -27,6 +27,10 @@ test("outbound TPWD links use canonical program detail pages, not recurring occu
   assert.equal(
     tpwdProgramPageUrl("https://tpwd.texas.gov/calendar/estero-llano-grande/bird-walk/2026-12-02"),
     "https://tpwd.texas.gov/calendar/estero-llano-grande/bird-walk",
+  );
+  assert.equal(
+    tpwdProgramPageUrl("https://tpwd.texas.gov/calendar/lockhart/not-my-programs/copy_of_kids2019-golf-club/2026-12-01"),
+    "https://tpwd.texas.gov/calendar/lockhart/not-my-programs/copy_of_kids2019-golf-club",
   );
   assert.equal(
     tpwdProgramPageUrl("https://tpwd.texas.gov/calendar/davis-mountains/copy_of_Master%20Naturalist%20Hike%20-%20Friday/2026-12-04"),
@@ -70,4 +74,23 @@ test("TPWD date and identity utilities remain governed by source freshness", asy
   assert.match(source, /isTpwdCalendarFresh\(now\)/);
   assert.match(source, /matchesTpwdPark\(destination, event\.parkKey\)/);
   assert.match(source, /event\.startDate >= today/);
+});
+
+test("TPWD visitor-center calendar records use two existing verified guides, not guessed agency geography", async () => {
+  const loader = await read("src/data/events/tpwd-event-records.server.ts");
+  for (const marker of [
+    '"texas-freshwater-fisheries-center"',
+    'name: "Texas Freshwater Fisheries Center"',
+    'nearestTown: "Athens"',
+    'county: "Henderson County"',
+    '"sea-center"',
+    'name: "Sea Center Texas"',
+    'nearestTown: "Lake Jackson"',
+    'county: "Brazoria County"',
+  ]) assert.ok(loader.includes(marker), "Expected first-party grounded center: " + marker);
+  assert.ok(loader.includes("if (matches.length > 1) return undefined;"), "Ambiguous locations must not be invented");
+  const places = await read("src/data/aquarium-marine-destinations-3.ts");
+  const fisheries = await read("src/data/approved-attraction-authority-drafts.ts");
+  assert.ok(places.includes('slug: "sea-center-texas"'));
+  assert.ok(fisheries.includes('slug: "texas-freshwater-fisheries-center"'));
 });
