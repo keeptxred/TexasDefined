@@ -10,12 +10,34 @@ const parkDestinations = [...new Map(preservedExploreDestinations
     /^https:\/\/tpwd\.texas\.gov\/state-parks\/[a-z0-9-]+\/?$/i.test(place.officialUrl ?? ""))
   .map(place => [place.slug, place] as const)).values()];
 
+// Independently verified TPWD visitor centers already have TexasDefined
+// destination guides but no /state-parks/{slug} URL. Do not infer geography
+// for generic agency program categories such as "education" or "recruiting".
+const verifiedTpwdVisitorCenters = {
+  "texas-freshwater-fisheries-center": {
+    name: "Texas Freshwater Fisheries Center",
+    slug: "texas-freshwater-fisheries-center",
+    nearestTown: "Athens",
+    county: "Henderson County",
+    region: "prairies-lakes" as const,
+  },
+  "sea-center": {
+    name: "Sea Center Texas",
+    slug: "sea-center-texas",
+    nearestTown: "Lake Jackson",
+    county: "Brazoria County",
+    region: "gulf-coast" as const,
+  },
+};
+
 function matchPark(key: string) {
   // A park can have several units sharing one official home page. Unless one
   // canonical existing destination unambiguously identifies the TPWD venue,
   // omit it rather than advertising a ranger activity in the wrong park.
   const matches = parkDestinations.filter(place => matchesTpwdPark(place, key));
-  return matches.length === 1 ? matches[0] : undefined;
+  if (matches.length === 1) return matches[0];
+  if (matches.length > 1) return undefined;
+  return verifiedTpwdVisitorCenters[key as keyof typeof verifiedTpwdVisitorCenters];
 }
 
 /**
