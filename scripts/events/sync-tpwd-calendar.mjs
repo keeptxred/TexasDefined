@@ -24,20 +24,26 @@ function clean(value) {
 }
 
 function displayDateFromCalendar(html, index, monthHeadings) {
-  // TPWD sometimes links directly to a recurring program instead of a
-  // /YYYY-MM-DD occurrence. Use ONLY its explicit month/year section and the
-  // day immediately preceding this h3 event entry. Never guess a year.
+  // On the verified TPWD calendar each event is a <div class="vevent event">
+  // with an <abbr class="dtstart">Dec 2</abbr> BEFORE its h3 title link.
+  // A recurring program may have no /YYYY-MM-DD URL, so combine only this
+  // first-party occurrence metadata with the current month/year h2 heading.
   const heading = [...monthHeadings].reverse().find(item => item.index < index);
   if (!heading) return null;
-  const context = clean(html.slice(Math.max(heading.index, index - 500), index));
-  const dateLabels = [...context.matchAll(/\b(Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:tember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\s+([0-3]?\d)\b/gi)];
-  const last = dateLabels.at(-1);
-  if (!last || last[1].toLowerCase().slice(0, 3) !== heading.month.toLowerCase().slice(0, 3)) return null;
-  // The label must be part of the entry's immediate metadata, not an earlier
-  // event description or a distant page heading.
-  if (context.length - (last.index + last[0].length) > 115) return null;
+  const candidates = [...html.slice(Math.max(heading.index, index - 3000), index)
+    .matchAll(/<div\b[^>]*class=["'][^"']*\bvevent\b[^"']*\bevent\b[^"']*["'][^>]*>/gi)];
+  const nearestCard = candidates.at(-1);
+  if (!nearestCard) return null;
+  const cardStart = Math.max(heading.index, index - 3000) + nearestCard.index;
+  if (index - cardStart > 2000) return null;
+  const cardPrefix = html.slice(cardStart, index);
+  const dates = [...cardPrefix.matchAll(/<abbr\b[^>]*class=["'][^"']*\bdtstart\b[^"']*["'][^>]*>([\s\S]*?)<\/abbr>/gi)];
+  if (dates.length !== 1) return null;
+  const label = clean(dates[0][1]);
+  const match = /^(Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:tember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\s+([0-3]?\d)$/.exec(label);
+  if (!match || match[1].toLowerCase().slice(0, 3) !== heading.month.toLowerCase().slice(0, 3)) return null;
   const month = String(heading.monthNumber).padStart(2, "0");
-  const day = String(Number(last[2])).padStart(2, "0");
+  const day = String(Number(match[2])).padStart(2, "0");
   return heading.year + "-" + month + "-" + day;
 }
 
