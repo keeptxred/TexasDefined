@@ -14,6 +14,12 @@ export type VerifiedFootballSchoolIdentity = {
 // Verify identities classification-first (6A, then 5A through 1A); the original user-supplied seed list
 // must never control profile availability, public order, or enrichment priority.
 export const VERIFIED_FOOTBALL_SCHOOL_IDENTITIES: readonly VerifiedFootballSchoolIdentity[] = [
+  // Batch019 first five unique school identities; no trademark/photo license claimed.
+  { slug: 'fort-bend-marshall', mascot: 'Buffalos', sourceUrl: 'https://mhs.fortbendisd.gov/', sourceLabel: 'Official Thurgood Marshall High Home of the Buffs; separate 2026 Wale Okunnu coaching transition cited in individual dossier', verifiedAt: '2026-12-01' },
+  { slug: 'fort-bend-ridge-point', mascot: 'Panthers', sourceUrl: 'https://rphs.fortbendisd.gov/', sourceLabel: 'Ridge Point HS official home of the Panthers and 500 Waters Lake campus', verifiedAt: '2026-12-01' },
+  { slug: 'fort-bend-travis', mascot: 'Tigers', sourceUrl: 'https://ths.fortbendisd.gov/', sourceLabel: 'William B. Travis High School official Home of the Tigers', verifiedAt: '2026-12-01' },
+  { slug: 'fort-bend-willowridge', mascot: 'Eagles', sourceUrl: 'https://whs.fortbendisd.gov/', sourceLabel: 'Willowridge HS Home of the Eagles; NCES school campus in Fort Bend County', verifiedAt: '2026-12-01' },
+  { slug: 'fort-hancock', mascot: 'Mustangs', sourceUrl: 'https://www.fhisd.net/departments/athletics', sourceLabel: 'Fort Hancock ISD school athletics Mustangs; UIL 1A DI six-man registration', verifiedAt: '2026-12-01' },
   // Batch018: first-party campus or district athletic identities cross-checked against each independently authored school guide.
   // Mascot is not a team trademark license or proof of current scores; no claimed school-color license or photo rights.
   { slug: 'fabens', mascot: 'Wildcats', sourceUrl: 'https://www.fabensisd.net/departments/athletics/wildcats', sourceLabel: 'Fabens ISD Wildcats athletics branding', verifiedAt: '2026-11-13' },
