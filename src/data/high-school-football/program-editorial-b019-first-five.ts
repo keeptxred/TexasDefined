@@ -519,7 +519,7 @@ export const BATCH019_FIRST_FIVE_EDITORIAL: Record<string, FootballProgramEditor
     "overview": [
       "Willowridge High School uses a Houston mailing address, but NCES identifies the campus county as Fort Bend. This distinction is essential for truthful school-to-county and county-to-school links; its district is Fort Bend ISD.",
       "The UIL records a two-season championship-game sequence: 1981 runner-up to Brownwood, then a 22–17 win over Corsicana for the 1982 Class 4A title. These are not separate titles, and the conference size was different from today's 2026 4A Division I placement.",
-      "Willowridge's connection to Thurman Thomas is historical. No NFL, high-school or student photo rights are implied by mentioning his documented alma mater.",
+      "Willowridge's connection to Thurman Thomas is historical. No NFL, high-school or student photo rights are implied by mentioning his documented alma mater. This distinction can be verified in the federal school record and must be retained when linking the football profile back to the Fort Bend County guide.",
       "The 2026 school-run athletics page identifies Kendron Penson as head football coach. Third-party scores indicate a 6–4 regular season ending with a win over Sterling, while late-postseason reports need reconciliation before a definitive 2026 final year-end mark is claimed.",
       "Tickets and football locations belong to specific Fort Bend ISD events. The school campus at Chimney Rock is not proof of an active stadium entrance, parking assignment or ADA spectator access route."
     ],
