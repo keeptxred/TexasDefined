@@ -23,6 +23,9 @@ export const VERIFIED_FOOTBALL_SCHOOL_IDENTITIES: readonly VerifiedFootballSchoo
   { slug: 'frisco-emerson', mascot: 'Mavericks', sourceUrl: 'https://sf2.friscoisd.org/campus/high-school/emerson', sourceLabel: 'Official school or district athletics identity', verifiedAt: '2026-12-02' },
   { slug: 'frisco-independence', mascot: 'Knights', sourceUrl: 'https://sf2.friscoisd.org/campus/high-school/independence/home', sourceLabel: 'Official school or district athletics identity', verifiedAt: '2026-12-02' },
   { slug: 'frisco-memorial', mascot: 'Warriors', sourceUrl: 'https://sf2.friscoisd.org/campus/high-school/memorial/home', sourceLabel: 'Official school or district athletics identity', verifiedAt: '2026-12-02' },
+  { slug: 'frisco-panther-creek', mascot: 'Panthers', sourceUrl: 'https://www.friscoisd.org/o/PCHS', sourceLabel: 'Official school or district athletics identity', verifiedAt: '2026-12-02' },
+  { slug: 'frost', mascot: 'Polar Bears', sourceUrl: 'https://www.frostisd.org/athletic-director', sourceLabel: 'Official school or district athletics identity', verifiedAt: '2026-12-02' },
+  { slug: 'fruitvale', mascot: 'Bobcats', sourceUrl: 'https://www.fruitvaleisd.com/page/JH.HS.Contact.Info', sourceLabel: 'Official school or district athletics identity', verifiedAt: '2026-12-02' },
   // Batch019 final cohort, official school identities.
   { slug: 'fort-worth-western-hills', mascot: "Cougars", sourceUrl: 'https://www.fwwesternhillscougars.com/', sourceLabel: 'Official school, district or UIL athletics identity', verifiedAt: '2026-12-02' },
   { slug: 'fort-worth-wyatt', mascot: "Chaparrals", sourceUrl: 'https://odwyatt.fwisd.org/about-our-school', sourceLabel: 'Official school, district or UIL athletics identity', verifiedAt: '2026-12-02' },
