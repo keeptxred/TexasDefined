@@ -101,3 +101,9 @@ Event images may render only when item-level reuse rights are verified. `officia
 - Only official park identities already verified by the state-park county/city index are eligible. No city is inferred from a ZIP code or nearby driving distance; no arbitrary events are assigned to a county without that park's verified association.
 - The local event component is lazy loaded, so city and county pages with no applicable parks do not require the complete TPWD snapshot in their initial page bundle. Freshness (seven-day limit), date validity and park-unit identity are enforced by the shared TPWD calendar reader.
 - The existing Events system verifier now checks the local component link contract, source-list schema, deduplication, and indexed park URLs; automated refresh keeps its existing daily PR workflow and protected merge/deploy path.
+
+### TPWD official-detail URL correction — December 1, 2026
+
+- Verified that `/calendar/estero-llano-grande/bird-walk/2026-12-02` returns a 404 while TPWD's primary `/calendar/estero-llano-grande/bird-walk` page renders the official recurring program and its event dates. Other official dated URLs vary in reachability. Treat the source's dated URL as a **stable internal occurrence identifier only**, not an assumed reliable outbound link.
+- Shared `tpwdProgramPageUrl` validates the TPWD host, source path and calendar date, and returns the program's official undated detail page. All statewide, park, local city/county and date-specific itinerary links use that program URL. Dates still come directly from the daily first-party calendar snapshot; there is no date inference.
+- The Events workflow tests both the recurring broken-link case and URL normalization across all consumer projections. No TPWD descriptions, images or unauthorised page reproductions are introduced.
