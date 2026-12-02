@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { parseTpwdCalendar } from "./sync-tpwd-calendar.mjs";
+import { parseTpwdCalendar, assertNoDiscoveryCollapse } from "./sync-tpwd-calendar.mjs";
 
 const NOW = new Date("2026-10-21T18:00:00Z");
 const link = (title, path) => '<h3><a href="' + path + '">' + title + "</a></h3>";
@@ -87,4 +87,25 @@ test("undated program paths never receive guessed years, distant prose dates or 
 test("deduplicates calendar links across repeated source sections", () => {
   const same = link("Night Sky Tour", "/calendar/park/night-sky/2026-10-25");
   assert.equal(parseTpwdCalendar(same + same, NOW).length, 1);
+});
+
+test("Texas-local today and short visitor program titles survive source parsing", () => {
+  const html = [
+    link("Yoga", "/calendar/buescher/yoga/2026-12-01"),
+    link("Walk", "/calendar/buescher/walk/2026-11-30"),
+  ].join("");
+  const events = parseTpwdCalendar(html, new Date("2026-12-02T01:00:00Z"));
+  assert.deepEqual(events.map(e => e.title), ["Yoga"]);
+});
+
+test("unexpected source coverage collapse leaves older published data intact", () => {
+  const now = new Date("2026-12-01T15:00:00Z");
+  const previous = { events: Array.from({ length: 100 }, (_, id) => ({
+    title: "Program " + id, startDate: "2026-12-05",
+    officialUrl: "https://tpwd.texas.gov/calendar/park/program-" + id + "/2026-12-05",
+  })) };
+  assert.throws(() => assertNoDiscoveryCollapse(Array.from({length: 30}), previous, now), /source parsed only/);
+  assert.doesNotThrow(() => assertNoDiscoveryCollapse(Array.from({length: 80}), previous, now));
+  assert.doesNotThrow(() => assertNoDiscoveryCollapse(Array.from({length: 30}), {events: []}, now));
+  assert.throws(() => assertNoDiscoveryCollapse(Array.from({length: 2501}), previous, now), /2,500/);
 });
