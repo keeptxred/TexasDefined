@@ -597,7 +597,7 @@ const footballTeamSeasonOverlay = read(footballTeamSeasonOverlayPath);
     "slug: 'mansfield-summit'",
     "slug: 'midlothian'",
     "slug: 'weatherford'",
-    "slug: 'ft-worth-boswell'",
+    "slug: 'fort-worth-boswell'",
     "slug: 'keller'",
     "slug: 'keller-central'",
     "slug: 'keller-timber-creek'",
@@ -657,7 +657,7 @@ const footballTeamSeasonOverlay = read(footballTeamSeasonOverlayPath);
     "slug: 'tyler-legacy'",
     "slug: 'crowley'",
     "slug: 'mansfield'",
-    "slug: 'ft-worth-boswell'",
+    "slug: 'fort-worth-boswell'",
     "slug: 'longview'",
     "slug: 'dallas-skyline'",
     "slug: 'mansfield-lake-ridge'",
@@ -680,7 +680,8 @@ const footballTeamSeasonOverlay = read(footballTeamSeasonOverlayPath);
     errors.push(`Football school identity data fell below 185 verified canonical UIL profiles; found ${verifiedFootballIdentityCount}.`);
   }
 
-  const obsoleteIdentitySlugs = ["fort-worth-boswell","hebron","flower-mound-marcus","plano-senior","north-shore","ce-king","south-oak-cliff","desoto","randle","lake-travis","westlake","smithson-valley","summer-creek","atascocita","pleasant-grove","harker-heights","mt-pleasant","walnut-grove","richland","west-plains"];
+  // UIL displayUilSchoolName expands Ft Worth to Fort Worth before deriving canonical slugs.
+  const obsoleteIdentitySlugs = ["ft-worth-boswell","hebron","flower-mound-marcus","plano-senior","north-shore","ce-king","south-oak-cliff","desoto","randle","lake-travis","westlake","smithson-valley","summer-creek","atascocita","pleasant-grove","harker-heights","mt-pleasant","walnut-grove","richland","west-plains"];
   for (const slug of obsoleteIdentitySlugs) {
     if (schoolIdentities.includes(`slug: '${slug}'`)) {
       errors.push(`Football school identity data must use the canonical UIL slug instead of legacy alias: ${slug}.`);
