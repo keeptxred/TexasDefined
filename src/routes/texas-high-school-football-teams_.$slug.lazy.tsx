@@ -29,6 +29,11 @@ import { BATCH018_FOOTBALL_COUNTY_EDGES } from '@/data/high-school-football/batc
 
 // Original, school-specific source-derived visual finals; no unlicensed school photos, logos or seals.
 const FOOTBALL_SOURCE_GRAPHIC_SCHOOLS = new Set([
+  'fort-stockton', // Batch019 original school-specific reported-season graphics.
+  'fort-worth-arlington-heights', // Batch019 original school-specific reported-season graphics.
+  'fort-worth-benbrook', // Batch019 original school-specific reported-season graphics.
+  'fort-worth-boswell', // Batch019 original school-specific reported-season graphics.
+  'fort-worth-carter-riverside', // Batch019 original school-specific reported-season graphics.
   'fort-bend-marshall', // Batch019 original source-derived game-result artwork, not school marks.
   'fort-bend-ridge-point', // Batch019 original source-derived game-result artwork, not school marks.
   'fort-bend-travis', // Batch019 original source-derived game-result artwork, not school marks.
