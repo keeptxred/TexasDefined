@@ -1,24 +1,12 @@
 {
-  "generatedAt": "2026-12-01T00:07:48.846Z",
+  "generatedAt": "2026-12-02T02:59:55.175Z",
   "sourceUrl": "https://tpwd.texas.gov/calendar",
   "events": [
-    {
-      "title": "Pictograph Tours (Reservations Required)",
-      "startDate": "2026-12-01",
-      "parkKey": "hueco-tanks",
-      "officialUrl": "https://tpwd.texas.gov/calendar/hueco-tanks/pictograph-1-tour/2026-12-01"
-    },
     {
       "title": "Morning Nature Walk",
       "startDate": "2026-12-02",
       "parkKey": "davis-mountains",
       "officialUrl": "https://tpwd.texas.gov/calendar/davis-mountains/birding-walk-1/2026-12-02"
-    },
-    {
-      "title": "World Birding Center Birding Tours",
-      "startDate": "2026-12-02",
-      "parkKey": "estero-llano-grande",
-      "officialUrl": "https://tpwd.texas.gov/calendar/estero-llano-grande/bird-walk/2026-12-02"
     },
     {
       "title": "Awesome Opossums",
@@ -153,7 +141,7 @@
       "officialUrl": "https://tpwd.texas.gov/calendar/davis-mountains/park-2-park-hike/2026-12-05"
     },
     {
-      "title": "Saturday Honey Creek Guided Walk--Registration Required (Nov. 28 Full)",
+      "title": "Saturday Honey Creek Guided Walk--Registration Required",
       "startDate": "2026-12-05",
       "parkKey": "guadalupe-river",
       "officialUrl": "https://tpwd.texas.gov/calendar/guadalupe-river/copy4_of_honey-creek-nature-hike/2026-12-05"
@@ -283,6 +271,12 @@
       "startDate": "2026-12-10",
       "parkKey": "davis-mountains",
       "officialUrl": "https://tpwd.texas.gov/calendar/davis-mountains/miles-of-stars/2026-12-10"
+    },
+    {
+      "title": "Scenic Overlook Nature Walk",
+      "startDate": "2026-12-10",
+      "parkKey": "guadalupe-river",
+      "officialUrl": "https://tpwd.texas.gov/calendar/guadalupe-river/scenic-overlook-nature-hike/2026-12-10"
     },
     {
       "title": "Arts & Crafts",
@@ -429,7 +423,7 @@
       "officialUrl": "https://tpwd.texas.gov/calendar/lake-brownwood/reptiles-with-a-ranger/2026-12-12"
     },
     {
-      "title": "Saturday Honey Creek Guided Walk--Registration Required (Nov. 28 Full)",
+      "title": "Saturday Honey Creek Guided Walk--Registration Required",
       "startDate": "2026-12-12",
       "parkKey": "guadalupe-river",
       "officialUrl": "https://tpwd.texas.gov/calendar/guadalupe-river/copy4_of_honey-creek-nature-hike/2026-12-12"
@@ -549,6 +543,12 @@
       "officialUrl": "https://tpwd.texas.gov/calendar/lake-livingston/create-you-own-planisphere/2026-12-17"
     },
     {
+      "title": "Scenic Overlook Nature Walk",
+      "startDate": "2026-12-17",
+      "parkKey": "guadalupe-river",
+      "officialUrl": "https://tpwd.texas.gov/calendar/guadalupe-river/scenic-overlook-nature-hike/2026-12-17"
+    },
+    {
       "title": "Alligators: Predatory Engineers",
       "startDate": "2026-12-18",
       "parkKey": "martin-dies-jr",
@@ -633,7 +633,7 @@
       "officialUrl": "https://tpwd.texas.gov/calendar/monahans-sandhills/ornament-decorating-and-hot-chocolate-at-the-sandhills-section-house-2/2026-12-19"
     },
     {
-      "title": "Saturday Honey Creek Guided Walk--Registration Required (Nov. 28 Full)",
+      "title": "Saturday Honey Creek Guided Walk--Registration Required",
       "startDate": "2026-12-19",
       "parkKey": "guadalupe-river",
       "officialUrl": "https://tpwd.texas.gov/calendar/guadalupe-river/copy4_of_honey-creek-nature-hike/2026-12-19"
@@ -709,6 +709,12 @@
       "startDate": "2026-12-21",
       "parkKey": "davis-mountains",
       "officialUrl": "https://tpwd.texas.gov/calendar/davis-mountains/winter-solstice-hike/2026-12-21"
+    },
+    {
+      "title": "Birding with a Ranger",
+      "startDate": "2026-12-22",
+      "parkKey": "barton-warnock",
+      "officialUrl": "https://tpwd.texas.gov/calendar/barton-warnock/bird-watching/2026-12-22"
     },
     {
       "title": "Morning Nature Walk",
@@ -795,6 +801,12 @@
       "officialUrl": "https://tpwd.texas.gov/calendar/davis-mountains/fort-davis-tales-1/2026-12-26"
     },
     {
+      "title": "Guided Nature Walk",
+      "startDate": "2026-12-26",
+      "parkKey": "mother-neff",
+      "officialUrl": "https://tpwd.texas.gov/calendar/mother-neff/guided-nature-walk/2026-12-26"
+    },
+    {
       "title": "Incredible Plants of South Texas",
       "startDate": "2026-12-26",
       "parkKey": "lake-casa-blanca",
@@ -819,7 +831,7 @@
       "officialUrl": "https://tpwd.texas.gov/calendar/lake-brownwood/reptiles-with-a-ranger/2026-12-26"
     },
     {
-      "title": "Saturday Honey Creek Guided Walk--Registration Required (Nov. 28 Full)",
+      "title": "Saturday Honey Creek Guided Walk--Registration Required",
       "startDate": "2026-12-26",
       "parkKey": "guadalupe-river",
       "officialUrl": "https://tpwd.texas.gov/calendar/guadalupe-river/copy4_of_honey-creek-nature-hike/2026-12-26"
@@ -919,6 +931,12 @@
       "startDate": "2026-12-31",
       "parkKey": "estero-llano-grande",
       "officialUrl": "https://tpwd.texas.gov/calendar/estero-llano-grande/electric-tram-tour/2026-12-31"
+    },
+    {
+      "title": "Fishing With A Ranger",
+      "startDate": "2026-12-31",
+      "parkKey": "caddo-lake",
+      "officialUrl": "https://tpwd.texas.gov/calendar/caddo-lake/copy_of_hooks-and-rods-2/2026-12-31"
     },
     {
       "title": "Island Trail Hike",
@@ -1035,6 +1053,12 @@
       "officialUrl": "https://tpwd.texas.gov/calendar/brazos-bend/copy_of_brazos-river-pickers_10-03-26/2027-01-09"
     },
     {
+      "title": "Coffee with the Bison/ Bison Education",
+      "startDate": "2027-01-09",
+      "parkKey": "caprock-canyons",
+      "officialUrl": "https://tpwd.texas.gov/calendar/caprock-canyons/coffee-with-the-bison-bison-education/2027-01-09"
+    },
+    {
       "title": "Reptiles with a Ranger",
       "startDate": "2027-01-09",
       "parkKey": "lake-brownwood",
@@ -1087,6 +1111,12 @@
       "startDate": "2027-01-16",
       "parkKey": "brazos-bend",
       "officialUrl": "https://tpwd.texas.gov/calendar/brazos-bend/all-about-us_11-28-26/2027-01-16"
+    },
+    {
+      "title": "Coffee with the Bison/ Bison Education",
+      "startDate": "2027-01-16",
+      "parkKey": "caprock-canyons",
+      "officialUrl": "https://tpwd.texas.gov/calendar/caprock-canyons/coffee-with-the-bison-bison-education/2027-01-16"
     },
     {
       "title": "Guided Paddle",
@@ -1189,6 +1219,12 @@
       "startDate": "2027-01-30",
       "parkKey": "brazos-bend",
       "officialUrl": "https://tpwd.texas.gov/calendar/brazos-bend/all-about-us_11-28-26/2027-01-30"
+    },
+    {
+      "title": "Coffee with the Bison/ Bison Education",
+      "startDate": "2027-01-30",
+      "parkKey": "caprock-canyons",
+      "officialUrl": "https://tpwd.texas.gov/calendar/caprock-canyons/coffee-with-the-bison-bison-education/2027-01-30"
     },
     {
       "title": "All About Us: a Guided Hike",
