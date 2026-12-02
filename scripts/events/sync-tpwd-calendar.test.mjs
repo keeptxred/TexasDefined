@@ -4,6 +4,8 @@ import { parseTpwdCalendar } from "./sync-tpwd-calendar.mjs";
 
 const NOW = new Date("2026-10-21T18:00:00Z");
 const link = (title, path) => '<h3><a href="' + path + '">' + title + "</a></h3>";
+const listing = (date, title, path) => '<div class="vevent event"><div class="event_details"><abbr class="dtstart">' + date + '</abbr><div>9:00a</div><abbr class="dtend">End Date</abbr></div><div class="event_body">' + link(title, path) + '</div></div>';
+
 test("imports dated park activity facts without copying prose", () => {
   const html = [
     link("Forest Trail Hike", "/calendar/martin-dies-jr/forest-trail-hike/2026-10-22"),
@@ -51,17 +53,14 @@ test("accepts nested dated program URL paths and rejects bad days", () => {
   assert.equal(events[0].parkKey, "lockhart");
 });
 
-test("recurring program links inherit only explicit calendar month and entry day", () => {
+test("recurring program links inherit only explicit calendar month and vevent day", () => {
   const html = [
     "<h2>December 2026</h2>",
-    '<div class="event-date">Dec 2 9:00a End Date</div>',
-    link("Whooper Walk (Registration Required)", "/calendar/goose-island/whooper-walk-registration-required"),
+    listing("Dec 2", "Whooper Walk (Registration Required)", "/calendar/goose-island/whooper-walk-registration-required"),
     "<p>Unrelated descriptive text. No copied content.</p>",
-    '<div class="event-date">Dec 3 10:00a End Date</div>',
-    link("Kids Golf Club", "/calendar/lockhart/not-my-programs/copy_of_kids2019-golf-club"),
+    listing("Dec 3", "Kids Golf Club", "/calendar/lockhart/not-my-programs/copy_of_kids2019-golf-club"),
     "<h2>January 2027</h2>",
-    '<div>Jan 5 8:00a End Date</div>',
-    link("Bird Walk", "/calendar/some-park/bird-walk"),
+    listing("Jan 5", "Bird Walk", "/calendar/some-park/bird-walk"),
   ].join("");
   const events = parseTpwdCalendar(html, new Date("2026-12-01T15:00:00Z"));
   assert.equal(events.length, 3);
@@ -70,20 +69,17 @@ test("recurring program links inherit only explicit calendar month and entry day
   assert.equal(events[1].officialUrl, "https://tpwd.texas.gov/calendar/lockhart/not-my-programs/copy_of_kids2019-golf-club/2026-12-03");
 });
 
-test("undated program paths never receive guessed years or distant dates", () => {
+test("undated program paths never receive guessed years, distant prose dates or routine programs", () => {
   const items = [
-    link("Program without a date", "/calendar/park/undated-program"),
+    link("Program without month header", "/calendar/park/undated-program"),
     "<h2>December 2026</h2>",
     "<p>Dec 3 is referenced in general prose.</p>",
     "<p>" + "unrelated words ".repeat(40) + "</p>",
     link("Distant reference is not an event date", "/calendar/park/distant-program"),
-    '<div>Dec 4 1:00p End Date</div>',
-    link("Nature Center Open", "/calendar/park/nature-center-open"),
-    '<div>Dec 5 9:00a End Date</div>',
-    link("Hike Cancelled", "/calendar/park/hike-cancelled"),
+    listing("Dec 4", "Nature Center Open", "/calendar/park/nature-center-open"),
+    listing("Dec 5", "Hike Cancelled", "/calendar/park/hike-cancelled"),
     "<h2>February 2027</h2>",
-    '<div>Feb 30 9:00a End Date</div>',
-    link("Invalid calendar date", "/calendar/park/invalid-day"),
+    listing("Feb 30", "Invalid calendar date", "/calendar/park/invalid-day"),
   ].join("");
   assert.deepEqual(parseTpwdCalendar(items, new Date("2026-12-01T15:00:00Z")), []);
 });
