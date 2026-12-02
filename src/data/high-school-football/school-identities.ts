@@ -14,6 +14,12 @@ export type VerifiedFootballSchoolIdentity = {
 // Verify identities classification-first (6A, then 5A through 1A); the original user-supplied seed list
 // must never control profile availability, public order, or enrichment priority.
 export const VERIFIED_FOOTBALL_SCHOOL_IDENTITIES: readonly VerifiedFootballSchoolIdentity[] = [
+  // Independently researched Batch019 fourth five school identities, first party.
+  { slug: 'fort-worth-paschal', mascot: 'Panthers', sourceUrl: 'https://www.fwpaschalpanthers.com/directory', sourceLabel: 'Paschal school Athletics official current John Killough Panthers and 2026 school directory', verifiedAt: '2026-12-01' },
+  { slug: 'fort-worth-polytechnic', mascot: 'Parrots', sourceUrl: 'https://www.fwpolyparrots.com/directory', sourceLabel: 'Polytechnic official Parrots school athletics and CJ Wilson team head coach', verifiedAt: '2026-12-01' },
+  { slug: 'fort-worth-south-hills', mascot: 'Scorpions', sourceUrl: 'https://www.fwsouthhillsscorpions.com/directory', sourceLabel: 'South Hills official school athletics Scorpions and current Mika Harp', verifiedAt: '2026-12-01' },
+  { slug: 'fort-worth-southwest', mascot: 'Raiders', sourceUrl: 'https://www.fwsouthwestraiders.com/', sourceLabel: 'Southwest official FWISD Raiders athletics and 4100 Altamesa campus', verifiedAt: '2026-12-01' },
+  { slug: 'fort-worth-trimble-tech', mascot: 'Bulldogs', sourceUrl: 'https://www.fwtrimblebulldogs.com/directory', sourceLabel: 'Trimble Tech official Bulldog athletics and head football coach MK Hamilton', verifiedAt: '2026-12-01' },
   // Batch019 third five independently documented school mascots.
   { slug: 'fort-worth-chisholm-trail', mascot: 'Rangers', sourceUrl: 'https://www.chisholmtrailathletics.com/directory', sourceLabel: 'EMS ISD official Chisholm Trail Rangers athletics and current Marvin Nash appointment', verifiedAt: '2026-12-01' },
   { slug: 'fort-worth-diamond-hill-jarvis', mascot: 'Eagles', sourceUrl: 'https://www.fwhilljarviseagles.com/directory', sourceLabel: 'FWISD official Diamond Hill-Jarvis Eagles coach Irwin Garcia and school sports staff', verifiedAt: '2026-12-01' },
