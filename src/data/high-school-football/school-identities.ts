@@ -14,6 +14,12 @@ export type VerifiedFootballSchoolIdentity = {
 // Verify identities classification-first (6A, then 5A through 1A); the original user-supplied seed list
 // must never control profile availability, public order, or enrichment priority.
 export const VERIFIED_FOOTBALL_SCHOOL_IDENTITIES: readonly VerifiedFootballSchoolIdentity[] = [
+  // Batch019 third five independently documented school mascots.
+  { slug: 'fort-worth-chisholm-trail', mascot: 'Rangers', sourceUrl: 'https://www.chisholmtrailathletics.com/directory', sourceLabel: 'EMS ISD official Chisholm Trail Rangers athletics and current Marvin Nash appointment', verifiedAt: '2026-12-01' },
+  { slug: 'fort-worth-diamond-hill-jarvis', mascot: 'Eagles', sourceUrl: 'https://www.fwhilljarviseagles.com/directory', sourceLabel: 'FWISD official Diamond Hill-Jarvis Eagles coach Irwin Garcia and school sports staff', verifiedAt: '2026-12-01' },
+  { slug: 'fort-worth-dunbar', mascot: 'Wildcats', sourceUrl: 'https://www.fwdunbarwildcats.com/directory', sourceLabel: 'FWISD official Dunbar Wildcats team athletics current Todd Lawson staff', verifiedAt: '2026-12-01' },
+  { slug: 'fort-worth-eastern-hills', mascot: 'Highlanders', sourceUrl: 'https://www.fweasternhillshighlanders.com/', sourceLabel: 'FWISD official Eastern Hills Highlanders athletics independent school identity', verifiedAt: '2026-12-01' },
+  { slug: 'fort-worth-north-side', mascot: 'Steers', sourceUrl: 'https://www.fwnorthsidesteers.com/sport/football/boys/', sourceLabel: 'FWISD school-operated North Side Steers football schedule and campus identity', verifiedAt: '2026-12-01' },
   // Batch019 second five campus-specific identities from first-party athletics.
   { slug: 'fort-stockton', mascot: 'Panthers', sourceUrl: 'https://fshs.fsisd.net/athletics/athletics', sourceLabel: 'Fort Stockton High official 2026 athletics Panthers, athletic director Xavier Rangel and tickets', verifiedAt: '2026-12-01' },
   { slug: 'fort-worth-arlington-heights', mascot: 'Yellowjackets', sourceUrl: 'https://www.ahhsfootball.com/about-1', sourceLabel: 'Arlington Heights Yellowjackets official 2026 team coaching site names Curtis James and campus', verifiedAt: '2026-12-01' },
