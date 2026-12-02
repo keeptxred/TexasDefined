@@ -407,5 +407,291 @@ export const BATCH019_FOURTH_FIVE_EDITORIAL: Record<string, FootballProgramEdito
         "answer": "No state football final is supported by the 2026 school schedule. The Scorpions finished a reported 6–4 ten-game season."
       }
     ]
+  },
+  "fort-worth-southwest": {
+    "slug": "fort-worth-southwest",
+    "intro": "Southwest High School's Raiders earned the fourth and final District 5-4A Division I playoff position in 2026 with a 5–5 regular-season record and 4–3 league results. Their year ended in the November 12 bi-district opener when Dallas Lincoln shut out the Raiders 45–0, leaving a 5–6 complete season. Former TCU running back Joseph Turner, who moved to Southwest after a long tenure as head coach elsewhere, is named the current 2026 football head coach by published staff rosters. Southwest's school-run official athletic site supplies season fixture details and its 4100 Altamesa Boulevard campus address, which should not be represented as the venue for every game.",
+    "theme": {
+      "accentHex": "#8E323E",
+      "label": "Independent TexasDefined maroon 2026 source-derived finals graphics; no school-owned Raider mascot or photo reuse"
+    },
+    "seo": {
+      "title": "Fort Worth Southwest Raiders Football | 2026 Joseph Turner, Playoffs",
+      "description": "Southwest Raiders: 2026 head coach Joseph Turner, 5–5 regular record, Dallas Lincoln 45–0 bi-district playoff loss, rotating school-run FWISD game sites."
+    },
+    "coach": {
+      "name": "Joseph Turner",
+      "title": "2026 head varsity football coach, team staff roster and Texas Football Roundup (school-owned directory role not independently located)",
+      "sourceUrl": "https://www.maxpreps.com/tx/fort-worth/southwest-raiders/football/staff/",
+      "sourceLabel": "Current 2026 MaxPreps Southwest Raiders head coach Joseph Turner; Texas Football Roundup lists his 2024 appointment",
+      "verifiedAt": "2026-12-01"
+    },
+    "campus": {
+      "address": "4100 Altamesa Boulevard, Fort Worth, TX 76133 (campus, not automatic varsity football spectator gate)",
+      "sourceUrl": "https://www.fwsouthwestraiders.com/",
+      "sourceLabel": "Fort Worth Southwest High School official 2026 school contact, phone 817-370-5800",
+      "verifiedAt": "2026-12-01"
+    },
+    "schedule": {
+      "label": "Official FWISD Southwest High varsity football calendar with game-specific venues",
+      "sourceUrl": "https://www.fwsouthwestraiders.com/sport/football/boys/",
+      "sourceLabel": "Official FWISD Southwest High varsity football calendar with game-specific venues",
+      "verifiedAt": "2026-12-01",
+      "officialScheduleUrl": "https://www.fwsouthwestraiders.com/sport/football/boys/"
+    },
+    "season": {
+      "record": "5–6 overall (5–5 regular season, 4–3 district; Nov 12 playoff L 0–45 Lincoln)",
+      "sourceUrl": "https://www.maxpreps.com/tx/fort-worth/southwest-raiders/football/schedule/",
+      "sourceLabel": "Current 2026 Southwest schedule plus November 13 Fort Worth report on 45–0 Lincoln loss",
+      "verifiedAt": "2026-12-01",
+      "games": [
+        {
+          "date": "2026-10-02",
+          "opponent": "Fort Worth Western Hills",
+          "site": "Home",
+          "result": "W 35–14"
+        },
+        {
+          "date": "2026-10-09",
+          "opponent": "Fort Worth Dunbar",
+          "site": "Home",
+          "result": "W 56–14"
+        },
+        {
+          "date": "2026-10-30",
+          "opponent": "Fort Worth Carter-Riverside",
+          "site": "Home",
+          "result": "W 28–21"
+        },
+        {
+          "date": "2026-11-06",
+          "opponent": "Fort Worth Polytechnic",
+          "site": "Away",
+          "result": "W 41–6"
+        },
+        {
+          "date": "2026-11-12",
+          "opponent": "Dallas Lincoln",
+          "site": "Neutral",
+          "result": "L 0–45"
+        }
+      ]
+    },
+    "development": {
+      "title": "A playoff berth under Turner and an abrupt postseason exit",
+      "body": "A dated Fort Worth regional account of November 12 says the Southwest Raiders entered the postseason 5–5 overall and 4–3 in District 5-4A Division I, enough for fourth place. Dallas Lincoln won 45–0, ending the 2026 season at 5–6; Dallas Lincoln head coach Randall Johnson is a DIFFERENT coach and should not be assigned to Southwest. Southwest head coach Joseph Turner previously played running back for TCU and led another varsity program before arriving at Southwest. The football team's nickname and school-owned 4100 Altamesa address must be kept distinct from similarly named San Antonio Southwest High School.",
+      "sourceUrl": "https://www.aol.com/articles/fort-worth-southwest-football-season-060329000.html",
+      "sourceLabel": "Fort Worth media original November 13, 2026 Southwest bi-district report; 2026 staff listing",
+      "verifiedAt": "2026-12-01"
+    },
+    "milestones": [
+      {
+        "date": "2007–2009",
+        "title": "Joseph Turner plays running back in TCU's earlier era",
+        "body": "A 2026 TCU retrospective identifies Turner's collegiate seasons and 2,094 rushing yards; this is historical coach biography, not Southwest high-school player performance.",
+        "sourceUrl": "https://www.frogsowar.com/big12-football/50772/2026-tcu-countdown-to-kickoff-24-days-until-horned-frog-football",
+        "sourceLabel": "School athletics and dated locally published varsity football sources"
+      },
+      {
+        "date": "2024 (reported)",
+        "title": "Turner begins coaching Southwest Raiders",
+        "body": "Texas Football Roundup lists Joseph Turner in his third school season in 2026, with school tenure beginning 2024; current MaxPreps staff still names him.",
+        "sourceUrl": "https://texasfootballroundup.com/teams/ft-worth-southwest/",
+        "sourceLabel": "School athletics and dated locally published varsity football sources"
+      },
+      {
+        "date": "October 9, 2026",
+        "title": "Raiders beat Dunbar 56–14",
+        "body": "The opponent's current 2026 football schedule lists Southwest's 42-point victory over Dunbar, a district win contributing to a 4–3 league record.",
+        "sourceUrl": "https://www.maxpreps.com/tx/fort-worth/dunbar-wildcats/football/",
+        "sourceLabel": "School athletics and dated locally published varsity football sources"
+      },
+      {
+        "date": "November 6, 2026",
+        "title": "Southwest completes 5–5 regular season and enters playoffs",
+        "body": "A Fort Worth area report identifies the Raiders' 5–5 pre-playoff mark and fourth district place; this must not be mislabeled final after the subsequent playoff game.",
+        "sourceUrl": "https://www.aol.com/articles/fort-worth-southwest-football-season-060329000.html",
+        "sourceLabel": "School athletics and dated locally published varsity football sources"
+      },
+      {
+        "date": "November 12, 2026",
+        "title": "Dallas Lincoln defeats Southwest 45–0 in bi-district",
+        "body": "Southwest's complete year finishes 5–6 after a 45–0 opening playoff shutout. The opponent's coach quoted by the local report is Randall Johnson, not Southwest's coach.",
+        "sourceUrl": "https://www.maxpreps.com/tx/fort-worth/southwest-raiders/football/",
+        "sourceLabel": "School athletics and dated locally published varsity football sources"
+      }
+    ],
+    "overview": [
+      "Southwest High School's Raiders attend the 4100 Altamesa Boulevard campus in Fort Worth's Tarrant County, within Fort Worth ISD. Its athletics site lists current teams and 2026 football fixtures; individual schedule locations can be stadiums away from that academic address.",
+      "The 2026 Raiders were coached by Joseph Turner according to current varsity staff and specialist records. A separate history profile associates Turner with a TCU running-back career and a previous lengthy football coaching role; that is coach background, not a school team state title.",
+      "Southwest won five regular-season games and took fourth in District 5-4A Division I with a 4–3 league mark. Its victories included reported results against Fort Worth Dunbar and Carter-Riverside, documented separately in the opponents' scorebooks.",
+      "The November 12 bi-district contest ended Dallas Lincoln 45, Southwest 0, changing the record from 5–5 entering the playoffs to a finished 5–6. The distinction prevents an inaccurate 'still waiting for playoff kickoff' notice after the match.",
+      "FWISD stadium facilities rotate across teams, while the Southwest Athletics portal supplies official event dates and sport contacts. No unlicensed player photo, official Raiders helmet art or universal campus-to-stadium entrance is embedded in this independent guide."
+    ],
+    "faq": [
+      {
+        "question": "Who coached Southwest Raiders football in 2026?",
+        "answer": "Joseph Turner, named by the 2026 MaxPreps head-coach roster and Texas Football Roundup. A matching school-run head-coach title should be rechecked if staff turnover occurs."
+      },
+      {
+        "question": "What was Southwest Fort Worth's final 2026 football record?",
+        "answer": "5–6 overall: the Raiders finished their regular season 5–5, then lost the November 12 playoff 45–0 to Dallas Lincoln. Their district mark was 4–3."
+      },
+      {
+        "question": "Did Southwest qualify for the 2026 playoffs?",
+        "answer": "Yes. Southwest earned fourth place in its 4A Division I district with a 4–3 league mark, then fell to Dallas Lincoln in bi-district."
+      },
+      {
+        "question": "Is this the same as San Antonio Southwest High School?",
+        "answer": "No. This guide is for Fort Worth ISD Southwest High at 4100 Altamesa Boulevard, Tarrant County, not the Southwest Independent School District school near San Antonio."
+      },
+      {
+        "question": "Where can I find Southwest 2026 home-game tickets?",
+        "answer": "Use the school-operated Southwest Athletics football schedule for the specific venue and district ticket links rather than treating the academic campus as a universal stadium entrance."
+      }
+    ]
+  },
+  "fort-worth-trimble-tech": {
+    "slug": "fort-worth-trimble-tech",
+    "intro": "Green B. Trimble Technical High School's Bulldogs combine a selective FWISD School of Choice identity with a separate athletics program under head varsity football coach M.K. Hamilton. The 2026 Bulldogs went 4–6 according to the current MaxPreps roster and Texas Football Roundup, with an August 27 42–34 season-opening loss to Benbrook and a November 5 33–20 district-ending defeat to South Hills at Farrington Field. A competing Pigskin Prep football listing names a different coach, Marte Amrine, making first-party Trimble Tech staff identification particularly valuable: the school-run 2026 Athletics director directory explicitly lists M.K. Hamilton Head Football/Boys Athletic Coordinator, and a July 21 district football eligibility bulletin directs football families to Hamilton.",
+    "theme": {
+      "accentHex": "#C0A235",
+      "label": "Independent TexasDefined golden Bulldogs football results graphics, not school-owned trademark/logo or verified team colors"
+    },
+    "seo": {
+      "title": "Fort Worth Trimble Tech Bulldogs Football | M.K. Hamilton 2026",
+      "description": "Trimble Tech Bulldogs: M.K. Hamilton first-party coach, School of Choice magnet identity, 2026 4–6 season and 33–20 loss to South Hills."
+    },
+    "coach": {
+      "name": "M.K. Hamilton",
+      "title": "2026 head varsity football and boys athletic coordinator, school-first party 2026 directory (contradicts a different third-party coaching database)",
+      "sourceUrl": "https://www.fwtrimblebulldogs.com/directory",
+      "sourceLabel": "Trimble Tech official athletics staff includes M.K. Hamilton as Head Football / Boys Athletic Coordinator; district July2026 athlete bulletin connects Meredith.Hamilton email",
+      "verifiedAt": "2026-12-01"
+    },
+    "campus": {
+      "address": "1003 West Cannon Street, Fort Worth, TX 76104 (School of Choice campus, not Handley Field)",
+      "sourceUrl": "https://trimbletech.fwisd.org/about-our-school",
+      "sourceLabel": "FWISD Green B. Trimble Technical High School first-party school history, School of Choice admission and campus",
+      "verifiedAt": "2026-12-01"
+    },
+    "schedule": {
+      "label": "Official Trimble Tech Athletics varsity 2026 schedule naming Handley Field, Farrington Field and opponent venues",
+      "sourceUrl": "https://www.fwtrimblebulldogs.com/sport/football/boys/?tab=schedule",
+      "sourceLabel": "Official Trimble Tech Athletics varsity 2026 schedule naming Handley Field, Farrington Field and opponent venues",
+      "verifiedAt": "2026-12-01",
+      "officialScheduleUrl": "https://www.fwtrimblebulldogs.com/sport/football/boys/?tab=schedule"
+    },
+    "season": {
+      "record": "4–6 overall, 2026 (MaxPreps and Texas Football Roundup, season finished Nov5)",
+      "sourceUrl": "https://www.maxpreps.com/tx/fort-worth/trimble-tech-bulldogs/football/schedule/",
+      "sourceLabel": "MaxPreps 2026 Bulldogs 4–6, official FWISD stadium schedule and specialist records",
+      "verifiedAt": "2026-12-01",
+      "games": [
+        {
+          "date": "2026-08-27",
+          "opponent": "Benbrook",
+          "site": "Home",
+          "result": "L 34–42"
+        },
+        {
+          "date": "2026-09-04",
+          "opponent": "Dallas Adamson",
+          "site": "Away",
+          "result": "W 24–6"
+        },
+        {
+          "date": "2026-09-18",
+          "opponent": "Fort Worth North Side",
+          "site": "Away",
+          "result": "W 48–7"
+        },
+        {
+          "date": "2026-09-25",
+          "opponent": "Fort Worth Wyatt",
+          "site": "Home",
+          "result": "L 13–44"
+        },
+        {
+          "date": "2026-11-05",
+          "opponent": "Fort Worth South Hills",
+          "site": "Away",
+          "result": "L 20–33"
+        }
+      ]
+    },
+    "development": {
+      "title": "A selective technical high school with first-party athletics eligibility guidance",
+      "body": "Trimble Tech's official academic About Us explains that it is a Fort Worth ISD School of Choice with no traditional neighborhood feeder pattern. Its 2026 athletics bulletin highlights a special RankOne eligibility process for incoming freshmen and students from outside FWISD, because the magnet-school transition differs from regular automatic enrollment. M.K. Hamilton is the official football head and boys athletic coordinator in 2026, independently confirmed by a preseason news interview; a competing third-party Pigskin Prep coach field is inconsistent and should not overwrite school records. The Bulldogs ended 2026 4–6, including a 33–20 defeat against South Hills.",
+      "sourceUrl": "https://www.fwtrimblebulldogs.com/news/115609",
+      "sourceLabel": "Official FWISD Trimble Tech July 21 2026 school-of-choice RankOne instructions, plus 2026 staff",
+      "verifiedAt": "2026-12-01"
+    },
+    "milestones": [
+      {
+        "date": "School history",
+        "title": "Trimble Tech operates as a FWISD School of Choice",
+        "body": "The school's first-party About Our School explicitly says Green B. Trimble Tech does not follow traditional feeder patterns, making athletics eligibility and school identity unlike nearby neighborhood programs.",
+        "sourceUrl": "https://trimbletech.fwisd.org/about-our-school",
+        "sourceLabel": "School athletics and dated locally published varsity football sources"
+      },
+      {
+        "date": "2022 (reported)",
+        "title": "M.K. Hamilton begins coaching the Bulldogs",
+        "body": "Texas Football Roundup identifies Hamilton's tenure beginning in 2022. The current school's staff directory confirms the 2026 position without guaranteeing every historic appointment year.",
+        "sourceUrl": "https://www.fwtrimblebulldogs.com/directory",
+        "sourceLabel": "School athletics and dated locally published varsity football sources"
+      },
+      {
+        "date": "July 21, 2026",
+        "title": "Football families get separate RankOne eligibility instructions",
+        "body": "A school-run athletics bulletin tells magnet-school incoming freshmen/external transfers to complete RankOne athletic forms and gives Meredith Hamilton as a football contact.",
+        "sourceUrl": "https://www.fwtrimblebulldogs.com/news/115609",
+        "sourceLabel": "School athletics and dated locally published varsity football sources"
+      },
+      {
+        "date": "August 27, 2026",
+        "title": "Benbrook edges Trimble Tech 42–34 in opener",
+        "body": "A local original report from August quotes Trimble Tech coach MK Hamilton about his veteran squad after a tight eight-point loss against fellow FWISD Benbrook.",
+        "sourceUrl": "https://www.aol.com/articles/fort-worth-benbrook-holds-win-064014000.html",
+        "sourceLabel": "School athletics and dated locally published varsity football sources"
+      },
+      {
+        "date": "November 5, 2026",
+        "title": "South Hills wins 33–20 at Farrington Field",
+        "body": "The completed regular-season finale was a 13-point Bulldogs loss to South Hills, closing the published 4–6 season without a playoff berth.",
+        "sourceUrl": "https://www.maxpreps.com/tx/fort-worth/trimble-tech-bulldogs/football/",
+        "sourceLabel": "School athletics and dated locally published varsity football sources"
+      }
+    ],
+    "overview": [
+      "Green B. Trimble Technical High School's Bulldogs attend a FWISD School of Choice campus at 1003 W Cannon Street in Fort Worth's Tarrant County. Its school-produced About Us section says it has no traditional feeder patterns; do not assume every nearby resident automatically attends.",
+      "The 2026 first-party Athletics directory calls M.K. Hamilton Head Football and Boys Athletic Coordinator. A separate 2026 district eligibility article lists Meredith Hamilton as football contact. One third-party coaching site instead lists Marte Amrine, a discrepancy outweighed by the current school staff entry.",
+      "Because Trimble Tech is a magnet-style School of Choice, the July 21, 2026 RankOne athletic eligibility notice explicitly says incoming freshmen and students new to FWISD should not assume automatic records transfer. This is useful football-family guidance not on a generic roster page.",
+      "The Bulldogs' 2026 results were 4–6 by MaxPreps and Texas Football Roundup. The team fell 42–34 to Benbrook in its August opener, beat North Side, then ended with a 20–33 loss to South Hills on November 5. Game scores are attributed reporting, not certification by FWISD.",
+      "The official football calendar rotates among FWISD stadiums including Handley Field and Farrington Field. The Cannon Street School of Choice campus is separate from venue gates, public parking, school athletics records and any athlete photo permissions."
+    ],
+    "faq": [
+      {
+        "question": "Who coached Trimble Tech Bulldogs football in 2026?",
+        "answer": "M.K. Hamilton, explicitly named Head Football / Boys Athletic Coordinator by the official Trimble Tech Athletics directory and a July 2026 football eligibility notice. A third-party site listing Marte Amrine conflicts and should not displace the school source."
+      },
+      {
+        "question": "What was Trimble Tech's 2026 varsity record?",
+        "answer": "Published schedules report 4–6 overall; the November 5 33–20 loss to South Hills at Farrington Field ended the reported season."
+      },
+      {
+        "question": "What is unusual about Trimble Tech athletics eligibility?",
+        "answer": "The school is a FWISD School of Choice rather than a traditional neighborhood feeder campus; its July 21 2026 RankOne bulletin details extra incoming-student process and football staff contacts."
+      },
+      {
+        "question": "Where is Trimble Tech's campus?",
+        "answer": "1003 West Cannon Street, Fort Worth TX 76104 in Tarrant County. The football schedule uses different district stadiums, so the campus is not necessarily the ticketed game entrance."
+      },
+      {
+        "question": "Was Trimble Tech's first game against Benbrook a win?",
+        "answer": "No. Contemporary August 2026 reporting records Benbrook holding off the Bulldogs 42–34. Trimble Tech's own first-year records should not be confused with Benbrook's 7–4 season."
+      }
+    ]
   }
 };
