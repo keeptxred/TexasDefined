@@ -41,6 +41,16 @@ test("includes unique festivals and interpretive programs that lack generic keyw
     "Picnic in the Park", "TRAIL OF TERROR", "Pirates of the Canyon",
   ]);
 });
+test("accepts nested dated program URL paths and rejects bad days", () => {
+  const html = [
+    link("Kids Golf Club", "/calendar/lockhart/not-my-programs/copy_of_kids2019-golf-club/2026-10-22"),
+    link("Bad nested day", "/calendar/lockhart/not-my-programs/copy_of_kids2019-golf-club/2026-02-30"),
+  ].join("");
+  const events = parseTpwdCalendar(html, NOW);
+  assert.equal(events.length, 1);
+  assert.equal(events[0].parkKey, "lockhart");
+});
+
 test("deduplicates calendar links across repeated source sections", () => {
   const same = link("Night Sky Tour", "/calendar/park/night-sky/2026-10-25");
   assert.equal(parseTpwdCalendar(same + same, NOW).length, 1);
