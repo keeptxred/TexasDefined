@@ -32,6 +32,11 @@ import { BATCH018_FOOTBALL_COUNTY_EDGES } from '@/data/high-school-football/batc
 
 // Original, school-specific source-derived visual finals; no unlicensed school photos, logos or seals.
 const FOOTBALL_SOURCE_GRAPHIC_SCHOOLS = new Set([
+  'fort-worth-western-hills', // Batch019 original source-attributed finals graphic; no school-owned imagery.
+  'fort-worth-wyatt', // Batch019 original source-attributed finals graphic; no school-owned imagery.
+  'franklin', // Batch019 original source-attributed finals graphic; no school-owned imagery.
+  'frankston', // Batch019 original source-attributed finals graphic; no school-owned imagery.
+  'fredericksburg', // Batch019 original source-attributed finals graphic; no school-owned imagery.
   'fort-worth-paschal', // Batch019 school-specific reported score visual; third-party finals attributed.
   'fort-worth-polytechnic', // Batch019 school-specific reported score visual; third-party finals attributed.
   'fort-worth-south-hills', // Batch019 school-specific reported score visual; third-party finals attributed.
