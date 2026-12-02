@@ -1,3 +1,4 @@
+import { batch020PreAssignmentView } from './football-b020-source-state.mjs';
 // Exact stable Batch019 source-implementation boundary. No new certificate
 // is ever inferred from this state. Historical certificate checks may see a
 // projected pre-implementation registry only after this exact boundary passes.
@@ -34,6 +35,7 @@ export const B019_SIGNED=Object.freeze({
   "ledgerId": 8232064493
 });
 export function certifiedBatch019(reg){
+  reg=batch020PreAssignmentView(reg);
   const b=reg?.batch,rows=reg?.schoolRecords,e=b?.technicalAcceptance;
   return b?.number===19&&b.state==='VERIFIED_BATCH_019_COMPLETE'&&JSON.stringify(b.slugs)===JSON.stringify(B019_SLUGS)&&b.individuallyVerified===25&&b.implementedOnBranch===25&&b.remainingAssigned===0&&b.remainingToImplement===0&&b.remainingToVerify===0&&b.currentSchool===null&&b.nextSchool===null&&b.noNextBatchAssigned===true&&b.verifiedAt==='2026-12-02'&&rows?.length===1292&&reg.counts?.VERIFIED===455&&reg.counts?.IMPLEMENTED===0&&reg.counts?.NOT_REVIEWED===837&&rows.filter(r=>r.status==='VERIFIED'&&r.batch<19).length===430&&rows.filter(r=>r.status==='VERIFIED').length===455&&rows.filter(r=>r.status==='IMPLEMENTED').length===0&&rows.filter(r=>r.status==='NOT_REVIEWED').length===837&&rows.filter(r=>r.batch===19).length===25&&
     JSON.stringify(e?.schoolCount)==="25"&&

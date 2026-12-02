@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {batch020PreAssignmentView,isBatch020Assigned} from './football-b020-source-state.mjs';
 import {readFileSync} from 'node:fs';
 import {B019_SLUGS,isBatch019SourceImplemented,batch019HistoricalView,certifiedBatch019} from './football-b019-source-state.mjs';
 import {certifiedBatch018} from './verified-football-b018-certificate.mjs';
@@ -6,7 +7,9 @@ import {certifiedBatch017} from './verified-football-b017-certificate.mjs';
 import {certifiedBatch016} from './verified-football-b016-certificate.mjs';
 import {validateLedger} from '../data/check-football-authority-official-sources.mjs';
 const read=p=>readFileSync(new URL('../../'+p,import.meta.url),'utf8');
-const reg=JSON.parse(read('docs/football-authority/REGISTRY.json'));
+const rawReg=JSON.parse(read('docs/football-authority/REGISTRY.json'));
+if(rawReg.batch.number===20)assert.ok(isBatch020Assigned(rawReg),'Exact next canonical assignment only');
+const reg=batch020PreAssignmentView(rawReg);
 const graduated=certifiedBatch019(reg);
 assert.ok(isBatch019SourceImplemented(reg)||graduated,'Require exact source state or immutable signed Batch019 certification');
 assert.ok(certifiedBatch018(reg)&&certifiedBatch017(reg)&&certifiedBatch016(reg),'Preserve exact previous signed certificates');
