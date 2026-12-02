@@ -14,6 +14,12 @@ export type VerifiedFootballSchoolIdentity = {
 // Verify identities classification-first (6A, then 5A through 1A); the original user-supplied seed list
 // must never control profile availability, public order, or enrichment priority.
 export const VERIFIED_FOOTBALL_SCHOOL_IDENTITIES: readonly VerifiedFootballSchoolIdentity[] = [
+  // Batch019 fourth cohort, official school identities.
+  { slug: 'fort-worth-paschal', mascot: 'Panthers', sourceUrl: 'https://www.fwpaschalpanthers.com/', sourceLabel: 'Official school or district athletics identity', verifiedAt: '2026-12-02' },
+  { slug: 'fort-worth-polytechnic', mascot: 'Parrots', sourceUrl: 'https://www.fwpolyparrots.com/', sourceLabel: 'Official school or district athletics identity', verifiedAt: '2026-12-02' },
+  { slug: 'fort-worth-south-hills', mascot: 'Scorpions', sourceUrl: 'https://www.fwsouthhillsscorpions.com/', sourceLabel: 'Official school or district athletics identity', verifiedAt: '2026-12-02' },
+  { slug: 'fort-worth-southwest', mascot: 'Raiders', sourceUrl: 'https://www.fwsouthwestraiders.com/', sourceLabel: 'Official school or district athletics identity', verifiedAt: '2026-12-02' },
+  { slug: 'fort-worth-trimble-tech', mascot: 'Bulldogs', sourceUrl: 'https://trimbletech.fwisd.org/about-our-school/academics', sourceLabel: 'Official school or district athletics identity', verifiedAt: '2026-12-02' },
   // Batch019 third cohort, official school identities.
   { slug: 'fort-worth-chisholm-trail', mascot: 'Rangers', sourceUrl: 'https://cths.emsisd.com/', sourceLabel: 'Official school or district athletics identity', verifiedAt: '2026-12-02' },
   { slug: 'fort-worth-diamond-hill-jarvis', mascot: 'Eagles', sourceUrl: 'https://www.fwhilljarviseagles.com/', sourceLabel: 'Official school or district athletics identity', verifiedAt: '2026-12-02' },
