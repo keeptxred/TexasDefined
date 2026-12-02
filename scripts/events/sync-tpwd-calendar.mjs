@@ -35,8 +35,9 @@ export function parseTpwdCalendar(html, now = new Date()) {
     try { url = new URL(match[2].replace(/&amp;/gi, "&"), SOURCE); } catch { continue; }
     if (url.origin !== "https://tpwd.texas.gov") continue;
     const parts = url.pathname.replace(/\/$/, "").split("/").filter(Boolean);
-    if (parts.length !== 4 || parts[0] !== "calendar") continue;
-    const [ , parkKey, , date ] = parts;
+    if (parts.length < 4 || parts.length > 8 || parts[0] !== "calendar") continue;
+    const parkKey = parts[1];
+    const date = parts.at(-1);
     if (!/^[a-z0-9-]+$/.test(parkKey) || !/^\d{4}-\d{2}-\d{2}$/.test(date)) continue;
     const parsedDate = new Date(date + "T12:00:00Z");
     if (Number.isNaN(parsedDate.getTime()) || parsedDate.toISOString().slice(0, 10) !== date) continue;
