@@ -4,6 +4,7 @@ import { certifiedBatch015 } from '../ci/verified-football-b015-certificate.mjs'
 import { certifiedBatch016 } from '../ci/verified-football-b016-certificate.mjs';
 import { certifiedBatch017 } from '../ci/verified-football-b017-certificate.mjs';
 import { certifiedBatch018 } from '../ci/verified-football-b018-certificate.mjs';
+import { isBatch020Assigned } from '../ci/football-b020-source-state.mjs';
 import { isBatch019SourceImplemented, certifiedBatch019 } from '../ci/football-b019-source-state.mjs';
 
 const root = process.cwd();
@@ -3176,6 +3177,9 @@ for (const cohort of ['first','second','third','fourth','fifth']) {
     } else if(r.batch.number===19 && r.batch.state==='SOURCE_IMPLEMENTED_PENDING_PRODUCTION_PROOF'){
       if(!isBatch019SourceImplemented(r) || !certifiedBatch018(r) || !certifiedBatch017(r) || !certifiedBatch016(r))
         errors.push('Batch019 source-only implementation must preserve exact historical certificates and 25 pending rows');
+    } else if(r.batch.number===20){
+      if(!isBatch020Assigned(r)||!certifiedBatch019(r)||!certifiedBatch018(r)||!certifiedBatch017(r)||!certifiedBatch016(r)||!certifiedBatch015(r))
+        errors.push('Batch020 assignment requires exact canonical unverified roster and intact signed Batch019 and earlier certificates');
     } else if(r.batch.slugs.length!==25 || new Set(r.batch.slugs).size!==25 ||
        r.schoolRecords.filter(x=>x.status==='VERIFIED').length<280 ||
        r.batch.slugs.some(slug=>{
