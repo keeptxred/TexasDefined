@@ -14,6 +14,36 @@ export type VerifiedFootballSchoolIdentity = {
 // Verify identities classification-first (6A, then 5A through 1A); the original user-supplied seed list
 // must never control profile availability, public order, or enrichment priority.
 export const VERIFIED_FOOTBALL_SCHOOL_IDENTITIES: readonly VerifiedFootballSchoolIdentity[] = [
+  // Batch019 fifth cohort first-party identities, not a brand/photo reuse license.
+  { slug: 'fort-worth-western-hills', mascot: 'Cougars', sourceUrl: 'https://www.fwwesternhillscougars.com/', sourceLabel: 'Western Hills school Athletics officially identifies Cougars and current Blake Moilan', verifiedAt: '2026-12-01' },
+  { slug: 'fort-worth-wyatt', mascot: 'Chaparrals', sourceUrl: 'https://www.fwodwyattchaparrals.com/', sourceLabel: 'O.D. Wyatt school Athletics identifies Chaparrals and staff; Criss current-role conflict independently disclosed', verifiedAt: '2026-12-01' },
+  { slug: 'franklin', mascot: 'Lions', sourceUrl: 'https://fhs.franklinisd.net/', sourceLabel: 'Franklin ISD first-party high-school Lions identity and 1252 W FM 1644 campus', verifiedAt: '2026-12-01' },
+  { slug: 'frankston', mascot: 'Indians', sourceUrl: 'https://www.frankstonisd.net/athletics', sourceLabel: 'Frankston ISD first-party school Indians athletics and coach Paul Gould', verifiedAt: '2026-12-01' },
+  { slug: 'fredericksburg', mascot: 'Battlin\' Billies', sourceUrl: 'https://fhs.fisd.org/cteathletics-homepage/athletics', sourceLabel: 'Fredericksburg High School first-party Battlin Billies athletics and coach directory', verifiedAt: '2026-12-01' },
+  // Independently researched Batch019 fourth five school identities, first party.
+  { slug: 'fort-worth-paschal', mascot: 'Panthers', sourceUrl: 'https://www.fwpaschalpanthers.com/directory', sourceLabel: 'Paschal school Athletics official current John Killough Panthers and 2026 school directory', verifiedAt: '2026-12-01' },
+  { slug: 'fort-worth-polytechnic', mascot: 'Parrots', sourceUrl: 'https://www.fwpolyparrots.com/directory', sourceLabel: 'Polytechnic official Parrots school athletics and CJ Wilson team head coach', verifiedAt: '2026-12-01' },
+  { slug: 'fort-worth-south-hills', mascot: 'Scorpions', sourceUrl: 'https://www.fwsouthhillsscorpions.com/directory', sourceLabel: 'South Hills official school athletics Scorpions and current Mika Harp', verifiedAt: '2026-12-01' },
+  { slug: 'fort-worth-southwest', mascot: 'Raiders', sourceUrl: 'https://www.fwsouthwestraiders.com/', sourceLabel: 'Southwest official FWISD Raiders athletics and 4100 Altamesa campus', verifiedAt: '2026-12-01' },
+  { slug: 'fort-worth-trimble-tech', mascot: 'Bulldogs', sourceUrl: 'https://www.fwtrimblebulldogs.com/directory', sourceLabel: 'Trimble Tech official Bulldog athletics and head football coach MK Hamilton', verifiedAt: '2026-12-01' },
+  // Batch019 third five independently documented school mascots.
+  { slug: 'fort-worth-chisholm-trail', mascot: 'Rangers', sourceUrl: 'https://www.chisholmtrailathletics.com/directory', sourceLabel: 'EMS ISD official Chisholm Trail Rangers athletics and current Marvin Nash appointment', verifiedAt: '2026-12-01' },
+  { slug: 'fort-worth-diamond-hill-jarvis', mascot: 'Eagles', sourceUrl: 'https://www.fwhilljarviseagles.com/directory', sourceLabel: 'FWISD official Diamond Hill-Jarvis Eagles coach Irwin Garcia and school sports staff', verifiedAt: '2026-12-01' },
+  { slug: 'fort-worth-dunbar', mascot: 'Wildcats', sourceUrl: 'https://www.fwdunbarwildcats.com/directory', sourceLabel: 'FWISD official Dunbar Wildcats team athletics current Todd Lawson staff', verifiedAt: '2026-12-01' },
+  { slug: 'fort-worth-eastern-hills', mascot: 'Highlanders', sourceUrl: 'https://www.fweasternhillshighlanders.com/', sourceLabel: 'FWISD official Eastern Hills Highlanders athletics independent school identity', verifiedAt: '2026-12-01' },
+  { slug: 'fort-worth-north-side', mascot: 'Steers', sourceUrl: 'https://www.fwnorthsidesteers.com/sport/football/boys/', sourceLabel: 'FWISD school-operated North Side Steers football schedule and campus identity', verifiedAt: '2026-12-01' },
+  // Batch019 second five campus-specific identities from first-party athletics.
+  { slug: 'fort-stockton', mascot: 'Panthers', sourceUrl: 'https://fshs.fsisd.net/athletics/athletics', sourceLabel: 'Fort Stockton High official 2026 athletics Panthers, athletic director Xavier Rangel and tickets', verifiedAt: '2026-12-01' },
+  { slug: 'fort-worth-arlington-heights', mascot: 'Yellowjackets', sourceUrl: 'https://www.ahhsfootball.com/about-1', sourceLabel: 'Arlington Heights Yellowjackets official 2026 team coaching site names Curtis James and campus', verifiedAt: '2026-12-01' },
+  { slug: 'fort-worth-benbrook', mascot: 'Bobcats', sourceUrl: 'https://www.fwbenbrookbobcats.com/sport/football/boys/?tab=staff', sourceLabel: 'Benbrook High 2026 school athletics identifies Bobcats and coach Cody Slater', verifiedAt: '2026-12-01' },
+  { slug: 'fort-worth-boswell', mascot: 'Pioneers', sourceUrl: 'https://www.boswellathletics.com/sport/football/boys/?tab=news', sourceLabel: 'EMS ISD official Boswell Pioneers 2023 Weaver appointment and current sports site', verifiedAt: '2026-12-01' },
+  { slug: 'fort-worth-carter-riverside', mascot: 'Eagles', sourceUrl: 'https://www.fwcarterriversideeagles.com/directory', sourceLabel: 'FWISD Carter-Riverside Eagles current 2026 official athletics and head coach David Lara', verifiedAt: '2026-12-01' },
+  // Batch019 first five unique school identities; no trademark/photo license claimed.
+  { slug: 'fort-bend-marshall', mascot: 'Buffalos', sourceUrl: 'https://mhs.fortbendisd.gov/', sourceLabel: 'Official Thurgood Marshall High Home of the Buffs; separate 2026 Wale Okunnu coaching transition cited in individual dossier', verifiedAt: '2026-12-01' },
+  { slug: 'fort-bend-ridge-point', mascot: 'Panthers', sourceUrl: 'https://rphs.fortbendisd.gov/', sourceLabel: 'Ridge Point HS official home of the Panthers and 500 Waters Lake campus', verifiedAt: '2026-12-01' },
+  { slug: 'fort-bend-travis', mascot: 'Tigers', sourceUrl: 'https://ths.fortbendisd.gov/', sourceLabel: 'William B. Travis High School official Home of the Tigers', verifiedAt: '2026-12-01' },
+  { slug: 'fort-bend-willowridge', mascot: 'Eagles', sourceUrl: 'https://whs.fortbendisd.gov/', sourceLabel: 'Willowridge HS Home of the Eagles; NCES school campus in Fort Bend County', verifiedAt: '2026-12-01' },
+  { slug: 'fort-hancock', mascot: 'Mustangs', sourceUrl: 'https://www.fhisd.net/departments/athletics', sourceLabel: 'Fort Hancock ISD school athletics Mustangs; UIL 1A DI six-man registration', verifiedAt: '2026-12-01' },
   // Batch018: first-party campus or district athletic identities cross-checked against each independently authored school guide.
   // Mascot is not a team trademark license or proof of current scores; no claimed school-color license or photo rights.
   { slug: 'fabens', mascot: 'Wildcats', sourceUrl: 'https://www.fabensisd.net/departments/athletics/wildcats', sourceLabel: 'Fabens ISD Wildcats athletics branding', verifiedAt: '2026-11-13' },

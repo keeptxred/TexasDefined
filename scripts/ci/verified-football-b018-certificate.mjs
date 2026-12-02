@@ -34,9 +34,19 @@ export function certifiedBatch018(registry) {
   const cert=reg?.batch?.number===18?reg.batch:
     reg?.completedBatches?.find(x=>x.number===18);
   const e=cert?.technicalAcceptance,rows=reg?.schoolRecords;
+  // Future batches must retain the immutable B018 certificate without being
+  // forced back to B018's 430/0/862 *current* sitewide counts. Their own
+  // promotion gates enforce their individual verified/implemented statuses.
+  const laterActiveBatch = Number.isInteger(reg?.batch?.number) && reg.batch.number > 18;
+  const verifiedCount = rows?.filter(x=>x.status==='VERIFIED').length;
+  const implementedCount = rows?.filter(x=>x.status==='IMPLEMENTED').length;
+  const notReviewedCount = rows?.filter(x=>x.status==='NOT_REVIEWED').length;
   if(!Array.isArray(rows)||rows.length!==1292||
-     reg?.counts?.VERIFIED!==430||reg?.counts?.IMPLEMENTED!==0||
-     reg?.counts?.NOT_REVIEWED!==862||
+     reg?.counts?.VERIFIED!==verifiedCount||
+     reg?.counts?.IMPLEMENTED!==implementedCount||
+     reg?.counts?.NOT_REVIEWED!==notReviewedCount||
+     (laterActiveBatch ? verifiedCount < 430 :
+       verifiedCount!==430||implementedCount!==0||notReviewedCount!==862)||
      cert?.state!=='VERIFIED_BATCH_018_COMPLETE'||
      cert?.individuallyVerified!==25||cert?.remainingAssigned!==0||
      cert?.remainingToImplement!==0||cert?.remainingToVerify!==0||
@@ -63,11 +73,8 @@ export function certifiedBatch018(registry) {
      e?.manualAccessibilityAccepted!==false||
      e?.schoolPhotoReuseRightsAccepted!==false||
      rows.filter(x=>x.status==='VERIFIED'&&x.batch<18).length!==405||
-     rows.filter(x=>x.status==='VERIFIED').length!==430||
-     rows.filter(x=>x.status==='IMPLEMENTED').length!==0||
-     rows.filter(x=>x.status==='NOT_REVIEWED').length!==862||
      rows.filter(x=>x.batch===18).length!==25||
-     rows.some(x=>x.status==='VERIFIED'&&x.batch>18))return false;
+     (!laterActiveBatch && rows.some(x=>x.status==='VERIFIED'&&x.batch>18)))return false;
   return B018_SLUGS.every(slug=>{
     const row=rows.find(x=>x.slug===slug);
     return row?.batch===18&&row.status==='VERIFIED'&&

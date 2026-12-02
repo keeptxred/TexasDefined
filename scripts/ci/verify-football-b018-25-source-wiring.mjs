@@ -4,10 +4,21 @@ import { readFileSync } from 'node:fs';
 const read = path => readFileSync(new URL('../../' + path, import.meta.url), 'utf8');
 const registry = JSON.parse(read('docs/football-authority/REGISTRY.json'));
 const expected = ["fabens","fairfield","falfurrias","falls-city","farmersville","farwell","ferris","first-baptist-dallas","flatonia","florence","floresville","floydada","follett","forestburg","forney","forsan","fort-bend-austin","fort-bend-bush","fort-bend-christian","fort-bend-clements","fort-bend-crawford","fort-bend-dulles","fort-bend-elkins","fort-bend-hightower","fort-bend-kempner"];
-assert.equal(registry.batch.number, 18, 'Batch018 registry active');
-assert.deepEqual(registry.batch.slugs, expected, 'one stable 25-school Batch018 roster');
+// B018 must remain immutable after B019 (and future cohorts) become active.
+const archivedBatch018 = registry.batch.number === 18
+  ? registry.batch
+  : registry.completedBatches.find(batch => batch.number === 18);
+assert.ok(archivedBatch018, 'Signed Batch018 must remain present when subsequent batches start');
+assert.deepEqual(archivedBatch018.slugs, expected, 'one stable 25-school Batch018 roster');
 const graduatedB018 = certifiedBatch018(registry);
-assert.equal(registry.schoolRecords.filter(record => record.status === 'VERIFIED').length, graduatedB018 ? 430 : 405, 'protect 405 historical signed profiles and permit 25 only with Batch018 signed Chrome');
+if (registry.batch.number > 18) {
+  assert.ok(graduatedB018, 'later cohorts must preserve Batch018 signed Chrome certificate');
+  assert.ok(registry.schoolRecords.filter(record => record.status === 'VERIFIED').length >= 430,
+    'later cohorts cannot lose any of the original 430 certified profiles');
+} else {
+  assert.equal(registry.schoolRecords.filter(record => record.status === 'VERIFIED').length,
+    graduatedB018 ? 430 : 405, 'protect 405 previous certificates and permit Batch018 only with signed Chrome');
+}
 const identities = read('src/data/high-school-football/school-identities.ts');
 const identitySlugs = [...identities.matchAll(/slug:\s*['"]([^'"]+)['"]/g)].map(match => match[1]);
 assert.equal(new Set(identitySlugs).size, identitySlugs.length,

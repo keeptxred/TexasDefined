@@ -23,10 +23,39 @@ import { BATCH018_FIFTH_FIVE_COUNTY_EDGES } from '@/data/high-school-football/ba
 import { BATCH018_FOURTH_FIVE_COUNTY_EDGES } from '@/data/high-school-football/batch018-fourth-five-county-edges';
 import { BATCH018_THIRD_FIVE_COUNTY_EDGES } from '@/data/high-school-football/batch018-third-five-county-edges';
 import { BATCH018_SECOND_FIVE_COUNTY_EDGES } from '@/data/high-school-football/batch018-second-five-county-edges';
+import { BATCH019_FIRST_FIVE_COUNTY_EDGES } from '@/data/high-school-football/batch019-first-five-county-edges';
+import { BATCH019_SECOND_FIVE_COUNTY_EDGES } from '@/data/high-school-football/batch019-second-five-county-edges';
+import { BATCH019_THIRD_FIVE_COUNTY_EDGES } from '@/data/high-school-football/batch019-third-five-county-edges';
+import { BATCH019_FOURTH_FIVE_COUNTY_EDGES } from '@/data/high-school-football/batch019-fourth-five-county-edges';
+import { BATCH019_FIFTH_FIVE_COUNTY_EDGES } from '@/data/high-school-football/batch019-fifth-five-county-edges';
 import { BATCH018_FOOTBALL_COUNTY_EDGES } from '@/data/high-school-football/batch018-county-edges';
 
 // Original, school-specific source-derived visual finals; no unlicensed school photos, logos or seals.
 const FOOTBALL_SOURCE_GRAPHIC_SCHOOLS = new Set([
+  'fort-worth-western-hills', // Batch019 original source-attributed finals graphic; no school-owned imagery.
+  'fort-worth-wyatt', // Batch019 original source-attributed finals graphic; no school-owned imagery.
+  'franklin', // Batch019 original source-attributed finals graphic; no school-owned imagery.
+  'frankston', // Batch019 original source-attributed finals graphic; no school-owned imagery.
+  'fredericksburg', // Batch019 original source-attributed finals graphic; no school-owned imagery.
+  'fort-worth-paschal', // Batch019 school-specific reported score visual; third-party finals attributed.
+  'fort-worth-polytechnic', // Batch019 school-specific reported score visual; third-party finals attributed.
+  'fort-worth-south-hills', // Batch019 school-specific reported score visual; third-party finals attributed.
+  'fort-worth-southwest', // Batch019 school-specific reported score visual; third-party finals attributed.
+  'fort-worth-trimble-tech', // Batch019 school-specific reported score visual; third-party finals attributed.
+  'fort-worth-chisholm-trail', // Batch019 individual reported-season results graphic, with score attribution.
+  'fort-worth-diamond-hill-jarvis', // Batch019 individual reported-season results graphic, with score attribution.
+  'fort-worth-dunbar', // Batch019 individual reported-season results graphic, with score attribution.
+  'fort-worth-eastern-hills', // Batch019 individual reported-season results graphic, with score attribution.
+  'fort-worth-north-side', // Batch019 individual reported-season results graphic, with score attribution.
+  'fort-stockton', // Batch019 original school-specific reported-season graphics.
+  'fort-worth-arlington-heights', // Batch019 original school-specific reported-season graphics.
+  'fort-worth-benbrook', // Batch019 original school-specific reported-season graphics.
+  'fort-worth-boswell', // Batch019 original school-specific reported-season graphics.
+  'fort-worth-carter-riverside', // Batch019 original school-specific reported-season graphics.
+  'fort-bend-marshall', // Batch019 original source-derived game-result artwork, not school marks.
+  'fort-bend-ridge-point', // Batch019 original source-derived game-result artwork, not school marks.
+  'fort-bend-travis', // Batch019 original source-derived game-result artwork, not school marks.
+  'fort-bend-willowridge', // Batch019 original source-derived game-result artwork, not school marks.
   'clint-mountain-view', // Oct 27 source snapshot of eight specific 2026 football finals through Oct 23.
   'clarksville', // October 24 dated Big Sandy district final, no invented full-season graphic.
   'cleburne', // Eight first-party 2026 Cleburne game finals through Oct 23.
@@ -199,6 +228,11 @@ function Page() {
   const researchedCampusCounty: Record<string, string> = {
     ...Object.fromEntries(BATCH016_FOOTBALL_COUNTY_EDGES.map(({ slug, county }) => [slug, county])), // shared B016 school-campus county edges
     ...Object.fromEntries(BATCH017_FOOTBALL_COUNTY_EDGES.map(({ slug, county }) => [slug, county])), // shared B017 school-campus county edges
+    ...Object.fromEntries(BATCH019_FIFTH_FIVE_COUNTY_EDGES.map(({ slug, county }) => [slug, county])),
+    ...Object.fromEntries(BATCH019_FOURTH_FIVE_COUNTY_EDGES.map(({ slug, county }) => [slug, county])),
+    ...Object.fromEntries(BATCH019_THIRD_FIVE_COUNTY_EDGES.map(({ slug, county }) => [slug, county])),
+    ...Object.fromEntries(BATCH019_SECOND_FIVE_COUNTY_EDGES.map(({ slug, county }) => [slug, county])),
+    ...Object.fromEntries(BATCH019_FIRST_FIVE_COUNTY_EDGES.map(({ slug, county }) => [slug, county])), // Batch019 individually verified physical campuses
     ...Object.fromEntries(BATCH018_FOOTBALL_COUNTY_EDGES.map(({ slug, county }) => [slug, county])),
     ...Object.fromEntries(BATCH018_THIRD_FIVE_COUNTY_EDGES.map(({ slug, county }) => [slug, county])),
     ...Object.fromEntries(BATCH018_FOURTH_FIVE_COUNTY_EDGES.map(({ slug, county }) => [slug, county])),
