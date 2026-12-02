@@ -1,3 +1,4 @@
+import { batch019HistoricalView } from './football-b019-source-state.mjs';
 import assert from 'node:assert/strict';
 import { certifiedBatch016 } from './verified-football-b016-certificate.mjs';
 import { certifiedBatch017 } from './verified-football-b017-certificate.mjs';
@@ -12,7 +13,7 @@ const expected=[
 'el-paso-bowie','el-paso-burges','el-paso-chapin','el-paso-coronado','el-paso-del-valle'];
 assert.equal(new Set(expected).size,25);
 const loader=read('src/data/high-school-football/football-program-profile.server.ts');
-const registry=JSON.parse(read('docs/football-authority/REGISTRY.json'));
+const registry=batch019HistoricalView(JSON.parse(read('docs/football-authority/REGISTRY.json')));
 const records=new Map(registry.schoolRecords.map(row=>[row.slug,row]));
 const graduated=certifiedBatch016(registry);
 for(const slug of expected)assert.equal(records.get(slug)?.status,graduated?'VERIFIED':'NOT_REVIEWED',slug+' must not be prematurely certified');

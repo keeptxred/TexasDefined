@@ -1,30 +1,44 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {B019_SLUGS,isBatch019SourceImplemented,batch019HistoricalView} from './football-b019-source-state.mjs';
+import {B019_SLUGS,isBatch019SourceImplemented,batch019HistoricalView,certifiedBatch019} from './football-b019-source-state.mjs';
 import {certifiedBatch018} from './verified-football-b018-certificate.mjs';
 import {certifiedBatch017} from './verified-football-b017-certificate.mjs';
 import {certifiedBatch016} from './verified-football-b016-certificate.mjs';
 import {validateLedger} from '../data/check-football-authority-official-sources.mjs';
 const read=p=>readFileSync(new URL('../../'+p,import.meta.url),'utf8');
 const reg=JSON.parse(read('docs/football-authority/REGISTRY.json'));
-assert.ok(isBatch019SourceImplemented(reg),'Require exact 25 source IMPLEMENTED rows, no new VERIFIED');
+const graduated=certifiedBatch019(reg);
+assert.ok(isBatch019SourceImplemented(reg)||graduated,'Require exact source state or immutable signed Batch019 certification');
 assert.ok(certifiedBatch018(reg)&&certifiedBatch017(reg)&&certifiedBatch016(reg),'Preserve exact previous signed certificates');
-for(const mutate of [
+for(const mutate of (graduated?[
+  r=>{r.schoolRecords.find(x=>x.batch===19).status='IMPLEMENTED'},
+  r=>{r.schoolRecords.find(x=>x.batch===19).actualProductionVerified=false},
+  r=>{r.schoolRecords.find(x=>x.batch===19).technicalBrowserRun=1},
+  r=>{r.batch.technicalAcceptance.schoolCasesPassed=74},
+  r=>{r.batch.technicalAcceptance.closingWorkerVersion='wrong'},
+  r=>{r.batch.technicalAcceptance.googleSitemapEligible=25},
+  r=>{r.batch.technicalAcceptance.artifactSha256='wrong'},
+  r=>{r.batch.slugs[0]=r.batch.slugs[1]},
+  r=>{r.counts.VERIFIED=454},
+  r=>{r.schoolRecords.find(x=>x.batch===19).schoolPhotoReuseRightsAccepted=true}
+]:[
   r=>{r.schoolRecords.find(x=>x.batch===19).status='VERIFIED'},
   r=>{r.schoolRecords.find(x=>x.batch===19).actualProductionVerified=true},
   r=>{r.schoolRecords.find(x=>x.batch===19).technicalBrowserRun=1},
   r=>{r.batch.slugs[0]=r.batch.slugs[1]},
   r=>{r.counts.IMPLEMENTED=24},
   r=>{r.schoolRecords.find(x=>x.batch===19).schoolPhotoReuseRightsAccepted=true}
-]) {
+])) {
   const invalid=structuredClone(reg);mutate(invalid);
   assert.equal(isBatch019SourceImplemented(invalid),false,'Invalid source state must fail');
+  assert.equal(certifiedBatch019(invalid),false,'Invalid certification must fail');
   assert.equal(batch019HistoricalView(invalid),invalid,'Invalid state must never be hidden from historical certificate');
 }
 const historical=batch019HistoricalView(reg);
 assert.equal(historical.schoolRecords.filter(x=>x.status==='VERIFIED').length,430);
 assert.equal(historical.schoolRecords.filter(x=>x.status==='NOT_REVIEWED').length,862);
-assert.equal(reg.schoolRecords.filter(x=>x.status==='IMPLEMENTED').length,25);
+assert.equal(reg.schoolRecords.filter(x=>x.status==='IMPLEMENTED').length,graduated?0:25);
+assert.equal(reg.schoolRecords.filter(x=>x.status==='VERIFIED').length,graduated?455:430);
 const groups=['first','second','third','fourth','fifth'];
 const slugs=[],paragraphs=[],questions=[],titles=[],sourceEdges=[];
 const identities=read('src/data/high-school-football/school-identities.ts');
@@ -71,4 +85,4 @@ assert.ok(monitor.includes("43 12 * * 2")&&monitor.includes("23 12 * 8-12 6"),'P
 const google=JSON.parse(read('src/data/high-school-football/google-index-eligibility.generated.json'));
 assert.equal(B019_SLUGS.filter(s=>google.teamIndexableSlugs.includes(s)).length,20);
 assert.deepEqual(B019_SLUGS.filter(s=>!google.teamIndexableSlugs.includes(s)),['fort-hancock','fort-worth-north-side','fort-worth-western-hills','frankston','fredericksburg']);
-console.log('PASS exact 25 Batch019 source guides, 125 independent overview paragraphs, 150 FAQs, 25 county edges and refresh coverage; 430 historical certifications retained; 0 new production certifications.');
+console.log('PASS exact 25 Batch019 source guides, 125 independent overview paragraphs, 150 FAQs, 25 county edges and refresh coverage; 430 historical certifications retained; only exact signed evidence permits 25 new certifications.');

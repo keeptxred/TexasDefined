@@ -4,7 +4,7 @@ import { certifiedBatch015 } from '../ci/verified-football-b015-certificate.mjs'
 import { certifiedBatch016 } from '../ci/verified-football-b016-certificate.mjs';
 import { certifiedBatch017 } from '../ci/verified-football-b017-certificate.mjs';
 import { certifiedBatch018 } from '../ci/verified-football-b018-certificate.mjs';
-import { isBatch019SourceImplemented } from '../ci/football-b019-source-state.mjs';
+import { isBatch019SourceImplemented, certifiedBatch019 } from '../ci/football-b019-source-state.mjs';
 
 const root = process.cwd();
 const read = (file) => fs.readFileSync(path.join(root, file), 'utf8');
@@ -3170,6 +3170,9 @@ for (const cohort of ['first','second','third','fourth','fifth']) {
       // authored profile or an outdated Worker certify 25 new schools.
       if(!certifiedBatch018(r) || !certifiedBatch017(r) || !certifiedBatch016(r))
         errors.push('Batch018 graduation requires its own exact signed 75 viewport + 25 county + closing Worker identity, preserving all 405 historical certificates');
+    } else if(r.batch.number===19 && r.batch.state==='VERIFIED_BATCH_019_COMPLETE'){
+      if(!certifiedBatch019(r) || !certifiedBatch018(r) || !certifiedBatch017(r) || !certifiedBatch016(r) || !certifiedBatch015(r))
+        errors.push('Batch019 graduation requires its own signed 75/25 Chrome, 25 Googlebot checks, 20/5 sitemap and all historical certificates');
     } else if(r.batch.number===19 && r.batch.state==='SOURCE_IMPLEMENTED_PENDING_PRODUCTION_PROOF'){
       if(!isBatch019SourceImplemented(r) || !certifiedBatch018(r) || !certifiedBatch017(r) || !certifiedBatch016(r))
         errors.push('Batch019 source-only implementation must preserve exact historical certificates and 25 pending rows');

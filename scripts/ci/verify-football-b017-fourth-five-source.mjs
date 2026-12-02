@@ -1,9 +1,10 @@
+import { batch019HistoricalView } from './football-b019-source-state.mjs';
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
 import { certifiedBatch017 } from './verified-football-b017-certificate.mjs';
 import { certifiedBatch018 } from './verified-football-b018-certificate.mjs';
 const read=p=>fs.readFileSync(p,'utf8');
-const reg=JSON.parse(read('docs/football-authority/REGISTRY.json'));
+const reg=batch019HistoricalView(JSON.parse(read('docs/football-authority/REGISTRY.json')));
 // A graduated cohort remains immutable after the next batch is assigned.
 const historicalBatch017=reg.batch?.number===17?reg.batch:reg.completedBatches?.find(batch=>batch.number===17);
 assert.ok(historicalBatch017,'Signed Batch017 historical certificate must be retained');
