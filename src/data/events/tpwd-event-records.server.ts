@@ -1,6 +1,7 @@
 import catalog from "../generated/tpwd-events.json";
 import { preservedExploreDestinations } from "../destination-preserved-catalog";
 import { matchesTpwdPark, texasLocalDate } from "../tpwd-calendar";
+import { tpwdProgramPageUrl } from "../tpwd-calendar-url";
 import type { TexasEventRecord } from "./texas-event-record";
 
 type TpwdItem = { title: string; startDate: string; parkKey: string; officialUrl: string };
@@ -28,7 +29,8 @@ export function loadTpwdEventRecordsServer(now = new Date()): TexasEventRecord[]
   const result: TexasEventRecord[] = [];
   for (const item of catalog.events as TpwdItem[]) {
     if (!/^\d{4}-\d{2}-\d{2}$/.test(item.startDate) || item.startDate < today) continue;
-    if (!/^https:\/\/tpwd\.texas\.gov\/calendar\/[a-z0-9-]+\/[^/?#]+\/20\d{2}-\d{2}-\d{2}$/.test(item.officialUrl)) continue;
+    const officialProgramUrl = tpwdProgramPageUrl(item.officialUrl);
+    if (!officialProgramUrl) continue;
     const park = matchPark(item.parkKey);
     if (!park) continue;
     const countyName = park.county?.replace(/\s+County$/i, "");
@@ -50,7 +52,7 @@ export function loadTpwdEventRecordsServer(now = new Date()): TexasEventRecord[]
       region: park.region,
       category: /histor|heritage|archaeolog|archeolog|culture|craft|art/i.test(item.title) ? "culture"
         : /yoga|bike|cycling|race|run\b/i.test(item.title) ? "sport" : "seasonal",
-      officialEventUrl: item.officialUrl,
+      officialEventUrl: officialProgramUrl,
       status: "scheduled",
       lastVerifiedAt: catalog.generatedAt,
       lastUpdatedAt: catalog.generatedAt,

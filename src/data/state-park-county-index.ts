@@ -24,6 +24,7 @@ export function getCountyStateParkLinks(countySlug: string) {
     slug: park.slug,
     name: park.name,
     summary: park.summary,
+    officialUrl: park.officialUrl,
   }])).values()].sort((a, b) => a.name.localeCompare(b.name));
 }
 
@@ -36,7 +37,7 @@ export function getCityStateParkLinks(citySlug: string) {
     .filter((park) => isTexasStateParkDestination(park)
       && isPrimaryTripPlannerDestination(park)
       && isSeoReadyDestination(park));
-  return [...new Map(matches.map((park) => [park.slug, { slug: park.slug, name: park.name, summary: park.summary }])).values()]
+  return [...new Map(matches.map((park) => [park.slug, { slug: park.slug, name: park.name, summary: park.summary, officialUrl: park.officialUrl }])).values()]
     .sort((a, b) => a.name.localeCompare(b.name))
     .slice(0, 8);
 }

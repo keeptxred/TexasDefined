@@ -93,3 +93,17 @@ Event images may render only when item-level reuse rights are verified. `officia
 - An optional exact start date on /explore/trip-planner calculates each itinerary day's date and displays only matching official TPWD programs at park stops on that specific day. Choosing a travel month without an exact start date never implies an event is scheduled.
 - The TPWD discovery sync must not block unrelated annual-event or Ticketmaster source refreshes if its publisher site becomes unreachable; the workflow emits an explicit warning and retains the previous TPWD inventory. TPWD records expire automatically after seven days without a successful refresh, and out-of-window occurrences are not shown.
 - PR validation runs TPWD parser regression tests, including non-keyword visitor programs and exclusion criteria; the standard protected merge gate and deployment workflow apply. Do not infer successful source ingestion from code being merged; verify the first data-refresh PR and live park-calendar surfaces.
+
+## TPWD local discovery completion — December 2026
+
+- The existing statewide /events calendar retains the TPWD-only filter and per-occurrence official outbound links; the exact-date trip planner already surfaces matching activities on planned park days.
+- Local city and county entity pages now reuse their existing verified state-park links and may display up to six source-linked, upcoming ranger programs across those parks. This does not create a separate city/county event page or thin event SEO leaf. Recurring occurrences share a title-based local grouping and link to the earliest upcoming occurrence's first-party details.
+- Only official park identities already verified by the state-park county/city index are eligible. No city is inferred from a ZIP code or nearby driving distance; no arbitrary events are assigned to a county without that park's verified association.
+- The local event component is lazy loaded, so city and county pages with no applicable parks do not require the complete TPWD snapshot in their initial page bundle. Freshness (seven-day limit), date validity and park-unit identity are enforced by the shared TPWD calendar reader.
+- The existing Events system verifier now checks the local component link contract, source-list schema, deduplication, and indexed park URLs; automated refresh keeps its existing daily PR workflow and protected merge/deploy path.
+
+### TPWD official-detail URL correction — December 1, 2026
+
+- Verified that `/calendar/estero-llano-grande/bird-walk/2026-12-02` returns a 404 while TPWD's primary `/calendar/estero-llano-grande/bird-walk` page renders the official recurring program and its event dates. Other official dated URLs vary in reachability. Treat the source's dated URL as a **stable internal occurrence identifier only**, not an assumed reliable outbound link.
+- Shared `tpwdProgramPageUrl` validates the TPWD host, source path and calendar date, and returns the program's official undated detail page. All statewide, park, local city/county and date-specific itinerary links use that program URL. Dates still come directly from the daily first-party calendar snapshot; there is no date inference.
+- The Events workflow tests both the recurring broken-link case and URL normalization across all consumer projections. No TPWD descriptions, images or unauthorised page reproductions are introduced.

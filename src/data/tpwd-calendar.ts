@@ -1,5 +1,6 @@
 import tpwdCalendar from "./generated/tpwd-events.json";
 import type { Destination } from "./types";
+import { tpwdProgramPageUrl } from "./tpwd-calendar-url";
 
 export interface TpwdCalendarActivity {
   title: string;
@@ -47,6 +48,8 @@ export function getTpwdActivitiesForDestination(
       && event.startDate >= today
       && matchesTpwdPark(destination, event.parkKey)
       && /^https:\/\/tpwd\.texas\.gov\/calendar\/[a-z0-9-]+\/[^/?#]+\/\d{4}-\d{2}-\d{2}$/.test(event.officialUrl))
+    .map(event => ({ ...event, officialUrl: tpwdProgramPageUrl(event.officialUrl) ?? "" }))
+    .filter(event => Boolean(event.officialUrl))
     .sort((a, b) => a.startDate.localeCompare(b.startDate) || a.title.localeCompare(b.title))
     .slice(0, Math.min(Math.max(options.limit ?? 24, 1), 250));
 }
