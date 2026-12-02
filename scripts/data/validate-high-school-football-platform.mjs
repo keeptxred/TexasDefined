@@ -4,6 +4,7 @@ import { certifiedBatch015 } from '../ci/verified-football-b015-certificate.mjs'
 import { certifiedBatch016 } from '../ci/verified-football-b016-certificate.mjs';
 import { certifiedBatch017 } from '../ci/verified-football-b017-certificate.mjs';
 import { certifiedBatch018 } from '../ci/verified-football-b018-certificate.mjs';
+import { isBatch019SourceImplemented } from '../ci/football-b019-source-state.mjs';
 
 const root = process.cwd();
 const read = (file) => fs.readFileSync(path.join(root, file), 'utf8');
@@ -596,7 +597,7 @@ const footballTeamSeasonOverlay = read(footballTeamSeasonOverlayPath);
     "slug: 'mansfield-summit'",
     "slug: 'midlothian'",
     "slug: 'weatherford'",
-    "slug: 'ft-worth-boswell'",
+    "slug: 'fort-worth-boswell'",
     "slug: 'keller'",
     "slug: 'keller-central'",
     "slug: 'keller-timber-creek'",
@@ -656,7 +657,7 @@ const footballTeamSeasonOverlay = read(footballTeamSeasonOverlayPath);
     "slug: 'tyler-legacy'",
     "slug: 'crowley'",
     "slug: 'mansfield'",
-    "slug: 'ft-worth-boswell'",
+    "slug: 'fort-worth-boswell'",
     "slug: 'longview'",
     "slug: 'dallas-skyline'",
     "slug: 'mansfield-lake-ridge'",
@@ -679,7 +680,8 @@ const footballTeamSeasonOverlay = read(footballTeamSeasonOverlayPath);
     errors.push(`Football school identity data fell below 185 verified canonical UIL profiles; found ${verifiedFootballIdentityCount}.`);
   }
 
-  const obsoleteIdentitySlugs = ["fort-worth-boswell","hebron","flower-mound-marcus","plano-senior","north-shore","ce-king","south-oak-cliff","desoto","randle","lake-travis","westlake","smithson-valley","summer-creek","atascocita","pleasant-grove","harker-heights","mt-pleasant","walnut-grove","richland","west-plains"];
+  // UIL displayUilSchoolName expands Ft Worth to Fort Worth before deriving canonical slugs.
+  const obsoleteIdentitySlugs = ["ft-worth-boswell","hebron","flower-mound-marcus","plano-senior","north-shore","ce-king","south-oak-cliff","desoto","randle","lake-travis","westlake","smithson-valley","summer-creek","atascocita","pleasant-grove","harker-heights","mt-pleasant","walnut-grove","richland","west-plains"];
   for (const slug of obsoleteIdentitySlugs) {
     if (schoolIdentities.includes(`slug: '${slug}'`)) {
       errors.push(`Football school identity data must use the canonical UIL slug instead of legacy alias: ${slug}.`);
@@ -3168,6 +3170,9 @@ for (const cohort of ['first','second','third','fourth','fifth']) {
       // authored profile or an outdated Worker certify 25 new schools.
       if(!certifiedBatch018(r) || !certifiedBatch017(r) || !certifiedBatch016(r))
         errors.push('Batch018 graduation requires its own exact signed 75 viewport + 25 county + closing Worker identity, preserving all 405 historical certificates');
+    } else if(r.batch.number===19 && r.batch.state==='SOURCE_IMPLEMENTED_PENDING_PRODUCTION_PROOF'){
+      if(!isBatch019SourceImplemented(r) || !certifiedBatch018(r) || !certifiedBatch017(r) || !certifiedBatch016(r))
+        errors.push('Batch019 source-only implementation must preserve exact historical certificates and 25 pending rows');
     } else if(r.batch.slugs.length!==25 || new Set(r.batch.slugs).size!==25 ||
        r.schoolRecords.filter(x=>x.status==='VERIFIED').length<280 ||
        r.batch.slugs.some(slug=>{

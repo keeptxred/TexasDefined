@@ -38,13 +38,18 @@
       "highschool.farmersvilleisd.net",
       "judsonhs.judsonisd.org",
       "khs.fortbendisd.gov",
+      "mhs.fortbendisd.gov",
       "mvhs.clintweb.net",
       "orhs.conroeisd.net",
       "phs.comalisd.org",
       "realignment.uiltexas.org",
+      "rphs.fortbendisd.gov",
       "svhs.comalisd.org",
+      "ths.fortbendisd.gov",
       "tigersjags.fisd.us",
       "twhs.conroeisd.net",
+      "whs.fortbendisd.gov",
+      "www.boswellathletics.com",
       "www.ccity.esc14.net",
       "www.centerisd.org",
       "www.centerville.k12.tx.us",
@@ -55,6 +60,7 @@
       "www.childressisd.net",
       "www.chiltonisd.org",
       "www.chinaspringisd.net",
+      "www.chisholmtrailathletics.com",
       "www.christovalisd.org",
       "www.ciscoisd.net",
       "www.cisd-tx.net",
@@ -79,6 +85,8 @@
       "www.fairfieldeagles.net",
       "www.farwellschools.org",
       "www.fcisd.net",
+      "www.fhisd.net",
+      "www.fisd.org",
       "www.flatoniaisd.net",
       "www.florenceisd.net",
       "www.floydadaisd.esc17.net",
@@ -86,7 +94,24 @@
       "www.forestburgisd.net",
       "www.forsan.esc18.net",
       "www.fortbendchristian.org",
+      "www.franklinisd.net",
+      "www.frankstonisd.net",
       "www.friscoisd.org",
+      "www.fsisd.net",
+      "www.fwarlingtonheightsyellowjackets.com",
+      "www.fwbenbrookbobcats.com",
+      "www.fwcarterriversideeagles.com",
+      "www.fwdunbarwildcats.com",
+      "www.fweasternhillshighlanders.com",
+      "www.fwhilljarviseagles.com",
+      "www.fwnorthsidesteers.com",
+      "www.fwodwyattchaparrals.com",
+      "www.fwpaschalpanthers.com",
+      "www.fwpolyparrots.com",
+      "www.fwsouthhillsscorpions.com",
+      "www.fwsouthwestraiders.com",
+      "www.fwtrimblebulldogs.com",
+      "www.fwwesternhillscougars.com",
       "www.jacketnationathletics.com",
       "www.sa-ccs.org",
       "www.scucisd.org",
@@ -705,6 +730,181 @@
       "slug": "fort-bend-kempner",
       "url": "https://khs.fortbendisd.gov/",
       "reviewAfter": "2027-01-29",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "fort-bend-marshall",
+      "url": "https://mhs.fortbendisd.gov/athletics",
+      "reviewAfter": "2027-03-02",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "fort-bend-ridge-point",
+      "url": "https://rphs.fortbendisd.gov/rphs-athletics",
+      "reviewAfter": "2027-03-02",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "fort-bend-travis",
+      "url": "https://ths.fortbendisd.gov/athletics/football",
+      "reviewAfter": "2027-03-02",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "fort-bend-willowridge",
+      "url": "https://whs.fortbendisd.gov/athletics",
+      "reviewAfter": "2027-03-02",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "fort-hancock",
+      "url": "https://www.fhisd.net/departments/athletics",
+      "reviewAfter": "2027-03-02",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "fort-stockton",
+      "url": "https://www.fsisd.net/departments/departments/athletics-home",
+      "reviewAfter": "2027-03-02",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "fort-worth-arlington-heights",
+      "url": "https://www.fwarlingtonheightsyellowjackets.com/sport/football/boys/",
+      "reviewAfter": "2027-03-02",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "fort-worth-benbrook",
+      "url": "https://www.fwbenbrookbobcats.com/sport/football/boys/?tab=schedule",
+      "reviewAfter": "2027-03-02",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "fort-worth-boswell",
+      "url": "https://www.boswellathletics.com/sport/football/boys/?tab=schedule",
+      "reviewAfter": "2027-03-02",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "fort-worth-carter-riverside",
+      "url": "https://www.fwcarterriversideeagles.com/",
+      "reviewAfter": "2027-03-02",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "fort-worth-chisholm-trail",
+      "url": "https://www.chisholmtrailathletics.com/sport/football/boys/?tab=schedule",
+      "reviewAfter": "2027-03-02",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "fort-worth-diamond-hill-jarvis",
+      "url": "https://www.fwhilljarviseagles.com/sport/football/boys/?tab=schedule",
+      "reviewAfter": "2027-03-02",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "fort-worth-dunbar",
+      "url": "https://www.fwdunbarwildcats.com/sport/football/boys/?tab=schedule",
+      "reviewAfter": "2027-03-02",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "fort-worth-eastern-hills",
+      "url": "https://www.fweasternhillshighlanders.com/sport/football/boys/",
+      "reviewAfter": "2027-03-02",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "fort-worth-north-side",
+      "url": "https://www.fwnorthsidesteers.com/sport/football/boys/",
+      "reviewAfter": "2027-03-02",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "fort-worth-paschal",
+      "url": "https://www.fwpaschalpanthers.com/sport/football/boys/",
+      "reviewAfter": "2027-03-02",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "fort-worth-polytechnic",
+      "url": "https://www.fwpolyparrots.com/sport/football/boys/?tab=schedule",
+      "reviewAfter": "2027-03-02",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "fort-worth-south-hills",
+      "url": "https://www.fwsouthhillsscorpions.com/sport/football/boys/?tab=schedule",
+      "reviewAfter": "2027-03-02",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "fort-worth-southwest",
+      "url": "https://www.fwsouthwestraiders.com/sport/football/boys/",
+      "reviewAfter": "2027-03-02",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "fort-worth-trimble-tech",
+      "url": "https://www.fwtrimblebulldogs.com/sport/football/boys/?tab=schedule",
+      "reviewAfter": "2027-03-02",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "fort-worth-western-hills",
+      "url": "https://www.fwwesternhillscougars.com/sport/football/boys/",
+      "reviewAfter": "2027-03-02",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "fort-worth-wyatt",
+      "url": "https://www.fwodwyattchaparrals.com/sport/football/boys/",
+      "reviewAfter": "2027-03-02",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "franklin",
+      "url": "https://www.franklinisd.net/259294_2",
+      "reviewAfter": "2027-03-02",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "frankston",
+      "url": "https://www.frankstonisd.net/athletics",
+      "reviewAfter": "2027-03-02",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "fredericksburg",
+      "url": "https://www.fisd.org/our-district/departments/athletics-homepage",
+      "reviewAfter": "2027-03-02",
       "contentFingerprint": null,
       "lastObservedAt": null
     }

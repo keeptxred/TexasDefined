@@ -1,3 +1,4 @@
+import { batch019HistoricalView } from './football-b019-source-state.mjs';
 import { certifiedBatch017 } from './verified-football-b017-certificate.mjs';
 import { certifiedBatch018 } from './verified-football-b018-certificate.mjs';
 // Read-only certificate guard: never promote a school or infer human review.
@@ -20,6 +21,7 @@ const SIGNED = Object.freeze({
   cloudflareDeploymentId: '6c12efe6-796f-47ac-a67b-15e344d3cd12',
 });
 export function certifiedBatch015(registry) {
+  registry=batch019HistoricalView(registry);
   const cert = registry.batch?.number === 15 ? registry.batch : registry.completedBatches?.find(c => c.number === 15);
   const e = cert?.technicalAcceptance;
   if (cert?.state !== 'VERIFIED_BATCH_015_COMPLETE' || cert?.individuallyVerified !== 25 ||

@@ -1,3 +1,4 @@
+import { batch019HistoricalView } from './football-b019-source-state.mjs';
 // Fail-closed, immutable Batch018 technical certificate. Values are filled only
 // from independently downloaded SHA256-verified run #44558030204, signed source/Worker, 75/25
 // Chrome artifact, plus 25 Googlebot policies and 16/9 Google/Bing sitemap split.
@@ -22,6 +23,7 @@ export const B018_SIGNED = Object.freeze({
   closingWorkerVersion: 'b5e3bfbf-cebb-4e4b-9007-00806216f6a5',
 });
 export function certifiedBatch018(registry) {
+  registry=batch019HistoricalView(registry);
   const signed=B018_SIGNED;
   if(!Number.isSafeInteger(signed.runId)||signed.runId<=0||
      !Number.isSafeInteger(signed.artifactId)||signed.artifactId<=0||

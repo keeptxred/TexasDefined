@@ -1,3 +1,7 @@
+## December 2, 2026 — Batch019 proposed refresh expansion
+
+The existing Tuesday/Saturday official-source rotation enrolls exactly 25 new school-owned athletics endpoints from Batch019, bringing the inventory from 87 to 112. Each has a March 2, 2027 quarterly editorial review deadline. The 25-source cap, persistent cursor, HTTPS domain allowlist, fingerprint history and failure reporting are unchanged; five completed runs cover all 112 endpoints. No new duplicate cron or unlicensed score feed. Score-bearing pages remain governed separately by the existing statewide next-day research inventory; a history-only guide does not become stale simply because it contains dated historical results. This is scheduled source coverage, not a claim that all new URLs have already been probed or current-season results verified.
+
 # Football authority official-source rotation (GitHub owned)
 
 **Checkpoint: October 29, 2026.** This is a bounded school/UIL source-change watcher, **not** a public scoreboard feed, licensed MaxPreps API, player-image acquisition system or automatic coaching fact publisher. The original official-source watcher predates this rotation.

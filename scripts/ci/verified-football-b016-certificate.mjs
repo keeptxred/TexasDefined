@@ -1,3 +1,4 @@
+import { batch019HistoricalView } from './football-b019-source-state.mjs';
 import { certifiedBatch017 } from './verified-football-b017-certificate.mjs';
 import { certifiedBatch018 } from './verified-football-b018-certificate.mjs';
 // Fail-closed Batch016 graduation contract. Fill immutable identities ONLY
@@ -15,6 +16,7 @@ const SIGNED=Object.freeze({
   runId:42973704827, artifactId:13834158441, sourceSha:'14047a3934631991008361e77cd68401be493138', worker:'71fbb9a5-0dba-403a-abce-20c76dc20f8d', ledgerId:7703563654, cloudflareDeploymentId:'ce0ba0e5-4680-46e4-a6b7-acdb087d8b78',
 });
 export function certifiedBatch016(registry) {
+  registry=batch019HistoricalView(registry);
   if (!SIGNED.runId || !SIGNED.artifactId || !SIGNED.ledgerId ||
       !/^[a-f0-9]{40}$/.test(SIGNED.sourceSha) ||
       !/^[a-f0-9-]{36}$/.test(SIGNED.worker) ||

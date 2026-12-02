@@ -14,6 +14,35 @@ export type VerifiedFootballSchoolIdentity = {
 // Verify identities classification-first (6A, then 5A through 1A); the original user-supplied seed list
 // must never control profile availability, public order, or enrichment priority.
 export const VERIFIED_FOOTBALL_SCHOOL_IDENTITIES: readonly VerifiedFootballSchoolIdentity[] = [
+  // Batch019 final cohort, official school identities.
+  { slug: 'fort-worth-western-hills', mascot: "Cougars", sourceUrl: 'https://www.fwwesternhillscougars.com/', sourceLabel: 'Official school, district or UIL athletics identity', verifiedAt: '2026-12-02' },
+  { slug: 'fort-worth-wyatt', mascot: "Chaparrals", sourceUrl: 'https://odwyatt.fwisd.org/about-our-school', sourceLabel: 'Official school, district or UIL athletics identity', verifiedAt: '2026-12-02' },
+  { slug: 'franklin', mascot: "Lions", sourceUrl: 'https://www.uiltexas.org/football/state-team/franklin-2022-2023-football', sourceLabel: 'Official school, district or UIL athletics identity', verifiedAt: '2026-12-02' },
+  { slug: 'frankston', mascot: "Indians", sourceUrl: 'https://www.frankstonisd.net/athletics', sourceLabel: 'Official school, district or UIL athletics identity', verifiedAt: '2026-12-02' },
+  { slug: 'fredericksburg', mascot: "Battlin' Billies", sourceUrl: 'https://www.fisd.org/community-resources', sourceLabel: 'Official school, district or UIL athletics identity', verifiedAt: '2026-12-02' },
+  // Batch019 fourth cohort, official school identities.
+  { slug: 'fort-worth-paschal', mascot: 'Panthers', sourceUrl: 'https://www.fwpaschalpanthers.com/', sourceLabel: 'Official school or district athletics identity', verifiedAt: '2026-12-02' },
+  { slug: 'fort-worth-polytechnic', mascot: 'Parrots', sourceUrl: 'https://www.fwpolyparrots.com/', sourceLabel: 'Official school or district athletics identity', verifiedAt: '2026-12-02' },
+  { slug: 'fort-worth-south-hills', mascot: 'Scorpions', sourceUrl: 'https://www.fwsouthhillsscorpions.com/', sourceLabel: 'Official school or district athletics identity', verifiedAt: '2026-12-02' },
+  { slug: 'fort-worth-southwest', mascot: 'Raiders', sourceUrl: 'https://www.fwsouthwestraiders.com/', sourceLabel: 'Official school or district athletics identity', verifiedAt: '2026-12-02' },
+  { slug: 'fort-worth-trimble-tech', mascot: 'Bulldogs', sourceUrl: 'https://trimbletech.fwisd.org/about-our-school/academics', sourceLabel: 'Official school or district athletics identity', verifiedAt: '2026-12-02' },
+  // Batch019 third cohort, official school identities.
+  { slug: 'fort-worth-chisholm-trail', mascot: 'Rangers', sourceUrl: 'https://cths.emsisd.com/', sourceLabel: 'Official school or district athletics identity', verifiedAt: '2026-12-02' },
+  { slug: 'fort-worth-diamond-hill-jarvis', mascot: 'Eagles', sourceUrl: 'https://www.fwhilljarviseagles.com/', sourceLabel: 'Official school or district athletics identity', verifiedAt: '2026-12-02' },
+  { slug: 'fort-worth-dunbar', mascot: 'Wildcats', sourceUrl: 'https://www.fwdunbarwildcats.com/', sourceLabel: 'Official school or district athletics identity', verifiedAt: '2026-12-02' },
+  { slug: 'fort-worth-eastern-hills', mascot: 'Highlanders', sourceUrl: 'https://easternhills.fwisd.org/about-our-school', sourceLabel: 'Official school or district athletics identity', verifiedAt: '2026-12-02' },
+  { slug: 'fort-worth-north-side', mascot: 'Steers', sourceUrl: 'https://northside.fwisd.org/about-our-school/school-story/history', sourceLabel: 'Official school or district athletics identity', verifiedAt: '2026-12-02' },
+  // Batch019 second cohort, official school identities.
+  { slug: 'fort-stockton', mascot: 'Panthers', sourceUrl: 'https://www.ftstocktonathletics.com/', sourceLabel: 'Official school or district athletics identity', verifiedAt: '2026-12-02' },
+  { slug: 'fort-worth-arlington-heights', mascot: 'Yellowjackets', sourceUrl: 'https://www.fwarlingtonheightsyellowjackets.com/sport/football/boys/', sourceLabel: 'Official school or district athletics identity', verifiedAt: '2026-12-02' },
+  { slug: 'fort-worth-benbrook', mascot: 'Bobcats', sourceUrl: 'https://www.fwbenbrookbobcats.com/', sourceLabel: 'Official school or district athletics identity', verifiedAt: '2026-12-02' },
+  { slug: 'fort-worth-carter-riverside', mascot: 'Eagles', sourceUrl: 'https://www.fwcarterriversideeagles.com/', sourceLabel: 'Official school or district athletics identity', verifiedAt: '2026-12-02' },
+  // Batch019 first five: verified school identities, not reuse rights.
+  { slug: 'fort-bend-marshall', mascot: 'Buffs', sourceUrl: 'https://mhs.fortbendisd.gov/our-school/map-and-address', sourceLabel: 'Official school or district identity, independently researched December 2, 2026', verifiedAt: '2026-12-02' },
+  { slug: 'fort-bend-ridge-point', mascot: 'Panthers', sourceUrl: 'https://rphs.fortbendisd.gov/our-school/school-name-origins', sourceLabel: 'Official school or district identity, independently researched December 2, 2026', verifiedAt: '2026-12-02' },
+  { slug: 'fort-bend-travis', mascot: 'Tigers', sourceUrl: 'https://ths.fortbendisd.gov/athletics/football', sourceLabel: 'Official school or district identity, independently researched December 2, 2026', verifiedAt: '2026-12-02' },
+  { slug: 'fort-bend-willowridge', mascot: 'Eagles', sourceUrl: 'https://whs.fortbendisd.gov/athletics', sourceLabel: 'Official school or district identity, independently researched December 2, 2026', verifiedAt: '2026-12-02' },
+  { slug: 'fort-hancock', mascot: 'Mustangs', sourceUrl: 'https://www.fhisd.net/departments/athletics', sourceLabel: 'Official school or district identity, independently researched December 2, 2026', verifiedAt: '2026-12-02' },
   // Batch018: first-party campus or district athletic identities cross-checked against each independently authored school guide.
   // Mascot is not a team trademark license or proof of current scores; no claimed school-color license or photo rights.
   { slug: 'fabens', mascot: 'Wildcats', sourceUrl: 'https://www.fabensisd.net/departments/athletics/wildcats', sourceLabel: 'Fabens ISD Wildcats athletics branding', verifiedAt: '2026-11-13' },
@@ -1308,7 +1337,7 @@ export const VERIFIED_FOOTBALL_SCHOOL_IDENTITIES: readonly VerifiedFootballSchoo
     verifiedAt: '2026-09-19',
   },
   {
-    slug: 'ft-worth-boswell',
+    slug: 'fort-worth-boswell',
     mascot: 'Pioneers',
     colors: 'Gold and White',
     sourceUrl: 'https://bhs.emsisd.com/about-us/campus-namesake',
