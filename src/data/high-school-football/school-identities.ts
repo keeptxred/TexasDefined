@@ -14,6 +14,12 @@ export type VerifiedFootballSchoolIdentity = {
 // Verify identities classification-first (6A, then 5A through 1A); the original user-supplied seed list
 // must never control profile availability, public order, or enrichment priority.
 export const VERIFIED_FOOTBALL_SCHOOL_IDENTITIES: readonly VerifiedFootballSchoolIdentity[] = [
+  // Batch019 final cohort, official school identities.
+  { slug: 'fort-worth-western-hills', mascot: "Cougars", sourceUrl: 'https://www.fwwesternhillscougars.com/', sourceLabel: 'Official school, district or UIL athletics identity', verifiedAt: '2026-12-02' },
+  { slug: 'fort-worth-wyatt', mascot: "Chaparrals", sourceUrl: 'https://odwyatt.fwisd.org/about-our-school', sourceLabel: 'Official school, district or UIL athletics identity', verifiedAt: '2026-12-02' },
+  { slug: 'franklin', mascot: "Lions", sourceUrl: 'https://www.uiltexas.org/football/state-team/franklin-2022-2023-football', sourceLabel: 'Official school, district or UIL athletics identity', verifiedAt: '2026-12-02' },
+  { slug: 'frankston', mascot: "Indians", sourceUrl: 'https://www.frankstonisd.net/athletics', sourceLabel: 'Official school, district or UIL athletics identity', verifiedAt: '2026-12-02' },
+  { slug: 'fredericksburg', mascot: "Battlin' Billies", sourceUrl: 'https://www.fisd.org/community-resources', sourceLabel: 'Official school, district or UIL athletics identity', verifiedAt: '2026-12-02' },
   // Batch019 fourth cohort, official school identities.
   { slug: 'fort-worth-paschal', mascot: 'Panthers', sourceUrl: 'https://www.fwpaschalpanthers.com/', sourceLabel: 'Official school or district athletics identity', verifiedAt: '2026-12-02' },
   { slug: 'fort-worth-polytechnic', mascot: 'Parrots', sourceUrl: 'https://www.fwpolyparrots.com/', sourceLabel: 'Official school or district athletics identity', verifiedAt: '2026-12-02' },
