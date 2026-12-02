@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-01T00:07:48.883Z",
+  "fetchedAt": "2026-12-02T03:26:38.539Z",
   "candidates": [
     {
       "name": "Big 12 Football Championship",
@@ -53,30 +53,6 @@
       "publicationAllowed": false
     },
     {
-      "name": "Concacaf W Championship All Semifinals",
-      "city": "Mansfield",
-      "dates": [
-        "2026-12-01"
-      ],
-      "venues": [
-        "Texas Health Mansfield Stadium"
-      ],
-      "ticketmasterIds": [
-        "Z7r9jZ1AAva1Z"
-      ],
-      "officialTicketUrls": [
-        "https://www.ticketmaster.com/event/Z7r9jZ1AAva1Z"
-      ],
-      "status": "requires-organizer-verification",
-      "evidence": {
-        "organizerUrl": null,
-        "recurrenceVerified": false,
-        "currentScheduleVerified": false,
-        "imageRightsVerified": false
-      },
-      "publicationAllowed": false
-    },
-    {
       "name": "Concacaf W Championship Final and Third Place",
       "city": "Houston",
       "dates": [
@@ -114,6 +90,30 @@
       ],
       "officialTicketUrls": [
         "https://www.ticketmaster.com/event/Z7r9jZ1AAva1v"
+      ],
+      "status": "requires-organizer-verification",
+      "evidence": {
+        "organizerUrl": null,
+        "recurrenceVerified": false,
+        "currentScheduleVerified": false,
+        "imageRightsVerified": false
+      },
+      "publicationAllowed": false
+    },
+    {
+      "name": "FCS Football Championship - Second Round",
+      "city": "Stephenville",
+      "dates": [
+        "2026-12-05"
+      ],
+      "venues": [
+        "Tarleton Memorial Stadium"
+      ],
+      "ticketmasterIds": [
+        "Z7r9jZ1AAANF-"
+      ],
+      "officialTicketUrls": [
+        "https://www.ticketmaster.com/event/Z7r9jZ1AAANF-"
       ],
       "status": "requires-organizer-verification",
       "evidence": {
@@ -313,6 +313,30 @@
       ],
       "officialTicketUrls": [
         "https://www.ticketmaster.com/fwssr-prorodeo-tournament-championship-finals-fort-worth-texas-02-06-2027/event/0C0065149A7D6AF2"
+      ],
+      "status": "requires-organizer-verification",
+      "evidence": {
+        "organizerUrl": null,
+        "recurrenceVerified": false,
+        "currentScheduleVerified": false,
+        "imageRightsVerified": false
+      },
+      "publicationAllowed": false
+    },
+    {
+      "name": "FWSSR: TEXAS HIGH SCHOOL RODEO SHOOTOUT",
+      "city": "Fort Worth",
+      "dates": [
+        "2027-02-06"
+      ],
+      "venues": [
+        "Will Rogers Coliseum"
+      ],
+      "ticketmasterIds": [
+        "vvG1YZ_35eQtlR"
+      ],
+      "officialTicketUrls": [
+        "https://www.ticketmaster.com/fwssr-texas-high-school-rodeo-shootout-fort-worth-texas-02-06-2027/event/0C006522C26A9AEF"
       ],
       "status": "requires-organizer-verification",
       "evidence": {
@@ -524,6 +548,30 @@
       ],
       "officialTicketUrls": [
         "https://www.ticketmaster.com/sa-stock-show-rodeo-xbulls-w-san-antonio-texas-02-21-2027/event/3A006507AA54AC72"
+      ],
+      "status": "requires-organizer-verification",
+      "evidence": {
+        "organizerUrl": null,
+        "recurrenceVerified": false,
+        "currentScheduleVerified": false,
+        "imageRightsVerified": false
+      },
+      "publicationAllowed": false
+    },
+    {
+      "name": "San Antonio Stock Show & Rodeo Carnival Any 1 Day Unlimited Rides Pass",
+      "city": "San Antonio",
+      "dates": [
+        "2027-02-28"
+      ],
+      "venues": [
+        "Frost Bank Center"
+      ],
+      "ticketmasterIds": [
+        "G5dIZ_GkssaG9"
+      ],
+      "officialTicketUrls": [
+        "https://www.ticketmaster.com/san-antonio-stock-show-rodeo-carnival-san-antonio-texas-02-28-2027/event/3A0064C1B1C49317"
       ],
       "status": "requires-organizer-verification",
       "evidence": {
@@ -921,6 +969,30 @@
       "publicationAllowed": false
     },
     {
+      "name": "San Antonio Stock Show & Rodeo Season Fairgrounds Pass",
+      "city": "San Antonio",
+      "dates": [
+        "2027-02-28"
+      ],
+      "venues": [
+        "San Antonio Stock Show & Rodeo Fairgrounds"
+      ],
+      "ticketmasterIds": [
+        "G5dIZ_28ejgqa"
+      ],
+      "officialTicketUrls": [
+        "https://www.ticketmaster.com/2027-san-antonio-stock-show-rodeo-san-antonio-texas-02-28-2027/event/3A0064F402735749"
+      ],
+      "status": "requires-organizer-verification",
+      "evidence": {
+        "organizerUrl": null,
+        "recurrenceVerified": false,
+        "currentScheduleVerified": false,
+        "imageRightsVerified": false
+      },
+      "publicationAllowed": false
+    },
+    {
       "name": "San Antonio Stock Show & Rodeo Semi-Finals followed by ZZ Top",
       "city": "San Antonio",
       "dates": [
@@ -958,6 +1030,30 @@
       ],
       "officialTicketUrls": [
         "https://www.ticketmaster.com/san-antonio-stock-show-rodeo-semifinals-san-antonio-texas-02-26-2027/event/3A006507AA76ACAE"
+      ],
+      "status": "requires-organizer-verification",
+      "evidence": {
+        "organizerUrl": null,
+        "recurrenceVerified": false,
+        "currentScheduleVerified": false,
+        "imageRightsVerified": false
+      },
+      "publicationAllowed": false
+    },
+    {
+      "name": "San Antonio Stock Show & Rodeo Single Day Fairgrounds Admission",
+      "city": "San Antonio",
+      "dates": [
+        "2027-02-28"
+      ],
+      "venues": [
+        "San Antonio Stock Show & Rodeo Fairgrounds"
+      ],
+      "ticketmasterIds": [
+        "G5dIZ_GCSpDvL"
+      ],
+      "officialTicketUrls": [
+        "https://www.ticketmaster.com/2027-san-antonio-stock-show-rodeo-san-antonio-texas-02-28-2027/event/3A0064C3B35BB05F"
       ],
       "status": "requires-organizer-verification",
       "evidence": {
