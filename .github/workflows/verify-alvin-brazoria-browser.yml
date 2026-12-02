@@ -7,6 +7,8 @@ on:
       - 'src/components/content/CountyIdentitySection.tsx'
       - 'src/components/content/CountyStatewideContextSection.tsx'
       - 'src/data/county-statewide-context.remote.ts'
+      - 'src/data/county-statewide-context.brazoria.json'
+      - 'scripts/data/verify-alvin-brazoria-authority.mjs'
       - 'scripts/ci/verify-alvin-brazoria-browser.mjs'
       - '.github/workflows/verify-alvin-brazoria-browser.yml'
   workflow_run:

@@ -64,6 +64,7 @@ if (process.env.GITHUB_EVENT_NAME !== 'pull_request') {
     check('Brazoria live property-tax API', !!valid, 'HTTP ' + response.status + '; finalized year ' + (summary?.year ?? 'missing') + '; group counts ' + groups.map(group => group + '=' + (summary?.[group]?.length ?? 'missing')).join(', '));
   } catch (error) { check('Brazoria live property-tax API', false, String(error)); }
   // Direct source checks run away from visitor request paths; drift is reported, not silently restamped.
+  const rankSnapshot = JSON.parse(await readFile('src/data/county-statewide-context.brazoria.json', 'utf8'));
   const civicSources = [
     ['https://bcsummerpassport.org/sites/', ['Alvin Historical Museum', 'Admission: $5, 12 and under free']],
     ['https://www.alvin.gov/482/Park-Rules', ['6:30 a.m. to 10:30 p.m.', 'designated parking areas', 'No overnight parking']],
@@ -175,6 +176,36 @@ if (process.env.GITHUB_EVENT_NAME !== 'pull_request') {
   try {
     // Sequential browser fallback avoids concurrent launches; direct source checks
     // use the original URL and retain the direct status in the dated artifact.
+    // Recompute from the complete official dataset off the visitor request path.
+    // Any missing/invalid source rows or changed rank fail closed for editorial review.
+    try {
+      let payload;
+      try {
+        const response = await fetch(rankSnapshot.sourceUrl, { signal: AbortSignal.timeout(25000) });
+        if (!response.ok) throw new Error('HTTP ' + response.status);
+        payload = await response.json();
+      } catch (error) {
+        const browser = await readSourceInBrowser(rankSnapshot.sourceUrl);
+        if (!browser || browser.status !== 200) throw error;
+        payload = JSON.parse(browser.visible);
+      }
+      const rows = payload.features?.map(feature => feature.attributes) ?? [];
+      const unique = new Set(rows.map(row => String(row.COUNTY).padStart(3,'0')));
+      const complete = rows.length === 254 && unique.size === 254 && rows.every(row =>
+        typeof row.NAME === 'string' && ['POP100','AREALAND','AREAWATER'].every(key => row[key] != null && Number.isFinite(Number(row[key])) && Number(row[key]) >= 0) && Number(row.AREALAND) > 0);
+      if (!complete) throw new Error('Expected all 254 unique Texas county rows with complete Census metrics');
+      const metrics = {
+        population: row => Number(row.POP100),
+        landArea: row => Number(row.AREALAND),
+        density: row => Number(row.POP100) / Number(row.AREALAND),
+        waterShare: row => Number(row.AREAWATER) / (Number(row.AREALAND) + Number(row.AREAWATER)),
+      };
+      const actual = Object.fromEntries(Object.entries(metrics).map(([metric, value]) => {
+        const ordered = [...rows].sort((a,b) => value(b)-value(a) || a.NAME.localeCompare(b.NAME));
+        return [metric, { rank: ordered.findIndex(row => String(row.COUNTY).padStart(3,'0') === rankSnapshot.countyCode)+1, comparedCount: ordered.length }];
+      }));
+      check('Brazoria statewide Census rank snapshot', JSON.stringify(actual) === JSON.stringify(rankSnapshot.context), '254 official Census2020 rows; expected ' + JSON.stringify(rankSnapshot.context) + '; observed ' + JSON.stringify(actual));
+    } catch (error) { check('Brazoria statewide Census rank snapshot', false, String(error)); }
     for (const [url, markers] of civicSources) {
       const name = 'Brazoria civic source ' + url;
       let directStatus = 0;

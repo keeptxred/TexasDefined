@@ -87,6 +87,8 @@ try {
             robots: document.querySelector('meta[name=robots]')?.content ?? '',
             h1: [...document.querySelectorAll('h1')].map(el=>el.innerText.trim()),
             headingContinuity: window.__tdHeadingContinuity ?? null,
+            countyRankSnapshot: document.querySelector('[data-county-rank-snapshot]')?.getAttribute('data-county-rank-snapshot') ?? null,
+            countyRankValues: [...document.querySelectorAll('#county-statewide-context-heading + p + p + dl > div')].map(el=>[...el.querySelectorAll('dd')].map(dd=>dd.textContent.trim())),
             types: schemas.flatMap(node=>[node['@type']].flat()),
             links: [...document.querySelectorAll('a[href]')].map(el=>el.getAttribute('href')),
             bodyText: document.body.innerText,
@@ -106,6 +108,10 @@ try {
         assert.equal(d.canonical, origin + target.path);
         assert.ok(d.title && d.description && !/noindex/i.test(d.robots), 'SEO metadata/indexability');
         assert.equal(d.h1.length, 1);
+        if (target.path === '/county/brazoria' && process.env.GITHUB_EVENT_NAME !== 'pull_request') {
+          assert.equal(d.countyRankSnapshot, '2026-12-02', 'County must render the reviewed Census snapshot on the server and client');
+          assert.deepEqual(d.countyRankValues, ['#14','#27','#24','#12'].map(rank=>[rank,'of 254 counties with source data']), 'All four verified ranks must be rendered');
+        }
         if (mode.javaScriptEnabled && target.path === '/county/brazoria') {
           console.log('HEADING_CONTINUITY ' + mode.label + ' ' + JSON.stringify(d.headingContinuity));
           // PR runs inspect the previously deployed release, not the candidate.
