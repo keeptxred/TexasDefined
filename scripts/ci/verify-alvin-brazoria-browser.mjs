@@ -110,6 +110,7 @@ try {
         assert.ok(d.title && d.description && !/noindex/i.test(d.robots), 'SEO metadata/indexability');
         assert.equal(d.h1.length, 1);
         if (target.path === '/county/brazoria' && process.env.GITHUB_EVENT_NAME !== 'pull_request') {
+          assert.ok(await page.locator('[data-county-historic-sites] a[href="/destination/alvin-historical-museum"]').count(), 'Historic-site discovery must remain in SSR and after hydration');
           assert.equal(d.countyRankSnapshot, rankSnapshot.verifiedAt, 'County must render the reviewed Census snapshot on the server and client');
           assert.deepEqual(d.countyRankValues, ['population','landArea','density','waterShare'].map(key=>['#'+rankSnapshot.context[key].rank,'of '+rankSnapshot.context[key].comparedCount+' counties with source data']), 'All four verified ranks must be rendered');
         }

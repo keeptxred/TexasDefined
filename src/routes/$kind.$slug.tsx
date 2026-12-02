@@ -16,7 +16,7 @@ import { getSportsVenueEditorialDescriptions } from '@/data/sports-venue-editori
 import { buildMeta, canonicalLink } from '@/lib/seo';
 
 export const Route = createFileRoute('/$kind/$slug')({
-  loader: async ({ params }) => {
+  loader: async ({ params, context }) => {
     const { findCompleteTexasEntity, loadStaticCountyDetail, TEXAS_ENTITY_REGISTRY } = await import('@/data/knowledge-graph');
     // Brazoria's civic and geography sources are reviewed local snapshots.
     // Reuse the detail data for entity enrichment instead of serially
@@ -55,7 +55,7 @@ export const Route = createFileRoute('/$kind/$slug')({
           ? import('@/data/state-park-county-index').then(({ getCityStateParkLinks }) => getCityStateParkLinks(entity.slug))
           : Promise.resolve([]),
       ]);
-      return { entity, related, countyProfile: null, localGovernment: null, countySeriesArticle: null, countySportsVenues, foodDestinations, countyStateParks, countyWaterParks: [] };
+      return { entity, related, countyProfile: null, localGovernment: null, countySeriesArticle: null, countySportsVenues, foodDestinations, countyStateParks, countyWaterParks: [], countyHistoricSites: null };
     }
     const countyStateParksPromise = import('@/data/state-park-county-index').then(({ getCountyStateParkLinks }) => getCountyStateParkLinks(entity.slug));
     const countyRvParksPromise = import('@/data/rv-parks/county-index').then(({ loadCountyRvParksSnapshot }) => loadCountyRvParksSnapshot(entity.slug));
@@ -64,7 +64,17 @@ export const Route = createFileRoute('/$kind/$slug')({
       .filter((park) => park.county?.toLowerCase().replace(/\s+/g, '-') === entity.slug)
       .map(({ slug, name, city, setting, kind, admission }) => ({ slug, name, city, setting, kind, admission })));
 
-    const [countyProfile, localGovernment, countySeriesArticle, countyRvParks, countyMajorEvents, foodDestinations, countyStateParks, countyWaterParks, countySportsVenues] = await Promise.all([
+    // CountyHistoricSites previously issued an unbounded suspense query below
+    // the county header. Serialize just the same county's discovery links in
+    // the route data for Brazoria, so hydration does not restart that query.
+    const countyHistoricSitesPromise = entity.slug === 'brazoria'
+      ? import('@/data/queries').then(({ destinationsQuery }) => context.queryClient.ensureQueryData(destinationsQuery({ category: 'historic-sites' })))
+        .then(destinations => destinations
+          .filter(destination => destination.county?.replace(/\s+County$/i, '').trim().toLowerCase() === entity.name.replace(/\s+County$/i, '').trim().toLowerCase())
+          .map(({slug, name, nearestTown, summary, county}) => ({slug, name, nearestTown, summary, county})))
+      : Promise.resolve(null);
+
+    const [countyProfile, localGovernment, countySeriesArticle, countyRvParks, countyMajorEvents, foodDestinations, countyStateParks, countyWaterParks, countySportsVenues, countyHistoricSites] = await Promise.all([
       countyDetail ? Promise.resolve(countyDetail.countyProfile) : loadCountyProfile(entity.slug, entity.name),
       countyDetail ? Promise.resolve(countyDetail.localGovernment) : loadLocalGovernmentProfile(entity.slug, entity.name),
       countyDetail ? Promise.resolve(countyDetail.countySeriesArticle) : loadCountySeriesArticle(entity.slug),
@@ -74,9 +84,10 @@ export const Route = createFileRoute('/$kind/$slug')({
       countyStateParksPromise,
       countyWaterParksPromise,
       countySportsVenuesPromise,
+      countyHistoricSitesPromise,
     ]);
     const countyEntity = { ...entity, rvParks: countyRvParks, majorEvents: countyMajorEvents };
-    return { entity: countyEntity, related, countyProfile, localGovernment, countySeriesArticle, countySportsVenues, foodDestinations, countyStateParks, countyWaterParks };
+    return { entity: countyEntity, related, countyProfile, localGovernment, countySeriesArticle, countySportsVenues, foodDestinations, countyStateParks, countyWaterParks, countyHistoricSites };
   },
   head: ({ loaderData }) => {
     if (!loaderData) return {};

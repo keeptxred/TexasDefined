@@ -1,6 +1,6 @@
 import { lazy, Suspense } from 'react';
 
-import { CountyHistoricSites } from '@/components/content/CountyHistoricSites';
+import { CountyHistoricSites, type CountyHistoricSite } from '@/components/content/CountyHistoricSites';
 import { CountyMadeBuiltBorn } from '@/components/content/CountyMadeBuiltBorn';
 import { CountySeasonalPlanning } from '@/components/content/CountySeasonalPlanning';
 import { CountyStatewideContextSection } from '@/components/content/CountyStatewideContextSection';
@@ -48,7 +48,7 @@ const regionalExplainers: Record<string, Array<{ href: string; label: string }>>
   ],
 };
 
-export function CountyIdentitySection({ countyName, region, profile }: { countyName: string; region?: string; profile: CountyProfile }) {
+export function CountyIdentitySection({ countyName, region, profile, historicSites }: { countyName: string; region?: string; profile: CountyProfile; historicSites?: CountyHistoricSite[] }) {
   const population = profile.population2020;
   const landArea = profile.landAreaSquareMiles;
   const density = profile.populationDensityPerSquareMile;
@@ -95,7 +95,7 @@ export function CountyIdentitySection({ countyName, region, profile }: { countyN
               <p className="mt-3 text-sm leading-7 text-muted-foreground">Tierra Blanca Creek meets Palo Duro Creek east of Canyon, forming the Prairie Dog Town Fork of the Red River. Its upper course passes near Umbarger, where Buffalo Lake National Wildlife Refuge provides managed public trails and viewing. Creek-bank parcels elsewhere are not automatically public land.</p>
               <a href="/explore/tierra-blanca-creek" className="mt-3 inline-block text-sm font-semibold text-primary underline underline-offset-4">Read the Tierra Blanca Creek geography, archaeology and Amarillo travel guide</a>
             </aside>}
-            <CountyHistoricSites countyName={countyName} />
+            <Suspense fallback={null}><CountyHistoricSites countyName={countyName} destinations={historicSites} /></Suspense>
             <Suspense fallback={null}><CountyWildlifeDestinations countyName={countyName} /></Suspense>
             {/* This server-backed comparison may suspend during hydration. Keep the county guide, heading and tax content mounted while it resolves. */}
             <Suspense fallback={null}><CountyStatewideContextSection countyName={countyName} countySlug={slug} /></Suspense>
