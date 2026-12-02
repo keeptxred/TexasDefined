@@ -14,6 +14,12 @@ export type VerifiedFootballSchoolIdentity = {
 // Verify identities classification-first (6A, then 5A through 1A); the original user-supplied seed list
 // must never control profile availability, public order, or enrichment priority.
 export const VERIFIED_FOOTBALL_SCHOOL_IDENTITIES: readonly VerifiedFootballSchoolIdentity[] = [
+  // Batch019 third cohort, official school identities.
+  { slug: 'fort-worth-chisholm-trail', mascot: 'Rangers', sourceUrl: 'https://cths.emsisd.com/', sourceLabel: 'Official school or district athletics identity', verifiedAt: '2026-12-02' },
+  { slug: 'fort-worth-diamond-hill-jarvis', mascot: 'Eagles', sourceUrl: 'https://www.fwhilljarviseagles.com/', sourceLabel: 'Official school or district athletics identity', verifiedAt: '2026-12-02' },
+  { slug: 'fort-worth-dunbar', mascot: 'Wildcats', sourceUrl: 'https://www.fwdunbarwildcats.com/', sourceLabel: 'Official school or district athletics identity', verifiedAt: '2026-12-02' },
+  { slug: 'fort-worth-eastern-hills', mascot: 'Highlanders', sourceUrl: 'https://easternhills.fwisd.org/about-our-school', sourceLabel: 'Official school or district athletics identity', verifiedAt: '2026-12-02' },
+  { slug: 'fort-worth-north-side', mascot: 'Steers', sourceUrl: 'https://northside.fwisd.org/about-our-school/school-story/history', sourceLabel: 'Official school or district athletics identity', verifiedAt: '2026-12-02' },
   // Batch019 second cohort, official school identities.
   { slug: 'fort-stockton', mascot: 'Panthers', sourceUrl: 'https://www.ftstocktonathletics.com/', sourceLabel: 'Official school or district athletics identity', verifiedAt: '2026-12-02' },
   { slug: 'fort-worth-arlington-heights', mascot: 'Yellowjackets', sourceUrl: 'https://www.fwarlingtonheightsyellowjackets.com/sport/football/boys/', sourceLabel: 'Official school or district athletics identity', verifiedAt: '2026-12-02' },
