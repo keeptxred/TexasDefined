@@ -88,9 +88,10 @@ for (const [i, slug] of expected.entries()) {
     entry.campus?.sourceUrl?.startsWith('https://'), 'current coaching or campus source missing: '+slug);
   assert.ok(!entry.photo && !entry.imageUrl && !entry.schoolLogo,
     'unlicensed school/player/venue photos are prohibited: ' + slug);
-  assert.ok(identity.includes("slug: '" + slug + "'") &&
-    identity.includes(entry.coach?.sourceUrl?.split('/')[2] ?? ''),
-    'must preserve official identity source: ' + slug);
+  const identityLine = identity.split('\n').find(line=>line.includes("slug: '" + slug + "'"));
+  assert.ok(identityLine && /mascot: '[^']+'/.test(identityLine) &&
+    /sourceUrl: 'https:\/\//.test(identityLine),
+    'must preserve a first-party linked school mascot identity: ' + slug);
   const dossier = read('docs/football-authority/schools/' + slug + '.md');
   assert.ok(dossier.length > 3500 &&
     dossier.includes('NOT merged/deployed/production VERIFIED'),
