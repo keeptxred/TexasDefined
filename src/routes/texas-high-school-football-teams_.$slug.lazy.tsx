@@ -28,6 +28,10 @@ import { BATCH018_FOOTBALL_COUNTY_EDGES } from '@/data/high-school-football/batc
 
 // Original, school-specific source-derived visual finals; no unlicensed school photos, logos or seals.
 const FOOTBALL_SOURCE_GRAPHIC_SCHOOLS = new Set([
+  'fort-bend-marshall', // Batch019 original source-derived game-result artwork, not school marks.
+  'fort-bend-ridge-point', // Batch019 original source-derived game-result artwork, not school marks.
+  'fort-bend-travis', // Batch019 original source-derived game-result artwork, not school marks.
+  'fort-bend-willowridge', // Batch019 original source-derived game-result artwork, not school marks.
   'clint-mountain-view', // Oct 27 source snapshot of eight specific 2026 football finals through Oct 23.
   'clarksville', // October 24 dated Big Sandy district final, no invented full-season graphic.
   'cleburne', // Eight first-party 2026 Cleburne game finals through Oct 23.
