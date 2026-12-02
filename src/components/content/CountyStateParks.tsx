@@ -1,6 +1,9 @@
 import { Link } from "@tanstack/react-router";
+import { lazy, Suspense } from "react";
 
-export type CountyStateParkLink = { slug: string; name: string; summary: string };
+const CountyTpwdActivities = lazy(() => import("./CountyTpwdActivities").then(m => ({ default: m.CountyTpwdActivities })));
+
+export type CountyStateParkLink = { slug: string; name: string; summary: string; officialUrl?: string };
 
 export function CountyStateParks({ countyName, parks, scope = "county" }: { countyName: string; parks: CountyStateParkLink[]; scope?: "city" | "county" }) {
   if (!parks.length) return null;
@@ -14,6 +17,7 @@ export function CountyStateParks({ countyName, parks, scope = "county" }: { coun
         <p className="mt-2 text-sm leading-6 text-muted-foreground">{park.summary}</p>
       </div>)}
     </div>
+    <Suspense fallback={null}><CountyTpwdActivities parks={parks} /></Suspense>
     <p className="mt-5 text-sm"><Link to="/explore/$category" params={{ category: "state-parks" }} className="underline underline-offset-4">Browse all Texas state parks</Link></p>
   </section>;
 }
