@@ -26,6 +26,7 @@ on:
       - 'scripts/events/sync-tpwd-calendar.mjs'
       - 'scripts/events/sync-tpwd-calendar.test.mjs'
       - 'src/data/tpwd-calendar.ts'
+      - 'src/data/tpwd-calendar-url.ts'
       - 'src/data/events/tpwd-event-records.server.ts'
       - 'src/routes/explore.trip-planner.lazy.tsx'
       - 'src/components/editorial/StateParkVisitorEssentials.tsx'
@@ -62,7 +63,7 @@ jobs:
       - name: Validate TPWD calendar parser and exclusion policy
         run: node --test scripts/events/sync-tpwd-calendar.test.mjs
       - name: Verify TPWD city/county discovery and source data contracts
-        run: node --test scripts/events/validate-tpwd-local-discovery.test.mjs
+        run: node --experimental-strip-types --test scripts/events/validate-tpwd-local-discovery.test.mjs
       - name: Validate GSC alternate canonicals and acceptance probe syntax
         run: |
           node scripts/data/validate-gsc-indexation-remediation.mjs
