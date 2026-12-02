@@ -33,6 +33,7 @@ test("never group same-named activities at distinct locations or programs", () =
 test("never group non-TPWD records even with matching names and official links", () => {
   const item = {...tpwd("Festival", "2026-12-05"), sourceName: "Some other organizer"};
   assert.equal(groupTpwdRecurringCalendarRecords([item, {...item,id:"another",startDate:"2026-12-06"}]).length, 2);
+  assert.equal(groupTpwdRecurringCalendarRecords([item, {...item, startDate:"2026-12-06"}]).length, 2, "same legacy ID must not merge different non-TPWD events");
 });
 
 test("a selected day only groups source occurrences in that day's scope", () => {
