@@ -30,6 +30,11 @@ import { BATCH018_FOOTBALL_COUNTY_EDGES } from '@/data/high-school-football/batc
 
 // Original, school-specific source-derived visual finals; no unlicensed school photos, logos or seals.
 const FOOTBALL_SOURCE_GRAPHIC_SCHOOLS = new Set([
+  'fort-worth-chisholm-trail', // Batch019 individual reported-season results graphic, with score attribution.
+  'fort-worth-diamond-hill-jarvis', // Batch019 individual reported-season results graphic, with score attribution.
+  'fort-worth-dunbar', // Batch019 individual reported-season results graphic, with score attribution.
+  'fort-worth-eastern-hills', // Batch019 individual reported-season results graphic, with score attribution.
+  'fort-worth-north-side', // Batch019 individual reported-season results graphic, with score attribution.
   'fort-stockton', // Batch019 original school-specific reported-season graphics.
   'fort-worth-arlington-heights', // Batch019 original school-specific reported-season graphics.
   'fort-worth-benbrook', // Batch019 original school-specific reported-season graphics.
