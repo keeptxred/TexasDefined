@@ -552,7 +552,14 @@ function DestinationPage() {
       .slice(0, 3)
     : [];
 
-  const responsiveHero = reviewedAustinImage(destination.slug, destination.hero.src, "hero");
+  // Preserve the exact licensed museum photograph; use a smaller measured
+  // Wikimedia rendition for mobile instead of always transferring 1600px.
+  const alvinMuseumOriginal = "https://commons.wikimedia.org/wiki/Special:Redirect/file/Former_alvin_tx_post_office.jpg?width=1600";
+  const alvinMuseumResponsive = destination.slug === "alvin-historical-museum" &&
+    (destination.hero.src === alvinMuseumOriginal || destination.hero.src === editorialImageSrc(alvinMuseumOriginal))
+    ? { src: editorialImageSrc(alvinMuseumOriginal), srcSet: editorialImageSrc(alvinMuseumOriginal.replace("width=1600", "width=960")) + " 960w, " + editorialImageSrc(alvinMuseumOriginal) + " 1600w", sizes: "100vw" }
+    : undefined;
+  const responsiveHero = reviewedAustinImage(destination.slug, destination.hero.src, "hero") ?? alvinMuseumResponsive;
   const heroFallback = destination.slug === "caddo-lake-national-wildlife-refuge"
     ? { src: caddoLake, alt: "Bald cypress trees draped in Spanish moss across the Caddo Lake ecosystem in East Texas" }
     : undefined;
