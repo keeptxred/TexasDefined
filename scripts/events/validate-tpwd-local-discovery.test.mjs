@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
+import { tpwdProgramPageUrl } from "../../src/data/tpwd-calendar-url.ts";
 
 const read = path => readFile(path, "utf8");
 const catalog = JSON.parse(await read("src/data/generated/tpwd-events.json"));
@@ -20,6 +21,30 @@ test("TPWD snapshot contains uniquely dated, source-linked short facts only", ()
     assert.deepEqual(Object.keys(event).sort(), ["officialUrl", "parkKey", "startDate", "title"].sort(),
       "No copied TPWD descriptions, imagery or unsupported fields");
   }
+});
+
+test("outbound TPWD links use canonical program detail pages, not recurring occurrence URLs", async () => {
+  assert.equal(
+    tpwdProgramPageUrl("https://tpwd.texas.gov/calendar/estero-llano-grande/bird-walk/2026-12-02"),
+    "https://tpwd.texas.gov/calendar/estero-llano-grande/bird-walk",
+  );
+  assert.equal(
+    tpwdProgramPageUrl("https://tpwd.texas.gov/calendar/davis-mountains/copy_of_Master%20Naturalist%20Hike%20-%20Friday/2026-12-04"),
+    "https://tpwd.texas.gov/calendar/davis-mountains/copy_of_Master%20Naturalist%20Hike%20-%20Friday",
+  );
+  for (const invalid of [
+    "https://tpwd.texas.gov/calendar/estero-llano-grande/bird-walk",
+    "https://tpwd.texas.gov/calendar/estero-llano-grande/bird-walk/2026-02-30",
+    "https://evil.example/calendar/brazos-bend/birding-hike/2026-12-04",
+    "http://tpwd.texas.gov/calendar/brazos-bend/birding-hike/2026-12-04",
+  ]) assert.equal(tpwdProgramPageUrl(invalid), undefined);
+
+  const urls = catalog.events.map(event => tpwdProgramPageUrl(event.officialUrl));
+  assert.ok(urls.every(Boolean), "all imported occurrences must have a valid official program detail");
+  const state = await read("src/data/events/tpwd-event-records.server.ts");
+  assert.ok(state.includes("officialEventUrl: officialProgramUrl"), "calendar links must use the canonical TPWD program page");
+  const contextual = await read("src/data/tpwd-calendar.ts");
+  assert.ok(contextual.includes("officialUrl: tpwdProgramPageUrl(event.officialUrl)"), "park and trip links must be normalized");
 });
 
 test("county/city park records retain official TPWD identifiers and render only lazy local activities", async () => {
