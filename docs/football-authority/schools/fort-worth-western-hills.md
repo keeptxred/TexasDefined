@@ -14,7 +14,7 @@ Western Hills' Cougars represent the west Fort Worth and Benbrook community. The
 - The school's history identifies Boston Smith as the grandfather of 1971 graduate Coke Smith and the namesake of the road beside the campus. The family ranch preceded the school, explaining the Boston Avenue name.
 - NCES lists the Boston Avenue address with ZIP 76116 and a Fort Worth mailing city. The sports facilities directory's individual entries show 76179, while its footer agrees with the NCES ZIP and uses Benbrook. Use the school and NCES address rather than the conflicting facility ZIP.
 - The official football portal lists Western Hills Field for an Atlas Rattlers fixture. The school's facilities calendar also lists a Trimble Tech varsity football event separately. Neither historical calendar listing establishes a final score or a current ticket allotment.
-- The athletics site publishes a 2022 football all-district announcement and a hall of fame that includes former football and baseball athlete Jordan. These are distinct historical resources, not the current roster. Select the varsity schedule and host venue for a game visit.
+- The school athletics site publishes a 2022 football all-district announcement and maintains a separate hall-of-fame archive for former athletes. Neither is a current roster. Select the varsity football schedule and the specific host venue for a game visit.
 
 ## Dated evidence
 
