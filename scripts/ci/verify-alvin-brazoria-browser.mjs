@@ -34,6 +34,23 @@ try {
       page.on('response', response => { if (response.url().startsWith(origin + '/') && response.status() >= 400) network.push({ url: response.url(), status: response.status() }); });
       if (mode.javaScriptEnabled) await page.addInitScript(() => {
         window.__tdLabLcp = null;
+        window.__tdHeadingContinuity = { firstSeen: null, longestGapMs: 0, gaps: 0 };
+        let gapStart = null;
+        const sampleHeading = () => {
+          const heading = document.querySelector('main h1');
+          const visible = !!heading && heading.getClientRects().length > 0 && getComputedStyle(heading).visibility !== 'hidden';
+          const now = performance.now();
+          const record = window.__tdHeadingContinuity;
+          if (visible) {
+            record.firstSeen ??= now;
+            if (gapStart !== null) { record.longestGapMs = Math.max(record.longestGapMs, now - gapStart); record.gaps++; gapStart = null; }
+          } else if (record.firstSeen !== null) {
+            gapStart ??= now;
+            record.longestGapMs = Math.max(record.longestGapMs, now - gapStart);
+          }
+          requestAnimationFrame(sampleHeading);
+        };
+        requestAnimationFrame(sampleHeading);
         try { new PerformanceObserver(list => { for (const e of list.getEntries()) {
           window.__tdLabLcp = e.startTime;
           window.__tdLabLcpDetail = { startTime:e.startTime, renderTime:e.renderTime, loadTime:e.loadTime, url:e.url, size:e.size, tag:e.element?.tagName, id:e.element?.id, alt:e.element?.getAttribute('alt'), src:e.element?.currentSrc };
@@ -51,7 +68,7 @@ try {
         for (const marker of target.markers) await page.getByText(marker, {exact:false}).first().waitFor({state:'attached',timeout:30000});
         if (mode.javaScriptEnabled) {
           // Require the page to remain populated after route hydration/revalidation.
-          await page.waitForTimeout(1500);
+          await page.waitForTimeout(4000);
           await page.locator('h1').first().waitFor({state:'visible',timeout:30000});
         }
         // DCL can precede the external stylesheet, especially for a page
@@ -69,6 +86,7 @@ try {
             description: document.querySelector('meta[name=description]')?.content,
             robots: document.querySelector('meta[name=robots]')?.content ?? '',
             h1: [...document.querySelectorAll('h1')].map(el=>el.innerText.trim()),
+            headingContinuity: window.__tdHeadingContinuity ?? null,
             types: schemas.flatMap(node=>[node['@type']].flat()),
             links: [...document.querySelectorAll('a[href]')].map(el=>el.getAttribute('href')),
             bodyText: document.body.innerText,
@@ -88,6 +106,14 @@ try {
         assert.equal(d.canonical, origin + target.path);
         assert.ok(d.title && d.description && !/noindex/i.test(d.robots), 'SEO metadata/indexability');
         assert.equal(d.h1.length, 1);
+        if (mode.javaScriptEnabled && target.path === '/county/brazoria') {
+          console.log('HEADING_CONTINUITY ' + mode.label + ' ' + JSON.stringify(d.headingContinuity));
+          // PR runs inspect the previously deployed release, not the candidate.
+          if (process.env.GITHUB_EVENT_NAME !== 'pull_request') {
+            assert.ok(d.headingContinuity?.firstSeen !== null && d.headingContinuity, 'Heading was never observed');
+            assert.ok(d.headingContinuity.longestGapMs <= 250, 'County heading disappeared during hydration: ' + d.headingContinuity.longestGapMs + 'ms');
+          }
+        }
         assert.ok(d.types.includes(target.schema), 'Expected entity schema');
         for (const marker of target.markers) assert.ok(d.bodyText.includes(marker), 'Missing visitor-visible marker ' + marker);
         for (const href of target.links) assert.ok(d.links.includes(href) || d.links.includes(origin + href), 'Missing link ' + href);

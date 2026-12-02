@@ -97,7 +97,8 @@ export function CountyIdentitySection({ countyName, region, profile }: { countyN
             </aside>}
             <CountyHistoricSites countyName={countyName} />
             <Suspense fallback={null}><CountyWildlifeDestinations countyName={countyName} /></Suspense>
-            <CountyStatewideContextSection countyName={countyName} countySlug={slug} />
+            {/* This server-backed comparison may suspend during hydration. Keep the county guide, heading and tax content mounted while it resolves. */}
+            <Suspense fallback={null}><CountyStatewideContextSection countyName={countyName} countySlug={slug} /></Suspense>
           </div>
         </div>
       </section>
