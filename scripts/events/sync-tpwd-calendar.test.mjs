@@ -51,6 +51,43 @@ test("accepts nested dated program URL paths and rejects bad days", () => {
   assert.equal(events[0].parkKey, "lockhart");
 });
 
+test("recurring program links inherit only explicit calendar month and entry day", () => {
+  const html = [
+    "<h2>December 2026</h2>",
+    '<div class="event-date">Dec 2 9:00a End Date</div>',
+    link("Whooper Walk (Registration Required)", "/calendar/goose-island/whooper-walk-registration-required"),
+    "<p>Unrelated descriptive text. No copied content.</p>",
+    '<div class="event-date">Dec 3 10:00a End Date</div>',
+    link("Kids Golf Club", "/calendar/lockhart/not-my-programs/copy_of_kids2019-golf-club"),
+    "<h2>January 2027</h2>",
+    '<div>Jan 5 8:00a End Date</div>',
+    link("Bird Walk", "/calendar/some-park/bird-walk"),
+  ].join("");
+  const events = parseTpwdCalendar(html, new Date("2026-12-01T15:00:00Z"));
+  assert.equal(events.length, 3);
+  assert.deepEqual(events.map(e => e.startDate), ["2026-12-02", "2026-12-03", "2027-01-05"]);
+  assert.equal(events[0].officialUrl, "https://tpwd.texas.gov/calendar/goose-island/whooper-walk-registration-required/2026-12-02");
+  assert.equal(events[1].officialUrl, "https://tpwd.texas.gov/calendar/lockhart/not-my-programs/copy_of_kids2019-golf-club/2026-12-03");
+});
+
+test("undated program paths never receive guessed years or distant dates", () => {
+  const items = [
+    link("Program without a date", "/calendar/park/undated-program"),
+    "<h2>December 2026</h2>",
+    "<p>Dec 3 is referenced in general prose.</p>",
+    "<p>" + "unrelated words ".repeat(40) + "</p>",
+    link("Distant reference is not an event date", "/calendar/park/distant-program"),
+    '<div>Dec 4 1:00p End Date</div>',
+    link("Nature Center Open", "/calendar/park/nature-center-open"),
+    '<div>Dec 5 9:00a End Date</div>',
+    link("Hike Cancelled", "/calendar/park/hike-cancelled"),
+    "<h2>February 2027</h2>",
+    '<div>Feb 30 9:00a End Date</div>',
+    link("Invalid calendar date", "/calendar/park/invalid-day"),
+  ].join("");
+  assert.deepEqual(parseTpwdCalendar(items, new Date("2026-12-01T15:00:00Z")), []);
+});
+
 test("deduplicates calendar links across repeated source sections", () => {
   const same = link("Night Sky Tour", "/calendar/park/night-sky/2026-10-25");
   assert.equal(parseTpwdCalendar(same + same, NOW).length, 1);
