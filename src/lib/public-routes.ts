@@ -274,6 +274,7 @@ export const INDEXABLE_STATIC_PATHS = [
   "/warriors-refuge-west-columbia",
   "/start-a-business-in-texas",
   "/texas-explained",
+  "/texas-explained/questions",
   "/texas-data",
   "/texas-data/research/texas-homeowners-premiums-vs-coverage",
   "/texas-data/city-county-relationships",
