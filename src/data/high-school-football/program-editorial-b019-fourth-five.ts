@@ -80,7 +80,7 @@ const profiles: Record<string, FootballProgramEditorial> = {
         "answer": "The school coach biography reports the end of a 28-year playoff drought and a scoring record."
       },
       {
-        "question": "What is the current UIL district?",
+        "question": "Which UIL football district contains Paschal?",
         "answer": "5A Division I District 4 for 2026–28."
       },
       {
@@ -256,7 +256,7 @@ const profiles: Record<string, FootballProgramEditorial> = {
         "answer": "The official athletics directory names Mika Harp as head football coach."
       },
       {
-        "question": "What is the current UIL district?",
+        "question": "Which UIL district do the South Hills Scorpions play in?",
         "answer": "5A Division I District 4 for 2026–28."
       },
       {
