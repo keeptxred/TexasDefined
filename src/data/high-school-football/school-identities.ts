@@ -14,6 +14,12 @@ export type VerifiedFootballSchoolIdentity = {
 // Verify identities classification-first (6A, then 5A through 1A); the original user-supplied seed list
 // must never control profile availability, public order, or enrichment priority.
 export const VERIFIED_FOOTBALL_SCHOOL_IDENTITIES: readonly VerifiedFootballSchoolIdentity[] = [
+  // Batch019 second five campus-specific identities from first-party athletics.
+  { slug: 'fort-stockton', mascot: 'Panthers', sourceUrl: 'https://fshs.fsisd.net/athletics/athletics', sourceLabel: 'Fort Stockton High official 2026 athletics Panthers, athletic director Xavier Rangel and tickets', verifiedAt: '2026-12-01' },
+  { slug: 'fort-worth-arlington-heights', mascot: 'Yellowjackets', sourceUrl: 'https://www.ahhsfootball.com/about-1', sourceLabel: 'Arlington Heights Yellowjackets official 2026 team coaching site names Curtis James and campus', verifiedAt: '2026-12-01' },
+  { slug: 'fort-worth-benbrook', mascot: 'Bobcats', sourceUrl: 'https://www.fwbenbrookbobcats.com/sport/football/boys/?tab=staff', sourceLabel: 'Benbrook High 2026 school athletics identifies Bobcats and coach Cody Slater', verifiedAt: '2026-12-01' },
+  { slug: 'fort-worth-boswell', mascot: 'Pioneers', sourceUrl: 'https://www.boswellathletics.com/sport/football/boys/?tab=news', sourceLabel: 'EMS ISD official Boswell Pioneers 2023 Weaver appointment and current sports site', verifiedAt: '2026-12-01' },
+  { slug: 'fort-worth-carter-riverside', mascot: 'Eagles', sourceUrl: 'https://www.fwcarterriversideeagles.com/directory', sourceLabel: 'FWISD Carter-Riverside Eagles current 2026 official athletics and head coach David Lara', verifiedAt: '2026-12-01' },
   // Batch019 first five unique school identities; no trademark/photo license claimed.
   { slug: 'fort-bend-marshall', mascot: 'Buffalos', sourceUrl: 'https://mhs.fortbendisd.gov/', sourceLabel: 'Official Thurgood Marshall High Home of the Buffs; separate 2026 Wale Okunnu coaching transition cited in individual dossier', verifiedAt: '2026-12-01' },
   { slug: 'fort-bend-ridge-point', mascot: 'Panthers', sourceUrl: 'https://rphs.fortbendisd.gov/', sourceLabel: 'Ridge Point HS official home of the Panthers and 500 Waters Lake campus', verifiedAt: '2026-12-01' },
