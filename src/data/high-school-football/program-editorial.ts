@@ -1,5 +1,6 @@
 
 import { BATCH019_FIRST_FIVE_EDITORIAL } from './program-editorial-b019-first-five';
+import { BATCH019_SECOND_FIVE_EDITORIAL } from './program-editorial-b019-second-five';
 
 export type FootballProgramEditorial = {
   slug: string;
@@ -72,6 +73,7 @@ export type FootballProgramEditorial = {
 
 const PROGRAM_EDITORIAL: Record<string, FootballProgramEditorial> = {
   ...BATCH019_FIRST_FIVE_EDITORIAL,
+  ...BATCH019_SECOND_FIVE_EDITORIAL,
   "bruceville-eddy": {
     "slug": "bruceville-eddy",
     "intro": "Bruceville-Eddy's Eagles are a McLennan County Class 2A Division I program with a distinctive 2026 comeback: after a 1–9 campaign in 2025, the school publicly celebrated a 39–8 October 16 win over Moody. A local preseason report identifies head coach Marcial Chapa's move from the spread offense to the Slot-T. The reported 2026 5–2 start, documented 2019 9–2 season and the McLennan-versus-Bell county distinction deserve their own sourced guide rather than a generic results directory.",
