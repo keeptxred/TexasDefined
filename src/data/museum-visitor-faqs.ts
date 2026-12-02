@@ -6953,11 +6953,11 @@ export const museumVisitorFaqs: Record<string, MuseumVisitorFaq[]> = {
     {
       "question": "Is the Nolan Ryan exhibit part of the Alvin Historical Museum?",
       "answer": "Yes. The museum lists personal objects covering Nolan Ryan's youth and career, including a Little League home plate and a jersey associated with his final professional appearance. Which individual objects are on display can change.",
-      "verificationUrl": "https://alvinmuseum.org/alvin-musuem/",
+      "verificationUrl": "https://alvinmuseum.org/about-the-museum/",
       "questionOrigin": "editorial-research",
       "questionEvidenceUrl": "https://alvinmuseum.org/alvin-musuem/",
       "reviewCycle": "quarterly",
-      "reviewed": "2026-11-24"
+      "reviewed": "2026-12-02"
     },
     {
       "question": "Where is Alvin Historical Museum and is it still in the old post office?",
@@ -6988,12 +6988,12 @@ export const museumVisitorFaqs: Record<string, MuseumVisitorFaq[]> = {
     },
     {
       "question": "Does Alvin Museum have a café or gift shop?",
-      "answer": "The building tour identifies a gift shop at the former postal-service windows. Shop hours and food service are not confirmed; plan meals elsewhere.",
+      "answer": "Yes, the volunteer-run gift shop occupies the former postal counter area and sells books, memorabilia and local crafts. The operator lists free shop entry and opening hours of Tuesday–Saturday, 11 a.m.–3 p.m. Food service is not confirmed; plan meals elsewhere.",
       "verificationUrl": "https://alvinmuseum.org/alvin-musuem/",
       "questionOrigin": "editorial-research",
       "questionEvidenceUrl": "https://alvinmuseum.org/alvin-musuem/",
       "reviewCycle": "monthly",
-      "reviewed": "2026-11-24"
+      "reviewed": "2026-12-02"
     },
     {
       "question": "Is there an admission fee to Alvin Historical Museum?",

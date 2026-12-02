@@ -149,6 +149,11 @@
           "label": "FAQ source: Does Alvin Museum have a café or gift shop?"
         },
         {
+          "sourceUrl": "https://alvinmuseum.org/about-the-museum/",
+          "fetchUrl": "https://alvinmuseum.org/about-the-museum/",
+          "label": "FAQ source: Nolan Ryan Little League home plate and last-game jersey; Alvin railroad and museum history"
+        },
+        {
           "sourceUrl": "https://alvinmuseum.org/tour-01_intro-to-museum/",
           "fetchUrl": "https://alvinmuseum.org/tour-01_intro-to-museum/",
           "label": "FAQ source: Can wheelchair users visit the former Alvin post office building?"
