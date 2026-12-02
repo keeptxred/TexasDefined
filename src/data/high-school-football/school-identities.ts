@@ -14,6 +14,12 @@ export type VerifiedFootballSchoolIdentity = {
 // Verify identities classification-first (6A, then 5A through 1A); the original user-supplied seed list
 // must never control profile availability, public order, or enrichment priority.
 export const VERIFIED_FOOTBALL_SCHOOL_IDENTITIES: readonly VerifiedFootballSchoolIdentity[] = [
+  // Batch019 second cohort, official school identities.
+  { slug: 'fort-stockton', mascot: 'Panthers', sourceUrl: 'https://www.ftstocktonathletics.com/', sourceLabel: 'Official school or district athletics identity', verifiedAt: '2026-12-02' },
+  { slug: 'fort-worth-arlington-heights', mascot: 'Yellowjackets', sourceUrl: 'https://www.fwarlingtonheightsyellowjackets.com/sport/football/boys/', sourceLabel: 'Official school or district athletics identity', verifiedAt: '2026-12-02' },
+  { slug: 'fort-worth-benbrook', mascot: 'Bobcats', sourceUrl: 'https://www.fwbenbrookbobcats.com/', sourceLabel: 'Official school or district athletics identity', verifiedAt: '2026-12-02' },
+  { slug: 'fort-worth-boswell', mascot: 'Pioneers', sourceUrl: 'https://bhs.emsisd.com/about-us', sourceLabel: 'Official school or district athletics identity', verifiedAt: '2026-12-02' },
+  { slug: 'fort-worth-carter-riverside', mascot: 'Eagles', sourceUrl: 'https://www.fwcarterriversideeagles.com/', sourceLabel: 'Official school or district athletics identity', verifiedAt: '2026-12-02' },
   // Batch019 first five: verified school identities, not reuse rights.
   { slug: 'fort-bend-marshall', mascot: 'Buffs', sourceUrl: 'https://mhs.fortbendisd.gov/our-school/map-and-address', sourceLabel: 'Official school or district identity, independently researched December 2, 2026', verifiedAt: '2026-12-02' },
   { slug: 'fort-bend-ridge-point', mascot: 'Panthers', sourceUrl: 'https://rphs.fortbendisd.gov/our-school/school-name-origins', sourceLabel: 'Official school or district identity, independently researched December 2, 2026', verifiedAt: '2026-12-02' },
