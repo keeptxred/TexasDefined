@@ -14,6 +14,12 @@ export type VerifiedFootballSchoolIdentity = {
 // Verify identities classification-first (6A, then 5A through 1A); the original user-supplied seed list
 // must never control profile availability, public order, or enrichment priority.
 export const VERIFIED_FOOTBALL_SCHOOL_IDENTITIES: readonly VerifiedFootballSchoolIdentity[] = [
+  // Batch019 first five: verified school identities, not reuse rights.
+  { slug: 'fort-bend-marshall', mascot: 'Buffs', sourceUrl: 'https://mhs.fortbendisd.gov/our-school/map-and-address', sourceLabel: 'Official school or district identity, independently researched December 2, 2026', verifiedAt: '2026-12-02' },
+  { slug: 'fort-bend-ridge-point', mascot: 'Panthers', sourceUrl: 'https://rphs.fortbendisd.gov/our-school/school-name-origins', sourceLabel: 'Official school or district identity, independently researched December 2, 2026', verifiedAt: '2026-12-02' },
+  { slug: 'fort-bend-travis', mascot: 'Tigers', sourceUrl: 'https://ths.fortbendisd.gov/athletics/football', sourceLabel: 'Official school or district identity, independently researched December 2, 2026', verifiedAt: '2026-12-02' },
+  { slug: 'fort-bend-willowridge', mascot: 'Eagles', sourceUrl: 'https://whs.fortbendisd.gov/athletics', sourceLabel: 'Official school or district identity, independently researched December 2, 2026', verifiedAt: '2026-12-02' },
+  { slug: 'fort-hancock', mascot: 'Mustangs', sourceUrl: 'https://www.fhisd.net/departments/athletics', sourceLabel: 'Official school or district identity, independently researched December 2, 2026', verifiedAt: '2026-12-02' },
   // Batch018: first-party campus or district athletic identities cross-checked against each independently authored school guide.
   // Mascot is not a team trademark license or proof of current scores; no claimed school-color license or photo rights.
   { slug: 'fabens', mascot: 'Wildcats', sourceUrl: 'https://www.fabensisd.net/departments/athletics/wildcats', sourceLabel: 'Fabens ISD Wildcats athletics branding', verifiedAt: '2026-11-13' },
