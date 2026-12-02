@@ -468,5 +468,5 @@ const profiles: Record<string, FootballProgramEditorial> = {
 };
 
 export function getBatch019FirstFiveEditorial(slug: string): FootballProgramEditorial | undefined {
-  return Object.hasOwn(profiles, slug) ? profiles[slug] : undefined;
+  return Object.prototype.hasOwnProperty.call(profiles, slug) ? profiles[slug] : undefined;
 }
