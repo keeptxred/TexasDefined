@@ -21,6 +21,7 @@ export function groupTpwdRecurringCalendarRecords<T extends CalendarGroupingItem
     const group = groups.get(key);
     if (group) {
       if (!group.dates.includes(record.startDate)) group.dates.push(record.startDate);
+      if (record.startDate < group.record.startDate) group.record = record;
     } else {
       groups.set(key, { record, dates: [record.startDate] });
     }
