@@ -11,8 +11,8 @@
     "other": 24,
     "total": 1292,
     "VERIFIED": 430,
-    "IMPLEMENTED": 15,
-    "NOT_REVIEWED": 847
+    "IMPLEMENTED": 20,
+    "NOT_REVIEWED": 842
   },
   "batch": {
     "number": 19,
@@ -43,7 +43,7 @@
       "frankston",
       "fredericksburg"
     ],
-    "state": "BATCH_019_FIFTEEN_DISTINCT_INDIVIDUAL_SCHOOL_IMPLEMENTATIONS_UNVERIFIED",
+    "state": "BATCH019_FOUR_COHORTS_SOURCE_IMPLEMENTED_UNVERIFIED",
     "dateAssigned": "2026-12-01",
     "selectionRule": "First 25 unassigned NOT_REVIEWED canonical records from signed Batch018 main baseline (430 technically VERIFIED) in fixed registry order; do not infer 2026 coaching/scores from identity",
     "individuallyVerified": 0,
@@ -51,12 +51,12 @@
     "assignmentBranch": "football-authority-batch-019-20261201",
     "repositoryMainAtAssignment": "c661a984f8fa3e7fceaabc22045942e8496d9e7b",
     "maxSchoolsPerBatch": 25,
-    "currentSchool": "fort-worth-paschal",
-    "nextSchool": "fort-worth-polytechnic",
-    "implementedOnBranch": 15,
-    "remainingToImplement": 10,
+    "currentSchool": "fort-worth-western-hills",
+    "nextSchool": "fort-worth-wyatt",
+    "implementedOnBranch": 20,
+    "remainingToImplement": 5,
     "remainingToVerify": 25,
-    "notes": "15 original individual school program guides across three five-school cohorts authored on draft PR 7947 with dated citations and material score disagreement caveats, school campus Tarrant/Fort Bend/Hudspeth/Pecos county reciprocity, rights-safe 2026 reported-score graphics. 430 historical VERIFIED unchanged; zero new release-verified school pages."
+    "notes": "20 individually sourced campus guides with milestone histories, official school identities and 4×5 campus-county reciprocity, original score visuals. Five remaining source research (Western Hills, Wyatt, Franklin, Frankston, Fredericksburg); 430 old VERIFIED preserved. No merger or browser certificate."
   },
   "statusValues": [
     "NOT_REVIEWED",
@@ -16494,8 +16494,17 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/5AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/fort-worth-paschal",
-      "status": "NOT_REVIEWED",
-      "batch": 19
+      "status": "IMPLEMENTED",
+      "batch": 19,
+      "audit": "docs/football-authority/schools/fort-worth-paschal.md",
+      "auditCompletedAt": "2026-12-01",
+      "researchCompletedAt": "2026-12-01",
+      "implementedAt": "2026-12-01",
+      "implementedOnBranch": "football-authority-batch-019-20261201",
+      "actualProductionVerified": false,
+      "implementationNotes": "First-party head coach John Killough and 2024 28-year playoff-drought end and school score record, on-campus Bill Allen Field, 2026 4–7 reported, first-party school 3001 Forest Park Tarrant.",
+      "mediaStatus": "Rights-safe school-specific source-derived 2026 visual; no logo, trademark or athlete image rights asserted",
+      "technicalVerification": "PENDING protected premerge, Cloudflare deploy and signed 25-school×three-resolution/25-county production browser acceptance."
     },
     {
       "id": "uil:fort-worth-polytechnic",
@@ -16508,8 +16517,17 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/5AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/fort-worth-polytechnic",
-      "status": "NOT_REVIEWED",
-      "batch": 19
+      "status": "IMPLEMENTED",
+      "batch": 19,
+      "audit": "docs/football-authority/schools/fort-worth-polytechnic.md",
+      "auditCompletedAt": "2026-12-01",
+      "researchCompletedAt": "2026-12-01",
+      "implementedAt": "2026-12-01",
+      "implementedOnBranch": "football-authority-batch-019-20261201",
+      "actualProductionVerified": false,
+      "implementationNotes": "First-party CJ Wilson and Cory Bennett; 2026 0–10, final Wyatt loss 59–6 MaxPreps vs 58–6 specialist conflict documented; Polytechnic 1300 Conner Tarrant campus.",
+      "mediaStatus": "Rights-safe school-specific source-derived 2026 visual; no logo, trademark or athlete image rights asserted",
+      "technicalVerification": "PENDING protected premerge, Cloudflare deploy and signed 25-school×three-resolution/25-county production browser acceptance."
     },
     {
       "id": "uil:fort-worth-south-hills",
@@ -16522,8 +16540,17 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/5AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/fort-worth-south-hills",
-      "status": "NOT_REVIEWED",
-      "batch": 19
+      "status": "IMPLEMENTED",
+      "batch": 19,
+      "audit": "docs/football-authority/schools/fort-worth-south-hills.md",
+      "auditCompletedAt": "2026-12-01",
+      "researchCompletedAt": "2026-12-01",
+      "implementedAt": "2026-12-01",
+      "implementedOnBranch": "football-authority-batch-019-20261201",
+      "actualProductionVerified": false,
+      "implementationNotes": "First-party Mika Harp coach, FWISD South Hills 6101 McCart Tarrant campus, 6–4 reported 2026 after 33–20 Trimble Tech and 54–14 North Side.",
+      "mediaStatus": "Rights-safe school-specific source-derived 2026 visual; no logo, trademark or athlete image rights asserted",
+      "technicalVerification": "PENDING protected premerge, Cloudflare deploy and signed 25-school×three-resolution/25-county production browser acceptance."
     },
     {
       "id": "uil:fort-worth-southwest",
@@ -16536,8 +16563,17 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/4AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/fort-worth-southwest",
-      "status": "NOT_REVIEWED",
-      "batch": 19
+      "status": "IMPLEMENTED",
+      "batch": 19,
+      "audit": "docs/football-authority/schools/fort-worth-southwest.md",
+      "auditCompletedAt": "2026-12-01",
+      "researchCompletedAt": "2026-12-01",
+      "implementedAt": "2026-12-01",
+      "implementedOnBranch": "football-authority-batch-019-20261201",
+      "actualProductionVerified": false,
+      "implementationNotes": "FWISD 4100 Altamesa Tarrant, 2026 third-party coach Joseph Turner, 5–5 regular 4–3 league, Dallas Lincoln Nov12 45–0 bi-district loss => 5–6 full season; not San Antonio Southwest.",
+      "mediaStatus": "Rights-safe school-specific source-derived 2026 visual; no logo, trademark or athlete image rights asserted",
+      "technicalVerification": "PENDING protected premerge, Cloudflare deploy and signed 25-school×three-resolution/25-county production browser acceptance."
     },
     {
       "id": "uil:fort-worth-trimble-tech",
@@ -16550,8 +16586,17 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/5AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/fort-worth-trimble-tech",
-      "status": "NOT_REVIEWED",
-      "batch": 19
+      "status": "IMPLEMENTED",
+      "batch": 19,
+      "audit": "docs/football-authority/schools/fort-worth-trimble-tech.md",
+      "auditCompletedAt": "2026-12-01",
+      "researchCompletedAt": "2026-12-01",
+      "implementedAt": "2026-12-01",
+      "implementedOnBranch": "football-authority-batch-019-20261201",
+      "actualProductionVerified": false,
+      "implementationNotes": "FWISD School of Choice magnet campus 1003 W Cannon Tarrant, 2026 first-party coach M.K. Hamilton vs conflicting third-party Marte Amrine, official 2026 RankOne new student eligibility, 4–6 season.",
+      "mediaStatus": "Rights-safe school-specific source-derived 2026 visual; no logo, trademark or athlete image rights asserted",
+      "technicalVerification": "PENDING protected premerge, Cloudflare deploy and signed 25-school×three-resolution/25-county production browser acceptance."
     },
     {
       "id": "uil:fort-worth-western-hills",
