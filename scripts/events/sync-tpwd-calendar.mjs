@@ -14,7 +14,7 @@ const DAY_MS = 86400000;
 // A dated TPWD calendar listing is already a primary-source discovery candidate.
 // Keyword inclusion used to discard useful programs such as Trail of Terror,
 // Picnic in the Park and Pirates of the Canyon. Fail closed on non-visitor events.
-const EXCLUSION = /visitor cent(er|re)|nature center(?: open| hours)?$|education cent(er|re)|office hours|park store|gift shop|recruit|career fair|job fair|internship|public meeting|commission|closed|closure|volunteer|self.guided viewing|staff training|teacher workshop|instructor workshop|professional development|administrative|office open|facility open|headquarters hours|annual business meeting|cancel(?:led|ed|lation)|postponed|rescheduled/i;
+const EXCLUSION = /visitor cent(er|re)(?: open| hours)?$|nature center(?: open| hours)?$|education cent(er|re)(?: open| hours)?$|office hours|park store|gift shop|recruit|career fair|job fair|internship|public meeting|commission|closed|closure|volunteer|self.guided viewing|staff training|teacher workshop|instructor workshop|professional development|administrative|office open|facility open|headquarters hours|annual business meeting|cancel(?:led|ed|lation)|postponed|rescheduled/i;
 
 function clean(value) {
   return String(value).replace(/<[^>]*>/g, " ").replace(/&amp;/gi, "&")
@@ -47,8 +47,28 @@ function displayDateFromCalendar(html, index, monthHeadings) {
   return heading.year + "-" + month + "-" + day;
 }
 
+function texasDay(now = new Date()) {
+  const parts = new Intl.DateTimeFormat("en-US", {
+    timeZone: "America/Chicago", year: "numeric", month: "2-digit", day: "2-digit",
+  }).formatToParts(now);
+  const field = key => parts.find(p => p.type === key)?.value || "00";
+  return field("year") + "-" + field("month") + "-" + field("day");
+}
+
+/** Protect the published catalog from unexpected TPWD HTML/template regressions. */
+export function assertNoDiscoveryCollapse(events, previous, now = new Date()) {
+  if (events.length > 2500) throw new Error("TPWD discovery exceeds 2,500 bounded occurrences");
+  const prior = Array.isArray(previous?.events)
+    ? previous.events.filter(row => typeof row.startDate === "string" && row.startDate >= texasDay(now))
+    : [];
+  if (prior.length >= 40 && events.length < prior.length * 0.55) {
+    throw new Error("TPWD source parsed only " + events.length + " records versus " +
+      prior.length + " still-upcoming records in last source snapshot; previous catalog preserved");
+  }
+}
+
 export function parseTpwdCalendar(html, now = new Date()) {
-  const min = now.toISOString().slice(0, 10);
+  const min = texasDay(now);
   const horizon = new Date(Date.parse(min + "T00:00:00Z") + 90 * DAY_MS).toISOString().slice(0, 10);
   const source = String(html);
   const events = new Map();
@@ -69,7 +89,7 @@ export function parseTpwdCalendar(html, now = new Date()) {
     const parkKey = parts[1];
     if (!/^[a-z0-9-]+$/.test(parkKey)) continue;
     const title = clean(match[3]);
-    if (title.length < 5 || title.length > 120 || EXCLUSION.test(title)) continue;
+    if (title.length < 3 || title.length > 120 || EXCLUSION.test(title)) continue;
 
     const dateFromPath = /^\d{4}-\d{2}-\d{2}$/.test(parts.at(-1));
     let date = dateFromPath ? parts.at(-1) : null;
@@ -102,6 +122,7 @@ async function main() {
   if (!events.length) throw new Error("No dated TPWD activities detected; leaving prior catalog untouched");
   let previous;
   try { previous = JSON.parse(await readFile(OUTPUT, "utf8")); } catch { /* first run */ }
+  assertNoDiscoveryCollapse(events, previous);
   const unchanged = JSON.stringify(previous?.events) === JSON.stringify(events);
   // Avoid daily PR churn for an unchanged source, but force periodic freshness.
   if (unchanged && previous?.generatedAt &&
@@ -111,7 +132,7 @@ async function main() {
   }
   await mkdir(dirname(OUTPUT), { recursive: true });
   await writeFile(OUTPUT, JSON.stringify({ generatedAt: new Date().toISOString(), sourceUrl: SOURCE, events }, null, 2) + "\n", "utf8");
-  console.log("TPWD calendar synchronized: " + events.length + " factual records across the next 90 days");
+  console.log("TPWD calendar synchronized: " + events.length + " factual records across " + new Set(events.map(e => e.parkKey)).size + " park identifiers for the next 90 days");
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
   main().catch(error => { console.error(error); process.exitCode = 1; });
