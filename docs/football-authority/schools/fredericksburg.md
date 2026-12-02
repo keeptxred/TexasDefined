@@ -4,7 +4,7 @@
 
 The Fredericksburg Battlin' Billies play in UIL 4A Division I District 13. Their goat mascot has an unusually well documented connection to the Hill Country's ranching history, preserved in a retrospective published by the school district.
 
-- Campus: 1107 S. State Highway 16, Fredericksburg, TX 78624; [official campus](https://fhs.fisd.org/); [location evidence](https://www.fisd.org/community-resources).
+- Campus: 1107 S. State Highway 16, Fredericksburg, TX 78624; [official campus](https://fhs.fisd.org/); [TEA 2026 campus accountability location](https://rptsvr1.tea.texas.gov/cgi/sas/broker?_debug=0&_program=perfrept.perfmast.sas&_service=marykay&ccyy=2026&id=086901001&lev=C&prgopt=reports%2Facct%2Fsummary.sas).
 - [UIL 2026–28 alignment](https://realignment.uiltexas.org/alignments/2026/Alpha_26-28.pdf): 4A Division I District 13.
 - [Official athletics](https://www.fisd.org/our-district/departments/athletics-homepage). No unqualified current head-coach claim.
 
