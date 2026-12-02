@@ -110,6 +110,7 @@ try {
         assert.ok(d.title && d.description && !/noindex/i.test(d.robots), 'SEO metadata/indexability');
         assert.equal(d.h1.length, 1);
         if (target.path === '/county/brazoria' && process.env.GITHUB_EVENT_NAME !== 'pull_request') {
+          assert.ok(await page.locator('[data-county-historic-sites] a[href="/destination/alvin-historical-museum"]').count(), 'Historic-site discovery must remain in SSR and after hydration');
           assert.equal(d.countyRankSnapshot, rankSnapshot.verifiedAt, 'County must render the reviewed Census snapshot on the server and client');
           assert.deepEqual(d.countyRankValues, ['population','landArea','density','waterShare'].map(key=>['#'+rankSnapshot.context[key].rank,'of '+rankSnapshot.context[key].comparedCount+' counties with source data']), 'All four verified ranks must be rendered');
         }
@@ -141,6 +142,27 @@ try {
             if (mode.label === 'mobile' && image.width * image.dpr <= 960) assert.equal(new URL(upstream).searchParams.get('width'),'960','Mobile must select the smaller exact source image');
             report.responsiveMuseumHero = image;
           }
+        }
+        if (target.path === '/county/brazoria' && process.env.GITHUB_EVENT_NAME !== 'pull_request') {
+          const photo = page.locator('img[src*="Courthouse-06-14-2019-001-1920px.jpg"]').first();
+          const figure = photo.locator('..');
+          assert.equal(await photo.getAttribute('loading'), 'lazy', 'Below-fold courthouse photo must not eagerly compete with the first viewport');
+          assert.ok((await photo.getAttribute('srcset'))?.includes('960w') && (await photo.getAttribute('srcset'))?.includes('1280w'), 'Responsive courthouse variants');
+          assert.ok(await figure.locator('figcaption a[href="https://commons.wikimedia.org/wiki/File:Courthouse-06-14-2019-001-1920px.jpg"]').count(), 'Exact original photo attribution');
+          assert.ok(await figure.locator('figcaption a[href="https://creativecommons.org/licenses/by-sa/4.0/"]').count(), 'Explicit reuse license');
+          assert.ok((await figure.locator('figcaption').innerText()).includes('Displayed cropped'), 'Disclose crop');
+          await photo.scrollIntoViewIfNeeded({timeout:15000});
+          const deadline = Date.now() + 20000;
+          let state;
+          do {
+            state = await photo.evaluate(el => ({src:el.currentSrc, complete:el.complete, width:el.naturalWidth, alt:el.alt}));
+            if (state.complete && state.width > 0) break;
+            await new Promise(resolve => setTimeout(resolve,250));
+          } while (Date.now() < deadline);
+          assert.ok(state.complete && state.width > 0 && state.alt.includes('Courthouse'), 'Exact courthouse photo must decode with descriptive alt');
+          const upstream = new URL(state.src).searchParams.get('url');
+          assert.ok(upstream && new URL(upstream).pathname.endsWith('/Courthouse-06-14-2019-001-1920px.jpg'), 'Exact licensed photograph, delivered first-party');
+          report.courthousePhoto = state;
         }
         for (const id of imageIds) {
           const matching = page.locator('img[src*="' + id + '"]').first();

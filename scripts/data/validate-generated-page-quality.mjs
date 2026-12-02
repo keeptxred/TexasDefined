@@ -133,7 +133,7 @@ requireAll('county property link gate', countyGuide, [
 requireAll('entity route index control', entityRoute, [
   'isIndexableEntityPage(loaderData.entity)',
   "robots: indexable ? undefined : 'noindex, follow, max-image-preview:large'",
-  '<CountyGuideSections entity={entity} profile={countyProfile} localGovernment={localGovernment} related={related} countySeriesArticle={countySeriesArticle} />',
+  '<CountyGuideSections entity={entity} profile={countyProfile} localGovernment={localGovernment} related={related} countySeriesArticle={countySeriesArticle} historicSites={countyHistoricSites ?? undefined} />',
 ]);
 forbidAll('generic placeholder copy', entityRoute, [
   'A closer look at ${entity.name}, where to find it, and what else is worth seeing nearby.',
