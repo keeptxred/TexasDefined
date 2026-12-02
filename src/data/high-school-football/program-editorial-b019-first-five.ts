@@ -44,7 +44,8 @@ const profiles: Record<string, FootballProgramEditorial> = {
       "The district dates the opening of Thurgood Marshall High School to August 2002. Its official campus page gives Buffalo Run as the address; the Buffs' history should not be combined with the East Texas Marshall Mavericks.",
       "UIL's all-time appearances table records two state finals for Fort Bend Marshall, in the 2018 and 2019 football seasons, both in 5A Division II. The two separate state-team dossiers are preserved by UIL; neither appearance is a championship.",
       "Marshall's school athletics page lists James Williams as head football coach. This is a dated school-published staff attribution, not an assumption from an older roster.",
-      "For a game-day trip, use Fort Bend ISD's schedule and ticket portal. A Missouri City campus address is not necessarily the game's gate, and an away fixture needs the other host's policies."
+      "For a game-day trip, use Fort Bend ISD's schedule and ticket portal. A Missouri City campus address is not necessarily the game's gate, and an away fixture needs the other host's policies.",
+      "For a historical comparison, use the 2018 and 2019 UIL state-team pages separately: the former lists a district game against Houston Willowridge, while the latter labels that opponent Fort Bend Willowridge. The naming difference does not create two separate Eagles programs, and the old results are not a current district table."
     ],
     "milestones": [
       {
@@ -138,7 +139,8 @@ const profiles: Record<string, FootballProgramEditorial> = {
       "Ridge Point High School opened in August 2010. The campus name explanation connects the school's identity with the nineteenth-century rail corridor serving Missouri City and Stafford, and describes the local agricultural and industrial traffic that used the line.",
       "The school describes a service area spanning parts of Arcola, Fresno, Missouri City and Rosharon. These community names identify the school's reach, not separate campus locations. NCES assigns the physical campus to Fort Bend County.",
       "The school's athletics directory lists Rick LaFavers as football head coach. The UIL places the Panthers in Class 6A District 21 for 2026–28; a playoff division is not an automatically fixed regular-season division.",
-      "Check the district athletic portal for the individual varsity fixture. Do not infer a stadium's entrance, accessible seating or available tickets from a school staff page."
+      "Check the district athletic portal for the individual varsity fixture. Do not infer a stadium's entrance, accessible seating or available tickets from a school staff page.",
+      "For school identification, the Panthers' current athletics page and the school's Waters Lake Boulevard campus information are stronger sources than a general Missouri City address search. The school's railroad history explains the Ridge Point name, not an operating rail service to the stadium."
     ],
     "milestones": [
       {
@@ -232,7 +234,8 @@ const profiles: Record<string, FootballProgramEditorial> = {
       "Fort Bend ISD identifies William B. Travis High School as an August 2006 opening. This Richmond campus is distinct from other Texas schools named Travis, including Austin's Travis High School.",
       "The official football page identifies Kendrick Crumedy as head coach and campus athletic coordinator. The current school athletics directory corroborates his name and offers 2026–27 materials.",
       "The football page contains a separate set of explicitly 2025 summer documents. Their presence is not evidence that those dates apply to the 2026 varsity calendar. Visitors should check the current district schedule.",
-      "Ridge Point and Travis share a 2026–28 UIL 6A District 21 classification. That common regular-season district does not establish the outcome of their meeting or either school's postseason bracket."
+      "Ridge Point and Travis share a 2026–28 UIL 6A District 21 classification. That common regular-season district does not establish the outcome of their meeting or either school's postseason bracket.",
+      "The school's published football contact uses a distinct athletics telephone number, 281-634-7043, while the school main office uses 281-634-7000. The former is useful for questions about the football program; the host event's ticket outlet is the appropriate source for admission availability."
     ],
     "milestones": [
       {
@@ -326,7 +329,8 @@ const profiles: Record<string, FootballProgramEditorial> = {
       "Fort Bend ISD records the first phase of Willowridge High School opening in September 1979. Its current campus address is on Chimney Rock, within Fort Bend County as documented by NCES.",
       "UIL's historical champion list records a 1981 Class 4A final loss to Brownwood and a 1982 Class 4A victory over Corsicana, 22–17. The all-time appearance summary assigns a different historical class label; the year-by-year finals archive controls the historical class attribution used here.",
       "The school lists Kendron Penson as campus athletic coordinator and football head coach; its sports table includes the suffix Sr. Its news page also links a 2026–27 football schedule.",
-      "The current UIL 4A Division I District 10 alignment supersedes older Fort Bend 5A district descriptions. Do not carry an earlier alignment or historical score into this season."
+      "The current UIL 4A Division I District 10 alignment supersedes older Fort Bend 5A district descriptions. Do not carry an earlier alignment or historical score into this season.",
+      "A viewer comparing Willowridge with Fort Bend Marshall should keep the eras separate: Willowridge's 1981 and 1982 finals predate the August 2002 opening of Thurgood Marshall High School. Their later district meetings do not change the Eagles' historical championship record."
     ],
     "milestones": [
       {
@@ -413,7 +417,8 @@ const profiles: Record<string, FootballProgramEditorial> = {
       "NCES lists the physical Fort Hancock High School campus at 100 School Drive in Hudspeth County, with a separate postal box. The high school listing serves grades 7–12, while the district distinguishes middle-school and high-school athletics. A combined event listing does not identify a varsity score.",
       "The official 2026–28 alignment assigns Fort Hancock to six-man 1A Division I District 6. The other four programs are Garden City, Imperial Buena Vista, Lenorah Grady and Rankin. Eleven-man assumptions about team size should not be applied to the Mustangs.",
       "UIL's year-by-year champions archive records Fort Hancock victories in 1986 (50–36 over Christoval), 1988 (76–30 over Zephyr), 1989 (48–24 over Jayton), 1990 (66–17 over Christoval) and 1991 (64–14 over Christoval). The 1992 final is recorded as a loss to Panther Creek. The separate all-time summary's total is inconsistent with the detailed results.",
-      "The district's athletics portal covers multiple sports and age groups. Its calendar can identify high-school and middle-school events together; select the varsity event before planning travel. Current head-coach identity, stadium gate, parking and ADA details remain unconfirmed."
+      "The district's athletics portal covers multiple sports and age groups. Its calendar can identify high-school and middle-school events together; select the varsity event before planning travel. Current head-coach identity, stadium gate, parking and ADA details remain unconfirmed.",
+      "The district's 2026 calendar specifically includes a combined middle-school and high-school football event against Garden City. Before traveling to Hudspeth County, verify which game is being announced, its local kickoff time and its actual host location through the district; a school address does not establish the stadium entrance."
     ],
     "milestones": [
       {
