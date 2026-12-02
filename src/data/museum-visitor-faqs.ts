@@ -7015,12 +7015,12 @@ export const museumVisitorFaqs: Record<string, MuseumVisitorFaq[]> = {
     },
     {
       "question": "Can I visit the railroad depot on the same outing?",
-      "answer": "Yes, the 1907 depot at 200 Depot Centre Boulevard and the adjacent park are natural companions to the museum. The depot is a rental venue; confirm interior access separately with the city.",
-      "verificationUrl": "https://www.alvin.gov/Facilities/Facility/Details/Historic-Depot-Centre-and-Tom-Blakeney-J-1",
+      "answer": "Yes. The National Register nomination documents construction beginning March 21, 1910 and the opening on October 25, 1910; the city visitor listing instead says 1907. Use 200 Depot Centre Boulevard for the depot exterior and adjacent park. The depot is a rental venue; confirm interior access separately with the city.",
+      "verificationUrl": "https://atlas.thc.texas.gov/NR/pdfs/100003467/100003467.pdf",
       "questionOrigin": "editorial-research",
       "questionEvidenceUrl": "https://www.alvin.gov/Facilities/Facility/Details/Historic-Depot-Centre-and-Tom-Blakeney-J-1",
       "reviewCycle": "quarterly",
-      "reviewed": "2026-11-24"
+      "reviewed": "2026-11-30"
     }
   ],
   "el-paso-holocaust-museum": [

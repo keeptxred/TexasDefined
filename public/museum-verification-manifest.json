@@ -179,6 +179,11 @@
           "label": "Depot and trail visitor access"
         },
         {
+          "sourceUrl": "https://atlas.thc.texas.gov/NR/pdfs/100003467/100003467.pdf",
+          "fetchUrl": "https://atlas.thc.texas.gov/NR/pdfs/100003467/100003467.pdf",
+          "label": "FAQ source: National Register nomination, section 8 pages 9–10; construction and opening in 1910"
+        },
+        {
           "sourceUrl": "https://www.visitalvin.com/business/alvin-art-trail",
           "fetchUrl": "https://www.visitalvin.com/business/alvin-art-trail",
           "label": "Art trail"
