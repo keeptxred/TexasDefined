@@ -72,6 +72,7 @@ const prebuildChecks = [
   ['FOOTBALL/B018/ALL-25-WIRING', 'Require 25 separately authored school guides and all five bidirectional campus county cohorts', 'node', ['scripts/ci/verify-football-b018-25-source-wiring.mjs']],
   ['FOOTBALL/B019/FIRST-FIVE-SOURCE', 'Protect five individually researched Batch019 football profiles, 430 historical signed certificates and exact reciprocal counties', 'node', ['scripts/ci/verify-football-b019-first-five-source.mjs']],
   ['FOOTBALL/B019/SECOND-FIVE-SOURCE', 'Protect five more school-specific 2026 football profiles, exact county reciprocity and sourced results', 'node', ['scripts/ci/verify-football-b019-second-five-source.mjs']],
+  ['FOOTBALL/B019/THIRD-FIVE-SOURCE', 'Require individually sourced Fort Worth football history, discrepant scores and all five Tarrant campus edges', 'node', ['scripts/ci/verify-football-b019-third-five-source.mjs']],
   ['FOOTBALL/B018/FIFTH-FIVE-SOURCE', 'Validate five sourced Fort Bend fifth-cohort school guides and county links', 'node', ['scripts/ci/verify-football-b018-fifth-five-source.mjs']],
   ['FOOTBALL/B018/FOURTH-FIVE-SOURCE', 'Validate five sourced Forsan and Fort Bend UIL/TAPPS programs with reciprocal county links', 'node', ['scripts/ci/verify-football-b018-fourth-five-source.mjs']],
   ['FOOTBALL/B018/THIRD-FIVE-SOURCE', 'Verify source-backed Floresville through Forney SSR and reciprocal county links', 'node', ['scripts/ci/verify-football-b018-third-five-source.mjs']],
