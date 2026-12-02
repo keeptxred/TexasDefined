@@ -23,28 +23,64 @@ function clean(value) {
     .replace(/\s+/g, " ").trim();
 }
 
+function displayDateFromCalendar(html, index, monthHeadings) {
+  // TPWD sometimes links directly to a recurring program instead of a
+  // /YYYY-MM-DD occurrence. Use ONLY its explicit month/year section and the
+  // day immediately preceding this h3 event entry. Never guess a year.
+  const heading = [...monthHeadings].reverse().find(item => item.index < index);
+  if (!heading) return null;
+  const context = clean(html.slice(Math.max(heading.index, index - 500), index));
+  const dateLabels = [...context.matchAll(/\b(Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:tember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\s+([0-3]?\d)\b/gi)];
+  const last = dateLabels.at(-1);
+  if (!last || last[1].toLowerCase().slice(0, 3) !== heading.month.toLowerCase().slice(0, 3)) return null;
+  // The label must be part of the entry's immediate metadata, not an earlier
+  // event description or a distant page heading.
+  if (context.length - (last.index + last[0].length) > 115) return null;
+  const month = String(heading.monthNumber).padStart(2, "0");
+  const day = String(Number(last[2])).padStart(2, "0");
+  return heading.year + "-" + month + "-" + day;
+}
+
 export function parseTpwdCalendar(html, now = new Date()) {
   const min = now.toISOString().slice(0, 10);
   const horizon = new Date(Date.parse(min + "T00:00:00Z") + 90 * DAY_MS).toISOString().slice(0, 10);
+  const source = String(html);
   const events = new Map();
-  // Each event instance in TPWD's calendar normally has a dated official URL.
-  // Parse the URL date instead of guessing a year from nearby month headings.
+  const MONTHS = "January February March April May June July August September October November December".split(" ");
+  const monthHeadings = [...source.matchAll(/<h2\b[^>]*>([\s\S]*?)<\/h2>/gi)]
+    .map(match => {
+      const label = clean(match[1]);
+      const parsed = /^(January|February|March|April|May|June|July|August|September|October|November|December)\s+(20\d{2})$/i.exec(label);
+      return parsed ? { index: match.index, month: parsed[1], monthNumber: MONTHS.findIndex(m => m.toLowerCase() === parsed[1].toLowerCase()) + 1, year: parsed[2] } : null;
+    }).filter(Boolean);
   const anchors = /<a\b[^>]*\bhref\s*=\s*(["'])(.*?)\1[^>]*>([\s\S]*?)<\/a>/gi;
-  for (const match of String(html).matchAll(anchors)) {
+  for (const match of source.matchAll(anchors)) {
     let url;
     try { url = new URL(match[2].replace(/&amp;/gi, "&"), SOURCE); } catch { continue; }
-    if (url.origin !== "https://tpwd.texas.gov") continue;
+    if (url.origin !== "https://tpwd.texas.gov" || url.search || url.hash) continue;
     const parts = url.pathname.replace(/\/$/, "").split("/").filter(Boolean);
-    if (parts.length < 4 || parts.length > 8 || parts[0] !== "calendar") continue;
+    if (parts.length < 3 || parts.length > 8 || parts[0] !== "calendar") continue;
     const parkKey = parts[1];
-    const date = parts.at(-1);
-    if (!/^[a-z0-9-]+$/.test(parkKey) || !/^\d{4}-\d{2}-\d{2}$/.test(date)) continue;
+    if (!/^[a-z0-9-]+$/.test(parkKey)) continue;
+    const title = clean(match[3]);
+    if (title.length < 5 || title.length > 120 || EXCLUSION.test(title)) continue;
+
+    const dateFromPath = /^\d{4}-\d{2}-\d{2}$/.test(parts.at(-1));
+    let date = dateFromPath ? parts.at(-1) : null;
+    if (!dateFromPath) {
+      // Only event-title links inside an actual h3 in a month/year section
+      // qualify. Sidebar category links, park links, and editorial mentions
+      // cannot supply their own dates or enter the catalog.
+      const h3Start = source.lastIndexOf("<h3", match.index);
+      const h3End = source.lastIndexOf("</h3", match.index);
+      if (h3Start < 0 || h3Start < h3End || match.index - h3Start > 450) continue;
+      date = displayDateFromCalendar(source, match.index, monthHeadings);
+      if (!date) continue;
+    }
     const parsedDate = new Date(date + "T12:00:00Z");
     if (Number.isNaN(parsedDate.getTime()) || parsedDate.toISOString().slice(0, 10) !== date) continue;
     if (date < min || date > horizon) continue;
-    const title = clean(match[3]);
-    if (title.length < 5 || title.length > 120 || EXCLUSION.test(title)) continue;
-    const officialUrl = url.origin + url.pathname;
+    const officialUrl = url.origin + url.pathname.replace(/\/$/, "") + (dateFromPath ? "" : "/" + date);
     events.set(officialUrl, { title, startDate: date, parkKey, officialUrl });
   }
   return [...events.values()].sort((a, b) => a.startDate.localeCompare(b.startDate) || a.title.localeCompare(b.title));
