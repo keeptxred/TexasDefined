@@ -50,7 +50,7 @@ for(const slug of expected){
 }
 assert.ok(entries['fort-worth-boswell'].overview.join(' ').includes('Eagle Mountain–Saginaw ISD'),
   'Boswell belongs to EMS ISD not FWISD');
-assert.ok(entries['fort-worth-carter-riverside'].overview.join(' ').includes('0–0'),
+assert.ok((entries['fort-worth-carter-riverside'].intro + entries['fort-worth-carter-riverside'].overview.join(' ')).includes('0–0'),
   'disclose school-hosted 0–0 score placeholder vs 6–4 third-party reporting');
 assert.ok(entries['fort-worth-benbrook'].overview.join(' ').includes('7–4'),
   'Benbrook must include Kimball postseason defeat after 7–3 regular-season finish');
