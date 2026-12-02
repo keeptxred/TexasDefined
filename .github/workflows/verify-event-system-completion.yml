@@ -34,6 +34,9 @@ on:
       - 'src/components/content/CountyStateParks.tsx'
       - 'src/components/content/CountyTpwdActivities.tsx'
       - 'scripts/events/validate-tpwd-local-discovery.test.mjs'
+      - 'src/data/events/tpwd-recurring-groups.ts'
+      - 'scripts/events/tpwd-recurring-groups.test.mjs'
+      - 'src/data/events/texas-event-calendar.server.ts'
   schedule:
     - cron: '41 11 * * *'
   workflow_dispatch:
@@ -64,6 +67,8 @@ jobs:
         run: node --test scripts/events/sync-tpwd-calendar.test.mjs
       - name: Verify TPWD city/county discovery and source data contracts
         run: node --experimental-strip-types --test scripts/events/validate-tpwd-local-discovery.test.mjs
+      - name: Verify recurring TPWD programs retain park and occurrence dates
+        run: node --experimental-strip-types --test scripts/events/tpwd-recurring-groups.test.mjs
       - name: Validate GSC alternate canonicals and acceptance probe syntax
         run: |
           node scripts/data/validate-gsc-indexation-remediation.mjs

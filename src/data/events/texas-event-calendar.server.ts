@@ -1,5 +1,6 @@
 import type { TexasEventRecord } from "./texas-event-record";
 import { resolveEventTicketCta } from "./ticketing";
+import { groupTpwdRecurringCalendarRecords } from "./tpwd-recurring-groups";
 
 export interface GlobalEventCalendarSearch {
   featured: string;
@@ -176,9 +177,14 @@ export function buildGlobalEventCalendarServer(
   // On a selected day, newly starting performances must not be buried behind
   // 48 continuous-season attractions that opened earlier. Stable sort keeps
   // the existing order within each group and preserves all calendar counts.
-  const displayed = (exactDay
+  const sorted = exactDay
     ? [...filtered].sort((left, right) => Number(right.startDate === exactDay) - Number(left.startDate === exactDay))
-    : filtered).slice(0, 48);
+    : filtered;
+  // Repeating TPWD ranger programs are displayed once per park and official
+  // program, retaining their complete list of dates from the current filter.
+  // Calendar day counters still use the individual source-qualified occurrences.
+  const grouped = groupTpwdRecurringCalendarRecords(sorted);
+  const displayed = grouped.slice(0, 48);
   const monthKey = validDate(search.start) ? search.start.slice(0, 7) : today.slice(0, 7);
   const { start: monthStart, end: monthEnd } = monthBounds(monthKey);
   const nextEvent = contextMatches.find((event) => (event.endDate ?? event.startDate) >= today);
@@ -195,14 +201,15 @@ export function buildGlobalEventCalendarServer(
 
   return {
     monthLabel: formatMonth(monthKey),
-    totalCount: filtered.length,
+    totalCount: grouped.length,
+    occurrenceCount: filtered.length,
     dateSummary: exactDay
       ? `Selected ${formatDay(exactDay)}.`
       : search.start || search.end
         ? `${formatDay(search.start || monthStart)} through ${formatDay(search.end || search.start || monthEnd)}.`
         : "Showing the source-qualified upcoming calendar.",
     resultsHeading: exactDay ? `Events on ${formatDay(exactDay)}` : "Events matching this view",
-    truncated: filtered.length > displayed.length,
+    truncated: grouped.length > displayed.length,
     showClearDates: Boolean(search.start || search.end),
     previousHref: calendarHref(search, monthBounds(shiftMonth(monthKey, -1))),
     todayHref: calendarHref(search, { start: today, end: today }),
@@ -226,8 +233,10 @@ export function buildGlobalEventCalendarServer(
         ariaLabel: `${formatDay(day)}${count ? `, ${count} events` : ", no events"}`,
       };
     }),
-    results: displayed.map((event) => ({
+    results: displayed.map(({ record: event, dates }) => ({
       ...event,
+      additionalDates: dates.slice(1, 5).map(formatShortDay),
+      additionalDateCount: Math.max(0, dates.length - 1),
       // When upstream records have no editorial guide, link to the dated calendar instead.
       guidePath: event.guidePath || calendarHref(search, { start: event.startDate, end: event.startDate }),
       dateLabel: formatRange(event),

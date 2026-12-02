@@ -109,3 +109,15 @@ test("unexpected source coverage collapse leaves older published data intact", (
   assert.doesNotThrow(() => assertNoDiscoveryCollapse(Array.from({length: 30}), {events: []}, now));
   assert.throws(() => assertNoDiscoveryCollapse(Array.from({length: 2501}), previous, now), /2,500/);
 });
+
+test("excludes official agency recruiting and professional-training events from visitor catalog", () => {
+  const html = [
+    link("Angler Education Instructor Training Workshop", "/calendar/education/angler-ed/training/2026-12-05"),
+    link("Project WILD Workshop", "/calendar/education/project-wild/2026-12-05"),
+    link("Wildlife Tax Valuation Workshop", "/calendar/wildlife/valuation/2026-12-05"),
+    link("JBSA Ft. Sam Houston Job & Resource Fair", "/calendar/recruiting/resource-fair/2026-12-05"),
+    link("Fly Fishing at the Buda Trout Stocking", "/calendar/education/fly-fishing-buda/2026-12-05"),
+  ].join("");
+  const rows = parseTpwdCalendar(html, new Date("2026-12-01T15:00:00Z"));
+  assert.deepEqual(rows.map(e => e.title), ["Fly Fishing at the Buda Trout Stocking"]);
+});

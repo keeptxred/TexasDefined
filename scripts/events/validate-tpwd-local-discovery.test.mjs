@@ -75,3 +75,22 @@ test("TPWD date and identity utilities remain governed by source freshness", asy
   assert.match(source, /matchesTpwdPark\(destination, event\.parkKey\)/);
   assert.match(source, /event\.startDate >= today/);
 });
+
+test("TPWD visitor-center calendar records use two existing verified guides, not guessed agency geography", async () => {
+  const loader = await read("src/data/events/tpwd-event-records.server.ts");
+  for (const marker of [
+    '"texas-freshwater-fisheries-center"',
+    'name: "Texas Freshwater Fisheries Center"',
+    'nearestTown: "Athens"',
+    'county: "Henderson County"',
+    '"sea-center"',
+    'name: "Sea Center Texas"',
+    'nearestTown: "Lake Jackson"',
+    'county: "Brazoria County"',
+  ]) assert.ok(loader.includes(marker), "Expected first-party grounded center: " + marker);
+  assert.ok(loader.includes("if (matches.length > 1) return undefined;"), "Ambiguous locations must not be invented");
+  const places = await read("src/data/aquarium-marine-destinations-3.ts");
+  const fisheries = await read("src/data/approved-attraction-authority-drafts.ts");
+  assert.ok(places.includes('slug: "sea-center-texas"'));
+  assert.ok(fisheries.includes('slug: "texas-freshwater-fisheries-center"'));
+});
