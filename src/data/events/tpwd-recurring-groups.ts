@@ -13,11 +13,11 @@ export interface CalendarGroupingItem {
 
 export function groupTpwdRecurringCalendarRecords<T extends CalendarGroupingItem>(records: readonly T[]) {
   const groups = new Map<string, { record: T; dates: string[] }>();
-  for (const record of records) {
+  for (const [index, record] of records.entries()) {
     const isTpwd = record.sourceName === "Texas Parks and Wildlife Department";
     const key = isTpwd
       ? ["tpwd", record.officialEventUrl, record.venueId ?? "", record.title.trim().toLocaleLowerCase("en-US")].join(":")
-      : "event:" + record.id;
+      : "event:" + index;
     const group = groups.get(key);
     if (group) {
       if (!group.dates.includes(record.startDate)) group.dates.push(record.startDate);
