@@ -14,6 +14,11 @@ export type VerifiedFootballSchoolIdentity = {
 // Verify identities classification-first (6A, then 5A through 1A); the original user-supplied seed list
 // must never control profile availability, public order, or enrichment priority.
 export const VERIFIED_FOOTBALL_SCHOOL_IDENTITIES: readonly VerifiedFootballSchoolIdentity[] = [
+  { slug: 'georgetown', mascot: 'Eagles', sourceUrl: 'https://ghs.georgetownisd.org/school-information/school-information/overview', sourceLabel: 'Official school or district athletics identity', verifiedAt: '2026-12-03' },
+  { slug: 'georgetown-east-view', mascot: 'Patriots', sourceUrl: 'https://www.georgetownisdnews.org/news/georgetown-isd-names-new-head-football-coach-for-east-view-high-school', sourceLabel: 'Official school or district athletics identity', verifiedAt: '2026-12-03' },
+  { slug: 'geronimo-navarro', mascot: 'Panthers', sourceUrl: 'https://www.navarroisd.us/athletics', sourceLabel: 'Official school or district athletics identity', verifiedAt: '2026-12-03' },
+  { slug: 'gholson', mascot: 'Wildcats', sourceUrl: 'https://www.gholsonisd.org/', sourceLabel: 'Official school or district athletics identity', verifiedAt: '2026-12-03' },
+  { slug: 'giddings', mascot: 'Buffaloes', sourceUrl: 'https://www.giddingsisd.net/o/ghs/article/1981532', sourceLabel: 'Official school or district athletics identity', verifiedAt: '2026-12-03' },
   { slug: 'garrison', mascot: 'Bulldogs', sourceUrl: 'https://www.garrisonisd.com/page/football', sourceLabel: 'Official school or district athletics identity', verifiedAt: '2026-12-03' },
   { slug: 'gatesville', mascot: 'Hornets', sourceUrl: 'https://hs.gatesvilleisd.org/hsdazzlers', sourceLabel: 'Official school or district athletics identity', verifiedAt: '2026-12-03' },
   { slug: 'geneva-boerne', mascot: 'Eagles', sourceUrl: 'https://www.genevaschooltx.org/gsb-football-wins-state/', sourceLabel: 'Official school or district athletics identity', verifiedAt: '2026-12-03' },
