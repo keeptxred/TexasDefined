@@ -307,7 +307,9 @@ const footballTeamSeasonOverlay = read(footballTeamSeasonOverlayPath);
     'title: editorial?.seo?.title ?? defaultTitle',
     "const description = editorial?.seo?.description ?? (program",
     'non-UIL programs are not forced into UIL classifications',
-    'const sportsTeamDescription = program || privateAlignment || governingBodyHint',
+    "const sportsTeamDescription = editorial?.programStatus === 'historical'",
+    'historical football program formerly listed',
+    ': program || privateAlignment || governingBodyHint',
   ]) requireText(featuredProfileRoute, marker, 'Football profile unique SEO metadata');
   if (featuredProfileRoute.includes('announced 2026 football-season cancellation')) {
     errors.push('Football SportsTeam schema must not infer season cancellation from a generic editorial notice.');
