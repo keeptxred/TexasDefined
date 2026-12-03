@@ -223,12 +223,14 @@ export const VERIFIED_PRIVATE_FOOTBALL_ALIGNMENTS: readonly VerifiedPrivateFootb
   {
     slug: 'grace-academy-georgetown',
     association: 'TAIAO',
-    divisionLabel: 'Division III',
-    seasonLabel: '2026',
-    sourceUrl: 'https://www.maxpreps.com/news/jAvIFxYHS0SnJhlQZgOsUw/fan-guide-to-the-2026-texas-high-school-football-season-presented-by-huntington-bank.htm',
-    sourceLabel: 'MaxPreps 2026 Texas high school football fan guide',
+    divisionLabel: 'Division II',
+    districtLabel: 'North',
+    footballType: '6-Man',
+    seasonLabel: '2026-27',
+    sourceUrl: 'https://www.maxpreps.com/tx/georgetown/grace-academy/football/standings/',
+    sourceLabel: '2026 TAIAO Division II North standings; official school varsity page confirms TAIAO',
     sourceKind: 'current-secondary',
-    verifiedAt: '2026-09-19',
+    verifiedAt: '2026-12-03',
   },
 ];
 
