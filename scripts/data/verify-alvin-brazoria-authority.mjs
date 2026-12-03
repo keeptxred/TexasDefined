@@ -27,6 +27,8 @@ const source = {
 };
 check('Alvin depot primary-record date', source.city.includes('October 25, 1910') && source.city.includes('1907') && source.feature.includes('1910') && source.city.includes('2100003467'), 'National Register nomination: 1910 construction/opening, distinguish municipal 1907 claim');
 check('Alvin verified Census estimate', /alvin: \{\s*population2020: 27_098,\s*censusUrl: '[^']+PST045225',\s*populationEstimate: \{ value: 30_115, year: 2025, asOf: 'July 1, 2025' \}/.test(source.city), '2020 decennial count and July 2025 Census estimate');
+const migratedCountySources = ['https://www.brazoriacountytx.gov/about_us/history.php','https://www.brazoriacountytx.gov/departments/museum/index.php'];
+check('Brazoria migrated official sources', migratedCountySources.every(url => source.feature.includes(url)) && !source.feature.includes('https://www.brazoriacountytx.gov/about-us/history'), 'Current county history and official museum references');
 check('Brazoria county roster source', source.county.includes("brazoria: ['Alvin', 'Angleton', 'Pearland', 'Lake Jackson', 'Freeport', 'Brazoria', 'West Columbia', 'Surfside Beach']"), 'Explicit verified communities including Alvin');
 for (const term of ['Alvin Morgan', 'Froberg', 'Bob Briscoe Park', 'Nolan Ryan', 'Slover', 'Maury Maverick Bridge']) {
   check('Alvin city source: ' + term, source.city.includes(term), 'City authority profile');
@@ -274,6 +276,7 @@ for (const target of targets) {
       check(url + ' municipal visitor logistics', ['118 S. Magnolia', '200 Depot Centre Boulevard', '300 W. Sealy', '6:30 a.m. to 10:30 p.m.','designated parking'].every(marker => visible.includes(marker)) && anchors.includes('https://www.alvin.gov/482/Park-Rules'), 'Park hours are not interior opening hours; municipal source link');
     }
     if (target.path === '/county/brazoria' && process.env.GITHUB_EVENT_NAME !== 'pull_request') {
+      for (const official of migratedCountySources) check(url + ' migrated official reference ' + official, anchors.includes(official), 'Rendered current official county reference');
       check(url + ' verified civic facts', visible.includes('372,031') && visible.includes('419,080') && visible.includes('Brazoria Central Appraisal District'), 'Current Census estimate and appraisal district name');
       check(url + ' direct office contacts', ['Marcel Pierel III','979-849-7792','Kristin R. Bulanek','979-864-1320','Official appraisal district contact details','Official tax office contact details'].every(s=>visible.includes(s)), 'Dated contact facts must actually render; expired or missing facts require editorial review');
       for (const official of ['https://esearch.brazoriacad.org/','https://brazoriacad.org/property-tax-exemption-forms/','https://brazoriacad.org/how-to-efile-a-protest/','https://tax.brazoriacountytx.gov/']) check(url + ' official service ' + official, anchors.includes(official), 'Rendered direct service link');
