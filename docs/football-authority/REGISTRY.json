@@ -15,93 +15,48 @@
     "NOT_REVIEWED": 762
   },
   "batch": {
-    "number": 22,
+    "number": 23,
     "slugs": [
-      "gordon",
-      "gorman",
-      "grace-academy-georgetown",
-      "graham",
-      "granbury",
-      "grand-prairie",
-      "grand-saline",
-      "grandfalls-royalty",
-      "grandview",
-      "granger",
-      "grapeland",
-      "grapevine",
-      "greenville",
-      "gregory-portland",
-      "groesbeck",
-      "groom",
-      "groveton",
-      "gruver",
-      "gunter",
-      "gustine",
-      "guthrie",
-      "hale-center",
-      "hallettsville",
-      "hallsville",
-      "haltom-city-haltom"
+      "hamilton",
+      "hamlin",
+      "hamshire-fannett",
+      "happy",
+      "hardin",
+      "hardin-jefferson",
+      "harleton",
+      "harlingen",
+      "harlingen-south",
+      "harmony-school-of-innovation",
+      "harper",
+      "harrold",
+      "hart",
+      "harvest-christian-bartonville",
+      "haskell",
+      "haskell-paint-creek",
+      "hawkins",
+      "hawley",
+      "hearne",
+      "hebbronville",
+      "hedley",
+      "hemphill",
+      "hempstead",
+      "henderson",
+      "henrietta"
     ],
-    "state": "VERIFIED_BATCH_022_COMPLETE",
+    "state": "ASSIGNED_BATCH_023",
     "dateAssigned": "2026-12-03",
-    "selectionRule": "First 25 canonical NOT_REVIEWED records with null batch in stable registry order after protected Batch021 graduation PR #7986",
-    "individuallyVerified": 25,
-    "remainingAssigned": 0,
-    "assignmentBranch": "feat/football-b022-assign-25-20261203",
+    "selectionRule": "First 25 canonical NOT_REVIEWED records with null batch in stable registry order after protected Batch022 graduation PR #7995",
+    "individuallyVerified": 0,
+    "remainingAssigned": 25,
+    "assignmentBranch": "feat/football-b023-assign-25-20261203",
     "maxSchoolsPerBatch": 25,
     "currentSchool": null,
-    "nextSchool": null,
-    "implementedOnBranch": 25,
-    "remainingToImplement": 0,
-    "remainingToVerify": 0,
-    "notes": "25 independent guides passed signed Worker Chrome: 75 viewports, 25 county links, 25 Googlebot checks, 14/11 sitemap split, 75 screenshots, same closing Worker and zero failures. Separate independent ZIP audit passed. All 505 historical certifications preserved; no photo rights, manual accessibility, editor approval, score or Google indexing claim.",
-    "noNextBatchAssigned": true,
-    "verifiedAt": "2026-12-03",
-    "completionBasis": "Non-skipped Chrome #47196963096, independently downloaded SHA256-verified artifact #15769903828 5aca01735e794a98f5fc60345ec6da4b93fbbc7250bc0aa7d67f66b3b7476975; exact source f38d858368ba6c9bc759c3100863033a3b6a1664, Worker 361f24c4-2882-443d-8257-612e669b201d, signed deployment ledger #8268148831; separate audit #47208748720 decoded 75 PNGs and validated every report/ledger assertion.",
-    "technicalAcceptance": {
-      "schoolCount": 25,
-      "viewports": [
-        1366,
-        390,
-        320
-      ],
-      "schoolCasesPassed": 75,
-      "schoolCasesFailed": 0,
-      "countyCasesPassed": 25,
-      "countyCasesFailed": 0,
-      "screenshotsSaved": 75,
-      "browserExecutionCount": 1,
-      "workerVersionMatchesDeploy": true,
-      "observedWorkerVersions": [
-        "361f24c4-2882-443d-8257-612e669b201d"
-      ],
-      "closingWorkerVersion": "361f24c4-2882-443d-8257-612e669b201d",
-      "productionDeploymentGitSha": "f38d858368ba6c9bc759c3100863033a3b6a1664",
-      "chromeRunId": 47196963096,
-      "chromeArtifactId": 15769903828,
-      "chromeRunUrl": "https://github.com/keeptxred/TexasDefined/actions/runs/47196963096",
-      "chromeArtifactUrl": "https://github.com/keeptxred/TexasDefined/actions/runs/47196963096/artifacts/15769903828",
-      "artifactSha256": "5aca01735e794a98f5fc60345ec6da4b93fbbc7250bc0aa7d67f66b3b7476975",
-      "githubWorkerLedgerDeploymentId": 8268148831,
-      "sitemapNotAssertedByThisChromeRun": false,
-      "googleDeliveryPolicyChecks": 25,
-      "googleSitemapEligible": 14,
-      "googlebotStagedBingOnly": 11,
-      "sitemapGoogleFeed": "/sitemap.xml",
-      "sitemapBingFeed": "/sitemap-bing-football.xml",
-      "editorialHumanSignoffsClaimed": 0,
-      "manualAccessibilityAccepted": false,
-      "schoolPhotoReuseRightsAccepted": false,
-      "limitation": "Technical browser and delivered robots/sitemap policy only; not Google indexing, current scores, photo license rights, manual WCAG/ADA or human editorial approval.",
-      "independentArtifactAuditRunId": 47208748720,
-      "independentArtifactAuditJobId": 144620131115,
-      "independentArtifactAuditArtifactId": 15776827580,
-      "independentArtifactAuditArtifactSha256": "ac85c01b2e166a55b4578a38c345add30345bbad677c7cee42613c9bfe0e477a",
-      "independentArtifactAuditRunUrl": "https://github.com/keeptxred/TexasDefined/actions/runs/47208748720",
-      "independentZipSha256Matches": true,
-      "independentPngDecodes": 75
-    }
+    "nextSchool": "hamilton",
+    "implementedOnBranch": 0,
+    "remainingToImplement": 25,
+    "remainingToVerify": 25,
+    "notes": "Assignment only. Preserve all 530 historical certifications; independently research each school and verify one signed production browser run before graduation.",
+    "noNextBatchAssigned": true
   },
   "statusValues": [
     "NOT_REVIEWED",
@@ -18795,7 +18750,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/3AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/hamilton",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 23
     },
     {
       "id": "uil:hamlin",
@@ -18809,7 +18764,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/2AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/hamlin",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 23
     },
     {
       "id": "uil:hamshire-fannett",
@@ -18823,7 +18778,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/4AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/hamshire-fannett",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 23
     },
     {
       "id": "uil:happy",
@@ -18837,7 +18792,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/1AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/happy",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 23
     },
     {
       "id": "uil:hardin",
@@ -18851,7 +18806,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/3AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/hardin",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 23
     },
     {
       "id": "uil:hardin-jefferson",
@@ -18865,7 +18820,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/4AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/hardin-jefferson",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 23
     },
     {
       "id": "uil:harleton",
@@ -18879,7 +18834,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/2AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/harleton",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 23
     },
     {
       "id": "uil:harlingen",
@@ -18893,7 +18848,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/6ABBFB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/harlingen",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 23
     },
     {
       "id": "uil:harlingen-south",
@@ -18907,7 +18862,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/5AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/harlingen-south",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 23
     },
     {
       "id": "uil:harmony-school-of-innovation",
@@ -18921,7 +18876,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/4AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/harmony-school-of-innovation",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 23
     },
     {
       "id": "uil:harper",
@@ -18935,7 +18890,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/2AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/harper",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 23
     },
     {
       "id": "uil:harrold",
@@ -18949,7 +18904,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/1AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/harrold",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 23
     },
     {
       "id": "uil:hart",
@@ -18963,7 +18918,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/1AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/hart",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 23
     },
     {
       "id": "featured:harvest-christian-bartonville",
@@ -18977,7 +18932,7 @@
       "source": "src/data/high-school-football/featured-programs.ts",
       "url": "https://texasdefined.com/texas-high-school-football-teams/harvest-christian-bartonville",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 23
     },
     {
       "id": "uil:haskell",
@@ -18991,7 +18946,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/2AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/haskell",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 23
     },
     {
       "id": "uil:haskell-paint-creek",
@@ -19005,7 +18960,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/1AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/haskell-paint-creek",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 23
     },
     {
       "id": "uil:hawkins",
@@ -19019,7 +18974,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/2AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/hawkins",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 23
     },
     {
       "id": "uil:hawley",
@@ -19033,7 +18988,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/2AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/hawley",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 23
     },
     {
       "id": "uil:hearne",
@@ -19047,7 +19002,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/2AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/hearne",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 23
     },
     {
       "id": "uil:hebbronville",
@@ -19061,7 +19016,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/3AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/hebbronville",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 23
     },
     {
       "id": "uil:hedley",
@@ -19075,7 +19030,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/1AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/hedley",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 23
     },
     {
       "id": "uil:hemphill",
@@ -19089,7 +19044,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/2AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/hemphill",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 23
     },
     {
       "id": "uil:hempstead",
@@ -19103,7 +19058,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/3AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/hempstead",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 23
     },
     {
       "id": "uil:henderson",
@@ -19117,7 +19072,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/4AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/henderson",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 23
     },
     {
       "id": "uil:henrietta",
@@ -19131,7 +19086,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/3AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/henrietta",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 23
     },
     {
       "id": "uil:hereford",
@@ -31471,6 +31426,95 @@
         "manualAccessibilityAccepted": false,
         "schoolPhotoReuseRightsAccepted": false,
         "limitation": "Technical browser and delivered robots/sitemap policy only; not Google indexing, current scores, photo license rights, manual WCAG/ADA or human editorial approval."
+      }
+    },
+    {
+      "number": 22,
+      "slugs": [
+        "gordon",
+        "gorman",
+        "grace-academy-georgetown",
+        "graham",
+        "granbury",
+        "grand-prairie",
+        "grand-saline",
+        "grandfalls-royalty",
+        "grandview",
+        "granger",
+        "grapeland",
+        "grapevine",
+        "greenville",
+        "gregory-portland",
+        "groesbeck",
+        "groom",
+        "groveton",
+        "gruver",
+        "gunter",
+        "gustine",
+        "guthrie",
+        "hale-center",
+        "hallettsville",
+        "hallsville",
+        "haltom-city-haltom"
+      ],
+      "state": "VERIFIED_BATCH_022_COMPLETE",
+      "dateAssigned": "2026-12-03",
+      "selectionRule": "First 25 canonical NOT_REVIEWED records with null batch in stable registry order after protected Batch021 graduation PR #7986",
+      "individuallyVerified": 25,
+      "remainingAssigned": 0,
+      "assignmentBranch": "feat/football-b022-assign-25-20261203",
+      "maxSchoolsPerBatch": 25,
+      "currentSchool": null,
+      "nextSchool": null,
+      "implementedOnBranch": 25,
+      "remainingToImplement": 0,
+      "remainingToVerify": 0,
+      "notes": "25 independent guides passed signed Worker Chrome: 75 viewports, 25 county links, 25 Googlebot checks, 14/11 sitemap split, 75 screenshots, same closing Worker and zero failures. Separate independent ZIP audit passed. All 505 historical certifications preserved; no photo rights, manual accessibility, editor approval, score or Google indexing claim.",
+      "noNextBatchAssigned": true,
+      "verifiedAt": "2026-12-03",
+      "completionBasis": "Non-skipped Chrome #47196963096, independently downloaded SHA256-verified artifact #15769903828 5aca01735e794a98f5fc60345ec6da4b93fbbc7250bc0aa7d67f66b3b7476975; exact source f38d858368ba6c9bc759c3100863033a3b6a1664, Worker 361f24c4-2882-443d-8257-612e669b201d, signed deployment ledger #8268148831; separate audit #47208748720 decoded 75 PNGs and validated every report/ledger assertion.",
+      "technicalAcceptance": {
+        "schoolCount": 25,
+        "viewports": [
+          1366,
+          390,
+          320
+        ],
+        "schoolCasesPassed": 75,
+        "schoolCasesFailed": 0,
+        "countyCasesPassed": 25,
+        "countyCasesFailed": 0,
+        "screenshotsSaved": 75,
+        "browserExecutionCount": 1,
+        "workerVersionMatchesDeploy": true,
+        "observedWorkerVersions": [
+          "361f24c4-2882-443d-8257-612e669b201d"
+        ],
+        "closingWorkerVersion": "361f24c4-2882-443d-8257-612e669b201d",
+        "productionDeploymentGitSha": "f38d858368ba6c9bc759c3100863033a3b6a1664",
+        "chromeRunId": 47196963096,
+        "chromeArtifactId": 15769903828,
+        "chromeRunUrl": "https://github.com/keeptxred/TexasDefined/actions/runs/47196963096",
+        "chromeArtifactUrl": "https://github.com/keeptxred/TexasDefined/actions/runs/47196963096/artifacts/15769903828",
+        "artifactSha256": "5aca01735e794a98f5fc60345ec6da4b93fbbc7250bc0aa7d67f66b3b7476975",
+        "githubWorkerLedgerDeploymentId": 8268148831,
+        "sitemapNotAssertedByThisChromeRun": false,
+        "googleDeliveryPolicyChecks": 25,
+        "googleSitemapEligible": 14,
+        "googlebotStagedBingOnly": 11,
+        "sitemapGoogleFeed": "/sitemap.xml",
+        "sitemapBingFeed": "/sitemap-bing-football.xml",
+        "editorialHumanSignoffsClaimed": 0,
+        "manualAccessibilityAccepted": false,
+        "schoolPhotoReuseRightsAccepted": false,
+        "limitation": "Technical browser and delivered robots/sitemap policy only; not Google indexing, current scores, photo license rights, manual WCAG/ADA or human editorial approval.",
+        "independentArtifactAuditRunId": 47208748720,
+        "independentArtifactAuditJobId": 144620131115,
+        "independentArtifactAuditArtifactId": 15776827580,
+        "independentArtifactAuditArtifactSha256": "ac85c01b2e166a55b4578a38c345add30345bbad677c7cee42613c9bfe0e477a",
+        "independentArtifactAuditRunUrl": "https://github.com/keeptxred/TexasDefined/actions/runs/47208748720",
+        "independentZipSha256Matches": true,
+        "independentPngDecodes": 75
       }
     }
   ]
