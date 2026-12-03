@@ -1,0 +1,58 @@
+name: Diagnose failed Batch023 real Chrome artifact (no certification)
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/diagnose-football-b023-failed-evidence.yml'
+  workflow_dispatch:
+permissions:
+  actions: read
+  contents: read
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Download failed original evidence and print exact case diagnostics
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh api repos/keeptxred/TexasDefined/actions/artifacts/15782508680/zip > /tmp/b023-failed.zip
+          echo 'e30e9c4976f7a02655085a35c0a52e78e5df764da1e8168d39a62817a226863f  /tmp/b023-failed.zip' | sha256sum -c -
+          python - <<'PY'
+          import json,zipfile
+          with zipfile.ZipFile('/tmp/b023-failed.zip') as z:
+              names=[n for n in z.namelist() if n.endswith('b023-chrome-report.json')]
+              assert len(names)==1,names
+              d=json.loads(z.read(names[0]))
+              assert d['batch']==23
+              assert d['sourceCommit']=='96954603defe8a2fb5ffcdf10b5baac874cf6002'
+              assert d['workerVersion']=='9b699c30-9f6b-45e1-b174-86431b1e4b62'
+              print('schoolChecks:',len(d['schoolChecks']),'countyChecks:',len(d['countyChecks']),'screenshots:',len(d['screenshots']),'googleChecks:',len(d['googleDeliveryChecks']))
+              print('FAILURES:',json.dumps(d['failures'],indent=2))
+              print('MISSING VIEWPORTS:',sorted(set((s,w) for s in d['schoolSlugs'] for w in (1366,390,320))-set((x['slug'],x['width']) for x in d['schoolChecks'])))
+              print('MISSING COUNTIES:',sorted(set(d['schoolSlugs'])-set(x['slug'] for x in d['countyChecks'])))
+          PY
+
+      - name: Inspect the exact published HTML for both deterministic failures
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import urllib.request,re,html
+          for slug in ['harmony-school-of-innovation','hedley']:
+              url='https://texasdefined.com/texas-high-school-football-teams/'+slug
+              rq=urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0 Batch023 diagnostic','Cache-Control':'no-cache'})
+              with urllib.request.urlopen(rq,timeout=60) as r:
+                  assert r.status==200
+                  assert r.headers.get('x-texasdefined-worker-version')=='9b699c30-9f6b-45e1-b174-86431b1e4b62'
+                  data=r.read().decode()
+              print('SLUG:',slug)
+              print('TITLE:',html.unescape(re.search(r'<title>(.*?)</title>',data,re.S).group(1)))
+              main=re.search(r'<main(?:\s[^>]*)?>(.*?)</main>',data,re.S).group(1)
+              text=html.unescape(re.sub(r'<[^>]+>',' ',main))
+              for marker in ['Secondary grades ended','Historical alignment reference','Current district','historical program','secondary grades','football-current-season']:
+                  print(marker,'MAIN:',marker.lower() in text.lower(),'RAW:',marker.lower() in main.lower())
+              print('HEADINGS:',[html.unescape(re.sub(r'<[^>]+>',' ',v)).strip() for v in re.findall(r'<h[12](?:\s[^>]*)?>(.*?)</h[12]>',main,re.S)][:25])
+          PY

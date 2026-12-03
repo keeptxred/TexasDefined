@@ -48,12 +48,28 @@ try{
   const path='/texas-high-school-football-teams/'+slug;
   for(const width of [1366,390,320]){
    const context=await browser.newContext({viewport:{width,height:900}});
-   const page=await context.newPage();
    const errors=[];
-   page.on('pageerror',e=>errors.push('JS '+String(e.message).slice(0,120)));
-   page.on('response',r=>{if(r.status()>=400&&/\.(?:js|css)(?:\?|$)/.test(r.url()))errors.push('asset '+r.status());});
+   const newSchoolPage=async()=>{
+    const p=await context.newPage();
+    p.on('pageerror',e=>errors.push('JS '+String(e.message).slice(0,120)));
+    p.on('response',r=>{if(r.status()>=400&&/\.(?:js|css)(?:\?|$)/.test(r.url()))errors.push('asset '+r.status());});
+    return p;
+   };
+   let page=await newSchoolPage();
    try{
-    const response=await page.goto(origin+path,{waitUntil:'domcontentloaded',timeout:45000});
+    let response;
+    for(let attempt=1;attempt<=2;attempt++){
+     try{
+      response=await page.goto(origin+path,{waitUntil:'domcontentloaded',timeout:45000});
+      break;
+     }catch(error){
+      if(attempt===2||error?.name!=='TimeoutError')throw error;
+      console.warn('Retry fresh school page navigation timeout',slug,width);
+      await page.close();
+      errors.length=0;
+      page=await newSchoolPage();
+     }
+    }
     assert.equal(response?.status(),200,'school HTTP '+slug);
     assert.equal(await response.headerValue('x-texasdefined-worker-version'),worker,'mixed Worker '+slug);
     await page.locator('main h1').first().waitFor({state:'visible',timeout:20000});
@@ -75,7 +91,7 @@ try{
     if (width===1366) report.googleDeliveryChecks.push({slug,indexableForGoogle,googlebot:data.googlebot,robots:data.robots,xRobots});
     assert.equal(data.h1.length,1,'H1 '+slug);
     assert.ok(/football/i.test(data.h1[0]||''),'football H1 '+slug);
-    assert.ok(/football/i.test(data.title),'title '+slug);
+    assert.ok(/football/i.test(data.title),'title '+slug+': '+data.title);
     assert.ok(data.schema.includes('SportsTeam'),'SportsTeam '+slug);
     assert.ok(data.schema.includes('FAQPage'),'FAQPage '+slug);
     assert.ok(data.scroll<=width+8,'horizontal overflow '+slug+' '+width+' actual '+data.scroll);
@@ -87,7 +103,14 @@ try{
     assert.ok(normalize(visible).includes(normalize(authored.overview[0])),'school-specific authored overview missing '+slug);
     assert.ok(normalize(visible).includes(normalize(authored.milestones[0].title)),'school-specific timeline missing '+slug);
     assert.ok(normalize(visible).includes(normalize(authored.faq[0].question)),'school-specific FAQ missing '+slug);
-    if(slug==='hedley') {assert.ok(visible.includes('Secondary grades ended')&&visible.includes('Historical alignment reference'),'historical status missing');assert.ok(!(await page.locator('#football-current-season').count()),'Hedley must not display active fixture section');}
+    if(slug==='hedley') {
+      // innerText honors CSS uppercase transforms on eyebrow labels. Verify
+      // actual visible elements by case-insensitive authored text, not CSS casing.
+      assert.ok(await page.getByRole('heading',{name:/^Secondary grades ended — historical program$/i}).isVisible(),'Hedley historical closure notice missing');
+      assert.ok(await page.getByText(/^Historical alignment reference$/i).isVisible(),'Hedley visible historical alignment label missing');
+      assert.ok(!(await page.locator('#football-current-season').count()),'Hedley must not display active fixture section');
+      assert.ok(data.schema.includes('historical football program formerly listed')&&!data.schema.includes('Hedley Owls competes in'),'Hedley schema must not imply current participation');
+    }
     const expectedCounty=countyBySlug.get(slug);
     const county='/county/'+expectedCounty;
     // School pages can legitimately link to several counties. Require the
