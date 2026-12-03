@@ -66,6 +66,7 @@ export function certifiedBatch019(reg){
     B019_SLUGS.every(slug=>{const r=rows.find(row=>row.slug===slug);return r?.batch===19&&r.manualAccessibilityAccepted===false&&r.schoolPhotoReuseRightsAccepted===false&&r.editorialHumanSignoff===false&&r.status==="VERIFIED"&&r.actualProductionVerified===true&&r.productionVerifiedAt==="2026-12-02"&&r.technicalBrowserRun===46927620918&&r.acceptanceEvidenceArtifact===15633375215&&r.productionWorkerVersion==="7a9ee166-cb4b-4ae7-9abf-173d774d3d06"&&r.verifiedDeploymentGitSha==="6747aedf870b1c6fbf9e8713f8ef8b9b07adfd5c"&&r.verifiedGithubWorkerLedgerDeploymentId===8232064493;});
 }
 export function batch019HistoricalView(reg) {
+  reg=batch020PreAssignmentView(reg);
   if(!isBatch019SourceImplemented(reg)&&!certifiedBatch019(reg))return reg;
   return {...reg,counts:{...reg.counts,VERIFIED:430,IMPLEMENTED:0,NOT_REVIEWED:862},
     schoolRecords:reg.schoolRecords.map(r=>r.batch===19?{...r,status:'NOT_REVIEWED'}:r)};

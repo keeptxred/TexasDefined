@@ -29,6 +29,13 @@ const editorial: FootballProgramEditorial = {
     sourceLabel: 'Lone Star High School official Frisco ISD campus and contact page',
     verifiedAt: '2026-10-29',
   },
+  notice: {
+    title: 'Denton County campus and archived finalist record',
+    body: 'NCES places Lone Star High School in Denton County; the district campus page lists ZIP 75033 while the federal directory lists 75034. UIL’s archived 2025 team dossier shows the pre-final 15–0 record, not the eventual runner-up finish. Confirm the individual varsity event with its host.',
+    sourceUrl: 'https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?DistrictID=4820010&ID=482001012473&SchoolPageNum=3&Search=1',
+    sourceLabel: 'NCES physical school county and district campus address',
+    verifiedAt: '2026-12-02',
+  },
   schedule: {
     label: 'View Frisco ISD 2026 varsity football schedule (PDF)',
     sourceUrl: 'https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/5799/Fisd/4e4f782e-9f60-4246-aa9a-6854740f2f4c/2026-Fball-Schedule-8-21.pdf?disposition=inline',
@@ -44,6 +51,13 @@ const editorial: FootballProgramEditorial = {
     verifiedAt: '2026-10-29',
   },
   milestones: [
+    {
+      date: '2010',
+      title: 'Lone Star High School opens',
+      body: 'The district dates the campus opening to 2010 and identifies the Rangers mascot.',
+      sourceUrl: 'https://sf2.friscoisd.org/campus/high-school/lone-star/home',
+      sourceLabel: 'Official Frisco ISD campus history',
+    },
     {
       date: '2015',
       title: 'First documented UIL state-final appearance',
