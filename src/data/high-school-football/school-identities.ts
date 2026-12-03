@@ -14,6 +14,7 @@ export type VerifiedFootballSchoolIdentity = {
 // Verify identities classification-first (6A, then 5A through 1A); the original user-supplied seed list
 // must never control profile availability, public order, or enrichment priority.
 export const VERIFIED_FOOTBALL_SCHOOL_IDENTITIES: readonly VerifiedFootballSchoolIdentity[] = [
+  { slug: 'garden-city', mascot: 'Bearkats', sourceUrl: 'https://www.gckats.net/live_feeds/12379069/', sourceLabel: 'Official district school identity', verifiedAt: '2026-12-03' },
   { slug: 'freeport-brazosport', mascot: 'Exporters', sourceUrl: 'https://bphs.brazosportisd.net/our_school/about_b_p_h_s', sourceLabel: 'Official school or district athletics identity', verifiedAt: '2026-12-02' },
   { slug: 'freer', mascot: 'Buckaroos', sourceUrl: 'https://www.freerisd.org/athletics', sourceLabel: 'Official school or district athletics identity', verifiedAt: '2026-12-02' },
   { slug: 'friendswood', mascot: 'Mustangs', sourceUrl: 'https://fhs.myfisd.com/page/athletics', sourceLabel: 'Official school or district athletics identity', verifiedAt: '2026-12-02' },
