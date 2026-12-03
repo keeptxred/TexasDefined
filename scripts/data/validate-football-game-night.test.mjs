@@ -35,7 +35,7 @@ test('governed sports placements are looked up only for valid active football pr
 
 test('mobile readers reach game-night actions and season before historical research', () => {
   const guideIndex = profile.indexOf('<FootballGameNightGuide');
-  const factsIndex = profile.indexOf('aria-label={`${displayName} verified football facts`}');
+  const factsIndex = profile.indexOf("aria-label={displayName + ' verified football facts'}");
   const seasonIndex = profile.indexOf('id="football-current-season"');
   const overviewIndex = profile.indexOf('Program overview');
   const milestonesIndex = profile.indexOf('The program story');
