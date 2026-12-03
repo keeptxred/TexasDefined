@@ -16,7 +16,7 @@ import { getSportsVenueEditorialDescriptions } from '@/data/sports-venue-editori
 import { buildMeta, canonicalLink } from '@/lib/seo';
 
 export const Route = createFileRoute('/$kind/$slug')({
-  loader: async ({ params, context }) => {
+  loader: async ({ params }) => {
     const { findCompleteTexasEntity, loadStaticCountyDetail, TEXAS_ENTITY_REGISTRY } = await import('@/data/knowledge-graph');
     // Brazoria's civic and geography sources are reviewed local snapshots.
     // Reuse the detail data for entity enrichment instead of serially
@@ -64,14 +64,12 @@ export const Route = createFileRoute('/$kind/$slug')({
       .filter((park) => park.county?.toLowerCase().replace(/\s+/g, '-') === entity.slug)
       .map(({ slug, name, city, setting, kind, admission }) => ({ slug, name, city, setting, kind, admission })));
 
-    // CountyHistoricSites previously issued an unbounded suspense query below
-    // the county header. Serialize just the same county's discovery links in
-    // the route data for Brazoria, so hydration does not restart that query.
+    // The reviewed county discovery cards are stable editorial links, not
+    // live operating facts. Avoid waiting for the remote statewide catalog
+    // (which can take several seconds) on the county's first render.
+    // The nine-mode browser verifier checks every preserved guide link.
     const countyHistoricSitesPromise = entity.slug === 'brazoria'
-      ? import('@/data/queries').then(({ destinationsQuery }) => context.queryClient.ensureQueryData(destinationsQuery({ category: 'historic-sites' })))
-        .then(destinations => destinations
-          .filter(destination => destination.county?.replace(/\s+County$/i, '').trim().toLowerCase() === entity.name.replace(/\s+County$/i, '').trim().toLowerCase())
-          .map(({slug, name, nearestTown, summary, county}) => ({slug, name, nearestTown, summary, county})))
+      ? import('@/data/county-historic-sites.brazoria.json').then(({ default: snapshot }) => snapshot.sites)
       : Promise.resolve(null);
 
     const [countyProfile, localGovernment, countySeriesArticle, countyRvParks, countyMajorEvents, foodDestinations, countyStateParks, countyWaterParks, countySportsVenues, countyHistoricSites] = await Promise.all([
