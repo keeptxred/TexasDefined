@@ -14,6 +14,8 @@ const targets = [
 ];
 const imageIds = ['25635261034','26147334682','5822129305'];
 const rankSnapshot = JSON.parse(await readFile('src/data/county-statewide-context.brazoria.json', 'utf8'));
+const historicSnapshot = JSON.parse(await readFile('src/data/county-historic-sites.brazoria.json', 'utf8'));
+assert.deepEqual(historicSnapshot.sites.map(site => site.slug).sort(), ['alvin-historical-museum','levi-jordan-plantation','stephen-f-austin-memorial','varner-hogg-plantation']);
 const reports = [];
 let workerVersion;
 await mkdir(output, { recursive: true });
@@ -110,7 +112,9 @@ try {
         assert.ok(d.title && d.description && !/noindex/i.test(d.robots), 'SEO metadata/indexability');
         assert.equal(d.h1.length, 1);
         if (target.path === '/county/brazoria' && process.env.GITHUB_EVENT_NAME !== 'pull_request') {
-          assert.ok(await page.locator('[data-county-historic-sites] a[href="/destination/alvin-historical-museum"]').count(), 'Historic-site discovery must remain in SSR and after hydration');
+          for (const site of historicSnapshot.sites) {
+            assert.ok(await page.locator('[data-county-historic-sites] a[href="/destination/' + site.slug + '"]').count(), 'Historic-site discovery must remain in SSR and after hydration: ' + site.slug);
+          }
           assert.equal(d.countyRankSnapshot, rankSnapshot.verifiedAt, 'County must render the reviewed Census snapshot on the server and client');
           assert.deepEqual(d.countyRankValues, ['population','landArea','density','waterShare'].map(key=>['#'+rankSnapshot.context[key].rank,'of '+rankSnapshot.context[key].comparedCount+' counties with source data']), 'All four verified ranks must be rendered');
         }
