@@ -10,7 +10,7 @@ export const BATCH022_FOURTH_FIVE_COUNTY_EDGES = [
     "slug": "groveton",
     "name": "Groveton Indians",
     "county": "trinity",
-    "context": "207 N Main St, Groveton, TX 75845; UIL 2A Division I District 14. Consult official school varsity football resources."
+    "context": "Highway 94 & W 5th St, Groveton, TX 75845; UIL 2A Division I District 14. Consult official school varsity football resources."
   },
   {
     "slug": "gruver",

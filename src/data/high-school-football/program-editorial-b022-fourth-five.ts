@@ -101,9 +101,9 @@ const profiles: Record<string, FootballProgramEditorial> = {
     "slug": "groveton",
     "intro": "Groveton's Indians are three-time UIL state football champions, with titles in 1984, 1989 and 1990. The Trinity County program now plays 2A Division I District 14. Its district launched a new official website in November 2025, including an athletics event portal and updated communication resources.",
     "campus": {
-      "address": "207 N Main St, Groveton, TX 75845",
+      "address": "Highway 94 & W 5th St, Groveton, TX 75845",
       "phone": "936-642-1473",
-      "sourceUrl": "https://schooldistricts.us/district/4821900.html",
+      "sourceUrl": "https://squaremeals.org/Portals/8/FND%20Forms/Program%20Forms/School%20Data%202025%20-%202026.pdf",
       "sourceLabel": "Official campus contact or school directory",
       "verifiedAt": "2026-12-03"
     },
@@ -117,7 +117,7 @@ const profiles: Record<string, FootballProgramEditorial> = {
     },
     "notice": {
       "title": "Varsity event and venue information",
-      "body": "Groveton ISD's new site includes an athletics sport selector; select varsity football and verify the venue. Published school and district Main Street contact addresses should not be treated as spectator entry points.",
+      "body": "Groveton ISD's new site includes an athletics sport selector; select varsity football and verify the venue. The state identifies the campus at Highway 94 and West Fifth Street; the district contact is on Main Street. Confirm the spectator entrance.",
       "sourceUrl": "https://www.grovetonisd.net/athletics/",
       "sourceLabel": "Official school athletics information",
       "verifiedAt": "2026-12-03"
@@ -132,7 +132,7 @@ const profiles: Record<string, FootballProgramEditorial> = {
       "Groveton's historical record includes six state championship appearances, with championships in 1984, 1989 and 1990. A 1992 Polk County Enterprise article preserved in the Portal to Texas History identifies those three titles as Class 2A championships. Its contemporary historical classification avoids imposing later UIL class shorthand on the early records.",
       "UIL's archive records the Indians defeating Lorena 20–13 in the 1989 Class 2A final. In the following season, the historical championship list records a 25–19 win over De Leon. These consecutive titles are separate finals, and the source-specific scores are historical rather than an indication of current season performance.",
       "The UIL appearance table also lists 1983, 1985 and 1996 as finalist seasons. Those are three additional championship appearances, not additional championship wins. Groveton's current 2A Division I District 14 assignment is tied to 2026–28, not to any of those historical title games.",
-      "The Groveton district serves a joint junior-high and high-school campus and an elementary campus in Trinity County. The NCES-derived district inventory identifies its Main Street address, while the current district athletics site prints a South Main district contact. Confirm the high-school location with the school, particularly before using a navigation pin.",
+      "The Texas Department of Agriculture's 2025–26 school data identify Groveton's joint junior-high and high-school campus at Highway 94 and West Fifth Street in Trinity County. The district athletics site prints a separate South Main district contact. Use the campus location rather than the office, and confirm the spectator entrance for each game.",
       "Groveton ISD announced a new website on November 19, 2025, including a school app and messaging system. Its athletics page allows sport selection and gives event location information. For varsity football, select the high-school level rather than another sport or junior-high entry; the verified current football coach field remains open."
     ],
     "milestones": [

@@ -6,7 +6,7 @@ Grand Saline High School's Indians represent Van Zandt County in UIL 3A Division
 
 ## Source-specific identity
 
-- Campus: 500 Stadium Drive, Grand Saline, TX 75140; 903-962-7533; van-zandt County. [Campus](https://www.grandsalineisd.net/page/dis.contactus); [Physical county](https://nces.ed.gov/ccd/schoolsearch/school_list.asp?ID=482145008069&Miles=10&Search=1&Zip=75140).
+- Campus: 500 Stadium Drive, Grand Saline, TX 75140; 903-962-7533; van-zandt County. [Campus](https://www.grandsalineisd.net/page/dis.contactus); [Physical county](https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=482145002166).
 - UIL 3A Division II District 8: [official 2026–28 alignment](https://realignment.uiltexas.org/alignments/2026/3AD2FB2026.pdf).
 - [Official athletics](https://www.grandsalineisd.net/page/dis.athletics); [School identity](https://www.maxpreps.com/tx/grand-saline/grand-saline-indians/football/). Current head coach not independently confirmed by first-party title.
 
