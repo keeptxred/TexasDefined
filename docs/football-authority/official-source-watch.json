@@ -30,14 +30,17 @@
       "dhs.comalisd.org",
       "dhs.fortbendisd.gov",
       "ehs.fortbendisd.gov",
+      "evhs.georgetownisd.org",
       "fbacademy.com",
       "fhs.bcisd.us",
       "fhs.forneyisd.net",
       "fhs.myfisd.com",
       "files-backend.assets.thrillshare.com",
+      "ghs.georgetownisd.org",
       "hhs.clintweb.net",
       "hhs.fortbendisd.gov",
       "highschool.farmersvilleisd.net",
+      "hs.sabineisd.org",
       "judsonhs.judsonisd.org",
       "khs.fortbendisd.gov",
       "mhs.fortbendisd.gov",
@@ -123,11 +126,29 @@
       "www.fwwesternhillscougars.com",
       "www.gainesvilleleopards.org",
       "www.galenaparkisd.com",
+      "www.garlandisdschools.net",
+      "www.garrisonisd.com",
+      "www.gatesvilleathletics.com",
+      "www.gckats.net",
+      "www.genevaschooltx.org",
+      "www.gholsonisd.org",
+      "www.giddingsisd.net",
+      "www.gilmerisd.org",
       "www.gisdathletics.com",
+      "www.gladewaterisd.com",
+      "www.godleyisd.net",
+      "www.goldisd.net",
+      "www.goliadisd.org",
+      "www.gonzalesisd.net",
+      "www.grisdtigers.com",
+      "www.gwisd.us",
       "www.jacketnationathletics.com",
+      "www.navarroisd.us",
       "www.sa-ccs.org",
       "www.scucisd.org",
-      "www.tarkingtonisd.net"
+      "www.tarkingtonisd.net",
+      "www.ugisd.org",
+      "www.uhisd.com"
     ],
     "sourceCountCap": 1500,
     "perSourceTimeoutMs": 12000,
@@ -1085,6 +1106,181 @@
       "slug": "ganado",
       "url": "https://sites.google.com/ganadoisd.net/athletics",
       "reviewAfter": "2027-03-02",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "garden-city",
+      "url": "https://www.gckats.net/o/glasscock-county-isd/events",
+      "reviewAfter": "2027-03-03",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "garland",
+      "url": "https://www.garlandisdschools.net/ghs/athletics",
+      "reviewAfter": "2027-03-03",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "garland-lakeview-cent",
+      "url": "https://www.garlandisdschools.net/lchs/athletics",
+      "reviewAfter": "2027-03-03",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "garland-naaman-forest",
+      "url": "https://www.garlandisdschools.net/nfhs/athletics",
+      "reviewAfter": "2027-03-03",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "garland-rowlett",
+      "url": "https://www.garlandisdschools.net/rhs/athletics",
+      "reviewAfter": "2027-03-03",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "garland-sachse",
+      "url": "https://www.garlandisdschools.net/shs/athletics",
+      "reviewAfter": "2027-03-03",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "garrison",
+      "url": "https://www.garrisonisd.com/page/football",
+      "reviewAfter": "2027-03-03",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "gatesville",
+      "url": "https://www.gatesvilleathletics.com/Website/Main",
+      "reviewAfter": "2027-03-03",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "geneva-boerne",
+      "url": "https://www.genevaschooltx.org/sport/varsity-football/",
+      "reviewAfter": "2027-03-03",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "george-west",
+      "url": "https://www.gwisd.us/apps/pages/index.jsp?pREC_ID=1110775&termREC_ID=&type=d&uREC_ID=576339",
+      "reviewAfter": "2027-03-03",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "georgetown",
+      "url": "https://ghs.georgetownisd.org/departments/athletics/athletics-home/ghs-football-home",
+      "reviewAfter": "2027-03-03",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "georgetown-east-view",
+      "url": "https://evhs.georgetownisd.org/departments/athletics/athletics-home/football",
+      "reviewAfter": "2027-03-03",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "geronimo-navarro",
+      "url": "https://www.navarroisd.us/athletics",
+      "reviewAfter": "2027-03-03",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "gholson",
+      "url": "https://www.gholsonisd.org/page/page_calendar?calID=149852",
+      "reviewAfter": "2027-03-03",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "giddings",
+      "url": "https://www.giddingsisd.net/o/ghs/page/ghs-athletics",
+      "reviewAfter": "2027-03-03",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "gilmer",
+      "url": "https://www.gilmerisd.org/ghsathletics",
+      "reviewAfter": "2027-03-03",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "gilmer-union-hill",
+      "url": "https://www.uhisd.com/91562_2",
+      "reviewAfter": "2027-03-03",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "gladewater",
+      "url": "https://www.gladewaterisd.com/football",
+      "reviewAfter": "2027-03-03",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "gladewater-sabine",
+      "url": "https://hs.sabineisd.org/link-1",
+      "reviewAfter": "2027-03-03",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "gladewater-union-grove",
+      "url": "https://www.ugisd.org/departments/athletics/high-school-football",
+      "reviewAfter": "2027-03-03",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "glen-rose",
+      "url": "https://www.grisdtigers.com/sport/football/boys",
+      "reviewAfter": "2027-03-03",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "godley",
+      "url": "https://www.godleyisd.net/departments/athletics",
+      "reviewAfter": "2027-03-03",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "goldthwaite",
+      "url": "https://www.goldisd.net/page/athletics/",
+      "reviewAfter": "2027-03-03",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "goliad",
+      "url": "https://www.goliadisd.org/athletics",
+      "reviewAfter": "2027-03-03",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "gonzales",
+      "url": "https://www.gonzalesisd.net/departments/athletics/gonzales-athletics",
+      "reviewAfter": "2027-03-03",
       "contentFingerprint": null,
       "lastObservedAt": null
     }

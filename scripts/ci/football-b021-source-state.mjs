@@ -19,7 +19,23 @@ export function isBatch021Assigned(reg) {
       r.manualAccessibilityAccepted!==true&&r.schoolPhotoReuseRightsAccepted!==true&&r.editorialHumanSignoff!==true;
   });
 }
+export function isBatch021SourceImplemented(reg) {
+ const b=reg?.batch,rows=reg?.schoolRecords;
+ return b?.number===21&&b.state==='SOURCE_IMPLEMENTED_PENDING_PRODUCTION_PROOF'&&JSON.stringify(b.slugs)===JSON.stringify(B021_SLUGS)&&b.individuallyVerified===0&&b.implementedOnBranch===25&&b.remainingAssigned===0&&b.remainingToImplement===0&&b.remainingToVerify===25&&b.currentSchool===null&&b.nextSchool===null&&b.noNextBatchAssigned===true&&b.technicalAcceptance==null&&rows?.length===1292&&reg.counts?.VERIFIED===480&&reg.counts?.IMPLEMENTED===25&&reg.counts?.NOT_REVIEWED===787&&rows.filter(r=>r.status==='VERIFIED'&&r.batch<21).length===480&&rows.filter(r=>r.status==='VERIFIED').length===480&&rows.filter(r=>r.status==='IMPLEMENTED').length===25&&rows.filter(r=>r.status==='NOT_REVIEWED').length===787&&rows.filter(r=>r.batch===21).length===25&&reg.completedBatches?.filter(b=>b.number===20).length===1&&B021_SLUGS.every(slug=>{
+ const r=rows.find(x=>x.slug===slug);
+ return r?.batch===21&&r.status==='IMPLEMENTED'&&r.actualProductionVerified===false&&r.manualAccessibilityAccepted===false&&r.schoolPhotoReuseRightsAccepted===false&&r.editorialHumanSignoff===false&&r.implementationEvidence==='docs/football-authority/schools/'+slug+'.md'&&!r.technicalBrowserRun&&!r.acceptanceEvidenceArtifact&&!r.productionWorkerVersion&&!r.verifiedDeploymentGitSha&&!r.verifiedGithubWorkerLedgerDeploymentId;
+ });
+}
+export function batch021AssignmentView(reg){
+ if(!isBatch021SourceImplemented(reg))return reg;
+ return {...reg,batch:{"number":21,"slugs":["garden-city","garland","garland-lakeview-cent","garland-naaman-forest","garland-rowlett","garland-sachse","garrison","gatesville","geneva-boerne","george-west","georgetown","georgetown-east-view","geronimo-navarro","gholson","giddings","gilmer","gilmer-union-hill","gladewater","gladewater-sabine","gladewater-union-grove","glen-rose","godley","goldthwaite","goliad","gonzales"],"state":"ASSIGNED_BATCH_021","dateAssigned":"2026-12-03","selectionRule":"First 25 canonical NOT_REVIEWED records with null batch in stable registry order after protected Batch020 graduation PR #7975","individuallyVerified":0,"remainingAssigned":25,"assignmentBranch":"feat/football-b021-assign-25-20261203","maxSchoolsPerBatch":25,"currentSchool":null,"nextSchool":"garden-city","implementedOnBranch":0,"remainingToImplement":25,"remainingToVerify":25,"notes":"Assignment only. Preserve all 480 historical certifications; independently research each school and verify one signed production browser run before graduation.","noNextBatchAssigned":true},counts:{...reg.counts,VERIFIED:480,IMPLEMENTED:0,NOT_REVIEWED:812},schoolRecords:reg.schoolRecords.map(r=>{
+ if(r.batch!==21)return r;
+ const {actualProductionVerified,manualAccessibilityAccepted,schoolPhotoReuseRightsAccepted,editorialHumanSignoff,implementationEvidence,productionVerifiedAt,technicalBrowserRun,acceptanceEvidenceArtifact,productionWorkerVersion,verifiedDeploymentGitSha,verifiedGithubWorkerLedgerDeploymentId,technicalCertificationNotes,...record}=r;
+ return {...record,status:'NOT_REVIEWED'};
+ })};
+}
 export function batch021PreAssignmentView(reg){
+  reg=batch021AssignmentView(reg);
   if(!isBatch021Assigned(reg))return reg;
   return {...reg,batch:reg.completedBatches.find(b=>b.number===20),
     completedBatches:reg.completedBatches.filter(b=>b.number!==20),

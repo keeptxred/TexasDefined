@@ -1,0 +1,126 @@
+name: Football Batch021 25-school live Chrome evidence (no graduation)
+on:
+  workflow_run:
+    workflows: ['Deploy TexasDefined production']
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+  # During frequent daylight publishing, still obtain full evidence overnight.
+  # The registry guard exits without Chrome work once Batch021 is VERIFIED.
+  schedule:
+    - cron: '42 8 * * *'
+  issue_comment:
+    types: [created]
+permissions:
+  contents: read
+  deployments: read
+  actions: read
+# Only eligible Chrome jobs join this queue. Unrelated issue comments must
+# not consume a pending slot or displace an authorized 25-school acceptance.
+jobs:
+  chrome:
+    if: ${{ (github.event_name == 'issue_comment' && github.event.issue.number == 5794 && github.actor == 'keeptxred' && github.event.comment.body == '/run-b021-chrome') || (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success') || github.event_name == 'workflow_dispatch' || github.event_name == 'schedule' }}
+    # Do NOT share the deploy-production queue: GitHub permits only one pending
+    # entry per concurrency group, so newer publishes repeatedly CANCELLED this
+    # 75-page acceptance before its Chrome job could start (Nov 14 evidence).
+    # Let acceptance run separately; each school + county response and the
+    # final public-origin probe MUST match the exact verified Worker UUID.
+    # A concurrent release yields a hard failure, NEVER false certification.
+    concurrency:
+      group: texasdefined-b021-production-acceptance
+      cancel-in-progress: false
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || 'main' }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Require 25 authored Batch021 guides without premature registry promotion
+        id: batch_scope
+        shell: bash
+        run: |
+          node --input-type=module <<'NODE'
+          import {readFileSync,appendFileSync} from 'node:fs';
+          import {isBatch021SourceImplemented} from './scripts/ci/football-b021-source-state.mjs';
+          const reg=JSON.parse(readFileSync('docs/football-authority/REGISTRY.json','utf8'));
+          const source=readFileSync('src/data/high-school-football/football-program-profile.server.ts','utf8');
+          const slugs=["garden-city","garland","garland-lakeview-cent","garland-naaman-forest","garland-rowlett","garland-sachse","garrison","gatesville","geneva-boerne","george-west","georgetown","georgetown-east-view","geronimo-navarro","gholson","giddings","gilmer","gilmer-union-hill","gladewater","gladewater-sabine","gladewater-union-grove","glen-rose","godley","goldthwaite","goliad","gonzales"];
+          if(slugs.length!==25 || new Set(slugs).size!==25)throw Error('Batch021 roster must contain 25 distinct schools');
+          const statuses=slugs.map(slug=>reg.schoolRecords.find(s=>s.slug===slug)?.status);
+          if(statuses.every(status=>status==='VERIFIED')){
+            appendFileSync(process.env.GITHUB_OUTPUT,'active=false'+String.fromCharCode(10));
+            console.log('Batch021 already graduated; no redundant Chrome job.');
+          }else if(!statuses.every(status=>status==='IMPLEMENTED')){
+            // During protected incremental cohort merges, production may have
+            // only some of the 25 guides. Do not run Chrome on incomplete
+            // source or fail unrelated production deployments. This is a
+            // SKIP, never accepted evidence or certification.
+            appendFileSync(process.env.GITHUB_OUTPUT,'active=false'+String.fromCharCode(10));
+            console.log('Batch021 not fully IMPLEMENTED; no Chrome evidence produced:',statuses);
+          }else{
+            if(!["getBatch021FirstFiveEditorial","getBatch021SecondFiveEditorial","getBatch021ThirdFiveEditorial","getBatch021FourthFiveEditorial","getBatch021FifthFiveEditorial"].every(method=>source.includes(method+'(canonicalSlug)')))throw Error('All 25 IMPLEMENTED but Batch021 SSR source roster incomplete');
+            if(!isBatch021SourceImplemented(reg))throw Error('All 25 IMPLEMENTED but Batch021 registry missing');
+            appendFileSync(process.env.GITHUB_OUTPUT,'active=true'+String.fromCharCode(10));
+          }
+          NODE
+      - name: Resolve exact live Worker to verified GitHub source SHA
+        if: steps.batch_scope.outputs.active == 'true'
+        id: release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          # The verified Worker deployment ledger can arrive after the successful
+          # production workflow event. Retry only the strict identity check;
+          # never relax the signed SHA, Worker UUID or success-status assertions.
+          for attempt in 1 2 3 4 5; do
+            node scripts/ci/pin-football-b010-production-release.mjs
+            if grep -q '^ready=true$' "$GITHUB_OUTPUT"; then
+               echo "Verified Worker ledger pinned on attempt $attempt"
+               exit 0
+             fi
+             if [ "$attempt" -lt 5 ]; then
+               echo "Exact signed Worker ledger not yet visible; retry in 30s ($attempt/5)"
+               sleep 30
+             fi
+           done
+           echo "No exact signed source release after bounded retries" >&2
+           exit 1
+      - name: Require exact signed production release for active Batch021
+        if: steps.batch_scope.outputs.active == 'true' && steps.release.outputs.ready != 'true'
+        run: |
+          echo 'No exact signed Worker/source release: cannot skip 75 Chrome cases.' >&2
+          exit 1
+      - name: Check out exact published source
+        if: steps.batch_scope.outputs.active == 'true' && steps.release.outputs.ready == 'true'
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ steps.release.outputs.sha }}
+      - name: Install isolated real Chrome driver
+        if: steps.batch_scope.outputs.active == 'true' && steps.release.outputs.ready == 'true'
+        run: |
+          CHROME_BIN="$(command -v google-chrome || command -v chromium || command -v chromium-browser)"
+          test -n "$CHROME_BIN"
+          echo "CHROME_BIN=$CHROME_BIN" >> "$GITHUB_ENV"
+          npm install --prefix /tmp/td-b021-chrome --no-save --no-package-lock --ignore-scripts playwright-core@1.56.1
+      - name: Verify all Batch021 schools and counties in real Chrome
+        if: steps.batch_scope.outputs.active == 'true' && steps.release.outputs.ready == 'true'
+        env:
+          FOOTBALL_CHROME_SOURCE_SHA: ${{ steps.release.outputs.sha }}
+          FOOTBALL_EXPECTED_WORKER_VERSION: ${{ steps.release.outputs.worker }}
+        run: |
+          node --check scripts/ci/verify-football-b021-production.mjs
+          node scripts/ci/verify-football-b021-production.mjs
+      - name: Upload compact Batch021 machine evidence
+        if: always() && steps.batch_scope.outputs.active == 'true' && steps.release.outputs.ready == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: football-b021-25-school-live-chrome-evidence
+          path: |
+            artifacts/b021-chrome-report.json
+            artifacts/b021-chrome-screenshots/*.png
+          retention-days: 7
+          if-no-files-found: error
