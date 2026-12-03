@@ -282,7 +282,7 @@ const profiles: Record<string, FootballProgramEditorial> = {
     "campus": {
       "address": "2606 Panther Creek Parkway, Frisco, TX 75033",
       "phone": "469-633-5300",
-      "sourceUrl": "https://sf2.friscoisd.org/campus/high-school/lone-star/home",
+      "sourceUrl": "https://www.friscoisd.org/o/lshs",
       "sourceLabel": "Official campus contact or history",
       "verifiedAt": "2026-12-02"
     },
@@ -319,8 +319,8 @@ const profiles: Record<string, FootballProgramEditorial> = {
       {
         "date": "2010",
         "title": "Campus opens",
-        "body": "The district campus history dates the opening.",
-        "sourceUrl": "https://sf2.friscoisd.org/campus/high-school/lone-star/home",
+        "body": "The district’s 2014 real-property inventory dates the opening.",
+        "sourceUrl": "https://www.friscoisd.org/docs/default-source/finance/fs-10_final_frisco_isd_2014_board_signed.pdf#page=123",
         "sourceLabel": "Official school, district, UIL or contemporaneous archival record"
       },
       {
