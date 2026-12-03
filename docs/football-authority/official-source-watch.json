@@ -40,6 +40,7 @@
       "ghs.grahamisd.com",
       "gustine.esc14.net",
       "gvisd.org",
+      "happyisd.net",
       "hcisdowls.net",
       "hhs.clintweb.net",
       "hhs.fortbendisd.gov",
@@ -144,6 +145,7 @@
       "www.gisdathletics.com",
       "www.gladewaterisd.com",
       "www.godleyisd.net",
+      "www.gohamlin.com",
       "www.goldisd.net",
       "www.goliadisd.org",
       "www.gonzalesisd.net",
@@ -165,6 +167,10 @@
       "www.gunterisd.org",
       "www.guthriejags.com",
       "www.gwisd.us",
+      "www.hamiltonisd.org",
+      "www.happyisd.net",
+      "www.hardinisd.net",
+      "www.hfisd.net",
       "www.hisd.com",
       "www.hisdbrahmas.org",
       "www.jacketnationathletics.com",
@@ -1480,6 +1486,41 @@
     {
       "slug": "haltom-city-haltom",
       "url": "https://www.birdvilleschools.net/departments/athletics",
+      "reviewAfter": "2027-03-03",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "hamilton",
+      "url": "https://www.hamiltonisd.org/page/athletic-schedules/",
+      "reviewAfter": "2027-03-03",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "hamlin",
+      "url": "https://www.gohamlin.com/student-life/athletics",
+      "reviewAfter": "2027-03-03",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "hamshire-fannett",
+      "url": "https://www.hfisd.net/httpshfisdnet-29-us-central1-01previewfinalsitecdncomathleticsathletics/athletics",
+      "reviewAfter": "2027-03-03",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "happy",
+      "url": "https://happyisd.net/270038_3",
+      "reviewAfter": "2027-03-03",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "hardin",
+      "url": "https://www.hardinisd.net/35574_2",
       "reviewAfter": "2027-03-03",
       "contentFingerprint": null,
       "lastObservedAt": null
