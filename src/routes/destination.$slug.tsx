@@ -319,7 +319,7 @@ const indexable = audit.readyForIndexing && (isPrimaryTripPlannerDestination(des
     const canonicalPath = `/destination/${params.slug}`;
     const url = `${siteUrl}${canonicalPath}`;
     const alvinLocalHero = reviewedAlvinMuseumHero(destination.slug, destination.hero.src, destination.hero.credit);
-    const reviewedHero = alvinLocalHero ?? reviewedAustinImage(destination.slug, destination.hero.src, "hero");
+    const reviewedHero = reviewedAustinImage(destination.slug, destination.hero.src, "hero") ?? alvinLocalHero;
     const deliveredHeroSrc = reviewedHero?.src ?? destination.hero.src;
     const imageUrl = hasUsableHero ? absoluteUrl(texasDefinedBrand, deliveredHeroSrc) : undefined;
     // Exact local photo/photographer/license triple is vetted in the source
