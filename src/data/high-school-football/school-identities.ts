@@ -14,6 +14,10 @@ export type VerifiedFootballSchoolIdentity = {
 // Verify identities classification-first (6A, then 5A through 1A); the original user-supplied seed list
 // must never control profile availability, public order, or enrichment priority.
 export const VERIFIED_FOOTBALL_SCHOOL_IDENTITIES: readonly VerifiedFootballSchoolIdentity[] = [
+  { slug: 'garrison', mascot: 'Bulldogs', sourceUrl: 'https://www.garrisonisd.com/page/football', sourceLabel: 'Official school or district athletics identity', verifiedAt: '2026-12-03' },
+  { slug: 'gatesville', mascot: 'Hornets', sourceUrl: 'https://hs.gatesvilleisd.org/hsdazzlers', sourceLabel: 'Official school or district athletics identity', verifiedAt: '2026-12-03' },
+  { slug: 'geneva-boerne', mascot: 'Eagles', sourceUrl: 'https://www.genevaschooltx.org/gsb-football-wins-state/', sourceLabel: 'Official school or district athletics identity', verifiedAt: '2026-12-03' },
+  { slug: 'george-west', mascot: 'Longhorns', sourceUrl: 'https://www.gwisd.us/', sourceLabel: 'Official school or district athletics identity', verifiedAt: '2026-12-03' },
   { slug: 'garden-city', mascot: 'Bearkats', sourceUrl: 'https://www.gckats.net/live_feeds/12379069/', sourceLabel: 'Official district school identity', verifiedAt: '2026-12-03' },
   { slug: 'freeport-brazosport', mascot: 'Exporters', sourceUrl: 'https://bphs.brazosportisd.net/our_school/about_b_p_h_s', sourceLabel: 'Official school or district athletics identity', verifiedAt: '2026-12-02' },
   { slug: 'freer', mascot: 'Buckaroos', sourceUrl: 'https://www.freerisd.org/athletics', sourceLabel: 'Official school or district athletics identity', verifiedAt: '2026-12-02' },
