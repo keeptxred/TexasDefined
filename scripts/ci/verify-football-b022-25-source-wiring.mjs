@@ -1,3 +1,4 @@
+import {isBatch023Assigned,batch023PreAssignmentView} from './football-b023-source-state.mjs';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {B022_SLUGS,isBatch022Assigned,isBatch022SourceImplemented,batch022AssignmentView,batch022PreAssignmentView,certifiedBatch022} from './football-b022-source-state.mjs';
@@ -9,7 +10,9 @@ import {certifiedBatch017} from './verified-football-b017-certificate.mjs';
 import {certifiedBatch016} from './verified-football-b016-certificate.mjs';
 import {validateLedger} from '../data/check-football-authority-official-sources.mjs';
 const read=p=>readFileSync(new URL('../../'+p,import.meta.url),'utf8');
-const reg=JSON.parse(read('docs/football-authority/REGISTRY.json'));
+const rawReg=JSON.parse(read('docs/football-authority/REGISTRY.json'));
+if(rawReg.batch.number===23)assert.ok(isBatch023Assigned(rawReg),'Exact next Batch023 assignment only; no premature promotion');
+const reg=batch023PreAssignmentView(rawReg);
 const graduated=certifiedBatch022(reg);
 assert.ok(isBatch022SourceImplemented(reg)||graduated,'Exact 25 pending source proof or immutable signed certificate required');
 assert.ok(isBatch022Assigned(batch022AssignmentView(reg)),'Exact assigned cohort remains stable');
