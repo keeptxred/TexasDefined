@@ -1,3 +1,4 @@
+import { BATCH023_SECOND_FIVE_COUNTY_EDGES } from '@/data/high-school-football/batch023-second-five-county-edges';
 import { BATCH023_FIRST_FIVE_COUNTY_EDGES } from '@/data/high-school-football/batch023-first-five-county-edges';
 import { BATCH022_FIFTH_FIVE_COUNTY_EDGES } from '@/data/high-school-football/batch022-fifth-five-county-edges';
 import { BATCH022_FOURTH_FIVE_COUNTY_EDGES } from '@/data/high-school-football/batch022-fourth-five-county-edges';
@@ -235,6 +236,7 @@ function Page() {
     ...Object.fromEntries(BATCH021_SECOND_FIVE_COUNTY_EDGES.map(({ slug, county }) => [slug, county])),
     ...Object.fromEntries(BATCH021_THIRD_FIVE_COUNTY_EDGES.map(({ slug, county }) => [slug, county])),
     ...Object.fromEntries(BATCH021_FOURTH_FIVE_COUNTY_EDGES.map(({ slug, county }) => [slug, county])),
+    ...Object.fromEntries(BATCH023_SECOND_FIVE_COUNTY_EDGES.map(({ slug, county }) => [slug, county])),
     ...Object.fromEntries(BATCH023_FIRST_FIVE_COUNTY_EDGES.map(({ slug, county }) => [slug, county])),
     ...Object.fromEntries(BATCH022_SECOND_FIVE_COUNTY_EDGES.map(({ slug, county }) => [slug, county])),
     ...Object.fromEntries(BATCH022_THIRD_FIVE_COUNTY_EDGES.map(({ slug, county }) => [slug, county])),

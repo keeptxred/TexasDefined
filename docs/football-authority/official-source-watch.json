@@ -41,11 +41,14 @@
       "gustine.esc14.net",
       "gvisd.org",
       "happyisd.net",
+      "harletonisd.net",
+      "hcisd.org",
       "hcisdowls.net",
       "hhs.clintweb.net",
       "hhs.fortbendisd.gov",
       "highschool.farmersvilleisd.net",
       "hs.sabineisd.org",
+      "hsisl.harmonytx.org",
       "judsonhs.judsonisd.org",
       "khs.fortbendisd.gov",
       "mhs.fortbendisd.gov",
@@ -170,9 +173,12 @@
       "www.hamiltonisd.org",
       "www.happyisd.net",
       "www.hardinisd.net",
+      "www.harletonisd.net",
+      "www.hcisd.org",
       "www.hfisd.net",
       "www.hisd.com",
       "www.hisdbrahmas.org",
+      "www.hjisd.net",
       "www.jacketnationathletics.com",
       "www.navarroisd.us",
       "www.sa-ccs.org",
@@ -1521,6 +1527,41 @@
     {
       "slug": "hardin",
       "url": "https://www.hardinisd.net/35574_2",
+      "reviewAfter": "2027-03-03",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "hardin-jefferson",
+      "url": "https://www.hjisd.net/athletics/high-school-athletics/football",
+      "reviewAfter": "2027-03-03",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "harleton",
+      "url": "https://harletonisd.net/88259_3",
+      "reviewAfter": "2027-03-03",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "harlingen",
+      "url": "https://www.hcisd.org/varsity-football-schedule",
+      "reviewAfter": "2027-03-03",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "harlingen-south",
+      "url": "https://www.hcisd.org/varsity-football-schedule",
+      "reviewAfter": "2027-03-03",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "harmony-school-of-innovation",
+      "url": "https://hsisl.harmonytx.org/",
       "reviewAfter": "2027-03-03",
       "contentFingerprint": null,
       "lastObservedAt": null
