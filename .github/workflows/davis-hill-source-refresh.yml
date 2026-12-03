@@ -1,0 +1,57 @@
+name: Davis Hill weekly source watch and quarterly authority review
+
+on:
+  schedule:
+    - cron: '43 14 * * 2' # Weekly Tuesday; quarterly manual review deadline in monitor.
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - '.github/workflows/davis-hill-source-refresh.yml'
+      - 'scripts/data/monitor-davis-hill-sources.mjs'
+      - 'scripts/data/validate-davis-hill-authority.mjs'
+      - 'src/components/editorial/DavisHillAuthority.tsx'
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: davis-hill-source-refresh-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate immutable source and schedule contract
+        run: |
+          node scripts/data/validate-davis-hill-authority.mjs
+          node scripts/data/monitor-davis-hill-sources.mjs --self-test
+      - name: Inspect all official sources, live guide and reciprocal links
+        if: github.event_name != 'pull_request'
+        run: node scripts/data/monitor-davis-hill-sources.mjs
+      - name: Preserve source review evidence
+        if: always() && github.event_name != 'pull_request'
+        uses: actions/upload-artifact@v4
+        with:
+          name: davis-hill-source-review
+          path: .artifacts/davis-hill-source-review.json
+          if-no-files-found: warn
+          retention-days: 90
+      - name: Surface changed status, broken links or quarterly review due
+        if: failure() && github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          title='Davis Hill State Natural Area: source or quarterly review required'
+          issue="$(gh issue list --state open --search '"Davis Hill State Natural Area: source or quarterly review required" in:title' --limit 100 --json number,title --jq '.[] | select(.title == "Davis Hill State Natural Area: source or quarterly review required") | .number' | head -n 1)"
+          message="Review the exact TPWD and federal source evidence, public page and reciprocal links in $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID. Research the substantive access, chronology, conservation and source/license facts before correcting content. Never change a review date, sitemap lastmod or access status based solely on a successful HTTP probe."
+          if [[ -n "$issue" ]]; then gh issue comment "$issue" --body "$message"; else gh issue create --title "$title" --body "$message"; fi

@@ -16,6 +16,6 @@ export const davisHillFallback: Destination = {
   "TPWD's current future-parks list calls it Davis Hill State Natural Area. It has no verified general public entrance, trails, campsites, reservations or official opening date."],
   managingAuthority:"Texas Parks and Wildlife Department",
   officialUrl:"https://tpwd.texas.gov/state-parks/park-information/future-parks",
-  sourceCheckedAt:"2026-10-20",
+  sourceCheckedAt:"2026-12-03",
   directions:"No public entrance directions; do not use private roads or presumed river access.",
 };

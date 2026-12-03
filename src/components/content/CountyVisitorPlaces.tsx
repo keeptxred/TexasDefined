@@ -38,6 +38,12 @@ export function CountyVisitorPlaces({ countySlug, countyName }: { countySlug: st
               </li>
             ))}
           </ul>
+          {countySlug === 'liberty' ? (
+            <aside className="mt-6 border-t border-border pt-5 text-sm leading-7" aria-label="Protected land reference, not a visitor attraction">
+              <p className="eyebrow text-primary">Conservation reference — no public access</p>
+              <p className="mt-2">Liberty County also contains <a href="/destination/davis-hill-state-park" className="font-semibold text-primary underline underline-offset-4">Davis Hill State Natural Area</a>, a future TPWD site. It is not an operating park or public trailhead; the guide explains its distinct salt-dome geology, conservation history and access restrictions.</p>
+            </aside>
+          ) : null}
         </div>
       </div>
     </section>

@@ -314,7 +314,7 @@ export const Route = createFileRoute("/sitemap.xml")({
         const { default: proTeams } = await import("@/data/pro-teams.json");
         const entries: SitemapEntry[] = [
           ...proTeams.map((team) => ({ path: `/sports/teams/${team.slug}`, lastmod: "2026-10-21" })),
-          { path: "/destination/davis-hill-state-park", lastmod: "2026-10-20" },
+          { path: "/destination/davis-hill-state-park", lastmod: "2026-12-03" },
           // Precisely two GSC Oct 6 5xx examples are now independently verified
           // as 200, self-canonical and indexable with 2021–2025 source history.
           // Submit their clean URLs for recrawl; do not bulk-index every
