@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {B021_SLUGS,isBatch021Assigned,isBatch021SourceImplemented,batch021AssignmentView,batch021PreAssignmentView} from './football-b021-source-state.mjs';
+import {B021_SLUGS,isBatch021Assigned,isBatch021SourceImplemented,batch021AssignmentView,batch021PreAssignmentView,certifiedBatch021} from './football-b021-source-state.mjs';
 import {certifiedBatch020} from './football-b020-source-state.mjs';
 import {certifiedBatch019} from './football-b019-source-state.mjs';
 import {certifiedBatch018} from './verified-football-b018-certificate.mjs';
@@ -9,19 +9,32 @@ import {certifiedBatch016} from './verified-football-b016-certificate.mjs';
 import {validateLedger} from '../data/check-football-authority-official-sources.mjs';
 const read=p=>readFileSync(new URL('../../'+p,import.meta.url),'utf8');
 const reg=JSON.parse(read('docs/football-authority/REGISTRY.json'));
-assert.ok(isBatch021SourceImplemented(reg),'Exact 25 source-only records required');
+const graduated=certifiedBatch021(reg);
+assert.ok(isBatch021SourceImplemented(reg)||graduated,'Exact 25 pending source proof or signed complete certificate');
 assert.ok(isBatch021Assigned(batch021AssignmentView(reg)),'Exact assigned cohort remains stable');
 assert.ok(certifiedBatch020(reg)&&certifiedBatch019(reg)&&certifiedBatch018(reg)&&certifiedBatch017(reg)&&certifiedBatch016(reg),'Historical signed certificates preserved');
-for (const mutate of [
+for (const mutate of (graduated?[
+ r=>{r.schoolRecords.find(x=>x.batch===21).status='IMPLEMENTED'},
+ r=>{r.schoolRecords.find(x=>x.batch===21).actualProductionVerified=false},
+ r=>{r.schoolRecords.find(x=>x.batch===21).technicalBrowserRun=1},
+ r=>{r.batch.technicalAcceptance.schoolCasesPassed=74},
+ r=>{r.batch.technicalAcceptance.closingWorkerVersion='wrong'},
+ r=>{r.batch.technicalAcceptance.googleSitemapEligible=25},
+ r=>{r.batch.technicalAcceptance.artifactSha256='wrong'},
+ r=>{r.batch.slugs[0]=r.batch.slugs[1]},
+ r=>{r.counts.VERIFIED=504},
+ r=>{r.schoolRecords.find(x=>x.batch===21).schoolPhotoReuseRightsAccepted=true}
+]:[
  r=>{r.schoolRecords.find(x=>x.batch===21).status='VERIFIED'},
  r=>{r.schoolRecords.find(x=>x.batch===21).actualProductionVerified=true},
  r=>{r.schoolRecords.find(x=>x.batch===21).technicalBrowserRun=1},
  r=>{r.batch.slugs[0]=r.batch.slugs[1]},
  r=>{r.counts.IMPLEMENTED=24},
  r=>{r.schoolRecords.find(x=>x.batch===21).schoolPhotoReuseRightsAccepted=true}
-]) {
+])) {
  const invalid=structuredClone(reg);mutate(invalid);
  assert.equal(isBatch021SourceImplemented(invalid),false);
+ assert.equal(certifiedBatch021(invalid),false);
  assert.equal(batch021PreAssignmentView(invalid),invalid);
 }
 const groups=['first','second','third','fourth','fifth'];
