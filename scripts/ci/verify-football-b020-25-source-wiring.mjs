@@ -24,6 +24,7 @@ for(const mutate of [
 }
 const template=read('src/routes/texas-high-school-football-teams_.$slug.lazy.tsx');
 assert.ok(template.includes("(editorial?.season || slug === 'frisco-lone-star' || !editorial?.notice)"),'Preserve the Lone Star official schedule alongside its new sourced campus notice');
+for(const path of ['src/data/high-school-football/program-editorial-frisco-lone-star.ts','src/data/high-school-football/program-editorial-b020-third-five.ts','docs/football-authority/schools/frisco-lone-star.md'])assert.ok(!read(path).includes('https://sf2.friscoisd.org/campus/high-school/lone-star/home'),'Do not reintroduce retired Lone Star campus URLs: '+path);
 const groups=['first','second','third','fourth','fifth'];
 const slugs=[],paragraphs=[],questions=[],titles=[],sourceEdges=[];
 const identities=read('src/data/high-school-football/school-identities.ts');

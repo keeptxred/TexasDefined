@@ -54,9 +54,9 @@ const editorial: FootballProgramEditorial = {
     {
       date: '2010',
       title: 'Lone Star High School opens',
-      body: 'The district dates the campus opening to 2010 and identifies the Rangers mascot.',
-      sourceUrl: 'https://sf2.friscoisd.org/campus/high-school/lone-star/home',
-      sourceLabel: 'Official Frisco ISD campus history',
+      body: 'Frisco ISD’s 2014 real-property inventory dates the campus opening to 2010.',
+      sourceUrl: 'https://www.friscoisd.org/docs/default-source/finance/fs-10_final_frisco_isd_2014_board_signed.pdf#page=123',
+      sourceLabel: 'Frisco ISD 2014 annual financial report, school building inventory',
     },
     {
       date: '2015',

@@ -6,7 +6,7 @@ Lone Star High School's Rangers reached UIL state finals in 2015 and 2025, and t
 
 ## Source-specific identity
 
-- Campus: 2606 Panther Creek Parkway, Frisco, TX 75033; 469-633-5300; Denton County. [Official campus](https://sf2.friscoisd.org/campus/high-school/lone-star/home); [NCES](https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?DistrictID=4820010&ID=482001012473&SchoolPageNum=3&Search=1).
+- Campus: 2606 Panther Creek Parkway, Frisco, TX 75033; 469-633-5300; Denton County. [Official campus](https://www.friscoisd.org/o/lshs); [NCES](https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?DistrictID=4820010&ID=482001012473&SchoolPageNum=3&Search=1).
 - UIL 5A Division I District 5: [official 2026–28 alignment](https://realignment.uiltexas.org/alignments/2026/Alpha_26-28.pdf); [classification PDF](https://realignment.uiltexas.org/alignments/2026/5AD1FB2026.pdf).
 - [Official athletics](https://www.friscoisd.org/page/2026-varsity-football-schedule/). Current coaching appointment not independently confirmed in the reviewed sources.
 
@@ -20,7 +20,7 @@ Lone Star High School's Rangers reached UIL state finals in 2015 and 2025, and t
 
 ## Dated milestones
 
-- 2010: Campus opens. The district campus history dates the opening. [Source](https://sf2.friscoisd.org/campus/high-school/lone-star/home).
+- 2010: Campus opens. The district’s 2014 real-property inventory dates the opening. [Source](https://www.friscoisd.org/docs/default-source/finance/fs-10_final_frisco_isd_2014_board_signed.pdf#page=123).
 - 2015: State final appearance. UIL preserves the 2015–16 Class 5A Division II team. [Source](https://www.uiltexas.org/football/state-team/frisco-lone-star-2015-2016-football).
 - 2025: Second state final. UIL preserves the 2025–26 Class 5A Division I archived team dossier. [Source](https://www.uiltexas.org/football/state-team-mp-archive/frisco-lone-star-2025-2026-football).
 
