@@ -3002,6 +3002,41 @@ export const VERIFIED_FOOTBALL_SCHOOL_IDENTITIES: readonly VerifiedFootballSchoo
     sourceLabel: 'Batch023 school or football identity source',
     verifiedAt: '2026-12-03',
   },
+  {
+    slug: 'hardin-jefferson',
+    mascot: 'Hawks',
+    sourceUrl: 'https://www.beaumontenterprise.com/sports/hs/article/La-Grange-eliminates-Hardin-Jefferson-from-5923494.php',
+    sourceLabel: 'Batch023 school or football identity source',
+    verifiedAt: '2026-12-03',
+  },
+  {
+    slug: 'harleton',
+    mascot: 'Wildcats',
+    sourceUrl: 'https://harletonisd.net/88259_3',
+    sourceLabel: 'Batch023 school or football identity source',
+    verifiedAt: '2026-12-03',
+  },
+  {
+    slug: 'harlingen',
+    mascot: 'Cardinals',
+    sourceUrl: 'https://hcisdnews.org/wp-content/uploads/2013/05/Experience-HCISD-Issue-2.pdf',
+    sourceLabel: 'Batch023 school or football identity source',
+    verifiedAt: '2026-12-03',
+  },
+  {
+    slug: 'harlingen-south',
+    mascot: 'Hawks',
+    sourceUrl: 'https://hcisdnews.org/hawk-football-team-earns-district-championship/',
+    sourceLabel: 'Batch023 school or football identity source',
+    verifiedAt: '2026-12-03',
+  },
+  {
+    slug: 'harmony-school-of-innovation',
+    mascot: 'Mustangs',
+    sourceUrl: 'https://www.maxpreps.com/tx/sugar-land/harmony-school-of-innovation-mustangs/football/history/',
+    sourceLabel: 'Batch023 school or football identity source',
+    verifiedAt: '2026-12-03',
+  },
 ];
 
 export function getVerifiedFootballSchoolIdentity(slug: string) {
