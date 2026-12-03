@@ -60,7 +60,12 @@ required(guide, "export default function DavisHillAuthorityPage()");
 required(guide, "Public access: not open for ordinary visits");
 required(guide, 'type="application/ld+json"');
 required(guide, "citation: sources.map");
-required(guide, "2026-10-20");
+const reviewDate = guide.match(/<time dateTime="(\d{4}-\d{2}-\d{2})"/)?.[1];
+assert.ok(reviewDate, "Missing Davis Hill review date");
+const modifiedDate = guide.match(/dateModified: "(\d{4}-\d{2}-\d{2})"/)?.[1];
+assert.ok(modifiedDate && modifiedDate <= reviewDate, "Modification date must not exceed genuine review date");
+required(fallback, 'sourceCheckedAt:"' + reviewDate + '"');
+required(curation.split("\n").find(line => line.startsWith('"davis-hill-state-park":')) ?? "", 'sourceCheckedAt:"' + reviewDate + '"');
 required(guide, "Trinity River");
 required(guide, "General James Davis");
 required(guide, 'to="/county/liberty"');
@@ -69,7 +74,7 @@ for(const fragment of ["park-information/future-parks","2022/0324/agenda", "texa
 for(const fragment of ["DestinationVisitPlanner", "DestinationViatorBooking", "CityPassContextualCallout", "MapPreview", "<main>"]) {
   assert.ok(!guide.includes(fragment), "Davis Hill must not imply public access: " + fragment);
 }
-required(indexed, '{ path: "/destination/davis-hill-state-park", lastmod: "2026-10-20" }');
+required(indexed, '{ path: "/destination/davis-hill-state-park", lastmod: "' + modifiedDate + '" }');
 required(curation, 'nearestTown:"Tarkington Prairie"');
 required(curation, 'county:"Liberty"');
 required(curation, 'reservationUrl:undefined');
@@ -77,5 +82,21 @@ required(availability, '"davis-hill-state-park"');
 required(parksHub, 'to="/destination/davis-hill-state-park"');
 required(redirect, 'statusCode: 301');
 assert.ok(!map.includes('"davis-hill-state-park"'), "Unverified photo still mapped as Davis Hill");
+
+required(guide, "https://www.fws.gov/locations/trinity-river-national-wildlife-refuge");
+required(guide, "is not a way into Davis Hill");
+required(guide, 'to="/article/texas-trinity-river-guide"');
+const county = read("src/components/content/CountyVisitorPlaces.tsx");
+required(county, "countySlug === 'liberty'");
+required(county, 'href="/destination/davis-hill-state-park"');
+required(county, "Conservation reference — no public access");
+const riverLinks = read("src/data/article-internal-links.ts");
+required(riverLinks, '"texas-trinity-river-guide": [');
+required(riverLinks, 'href: "/destination/davis-hill-state-park"');
+const workflow = read(".github/workflows/davis-hill-source-refresh.yml");
+required(workflow, "cron: '43 14 * * 2'");
+required(workflow, "node scripts/data/monitor-davis-hill-sources.mjs");
+required(workflow, "gh issue create");
+required(read("scripts/data/monitor-davis-hill-sources.mjs"), "84 * 86400000");
 
 console.log("Davis Hill canonical route, date, links, sources, accessibility, sitemap, and image safeguards validated.");

@@ -7,6 +7,13 @@ const texasExplainedLink: ArticleInternalLink = {
 };
 
 export const articleInternalLinks: Record<string, ArticleInternalLink[]> = {
+  "texas-trinity-river-guide": [
+    {
+      href: "/destination/davis-hill-state-park",
+      label: "Davis Hill State Natural Area — conservation and geology",
+      description: "Learn how salt-dome uplands meet the Trinity floodplain in Liberty County. This future TPWD holding is not open for ordinary visits.",
+    },
+  ],
   "texas-traditions-you-should-experience": [
     {
       href: "/article/texas-bucket-list-by-season",

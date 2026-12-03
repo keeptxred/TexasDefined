@@ -3,7 +3,7 @@ import { Link } from "@tanstack/react-router";
 import { Container } from "@/components/layout/Container";
 
 /** Detailed editorial body is split from the shared router bundle. */
-const verified = "October 20, 2026";
+const verified = "December 3, 2026";
 // Exact licensed Commons original; serve its approved first-party image proxy
 // to avoid making browsers depend on Wikimedia's intermittent 429 responses.
 const DAVIS_HILL_PHOTO_ORIGINAL = "https://upload.wikimedia.org/wikipedia/commons/d/d1/Trinity_River_National_Wildlife_Refuge%2C_Page_Unit%2C_Bottomland_Hardwood_Forest.jpg";
@@ -44,6 +44,11 @@ const sources = [
     url: "https://tpwd.texas.gov/business/feedback/meetings/2025/0821/agenda/work_session/index.phtml",
     why: "Later official statewide inventory using the historic 'Davis Hill State Park' designation and Liberty County location.",
   },
+  {
+    label: "U.S. Fish & Wildlife Service — Trinity River National Wildlife Refuge visitor information",
+    url: "https://www.fws.gov/locations/trinity-river-national-wildlife-refuge",
+    why: "Designated public trails and seasonal hunting-related restrictions at a separate refuge in Liberty County.",
+  },
 ] as const;
 
 const questions = [
@@ -61,7 +66,11 @@ const questions = [
   },
   {
     question: "When will Davis Hill open?",
-    answer: "TPWD has not announced a verified opening date in the agency materials reviewed on October 20, 2026. Land access, resource protection, planning, funding and construction are separate steps, so old estimates should not be treated as a schedule.",
+    answer: "TPWD has not announced a verified opening date in the agency materials reviewed on December 3, 2026. Land access, resource protection, planning, funding and construction are separate steps, so old estimates should not be treated as a schedule.",
+  },
+  {
+    question: "Where can I visit a similar landscape in Liberty County?",
+    answer: "The separate Trinity River National Wildlife Refuge has designated public trails and day-use areas. Check U.S. Fish & Wildlife Service notices, flooding and seasonal hunting restrictions before leaving. Refuge access does not provide access to Davis Hill.",
   },
   {
     question: "Is Davis Hill the same as Davis Mountains State Park?",
@@ -80,7 +89,7 @@ const structuredData = {
       "@id": "https://texasdefined.com/destination/davis-hill-state-park#webpage",
       url: "https://texasdefined.com/destination/davis-hill-state-park",
       name: "Davis Hill State Natural Area: Access, History and Conservation",
-      dateModified: "2026-10-20",
+      dateModified: "2026-12-03",
       inLanguage: "en-US",
       isAccessibleForFree: true,
       citation: sources.map((source) => source.url),
@@ -94,9 +103,9 @@ const structuredData = {
       name: "Davis Hill State Natural Area",
       alternateName: "Davis Hill State Park",
       publicAccess: false,
-      sameAs: sources[0].url,
+      subjectOf: { "@type": "WebPage", url: sources[0].url, name: "TPWD Future Parks" },
       description: "Undeveloped Texas Parks and Wildlife Department conservation property, listed as a future state natural area without general public visitor access.",
-      address: { "@type": "PostalAddress", addressLocality: "Liberty County", addressRegion: "TX", addressCountry: "US" },
+      containedInPlace: { "@type": "AdministrativeArea", name: "Liberty County, Texas" },
       additionalProperty: { "@type": "PropertyValue", name: "Visitor access", value: "No general public access or opening date published" },
     },
     {
@@ -207,7 +216,7 @@ export default function DavisHillAuthorityPage() {
               <h2 id="where" className="mt-3 font-display text-3xl">Where Davis Hill sits — and why that matters</h2>
               <p className="mt-5">The property occupies high and low terrain close to the Trinity River in Liberty County, roughly 40–45 miles northeast or east of downtown Houston as described in different TPWD proceedings. In a <OfficialLink href={sources[4].url}>TPWD interview</OfficialLink>, natural-resources coordinator Andy Sipocz locates it upstream of Liberty, near Tarkington Prairie. This is the humid upper Texas coastal plain, not the Trans-Pecos desert.</p>
               <p className="mt-4">The site stretches from unusually elevated coastal-plain ground toward bottomland forest, swamp, and river-edge sand. The dramatic change in elevation over a relatively short distance creates different habitats. Map markers for the property describe its geography only; they do not represent a public gate, legal road easement, trailhead, or put-in.</p>
-              <p className="mt-4"><Link className={citationClass} to="/county/liberty">Explore Liberty County's geography and history</Link> or read <Link className={citationClass} to="/article/texas-rivers-explained">how Texas rivers shape surrounding land</Link>.</p>
+              <p className="mt-4"><Link className={citationClass} to="/county/liberty">Explore Liberty County's geography and history</Link> or read <Link className={citationClass} to="/article/texas-trinity-river-guide">the Trinity River guide</Link> and <Link className={citationClass} to="/article/texas-rivers-explained">how Texas rivers shape surrounding land</Link>.</p>
             </section>
 
             <section aria-labelledby="geology">
@@ -248,7 +257,7 @@ export default function DavisHillAuthorityPage() {
                   { date: "2013", title: "Interest in limited access", detail: "Public testimony at a commission hearing discusses local conservation work and hopes for limited access, not an opening announcement.", source: "https://tpwd.texas.gov/business/feedback/meetings/2013/0822/transcripts/annual_public_hearing/" },
                   { date: "March 2022", title: "Land-acquisition strategy advanced", detail: "Commission materials authorize pursuing inholdings and neighboring tracts, about 50 acres in total, from willing sellers. Authorization is not proof that every parcel was acquired.", source: sources[1].url },
                   { date: "2023", title: "Future-site program documented", detail: "TPWD lists Davis Hill among six properties slated for future park or natural-area development; its magazine reports that access remains unresolved.", source: sources[5].url },
-                  { date: "2025–October 2026", title: "Designation and access checked", detail: "The 2025 TPWD inventory uses the historic State Park designation, while the current future-parks page calls it a State Natural Area. Neither presents a routine visitor opening.", source: sources[0].url },
+                  { date: "2025–December 2026", title: "Designation and access checked", detail: "The 2025 TPWD inventory uses the historic State Park designation, while the current future-parks page calls it a State Natural Area. Neither presents a routine visitor opening.", source: sources[0].url },
                 ].map((item) => (
                   <li key={item.date}>
                     <p className="text-sm font-bold uppercase tracking-wide text-primary">{item.date}</p>
@@ -265,6 +274,7 @@ export default function DavisHillAuthorityPage() {
               <h2 id="access" className="mt-3 font-display text-3xl">What visitors should — and should not — plan</h2>
               <p className="mt-5">The correct travel advice is <strong>not to make Davis Hill a driving destination yet</strong>. The TPWD future-parks page provides no operating park entry, reservation portal, visitor center, public trail map, campground or opening schedule for Davis Hill. The 2023 official overview explicitly described it as inaccessible while the agency worked on land access.</p>
               <p className="mt-4">Do not use third-party pins, aerial photographs, private roads or the riverfront as permission to enter. Do not attempt to reach the property through neighboring land or assume a canoe landing is open. Visitors looking for an actual outing can compare operating Texas state parks below and confirm each park's alerts directly with TPWD.</p>
+              <p className="mt-4">For a closer habitat comparison in Liberty County, the separate <OfficialLink href={sources[7].url}>Trinity River National Wildlife Refuge visitor information</OfficialLink> identifies designated day-use areas and hiking trails, including bottomland forest. Flooding and seasonal hunting can restrict access; check the refuge's current rules before traveling. The refuge is independently managed and is not a way into Davis Hill.</p>
               <ul className="mt-5 space-y-3">
                 <li><Link className={citationClass} to="/destination/lake-livingston-state-park">Lake Livingston State Park</Link> — a developed lake-centered state park in this broader region.</li>
                 <li><Link className={citationClass} to="/destination/village-creek-state-park">Village Creek State Park</Link> — a public forest-and-creek park in Southeast Texas.</li>
@@ -290,7 +300,7 @@ export default function DavisHillAuthorityPage() {
               <p className="eyebrow text-primary">Editorial method</p>
               <h2 id="method" className="mt-3 font-display text-3xl">Sources, methodology and limits</h2>
               <p className="mt-5">This independent guide prioritizes original Texas Parks & Wildlife Department commission agendas, transcripts, published natural-resource interviews, the official future-parks roster and the agency's conservation reporting. Historical records are dated so a proposal is not accidentally presented as completed work. This page deliberately does not show a claimed on-site photograph or public entrance map: neither was independently authenticated for publication as visitor information.</p>
-              <p className="mt-4">As of the review date, there was no verifiable opening date, published general-access trail system or bookable campsite information for Davis Hill. Any later change should be rechecked against current TPWD material before this page's access guidance changes. Texas Defined is not affiliated with TPWD.</p>
+              <p className="mt-4">As of the review date, there was no verifiable opening date, published general-access trail system or bookable campsite information for Davis Hill. The editorial team monitors the official future-parks listing weekly and reviews the full source record at least quarterly. Any later change requires a substantive verification against current TPWD material before this page’s access guidance changes. Texas Defined is not affiliated with TPWD.</p>
               <div className="mt-5">
                 <h3 className="font-display text-xl">Primary-source reading list</h3>
                 <ol className="mt-4 space-y-5">
@@ -304,9 +314,9 @@ export default function DavisHillAuthorityPage() {
                 </ol>
               </div>
               <p className="mt-6 border-t border-border pt-4 text-sm text-muted-foreground">
-                Last independently reviewed: <time dateTime="2026-10-20">{verified}</time>. Suggested citation:
-                Texas Defined Editorial Desk, “Davis Hill State Natural Area: Access, History & Geology,”
-                <span className="break-all"> texasdefined.com/destination/davis-hill-state-park</span> (accessed October 20, 2026).
+                Last independently reviewed: <time dateTime="2026-12-03">{verified}</time>. Suggested citation:
+                <Link className={citationClass} to="/about">Texas Defined Editorial Desk</Link>, “Davis Hill State Natural Area: Access, History & Geology,”
+                <span className="break-all"> texasdefined.com/destination/davis-hill-state-park</span> (accessed December 3, 2026).
               </p>
             </section>
           </article>
