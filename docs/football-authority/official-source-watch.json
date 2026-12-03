@@ -38,6 +38,9 @@
       "files-backend.assets.thrillshare.com",
       "ghs.georgetownisd.org",
       "ghs.grahamisd.com",
+      "gustine.esc14.net",
+      "gvisd.org",
+      "hcisdowls.net",
       "hhs.clintweb.net",
       "hhs.fortbendisd.gov",
       "highschool.farmersvilleisd.net",
@@ -56,6 +59,7 @@
       "tigersjags.fisd.us",
       "twhs.conroeisd.net",
       "whs.fortbendisd.gov",
+      "www.birdvilleschools.net",
       "www.boswellathletics.com",
       "www.brazosportisd.net",
       "www.ccity.esc14.net",
@@ -125,11 +129,13 @@
       "www.fwsouthwestraiders.com",
       "www.fwtrimblebulldogs.com",
       "www.fwwesternhillscougars.com",
+      "www.g-pisd.org",
       "www.gainesvilleleopards.org",
       "www.galenaparkisd.com",
       "www.garlandisdschools.net",
       "www.garrisonisd.com",
       "www.gatesvilleathletics.com",
+      "www.gcisd.net",
       "www.gckats.net",
       "www.genevaschooltx.org",
       "www.gholsonisd.org",
@@ -143,10 +149,24 @@
       "www.gonzalesisd.net",
       "www.gordonisd.net",
       "www.gormanisd.net",
+      "www.gpisd.org",
       "www.gracetx.org",
       "www.granburypiratesports.com",
+      "www.grandsalineisd.net",
+      "www.grangerisd.net",
+      "www.grapelandisd.net",
+      "www.greenvilleisdathletics.com",
+      "www.grisd.com",
       "www.grisdtigers.com",
+      "www.groesbeckisd.net",
+      "www.groomisd.net",
+      "www.grovetonisd.net",
+      "www.gruverisd.net",
+      "www.gunterisd.org",
+      "www.guthriejags.com",
       "www.gwisd.us",
+      "www.hisd.com",
+      "www.hisdbrahmas.org",
       "www.jacketnationathletics.com",
       "www.navarroisd.us",
       "www.sa-ccs.org",
@@ -1320,6 +1340,146 @@
     {
       "slug": "granbury",
       "url": "https://www.granburypiratesports.com/sport/football/boys/?tab=staff",
+      "reviewAfter": "2027-03-03",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "grand-prairie",
+      "url": "https://www.gpisd.org/departments/athletics",
+      "reviewAfter": "2027-03-03",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "grand-saline",
+      "url": "https://www.grandsalineisd.net/page/dis.athletics",
+      "reviewAfter": "2027-03-03",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "grandfalls-royalty",
+      "url": "https://www.grisd.com/live-feed/",
+      "reviewAfter": "2027-03-03",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "grandview",
+      "url": "https://gvisd.org/footballschedule-jvandv",
+      "reviewAfter": "2027-03-03",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "granger",
+      "url": "https://www.grangerisd.net/o/gisd/page/football",
+      "reviewAfter": "2027-03-03",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "grapeland",
+      "url": "https://www.grapelandisd.net/apps/pages/index.jsp?type=d&uREC_ID=578551",
+      "reviewAfter": "2027-03-03",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "grapevine",
+      "url": "https://www.gcisd.net/o/ghs/page/athletics",
+      "reviewAfter": "2027-03-03",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "greenville",
+      "url": "https://www.greenvilleisdathletics.com/sport/football/boys/?tab=schedule",
+      "reviewAfter": "2027-03-03",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "gregory-portland",
+      "url": "https://www.g-pisd.org/o/gpisd/page/athletics",
+      "reviewAfter": "2027-03-03",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "groesbeck",
+      "url": "https://www.groesbeckisd.net/athletics",
+      "reviewAfter": "2027-03-03",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "groom",
+      "url": "https://www.groomisd.net/page/athletics",
+      "reviewAfter": "2027-03-03",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "groveton",
+      "url": "https://www.grovetonisd.net/athletics/",
+      "reviewAfter": "2027-03-03",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "gruver",
+      "url": "https://www.gruverisd.net/113549_2",
+      "reviewAfter": "2027-03-03",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "gunter",
+      "url": "https://www.gunterisd.org/page/football",
+      "reviewAfter": "2027-03-03",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "gustine",
+      "url": "https://gustine.esc14.net/93176_2",
+      "reviewAfter": "2027-03-03",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "guthrie",
+      "url": "https://www.guthriejags.com/athletics.html",
+      "reviewAfter": "2027-03-03",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "hale-center",
+      "url": "https://hcisdowls.net/49639_2",
+      "reviewAfter": "2027-03-03",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "hallettsville",
+      "url": "https://www.hisdbrahmas.org/schedules",
+      "reviewAfter": "2027-03-03",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "hallsville",
+      "url": "https://www.hisd.com/318144_2",
+      "reviewAfter": "2027-03-03",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "haltom-city-haltom",
+      "url": "https://www.birdvilleschools.net/departments/athletics",
       "reviewAfter": "2027-03-03",
       "contentFingerprint": null,
       "lastObservedAt": null

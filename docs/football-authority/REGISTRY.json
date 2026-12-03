@@ -11,8 +11,8 @@
     "other": 24,
     "total": 1292,
     "VERIFIED": 505,
-    "IMPLEMENTED": 0,
-    "NOT_REVIEWED": 787
+    "IMPLEMENTED": 25,
+    "NOT_REVIEWED": 762
   },
   "batch": {
     "number": 22,
@@ -43,19 +43,19 @@
       "hallsville",
       "haltom-city-haltom"
     ],
-    "state": "ASSIGNED_BATCH_022",
+    "state": "SOURCE_IMPLEMENTED_PENDING_PRODUCTION_PROOF",
     "dateAssigned": "2026-12-03",
     "selectionRule": "First 25 canonical NOT_REVIEWED records with null batch in stable registry order after protected Batch021 graduation PR #7986",
     "individuallyVerified": 0,
-    "remainingAssigned": 25,
+    "remainingAssigned": 0,
     "assignmentBranch": "feat/football-b022-assign-25-20261203",
     "maxSchoolsPerBatch": 25,
     "currentSchool": null,
-    "nextSchool": "gordon",
-    "implementedOnBranch": 0,
-    "remainingToImplement": 25,
+    "nextSchool": null,
+    "implementedOnBranch": 25,
+    "remainingToImplement": 0,
     "remainingToVerify": 25,
-    "notes": "Assignment only. Preserve all 505 historical certifications; independently research each school and verify one signed production browser run before graduation.",
+    "notes": "All 25 individually researched source guides, county reciprocity, official-source refresh. No production certification until actual signed Worker Chrome proof and independent evidence validation.",
     "noNextBatchAssigned": true
   },
   "statusValues": [
@@ -18099,8 +18099,13 @@
       "format": "6-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/1AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/gordon",
-      "status": "NOT_REVIEWED",
-      "batch": 22
+      "status": "IMPLEMENTED",
+      "batch": 22,
+      "actualProductionVerified": false,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "implementationEvidence": "docs/football-authority/schools/gordon.md"
     },
     {
       "id": "uil:gorman",
@@ -18113,8 +18118,13 @@
       "format": "6-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/1AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/gorman",
-      "status": "NOT_REVIEWED",
-      "batch": 22
+      "status": "IMPLEMENTED",
+      "batch": 22,
+      "actualProductionVerified": false,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "implementationEvidence": "docs/football-authority/schools/gorman.md"
     },
     {
       "id": "featured:grace-academy-georgetown",
@@ -18127,8 +18137,13 @@
       "format": null,
       "source": "src/data/high-school-football/featured-programs.ts",
       "url": "https://texasdefined.com/texas-high-school-football-teams/grace-academy-georgetown",
-      "status": "NOT_REVIEWED",
-      "batch": 22
+      "status": "IMPLEMENTED",
+      "batch": 22,
+      "actualProductionVerified": false,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "implementationEvidence": "docs/football-authority/schools/grace-academy-georgetown.md"
     },
     {
       "id": "uil:graham",
@@ -18141,8 +18156,13 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/4AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/graham",
-      "status": "NOT_REVIEWED",
-      "batch": 22
+      "status": "IMPLEMENTED",
+      "batch": 22,
+      "actualProductionVerified": false,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "implementationEvidence": "docs/football-authority/schools/graham.md"
     },
     {
       "id": "uil:granbury",
@@ -18155,8 +18175,13 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/6ABBFB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/granbury",
-      "status": "NOT_REVIEWED",
-      "batch": 22
+      "status": "IMPLEMENTED",
+      "batch": 22,
+      "actualProductionVerified": false,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "implementationEvidence": "docs/football-authority/schools/granbury.md"
     },
     {
       "id": "uil:grand-prairie",
@@ -18169,8 +18194,13 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/6ABBFB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/grand-prairie",
-      "status": "NOT_REVIEWED",
-      "batch": 22
+      "status": "IMPLEMENTED",
+      "batch": 22,
+      "actualProductionVerified": false,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "implementationEvidence": "docs/football-authority/schools/grand-prairie.md"
     },
     {
       "id": "uil:grand-saline",
@@ -18183,8 +18213,13 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/3AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/grand-saline",
-      "status": "NOT_REVIEWED",
-      "batch": 22
+      "status": "IMPLEMENTED",
+      "batch": 22,
+      "actualProductionVerified": false,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "implementationEvidence": "docs/football-authority/schools/grand-saline.md"
     },
     {
       "id": "uil:grandfalls-royalty",
@@ -18197,8 +18232,13 @@
       "format": "6-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/1AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/grandfalls-royalty",
-      "status": "NOT_REVIEWED",
-      "batch": 22
+      "status": "IMPLEMENTED",
+      "batch": 22,
+      "actualProductionVerified": false,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "implementationEvidence": "docs/football-authority/schools/grandfalls-royalty.md"
     },
     {
       "id": "uil:grandview",
@@ -18211,8 +18251,13 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/3AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/grandview",
-      "status": "NOT_REVIEWED",
-      "batch": 22
+      "status": "IMPLEMENTED",
+      "batch": 22,
+      "actualProductionVerified": false,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "implementationEvidence": "docs/football-authority/schools/grandview.md"
     },
     {
       "id": "uil:granger",
@@ -18225,8 +18270,13 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/2AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/granger",
-      "status": "NOT_REVIEWED",
-      "batch": 22
+      "status": "IMPLEMENTED",
+      "batch": 22,
+      "actualProductionVerified": false,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "implementationEvidence": "docs/football-authority/schools/granger.md"
     },
     {
       "id": "uil:grapeland",
@@ -18239,8 +18289,13 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/2AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/grapeland",
-      "status": "NOT_REVIEWED",
-      "batch": 22
+      "status": "IMPLEMENTED",
+      "batch": 22,
+      "actualProductionVerified": false,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "implementationEvidence": "docs/football-authority/schools/grapeland.md"
     },
     {
       "id": "uil:grapevine",
@@ -18253,8 +18308,13 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/5AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/grapevine",
-      "status": "NOT_REVIEWED",
-      "batch": 22
+      "status": "IMPLEMENTED",
+      "batch": 22,
+      "actualProductionVerified": false,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "implementationEvidence": "docs/football-authority/schools/grapevine.md"
     },
     {
       "id": "uil:greenville",
@@ -18267,8 +18327,13 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/5AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/greenville",
-      "status": "NOT_REVIEWED",
-      "batch": 22
+      "status": "IMPLEMENTED",
+      "batch": 22,
+      "actualProductionVerified": false,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "implementationEvidence": "docs/football-authority/schools/greenville.md"
     },
     {
       "id": "uil:gregory-portland",
@@ -18281,8 +18346,13 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/5AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/gregory-portland",
-      "status": "NOT_REVIEWED",
-      "batch": 22
+      "status": "IMPLEMENTED",
+      "batch": 22,
+      "actualProductionVerified": false,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "implementationEvidence": "docs/football-authority/schools/gregory-portland.md"
     },
     {
       "id": "uil:groesbeck",
@@ -18295,8 +18365,13 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/3AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/groesbeck",
-      "status": "NOT_REVIEWED",
-      "batch": 22
+      "status": "IMPLEMENTED",
+      "batch": 22,
+      "actualProductionVerified": false,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "implementationEvidence": "docs/football-authority/schools/groesbeck.md"
     },
     {
       "id": "uil:groom",
@@ -18309,8 +18384,13 @@
       "format": "6-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/1AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/groom",
-      "status": "NOT_REVIEWED",
-      "batch": 22
+      "status": "IMPLEMENTED",
+      "batch": 22,
+      "actualProductionVerified": false,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "implementationEvidence": "docs/football-authority/schools/groom.md"
     },
     {
       "id": "uil:groveton",
@@ -18323,8 +18403,13 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/2AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/groveton",
-      "status": "NOT_REVIEWED",
-      "batch": 22
+      "status": "IMPLEMENTED",
+      "batch": 22,
+      "actualProductionVerified": false,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "implementationEvidence": "docs/football-authority/schools/groveton.md"
     },
     {
       "id": "uil:gruver",
@@ -18337,8 +18422,13 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/2AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/gruver",
-      "status": "NOT_REVIEWED",
-      "batch": 22
+      "status": "IMPLEMENTED",
+      "batch": 22,
+      "actualProductionVerified": false,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "implementationEvidence": "docs/football-authority/schools/gruver.md"
     },
     {
       "id": "uil:gunter",
@@ -18351,8 +18441,13 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/3AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/gunter",
-      "status": "NOT_REVIEWED",
-      "batch": 22
+      "status": "IMPLEMENTED",
+      "batch": 22,
+      "actualProductionVerified": false,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "implementationEvidence": "docs/football-authority/schools/gunter.md"
     },
     {
       "id": "uil:gustine",
@@ -18365,8 +18460,13 @@
       "format": "6-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/1AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/gustine",
-      "status": "NOT_REVIEWED",
-      "batch": 22
+      "status": "IMPLEMENTED",
+      "batch": 22,
+      "actualProductionVerified": false,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "implementationEvidence": "docs/football-authority/schools/gustine.md"
     },
     {
       "id": "uil:guthrie",
@@ -18379,8 +18479,13 @@
       "format": "6-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/1AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/guthrie",
-      "status": "NOT_REVIEWED",
-      "batch": 22
+      "status": "IMPLEMENTED",
+      "batch": 22,
+      "actualProductionVerified": false,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "implementationEvidence": "docs/football-authority/schools/guthrie.md"
     },
     {
       "id": "uil:hale-center",
@@ -18393,8 +18498,13 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/2AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/hale-center",
-      "status": "NOT_REVIEWED",
-      "batch": 22
+      "status": "IMPLEMENTED",
+      "batch": 22,
+      "actualProductionVerified": false,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "implementationEvidence": "docs/football-authority/schools/hale-center.md"
     },
     {
       "id": "uil:hallettsville",
@@ -18407,8 +18517,13 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/3AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/hallettsville",
-      "status": "NOT_REVIEWED",
-      "batch": 22
+      "status": "IMPLEMENTED",
+      "batch": 22,
+      "actualProductionVerified": false,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "implementationEvidence": "docs/football-authority/schools/hallettsville.md"
     },
     {
       "id": "uil:hallsville",
@@ -18421,8 +18536,13 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/5AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/hallsville",
-      "status": "NOT_REVIEWED",
-      "batch": 22
+      "status": "IMPLEMENTED",
+      "batch": 22,
+      "actualProductionVerified": false,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "implementationEvidence": "docs/football-authority/schools/hallsville.md"
     },
     {
       "id": "uil:haltom-city-haltom",
@@ -18435,8 +18555,13 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/6ABBFB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/haltom-city-haltom",
-      "status": "NOT_REVIEWED",
-      "batch": 22
+      "status": "IMPLEMENTED",
+      "batch": 22,
+      "actualProductionVerified": false,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "implementationEvidence": "docs/football-authority/schools/haltom-city-haltom.md"
     },
     {
       "id": "uil:hamilton",
