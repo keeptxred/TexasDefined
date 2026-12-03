@@ -22,6 +22,8 @@ for(const mutate of [
  assert.equal(isBatch020SourceImplemented(invalid),false);
  assert.equal(batch020PreAssignmentView(invalid),invalid);
 }
+const template=read('src/routes/texas-high-school-football-teams_.$slug.lazy.tsx');
+assert.ok(template.includes("(editorial?.season || slug === 'frisco-lone-star' || !editorial?.notice)"),'Preserve the Lone Star official schedule alongside its new sourced campus notice');
 const groups=['first','second','third','fourth','fifth'];
 const slugs=[],paragraphs=[],questions=[],titles=[],sourceEdges=[];
 const identities=read('src/data/high-school-football/school-identities.ts');
