@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {B022_SLUGS,isBatch022Assigned,isBatch022SourceImplemented,batch022AssignmentView,batch022PreAssignmentView} from './football-b022-source-state.mjs';
+import {B022_SLUGS,isBatch022Assigned,isBatch022SourceImplemented,batch022AssignmentView,batch022PreAssignmentView,certifiedBatch022} from './football-b022-source-state.mjs';
 import {certifiedBatch021} from './football-b021-source-state.mjs';
 import {certifiedBatch020} from './football-b020-source-state.mjs';
 import {certifiedBatch019} from './football-b019-source-state.mjs';
@@ -10,10 +10,23 @@ import {certifiedBatch016} from './verified-football-b016-certificate.mjs';
 import {validateLedger} from '../data/check-football-authority-official-sources.mjs';
 const read=p=>readFileSync(new URL('../../'+p,import.meta.url),'utf8');
 const reg=JSON.parse(read('docs/football-authority/REGISTRY.json'));
-assert.ok(isBatch022SourceImplemented(reg),'Exact 25 pending source proof required; no premature graduation');
+const graduated=certifiedBatch022(reg);
+assert.ok(isBatch022SourceImplemented(reg)||graduated,'Exact 25 pending source proof or immutable signed certificate required');
 assert.ok(isBatch022Assigned(batch022AssignmentView(reg)),'Exact assigned cohort remains stable');
 assert.ok(certifiedBatch021(reg)&&certifiedBatch020(reg)&&certifiedBatch019(reg)&&certifiedBatch018(reg)&&certifiedBatch017(reg)&&certifiedBatch016(reg),'Historical signed certificates preserved');
-for(const mutate of [r=>{r.schoolRecords.find(x=>x.batch===22).status='VERIFIED'},r=>{r.schoolRecords.find(x=>x.batch===22).actualProductionVerified=true},r=>{r.schoolRecords.find(x=>x.batch===22).technicalBrowserRun=1},r=>{r.batch.slugs[0]=r.batch.slugs[1]},r=>{r.counts.IMPLEMENTED=24},r=>{r.schoolRecords.find(x=>x.batch===22).schoolPhotoReuseRightsAccepted=true}]){const bad=structuredClone(reg);mutate(bad);assert.equal(isBatch022SourceImplemented(bad),false);assert.equal(batch022PreAssignmentView(bad),bad);}
+for(const mutate of (graduated?[
+ r=>{r.schoolRecords.find(x=>x.batch===22).status='IMPLEMENTED'},
+ r=>{r.schoolRecords.find(x=>x.batch===22).actualProductionVerified=false},
+ r=>{r.schoolRecords.find(x=>x.batch===22).technicalBrowserRun=1},
+ r=>{r.batch.technicalAcceptance.schoolCasesPassed=74},
+ r=>{r.batch.technicalAcceptance.closingWorkerVersion='wrong'},
+ r=>{r.batch.technicalAcceptance.googleSitemapEligible=25},
+ r=>{r.batch.technicalAcceptance.artifactSha256='wrong'},
+ r=>{r.batch.technicalAcceptance.independentArtifactAuditRunId=1},
+ r=>{r.batch.slugs[0]=r.batch.slugs[1]},
+ r=>{r.counts.VERIFIED=529},
+ r=>{r.schoolRecords.find(x=>x.batch===22).schoolPhotoReuseRightsAccepted=true}
+]:[r=>{r.schoolRecords.find(x=>x.batch===22).status='VERIFIED'},r=>{r.schoolRecords.find(x=>x.batch===22).actualProductionVerified=true},r=>{r.schoolRecords.find(x=>x.batch===22).technicalBrowserRun=1},r=>{r.batch.slugs[0]=r.batch.slugs[1]},r=>{r.counts.IMPLEMENTED=24},r=>{r.schoolRecords.find(x=>x.batch===22).schoolPhotoReuseRightsAccepted=true}])){const bad=structuredClone(reg);mutate(bad);assert.equal(isBatch022SourceImplemented(bad),false);assert.equal(certifiedBatch022(bad),false);assert.equal(batch022PreAssignmentView(bad),bad);}
 const groups=['first','second','third','fourth','fifth'];
 const slugs=[],paragraphs=[],questions=[],titles=[],sourceEdges=[];
 const identities=read('src/data/high-school-football/school-identities.ts');

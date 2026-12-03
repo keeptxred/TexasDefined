@@ -1,0 +1,46 @@
+name: Football Batch022 independent downloaded artifact audit
+on:
+  pull_request:
+    paths:
+      - 'scripts/ci/audit-football-b022-artifact.py'
+      - '.github/workflows/audit-football-b022-artifact.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+  deployments: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install independent PNG decoder
+        run: python -m pip install Pillow==12.0.0
+      - name: Independently download original ZIP and signed GitHub evidence
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          repo=keeptxred/TexasDefined
+          api=https://api.github.com/repos/$repo
+          gh api "repos/$repo/actions/artifacts/15769903828" > /tmp/b022-artifact-meta.json
+          gh api "repos/$repo/actions/runs/47196963096" > /tmp/b022-chrome-run.json
+          gh api "repos/$repo/actions/runs/47196963096/jobs" > /tmp/b022-chrome-jobs.json
+          gh api "repos/$repo/deployments/8268148831" > /tmp/b022-deployment.json
+          gh api "repos/$repo/deployments/8268148831/statuses" > /tmp/b022-deployment-statuses.json
+          gh api "repos/$repo/actions/runs/47192236746" > /tmp/b022-deploy-run.json
+          curl --fail --silent --show-error --location --retry 2 --header "Authorization: Bearer $GH_TOKEN" --header "Accept: application/vnd.github+json" "$api/actions/artifacts/15769903828/zip" --output /tmp/b022-original.zip
+          sha256sum /tmp/b022-original.zip
+      - name: Validate the ZIP bytes, all 75 PNGs, report, exact signed Worker and delivery policy
+        run: python scripts/ci/audit-football-b022-artifact.py /tmp/b022-original.zip /tmp/b022-artifact-meta.json /tmp/b022-chrome-run.json /tmp/b022-deployment.json /tmp/b022-deployment-statuses.json /tmp/b022-deploy-run.json /tmp/b022-chrome-jobs.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: b022-independent-audit
+          path: b022-independent-audit.json
+          if-no-files-found: error
+          retention-days: 7
