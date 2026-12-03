@@ -14,6 +14,16 @@ export type VerifiedFootballSchoolIdentity = {
 // Verify identities classification-first (6A, then 5A through 1A); the original user-supplied seed list
 // must never control profile availability, public order, or enrichment priority.
 export const VERIFIED_FOOTBALL_SCHOOL_IDENTITIES: readonly VerifiedFootballSchoolIdentity[] = [
+  { slug: 'glen-rose', mascot: 'Tigers', sourceUrl: 'https://www.grisdtigers.com/', sourceLabel: 'Official school or district athletics identity', verifiedAt: '2026-12-03' },
+  { slug: 'godley', mascot: 'Wildcats', sourceUrl: 'https://www.godleyisd.net/post-details/~board/godley-isd-news/post/danny-dudgeon-named-godley-athletic-director-and-head-football-coach-2024', sourceLabel: 'Official school or district athletics identity', verifiedAt: '2026-12-03' },
+  { slug: 'goldthwaite', mascot: 'Eagles', sourceUrl: 'https://ges.goldisd.net/o/ghs/live-feed', sourceLabel: 'Official school or district athletics identity', verifiedAt: '2026-12-03' },
+  { slug: 'goliad', mascot: 'Tigers', sourceUrl: 'https://www.goliadisd.org/goliad-tigers', sourceLabel: 'Official school or district athletics identity', verifiedAt: '2026-12-03' },
+  { slug: 'gonzales', mascot: 'Apaches', sourceUrl: 'https://ghs.gonzalesisd.net/about-our-school/apache-spirit', sourceLabel: 'Official school or district athletics identity', verifiedAt: '2026-12-03' },
+  { slug: 'gilmer', mascot: 'Buckeyes', sourceUrl: 'https://w3.gilmerisd.org/w3/Docs/EmployeeHandbook2018-19.pdf', sourceLabel: 'Official school or district athletics identity', verifiedAt: '2026-12-03' },
+  { slug: 'gilmer-union-hill', mascot: 'Bulldogs', sourceUrl: 'https://www.uhisd.com/91562_2', sourceLabel: 'Official school or district athletics identity', verifiedAt: '2026-12-03' },
+  { slug: 'gladewater', mascot: 'Bears', sourceUrl: 'https://www.gladewaterisd.com/football', sourceLabel: 'Official school or district athletics identity', verifiedAt: '2026-12-03' },
+  { slug: 'gladewater-sabine', mascot: 'Cardinals', sourceUrl: 'https://hs.sabineisd.org/link-1', sourceLabel: 'Official school or district athletics identity', verifiedAt: '2026-12-03' },
+  { slug: 'gladewater-union-grove', mascot: 'Lions', sourceUrl: 'https://www.ugisd.org/departments/athletics/homepage', sourceLabel: 'Official school or district athletics identity', verifiedAt: '2026-12-03' },
   { slug: 'georgetown', mascot: 'Eagles', sourceUrl: 'https://ghs.georgetownisd.org/school-information/school-information/overview', sourceLabel: 'Official school or district athletics identity', verifiedAt: '2026-12-03' },
   { slug: 'georgetown-east-view', mascot: 'Patriots', sourceUrl: 'https://www.georgetownisdnews.org/news/georgetown-isd-names-new-head-football-coach-for-east-view-high-school', sourceLabel: 'Official school or district athletics identity', verifiedAt: '2026-12-03' },
   { slug: 'geronimo-navarro', mascot: 'Panthers', sourceUrl: 'https://www.navarroisd.us/athletics', sourceLabel: 'Official school or district athletics identity', verifiedAt: '2026-12-03' },
