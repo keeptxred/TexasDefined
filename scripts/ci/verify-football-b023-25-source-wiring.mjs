@@ -64,6 +64,8 @@ const server=read('src/data/high-school-football/football-program-profile.server
 const schoolRoute=read('src/routes/texas-high-school-football-teams_.$slug.lazy.tsx');
 const countyRoute=read('src/routes/$kind.$slug.lazy.tsx');
 for(const group of groups){const method='getBatch023'+group[0].toUpperCase()+group.slice(1)+'FiveEditorial';const edgeName='BATCH023_'+group.toUpperCase()+'_FIVE_COUNTY_EDGES';assert.ok(server.includes(method+'(canonicalSlug)')&&server.includes(method+'(legacy.featured.slug)'));assert.ok(schoolRoute.includes(edgeName+'.map')&&countyRoute.includes(edgeName+'.filter'));}
+const harmony=read('src/data/high-school-football/program-editorial-b023-second-five.ts');assert.ok(harmony.includes('"title": "Harmony School of Innovation Football: Sugar Land"'),'Harmony title retains Football before SEO budget');
+const teamHead=read('src/routes/texas-high-school-football-teams_.$slug.tsx');assert.ok(teamHead.includes('historical football program formerly listed')&&teamHead.includes("editorial?.programStatus === 'historical'"),'Hedley sports schema must be historical');
 const historical=read('src/data/high-school-football/program-editorial-b023-fifth-five.ts');assert.ok(historical.includes('"programStatus": "historical"')&&historical.includes('Secondary grades ended'));
 assert.ok(server.includes("programStatus === 'historical'")&&schoolRoute.includes('Hedley ended secondary grades')&&!schoolRoute.includes('Because this program announced a 2026 season cancellation'));
 const google=JSON.parse(read('src/data/high-school-football/google-index-eligibility.generated.json'));

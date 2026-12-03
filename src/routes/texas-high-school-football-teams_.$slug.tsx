@@ -47,9 +47,11 @@ export const Route = createFileRoute('/texas-high-school-football-teams/$slug')(
       : `${teamName} football: ${classification}. See verified association, school, venue and current-season sources where available; non-UIL programs are not forced into UIL classifications.`);
     const url = `${siteUrl}${canonicalPath}`;
     const sportsTeamName = identity?.mascot ? `${seoName} ${identity.mascot}` : `${seoName} Football`;
-    const sportsTeamDescription = program || privateAlignment || governingBodyHint
-      ? `${sportsTeamName} competes in ${classification}.`
-      : `${sportsTeamName} is a non-UIL football program; association placement is published only when verified.`;
+    const sportsTeamDescription = editorial?.programStatus === 'historical'
+      ? `${sportsTeamName} is a historical football program formerly listed in ${classification}; current participation is not asserted.`
+      : program || privateAlignment || governingBodyHint
+        ? `${sportsTeamName} competes in ${classification}.`
+        : `${sportsTeamName} is a non-UIL football program; association placement is published only when verified.`;
 
     return {
       meta: applyGoogleOnlyNoindex(buildMeta(texasDefinedBrand, {

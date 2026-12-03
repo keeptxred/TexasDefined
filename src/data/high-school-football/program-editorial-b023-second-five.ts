@@ -376,7 +376,7 @@ const profiles: Record<string, FootballProgramEditorial> = {
       "label": "Original TexasDefined editorial accent; not an official school color or licensed team mark."
     },
     "seo": {
-      "title": "Harmony School of Innovation Sugar Land Mustangs Football | UIL History & 2026 District",
+      "title": "Harmony School of Innovation Football: Sugar Land",
       "description": "Harmony School of Innovation Sugar Land Mustangs football in fort-bend County: school history, UIL 4A Division I District 10, official varsity athletics and campus information."
     },
     "notice": {
