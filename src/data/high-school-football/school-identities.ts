@@ -2963,6 +2963,45 @@ export const VERIFIED_FOOTBALL_SCHOOL_IDENTITIES: readonly VerifiedFootballSchoo
     sourceLabel: 'Batch022 school or football identity source',
     verifiedAt: '2026-12-03',
   },
+  {
+    slug: 'hamilton',
+    mascot: 'Bulldogs',
+    sourceUrl: 'https://www.hamiltonisd.org/article/2606973',
+    sourceLabel: 'Batch023 school or football identity source',
+    verifiedAt: '2026-12-03',
+  },
+  {
+    slug: 'hamlin',
+    mascot: 'Pied Pipers',
+    colors: 'Kelly Green & White',
+    colorsSourceUrl: 'https://www.uiltexas.org/football/state-team/hamlin-2019-2020-football',
+    colorsSourceLabel: 'League school identity',
+    colorsVerifiedAt: '2026-12-03',
+    sourceUrl: 'https://www.uiltexas.org/football/state-team/hamlin-2019-2020-football',
+    sourceLabel: 'Batch023 school or football identity source',
+    verifiedAt: '2026-12-03',
+  },
+  {
+    slug: 'hamshire-fannett',
+    mascot: 'Longhorns',
+    sourceUrl: 'https://hfhs.hfisd.net/departments/hs-counselor-and-higher-ed-coordinator/school-profile',
+    sourceLabel: 'Batch023 school or football identity source',
+    verifiedAt: '2026-12-03',
+  },
+  {
+    slug: 'happy',
+    mascot: 'Cowboys',
+    sourceUrl: 'https://www.happyisd.net/',
+    sourceLabel: 'Batch023 school or football identity source',
+    verifiedAt: '2026-12-03',
+  },
+  {
+    slug: 'hardin',
+    mascot: 'Hornets',
+    sourceUrl: 'https://hhs.hardinisd.net/index.php?articleID=65928753&pageID=smartSiteFeed&psqFeed=true',
+    sourceLabel: 'Batch023 school or football identity source',
+    verifiedAt: '2026-12-03',
+  },
 ];
 
 export function getVerifiedFootballSchoolIdentity(slug: string) {
