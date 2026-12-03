@@ -3,6 +3,7 @@
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
 
 const { chromium } = createRequire(import.meta.url)('/tmp/td-alvin-browser/node_modules/playwright-core');
 const origin = (process.env.PRODUCTION_ORIGIN || 'https://texasdefined.com').replace(/\/$/, '');
@@ -16,6 +17,14 @@ const imageIds = ['25635261034','26147334682','5822129305'];
 const rankSnapshot = JSON.parse(await readFile('src/data/county-statewide-context.brazoria.json', 'utf8'));
 const historicSnapshot = JSON.parse(await readFile('src/data/county-historic-sites.brazoria.json', 'utf8'));
 assert.deepEqual(historicSnapshot.sites.map(site => site.slug).sort(), ['alvin-historical-museum','levi-jordan-plantation','stephen-f-austin-memorial','varner-hogg-plantation']);
+const museumHero = JSON.parse(await readFile('src/data/alvin-museum-hero-local.json', 'utf8'));
+assert.deepEqual(museumHero.derivatives.map(asset => asset.width), [640,960,1280]);
+for (const asset of museumHero.derivatives) {
+  const bytes = await readFile('public' + asset.path);
+  assert.equal(bytes.length, asset.bytes);
+  assert.equal(createHash('sha256').update(bytes).digest('hex'), asset.sha256);
+  assert.equal(bytes.toString('ascii', 8, 12), 'WEBP');
+}
 const reports = [];
 let workerVersion;
 await mkdir(output, { recursive: true });
@@ -132,7 +141,7 @@ try {
         if (target.path === '/destination/alvin-historical-museum') {
           assert.ok(await page.locator('a[data-entity-id="city:alvin"][href="/city/alvin"]').count(), 'Preserve editorial Alvin auto-links after scoped graph lookup');
           if (process.env.GITHUB_EVENT_NAME !== 'pull_request') {
-            const hero = page.locator('img[src*="Former_alvin_tx_post_office.jpg"]').first();
+            const hero = page.locator('img[src*="/alvin-museum-v1/"]').first();
             const deadline = Date.now() + 15000;
             let image;
             do {
@@ -140,10 +149,18 @@ try {
               if (image.complete && image.naturalWidth > 0) break;
               await new Promise(resolve => setTimeout(resolve,200));
             } while (Date.now() < deadline);
-            assert.ok(image.complete && image.naturalWidth > 0 && image.srcset?.includes('960w') && image.srcset.includes('1600w'), 'Exact responsive museum hero must decode: ' + JSON.stringify(image));
-            const upstream = new URL(image.src).searchParams.get('url');
-            assert.ok(upstream && new URL(upstream).pathname.endsWith('/Former_alvin_tx_post_office.jpg'), 'Museum hero must retain the exact licensed original');
-            if (mode.label === 'mobile' && image.width * image.dpr <= 960) assert.equal(new URL(upstream).searchParams.get('width'),'960','Mobile must select the smaller exact source image');
+            assert.ok(image.complete && image.naturalWidth > 0, 'Exact responsive local museum hero must decode: ' + JSON.stringify(image));
+            assert.equal(image.srcset, museumHero.derivatives.map(asset => asset.path + ' ' + asset.width + 'w').join(', '));
+            const selected = museumHero.derivatives.find(asset => image.src === origin + asset.path);
+            assert.ok(selected, 'Museum hero must select a verified local derivative');
+            if (mode.label === 'mobile' && image.width * image.dpr <= 960) assert.equal(selected.width, image.width * image.dpr <= 640 ? 640 : 960, 'Mobile must select the smaller exact derivative');
+            assert.ok(d.links.includes(museumHero.fileUrl), 'Exact original photo attribution');
+            assert.ok(d.links.includes(museumHero.licenseUrl), 'Explicit CC BY 4.0 reuse license');
+            assert.ok(/Resized WebP; displayed cropped/i.test(d.bodyText), 'Derivative and visible crop disclosure');
+            const delivered = await context.request.get(image.src);
+            assert.equal(delivered.status(), 200);
+            assert.match(delivered.headers()['content-type'] ?? '', /^image\/webp/i);
+            assert.equal(createHash('sha256').update(await delivered.body()).digest('hex'), selected.sha256, 'Production must serve the exact reviewed derivative bytes');
             report.responsiveMuseumHero = image;
           }
         }

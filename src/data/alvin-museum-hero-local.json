@@ -1,0 +1,38 @@
+{
+  "slug": "alvin-historical-museum",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Former_alvin_tx_post_office.jpg?width=1600",
+  "fileUrl": "https://commons.wikimedia.org/wiki/File:Former_alvin_tx_post_office.jpg",
+  "author": "Larry D. Moore",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "credit": "Larry D. Moore · CC BY 4.0 · Wikimedia Commons · File:Former alvin tx post office.jpg · 2015 museum-building exterior",
+  "original": {
+    "width": 1280,
+    "height": 854,
+    "bytes": 334814,
+    "sha256": "9af77273289fbea4c333754b40430441a17e9fd62d46fbb065fad3ef3edee47b"
+  },
+  "transformation": "Full-frame, downsampled when smaller, WebP quality 0.82; displayed cropped by CSS.",
+  "derivatives": [
+    {
+      "path": "/images/editorial/optimized/alvin-museum-v1/former-alvin-tx-post-office-640.webp",
+      "width": 640,
+      "height": 427,
+      "bytes": 58130,
+      "sha256": "72b4de5c1b686b179cee8a998838dad30bdaedb3262ac8becb0f456d5275e675"
+    },
+    {
+      "path": "/images/editorial/optimized/alvin-museum-v1/former-alvin-tx-post-office-960.webp",
+      "width": 960,
+      "height": 641,
+      "bytes": 127740,
+      "sha256": "54651ef379d2bfccab919c3d3d8d9c315cadcec1a4307fbb881fbf7c5b8d14be"
+    },
+    {
+      "path": "/images/editorial/optimized/alvin-museum-v1/former-alvin-tx-post-office-1280.webp",
+      "width": 1280,
+      "height": 854,
+      "bytes": 254700,
+      "sha256": "d176e2ba35cd99158ab6757eecbecdbea61b2113e246e558e34144d526fc8873"
+    }
+  ]
+}
