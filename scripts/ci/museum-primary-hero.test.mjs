@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { readFileSync } from "node:fs";
-import { primaryDestinationHeroSrc, primaryDestinationHeroAlt, isMissingPrimaryDestinationHero } from "./museum-primary-hero.mjs";
+import { primaryDestinationHeroSrc, primaryDestinationHeroAlt, isMissingPrimaryDestinationHero, matchesLocalAlvinPrimaryHero } from "./museum-primary-hero.mjs";
 
 const hero = '<div data-image-fallback-label="" aria-hidden="true" class="absolute inset-0"></div>'
   + '<img src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Former_alvin_tx_post_office.jpg?width=1600&amp;source=td" alt="Exact museum exterior">';
@@ -55,4 +55,17 @@ test("Yoakum authored illustration has the exact primary-hero marker required by
     + '<img src="/images/yoakum-heritage-museum-editorial.svg" alt="Original museum interpretive artwork; not a museum photograph">';
   assert.equal(isMissingPrimaryDestinationHero(simulatedSSR), false);
   assert.equal(primaryDestinationHeroSrc(simulatedSSR), "/images/yoakum-heritage-museum-editorial.svg");
+});
+
+test("exact local Alvin hero requires all reviewed responsive candidates and the marked primary", () => {
+  const manifest = JSON.parse(readFileSync(new URL("../../src/data/alvin-museum-hero-local.json", import.meta.url), "utf8"));
+  const derivatives = manifest.derivatives;
+  const srcset = derivatives.map(asset => asset.path + " " + asset.width + "w").join(", ");
+  const image = '<div data-image-fallback-label></div><img src="' + derivatives.at(-1).path + '" srcset="' + srcset + '" alt="Exact museum exterior">';
+  assert.equal(matchesLocalAlvinPrimaryHero(image, manifest), true);
+  assert.equal(matchesLocalAlvinPrimaryHero(image.replace(derivatives.at(-1).path, "/images/unrelated.webp"), manifest), false);
+  assert.equal(matchesLocalAlvinPrimaryHero(image.replace("640w", "641w"), manifest), false);
+  assert.equal(matchesLocalAlvinPrimaryHero(image.replace(derivatives.at(-1).path, "https://unrelated.example" + derivatives.at(-1).path), manifest), false);
+  assert.equal(matchesLocalAlvinPrimaryHero(hero + image, manifest), false);
+  assert.equal(matchesLocalAlvinPrimaryHero('<aside><img src="' + derivatives.at(-1).path + '"></aside>', manifest), false);
 });

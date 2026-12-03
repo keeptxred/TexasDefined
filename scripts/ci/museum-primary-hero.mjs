@@ -28,3 +28,16 @@ export function isMissingPrimaryDestinationHero(html) {
   const src = primaryDestinationHeroSrc(html);
   return !src || /(?:^|\/)texasdefined-destination-placeholder\.svg(?:[?#]|$)/i.test(src);
 }
+
+/** Alvin's reviewed derivatives must be the actual marked primary hero, not a
+ * matching filename elsewhere in the page. Require the exact immutable source
+ * and responsive candidates recorded in the photo provenance manifest. */
+export function matchesLocalAlvinPrimaryHero(html, manifest) {
+  const primary = html.match(/<div\b[^>]*\bdata-image-fallback-label\b[^>]*>\s*<\/div>\s*<img\b[^>]*>/i)?.[0] ?? "";
+  const img = primary.match(/<img\b[^>]*>/i)?.[0] ?? "";
+  const srcset = (img.match(/\bsrcset=["']([^"']+)["']/i)?.[1] ?? "").replace(/&amp;/gi, "&");
+  const derivatives = manifest.derivatives;
+  return manifest.slug === "alvin-historical-museum" && derivatives.length === 3 &&
+    primaryDestinationHeroSrc(html) === derivatives.at(-1).path &&
+    srcset === derivatives.map(asset => asset.path + " " + asset.width + "w").join(", ");
+}
