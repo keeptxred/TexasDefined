@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {B023_SLUGS,isBatch023Assigned,isBatch023SourceImplemented,batch023AssignmentView,batch023PreAssignmentView} from './football-b023-source-state.mjs';
+import {B023_SLUGS,isBatch023Assigned,isBatch023SourceImplemented,certifiedBatch023,batch023AssignmentView,batch023PreAssignmentView} from './football-b023-source-state.mjs';
 import {certifiedBatch022} from './football-b022-source-state.mjs';
 import {certifiedBatch021} from './football-b021-source-state.mjs';
 import {certifiedBatch020} from './football-b020-source-state.mjs';
@@ -11,10 +11,11 @@ import {certifiedBatch016} from './verified-football-b016-certificate.mjs';
 import {validateLedger} from '../data/check-football-authority-official-sources.mjs';
 const read=p=>readFileSync(new URL('../../'+p,import.meta.url),'utf8');
 const reg=JSON.parse(read('docs/football-authority/REGISTRY.json'));
-assert.ok(isBatch023SourceImplemented(reg),'Exact source-only Batch023 registry required');
+const isCertified=certifiedBatch023(reg);
+assert.ok(isBatch023SourceImplemented(reg)||isCertified,'Exact source-only or signed Batch023 registry required');
 assert.ok(isBatch023Assigned(batch023AssignmentView(reg)),'Exact assigned roster stable');
 assert.ok(certifiedBatch022(reg)&&certifiedBatch021(reg)&&certifiedBatch020(reg)&&certifiedBatch019(reg)&&certifiedBatch018(reg)&&certifiedBatch017(reg)&&certifiedBatch016(reg),'Historical signed certificates preserved');
-for(const mutate of [r=>{r.schoolRecords.find(x=>x.batch===23).status='VERIFIED'},r=>{r.schoolRecords.find(x=>x.batch===23).actualProductionVerified=true},r=>{r.schoolRecords.find(x=>x.batch===23).technicalBrowserRun=1},r=>{r.batch.slugs[0]=r.batch.slugs[1]},r=>{r.counts.IMPLEMENTED=24},r=>{r.schoolRecords.find(x=>x.batch===23).schoolPhotoReuseRightsAccepted=true}]){const bad=structuredClone(reg);mutate(bad);assert.equal(isBatch023SourceImplemented(bad),false);assert.equal(batch023PreAssignmentView(bad),bad);}
+for(const mutate of (isCertified?[r=>{r.schoolRecords.find(x=>x.batch===23).status='IMPLEMENTED'},r=>{r.schoolRecords.find(x=>x.batch===23).actualProductionVerified=false},r=>{r.schoolRecords.find(x=>x.batch===23).technicalBrowserRun=1},r=>{r.batch.slugs[0]=r.batch.slugs[1]},r=>{r.counts.VERIFIED=554},r=>{r.schoolRecords.find(x=>x.batch===23).schoolPhotoReuseRightsAccepted=true},r=>{r.batch.technicalAcceptance.independentZipSha256Matches=false},r=>{r.batch.technicalAcceptance.artifactSha256='0'.repeat(64)},r=>{r.batch.technicalAcceptance.googleSitemapEligible=19}]:[r=>{r.schoolRecords.find(x=>x.batch===23).status='VERIFIED'},r=>{r.schoolRecords.find(x=>x.batch===23).actualProductionVerified=true},r=>{r.schoolRecords.find(x=>x.batch===23).technicalBrowserRun=1},r=>{r.batch.slugs[0]=r.batch.slugs[1]},r=>{r.counts.IMPLEMENTED=24},r=>{r.schoolRecords.find(x=>x.batch===23).schoolPhotoReuseRightsAccepted=true}])){const bad=structuredClone(reg);mutate(bad);assert.equal(isBatch023SourceImplemented(bad),false);assert.equal(certifiedBatch023(bad),false);assert.equal(batch023PreAssignmentView(bad),bad);}
 const groups=['first','second','third','fourth','fifth'];
 const slugs=[],paragraphs=[],questions=[],titles=[],sourceEdges=[];
 const identities=read('src/data/high-school-football/school-identities.ts');
