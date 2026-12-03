@@ -4,7 +4,7 @@ import { certifiedBatch015 } from '../ci/verified-football-b015-certificate.mjs'
 import { certifiedBatch016 } from '../ci/verified-football-b016-certificate.mjs';
 import { certifiedBatch017 } from '../ci/verified-football-b017-certificate.mjs';
 import { certifiedBatch018 } from '../ci/verified-football-b018-certificate.mjs';
-import { isBatch020Assigned, isBatch020SourceImplemented } from '../ci/football-b020-source-state.mjs';
+import { isBatch020Assigned, isBatch020SourceImplemented, certifiedBatch020 } from '../ci/football-b020-source-state.mjs';
 import { isBatch019SourceImplemented, certifiedBatch019 } from '../ci/football-b019-source-state.mjs';
 
 const root = process.cwd();
@@ -3178,8 +3178,8 @@ for (const cohort of ['first','second','third','fourth','fifth']) {
       if(!isBatch019SourceImplemented(r) || !certifiedBatch018(r) || !certifiedBatch017(r) || !certifiedBatch016(r))
         errors.push('Batch019 source-only implementation must preserve exact historical certificates and 25 pending rows');
     } else if(r.batch.number===20){
-      if(!(isBatch020Assigned(r)||isBatch020SourceImplemented(r))||!certifiedBatch019(r)||!certifiedBatch018(r)||!certifiedBatch017(r)||!certifiedBatch016(r)||!certifiedBatch015(r))
-        errors.push('Batch020 requires exact canonical assignment or source-only 25-school roster and intact signed Batch019 and earlier certificates');
+      if(!(isBatch020Assigned(r)||isBatch020SourceImplemented(r)||certifiedBatch020(r))||!certifiedBatch019(r)||!certifiedBatch018(r)||!certifiedBatch017(r)||!certifiedBatch016(r)||!certifiedBatch015(r))
+        errors.push('Batch020 requires exact canonical assignment, source-only 25-school roster or signed certification and intact signed Batch019 and earlier certificates');
     } else if(r.batch.slugs.length!==25 || new Set(r.batch.slugs).size!==25 ||
        r.schoolRecords.filter(x=>x.status==='VERIFIED').length<280 ||
        r.batch.slugs.some(slug=>{

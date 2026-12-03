@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {B020_SLUGS,isBatch020SourceImplemented,batch020PreAssignmentView} from './football-b020-source-state.mjs';
+import {B020_SLUGS,isBatch020SourceImplemented,batch020PreAssignmentView,certifiedBatch020} from './football-b020-source-state.mjs';
 import {certifiedBatch019} from './football-b019-source-state.mjs';
 import {certifiedBatch018} from './verified-football-b018-certificate.mjs';
 import {certifiedBatch017} from './verified-football-b017-certificate.mjs';
@@ -8,18 +8,31 @@ import {certifiedBatch016} from './verified-football-b016-certificate.mjs';
 import {validateLedger} from '../data/check-football-authority-official-sources.mjs';
 const read=p=>readFileSync(new URL('../../'+p,import.meta.url),'utf8');
 const reg=JSON.parse(read('docs/football-authority/REGISTRY.json'));
-assert.ok(isBatch020SourceImplemented(reg),'Exact 25 pending source proof');
+const graduated=certifiedBatch020(reg);
+assert.ok(isBatch020SourceImplemented(reg)||graduated,'Exact 25 pending source proof or signed complete certificate');
 assert.ok(certifiedBatch019(reg)&&certifiedBatch018(reg)&&certifiedBatch017(reg)&&certifiedBatch016(reg),'All historical signed certificates preserved');
-for(const mutate of [
+for(const mutate of (graduated?[
+ r=>{r.schoolRecords.find(x=>x.batch===20).status='IMPLEMENTED'},
+ r=>{r.schoolRecords.find(x=>x.batch===20).actualProductionVerified=false},
+ r=>{r.schoolRecords.find(x=>x.batch===20).technicalBrowserRun=1},
+ r=>{r.batch.technicalAcceptance.schoolCasesPassed=74},
+ r=>{r.batch.technicalAcceptance.closingWorkerVersion='wrong'},
+ r=>{r.batch.technicalAcceptance.googleSitemapEligible=25},
+ r=>{r.batch.technicalAcceptance.artifactSha256='wrong'},
+ r=>{r.batch.slugs[0]=r.batch.slugs[1]},
+ r=>{r.counts.VERIFIED=479},
+ r=>{r.schoolRecords.find(x=>x.batch===20).schoolPhotoReuseRightsAccepted=true}
+]:[
  r=>{r.schoolRecords.find(x=>x.batch===20).status='VERIFIED'},
  r=>{r.schoolRecords.find(x=>x.batch===20).actualProductionVerified=true},
  r=>{r.schoolRecords.find(x=>x.batch===20).technicalBrowserRun=1},
  r=>{r.batch.slugs[0]=r.batch.slugs[1]},
  r=>{r.counts.IMPLEMENTED=24},
  r=>{r.schoolRecords.find(x=>x.batch===20).schoolPhotoReuseRightsAccepted=true}
-]) {
+])) {
  const invalid=structuredClone(reg);mutate(invalid);
  assert.equal(isBatch020SourceImplemented(invalid),false);
+ assert.equal(certifiedBatch020(invalid),false);
  assert.equal(batch020PreAssignmentView(invalid),invalid);
 }
 const template=read('src/routes/texas-high-school-football-teams_.$slug.lazy.tsx');
@@ -71,4 +84,4 @@ assert.ok(monitor.includes("43 12 * * 2")&&monitor.includes("23 12 * 8-12 6"),'P
 const google=JSON.parse(read('src/data/high-school-football/google-index-eligibility.generated.json'));
 assert.equal(B020_SLUGS.filter(s=>google.teamIndexableSlugs.includes(s)).length,20);
 assert.deepEqual(B020_SLUGS.filter(s=>!google.teamIndexableSlugs.includes(s)),['friendswood-clear-brook','friona','frisco-heritage','frisco-liberty','ganado']);
-console.log('PASS exact 25 Batch020 source guides, 125 independent overview paragraphs, 150 FAQs, 25 county edges and refresh coverage; 455 historical certifications retained; production proof remains outstanding.');
+console.log('PASS exact 25 Batch020 source guides, 125 independent overview paragraphs, 150 FAQs, 25 county edges and refresh coverage; 455 historical certifications retained; only exact signed evidence may certify 25 new rows.');
