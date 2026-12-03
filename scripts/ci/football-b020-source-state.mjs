@@ -1,3 +1,4 @@
+import { batch021PreAssignmentView } from './football-b021-source-state.mjs';
 // Exact Batch020 assignment boundary; never infer any new certification.
 export const B020_SLUGS=Object.freeze(["freeport-brazosport","freer","frenship-memorial","friendswood","friendswood-clear-brook","friona","frisco","frisco-centennial","frisco-emerson","frisco-heritage","frisco-independence","frisco-lebanon-trail","frisco-liberty","frisco-lone-star","frisco-memorial","frisco-panther-creek","frisco-reedy","frisco-wakeland","frost","fruitvale","gainesville","galena-park","galena-park-north-shore","galveston-ball","ganado"]);
 export function isBatch020Assigned(reg) {
@@ -27,6 +28,7 @@ export function isBatch020SourceImplemented(reg) {
  });
 }
 export function batch020AssignmentView(reg){
+ reg=batch021PreAssignmentView(reg);
  if(!isBatch020SourceImplemented(reg)&&!certifiedBatch020(reg))return reg;
  return {...reg,batch:{"number":20,"slugs":["freeport-brazosport","freer","frenship-memorial","friendswood","friendswood-clear-brook","friona","frisco","frisco-centennial","frisco-emerson","frisco-heritage","frisco-independence","frisco-lebanon-trail","frisco-liberty","frisco-lone-star","frisco-memorial","frisco-panther-creek","frisco-reedy","frisco-wakeland","frost","fruitvale","gainesville","galena-park","galena-park-north-shore","galveston-ball","ganado"],"state":"ASSIGNED_BATCH_020","dateAssigned":"2026-12-02","selectionRule":"First 25 canonical NOT_REVIEWED records with null batch in stable registry order after protected Batch019 graduation PR #7968","individuallyVerified":0,"remainingAssigned":25,"assignmentBranch":"feat/football-b020-assign-25-20261202","maxSchoolsPerBatch":25,"currentSchool":null,"nextSchool":"freeport-brazosport","implementedOnBranch":0,"remainingToImplement":25,"remainingToVerify":25,"notes":"Assignment only. Preserve all 455 historical certifications; independently research each school and verify one signed production browser run before graduation.","noNextBatchAssigned":true},counts:{...reg.counts,VERIFIED:455,IMPLEMENTED:0,NOT_REVIEWED:837},schoolRecords:reg.schoolRecords.map(r=>{
   if(r.batch!==20)return r;
@@ -86,6 +88,7 @@ const B020_ACCEPTANCE=Object.freeze({
   "schoolPhotoReuseRightsAccepted": false
 });
 export function certifiedBatch020(reg){
+ reg=batch021PreAssignmentView(reg);
  const b=reg?.batch,rows=reg?.schoolRecords,e=b?.technicalAcceptance,p=B020_SIGNED;
  return b?.number===20&&b.state==='VERIFIED_BATCH_020_COMPLETE'&&JSON.stringify(b.slugs)===JSON.stringify(B020_SLUGS)&&b.individuallyVerified===25&&b.implementedOnBranch===25&&b.remainingAssigned===0&&b.remainingToImplement===0&&b.remainingToVerify===0&&b.currentSchool===null&&b.nextSchool===null&&b.noNextBatchAssigned===true&&b.verifiedAt===p.verifiedAt&&rows?.length===1292&&reg.counts?.VERIFIED===480&&reg.counts?.IMPLEMENTED===0&&reg.counts?.NOT_REVIEWED===812&&rows.filter(r=>r.status==='VERIFIED'&&r.batch<20).length===455&&rows.filter(r=>r.status==='VERIFIED').length===480&&rows.filter(r=>r.status==='IMPLEMENTED').length===0&&rows.filter(r=>r.status==='NOT_REVIEWED').length===812&&rows.filter(r=>r.batch===20).length===25&&reg.completedBatches?.filter(b=>b.number===19).length===1&&Object.entries(B020_ACCEPTANCE).every(([k,v])=>JSON.stringify(e?.[k])===JSON.stringify(v))&&B020_SLUGS.every(slug=>{
   const r=rows.find(x=>x.slug===slug);
