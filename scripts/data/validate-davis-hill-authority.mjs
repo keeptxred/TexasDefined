@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import vm from "node:vm";
 
 const read = (path) => readFileSync(path, "utf8");
 const head = read("src/routes/destination.$slug.tsx");
@@ -99,4 +100,25 @@ required(workflow, "node scripts/data/monitor-davis-hill-sources.mjs");
 required(workflow, "gh issue create");
 required(read("scripts/data/monitor-davis-hill-sources.mjs"), "84 * 86400000");
 
+// The global booking bootstrap must reject the closed property before and after hydration.
+required(guide, 'data-stay-nearby-disabled="true"');
+const browser = {
+  URL,
+  window: { location: { origin: "https://texasdefined.com", pathname: "/destination/davis-hill-state-park" }, addEventListener() {} },
+  document: {
+    readyState: "loading",
+    querySelectorAll() { return []; },
+    querySelector(selector) {
+      return selector.startsWith("link") ? { getAttribute() { return browser.window.location.origin + browser.window.location.pathname; } } : null;
+    },
+  },
+};
+vm.runInNewContext(read("public/expedia-travel.js"), browser);
+const stay = browser.window.TexasDefinedStayNearby;
+assert.equal(stay.isIndexabilityEligible(), true, "Davis Hill remains indexable");
+assert.equal(stay.isMonetizationEligible(), false, "Davis Hill must not mount a commercial lodging module before hydration");
+browser.window.location.pathname += "/";
+assert.equal(stay.isMonetizationEligible(), false, "Trailing slash cannot re-enable lodging");
+browser.window.location.pathname = "/destination/lake-livingston-state-park";
+assert.equal(stay.isMonetizationEligible(), true, "Operating park remains eligible");
 console.log("Davis Hill canonical route, date, links, sources, accessibility, sitemap, and image safeguards validated.");

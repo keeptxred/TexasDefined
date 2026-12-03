@@ -73,6 +73,9 @@
   }
 
   function isTravelBookingSurface(pathname = window.location.pathname) {
+    // Davis Hill is a conservation reference, not an operating travel destination.
+    // Check the route before lazy hydration; never suggest lodging for an inaccessible property.
+    if (normalizePath(pathname) === "/destination/davis-hill-state-park") return false;
     // A law explainer and an unbuilt resort cannot provide current lodging inventory.
     if (/^\/explore\/casinos\/(?:texas-gaming-laws|naskila-resort-leggett)\/?$/.test(pathname)) return false;
     if (pathname === window.location.pathname && TRAVEL_PATH.test(window.location.pathname)) return true;
