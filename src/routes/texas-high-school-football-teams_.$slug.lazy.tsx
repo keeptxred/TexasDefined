@@ -698,7 +698,7 @@ function Page() {
           ) : (
             <FootballIdentityPanel
               footballName={footballName}
-              alignment={editorial?.programStatus === 'historical' ? `Historical: ${program ? alignmentLabel(program) : ""} · District ${program?.district}` : program ? `${alignmentLabel(program)} · District ${program.district}` : privateAlignment ? privateAlignmentLabel(privateAlignment) : governingBodyHint || 'Texas football program'}
+              alignment={program ? (editorial?.programStatus === 'historical' ? 'Historical: ' : '') + alignmentLabel(program) + ' · District ' + program.district : privateAlignment ? privateAlignmentLabel(privateAlignment) : governingBodyHint || 'Texas football program'}
               footballType={program?.footballType || privateAlignment?.footballType}
               mascot={identity?.mascot}
               accentHex={identityPanelAccent}
