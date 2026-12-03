@@ -8,14 +8,16 @@
  * accept unrelated stock photography to make an unverified guide indexable.
  */
 import { readFileSync, mkdirSync, writeFileSync } from "node:fs";
+import { createHash } from "node:crypto";
 import { isTransientMuseumTransportError } from "./verify-changed-museum-production.mjs";
-import { primaryDestinationHeroSrc, primaryDestinationHeroAlt, isMissingPrimaryDestinationHero } from "./museum-primary-hero.mjs";
+import { primaryDestinationHeroSrc, primaryDestinationHeroAlt, isMissingPrimaryDestinationHero, matchesLocalAlvinPrimaryHero } from "./museum-primary-hero.mjs";
 
 const origin = (process.env.TD_PRODUCTION_ORIGIN || "https://texasdefined.com").replace(/\/+$/, "");
 const local = JSON.parse(readFileSync("public/museum-verification-manifest.json", "utf8"));
+const alvinHero = JSON.parse(readFileSync("src/data/alvin-museum-hero-local.json", "utf8"));
 const expectedPaths = new Set(local.museums.map(item => item.path));
 const required = [
-  { slug: "alvin-historical-museum", indexed: true, image: "Former_alvin_tx_post_office.jpg" },
+  { slug: "alvin-historical-museum", indexed: true, localAlvinHero: true, primaryAlt: "The former 1940 U.S. Post Office building at 300 West Sealy Street in Alvin, Texas", licenseUrl: alvinHero.licenseUrl, commonsFile: "Former_alvin_tx_post_office.jpg" },
   { slug: "museum-of-the-american-railroad-frisco", indexed: true, image: "Frisco_June_2019_28_" },
   { slug: "the-history-center-diboll", indexed: true, image: "Texas_South-Eastern_Railroad_Engine_4.jpg" },
   { slug: "port-isabel-historical-museum", indexed: true, image: "Part_of_an_elaborate_", phrase: "Fish mural across the historic" },
@@ -83,6 +85,7 @@ function analyzeRoute(c, doc) {
   if (hasMissingHero && !noindex) issues.push("unlicensed or missing primary museum image is indexable");
   if (c.primaryAlt && !primaryAlt.includes(c.primaryAlt))
     issues.push("primary museum image alt mismatches photographed site: " + primaryAlt);
+  if (c.localAlvinHero && (!matchesLocalAlvinPrimaryHero(doc.body, alvinHero) || !decode(doc.body).includes("Resized WebP; displayed cropped"))) issues.push("exact reviewed local Alvin primary hero, responsive candidates or modification disclosure missing");
   if (c.image && !primaryHero.includes(c.image)) issues.push("required subject-specific primary hero missing: " + c.image);
   if (c.licenseUrl && !doc.body.includes(`href="${c.licenseUrl}"`)) issues.push("missing clickable Creative Commons hero license: " + c.licenseUrl);
   if (c.licenseUrl && !doc.body.includes("https://commons.wikimedia.org/wiki/File:"))
@@ -115,6 +118,19 @@ try {
   observations.push({ manifest: { http: doc.status, recorded: live.museums?.length || 0, expectedAtLeast: local.museums.length, missing: [...expectedPaths].filter(x => !served.has(x)) } });
 } catch (error) {
   errors.push("Manifest request failed: " + String(error));
+}
+// Local derivatives replace only the exact reviewed original. Validate production
+// bytes for every rendition, not merely a plausible local filename or credit.
+for (const asset of alvinHero.derivatives) {
+  try {
+    const response = await fetch(origin + asset.path, { redirect: "error", signal: AbortSignal.timeout(30000) });
+    const bytes = Buffer.from(await response.arrayBuffer());
+    const sha256 = createHash("sha256").update(bytes).digest("hex");
+    const contentType = response.headers.get("content-type") || "";
+    const verified = response.status === 200 && /^image\/webp/i.test(contentType) && bytes.length === asset.bytes && sha256 === asset.sha256;
+    observations.push({ localAlvinAsset: asset.path, status: response.status, bytes: bytes.length, sha256, verified });
+    if (!verified) errors.push("Alvin exact local museum hero bytes or content type mismatch: " + asset.path);
+  } catch (error) { errors.push("Alvin local museum hero request failed: " + asset.path + ": " + String(error)); }
 }
 // Required-photo guides used to launch all requests together, causing
 // coincident 25-second timeouts under Cloudflare load. Check every guide with

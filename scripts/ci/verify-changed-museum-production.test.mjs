@@ -5,6 +5,9 @@ import { isMuseumProductionChange, isTransientMuseumTransportError } from "./ver
 test("museum destination/catalog/template/photo sources trigger complete postdeploy acceptance", () => {
   for (const path of [
     "public/museum-verification-manifest.json",
+    "src/data/alvin-museum-hero-local.json",
+    "public/images/editorial/optimized/alvin-museum-v1/former-alvin-tx-post-office-640.webp",
+    "scripts/ci/museum-primary-hero.mjs",
     "src/data/museum-visitor-faqs.ts",
     "src/data/museum-authority-network.ts",
     "src/data/museum-authority-heroes.ts",

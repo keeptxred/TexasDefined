@@ -20,6 +20,8 @@ export function isMuseumProductionChange(changedFiles) {
   return changedFiles.some(path => (
     /^src\/data\/museum-[^/]+\.(?:ts|tsx)$/.test(path)
     || /^src\/data\/museum-expansion-[^/]+\.ts$/.test(path)
+    || path === "src/data/alvin-museum-hero-local.json"
+    || path.startsWith("public/images/editorial/optimized/alvin-museum-v1/")
     || path === "public/museum-verification-manifest.json"
     || path === "src/data/destination-query-runtime.ts"
     || path === "src/data/destination-preserved-catalog.ts"
