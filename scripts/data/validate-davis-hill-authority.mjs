@@ -17,8 +17,13 @@ const required = (text, needle) => assert.ok(text.includes(needle), "Davis Hill 
 
 required(head, 'createFileRoute("/destination/$slug")');
 required(head, 'destination.slug === "davis-hill-state-park"');
-required(head, 'const indexable = audit.readyForIndexing && (isPrimaryTripPlannerDestination(destination) || isHistoricalMuseumReference);');
+required(head, 'const indexable = audit.readyForIndexing && (isPrimaryTripPlannerDestination(destination) || isHistoricalMuseumReference || isEditoriallyIndexablePreopeningDestination(destination));');
 required(head, 'import("@/components/editorial/DavisHillAuthority")');
+required(head, 'scripts: isDavisHill ? [] :');
+required(head, "Davis Hill State Natural Area in Liberty County is not open for ordinary visits.");
+required(guide, "publicAccess: false");
+required(guide, '"@type": "ImageObject"');
+required(guide, 'creator: { "@type": "Person", name: "William L. Farr" }');
 required(resolver, 'slug === "davis-hill-state-park"');
 required(fallback, 'brandId:"texasdefined"');
 required(fallback, 'https://upload.wikimedia.org/wikipedia/commons/d/d1/Trinity_River_National_Wildlife_Refuge%2C_Page_Unit%2C_Bottomland_Hardwood_Forest.jpg');
