@@ -21,6 +21,7 @@
       "chs.commerceisd.org",
       "chs.conroeisd.net",
       "chs.fortbendisd.gov",
+      "clarendonisd.net",
       "clearbrook.ccisd.net",
       "clhs.comalisd.org",
       "collinsvilleisd.org",
@@ -42,18 +43,32 @@
       "gvisd.org",
       "happyisd.net",
       "harletonisd.net",
+      "harperisd.net",
+      "harroldisd.net",
+      "hartisd.net",
+      "haskell.esc14.net",
+      "hawkinsisd.org",
+      "hawley.esc14.net",
       "hcisd.org",
       "hcisdowls.net",
+      "hearneisd.com",
+      "hemphillisd.net",
+      "hempsteadisd.org",
+      "henrietta-isd.net",
       "hhs.clintweb.net",
       "hhs.fortbendisd.gov",
+      "hhs.hendersonisd.org",
       "highschool.farmersvilleisd.net",
       "hs.sabineisd.org",
       "hsisl.harmonytx.org",
+      "jhcisdhhs.ss19.sharpschool.com",
       "judsonhs.judsonisd.org",
       "khs.fortbendisd.gov",
+      "lantana.hcasaints.org",
       "mhs.fortbendisd.gov",
       "mvhs.clintweb.net",
       "orhs.conroeisd.net",
+      "paintcreek.esc14.net",
       "phs.comalisd.org",
       "realignment.uiltexas.org",
       "rphs.fortbendisd.gov",
@@ -174,13 +189,25 @@
       "www.happyisd.net",
       "www.hardinisd.net",
       "www.harletonisd.net",
+      "www.harperisd.net",
+      "www.harroldisd.net",
+      "www.hartisd.net",
+      "www.haskell.esc14.net",
+      "www.hawkinsisd.org",
+      "www.hawley.esc14.net",
       "www.hcisd.org",
+      "www.hearneisd.com",
+      "www.hemphillisd.net",
+      "www.hempsteadisd.org",
+      "www.henrietta-isd.net",
       "www.hfisd.net",
       "www.hisd.com",
       "www.hisdbrahmas.org",
       "www.hjisd.net",
       "www.jacketnationathletics.com",
+      "www.lantana.hcasaints.org",
       "www.navarroisd.us",
+      "www.paintcreek.esc14.net",
       "www.sa-ccs.org",
       "www.scucisd.org",
       "www.tarkingtonisd.net",
@@ -1562,6 +1589,111 @@
     {
       "slug": "harmony-school-of-innovation",
       "url": "https://hsisl.harmonytx.org/",
+      "reviewAfter": "2027-03-03",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "harper",
+      "url": "https://harperisd.net/51816_2",
+      "reviewAfter": "2027-03-03",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "harrold",
+      "url": "https://www.harroldisd.net/page/athletics",
+      "reviewAfter": "2027-03-03",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "hart",
+      "url": "https://www.hartisd.net/athletics",
+      "reviewAfter": "2027-03-03",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "harvest-christian-bartonville",
+      "url": "https://www.lantana.hcasaints.org/football",
+      "reviewAfter": "2027-03-03",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "haskell",
+      "url": "https://www.haskell.esc14.net/page/hhs.homepage",
+      "reviewAfter": "2027-03-03",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "haskell-paint-creek",
+      "url": "https://www.paintcreek.esc14.net/page/Athletics",
+      "reviewAfter": "2027-03-03",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "hawkins",
+      "url": "https://www.hawkinsisd.org/106366_3",
+      "reviewAfter": "2027-03-03",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "hawley",
+      "url": "https://www.hawley.esc14.net/page/athletics",
+      "reviewAfter": "2027-03-03",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "hearne",
+      "url": "https://www.hearneisd.com/en-US/athletics-a91255d6",
+      "reviewAfter": "2027-03-03",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "hebbronville",
+      "url": "https://jhcisdhhs.ss19.sharpschool.com/activities",
+      "reviewAfter": "2027-03-03",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "hedley",
+      "url": "https://www.clarendonisd.net/article/3042863",
+      "reviewAfter": "2027-03-03",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "hemphill",
+      "url": "https://www.hemphillisd.net/page/athletic_information",
+      "reviewAfter": "2027-03-03",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "hempstead",
+      "url": "https://www.hempsteadisd.org/article/2852695",
+      "reviewAfter": "2027-03-03",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "henderson",
+      "url": "https://hhs.hendersonisd.org/o/hhs/page/athletics",
+      "reviewAfter": "2027-03-03",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "henrietta",
+      "url": "https://www.henrietta-isd.net/o/athletics/page/football",
       "reviewAfter": "2027-03-03",
       "contentFingerprint": null,
       "lastObservedAt": null

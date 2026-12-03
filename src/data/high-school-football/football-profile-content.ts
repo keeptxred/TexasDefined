@@ -36,6 +36,7 @@ export type FootballProfileContentInput = {
     schedule?: { label: string };
     faq?: Array<{ question: string; answer: string }>;
     notice?: { title: string; body: string };
+    programStatus?: 'historical';
   } | null;
 };
 
@@ -66,6 +67,7 @@ export function buildFootballProfileSummary(input: FootballProfileContentInput) 
   const { displayName, program, identity, privateAlignment, editorial } = input;
   const team = identity?.mascot ? `${displayName} ${identity.mascot}` : displayName;
 
+  if (editorial?.programStatus === 'historical') return `${team} football is a historical program. ${editorial.notice?.body ?? ''}`;
   if (program) {
     const alignment = footballProfileAlignmentLabel(input);
     // Notices include venue construction, access, and schedule advisories.
@@ -104,7 +106,7 @@ export function buildFootballProfileQuickFacts(input: FootballProfileContentInpu
   const facts: FootballProfileQuickFact[] = [{ label: 'Program', value: identity?.mascot ? `${displayName} ${identity.mascot}` : displayName }];
 
   if (program) {
-    facts.push({ label: 'Current alignment', value: footballProfileAlignmentLabel(input) });
+    facts.push({ label: editorial?.programStatus === 'historical' ? 'Published historical alignment' : 'Current alignment', value: footballProfileAlignmentLabel(input) });
     if (program.districtName) facts.push({ label: 'School district', value: program.districtName });
     if (program.city || program.countyName) facts.push({ label: 'Location', value: [program.city, program.countyName].filter(Boolean).join(' · ') });
     if (program.uilEnrollment) facts.push({ label: 'UIL enrollment', value: program.uilEnrollment.toLocaleString('en-US') });
@@ -125,6 +127,7 @@ export function buildFootballProfileQuickFacts(input: FootballProfileContentInpu
 export function buildFootballProfileFaq(input: FootballProfileContentInput): FootballProfileFaq[] {
   const { displayName, program, identity, privateAlignment, venueLinks = [], editorial } = input;
   const items: FootballProfileFaq[] = [];
+  if (editorial?.programStatus === 'historical') return editorial.faq ?? [];
 
   // Keep the verified coach answer ahead of generic classification/district FAQs.
   // With five authored Aubrey questions, adding coach last would exceed the

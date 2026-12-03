@@ -1,3 +1,6 @@
+import { BATCH023_THIRD_FIVE_COUNTY_EDGES } from '@/data/high-school-football/batch023-third-five-county-edges';
+import { BATCH023_FOURTH_FIVE_COUNTY_EDGES } from '@/data/high-school-football/batch023-fourth-five-county-edges';
+import { BATCH023_FIFTH_FIVE_COUNTY_EDGES } from '@/data/high-school-football/batch023-fifth-five-county-edges';
 import { BATCH023_SECOND_FIVE_COUNTY_EDGES } from '@/data/high-school-football/batch023-second-five-county-edges';
 import { BATCH023_FIRST_FIVE_COUNTY_EDGES } from '@/data/high-school-football/batch023-first-five-county-edges';
 import { BATCH022_FIFTH_FIVE_COUNTY_EDGES } from '@/data/high-school-football/batch022-fifth-five-county-edges';
@@ -236,6 +239,9 @@ function Page() {
     ...Object.fromEntries(BATCH021_SECOND_FIVE_COUNTY_EDGES.map(({ slug, county }) => [slug, county])),
     ...Object.fromEntries(BATCH021_THIRD_FIVE_COUNTY_EDGES.map(({ slug, county }) => [slug, county])),
     ...Object.fromEntries(BATCH021_FOURTH_FIVE_COUNTY_EDGES.map(({ slug, county }) => [slug, county])),
+    ...Object.fromEntries(BATCH023_THIRD_FIVE_COUNTY_EDGES.map(({ slug, county }) => [slug, county])),
+    ...Object.fromEntries(BATCH023_FOURTH_FIVE_COUNTY_EDGES.map(({ slug, county }) => [slug, county])),
+    ...Object.fromEntries(BATCH023_FIFTH_FIVE_COUNTY_EDGES.map(({ slug, county }) => [slug, county])),
     ...Object.fromEntries(BATCH023_SECOND_FIVE_COUNTY_EDGES.map(({ slug, county }) => [slug, county])),
     ...Object.fromEntries(BATCH023_FIRST_FIVE_COUNTY_EDGES.map(({ slug, county }) => [slug, county])),
     ...Object.fromEntries(BATCH022_SECOND_FIVE_COUNTY_EDGES.map(({ slug, county }) => [slug, county])),
@@ -692,7 +698,7 @@ function Page() {
           ) : (
             <FootballIdentityPanel
               footballName={footballName}
-              alignment={program ? `${alignmentLabel(program)} · District ${program.district}` : privateAlignment ? privateAlignmentLabel(privateAlignment) : governingBodyHint || 'Texas football program'}
+              alignment={program ? (editorial?.programStatus === 'historical' ? 'Historical: ' : '') + alignmentLabel(program) + ' · District ' + program.district : privateAlignment ? privateAlignmentLabel(privateAlignment) : governingBodyHint || 'Texas football program'}
               footballType={program?.footballType || privateAlignment?.footballType}
               mascot={identity?.mascot}
               accentHex={identityPanelAccent}
@@ -714,7 +720,7 @@ function Page() {
       </aside>}
 
       {editorial?.season && (
-        <section aria-label={`${footballName} season at a glance`} className="grid gap-4 border-b border-border py-5 sm:grid-cols-3 sm:py-10">
+        <section aria-label={footballName + ' season at a glance'} className="grid gap-4 border-b border-border py-5 sm:grid-cols-3 sm:py-10">
           <div className="border-l-4 border-primary bg-surface p-4">
             <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">2026 record from reported finals</p>
             <p className="mt-2 text-lg font-semibold leading-tight">{editorial.season.record}</p>
@@ -757,11 +763,11 @@ function Page() {
       />}
 
       {/* Put verified visitor actions and the actual season ahead of history and enrollment. */}
-        <dl aria-label={`${displayName} verified football facts`} className="grid grid-cols-2 gap-x-5 border-b border-border py-3 text-sm sm:grid-cols-3 lg:grid-cols-6">
+        <dl aria-label={displayName + ' verified football facts'} className="grid grid-cols-2 gap-x-5 border-b border-border py-3 text-sm sm:grid-cols-3 lg:grid-cols-6">
           {associationLabel && <Fact label="Governing body" value={associationLabel} />}
-          {program && <Fact label="Current alignment" value={alignmentLabel(program)} />}
+          {program && <Fact label={editorial?.programStatus === 'historical' ? "Published historical alignment" : "Current alignment"} value={alignmentLabel(program)} />}
           {!program && privateAlignment && <Fact label="Current alignment" value={privateAlignmentLabel(privateAlignment)} />}
-          {program && <Fact label="Football district" value={String(program.district)} />}
+          {program && <Fact label={editorial?.programStatus === 'historical' ? "Published district" : "Football district"} value={String(program.district)} />}
           {program?.uilEnrollment && <Fact label="UIL enrollment" value={program.uilEnrollment.toLocaleString('en-US')} />}
           {!program && privateAlignment?.districtLabel && <Fact label="Football district" value={privateAlignment.districtLabel} />}
           <Fact label="Format" value={program?.footballType || privateAlignment?.footballType} />
@@ -924,7 +930,7 @@ function Page() {
         </div>
       </section> : null}
 
-      {editorial?.milestones && editorial.milestones.length > 0 && <section aria-label={`${displayName} verified football milestones`} className="grid gap-8 border-b border-border py-10 lg:grid-cols-[15rem_1fr]">
+      {editorial?.milestones && editorial.milestones.length > 0 && <section aria-label={displayName + ' verified football milestones'} className="grid gap-8 border-b border-border py-10 lg:grid-cols-[15rem_1fr]">
         <div>
           <p className="eyebrow text-primary">The program story</p>
           <h2 className="mt-2 font-display text-3xl">Milestones that shaped {displayName} football</h2>
@@ -958,7 +964,7 @@ function Page() {
               </ol>
             </figure>
           )}
-          {editorial.milestones.map((milestone) => <article key={`${milestone.date}:${milestone.title}`} className="border-l-4 bg-surface p-5 sm:p-6" style={{ borderLeftColor: editorial.theme?.accentHex }}>
+          {editorial.milestones.map((milestone) => <article key={milestone.date + ':' + milestone.title} className="border-l-4 bg-surface p-5 sm:p-6" style={{ borderLeftColor: editorial.theme?.accentHex }}>
             <p className="font-display text-2xl font-semibold text-surface-foreground">{milestone.date}</p>
             <h3 className="mt-3 font-display text-2xl leading-tight">{milestone.title}</h3>
             <p className="mt-3 text-sm leading-7 text-muted-foreground">{milestone.body}</p>
@@ -978,7 +984,7 @@ function Page() {
               <Snapshot label="School" value={schoolName} />
               {program.districtName && <Snapshot label="ISD / district" value={program.districtName} />}
               {(program.city || program.countyName) && <Snapshot label="Location" value={[program.city, program.countyName].filter(Boolean).join(' · ')} />}
-              <Snapshot label="UIL classification" value={program.classification} />
+              <Snapshot label={editorial?.programStatus === 'historical' ? "Published historical classification" : "UIL classification"} value={program.classification} />
               <Snapshot label="Football division" value={program.division ? `Division ${program.division === 1 ? 'I' : 'II'}` : 'Not pre-split in alignment'} />
               {program.uilEnrollment && <Snapshot label="UIL reported enrollment" value={program.uilEnrollment.toLocaleString('en-US')} />}
               {enrollmentFitsFinalBand !== false && <Snapshot label="UIL enrollment band" value={enrollmentBand?.label || conferenceBand || 'See current UIL cutoff table'} />}
@@ -1038,7 +1044,7 @@ function Page() {
           </>}
           <div className="mt-5 flex flex-wrap gap-x-6 gap-y-3 text-sm font-semibold">
             {countyPath && <a href={countyPath} className="text-primary">Open {schoolName === 'Katy' ? 'Fort Bend County' : schoolName === 'Abbott' ? 'Hill County' : program?.countyName} guide →</a>}
-            {cityGuide && <a href={`/city/${cityGuide.slug}`} className="text-primary">Explore {cityGuide.name} city guide →</a>}
+            {cityGuide && <a href={'/city/' + cityGuide.slug} className="text-primary">Explore {cityGuide.name} city guide →</a>}
             {program && <a href="/find-my-school-district" className="text-primary">Verify a school district by address →</a>}
             {program?.sourceUrl && <a href={program.sourceUrl} target="_blank" rel="noreferrer noopener" className="text-primary">Official UIL alignment ↗</a>}
           </div>
@@ -1047,13 +1053,15 @@ function Page() {
 
       {program && <section className="grid gap-8 border-b border-border py-10 lg:grid-cols-[15rem_1fr]">
         <div>
-          <p className="eyebrow text-primary">Current district</p>
+          <p className="eyebrow text-primary">{editorial?.programStatus === 'historical' ? "Historical alignment reference" : "Current district"}</p>
           <h2 className="mt-2 font-display text-3xl">{alignmentLabel(program)} · District {program.district}</h2>
-          <p className="mt-4 text-sm leading-7 text-muted-foreground">{editorial?.notice
-              ? "These schools share the published 2026–28 UIL district alignment. Because this program announced a 2026 season cancellation, this list is not a schedule of actual opponents or games."
-              : "These are the other schools in the same 2026–28 UIL football district. Every opponent links to the same school-profile system."}</p>
+          <p className="mt-4 text-sm leading-7 text-muted-foreground">{editorial?.programStatus === 'historical'
+              ? "These schools appeared in the published 2026–28 alignment; Hedley ended secondary grades and is not presented as competing in the district."
+              : editorial?.notice && /cancel|withdraw|discontinu|suspend|no varsity/i.test(editorial.notice.title)
+                ? "These schools share the published 2026–28 UIL district alignment. The linked program notice governs season availability; this list is not a schedule."
+                : "These are the other schools in the published 2026–28 UIL football district. This list is not a schedule of games."}</p>
           {districtPath && <nav aria-label="UIL football district" className="mt-4">
-            <p className="text-sm leading-7 text-muted-foreground">Competes in{' '}
+            <p className="text-sm leading-7 text-muted-foreground">{editorial?.programStatus === 'historical' ? 'Originally listed in' : 'Competes in'}{' '}
               <a href={districtPath} className="font-semibold text-primary underline underline-offset-4">
                 UIL {alignmentLabel(program)} · District {program.district}
                 <span className="ml-2">Open full district guide →</span>
@@ -1193,7 +1201,7 @@ function Page() {
             <Snapshot label="Most recent final" value={program.recentHistory.mostRecentFinalSeason || '—'} />
           </dl>
           <div className="mt-5 divide-y divide-border border-y border-border">
-            {program.recentHistory.finals.map((final) => <div key={`${final.season}-${final.conference}-${final.result}`} className="grid gap-1 py-4 text-sm sm:grid-cols-3">
+            {program.recentHistory.finals.map((final) => <div key={final.season + '-' + final.conference + '-' + final.result} className="grid gap-1 py-4 text-sm sm:grid-cols-3">
               <span className="font-semibold">{final.season}</span>
               <span>{final.result}</span>
               <span className="text-muted-foreground">{final.conference} · vs. {final.opponent} · {final.score}</span>
