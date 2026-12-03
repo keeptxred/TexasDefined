@@ -7,7 +7,16 @@ export function isBatch023Assigned(reg){
  const canonical=rows.filter(r=>r.status==='NOT_REVIEWED'&&(r.batch===null||r.batch===23)).slice(0,25).map(r=>r.slug);
  return JSON.stringify(canonical)===JSON.stringify(B023_SLUGS)&&B023_SLUGS.every(slug=>{const r=rows.find(x=>x.slug===slug);return r?.batch===23&&r.status==='NOT_REVIEWED'&&r.actualProductionVerified!==true&&!r.technicalBrowserRun&&!r.acceptanceEvidenceArtifact&&!r.productionWorkerVersion&&!r.verifiedDeploymentGitSha&&!r.verifiedGithubWorkerLedgerDeploymentId&&r.manualAccessibilityAccepted!==true&&r.schoolPhotoReuseRightsAccepted!==true&&r.editorialHumanSignoff!==true;});
 }
+export function isBatch023SourceImplemented(reg){
+ const b=reg?.batch,rows=reg?.schoolRecords;
+ return b?.number===23&&b.state==='SOURCE_IMPLEMENTED_PENDING_PRODUCTION_PROOF'&&JSON.stringify(b.slugs)===JSON.stringify(B023_SLUGS)&&b.individuallyVerified===0&&b.implementedOnBranch===25&&b.remainingAssigned===0&&b.remainingToImplement===0&&b.remainingToVerify===25&&b.currentSchool===null&&b.nextSchool===null&&b.noNextBatchAssigned===true&&b.technicalAcceptance==null&&rows?.length===1292&&reg.counts?.VERIFIED===530&&reg.counts?.IMPLEMENTED===25&&reg.counts?.NOT_REVIEWED===737&&rows.filter(r=>r.status==='VERIFIED'&&r.batch<23).length===530&&rows.filter(r=>r.status==='VERIFIED').length===530&&rows.filter(r=>r.status==='IMPLEMENTED').length===25&&rows.filter(r=>r.status==='NOT_REVIEWED').length===737&&rows.filter(r=>r.batch===23).length===25&&reg.completedBatches?.filter(x=>x.number===22).length===1&&B023_SLUGS.every(slug=>{const r=rows.find(x=>x.slug===slug);return r?.batch===23&&r.status==='IMPLEMENTED'&&r.actualProductionVerified===false&&r.manualAccessibilityAccepted===false&&r.schoolPhotoReuseRightsAccepted===false&&r.editorialHumanSignoff===false&&r.implementationEvidence==='docs/football-authority/schools/'+slug+'.md'&&!r.technicalBrowserRun&&!r.acceptanceEvidenceArtifact&&!r.productionWorkerVersion&&!r.verifiedDeploymentGitSha&&!r.verifiedGithubWorkerLedgerDeploymentId;});
+}
+export function batch023AssignmentView(reg){
+ if(!isBatch023SourceImplemented(reg))return reg;
+ return {...reg,batch:{...ASSIGNMENT},counts:{...reg.counts,VERIFIED:530,IMPLEMENTED:0,NOT_REVIEWED:762},schoolRecords:reg.schoolRecords.map(r=>{if(r.batch!==23)return r;const {actualProductionVerified,manualAccessibilityAccepted,schoolPhotoReuseRightsAccepted,editorialHumanSignoff,implementationEvidence,productionVerifiedAt,technicalBrowserRun,acceptanceEvidenceArtifact,productionWorkerVersion,verifiedDeploymentGitSha,verifiedGithubWorkerLedgerDeploymentId,technicalCertificationNotes,...record}=r;return {...record,status:'NOT_REVIEWED'};})};
+}
 export function batch023PreAssignmentView(reg){
+ reg=batch023AssignmentView(reg);
  if(!isBatch023Assigned(reg))return reg;
  return {...reg,batch:reg.completedBatches.find(b=>b.number===22),completedBatches:reg.completedBatches.filter(b=>b.number!==22),schoolRecords:reg.schoolRecords.map(r=>r.batch===23?{...r,batch:null}:r)};
 }

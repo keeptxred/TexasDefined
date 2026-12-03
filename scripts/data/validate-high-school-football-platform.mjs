@@ -1,4 +1,4 @@
-import { isBatch023Assigned } from '../ci/football-b023-source-state.mjs';
+import { isBatch023Assigned, isBatch023SourceImplemented } from '../ci/football-b023-source-state.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { certifiedBatch015 } from '../ci/verified-football-b015-certificate.mjs';
@@ -3190,8 +3190,8 @@ for (const cohort of ['first','second','third','fourth','fifth']) {
       if((!isBatch022Assigned(r)&&!isBatch022SourceImplemented(r)&&!certifiedBatch022(r))||!certifiedBatch021(r)||!certifiedBatch020(r)||!certifiedBatch019(r)||!certifiedBatch018(r)||!certifiedBatch017(r)||!certifiedBatch016(r)||!certifiedBatch015(r))
         errors.push('Batch022 requires exact canonical assignment, source-implemented roster, or exact signed completion and all historical certificates');
     } else if(r.batch.number===23){
-      if(!isBatch023Assigned(r)||!certifiedBatch022(r)||!certifiedBatch021(r)||!certifiedBatch020(r)||!certifiedBatch019(r)||!certifiedBatch018(r)||!certifiedBatch017(r)||!certifiedBatch016(r)||!certifiedBatch015(r))
-        errors.push('Batch023 requires exact next 25 canonical assigned schools and all signed historical certificates, without premature promotion');
+      if((!isBatch023Assigned(r)&&!isBatch023SourceImplemented(r))||!certifiedBatch022(r)||!certifiedBatch021(r)||!certifiedBatch020(r)||!certifiedBatch019(r)||!certifiedBatch018(r)||!certifiedBatch017(r)||!certifiedBatch016(r)||!certifiedBatch015(r))
+        errors.push('Batch023 requires exact assigned or 25 source-implemented roster and signed historic certificates');
     } else if(r.batch.slugs.length!==25 || new Set(r.batch.slugs).size!==25 ||
        r.schoolRecords.filter(x=>x.status==='VERIFIED').length<280 ||
        r.batch.slugs.some(slug=>{

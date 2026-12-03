@@ -1,6 +1,7 @@
 
 export type FootballProgramEditorial = {
   slug: string;
+  programStatus?: 'historical'; // Documented discontinuation; suppress current fixture inference.
   intro?: string;
   coach?: {
     name: string;
