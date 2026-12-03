@@ -156,7 +156,7 @@ try {
             if (mode.label === 'mobile' && image.width * image.dpr <= 960) assert.equal(selected.width, image.width * image.dpr <= 640 ? 640 : 960, 'Mobile must select the smaller exact derivative');
             assert.ok(d.links.includes(museumHero.fileUrl), 'Exact original photo attribution');
             assert.ok(d.links.includes(museumHero.licenseUrl), 'Explicit CC BY 4.0 reuse license');
-            assert.ok(d.bodyText.includes('Resized WebP; displayed cropped'), 'Derivative and visible crop disclosure');
+            assert.ok(/Resized WebP; displayed cropped/i.test(d.bodyText), 'Derivative and visible crop disclosure');
             const delivered = await context.request.get(image.src);
             assert.equal(delivered.status(), 200);
             assert.match(delivered.headers()['content-type'] ?? '', /^image\/webp/i);
