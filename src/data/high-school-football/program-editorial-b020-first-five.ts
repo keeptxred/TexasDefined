@@ -92,8 +92,8 @@ const profiles: Record<string, FootballProgramEditorial> = {
         "answer": "1800 West Second, Freeport, TX 77541, in Brazoria County."
       },
       {
-        "question": "How should visitors confirm the next game?",
-        "answer": "Consult the linked athletics resource, confirm the varsity event with its host and check venue and admission details separately."
+        "question": "How do I distinguish an Exporters varsity game from a Brazoswood event?",
+        "answer": "Use the Brazosport ISD athletics schedule and select Brazosport High School's Exporters varsity team, then confirm the opponent and site before traveling."
       }
     ]
   },
@@ -180,8 +180,8 @@ const profiles: Record<string, FootballProgramEditorial> = {
         "answer": "905 S Norton Ave, Freer, TX 78357, in Duval County."
       },
       {
-        "question": "How should visitors confirm the next game?",
-        "answer": "Consult the linked athletics resource, confirm the varsity event with its host and check venue and admission details separately."
+        "question": "Where should I confirm the Buckaroos' varsity schedule?",
+        "answer": "Use Freer ISD athletics or contact the district office. Check the varsity football listing rather than a junior varsity calendar."
       }
     ]
   },
@@ -275,8 +275,8 @@ const profiles: Record<string, FootballProgramEditorial> = {
         "answer": "7012 43rd Drive, Lubbock, TX 79407, in Lubbock County."
       },
       {
-        "question": "How should visitors confirm the next game?",
-        "answer": "Consult the linked athletics resource, confirm the varsity event with its host and check venue and admission details separately."
+        "question": "How can I identify the correct Memorial Panthers football event?",
+        "answer": "Use Frenship ISD athletics and select Memorial High School, not Frenship High School's Tigers; check the event's exact venue and time."
       }
     ]
   },
@@ -370,8 +370,8 @@ const profiles: Record<string, FootballProgramEditorial> = {
         "answer": "702 Greenbriar Drive, Friendswood, TX 77546, in Galveston County."
       },
       {
-        "question": "How should visitors confirm the next game?",
-        "answer": "Consult the linked athletics resource, confirm the varsity event with its host and check venue and admission details separately."
+        "question": "Where can Mustangs fans confirm Henry Winston Stadium event procedures?",
+        "answer": "Check Friendswood ISD athletics for the particular game and its ticketing, entry and parking instructions before leaving."
       }
     ]
   },
@@ -458,8 +458,8 @@ const profiles: Record<string, FootballProgramEditorial> = {
         "answer": "4607 FM 2351, Friendswood, TX 77546, in Harris County."
       },
       {
-        "question": "How should visitors confirm the next game?",
-        "answer": "Consult the linked athletics resource, confirm the varsity event with its host and check venue and admission details separately."
+        "question": "Which district publishes Wolverines football information?",
+        "answer": "Use Clear Creek ISD's Clear Brook High School athletics listing, not Friendswood ISD, to verify the Wolverines' varsity fixtures."
       }
     ]
   }

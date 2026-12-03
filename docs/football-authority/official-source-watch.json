@@ -21,6 +21,7 @@
       "chs.commerceisd.org",
       "chs.conroeisd.net",
       "chs.fortbendisd.gov",
+      "clearbrook.ccisd.net",
       "clhs.comalisd.org",
       "collinsvilleisd.org",
       "coveathletics.ccisd.com",
@@ -32,6 +33,7 @@
       "fbacademy.com",
       "fhs.bcisd.us",
       "fhs.forneyisd.net",
+      "fhs.myfisd.com",
       "files-backend.assets.thrillshare.com",
       "hhs.clintweb.net",
       "hhs.fortbendisd.gov",
@@ -44,12 +46,14 @@
       "phs.comalisd.org",
       "realignment.uiltexas.org",
       "rphs.fortbendisd.gov",
+      "sites.google.com",
       "svhs.comalisd.org",
       "ths.fortbendisd.gov",
       "tigersjags.fisd.us",
       "twhs.conroeisd.net",
       "whs.fortbendisd.gov",
       "www.boswellathletics.com",
+      "www.brazosportisd.net",
       "www.ccity.esc14.net",
       "www.centerisd.org",
       "www.centerville.k12.tx.us",
@@ -96,7 +100,12 @@
       "www.fortbendchristian.org",
       "www.franklinisd.net",
       "www.frankstonisd.net",
+      "www.freerisd.org",
+      "www.frenship.net",
+      "www.frionaisd.com",
       "www.friscoisd.org",
+      "www.frostisd.org",
+      "www.fruitvaleisd.com",
       "www.fsisd.net",
       "www.fwarlingtonheightsyellowjackets.com",
       "www.fwbenbrookbobcats.com",
@@ -112,6 +121,9 @@
       "www.fwsouthwestraiders.com",
       "www.fwtrimblebulldogs.com",
       "www.fwwesternhillscougars.com",
+      "www.gainesvilleleopards.org",
+      "www.galenaparkisd.com",
+      "www.gisdathletics.com",
       "www.jacketnationathletics.com",
       "www.sa-ccs.org",
       "www.scucisd.org",
@@ -904,6 +916,174 @@
     {
       "slug": "fredericksburg",
       "url": "https://www.fisd.org/our-district/departments/athletics-homepage",
+      "reviewAfter": "2027-03-02",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "freeport-brazosport",
+      "url": "https://www.brazosportisd.net/athletics",
+      "reviewAfter": "2027-03-02",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "freer",
+      "url": "https://www.freerisd.org/athletics",
+      "reviewAfter": "2027-03-02",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "frenship-memorial",
+      "url": "https://www.frenship.net/apps/pages/footballtickets?tota11y=true",
+      "reviewAfter": "2027-03-02",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "friendswood",
+      "url": "https://fhs.myfisd.com/page/athletics",
+      "reviewAfter": "2027-03-02",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "friendswood-clear-brook",
+      "url": "https://clearbrook.ccisd.net/student-life/athletics",
+      "reviewAfter": "2027-03-02",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "friona",
+      "url": "https://www.frionaisd.com/86206_1",
+      "reviewAfter": "2027-03-02",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "frisco",
+      "url": "https://www.friscoisd.org/page/2026-varsity-football-schedule/",
+      "reviewAfter": "2027-03-02",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "frisco-centennial",
+      "url": "https://www.friscoisd.org/page/2026-varsity-football-schedule/",
+      "reviewAfter": "2027-03-02",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "frisco-emerson",
+      "url": "https://www.friscoisd.org/page/2026-varsity-football-schedule/",
+      "reviewAfter": "2027-03-02",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "frisco-heritage",
+      "url": "https://www.friscoisd.org/page/2026-varsity-football-schedule/",
+      "reviewAfter": "2027-03-02",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "frisco-independence",
+      "url": "https://www.friscoisd.org/page/2026-varsity-football-schedule/",
+      "reviewAfter": "2027-03-02",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "frisco-lebanon-trail",
+      "url": "https://www.friscoisd.org/page/2026-varsity-football-schedule/",
+      "reviewAfter": "2027-03-02",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "frisco-liberty",
+      "url": "https://www.friscoisd.org/page/2026-varsity-football-schedule/",
+      "reviewAfter": "2027-03-02",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "frisco-memorial",
+      "url": "https://www.friscoisd.org/page/2026-varsity-football-schedule/",
+      "reviewAfter": "2027-03-02",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "frisco-panther-creek",
+      "url": "https://www.friscoisd.org/page/2026-varsity-football-schedule/",
+      "reviewAfter": "2027-03-02",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "frisco-reedy",
+      "url": "https://www.friscoisd.org/page/2026-varsity-football-schedule/",
+      "reviewAfter": "2027-03-02",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "frisco-wakeland",
+      "url": "https://www.friscoisd.org/page/2026-varsity-football-schedule/",
+      "reviewAfter": "2027-03-02",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "frost",
+      "url": "https://www.frostisd.org/high-school-football",
+      "reviewAfter": "2027-03-02",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "fruitvale",
+      "url": "https://www.fruitvaleisd.com/page/athletics_HS",
+      "reviewAfter": "2027-03-02",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "gainesville",
+      "url": "https://www.gainesvilleleopards.org/",
+      "reviewAfter": "2027-03-02",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "galena-park",
+      "url": "https://www.galenaparkisd.com/departments/athletics",
+      "reviewAfter": "2027-03-02",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "galena-park-north-shore",
+      "url": "https://www.galenaparkisd.com/departments/athletics",
+      "reviewAfter": "2027-03-02",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "galveston-ball",
+      "url": "https://www.gisdathletics.com/sport/football/boys/?tab=schedules",
+      "reviewAfter": "2027-03-02",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "ganado",
+      "url": "https://sites.google.com/ganadoisd.net/athletics",
       "reviewAfter": "2027-03-02",
       "contentFingerprint": null,
       "lastObservedAt": null

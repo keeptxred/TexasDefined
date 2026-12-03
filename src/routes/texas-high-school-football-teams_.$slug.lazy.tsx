@@ -24,6 +24,9 @@ import { BATCH019_FOURTH_FIVE_COUNTY_EDGES } from '@/data/high-school-football/b
 import { BATCH019_THIRD_FIVE_COUNTY_EDGES } from '@/data/high-school-football/batch019-third-five-county-edges';
 import { BATCH019_SECOND_FIVE_COUNTY_EDGES } from '@/data/high-school-football/batch019-second-five-county-edges';
 import { BATCH020_SECOND_FIVE_COUNTY_EDGES } from '@/data/high-school-football/batch020-second-five-county-edges';
+import { BATCH020_THIRD_FIVE_COUNTY_EDGES } from '@/data/high-school-football/batch020-third-five-county-edges';
+import { BATCH020_FOURTH_FIVE_COUNTY_EDGES } from '@/data/high-school-football/batch020-fourth-five-county-edges';
+import { BATCH020_FIFTH_FIVE_COUNTY_EDGES } from '@/data/high-school-football/batch020-fifth-five-county-edges';
 import { BATCH020_FIRST_FIVE_COUNTY_EDGES } from '@/data/high-school-football/batch020-first-five-county-edges';
 import { BATCH019_FIRST_FIVE_COUNTY_EDGES } from '@/data/high-school-football/batch019-first-five-county-edges';
 import { BATCH018_FIFTH_FIVE_COUNTY_EDGES } from '@/data/high-school-football/batch018-fifth-five-county-edges';
@@ -214,6 +217,9 @@ function Page() {
     ...Object.fromEntries(BATCH019_THIRD_FIVE_COUNTY_EDGES.map(({ slug, county }) => [slug, county])),
     ...Object.fromEntries(BATCH019_SECOND_FIVE_COUNTY_EDGES.map(({ slug, county }) => [slug, county])),
     ...Object.fromEntries(BATCH020_SECOND_FIVE_COUNTY_EDGES.map(({ slug, county }) => [slug, county])),
+    ...Object.fromEntries(BATCH020_THIRD_FIVE_COUNTY_EDGES.map(({ slug, county }) => [slug, county])),
+    ...Object.fromEntries(BATCH020_FOURTH_FIVE_COUNTY_EDGES.map(({ slug, county }) => [slug, county])),
+    ...Object.fromEntries(BATCH020_FIFTH_FIVE_COUNTY_EDGES.map(({ slug, county }) => [slug, county])),
     ...Object.fromEntries(BATCH020_FIRST_FIVE_COUNTY_EDGES.map(({ slug, county }) => [slug, county])),
     ...Object.fromEntries(BATCH019_FIRST_FIVE_COUNTY_EDGES.map(({ slug, county }) => [slug, county])),
     ...Object.fromEntries(BATCH018_FIFTH_FIVE_COUNTY_EDGES.map(({ slug, county }) => [slug, county])),
@@ -746,7 +752,7 @@ function Page() {
 
       {district21Team && <District21TeamSeason schoolName={schoolName} />}
 
-      {program && !district21Team && (editorial?.season || !editorial?.notice) && <section id="football-current-season" className="scroll-mt-24 grid gap-8 border-b border-border py-8 sm:py-10 lg:grid-cols-[15rem_1fr]">
+      {program && !district21Team && (editorial?.season || slug === 'frisco-lone-star' || !editorial?.notice) && <section id="football-current-season" className="scroll-mt-24 grid gap-8 border-b border-border py-8 sm:py-10 lg:grid-cols-[15rem_1fr]">
         <div>
           <p className="eyebrow text-primary">Current season</p>
           <h2 className="mt-2 font-display text-3xl">{editorial?.season ? '2026 results & schedule' : slug === 'frisco-lone-star' ? 'Official 2026 schedule & game-day resources' : 'Official schedule and result links'}</h2>
