@@ -1,3 +1,4 @@
+import {batch021PreAssignmentView,isBatch021Assigned} from './football-b021-source-state.mjs';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {B020_SLUGS,isBatch020SourceImplemented,batch020PreAssignmentView,certifiedBatch020} from './football-b020-source-state.mjs';
@@ -7,7 +8,9 @@ import {certifiedBatch017} from './verified-football-b017-certificate.mjs';
 import {certifiedBatch016} from './verified-football-b016-certificate.mjs';
 import {validateLedger} from '../data/check-football-authority-official-sources.mjs';
 const read=p=>readFileSync(new URL('../../'+p,import.meta.url),'utf8');
-const reg=JSON.parse(read('docs/football-authority/REGISTRY.json'));
+const rawReg=JSON.parse(read('docs/football-authority/REGISTRY.json'));
+if(rawReg.batch.number===21)assert.ok(isBatch021Assigned(rawReg),'Exact Batch021 assignment only');
+const reg=batch021PreAssignmentView(rawReg);
 const graduated=certifiedBatch020(reg);
 assert.ok(isBatch020SourceImplemented(reg)||graduated,'Exact 25 pending source proof or signed complete certificate');
 assert.ok(certifiedBatch019(reg)&&certifiedBatch018(reg)&&certifiedBatch017(reg)&&certifiedBatch016(reg),'All historical signed certificates preserved');

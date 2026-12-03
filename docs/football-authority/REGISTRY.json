@@ -15,86 +15,48 @@
     "NOT_REVIEWED": 812
   },
   "batch": {
-    "number": 20,
+    "number": 21,
     "slugs": [
-      "freeport-brazosport",
-      "freer",
-      "frenship-memorial",
-      "friendswood",
-      "friendswood-clear-brook",
-      "friona",
-      "frisco",
-      "frisco-centennial",
-      "frisco-emerson",
-      "frisco-heritage",
-      "frisco-independence",
-      "frisco-lebanon-trail",
-      "frisco-liberty",
-      "frisco-lone-star",
-      "frisco-memorial",
-      "frisco-panther-creek",
-      "frisco-reedy",
-      "frisco-wakeland",
-      "frost",
-      "fruitvale",
-      "gainesville",
-      "galena-park",
-      "galena-park-north-shore",
-      "galveston-ball",
-      "ganado"
+      "garden-city",
+      "garland",
+      "garland-lakeview-cent",
+      "garland-naaman-forest",
+      "garland-rowlett",
+      "garland-sachse",
+      "garrison",
+      "gatesville",
+      "geneva-boerne",
+      "george-west",
+      "georgetown",
+      "georgetown-east-view",
+      "geronimo-navarro",
+      "gholson",
+      "giddings",
+      "gilmer",
+      "gilmer-union-hill",
+      "gladewater",
+      "gladewater-sabine",
+      "gladewater-union-grove",
+      "glen-rose",
+      "godley",
+      "goldthwaite",
+      "goliad",
+      "gonzales"
     ],
-    "state": "VERIFIED_BATCH_020_COMPLETE",
-    "dateAssigned": "2026-12-02",
-    "selectionRule": "First 25 canonical NOT_REVIEWED records with null batch in stable registry order after protected Batch019 graduation PR #7968",
-    "individuallyVerified": 25,
-    "remainingAssigned": 0,
-    "assignmentBranch": "feat/football-b020-assign-25-20261202",
+    "state": "ASSIGNED_BATCH_021",
+    "dateAssigned": "2026-12-03",
+    "selectionRule": "First 25 canonical NOT_REVIEWED records with null batch in stable registry order after protected Batch020 graduation PR #7975",
+    "individuallyVerified": 0,
+    "remainingAssigned": 25,
+    "assignmentBranch": "feat/football-b021-assign-25-20261203",
     "maxSchoolsPerBatch": 25,
     "currentSchool": null,
-    "nextSchool": null,
-    "implementedOnBranch": 25,
-    "remainingToImplement": 0,
-    "remainingToVerify": 0,
-    "notes": "25 independent guides passed signed Worker Chrome: 75 viewports, 25 county links, 25 Googlebot checks, 20/5 sitemap split, 75 screenshots, same closing Worker and zero failures. All 455 historical certifications preserved; no photo rights, manual accessibility, editorial approval, score or Google indexing claim.",
-    "noNextBatchAssigned": true,
-    "verifiedAt": "2026-12-03",
-    "completionBasis": "Non-skipped Chrome #47007128450, independently downloaded SHA256-verified artifact #15673298156 bdc0dce0c3e5e864e92471e1aab5f128f048937e4255705fc4f5b5c9b85caeee; exact source b1687eebfbc7148127c2a33608a7a32517c0f08d, Worker d823fc0a-4a8b-416d-9f41-bbb8bbb5e865, signed deployment ledger #8243012955.",
-    "technicalAcceptance": {
-      "schoolCount": 25,
-      "viewports": [
-        1366,
-        390,
-        320
-      ],
-      "schoolCasesPassed": 75,
-      "schoolCasesFailed": 0,
-      "countyCasesPassed": 25,
-      "countyCasesFailed": 0,
-      "screenshotsSaved": 75,
-      "browserExecutionCount": 1,
-      "workerVersionMatchesDeploy": true,
-      "observedWorkerVersions": [
-        "d823fc0a-4a8b-416d-9f41-bbb8bbb5e865"
-      ],
-      "closingWorkerVersion": "d823fc0a-4a8b-416d-9f41-bbb8bbb5e865",
-      "productionDeploymentGitSha": "b1687eebfbc7148127c2a33608a7a32517c0f08d",
-      "chromeRunId": 47007128450,
-      "chromeArtifactId": 15673298156,
-      "chromeRunUrl": "https://github.com/keeptxred/TexasDefined/actions/runs/47007128450",
-      "chromeArtifactUrl": "https://github.com/keeptxred/TexasDefined/actions/runs/47007128450/artifacts/15673298156",
-      "artifactSha256": "bdc0dce0c3e5e864e92471e1aab5f128f048937e4255705fc4f5b5c9b85caeee",
-      "githubWorkerLedgerDeploymentId": 8243012955,
-      "sitemapNotAssertedByThisChromeRun": false,
-      "googleDeliveryPolicyChecks": 25,
-      "googleSitemapEligible": 20,
-      "googlebotStagedBingOnly": 5,
-      "sitemapGoogleFeed": "/sitemap.xml",
-      "sitemapBingFeed": "/sitemap-bing-football.xml",
-      "editorialHumanSignoffsClaimed": 0,
-      "manualAccessibilityAccepted": false,
-      "schoolPhotoReuseRightsAccepted": false,
-      "limitation": "Technical browser and delivered robots/sitemap policy only; not Google indexing, current scores, photo license rights, manual WCAG/ADA or human editorial approval."
-    }
+    "nextSchool": "garden-city",
+    "implementedOnBranch": 0,
+    "remainingToImplement": 25,
+    "remainingToVerify": 25,
+    "notes": "Assignment only. Preserve all 480 historical certifications; independently research each school and verify one signed production browser run before graduation.",
+    "noNextBatchAssigned": true
   },
   "statusValues": [
     "NOT_REVIEWED",
@@ -17488,7 +17450,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/1AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/garden-city",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 21
     },
     {
       "id": "uil:garland",
@@ -17502,7 +17464,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/6ABBFB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/garland",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 21
     },
     {
       "id": "uil:garland-lakeview-cent",
@@ -17516,7 +17478,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/6ABBFB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/garland-lakeview-cent",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 21
     },
     {
       "id": "uil:garland-naaman-forest",
@@ -17530,7 +17492,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/5AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/garland-naaman-forest",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 21
     },
     {
       "id": "uil:garland-rowlett",
@@ -17544,7 +17506,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/6ABBFB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/garland-rowlett",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 21
     },
     {
       "id": "uil:garland-sachse",
@@ -17558,7 +17520,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/6ABBFB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/garland-sachse",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 21
     },
     {
       "id": "uil:garrison",
@@ -17572,7 +17534,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/2AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/garrison",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 21
     },
     {
       "id": "uil:gatesville",
@@ -17586,7 +17548,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/4AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/gatesville",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 21
     },
     {
       "id": "featured:geneva-boerne",
@@ -17600,7 +17562,7 @@
       "source": "src/data/high-school-football/featured-programs.ts",
       "url": "https://texasdefined.com/texas-high-school-football-teams/geneva-boerne",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 21
     },
     {
       "id": "uil:george-west",
@@ -17614,7 +17576,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/3AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/george-west",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 21
     },
     {
       "id": "uil:georgetown",
@@ -17628,7 +17590,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/5AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/georgetown",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 21
     },
     {
       "id": "uil:georgetown-east-view",
@@ -17642,7 +17604,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/6ABBFB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/georgetown-east-view",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 21
     },
     {
       "id": "uil:geronimo-navarro",
@@ -17656,7 +17618,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/4AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/geronimo-navarro",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 21
     },
     {
       "id": "uil:gholson",
@@ -17670,7 +17632,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/1AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/gholson",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 21
     },
     {
       "id": "uil:giddings",
@@ -17684,7 +17646,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/4AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/giddings",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 21
     },
     {
       "id": "uil:gilmer",
@@ -17698,7 +17660,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/4AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/gilmer",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 21
     },
     {
       "id": "uil:gilmer-union-hill",
@@ -17712,7 +17674,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/1AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/gilmer-union-hill",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 21
     },
     {
       "id": "uil:gladewater",
@@ -17726,7 +17688,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/3AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/gladewater",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 21
     },
     {
       "id": "uil:gladewater-sabine",
@@ -17740,7 +17702,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/3AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/gladewater-sabine",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 21
     },
     {
       "id": "uil:gladewater-union-grove",
@@ -17754,7 +17716,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/2AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/gladewater-union-grove",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 21
     },
     {
       "id": "uil:glen-rose",
@@ -17768,7 +17730,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/4AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/glen-rose",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 21
     },
     {
       "id": "uil:godley",
@@ -17782,7 +17744,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/4AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/godley",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 21
     },
     {
       "id": "uil:goldthwaite",
@@ -17796,7 +17758,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/2AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/goldthwaite",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 21
     },
     {
       "id": "uil:goliad",
@@ -17810,7 +17772,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/3AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/goliad",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 21
     },
     {
       "id": "uil:gonzales",
@@ -17824,7 +17786,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/4AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/gonzales",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 21
     },
     {
       "id": "uil:gordon",
@@ -30690,6 +30652,88 @@
         "chromeArtifactUrl": "https://github.com/keeptxred/TexasDefined/actions/runs/46927620918/artifacts/15633375215",
         "artifactSha256": "1b951b87cea62cce21b5c28056df62f0bf5b66aa3f14e01314b95263025e9b39",
         "githubWorkerLedgerDeploymentId": 8232064493,
+        "sitemapNotAssertedByThisChromeRun": false,
+        "googleDeliveryPolicyChecks": 25,
+        "googleSitemapEligible": 20,
+        "googlebotStagedBingOnly": 5,
+        "sitemapGoogleFeed": "/sitemap.xml",
+        "sitemapBingFeed": "/sitemap-bing-football.xml",
+        "editorialHumanSignoffsClaimed": 0,
+        "manualAccessibilityAccepted": false,
+        "schoolPhotoReuseRightsAccepted": false,
+        "limitation": "Technical browser and delivered robots/sitemap policy only; not Google indexing, current scores, photo license rights, manual WCAG/ADA or human editorial approval."
+      }
+    },
+    {
+      "number": 20,
+      "slugs": [
+        "freeport-brazosport",
+        "freer",
+        "frenship-memorial",
+        "friendswood",
+        "friendswood-clear-brook",
+        "friona",
+        "frisco",
+        "frisco-centennial",
+        "frisco-emerson",
+        "frisco-heritage",
+        "frisco-independence",
+        "frisco-lebanon-trail",
+        "frisco-liberty",
+        "frisco-lone-star",
+        "frisco-memorial",
+        "frisco-panther-creek",
+        "frisco-reedy",
+        "frisco-wakeland",
+        "frost",
+        "fruitvale",
+        "gainesville",
+        "galena-park",
+        "galena-park-north-shore",
+        "galveston-ball",
+        "ganado"
+      ],
+      "state": "VERIFIED_BATCH_020_COMPLETE",
+      "dateAssigned": "2026-12-02",
+      "selectionRule": "First 25 canonical NOT_REVIEWED records with null batch in stable registry order after protected Batch019 graduation PR #7968",
+      "individuallyVerified": 25,
+      "remainingAssigned": 0,
+      "assignmentBranch": "feat/football-b020-assign-25-20261202",
+      "maxSchoolsPerBatch": 25,
+      "currentSchool": null,
+      "nextSchool": null,
+      "implementedOnBranch": 25,
+      "remainingToImplement": 0,
+      "remainingToVerify": 0,
+      "notes": "25 independent guides passed signed Worker Chrome: 75 viewports, 25 county links, 25 Googlebot checks, 20/5 sitemap split, 75 screenshots, same closing Worker and zero failures. All 455 historical certifications preserved; no photo rights, manual accessibility, editorial approval, score or Google indexing claim.",
+      "noNextBatchAssigned": true,
+      "verifiedAt": "2026-12-03",
+      "completionBasis": "Non-skipped Chrome #47007128450, independently downloaded SHA256-verified artifact #15673298156 bdc0dce0c3e5e864e92471e1aab5f128f048937e4255705fc4f5b5c9b85caeee; exact source b1687eebfbc7148127c2a33608a7a32517c0f08d, Worker d823fc0a-4a8b-416d-9f41-bbb8bbb5e865, signed deployment ledger #8243012955.",
+      "technicalAcceptance": {
+        "schoolCount": 25,
+        "viewports": [
+          1366,
+          390,
+          320
+        ],
+        "schoolCasesPassed": 75,
+        "schoolCasesFailed": 0,
+        "countyCasesPassed": 25,
+        "countyCasesFailed": 0,
+        "screenshotsSaved": 75,
+        "browserExecutionCount": 1,
+        "workerVersionMatchesDeploy": true,
+        "observedWorkerVersions": [
+          "d823fc0a-4a8b-416d-9f41-bbb8bbb5e865"
+        ],
+        "closingWorkerVersion": "d823fc0a-4a8b-416d-9f41-bbb8bbb5e865",
+        "productionDeploymentGitSha": "b1687eebfbc7148127c2a33608a7a32517c0f08d",
+        "chromeRunId": 47007128450,
+        "chromeArtifactId": 15673298156,
+        "chromeRunUrl": "https://github.com/keeptxred/TexasDefined/actions/runs/47007128450",
+        "chromeArtifactUrl": "https://github.com/keeptxred/TexasDefined/actions/runs/47007128450/artifacts/15673298156",
+        "artifactSha256": "bdc0dce0c3e5e864e92471e1aab5f128f048937e4255705fc4f5b5c9b85caeee",
+        "githubWorkerLedgerDeploymentId": 8243012955,
         "sitemapNotAssertedByThisChromeRun": false,
         "googleDeliveryPolicyChecks": 25,
         "googleSitemapEligible": 20,
