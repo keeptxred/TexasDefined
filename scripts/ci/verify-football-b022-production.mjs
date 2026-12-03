@@ -10,7 +10,7 @@ const {chromium}=require('/tmp/td-b022-chrome/node_modules/playwright-core');
 const origin='https://texasdefined.com';
 const source=process.env.FOOTBALL_CHROME_SOURCE_SHA||'';
 const worker=process.env.FOOTBALL_EXPECTED_WORKER_VERSION||'';
-const report={batch:21,sourceCommit:source,workerVersion:worker,schoolSlugs:[],schoolChecks:[],countyChecks:[],screenshots:[],failures:[],googleDeliveryChecks:[],sitemapPolicy:null,technicalOnly:true};
+const report={batch:22,sourceCommit:source,workerVersion:worker,schoolSlugs:[],schoolChecks:[],countyChecks:[],screenshots:[],failures:[],googleDeliveryChecks:[],sitemapPolicy:null,technicalOnly:true};
 // Preserve October's evidence-based, Googlebot-only staging rather than
 // treating a passing Chrome render as permission to index thin profiles.
 const googleReady=new Set(googleIndexManifest.teamIndexableSlugs);
@@ -22,7 +22,7 @@ const reg=JSON.parse(readFileSync('docs/football-authority/REGISTRY.json','utf8'
 report.schoolSlugs=["gordon","gorman","grace-academy-georgetown","graham","granbury","grand-prairie","grand-saline","grandfalls-royalty","grandview","granger","grapeland","grapevine","greenville","gregory-portland","groesbeck","groom","groveton","gruver","gunter","gustine","guthrie","hale-center","hallettsville","hallsville","haltom-city-haltom"];
 preflight('registry and source boundary',()=>{
  assert.ok(isBatch022SourceImplemented(reg),'exact Batch022 source-only registry required');
- assert.equal(report.batch,21,'Batch022 evidence must identify Batch022, not prior batch');
+ assert.equal(report.batch,22,'Batch022 evidence must identify Batch022, not prior batch');
  assert.equal(new Set(report.schoolSlugs).size,25,'exact 25 distinct canonical slugs');
  assert.equal(report.schoolSlugs.filter(slug=>googleReady.has(slug)).length,14,'14 evidence-backed B022 URLs must remain Google-indexable');
  assert.equal(report.schoolSlugs.filter(slug=>!googleReady.has(slug)).length,11,'eleven B022 URLs must remain Googlebot-only staged');

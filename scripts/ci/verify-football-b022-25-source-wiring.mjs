@@ -66,4 +66,7 @@ for(const group of groups){const method='getBatch022'+group[0].toUpperCase()+gro
 const google=JSON.parse(read('src/data/high-school-football/google-index-eligibility.generated.json'));
 assert.equal(B022_SLUGS.filter(s=>google.teamIndexableSlugs.includes(s)).length,14);
 assert.deepEqual(B022_SLUGS.filter(s=>!google.teamIndexableSlugs.includes(s)),["gordon","gorman","grace-academy-georgetown","granbury","grandview","grapeland","grapevine","gregory-portland","groom","gustine","hale-center"]);
+const productionEvidence=read('scripts/ci/verify-football-b022-production.mjs');
+assert.match(productionEvidence,/const report=\{batch:22,sourceCommit:/,'Chrome artifact must identify Batch022');
+assert.match(productionEvidence,/assert\.equal\(report\.batch,22,/,'Runtime evidence must enforce Batch022 identity');
 console.log('PASS exact 25 Batch022 source guides, 125 independent overview paragraphs, 150 FAQs, 25 county edges and refresh coverage; 505 historical certifications retained; only exact signed evidence may certify 25 new rows.');
