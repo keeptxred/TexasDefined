@@ -1,0 +1,34 @@
+name: Austin exact-release independent diagnostic (draft only)
+on:
+  pull_request:
+    types: [synchronize]
+    paths:
+      - '.github/workflows/austin-exact-release-independent-diagnostic.yml'
+permissions:
+  contents: read
+jobs:
+  main-links:
+    if: github.event.pull_request.draft == true && github.event.pull_request.head.ref == 'audit/austin-four-exact-release-evidence-20261201' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Prepare one browser cohort
+        run: |
+          echo "CHROME_BIN=$(command -v google-chrome || command -v chromium || command -v chromium-browser)" >> "$GITHUB_ENV"
+          npm install --prefix /tmp/texasdefined-wp-qa --no-save --no-package-lock --ignore-scripts playwright-core@1.56.1
+      - name: Check every actual main-content internal link and on-page anchor
+        run: node scripts/ci/austin-exact-main-link-audit.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: austin-all-main-link-evidence-${{ github.run_id }}
+          path: artifacts/austin-main-links/
+          retention-days: 30
+          if-no-files-found: error
