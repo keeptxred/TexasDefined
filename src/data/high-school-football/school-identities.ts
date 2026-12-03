@@ -2785,6 +2785,42 @@ export const VERIFIED_FOOTBALL_SCHOOL_IDENTITIES: readonly VerifiedFootballSchoo
     sourceLabel: 'Batch012 first-party school or district source, cross-referenced with independently authored school football editorial',
     verifiedAt: '2026-11-02',
   },
+  {
+    slug: 'gordon',
+    mascot: 'Longhorns',
+    colors: 'Black and Gold',
+    colorsSourceUrl: 'https://www.uiltexas.org/football/state-team-mp/gordon-2025-2026-football',
+    colorsSourceLabel: 'League school identity',
+    colorsVerifiedAt: '2026-12-03',
+    sourceUrl: 'https://www.gordonisd.net/en-US/athletics-d5d6fee5/football-9a269627',
+    sourceLabel: 'Batch022 school or football identity source',
+    verifiedAt: '2026-12-03',
+  },
+  {
+    slug: 'gorman',
+    mascot: 'Panthers',
+    sourceUrl: 'https://www.maxpreps.com/tx/gorman/gorman-panthers/football/',
+    sourceLabel: 'Batch022 school or football identity source',
+    verifiedAt: '2026-12-03',
+  },
+  {
+    slug: 'grace-academy-georgetown',
+    mascot: 'Griffins',
+    colors: 'Navy and Gold',
+    colorsSourceUrl: 'https://www.tcafellowship.com/our-schools',
+    colorsSourceLabel: 'League school identity',
+    colorsVerifiedAt: '2026-12-03',
+    sourceUrl: 'https://www.gracetx.org/athletics/athletics-calendar',
+    sourceLabel: 'Batch022 school or football identity source',
+    verifiedAt: '2026-12-03',
+  },
+  {
+    slug: 'graham',
+    mascot: 'Steers',
+    sourceUrl: 'https://ghs.grahamisd.com/90765_2',
+    sourceLabel: 'Batch022 school or football identity source',
+    verifiedAt: '2026-12-03',
+  },
 ];
 
 export function getVerifiedFootballSchoolIdentity(slug: string) {

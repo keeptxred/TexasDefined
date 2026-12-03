@@ -37,6 +37,7 @@
       "fhs.myfisd.com",
       "files-backend.assets.thrillshare.com",
       "ghs.georgetownisd.org",
+      "ghs.grahamisd.com",
       "hhs.clintweb.net",
       "hhs.fortbendisd.gov",
       "highschool.farmersvilleisd.net",
@@ -140,6 +141,10 @@
       "www.goldisd.net",
       "www.goliadisd.org",
       "www.gonzalesisd.net",
+      "www.gordonisd.net",
+      "www.gormanisd.net",
+      "www.gracetx.org",
+      "www.granburypiratesports.com",
       "www.grisdtigers.com",
       "www.gwisd.us",
       "www.jacketnationathletics.com",
@@ -1280,6 +1285,41 @@
     {
       "slug": "gonzales",
       "url": "https://www.gonzalesisd.net/departments/athletics/gonzales-athletics",
+      "reviewAfter": "2027-03-03",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "gordon",
+      "url": "https://www.gordonisd.net/en-US/athletics-d5d6fee5/football-9a269627",
+      "reviewAfter": "2027-03-03",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "gorman",
+      "url": "https://www.gormanisd.net/apps/pages/index.jsp?pREC_ID=506766&type=d&uREC_ID=226035",
+      "reviewAfter": "2027-03-03",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "grace-academy-georgetown",
+      "url": "https://www.gracetx.org/athletics/teams-schedules/team-details/~athletics-team-id/129",
+      "reviewAfter": "2027-03-03",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "graham",
+      "url": "https://ghs.grahamisd.com/90765_2",
+      "reviewAfter": "2027-03-03",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "granbury",
+      "url": "https://www.granburypiratesports.com/sport/football/boys/?tab=staff",
       "reviewAfter": "2027-03-03",
       "contentFingerprint": null,
       "lastObservedAt": null
