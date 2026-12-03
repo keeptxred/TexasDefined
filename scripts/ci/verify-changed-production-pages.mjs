@@ -988,6 +988,27 @@ for (const path of plan.selectedPaths) {
         if (!ordinary.ok || !ordinaryHtml.includes(heroProxy)) {
           throw new Error('Davis Hill canonical visitor URL still lacks the visible hero');
         }
+        for (const delivered of [html, ordinaryHtml]) {
+          if (!delivered.includes('Davis Hill State Natural Area in Liberty County is not open for ordinary visits. Learn about its salt dome, Trinity River habitats, history and TPWD plans.')) {
+            throw new Error('Davis Hill complete access-focused metadata missing');
+          }
+          const nodes = [...delivered.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script\s*>/gi)]
+            .filter(([, attrs]) => /\btype\s*=\s*["']application\/ld\+json["']/i.test(attrs))
+            .flatMap(([, , source]) => {
+              try { const doc = JSON.parse(source); return doc['@graph'] ?? [doc]; }
+              catch { return []; }
+            });
+          const pageUrl = 'https://texasdefined.com/destination/davis-hill-state-park';
+          const place = nodes.find(node => node?.['@id'] === pageUrl + '#place');
+          const image = nodes.find(node => node?.['@id'] === pageUrl + '#primaryimage');
+          if (place?.['@type'] !== 'Place' || place.publicAccess !== false ||
+              nodes.some(node => node?.['@id'] === pageUrl + '#attraction') ||
+              image?.creator?.name !== 'William L. Farr' ||
+              image?.license !== 'https://creativecommons.org/licenses/by/4.0/' ||
+              image?.url !== 'https://texasdefined.com' + heroProxy) {
+            throw new Error('Davis Hill reference-only Place and licensed contextual ImageObject must replace generic tourist listing');
+          }
+        }
       }
       results.push({ path, passed: true, attempt }); failure = null; break;
     } catch (error) { failure = error.message; }
