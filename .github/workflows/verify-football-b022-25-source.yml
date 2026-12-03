@@ -6,6 +6,7 @@ on:
       - 'src/data/high-school-football/**'
       - 'src/routes/**'
       - 'docs/football-authority/**'
+      - 'scripts/ci/verify-football-b022-production.mjs'
       - 'scripts/ci/verify-football-b022-25-source-wiring.mjs'
       - '.github/workflows/verify-football-b022-25-source.yml'
   workflow_dispatch:
