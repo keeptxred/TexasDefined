@@ -1,0 +1,24 @@
+name: Football Batch021 fourth-five source contract
+
+on:
+  pull_request:
+    paths:
+      - 'src/data/high-school-football/**'
+      - 'src/routes/**'
+      - 'docs/football-authority/**'
+      - 'scripts/ci/verify-football-b021-fourth-five-source.mjs'
+      - '.github/workflows/verify-football-b021-fourth-five-source.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  individual-source-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/ci/verify-football-b021-fourth-five-source.mjs
