@@ -3294,6 +3294,41 @@ export const VERIFIED_FOOTBALL_SCHOOL_IDENTITIES: readonly VerifiedFootballSchoo
     sourceLabel: 'Batch024 school or football identity source',
     verifiedAt: '2026-12-03',
   },
+  {
+    slug: 'houston-heights',
+    mascot: 'Bulldogs',
+    sourceUrl: 'https://www.maxpreps.com/tx/houston/heights-bulldogs/football/staff/',
+    sourceLabel: 'Batch024 school or football identity source',
+    verifiedAt: '2026-12-03',
+  },
+  {
+    slug: 'houston-kashmere',
+    mascot: 'Rams',
+    sourceUrl: 'https://kashmere.houstonisd.org/our-school/school-history',
+    sourceLabel: 'Batch024 school or football identity source',
+    verifiedAt: '2026-12-03',
+  },
+  {
+    slug: 'houston-lamar',
+    mascot: 'Texans',
+    sourceUrl: 'https://lamar.houstonisd.org/athletics-extracurriculars/athletics',
+    sourceLabel: 'Batch024 school or football identity source',
+    verifiedAt: '2026-12-03',
+  },
+  {
+    slug: 'houston-macarthur',
+    mascot: 'Generals',
+    sourceUrl: 'https://macarthurhs.aldineisd.org/category/athletic-department/football/',
+    sourceLabel: 'Batch024 school or football identity source',
+    verifiedAt: '2026-12-03',
+  },
+  {
+    slug: 'houston-madison',
+    mascot: 'Marlins',
+    sourceUrl: 'https://madison.houstonisd.org/our-school/school-history',
+    sourceLabel: 'Batch024 school or football identity source',
+    verifiedAt: '2026-12-03',
+  },
 ];
 
 export function getVerifiedFootballSchoolIdentity(slug: string) {
