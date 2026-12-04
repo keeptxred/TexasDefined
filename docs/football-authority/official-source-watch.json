@@ -59,6 +59,7 @@
       "hcisdowls.net",
       "hearneisd.com",
       "hechs.hidalgo-isd.org",
+      "heights.houstonisd.org",
       "hemphillisd.net",
       "hempsteadisd.org",
       "henrietta-isd.net",
@@ -72,8 +73,11 @@
       "hsisl.harmonytx.org",
       "jhcisdhhs.ss19.sharpschool.com",
       "judsonhs.judsonisd.org",
+      "kashmere.houstonisd.org",
       "khs.fortbendisd.gov",
+      "lamar.houstonisd.org",
       "lantana.hcasaints.org",
+      "madison.houstonisd.org",
       "mhs.fortbendisd.gov",
       "mvhs.clintweb.net",
       "orhs.conroeisd.net",
@@ -1853,6 +1857,41 @@
     {
       "slug": "houston-furr",
       "url": "https://furr.houstonisd.org/athletics-extracurriculars/athletics",
+      "reviewAfter": "2027-03-03",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "houston-heights",
+      "url": "https://heights.houstonisd.org/our-athletics-extracurriculars/sports-schedule-downloads",
+      "reviewAfter": "2027-03-03",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "houston-kashmere",
+      "url": "https://kashmere.houstonisd.org/athletics-extracurriculars/athletics",
+      "reviewAfter": "2027-03-03",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "houston-lamar",
+      "url": "https://lamar.houstonisd.org/athletics-extracurriculars/athletics",
+      "reviewAfter": "2027-03-03",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "houston-macarthur",
+      "url": "https://www.aldineisd.org/about/departments/athletics-department/district-athletic-schedules/",
+      "reviewAfter": "2027-03-03",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "houston-madison",
+      "url": "https://madison.houstonisd.org/athletics-extracurriculars/athletics",
       "reviewAfter": "2027-03-03",
       "contentFingerprint": null,
       "lastObservedAt": null

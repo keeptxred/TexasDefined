@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {B023_SLUGS,isBatch023Assigned,isBatch023SourceImplemented,certifiedBatch023,batch023AssignmentView,batch023PreAssignmentView} from './football-b023-source-state.mjs';
-import {isBatch024Assigned,batch024PreAssignmentView} from './football-b024-source-state.mjs';
+import {isBatch024Assigned,isBatch024SourceImplemented,batch024PreAssignmentView} from './football-b024-source-state.mjs';
 import {certifiedBatch022} from './football-b022-source-state.mjs';
 import {certifiedBatch021} from './football-b021-source-state.mjs';
 import {certifiedBatch020} from './football-b020-source-state.mjs';
@@ -12,7 +12,7 @@ import {certifiedBatch016} from './verified-football-b016-certificate.mjs';
 import {validateLedger} from '../data/check-football-authority-official-sources.mjs';
 const read=p=>readFileSync(new URL('../../'+p,import.meta.url),'utf8');
 const rawReg=JSON.parse(read('docs/football-authority/REGISTRY.json'));
-if(rawReg.batch.number===24)assert.ok(isBatch024Assigned(rawReg),'Exact next Batch024 assignment only; no premature promotion');
+if(rawReg.batch.number===24)assert.ok(isBatch024Assigned(rawReg)||isBatch024SourceImplemented(rawReg),'Exact next Batch024 assignment only; no premature promotion');
 const reg=batch024PreAssignmentView(rawReg);
 const isCertified=certifiedBatch023(reg);
 assert.ok(isBatch023SourceImplemented(reg)||isCertified,'Exact source-only or signed Batch023 registry required');
