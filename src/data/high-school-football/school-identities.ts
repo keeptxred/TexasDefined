@@ -3220,6 +3220,45 @@ export const VERIFIED_FOOTBALL_SCHOOL_IDENTITIES: readonly VerifiedFootballSchoo
     sourceLabel: 'Batch024 school or football identity source',
     verifiedAt: '2026-12-03',
   },
+  {
+    slug: 'honey-grove',
+    mascot: 'Warriors',
+    sourceUrl: 'https://www.honeygroveisd.net/194203_3',
+    sourceLabel: 'Batch024 school or football identity source',
+    verifiedAt: '2026-12-03',
+  },
+  {
+    slug: 'hooks',
+    mascot: 'Hornets',
+    sourceUrl: 'https://www.hooksisd.net/page/Athleticdirector',
+    sourceLabel: 'Batch024 school or football identity source',
+    verifiedAt: '2026-12-03',
+  },
+  {
+    slug: 'houston-aldine',
+    mascot: 'Mustangs',
+    sourceUrl: 'https://www.aldineisd.org/2026/08/12/new-era-begins-as-charles-brown-lays-foundation-for-aldine-football-2026-aldine-mustang-football-preview/',
+    sourceLabel: 'Batch024 school or football identity source',
+    verifiedAt: '2026-12-03',
+  },
+  {
+    slug: 'houston-austin',
+    mascot: 'Mustangs',
+    colors: 'Kelly Green and White',
+    colorsSourceUrl: 'https://austin.houstonisd.org/about-us',
+    colorsSourceLabel: 'Official school identity page',
+    colorsVerifiedAt: '2026-12-03',
+    sourceUrl: 'https://austin.houstonisd.org/about-us',
+    sourceLabel: 'Batch024 school or football identity source',
+    verifiedAt: '2026-12-03',
+  },
+  {
+    slug: 'houston-bellaire',
+    mascot: 'Cardinals',
+    sourceUrl: 'https://bellaire.houstonisd.org/our-school/school-history',
+    sourceLabel: 'Batch024 school or football identity source',
+    verifiedAt: '2026-12-03',
+  },
 ];
 
 export function getVerifiedFootballSchoolIdentity(slug: string) {
