@@ -6,10 +6,13 @@
     "approvedDomains": [
       "achs.fortbendisd.gov",
       "ahs.fortbendisd.gov",
+      "aldinehs.aldineisd.org",
       "amchs.csisd.org",
       "anderson.conroeisd.net",
       "athletics.c-isd.com",
       "athletics.calallen.org",
+      "austin.houstonisd.org",
+      "bellaire.houstonisd.org",
       "bhs.fortbendisd.gov",
       "bwhs.brazosportisd.net",
       "carroll.ccisd.us",
@@ -214,6 +217,8 @@
       "www.hollandisd.org",
       "www.hollidayisd.net",
       "www.hondoisd.net",
+      "www.honeygroveisd.net",
+      "www.hooksisd.net",
       "www.jacketnationathletics.com",
       "www.lantana.hcasaints.org",
       "www.navarroisd.us",
@@ -1774,6 +1779,41 @@
     {
       "slug": "hondo",
       "url": "https://www.hondoisd.net/apps/pages/index.jsp?pREC_ID=2440174&type=d&uREC_ID=3761190",
+      "reviewAfter": "2027-03-03",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "honey-grove",
+      "url": "https://www.honeygroveisd.net/194203_3",
+      "reviewAfter": "2027-03-03",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "hooks",
+      "url": "https://www.hooksisd.net/page/hornet_teams",
+      "reviewAfter": "2027-03-03",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "houston-aldine",
+      "url": "https://aldinehs.aldineisd.org/football/",
+      "reviewAfter": "2027-03-03",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "houston-austin",
+      "url": "https://austin.houstonisd.org/our-athletics-extracurriculars",
+      "reviewAfter": "2027-03-03",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "houston-bellaire",
+      "url": "https://bellaire.houstonisd.org/athletics-extracurriculars/bellaire-athletics/football",
       "reviewAfter": "2027-03-03",
       "contentFingerprint": null,
       "lastObservedAt": null
