@@ -9,8 +9,8 @@ const ledger=JSON.parse(read("ops/editorial/discovery-duplicate-review-ledger.js
 for(const r of records){
  const path="/destination/"+r.slug,review=ledger.reviews.find(x=>x.canonicalPath===path);
  assert.equal(review?.decision,"new-canonical",path);
- assert.ok(r.body.length>=9&&r.body.join(" ").split(/\s+/).length>=550,path+" body");
- assert.ok(r.visitorFaqs.length>=5&&r.authorityGuide.itineraries.length===3&&r.authorityGuide.sources.length>=5,path+" visitor depth");
+ assert.ok(r.body.length>=9&&r.body.join(" ").split(/\s+/).length>=800,path+" body");
+ assert.ok(r.visitorFaqs.length>=8&&r.authorityGuide.itineraries.length===3&&r.authorityGuide.sources.length>=10,path+" visitor depth");
  assert.ok(r.gallery.length===1&&r.hero.alt&&r.gallery[0].image.alt,path+" photographs");
  assert.equal(r.county,"Travis");assert.equal(r.nearestTown,"Austin");
  assert.ok(r.visitorFaqs.every(f=>f.sourceUrl.startsWith("https://")),path+" FAQ sources");
@@ -25,7 +25,7 @@ for(const r of records){
 for(const file of ["src/data/destination-query-runtime.ts","src/routes/sitemap-explore[.]xml.ts"]) assert.ok(read(file).includes("ownerReviewedAustinDestinations"),file);
 const mount=JSON.parse(read("src/data/mount-bonnell-authority.ts").split("export const mountBonnellAuthority: Destination = ")[1].trim().replace(/;$/,""));
 for(const r of [mount,...records]){
- assert.ok(r.body.length>=12&&r.visitorFaqs.length>=6,r.slug+" original visitor research");
+ assert.ok(r.body.length>=12&&r.visitorFaqs.length>=8,r.slug+" original visitor research");
  assert.ok(Object.keys(r.bodyReferences||{}).length>=4,r.slug+" contextual citations");
  for(const [idx,refs] of Object.entries(r.bodyReferences)){
   assert.ok(r.body[Number(idx)]&&refs.length,r.slug+" paragraph reference");
@@ -37,11 +37,23 @@ assert.ok(read("src/routes/destination.$slug.tsx").includes("data-reviewed-edito
 // These are change-detection witnesses for volatile claims already published,
 // not proof that every fact on a source page is correct. Review failures
 // manually; never automatically advance sourceCheckedAt or sitemap lastmod.
+const visitorWitnesses={
+ "congress-avenue-bridge-bats":[/south-bank lawn/i,/north shoreline/i,/\$22–\$39/,/three-hour minimum/i],
+ "texas-governors-mansion":[/20 (?:people|participants)/i,/wheelchair accessible/i,/512-305-8524/,/no visitor restrooms/i,/baby carriers/i,/ASL/i],
+ "historic-driskill-hotel":[/1970/,/604 Brazos Street/i,/512-439-1234/,/accessible public entrance/i,/valet/i]
+};
+for(const r of records){
+ for(const witness of visitorWitnesses[r.slug])assert.match(JSON.stringify(r),witness,r.slug+" missing visitor answer");
+ const urls=r.authorityGuide.sources.map(s=>s.url);
+ assert.equal(new Set(urls).size,urls.length,r.slug+" unique sources");
+ assert.ok(r.visitorFaqs.every(f=>urls.includes(f.sourceUrl)),r.slug+" FAQ source registered");
+}
 const volatileSources = [
  {slug:"congress-avenue-bridge-bats",url:"https://austinbatrefuge.org/congress-avenue-bridge/",patterns:[/free/i,/parking/i,/south bank/i]},
  {slug:"texas-governors-mansion",url:"https://tspb.texas.gov/prop/tgm/tgm-tour/tgm-tour.html",patterns:[/free guided tours/i,/one week in advance/i,/no walk-up tours/i,/30 minutes/i]},
  {slug:"historic-driskill-hotel",url:"https://www.hyatt.com/unbound-collection/en-US/aushd-the-driskill/faqs",patterns:[/guided history tour/i,/destination fee/i,/cash-free/i]},
  {slug:"congress-avenue-bridge-bats",url:"https://austinbatrefuge.org/congress-avenue-bridge/",patterns:[/\$22\s*[-–—]\s*\$39/i,/3\s*hours/i,/minimum/i]},
+ {slug:"congress-avenue-bridge-bats",url:"https://austinbatrefuge.org/choose-your-view/",patterns:[/north shoreline/i,/south shoreline/i,/mid-July/i]},
  {slug:"congress-avenue-bridge-bats",url:"https://thetrailconservancy.org/visit/maps-parking/",patterns:[/restrooms/i,/parking/i,/map/i]},
  {slug:"texas-governors-mansion",url:"https://tspb.texas.gov/prop/tgm/tgm-tour/tgm-guidelines.html",patterns:[/20[- ]person maximum/i,/no restrooms on site/i,/wheelchair accessible/i]},
  {slug:"historic-driskill-hotel",url:"https://www.hyatt.com/unbound-collection/en-US/aushd-the-driskill/hotel-info",patterns:[/32\s*in/i,/clear width/i,/accessible transportation with advance notice/i]},

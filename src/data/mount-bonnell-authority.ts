@@ -42,7 +42,8 @@ export const mountBonnellAuthority: Destination = {
     "For a west Austin half-day, combine the overlook with Mayfield Park and Nature Preserve or the Contemporary Austin's Laguna Gloria. Each operates separately; verify its hours, entry rules and mobility conditions before adding it. A downtown lake trail is a better choice for a longer, flatter waterfront walk than trying to stretch Mount Bonnell into an all-day hike. Visit Austin identifies parking on Mount Bonnell Road for the overlook and separate Mayfield Park parking reached from West 35th Street. Do not assume the two properties share parking or a continuous accessible path.",
     "The photographs show the landscape in 2008 and the historical marker in 2012, not a real-time view of foliage, railings, path maintenance or current access. Check city information and posted signs for temporary restrictions before leaving.",
     "The limestone ridge and the water below tell two different stories. Austin's park history identifies the bluff as limestone and gives a summit elevation of 784 feet; LCRA records Tom Miller Dam, completed in 1940, as the structure forming Lake Austin. The reservoir therefore postdates the nineteenth-century gatherings at the overlook. The city elevation is measured above sea level, not the vertical height of the staircase. Do not use it as a climb estimate.",
-    "Choose the outing based on the least mobile person in your group. Mount Bonnell is a short steep viewpoint; the Lady Bird Lake boardwalk is a separately managed waterfront route with accessible entrances. The Trail Conservancy describes its 1.3-mile boardwalk as ADA-compliant, but temporary detours can change continuity. Confirm the entrances and closures before leaving, rather than assuming the gravel alternative at Mount Bonnell is a wheelchair route."
+    "Choose the outing based on the least mobile person in your group. Mount Bonnell is a short steep viewpoint; the Lady Bird Lake boardwalk is a separately managed waterfront route with accessible entrances. The Trail Conservancy describes its 1.3-mile boardwalk as ADA-compliant, but temporary detours can change continuity. Confirm the entrances and closures before leaving, rather than assuming the gravel alternative at Mount Bonnell is a wheelchair route.",
+    "The University of Texas Bureau of Economic Geology installed a summit GeoSign in 2021. It explains the Balcones Escarpment, its fault system and groundwater; read it to understand the geological transition between the Hill Country and lower terrain rather than treating the limestone view as scenery alone. The Handbook of Texas also records post-Civil War picnics by George and Elizabeth Custer, documented accounts distinct from the romantic stories surrounding the overlook."
   ],
   "managingAuthority": "Austin Parks and Recreation",
   "officialUrl": "https://www.austintexas.gov/parks/programs/historic-austin-parks",
@@ -84,6 +85,16 @@ export const mountBonnellAuthority: Destination = {
       "question": "What facilities should I plan for at Covert Park?",
       "answer": "The municipal park directory records 5.36 acres. The park inventory does not confirm visitor restrooms or water service, so use a restroom beforehand and carry water.",
       "sourceUrl": "https://www.austintexas.gov/parks/locations/park-directory"
+    },
+    {
+      "question": "How many steps are there?",
+      "answer": "Visit Austin describes 102 steps and an alternative rocky approach; neither is a verified accessible route.",
+      "sourceUrl": "https://www.austintexas.org/austin-insider-blog/blog/post/mount-bonnell-for-beginners/"
+    },
+    {
+      "question": "What geology can I see?",
+      "answer": "The Bureau of Economic Geology's summit GeoSign explains the Balcones Escarpment, fault zone and groundwater.",
+      "sourceUrl": "https://www.jsg.utexas.edu/news/2021/11/mount-bonnell-gets-geosign/"
     }
   ],
   "authorityGuide": {
@@ -180,6 +191,21 @@ export const mountBonnellAuthority: Destination = {
         "label": "Visit Austin: Mount Bonnell and Mayfield Park",
         "url": "https://www.austintexas.org/austin-insider-blog/blog/post/mayfield-park-mount-bonnell/",
         "scope": "Separate parking areas and local outing pairing"
+      },
+      {
+        "label": "University of Texas Mount Bonnell GeoSign",
+        "url": "https://www.jsg.utexas.edu/news/2021/11/mount-bonnell-gets-geosign/",
+        "scope": "Interpretive sign installation and geological context"
+      },
+      {
+        "label": "Handbook of Texas Mount Bonnell",
+        "url": "https://www.tshaonline.org/handbook/entries/mount-bonnell",
+        "scope": "Historical visitors and local accounts"
+      },
+      {
+        "label": "Bureau of Economic Geology GeoSign project",
+        "url": "https://www.beg.utexas.edu/geosign",
+        "scope": "Regional limestone geology"
       }
     ]
   },
@@ -281,6 +307,16 @@ export const mountBonnellAuthority: Destination = {
       {
         "href": "/destination/congress-avenue-bridge-bats",
         "label": "Downtown bat-viewing alternative"
+      }
+    ],
+    "12": [
+      {
+        "href": "https://www.jsg.utexas.edu/news/2021/11/mount-bonnell-gets-geosign/",
+        "label": "UT summit geology interpretation"
+      },
+      {
+        "href": "https://www.tshaonline.org/handbook/entries/mount-bonnell",
+        "label": "Handbook of Texas historical accounts"
       }
     ]
   }

@@ -31,6 +31,7 @@ export function WildlifeDepthSections({ entity, related }: { entity: TexasEntity
         </div>
         <div className="max-w-3xl space-y-4 text-base leading-7 text-muted-foreground">
           {profile.intro.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+          {entity.slug === 'texas-bats' && <p>For an actual urban colony visit, read our <a href="/destination/congress-avenue-bridge-bats" className="font-semibold text-primary underline underline-offset-4">Congress Avenue Bridge bat-watching guide</a> for seasonal flight timing, public viewing choices and safety guidance.</p>}
           {entity.officialUrl ? <p><a className="font-semibold text-primary underline underline-offset-4" href={entity.officialUrl} target="_blank" rel="noreferrer">Check the current TPWD species source ↗</a></p> : null}
         </div>
       </div>
