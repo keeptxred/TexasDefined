@@ -24,6 +24,8 @@ High Island's Cardinals are a coastal six-man football program in Galveston Coun
 - 2012-03-30: Six-man coaching search. Beaumont Enterprise reported the district was seeking six-man football coaching experience. [Source](https://www.beaumontenterprise.com/sports/hs/article/high-island-accepting-applications-for-football-3447776.php).
 - 2025-10-09: New campus construction filing. The state's public project registration identifies the new high-school project at Sixth Street. [Source](https://www.tdlr.texas.gov/TABS/Search/Project/TABS2026003010).
 
+- 1979: UIL Class B runner-up. Wheeler defeated High Island 33–21 in the Class B football final. [Source](https://wwwprod.uiltexas.org/historical-archives/athletics/archives/football/champions.html).
+
 ## Additional research sources
 
 - https://www.maxpreps.com/tx/high-island/high-island-cardinals/football/history/

@@ -25,6 +25,8 @@ Hereford's Whitefaces have a documented football tradition reaching back to the 
 - 2026-04-29: Medley appointment. Hereford ISD announced Matt Medley as boys athletic director and head football coach. [Source](https://hpa.herefordisd.net/o/ha/article/2852572).
 - 2026-08-28: Season opener. The district reported Hereford's 38–13 victory over Borger. [Source](https://hpa.herefordisd.net/o/ha/article/3100532).
 
+- 1999: UIL 4A Division I runner-up. Texas City won the 1999 4A Division I final over Hereford, 27–14. [Source](https://wwwprod.uiltexas.org/historical-archives/athletics/archives/football/champions.html).
+
 ## Additional research sources
 
 - https://www.herefordisd.net/o/ha/page/about-us

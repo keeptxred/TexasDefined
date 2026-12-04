@@ -42,7 +42,7 @@ const profiles: Record<string, FootballProgramEditorial> = {
     },
     "overview": [
       "Hereford High School's own institutional history places the beginning of the district's full athletic program in the 1925–26 school year. A new high-school building was occupied in 1926 after a bond election the previous year. The present high-school building was completed in 1954. These dates trace the school's development rather than claiming that every early town football game belonged to a UIL varsity season.",
-      "A photograph in the Deaf Smith County Library's collection, now preserved by the University of North Texas Portal to Texas History, identifies the 1936 Whitefaces as champions of Districts 1 and 2. It is a rare dated local football record, not a state title claim. The original negative is an archival resource; this guide does not reproduce the image or imply permission to reuse it.",
+      "A photograph in the Deaf Smith County Library's collection, now preserved by the University of North Texas Portal to Texas History, identifies the 1936 Whitefaces as champions of Districts 1 and 2. It is a rare dated local football record, not a state title claim. The original negative is an archival resource; this guide does not reproduce the image or imply permission to reuse it. The UIL historical championship archive also records the Whitefaces' 1999 state runner-up season: Texas City won the 4A Division I final 27–14.",
       "On April 29, 2026, Hereford ISD announced Matt Medley as its new head football coach and boys athletic director. The district described his previous coaching experience in Medina Valley ISD, and the current athletics staff directory lists both Hereford roles. His appointment is distinct from the names in older Whitefaces coaching records.",
       "The district's August 29, 2026 dispatch describes a 38–13 opening victory over Borger the previous evening at Bulldog Stadium. It identifies the game as Medley's first win with Hereford. This is one dated school-reported result, separate from the final 2026 standings, which are not inferred from the opener. The 2026–28 UIL classification is 4A Division I District 2.",
       "The federal campus directory identifies Hereford High School at 200 Avenue F in Deaf Smith County, with a school office phone of 806-363-7620. The athletics website gives a different office location at 300 Stadium Drive and offers separate schedules for several levels. Those are useful contact points, not substitute directions to a specific home or away football venue."
@@ -61,6 +61,13 @@ const profiles: Record<string, FootballProgramEditorial> = {
         "body": "A library archival photograph identifies the team as District 1 and 2 champions.",
         "sourceUrl": "https://texashistory.unt.edu/ark%3A/67531/metapth9507/",
         "sourceLabel": "Dated school, UIL, federal or attributed regional record"
+      },
+      {
+        "date": "1999",
+        "title": "UIL 4A Division I runner-up",
+        "body": "Texas City won the 1999 4A Division I final over Hereford, 27–14.",
+        "sourceUrl": "https://wwwprod.uiltexas.org/historical-archives/athletics/archives/football/champions.html",
+        "sourceLabel": "UIL historical championship archive"
       },
       {
         "date": "2026-04-29",
@@ -429,12 +436,19 @@ const profiles: Record<string, FootballProgramEditorial> = {
     },
     "overview": [
       "High Island High School serves a coastal Galveston County community on the upper Texas Gulf Coast. Texas Department of Licensing and Regulation project records identify the school at 2113 Sixth Street and explicitly give Galveston County. The school district's own public records page gives that address with a separate school main office number.",
-      "UIL's official Leaguer publication recounts High Island's disruption following Hurricane Ike in 2008. Then-head football coach and athletic director Paul Colton had evacuated, and the school faced uncertainty about resuming its season after at least one canceled game. The article documents the relationship between football and community recovery; the coach named there belongs to that historical season.",
+      "UIL's official Leaguer publication recounts High Island's disruption following Hurricane Ike in 2008. Then-head football coach and athletic director Paul Colton had evacuated, and the school faced uncertainty about resuming its season after at least one canceled game. The article documents the relationship between football and community recovery; the coach named there belongs to that historical season. The historical UIL championship archive records the Cardinals as 1979 Class B runners-up to Wheeler, 33–21. That final belonged to a different football era, before the modern six-man alignment.",
       "By March 2012, a Beaumont Enterprise report described High Island ISD seeking a football coach with six-man experience. The historical MaxPreps team listings subsequently identify Division II six-man competition in 2014 and Division I in 2016 and 2017. Because overlapping archived team entries can disagree on exact totals, this guide uses the format history without presenting a disputed win-loss figure.",
       "The current UIL alignment for 2026–28 assigns High Island to 1A Division II District 15. The Cardinals play six-man football, which is an important distinction from the 2008 Conference A description in the hurricane account. An old classification cannot establish the current district, and the new alignment alone is not evidence that a particular fixture was played.",
       "The state architectural project database records a new high-school construction project registered October 9, 2025, at the district's Sixth Street address, with a projected 2027 completion. This is a public construction filing rather than proof of a completed building or a stadium relocation. Consult High Island ISD's high-school athletics resources and school office for game-specific access, venue and timing."
     ],
     "milestones": [
+      {
+        "date": "1979",
+        "title": "UIL Class B runner-up",
+        "body": "Wheeler defeated High Island 33–21 in the Class B football final.",
+        "sourceUrl": "https://wwwprod.uiltexas.org/historical-archives/athletics/archives/football/champions.html",
+        "sourceLabel": "UIL historical championship archive"
+      },
       {
         "date": "2008-11-07",
         "title": "Football and Hurricane Ike",
