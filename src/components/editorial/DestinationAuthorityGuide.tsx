@@ -34,8 +34,9 @@ export function DestinationAuthorityGuide({
   // The Japanese Tea Garden already leads with its exact 30–60 minute visit
   // decision and publishes three distinct, operator-sourced visitor FAQs.
   // Avoid a second full-width 'Common visitor questions' section containing
-  // nothing but the same duration repeated as one question.
-  const showSeparateVisitorQuestions = destination.slug !== "san-antonio-japanese-tea-garden";
+  // nothing but the same duration repeated as one question. Austin
+  // also has dedicated sourced FAQs and an existing visitor assessment.
+  const showSeparateVisitorQuestions = destination.slug !== "san-antonio-japanese-tea-garden" && !["mount-bonnell", "congress-avenue-bridge-bats", "texas-governors-mansion", "historic-driskill-hotel"].includes(destination.slug);
   const nearby = destination.areaGuide?.nearbyAttractions[0];
   const sideTrip = destination.areaGuide?.sideTrips[0];
   const questions = [

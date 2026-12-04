@@ -3220,6 +3220,8 @@ export const museumAuthorityDossiers: Record<string, MuseumAuthorityDossier> = {
       { label: "City of Austin — center operation", url: "https://www.austintexas.gov/parks/locations/austin-nature-and-science-center", use: "Annual maintenance closure and actual reopening" },
     ],
     connections: [
+      { label: "Mount Bonnell geology overlook", href: "/destination/mount-bonnell", reason: "Continue a nature outing with a short steep ridge visit and summit geology interpretation." },
+      { label: "Congress Avenue Bridge bats", href: "/destination/congress-avenue-bridge-bats", reason: "Compare nature education with responsible viewing of a living urban bat colony." },
       { label: "Travis County", href: "/county/travis", reason: "Place Zilker's nature center in Austin's outdoor and family travel context." },
       { label: "Harry Ransom Center", href: "/destination/harry-ransom-center-austin", reason: "For a separate free Austin museum experience focused on culture and historic artifacts." },
     ],

@@ -10,6 +10,7 @@ export type DestinationEditorialLink = {
 
 const DESTINATION_EDITORIAL_LINKS: Record<string, DestinationEditorialLink[]> = {
   "congress-avenue-bridge-bats": [
+    { href: "/destination/austin-nature-and-science-center", label: "Austin Nature & Science Center", description: "Choose a daytime nature-learning outing before seasonal bat viewing." },
     {
       "href": "/city/austin",
       "label": "Austin city guide",
@@ -54,6 +55,7 @@ const DESTINATION_EDITORIAL_LINKS: Record<string, DestinationEditorialLink[]> = 
     }
   ],
   "historic-driskill-hotel": [
+    { href: "/destination/congress-avenue-bridge-bats", label: "Congress Avenue Bridge bats", description: "Combine downtown architecture with seasonal evening wildlife viewing." },
     {
       "href": "/city/austin",
       "label": "Austin city guide",
@@ -76,6 +78,7 @@ const DESTINATION_EDITORIAL_LINKS: Record<string, DestinationEditorialLink[]> = 
     }
   ],
   "mount-bonnell": [
+    { href: "/destination/austin-nature-and-science-center", label: "Austin Nature & Science Center", description: "Pair a ridge geology visit with a separate nature-learning outing." },
     { href: "/city/austin", label: "Austin city guide", description: "Plan a west Austin overlook alongside central-city sightseeing." },
     { href: "/county/travis", label: "Travis County guide", description: "Explore the Colorado River and limestone Hill Country landscape." },
     { href: "/explore/near/austin", label: "Explore near Austin", description: "Compare short outdoor stops and longer Hill Country hikes." },

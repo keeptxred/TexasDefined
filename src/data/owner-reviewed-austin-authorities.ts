@@ -71,6 +71,11 @@ export const ownerReviewedAustinDestinations: Destination[] = [
         "question": "Are there restrooms and accessible routes near the bridge?",
         "answer": "The Butler Trail has accessible entrances and restrooms; use its current amenity map and detour notices to select your route. Access to every viewpoint is not guaranteed.",
         "sourceUrl": "https://thetrailconservancy.org/visit/maps-parking/"
+      },
+      {
+        "question": "Do I have to pay to park?",
+        "answer": "Public viewing is free. Austin Bat Refuge reported $22–$39 for a three-hour minimum on November 30, 2026; check current posted rates.",
+        "sourceUrl": "https://austinbatrefuge.org/congress-avenue-bridge/"
       }
     ],
     "visitorFacts": [
@@ -366,6 +371,16 @@ export const ownerReviewedAustinDestinations: Destination[] = [
         "question": "How many visitors can join a tour, and are restrooms available?",
         "answer": "The State Preservation Board lists a maximum of 20 participants per tour and no visitor restrooms on site. Groups can be combined; plan a restroom break before your visit.",
         "sourceUrl": "https://tspb.texas.gov/prop/tgm/tgm-tour/tgm-guidelines.html"
+      },
+      {
+        "question": "Can I bring a stroller or bag on the mansion tour?",
+        "answer": "There is no visitor storage. The published rules prohibit strollers and bags but permit baby carriers.",
+        "sourceUrl": "https://tspb.texas.gov/prop/tgm/tgm-tour/tgm-guidelines.html"
+      },
+      {
+        "question": "How do I reserve a tour?",
+        "answer": "Use the official request form or contact the Mansion Reservationist at 512-305-8524 at least a week ahead. Wait for confirmation.",
+        "sourceUrl": "https://tspb.texas.gov/prop/tgm/tgm-tour/tgm-tour.html"
       }
     ],
     "visitorFacts": [
@@ -626,6 +641,16 @@ export const ownerReviewedAustinDestinations: Destination[] = [
         "question": "Does the historic hotel have accessible guest rooms and parking?",
         "answer": "Hyatt describes mobility-feature guest rooms, accessible public routes and valet service; transportation can be arranged in advance. Confirm the exact room, vehicle and venue requirements with the hotel.",
         "sourceUrl": "https://www.hyatt.com/unbound-collection/en-US/aushd-the-driskill/hotel-info"
+      },
+      {
+        "question": "What is the Driskill's address and phone number?",
+        "answer": "604 Brazos Street, Austin, TX 78701; 512-439-1234.",
+        "sourceUrl": "https://www.hyatt.com/unbound-collection/en-US/aushd-the-driskill/hotel-info"
+      },
+      {
+        "question": "When was the hotel saved from closure?",
+        "answer": "The Handbook of Texas describes a successful preservation campaign in 1970.",
+        "sourceUrl": "https://www.tshaonline.org/handbook/entries/driskill-hotel"
       }
     ],
     "visitorFacts": [
