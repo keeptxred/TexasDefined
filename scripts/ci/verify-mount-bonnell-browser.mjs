@@ -27,7 +27,7 @@ try{
  assert.ok(entries[0].includes('<lastmod>'+record.updatedAt+'</lastmod>'),'truthful sitemap lastmod');
  evidence.checks.push({name:'canonical redirects and sitemap',lastmod:record.updatedAt});
  for(const viewport of [{width:1365,height:864,label:'desktop'},{width:390,height:844,label:'mobile'},{width:320,height:740,label:'narrow-mobile'}]){
-  const context=await browser.newContext({viewport:{width:viewport.width,height:viewport.height},deviceScaleFactor:1,isMobile:viewport.width<500,hasTouch:viewport.width<500});
+  const context=await browser.newContext({timezoneId:"America/Chicago",viewport:{width:viewport.width,height:viewport.height},deviceScaleFactor:1,isMobile:viewport.width<500,hasTouch:viewport.width<500});
   let page;const network=[];
   try{
    await context.route(/(?:google-analytics|googletagmanager|connect\.facebook\.net|facebook\.com\/tr|\/api\/analytics|\/api\/track)/i,r=>r.abort());

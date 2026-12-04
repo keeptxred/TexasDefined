@@ -71,7 +71,7 @@ try{
   for(const source of record.authorityGuide.sources)assert.ok(html.includes(source.url),path+" SSR citation "+source.url);
   for(const from of inbound){const res=await get(from);assert.equal(res.status,200,from);assert.ok((await res.text()).includes(path),"missing inbound "+from+" -> "+path);}
   for(const width of [1365,390,320]){
-   const context=await browser.newContext({viewport:{width,height:width===1365?864:844},isMobile:width<500,hasTouch:width<500,deviceScaleFactor:1});
+   const context=await browser.newContext({timezoneId:"America/Chicago",viewport:{width,height:width===1365?864:844},isMobile:width<500,hasTouch:width<500,deviceScaleFactor:1});
    let page; const network=[];
    try{
     await context.route(/(?:google-analytics|googletagmanager|connect\.facebook\.net|facebook\.com\/tr|\/api\/analytics|\/api\/track)/i,r=>r.abort());
