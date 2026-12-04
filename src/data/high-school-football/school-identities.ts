@@ -3259,6 +3259,41 @@ export const VERIFIED_FOOTBALL_SCHOOL_IDENTITIES: readonly VerifiedFootballSchoo
     sourceLabel: 'Batch024 school or football identity source',
     verifiedAt: '2026-12-03',
   },
+  {
+    slug: 'houston-benjamin-davis-sr',
+    mascot: 'Falcons',
+    sourceUrl: 'https://www.aldineisd.org/2026/08/17/retooling-for-new-heights-2026-davis-football-preview/',
+    sourceLabel: 'Batch024 school or football identity source',
+    verifiedAt: '2026-12-03',
+  },
+  {
+    slug: 'houston-chavez',
+    mascot: 'Lobos',
+    sourceUrl: 'https://chavez.houstonisd.org/athletics-extracurriculars/athletics',
+    sourceLabel: 'Batch024 school or football identity source',
+    verifiedAt: '2026-12-03',
+  },
+  {
+    slug: 'houston-clear-lake',
+    mascot: 'Falcons',
+    sourceUrl: 'https://clearlakehs.ccisd.net/',
+    sourceLabel: 'Batch024 school or football identity source',
+    verifiedAt: '2026-12-03',
+  },
+  {
+    slug: 'houston-eisenhower',
+    mascot: 'Eagles',
+    sourceUrl: 'https://www.aldineisd.org/2026/08/17/big-ike-has-big-goals-2026-eisenhower-eagles-football-preview/',
+    sourceLabel: 'Batch024 school or football identity source',
+    verifiedAt: '2026-12-03',
+  },
+  {
+    slug: 'houston-furr',
+    mascot: 'Brahmans',
+    sourceUrl: 'https://furr.houstonisd.org/athletics-extracurriculars/athletics',
+    sourceLabel: 'Batch024 school or football identity source',
+    verifiedAt: '2026-12-03',
+  },
 ];
 
 export function getVerifiedFootballSchoolIdentity(slug: string) {
