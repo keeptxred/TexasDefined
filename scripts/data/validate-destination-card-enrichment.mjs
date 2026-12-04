@@ -3,6 +3,7 @@ import path from 'node:path';
 
 const root = process.cwd();
 const card = fs.readFileSync(path.join(root, 'src/components/editorial/DestinationCard.tsx'), 'utf8');
+const reviewDateFormatter = fs.readFileSync(path.join(root, 'src/lib/editorial-review-date.ts'), 'utf8');
 const imageFallback = fs.readFileSync(path.join(root, 'src/lib/image-fallback.ts'), 'utf8');
 const categoryRoute = fs.readFileSync(path.join(root, 'src/routes/explore.$category.tsx'), 'utf8');
 const regionRoute = fs.readFileSync(path.join(root, 'src/routes/explore.region.$region.tsx'), 'utf8');
@@ -25,7 +26,7 @@ for (const feature of [
 
 if (!card.includes('.slice(0, 3)')) errors.push('Destination cards must limit highlight chips to three.');
 if (card.includes('Photo coming soon') || card.includes('Photo unavailable') || card.includes('destination-specific photograph not yet available')) errors.push('Destination cards must not expose internal image-placeholder copy to readers.');
-if (!card.includes('Number.isNaN(date.getTime())')) errors.push('Destination cards must guard invalid source-check dates.');
+if (!card.includes('formatEditorialReviewDate(value, false)') || !reviewDateFormatter.includes('Number.isNaN(date.getTime())') || !reviewDateFormatter.includes('timeZone: "UTC"')) errors.push('Destination cards must guard invalid source-check dates and format the same calendar month on server and client.');
 
 for (const feature of [
   'destinationCardImageFallbacks',
