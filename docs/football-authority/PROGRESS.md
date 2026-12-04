@@ -1,3 +1,7 @@
+## 2026-12-03 — Batch024 second-five source guides proposed
+
+Protected first-five PR [#8003](https://github.com/keeptxred/TexasDefined/pull/8003) merged at `6e53ee76b5969add669a4102f80444ba4a2f127f`; first-five source contract #47233573387 passed. Source research for Hillsboro, Hitchcock, Holland, Holliday and Hondo now includes distinct school identities, dated history, official source watches and reciprocal physical counties. Also added the historically classified 1999 Hereford and 1979 High Island state-final results directly from UIL's historical championship archive. Registry stays assignment-only at 555 VERIFIED / 0 IMPLEMENTED / 737 NOT_REVIEWED; no live certification. Next: protect this second-five source commit, then individually author Honey Grove, Hooks, Houston Aldine, Houston Austin and Houston Bellaire. No Batch025.
+
 ## 2026-12-03 — Batch024 first-five source guides proposed
 
 Exact assignment PR [#8002](https://github.com/keeptxred/TexasDefined/pull/8002) merged at `db23f04dacbeeb93380f3ebe89485c66da890114` with all protected checks successful. Hereford, Hermleigh, Hico, Hidalgo Early College and High Island have individual source guides, dated program history, identity, official athletics watch, SSR and reciprocal physical county wiring. Registry remains assignment-only (555 VERIFIED / 0 IMPLEMENTED / 737 NOT_REVIEWED); no production certification. Next: protect this source commit and author Hillsboro, Hitchcock, Holland, Holliday and Hondo, followed by the remaining 15. No Batch025.

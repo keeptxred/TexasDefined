@@ -61,6 +61,7 @@
       "hhs.hendersonisd.org",
       "highislandisd.com",
       "highschool.farmersvilleisd.net",
+      "hillsboroisdtx.sites.thrillshare.com",
       "hs.sabineisd.org",
       "hsisl.harmonytx.org",
       "jhcisdhhs.ss19.sharpschool.com",
@@ -208,7 +209,11 @@
       "www.hico-isd.net",
       "www.hisd.com",
       "www.hisdbrahmas.org",
+      "www.hitchcockisd.org",
       "www.hjisd.net",
+      "www.hollandisd.org",
+      "www.hollidayisd.net",
+      "www.hondoisd.net",
       "www.jacketnationathletics.com",
       "www.lantana.hcasaints.org",
       "www.navarroisd.us",
@@ -1734,6 +1739,41 @@
     {
       "slug": "high-island",
       "url": "https://highislandisd.com/en-US/high-school-athletics-c292ebee",
+      "reviewAfter": "2027-03-03",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "hillsboro",
+      "url": "https://hillsboroisdtx.sites.thrillshare.com/page/athletics",
+      "reviewAfter": "2027-03-03",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "hitchcock",
+      "url": "https://www.hitchcockisd.org/departments/athletics/sports",
+      "reviewAfter": "2027-03-03",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "holland",
+      "url": "https://www.hollandisd.org/athletics-schedules",
+      "reviewAfter": "2027-03-03",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "holliday",
+      "url": "https://www.hollidayisd.net/186386_2",
+      "reviewAfter": "2027-03-03",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "hondo",
+      "url": "https://www.hondoisd.net/apps/pages/index.jsp?pREC_ID=2440174&type=d&uREC_ID=3761190",
       "reviewAfter": "2027-03-03",
       "contentFingerprint": null,
       "lastObservedAt": null

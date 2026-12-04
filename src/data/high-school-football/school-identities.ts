@@ -3185,6 +3185,41 @@ export const VERIFIED_FOOTBALL_SCHOOL_IDENTITIES: readonly VerifiedFootballSchoo
     sourceLabel: 'Batch024 school or football identity source',
     verifiedAt: '2026-12-03',
   },
+  {
+    slug: 'hillsboro',
+    mascot: 'Eagles',
+    sourceUrl: 'https://www.hillsboroisd.org/o/hhs',
+    sourceLabel: 'Batch024 school or football identity source',
+    verifiedAt: '2026-12-03',
+  },
+  {
+    slug: 'hitchcock',
+    mascot: 'Bulldogs',
+    sourceUrl: 'https://www.hitchcockisd.org/departments/athletics/coaches',
+    sourceLabel: 'Batch024 school or football identity source',
+    verifiedAt: '2026-12-03',
+  },
+  {
+    slug: 'holland',
+    mascot: 'Hornets',
+    sourceUrl: 'https://www.hollandisd.org/high-school-home',
+    sourceLabel: 'Batch024 school or football identity source',
+    verifiedAt: '2026-12-03',
+  },
+  {
+    slug: 'holliday',
+    mascot: 'Eagles',
+    sourceUrl: 'https://www.hollidayisd.net/140368_2',
+    sourceLabel: 'Batch024 school or football identity source',
+    verifiedAt: '2026-12-03',
+  },
+  {
+    slug: 'hondo',
+    mascot: 'Owls',
+    sourceUrl: 'https://capitol.texas.gov/tlodocs/80R/billtext/pdf/HC00054I.pdf#page=1',
+    sourceLabel: 'Batch024 school or football identity source',
+    verifiedAt: '2026-12-03',
+  },
 ];
 
 export function getVerifiedFootballSchoolIdentity(slug: string) {
