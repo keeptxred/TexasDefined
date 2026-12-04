@@ -1,3 +1,7 @@
+## 2026-12-03 — Batch024 first-five source guides proposed
+
+Exact assignment PR [#8002](https://github.com/keeptxred/TexasDefined/pull/8002) merged at `db23f04dacbeeb93380f3ebe89485c66da890114` with all protected checks successful. Hereford, Hermleigh, Hico, Hidalgo Early College and High Island have individual source guides, dated program history, identity, official athletics watch, SSR and reciprocal physical county wiring. Registry remains assignment-only (555 VERIFIED / 0 IMPLEMENTED / 737 NOT_REVIEWED); no production certification. Next: protect this source commit and author Hillsboro, Hitchcock, Holland, Holliday and Hondo, followed by the remaining 15. No Batch025.
+
 ## 2026-12-03 — Batch024 exact 25-school assignment proposed
 
 Protected [#8001](https://github.com/keeptxred/TexasDefined/pull/8001) completed Batch023 certification at `0d14176df6468ba801f5eadcfa3efba32aef4715` with independent ZIP audit #47231163364. Reserve exactly the next 25 canonical records (Hereford through Houston Madison), preserving 555 VERIFIED, 0 IMPLEMENTED, 737 NOT_REVIEWED and all prior certificates. No source or live certification claimed. See [BATCH024-INTAKE.md](BATCH024-INTAKE.md). Next: individually research and author Hereford, Hermleigh, Hico, Hidalgo Early College and High Island; then the remaining 20 with exact campus/ISD/county identity, source watch and reciprocal edges, signed Worker Chrome 75/25/25, independent ZIP audit and protected graduation. No Batch025 assigned.
