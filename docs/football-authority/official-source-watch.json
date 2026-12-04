@@ -17,6 +17,7 @@
       "bwhs.brazosportisd.net",
       "carroll.ccisd.us",
       "cchs.conroeisd.net",
+      "chavez.houstonisd.org",
       "chhs.gcisd.net",
       "chs.clevelandisd.org",
       "chs.clintweb.net",
@@ -26,6 +27,7 @@
       "chs.fortbendisd.gov",
       "clarendonisd.net",
       "clearbrook.ccisd.net",
+      "clearlakehs.ccisd.net",
       "clhs.comalisd.org",
       "collinsvilleisd.org",
       "coveathletics.ccisd.com",
@@ -40,6 +42,7 @@
       "fhs.forneyisd.net",
       "fhs.myfisd.com",
       "files-backend.assets.thrillshare.com",
+      "furr.houstonisd.org",
       "ghs.georgetownisd.org",
       "ghs.grahamisd.com",
       "gustine.esc14.net",
@@ -84,6 +87,7 @@
       "tigersjags.fisd.us",
       "twhs.conroeisd.net",
       "whs.fortbendisd.gov",
+      "www.aldineisd.org",
       "www.birdvilleschools.net",
       "www.boswellathletics.com",
       "www.brazosportisd.net",
@@ -1814,6 +1818,41 @@
     {
       "slug": "houston-bellaire",
       "url": "https://bellaire.houstonisd.org/athletics-extracurriculars/bellaire-athletics/football",
+      "reviewAfter": "2027-03-03",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "houston-benjamin-davis-sr",
+      "url": "https://www.aldineisd.org/about/departments/athletics-department/district-athletic-schedules/",
+      "reviewAfter": "2027-03-03",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "houston-chavez",
+      "url": "https://chavez.houstonisd.org/athletics-extracurriculars/athletics",
+      "reviewAfter": "2027-03-03",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "houston-clear-lake",
+      "url": "https://clearlakehs.ccisd.net/student-life/athletics",
+      "reviewAfter": "2027-03-03",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "houston-eisenhower",
+      "url": "https://www.aldineisd.org/about/departments/athletics-department/district-athletic-schedules/",
+      "reviewAfter": "2027-03-03",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "houston-furr",
+      "url": "https://furr.houstonisd.org/athletics-extracurriculars/athletics",
       "reviewAfter": "2027-03-03",
       "contentFingerprint": null,
       "lastObservedAt": null
