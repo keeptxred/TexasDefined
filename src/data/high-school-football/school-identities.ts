@@ -3150,6 +3150,41 @@ export const VERIFIED_FOOTBALL_SCHOOL_IDENTITIES: readonly VerifiedFootballSchoo
     sourceLabel: 'Batch023 school or football identity source',
     verifiedAt: '2026-12-03',
   },
+  {
+    slug: 'hereford',
+    mascot: 'Whitefaces',
+    sourceUrl: 'https://hpa.herefordisd.net/o/ha/article/3100532',
+    sourceLabel: 'Batch024 school or football identity source',
+    verifiedAt: '2026-12-03',
+  },
+  {
+    slug: 'hermleigh',
+    mascot: 'Cardinals',
+    sourceUrl: 'https://www.hermleigh.esc14.net/upload/page/0022/docs/HISDfacilitiesFootball.pdf#page=2',
+    sourceLabel: 'Batch024 school or football identity source',
+    verifiedAt: '2026-12-03',
+  },
+  {
+    slug: 'hico',
+    mascot: 'Tigers',
+    sourceUrl: 'https://www.hico-isd.net/apps/events/2026/8/13/48133133/?REC_ID=48133133&id=0',
+    sourceLabel: 'Batch024 school or football identity source',
+    verifiedAt: '2026-12-03',
+  },
+  {
+    slug: 'hidalgo-early-college',
+    mascot: 'Pirates',
+    sourceUrl: 'https://hechs.hidalgo-isd.org/apps/news/article/1894411',
+    sourceLabel: 'Batch024 school or football identity source',
+    verifiedAt: '2026-12-03',
+  },
+  {
+    slug: 'high-island',
+    mascot: 'Cardinals',
+    sourceUrl: 'https://highislandisd.com/',
+    sourceLabel: 'Batch024 school or football identity source',
+    verifiedAt: '2026-12-03',
+  },
 ];
 
 export function getVerifiedFootballSchoolIdentity(slug: string) {
