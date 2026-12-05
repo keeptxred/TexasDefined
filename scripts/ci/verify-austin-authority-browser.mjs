@@ -136,6 +136,11 @@ try{
     for(const target of inbound)assert.ok(result.links.includes(origin+target),"outbound "+target);
     for(const target of subjectLinks[record.slug])assert.ok(result.links.includes(origin+target),"missing subject outbound "+target);
     for(const witness of visitorWitnesses[record.slug])assert.match(result.bodyText,witness,"missing rendered visitor answer "+record.slug);
+    if(record.slug==="congress-avenue-bridge-bats"){
+     assert.match(result.bodyText,/Where can I watch the bats\?/);
+     assert.match(result.bodyText,/Ann W\. Richards Congress Avenue Bridge over Lady Bird Lake in downtown Austin/);
+     assert.doesNotMatch(result.bodyText,/Where is Congress Avenue Bridge bats\?/);
+    }
     assert.equal(result.visitorFaqSections,1,"one sourced FAQ section");
     assert.equal(result.duplicateVisitorFaqSections,0,"no generic duplicate FAQ panel");
     if(record.slug==="historic-driskill-hotel"){assert.ok([result.attraction["@type"]].flat().includes("Hotel"),"operating hotel schema");assert.equal(result.attraction.telephone,"+1-512-439-1234");}

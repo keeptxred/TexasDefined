@@ -507,6 +507,11 @@ function DestinationPage() {
     { question: "What is there to see?", answer: "The cascading Active Pool, still Quiet Pool and fountain-driven Aerated Pool offer three different experiences." },
     { question: "Stairs and viewing", answer: "View the Active Pool from upper paths without descending. Ask Fort Worth Parks about current step-free routes and construction notices." },
     { question: "Time and location", answer: "Allow 30–60 minutes at 1502 Commerce Street, near the downtown convention-center district." },
+  ] : destination.slug === "congress-avenue-bridge-bats" ? [
+    { question: "Where can I watch the bats?", answer: "At the Ann W. Richards Congress Avenue Bridge over Lady Bird Lake in downtown Austin, from public sidewalks or the designated south-bank viewing area." },
+    { question: "When is bat-watching season?", answer: destination.bestSeason },
+    { question: "Admission, parking and timing", answer: destination.entryNote },
+    { question: "Bridge access and wildlife information", answer: destination.managingAuthority ?? "City of Austin; wildlife information from TPWD and Austin Bat Refuge" },
   ] : destination.slug === "houston-botanic-garden" ? [
     { question: "Daytime tickets and reservations", answer: "Adults $12; ages 3–17, students with ID, seniors and active military $8; under age 3 free but every visitor needs a ticket or member reservation." },
     { question: "Opening and last entry", answer: "Normally 9 a.m.–5 p.m. with last entry at 4:30 p.m. The Visit page lists Thanksgiving and Christmas closures; the About page also lists New Year's Day. Confirm January 1 hours through the official ticket calendar." },
