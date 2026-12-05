@@ -12,8 +12,8 @@ export const CAMPING_OPERATIONAL_ALERTS = [
     "destinationSlug": "enchanted-rock-state-natural-area",
     "parkName": "Enchanted Rock State Natural Area",
     "sourceUrl": "https://tpwd.texas.gov/state-parks/enchanted-rock/alert",
-    "notice": "TPWD lists scheduled park closures for November 30–December 4, 2026; January 25–29, 2027. Backcountry trails may close intermittently.",
-    "checkedAt": "2026-11-07",
+    "notice": "TPWD lists scheduled park closures for January 25–29, 2027. Backcountry trails may close intermittently.",
+    "checkedAt": "2026-12-05",
     "status": "confirmed"
   },
   {
