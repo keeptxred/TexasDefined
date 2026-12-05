@@ -99,6 +99,12 @@ try{
     }
     await page.waitForFunction(urls=>urls.every(u=>[...document.querySelectorAll("a[href]")].some(a=>a.href===u)),record.authorityGuide.sources.map(s=>s.url),{timeout:25000});
     await page.waitForFunction(urls=>urls.every(u=>[...document.querySelectorAll("a[href]")].some(a=>a.href===u)),inbound.map(p=>origin+p),{timeout:25000});
+    // Contextual links can already be in the body while the lazy visit planner
+    // is still streaming its required FAQ and source sections. Wait for the
+    // actual visible sections, not merely the same URLs elsewhere on the page.
+    // A missing, duplicate, or non-visible section still fails this gate.
+    await page.locator("#destination-visitor-faqs").waitFor({state:"visible",timeout:25000});
+    await page.locator("#destination-authority-sources, #"+record.slug+"-sources").waitFor({state:"visible",timeout:25000});
     const result=await page.evaluate(async ({alts,canonical,slug})=>{
      async function decodedLocalImage(i) {
  if(!i?.currentSrc)throw Error("Image source missing");
