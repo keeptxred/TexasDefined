@@ -1,3 +1,4 @@
+import { formatEditorialReviewDate } from "@/lib/editorial-review-date";
 import { Link } from "@tanstack/react-router";
 
 import { UnusualBusinessAuthorityPanel } from "@/components/authority/UnusualBusinessAuthorityPanel";
@@ -8,10 +9,7 @@ import { Container } from "@/components/layout/Container";
 import { Section, SectionHeader } from "@/components/editorial/SectionHeader";
 
 function checkedDate(value?: string) {
-  if (!value) return "Not yet recorded";
-  const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return value;
-  return date.toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
+  return formatEditorialReviewDate(value) ?? value ?? "Not yet recorded";
 }
 
 function sourceHref(index: number) {

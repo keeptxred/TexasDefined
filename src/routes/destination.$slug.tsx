@@ -1,3 +1,4 @@
+import { formatEditorialReviewDate } from "@/lib/editorial-review-date";
 import { LEGACY_EDITORIAL_REDIRECTS } from "@/lib/legacy-editorial-redirects";
 import { DESTINATION_LAKE_GUIDE_LINKS } from "@/data/fishing/destination-lake-crosslinks";
 import { lazy, Suspense } from "react";
@@ -117,10 +118,7 @@ function validExternalUrl(value?: string) {
 }
 
 function checkedDate(value?: string) {
-  if (!value) return "";
-  const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return "";
-  return date.toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
+  return formatEditorialReviewDate(value) ?? "";
 }
 
 

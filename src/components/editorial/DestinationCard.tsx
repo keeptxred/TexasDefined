@@ -1,3 +1,4 @@
+import { formatEditorialReviewDate } from "@/lib/editorial-review-date";
 import { Link } from "@tanstack/react-router";
 
 import caddoLake from "@/assets/caddo-lake.jpg";
@@ -23,10 +24,8 @@ function locationLabel(destination: DestinationCardDestination, regionLabel?: st
 }
 
 function checkedLabel(value?: string) {
-  if (!value) return undefined;
-  const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return undefined;
-  return `Updated ${date.toLocaleDateString("en-US", { month: "short", year: "numeric" })}`;
+  const label = formatEditorialReviewDate(value, false);
+  return label ? `Updated ${label}` : undefined;
 }
 
 function cardHighlights(destination: DestinationCardDestination) {
