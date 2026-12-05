@@ -5,6 +5,9 @@ const read=p=>readFileSync(p,"utf8");
 const records=JSON.parse(read("src/data/owner-reviewed-austin-authorities.ts").split("export const ownerReviewedAustinDestinations: Destination[] = ")[1].trim().replace(/;$/,""));
 const slugs=["congress-avenue-bridge-bats","texas-governors-mansion","historic-driskill-hotel"];
 assert.deepEqual(records.map(r=>r.slug),slugs);
+const routeSource=read("src/routes/destination.$slug.tsx");
+assert.match(routeSource,/destination\.slug === "congress-avenue-bridge-bats" \? \[\s*\{ question: "Where can I watch the bats\?", answer: "At the Ann W\. Richards Congress Avenue Bridge over Lady Bird Lake in downtown Austin/,
+ "bat quick facts must identify the actual downtown viewing location instead of saying the bats are near Austin");
 const ledger=JSON.parse(read("ops/editorial/discovery-duplicate-review-ledger.json"));
 for(const r of records){
  const path="/destination/"+r.slug,review=ledger.reviews.find(x=>x.canonicalPath===path);
