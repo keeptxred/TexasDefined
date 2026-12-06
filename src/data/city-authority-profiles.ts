@@ -1,3 +1,5 @@
+import { vanCityAuthorityProfile } from './van-city-authority-profile';
+
 export type CityAuthoritySystem = {
   title: string;
   summary: string;
@@ -53,6 +55,7 @@ export type CityAuthorityProfile = {
 };
 
 const profiles: Record<string, CityAuthorityProfile> = {
+  van: vanCityAuthorityProfile,
   alvin: {
     population2020: 27_098,
     censusUrl: 'https://www.census.gov/quickfacts/fact/table/alvincitytexas/PST045225',
