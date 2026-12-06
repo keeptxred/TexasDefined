@@ -98,6 +98,11 @@ for (const marker of ["Fort Houston", "1835", "1836", "1846", "July 1872", "1909
 for (const key of ["anderson", "andersonSecondary"]) {
   for (const marker of ["1835", "1836", "July 1872", "1909", 'href: "/destination/palestine"']) must(key, marker);
 }
+const countyUpdatedAt = sources.andersonSecondary.match(/updatedAt: "(\d{4}-\d{2}-\d{2})"/)?.[1];
+if (!countyUpdatedAt || !sources.sitemap.includes(`"/county/anderson": "${countyUpdatedAt}"`) ||
+    !sources.sitemap.includes(`"anderson-county-editorial-lastmod", "${countyUpdatedAt}"`)) {
+  failures.push("Anderson County sitemap modification date and cache key must reflect the substantive canonical county article edit");
+}
 const museumSlug = "heritage-center-cherokee-county-rusk";
 const museumDossier = sources.museumDossier?.split(`  "${museumSlug}": {`)[1]?.split(/\n  "[a-z0-9-]+": \{/)[0] ?? "";
 const museumPhoto = sources.museumPhotos?.split(`  "${museumSlug}": {`)[1]?.split("  },")[0] ?? "";
