@@ -47,6 +47,7 @@ function primarySitemapCacheRequest(request: Request): Request {
   cacheUrl.searchParams.set("rusk-syrup-20261122", "county-museum-festival-v1");
   cacheUrl.searchParams.set("comanche-county-editorial-lastmod", "2026-11-26");
   cacheUrl.searchParams.set("alvin-brazoria-editorial-lastmod", "2026-11-30");
+  cacheUrl.searchParams.set("vernon-city-authority", "2026-12-06");
   cacheUrl.searchParams.set("van-city-museum-authority", "2026-12-06");
   // Substantive Cass and statewide music editorial revisions reviewed Nov 24.
   // Separate cache key ensures the sitemap cannot retain August county lastmod.
@@ -86,6 +87,8 @@ const STATIC_LASTMOD_BY_PATH: Readonly<Record<string, string>> = {
   "/county/dallas": "2026-11-22", // November 22 Old Red, Allen Brooks and Trinity history; verified Nov 15 Institute of Letters context retained.
   "/county/rusk": "2026-11-22", // Substantive H.C.R. 83 syrup, 1989 festival and Depot Museum history revision.
   "/county/brazoria": "2026-11-30", // National Register depot chronology corrected.
+  "/city/vernon": "2026-12-06",
+  "/county/wilbarger": "2026-12-06",
   "/city/van": "2026-12-06",
   "/county/van-zandt": "2026-12-06",
   "/city/alvin": "2026-11-30", // National Register depot chronology and source discrepancy corrected.

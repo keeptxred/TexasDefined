@@ -1,0 +1,245 @@
+import type { CityAuthorityProfile } from './city-authority-profiles';
+
+export const vernonCityAuthorityProfile: CityAuthorityProfile = {
+  "population2020": 10078,
+  "censusUrl": "https://www.census.gov/quickfacts/vernoncitytexas",
+  "populationEstimate": {
+    "value": 9747,
+    "year": 2025,
+    "asOf": "July 1, 2025"
+  },
+  "jurisdiction": {
+    "primaryCounty": "Wilbarger County",
+    "counties": [
+      "Wilbarger County"
+    ],
+    "note": "Vernon is the county seat of Wilbarger County. City limits, postal addresses, school boundaries and taxing districts are not interchangeable; verify the exact address.",
+    "sourceUrl": "https://www.vernontx.gov"
+  },
+  "hero": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/b/ba/Downtown_Vernon%2C_TX_Picture_2209.jpg",
+    "alt": "Downtown Vernon, Texas, photographed in July 2008",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Downtown_Vernon,_TX_Picture_2209.jpg",
+    "credit": "Billy Hathorn · CC BY-SA 3.0 · Wikimedia Commons"
+  },
+  "supportingPhoto": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/c/c0/Wilbarger_County_Courthouse%2C_Vernon%2C_TX_Picture_2206.jpg",
+    "alt": "Wilbarger County Courthouse in Vernon, Texas",
+    "width": 2592,
+    "height": 1944,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Wilbarger_County_Courthouse,_Vernon,_TX_Picture_2206.jpg",
+    "credit": "Billy Hathorn · Wikimedia Commons",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "license": "CC BY-SA 3.0"
+  },
+  "districts": [
+    {
+      "name": "Downtown: Eagle Flat becomes Vernon",
+      "summary": "The Tonkawa name Eagle Springs reflected nesting eagles. Robert Franklin Jones donated land for a townsite in 1880; postal officials rejected Eagle Flat because too many Texas communities already used Eagle. The Handbook lists the post office in 1880; municipal history gives 1881. Mount Vernon and whiskey salesman Vernon Brown are competing naming traditions, not established facts."
+    },
+    {
+      "name": "Red River country: Doan’s Crossing",
+      "summary": "Before Vernon was founded, C. F. Doan established a store and adobe home beside the Great Western Trail in 1878. Herds crossed the Red River toward Dodge City, Kansas. The 1936 marker estimates six million cattle and horses over 1876–1895, not in a single year. The site is a separate drive north and east of Vernon."
+    },
+    {
+      "name": "Courthouse and railway town",
+      "summary": "Vernon became county seat in 1881, the Fort Worth and Denver City Railway arrived in 1885, the courthouse was completed the following year, and Vernon incorporated in 1889. Rail traffic helped transform the frontier settlement into a regional farm and ranch market."
+    },
+    {
+      "name": "Downtown Bacon City and murals",
+      "summary": "Wright Brand was founded in Vernon in 1922. The city and company celebrated its centennial in 2022 with a downtown festival and Wright Pavilion. Murals commemorate bacon, Roy Orbison, tamale entrepreneur Harvey Dean and the city's hibiscus identity."
+    },
+    {
+      "name": "U.S. 287 corridor",
+      "summary": "Vernon sits south of the Pease River, roughly halfway between Dallas–Fort Worth and Amarillo according to local tourism, around fifty miles northwest of Wichita Falls. The highway location makes it an especially useful overnight break rather than just a fuel stop."
+    }
+  ],
+  "featured": [
+    {
+      "title": "Red River Valley Museum",
+      "eyebrow": "Regional history and ranching",
+      "href": "/destination/red-river-valley-museum-vernon",
+      "summary": "Explore regional ranching history, art, wildlife and science at the Vernon College campus. Ask about current exhibitions and opening hours."
+    },
+    {
+      "title": "Wilbarger County Historical Museum",
+      "eyebrow": "Local community history",
+      "href": "/destination/wilbarger-county-historical-museum-vernon",
+      "summary": "A distinct museum in the former county jail on Cumberland Street, focusing on local people, music, businesses and memorabilia. Confirm opening arrangements before a trip."
+    },
+    {
+      "title": "Doan’s Crossing",
+      "eyebrow": "Great Western Trail",
+      "href": "https://atlas.thc.texas.gov/Details?atlasnumber=5487001235&fn=print",
+      "summary": "The Texas Historical Commission locates the marker about 13 miles north on U.S. 283 and three miles east on FM 2916. Read it from public space; the river is not a modern public cattle-trail crossing."
+    },
+    {
+      "title": "Bacon City USA festival",
+      "eyebrow": "Annual downtown celebration",
+      "href": "https://www.visitvernontx.com/bacon-city-usa/",
+      "summary": "Born from Wright Brand's 2022 centennial, the event brings bacon-themed food, music, competitions, vendors and a kids zone. Check the organizer for the next confirmed date and ticket arrangements."
+    },
+    {
+      "title": "Vernon murals",
+      "eyebrow": "Roy Orbison and local culture",
+      "href": "https://www.vernontx.gov/376/Vernon-Murals",
+      "summary": "See the Roy Orbison and hibiscus murals at Main and Olive, the Harvey Dean mural and the Bacon City artwork. Observe from public sidewalks."
+    },
+    {
+      "title": "Wilbarger County",
+      "eyebrow": "Rolling Plains and Red River",
+      "href": "/county/wilbarger",
+      "summary": "Follow cattle-trail, railroad and agricultural history beyond Vernon to the county's rural communities and river country."
+    }
+  ],
+  "tripPlanning": {
+    "firstTime": [
+      {
+        "title": "Start downtown",
+        "summary": "Read the courthouse streetscape as a railroad-era county seat; see the murals and make time for a local meal.",
+        "href": "https://www.vernontx.gov/376/Vernon-Murals"
+      },
+      {
+        "title": "Choose your museum",
+        "summary": "The Red River Valley Museum provides regional context; the former-jail museum focuses on the city and county. With a full day, visit both, subject to confirmed hours.",
+        "href": "/destination/red-river-valley-museum-vernon"
+      },
+      {
+        "title": "Head north toward the Red River",
+        "summary": "Allow a separate driving block for the Doan’s Crossing markers. Do not attempt to ford the river or enter adjacent private land.",
+        "href": "https://atlas.thc.texas.gov/Details?atlasnumber=5487001235&fn=print"
+      }
+    ],
+    "stayAreas": [
+      {
+        "title": "Vernon and U.S. 287",
+        "summary": "Stay in town if your route is between Fort Worth and Amarillo, particularly during the festival or rodeo. Verify lodging availability before event weekends."
+      },
+      {
+        "title": "Wichita Falls or Childress",
+        "summary": "These are alternative overnight stops if the route dictates; Vernon merits a separate visit when museums or history are the priority."
+      }
+    ],
+    "freeThings": [
+      {
+        "title": "Downtown murals",
+        "summary": "Enjoy public-facing artwork and downtown streets without assuming interior businesses are open.",
+        "href": "https://www.vernontx.gov/376/Vernon-Murals"
+      },
+      {
+        "title": "Doan’s Crossing historical marker",
+        "summary": "The roadside marker offers a tangible connection to the nineteenth-century drives. Use safe legal parking and public access only.",
+        "href": "https://atlas.thc.texas.gov/Details?atlasnumber=5487001235&fn=print"
+      }
+    ],
+    "family": [
+      {
+        "title": "Bacon City with children",
+        "summary": "The organizer describes a kids zone, food trucks and bacon-themed contests. Check the year's map, event timings, accessibility and supervision requirements.",
+        "href": "https://www.visitvernontx.com/bacon-city-usa/"
+      },
+      {
+        "title": "Museum and cattle trail",
+        "summary": "Combine a ranch-history exhibit with the crossing marker to explain how water, railroads and markets shaped Texas communities.",
+        "href": "/destination/red-river-valley-museum-vernon"
+      }
+    ],
+    "gettingAround": [
+      {
+        "title": "Arriving via U.S. 287",
+        "summary": "Use the highway approach from Wichita Falls or Childress; Vernon is positioned roughly between the Fort Worth and Amarillo ends of that corridor."
+      },
+      {
+        "title": "Doan’s is outside town",
+        "summary": "Use U.S. 283 north and FM 2916 east; check roadway conditions and do not confuse the historical marker with a legal river ford."
+      }
+    ],
+    "shoppingEntertainment": [
+      {
+        "title": "Bacon City USA",
+        "summary": "Annual celebration with live music, vendors, food-truck challenge and bacon contests. No future date is implied until organizers publish it.",
+        "href": "https://www.visitvernontx.com/bacon-city-usa/"
+      },
+      {
+        "title": "Santa Rosa Roundup and Doan’s May Picnic",
+        "summary": "Local tourism identifies the picnic with the first Saturday of May and the rodeo with the third week in May. Confirm each year's edition.",
+        "href": "https://www.visitvernontx.com/about/"
+      },
+      {
+        "title": "Summer’s Last Blast",
+        "summary": "Local tourism lists the second weekend in August for its community celebration; confirm program and dates before travel.",
+        "href": "https://www.visitvernontx.com/about/"
+      }
+    ]
+  },
+  "systems": [
+    {
+      "title": "Why Eagle Flat became Vernon",
+      "summary": "The postal objection forced a new name; two accounts link it to Washington's Mount Vernon estate or traveling whiskey salesman Vernon Brown. The latter is sometimes embellished with an offer of free whiskey to saloons, but the historical references confirm only the competing name origins, not the bargain. The exact post-office year differs in city and Handbook accounts.",
+      "links": [
+        {
+          "label": "Handbook of Texas — Vernon",
+          "href": "https://www.tshaonline.org/handbook/entries/vernon-tx"
+        },
+        {
+          "label": "City of Vernon history",
+          "href": "https://www.vernontx.gov/172/History"
+        }
+      ]
+    },
+    {
+      "title": "Where the Real West begins",
+      "summary": "Local tourism uses this slogan to express Vernon's Western heritage and its place along the highway to the Panhandle. The Great Western Trail predates the railroad and is not the same as the Chisholm Trail. A 2017 Texas House resolution estimates about six million cattle crossing at Doan’s from 1879 to 1895; the marker uses a slightly broader date range and includes horses.",
+      "links": [
+        {
+          "label": "Visit Vernon",
+          "href": "https://www.visitvernontx.com/about/"
+        },
+        {
+          "label": "Texas Historical Commission — Doan’s Crossing",
+          "href": "https://atlas.thc.texas.gov/Details?atlasnumber=5487001235&fn=print"
+        },
+        {
+          "label": "Texas House Resolution 786",
+          "href": "https://capitol.texas.gov/tlodocs/85R/billtext/html/HR00786F.htm"
+        }
+      ]
+    },
+    {
+      "title": "Why Vernon is Bacon City USA",
+      "summary": "A century after the Wright family's 1922 founding of its bacon business, a September 2022 celebration became an annual festival. Wright Pavilion, food competitions and the downtown bacon mural carry that heritage into today's visitor experience. Bacon City is a festival and promotional identity, not a permanent municipal name change.",
+      "links": [
+        {
+          "label": "City of Vernon — Bacon City USA",
+          "href": "https://www.vernontx.gov/379/BACON-CITY-USA"
+        },
+        {
+          "label": "Festival organizer",
+          "href": "https://www.visitvernontx.com/bacon-city-usa/"
+        },
+        {
+          "label": "2022 centennial event",
+          "href": "https://vernontx.gov/Calendar.aspx?EID=1742"
+        }
+      ]
+    },
+    {
+      "title": "Music, farming and regional services",
+      "summary": "Rock-and-roll musician Roy Orbison was born in Vernon. Farming, ranching, petroleum and education are important parts of the county's development. The city also celebrates its hibiscus designation and its mural heritage.",
+      "links": [
+        {
+          "label": "Vernon murals",
+          "href": "https://www.vernontx.gov/376/Vernon-Murals"
+        },
+        {
+          "label": "Wilbarger County guide",
+          "href": "/county/wilbarger"
+        },
+        {
+          "label": "Municipal services",
+          "href": "https://www.vernontx.gov"
+        }
+      ]
+    }
+  ]
+};

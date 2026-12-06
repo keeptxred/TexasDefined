@@ -1,0 +1,41 @@
+import assert from 'node:assert/strict';
+import { readFileSync, mkdirSync, writeFileSync } from 'node:fs';
+const read=path=>readFileSync(path,'utf8');
+const city=JSON.parse(read('src/data/vernon-city-authority-profile.ts').split('CityAuthorityProfile = ')[1].trim().replace(/;$/,''));
+const paths=['/city/vernon','/county/wilbarger','/destination/red-river-valley-museum-vernon','/destination/wilbarger-county-historical-museum-vernon'];
+assert.equal(city.population2020,10078);
+assert.equal(city.populationEstimate.value,9747);
+assert.equal(city.jurisdiction.primaryCounty,'Wilbarger County');
+assert.ok(city.hero.credit.includes('CC BY-SA 3.0'));
+for(const p of paths.slice(1)) assert.ok(city.featured.some(x=>x.href===p),p);
+assert.match(JSON.stringify(city),/Vernon Brown/);
+assert.match(JSON.stringify(city),/not in a single year/);
+assert.match(JSON.stringify(city),/2022/);
+for(const [file,value] of [
+ ['src/data/city-authority-index.ts',"slug: 'vernon'"],
+ ['src/data/city-authority-profiles.ts','vernon: { ...vernonCityAuthorityProfile }'],
+ ['src/data/texas-places.ts',"['Vernon','Wilbarger','North Texas']"],
+ ['src/data/fixtures/wilbarger-county-vernon-doans-crossing-red-river-rolling-plains-texas.ts',paths[0]],
+ ['src/data/museum-expansion-statewide-wave6.ts',paths[0]],
+ ['src/data/museum-expansion-statewide-wave71.ts',paths[0]],
+ ['src/routes/sitemap[.]xml.ts',paths[0]]
+]) assert.ok(read(file).includes(value),file+' missing '+value);
+console.log('PASS Vernon city profile, identity, source attribution and reciprocal links');
+if(!process.argv.includes('--live')) process.exit(0);
+const origin=(process.env.PRODUCTION_ORIGIN||'https://texasdefined.com').replace(/\/$/,'');
+const report={reviewedAt:new Date().toISOString(),failures:[],observations:[]};
+async function fetchText(url){const r=await fetch(url,{signal:AbortSignal.timeout(25000),headers:{'user-agent':'TexasDefined source and canonical monitoring'}});assert.equal(r.status,200,url+' HTTP '+r.status);return r.text();}
+const verify=async(label,checks)=>{try{await checks();report.observations.push(label);}catch(e){report.failures.push(label+': '+e.message);}};
+await Promise.all([
+ verify('City history',async()=>{assert.match(await fetchText('https://www.vernontx.gov/172/History'),/Eagle Flat/i);}),
+ verify('Handbook naming traditions',async()=>{const t=await fetchText('https://www.tshaonline.org/handbook/entries/vernon-tx');assert.match(t,/Vernon Brown/i);assert.match(t,/Mount Vernon/i);}),
+ verify('THC crossing',async()=>{assert.match(await fetchText('https://atlas.thc.texas.gov/Details?atlasnumber=5487001235&fn=print'),/six million/i);}),
+ verify('Festival',async()=>{const t=await fetchText('https://www.vernontx.gov/379/BACON-CITY-USA');assert.match(t,/2022/);assert.match(t,/Wright Brand/i);}),
+ verify('City canonical and content',async()=>{const html=await fetchText(origin+paths[0]);assert.ok(html.includes(origin+paths[0]));assert.match(html,/<link\b[^>]*rel=["']canonical["'][^>]*>/i);assert.ok(!/<meta\b[^>]*name=["']robots["'][^>]*content=["'][^"']*noindex/i.test(html));assert.equal((html.match(/<h1\b/gi)||[]).length,1);assert.match(html,/Bacon City/i);assert.match(html,/Eagle Flat/i);for(const p of paths.slice(1))assert.ok(html.includes(p),p);}),
+ ...paths.slice(1).map(p=>verify(p+' reciprocal city link',async()=>{assert.ok((await fetchText(origin+p)).includes(paths[0]),p); })),
+ verify('City primary sitemap',async()=>{assert.ok((await fetchText(origin+'/sitemap.xml')).includes('<loc>'+origin+paths[0]+'</loc>'));})
+]);
+if(Date.now()-Date.parse('2026-12-06')>=90*86400000)report.failures.push('Quarterly substantive Vernon source review due; revise dated facts and source check date only after evidence review.');
+mkdirSync('.artifacts',{recursive:true});writeFileSync('.artifacts/vernon-authority-review.json',JSON.stringify(report,null,2)+'\n');
+for(const e of report.failures)console.error(e);
+assert.equal(report.failures.length,0,'Vernon authority open issues');

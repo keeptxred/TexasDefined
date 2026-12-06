@@ -4,6 +4,7 @@ export type CitySocialImage = {
 };
 
 const CITY_SOCIAL_IMAGES: Readonly<Record<string, CitySocialImage>> = import.meta.env.SSR ? {
+  vernon: { src: 'https://upload.wikimedia.org/wikipedia/commons/b/ba/Downtown_Vernon%2C_TX_Picture_2209.jpg', alt: 'Downtown Vernon, Texas, photographed in July 2008' },
   van: { src: '/images/van-texas-gateway-editorial.svg', alt: 'Van, Texas I-20 gateway to the Piney Woods editorial route diagram' },
   houston: { src: 'https://commons.wikimedia.org/wiki/Special:Redirect/file/Houston_texas_usa_skyline.jpg?width=1600', alt: 'Houston skyline viewed across the city' },
   'del-rio': { src: 'https://commons.wikimedia.org/wiki/Special:Redirect/file/Brown_Plaza.jpg?width=1600', alt: 'Brown Plaza historic square in Del Rio, Texas' },
