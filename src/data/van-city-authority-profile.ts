@@ -16,6 +16,16 @@ export const vanCityAuthorityProfile: CityAuthorityProfile = {
     "alt": "Editorial schematic showing the I-20 connection from Dallas through Van to Tyler and the Piney Woods; not a photograph or a navigation map",
     "credit": "Texas Defined original editorial route diagram · not to scale"
   },
+  "supportingPhoto": {
+    "src": "https://commons.wikimedia.org/wiki/Special:Redirect/file/VanTexas_(1_of_1).jpg?width=1280",
+    "alt": "Panoramic photograph of downtown Van, Texas, on January 19, 2019",
+    "width": 1280,
+    "height": 538,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:VanTexas_(1_of_1).jpg",
+    "credit": "Renelibrary · Wikimedia Commons; resized",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "license": "CC BY-SA 4.0"
+  },
   "districts": [
     {
       "name": "Downtown Van and the 1929 boom",
