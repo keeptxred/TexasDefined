@@ -3,6 +3,8 @@
  * Does not invent internal city routes or assume postal towns are incorporated.
  */
 const destinations = [
+  { name: 'Van: gateway to the Piney Woods', detail: 'Explore the October 1929 Jarman oil discovery, McMillan Park and the I-20 location connecting Dallas and Tyler.', href: '/city/van', label: 'TexasDefined Van city guide' },
+  { name: 'Van Area Oil and Historical Museum', detail: 'Learn how the Van oil field and 1930 railway spur changed the town. Confirm visitor hours and entrance before travel.', href: '/destination/van-area-oil-and-historical-museum', label: 'TexasDefined Van oil museum guide' },
   {
     name: 'Canton & First Monday Trade Days',
     detail: 'The city-operated market runs Thursday through Sunday before the first Monday. Verify market dates and parking before traveling.',
@@ -59,7 +61,7 @@ export function VanZandtCountySpotlight() {
             <a href="#county-references-heading" className="text-primary underline underline-offset-4">Sources</a>
           </nav>
           <div id="van-zandt-guide-places" className="mt-8 scroll-mt-24">
-            <h3 className="font-display text-2xl">Six ways to explore the county</h3>
+            <h3 className="font-display text-2xl">Eight ways to explore the county</h3>
             <div className="mt-5 grid gap-4 sm:grid-cols-2">
               {destinations.map((place) => <div key={place.name} className="border-t border-border pt-4">
                 <h4 className="font-display text-xl">{place.name}</h4>
