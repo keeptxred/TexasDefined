@@ -48,7 +48,7 @@ const records: ChristmasExtendedRecord[] = [
     planningSections: [
       {
         title: "Book the exact ICE! time, not just the holiday resort visit",
-        "body": "Gaylord's official ICE! ticket page confirms November 13, 2026–January 3, 2027. Choose a specific date and entry time: early or late admission is not permitted. Children ages three and under enter free; guests under 18 must be accompanied by a paid adult. Tickets are non-refundable, and parking charges and taxes are additional. A resort hotel reservation is not by itself an ICE! ticket."
+        "body": "Gaylord’s ticket page lists December 6, 2026 through January 3, 2027 for ICE! at Christmas Village. Choose a specific date and entry time: early or late admission is not permitted. Children ages three and under enter free; guests under 18 must be accompanied by a paid adult. Tickets are non-refundable, and parking charges and taxes are additional. A resort hotel reservation is not by itself an ICE! ticket."
       },
       {
         title: "Prepare for the cold-room experience",
