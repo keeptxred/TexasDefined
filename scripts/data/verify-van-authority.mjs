@@ -19,7 +19,7 @@ assert.ok(museum.bodyReferences[8].some(x=>x.href === paths[2]));
 assert.match(museum.entryNote,/directory lists Saturday only/i);
 assert.match(museum.hero.alt,/not Van museum/);
 includes('src/data/city-authority-index.ts', "slug: 'van'");
-includes('src/data/city-authority-profiles.ts', 'van: vanCityAuthorityProfile');
+includes('src/data/city-authority-profiles.ts', 'van: { ...vanCityAuthorityProfile }');
 includes('src/data/texas-places.ts', "['Van','Van Zandt','East Texas']");
 includes('src/data/destination-query-runtime.ts', 'vanAreaOilMuseumAuthority');
 includes('src/data/destination-preserved-catalog.ts', 'vanAreaOilMuseumAuthority');
