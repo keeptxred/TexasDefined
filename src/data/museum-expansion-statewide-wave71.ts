@@ -50,6 +50,7 @@ export const statewideMuseumExpansionWave71Destinations: Destination[] = [
       "The building adds another historical layer. The museum occupies Vernon's former county jail complex on Cumberland Street, allowing the setting itself to carry part of the story. Inside, local-business artifacts, community memorabilia and material connected to Vernon musicians such as Roy Orbison sit alongside county-history displays and Waggoner Ranch interpretation, creating a deliberately dense record of local life rather than a minimalist gallery experience.",
       "The museum is also still part of Vernon's active tourism infrastructure. The City's tourism site currently promotes it to visitors, and the 2026 Tourism Advisory Board continued funding museum operations and research-room work. That makes this a distinct visitor destination rather than a duplicate of the Red River Valley Museum: one is an intimate city-and-county collection in a historic jail, while the other is a larger regional museum with science, art and ranching galleries.",
     ],
+    bodyReferences: { 2: [{ label: "Vernon city guide", href: "/city/vernon" }, { label: "Wilbarger County", href: "/county/wilbarger" }] },
     officialUrl: "https://www.visitvernontx.com/about/",
     managingAuthority: "Wilbarger County Historical Museum",
     address: "1826 Cumberland St, Vernon, TX 76384",
