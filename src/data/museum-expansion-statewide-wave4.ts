@@ -226,6 +226,10 @@ export const statewideMuseumExpansionWave4Destinations: Destination[] = [
         { href: "https://texasbroadcastmuseum.com/wp-content/uploads/2025/05/TexasBroadcasMuseumMiniMagazineMay2025-revised.pdf#page=13", label: "Museum magazine — original artwork and loan" },
         { href: "https://www.kltv.com/2021/12/01/kilgores-texas-broadcast-museum-displays-piece-tv-history/", label: "KLTV — original test-pattern artwork" },
       ],
+      3: [
+        { href: "/destination/east-texas-oil-museum-kilgore", label: "East Texas Oil Museum guide" },
+        { href: "/county/gregg", label: "Gregg County history and visitor guide" },
+      ],
     },
     officialUrl: "https://texasbroadcastmuseum.com/",
     visitorFaqs: [
