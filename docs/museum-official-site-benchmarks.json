@@ -1552,11 +1552,14 @@
         "Independently checked visiting context and regional history"
       ],
       "openGaps": [
+        "Current exterior/interior museum photograph with explicit reuse permission remains unavailable; the opening reproduction and archival collection/local-history media are identified accurately and are not current on-site photography",
         "Live-rendered guide/mobile/accessibility/metadata and bidirectional links require post-release verification",
         "Manual competitive visitor-information comparison pending before asserting best guide status"
       ],
       "decision": "not-certified",
-      "dimensionEvidence": {},
+      "dimensionEvidence": {
+        "imagery": "2026-12-06: rights-reviewed RCA test-pattern reproduction (U.S. public domain; original artwork documented on loan at museum), 1953 Telecruiser cutaway (U.S. public domain; model context only), 2012 former News Herald building (Billy Hathorn, CC BY-SA 3.0; subsequently identified as storage annex, not public entrance). Original source links, separate captions and explicit subject limitations. Production browser/image verification pending protected deployment."
+      },
       "independentReviewer": null,
       "certifiedAt": null,
       "operatorPagesToBenchmark": [
