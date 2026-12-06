@@ -69,7 +69,7 @@ const expandedDetails: ExpandedDetails[] = [
     slug: "fort-worth-oktoberfest",
     whyItMatters: "Fort Worth Oktoberfest is a compact three-day festival in Trinity Park with Bavarian food, beer, live music, competitions, a dachshund race and a 5K tied to a single walkable venue.",
     planningSections: [
-      { title: "Pick one day or the full weekend", body: "The festival sells single-day and three-day admission. Choose the ticket structure before arranging the rest of the Fort Worth itinerary." },
+      { title: "Get ticketing updates", body: "The organizer offers an email signup for festival announcements and ticketing updates." },
       { title: "Plan for Trinity Park access", body: "Review current parking, transportation and entry information before arrival, especially for Friday and Saturday evening crowds." },
       { title: "Use the event schedule", body: "Entertainment, contests and special activities are distributed across the three days. Check the official program so the visit lines up with the activities you care about." },
     ],
