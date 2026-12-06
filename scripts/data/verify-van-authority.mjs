@@ -16,7 +16,7 @@ assert.ok(museum.body.length >= 9 && museum.body.join(' ').split(/\s+/).length >
 assert.ok(museum.visitorFaqs.length >= 8);
 assert.ok(museum.bodyReferences[8].some(x=>x.href === paths[0]));
 assert.ok(museum.bodyReferences[8].some(x=>x.href === paths[2]));
-assert.match(museum.entryNote,/Directory lists Saturday only/);
+assert.match(museum.entryNote,/directory lists Saturday only/i);
 assert.match(museum.hero.alt,/not Van museum/);
 includes('src/data/city-authority-index.ts', "slug: 'van'");
 includes('src/data/city-authority-profiles.ts', 'van: vanCityAuthorityProfile');
@@ -50,7 +50,7 @@ await Promise.all([
     assert.ok(html.includes(origin+path),'canonical URL absent');
     assert.match(html,/<link\b[^>]*rel=["']canonical["'][^>]*>/i);
     assert.ok(!/<meta\b[^>]*name=["']robots["'][^>]*content=["'][^"']*noindex/i.test(html),'noindex');
-    assert.ok(!(html.match(/<h1\b/gi)||[]).length || (html.match(/<h1\b/gi)||[]).length===1,'multiple H1s');
+    assert.equal((html.match(/<h1\b/gi)||[]).length,1,'exactly one H1');
     const t=plain(html);
     if(i===0){assert.match(t,/Piney Woods/i);assert.match(t,/2,664/);assert.ok(html.includes(paths[1]));}
     if(i===1){assert.match(t,/Jarman/i);assert.match(t,/903-216-1765/);assert.ok(html.includes(paths[0]));assert.ok(html.includes(paths[2]));}
