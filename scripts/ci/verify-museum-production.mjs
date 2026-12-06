@@ -34,7 +34,7 @@ const required = [
   { slug: "texas-military-forces-museum", indexed: true, image: "Ceremonies_at_Camp_Mabry_190112-Z-DZ751-0199_", phrase: "What documents do I need to enter Camp Mabry to visit the museum?", licenseUrl: "https://creativecommons.org/licenses/by/2.0/" },
   { slug: "museum-of-the-gulf-coast-port-arthur", indexWhenPhotoCleared: true },
   { slug: "el-paso-holocaust-museum", indexWhenPhotoCleared: true },
-  { slug: "texas-broadcast-museum-kilgore", indexWhenPhotoCleared: true },
+  { slug: "texas-broadcast-museum-kilgore", indexed: true, image: "RCA_Indian_Head_test_pattern.png", primaryAlt: "Historic RCA black-and-white Indian Head television test pattern", phrase: "not the museum\'s framed original", archiveGallery: true },
   { slug: "johnny-nelson-katy-heritage-museum", indexWhenPhotoCleared: true },
 ];
 const errors = [], observations = [], openPhotoGaps = [];
@@ -97,6 +97,18 @@ function analyzeRoute(c, doc) {
       issues.push("wrong or missing exact original Commons photograph link: " + c.commonsFile);
   }
   if (c.phrase && !decode(doc.body).includes(c.phrase)) issues.push("researched visible visitor information absent: " + c.phrase);
+  if (c.archiveGallery) {
+    const decoded = decode(doc.body);
+    for (const expected of [
+      "https://commons.wikimedia.org/wiki/File:RCA_Indian_Head_test_pattern.png",
+      "https://commons.wikimedia.org/wiki/File:DuMont_Telecruiser_-_Early_TV_production_truck.jpg",
+      "https://commons.wikimedia.org/wiki/File:Kilgore,_TX,_News_Herald_building_IMG_5919.JPG",
+      "https://creativecommons.org/licenses/by-sa/3.0/",
+      "not the public museum entrance",
+      "not verified as that individual vehicle",
+      "Broadcast history archive",
+    ]) if (!decoded.includes(expected)) issues.push("missing archival image source/disclosure: " + expected);
+  }
   if (c.indexWhenPhotoCleared) {
     if (hasMissingHero && !noindex) issues.push("missing-photo page improperly indexable");
     if (hasMissingHero && noindex) openPhotoGaps.push(path);

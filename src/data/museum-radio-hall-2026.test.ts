@@ -15,4 +15,18 @@ describe("Texas Broadcast Museum original 2026 radio heritage", () => {
     expect(story).not.toContain("https://");
     expect(museum?.officialUrl).toBe("https://texasbroadcastmuseum.com/");
   });
+  it("uses rights-cleared historical images and distinguishes them from the current museum", () => {
+    const museum = statewideMuseumExpansionWave4Destinations.find((entry) => entry.slug === "texas-broadcast-museum-kilgore")!;
+    expect(museum.hero.src).toContain("RCA_Indian_Head_test_pattern.png");
+    expect(museum.hero.credit).toContain("U.S. public domain");
+    expect(museum.hero.credit).toContain("not a museum photograph");
+    expect(museum.body.join(" ")).toContain("not the museum's framed original");
+    expect(museum.gallery?.map(item => item.sourceUrl)).toEqual([
+      "https://commons.wikimedia.org/wiki/File:DuMont_Telecruiser_-_Early_TV_production_truck.jpg",
+      "https://commons.wikimedia.org/wiki/File:Kilgore,_TX,_News_Herald_building_IMG_5919.JPG",
+    ]);
+    expect(museum.gallery?.[0]?.caption).toContain("not verified as that individual vehicle");
+    expect(museum.gallery?.[1]?.caption).toContain("not the public museum entrance");
+    expect(museum.gallery?.[1]?.image.credit).toContain("CC BY-SA 3.0");
+  });
 });

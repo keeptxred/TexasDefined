@@ -1,3 +1,4 @@
+import { vanAreaOilMuseumAuthority } from "./van-area-oil-museum-authority";
 import { approvedAttractionDraftDestinations } from "./approved-attraction-authority-drafts";
 import { bigThicketNationalPreserveAuthority } from "./big-thicket-national-preserve-authority";
 import { blackwellSchoolNationalHistoricSite } from "./blackwell-school-national-historic-site";
@@ -351,6 +352,7 @@ export const preservedExploreDestinations = mergePreservedDestinations(
   nacogdochesDowntownHistoricDistrictDestinations,
   zionHillNacogdochesAuthorityDestinations,
   statewideMuseumExpansionWave52Destinations,
+  [vanAreaOilMuseumAuthority],
   statewideMuseumExpansionWave53Destinations,
   statewideMuseumExpansionWave54Destinations,
   approvedAttractionDraftDestinations,

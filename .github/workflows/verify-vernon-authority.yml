@@ -1,0 +1,46 @@
+name: Vernon city authority review
+on:
+  pull_request:
+    paths:
+      - 'src/data/vernon-city-authority-profile.ts'
+      - 'scripts/data/verify-vernon-authority.mjs'
+      - '.github/workflows/verify-vernon-authority.yml'
+  workflow_dispatch:
+  schedule:
+    - cron: '30 13 6 * *'
+permissions:
+  contents: read
+  issues: write
+concurrency:
+  group: vernon-authority-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate integrated source records
+        run: node scripts/data/verify-vernon-authority.mjs
+      - name: Verify live canonicals, official visitor sources and quarterly due dates
+        if: github.event_name != 'pull_request'
+        run: node scripts/data/verify-vernon-authority.mjs --live
+      - name: Preserve source and production evidence
+        if: always() && github.event_name != 'pull_request'
+        uses: actions/upload-artifact@v4
+        with:
+          name: vernon-authority-review-${{ github.run_id }}
+          path: .artifacts/vernon-authority-review.json
+          if-no-files-found: warn
+      - name: Open a bounded editorial review issue once on drift or quarterly due date
+        if: failure() && github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          title='Vernon city authority source review'
+          if ! gh issue list --state open --search "$title in:title" --json title --jq '.[].title' | grep -Fxq "$title"; then
+            gh issue create --title "$title" --body "Review the Vernon city authority guide, Census and festival details, verify reciprocal links and primary sitemap parity, and correct any failed checks. Evidence: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}. Do not advance review dates solely from HTTP success."
+          fi

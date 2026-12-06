@@ -20,11 +20,27 @@ export const andersonCountyPalestineRailroadsDogwoodsEastTexasArticle: Article =
   },
   authorId: "a-hollis",
   publishedAt: "2026-08-21",
-  updatedAt: "2026-11-22",
+  updatedAt: "2026-12-06",
   readingMinutes: 15,
   tags: ["Anderson County", "Palestine Texas", "Texas State Railroad", "Dogwood Trails", "Neches River", "Trinity River", "East Texas", "Texas counties"],
   featured: false,
+  sources: [
+    { label: "Handbook of Texas — Fort Houston", url: "https://www.tshaonline.org/handbook/entries/fort-houston" },
+    { label: "Texas Historical Commission — Fort Houston historical marker", url: "https://atlas.thc.texas.gov/Details/5001008753" },
+    { label: "Handbook of Texas — Houston, Anderson County", url: "https://www.tshaonline.org/handbook/entries/houston-tx-anderson-county" },
+    { label: "Handbook of Texas — Palestine", url: "https://www.tshaonline.org/handbook/entries/palestine-tx-anderson-county" },
+    { label: "Texas Historical Commission — historic Palestine development", url: "https://atlas.thc.texas.gov/NR/pdfs/64500649/64500649.pdf" },
+    { label: "Texas State Railroad — On the Rails", url: "https://texasstaterailroad.net/on-the-rails/" },
+    { label: "Texas Sports Hall of Fame — Adrian Peterson", url: "https://tshof.org/inductee/adrian-peterson/" },
+    { label: "Texas High School Football Hall of Fame — Adrian Peterson", url: "https://www.texasfootball.com/hof-adrian-peterson" },
+    { label: "Whiskey Myers — official band biography", url: "https://www.whiskeymyers.com/band" },
+    { label: "AllMusic — Whiskey Myers biography", url: "https://www.allmusic.com/artist/mn0001002713" },
+    { label: "Satellite Touring — Blacktop Mojo", url: "https://satellitetouring.com/roster/blacktop-mojo/" },
+    { label: "U.S. Air Force — Capt. Steven L. Bennett", url: "https://www.af.mil/Medal-of-Honor/Bennett/" },
+    { label: "Handbook of Texas — Steven L. Bennett", url: "https://www.tshaonline.org/handbook/entries/bennett-steven-l" },
+  ],
   internalLinks: [
+    { href: "/destination/palestine", label: "Palestine history and visitor guide", description: "Explore Fort Houston, the two railroad-era commercial districts and notable people connected with the city." },
     { href: "/article/texas-state-railroad-rusk-palestine-history-guide", label: "Texas State Railroad and the Rusk prison", description: "Why prison ironworks, 1909 track construction and modern freight explain the Palestine heritage railroad." },
     { href: "/browse/counties", label: "Browse Texas counties", description: "Explore all 254 Texas county references and county guides." },
     { href: "/county/cherokee", label: "Explore Cherokee County", description: "Follow the Texas State Railroad east toward Rusk and the Piney Woods." },
@@ -47,7 +63,7 @@ export const andersonCountyPalestineRailroadsDogwoodsEastTexasArticle: Article =
     p("Nineteenth-century removal and displacement opened the region to rapidly expanding Anglo-American settlement. That history is essential context for later stories about farms, forts and towns: the landscape settlers described as a frontier was already known, used and culturally meaningful to Indigenous peoples."),
 
     h("Fort Houston guarded an early settlement"),
-    p("During the Republic of Texas era, settlers established a fortified community west of present-day Palestine. Fort Houston, completed by Texas Rangers and local settlers in the 1830s, served as a defensive stockade during a period of conflict and insecurity. The surrounding settlement briefly became an important local center."),
+    p("The town of Houston was laid out in 1835, and Texas Rangers and residents built a defensive stockade there by 1836. Fort Houston was about two miles from modern Palestine and was abandoned around 1841. The historical marker near US 79 and FM 1990 identifies the earlier community, which was distinct from the new county seat established in 1846."),
     p("Fort Houston did not become the permanent county seat, but its site connects Anderson County directly to the Republic era. When the county was created a decade later, officials deliberately chose a more central location for government, and the new town of Palestine eclipsed the older settlement."),
 
     h("Anderson County was created in 1846"),
@@ -63,13 +79,16 @@ export const andersonCountyPalestineRailroadsDogwoodsEastTexasArticle: Article =
     p("Emancipation transformed legal status but did not erase economic inequality. Freed families built churches, schools, neighborhoods and businesses while many Black farmers worked under tenancy and sharecropping arrangements. By 1870 Black residents made up nearly half of Anderson County's population, a reminder of how central African American history is to the county's story."),
 
     h("Railroads transformed Palestine"),
-    p("The decisive change in late-nineteenth-century Anderson County came with railroads. In the 1870s local leaders backed an agreement that brought major International-Great Northern railroad facilities to Palestine. Machine shops, repair work and administrative offices created hundreds of jobs and helped the city grow rapidly."),
+    p("The decisive change in late-nineteenth-century Anderson County came with railroads. In July 1872 the International Railroad arrived, followed that December by the Houston and Great Northern. Their merger formed the International & Great Northern. Its offices and shops anchored a separate New Town commercial district while the courthouse remained the center of Old Town. Machine shops, repair work and administrative offices created hundreds of jobs and helped the city grow rapidly."),
     p("Palestine became a rail junction with connections toward Houston, Galveston, Laredo and North Texas. The railroad brought skilled workers, merchants, passengers and capital. It also left a physical legacy of tracks, industrial areas, depots and neighborhoods that still distinguishes Palestine from many East Texas county seats of similar size."),
 
     p("For deeper context, the present 25-mile visitor railroad began as prison-related industrial track near Rusk in the 1880s. Workers at the East Texas Penitentiary made iron elements for the Texas Capitol before the line reached Palestine in 1909. The former prison later became Rusk State Hospital, while the heritage excursion train and Texas & Eastern's freight interchange with Union Pacific now tell different sides of the same transportation story. See the linked dedicated railroad guide and the Texas State Library's original prison records."),
     h("The Texas State Railroad keeps rail history tangible"),
     p("One of the county's best-known visitor experiences is the Texas State Railroad, whose route links Palestine with Rusk in neighboring Cherokee County. The historic railroad landscape turns a major chapter of East Texas history into something visitors can experience directly rather than only read about."),
     p("The route also makes geographic sense as an Anderson County attraction. It crosses the wooded terrain that made rail construction so important to the region and connects two county seats with deep nineteenth-century histories. For travelers building an East Texas itinerary, Palestine and Rusk form a natural pair."),
+
+    h("Palestine’s contributions to sport, music and military service"),
+    p("The county seat helped shape the career of Palestine High School athlete Adrian Peterson, later the NFL’s 2012 MVP. The musicians behind Whiskey Myers trace their early roots to Palestine, and Blacktop Mojo formed in the city in 2012. U.S. Air Force Captain Steven L. Bennett was born in Palestine in 1946 and received the Medal of Honor posthumously for his actions in Vietnam on June 29, 1972. The linked Palestine visitor guide provides deeper context and source references."),
 
     h("Dogwoods give Palestine a different identity each spring"),
     p("Palestine is famous across Texas for spring dogwood blooms. Wooded drives and local parks take on white blossoms as winter gives way to spring, and the seasonal Dogwood Trails tradition has become part of the city's public identity."),

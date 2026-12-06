@@ -179,16 +179,58 @@ export const statewideMuseumExpansionWave4Destinations: Destination[] = [
     nearestTown: "Kilgore",
     county: "Gregg County",
     coordinates: { lat: 32.38431, lng: -94.87382 },
-    hero: museumPlaceholder("Texas Broadcast Museum"),
+    // Original artwork is documented at the museum; this is a public-domain reproduction,
+    // not a photograph of the museum or the framed artwork.
+    hero: {
+      src: "https://commons.wikimedia.org/wiki/Special:Redirect/file/RCA_Indian_Head_test_pattern.png?width=1024",
+      alt: "Historic RCA black-and-white Indian Head television test pattern, reproduced for context; the museum displays the original artwork",
+      width: 1024,
+      height: 768,
+      credit: "RCA · U.S. public domain (published without copyright notice) · Wikimedia Commons · reproduction of the historic design, not a museum photograph",
+    },
+    gallery: [
+      {
+        image: {
+          src: "https://commons.wikimedia.org/wiki/Special:Redirect/file/DuMont_Telecruiser_-_Early_TV_production_truck.jpg?width=740",
+          alt: "1953 advertising cutaway of a DuMont Telecruiser showing its roof camera, microwave dish and interior production equipment",
+          width: 740, height: 513,
+          credit: "Grant Pulley and Hardware Co. advertisement, Tele-Tech, February 1953 · U.S. public domain · Wikimedia Commons; archive scan retouched by uploader",
+        },
+        caption: "This period illustration explains how a DuMont mobile television unit worked. Kilgore's restored 1949 Model B, number 101, is a surviving example of this technology; the drawing is not verified as that individual vehicle.",
+        sourceUrl: "https://commons.wikimedia.org/wiki/File:DuMont_Telecruiser_-_Early_TV_production_truck.jpg",
+      },
+      {
+        image: {
+          src: "https://commons.wikimedia.org/wiki/Special:Redirect/file/Kilgore%2C_TX%2C_News_Herald_building_IMG_5919.JPG?width=1280",
+          alt: "Former Kilgore News Herald newspaper office photographed in 2012 before use as a Texas Broadcast Museum storage annex",
+          width: 1280, height: 960,
+          credit: "Billy Hathorn · October 24, 2012 · CC BY-SA 3.0 · Wikimedia Commons · resized for web",
+        },
+        caption: "The former Kilgore News Herald office in 2012. Museum founder Chuck Conrad later identified this building as a museum storage annex in a City of Kilgore advisory board application. It is not the public museum entrance at 416 East Main Street; do not use it for visitor directions.",
+        sourceUrl: "https://commons.wikimedia.org/wiki/File:Kilgore,_TX,_News_Herald_building_IMG_5919.JPG",
+      },
+    ],
+    updatedAt: "2026-12-06",
     bestSeason: "Year-round indoor museum; its limited regular schedule makes advance planning more important than season.",
     entryNote: "Regular public hours are currently Friday and Saturday from 10 a.m. to 5 p.m., with group visits available by appointment. Confirm the museum calendar before traveling because volunteer and event schedules can affect access.",
     highlights: ["Historic television cameras", "Working radio studio", "Broadcast and recording technology", "Texas Radio Hall of Fame connection"],
     body: [
       "The Texas Broadcast Museum preserves the machines behind voices and images that once seemed ephemeral. Rows of television cameras, radios, microphones, recording devices and control equipment show how quickly broadcasting technology changed across the twentieth century.",
       "Working and reconstructed studio spaces make the collection more understandable than a display of disconnected electronics. Visitors can see the physical environment of radio and television production and encounter unusual artifacts tied to major moments in American media history.",
+      "The RCA television test pattern is a particularly revealing example of broadcast engineering. The museum's May 2025 magazine reports that the original 1938 artwork is on loan from collector Will Heierman; KLTV documented the artwork alongside working vintage equipment in 2021. The pattern helped engineers adjust contrast, brightness, focus and resolution. The opening image reproduces the historic design, not the museum's framed original or a current photograph of its facility.",
       "Paired with the East Texas Oil Museum, this museum gives Kilgore two very different specialized attractions. They fit naturally into a day built around the city's oil-boom growth, downtown history and an East Texas road trip.",
       "The museum also serves as a setting for the statewide radio profession's living history rather than merely displaying obsolete equipment. The Texas Radio Hall of Fame selected 20 broadcasters for its 2026 induction class and scheduled the ceremony here on November 7, 2026. Among them was East Texas personality Diane Day, who built a four-decade career on KYKX and KKUS; the Hall's announcement independently confirms her selection, and KLTV's November 5 interview describes her ongoing broadcasting work. The event is historical, not an ongoing daily show or guaranteed permanent Diane Day exhibit; consult the Hall's official class list and the museum calendar for any future induction program.",
     ],
+    bodyReferences: {
+      2: [
+        { href: "https://texasbroadcastmuseum.com/wp-content/uploads/2025/05/TexasBroadcasMuseumMiniMagazineMay2025-revised.pdf#page=13", label: "Museum magazine — original artwork and loan" },
+        { href: "https://www.kltv.com/2021/12/01/kilgores-texas-broadcast-museum-displays-piece-tv-history/", label: "KLTV — original test-pattern artwork" },
+      ],
+      3: [
+        { href: "/destination/east-texas-oil-museum-kilgore", label: "East Texas Oil Museum guide" },
+        { href: "/county/gregg", label: "Gregg County history and visitor guide" },
+      ],
+    },
     officialUrl: "https://texasbroadcastmuseum.com/",
     visitorFaqs: [
       {

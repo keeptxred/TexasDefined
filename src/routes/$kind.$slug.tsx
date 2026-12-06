@@ -132,6 +132,8 @@ function sportsVenuePriority(entity: TexasEntityRecord) {
 function searchIntentTitle(entity: TexasEntityRecord) {
   if (entity.kind === 'county' && entity.slug === 'cass') return 'Cass County, Texas: Linden Music, Courthouse & Atlanta';
   if (entity.kind === 'county' && entity.slug === 'brazoria') return 'Brazoria County, Texas: History, Alvin, Angleton & Gulf Coast';
+  if (entity.kind === 'city' && entity.slug === 'vernon') return 'Vernon, Texas: Bacon City USA, Western Trail & Things to Do';
+  if (entity.kind === 'city' && entity.slug === 'van') return 'Van, Texas: Piney Woods Gateway, Oil Museum & Things to Do';
   if (entity.kind === 'city' && entity.slug === 'alvin') return 'Alvin, Texas: Railroad History, Museum, Farm & Things to Do';
   if (entity.kind === 'county' && entity.slug === 'comanche') return 'Comanche County TX: History, De Leon & Proctor Lake';
   if (entity.kind === 'county' && entity.slug === 'rusk') return 'Rusk County, Texas: Henderson, Syrup Capital & History';
