@@ -55,7 +55,7 @@ export type CityAuthorityProfile = {
 };
 
 const profiles: Record<string, CityAuthorityProfile> = {
-  van: vanCityAuthorityProfile,
+  van: { ...vanCityAuthorityProfile },
   alvin: {
     population2020: 27_098,
     censusUrl: 'https://www.census.gov/quickfacts/fact/table/alvincitytexas/PST045225',
