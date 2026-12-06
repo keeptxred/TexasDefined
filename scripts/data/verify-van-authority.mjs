@@ -1,0 +1,65 @@
+import assert from 'node:assert/strict';
+import { readFileSync, mkdirSync, writeFileSync } from 'node:fs';
+
+const read = path => readFileSync(path, 'utf8');
+const parse = (path, symbol) => JSON.parse(read(path).split(symbol + ': ')[1].replace(/^\w+\s*=\s*/, '').trim().replace(/;$/, ''));
+const city = parse('src/data/van-city-authority-profile.ts','vanCityAuthorityProfile');
+const museum = parse('src/data/van-area-oil-museum-authority.ts','vanAreaOilMuseumAuthority');
+const slug = 'van-area-oil-and-historical-museum';
+const paths = ['/city/van','/destination/van-area-oil-and-historical-museum','/county/van-zandt'];
+const includes = (path, value) => assert.ok(read(path).includes(value), path + ' missing ' + value);
+assert.equal(city.population2020, 2664);
+assert.ok(city.featured.some(x=>x.href === paths[1]));
+assert.ok(city.featured.some(x=>x.href === paths[2]));
+assert.equal(museum.slug, slug);
+assert.ok(museum.body.length >= 9 && museum.body.join(' ').split(/\s+/).length >= 600);
+assert.ok(museum.visitorFaqs.length >= 8);
+assert.ok(museum.bodyReferences[8].some(x=>x.href === paths[0]));
+assert.ok(museum.bodyReferences[8].some(x=>x.href === paths[2]));
+assert.match(museum.entryNote,/Directory lists Saturday only/);
+assert.match(museum.hero.alt,/not Van museum/);
+includes('src/data/city-authority-index.ts', "slug: 'van'");
+includes('src/data/city-authority-profiles.ts', 'van: vanCityAuthorityProfile');
+includes('src/data/texas-places.ts', "['Van','Van Zandt','East Texas']");
+includes('src/data/destination-query-runtime.ts', 'vanAreaOilMuseumAuthority');
+includes('src/data/destination-preserved-catalog.ts', 'vanAreaOilMuseumAuthority');
+includes('src/data/destination-sitemap-detail-parity.server.ts', slug);
+includes('src/components/content/VanZandtCountySpotlight.tsx', paths[0]);
+includes('src/components/content/VanZandtCountySpotlight.tsx', paths[1]);
+includes('src/routes/destination.$slug.tsx', slug);
+console.log('PASS repository Van city and museum source, identity and reciprocity checks.');
+if (!process.argv.includes('--live')) process.exit(0);
+
+const origin = (process.env.PRODUCTION_ORIGIN || 'https://texasdefined.com').replace(/\/$/, '');
+const report = { reviewedAt: new Date().toISOString(), failures: [], observations: [] };
+const fetchText = async url => {
+  const response = await fetch(url, { signal: AbortSignal.timeout(25000), headers: {'user-agent':'TexasDefined source and canonical monitoring'} });
+  assert.equal(response.status,200, url+' HTTP '+response.status);
+  return await response.text();
+};
+const plain = html=>html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi,' ').replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi,' ').replace(/<[^>]*>/g,' ').replace(/&amp;/g,'&').replace(/\s+/g,' ');
+const verify = async (label, checks) => {try { await checks(); report.observations.push(label); } catch(e) { report.failures.push(label+': '+e.message); }};
+await Promise.all([
+  verify('City visitor sources',async()=>{const t=plain(await fetchText('https://www.vantx.gov/')); assert.match(t,/72 miles/i); assert.match(t,/26\s+miles/i);}),
+  verify('Museum primary hours and contact',async()=>{const t=plain(await fetchText('https://www.vantx.gov/2314/Van-Area-Oil-and-Historical-Museum')); assert.match(t,/903-216-1765/); assert.match(t,/Monday\s*&\s*Wednesday/i); assert.match(t,/190 Redwood/i);}),
+  verify('Museum directory hours',async()=>{const t=plain(await fetchText('https://www.vantx.gov/directory.aspx?did=36')); assert.match(t,/Saturday/i); assert.match(t,/903-216-1765/);}),
+  verify('Railway marker source',async()=>{const t=plain(await fetchText('https://www.vantx.gov/m/newsflash/home/detail/88')); assert.match(t,/July 1930/i); assert.match(t,/200 VZCR 1501/i);}),
+  verify('Van field research',async()=>{const t=plain(await fetchText('https://www.tshaonline.org/handbook/entries/van-field')); assert.match(t,/first completely unitized field/i);}),
+  ...paths.map((path,i)=>verify(path+' canonical, indexability and editorial links',async()=>{
+    const html=await fetchText(origin+path);
+    assert.ok(html.includes(origin+path),'canonical URL absent');
+    assert.match(html,/<link\b[^>]*rel=["']canonical["'][^>]*>/i);
+    assert.ok(!/<meta\b[^>]*name=["']robots["'][^>]*content=["'][^"']*noindex/i.test(html),'noindex');
+    assert.ok(!(html.match(/<h1\b/gi)||[]).length || (html.match(/<h1\b/gi)||[]).length===1,'multiple H1s');
+    const t=plain(html);
+    if(i===0){assert.match(t,/Piney Woods/i);assert.match(t,/2,664/);assert.ok(html.includes(paths[1]));}
+    if(i===1){assert.match(t,/Jarman/i);assert.match(t,/903-216-1765/);assert.ok(html.includes(paths[0]));assert.ok(html.includes(paths[2]));}
+    if(i===2){assert.ok(html.includes(paths[0]));assert.ok(html.includes(paths[1]));}
+  })),
+  verify('primary sitemap city',async()=>{assert.ok((await fetchText(origin+'/sitemap.xml')).includes('<loc>'+origin+paths[0]+'</loc>'));}),
+  verify('Explore sitemap museum',async()=>{assert.ok((await fetchText(origin+'/sitemap-explore.xml')).includes('<loc>'+origin+paths[1]+'</loc>'));})
+]);
+if(Date.now()-Date.parse(museum.sourceCheckedAt)>=90*86400000) report.failures.push('Quarterly substantive city and museum source review due; review facts and revise only where supported.');
+mkdirSync('.artifacts',{recursive:true});writeFileSync('.artifacts/van-authority-review.json',JSON.stringify(report,null,2)+'\n');
+for(const issue of report.failures) console.error(issue);
+assert.equal(report.failures.length,0,'Van authority review has open issues');
