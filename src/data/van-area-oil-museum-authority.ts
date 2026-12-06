@@ -31,7 +31,7 @@ export const vanAreaOilMuseumAuthority: Destination = {
     "lng": -95.66635
   },
   "hero": {
-    "src": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Oil_Field_Scene,_East_Texas_(7590755468).jpg?width=1000",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/9/9b/Oil_Field_Scene,_East_Texas_(7590755468).jpg",
     "alt": "Historic image of oil derricks and storage tanks near Gladewater, East Texas, circa 1930s; regional context, not Van museum",
     "width": 1000,
     "height": 648,
