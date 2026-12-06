@@ -20,7 +20,7 @@ export const andersonCountyPalestineRailroadsPineyWoodsTexasArticle: Article = {
   },
   authorId: "a-hollis",
   publishedAt: "2026-08-20",
-  updatedAt: "2026-11-22",
+  updatedAt: "2026-12-06",
   readingMinutes: 19,
   tags: [
     "Anderson County",
@@ -35,7 +35,16 @@ export const andersonCountyPalestineRailroadsPineyWoodsTexasArticle: Article = {
     "Elkhart Texas",
   ],
   featured: false,
+  sources: [
+    { label: "Handbook of Texas — Fort Houston", url: "https://www.tshaonline.org/handbook/entries/fort-houston" },
+    { label: "Texas Historical Commission — Fort Houston historical marker", url: "https://atlas.thc.texas.gov/Details/5001008753" },
+    { label: "Handbook of Texas — Houston, Anderson County", url: "https://www.tshaonline.org/handbook/entries/houston-tx-anderson-county" },
+    { label: "Handbook of Texas — Palestine", url: "https://www.tshaonline.org/handbook/entries/palestine-tx-anderson-county" },
+    { label: "Texas Historical Commission — historic Palestine development", url: "https://atlas.thc.texas.gov/NR/pdfs/64500649/64500649.pdf" },
+    { label: "Texas State Railroad — On the Rails", url: "https://texasstaterailroad.net/on-the-rails/" },
+  ],
   internalLinks: [
+    { href: "/destination/palestine", label: "Palestine history and visitor guide", description: "Discover the frontier settlement, downtown rail districts and notable people associated with Palestine." },
     { href: "/article/texas-state-railroad-rusk-palestine-history-guide", label: "Texas State Railroad history and visitor guide", description: "Follow the 1880s Rusk prison ironworks through the 1909 Palestine rail connection, film trains and current freight operation." },
     { href: "/browse/counties", label: "Browse Texas counties", description: "Explore all 254 Texas county references and county guides." },
     { href: "/county/houston", label: "Explore Houston County", description: "Continue south toward Crockett, Mission Tejas country and the Piney Woods." },
@@ -56,7 +65,7 @@ export const andersonCountyPalestineRailroadsPineyWoodsTexasArticle: Article = {
 
     h("Anderson County was created in 1846"),
     p("The First Legislature of the State of Texas created Anderson County from Houston County on March 24, 1846. The county was named for Kenneth Lewis Anderson, a leading Republic-era political figure who served as the last vice president of the Republic of Texas. The county's creation came only months after Texas entered the United States, placing Anderson County among the early counties of statehood."),
-    p("Settlers around Fort Houston had petitioned for a new county because local government was difficult to reach. A committee selected a roughly central site for the county seat, and the new town was named Palestine after the Illinois hometown of early settlers connected to the Parker family. The first county court met in July 1846. Like many Texas county seats, Palestine began as a practical solution to the problem of distance and then grew into a town with an identity far larger than its administrative role."),
+    p("The nearby pioneer town of Houston was laid out in 1835 and its defensive Fort Houston built by 1836; it was a separate settlement rather than the original city of Palestine. Settlers around Fort Houston petitioned for a new county because local government was difficult to reach. A committee selected a roughly central site for the county seat, and the new town was named Palestine after the Illinois hometown of early settlers connected to the Parker family. The first county court met in July 1846. Like many Texas county seats, Palestine began as a practical solution to the problem of distance and then grew into a town with an identity far larger than its administrative role."),
 
     h("The land sits between Piney Woods and river country"),
     p("Anderson County lies within the broad East Texas timberlands, but the landscape is not uniformly forested. Rolling uplands carry pine and hardwood woods, while open pasture, hay fields and cultivated land break the tree cover. Bottomlands along streams support denser vegetation and wetter soils. That mix has encouraged a diversified rural economy rather than dependence on a single crop or land use."),
@@ -71,7 +80,7 @@ export const andersonCountyPalestineRailroadsPineyWoodsTexasArticle: Article = {
     p("The antebellum agricultural economy was also tied to slavery. Enslaved Black Texans performed agricultural, domestic and skilled labor across the county. After emancipation, freed families established churches, schools and communities while facing sharecropping, tenant farming, segregation and restricted access to land and capital. That history remains essential to understanding the county's labor system, property patterns and community development after the Civil War."),
 
     h("The railroad changed Palestine more than any nineteenth-century technology"),
-    p("Palestine's decisive transformation came with railroads. The International Railroad reached the city in the 1870s and became part of the International-Great Northern system. Palestine attracted railroad offices, shops, freight operations and a large workforce. The effect was immediate: the city became a transportation center whose importance extended far beyond the courthouse square."),
+    p("Palestine's decisive transformation came with railroads. The International Railroad reached the city in July 1872, and the Houston and Great Northern arrived in December. The two merged into the International & Great Northern system, whose depot-centered New Town complemented the original courthouse-centered Old Town. Palestine attracted railroad offices, shops, freight operations and a large workforce. The effect was immediate: the city became a transportation center whose importance extended far beyond the courthouse square."),
     p("Railroads changed both the pace and geography of commerce. Farmers could move cotton and livestock more efficiently, merchants could receive manufactured goods from distant markets, and timber operations gained access to larger customers. Railroad employment also supported machinists, clerks, engineers, conductors, laborers and a wide range of businesses that served railroad families. For decades, the railroad was not merely one local employer; it was a framework around which much of Palestine's urban economy was organized."),
 
     h("Palestine became a railroad town with statewide connections"),
