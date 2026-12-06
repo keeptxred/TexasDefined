@@ -17,7 +17,7 @@ export const vanCityAuthorityProfile: CityAuthorityProfile = {
     "credit": "Texas Defined original editorial route diagram · not to scale"
   },
   "supportingPhoto": {
-    "src": "https://commons.wikimedia.org/wiki/Special:Redirect/file/VanTexas_(1_of_1).jpg?width=1280",
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/VanTexas_(1_of_1).jpg/1280px-VanTexas_(1_of_1).jpg",
     "alt": "Panoramic photograph of downtown Van, Texas, on January 19, 2019",
     "width": 1280,
     "height": 538,
