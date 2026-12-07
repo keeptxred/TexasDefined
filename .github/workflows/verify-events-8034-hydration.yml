@@ -1,0 +1,32 @@
+name: Events 8034 hydration diagnosis
+on:
+  push:
+    branches: [verify/palestine-authority-rescan-20261206]
+    paths: ['.github/workflows/verify-events-8034-hydration.yml']
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: npm install --prefix /tmp/events-qa --no-save --no-package-lock playwright-core@1.56.1
+      - name: Isolate affiliate DOM mutation timing from hydration
+        run: |
+          cat >/tmp/events-qa/inspect.cjs <<'JS'
+          const {chromium}=require('playwright-core');
+          (async()=>{
+            const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',headless:true,args:['--no-sandbox']});
+            const configurations=[['normal',[]],['without-expedia',['expedia-travel.js']],['without-stay-options',['stay-affiliate-options.js']],['without-both',['expedia-travel.js','stay-affiliate-options.js']],['without-root-injectors',['expedia-travel.js','stay-affiliate-options.js','stay-nearby-context-images.js','city-experience-affiliate.js','texas-brand-locator.js']]];
+            for(const [label,blocks] of configurations){
+              const c=await b.newContext({viewport:{width:390,height:900}});
+              await c.route('**/*',r=>{const u=r.request().url();return /google-analytics|googletagmanager|connect\.facebook\.net|facebook\.com\/tr|\/api\/analytics|\/api\/track/i.test(u)||blocks.some(s=>new URL(u).pathname.endsWith('/'+s))?r.abort():r.continue()});
+              const p=await c.newPage();const errors=[];
+              p.on('pageerror',e=>errors.push({message:e.message,stack:e.stack?.slice(0,1200)}));
+              await p.addInitScript(()=>{window.__trace=[];window.addEventListener('texasdefined:root-hydrated',()=>window.__trace.push(['root-ready',performance.now()]));const m=new MutationObserver(rs=>{for(const r of rs)for(const n of r.addedNodes)if(n.nodeType===1&&(/stay.nearby|stay-affiliate|expedia/i.test(n.id+' '+n.className)||n.querySelector?.('[id*="stay-nearby"]')))window.__trace.push(['stay-mutation',performance.now(),n.id,n.tagName]);});m.observe(document,{childList:true,subtree:true});});
+              try{const res=await p.goto('https://texasdefined.com/events',{waitUntil:'domcontentloaded',timeout:45000});await p.locator('#calendar-results').waitFor({timeout:10000});await p.waitForTimeout(2200);console.log('DIAG',JSON.stringify({label,status:res.status(),version:res.headers()['x-texasdefined-worker-version'],errors,trace:await p.evaluate(()=>window.__trace),hasStay:await p.locator('[id*="stay-nearby"]').count()}));}finally{await c.close()}
+            }
+            await b.close()
+          })().catch(e=>{console.error(e);process.exit(1)});
+          JS
+          node /tmp/events-qa/inspect.cjs
