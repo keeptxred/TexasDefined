@@ -68,7 +68,7 @@ export const texasStateRailroadRuskPalestineHistoryGuideArticle: Article = {
     { href: "/county/anderson", label: "Anderson County and Palestine", description: "Discover the railroad junction, depot city and modern departure point." },
     { href: "/destination/palestine", label: "Palestine visitor guide", description: "Plan a rail outing with downtown and heritage stops." },
     { href: "/destination/heritage-center-cherokee-county-rusk", label: "Heritage Center of Cherokee County", description: "Interpret local penitentiary, hospital, railroad and county history at the Rusk museum." },
-    { href: "/explore/piney-woods", label: "Piney Woods travel guide", description: "Plan an East Texas trip that combines the railroad, historic towns and public forest recreation." },
+    { href: "/explore/region/piney-woods", label: "Piney Woods travel guide", description: "Plan an East Texas trip that combines the railroad, historic towns and public forest recreation." },
     { href: "/destination/texas-state-capitol", label: "Texas State Capitol visitor guide", description: "See the Capitol in Austin and understand the Rusk ironworks connection." },
     { href: "/explore/scenic-trains", label: "Scenic trains in Texas", description: "Compare the Rusk–Palestine excursion with other verified heritage rail rides." },
     { href: "/event/polar-express-palestine", label: "Palestine Polar Express", description: "Holiday trains use different routes, dates and ticket rules from the regular excursion." },
