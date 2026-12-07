@@ -99,6 +99,9 @@ export function reviewedAttractionMonitorRows(sourceText) {
  * A failed source remains a research flag rather than silently passing.
  */
 export const heritageDestinationMonitorRows = [
+  { id: "san-augustine", sourceUrl: "https://www.cityofsanaugustinetx.gov/mainst", checkedAt: "2026-12-07" },
+  { id: "san-augustine", sourceUrl: "https://downtowntx.org/san-augustine-texas/206-s-montgomery-st-san-augustine-tx-75972-1", checkedAt: "2026-12-07" },
+  { id: "san-augustine", sourceUrl: "https://www.cityofsanaugustinetx.gov/community/page/historic-lewis-railroad-hotel", checkedAt: "2026-12-07" },
   { id: "suti-craft-distillery", sourceUrl: "https://www.sutiusa.com/", checkedAt: "2026-11-29" },
   { id: "suti-craft-distillery", sourceUrl: "https://www.traveltexas.com/articles/post/texas-distillery-tours/", checkedAt: "2026-11-29" },
   { id: "alvin-historical-museum", sourceUrl: "https://frobergsfarm.com/", checkedAt: "2026-11-24" },
@@ -196,6 +199,18 @@ export function sutiQuarterlyReviewDue(sourceText, asOf) {
   return (now - checked) / 86_400_000 >= 90;
 }
 
+export function sanAugustineQuarterlyReviewDue(sourceText, asOf) {
+  const marker = "export const nacogdochesSanAugustineAuthorityDestinations: Destination[] = ";
+  const start = sourceText.indexOf(marker);
+  if (start < 0) throw Error("San Augustine authority source missing");
+  const records = JSON.parse(sourceText.slice(start + marker.length).trim().replace(/;\s*$/, ""));
+  const checked = Date.parse(records.find(record => record.slug === "san-augustine")?.sourceCheckedAt);
+  const now = Date.parse(asOf);
+  if (!Number.isFinite(checked) || !Number.isFinite(now) || checked > now)
+    throw Error("San Augustine source review date invalid");
+  return (now - checked) / 86_400_000 >= 90;
+}
+
 async function fetchFingerprint(url) {
   const response = await fetch(url, {
     headers: { Accept: "text/html,application/xhtml+xml" },
@@ -249,6 +264,11 @@ async function main() {
   if (sutiQuarterlyReviewDue(suti, asOf)) {
     alerts += 1;
     console.log("SOURCE_REVIEW https://www.sutiusa.com/ (suti-craft-distillery: quarterly editorial review due; recheck visitor hours, tour policies and production claims)");
+  }
+  const sanAugustine = await readFile(new URL("../../../src/data/nacogdoches-san-augustine-authority-destinations.ts", import.meta.url), "utf8");
+  if (sanAugustineQuarterlyReviewDue(sanAugustine, asOf)) {
+    alerts += 1;
+    console.log("SOURCE_REVIEW https://www.cityofsanaugustinetx.gov/mainst (san-augustine: quarterly editorial review due; recheck downtown access, historic interpretation, sources and photo credits)");
   }
   // Date-triggered refresh is necessary when an event ends without any HTML change.
   const museum = await readFile(new URL("../../../src/data/museum-authority-network.ts", import.meta.url), "utf8");

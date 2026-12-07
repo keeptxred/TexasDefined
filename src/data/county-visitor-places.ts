@@ -2072,15 +2072,17 @@ export const COUNTY_VISITOR_PLACES: readonly CountyVisitorPlace[] = [
     "county": "san-augustine",
     "name": "San Augustine County Courthouse Grounds",
     "category": "History & heritage",
-    "description": "Restored 1927 Classical Revival civic building anchoring San Augustine's historic center; public exterior, with county office access subject to hours.",
-    "sourceUrl": "https://texastimetravel.com/cities/san-augustine/"
+    "description": "Restored 1927 Classical Revival courthouse and the first governor’s statue; use the public square and confirm interior access with the county.",
+    "sourceUrl": "https://www.co.san-augustine.tx.us/page/sanaugustine.CourthouseRestoration",
+    "relatedGuideHref": "/destination/san-augustine-county-courthouse"
   },
   {
     "county": "san-augustine",
-    "name": "San Augustine Historic Homes and Churches Walk",
+    "name": "San Augustine Historic Downtown Walk",
     "category": "History & heritage",
-    "description": "Public street-level tour of early East Texas churches, houses and civic structures; many individual buildings remain private or have limited access.",
-    "sourceUrl": "https://texastimetravel.com/cities/san-augustine/"
+    "description": "Public sidewalks connect the Henderson statue, Augus Theatre and Hollis Building with markers for the earlier Houston and Anderson law-office sites. Historic interiors may be private or restricted.",
+    "sourceUrl": "https://www.cityofsanaugustinetx.gov/mainst",
+    "relatedGuideHref": "/destination/san-augustine"
   },
   {
     "county": "san-patricio",
