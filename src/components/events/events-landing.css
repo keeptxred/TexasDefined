@@ -91,7 +91,7 @@
 .ev-results { margin-top: 3rem; scroll-margin-top: 7rem; }
 .ev-results-head { align-items: flex-end; }
 .ev-results-count { color: var(--muted-foreground); font-size: .875rem; }
-.ev-results-list > li { border-bottom: 1px solid var(--border); }
+.ev-results-list > li, .ev-ticket-discovery-list > li { border-bottom: 1px solid var(--border); }
 .ev-result { padding: 1.75rem 0; }
 .ev-result-title { margin-top: .5rem; font-family: var(--font-family-display); font-size: 1.5rem; line-height: 1.25; }
 .ev-result-title a:hover, .ev-result-title .ev-event-title-button:hover { color: var(--primary); }
