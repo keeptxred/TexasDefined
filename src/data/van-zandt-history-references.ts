@@ -21,7 +21,7 @@ export const VAN_ZANDT_HISTORY_REFERENCES: Record<string, ReadonlyArray<{ label:
   'Grand Saline became Texas salt country': [salt, county],
   'Farming shaped most of the county': [county],
   'Reconstruction changed labor and politics': [county],
-  'Van: the 1929 oil discovery and 1930 railroad spur': [county, {label: 'Handbook of Texas — Van Field', url: 'https://www.tshaonline.org/handbook/entries/van-field'}, {label: 'City of Van — railway marker', url: 'https://www.vantx.gov/m/newsflash/home/detail/88'}, {label: 'American Oil & Gas Historical Society', url: 'https://aoghs.org/texas-petroleum-museums/'}],
+  'Van: the 1929 oil discovery and 1930 railroad spur': [county, {label: 'Handbook of Texas — Van Field', url: 'https://www.tshaonline.org/handbook/entries/van-field'}, {label: 'City of Van — railway marker', url: 'https://www.vantx.gov/m/newsflash/home/detail/88'}, {label: 'Texas Historical Commission — railroad spur marker research', url: 'https://www.thc.texas.gov/sites/default/files/2024-01/THC_Quarterly_HPD_Jan2024.pdf#page=41'}, {label: 'American Oil & Gas Historical Society', url: 'https://aoghs.org/texas-petroleum-museums/'}],
   'First Monday Trade Days gave Canton a second identity': [market],
   'First Monday also shows how rural traditions adapt': [market],
   "Lake Tawakoni changed the county's northwest corner": [tawakoni, county],

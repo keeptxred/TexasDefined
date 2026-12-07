@@ -25,3 +25,9 @@ Primary evidence: https://www.vantx.gov/2314/Van-Area-Oil-and-Historical-Museum 
 | County | Official Canton First Monday information | Market schedule and history | Separate market trip from Van’s independent opening hours, link county's other destinations. |
 
 All three guides preserve current operator authority and independent editorial judgment. The historic-sites hub now provides a directly rendered Van link; Canton and Wills Point provide reciprocal city and museum links.
+
+## Follow-up evidence — December 7
+
+- Census Bureau Vintage 2025 Texas workbook: Van city row 1144, estimates base 2,668, July 2025 2,993; retain 2,664 decennial count separately. Source: https://www2.census.gov/programs-surveys/popest/tables/2020-2025/cities/totals/SUB-IP-EST2025-POP-48.xlsx.
+- THC January 2024 History Programs Committee, marker Atlas 23540 (page 41): https://www.thc.texas.gov/sites/default/files/2024-01/THC_Quarterly_HPD_Jan2024.pdf#page=41. New exact chronology and warehouse loading dock, highway, abandonment and salvage evidence. The city museum page and today’s directory still conflict; both list 190 Redwood, dedication lists 200 VZCR 1501. City copyright notice reserves all content rights (https://www.vantx.gov/copyright); link actual site photographs rather than reuse without permission.
+- Same Turner archival photograph, exact 1000×644 pixel dimensions and attribution; WebP delivery compression 503,553 to 68,176 bytes. Not a museum photograph. Reciprocal museum comparison links to Kilgore. No operator confirmation or field CWV claim.

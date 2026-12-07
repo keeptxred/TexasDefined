@@ -31,11 +31,11 @@ export const vanAreaOilMuseumAuthority: Destination = {
     "lng": -95.66635
   },
   "hero": {
-    "src": "https://upload.wikimedia.org/wikipedia/commons/1/1a/In_the_East_Texas_Oil_Fields%2C_Turner%2C_Tex._in_Background_%287795790938%29.jpg",
+    "src": "/images/van-zandt-turner-oilfield-context.webp",
     "alt": "Historic oil-field scene near Turner in Van Zandt County; county oil history, not Van museum",
     "width": 1000,
     "height": 644,
-    "credit": "DeGolyer Library, Southern Methodist University · no known copyright restrictions · Turner, not Van museum"
+    "credit": "DeGolyer Library, Southern Methodist University · no known copyright restrictions · Turner, not Van museum · WebP delivery derivative"
   },
   "bestSeason": "Year-round during confirmed public hours; spring and fall pair well with outdoor Van parks.",
   "entryNote": "City museum page: Monday and Wednesday 1–4 p.m.; Saturday 10 a.m.–2 p.m. City directory lists Saturday only. Confirm at 903-216-1765; admission details not published.",
@@ -52,8 +52,8 @@ export const vanAreaOilMuseumAuthority: Destination = {
     "Before the boom, the settlement was known by several names, including Swindall. A post office was established in 1894. According to the Handbook of Texas, the name Van honored Vannie Tunnell and postmaster Henry Vance. The oil discovery in October 1929 transformed the town into a construction and commercial center. The Handbook describes dozens of new structures appearing within days; a community that had supported agriculture now needed lodging, roads, schools and services for workers and their families.",
     "Pure Oil began geophysical exploration in the area in 1927. The Texas Historical Commission's marker at Walnut and West Ohio streets records the Jarman No. 1 discovery well on W. T. Jarman's farm. The Handbook dates completion to October 13, 1929; the marker describes oil coming in early October 14. Both dates belong to the same discovery, not competing discoveries. The marker reports that Jarman No. 1 was the first of 591 wells in the Van field and that the field reached 500 million barrels of cumulative production in December 1985.",
     "The Van field has significance beyond the town's boom years. The Handbook identifies it as the earliest completely unitized petroleum field in Texas and the midcontinent. Unitization means that multiple leaseholders agree to develop and operate the reservoir as a coordinated field rather than each drilling and producing independently. This explains why Van is an important place to learn about conservation-oriented reservoir development as well as the rush for oil.",
-    "Rail transport was another consequence of the discovery. The city and county historical commission dedicated a state historical marker at the museum on May 10, 2025, commemorating a Texas & Pacific Railway spur from Grand Saline to Van. The route opened in July 1930 and made it easier to deliver heavy machinery to the field. Before the line, equipment had to be transferred from the Grand Saline railhead and moved on roads that could become difficult in wet weather. The dedication included a historical photo display; its continued availability has not been confirmed.",
-    "For families, the most useful questions are how drilling crews knew where to look, why a shared reservoir needed coordinated development, and how railway shipments changed construction speed. Older children can connect the museum with the discovery-well marker and compare what happened here to other Texas oil communities. The historical image on this guide shows the oil field near Turner in Van Zandt County, not Van or the museum; it illustrates county oil history. The museum and the East Texas Oil Museum at Kilgore are separate institutions that tell different local stories.",
+    "Rail transport was another consequence of the discovery. The city and county historical commission dedicated a state historical marker at the museum on May 10, 2025, commemorating a Texas & Pacific Railway spur from Grand Saline to Van. The Texas Historical Commission’s marker research dates the railway application to February 8, 1930 and the opening to July 10, 1930. Before the spur, machinery had to travel roughly ten miles from the Grand Saline railhead over unpaved roads, sometimes drawn by large mule teams. The line followed West Florida Street to the Pure Oil warehouse loading dock; its freight capacity supported oil operations and gave farmers access to more markets. The marker record dates the completion of the improved State Highway 110 in 1937, abandonment of the line in March 1962 and salvage removal of the tracks in 1980. The dedication included a historical photo display; its continued availability has not been confirmed.",
+    "For families, the most useful questions are how drilling crews knew where to look, why a shared reservoir needed coordinated development, and how railway shipments changed construction speed. Older children can connect the museum with the discovery-well marker and compare what happened here to other Texas oil communities. The historical image on this guide shows the oil field near Turner in Van Zandt County, not Van or the museum; it illustrates county oil history. The museum and the East Texas Oil Museum at Kilgore are separate institutions: Van interprets its own discovery, community and former warehouse, while Kilgore College’s museum recreates the early 1930s regional boom. Use the operator’s museum page for photographs of the actual Van site; its copyright notice reserves rights, so this guide does not reproduce them.",
     "Start with the City of Van's museum page before setting out. It gives 190 Redwood Street, Van, Texas 75790 and lists public hours on Mondays and Wednesdays from 1 to 4 p.m. and Saturdays from 10 a.m. to 2 p.m. The city's staff directory lists Saturday only. The 2025 marker announcement uses 200 VZCR 1501, about two miles west of downtown, for the museum site. These published differences are why we recommend calling 903-216-1765 for the current entrance, schedule and group arrangements rather than treating any map pin or weekday as guaranteed.",
     "The current city information does not establish a regular admission price, payment policy, detailed parking capacity, step-free access, accessible restrooms, photography permissions or an exhibit-by-exhibit list. Ask the museum directly if any matter to your visit. Allow about 45–75 minutes as an editorial planning estimate, longer if a group tour is available. Do not enter active oilfield property or assume historic industrial structures are open to climbing.",
     "Make this a half-day Van stop rather than driving straight through on Interstate 20. Consider the museum first, then the discovery-well marker and a separate outing at McMillan Park, where the city describes a lake, walking trail and nine-hole disc-golf course at 712 E. Main Street. The county guide connects the oil story to the salt industry in Grand Saline and railroad heritage in Wills Point. Farther east, Tyler and the Piney Woods offer a different kind of day trip, with their own park access and schedules.",
@@ -101,13 +101,20 @@ export const vanAreaOilMuseumAuthority: Destination = {
       {
         "href": "https://www.vantx.gov/m/newsflash/home/detail/88",
         "label": "2025 railroad-marker dedication"
+      },
+      {
+        "href": "https://www.thc.texas.gov/sites/default/files/2024-01/THC_Quarterly_HPD_Jan2024.pdf#page=41",
+        "label": "Texas Historical Commission — primary railroad marker research (Atlas 23540)"
       }
     ],
     "5": [
       {
         "href": "https://commons.wikimedia.org/wiki/File:In_the_East_Texas_Oil_Fields,_Turner,_Tex._in_Background_(7795790938).jpg",
         "label": "Historical Turner oil-field image: rights and context"
-      }
+      },
+      { "href": "/destination/east-texas-oil-museum-kilgore", "label": "Compare the East Texas Oil Museum in Kilgore" },
+      { "href": "https://www.vantx.gov/2314/Van-Area-Oil-and-Historical-Museum", "label": "Operator’s actual museum photographs" },
+      { "href": "https://www.vantx.gov/copyright", "label": "City photograph rights notice" }
     ],
     "6": [
       {
@@ -311,6 +318,11 @@ export const vanAreaOilMuseumAuthority: Destination = {
         "label": "City of Van — railroad marker dedication",
         "url": "https://www.vantx.gov/m/newsflash/home/detail/88",
         "scope": "2025 ceremony, railroad and alternate site address."
+      },
+      {
+        "label": "Texas Historical Commission — railroad spur marker research",
+        "url": "https://www.thc.texas.gov/sites/default/files/2024-01/THC_Quarterly_HPD_Jan2024.pdf#page=41",
+        "scope": "Application, July 10 opening, warehouse loading dock, highway, abandonment and track salvage chronology."
       },
       {
         "label": "City of Van — parks",
