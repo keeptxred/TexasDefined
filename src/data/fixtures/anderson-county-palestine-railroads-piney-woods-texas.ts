@@ -36,6 +36,16 @@ export const andersonCountyPalestineRailroadsPineyWoodsTexasArticle: Article = {
   ],
   featured: false,
   sources: [
+    { label: "Wikimedia Commons — Palestine Depot passenger car 40", url: "https://commons.wikimedia.org/wiki/File:Car_40_Texas_State_Railroad_2024.jpg" },
+    { label: "Creative Commons Attribution 4.0", url: "https://creativecommons.org/licenses/by/4.0/" },
+    { label: "Visit Palestine — 2027 Dogwood Trails", url: "https://www.visitpalestine.com/events/2027/89th-annual-dogwood-trails-celebration" },
+    { label: "Visit Palestine — 2027 Dogwood Festival", url: "https://www.visitpalestine.com/events/2026/89th-annual-dogwood-festival" },
+    { label: "NASA — public tour notice", url: "https://www.csbf.nasa.gov/contact.html" },
+    { label: "Handbook of Texas — Anderson County", url: "https://www.tshaonline.org/handbook/entries/anderson-county" },
+    { label: "Texas Historical Commission — Anderson County Courthouse", url: "https://atlas.thc.texas.gov/Details/5001008732" },
+    { label: "Visit Palestine — Davey Dogwood Park", url: "https://www.visitpalestine.com/business/davey-dogwood-park" },
+    { label: "Texas Parks and Wildlife — Gus Engeling WMA", url: "https://tpwd.texas.gov/huntwild/hunt/wma/find_a_wma/list/?id=10" },
+    { label: "NASA — Columbia Scientific Balloon Facility", url: "https://www.nasa.gov/scientificballoons/columbia-scientific-balloon-facility/" },
     { label: "Handbook of Texas — Fort Houston", url: "https://www.tshaonline.org/handbook/entries/fort-houston" },
     { label: "Texas Historical Commission — Fort Houston historical marker", url: "https://atlas.thc.texas.gov/Details/5001008753" },
     { label: "Handbook of Texas — Houston, Anderson County", url: "https://www.tshaonline.org/handbook/entries/houston-tx-anderson-county" },
@@ -46,6 +56,9 @@ export const andersonCountyPalestineRailroadsPineyWoodsTexasArticle: Article = {
   internalLinks: [
     { href: "/destination/palestine", label: "Palestine history and visitor guide", description: "Discover the frontier settlement, downtown rail districts and notable people associated with Palestine." },
     { href: "/article/texas-state-railroad-rusk-palestine-history-guide", label: "Texas State Railroad history and visitor guide", description: "Follow the 1880s Rusk prison ironworks through the 1909 Palestine rail connection, film trains and current freight operation." },
+    { href: "/destination/gus-engeling-wildlife-management-area", label: "Gus Engeling Wildlife Management Area", description: "Read access and permit guidance for the county’s wildlife-management area." },
+    { href: "/explore/painted-churches/palestine-sacred-heart-catholic-church", label: "Sacred Heart Catholic Church", description: "Documented mural, stained glass and worship-access restrictions in Palestine." },
+    { href: "/events?location=county%3Aanderson#calendar", label: "Anderson County event calendar", description: "Find source-qualified scheduled local activities." },
     { href: "/browse/counties", label: "Browse Texas counties", description: "Explore all 254 Texas county references and county guides." },
     { href: "/county/houston", label: "Explore Houston County", description: "Continue south toward Crockett, Mission Tejas country and the Piney Woods." },
     { href: "/county/cherokee", label: "Explore Cherokee County", description: "Head east toward Rusk, Jacksonville and the wooded heart of East Texas." },
@@ -95,6 +108,7 @@ export const andersonCountyPalestineRailroadsPineyWoodsTexasArticle: Article = {
     p("Anderson County's rail identity also survives through the heritage railroad operating between Palestine and Rusk. The line has roots in a state railroad built in the late nineteenth and early twentieth centuries to serve the state prison system and move timber and iron-related freight. Over time, the route outlived its original industrial purpose and became one of East Texas's best-known heritage rail experiences."),
     p("For visitors, the railroad provides more than nostalgia. The route crosses the wooded landscape that shaped the county's economy and visually connects transportation history with the Piney Woods environment. It is one of the clearest places in Texas to see how rail technology, state institutions, timber and tourism can occupy the same corridor across different eras."),
 
+    {type: "image", image: {src: "https://commons.wikimedia.org/wiki/Special:Redirect/file/Car%2040%20Texas%20State%20Railroad%202024.jpg?width=1280", alt: "Texas State Railroad passenger car 40 at Palestine Depot in March 2024", width: 3556, height: 2000, credit: "Larry D. Moore · CC BY 4.0 · Wikimedia Commons · resized for web"}, caption: "Passenger car 40 at Palestine Depot in March 2024. This documentary photograph does not guarantee current car assignments."},
     h("Timber became a major East Texas industry"),
     p("Forests have always been one of Anderson County's defining resources. Pine and hardwood timber supported sawmills, construction and fuel use in the nineteenth century, and commercial logging expanded as railroads made it practical to move lumber longer distances. Timber work connected Anderson County to the larger East Texas lumber belt stretching toward the Sabine River."),
     p("The industry changed over time as heavily cut forests regrew, management practices improved and large-scale forestry became more systematic. Modern timber production is less visible than an old steam sawmill, but managed woods still shape rural land ownership, wildlife habitat and the appearance of the county. The pine stands along county roads are part of an economic landscape as well as a natural one."),
@@ -103,8 +117,8 @@ export const andersonCountyPalestineRailroadsPineyWoodsTexasArticle: Article = {
     p("Elkhart, south of Palestine, developed as an agricultural and transportation community and remains one of Anderson County's principal towns. Its position along U.S. 287 and the rail corridor links it directly to Palestine while giving it a distinct local identity. The surrounding countryside reflects the county's mixed land use: cattle, hay, timber and rural residences all share the same road network."),
     p("The town also serves as a reminder that county life is not concentrated entirely in the seat. Schools, churches, volunteer organizations, local businesses and family networks in Elkhart and other smaller communities form an important part of Anderson County's civic structure. County government may be centered in Palestine, but community identity remains distributed."),
 
-    h("Frankston anchors the county's northwestern corner"),
-    p("Frankston lies near the northwestern edge of Anderson County and is closely tied to lake country and the highway corridor toward Tyler. Its location near Lake Palestine has given the area a recreational and residential character distinct from the more heavily wooded southeastern county. Fishing, boating and lake-oriented property have added another layer to the county's economy."),
+    h("Frankston anchors the county's northeastern corner"),
+    p("Frankston lies near the northeastern edge of Anderson County and is closely tied to lake country and the highway corridor toward Tyler. Its location near Lake Palestine has given the area a recreational and residential character distinct from the more heavily wooded southeastern county. Fishing, boating and lake-oriented property have added another layer to the county's economy."),
     p("Frankston's position also illustrates how county boundaries can be less important in everyday life than road networks. Residents may travel toward Tyler, Jacksonville or Palestine depending on work, shopping, health care and school needs. Anderson County therefore functions as part of a broader East Texas web rather than as an isolated administrative island."),
 
     h("Neches and rural communities preserve the small-town pattern"),
@@ -119,6 +133,8 @@ export const andersonCountyPalestineRailroadsPineyWoodsTexasArticle: Article = {
     p("Twentieth-century Anderson County developed an economy broader than cotton, timber and railroads. Manufacturing, food processing, construction, government employment, health care and retail became important. Palestine also benefits from its role as a regional service center for surrounding rural communities."),
     p("State institutions and correctional facilities have also contributed significant employment in the county. That public-sector presence, combined with transportation, health care, schools and private industry, gives Anderson County a more diversified employment base than a casual drive through rural pasture and forest might imply."),
 
+    h("From rail transport to high-altitude science"),
+    p("NASA’s Columbia Scientific Balloon Facility in Palestine supports research balloon flights, tracking and payload recovery. The facility at 1510 FM 3224 has controlled access: its March 2026 public-tour notice requires pre-registration and adult identification to verify U.S. citizenship. Consult the current notice before arranging a tour; launches are not guaranteed."),
     h("Highways replaced some railroad functions but preserved Palestine's crossroads role"),
     p("As automobile and truck travel expanded, highways replaced passenger rail and local freight service for many everyday trips. U.S. 79, U.S. 84 and U.S. 287 connect Palestine with Jacksonville, Rusk, Crockett, Fairfield and other regional centers. Those routes kept Palestine in the transportation business even as the form of transportation changed."),
     p("The modern county is therefore still organized around movement. Trucks serve industry and agriculture, commuters move between towns, visitors arrive for heritage tourism and outdoor recreation, and regional services draw people into Palestine. The old railroad map and the modern highway map are different, but both explain why the county seat remains economically important."),
@@ -127,8 +143,9 @@ export const andersonCountyPalestineRailroadsPineyWoodsTexasArticle: Article = {
     p("Palestine is known for a substantial collection of historic architecture, including homes, churches, commercial buildings and civic structures from the railroad era. Preservation gives visitors a way to see the wealth and confidence created when railroads and agriculture made the city a major East Texas center."),
     p("Local culture also reflects the surrounding countryside. Hunting, fishing, high school sports, church life, fairs, holiday events, barbecue, family land and outdoor traditions connect Palestine to smaller communities across the county. The combination of railroad-city architecture and rural East Texas customs gives Anderson County an identity that is both urban and deeply local."),
 
+    p("Davey Dogwood Park at 900 N Link Street is county-maintained. Visit Palestine lists the 89th Dogwood Trails Celebration for March 19–April 4, 2027, with the downtown festival March 19–20. These are scheduled event dates, not a promise of peak blooms. The Gus Engeling Wildlife Management Area northwest of Palestine is a separate TPWD-managed site: consult the agency for registration, permit and hunt-closure rules before visiting."),
     h("Outdoor recreation follows forests, creeks and lakes"),
-    p("Anderson County does not depend on one marquee natural attraction. Instead, outdoor life is spread across private timberland, public-access waters, creeks, ponds, hunting leases and nearby reservoirs. Lake Palestine near the county's northwestern side is an important regional fishing and boating destination, while the Trinity River system shapes the western side of the county."),
+    p("Anderson County does not depend on one marquee natural attraction. Instead, outdoor life is spread across private timberland, public-access waters, creeks, ponds, hunting leases and nearby reservoirs. Lake Palestine near the county's northeastern side is an important regional fishing and boating destination, while the Trinity River system shapes the western side of the county."),
     p("The county's wooded terrain supports deer, turkey and other wildlife, and seasonal color gives rural drives a different character from the open prairie counties farther west. Visitors who know Anderson County only from the courthouse square miss much of its identity; the transition from Palestine's historic streets to forest roads and water is central to the place."),
 
     h("Anderson County connects several East Texas regions"),
@@ -137,7 +154,7 @@ export const andersonCountyPalestineRailroadsPineyWoodsTexasArticle: Article = {
 
     h("How to explore Anderson County"),
     p("Begin in central Palestine at the Anderson County Courthouse. Walk the surrounding historic streets and pay attention to the scale of the city's older commercial and residential buildings; they make more sense once Palestine is understood as both a county seat and a railroad center. From there, follow the city's railroad heritage before driving beyond the urban core."),
-    p("A longer visit should include the heritage railroad corridor toward Rusk, a drive south toward Elkhart, and time on the quieter farm-to-market roads where pine woods, pasture and creek bottoms dominate the view. The northwestern route toward Frankston adds lake country, while roads toward Neches and Cherokee County show how quickly the landscape becomes more heavily wooded."),
+    p("A longer visit should include the heritage railroad corridor toward Rusk, a drive south toward Elkhart, and time on the quieter farm-to-market roads where pine woods, pasture and creek bottoms dominate the view. The northeastern route toward Frankston adds lake country, while roads toward Neches and Cherokee County show how quickly the landscape becomes more heavily wooded."),
 
     h("Why Anderson County matters"),
     p("Anderson County tells several Texas stories at once. Its creation in 1846 illustrates why local access to courts and records drove county formation. Its Caddo history reminds visitors that the region's human story began long before statehood. Agriculture and slavery connect it to the nineteenth-century South, while emancipation and Black community building shaped the county after the Civil War."),

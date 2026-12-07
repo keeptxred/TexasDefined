@@ -49,7 +49,7 @@ const related = [
   "/event/polar-express-palestine",
   "/article/texas-railroads-town-growth-explained",
   "/article/texas-historic-travel-transportation-guide",
-  "/explore/piney-woods",
+  "/explore/region/piney-woods",
   "/destination/texas-state-capitol",
 ];
 

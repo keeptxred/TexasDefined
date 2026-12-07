@@ -25,6 +25,16 @@ export const andersonCountyPalestineRailroadsDogwoodsEastTexasArticle: Article =
   tags: ["Anderson County", "Palestine Texas", "Texas State Railroad", "Dogwood Trails", "Neches River", "Trinity River", "East Texas", "Texas counties"],
   featured: false,
   sources: [
+    {label: "Wikimedia Commons — passenger car 40, March 2024", url: "https://commons.wikimedia.org/wiki/File:Car_40_Texas_State_Railroad_2024.jpg"},
+    {label: "Creative Commons Attribution 4.0 license", url: "https://creativecommons.org/licenses/by/4.0/"},
+    { label: "Handbook of Texas — Anderson County", url: "https://www.tshaonline.org/handbook/entries/anderson-county" },
+    { label: "Texas Historical Commission — Anderson County Courthouse historical marker", url: "https://atlas.thc.texas.gov/Details/5001008732" },
+    { label: "Visit Palestine — Davey Dogwood Park", url: "https://www.visitpalestine.com/business/davey-dogwood-park" },
+    { label: "Visit Palestine — 2027 Dogwood Trails Celebration", url: "https://www.visitpalestine.com/events/2027/89th-annual-dogwood-trails-celebration" },
+    { label: "Texas Parks and Wildlife — Gus Engeling WMA", url: "https://tpwd.texas.gov/huntwild/hunt/wma/find_a_wma/list/?id=10" },
+    { label: "NASA — Columbia Scientific Balloon Facility", url: "https://www.nasa.gov/scientificballoons/columbia-scientific-balloon-facility/" },
+    { label: "NASA — visitor access and security", url: "https://www.csbf.nasa.gov/contact.html" },
+    { label: "Visit Palestine — Main Street District", url: "https://www.visitpalestine.com/mainstreet" },
     { label: "Handbook of Texas — Fort Houston", url: "https://www.tshaonline.org/handbook/entries/fort-houston" },
     { label: "Texas Historical Commission — Fort Houston historical marker", url: "https://atlas.thc.texas.gov/Details/5001008753" },
     { label: "Handbook of Texas — Houston, Anderson County", url: "https://www.tshaonline.org/handbook/entries/houston-tx-anderson-county" },
@@ -42,6 +52,9 @@ export const andersonCountyPalestineRailroadsDogwoodsEastTexasArticle: Article =
   internalLinks: [
     { href: "/destination/palestine", label: "Palestine history and visitor guide", description: "Explore Fort Houston, the two railroad-era commercial districts and notable people connected with the city." },
     { href: "/article/texas-state-railroad-rusk-palestine-history-guide", label: "Texas State Railroad and the Rusk prison", description: "Why prison ironworks, 1909 track construction and modern freight explain the Palestine heritage railroad." },
+    { href: "/destination/gus-engeling-wildlife-management-area", label: "Gus Engeling Wildlife Management Area", description: "Check habitat, managed access and current TPWD rules." },
+    { href: "/explore/painted-churches/palestine-sacred-heart-catholic-church", label: "Sacred Heart Catholic Church in Palestine", description: "Explore a specific historic architectural landmark." },
+    { href: "/events?location=county%3Aanderson#calendar", label: "Anderson County event calendar", description: "See source-qualified scheduled local events." },
     { href: "/browse/counties", label: "Browse Texas counties", description: "Explore all 254 Texas county references and county guides." },
     { href: "/county/cherokee", label: "Explore Cherokee County", description: "Follow the Texas State Railroad east toward Rusk and the Piney Woods." },
     { href: "/county/henderson", label: "Explore Henderson County", description: "Continue north toward Athens and the upper Neches country." },
@@ -71,7 +84,7 @@ export const andersonCountyPalestineRailroadsDogwoodsEastTexasArticle: Article =
     p("The name Palestine came from Palestine, Illinois, the former home of members of the Parker family involved in the county's early settlement. The first county court met in 1846, and the new seat quickly accumulated the courthouse, businesses, churches and homes expected of a nineteenth-century Texas county capital."),
 
     h("The courthouse square became Palestine's anchor"),
-    p("Anderson County's present courthouse is the fourth to serve the county. Earlier structures reflected the growth of local government, and the third courthouse was destroyed by fire in 1913. The current Beaux-Arts courthouse was completed in 1914 from plans by the Austin firm of Charles Page and Brother."),
+    p("Anderson County's present courthouse is the fourth to serve the county. Earlier structures reflected the growth of local government, and the third courthouse was destroyed by fire in 1913. The current Classical Revival courthouse was completed in 1914 from plans by the Austin firm of Charles Page and Brother. The Texas Historical Commission marker identifies the dedication as December 20, 1914."),
     p("Its Ionic columns, prominent dome and Justice figure make it one of the most recognizable civic buildings in East Texas. The courthouse remains in active public use, so the square is not simply a preserved historic setting. It is still the governmental center of Anderson County, surrounded by the layered commercial fabric of Palestine."),
 
     h("Cotton, slavery and emancipation shaped the nineteenth century"),
@@ -79,7 +92,7 @@ export const andersonCountyPalestineRailroadsDogwoodsEastTexasArticle: Article =
     p("Emancipation transformed legal status but did not erase economic inequality. Freed families built churches, schools, neighborhoods and businesses while many Black farmers worked under tenancy and sharecropping arrangements. By 1870 Black residents made up nearly half of Anderson County's population, a reminder of how central African American history is to the county's story."),
 
     h("Railroads transformed Palestine"),
-    p("The decisive change in late-nineteenth-century Anderson County came with railroads. In July 1872 the International Railroad arrived, followed that December by the Houston and Great Northern. Their merger formed the International & Great Northern. Its offices and shops anchored a separate New Town commercial district while the courthouse remained the center of Old Town. Machine shops, repair work and administrative offices created hundreds of jobs and helped the city grow rapidly."),
+    p("The decisive change in late-nineteenth-century Anderson County came with railroads. In July 1872 the International Railroad arrived, followed that December by the Houston and Great Northern. Their merger formed the International & Great Northern. Its offices and shops anchored a separate New Town commercial district while the courthouse remained the center of Old Town. The Handbook of Texas documents a $150,000 local bond incentive in 1875 to secure railroad offices and shops, with more than 300 railroad jobs. County population rose from 9,229 in 1870 to 17,395 in 1880. This is why the railway mattered to the county beyond the passenger station."),
     p("Palestine became a rail junction with connections toward Houston, Galveston, Laredo and North Texas. The railroad brought skilled workers, merchants, passengers and capital. It also left a physical legacy of tracks, industrial areas, depots and neighborhoods that still distinguishes Palestine from many East Texas county seats of similar size."),
 
     p("For deeper context, the present 25-mile visitor railroad began as prison-related industrial track near Rusk in the 1880s. Workers at the East Texas Penitentiary made iron elements for the Texas Capitol before the line reached Palestine in 1909. The former prison later became Rusk State Hospital, while the heritage excursion train and Texas & Eastern's freight interchange with Union Pacific now tell different sides of the same transportation story. See the linked dedicated railroad guide and the Texas State Library's original prison records."),
@@ -87,17 +100,21 @@ export const andersonCountyPalestineRailroadsDogwoodsEastTexasArticle: Article =
     p("One of the county's best-known visitor experiences is the Texas State Railroad, whose route links Palestine with Rusk in neighboring Cherokee County. The historic railroad landscape turns a major chapter of East Texas history into something visitors can experience directly rather than only read about."),
     p("The route also makes geographic sense as an Anderson County attraction. It crosses the wooded terrain that made rail construction so important to the region and connects two county seats with deep nineteenth-century histories. For travelers building an East Texas itinerary, Palestine and Rusk form a natural pair."),
 
+    {type: "image", image: {src: "https://commons.wikimedia.org/wiki/Special:Redirect/file/Car%2040%20Texas%20State%20Railroad%202024.jpg?width=1280", alt: "Texas State Railroad passenger car 40 at Palestine Depot in March 2024", width: 3556, height: 2000, credit: "Larry D. Moore · CC BY 4.0 · Wikimedia Commons · resized for web"}, caption: "Passenger car 40 at Palestine Depot, photographed March 22, 2024. The photograph documents the location and rolling stock, not a guarantee of current car assignments."},
+
     h("Palestine’s contributions to sport, music and military service"),
     p("The county seat helped shape the career of Palestine High School athlete Adrian Peterson, later the NFL’s 2012 MVP. The musicians behind Whiskey Myers trace their early roots to Palestine, and Blacktop Mojo formed in the city in 2012. U.S. Air Force Captain Steven L. Bennett was born in Palestine in 1946 and received the Medal of Honor posthumously for his actions in Vietnam on June 29, 1972. The linked Palestine visitor guide provides deeper context and source references."),
 
     h("Dogwoods give Palestine a different identity each spring"),
     p("Palestine is famous across Texas for spring dogwood blooms. Wooded drives and local parks take on white blossoms as winter gives way to spring, and the seasonal Dogwood Trails tradition has become part of the city's public identity."),
-    p("The appeal is more than a festival calendar entry. Dogwoods express something fundamental about Anderson County's landscape: this is a place where the woods remain close to town. Historic streets, rail heritage and civic architecture sit only minutes from forested roads and creek bottoms."),
+    p("Davey Dogwood Park at 900 N Link Street is maintained by Anderson County. The visitor office traces the dogwood touring tradition to 1938, with woodland routes established in 1941. Its posted 2027 celebration dates are March 19–April 4; bloom timing remains weather-dependent. The appeal is more than a festival calendar entry. Dogwoods express something fundamental about Anderson County's landscape: this is a place where the woods remain close to town. Historic streets, rail heritage and civic architecture sit only minutes from forested roads and creek bottoms."),
 
     h("Oil diversified the local economy"),
-    p("Oil discoveries beginning in the late 1920s added another layer to Anderson County's economy. Production around the county supported drilling, servicing and supply businesses, giving Palestine an energy role alongside its railroad and agricultural functions."),
+    p("According to the Handbook of Texas county history, early exploration preceded the first commercial success: the Humble-Lizzie Smith No. 1 well in January 1928. The resulting oil activity added another layer to Anderson County's economy. Production around the county supported drilling, servicing and supply businesses, giving Palestine an energy role alongside its railroad and agricultural functions."),
     p("Oil did not erase older industries. Cattle, hay, vegetables, timber and other agricultural products continued to matter, and the county retained large areas of pasture and woodland. The result is a mixed economy more typical of inland East Texas than the refinery-dominated Gulf Coast."),
 
+    h("From rail transport to high-altitude science"),
+    p("NASA’s Columbia Scientific Balloon Facility at Palestine supports scientific balloon flights, tracking and payload recovery. Its research mission is a distinct modern chapter in the county’s transportation and technology history. The facility at 1510 FM 3224 has controlled access, and visitors must follow the current published tour notice and pre-registration requirements. Neither launch viewing nor a walk-in tour is guaranteed."),
     h("Elkhart and Frankston anchor different corners"),
     p("Elkhart lies south of Palestine along U.S. 287 and has long served surrounding farms, ranches and timber country. Its location on a major north-south route gives it a continuing connection to Palestine while preserving a distinct small-town identity."),
     p("Frankston sits near the county's northeastern edge and connects Anderson County with the upper Neches and lake country farther north. Its position illustrates how county boundaries rarely define daily life neatly; residents routinely look toward neighboring counties for work, shopping, recreation and regional services."),
