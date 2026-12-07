@@ -1,0 +1,47 @@
+import assert from 'node:assert/strict';
+import { createRequire } from 'node:module';
+import { mkdir, writeFile } from 'node:fs/promises';
+const require = createRequire(import.meta.url);
+const { chromium } = require('/tmp/texasdefined-van-authority-qa/node_modules/playwright-core');
+const axe = require('/tmp/texasdefined-van-authority-qa/node_modules/axe-core');
+const origin = (process.env.PRODUCTION_ORIGIN || 'https://texasdefined.com').replace(/\/$/, '');
+const routes = ['/city/van','/destination/van-area-oil-and-historical-museum','/county/van-zandt'];
+const expected = ['Van, Texas','Van Area Oil and Historical Museum','Van Zandt County'];
+const required = ['Van, Texas: common visitor questions','warehouse','Van Zandt County at a glance'];
+const output = '.artifacts/van-browser';
+await mkdir(output,{recursive:true});
+const report = [];
+const browser = await chromium.launch({executablePath:process.env.CHROME_BIN,headless:true,args:['--no-sandbox']});
+try {
+  for (const [index,path] of routes.entries()) for(const width of [320,390,1440]) {
+    const page=await browser.newPage({viewport:{width,height:900},deviceScaleFactor:1,isMobile:width<768,hasTouch:width<768});
+    const record={path,width,errors:[]};
+    const file=output+'/'+path.split('/').at(-1)+'-'+width;
+    try {
+      const response=await page.goto(origin+path,{waitUntil:'domcontentloaded',timeout:45000});assert.equal(response.status(),200);
+      await page.locator('h1').waitFor();
+      await page.waitForFunction(text=>document.body.innerText.toLowerCase().includes(text.toLowerCase()),required[index],{timeout:30000});
+      await page.waitForTimeout(2000);
+      assert.equal(await page.locator('h1').count(),1);
+      assert.equal((await page.locator('h1').textContent()).trim(),expected[index]);
+      assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'),origin+path);
+      const rendered=await page.evaluate(()=>({width:document.documentElement.clientWidth,scrollWidth:document.documentElement.scrollWidth,robots:document.querySelector('meta[name="robots"]')?.content||'',disclosed:!!document.querySelector('a[rel*="sponsored"]'),links:[...document.querySelectorAll('main a[href]')].map(x=>x.getAttribute('href')),stay:[...document.querySelectorAll('[data-stay-nearby-slot]')].length,sections:[...document.querySelectorAll('.td-stay-nearby')].length}));
+      record.rendered=rendered;
+      assert.ok(!rendered.robots.includes('noindex'));
+      assert.ok(rendered.scrollWidth<=rendered.width+2,'horizontal page overflow');
+      for(const target of routes.filter(x=>x!==path))assert.ok(rendered.links.includes(target),'missing direct reciprocal link '+target);
+      assert.ok(rendered.sections<=1,'duplicate stay-nearby surfaces');
+      if(index!==2)assert.equal(rendered.stay,1,'single contextual affiliate slot');
+      await page.keyboard.press('Tab');
+      record.keyboard=await page.evaluate(()=>({tag:document.activeElement?.tagName,visible:!!document.activeElement?.getClientRects().length}));
+      assert.ok(record.keyboard.visible,'first keyboard focus not visible');
+      await page.addScriptTag({content:axe.source});
+      record.accessibility=await page.evaluate(async()=>{const result=await window.axe.run(document.querySelector('main')||document.body,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21aa']}});return result.violations.map(v=>({id:v.id,impact:v.impact,nodes:v.nodes.map(n=>n.target)}));});
+      assert.ok(!record.accessibility.some(x=>['critical','serious'].includes(x.impact)),'serious or critical accessibility violation');
+    } catch(e){record.errors.push(e.message);}
+    try{await page.screenshot({path:file+'.png',fullPage:true,timeout:20000});}catch(e){record.errors.push('screenshot: '+e.message);}
+    report.push(record);await page.close();
+  }
+}finally{await browser.close();await writeFile(output+'/report.json',JSON.stringify(report,null,2));}
+for(const row of report)console.log(row.path,row.width,row.errors.length?row.errors:'PASS');
+assert.ok(report.every(r=>r.errors.length===0),'Van browser acceptance failed; inspect report and screenshots');

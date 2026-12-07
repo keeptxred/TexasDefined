@@ -817,6 +817,7 @@ function DestinationPage() {
         </section>
         {/* Keep this contextual hotel module with the visitor planning information;
             without a dedicated slot both commercial layers fall to the guide footer. */}
+        {destination.slug === "van-area-oil-and-historical-museum" && <div data-stay-nearby-slot aria-label="Optional hotel planning for a Van museum visit" />}
         {destination.slug === "fort-mckavett" && <div data-stay-nearby-slot aria-label="Places to stay when visiting Fort McKavett" />}
         {authoritySourceLinks.length > 0 && destination.slug !== "magoffin-home" && !isReviewedAttraction && destination.slug !== "mount-bonnell" && <section aria-labelledby="destination-research-sources" className="mt-10 border-t border-border pt-8">
           <p className="eyebrow text-primary">{documentaryPhotoSource ? "Evidence and photo credits" : "Evidence and citations"}</p>

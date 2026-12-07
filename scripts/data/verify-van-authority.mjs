@@ -64,6 +64,8 @@ await Promise.all([
     if(i===1){assert.match(t,/Jarman/i);assert.match(t,/903-216-1765/);assert.match(t,/warehouse/i);assert.match(t,/miniature pump/i);assert.ok(html.includes(paths[0]));assert.ok(html.includes(paths[2]));}
     if(i===2){assert.ok(html.includes(paths[0]));assert.ok(html.includes(paths[1]));}
   })),
+  verify('Historic sites inbound link',async()=>{const html=await fetchText(origin+'/explore/historic-sites');assert.ok(html.includes('href="'+paths[1]+'"'));}),
+  ...['/destination/canton','/destination/wills-point-depot-museum'].map(path=>verify(path+' reciprocal Van link',async()=>{const html=await fetchText(origin+path);assert.ok(html.includes('href="'+paths[0]+'"')); assert.ok(html.includes('href="'+paths[1]+'"'));})),
   verify('primary sitemap city',async()=>{assert.ok((await fetchText(origin+'/sitemap.xml')).includes('<loc>'+origin+paths[0]+'</loc>'));}),
   verify('Explore sitemap museum',async()=>{assert.ok((await fetchText(origin+'/sitemap-explore.xml')).includes('<loc>'+origin+paths[1]+'</loc>'));})
 ]);

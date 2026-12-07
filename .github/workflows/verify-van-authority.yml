@@ -6,6 +6,7 @@ on:
       - 'src/data/van-area-oil-museum-authority.ts'
       - 'scripts/data/verify-van-authority.mjs'
       - '.github/workflows/verify-van-authority.yml'
+      - 'scripts/ci/verify-van-authority-browser.mjs'
   workflow_dispatch:
   schedule:
     - cron: '15 13 6 * *'
@@ -18,7 +19,7 @@ concurrency:
 jobs:
   verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -29,12 +30,24 @@ jobs:
       - name: Verify live canonicals, official visitor sources and quarterly due dates
         if: github.event_name != 'pull_request'
         run: node scripts/data/verify-van-authority.mjs --live
+      - name: Install isolated Chrome and accessibility tools
+        if: github.event_name != 'pull_request'
+        run: |
+          CHROME_BIN="$(command -v google-chrome || command -v chromium || command -v chromium-browser)"
+          test -n "$CHROME_BIN"
+          echo "CHROME_BIN=$CHROME_BIN" >> "$GITHUB_ENV"
+          npm install --prefix /tmp/texasdefined-van-authority-qa --no-save --no-package-lock --ignore-scripts playwright-core@1.56.1 axe-core@4.10.3
+      - name: Verify three live guides at 320, 390 and 1440px
+        if: github.event_name != 'pull_request'
+        run: node scripts/ci/verify-van-authority-browser.mjs
       - name: Preserve source and production evidence
         if: always() && github.event_name != 'pull_request'
         uses: actions/upload-artifact@v4
         with:
           name: van-authority-review-${{ github.run_id }}
-          path: .artifacts/van-authority-review.json
+          path: |
+            .artifacts/van-authority-review.json
+            .artifacts/van-browser/
           if-no-files-found: warn
       - name: Open a bounded editorial review issue once on drift or quarterly due date
         if: failure() && github.event_name != 'pull_request'
@@ -43,5 +56,5 @@ jobs:
         run: |
           title='Van city and oil museum authority source review'
           if ! gh issue list --state open --search "$title in:title" --json title --jq '.[].title' | grep -Fxq "$title"; then
-            gh issue create --title "$title" --body "Review the two Van authority guides, reconcile official visitor details, confirm primary and Explore sitemap parity and correct any failed checks. Evidence: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}. Do not advance review dates solely from HTTP success."
+            gh issue create --title "$title" --body "Review the three Van authority guides, reconcile official visitor details, confirm primary and Explore sitemap parity and correct any failed checks. Evidence: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}. Do not advance review dates solely from HTTP success."
           fi

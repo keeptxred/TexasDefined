@@ -223,6 +223,7 @@ export function EntityDepthSections({ entity, related }: { entity: TexasEntityRe
             <div className="mt-4 grid gap-4 sm:grid-cols-3">
               {cityProfile.tripPlanning.stayAreas.map((item) => <article key={item.title} className="border border-border p-5"><strong className="font-display text-xl leading-tight">{item.title}</strong><p className="mt-2 text-sm leading-6 text-muted-foreground">{item.summary}</p></article>)}
             </div>
+            {entity.slug === "van" && <div data-stay-nearby-slot aria-label="Optional hotel planning for Van" />}
           </div>
           <div>
             <h3 className="font-display text-2xl">Free things to do</h3>
