@@ -43,7 +43,7 @@ export const museumAuthorityDossiers: Record<string, MuseumAuthorityDossier> = {
     visitorStrategy: "Call 903-216-1765 before departure: the city museum page and directory disagree on weekday hours, and city sources give different entrances. Allow 45–75 minutes as an editorial estimate. Admission, current exhibits, payment, photography and food service require direct confirmation; plan dining separately.",
     accessibility: "The public sources reviewed do not establish step-free access, accessible parking or restrooms, seating, service animal policy or sensory accommodations. Call before traveling and describe your specific needs; do not assume the warehouse or outdoor industrial structures are fully accessible.",
     familiesAndGroups: "For younger visitors, use a simple question about what oil crews needed to bring to Van; older children can compare rail freight with trucks and understand shared reservoir development. Verify group arrangements, duration and hands-on policies with the operator; do not climb industrial structures.",
-    researchValue: "Compare the Handbook of Texas account of completion on October 13, 1929 with the marker account of early October 14 production. The 2025 railway dedication documents the July 1930 spur. The historical district guide records equipment and everyday objects, linking industrial and social history.",
+    researchValue: "Compare the Handbook of Texas account of completion on October 13, 1929 with the marker account of early October 14 production. The 2025 railway dedication and state marker research document the July 10, 1930 opening, warehouse loading dock and decline of the railroad through March 1962 abandonment. The historical district guide records equipment and everyday objects, linking industrial and social history.",
     exhibits: [
       {
         heading: "The Pure Oil equipment warehouse",
@@ -101,6 +101,11 @@ export const museumAuthorityDossiers: Record<string, MuseumAuthorityDossier> = {
         use: "Alternative address and 1930 rail chronology."
       },
       {
+        label: "Texas Historical Commission — railroad spur marker research",
+        url: "https://www.thc.texas.gov/sites/default/files/2024-01/THC_Quarterly_HPD_Jan2024.pdf#page=41",
+        use: "July 10, 1930 opening, warehouse loading dock, highway improvements, 1962 abandonment and 1980 salvage."
+      },
+      {
         label: "American Oil & Gas Historical Society",
         url: "https://aoghs.org/texas-petroleum-museums/",
         use: "Warehouse and derrick history."
@@ -136,7 +141,8 @@ export const museumAuthorityDossiers: Record<string, MuseumAuthorityDossier> = {
         label: "Canton visitor guide",
         href: "/destination/canton",
         reason: "Compare the county seat and market with Van's industrial heritage."
-      }
+      },
+      { label: "East Texas Oil Museum (Kilgore)", href: "/destination/east-texas-oil-museum-kilgore", reason: "Compare Van's local field and warehouse with the separate Kilgore College regional boomtown interpretation." }
     ],
   },
   "red-river-valley-museum-vernon": {
@@ -1252,6 +1258,7 @@ export const museumAuthorityDossiers: Record<string, MuseumAuthorityDossier> = {
     connections: [
       { label: "Gregg County", href: "/county/gregg", reason: "Connect the East Texas Oil Field to Kilgore and the county's economy." },
       { label: "Texas Broadcast Museum", href: "/destination/texas-broadcast-museum-kilgore", reason: "Compare separate technological histories in Kilgore; admission and schedules are independent." },
+      { label: "Van Area Oil and Historical Museum", href: "/destination/van-area-oil-and-historical-museum", reason: "Compare the earlier October 1929 Van discovery and local warehouse museum with Kilgore's regional 1930s boomtown exhibits." },
       { label: "Texas museum directory", href: "/explore/museums", reason: "Compare industrial, history and technology museum options across Texas." }
     ],
   },

@@ -32,7 +32,12 @@ try {
       for(const target of routes.filter(x=>x!==path))assert.ok(rendered.links.includes(target),'missing direct reciprocal link '+target);
       assert.ok(rendered.sections<=1,'duplicate stay-nearby surfaces');
       if(index!==2)assert.equal(rendered.stay,1,'single contextual affiliate slot');
-      if(index===1)assert.equal(await page.getByRole('heading',{name:'Common visitor questions',exact:true}).count(),0,'museum dossier owns visitor questions');
+      if(index===1){
+        assert.equal(await page.getByRole('heading',{name:'Common visitor questions',exact:true}).count(),0,'museum dossier owns visitor questions');
+        const archival=page.getByRole('img',{name:/Historic oil-field scene near Turner/});
+        assert.equal(await archival.getAttribute('src'),'/images/van-zandt-turner-oilfield-context.webp');
+        await page.waitForFunction(()=>[...document.images].some(i=>i.alt.includes('Historic oil-field scene near Turner')&&i.complete&&i.naturalWidth===1000),undefined,{timeout:15000});
+      }
       if(index===0){
         assert.equal(await page.getByRole('heading',{name:'Where is Van?',exact:true}).count(),0,'city answer section owns location questions');
         const photo=page.getByRole('img',{name:/Panoramic photograph of downtown Van/});

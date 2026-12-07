@@ -2,6 +2,7 @@ import type { CityAuthorityProfile } from './city-authority-profiles';
 
 export const vanCityAuthorityProfile: CityAuthorityProfile = {
   "population2020": 2664,
+  "populationEstimate": { "value": 2993, "year": 2025, "asOf": "July 1, 2025" },
   "censusUrl": "https://tigerweb.geo.census.gov/tigerwebmain/Files/acs26/tigerweb_acs26_incplace_2020_tab20_tx.html",
   "jurisdiction": {
     "primaryCounty": "Van Zandt County",
@@ -205,6 +206,11 @@ export const vanCityAuthorityProfile: CityAuthorityProfile = {
       ]
     },
     {
+      "title": "Population and growth",
+      "summary": "The Census Bureau counted 2,664 residents on April 1, 2020. Its Vintage 2025 annual estimates report 2,993 on July 1, 2025; the estimate is not a new census count and may be revised. The series uses a distinct April 2020 estimates base of 2,668.",
+      "links": [{ "label": "U.S. Census Bureau — Vintage 2025 Texas incorporated-place population table, Van city row", "href": "https://www2.census.gov/programs-surveys/popest/tables/2020-2025/cities/totals/SUB-IP-EST2025-POP-48.xlsx" }]
+    },
+    {
       "title": "Transportation, schools and city services",
       "summary": "City Hall is at 310 Chestnut Street. Municipal services, school district assignments and property tax jurisdictions depend on the address. Verify directly before a move or property purchase; do not infer providers or tax units from ZIP 75790.",
       "links": [
@@ -224,11 +230,15 @@ export const vanCityAuthorityProfile: CityAuthorityProfile = {
     },
     {
       "title": "Oil industry, schools and railroad",
-      "summary": "Pure Oil's 1927 exploration led to field discovery in 1929. A coordinated unitized field changed petroleum production practice; the July 1930 spur connected Grand Saline and Van. A new historical marker was dedicated at the museum on May 10, 2025. The museum occupies a former Pure Oil equipment warehouse built in 1930, according to the American Oil & Gas Historical Society. Its local heritage focus makes it a different stop from the East Texas Oil Museum in Kilgore.",
+      "summary": "Pure Oil's 1927 exploration led to field discovery in 1929. A coordinated unitized field changed petroleum production practice; the Grand Saline–Van spur opened on July 10, 1930, reaching Pure Oil’s warehouse loading dock. The state marker record traces the line’s abandonment in March 1962 and removal in 1980. A new historical marker was dedicated at the museum on May 10, 2025. The museum occupies a former Pure Oil equipment warehouse built in 1930, according to the American Oil & Gas Historical Society. Its local heritage focus makes it a different stop from the East Texas Oil Museum in Kilgore.",
       "links": [
         {
           "label": "Van field history",
           "href": "https://www.tshaonline.org/handbook/entries/van-field"
+        },
+        {
+          "label": "Texas Historical Commission — railroad spur marker research",
+          "href": "https://www.thc.texas.gov/sites/default/files/2024-01/THC_Quarterly_HPD_Jan2024.pdf#page=41"
         },
         {
           "label": "Railroad marker dedication",
