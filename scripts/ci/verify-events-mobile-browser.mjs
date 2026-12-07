@@ -99,6 +99,10 @@ try {
               officialRailroad:!!document.querySelector('[data-event-official-ticket-cta="true"]'),
               essential:!!document.querySelector('[data-polar-express-editorial-essentials="true"]'),
               ticketLinks:ticket.length,impact:eventId,
+              calendarTicketLinks:document.querySelectorAll('#calendar-results .ev-ticket a[href]').length,
+              discoveryTicketLinks:document.querySelectorAll('[data-calendar-ticket-discovery="true"] .ev-ticket a[href]').length,
+              discoverySection:!!document.querySelector('[data-calendar-ticket-discovery="true"]'),
+              ticketFilter:!!document.querySelector('select[name="category"] option[value="tickets"]'),
               // Parent festival guides retain organizer links but must not
               // sell generalized credentials/free entry as exact admission.
               festivalSourcePresent:!sourceHostname || links.some(a=>{
@@ -130,7 +134,16 @@ try {
             assert.ok(d.essential && d.officialRailroad,target.key+' editorial essentials/official booking missing');
             assert.ok(!d.hasDebug,'Palestine obsolete dashboard visible');
           }
-          if(target.key==='statewide') assert.ok(d.ticketLinks>0,'Statewide calendar missing all ticket CTAs');
+          if(target.key==='statewide') {
+            assert.ok(d.ticketLinks>0,'Statewide calendar missing all ticket CTAs');
+            assert.ok(d.ticketFilter,'Statewide calendar missing ticket filter');
+            assert.ok(d.calendarTicketLinks + d.discoveryTicketLinks > 0,'No actual calendar ticket actions in results or discovery');
+            assert.ok(d.discoveryTicketLinks<=6,'Supplemental calendar ticket payload exceeds six');
+            if(d.discoverySection) {
+              assert.equal(d.calendarTicketLinks,0,'Discovery must not duplicate a calendar with visible ticket actions');
+              assert.ok(d.discoveryTicketLinks>0,'Empty ticket discovery section');
+            }
+          }
           if(target.sourceHostname){
             assert.ok(d.festivalSourcePresent,target.key+' '+viewport.key+' organizer source missing');
             assert.equal(d.festivalOfferHeading,false,target.key+' '+viewport.key+' generalized admission offers still visible');
