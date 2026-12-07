@@ -1,0 +1,22 @@
+name: Calendar 8032 isolated candidate regression
+on:
+  push:
+    branches: [verify/calendar-8032-diagnostics]
+    paths: ['.github/workflows/verify-calendar-8032-candidate.yml']
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 974a62831b0816bdeadda4fc5fa329953225911d
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: node scripts/data/validate-global-event-calendar.mjs
+      - run: node --check scripts/ci/verify-events-mobile-browser.mjs
