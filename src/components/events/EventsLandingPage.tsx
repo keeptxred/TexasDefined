@@ -69,8 +69,21 @@ export function EventsLandingPage({ data, search, breadcrumb }: { data: EventsLa
 
     <Section><Container><SectionHeader eyebrow="Browse the calendar" title="Find something worth the trip" description="Choose a month or day, then narrow by location, event type or venue. Every filtered view has a shareable URL." /><GlobalEventCalendar calendarView={calendarView} regions={regions} search={search} /></Container></Section>
 
+    <section className="ev-section ev-surface" aria-labelledby="texas-calendar-method">
+      <Container><div className="ev-split">
+        <div><p className="eyebrow ev-e">How to use the calendar</p><h2 id="texas-calendar-method" className="ev-title">Find Texas events by date, place and source</h2><p className="ev-copy">A statewide planning directory, not an exhaustive list or a guarantee of admission.</p></div>
+        <div>
+          <h3 className="font-display text-xl">What is happening this weekend?</h3>
+          <p className="mt-2 mb-5 text-sm leading-7">Use the <a href="/events/this-weekend" className="underline">Texas weekend guide</a> for a Friday–Sunday selection of source-reviewed permanent event guides, or choose Next 7 days in the calendar above for a rolling seven-day view. Narrow by city, county or venue before planning a long drive.</p>
+          <h3 className="font-display text-xl">How are event dates checked?</h3>
+          <p className="mt-2 mb-5 text-sm leading-7">The calendar combines reviewed organizer records, qualifying ticket-provider listings and <a href="https://tpwd.texas.gov/calendar" target="_blank" rel="noopener noreferrer" className="underline">Texas Parks and Wildlife programs</a>. Each listed occurrence has its own official event link and last-verification date. Repeated park programs may be grouped; select an individual day to see sessions. Organizer changes can occur between checks. Confirm dates, location and registration with the source before travel.</p>
+          <h3 className="font-display text-xl">Does a ticket link mean a seat is available?</h3>
+          <p className="mt-2 text-sm leading-7">No. The ticket filter finds qualifying admission links, not a real-time seat inventory. Changed or cancelled events and ancillary-only products are excluded from primary admission offers. A free community event or park program may still require registration or an entry permit. See our <a href="/editorial-policy" className="underline">editorial policy</a> and <a href="/corrections-policy" className="underline">corrections policy</a> for source and correction practices.</p>
+        </div>
+      </div></Container>
+    </section>
     <div role="group" data-stay-nearby-slot aria-label="Places to stay near Texas events" />
-    <Suspense fallback={null}><CalendarBookingDiscovery city={search.location?.startsWith("city:") ? search.location.slice(5) : undefined} christmas={search.start?.startsWith("2026-12") || search.end?.startsWith("2026-12")} /></Suspense>
+    <Suspense fallback={null}><CalendarBookingDiscovery city={search.location?.startsWith("city:") ? search.location.slice(5) : undefined} christmas={/^\d{4}-12-/.test(search.start ?? "") || /^\d{4}-12-/.test(search.end ?? "")} /></Suspense>
 
     <section className="ev-section"><Container><div className="ev-split"><div>
       <p className="eyebrow ev-e">For Chambers and festival organizers</p>
