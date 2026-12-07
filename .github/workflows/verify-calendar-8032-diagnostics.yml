@@ -1,0 +1,39 @@
+name: Calendar 8032 public read-only diagnostics
+on:
+  push:
+    branches: [verify/calendar-8032-diagnostics]
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Inspect live browser inventory and link placement
+        run: |
+          npm install --prefix /tmp/calendar-qa --no-package-lock --no-save playwright-core
+          cat > /tmp/calendar-qa/inspect.cjs <<'JS'
+          const {chromium}=require('playwright-core');
+          (async()=>{
+            const browser=await chromium.launch({headless:true,executablePath:process.env.CHROME_BIN||'/usr/bin/google-chrome',args:['--no-sandbox']});
+            for(const origin of ['https://texasdefined.com','https://texasdefined-site.freddy-coppola.workers.dev']){
+              for(const route of ['/events','/events?start=2026-12-07&end=2026-12-07','/events?start=2026-12-12&end=2026-12-12','/events?location=city%3AHouston&start=2026-12-12&end=2026-12-12']){
+                const p=await browser.newPage();
+                try {
+                  const res=await p.goto(origin+route,{waitUntil:'domcontentloaded',timeout:45000});
+                  await p.locator('#calendar-results').waitFor({timeout:15000});
+                  const collect=()=>p.evaluate(()=>({h1:document.querySelector('h1')?.textContent,count:document.querySelector('.ev-results-count')?.textContent,rows:[...document.querySelectorAll('.ev-results-list > li')].map(li=>({id:li.id,title:li.querySelector('h3')?.textContent,date:li.querySelector('.ev-e')?.textContent,tickets:!!li.querySelector('.ev-ticket a'),source:li.querySelector('a[href^="https://"]')?.hostname})),carousel:[...document.querySelectorAll('.ec-card')].map(li=>({title:li.querySelector('h3')?.textContent,tickets:!!li.querySelector('.ec-ticket a')})),ticketLinks:[...document.querySelectorAll('a[href]')].filter(a=>/Tickets|admission/i.test(a.textContent||'')&&a.href.startsWith('https://')).map(a=>({label:a.textContent,hostname:a.hostname,eventId:a.dataset.affiliateEventId||null})).slice(0,30)}));
+                  console.log('INITIAL',JSON.stringify({origin,route,status:res.status(),version:res.headers()['x-texasdefined-worker-version'],...(await collect())}));
+                  await p.waitForTimeout(2500);
+                  const after=await collect();console.log('AFTER',JSON.stringify({origin,route,count:after.count,ticketLinks:after.ticketLinks.length,calendarTickets:after.rows.filter(x=>x.tickets).length}));
+                }catch(e){console.log('ERROR',origin,route,e.message)}finally{await p.close()}
+              }
+            }
+            await browser.close();
+          })().catch(e=>{console.error(e);process.exit(1)});
+          JS
+          node /tmp/calendar-qa/inspect.cjs
+      - name: Inspect snapshot age and counts
+        run: |
+          node -e 'const x=require("./src/data/generated/ticketmaster-events.json");const upcoming=x.events.filter(e=>e.startDate>=new Date().toLocaleDateString("en-CA",{timeZone:"America/Chicago"})); console.log(JSON.stringify({fetchedAt:x.fetchedAt,total:x.events.length,upcoming:upcoming.length,firstUpcoming:upcoming.slice(0,5).map(e=>({name:e.name,date:e.startDate,status:e.status}))}))'
