@@ -529,7 +529,7 @@ export const nacogdochesSanAugustineAuthorityDestinations: Destination[] = [
     "brandId": "texasdefined",
     "slug": "san-augustine",
     "name": "San Augustine",
-    "summary": "Explore San Augustine, Texas, on El Camino Real: the first governor's statue, Republic-era law-office sites, the 1889 Hollis Building, historic downtown, Mission Dolores and the Lewis Railroad Hotel.",
+    "summary": "Explore San Augustine, Texas, on El Camino Real: the first governor's statue, Republic-era law-office sites, the 1889 Hollis Building, the 1940 Knight Parker Building, Mission Dolores and the Lewis Railroad Hotel.",
     "category": "small-towns",
     "region": "piney-woods",
     "nearestTown": "San Augustine",
@@ -550,6 +550,7 @@ export const nacogdochesSanAugustineAuthorityDestinations: Destination[] = [
       "James Pinckney Henderson statue and 1927 courthouse",
       "1889 Hollis Building and Republic-era law-office markers",
       "Augus Theatre and the Commercial Historic District",
+      "1940 Knight Parker Building — grocery and upstairs clinic",
       "Lewis Railroad Hotel and Black railroad history",
       "Mission Dolores, the Ais and El Camino Real",
       "1919 County Jail Museum"
@@ -561,10 +562,11 @@ export const nacogdochesSanAugustineAuthorityDestinations: Destination[] = [
       "Walk east along Columbia Street to the southwest corner of Montgomery Street. At 128 E. Columbia stands the three-story Hollis Building, erected by I. H. Hollis in 1889. Brick and cast iron helped it survive the 1890 fire; its cast-iron storefront is the only one known in town. Look at the shopfront and upper stories rather than assuming the whole block was built at once.",
       "The markers at that corner commemorate two earlier legal practices, not offices inside the surviving 1889 structure. Sam Houston established a practice at this site after arriving in Texas and later represented the area in the Republic's Congress. Kenneth L. Anderson practiced law here alongside Thomas J. Rusk and Henderson; Houston appointed him district attorney in 1843, and Anderson became the Republic's last vice president in 1844. The historical markers distinguish the site of the earlier offices from the later commercial building.",
       "The Hollis Building's uses also chart everyday downtown life: by 1911 the post office occupied space there and telephone operators worked upstairs. A large third-floor room served as a community ballroom during the 1920s and 1930s before conversion to offices; in the 1940s tenants included grocery and clothing merchants and professional offices. This is a documented example of stores, communications and social gatherings sharing an early commercial block.",
+      "On South Harrison Street, look for a distinctly modern building among the older brick storefronts. The 1940 Knight Parker Building at 107–109 S. Harrison is the three-story grocery-and-clinic building documented in the National Register nomination. F. Knight Parker and Gladys Parker commissioned builder N. O. Thomas; the ground floor contained Knight Parker Grocery and U.S. Soil Conservation offices, and the Stuckey and Miller Clinic occupied upstairs space. Its glass-block transoms, curved brick corners and horizontal bands illustrate Art Moderne (a related but distinct streamlined form of Art Deco). The nomination does not establish an exact hospital floor or that it is Texas's oldest Art Deco building. For a contrasting Art Deco-influenced storefront, see the one-story J. L. Thomas Building at 128 W. Columbia, built in 1904 and remodeled with geometric zigzag detailing between 1939 and 1943.",
       "At 110 E. Columbia Street, the Augus Theatre is another example of adapted commercial space. The 1920s building initially held several businesses; a movie theater opened in 1927 and expanded in 1933. The Wade family operated the theater for decades. Historic photographs by Russell Lee guided its 1990s restoration, showing how archival evidence can inform preservation. The exterior and marker can be appreciated independently of any theatre event.",
       "Continue toward the Ayish Bayou area for the Lewis Railroad Hotel, a different chapter of town history. Built as a residence around 1870, the house was acquired in 1903 by William Lewis. He and his family provided accommodation for Black railroad workers and travelers at a time when segregation restricted lodging options. The hotel later became apartments; local reporting also records its use as a funeral home. The city's preservation project and Preservation Texas describe its historic importance; confirm with the city before assuming a museum is open or entering the property.",
       "Make a separate stop at Mission Dolores, where an archaeological museum interprets the Ais and the Spanish mission reestablished at this location in 1721. No intact eighteenth-century mission buildings remain above ground. The 1919 County Jail Museum adds a later law-enforcement story. A visit that combines these places with the square shows why San Augustine matters beyond any single famous Texan.",
-      "Practical walking route: start at the courthouse statue, cross only at safe public crossings and follow East Columbia to the Augus Theatre and Hollis markers; return for the former county jail if open, then visit the Lewis Hotel exterior separately. Allow roughly an hour for the square and storefronts as an editorial planning estimate, plus time for the museums. Check parking signs, sidewalk conditions, weather and separate institution schedules. Historic designation does not guarantee public interior access."
+      "Practical walking route: start at the courthouse statue, use public crossings to view the Knight Parker Building on South Harrison and the J. L. Thomas storefront on West Columbia, then follow East Columbia to the Augus Theatre and Hollis markers; return for the former county jail if open, then visit the Lewis Hotel exterior separately. Allow roughly an hour for the square and storefronts as an editorial planning estimate, plus time for the museums. Check parking signs, sidewalk conditions, weather and separate institution schedules. Historic designation does not guarantee public interior access."
     ],
     "officialUrl": "https://www.cityofsanaugustinetx.gov/mainst",
     "managingAuthority": "City and County of San Augustine; individual museums are separately operated",
@@ -613,6 +615,10 @@ export const nacogdochesSanAugustineAuthorityDestinations: Destination[] = [
         {
           "name": "Ayish Bayou area",
           "description": "The Lewis Railroad Hotel tells a different story of segregated travel and railroad work."
+        },
+        {
+          "name": "South Harrison and West Columbia",
+          "description": "Compare the 1940 Knight Parker Building's Art Moderne details with the J. L. Thomas Building's later Art Deco facade."
         }
       ],
       "familyStops": [
@@ -676,6 +682,7 @@ export const nacogdochesSanAugustineAuthorityDestinations: Destination[] = [
           "duration": "45–90 minutes",
           "steps": [
             "Begin at the Henderson statue at 100 W. Columbia Street",
+            "View the 1940 Knight Parker Building on South Harrison and Art Deco-influenced J. L. Thomas storefront on West Columbia",
             "Follow public sidewalks to the Augus Theatre at 110 E. Columbia and Hollis Building at 128 E. Columbia",
             "Read the Houston and Anderson markers at Montgomery Street; return to the square"
           ]
@@ -764,6 +771,11 @@ export const nacogdochesSanAugustineAuthorityDestinations: Destination[] = [
           "label": "Preservation Texas — Lewis Hotel project",
           "url": "https://www.preservationtexas.org/honor-awards/lewis-railroad-hotel",
           "scope": "Source for the named historical or visitor-planning topic."
+        },
+        {
+          "label": "National Register nomination — architectural resource inventory, section 8 pages 51 and 55–57 (128 MB PDF)",
+          "url": "https://atlas.thc.state.tx.us/NR/pdfs/07000269/07000269.pdf",
+          "scope": "Original nomination records the Hollis, J. L. Thomas and Knight Parker buildings, their construction and historic uses."
         }
       ]
     },
@@ -787,6 +799,11 @@ export const nacogdochesSanAugustineAuthorityDestinations: Destination[] = [
         "question": "When was the Hollis Building built?",
         "answer": "It was built in 1889 and survived the 1890 fire. Its later uses included a post office, telephone company, stores and a third-floor ballroom.",
         "sourceUrl": "https://downtowntx.org/san-augustine-texas/206-s-montgomery-st-san-augustine-tx-75972-1"
+      },
+      {
+        "question": "What was the three-story grocery and clinic building in San Augustine?",
+        "answer": "The 1940 Knight Parker Building at 107–109 S. Harrison Street housed the Knight Parker Grocery and Soil Conservation offices at street level and the Stuckey and Miller Clinic upstairs. The National Register nomination classifies it as Art Moderne, not an independently verified oldest-in-Texas Art Deco building.",
+        "sourceUrl": "https://atlas.thc.state.tx.us/NR/pdfs/07000269/07000269.pdf#page=55"
       },
       {
         "question": "What is the Lewis Railroad Hotel?",
@@ -846,6 +863,10 @@ export const nacogdochesSanAugustineAuthorityDestinations: Destination[] = [
         {
           "href": "https://downtowntx.org/san-augustine-texas/206-s-montgomery-st-san-augustine-tx-75972-1",
           "label": "Hollis Building historic property record"
+        },
+        {
+          "href": "https://atlas.thc.state.tx.us/NR/pdfs/07000269/07000269.pdf#page=50",
+          "label": "National Register nomination, section 8 page 51 (128 MB PDF)"
         }
       ],
       "4": [
@@ -862,15 +883,25 @@ export const nacogdochesSanAugustineAuthorityDestinations: Destination[] = [
         {
           "href": "https://downtowntx.org/san-augustine-texas/206-s-montgomery-st-san-augustine-tx-75972-1",
           "label": "Hollis Building documented tenants and ballroom"
+        },
+        {
+          "href": "https://atlas.thc.state.tx.us/NR/pdfs/07000269/07000269.pdf#page=50",
+          "label": "National Register nomination — Hollis Building, section 8 page 51 (128 MB PDF)"
         }
       ],
       "6": [
+        {
+          "href": "https://atlas.thc.state.tx.us/NR/pdfs/07000269/07000269.pdf#page=54",
+          "label": "National Register nomination — J. L. Thomas and Knight Parker Buildings, section 8 pages 55–57 (128 MB PDF)"
+        }
+      ],
+      "7": [
         {
           "href": "https://atlas.thc.texas.gov/Details/5405012176",
           "label": "Augus Theatre historical marker"
         }
       ],
-      "7": [
+      "8": [
         {
           "href": "https://www.cityofsanaugustinetx.gov/community/page/historic-lewis-railroad-hotel",
           "label": "City Lewis Railroad Hotel history"
@@ -884,7 +915,7 @@ export const nacogdochesSanAugustineAuthorityDestinations: Destination[] = [
           "label": "Preservation Texas project"
         }
       ],
-      "8": [
+      "9": [
         {
           "href": "/destination/mission-dolores",
           "label": "Mission Dolores"
@@ -898,7 +929,7 @@ export const nacogdochesSanAugustineAuthorityDestinations: Destination[] = [
           "label": "San Augustine County"
         }
       ],
-      "9": [
+      "10": [
         {
           "href": "https://www.cityofsanaugustinetx.gov/mainst",
           "label": "City Main Street visitor information"
