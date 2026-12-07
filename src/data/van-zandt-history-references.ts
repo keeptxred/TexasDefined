@@ -27,7 +27,7 @@ export const VAN_ZANDT_HISTORY_REFERENCES: Record<string, ReadonlyArray<{ label:
   "Lake Tawakoni changed the county's northwest corner": [tawakoni, county],
   'Purtis Creek adds a quieter outdoor landscape': [purtis],
   'The county sits on a major east-west corridor': [county, {label: 'U.S. Census Bureau — 2025 county population', url: 'https://www.census.gov/quickfacts/fact/table/vanzandtcountytexas/PST045225'}],
-  'Canton, Wills Point and Grand Saline tell three different stories': [county, wills, salt],
+  'Canton, Wills Point, Grand Saline and Van tell four different stories': [county, wills, salt, {label: 'Handbook of Texas — Van', url: 'https://www.tshaonline.org/handbook/entries/van-tx'}],
   'How to explore Van Zandt County': [market, tawakoni, purtis],
   'A half-day eastern county heritage trip': [{label: 'City museum visitor information', url: 'https://www.vantx.gov/2314/Van-Area-Oil-and-Historical-Museum'}, {label: 'City parks', url: 'https://vantexas.org/2169/Parks-Recreation'}],
   'What defines Van Zandt County': [county, courthouse, salt],

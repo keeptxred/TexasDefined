@@ -12,11 +12,11 @@ export const vanZandtCountyCantonGrandSalineFirstMondayEastTexasArticle: Article
   category: "texas-history",
   region: "east-texas",
   hero: {
-    src: "https://commons.wikimedia.org/wiki/Special:Redirect/file/Vanzandt%20courthouse%202010.jpg?width=1600",
+    src: "/images/van-zandt-county-courthouse-2010.webp",
     alt: "Van Zandt County Courthouse in Canton, Texas",
-    width: 2509,
-    height: 1488,
-    credit: "Larry D. Moore · Wikimedia Commons · CC BY 4.0",
+    width: 1280,
+    height: 759,
+    credit: "Larry D. Moore · Wikimedia Commons · CC BY 4.0 · resized and encoded as WebP",
   },
   authorId: "a-hollis",
   publishedAt: "2026-08-19",
@@ -124,11 +124,11 @@ export const vanZandtCountyCantonGrandSalineFirstMondayEastTexasArticle: Article
 
     h("The county sits on a major east-west corridor"),
     p("Interstate 20 now performs the regional role once played by the Texas and Pacific Railway. It connects Van Zandt County directly with Dallas-Fort Worth to the west and Tyler, Longview and Shreveport to the east. Towns near the interstate have gained logistics, retail and commuter advantages, while more rural areas remain dominated by farms, ranches and scattered homes."),
-    p("The Census Bureau reports 59,541 residents in the 2020 census and an estimated 66,130 on July 1, 2025. This access helps explain modern population growth. Residents can live in Van Zandt County while working in larger employment centers, and Dallas-area visitors can reach Canton, lakes and rural properties relatively quickly. The county therefore functions partly as East Texas countryside and partly as the outer edge of the Metroplex orbit."),
+    p("The Census Bureau reports 59,541 residents in the 2020 census and an estimated 66,130 on July 1, 2025. The population figures show growth, but do not establish why people moved. The highway provides a practical route between the county and larger employment centers, and Dallas-area visitors can reach Canton, lakes and rural properties. The county therefore functions partly as East Texas countryside and partly as the outer edge of the Metroplex orbit."),
 
-    h("Canton, Wills Point and Grand Saline tell three different stories"),
+    h("Canton, Wills Point, Grand Saline and Van tell four different stories"),
     p("A useful way to understand Van Zandt County is to compare four of its principal towns. Canton represents courthouse government, First Monday and the central road network. Wills Point represents the railroad corridor and the nineteenth-century contest between transportation and civic power. Grand Saline represents geology, salt industry and the industrial potential of the county's northeastern corner. Van represents petroleum development, the 1930 rail spur and I-20 access toward Tyler."),
-    p("Van, Edgewood and smaller communities add further layers, but those three towns explain why the county never developed around a single economic center. Each grew from a different reason for people to gather, work and move through the landscape."),
+    p("Edgewood and smaller communities add further layers, but those four towns help explain why the county never developed around a single economic center. Each grew from a different reason for people to gather, work and move through the landscape."),
 
     h("How to explore Van Zandt County"),
     p("Begin in Canton at the courthouse and downtown square, then decide whether First Monday is part of the trip or something to experience separately. From Canton, drive north toward Grand Saline to see the shift from county-seat commerce to railroad-and-salt history, or head northwest toward Wills Point for brick streets, depot-era architecture and access toward Lake Tawakoni."),

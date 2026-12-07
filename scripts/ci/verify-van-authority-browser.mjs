@@ -38,6 +38,15 @@ try {
         assert.equal(await archival.getAttribute('src'),'/images/van-zandt-turner-oilfield-context.webp');
         await page.waitForFunction(()=>[...document.images].some(i=>i.alt.includes('Historic oil-field scene near Turner')&&i.complete&&i.naturalWidth===1000),undefined,{timeout:15000});
       }
+      if(index===2){
+        const photo=page.getByRole('img',{name:'Van Zandt County Courthouse in Canton, Texas'});
+        assert.equal(await photo.getAttribute('src'),'/images/van-zandt-county-courthouse-2010.webp');
+        await photo.scrollIntoViewIfNeeded();
+        await page.waitForFunction(()=>[...document.images].some(i=>i.alt==='Van Zandt County Courthouse in Canton, Texas'&&i.complete&&i.naturalWidth===1280),undefined,{timeout:15000});
+        const figure=photo.locator('..');
+        assert.equal(await figure.locator('a[href="https://commons.wikimedia.org/wiki/File:Vanzandt_courthouse_2010.jpg"]').count(),1);
+        assert.equal(await figure.locator('a[href="https://creativecommons.org/licenses/by/4.0/"]').count(),1);
+      }
       if(index===0){
         assert.equal(await page.getByRole('heading',{name:'Where is Van?',exact:true}).count(),0,'city answer section owns location questions');
         const photo=page.getByRole('img',{name:/Panoramic photograph of downtown Van/});
