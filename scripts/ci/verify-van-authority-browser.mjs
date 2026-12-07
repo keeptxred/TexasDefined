@@ -32,6 +32,8 @@ try {
       for(const target of routes.filter(x=>x!==path))assert.ok(rendered.links.includes(target),'missing direct reciprocal link '+target);
       assert.ok(rendered.sections<=1,'duplicate stay-nearby surfaces');
       if(index!==2)assert.equal(rendered.stay,1,'single contextual affiliate slot');
+      if(index===1)assert.equal(await page.getByRole('heading',{name:'Common visitor questions',exact:true}).count(),0,'museum dossier owns visitor questions');
+      if(index===0)assert.equal(await page.getByRole('heading',{name:'Where is Van?',exact:true}).count(),0,'city answer section owns location questions');
       await page.keyboard.press('Tab');
       record.keyboard=await page.evaluate(()=>({tag:document.activeElement?.tagName,visible:!!document.activeElement?.getClientRects().length}));
       assert.ok(record.keyboard.visible,'first keyboard focus not visible');
