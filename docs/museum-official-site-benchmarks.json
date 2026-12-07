@@ -1553,14 +1553,15 @@
       ],
       "openGaps": [
         "Current exact-location exterior/interior photograph with explicit reuse permission remains unavailable; archival reproduction, illustration and former annex are not current venue photos",
-        "Revised production mobile/accessibility checks and reciprocal links require post-deployment acceptance",
-        "No independent reviewer certification; Google Search Console inspection on 2026-12-07 reported unknown URL before this revision"
+        "First release: two-viewport browser and final 96-route production sweep passed (run 47841599754, zero errors); revised historical depth and Sixth Floor reciprocal link require new acceptance",
+        "No independent reviewer certification; Google Search Console live test on 2026-12-07 confirmed indexability and valid breadcrumb and three image items, but indexed state unknown"
       ],
       "decision": "not-certified",
       "dimensionEvidence": {
-        "imagery": "2026-12-06: rights-reviewed RCA test-pattern reproduction (U.S. public domain; original artwork documented on loan at museum), 1953 Telecruiser cutaway (U.S. public domain; model context only), 2012 former News Herald building (Billy Hathorn, CC BY-SA 3.0; subsequently identified as storage annex, not public entrance). Original source links, separate captions and explicit subject limitations. Production browser/image verification pending protected deployment. Previous production desktop browser verified all three delivered images and captions on 2026-12-07.",
+        "contentAuthority": "2026-12-07: revised into eight researched sections and thirteen source-linked paragraphs, approximately 1,290 words, distinguishing Texas television chronology, Potter’s KBTV/WFAA ownership, serial 101 reconstruction, distinct WFAA and KRLD artifacts, Sixth Floor accession 2022.031.0001, engineering roles, recording technology, ESPN and Syracuse vehicles, Studio 8 and 2026 expansion. Primary, contemporary trade and independent historical sources directly mapped to claims. Independent reviewer remains outstanding.",
+        "imagery": "2026-12-06: rights-reviewed RCA test-pattern reproduction (U.S. public domain; original artwork documented on loan at museum), 1953 Telecruiser cutaway (U.S. public domain; model context only), 2012 former News Herald building (Billy Hathorn, CC BY-SA 3.0; subsequently identified as storage annex, not public entrance). Original source links, separate captions and explicit subject limitations. First release production browser verified all three delivered images and captions on 2026-12-07; Google live test validated three image items.",
         "visitorInformation": "2026-12-07: operator compared with city, broadcaster association, camera and studio pages, plus independent KLTV and Nexus expansion reports. Current rates, hours, child supervision, address and unverified accessibility explicitly distinguished.",
-        "technical": "Previous production desktop canonical, robots and sitemap verified; county, museum hub and East Texas Oil Museum reciprocity confirmed; revised science and Piney Woods links pending deployment."
+        "technical": "First release production canonical, robots, sitemap, all five backlinks verified; 96-route production sweep passed. New Sixth Floor link and heading/citation checks pending revision deployment."
       },
       "independentReviewer": null,
       "certifiedAt": null,

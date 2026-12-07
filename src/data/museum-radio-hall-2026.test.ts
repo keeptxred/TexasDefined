@@ -31,6 +31,24 @@ describe("Texas Broadcast Museum original 2026 radio heritage", () => {
     expect(story).not.toContain("https://");
     expect(museum?.officialUrl).toBe("https://texasbroadcastmuseum.com/");
   });
+  it("provides substantial, artifact-specific history with independently attributable evidence", () => {
+    const museum = statewideMuseumExpansionWave4Destinations.find((entry) => entry.slug === "texas-broadcast-museum-kilgore")!;
+    const story = museum.body.join(" ");
+    expect(story.split(/\\s+/).length).toBeGreaterThan(1200);
+    expect(Object.values(museum.bodyHeadings ?? {})).toHaveLength(8);
+    expect(Object.keys(museum.bodyReferences ?? {})).toHaveLength(museum.body.length);
+    for (let i = 0; i < museum.body.length; i++) {
+      expect(museum.bodyReferences?.[i]?.some(ref => ref.href.startsWith("https://"))).toBe(true);
+    }
+    const references = Object.values(museum.bodyReferences ?? {}).flat().map(ref => ref.href);
+    expect(new Set(references).size).toBeGreaterThanOrEqual(25);
+    for (const term of ["Tom Potter", "WBAP-TV", "number 101", "1972", "1960s electronics", "J. D. Tippit", "2022.031.0001", "does not establish", "Studio 8", "Syracuse University", "Will Heierman", "unit 327", "Jerry Whitaker"]) expect(story).toContain(term);
+    expect(references).toContain("https://emuseum.jfk.org/objects/73556/krldtv-camera-3-and-tripod-1-used-the-weekend-of-november");
+    expect(references).toContain("https://www.tshaonline.org/handbook/entries/wfaa");
+    expect(references).toContain("https://www.loc.gov/collections/edison-company-motion-pictures-and-sound-recordings/articles-and-essays/history-of-edison-sound-recordings/history-of-the-cylinder-phonograph/");
+    expect(museumAuthorityDossiers[museum.slug].connections.some(link => link.href === "/destination/sixth-floor-museum-at-dealey-plaza")).toBe(true);
+    expect(museumAuthorityDossiers["sixth-floor-museum-at-dealey-plaza"].connections.some(link => link.href === "/destination/texas-broadcast-museum-kilgore")).toBe(true);
+  });
   it("uses rights-cleared historical images and distinguishes them from the current museum", () => {
     const museum = statewideMuseumExpansionWave4Destinations.find((entry) => entry.slug === "texas-broadcast-museum-kilgore")!;
     expect(museum.hero.src).toContain("RCA_Indian_Head_test_pattern.png");
