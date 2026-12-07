@@ -81,6 +81,17 @@ export const imageRightsFor = (src: string) => {
   const reviewedRights = reviewedAttractionImageRights(src);
   if (reviewedRights) return reviewedRights;
   const source = decodedImageSource(src);
+  // Exact first-party derivative of the June 25, 2010 source photograph. No
+  // other courthouse or similarly named image inherits this rights record.
+  const vanZandtCourthousePath = "/images/van-zandt-county-courthouse-2010.webp";
+  if (source === vanZandtCourthousePath || source === `https://texasdefined.com${vanZandtCourthousePath}`) {
+    return {
+      license: "https://creativecommons.org/licenses/by/4.0/",
+      creator: { "@type": "Person", name: "Larry D. Moore" },
+      acquireLicensePage: "https://commons.wikimedia.org/wiki/File:Vanzandt_courthouse_2010.jpg",
+      copyrightNotice: "© 2010 Larry D. Moore; resized and encoded as WebP",
+    } as const;
+  }
   // Do not reuse Commons ownership or rights for an unrelated similarly named
   // local image. Both the source host and original Commons filename must match.
   if (/\b(?:upload|thumb|commons)\.wikimedia\.org\b/i.test(source)) {
