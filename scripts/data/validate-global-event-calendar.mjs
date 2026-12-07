@@ -388,6 +388,14 @@ else {
  if(rows.length!==Object.keys(dates).length || new Set(rows.map(e=>e.id)).size!==rows.length || rows.some(e=>e.startDate==="2027-01-10")) failures.push("National Theatre records contain duplicates or audition-only dates");
 }
 
+requireText(landing, 'value="tickets"', "ticket-only filter control");
+requireText(landing, 'data-calendar-ticket-discovery="true"', "separate ticket discovery section");
+try {
+  execFileSync(process.execPath, [path.join(root, "scripts/data/validate-calendar-ticket-discovery.mjs")], { stdio: "inherit" });
+} catch (error) {
+  failures.push("Executable ticket discovery regression: " + error.message);
+}
+
 if (failures.length) {
   console.error("Global event/calendar validation failed:\n" + failures.map((failure) => `- ${failure}`).join("\n"));
   process.exit(1);
