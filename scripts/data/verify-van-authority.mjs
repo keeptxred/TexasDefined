@@ -40,6 +40,11 @@ includes('src/data/museum-authority-network.ts', '"'+slug+'": {');
 includes('src/data/museum-visitor-faqs.ts', '"'+slug+'": [');
 includes('src/data/museum-authority-slugs.ts', slug);
 includes('docs/museum-official-site-benchmarks.json', '"'+slug+'"');
+const sitemap = read('src/routes/sitemap[.]xml.ts');
+const cityCountyLastmod = sitemap.match(/const VAN_CITY_COUNTY_LASTMOD = "(\d{4}-\d{2}-\d{2})";/)?.[1];
+assert.ok(cityCountyLastmod, 'Van substantive editorial sitemap date');
+for (const path of [paths[0], paths[2]]) assert.ok(sitemap.includes('"'+path+'": VAN_CITY_COUNTY_LASTMOD'));
+assert.ok(sitemap.includes('cacheUrl.searchParams.set("van-city-museum-authority", VAN_CITY_COUNTY_LASTMOD)'));
 console.log('PASS repository Van city and museum source, identity and reciprocity checks.');
 if (!process.argv.includes('--live')) process.exit(0);
 
@@ -71,7 +76,7 @@ await Promise.all([
   })),
   verify('Historic sites inbound link',async()=>{const html=await fetchText(origin+'/explore/historic-sites');assert.ok(html.includes('href="'+paths[1]+'"'));}),
   ...['/destination/canton','/destination/wills-point-depot-museum'].map(path=>verify(path+' reciprocal Van link',async()=>{const html=await fetchText(origin+path);assert.ok(html.includes('href="'+paths[0]+'"')); assert.ok(html.includes('href="'+paths[1]+'"'));})),
-  verify('primary sitemap city',async()=>{assert.ok((await fetchText(origin+'/sitemap.xml')).includes('<loc>'+origin+paths[0]+'</loc>'));}),
+  verify('primary sitemap city and county substantive lastmod',async()=>{const xml=await fetchText(origin+'/sitemap.xml'); for(const path of [paths[0],paths[2]])assert.ok(xml.includes('<loc>'+origin+path+'</loc><lastmod>'+cityCountyLastmod+'</lastmod>'),'missing exact editorial date '+path);}),
   verify('Explore sitemap museum',async()=>{assert.ok((await fetchText(origin+'/sitemap-explore.xml')).includes('<loc>'+origin+paths[1]+'</loc>'));})
 ]);
 if(Date.now()-Date.parse(museum.sourceCheckedAt)>=90*86400000) report.failures.push('Quarterly substantive city and museum source review due; review facts and revise only where supported.');

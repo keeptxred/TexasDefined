@@ -35,3 +35,7 @@ All three guides preserve current operator authority and independent editorial j
 ## County media rights and delivery follow-up
 
 The specific 25 June 2010 Van Zandt County Courthouse photograph belongs to Larry D. Moore, CC BY 4.0: https://commons.wikimedia.org/wiki/File:Vanzandt_courthouse_2010.jpg. Existing audit retrieved the 1920×1139 JPEG actually delivered (683,204 bytes); resize to 1280×759 and encode as 227,592-byte WebP, with first-party delivery, linked credit and license, and explicit modification notice. Lazy load below-fold county feature. Article metadata uses the same exact rights record. Correct county four-town comparison and separate Census change from unproven causal claim.
+
+## Sitemap freshness correction
+
+Exact live root XML on Worker 85ecad8b included city/county with December 6 while their substantive population, primary railway-source, county photo rights and comparative text edits are December 7. Advance just those two lastmods and the internal cache key from the same explicit date constant. The museum Explore sitemap already reports December 7. Do not restamp any URL for automated checks alone.
