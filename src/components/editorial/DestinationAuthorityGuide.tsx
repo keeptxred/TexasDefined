@@ -34,7 +34,7 @@ export function DestinationAuthorityGuide({
   // Avoid a second full-width 'Common visitor questions' section containing
   // nothing but the same duration repeated as one question. Austin
   // also has dedicated sourced FAQs and an existing visitor assessment.
-  const showSeparateVisitorQuestions = destination.slug !== "san-antonio-japanese-tea-garden" && !["mount-bonnell", "congress-avenue-bridge-bats", "texas-governors-mansion", "historic-driskill-hotel"].includes(destination.slug);
+  const showSeparateVisitorQuestions = destination.slug !== "san-antonio-japanese-tea-garden" && !["mount-bonnell", "congress-avenue-bridge-bats", "texas-governors-mansion", "historic-driskill-hotel", "van-area-oil-and-historical-museum"].includes(destination.slug);
   const nearby = destination.areaGuide?.nearbyAttractions[0];
   const sideTrip = destination.areaGuide?.sideTrips[0];
   const questions = [

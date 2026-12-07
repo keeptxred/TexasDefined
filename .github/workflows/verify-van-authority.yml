@@ -2,11 +2,18 @@ name: Van city and oil museum authority review
 on:
   pull_request:
     paths:
+      - 'src/components/editorial/DestinationVisitPlanner.tsx'
+      - 'src/components/editorial/DestinationAuthorityGuide.tsx'
+      - 'src/components/content/EntityDepthSections.tsx'
       - 'src/data/van-city-authority-profile.ts'
       - 'src/data/van-area-oil-museum-authority.ts'
       - 'scripts/data/verify-van-authority.mjs'
       - '.github/workflows/verify-van-authority.yml'
       - 'scripts/ci/verify-van-authority-browser.mjs'
+  workflow_run:
+    workflows: ['Deploy TexasDefined production']
+    types: [completed]
+    branches: [main]
   workflow_dispatch:
   schedule:
     - cron: '15 13 6 * *'
@@ -18,30 +25,45 @@ concurrency:
   cancel-in-progress: false
 jobs:
   verify:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+          fetch-depth: 2
+      - name: Scope post-deploy checks to Van changes
+        id: scope
+        shell: bash
+        run: |
+          if [ "${{ github.event_name }}" != "workflow_run" ] || git diff --name-only HEAD^ HEAD | grep -Eq '^(src/data/van-|src/components/editorial/Destination(VisitPlanner|AuthorityGuide)[.]tsx|src/components/content/EntityDepthSections[.]tsx|scripts/(ci/verify-van-authority-browser|data/verify-van-authority)[.]mjs|[.]github/workflows/verify-van-authority[.]yml)'; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=false" >> "$GITHUB_OUTPUT"
+          fi
       - uses: actions/setup-node@v4
+        if: steps.scope.outputs.run == 'true'
         with:
           node-version: '22'
       - name: Validate integrated source records
+        if: steps.scope.outputs.run == 'true'
         run: node scripts/data/verify-van-authority.mjs
       - name: Verify live canonicals, official visitor sources and quarterly due dates
-        if: github.event_name != 'pull_request'
+        if: steps.scope.outputs.run == 'true' && github.event_name != 'pull_request'
         run: node scripts/data/verify-van-authority.mjs --live
       - name: Install isolated Chrome and accessibility tools
-        if: github.event_name != 'pull_request'
+        if: steps.scope.outputs.run == 'true' && github.event_name != 'pull_request'
         run: |
           CHROME_BIN="$(command -v google-chrome || command -v chromium || command -v chromium-browser)"
           test -n "$CHROME_BIN"
           echo "CHROME_BIN=$CHROME_BIN" >> "$GITHUB_ENV"
           npm install --prefix /tmp/texasdefined-van-authority-qa --no-save --no-package-lock --ignore-scripts playwright-core@1.56.1 axe-core@4.10.3
       - name: Verify three live guides at 320, 390 and 1440px
-        if: github.event_name != 'pull_request'
+        if: steps.scope.outputs.run == 'true' && github.event_name != 'pull_request'
         run: node scripts/ci/verify-van-authority-browser.mjs
       - name: Preserve source and production evidence
-        if: always() && github.event_name != 'pull_request'
+        if: always() && steps.scope.outputs.run == 'true' && github.event_name != 'pull_request'
         uses: actions/upload-artifact@v4
         with:
           name: van-authority-review-${{ github.run_id }}
@@ -50,7 +72,7 @@ jobs:
             .artifacts/van-browser/
           if-no-files-found: warn
       - name: Open a bounded editorial review issue once on drift or quarterly due date
-        if: failure() && github.event_name != 'pull_request'
+        if: failure() && steps.scope.outputs.run == 'true' && github.event_name != 'pull_request'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

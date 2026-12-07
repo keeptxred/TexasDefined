@@ -46,7 +46,12 @@ export function EntityDepthSections({ entity, related }: { entity: TexasEntityRe
   const editorial = cityProfile?.editorial;
   const contextItems = editorial?.intro ?? (needsServiceDecisionGuidance ? buildContextItems(entity, countyName, regionName) : []);
   const practicalItems = needsServiceDecisionGuidance ? practicalChecklist(entity) : [];
-  const questions = editorial?.faqs ?? (needsServiceDecisionGuidance ? quickAnswers(entity, countyName, regionName) : []);
+  const allQuestions = editorial?.faqs ?? (needsServiceDecisionGuidance ? quickAnswers(entity, countyName, regionName) : []);
+  // The Van visitor answer section owns location and local-identity questions.
+  // Keep distinct government-source and relocation questions here.
+  const questions = entity.kind === 'city' && entity.slug === 'van'
+    ? allQuestions.filter(({ question }) => !['Where is '+entity.name+'?', 'What is '+entity.name+' known for?'].includes(question))
+    : allQuestions;
   const cityRelatedItems = entity.kind === 'city'
     ? related.filter((item) => isLocalCityRelationship(item) && !governmentKinds.has(item.entity.kind))
     : [];
