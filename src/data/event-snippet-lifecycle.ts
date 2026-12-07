@@ -18,13 +18,17 @@ export type EventSnippetInput = {
   eventName?: string;
 };
 
-export function resolveEventSnippet(input: EventSnippetInput, texasToday: string) {
+export function resolveEventSnippet(input: EventSnippetInput, texasToday: string | (() => string)) {
   const original = { title: input.title, description: input.description };
   const path = input.canonicalPath ?? "";
   if (!path.startsWith("/event/") && path !== "/texas-state-fair") return original;
 
   const latestEnd = input.eventOccurrenceEndDate ?? staticEventEndDates[path];
-  if (!latestEnd || !/^\d{4}-\d{2}-\d{2}$/.test(latestEnd) || latestEnd >= texasToday) return original;
+  if (!latestEnd || !/^\d{4}-\d{2}-\d{2}$/.test(latestEnd)) return original;
+  // On non-event pages and undated events the caller need not initialize Intl
+  // or compute today's Texas-local date during browser hydration.
+  const today = typeof texasToday === "function" ? texasToday() : texasToday;
+  if (latestEnd >= today) return original;
 
   const expiredYear = latestEnd.slice(0, 4);
   const yearToken = new RegExp("\\b" + expiredYear + "\\b");

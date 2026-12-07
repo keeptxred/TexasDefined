@@ -822,7 +822,7 @@ export function buildMeta(brand: BrandConfig, page: PageSeo) {
         description: rawDescription,
         eventOccurrenceEndDate: page.eventOccurrenceEndDate,
         eventName: page.eventName,
-      }, texasEventDateKey())
+      }, () => texasEventDateKey())
     : { title: rawTitle, description: rawDescription };
   const pageTitle = cleanMetaText(governedSnippet.title);
   const description = cleanMetaDescription(governedSnippet.description, META_DESCRIPTION_MAX_LENGTH);
