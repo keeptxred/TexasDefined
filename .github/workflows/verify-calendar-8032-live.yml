@@ -1,0 +1,107 @@
+name: Calendar 8032 post-release acceptance
+on:
+  push:
+    branches: [verify/calendar-8032-diagnostics]
+    paths: ['.github/workflows/verify-calendar-8032-live.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Wait for the new public calendar control on both origins
+        run: |
+          python3 - <<'PY'
+          import urllib.request,time
+          origins=['https://texasdefined.com','https://texasdefined-site.freddy-coppola.workers.dev']
+          for attempt in range(100):
+              ready=[]
+              for origin in origins:
+                  try:
+                      with urllib.request.urlopen(urllib.request.Request(origin+'/events',headers={'User-Agent':'TexasDefined scoped live acceptance','Cache-Control':'no-cache'}),timeout=20) as r:
+                          text=r.read().decode('utf-8')
+                          if r.status==200 and 'Events with ticket links' in text and 'value="tickets"' in text:
+                              ready.append(origin);print('RELEASE_READY',origin,r.headers.get('x-texasdefined-worker-version'),flush=True)
+                  except Exception as e:
+                      print('HTTP_CHECK',origin,type(e).__name__,flush=True)
+              if len(ready)==len(origins):break
+              time.sleep(12)
+          else:raise SystemExit('New calendar control did not appear on both public origins within the bounded release window.')
+          PY
+      - name: Verify actual ticket actions and the ticket filter at both viewport widths
+        run: |
+          npm install --prefix /tmp/calendar-qa --no-package-lock --no-save playwright-core
+          cat > /tmp/calendar-qa/accept.cjs <<'JS'
+          const assert=require('node:assert/strict');
+          const {chromium}=require('playwright-core');
+          (async()=>{
+            const browser=await chromium.launch({headless:true,executablePath:process.env.CHROME_BIN||'/usr/bin/google-chrome',args:['--no-sandbox']});
+            const origins=['https://texasdefined.com','https://texasdefined-site.freddy-coppola.workers.dev'];
+            const date=new Date();
+            const today=date.toLocaleDateString('en-CA',{timeZone:'America/Chicago'});
+            const nextDate=new Date(Date.parse(today+'T12:00:00Z')+6*86400000).toISOString().slice(0,10);
+            for(const origin of origins){
+              for(const width of [1440,390]){
+                const context=await browser.newContext({viewport:{width,height:900},isMobile:width===390,hasTouch:width===390,deviceScaleFactor:1});
+                await context.route(/(?:google-analytics|googletagmanager|connect\.facebook\.net|facebook\.com\/tr|\/api\/analytics|\/api\/track)/i,r=>r.abort());
+                try{
+                  for(const route of ['/events','/events?category=tickets','/events?category=tickets&location=city%3AHouston&start='+today+'&end='+nextDate]){
+                    const p=await context.newPage();
+                    try{
+                      const res=await p.goto(origin+route,{waitUntil:'domcontentloaded',timeout:45000});
+                      assert.equal(res.status(),200,route+' HTTP');
+                      await p.locator('#calendar-results').waitFor({timeout:15000});
+                      const d=await p.evaluate(()=>({
+                        h1:document.querySelectorAll('h1').length,
+                        canonical:document.querySelector('link[rel=canonical]')?.href,
+                        robots:[...document.querySelectorAll('meta[name=robots],meta[name=googlebot]')].map(x=>x.content),
+                        overflow:document.documentElement.scrollWidth-innerWidth,
+                        filter:document.querySelector('select[name=category]')?.value,
+                        hasOption:!!document.querySelector('select[name=category] option[value=tickets]'),
+                        count:document.querySelector('#calendar-results .ev-results-count')?.textContent,
+                        rows:[...document.querySelectorAll('#calendar-results .ev-results-list > li')].map(li=>({id:li.id,city:li.querySelector('.ev-result-meta')?.textContent,hasTicket:!!li.querySelector('.ev-ticket a[href]')})),
+                        discovery:[...document.querySelectorAll('[data-calendar-ticket-discovery=true] li')].map(li=>({title:li.querySelector('h3')?.textContent,city:li.querySelector('.ev-result-meta')?.textContent,hasTicket:!!li.querySelector('.ev-ticket a[href]')})),
+                        ticketLinks:[...document.querySelectorAll('#calendar-results .ev-ticket a[href],[data-calendar-ticket-discovery=true] .ev-ticket a[href]')].map(a=>({href:a.href,rel:a.rel,eventId:a.dataset.affiliateEventId||'',partner:a.dataset.commercialPartner||''})),
+                      }));
+                      assert.equal(d.h1,1);
+                      assert.equal(d.canonical,'https://texasdefined.com/events');
+                      assert.ok(d.overflow<=8,'Horizontal overflow: '+d.overflow);
+                      assert.ok(d.hasOption);
+                      assert.ok(d.rows.length>0&&d.rows.length<=48,'Invalid bounded calendar results');
+                      assert.ok(d.ticketLinks.length>0,'No ticket links in verified view');
+                      assert.ok(d.discovery.length<=6&&d.discovery.every(x=>x.hasTicket));
+                      if(d.discovery.length)assert.ok(d.rows.every(x=>!x.hasTicket),'Discovery must not displace or duplicate visible tickets');
+                      if(route.includes('category=tickets')){
+                        assert.equal(d.filter,'tickets');
+                        assert.ok(d.rows.every(x=>x.hasTicket),'Ineligible event in ticket-only filter');
+                        assert.equal(d.discovery.length,0);
+                        assert.ok(d.robots.some(x=>/noindex/i.test(x)),'Filtered calendar must not create indexable URLs');
+                      }else{
+                        assert.ok(!d.robots.some(x=>/noindex/i.test(x)),'Canonical calendar unexpectedly noindex');
+                      }
+                      if(route.includes('location='))assert.ok(d.rows.every(x=>x.city?.startsWith('Houston')),'Location filter mismatch');
+                      for(const link of d.ticketLinks){
+                        const url=new URL(link.href);
+                        assert.equal(url.protocol,'https:');
+                        assert.notEqual(url.pathname,'/');
+                        if(url.hostname==='ticketmaster.evyy.net'){
+                          assert.equal(url.searchParams.size,4);
+                          assert.equal(url.searchParams.get('subId1'),'texasdefined');
+                          assert.equal(url.searchParams.get('partnerpropertyid'),'8837726');
+                          assert.equal(url.searchParams.get('MediaPartnerPropertyId'),'8837726');
+                          assert.match(url.pathname,/^\/c\/7758914\/264167\/4272\/?$/);
+                          assert.ok(link.eventId&&link.partner&&link.rel.includes('sponsored'));
+                        }
+                      }
+                      console.log('ACCEPTED',JSON.stringify({origin,width,route,version:res.headers()['x-texasdefined-worker-version'],count:d.count,ordinaryTickets:d.rows.filter(x=>x.hasTicket).length,discovery:d.discovery.length,filter:d.filter,overflow:d.overflow,robots:d.robots}));
+                    }finally{await p.close()}
+                  }
+                }finally{await context.close()}
+              }
+            }
+            await browser.close();
+            console.log('PASS: 12 canonical and filtered calendar browser checks; both origins and viewport widths; no outbound click or booking.');
+          })().catch(e=>{console.error(e);process.exit(1)});
+          JS
+          node /tmp/calendar-qa/accept.cjs
