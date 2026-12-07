@@ -1548,17 +1548,19 @@
     "texas-broadcast-museum-kilgore": {
       "name": "Texas Broadcast Museum",
       "operatorStrengths": [
-        "Current operator visitor access and exhibit descriptions",
-        "Independently checked visiting context and regional history"
+        "Official hours, rates, child supervision and group appointments; named artifacts and working studio descriptions",
+        "Independent local and trade reporting confirms the neighboring building purchase and announced open house, not recurring access"
       ],
       "openGaps": [
-        "Current exterior/interior museum photograph with explicit reuse permission remains unavailable; the opening reproduction and archival collection/local-history media are identified accurately and are not current on-site photography",
-        "Live-rendered guide/mobile/accessibility/metadata and bidirectional links require post-release verification",
-        "Manual competitive visitor-information comparison pending before asserting best guide status"
+        "Current exact-location exterior/interior photograph with explicit reuse permission remains unavailable; archival reproduction, illustration and former annex are not current venue photos",
+        "Revised production mobile/accessibility checks and reciprocal links require post-deployment acceptance",
+        "No independent reviewer certification; Google Search Console inspection on 2026-12-07 reported unknown URL before this revision"
       ],
       "decision": "not-certified",
       "dimensionEvidence": {
-        "imagery": "2026-12-06: rights-reviewed RCA test-pattern reproduction (U.S. public domain; original artwork documented on loan at museum), 1953 Telecruiser cutaway (U.S. public domain; model context only), 2012 former News Herald building (Billy Hathorn, CC BY-SA 3.0; subsequently identified as storage annex, not public entrance). Original source links, separate captions and explicit subject limitations. Production browser/image verification pending protected deployment."
+        "imagery": "2026-12-06: rights-reviewed RCA test-pattern reproduction (U.S. public domain; original artwork documented on loan at museum), 1953 Telecruiser cutaway (U.S. public domain; model context only), 2012 former News Herald building (Billy Hathorn, CC BY-SA 3.0; subsequently identified as storage annex, not public entrance). Original source links, separate captions and explicit subject limitations. Production browser/image verification pending protected deployment. Previous production desktop browser verified all three delivered images and captions on 2026-12-07.",
+        "visitorInformation": "2026-12-07: operator compared with city, broadcaster association, camera and studio pages, plus independent KLTV and Nexus expansion reports. Current rates, hours, child supervision, address and unverified accessibility explicitly distinguished.",
+        "technical": "Previous production desktop canonical, robots and sitemap verified; county, museum hub and East Texas Oil Museum reciprocity confirmed; revised science and Piney Woods links pending deployment."
       },
       "independentReviewer": null,
       "certifiedAt": null,
@@ -1567,7 +1569,11 @@
         "https://tabshow.org/texas-broadcast-museum/",
         "https://texasbroadcastmuseum.com/museum/",
         "https://texasbroadcastmuseum.com/",
-        "https://texasbroadcastmuseum.com/reviews/"
+        "https://texasbroadcastmuseum.com/reviews/",
+        "https://texasbroadcastmuseum.com/lee-harvey-oswald-camera/",
+        "https://texasbroadcastmuseum.com/radio-studio/",
+        "https://www.kltv.com/2026/08/21/texas-broadcast-museum-buys-second-building-next-door/?outputType=amp",
+        "https://nexusbroadcast.com/news/texas-broadcast-museum-opens-its-second-kilgore-building-dec-5-roughly-doubling"
       ]
     },
     "sixth-floor-museum-at-dealey-plaza": {
