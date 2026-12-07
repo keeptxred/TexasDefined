@@ -36,6 +36,11 @@ export const andersonCountyPalestineRailroadsPineyWoodsTexasArticle: Article = {
   ],
   featured: false,
   sources: [
+    { label: "Handbook of Texas — Anderson County", url: "https://www.tshaonline.org/handbook/entries/anderson-county" },
+    { label: "Texas Historical Commission — Anderson County Courthouse", url: "https://atlas.thc.texas.gov/Details/5001008732" },
+    { label: "Visit Palestine — Davey Dogwood Park", url: "https://www.visitpalestine.com/business/davey-dogwood-park" },
+    { label: "Texas Parks and Wildlife — Gus Engeling WMA", url: "https://tpwd.texas.gov/huntwild/hunt/wma/find_a_wma/list/?id=10" },
+    { label: "NASA — Columbia Scientific Balloon Facility", url: "https://www.nasa.gov/scientificballoons/columbia-scientific-balloon-facility/" },
     { label: "Handbook of Texas — Fort Houston", url: "https://www.tshaonline.org/handbook/entries/fort-houston" },
     { label: "Texas Historical Commission — Fort Houston historical marker", url: "https://atlas.thc.texas.gov/Details/5001008753" },
     { label: "Handbook of Texas — Houston, Anderson County", url: "https://www.tshaonline.org/handbook/entries/houston-tx-anderson-county" },
