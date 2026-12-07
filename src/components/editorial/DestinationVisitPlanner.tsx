@@ -32,7 +32,7 @@ export function DestinationVisitPlanner({ destination }: Props) {
     <>
       {/* Fort McKavett and Van already have a single contextual lodging slot
           on their dedicated route, rather than down in this planner. */}
-      {!["fort-mckavett", "mount-bonnell", "van-area-oil-and-historical-museum"].includes(destination.slug) && (
+      {destination.slug !== "fort-mckavett" && destination.slug !== "mount-bonnell" && destination.slug !== "van-area-oil-and-historical-museum" && (
         <div role="group" data-stay-nearby-slot aria-label={`Places to stay near ${destination.name}`} />
       )}
       <StateParkVisitorEssentials destination={destination} />
