@@ -1,0 +1,71 @@
+name: Palestine authority rescan live read-only
+on:
+  push:
+    branches: [verify/palestine-authority-rescan-20261206]
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Scoped source contract
+        run: node scripts/data/validate-texas-state-railroad-authority.mjs
+      - name: Live main-content, SEO, accessibility and inbound link inventory
+        run: |
+          npm install --prefix /tmp/authority-qa --no-save --no-package-lock playwright-core@1.56.1 axe-core
+          cat > /tmp/authority-qa/audit.cjs <<'JS'
+          const {chromium}=require('playwright-core');
+          const fs=require('node:fs');
+          const base='https://texasdefined.com';
+          const paths=['/destination/palestine','/county/anderson','/article/texas-state-railroad-rusk-palestine-history-guide','/events'];
+          const candidates=[...paths,'/explore/piney-woods','/explore/small-towns','/explore/scenic-trains','/browse/counties','/county/cherokee','/destination/heritage-center-cherokee-county-rusk','/event/polar-express-palestine','/article/texas-railroads-town-growth-explained','/article/texas-historic-travel-transportation-guide','/events/christmas','/event/texas-dogwood-trails'];
+          (async()=>{
+            const browser=await chromium.launch({headless:true,executablePath:'/usr/bin/google-chrome',args:['--no-sandbox']});
+            const output=[];
+            for(const width of [390,1440]){
+              const context=await browser.newContext({viewport:{width,height:900},isMobile:width===390,hasTouch:width===390,deviceScaleFactor:1});
+              await context.route(/(?:google-analytics|googletagmanager|connect\.facebook\.net|facebook\.com\/tr|\/api\/analytics|\/api\/track)/i,r=>r.abort());
+              for(const path of paths){
+                const page=await context.newPage();
+                const errors=[];page.on('pageerror',e=>errors.push(e.message.slice(0,200)));
+                try{
+                  const response=await page.goto(base+path,{waitUntil:'domcontentloaded',timeout:45000});
+                  await page.locator('main h1').first().waitFor({timeout:20000});
+                  await page.waitForTimeout(800);
+                  const d=await page.evaluate(()=>{
+                    const main=document.querySelector('main');
+                    const links=[...main.querySelectorAll('a[href]')].map(a=>({href:a.href,label:(a.innerText||a.getAttribute('aria-label')||'').trim().slice(0,120),rel:a.rel}));
+                    const unique=a=>[...new Set(a)];
+                    const internal=unique(links.filter(a=>new URL(a.href).origin===location.origin).map(a=>new URL(a.href).pathname)).filter(p=>p!==location.pathname);
+                    const external=unique(links.filter(a=>a.href.startsWith('https://')&&new URL(a.href).origin!==location.origin).map(a=>a.href));
+                    const nodes=[];const walk=x=>{if(Array.isArray(x))x.forEach(walk);else if(x&&typeof x==='object'){if(x['@type'])nodes.push(x);if(x['@graph'])walk(x['@graph'])}};
+                    const badJson=[];for(const s of document.querySelectorAll('script[type="application/ld+json"]')){try{walk(JSON.parse(s.textContent))}catch(e){badJson.push(e.message)}}
+                    const images=[...main.querySelectorAll('img')].map(i=>({alt:i.getAttribute('alt'),src:i.currentSrc||i.src,loaded:i.complete&&i.naturalWidth>0,loading:i.loading,w:i.naturalWidth,h:i.naturalHeight})); 
+                    const nav=performance.getEntriesByType('navigation')[0];
+                    return {title:document.title,description:document.querySelector('meta[name=description]')?.content,canonical:[...document.querySelectorAll('link[rel=canonical]')].map(x=>x.href),robots:[...document.querySelectorAll('meta[name=robots],meta[name=googlebot]')].map(x=>x.content),h1:[...document.querySelectorAll('h1')].map(x=>x.innerText),headings:[...main.querySelectorAll('h2,h3')].map(x=>x.innerText).filter(Boolean).slice(0,65),words:main.innerText.trim().split(/\s+/).length,internal,external,images:images.slice(0,25),imageCount:images.length,missingAlt:images.filter(i=>i.alt===null).length,schemas:nodes.map(n=>({type:n['@type'],dateModified:n.dateModified,author:n.author?.name,mainEntityCount:Array.isArray(n.mainEntity)?n.mainEntity.length:undefined})),badJson,overflow:document.documentElement.scrollWidth-innerWidth,ttfb:Math.round(nav.responseStart),domContentLoaded:Math.round(nav.domContentLoadedEventEnd),dates:main.innerText.split('\n').filter(x=>/last (review|source|verified)|updated |reviewed |researched by|^by /i.test(x)).slice(0,12),affiliate:links.filter(l=>/evyy\.net|viator\.com|booking\.com/.test(l.href)).map(l=>({host:new URL(l.href).hostname,rel:l.rel})).slice(0,30)};
+                  });
+                  await page.addScriptTag({path:require.resolve('axe-core/axe.min.js')});
+                  const a=await page.evaluate(async()=>{const r=await axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa']}});return r.violations.map(v=>({id:v.id,impact:v.impact,count:v.nodes.length,sample:v.nodes.slice(0,2).map(n=>({target:n.target,summary:n.failureSummary?.slice(0,250)}))}))});
+                  const entry={path,width,status:response.status(),version:response.headers()['x-texasdefined-worker-version'],...d,axe:a,errors};output.push(entry);console.log('AUDIT',JSON.stringify(entry));
+                }catch(e){console.log('AUDIT_ERROR',path,width,e.message);output.push({path,width,error:e.message})}finally{await page.close()}
+              }
+              await context.close();
+            }
+            const inbound=[];
+            const c=await browser.newContext();
+            for(const path of candidates){
+              const p=await c.newPage();
+              try{const res=await p.goto(base+path,{waitUntil:'domcontentloaded',timeout:30000});await p.locator('main').first().waitFor({timeout:10000});const result=await p.evaluate(targets=>({canonical:document.querySelector('link[rel=canonical]')?.href,robots:[...document.querySelectorAll('meta[name=robots],meta[name=googlebot]')].map(x=>x.content),links:[...new Set([...document.querySelectorAll('main a[href]')].map(a=>new URL(a.href).pathname))].filter(x=>targets.includes(x))}),paths);inbound.push({path,status:res.status(),...result});console.log('INBOUND',JSON.stringify(inbound.at(-1)))}catch(e){console.log('INBOUND_ERROR',path,e.message)}finally{await p.close()}
+            }
+            await c.close();await browser.close();
+            fs.writeFileSync('authority-rescan.json',JSON.stringify({output,inbound},null,2));
+          })().catch(e=>{console.error(e);process.exit(1)});
+          JS
+          node /tmp/authority-qa/audit.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: authority-rescan
+          path: authority-rescan.json
