@@ -28,6 +28,117 @@ export interface MuseumAuthorityDossier {
 
 /** Links are to exact, existing destinations or stable topic hubs, not guessed paths. */
 export const museumAuthorityDossiers: Record<string, MuseumAuthorityDossier> = {
+  "van-area-oil-and-historical-museum": {
+    name: "Van Area Oil and Historical Museum",
+    slug: "van-area-oil-and-historical-museum",
+    county: "Van Zandt",
+    city: "Van",
+    reviewed: "2026-12-07",
+    topics: [
+      "county-heritage",
+      "texas-museums",
+      "texas-railroads"
+    ],
+    whyVisit: "The museum occupies a former Pure Oil equipment warehouse built in 1930. Its local focus connects the 1929 Jarman discovery, a coordinated petroleum field, railroad freight and the lives of Van families. The 2022 cultural district guide provides historical exhibit evidence, not a current inventory.",
+    visitorStrategy: "Call 903-216-1765 before departure: the city museum page and directory disagree on weekday hours, and city sources give different entrances. Allow 45–75 minutes as an editorial estimate. Admission, current exhibits, payment, photography and food service require direct confirmation; plan dining separately.",
+    accessibility: "The public sources reviewed do not establish step-free access, accessible parking or restrooms, seating, service animal policy or sensory accommodations. Call before traveling and describe your specific needs; do not assume the warehouse or outdoor industrial structures are fully accessible.",
+    familiesAndGroups: "For younger visitors, use a simple question about what oil crews needed to bring to Van; older children can compare rail freight with trucks and understand shared reservoir development. Verify group arrangements, duration and hands-on policies with the operator; do not climb industrial structures.",
+    researchValue: "Compare the Handbook of Texas account of completion on October 13, 1929 with the marker account of early October 14 production. The 2025 railway dedication documents the July 1930 spur. The historical district guide records equipment and everyday objects, linking industrial and social history.",
+    exhibits: [
+      {
+        heading: "The Pure Oil equipment warehouse",
+        detail: "The American Oil & Gas Historical Society dates the warehouse to 1930; the district guide records its earlier industrial use and subsequent reuse."
+      },
+      {
+        heading: "Oil extraction tools and pumping",
+        detail: "The 2022 district guide describes oil tools, wooden sucker rods and a miniature pumping model. Confirm current availability; do not assume demonstrations or hands-on access."
+      },
+      {
+        heading: "Household and agricultural history",
+        detail: "The dated district guide describes domestic, farming, surveying and postal equipment, showing community life beyond drilling."
+      },
+      {
+        heading: "Relocated derrick and log cabin",
+        detail: "Historical sources document the relocated derrick and cabin. Verify current visibility and grounds access before visiting."
+      },
+      {
+        heading: "The railway spur marker",
+        detail: "A state historical marker dedicated in May 2025 commemorates the Grand Saline–Van line opened in July 1930; ask about access and any current displays."
+      }
+    ],
+    routes: [
+      {
+        label: "45–75 minute museum visit",
+        steps: [
+          "Confirm opening and entrance by telephone.",
+          "Start with the warehouse and oil story; ask staff about current displays.",
+          "Connect the railway marker to transport of drilling machinery."
+        ]
+      },
+      {
+        label: "Half-day Van heritage and park outing",
+        steps: [
+          "Visit the museum during confirmed hours.",
+          "Drive separately to the Jarman marker at Walnut and West Ohio streets; remain in public space.",
+          "Continue to McMillan Park or Van City Park; check current city notices and plan a separate meal."
+        ]
+      }
+    ],
+    sources: [
+      {
+        label: "City of Van museum",
+        url: "https://www.vantx.gov/2314/Van-Area-Oil-and-Historical-Museum",
+        use: "Primary published hours, address and visitor contact."
+      },
+      {
+        label: "City directory",
+        url: "https://www.vantx.gov/directory.aspx?did=36",
+        use: "Separate Saturday-only schedule; resolve conflict by telephone."
+      },
+      {
+        label: "City railway marker dedication",
+        url: "https://www.vantx.gov/m/newsflash/home/detail/88",
+        use: "Alternative address and 1930 rail chronology."
+      },
+      {
+        label: "American Oil & Gas Historical Society",
+        url: "https://aoghs.org/texas-petroleum-museums/",
+        use: "Warehouse and derrick history."
+      },
+      {
+        label: "2022 cultural district guide",
+        url: "https://www.geddieconnections.com/wp-content/uploads/2025/01/VZ-Foundation-District-Guide.pdf#page=26",
+        use: "Historical exhibits and building use, not current availability."
+      },
+      {
+        label: "Handbook of Texas: Van Field",
+        url: "https://www.tshaonline.org/handbook/entries/van-field",
+        use: "Discovery and unitization."
+      },
+      {
+        label: "City parks",
+        url: "https://vantexas.org/2169/Parks-Recreation",
+        use: "Separate family outing."
+      }
+    ],
+    connections: [
+      {
+        label: "Van city guide",
+        href: "/city/van",
+        reason: "Plan an I-20 gateway visit and separate historic stops."
+      },
+      {
+        label: "Van Zandt County guide",
+        href: "/county/van-zandt",
+        reason: "Connect oil, salt, market and railroad history."
+      },
+      {
+        label: "Canton visitor guide",
+        href: "/destination/canton",
+        reason: "Compare the county seat and market with Van's industrial heritage."
+      }
+    ],
+  },
   "red-river-valley-museum-vernon": {
     name: "Red River Valley Museum",
     slug: "red-river-valley-museum-vernon",

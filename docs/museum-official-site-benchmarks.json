@@ -2160,6 +2160,30 @@
         "https://www.tripadvisor.ca/Attraction_Review-g56822-d9756924-Reviews-Wilbarger_County_Historical_Museum-Vernon_Texas.html",
         "https://www.yellowpages.com/vernon-tx/mip/historical-museum-470036224"
       ]
+    },
+    "van-area-oil-and-historical-museum": {
+      "name": "Van Area Oil and Historical Museum",
+      "operatorStrengths": [
+        "City museum publishes contact, hours and visitor address; directory offers a separate schedule.",
+        "2025 marker notice documents rail history and alternate address.",
+        "American Oil & Gas Historical Society and 2022 district guide identify the warehouse and historical exhibits."
+      ],
+      "openGaps": [
+        "Conflicting city hours and addresses require operator confirmation; no current admission, accessibility, dining or exhibit inventory guarantee.",
+        "Licensed image depicts Turner county oil history rather than the museum; exact-site reusable image not located.",
+        "Production viewport, keyboard, performance and reciprocal-link QA pending."
+      ],
+      "decision": "not-certified",
+      "dimensionEvidence": {},
+      "independentReviewer": null,
+      "certifiedAt": null,
+      "operatorPagesToBenchmark": [
+        "https://www.vantx.gov/2314/Van-Area-Oil-and-Historical-Museum",
+        "https://www.vantx.gov/directory.aspx?did=36",
+        "https://www.vantx.gov/m/newsflash/home/detail/88",
+        "https://aoghs.org/texas-petroleum-museums/",
+        "https://www.geddieconnections.com/wp-content/uploads/2025/01/VZ-Foundation-District-Guide.pdf#page=26"
+      ]
     }
   },
   "baselineCollectedAt": "2026-10-12",

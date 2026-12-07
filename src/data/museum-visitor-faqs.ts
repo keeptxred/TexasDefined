@@ -14,6 +14,107 @@ export interface MuseumVisitorFaq {
   reviewed: string;
 }
 export const museumVisitorFaqs: Record<string, MuseumVisitorFaq[]> = {
+  "van-area-oil-and-historical-museum": [
+    {
+      "questionOrigin": "editorial-research",
+      "reviewCycle": "monthly",
+      "reviewed": "2026-12-07",
+      "question": "When is the Van Area Oil and Historical Museum open?",
+      "answer": "The city museum page lists Monday and Wednesday 1–4 p.m. and Saturday 10 a.m.–2 p.m.; the staff directory lists Saturday only. Call 903-216-1765 to confirm the day.",
+      "verificationUrl": "https://www.vantx.gov/2314/Van-Area-Oil-and-Historical-Museum",
+      "questionEvidenceUrl": "https://www.vantx.gov/directory.aspx?did=36"
+    },
+    {
+      "questionOrigin": "editorial-research",
+      "reviewCycle": "monthly",
+      "reviewed": "2026-12-07",
+      "question": "Where is the museum entrance?",
+      "answer": "The main city museum page lists 190 Redwood Street; the 2025 railway marker announcement gives 200 VZCR 1501, west of downtown. Confirm the visitor entrance by phone rather than relying on the approximate map pin.",
+      "verificationUrl": "https://www.vantx.gov/2314/Van-Area-Oil-and-Historical-Museum",
+      "questionEvidenceUrl": "https://www.vantx.gov/m/newsflash/home/detail/88"
+    },
+    {
+      "questionOrigin": "editorial-research",
+      "reviewCycle": "monthly",
+      "reviewed": "2026-12-07",
+      "question": "Is there an admission charge or reservation requirement?",
+      "answer": "The reviewed city information does not establish regular admission, payment or reservation policies. Call the museum before visiting, especially for groups.",
+      "verificationUrl": "https://www.vantx.gov/2314/Van-Area-Oil-and-Historical-Museum",
+      "questionEvidenceUrl": "https://www.vantx.gov/2314/Van-Area-Oil-and-Historical-Museum"
+    },
+    {
+      "questionOrigin": "editorial-research",
+      "reviewCycle": "quarterly",
+      "reviewed": "2026-12-07",
+      "question": "What is inside the former Pure Oil warehouse?",
+      "answer": "The 2022 district guide describes previous oil tools, a miniature pump, farm and household objects and surveying equipment. Ask what is on display today; this is historical exhibit evidence, not a current inventory.",
+      "verificationUrl": "https://www.geddieconnections.com/wp-content/uploads/2025/01/VZ-Foundation-District-Guide.pdf#page=26",
+      "questionEvidenceUrl": "https://www.geddieconnections.com/wp-content/uploads/2025/01/VZ-Foundation-District-Guide.pdf#page=26"
+    },
+    {
+      "questionOrigin": "editorial-research",
+      "reviewCycle": "quarterly",
+      "reviewed": "2026-12-07",
+      "question": "Why is this museum in a warehouse?",
+      "answer": "The American Oil & Gas Historical Society describes the former Pure Oil equipment warehouse as built in 1930 for the oil field. The district guide documents its subsequent reuse and museum incorporation in 1987.",
+      "verificationUrl": "https://aoghs.org/texas-petroleum-museums/",
+      "questionEvidenceUrl": "https://www.geddieconnections.com/wp-content/uploads/2025/01/VZ-Foundation-District-Guide.pdf#page=26"
+    },
+    {
+      "questionOrigin": "editorial-research",
+      "reviewCycle": "monthly",
+      "reviewed": "2026-12-07",
+      "question": "Can I see the railroad historical marker?",
+      "answer": "The city documents its May 10, 2025 dedication at the museum, commemorating the July 1930 Grand Saline–Van spur. Confirm grounds and marker access before travel.",
+      "verificationUrl": "https://www.vantx.gov/m/newsflash/home/detail/88",
+      "questionEvidenceUrl": "https://www.vantx.gov/m/newsflash/home/detail/88"
+    },
+    {
+      "questionOrigin": "editorial-research",
+      "reviewCycle": "monthly",
+      "reviewed": "2026-12-07",
+      "question": "Is the museum accessible for wheelchair users?",
+      "answer": "The published city information does not confirm step-free entry, accessible parking, restrooms or seating. Call 903-216-1765 to discuss access before making the trip.",
+      "verificationUrl": "https://www.vantx.gov/2314/Van-Area-Oil-and-Historical-Museum",
+      "questionEvidenceUrl": "https://www.vantx.gov/2314/Van-Area-Oil-and-Historical-Museum"
+    },
+    {
+      "questionOrigin": "editorial-research",
+      "reviewCycle": "quarterly",
+      "reviewed": "2026-12-07",
+      "question": "Would children enjoy the museum?",
+      "answer": "School-age children can connect the history of drilling, equipment and rail transport. For younger children, plan a shorter visit and a separate city park stop. Ask staff about current displays and rules.",
+      "verificationUrl": "https://www.geddieconnections.com/wp-content/uploads/2025/01/VZ-Foundation-District-Guide.pdf#page=26",
+      "questionEvidenceUrl": "https://vantexas.org/2169/Parks-Recreation"
+    },
+    {
+      "questionOrigin": "editorial-research",
+      "reviewCycle": "monthly",
+      "reviewed": "2026-12-07",
+      "question": "How much time should I allow?",
+      "answer": "Set aside about 45–75 minutes as an editorial planning estimate, with separate driving time to downtown and parks. Verify opening and group arrangements before departure.",
+      "verificationUrl": "https://www.vantx.gov/2314/Van-Area-Oil-and-Historical-Museum",
+      "questionEvidenceUrl": "https://www.vantx.gov/2314/Van-Area-Oil-and-Historical-Museum"
+    },
+    {
+      "questionOrigin": "editorial-research",
+      "reviewCycle": "quarterly",
+      "reviewed": "2026-12-07",
+      "question": "Why was the Van oil field historically significant?",
+      "answer": "The Handbook of Texas identifies the Van field as the first completely unitized field in Texas and the midcontinent, making its coordinated development important to petroleum history.",
+      "verificationUrl": "https://www.tshaonline.org/handbook/entries/van-field",
+      "questionEvidenceUrl": "https://www.tshaonline.org/handbook/entries/van-field"
+    },
+    {
+      "questionOrigin": "editorial-research",
+      "reviewCycle": "monthly",
+      "reviewed": "2026-12-07",
+      "question": "Is food available at the museum?",
+      "answer": "The historic warehouse housed a restaurant between 1971 and 1982 according to the district guide; that does not establish current dining. Confirm food policies and arrange a separate meal.",
+      "verificationUrl": "https://www.geddieconnections.com/wp-content/uploads/2025/01/VZ-Foundation-District-Guide.pdf#page=26",
+      "questionEvidenceUrl": "https://www.geddieconnections.com/wp-content/uploads/2025/01/VZ-Foundation-District-Guide.pdf#page=26"
+    }
+  ],
   "red-river-valley-museum-vernon": [
     {
       "question": "How much is admission and when does the Red River Valley Museum open?",

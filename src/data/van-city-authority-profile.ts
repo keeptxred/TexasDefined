@@ -86,7 +86,7 @@ export const vanCityAuthorityProfile: CityAuthorityProfile = {
     "firstTime": [
       {
         "title": "Begin at the oil museum",
-        "summary": "Call ahead for the current schedule and entrance. Ask staff about the 1929 discovery and the Grand Saline–Van railway spur, commemorated in 2025.",
+        "summary": "Call ahead for the current schedule and entrance. Ask staff about the 1929 discovery and the Grand Saline–Van railway spur, commemorated in 2025. Set aside 45–75 minutes as a planning estimate, then allow separate driving time to the discovery marker.",
         "href": "/destination/van-area-oil-and-historical-museum"
       },
       {
@@ -125,7 +125,7 @@ export const vanCityAuthorityProfile: CityAuthorityProfile = {
     "family": [
       {
         "title": "Oil and transportation",
-        "summary": "For school-age children, use the oil museum to explain how discoveries create new industries and why railroads provided heavy freight connections.",
+        "summary": "For school-age children, use the oil museum to explain how discoveries create new industries and why railroads provided heavy freight connections. The former warehouse and relocated derrick provide a way to discuss industrial work; confirm whether any specific exhibits are currently accessible.",
         "href": "/destination/van-area-oil-and-historical-museum"
       },
       {
@@ -147,6 +147,10 @@ export const vanCityAuthorityProfile: CityAuthorityProfile = {
       {
         "title": "Three distinct local stops",
         "summary": "The downtown well marker, west-of-town museum and East Main Street park are not one walkable complex. Plan separate drives and check entrance guidance."
+      },
+      {
+        "title": "A half-day from DFW or Tyler",
+        "summary": "From DFW take I-20 east through Canton; from Tyler take I-20 west. On a confirmed museum day, visit the warehouse, downtown well marker and a city park. On a closed day, use the public marker and parks instead."
       }
     ],
     "shoppingEntertainment": [
@@ -188,7 +192,7 @@ export const vanCityAuthorityProfile: CityAuthorityProfile = {
     },
     {
       "title": "The Piney Woods gateway",
-      "summary": "Van's position on I-20 is particularly useful for travelers from Dallas–Fort Worth heading toward Tyler and East Texas. The gateway framing describes travel access, not an official exclusive city designation or a forest boundary.",
+      "summary": "Van's position on I-20 is particularly useful for travelers from Dallas–Fort Worth heading toward Tyler and East Texas. The gateway framing describes travel access, not an official exclusive city designation or a forest boundary. From Dallas, plan a stop before continuing east to Tyler; from Tyler, reverse the route for a half-day heritage trip. Canton is a separate westward stop for First Monday, not part of the museum grounds.",
       "links": [
         {
           "label": "City of Van — location",
@@ -220,7 +224,7 @@ export const vanCityAuthorityProfile: CityAuthorityProfile = {
     },
     {
       "title": "Oil industry, schools and railroad",
-      "summary": "Pure Oil's 1927 exploration led to field discovery in 1929. A coordinated unitized field changed petroleum production practice; the July 1930 spur connected Grand Saline and Van. A new historical marker was dedicated at the museum on May 10, 2025.",
+      "summary": "Pure Oil's 1927 exploration led to field discovery in 1929. A coordinated unitized field changed petroleum production practice; the July 1930 spur connected Grand Saline and Van. A new historical marker was dedicated at the museum on May 10, 2025. The museum occupies a former Pure Oil equipment warehouse built in 1930, according to the American Oil & Gas Historical Society. Its local heritage focus makes it a different stop from the East Texas Oil Museum in Kilgore.",
       "links": [
         {
           "label": "Van field history",
@@ -233,6 +237,14 @@ export const vanCityAuthorityProfile: CityAuthorityProfile = {
         {
           "label": "Oil museum visitor guide",
           "href": "/destination/van-area-oil-and-historical-museum"
+        },
+        {
+          "label": "American Oil & Gas Historical Society — Texas museums",
+          "href": "https://aoghs.org/texas-petroleum-museums/"
+        },
+        {
+          "label": "2022 cultural district guide — historical museum exhibits",
+          "href": "https://www.geddieconnections.com/wp-content/uploads/2025/01/VZ-Foundation-District-Guide.pdf#page=26"
         }
       ]
     }
