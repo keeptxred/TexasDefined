@@ -113,6 +113,15 @@ try{
   for(const slug of ["zion-hill-baptist-church-nacogdoches","stephen-f-austin-experimental-forest","mission-dolores","caddo-mounds-state-historic-site"]){
     if(!article.includes(slug))errors.push("Road trip missing link to "+slug);
   }
+  const town=await sourceText("/destination/san-augustine");
+  for(const marker of ["Hollis Building", "1889", "James Pinckney Henderson", "Kenneth L. Anderson", "Augus Theatre", "Lewis Railroad Hotel", "Downtown architecture walk", "James_Pickney_Henderson_Statue.jpg", "Lewis_Hotel_Wiki.jpg", "5405012178"]){
+    if(!town.includes(marker))errors.push("San Augustine missing expanded downtown content: "+marker);
+  }
+  for(const path of ["/destination/san-augustine-county-courthouse","/county/san-augustine"]){
+    const companion=await sourceText(path);
+    if(!companion.includes('href="/destination/san-augustine"'))errors.push(path+" missing reciprocal town link");
+  }
+  if(!article.includes('href="/destination/san-augustine"'))errors.push("Road trip missing reciprocal town link");
   const zion=await sourceText("/destination/zion-hill-baptist-church-nacogdoches");
   if(!zion.includes("zion-hill-historic-district-nacogdoches"))errors.push("Zion Hill church missing district reciprocal link");
   const forest=await sourceText("/destination/stephen-f-austin-experimental-forest");
