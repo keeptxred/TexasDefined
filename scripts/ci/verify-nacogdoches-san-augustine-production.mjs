@@ -114,7 +114,7 @@ try{
     if(!article.includes(slug))errors.push("Road trip missing link to "+slug);
   }
   const town=await sourceText("/destination/san-augustine");
-  for(const marker of ["Hollis Building", "1889", "James Pinckney Henderson", "Kenneth L. Anderson", "Augus Theatre", "Lewis Railroad Hotel", "Downtown architecture walk", "James_Pickney_Henderson_Statue.jpg", "Lewis_Hotel_Wiki.jpg", "5405012178"]){
+  for(const marker of ["Knight Parker Building", "Stuckey and Miller Clinic", "Art Moderne", "Hollis Building", "1889", "James Pinckney Henderson", "Kenneth L. Anderson", "Augus Theatre", "Lewis Railroad Hotel", "Downtown architecture walk", "James_Pickney_Henderson_Statue.jpg", "Lewis_Hotel_Wiki.jpg", "5405012178"]){
     if(!town.includes(marker))errors.push("San Augustine missing expanded downtown content: "+marker);
   }
   for(const path of ["/destination/san-augustine-county-courthouse","/county/san-augustine"]){
