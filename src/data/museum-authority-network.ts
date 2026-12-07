@@ -41,17 +41,21 @@ export const museumAuthorityDossiers: Record<string, MuseumAuthorityDossier> = {
       "texas-art"
     ],
     whyVisit: "The regional museum is a natural starting point for understanding the Red River country: ranching and the Waggoner family, art, natural history and wildlife are interpreted together. Unlike the former jail museum downtown, it offers galleries organized around regional subjects.",
-    visitorStrategy: "Plan 60–90 minutes as an editorial estimate. Start at the Waggoner Gallery, continue to the wildlife and art displays, then drive downtown for murals and a meal. Regular hours and paid admission are on the operator visitor page; Saturday closes earlier and Sunday and Monday are closed.",
-    accessibility: "The operator identifies a curb cut, manual entrance doors and staff help when requested by phone. Two manual wheelchairs are available subject to availability. Contact 940-553-1848 about specific access, restrooms and seating before your visit.",
-    familiesAndGroups: "Families can alternate the wildlife specimens with ranch history and art to suit attention spans. Some specimens are taxidermy; prepare sensitive children accordingly. Call 940-553-1848 for large group arrangements and current prices.",
-    researchValue: "Use the ranch and studio interpretation as a starting point for researching Electra Waggoner Biggs and the role of ranch families in North Texas. Compare regional themes with the local memorabilia kept in the Cumberland Street historical museum; ask staff about research access rather than assuming a public archive.",
+    visitorStrategy: "Plan 60–90 minutes as an editorial estimate. Start at the Waggoner Gallery, continue to the wildlife and art displays, then drive downtown for murals and a meal. Saturday closes earlier; Sunday and Monday are closed. The operator currently warns that renovation may temporarily close some areas. Ask about the galleries that matter to you before traveling; the lobby shop sells souvenirs and books.",
+    accessibility: "The operator identifies a curb cut, manual entrance doors and staff help when requested by phone. Two manual wheelchairs are available subject to availability. The operator says exhibitions and restrooms are wheelchair accessible and permits motorized scooters and trained service animals. Contact 940-553-1848 for accommodation details or renovation-related access changes.",
+    familiesAndGroups: "Families can alternate the wildlife specimens with ranch history and art to suit attention spans. Some specimens are taxidermy; prepare sensitive children accordingly. Advance-booked school tours are free; schedule at least one month ahead with one adult for each 15 students. Private tours and themed activity tours are separately priced. Call 940-553-1848 to make arrangements.",
+    researchValue: "Use the ranch and studio interpretation as a starting point for researching Electra Waggoner Biggs and the role of ranch families in North Texas. Compare regional themes with the local memorabilia kept in the Cumberland Street historical museum; the regional museum offers scheduled staff-assisted research, including photographs and historical primary materials. Check the published $10 archive retrieval visit fee, member exemption and $1 per-page copy fee before booking.",
     exhibits: [
+      {
+        heading: "Berry History and Science Gallery",
+        detail: "Fossils and Native artifacts collected in the Red River Valley introduce the county’s deep history; later displays interpret Quanah Parker, the Doan family and the Great Western Trail."
+      },
       {
         heading: "Waggoner Gallery",
         detail: "Explore the Waggoner Ranch story and the recreated studio of sculptor Electra Waggoner Biggs, connecting ranch wealth with Texas art."
       },
       {
-        heading: "Bond Trophy and Game Room",
+        heading: "Bond Big Game Gallery",
         detail: "Animal specimens provide a different lens on wildlife and hunting history; check current displays and consider suitability for younger visitors."
       },
       {
@@ -78,6 +82,9 @@ export const museumAuthorityDossiers: Record<string, MuseumAuthorityDossier> = {
       }
     ],
     sources: [
+      { label: "Berry Gallery", url: "https://www.rrvmuseum.org/the-berry-gallery", use: "Fossils, Indigenous history, Doan family and cattle trail interpretation" },
+      { label: "Group tours", url: "https://www.rrvmuseum.org/group-tours", use: "School tour policy, supervision and private pricing" },
+      { label: "Research assistance", url: "https://www.rrvmuseum.org/research-assistance", use: "Research appointments and archive retrieval fees" },
       {
         label: "Museum visitor information",
         url: "https://www.rrvmuseum.org/visitor-information",
@@ -135,7 +142,7 @@ export const museumAuthorityDossiers: Record<string, MuseumAuthorityDossier> = {
     ],
     whyVisit: "The former county jail on Cumberland Street gives local history a setting of its own. Rather than repeating the regional art and wildlife galleries on College Drive, this smaller museum focuses on the people and community memories of Vernon and Wilbarger County.",
     visitorStrategy: "Treat this as a planned appointment or confirmed open visit, not an unconditional stop. City tourism identifies the attraction but independent directory and visitor listings differ on contact information and hours. Allow 45–60 minutes if open, then see the courthouse square and downtown murals.",
-    accessibility: "The museum occupies a former jail, but the current step-free route, internal thresholds, accessible parking and restroom provision have not been verified. Ask city visitor information to connect you with museum staff about individual requirements before arrival.",
+    accessibility: "The museum occupies a former jail, but the current step-free route, internal thresholds, accessible parking and restroom provision have not been verified. Call Vernon tourism at 940-552-2581 and ask to be connected with museum staff about individual requirements before arrival.",
     familiesAndGroups: "Local memorabilia and the former jail setting may interest children learning how county government and everyday life changed. Do not promise access to cells or hands-on activities. Families and larger groups should confirm operating arrangements, capacity and accessibility first.",
     researchValue: "For genealogy or a Vernon business history project, ask whether the museum has relevant local material and whether research access requires an appointment. Do not assume a digitized collection or staff research service. The county handbook provides independent historical context.",
     exhibits: [
@@ -144,8 +151,8 @@ export const museumAuthorityDossiers: Record<string, MuseumAuthorityDossier> = {
         detail: "The building is itself part of the attraction; it is distinct from the current jail at 5215 College Drive. Ask whether any jail interiors are accessible."
       },
       {
-        heading: "Community memorabilia",
-        detail: "Local objects and accounts connect everyday life with the changing role of Vernon as a market and government center. Current individual displays are not independently confirmed."
+        heading: "Vernon businesses and music",
+        detail: "City tourism identifies historic-building, Roy Orbison, local business and Waggoner Ranch subjects. A June 2021 curator-led documentary also shows industrial and pre-electricity artifacts. Confirm which displays are currently available."
       },
       {
         heading: "Military history",
@@ -171,6 +178,9 @@ export const museumAuthorityDossiers: Record<string, MuseumAuthorityDossier> = {
       }
     ],
     sources: [
+      { label: "Vernon tourism contact", url: "https://www.visitvernontx.com/contact/", use: "Current city visitor-information contact, not the museum telephone" },
+      { label: "2021 curator-led documentary, part 1", url: "https://www.youtube.com/watch?v=S6M-GI1nAzo", use: "Historical evidence of local music and building displays; not current availability" },
+      { label: "2021 curator-led documentary, part 2", url: "https://www.youtube.com/watch?v=UMbdKiFB6lI", use: "Historical context for local industry, businesses and pre-electricity artifacts" },
       {
         label: "Vernon tourism",
         url: "https://www.visitvernontx.com/about/",

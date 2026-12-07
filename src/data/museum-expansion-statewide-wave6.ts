@@ -132,7 +132,7 @@ export const statewideMuseumExpansionWave6Destinations: Destination[] = [
     coordinates: { lat: 34.15788, lng: -99.32083 },
     hero: { src: "https://upload.wikimedia.org/wikipedia/commons/5/55/Red_River_Valley_Museum%2C_Vernon%2C_TX_Picture_2202.jpg", alt: "Red River Valley Museum building in Vernon, July 2008", width: 2592, height: 1944, credit: "Billy Hathorn · CC BY-SA 3.0 · Wikimedia Commons" },
     bestSeason: "Year-round museum; fall through spring is most comfortable for adding Vernon, ranch-country drives and outdoor North Texas stops.",
-    entryNote: "The museum lists adult admission at $10 and children at $5. Regular hours are Tuesday–Friday 10:30 a.m.–4:30 p.m. and Saturday 10:30 a.m.–2:30 p.m.; closed Sunday and Monday. Verify holidays or changes before driving.",
+    entryNote: "The museum lists adult admission at $10 and children at $5. Regular hours are Tuesday–Friday 10:30 a.m.–4:30 p.m. and Saturday 10:30 a.m.–2:30 p.m.; closed Sunday and Monday. The operator currently warns some galleries may close for renovations; call 940-553-1848 and verify holidays before traveling.",
     highlights: ["Wilbarger County history", "Waggoner Ranch gallery", "History and science collections", "Art and wildlife exhibits"],
     body: [
       "The Red River Valley Museum is unusually broad for a regional institution. Its galleries move from prehistoric and natural-science material into Wilbarger County history, ranching, wildlife and art, giving visitors multiple ways to understand the North Texas landscape and the people who used it.",

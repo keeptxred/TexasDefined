@@ -38,7 +38,7 @@ export const statewideMuseumExpansionWave71Destinations: Destination[] = [
     coordinates: { lat: 34.1521, lng: -99.28343 },
     hero: museumPlaceholder("Wilbarger County Historical Museum"),
     bestSeason: "Year-round when the museum is staffed; fall through spring is especially comfortable for combining the museum with downtown Vernon, Doan's Crossing and other Red River Rolling Plains heritage stops.",
-    entryNote: "Vernon tourism lists the attraction, but no dependable current operator schedule or admission rate was confirmed. Third-party hours and telephone listings conflict; check through the city visitor information page before making a dedicated trip.",
+    entryNote: "Vernon tourism lists the attraction, but no dependable current operator schedule or admission rate was confirmed. Third-party hours and telephone listings conflict; call Vernon tourism at 940-552-2581 for the current museum contact before making a dedicated trip.",
     highlights: [
       "Former Wilbarger County jail setting",
       "Vernon business and community memorabilia",

@@ -17,7 +17,7 @@ export const museumVisitorFaqs: Record<string, MuseumVisitorFaq[]> = {
   "red-river-valley-museum-vernon": [
     {
       "question": "How much is admission and when does the Red River Valley Museum open?",
-      "answer": "The museum lists adult admission at $10 and children at $5. Regular hours are Tuesday–Friday 10:30 a.m.–4:30 p.m. and Saturday 10:30 a.m.–2:30 p.m.; closed Sunday and Monday. Verify holidays or changes before driving.",
+      "answer": "The museum lists adult admission at $10 and children at $5. Regular hours are Tuesday–Friday 10:30 a.m.–4:30 p.m. and Saturday 10:30 a.m.–2:30 p.m.; closed Sunday and Monday. Verify holidays or changes before driving. Some areas may be temporarily closed during renovations; call the museum if a particular gallery matters.",
       "verificationUrl": "https://www.rrvmuseum.org/visitor-information",
       "questionOrigin": "editorial-research",
       "questionEvidenceUrl": "https://www.rrvmuseum.org/visitor-information",
@@ -35,7 +35,7 @@ export const museumVisitorFaqs: Record<string, MuseumVisitorFaq[]> = {
     },
     {
       "question": "Is the Red River Valley Museum wheelchair accessible?",
-      "answer": "The operator describes a curb cut, manual entrance doors and staff assistance by phone. Two manual wheelchairs are available subject to availability; ask about reserving one and other accommodations at 940-553-1848.",
+      "answer": "The operator describes a curb cut, manual entrance doors and staff assistance by phone. Two manual wheelchairs are available subject to availability; ask about reserving one and other accommodations at 940-553-1848. Exhibits and restrooms are wheelchair accessible per the operator; trained service animals and motorized scooters are permitted.",
       "verificationUrl": "https://www.rrvmuseum.org/accessibility",
       "questionOrigin": "editorial-research",
       "questionEvidenceUrl": "https://www.rrvmuseum.org/accessibility",
@@ -62,8 +62,8 @@ export const museumVisitorFaqs: Record<string, MuseumVisitorFaq[]> = {
     },
     {
       "question": "Can schools or larger groups visit together?",
-      "answer": "The operator asks large groups to call 940-553-1848. Confirm the group capacity, price, accessible arrangements and any tour requirements before setting a departure time.",
-      "verificationUrl": "https://www.rrvmuseum.org/visitor-information",
+      "answer": "Advance-booked school field trips are free; arrange a date at least one month ahead and provide one adult for each 15 students. Private and themed tours are available at separate prices. Call 940-553-1848.",
+      "verificationUrl": "https://www.rrvmuseum.org/group-tours",
       "questionOrigin": "editorial-research",
       "questionEvidenceUrl": "https://www.rrvmuseum.org/visitor-information",
       "reviewCycle": "monthly",
@@ -76,6 +76,24 @@ export const museumVisitorFaqs: Record<string, MuseumVisitorFaq[]> = {
       "questionOrigin": "editorial-research",
       "questionEvidenceUrl": "https://www.tripadvisor.com/Attraction_Review-g56822-d2311466-Reviews-Red_River_Valley_Museum-Vernon_Texas.html",
       "reviewCycle": "quarterly",
+      "reviewed": "2026-12-07"
+    },
+    {
+      "question": "Can I research Wilbarger County photographs and family history at the museum?",
+      "answer": "The museum offers arranged staff-assisted research. The published fee for archive material retrieval is $10 per visit (free for members); copies cost $1 per page. Contact 940-553-1848 to check availability and book.",
+      "verificationUrl": "https://www.rrvmuseum.org/research-assistance",
+      "questionOrigin": "editorial-research",
+      "questionEvidenceUrl": "https://www.rrvmuseum.org/research-assistance",
+      "reviewCycle": "monthly",
+      "reviewed": "2026-12-07"
+    },
+    {
+      "question": "Which gallery covers Doan’s Crossing and the Great Western Trail?",
+      "answer": "The Berry Gallery interprets the area’s fossils, Indigenous history, Quanah Parker, the Doan family and cattle drives. Check renovation closures before planning a visit around this gallery.",
+      "verificationUrl": "https://www.rrvmuseum.org/the-berry-gallery",
+      "questionOrigin": "editorial-research",
+      "questionEvidenceUrl": "https://www.rrvmuseum.org/the-berry-gallery",
+      "reviewCycle": "monthly",
       "reviewed": "2026-12-07"
     }
   ],
@@ -91,8 +109,8 @@ export const museumVisitorFaqs: Record<string, MuseumVisitorFaq[]> = {
     },
     {
       "question": "When is the old jail museum open and how much does it cost?",
-      "answer": "Vernon tourism lists the attraction, but no dependable current operator schedule or admission rate was confirmed. Third-party hours and telephone listings conflict; check through the city visitor information page before making a dedicated trip.",
-      "verificationUrl": "https://www.visitvernontx.com/about/",
+      "answer": "Vernon tourism lists the museum but no dependable current operator schedule or admission rate was confirmed. Call the city tourism office at 940-552-2581 for the correct museum contact before traveling; this number is not the museum itself.",
+      "verificationUrl": "https://www.visitvernontx.com/contact/",
       "questionOrigin": "editorial-research",
       "questionEvidenceUrl": "https://www.yellowpages.com/vernon-tx/mip/historical-museum-470036224",
       "reviewCycle": "monthly",
