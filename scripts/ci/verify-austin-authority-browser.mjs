@@ -69,6 +69,7 @@ try{
   const ssr=await get(path);assert.equal(ssr.status,200,path);assert.ok(!/noindex/i.test(ssr.headers.get("x-robots-tag")||""),path);
   const html=(await ssr.text()).replaceAll("&amp;","&");assert.ok(html.includes(canonical),path+" SSR canonical");
   for(const source of record.authorityGuide.sources)assert.ok(html.includes(source.url),path+" SSR citation "+source.url);
+  for(const target of inbound)assert.ok(html.includes('href="'+target+'"')||html.includes('href="'+origin+target+'"'),path+" SSR outbound "+target);
   for(const from of inbound){const res=await get(from);assert.equal(res.status,200,from);assert.ok((await res.text()).includes(path),"missing inbound "+from+" -> "+path);}
   for(const width of [1365,390,320]){
    const context=await browser.newContext({timezoneId:"America/Chicago",viewport:{width,height:width===1365?864:844},isMobile:width<500,hasTouch:width<500,deviceScaleFactor:1});
@@ -78,6 +79,10 @@ try{
     page=await context.newPage();const errors=[];page.on("pageerror",e=>errors.push(String(e)));page.on("response",r=>{if(r.request().resourceType()==="image")network.push({url:r.url(),status:r.status()});});page.on("requestfailed",r=>{if(r.resourceType()==="image")network.push({url:r.url(),failure:r.failure()});});
     const response=await page.goto(canonical,{waitUntil:"domcontentloaded",timeout:45000});assert.equal(response?.status(),200);
     await page.locator("h1").waitFor({state:"visible",timeout:25000});
+    // Streaming SSR exposes planner links before React commits. Root hydration
+    // can temporarily replace that lazy subtree (observed on Driskill 390px).
+    // Require the real hydrated document before checking its lazy sections.
+    await page.locator('html[data-td-root-hydrated="1"]').waitFor({state:"attached",timeout:25000});
     assert.equal(await page.locator("[data-reviewed-editorial-byline]").count(),1,"visible editorial methodology");
     assert.equal(await page.getByRole("heading",{name:"Museums to explore nearby",exact:true}).count(),0,"omit generic museum recommendations on reviewed Austin guide");
     assert.ok(await page.locator("[data-reviewed-paragraph-references]").count()>=4,"contextual research citations");
@@ -97,15 +102,7 @@ try{
       }
       assert.ok(loaded,record.slug+" "+width+" actual image failed to load: "+image.alt);
     }
-    await page.waitForFunction(urls=>urls.every(u=>[...document.querySelectorAll("a[href]")].some(a=>a.href===u)),record.authorityGuide.sources.map(s=>s.url),{timeout:25000});
-    await page.waitForFunction(urls=>urls.every(u=>[...document.querySelectorAll("a[href]")].some(a=>a.href===u)),inbound.map(p=>origin+p),{timeout:25000});
-    // Contextual links can already be in the body while the lazy visit planner
-    // is still streaming its required FAQ and source sections. Wait for the
-    // actual visible sections, not merely the same URLs elsewhere on the page.
-    // A missing, duplicate, or non-visible section still fails this gate.
-    await page.locator("#destination-visitor-faqs").waitFor({state:"visible",timeout:25000});
-    await page.locator("#destination-authority-sources, #"+record.slug+"-sources").waitFor({state:"visible",timeout:25000});
-    const result=await page.evaluate(async ({alts,canonical,slug})=>{
+    const decodedImages=await page.evaluate(async alts=>{
      async function decodedLocalImage(i) {
  if(!i?.currentSrc)throw Error("Image source missing");
  const response=await fetch(i.currentSrc);
@@ -116,7 +113,18 @@ try{
  bitmap.close();
  return result;
 }
-     const decodedImages=await Promise.all(alts.map(alt=>decodedLocalImage([...document.images].find(n=>n.alt===alt))));
+     return Promise.all(alts.map(alt=>decodedLocalImage([...document.images].find(n=>n.alt===alt))));
+    },images.map(i=>i.alt));
+    // Verify the actual post-hydration planner once asynchronous image decoding
+    // is finished. Waiting for SSR URLs and then doing network work can capture
+    // the temporary Suspense fallback rather than the settled visitor page.
+    await page.locator("#destination-visitor-faqs").waitFor({state:"visible",timeout:25000});
+    await page.locator("#destination-authority-sources, #"+record.slug+"-sources").waitFor({state:"visible",timeout:25000});
+    const plannerNav=page.getByRole("navigation",{name:"Related editorial guides for "+record.name,exact:true});
+    await plannerNav.waitFor({state:"visible",timeout:25000});
+    for(const target of inbound)await plannerNav.locator('a[href="'+target+'"],a[href="'+origin+target+'"]').first().waitFor({state:"visible",timeout:25000});
+    await page.waitForFunction(urls=>urls.every(u=>[...document.querySelectorAll("a[href]")].some(a=>a.href===u)),[...record.authorityGuide.sources.map(s=>s.url),...inbound.map(p=>origin+p),...subjectLinks[record.slug].map(p=>origin+p)],{timeout:25000});
+    const result=await page.evaluate(({decodedImages,canonical,slug})=>{
      const nodes=[];for(const tag of document.querySelectorAll('script[type="application/ld+json"]')){try{const parsed=JSON.parse(tag.textContent);nodes.push(...(parsed["@graph"]||[parsed]));}catch{}}
      const item=nodes.find(n=>[n["@type"]].flat().includes("TouristAttraction")&&(n.url===canonical||n["@id"]===canonical+"#attraction"));
      const links=[...document.querySelectorAll("a[href]")].map(a=>a.href);
@@ -124,7 +132,7 @@ try{
      const creditLinks=[...credit?.querySelectorAll("a[href]")||[]].map(a=>({href:a.href,label:a.innerText.trim(),visible:a.getClientRects().length>0}));
      const creditBounds=credit?[...credit.querySelectorAll("a,span")].flatMap(a=>[...a.getClientRects()].map(r=>({left:r.left,right:r.right}))).every(r=>r.left>=-1&&r.right<=innerWidth+1):false;
      return {bodyText:document.body.innerText,visitorFaqSections:document.querySelectorAll("#destination-visitor-faqs").length,duplicateVisitorFaqSections:document.querySelectorAll("#"+slug+"-traveler-questions").length,creditLinks,creditBounds,h1s:[...document.querySelectorAll("h1")].map(x=>x.textContent.trim()),canonical:document.querySelector('link[rel="canonical"]')?.href,robots:document.querySelector('meta[name="robots"]')?.content||"",title:document.title,overflow:Math.max(0,document.documentElement.scrollWidth-innerWidth),links,attraction:item||null,images:decodedImages,sourceSections:document.querySelectorAll("#destination-authority-sources, #"+slug+"-sources").length,legacySourceSections:document.querySelectorAll("#destination-research-sources").length};
-    },{alts:images.map(i=>i.alt),canonical,slug:record.slug});
+    },{decodedImages,canonical,slug:record.slug});
     await page.screenshot({path:out+"/"+record.slug+"-"+width+".png",fullPage:true});
     evidence.pages.push({slug:record.slug,width,...result,links:result.links.filter(l=>l.startsWith(origin)||l.includes("wikimedia.org")||l.includes("creativecommons.org")),errors});
     assert.equal(result.h1s.length,1);assert.equal(result.canonical,canonical);assert.ok(!/noindex/i.test(result.robots));assert.ok(result.overflow<=2,"overflow "+record.slug+" "+width);
