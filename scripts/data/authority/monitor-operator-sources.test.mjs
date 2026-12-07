@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {
-  sourceIndex, normalizedSourceFingerprint, reconcile, sourceByteLimit, readBoundedHtml, reviewedAttractionMonitorRows, heritageDestinationMonitorRows, heritageExhibitionDeadlineAlerts, sutiQuarterlyReviewDue,
+  sourceIndex, normalizedSourceFingerprint, reconcile, sourceByteLimit, readBoundedHtml, reviewedAttractionMonitorRows, heritageDestinationMonitorRows, heritageExhibitionDeadlineAlerts, sutiQuarterlyReviewDue, sanAugustineQuarterlyReviewDue,
 } from "./monitor-operator-sources.mjs";
 
 const html = (text) => "<html><body><main><h1>Operator experience</h1><p>" +
@@ -85,7 +85,7 @@ test("three approved attraction sources are monitored from real canonical record
 
 
 test("all three historic destination canonical guides have bounded, verified operator-source watch", () => {
-  const heritage = heritageDestinationMonitorRows.filter(r => !["alvin-historical-museum", "suti-craft-distillery"].includes(r.id));
+  const heritage = heritageDestinationMonitorRows.filter(r => !["alvin-historical-museum", "suti-craft-distillery", "san-augustine"].includes(r.id));
   assert.equal(heritage.length, 14);
   assert.deepEqual([...new Set(heritage.map((r) => r.id))].sort(), [
     "lbj-presidential-library-austin", "mission-san-jose-san-antonio", "texas-state-capitol",
@@ -166,4 +166,16 @@ test("SuTi quarterly editorial review is due even without an operator fingerprin
   const source = 'export const sutiCraftDistilleryAuthority: Destination = {"slug":"suti-craft-distillery","sourceCheckedAt":"2026-11-29"};';
   assert.equal(sutiQuarterlyReviewDue(source, "2027-02-26"), false);
   assert.equal(sutiQuarterlyReviewDue(source, "2027-02-27"), true);
+});
+
+
+test("San Augustine has bounded weekly source coverage plus 90-day editorial review", async () => {
+  const rows = heritageDestinationMonitorRows.filter(row => row.id === "san-augustine");
+  assert.equal(rows.length, 3);
+  assert.ok(rows.some(row => row.sourceUrl.includes("/mainst")));
+  assert.ok(rows.some(row => row.sourceUrl.includes("downtowntx.org")));
+  assert.ok(rows.some(row => row.sourceUrl.includes("historic-lewis-railroad-hotel")));
+  const source = 'export const nacogdochesSanAugustineAuthorityDestinations: Destination[] = [{"slug":"san-augustine","sourceCheckedAt":"2026-12-07"}];';
+  assert.equal(sanAugustineQuarterlyReviewDue(source, "2027-03-06"), false);
+  assert.equal(sanAugustineQuarterlyReviewDue(source, "2027-03-07"), true);
 });
