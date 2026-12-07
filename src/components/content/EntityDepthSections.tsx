@@ -83,7 +83,7 @@ export function EntityDepthSections({ entity, related }: { entity: TexasEntityRe
           <h2 id="city-systems-heading" className="mt-2 font-display text-4xl">{entity.name} systems at a glance</h2>
         </div>
         <div>
-          {entity.slug === "van" && cityProfile.supportingPhoto ? <figure className="mb-8 max-w-none overflow-hidden border border-border bg-muted/20">
+          {entity.slug === "van" && cityProfile.supportingPhoto ? <figure className="mb-8 overflow-hidden border border-border bg-muted/20">
             <img src={entity.slug === "alvin" ? "/media/remote?url=" + encodeURIComponent(cityProfile.supportingPhoto.src) : cityProfile.supportingPhoto.src} alt={cityProfile.supportingPhoto.alt} width={cityProfile.supportingPhoto.width} height={cityProfile.supportingPhoto.height} className="h-auto w-full" loading="eager" decoding="async" />
             <figcaption className="px-4 py-3 text-xs leading-5 text-muted-foreground">{cityProfile.supportingPhoto.alt}. Photograph: <a href={cityProfile.supportingPhoto.sourceUrl} target="_blank" rel="noopener noreferrer" className="underline">{cityProfile.supportingPhoto.credit}</a> · <a href={cityProfile.supportingPhoto.licenseUrl} target="_blank" rel="noopener noreferrer" className="underline">{cityProfile.supportingPhoto.license}</a>.</figcaption>
           </figure> : null}
@@ -223,7 +223,7 @@ export function EntityDepthSections({ entity, related }: { entity: TexasEntityRe
             <div className="mt-4 grid gap-4 sm:grid-cols-3">
               {cityProfile.tripPlanning.stayAreas.map((item) => <article key={item.title} className="border border-border p-5"><strong className="font-display text-xl leading-tight">{item.title}</strong><p className="mt-2 text-sm leading-6 text-muted-foreground">{item.summary}</p></article>)}
             </div>
-            {entity.slug === "van" && <div data-stay-nearby-slot aria-label="Optional hotel planning for Van" />}
+            {entity.slug === "van" && <div data-stay-nearby-slot role="group" aria-label="Optional hotel planning for Van" />}
           </div>
           <div>
             <h3 className="font-display text-2xl">Free things to do</h3>

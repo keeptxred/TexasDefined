@@ -1,7 +1,23 @@
 import { describe, expect, it } from "vitest";
+import { museumAuthorityDossiers } from "./museum-authority-network";
+import { museumVisitorFaqs } from "./museum-visitor-faqs";
 import { statewideMuseumExpansionWave4Destinations } from "./museum-expansion-statewide-wave4";
 
 describe("Texas Broadcast Museum original 2026 radio heritage", () => {
+  it("distinguishes the current entrance, announced expansion and verified visitor policy", () => {
+    const slug = "texas-broadcast-museum-kilgore";
+    const dossier = museumAuthorityDossiers[slug];
+    const faqs = museumVisitorFaqs[slug];
+    expect(dossier.reviewed).toBe("2026-12-07");
+    expect(dossier.visitorStrategy).toContain("416 E Main Street");
+    expect(dossier.visitorStrategy).toContain("500 E Main Street");
+    expect(dossier.visitorStrategy).toContain("not confirmed");
+    expect(dossier.familiesAndGroups).toContain("under 12");
+    expect(faqs).toHaveLength(11);
+    expect(faqs.every(faq => faq.questionOrigin === "editorial-research")).toBe(true);
+    expect(faqs.find(faq => faq.question.includes("Oswald"))?.answer).toContain("does not establish");
+    expect(dossier.connections.map(link => link.href)).toContain("/explore/region/piney-woods");
+  });
   it("anchors Diane Day to a verified induction rather than inventing an exhibit", () => {
     const museum = statewideMuseumExpansionWave4Destinations.find((entry) => entry.slug === "texas-broadcast-museum-kilgore");
     expect(museum).toBeDefined();
