@@ -277,6 +277,10 @@ const route = read("src/routes/events.index.tsx");
 const lazyRoute = read("src/routes/events.index.lazy.tsx");
 const landing = read("src/components/events/EventsLandingPage.tsx");
 const routeSurface = `${lazyRoute}\n${landing}`;
+for (const marker of ["tdEventsLandingHydrated", "texasdefined:events-landing-hydrated", "data-stay-nearby-slot"]) requireText(landing, marker, "events lazy-route hydration and explicit lodging slot");
+for (const script of ["public/expedia-travel.js", "public/stay-affiliate-options.js"]) {
+  for (const marker of ["tdEventsLandingHydrated", "texasdefined:events-landing-hydrated"]) requireText(read(script), marker, "events affiliate DOM readiness gate");
+}
 const venueEventFacade = read("src/data/sports-venue-events.functions.ts");
 const sportsVenueRoute = read("src/routes/sports-venue.$slug.tsx");
 const sportsVenuePilot = read("src/components/sports/SportsVenueGuidePilotContent.tsx");
