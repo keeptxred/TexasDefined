@@ -219,6 +219,10 @@ try {
     "Cirque Musica Quick Pass",
     "A Jazzy Christmas - Suite Ticket",
     "A Christmas Story Meet & Greet Add-On",
+    "Add-on For Combined Rene Vaca And That Mexican OT M&G Only (post show)",
+    "ADDON for a comedy show",
+    "Artist M&G Only",
+    "Artist Meet and Greet Only",
     "Cirque Musica - Parking Only",
     "Pentatonix: Parking Tickets",
   ]) {

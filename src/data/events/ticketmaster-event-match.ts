@@ -88,6 +88,11 @@ export function ticketmasterShowtimeMatches(
  */
 export function ticketmasterIsPrimaryAdmissionTitle(name: string): boolean {
   const normalized = name.trim().toLowerCase().replace(/[–—]/g, "-");
+  // Explicitly ancillary products are not admission even when the provider
+  // omits the longer "not a concert ticket" disclaimer.
+  if (/^(?:add[\s-]?on|m\s*&\s*g|meet\s*(?:&|and)\s*greet)\s+(?:for\b|only\b|[:\-])/.test(normalized)
+    || /^(?:add[\s-]?on)\b/.test(normalized)
+    || /\b(?:m\s*&\s*g|meet\s*(?:&|and)\s*greet)\s+only\b/.test(normalized)) return false;
   // Some arenas expose parking inventory under a branded garage name,
   // with the real show as the suffix. This is not admission to the show.
   if (/^(?:(?:fifth|5th)\s+third\s+)?garage\s*[:\-]/.test(normalized)

@@ -75,7 +75,7 @@
 .ev-days { display: grid; grid-template-columns: repeat(7,minmax(0,1fr)); border-top: 1px solid var(--border); border-left: 1px solid var(--border); }
 .ev-day { min-height: 5rem; border: 0; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: .5rem; font: inherit; font-size: .875rem; color: inherit; text-align: left; background: transparent; cursor: pointer; transition: background-color .15s; }
 .ev-day:hover { background: var(--surface); }
-.ev-day-dim { color: color-mix(in oklab, var(--muted-foreground) 50%, transparent); }
+.ev-day-dim { color: var(--muted-foreground); background: var(--surface); }
 .ev-day-selected { background: var(--surface); box-shadow: inset 0 0 0 1px var(--primary); }
 .ev-day-num, .ev-day-count { font-weight: 600; }
 .ev-day-count { display: block; margin-top: .5rem; color: var(--primary); font-size: .75rem; }
