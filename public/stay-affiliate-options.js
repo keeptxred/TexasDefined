@@ -839,6 +839,7 @@
 
   function sync() {
     scheduled = false;
+    if (window.location.pathname.replace(/\/+$/, "") === "/events" && document.documentElement.dataset.tdEventsLandingHydrated !== "1") return;
     if (/^\/sports\/teams\/[a-z0-9-]+\/?$/.test(window.location.pathname) && !document.querySelector('[data-pro-team-hydrated="true"]')) return;
     if (waitingForFootballCountyHydration()) return;
     addStyles();
@@ -858,6 +859,7 @@
     observer = new MutationObserver(scheduleSync);
     observer.observe(main, { childList: true, subtree: true });
     window.addEventListener("popstate", scheduleSync);
+    window.addEventListener("texasdefined:events-landing-hydrated", scheduleSync);
     window.addEventListener("texasdefined:county-hydrated", scheduleSync);
     window.addEventListener("texasdefined:state-fair-hydrated", scheduleSync);
     window.addEventListener("texasdefined:metro-day-trips-hydrated", scheduleSync);

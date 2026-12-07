@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 
 import bluebonnets from "@/assets/bluebonnets.jpg";
 import { EventTicketCta } from "@/components/events/EventTicketCta";
-import { lazy, Suspense } from "react";
+import { lazy, Suspense, useEffect } from "react";
 const CalendarBookingDiscovery = lazy(() => import("@/components/events/CalendarBookingDiscovery").then((m) => ({default:m.CalendarBookingDiscovery})));
 import { Section, SectionHeader } from "@/components/editorial/SectionHeader";
 import { TexasEventCarousel } from "@/components/editorial/TexasEventCarousel";
@@ -39,6 +39,11 @@ export interface EventsLandingData {
 }
 
 export function EventsLandingPage({ data, search, breadcrumb }: { data: EventsLandingData; search: EventSearch; breadcrumb: ReactNode }) {
+  useEffect(() => {
+    document.documentElement.dataset.tdEventsLandingHydrated = "1";
+    window.dispatchEvent(new Event("texasdefined:events-landing-hydrated"));
+    return () => { delete document.documentElement.dataset.tdEventsLandingHydrated; };
+  }, []);
   const { events, regions, majorEventGuides, eventTimingLinks, eventTopicLinks, eventRegionLinks, featuredVenueGuide, featuredDateLabel, upcomingEventRecords, calendarView } = data;
   const regionName = (id: string) => regions.find((item) => item.id === id)?.name;
   const featured = events[0];
@@ -64,6 +69,7 @@ export function EventsLandingPage({ data, search, breadcrumb }: { data: EventsLa
 
     <Section><Container><SectionHeader eyebrow="Browse the calendar" title="Find something worth the trip" description="Choose a month or day, then narrow by location, event type or venue. Every filtered view has a shareable URL." /><GlobalEventCalendar calendarView={calendarView} regions={regions} search={search} /></Container></Section>
 
+    <div data-stay-nearby-slot aria-label="Places to stay near Texas events" />
     <Suspense fallback={null}><CalendarBookingDiscovery city={search.location?.startsWith("city:") ? search.location.slice(5) : undefined} christmas={search.start?.startsWith("2026-12") || search.end?.startsWith("2026-12")} /></Suspense>
 
     <section className="ev-section"><Container><div className="ev-split"><div>

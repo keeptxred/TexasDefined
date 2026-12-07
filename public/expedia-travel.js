@@ -638,6 +638,8 @@
   }
 
   async function syncSurface() {
+    // EventsLandingPage is lazy; the root-ready event can precede its hydration.
+    if (normalizePath() === "/events" && document.documentElement.dataset.tdEventsLandingHydrated !== "1") return;
     if (/^\/sports\/teams\/[a-z0-9-]+\/?$/.test(window.location.pathname) && !document.querySelector('[data-pro-team-hydrated="true"]')) return;
     // React's State Fair content lazy-hydrates after RootShell. Never mutate
     // the empty affiliate slot before its owning component has committed.
@@ -741,6 +743,7 @@
     }
 
     window.addEventListener("popstate", scheduleSync);
+    window.addEventListener("texasdefined:events-landing-hydrated", scheduleSync);
     window.addEventListener("texasdefined:county-hydrated", scheduleSync);
     window.addEventListener("texasdefined:state-fair-hydrated", scheduleSync);
     window.addEventListener("texasdefined:metro-day-trips-hydrated", scheduleSync);

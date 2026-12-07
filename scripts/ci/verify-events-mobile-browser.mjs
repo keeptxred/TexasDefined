@@ -41,6 +41,8 @@ try {
     try {
       for(const target of pages){
         const page=await context.newPage();
+        const runtimeErrors=[];
+        page.on('pageerror',error=>runtimeErrors.push(error.message));
         try {
           const url=origin+target.route+'?event_visual_verifier='+encodeURIComponent((process.env.GITHUB_SHA||'manual').slice(0,12));
           // Retry bounded transport failures and observed intermittent HTTP 5xx;
@@ -85,6 +87,13 @@ try {
           }
           assert.equal(response?.status(),200,target.key+' '+viewport.key+' HTTP');
           await page.locator('h1').first().waitFor({state:'visible',timeout:12000});
+          if(target.key==='statewide') {
+            await page.waitForFunction(()=>document.documentElement.dataset.tdEventsLandingHydrated==='1',{},{timeout:15000});
+            // Wait for the eligible lodging integration, not merely server-rendered content.
+            await page.locator('[data-stay-nearby-slot] #expedia-travel-surface').waitFor({timeout:15000});
+            await page.locator('[data-stay-nearby-slot] #td-stay-affiliate-options').waitFor({timeout:15000});
+            assert.deepEqual(runtimeErrors.filter(message=>/Minified React error #418|hydration failed|hydration mismatch/i.test(message)),[],'Calendar hydration failed');
+          }
           const d=await page.evaluate((sourceHostname)=>{
             const h1=document.querySelector('h1')?.textContent?.trim() || '';
             const links=[...document.querySelectorAll('a[href]')];
@@ -137,6 +146,7 @@ try {
           if(target.key==='statewide') {
             assert.ok(d.ticketLinks>0,'Statewide calendar missing all ticket CTAs');
             assert.ok(d.ticketFilter,'Statewide calendar missing ticket filter');
+            assert.equal(await page.locator('.ev-ticket-discovery-list h3,.ev-results-list h3').filter({hasText:/^add[\\s-]?on\\b|\\b(?:m\\s*&\\s*g|meet\\s*(?:&|and)\\s*greet)\\s+only\\b/i}).count(),0,'Explicit add-on-only inventory leaked into calendar');
             assert.ok(d.calendarTicketLinks + d.discoveryTicketLinks > 0,'No actual calendar ticket actions in results or discovery');
             assert.ok(d.discoveryTicketLinks<=6,'Supplemental calendar ticket payload exceeds six');
             if(d.discoverySection) {
