@@ -1,0 +1,119 @@
+name: Anderson correction county-family and performance acceptance
+on:
+  push:
+    branches: [verify/authority-8034-county-family]
+    paths: ['.github/workflows/verify-8034-county-family.yml']
+permissions:
+  contents: read
+jobs:
+  county-family:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Wait for actual corrected county revision
+        run: |
+          for attempt in $(seq 1 80); do
+            if curl -fsSL --max-time 20 https://texasdefined.com/county/anderson | grep -q 'Was Fort Houston the same place as Palestine?'; then exit 0; fi
+            sleep 15
+          done
+          exit 1
+      - name: Use exact repository inventory
+        run: node scripts/data/inventory-county-series.mjs /tmp/county-profiles.tsv
+      - name: Verify 254 ordinary canonical routes and legacy redirects
+        run: |
+          cat >/tmp/check-counties.mjs <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const base='https://texasdefined.com';
+          const rows=fs.readFileSync('/tmp/county-profiles.tsv','utf8').trim().split('\n').map(l=>l.split('\t'));
+          assert.equal(rows.length,254);
+          assert.equal(new Set(rows.map(r=>r[0])).size,254);
+          const results=[];
+          let next=0;
+          const get=async(url,redirect='follow')=>{
+            let last;
+            for(let attempt=0;attempt<3;attempt++){
+              try {const res=await fetch(url,{redirect,headers:{'User-Agent':'TexasDefinedCountyAuthorityQA/1.0'},signal:AbortSignal.timeout(30000)});
+                if(res.status>=500){last=new Error('HTTP '+res.status);await res.body?.cancel();continue}return res;
+              }catch(e){last=e}
+              await new Promise(r=>setTimeout(r,500*(attempt+1)));
+            }throw last;
+          };
+          const clean=s=>s.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi,' ').replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi,' ').replace(/<[^>]+>/g,' ').replace(/&(?:amp|nbsp|#39|#x27);/g,' ').replace(/\s+/g,' ');
+          async function worker(){
+            while(next<rows.length){
+              const [slug,legacy,title]=rows[next++];const path='/county/'+slug,url=base+path;
+              const out={slug,legacy,title,issues:[]};
+              try{
+                const res=await get(url);out.status=res.status;out.final=res.url;out.version=res.headers.get('x-texasdefined-worker-version');const html=await res.text();
+                const canonical=html.match(/<link[^>]*rel=["']canonical["'][^>]*href=["']([^"']+)/i)?.[1]||html.match(/<link[^>]*href=["']([^"']+)["'][^>]*rel=["']canonical["']/i)?.[1];
+                out.canonical=canonical;const plain=clean(html);out.words=plain.trim().split(/\s+/).length;
+                const robots=[...html.matchAll(/<meta\b[^>]*(?:name=["'](?:robots|googlebot)["'])[^>]*>/gi)].map(m=>m[0]).join(' ');
+                const image=html.match(/<meta[^>]+property=["']og:image["'][^>]+content=["']([^"']+)/i)?.[1]||html.match(/<meta[^>]+content=["']([^"']+)["'][^>]+property=["']og:image["']/i)?.[1];
+                out.image=Boolean(image);
+                if(res.status!==200||res.url!==url||canonical!==url)out.issues.push('HTTP/final/canonical');
+                if(/noindex/i.test(robots))out.issues.push('noindex');
+                if(!plain.includes('County feature')||!plain.includes('The county in numbers')||plain.indexOf('The county in numbers')>=plain.indexOf('County feature')||out.words<1200||!image)out.issues.push('content/visitor-first/image-metadata');
+                if(/Story unavailable|County unavailable|This county guide is being expanded|We are adding verified details before expanding this page into a full guide/i.test(plain))out.issues.push('placeholder');
+                const red=await get(base+'/article/'+legacy,'manual');out.redirect=red.status;out.target=red.headers.get('location');await red.body?.cancel();
+                if(red.status!==301||new URL(out.target||'/',base).href!==url)out.issues.push('legacy redirect');
+              }catch(e){out.issues.push(e.message)}
+              results.push(out);console.log('COUNTY',JSON.stringify(out));
+            }
+          }
+          await Promise.all(Array.from({length:4},worker));results.sort((a,b)=>a.slug.localeCompare(b.slug));
+          fs.writeFileSync('county-live-audit.json',JSON.stringify(results,null,2));
+          const failed=results.filter(x=>x.issues.length);
+          console.log('COUNTY_SUMMARY',JSON.stringify({checked:results.length,passed:results.length-failed.length,failed,versions:[...new Set(results.map(x=>x.version))]}));
+          assert.equal(failed.length,0);
+          JS
+          node /tmp/check-counties.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: county-live-audit
+          path: county-live-audit.json
+  lighthouse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Wait for actual corrected revision
+        run: |
+          for attempt in $(seq 1 80); do
+            curl -fsSL --max-time 20 https://texasdefined.com/destination/palestine >/tmp/city.html || true
+            curl -fsSL --max-time 20 https://texasdefined.com/county/anderson >/tmp/county.html || true
+            if grep -q 'Railroad Heritage Museum at 808 W Oak Street' /tmp/city.html && grep -q 'Was Fort Houston the same place as Palestine?' /tmp/county.html; then exit 0; fi
+            sleep 15
+          done
+          exit 1
+      - name: Free open-source Lighthouse lab measurements
+        run: |
+          npm install --prefix /tmp/lh --no-save --no-package-lock lighthouse@12.8.2 chrome-launcher
+          cat >/tmp/lh/run.mjs <<'JS'
+          import lighthouse from 'lighthouse';
+          import {launch} from 'chrome-launcher';
+          import fs from 'node:fs';
+          const result=[];
+          for(const path of ['/destination/palestine','/county/anderson','/article/texas-state-railroad-rusk-palestine-history-guide','/events']){
+            const chrome=await launch({chromePath:'/usr/bin/google-chrome',chromeFlags:['--headless','--no-sandbox','--disable-dev-shm-usage']});
+            try{
+              const audit=await lighthouse('https://texasdefined.com'+path,{port:chrome.port,output:'json',logLevel:'error',onlyCategories:['performance','accessibility','best-practices','seo']});
+              const lhr=audit.lhr;const d={path,final:lhr.finalDisplayedUrl,scores:Object.fromEntries(Object.entries(lhr.categories).map(([k,v])=>[k,v.score])),metrics:Object.fromEntries(['server-response-time','first-contentful-paint','largest-contentful-paint','total-blocking-time','cumulative-layout-shift','speed-index'].map(k=>[k,lhr.audits[k]?.numericValue])),runtimeError:lhr.runtimeError,failed:Object.values(lhr.audits).filter(x=>x.score!==null&&x.score<0.9&&x.scoreDisplayMode!=='informative').map(x=>({id:x.id,score:x.score,displayValue:x.displayValue}))};
+              console.log('LIGHTHOUSE',JSON.stringify(d));result.push(d);fs.writeFileSync('lighthouse'+path.replaceAll('/','-')+'.json',JSON.stringify(lhr));
+            }catch(e){console.error('LIGHTHOUSE_ERROR',path,e.message);result.push({path,error:e.message})}finally{await chrome.kill()}
+          }
+          fs.writeFileSync('lighthouse-summary.json',JSON.stringify(result,null,2));if(result.some(x=>x.error||x.runtimeError))process.exitCode=1;
+          JS
+          node /tmp/lh/run.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lighthouse-lab-evidence
+          path: lighthouse*.json
