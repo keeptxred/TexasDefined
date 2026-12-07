@@ -20,6 +20,7 @@ export const sanAugustineCountySanAugustineMissionDoloresElCaminoPineyWoodsArtic
   },
   authorId: "a-hollis",
   publishedAt: "2026-08-19",
+  updatedAt: "2026-12-07",
   readingMinutes: 15,
   tags: [
     "San Augustine County",
@@ -35,6 +36,7 @@ export const sanAugustineCountySanAugustineMissionDoloresElCaminoPineyWoodsArtic
   ],
   featured: false,
   internalLinks: [
+    { href: "/destination/san-augustine", label: "San Augustine downtown walking guide", description: "Find the Henderson memorial, earlier law offices, Hollis Building, Augus Theatre and Lewis Railroad Hotel." },
     { href: "/browse/counties", label: "Browse Texas counties", description: "Explore all 254 Texas county references and county guides." },
     { href: "/county/nacogdoches", label: "Explore Nacogdoches County", description: "Follow El Camino Real west toward Nacogdoches, Caddo history and another early Texas crossroads." },
     { href: "/county/angelina", label: "Explore Angelina County", description: "Continue southwest toward Lufkin, working forests and the Sam Rayburn country." },
@@ -43,7 +45,7 @@ export const sanAugustineCountySanAugustineMissionDoloresElCaminoPineyWoodsArtic
     { href: "/article/why-texas-has-254-counties", label: "Why Texas has 254 counties", description: "See how settlement, travel distance and courthouse access shaped the Texas county map." },
   ],
   relatedCollections: [],
-  relatedDestinations: [],
+  relatedDestinations: ["san-augustine", "san-augustine-county-courthouse", "mission-dolores", "1919-san-augustine-county-jail-museum"],
   body: [
     p("San Augustine County sits in the deep Piney Woods near the Louisiana line, where East Texas history is unusually close to the surface. The county seat of San Augustine developed along an ancient travel corridor later formalized as El Camino Real de los Tejas, and the surrounding countryside holds the story of Caddo communities, Spanish missions, early Anglo-American settlement, revolution, Republic-era politics, farming, timber and modern reservoir recreation."),
     p("The county is compact by Texas standards, covering a little more than five hundred square miles of rolling timberland. The Attoyac River forms much of its western boundary, pine and hardwood forests cover broad stretches of the interior, and Sam Rayburn Reservoir reaches into the southern part of the county. San Augustine remains the principal town and county seat, while Broaddus and smaller rural communities connect the courthouse square to farms, forests and lake country."),
