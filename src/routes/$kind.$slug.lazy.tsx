@@ -632,7 +632,7 @@ function EntityPage() {
           : 'grid gap-8 border-b border-border py-10 lg:grid-cols-[minmax(0,1fr)_18rem] lg:items-end'}>
           <div>
             <p className="eyebrow text-primary">{readerLabel(entity.kind)}</p>
-            <h1 className="mt-3 max-w-4xl font-display text-5xl leading-[0.98] sm:text-7xl">{entity.name}</h1>
+            <h1 className="mt-3 max-w-4xl font-display text-5xl leading-[0.98] sm:text-7xl">{entity.kind === "city" && entity.slug === "van" ? "Van, Texas" : entity.name}</h1>
             <p className="mt-6 max-w-3xl text-lg leading-8 text-muted-foreground sm:text-xl">
               <AutoEntityLinks text={description} entities={relatedEntities} maxLinks={4} policy={{ excludedEntityIds: [entity.id] }} />
             </p>

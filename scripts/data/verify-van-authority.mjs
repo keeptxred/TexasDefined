@@ -27,6 +27,14 @@ includes('src/data/destination-sitemap-detail-parity.server.ts', slug);
 includes('src/components/content/VanZandtCountySpotlight.tsx', paths[0]);
 includes('src/components/content/VanZandtCountySpotlight.tsx', paths[1]);
 includes('src/routes/destination.$slug.tsx', slug);
+const manifest = JSON.parse(read('public/museum-verification-manifest.json')).museums.find(x => x.path === paths[1]);
+assert.equal(manifest.faqCount, 11);
+assert.equal(manifest.cadenceDays, 30);
+assert.ok(manifest.sources.some(x => x.sourceUrl.includes('aoghs.org')));
+includes('src/data/museum-authority-network.ts', '"'+slug+'": {');
+includes('src/data/museum-visitor-faqs.ts', '"'+slug+'": [');
+includes('src/data/museum-authority-slugs.ts', slug);
+includes('docs/museum-official-site-benchmarks.json', '"'+slug+'"');
 console.log('PASS repository Van city and museum source, identity and reciprocity checks.');
 if (!process.argv.includes('--live')) process.exit(0);
 
@@ -53,7 +61,7 @@ await Promise.all([
     assert.equal((html.match(/<h1\b/gi)||[]).length,1,'exactly one H1');
     const t=plain(html);
     if(i===0){assert.match(t,/Piney Woods/i);assert.match(t,/2,664/);assert.ok(html.includes(paths[1]));}
-    if(i===1){assert.match(t,/Jarman/i);assert.match(t,/903-216-1765/);assert.ok(html.includes(paths[0]));assert.ok(html.includes(paths[2]));}
+    if(i===1){assert.match(t,/Jarman/i);assert.match(t,/903-216-1765/);assert.match(t,/warehouse/i);assert.match(t,/miniature pump/i);assert.ok(html.includes(paths[0]));assert.ok(html.includes(paths[2]));}
     if(i===2){assert.ok(html.includes(paths[0]));assert.ok(html.includes(paths[1]));}
   })),
   verify('primary sitemap city',async()=>{assert.ok((await fetchText(origin+'/sitemap.xml')).includes('<loc>'+origin+paths[0]+'</loc>'));}),

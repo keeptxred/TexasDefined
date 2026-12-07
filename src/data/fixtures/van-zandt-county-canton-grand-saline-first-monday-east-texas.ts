@@ -8,7 +8,7 @@ export const vanZandtCountyCantonGrandSalineFirstMondayEastTexasArticle: Article
   brandId: "texasdefined",
   slug: "van-zandt-county-canton-grand-saline-first-monday-east-texas",
   title: "Van Zandt County: Canton, Grand Saline, First Monday and the East Texas Edge",
-  dek: "Van Zandt County sits between the Dallas-facing Blackland country and the wooded reaches of East Texas, shaped by Canton, Grand Saline salt, Wills Point railroads, First Monday Trade Days, farms, lakes and old county-seat rivalries.",
+  dek: "Explore Canton First Monday, Van’s oil museum, Grand Saline salt history, rail heritage, lakes and the Piney Woods gateway in Van Zandt County, Texas.",
   category: "texas-history",
   region: "east-texas",
   hero: {
@@ -20,7 +20,7 @@ export const vanZandtCountyCantonGrandSalineFirstMondayEastTexasArticle: Article
   },
   authorId: "a-hollis",
   publishedAt: "2026-08-19",
-  updatedAt: "2026-10-26",
+  updatedAt: "2026-12-07",
   readingMinutes: 14,
   tags: [
     "Van Zandt County",
@@ -57,6 +57,11 @@ export const vanZandtCountyCantonGrandSalineFirstMondayEastTexasArticle: Article
     { label: "Texas Historical Commission — Van Zandt County Courthouse historical marker and Depression-era construction", url: "https://atlas.thc.texas.gov/Details/5467012270" },
     { label: "Grand Saline Salt Palace Museum — salt industry and local heritage", url: "https://grandsalinesaltpalace.com/about" },
     { label: "Van Zandt County Historical Commission — local communities and courthouse history", url: "https://vanzandtcountyhistoricalcommission.wordpress.com/towns-of-van-zandt-county/" },
+    { label: "Census Bureau — county population estimates", url: "https://www.census.gov/quickfacts/fact/table/vanzandtcountytexas/PST045225" },
+    { label: "Handbook of Texas — Van field", url: "https://www.tshaonline.org/handbook/entries/van-field" },
+    { label: "City of Van — railroad marker", url: "https://www.vantx.gov/m/newsflash/home/detail/88" },
+    { label: "American Oil & Gas Historical Society — Texas museums", url: "https://aoghs.org/texas-petroleum-museums/" },
+    { label: "City of Van — official museum visitor information", url: "https://www.vantx.gov/2314/Van-Area-Oil-and-Historical-Museum" },
     { label: "Van Zandt County — local county services", url: "https://www.vanzandtcounty.org/" },
   ],
   relatedCollections: [],
@@ -97,8 +102,8 @@ export const vanZandtCountyCantonGrandSalineFirstMondayEastTexasArticle: Article
     p("The Civil War and emancipation transformed the county's labor system. Black residents built families, churches, schools and communities while facing segregation, political exclusion and unequal access to land and credit. Tenant farming and sharecropping became part of the broader rural economy as both Black and White farmers navigated the difficult postwar agricultural market."),
     p("Late nineteenth-century farmers also became active in agrarian reform movements. Falling commodity prices, railroad rates and debt contributed to support for alliances and populist politics across Northeast Texas. Van Zandt County's farm economy placed it squarely within those statewide debates over who benefited from transportation, finance and market power."),
 
-    h("Van grew from railroad and oil country"),
-    p("The town of Van developed in eastern Van Zandt County along transportation routes and later became closely associated with petroleum. Oil discoveries in the early twentieth century added a new layer to the county economy, bringing wells, leases, workers and infrastructure into a region previously dominated by farms, timber and salt."),
+    h("Van: the 1929 oil discovery and 1930 railroad spur"),
+    p("Van was a farming community before the October 1929 Jarman No. 1 discovery. The Handbook of Texas identifies the Van field as the first completely unitized field in Texas and the midcontinent. The Grand Saline–Van rail spur opened in July 1930; a historical marker was dedicated at the museum on May 10, 2025. The museum occupies a former Pure Oil equipment warehouse built in 1930, according to the American Oil & Gas Historical Society. Call ahead for museum hours and entrance details; city listings disagree."),
     p("Oil and natural gas never erased the older landscape. Instead, mineral development often operated alongside ranching and farming, allowing landowners to combine surface agriculture with subsurface income. That layered land economy remains common across East Texas."),
 
     h("First Monday Trade Days gave Canton a second identity"),
@@ -119,16 +124,18 @@ export const vanZandtCountyCantonGrandSalineFirstMondayEastTexasArticle: Article
 
     h("The county sits on a major east-west corridor"),
     p("Interstate 20 now performs the regional role once played by the Texas and Pacific Railway. It connects Van Zandt County directly with Dallas-Fort Worth to the west and Tyler, Longview and Shreveport to the east. Towns near the interstate have gained logistics, retail and commuter advantages, while more rural areas remain dominated by farms, ranches and scattered homes."),
-    p("This access helps explain modern population growth. Residents can live in Van Zandt County while working in larger employment centers, and Dallas-area visitors can reach Canton, lakes and rural properties relatively quickly. The county therefore functions partly as East Texas countryside and partly as the outer edge of the Metroplex orbit."),
+    p("The Census Bureau reports 59,541 residents in the 2020 census and an estimated 66,130 on July 1, 2025. This access helps explain modern population growth. Residents can live in Van Zandt County while working in larger employment centers, and Dallas-area visitors can reach Canton, lakes and rural properties relatively quickly. The county therefore functions partly as East Texas countryside and partly as the outer edge of the Metroplex orbit."),
 
     h("Canton, Wills Point and Grand Saline tell three different stories"),
-    p("A useful way to understand Van Zandt County is to compare its three best-known towns. Canton represents courthouse government, First Monday and the central road network. Wills Point represents the railroad corridor and the nineteenth-century contest between transportation and civic power. Grand Saline represents geology, salt industry and the industrial potential of the county's northeastern corner."),
+    p("A useful way to understand Van Zandt County is to compare four of its principal towns. Canton represents courthouse government, First Monday and the central road network. Wills Point represents the railroad corridor and the nineteenth-century contest between transportation and civic power. Grand Saline represents geology, salt industry and the industrial potential of the county's northeastern corner. Van represents petroleum development, the 1930 rail spur and I-20 access toward Tyler."),
     p("Van, Edgewood and smaller communities add further layers, but those three towns explain why the county never developed around a single economic center. Each grew from a different reason for people to gather, work and move through the landscape."),
 
     h("How to explore Van Zandt County"),
     p("Begin in Canton at the courthouse and downtown square, then decide whether First Monday is part of the trip or something to experience separately. From Canton, drive north toward Grand Saline to see the shift from county-seat commerce to railroad-and-salt history, or head northwest toward Wills Point for brick streets, depot-era architecture and access toward Lake Tawakoni."),
     p("For outdoor time, Lake Tawakoni State Park offers fishing, paddling, camping and shoreline scenery. A southern loop toward Purtis Creek State Park reveals the more wooded edge of the county and connects naturally with neighboring Henderson County. These routes make it possible to see civic, industrial, rail and natural history in a single county visit."),
 
+    h("A half-day eastern county heritage trip"),
+    p("From Canton or Tyler, drive to Van on I-20 and call the oil museum before leaving. Allow 45–75 minutes for the museum as a planning estimate, then visit the Jarman marker at Walnut and West Ohio streets from public space. Continue separately to McMillan Park or Grand Saline, depending on available time; confirm park and facility hours before departure. For First Monday, plan a separate market day rather than assuming the museum and market have matching schedules."),
     h("What defines Van Zandt County"),
     p("Van Zandt County is defined by its position between regions and eras. It began with salt works, farms and a newly created courthouse government. Railroads elevated Wills Point and Grand Saline, sparking one of the state's most colorful county-seat disputes. Cotton, livestock, oil and gas broadened the economy, while reservoirs and highways connected the county to new forms of recreation and growth."),
     p("Yet the old patterns remain visible. Canton still organizes county government and still draws enormous crowds to a market rooted in courthouse-day trade. Grand Saline still carries the identity created by underground salt. Wills Point still reflects the railroad line that once challenged Canton's civic dominance. That continuity makes Van Zandt County an unusually clear place to see how transportation, geology, agriculture and public institutions shaped Northeast Texas."),
