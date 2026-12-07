@@ -2,6 +2,7 @@ name: Calendar 8032 public read-only diagnostics
 on:
   push:
     branches: [verify/calendar-8032-diagnostics]
+    paths: ['.github/workflows/verify-calendar-8032-diagnostics.yml']
 permissions:
   contents: read
 jobs:
