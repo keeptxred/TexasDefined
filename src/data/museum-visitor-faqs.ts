@@ -2128,84 +2128,102 @@ export const museumVisitorFaqs: Record<string, MuseumVisitorFaq[]> = {
   "texas-broadcast-museum-kilgore": [
     {
       "question": "When can I visit the Texas Broadcast Museum in Kilgore?",
-      "answer": "The City of Kilgore and Texas Association of Broadcasters list regular museum hours Friday and Saturday from 10 a.m. to 5 p.m., with group appointments on other days. Because this specialty museum has limited hours, confirm directly before a long drive.",
-      "verificationUrl": "https://cityofkilgore.com/293/Kilgore-Cultural-District",
+      "answer": "Regular public hours are Friday and Saturday, 10 a.m.–5 p.m. Groups may arrange other times by calling 903-985-8115. Confirm holiday or special-event changes with the museum before traveling.",
+      "verificationUrl": "https://texasbroadcastmuseum.com/",
       "questionOrigin": "editorial-research",
-      "questionEvidenceUrl": "https://tabshow.org/texas-broadcast-museum/",
+      "questionEvidenceUrl": "https://cityofkilgore.com/293/Kilgore-Cultural-District",
       "reviewCycle": "monthly",
-      "reviewed": "2026-10-13"
+      "reviewed": "2026-12-07"
     },
     {
       "question": "What does admission to the Texas Broadcast Museum cost?",
-      "answer": "A Texas Association of Broadcasters profile lists $10 adults, $8 seniors, students, military and first responders, $5 ages three to eleven and free under age three. Older directories still show lower prices, so treat the current operator's reply as the final price before buying.",
+      "answer": "The operator lists $10 adults; $8 seniors, military, students and first responders; $5 ages 3–11; and free admission under age 3. Confirm rates before a special trip.",
       "verificationUrl": "https://texasbroadcastmuseum.com/",
       "questionOrigin": "editorial-research",
       "questionEvidenceUrl": "https://tabshow.org/texas-broadcast-museum/",
-      "reviewCycle": "quarterly",
-      "reviewed": "2026-10-13"
+      "reviewCycle": "monthly",
+      "reviewed": "2026-12-07"
+    },
+    {
+      "question": "Where is the public museum entrance?",
+      "answer": "Use 416 E Main Street, Kilgore, TX 75662. A December 5, 2026 open house was announced for the neighboring expansion at 500 E Main Street; regular access to that building has not been independently confirmed. Do not navigate to the former News Herald storage annex.",
+      "verificationUrl": "https://texasbroadcastmuseum.com/",
+      "questionOrigin": "editorial-research",
+      "questionEvidenceUrl": "https://nexusbroadcast.com/news/texas-broadcast-museum-opens-its-second-kilgore-building-dec-5-roughly-doubling",
+      "reviewCycle": "monthly",
+      "reviewed": "2026-12-07"
+    },
+    {
+      "question": "Is the museum wheelchair accessible, and where can I park?",
+      "answer": "A complete step-free route, accessible restrooms, designated parking and access inside the vintage trucks are not verified in the published visitor information. Call 903-985-8115 before arriving to discuss your specific mobility, parking or stroller needs.",
+      "verificationUrl": "https://texasbroadcastmuseum.com/",
+      "questionOrigin": "editorial-research",
+      "questionEvidenceUrl": "https://cityofkilgore.com/293/Kilgore-Cultural-District",
+      "reviewCycle": "monthly",
+      "reviewed": "2026-12-07"
     },
     {
       "question": "Can I see one of ESPN’s original remote broadcasting trucks?",
-      "answer": "Yes. The museum says original ESPN mobile unit 327 has been preserved and is available for public viewing inside the building. It shows how early sports television was produced away from a studio; contact the operator in advance if viewing that exhibit is essential to your trip.",
+      "answer": "Yes. The operator identifies original ESPN mobile unit 327 as preserved and available for public viewing. Compare it with the earlier DuMont Telecruiser; do not assume visitors may enter or operate either vehicle.",
       "verificationUrl": "https://texasbroadcastmuseum.com/espn-mobile-unit/",
       "questionOrigin": "editorial-research",
       "questionEvidenceUrl": "https://texasbroadcastmuseum.com/espn-mobile-unit/",
-      "reviewCycle": "monthly",
-      "reviewed": "2026-10-13"
+      "reviewCycle": "quarterly",
+      "reviewed": "2026-12-07"
     },
     {
       "question": "Is there a camera connected with the killing of Lee Harvey Oswald on display?",
-      "answer": "The operator lists a broadcast camera associated with the live television coverage of Jack Ruby shooting Lee Harvey Oswald in 1963. It is a serious historical journalism artifact; explain the recording context appropriately for children rather than marketing it as entertainment.",
-      "verificationUrl": "https://texasbroadcastmuseum.com/museum/",
+      "answer": "The museum identifies its GE Image Orthicon camera number 4 from KRLD as present when Jack Ruby shot Lee Harvey Oswald in 1963. Its sister camera number 3 is at the Sixth Floor Museum. Presence at the event does not establish that this particular camera captured the live shooting.",
+      "verificationUrl": "https://texasbroadcastmuseum.com/lee-harvey-oswald-camera/",
       "questionOrigin": "editorial-research",
-      "questionEvidenceUrl": "https://texasbroadcastmuseum.com/museum/",
+      "questionEvidenceUrl": "https://texasbroadcastmuseum.com/lee-harvey-oswald-camera/",
       "reviewCycle": "quarterly",
-      "reviewed": "2026-10-13"
+      "reviewed": "2026-12-07"
     },
     {
       "question": "Can visitors try being television news anchors or radio DJs?",
-      "answer": "The operator describes functioning radio and TV studio displays where guests can role-play a news anchor, weather reporter or disc jockey. These hands-on opportunities distinguish the museum from a static equipment display, although working equipment can occasionally be unavailable.",
-      "verificationUrl": "https://texasbroadcastmuseum.com/",
-      "questionOrigin": "visitor-qna",
-      "questionEvidenceUrl": "https://texasbroadcastmuseum.com/reviews/",
+      "answer": "The museum describes a working TV news set and radio studios, including a disc jockey booth and separate engineering control room. Ask staff about demonstrations and which equipment is available during your visit.",
+      "verificationUrl": "https://texasbroadcastmuseum.com/radio-studio/",
+      "questionOrigin": "editorial-research",
+      "questionEvidenceUrl": "https://texasbroadcastmuseum.com/",
       "reviewCycle": "quarterly",
-      "reviewed": "2026-10-13"
+      "reviewed": "2026-12-07"
     },
     {
       "question": "What is the DuMont Telecruiser and can you see it at the museum?",
-      "answer": "The museum identifies a restored 1949 DuMont Telecruiser, a large early mobile television production vehicle. The historic truck demonstrates how complicated remote broadcasting once was; ask staff before travel whether its interior can be accessed by your group.",
+      "answer": "The museum identifies its restored 1949 DuMont Telecruiser as a mobile television production vehicle. It illustrates how early remote television required a truck full of equipment. Ask staff whether interior access is possible.",
       "verificationUrl": "https://texasbroadcastmuseum.com/",
       "questionOrigin": "editorial-research",
       "questionEvidenceUrl": "https://texasbroadcastmuseum.com/museum/",
       "reviewCycle": "quarterly",
-      "reviewed": "2026-10-13"
+      "reviewed": "2026-12-07"
     },
     {
       "question": "Is the museum good for young children or teens?",
-      "answer": "The broadcast camera, microphone, news set and operating radio studio can appeal to school-age children and especially teens interested in media. Some crime-history interpretation needs parental context. Visitors with younger children should arrange a shorter supervised program.",
-      "verificationUrl": "https://texasbroadcastmuseum.com/reviews/",
+      "answer": "Hands-on news and radio displays can appeal to school-age children and teens. The operator requires children under 12 to be accompanied by an adult at all times. Discuss the serious 1963 news-history artifact with children in an age-appropriate way.",
+      "verificationUrl": "https://texasbroadcastmuseum.com/",
       "questionOrigin": "editorial-research",
-      "questionEvidenceUrl": "https://texasbroadcastmuseum.com/reviews/",
-      "reviewCycle": "quarterly",
-      "reviewed": "2026-10-13"
+      "questionEvidenceUrl": "https://texasbroadcastmuseum.com/",
+      "reviewCycle": "monthly",
+      "reviewed": "2026-12-07"
     },
     {
       "question": "How much time should I budget for the Texas Broadcast Museum?",
-      "answer": "The museum's own reviews describe guests finding more historic material and hands-on activities than expected. An hour to two hours is a sensible editorial estimate, rather than assuming it is a quick 30-minute stop; ask staff if you need a scheduled tour.",
-      "verificationUrl": "https://texasbroadcastmuseum.com/reviews/",
-      "questionOrigin": "visitor-qna",
+      "answer": "Allow about 1–2 hours, an editorial estimate based on the number of exhibits and studio activities rather than an official tour duration. A short stop may miss the trucks or studio activities; ask staff if you need a scheduled tour.",
+      "verificationUrl": "https://texasbroadcastmuseum.com/museum/",
+      "questionOrigin": "editorial-research",
       "questionEvidenceUrl": "https://texasbroadcastmuseum.com/reviews/",
-      "reviewCycle": "monthly",
-      "reviewed": "2026-10-13"
+      "reviewCycle": "quarterly",
+      "reviewed": "2026-12-07"
     },
     {
       "question": "Does the museum have a cafeteria or is Studio 4 a restaurant?",
-      "answer": "The operator describes Studio 4 as a rentable event space, not a public cafeteria or full-service restaurant. Its public pages do not establish everyday museum food service; plan to eat elsewhere in Kilgore unless staff confirms a specific event's catering.",
+      "answer": "Studio 4 is a rentable event space, not an established walk-in restaurant. Ordinary museum food service is not confirmed; plan to eat elsewhere unless staff confirms a specific catered event.",
       "verificationUrl": "https://texasbroadcastmuseum.com/contact-us/",
       "questionOrigin": "editorial-research",
       "questionEvidenceUrl": "https://texasbroadcastmuseum.com/",
       "reviewCycle": "quarterly",
-      "reviewed": "2026-10-13"
+      "reviewed": "2026-12-07"
     }
   ],
   "the-agricultural-museum-arts-center-boerne": [
