@@ -2556,6 +2556,86 @@
           "sourceUrl": "https://broadcastingmagazine.com/story/the-museum-that-ran-out-of-room-kilgore-s-collection-of-cameras-consoles-and-pre",
           "fetchUrl": "https://broadcastingmagazine.com/story/the-museum-that-ran-out-of-room-kilgore-s-collection-of-cameras-consoles-and-pre",
           "label": "Broadcasting Magazine history and 2025 television studio"
+        },
+        {
+          "sourceUrl": "https://www.tshaonline.org/handbook/entries/television",
+          "fetchUrl": "https://www.tshaonline.org/handbook/entries/television",
+          "label": "Handbook of Texas — Television"
+        },
+        {
+          "sourceUrl": "https://www.tshaonline.org/handbook/entries/wfaa",
+          "fetchUrl": "https://www.tshaonline.org/handbook/entries/wfaa",
+          "label": "Handbook of Texas — WFAA"
+        },
+        {
+          "sourceUrl": "https://texasbroadcastmuseum.com/telecruiser-history/",
+          "fetchUrl": "https://texasbroadcastmuseum.com/telecruiser-history/",
+          "label": "Museum — Telecruiser history"
+        },
+        {
+          "sourceUrl": "https://texasbroadcastmuseum.com/telecruiser-com/interior/",
+          "fetchUrl": "https://texasbroadcastmuseum.com/telecruiser-com/interior/",
+          "label": "Museum — Telecruiser interior"
+        },
+        {
+          "sourceUrl": "https://texasbroadcastmuseum.com/telecruiser/",
+          "fetchUrl": "https://texasbroadcastmuseum.com/telecruiser/",
+          "label": "Museum — Telecruiser use"
+        },
+        {
+          "sourceUrl": "https://www.radioworld.com/news-and-business/meet-the-telecruiser",
+          "fetchUrl": "https://www.radioworld.com/news-and-business/meet-the-telecruiser",
+          "label": "Radio World — 2016 founder interview"
+        },
+        {
+          "sourceUrl": "https://www.tvtechnology.com/broadcast-engineering/broadcast-equipment-museum-debuts-in-texas",
+          "fetchUrl": "https://www.tvtechnology.com/broadcast-engineering/broadcast-equipment-museum-debuts-in-texas",
+          "label": "TV Tech — original museum opening"
+        },
+        {
+          "sourceUrl": "https://emuseum.jfk.org/objects/73556/krldtv-camera-3-and-tripod-1-used-the-weekend-of-november",
+          "fetchUrl": "https://emuseum.jfk.org/objects/73556/krldtv-camera-3-and-tripod-1-used-the-weekend-of-november",
+          "label": "Sixth Floor Museum — KRLD camera 3"
+        },
+        {
+          "sourceUrl": "https://emuseum.jfk.org/collections/46110/broadcast-news",
+          "fetchUrl": "https://emuseum.jfk.org/collections/46110/broadcast-news",
+          "label": "Sixth Floor Museum — broadcast archive"
+        },
+        {
+          "sourceUrl": "https://www.loc.gov/collections/edison-company-motion-pictures-and-sound-recordings/articles-and-essays/history-of-edison-sound-recordings/history-of-the-cylinder-phonograph/",
+          "fetchUrl": "https://www.loc.gov/collections/edison-company-motion-pictures-and-sound-recordings/articles-and-essays/history-of-edison-sound-recordings/history-of-the-cylinder-phonograph/",
+          "label": "Library of Congress — cylinder phonograph"
+        },
+        {
+          "sourceUrl": "https://www.kltv.com/2025/01/03/texas-broadcast-museum-opens-working-studio-8-months-after-huge-equipment-salvage/",
+          "fetchUrl": "https://www.kltv.com/2025/01/03/texas-broadcast-museum-opens-working-studio-8-months-after-huge-equipment-salvage/",
+          "label": "KLTV — Studio 8 opening"
+        },
+        {
+          "sourceUrl": "https://www.kltv.com/2024/10/08/texas-broadcast-museum-receives-large-equipment-donation-plans-create-new-studio/?outputType=amp",
+          "fetchUrl": "https://www.kltv.com/2024/10/08/texas-broadcast-museum-receives-large-equipment-donation-plans-create-new-studio/?outputType=amp",
+          "label": "KLTV — equipment donation"
+        },
+        {
+          "sourceUrl": "https://www.kltv.com/2025/09/25/antique-mobile-tv-studio-finds-new-home-kilgore-broadcast-museum/",
+          "fetchUrl": "https://www.kltv.com/2025/09/25/antique-mobile-tv-studio-finds-new-home-kilgore-broadcast-museum/",
+          "label": "KLTV — Syracuse University truck"
+        },
+        {
+          "sourceUrl": "https://texasbroadcastmuseum.com/wp-content/uploads/2025/05/TexasBroadcasMuseumMiniMagazineMay2025-revised.pdf#page=13",
+          "fetchUrl": "https://texasbroadcastmuseum.com/wp-content/uploads/2025/05/TexasBroadcasMuseumMiniMagazineMay2025-revised.pdf",
+          "label": "Museum magazine — RCA artwork"
+        },
+        {
+          "sourceUrl": "https://www.kltv.com/2021/12/01/kilgores-texas-broadcast-museum-displays-piece-tv-history/",
+          "fetchUrl": "https://www.kltv.com/2021/12/01/kilgores-texas-broadcast-museum-displays-piece-tv-history/",
+          "label": "KLTV — RCA artwork display"
+        },
+        {
+          "sourceUrl": "https://www.kltv.com/2026/11/05/east-texas-dj-be-inducted-into-texas-radio-hall-of-fame/",
+          "fetchUrl": "https://www.kltv.com/2026/11/05/east-texas-dj-be-inducted-into-texas-radio-hall-of-fame/",
+          "label": "KLTV — Diane Day interview"
         }
       ]
     },
