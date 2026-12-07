@@ -83,6 +83,10 @@ export function EntityDepthSections({ entity, related }: { entity: TexasEntityRe
           <h2 id="city-systems-heading" className="mt-2 font-display text-4xl">{entity.name} systems at a glance</h2>
         </div>
         <div>
+          {entity.slug === "van" && cityProfile.supportingPhoto ? <figure className="mb-8 max-w-none overflow-hidden border border-border bg-muted/20">
+            <img src={entity.slug === "alvin" ? "/media/remote?url=" + encodeURIComponent(cityProfile.supportingPhoto.src) : cityProfile.supportingPhoto.src} alt={cityProfile.supportingPhoto.alt} width={cityProfile.supportingPhoto.width} height={cityProfile.supportingPhoto.height} className="h-auto w-full" loading="eager" decoding="async" />
+            <figcaption className="px-4 py-3 text-xs leading-5 text-muted-foreground">{cityProfile.supportingPhoto.alt}. Photograph: <a href={cityProfile.supportingPhoto.sourceUrl} target="_blank" rel="noopener noreferrer" className="underline">{cityProfile.supportingPhoto.credit}</a> · <a href={cityProfile.supportingPhoto.licenseUrl} target="_blank" rel="noopener noreferrer" className="underline">{cityProfile.supportingPhoto.license}</a>.</figcaption>
+          </figure> : null}
           {cityProfile.hero ? <figure className="mb-8 overflow-hidden border border-border bg-muted/20">
             <img src={cityProfile.hero.src} alt={cityProfile.hero.alt} className="aspect-video w-full object-cover" loading="lazy" decoding="async" />
             {(cityProfile.hero.credit || cityProfile.hero.sourceUrl) ? <figcaption className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 text-xs leading-5 text-muted-foreground">
@@ -91,7 +95,7 @@ export function EntityDepthSections({ entity, related }: { entity: TexasEntityRe
             </figcaption> : null}
           </figure> : null}
           {entity.slug === "alvin" ? <AlvinHistoricalPhotographs includeDepot={false} /> : null}
-          {cityProfile.supportingPhoto ? <figure className="mb-8 max-w-xl overflow-hidden border border-border bg-muted/20">
+          {entity.slug !== "van" && cityProfile.supportingPhoto ? <figure className="mb-8 max-w-xl overflow-hidden border border-border bg-muted/20">
             <img src={entity.slug === "alvin" ? "/media/remote?url=" + encodeURIComponent(cityProfile.supportingPhoto.src) : cityProfile.supportingPhoto.src} alt={cityProfile.supportingPhoto.alt} width={cityProfile.supportingPhoto.width} height={cityProfile.supportingPhoto.height} className="h-auto w-full" loading="lazy" decoding="async" />
             <figcaption className="px-4 py-3 text-xs leading-5 text-muted-foreground">{cityProfile.supportingPhoto.alt}. Photograph: <a href={cityProfile.supportingPhoto.sourceUrl} target="_blank" rel="noopener noreferrer" className="underline">{cityProfile.supportingPhoto.credit}</a> · <a href={cityProfile.supportingPhoto.licenseUrl} target="_blank" rel="noopener noreferrer" className="underline">{cityProfile.supportingPhoto.license}</a>.</figcaption>
           </figure> : null}
@@ -156,6 +160,16 @@ export function EntityDepthSections({ entity, related }: { entity: TexasEntityRe
       </div>
     </section> : null}
 
+    {entity.kind === 'city' && entity.slug === 'van' ? <section className="border-b border-border py-10" aria-labelledby="van-questions">
+      <p className="eyebrow text-primary">Plan your trip · researched December 7, 2026</p>
+      <h2 id="van-questions" className="mt-2 font-display text-3xl">Van, Texas: common visitor questions</h2>
+      <div className="mt-5 grid gap-5 sm:grid-cols-2">
+        <article><h3 className="font-display text-xl">Where is Van, Texas?</h3><p className="mt-2 text-sm leading-7 text-muted-foreground">Van is in eastern Van Zandt County on Interstate 20, about 72 miles from Dallas and 26 miles from Tyler according to the city. It is a practical gateway toward the Piney Woods, not an official exclusive designation.</p><a className="text-sm text-primary underline" href="https://www.vantx.gov/">City location source</a></article>
+        <article><h3 className="font-display text-xl">What is Van known for?</h3><p className="mt-2 text-sm leading-7 text-muted-foreground">The October 1929 Jarman discovery transformed Van into an oil town. The historic warehouse museum interprets that development and the July 1930 rail spur.</p><a className="text-sm text-primary underline" href="/destination/van-area-oil-and-historical-museum">Oil museum visitor and history guide</a></article>
+        <article><h3 className="font-display text-xl">What can I do on a half-day visit?</h3><p className="mt-2 text-sm leading-7 text-muted-foreground">Call the oil museum first because published weekday hours disagree. Visit the Jarman marker from public space and continue to McMillan Park or Van City Park; allow separate driving time.</p><a className="text-sm text-primary underline" href="https://vantexas.org/2169/Parks-Recreation">City parks source</a></article>
+        <article><h3 className="font-display text-xl">Can I combine Van with Canton or Tyler?</h3><p className="mt-2 text-sm leading-7 text-muted-foreground">Yes. Canton is a separate westbound stop for First Monday and county history; Tyler is eastbound toward East Texas parks. Check each destination's opening schedule.</p><a className="text-sm text-primary underline" href="/county/van-zandt">Van Zandt County trip guide</a></article>
+      </div>
+    </section> : null}
     {cityProfile?.districts?.length ? <section className="border-b border-border py-12" aria-labelledby="city-districts-heading">
       <div className="grid gap-8 lg:grid-cols-[14rem_1fr]">
         <div>

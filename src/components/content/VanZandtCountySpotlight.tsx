@@ -70,6 +70,15 @@ export function VanZandtCountySpotlight() {
               </div>)}
             </div>
           </div>
+          <div className="mt-9 border-t border-border pt-7">
+            <h3 className="font-display text-2xl">Van Zandt County at a glance</h3>
+            <div className="mt-4 grid gap-4 sm:grid-cols-2">
+              <div><h4 className="font-semibold">What is the county seat?</h4><p className="mt-2 text-sm leading-6">Canton, since 1850. The original seat was near Jordan’s Saline. <a className="text-primary underline" href="https://www.tshaonline.org/handbook/entries/van-zandt-county">Handbook of Texas</a>.</p></div>
+              <div><h4 className="font-semibold">How many people live here?</h4><p className="mt-2 text-sm leading-6">The 2020 Census counted 59,541 residents; the July 1, 2025 estimate is 66,130. <a className="text-primary underline" href="https://www.census.gov/quickfacts/fact/table/vanzandtcountytexas/PST045225">Census Bureau</a>.</p></div>
+              <div><h4 className="font-semibold">What is the county known for?</h4><p className="mt-2 text-sm leading-6">Canton’s First Monday, Grand Saline salt, Wills Point railroads and Van’s 1929 oil discovery. <a className="text-primary underline" href="/destination/van-area-oil-and-historical-museum">Van oil museum guide</a>.</p></div>
+              <div><h4 className="font-semibold">Where should visitors start?</h4><p className="mt-2 text-sm leading-6">Choose Canton for the market and courthouse, or Van for a half-day oil heritage trip on I-20. <a className="text-primary underline" href="/city/van">Van travel planning</a>.</p></div>
+            </div>
+          </div>
           <div id="van-zandt-tax-help" className="mt-9 scroll-mt-24 border-t border-border pt-7">
             <p className="eyebrow text-primary">Important local distinction</p>
             <h3 className="mt-2 font-display text-2xl">Where to handle Van Zandt property taxes</h3>
