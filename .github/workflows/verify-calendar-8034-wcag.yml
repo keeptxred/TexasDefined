@@ -8,9 +8,18 @@ permissions:
 jobs:
   audit:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 35
     steps:
-      - run: npm install --prefix /tmp/events-qa --no-save --no-package-lock playwright-core@1.56.1 axe-core@4.10.3
+      - name: Wait for exact protected release on both origins
+        run: |
+          for attempt in $(seq 1 100); do
+            curl -fsSL --max-time 20 https://texasdefined.com/events >/tmp/public.html || true
+            curl -fsSL --max-time 20 https://texasdefined-site.freddy-coppola.workers.dev/events >/tmp/worker.html || true
+            if grep -q 'texas-calendar-method' /tmp/public.html && grep -q 'texas-calendar-method' /tmp/worker.html && grep -q 'role="group" data-stay-nearby-slot' /tmp/worker.html; then exit 0; fi
+            sleep 15
+          done
+          exit 1
+      - run: npm install --prefix /tmp/events-qa --no-save --no-package-lock playwright-core@1.56.1 axe-core@4.14.1
       - name: Confirm both live origins at mobile and desktop
         run: |
           cat >/tmp/events-qa/check.cjs <<'JS'
