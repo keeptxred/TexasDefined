@@ -587,7 +587,7 @@ function DestinationPage() {
       <Container className="relative flex flex-col justify-end" style={{ minHeight: "clamp(24rem, 52vw, 32rem)", paddingTop: "6rem", paddingBottom: "3rem" }}>
         <div className={destination.slug === "alvin-historical-museum" ? "w-fit max-w-full bg-ink p-4 sm:p-6" : "contents"} data-alvin-hero-contrast={destination.slug === "alvin-historical-museum" ? "solid" : undefined}>
         <p className="eyebrow text-ink-foreground/80">{region?.name ?? "Texas"} · {categoryName}</p>
-        <h1 className="mt-4 max-w-4xl font-display text-5xl leading-[0.98] sm:text-7xl">{destination.name}</h1>
+        <h1 className="mt-4 max-w-4xl font-display text-5xl leading-[0.98] sm:text-7xl">{destination.slug === "palestine" ? "Palestine, Texas" : destination.name}</h1>
         <p className="mt-6 max-w-2xl text-lg leading-8 text-ink-foreground/85">{destination.summary}</p>
         {destination.slug === "heritage-center-cherokee-county-rusk" && <p className="mt-2 max-w-2xl text-sm text-ink-foreground/85">Context photograph of the separate Rusk railroad station, not the museum building.</p>}
         {destination.slug === "suti-craft-distillery" && <p className="mt-2 max-w-2xl text-xs leading-5 text-ink-foreground/80">Context photo: Texas rice harvest near El Campo, not the SuTi property or a verified supplier. <a href="https://commons.wikimedia.org/wiki/File:20200724-NRCS-LSC-0038-Rice_Harvesting.jpg" className="underline underline-offset-2" target="_blank" rel="noopener noreferrer">USDA public-domain original</a>.</p>}
