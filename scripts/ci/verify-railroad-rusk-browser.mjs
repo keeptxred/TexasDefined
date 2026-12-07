@@ -1,5 +1,9 @@
 import { createRequire } from "node:module";
-import { mkdir, writeFile } from "node:fs/promises";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
+const reviewedPhotos=JSON.parse(await readFile(new URL("../../src/data/palestine-railroad-reviewed-images.json",import.meta.url),"utf8"));
+const reviewedPhotoFiles=new Set(["Locomotive_125_Texas_State_Railroad_2024.jpg","TSR_300_at_Rusk.jpg","Car_42_Interior_Texas_State_Railroad_2024.jpg","Palestine_Depot_Platform_Texas_State_Railroad_2024.jpg","Texas_State_Railroad,_moving_locomotives.jpg"]);
+const photoByFile=new Map(reviewedPhotos.filter(p=>reviewedPhotoFiles.has(p.file)).map(p=>[p.file,p]));
+if(photoByFile.size!==reviewedPhotoFiles.size) throw new Error("Missing exact licensed railroad image identities");
 const require = createRequire(import.meta.url);
 const { chromium } = require(process.env.PLAYWRIGHT_CORE_PATH || "/tmp/texasdefined-rail-qa/node_modules/playwright-core");
 const origin = "https://texasdefined.com";
@@ -7,7 +11,7 @@ const output = "artifacts/railroad-rusk-browser";
 await mkdir(output,{recursive:true});
 const results=[], failures=[];
 const routes=[
- {name:"railroad",path:"/article/texas-state-railroad-rusk-palestine-history-guide",markers:["Can I visit downtown Rusk during the layover?","powered mobility scooters","75–80 minutes"],assets:["Locomotive_125_Texas_State_Railroad_2024.jpg","TSR_300_at_Rusk.jpg","Car_42_Interior_Texas_State_Railroad_2024.jpg","Palestine_Depot_Platform_Texas_State_Railroad_2024.jpg","moving_locomotives.jpg","texas-state-railroad-depot-schematic.svg"]},
+ {name:"railroad",path:"/article/texas-state-railroad-rusk-palestine-history-guide",markers:["Can I visit downtown Rusk during the layover?","powered mobility scooters","75–80 minutes"],assets:["Locomotive_125_Texas_State_Railroad_2024.jpg","TSR_300_at_Rusk.jpg","Car_42_Interior_Texas_State_Railroad_2024.jpg","Palestine_Depot_Platform_Texas_State_Railroad_2024.jpg","Texas_State_Railroad,_moving_locomotives.jpg","texas-state-railroad-depot-schematic.svg"]},
  {name:"museum",path:"/destination/heritage-center-cherokee-county-rusk",markers:["Rex Brasher bird art","When is the Heritage Center of Cherokee County open?","Is admission to the Rusk museum free?","2009 relocation"],assets:["heritage-center-cherokee-county-rusk-station-2004.jpg"]}
 ];
 const browser=await chromium.launch({headless:true,executablePath:process.env.CHROME_BIN||"/usr/bin/google-chrome",args:["--no-sandbox","--disable-dev-shm-usage"]});
@@ -25,11 +29,19 @@ try{
     const lab=await page.evaluate(()=>({...window.__railMetrics,domContentLoaded:performance.getEntriesByType("navigation")[0]?.domContentLoadedEventEnd}));
     const images=[];
     for(const key of route.assets){
-     const target=page.locator('main img[src*="'+key+'"]').first();
+     const photo=photoByFile.get(key);
+     const variants=photo?.derivatives.map(d=>d.path)||[];
+     const selector=photo?variants.map(p=>'main img[src="'+p+'"], main img[src="'+origin+p+'"]').join(", "):'main img[src*="'+key+'"]';
+     const target=page.locator(selector).first();
      if(!await target.count()){images.push({key,loaded:false,reason:"missing"});continue;}
      await target.scrollIntoViewIfNeeded({timeout:20000});
      await target.evaluate(img=>new Promise(resolve=>{if(img.complete)return resolve();img.addEventListener("load",resolve,{once:true});img.addEventListener("error",resolve,{once:true});setTimeout(resolve,12000)}));
-     images.push(await target.evaluate((img,key)=>({key,loaded:img.complete&&img.naturalWidth>0,alt:img.alt,src:img.currentSrc||img.src,width:img.naturalWidth}),key));
+     const observed=await target.evaluate((img,key)=>({key,loaded:img.complete&&img.naturalWidth>0,alt:img.alt,src:img.currentSrc||img.src,width:img.naturalWidth,srcset:img.getAttribute("srcset")||""}),key);
+     if(photo){
+      const expected=variants.map(p=>origin+p);
+      observed.reviewedIdentity=expected.includes(observed.src)&&variants.every(p=>observed.srcset.includes(p));
+     }
+     images.push(observed);
     }
     const data=await page.evaluate(()=>{const root=document.querySelector("main");return {mainCount:document.querySelectorAll("main").length,h1:root?.querySelectorAll("h1").length,text:root?.innerText||"",canonical:document.querySelector('link[rel="canonical"]')?.href,robots:document.querySelector('meta[name="robots"]')?.content||"",scrollWidth:document.documentElement.scrollWidth,viewport:innerWidth,missingAlt:[...root.querySelectorAll("img")].filter(x=>!x.hasAttribute("alt")).length}});
     let keyboard=true;
@@ -41,7 +53,7 @@ try{
       keyboard=before!==after;
      }
     }
-    const checks=[["HTTP 200",response?.status()===200],["one main and H1",data.mainCount===1&&data.h1===1],["canonical",data.canonical===origin+route.path],["indexability",!/\bnoindex\b/i.test(data.robots)],["no horizontal overflow",data.scrollWidth<=data.viewport+4],["alt attributes",data.missingAlt===0],["FAQ keyboard",keyboard],["no uncaught page errors",errors.length===0],...route.markers.map(m=>["main: "+m,data.text.includes(m)]),...images.map(i=>["image "+i.key,i.loaded&&Boolean(i.alt)])];
+    const checks=[["HTTP 200",response?.status()===200],["one main and H1",data.mainCount===1&&data.h1===1],["canonical",data.canonical===origin+route.path],["indexability",!/\bnoindex\b/i.test(data.robots)],["no horizontal overflow",data.scrollWidth<=data.viewport+4],["alt attributes",data.missingAlt===0],["FAQ keyboard",keyboard],["no uncaught page errors",errors.length===0],...route.markers.map(m=>["main: "+m,data.text.includes(m)]),...images.map(i=>["image "+i.key,i.loaded&&Boolean(i.alt)&&i.reviewedIdentity!==false])];
     const failed=checks.filter(c=>!c[1]).map(c=>c[0]);
     results.push({route:route.name,width,failed,images,errors,lab,fieldMetrics:"Not measured by lab browser"});
     failures.push(...failed.map(x=>route.name+" "+width+": "+x));
