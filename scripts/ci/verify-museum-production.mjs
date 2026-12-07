@@ -97,6 +97,12 @@ function analyzeRoute(c, doc) {
       issues.push("wrong or missing exact original Commons photograph link: " + c.commonsFile);
   }
   if (c.phrase && !decode(doc.body).includes(c.phrase)) issues.push("researched visible visitor information absent: " + c.phrase);
+  if (c.slug === "texas-broadcast-museum-kilgore") {
+    const decoded = decode(doc.body);
+    for (const expected of ["Texas Broadcast Museum Kilgore: Hours, Admission", "416 E Main Street", "500 E Main Street", "903-985-8115", "first responders", "under 12", "lee-harvey-oswald-camera/", "radio-studio/", "creativecommons.org/publicdomain/mark/1.0/", "/explore/region/piney-woods", "/texas-science-technology-industry"]) {
+      if (!decoded.includes(expected)) issues.push("missing reviewed museum visitor or metadata evidence: " + expected);
+    }
+  }
   if (c.archiveGallery) {
     const decoded = decode(doc.body);
     for (const expected of [
@@ -160,6 +166,14 @@ await Promise.all(Array.from({ length: requiredWorkerCount }, async (_, index) =
     }
   }
 }));
+for (const hub of ["/explore/region/piney-woods", "/texas-science-technology-industry"]) {
+  try {
+    const doc = await get(hub);
+    const linked = doc.status === 200 && doc.body.includes('href="/destination/texas-broadcast-museum-kilgore"');
+    observations.push({ reciprocalHub: hub, status: doc.status, linked });
+    if (!linked) errors.push("Missing broadcast museum reciprocal hub link: " + hub);
+  } catch (error) { errors.push("Broadcast museum hub verification failed: " + hub + ": " + String(error)); }
+}
 const requiredSlugs = new Set(required.map(c => c.slug));
 const extraPaths = fullManifestSweep
   ? [...expectedPaths].filter(path => !requiredSlugs.has(path.slice("/destination/".length)))

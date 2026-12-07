@@ -15,6 +15,7 @@ let browser;
 const targets = [
   {slug:"texas-freshwater-fisheries-center",title:"Texas Freshwater Fisheries Center",credit:"Larry D. Moore",noindex:false,mustSee:["$5.50","pets are not allowed","summer 2027"]},
   {slug:"texas-forestry-museum-lufkin",title:"Texas Forestry Museum",credit:"Billy Hathorn",noindex:false,mustSee:["$3 per person","Angelina County"]},
+  {slug:"texas-broadcast-museum-kilgore",title:"Texas Broadcast Museum",credit:"RCA",noindex:false,mustSee:["$10 adults","416 E Main Street","500 E Main Street","903-985-8115","under 12","Jerry Whitaker","not the public museum entrance"]},
   {slug:"national-ranching-heritage-center-lubbock",title:"National Ranching Heritage Center",credit:"USDA NRCS Texas",noindex:false,mustSee:["$50 for the group","larger than 20","service animals","Illustrative Texas ranching photograph"]},
 ];
 const results = [];
@@ -53,6 +54,21 @@ try {
         for (const marker of target.mustSee) {
           await page.waitForFunction((text)=>document.body.innerText.toLowerCase().includes(text.toLowerCase()),marker,{timeout:20000});
         }
+        if (target.slug === "texas-broadcast-museum-kilgore") {
+          assert.ok((await page.title()).includes("Hours, Admission"),name+" targeted search title");
+          assert.equal(await page.locator('[aria-labelledby="museum-faq-texas-broadcast-museum-kilgore"] details').count(),11,name+" museum FAQ count");
+          for (const href of ["/explore/region/piney-woods","/texas-science-technology-industry","/county/gregg","/destination/east-texas-oil-museum-kilgore"]) {
+            assert.ok(await page.locator('a[href="'+href+'"]').count(),name+" linked context missing: "+href);
+          }
+          const archive=page.locator('section[aria-labelledby="destination-photo-archive"] img');
+          assert.equal(await archive.count(),2,name+" archival gallery count");
+          for (const img of await archive.all()) {
+            await img.scrollIntoViewIfNeeded();
+            await img.evaluate(el => el.decode()).catch(()=>{});
+            assert.ok(await img.evaluate(el=>el.complete && el.naturalWidth>0 && Boolean(el.alt)),name+" archival image load and accessible alt");
+          }
+          assert.ok(schema.some(item=>item.includes("RCA_Indian_Head_test_pattern.png") && item.includes("publicdomain/mark/1.0/")),name+" primary archival image rights");
+        }
         const hero=page.locator("section img").first();
         await hero.waitFor({state:"attached",timeout:15000});
         await page.waitForFunction(()=>{const img=document.querySelector("section img");return !!img && img.complete;},null,{timeout:20000}).catch(()=>{});
@@ -73,7 +89,7 @@ try {
     const sitemapResponse=await fetch(origin+"/sitemap-explore.xml",{signal:AbortSignal.timeout(120000)});
     assert.equal(sitemapResponse.status,200,"Explore sitemap HTTP status");
     const xml=await sitemapResponse.text();
-    for(const slug of ["texas-freshwater-fisheries-center","national-ranching-heritage-center-lubbock"]){
+    for(const slug of ["texas-freshwater-fisheries-center","national-ranching-heritage-center-lubbock","texas-broadcast-museum-kilgore"]){
       assert.ok(xml.includes("<loc>https://texasdefined.com/destination/"+slug+"</loc>"),slug+" must be listed in the actual public XML");
     }
     results.push({name:"canonical-attraction-sitemap",status:"pass"});
