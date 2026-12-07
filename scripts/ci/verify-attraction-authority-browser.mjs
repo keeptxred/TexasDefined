@@ -15,7 +15,7 @@ let browser;
 const targets = [
   {slug:"texas-freshwater-fisheries-center",title:"Texas Freshwater Fisheries Center",credit:"Larry D. Moore",noindex:false,mustSee:["$5.50","pets are not allowed","summer 2027"]},
   {slug:"texas-forestry-museum-lufkin",title:"Texas Forestry Museum",credit:"Billy Hathorn",noindex:false,mustSee:["$3 per person","Angelina County"]},
-  {slug:"texas-broadcast-museum-kilgore",title:"Texas Broadcast Museum",credit:"RCA",noindex:false,mustSee:["$10 adults","416 E Main Street","500 E Main Street","903-985-8115","under 12","Jerry Whitaker","not the public museum entrance"]},
+  {slug:"texas-broadcast-museum-kilgore",title:"Texas Broadcast Museum",credit:"RCA",noindex:false,mustSee:["$10 adults","416 E Main Street","500 E Main Street","903-985-8115","under 12","Jerry Whitaker","not the public museum entrance","Tom Potter","serial 101","2022.031.0001","J. D. Tippit","Syracuse University","Studio 8","number 4"]},
   {slug:"national-ranching-heritage-center-lubbock",title:"National Ranching Heritage Center",credit:"USDA NRCS Texas",noindex:false,mustSee:["$50 for the group","larger than 20","service animals","Illustrative Texas ranching photograph"]},
 ];
 const results = [];
@@ -57,9 +57,12 @@ try {
         if (target.slug === "texas-broadcast-museum-kilgore") {
           assert.ok((await page.title()).includes("Hours, Admission"),name+" targeted search title");
           assert.equal(await page.locator('[aria-labelledby="museum-faq-texas-broadcast-museum-kilgore"] details').count(),11,name+" museum FAQ count");
-          for (const href of ["/explore/region/piney-woods","/texas-science-technology-industry","/county/gregg","/destination/east-texas-oil-museum-kilgore"]) {
+          for (const href of ["/explore/region/piney-woods","/texas-science-technology-industry","/county/gregg","/destination/east-texas-oil-museum-kilgore","/destination/sixth-floor-museum-at-dealey-plaza"]) {
             assert.ok(await page.locator('a[href="'+href+'"]').count(),name+" linked context missing: "+href);
           }
+          assert.equal(await page.locator("[data-reviewed-body-heading]").count(),8,name+" researched section headings");
+          assert.equal(await page.locator("[data-reviewed-paragraph-references]").count(),13,name+" source-linked paragraphs");
+          assert.ok(schema.some(item=>item.includes("2022.031.0001") || item.includes("emuseum.jfk.org/objects/73556")),name+" primary accession citation in schema");
           const archive=page.locator('section[aria-labelledby="destination-photo-archive"] img');
           assert.equal(await archive.count(),2,name+" archival gallery count");
           for (const img of await archive.all()) {
@@ -83,7 +86,7 @@ try {
         results.push({name,status:"fail",error:String(error)});
       }finally{await page.close();}
     }
-    for (const hub of ["/explore/region/piney-woods", "/texas-science-technology-industry"]) {
+    for (const hub of ["/explore/region/piney-woods", "/texas-science-technology-industry", "/destination/sixth-floor-museum-at-dealey-plaza"]) {
       const page = await context.newPage();
       const name = hub.split("/").at(-1) + "-" + viewport.key + "-broadcast-museum-reciprocity";
       try {
