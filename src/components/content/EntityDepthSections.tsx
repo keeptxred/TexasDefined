@@ -90,7 +90,7 @@ export function EntityDepthSections({ entity, related }: { entity: TexasEntityRe
         </div>
         <div>
           {entity.slug === "van" && cityProfile.supportingPhoto ? <figure className="mb-8 overflow-hidden border border-border bg-muted/20">
-            <img src={entity.slug === "alvin" ? "/media/remote?url=" + encodeURIComponent(cityProfile.supportingPhoto.src) : cityProfile.supportingPhoto.src} alt={cityProfile.supportingPhoto.alt} width={cityProfile.supportingPhoto.width} height={cityProfile.supportingPhoto.height} className="h-auto w-full" loading="eager" decoding="async" />
+            <img src={"/media/remote?url=" + encodeURIComponent(cityProfile.supportingPhoto.src)} alt={cityProfile.supportingPhoto.alt} width={cityProfile.supportingPhoto.width} height={cityProfile.supportingPhoto.height} className="h-auto w-full" loading="eager" decoding="async" />
             <figcaption className="px-4 py-3 text-xs leading-5 text-muted-foreground">{cityProfile.supportingPhoto.alt}. Photograph: <a href={cityProfile.supportingPhoto.sourceUrl} target="_blank" rel="noopener noreferrer" className="underline">{cityProfile.supportingPhoto.credit}</a> · <a href={cityProfile.supportingPhoto.licenseUrl} target="_blank" rel="noopener noreferrer" className="underline">{cityProfile.supportingPhoto.license}</a>.</figcaption>
           </figure> : null}
           {cityProfile.hero ? <figure className="mb-8 overflow-hidden border border-border bg-muted/20">

@@ -33,7 +33,13 @@ try {
       assert.ok(rendered.sections<=1,'duplicate stay-nearby surfaces');
       if(index!==2)assert.equal(rendered.stay,1,'single contextual affiliate slot');
       if(index===1)assert.equal(await page.getByRole('heading',{name:'Common visitor questions',exact:true}).count(),0,'museum dossier owns visitor questions');
-      if(index===0)assert.equal(await page.getByRole('heading',{name:'Where is Van?',exact:true}).count(),0,'city answer section owns location questions');
+      if(index===0){
+        assert.equal(await page.getByRole('heading',{name:'Where is Van?',exact:true}).count(),0,'city answer section owns location questions');
+        const photo=page.getByRole('img',{name:/Panoramic photograph of downtown Van/});
+        assert.ok((await photo.getAttribute('src')).startsWith('/media/remote?url='),'city photo uses first-party delivery');
+        await photo.scrollIntoViewIfNeeded();
+        await page.waitForFunction(()=>[...document.querySelectorAll('img')].some(i=>i.alt.includes('Panoramic photograph of downtown Van')&&i.complete&&i.naturalWidth>0),undefined,{timeout:15000});
+      }
       await page.keyboard.press('Tab');
       record.keyboard=await page.evaluate(()=>({tag:document.activeElement?.tagName,visible:!!document.activeElement?.getClientRects().length}));
       assert.ok(record.keyboard.visible,'first keyboard focus not visible');
