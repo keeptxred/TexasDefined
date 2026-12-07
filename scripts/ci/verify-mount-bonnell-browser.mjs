@@ -28,10 +28,11 @@ try{
  evidence.checks.push({name:'canonical redirects and sitemap',lastmod:record.updatedAt});
  for(const viewport of [{width:1365,height:864,label:'desktop'},{width:390,height:844,label:'mobile'},{width:320,height:740,label:'narrow-mobile'}]){
   const context=await browser.newContext({timezoneId:"America/Chicago",viewport:{width:viewport.width,height:viewport.height},deviceScaleFactor:1,isMobile:viewport.width<500,hasTouch:viewport.width<500});
-  let page;const network=[];
+  let page;const network=[];const lodgingRequests=[];
   try{
    await context.route(/(?:google-analytics|googletagmanager|connect\.facebook\.net|facebook\.com\/tr|\/api\/analytics|\/api\/track)/i,r=>r.abort());
    page=await context.newPage();const errors=[];
+   page.on('request',r=>{if(/\/stay-nearby-(?:destination-)?hotels\.json(?:\?|$)/.test(r.url()))lodgingRequests.push(r.url());});
    page.on('response',r=>{if(r.request().resourceType()==='image')network.push({url:r.url(),status:r.status()});});page.on('requestfailed',r=>{if(r.resourceType()==='image')network.push({url:r.url(),failure:r.failure()});});
    page.on('pageerror',e=>errors.push(String(e)));
    const response=await page.goto(canonical,{waitUntil:'domcontentloaded',timeout:45000});assert.equal(response?.status(),200);
@@ -41,6 +42,10 @@ try{
    assert.ok(await page.locator('[data-reviewed-paragraph-references]').count()>=4,'contextual citations');
    assert.ok(!await page.locator('.editorial-body a').filter({hasText:/^Austin$/}).count(),'no ambiguous partial city link');
    for(const ref of Object.values(record.bodyReferences).flat()) assert.ok(await page.locator('[data-reviewed-paragraph-references] a').filter({hasText:ref.label}).count(),'contextual reference '+ref.label);
+   const deferredSlot=page.locator("[data-stay-nearby-deferred][data-td-stay-slot-ready='1']");
+   await deferredSlot.waitFor({state:'attached',timeout:25000});
+   assert.equal(await page.locator('#expedia-travel-surface').count(),0,'optional lodging does not mount in the initial viewport');
+   assert.equal(lodgingRequests.length,0,'no lodging registry request before reader approaches the optional panel');
    for(const image of [record.hero,record.gallery[0].image]){
     const locator=page.getByAltText(image.alt,{exact:true}).first();
     let loaded=false;
@@ -52,7 +57,9 @@ try{
     assert.ok(loaded,"Mount Bonnell "+viewport.label+" actual image failed to load: "+image.alt);
    }
    await page.waitForFunction(urls=>urls.every(url=>[...document.querySelectorAll('a[href]')].some(a=>a.href===url)),record.authorityGuide.sources.map(s=>s.url),{timeout:25000});
+   await deferredSlot.scrollIntoViewIfNeeded({timeout:25000});
    await page.waitForFunction(()=>document.querySelectorAll('#destination-authority-sources').length===1&&document.querySelector('#expedia-travel-surface .td-stay-affiliate-panel button[data-expedia-stays-search="true"]'),null,{timeout:25000});
+   assert.ok(lodgingRequests.length>0,'lodging loads when the reader reaches its slot');
    const facts=await page.evaluate(async ({heroAlt,markerAlt,canonical})=>{
     async function decodedLocalImage(i) {
  if(!i?.currentSrc)throw Error("Image source missing");
