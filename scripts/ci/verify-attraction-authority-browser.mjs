@@ -83,6 +83,21 @@ try {
         results.push({name,status:"fail",error:String(error)});
       }finally{await page.close();}
     }
+    for (const hub of ["/explore/region/piney-woods", "/texas-science-technology-industry"]) {
+      const page = await context.newPage();
+      const name = hub.split("/").at(-1) + "-" + viewport.key + "-broadcast-museum-reciprocity";
+      try {
+        const response = await page.goto(origin + hub, {waitUntil:"domcontentloaded", timeout:60000});
+        assert.equal(response?.status(),200,name+" HTTP");
+        const backlink = page.locator('a[href="/destination/texas-broadcast-museum-kilgore"]').first();
+        await backlink.waitFor({state:"visible",timeout:15000});
+        assert.ok((await backlink.innerText()).includes("Texas Broadcast Museum"),name+" meaningful anchor");
+        results.push({name,status:"pass"});
+      } catch(error) {
+        await page.screenshot({path:root+"/"+name+"-failure.png",fullPage:true}).catch(()=>{});
+        results.push({name,status:"fail",error:String(error)});
+      } finally { await page.close(); }
+    }
     await context.close();
   }
   try {
