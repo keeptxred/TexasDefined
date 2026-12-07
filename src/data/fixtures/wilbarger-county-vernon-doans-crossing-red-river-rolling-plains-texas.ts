@@ -39,7 +39,6 @@ export const wilbargerCountyVernonDoansCrossingRedRiverRollingPlainsTexasArticle
     { href: "/city/vernon", label: "Vernon city guide: Bacon City USA and the Western Trail", description: "Discover downtown murals, museums, the Eagle Flat naming traditions and the annual bacon festival." },
     { href: "/destination/red-river-valley-museum-vernon", label: "Red River Valley Museum", description: "Ranching, art and wildlife galleries on College Drive; check current admission and hours." },
     { href: "/destination/wilbarger-county-historical-museum-vernon", label: "Wilbarger County Historical Museum", description: "Local heritage inside the former county jail; verify access before visiting." },
-    { href: "/browse/counties", label: "Browse Texas counties", description: "Explore all 254 Texas county reference pages and enriched county guides." },
     { href: "/county/foard", label: "Explore Foard County", description: "Follow U.S. 70 west toward Crowell and the Pease River country." },
     { href: "/county/wichita", label: "Explore Wichita County", description: "Continue southeast toward Wichita Falls and the Red River plains." },
     { href: "/county/baylor", label: "Explore Baylor County", description: "Travel south toward Seymour and the Brazos-side Rolling Plains." },
