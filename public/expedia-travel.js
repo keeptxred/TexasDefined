@@ -24,6 +24,45 @@
   let syncVersion = 0;
   let syncScheduled = false;
   let lastImpressionKey = "";
+  let deferredStaySlot;
+  let deferredStayObserver;
+  let deferredStayActivated = false;
+
+  function resetDeferredStay() {
+    deferredStayObserver?.disconnect();
+    deferredStayObserver = undefined;
+    deferredStaySlot = undefined;
+    deferredStayActivated = false;
+  }
+
+  // The Mount Bonnell panel is after the whole visitor guide. Do not fetch
+  // lodging registries or construct booking DOM until readers approach it.
+  // Never delay ordinary navigation, editorial content or an already visible
+  // panel; unsupported observers fall back to the existing immediate mount.
+  function deferredStayPending(main) {
+    if (normalizePath() !== "/destination/mount-bonnell") {
+      resetDeferredStay();
+      return false;
+    }
+    const slot = main.querySelector("[data-stay-nearby-deferred][data-td-stay-slot-ready='1']");
+    if (slot !== deferredStaySlot) resetDeferredStay();
+    if (!slot) return true;
+    if (deferredStayActivated) return false;
+    if (!window.IntersectionObserver) return false;
+    if (!deferredStayObserver) {
+      deferredStaySlot = slot;
+      deferredStayObserver = new window.IntersectionObserver((entries) => {
+        if (!entries.some((entry) => entry.target === slot && entry.isIntersecting)) return;
+        if (deferredStaySlot !== slot || !slot.isConnected || normalizePath() !== "/destination/mount-bonnell") return;
+        deferredStayActivated = true;
+        deferredStayObserver?.disconnect();
+        deferredStayObserver = undefined;
+        scheduleSync();
+      }, { rootMargin: "800px 0px" });
+      deferredStayObserver.observe(slot);
+    }
+    return true;
+  }
 
   function hasTravelArticleSection(value) {
     if (!value || typeof value !== "object") return false;
@@ -660,6 +699,11 @@
 
     const main = document.getElementById("main");
     if (!main) return;
+    if (deferredStayPending(main)) {
+      // A previously visited route's surface must never remain on this page.
+      current?.remove();
+      return;
+    }
 
     const context = contextFromPath();
     const expectedContext = context ? `${context.kind}:${context.key}` : "";
@@ -743,6 +787,7 @@
     }
 
     window.addEventListener("popstate", scheduleSync);
+    window.addEventListener("texasdefined:deferred-stay-ready", scheduleSync);
     window.addEventListener("texasdefined:events-landing-hydrated", scheduleSync);
     window.addEventListener("texasdefined:county-hydrated", scheduleSync);
     window.addEventListener("texasdefined:state-fair-hydrated", scheduleSync);

@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { lazy, Suspense } from "react";
+import { lazy, Suspense, useEffect, useRef } from "react";
 import { StateParkVisitorEssentials } from "./StateParkVisitorEssentials";
 import { BookingCarRentalCard } from "@/components/monetization/BookingCarRentalCard";
 import { DestinationAuthoritySections } from "@/components/editorial/DestinationAuthoritySections";
@@ -21,6 +21,16 @@ const destinationOfferSlugs = new Set(experienceOffers.map((offer) => offer.dest
 const drivingIntentPattern = /\b(?:drive|driving|road trip|highway|scenic route|route)\b/i;
 
 export function DestinationVisitPlanner({ destination }: Props) {
+  const deferredStaySlot = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const slot = deferredStaySlot.current;
+    if (!slot) return;
+    // This optional, after-research panel must not compete with the first
+    // visitor facts or mutate a still-hydrating lazy planner.
+    slot.dataset.tdStaySlotReady = "1";
+    window.dispatchEvent(new Event("texasdefined:deferred-stay-ready"));
+    return () => { delete slot.dataset.tdStaySlotReady; };
+  }, [destination.slug]);
   const editorialLinks = [...new Map(
     [...destinationEditorialLinks(destination.slug), ...townAuthorityContextualLinks(destination)]
       .map((item) => [item.href, item]),
@@ -61,7 +71,7 @@ export function DestinationVisitPlanner({ destination }: Props) {
           </div>
         </nav>
       ) : null}
-      {destination.slug === "mount-bonnell" && <div role="group" data-stay-nearby-slot aria-label="Optional places to stay near Mount Bonnell" />}
+      {destination.slug === "mount-bonnell" && <div role="group" data-stay-nearby-slot data-stay-nearby-deferred ref={deferredStaySlot} style={{ minHeight: 1 }} aria-label="Optional places to stay near Mount Bonnell" />}
     </>
   );
 }
