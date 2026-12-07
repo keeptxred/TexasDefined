@@ -166,7 +166,7 @@ await Promise.all(Array.from({ length: requiredWorkerCount }, async (_, index) =
     }
   }
 }));
-for (const hub of ["/explore/region/piney-woods", "/texas-science-technology-industry"]) {
+for (const hub of ["/explore/region/piney-woods", "/texas-science-technology-industry", "/destination/sixth-floor-museum-at-dealey-plaza"]) {
   try {
     const doc = await get(hub);
     const linked = doc.status === 200 && doc.body.includes('href="/destination/texas-broadcast-museum-kilgore"');
