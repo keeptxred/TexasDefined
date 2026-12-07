@@ -251,7 +251,7 @@ export function buildGlobalEventCalendarServer(
         inMonth: day >= monthStart && day <= monthEnd,
         selected: day === exactDay,
         href: calendarHref(search, { start: day, end: day }),
-        ariaLabel: `${formatDay(day)}${count ? `, ${count} events` : ", no events"}`,
+        ariaLabel: `${Number(day.slice(8))}${count ? ` ${count} ${count === 1 ? "event" : "events"}` : ""}, ${formatDay(day)}${count ? "" : ", no events"}`,
       };
     }),
     results: displayed.map(({ record: event, dates }) => ({
