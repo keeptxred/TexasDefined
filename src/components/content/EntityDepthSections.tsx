@@ -42,14 +42,15 @@ export function EntityDepthSections({ entity, related }: { entity: TexasEntityRe
   // Generic attraction/museum boilerplate is not evidence about the place.
   // Keep decision-specific jurisdiction and relocation help for cities and offices.
   const needsServiceDecisionGuidance = entity.kind === 'city' || governmentKinds.has(entity.kind);
-  const contextItems = needsServiceDecisionGuidance ? buildContextItems(entity, countyName, regionName) : [];
+  const cityProfile = entity.kind === 'city' ? getCityAuthorityProfile(entity.slug) : undefined;
+  const editorial = cityProfile?.editorial;
+  const contextItems = editorial?.intro ?? (needsServiceDecisionGuidance ? buildContextItems(entity, countyName, regionName) : []);
   const practicalItems = needsServiceDecisionGuidance ? practicalChecklist(entity) : [];
-  const questions = needsServiceDecisionGuidance ? quickAnswers(entity, countyName, regionName) : [];
+  const questions = editorial?.faqs ?? (needsServiceDecisionGuidance ? quickAnswers(entity, countyName, regionName) : []);
   const cityRelatedItems = entity.kind === 'city'
     ? related.filter((item) => isLocalCityRelationship(item) && !governmentKinds.has(item.entity.kind))
     : [];
   const relatedItems = (entity.kind === 'city' ? cityRelatedItems : related).slice(0, 6);
-  const cityProfile = entity.kind === 'city' ? getCityAuthorityProfile(entity.slug) : undefined;
   const cityIndustryPaths = entity.kind === 'city' ? getCityIndustryPaths(entity.slug) : [];
   const cityDiscoveryItems = entity.kind === 'city'
     ? cityRelatedItems.filter((item) => isNearbyCityRelationship(item) &&
@@ -68,7 +69,7 @@ export function EntityDepthSections({ entity, related }: { entity: TexasEntityRe
       <div className="grid gap-8 lg:grid-cols-[14rem_1fr]">
         <div>
           <p className="eyebrow text-primary">Use this guide</p>
-          <h2 id="entity-context-heading" className="mt-2 font-display text-4xl">What to know about {entity.name}</h2>
+          <h2 id="entity-context-heading" className="mt-2 font-display text-4xl">{editorial?.headline ?? `What to know about ${entity.name}`}</h2>
         </div>
         <div className="max-w-3xl space-y-4 text-base leading-7 text-muted-foreground">
           {contextItems.map((item) => <p key={item}>{item}</p>)}
@@ -80,7 +81,7 @@ export function EntityDepthSections({ entity, related }: { entity: TexasEntityRe
       <div className="grid gap-8 lg:grid-cols-[14rem_1fr]">
         <div>
           <p className="eyebrow text-primary">Local systems</p>
-          <h2 id="city-systems-heading" className="mt-2 font-display text-4xl">{entity.name} systems at a glance</h2>
+          <h2 id="city-systems-heading" className="mt-2 font-display text-4xl">{editorial ? 'Vernon in pictures and facts' : `${entity.name} systems at a glance`}</h2>
         </div>
         <div>
           {cityProfile.hero ? <figure className="mb-8 overflow-hidden border border-border bg-muted/20">
@@ -340,7 +341,7 @@ export function EntityDepthSections({ entity, related }: { entity: TexasEntityRe
           <h2 id="entity-answers-heading" className="mt-2 font-display text-4xl">Common questions about {entity.name}</h2>
         </div>
         <div className="max-w-3xl divide-y divide-border border-y border-border">
-          {questions.map(({ question, answer }) => <div key={question} className="py-6"><h3 className="font-display text-2xl">{question}</h3><p className="mt-3 text-base leading-7 text-muted-foreground">{answer}</p></div>)}
+          {questions.map(({ question, answer }) => <div key={question} className="py-6"><h3 className="font-display text-2xl">{question}</h3><p className="mt-3 text-base leading-7 text-muted-foreground">{answer}</p>{editorial?.faqs.find(faq => faq.question === question)?.href && <a className="mt-2 inline-block text-sm text-primary underline underline-offset-4" href={editorial.faqs.find(faq => faq.question === question)?.href}>Verify this answer</a>}</div>)}
         </div>
       </div>
     </section> : null}

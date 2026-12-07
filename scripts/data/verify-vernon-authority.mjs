@@ -20,7 +20,22 @@ for(const [file,value] of [
  ['src/data/museum-expansion-statewide-wave71.ts',paths[0]],
  ['src/routes/sitemap[.]xml.ts',paths[0]]
 ]) assert.ok(read(file).includes(value),file+' missing '+value);
-console.log('PASS Vernon city profile, identity, source attribution and reciprocal links');
+assert.ok(city.editorial.intro.length >= 4);
+assert.ok(city.editorial.faqs.length >= 6);
+for (const q of city.editorial.faqs) assert.match(q.href, /^https:/);
+const county=read('src/data/fixtures/wilbarger-county-vernon-doans-crossing-red-river-rolling-plains-texas.ts');
+assert.match(county,/built in 1928/);
+assert.ok(!county.includes('built in 1932'));
+for (const p of paths.slice(2)) assert.ok(county.includes(p),p);
+const registry=JSON.parse(read('public/museum-verification-manifest.json'));
+for (const p of paths.slice(2)) {
+  const entry=registry.museums.find(x=>x.path===p);
+  assert.ok(entry && entry.faqCount >= 6 && entry.cadenceDays <= 30,p);
+  const dossier=read('src/data/museum-authority-network.ts').split('"'+p.split('/').at(-1)+'": {')[1].split('\n  },')[0];
+  for (const target of paths.filter(x=>x!==p)) assert.ok(dossier.includes(target),p+' -> '+target);
+}
+assert.ok(read('src/data/museum-authority-heroes.ts').includes('Red_River_Valley_Museum%2C_Vernon%2C_TX_Picture_2202.jpg'));
+console.log('PASS Vernon four-page authority cluster, source attribution, visitor FAQs and reciprocal links');
 if(!process.argv.includes('--live')) process.exit(0);
 const origin=(process.env.PRODUCTION_ORIGIN||'https://texasdefined.com').replace(/\/$/,'');
 const report={reviewedAt:new Date().toISOString(),failures:[],observations:[]};
@@ -32,7 +47,7 @@ await Promise.all([
  verify('THC crossing',async()=>{assert.match(await fetchText('https://atlas.thc.texas.gov/Details?atlasnumber=5487001235&fn=print'),/six million/i);}),
  verify('Festival',async()=>{const t=await fetchText('https://www.vernontx.gov/379/BACON-CITY-USA');assert.match(t,/2022/);assert.match(t,/Wright Brand/i);}),
  verify('City canonical and content',async()=>{const html=await fetchText(origin+paths[0]);assert.ok(html.includes(origin+paths[0]));assert.match(html,/<link\b[^>]*rel=["']canonical["'][^>]*>/i);assert.ok(!/<meta\b[^>]*name=["']robots["'][^>]*content=["'][^"']*noindex/i.test(html));assert.equal((html.match(/<h1\b/gi)||[]).length,1);assert.match(html,/Bacon City/i);assert.match(html,/Eagle Flat/i);for(const p of paths.slice(1))assert.ok(html.includes(p),p);}),
- ...paths.slice(1).map(p=>verify(p+' reciprocal city link',async()=>{assert.ok((await fetchText(origin+p)).includes(paths[0]),p); })),
+ ...paths.slice(1).map(p=>verify(p+' reciprocal cluster links',async()=>{const html=await fetchText(origin+p); for (const target of paths.filter(x=>x!==p)) assert.ok(html.includes(target),p+' -> '+target); })),
  verify('City primary sitemap',async()=>{assert.ok((await fetchText(origin+'/sitemap.xml')).includes('<loc>'+origin+paths[0]+'</loc>'));})
 ]);
 if(Date.now()-Date.parse('2026-12-06')>=90*86400000)report.failures.push('Quarterly substantive Vernon source review due; revise dated facts and source check date only after evidence review.');

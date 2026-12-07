@@ -3,6 +3,13 @@ import { isDestinationPhotoPlaceholder } from "./explore-hero-reconciliation";
 
 /** Lightweight exact-site photo sources. Never bundle long museum research dossiers in core destination discovery. */
 export const museumLicensedHeroes: Record<string, Destination["hero"]> = {
+  "red-river-valley-museum-vernon": {
+    src: "https://upload.wikimedia.org/wikipedia/commons/5/55/Red_River_Valley_Museum%2C_Vernon%2C_TX_Picture_2202.jpg",
+    alt: "Red River Valley Museum building in Vernon, Texas, photographed July 2008",
+    width: 2592,
+    height: 1944,
+    credit: "Billy Hathorn · July 2008 · CC BY-SA 3.0 · Wikimedia Commons · Red River Valley Museum, Vernon, TX Picture 2202.jpg"
+  },
   // Exhibit context from Rusk station, identified by location in the visible credit.
   "heritage-center-cherokee-county-rusk": {
     src: "/images/heritage-center-cherokee-county-rusk-station-2004.jpg",
