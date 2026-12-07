@@ -137,7 +137,7 @@ export const museumAuthorityDossiers: Record<string, MuseumAuthorityDossier> = {
         href: "/destination/canton",
         reason: "Compare the county seat and market with Van's industrial heritage."
       }
-    ]
+    ],
   },
   "heritage-center-cherokee-county-rusk": {
     name: "Heritage Center of Cherokee County",
