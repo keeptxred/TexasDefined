@@ -1,0 +1,17 @@
+{
+  "issue": 7233,
+  "page": "/event/grapefest",
+  "updatedAt": "2026-12-07T16:25:34.133Z",
+  "facts": [
+    {
+      "sourceUrl": "https://www.grapevinetexasusa.com/grapefest/general-information/",
+      "sourceQuote": "The Rest Station at The Post offers festivalgoers a cool place to take a break, get some water and use restrooms that also feature diaper changing stations.",
+      "newCopy": "The organizer lists water, restrooms and diaper changing stations at the Rest Station at The Post."
+    },
+    {
+      "sourceUrl": "https://www.grapevinetexasusa.com/grapefest/general-information/",
+      "sourceQuote": "Location: The Post - 113 E. Texas St. Hours: TBA",
+      "newCopy": "The Post is at 113 E. Texas St."
+    }
+  ]
+}
