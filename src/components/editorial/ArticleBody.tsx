@@ -1,3 +1,4 @@
+import { reviewedPalestineRailroadImage } from "@/lib/palestine-railroad-reviewed-images";
 import { Fragment, lazy, Suspense, type ReactNode } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
 import CaminoMissionTrailRoute from "@/components/editorial/CaminoMissionTrailRoute";
@@ -5,7 +6,7 @@ import type { ArticleBlock, Author } from "@/data/types";
 import type { TexasEntityRecord } from "@/data/knowledge-graph";
 import { AutoEntityLinks } from "@/components/content/AutoEntityLinks";
 import { UnusualBusinessAuthorityPanel } from "@/components/authority/UnusualBusinessAuthorityPanel";
-import { hideFailedImageContainer } from "@/lib/image-fallback";
+import { hideFailedImageContainer, recoverOrHideImage } from "@/lib/image-fallback";
 import { ShopTheStory } from "@/components/commerce/ShopTheStory";
 import { TEXAS_RIVERS_BODY_PHOTO_OVERRIDES } from "@/data/texas-rivers-body-photo-overrides";
 import { INTERNAL_LINK_POLICIES, policyForSurface } from '@/platform/internal-link-policies';
@@ -225,23 +226,26 @@ export function ArticleBody({ blocks, entities = [], insertBeforeIndex, insertBe
           const articleImage = articleSlug === "texas-rivers-explained"
             ? TEXAS_RIVERS_BODY_PHOTO_OVERRIDES[block.image.src] ?? block.image
             : block.image;
+          const reviewedPhoto = reviewedPalestineRailroadImage(articleImage.src, "(min-width: 1024px) 768px, calc(100vw - 32px)");
           return (
             <figure key={index} className="my-10 sm:my-12">
               <div className="overflow-hidden rounded-2xl border border-border bg-muted/20">
                 <img
-                  src={articleImage.src}
+                  src={reviewedPhoto?.src ?? articleImage.src}
+                  srcSet={reviewedPhoto?.srcSet}
+                  sizes={reviewedPhoto?.sizes}
                   alt={articleImage.alt}
-                  width={articleImage.width}
-                  height={articleImage.height}
+                  width={reviewedPhoto?.width ?? articleImage.width}
+                  height={reviewedPhoto?.height ?? articleImage.height}
                   loading="lazy"
                   decoding="async"
                   className="h-auto w-full object-contain"
-                  onError={(event) => hideFailedImageContainer(event.currentTarget)}
+                  onError={(event) => { if (reviewedPhoto) { event.currentTarget.removeAttribute("srcset"); recoverOrHideImage(event.currentTarget, { src: articleImage.src, alt: articleImage.alt }); } else hideFailedImageContainer(event.currentTarget); }}
                 />
               </div>
               {(block.caption || articleImage.credit) && (
                 <figcaption className="mt-3 text-sm leading-6 text-muted-foreground">
-                  {block.caption}{block.caption && articleImage.credit ? " · " : ""}{articleImage.credit}<CommonsImageCreditLink src={articleImage.src} />
+                  {block.caption}{block.caption && articleImage.credit ? " · " : ""}{articleImage.credit}{reviewedPhoto ? <>{" · "}<a href={reviewedPhoto.licenseUrl} target="_blank" rel="noopener noreferrer" className="underline">Resized WebP under original license</a></> : null}<CommonsImageCreditLink src={articleImage.src} />
                 </figcaption>
               )}
               {articleSlug === "best-lighthouses-to-visit-in-texas" && articleImage.src.includes("Port_Bolivar_TX_-_Point_Bolivar_Lighthouse.jpg") ? <BolivarRestorationPhotoSources /> : null}

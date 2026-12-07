@@ -1,3 +1,4 @@
+import { reviewedPalestineRailroadImage } from "@/lib/palestine-railroad-reviewed-images";
 import { ElPasoAreaCrossLinks } from '@/components/content/ElPasoAreaAuthority';
 import { createFileRoute, notFound, Link } from "@tanstack/react-router";
 import { lazy, Suspense, useEffect } from "react";
@@ -316,7 +317,9 @@ export const Route = createFileRoute("/article/$slug")({
     const primarySource = articlePrimarySource(article);
     const canonicalPath = `/article/${params.slug}`;
     const articleUrl = `${siteUrl}${canonicalPath}`;
-    const imageUrl = absoluteUrl(texasDefinedBrand, article.hero.src);
+    const railroadHero = article.slug === "texas-state-railroad-rusk-palestine-history-guide" ? reviewedPalestineRailroadImage(article.hero.src) : undefined;
+    const originalImageUrl = absoluteUrl(texasDefinedBrand, article.hero.src);
+    const imageUrl = railroadHero ? absoluteUrl(texasDefinedBrand, railroadHero.src) : originalImageUrl;
     // This licensed Commons photograph has verified attribution and reuse terms.
     // Carry its existing on-page credit/source links into Google-readable ImageObject metadata.
     const houstonCommuterImageRights = article.slug === "best-houston-suburbs-for-commuters"
@@ -347,8 +350,8 @@ export const Route = createFileRoute("/article/$slug")({
       url: imageUrl,
       contentUrl: imageUrl,
       caption: article.hero.alt,
-      width: article.hero.width,
-      height: article.hero.height,
+      width: railroadHero?.width ?? article.hero.width,
+      height: railroadHero?.height ?? article.hero.height,
       representativeOfPage: true,
       ...(article.hero.credit ? { creditText: article.hero.credit } : {}),
       ...(houstonCommuterImageRights ? {
@@ -465,17 +468,18 @@ export const Route = createFileRoute("/article/$slug")({
         description: article.dek,
         type: "article",
         canonicalPath,
-        image: article.hero.src,
+        image: railroadHero?.src ?? article.hero.src,
         imageAlt: article.hero.alt,
         imageWidth: article.hero.width,
         imageHeight: article.hero.height,
+        ...(railroadHero ? { imageWidth: railroadHero.width, imageHeight: railroadHero.height, imageType: "image/webp" } : {}),
         publishedTime: article.publishedAt,
         modifiedTime: article.updatedAt ?? article.publishedAt,
         robots: shouldNoindexTexasGatewayArticle(article) ? "noindex, follow, max-image-preview:large" : undefined,
       }),
       links: [
         canonicalLink(texasDefinedBrand, canonicalPath),
-        ...(article.hero.width >= DISCOVER_MIN_IMAGE_WIDTH ? [{ rel: "preload", as: "image", href: article.hero.src, fetchPriority: "high" as const }] : []),
+        ...(!railroadHero && article.hero.width >= DISCOVER_MIN_IMAGE_WIDTH ? [{ rel: "preload", as: "image", href: article.hero.src, fetchPriority: "high" as const }] : []),
       ],
       scripts: [{ type: "application/ld+json", children: JSON.stringify({ "@context": "https://schema.org", "@graph": schemaGraph }) }],
     };
@@ -486,6 +490,7 @@ export const Route = createFileRoute("/article/$slug")({
 
 function ArticlePage() {
   const { article, graph, categories, destinations, authors, related, imageRights } = Route.useLoaderData();
+  const railroadHero = article.slug === "texas-state-railroad-rusk-palestine-history-guide" ? reviewedPalestineRailroadImage(article.hero.src) : undefined;
   // BB-35's long lazy article hydrates after the root shell. Third-party
   // lodging integrations must not mutate this React-owned subtree until mount.
   useEffect(() => {
@@ -569,7 +574,7 @@ function ArticlePage() {
       </nav>
     </Container>
     <section className="relative isolate mt-4 overflow-hidden bg-ink text-ink-foreground">
-      <img src={article.hero.src} alt={article.hero.alt} width={article.hero.width} height={article.hero.height} fetchPriority="high" decoding="async" className="absolute inset-0 size-full object-cover opacity-60" onError={(event) => recoverOrHideImage(event.currentTarget)} />
+      <img src={railroadHero?.src ?? article.hero.src} srcSet={railroadHero?.srcSet} sizes={railroadHero?.sizes} alt={article.hero.alt} width={railroadHero?.width ?? article.hero.width} height={railroadHero?.height ?? article.hero.height} fetchPriority="high" decoding="async" className="absolute inset-0 size-full object-cover opacity-60" onError={(event) => { if (railroadHero) event.currentTarget.removeAttribute("srcset"); recoverOrHideImage(event.currentTarget, railroadHero ? { src: article.hero.src, alt: article.hero.alt } : undefined); }} />
       <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/70 to-ink/25" />
       <Container className="relative flex flex-col justify-end pb-10 pt-24 sm:pb-14 sm:pt-28" style={{ minHeight: "clamp(24rem, 48vw, 34rem)" }}>
         <p className="eyebrow text-ink-foreground/80">{isTexasExplainedCollectionArticle ? "Texas Explained" : categoryName}</p>
