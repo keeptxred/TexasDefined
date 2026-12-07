@@ -361,7 +361,8 @@ export const nacogdochesSanAugustineAuthorityDestinations: Destination[] = [
     "body": [
       "Architect Shirley Simons designed the 1927 San Augustine County Courthouse in a restrained Classical Revival vocabulary. The exterior uses Lueders limestone facing, a patinated bronze entrance and its unmistakable green-tile roof. The design connects the surviving downtown commercial landscape to the moment when East Texas lumber and railroad industries supported civic building campaigns.",
       "The Texas Historical Commission documents an extensive restoration program rededicated in November 2010. Work included exterior masonry, windows, the distinctive roof, historic finishes, courtroom seating and gallery reconstruction. Conservation decisions were informed by historic photographs and physical evidence, illustrating how preservation is more than simply repainting an old facade.",
-      "The building stands at the heart of San Augustine's civic core and is still a courthouse. It is an appropriate public-square architecture stop in a walking itinerary, but prospective visitors should not expect unrestricted interior or court access. Pair the exterior with Mission Dolores's archaeological interpretation and the 1919 County Jail Museum for three distinct periods in local institutions."
+      "The building stands at the heart of San Augustine's civic core and is still a courthouse. It is an appropriate public-square architecture stop in a walking itinerary, but prospective visitors should not expect unrestricted interior or court access. Pair the exterior with Mission Dolores's archaeological interpretation and the 1919 County Jail Museum for three distinct periods in local institutions.",
+      "On the north courthouse grounds, the bronze Centennial memorial to James Pinckney Henderson honors Texas's first state governor. It was installed in 1937 according to the county. Continue east to Columbia and Montgomery streets for the earlier law-office markers and the 1889 Hollis Building; the town guide explains their relationship."
     ],
     "officialUrl": "https://thc.texas.gov/preserve/preservation-programs/courthouse-preservation/restored-historic-courthouses/san-augustine-county",
     "managingAuthority": "San Augustine County",
@@ -415,6 +416,11 @@ export const nacogdochesSanAugustineAuthorityDestinations: Destination[] = [
           "name": "Historic road trip",
           "description": "Build an East Texas history itinerary.",
           "href": "/article/nacogdoches-san-augustine-historic-road-trip"
+        },
+        {
+          "name": "San Augustine historic downtown",
+          "description": "Walk from the Henderson statue to the Hollis Building, Augus Theatre and Republic-era law-office markers.",
+          "href": "/destination/san-augustine"
         }
       ]
     },
@@ -467,6 +473,11 @@ export const nacogdochesSanAugustineAuthorityDestinations: Destination[] = [
           "label": "Texas Historical Commission historical marker",
           "url": "https://atlas.thc.texas.gov/Details/5405012729",
           "scope": "Primary source for historic interpretation, visitor operation and date-specific verification"
+        },
+        {
+          "label": "County courthouse restoration and Henderson statue",
+          "url": "https://www.co.san-augustine.tx.us/page/sanaugustine.CourthouseRestoration",
+          "scope": "County's documentation of the Centennial monument and restoration."
         }
       ]
     },
@@ -491,17 +502,34 @@ export const nacogdochesSanAugustineAuthorityDestinations: Destination[] = [
         "answer": "The restoration project introduced accessibility improvements; ask county staff about the current accessible entrance and public areas.",
         "sourceUrl": "https://thc.texas.gov/preserve/preservation-programs/courthouse-preservation/restored-historic-courthouses/san-augustine-county"
       }
-    ]
+    ],
+    "updatedAt": "2026-12-07",
+    "bodyReferences": {
+      "3": [
+        {
+          "href": "https://www.co.san-augustine.tx.us/page/sanaugustine.CourthouseRestoration",
+          "label": "County courthouse history and Henderson statue"
+        },
+        {
+          "href": "https://atlas.thc.texas.gov/Details/5405007613",
+          "label": "Henderson historical marker"
+        },
+        {
+          "href": "/destination/san-augustine",
+          "label": "San Augustine downtown walking guide"
+        }
+      ]
+    }
   },
   {
     "bestSeason": "Year-round, with spring and fall the most comfortable seasons for combining outdoor and indoor historic stops.",
-    "sourceCheckedAt": "2026-10-12",
+    "sourceCheckedAt": "2026-12-07",
     "featured": false,
     "id": "nac-san-20261012-san-augustine",
     "brandId": "texasdefined",
     "slug": "san-augustine",
     "name": "San Augustine",
-    "summary": "A historic East Texas town on El Camino Real de los Tejas anchored by Mission Dolores, the restored 1927 courthouse and preserved civic landmarks.",
+    "summary": "Explore San Augustine, Texas, on El Camino Real: the first governor's statue, Republic-era law-office sites, the 1889 Hollis Building, historic downtown, Mission Dolores and the Lewis Railroad Hotel.",
     "category": "small-towns",
     "region": "piney-woods",
     "nearestTown": "San Augustine",
@@ -517,30 +545,48 @@ export const nacogdochesSanAugustineAuthorityDestinations: Destination[] = [
       "height": 912,
       "credit": "Renelibrary · CC BY-SA 4.0 · Wikimedia Commons · File:Retail Stores San Augustine (1 of 1).jpg"
     },
-    "entryNote": "Historic downtown streets are public, but the county courthouse is a working government building, Mission Dolores has separate museum admission and operating hours, and the 1919 jail museum has its own limited schedule.",
+    "entryNote": "The courthouse square and downtown sidewalks are public; historic commercial interiors, theater, hotel and working courthouse are not automatically open to visitors. Mission Dolores and the jail museum have separate schedules and admission policies.",
     "highlights": [
-      "Mission Dolores and the Ais",
-      "El Camino Real corridor",
-      "Restored 1927 courthouse",
-      "1919 County Jail Museum",
-      "Deep East Texas Piney Woods"
+      "James Pinckney Henderson statue and 1927 courthouse",
+      "1889 Hollis Building and Republic-era law-office markers",
+      "Augus Theatre and the Commercial Historic District",
+      "Lewis Railroad Hotel and Black railroad history",
+      "Mission Dolores, the Ais and El Camino Real",
+      "1919 County Jail Museum"
     ],
     "body": [
       "San Augustine grew beside a long-used overland corridor, later known as El Camino Real de los Tejas, connecting regional Indigenous communities and then Spanish, French, Mexican and Anglo-American travelers. It developed as a community in the 1830s, but the landscape's history begins much earlier with the Ais and related Caddoan peoples.",
-      "The best visitor route connects three separate institutions. Mission Dolores tells the story of the 1721 Spanish mission and local Ais history through an archaeological site and museum; the 1927 county courthouse illustrates twentieth-century civic architecture and sensitive restoration; the 1919 County Jail Museum preserves a different kind of public-institution history.",
-      "Start with Mission Dolores while it is open, then move downtown for the courthouse and jail. Allow time for a simple walk rather than treating the town as a photo stop; seek specific operating information at each institution and continue toward the San Augustine County page for the longer settlement, agriculture, timber and Sam Rayburn story."
+      "The commercial district entered the National Register of Historic Places on April 3, 2007. The downtown square is a particularly revealing place to see how San Augustine changed from a center of Republic-era law and trade into a railroad and timber-era town. Its street plan, brick storefronts, theater and civic buildings tell different parts of that story; not every structure dates to the Republic.",
+      "Begin at the San Augustine County Courthouse, 100 W. Columbia Street. The present limestone courthouse dates to 1927 and was restored in 2010. On its north grounds facing Columbia Street sits sculptor Gaetano Cecere's bronze monument to James Pinckney Henderson, a San Augustine lawyer and diplomat who became the first governor of the State of Texas in 1846. The memorial was commissioned for the 1936 Texas Centennial; the county records its installation in 1937. Henderson had served the Republic as attorney general, secretary of state and diplomat before statehood, so the monument connects both eras.",
+      "Walk east along Columbia Street to the southwest corner of Montgomery Street. At 128 E. Columbia stands the three-story Hollis Building, erected by I. H. Hollis in 1889. Brick and cast iron helped it survive the 1890 fire; its cast-iron storefront is the only one known in town. Look at the shopfront and upper stories rather than assuming the whole block was built at once.",
+      "The markers at that corner commemorate two earlier legal practices, not offices inside the surviving 1889 structure. Sam Houston established a practice at this site after arriving in Texas and later represented the area in the Republic's Congress. Kenneth L. Anderson practiced law here alongside Thomas J. Rusk and Henderson; Houston appointed him district attorney in 1843, and Anderson became the Republic's last vice president in 1844. The historical markers distinguish the site of the earlier offices from the later commercial building.",
+      "The Hollis Building's uses also chart everyday downtown life: by 1911 the post office occupied space there and telephone operators worked upstairs. A large third-floor room served as a community ballroom during the 1920s and 1930s before conversion to offices; in the 1940s tenants included grocery and clothing merchants and professional offices. This is a documented example of stores, communications and social gatherings sharing an early commercial block.",
+      "At 110 E. Columbia Street, the Augus Theatre is another example of adapted commercial space. The 1920s building initially held several businesses; a movie theater opened in 1927 and expanded in 1933. The Wade family operated the theater for decades. Historic photographs by Russell Lee guided its 1990s restoration, showing how archival evidence can inform preservation. The exterior and marker can be appreciated independently of any theatre event.",
+      "Continue toward the Ayish Bayou area for the Lewis Railroad Hotel, a different chapter of town history. Built as a residence around 1870, the house was acquired in 1903 by William Lewis. He and his family provided accommodation for Black railroad workers and travelers at a time when segregation restricted lodging options. The hotel later became apartments; local reporting also records its use as a funeral home. The city's preservation project and Preservation Texas describe its historic importance; confirm with the city before assuming a museum is open or entering the property.",
+      "Make a separate stop at Mission Dolores, where an archaeological museum interprets the Ais and the Spanish mission reestablished at this location in 1721. No intact eighteenth-century mission buildings remain above ground. The 1919 County Jail Museum adds a later law-enforcement story. A visit that combines these places with the square shows why San Augustine matters beyond any single famous Texan.",
+      "Practical walking route: start at the courthouse statue, cross only at safe public crossings and follow East Columbia to the Augus Theatre and Hollis markers; return for the former county jail if open, then visit the Lewis Hotel exterior separately. Allow roughly an hour for the square and storefronts as an editorial planning estimate, plus time for the museums. Check parking signs, sidewalk conditions, weather and separate institution schedules. Historic designation does not guarantee public interior access."
     ],
-    "officialUrl": "https://thc.texas.gov/historic-sites/mission-dolores",
+    "officialUrl": "https://www.cityofsanaugustinetx.gov/mainst",
     "managingAuthority": "City and County of San Augustine; individual museums are separately operated",
     "directions": "In Deep East Texas east of Nacogdoches along State Highway 21 and the El Camino Real corridor; downtown is focused on the 1927 county courthouse.",
-    "accessibilityNotes": "Downtown sidewalks, museum approaches and historic-building interiors vary. Mission Dolores and the restored courthouse have separate operator information; check access directly for each stop.",
+    "accessibilityNotes": "Use marked public crossings and assess sidewalk surface and curb cuts at each corner; historic building interiors vary and are not promised. Contact the relevant operator for accessibility, parking and interior access before traveling.",
     "areaGuide": {
-      "intro": "Start with the operator's current access rules, then follow nearby linked history and nature stops for San Augustine.",
+      "intro": "Start downtown at Columbia and Broadway, then add the archaeological site and jail museum; don't confuse a public sidewalk walking tour with access to historic interiors.",
       "nearbyAttractions": [
         {
           "name": "Mission Dolores",
           "description": "Start with the Ais–Spanish mission archaeological site.",
           "href": "/destination/mission-dolores"
+        },
+        {
+          "name": "San Augustine County Courthouse",
+          "description": "See the Henderson statue and compare twentieth-century civic architecture with Republic-era marker sites.",
+          "href": "/destination/san-augustine-county-courthouse"
+        },
+        {
+          "name": "1919 County Jail Museum",
+          "description": "Check opening arrangements before visiting the former jail.",
+          "href": "/destination/1919-san-augustine-county-jail-museum"
         }
       ],
       "foodAndDrink": [
@@ -557,14 +603,28 @@ export const nacogdochesSanAugustineAuthorityDestinations: Destination[] = [
       ],
       "neighborhoods": [
         {
-          "name": "Regional history context",
-          "description": "Connect Indigenous history, transportation networks and changing institutions across East Texas."
+          "name": "East Columbia Street",
+          "description": "The Augus Theatre at 110 E. Columbia and the Hollis Building at 128 E. Columbia illustrate early commercial architecture."
+        },
+        {
+          "name": "Courthouse square",
+          "description": "Start with the Henderson statue, then read the nearby historical markers."
+        },
+        {
+          "name": "Ayish Bayou area",
+          "description": "The Lewis Railroad Hotel tells a different story of segregated travel and railroad work."
         }
       ],
       "familyStops": [
         {
-          "name": "San Augustine",
-          "description": "Use the operator's education and group-visit information to tailor age-appropriate time on site."
+          "name": "Mission Dolores",
+          "description": "Pair archaeology and Indigenous history with a short outdoor walk.",
+          "href": "/destination/mission-dolores"
+        },
+        {
+          "name": "Courthouse square",
+          "description": "Ask children to compare the statue, three-story storefront and theatre facade.",
+          "href": "/destination/san-augustine-county-courthouse"
         }
       ],
       "sideTrips": [
@@ -592,76 +652,296 @@ export const nacogdochesSanAugustineAuthorityDestinations: Destination[] = [
           "name": "Road trip guide",
           "description": "Follow the connected two-day history itinerary.",
           "href": "/article/nacogdoches-san-augustine-historic-road-trip"
+        },
+        {
+          "name": "San Augustine County",
+          "description": "Explore the wider county's political history, forests and reservoir country.",
+          "href": "/county/san-augustine"
         }
       ]
     },
     "authorityGuide": {
-      "whyItMatters": "A historic East Texas town on El Camino Real de los Tejas anchored by Mission Dolores, the restored 1927 courthouse and preserved civic landmarks.",
+      "whyItMatters": "San Augustine preserves the sites of early Texas legal practices, the first governor's memorial, commercial buildings that survived or followed the 1890 fire, and a rare documented Black railroad lodging history. Its downtown and mission site explain different eras of East Texas.",
       "assessment": {
-        "recommendedVisit": "One day for the town's core institutions.",
+        "recommendedVisit": "One day for the core institutions and downtown walk.",
         "physicalEffort": "Low to moderate",
         "weatherExposure": "Mixed indoor/outdoor",
         "planningLevel": "Moderate",
-        "familyFit": "Plan around the available exhibits, paths and children's interests.",
-        "firstTimeValue": "Strong when paired with the regional history route."
+        "familyFit": "Short marker walks and Mission Dolores museum work well for school-age visitors; confirm museum schedules.",
+        "firstTimeValue": "High for travelers interested in Republic-era Texas, architecture and railroad heritage."
       },
       "itineraries": [
         {
-          "label": "Focused visit",
+          "label": "Downtown architecture walk",
           "duration": "45–90 minutes",
           "steps": [
-            "Check the official operator page before departure",
-            "Explore the publicly accessible exhibits or grounds",
-            "Continue to the nearest linked historic site"
+            "Begin at the Henderson statue at 100 W. Columbia Street",
+            "Follow public sidewalks to the Augus Theatre at 110 E. Columbia and Hollis Building at 128 E. Columbia",
+            "Read the Houston and Anderson markers at Montgomery Street; return to the square"
           ]
         },
         {
-          "label": "Half day",
+          "label": "Half-day history visit",
           "duration": "3–5 hours",
           "steps": [
-            "Visit the main site without rushing",
-            "Add one connected attraction",
-            "Walk a suitable public history or garden segment"
+            "Visit Mission Dolores during its posted operating hours",
+            "Walk the courthouse square and Columbia Street; visit the jail museum if open",
+            "Add a separate Lewis Railroad Hotel exterior stop; confirm access with the city"
           ]
         },
         {
           "label": "History weekend",
           "duration": "2 days",
           "steps": [
-            "Explore the city historic core",
-            "Follow the connected Nacogdoches–San Augustine route",
-            "Add Caddo Mounds or a Piney Woods nature stop if time permits"
+            "Spend a day in San Augustine on the mission, downtown and railroad history",
+            "Follow El Camino Real toward Nacogdoches",
+            "Add Caddo Mounds or a Piney Woods nature stop as time allows"
           ]
         }
       ],
       "sources": [
         {
-          "label": "THC Mission Dolores",
-          "url": "https://thc.texas.gov/historic-sites/mission-dolores",
-          "scope": "Primary source for historic interpretation, visitor operation and date-specific verification"
+          "label": "San Augustine Main Street — local visitor planning",
+          "url": "https://www.cityofsanaugustinetx.gov/mainst",
+          "scope": "Source for the named historical or visitor-planning topic."
         },
         {
-          "label": "THC historic courthouse preservation",
-          "url": "https://thc.texas.gov/preserve/preservation-programs/courthouse-preservation/restored-historic-courthouses/san-augustine-county",
-          "scope": "Primary source for historic interpretation, visitor operation and date-specific verification"
+          "label": "National Park Service — National Register district",
+          "url": "https://npgallery.nps.gov/AssetDetail/NRIS/07000269",
+          "scope": "Source for the named historical or visitor-planning topic."
+        },
+        {
+          "label": "THC — Henderson statue",
+          "url": "https://atlas.thc.texas.gov/Details/5405007613",
+          "scope": "Source for the named historical or visitor-planning topic."
+        },
+        {
+          "label": "THC — Sam Houston practice site",
+          "url": "https://atlas.thc.texas.gov/Details/5405012178",
+          "scope": "Source for the named historical or visitor-planning topic."
+        },
+        {
+          "label": "THC — Anderson law office site",
+          "url": "https://atlas.thc.texas.gov/Details/5405007584",
+          "scope": "Source for the named historical or visitor-planning topic."
+        },
+        {
+          "label": "DowntownTX — Hollis Building",
+          "url": "https://downtowntx.org/san-augustine-texas/206-s-montgomery-st-san-augustine-tx-75972-1",
+          "scope": "Source for the named historical or visitor-planning topic."
+        },
+        {
+          "label": "City — Lewis Railroad Hotel",
+          "url": "https://www.cityofsanaugustinetx.gov/community/page/historic-lewis-railroad-hotel",
+          "scope": "Source for the named historical or visitor-planning topic."
+        },
+        {
+          "label": "KLTV — hotel adaptive reuse",
+          "url": "https://www.kltv.com/story/17328402/san-augustine-looks-to-restore-historic-hotel/",
+          "scope": "Source for the named historical or visitor-planning topic."
+        },
+        {
+          "label": "THC — Augus Theatre",
+          "url": "https://atlas.thc.texas.gov/Details/5405012176",
+          "scope": "Source for the named historical or visitor-planning topic."
+        },
+        {
+          "label": "THC — Mission Dolores",
+          "url": "https://thc.texas.gov/historic-sites/mission-dolores",
+          "scope": "Source for the named historical or visitor-planning topic."
+        },
+        {
+          "label": "County — courthouse restoration",
+          "url": "https://www.co.san-augustine.tx.us/page/sanaugustine.CourthouseRestoration",
+          "scope": "Source for the named historical or visitor-planning topic."
+        },
+        {
+          "label": "Visit San Augustine — local attractions",
+          "url": "https://visitsanaugustinetx.org/local-attractions/",
+          "scope": "Source for the named historical or visitor-planning topic."
+        },
+        {
+          "label": "Preservation Texas — Lewis Hotel project",
+          "url": "https://www.preservationtexas.org/honor-awards/lewis-railroad-hotel",
+          "scope": "Source for the named historical or visitor-planning topic."
         }
       ]
     },
     "visitorFaqs": [
+      {
+        "question": "Who was Texas's first governor, and where is his statue?",
+        "answer": "James Pinckney Henderson served as the first state governor from 1846 to 1847. His Centennial monument stands on the north side of the San Augustine County Courthouse at 100 W. Columbia Street.",
+        "sourceUrl": "https://atlas.thc.texas.gov/Details/5405007613"
+      },
+      {
+        "question": "Did Sam Houston practice law in San Augustine?",
+        "answer": "Yes. The THC marker at Columbia and Montgomery streets identifies his early legal practice at that site; the surviving Hollis Building was constructed later, in 1889.",
+        "sourceUrl": "https://atlas.thc.texas.gov/Details/5405012178"
+      },
+      {
+        "question": "Who was Kenneth L. Anderson?",
+        "answer": "A San Augustine attorney and the Republic of Texas's last vice president. His office site is marked beside the Hollis Building.",
+        "sourceUrl": "https://atlas.thc.texas.gov/Details/5405007584"
+      },
+      {
+        "question": "When was the Hollis Building built?",
+        "answer": "It was built in 1889 and survived the 1890 fire. Its later uses included a post office, telephone company, stores and a third-floor ballroom.",
+        "sourceUrl": "https://downtowntx.org/san-augustine-texas/206-s-montgomery-st-san-augustine-tx-75972-1"
+      },
+      {
+        "question": "What is the Lewis Railroad Hotel?",
+        "answer": "A circa-1870 residence that became lodging for Black railroad workers and other travelers during segregation. It is a historic preservation site; confirm current access with the city.",
+        "sourceUrl": "https://www.cityofsanaugustinetx.gov/community/page/historic-lewis-railroad-hotel"
+      },
+      {
+        "question": "Is the historic downtown walk free?",
+        "answer": "The public streets and exterior markers can be explored without a museum ticket; individual museums and building interiors have separate access arrangements.",
+        "sourceUrl": "https://www.cityofsanaugustinetx.gov/mainst"
+      },
       {
         "question": "Is San Augustine the same as St. Augustine, Florida?",
         "answer": "No. San Augustine is an East Texas county seat along El Camino Real de los Tejas.",
         "sourceUrl": "https://thc.texas.gov/historic-sites/mission-dolores"
       },
       {
-        "question": "What is the best historic stop?",
-        "answer": "Mission Dolores explains the earlier Indigenous and Spanish mission history; the county courthouse and former jail explain later civic life.",
-        "sourceUrl": "https://thc.texas.gov/historic-sites/mission-dolores"
+        "question": "Can I visit the historic buildings in one day?",
+        "answer": "Allow a focused day for the square, Mission Dolores and the jail museum if schedules align. Do not assume private or working buildings offer interior tours.",
+        "sourceUrl": "https://www.cityofsanaugustinetx.gov/mainst"
+      }
+    ],
+    "updatedAt": "2026-12-07",
+    "address": "100 W. Columbia St., San Augustine, TX 75972 (courthouse square starting point)",
+    "bodyReferences": {
+      "0": [
+        {
+          "href": "https://thc.texas.gov/historic-sites/mission-dolores",
+          "label": "Mission Dolores historic context"
+        }
+      ],
+      "1": [
+        {
+          "href": "https://npgallery.nps.gov/AssetDetail/NRIS/07000269",
+          "label": "National Register district listing"
+        },
+        {
+          "href": "https://www.cityofsanaugustinetx.gov/mainst",
+          "label": "City Main Street guide"
+        }
+      ],
+      "2": [
+        {
+          "href": "https://www.co.san-augustine.tx.us/page/sanaugustine.CourthouseRestoration",
+          "label": "Courthouse restoration and statue"
+        },
+        {
+          "href": "https://atlas.thc.texas.gov/Details/5405007613",
+          "label": "Henderson historical marker"
+        },
+        {
+          "href": "/destination/san-augustine-county-courthouse",
+          "label": "Courthouse visitor guide"
+        }
+      ],
+      "3": [
+        {
+          "href": "https://downtowntx.org/san-augustine-texas/206-s-montgomery-st-san-augustine-tx-75972-1",
+          "label": "Hollis Building historic property record"
+        }
+      ],
+      "4": [
+        {
+          "href": "https://atlas.thc.texas.gov/Details/5405012178",
+          "label": "Sam Houston historical marker"
+        },
+        {
+          "href": "https://atlas.thc.texas.gov/Details/5405007584",
+          "label": "Kenneth L. Anderson historical marker"
+        }
+      ],
+      "5": [
+        {
+          "href": "https://downtowntx.org/san-augustine-texas/206-s-montgomery-st-san-augustine-tx-75972-1",
+          "label": "Hollis Building documented tenants and ballroom"
+        }
+      ],
+      "6": [
+        {
+          "href": "https://atlas.thc.texas.gov/Details/5405012176",
+          "label": "Augus Theatre historical marker"
+        }
+      ],
+      "7": [
+        {
+          "href": "https://www.cityofsanaugustinetx.gov/community/page/historic-lewis-railroad-hotel",
+          "label": "City Lewis Railroad Hotel history"
+        },
+        {
+          "href": "https://www.kltv.com/story/17328402/san-augustine-looks-to-restore-historic-hotel/",
+          "label": "Local reporting on later use"
+        },
+        {
+          "href": "https://www.preservationtexas.org/honor-awards/lewis-railroad-hotel",
+          "label": "Preservation Texas project"
+        }
+      ],
+      "8": [
+        {
+          "href": "/destination/mission-dolores",
+          "label": "Mission Dolores"
+        },
+        {
+          "href": "/destination/1919-san-augustine-county-jail-museum",
+          "label": "1919 County Jail Museum"
+        },
+        {
+          "href": "/county/san-augustine",
+          "label": "San Augustine County"
+        }
+      ],
+      "9": [
+        {
+          "href": "https://www.cityofsanaugustinetx.gov/mainst",
+          "label": "City Main Street visitor information"
+        },
+        {
+          "href": "https://visitsanaugustinetx.org/local-attractions/",
+          "label": "Local attractions and walking history"
+        }
+      ]
+    },
+    "gallery": [
+      {
+        "image": {
+          "src": "https://commons.wikimedia.org/wiki/Special:Redirect/file/James_Pickney_Henderson_Statue.jpg",
+          "alt": "Seated bronze statue of James Pinckney Henderson on the San Augustine County Courthouse grounds",
+          "width": 545,
+          "height": 363,
+          "credit": "Larry D. Moore · CC BY 4.0 · Wikimedia Commons · 2015"
+        },
+        "caption": "James Pinckney Henderson, Texas's first governor, on the courthouse grounds. The photograph dates to 2015.",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:James_Pickney_Henderson_Statue.jpg"
       },
       {
-        "question": "Can I visit everything in one day?",
-        "answer": "A focused day can cover the core stops if individual museum schedules align, but a larger Nacogdoches–Caddo route merits additional time.",
-        "sourceUrl": "https://thc.texas.gov/historic-sites/mission-dolores"
+        "image": {
+          "src": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Angus_Theater_%281_of_1%29.jpg?width=1600",
+          "alt": "Historic Augus Theatre building on East Columbia Street in San Augustine",
+          "width": 1600,
+          "height": 1013,
+          "credit": "Renelibrary · CC BY-SA 4.0 · Wikimedia Commons · 2019"
+        },
+        "caption": "The Augus Theatre exterior, photographed in 2019; the theater occupied part of a larger commercial building.",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Angus_Theater_(1_of_1).jpg"
+      },
+      {
+        "image": {
+          "src": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Lewis_Hotel_Wiki.jpg?width=1600",
+          "alt": "Two-story wood-frame Lewis Railroad Hotel with full-height porch in San Augustine",
+          "width": 1600,
+          "height": 1108,
+          "credit": "Renelibrary · CC BY-SA 4.0 · Wikimedia Commons · 2017"
+        },
+        "caption": "The Lewis Railroad Hotel in 2017, before later preservation work; this is a dated archival view, not a claim about its current condition.",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lewis_Hotel_Wiki.jpg"
       }
     ]
   }
