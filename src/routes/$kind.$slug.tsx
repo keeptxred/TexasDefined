@@ -133,7 +133,8 @@ function searchIntentTitle(entity: TexasEntityRecord) {
   if (entity.kind === 'county' && entity.slug === 'van-zandt') return 'Van Zandt County, Texas: Canton, Van & First Monday';
   if (entity.kind === 'county' && entity.slug === 'cass') return 'Cass County, Texas: Linden Music, Courthouse & Atlanta';
   if (entity.kind === 'county' && entity.slug === 'brazoria') return 'Brazoria County, Texas: History, Alvin, Angleton & Gulf Coast';
-  if (entity.kind === 'city' && entity.slug === 'vernon') return 'Vernon, Texas: Bacon City USA, Western Trail & Things to Do';
+  if (entity.kind === 'county' && entity.slug === 'wilbarger') return 'Wilbarger County, Texas: Vernon & Doan’s Crossing';
+  if (entity.kind === 'city' && entity.slug === 'vernon') return 'Vernon, Texas: Bacon City USA & the Western Trail';
   if (entity.kind === 'city' && entity.slug === 'van') return 'Van, Texas: Piney Woods Gateway, Oil Museum & Things to Do';
   if (entity.kind === 'city' && entity.slug === 'alvin') return 'Alvin, Texas: Railroad History, Museum, Farm & Things to Do';
   if (entity.kind === 'county' && entity.slug === 'comanche') return 'Comanche County TX: History, De Leon & Proctor Lake';
@@ -149,6 +150,7 @@ function searchIntentTitle(entity: TexasEntityRecord) {
 function searchSnippetDescription(entity: TexasEntityRecord) {
   if (entity.kind === 'city' && entity.slug === 'van') return 'Plan a Van, Texas stop on I-20 between Dallas and Tyler: oil museum, 1929 discovery, parks, local history and Piney Woods day trips.';
   if (entity.kind === 'county' && entity.slug === 'van-zandt') return 'Explore Van Zandt County, Texas: Canton First Monday, Van oil history, Grand Saline salt, Wills Point railroads and nearby lakes.';
+  if (entity.kind === "city" && entity.slug === "vernon") return "Discover Vernon, Texas: Eagle Flat history, Bacon City USA, Roy Orbison murals, two museums and Doan’s Crossing on the Great Western Trail.";
   if (entity.kind === 'agency') {
     const topics = entity.tags?.slice(0, 3).join(', ');
     const topicCopy = topics ? `Find information on ${topics}` : 'See what the agency handles';

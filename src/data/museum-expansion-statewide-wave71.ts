@@ -24,7 +24,7 @@ export const statewideMuseumExpansionWave71Destinations: Destination[] = [
     brandId: "texasdefined",
     slug: "wilbarger-county-historical-museum-vernon",
     name: "Wilbarger County Historical Museum",
-    summary: "Wilbarger County Historical Museum in Vernon preserves local business, music, ranching and everyday-life history inside the former county jail, with densely layered collections tied to Vernon, the Waggoner Ranch and the broader Red River country.",
+    summary: "Visit Vernon’s former county jail museum for local history and memorabilia. Confirm hours, admission and access before planning a dedicated visit.",
     category: "historic-sites",
     region: "prairies-lakes",
     geography: {
@@ -38,7 +38,7 @@ export const statewideMuseumExpansionWave71Destinations: Destination[] = [
     coordinates: { lat: 34.1521, lng: -99.28343 },
     hero: museumPlaceholder("Wilbarger County Historical Museum"),
     bestSeason: "Year-round when the museum is staffed; fall through spring is especially comfortable for combining the museum with downtown Vernon, Doan's Crossing and other Red River Rolling Plains heritage stops.",
-    entryNote: "The City of Vernon currently promotes the museum as an active visitor attraction, and current listings show Wednesday through Sunday afternoon hours. Because this is a small locally staffed museum and recent access reports note schedule variability, call ahead before making it the centerpiece of a dedicated trip.",
+    entryNote: "Vernon tourism lists the attraction, but no dependable current operator schedule or admission rate was confirmed. Third-party hours and telephone listings conflict; call Vernon tourism at 940-552-2581 for the current museum contact before making a dedicated trip.",
     highlights: [
       "Former Wilbarger County jail setting",
       "Vernon business and community memorabilia",
@@ -48,13 +48,13 @@ export const statewideMuseumExpansionWave71Destinations: Destination[] = [
     body: [
       "Wilbarger County Historical Museum gives Vernon a highly local counterpoint to the larger Red River Valley Museum. Its collection focuses on the people, businesses, music, ranching and everyday objects that shaped Vernon and the surrounding county, preserving material that can be too specific or too personal for a broader regional institution.",
       "The building adds another historical layer. The museum occupies Vernon's former county jail complex on Cumberland Street, allowing the setting itself to carry part of the story. Inside, local-business artifacts, community memorabilia and material connected to Vernon musicians such as Roy Orbison sit alongside county-history displays and Waggoner Ranch interpretation, creating a deliberately dense record of local life rather than a minimalist gallery experience.",
-      "The museum is also still part of Vernon's active tourism infrastructure. The City's tourism site currently promotes it to visitors, and the 2026 Tourism Advisory Board continued funding museum operations and research-room work. That makes this a distinct visitor destination rather than a duplicate of the Red River Valley Museum: one is an intimate city-and-county collection in a historic jail, while the other is a larger regional museum with science, art and ranching galleries.",
+      "The museum is also still part of Vernon's active tourism infrastructure. The City's tourism site currently promotes it to visitors. That makes this a distinct visitor destination rather than a duplicate of the Red River Valley Museum: one is an intimate city-and-county collection in a historic jail, while the other is a larger regional museum with science, art and ranching galleries.",
     ],
     bodyReferences: { 2: [{ label: "Vernon city guide", href: "/city/vernon" }, { label: "Wilbarger County", href: "/county/wilbarger" }] },
     officialUrl: "https://www.visitvernontx.com/about/",
     managingAuthority: "Wilbarger County Historical Museum",
     address: "1826 Cumberland St, Vernon, TX 76384",
-    sourceCheckedAt: SOURCE_CHECKED_AT,
+    sourceCheckedAt: "2026-12-07",
   },
   ...statewideMuseumExpansionWave72Destinations,
 ];

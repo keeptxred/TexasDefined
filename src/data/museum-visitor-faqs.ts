@@ -115,6 +115,145 @@ export const museumVisitorFaqs: Record<string, MuseumVisitorFaq[]> = {
       "questionEvidenceUrl": "https://www.geddieconnections.com/wp-content/uploads/2025/01/VZ-Foundation-District-Guide.pdf#page=26"
     }
   ],
+  "red-river-valley-museum-vernon": [
+    {
+      "question": "How much is admission and when does the Red River Valley Museum open?",
+      "answer": "The museum lists adult admission at $10 and children at $5. Regular hours are Tuesday–Friday 10:30 a.m.–4:30 p.m. and Saturday 10:30 a.m.–2:30 p.m.; closed Sunday and Monday. Verify holidays or changes before driving. Some areas may be temporarily closed during renovations; call the museum if a particular gallery matters.",
+      "verificationUrl": "https://www.rrvmuseum.org/visitor-information",
+      "questionOrigin": "editorial-research",
+      "questionEvidenceUrl": "https://www.rrvmuseum.org/visitor-information",
+      "reviewCycle": "monthly",
+      "reviewed": "2026-12-07"
+    },
+    {
+      "question": "Where do I park at the Red River Valley Museum?",
+      "answer": "The museum is at 4600 College Drive on the Vernon College campus with nearby parking. From the highway, use the campus entrance described on the museum visitor page rather than relying on the city’s other museum address.",
+      "verificationUrl": "https://www.rrvmuseum.org/visitor-information",
+      "questionOrigin": "editorial-research",
+      "questionEvidenceUrl": "https://www.rrvmuseum.org/visitor-information",
+      "reviewCycle": "monthly",
+      "reviewed": "2026-12-07"
+    },
+    {
+      "question": "Is the Red River Valley Museum wheelchair accessible?",
+      "answer": "The operator describes a curb cut, manual entrance doors and staff assistance by phone. Two manual wheelchairs are available subject to availability; ask about reserving one and other accommodations at 940-553-1848. Exhibits and restrooms are wheelchair accessible per the operator; trained service animals and motorized scooters are permitted.",
+      "verificationUrl": "https://www.rrvmuseum.org/accessibility",
+      "questionOrigin": "editorial-research",
+      "questionEvidenceUrl": "https://www.rrvmuseum.org/accessibility",
+      "reviewCycle": "monthly",
+      "reviewed": "2026-12-07"
+    },
+    {
+      "question": "How much time should we allow and is it good for children?",
+      "answer": "Allow about 60–90 minutes as an editorial planning estimate, more if your group is interested in art or ranching. The animal displays provide a different experience from the art galleries; discuss taxidermy with sensitive children in advance.",
+      "verificationUrl": "https://www.rrvmuseum.org/exhibits-home",
+      "questionOrigin": "editorial-research",
+      "questionEvidenceUrl": "https://www.tripadvisor.com/Attraction_Review-g56822-d2311466-Reviews-Red_River_Valley_Museum-Vernon_Texas.html",
+      "reviewCycle": "quarterly",
+      "reviewed": "2026-12-07"
+    },
+    {
+      "question": "What can I see about the Waggoner Ranch?",
+      "answer": "The Waggoner Gallery explores regional ranch heritage and includes a recreation of artist Electra Waggoner Biggs’s studio. Check current exhibit availability with the museum.",
+      "verificationUrl": "https://www.rrvmuseum.org/the-waggoner-gallery",
+      "questionOrigin": "editorial-research",
+      "questionEvidenceUrl": "https://www.tripadvisor.com/Attraction_Review-g56822-d2311466-Reviews-Red_River_Valley_Museum-Vernon_Texas.html",
+      "reviewCycle": "quarterly",
+      "reviewed": "2026-12-07"
+    },
+    {
+      "question": "Can schools or larger groups visit together?",
+      "answer": "Advance-booked school field trips are free; arrange a date at least one month ahead and provide one adult for each 15 students. Private and themed tours are available at separate prices. Call 940-553-1848.",
+      "verificationUrl": "https://www.rrvmuseum.org/group-tours",
+      "questionOrigin": "editorial-research",
+      "questionEvidenceUrl": "https://www.rrvmuseum.org/visitor-information",
+      "reviewCycle": "monthly",
+      "reviewed": "2026-12-07"
+    },
+    {
+      "question": "Is this the same as the Wilbarger County Historical Museum?",
+      "answer": "No. The Red River Valley Museum is at 4600 College Drive, while the local historical museum occupies the former jail on Cumberland Street. They are complementary separate visits, with separate opening arrangements.",
+      "verificationUrl": "https://www.visitvernontx.com/about/",
+      "questionOrigin": "editorial-research",
+      "questionEvidenceUrl": "https://www.tripadvisor.com/Attraction_Review-g56822-d2311466-Reviews-Red_River_Valley_Museum-Vernon_Texas.html",
+      "reviewCycle": "quarterly",
+      "reviewed": "2026-12-07"
+    },
+    {
+      "question": "Can I research Wilbarger County photographs and family history at the museum?",
+      "answer": "The museum offers arranged staff-assisted research. The published fee for archive material retrieval is $10 per visit (free for members); copies cost $1 per page. Contact 940-553-1848 to check availability and book.",
+      "verificationUrl": "https://www.rrvmuseum.org/research-assistance",
+      "questionOrigin": "editorial-research",
+      "questionEvidenceUrl": "https://www.rrvmuseum.org/research-assistance",
+      "reviewCycle": "monthly",
+      "reviewed": "2026-12-07"
+    },
+    {
+      "question": "Which gallery covers Doan’s Crossing and the Great Western Trail?",
+      "answer": "The Berry Gallery interprets the area’s fossils, Indigenous history, Quanah Parker, the Doan family and cattle drives. Check renovation closures before planning a visit around this gallery.",
+      "verificationUrl": "https://www.rrvmuseum.org/the-berry-gallery",
+      "questionOrigin": "editorial-research",
+      "questionEvidenceUrl": "https://www.rrvmuseum.org/the-berry-gallery",
+      "reviewCycle": "monthly",
+      "reviewed": "2026-12-07"
+    }
+  ],
+  "wilbarger-county-historical-museum-vernon": [
+    {
+      "question": "Where is the Wilbarger County Historical Museum?",
+      "answer": "The historical museum occupies the former county jail at 1826 Cumberland Street in Vernon. Do not navigate to the current county jail on College Drive, which is a different facility.",
+      "verificationUrl": "https://www.visitvernontx.com/about/",
+      "questionOrigin": "editorial-research",
+      "questionEvidenceUrl": "https://www.co.wilbarger.tx.us/page/Sheriff",
+      "reviewCycle": "quarterly",
+      "reviewed": "2026-12-07"
+    },
+    {
+      "question": "When is the old jail museum open and how much does it cost?",
+      "answer": "Vernon tourism lists the museum but no dependable current operator schedule or admission rate was confirmed. Call the city tourism office at 940-552-2581 for the correct museum contact before traveling; this number is not the museum itself.",
+      "verificationUrl": "https://www.visitvernontx.com/contact/",
+      "questionOrigin": "editorial-research",
+      "questionEvidenceUrl": "https://www.yellowpages.com/vernon-tx/mip/historical-museum-470036224",
+      "reviewCycle": "monthly",
+      "reviewed": "2026-12-07"
+    },
+    {
+      "question": "Is the Wilbarger County Historical Museum wheelchair accessible?",
+      "answer": "Current step-free entrance, interior circulation, accessible parking and restroom arrangements are not published in a verified operator source. Ask about your particular mobility needs before visiting the converted jail.",
+      "verificationUrl": "https://www.visitvernontx.com/about/",
+      "questionOrigin": "editorial-research",
+      "questionEvidenceUrl": "https://www.tripadvisor.ca/Attraction_Review-g56822-d9756924-Reviews-Wilbarger_County_Historical_Museum-Vernon_Texas.html",
+      "reviewCycle": "monthly",
+      "reviewed": "2026-12-07"
+    },
+    {
+      "question": "What kind of history is inside the old jail museum?",
+      "answer": "The museum concentrates on community and county history, including local memorabilia. A past visitor account describes a World War II display; it does not establish that any individual object or display is currently on view.",
+      "verificationUrl": "https://www.visitvernontx.com/about/",
+      "questionOrigin": "editorial-research",
+      "questionEvidenceUrl": "https://www.tripadvisor.ca/Attraction_Review-g56822-d9756924-Reviews-Wilbarger_County_Historical_Museum-Vernon_Texas.html",
+      "reviewCycle": "quarterly",
+      "reviewed": "2026-12-07"
+    },
+    {
+      "question": "How long should I allow for the museum?",
+      "answer": "Allow roughly 45–60 minutes as an editorial planning estimate if the museum is confirmed open, with extra time for a local-history conversation. The estimate is not an operator tour length.",
+      "verificationUrl": "https://www.visitvernontx.com/about/",
+      "questionOrigin": "editorial-research",
+      "questionEvidenceUrl": "https://www.tripadvisor.ca/Attraction_Review-g56822-d9756924-Reviews-Wilbarger_County_Historical_Museum-Vernon_Texas.html",
+      "reviewCycle": "quarterly",
+      "reviewed": "2026-12-07"
+    },
+    {
+      "question": "Can I visit both Vernon museums in a day?",
+      "answer": "Yes, if both operators confirm access. Start with the posted hours at the regional Red River Valley Museum on College Drive and arrange the former jail museum separately on Cumberland Street. Do not assume their hours match.",
+      "verificationUrl": "https://www.rrvmuseum.org/visitor-information",
+      "questionOrigin": "editorial-research",
+      "questionEvidenceUrl": "https://www.visitvernontx.com/about/",
+      "reviewCycle": "monthly",
+      "reviewed": "2026-12-07"
+    }
+  ],
   "heritage-center-cherokee-county-rusk": [
     {
       "questionOrigin": "editorial-research",

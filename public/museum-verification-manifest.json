@@ -2312,6 +2312,54 @@
       ]
     },
     {
+      "path": "/destination/red-river-valley-museum-vernon",
+      "topic": "museum-visitor-guide",
+      "cadenceDays": 30,
+      "faqCount": 9,
+      "sources": [
+        {
+          "sourceUrl": "https://www.rrvmuseum.org/visitor-information",
+          "fetchUrl": "https://www.rrvmuseum.org/visitor-information",
+          "label": "Museum visitor information"
+        },
+        {
+          "sourceUrl": "https://www.rrvmuseum.org/accessibility",
+          "fetchUrl": "https://www.rrvmuseum.org/accessibility",
+          "label": "Museum accessibility"
+        },
+        {
+          "sourceUrl": "https://www.rrvmuseum.org/exhibits-home",
+          "fetchUrl": "https://www.rrvmuseum.org/exhibits-home",
+          "label": "Museum exhibits"
+        },
+        {
+          "sourceUrl": "https://www.rrvmuseum.org/the-waggoner-gallery",
+          "fetchUrl": "https://www.rrvmuseum.org/the-waggoner-gallery",
+          "label": "Waggoner Gallery"
+        },
+        {
+          "sourceUrl": "https://www.visitvernontx.com/about/",
+          "fetchUrl": "https://www.visitvernontx.com/about/",
+          "label": "Vernon tourism"
+        },
+        {
+          "sourceUrl": "https://www.rrvmuseum.org/group-tours",
+          "fetchUrl": "https://www.rrvmuseum.org/group-tours",
+          "label": "Museum group tours"
+        },
+        {
+          "sourceUrl": "https://www.rrvmuseum.org/the-berry-gallery",
+          "fetchUrl": "https://www.rrvmuseum.org/the-berry-gallery",
+          "label": "Berry Gallery"
+        },
+        {
+          "sourceUrl": "https://www.rrvmuseum.org/research-assistance",
+          "fetchUrl": "https://www.rrvmuseum.org/research-assistance",
+          "label": "Research assistance"
+        }
+      ]
+    },
+    {
       "path": "/destination/san-angelo-museum-of-fine-arts",
       "topic": "museum-visitor-guide",
       "cadenceDays": 30,
@@ -2940,6 +2988,59 @@
           "sourceUrl": "https://vantexas.org/2169/Parks-Recreation",
           "fetchUrl": "https://vantexas.org/2169/Parks-Recreation",
           "label": "City parks"
+        }
+      ]
+    },
+    {
+      "path": "/destination/wilbarger-county-historical-museum-vernon",
+      "topic": "museum-visitor-guide",
+      "cadenceDays": 30,
+      "faqCount": 6,
+      "sources": [
+        {
+          "sourceUrl": "https://www.visitvernontx.com/about/",
+          "fetchUrl": "https://www.visitvernontx.com/about/",
+          "label": "Vernon tourism"
+        },
+        {
+          "sourceUrl": "https://www.co.wilbarger.tx.us/page/Sheriff",
+          "fetchUrl": "https://www.co.wilbarger.tx.us/page/Sheriff",
+          "label": "Wilbarger County sheriff"
+        },
+        {
+          "sourceUrl": "https://www.tshaonline.org/handbook/entries/wilbarger-county",
+          "fetchUrl": "https://www.tshaonline.org/handbook/entries/wilbarger-county",
+          "label": "Handbook of Texas — Wilbarger County"
+        },
+        {
+          "sourceUrl": "https://www.tripadvisor.ca/Attraction_Review-g56822-d9756924-Reviews-Wilbarger_County_Historical_Museum-Vernon_Texas.html",
+          "fetchUrl": "https://www.tripadvisor.ca/Attraction_Review-g56822-d9756924-Reviews-Wilbarger_County_Historical_Museum-Vernon_Texas.html",
+          "label": "Historical museum visitor account"
+        },
+        {
+          "sourceUrl": "https://www.yellowpages.com/vernon-tx/mip/historical-museum-470036224",
+          "fetchUrl": "https://www.yellowpages.com/vernon-tx/mip/historical-museum-470036224",
+          "label": "Directory listing"
+        },
+        {
+          "sourceUrl": "https://www.rrvmuseum.org/visitor-information",
+          "fetchUrl": "https://www.rrvmuseum.org/visitor-information",
+          "label": "FAQ verification: Can I visit both Vernon museums in a day?"
+        },
+        {
+          "sourceUrl": "https://www.visitvernontx.com/contact/",
+          "fetchUrl": "https://www.visitvernontx.com/contact/",
+          "label": "Official tourism contact"
+        },
+        {
+          "sourceUrl": "https://www.youtube.com/watch?v=S6M-GI1nAzo",
+          "fetchUrl": "https://www.youtube.com/watch?v=S6M-GI1nAzo",
+          "label": "2021 curator documentary"
+        },
+        {
+          "sourceUrl": "https://www.youtube.com/watch?v=UMbdKiFB6lI",
+          "fetchUrl": "https://www.youtube.com/watch?v=UMbdKiFB6lI",
+          "label": "2021 curator documentary part 2"
         }
       ]
     },

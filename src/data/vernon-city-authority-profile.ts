@@ -241,5 +241,46 @@ export const vernonCityAuthorityProfile: CityAuthorityProfile = {
         }
       ]
     }
-  ]
+  ],
+  "editorial": {
+    "headline": "Where the Real West begins",
+    "intro": [
+      "On U.S. 287 between Fort Worth and Amarillo, Vernon tells the story of two very different Texas traditions: cattle on the Great Western Trail and bacon in the breakfast skillet. Today the Wilbarger County seat is home to roughly 10,000 people, with a courthouse square, two museums and an annual downtown celebration built around its most famous food product.",
+      "Before the city was Vernon, it was Eagle Flat. Early settlers needed a post office, but the proposed name was too easily confused with other Eagle communities. Mount Vernon, George Washington’s Virginia estate, is one explanation for the replacement. The other is the local story of traveling whiskey salesman Vernon Brown; the free-whiskey bargain is folklore, not a documented transaction.",
+      "The cattle trail explains why people came here before the railway. At Doan’s Crossing northeast of town, herds headed through Indian Territory toward Dodge City, Kansas. A Texas legislative resolution estimates some six million cattle crossed between 1879 and 1895. That is a multi-year estimate, not a single-season count. When rail arrived in the mid-1880s, the new county seat became a regional market.",
+      "Wright Brand started in Vernon in 1922. A hundred years later a downtown celebration turned that industrial heritage into Bacon City USA, with bacon-themed food, live music and family activities. Visit the murals and museums, then take a separate drive to the crossing: these three stops make the city’s history tangible."
+    ],
+    "faqs": [
+      {
+        "question": "Why is Vernon called Bacon City USA?",
+        "answer": "Wright Brand began in Vernon in 1922, and its centennial in 2022 launched the downtown Bacon City USA celebration. It is a promotional identity, not a replacement for the legal city name.",
+        "href": "https://www.visitvernontx.com/bacon-city-usa/"
+      },
+      {
+        "question": "How did Eagle Flat become Vernon?",
+        "answer": "Postal officials rejected Eagle Flat because similar names were already in use. Sources give two possible origins for Vernon: George Washington’s Mount Vernon and whiskey salesman Vernon Brown. The story of free whiskey for saloons is local lore.",
+        "href": "https://www.tshaonline.org/handbook/entries/vernon-tx"
+      },
+      {
+        "question": "Where did the Great Western Trail cross the Red River near Vernon?",
+        "answer": "At Doan’s Crossing, approximately 13 miles north on U.S. 283 and three miles east on FM 2916. The historical marker recounts the cattle drives toward Kansas. Observe from public space; do not attempt the river crossing.",
+        "href": "https://atlas.thc.texas.gov/Details?atlasnumber=5487001235&fn=print"
+      },
+      {
+        "question": "What are the best things to do in Vernon on a first visit?",
+        "answer": "Visit the downtown courthouse and murals, then tour the Red River Valley Museum on College Drive. The former county jail museum is a separate stop on Cumberland Street; confirm its opening arrangements first.",
+        "href": "https://www.visitvernontx.com/about/"
+      },
+      {
+        "question": "How many people live in Vernon, Texas?",
+        "answer": "The 2020 Census counted 10,078 residents. The Census Bureau’s July 1, 2025 estimate was 9,747.",
+        "href": "https://www.census.gov/quickfacts/vernoncitytexas"
+      },
+      {
+        "question": "Was Roy Orbison born in Vernon?",
+        "answer": "Yes. Roy Orbison was born in Vernon, and the city commemorates him with a downtown mural at Main and Olive.",
+        "href": "https://www.vernontx.gov/376/Vernon-Murals"
+      }
+    ]
+  }
 };

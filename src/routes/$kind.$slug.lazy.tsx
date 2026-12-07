@@ -632,7 +632,7 @@ function EntityPage() {
           : 'grid gap-8 border-b border-border py-10 lg:grid-cols-[minmax(0,1fr)_18rem] lg:items-end'}>
           <div>
             <p className="eyebrow text-primary">{readerLabel(entity.kind)}</p>
-            <h1 className="mt-3 max-w-4xl font-display text-5xl leading-[0.98] sm:text-7xl">{entity.kind === "city" && entity.slug === "van" ? "Van, Texas" : entity.name}</h1>
+            <h1 className="mt-3 max-w-4xl font-display text-5xl leading-[0.98] sm:text-7xl">{entity.kind === "city" && entity.slug === "van" ? "Van, Texas" : entity.kind === "city" && entity.slug === "vernon" ? "Vernon, Texas" : entity.kind === "county" && entity.slug === "wilbarger" ? "Wilbarger County, Texas" : entity.name}</h1>
             <p className="mt-6 max-w-3xl text-lg leading-8 text-muted-foreground sm:text-xl">
               <AutoEntityLinks text={description} entities={relatedEntities} maxLinks={4} policy={{ excludedEntityIds: [entity.id] }} />
             </p>
@@ -684,6 +684,7 @@ function EntityPage() {
         {entity.kind === 'metro-area' && entity.slug === 'el-paso-metro' ? <ElPasoMetroGuide /> : null}
         {(entity.kind === 'city' || entity.kind === 'county') && foodDestinations.length ? <Suspense fallback={null}><EntityFoodDestinations entity={entity} destinations={foodDestinations} /></Suspense> : null}
         {(entity.kind === 'county' || entity.kind === 'city') ? <CountyTownAuthorityLinks kind={entity.kind} slug={entity.slug} name={entity.name} /> : null}
+        {entity.kind === "city" && entity.slug === "vernon" && <EntityDepthSections entity={entity} related={visibleRelated} />}
         <CountyCityMuseums kind={entity.kind} slug={entity.slug} name={entity.name} />
         {(entity.kind === 'county' || entity.kind === 'city') ? <CountyStateParks countyName={entity.name} parks={countyStateParks} scope={entity.kind} /> : null}
         {entity.kind === 'county' ? <CountyCoastalPlaces county={entity} /> : null}
@@ -745,7 +746,7 @@ function EntityPage() {
             </div>}
           </div>
         </section> : null}
-        {entity.kind === 'wildlife-species' ? <WildlifeDepthSections entity={entity} related={visibleRelated} /> : entity.kind !== 'county' && !(entity.kind === 'metro-area' && entity.slug === 'el-paso-metro') ? <EntityDepthSections entity={entity} related={visibleRelated} /> : null}
+        {entity.kind === 'wildlife-species' ? <WildlifeDepthSections entity={entity} related={visibleRelated} /> : entity.kind !== 'county' && !(entity.kind === 'city' && entity.slug === 'vernon') && !(entity.kind === 'metro-area' && entity.slug === 'el-paso-metro') ? <EntityDepthSections entity={entity} related={visibleRelated} /> : null}
         <ElPasoAreaCrossLinks kind={entity.kind} slug={entity.slug} />
 
         {entity.kind !== 'county' && entity.tags?.length && !(entity.kind === 'metro-area' && entity.slug === 'el-paso-metro') ? <section className="grid gap-6 border-b border-border py-10 lg:grid-cols-[14rem_1fr]">
