@@ -115,7 +115,7 @@ export function CountyGuideSections({ entity, profile, localGovernment, related,
     ? mergeEditorialLinks(
         [...corridorItineraryLinks, ...(countySeriesArticle.internalLinks ?? [])],
         articleInternalLinks[countySeriesArticle.slug] ?? [],
-      ).slice(0, entity.slug === 'cass' ? 14 : 8)
+      ).slice(0, entity.slug === 'cass' ? 14 : entity.slug === 'wilbarger' ? 9 : 8)
     : corridorItineraryLinks;
   // This exact licensed photograph is far below the initial viewport. Do not
   // compete with the county's above-the-fold resources for its 1.3 MB original.

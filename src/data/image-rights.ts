@@ -13,6 +13,7 @@ const commonsRights = [
 ] as const;
 
 const REVIEWED_ATTRACTION_IMAGE_RIGHTS = [
+  { file: "Red_River_Valley_Museum,_Vernon,_TX_Picture_2202.jpg", creator: "Billy Hathorn", license: "https://creativecommons.org/licenses/by-sa/3.0/", copyrightNotice: "© Billy Hathorn" },
   { file: "Congress_Avenue_Bats.jpg", creator: "Jerry Stratton (Capvideo)", license: "https://creativecommons.org/licenses/by-sa/4.0/", copyrightNotice: "© Jerry Stratton (Capvideo)" },
   { file: "Texas_Governors_Mansion_Highsmith.jpg", creator: "Carol M. Highsmith", license: "https://commons.wikimedia.org/wiki/File:Texas_Governors_Mansion_Highsmith.jpg#Licensing", copyrightNotice: "Public domain dedication; Library of Congress, Carol M. Highsmith Archive" },
   { file: "Driskill_Hotel_(54986346667).jpg", creator: "ajay_suresh", license: "https://creativecommons.org/licenses/by/4.0/", copyrightNotice: "© ajay_suresh" },

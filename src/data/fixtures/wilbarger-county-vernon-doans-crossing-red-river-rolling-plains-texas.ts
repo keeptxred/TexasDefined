@@ -8,7 +8,7 @@ export const wilbargerCountyVernonDoansCrossingRedRiverRollingPlainsTexasArticle
   brandId: "texasdefined",
   slug: "wilbarger-county-vernon-doans-crossing-red-river-rolling-plains-texas",
   title: "Wilbarger County: Vernon, Doan's Crossing and the Red River Rolling Plains",
-  dek: "Wilbarger County is a North Texas border county of cattle-trail history, Red River and Pease River country, railroad-era Vernon, working farms and ranches, and deep Rolling Plains horizons.",
+  dek: "Explore Wilbarger County, Texas: historic Vernon, Doan’s Crossing, Red River cattle trails, the 1928 courthouse and two distinct local museums.",
   category: "texas-history",
   region: "north-texas",
   hero: {
@@ -20,7 +20,7 @@ export const wilbargerCountyVernonDoansCrossingRedRiverRollingPlainsTexasArticle
   },
   authorId: "a-hollis",
   publishedAt: "2026-08-20",
-  updatedAt: "2026-12-06",
+  updatedAt: "2026-12-07",
   readingMinutes: 14,
   tags: [
     "Wilbarger County",
@@ -37,12 +37,24 @@ export const wilbargerCountyVernonDoansCrossingRedRiverRollingPlainsTexasArticle
   featured: false,
   internalLinks: [
     { href: "/city/vernon", label: "Vernon city guide: Bacon City USA and the Western Trail", description: "Discover downtown murals, museums, the Eagle Flat naming traditions and the annual bacon festival." },
+    { href: "/destination/red-river-valley-museum-vernon", label: "Red River Valley Museum", description: "Ranching, art and wildlife galleries on College Drive; check current admission and hours." },
+    { href: "/destination/wilbarger-county-historical-museum-vernon", label: "Wilbarger County Historical Museum", description: "Local heritage inside the former county jail; verify access before visiting." },
     { href: "/browse/counties", label: "Browse Texas counties", description: "Explore all 254 Texas county reference pages and enriched county guides." },
     { href: "/county/foard", label: "Explore Foard County", description: "Follow U.S. 70 west toward Crowell and the Pease River country." },
     { href: "/county/wichita", label: "Explore Wichita County", description: "Continue southeast toward Wichita Falls and the Red River plains." },
     { href: "/county/baylor", label: "Explore Baylor County", description: "Travel south toward Seymour and the Brazos-side Rolling Plains." },
     { href: "/county/hardeman", label: "Explore Hardeman County", description: "Head west toward Quanah, Copper Breaks and the western Red River country." },
     { href: "/article/why-texas-has-254-counties", label: "Why Texas has 254 counties", description: "See how distance, settlement and courthouse access shaped the Texas county map." },
+  ],
+  sources: [
+    { label: "Handbook of Texas — Wilbarger County", url: "https://www.tshaonline.org/handbook/entries/wilbarger-county" },
+    { label: "Handbook of Texas — Vernon", url: "https://www.tshaonline.org/handbook/entries/vernon-tx" },
+    { label: "Texas Historical Commission — Doan’s Crossing marker", url: "https://atlas.thc.texas.gov/Details?atlasnumber=5487001235&fn=print" },
+    { label: "Texas Historical Commission — courthouse protection list (1928)", url: "https://thc.texas.gov/sites/default/files/2023-11/Current_List_of_Protections.pdf#page=6" },
+    { label: "Texas Historical Commission — National Register courthouse documentation", url: "https://atlas.thc.texas.gov/NR/pdfs/100002269/100002269.pdf#page=16" },
+    { label: "U.S. Census Bureau — Wilbarger County", url: "https://www.census.gov/quickfacts/wilbargercountytexas" },
+    { label: "Vernon tourism — museums and attractions", url: "https://www.visitvernontx.com/about/" },
+    { label: "Red River Valley Museum — visitor information", url: "https://www.rrvmuseum.org/visitor-information" },
   ],
   relatedCollections: [],
   relatedDestinations: [],
@@ -60,7 +72,7 @@ export const wilbargerCountyVernonDoansCrossingRedRiverRollingPlainsTexasArticle
 
     h("Doan's Crossing became a famous cattle-trail landmark"),
     p("One of Wilbarger County's most important historic places developed where the Western Trail crossed the Red River. C. F. Doan and his family settled near the crossing in 1878, and Doan established a store that served cattlemen, travelers and nearby residents. The crossing became known as Doan's Crossing and was used by herds moving north toward railheads and markets."),
-    p("The Western Trail was one of the major cattle routes of the late nineteenth century, and the Red River crossing was a practical and symbolic threshold. Herds leaving Texas had to negotiate river conditions, sand, weather and congestion before continuing through Indian Territory. Doan's store became a supply point and gathering place in that movement economy."),
+    p("The Texas Historical Commission marker estimates six million cattle and horses crossed during 1876–1895, not in one year. The Western Trail was one of the major cattle routes of the late nineteenth century, and the Red River crossing was a practical and symbolic threshold. Herds leaving Texas had to negotiate river conditions, sand, weather and congestion before continuing through Indian Territory. Doan's store became a supply point and gathering place in that movement economy."),
 
     h("Doan's was also a meeting place between cultures"),
     p("The Doan family maintained relationships with Comanche and Kiowa people who continued to cross and trade in the region during the reservation era. Quanah Parker and other Comanche visitors were associated with the store and crossing, giving the site a history that extends beyond cattle drives alone."),
@@ -79,7 +91,7 @@ export const wilbargerCountyVernonDoansCrossingRedRiverRollingPlainsTexasArticle
     p("A second major rail connection arrived around the turn of the twentieth century. With multiple lines and several highways eventually converging there, Vernon developed as more than a courthouse town. It became a service center for a wide area of the Rolling Plains, with mills, stores, schools, medical institutions and agricultural businesses serving the surrounding countryside."),
 
     h("The courthouse reflects Vernon's civic role"),
-    p("The present Wilbarger County Courthouse was built in 1932 in Vernon. Its monumental classical façade, broad steps and rows of columns give the building a more urban presence than visitors might expect in a lightly populated rural county. It remains the clearest architectural symbol of Vernon's role as the county's administrative center."),
+    p("The present Wilbarger County Courthouse was built in 1928 in Vernon. Its monumental classical façade, broad steps and rows of columns give the building a more urban presence than visitors might expect in a lightly populated rural county. It remains the clearest architectural symbol of Vernon's role as the county's administrative center."),
     p("The courthouse also anchors the story of continuity in a county shaped by transportation change. Cattle trails faded, rail passenger service declined and highways took over much of the movement of people and goods, but county government remained fixed in Vernon."),
 
     h("Ranching came first, but farming transformed the plains"),
@@ -111,8 +123,8 @@ export const wilbargerCountyVernonDoansCrossingRedRiverRollingPlainsTexasArticle
     p("The river also preserves some of the county's least-developed landscapes. Sandy bottoms, brush, wildlife habitat and wide floodplain views contrast with the more intensively cultivated country closer to Vernon. The river corridor makes the county feel simultaneously agricultural, frontier-linked and border-oriented."),
 
     h("How to explore Wilbarger County"),
-    p("Start in Vernon at the Wilbarger County Courthouse and use the surrounding street grid to understand the city as the county's government and trade center. Local museum and historical resources add context on cattle trails, railroads, agriculture and the communities that built the county."),
-    p("Then drive north toward the Red River and the Doan's Crossing area to see the landscape that made the Western Trail possible. A westward drive on U.S. 70 toward Foard and Hardeman counties reveals the Pease River and deeper Rolling Plains country, while a southeast route toward Wichita Falls shows how Vernon connects into the larger North Texas transportation system."),
+    p("Start in Vernon at the Wilbarger County Courthouse and use the surrounding street grid to understand the city as the county's government and trade center. The Red River Valley Museum at 4600 College Drive interprets ranching, art and wildlife; the Wilbarger County Historical Museum at 1826 Cumberland Street preserves local history in the former jail. Confirm the smaller museum’s opening arrangements before making a special journey."),
+    p("Then drive north on U.S. 283 and east on FM 2916 toward the Doan's Crossing historical marker. The marker is a separate drive from Vernon, not a public invitation to ford the river or enter private land. A westward drive on U.S. 70 toward Foard and Hardeman counties reveals the Pease River and deeper Rolling Plains country, while a southeast route toward Wichita Falls shows how Vernon connects into the larger North Texas transportation system."),
 
     h("Wilbarger County connects several versions of Texas"),
     p("To the west lie Foard and Hardeman counties, where the Rolling Plains become more sparsely populated and the Red River country feels increasingly western. To the southeast, Wichita County centers on Wichita Falls and a more urban regional economy. South toward Baylor County, the landscape drains toward the Brazos system. North across the Red River is Oklahoma."),

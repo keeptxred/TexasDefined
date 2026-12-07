@@ -2110,6 +2110,50 @@
         "https://atlas.thc.texas.gov/Details/5073006614",
         "https://redc.rusktx.org/recreation-and-entertainment/"
       ]
+    },
+    "red-river-valley-museum-vernon": {
+      "name": "Red River Valley Museum",
+      "operatorStrengths": [
+        "Operator visitor hours, admission, access and exhibit pages"
+      ],
+      "openGaps": [
+        "Independent desktop/mobile live QA, image credit and metadata checks",
+        "Independent review of dining, group and accessibility information; no certification until production checks pass"
+      ],
+      "decision": "not-certified",
+      "dimensionEvidence": {},
+      "independentReviewer": null,
+      "certifiedAt": null,
+      "operatorPagesToBenchmark": [
+        "https://www.rrvmuseum.org/visitor-information",
+        "https://www.rrvmuseum.org/accessibility",
+        "https://www.rrvmuseum.org/exhibits-home",
+        "https://www.rrvmuseum.org/the-waggoner-gallery",
+        "https://www.visitvernontx.com/about/"
+      ]
+    },
+    "wilbarger-county-historical-museum-vernon": {
+      "name": "Wilbarger County Historical Museum",
+      "operatorStrengths": [
+        "Official city tourism identifies the former jail museum; operational details are not confirmed"
+      ],
+      "openGaps": [
+        "Independent desktop/mobile live QA, image credit and metadata checks",
+        "Independent review of dining, group and accessibility information; no certification until production checks pass",
+        "Operator confirmation of public hours, admission, contact, accessibility and available exhibits",
+        "Exact-site license-cleared photograph still missing; retain noindex"
+      ],
+      "decision": "not-certified",
+      "dimensionEvidence": {},
+      "independentReviewer": null,
+      "certifiedAt": null,
+      "operatorPagesToBenchmark": [
+        "https://www.visitvernontx.com/about/",
+        "https://www.co.wilbarger.tx.us/page/Sheriff",
+        "https://www.tshaonline.org/handbook/entries/wilbarger-county",
+        "https://www.tripadvisor.ca/Attraction_Review-g56822-d9756924-Reviews-Wilbarger_County_Historical_Museum-Vernon_Texas.html",
+        "https://www.yellowpages.com/vernon-tx/mip/historical-museum-470036224"
+      ]
     }
   },
   "baselineCollectedAt": "2026-10-12",

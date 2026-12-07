@@ -164,6 +164,8 @@ function destinationExperienceTitle(name: string, categoryName: string) {
 // exceeded the internal 90-character live audit limit after brand suffixing.
 // Preserve the full institutional names in H1, schema and body copy.
 const DESTINATION_EDITORIAL_SEO_TITLES: Readonly<Record<string,string>> = {
+  "red-river-valley-museum-vernon": "Red River Valley Museum, Vernon: Hours & Exhibits",
+  "wilbarger-county-historical-museum-vernon": "Wilbarger County Historical Museum, Vernon: Visit Guide",
   "mount-bonnell": "Mount Bonnell Austin: Hours, Parking, Hike & Lake Views",
   "congress-avenue-bridge-bats": "Austin Congress Avenue Bridge Bats: When & Where to Watch",
   "texas-governors-mansion": "Texas Governor’s Mansion: Free Tours, Reservations & History",
@@ -282,7 +284,7 @@ export const Route = createFileRoute("/destination/$slug")({
     // These three canonical reviewed Commons heroes have exact-source licenses
     // in image-rights.ts. Lazy-load the registry only for those real photos,
     // retaining the bounded main-client performance budget.
-    const imageRights = /Congress_Avenue_Bats|Texas_Governors_Mansion_Highsmith|Driskill_Hotel_|Mount_Bonnell_2008|South_Padre_Island_beach_panorama|San_Antonio_Japanese_Tea_Garden_2022|Fort_Worth_Water_Gardens_01|Houston_Botanic_Garden|heritage-center-cherokee-county-rusk-station-2004[.]jpg/.test(destination.hero.src)
+    const imageRights = /Red_River_Valley_Museum|Congress_Avenue_Bats|Texas_Governors_Mansion_Highsmith|Driskill_Hotel_|Mount_Bonnell_2008|South_Padre_Island_beach_panorama|San_Antonio_Japanese_Tea_Garden_2022|Fort_Worth_Water_Gardens_01|Houston_Botanic_Garden|heritage-center-cherokee-county-rusk-station-2004[.]jpg/.test(destination.hero.src)
       ? (await import("@/data/image-rights")).imageRightsFor(destination.hero.src) : null;
     // Exact-file image rights are destination-only. Do not import the photo
     // registry into the critical site-wide main client bundle.
