@@ -1,0 +1,51 @@
+name: Calendar post-correction WCAG and keyboard verification
+on:
+  push:
+    branches: [verify/palestine-authority-rescan-20261206]
+    paths: ['.github/workflows/verify-calendar-8034-wcag.yml']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - run: npm install --prefix /tmp/events-qa --no-save --no-package-lock playwright-core@1.56.1 axe-core@4.10.3
+      - name: Confirm both live origins at mobile and desktop
+        run: |
+          cat >/tmp/events-qa/check.cjs <<'JS'
+          const assert=require('node:assert/strict');
+          const {chromium}=require('playwright-core');
+          (async()=>{
+            const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',headless:true,args:['--no-sandbox']});
+            const failures=[];
+            for(const origin of ['https://texasdefined.com','https://texasdefined-site.freddy-coppola.workers.dev']) for(const width of [390,1440]){
+              const c=await b.newContext({viewport:{width,height:900},isMobile:width===390,hasTouch:width===390});
+              await c.route(/(?:google-analytics|googletagmanager|connect\.facebook\.net|facebook\.com\/tr|\/api\/analytics|\/api\/track)/i,r=>r.abort());
+              const p=await c.newPage(), errors=[];p.on('pageerror',e=>errors.push(e.message));
+              try{
+                const response=await p.goto(origin+'/events',{waitUntil:'domcontentloaded',timeout:45000});
+                assert.equal(response.status(),200);
+                await p.waitForFunction(()=>document.documentElement.dataset.tdEventsLandingHydrated==='1',{}, {timeout:20000});
+                await p.locator('[data-stay-nearby-slot] #expedia-travel-surface').waitFor({timeout:20000});
+                await p.locator('[data-stay-nearby-slot] #td-stay-affiliate-options').waitFor({timeout:20000});
+                await p.addScriptTag({path:require.resolve('axe-core/axe.min.js')});
+                const result=await p.evaluate(async()=>{
+                  const a=await axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa']}});
+                  return {violations:a.violations.map(v=>({id:v.id,count:v.nodes.length,nodes:v.nodes.slice(0,3).map(n=>({target:n.target,summary:n.failureSummary}))})),
+                    days:document.querySelectorAll('.ev-days button').length,overflow:document.documentElement.scrollWidth-innerWidth,
+                    addons:[...document.querySelectorAll('.ev-results h3')].map(x=>x.innerText).filter(x=>/^add[\s-]?on\b|\b(?:m\s*&\s*g|meet\s*(?:&|and)\s*greet)\s+only\b/i.test(x)),
+                    canonical:document.querySelector('link[rel=canonical]')?.href,
+                    tickets:document.querySelectorAll('.ev-results .ev-ticket a').length};
+                });
+                const day=p.locator('.ev-day:not(.ev-day-dim)').first();await day.focus();assert.equal(await day.evaluate(x=>document.activeElement===x),true);
+                await Promise.all([p.waitForURL(u=>u.searchParams.has('start'),{timeout:30000}),day.press('Enter')]);
+                await p.locator('#calendar-results').waitFor({timeout:15000});
+                console.log('CALENDAR_QA',JSON.stringify({origin,width,version:response.headers()['x-texasdefined-worker-version'],...result,errors,keyboardUrl:p.url()}));
+                assert.equal(result.violations.length,0);assert.equal(result.addons.length,0);assert.equal(errors.length,0);assert.equal(result.overflow,0);assert.ok(result.tickets>0);
+              }catch(e){failures.push({origin,width,error:e.message});console.error('CALENDAR_FAIL',JSON.stringify(failures.at(-1)))}finally{await c.close()}
+            }
+            await b.close();assert.deepEqual(failures,[]);
+          })().catch(e=>{console.error(e);process.exit(1)});
+          JS
+          node /tmp/events-qa/check.cjs
