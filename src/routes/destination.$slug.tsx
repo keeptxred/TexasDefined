@@ -169,6 +169,7 @@ const DESTINATION_EDITORIAL_SEO_TITLES: Readonly<Record<string,string>> = {
   "texas-governors-mansion": "Texas Governor’s Mansion: Free Tours, Reservations & History",
   "historic-driskill-hotel": "Historic Driskill Hotel Austin: History, Architecture & Visits",
   "heritage-center-cherokee-county-rusk": "Heritage Center of Cherokee County, Rusk TX: Hours & Exhibits",
+  "palestine": "Palestine Texas: Railroad, Historic Downtown & Dogwood Trails",
   "comanche": "Comanche Texas: Old Cora Courthouse, Historic Square & Museum",
   "van-area-oil-and-historical-museum": "Van Area Oil and Historical Museum: Hours & 1929 Oil History",
   "comanche-county-historical-museum": "Comanche County Historical Museum: Free Admission & Hours",
