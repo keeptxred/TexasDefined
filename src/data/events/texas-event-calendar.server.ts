@@ -169,7 +169,7 @@ export function buildGlobalEventCalendarServer(
 ) {
   const today = texasTodayIso();
   const contextMatches = records.filter((event) =>
-    (!search.category || (search.category === "tpwd" ? event.sourceName === "Texas Parks and Wildlife Department" : search.category === "guides" ? Boolean(event.guidePath && !event.guidePath.startsWith("/events")) : event.category === search.category))
+    (!search.category || (search.category === "tickets" ? Boolean(activeEventTicketCta(event)) : search.category === "tpwd" ? event.sourceName === "Texas Parks and Wildlife Department" : search.category === "guides" ? Boolean(event.guidePath && !event.guidePath.startsWith("/events")) : event.category === search.category))
     && matchesLocation(event, search.location)
     && (!search.venue || event.venueId === search.venue));
   const filtered = contextMatches.filter((event) => overlapsRange(event, search.start, search.end));
@@ -185,6 +185,26 @@ export function buildGlobalEventCalendarServer(
   // Calendar day counters still use the individual source-qualified occurrences.
   const grouped = groupTpwdRecurringCalendarRecords(sorted);
   const displayed = grouped.slice(0, 48);
+  // A long-running holiday season can fill all 48 chronological rows and
+  // hide legitimate ticket links farther down the same filtered inventory.
+  // Keep the public calendar/counts intact; surface only a small additional
+  // selection when no visible result has an actionable, event-specific CTA.
+  const ticketDiscovery: Array<{
+    id: string; title: string; city: string; venueName?: string;
+    dateLabel: string; officialEventUrl: string; ticketCta: NonNullable<ReturnType<typeof activeEventTicketCta>>;
+  }> = [];
+  if (!displayed.some(({ record }) => activeEventTicketCta(record))) {
+    for (const { record } of grouped.slice(displayed.length)) {
+      const ticketCta = activeEventTicketCta(record);
+      if (!ticketCta) continue;
+      ticketDiscovery.push({
+        id: record.id, title: record.title, city: record.city,
+        venueName: record.venueName, dateLabel: formatRange(record),
+        officialEventUrl: record.officialEventUrl, ticketCta,
+      });
+      if (ticketDiscovery.length === 6) break;
+    }
+  }
   const monthKey = validDate(search.start) ? search.start.slice(0, 7) : today.slice(0, 7);
   const { start: monthStart, end: monthEnd } = monthBounds(monthKey);
   const nextEvent = contextMatches.find((event) => (event.endDate ?? event.startDate) >= today);
@@ -202,6 +222,7 @@ export function buildGlobalEventCalendarServer(
   return {
     monthLabel: formatMonth(monthKey),
     totalCount: grouped.length,
+    ticketDiscovery,
     occurrenceCount: filtered.length,
     dateSummary: exactDay
       ? `Selected ${formatDay(exactDay)}.`
