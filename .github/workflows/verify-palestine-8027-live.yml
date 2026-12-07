@@ -52,14 +52,13 @@ jobs:
                       print(json.dumps(evidence),flush=True)
                       assert not missing and reciprocal and railroad and page.h1==1 and page.canon==[base+path] and not any('noindex' in x.lower() for x in page.robots),evidence
                   except Exception as e: failures.append(str(e))
-              try:
-                  raw,headers=get(origin+'/sitemap.xml')
-                  root=ET.fromstring(raw)
-                  for path in paths:
+              for path,sitemap in zip(paths,['/sitemap-explore.xml','/sitemap.xml']):
+                  try:
+                      raw,headers=get(origin+sitemap); root=ET.fromstring(raw)
                       rows=[(r.findtext('{*}loc'),r.findtext('{*}lastmod')) for r in root.findall('{*}url') if r.findtext('{*}loc')==base+path]
-                      print(json.dumps(dict(origin=origin,sitemap=path,rows=rows)),flush=True)
+                      print(json.dumps(dict(origin=origin,sitemap=sitemap,path=path,rows=rows)),flush=True)
                       assert len(rows)==1 and rows[0][1] and rows[0][1][:10]=='2026-12-06',rows
-              except Exception as e: failures.append(origin+' sitemap: '+str(e))
+                  except Exception as e: failures.append(origin+' '+sitemap+' '+path+': '+str(e))
           assert not failures,failures
           print('PASS checkpoint 8027 live acceptance',flush=True)
           PY
