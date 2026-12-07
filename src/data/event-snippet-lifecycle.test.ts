@@ -117,3 +117,29 @@ test("Bands of America San Antonio Nov 6–7 snippet expires after the confirmed
   assert.doesNotMatch(expired.description, /2026|Nov\\. 6/);
   assert.match(expired.description, /confirm the next schedule/);
 });
+
+test("non-events and events without valid occurrence dates do not evaluate the Texas clock", () => {
+  const clock = () => { throw new Error("unexpected date calculation"); };
+  for (const canonicalPath of [undefined, "/destination/mount-bonnell", "/article/texas-events-guide"]) {
+    assert.deepEqual(resolveEventSnippet({ ...heart, canonicalPath }, clock), {
+      title: heart.title, description: heart.description,
+    });
+  }
+  for (const eventOccurrenceEndDate of [undefined, "unknown"]) {
+    assert.deepEqual(resolveEventSnippet({ ...heart, eventOccurrenceEndDate }, clock), {
+      title: heart.title, description: heart.description,
+    });
+  }
+});
+
+test("dated event routes evaluate the live clock once and preserve the existing cutoff", () => {
+  for (const canonicalPath of [heart.canonicalPath, "/texas-state-fair"]) {
+    for (const date of ["2026-10-18", "2026-10-19"]) {
+      const input = { ...heart, canonicalPath };
+      let calls = 0;
+      assert.deepEqual(resolveEventSnippet(input, () => { calls++; return date; }),
+        resolveEventSnippet(input, date));
+      assert.equal(calls, 1);
+    }
+  }
+});
