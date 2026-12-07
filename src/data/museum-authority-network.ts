@@ -1257,6 +1257,8 @@ export const museumAuthorityDossiers: Record<string, MuseumAuthorityDossier> = {
       { label: "Kilgore industry and technology day", steps: ["Tour the broadcast equipment and historical news technology", "Visit nearby downtown Kilgore museums using independently confirmed hours", "Use Gregg County's oil and railroad history as context"] },
     ],
     sources: [
+      { label: "Radio World — June 2026 studio restoration", url: "https://www.radioworld.com/columns-and-views/workbench/kilgore-museum-gets-a-facelift", use: "Independent specialist account of working late-1970s and early-1980s equipment" },
+      { label: "Broadcasting Magazine — museum history", url: "https://broadcastingmagazine.com/story/the-museum-that-ran-out-of-room-kilgore-s-collection-of-cameras-consoles-and-pre", use: "2016 founding, restored mobile broadcast equipment and 2025 television studio" },
       { label: "Operator — KRLD camera", url: "https://texasbroadcastmuseum.com/lee-harvey-oswald-camera/", use: "Camera identities and historical context" },
       { label: "Operator — radio studios", url: "https://texasbroadcastmuseum.com/radio-studio/", use: "Studio layouts and equipment" },
       { label: "KLTV — neighboring building purchase", url: "https://www.kltv.com/2026/08/21/texas-broadcast-museum-buys-second-building-next-door/?outputType=amp", use: "Independent reporting on expansion and intended uses" },
