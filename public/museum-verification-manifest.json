@@ -2437,7 +2437,7 @@
       "path": "/destination/texas-broadcast-museum-kilgore",
       "topic": "museum-visitor-guide",
       "cadenceDays": 30,
-      "faqCount": 9,
+      "faqCount": 11,
       "sources": [
         {
           "sourceUrl": "https://cityofkilgore.com/293/Kilgore-Cultural-District",
@@ -2473,6 +2473,31 @@
           "sourceUrl": "https://texasbroadcastmuseum.com/espn-mobile-unit/",
           "fetchUrl": "https://texasbroadcastmuseum.com/espn-mobile-unit/",
           "label": "Operator: original ESPN broadcast truck 327 preserved and on public display"
+        },
+        {
+          "sourceUrl": "https://texasbroadcastmuseum.com/lee-harvey-oswald-camera/",
+          "fetchUrl": "https://texasbroadcastmuseum.com/lee-harvey-oswald-camera/",
+          "label": "KRLD camera identities"
+        },
+        {
+          "sourceUrl": "https://texasbroadcastmuseum.com/radio-studio/",
+          "fetchUrl": "https://texasbroadcastmuseum.com/radio-studio/",
+          "label": "Radio studio equipment"
+        },
+        {
+          "sourceUrl": "https://www.kltv.com/2026/08/21/texas-broadcast-museum-buys-second-building-next-door/?outputType=amp",
+          "fetchUrl": "https://www.kltv.com/2026/08/21/texas-broadcast-museum-buys-second-building-next-door/?outputType=amp",
+          "label": "KLTV expansion report"
+        },
+        {
+          "sourceUrl": "https://nexusbroadcast.com/news/texas-broadcast-museum-opens-its-second-kilgore-building-dec-5-roughly-doubling",
+          "fetchUrl": "https://nexusbroadcast.com/news/texas-broadcast-museum-opens-its-second-kilgore-building-dec-5-roughly-doubling",
+          "label": "Nexus Broadcast open house announcement"
+        },
+        {
+          "sourceUrl": "https://www.trhof.net/texas-radio-hall-of-fame-announces-2026-inductees/",
+          "fetchUrl": "https://www.trhof.net/texas-radio-hall-of-fame-announces-2026-inductees/",
+          "label": "Radio Hall of Fame induction"
         }
       ]
     },
