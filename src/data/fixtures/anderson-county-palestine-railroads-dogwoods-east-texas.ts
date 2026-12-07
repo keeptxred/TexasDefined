@@ -25,6 +25,8 @@ export const andersonCountyPalestineRailroadsDogwoodsEastTexasArticle: Article =
   tags: ["Anderson County", "Palestine Texas", "Texas State Railroad", "Dogwood Trails", "Neches River", "Trinity River", "East Texas", "Texas counties"],
   featured: false,
   sources: [
+    {label: "Wikimedia Commons — passenger car 40, March 2024", url: "https://commons.wikimedia.org/wiki/File:Car_40_Texas_State_Railroad_2024.jpg"},
+    {label: "Creative Commons Attribution 4.0 license", url: "https://creativecommons.org/licenses/by/4.0/"},
     { label: "Handbook of Texas — Anderson County", url: "https://www.tshaonline.org/handbook/entries/anderson-county" },
     { label: "Texas Historical Commission — Anderson County Courthouse historical marker", url: "https://atlas.thc.texas.gov/Details/5001008732" },
     { label: "Visit Palestine — Davey Dogwood Park", url: "https://www.visitpalestine.com/business/davey-dogwood-park" },
@@ -97,6 +99,8 @@ export const andersonCountyPalestineRailroadsDogwoodsEastTexasArticle: Article =
     h("The Texas State Railroad keeps rail history tangible"),
     p("One of the county's best-known visitor experiences is the Texas State Railroad, whose route links Palestine with Rusk in neighboring Cherokee County. The historic railroad landscape turns a major chapter of East Texas history into something visitors can experience directly rather than only read about."),
     p("The route also makes geographic sense as an Anderson County attraction. It crosses the wooded terrain that made rail construction so important to the region and connects two county seats with deep nineteenth-century histories. For travelers building an East Texas itinerary, Palestine and Rusk form a natural pair."),
+
+    {type: "image", image: {src: "https://commons.wikimedia.org/wiki/Special:Redirect/file/Car%2040%20Texas%20State%20Railroad%202024.jpg?width=1280", alt: "Texas State Railroad passenger car 40 at Palestine Depot in March 2024", width: 3556, height: 2000, credit: "Larry D. Moore · CC BY 4.0 · Wikimedia Commons · resized for web"}, caption: "Passenger car 40 at Palestine Depot, photographed March 22, 2024. The photograph documents the location and rolling stock, not a guarantee of current car assignments."},
 
     h("Palestine’s contributions to sport, music and military service"),
     p("The county seat helped shape the career of Palestine High School athlete Adrian Peterson, later the NFL’s 2012 MVP. The musicians behind Whiskey Myers trace their early roots to Palestine, and Blacktop Mojo formed in the city in 2012. U.S. Air Force Captain Steven L. Bennett was born in Palestine in 1946 and received the Medal of Honor posthumously for his actions in Vietnam on June 29, 1972. The linked Palestine visitor guide provides deeper context and source references."),
