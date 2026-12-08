@@ -144,6 +144,7 @@ export const statewideMuseumExpansionWave6Destinations: Destination[] = [
     managingAuthority: "Red River Valley Museum",
     address: "4600 College Dr, Vernon, TX 76384",
     sourceCheckedAt: "2026-12-07",
+    updatedAt: "2026-12-07",
   },
   {
     id: "museum-statewide-wave6-beeville-art",

@@ -323,3 +323,23 @@ test("three reviewed attraction heroes use exact-source verified Commons rights"
   }
   assert.match(imageRightsFor("https://commons.wikimedia.org/wiki/Special:Redirect/file/Houston_Botanic_Garden.jpg")?.copyrightNotice ?? "", /no copyright claim/);
 });
+
+test("Vernon exact original upload and archival map rights survive delivery and route schema", () => {
+  const direct = "https://upload.wikimedia.org/wikipedia/commons/5/55/Red_River_Valley_Museum%2C_Vernon%2C_TX_Picture_2202.jpg";
+  const expected = imageRightsFor("https://commons.wikimedia.org/wiki/Special:Redirect/file/Red_River_Valley_Museum,_Vernon,_TX_Picture_2202.jpg");
+  assert.ok(expected);
+  assert.equal(expected.creator.name, "Billy Hathorn");
+  assert.equal(expected.license, "https://creativecommons.org/licenses/by-sa/3.0/");
+  for (const candidate of [direct, direct.replaceAll("%2C", ","), "/media/remote?url=" + encodeURIComponent(direct)]) assert.deepEqual(imageRightsFor(candidate),expected);
+  assert.equal(imageRightsFor(direct.replace("/5/55/","/9/99/")), null);
+  assert.equal(imageRightsFor(direct.replace("upload.wikimedia.org","example.com")), null);
+  assert.equal(imageRightsFor(direct.replace("2202.jpg","2203.jpg")), null);
+  const map = imageRightsFor("/images/vernon-county-jail-sanborn-1920.webp");
+  assert.equal(map?.creator["@"+"type"],"Organization");
+  assert.equal(map?.license,"https://creativecommons.org/publicdomain/mark/1.0/");
+  assert.ok(map?.copyrightNotice.includes("cropped excerpt"));
+  assert.equal(imageRightsFor("/images/unrelated-vernon-county-jail-sanborn-1920.webp"),null);
+  const route = readFileSync("src/routes/destination.$slug.tsx", "utf8");
+  assert.ok(route.includes("vernon-county-jail-sanborn-1920[.]webp/.test(destination.hero.src)"));
+  assert.ok(route.includes("...(imageRights ?? {})"));
+});

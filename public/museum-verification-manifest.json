@@ -3126,6 +3126,16 @@
           "sourceUrl": "https://www.youtube.com/watch?v=UMbdKiFB6lI",
           "fetchUrl": "https://www.youtube.com/watch?v=UMbdKiFB6lI",
           "label": "2021 curator documentary part 2"
+        },
+        {
+          "sourceUrl": "https://www.loc.gov/resource/g4034vm.g4034vm_g088001920/?sp=4",
+          "fetchUrl": "https://www.loc.gov/resource/g4034vm.g4034vm_g088001920/?sp=4",
+          "label": "Public-domain Sanborn map sheet 4, June 1920"
+        },
+        {
+          "sourceUrl": "https://d34-h.tamu.edu/files/2025/04/2024-2025-Horse-Show-Letter.pdf#page=13",
+          "fetchUrl": "https://d34-h.tamu.edu/files/2025/04/2024-2025-Horse-Show-Letter.pdf",
+          "label": "2025 Vernon visitor leaflet hosted by Texas A&M AgriLife"
         }
       ]
     },

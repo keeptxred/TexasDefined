@@ -70,6 +70,13 @@ export function EntityDepthSections({ entity, related }: { entity: TexasEntityRe
     : null;
 
   return <>
+    {entity.slug === "vernon" && cityProfile?.hero ? <figure className="my-8 overflow-hidden border border-border bg-muted/20">
+      <img src={cityProfile.hero.src} alt={cityProfile.hero.alt} width={2592} height={1944} className="aspect-[16/9] w-full object-cover" loading="eager" decoding="async" fetchPriority="high" />
+      <figcaption className="flex flex-wrap items-center justify-between gap-2 px-4 py-3 text-xs leading-5 text-muted-foreground">
+        <span>{cityProfile.hero.alt} · Cropped to fit</span>
+        <span><a href={cityProfile.hero.sourceUrl} className="underline">Billy Hathorn · Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/" className="underline">CC BY-SA 3.0</a></span>
+      </figcaption>
+    </figure> : null}
     {contextItems.length > 0 ? <section className="border-b border-border py-12" aria-labelledby="entity-context-heading">
       <div className="grid gap-8 lg:grid-cols-[14rem_1fr]">
         <div>
@@ -78,6 +85,18 @@ export function EntityDepthSections({ entity, related }: { entity: TexasEntityRe
         </div>
         <div className="max-w-3xl space-y-4 text-base leading-7 text-muted-foreground">
           {contextItems.map((item) => <p key={item}>{item}</p>)}
+        </div>
+      </div>
+    </section> : null}
+
+    {entity.slug === "vernon" && questions.length ? <section className="border-b border-border py-12" aria-labelledby="entity-answers-heading">
+      <div className="grid gap-8 lg:grid-cols-[14rem_1fr]">
+        <div>
+          <p className="eyebrow text-primary">Quick answers</p>
+          <h2 id="entity-answers-heading" className="mt-2 font-display text-4xl">Common questions about {entity.name}</h2>
+        </div>
+        <div className="max-w-3xl divide-y divide-border border-y border-border">
+          {questions.map(({ question, answer }) => <div key={question} className="py-6"><h3 className="font-display text-2xl">{question}</h3><p className="mt-3 text-base leading-7 text-muted-foreground">{answer}</p>{editorial?.faqs.find(faq => faq.question === question)?.href && <a className="mt-2 inline-block text-sm text-primary underline underline-offset-4" href={editorial.faqs.find(faq => faq.question === question)?.href}>Verify this answer</a>}</div>)}
         </div>
       </div>
     </section> : null}
@@ -93,7 +112,7 @@ export function EntityDepthSections({ entity, related }: { entity: TexasEntityRe
             <img src={"/media/remote?url=" + encodeURIComponent(cityProfile.supportingPhoto.src)} alt={cityProfile.supportingPhoto.alt} width={cityProfile.supportingPhoto.width} height={cityProfile.supportingPhoto.height} className="h-auto w-full" loading="eager" decoding="async" />
             <figcaption className="px-4 py-3 text-xs leading-5 text-muted-foreground">{cityProfile.supportingPhoto.alt}. Photograph: <a href={cityProfile.supportingPhoto.sourceUrl} target="_blank" rel="noopener noreferrer" className="underline">{cityProfile.supportingPhoto.credit}</a> · <a href={cityProfile.supportingPhoto.licenseUrl} target="_blank" rel="noopener noreferrer" className="underline">{cityProfile.supportingPhoto.license}</a>.</figcaption>
           </figure> : null}
-          {cityProfile.hero ? <figure className="mb-8 overflow-hidden border border-border bg-muted/20">
+          {cityProfile.hero && entity.slug !== "vernon" ? <figure className="mb-8 overflow-hidden border border-border bg-muted/20">
             <img src={cityProfile.hero.src} alt={cityProfile.hero.alt} className="aspect-video w-full object-cover" loading="lazy" decoding="async" />
             {(cityProfile.hero.credit || cityProfile.hero.sourceUrl) ? <figcaption className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 text-xs leading-5 text-muted-foreground">
               <span>{cityProfile.hero.alt}</span>
@@ -354,7 +373,7 @@ export function EntityDepthSections({ entity, related }: { entity: TexasEntityRe
       </div>
     </section> : null}
 
-    {questions.length ? <section className="border-b border-border py-12" aria-labelledby="entity-answers-heading">
+    {entity.slug !== "vernon" && questions.length ? <section className="border-b border-border py-12" aria-labelledby="entity-answers-heading">
       <div className="grid gap-8 lg:grid-cols-[14rem_1fr]">
         <div>
           <p className="eyebrow text-primary">Quick answers</p>

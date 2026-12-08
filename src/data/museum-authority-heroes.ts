@@ -10,6 +10,13 @@ export const museumLicensedHeroes: Record<string, Destination["hero"]> = {
     height: 1944,
     credit: "Billy Hathorn · July 2008 · CC BY-SA 3.0 · Wikimedia Commons · Red River Valley Museum, Vernon, TX Picture 2202.jpg"
   },
+  // Exact archival location evidence, not a current building photograph or an operating-status claim.
+  "wilbarger-county-historical-museum-vernon": {
+    src: "/images/vernon-county-jail-sanborn-1920.webp",
+    alt: "June 1920 Sanborn map marking the county jail on Cumberland Street in downtown Vernon; not a photograph of the present museum",
+    width: 1570, height: 884,
+    credit: "Sanborn Map Company · June 1920 · Library of Congress, Geography and Map Division · Public domain · Cropped map"
+  },
   // Exhibit context from Rusk station, identified by location in the visible credit.
   "heritage-center-cherokee-county-rusk": {
     src: "/images/heritage-center-cherokee-county-rusk-station-2004.jpg",
