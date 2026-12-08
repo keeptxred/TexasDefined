@@ -1,0 +1,147 @@
+name: Palestine compressed public document acceptance
+on:
+  push:
+    branches: [verify/authority-8034-county-family]
+    paths: ['.github/workflows/verify-8034-compressed-html.yml']
+permissions:
+  contents: read
+jobs:
+  lighthouse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Wait for exact final release at both origins
+        run: |
+          for attempt in $(seq 1 100); do
+            curl -fsSL --compressed -H 'Accept-Encoding: gzip' --max-time 20 -D /tmp/public.h https://texasdefined.com/events >/tmp/public.html || true
+            curl -fsSL --compressed -H 'Accept-Encoding: gzip' --max-time 20 -D /tmp/worker.h https://texasdefined-site.freddy-coppola.workers.dev/events >/tmp/worker.html || true
+            if grep -qi '^cache-control:.*no-transform' /tmp/public.h && grep -qi '^cache-control:.*no-transform' /tmp/worker.h && grep -qi '^content-encoding: gzip' /tmp/public.h && grep -qi '^content-encoding: gzip' /tmp/worker.h && grep -q 'bluebonnets-calendar-v2-800' /tmp/public.html && grep -q 'bluebonnets-calendar-v2-800' /tmp/worker.html; then sleep 90; exit 0; fi
+            sleep 15
+          done
+          exit 1
+      - name: Free open-source Lighthouse lab measurements
+        run: |
+          npm install --prefix /tmp/lh --no-save --no-package-lock lighthouse@12.8.2 chrome-launcher
+          cat >/tmp/lh/run.mjs <<'JS'
+          import lighthouse from 'lighthouse';
+          import {launch} from 'chrome-launcher';
+          import fs from 'node:fs';
+          const result=[];
+          for(const path of ['/destination/palestine','/county/anderson','/article/texas-state-railroad-rusk-palestine-history-guide','/events']){
+            const chrome=await launch({chromePath:'/usr/bin/google-chrome',chromeFlags:['--headless','--no-sandbox','--disable-dev-shm-usage']});
+            try{
+              const audit=await lighthouse('https://texasdefined.com'+path,{port:chrome.port,output:'json',logLevel:'error',onlyCategories:['performance','accessibility','best-practices','seo']});
+              const lhr=audit.lhr;const network=lhr.audits['network-requests']?.details?.items||[];const missing=network.filter(n=>n.url.startsWith('https://texasdefined.com/assets/')&&n.statusCode>=400);const valid=['document-title','viewport','meta-description'].every(k=>lhr.audits[k]?.score===1)&&missing.length===0;const d={path,valid,missing,final:lhr.finalDisplayedUrl,scores:Object.fromEntries(Object.entries(lhr.categories).map(([k,v])=>[k,v.score])),metrics:Object.fromEntries(['server-response-time','first-contentful-paint','largest-contentful-paint','total-blocking-time','cumulative-layout-shift','speed-index'].map(k=>[k,lhr.audits[k]?.numericValue])),runtimeError:lhr.runtimeError,jsd:network.filter(n=>n.url.includes('/cdn-cgi/challenge-platform/scripts/jsd/')).map(n=>n.url),failed:Object.values(lhr.audits).filter(x=>x.score!==null&&x.score<0.9&&x.scoreDisplayMode!=='informative').map(x=>({id:x.id,score:x.score,displayValue:x.displayValue}))};
+              console.log('LIGHTHOUSE',JSON.stringify(d));result.push(d);fs.writeFileSync('lighthouse'+path.replaceAll('/','-')+'.json',JSON.stringify(lhr));
+            }catch(e){console.error('LIGHTHOUSE_ERROR',path,e.message);result.push({path,error:e.message})}finally{await chrome.kill()}
+          }
+          fs.writeFileSync('lighthouse-summary.json',JSON.stringify(result,null,2));if(result.some(x=>x.error||x.runtimeError||!x.valid||x.jsd?.length||x.scores?.['best-practices']!==1))process.exitCode=1;
+          JS
+          node /tmp/lh/run.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lighthouse-lab-evidence
+          path: lighthouse*.json
+
+
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Wait for exact final release at both origins
+        run: |
+          for attempt in $(seq 1 100); do
+            curl -fsSL --compressed -H 'Accept-Encoding: gzip' --max-time 20 -D /tmp/public.h https://texasdefined.com/events >/tmp/public.html || true
+            curl -fsSL --compressed -H 'Accept-Encoding: gzip' --max-time 20 -D /tmp/worker.h https://texasdefined-site.freddy-coppola.workers.dev/events >/tmp/worker.html || true
+            if grep -qi '^cache-control:.*no-transform' /tmp/public.h && grep -qi '^cache-control:.*no-transform' /tmp/worker.h && grep -qi '^content-encoding: gzip' /tmp/public.h && grep -qi '^content-encoding: gzip' /tmp/worker.h && grep -q 'bluebonnets-calendar-v2-800' /tmp/public.html && grep -q 'bluebonnets-calendar-v2-800' /tmp/worker.html; then sleep 90; exit 0; fi
+            sleep 15
+          done
+          exit 1
+      - run: npm install --prefix /tmp/td-perf --no-save --no-package-lock playwright-core@1.56.1 axe-core@4.14.1
+      - name: Check anonymous cache, bypass, responsive media and genuine browser hydration
+        run: |
+          cat >/tmp/td-perf/check.cjs <<'JS'
+          const assert=require('node:assert/strict'), {chromium}=require('playwright-core'), https=require('node:https'), zlib=require('node:zlib');
+          const origins=['https://texasdefined.com','https://texasdefined-site.freddy-coppola.workers.dev'];
+          const paths=['/destination/palestine','/county/anderson','/article/texas-state-railroad-rusk-palestine-history-guide','/events'];
+          const errors=[];
+          async function get(url,headers={}){
+            const start=performance.now();
+            const rsp=await fetch(url,{headers:{accept:'text/html',...headers},signal:AbortSignal.timeout(45000)});
+            const ttfb=performance.now()-start;
+            const html=await rsp.text();
+            assert.equal(rsp.status,200,url);
+            return {ttfb,version:rsp.headers.get('x-texasdefined-worker-version'),state:rsp.headers.get('x-texasdefined-html-cache'),control:rsp.headers.get('cache-control'),html};
+          }
+          async function wire(url,encoding,extra={}){
+            return new Promise((resolve,reject)=>{
+              const req=https.get(url,{headers:{accept:'text/html','accept-encoding':encoding,...extra},timeout:30000},res=>{
+                const chunks=[];res.on('data',chunk=>chunks.push(chunk));res.on('error',reject);res.on('end',()=>{
+                  try{
+                    const raw=Buffer.concat(chunks),ce=res.headers['content-encoding'];
+                    const body=ce==='gzip'?zlib.gunzipSync(raw):ce==='br'?zlib.brotliDecompressSync(raw):raw;
+                    resolve({status:res.statusCode,encoding:ce??null,control:res.headers['cache-control']??'',version:res.headers['x-texasdefined-worker-version'],raw:raw.length,decoded:body.length,html:body.toString('utf8')});
+                  }catch(e){reject(e)}
+                })
+              });req.on('error',reject);req.on('timeout',()=>req.destroy(new Error('timeout')));
+            })
+          }
+          (async()=>{
+            for(const origin of origins)for(const path of paths){
+              for(const encoding of ['gzip','br','identity']){
+                const w=await wire(origin+path,encoding);
+                console.log('WIRE_QA',JSON.stringify({...w,html:undefined,origin,path,requested:encoding,jsd:w.html.includes('/cdn-cgi/challenge-platform/'),valid:w.html.includes('<title')}));
+                assert.equal(w.status,200);assert.ok(w.version&&w.html.includes('<title'));
+                if(encoding==='identity'){assert.ok(!w.control.includes('no-transform'));assert.equal(w.encoding,null)}
+                else {assert.equal(w.encoding,encoding);assert.match(w.control,/no-transform/);assert.ok(w.raw<w.decoded);assert.ok(!w.html.includes('/cdn-cgi/challenge-platform/'))}
+              }
+            }
+            for(const origin of origins)for(const [path,extra] of [['/events?start=2026-12-08',{}],['/county/anderson',{cookie:'td_cache_test=1'}],['/county/travis',{}]]){
+              const w=await wire(origin+path,'gzip',extra);console.log('WIRE_BYPASS',JSON.stringify({origin,path,status:w.status,control:w.control,version:w.version}));
+              assert.equal(w.status,200);assert.ok(!w.control.includes('no-transform'));
+            }
+            for(const path of paths){
+              const url=origins[0]+path;
+              const a=await get(url);await new Promise(r=>setTimeout(r,600));const b=await get(url);
+              const bypass=await get(url,{'cache-control':'no-cache'});const cookie=await get(url,{cookie:'td_cache_test=1'});
+              console.log('CACHE_QA',JSON.stringify({path,first:{ttfb:a.ttfb,state:a.state,version:a.version},second:{ttfb:b.ttfb,state:b.state,version:b.version},bypass:{ttfb:bypass.ttfb,state:bypass.state},cookieState:cookie.state,control:b.control}));
+              assert.ok(a.version&&a.version===b.version&&b.version===bypass.version);
+              assert.match(b.control||'',/no-store/);assert.equal(b.state,'HIT',path+' expected real warm cache hit');
+              assert.equal(bypass.state,null);assert.equal(cookie.state,null);assert.ok(a.html.includes('<title')&&b.html.includes('<title'));
+            }
+            const filter=await get(origins[0]+'/events?start=2026-12-08');assert.equal(filter.state,null,'calendar filters must bypass');
+            const browser=await chromium.launch({executablePath:'/usr/bin/google-chrome',headless:true,args:['--no-sandbox']});
+            for(const origin of origins)for(const path of paths)for(const [width,dpr] of [[390,2.625],[1440,1]]){
+              const c=await browser.newContext({viewport:{width,height:900},deviceScaleFactor:dpr});
+              const page=await c.newPage(),runtime=[],missing=[],jsdRequests=[];
+              page.on('request',r=>{if(r.url().includes('/cdn-cgi/challenge-platform/scripts/jsd/'))jsdRequests.push(r.url())});
+              page.on('pageerror',e=>runtime.push(e.message));page.on('response',r=>{if(r.url().startsWith(origin+'/assets/')&&r.status()>=400)missing.push(r.url())});
+              try{
+                const rsp=await page.goto(origin+path,{waitUntil:'domcontentloaded',timeout:45000});assert.equal(rsp.status(),200);
+                await page.waitForFunction(()=>document.documentElement.dataset.tdRootHydrated==='1',{}, {timeout:30000});
+                if(path==='/events')await page.waitForFunction(()=>document.documentElement.dataset.tdEventsLandingHydrated==='1',{}, {timeout:30000});
+                await page.addScriptTag({path:require.resolve('axe-core/axe.min.js')});
+                const data=await page.evaluate(async()=>{
+                  const imgs=[...document.querySelectorAll('img')].filter(n=>/palestine-railroad-v[12]|calendar-rail-v[12]|bluebonnets-calendar-v[12]/.test(n.src+n.srcset));
+                  for(const n of imgs)n.loading='eager';
+                  await Promise.all(imgs.map(n=>n.decode().catch(()=>{})));
+                  const a=await axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa']}});
+                  return {canonical:document.querySelector('link[rel=canonical]')?.href,title:document.title,desc:document.querySelector('meta[name=description]')?.content,viewport:document.querySelector('meta[name=viewport]')?.content,h1:document.querySelector('h1')?.innerText,overflow:document.documentElement.scrollWidth-innerWidth,axe:a.violations.map(v=>v.id),images:imgs.map(n=>({src:n.currentSrc,srcset:n.srcset,alt:n.alt,loaded:n.complete&&n.naturalWidth>0})),
+                    jsd:[...document.scripts].some(s=>s.src.includes('/cdn-cgi/challenge-platform/scripts/jsd/'))};
+                });
+                console.log('PERFORMANCE_BROWSER_QA',JSON.stringify({origin,path,width,dpr,version:rsp.headers()['x-texasdefined-worker-version'],runtime,missing,jsdRequests,control:rsp.headers()['cache-control'],encoding:rsp.headers()['content-encoding'],...data}));
+                assert.equal(data.canonical,origins[0]+path);assert.ok(data.title&&data.desc&&data.viewport&&data.h1);
+                assert.match(rsp.headers()['cache-control']||'',/no-transform/);assert.ok(['br','gzip'].includes(rsp.headers()['content-encoding']));assert.deepEqual(jsdRequests,[]);assert.equal(data.jsd,false);assert.equal(data.overflow,0);assert.deepEqual(data.axe,[]);assert.deepEqual(runtime,[]);assert.deepEqual(missing,[]);
+                assert.ok(data.images.every(n=>n.alt&&n.loaded),'all exact source images load');
+                if(path==='/destination/palestine'||path.includes('railroad-rusk'))assert.ok(data.images.some(n=>n.srcset.includes('palestine-railroad-v2')&&n.srcset.includes('1120w')));
+                if(path==='/events')assert.ok(data.images.some(n=>n.srcset.includes('bluebonnets-calendar-v2-800'))&&data.images.some(n=>n.srcset.includes('calendar-rail-v2')));
+              }catch(e){errors.push({origin,path,width,error:e.message});console.error('PERFORMANCE_BROWSER_FAIL',JSON.stringify(errors.at(-1)));}finally{await c.close();}
+            }
+            await browser.close();assert.deepEqual(errors,[]);
+          })().catch(e=>{console.error(e);process.exit(1)});
+          JS
+          node /tmp/td-perf/check.cjs
