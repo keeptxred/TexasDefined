@@ -1,5 +1,6 @@
 import "./lib/error-capture";
 import { applyHashedModuleDocumentCachePolicy } from "./lib/hashed-asset-document-cache-policy";
+import { serveAustinPublicHtml } from "./lib/scoped-public-html-cache";
 import { applyTexasFlagEdgeCachePolicy } from "./lib/texas-flag-edge-cache-policy";
 import { applyMoodyGardensNoticeCachePolicy } from "./lib/moody-gardens-notice-cache-policy";
 import { reviewedAttractionCanonicalRedirect } from "./lib/reviewed-attraction-canonical-redirect";
@@ -818,8 +819,11 @@ export default {
       const entityRedirect = canonicalEntityRedirect(request);
       if (entityRedirect) return entityRedirect;
       const handler = await getServerEntry();
-      const response = await handler.fetch(request, env, ctx);
-      const normalizedResponse = await normalizeCatastrophicSsrResponse(response);
+      // Read/cache only the raw publicly cacheable SSR response. Applying the
+      // hashed-module no-store policy below still protects every visitor and
+      // downstream CDN; the internal cache binds entries to this Worker release.
+      const normalizedResponse = await serveAustinPublicHtml(request, env, ctx as {waitUntil?: (promise: Promise<unknown>) => void},
+        async () => normalizeCatastrophicSsrResponse(await handler.fetch(request, env, ctx)));
       return await addBingVerificationMeta(request, normalizedResponse);
     } catch (error) {
       console.error(error);
