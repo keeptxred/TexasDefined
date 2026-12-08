@@ -64,7 +64,13 @@ try {
           assert.equal(await page.locator("[data-reviewed-paragraph-references]").count(),13,name+" source-linked paragraphs");
           assert.ok(schema.some(item=>item.includes("2022.031.0001") || item.includes("emuseum.jfk.org/objects/73556")),name+" primary accession citation in schema");
           const archive=page.locator('section[aria-labelledby="destination-photo-archive"] img');
-          assert.equal(await archive.count(),2,name+" archival gallery count");
+          assert.equal(await archive.count(),6,name+" archival gallery count");
+          for (const source of ["https://commons.wikimedia.org/wiki/File:OriginalKBTVandWFAAstationsite.jpg","https://commons.wikimedia.org/wiki/File:Thomas_Edison%2C_full-length_portrait%2C_seated%2C_facing_front%2C_with_phonograph_LCCN89714876.jpg","https://commons.wikimedia.org/wiki/File:Edison's_phonograph%2C_Experimental_Dept.%2C_Orange%2C_N.J_LCCN2003665156.jpg","https://commons.wikimedia.org/wiki/File:Kilgore_May_2016_13_(Main_Street).jpg"]) {
+            assert.ok(await page.locator('section[aria-labelledby="destination-photo-archive"] a[href="'+source+'"]').count(),name+" attributed archive source: "+source);
+            assert.ok(schema.some(item=>item.includes(source)),name+" archive ImageObject source: "+source);
+          }
+          assert.equal(await page.locator('section[aria-labelledby="destination-photo-archive"] a[href="https://creativecommons.org/licenses/by-sa/4.0/"]').count(),2,name+" new CC BY-SA image license links");
+          assert.equal(await page.locator('section[aria-labelledby="destination-photo-archive"] a[href="https://creativecommons.org/publicdomain/mark/1.0/"]').count(),2,name+" new public-domain image rights links");
           for (const img of await archive.all()) {
             await img.scrollIntoViewIfNeeded();
             await img.evaluate(el => el.decode()).catch(()=>{});
