@@ -64,19 +64,33 @@ async function verifySchoolDisclosure() {
     schoolUrl.searchParams.set('td_cj_verify', process.env.GITHUB_SHA || 'manual');
     const navigation = await page.goto(schoolUrl.href, { waitUntil: 'domcontentloaded', timeout: 45000 });
     assert.equal(navigation?.status(), 200, 'School article browser HTTP status');
-    // Wait for the actual lazy-rendered partner module, not an unrelated
-    // editorial link that may already be visible before hydration finishes.
+    // Wait for the application rather than briefly visible SSR markup. A lazy
+    // subtree can detach while React hydrates; sequential locator counts can
+    // otherwise read different renders of the very same module.
     const module = page.locator('aside[aria-labelledby="school-supplies-heading"]');
     try {
+      await page.waitForFunction(() => document.documentElement.dataset.tdRootHydrated === '1', null, { timeout: 30000 });
       await module.waitFor({ state: 'visible', timeout: 30000 });
       const retailer = module.locator('a[href="https://www.reallygoodstuff.com/"]');
       await retailer.waitFor({ state: 'visible', timeout: 30000 });
       const disclosure = module.getByText('TexasDefined does not earn an affiliate commission from this link', { exact: false });
       await disclosure.waitFor({ state: 'visible', timeout: 30000 });
-      assert.equal(await module.count(), 1, 'Exactly one school supply module');
-      assert.equal(await retailer.count(), 1, 'Exactly one direct editorial retailer link');
-      assert.ok((await disclosure.innerText()).includes('TexasDefined does not earn an affiliate commission from this link'), 'Non-affiliate disclosure must render in Chrome');
-      assert.equal(await retailer.getAttribute('rel'), 'noopener noreferrer', 'Direct link must not carry sponsored or tracking rel');
+      // Inspect a single hydrated DOM snapshot, so an asynchronous React
+      // transition cannot split counts, the disclosure and the link attributes.
+      const snapshot = await page.evaluate(() => {
+        const modules = document.querySelectorAll('aside[aria-labelledby="school-supplies-heading"]');
+        const links = modules[0]?.querySelectorAll('a[href="https://www.reallygoodstuff.com/"]');
+        return {
+          moduleCount: modules.length,
+          retailerCount: links?.length ?? 0,
+          text: modules[0]?.innerText ?? '',
+          rel: links?.[0]?.getAttribute('rel') ?? null,
+        };
+      });
+      assert.equal(snapshot.moduleCount, 1, 'Exactly one school supply module');
+      assert.equal(snapshot.retailerCount, 1, 'Exactly one direct editorial retailer link');
+      assert.ok(snapshot.text.includes('TexasDefined does not earn an affiliate commission from this link'), 'Non-affiliate disclosure must render in Chrome');
+      assert.equal(snapshot.rel, 'noopener noreferrer', 'Direct link must not carry sponsored or tracking rel');
     } catch (error) {
       evidence.push({
         path: schoolPath, schoolModuleCount: await module.count(),
