@@ -34,6 +34,8 @@ import { CountyGuideSections } from '@/components/content/CountyGuideSections';
 import { EntityDepthSections } from '@/components/content/EntityDepthSections';
 import { ElPasoMetroGuide, ElPasoAreaCrossLinks } from '@/components/content/ElPasoAreaAuthority';
 import { elPasoCountyHero } from '@/data/el-paso-county-hero';
+import { getCitySocialImage } from '@/data/city-social-images';
+import { imageRightsFor } from '@/data/image-rights';
 import { WildlifeDepthSections } from '@/components/content/WildlifeDepthSections';
 import { Container } from '@/components/layout/Container';
 import { CountySportsDestinations } from '@/components/sports/CountySportsDestinations';
@@ -559,6 +561,17 @@ function EntityPage() {
   const canonicalPath = canonicalEntityPath(entity);
   const canonicalUrl = `${siteUrl}${canonicalPath}`;
   const incomplete = !entity.description;
+  // Only these two exact, displayed hero photographs have been independently
+  // reviewed for this cluster. Never apply their rights by generic city/county kind.
+  const vernonCityHero = entity.kind === 'city' && entity.slug === 'vernon' ? getCitySocialImage('vernon') : undefined;
+  const verifiedEntityHero = vernonCityHero
+    ? { ...vernonCityHero, width: 2592, height: 1944, credit: 'Billy Hathorn · Wikimedia Commons' }
+    : entity.kind === 'county' && entity.slug === 'wilbarger'
+      ? { src: '/images/wilbarger-doans-adobe-2016.webp', alt: "Doan's Adobe House in rural Wilbarger County, photographed June 4, 2016", width: 1280, height: 798, credit: 'Robert Mustell · Wikimedia Commons' }
+      : undefined;
+  const verifiedEntityHeroRights = verifiedEntityHero && imageRightsFor(verifiedEntityHero.src);
+  const verifiedEntityHeroUrl = verifiedEntityHero && new URL(verifiedEntityHero.src, siteUrl).href;
+
   const jsonLd = {
     '@context': 'https://schema.org',
     '@graph': [
@@ -569,9 +582,19 @@ function EntityPage() {
         alternateName: entity.aliases.length ? entity.aliases : undefined,
         description,
         url: canonicalUrl,
+        ...(verifiedEntityHero && verifiedEntityHeroRights && verifiedEntityHeroUrl ? {
+          image: [{ '@type': 'ImageObject', '@id': `${canonicalUrl}#primaryimage`,
+            url: verifiedEntityHeroUrl, contentUrl: verifiedEntityHeroUrl,
+            caption: verifiedEntityHero.alt, width: verifiedEntityHero.width, height: verifiedEntityHero.height,
+            creditText: verifiedEntityHero.credit, ...verifiedEntityHeroRights }],
+        } : {}),
         sameAs: entity.officialUrl ? [entity.officialUrl] : undefined,
         geo: entity.coordinates ? { '@type': 'GeoCoordinates', latitude: entity.coordinates.latitude, longitude: entity.coordinates.longitude } : undefined,
-        containedInPlace: entity.kind === 'city'
+        containedInPlace: entity.kind === 'city' && entity.slug === 'vernon'
+          ? { '@type': 'AdministrativeArea', '@id': `${siteUrl}/county/wilbarger#entity`, name: 'Wilbarger County' }
+          : entity.kind === 'county' && entity.slug === 'wilbarger'
+          ? { '@type': 'State', name: 'Texas' }
+          : entity.kind === 'city'
           ? entity.region ? { '@type': 'AdministrativeArea', name: title(entity.region) } : undefined
           : entity.countySlug ? { '@type': 'AdministrativeArea', name: `${title(entity.countySlug)} County` } : entity.region ? { '@type': 'Place', name: title(entity.region) } : undefined,
         ...(entity.kind === 'county' && countyProfile ? {
