@@ -259,7 +259,7 @@ export const Route = createFileRoute("/destination/$slug")({
       // Avoid statewide remote graph pagination and enrichment of every county
       // solely to resolve those mentions. The same authority gate still
       // applies to the city record, and retain a fallback if it disappears.
-      AUSTIN_REVIEWED_SLUGS.has(destination.slug)
+      (AUSTIN_REVIEWED_SLUGS.has(destination.slug) || (destination.slug === "palestine" && destination.bodyReferences))
         ? Promise.resolve([])
         : destination.slug === "alvin-historical-museum"
         ? findCompleteTexasEntity("city:alvin").then((entity) => entity?.id === "city:alvin" ? [entity] : loadTexasKnowledgeGraph())

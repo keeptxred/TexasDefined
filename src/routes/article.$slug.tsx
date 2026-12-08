@@ -287,9 +287,12 @@ export const Route = createFileRoute("/article/$slug")({
     const [authors, categories, related, destinations, completeGraph] = await Promise.all([
       context.queryClient.ensureQueryData(authorsQuery()),
       context.queryClient.ensureQueryData(categoriesQuery()),
-      article.slug === "texas-ecoregions-habitats-guide" ? Promise.resolve([]) : context.queryClient.ensureQueryData(articlesQuery({ category: article.category, limit: 4 })),
+      ["texas-ecoregions-habitats-guide", "texas-state-railroad-rusk-palestine-history-guide"].includes(article.slug) ? Promise.resolve([]) : context.queryClient.ensureQueryData(articlesQuery({ category: article.category, limit: 4 })),
       getDestinationsBySlugs({ data: { slugs: article.relatedDestinations.slice(0, 8) } }),
-      loadTexasKnowledgeGraph(),
+      // This guide has explicit, reviewed editorial links. A statewide alias scan
+      // misidentifies the town of Rusk as Rusk County and the city of Austin
+      // as Austin County; avoid that scan and curate its structured entities.
+      article.slug === "texas-state-railroad-rusk-palestine-history-guide" ? Promise.resolve([]) : loadTexasKnowledgeGraph(),
     ]);
     const graph = articleAutoLinkGraph(article, completeGraph);
     // A Wikimedia photo inside /media/remote?url= carries double encoding:
@@ -415,8 +418,24 @@ export const Route = createFileRoute("/article/$slug")({
           url: `${siteUrl}/texas-explained`,
         },
       } : {}),
-      about: mentions.slice(0, 8).map((entity) => ({ "@id": `${siteUrl}${canonicalEntityPath(entity)}#entity` })),
-      mentions: mentions.map((entity) => ({ "@type": schemaTypeForEntityKind(entity.kind), "@id": `${siteUrl}${canonicalEntityPath(entity)}#entity`, name: entity.name, url: `${siteUrl}${canonicalEntityPath(entity)}` })),
+      ...(article.slug === "texas-state-railroad-rusk-palestine-history-guide" ? {
+        about: [
+          { "@type": "TouristAttraction", name: "Texas State Railroad", url: "https://texasstaterailroad.net/" },
+          { "@type": "Place", name: "Historic Rusk Penitentiary and ironworks" },
+        ],
+        mentions: [
+          { "@type": "AdministrativeArea", "@id": `${siteUrl}/county/anderson#entity`, name: "Anderson County, Texas", url: `${siteUrl}/county/anderson` },
+          { "@type": "AdministrativeArea", "@id": `${siteUrl}/county/cherokee#entity`, name: "Cherokee County, Texas", url: `${siteUrl}/county/cherokee` },
+          { "@type": "City", name: "Palestine, Texas", url: `${siteUrl}/destination/palestine` },
+          { "@type": "City", name: "Rusk, Texas" },
+          { "@type": "LandmarksOrHistoricalBuildings", name: "Texas State Capitol", url: `${siteUrl}/destination/texas-state-capitol` },
+          { "@type": "Place", name: "Piney Woods", url: `${siteUrl}/explore/region/piney-woods` },
+          { "@type": "GovernmentOrganization", name: "Texas Parks and Wildlife Department", url: "https://tpwd.texas.gov/" },
+        ],
+      } : {
+        about: mentions.slice(0, 8).map((entity) => ({ "@id": `${siteUrl}${canonicalEntityPath(entity)}#entity` })),
+        mentions: mentions.map((entity) => ({ "@type": schemaTypeForEntityKind(entity.kind), "@id": `${siteUrl}${canonicalEntityPath(entity)}#entity`, name: entity.name, url: `${siteUrl}${canonicalEntityPath(entity)}` })),
+      }),
       ...(relatedDestinations.length ? {
         hasPart: relatedDestinations.map((destination) => ({
           "@type": "TouristAttraction",
