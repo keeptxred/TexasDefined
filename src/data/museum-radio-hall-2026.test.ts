@@ -1,3 +1,4 @@
+import { additionalBroadcastArchiveImages, reviewedBroadcastArchiveRights } from "./broadcast-museum-archive";
 import { describe, expect, it } from "vitest";
 import { museumAuthorityDossiers } from "./museum-authority-network";
 import { museumVisitorFaqs } from "./museum-visitor-faqs";
@@ -58,7 +59,17 @@ describe("Texas Broadcast Museum original 2026 radio heritage", () => {
     expect(museum.gallery?.map(item => item.sourceUrl)).toEqual([
       "https://commons.wikimedia.org/wiki/File:DuMont_Telecruiser_-_Early_TV_production_truck.jpg",
       "https://commons.wikimedia.org/wiki/File:Kilgore,_TX,_News_Herald_building_IMG_5919.JPG",
+      "https://commons.wikimedia.org/wiki/File:OriginalKBTVandWFAAstationsite.jpg",
+      "https://commons.wikimedia.org/wiki/File:Thomas_Edison%2C_full-length_portrait%2C_seated%2C_facing_front%2C_with_phonograph_LCCN89714876.jpg",
+      "https://commons.wikimedia.org/wiki/File:Edison's_phonograph%2C_Experimental_Dept.%2C_Orange%2C_N.J_LCCN2003665156.jpg",
+      "https://commons.wikimedia.org/wiki/File:Kilgore_May_2016_13_(Main_Street).jpg",
     ]);
+    expect(additionalBroadcastArchiveImages).toHaveLength(4);
+    for (const item of additionalBroadcastArchiveImages) {
+      expect(reviewedBroadcastArchiveRights(item)?.license).toMatch(/creativecommons\.org\//);
+      expect(reviewedBroadcastArchiveRights({ ...item, image: { ...item.image, src: "https://example.com/unverified.jpg" } })).toBeUndefined();
+      expect(item.caption).toMatch(/not (the Texas Broadcast Museum|an identified photograph)|neither the machine|does not depict/);
+    }
     expect(museum.gallery?.[0]?.caption).toContain("not verified as that individual vehicle");
     expect(museum.gallery?.[1]?.caption).toContain("not the public museum entrance");
     expect(museum.gallery?.[1]?.image.credit).toContain("CC BY-SA 3.0");
