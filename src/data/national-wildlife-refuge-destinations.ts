@@ -112,20 +112,20 @@ export const nationalWildlifeRefugeDestinations: Destination[] = [
   refuge({
     slug: "big-boggy-national-wildlife-refuge",
     name: "Big Boggy National Wildlife Refuge",
-    summary: "Big Boggy National Wildlife Refuge protects coastal marsh and bay habitat near Matagorda Bay, with public use focused on wildlife-dependent recreation and seasonal waterfowl hunting in a remote Texas Mid-Coast setting.",
+    summary: "Big Boggy National Wildlife Refuge protects coastal marsh near Matagorda Bay and is closed to general public recreation. The U.S. Fish and Wildlife Service allows limited seasonal waterfowl hunting and fishing in navigable Boggy Creek.",
     region: "gulf-coast",
     nearestTown: "Wadsworth",
     county: "Matagorda County",
     coordinates: { lat: 28.81, lng: -95.75 },
-    bestSeason: "Fall through early spring for waterfowl, migratory birds and cooler coastal conditions.",
-    entryNote: "Big Boggy is more remote and less developed for casual sightseeing than many refuges; some areas are reached through designated roads or by boat. Verify current access and hunting-season information before travel.",
-    highlights: ["Matagorda Bay coastal marsh", "Migratory waterfowl habitat", "Remote wildlife observation", "Seasonal hunting and fishing access"],
+    bestSeason: "For permitted waterfowl hunting, check current state season dates and refuge rules; for fishing, check weather, tides and boat access. There is no general sightseeing season.",
+    entryNote: "Closed to general public use. Only designated waterfowl hunting areas during applicable seasons and navigable Boggy Creek fishing access are available. FWS reports no visitor facilities or restrooms. Verify the refuge rules before departure.",
+    highlights: ["Matagorda Bay coastal marsh", "Migratory waterfowl habitat", "General public access closed", "Limited waterfowl hunting and boat-access fishing"],
     body: [
       "Big Boggy is part of the Texas Mid-Coast refuge landscape, protecting low coastal wetlands where marsh, bayous and estuarine waters support migratory birds and resident Gulf Coast wildlife. The setting is intentionally less developed than a recreation-focused park, which is central to its conservation value.",
-      "Public access should be planned around designated refuge locations and current regulations. Roads near the refuge can feel isolated, and portions of the habitat are best understood from waterways or seasonal hunting areas rather than from a single visitor-center campus.",
-      "For travelers, Big Boggy works best as a specialist birding, fishing or wildlife stop paired with nearby Matagorda Bay destinations. Weather, tides, insects and waterfowl seasons can materially affect access, so current federal refuge guidance should drive the final itinerary."
+      "FWS identifies two public waterfowl hunting areas open in accordance with state seasons. Hunters approaching from Wadsworth can follow FM 521 east to Chinquapin Road, then travel south to the designated hunting parking signs. Do not interpret those access roads as invitations to enter closed refuge habitat. Fishing is limited to navigable Boggy Creek, reached by boat from the Gulf Intracoastal Waterway; FWS identifies a small ramp at Chinquapin.",
+      "The refuge does not provide a public birding trail, visitor-center campus or general sightseeing access. For a wildlife-viewing outing, choose a refuge with designated public facilities, such as Brazoria or San Bernard, and verify that refuge\’s current access separately. FWS says there is no charge for the permitted hunting or fishing access, but there are no restrooms. Bring appropriate supplies, verify tides and conditions, and follow all current federal and state hunting and fishing rules."
     ],
-    officialUrl: "https://www.fws.gov/refuge/big-boggy",
+    officialUrl: "https://www.fws.gov/refuge/big-boggy/visit-us",
   }),
   refuge({
     slug: "brazoria-national-wildlife-refuge",
