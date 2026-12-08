@@ -16,8 +16,9 @@ jobs:
           node-version: '22'
       - name: Wait for actual corrected county revision
         run: |
-          for attempt in $(seq 1 80); do
-            if curl -fsSL --max-time 20 https://texasdefined.com/county/anderson | grep -q 'palestine-railroad-v1/anderson-courthouse-2010-1280.webp'; then exit 0; fi
+          for attempt in $(seq 1 100); do
+            curl -fsSL --max-time 20 https://texasdefined.com/county/anderson >/tmp/anderson-corrected.html || true
+            if grep -q '59,805' /tmp/anderson-corrected.html && grep -q 'anderson-courthouse-2010-1280.webp' /tmp/anderson-corrected.html; then exit 0; fi
             sleep 15
           done
           exit 1
@@ -86,10 +87,10 @@ jobs:
           node-version: '22'
       - name: Wait for actual corrected revision
         run: |
-          for attempt in $(seq 1 80); do
+          for attempt in $(seq 1 100); do
             curl -fsSL --max-time 20 https://texasdefined.com/destination/palestine >/tmp/city.html || true
             curl -fsSL --max-time 20 https://texasdefined.com/county/anderson >/tmp/county.html || true
-            if grep -q 'palestine-railroad-v1/palestine-courthouse-1280.webp' /tmp/city.html && grep -q 'palestine-railroad-v1/anderson-courthouse-2010-1280.webp' /tmp/county.html; then exit 0; fi
+            if grep -q 'palestine-railroad-v1/palestine-courthouse-1280.webp' /tmp/city.html && grep -q '59,805' /tmp/county.html && grep -q 'palestine-railroad-v1/anderson-courthouse-2010-1280.webp' /tmp/county.html; then exit 0; fi
             sleep 15
           done
           exit 1
@@ -128,7 +129,7 @@ jobs:
             curl -fsSL --max-time 20 https://texasdefined.com/destination/palestine >/tmp/city.html || true
             curl -fsSL --max-time 20 https://texasdefined.com/county/anderson >/tmp/county.html || true
             curl -fsSL --max-time 20 https://texasdefined.com/article/texas-state-railroad-rusk-palestine-history-guide >/tmp/rail.html || true
-            if grep -q 'palestine-railroad-v1/palestine-courthouse-1280.webp' /tmp/city.html && grep -q 'palestine-railroad-v1/anderson-courthouse-2010-1280.webp' /tmp/county.html && grep -q 'palestine-railroad-v1/railroad-locomotive-125-1280.webp' /tmp/rail.html; then exit 0; fi
+            if grep -q 'palestine-railroad-v1/palestine-courthouse-1280.webp' /tmp/city.html && grep -q '59,805' /tmp/county.html && grep -q 'palestine-railroad-v1/anderson-courthouse-2010-1280.webp' /tmp/county.html && grep -q 'palestine-railroad-v1/railroad-locomotive-125-1280.webp' /tmp/rail.html; then exit 0; fi
             sleep 15
           done
           exit 1
@@ -158,14 +159,15 @@ jobs:
                   const schema=[...document.querySelectorAll('script[type="application/ld+json"]')].flatMap(n=>{const d=JSON.parse(n.textContent);return d['@graph']||[d]});
                   const primary=schema.flatMap(d=>d['@type']==='ImageObject'?[d]:Array.isArray(d.image)?d.image:[]).find(d=>d&&String(d.contentUrl||d.url).includes('palestine-railroad-v1'));
                   const a=await axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa']}});
-                  return {imgs,primary,axe:a.violations.map(v=>({id:v.id,count:v.nodes.length})),canonical:document.querySelector('link[rel=canonical]')?.href,overflow:document.documentElement.scrollWidth-innerWidth,og:document.querySelector('meta[property="og:image"]')?.content};
+                  return {imgs,primary,axe:a.violations.map(v=>({id:v.id,count:v.nodes.length})),canonical:document.querySelector('link[rel=canonical]')?.href,overflow:document.documentElement.scrollWidth-innerWidth,og:document.querySelector('meta[property="og:image"]')?.content,body:document.querySelector('main')?.innerText.includes('59,805'),webpage:schema.find(d=>d['@type']==='WebPage'&&d['@id']==='https://texasdefined.com/county/anderson#webpage')};
                 });
                 console.log('RESPONSIVE_IMAGE_QA',JSON.stringify({origin,path,width,version:response.headers()['x-texasdefined-worker-version'],errors,...details}));
                 assert.equal(details.canonical,'https://texasdefined.com'+path);
                 assert.equal(details.overflow,0);assert.equal(details.axe.length,0);assert.equal(errors.length,0);
                 assert.ok(details.imgs.every(n=>n.loaded&&n.alt&&n.srcset.includes('640w')&&n.srcset.includes('1280w')&&/-(640|1280)\.webp$/.test(n.current)));
                 if(width===390) assert.ok(details.imgs.every(n=>n.current.endsWith('-640.webp')), 'Mobile should request 640px derivative at DPR 1');
-                if(path!=='/county/anderson') {assert.ok(details.primary?.creator&&details.primary?.license&&details.primary?.acquireLicensePage&&details.primary?.copyrightNotice);assert.equal(details.primary.width,1280);assert.equal(details.og,details.primary.contentUrl);}
+                {assert.ok(details.primary?.creator&&details.primary?.license&&details.primary?.acquireLicensePage&&details.primary?.copyrightNotice);assert.equal(details.primary.width,1280);assert.equal(details.og,details.primary.contentUrl);}
+                if(path==='/county/anderson'){assert.ok(details.body);assert.equal(details.webpage.dateModified,'2026-12-06');assert.equal(details.primary.creator.name,'Larry D. Moore');}
               }catch(e){failures.push({origin,path,width,error:e.message});console.error('RESPONSIVE_FAIL',JSON.stringify(failures.at(-1)))}
               finally{await ctx.close()}
             }
