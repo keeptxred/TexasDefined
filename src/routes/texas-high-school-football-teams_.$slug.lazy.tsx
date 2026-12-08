@@ -1256,7 +1256,9 @@ function Page() {
             {editorial?.season && <a href={editorial.season.sourceUrl} target="_blank" rel="noreferrer noopener" className="text-primary underline underline-offset-4">Season snapshot source ↗</a>}
             {editorial?.venue && <a href={editorial.venue.sourceUrl} target="_blank" rel="noreferrer noopener" className="text-primary underline underline-offset-4">Team venue source ↗</a>}
             {venueLinks.map((venue) => <a key={venue.officialUrl} href={venue.officialUrl} target="_blank" rel="noreferrer noopener" className="text-primary underline underline-offset-4">{venue.venueName} source ↗</a>)}
-            <a href="https://www.uiltexas.org/maxpreps/" target="_blank" rel="noreferrer noopener" className="text-primary underline underline-offset-4">UIL Texas Scoreboard ↗</a>
+            {program && <a href="https://www.uiltexas.org/maxpreps/" target="_blank" rel="noreferrer noopener" className="text-primary underline underline-offset-4">UIL Texas Scoreboard ↗</a>}
+            {!program && privateAlignment?.association === 'TAPPS' && <a href="https://www.tapps.biz/athletics/football/" target="_blank" rel="noreferrer noopener" className="text-primary underline underline-offset-4">Official TAPPS football ↗</a>}
+            {slug === 'san-antonio-central-catholic' && <a href="https://www.cchs-satx.org/apps/pages/Athletics" target="_blank" rel="noreferrer noopener" className="text-primary underline underline-offset-4">Central Catholic official athletics ↗</a>}
           </div>
           <p className="mt-4 text-xs leading-6 text-muted-foreground">Schedules, coaching staffs, attendance boundaries and venue assignments can change within a season. Use the dated school or district source when a decision depends on current information.</p>
         </div>
@@ -1275,7 +1277,7 @@ function Page() {
         <h2 className="mt-2 font-display text-3xl">Put {displayName} in the statewide football picture</h2>
         <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           <Related href="/texas-high-school-football-teams" title="All 1,268 UIL programs" body="Browse every current UIL football school, ordered from 6A through 1A, or search by school, ISD, city or county." />
-          <Related href="/article/texas-high-school-football-scores-schedules" title="Current scores & schedules" body="Use the UIL Texas Scoreboard plus school sources for current results, weekly schedules and final game-day verification." />
+          <Related href="/article/texas-high-school-football-scores-schedules" title="Current scores & schedules" body={program ? "Use the UIL Texas Scoreboard plus school sources for current results, weekly schedules and final game-day verification." : "Compare statewide football coverage; confirm non-UIL game information with the school and its governing association."} />
           <Related href="/article/texas-high-school-football-classifications-1a-6a" title="How 1A through 6A work" body="Understand enrollment classifications, divisions, districts and realignment." />
           <Related href="/article/texas-high-school-football-playoffs-explained" title="How the playoffs work" body="Follow district qualification, bi-district and the state bracket." />
           <Related href="/texas-high-school-football-championship-history" title="UIL championship history" body="Compare all-time state titles and state-final appearances for current UIL programs using official UIL history sources." />
