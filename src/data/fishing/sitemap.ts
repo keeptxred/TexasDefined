@@ -11,7 +11,7 @@ import { COMPLETE_FISHING_SPECIES_SLUGS } from "./slugs";
 import { fishAuthorityEditorialDate } from "./species-authority-notes";
 import { FISHING_SPECIES_DIRECTORY_PATH, FISHING_SPECIES_DIRECTORY_EDITORIAL_UPDATED_AT, fishingSpeciesCanonicalPath } from "./species-routing";
 import { isFishingTechniqueHeroReady } from "./technique-images";
-import { FISHING_TECHNIQUES_DIRECTORY_PATH, FISHING_TECHNIQUES_VERIFIED_AT, PUBLISHED_FISHING_TECHNIQUE_SLUGS, fishingTechniqueCanonicalPath } from "./technique-routing";
+import { FISHING_TECHNIQUES_DIRECTORY_PATH, FISHING_TECHNIQUES_DIRECTORY_EDITORIAL_UPDATED_AT, PUBLISHED_FISHING_TECHNIQUE_SLUGS, fishingTechniqueCanonicalPath, fishingTechniqueEditorialUpdatedAt } from "./technique-routing";
 
 export const FISHING_LAKES_DIRECTORY_PATH = "/fishing/lakes";
 // Last substantial directory editorial update; individual lake-record review dates remain independent.
@@ -35,12 +35,12 @@ export const FISHING_SITEMAP_ENTRIES = [
   { path: FISHING_TRIP_PLANNER_PATH, lastmod: FISHING_PLANNER_VERIFIED_AT },
   { path: FISHING_LAKE_COMPARE_PATH, lastmod: FISHING_PLANNER_VERIFIED_AT },
   { path: FISHING_SEASONS_PATH, lastmod: FISHING_SEASONS_EDITORIAL_UPDATED_AT },
-  { path: FISHING_TECHNIQUES_DIRECTORY_PATH, lastmod: FISHING_TECHNIQUES_VERIFIED_AT },
+  { path: FISHING_TECHNIQUES_DIRECTORY_PATH, lastmod: FISHING_TECHNIQUES_DIRECTORY_EDITORIAL_UPDATED_AT },
   { path: FISHING_STRUCTURE_PATH, lastmod: FISHING_HABITAT_VERIFIED_AT },
   { path: FISHING_VEGETATION_PATH, lastmod: FISHING_HABITAT_VERIFIED_AT },
   ...PUBLISHED_FISHING_TECHNIQUE_SLUGS
     .filter((slug) => isFishingTechniqueHeroReady(slug))
-    .map((slug) => ({ path: fishingTechniqueCanonicalPath(slug), lastmod: FISHING_TECHNIQUES_VERIFIED_AT })),
+    .map((slug) => ({ path: fishingTechniqueCanonicalPath(slug), lastmod: fishingTechniqueEditorialUpdatedAt(slug) })),
   { path: FISHING_REGULATIONS_PATH, lastmod: FISHING_REGULATIONS_VERIFIED_AT },
   { path: lakeConroeCanonicalPath(), lastmod: LAKE_AUTHORITY_RESEARCH_WAVE1["lake-conroe"].reviewedAt },
   // Guides/reports receive noindex until verified records actually exist. The
