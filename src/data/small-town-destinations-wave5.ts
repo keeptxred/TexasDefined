@@ -245,7 +245,7 @@ export const smallTownWave5Destinations: Destination[] = [
     brandId: "texasdefined",
     slug: "palestine",
     name: "Palestine",
-    summary: "Visit Palestine, Texas, for the Texas State Railroad, historic downtown, Davey Dogwood Park and local museums. Plan a rail-and-history weekend in Anderson County.",
+    summary: "Plan a Palestine, Texas, weekend with the Texas State Railroad, historic downtown, Davey Dogwood Park, museums and Anderson County history.",
     category: "small-towns",
     region: "piney-woods",
     nearestTown: "Palestine",

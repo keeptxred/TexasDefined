@@ -401,7 +401,7 @@ async function getResolvedDestinationBase(slug: Slug) {
   // correctly attributed hero. Never let that replace the complete public guide.
   if (slug === "texas-freshwater-fisheries-center" || slug === "national-ranching-heritage-center-lubbock" ||
       slug === "heritage-center-cherokee-county-rusk" || slug === "alvin-historical-museum" ||
-      slug === "san-augustine" || slug === "san-augustine-county-courthouse") {
+      slug === "san-augustine" || slug === "san-augustine-county-courthouse" || slug === "palestine") {
     const original = preservedExploreDestinations.find((destination) => destination.slug === slug);
     const readyOriginal = resolveSeoReadyDestination(original);
     if (readyOriginal) return readyOriginal;

@@ -36,6 +36,7 @@ for (const origin of origins) {
   if (canonical !== "https://texasdefined.com"+slug) failures.push(origin + ": missing/incorrect self-canonical");
   if (hasNoindex) failures.push(origin + ": article accidentally noindexed");
   if (!html.includes("1910 (Texas State Library) / 1913 (TSHA)")) failures.push(origin + ": source-attributed foundry closure chronology is not live");
+  try { verifyScopedArticleEntities(html); } catch (error) { failures.push(origin + ": " + error.message); }
 }
 
 const site = origins[0];
@@ -100,6 +101,15 @@ function schemaNodes(html) {
     });
 }
 
+function verifyScopedArticleEntities(html) {
+  const article = schemaNodes(html).find((node) => node["@type"] === "Article");
+  if (!article?.about?.some((entity) => entity.name === "Texas State Railroad" && entity.url === "https://texasstaterailroad.net/")) throw new Error("missing exact railroad subject in Article about");
+  const mentions = article.mentions ?? [];
+  const expected = ["Anderson County, Texas", "Cherokee County, Texas", "Palestine, Texas", "Rusk, Texas", "Texas State Capitol", "Piney Woods", "Texas Parks and Wildlife Department"];
+  if (mentions.length !== expected.length || !expected.every((name) => mentions.some((entity) => entity.name === name))) throw new Error("Article mentions must use the seven reviewed entities, not ambiguous statewide aliases");
+  for (const entity of mentions) if (/\/county\/(rusk|austin|rains|roberts|wood|houston|henderson)(?:#|$)/.test(entity.url ?? "")) throw new Error("false county entity in railroad structured data: " + entity.url);
+}
+
 async function check(label, verify) {
   try { await verify(); }
   catch (error) { failures.push(label + ": " + error.message); }
@@ -114,6 +124,7 @@ checks.push(check("Guide metadata", async () => {
   const guide = await getPage(slug);
   if (!guide.includes("1910 (Texas State Library) / 1913 (TSHA)")) throw new Error("ordinary visitor HTML has stale, unqualified foundry-closure history; recheck canonical cache purge");
   for (const marker of ["75–80 minutes", "855-632-7729", "powered mobility scooters", "texas-state-railroad-depot-schematic.svg", "Can I visit downtown Rusk during the layover?"]) if (!guide.includes(marker)) throw new Error("Guide planning content missing: " + marker);
+  verifyScopedArticleEntities(guide);
   const article = schemaNodes(guide).find((node) => ["Article", "NewsArticle", "BlogPosting"].some((type) => [node["@type"]].flat().includes(type)));
   if (!article?.headline || !article.datePublished || !article.dateModified || !article.image || !article.author) {
     throw new Error("incomplete Article structured data");
@@ -121,6 +132,14 @@ checks.push(check("Guide metadata", async () => {
   for (const name of ["description", "og:image", "twitter:card", "viewport"]) {
     if (!guide.includes('="' + name + '"')) throw new Error("missing " + name);
   }
+}));
+checks.push(check("Palestine reviewed local detail", async () => {
+  const page = await getPage("/destination/palestine");
+  const description = page.match(/<meta\b(?=[^>]*name=["']description["'])[^>]*content=["']([^"']+)["']/i)?.[1] ?? "";
+  if (!description.includes("Anderson County history") || description.length > 155) throw new Error("missing complete Palestine search description");
+  const main = page.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i)?.[1] ?? "";
+  for (const marker of ["Fort Houston", "July 1872", "Davey Dogwood Park", "Adrian Peterson"]) if (!main.includes(marker)) throw new Error("reviewed Palestine content missing: " + marker);
+  for (const path of [slug, "/county/anderson", "/event/polar-express-palestine", "/explore/painted-churches/palestine-sacred-heart-catholic-church"]) if (!hasLink(main, path)) throw new Error("scoped loading removed a verified Palestine link: " + path);
 }));
 checks.push(check("Museum source-freshness on ordinary canonical HTML", async () => {
   const page = await getPage(museumPath); // Normal visitor URL: deliberately no cache-busting query.
