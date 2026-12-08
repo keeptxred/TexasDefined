@@ -17,12 +17,11 @@ export const museumLicensedHeroes: Record<string, Destination["hero"]> = {
     width: 1570, height: 884,
     credit: "Sanborn Map Company · June 1920 · Library of Congress, Geography and Map Division · Public domain · Cropped map"
   },
-  // Exhibit context from Rusk station, identified by location in the visible credit.
   "heritage-center-cherokee-county-rusk": {
-    src: "/images/heritage-center-cherokee-county-rusk-station-2004.jpg",
-    alt: "Southern Pine Lumber Company steam locomotive No. 28 at the Texas State Railroad Rusk station in October 2004",
-    width: 820, height: 649,
-    credit: "Rusk station archival photograph · gnomonic · CC BY 2.0 · Wikimedia Commons",
+    src: "/images/heritage-center-cherokee-county-museum-illustration.jpg",
+    alt: "Watercolor illustration of the Heritage Center of Cherokee County exterior in Rusk, Texas",
+    width: 1672, height: 941,
+    credit: "AI-generated illustration based on the museum exterior",
   },
   // TexasDefined-created interpretive illustration, not a representation or photo of the building.
   "comanche-county-historical-museum": {
