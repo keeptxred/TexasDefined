@@ -35,6 +35,15 @@ for (const p of paths.slice(2)) {
   for (const target of paths.filter(x=>x!==p)) assert.ok(dossier.includes(target),p+' -> '+target);
 }
 assert.ok(read('src/data/museum-authority-heroes.ts').includes('Red_River_Valley_Museum%2C_Vernon%2C_TX_Picture_2202.jpg'));
+const cityLayout=read('src/components/content/EntityDepthSections.tsx');
+assert.ok(cityLayout.indexOf('entity.slug === "vernon" && cityProfile?.hero') < cityLayout.indexOf('contextItems.length > 0'));
+assert.ok(cityLayout.indexOf('entity.slug === "vernon" && questions.length') < cityLayout.indexOf('city-systems-heading'));
+const countyLayout=read('src/components/content/CountyGuideSections.tsx');
+assert.ok(countyLayout.indexOf('wilbarger-heritage-spotlight') < countyLayout.indexOf('<CountyIdentitySection'));
+assert.match(countyLayout,/wilbarger-local-questions/);
+assert.match(read('src/data/museum-expansion-statewide-wave71.ts'),/not a photograph of the present museum/);
+assert.match(read('src/data/destination-availability.ts'),/"wilbarger-county-historical-museum-vernon"/);
+assert.match(read('src/data/image-rights.ts'),/Public domain; Library of Congress, Geography and Map Division, Sanborn Maps Collection/);
 console.log('PASS Vernon four-page authority cluster, source attribution, visitor FAQs and reciprocal links');
 if(!process.argv.includes('--live')) process.exit(0);
 const origin=(process.env.PRODUCTION_ORIGIN||'https://texasdefined.com').replace(/\/$/,'');
@@ -42,10 +51,11 @@ const report={reviewedAt:new Date().toISOString(),failures:[],observations:[]};
 async function fetchText(url){const r=await fetch(url,{signal:AbortSignal.timeout(25000),headers:{'user-agent':'TexasDefined source and canonical monitoring'}});assert.equal(r.status,200,url+' HTTP '+r.status);return r.text();}
 const verify=async(label,checks)=>{try{await checks();report.observations.push(label);}catch(e){report.failures.push(label+': '+e.message);}};
 await Promise.all([
- verify('City history',async()=>{assert.match(await fetchText('https://www.vernontx.gov/172/History'),/Eagle Flat/i);}),
- verify('Handbook naming traditions',async()=>{const t=await fetchText('https://www.tshaonline.org/handbook/entries/vernon-tx');assert.match(t,/Vernon Brown/i);assert.match(t,/Mount Vernon/i);}),
+ verify('City tourism history',async()=>{assert.match(await fetchText('https://www.visitvernontx.com/about/'),/Eagle Flat/i);}),
+ verify('City tourism naming traditions',async()=>{const t=await fetchText('https://www.visitvernontx.com/about/');assert.match(t,/Vernon Brown/i);assert.match(t,/Mount Vernon/i);}),
  verify('THC crossing',async()=>{assert.match(await fetchText('https://atlas.thc.texas.gov/Details?atlasnumber=5487001235&fn=print'),/six million/i);}),
- verify('Festival',async()=>{const t=await fetchText('https://www.vernontx.gov/379/BACON-CITY-USA');assert.match(t,/2022/);assert.match(t,/Wright Brand/i);}),
+ verify('Wright Brand centennial',async()=>{const t=await fetchText('https://www.tysonfoods.com/news/news-releases/2022/9/wrightr-brand-celebrates-100-years-bacon-place-where-it-all-started');assert.match(t,/2022/);assert.match(t,/Wright/i);assert.match(t,/Vernon/i);}),
+ verify('Current festival visitor resource',async()=>{const t=await fetchText('https://www.visitvernontx.com/bacon-city-usa/');assert.match(t,/Bacon City/i);assert.match(t,/kids zone/i);}),
  verify('City canonical and content',async()=>{const html=await fetchText(origin+paths[0]);assert.ok(html.includes(origin+paths[0]));assert.match(html,/<link\b[^>]*rel=["']canonical["'][^>]*>/i);assert.ok(!/<meta\b[^>]*name=["']robots["'][^>]*content=["'][^"']*noindex/i.test(html));assert.equal((html.match(/<h1\b/gi)||[]).length,1);assert.match(html,/Bacon City/i);assert.match(html,/Eagle Flat/i);for(const p of paths.slice(1))assert.ok(html.includes(p),p);}),
  ...paths.slice(1).map(p=>verify(p+' reciprocal cluster links',async()=>{const html=await fetchText(origin+p); for (const target of paths.filter(x=>x!==p)) assert.ok(html.includes(target),p+' -> '+target); })),
  verify('City primary sitemap',async()=>{assert.ok((await fetchText(origin+'/sitemap.xml')).includes('<loc>'+origin+paths[0]+'</loc>'));})

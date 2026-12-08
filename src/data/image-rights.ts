@@ -81,6 +81,23 @@ export const imageRightsFor = (src: string) => {
   const reviewedRights = reviewedAttractionImageRights(src);
   if (reviewedRights) return reviewedRights;
   const source = decodedImageSource(src);
+  if (source === "/images/vernon-county-jail-sanborn-1920.webp" || source === "https://texasdefined.com/images/vernon-county-jail-sanborn-1920.webp") {
+    return {
+      license: "https://creativecommons.org/publicdomain/mark/1.0/",
+      creator: { "@type": "Organization", name: "Sanborn Map Company" },
+      acquireLicensePage: "https://www.loc.gov/resource/g4034vm.g4034vm_g088001920/?sp=4",
+      copyrightNotice: "Public domain; Library of Congress, Geography and Map Division, Sanborn Maps Collection; cropped excerpt of June 1920 sheet 4",
+    } as const;
+  }
+  if (source === "/images/wilbarger-doans-adobe-2016.webp" || source === "https://texasdefined.com/images/wilbarger-doans-adobe-2016.webp") {
+    return {
+      license: "https://creativecommons.org/licenses/by-sa/4.0/",
+      creator: { "@type": "Person", name: "Robert Mustell" },
+      acquireLicensePage: "https://commons.wikimedia.org/wiki/File:Doan%27s_Adobe_House.jpg",
+      copyrightNotice: "© Robert Mustell, June 4, 2016; resized and encoded as WebP",
+    } as const;
+  }
+
   // Exact first-party derivative of the June 25, 2010 source photograph. No
   // other courthouse or similarly named image inherits this rights record.
   const vanZandtCourthousePath = "/images/van-zandt-county-courthouse-2010.webp";

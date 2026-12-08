@@ -182,8 +182,12 @@ export const vernonCityAuthorityProfile: CityAuthorityProfile = {
           "href": "https://www.tshaonline.org/handbook/entries/vernon-tx"
         },
         {
-          "label": "City of Vernon history",
+          "label": "Municipal history — 1881 post-office date",
           "href": "https://www.vernontx.gov/172/History"
+        },
+        {
+          "label": "City tourism history — alternative 1880 date",
+          "href": "https://www.visitvernontx.com/about/"
         }
       ]
     },
@@ -218,8 +222,8 @@ export const vernonCityAuthorityProfile: CityAuthorityProfile = {
           "href": "https://www.visitvernontx.com/bacon-city-usa/"
         },
         {
-          "label": "2022 centennial event",
-          "href": "https://vernontx.gov/Calendar.aspx?EID=1742"
+          "label": "Wright Brand’s original 2022 centennial announcement",
+          "href": "https://www.tysonfoods.com/news/news-releases/2022/9/wrightr-brand-celebrates-100-years-bacon-place-where-it-all-started"
         }
       ]
     },
@@ -259,7 +263,7 @@ export const vernonCityAuthorityProfile: CityAuthorityProfile = {
       {
         "question": "How did Eagle Flat become Vernon?",
         "answer": "Postal officials rejected Eagle Flat because similar names were already in use. Sources give two possible origins for Vernon: George Washington’s Mount Vernon and whiskey salesman Vernon Brown. The story of free whiskey for saloons is local lore.",
-        "href": "https://www.tshaonline.org/handbook/entries/vernon-tx"
+        "href": "https://www.visitvernontx.com/about/"
       },
       {
         "question": "Where did the Great Western Trail cross the Red River near Vernon?",
