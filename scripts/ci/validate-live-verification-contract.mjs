@@ -52,7 +52,8 @@ for (const marker of citySitemapContractMarkers) {
   if (!productionSurfaces.includes(marker)) failures.push('City live sitemap verification contract missing: ' + marker);
 }
 
-const stateFairSource = [stateFairRoute, stateFairLazyRoute, stateFairEnhancements, stateFairHighlights].join('\n');
+const stateFairGuideData = fs.readFileSync('src/data/state-fair-guide-data.ts', 'utf8');
+const stateFairSource = [stateFairRoute, stateFairGuideData, stateFairLazyRoute, stateFairEnhancements, stateFairHighlights].join('\n');
 
 const expectedStateFairLabels = new Set([
   'state-fair-current-date',

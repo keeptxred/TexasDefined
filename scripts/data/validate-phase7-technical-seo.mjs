@@ -156,6 +156,7 @@ if (!seoSource.includes('technicalOverride?.title ?? page.title')) failures.push
 if (!seoSource.includes('technicalOverride?.description ?? page.description')) failures.push('Phase 7 description override is not wired into buildMeta.');
 if (!prioritySearchLoader.includes('createServerFn({ method: "POST" })')) failures.push('Priority search loader RPC must use POST so intermediary caches cannot serve stale page bodies.');
 if (prioritySearchLoader.includes('createServerFn({ method: "GET" })')) failures.push('Priority search loader RPC must not use cacheable GET semantics.');
+if (!stateFairRoute.includes('await import("@/data/state-fair-guide-data")')) failures.push('/texas-state-fair: dedicated archive data must load only for this route.');
 if (stateFairRoute.includes('PRIORITY_SEARCH_PAGES')) failures.push('/texas-state-fair: dedicated route must not depend on shared priority-page data at runtime.');
 if (!stateFairLazyRoute.includes('showSectionNumbers={false}')) failures.push('/texas-state-fair: section numbering must stay disabled for the event guide.');
 for (const token of [
