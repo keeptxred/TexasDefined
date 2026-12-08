@@ -2,8 +2,6 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 
 import { texasDefinedBrand } from "@/brand/texasdefined";
 import { Container } from "@/components/layout/Container";
-import { paintedChurchTechniques } from "@/data/painted-church-techniques";
-import { expandedPaintedChurches } from "@/data/painted-churches-expanded";
 import { buildMeta, canonicalLink, jsonLd } from "@/lib/seo";
 
 const canonicalPath = "/explore/painted-churches/techniques";
@@ -12,7 +10,14 @@ const pageUrl = `${siteUrl}${canonicalPath}`;
 const description = "Learn the decorative painting techniques used in Texas Painted Churches, including stenciling, infill, pouncing, marbling, graining, freehand murals, gilding, trompe-l’oeil and canvas-applied decoration.";
 
 export const Route = createFileRoute(canonicalPath)({
-  head: () => ({
+  loader: async () => {
+    const [{ paintedChurchTechniques }, { expandedPaintedChurches }] = await Promise.all([import("@/data/painted-church-techniques"), import("@/data/painted-churches-expanded")]);
+    return { paintedChurchTechniques, examplesByTechnique: Object.fromEntries(paintedChurchTechniques.map((technique) => [technique.slug, expandedPaintedChurches.filter((church) => technique.churchSlugs.includes(church.slug)).map((church) => ({ city: church.city }))])) };
+  },
+  head: ({ loaderData }) => {
+    if (!loaderData) return {};
+    const { paintedChurchTechniques } = loaderData;
+    return {
     meta: buildMeta(texasDefinedBrand, { canonicalPath, title: "Texas Painted Church Painting Techniques", description }),
     links: [canonicalLink(texasDefinedBrand, canonicalPath)],
     scripts: [jsonLd({
@@ -47,11 +52,13 @@ export const Route = createFileRoute(canonicalPath)({
         },
       ],
     })],
-  }),
+    };
+  },
   component: PaintedChurchTechniquesHub,
 });
 
 function PaintedChurchTechniquesHub() {
+  const { paintedChurchTechniques, examplesByTechnique } = Route.useLoaderData();
   return <main>
     <section className="border-b border-border bg-surface"><Container className="py-16 sm:py-24">
       <nav aria-label="Breadcrumb" className="text-[0.72rem] uppercase tracking-[0.14em] text-muted-foreground"><ol className="flex flex-wrap gap-2"><li><Link to="/">Front page</Link></li><li aria-hidden>·</li><li><Link to="/explore/painted-churches">Painted Churches</Link></li><li aria-hidden>·</li><li aria-current="page">Techniques</li></ol></nav>
@@ -65,7 +72,7 @@ function PaintedChurchTechniquesHub() {
 
       <section className="mt-12 grid gap-px border border-border bg-border md:grid-cols-2">
         {paintedChurchTechniques.map((technique) => {
-          const examples = expandedPaintedChurches.filter((church) => technique.churchSlugs.includes(church.slug));
+          const examples = examplesByTechnique[technique.slug];
           return <article key={technique.slug} className="bg-background p-7">
             <p className="eyebrow text-primary">{examples.length} documented church{examples.length === 1 ? "" : "es"}</p>
             <h2 className="mt-3 font-display text-3xl"><Link to="/explore/painted-churches/techniques/$slug" params={{ slug: technique.slug }} className="hover:text-primary">{technique.name}</Link></h2>

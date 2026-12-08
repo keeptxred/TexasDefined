@@ -1,7 +1,5 @@
 import { createFileRoute, notFound } from '@tanstack/react-router';
 import { texasDefinedBrand } from '@/brand/texasdefined';
-import { loadCountyProfile } from '@/data/county-profile.remote';
-import { loadCountySeriesArticle } from '@/data/county-series';
 import { getCitySocialImage } from '@/data/city-social-images';
 import { reviewedPalestineRailroadImage } from '@/lib/palestine-railroad-reviewed-images';
 import { elPasoCountyHero } from '@/data/el-paso-county-hero';
@@ -12,7 +10,6 @@ import {
 } from '@/data/knowledge-graph/relationships';
 import type { TexasEntityRecord } from '@/data/knowledge-graph/types';
 import { applyCurrentEntityCorrections } from '@/data/knowledge-graph/current-entity-corrections';
-import { loadLocalGovernmentProfile } from '@/data/local-government-profile';
 import { getSportsVenueEditorialDescriptions } from '@/data/sports-venue-editorial.functions';
 import { buildMeta, canonicalLink } from '@/lib/seo';
 
@@ -74,9 +71,9 @@ export const Route = createFileRoute('/$kind/$slug')({
       : Promise.resolve(null);
 
     const [countyProfile, localGovernment, countySeriesArticle, countyRvParks, countyMajorEvents, foodDestinations, countyStateParks, countyWaterParks, countySportsVenues, countyHistoricSites] = await Promise.all([
-      countyDetail ? Promise.resolve(countyDetail.countyProfile) : loadCountyProfile(entity.slug, entity.name),
-      countyDetail ? Promise.resolve(countyDetail.localGovernment) : loadLocalGovernmentProfile(entity.slug, entity.name),
-      countyDetail ? Promise.resolve(countyDetail.countySeriesArticle) : loadCountySeriesArticle(entity.slug),
+      countyDetail ? Promise.resolve(countyDetail.countyProfile) : import('@/data/county-profile.remote').then(({ loadCountyProfile }) => loadCountyProfile(entity.slug, entity.name)),
+      countyDetail ? Promise.resolve(countyDetail.localGovernment) : import('@/data/local-government-profile').then(({ loadLocalGovernmentProfile }) => loadLocalGovernmentProfile(entity.slug, entity.name)),
+      countyDetail ? Promise.resolve(countyDetail.countySeriesArticle) : import('@/data/county-series').then(({ loadCountySeriesArticle }) => loadCountySeriesArticle(entity.slug)),
       countyRvParksPromise,
       countyMajorEventsPromise,
       foodDestinationsPromise,

@@ -2,12 +2,6 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 
 import { texasDefinedBrand } from "@/brand/texasdefined";
 import { Container } from "@/components/layout/Container";
-import { paintedChurchArchivalImagesBySlug } from "@/data/painted-church-archival-images";
-import { expansionPaintedChurchArchivalImagesBySlug } from "@/data/painted-church-archival-images-expansion";
-import { extraPaintedChurchGalleryBySlug } from "@/data/painted-church-gallery-extra";
-import { supplementalPaintedChurchGalleryBySlug } from "@/data/painted-church-gallery-supplemental";
-import { paintedChurchGalleryBySlug } from "@/data/painted-church-gallery";
-import { expandedPaintedChurches } from "@/data/painted-churches-expanded";
 import { buildMeta, canonicalLink, jsonLd } from "@/lib/seo";
 
 const canonicalPath = "/explore/painted-churches/then-and-now";
@@ -15,26 +9,39 @@ const siteUrl = `https://${texasDefinedBrand.identity.domain}`;
 const pageUrl = `${siteUrl}${canonicalPath}`;
 const description = "Historic Texas Painted Church records paired with current rights-cleared photography, with archival provenance, image-rights status and a transparent church-by-church coverage backlog.";
 
-const rows = expandedPaintedChurches.map((church) => {
-  const archival = [...new Map([
-    ...paintedChurchArchivalImagesBySlug(church.slug),
-    ...expansionPaintedChurchArchivalImagesBySlug(church.slug),
-  ].map((item) => [item.url, item])).values()];
-  const current = [...new Map([
-    ...paintedChurchGalleryBySlug(church.slug),
-    ...extraPaintedChurchGalleryBySlug(church.slug),
-    ...supplementalPaintedChurchGalleryBySlug(church.slug),
-  ].map((item) => [item.sourceUrl, item])).values()];
-  return { church, archival, current, paired: archival.length > 0 && current.length > 0 };
-});
-
-const paired = rows.filter((row) => row.paired);
-const archivalOnly = rows.filter((row) => row.archival.length > 0 && row.current.length === 0);
-const currentOnly = rows.filter((row) => row.archival.length === 0 && row.current.length > 0);
-const neither = rows.filter((row) => row.archival.length === 0 && row.current.length === 0);
-
 export const Route = createFileRoute(canonicalPath)({
-  head: () => ({
+  loader: async () => {
+    const [{ paintedChurchArchivalImagesBySlug }, { expansionPaintedChurchArchivalImagesBySlug }, { extraPaintedChurchGalleryBySlug }, { supplementalPaintedChurchGalleryBySlug }, { paintedChurchGalleryBySlug }, { expandedPaintedChurches }] = await Promise.all([
+      import("@/data/painted-church-archival-images"),
+      import("@/data/painted-church-archival-images-expansion"),
+      import("@/data/painted-church-gallery-extra"),
+      import("@/data/painted-church-gallery-supplemental"),
+      import("@/data/painted-church-gallery"),
+      import("@/data/painted-churches-expanded"),
+    ]);
+    const rows = expandedPaintedChurches.map((church) => {
+      const archival = [...new Map([
+        ...paintedChurchArchivalImagesBySlug(church.slug),
+        ...expansionPaintedChurchArchivalImagesBySlug(church.slug),
+      ].map((item) => [item.url, item])).values()];
+      const current = [...new Map([
+        ...paintedChurchGalleryBySlug(church.slug),
+        ...extraPaintedChurchGalleryBySlug(church.slug),
+        ...supplementalPaintedChurchGalleryBySlug(church.slug),
+      ].map((item) => [item.sourceUrl, item])).values()];
+      return { church, archival, current, paired: archival.length > 0 && current.length > 0 };
+    });
+
+    const paired = rows.filter((row) => row.paired);
+    const archivalOnly = rows.filter((row) => row.archival.length > 0 && row.current.length === 0);
+    const currentOnly = rows.filter((row) => row.archival.length === 0 && row.current.length > 0);
+    const neither = rows.filter((row) => row.archival.length === 0 && row.current.length === 0);
+    return { paired, archivalOnly, currentOnly, neither, total: expandedPaintedChurches.length };
+  },
+  head: ({ loaderData }) => {
+    if (!loaderData) return {};
+    const { paired } = loaderData;
+    return {
     meta: buildMeta(texasDefinedBrand, { canonicalPath, title: "Texas Painted Churches Then & Now | Archival Photo Guide", description }),
     links: [canonicalLink(texasDefinedBrand, canonicalPath)],
     scripts: [jsonLd({
@@ -44,11 +51,13 @@ export const Route = createFileRoute(canonicalPath)({
         { "@type": "ItemList", "@id": `${pageUrl}#pairs`, numberOfItems: paired.length, itemListElement: paired.map((row, index) => ({ "@type": "ListItem", position: index + 1, item: { "@type": "Church", name: row.church.name, url: `${siteUrl}/explore/painted-churches/${row.church.slug}` } })) },
       ],
     })],
-  }),
+    };
+  },
   component: ThenAndNowIndex,
 });
 
 function ThenAndNowIndex() {
+  const { paired, archivalOnly, currentOnly, neither, total } = Route.useLoaderData();
   return <main>
     <section className="border-b border-border bg-surface"><Container className="py-16 sm:py-24">
       <nav aria-label="Breadcrumb" className="text-[0.72rem] uppercase tracking-[0.14em] text-muted-foreground"><ol className="flex flex-wrap gap-2"><li><Link to="/">Front page</Link></li><li aria-hidden>·</li><li><Link to="/explore/painted-churches">Painted Churches</Link></li><li aria-hidden>·</li><li aria-current="page">Then & now</li></ol></nav>
@@ -64,7 +73,7 @@ function ThenAndNowIndex() {
         <Stat value={currentOnly.length} label="Current image only" />
         <Stat value={neither.length} label="Still needs both sides" />
       </section>
-      <p className="mt-5 text-xs leading-6 text-muted-foreground">Coverage accounting: {paired.length + archivalOnly.length + currentOnly.length + neither.length} of {expandedPaintedChurches.length} verified churches represented. The totals always reconcile to the canonical statewide collection.</p>
+      <p className="mt-5 text-xs leading-6 text-muted-foreground">Coverage accounting: {paired.length + archivalOnly.length + currentOnly.length + neither.length} of {total} verified churches represented. The totals always reconcile to the canonical statewide collection.</p>
 
       <section className="mt-14 border-t-2 border-foreground pt-8">
         <p className="eyebrow text-primary">Paired records</p>

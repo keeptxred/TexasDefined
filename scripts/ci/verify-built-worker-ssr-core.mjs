@@ -31,6 +31,11 @@ const logPath = `${artifactDir}/built-worker-ssr-smoke.log`;
 const wranglerReadyMarker = `Ready on ${origin}`;
 
 const smokeTargets = [
+  { path: '/explore/painted-churches/people', requiredText: 'Artists, architects, restorers and researchers.', label: 'Painted Church people hub' },
+  { path: '/explore/painted-churches/people/gottfried-flury', requiredText: 'Godfrey Flury Collection, 1887–1981', label: 'Lazy Flury authority remains visible on SSR' },
+  { path: '/explore/painted-churches/techniques', requiredText: 'How Texas Painted Churches Were Painted', label: 'Painted Church technique hub' },
+  { path: '/explore/painted-churches/techniques/stenciling', requiredText: 'https://texasdefined.com/explore/painted-churches/techniques/stenciling', label: 'Technique self canonical' },
+  { path: '/explore/painted-churches/then-and-now', requiredText: 'Coverage accounting:', label: 'Archival and current photo coverage remains visible' },
   { path: '/fishing/lakes/lake-conroe/camping', requiredText: 'data-conroe-camping-isolated="true"', label: 'Root-detached Lake Conroe campground SSR bypasses heavyweight fishing parent loaders' },
   { path: '/fishing/lakes/lake-conroe/camping', requiredText: 'Stubblefield', label: 'Lake Conroe source-backed primitive campground text survives isolated SSR' },
   { path: '/fishing/lakes/lake-conroe/camping', requiredText: 'https://texasdefined.com/fishing/lakes/lake-conroe/camping', label: 'Root-detached camping SSR retains self canonical and structured URL' },
