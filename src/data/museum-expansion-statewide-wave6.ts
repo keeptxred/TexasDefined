@@ -136,10 +136,10 @@ export const statewideMuseumExpansionWave6Destinations: Destination[] = [
     highlights: ["Wilbarger County history", "Waggoner Ranch gallery", "History and science collections", "Art and wildlife exhibits"],
     body: [
       "The Red River Valley Museum is unusually broad for a regional institution. Its galleries move from prehistoric and natural-science material into Wilbarger County history, ranching, wildlife and art, giving visitors multiple ways to understand the North Texas landscape and the people who used it.",
-      "The Waggoner Gallery is especially important to regional authority because it interprets one of Texas's best-known ranching operations close to the territory where that history unfolded. Other collections extend the museum beyond ranching into community and scientific subjects.",
+      "Start with the Waggoner Gallery if ranching history and art are your priorities. The gallery interprets the Waggoner Ranch and Electra Waggoner Biggs’s work; other galleries connect the ranching story to community history, science and wildlife. Check which spaces are open during renovations.",
       "Pair the museum with downtown Vernon’s courthouse and murals, or make a separate drive to the Doan’s Crossing marker north of town. Together these stops explain why the Red River country became a cattle-trail and railroad crossroads."
     ],
-    bodyReferences: { 2: [{ label: "Vernon city guide", href: "/city/vernon" }, { label: "Wilbarger County", href: "/county/wilbarger" }] },
+    bodyReferences: { 0: [{ label: "Museum galleries", href: "https://www.rrvmuseum.org/exhibits-home" }], 1: [{ label: "Waggoner Gallery", href: "https://www.rrvmuseum.org/the-waggoner-gallery" }, { label: "Current visitor information", href: "https://www.rrvmuseum.org/visitor-information" }], 2: [{ label: "Vernon city guide", href: "/city/vernon" }, { label: "Wilbarger County", href: "/county/wilbarger" }] },
     officialUrl: "https://www.rrvmuseum.org/visitor-information",
     managingAuthority: "Red River Valley Museum",
     address: "4600 College Dr, Vernon, TX 76384",

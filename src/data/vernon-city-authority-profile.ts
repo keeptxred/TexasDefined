@@ -244,6 +244,68 @@ export const vernonCityAuthorityProfile: CityAuthorityProfile = {
           "href": "https://www.vernontx.gov"
         }
       ]
+    },
+    {
+      "title": "Set up water, sewer and trash in Vernon",
+      "summary": "For an address served by the city, start with Utility Billing at City Hall, 1725 Wilbarger Street (940-552-2581). The city describes an in-person new-service process; existing customers may request a transfer by phone. Vernon draws its municipal water from the Seymour Aquifer. Confirm the service boundary, current rates and required documents directly before moving. A Vernon mailing address alone does not establish city utility service.",
+      "links": [
+        {
+          "label": "City Utility Billing",
+          "href": "https://www.vernontx.gov/151/Utility-Billing"
+        },
+        {
+          "label": "Establishing new municipal service",
+          "href": "https://www.vernontx.gov/152/Establishing-Service"
+        },
+        {
+          "label": "City Water Department and water supply",
+          "href": "https://www.vernontx.gov/139/Water-Department"
+        },
+        {
+          "label": "Research utilities by address",
+          "href": "/find-my-utilities"
+        }
+      ]
+    },
+    {
+      "title": "Schools and enrollment by residence",
+      "summary": "Vernon ISD lists its district office at 1713 Wilbarger Street (940-553-1900) and publishes enrollment and district-calendar resources. Some Wilbarger County properties are in Northside or Harrold ISD instead. Use the Texas Education Agency school-district map for an initial check, then ask the relevant district to confirm eligibility and campus assignment for the exact address.",
+      "links": [
+        {
+          "label": "Vernon ISD enrollment and district information",
+          "href": "https://www.vernonisd.org/"
+        },
+        {
+          "label": "Texas Education Agency school-district geography",
+          "href": "https://tea.texas.gov/families-and-students/school-district-locator/geographic-data"
+        },
+        {
+          "label": "Find a school district by address",
+          "href": "/find-my-school-district"
+        }
+      ]
+    },
+    {
+      "title": "Property, city limits and downtown building decisions",
+      "summary": "The city Planning and Zoning division handles zoning, platting, development and city flood-damage prevention. Consult the published zoning map and confirm the address with the division before leasing a downtown building or changing its use. The Wilbarger County Appraisal District handles valuation and exemptions; the County Tax Office collects bills for participating taxing units. Do not treat a city tax rate as the full tax bill for a property.",
+      "links": [
+        {
+          "label": "Vernon Planning and Zoning",
+          "href": "https://www.vernontx.gov/97/Planning-and-Zoning"
+        },
+        {
+          "label": "Wilbarger County Appraisal District",
+          "href": "https://www.wilbargerappraisal.org/"
+        },
+        {
+          "label": "County Tax Office",
+          "href": "https://wilbargertax.org/"
+        },
+        {
+          "label": "Wilbarger County guide",
+          "href": "/county/wilbarger"
+        }
+      ]
     }
   ],
   "editorial": {
@@ -284,6 +346,16 @@ export const vernonCityAuthorityProfile: CityAuthorityProfile = {
         "question": "Was Roy Orbison born in Vernon?",
         "answer": "Yes. Roy Orbison was born in Vernon, and the city commemorates him with a downtown mural at Main and Olive.",
         "href": "https://www.vernontx.gov/376/Vernon-Murals"
+      },
+      {
+        "question": "How do I start water and trash service in Vernon?",
+        "answer": "For city-served properties, new customers should contact Utility Billing at 1725 Wilbarger Street, 940-552-2581. The city publishes its service application requirements; confirm the provider for addresses outside city limits.",
+        "href": "https://www.vernontx.gov/152/Establishing-Service"
+      },
+      {
+        "question": "Where can I confirm the zoning of a property in Vernon?",
+        "answer": "Start with the city Planning and Zoning division and its zoning map. Confirm your specific parcel and intended use with the division rather than relying on a mailing address or a generic property listing.",
+        "href": "https://www.vernontx.gov/97/Planning-and-Zoning"
       }
     ]
   }
