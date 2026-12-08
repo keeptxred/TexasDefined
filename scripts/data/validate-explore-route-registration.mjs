@@ -2,6 +2,7 @@ import fs from 'node:fs';
 
 const routeTree = fs.readFileSync('src/routeTree.gen.ts', 'utf8');
 const exploreSearch = fs.readFileSync('src/routes/explore.search.tsx', 'utf8');
+const routeSearchValidation = fs.readFileSync('src/lib/route-search-validation.ts', 'utf8');
 const tripPlanner = fs.readFileSync('src/routes/explore.trip-planner.tsx', 'utf8');
 const tripPlannerLazy = fs.readFileSync('src/routes/explore.trip-planner.lazy.tsx', 'utf8');
 const failures = [];
@@ -52,8 +53,8 @@ for (const feature of [
   'component: ExploreSearchPage',
   'canonicalPath: "/explore/search"',
   'robots: "noindex, follow"',
-  'const text = z.string().optional().catch("").default("")',
-  'q: text, category: text, region: text, season: text, accessible: text, origin: text, radius: text',
+  'import { parseExploreSearch } from "@/lib/route-search-validation"',
+  'validateSearch: parseExploreSearch',
   'const { q, category, region, season, accessible } = Route.useSearch()',
   'const { origin, radius } = Route.useSearch()',
   '!category || destination.category === category',
@@ -83,6 +84,18 @@ for (const feature of [
   'to="/explore/trip-planner"',
 ]) {
   if (!exploreSearch.includes(feature)) failures.push(`Explore search filter contract missing: ${feature}.`);
+}
+
+// The lightweight parser must preserve the complete former string/default
+// contract; the canonical route-search parity test additionally exercises the
+// former Zod schema against it for valid, missing and malformed values.
+for (const feature of [
+  "const exploreKeys = ['q', 'category', 'region', 'season', 'accessible', 'origin', 'radius'] as const",
+  'assertSearchObject(input)',
+  "typeof input[key] === 'string' ? input[key] : ''",
+  'Object.fromEntries(exploreKeys.map(key => [key, text(key)]))',
+]) {
+  if (!routeSearchValidation.includes(feature)) failures.push(`Explore search filter validation contract missing: ${feature}.`);
 }
 
 if (!exploreSearch.includes('links: [canonicalLink(texasDefinedBrand, "/explore/search")]')) {
