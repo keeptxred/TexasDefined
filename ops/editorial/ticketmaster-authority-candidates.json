@@ -1,19 +1,22 @@
 {
-  "fetchedAt": "2026-12-06T19:21:17.307Z",
+  "fetchedAt": "2026-12-08T00:34:10.196Z",
   "candidates": [
     {
       "name": "Coca Cola Sips & Sounds Summer Festival",
       "city": "Austin",
       "dates": [
-        "2027-03-05"
+        "2027-03-05",
+        "2027-03-06"
       ],
       "venues": [
         "Auditorium Shores"
       ],
       "ticketmasterIds": [
+        "Z7r9jZ1AAA3ZJ",
         "Z7r9jZ1AAA3ZP"
       ],
       "officialTicketUrls": [
+        "https://www.ticketmaster.com/event/Z7r9jZ1AAA3ZJ",
         "https://www.ticketmaster.com/event/Z7r9jZ1AAA3ZP"
       ],
       "status": "requires-organizer-verification",
@@ -249,22 +252,49 @@
       "publicationAllowed": false
     },
     {
+      "name": "Houston Rodeo - Artist TBA (Christian)",
+      "city": "Houston",
+      "dates": [
+        "2027-03-07"
+      ],
+      "venues": [
+        "Reliant Stadium"
+      ],
+      "ticketmasterIds": [
+        "Z7r9jZ1AAZJjt"
+      ],
+      "officialTicketUrls": [
+        "https://www.ticketmaster.com/event/Z7r9jZ1AAZJjt"
+      ],
+      "status": "requires-organizer-verification",
+      "evidence": {
+        "organizerUrl": null,
+        "recurrenceVerified": false,
+        "currentScheduleVerified": false,
+        "imageRightsVerified": false
+      },
+      "publicationAllowed": false
+    },
+    {
       "name": "Houston Rodeo - Artist TBA (Country)",
       "city": "Houston",
       "dates": [
         "2027-03-02",
-        "2027-03-04"
+        "2027-03-04",
+        "2027-03-06"
       ],
       "venues": [
         "Reliant Stadium"
       ],
       "ticketmasterIds": [
         "Z7r9jZ1AAZJjP",
-        "Z7r9jZ1AAZJjV"
+        "Z7r9jZ1AAZJjV",
+        "Z7r9jZ1AAZJjy"
       ],
       "officialTicketUrls": [
         "https://www.ticketmaster.com/event/Z7r9jZ1AAZJjP",
-        "https://www.ticketmaster.com/event/Z7r9jZ1AAZJjV"
+        "https://www.ticketmaster.com/event/Z7r9jZ1AAZJjV",
+        "https://www.ticketmaster.com/event/Z7r9jZ1AAZJjy"
       ],
       "status": "requires-organizer-verification",
       "evidence": {
@@ -452,6 +482,30 @@
         "https://www.ticketmaster.com/event/Z7r9jZ1A7OYp7",
         "https://www.ticketmaster.com/event/Z7r9jZ1A7OYpA",
         "https://www.ticketmaster.com/event/Z7r9jZ1A7OprZ"
+      ],
+      "status": "requires-organizer-verification",
+      "evidence": {
+        "organizerUrl": null,
+        "recurrenceVerified": false,
+        "currentScheduleVerified": false,
+        "imageRightsVerified": false
+      },
+      "publicationAllowed": false
+    },
+    {
+      "name": "RIVER STATE MUSIC FESTIVAL FEATURING TIM MCGRAW AND MORE!",
+      "city": "San Marcos",
+      "dates": [
+        "2027-03-06"
+      ],
+      "venues": [
+        "UFCU Stadium"
+      ],
+      "ticketmasterIds": [
+        "Z7r9jZ1AAAUow"
+      ],
+      "officialTicketUrls": [
+        "https://www.ticketmaster.com/event/Z7r9jZ1AAAUow"
       ],
       "status": "requires-organizer-verification",
       "evidence": {
@@ -1170,7 +1224,6 @@
       "name": "South Pole Illuminated Festival  - McAllen Convention Center",
       "city": "McAllen",
       "dates": [
-        "2026-12-06",
         "2026-12-09",
         "2026-12-10",
         "2026-12-11",
@@ -1186,7 +1239,6 @@
         "McAllen Convention Center"
       ],
       "ticketmasterIds": [
-        "G5dIZ_pCQ0gbx",
         "G5dIZ_pR6SmVi",
         "G5dIZ_pR6YCVp",
         "G5dIZ_pR6mXVA",
@@ -1199,7 +1251,6 @@
         "G5dIZ_piaszZi"
       ],
       "officialTicketUrls": [
-        "https://www.ticketmaster.com/south-pole-illuminated-festival-2026-mcallen-mcallen-texas-12-06-2026/event/3A0065639A935622",
         "https://www.ticketmaster.com/south-pole-illuminated-festival-2026-mcallen-mcallen-texas-12-09-2026/event/3A00656BC7BBED05",
         "https://www.ticketmaster.com/south-pole-illuminated-festival-2026-mcallen-mcallen-texas-12-10-2026/event/3A00656BC7C0ED16",
         "https://www.ticketmaster.com/south-pole-illuminated-festival-2026-mcallen-mcallen-texas-12-11-2026/event/3A00656BC7C5ED1B",
@@ -1248,7 +1299,6 @@
       "name": "Stockyards Championship Rodeo",
       "city": "Fort Worth",
       "dates": [
-        "2026-12-06",
         "2026-12-11",
         "2026-12-12",
         "2026-12-13",
@@ -1279,7 +1329,9 @@
         "2027-02-26",
         "2027-02-27",
         "2027-02-28",
-        "2027-03-05"
+        "2027-03-05",
+        "2027-03-06",
+        "2027-03-07"
       ],
       "venues": [
         "Cowtown Coliseum"
@@ -1290,8 +1342,8 @@
         "Z7r9jZ1A7OYpa",
         "Z7r9jZ1A7OpPY",
         "Z7r9jZ1A7OpPs",
-        "Z7r9jZ1A7OpPt",
         "Z7r9jZ1AA7-F-",
+        "Z7r9jZ1AA7-F0",
         "Z7r9jZ1AA7-F4",
         "Z7r9jZ1AA7-F6",
         "Z7r9jZ1AA7-F9",
@@ -1313,12 +1365,14 @@
         "Z7r9jZ1AA7KQb",
         "Z7r9jZ1AA7KQp",
         "Z7r9jZ1AA7Kj6",
+        "Z7r9jZ1AA7Kj7",
         "Z7r9jZ1AA7KjA",
         "Z7r9jZ1AA7KjF",
         "Z7r9jZ1AA7KjZ",
         "Z7r9jZ1AA7Kje",
         "Z7r9jZ1AA7Kjk",
         "Z7r9jZ1AA7Kjv",
+        "Z7r9jZ1AA7KqJ",
         "Z7r9jZ1AA7KqP",
         "Z7r9jZ1AAAfbY",
         "Z7r9jZ1AAAfbt",
@@ -1331,8 +1385,8 @@
         "https://www.ticketmaster.com/event/Z7r9jZ1A7OYpa",
         "https://www.ticketmaster.com/event/Z7r9jZ1A7OpPY",
         "https://www.ticketmaster.com/event/Z7r9jZ1A7OpPs",
-        "https://www.ticketmaster.com/event/Z7r9jZ1A7OpPt",
         "https://www.ticketmaster.com/event/Z7r9jZ1AA7-F-",
+        "https://www.ticketmaster.com/event/Z7r9jZ1AA7-F0",
         "https://www.ticketmaster.com/event/Z7r9jZ1AA7-F4",
         "https://www.ticketmaster.com/event/Z7r9jZ1AA7-F6",
         "https://www.ticketmaster.com/event/Z7r9jZ1AA7-F9",
@@ -1354,12 +1408,14 @@
         "https://www.ticketmaster.com/event/Z7r9jZ1AA7KQb",
         "https://www.ticketmaster.com/event/Z7r9jZ1AA7KQp",
         "https://www.ticketmaster.com/event/Z7r9jZ1AA7Kj6",
+        "https://www.ticketmaster.com/event/Z7r9jZ1AA7Kj7",
         "https://www.ticketmaster.com/event/Z7r9jZ1AA7KjA",
         "https://www.ticketmaster.com/event/Z7r9jZ1AA7KjF",
         "https://www.ticketmaster.com/event/Z7r9jZ1AA7KjZ",
         "https://www.ticketmaster.com/event/Z7r9jZ1AA7Kje",
         "https://www.ticketmaster.com/event/Z7r9jZ1AA7Kjk",
         "https://www.ticketmaster.com/event/Z7r9jZ1AA7Kjv",
+        "https://www.ticketmaster.com/event/Z7r9jZ1AA7KqJ",
         "https://www.ticketmaster.com/event/Z7r9jZ1AA7KqP",
         "https://www.ticketmaster.com/event/Z7r9jZ1AAAfbY",
         "https://www.ticketmaster.com/event/Z7r9jZ1AAAfbt",

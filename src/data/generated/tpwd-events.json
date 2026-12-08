@@ -1,37 +1,7 @@
 {
-  "generatedAt": "2026-12-06T19:21:17.257Z",
+  "generatedAt": "2026-12-08T00:34:10.142Z",
   "sourceUrl": "https://tpwd.texas.gov/calendar",
   "events": [
-    {
-      "title": "Electric Tram Tour",
-      "startDate": "2026-12-06",
-      "parkKey": "estero-llano-grande",
-      "officialUrl": "https://tpwd.texas.gov/calendar/estero-llano-grande/electric-tram-tour/2026-12-06"
-    },
-    {
-      "title": "Nature Prints Cardmaking",
-      "startDate": "2026-12-06",
-      "parkKey": "franklin-mountains",
-      "officialUrl": "https://tpwd.texas.gov/calendar/franklin-mountains/deck-the-halls-prints/2026-12-06"
-    },
-    {
-      "title": "Spectacular Snakes!",
-      "startDate": "2026-12-06",
-      "parkKey": "brazos-bend",
-      "officialUrl": "https://tpwd.texas.gov/calendar/brazos-bend/spectacular-snakes_12-06-26/2026-12-06"
-    },
-    {
-      "title": "Weekend Bird Walks",
-      "startDate": "2026-12-06",
-      "parkKey": "lake-corpus-christi",
-      "officialUrl": "https://tpwd.texas.gov/calendar/lake-corpus-christi/november-2026/weekend-bird-walks/2026-12-06"
-    },
-    {
-      "title": "Slough Trail Hike",
-      "startDate": "2026-12-07",
-      "parkKey": "martin-dies-jr",
-      "officialUrl": "https://tpwd.texas.gov/calendar/martin-dies-jr/mdjsp-a-history-lesson-2/2026-12-07"
-    },
     {
       "title": "FULL Homeschool: Old School Ink Making",
       "startDate": "2026-12-08",
@@ -3201,6 +3171,12 @@
       "officialUrl": "https://tpwd.texas.gov/calendar/mustang-island/first-day-hike-at-first-light/2027-01-01"
     },
     {
+      "title": "First Day Hike at Possum Kingdom State Park",
+      "startDate": "2027-01-01",
+      "parkKey": "events",
+      "officialUrl": "https://tpwd.texas.gov/calendar/events/first-day-hike-at-possum-kingdom-state-park/2027-01-01"
+    },
+    {
       "title": "First Day Hike Chinati Mountains State Natural Area",
       "startDate": "2027-01-01",
       "parkKey": "fort-leaton",
@@ -5005,6 +4981,12 @@
       "startDate": "2027-03-06",
       "parkKey": "lake-brownwood",
       "officialUrl": "https://tpwd.texas.gov/calendar/lake-brownwood/star-party-13/2027-03-06"
+    },
+    {
+      "title": "All About Us: a Guided Hike",
+      "startDate": "2027-03-07",
+      "parkKey": "brazos-bend",
+      "officialUrl": "https://tpwd.texas.gov/calendar/brazos-bend/all-about-us_11-28-26/2027-03-07"
     }
   ]
 }
