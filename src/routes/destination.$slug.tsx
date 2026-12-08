@@ -16,6 +16,7 @@ import { AutoEntityLinks } from "@/components/content/AutoEntityLinks";
 import { AnswerSummary } from "@/components/content/AnswerSummary";
 import { isHoustonBotanicRecyclingOfferActive } from "@/lib/houston-botanic-recycles";
 import { verifiedReviewedAttractionGalleryRights } from "@/lib/reviewed-attraction-gallery-rights";
+import { reviewedBroadcastArchiveRights } from "@/data/broadcast-museum-archive";
 import { ArticleCard } from "@/components/editorial/ArticleCard";
 import { DestinationCard } from "@/components/editorial/DestinationCard";
 import { MuseumDossierContent } from "@/components/editorial/MuseumDossierContent";
@@ -348,9 +349,10 @@ const indexable = audit.readyForIndexing && (isPrimaryTripPlannerDestination(des
     const broadcastArchiveImages = destination.slug === "texas-broadcast-museum-kilgore" ? (destination.gallery ?? []).flatMap((item, index) => {
       const duMont = item.sourceUrl === "https://commons.wikimedia.org/wiki/File:DuMont_Telecruiser_-_Early_TV_production_truck.jpg" && item.image.src.includes("DuMont_Telecruiser");
       const annex = item.sourceUrl === "https://commons.wikimedia.org/wiki/File:Kilgore,_TX,_News_Herald_building_IMG_5919.JPG" && item.image.src.includes("News_Herald_building");
-      if (!duMont && !annex) return [];
+      const reviewed = reviewedBroadcastArchiveRights(item);
+      if (!duMont && !annex && !reviewed) return [];
       const assetUrl = absoluteUrl(texasDefinedBrand, item.image.src);
-      return [{ "@type": "ImageObject", "@id": `${url}#archive-image-${index + 1}`, url: assetUrl, contentUrl: assetUrl, caption: item.caption, width: item.image.width, height: item.image.height, creditText: item.image.credit, creator: duMont ? { "@type": "Organization", name: "Grant Pulley and Hardware Co." } : { "@type": "Person", name: "Billy Hathorn" }, license: duMont ? item.sourceUrl : "https://creativecommons.org/licenses/by-sa/3.0/", acquireLicensePage: item.sourceUrl }];
+      return [{ "@type": "ImageObject", "@id": `${url}#archive-image-${index + 1}`, url: assetUrl, contentUrl: assetUrl, caption: item.caption, width: item.image.width, height: item.image.height, creditText: item.image.credit, ...(reviewed ? (reviewed.creator ? { creator: reviewed.creator } : {}) : { creator: duMont ? { "@type": "Organization", name: "Grant Pulley and Hardware Co." } : { "@type": "Person", name: "Billy Hathorn" } }), license: reviewed?.license ?? (duMont ? item.sourceUrl : "https://creativecommons.org/licenses/by-sa/3.0/"), acquireLicensePage: item.sourceUrl }];
     }) : [];
     // Source-review date and substantive page modification are distinct events.
     // The reviewed Comanche museum record can retain an older source-check date
@@ -801,12 +803,20 @@ function DestinationPage() {
               {destination.gallery.filter((_, index) => !isHotelPasoDelNorte || index > 0).map((item) => {
                 const palestineGallery = destination.slug === "palestine" ? reviewedPalestineRailroadImage(item.image.src, "(min-width: 1024px) 550px, (min-width: 640px) 45vw, calc(100vw - 32px)") : undefined;
                 const responsiveGallery = reviewedAustinImage(destination.slug, item.image.src, "gallery") ?? palestineGallery;
+                const broadcastRights = destination.slug === "texas-broadcast-museum-kilgore" ? reviewedBroadcastArchiveRights(item) : undefined;
                 return <figure key={item.image.src} className="min-w-0 overflow-hidden border border-border">
                   <img src={responsiveGallery?.src ?? editorialImageSrc(item.image.src)} srcSet={responsiveGallery?.srcSet} sizes={responsiveGallery?.sizes} alt={item.image.alt} width={palestineGallery?.width ?? item.image.width} height={palestineGallery?.height ?? item.image.height} loading="lazy" decoding="async" className="aspect-[4/3] w-full bg-surface object-contain" onError={(event) => { if (responsiveGallery) event.currentTarget.removeAttribute("srcset"); recoverOrHideImage(event.currentTarget, responsiveGallery ? { src: editorialImageSrc(item.image.src), alt: item.image.alt } : undefined); }} />
                   <figcaption className="space-y-2 p-4 text-sm leading-6">
                     <p>{item.caption}</p>
                     {destination.slug === "texas-broadcast-museum-kilgore" && item.sourceUrl.includes("News_Herald") && <p className="text-xs"><a href="https://cityofkilgore.civicweb.net/document/19830/Main%20Street%20Advisory%20Board%20Application%20-Chuck%20Conr.pdf?handle=B9C48B07FBFC45148F1501111F5F6C1A#page=4" target="_blank" rel="noopener noreferrer" className="text-primary underline">City of Kilgore — storage annex identification</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer" className="text-primary underline">CC BY-SA 3.0 license</a></p>}
-                    {(isReviewedAttraction || destination.slug === "mount-bonnell") && verifiedReviewedAttractionGalleryRights(item.sourceUrl) ? (
+                    {broadcastRights ? (
+                      <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-primary">
+                        <span>{item.image.credit}</span>
+                        <a href={item.sourceUrl} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">Original image and reuse terms</a>
+                        <a href={broadcastRights.license} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">{broadcastRights.licenseLabel}</a>
+                        {broadcastRights.catalog && <a href={broadcastRights.catalog} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">Library of Congress catalog</a>}
+                      </div>
+                    ) : (isReviewedAttraction || destination.slug === "mount-bonnell") && verifiedReviewedAttractionGalleryRights(item.sourceUrl) ? (
                       <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-primary">
                         <span>Photo: {verifiedReviewedAttractionGalleryRights(item.sourceUrl)!.creator} · resized for web</span>
                         <a href={item.sourceUrl} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">Original image</a>
