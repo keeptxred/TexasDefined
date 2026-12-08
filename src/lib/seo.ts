@@ -755,6 +755,27 @@ const TEXASDEFINED_GSC_SSR_OVERRIDES: Record<string, TechnicalSeoOverride> = imp
 } : {};
 
 
+// Dec 8 scoped GSC cohort: complete search descriptions without changing titles or index policy.
+const TEXASDEFINED_GSC_RECOVERY_DESCRIPTIONS: Record<string, string> = import.meta.env.SSR ? {
+  "/article/texas-household-pests-guide": "Identify common Texas household pests, reduce conditions that attract them, and know when to contact a licensed pest-control professional.",
+  "/state-park/big-bend-ranch-state-park": "Plan a Big Bend Ranch State Park trip with rugged desert roads, trails, Rio Grande access, remote camping and practical safety guidance.",
+  "/tax-office/angelina-tax-office": "Find Angelina County appraisal and property-tax resources: property search, exemptions, protests, payment offices and tax-rate information.",
+  "/destination/coleman": "Explore Coleman, Texas, with its historic downtown, county courthouse, regional heritage and practical travel ideas for west-central Texas.",
+  "/article/adopting-a-dog-in-texas": "Plan a Texas dog adoption with shelter research, household matching, rabies requirements and practical preparation for bringing a dog home.",
+  "/destination/whirlyball-hurst": "Explore WhirlyBall Hurst, a Tarrant County indoor team game combining bumper-style vehicles, scoops and ball play. Check venue details before visiting.",
+  "/destination/buffalo-lake-national-wildlife-refuge": "Explore Buffalo Lake National Wildlife Refuge near Umbarger, a largely dry former reservoir with High Plains grassland and wildlife-viewing opportunities.",
+  "/destination/copper-breaks-state-park-rv-area": "Plan RV camping at Copper Breaks State Park's Comanche Camping Area, with water and electric sites, trails and reservation guidance.",
+  "/article/taking-your-dog-to-texas-state-parks": "Plan a dog-friendly Texas state park trip with park-specific pet rules, leash requirements, trail access and heat and water precautions.",
+  "/destination/mineola": "Explore Mineola, Texas, with a historic railroad downtown, Wood County heritage and the city's nature preserve along the Sabine River.",
+  "/destination/fannin-battleground": "Explore Fannin Battleground in Goliad County, the landscape of the 1836 Battle of Coleto, with Texas Revolution history and visitor guidance.",
+  "/article/texas-lighthouses-complete-guide": "Explore Texas Gulf Coast lighthouses, surviving towers, lost lights, maritime history and the visitor access available at each site.",
+  "/destination/south-padre-island-sandcastle-trail": "Follow South Padre Island's sandcastle trail, with public sand sculptures and practical island trip-planning guidance.",
+  "/texas-property-tax-estimator": "Estimate Texas property taxes using reported county, city, school and special-district rates. Select only rates that apply to your parcel.",
+  "/texas-v/missouri": "Compare Texas and Missouri on state income taxes, housing, jobs, climate, transportation and local living costs with official sources.",
+  "/destination/houston-botanic-garden": "Plan a Houston Botanic Garden visit near Sims Bayou, with plant collections, coastal prairie, wetlands and official visitor information.",
+  "/destination/big-boggy-national-wildlife-refuge": "Big Boggy National Wildlife Refuge is closed to general public recreation. Check federal rules for limited seasonal waterfowl hunting and creek fishing.",
+} : {};
+
 type DiscoverImageOverride = {
   src: string;
   type: string;
@@ -814,7 +835,10 @@ export function buildMeta(brand: BrandConfig, page: PageSeo) {
     ? TEXASDEFINED_GSC_SSR_OVERRIDES[page.canonicalPath] ?? TEXASDEFINED_THANKSGIVING_SEO_OVERRIDES[page.canonicalPath] ?? TEXASDEFINED_TECHNICAL_SEO_OVERRIDES[page.canonicalPath]
     : undefined;
   const rawTitle = technicalOverride?.title ?? page.title;
-  const rawDescription = technicalOverride?.description ?? page.description;
+  const recoveryDescription = brand.identity.id === "texasdefined" && page.canonicalPath
+    ? TEXASDEFINED_GSC_RECOVERY_DESCRIPTIONS[page.canonicalPath]
+    : undefined;
+  const rawDescription = recoveryDescription ?? technicalOverride?.description ?? page.description;
   const governedSnippet = brand.identity.id === "texasdefined"
     ? resolveEventSnippet({
         canonicalPath: page.canonicalPath,
