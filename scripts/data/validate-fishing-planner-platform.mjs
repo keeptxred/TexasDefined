@@ -74,6 +74,12 @@ requireText(compareLazy, 'scope="col"', "lake comparison must expose semantic la
 requireText(compareLazy, 'scope="row"', "lake comparison must expose semantic fact row headers");
 requireText(server, "fullGuide: isCompleteFishingLakeSlug", "planner must distinguish full guides from basic lake profiles");
 requireText(server, "Boolean(relation.verifiedAt) && relation.sources.length > 0", "planner lake/species relationships must be verified and sourced");
+// TPWD Canyon Lake Angling Opportunities table, checked 2026-12-08.
+// Keep the shared comparison/lookup relationship and showcase fish card in agreement.
+const canyonShowcase = read("src/data/fishing/expanded-showcase-lakes-prototype.ts").split("const canyon:")[1]?.split("\nconst ")[0] || "";
+requireText(expandedLakeFixtures, 'id: "canyon-catfish", lakeId: "canyon-lake", speciesId: "catfish", prominence: "primary", quality: "excellent"', "Canyon Lake catfish grade must match TPWD");
+requireText(canyonShowcase, 'id: "catfish", name: "Catfish", prominence: "Primary target", quality: "Excellent"', "Canyon Lake showcase catfish grade must match comparison");
+
 requireText(server, ".filter((row) => row.targets.length > 0)", "planner must omit lakes without verified fish relationships");
 requireText(server, "verifiedListing: true", "planner guide inventory must enforce verified listings");
 requireText(server, "filter(isFishingRecordVerified)", "planner local inventory must enforce source verification");
