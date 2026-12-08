@@ -1,30 +1,12 @@
 {
-  "generatedAt": "2026-12-08T00:34:10.142Z",
+  "generatedAt": "2026-12-08T22:27:33.919Z",
   "sourceUrl": "https://tpwd.texas.gov/calendar",
   "events": [
-    {
-      "title": "FULL Homeschool: Old School Ink Making",
-      "startDate": "2026-12-08",
-      "parkKey": "lockhart",
-      "officialUrl": "https://tpwd.texas.gov/calendar/lockhart/expired-homeschool-events/copy9_of_homeschool-class-ancient-spear-throwing/2026-12-08"
-    },
     {
       "title": "Kids’ Golf Club",
       "startDate": "2026-12-08",
       "parkKey": "lockhart",
       "officialUrl": "https://tpwd.texas.gov/calendar/lockhart/not-my-programs/copy_of_kids2019-golf-club/2026-12-08"
-    },
-    {
-      "title": "Nature's Classroom Homeschool Program",
-      "startDate": "2026-12-08",
-      "parkKey": "davis-mountains",
-      "officialUrl": "https://tpwd.texas.gov/calendar/davis-mountains/home-school-program/2026-12-08"
-    },
-    {
-      "title": "Senior Stroll",
-      "startDate": "2026-12-08",
-      "parkKey": "lake-somerville-birch-creek",
-      "officialUrl": "https://tpwd.texas.gov/calendar/lake-somerville-birch-creek/senior-stroll-4/2026-12-08"
     },
     {
       "title": "Basic Fishing",
@@ -37,18 +19,6 @@
       "startDate": "2026-12-09",
       "parkKey": "guadalupe-river",
       "officialUrl": "https://tpwd.texas.gov/calendar/guadalupe-river/homeschool-classes-at-the-park/2026-12-09"
-    },
-    {
-      "title": "Homeschool: Old School Ink Making",
-      "startDate": "2026-12-09",
-      "parkKey": "lockhart",
-      "officialUrl": "https://tpwd.texas.gov/calendar/lockhart/expired-homeschool-events/copy10_of_homeschool-class-ancient-spear-throwing/2026-12-09"
-    },
-    {
-      "title": "Homeschool: Old School Ink Making",
-      "startDate": "2026-12-09",
-      "parkKey": "lockhart",
-      "officialUrl": "https://tpwd.texas.gov/calendar/lockhart/expired-homeschool-events/copy11_of_homeschool-class-ancient-spear-throwing/2026-12-09"
     },
     {
       "title": "Morning Nature Walk",
@@ -87,6 +57,12 @@
       "officialUrl": "https://tpwd.texas.gov/calendar/estero-llano-grande/bird-walk/2026-12-09"
     },
     {
+      "title": "Afternoon Bayfront Birding (Registration Required)",
+      "startDate": "2026-12-10",
+      "parkKey": "goose-island",
+      "officialUrl": "https://tpwd.texas.gov/calendar/goose-island/volunteer-birding-programs/afternoon-bayfront-birding-registration-required/2026-12-10"
+    },
+    {
       "title": "Astronomy with Buddy",
       "startDate": "2026-12-10",
       "parkKey": "south-llano-river",
@@ -103,12 +79,6 @@
       "startDate": "2026-12-10",
       "parkKey": "estero-llano-grande",
       "officialUrl": "https://tpwd.texas.gov/calendar/estero-llano-grande/electric-tram-tour/2026-12-10"
-    },
-    {
-      "title": "FULL Homeschool: Old School Ink Making",
-      "startDate": "2026-12-10",
-      "parkKey": "lockhart",
-      "officialUrl": "https://tpwd.texas.gov/calendar/lockhart/expired-homeschool-events/copy12_of_homeschool-class-ancient-spear-throwing/2026-12-10"
     },
     {
       "title": "Homeschool Classes at the Park",
@@ -169,6 +139,12 @@
       "startDate": "2026-12-11",
       "parkKey": "choke-canyon",
       "officialUrl": "https://tpwd.texas.gov/calendar/choke-canyon/art-in-the-park-1/2026-12-11"
+    },
+    {
+      "title": "Big Tree Birding (Registration Required)",
+      "startDate": "2026-12-11",
+      "parkKey": "goose-island",
+      "officialUrl": "https://tpwd.texas.gov/calendar/goose-island/volunteer-birding-programs/big-tree-birding-registration-required/2026-12-11"
     },
     {
       "title": "Birding 101 Hike",
@@ -403,12 +379,6 @@
       "startDate": "2026-12-12",
       "parkKey": "galveston-island",
       "officialUrl": "https://tpwd.texas.gov/calendar/galveston-island/basic-fishing/2026-12-12"
-    },
-    {
-      "title": "Bayfront Birding (Registration Required)",
-      "startDate": "2026-12-12",
-      "parkKey": "goose-island",
-      "officialUrl": "https://tpwd.texas.gov/calendar/goose-island/volunteer-birding-programs/bayfront-birding-registration-required/2026-12-12"
     },
     {
       "title": "Bean Mountain Loop Hike",
@@ -703,6 +673,12 @@
       "startDate": "2026-12-12",
       "parkKey": "goliad",
       "officialUrl": "https://tpwd.texas.gov/calendar/goliad/guided-history-tour-1/2026-12-12"
+    },
+    {
+      "title": "Morning Bayfront Birding (Registration Required)",
+      "startDate": "2026-12-12",
+      "parkKey": "goose-island",
+      "officialUrl": "https://tpwd.texas.gov/calendar/goose-island/volunteer-birding-programs/bayfront-birding-registration-required/2026-12-12"
     },
     {
       "title": "Music at the Indian Lodge",
@@ -1095,6 +1071,12 @@
       "officialUrl": "https://tpwd.texas.gov/calendar/estero-llano-grande/bird-walk/2026-12-16"
     },
     {
+      "title": "Afternoon Bayfront Birding (Registration Required)",
+      "startDate": "2026-12-17",
+      "parkKey": "goose-island",
+      "officialUrl": "https://tpwd.texas.gov/calendar/goose-island/volunteer-birding-programs/afternoon-bayfront-birding-registration-required/2026-12-17"
+    },
+    {
       "title": "Armadillo Antics",
       "startDate": "2026-12-17",
       "parkKey": "martin-dies-jr",
@@ -1177,6 +1159,12 @@
       "startDate": "2026-12-18",
       "parkKey": "choke-canyon",
       "officialUrl": "https://tpwd.texas.gov/calendar/choke-canyon/art-in-the-park-1/2026-12-18"
+    },
+    {
+      "title": "Big Tree Birding (Registration Required)",
+      "startDate": "2026-12-18",
+      "parkKey": "goose-island",
+      "officialUrl": "https://tpwd.texas.gov/calendar/goose-island/volunteer-birding-programs/big-tree-birding-registration-required/2026-12-18"
     },
     {
       "title": "Birding for Beginners Hike",
@@ -1405,12 +1393,6 @@
       "startDate": "2026-12-19",
       "parkKey": "sheldon-lake",
       "officialUrl": "https://tpwd.texas.gov/calendar/sheldon-lake/backyard-bass-36/2026-12-19"
-    },
-    {
-      "title": "Bayfront Birding (Registration Required)",
-      "startDate": "2026-12-19",
-      "parkKey": "goose-island",
-      "officialUrl": "https://tpwd.texas.gov/calendar/goose-island/volunteer-birding-programs/bayfront-birding-registration-required/2026-12-19"
     },
     {
       "title": "Bean Mountain Loop Hike",
@@ -1675,6 +1657,12 @@
       "startDate": "2026-12-19",
       "parkKey": "goliad",
       "officialUrl": "https://tpwd.texas.gov/calendar/goliad/guided-history-tour-1/2026-12-19"
+    },
+    {
+      "title": "Morning Bayfront Birding (Registration Required)",
+      "startDate": "2026-12-19",
+      "parkKey": "goose-island",
+      "officialUrl": "https://tpwd.texas.gov/calendar/goose-island/volunteer-birding-programs/bayfront-birding-registration-required/2026-12-19"
     },
     {
       "title": "Mr. and Mrs. Claws",
@@ -2133,6 +2121,12 @@
       "officialUrl": "https://tpwd.texas.gov/calendar/lake-corpus-christi/december-2026/rein-deer-drawing-class/2026-12-24"
     },
     {
+      "title": "Afternoon Bayfront Birding (Registration Required)",
+      "startDate": "2026-12-24",
+      "parkKey": "goose-island",
+      "officialUrl": "https://tpwd.texas.gov/calendar/goose-island/volunteer-birding-programs/afternoon-bayfront-birding-registration-required/2026-12-24"
+    },
+    {
       "title": "Dutch Oven Cookies & Cowboy Coffee",
       "startDate": "2026-12-24",
       "parkKey": "enchanted-rock",
@@ -2155,6 +2149,12 @@
       "startDate": "2026-12-25",
       "parkKey": "brazos-bend",
       "officialUrl": "https://tpwd.texas.gov/calendar/brazos-bend/bark-ranger-hike_09-16-26/2026-12-25"
+    },
+    {
+      "title": "Big Tree Birding (Registration Required)",
+      "startDate": "2026-12-25",
+      "parkKey": "goose-island",
+      "officialUrl": "https://tpwd.texas.gov/calendar/goose-island/volunteer-birding-programs/big-tree-birding-registration-required/2026-12-25"
     },
     {
       "title": "Christmas Bird Bingo",
@@ -2673,6 +2673,12 @@
       "officialUrl": "https://tpwd.texas.gov/calendar/estero-llano-grande/bird-walk/2026-12-30"
     },
     {
+      "title": "Afternoon Bayfront Birding (Registration Required)",
+      "startDate": "2026-12-31",
+      "parkKey": "goose-island",
+      "officialUrl": "https://tpwd.texas.gov/calendar/goose-island/volunteer-birding-programs/afternoon-bayfront-birding-registration-required/2026-12-31"
+    },
+    {
       "title": "Armadillo Antics",
       "startDate": "2026-12-31",
       "parkKey": "martin-dies-jr",
@@ -2957,6 +2963,12 @@
     {
       "title": "First Day Hike",
       "startDate": "2027-01-01",
+      "parkKey": "goliad",
+      "officialUrl": "https://tpwd.texas.gov/calendar/goliad/first-day-hike-1/2027-01-01"
+    },
+    {
+      "title": "First Day Hike",
+      "startDate": "2027-01-01",
       "parkKey": "palmetto",
       "officialUrl": "https://tpwd.texas.gov/calendar/palmetto/first-day-hike/2027-01-01"
     },
@@ -3175,12 +3187,6 @@
       "startDate": "2027-01-01",
       "parkKey": "events",
       "officialUrl": "https://tpwd.texas.gov/calendar/events/first-day-hike-at-possum-kingdom-state-park/2027-01-01"
-    },
-    {
-      "title": "First Day Hike Chinati Mountains State Natural Area",
-      "startDate": "2027-01-01",
-      "parkKey": "fort-leaton",
-      "officialUrl": "https://tpwd.texas.gov/calendar/fort-leaton/recreating-in-remote-places-guided-hike/2027-01-01"
     },
     {
       "title": "First Day Hike Events",
@@ -3501,6 +3507,12 @@
       "officialUrl": "https://tpwd.texas.gov/calendar/balmorhea/first-day-polar-plunge/2027-01-01"
     },
     {
+      "title": "First Day Self-Guided Hike",
+      "startDate": "2027-01-01",
+      "parkKey": "lake-tawakoni",
+      "officialUrl": "https://tpwd.texas.gov/calendar/lake-tawakoni/first-day-self-guided-hike-1/2027-01-01"
+    },
+    {
       "title": "First Day Self-guided Hike, Bike and/or Ride!",
       "startDate": "2027-01-01",
       "parkKey": "cooper-lake-south-sulphur",
@@ -3687,6 +3699,12 @@
       "officialUrl": "https://tpwd.texas.gov/calendar/dinosaur-valley/self-ie-guided-first-day-hike/2027-01-01"
     },
     {
+      "title": "Self(ie) Guided First Day Hike",
+      "startDate": "2027-01-01",
+      "parkKey": "palo-pinto-mountains",
+      "officialUrl": "https://tpwd.texas.gov/calendar/palo-pinto-mountains/2027/programs-more-than-a-month-out/self-ie-guided-first-day-hike/2027-01-01"
+    },
+    {
       "title": "Self(ie) Guided First Day Hikes",
       "startDate": "2027-01-01",
       "parkKey": "eisenhower",
@@ -3819,6 +3837,24 @@
       "officialUrl": "https://tpwd.texas.gov/calendar/inks-lake/fy-27/january/christmas-bird-count-feeder-survey/2027-01-04"
     },
     {
+      "title": "Homeschool Class: Old School Ink Making",
+      "startDate": "2027-01-05",
+      "parkKey": "lockhart",
+      "officialUrl": "https://tpwd.texas.gov/calendar/lockhart/expired-homeschool-events/copy13_of_homeschool-class-ancient-spear-throwing/2027-01-05"
+    },
+    {
+      "title": "Homeschool Class: Old School Ink Making",
+      "startDate": "2027-01-06",
+      "parkKey": "lockhart",
+      "officialUrl": "https://tpwd.texas.gov/calendar/lockhart/expired-homeschool-events/copy14_of_homeschool-class-ancient-spear-throwing/2027-01-06"
+    },
+    {
+      "title": "Homeschool Class: Old School Ink Making",
+      "startDate": "2027-01-06",
+      "parkKey": "lockhart",
+      "officialUrl": "https://tpwd.texas.gov/calendar/lockhart/expired-homeschool-events/copy15_of_homeschool-class-ancient-spear-throwing/2027-01-06"
+    },
+    {
       "title": "Morning Nature Walk",
       "startDate": "2027-01-06",
       "parkKey": "davis-mountains",
@@ -3831,6 +3867,12 @@
       "officialUrl": "https://tpwd.texas.gov/calendar/goose-island/whooper-walk-registration-required/2027-01-06"
     },
     {
+      "title": "Afternoon Bayfront Birding (Registration Required)",
+      "startDate": "2027-01-07",
+      "parkKey": "goose-island",
+      "officialUrl": "https://tpwd.texas.gov/calendar/goose-island/volunteer-birding-programs/afternoon-bayfront-birding-registration-required/2027-01-07"
+    },
+    {
       "title": "Astronomy with Buddy",
       "startDate": "2027-01-07",
       "parkKey": "south-llano-river",
@@ -3841,6 +3883,12 @@
       "startDate": "2027-01-07",
       "parkKey": "davis-mountains",
       "officialUrl": "https://tpwd.texas.gov/calendar/davis-mountains/coffee-with-the-superintendents/2027-01-07"
+    },
+    {
+      "title": "Homeschool Class: Old School Ink Making",
+      "startDate": "2027-01-07",
+      "parkKey": "lockhart",
+      "officialUrl": "https://tpwd.texas.gov/calendar/lockhart/expired-homeschool-events/copy16_of_homeschool-class-ancient-spear-throwing/2027-01-07"
     },
     {
       "title": "Miles of Stars",
@@ -3871,6 +3919,12 @@
       "startDate": "2027-01-08",
       "parkKey": "lake-somerville-birch-creek",
       "officialUrl": "https://tpwd.texas.gov/calendar/lake-somerville-birch-creek/bald-in-the-u-s-a-4/2027-01-08"
+    },
+    {
+      "title": "Big Tree Birding (Registration Required)",
+      "startDate": "2027-01-08",
+      "parkKey": "goose-island",
+      "officialUrl": "https://tpwd.texas.gov/calendar/goose-island/volunteer-birding-programs/big-tree-birding-registration-required/2027-01-08"
     },
     {
       "title": "Bird Walk",
@@ -4065,10 +4119,22 @@
       "officialUrl": "https://tpwd.texas.gov/calendar/goose-island/whooper-walk-registration-required/2027-01-13"
     },
     {
+      "title": "Afternoon Bayfront Birding (Registration Required)",
+      "startDate": "2027-01-14",
+      "parkKey": "goose-island",
+      "officialUrl": "https://tpwd.texas.gov/calendar/goose-island/volunteer-birding-programs/afternoon-bayfront-birding-registration-required/2027-01-14"
+    },
+    {
       "title": "Miles of Stars",
       "startDate": "2027-01-14",
       "parkKey": "davis-mountains",
       "officialUrl": "https://tpwd.texas.gov/calendar/davis-mountains/miles-of-stars/2027-01-14"
+    },
+    {
+      "title": "Big Tree Birding (Registration Required)",
+      "startDate": "2027-01-15",
+      "parkKey": "goose-island",
+      "officialUrl": "https://tpwd.texas.gov/calendar/goose-island/volunteer-birding-programs/big-tree-birding-registration-required/2027-01-15"
     },
     {
       "title": "Bird Walk",
@@ -4221,6 +4287,12 @@
       "officialUrl": "https://tpwd.texas.gov/calendar/goose-island/whooper-walk-registration-required/2027-01-20"
     },
     {
+      "title": "Afternoon Bayfront Birding (Registration Required)",
+      "startDate": "2027-01-21",
+      "parkKey": "goose-island",
+      "officialUrl": "https://tpwd.texas.gov/calendar/goose-island/volunteer-birding-programs/afternoon-bayfront-birding-registration-required/2027-01-21"
+    },
+    {
       "title": "Log in and Learn",
       "startDate": "2027-01-21",
       "parkKey": "caprock-canyons",
@@ -4231,6 +4303,12 @@
       "startDate": "2027-01-21",
       "parkKey": "lake-somerville-birch-creek",
       "officialUrl": "https://tpwd.texas.gov/calendar/lake-somerville-birch-creek/tiny-trailblazers-4/2027-01-21"
+    },
+    {
+      "title": "Big Tree Birding (Registration Required)",
+      "startDate": "2027-01-22",
+      "parkKey": "goose-island",
+      "officialUrl": "https://tpwd.texas.gov/calendar/goose-island/volunteer-birding-programs/big-tree-birding-registration-required/2027-01-22"
     },
     {
       "title": "Fishing with a Ranger",
@@ -4389,6 +4467,18 @@
       "officialUrl": "https://tpwd.texas.gov/calendar/goose-island/whooper-walk-registration-required/2027-01-27"
     },
     {
+      "title": "Afternoon Bayfront Birding (Registration Required)",
+      "startDate": "2027-01-28",
+      "parkKey": "goose-island",
+      "officialUrl": "https://tpwd.texas.gov/calendar/goose-island/volunteer-birding-programs/afternoon-bayfront-birding-registration-required/2027-01-28"
+    },
+    {
+      "title": "Big Tree Birding (Registration Required)",
+      "startDate": "2027-01-29",
+      "parkKey": "goose-island",
+      "officialUrl": "https://tpwd.texas.gov/calendar/goose-island/volunteer-birding-programs/big-tree-birding-registration-required/2027-01-29"
+    },
+    {
       "title": "Guided Geology Hike",
       "startDate": "2027-01-29",
       "parkKey": "caprock-canyons",
@@ -4515,10 +4605,28 @@
       "officialUrl": "https://tpwd.texas.gov/calendar/hueco-tanks/pictograph-1-tour/2027-02-01"
     },
     {
+      "title": "Homeschool Class: Geocaching",
+      "startDate": "2027-02-02",
+      "parkKey": "lockhart",
+      "officialUrl": "https://tpwd.texas.gov/calendar/lockhart/expired-homeschool-events/copy_of_homeschool-geocaching/2027-02-02"
+    },
+    {
       "title": "Nature's Classroom Homeschool Program",
       "startDate": "2027-02-02",
       "parkKey": "davis-mountains",
       "officialUrl": "https://tpwd.texas.gov/calendar/davis-mountains/home-school-program/2027-02-02"
+    },
+    {
+      "title": "Homeschool Class: Geocaching",
+      "startDate": "2027-02-03",
+      "parkKey": "lockhart",
+      "officialUrl": "https://tpwd.texas.gov/calendar/lockhart/expired-homeschool-events/copy2_of_homeschool-geocaching/2027-02-03"
+    },
+    {
+      "title": "Homeschool Class: Geocaching",
+      "startDate": "2027-02-03",
+      "parkKey": "lockhart",
+      "officialUrl": "https://tpwd.texas.gov/calendar/lockhart/expired-homeschool-events/copy3_of_homeschool-geocaching/2027-02-03"
     },
     {
       "title": "Whooper Walk (Registration Required)",
@@ -4533,10 +4641,22 @@
       "officialUrl": "https://tpwd.texas.gov/calendar/davis-mountains/coffee-with-the-superintendents/2027-02-04"
     },
     {
+      "title": "Homeschool Class: Geocaching",
+      "startDate": "2027-02-04",
+      "parkKey": "lockhart",
+      "officialUrl": "https://tpwd.texas.gov/calendar/lockhart/expired-homeschool-events/copy4_of_homeschool-geocaching/2027-02-04"
+    },
+    {
       "title": "Reading With a Ranger",
       "startDate": "2027-02-04",
       "parkKey": "martin-dies-jr",
       "officialUrl": "https://tpwd.texas.gov/calendar/martin-dies-jr/reading-with-a-ranger/2027-02-04"
+    },
+    {
+      "title": "Big Tree Birding (Registration Required)",
+      "startDate": "2027-02-05",
+      "parkKey": "goose-island",
+      "officialUrl": "https://tpwd.texas.gov/calendar/goose-island/volunteer-birding-programs/big-tree-birding-registration-required/2027-02-05"
     },
     {
       "title": "Guided Geology Hike",
@@ -4653,6 +4773,12 @@
       "officialUrl": "https://tpwd.texas.gov/calendar/goose-island/whooper-walk-registration-required/2027-02-10"
     },
     {
+      "title": "Big Tree Birding (Registration Required)",
+      "startDate": "2027-02-12",
+      "parkKey": "goose-island",
+      "officialUrl": "https://tpwd.texas.gov/calendar/goose-island/volunteer-birding-programs/big-tree-birding-registration-required/2027-02-12"
+    },
+    {
       "title": "All About Us: a Guided Hike",
       "startDate": "2027-02-13",
       "parkKey": "brazos-bend",
@@ -4753,6 +4879,12 @@
       "startDate": "2027-02-18",
       "parkKey": "caprock-canyons",
       "officialUrl": "https://tpwd.texas.gov/calendar/caprock-canyons/log-in-and-learn-1/2027-02-18"
+    },
+    {
+      "title": "Big Tree Birding (Registration Required)",
+      "startDate": "2027-02-19",
+      "parkKey": "goose-island",
+      "officialUrl": "https://tpwd.texas.gov/calendar/goose-island/volunteer-birding-programs/big-tree-birding-registration-required/2027-02-19"
     },
     {
       "title": "Guided Geology Hike",
