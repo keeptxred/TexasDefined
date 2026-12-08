@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import {scopedPublicHtmlCacheKey,isCacheableScopedPublicHtml,serveScopedPublicHtml} from "./scoped-public-html-cache.ts";
+import {scopedPublicHtmlCacheKey,isCacheableScopedPublicHtml,serveScopedPublicHtml,preserveReviewedPublicHtml,reviewedDocumentEncoding} from "./scoped-public-html-cache.ts";
 const version="9dd9b12b-6c72-436c-9f10-10dc2e5706dc";
 const other="859071e5-3391-439f-9b99-e995ddfd4b54";
 const base="https://texasdefined.com";
@@ -55,4 +55,54 @@ test("cache errors fail open, private responses never stored",async()=>{
   const count=pending.length;
   const privatePage=await serveScopedPublicHtml(req("/events"),env,ctx,()=>html({"set-cookie":"private=1"}),cache);
   assert.equal(privatePage.headers.get("set-cookie"),"private=1");assert.equal(pending.length,count);
+});
+
+test("origin encoding respects actual client capabilities rather than the normalized edge header",()=>{
+  for (const [header,want] of [
+    ["gzip, deflate, br, zstd","br"], ["BR ; q=0.2, gzip;q=0.8","gzip"],
+    ["br;q=0, gzip","gzip"], ["br;q=1, gzip;q=0","br"],
+    ["br;q=0, gzip;q=0, zstd",null], ["gzip;q=bad",null], ["gzip;q=0, gzip",null],
+    ["identity",null], ["*",null], ["",null],
+  ] as const) assert.equal(reviewedDocumentEncoding(req("/events",{headers:{"accept-encoding":header}})),want,header);
+  const normalized=req("/events",{headers:{"accept-encoding":"br, gzip"}});
+  Object.defineProperty(normalized,"cf",{value:{clientAcceptEncoding:"gzip, br;q=0"}});
+  assert.equal(reviewedDocumentEncoding(normalized),"gzip");
+  const absent=req("/events",{headers:{"accept-encoding":"br, gzip"}});
+  Object.defineProperty(absent,"cf",{value:{clientAcceptEncoding:""}});
+  assert.equal(reviewedDocumentEncoding(absent),null);
+});
+test("only exact public HTML gets origin compression and no-transform; preserve body and headers",async()=>{
+  for (const p of ["/destination/palestine","/county/anderson","/article/texas-state-railroad-rusk-palestine-history-guide","/events"]) {
+    const original=html({"cache-control":"no-store, max-age=0","content-length":"24","x-texasdefined-html-cache":"HIT","x-texasdefined-worker-version":version,"x-content-type-options":"nosniff"});
+    const result=preserveReviewedPublicHtml(req(p,{headers:{"accept-encoding":"gzip","cache-control":"no-cache"}}),original);
+    assert.notEqual(result,original);
+    assert.equal(result.headers.get("cache-control"),"no-store, max-age=0, no-transform");
+    assert.equal(result.headers.get("content-encoding"),"gzip");
+    assert.equal(result.headers.get("vary"),"Accept-Encoding");
+    assert.equal(result.headers.get("content-length"),null);
+    assert.equal(result.headers.get("x-texasdefined-html-cache"),"HIT");
+    assert.equal(result.headers.get("x-texasdefined-worker-version"),version);
+    assert.equal(result.headers.get("x-content-type-options"),"nosniff");
+    // Node Response exposes the unencoded body; workerd applies exactly one
+    // compression at transmission. Live wire tests check actual decoding.
+    assert.equal(await result.text(),"<html>public page</html>");
+  }
+});
+test("transformation leaves unrelated, authenticated, conditional, incompatible and private responses untouched",()=>{
+  const normal=req("/events",{headers:{"accept-encoding":"br,gzip"}});
+  for (const p of ["/events?start=2026-12-08","/events/","/county/travis","/api/internal"]) {
+    const original=html(); assert.equal(preserveReviewedPublicHtml(req(p,{headers:{"accept-encoding":"gzip"}}),original),original,p);
+  }
+  for (const headers of [{cookie:"private=yes"},{authorization:"Bearer secret"},{range:"bytes=0-8"},{"if-none-match":"abc"}, {accept:"application/json"}]) {
+    const original=html(); assert.equal(preserveReviewedPublicHtml(req("/events",{headers:{"accept-encoding":"gzip",...headers}}),original),original);
+  }
+  for (const headers of [{"set-cookie":"private=1"},{"cache-control":"private,no-store"},{"content-encoding":"br"},{etag:'"abc"'},{vary:"Cookie"},{vary:"*"},{digest:"abc"},{"content-type":"application/json"}]) {
+    const original=html(headers); assert.equal(preserveReviewedPublicHtml(normal,original),original);
+  }
+  for (const method of ["HEAD","POST"]) {
+    const original=html(); assert.equal(preserveReviewedPublicHtml(req("/events",{method,headers:{"accept-encoding":"gzip"}}),original),original);
+  }
+  const unsupported=html();assert.equal(preserveReviewedPublicHtml(req("/events",{headers:{"accept-encoding":"identity"}}),unsupported),unsupported);
+  const error=html({},500);assert.equal(preserveReviewedPublicHtml(normal,error),error);
+  const noBody=new Response(null,{status:204});assert.equal(preserveReviewedPublicHtml(normal,noBody),noBody);
 });

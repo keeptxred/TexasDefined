@@ -14,11 +14,69 @@ const texasDay = new Intl.DateTimeFormat("en-CA", {timeZone:"America/Chicago", y
 type Context = { waitUntil?: (promise: Promise<unknown>) => void };
 type CacheStorageWithDefault = CacheStorage & { default?: Cache };
 
+function exactReviewedDocument(request: Request) {
+  const url = new URL(request.url);
+  return request.method === "GET" && url.protocol === "https:" && hosts.has(url.hostname) &&
+    !url.port && !url.search && ttlByPath.has(url.pathname);
+}
+
+// The edge normalizes Accept-Encoding before invoking a Worker. Prefer the
+// original visitor capabilities when Cloudflare supplies them. Explicit q=0
+// must not be mistaken for support; requests without a known supported
+// encoding retain ordinary edge delivery.
+export function reviewedDocumentEncoding(request: Request): "br" | "gzip" | null {
+  const original = (request as Request & {cf?: {clientAcceptEncoding?: unknown}}).cf?.clientAcceptEncoding;
+  const value = typeof original === "string" ? original : request.headers.get("accept-encoding") ?? "";
+  const qualities = new Map<string, number>();
+  for (const item of value.split(",")) {
+    const [coding, ...parameters] = item.trim().toLowerCase().split(";");
+    const name = coding.trim();
+    if (name !== "br" && name !== "gzip") continue;
+    let q = 1;
+    if (parameters.length) {
+      const match = parameters.length === 1 && parameters[0].trim().match(/^q\s*=\s*(0(?:\.\d{0,3})?|1(?:\.0{0,3})?)$/);
+      q = match ? Number(match[1]) : 0;
+    }
+    qualities.set(name, Math.min(qualities.get(name) ?? 1, q));
+  }
+  const br = qualities.get("br") ?? 0;
+  const gzip = qualities.get("gzip") ?? 0;
+  return br > 0 && br >= gzip ? "br" : gzip > 0 ? "gzip" : null;
+}
+
+// Serve the reviewed HTML as an origin-compressed representation, without
+// downstream HTML rewriting. Cloudflare documents that no-transform disables
+// JavaScript Detections injection. This is deliberately limited to the public
+// documents, not a change to zone security, WAF rules or any other routes.
+// In workerd a Response with Content-Encoding and the default automatic
+// encodeBody streams the unencoded body through that encoder exactly once.
+// Keep this outside the internal HTML cache: it stores unencoded HTML and
+// must never mix client-specific content encodings.
+export function preserveReviewedPublicHtml(request: Request, response: Response) {
+  if (!exactReviewedDocument(request) || response.status !== 200 || !response.body ||
+      !/^text\/html(?:\s*;|$)/i.test(response.headers.get("content-type") ?? "")) return response;
+  const requestHeaders = request.headers;
+  if (["authorization","cookie","range","if-match","if-none-match","if-modified-since","if-unmodified-since","if-range"].some(h => requestHeaders.has(h))) return response;
+  const accept = requestHeaders.get("accept");
+  if (accept && !/(?:text\/html|\*\/\*)/i.test(accept)) return response;
+  const h = new Headers(response.headers);
+  if (["set-cookie","content-encoding","content-range","etag","content-disposition","content-md5","digest","content-digest","repr-digest"].some(name => h.has(name)) ||
+      ["cache-control","cdn-cache-control","cloudflare-cdn-cache-control"].some(name => /(?:^|,)\s*private(?:\s*[=,]|$)/i.test(h.get(name) ?? "")) ||
+      (h.get("vary") ?? "").split(",").some(v => v.trim() && v.trim().toLowerCase() !== "accept-encoding")) return response;
+  const encoding = reviewedDocumentEncoding(request);
+  if (!encoding) return response;
+  const policy = h.get("cache-control") ?? "no-store, max-age=0";
+  if (!/(?:^|,)\s*no-transform(?:\s*,|$)/i.test(policy)) h.set("Cache-Control", policy + ", no-transform");
+  h.set("Content-Encoding", encoding);
+  h.set("Vary", "Accept-Encoding");
+  h.delete("Content-Length"); // previous length describes the unencoded body
+  return new Response(response.body, {status:response.status,statusText:response.statusText,headers:h});
+}
+
 export function scopedPublicHtmlCacheKey(request: Request, version: string, now = new Date()) {
   const url = new URL(request.url);
   const ttl = ttlByPath.get(url.pathname);
-  if (request.method !== "GET" || url.protocol !== "https:" || !hosts.has(url.hostname) || url.port ||
-      url.search || !ttl || !/^[\da-f]{8}-(?:[\da-f]{4}-){3}[\da-f]{12}$/i.test(version)) return null;
+  if (!exactReviewedDocument(request) || !ttl || !/^[\da-f]{8}-(?:[\da-f]{4}-){3}[\da-f]{12}$/i.test(version)) return null;
   // Never cache authenticated, cookie-bearing, conditional, range, or explicit
   // refresh requests. Query strings (including calendar filters) bypass cache.
   const h = request.headers;
