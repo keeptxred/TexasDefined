@@ -1,5 +1,6 @@
 import { DESTINATION_PHOTO_PLACEHOLDER } from "./explore-hero-reconciliation";
 import type { Destination, ImageRef } from "./types";
+import { additionalBroadcastArchiveImages } from "./broadcast-museum-archive";
 
 const SOURCE_CHECKED_AT = "2026-08-31";
 
@@ -209,6 +210,7 @@ export const statewideMuseumExpansionWave4Destinations: Destination[] = [
         caption: "The former Kilgore News Herald office in 2012. Museum founder Chuck Conrad later identified this building as a museum storage annex in a City of Kilgore advisory board application. It is not the public museum entrance at 416 East Main Street; do not use it for visitor directions.",
         sourceUrl: "https://commons.wikimedia.org/wiki/File:Kilgore,_TX,_News_Herald_building_IMG_5919.JPG",
       },
+      ...additionalBroadcastArchiveImages,
     ],
     updatedAt: "2026-12-07",
     bestSeason: "Year-round indoor museum; its limited regular schedule makes advance planning more important than season.",

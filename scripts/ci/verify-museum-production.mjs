@@ -113,6 +113,14 @@ function analyzeRoute(c, doc) {
       "not the public museum entrance",
       "not verified as that individual vehicle",
       "Broadcast history archive",
+      "https://commons.wikimedia.org/wiki/File:OriginalKBTVandWFAAstationsite.jpg",
+      "https://commons.wikimedia.org/wiki/File:Thomas_Edison%2C_full-length_portrait%2C_seated%2C_facing_front%2C_with_phonograph_LCCN89714876.jpg",
+      "https://commons.wikimedia.org/wiki/File:Edison's_phonograph%2C_Experimental_Dept.%2C_Orange%2C_N.J_LCCN2003665156.jpg",
+      "https://commons.wikimedia.org/wiki/File:Kilgore_May_2016_13_(Main_Street).jpg",
+      "https://creativecommons.org/licenses/by-sa/4.0/",
+      "LC-USZ62-98128",
+      "LC-USZ62-15292",
+      "not an identified photograph of the museum entrance",
     ]) if (!decoded.includes(expected)) issues.push("missing archival image source/disclosure: " + expected);
   }
   if (c.indexWhenPhotoCleared) {
