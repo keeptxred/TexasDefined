@@ -36,6 +36,13 @@ function reviewedAttractionImageRights(src: string) {
       candidate = "https://commons.wikimedia.org/wiki/Special:Redirect/file/Southern_Pine_Lumber_Co._No._28_at_Rusk_station_on_the_Texas_State_Rail_Road_-_October_2004.jpg";
       continue;
     }
+    // The Vernon museum uses its verified original upload URL, not the Commons
+    // Special:Redirect endpoint. Exact origin and hashed path prevent unrelated
+    // files from inheriting this photographer's license.
+    if (parsed.origin === "https://upload.wikimedia.org" && parsed.pathname.replace(/%2c/gi, ",") === "/wikipedia/commons/5/55/Red_River_Valley_Museum,_Vernon,_TX_Picture_2202.jpg") {
+      candidate = "https://commons.wikimedia.org/wiki/Special:Redirect/file/Red_River_Valley_Museum,_Vernon,_TX_Picture_2202.jpg";
+      continue;
+    }
     if (parsed.hostname === "commons.wikimedia.org") {
       const prefix = "/wiki/Special:Redirect/file/";
       // Malformed unrelated Commons URLs must not crash SSR or receive photo rights.

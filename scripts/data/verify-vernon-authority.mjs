@@ -80,6 +80,9 @@ if (process.argv.includes('--browser')) {
           const schema=await page.locator('script[type="application/ld+json"]').allTextContents();
           for (const item of schema) JSON.parse(item);
           assert.ok(schema.some(item=>item.includes('"'+target.schema+'"')));
+          if(index>=2){
+            assert.ok(schema.some(item=>['license','creator','copyrightNotice','acquireLicensePage'].every(key=>item.includes('"'+key+'"'))),'Missing exact-source hero rights metadata');
+          }
           const image=page.getByAltText(target.image,{exact:false}).first();
           await image.waitFor({state:'visible',timeout:20000});
           await image.scrollIntoViewIfNeeded();
