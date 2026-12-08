@@ -54,3 +54,55 @@ test('Palestine and railroad renditions retain exact original identities, licens
   }
   assert.equal(reviewedPalestineRailroadImage('https://commons.wikimedia.org/wiki/Special:Redirect/file/unknown.jpg?width=1600'), undefined);
 });
+
+import calendarPhotos from '../data/calendar-reviewed-rail-images.json' with { type: 'json' };
+import { reviewedCalendarRailImage } from './calendar-reviewed-rail-images.ts';
+import { loadCountyProfile } from '../data/county-profile.ts';
+import { loadLocalGovernmentProfile } from '../data/local-government-profile.ts';
+
+test('only the two exact rights-reviewed event card photos map to verified local derivatives', () => {
+  assert.equal(calendarPhotos.length, 2);
+  for (const photo of calendarPhotos) {
+    const source = 'https://commons.wikimedia.org/wiki/Special:FilePath/' + photo.file + '?width=1600';
+    const reviewed = reviewedCalendarRailImage(source, photo.sourceUrl, photo.licenseUrl);
+    assert.ok(reviewed);
+    assert.equal(reviewed.src, photo.derivatives[1].path);
+    assert.equal(reviewed.width, 640);
+    assert.equal(reviewed.srcSet, photo.derivatives.map(d => `${d.path} ${d.width}w`).join(', '));
+    for (const invalid of [source + '&different=1', source.replace('https:', 'http:'), source.replace('commons.wikimedia.org', 'example.com')]) {
+      assert.equal(reviewedCalendarRailImage(invalid, photo.sourceUrl, photo.licenseUrl), undefined);
+    }
+    assert.equal(reviewedCalendarRailImage(source, 'https://example.com/wrong', photo.licenseUrl), undefined);
+    assert.equal(reviewedCalendarRailImage(source, photo.sourceUrl, undefined), undefined);
+    for (const d of photo.derivatives) {
+      const bytes = readFileSync('public' + d.path);
+      assert.equal(bytes.length, d.bytes);
+      assert.equal(createHash('sha256').update(bytes).digest('hex'), d.sha256);
+      assert.equal(bytes.toString('ascii', 0, 4), 'RIFF');
+      assert.equal(bytes.toString('ascii', 8, 12), 'WEBP');
+      assert.equal(bytes.toString('ascii', 12, 16), 'VP8 ');
+      assert.equal(bytes.readUInt16LE(26) & 0x3fff, d.width);
+      assert.equal(bytes.readUInt16LE(28) & 0x3fff, d.height);
+      assert.ok(d.bytes < photo.originalRenditionBytes / 4);
+    }
+  }
+});
+
+test('Anderson uses source-reviewed civic and Census snapshots with no remote fetch', async () => {
+  const originalFetch = globalThis.fetch;
+  globalThis.fetch = async () => { throw new Error('Anderson snapshot must not fetch during SSR'); };
+  try {
+    const facts = await loadCountyProfile('anderson', 'Anderson County');
+    const offices = await loadLocalGovernmentProfile('anderson', 'Anderson County');
+    assert.equal(facts.countySeat, 'Palestine, Texas');
+    assert.equal(facts.population2020, 57922);
+    assert.equal(facts.population2025Estimate, 59805);
+    assert.equal(facts.landAreaSquareMiles?.toFixed(2), '1062.62');
+    assert.equal(facts.latitude, 31.8412614);
+    assert.equal(facts.longitude, -95.6617267);
+    assert.equal(offices.appraisalDistrict.phone, '903-723-2949');
+    assert.equal(offices.taxOffice.phone, '903-723-7423');
+    assert.equal(offices.taxOffice.directVerifiedAt, '2026-12-08');
+    assert.ok(offices.sourceUrls.includes('https://comptroller.texas.gov/taxes/property-tax/county-directory/anderson.php'));
+  } finally { globalThis.fetch = originalFetch; }
+});

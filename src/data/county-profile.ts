@@ -115,6 +115,28 @@ export function loadCountyProfile(slug: string, countyName: string) {
       sourceUrls: [TSL_COUNTY_SEATS_URL, 'https://tigerweb.geo.census.gov/tigerwebmain/Files/bas26/tigerweb_bas26_county_2020_tab20_tx.html', 'https://www.census.gov/quickfacts/fact/table/brazoriacountytexas/PST045225'],
     } satisfies CountyProfile);
   }
+  // FIPS 48001: verified 2020 Census TIGERweb BAS 2026 tab20 internal point,
+  // land/water areas and population; July 2025 estimate from Census QuickFacts.
+  // Stable data are checked in the monthly Palestine/railroad source review.
+  if (slug === 'anderson') {
+    const land = 2752164823 / 2589988.110336;
+    const water = 39845045 / 2589988.110336;
+    const countySeatPlace = toCountySeatPlace('Palestine');
+    return Promise.resolve({
+      countySeat: countySeatPlace.displayName,
+      countySeatPlace,
+      population2020: 57922,
+      population2025Estimate: 59805,
+      landAreaSquareMiles: land,
+      waterAreaSquareMiles: water,
+      populationDensityPerSquareMile: density(57922, land),
+      waterSharePercent: waterShare(land, water),
+      latitude: 31.8412614,
+      longitude: -95.6617267,
+      majorCommunities: ['Palestine', 'Elkhart', 'Frankston', 'Neches'],
+      sourceUrls: [TSL_COUNTY_SEATS_URL, 'https://tigerweb.geo.census.gov/tigerwebmain/Files/bas26/tigerweb_bas26_county_2020_tab20_tx.html', 'https://www.census.gov/quickfacts/fact/table/andersoncountytexas/LND110220'],
+    } satisfies CountyProfile);
+  }
   const cached = cache.get(slug);
   if (cached) return cached;
   const promise = fetchCountyProfile(slug, countyName);

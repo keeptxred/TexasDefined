@@ -54,7 +54,7 @@ export function EventsLandingPage({ data, search, breadcrumb }: { data: EventsLa
   const featuredGuide = majorEventGuides.find(({ slug }) => slug === featuredCanonicalSlug);
   return <>
     <section className="ev-hero">
-      <img src={bluebonnets} alt="Bluebonnets running to a fence line in a Texas spring field" width={1600} height={1067} className="ev-hero-img" />
+      <img src={bluebonnets} alt="Bluebonnets running to a fence line in a Texas spring field" width={1600} height={1067} fetchPriority="high" decoding="async" className="ev-hero-img" />
       <div className="ev-hero-shade" />
       <Container className="ev-hero-inner">
         {breadcrumb}

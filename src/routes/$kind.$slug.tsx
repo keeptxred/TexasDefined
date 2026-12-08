@@ -3,6 +3,7 @@ import { texasDefinedBrand } from '@/brand/texasdefined';
 import { loadCountyProfile } from '@/data/county-profile.remote';
 import { loadCountySeriesArticle } from '@/data/county-series';
 import { getCitySocialImage } from '@/data/city-social-images';
+import { reviewedPalestineRailroadImage } from '@/lib/palestine-railroad-reviewed-images';
 import { elPasoCountyHero } from '@/data/el-paso-county-hero';
 import {
   canonicalEntityPath,
@@ -18,10 +19,10 @@ import { buildMeta, canonicalLink } from '@/lib/seo';
 export const Route = createFileRoute('/$kind/$slug')({
   loader: async ({ params }) => {
     const { findCompleteTexasEntity, loadStaticCountyDetail, TEXAS_ENTITY_REGISTRY } = await import('@/data/knowledge-graph');
-    // Brazoria's civic and geography sources are reviewed local snapshots.
+    // Brazoria and Anderson civic/geography sources are reviewed local snapshots.
     // Reuse the detail data for entity enrichment instead of serially
     // loading the same profile, government record and county article twice.
-    const countyDetail = params.kind === 'county' && params.slug === 'brazoria'
+    const countyDetail = params.kind === 'county' && (params.slug === 'brazoria' || params.slug === 'anderson')
       ? await loadStaticCountyDetail(params.slug)
       : undefined;
     const entity = countyDetail?.entity ?? await findCompleteTexasEntity(`${params.kind}:${params.slug}`) ?? await findCompleteTexasEntity(params.slug);
@@ -92,7 +93,9 @@ export const Route = createFileRoute('/$kind/$slug')({
     const canonicalPath = canonicalEntityPath(loaderData.entity);
     const countySeriesArticle = loaderData.countySeriesArticle;
     const citySocialImage = loaderData.entity.kind === 'city' ? getCitySocialImage(loaderData.entity.slug) : undefined;
-    const countyHeroImage = loaderData.entity.kind === 'county' && loaderData.entity.slug === 'el-paso' ? elPasoCountyHero : undefined;
+    const andersonSocialImage = loaderData.entity.kind === 'county' && loaderData.entity.slug === 'anderson' && countySeriesArticle ? reviewedPalestineRailroadImage(countySeriesArticle.hero.src) : undefined;
+    const elPasoHero = loaderData.entity.kind === 'county' && loaderData.entity.slug === 'el-paso' ? elPasoCountyHero : undefined;
+    const countyHeroImage = elPasoHero ?? (andersonSocialImage && countySeriesArticle ? { ...andersonSocialImage, alt: countySeriesArticle.hero.alt } : undefined);
     const metroSocialImage = loaderData.entity.kind === 'metro-area' && loaderData.entity.slug === 'el-paso-metro'
       ? { src: 'https://commons.wikimedia.org/wiki/Special:Redirect/file/El_Paso_skyline.jpg?width=1600', alt: 'Downtown El Paso skyline beneath the Franklin Mountains' }
       : undefined;
@@ -130,6 +133,7 @@ function sportsVenuePriority(entity: TexasEntityRecord) {
 }
 
 function searchIntentTitle(entity: TexasEntityRecord) {
+  if (entity.kind === 'county' && entity.slug === 'anderson') return 'Anderson County, Texas: Palestine, Railroads & Dogwoods';
   if (entity.kind === 'county' && entity.slug === 'van-zandt') return 'Van Zandt County, Texas: Canton, Van & First Monday';
   if (entity.kind === 'county' && entity.slug === 'cass') return 'Cass County, Texas: Linden Music, Courthouse & Atlanta';
   if (entity.kind === 'county' && entity.slug === 'brazoria') return 'Brazoria County, Texas: History, Alvin, Angleton & Gulf Coast';
