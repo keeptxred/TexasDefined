@@ -12,7 +12,7 @@ await mkdir(output,{recursive:true});
 const results=[], failures=[];
 const routes=[
  {name:"railroad",path:"/article/texas-state-railroad-rusk-palestine-history-guide",markers:["Can I visit downtown Rusk during the layover?","powered mobility scooters","75–80 minutes"],assets:["Locomotive_125_Texas_State_Railroad_2024.jpg","TSR_300_at_Rusk.jpg","Car_42_Interior_Texas_State_Railroad_2024.jpg","Palestine_Depot_Platform_Texas_State_Railroad_2024.jpg","Texas_State_Railroad,_moving_locomotives.jpg","texas-state-railroad-depot-schematic.svg"]},
- {name:"museum",path:"/destination/heritage-center-cherokee-county-rusk",markers:["Rex Brasher bird art","When is the Heritage Center of Cherokee County open?","Is admission to the Rusk museum free?","2009 relocation"],assets:["heritage-center-cherokee-county-rusk-station-2004.jpg"]}
+ {name:"museum",path:"/destination/heritage-center-cherokee-county-rusk",markers:["Rex Brasher bird art","When is the Heritage Center of Cherokee County open?","Is admission to the Rusk museum free?","2009 relocation"],assets:["heritage-center-cherokee-county-museum-illustration.jpg"]}
 ];
 const browser=await chromium.launch({headless:true,executablePath:process.env.CHROME_BIN||"/usr/bin/google-chrome",args:["--no-sandbox","--disable-dev-shm-usage"]});
 try{

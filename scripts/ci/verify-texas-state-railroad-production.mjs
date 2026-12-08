@@ -155,14 +155,13 @@ checks.push(check("Museum photo and structured data", async () => {
   const page = await getPage(museumPath);
   if (/<meta\b[^>]*name=["']robots["'][^>]*content=["'][^"']*noindex/i.test(page)) throw new Error("museum is noindexed");
   const museum = schemaNodes(page).find((node) => [node["@type"]].flat().includes("Museum"));
-  if (!museum?.image?.some((image) => image.license === "https://creativecommons.org/licenses/by/2.0/") ||
-      !page.includes("/images/heritage-center-cherokee-county-rusk-station-2004.jpg") || !page.includes("gnomonic") ||
-      !page.includes("https://creativecommons.org/licenses/by/2.0/")) {
-    throw new Error("museum schema or credited Rusk station image missing");
+  if (!museum?.image?.some((image) => image.contentUrl?.endsWith("/images/heritage-center-cherokee-county-museum-illustration.jpg")) ||
+      !page.includes("AI-generated illustration based on the museum exterior")) {
+    throw new Error("museum schema or labeled exterior illustration missing");
   }
   // Check the licensed local asset without failing the entire production
   // release on one transient fetch reset. Keep the image URL and MIME rules.
-  const imageUrl = site + "/images/heritage-center-cherokee-county-rusk-station-2004.jpg";
+  const imageUrl = site + "/images/heritage-center-cherokee-county-museum-illustration.jpg";
   let photoVerified = false;
   let photoError = "no image response";
   for (let attempt = 1; attempt <= 3; attempt++) {
