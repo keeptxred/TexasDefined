@@ -1,3 +1,4 @@
+import { reviewedPalestineRailroadImage } from '@/lib/palestine-railroad-reviewed-images';
 import { BATCH024_FIFTH_FIVE_COUNTY_EDGES } from '@/data/high-school-football/batch024-fifth-five-county-edges';
 import { BATCH024_FOURTH_FIVE_COUNTY_EDGES } from '@/data/high-school-football/batch024-fourth-five-county-edges';
 import { BATCH024_THIRD_FIVE_COUNTY_EDGES } from '@/data/high-school-football/batch024-third-five-county-edges';
@@ -569,6 +570,16 @@ function EntityPage() {
     : entity.kind === 'county' && entity.slug === 'wilbarger'
       ? { src: '/images/wilbarger-doans-adobe-2016.webp', alt: "Doan's Adobe House in rural Wilbarger County, photographed June 4, 2016", width: 1280, height: 798, credit: 'Robert Mustell · Wikimedia Commons' }
       : undefined;
+  const andersonHero = entity.kind === 'county' && entity.slug === 'anderson' && countySeriesArticle
+    ? reviewedPalestineRailroadImage(countySeriesArticle.hero.src) : undefined;
+  const andersonImage = andersonHero && countySeriesArticle ? {
+    '@type': 'ImageObject', '@id': `${canonicalUrl}#primaryimage`,
+    url: new URL(andersonHero.src, siteUrl).href, contentUrl: new URL(andersonHero.src, siteUrl).href,
+    caption: countySeriesArticle.hero.alt, width: andersonHero.width, height: andersonHero.height,
+    creditText: countySeriesArticle.hero.credit, creator: { '@type': 'Person', name: andersonHero.author },
+    license: andersonHero.licenseUrl, acquireLicensePage: andersonHero.sourceUrl,
+    copyrightNotice: `© ${andersonHero.author}`,
+  } : undefined;
   const verifiedEntityHeroRights = verifiedEntityHero && imageRightsFor(verifiedEntityHero.src);
   const verifiedEntityHeroUrl = verifiedEntityHero && new URL(verifiedEntityHero.src, siteUrl).href;
 
@@ -588,6 +599,7 @@ function EntityPage() {
             caption: verifiedEntityHero.alt, width: verifiedEntityHero.width, height: verifiedEntityHero.height,
             creditText: verifiedEntityHero.credit, ...verifiedEntityHeroRights }],
         } : {}),
+        ...(andersonImage ? { image: [andersonImage] } : {}),
         sameAs: entity.officialUrl ? [entity.officialUrl] : undefined,
         geo: entity.coordinates ? { '@type': 'GeoCoordinates', latitude: entity.coordinates.latitude, longitude: entity.coordinates.longitude } : undefined,
         containedInPlace: entity.kind === 'city' && entity.slug === 'vernon'
@@ -605,6 +617,13 @@ function EntityPage() {
           ].filter(Boolean),
         } : {}),
       },
+      ...(andersonImage && countySeriesArticle ? [{
+        '@type': 'WebPage', '@id': `${canonicalUrl}#webpage`, url: canonicalUrl,
+        name: countySeriesArticle.title, description,
+        datePublished: countySeriesArticle.publishedAt, dateModified: countySeriesArticle.updatedAt,
+        mainEntity: { '@id': `${canonicalUrl}#entity` },
+        primaryImageOfPage: { '@id': `${canonicalUrl}#primaryimage` },
+      }] : []),
       {
         '@type': 'BreadcrumbList',
         '@id': `${canonicalUrl}#breadcrumb`,

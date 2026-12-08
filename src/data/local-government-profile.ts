@@ -58,6 +58,36 @@ export function loadLocalGovernmentProfile(countySlug: string, countyName: strin
       ],
     } satisfies LocalGovernmentProfile);
   }
+  // Direct county and appraisal-district contacts checked 2026-12-08;
+  // avoid chained external directory lookups on cold Anderson SSR.
+  if (countySlug === 'anderson') {
+    return Promise.resolve({
+      countyWebsiteUrl: 'https://www.andersoncountytx.gov/',
+      appraisalDistrict: {
+        name: 'Quintin Baack',
+        directVerifiedAt: '2026-12-08',
+        directSourceUrl: 'https://www.andersoncad.net/Home/',
+        websiteUrl: 'https://www.andersoncad.net/Home/',
+        phone: '903-723-2949',
+        address: '801 N. Perry St., Palestine, TX 75801',
+      },
+      taxOffice: {
+        name: 'Tommy G. Cross',
+        directVerifiedAt: '2026-12-08',
+        directSourceUrl: 'https://www.andersoncountytx.gov/page/County.assessor.collector',
+        websiteUrl: 'https://www.andersoncountytx.gov/page/County.assessor.collector',
+        phone: '903-723-7423',
+        address: '703 N. Mallard St., Suite 104, Palestine, TX 75801',
+      },
+      comptrollerCountyUrl: 'https://comptroller.texas.gov/taxes/property-tax/county-directory/anderson.php',
+      tacCountyUrl: `${TAC_COUNTY_BASE_URL}/anderson-county`,
+      sourceUrls: [
+        'https://www.andersoncad.net/Home/',
+        'https://www.andersoncountytx.gov/page/County.assessor.collector',
+        'https://comptroller.texas.gov/taxes/property-tax/county-directory/anderson.php',
+      ],
+    } satisfies LocalGovernmentProfile);
+  }
   const cached = profileCache.get(countySlug);
   if (cached) return cached;
   const promise = fetchLocalGovernmentProfile(countySlug, countyName);
