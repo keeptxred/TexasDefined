@@ -11,6 +11,13 @@ const guides = {
   "live-bait": "Put bait legality before rig choice",
   "cut-bait": "Choose cut-bait rigs by current and depth",
 };
+// Only dates tied to verified substantive published edits may appear in XML
+// and page JSON-LD; never auto-stamp the date of a deploy or bot crawl.
+const expectedTechniqueLastmod = new Map([
+  ["/fishing/techniques", "2026-11-13"],
+  ...["soft-plastics", "crankbaits", "spinnerbaits", "topwater", "trolling"].map((slug) => [`/fishing/techniques/${slug}`, "2026-11-13"]),
+  ...["vertical-jigging", "jigs-and-minnows", "live-bait", "cut-bait"].map((slug) => [`/fishing/techniques/${slug}`, "2026-11-12"]),
+]);
 const entries = [
   ["/fishing/techniques", ["Texas Fishing Techniques","Year-round means a narrower season was not recorded","Match the Method to the Water","Which Fishing Method Fits Your Water?","Switch if:","Which fishing technique should I start with?","Where can I check fishing rules for a particular lake?","Five Texas Situations Where the Method Changes","Where These Comparisons Come From","weekly fishing reports are on hold","dated fishing reports"]],
   ...Object.entries(guides).map(([slug, heading]) => [`/fishing/techniques/${slug}`, [heading,"Browse all", ...(["soft-plastics","crankbaits","spinnerbaits","topwater","trolling"].includes(slug) ? ["What Texas Parks & Wildlife documents","How to use that information","Read the TPWD reservoir guide","editorial interpretation","Compare two actual Texas waters","Documented by TPWD:","Read TPWD lake tactics","What changes your first cast?","Browse dated fishing reports"] : [])]]),
@@ -52,6 +59,10 @@ async function worker() {
       const robots=getAttr(meta(body,"robots")??"","content");
       if(/\bnoindex\b/i.test(robots)||/\bnoindex\b/i.test(res.headers.get("x-robots-tag")??""))issues.push("unexpected_noindex");
       if(!/application\/ld\+json/i.test(body))issues.push("no_jsonld");
+      const editDate = expectedTechniqueLastmod.get(path);
+      if (editDate && !body.includes(`"dateModified":"${editDate}"`)) {
+        issues.push("missing_or_inaccurate_jsonld_dateModified:" + editDate);
+      }
       for(const phrase of phrases) if(!visible.includes(phrase))issues.push("missing_visible_content:"+phrase);
       const stripped=visible.replace(/\s+/g," ").trim();
       if(stripped.split(" ").length<190)issues.push("very_thin_ssr_content");
@@ -62,5 +73,36 @@ async function worker() {
 }
 await Promise.all([worker(),worker(),worker()]);
 reports.sort((a,b)=>a.path.localeCompare(b.path));
-console.log(JSON.stringify({origin:root,checked:reports.length,failures:failures.length,reports},null,2));
-if(reports.length!==13||failures.length)process.exitCode=1;
+
+// One tightly scoped sitemap request, not a sitewide crawl. Check the ten
+// public method URLs and dates against material-edit provenance.
+const sitemapChecks = [];
+try {
+  const response = await fetch(root + "/sitemap.xml", {
+    headers: { accept: "application/xml,text/xml", "cache-control": "no-cache" },
+    signal: AbortSignal.timeout(30000),
+  });
+  if (response.status !== 200) throw new Error("sitemap HTTP " + response.status);
+  const xml = await response.text();
+  if (!/<urlset(?:\s|>)/i.test(xml)) throw new Error("unexpected sitemap XML root");
+  const entriesByPath = new Map();
+  for (const match of xml.matchAll(/<url(?:\s[^>]*)?>([\s\S]*?)<\/url>/gi)) {
+    const loc = match[1].match(/<loc>\s*([^<]+)\s*<\/loc>/i)?.[1]?.trim();
+    if (!loc) continue;
+    let path = "";
+    try { path = new URL(loc).pathname; } catch { continue; }
+    if (!expectedTechniqueLastmod.has(path)) continue;
+    const lastmod = match[1].match(/<lastmod>\s*([^<]+)\s*<\/lastmod>/i)?.[1]?.trim() || "";
+    entriesByPath.set(path, [...(entriesByPath.get(path) || []), lastmod]);
+  }
+  for (const [path, expected] of expectedTechniqueLastmod) {
+    const observed = entriesByPath.get(path) || [];
+    const failure = observed.length !== 1 || observed[0] !== expected;
+    sitemapChecks.push({ path, expected, observed, pass: !failure });
+    if (failure) failures.push(path + ": inaccurate_or_missing_sitemap_lastmod");
+  }
+} catch (error) {
+  failures.push("technique-sitemap: " + String(error.message || error));
+}
+console.log(JSON.stringify({origin:root,checked:reports.length,sitemapChecked:sitemapChecks.length,failures:failures.length,sitemapChecks,reports},null,2));
+if(reports.length!==13||sitemapChecks.length!==10||failures.length)process.exitCode=1;

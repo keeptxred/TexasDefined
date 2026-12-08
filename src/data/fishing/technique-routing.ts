@@ -4,6 +4,19 @@ export const FISHING_TECHNIQUES_DIRECTORY_PATH = "/fishing/techniques";
 export const FISHING_TECHNIQUES_VERIFIED_AT = "2026-08-13";
 // Actual material editorial content revision, distinct from underlying TPWD source checks.
 export const FISHING_TECHNIQUE_EDITORIAL_UPDATED_AT = "2026-11-12";
+// These are dates of genuine substantial edits, not times of a deploy,
+// scheduled check, sitemap request, or unchanged external-source ping.
+// Five guides and the directory received their original, source-backed
+// lake comparisons on Nov 13. Four other methods were last edited Nov 12.
+export const FISHING_TECHNIQUES_DIRECTORY_EDITORIAL_UPDATED_AT = "2026-11-13";
+export const FISHING_TECHNIQUE_RESEARCH_UPDATED_AT = "2026-11-13";
+export const FISHING_TECHNIQUE_RESEARCH_SLUGS = [
+  "soft-plastics",
+  "crankbaits",
+  "spinnerbaits",
+  "topwater",
+  "trolling",
+] as const;
 
 export const PUBLISHED_FISHING_TECHNIQUE_SLUGS = [
   "soft-plastics",
@@ -45,6 +58,16 @@ export type PublishedFishingTechniqueSlug = (typeof PUBLISHED_FISHING_TECHNIQUE_
 
 export function isPublishedFishingTechniqueSlug(value: string): value is PublishedFishingTechniqueSlug {
   return (PUBLISHED_FISHING_TECHNIQUE_SLUGS as readonly string[]).includes(value);
+}
+
+/** Exact last material edit, shared by XML discovery and JSON-LD. */
+export function fishingTechniqueEditorialUpdatedAt(slug: string): string {
+  if (!isPublishedFishingTechniqueSlug(slug)) {
+    throw new Error(`Cannot date unpublished fishing technique: ${slug}`);
+  }
+  return (FISHING_TECHNIQUE_RESEARCH_SLUGS as readonly string[]).includes(slug)
+    ? FISHING_TECHNIQUE_RESEARCH_UPDATED_AT
+    : FISHING_TECHNIQUE_EDITORIAL_UPDATED_AT;
 }
 
 export function fishingTechniqueCanonicalPath(slug: string) {

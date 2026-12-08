@@ -4,6 +4,7 @@ import { texasDefinedBrand } from "@/brand/texasdefined";
 import outdoorAdmission from "@/data/outdoor-guide-admission.json";
 import { CAMPING_OPERATIONAL_ALERTS } from "@/data/camping/official-alerts.generated";
 import { TEXAS_DEER_AUTHORITY_TOPIC } from "@/data/hunting/authority-deer";
+import { FISHING_TECHNIQUES_DIRECTORY_EDITORIAL_UPDATED_AT, FISHING_TECHNIQUE_EDITORIAL_UPDATED_AT, FISHING_TECHNIQUE_RESEARCH_UPDATED_AT } from "@/data/fishing/technique-routing";
 
 const origin = `https://${texasDefinedBrand.identity.domain}`;
 // Five guides underwent substantive source-backed editorial revisions on Nov 20 and Nov 21.
@@ -37,6 +38,10 @@ function primarySitemapCacheRequest(request: Request): Request {
   // date change automatically moves to a new key; monitoring checks do not.
   cacheUrl.search = "";
   cacheUrl.searchParams.set("deer-editorial-lastmod", TEXAS_DEER_AUTHORITY_TOPIC.reviewedOn);
+  // The six researched fishing authority URLs had correct page edits in November
+  // but the public sitemap still advertised August and old XML is edge-cached.
+  // Version only the actual material edit dates, never the deploy/crawl clock.
+  cacheUrl.searchParams.set("fishing-techniques-lastmod", [FISHING_TECHNIQUES_DIRECTORY_EDITORIAL_UPDATED_AT, FISHING_TECHNIQUE_RESEARCH_UPDATED_AT, FISHING_TECHNIQUE_EDITORIAL_UPDATED_AT].join(":"));
   // Substantive source revisions to five chapter pages must not reuse pre-Nov17 edge XML.
   cacheUrl.searchParams.set("culture-editorial-lastmod", "2026-11-17");
   // One-time key bump for two newly sitemap-submitted GSC tax recovery URLs:
