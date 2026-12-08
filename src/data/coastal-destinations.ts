@@ -212,6 +212,18 @@ function bestSeasonFor(zone: string, kind: CoastalPlaceKind) {
 }
 
 function bodyFor(place: (typeof coastalPlaces)[number], name: string) {
+  if (place.slug === "tony-amos-city-beach") return [
+    "The University of Texas Marine Science Institute documented Port Aransas naming the beach at Access Road 1 for Tony Amos in 2016, recognizing decades of shoreline wildlife and oceanography monitoring. This is a named part of the public Mustang Island Gulf shoreline, not a separate gated resort or bay beach.",
+    "Follow Access Road 1 to the beach and obey posted parking and vehicle restrictions. The City of Port Aransas lists a $12 annual vehicle beach-parking sticker for its permit areas, with designated free stretches. The city says the area between dunes and wooden posts functions as a roadway; stay clear of moving vehicles and keep the dune habitat protected.",
+    "Expect open Gulf surf, wind, rip currents and changing beach conditions. Check local beach flags, water quality and posted access before swimming. Do not infer lifeguards, accessible routes or restrooms at this particular entrance from the wider city beach inventory.",
+    "The place name and access rules were checked December 8, 2026 against the university and municipal sources. The map pin remains a representative arrival point; follow signs at Access Road 1.",
+  ];
+  if (place.slug === "galveston-pocket-park-1") return [
+    "Galveston Pocket Park 1 is Access Point 6 on the island's West End, at 11102 Termini-San Luis Pass Road. The City's park page identifies on-beach parking and walkable sand beyond vehicle barricades. It is not the similarly named Pocket Park 2 farther west.",
+    "The City of Galveston lists 8 a.m. to 7 p.m. daily opening hours and a $15 entry fee for on-beach parking. The municipal beach-user-fee map also lists a $50 seasonal pass for Access Point 6. Leashed pets are allowed according to the park page. Check the city before arrival for seasonal operations or changes.",
+    "Use the signed access and park only where vehicles are permitted. The beach is exposed to Gulf waves and currents; check surf flags, weather and Texas Beach Watch advisories. Do not assume a lifeguard, shower, restroom or accessible route unless the operator confirms it for this access point.",
+    "The City of Galveston visitor and fee pages were checked December 8, 2026. The mapped point is an orientation aid; use the posted entrance and follow the vehicle barricades.",
+  ];
   const zone = COASTAL_ZONE_LABELS[place.zone];
   const countyText = place.counties.length === 1 ? `${place.counties[0]} County` : `${place.counties.join(" and ")} counties`;
   return [
@@ -249,6 +261,19 @@ export const coastalDestinations: Destination[] = coastalPlaces.map((place) => {
     nearestTown: place.nearestTown,
     county: place.counties[0],
     coordinates,
+    ...(place.slug === "galveston-pocket-park-1" ? {
+      address: "11102 Termini-San Luis Pass Rd, Galveston, TX 77554",
+      visitorFacts: [
+        { topic: "hours" as const, label: "Published hours", detail: "Daily 8 a.m.–7 p.m.; check current operations.", sourceUrl: place.sourceUrl, checkedAt: place.sourceCheckedAt },
+        { topic: "parking" as const, label: "Beach parking", detail: "City lists $15 for on-beach parking; seasonal pass $50.", sourceUrl: "https://www.galvestontx.gov/1316/Beach-User-Fee-Access-Maps", checkedAt: place.sourceCheckedAt },
+        { topic: "pets" as const, label: "Pets", detail: "Leashed pets permitted.", sourceUrl: place.sourceUrl, checkedAt: place.sourceCheckedAt },
+      ],
+    } : place.slug === "tony-amos-city-beach" ? {
+      visitorFacts: [
+        { topic: "access" as const, label: "Named beach access", detail: "Access Road 1, as documented by the University of Texas Marine Science Institute.", sourceUrl: "https://utmsi.utexas.edu/wp-content/uploads/2024/10/2016_1stQuarter_email.pdf", checkedAt: place.sourceCheckedAt },
+        { topic: "parking" as const, label: "Beach parking", detail: "City vehicle parking sticker $12 annually in permit areas; observe designated free areas and posted conditions.", sourceUrl: place.sourceUrl, checkedAt: place.sourceCheckedAt },
+      ],
+    } : {}),
     hero: RIGHTS_CLEARED_HEROES[place.slug] ?? nationalMapHero(name, coordinates),
     bestSeason: bestSeasonFor(place.zone, place.kind),
     entryNote: place.planningNote,
