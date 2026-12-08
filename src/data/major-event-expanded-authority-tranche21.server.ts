@@ -48,7 +48,7 @@ const records: MajorEventAuthorityRecord[] = [
     planningSections: [
       { title: "Use the latest confirmed three-day schedule", body: "The official 2026 guide lists programming from Friday, May 22 through Sunday, May 24, with different exhibit and programming hours each day. Do not rely on the discovery inventory's 2027 projection until Comicpalooza publishes its next schedule." },
       { title: "Build the day around panels and guests", body: "Celebrity appearances, panels and autograph or photo opportunities have specific time windows that may not match exhibit-hall hours. Review the official app or guide before arrival and leave transfer time between floors and rooms." },
-      { title: "Use downtown Houston logistics", body: "The convention operates at the George R. Brown Convention Center. Check current parking, skybridge, bag, prop-check and entry guidance before traveling, especially for Saturday's larger crowds." },
+      { title: "Use downtown Houston logistics", body: "The convention takes place at the George R. Brown Convention Center, 1001 Avenida De Las Americas, Houston, Texas 77010. Check current parking, skybridge, bag, prop-check and entry guidance before traveling, especially for Saturday's larger crowds." },
     ],
     relatedLinks: [
       { href: "/browse/counties#county-harris", label: "Explore Harris County", description: "Build a wider Houston itinerary around the convention." },
