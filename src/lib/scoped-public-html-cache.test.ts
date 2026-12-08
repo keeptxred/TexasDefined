@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import {scopedPublicHtmlCacheKey,isCacheableScopedPublicHtml,serveScopedPublicHtml,preserveReviewedPublicHtml,reviewedDocumentEncoding} from "./scoped-public-html-cache.ts";
+import {scopedPublicHtmlCacheKey,isCacheableScopedPublicHtml,serveScopedPublicHtml,preserveReviewedPublicHtml,reviewedDocumentEncoding,austinPublicHtmlCacheKey,serveAustinPublicHtml} from "./scoped-public-html-cache.ts";
 const version="9dd9b12b-6c72-436c-9f10-10dc2e5706dc";
 const other="859071e5-3391-439f-9b99-e995ddfd4b54";
 const base="https://texasdefined.com";
@@ -105,4 +105,45 @@ test("transformation leaves unrelated, authenticated, conditional, incompatible 
   const unsupported=html();assert.equal(preserveReviewedPublicHtml(req("/events",{headers:{"accept-encoding":"identity"}}),unsupported),unsupported);
   const error=html({},500);assert.equal(preserveReviewedPublicHtml(normal,error),error);
   const noBody=new Response(null,{status:204});assert.equal(preserveReviewedPublicHtml(normal,noBody),noBody);
+});
+
+test("Austin's four exact public pages use the internal cache only, never origin transformation", async () => {
+  const paths=["/destination/mount-bonnell","/destination/congress-avenue-bridge-bats","/destination/texas-governors-mansion","/destination/historic-driskill-hotel"];
+  for (const path of paths) {
+    assert.equal(austinPublicHtmlCacheKey(req(path),version)?.ttl,120);
+    assert.equal(scopedPublicHtmlCacheKey(req(path),version),null);
+    const response=html();
+    assert.equal(preserveReviewedPublicHtml(req(path,{headers:{"accept-encoding":"br,gzip"}}),response),response);
+    for (const suffix of ["/","?preview=1","?__td_html_release="+version]) assert.equal(austinPublicHtmlCacheKey(req(path+suffix),version),null);
+    for(const headers of [{cookie:"session=secret"},{authorization:"Bearer token"},{range:"bytes=0-8"},{"if-none-match":"abc"},{"cache-control":"no-cache"},{pragma:"no-cache"},{accept:"application/json"}]) assert.equal(austinPublicHtmlCacheKey(req(path,{headers}),version),null);
+    assert.equal(austinPublicHtmlCacheKey(req(path,{method:"HEAD"}),version),null);
+    assert.equal(austinPublicHtmlCacheKey(req(path),"unknown"),null);
+  }
+  for(const path of ["/destination/palestine","/city/austin","/county/travis","/destination/other"]) assert.equal(austinPublicHtmlCacheKey(req(path),version),null);
+  const entries=new Map<string,Response>(); const pending:Promise<unknown>[]=[];
+  const cache={match:async(k:Request)=>entries.get(k.url)?.clone(),put:async(k:Request,r:Response)=>{entries.set(k.url,r.clone());}} as unknown as Cache;
+  const ctx={waitUntil:(p:Promise<unknown>)=>{pending.push(p);}};
+  let renders=0; const render=()=>{renders++;return html({"x-content-type-options":"nosniff"});};
+  const env={CF_VERSION_METADATA:{id:version}};
+  for (const path of paths) {
+    const first=await serveAustinPublicHtml(req(path),env,ctx,render,cache);
+    assert.equal(first.headers.get("x-texasdefined-html-cache"),"MISS");
+    await Promise.all(pending);
+    const second=await serveAustinPublicHtml(req(path),env,ctx,render,cache);
+    assert.equal(second.headers.get("x-texasdefined-html-cache"),"HIT");
+    for(const h of ["cache-control","cdn-cache-control","cloudflare-cdn-cache-control"]) assert.match(second.headers.get(h)!,/no-store/);
+    assert.equal(second.headers.get("content-encoding"),null);
+    assert.equal(second.headers.get("x-content-type-options"),"nosniff");
+    assert.equal(await second.text(),"<html>public page</html>");
+  }
+  assert.equal(renders,4,"four warm requests avoid all SSR renders");
+  const next=await serveAustinPublicHtml(req(paths[0]),{CF_VERSION_METADATA:{id:other}},ctx,render,cache);
+  assert.equal(next.headers.get("x-texasdefined-html-cache"),"MISS");
+  assert.equal(renders,5);
+  const before=pending.length;
+  for(const headers of [{"set-cookie":"session=secret"},{"cache-control":"private"},{"cache-control":"no-store"},{vary:"Cookie"},{"content-encoding":"br"},{"content-disposition":"attachment"},{"content-security-policy":"script-src 'nonce-example'"},{"www-authenticate":"Basic"}]) {
+    const original=html(headers);
+    assert.equal(await serveAustinPublicHtml(req(paths[0]),{CF_VERSION_METADATA:{id:"1d39cd2e-5191-4e95-a84d-2cac29a8574b"}},ctx,()=>original,cache),original);
+  }
+  assert.equal(pending.length,before);
 });

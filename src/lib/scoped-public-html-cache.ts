@@ -6,6 +6,14 @@ const ttlByPath = new Map([
   ["/article/texas-state-railroad-rusk-palestine-history-guide", 120],
   ["/events", 30],
 ]);
+// Separate from the origin-compression scope: Austin caching MUST NOT alter
+// Cloudflare's HTML transformation / JavaScript Detections security behavior.
+const austinTtlByPath = new Map([
+  ["/destination/mount-bonnell", 120],
+  ["/destination/congress-avenue-bridge-bats", 120],
+  ["/destination/texas-governors-mansion", 120],
+  ["/destination/historic-driskill-hotel", 120],
+]);
 const hosts = new Set(["texasdefined.com", "texasdefined-site.freddy-coppola.workers.dev"]);
 const CACHE_VERSION = "x-td-internal-html-cache-version";
 const CACHE_STATE = "x-texasdefined-html-cache";
@@ -14,10 +22,10 @@ const texasDay = new Intl.DateTimeFormat("en-CA", {timeZone:"America/Chicago", y
 type Context = { waitUntil?: (promise: Promise<unknown>) => void };
 type CacheStorageWithDefault = CacheStorage & { default?: Cache };
 
-function exactReviewedDocument(request: Request) {
+function exactReviewedDocument(request: Request, paths = ttlByPath) {
   const url = new URL(request.url);
   return request.method === "GET" && url.protocol === "https:" && hosts.has(url.hostname) &&
-    !url.port && !url.search && ttlByPath.has(url.pathname);
+    !url.port && !url.search && paths.has(url.pathname);
 }
 
 // The edge normalizes Accept-Encoding before invoking a Worker. Prefer the
@@ -73,10 +81,10 @@ export function preserveReviewedPublicHtml(request: Request, response: Response)
   return new Response(response.body, {status:response.status,statusText:response.statusText,headers:h});
 }
 
-export function scopedPublicHtmlCacheKey(request: Request, version: string, now = new Date()) {
+function versionedPublicHtmlCacheKey(request: Request, version: string, now: Date, paths: Map<string, number>) {
   const url = new URL(request.url);
-  const ttl = ttlByPath.get(url.pathname);
-  if (!exactReviewedDocument(request) || !ttl || !/^[\da-f]{8}-(?:[\da-f]{4}-){3}[\da-f]{12}$/i.test(version)) return null;
+  const ttl = paths.get(url.pathname);
+  if (!exactReviewedDocument(request, paths) || !ttl || !/^[\da-f]{8}-(?:[\da-f]{4}-){3}[\da-f]{12}$/i.test(version)) return null;
   // Never cache authenticated, cookie-bearing, conditional, range, or explicit
   // refresh requests. Query strings (including calendar filters) bypass cache.
   const h = request.headers;
@@ -90,6 +98,16 @@ export function scopedPublicHtmlCacheKey(request: Request, version: string, now 
   url.searchParams.set("__td_html_release", version);
   if (url.pathname === "/events") url.searchParams.set("__td_html_day", texasDay.format(now));
   return {key:new Request(url.toString()),ttl};
+}
+
+export function scopedPublicHtmlCacheKey(request: Request, version: string, now = new Date()) {
+  return versionedPublicHtmlCacheKey(request, version, now, ttlByPath);
+}
+
+export function austinPublicHtmlCacheKey(request: Request, version: string) {
+  // Do not reuse public SSR for alternate authentication or representation contexts.
+  if (["proxy-authorization","cf-access-jwt-assertion","x-auth-token","origin","x-http-method-override"].some(name => request.headers.has(name))) return null;
+  return versionedPublicHtmlCacheKey(request, version, new Date(), austinTtlByPath);
 }
 
 export function isCacheableScopedPublicHtml(response: Response) {
@@ -113,23 +131,25 @@ function publicResponse(response: Response, state: "HIT" | "MISS") {
   return new Response(response.body,{status:response.status,statusText:response.statusText,headers:h});
 }
 
-export async function serveScopedPublicHtml(
+async function serveVersionedPublicHtml(
   request: Request,
   env: unknown,
   ctx: Context | undefined,
   render: () => Promise<Response> | Response,
-  cache = (globalThis.caches as CacheStorageWithDefault | undefined)?.default,
+  cache: Cache | undefined,
+  keyFor: (request: Request, version: string) => {key: Request; ttl: number} | null,
+  eligible: (response: Response) => boolean,
 ) {
   const version = typeof env==="object" && env!==null ? Reflect.get(env,"CF_VERSION_METADATA")?.id : undefined;
-  const candidate = typeof version==="string" ? scopedPublicHtmlCacheKey(request,version) : null;
+  const candidate = typeof version==="string" ? keyFor(request,version) : null;
   if (!candidate || !cache || typeof ctx?.waitUntil!=="function") return render();
   const {key,ttl}=candidate;
   try {
     const hit = await cache.match(key);
-    if (hit && hit.headers.get(CACHE_VERSION)===version && isCacheableScopedPublicHtml(hit)) return publicResponse(hit,"HIT");
+    if (hit && hit.headers.get(CACHE_VERSION)===version && eligible(hit)) return publicResponse(hit,"HIT");
   } catch { /* cache infrastructure must not block normal rendering */ }
   const response=await render();
-  if (!isCacheableScopedPublicHtml(response)) return response;
+  if (!eligible(response)) return response;
   const headers=new Headers(response.headers);
   headers.set(CACHE_VERSION,version);
   headers.set("Cache-Control",`public, max-age=${ttl}`);
@@ -139,4 +159,30 @@ export async function serveScopedPublicHtml(
   const stored=new Response(response.clone().body,{status:200,headers});
   try {ctx.waitUntil(cache.put(key,stored).catch(()=>undefined));} catch { /* ordinary render remains available */ }
   return publicResponse(response,"MISS");
+}
+
+export function serveScopedPublicHtml(
+  request: Request,
+  env: unknown,
+  ctx: Context | undefined,
+  render: () => Promise<Response> | Response,
+  cache = (globalThis.caches as CacheStorageWithDefault | undefined)?.default,
+) {
+  return serveVersionedPublicHtml(request, env, ctx, render, cache, scopedPublicHtmlCacheKey, isCacheableScopedPublicHtml);
+}
+
+export function serveAustinPublicHtml(
+  request: Request,
+  env: unknown,
+  ctx: Context | undefined,
+  render: () => Promise<Response> | Response,
+  cache = (globalThis.caches as CacheStorageWithDefault | undefined)?.default,
+) {
+  // Cache only the original SSR response before the public no-store policy.
+  // Never store already encoded, private, cookie-setting or varying HTML.
+  return serveVersionedPublicHtml(request, env, ctx, render, cache, austinPublicHtmlCacheKey,
+    response => isCacheableScopedPublicHtml(response) && !!response.body &&
+      /^text\/html(?:\s*;|$)/i.test(response.headers.get("content-type") ?? "") &&
+      !["content-encoding","content-disposition","www-authenticate","proxy-authenticate"].some(name => response.headers.has(name)) &&
+      !/nonce-/i.test(response.headers.get("content-security-policy") ?? ""));
 }
