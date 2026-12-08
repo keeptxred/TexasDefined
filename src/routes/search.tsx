@@ -1,10 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { z } from "zod";
+import { parseGlobalSearch } from "@/lib/route-search-validation";
 
 import { texasDefinedBrand } from "@/brand/texasdefined";
 import { buildMeta, canonicalLink } from "@/lib/seo";
-
-const searchSchema = z.object({ q: z.string().optional() });
 
 export const SPORTS_SEARCH_STARTING_POINT = { to: "/sports-venues", label: "Sports Venues", copy: "Stadiums, arenas, ballparks, racetracks and sports destinations by market and sport." } as const;
 export const SEARCH_INPUT_PLACEHOLDER = "High Hill, Caddo Lake, Kyle Field, Marfa, property taxes…";
@@ -13,7 +11,7 @@ export const SEARCH_KIND_LABELS: Record<string, string> = { article: "Story", de
 export const TEXAS_EXPLAINED_SEARCH_COPY = "Start with ten connected guides to the rivers, reservoirs, roads, towns, plants, wildlife, homes, land and migration patterns that make the state work the way it does.";
 
 export const Route = createFileRoute("/search")({
-  validateSearch: searchSchema,
+  validateSearch: parseGlobalSearch,
   head: () => ({ meta: buildMeta(texasDefinedBrand, { title: "Search Texas Defined", description: "Find stories, places, industries, painted churches, sports venues, guides, events and shop picks from across Texas.", canonicalPath: "/search", robots: "noindex, follow" }), links: [canonicalLink(texasDefinedBrand, "/search")] }),
   loader: async ({ context }) => {
     const { searchDocumentsQuery } = await import("@/data/queries");

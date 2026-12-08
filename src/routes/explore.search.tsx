@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { z } from "zod";
+import { parseExploreSearch } from "@/lib/route-search-validation";
 
 import { texasDefinedBrand } from "@/brand/texasdefined";
 import { DestinationCard } from "@/components/editorial/DestinationCard";
@@ -10,14 +10,12 @@ import { getDestinationSearchCatalog, type DestinationSearchRecord } from "@/dat
 import { buildMeta, canonicalLink } from "@/lib/seo";
 import { normalizeExploreSearch } from "@/lib/normalize-explore-search";
 
-const text = z.string().optional().catch("").default("");
-const searchSchema = z.object({ q: text, category: text, region: text, season: text, accessible: text, origin: text, radius: text });
 const selectClass = "mt-2 w-full border-0 border-b border-border bg-transparent px-0 py-3 text-sm outline-none focus:border-primary";
 const seasons = ["spring", "summer", "fall", "winter"];
 const radiusOptions = [25, 50, 75, 100, 200];
 
 export const Route = createFileRoute("/explore/search")({
-  validateSearch: searchSchema,
+  validateSearch: parseExploreSearch,
   head: () => ({ meta: buildMeta(texasDefinedBrand, { title: "Search the Texas Travel Guide", description: "Find parks, lakes, rivers, caverns, trails, historic places and other Texas destinations.", canonicalPath: "/explore/search", robots: "noindex, follow" }), links: [canonicalLink(texasDefinedBrand, "/explore/search")] }),
   component: ExploreSearchPage,
 });

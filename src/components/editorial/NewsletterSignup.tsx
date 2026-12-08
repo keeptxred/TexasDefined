@@ -1,7 +1,6 @@
 import { useState, type FormEvent } from "react";
 
 import { useBrand } from "@/brand/context";
-import { newsletterSignupSchema } from "@/domain/validation/schemas";
 import { analytics } from "@/services/analytics";
 
 const signupUrl = String(import.meta.env.VITE_TEXASDEFINED_NEWSLETTER_SIGNUP_URL || "").trim();
@@ -16,12 +15,15 @@ export function NewsletterSignup() {
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const result = newsletterSignupSchema.safeParse({ email, brandId: brand.identity.id });
-    if (!result.success) { setError("That email doesn’t look quite right. Give it another try."); return; }
     if (!signupUrl) { setError("The letter isn’t taking new names just yet. Check back soon."); return; }
     setError(null);
     setSubmitting(true);
     try {
+      // The footer is present on every page. Load the unchanged schema only
+      // when a reader submits a signup, not during initial page hydration.
+      const { newsletterSignupSchema } = await import("@/domain/validation/schemas");
+      const result = newsletterSignupSchema.safeParse({ email, brandId: brand.identity.id });
+      if (!result.success) { setError("That email doesn’t look quite right. Give it another try."); return; }
       const response = await fetch(signupUrl, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(result.data) });
       if (!response.ok) throw new Error(`Newsletter signup failed: ${response.status}`);
       setDone(true);
