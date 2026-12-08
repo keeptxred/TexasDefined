@@ -222,6 +222,7 @@ export const adoptingADogInTexasArticle: Article = {
   relatedDestinations: [],
   sourceName: "Texas Department of State Health Services — Animal Shelter Visits",
   sourceUrl: "https://www.dshs.texas.gov/disease-surveillance-epidemiology-section/zoonosis-control/animal-control/texas-animal-shelters/animal-shelter-visits",
+  sources: [{ label: "Texas DSHS — Rabies vaccination requirements", url: "https://www.dshs.texas.gov/notifiable-conditions/zoonosis-control/zoonosis-control-diseases-and-conditions/rabies" }],
   body: [
     p("The best adoption starts before you meet the first dog. Texas shelters and rescue organizations vary in intake, foster, adoption and veterinary practices, so the useful goal is not to find the fastest checkout. It is to find a dog whose needs match the household and to leave knowing what care, records and next steps come with that match."),
     h("Use local shelters and 2-1-1 Texas as starting points"),

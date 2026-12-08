@@ -164,6 +164,7 @@ export const texasStateParkDogArticle: Article = {
   relatedDestinations: [],
   sourceName: "Texas Parks & Wildlife Department — State Parks FAQ",
   sourceUrl: "https://tpwd.texas.gov/state-parks/park-information/frequently-asked-questions",
+  sources: [{ label: "Texas Parks and Wildlife — Heat safety for people and dogs", url: "https://tpwd.texas.gov/state-parks/park-information/safety/heat-safety-info" }],
   body: [
     p("“Dogs allowed” is not a complete Texas state-park plan. Texas Parks & Wildlife Department says pets are welcome at almost all state parks, but the statewide rules still shape where the dog can go, what the human must carry and which parts of a park day may need a different plan."),
     p("The better question is: can the dog safely and legally participate in the version of the park day you are actually planning? A campsite, a shaded morning trail, a museum stop and a designated swimming area can all have different answers inside the same trip."),
