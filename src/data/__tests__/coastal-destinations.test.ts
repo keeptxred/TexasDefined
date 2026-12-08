@@ -57,8 +57,22 @@ describe("Texas beaches and coast destination authority", () => {
       assert.ok(destination.body.join(" ").length >= 450, `${destination.slug} body depth`);
       assert.ok(destination.hero.credit, `${destination.slug} image credit`);
       assert.match(destination.officialUrl ?? "", /^https:\/\//, `${destination.slug} official source`);
-      assert.equal(destination.sourceCheckedAt, "2026-09-06");
+      const reviewedDec8 = destination.slug === "tony-amos-city-beach" || destination.slug === "galveston-pocket-park-1";
+      assert.equal(destination.sourceCheckedAt, reviewedDec8 ? "2026-12-08" : "2026-09-06");
     }
+  });
+
+  it("retains the two independently reviewed access facts and official source links", () => {
+    const tony = coastalDestinations.find((destination: { slug: string }) => destination.slug === "tony-amos-city-beach");
+    const pocket = coastalDestinations.find((destination: { slug: string }) => destination.slug === "galveston-pocket-park-1");
+    assert.ok(tony && pocket);
+    assert.match(tony.summary, /Access Road 1/);
+    assert.match(tony.officialUrl ?? "", /^https:\/\/cityofportaransas\.org\//);
+    assert.ok(tony.visitorFacts?.some((fact: { sourceUrl: string }) => fact.sourceUrl.startsWith("https://utmsi.utexas.edu/")));
+    assert.match(pocket.address ?? "", /11102 Termini-San Luis Pass/);
+    assert.match(pocket.entryNote, /\$15/);
+    assert.ok(pocket.visitorFacts?.some((fact: { topic: string; detail: string }) => fact.topic === "hours" && fact.detail.includes("7 p.m.")));
+    assert.ok(pocket.visitorFacts?.some((fact: { topic: string; detail: string }) => fact.topic === "pets" && /leashed/i.test(fact.detail)));
   });
 
   it("uses location-specific rights-cleared imagery instead of a shared generic coast photo", () => {
