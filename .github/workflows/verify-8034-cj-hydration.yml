@@ -1,0 +1,29 @@
+name: Verify hydrated CJ disclosure no-click
+on:
+  push:
+    branches: [verify/authority-8034-county-family]
+    paths: ['.github/workflows/verify-8034-cj-hydration.yml']
+permissions:
+  contents: read
+jobs:
+  cj:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 008b79c49aecf156fc82c8a51e20c6a1d008474a
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --prefix /tmp/texasdefined-wp-qa --no-save --no-package-lock playwright-core@1.56.1
+      - name: Full exact CJ verifier then fresh school-only sessions (no clicks)
+        run: |
+          node --check scripts/ci/verify-cj-account-production.mjs
+          node scripts/ci/verify-cj-account-production.mjs
+          for i in 1 2 3; do node scripts/ci/verify-cj-account-production.mjs --school-only; done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cj-hydrated-disclosure
+          path: .artifacts/cj-account-production.json
