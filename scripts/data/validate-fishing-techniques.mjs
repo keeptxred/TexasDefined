@@ -226,12 +226,36 @@ for (const officialSource of ["sam_rayburn", "texoma", "fork", "canyon", "conroe
 }
 requireText(files.sourceWorkflow, "check-fishing-13-source-state.mjs", "Source governance workflow disconnected");
 requireText(files.sourceWorkflow, "cron: '13 11 * * 1,4'", "Twice-weekly primary source checking lost");
-for (const slug of ["soft-plastics", "crankbaits", "spinnerbaits", "topwater", "trolling"]) {
-  requireText(files.server, `"${slug}"`, "Research-specific dateModified missing " + slug);
-}
-requireText(files.server, "const editorialDate = researchedGuides.includes(technique.slug)", "Never re-stamp unmodified technique pages");
-if (files.routing.includes('FISHING_TECHNIQUE_EDITORIAL_UPDATED_AT = "2026-11-13"'))
-  throw new Error("All nine technique pages were falsely date-stamped despite research changing only five");
+// Editorial freshness is a verifiable page-level change date, not a catalog
+// source ping, original launch timestamp, scheduler execution or build date.
+// These exact five methods received the Nov 13 two-water research upgrade.
+const researched = ["soft-plastics", "crankbaits", "spinnerbaits", "topwater", "trolling"];
+const routeGroup = files.routing.split("export const FISHING_TECHNIQUE_RESEARCH_SLUGS = [")[1]?.split("] as const;")[0];
+if (!routeGroup) throw new Error("Missing audited five-guide research date cohort");
+const actualResearched = [...routeGroup.matchAll(/"([a-z0-9-]+)"/g)].map((m) => m[1]).sort();
+if (actualResearched.join("|") !== [...researched].sort().join("|"))
+  throw new Error("Research dates must apply to exactly five truly edited techniques");
+for (const token of [
+  'FISHING_TECHNIQUES_DIRECTORY_EDITORIAL_UPDATED_AT = "2026-11-13"',
+  'FISHING_TECHNIQUE_RESEARCH_UPDATED_AT = "2026-11-13"',
+  'FISHING_TECHNIQUE_EDITORIAL_UPDATED_AT = "2026-11-12"',
+  "export function fishingTechniqueEditorialUpdatedAt(slug: string)",
+  "if (!isPublishedFishingTechniqueSlug(slug))",
+]) requireText(files.routing, token, "Grounded sitemap lastmod contract missing " + token);
+for (const token of [
+  "dateModified: FISHING_TECHNIQUES_DIRECTORY_EDITORIAL_UPDATED_AT",
+  "const dateModified = fishingTechniqueEditorialUpdatedAt(technique.slug)",
+]) requireText(files.server, token, "JSON-LD date and sitemap lastmod must follow actual editorial edits");
+if (/dateModified = newestDate\(\[editorialDate, technique.verifiedAt/.test(files.server))
+  throw new Error("Metadata must not promote unchanged external-source check dates to page edit dates");
+const techniqueSitemap = read("src/data/fishing/sitemap.ts");
+for (const token of [
+  "lastmod: FISHING_TECHNIQUES_DIRECTORY_EDITORIAL_UPDATED_AT",
+  "lastmod: fishingTechniqueEditorialUpdatedAt(slug)",
+]) requireText(techniqueSitemap, token, "Sitemap still falsely claims pre-research lastmod");
+if (techniqueSitemap.includes("lastmod: FISHING_TECHNIQUES_VERIFIED_AT"))
+  throw new Error("Technique sitemap dates are stuck at August 13 despite substantive November updates");
+
 const canonicalSourcePaths = [...files.sourceComparisons.matchAll(/lakePath:\s*"([^"]+)"/g)].map((match) => match[1]);
 if (canonicalSourcePaths.length !== 10 || canonicalSourcePaths.some((item) => !/^\/fishing\/lakes\/[a-z0-9-]+$/.test(item)))
   throw new Error("Research comparisons must link ten complete canonical lake paths, without underscore slugs");
