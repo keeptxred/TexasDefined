@@ -36,11 +36,11 @@ test('Palestine and railroad renditions retain exact original identities, licens
     assert.equal(reviewed.licenseUrl, r.licenseUrl);
     assert.equal(reviewed.width, 1280);
     assert.equal(reviewed.src, r.derivatives[1].path);
-    assert.equal(reviewed.srcSet, r.derivatives.map(d => `${d.path} ${d.width}w`).join(', '));
+    assert.equal(reviewed.srcSet, (r.deliveryDerivatives ?? r.derivatives).map(d => `${d.path} ${d.width}w`).join(', '));
     assert.equal(reviewedPalestineRailroadImage(source + '&foreign=1'), undefined);
     assert.equal(reviewedPalestineRailroadImage(source.replace('commons.wikimedia.org', 'commons.wikimedia.org.evil.test')), undefined);
     assert.equal(reviewedPalestineRailroadImage(source.replace('https:', 'http:')), undefined);
-    for (const d of r.derivatives) {
+    for (const d of [...r.derivatives, ...(r.deliveryDerivatives ?? [])]) {
       const bytes = readFileSync('public' + d.path);
       assert.equal(bytes.length, d.bytes);
       assert.equal(createHash('sha256').update(bytes).digest('hex'), d.sha256);
@@ -68,13 +68,13 @@ test('only the two exact rights-reviewed event card photos map to verified local
     assert.ok(reviewed);
     assert.equal(reviewed.src, photo.derivatives[1].path);
     assert.equal(reviewed.width, 640);
-    assert.equal(reviewed.srcSet, photo.derivatives.map(d => `${d.path} ${d.width}w`).join(', '));
+    assert.equal(reviewed.srcSet, photo.deliveryDerivatives.map(d => `${d.path} ${d.width}w`).join(', '));
     for (const invalid of [source + '&different=1', source.replace('https:', 'http:'), source.replace('commons.wikimedia.org', 'example.com')]) {
       assert.equal(reviewedCalendarRailImage(invalid, photo.sourceUrl, photo.licenseUrl), undefined);
     }
     assert.equal(reviewedCalendarRailImage(source, 'https://example.com/wrong', photo.licenseUrl), undefined);
     assert.equal(reviewedCalendarRailImage(source, photo.sourceUrl, undefined), undefined);
-    for (const d of photo.derivatives) {
+    for (const d of [...photo.derivatives,...photo.deliveryDerivatives]) {
       const bytes = readFileSync('public' + d.path);
       assert.equal(bytes.length, d.bytes);
       assert.equal(createHash('sha256').update(bytes).digest('hex'), d.sha256);
@@ -128,5 +128,31 @@ test('calendar hero renditions retain exact bundled original identity, dimension
     assert.equal(image.readUIntLE(27,3)+1,height);
     assert.ok(image.includes(Buffer.from('trainedAlgorithmicMedia')));
     assert.ok(image.length<original.length);
+  }
+});
+
+test('new responsive variants preserve old canonical images and substantially reduce intermediate mobile payloads', () => {
+  const heroes=records.filter(r=>r.deliveryDerivatives);
+  assert.equal(heroes.length,2);
+  for(const r of heroes) {
+    assert.deepEqual(r.deliveryDerivatives!.map(d=>d.width),[480,640,768,960,1120,1280]);
+    assert.ok(r.deliveryDerivatives!.find(d=>d.width===960)!.bytes<r.derivatives[1].bytes*.45);
+    assert.equal(r.deliveryDerivatives!.at(-1)!.path,r.derivatives[1].path);
+  }
+  for(const r of calendarPhotos) {
+    assert.deepEqual(r.deliveryDerivatives.map(d=>d.width),[320,480,640]);
+    assert.ok(r.deliveryDerivatives.at(-1)!.bytes<r.derivatives[1].bytes);
+  }
+  for(const [width,height,bytes,sha] of [
+    [800,534,51790,'b768bc2b742e1d408669c5b89ba1c1f8a10b7d6df3c0f67afcfe1d3a83f79266'],
+    [960,640,71472,'a96b23d170b6eab8bad491d84a6e8389fd23e5824f09ea1431b286d74e61a7c2'],
+  ] as const) {
+    const image=readFileSync(`src/assets/bluebonnets-calendar-v2-${width}.webp`);
+    assert.equal(image.length,bytes);
+    assert.equal(createHash('sha256').update(image).digest('hex'),sha);
+    assert.equal(image.readUIntLE(24,3)+1,width);
+    assert.equal(image.readUIntLE(27,3)+1,height);
+    assert.ok(image.includes(Buffer.from('trainedAlgorithmicMedia')));
+    assert.ok(image.length<90800);
   }
 });

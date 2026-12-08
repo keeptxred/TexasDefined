@@ -17,6 +17,6 @@ export function reviewedPalestineRailroadImage(src: string, sizes = '100vw') {
     const record = records.find(r => r.file === file);
     if (!record) return undefined;
     const largest = record.derivatives[record.derivatives.length - 1];
-    return { src: largest.path, width: largest.width, height: largest.height, srcSet: record.derivatives.map(d => `${d.path} ${d.width}w`).join(', '), sizes, sourceUrl: record.sourceUrl, licenseUrl: record.licenseUrl, author: record.author };
+    return { src: largest.path, width: largest.width, height: largest.height, srcSet: (record.deliveryDerivatives ?? record.derivatives).map(d => `${d.path} ${d.width}w`).join(', '), sizes, sourceUrl: record.sourceUrl, licenseUrl: record.licenseUrl, author: record.author };
   } catch { return undefined; }
 }

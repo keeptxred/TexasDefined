@@ -222,6 +222,7 @@ const OPTIONAL_BUILT_CHUNK_PATTERNS = [
   /^ElPasoAreaAuthority-[A-Za-z0-9_-]+\.js$/,
   /^internal-linking-[A-Za-z0-9_-]+\.js$/,
   /^ArticleCard-[A-Za-z0-9_-]+\.js$/,
+  /^AlvinHistoricalPhotographs-[A-Za-z0-9_-]+\.js$/,
   /^UnusualBusinessAuthorityPanel-[A-Za-z0-9_-]+\.js$/,
   /^ArticleBody-[A-Za-z0-9_-]+\.js$/,
   /^ParkingMapPanel-[A-Za-z0-9_-]+\.js$/,

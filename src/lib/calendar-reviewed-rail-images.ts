@@ -9,6 +9,6 @@ export function reviewedCalendarRailImage(src: string, sourceUrl: string, licens
   if (!record) return undefined;
   const largest = record.derivatives[1];
   return { src: largest.path, width: largest.width, height: largest.height,
-    srcSet: record.derivatives.map(d => `${d.path} ${d.width}w`).join(', '),
-    sizes: '(min-width: 1024px) 400px, (min-width: 640px) 46vw, 84vw' };
+    srcSet: record.deliveryDerivatives.map(d => `${d.path} ${d.width}w`).join(', '),
+    sizes: '(min-width: 1024px) 400px, (min-width: 640px) calc(50vw - 24px), calc(84vw - 27px)' };
 }

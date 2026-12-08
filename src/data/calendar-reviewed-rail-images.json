@@ -21,6 +21,29 @@
         "bytes": 25722,
         "sha256": "3f90b2e2de758c6820d830188bff0132a507f87cb1499865bfc4341b9ebd46d5"
       }
+    ],
+    "deliveryDerivatives": [
+      {
+        "path": "/images/editorial/optimized/calendar-rail-v2/galveston-railroad-museum-2019-320.webp",
+        "width": 320,
+        "height": 180,
+        "bytes": 6382,
+        "sha256": "9b157711ab2a939dd118c7a3d2aaaee4b2b93d9592664eed49063acddeb506c3"
+      },
+      {
+        "path": "/images/editorial/optimized/calendar-rail-v2/galveston-railroad-museum-2019-480.webp",
+        "width": 480,
+        "height": 270,
+        "bytes": 11818,
+        "sha256": "7dfb9e5cf1ee9d80030c9d6e3a3b55425561a9d39743181599c50ee16f1b31a1"
+      },
+      {
+        "path": "/images/editorial/optimized/calendar-rail-v2/galveston-railroad-museum-2019-640.webp",
+        "width": 640,
+        "height": 360,
+        "bytes": 18762,
+        "sha256": "09b38bea17e817eb7ffd470f220a1b3ed2096833e2a1973e9438a831e87cfa79"
+      }
     ]
   },
   {
@@ -44,6 +67,29 @@
         "height": 480,
         "bytes": 66822,
         "sha256": "811a082758cbe6302f9c8eeab17d42ae7e9b5c8b9ce3efb9d9a1bba77ac4d682"
+      }
+    ],
+    "deliveryDerivatives": [
+      {
+        "path": "/images/editorial/optimized/calendar-rail-v2/palestine-polar-express-2015-320.webp",
+        "width": 320,
+        "height": 240,
+        "bytes": 12712,
+        "sha256": "1d5056211409ac71dd4d00c6869b5ad0fdaefa34dcf6cc04ac8c14333d3f9956"
+      },
+      {
+        "path": "/images/editorial/optimized/calendar-rail-v2/palestine-polar-express-2015-480.webp",
+        "width": 480,
+        "height": 360,
+        "bytes": 28160,
+        "sha256": "1c6a8cf06a3de5a2f8face382f14c9ce3aa6adae7d594c10bcca0d40a24f56a7"
+      },
+      {
+        "path": "/images/editorial/optimized/calendar-rail-v2/palestine-polar-express-2015-640.webp",
+        "width": 640,
+        "height": 480,
+        "bytes": 54544,
+        "sha256": "677e9715bc2da83610ceb31c8c24132fea3ec615b1799f958773783cdf02ed4b"
       }
     ]
   }

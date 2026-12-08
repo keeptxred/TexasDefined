@@ -3,7 +3,8 @@ import type { ReactNode } from "react";
 
 import bluebonnets from "@/assets/bluebonnets.jpg";
 import calendarBluebonnets640 from "@/assets/bluebonnets-calendar-v1-640.webp";
-import calendarBluebonnets960 from "@/assets/bluebonnets-calendar-v1-960.webp";
+import calendarBluebonnets800 from "@/assets/bluebonnets-calendar-v2-800.webp";
+import calendarBluebonnets960 from "@/assets/bluebonnets-calendar-v2-960.webp";
 import calendarBluebonnets1280 from "@/assets/bluebonnets-calendar-v1-1280.webp";
 import calendarBluebonnets1600 from "@/assets/bluebonnets-calendar-v1-1600.webp";
 import { EventTicketCta } from "@/components/events/EventTicketCta";
@@ -58,7 +59,7 @@ export function EventsLandingPage({ data, search, breadcrumb }: { data: EventsLa
   const featuredGuide = majorEventGuides.find(({ slug }) => slug === featuredCanonicalSlug);
   return <>
     <section className="ev-hero">
-      <img src={calendarBluebonnets1600} srcSet={`${calendarBluebonnets640} 640w, ${calendarBluebonnets960} 960w, ${calendarBluebonnets1280} 1280w, ${calendarBluebonnets1600} 1600w`} sizes="100vw" alt="Bluebonnets running to a fence line in a Texas spring field" width={1600} height={1067} fetchPriority="high" decoding="async" className="ev-hero-img" onError={(event) => { const img=event.currentTarget; if (img.getAttribute("src") !== bluebonnets) { img.removeAttribute("srcset"); img.src=bluebonnets; } }} />
+      <img src={calendarBluebonnets1600} srcSet={`${calendarBluebonnets640} 640w, ${calendarBluebonnets800} 800w, ${calendarBluebonnets960} 960w, ${calendarBluebonnets1280} 1280w, ${calendarBluebonnets1600} 1600w`} sizes="100vw" alt="Bluebonnets running to a fence line in a Texas spring field" width={1600} height={1067} fetchPriority="high" decoding="async" className="ev-hero-img" onError={(event) => { const img=event.currentTarget; if (img.getAttribute("src") !== bluebonnets) { img.removeAttribute("srcset"); img.src=bluebonnets; } }} />
       <div className="ev-hero-shade" />
       <Container className="ev-hero-inner">
         {breadcrumb}

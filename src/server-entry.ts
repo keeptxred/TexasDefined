@@ -1,4 +1,5 @@
 import server from "./server";
+import { serveScopedPublicHtml } from "./lib/scoped-public-html-cache";
 import { texasBrandLocatorApiResponse } from "./lib/texas-brand-locator-api.server";
 import { texasDefinedGovernmentAiResponse } from "./lib/texas-defined-government-ai.server";
 import { texasDefinedAiResponse } from "./lib/texas-defined-ai.server";
@@ -142,6 +143,6 @@ export default {
       }
     }
 
-    return withWorkerVersionHeader(await server.fetch(request, env, ctx), env);
+    return withWorkerVersionHeader(await serveScopedPublicHtml(request, env, ctx as {waitUntil?: (promise: Promise<unknown>) => void}, () => server.fetch(request, env, ctx)), env);
   },
 };
