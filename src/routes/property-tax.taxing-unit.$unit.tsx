@@ -45,7 +45,10 @@ export const Route = createFileRoute('/property-tax/taxing-unit/$unit')({
       ? `${latest.name}: locally adopted ${latestAustinEsd3Adopted.year} rate ${latestAustinEsd3Adopted.totalRate.toFixed(6)} per $100, signed district resolution, parcel-verification steps, and separately labeled Comptroller history through ${latest.year}.`
       : showSchoolAdoption
         ? `${latest.name}: locally adopted ${isdEvidence!.officialYear} school tax rate ${verifiedSchoolAdoption!.totalRate.toFixed(6)} per $100 from Hood CAD, M&O/I&S details, homeowner examples, homestead exemptions, and separately labeled Comptroller history through ${latest.year}.`
-        : `${latest.name} property tax rates through ${latest.year}. Compare annual rates per $100, reported M&O and debt components, and source records.`;
+        : `${latest.name} property-tax rate history through ${latest.year}, distinguishing finalized statewide figures from separately verified local records, missing reports and documented source conflicts. M&O and I&S components are shown only when reported.`;
+    const searchDescription = hasWestWhartonAuthority || hasEsd3Adoption || showSchoolAdoption
+      ? description
+      : `${latest.name} property tax rates through ${latest.year}. Compare Comptroller history, verified local records and missing reports.`;
     // A credible history can include a fully evidenced local supplement when
     // the Comptroller marked a year as not-reported. A source disagreement
     // never creates an extra verified observation or an indexability shortcut.
@@ -59,7 +62,7 @@ export const Route = createFileRoute('/property-tax/taxing-unit/$unit')({
       meta: buildMeta(texasDefinedBrand, {
         canonicalPath,
         title: `${latest.name} Property Tax Rate & History`,
-        description,
+        description: searchDescription,
         robots: indexable ? undefined : 'noindex, follow, max-image-preview:large',
       }),
       links: [canonicalLink(texasDefinedBrand, canonicalPath)],
