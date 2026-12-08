@@ -18,6 +18,13 @@ const gscProductionProbe = fs.readFileSync('scripts/ci/verify-gsc-alternates-pro
 const postDeployGscWorkflow = fs.readFileSync('.github/workflows/verify-gsc-manual-next-production.yml', 'utf8');
 const failures = [];
 
+// A changed county must not leave the prior county's rates applied, and no rate must not present an estimated $0 tax.
+requireText(taxEstimator, 'county===s.county?s:{...s,county,schoolRate:0,otherRate:0}', 'Changing county must invalidate previously applied rates.');
+requireText(taxEstimator, 'key={state.county}', 'County rate chooser must reset when county changes.');
+requireText(taxEstimator, 'hasSelectedRates?<>', 'Show the estimate only after a positive selected rate.');
+requireText(taxEstimator, 'No tax estimate yet.', 'Missing rate state must not be described as zero tax.');
+requireText(taxEstimator, 'https://comptroller.texas.gov/taxes/property-tax/rates/', 'Link directly to the official rate source.');
+
 function requireText(source, marker, message) {
   if (!source.includes(marker)) failures.push(message);
 }
