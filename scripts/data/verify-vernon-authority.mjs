@@ -54,7 +54,7 @@ if (process.argv.includes('--browser')) {
     { image: 'Downtown Vernon, Texas, photographed', credit: 'Billy Hathorn', schema: 'City', marker: 'Real West' },
     { image: "Doan's Adobe House in rural Wilbarger County", credit: 'Robert Mustell', schema: 'AdministrativeArea', marker: 'Local questions about Wilbarger County' },
     { image: 'Red River Valley Museum building in Vernon', credit: 'Billy Hathorn', schema: 'Museum', marker: 'Berry Gallery' },
-    { image: 'June 1920 Sanborn map marking the county jail', credit: 'Archival map:', schema: 'Museum', marker: 'not a photograph of the present museum' },
+    { image: 'marking the county jail on Cumberland Street', credit: 'Archival map:', schema: 'Museum', marker: 'not a photograph of the present museum' },
   ];
   const evidence = { checkedAt: new Date().toISOString(), results: [], failures: [] };
   mkdirSync('.artifacts/vernon-browser', { recursive: true });
