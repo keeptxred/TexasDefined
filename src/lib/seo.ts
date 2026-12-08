@@ -181,6 +181,7 @@ const TEXASDEFINED_TECHNICAL_SEO_OVERRIDES: Record<string, TechnicalSeoOverride>
 // deliberately excluded from the browser bundle. Client navigation falls back to each page's
 // existing metadata; canonical SSR output carries the GSC-aligned title/description.
 const TEXASDEFINED_GSC_SSR_OVERRIDES: Record<string, TechnicalSeoOverride> = import.meta.env.SSR ? {
+  "/fishing/lakes/richland-chambers-reservoir": { title: "Richland-Chambers Reservoir Fishing: Ramps & Rules" },
   "/article/texas-cultural-regions-explained": {
     // 2026-10-29 GSC: searchers use "cultural regions of Texas"; preserve the historical editorial H1.
     title: "Texas Cultural Regions: History, Migration & Communities",
@@ -758,8 +759,8 @@ const TEXASDEFINED_GSC_SSR_OVERRIDES: Record<string, TechnicalSeoOverride> = imp
 // Dec 8 scoped GSC cohort: complete search descriptions without changing titles or index policy.
 const TEXASDEFINED_GSC_RECOVERY_DESCRIPTIONS: Record<string, string> = import.meta.env.SSR ? {
   "/article/texas-household-pests-guide": "Identify common Texas household pests, reduce conditions that attract them, and know when to contact a licensed pest-control professional.",
-  "/state-park/big-bend-ranch-state-park": "Plan a Big Bend Ranch State Park trip with rugged desert roads, trails, Rio Grande access, remote camping and practical safety guidance.",
-  "/tax-office/angelina-tax-office": "Find Angelina County appraisal and property-tax resources: property search, exemptions, protests, payment offices and tax-rate information.",
+  "/destination/big-bend-ranch-state-park": "Plan a Big Bend Ranch State Park trip with rugged desert roads, trails, Rio Grande access, remote camping and practical safety guidance.",
+  "/property-tax/county/angelina": "Find Angelina County appraisal and property-tax resources: property search, exemptions, protests, payment offices and tax-rate information.",
   "/destination/coleman": "Explore Coleman, Texas, with its historic downtown, county courthouse, regional heritage and practical travel ideas for west-central Texas.",
   "/article/adopting-a-dog-in-texas": "Plan a Texas dog adoption with shelter research, household matching, rabies requirements and practical preparation for bringing a dog home.",
   "/destination/whirlyball-hurst": "Explore WhirlyBall Hurst, a Tarrant County indoor team game combining bumper-style vehicles, scoops and ball play. Check venue details before visiting.",
@@ -771,7 +772,7 @@ const TEXASDEFINED_GSC_RECOVERY_DESCRIPTIONS: Record<string, string> = import.me
   "/article/texas-lighthouses-complete-guide": "Explore Texas Gulf Coast lighthouses, surviving towers, lost lights, maritime history and the visitor access available at each site.",
   "/destination/south-padre-island-sandcastle-trail": "Follow South Padre Island's sandcastle trail, with public sand sculptures and practical island trip-planning guidance.",
   "/texas-property-tax-estimator": "Estimate Texas property taxes using reported county, city, school and special-district rates. Select only rates that apply to your parcel.",
-  "/texas-v/missouri": "Compare Texas and Missouri on state income taxes, housing, jobs, climate, transportation and local living costs with official sources.",
+  "/texas-vs/missouri": "Compare Texas and Missouri on state income taxes, housing, jobs, climate, transportation and local living costs with official sources.",
   "/destination/houston-botanic-garden": "Plan a Houston Botanic Garden visit near Sims Bayou, with plant collections, coastal prairie, wetlands and official visitor information.",
   "/destination/big-boggy-national-wildlife-refuge": "Big Boggy National Wildlife Refuge is closed to general public recreation. Check federal rules for limited seasonal waterfowl hunting and creek fishing.",
 } : {};
