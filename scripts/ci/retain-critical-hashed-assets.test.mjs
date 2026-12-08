@@ -293,6 +293,7 @@ test('Nov 2 observed Meta/Bing imports are eligible only as same-origin hashed J
   "/assets/internal-linking-Dmlhp8ZR.js",
   "/assets/ArticleCard-OgqXjgNN.js",
   "/assets/UnusualBusinessAuthorityPanel-oTnuUrSP.js",
+  "/assets/AlvinHistoricalPhotographs-CmhvMxQy.js",
   "/assets/ArticleBody-Dfj6eFOG.js",
   "/assets/ParkingMapPanel-BZAeEgAI.js",
   "/assets/event._slug.lazy-JE-wjs_e.js",

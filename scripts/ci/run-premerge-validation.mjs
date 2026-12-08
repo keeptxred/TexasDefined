@@ -146,6 +146,7 @@ const prebuildChecks = [
   ['DEPLOY/ASSETS', 'Test hashed JS and CSS continuity instrumentation', 'node', ['--test', 'scripts/ci/probe-asset-version-continuity.test.mjs']],
   ['RUNTIME/RECOVERY', 'Ensure one-shot stale lazy-module recovery before hydration', 'node', ['--experimental-strip-types', '--test', 'scripts/ci/stale-chunk-recovery.test.mjs']],
   ['DEPLOY/CHUNK-RETENTION', 'Protect bounded old hashed JS/CSS inclusion and cross-release integrity', 'node', ['--test', 'scripts/ci/retain-critical-hashed-assets.test.mjs']],
+  ['PERF/PUBLIC-HTML-CACHE', 'Version-scoped anonymous document cache and fail-open safety', 'node', ['--experimental-strip-types', '--test', 'src/lib/scoped-public-html-cache.test.ts']],
   ['SEO/ASSET-CACHE', 'Keep property-tax and football SSR HTML fresh across hashed asset deployments', 'node', ['--experimental-strip-types', '--test', 'src/lib/hashed-asset-document-cache-policy.test.ts']],
   ['DEPLOY/ASSETS', 'Prevent current and cross-release JS/CSS false-positive acceptance', 'node', ['--test', 'scripts/ci/verify-referenced-assets-production.test.mjs', 'scripts/ci/verify-active-worker-asset-bridge.test.mjs']],
   ['CI/DEPLOYMENT', 'Keep financial production page retries bounded and fail-closed', 'node', ['--test', 'scripts/ci/fetch-financial-production-html.test.mjs']],

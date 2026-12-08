@@ -21,6 +21,50 @@
         "bytes": 210486,
         "sha256": "6e79d0c7267a8d677f59b41924ece03c8653504334a90790b883724df40b514c"
       }
+    ],
+    "deliveryDerivatives": [
+      {
+        "path": "/images/editorial/optimized/palestine-railroad-v2/palestine-courthouse-480.webp",
+        "width": 480,
+        "height": 299,
+        "bytes": 21690,
+        "sha256": "f696c6f140ceffe63b28f39566766437d43bb9d372dc43b1ea574a9356bed633"
+      },
+      {
+        "path": "/images/editorial/optimized/palestine-railroad-v1/palestine-courthouse-640.webp",
+        "width": 640,
+        "height": 399,
+        "bytes": 52614,
+        "sha256": "57273af0f9f138fa8ab585cb09b8f08741924aab7aba10839bb51138f00b21ec"
+      },
+      {
+        "path": "/images/editorial/optimized/palestine-railroad-v2/palestine-courthouse-768.webp",
+        "width": 768,
+        "height": 479,
+        "bytes": 54040,
+        "sha256": "ecad6bda52d7979d427fae0ffeb5bb3e972920380369776ff5a777a5987813a7"
+      },
+      {
+        "path": "/images/editorial/optimized/palestine-railroad-v2/palestine-courthouse-960.webp",
+        "width": 960,
+        "height": 598,
+        "bytes": 84470,
+        "sha256": "6a7f5082655a44c6abe9011a382f291578a28d1fd05233711f2f35b576f12d18"
+      },
+      {
+        "path": "/images/editorial/optimized/palestine-railroad-v2/palestine-courthouse-1120.webp",
+        "width": 1120,
+        "height": 698,
+        "bytes": 112232,
+        "sha256": "afcb51629211e3d84fcb7585902e6dbc570f6b699366f38360c972b30c31eb9c"
+      },
+      {
+        "path": "/images/editorial/optimized/palestine-railroad-v1/palestine-courthouse-1280.webp",
+        "width": 1280,
+        "height": 798,
+        "bytes": 210486,
+        "sha256": "6e79d0c7267a8d677f59b41924ece03c8653504334a90790b883724df40b514c"
+      }
     ]
   },
   {
@@ -85,6 +129,50 @@
         "height": 426,
         "bytes": 65976,
         "sha256": "564fe31aa7bb316e0ae16c3f34dff805098add8e0e92efc6d80b52152a8ecf9c"
+      },
+      {
+        "path": "/images/editorial/optimized/palestine-railroad-v1/railroad-locomotive-125-1280.webp",
+        "width": 1280,
+        "height": 853,
+        "bytes": 266856,
+        "sha256": "42b2e1b6ce0c21409faf81c971be833c80b22a519af20ca4def8f8acc38f6264"
+      }
+    ],
+    "deliveryDerivatives": [
+      {
+        "path": "/images/editorial/optimized/palestine-railroad-v2/railroad-locomotive-125-480.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 27720,
+        "sha256": "422d2e048abaa6ccbb701c2b859be66e99c413537ae5c1a3da15bf44604cf745"
+      },
+      {
+        "path": "/images/editorial/optimized/palestine-railroad-v1/railroad-locomotive-125-640.webp",
+        "width": 640,
+        "height": 426,
+        "bytes": 65976,
+        "sha256": "564fe31aa7bb316e0ae16c3f34dff805098add8e0e92efc6d80b52152a8ecf9c"
+      },
+      {
+        "path": "/images/editorial/optimized/palestine-railroad-v2/railroad-locomotive-125-768.webp",
+        "width": 768,
+        "height": 512,
+        "bytes": 69360,
+        "sha256": "73f284cc1d8c39c9fe866dcb02910898e8003c50e4efc424e3b9703b4cd782d8"
+      },
+      {
+        "path": "/images/editorial/optimized/palestine-railroad-v2/railroad-locomotive-125-960.webp",
+        "width": 960,
+        "height": 640,
+        "bytes": 108342,
+        "sha256": "d3851d3bab95e40124081c783c9b87cd993a46469ed27bf23b1d418c31a5d631"
+      },
+      {
+        "path": "/images/editorial/optimized/palestine-railroad-v2/railroad-locomotive-125-1120.webp",
+        "width": 1120,
+        "height": 746,
+        "bytes": 146936,
+        "sha256": "6fe6dadf404ee97f05101732a8731a85aad7de5f6e91eac77196ee561cec0b72"
       },
       {
         "path": "/images/editorial/optimized/palestine-railroad-v1/railroad-locomotive-125-1280.webp",

@@ -616,6 +616,7 @@ test('Nov 2 observed Meta/Bing chunks enter bounded predeploy handoff when emitt
   "internal-linking-Dmlhp8ZR.js",
   "ArticleCard-OgqXjgNN.js",
   "UnusualBusinessAuthorityPanel-oTnuUrSP.js",
+  "AlvinHistoricalPhotographs-CmhvMxQy.js",
   "ArticleBody-Dfj6eFOG.js",
   "ParkingMapPanel-BZAeEgAI.js",
   "event._slug.lazy-JE-wjs_e.js",
