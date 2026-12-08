@@ -17,6 +17,7 @@ const graph = fs.readFileSync(path.join(root, 'src/data/knowledge-graph/explore-
 const ai = fs.readFileSync(path.join(root, 'src/routes/api.ai.entities.ts'), 'utf8');
 const llms = fs.readFileSync(path.join(root, 'src/routes/llms[.]txt.ts'), 'utf8');
 const exploreSearch = fs.readFileSync(path.join(root, 'src/routes/explore.search.tsx'), 'utf8');
+const routeSearchValidation = fs.readFileSync(path.join(root, 'src/lib/route-search-validation.ts'), 'utf8');
 const sitemap = fs.readFileSync(path.join(root, 'src/routes/sitemap-explore[.]xml.ts'), 'utf8');
 const primarySitemap = fs.readFileSync(path.join(root, 'src/routes/sitemap[.]xml.ts'), 'utf8');
 const types = fs.readFileSync(path.join(root, 'src/data/types.ts'), 'utf8');
@@ -145,7 +146,7 @@ for (const feature of [
   'createFileRoute("/explore/search")', 'component: ExploreSearchPage', 'getDestinationSearchCatalog()', 'queryKey: ["explore-search-catalog"]', 'scoreDestination', 'searchText',
   'destination.county', 'destination.managingAuthority', 'destination.bestSeason', '...destination.highlights',
   'terms.every((term) => haystack.includes(term))', 'right.score - left.score',
-  'const text = z.string().optional().catch("")', 'q: text, category: text, region: text, season: text, accessible: text',
+  'import { parseExploreSearch } from "@/lib/route-search-validation"', 'validateSearch: parseExploreSearch',
   'const { q, category, region, season, accessible } = Route.useSearch()', 'const wantedSeason = normalized(season)',
   '!category || destination.category === category', '!region || destination.region === region',
   'normalized(destination.bestSeason).includes(wantedSeason)', 'accessible !== "1" || Boolean(destination.accessibilityNotes)',
@@ -153,6 +154,11 @@ for (const feature of [
   'name="region"', 'name="category"', 'name="season"', 'name="accessible"',
   'Accessibility info available', 'Search by destination, town, county, landscape, activity or the kind of day you want to plan',
 ]) if (!exploreSearch.includes(feature)) errors.push(`Explore search ranking or filter feature missing: ${feature}`);
+for (const feature of [
+  "const exploreKeys = ['q', 'category', 'region', 'season', 'accessible', 'origin', 'radius'] as const",
+  "typeof input[key] === 'string' ? input[key] : ''",
+  'Object.fromEntries(exploreKeys.map(key => [key, text(key)]))',
+]) if (!routeSearchValidation.includes(feature)) errors.push(`Explore search filter validation feature missing: ${feature}`);
 if (exploreSearch.includes('fetchExploreDestinations({ query: q')) errors.push('Explore search bypasses the resilient destination query and core remote fallback.');
 if (exploreSearch.includes('dogFriendly') || exploreSearch.includes('kidFriendly')) errors.push('Explore search must not expose unsupported pet/family filters.');
 
