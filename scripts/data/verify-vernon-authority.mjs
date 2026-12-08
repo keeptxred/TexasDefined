@@ -21,7 +21,8 @@ for(const [file,value] of [
  ['src/routes/sitemap[.]xml.ts',paths[0]]
 ]) assert.ok(read(file).includes(value),file+' missing '+value);
 assert.ok(city.editorial.intro.length >= 4);
-assert.ok(city.editorial.faqs.length >= 6);
+assert.ok(city.editorial.faqs.length >= 8);
+for (const title of ['Set up water, sewer and trash in Vernon','Schools and enrollment by residence','Property, city limits and downtown building decisions']) assert.ok(city.systems.some(system=>system.title===title && system.links.length>=3),title);
 for (const q of city.editorial.faqs) assert.match(q.href, /^https:/);
 const county=read('src/data/fixtures/wilbarger-county-vernon-doans-crossing-red-river-rolling-plains-texas.ts');
 assert.match(county,/built in 1928/);
@@ -41,6 +42,9 @@ assert.ok(cityLayout.indexOf('entity.slug === "vernon" && questions.length') < c
 const countyLayout=read('src/components/content/CountyGuideSections.tsx');
 assert.ok(countyLayout.indexOf('wilbarger-heritage-spotlight') < countyLayout.indexOf('<CountyIdentitySection'));
 assert.match(countyLayout,/wilbarger-local-questions/);
+assert.match(countyLayout,/wilbarger-address-services/);
+assert.match(countyLayout,/12,481/);
+for (const source of ["www.wilbargerappraisal.org", "wilbargertax.org", "comptroller.texas.gov/taxes/property-tax/county-directory/wilbarger.php", "www.co.wilbarger.tx.us/page/county.clerk"]) assert.ok(countyLayout.includes(source),source);
 assert.match(read('src/data/museum-expansion-statewide-wave71.ts'),/not a photograph of the present museum/);
 assert.match(read('src/data/destination-availability.ts'),/"wilbarger-county-historical-museum-vernon"/);
 assert.match(read('src/data/image-rights.ts'),/Public domain; Library of Congress, Geography and Map Division, Sanborn Maps Collection/);
@@ -116,7 +120,7 @@ if (process.argv.includes('--browser')) {
 if(!process.argv.includes('--live')) process.exit(0);
 const origin=(process.env.PRODUCTION_ORIGIN||'https://texasdefined.com').replace(/\/$/,'');
 const report={reviewedAt:new Date().toISOString(),failures:[],observations:[]};
-async function fetchText(url){const r=await fetch(url,{signal:AbortSignal.timeout(25000),headers:{'user-agent':'TexasDefined source and canonical monitoring'}});assert.equal(r.status,200,url+' HTTP '+r.status);return r.text();}
+async function fetchText(url,{defaultAgent=false}={}){const r=await fetch(url,{signal:AbortSignal.timeout(25000),...(defaultAgent?{}:{headers:{'user-agent':'TexasDefined source and canonical monitoring'}})});assert.equal(r.status,200,url+' HTTP '+r.status);return r.text();}
 const verify=async(label,checks)=>{try{await checks();report.observations.push(label);}catch(e){report.failures.push(label+': '+e.message);}};
 await Promise.all([
  verify('City tourism history',async()=>{assert.match(await fetchText('https://www.visitvernontx.com/about/'),/Eagle Flat/i);}),
@@ -124,8 +128,13 @@ await Promise.all([
  verify('THC crossing',async()=>{assert.match(await fetchText('https://atlas.thc.texas.gov/Details?atlasnumber=5487001235&fn=print'),/six million/i);}),
  verify('Wright Brand centennial',async()=>{const t=await fetchText('https://www.tysonfoods.com/news/news-releases/2022/9/wrightr-brand-celebrates-100-years-bacon-place-where-it-all-started');assert.match(t,/2022/);assert.match(t,/Wright/i);assert.match(t,/Vernon/i);}),
  verify('Current festival visitor resource',async()=>{const t=await fetchText('https://www.visitvernontx.com/bacon-city-usa/');assert.match(t,/Bacon City/i);assert.match(t,/kids zone/i);}),
- verify('City canonical and content',async()=>{const html=await fetchText(origin+paths[0]);assert.ok(html.includes(origin+paths[0]));assert.match(html,/<link\b[^>]*rel=["']canonical["'][^>]*>/i);assert.ok(!/<meta\b[^>]*name=["']robots["'][^>]*content=["'][^"']*noindex/i.test(html));assert.equal((html.match(/<h1\b/gi)||[]).length,1);assert.match(html,/Bacon City/i);assert.match(html,/Eagle Flat/i);for(const p of paths.slice(1))assert.ok(html.includes(p),p);}),
- ...paths.slice(1).map(p=>verify(p+' reciprocal cluster links',async()=>{const html=await fetchText(origin+p); for (const target of paths.filter(x=>x!==p)) assert.ok(html.includes(target),p+' -> '+target); })),
+ verify('Vernon utility establishment',async()=>{assert.match(await fetchText('https://www.vernontx.gov/152/Establishing-Service',{defaultAgent:true}),/Utility Billing Office/i);}),
+ verify('Vernon planning and zoning',async()=>{assert.match(await fetchText('https://www.vernontx.gov/97/Planning-and-Zoning',{defaultAgent:true}),/Zoning Map/i);}),
+ verify('Vernon ISD',async()=>{assert.match(await fetchText('https://www.vernonisd.org/'),/Vernon ISD/i);}),
+ verify('Wilbarger county property jurisdiction directory',async()=>{const t=await fetchText('https://comptroller.texas.gov/taxes/property-tax/county-directory/wilbarger.php');assert.match(t,/Vernon Independent School District/i);assert.match(t,/Northside Independent School District/i);assert.match(t,/Harrold Independent School District/i);}),
+ verify('Wilbarger County clerk',async()=>{assert.match(await fetchText('https://www.co.wilbarger.tx.us/page/county.clerk'),/County Clerk/i);}),
+ verify('City canonical and content',async()=>{const html=await fetchText(origin+paths[0]);assert.ok(html.includes(origin+paths[0]));assert.match(html,/<link\b[^>]*rel=["']canonical["'][^>]*>/i);assert.ok(!/<meta\b[^>]*name=["']robots["'][^>]*content=["'][^"']*noindex/i.test(html));assert.equal((html.match(/<h1\b/gi)||[]).length,1);assert.match(html,/Bacon City/i);assert.match(html,/Eagle Flat/i);assert.match(html,/Set up water, sewer and trash in Vernon/i);for(const p of paths.slice(1))assert.ok(html.includes(p),p);}),
+ ...paths.slice(1).map(p=>verify(p+' reciprocal cluster links',async()=>{const html=await fetchText(origin+p); for (const target of paths.filter(x=>x!==p)) assert.ok(html.includes(target),p+' -> '+target);if(p===paths[1]) assert.match(html,/wilbarger-address-services/); })),
  verify('City primary sitemap',async()=>{assert.ok((await fetchText(origin+'/sitemap.xml')).includes('<loc>'+origin+paths[0]+'</loc>'));})
 ]);
 if(Date.now()-Date.parse('2026-12-06')>=90*86400000)report.failures.push('Quarterly substantive Vernon source review due; revise dated facts and source check date only after evidence review.');
