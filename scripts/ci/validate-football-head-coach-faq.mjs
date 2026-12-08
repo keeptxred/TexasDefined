@@ -61,3 +61,14 @@ assert.ok(aubreyFiveAuthored.slice(0, 5).every((faq) => !headCoachQuestions([faq
 const noCoach = buildFootballProfileFaq({ ...base, editorial: { faq: [] } });
 assert.equal(headCoachQuestions(noCoach).length, 0, 'Do not manufacture a coach answer without a verified coach');
 console.log('Football head-coach FAQ semantic deduplication passed (authored and fallback cases).');
+
+// GSC soft-404 cohort: Central Catholic is TAPPS, not UIL. All non-UIL fallback answers must avoid misleading UIL score guidance.
+const privateBase = {displayName: 'San Antonio Central Catholic', privateAlignment: {association: 'TAPPS', divisionLabel: 'Division I', districtLabel: 'District 2'}};
+for (const input of [privateBase, {...privateBase, editorial: {schedule: {label: 'school schedule'}}}, {displayName: 'Independent School'}]) {
+  const schedule = buildFootballProfileFaq(input).find(({question}) => question.includes('schedule and scores'));
+  assert.ok(schedule, 'Non-UIL schedule FAQ exists');
+  assert.doesNotMatch(schedule.answer, /UIL Texas Scoreboard/);
+  assert.match(schedule.answer, /school|governing association/i);
+}
+assert.match(buildFootballProfileFaq(base).find(({question}) => question.includes('schedule and scores')).answer, /UIL Texas Scoreboard/);
+console.log('Association-aware football schedule FAQ regression passed.');

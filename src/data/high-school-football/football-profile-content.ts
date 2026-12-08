@@ -192,9 +192,13 @@ export function buildFootballProfileFaq(input: FootballProfileContentInput): Foo
   if (!editorial?.notice) {
     items.push({
       question: `Where can I verify the current ${displayName} football schedule and scores?`,
-      answer: editorial?.schedule
-        ? `Use the cited ${editorial.schedule.label} linked on this page, then confirm scores through the UIL Texas Scoreboard and current school athletics information.`
-        : 'Use the UIL Texas Scoreboard and the school or district athletics source linked on this page. Game dates, kickoff times and venues can change during the season.',
+      answer: program
+        ? editorial?.schedule
+          ? `Use the cited ${editorial.schedule.label} linked on this page, then confirm scores through the UIL Texas Scoreboard and current school athletics information.`
+          : 'Use the UIL Texas Scoreboard and the school or district athletics source linked on this page. Game dates, kickoff times and venues can change during the season.'
+        : editorial?.schedule
+          ? `Use the cited ${editorial.schedule.label} and confirm results with the school or its governing association. Game details can change.`
+          : `Check the school's official athletics department and ${privateAlignment?.association ?? 'its governing association'} for current schedules and results. Confirm the game, venue and admission with the host before traveling.`,
     });
   }
 
