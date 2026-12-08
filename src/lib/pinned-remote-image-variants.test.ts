@@ -106,3 +106,27 @@ test('Anderson uses source-reviewed civic and Census snapshots with no remote fe
     assert.ok(offices.sourceUrls.includes('https://comptroller.texas.gov/taxes/property-tax/county-directory/anderson.php'));
   } finally { globalThis.fetch = originalFetch; }
 });
+
+// Exact derivative of the existing bundled calendar artwork, not a replacement
+// photograph. Retain its embedded IPTC synthetic-media provenance.
+test('calendar hero renditions retain exact bundled original identity, dimensions and XMP provenance', () => {
+  const original = readFileSync('src/assets/bluebonnets.jpg');
+  assert.equal(createHash('sha256').update(original).digest('hex'), 'ab051ae63968a484bdbc19f9396f1c0fa60a62ce483475c887e17e59a2169ef0');
+  const variants = [
+    [640, 427, 44468, '5e81b99dc96b9b42a1aadc44fbc4d4fb7b57b5774bed1f4ba8e5b8a723b40d30'],
+    [960, 640, 90800, 'b6d8f19b68faf242f49a347649cf5ad4d51d50830cada4feef886f902e553bd6'],
+    [1280, 854, 153812, '75f3eb1be73a1039098fd5a3e5b02bc763effe82bdb9dd55e2204672feb42794'],
+    [1600, 1067, 234188, '8401bc1e7eda0d9defc89e864d86d23571cb0d2088eda50459f6eefd70d7830c'],
+  ] as const;
+  for (const [width,height,bytes,sha] of variants) {
+    const image=readFileSync(`src/assets/bluebonnets-calendar-v1-${width}.webp`);
+    assert.equal(image.length,bytes);
+    assert.equal(createHash('sha256').update(image).digest('hex'),sha);
+    assert.equal(image.toString('ascii',0,4),'RIFF');
+    assert.equal(image.toString('ascii',8,16),'WEBPVP8X');
+    assert.equal(image.readUIntLE(24,3)+1,width);
+    assert.equal(image.readUIntLE(27,3)+1,height);
+    assert.ok(image.includes(Buffer.from('trainedAlgorithmicMedia')));
+    assert.ok(image.length<original.length);
+  }
+});
