@@ -11,9 +11,10 @@ import { fishingTechniqueImages, isFishingTechniqueHeroReady } from "./technique
 import {
   FISHING_TECHNIQUES_DIRECTORY_PATH,
   FISHING_TECHNIQUES_VERIFIED_AT,
-  FISHING_TECHNIQUE_EDITORIAL_UPDATED_AT,
+  FISHING_TECHNIQUES_DIRECTORY_EDITORIAL_UPDATED_AT,
   PUBLISHED_FISHING_TECHNIQUE_SLUGS,
   fishingTechniqueCanonicalPath,
+  fishingTechniqueEditorialUpdatedAt,
 } from "./technique-routing";
 
 const origin = `https://${texasDefinedBrand.identity.domain}`;
@@ -37,7 +38,7 @@ function buildFishingTechniqueDirectoryHead(entries: DirectoryHeadEntry[]) {
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
-      { "@type": "CollectionPage", url: `${origin}${FISHING_TECHNIQUES_DIRECTORY_PATH}`, name: "Texas Fishing Techniques", description: directoryDescription, mainEntity: { "@id": `${origin}${FISHING_TECHNIQUES_DIRECTORY_PATH}#techniques` } },
+      { "@type": "CollectionPage", url: `${origin}${FISHING_TECHNIQUES_DIRECTORY_PATH}`, name: "Texas Fishing Techniques", description: directoryDescription, dateModified: FISHING_TECHNIQUES_DIRECTORY_EDITORIAL_UPDATED_AT, mainEntity: { "@id": `${origin}${FISHING_TECHNIQUES_DIRECTORY_PATH}#techniques` } },
       { "@type": "ItemList", "@id": `${origin}${FISHING_TECHNIQUES_DIRECTORY_PATH}#techniques`, numberOfItems: entries.length, itemListElement: entries.map((entry, index) => ({ "@type": "ListItem", position: index + 1, name: entry.technique.name, url: `${origin}${entry.canonicalPath}` })) },
       { "@type": "FAQPage", mainEntity: fishingTechniqueFaq.map((item) => ({ "@type": "Question", name: item.question, acceptedAnswer: { "@type": "Answer", text: item.answer } })) },
       { "@type": "BreadcrumbList", itemListElement: [
@@ -64,14 +65,9 @@ function buildFishingTechniqueProfileHead(entry: ProfileHeadEntry) {
   const imageReady = isFishingTechniqueHeroReady(technique.slug);
   const authority = fishingTechniqueAuthorityContent[technique.slug as keyof typeof fishingTechniqueAuthorityContent];
   const faq = authority?.faq ?? [];
-  // New original lake comparisons substantially updated these five guides.
-  // Never re-stamp the other four published methods merely because they share
-  // a route/template: Google discourages misleading freshness dates.
-  const researchedGuides = ["soft-plastics", "crankbaits", "spinnerbaits", "topwater", "trolling"];
-  const editorialDate = researchedGuides.includes(technique.slug)
-    ? "2026-11-13"
-    : FISHING_TECHNIQUE_EDITORIAL_UPDATED_AT;
-  const dateModified = newestDate([editorialDate, technique.verifiedAt, ...featuredSources.map((source) => source.checkedAt)]) ?? technique.verifiedAt;
+  // Keep JSON-LD and sitemap dates aligned with actual material page edits.
+  // A scheduled source recheck or unchanged citation is not a new page revision.
+  const dateModified = fishingTechniqueEditorialUpdatedAt(technique.slug);
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
