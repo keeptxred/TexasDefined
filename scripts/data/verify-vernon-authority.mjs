@@ -87,9 +87,7 @@ if (process.argv.includes('--browser')) {
           const schema=await page.locator('script[type="application/ld+json"]').allTextContents();
           for (const item of schema) JSON.parse(item);
           assert.ok(schema.some(item=>item.includes('"'+target.schema+'"')));
-          if(index>=2){
-            assert.ok(schema.some(item=>['license','creator','copyrightNotice','acquireLicensePage'].every(key=>item.includes('"'+key+'"'))),'Missing exact-source hero rights metadata');
-          }
+          assert.ok(schema.some(item=>['license','creator','copyrightNotice','acquireLicensePage','contentUrl','creditText'].every(key=>item.includes('"'+key+'"'))),'Missing exact-source hero rights metadata');
           const image=page.getByAltText(target.image,{exact:false}).first();
           await image.waitFor({state:'visible',timeout:20000});
           await image.scrollIntoViewIfNeeded();
@@ -124,6 +122,22 @@ if(!process.argv.includes('--live')) process.exit(0);
 const origin=(process.env.PRODUCTION_ORIGIN||'https://texasdefined.com').replace(/\/$/,'');
 const report={reviewedAt:new Date().toISOString(),failures:[],observations:[]};
 async function fetchText(url,{defaultAgent=false}={}){const r=await fetch(url,{signal:AbortSignal.timeout(25000),...(defaultAgent?{}:{headers:{'user-agent':'TexasDefined source and canonical monitoring'}})});assert.equal(r.status,200,url+' HTTP '+r.status);return r.text();}
+const verifyPrimaryImageMetadata=(html,url)=>{
+  const images=[];
+  function collect(value){
+    if(!value || typeof value!=='object') return;
+    if(value['@type']==='ImageObject' && value['@id']===url+'#primaryimage') images.push(value);
+    for(const child of Object.values(value)) collect(child);
+  }
+  for(const match of html.matchAll(/<script[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)) collect(JSON.parse(match[1]));
+  assert.equal(images.length,1,url+' exact primary ImageObject');
+  for(const key of ['contentUrl','creator','copyrightNotice','license','acquireLicensePage','creditText']) assert.ok(images[0][key],url+' missing '+key);
+  const fileNames=['Downtown_Vernon,_TX_Picture_2209.jpg','wilbarger-doans-adobe-2016.webp','Red_River_Valley_Museum,_Vernon,_TX_Picture_2202.jpg','vernon-county-jail-sanborn-1920.webp'];
+  const index=paths.findIndex(path=>url===origin+path);
+  let source=images[0].contentUrl;
+  for(let i=0;i<3;i++) { try { source=decodeURIComponent(source); } catch { break; } }
+  assert.ok(index>=0 && source.includes(fileNames[index]),url+' image metadata must identify the displayed exact source');
+};
 const verify=async(label,checks)=>{try{await checks();report.observations.push(label);}catch(e){report.failures.push(label+': '+e.message);}};
 await Promise.all([
  verify('City tourism history',async()=>{assert.match(await fetchText('https://www.visitvernontx.com/about/'),/Eagle Flat/i);}),
@@ -138,6 +152,7 @@ await Promise.all([
  verify('Wilbarger County clerk',async()=>{assert.match(await fetchText('https://www.co.wilbarger.tx.us/page/county.clerk'),/County Clerk/i);}),
  verify('City canonical and content',async()=>{const html=await fetchText(origin+paths[0]);assert.ok(html.includes(origin+paths[0]));assert.match(html,/<link\b[^>]*rel=["']canonical["'][^>]*>/i);assert.ok(!/<meta\b[^>]*name=["']robots["'][^>]*content=["'][^"']*noindex/i.test(html));assert.equal((html.match(/<h1\b/gi)||[]).length,1);assert.match(html,/Bacon City/i);assert.match(html,/Eagle Flat/i);assert.match(html,/Set up water, sewer and trash in Vernon/i);for(const p of paths.slice(1))assert.ok(html.includes(p),p);}),
  ...paths.slice(1).map(p=>verify(p+' reciprocal cluster links',async()=>{const html=await fetchText(origin+p); for (const target of paths.filter(x=>x!==p)) assert.ok(html.includes(target),p+' -> '+target);if(p===paths[1]) assert.match(html,/wilbarger-address-services/); })),
+ ...paths.map(p=>verify(p+' exact primary image metadata',async()=>verifyPrimaryImageMetadata(await fetchText(origin+p),origin+p))),
  verify('City primary sitemap',async()=>{assert.ok((await fetchText(origin+'/sitemap.xml')).includes('<loc>'+origin+paths[0]+'</loc>'));})
 ]);
 if(Date.now()-Date.parse('2026-12-06')>=90*86400000)report.failures.push('Quarterly substantive Vernon source review due; revise dated facts and source check date only after evidence review.');

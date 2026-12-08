@@ -343,3 +343,23 @@ test("Vernon exact original upload and archival map rights survive delivery and 
   assert.ok(route.includes("vernon-county-jail-sanborn-1920[.]webp/.test(destination.hero.src)"));
   assert.ok(route.includes("...(imageRights ?? {})"));
 });
+
+
+test("Vernon and Wilbarger exact primary image sources have scoped machine-readable rights", () => {
+  const city = "https://upload.wikimedia.org/wikipedia/commons/b/ba/Downtown_Vernon%2C_TX_Picture_2209.jpg";
+  const rights = imageRightsFor(city);
+  assert.equal(rights?.creator.name, "Billy Hathorn");
+  assert.equal(rights?.license, "https://creativecommons.org/licenses/by-sa/3.0/");
+  assert.equal(rights?.acquireLicensePage, "https://commons.wikimedia.org/wiki/File:Downtown_Vernon,_TX_Picture_2209.jpg");
+  for (const invalid of [city.replace("/b/ba/", "/0/00/"), city.replace("2209.jpg", "2208.jpg"), city.replace("upload.wikimedia.org", "example.com")]) assert.equal(imageRightsFor(invalid), null);
+  const county = imageRightsFor("/images/wilbarger-doans-adobe-2016.webp");
+  assert.equal(county?.creator.name, "Robert Mustell");
+  assert.equal(county?.license, "https://creativecommons.org/licenses/by-sa/4.0/");
+  assert.equal(imageRightsFor("/images/unrelated-wilbarger-doans-adobe-2016.webp"), null);
+  const route = readFileSync("src/routes/$kind.$slug.lazy.tsx", "utf8");
+  assert.match(route, /entity.kind === 'city' && entity.slug === 'vernon'/);
+  assert.match(route, /entity.kind === 'county' && entity.slug === 'wilbarger'/);
+  assert.match(route, /contentUrl: verifiedEntityHeroUrl/);
+  assert.match(route, /creditText: verifiedEntityHero.credit, \.\.\.verifiedEntityHeroRights/);
+  assert.match(route, /\/county\/wilbarger#entity/);
+});
