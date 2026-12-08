@@ -147,7 +147,7 @@ requireText(manifest, '28-verified-churches', 'Citation manifest');
 // site-wide production scan. These are evidence/metadata guardrails, not
 // automated claims that original archival collections were read.
 const fluryAuthority = read('src/components/editorial/GottfriedFluryAuthority.tsx');
-const fluryRoute = read('src/routes/explore.painted-churches.people.$slug.tsx');
+const fluryRoute = read('src/routes/explore.painted-churches.people.$slug.tsx') + '\n' + read('src/components/editorial/PaintedChurchPersonPage.tsx');
 const fluryLiveAcceptance = read('scripts/ci/verify-flury-production.mjs');
 for (const token of [
   'Godfrey Flury Collection, 1887–1981',

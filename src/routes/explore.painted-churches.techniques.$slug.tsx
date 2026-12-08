@@ -2,18 +2,17 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 
 import { texasDefinedBrand } from "@/brand/texasdefined";
 import { Container } from "@/components/layout/Container";
-import { getPaintedChurchTechnique, paintedChurchTechniqueBySlug } from "@/data/painted-church-techniques";
-import { expandedPaintedChurches } from "@/data/painted-churches-expanded";
 import { buildMeta, canonicalLink, jsonLd } from "@/lib/seo";
 
 const siteUrl = `https://${texasDefinedBrand.identity.domain}`;
 
 export const Route = createFileRoute("/explore/painted-churches/techniques/$slug")({
-  loader: ({ params }) => {
+  loader: async ({ params }) => {
+    const [{ getPaintedChurchTechnique, paintedChurchTechniqueBySlug }, { expandedPaintedChurches }] = await Promise.all([import("@/data/painted-church-techniques"), import("@/data/painted-churches-expanded")]);
     const technique = getPaintedChurchTechnique(params.slug);
     if (!technique) throw notFound();
     const churches = expandedPaintedChurches.filter((church) => technique.churchSlugs.includes(church.slug));
-    return { technique, churches };
+    return { technique, churches, related: technique.related.map((slug) => paintedChurchTechniqueBySlug.get(slug)).filter(Boolean) };
   },
   head: ({ loaderData, params }) => {
     if (!loaderData) return { meta: [{ title: "Technique unavailable" }, { name: "robots", content: "noindex, nofollow" }] };
@@ -57,8 +56,7 @@ export const Route = createFileRoute("/explore/painted-churches/techniques/$slug
 });
 
 function TechniqueDetail() {
-  const { technique, churches } = Route.useLoaderData();
-  const related = technique.related.map((slug) => paintedChurchTechniqueBySlug.get(slug)).filter(Boolean);
+  const { technique, churches, related } = Route.useLoaderData();
   return <main>
     <section className="border-b border-border bg-surface"><Container className="py-16 sm:py-24">
       <nav aria-label="Breadcrumb" className="text-[0.72rem] uppercase tracking-[0.14em] text-muted-foreground"><ol className="flex flex-wrap gap-2"><li><Link to="/">Front page</Link></li><li aria-hidden>·</li><li><Link to="/explore/painted-churches">Painted Churches</Link></li><li aria-hidden>·</li><li><Link to="/explore/painted-churches/techniques">Techniques</Link></li><li aria-hidden>·</li><li aria-current="page">{technique.name}</li></ol></nav>
