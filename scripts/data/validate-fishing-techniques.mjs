@@ -255,6 +255,22 @@ for (const token of [
 ]) requireText(techniqueSitemap, token, "Sitemap still falsely claims pre-research lastmod");
 if (techniqueSitemap.includes("lastmod: FISHING_TECHNIQUES_VERIFIED_AT"))
   throw new Error("Technique sitemap dates are stuck at August 13 despite substantive November updates");
+const primarySitemapRoute = read("src/routes/sitemap[.]xml.ts");
+for (const token of [
+  'cacheUrl.searchParams.set("fishing-techniques-lastmod"',
+  "FISHING_TECHNIQUES_DIRECTORY_EDITORIAL_UPDATED_AT",
+  "FISHING_TECHNIQUE_RESEARCH_UPDATED_AT",
+  "FISHING_TECHNIQUE_EDITORIAL_UPDATED_AT",
+]) requireText(primarySitemapRoute, token, "Primary sitemap must invalidate older edge-cached August dates without faking new editorial edits");
+const liveVerifier = read("scripts/ci/verify-fishing-thirteen-production.mjs");
+for (const token of [
+  "const expectedTechniqueLastmod = new Map([",
+  'fetch(root + "/sitemap.xml"',
+  "missing_or_inaccurate_jsonld_dateModified",
+  "inaccurate_or_missing_sitemap_lastmod",
+  "sitemapChecks.length!==10",
+]) requireText(liveVerifier, token, "Strict live XML and JSON-LD date acceptance must remain enabled");
+
 
 const canonicalSourcePaths = [...files.sourceComparisons.matchAll(/lakePath:\s*"([^"]+)"/g)].map((match) => match[1]);
 if (canonicalSourcePaths.length !== 10 || canonicalSourcePaths.some((item) => !/^\/fishing\/lakes\/[a-z0-9-]+$/.test(item)))
