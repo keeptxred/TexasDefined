@@ -2113,6 +2113,10 @@ export const LAKE_AUTHORITY_RESEARCH_WAVE1: Record<string, LakeAuthorityResearch
     ],
     "reviewedAt": "2026-10-31",
     "sourceUrls": [
+      "https://www.swf-wc.usace.army.mil/belton/Recreation/Boating/Boatramps.shtml",
+      "https://www.swf-wc.usace.army.mil/belton/Recreation/Boating/Marinas.shtml",
+      "https://www.swf-wc.usace.army.mil/belton/Recreation/Fees.shtml",
+      "https://www.swf-wc.usace.army.mil/belton/Information/Parkclose.shtml",
       "https://www.swf-wc.usace.army.mil/belton/Recreation/Camping/Devareas.shtml",
       "https://www.swf-wc.usace.army.mil/belton/",
       "https://tpwd.texas.gov/fishboat/fish/recreational/lakes/belton/"
