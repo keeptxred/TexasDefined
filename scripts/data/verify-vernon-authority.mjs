@@ -45,6 +45,71 @@ assert.match(read('src/data/museum-expansion-statewide-wave71.ts'),/not a photog
 assert.match(read('src/data/destination-availability.ts'),/"wilbarger-county-historical-museum-vernon"/);
 assert.match(read('src/data/image-rights.ts'),/Public domain; Library of Congress, Geography and Map Division, Sanborn Maps Collection/);
 console.log('PASS Vernon four-page authority cluster, source attribution, visitor FAQs and reciprocal links');
+if (process.argv.includes('--browser')) {
+  const { createRequire } = await import('node:module');
+  const { chromium } = createRequire(import.meta.url)(process.env.PLAYWRIGHT_CORE_PATH || '/tmp/texasdefined-vernon-qa/node_modules/playwright-core');
+  const browser = await chromium.launch({ headless: true, executablePath: process.env.CHROME_BIN, args: ['--no-sandbox','--disable-dev-shm-usage'] });
+  const origin = (process.env.PRODUCTION_ORIGIN || 'https://texasdefined.com').replace(/\/$/,'');
+  const targets = [
+    { image: 'Downtown Vernon, Texas, photographed', credit: 'Billy Hathorn', schema: 'City', marker: 'Real West' },
+    { image: "Doan's Adobe House in rural Wilbarger County", credit: 'Robert Mustell', schema: 'AdministrativeArea', marker: 'Local questions about Wilbarger County' },
+    { image: 'Red River Valley Museum building in Vernon', credit: 'Billy Hathorn', schema: 'Museum', marker: 'Berry Gallery' },
+    { image: 'June 1920 Sanborn map marking the county jail', credit: 'Archival map:', schema: 'Museum', marker: 'not a photograph of the present museum' },
+  ];
+  const evidence = { checkedAt: new Date().toISOString(), results: [], failures: [] };
+  mkdirSync('.artifacts/vernon-browser', { recursive: true });
+  try {
+    for (const [width, height] of [[390,844],[768,1024],[1440,900]]) {
+      const context = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: 1, isMobile: width === 390, hasTouch: width === 390 });
+      await context.route(/(?:google-analytics|googletagmanager|connect\.facebook\.net)/i, route => route.abort());
+      for (const [index, path] of paths.entries()) {
+        const page = await context.newPage();
+        const name = path.split('/').at(-1)+'-'+width;
+        const target=targets[index];
+        try {
+          const response=await page.goto(origin+path,{waitUntil:'domcontentloaded',timeout:60000});
+          assert.equal(response?.status(),200);
+          await page.locator('h1').first().waitFor({state:'visible',timeout:20000});
+          assert.equal(await page.locator('h1').count(),1);
+          assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'),origin+path);
+          const robots=await page.locator('meta[name="robots"]').getAttribute('content');
+          assert.equal(Boolean(robots?.includes('noindex')),index===3);
+          const desc=await page.locator('meta[name="description"]').getAttribute('content');
+          assert.ok(desc && desc.length>=90 && desc.length<=170);
+          for (const other of paths.filter(x=>x!==path)) assert.ok(await page.locator('a[href="'+other+'"]').count(), 'Missing rendered reciprocal link '+other);
+          const schema=await page.locator('script[type="application/ld+json"]').allTextContents();
+          for (const item of schema) JSON.parse(item);
+          assert.ok(schema.some(item=>item.includes('"'+target.schema+'"')));
+          const image=page.getByAltText(target.image,{exact:false}).first();
+          await image.waitFor({state:'visible',timeout:20000});
+          await image.scrollIntoViewIfNeeded();
+          await image.evaluate(el=>el.decode());
+          const img=await image.evaluate(el=>({width:el.naturalWidth,alt:el.alt,src:el.currentSrc}));
+          assert.ok(img.width>=500 && img.alt);
+          const body=await page.locator('body').innerText();
+          assert.ok(body.toLowerCase().includes(target.credit.toLowerCase()),'Missing visible credit');
+          assert.ok(body.toLowerCase().includes(target.marker.toLowerCase()) || (index===3 && img.alt.includes(target.marker)), 'Missing content marker');
+          const overflow=await page.evaluate(()=>document.documentElement.scrollWidth-document.documentElement.clientWidth);
+          assert.ok(overflow<=4,'Horizontal overflow '+overflow);
+          await page.screenshot({path:'.artifacts/vernon-browser/'+name+'.png',animations:'disabled'});
+          evidence.results.push({name,path,width,robots,description:desc,overflow,image:img});
+        } catch (error) {
+          evidence.failures.push({name,error:String(error)});
+          await page.screenshot({path:'.artifacts/vernon-browser/'+name+'-failure.png',animations:'disabled'}).catch(()=>{});
+        } finally { await page.close(); }
+      }
+      await context.close();
+    }
+  } finally {
+    await browser.close();
+    writeFileSync('.artifacts/vernon-browser/results.json',JSON.stringify(evidence,null,2)+'\n');
+  }
+  for (const failure of evidence.failures) console.error(failure);
+  assert.equal(evidence.failures.length,0,'Responsive authority acceptance failed');
+  assert.equal(evidence.results.length,12);
+  console.log('PASS 12 Vernon cluster desktop, tablet and mobile browser sessions');
+  process.exit(0);
+}
 if(!process.argv.includes('--live')) process.exit(0);
 const origin=(process.env.PRODUCTION_ORIGIN||'https://texasdefined.com').replace(/\/$/,'');
 const report={reviewedAt:new Date().toISOString(),failures:[],observations:[]};
