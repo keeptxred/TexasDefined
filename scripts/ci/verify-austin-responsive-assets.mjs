@@ -26,6 +26,11 @@ for(const r of roster){
 }
 assert.equal(seen.size,16);
 const route=read("src/routes/destination.$slug.tsx"),relationship=read("src/data/destination-relationships.functions.ts");
+const articleRoute=read("src/routes/article.$slug.tsx");
+for (const [label, source] of [["destination", route], ["article", articleRoute]]) {
+  assert.ok(source.includes('import("@/data/knowledge-graph")'), `${label}: statewide graph must load on demand`);
+  assert.doesNotMatch(source, /^import\s+(?!type\b)[^;]*\sfrom\s+["\']@\/data\/knowledge-graph["\']/m, `${label}: no eager statewide graph in the shared entry`);
+}
 for(const s of ["responsiveHero?.srcSet","responsiveGallery?.srcSet","AUSTIN_REVIEWED_SLUGS.has(destination.slug)","? Promise.resolve([])"])assert.ok(route.includes(s),s);
 assert.ok(relationship.includes("featuredDestinationRelationships(origin, groups)"),"only actually displayed relationship records");
 console.log("AUSTIN_RESPONSIVE_ASSET_CONTRACT_PASS: eight exact licensed source identities, sixteen binary hashes and responsive render wiring");

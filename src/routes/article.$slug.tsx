@@ -20,7 +20,7 @@ import { showSeasonDecision } from "@/data/destination-editorial-relevance";
 import { shouldNoindexTexasGatewayArticle } from "@/data/fixtures/texas-gateway-index-readiness";
 import { articleQuery, articlesQuery, authorsQuery, categoriesQuery } from "@/data/queries";
 import { getDestinationsBySlugs } from "@/data/destination-collections.functions";
-import { loadTexasKnowledgeGraph } from "@/data/knowledge-graph";
+import type { loadTexasKnowledgeGraph } from "@/data/knowledge-graph";
 import { canonicalEntityPath } from "@/data/knowledge-graph/relationships";
 import { localArticleAuthoritySources } from "@/data/local-article-authority-sources";
 import { remoteEvergreenAuthoritySources } from "@/data/remote-evergreen-authority-sources";
@@ -292,7 +292,9 @@ export const Route = createFileRoute("/article/$slug")({
       // This guide has explicit, reviewed editorial links. A statewide alias scan
       // misidentifies the town of Rusk as Rusk County and the city of Austin
       // as Austin County; avoid that scan and curate its structured entities.
-      article.slug === "texas-state-railroad-rusk-palestine-history-guide" ? Promise.resolve([]) : loadTexasKnowledgeGraph(),
+      article.slug === "texas-state-railroad-rusk-palestine-history-guide"
+        ? Promise.resolve([])
+        : import("@/data/knowledge-graph").then(({ loadTexasKnowledgeGraph }) => loadTexasKnowledgeGraph()),
     ]);
     const graph = articleAutoLinkGraph(article, completeGraph);
     // A Wikimedia photo inside /media/remote?url= carries double encoding:

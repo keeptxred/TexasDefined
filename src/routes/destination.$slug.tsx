@@ -36,7 +36,7 @@ import type { DestinationAuditResult } from "@/data/destination-audit";
 import { showSeasonDecision, showAdvancePlanningDecision } from "@/data/destination-editorial-relevance";
 import { distanceMiles, featuredDestinationRelationships } from "@/data/destination-relationships";
 import { getDestinationRelationshipGroups } from "@/data/destination-relationships.functions";
-import { findCompleteTexasEntity, loadTexasKnowledgeGraph } from "@/data/knowledge-graph";
+import type { loadTexasKnowledgeGraph } from "@/data/knowledge-graph";
 import { articlesQuery, categoriesQuery, destinationQuery, regionsQuery } from "@/data/queries";
 import { isTopTexasAttraction } from "@/data/top-texas-attractions";
 import { museumAuthoritySlugs } from "@/data/museum-authority-slugs";
@@ -261,9 +261,11 @@ export const Route = createFileRoute("/destination/$slug")({
       // applies to the city record, and retain a fallback if it disappears.
       (AUSTIN_REVIEWED_SLUGS.has(destination.slug) || (destination.slug === "palestine" && destination.bodyReferences))
         ? Promise.resolve([])
-        : destination.slug === "alvin-historical-museum"
-        ? findCompleteTexasEntity("city:alvin").then((entity) => entity?.id === "city:alvin" ? [entity] : loadTexasKnowledgeGraph())
-        : loadTexasKnowledgeGraph(),
+        : import("@/data/knowledge-graph").then(({ findCompleteTexasEntity, loadTexasKnowledgeGraph }) =>
+          destination.slug === "alvin-historical-museum"
+            ? findCompleteTexasEntity("city:alvin").then((entity) => entity?.id === "city:alvin" ? [entity] : loadTexasKnowledgeGraph())
+            : loadTexasKnowledgeGraph(),
+        ),
       context.queryClient.ensureQueryData(categoriesQuery()),
       getDestinationRelationshipGroups({ data: { slug: params.slug } }),
       context.queryClient.ensureQueryData(regionsQuery()),
