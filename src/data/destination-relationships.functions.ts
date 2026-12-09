@@ -12,11 +12,9 @@ export const getDestinationRelationshipGroups = createServerFn({ method: "GET" }
     if (!data.slug) return [];
 
     const [
-      { getResolvedDestination },
       { buildDestinationRelationshipGroups, featuredDestinationRelationships, projectDestinationRelationshipGroups },
       { prepareDestinationForDelivery },
     ] = await Promise.all([
-      import("./destination-query-runtime"),
       import("./destination-relationships"),
       import("@/lib/editorial-image-delivery"),
     ]);
@@ -26,7 +24,11 @@ export const getDestinationRelationshipGroups = createServerFn({ method: "GET" }
     // origin and related-place candidates; only resolve the origin remotely when
     // it is not present in the preserved catalog.
     const preservedDestination = preservedExploreDestinations.find((destination) => destination.slug === data.slug);
-    const destination = preservedDestination ?? await getResolvedDestination(data.slug);
+    const approvedAustinDestination = !preservedDestination && AUSTIN_REVIEWED_SLUGS.has(data.slug)
+      ? await import("./austin-reviewed-destination-runtime").then(({ getReviewedAustinDestination }) => getReviewedAustinDestination(data.slug))
+      : undefined;
+    const destination = preservedDestination ?? approvedAustinDestination
+      ?? await import("./destination-query-runtime").then(({ getResolvedDestination }) => getResolvedDestination(data.slug));
     if (!destination) return [];
 
     const catalog = preservedExploreDestinations.map(prepareDestinationForDelivery);
@@ -35,9 +37,9 @@ export const getDestinationRelationshipGroups = createServerFn({ method: "GET" }
     const groups = buildDestinationRelationshipGroups(origin, catalog);
     if (AUSTIN_REVIEWED_SLUGS.has(data.slug)) {
       // Both visible related cards and the matching schema use these same six.
-      // Do not serialize dozens of unused full destination records into SSR.
+      // Keep only card/schema fields; full related editorial records are unused.
       const displayed = featuredDestinationRelationships(origin, groups);
-      return displayed.length ? [{ id: "curated-pairings", title: "Related places", eyebrow: "Plan the route", description: "Editorial pairings and nearby destinations", destinations: displayed }] : [];
+      return displayed.length ? projectDestinationRelationshipGroups([{ id: "curated-pairings", title: "Related places", eyebrow: "Plan the route", description: "Editorial pairings and nearby destinations", destinations: displayed }]) : [];
     }
     return data.slug === "palestine" ? projectDestinationRelationshipGroups(groups) : groups;
   });

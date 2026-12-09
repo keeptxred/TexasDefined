@@ -45,6 +45,7 @@ const prebuildChecks = [
   ['SSR/DATES', 'Prevent browser timezone hydration mismatch for destination review dates', 'node', ['--test', 'scripts/ci/editorial-review-date.test.mjs']],
   ['AUSTIN/AUTHORITY', 'Validate Austin visitor facts, original editorial depth, image rights, sources and canonical contracts', 'node', ['scripts/ci/verify-austin-authority-batch.mjs']],
   ['AUSTIN/AUTHORITY', 'Validate Mount Bonnell visitor facts, geology, rights and canonical contracts', 'node', ['scripts/ci/verify-mount-bonnell.mjs']],
+  ['AUSTIN/PERFORMANCE', 'Require exact approved Austin resolver parity and zero remote requests', 'node', ['scripts/data/validate-austin-reviewed-runtime.mjs']],
   ['AUSTIN/SOURCES', 'Preserve every official source outcome, including access restrictions', 'node', ['--test', 'scripts/ci/austin-source-watch.test.mjs']],
   ['HOTEL/AUTHORITY', 'Preserve separate Hotel Paso del Norte schema and editorial contract', 'node', ['scripts/data/validate-hotel-paso-del-norte-authority.mjs']],
 
