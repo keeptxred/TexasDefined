@@ -277,7 +277,7 @@ export const fishingTechniqueAuthorityContent: Record<PublishedFishingTechniqueS
       bullets: [
         "A Texas game fish, or any part of a game fish, cannot be used as bait. Check the allowed nongame species and collection methods before collecting minnows or shad.",
         "Commercial live bait that has not touched public lake water may be transported in water from another lawful source with a dated receipt identifying the bait seller. Keep that receipt.",
-        "Commercially purchased live bait exposed to public-waterbody water may only be used on that water body. Personally caught live bait has separate rules: do not transport it in water from the source body aboard a vessel, and check restrictions on leaving certain waters with live baitfish.",
+        "Commercially purchased live bait exposed to water from a public water body may only be used on that water body. Personally caught live bait has separate rules: do not transport it in water from the source body aboard a vessel, and check restrictions on leaving certain waters with live baitfish.",
         "Before leaving or approaching a public fresh water body, drain vessels, livewells, bait buckets and other onboard receptacles as required by TPWD's invasive-species rules.",
         "Some Texas counties, rivers and reservoirs add species or possession restrictions. Check current water-specific exceptions rather than assuming every lawful bait fish may travel everywhere.",
       ],

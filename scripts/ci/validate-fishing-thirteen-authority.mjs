@@ -73,6 +73,8 @@ for (const phrase of ["functioning aerator", "slip-sinker", "crappie brush", "ho
 for (const phrase of ["dated receipt", "public water", "drain vessels", "lake water"]) {
   assert(techniqueAuthority.includes(phrase), `Live-bait TPWD handling explanation missing: ${phrase}`);
 }
+assert(regulations.includes("2026") && regulations.includes("license") && regulations.includes("harvest"), "Current direct regulatory answers must remain visible");
+assert(bassGuide.indexOf("<FishingMerchSpotlight") > bassGuide.indexOf("bass-identification"), "Merchandise must follow species identification guidance");
 assert(productionWorkflow.includes("run: node scripts/ci/verify-42-page-pairs-production.mjs"), "A successful production fishing release must exercise the strict live 42-pair editorial watchdog");
 assert(pairWatch.includes("incomplete/duplicate SSR lake inventory") && pairWatch.includes("new Set(lakeLinks).size"),
   "The 42-pair watchdog must verify complete, unique SSR lake links rather than a retired copy string");
