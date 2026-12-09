@@ -1,9 +1,21 @@
-import { useSuspenseQuery } from '@tanstack/react-query';
+import { queryOptions, useSuspenseQuery } from '@tanstack/react-query';
 
-import { destinationsQuery } from '@/data/queries';
-import type { Destination } from '@/data/types';
+import { getCountyHistoricSites } from '@/data/county-historic-sites.functions';
+import { normalizeHistoricSiteCounty, type CountyHistoricSite } from '@/data/county-historic-site-payload';
+export type { CountyHistoricSite } from '@/data/county-historic-site-payload';
 
-export type CountyHistoricSite = Pick<Destination, 'slug' | 'name' | 'nearestTown' | 'summary' | 'county'>;
+function countyHistoricSitesQuery(countyName: string) {
+  const county = normalizeHistoricSiteCounty(countyName);
+  return queryOptions({
+    queryKey: ['county-historic-sites', 'texasdefined', county],
+    queryFn: () => getCountyHistoricSites({ data: { countyName: county } }),
+    staleTime: 10 * 60 * 1000,
+    gcTime: 30 * 60 * 1000,
+    refetchOnWindowFocus: false,
+    refetchOnMount: false,
+    refetchOnReconnect: false,
+  });
+}
 
 export function CountyHistoricSites({ countyName, destinations }: { countyName: string; destinations?: CountyHistoricSite[] }) {
   if (destinations !== undefined) return <CountyHistoricSitesList countyName={countyName} destinations={destinations} />;
@@ -11,7 +23,7 @@ export function CountyHistoricSites({ countyName, destinations }: { countyName: 
 }
 
 function QueriedCountyHistoricSites({ countyName }: { countyName: string }) {
-  const { data: destinations } = useSuspenseQuery(destinationsQuery({ category: 'historic-sites' }));
+  const { data: destinations } = useSuspenseQuery(countyHistoricSitesQuery(countyName));
   return <CountyHistoricSitesList countyName={countyName} destinations={destinations} />;
 }
 
