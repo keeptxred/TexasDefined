@@ -1091,3 +1091,11 @@ test('historical asset seeds rotate among recent successful protected main relea
   assert.deepEqual(selectRecentVerifiedAssetSeeds({workflow_runs:[valid]},now,String(valid.id)),[]);
   assert.throws(()=>selectRecentVerifiedAssetSeeds({},now));
 });
+
+test('new lazy state park visitor essentials are included in the actual built route inventory', () => {
+  const name = 'StateParkVisitorEssentials-AbCd1234.js';
+  const required = ['texas-high-school-football-teams_._slug.lazy-LUNlVWLt.js', 'property-tax.taxing-unit._unit-BdLFe-27.js'];
+  const selected = selectBuiltRouteAssets([...required, name]).map(x => x.path);
+  assert.ok(selected.includes('/assets/' + name));
+  assert.ok(!selectBuiltRouteAssets(required).some(x => x.path === '/assets/' + name));
+});

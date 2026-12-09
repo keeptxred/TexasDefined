@@ -171,8 +171,9 @@ check(runtime.includes("import { enforceFredericksburgJohnsonCityHeritageAuthori
       "Corridor authority must follow all generic town, museum and historic enrichments in both resolvers");
 
 check(planner.includes("<DestinationAuthoritySections destination={destination} />"), "Visible guide and research sections absent");
-check(planner.includes("townAuthorityContextualLinks(destination)"), "Town/attraction contextual backlinks absent");
-check(planner.includes('from "@/data/town-authority-links"'), "Destination client must import lightweight links only");
+const plannerRuntime = read("src/data/destination-planner-links.runtime.ts");
+check(plannerRuntime.includes("townAuthorityContextualLinks(destination)") && planner.includes("getDestinationPlannerLinks({ data })"), "Town/attraction contextual backlinks absent");
+check(plannerRuntime.includes('from "./town-authority-links"') && !planner.includes('from "@/data/town-authority-links"'), "Destination browser must not import the link catalog directly");
 for (const required of ["guide.itineraries.map", "guide.sources.filter", "noopener noreferrer"]) {
   check(authority.includes(required), "Shared authority template missing " + required);
 }

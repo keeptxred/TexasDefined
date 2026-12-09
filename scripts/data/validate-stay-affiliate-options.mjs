@@ -491,7 +491,7 @@ if (!eventRoute.includes('LEGACY_PLAN_VISIT_HEADING') || !eventRoute.includes('"
 for (const [needle, label] of [
   ['data-stay-nearby-slot', 'destination in-content Stay Nearby slot'],
   ['Places to stay near ${destination.name}', 'destination stay-slot accessibility label'],
-  ['destinationEditorialLinks(destination.slug)', 'destination-specific planning adjacency'],
+  ['getDestinationPlannerLinks({ data })', 'destination-specific planning adjacency'],
   ['Related editorial guides for ${destination.name}', 'accessible related-guide navigation'],
 ]) requireText(destinationPlanner, needle, label);
 
