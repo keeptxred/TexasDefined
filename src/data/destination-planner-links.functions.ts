@@ -14,6 +14,13 @@ export const getDestinationPlannerLinks = createServerFn({ method: "POST" })
       coordinates: { lat: data.coordinates.lat, lng: data.coordinates.lng }, region: data.region };
   })
   .handler(async ({ data }) => {
+    // Only exact reviewed source locations qualify; noncanonical requests
+    // and all other guides still use the original statewide resolver.
+    if (data.nearestTown === "Austin" && data.county === "Travis" && data.region === "hill-country") {
+      const { reviewedAustinPlannerProjection } = await import("./austin-reviewed-planner-projection");
+      const projected = reviewedAustinPlannerProjection(data);
+      if (projected !== undefined) return projected;
+    }
     // The statewide historic-site graph evaluates reciprocal edges at module
     // initialization; never ship that source/runtime merely to render a few links.
     const { resolveDestinationPlannerLinks } = await import("./destination-planner-links.runtime");

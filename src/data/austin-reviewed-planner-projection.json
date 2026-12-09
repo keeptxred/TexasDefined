@@ -1,0 +1,198 @@
+[
+  {
+    "destination": {
+      "slug": "mount-bonnell",
+      "nearestTown": "Austin",
+      "county": "Travis",
+      "coordinates": {
+        "lat": 30.3211,
+        "lng": -97.7736
+      },
+      "region": "hill-country"
+    },
+    "links": [
+      {
+        "href": "/fishing/lakes/lake-austin",
+        "label": "Lake Austin fishing and access guide",
+        "description": "Understand the reservoir below the overlook and actual water access."
+      },
+      {
+        "href": "/destination/congress-avenue-bridge-bats",
+        "label": "Congress Avenue Bridge bats",
+        "description": "Compare a downtown wildlife evening with the west Austin ridge."
+      },
+      {
+        "href": "/destination/austin-nature-and-science-center",
+        "label": "Austin Nature & Science Center",
+        "description": "Pair a ridge geology visit with a separate nature-learning outing."
+      },
+      {
+        "href": "/city/austin",
+        "label": "Austin city guide",
+        "description": "Plan a west Austin overlook alongside central-city sightseeing."
+      },
+      {
+        "href": "/county/travis",
+        "label": "Travis County guide",
+        "description": "Explore the Colorado River and limestone Hill Country landscape."
+      },
+      {
+        "href": "/explore/near/austin",
+        "label": "Explore near Austin",
+        "description": "Compare short outdoor stops and longer Hill Country hikes."
+      },
+      {
+        "href": "/texas-paddling-guide",
+        "label": "Texas paddling guide",
+        "description": "Compare a land-based overlook with named paddling routes and water access."
+      }
+    ]
+  },
+  {
+    "destination": {
+      "slug": "congress-avenue-bridge-bats",
+      "nearestTown": "Austin",
+      "county": "Travis",
+      "coordinates": {
+        "lat": 30.26126,
+        "lng": -97.74531
+      },
+      "region": "hill-country"
+    },
+    "links": [
+      {
+        "href": "/texas-paddling-guide",
+        "label": "Texas paddling guide: Lady Bird Lake",
+        "description": "Compare official paddling routes and access before a separate water outing."
+      },
+      {
+        "href": "/destination/mount-bonnell",
+        "label": "Mount Bonnell",
+        "description": "Choose a different Austin outdoor experience."
+      },
+      {
+        "href": "/destination/historic-driskill-hotel",
+        "label": "Historic Driskill Hotel",
+        "description": "Combine a downtown architecture stop with the seasonal wildlife evening."
+      },
+      {
+        "href": "/destination/austin-nature-and-science-center",
+        "label": "Austin Nature & Science Center",
+        "description": "Choose a daytime nature-learning outing before seasonal bat viewing."
+      },
+      {
+        "href": "/city/austin",
+        "label": "Austin city guide",
+        "description": "Plan your downtown Austin visit and compare its visitor districts."
+      },
+      {
+        "href": "/county/travis",
+        "label": "Travis County guide",
+        "description": "Place this landmark within the county’s historic and natural visitor network."
+      },
+      {
+        "href": "/explore/near/austin",
+        "label": "Explore near Austin",
+        "description": "Compare other central Austin destinations and regional outings."
+      },
+      {
+        "href": "/wildlife-species/texas-bats",
+        "label": "Texas bat species and conservation",
+        "description": "Learn how the urban colony fits the statewide wildlife story."
+      }
+    ]
+  },
+  {
+    "destination": {
+      "slug": "texas-governors-mansion",
+      "nearestTown": "Austin",
+      "county": "Travis",
+      "coordinates": {
+        "lat": 30.272778,
+        "lng": -97.742778
+      },
+      "region": "hill-country"
+    },
+    "links": [
+      {
+        "href": "/destination/historic-driskill-hotel",
+        "label": "Historic Driskill Hotel",
+        "description": "Compare Greek Revival executive architecture with Romanesque commercial architecture."
+      },
+      {
+        "href": "/destination/lbj-presidential-library-austin",
+        "label": "LBJ Presidential Library",
+        "description": "Continue Texas government history with archival exhibits."
+      },
+      {
+        "href": "/city/austin",
+        "label": "Austin city guide",
+        "description": "Plan your downtown Austin visit and compare its visitor districts."
+      },
+      {
+        "href": "/county/travis",
+        "label": "Travis County guide",
+        "description": "Place this landmark within the county’s historic and natural visitor network."
+      },
+      {
+        "href": "/explore/near/austin",
+        "label": "Explore near Austin",
+        "description": "Compare other central Austin destinations and regional outings."
+      },
+      {
+        "href": "/destination/texas-state-capitol",
+        "label": "Texas State Capitol",
+        "description": "Compare the landmark with the Capitol’s civic architecture."
+      }
+    ]
+  },
+  {
+    "destination": {
+      "slug": "historic-driskill-hotel",
+      "nearestTown": "Austin",
+      "county": "Travis",
+      "coordinates": {
+        "lat": 30.268056,
+        "lng": -97.741389
+      },
+      "region": "hill-country"
+    },
+    "links": [
+      {
+        "href": "/destination/texas-governors-mansion",
+        "label": "Texas Governor’s Mansion",
+        "description": "Compare two distinct nineteenth-century Austin landmarks."
+      },
+      {
+        "href": "/destination/lbj-presidential-library-austin",
+        "label": "LBJ Presidential Library",
+        "description": "Explore the documentary record behind the hotel's Johnson-era connections."
+      },
+      {
+        "href": "/destination/congress-avenue-bridge-bats",
+        "label": "Congress Avenue Bridge bats",
+        "description": "Combine downtown architecture with seasonal evening wildlife viewing."
+      },
+      {
+        "href": "/city/austin",
+        "label": "Austin city guide",
+        "description": "Plan your downtown Austin visit and compare its visitor districts."
+      },
+      {
+        "href": "/county/travis",
+        "label": "Travis County guide",
+        "description": "Place this landmark within the county’s historic and natural visitor network."
+      },
+      {
+        "href": "/explore/near/austin",
+        "label": "Explore near Austin",
+        "description": "Compare other central Austin destinations and regional outings."
+      },
+      {
+        "href": "/destination/texas-state-capitol",
+        "label": "Texas State Capitol",
+        "description": "Compare the landmark with the Capitol’s civic architecture."
+      }
+    ]
+  }
+]
