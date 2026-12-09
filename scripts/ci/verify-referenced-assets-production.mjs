@@ -153,6 +153,7 @@ const OPTIONAL_BUILT_CHUNK_PATTERNS = [
   /^ProductCard-[A-Za-z0-9_-]+\.js$/,
   /^ProductDetailPage-[A-Za-z0-9_-]+\.js$/,
   /^DestinationVisitPlanner-[A-Za-z0-9_-]+\.js$/,
+  /^StateParkVisitorEssentials-[A-Za-z0-9_-]+\.js$/,
   /^CountySelectorField-[A-Za-z0-9_-]+\.js$/,
   /^destination-query-runtime-[A-Za-z0-9_-]+\.js$/,
   /^state-park-heroes-[A-Za-z0-9_-]+\.js$/,

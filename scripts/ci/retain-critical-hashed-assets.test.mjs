@@ -949,3 +949,8 @@ test('bounded prefetch never materializes a wrong-SHA old file or turns it into 
     assert.equal(existsSync(join(folder, 'ArticleCard-Exact2.js')), false);
   } finally { rmSync(temp, { recursive: true, force: true }); }
 });
+
+test('new lazy state park visitor essentials must remain eligible for verified old-asset retention', () => {
+  assert.equal(safeCriticalAsset('/assets/StateParkVisitorEssentials-AbCd1234.js'), true);
+  assert.equal(safeCriticalAsset('/assets/StateParkVisitorEssentials-AbCd1234.js?nocache=1'), false);
+});

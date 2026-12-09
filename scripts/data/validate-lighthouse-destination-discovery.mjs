@@ -16,7 +16,8 @@ for (const href of [
 ]) {
   assert(registry.includes(`href: \"${href}\"`), `Port Isabel destination must discover ${href}`);
 }
-assert(planner.includes('destinationEditorialLinks(destination.slug)'), "Destination visit planner must resolve destination editorial links");
+const plannerRuntime = read("src/data/destination-planner-links.runtime.ts");
+assert(plannerRuntime.includes('destinationEditorialLinks(destination.slug)') && planner.includes('getDestinationPlannerLinks({ data })'), "Destination visit planner must resolve destination editorial links on the server");
 assert(planner.includes("Plan your next stop"), "Destination visit planner editorial discovery heading is missing");
 assert(planner.includes("Related editorial guides for"), "Destination editorial discovery navigation landmark is missing");
 

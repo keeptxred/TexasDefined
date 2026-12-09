@@ -1,0 +1,171 @@
+[
+  {
+    "destination": {
+      "slug": "palestine",
+      "nearestTown": "Palestine",
+      "county": "Anderson",
+      "coordinates": {
+        "lat": 31.7621,
+        "lng": -95.6308
+      },
+      "region": "piney-woods"
+    },
+    "links": [
+      {
+        "href": "/destination/crockett",
+        "label": "Crockett",
+        "description": "Explore independently researched local history, visitor planning and nearby attractions."
+      }
+    ]
+  },
+  {
+    "destination": {
+      "slug": "fort-mckavett",
+      "nearestTown": "Fort McKavett",
+      "county": "Menard",
+      "coordinates": {
+        "lat": 30.825,
+        "lng": -100.105
+      },
+      "region": "hill-country"
+    },
+    "links": [
+      {
+        "href": "/destination/fort-lancaster",
+        "label": "Fort Lancaster",
+        "description": "Contrast the reconstructed daily functions of a fort with a remote West Texas ruin."
+      },
+      {
+        "href": "/destination/fort-griffin",
+        "label": "Fort Griffin",
+        "description": "Compare military, settlement and cattle-trail histories in the post-Civil War frontier."
+      },
+      {
+        "href": "/county/menard",
+        "label": "Menard County guide",
+        "description": "Plan a longer visit through the Menard and San Saba River corridor."
+      },
+      {
+        "href": "/destination/fort-davis-national-historic-site",
+        "label": "Fort Davis National Historic Site",
+        "description": "Compare the the frontier-fort circuit story through a separate Texas historic place. The San Antonio–El Paso road, reconstructed frontier post and Black Regular Army service."
+      },
+      {
+        "href": "/destination/menard",
+        "label": "Menard",
+        "description": "Explore independently researched local history, visitor planning and nearby attractions."
+      }
+    ]
+  },
+  {
+    "destination": {
+      "slug": "port-isabel-lighthouse",
+      "nearestTown": "Port Isabel",
+      "county": "Cameron",
+      "coordinates": {
+        "lat": 26.0764,
+        "lng": -97.2086
+      },
+      "region": "gulf-coast"
+    },
+    "links": [
+      {
+        "href": "/article/best-lighthouses-to-visit-in-texas",
+        "label": "Compare the best Texas lighthouse visits",
+        "description": "See why Port Isabel ranks first, then compare Bolivar, Halfmoon Reef, Lydia Ann, Matagorda Island and Sabine Pass by access and trip style."
+      },
+      {
+        "href": "/article/port-isabel-lighthouse-guide",
+        "label": "Read the full Port Isabel Lighthouse history",
+        "description": "Go deeper on the tower's maritime, military and preservation history before or after your visit."
+      },
+      {
+        "href": "/explore/lighthouses",
+        "label": "Open the Texas lighthouse map",
+        "description": "Place Port Isabel in the coastwide network of surviving, relocated and historic lighthouse sites."
+      },
+      {
+        "href": "/destination/palo-alto-battlefield-national-historical-park",
+        "label": "Palo Alto Battlefield",
+        "description": "Understand how the coast supplied Taylor's 1846 military campaign."
+      },
+      {
+        "href": "/destination/palmito-ranch-battlefield",
+        "label": "Palmito Ranch Battlefield",
+        "description": "Compare two historic places in Cameron County. Palmito Ranch is associated with the final land battle of the American Civil War, fought near the Rio Grande in May 1865."
+      },
+      {
+        "href": "/destination/iwo-jima-museum-monument",
+        "label": "Iwo Jima Museum and Monument",
+        "description": "Compare two historic places in Cameron County. The monument and museum commemorate the Marines associated with the famous flag-raising on Mount Suribachi during the 1945 Battle of Iwo Jima."
+      },
+      {
+        "href": "/destination/port-isabel",
+        "label": "Port Isabel",
+        "description": "Explore independently researched local history, visitor planning and nearby attractions."
+      }
+    ]
+  },
+  {
+    "destination": {
+      "slug": "mount-bonnell",
+      "nearestTown": "Austin",
+      "county": "Travis",
+      "coordinates": {
+        "lat": 30.3211,
+        "lng": -97.7736
+      },
+      "region": "hill-country"
+    },
+    "links": [
+      {
+        "href": "/fishing/lakes/lake-austin",
+        "label": "Lake Austin fishing and access guide",
+        "description": "Understand the reservoir below the overlook and actual water access."
+      },
+      {
+        "href": "/destination/congress-avenue-bridge-bats",
+        "label": "Congress Avenue Bridge bats",
+        "description": "Compare a downtown wildlife evening with the west Austin ridge."
+      },
+      {
+        "href": "/destination/austin-nature-and-science-center",
+        "label": "Austin Nature & Science Center",
+        "description": "Pair a ridge geology visit with a separate nature-learning outing."
+      },
+      {
+        "href": "/city/austin",
+        "label": "Austin city guide",
+        "description": "Plan a west Austin overlook alongside central-city sightseeing."
+      },
+      {
+        "href": "/county/travis",
+        "label": "Travis County guide",
+        "description": "Explore the Colorado River and limestone Hill Country landscape."
+      },
+      {
+        "href": "/explore/near/austin",
+        "label": "Explore near Austin",
+        "description": "Compare short outdoor stops and longer Hill Country hikes."
+      },
+      {
+        "href": "/texas-paddling-guide",
+        "label": "Texas paddling guide",
+        "description": "Compare a land-based overlook with named paddling routes and water access."
+      }
+    ]
+  },
+  {
+    "destination": {
+      "slug": "tyler-state-park",
+      "nearestTown": "Tyler",
+      "county": "Smith",
+      "coordinates": {
+        "lat": 32.482,
+        "lng": -95.301
+      },
+      "region": "piney-woods"
+    },
+    "links": []
+  }
+]

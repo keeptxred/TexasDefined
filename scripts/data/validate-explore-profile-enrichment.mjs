@@ -64,8 +64,8 @@ if (!route.includes('const substantiveModifiedAt = ["comanche-county-historical-
 for (const feature of [
   'StateParkVisitorEssentials',
   'DestinationAuthoritySections',
-  'destinationEditorialLinks(destination.slug)',
-  'townAuthorityContextualLinks(destination)',
+  'getDestinationPlannerLinks({ data })',
+  'DestinationPlannerEditorialLinks destination={destination}',
   'data-stay-nearby-slot',
   'BookingCarRentalCard',
   'destination.category === "road-trips"',
