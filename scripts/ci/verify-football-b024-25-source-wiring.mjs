@@ -72,4 +72,7 @@ assert.deepEqual(B024_SLUGS.filter(s=>!google.teamIndexableSlugs.includes(s)),["
 const productionEvidence=read('scripts/ci/verify-football-b024-production.mjs');
 assert.match(productionEvidence,/const report=\{batch:24,sourceCommit:/,'Chrome artifact must identify Batch024');
 assert.match(productionEvidence,/assert\.equal\(report\.batch,24,/,'Runtime evidence must enforce Batch024 identity');
+const runtimeEdgeFiles=productionEvidence.match(/const edgeFiles=\[([^\]]+)\];/);
+assert.ok(runtimeEdgeFiles,'Production verifier must declare its exact county input files');
+assert.deepEqual([...runtimeEdgeFiles[1].matchAll(/'([^']+)'/g)].map(m=>m[1]),groups.map(group=>'batch024-'+group+'-five-county-edges.ts'),'Production verifier must consume the same exact Batch024 county roster as the source contract');
 console.log('PASS exact 25 Batch024 source guides, 125 independent overview paragraphs, 150 FAQs, 25 county edges and refresh coverage; 555 historical certifications retained; only exact signed evidence may certify 25 new rows.');
