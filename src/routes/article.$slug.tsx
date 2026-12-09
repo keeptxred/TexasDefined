@@ -5,6 +5,7 @@ import { lazy, Suspense, useEffect } from "react";
 
 import { texasDefinedBrand } from "@/brand/texasdefined";
 import { heritagePhotoRightsForPath } from "@/data/heritage-photo-license-links";
+import { SAN_AUGUSTINE_ROAD_TRIP_REFERENCES } from "@/data/san-augustine-road-trip-references";
 import { ArticleBody, Byline } from "@/components/editorial/ArticleBody";
 import { LostMaplesFoliageStatus } from "@/components/editorial/LostMaplesFoliageStatus";
 import { ArticleCard } from "@/components/editorial/ArticleCard";
@@ -318,7 +319,7 @@ export const Route = createFileRoute("/article/$slug")({
           creator: { "@type": "Person" as const, name: "Paul B. Joiner" },
         }
       : null;
-    const imageRights = texasFlagImageRights ?? (/29567585500|Daingerfield_sp_reflection|guadalupe-river-state-park[.]jpg|Celina_High_School|Bart_Coan_Field_from_west|Panna_Maria_|Houston_texas_usa_skyline|ray-roberts-lake-isle-du-bois-unit|Modern_Blue_Bell_Creameries_factory_located_in_Brenham|Britten(?:%2520|%20| )USA|Cafe_Table_at_Ocho_Restaurant|State_Fair_of_Texas_September_2019_13|Magoffin_home_2009|Fredericksburg(?:%2520|%20| )July|Lee_Map_of_Texas_1836_UTA|Locomotive_125_Texas_State_Railroad_2024|van-zandt-county-courthouse-2010[.]webp/.test(article.hero.src)
+    const imageRights = texasFlagImageRights ?? (/Nacogdoches(?:%2520|%20| )downtown[.]jpg|29567585500|Daingerfield_sp_reflection|guadalupe-river-state-park[.]jpg|Celina_High_School|Bart_Coan_Field_from_west|Panna_Maria_|Houston_texas_usa_skyline|ray-roberts-lake-isle-du-bois-unit|Modern_Blue_Bell_Creameries_factory_located_in_Brenham|Britten(?:%2520|%20| )USA|Cafe_Table_at_Ocho_Restaurant|State_Fair_of_Texas_September_2019_13|Magoffin_home_2009|Fredericksburg(?:%2520|%20| )July|Lee_Map_of_Texas_1836_UTA|Locomotive_125_Texas_State_Railroad_2024|van-zandt-county-courthouse-2010[.]webp/.test(article.hero.src)
       ? (await import("@/data/image-rights")).imageRightsFor(article.hero.src) : null);
     return { article, authors, categories, related, destinations, graph, imageRights };
   },
@@ -418,6 +419,7 @@ export const Route = createFileRoute("/article/$slug")({
       publisher: { "@id": `${siteUrl}/#organization` },
       publishingPrinciples: `${siteUrl}/editorial-policy`,
       ...(article.sourceUrl ? { citation: article.sourceUrl } : primarySource ? { citation: primarySource.url } : {}),
+      ...(article.slug === "nacogdoches-san-augustine-historic-road-trip" && article.sources?.length ? { citation: article.sources.map((source) => source.url) } : {}),
       ...((texasExplainedPillarSlugs.has(article.slug) || texasExplainedSupportSlugs.has(article.slug)) ? {
         isPartOf: {
           "@type": "CollectionPage",
@@ -674,7 +676,7 @@ function ArticlePage() {
             insertBefore={footballTravelOffer} />
         ) : article.slug === "blue-bell-ice-cream-brenham-texas-history" ? (
           <ArticleBody blocks={article.body} entities={graph} sectionReferences={BLUE_BELL_SECTION_REFERENCES} />
-        ) : <ArticleBody blocks={article.body} entities={graph} />}
+         ) : article.slug === "nacogdoches-san-augustine-historic-road-trip" ? <ArticleBody blocks={article.body} entities={graph} sectionReferences={SAN_AUGUSTINE_ROAD_TRIP_REFERENCES} /> : <ArticleBody blocks={article.body} entities={graph} />}
       </div>
       {article.slug === "fredericksburg-texas-wineries-things-to-do-guide" ? (
         <Suspense fallback={<section className="my-10 border-t border-border pt-8" aria-label="Loading wine-country comparison and trip tools" />}>

@@ -10,7 +10,7 @@ export const sanAugustineCountySanAugustineMissionDoloresElCaminoPineyWoodsArtic
   title: "San Augustine County: Mission Dolores, El Camino Real and the Deep East Texas Piney Woods",
   dek: "San Augustine County layers Caddo homelands, Spanish mission history, Republic-era politics, courthouse-square architecture, working forests and Sam Rayburn Reservoir into one of East Texas’s richest historic landscapes.",
   category: "texas-history",
-  region: "east-texas",
+  region: "piney-woods",
   hero: {
     src: "https://commons.wikimedia.org/wiki/Special:Redirect/file/San_augustine_county_tx_courthouse_2015.jpg?width=1600",
     alt: "San Augustine County Courthouse in San Augustine, Texas",
@@ -20,7 +20,7 @@ export const sanAugustineCountySanAugustineMissionDoloresElCaminoPineyWoodsArtic
   },
   authorId: "a-hollis",
   publishedAt: "2026-08-19",
-  updatedAt: "2026-12-07",
+  updatedAt: "2026-12-09",
   readingMinutes: 15,
   tags: [
     "San Augustine County",
@@ -35,6 +35,60 @@ export const sanAugustineCountySanAugustineMissionDoloresElCaminoPineyWoodsArtic
     "Texas counties",
   ],
   featured: false,
+  sources: [
+  {
+    "label": "NPS: historic trail context",
+    "url": "https://www.nps.gov/places/mission-dolores-state-historic-site.htm"
+  },
+  {
+    "label": "Handbook of Texas: county geography",
+    "url": "https://www.tshaonline.org/handbook/entries/san-augustine-county"
+  },
+  {
+    "label": "Texas Historical Commission site",
+    "url": "https://thc.texas.gov/historic-sites/mission-dolores"
+  },
+  {
+    "label": "THC visitor access",
+    "url": "https://thc.texas.gov/state-historic-sites/mission-dolores/plan-your-visit-mission-dolores"
+  },
+  {
+    "label": "Handbook of Texas: town",
+    "url": "https://www.tshaonline.org/handbook/entries/san-augustine-tx-san-augustine-county"
+  },
+  {
+    "label": "National Register downtown district",
+    "url": "https://npgallery.nps.gov/AssetDetail/NRIS/07000269"
+  },
+  {
+    "label": "Comptroller: districts and tax offices",
+    "url": "https://comptroller.texas.gov/taxes/property-tax/county-directory/sanaugustine.php"
+  },
+  {
+    "label": "THC courthouse marker",
+    "url": "https://atlas.thc.texas.gov/Details/5405012729"
+  },
+  {
+    "label": "THC restoration history",
+    "url": "https://thc.texas.gov/preserve/preservation-programs/courthouse-preservation/restored-historic-courthouses/san-augustine-county"
+  },
+  {
+    "label": "Official county website",
+    "url": "https://www.co.san-augustine.tx.us/"
+  },
+  {
+    "label": "Election administration",
+    "url": "https://www.co.san-augustine.tx.us/page/sanaugustine.Elections"
+  },
+  {
+    "label": "Emergency management",
+    "url": "https://www.co.san-augustine.tx.us/page/sanaugustine.Emergency"
+  },
+  {
+    "label": "Chamber: Sassafras Festival 2026",
+    "url": "https://visitsanaugustinetx.org/event/sassafras-fest-2026/"
+  }
+],
   internalLinks: [
     { href: "/destination/san-augustine", label: "San Augustine downtown walking guide", description: "Find the Henderson memorial, earlier law offices, Hollis Building, Augus Theatre and Lewis Railroad Hotel." },
     { href: "/browse/counties", label: "Browse Texas counties", description: "Explore all 254 Texas county references and county guides." },
@@ -55,7 +109,7 @@ export const sanAugustineCountySanAugustineMissionDoloresElCaminoPineyWoodsArtic
     p("The name Ayish survives throughout San Augustine County in Ayish Bayou and in historical references to the Ayish Bayou District. Remembering that Indigenous foundation changes how the county’s early history reads: Mission Dolores and El Camino Real were not built across an empty wilderness, but through a place where Native communities had lived and traveled for generations."),
 
     h("Spain established Mission Dolores on the East Texas frontier"),
-    p("Spanish missionaries first established Nuestra Señora de los Dolores de los Ais in the early eighteenth century as part of Spain’s effort to hold its eastern frontier against French influence from Louisiana. The mission was founded in 1716, temporarily abandoned during a French threat in 1719 and reestablished in 1721. The site lay near the Ais community and along the road network that connected Spanish Texas with Natchitoches and Louisiana."),
+    p("Spanish missionaries first established Nuestra Señora de los Dolores de los Ais in the early eighteenth century as part of Spain’s effort to hold its eastern frontier against French influence from Louisiana. The modern National Park Service site history dates the first mission to 1717, abandonment to 1719 and the later establishment to 1721; an older NPS trail account uses 1722. The state operator identifies 1721 as the date of the surviving archaeological site. The site lay near the Ais community and along the road network that connected Spanish Texas with Natchitoches and Louisiana."),
     p("Mission Dolores never became a large mission community. The Ais continued to live largely according to their own patterns, while the priests, soldiers, local Native people and French traders often interacted through trade and practical cooperation. Spain closed the mission in 1773 after France no longer posed the same strategic threat following the Seven Years’ War."),
 
     h("Mission Dolores is now an archaeological historic site"),
@@ -122,6 +176,9 @@ export const sanAugustineCountySanAugustineMissionDoloresElCaminoPineyWoodsArtic
     p("San Augustine County makes the most sense when connected to its neighbors. Nacogdoches to the west shares Caddo, Spanish and revolutionary history. Sabine County to the east opens toward Louisiana and the Sabine River. Angelina County to the southwest connects the county to Lufkin, industrial timber history and the broader Sam Rayburn landscape."),
     p("Those relationships are older than the county lines. Indigenous trails, Spanish roads, rivers, trade routes and timber railroads all crossed modern boundaries. A county guide therefore becomes more useful when it helps visitors see San Augustine as one stop in a continuous Deep East Texas story."),
 
+    h("Local services and community life"),
+    p("The county government lists the courthouse at 100 W. Columbia and directs residents to commissioners court records, disaster planning, permits and septic information. Election administration is at the El Camino Justice Center, 225 N. Harrison; check current office instructions before visiting. The Texas Comptroller lists San Augustine and Broaddus ISDs as well as portions of Brookeland and Chireno districts in the county tax directory. Verify school attendance by address rather than treating county boundaries as school boundaries."),
+    p("The Chamber held its 36th annual Sassafras Festival on October 24, 2026, downtown, with music, art and crafts, barbecue and youth activities. No future date is assumed. Consult the chamber for the next announcement. The county’s emergency management office maintains emergency preparedness information; check its official guidance for flood or severe-weather planning, especially near reservoir and creek properties."),
     h("What defines San Augustine County"),
     p("San Augustine County is defined by how many eras occupy the same narrow corridor. A Caddo homeland became a Spanish mission frontier, then an entry route for settlers, a center of revolution and Republic politics, a courthouse town, a farming and timber county, and finally part of the Sam Rayburn recreation region."),
     p("The county remains small in population—the U.S. Census Bureau estimated about 7,700 residents in 2025—but its historical footprint is far larger. Mission Dolores, El Camino Real, the courthouse square, Piney Woods forests and the reservoir shoreline give San Augustine County a combination of history and landscape that few places of its size can match."),

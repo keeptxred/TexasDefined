@@ -144,10 +144,10 @@ const texasRevolutionHistoricSitesRoadTripStub: Article = {
 const nacogdochesSanAugustineHistoricRoadTripStub: Article = {
   id: "evergreen-nacogdoches-san-augustine-historic-road-trip", brandId: "texasdefined", slug: "nacogdoches-san-augustine-historic-road-trip",
   title: "Historic Road Trip: Nacogdoches, Caddo Country & San Augustine",
-  dek: "A two-to-three-day East Texas heritage trip with Caddo Mounds, Mission Dolores and El Camino Real.",
+  dek: "Explore Nacogdoches and San Augustine in two days: Caddo history, El Camino Real, Mission Dolores, historic downtowns and optional forest stops.",
   category: "texas-history",
   hero: { src: "https://commons.wikimedia.org/wiki/Special:Redirect/file/Nacogdoches%20downtown.jpg?width=1600", alt: "Historic downtown Nacogdoches", width: 1200, height: 804, credit: "Chris Litherland · CC BY 3.0 · Wikimedia Commons" },
-  authorId: "a-marisol", publishedAt: "2026-10-12", updatedAt: "2026-10-12", readingMinutes: 18,
+  authorId: "a-marisol", publishedAt: "2026-10-12", updatedAt: "2026-12-09", readingMinutes: 18,
   tags: ["Nacogdoches","San Augustine","Caddo Mounds","Mission Dolores","El Camino Real"], featured: true,
   sourceName: "Texas Historical Commission", sourceUrl: "https://thc.texas.gov/travel/historic-road-trips",
   body: [], relatedCollections: [], relatedDestinations: ["nacogdoches","mission-dolores","caddo-mounds-state-historic-site","san-augustine"]

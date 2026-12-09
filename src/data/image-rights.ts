@@ -13,6 +13,10 @@ const commonsRights = [
 ] as const;
 
 const REVIEWED_ATTRACTION_IMAGE_RIGHTS = [
+  { file: "Retail_Stores_San_Augustine_(1_of_1).jpg", creator: "Renelibrary", license: "https://creativecommons.org/licenses/by-sa/4.0/", copyrightNotice: "© Renelibrary, July 2019" },
+  { file: "Mission_Nuestra_Senora_de_los_Dolores_de_los_Ais_Site_(1_of_1).jpg", creator: "Renelibrary", license: "https://creativecommons.org/licenses/by-sa/4.0/", copyrightNotice: "© Renelibrary, February 2016" },
+  { file: "San_augustine_county_tx_courthouse_2015.jpg", creator: "Larry D. Moore", license: "https://creativecommons.org/licenses/by/4.0/", copyrightNotice: "© 2015 Larry D. Moore" },
+  { file: "Nacogdoches downtown.jpg", creator: "Chris Litherland (Photolitherland)", license: "https://creativecommons.org/licenses/by/3.0/", copyrightNotice: "© Chris Litherland, March 2009" },
   { file: "Red_River_Valley_Museum,_Vernon,_TX_Picture_2202.jpg", creator: "Billy Hathorn", license: "https://creativecommons.org/licenses/by-sa/3.0/", copyrightNotice: "© Billy Hathorn" },
   { file: "Downtown_Vernon,_TX_Picture_2209.jpg", creator: "Billy Hathorn", license: "https://creativecommons.org/licenses/by-sa/3.0/", copyrightNotice: "© Billy Hathorn, July 2008" },
   { file: "Congress_Avenue_Bats.jpg", creator: "Jerry Stratton (Capvideo)", license: "https://creativecommons.org/licenses/by-sa/4.0/", copyrightNotice: "© Jerry Stratton (Capvideo)" },
