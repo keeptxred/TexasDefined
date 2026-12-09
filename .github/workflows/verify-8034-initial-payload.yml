@@ -1,4 +1,4 @@
-name: Palestine optimized client payload acceptance
+name: Palestine projected SSR payload acceptance
 on:
   push:
     branches: [verify/authority-8034-county-family]
@@ -15,10 +15,10 @@ jobs:
           node-version: '22'
       - name: Wait for exact final release at both origins
         run: |
-          for attempt in $(seq 1 30); do
+          for attempt in $(seq 1 60); do
             curl -fsSL --compressed -H 'Accept-Encoding: gzip' --max-time 20 -D /tmp/public.h https://texasdefined.com/events >/tmp/public.html || true
             curl -fsSL --compressed -H 'Accept-Encoding: gzip' --max-time 20 -D /tmp/worker.h https://texasdefined-site.freddy-coppola.workers.dev/events >/tmp/worker.html || true
-            if grep -qi '^cache-control:.*no-transform' /tmp/public.h && grep -qi '^cache-control:.*no-transform' /tmp/worker.h && grep -qi '^content-encoding: gzip' /tmp/public.h && grep -qi '^content-encoding: gzip' /tmp/worker.h && grep -q 'bluebonnets-calendar-v2-800' /tmp/public.html && grep -q 'bluebonnets-calendar-v2-800' /tmp/worker.html; then
+            if grep -qi '^cache-control:.*no-transform' /tmp/public.h && grep -qi '^cache-control:.*no-transform' /tmp/worker.h && grep -qi '^content-encoding: gzip' /tmp/public.h && grep -qi '^content-encoding: gzip' /tmp/worker.h && grep -q 'bluebonnets-calendar-v2-800' /tmp/public.html && grep -q 'bluebonnets-calendar-v2-800' /tmp/worker.html && grep -aqE 'majorEventGuides:\$R\[[0-9]+\]=\[\$R\[[0-9]+\]=\{slug:"[^"]+",href:"[^"]+",name:"[^"]+",detail:' /tmp/public.html && grep -aqE 'majorEventGuides:\$R\[[0-9]+\]=\[\$R\[[0-9]+\]=\{slug:"[^"]+",href:"[^"]+",name:"[^"]+",detail:' /tmp/worker.html; then
               m=$(grep -aoE '/assets/main-[A-Za-z0-9_-]+[.]js' /tmp/public.html | sed -n '1p')
               n=$(grep -aoE '/assets/main-[A-Za-z0-9_-]+[.]js' /tmp/worker.html | sed -n '1p')
               if [[ -n "$m" && "$m" == "$n" ]] && curl -fsSL --compressed --max-time 30 "https://texasdefined.com$m" -o /tmp/main.js && curl -fsSL --compressed --max-time 30 "https://texasdefined-site.freddy-coppola.workers.dev$n" -o /tmp/main-direct.js && cmp -s /tmp/main.js /tmp/main-direct.js && [[ $(wc -c </tmp/main.js) -lt 1510000 ]]; then
@@ -41,7 +41,7 @@ jobs:
             try{
               const audit=await lighthouse('https://texasdefined.com'+path,{port:chrome.port,output:'json',logLevel:'error',onlyCategories:['performance','accessibility','best-practices','seo']});
               const lhr=audit.lhr;const network=lhr.audits['network-requests']?.details?.items||[];const missing=network.filter(n=>n.url.startsWith('https://texasdefined.com/assets/')&&n.statusCode>=400);const valid=['document-title','viewport','meta-description'].every(k=>lhr.audits[k]?.score===1)&&missing.length===0;const d={path,valid,missing,final:lhr.finalDisplayedUrl,scores:Object.fromEntries(Object.entries(lhr.categories).map(([k,v])=>[k,v.score])),metrics:Object.fromEntries(['server-response-time','first-contentful-paint','largest-contentful-paint','total-blocking-time','cumulative-layout-shift','speed-index'].map(k=>[k,lhr.audits[k]?.numericValue])),runtimeError:lhr.runtimeError,jsd:network.filter(n=>n.url.includes('/cdn-cgi/challenge-platform/scripts/jsd/')).map(n=>n.url),failed:Object.values(lhr.audits).filter(x=>x.score!==null&&x.score<0.9&&x.scoreDisplayMode!=='informative').map(x=>({id:x.id,score:x.score,displayValue:x.displayValue}))};
-              console.log('LIGHTHOUSE',JSON.stringify(d));result.push(d);fs.writeFileSync('lighthouse'+path.replaceAll('/','-')+'.json',JSON.stringify(lhr));
+              console.log('LIGHTHOUSE',JSON.stringify(d));console.log('LIGHTHOUSE_DIAGNOSTIC',JSON.stringify({path,lcp:lhr.audits['largest-contentful-paint-element']?.details,boot:(lhr.audits['bootup-time']?.details?.items||[]).slice(0,12),scripts:network.filter(x=>x.resourceType==='Script').sort((a,b)=>(b.transferSize||0)-(a.transferSize||0)).slice(0,15).map(x=>({url:x.url,transfer:x.transferSize,size:x.resourceSize,start:x.startTime,end:x.endTime})),lcpPhases:lhr.audits['lcp-breakdown-insight']?.details}));result.push(d);fs.writeFileSync('lighthouse'+path.replaceAll('/','-')+'.json',JSON.stringify(lhr));
             }catch(e){console.error('LIGHTHOUSE_ERROR',path,e.message);result.push({path,error:e.message})}finally{await chrome.kill()}
           }
           fs.writeFileSync('lighthouse-summary.json',JSON.stringify(result,null,2));if(result.some(x=>x.error||x.runtimeError||!x.valid||x.jsd?.length||x.scores?.['best-practices']!==1))process.exitCode=1;
@@ -60,10 +60,10 @@ jobs:
     steps:
       - name: Wait for exact final release at both origins
         run: |
-          for attempt in $(seq 1 30); do
+          for attempt in $(seq 1 60); do
             curl -fsSL --compressed -H 'Accept-Encoding: gzip' --max-time 20 -D /tmp/public.h https://texasdefined.com/events >/tmp/public.html || true
             curl -fsSL --compressed -H 'Accept-Encoding: gzip' --max-time 20 -D /tmp/worker.h https://texasdefined-site.freddy-coppola.workers.dev/events >/tmp/worker.html || true
-            if grep -qi '^cache-control:.*no-transform' /tmp/public.h && grep -qi '^cache-control:.*no-transform' /tmp/worker.h && grep -qi '^content-encoding: gzip' /tmp/public.h && grep -qi '^content-encoding: gzip' /tmp/worker.h && grep -q 'bluebonnets-calendar-v2-800' /tmp/public.html && grep -q 'bluebonnets-calendar-v2-800' /tmp/worker.html; then
+            if grep -qi '^cache-control:.*no-transform' /tmp/public.h && grep -qi '^cache-control:.*no-transform' /tmp/worker.h && grep -qi '^content-encoding: gzip' /tmp/public.h && grep -qi '^content-encoding: gzip' /tmp/worker.h && grep -q 'bluebonnets-calendar-v2-800' /tmp/public.html && grep -q 'bluebonnets-calendar-v2-800' /tmp/worker.html && grep -aqE 'majorEventGuides:\$R\[[0-9]+\]=\[\$R\[[0-9]+\]=\{slug:"[^"]+",href:"[^"]+",name:"[^"]+",detail:' /tmp/public.html && grep -aqE 'majorEventGuides:\$R\[[0-9]+\]=\[\$R\[[0-9]+\]=\{slug:"[^"]+",href:"[^"]+",name:"[^"]+",detail:' /tmp/worker.html; then
               m=$(grep -aoE '/assets/main-[A-Za-z0-9_-]+[.]js' /tmp/public.html | sed -n '1p')
               n=$(grep -aoE '/assets/main-[A-Za-z0-9_-]+[.]js' /tmp/worker.html | sed -n '1p')
               if [[ -n "$m" && "$m" == "$n" ]] && curl -fsSL --compressed --max-time 30 "https://texasdefined.com$m" -o /tmp/main.js && curl -fsSL --compressed --max-time 30 "https://texasdefined-site.freddy-coppola.workers.dev$n" -o /tmp/main-direct.js && cmp -s /tmp/main.js /tmp/main-direct.js && [[ $(wc -c </tmp/main.js) -lt 1510000 ]]; then
@@ -80,7 +80,18 @@ jobs:
           const assert=require('node:assert/strict'), {chromium}=require('playwright-core'), https=require('node:https'), zlib=require('node:zlib');
           const origins=['https://texasdefined.com','https://texasdefined-site.freddy-coppola.workers.dev'];
           const paths=['/destination/palestine','/county/anderson','/article/texas-state-railroad-rusk-palestine-history-guide','/events'];
-          const errors=[];
+          const errors=[];const vm=require('node:vm');
+          function checkProjected(html,path,origin){
+            if(path==='/county/anderson')return;
+            const stream=[...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)].map(m=>m[1]).find(s=>s.includes('$_TSR.router='));assert.ok(stream,'SSR router stream missing');
+            const sandbox=vm.createContext(Object.create(null));sandbox.self=sandbox;
+            try{vm.runInContext(stream,sandbox,{timeout:2000})}catch(e){if(!sandbox.$_TSR?.router)throw e}
+            const d=sandbox.$_TSR.router.matches.find(m=>m.l)?.l;assert.ok(d);
+            const bytes=x=>Buffer.byteLength(JSON.stringify(x));
+            const cards=path==='/destination/palestine'?d.relationshipGroups.flatMap(g=>g.destinations):path.includes('railroad-rusk')?d.destinations:null;
+            if(cards){assert.ok(cards.length>0);const allowed=['id','slug','name','summary','nearestTown','county','region','coordinates','hero','bestSeason','highlights','sourceCheckedAt','editorialDisplay'];assert.ok(cards.every(c=>Object.keys(c).every(k=>allowed.includes(k))));assert.ok(cards.every(c=>c.id&&c.slug&&c.name&&c.hero));assert.ok(bytes(cards)<(path==='/destination/palestine'?45000:8000));console.log('PROJECTED_PAYLOAD',JSON.stringify({origin,path,cards:cards.length,bytes:bytes(cards),slugs:cards.map(c=>c.slug)}))}
+            else {assert.ok(d.majorEventGuides.length>0&&d.calendarView.results.length>0);assert.ok(d.majorEventGuides.every(c=>Object.keys(c).sort().join(',')==='detail,href,name,slug'));assert.ok(d.calendarView.results.every(c=>!('ticketing' in c)&&!('sourceName' in c)&&!('slug' in c)&&('ticketCta' in c)));assert.ok(bytes(d)<160000);console.log('PROJECTED_PAYLOAD',JSON.stringify({origin,path,bytes:bytes(d),guides:d.majorEventGuides.length,results:d.calendarView.results.length,total:d.calendarView.totalCount,tickets:d.calendarView.results.filter(c=>c.ticketCta).length}))}
+          }
           async function get(url,headers={}){
             const start=performance.now();
             const rsp=await fetch(url,{headers:{accept:'text/html',...headers},signal:AbortSignal.timeout(45000)});
@@ -108,6 +119,7 @@ jobs:
                 const w=await wire(origin+path,encoding);
                 console.log('WIRE_QA',JSON.stringify({...w,html:undefined,origin,path,requested:encoding,jsd:w.html.includes('/cdn-cgi/challenge-platform/'),valid:w.html.includes('<title')}));
                 assert.equal(w.status,200);assert.ok(w.version&&w.html.includes('<title'));
+                if(encoding==='gzip')checkProjected(w.html,path,origin);
                 if(encoding==='identity'){assert.ok(!w.control.includes('no-transform'));assert.equal(w.encoding,null)}
                 else {assert.equal(w.encoding,encoding);assert.match(w.control,/no-transform/);assert.ok(w.raw<w.decoded);assert.ok(!w.html.includes('/cdn-cgi/challenge-platform/'))}
               }
