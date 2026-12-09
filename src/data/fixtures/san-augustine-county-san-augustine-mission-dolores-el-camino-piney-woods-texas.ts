@@ -41,6 +41,10 @@ export const sanAugustineCountySanAugustineMissionDoloresElCaminoPineyWoodsArtic
     "url": "https://www.nps.gov/places/mission-dolores-state-historic-site.htm"
   },
   {
+    "label": "Earlier NPS trail chronology (1722)",
+    "url": "https://home.nps.gov/elte/learn/photosmultimedia/mission-nuestra-senora-mission-de-los-dolores-de-los-ais.htm"
+  },
+  {
     "label": "Handbook of Texas: county geography",
     "url": "https://www.tshaonline.org/handbook/entries/san-augustine-county"
   },

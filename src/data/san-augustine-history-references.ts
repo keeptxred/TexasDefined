@@ -16,6 +16,10 @@ export const SAN_AUGUSTINE_HISTORY_REFERENCES = {
       "url": "https://www.nps.gov/places/mission-dolores-state-historic-site.htm"
     },
     {
+      "label": "Earlier NPS trail chronology (1722)",
+      "url": "https://home.nps.gov/elte/learn/photosmultimedia/mission-nuestra-senora-mission-de-los-dolores-de-los-ais.htm"
+    },
+    {
       "label": "Texas Historical Commission site",
       "url": "https://thc.texas.gov/historic-sites/mission-dolores"
     }
