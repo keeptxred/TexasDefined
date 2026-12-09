@@ -2,11 +2,8 @@ import { curatedDestinationPairings } from "./destination-curated-pairings";
 import { isPrimaryTripPlannerDestination } from "./destination-availability";
 import type { CategorySlug, Destination } from "./types";
 
-/** Only data consumed by the related cards, distances and related-place schema. */
-export type DestinationRelationshipCard = Pick<Destination,
-  "id" | "slug" | "name" | "summary" | "nearestTown" | "county" | "region" |
-  "coordinates" | "hero" | "bestSeason" | "highlights" | "sourceCheckedAt" | "editorialDisplay"
->;
+import { projectDestinationRelationshipCard, type DestinationRelationshipCard } from "./destination-card-payload";
+export type { DestinationRelationshipCard } from "./destination-card-payload";
 
 export type DestinationRelationshipGroup<T extends DestinationRelationshipCard = Destination> = {
   id: string;
@@ -23,13 +20,7 @@ export function projectDestinationRelationshipGroups(
 ): DestinationRelationshipGroup<DestinationRelationshipCard>[] {
   return groups.map((group) => ({
     ...group,
-    destinations: group.destinations.map(({
-      id, slug, name, summary, nearestTown, county, region, coordinates,
-      hero, bestSeason, highlights, sourceCheckedAt, editorialDisplay,
-    }) => ({
-      id, slug, name, summary, nearestTown, county, region, coordinates,
-      hero, bestSeason, highlights, sourceCheckedAt, editorialDisplay,
-    })),
+    destinations: group.destinations.map(projectDestinationRelationshipCard),
   }));
 }
 

@@ -10,6 +10,7 @@ import { LostMaplesFoliageStatus } from "@/components/editorial/LostMaplesFoliag
 import { ArticleCard } from "@/components/editorial/ArticleCard";
 import type { Article } from "@/data/types";
 import { DestinationCard } from "@/components/editorial/DestinationCard";
+import { projectDestinationRelationshipCard } from "@/data/destination-card-payload";
 import { Section, SectionHeader } from "@/components/editorial/SectionHeader";
 import { Container } from "@/components/layout/Container";
 import { magnoliaPeopleSchemaForArticle } from "@/data/magnolia-people-schema";
@@ -288,7 +289,12 @@ export const Route = createFileRoute("/article/$slug")({
       context.queryClient.ensureQueryData(authorsQuery()),
       context.queryClient.ensureQueryData(categoriesQuery()),
       ["texas-ecoregions-habitats-guide", "texas-state-railroad-rusk-palestine-history-guide"].includes(article.slug) ? Promise.resolve([]) : context.queryClient.ensureQueryData(articlesQuery({ category: article.category, limit: 4 })),
-      getDestinationsBySlugs({ data: { slugs: article.relatedDestinations.slice(0, 8) } }),
+      // The railroad guide renders related-place cards and their schema, not
+      // duplicate full destination editorials in its hydration data.
+      getDestinationsBySlugs({ data: { slugs: article.relatedDestinations.slice(0, 8) } }).then((destinations) =>
+        article.slug === "texas-state-railroad-rusk-palestine-history-guide"
+          ? destinations.map(projectDestinationRelationshipCard)
+          : destinations),
       // This guide has explicit, reviewed editorial links. A statewide alias scan
       // misidentifies the town of Rusk as Rusk County and the city of Austin
       // as Austin County; avoid that scan and curate its structured entities.

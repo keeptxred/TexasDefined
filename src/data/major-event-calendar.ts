@@ -1,5 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 
+import { projectLandingCalendarResult, projectLandingGuide } from "./events/landing-payload";
 import type { GlobalEventCalendarSearch } from "./events/texas-event-calendar.server";
 
 export const getMajorEventLandingDirectory = createServerFn({ method: "POST" })
@@ -15,9 +16,12 @@ export const getMajorEventLandingDirectory = createServerFn({ method: "POST" })
       import("./events/texas-event-calendar.server"),
     ]);
     const records = loadUpcomingTexasCalendarRecordsServer();
+    const directory = loadMajorEventLandingDirectoryServer();
+    const calendarView = buildGlobalEventCalendarServer(records, data);
     return {
-      ...loadMajorEventLandingDirectoryServer(),
+      ...directory,
+      majorEventGuides: directory.majorEventGuides.map(projectLandingGuide),
       upcomingEventRecords: buildTexasEventCarouselItemsServer(records.slice(0, 12)),
-      calendarView: buildGlobalEventCalendarServer(records, data),
+      calendarView: { ...calendarView, results: calendarView.results.map(projectLandingCalendarResult) },
     };
   });
