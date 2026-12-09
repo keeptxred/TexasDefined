@@ -511,6 +511,7 @@ test('discover observed old major article, destination, sports and discovery JS 
     'fishing.lakes._slug-bnM1eCOw.js',
     'texas-high-school-football-playoff-brackets-BG2nCdNx.js',
     'MuseumAuthorityNetworkSection-DMbCzSMq.js',
+    'CountyCityMuseums-TestHash.js',
     'museum-authority-heroes-DChJMGcZ.js',
     'texas-data.lazy-Bmna2q7H.js',
   ];
