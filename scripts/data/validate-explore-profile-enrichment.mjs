@@ -94,7 +94,7 @@ for (const feature of [
   'miles <= 75', 'COMPLEMENTARY_CATEGORIES', 'sameTown', 'nearbyComplementary',
   'similar', 'regional', 'const used = new Set<string>()',
   'item.slug !== destination.slug',
-  'export function featuredDestinationRelationships(',
+  'export function featuredDestinationRelationships<T extends DestinationRelationshipCard>(',
   'const curated = groups.filter((group) => group.id === "curated-pairings")',
   'unique([...curated, ...discovered])',
   '.slice(0, limit)',

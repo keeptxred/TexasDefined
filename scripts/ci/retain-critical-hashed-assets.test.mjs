@@ -43,6 +43,7 @@ test('retain only safe critical content-hashed JS/CSS, no arbitrary URL or trave
     '/assets/fishing.lakes._slug-bnM1eCOw.js',
     '/assets/texas-high-school-football-playoff-brackets-BG2nCdNx.js',
     '/assets/MuseumAuthorityNetworkSection-DMbCzSMq.js',
+    '/assets/CountyCityMuseums-TestHash.js',
     '/assets/museum-authority-heroes-DChJMGcZ.js',
     '/assets/texas-data.lazy-Bmna2q7H.js',
   ]) assert.equal(safeCriticalAsset(path), true, path);

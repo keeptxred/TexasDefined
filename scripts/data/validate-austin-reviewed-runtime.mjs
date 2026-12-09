@@ -20,7 +20,7 @@ try {
         const originalFetch = globalThis.fetch;
         globalThis.fetch = async () => { fetches++; throw new Error("Unexpected network request in approved Austin resolver"); };
         try {
-          const [{ getResolvedDestination }, { getReviewedAustinDestination }, { AUSTIN_REVIEWED_SLUGS }, { prepareDestinationForDelivery }, { destinationQuery, categoriesQuery }, { platform }, { buildDestinationRelationshipGroups, featuredDestinationRelationships }, { preservedExploreDestinations }] = await Promise.all([
+          const [{ getResolvedDestination }, { getReviewedAustinDestination }, { AUSTIN_REVIEWED_SLUGS }, { prepareDestinationForDelivery }, { destinationQuery, categoriesQuery }, { platform }, { buildDestinationRelationshipGroups, featuredDestinationRelationships, projectDestinationRelationshipGroups, distanceMiles }, { preservedExploreDestinations }] = await Promise.all([
             import("./src/data/destination-query-runtime"),
             import("./src/data/austin-reviewed-destination-runtime"),
             import("./src/lib/austin-reviewed-images"),
@@ -48,11 +48,18 @@ try {
             const preserved = preservedExploreDestinations.find(record => record.slug === slug);
             const oldOrigin = prepareDestinationForDelivery(preserved ?? full);
             const newOrigin = prepareDestinationForDelivery(preserved ?? direct);
-            assert.deepEqual(
-              featuredDestinationRelationships(oldOrigin, buildDestinationRelationshipGroups(oldOrigin, catalog)),
-              featuredDestinationRelationships(newOrigin, buildDestinationRelationshipGroups(newOrigin, catalog)),
-              slug + ": exact displayed relationship drift"
-            );
+            const oldDisplayed = featuredDestinationRelationships(oldOrigin, buildDestinationRelationshipGroups(oldOrigin, catalog));
+            const newDisplayed = featuredDestinationRelationships(newOrigin, buildDestinationRelationshipGroups(newOrigin, catalog));
+            assert.deepEqual(newDisplayed, oldDisplayed, slug + ": exact displayed relationship drift");
+            const group = { id: "curated-pairings", title: "Related places", eyebrow: "Plan the route", description: "Editorial pairings and nearby destinations", destinations: newDisplayed };
+            const projected = projectDestinationRelationshipGroups([group]);
+            const projectedDisplayed = featuredDestinationRelationships(newOrigin, projected);
+            assert.deepEqual(projectedDisplayed, oldDisplayed.map(({ id,slug,name,summary,nearestTown,county,region,coordinates,hero,bestSeason,highlights,sourceCheckedAt,editorialDisplay }) => ({ id,slug,name,summary,nearestTown,county,region,coordinates,hero,bestSeason,highlights,sourceCheckedAt,editorialDisplay })));
+            assert.deepEqual(projectedDisplayed.map(d => distanceMiles(newOrigin,d)), oldDisplayed.map(d => distanceMiles(oldOrigin,d)));
+            const priorBytes = Buffer.byteLength(JSON.stringify([group]));
+            const nextBytes = Buffer.byteLength(JSON.stringify(projected));
+            assert.ok(nextBytes < priorBytes, slug + ": relationship payload must shrink");
+            console.log(slug + ": related group raw JSON " + priorBytes + " -> " + nextBytes + " bytes");
           }
           assert.equal(getReviewedAustinDestination("unapproved-candidate"), undefined);
           assert.equal(fetches, 0);

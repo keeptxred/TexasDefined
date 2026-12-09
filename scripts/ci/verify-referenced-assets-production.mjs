@@ -124,6 +124,8 @@ const OPTIONAL_BUILT_CHUNK_PATTERNS = [
   /^fishing\.lakes\._slug-[A-Za-z0-9_-]+\.js$/,
   /^texas-high-school-football-playoff-brackets-[A-Za-z0-9_-]+\.js$/,
   /^MuseumAuthorityNetworkSection-[A-Za-z0-9_-]+\.js$/,
+  // New lazy county/city museum panels must remain available to previous HTML.
+  /^CountyCityMuseums-[A-Za-z0-9_-]+\.js$/,
   /^museum-authority-heroes-[A-Za-z0-9_-]+\.js$/,
   /^texas-data\.lazy-[A-Za-z0-9_-]+\.js$/,
   // Exact module families observed missing after Oct31 asset handoff on
