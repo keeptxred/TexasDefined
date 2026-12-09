@@ -6,7 +6,7 @@ import { isFishingCurrentlyClosed } from "./operational-closures";
 import { fishingFoundationAnchor, isCompleteFishingSpeciesSlug } from "./slugs";
 import { largemouthBassEditorialProfile } from "./species-profiles";
 import { fishIdentification } from "./species-identification";
-import { FISH_AUTHORITY_NOTES, FISH_AUTHORITY_SOURCES, FISH_AUTHORITY_EDITORIAL_UPDATED_AT } from "./species-authority-notes";
+import { FISH_AUTHORITY_NOTES, FISH_AUTHORITY_SOURCES, fishAuthorityEditorialDate } from "./species-authority-notes";
 import { fishingSpeciesCanonicalPath } from "./species-routing";
 
 const qualityScore = { excellent: 40, good: 30, fair: 20, poor: 10, unknown: 0 } as const;
@@ -14,7 +14,7 @@ const prominenceScore = { primary: 6, secondary: 3, present: 1 } as const;
 const canonicalPath = fishingSpeciesCanonicalPath("largemouth-bass");
 const siteUrl = `https://${texasDefinedBrand.identity.domain}`;
 // Actual bass editorial/operating-closure revision, not underlying source verification.
-const BASS_GUIDE_EDITORIAL_UPDATED_AT = FISH_AUTHORITY_EDITORIAL_UPDATED_AT;
+const BASS_GUIDE_EDITORIAL_UPDATED_AT = fishAuthorityEditorialDate("largemouth-bass");
 const bassAuthorityNote = FISH_AUTHORITY_NOTES["largemouth-bass"];
 
 function buildLargemouthBassHead(pageData: Awaited<ReturnType<typeof buildLargemouthBassPageData>>) {

@@ -13,7 +13,7 @@ function sample({ stale = false, noindex = false, omit = "" } = {}) {
     <div role="region" aria-label="Lake comparison table" tabindex="0">
       <table><thead><tr><th scope="col">Topic</th>${lakeLinks}</tr></thead>
       <tbody><tr><th scope="row">Source-backed fishery grades</th>
-      <td>Largemouth Bass — good; Crappie — poor</td></tr></tbody></table>
+      <td>Largemouth Bass — good; Crappie — poor</td></tr><tr><th scope="row">Recorded access, not open-now status</th>${selected.filter(slug => slug !== omit).map(slug => `<td>${slug === "aquilla-lake" ? "2 listed boat ramps; 1 listed shore/pier/kayak site" : "1 listed boat ramp"}</td>`).join("")}</tr></tbody></table>
     </div>
     <p>Recorded access, not open-now status. Access inventory is not a count of usable boat ramps.</p>
     <p>Official lake level and conditions</p>
@@ -44,4 +44,9 @@ test("rejects stale Alan Henry grade and missing comparison disclosure", () => {
   const r = assessFishingCompareHtml(body, selected);
   assert.ok(r.failures.includes("alanHenryOfficialGrades"));
   assert.ok(r.failures.includes("editorialDisclosure"));
+});
+
+test("rejects the Aquilla Tailrace pier misclassified as a third boat ramp", () => {
+  const result = assessFishingCompareHtml(sample().replace("2 listed boat ramps; 1 listed shore/pier/kayak site", "3 listed boat ramps"), selected);
+  assert.ok(result.failures.includes("aquillaAccessTypes"));
 });

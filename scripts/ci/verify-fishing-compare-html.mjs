@@ -25,7 +25,14 @@ export function assessFishingCompareHtml(html, selectedLakeSlugs) {
   const requested = [...new Set(selectedLakeSlugs)].sort();
   const tableText = table.replace(/<!--[\s\S]*?-->/g, "")
     .replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+  // Match the Aquilla access cell by its actual header, never another lake's values.
+  const header = table.match(/<thead\b[\s\S]*?<\/thead>/i)?.[0] ?? "";
+  const headerCells = [...header.matchAll(/<th\b[^>]*>([\s\S]*?)<\/th>/gi)].map(m => m[1]);
+  const aquillaIndex = headerCells.findIndex(cell => /href=["']\/fishing\/lakes\/aquilla-lake["']/i.test(cell)) - 1;
+  const accessRow = [...table.matchAll(/<tr\b[^>]*>([\s\S]*?)<\/tr>/gi)].map(m => m[1]).find(row => /Recorded access, not open-now status/i.test(row)) ?? "";
+  const accessCells = [...accessRow.matchAll(/<td\b[^>]*>([\s\S]*?)<\/td>/gi)].map(m => m[1].replace(/<!--[\s\S]*?-->/g, "").replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim());
   const checks = {
+    aquillaAccessTypes: !requested.includes("aquilla-lake") || (aquillaIndex >= 0 && accessCells[aquillaIndex] === "2 listed boat ramps; 1 listed shore/pier/kayak site"),
     canonical,
     indexable: !noindex,
     singleVisibleH1: h1.length === 1 && clean.includes("Compare Texas Fishing Lakes Side by Side"),

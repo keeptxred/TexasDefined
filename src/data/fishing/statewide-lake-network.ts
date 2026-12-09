@@ -1146,7 +1146,7 @@ export const statewideNetworkLakeDefinitions: StatewideLakeDefinition[] = [
     accessPoints:[
       {name:"Dairy Hill Ramp",operator:"U.S. Army Corps of Engineers",kind:"public-ramp",launch:"East shore south of Peoria near southeast end of FM 1947 bridge. Boat ramp suitable for different boat types; TPWD lists restrooms and parking.",fee:"TPWD lists NO fee",availability:"Historically year-round; contact USACE (254) 694-3189 about current lake/launch status."},
       {name:"Old School Ramp",operator:"U.S. Army Corps of Engineers",kind:"public-ramp",launch:"West shore off FM 933 between Waco and Whitney. TPWD lists an all-boats ramp, restrooms and parking.",fee:"TPWD lists NO fee",availability:"Historically year-round; verify ramp clearance with USACE (254) 694-3189."},
-      {name:"Tailrace public fishing pier",operator:"U.S. Army Corps of Engineers",kind:"park",launch:"Below Aquilla Dam off Highway 310. Public fishing pier; TPWD explicitly states NO boat launch at this site.",fee:"TPWD lists NO fee",availability:"TPWD lists year-round shore access; water releases and Corps operations may change safety or access."}
+      {name:"Tailrace public fishing pier",operator:"U.S. Army Corps of Engineers",kind:"pier",launch:"Below Aquilla Dam off Highway 310. Public fishing pier; TPWD explicitly states NO boat launch at this site.",fee:"TPWD lists NO fee",availability:"TPWD lists year-round shore access; water releases and Corps operations may change safety or access."}
     ],
     visitorFAQs: [
       {question:"Public boat ramps?",answer:"Dairy Hill and Old School, both historically free Corps ramps."},

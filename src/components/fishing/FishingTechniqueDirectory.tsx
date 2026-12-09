@@ -54,7 +54,7 @@ export function FishingTechniqueDirectory({ data, search }: { data: FishingTechn
 
       <section className="border-b border-border py-12" aria-labelledby="real-water-choices">
         <p className="eyebrow text-primary">Put the method to work</p>
-        <h2 id="real-water-choices" className="mt-3 max-w-4xl font-display text-4xl sm:text-5xl">Five Texas Situations Where the Method Changes</h2>
+        <h2 id="real-water-choices" className="mt-3 max-w-4xl font-display text-4xl sm:text-5xl">Nine Texas Situations Where the Method Changes</h2>
         <p className="mt-4 max-w-3xl text-sm leading-7 text-muted-foreground">Choose a target and a piece of water first. These comparisons use TPWD's published lake descriptions to show when a second presentation solves a different problem—not to predict today's bite.</p>
         <div className="mt-8 grid gap-x-8 lg:grid-cols-2">
           {texasFishingTechniqueScenarios.map((row) => <article key={row.water} className="border-t border-border py-6">
@@ -71,7 +71,7 @@ export function FishingTechniqueDirectory({ data, search }: { data: FishingTechn
       </section>
 
       <section className="grid gap-8 border-y border-border py-10 lg:grid-cols-[15rem_1fr]"><div><p className="eyebrow text-primary">Editorial research</p><h2 className="mt-2 font-display text-3xl">Where These Comparisons Come From</h2></div><div className="max-w-3xl space-y-3 text-sm leading-7 text-muted-foreground">
-        <p>Texas Defined's editorial team compares published Texas Parks &amp; Wildlife reservoir tactics with the lake-and-species relationships in our fishing guides. Every example above links directly to its agency source. We reviewed those TPWD lake profiles on {TECHNIQUE_RESEARCH_REVIEWED_AT}. Suggested adjustments are our interpretation, not an agency endorsement or firsthand field-test result.</p>
+        <p>Texas Defined's editorial team compares published Texas Parks &amp; Wildlife reservoir tactics with the lake-and-species relationships in our fishing guides. Every example above links directly to its agency source. The first five examples were reviewed on {TECHNIQUE_RESEARCH_REVIEWED_AT}; the four additional examples were reviewed on 2026-12-09. Suggested adjustments are our interpretation, not an agency endorsement or firsthand field-test result.</p>
         <p>TPWD's <a href="https://tpwd.texas.gov/fishboat/fish/recreational/fishreport.phtml" target="_blank" rel="noopener noreferrer" className="text-primary underline underline-offset-4">weekly fishing reports are on hold</a>. The <a href="/fishing/reports" className="text-primary underline underline-offset-4">reports archive</a> provides dated observations, not a current forecast. Check <a href="/fishing/regulations" className="text-primary underline underline-offset-4">current regulations</a>, lake notices and access before going; report errors through our <a href="/corrections-policy" className="text-primary underline underline-offset-4">corrections policy</a>.</p>
       </div></section>
 

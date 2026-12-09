@@ -51,11 +51,11 @@ export function FishSpeciesGuide({ pageData }: { pageData: PageData }) {
           <p className="eyebrow text-ink-foreground/70">Texas species fishing guide</p>
           <h1 className="mt-4 max-w-5xl font-display text-5xl leading-[0.96] sm:text-7xl">Largemouth Bass Fishing in Texas</h1>
           <p className="mt-6 max-w-3xl text-lg leading-8 text-ink-foreground/82">{species.summary}</p>
-          <a href="/shop/fishing-shirts" className="mt-5 inline-block border-b border-ink-foreground/50 pb-1 text-sm font-semibold text-ink-foreground/85 hover:text-ink-foreground">Browse Texas fishing shirts →</a>
+          <div className="mt-5 flex flex-wrap gap-4 text-sm"><a href="#bass-identification" className="border-b border-ink-foreground/50 pb-1 font-semibold">Identify your bass ↓</a><a href="/fishing/regulations" className="border-b border-ink-foreground/50 pb-1">Check harvest rules →</a></div>
           <dl className="mt-8 grid max-w-4xl gap-5 border-t border-ink-foreground/20 pt-6 text-sm sm:grid-cols-3">
             <div><dt className="eyebrow text-ink-foreground/55">Scientific name</dt><dd className="mt-2 text-ink-foreground">{species.scientificName}</dd></div>
             <div><dt className="eyebrow text-ink-foreground/55">Texas regions represented</dt><dd className="mt-2 text-ink-foreground">{regions.length ? regions.map(formatRegion).join(", ") : "Statewide"}</dd></div>
-            <div><dt className="eyebrow text-ink-foreground/55">Source review</dt><dd className="mt-2 text-ink-foreground">{profile.verifiedAt}</dd></div>
+            <div><dt className="eyebrow text-ink-foreground/55">Core biology source review</dt><dd className="mt-2 text-ink-foreground">{profile.verifiedAt}</dd></div>
           </dl>
         </Container>
       </section>
@@ -75,7 +75,6 @@ export function FishSpeciesGuide({ pageData }: { pageData: PageData }) {
             <p className="eyebrow text-primary">Official source</p>
             <p className="mt-3 text-sm leading-7 text-muted-foreground">Core biology and statewide identity are anchored to the Texas Parks & Wildlife Department species fact sheet.</p>
             <a href={profile.sources[0].url} target="_blank" rel="noreferrer noopener" className="mt-5 inline-block border-b border-primary pb-1 text-sm font-semibold text-primary">TPWD largemouth bass fact sheet →</a>
-            <FishingMerchSpotlight speciesName={species.commonName} compact />
           </aside>
         </section>
 
@@ -229,8 +228,11 @@ export function FishSpeciesGuide({ pageData }: { pageData: PageData }) {
         <section className="mt-16 border-t border-border pt-8">
           <p className="eyebrow text-primary">Sources</p>
           <h2 className="mt-3 font-display text-3xl">Sources and Verification</h2>
+          <p className="mt-3 text-sm leading-7 text-muted-foreground">This independent guide distinguishes the earlier biology source review from later editorial and lake-record research. TexasDefined does not claim field-tested catch rates. Check each cited lake profile and the current rules; see our <a href="/editorial-policy" className="text-primary underline">editorial policy</a> and <a href="/corrections-policy" className="text-primary underline">corrections policy</a>.</p>
           <ul className="mt-5 space-y-3 text-sm">{profile.sources.map((source) => <li key={source.id}><a href={source.url} target="_blank" rel="noreferrer noopener" className="border-b border-border pb-1 hover:border-primary hover:text-primary">{source.name}</a> <span className="text-muted-foreground">· checked {source.checkedAt}</span></li>)}</ul>
         </section>
+        <FishingMerchSpotlight speciesName={species.commonName} compact />
+        <Link to="/shop/fishing-shirts" className="mb-8 inline-block text-sm text-muted-foreground underline">Browse Texas fishing shirts</Link>
       </Container>
     </>
   );
