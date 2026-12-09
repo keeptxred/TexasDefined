@@ -1,10 +1,10 @@
 import { queryOptions } from "@tanstack/react-query";
 
 import { prepareArticleForDelivery, prepareDestinationForDelivery } from "@/lib/editorial-image-delivery";
+import { AUSTIN_REVIEWED_SLUGS } from "@/lib/austin-reviewed-images";
 import { fetchPublishedTexasDefinedEvergreenArticle } from "./articles-remote";
 import { texasEventDateKey } from "./event-occurrence-lifecycle";
 import { fetchPublishedTexasEvents } from "./events-remote";
-import { supplementalExploreCategories } from "./explore-categories";
 import { isArticleDiscoveryReady } from "./fixtures/texas-gateway-index-readiness";
 import { guideIsAvailable } from "./guide-links";
 import { ensureRemoteEvergreenSourceFallback } from "./remote-evergreen-source-fallbacks";
@@ -91,6 +91,13 @@ export const destinationQuery = (slug: Slug) => queryOptions({
   refetchOnMount: false,
   refetchOnReconnect: false,
   queryFn: async () => {
+    // The four exact owner-approved records already equal the complete resolver.
+    // Preserve its readiness gate and fall back if a record becomes ineligible.
+    if (AUSTIN_REVIEWED_SLUGS.has(slug)) {
+      const { getReviewedAustinDestination } = await import("./austin-reviewed-destination-runtime");
+      const reviewed = getReviewedAustinDestination(slug);
+      if (reviewed) return prepareDestinationForDelivery(reviewed);
+    }
     if (slug === "westcave-preserve") {
       const { cavernExpansionDestinations } = await import("./cavern-destination-expansion");
       const westcave = cavernExpansionDestinations.find((destination) => destination.slug === slug);
@@ -173,13 +180,10 @@ export const homepageEventsQuery = () => queryOptions({
 export const categoriesQuery = () => queryOptions({
   queryKey: ["categories", scope.brandId],
   queryFn: async () => {
-    const categories = await (await loadPlatform()).taxonomy.categories(scope);
-    const merged = new Map(categories.map((category) => [category.slug, category]));
-    for (const category of supplementalExploreCategories) {
-      const existing = merged.get(category.slug);
-      merged.set(category.slug, existing ? { ...existing, ...category } : category);
-    }
-    return [...merged.values()];
+    // The platform taxonomy is fixture-backed, not remote. Read its exact
+    // shared metadata directly instead of initializing every fixture repository.
+    const { getFixtureExploreCategories } = await import("./fixtures/texas-category-data");
+    return getFixtureExploreCategories();
   },
 });
 export const regionsQuery = () => queryOptions({ queryKey: ["regions", scope.brandId], queryFn: async () => [...TEXAS_REGION_DEFINITIONS] });

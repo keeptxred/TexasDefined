@@ -13,7 +13,7 @@ import type {
   TaxonomyRepository,
 } from "../repositories";
 import { editorialDeskById, editorialDesks } from "../editorial-desks";
-import { supplementalExploreCategories } from "../explore-categories";
+import { getFixtureExploreCategories } from "./texas-category-data";
 import { guideHref } from "../guide-links";
 import type { Article, SearchDocument } from "../types";
 import { calculateArticleReadingMinutes } from "../article-reading-time";
@@ -28,7 +28,6 @@ import { relocationAuthorityExpansionStubs, loadRelocationAuthorityExpansionArti
 import { relocationAuthorityWave5Stubs, loadRelocationAuthorityWave5Article } from "./lazy-relocation-authority-wave5";
 import { texasCoreArticleStubs, loadTexasCoreArticle } from "./lazy-texas-core-articles";
 import {
-  categories,
   collections,
   destinations,
   events,
@@ -276,9 +275,7 @@ export const fixtureEvents: EventRepository = {
 
 export const fixtureTaxonomy: TaxonomyRepository = {
   async categories() {
-    const merged = new Map(categories.map((category) => [category.slug, category]));
-    for (const category of supplementalExploreCategories) merged.set(category.slug, category);
-    return [...merged.values()];
+    return getFixtureExploreCategories();
   },
   async regions() {
     return regions;

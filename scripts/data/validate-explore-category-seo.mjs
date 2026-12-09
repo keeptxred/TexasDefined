@@ -18,7 +18,7 @@ const discovery = fs.readFileSync(path.join(root, 'src/components/editorial/Expl
 const indexability = fs.readFileSync(path.join(root, 'src/data/explore-category-indexability.ts'), 'utf8');
 const articleCountManifest = fs.readFileSync(path.join(root, 'src/data/explore-category-article-counts.ts'), 'utf8');
 const types = fs.readFileSync(path.join(root, 'src/data/types.ts'), 'utf8');
-const fixtures = fs.readFileSync(path.join(root, 'src/data/fixtures/texas.ts'), 'utf8');
+const fixtureTaxonomy = fs.readFileSync(path.join(root, 'src/data/fixtures/texas-category-data.ts'), 'utf8');
 const supplemental = fs.readFileSync(path.join(root, 'src/data/explore-categories.ts'), 'utf8');
 const queries = fs.readFileSync(path.join(root, 'src/data/queries.ts'), 'utf8');
 const remote = fs.readFileSync(path.join(root, 'src/data/explore-remote.ts'), 'utf8');
@@ -272,7 +272,7 @@ for (const feature of [
 const migratedCategories = ['major-springs', 'national-parks', 'caverns', 'beaches-coast', 'historic-sites'];
 for (const category of migratedCategories) {
   if (!types.includes(`| "${category}"`)) errors.push(`Category type missing: ${category}.`);
-  if (!supplemental.includes(`slug: "${category}"`) && !fixtures.includes(`slug: "${category}"`)) errors.push(`Category metadata missing: ${category}.`);
+  if (!supplemental.includes(`slug: "${category}"`) && !fixtureTaxonomy.includes(`slug: "${category}"`)) errors.push(`Category metadata missing: ${category}.`);
   if (!landing.includes(`"${category}"`)) errors.push(`Explore landing category missing: ${category}.`);
   if (!brand.includes(`/explore/${category}`)) errors.push(`Explore navigation link missing: ${category}.`);
 }
@@ -308,7 +308,7 @@ if (!header.includes('onFocus={() => setOpenGroup(hasChildren ? item.to : null)}
   errors.push('Desktop top-level navigation must close any open mega-menu when a destination is clicked.');
 }
 
-const fixtureCategoryTable = fixtures.match(/export const categories: Category\[\] = \[([\s\S]*?)\n\];/)?.[1] ?? '';
+const fixtureCategoryTable = fixtureTaxonomy.match(/export const categories: Category\[\] = \[([\s\S]*?)\n\];/)?.[1] ?? '';
 const landingCategoryTable = landing.match(/export const EXPLORE_CATEGORIES = \[([^\]]+)\] as const;/)?.[1] ?? '';
 const landingCategorySlugs = [...landingCategoryTable.matchAll(/"([^"]+)"/g)].map((match) => match[1]);
 
@@ -339,8 +339,12 @@ if (landingCategorySlugs.length !== 13) {
   errors.push(`Explore landing image guard found ${landingCategorySlugs.length} categories; expected 13.`);
 }
 
+const categoryQuerySource = queries.slice(queries.indexOf('export const categoriesQuery'), queries.indexOf('export const regionsQuery'));
+const fixtureRepositorySource = fs.readFileSync(path.join(root, 'src/data/fixtures/repositories.ts'), 'utf8');
+if (!categoryQuerySource.includes('await import("./fixtures/texas-category-data")') || !categoryQuerySource.includes('return getFixtureExploreCategories()') || categoryQuerySource.includes('loadPlatform(')) errors.push('Explore taxonomy query must use the lightweight shared fixture metadata.');
+if (!fixtureRepositorySource.includes('async categories() {\n    return getFixtureExploreCategories();')) errors.push('Fixture repository and category query must use the same canonical category source.');
 for (const feature of ['supplementalExploreCategories', 'const merged = new Map', 'return [...merged.values()]']) {
-  if (!queries.includes(feature)) errors.push(`Merged Explore taxonomy feature missing: ${feature}.`);
+  if (!fixtureTaxonomy.includes(feature)) errors.push(`Merged Explore taxonomy feature missing: ${feature}.`);
 }
 
 for (const feature of [
