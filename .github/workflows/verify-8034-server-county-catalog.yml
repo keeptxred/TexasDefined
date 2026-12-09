@@ -1,0 +1,211 @@
+name: Final Palestine authority and server-only county catalog acceptance
+on:
+  push:
+    branches: [verify/authority-8034-county-family]
+    paths: ['.github/workflows/verify-8034-server-county-catalog.yml']
+permissions:
+  contents: read
+jobs:
+  lighthouse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Wait for exact final release at both origins
+        run: |
+          for attempt in $(seq 1 100); do
+            curl -fsSL --compressed -H 'Accept-Encoding: gzip' --max-time 20 -D /tmp/public.h https://texasdefined.com/events >/tmp/public.html || true
+            curl -fsSL --compressed -H 'Accept-Encoding: gzip' --max-time 20 -D /tmp/worker.h https://texasdefined-site.freddy-coppola.workers.dev/events >/tmp/worker.html || true
+            if grep -qi '^cache-control:.*no-transform' /tmp/public.h && grep -qi '^cache-control:.*no-transform' /tmp/worker.h && grep -qi '^content-encoding: gzip' /tmp/public.h && grep -qi '^content-encoding: gzip' /tmp/worker.h && grep -q 'bluebonnets-calendar-v2-800' /tmp/public.html && grep -q 'bluebonnets-calendar-v2-800' /tmp/worker.html && grep -aqE 'majorEventGuides:\$R\[[0-9]+\]=\[\$R\[[0-9]+\]=\{slug:"[^"]+",href:"[^"]+",name:"[^"]+",detail:' /tmp/public.html && grep -aqE 'majorEventGuides:\$R\[[0-9]+\]=\[\$R\[[0-9]+\]=\{slug:"[^"]+",href:"[^"]+",name:"[^"]+",detail:' /tmp/worker.html; then
+              m=$(grep -aoE '/assets/main-[A-Za-z0-9_-]+[.]js' /tmp/public.html | sed -n '1p')
+              n=$(grep -aoE '/assets/main-[A-Za-z0-9_-]+[.]js' /tmp/worker.html | sed -n '1p')
+              if [[ -n "$m" && "$m" == "$n" ]] && curl -fsSL --compressed --max-time 30 "https://texasdefined.com$m" -o /tmp/main.js && curl -fsSL --compressed --max-time 30 "https://texasdefined-site.freddy-coppola.workers.dev$n" -o /tmp/main-direct.js && cmp -s /tmp/main.js /tmp/main-direct.js && [[ $(wc -c </tmp/main.js) -lt 1510000 ]]; then
+                k=$(grep -aoE '_kind[.]_slug[.]lazy-[A-Za-z0-9_-]+[.]js' /tmp/main.js | sed -n '1p')
+                if [[ -n "$k" ]] && curl -fsSL --compressed --max-time 30 "https://texasdefined.com/assets/$k" -o /tmp/kind.js && curl -fsSL --compressed --max-time 30 "https://texasdefined-site.freddy-coppola.workers.dev/assets/$k" -o /tmp/kind-direct.js && cmp -s /tmp/kind.js /tmp/kind-direct.js && grep -aFq '["county-historic-sites","texasdefined",' /tmp/kind.js; then
+                  echo "Verified server-only county catalog on both origins, $k; main $(wc -c </tmp/main.js) bytes"; exit 0
+                fi
+              fi
+            fi
+            sleep 15
+          done
+          exit 1
+      - name: Free open-source Lighthouse lab measurements
+        run: |
+          npm install --prefix /tmp/lh --no-save --no-package-lock lighthouse@12.8.2 chrome-launcher
+          cat >/tmp/lh/run.mjs <<'JS'
+          import lighthouse from 'lighthouse';
+          import {launch} from 'chrome-launcher';
+          import fs from 'node:fs';
+          const result=[];
+          for(const path of ['/destination/palestine','/county/anderson','/article/texas-state-railroad-rusk-palestine-history-guide','/events']){
+            const chrome=await launch({chromePath:'/usr/bin/google-chrome',chromeFlags:['--headless','--no-sandbox','--disable-dev-shm-usage']});
+            try{
+              const audit=await lighthouse('https://texasdefined.com'+path,{port:chrome.port,output:'json',logLevel:'error',onlyCategories:['performance','accessibility','best-practices','seo']});
+              const lhr=audit.lhr;const network=lhr.audits['network-requests']?.details?.items||[];const missing=network.filter(n=>n.url.startsWith('https://texasdefined.com/assets/')&&n.statusCode>=400);const valid=['document-title','viewport','meta-description'].every(k=>lhr.audits[k]?.score===1)&&missing.length===0;const d={path,valid,missing,final:lhr.finalDisplayedUrl,scores:Object.fromEntries(Object.entries(lhr.categories).map(([k,v])=>[k,v.score])),metrics:Object.fromEntries(['server-response-time','first-contentful-paint','largest-contentful-paint','total-blocking-time','cumulative-layout-shift','speed-index'].map(k=>[k,lhr.audits[k]?.numericValue])),runtimeError:lhr.runtimeError,jsd:network.filter(n=>n.url.includes('/cdn-cgi/challenge-platform/scripts/jsd/')).map(n=>n.url),failed:Object.values(lhr.audits).filter(x=>x.score!==null&&x.score<0.9&&x.scoreDisplayMode!=='informative').map(x=>({id:x.id,score:x.score,displayValue:x.displayValue}))};
+              console.log('LIGHTHOUSE',JSON.stringify(d));console.log('LIGHTHOUSE_DIAGNOSTIC',JSON.stringify({path,lcp:lhr.audits['largest-contentful-paint-element']?.details,boot:(lhr.audits['bootup-time']?.details?.items||[]).slice(0,12),scripts:network.filter(x=>x.resourceType==='Script').sort((a,b)=>(b.transferSize||0)-(a.transferSize||0)).slice(0,15).map(x=>({url:x.url,transfer:x.transferSize,size:x.resourceSize,start:x.startTime,end:x.endTime})),lcpPhases:lhr.audits['lcp-breakdown-insight']?.details}));result.push(d);fs.writeFileSync('lighthouse'+path.replaceAll('/','-')+'.json',JSON.stringify(lhr));
+            }catch(e){console.error('LIGHTHOUSE_ERROR',path,e.message);result.push({path,error:e.message})}finally{await chrome.kill()}
+          }
+          fs.writeFileSync('lighthouse-summary.json',JSON.stringify(result,null,2));if(result.some(x=>x.error||x.runtimeError||!x.valid||x.jsd?.length||x.scores?.['best-practices']!==1))process.exitCode=1;
+          JS
+          node /tmp/lh/run.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lighthouse-lab-evidence
+          path: lighthouse*.json
+
+
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Wait for exact final release at both origins
+        run: |
+          for attempt in $(seq 1 100); do
+            curl -fsSL --compressed -H 'Accept-Encoding: gzip' --max-time 20 -D /tmp/public.h https://texasdefined.com/events >/tmp/public.html || true
+            curl -fsSL --compressed -H 'Accept-Encoding: gzip' --max-time 20 -D /tmp/worker.h https://texasdefined-site.freddy-coppola.workers.dev/events >/tmp/worker.html || true
+            if grep -qi '^cache-control:.*no-transform' /tmp/public.h && grep -qi '^cache-control:.*no-transform' /tmp/worker.h && grep -qi '^content-encoding: gzip' /tmp/public.h && grep -qi '^content-encoding: gzip' /tmp/worker.h && grep -q 'bluebonnets-calendar-v2-800' /tmp/public.html && grep -q 'bluebonnets-calendar-v2-800' /tmp/worker.html && grep -aqE 'majorEventGuides:\$R\[[0-9]+\]=\[\$R\[[0-9]+\]=\{slug:"[^"]+",href:"[^"]+",name:"[^"]+",detail:' /tmp/public.html && grep -aqE 'majorEventGuides:\$R\[[0-9]+\]=\[\$R\[[0-9]+\]=\{slug:"[^"]+",href:"[^"]+",name:"[^"]+",detail:' /tmp/worker.html; then
+              m=$(grep -aoE '/assets/main-[A-Za-z0-9_-]+[.]js' /tmp/public.html | sed -n '1p')
+              n=$(grep -aoE '/assets/main-[A-Za-z0-9_-]+[.]js' /tmp/worker.html | sed -n '1p')
+              if [[ -n "$m" && "$m" == "$n" ]] && curl -fsSL --compressed --max-time 30 "https://texasdefined.com$m" -o /tmp/main.js && curl -fsSL --compressed --max-time 30 "https://texasdefined-site.freddy-coppola.workers.dev$n" -o /tmp/main-direct.js && cmp -s /tmp/main.js /tmp/main-direct.js && [[ $(wc -c </tmp/main.js) -lt 1510000 ]]; then
+                k=$(grep -aoE '_kind[.]_slug[.]lazy-[A-Za-z0-9_-]+[.]js' /tmp/main.js | sed -n '1p')
+                if [[ -n "$k" ]] && curl -fsSL --compressed --max-time 30 "https://texasdefined.com/assets/$k" -o /tmp/kind.js && curl -fsSL --compressed --max-time 30 "https://texasdefined-site.freddy-coppola.workers.dev/assets/$k" -o /tmp/kind-direct.js && cmp -s /tmp/kind.js /tmp/kind-direct.js && grep -aFq '["county-historic-sites","texasdefined",' /tmp/kind.js; then
+                  echo "Verified server-only county catalog on both origins, $k; main $(wc -c </tmp/main.js) bytes"; exit 0
+                fi
+              fi
+            fi
+            sleep 15
+          done
+          exit 1
+      - run: npm install --prefix /tmp/td-perf --no-save --no-package-lock playwright-core@1.56.1 axe-core@4.14.1
+      - name: Check anonymous cache, bypass, responsive media and genuine browser hydration
+        run: |
+          cat >/tmp/td-perf/check.cjs <<'JS'
+          const assert=require('node:assert/strict'), {chromium}=require('playwright-core'), https=require('node:https'), zlib=require('node:zlib');
+          const origins=['https://texasdefined.com','https://texasdefined-site.freddy-coppola.workers.dev'];
+          const paths=['/destination/palestine','/county/anderson','/article/texas-state-railroad-rusk-palestine-history-guide','/events'];
+          const errors=[];const vm=require('node:vm');
+          function checkProjected(html,path,origin){
+            if(path==='/county/anderson')return;
+            const stream=[...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)].map(m=>m[1]).find(s=>s.includes('$_TSR.router='));assert.ok(stream,'SSR router stream missing');
+            const sandbox=vm.createContext(Object.create(null));sandbox.self=sandbox;
+            try{vm.runInContext(stream,sandbox,{timeout:2000})}catch(e){if(!sandbox.$_TSR?.router)throw e}
+            const d=sandbox.$_TSR.router.matches.find(m=>m.l)?.l;assert.ok(d);
+            const bytes=x=>Buffer.byteLength(JSON.stringify(x));
+            const cards=path==='/destination/palestine'?d.relationshipGroups.flatMap(g=>g.destinations):path.includes('railroad-rusk')?d.destinations:null;
+            if(cards){assert.ok(cards.length>0);const allowed=['id','slug','name','summary','nearestTown','county','region','coordinates','hero','bestSeason','highlights','sourceCheckedAt','editorialDisplay'];assert.ok(cards.every(c=>Object.keys(c).every(k=>allowed.includes(k))));assert.ok(cards.every(c=>c.id&&c.slug&&c.name&&c.hero));assert.ok(bytes(cards)<(path==='/destination/palestine'?45000:8000));console.log('PROJECTED_PAYLOAD',JSON.stringify({origin,path,cards:cards.length,bytes:bytes(cards),slugs:cards.map(c=>c.slug)}))}
+            else {assert.ok(d.majorEventGuides.length>0&&d.calendarView.results.length>0);assert.ok(d.majorEventGuides.every(c=>Object.keys(c).sort().join(',')==='detail,href,name,slug'));assert.ok(d.calendarView.results.every(c=>!('ticketing' in c)&&!('sourceName' in c)&&!('slug' in c)&&('ticketCta' in c)));assert.ok(bytes(d)<160000);console.log('PROJECTED_PAYLOAD',JSON.stringify({origin,path,bytes:bytes(d),guides:d.majorEventGuides.length,results:d.calendarView.results.length,total:d.calendarView.totalCount,tickets:d.calendarView.results.filter(c=>c.ticketCta).length}))}
+          }
+          async function get(url,headers={}){
+            const start=performance.now();
+            const rsp=await fetch(url,{headers:{accept:'text/html',...headers},signal:AbortSignal.timeout(45000)});
+            const ttfb=performance.now()-start;
+            const html=await rsp.text();
+            assert.equal(rsp.status,200,url);
+            return {ttfb,version:rsp.headers.get('x-texasdefined-worker-version'),state:rsp.headers.get('x-texasdefined-html-cache'),control:rsp.headers.get('cache-control'),html};
+          }
+          async function wire(url,encoding,extra={}){
+            return new Promise((resolve,reject)=>{
+              const req=https.get(url,{headers:{accept:'text/html','accept-encoding':encoding,...extra},timeout:30000},res=>{
+                const chunks=[];res.on('data',chunk=>chunks.push(chunk));res.on('error',reject);res.on('end',()=>{
+                  try{
+                    const raw=Buffer.concat(chunks),ce=res.headers['content-encoding'];
+                    const body=ce==='gzip'?zlib.gunzipSync(raw):ce==='br'?zlib.brotliDecompressSync(raw):raw;
+                    resolve({status:res.statusCode,encoding:ce??null,control:res.headers['cache-control']??'',version:res.headers['x-texasdefined-worker-version'],raw:raw.length,decoded:body.length,html:body.toString('utf8')});
+                  }catch(e){reject(e)}
+                })
+              });req.on('error',reject);req.on('timeout',()=>req.destroy(new Error('timeout')));
+            })
+          }
+          (async()=>{
+            for(const origin of origins)for(const path of paths){
+              for(const encoding of ['gzip','br','identity']){
+                const w=await wire(origin+path,encoding);
+                console.log('WIRE_QA',JSON.stringify({...w,html:undefined,origin,path,requested:encoding,jsd:w.html.includes('/cdn-cgi/challenge-platform/'),valid:w.html.includes('<title')}));
+                assert.equal(w.status,200);assert.ok(w.version&&w.html.includes('<title'));
+                if(encoding==='gzip')checkProjected(w.html,path,origin);
+                if(encoding==='identity'){assert.ok(!w.control.includes('no-transform'));assert.equal(w.encoding,null)}
+                else {assert.equal(w.encoding,encoding);assert.match(w.control,/no-transform/);assert.ok(w.raw<w.decoded);assert.ok(!w.html.includes('/cdn-cgi/challenge-platform/'))}
+              }
+            }
+            for(const origin of origins)for(const [path,extra] of [['/events?start=2026-12-08',{}],['/county/anderson',{cookie:'td_cache_test=1'}],['/county/travis',{}]]){
+              const w=await wire(origin+path,'gzip',extra);console.log('WIRE_BYPASS',JSON.stringify({origin,path,status:w.status,control:w.control,version:w.version}));
+              assert.equal(w.status,200);assert.ok(!w.control.includes('no-transform'));
+            }
+            for(const path of paths){
+              const url=origins[0]+path;
+              const a=await get(url);await new Promise(r=>setTimeout(r,600));const b=await get(url);
+              const bypass=await get(url,{'cache-control':'no-cache'});const cookie=await get(url,{cookie:'td_cache_test=1'});
+              console.log('CACHE_QA',JSON.stringify({path,first:{ttfb:a.ttfb,state:a.state,version:a.version},second:{ttfb:b.ttfb,state:b.state,version:b.version},bypass:{ttfb:bypass.ttfb,state:bypass.state},cookieState:cookie.state,control:b.control}));
+              assert.ok(a.version&&a.version===b.version&&b.version===bypass.version);
+              assert.match(b.control||'',/no-store/);assert.equal(b.state,'HIT',path+' expected real warm cache hit');
+              assert.equal(bypass.state,null);assert.equal(cookie.state,null);assert.ok(a.html.includes('<title')&&b.html.includes('<title'));
+            }
+            const filter=await get(origins[0]+'/events?start=2026-12-08');assert.equal(filter.state,null,'calendar filters must bypass');
+            const browser=await chromium.launch({executablePath:'/usr/bin/google-chrome',headless:true,args:['--no-sandbox']});
+            for(const origin of origins)for(const path of paths)for(const [width,dpr] of [[390,2.625],[1440,1]]){
+              const c=await browser.newContext({viewport:{width,height:900},deviceScaleFactor:dpr});
+              const page=await c.newPage(),runtime=[],missing=[],jsdRequests=[],schemaRequests=[],catalogRequests=[],museumRequests=[];
+              page.on('request',r=>{if(r.url().includes('/cdn-cgi/challenge-platform/scripts/jsd/'))jsdRequests.push(r.url());if(/\/assets\/schemas-[^/]+[.]js/.test(r.url()))schemaRequests.push(r.url());if(/\/assets\/(?:destination-query-runtime|state-park-heroes|historic-sites|destination-audit)-/.test(r.url()))catalogRequests.push(r.url());if(/\/assets\/(?:museum-authority-network|museum-visitor-faqs|MuseumAuthorityNetworkSection|CountyCityMuseums)-/.test(r.url()))museumRequests.push(r.url())});
+              page.on('pageerror',e=>runtime.push(e.message));page.on('response',r=>{if(r.url().startsWith(origin+'/assets/')&&r.status()>=400)missing.push(r.url())});
+              try{
+                const rsp=await page.goto(origin+path,{waitUntil:'domcontentloaded',timeout:45000});assert.equal(rsp.status(),200);
+                await page.waitForFunction(()=>document.documentElement.dataset.tdRootHydrated==='1',{}, {timeout:30000});
+                if(path==='/county/anderson')await page.waitForTimeout(5000);
+                if(path==='/events')await page.waitForFunction(()=>document.documentElement.dataset.tdEventsLandingHydrated==='1',{}, {timeout:30000});
+                await page.addScriptTag({path:require.resolve('axe-core/axe.min.js')});
+                const data=await page.evaluate(async()=>{
+                  const imgs=[...document.querySelectorAll('img')].filter(n=>/palestine-railroad-v[12]|calendar-rail-v[12]|bluebonnets-calendar-v[12]/.test(n.src+n.srcset));
+                  for(const n of imgs)n.loading='eager';
+                  await Promise.all(imgs.map(n=>n.decode().catch(()=>{})));
+                  const a=await axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa']}});
+                  return {canonical:document.querySelector('link[rel=canonical]')?.href,title:document.title,desc:document.querySelector('meta[name=description]')?.content,viewport:document.querySelector('meta[name=viewport]')?.content,h1:document.querySelector('h1')?.innerText,overflow:document.documentElement.scrollWidth-innerWidth,axe:a.violations.map(v=>v.id),images:imgs.map(n=>({src:n.currentSrc,srcset:n.srcset,alt:n.alt,loaded:n.complete&&n.naturalWidth>0})),
+                    jsd:[...document.scripts].some(s=>s.src.includes('/cdn-cgi/challenge-platform/scripts/jsd/'))};
+                });
+                console.log('PERFORMANCE_BROWSER_QA',JSON.stringify({origin,path,width,dpr,version:rsp.headers()['x-texasdefined-worker-version'],runtime,missing,jsdRequests,schemaRequests,catalogRequests,museumRequests,control:rsp.headers()['cache-control'],encoding:rsp.headers()['content-encoding'],...data}));
+                assert.equal(data.canonical,origins[0]+path);assert.ok(data.title&&data.desc&&data.viewport&&data.h1);
+                assert.match(rsp.headers()['cache-control']||'',/no-transform/);assert.ok(['br','gzip'].includes(rsp.headers()['content-encoding']));assert.deepEqual(jsdRequests,[]);assert.deepEqual(schemaRequests,[]);assert.equal(data.jsd,false);assert.equal(data.overflow,0);assert.deepEqual(data.axe,[]);assert.deepEqual(runtime,[]);assert.deepEqual(missing,[]);
+                assert.ok(data.images.every(n=>n.alt&&n.loaded),'all exact source images load');
+                if(path==='/county/anderson'){assert.deepEqual(catalogRequests,[]);assert.deepEqual(museumRequests,[])}
+                if(path==='/destination/palestine')assert.deepEqual(museumRequests,[]);
+                if(path==='/destination/palestine'||path.includes('railroad-rusk'))assert.ok(data.images.some(n=>n.srcset.includes('palestine-railroad-v2')&&n.srcset.includes('1120w')));
+                if(path==='/events')assert.ok(data.images.some(n=>n.srcset.includes('bluebonnets-calendar-v2-800'))&&data.images.some(n=>n.srcset.includes('calendar-rail-v2')));
+              }catch(e){errors.push({origin,path,width,error:e.message});console.error('PERFORMANCE_BROWSER_FAIL',JSON.stringify(errors.at(-1)));}finally{await c.close();}
+            }
+            for(const origin of origins)for(const spec of [{path:'/search?q=Palestine',q:'Palestine'},{path:'/explore/search?q=Palestine&origin=Palestine&radius=%2225%22&season=spring',q:'Palestine',origin:'Palestine',radius:'25',season:'spring'}]){
+              const c=await browser.newContext({viewport:{width:390,height:900}});const page=await c.newPage(),runtime=[],missing=[],schemas=[];page.on('pageerror',e=>runtime.push(e.message));page.on('request',r=>{if(/\/assets\/schemas-[^/]+[.]js/.test(r.url()))schemas.push(r.url())});page.on('response',r=>{if(r.url().startsWith(origin+'/assets/')&&r.status()>=400)missing.push(r.url())});
+              try{const rsp=await page.goto(origin+spec.path,{waitUntil:'domcontentloaded',timeout:60000});assert.equal(rsp.status(),200);await page.waitForFunction(()=>document.documentElement.dataset.tdRootHydrated==='1',{}, {timeout:30000});await page.locator('input[name=q]').first().waitFor({timeout:30000});await page.waitForTimeout(2000);
+                const fields=await page.evaluate(()=>Object.fromEntries(['q','origin','radius','season'].map(name=>[name,document.querySelector('[name='+name+']')?.value])));console.log('SEARCH_PAYLOAD_QA',JSON.stringify({origin,path:spec.path,fields,runtime,missing,schemas}));assert.equal(fields.q,spec.q);for(const key of ['origin','radius','season'])if(spec[key]!==undefined)assert.equal(fields[key],spec[key]);assert.deepEqual(runtime,[]);assert.deepEqual(missing,[]);assert.deepEqual(schemas,[]);
+              }finally{await c.close();}
+            }
+            const historicExpected={"/county/travis":[{"slug":"austin-history-center-austin","nearestTown":"Austin","name":"Austin History Center","summary":"Austin Public Library's city-history archive and public exhibits, now at the John Henry Faulk Building. Discover neighborhood photographs and maps, then explore local records in a supervised reading room."},{"slug":"austin-nature-and-science-center","nearestTown":"Austin","name":"Austin Nature & Science Center","summary":"Free Zilker Park nature center with hands-on fossil digging, birds of prey, wildlife ambassadors, a Naturalist Workshop, family trails, accessible parking and separately scheduled Trade Counter."},{"slug":"blanton-museum-of-art-austin","nearestTown":"Austin","name":"Blanton Museum of Art","summary":"The Blanton Museum of Art at the University of Texas at Austin combines European, Latin American, American and contemporary collections with major installations and a redesigned outdoor museum grounds just north of the Texas Capitol."},{"slug":"bullock-texas-state-history-museum","nearestTown":"Austin","name":"Bullock Texas State History Museum","summary":"Austin's state history museum beside the Capitol Mall, using three floors of artifacts, immersive galleries, films and changing exhibitions to connect Indigenous Texas, exploration, revolution, statehood, ranching, energy, immigration and modern life into one broad statewide narrative."},{"slug":"french-legation","nearestTown":"Austin","name":"French Legation State Historic Site","summary":"One of Austin's oldest surviving residences began as a diplomatic property tied to France's recognition of the Republic of Texas. The house brings international diplomacy down to neighborhood scale and offers a striking counterpoint to the nearby Capitol complex."},{"slug":"george-washington-carver-museum-austin","nearestTown":"Austin","name":"George Washington Carver Museum, Cultural and Genealogy Center","summary":"Austin's George Washington Carver Museum, Cultural and Genealogy Center preserves and celebrates African American history, art and community life through permanent exhibitions, rotating galleries, public programs and genealogy resources."},{"slug":"harry-ransom-center-austin","nearestTown":"Austin","name":"Harry Ransom Center","summary":"The Harry Ransom Center at the University of Texas at Austin is a humanities research library and museum whose public exhibitions draw from major collections in literature, photography, film, theater, art and cultural history."},{"slug":"historic-driskill-hotel","nearestTown":"Austin","name":"Historic Driskill Hotel","summary":"Explore Austin's historic Driskill Hotel: 1886 architecture, preservation timeline, guest versus public access, and how to plan a visit or stay."},{"slug":"lbj-presidential-library-austin","nearestTown":"Austin","name":"LBJ Presidential Library","summary":"The LBJ Presidential Library on the University of Texas campus preserves the presidency, archives and public life of Lyndon B. Johnson through immersive galleries on civil rights, the Great Society, Vietnam, the 1960s and presidential decision-making."},{"slug":"mexic-arte-museum-austin","nearestTown":"Austin","name":"Mexic-Arte Museum","summary":"Mexic-Arte Museum on Congress Avenue presents Mexican, Mexican American and Latin American art and culture through changing exhibitions, collections, education and public programs in the heart of downtown Austin."},{"slug":"neill-cochran-house-museum-austin","nearestTown":"Austin","name":"Neill-Cochran House Museum","summary":"The Neill-Cochran House Museum preserves an 1856 Greek Revival Austin landmark and the city's only intact slave quarters, interpreting local life, architecture, enslavement and social change from Austin's early decades into the twentieth century."},{"slug":"o-henry-museum-austin","nearestTown":"Austin","name":"O. Henry Museum","summary":"The O. Henry Museum preserves the Austin home of writer William Sidney Porter, better known as O. Henry, with artifacts and interpretation connecting his Texas years to the short stories and wordplay that made his pen name famous."},{"slug":"oakwood-cemetery-austin","nearestTown":"Austin","name":"Oakwood Cemetery","summary":"Austin's oldest municipal burial ground contains the Hogg family plot where Sallie, Will and Ima Hogg are documented as buried, with a restored chapel visitor center, maps and self-guided history resources."},{"slug":"susanna-dickinson-museum-austin","nearestTown":"Austin","name":"Susanna Dickinson Museum","summary":"The Susanna Dickinson Museum occupies the restored 1869 home of the Alamo survivor known as the Messenger of the Alamo, interpreting her life, nineteenth-century Texas women and the memory of the Texas Revolution."},{"slug":"texas-governors-mansion","nearestTown":"Austin","name":"Texas Governor's Mansion","summary":"Plan a free Texas Governor's Mansion tour in Austin: advance reservations, wheelchair access, visitor rules, Greek Revival architecture and restoration history."},{"slug":"texas-military-forces-museum","nearestTown":"Austin","name":"Texas Military Forces Museum","summary":"Camp Mabry's museum of Texas militia, National Guard, State Guard and wartime service from the early nineteenth century to modern deployments."},{"slug":"texas-science-natural-history-museum-austin","nearestTown":"Austin","name":"Texas Science & Natural History Museum","summary":"Texas Science & Natural History Museum on the University of Texas campus interprets the state's fossils, wildlife, geology and natural systems, including major paleontology displays drawn from the former Texas Memorial Museum collections."},{"slug":"texas-state-capitol","nearestTown":"Austin","name":"Texas State Capitol","summary":"Austin's landmark pink-granite Capitol, where free public tours, legislative chambers, historic grounds and exhibits connect Texas government with the architecture and civic history of the state in the center of Downtown Austin."},{"slug":"the-drag-austin","nearestTown":"Austin","name":"The Drag (Guadalupe Street)","summary":"The stretch of Guadalupe Street along the University of Texas campus, shaped by student life, mule-drawn streetcar history, civil-rights activism, music, murals and decades of Austin counterculture."},{"slug":"thinkery-austin-childrens-museum","nearestTown":"Austin","name":"Thinkery","summary":"Thinkery is Austin's hands-on children's museum in Mueller, offering roughly 40,000 square feet of play-based STEAM exhibits, maker activities and family learning experiences designed around experimentation and curiosity."},{"slug":"umlauf-sculpture-garden-museum-austin","nearestTown":"Austin","name":"UMLAUF Sculpture Garden + Museum","summary":"UMLAUF Sculpture Garden + Museum is a shaded six-acre art-and-nature destination near Barton Springs centered on the work of Austin sculptor Charles Umlauf, with outdoor bronzes, changing gallery exhibitions and family programming."}],"/county/el-paso":[{"slug":"chamizal-national-memorial","nearestTown":"El Paso","name":"Chamizal National Memorial","summary":"Discover how a shifting Rio Grande led to a century-long U.S.–Mexico boundary dispute—and how diplomacy, public art and borderlands culture shape Chamizal National Memorial in El Paso today."},{"slug":"el-paso-museum-of-archaeology","nearestTown":"El Paso","name":"El Paso Museum of Archaeology","summary":"Visit El Paso Museum of Archaeology: free Southwestern and Indigenous history exhibits, family visits, desert trails, accessibility, guided tours and parking-gate timing."},{"slug":"el-paso-museum-of-art","nearestTown":"El Paso","name":"El Paso Museum of Art","summary":"Plan a free visit to El Paso Museum of Art in Arts Festival Plaza: temporary and permanent galleries, admission hours, downtown paid parking, wheelchair access, family classes and current exhibitions."},{"slug":"hotel-paso-del-norte","nearestTown":"El Paso","name":"Hotel Paso del Norte","summary":"Opened in 1912 and designed by Henry C. Trost, downtown El Paso's Hotel Paso del Norte is a restored National Register landmark with a dramatic stained-glass Dome Bar, historic public spaces and modern lodging near the Plaza Theatre and convention center."},{"slug":"magoffin-home","nearestTown":"El Paso","name":"Magoffin Home State Historic Site","summary":"Discover El Paso's 1870s adobe home, the Magoffin and Glasgow families and the borderlands history behind it. The historic house is closed through 2027; its visitor center remains open."},{"slug":"ysleta-del-sur-pueblo-cultural-center-museum-el-paso","nearestTown":"El Paso","name":"Ysleta del Sur Pueblo Cultural Center Museum","summary":"Visit the Ysleta del Sur Pueblo Cultural Center Museum in El Paso: Tigua history, exhibits, actual museum photos, verified visiting hours, program guidance and the nearby Ysleta Mission."}]};
+            for(const origin of origins)for(const path of ['/county/travis','/county/el-paso','/county/cherokee'])for(const width of [390,1440]){
+              const context=await browser.newContext({viewport:{width,height:900}});
+              try{
+                const page=await context.newPage(),catalog=[],museum=[],runtime=[],missing=[];
+                page.on('request',r=>{if(/\/assets\/(?:destination-query-runtime|state-park-heroes|historic-sites|destination-audit)-/.test(r.url()))catalog.push(r.url());if(/\/assets\/(?:museum-authority-network|CountyCityMuseums)-/.test(r.url()))museum.push(r.url())});
+                page.on('pageerror',e=>runtime.push(e.message));page.on('response',r=>{if(r.url().startsWith(origin+'/assets/')&&r.status()>=400)missing.push(r.url())});
+                let rsp;
+                for(let attempt=1;attempt<=3;attempt++){
+                  rsp=await page.goto(origin+path,{waitUntil:'domcontentloaded',timeout:60000});
+                  if(rsp.status()<500)break;
+                  console.warn('COUNTY_TRANSIENT_HTTP',JSON.stringify({origin,path,width,attempt,status:rsp.status()}));
+                  await page.waitForTimeout(1000*attempt);
+                }
+                assert.equal(rsp.status(),200);await page.waitForFunction(()=>document.documentElement.dataset.tdRootHydrated==='1',{}, {timeout:45000});
+                if(path!=='/county/cherokee')await page.locator('[data-county-historic-sites]').waitFor({timeout:45000});
+                await page.locator('#county-city-museum-guides').waitFor({timeout:45000});
+                await page.waitForTimeout(1500);
+                const data=await page.evaluate(()=>({canonical:document.querySelector('link[rel=canonical]')?.href,overflow:document.documentElement.scrollWidth-innerWidth,
+                  historic:[...document.querySelectorAll('[data-county-historic-sites] a[href^="/destination/"]')].map(a=>({slug:a.getAttribute('href').split('/').at(-1),nearestTown:a.querySelector('span')?.textContent,name:a.querySelector('strong')?.textContent,summary:a.querySelector('span:last-child')?.textContent})),
+                  museums:[...document.querySelectorAll('section[aria-labelledby="county-city-museum-guides"] a[href^="/destination/"]')].map(a=>a.getAttribute('href'))}));
+                console.log('COUNTY_CATALOG_QA',JSON.stringify({origin,path,width,version:rsp.headers()['x-texasdefined-worker-version'],catalog,museum,runtime,missing,...data}));
+                assert.equal(data.canonical,origins[0]+path);assert.equal(data.overflow,0);assert.deepEqual(catalog,[]);assert.deepEqual(runtime,[]);assert.deepEqual(missing,[]);assert.ok(data.museums.length&&museum.some(x=>x.includes('CountyCityMuseums-')));if(path!=='/county/cherokee')assert.deepEqual(data.historic,historicExpected[path]);
+              }catch(e){errors.push({origin,path,width,error:e.message});console.error('COUNTY_CATALOG_FAIL',JSON.stringify(errors.at(-1)))}finally{await context.close()}
+            }
+            await browser.close();assert.deepEqual(errors,[]);
+          })().catch(e=>{console.error(e);process.exit(1)});
+          JS
+          node /tmp/td-perf/check.cjs
