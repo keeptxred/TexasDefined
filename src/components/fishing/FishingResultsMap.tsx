@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import { PublishableGraphic } from "@/components/editorial/PublishableGraphic";
 import type { GeoPoint } from "@/data/types";
@@ -50,6 +50,8 @@ export function FishingResultsMap({ rows, totalMatching, listHref }: { rows: Fis
     && row.coordinates.lng <= bounds.maxLon,
   );
   const [selectedId, setSelectedId] = useState(visible[0]?.id ?? "");
+  const [hydrated, setHydrated] = useState(false);
+  useEffect(() => setHydrated(true), []);
   const selected = visible.find((row) => row.id === selectedId) ?? visible[0];
   const unmappedCount = Math.max(0, totalMatching - visible.length);
 
@@ -112,11 +114,11 @@ export function FishingResultsMap({ rows, totalMatching, listHref }: { rows: Fis
     <aside className="border-t-2 border-foreground pt-6">
       {selected ? <>
         <label htmlFor="fishing-map-lake-selector" className="eyebrow text-primary">Choose a mapped lake</label>
-        <select id="fishing-map-lake-selector" value={selected.id} onChange={(event) => setSelectedId(event.target.value)} className="mt-3 w-full border border-border bg-background px-3 py-3 text-sm">
+        <select id="fishing-map-lake-selector" data-fishing-map-hydrated={hydrated ? "true" : undefined} disabled={!hydrated} value={selected.id} onChange={(event) => setSelectedId(event.target.value)} className="mt-3 w-full border border-border bg-background px-3 py-3 text-sm">
           {visible.map((row) => <option key={row.id} value={row.id}>{row.name}</option>)}
         </select>
         <p className="mt-5 eyebrow text-primary">Selected lake</p>
-        <h3 className="mt-3 font-display text-3xl leading-tight">{selected.name}</h3>
+        <h3 data-fishing-selected-lake={selected.id} className="mt-3 font-display text-3xl leading-tight">{selected.name}</h3>
         <p className="mt-2 text-sm text-muted-foreground">{formatRegion(selected.region)} · {selected.fullGuide ? "Full fishing guide" : "Lake profile"}</p>
         {selected.distanceMiles != null ? <p className="mt-4 font-display text-2xl">{Math.round(selected.distanceMiles)} miles away</p> : null}
         {selected.matchedSpecies.length ? <div className="mt-6"><p className="eyebrow text-muted-foreground">Matching fish</p><div className="mt-3 flex flex-wrap gap-2">{selected.matchedSpecies.map((name) => <span key={name} className="border border-border px-3 py-1.5 text-xs">{name}</span>)}</div></div> : null}
