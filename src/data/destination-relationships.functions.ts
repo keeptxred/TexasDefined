@@ -2,18 +2,18 @@ import { createServerFn } from "@tanstack/react-start";
 
 import { preservedExploreDestinations } from "./destination-preserved-catalog";
 import { AUSTIN_REVIEWED_SLUGS } from "@/lib/austin-reviewed-images";
-import type { DestinationRelationshipGroup } from "./destination-relationships";
+import type { DestinationRelationshipCard, DestinationRelationshipGroup } from "./destination-relationships";
 
 export const getDestinationRelationshipGroups = createServerFn({ method: "GET" })
   .inputValidator((data: { slug: string }) => ({
     slug: String(data.slug ?? "").trim().slice(0, 180),
   }))
-  .handler(async ({ data }): Promise<DestinationRelationshipGroup[]> => {
+  .handler(async ({ data }): Promise<DestinationRelationshipGroup<DestinationRelationshipCard>[]> => {
     if (!data.slug) return [];
 
     const [
       { getResolvedDestination },
-      { buildDestinationRelationshipGroups, featuredDestinationRelationships },
+      { buildDestinationRelationshipGroups, featuredDestinationRelationships, projectDestinationRelationshipGroups },
       { prepareDestinationForDelivery },
     ] = await Promise.all([
       import("./destination-query-runtime"),
@@ -39,5 +39,5 @@ export const getDestinationRelationshipGroups = createServerFn({ method: "GET" }
       const displayed = featuredDestinationRelationships(origin, groups);
       return displayed.length ? [{ id: "curated-pairings", title: "Related places", eyebrow: "Plan the route", description: "Editorial pairings and nearby destinations", destinations: displayed }] : [];
     }
-    return groups;
+    return data.slug === "palestine" ? projectDestinationRelationshipGroups(groups) : groups;
   });

@@ -7,7 +7,7 @@ import { SamRayburnContext } from "@/components/editorial/SamRayburnContext";
 import { Section, SectionHeader } from "@/components/editorial/SectionHeader";
 import { TexasExplainedContextLinks } from "@/components/editorial/TexasExplainedContextLinks";
 import { Container } from "@/components/layout/Container";
-import { distanceMiles, featuredDestinationRelationships, type DestinationRelationshipGroup } from "@/data/destination-relationships";
+import { distanceMiles, featuredDestinationRelationships, type DestinationRelationshipCard, type DestinationRelationshipGroup } from "@/data/destination-relationships";
 import { topTexasAttractionRank } from "@/data/top-texas-attractions";
 import { shouldRenderFullDestinationAuthorityGuide } from "@/data/destination-authority-presentation";
 import type { Destination, DestinationAreaGuide, DestinationAreaItem } from "@/data/types";
@@ -129,7 +129,7 @@ function DestinationAreaGuideSection({ destination }: { destination: Destination
   </Section>;
 }
 
-export function DestinationRelationships({ destination, groups, regionName }: { destination: Destination; groups: DestinationRelationshipGroup[]; regionName?: string }) {
+export function DestinationRelationships({ destination, groups, regionName }: { destination: Destination; groups: DestinationRelationshipGroup<DestinationRelationshipCard>[]; regionName?: string }) {
   const topAttractionRank = topTexasAttractionRank(destination.slug);
   const hasExtendedAuthorityGuide = shouldRenderFullDestinationAuthorityGuide(destination);
   const isWhirlyBall = destination.slug === WHIRLYBALL_SLUG;
