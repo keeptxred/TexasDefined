@@ -36,6 +36,7 @@ import type { DestinationAuditResult } from "@/data/destination-audit";
 import { showSeasonDecision, showAdvancePlanningDecision } from "@/data/destination-editorial-relevance";
 import { distanceMiles, featuredDestinationRelationships } from "@/data/destination-relationships";
 import { getDestinationRelationshipGroups } from "@/data/destination-relationships.functions";
+import { getDestinationPlannerLinks } from "@/data/destination-planner-links.functions";
 import type { loadTexasKnowledgeGraph } from "@/data/knowledge-graph";
 import { articlesQuery, categoriesQuery, destinationQuery, regionsQuery } from "@/data/queries";
 import { isTopTexasAttraction } from "@/data/top-texas-attractions";
@@ -253,7 +254,7 @@ export const Route = createFileRoute("/destination/$slug")({
       const { enrichResearchedHistoricSiteDepth } = await import("@/data/historic-site-depth-all");
       destination = enrichResearchedHistoricSiteDepth(destination);
     }
-    const [completeGraph, categories, relationshipGroups, regions, relatedArticles] = await Promise.all([
+    const [completeGraph, categories, relationshipGroups, regions, relatedArticles, approvedPlannerLinks] = await Promise.all([
       // This researched guide's only live automatic entity targets are the
       // Alvin city mentions. County and museum-neighbor links are explicit.
       // Avoid statewide remote graph pagination and enrichment of every county
@@ -275,6 +276,11 @@ export const Route = createFileRoute("/destination/$slug")({
       AUSTIN_REVIEWED_SLUGS.has(destination.slug)
         ? Promise.resolve([])
         : context.queryClient.ensureQueryData(articlesQuery({ category: destination.category, limit: 3 })),
+      // These four approved guides require their reciprocal links on the initial
+      // SSR and hydrated document, not a later mobile Suspense query.
+      AUSTIN_REVIEWED_SLUGS.has(destination.slug)
+        ? getDestinationPlannerLinks({ data: { slug: destination.slug, nearestTown: destination.nearestTown, county: destination.county, coordinates: destination.coordinates, region: destination.region } })
+        : Promise.resolve(undefined),
     ]);
     const graph = destinationAutoLinkGraph(destination, completeGraph);
     const dallasHeritage = destination.nearestTown === "Dallas" && destination.category === "historic-sites" ? (await import("@/data/dallas-black-history-research")).dallasBlackHistoryFor(destination.slug) : undefined;
@@ -301,7 +307,7 @@ export const Route = createFileRoute("/destination/$slug")({
     // do not load unrelated statewide datasets into every initial client bundle.
     const { auditDestination } = await import("@/data/destination-audit");
     const audit: DestinationAuditResult = auditDestination(destination);
-    return { destination, graph, categories, regions, relatedArticles, relationshipGroups: relevantRelationshipGroups, dallasHeritage, imageRights, rights, ruskMuseum, audit };
+    return { destination, graph, categories, regions, relatedArticles, relationshipGroups: relevantRelationshipGroups, dallasHeritage, imageRights, rights, ruskMuseum, audit, approvedPlannerLinks };
   },
   head: ({ loaderData, params }) => {
     if (!loaderData) return { meta: [{ title: "Unavailable" }, { name: "robots", content: "noindex, nofollow" }] };
@@ -484,7 +490,7 @@ const indexable = audit.readyForIndexing && (isPrimaryTripPlannerDestination(des
 });
 
 function DestinationPage() {
-  const { destination, graph, categories, regions, relatedArticles, relationshipGroups, dallasHeritage, imageRights, ruskMuseum } = Route.useLoaderData();
+  const { destination, graph, categories, regions, relatedArticles, relationshipGroups, dallasHeritage, imageRights, ruskMuseum, approvedPlannerLinks } = Route.useLoaderData();
   if (destination.slug === "old-socorro-mission") return <Suspense fallback={null}><OldSocorroMissionAuthority /></Suspense>;
   if (destination.slug === "davis-hill-state-park") return <Suspense fallback={null}><DavisHillAuthority /></Suspense>;
 
@@ -894,7 +900,7 @@ function DestinationPage() {
             </div>
           </nav>
         )}
-        {!isChokeCanyon && destination.slug !== "magoffin-home" && isPrimaryTripPlannerDestination(destination) && <div className="mt-10"><Suspense fallback={null}><DestinationVisitPlanner destination={destination} /></Suspense></div>}
+        {!isChokeCanyon && destination.slug !== "magoffin-home" && isPrimaryTripPlannerDestination(destination) && <div className="mt-10"><Suspense fallback={null}><DestinationVisitPlanner destination={destination} approvedPlannerLinks={approvedPlannerLinks} /></Suspense></div>}
         {destination.slug === "spoetzl-brewery" && <Suspense fallback={null}><ShinerBreweryAuthority /></Suspense>}
       </div>
 

@@ -57,12 +57,13 @@ if (destination.includes('destinationsQuery({ limit: 5000 })')) {
 
 for (const feature of [
   'function destinationAutoLinkGraph(',
-  'const [completeGraph, categories, relationshipGroups, regions, relatedArticles] = await Promise.all([',
+  'const [completeGraph, categories, relationshipGroups, regions, relatedArticles, approvedPlannerLinks] = await Promise.all([',
   'const graph = destinationAutoLinkGraph(destination, completeGraph);',
 ]) {
   if (!destination.includes(feature)) errors.push(`Destination knowledge-graph hydration bound missing: ${feature}`);
 }
-if (destination.includes('const [graph, categories, relationshipGroups, regions, relatedArticles] = await Promise.all([')) {
+if (destination.includes('const [graph, categories, relationshipGroups, regions, relatedArticles] = await Promise.all([') ||
+    destination.includes('const [graph, categories, relationshipGroups, regions, relatedArticles, approvedPlannerLinks] = await Promise.all([')) {
   errors.push('Destination detail routes must not return the complete Texas knowledge graph to the browser.');
 }
 for (const feature of [

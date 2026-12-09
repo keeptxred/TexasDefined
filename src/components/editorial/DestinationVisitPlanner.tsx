@@ -8,7 +8,8 @@ import { DestinationAuthoritySections } from "@/components/editorial/Destination
 import type { Destination } from "@/data/types";
 import experienceOffers from "@/data/authority/experience-offers.json";
 
-type Props = { destination: Destination };
+type DestinationEditorialLink = Awaited<ReturnType<typeof getDestinationPlannerLinks>>[number];
+type Props = { destination: Destination; approvedPlannerLinks?: DestinationEditorialLink[] };
 function destinationPlannerLinksQuery(destination: Destination) {
   const data = { slug: destination.slug, nearestTown: destination.nearestTown, county: destination.county,
     coordinates: destination.coordinates, region: destination.region };
@@ -36,7 +37,7 @@ const destinationOfferSlugs = new Set(experienceOffers.map((offer) => offer.dest
 // advertise a rental car on an individual museum or local attraction.
 const drivingIntentPattern = /\b(?:drive|driving|road trip|highway|scenic route|route)\b/i;
 
-export function DestinationVisitPlanner({ destination }: Props) {
+export function DestinationVisitPlanner({ destination, approvedPlannerLinks }: Props) {
   const deferredStaySlot = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const slot = deferredStaySlot.current;
@@ -71,14 +72,22 @@ export function DestinationVisitPlanner({ destination }: Props) {
         />
       ) : null}
       {destination.slug !== "moody-gardens" ? <DestinationAuthoritySections destination={destination} /> : null}
-      <Suspense fallback={null}><DestinationPlannerEditorialLinks destination={destination} /></Suspense>
+      {approvedPlannerLinks !== undefined ? (
+        <DestinationPlannerEditorialLinks destination={destination} editorialLinks={approvedPlannerLinks} />
+      ) : (
+        <Suspense fallback={null}><DeferredDestinationPlannerEditorialLinks destination={destination} /></Suspense>
+      )}
       {destination.slug === "mount-bonnell" && <div role="group" data-stay-nearby-slot data-stay-nearby-deferred ref={deferredStaySlot} style={{ minHeight: 1 }} aria-label="Optional places to stay near Mount Bonnell" />}
     </>
   );
 }
 
-function DestinationPlannerEditorialLinks({ destination }: Props) {
+function DeferredDestinationPlannerEditorialLinks({ destination }: Props) {
   const { data: editorialLinks } = useSuspenseQuery(destinationPlannerLinksQuery(destination));
+  return <DestinationPlannerEditorialLinks destination={destination} editorialLinks={editorialLinks} />;
+}
+
+function DestinationPlannerEditorialLinks({ destination, editorialLinks }: { destination: Destination; editorialLinks: DestinationEditorialLink[] }) {
   return editorialLinks.length ? (
     <nav aria-label={`Related editorial guides for ${destination.name}`} className="mt-10 border-t border-border pt-7">
       <p className="eyebrow text-primary">Useful nearby reading</p>
