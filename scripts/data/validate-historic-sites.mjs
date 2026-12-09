@@ -465,7 +465,11 @@ for (const marker of [
   '.map(enrichNationalCemeteryDestination)',
 ]) if (!runtime.includes(marker)) failures.push(`Historic-site runtime enrichment contract missing: ${marker}`);
 for (const marker of ['destinationsQuery({ category: "historic-sites" })','historicSiteClusters','/explore/$category']) if (!history.includes(marker)) failures.push(`Texas History historic-site discovery contract missing: ${marker}`);
-for (const marker of ["destinationsQuery({ category: 'historic-sites' })",'Historic places in this county','/explore/historic-sites','/texas-history']) if (!county.includes(marker)) failures.push(`County historic-site discovery contract missing: ${marker}`);
+for (const marker of ['useSuspenseQuery(countyHistoricSitesQuery(countyName))','getCountyHistoricSites({ data: { countyName: county } })','Historic places in this county','/explore/historic-sites','/texas-history']) if (!county.includes(marker)) failures.push(`County historic-site discovery contract missing: ${marker}`);
+const countyHistoricServer = fs.readFileSync('src/data/county-historic-sites.functions.ts', 'utf8');
+for (const marker of ['createServerFn({ method: "GET" })', 'await import("./destination-query-runtime")', 'listResolvedDestinations({ category: "historic-sites" })', 'projectCountyHistoricSites(']) if (!countyHistoricServer.includes(marker)) failures.push(`County historic sites server projection missing ${marker}`);
+if (county.includes('destinationsQuery({ category:')) failures.push('County historic sites must not import the statewide destination query into the browser.');
+
 
 for (const marker of [
   'destination.slug === "lipantitlan"',
