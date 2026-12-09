@@ -1,0 +1,84 @@
+name: All 254 final server-only county catalog canonical acceptance
+on:
+  push:
+    branches: [verify/authority-8034-county-family]
+    paths: ['.github/workflows/verify-8034-final-county-family.yml']
+permissions:
+  contents: read
+jobs:
+  county-family:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Wait for actual corrected county revision
+        run: |
+          for attempt in $(seq 1 100); do
+            curl -fsSL --compressed --max-time 20 https://texasdefined.com/events >/tmp/projected-events.html || true
+            m=$(grep -aoE '/assets/main-[A-Za-z0-9_-]+[.]js' /tmp/projected-events.html | sed -n '1p')
+            if [[ -n "$m" ]] && curl -fsSL --compressed --max-time 30 "https://texasdefined.com$m" -o /tmp/main.js; then
+              k=$(grep -aoE '_kind[.]_slug[.]lazy-[A-Za-z0-9_-]+[.]js' /tmp/main.js | sed -n '1p')
+              if [[ -n "$k" ]] && curl -fsSL --compressed --max-time 30 "https://texasdefined.com/assets/$k" -o /tmp/kind.js && grep -aFq '["county-historic-sites","texasdefined",' /tmp/kind.js; then exit 0; fi
+            fi
+            sleep 15
+          done
+          exit 1
+      - name: Use exact repository inventory
+        run: node scripts/data/inventory-county-series.mjs /tmp/county-profiles.tsv
+      - name: Verify 254 ordinary canonical routes and legacy redirects
+        run: |
+          cat >/tmp/check-counties.mjs <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const base='https://texasdefined.com';
+          const rows=fs.readFileSync('/tmp/county-profiles.tsv','utf8').trim().split('\n').map(l=>l.split('\t'));
+          assert.equal(rows.length,254);
+          assert.equal(new Set(rows.map(r=>r[0])).size,254);
+          const results=[];
+          let next=0;
+          const get=async(url,redirect='follow')=>{
+            let last;
+            for(let attempt=0;attempt<3;attempt++){
+              try {const res=await fetch(url,{redirect,headers:{'User-Agent':'TexasDefinedCountyAuthorityQA/1.0'},signal:AbortSignal.timeout(30000)});
+                if(res.status>=500){last=new Error('HTTP '+res.status);await res.body?.cancel();continue}return res;
+              }catch(e){last=e}
+              await new Promise(r=>setTimeout(r,500*(attempt+1)));
+            }throw last;
+          };
+          const clean=s=>s.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi,' ').replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi,' ').replace(/<[^>]+>/g,' ').replace(/&(?:amp|nbsp|#39|#x27);/g,' ').replace(/\s+/g,' ');
+          async function worker(){
+            while(next<rows.length){
+              const [slug,legacy,title]=rows[next++];const path='/county/'+slug,url=base+path;
+              const out={slug,legacy,title,issues:[]};
+              try{
+                const res=await get(url);out.status=res.status;out.final=res.url;out.version=res.headers.get('x-texasdefined-worker-version');const html=await res.text();
+                const canonical=html.match(/<link[^>]*rel=["']canonical["'][^>]*href=["']([^"']+)/i)?.[1]||html.match(/<link[^>]*href=["']([^"']+)["'][^>]*rel=["']canonical["']/i)?.[1];
+                out.canonical=canonical;const plain=clean(html);out.words=plain.trim().split(/\s+/).length;
+                const robots=[...html.matchAll(/<meta\b[^>]*(?:name=["'](?:robots|googlebot)["'])[^>]*>/gi)].map(m=>m[0]).join(' ');
+                const image=html.match(/<meta[^>]+property=["']og:image["'][^>]+content=["']([^"']+)/i)?.[1]||html.match(/<meta[^>]+content=["']([^"']+)["'][^>]+property=["']og:image["']/i)?.[1];
+                out.image=Boolean(image);
+                if(res.status!==200||res.url!==url||canonical!==url)out.issues.push('HTTP/final/canonical');
+                if(/noindex/i.test(robots))out.issues.push('noindex');
+                if(!plain.includes('County feature')||!plain.includes('The county in numbers')||plain.indexOf('The county in numbers')>=plain.indexOf('County feature')||out.words<1200||!image)out.issues.push('content/visitor-first/image-metadata');
+                if(/Story unavailable|County unavailable|This county guide is being expanded|We are adding verified details before expanding this page into a full guide/i.test(plain))out.issues.push('placeholder');
+                const red=await get(base+'/article/'+legacy,'manual');out.redirect=red.status;out.target=red.headers.get('location');await red.body?.cancel();
+                if(red.status!==301||new URL(out.target||'/',base).href!==url)out.issues.push('legacy redirect');
+              }catch(e){out.issues.push(e.message)}
+              results.push(out);console.log('COUNTY',JSON.stringify(out));
+            }
+          }
+          await Promise.all(Array.from({length:4},worker));results.sort((a,b)=>a.slug.localeCompare(b.slug));
+          fs.writeFileSync('county-live-audit.json',JSON.stringify(results,null,2));
+          const failed=results.filter(x=>x.issues.length);
+          console.log('COUNTY_SUMMARY',JSON.stringify({checked:results.length,passed:results.length-failed.length,failed,versions:[...new Set(results.map(x=>x.version))]}));
+          assert.equal(failed.length,0);
+          JS
+          node /tmp/check-counties.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: county-live-audit
+          path: county-live-audit.json
