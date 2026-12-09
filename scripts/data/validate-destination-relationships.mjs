@@ -51,7 +51,7 @@ requireFeatures(engine, [
   'const used = new Set<string>()',
   'item.slug !== destination.slug',
   'new Map(items.map((item) => [item.slug, item]))',
-  'export function featuredDestinationRelationships(',
+  'export function featuredDestinationRelationships<T extends DestinationRelationshipCard>(',
   'const curated = groups.filter((group) => group.id === "curated-pairings")',
   'unique([...curated, ...discovered])',
   '.slice(0, limit)',

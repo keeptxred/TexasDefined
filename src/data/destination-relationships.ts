@@ -2,13 +2,27 @@ import { curatedDestinationPairings } from "./destination-curated-pairings";
 import { isPrimaryTripPlannerDestination } from "./destination-availability";
 import type { CategorySlug, Destination } from "./types";
 
-export type DestinationRelationshipGroup = {
+import { projectDestinationRelationshipCard, type DestinationRelationshipCard } from "./destination-card-payload";
+export type { DestinationRelationshipCard } from "./destination-card-payload";
+
+export type DestinationRelationshipGroup<T extends DestinationRelationshipCard = Destination> = {
   id: string;
   title: string;
   eyebrow: string;
   description: string;
-  destinations: Destination[];
+  destinations: T[];
 };
+
+/** Preserve the entire discovery order and schema candidates without serializing
+ * the related destinations' full editorial bodies, citations and authority guides. */
+export function projectDestinationRelationshipGroups(
+  groups: DestinationRelationshipGroup[],
+): DestinationRelationshipGroup<DestinationRelationshipCard>[] {
+  return groups.map((group) => ({
+    ...group,
+    destinations: group.destinations.map(projectDestinationRelationshipCard),
+  }));
+}
 
 const COMPLEMENTARY_CATEGORIES: Partial<Record<CategorySlug, CategorySlug[]>> = {
   "state-parks": ["lakes-rivers", "major-springs", "caverns", "small-towns", "outdoors"],
@@ -29,14 +43,14 @@ const HISTORY_CATEGORIES = new Set<CategorySlug>(["historic-sites", "small-towns
 const OUTDOOR_CATEGORIES = new Set<CategorySlug>(["state-parks", "national-parks", "outdoors", "caverns"]);
 const WEEKEND_CATEGORIES = new Set<CategorySlug>(["small-towns", "food-bbq", "road-trips", "historic-sites", "state-parks", "lakes-rivers"]);
 
-function validCoordinates(destination: Destination) {
+function validCoordinates(destination: Pick<Destination, "coordinates">) {
   const { lat, lng } = destination.coordinates;
   return Number.isFinite(lat) && Number.isFinite(lng)
     && Math.abs(lat) <= 90 && Math.abs(lng) <= 180
     && !(lat === 0 && lng === 0);
 }
 
-export function distanceMiles(left: Destination, right: Destination): number | null {
+export function distanceMiles(left: Pick<Destination, "coordinates">, right: Pick<Destination, "coordinates">): number | null {
   if (!validCoordinates(left) || !validCoordinates(right)) return null;
   const toRadians = (value: number) => (value * Math.PI) / 180;
   const earthRadiusMiles = 3958.8;
@@ -49,17 +63,17 @@ export function distanceMiles(left: Destination, right: Destination): number | n
   return earthRadiusMiles * 2 * Math.atan2(Math.sqrt(haversine), Math.sqrt(1 - haversine));
 }
 
-function unique(items: Destination[]) {
+function unique<T extends Pick<Destination, "slug">>(items: T[]) {
   return [...new Map(items.map((item) => [item.slug, item])).values()];
 }
 
 
 /** Keep explicit editorial relationships visible ahead of distance-ranked suggestions. */
-export function featuredDestinationRelationships(
+export function featuredDestinationRelationships<T extends DestinationRelationshipCard>(
   destination: Destination,
-  groups: DestinationRelationshipGroup[],
+  groups: DestinationRelationshipGroup<T>[],
   limit = 6,
-): Destination[] {
+): T[] {
   const curated = groups.filter((group) => group.id === "curated-pairings").flatMap((group) => group.destinations);
   const discovered = groups
     .filter((group) => group.id !== "curated-pairings")

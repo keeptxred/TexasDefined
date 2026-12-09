@@ -7,7 +7,8 @@ import { SamRayburnContext } from "@/components/editorial/SamRayburnContext";
 import { Section, SectionHeader } from "@/components/editorial/SectionHeader";
 import { TexasExplainedContextLinks } from "@/components/editorial/TexasExplainedContextLinks";
 import { Container } from "@/components/layout/Container";
-import { distanceMiles, featuredDestinationRelationships, type DestinationRelationshipGroup } from "@/data/destination-relationships";
+import { distanceMiles, featuredDestinationRelationships, type DestinationRelationshipCard, type DestinationRelationshipGroup } from "@/data/destination-relationships";
+import { PALESTINE_WITHOUT_MUSEUM_NETWORK } from "@/data/palestine-museum-network-policy";
 import { topTexasAttractionRank } from "@/data/top-texas-attractions";
 import { shouldRenderFullDestinationAuthorityGuide } from "@/data/destination-authority-presentation";
 import type { Destination, DestinationAreaGuide, DestinationAreaItem } from "@/data/types";
@@ -129,7 +130,7 @@ function DestinationAreaGuideSection({ destination }: { destination: Destination
   </Section>;
 }
 
-export function DestinationRelationships({ destination, groups, regionName }: { destination: Destination; groups: DestinationRelationshipGroup[]; regionName?: string }) {
+export function DestinationRelationships({ destination, groups, regionName }: { destination: Destination; groups: DestinationRelationshipGroup<DestinationRelationshipCard>[]; regionName?: string }) {
   const topAttractionRank = topTexasAttractionRank(destination.slug);
   const hasExtendedAuthorityGuide = shouldRenderFullDestinationAuthorityGuide(destination);
   const isWhirlyBall = destination.slug === WHIRLYBALL_SLUG;
@@ -146,7 +147,7 @@ export function DestinationRelationships({ destination, groups, regionName }: { 
     {isWhirlyBall ? <Section tone="surface"><Container><UnusualBusinessAuthorityPanel slug={destination.slug} /></Container></Section> : null}
     {topAttractionRank && hasExtendedAuthorityGuide ? <Suspense fallback={authorityFallback}><DestinationAuthorityGuide destination={destination} /></Suspense> : null}
     {!topAttractionRank && hasExtendedAuthorityGuide ? <Suspense fallback={authorityFallback}><DestinationAuthorityGuide destination={destination} showUnusualBusinessAuthority={!isWhirlyBall} /></Suspense> : null}
-    {!["mount-bonnell", "congress-avenue-bridge-bats", "texas-governors-mansion", "historic-driskill-hotel"].includes(destination.slug) && <Suspense fallback={null}><MuseumAuthorityNetworkSection destination={destination} includeDossier={!["heritage-center-cherokee-county-rusk", "van-area-oil-and-historical-museum"].includes(destination.slug)} /></Suspense>}
+    {!["mount-bonnell", "congress-avenue-bridge-bats", "texas-governors-mansion", "historic-driskill-hotel", PALESTINE_WITHOUT_MUSEUM_NETWORK].includes(destination.slug) && <Suspense fallback={null}><MuseumAuthorityNetworkSection destination={destination} includeDossier={!["heritage-center-cherokee-county-rusk", "van-area-oil-and-historical-museum"].includes(destination.slug)} /></Suspense>}
     {hasSamRayburnHouseContext ? <SamRayburnContext surface="house" /> : null}
     {!isMoodyGardens ? <DestinationAreaGuideSection destination={destination} /> : null}
 

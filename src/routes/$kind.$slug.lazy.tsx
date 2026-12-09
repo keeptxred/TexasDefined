@@ -29,7 +29,7 @@ import { CountyInlandSwimmingBeaches } from '@/components/content/CountyInlandSw
 import { CountyVisitorPlaces } from '@/components/content/CountyVisitorPlaces';
 import { CountyWaterParks } from '@/components/content/CountyWaterParks';
 import { CountyTownAuthorityLinks } from '@/components/content/CountyTownAuthorityLinks';
-import { CountyCityMuseums } from '@/components/content/CountyCityMuseums';
+import { isReviewedEmptyCountyCityMuseumNetwork } from '@/data/palestine-museum-network-policy';
 import { BudaWienerDogSpotlight } from '@/components/content/BudaWienerDogSpotlight';
 import { CountyGuideSections } from '@/components/content/CountyGuideSections';
 import { EntityDepthSections } from '@/components/content/EntityDepthSections';
@@ -63,6 +63,11 @@ import {
 } from '@/data/knowledge-graph/relationships';
 import type { TexasEntityRecord } from '@/data/knowledge-graph/types';
 
+// Museum link panels are not universal; avoid shipping their statewide dossiers
+// to unrelated county and city guides. Retain normal SSR for covered places.
+const CountyCityMuseums = lazy(() =>
+  import('@/components/content/CountyCityMuseums').then((module) => ({ default: module.CountyCityMuseums })),
+);
 const CityPassContextualCallout = lazy(() =>
   import('@/components/monetization/CityPassContextualCallout').then((module) => ({
     default: module.CityPassContextualCallout,
@@ -727,7 +732,9 @@ function EntityPage() {
         {(entity.kind === 'city' || entity.kind === 'county') && foodDestinations.length ? <Suspense fallback={null}><EntityFoodDestinations entity={entity} destinations={foodDestinations} /></Suspense> : null}
         {(entity.kind === 'county' || entity.kind === 'city') ? <CountyTownAuthorityLinks kind={entity.kind} slug={entity.slug} name={entity.name} /> : null}
         {entity.kind === "city" && entity.slug === "vernon" && <EntityDepthSections entity={entity} related={visibleRelated} />}
-        <CountyCityMuseums kind={entity.kind} slug={entity.slug} name={entity.name} />
+        {(entity.kind === 'county' || entity.kind === 'city') &&
+          !isReviewedEmptyCountyCityMuseumNetwork(entity.kind, entity.slug) &&
+          <Suspense fallback={null}><CountyCityMuseums kind={entity.kind} slug={entity.slug} name={entity.name} /></Suspense>}
         {(entity.kind === 'county' || entity.kind === 'city') ? <CountyStateParks countyName={entity.name} parks={countyStateParks} scope={entity.kind} /> : null}
         {entity.kind === 'county' ? <CountyCoastalPlaces county={entity} /> : null}
         {entity.kind === 'county' ? <CountyInlandSwimmingBeaches countySlug={entity.slug} countyName={entity.name} /> : null}
