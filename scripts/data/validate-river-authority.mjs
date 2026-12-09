@@ -121,7 +121,7 @@ if (!destinationRoute.includes('{relatedRiverGuides.length > 0 && (') ||
     !destinationRoute.includes('relatedRiverGuides.map((guide) => ('))
   errors.push('River backlinks must be crawlable on all relevant destinations');
 const riverNavPosition = destinationRoute.indexOf('{relatedRiverGuides.length > 0 && (');
-const lazyPlannerPosition = destinationRoute.indexOf('<DestinationVisitPlanner destination={destination} />');
+const lazyPlannerPosition = destinationRoute.indexOf('<DestinationVisitPlanner destination={destination} approvedPlannerLinks={approvedPlannerLinks} />');
 if (riverNavPosition < 0 || lazyPlannerPosition < 0 || riverNavPosition > lazyPlannerPosition)
   errors.push('Destination river backlinks must render before the deferred trip planner');
 
