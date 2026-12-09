@@ -79,6 +79,23 @@ for (const [needle, label] of [
   ['}, 1500);', 'delayed background analytics fallback'],
 ]) requireText(root, needle, label);
 
+// Exercise the actual client regex against the Google Search Console UA variants.
+const crawlerPattern = client.match(/const AUTOMATED_ANALYTICS_USER_AGENT = \/([^\n]+)\/([a-z]+);/);
+if (!crawlerPattern) {
+  errors.push('Missing automated analytics user-agent pattern.');
+} else {
+  const crawler = new RegExp(crawlerPattern[1], crawlerPattern[2]);
+  for (const [ua, expected] of [
+    ['Mozilla/5.0 (compatible; Google-InspectionTool/1.0)', true],
+    ['Mozilla/5.0 (Linux; Android 6.0.1; Nexus 5X Build/MMB29P) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36 (compatible; Google-InspectionTool/1.0)', true],
+    ['Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)', true],
+    ['Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36', false],
+    ['Mozilla/5.0 (compatible; ChatGPT-User/1.0)', false],
+  ]) {
+    if (crawler.test(ua) !== expected) errors.push('Unexpected analytics automation classification: ' + ua);
+  }
+}
+
 if (client.includes('ChatGPT-User')) {
   errors.push('User-initiated ChatGPT-User traffic must not be classified as an automated analytics client.');
 }
