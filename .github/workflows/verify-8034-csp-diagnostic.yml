@@ -1,0 +1,45 @@
+name: Palestine exact Chrome inspector security-policy diagnosis
+on:
+  push:
+    branches: [verify/authority-8034-county-family]
+    paths: ['.github/workflows/verify-8034-csp-diagnostic.yml']
+permissions:
+  contents: read
+jobs:
+  diagnose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --prefix /tmp/td-csp --no-save --no-package-lock playwright-core@1.56.1 lighthouse@12.8.2 chrome-launcher
+      - name: Capture actual Chrome DevTools issue details and security violations
+        run: |
+          cat >/tmp/td-csp/diagnose.cjs <<'JS'
+          const {chromium}=require('playwright-core');
+          (async()=>{
+            const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',headless:true,args:['--no-sandbox','--disable-dev-shm-usage']});
+            for(const origin of ['https://texasdefined.com','https://texasdefined-site.freddy-coppola.workers.dev'])for(let n=0;n<2;n++){
+              const c=await b.newContext({viewport:{width:412,height:823},deviceScaleFactor:1.75,isMobile:true,hasTouch:true});
+              const p=await c.newPage(),cdp=await c.newCDPSession(p),issues=[],errors=[];
+              await cdp.send('Audits.enable');cdp.on('Audits.issueAdded',x=>issues.push(x.issue));
+              p.on('console',x=>{if(x.type()==='error'||x.type()==='warning')errors.push({type:x.type(),text:x.text()})});p.on('pageerror',x=>errors.push({type:'pageerror',text:x.message}));
+              await p.addInitScript(()=>{window.__cspIssues=[];window.addEventListener('securitypolicyviolation',e=>window.__cspIssues.push({blockedURI:e.blockedURI,violatedDirective:e.violatedDirective,effectiveDirective:e.effectiveDirective,disposition:e.disposition,originalPolicy:e.originalPolicy,sourceFile:e.sourceFile,lineNumber:e.lineNumber}))});
+              let r;for(let i=0;i<3;i++){r=await p.goto(origin+'/destination/palestine',{waitUntil:'domcontentloaded',timeout:45000});if(r.status()<500)break}
+              await p.waitForTimeout(6500);
+              const data=await p.evaluate(()=>({csp:window.__cspIssues,hydrated:document.documentElement.dataset.tdRootHydrated,metaPolicies:[...document.querySelectorAll('meta[http-equiv]')].map(m=>[m.httpEquiv,m.content]),title:document.title}));
+              const result={origin,n,status:r.status(),version:r.headers()['x-texasdefined-worker-version'],cspHeaders:Object.fromEntries(Object.entries(r.headers()).filter(([k])=>k.includes('content-security'))),issues,errors,data};
+              console.log('CSP_DIAGNOSTIC',JSON.stringify(result));await c.close();
+            }
+            await b.close();
+          })().catch(e=>{console.error(e);process.exitCode=1})
+          JS
+          node /tmp/td-csp/diagnose.cjs
+      - name: Independently repeat standard Lighthouse Palestine with raw inspector issues
+        run: |
+          cat >/tmp/td-csp/diagnose.mjs <<'JS'
+          import lighthouse from 'lighthouse';import {launch} from 'chrome-launcher';
+          for(let n=0;n<2;n++){const chrome=await launch({chromePath:'/usr/bin/google-chrome',chromeFlags:['--headless','--no-sandbox','--disable-dev-shm-usage']});try{const {lhr,artifacts}=await lighthouse('https://texasdefined.com/destination/palestine',{port:chrome.port,output:'json',logLevel:'error',onlyCategories:['performance','accessibility','best-practices','seo']});console.log('LIGHTHOUSE_REPEAT',JSON.stringify({n,scores:Object.fromEntries(Object.entries(lhr.categories).map(([k,v])=>[k,v.score])),inspector:lhr.audits['inspector-issues'],rawInspector:artifacts?.InspectorIssues,rawKeys:Object.keys(artifacts||{}),runtimeError:lhr.runtimeError}));}finally{await chrome.kill()}}
+          JS
+          node /tmp/td-csp/diagnose.mjs
