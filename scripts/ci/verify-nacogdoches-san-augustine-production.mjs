@@ -9,6 +9,7 @@ const destinations = [
   ["ruby-m-mize-azalea-garden", "Ruby"],
   ["san-augustine-county-courthouse", "San Augustine"],
   ["san-augustine", "San Augustine"],
+  ["mission-dolores", "Mission Dolores"],
   ["angelina-national-forest", "Angelina"],
   ["stephen-f-austin-experimental-forest", "Experimental Forest"],
   ["aldridge-sawmill-ruins", "Aldridge"],

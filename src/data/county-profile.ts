@@ -56,6 +56,8 @@ type TigerwebCountyFeature = {
 // Curated county relationships do not assume a town has an independent city page.
  // Verify using the Handbook of Texas and county roads/municipal boundaries map.
 const VERIFIED_COUNTY_COMMUNITIES: Record<string, string[]> = {
+  // Handbook of Texas: https://www.tshaonline.org/handbook/entries/san-augustine-county
+  "san-augustine": ["San Augustine", "Broaddus"],
   // Verified Brazoria cities and communities: City of Alvin and Brazoria County historical references.
   // https://www.alvin.gov/342/History-of-Alvin
   // https://www.brazoriacountytx.gov/about-us/history

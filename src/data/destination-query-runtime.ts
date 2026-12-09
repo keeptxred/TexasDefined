@@ -388,6 +388,11 @@ export async function listResolvedDestinations(params: Omit<DestinationQuery, "b
 }
 
 async function getResolvedDestinationBase(slug: Slug) {
+  // Mission Dolores has a complete dated, operator-checked canonical dossier; do not overwrite its visit facts with generic historic-site defaults.
+  if (slug === "mission-dolores") {
+    const canonical = preservedExploreDestinations.find((item) => item.slug === slug);
+    if (canonical?.bodyReferences && canonical.visitorFacts?.length && isSeoReadyDestination(canonical)) return canonical;
+  }
   const comancheAuthority = reviewedComancheCanonical(slug);
   if (comancheAuthority) return comancheAuthority;
   const reviewed = [vanAreaOilMuseumAuthority, sutiCraftDistilleryAuthority, mountBonnellAuthority, ...ownerReviewedAustinDestinations, ...reviewedAttractionDestinations].find((item) => item.slug === slug);

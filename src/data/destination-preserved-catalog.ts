@@ -243,6 +243,7 @@ function mergePreservedDestinations(...groups: Destination[][]): Destination[] {
  * curation module's import-time mutation of topAttractionDestinations.
  */
 export const preservedExploreDestinations = mergePreservedDestinations(
+  nacogdochesSanAugustineAuthorityDestinations.filter((item) => item.slug === "mission-dolores"),
   [fortLeatonHistoricSiteAuthority],
   [blackwellSchoolNationalHistoricSite],
   [bigThicketNationalPreserveAuthority],
@@ -347,7 +348,7 @@ export const preservedExploreDestinations = mergePreservedDestinations(
   statewideMuseumExpansionWave51Destinations,
   youngCountyMuseumAuthorityDestinations,
   yoakumHeritageMuseumDestinations,
-  nacogdochesSanAugustineAuthorityDestinations,
+  nacogdochesSanAugustineAuthorityDestinations.filter((item) => item.slug !== "mission-dolores"),
   nacogdochesSanAugustineForestDestinations,
   nacogdochesDowntownHistoricDistrictDestinations,
   zionHillNacogdochesAuthorityDestinations,

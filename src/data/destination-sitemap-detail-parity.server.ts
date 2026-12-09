@@ -21,6 +21,7 @@ const DETAIL_PARITY_SLUGS = [
   "alvin-historical-museum",
   "van-area-oil-and-historical-museum",
   "suti-craft-distillery",
+  "mission-dolores",
 ] as const;
 
 export async function loadCanonicalDestinationSitemapParity(): Promise<Array<{ path: string; lastmod?: string }>> {

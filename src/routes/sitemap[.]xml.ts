@@ -57,6 +57,7 @@ function primarySitemapCacheRequest(request: Request): Request {
   cacheUrl.searchParams.set("vernon-city-authority", "2026-12-06");
   cacheUrl.searchParams.set("van-city-museum-authority", VAN_CITY_COUNTY_LASTMOD);
   cacheUrl.searchParams.set("anderson-county-editorial-lastmod", "2026-12-06");
+  cacheUrl.searchParams.set("san-augustine-county-editorial-lastmod", "2026-12-09");
   // Substantive Cass and statewide music editorial revisions reviewed Nov 24.
   // Separate cache key ensures the sitemap cannot retain August county lastmod.
   cacheUrl.searchParams.set("linden-music-editorial-lastmod", "2026-11-24");
@@ -99,6 +100,7 @@ const STATIC_LASTMOD_BY_PATH: Readonly<Record<string, string>> = {
   "/county/wilbarger": "2026-12-06",
   "/city/van": VAN_CITY_COUNTY_LASTMOD,
   "/county/van-zandt": VAN_CITY_COUNTY_LASTMOD,
+  "/county/san-augustine": "2026-12-09", // New section-level sources, community services and historical chronology.
   "/county/anderson": "2026-12-06", // Source-backed Fort Houston, Palestine railroad chronology and notable people.
   "/city/alvin": "2026-11-30", // National Register depot chronology and source discrepancy corrected.
   "/county/comanche": "2026-11-26", // Independently sourced Nov 24 depot chronology, NPS listing and preservation evidence.
