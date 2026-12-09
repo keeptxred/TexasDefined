@@ -574,7 +574,8 @@ function EntityPage() {
     ? { ...vernonCityHero, width: 2592, height: 1944, credit: 'Billy Hathorn · Wikimedia Commons' }
     : entity.kind === 'county' && entity.slug === 'wilbarger'
       ? { src: '/images/wilbarger-doans-adobe-2016.webp', alt: "Doan's Adobe House in rural Wilbarger County, photographed June 4, 2016", width: 1280, height: 798, credit: 'Robert Mustell · Wikimedia Commons' }
-      : undefined;
+      : entity.kind === 'county' && entity.slug === 'san-augustine' && countySeriesArticle
+        ? countySeriesArticle.hero : undefined;
   const andersonHero = entity.kind === 'county' && entity.slug === 'anderson' && countySeriesArticle
     ? reviewedPalestineRailroadImage(countySeriesArticle.hero.src) : undefined;
   const andersonImage = andersonHero && countySeriesArticle ? {
@@ -622,7 +623,7 @@ function EntityPage() {
           ].filter(Boolean),
         } : {}),
       },
-      ...(andersonImage && countySeriesArticle ? [{
+      ...((andersonImage || (entity.kind === 'county' && entity.slug === 'san-augustine' && verifiedEntityHeroRights)) && countySeriesArticle ? [{
         '@type': 'WebPage', '@id': `${canonicalUrl}#webpage`, url: canonicalUrl,
         name: countySeriesArticle.title, description,
         datePublished: countySeriesArticle.publishedAt, dateModified: countySeriesArticle.updatedAt,
@@ -689,8 +690,8 @@ function EntityPage() {
             {entity.kind === 'county' && countyProfile?.countySeat && <Fact label="County seat" value={countyProfile.countySeat} />}
             <Fact label="Part of Texas" value={entity.region ? title(entity.region) : undefined} />
             <Fact label="Source check" value={sourceStatus(entity)} />
-            {entity.sourceCheckedAt && <Fact label={entity.kind === 'county' && ['van-zandt', 'rusk', 'comanche', 'brazoria', 'anderson'].includes(entity.slug) ? 'County registry checked' : 'Last reviewed'} value={formatCheckedDate(entity.sourceCheckedAt)} />}
-            {entity.kind === 'county' && ['van-zandt', 'rusk', 'comanche', 'brazoria', 'anderson'].includes(entity.slug) && countySeriesArticle?.updatedAt && <Fact label="Guide updated" value={formatCheckedDate(countySeriesArticle.updatedAt)} />}
+            {entity.sourceCheckedAt && <Fact label={entity.kind === 'county' && ['van-zandt', 'rusk', 'comanche', 'brazoria', 'anderson', 'san-augustine'].includes(entity.slug) ? 'County registry checked' : 'Last reviewed'} value={formatCheckedDate(entity.sourceCheckedAt)} />}
+            {entity.kind === 'county' && ['van-zandt', 'rusk', 'comanche', 'brazoria', 'anderson', 'san-augustine'].includes(entity.slug) && countySeriesArticle?.updatedAt && <Fact label="Guide updated" value={formatCheckedDate(countySeriesArticle.updatedAt)} />}
           </dl>
         </header>
 

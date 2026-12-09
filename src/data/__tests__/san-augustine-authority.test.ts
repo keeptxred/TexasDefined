@@ -39,3 +39,12 @@ test("county and road trip preserve clickable section references, reviewed photo
   assert.equal(county.updatedAt, "2026-12-09");
   assert.equal(roadTrip.updatedAt, "2026-12-09");
 });
+
+
+test("county guide exposes its actual editorial date separately from the older registry check and licenses its featured image", () => {
+  const route = readFileSync("src/routes/$kind.$slug.lazy.tsx", "utf8");
+  assert.ok(imageRightsFor(county.hero.src)?.license);
+  assert.match(route, /'anderson', 'san-augustine'\]\.includes\(entity\.slug\).*County registry checked/);
+  assert.match(route, /'anderson', 'san-augustine'\]\.includes\(entity\.slug\).*Guide updated/);
+  assert.match(route, /entity\.slug === 'san-augustine' && verifiedEntityHeroRights/);
+});
