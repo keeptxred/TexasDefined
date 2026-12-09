@@ -102,16 +102,24 @@ for (const { device, viewport, mobile } of [
     const mapSnapshot = await mapReady.jsonValue();
     await mapReady.dispose();
     check(mapSnapshot.docWidth <= mapSnapshot.innerWidth + 1, "horizontal overflow on map view");
-    const picker = page.locator("#fishing-map-lake-selector");
+    // Map is a separate document navigation: the list hydration marker is not evidence
+    // that this new map instance has attached its change handler. Wait for map readiness.
+    phase = "map-hydration";
+    const picker = page.locator('#fishing-map-lake-selector[data-fishing-map-hydrated="true"]:enabled');
+    await picker.waitFor({ state: "visible", timeout: 30000 });
     const values = await picker.locator("option").evaluateAll(options => options.map(x => x.value));
     check(new Set(values).size === 72, "duplicate / unselectable reservoir options");
     const last = values.at(-1);
     phase = "map-lake-selection";
     await picker.selectOption(last);
+    // A native select value alone could change before React attaches; require the
+    // state-driven lake detail to update and the chosen value to persist.
+    await page.locator(`[data-fishing-selected-lake="${last}"]`).waitFor({ state: "visible", timeout: 10000 });
     check(await picker.inputValue() === last, "map dropdown is not interactive after hydration");
     await page.screenshot({ path: outputDir + "/" + device + "-map.png", fullPage: false });
     phase = "post-hydration-stability";
     await page.waitForTimeout(850);
+    check(await picker.inputValue() === last && await page.locator(`[data-fishing-selected-lake="${last}"]`).isVisible(), "selected lake state did not persist after hydration");
     check(errors.length === 0, "JavaScript runtime exceptions: " + JSON.stringify(errors));
     findings.push({ device, status: "PASS", cache: headers["cf-cache-status"] ?? null,
       age: headers.age ?? null, responseDate: headers.date ?? null,
