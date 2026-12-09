@@ -35,7 +35,7 @@ preflight('release identity',()=>{
  assert.match(source,/^[a-f0-9]{40}$/);
  assert.match(worker,/^[a-f0-9-]{36}$/);
 });
-const edgeFiles=['batch023-first-five-county-edges.ts','batch023-second-five-county-edges.ts','batch023-third-five-county-edges.ts','batch023-fourth-five-county-edges.ts','batch023-fifth-five-county-edges.ts'];
+const edgeFiles=['batch024-first-five-county-edges.ts','batch024-second-five-county-edges.ts','batch024-third-five-county-edges.ts','batch024-fourth-five-county-edges.ts','batch024-fifth-five-county-edges.ts'];
 const parsed=edgeFiles.flatMap(file=>{const text=readFileSync('src/data/high-school-football/'+file,'utf8');const entries=JSON.parse(text.slice(text.indexOf('= [')+2,text.indexOf(' as const;')));return entries.map(({slug,county})=>({slug,county}));});
 preflight('exactly 25 uniquely named campus counties',()=>{assert.equal(parsed.length,25);assert.equal(new Set(parsed.map(x=>x.slug)).size,25);assert.deepEqual(parsed.map(x=>x.slug),report.schoolSlugs);});
 const countyBySlug=new Map(parsed.map(({slug,county})=>[slug,county]));
