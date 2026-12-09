@@ -79,6 +79,9 @@ for (const { device, viewport, mobile } of [
     await snapshot.dispose();
     assert.match(initial.title, /Texas Fishing Lake Finder/);
     check(initial.contentWidth <= initial.viewportWidth + 1, "horizontal overflow on list view");
+    const aquilla = page.locator("article").filter({ has: page.getByRole("heading", { name: "Aquilla Lake", exact: true }) });
+    await aquilla.waitFor({ state: "visible", timeout: 20000 });
+    check(/Shore\/pier access/.test(await aquilla.innerText()) && /3 verified access sites/.test(await aquilla.innerText()), "Aquilla planner must include the distinct Tailrace pier and three total facilities");
     await page.screenshot({ path: outputDir + "/" + device + "-list.png", fullPage: false });
     // SSR renders clickable controls before the React event handlers attach.
     // A live interaction must start only after the actual client useEffect fires;
@@ -120,6 +123,13 @@ for (const { device, viewport, mobile } of [
     phase = "post-hydration-stability";
     await page.waitForTimeout(850);
     check(await picker.inputValue() === last && await page.locator(`[data-fishing-selected-lake="${last}"]`).isVisible(), "selected lake state did not persist after hydration");
+    phase = "lake-directory-access-parity";
+    const directory = await page.goto(origin + "/fishing/lakes?independent_fishing_chrome_review=" + randomUUID(), { waitUntil: "load", timeout: 60000 });
+    assert.equal(directory?.status(), 200);
+    const aquillaDirectory = page.locator("article").filter({ has: page.getByRole("heading", { name: "Aquilla Lake", exact: true }) });
+    await aquillaDirectory.waitFor({ state: "visible", timeout: 30000 });
+    const access = await aquillaDirectory.innerText();
+    check(/2 boat ramp\(s\)/.test(access) && /1 bank \/ pier site\(s\)/.test(access) && !/3 boat ramp\(s\)/.test(access), "Aquilla directory must render exactly two ramps and one pier");
     check(errors.length === 0, "JavaScript runtime exceptions: " + JSON.stringify(errors));
     findings.push({ device, status: "PASS", cache: headers["cf-cache-status"] ?? null,
       age: headers.age ?? null, responseDate: headers.date ?? null,

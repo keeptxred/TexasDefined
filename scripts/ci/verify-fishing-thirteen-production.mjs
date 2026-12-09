@@ -14,14 +14,14 @@ const guides = {
 // Only dates tied to verified substantive published edits may appear in XML
 // and page JSON-LD; never auto-stamp the date of a deploy or bot crawl.
 const expectedTechniqueLastmod = new Map([
-  ["/fishing/techniques", "2026-11-13"],
+  ["/fishing/techniques", "2026-12-09"],
   ...["soft-plastics", "crankbaits", "spinnerbaits", "topwater", "trolling"].map((slug) => [`/fishing/techniques/${slug}`, "2026-11-13"]),
-  ...["vertical-jigging", "jigs-and-minnows", "live-bait", "cut-bait"].map((slug) => [`/fishing/techniques/${slug}`, "2026-11-12"]),
+  ...["vertical-jigging", "jigs-and-minnows", "live-bait", "cut-bait"].map((slug) => [`/fishing/techniques/${slug}`, "2026-12-09"]),
 ]);
 const entries = [
-  ["/fishing/techniques", ["Texas Fishing Techniques","Year-round means a narrower season was not recorded","Match the Method to the Water","Which Fishing Method Fits Your Water?","Switch if:","Which fishing technique should I start with?","Where can I check fishing rules for a particular lake?","Five Texas Situations Where the Method Changes","Where These Comparisons Come From","weekly fishing reports are on hold","dated fishing reports"]],
-  ...Object.entries(guides).map(([slug, heading]) => [`/fishing/techniques/${slug}`, [heading,"Browse all", ...(["soft-plastics","crankbaits","spinnerbaits","topwater","trolling"].includes(slug) ? ["What Texas Parks & Wildlife documents","How to use that information","Read the TPWD reservoir guide","editorial interpretation","Compare two actual Texas waters","Documented by TPWD:","Read TPWD lake tactics","What changes your first cast?","Browse dated fishing reports"] : [])]]),
-  ["/fishing/regulations", ["Decide Which Rule Applies Before You Go","Bait Sourcing, Transport and Clean-Water Rules"]],
+  ["/fishing/techniques", ["Texas Fishing Techniques","Year-round means a narrower season was not recorded","Match the Method to the Water","Which Fishing Method Fits Your Water?","Switch if:","Which fishing technique should I start with?","Where can I check fishing rules for a particular lake?","Nine Texas Situations Where the Method Changes","Where These Comparisons Come From","weekly fishing reports are on hold","dated fishing reports"]],
+  ...Object.entries(guides).map(([slug, heading]) => [`/fishing/techniques/${slug}`, [heading,"Browse all", ...(["What Texas Parks & Wildlife documents","How to use that information","Read the TPWD reservoir guide","editorial interpretation","Compare two actual Texas waters","Documented by TPWD:","Read TPWD lake tactics","What changes your first cast?","Browse dated fishing reports"])]]),
+  ["/fishing/regulations", ["Decide Which Rule Applies Before You Go","Bait Sourcing, Transport and Clean-Water Rules","Who needs a Texas fishing license?","Common statewide freshwater limits"]],
   ["/fishing/species", ["Which Texas fish did you catch?","Standalone guides"]],
   ["/fishing/species/largemouth-bass", ["Identify Your Bass Before Checking a Limit","Lake Abilene is excluded"]],
 ];

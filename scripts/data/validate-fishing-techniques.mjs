@@ -148,7 +148,7 @@ requireText(files.profileComponent, 'diagram.eyebrow ?? "Presentation at a glanc
 for (const token of ["fishingTechniqueAuthorityContent","faq.map","newestDate","source.checkedAt"]) requireText(files.server, token, "profile FAQ/freshness contract missing " + token);
 for (const token of ["What Cut Bait Is Legal in Texas?","Three Useful Cut-Bait Rig Layouts","Blue, Channel and Flathead Catfish Are Different","Do not use a Texas game fish","Can I cut up a game fish and use it as bait in Texas?"]) requireText(files.authorityContent, token, "cut-bait authority content missing " + token);
 for (const token of ["game fish or any part of a game fish","slip-sinker, three-way/current or suspended/drift","washed-out bait","Treating blue, channel and flathead catfish"]) requireText(files.guideContent, token, "cut-bait practical/legal guide missing " + token);
-for (const token of ["Texas Live-Bait Rules Come First","dated receipt identifying the bait seller","Live bait that has come into contact with public water","drain vessels, livewells, bait buckets","Check current water-specific exceptions"]) requireText(files.authorityContent, token, "live-bait legal guidance missing " + token);
+for (const token of ["Texas Live-Bait Rules Come First","dated receipt identifying the bait seller","Personally caught live bait has separate rules","Commercially purchased live bait exposed to water from a public water body","drain vessels, livewells, bait buckets","Check current water-specific exceptions"]) requireText(files.authorityContent, token, "live-bait legal guidance missing " + token);
 for (const token of ["derivePrototypeTechniqueProfiles","reconcileLakeTechniqueProfiles","publishedTechniqueAliases","cut bait","live shad","jigs-and-minnows"]) requireText(files.prototypeTechniques, token, "prototype technique reconciliation missing " + token);
 for (const token of ["derivePrototypeTechniqueProfiles","reconcileLakeTechniqueProfiles","showcaseLakePrototypes","expandedShowcaseLakePrototypes","wave2ShowcaseLakePrototypes","prototypeTechniqueProfiles"]) requireText(files.fishingIndex, token, "fishing catalog reconciliation boundary missing " + token);
 for (const [sourceKey, sourceText] of [["core", files.showcasePrototypes], ["expanded", files.expandedPrototypes], ["wave2", files.wave2Prototypes]]) {
@@ -205,13 +205,13 @@ for (const routeText of [files.directoryRoute, files.profileRoute]) {
 for (const token of ["fishingTechniqueDecisionGuide.map", "Which Fishing Method Fits Your Water?", "Depth and cover:", "Switch if:"]) requireText(files.directoryComponent, token, "decision framework missing " + token);
 for (const slug of techniqueSlugs) requireText(files.decisionGuide, `slug: "${slug}"`, "method comparison missing " + slug);
 for (const token of ["fishingTechniqueSourceNotes", "sourceNote.officialUrl", "sourceNote.officialFinding", "sourceNote.interpretation", "editorial interpretation", "lake connections"]) requireText(files.profileComponent, token, "transparent sourcing/limits missing " + token);
-for (const slug of ["soft-plastics", "crankbaits", "spinnerbaits", "topwater", "trolling"]) if (!files.sourceNotes.includes(`${slug}:`) && !files.sourceNotes.includes(`"${slug}":`)) throw new Error("TPWD case study missing " + slug);
+for (const slug of techniqueSlugs) if (!files.sourceNotes.includes(`${slug}:`) && !files.sourceNotes.includes(`"${slug}":`)) throw new Error("TPWD case study missing " + slug);
 for (const slug of ["sam_rayburn","texoma","fork","canyon","conroe"]) requireText(files.sourceNotes, `/${slug}/`, "TPWD reservoir citation missing " + slug);
-for (const slug of ["soft-plastics", "crankbaits", "spinnerbaits", "topwater", "trolling"]) {
+for (const slug of techniqueSlugs) {
   if (!files.sourceComparisons.includes(`${JSON.stringify(slug)}: {`) && !files.sourceComparisons.includes(`${slug}: {`)) throw new Error("Researched two-water comparison missing " + slug);
 }
 for (const token of [
-  "texasFishingTechniqueScenarios.map", "Five Texas Situations Where the Method Changes",
+  "texasFishingTechniqueScenarios.map", "Nine Texas Situations Where the Method Changes",
   "weekly fishing reports are on hold", "reports archive", "corrections policy",
 ]) requireText(files.directoryComponent, token, "Source-backed fishing method directory research missing " + token);
 for (const token of [
@@ -220,8 +220,8 @@ for (const token of [
   "dated fishing reports and archives", "Browse dated fishing reports",
 ]) requireText(files.profileComponent, token, "Individual source comparison/editorial method missing " + token);
 const sourcedTPWDLakeUrls = [...files.sourceComparisons.matchAll(/sourceUrl:\s*"(https:\/\/tpwd\.texas\.gov\/fishboat\/fish\/recreational\/lakes\/[^"]+)"/g)].map((match) => match[1]);
-if (sourcedTPWDLakeUrls.length !== 15) throw new Error("Five independent research contrasts plus five directory examples must link to 15 original TPWD lake source references");
-for (const officialSource of ["sam_rayburn", "texoma", "fork", "canyon", "conroe", "fishreport.phtml"]) {
+if (sourcedTPWDLakeUrls.length !== 27) throw new Error("Nine independent research contrasts plus nine directory examples must link to 27 primary TPWD lake source references");
+for (const officialSource of ["sam_rayburn", "texoma", "fork", "canyon", "conroe", "amistad", "tawakoni", "toledo_bend", "whitney", "possum_kingdom", "fishreport.phtml"]) {
   requireText(files.sourceMonitor, officialSource, "Official fishing source refresh monitor omits " + officialSource);
 }
 requireText(files.sourceWorkflow, "check-fishing-13-source-state.mjs", "Source governance workflow disconnected");
@@ -236,9 +236,9 @@ const actualResearched = [...routeGroup.matchAll(/"([a-z0-9-]+)"/g)].map((m) => 
 if (actualResearched.join("|") !== [...researched].sort().join("|"))
   throw new Error("Research dates must apply to exactly five truly edited techniques");
 for (const token of [
-  'FISHING_TECHNIQUES_DIRECTORY_EDITORIAL_UPDATED_AT = "2026-11-13"',
+  'FISHING_TECHNIQUES_DIRECTORY_EDITORIAL_UPDATED_AT = "2026-12-09"',
   'FISHING_TECHNIQUE_RESEARCH_UPDATED_AT = "2026-11-13"',
-  'FISHING_TECHNIQUE_EDITORIAL_UPDATED_AT = "2026-11-12"',
+  'FISHING_TECHNIQUE_EDITORIAL_UPDATED_AT = "2026-12-09"',
   "export function fishingTechniqueEditorialUpdatedAt(slug: string)",
   "if (!isPublishedFishingTechniqueSlug(slug))",
 ]) requireText(files.routing, token, "Grounded sitemap lastmod contract missing " + token);
@@ -273,9 +273,9 @@ for (const token of [
 
 
 const canonicalSourcePaths = [...files.sourceComparisons.matchAll(/lakePath:\s*"([^"]+)"/g)].map((match) => match[1]);
-if (canonicalSourcePaths.length !== 10 || canonicalSourcePaths.some((item) => !/^\/fishing\/lakes\/[a-z0-9-]+$/.test(item)))
-  throw new Error("Research comparisons must link ten complete canonical lake paths, without underscore slugs");
-for (const lake of ["lake-conroe", "lake-fork", "lake-texoma", "canyon-lake", "sam-rayburn-reservoir"]) {
+if (canonicalSourcePaths.length !== 18 || canonicalSourcePaths.some((item) => !/^\/fishing\/lakes\/[a-z0-9-]+$/.test(item)))
+  throw new Error("Research comparisons must link eighteen complete canonical lake paths, without underscore slugs");
+for (const lake of ["lake-conroe", "lake-fork", "lake-texoma", "canyon-lake", "sam-rayburn-reservoir", "amistad-reservoir", "lake-tawakoni", "toledo-bend-reservoir", "lake-whitney", "possum-kingdom-reservoir"]) {
   if (!files.sourceComparisons.includes(`/fishing/lakes/${lake}`) || !read("src/data/fishing/slugs.ts").includes(`"${lake}"`))
     throw new Error("Comparative lake is missing an existing complete fishery guide: " + lake);
 }

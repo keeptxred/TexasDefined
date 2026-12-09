@@ -1,5 +1,5 @@
 /**
- * Five source-checked, lake-specific contrasts for the highest-intent fishing
+ * Nine source-checked, lake-specific contrasts for the published fishing
  * technique guides. TPWD reports the reservoir facts; decisions and "don't
  * infer" cautions are Texas Defined editorial analysis, not firsthand tests
  * or reports of today's fishing. Keep source titles and slugs exact.
@@ -7,6 +7,7 @@
 export const TECHNIQUE_RESEARCH_REVIEWED_AT = "2026-11-13" as const;
 
 export type ReservoirComparison = {
+  reviewedAt?: string;
   headline: string;
   intro: string;
   first: { lake: string; lakePath: string; sourceUrl: string; fact: string; implication: string };
@@ -115,6 +116,90 @@ export const techniqueReservoirComparisons: Record<string, ReservoirComparison> 
     choice: "Write down the first successful or unsuccessful pass as boat speed, line length, approximate target depth and location. Repeat it before changing several variables together.",
     limit: "Hybrid striped bass at Conroe and striped bass at Texoma are different targets. This is not a live fish location or permission to ignore boating, gear or water-specific restrictions.",
   },
+  "vertical-jigging": {
+    headline:  "Amistad river runs versus Tawakoni's deep schools",
+    intro:  "Select the depth band and position before choosing the spoon or slab; a migrating white bass run is not the same as a main-lake school.",
+    first:  {
+      lake:  "Amistad Reservoir",
+      lakePath:  "/fishing/lakes/amistad-reservoir",
+      sourceUrl:  "https://tpwd.texas.gov/fishboat/fish/recreational/lakes/amistad/",
+      fact:  "TPWD describes white bass migrating up the rivers during the late-January-to-March spawning run, with jigging spoons among suitable lures.",
+      implication:  "Locate a legal, reachable river or channel target. Use a controlled fall through the fish rather than assuming the main-lake bottom is the target."
+    },
+    second:  {
+      lake:  "Lake Tawakoni",
+      lakePath:  "/fishing/lakes/lake-tawakoni",
+      sourceUrl:  "https://tpwd.texas.gov/fishboat/fish/recreational/lakes/tawakoni/",
+      fact:  "TPWD advises vertical jigging with slabs or spoons off the bottom when surface-feeding striped, hybrid and white bass schools are not visible.",
+      implication:  "When surface activity disappears, locate fish or structure, then work a short depth-controlled lift and fall. Move if marks disappear instead of guessing the depth."
+    },
+    choice:  "Start with a reachable river-run target at Amistad or a marked main-lake school at Tawakoni; record depth and drift, then change lure weight only enough to stay in the strike zone.",
+    limit:  "The documented seasonal patterns are not live fish locations, measured catch rates or proof that fish always hold on the bottom.",
+    reviewedAt:  "2026-12-09"
+  },
+  "jigs-and-minnows": {
+    headline:  "Bridge crappie at Fork or vegetation and brush at Toledo Bend?",
+    intro:  "Both lakes support crappie jigs and minnows, but the documented seasonal cover tells you which presentation to begin with.",
+    first:  {
+      lake:  "Lake Fork",
+      lakePath:  "/fishing/lakes/lake-fork",
+      sourceUrl:  "https://tpwd.texas.gov/fishboat/fish/recreational/lakes/fork/",
+      fact:  "TPWD describes winter crappie fishing near the dam and common late-spring and early-fall fishing beneath bridges; live minnows and crappie jigs are popular.",
+      implication:  "Start by finding the holding depth at an accessible bridge or winter deep-water target. Keep a jig or lawful minnow above the school, not in the timber."
+    },
+    second:  {
+      lake:  "Toledo Bend Reservoir",
+      lakePath:  "/fishing/lakes/toledo-bend-reservoir",
+      sourceUrl:  "https://tpwd.texas.gov/fishboat/fish/recreational/lakes/toledo_bend/",
+      fact:  "TPWD reports year-round crappie fishing with jigs and minnows, with shallow vegetation during the spring spawn and deeper brush or channels at other times.",
+      implication:  "Fish the outer vegetation edge with a float or light jig in shallow conditions; search brush and channel depth before dropping vertically later in the year."
+    },
+    choice:  "Decide between a bridge or dam-depth target and a vegetation or brush target. Set the presentation to that depth, and confirm license, waterbody limits and lawful minnow transport before fishing.",
+    limit:  "TPWD's examples are historical fishery guidance, not current bridge access or proof one bait outperforms the other. Toledo Bend has shared boundary-water rules.",
+    reviewedAt:  "2026-12-09"
+  },
+  "live-bait": {
+    headline:  "Whitney's suspended stripers versus Possum Kingdom's surface schools",
+    intro:  "Even when legal live shad is appropriate, the fish's position and bait origin determine whether to suspend, free-line or change to an artificial.",
+    first:  {
+      lake:  "Lake Whitney",
+      lakePath:  "/fishing/lakes/lake-whitney",
+      sourceUrl:  "https://tpwd.texas.gov/fishboat/fish/recreational/lakes/whitney/",
+      fact:  "TPWD describes summer stratification and suspended striped bass in the middle and lower lake; drift fishing or trolling with live bait is among the documented choices.",
+      implication:  "Find the occupied band instead of dropping a shad automatically to the bottom. Reduce spread when drift or boat traffic prevents a controlled presentation."
+    },
+    second:  {
+      lake:  "Possum Kingdom Reservoir",
+      lakePath:  "/fishing/lakes/possum-kingdom-reservoir",
+      sourceUrl:  "https://tpwd.texas.gov/fishboat/fish/recreational/lakes/possum_kingdom/",
+      fact:  "TPWD advises watching for birds over surface-feeding striped bass schools and identifies live shad or artificial bait as options.",
+      implication:  "Observe the school from a safe distance, then present legal forage at the fish's actual depth; use an artificial when bait sourcing or transport is impractical."
+    },
+    choice:  "Start with fish position, then verify bait source and transport before deciding on a weighted suspended rig or a near-surface presentation.",
+    limit:  "Do not infer that live shad may be transported from one lake to another, or that feeding birds prove a safe or lasting school location.",
+    reviewedAt:  "2026-12-09"
+  },
+  "cut-bait": {
+    headline:  "Tawakoni drift routes versus upstream Possum Kingdom catfish water",
+    intro:  "Source-documented locations and available current matter more than a universal cut-bait size.",
+    first:  {
+      lake:  "Lake Tawakoni",
+      lakePath:  "/fishing/lakes/lake-tawakoni",
+      sourceUrl:  "https://tpwd.texas.gov/fishboat/fish/recreational/lakes/tawakoni/",
+      fact:  "TPWD identifies cut bait among catfish options and describes bank fishing, drifting and trotlining; winter trophy blue catfish are noted in its fishery description.",
+      implication:  "For a lawful rod-and-line drift, choose a bait piece and sinker that maintain bottom contact without constantly fouling. On a bank trip, use a stationary rig within reachable water."
+    },
+    second:  {
+      lake:  "Possum Kingdom Reservoir",
+      lakePath:  "/fishing/lakes/possum-kingdom-reservoir",
+      sourceUrl:  "https://tpwd.texas.gov/fishboat/fish/recreational/lakes/possum_kingdom/",
+      fact:  "TPWD identifies the Costello Island area and upstream as potential catfish water and lists cut bait among several options.",
+      implication:  "Check access and current before selecting a stationary or controlled drift presentation. Keep the hook point exposed rather than adding a larger chunk by default."
+    },
+    choice:  "Use the target fish and legal forage source, then decide whether to hold a channel edge or search a drift route; compare results by location and bait condition before changing bait size.",
+    limit:  "These agency descriptions do not establish today’s current, boat access, a trophy catch or permission to use otherwise prohibited bait or devices.",
+    reviewedAt:  "2026-12-09"
+  },
 };
 
 export const texasFishingTechniqueScenarios = [
@@ -168,4 +253,8 @@ export const texasFishingTechniqueScenarios = [
     nextHref: "/fishing/techniques/trolling",
     why: "TPWD describes dock-oriented bass tactics separately from trolling for hybrid striped bass in open water.",
   },
+  {water: "Lake Tawakoni",sourceUrl: "https://tpwd.texas.gov/fishboat/fish/recreational/lakes/tawakoni/",condition: "Open-water schools stop surfacing",firstMethod: "Vertical jigging",firstHref: "/fishing/techniques/vertical-jigging",nextMethod: "Trolling",nextHref: "/fishing/techniques/trolling",why: "TPWD describes vertical spoons or slabs and trolling major points as alternatives when surface action disappears."},
+  {water: "Toledo Bend Reservoir",sourceUrl: "https://tpwd.texas.gov/fishboat/fish/recreational/lakes/toledo_bend/",condition: "Crappie move from spring shallows to deeper brush",firstMethod: "Jigs and minnows",firstHref: "/fishing/techniques/jigs-and-minnows",nextMethod: "Vertical jigging",nextHref: "/fishing/techniques/vertical-jigging",why: "TPWD identifies shallow vegetation during spawning and deeper brush or creek channels in other seasons; choose the presentation by the actual cover and depth."},
+  {water: "Lake Whitney",sourceUrl: "https://tpwd.texas.gov/fishboat/fish/recreational/lakes/whitney/",condition: "Summer striper schools suspend away from shore",firstMethod: "Live bait",firstHref: "/fishing/techniques/live-bait",nextMethod: "Trolling",nextHref: "/fishing/techniques/trolling",why: "TPWD describes suspended fish during summer stratification and trolling or drifting with live bait or artificial lures."},
+  {water: "Possum Kingdom Reservoir",sourceUrl: "https://tpwd.texas.gov/fishboat/fish/recreational/lakes/possum_kingdom/",condition: "Catfish near Costello Island or upstream",firstMethod: "Cut bait",firstHref: "/fishing/techniques/cut-bait",nextMethod: "Live bait",nextHref: "/fishing/techniques/live-bait",why: "TPWD lists cut bait and other natural baits for catfish around likely upstream areas; confirm the bait's legal origin and water-specific restrictions first."},
 ] as const;

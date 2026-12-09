@@ -3,8 +3,8 @@ import { loadShowcaseLakesPageDataServer } from "./showcase-lakes-page-data.serv
 import { isShowcaseLakeSectionIndexReady } from "./showcase-section-index-readiness";
 import { FISHING_HABITAT_VERIFIED_AT, FISHING_STRUCTURE_PATH, FISHING_VEGETATION_PATH } from "./habitat-guides";
 import { LAKE_CONROE_SECTION_SLUGS, LAKE_CONROE_VERIFIED_AT, lakeConroeCanonicalPath } from "./lake-conroe-routing";
-import { FISHING_LAKE_COMPARE_PATH, FISHING_PLANNER_VERIFIED_AT, FISHING_TRIP_PLANNER_PATH } from "./planner-routing";
-import { FISHING_REGULATIONS_PATH, FISHING_REGULATIONS_VERIFIED_AT } from "./regulations-routing";
+import { FISHING_LAKE_COMPARE_PATH, FISHING_PLANNER_EDITORIAL_UPDATED_AT, FISHING_TRIP_PLANNER_PATH } from "./planner-routing";
+import { FISHING_REGULATIONS_PATH, FISHING_REGULATIONS_EDITORIAL_UPDATED_AT } from "./regulations-routing";
 import { FISHING_SEASONS_PATH, FISHING_SEASONS_EDITORIAL_UPDATED_AT } from "./season-routing";
 import { EXPANDED_SHOWCASE_LAKE_SLUGS, SHOWCASE_LAKE_SECTION_SLUGS, SHOWCASE_LAKE_SLUGS, SHOWCASE_LAKE_VERIFIED_AT, STATEWIDE_NETWORK_SHOWCASE_LAKE_SLUGS, STATEWIDE_NETWORK_SHOWCASE_LAKE_VERIFIED_AT, WAVE2_SHOWCASE_LAKE_SLUGS, WAVE2_SHOWCASE_LAKE_VERIFIED_AT, showcaseLakeCanonicalPath } from "./showcase-lake-routing";
 import { COMPLETE_FISHING_SPECIES_SLUGS } from "./slugs";
@@ -15,7 +15,7 @@ import { FISHING_TECHNIQUES_DIRECTORY_PATH, FISHING_TECHNIQUES_DIRECTORY_EDITORI
 
 export const FISHING_LAKES_DIRECTORY_PATH = "/fishing/lakes";
 // Last substantial directory editorial update; individual lake-record review dates remain independent.
-export const FISHING_LAKES_DIRECTORY_VERIFIED_AT = "2026-11-19";
+export const FISHING_LAKES_DIRECTORY_VERIFIED_AT = "2026-12-09";
 const ALL_SHOWCASE_LAKE_SLUGS = [...SHOWCASE_LAKE_SLUGS, ...EXPANDED_SHOWCASE_LAKE_SLUGS, ...WAVE2_SHOWCASE_LAKE_SLUGS, ...STATEWIDE_NETWORK_SHOWCASE_LAKE_SLUGS] as const;
 // Derived from the same evidence records used by the rendered page and robots tag.
 // Pure in-memory source lookup; no remote calls or on-request full-site crawling.
@@ -32,8 +32,8 @@ const lakeSitemapDate = (slug: string) => OCTOBER_14_NEW_LAKES.has(slug) ? "2026
 // their server sitemap loaders emit the directory only when verified public records exist.
 export const FISHING_SITEMAP_ENTRIES = [
   { path: FISHING_LAKES_DIRECTORY_PATH, lastmod: FISHING_LAKES_DIRECTORY_VERIFIED_AT },
-  { path: FISHING_TRIP_PLANNER_PATH, lastmod: FISHING_PLANNER_VERIFIED_AT },
-  { path: FISHING_LAKE_COMPARE_PATH, lastmod: FISHING_PLANNER_VERIFIED_AT },
+  { path: FISHING_TRIP_PLANNER_PATH, lastmod: FISHING_PLANNER_EDITORIAL_UPDATED_AT },
+  { path: FISHING_LAKE_COMPARE_PATH, lastmod: FISHING_PLANNER_EDITORIAL_UPDATED_AT },
   { path: FISHING_SEASONS_PATH, lastmod: FISHING_SEASONS_EDITORIAL_UPDATED_AT },
   { path: FISHING_TECHNIQUES_DIRECTORY_PATH, lastmod: FISHING_TECHNIQUES_DIRECTORY_EDITORIAL_UPDATED_AT },
   { path: FISHING_STRUCTURE_PATH, lastmod: FISHING_HABITAT_VERIFIED_AT },
@@ -41,7 +41,7 @@ export const FISHING_SITEMAP_ENTRIES = [
   ...PUBLISHED_FISHING_TECHNIQUE_SLUGS
     .filter((slug) => isFishingTechniqueHeroReady(slug))
     .map((slug) => ({ path: fishingTechniqueCanonicalPath(slug), lastmod: fishingTechniqueEditorialUpdatedAt(slug) })),
-  { path: FISHING_REGULATIONS_PATH, lastmod: FISHING_REGULATIONS_VERIFIED_AT },
+  { path: FISHING_REGULATIONS_PATH, lastmod: FISHING_REGULATIONS_EDITORIAL_UPDATED_AT },
   { path: lakeConroeCanonicalPath(), lastmod: LAKE_AUTHORITY_RESEARCH_WAVE1["lake-conroe"].reviewedAt },
   // Guides/reports receive noindex until verified records actually exist. The
   // qualified section URLs are emitted from the corresponding server loaders.

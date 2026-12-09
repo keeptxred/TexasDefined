@@ -107,7 +107,7 @@ export function FishingTechniqueProfile({ data }: { data: FishingTechniqueProfil
           <p className="mt-2 text-sm leading-7">{reservoirContrast.choice}</p>
           <p className="mt-3 text-xs leading-6 text-muted-foreground">{reservoirContrast.limit}</p>
         </div>
-        <p className="mt-6 max-w-4xl text-xs leading-6 text-muted-foreground">Texas Defined editorial analysis based on linked Texas Parks & Wildlife reservoir guides. These are comparisons of published fishery descriptions, not firsthand trip reports or evidence of today's catch. TPWD pages reviewed {TECHNIQUE_RESEARCH_REVIEWED_AT}; the date is not a current fishing report.</p>
+        <p className="mt-6 max-w-4xl text-xs leading-6 text-muted-foreground">Texas Defined editorial analysis based on linked Texas Parks & Wildlife reservoir guides. These are comparisons of published fishery descriptions, not firsthand trip reports or evidence of today's catch. TPWD pages reviewed {reservoirContrast.reviewedAt ?? TECHNIQUE_RESEARCH_REVIEWED_AT}; the date is not a current fishing report.</p>
       </section> : null}
 
       {guide ? <>

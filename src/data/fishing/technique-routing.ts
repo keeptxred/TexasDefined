@@ -3,12 +3,12 @@ import type { FishingTechniqueCategory } from "./types";
 export const FISHING_TECHNIQUES_DIRECTORY_PATH = "/fishing/techniques";
 export const FISHING_TECHNIQUES_VERIFIED_AT = "2026-08-13";
 // Actual material editorial content revision, distinct from underlying TPWD source checks.
-export const FISHING_TECHNIQUE_EDITORIAL_UPDATED_AT = "2026-11-12";
+export const FISHING_TECHNIQUE_EDITORIAL_UPDATED_AT = "2026-12-09";
 // These are dates of genuine substantial edits, not times of a deploy,
 // scheduled check, sitemap request, or unchanged external-source ping.
 // Five guides and the directory received their original, source-backed
-// lake comparisons on Nov 13. Four other methods were last edited Nov 12.
-export const FISHING_TECHNIQUES_DIRECTORY_EDITORIAL_UPDATED_AT = "2026-11-13";
+// lake comparisons on Nov 13. The other four and directory were expanded Dec 9.
+export const FISHING_TECHNIQUES_DIRECTORY_EDITORIAL_UPDATED_AT = "2026-12-09";
 export const FISHING_TECHNIQUE_RESEARCH_UPDATED_AT = "2026-11-13";
 export const FISHING_TECHNIQUE_RESEARCH_SLUGS = [
   "soft-plastics",

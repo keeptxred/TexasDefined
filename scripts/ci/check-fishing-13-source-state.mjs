@@ -53,6 +53,7 @@ const sources = [
     url: "https://tpwd.texas.gov/fishboat/fish/recreational/lakes/fork/",
     checks: [
       { name: "spring shoreline spinnerbait context", pattern: /spinnerbaits, plastic worms and lizards, jigs and lipless crankbaits/i },
+      { name: "Fork crappie bridge and winter depth", pattern: /Crappie anglers concentrate their efforts in deep water near the dam during the winter months.*under the bridges/i },
     ],
   },
   {
@@ -72,6 +73,38 @@ const sources = [
       { name: "hybrid striped bass open-water trolling", pattern: /most are taken by anglers trolling in open water areas/i },
       { name: "upper-reservoir timber boating risk", pattern: /standing timber still present along the river channel/i },
     ],
+  },
+  {
+    label: "TPWD Amistad white-bass run", url: "https://tpwd.texas.gov/fishboat/fish/recreational/lakes/amistad/",
+    checks: [{ name: "river migration and jigging spoons", pattern: /late January through March.*jigging spoons/i }],
+  },
+  {
+    label: "TPWD Tawakoni jigging and catfish", url: "https://tpwd.texas.gov/fishboat/fish/recreational/lakes/tawakoni/",
+    checks: [{ name: "catfish cut bait and drift fishing", pattern: /including cut bait.*drift fishing/i }, { name: "deep spoon jigging", pattern: /vertical jigging slabs or spoons off the bottom/i }],
+  },
+  {
+    label: "TPWD Toledo Bend crappie patterns", url: "https://tpwd.texas.gov/fishboat/fish/recreational/lakes/toledo_bend/",
+    checks: [{ name: "spring vegetation and deeper brush", pattern: /Crappie fishing is good year-round with jigs and minnows.*shallow areas around vegetation.*deeper water around brush piles and creek channels/i }],
+  },
+  {
+    label: "TPWD Whitney suspended stripers", url: "https://tpwd.texas.gov/fishboat/fish/recreational/lakes/whitney/",
+    checks: [{ name: "stratification and live bait", pattern: /lake is stratified.*live bait may catch these suspended fish/i }],
+  },
+  {
+    label: "TPWD Possum Kingdom bait choices", url: "https://tpwd.texas.gov/fishboat/fish/recreational/lakes/possum_kingdom/",
+    checks: [{ name: "live shad and surface schools", pattern: /birds feeding on bait driven to the surface.*Use live shad or artificial bait/i }, { name: "upstream catfish cut bait", pattern: /Costello Island and above are likely spots.*Use cut bait/i }],
+  },
+  {
+    label: "TPWD Aquilla access types", url: "https://tpwd.texas.gov/fishboat/fish/recreational/lakes/aquilla/access.phtml",
+    checks: [{ name: "two actual ramps", pattern: /lake has two boat ramps/i }, { name: "Tailrace pier only", pattern: /Tailrace Area.*Fishing pier, no boat ramp/i }],
+  },
+  {
+    label: "TPWD license requirements", url: "https://tpwd.texas.gov/regulations/outdoor-annual/licenses/fishing-licenses-stamps-tags-packages/fishing-licenses-and-packages",
+    checks: [{ name: "resident under 17 exemption", pattern: /person under 17 years of age/i }, { name: "nonresident under 17 exemption", pattern: /non-residents under 17 years of age/i }],
+  },
+  {
+    label: "TPWD freshwater harvest rules", url: "https://tpwd.texas.gov/regulations/outdoor-annual/fishing/freshwater-fishing/bag-length-limits",
+    checks: [{ name: "black bass combined bag and largemouth length", pattern: /5 fish for any combination of largemouth, smallmouth, Alabama, Guadalupe, and spotted bass.*?14 inches/i }, { name: "crappie combined limit", pattern: /Crappie: White, black, their hybrids.*?25 \(in any combination\).*?10 inches/i }, {name:"waterbody exceptions",pattern:/Statewide regulations apply to all public fresh waters except/i}],
   },
   {
     label: "TPWD weekly fishing report availability",
@@ -95,4 +128,4 @@ for(const source of sources) {
   }catch(error){errors.push(`${source.label}: unable to confirm official source (${error.message}); investigate provider/TLS before asserting a rule change. ${source.url}`)}
 }
 if(errors.length){for(const error of errors)console.error(error);process.exitCode=1;}
-else console.log("PASS: Official TPWD regulations, Lake Abilene closure, five reservoir technique sources and dated report availability unchanged.");
+else console.log("PASS: Official TPWD regulations, Lake Abilene closure, ten reservoir technique sources, Aquilla access, license and harvest evidence and dated report availability unchanged.");

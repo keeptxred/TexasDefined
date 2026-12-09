@@ -158,6 +158,7 @@ export function fishAuthoritySourceCheckedAt(key: keyof typeof FISH_AUTHORITY_SO
 export interface FishAuthorityNote { editorialUpdatedAt?: string; title: string; description: string; guidance: string; source: keyof typeof FISH_AUTHORITY_SOURCES; extraSources?: readonly (keyof typeof FISH_AUTHORITY_SOURCES)[]; related: readonly string[]; lakes: readonly string[]; riverGuides?: readonly {slug:string; name:string}[]; }
 export const FISH_AUTHORITY_NOTES: Record<string,FishAuthorityNote> = {
   "largemouth-bass": {
+    "editorialUpdatedAt": "2026-12-09",
     "title": "Largemouth Bass in Texas: Lakes, Tackle & Identification",
     "description": "Identify largemouth bass by jaw extension and markings, then choose a Texas lake or river and a presentation suited to its cover.",
     "guidance": "For a first trip, separate cover fishing from river fishing. Around flooded timber or vegetation, work the edges before moving deeper; in moving water, focus on current breaks rather than assuming a reservoir pattern will transfer. TPWD identifies the South Llano as an opportunity for both largemouth and Guadalupe bass, so compare the fish before applying harvest rules.",

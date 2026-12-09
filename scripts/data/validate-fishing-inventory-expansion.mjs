@@ -139,6 +139,7 @@ for (const [site, type] of [
   ["Paddle Point Park (paddle craft only)","kayak-launch"],
   ["Bear Creek Park","public-ramp"],
   ["Spring Canyon fishing pier","pier"],
+  ["Tailrace public fishing pier","pier"],
 ]) {
   const at = Math.max(statewide.indexOf(`name:"${site}"`), statewide.indexOf(`name: "${site}"`));
   assert.ok(at >= 0, "Missing reviewed statewide source identity " + site);
