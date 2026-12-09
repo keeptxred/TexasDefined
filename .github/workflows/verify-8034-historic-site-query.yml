@@ -1,4 +1,4 @@
-name: Anderson current historic-site query evidence
+name: Populated county historic-site query baseline
 on:
   push:
     branches: [verify/authority-8034-county-family]
@@ -20,18 +20,18 @@ jobs:
           (async()=>{
             const browser=await chromium.launch({executablePath:'/usr/bin/google-chrome',headless:true,args:['--no-sandbox']});
             try{
-              for(const origin of ['https://texasdefined.com','https://texasdefined-site.freddy-coppola.workers.dev']){
+              for(const origin of ['https://texasdefined.com','https://texasdefined-site.freddy-coppola.workers.dev'])for(const path of ['/county/travis','/county/el-paso']){
                 const ctx=await browser.newContext({viewport:{width:390,height:900}});
                 try{
                   const page=await ctx.newPage(),requests=[],missing=[],errors=[];
                   page.on('response',r=>{if(/\/assets\/(?:destination-query-runtime|state-park-heroes|historic-sites|destination-audit)-/.test(r.url()))requests.push({url:r.url(),status:r.status()});if(r.status()>=400&&r.url().startsWith(origin+'/assets/'))missing.push(r.url())});
                   page.on('pageerror',e=>errors.push(e.message));
-                  const res=await page.goto(origin+'/county/anderson',{waitUntil:'domcontentloaded',timeout:60000});assert.equal(res.status(),200);
+                  const res=await page.goto(origin+path,{waitUntil:'domcontentloaded',timeout:60000});assert.equal(res.status(),200);
                   await page.waitForFunction(()=>document.documentElement.dataset.tdRootHydrated==='1',{}, {timeout:45000});
                   await page.waitForTimeout(12000);
                   const data=await page.evaluate(()=>({h1:document.querySelector('h1')?.innerText,canonical:document.querySelector('link[rel=canonical]')?.href,panel:[...document.querySelectorAll('[data-county-historic-sites] a[href^="/destination/"]')].map(a=>({slug:a.getAttribute('href').split('/').at(-1),nearestTown:a.querySelector('span')?.textContent,name:a.querySelector('strong')?.textContent,summary:a.querySelector('span:last-child')?.textContent})),routeText:document.querySelector('[data-county-historic-sites]')?.textContent||null}));
-                  console.log('HISTORIC_SITE_QUERY',JSON.stringify({origin,version:res.headers()['x-texasdefined-worker-version'],requests,missing,errors,...data}));assert.equal(data.canonical,'https://texasdefined.com/county/anderson');assert.deepEqual(errors,[]);assert.deepEqual(missing,[]);
-                  assert.ok(requests.some(r=>r.url.includes('destination-query-runtime-')));
+                  console.log('HISTORIC_SITE_QUERY',JSON.stringify({origin,path,version:res.headers()['x-texasdefined-worker-version'],requests,missing,errors,...data}));assert.equal(data.canonical,'https://texasdefined.com'+path);assert.deepEqual(errors,[]);assert.deepEqual(missing,[]);
+                  assert.ok(data.panel.length>0);assert.ok(requests.some(r=>r.url.includes('destination-query-runtime-')));
                 }finally{await ctx.close()}
               }
             }finally{await browser.close()}
