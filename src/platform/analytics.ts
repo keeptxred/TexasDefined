@@ -57,7 +57,7 @@ const AI_REFERRAL_SESSION_KEY = 'texasdefined:ai-referral-recorded';
 const ACQUISITION_SOURCE_KEY = 'texasdefined:acquisition-source';
 const MAX_QUEUE = 100;
 const ANALYTICS_ENDPOINT = (import.meta.env.VITE_ANALYTICS_ENDPOINT as string | undefined)?.trim() || '/api/analytics';
-const AUTOMATED_ANALYTICS_USER_AGENT = /(?:HeadlessChrome|Chrome-Lighthouse|Lighthouse|PageSpeed|Googlebot|bingbot|DuckDuckBot|Baiduspider|YandexBot|facebookexternalhit|Twitterbot|LinkedInBot|Slackbot|Discordbot|GPTBot|OAI-SearchBot|OAI-AdsBot|ClaudeBot|PerplexityBot)/i;
+const AUTOMATED_ANALYTICS_USER_AGENT = /(?:HeadlessChrome|Chrome-Lighthouse|Lighthouse|PageSpeed|Googlebot|Google-InspectionTool|bingbot|DuckDuckBot|Baiduspider|YandexBot|facebookexternalhit|Twitterbot|LinkedInBot|Slackbot|Discordbot|GPTBot|OAI-SearchBot|OAI-AdsBot|ClaudeBot|PerplexityBot)/i;
 
 function isAutomatedAnalyticsClient() {
   if (typeof navigator === 'undefined') return false;
