@@ -22,11 +22,23 @@ const cases = [
   { name: "mobile", viewport: { width: 390, height: 844 }, mobile: true },
 ];
 async function listed(page, site, type) {
-  const row = page.locator("article").filter({ has: page.getByRole("heading", { name: site, exact: true }) });
-  await page.getByRole("heading", { name: site, exact: true }).waitFor({ state: "attached", timeout: 30000 });
-  assert.equal(await row.count(), 1, site + " must appear exactly once");
-  assert.equal((await row.locator("p.eyebrow").first().innerText()).trim().toLowerCase(), type, site + " type mismatch");
-  const source = await row.getByRole("link", { name: /TPWD source and conditions/ }).getAttribute("href");
+  // A document-level heading may attach while streamed SSR is being replaced
+  // during hydration. Wait for and snapshot the actual card atomically.
+  const handle = await page.waitForFunction(({ site }) => {
+    const normalize = value => (value ?? "").trim().replace(/\s+/g, " ");
+    const cards = [...document.querySelectorAll("article")].filter(card =>
+      [...card.querySelectorAll("h2")].some(h => normalize(h.textContent) === site));
+    if (cards.length !== 1) return false;
+    const card = cards[0];
+    const source = [...card.querySelectorAll("a")].find(a => /TPWD source and conditions/.test(a.textContent ?? ""));
+    const kind = normalize(card.querySelector("p.eyebrow")?.textContent).toLowerCase();
+    if (!source || !kind) return false;
+    return { count: cards.length, kind, source: source.getAttribute("href") };
+  }, { site }, { timeout: 30000, polling: 250 });
+  const { count, kind, source } = await handle.jsonValue();
+  await handle.dispose();
+  assert.equal(count, 1, site + " must appear exactly once");
+  assert.equal(kind, type, site + " type mismatch");
   assert.match(source ?? "", /^https:\/\/tpwd\.texas\.gov\/fishboat\/fish\/recreational\/lakes\/[a-z_]+\/access(?:2)?\.phtml$/);
 }
 async function assertSettledResponsiveLayout(page, expectedWidth, label) {
@@ -75,6 +87,7 @@ for (const { name, viewport, mobile } of cases) {
       ["Bachman Lake public bank-fishing shoreline", "shore"],
       ["Paddle Point Park", "kayak launch"],
       ["Bear Creek Park", "boat ramp"],
+      ["Tailrace public fishing pier", "pier"],
     ]) await listed(page, site, kind);
     const before = await page.evaluate(() => ({
       width: document.documentElement.scrollWidth, viewport: window.innerWidth,
@@ -85,8 +98,9 @@ for (const { name, viewport, mobile } of cases) {
     await page.screenshot({ path: output + "/" + name + "-directory.png", fullPage: false, animations: "disabled" });
 
     const tests = [
-      { type: "boat-ramp", present: ["Arkansas Bend", "Bear Creek Park"], absent: ["Paddle Point Park", "Bachman Lake public bank-fishing shoreline"] },
+      { type: "boat-ramp", present: ["Arkansas Bend", "Bear Creek Park"], absent: ["Paddle Point Park", "Bachman Lake public bank-fishing shoreline", "Tailrace public fishing pier"] },
       { type: "shore", present: ["Bachman Lake public bank-fishing shoreline"], absent: ["Arkansas Bend", "Bear Creek Park"] },
+      { type: "pier", present: ["Tailrace public fishing pier"], absent: ["Arkansas Bend", "Bear Creek Park"] },
       { type: "kayak-launch", present: ["Paddle Point Park"], absent: ["Arkansas Bend", "Bachman Lake public bank-fishing shoreline"] },
     ];
     for (const t of tests) {
@@ -96,7 +110,7 @@ for (const { name, viewport, mobile } of cases) {
         page.waitForURL(new RegExp("kind=" + t.type), { waitUntil: "commit", timeout: 30000 }),
         page.getByRole("button", { name: "Apply filters" }).click(),
       ]);
-      for (const site of t.present) await listed(page, site, t.type === "boat-ramp" ? "boat ramp" : t.type === "kayak-launch" ? "kayak launch" : "shore");
+      for (const site of t.present) await listed(page, site, t.type === "boat-ramp" ? "boat ramp" : t.type === "kayak-launch" ? "kayak launch" : t.type === "pier" ? "pier" : "shore");
       await assertSettledResponsiveLayout(page, viewport.width, name + "/" + t.type);
       for (const site of t.absent) assert.equal(await page.getByRole("heading", { name: site, exact: true }).count(), 0, t.type + " filter leaked " + site);
       assert.ok((await page.evaluate(() => document.documentElement.scrollWidth)) <= viewport.width + 8, name + "/" + t.type + ": overflow");
@@ -115,7 +129,7 @@ for (const { name, viewport, mobile } of cases) {
   }
 }
 await browser.close();
-const report = { checkedAt: new Date().toISOString(), origin, canonical, results, failures, conditions: "Ordinary public URL; real desktop/mobile Chrome; source-labeled access rows and three filters" };
+const report = { checkedAt: new Date().toISOString(), origin, canonical, results, failures, conditions: "Ordinary public URL; real desktop/mobile Chrome; source-labeled access rows and four filters" };
 await writeFile(output + "/report.json", JSON.stringify(report, null, 2) + "\n");
 console.log(JSON.stringify(report));
 assert.deepEqual(failures, [], "Fishing access real-browser acceptance failed");
