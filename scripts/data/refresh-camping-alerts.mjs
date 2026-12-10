@@ -17,6 +17,15 @@ function brazosRaceAnchor(text) {
   if (!passes || monthNumber(passes[1]) !== month || Number(passes[2]) !== first || Number(passes[3]) !== year) return null;
   return { month, first, last, year, date: eventDate };
 }
+function brazosWaterNotice(text) {
+  // The agency gives a start time, not a restoration date. Do not invent one.
+  if (!/Scheduled Water Outage/i.test(text)
+      || !/Dec\. 2, 2026 - Water will be shut off/i.test(text)
+      || !/beginning at 9 a\.m\. on Dec\. 3/i.test(text)
+      || !/All camping loops, including campsites and restrooms/i.test(text)
+      || !/Water and restrooms will still be available at headquarters/i.test(text)) return "";
+  return " TPWD also lists a maintenance water outage beginning December 3 affecting all campground loops and some day-use restrooms, with no restoration time posted. Confirm current water availability directly with the park.";
+}
 function datedSourceAnchor(text, park) {
   if (park === "brazos-bend-state-park") return brazosRaceAnchor(text);
   const section = "Trail Closures";
@@ -99,7 +108,7 @@ const sources = [
   {
     destinationSlug: "big-bend-national-park", parkName: "Big Bend National Park",
     sourceUrl: "https://www.nps.gov/bibe/planyourvisit/conditions.htm",
-    required: [/weather-related road closures/i, /Black Gap Road is c\s*los/i],
+    required: [/Black Gap Road is c\s*los/i, /2025 flash flooding events/i],
     notice: "NPS reports that Black Gap Road remains closed because of damage from 2025 flash flooding. Check official alerts and road conditions before travel; omission of other roads from this advisory does not establish that they are open.",
   },
   {
@@ -115,7 +124,7 @@ const sources = [
       const raceNotice = race && isoDate(race.year, race.month, race.last) >= asOf
         ? " The " + monthNames[race.month] + " " + race.first + "–" + race.last + ", " + race.year + " Brazos Bend 100 Trail Race may limit parking, and day-use passes will not be reservable on " + monthNames[race.month] + " " + race.first + "."
         : "";
-      return closureNotice + raceNotice + " Check current alerts before visiting.";
+      return closureNotice + raceNotice + brazosWaterNotice(text) + " Check current alerts before visiting.";
     },
   },
   {
@@ -129,7 +138,7 @@ const sources = [
 // substrings: otherwise additions or removals could silently preserve a
 // stale, misleading complete closure list.
 function verifiedBigBendRoadSet(text) {
-  const segment = /The following weather-related road closures are in effect until f\w* notice:\s*([\s\S]*?)To view weather forecasts/i.exec(text)?.[1];
+  const segment = /The following (?:weather-related )?road closures are in effect until f\w* notice:\s*([\s\S]*?)To view weather forecasts/i.exec(text)?.[1];
   if (!segment) return false;
   const expected = [
     /Black Gap Road is c\s*losed until further notice due to unsafe conditions from 2025 flash flooding events\.?/i,
@@ -184,7 +193,7 @@ if (process.argv.includes("--self-test")) {
   const fixtures = [
     "Park Alerts Construction Alerts Aug. 11, 2026 - Expect intermittent closures for sites 1 - 24 and intermittent water disruptions. Water Conservation Alert Please use water sparingly for drinking and cooking. Bring your own water.",
     "Park Alerts Trail Closures Oct. 20, 2026 - The backcountry trails may have intermittent closures. Park Closures The park will be closed on the following dates: 12:30 p.m. on Oct. 12 to 2 p.m. on Oct. 16 12:30 p.m. on Nov. 2 to 2 p.m. on Nov. 6 12:30 p.m. on Nov. 30 to 2 p.m. on Dec. 4 12:30 p.m. on Jan. 25 to 2 p.m. on Jan. 29 Only permitted hunters will be allowed on these dates",
-    "Alerts & Conditions The following weather-related road closures are in effect until futher notice: Black Gap Road is c losed until further notice due to unsafe conditions from 2025 flash flooding events. To view weather forecasts for Big Bend and Brewster County",
+    "Alerts & Conditions The following road closures are in effect until futher notice: Black Gap Road is c losed until further notice due to unsafe conditions from 2025 flash flooding events. To view weather forecasts for Big Bend and Brewster County",
     "Park Alerts Special Event The Brazos Bend 100 Trail Race will take place in the park Dec. 5 and 6, 2026. Day entrance will be first-come, first-served on Dec. 5, 2026. Day use passes will not be reservable. Park Closures The park will be closed on the following dates: Nov. 17 to Nov. 19 Dec. 15 to Dec. 17 Only permitted hunters will be allowed on these dates",
     "Park Alert Reservations Recommended We often reach capacity and highly recommend reservations for both camping and day use.",
   ];
@@ -195,6 +204,7 @@ if (process.argv.includes("--self-test")) {
   assert.equal(isVerified(sources[0], fixtures[0].replace("Please use water sparingly", "Water conservation alert lifted")), false, "withdrawn water advisory must not persist");
   assert.equal(isVerified(sources[1], fixtures[1].replace("on Nov. 30", "on Nov. 30").replace("12:30 p.m. on Nov. 30", "12:30 p.m. on Nov. 8 to 2 p.m. on Nov. 10 12:30 p.m. on Nov. 30")), true, "new source-supported closure is parsed safely");
   assert.equal(isVerified(sources[1], fixtures[1].replace("to 2 p.m. on Nov. 6", "through Nov. 6")), false, "unrecognized new closure format needs review");
+  assert.equal(isVerified(sources[2], fixtures[2].replace("The following road closures", "The following weather-related road closures")), true, "Older NPS heading remains parsable");
   assert.equal(isVerified(sources[2], fixtures[2].replace("Black Gap Road is c losed", "Black Gap Road reopened")), false, "reopened road must not be published as closed");
   assert.equal(isVerified(sources[2], fixtures[2].replace("Black Gap Road", "Paint Gap Road. Black Gap Road")), false, "extra unknown road must trigger review");
   assert.equal(isVerified(sources[2], fixtures[2].replace("Black Gap Road is c losed until further notice due to unsafe conditions from 2025 flash flooding events.", "")), false, "removed road must trigger review");
@@ -205,6 +215,9 @@ if (process.argv.includes("--self-test")) {
   const enchanted = sources[1].notice(fixtures[1], "2026-11-07");
   assert(!enchanted.includes("November 2–6"), "elapsed November closure must expire");
   assert(enchanted.includes("November 30–December 4"), "still upcoming closure must remain");
+  const waterFixture = fixtures[3] + " Scheduled Water Outage Dec. 2, 2026 - Water will be shut off in the east end of the park for maintenance beginning at 9 a.m. on Dec. 3. All camping loops, including campsites and restrooms. Water and restrooms will still be available at headquarters.";
+  assert.match(sources[3].notice(waterFixture, "2026-12-10"), /no restoration time posted/);
+  assert.ok(!sources[3].notice(fixtures[3], "2026-12-10").includes("water outage"), "Do not invent a water issue without source evidence");
   const brazos = sources[3].notice(fixtures[3], "2026-11-20");
   assert(!brazos.includes("November 17–19"), "elapsed Brazos closure must expire");
   assert(brazos.includes("December 15–17"), "later Brazos closure must remain");
