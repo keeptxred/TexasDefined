@@ -131,6 +131,13 @@ if (!ysletaPage.includes('not</strong> a photograph of the museum entrance') ||
   failures.push('Ysleta documentary photo subject, source and entrance caveat missing');
 }
 
+const relatedCard = read('src/components/editorial/DestinationCard.tsx');
+const relatedGrid = read('src/components/editorial/DestinationRelationships.tsx');
+for (const token of ['reserveImageSpace = false', 'No verified site photograph', 'isDestinationPhotoPlaceholder', 'allowOwnerLicensedPhoto = false']) {
+  if (!relatedCard.includes(token)) failures.push('Rights-safe related destination card token missing: ' + token);
+}
+if (!relatedGrid.includes('reserveImageSpace />')) failures.push('Related grid must show sourced image or honest no-photo treatment');
+
 const authority = read('src/components/content/ElPasoAreaAuthority.tsx');
 const links = [...authority.matchAll(/href:\s*'(\/[a-z0-9-]+(?:\/[a-z0-9-]+)*)'/g)].map((match) => match[1]);
 if (new Set(links).size !== links.length) failures.push('Duplicate editorial link in El Paso authority registry');
