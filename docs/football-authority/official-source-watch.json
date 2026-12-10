@@ -104,7 +104,12 @@
       "twhs.conroeisd.net",
       "waltrip.houstonisd.org",
       "washington.houstonisd.org",
+      "westbury.houstonisd.org",
+      "westside.houstonisd.org",
+      "wheatley.houstonisd.org",
       "whs.fortbendisd.gov",
+      "wisdom.houstonisd.org",
+      "worthing.houstonisd.org",
       "www.aldineisd.org",
       "www.birdvilleschools.net",
       "www.boswellathletics.com",
@@ -2012,6 +2017,41 @@
     {
       "slug": "houston-washington",
       "url": "https://washington.houstonisd.org/athletics-extracurriculars/athletics",
+      "reviewAfter": "2027-03-10",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "houston-westbury",
+      "url": "https://westbury.houstonisd.org/athletics-extracurriculars/athletics/sports/football",
+      "reviewAfter": "2027-03-10",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "houston-westside",
+      "url": "https://westside.houstonisd.org/athletics-extracurriculars/athletics/football",
+      "reviewAfter": "2027-03-10",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "houston-wheatley",
+      "url": "https://wheatley.houstonisd.org/athletics-extracurriculars",
+      "reviewAfter": "2027-03-10",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "houston-wisdom",
+      "url": "https://wisdom.houstonisd.org/our-athletics-extracurriculars/football",
+      "reviewAfter": "2027-03-10",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "houston-worthing",
+      "url": "https://worthing.houstonisd.org/athletics-extracurriculars/athletics",
       "reviewAfter": "2027-03-10",
       "contentFingerprint": null,
       "lastObservedAt": null
