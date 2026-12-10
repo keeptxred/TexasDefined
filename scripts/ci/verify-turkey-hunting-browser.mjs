@@ -42,6 +42,7 @@ const browser = await chromium.launch({
 const results = [];
 try {
   for (const spec of viewports) {
+   for (let attempt=1; attempt<=2; attempt++) {
     const context = await browser.newContext({
       viewport: { width: spec.width, height: spec.height },
       deviceScaleFactor: 1,
@@ -120,10 +121,13 @@ try {
         // Timeout unresolved third-party image requests explicitly. The next
         // naturalWidth assertion remains required: no fake successful image.
         await locator.evaluate(async img => {
-          await Promise.race([
-            img.decode(),
-            new Promise((_, reject) => setTimeout(() => reject(new Error("Turkey image decode exceeded 15 seconds")), 15000)),
-          ]);
+          let timeout;
+          try {
+            await Promise.race([
+              img.decode(),
+              new Promise((_, reject) => { timeout=setTimeout(() => reject(new Error("Turkey image decode exceeded 15 seconds: "+img.alt+" ["+(img.currentSrc||img.src)+"]")),15000); }),
+            ]);
+          } finally { clearTimeout(timeout); }
         });
         const details = await locator.evaluate(img => ({ complete: img.complete, width: img.naturalWidth, src: img.currentSrc || img.src, alt: img.alt }));
         assert.ok(details.complete && details.width > 0, "image did not decode: " + alt);
@@ -169,15 +173,24 @@ try {
       }
       assert.equal(errors.length, 0, "browser runtime errors: " + errors.join(" | "));
       await page.screenshot({ path: proofDir + "/" + spec.name + ".png", fullPage: true, timeout: 45000 });
-      results.push({ viewport: spec.name, title: snapshot.title, canonical: snapshot.canonicalLinks[0], imageCount: snapshot.mainImages.length, links: snapshot.links.length, sourceCheck: facts.checkedAt, layoutOverflowPx: snapshot.overflow, schemas: snapshot.schemas.map(s => s.type), errors });
+      results.push({ viewport: spec.name, attempt, title: snapshot.title, canonical: snapshot.canonicalLinks[0], imageCount: snapshot.mainImages.length, links: snapshot.links.length, sourceCheck: facts.checkedAt, layoutOverflowPx: snapshot.overflow, schemas: snapshot.schemas.map(s => s.type), errors });
       console.log("TURKEY_BROWSER_VIEWPORT_PASS", spec.name);
+      break;
     } catch (error) {
+      // Only an unresolved image transport/decode timeout receives one fresh-context retry.
+      // Real decode rejection, missing assets, content/layout/SEO and every other failure remain fatal.
+      if (attempt===1 && String(error).includes("Turkey image decode exceeded 15 seconds:")) {
+        console.warn("TURKEY_TRANSIENT_IMAGE_DECODE_TIMEOUT",JSON.stringify({viewport:spec.name,error:String(error)}));
+        await page.screenshot({ path: proofDir + "/" + spec.name + "-TIMEOUT-RETRY.png", fullPage: true, timeout: 12000 }).catch(() => {});
+        continue;
+      }
       await page.screenshot({ path: proofDir + "/" + spec.name + "-FAILED.png", fullPage: true, timeout: 12000 }).catch(() => {});
       results.push({ viewport: spec.name, failure: String(error) });
       throw error;
     } finally {
       await context.close();
     }
+   }
   }
   assert.equal(results.length, 4, "all four exact-page viewport/cache variants were tested");
   assert.equal(results[0].title, results[1].title, "canonical and cache-bypassed page titles agree");
