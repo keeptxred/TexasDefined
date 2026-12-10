@@ -246,6 +246,10 @@
       "www.hondoisd.net",
       "www.honeygroveisd.net",
       "www.hooksisd.net",
+      "www.howeisd.net",
+      "www.hsisd.net",
+      "www.hubbardisd.com",
+      "www.huffmanisd.net",
       "www.jacketnationathletics.com",
       "www.lantana.hcasaints.org",
       "www.navarroisd.us",
@@ -255,7 +259,8 @@
       "www.strakejesuit.org",
       "www.tarkingtonisd.net",
       "www.ugisd.org",
-      "www.uhisd.com"
+      "www.uhisd.com",
+      "yates.houstonisd.org"
     ],
     "sourceCountCap": 1500,
     "perSourceTimeoutMs": 12000,
@@ -2052,6 +2057,41 @@
     {
       "slug": "houston-worthing",
       "url": "https://worthing.houstonisd.org/athletics-extracurriculars/athletics",
+      "reviewAfter": "2027-03-10",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "houston-yates",
+      "url": "https://yates.houstonisd.org/athletics-extracurriculars/athletics",
+      "reviewAfter": "2027-03-10",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "howe",
+      "url": "https://www.howeisd.net/page/athletics/",
+      "reviewAfter": "2027-03-10",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "hubbard",
+      "url": "https://www.hubbardisd.com/apps/pages/Football",
+      "reviewAfter": "2027-03-10",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "huffman-hargrave",
+      "url": "https://www.huffmanisd.net/departments/athletics",
+      "reviewAfter": "2027-03-10",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "hughes-springs",
+      "url": "https://www.hsisd.net/page/Athletics",
       "reviewAfter": "2027-03-10",
       "contentFingerprint": null,
       "lastObservedAt": null

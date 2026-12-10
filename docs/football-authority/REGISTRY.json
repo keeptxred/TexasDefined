@@ -11,8 +11,8 @@
     "other": 24,
     "total": 1292,
     "VERIFIED": 580,
-    "IMPLEMENTED": 0,
-    "NOT_REVIEWED": 712
+    "IMPLEMENTED": 25,
+    "NOT_REVIEWED": 687
   },
   "batch": {
     "number": 25,
@@ -43,19 +43,19 @@
       "huffman-hargrave",
       "hughes-springs"
     ],
-    "state": "ASSIGNED_BATCH_025",
+    "state": "SOURCE_IMPLEMENTED_PENDING_PRODUCTION_PROOF",
     "dateAssigned": "2026-12-10",
     "selectionRule": "First 25 canonical NOT_REVIEWED records with null batch in stable registry order after protected Batch024 graduation PR #8106",
     "individuallyVerified": 0,
-    "remainingAssigned": 25,
+    "remainingAssigned": 0,
     "assignmentBranch": "feat/football-b025-assign-25-20261210",
     "maxSchoolsPerBatch": 25,
     "currentSchool": null,
-    "nextSchool": "houston-math-sci-and-tech",
-    "implementedOnBranch": 0,
-    "remainingToImplement": 25,
+    "nextSchool": null,
+    "implementedOnBranch": 25,
+    "remainingToImplement": 0,
     "remainingToVerify": 25,
-    "notes": "Assignment only. Preserve all 580 historical certifications; independently research each school and verify one signed production browser run before graduation.",
+    "notes": "Exactly 25 independent guides, official source dossiers, identities, reciprocal county routes and watch entries implemented; no production verification until signed Chrome and independently audited artifact. Preserve all 580 historical certifications.",
     "noNextBatchAssigned": true
   },
   "statusValues": [
@@ -20049,8 +20049,13 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/5AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/houston-math-sci-and-tech",
-      "status": "NOT_REVIEWED",
-      "batch": 25
+      "status": "IMPLEMENTED",
+      "batch": 25,
+      "actualProductionVerified": false,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "implementationEvidence": "docs/football-authority/schools/houston-math-sci-and-tech.md"
     },
     {
       "id": "uil:houston-memorial",
@@ -20063,8 +20068,13 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/6ABBFB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/houston-memorial",
-      "status": "NOT_REVIEWED",
-      "batch": 25
+      "status": "IMPLEMENTED",
+      "batch": 25,
+      "actualProductionVerified": false,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "implementationEvidence": "docs/football-authority/schools/houston-memorial.md"
     },
     {
       "id": "uil:houston-milby",
@@ -20077,8 +20087,13 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/5AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/houston-milby",
-      "status": "NOT_REVIEWED",
-      "batch": 25
+      "status": "IMPLEMENTED",
+      "batch": 25,
+      "actualProductionVerified": false,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "implementationEvidence": "docs/football-authority/schools/houston-milby.md"
     },
     {
       "id": "uil:houston-nimitz",
@@ -20091,8 +20106,13 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/6ABBFB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/houston-nimitz",
-      "status": "NOT_REVIEWED",
-      "batch": 25
+      "status": "IMPLEMENTED",
+      "batch": 25,
+      "actualProductionVerified": false,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "implementationEvidence": "docs/football-authority/schools/houston-nimitz.md"
     },
     {
       "id": "uil:houston-north-forest",
@@ -20105,8 +20125,13 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/4AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/houston-north-forest",
-      "status": "NOT_REVIEWED",
-      "batch": 25
+      "status": "IMPLEMENTED",
+      "batch": 25,
+      "actualProductionVerified": false,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "implementationEvidence": "docs/football-authority/schools/houston-north-forest.md"
     },
     {
       "id": "uil:houston-northbrook",
@@ -20119,8 +20144,13 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/5AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/houston-northbrook",
-      "status": "NOT_REVIEWED",
-      "batch": 25
+      "status": "IMPLEMENTED",
+      "batch": 25,
+      "actualProductionVerified": false,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "implementationEvidence": "docs/football-authority/schools/houston-northbrook.md"
     },
     {
       "id": "uil:houston-northside",
@@ -20133,8 +20163,13 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/4AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/houston-northside",
-      "status": "NOT_REVIEWED",
-      "batch": 25
+      "status": "IMPLEMENTED",
+      "batch": 25,
+      "actualProductionVerified": false,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "implementationEvidence": "docs/football-authority/schools/houston-northside.md"
     },
     {
       "id": "uil:houston-scarborough",
@@ -20147,8 +20182,13 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/4AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/houston-scarborough",
-      "status": "NOT_REVIEWED",
-      "batch": 25
+      "status": "IMPLEMENTED",
+      "batch": 25,
+      "actualProductionVerified": false,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "implementationEvidence": "docs/football-authority/schools/houston-scarborough.md"
     },
     {
       "id": "uil:houston-sharpstown",
@@ -20161,8 +20201,13 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/5AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/houston-sharpstown",
-      "status": "NOT_REVIEWED",
-      "batch": 25
+      "status": "IMPLEMENTED",
+      "batch": 25,
+      "actualProductionVerified": false,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "implementationEvidence": "docs/football-authority/schools/houston-sharpstown.md"
     },
     {
       "id": "uil:houston-spring-woods",
@@ -20175,8 +20220,13 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/5AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/houston-spring-woods",
-      "status": "NOT_REVIEWED",
-      "batch": 25
+      "status": "IMPLEMENTED",
+      "batch": 25,
+      "actualProductionVerified": false,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "implementationEvidence": "docs/football-authority/schools/houston-spring-woods.md"
     },
     {
       "id": "uil:houston-sterling",
@@ -20189,8 +20239,13 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/4AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/houston-sterling",
-      "status": "NOT_REVIEWED",
-      "batch": 25
+      "status": "IMPLEMENTED",
+      "batch": 25,
+      "actualProductionVerified": false,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "implementationEvidence": "docs/football-authority/schools/houston-sterling.md"
     },
     {
       "id": "uil:houston-strake-jesuit",
@@ -20203,8 +20258,13 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/6ABBFB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/houston-strake-jesuit",
-      "status": "NOT_REVIEWED",
-      "batch": 25
+      "status": "IMPLEMENTED",
+      "batch": 25,
+      "actualProductionVerified": false,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "implementationEvidence": "docs/football-authority/schools/houston-strake-jesuit.md"
     },
     {
       "id": "uil:houston-stratford",
@@ -20217,8 +20277,13 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/6ABBFB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/houston-stratford",
-      "status": "NOT_REVIEWED",
-      "batch": 25
+      "status": "IMPLEMENTED",
+      "batch": 25,
+      "actualProductionVerified": false,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "implementationEvidence": "docs/football-authority/schools/houston-stratford.md"
     },
     {
       "id": "uil:houston-waltrip",
@@ -20231,8 +20296,13 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/5AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/houston-waltrip",
-      "status": "NOT_REVIEWED",
-      "batch": 25
+      "status": "IMPLEMENTED",
+      "batch": 25,
+      "actualProductionVerified": false,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "implementationEvidence": "docs/football-authority/schools/houston-waltrip.md"
     },
     {
       "id": "uil:houston-washington",
@@ -20245,8 +20315,13 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/4AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/houston-washington",
-      "status": "NOT_REVIEWED",
-      "batch": 25
+      "status": "IMPLEMENTED",
+      "batch": 25,
+      "actualProductionVerified": false,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "implementationEvidence": "docs/football-authority/schools/houston-washington.md"
     },
     {
       "id": "uil:houston-westbury",
@@ -20259,8 +20334,13 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/5AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/houston-westbury",
-      "status": "NOT_REVIEWED",
-      "batch": 25
+      "status": "IMPLEMENTED",
+      "batch": 25,
+      "actualProductionVerified": false,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "implementationEvidence": "docs/football-authority/schools/houston-westbury.md"
     },
     {
       "id": "uil:houston-westside",
@@ -20273,8 +20353,13 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/6ABBFB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/houston-westside",
-      "status": "NOT_REVIEWED",
-      "batch": 25
+      "status": "IMPLEMENTED",
+      "batch": 25,
+      "actualProductionVerified": false,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "implementationEvidence": "docs/football-authority/schools/houston-westside.md"
     },
     {
       "id": "uil:houston-wheatley",
@@ -20287,8 +20372,13 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/4AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/houston-wheatley",
-      "status": "NOT_REVIEWED",
-      "batch": 25
+      "status": "IMPLEMENTED",
+      "batch": 25,
+      "actualProductionVerified": false,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "implementationEvidence": "docs/football-authority/schools/houston-wheatley.md"
     },
     {
       "id": "uil:houston-wisdom",
@@ -20301,8 +20391,13 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/5AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/houston-wisdom",
-      "status": "NOT_REVIEWED",
-      "batch": 25
+      "status": "IMPLEMENTED",
+      "batch": 25,
+      "actualProductionVerified": false,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "implementationEvidence": "docs/football-authority/schools/houston-wisdom.md"
     },
     {
       "id": "uil:houston-worthing",
@@ -20315,8 +20410,13 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/4AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/houston-worthing",
-      "status": "NOT_REVIEWED",
-      "batch": 25
+      "status": "IMPLEMENTED",
+      "batch": 25,
+      "actualProductionVerified": false,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "implementationEvidence": "docs/football-authority/schools/houston-worthing.md"
     },
     {
       "id": "uil:houston-yates",
@@ -20329,8 +20429,13 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/4AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/houston-yates",
-      "status": "NOT_REVIEWED",
-      "batch": 25
+      "status": "IMPLEMENTED",
+      "batch": 25,
+      "actualProductionVerified": false,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "implementationEvidence": "docs/football-authority/schools/houston-yates.md"
     },
     {
       "id": "uil:howe",
@@ -20343,8 +20448,13 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/3AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/howe",
-      "status": "NOT_REVIEWED",
-      "batch": 25
+      "status": "IMPLEMENTED",
+      "batch": 25,
+      "actualProductionVerified": false,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "implementationEvidence": "docs/football-authority/schools/howe.md"
     },
     {
       "id": "uil:hubbard",
@@ -20357,8 +20467,13 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/2AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/hubbard",
-      "status": "NOT_REVIEWED",
-      "batch": 25
+      "status": "IMPLEMENTED",
+      "batch": 25,
+      "actualProductionVerified": false,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "implementationEvidence": "docs/football-authority/schools/hubbard.md"
     },
     {
       "id": "uil:huffman-hargrave",
@@ -20371,8 +20486,13 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/4AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/huffman-hargrave",
-      "status": "NOT_REVIEWED",
-      "batch": 25
+      "status": "IMPLEMENTED",
+      "batch": 25,
+      "actualProductionVerified": false,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "implementationEvidence": "docs/football-authority/schools/huffman-hargrave.md"
     },
     {
       "id": "uil:hughes-springs",
@@ -20385,8 +20505,13 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/3AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/hughes-springs",
-      "status": "NOT_REVIEWED",
-      "batch": 25
+      "status": "IMPLEMENTED",
+      "batch": 25,
+      "actualProductionVerified": false,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "implementationEvidence": "docs/football-authority/schools/hughes-springs.md"
     },
     {
       "id": "uil:hull-daisetta",
