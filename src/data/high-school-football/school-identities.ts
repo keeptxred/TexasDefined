@@ -3364,6 +3364,41 @@ export const VERIFIED_FOOTBALL_SCHOOL_IDENTITIES: readonly VerifiedFootballSchoo
     sourceLabel: 'Batch025 official school or football identity source',
     verifiedAt: '2026-12-10',
   },
+  {
+    slug: 'houston-northbrook',
+    mascot: 'Raiders',
+    sourceUrl: 'https://nhs.springbranchisd.com/o/nhs/article/3249465',
+    sourceLabel: 'Batch025 official school or football identity source',
+    verifiedAt: '2026-12-10',
+  },
+  {
+    slug: 'houston-northside',
+    mascot: 'Panthers',
+    sourceUrl: 'https://northside.houstonisd.org/about-us/school-history',
+    sourceLabel: 'Batch025 official school or football identity source',
+    verifiedAt: '2026-12-10',
+  },
+  {
+    slug: 'houston-scarborough',
+    mascot: 'Spartans',
+    sourceUrl: 'https://scarboroughhs.houstonisd.org/our-school/contact-us',
+    sourceLabel: 'Batch025 official school or football identity source',
+    verifiedAt: '2026-12-10',
+  },
+  {
+    slug: 'houston-sharpstown',
+    mascot: 'Apollos',
+    sourceUrl: 'https://sharpstown.houstonisd.org/our-school/school-history',
+    sourceLabel: 'Batch025 official school or football identity source',
+    verifiedAt: '2026-12-10',
+  },
+  {
+    slug: 'houston-spring-woods',
+    mascot: 'Tigers',
+    sourceUrl: 'https://swh.springbranchisd.com/o/swh/article/3058173',
+    sourceLabel: 'Batch025 official school or football identity source',
+    verifiedAt: '2026-12-10',
+  },
 ];
 
 export function getVerifiedFootballSchoolIdentity(slug: string) {
