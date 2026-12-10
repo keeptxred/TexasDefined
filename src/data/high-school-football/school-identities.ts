@@ -3434,6 +3434,41 @@ export const VERIFIED_FOOTBALL_SCHOOL_IDENTITIES: readonly VerifiedFootballSchoo
     sourceLabel: 'Batch025 official school or football identity source',
     verifiedAt: '2026-12-10',
   },
+  {
+    slug: 'houston-westbury',
+    mascot: 'Huskies',
+    sourceUrl: 'https://westbury.houstonisd.org/about-us/principals-message',
+    sourceLabel: 'Batch025 official school or football identity source',
+    verifiedAt: '2026-12-10',
+  },
+  {
+    slug: 'houston-westside',
+    mascot: 'Wolves',
+    sourceUrl: 'https://westside.houstonisd.org/about-us/about-us',
+    sourceLabel: 'Batch025 official school or football identity source',
+    verifiedAt: '2026-12-10',
+  },
+  {
+    slug: 'houston-wheatley',
+    mascot: 'Wildcats',
+    sourceUrl: 'https://wheatley.houstonisd.org/about-us/principals-message',
+    sourceLabel: 'Batch025 official school or football identity source',
+    verifiedAt: '2026-12-10',
+  },
+  {
+    slug: 'houston-wisdom',
+    mascot: 'Generals',
+    sourceUrl: 'https://wisdom.houstonisd.org/our-athletics-extracurriculars/football',
+    sourceLabel: 'Batch025 official school or football identity source',
+    verifiedAt: '2026-12-10',
+  },
+  {
+    slug: 'houston-worthing',
+    mascot: 'Colts',
+    sourceUrl: 'https://worthing.houstonisd.org/athletics-extracurriculars',
+    sourceLabel: 'Batch025 official school or football identity source',
+    verifiedAt: '2026-12-10',
+  },
 ];
 
 export function getVerifiedFootballSchoolIdentity(slug: string) {
