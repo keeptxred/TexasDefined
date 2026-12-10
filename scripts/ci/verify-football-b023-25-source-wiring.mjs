@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {assertHistoricalEligibility} from './football-google-eligibility-policy.mjs';
 import {readFileSync} from 'node:fs';
 import {B023_SLUGS,isBatch023Assigned,isBatch023SourceImplemented,certifiedBatch023,batch023AssignmentView,batch023PreAssignmentView} from './football-b023-source-state.mjs';
 import {isBatch024Assigned,isBatch024SourceImplemented,certifiedBatch024,batch024PreAssignmentView} from './football-b024-source-state.mjs';
@@ -73,8 +74,8 @@ const teamHead=read('src/routes/texas-high-school-football-teams_.$slug.tsx');as
 const historical=read('src/data/high-school-football/program-editorial-b023-fifth-five.ts');assert.ok(historical.includes('"programStatus": "historical"')&&historical.includes('Secondary grades ended'));
 assert.ok(server.includes("programStatus === 'historical'")&&schoolRoute.includes('Hedley ended secondary grades')&&!schoolRoute.includes('Because this program announced a 2026 season cancellation'));
 const google=JSON.parse(read('src/data/high-school-football/google-index-eligibility.generated.json'));
-assert.equal(B023_SLUGS.filter(s=>google.teamIndexableSlugs.includes(s)).length,18);
-assert.deepEqual(B023_SLUGS.filter(s=>!google.teamIndexableSlugs.includes(s)),["happy","harleton","harlingen","harper","harvest-christian-bartonville","hawley","hedley"]);
+// Keep the original signed policy partition immutable; later promotions are allowed only for individually verified records.
+assertHistoricalEligibility(rawReg,B023_SLUGS,["happy","harleton","harlingen","harper","harvest-christian-bartonville","hawley","hedley"],google.teamIndexableSlugs);
 const productionEvidence=read('scripts/ci/verify-football-b023-production.mjs');
 assert.match(productionEvidence,/const report=\{batch:23,sourceCommit:/,'Chrome artifact must identify Batch023');
 assert.match(productionEvidence,/assert\.equal\(report\.batch,23,/,'Runtime evidence must enforce Batch023 identity');
