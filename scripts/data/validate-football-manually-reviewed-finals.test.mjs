@@ -1051,3 +1051,11 @@ test('Iowa Colony postseason result is independently verified, with disputed Dul
  const state=inventory({today:'2026-11-24'});
  assert.ok(!state.pages.find(p=>p.page.endsWith('/alvin-iowa-colony'))?.overdue.some(g=>g.date==='2026-11-13'));
 });
+
+
+test('Private and TAPPS profiles apply independent exact final-score ledger',()=>{
+ const source=readFileSync(join(ROOT,'src/data/high-school-football/football-program-profile.server.ts'),'utf8');
+ const section=source.slice(source.indexOf('if (!seed) {'),source.indexOf('const profileContent =',source.indexOf('if (!seed) {')));
+ assert.match(section,/applyManuallyVerifiedFootballFinals\(/);
+ assert.match(section,/applyFootballMatchupSnapshot\(authoredEditorial, legacy\.featured\.slug, footballMatchups\)/);
+});
