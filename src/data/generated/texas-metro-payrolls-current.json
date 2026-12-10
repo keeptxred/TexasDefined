@@ -1,60 +1,60 @@
 {
-  "releaseMonth": "2026-09",
-  "publishedDate": "2026-10-28",
-  "sourceUrl": "https://www.bls.gov/news.release/archives/metro_10282026.htm",
+  "releaseMonth": "2026-10",
+  "publishedDate": "2026-12-10",
+  "sourceUrl": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DALL148NAN,HOUS448NAN,AUST448NAN,SANA748NAN,ELPA348NAN,MCAL548NAN,CORP548NAN,LUBB148NAN,BROW148NAN,COLL748NAN,WACO348NAN,AMAR148NAN,TYLE348NAN",
   "units": "total nonfarm payroll jobs, not seasonally adjusted",
   "rows": [
     {
       "label": "Dallas–Fort Worth–Arlington",
-      "value": 4352100
+      "value": 4402800
     },
     {
       "label": "Houston–Pasadena–The Woodlands",
-      "value": 3489400
+      "value": 3518200
     },
     {
       "label": "Austin–Round Rock–San Marcos",
-      "value": 1416600
+      "value": 1432600
     },
     {
       "label": "San Antonio–New Braunfels",
-      "value": 1189000
+      "value": 1199800
     },
     {
       "label": "El Paso",
-      "value": 363100
+      "value": 366800
     },
     {
       "label": "McAllen–Edinburg–Mission",
-      "value": 308800
+      "value": 311800
     },
     {
       "label": "Corpus Christi",
-      "value": 202200
+      "value": 203500
     },
     {
       "label": "Lubbock",
-      "value": 175700
+      "value": 177400
     },
     {
       "label": "Brownsville–Harlingen",
-      "value": 158800
+      "value": 159700
     },
     {
       "label": "College Station–Bryan",
-      "value": 147000
+      "value": 150800
     },
     {
       "label": "Waco",
-      "value": 142500
+      "value": 143300
     },
     {
       "label": "Amarillo",
-      "value": 130700
+      "value": 132000
     },
     {
       "label": "Tyler",
-      "value": 121600
+      "value": 123400
     }
   ]
 }
