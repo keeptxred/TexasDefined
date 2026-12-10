@@ -1,6 +1,63 @@
 {
-  "fetchedAt": "2026-12-08T00:34:10.196Z",
+  "fetchedAt": "2026-12-10T01:33:11.744Z",
   "candidates": [
+    {
+      "name": "Behind the Chutes Tour Experience San Antonio Stock Show & Rodeo",
+      "city": "San Antonio",
+      "dates": [
+        "2027-02-11",
+        "2027-02-12",
+        "2027-02-15",
+        "2027-02-16",
+        "2027-02-17",
+        "2027-02-18",
+        "2027-02-19",
+        "2027-02-22",
+        "2027-02-23",
+        "2027-02-24",
+        "2027-02-25",
+        "2027-02-26"
+      ],
+      "venues": [
+        "Frost Bank Center"
+      ],
+      "ticketmasterIds": [
+        "G5dIZ_b0Z1FOQ",
+        "G5dIZ_b0Z2F-t",
+        "G5dIZ_b0Z5bOJ",
+        "G5dIZ_b0Z6ILR",
+        "G5dIZ_b0Z8b-B",
+        "G5dIZ_b0ZAFL8",
+        "G5dIZ_b0ZFzO7",
+        "G5dIZ_b0ZGI-3",
+        "G5dIZ_b0ZdzrW",
+        "G5dIZ_b0ZebrV",
+        "G5dIZ_b0ZkbLL",
+        "G5dIZ_b0Zuz--"
+      ],
+      "officialTicketUrls": [
+        "https://www.ticketmaster.com/behind-the-chutes-tour-experience-san-san-antonio-texas-02-11-2027/event/3A006589000987B4",
+        "https://www.ticketmaster.com/behind-the-chutes-tour-experience-san-san-antonio-texas-02-12-2027/event/3A006589000F87BD",
+        "https://www.ticketmaster.com/behind-the-chutes-tour-experience-san-san-antonio-texas-02-15-2027/event/3A006589001487D0",
+        "https://www.ticketmaster.com/behind-the-chutes-tour-experience-san-san-antonio-texas-02-16-2027/event/3A006589001987DF",
+        "https://www.ticketmaster.com/behind-the-chutes-tour-experience-san-san-antonio-texas-02-17-2027/event/3A006589001E87EF",
+        "https://www.ticketmaster.com/behind-the-chutes-tour-experience-san-san-antonio-texas-02-18-2027/event/3A00658900238804",
+        "https://www.ticketmaster.com/behind-the-chutes-tour-experience-san-san-antonio-texas-02-19-2027/event/3A0065890028881A",
+        "https://www.ticketmaster.com/behind-the-chutes-tour-experience-san-san-antonio-texas-02-22-2027/event/3A006589002D8826",
+        "https://www.ticketmaster.com/behind-the-chutes-tour-experience-san-san-antonio-texas-02-23-2027/event/3A00658900328852",
+        "https://www.ticketmaster.com/behind-the-chutes-tour-experience-san-san-antonio-texas-02-24-2027/event/3A00658900378861",
+        "https://www.ticketmaster.com/behind-the-chutes-tour-experience-san-san-antonio-texas-02-25-2027/event/3A006589003C8869",
+        "https://www.ticketmaster.com/behind-the-chutes-tour-experience-san-san-antonio-texas-02-26-2027/event/3A0065890041887A"
+      ],
+      "status": "requires-organizer-verification",
+      "evidence": {
+        "organizerUrl": null,
+        "recurrenceVerified": false,
+        "currentScheduleVerified": false,
+        "imageRightsVerified": false
+      },
+      "publicationAllowed": false
+    },
     {
       "name": "Coca Cola Sips & Sounds Summer Festival",
       "city": "Austin",
@@ -281,7 +338,8 @@
       "dates": [
         "2027-03-02",
         "2027-03-04",
-        "2027-03-06"
+        "2027-03-06",
+        "2027-03-08"
       ],
       "venues": [
         "Reliant Stadium"
@@ -289,12 +347,38 @@
       "ticketmasterIds": [
         "Z7r9jZ1AAZJjP",
         "Z7r9jZ1AAZJjV",
+        "Z7r9jZ1AAZJjw",
         "Z7r9jZ1AAZJjy"
       ],
       "officialTicketUrls": [
         "https://www.ticketmaster.com/event/Z7r9jZ1AAZJjP",
         "https://www.ticketmaster.com/event/Z7r9jZ1AAZJjV",
+        "https://www.ticketmaster.com/event/Z7r9jZ1AAZJjw",
         "https://www.ticketmaster.com/event/Z7r9jZ1AAZJjy"
+      ],
+      "status": "requires-organizer-verification",
+      "evidence": {
+        "organizerUrl": null,
+        "recurrenceVerified": false,
+        "currentScheduleVerified": false,
+        "imageRightsVerified": false
+      },
+      "publicationAllowed": false
+    },
+    {
+      "name": "Houston Rodeo - Artist TBA (Latin)",
+      "city": "Houston",
+      "dates": [
+        "2027-03-09"
+      ],
+      "venues": [
+        "Reliant Stadium"
+      ],
+      "ticketmasterIds": [
+        "Z7r9jZ1AAZJjN"
+      ],
+      "officialTicketUrls": [
+        "https://www.ticketmaster.com/event/Z7r9jZ1AAZJjN"
       ],
       "status": "requires-organizer-verification",
       "evidence": {
@@ -1224,7 +1308,6 @@
       "name": "South Pole Illuminated Festival  - McAllen Convention Center",
       "city": "McAllen",
       "dates": [
-        "2026-12-09",
         "2026-12-10",
         "2026-12-11",
         "2026-12-12",
@@ -1241,7 +1324,6 @@
       "ticketmasterIds": [
         "G5dIZ_pR6SmVi",
         "G5dIZ_pR6YCVp",
-        "G5dIZ_pR6mXVA",
         "G5dIZ_pR6srVh",
         "G5dIZ_pR6wrVO",
         "G5dIZ_piaSFZT",
@@ -1251,7 +1333,6 @@
         "G5dIZ_piaszZi"
       ],
       "officialTicketUrls": [
-        "https://www.ticketmaster.com/south-pole-illuminated-festival-2026-mcallen-mcallen-texas-12-09-2026/event/3A00656BC7BBED05",
         "https://www.ticketmaster.com/south-pole-illuminated-festival-2026-mcallen-mcallen-texas-12-10-2026/event/3A00656BC7C0ED16",
         "https://www.ticketmaster.com/south-pole-illuminated-festival-2026-mcallen-mcallen-texas-12-11-2026/event/3A00656BC7C5ED1B",
         "https://www.ticketmaster.com/south-pole-illuminated-festival-2026-mcallen-mcallen-texas-12-12-2026/event/3A00656BC7C9ED20",

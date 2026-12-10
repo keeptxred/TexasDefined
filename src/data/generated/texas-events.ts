@@ -43,6 +43,26 @@ export const generatedTexasEvents = [
     "autoPublish": true
   },
   {
+    "id": "official:state-fair-of-texas:2027-09-24",
+    "brandId": "texasdefined",
+    "slug": "state-fair-of-texas-2027-09-24",
+    "name": "State Fair of Texas",
+    "blurb": "State Fair of Texas is one of those Texas traditions worth planning a weekend around in Dallas.",
+    "city": "Dallas",
+    "region": "prairies-lakes",
+    "startDate": "2027-09-24",
+    "endDate": "2027-10-17",
+    "category": "seasonal",
+    "venue": "Dallas",
+    "officialUrl": "https://bigtex.com/",
+    "sourceName": "State Fair of Texas",
+    "sourceCheckedAt": "2026-12-10T01:33:09.488Z",
+    "confidenceScore": 98,
+    "editorialScore": 98,
+    "status": "published",
+    "autoPublish": true
+  },
+  {
     "id": "official:wurstfest:2027-11-05",
     "brandId": "texasdefined",
     "slug": "wurstfest-2027-11-05",
