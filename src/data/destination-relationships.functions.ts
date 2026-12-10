@@ -1,6 +1,5 @@
 import { createServerFn } from "@tanstack/react-start";
 
-import { preservedExploreDestinations } from "./destination-preserved-catalog";
 import { AUSTIN_REVIEWED_SLUGS } from "@/lib/austin-reviewed-images";
 import type { DestinationRelationshipCard, DestinationRelationshipGroup } from "./destination-relationships";
 
@@ -10,6 +9,16 @@ export const getDestinationRelationshipGroups = createServerFn({ method: "GET" }
   }))
   .handler(async ({ data }): Promise<DestinationRelationshipGroup<DestinationRelationshipCard>[]> => {
     if (!data.slug) return [];
+
+    // Only the four reviewed guides have a build-verified exact projection.
+    // Give all other slugs the unchanged statewide resolver below.
+    if (AUSTIN_REVIEWED_SLUGS.has(data.slug)) {
+      const { reviewedAustinRelationshipProjection } = await import("./austin-reviewed-relationship-projection");
+      const projected = reviewedAustinRelationshipProjection(data.slug);
+      if (projected !== undefined) return projected;
+    }
+
+    const { preservedExploreDestinations } = await import("./destination-preserved-catalog");
 
     const [
       { buildDestinationRelationshipGroups, featuredDestinationRelationships, projectDestinationRelationshipGroups },

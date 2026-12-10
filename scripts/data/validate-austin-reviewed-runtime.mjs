@@ -20,7 +20,7 @@ try {
         const originalFetch = globalThis.fetch;
         globalThis.fetch = async () => { fetches++; throw new Error("Unexpected network request in approved Austin resolver"); };
         try {
-          const [{ getResolvedDestination }, { getReviewedAustinDestination }, { AUSTIN_REVIEWED_SLUGS }, { prepareDestinationForDelivery }, { destinationQuery, categoriesQuery }, { platform }, { buildDestinationRelationshipGroups, featuredDestinationRelationships, projectDestinationRelationshipGroups, distanceMiles }, { preservedExploreDestinations }] = await Promise.all([
+          const [{ getResolvedDestination }, { getReviewedAustinDestination }, { AUSTIN_REVIEWED_SLUGS }, { prepareDestinationForDelivery }, { destinationQuery, categoriesQuery }, { platform }, { buildDestinationRelationshipGroups, featuredDestinationRelationships, projectDestinationRelationshipGroups, distanceMiles }, { preservedExploreDestinations }, { reviewedAustinRelationshipProjection }] = await Promise.all([
             import("./src/data/destination-query-runtime"),
             import("./src/data/austin-reviewed-destination-runtime"),
             import("./src/lib/austin-reviewed-images"),
@@ -29,6 +29,7 @@ try {
             import("./src/data/index"),
             import("./src/data/destination-relationships"),
             import("./src/data/destination-preserved-catalog"),
+            import("./src/data/austin-reviewed-relationship-projection"),
           ]);
           const approved = ["mount-bonnell", "congress-avenue-bridge-bats", "texas-governors-mansion", "historic-driskill-hotel"];
           assert.deepEqual([...AUSTIN_REVIEWED_SLUGS].sort(), [...approved].sort());
@@ -53,6 +54,11 @@ try {
             assert.deepEqual(newDisplayed, oldDisplayed, slug + ": exact displayed relationship drift");
             const group = { id: "curated-pairings", title: "Related places", eyebrow: "Plan the route", description: "Editorial pairings and nearby destinations", destinations: newDisplayed };
             const projected = projectDestinationRelationshipGroups([group]);
+            const compact = reviewedAustinRelationshipProjection(slug);
+            // Compare the exact browser transport payload (omitted undefined
+            // properties are equivalent on serialization). Real file-loader
+            // URLs are included, as are ordering, credit and coordinates.
+            assert.deepEqual(JSON.parse(JSON.stringify(compact)), JSON.parse(JSON.stringify(projected)), slug + ": compact cold-path projection drift");
             const projectedDisplayed = featuredDestinationRelationships(newOrigin, projected);
             assert.deepEqual(projectedDisplayed, oldDisplayed.map(({ id,slug,name,summary,nearestTown,county,region,coordinates,hero,bestSeason,highlights,sourceCheckedAt,editorialDisplay }) => ({ id,slug,name,summary,nearestTown,county,region,coordinates,hero,bestSeason,highlights,sourceCheckedAt,editorialDisplay })));
             assert.deepEqual(projectedDisplayed.map(d => distanceMiles(newOrigin,d)), oldDisplayed.map(d => distanceMiles(oldOrigin,d)));
@@ -62,6 +68,9 @@ try {
             console.log(slug + ": related group raw JSON " + priorBytes + " -> " + nextBytes + " bytes");
           }
           assert.equal(getReviewedAustinDestination("unapproved-candidate"), undefined);
+          for (const slug of ["unapproved-candidate", "", "__proto__", "constructor", "palestine"]) {
+            assert.equal(reviewedAustinRelationshipProjection(slug), undefined);
+          }
           assert.equal(fetches, 0);
         } finally {
           globalThis.fetch = originalFetch;
