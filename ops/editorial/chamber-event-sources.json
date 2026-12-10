@@ -1515,13 +1515,13 @@
         "childress"
       ],
       "homeUrl": "https://childress-chamber.com/",
-      "calendarUrl": "https://www.cityofchildress.com/culture-recreation",
+      "calendarUrl": "https://childress-chamber.com/google-calendar/",
       "contactPageUrl": "https://childress-chamber.com/",
-      "reviewedAt": "2026-11-22",
+      "reviewedAt": "2026-12-10",
       "calendarType": "html",
       "priority": "holiday",
       "sourceRole": "discovery",
-      "sourceKind": "contact-only"
+      "sourceKind": "public-calendar"
     },
     {
       "id": "henrietta-clay-chamber",
