@@ -95,11 +95,15 @@
       "scarboroughhs.houstonisd.org",
       "sharpstown.houstonisd.org",
       "sites.google.com",
+      "ssh.springbranchisd.com",
+      "sterling.houstonisd.org",
       "svhs.comalisd.org",
       "swh.springbranchisd.com",
       "ths.fortbendisd.gov",
       "tigersjags.fisd.us",
       "twhs.conroeisd.net",
+      "waltrip.houstonisd.org",
+      "washington.houstonisd.org",
       "whs.fortbendisd.gov",
       "www.aldineisd.org",
       "www.birdvilleschools.net",
@@ -243,6 +247,7 @@
       "www.paintcreek.esc14.net",
       "www.sa-ccs.org",
       "www.scucisd.org",
+      "www.strakejesuit.org",
       "www.tarkingtonisd.net",
       "www.ugisd.org",
       "www.uhisd.com"
@@ -1972,6 +1977,41 @@
     {
       "slug": "houston-spring-woods",
       "url": "https://swh.springbranchisd.com/athletics",
+      "reviewAfter": "2027-03-10",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "houston-sterling",
+      "url": "https://sterling.houstonisd.org/athletics-activities/athletics/football",
+      "reviewAfter": "2027-03-10",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "houston-strake-jesuit",
+      "url": "https://www.strakejesuit.org/team-detail?SeasonLabel=2026+-+2027&Team=247354",
+      "reviewAfter": "2027-03-10",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "houston-stratford",
+      "url": "https://ssh.springbranchisd.com/o/ssh/page/athletics/",
+      "reviewAfter": "2027-03-10",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "houston-waltrip",
+      "url": "https://waltrip.houstonisd.org/athletics-extracurriculars/ram-athletics-department",
+      "reviewAfter": "2027-03-10",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "houston-washington",
+      "url": "https://washington.houstonisd.org/athletics-extracurriculars/athletics",
       "reviewAfter": "2027-03-10",
       "contentFingerprint": null,
       "lastObservedAt": null

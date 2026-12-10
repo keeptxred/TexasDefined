@@ -3399,6 +3399,41 @@ export const VERIFIED_FOOTBALL_SCHOOL_IDENTITIES: readonly VerifiedFootballSchoo
     sourceLabel: 'Batch025 official school or football identity source',
     verifiedAt: '2026-12-10',
   },
+  {
+    slug: 'houston-sterling',
+    mascot: 'Raiders',
+    sourceUrl: 'https://sterling.houstonisd.org/athletics-activities',
+    sourceLabel: 'Batch025 official school or football identity source',
+    verifiedAt: '2026-12-10',
+  },
+  {
+    slug: 'houston-strake-jesuit',
+    mascot: 'Crusaders',
+    sourceUrl: 'https://www.strakejesuit.org/athletics',
+    sourceLabel: 'Batch025 official school or football identity source',
+    verifiedAt: '2026-12-10',
+  },
+  {
+    slug: 'houston-stratford',
+    mascot: 'Spartans',
+    sourceUrl: 'https://bbs.springbranchisd.com/o/ssh/article/3056488',
+    sourceLabel: 'Batch025 official school or football identity source',
+    verifiedAt: '2026-12-10',
+  },
+  {
+    slug: 'houston-waltrip',
+    mascot: 'Rams',
+    sourceUrl: 'https://waltrip.houstonisd.org/athletics-extracurriculars/ram-athletics-department',
+    sourceLabel: 'Batch025 official school or football identity source',
+    verifiedAt: '2026-12-10',
+  },
+  {
+    slug: 'houston-washington',
+    mascot: 'Golden Eagles',
+    sourceUrl: 'https://washington.houstonisd.org/',
+    sourceLabel: 'Batch025 official school or football identity source',
+    verifiedAt: '2026-12-10',
+  },
 ];
 
 export function getVerifiedFootballSchoolIdentity(slug: string) {
