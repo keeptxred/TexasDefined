@@ -3329,6 +3329,41 @@ export const VERIFIED_FOOTBALL_SCHOOL_IDENTITIES: readonly VerifiedFootballSchoo
     sourceLabel: 'Batch024 school or football identity source',
     verifiedAt: '2026-12-03',
   },
+  {
+    slug: 'houston-math-sci-and-tech',
+    mascot: 'Tigers',
+    sourceUrl: 'https://hmstc.houstonisd.org/',
+    sourceLabel: 'Batch025 official school or football identity source',
+    verifiedAt: '2026-12-10',
+  },
+  {
+    slug: 'houston-memorial',
+    mascot: 'Mustangs',
+    sourceUrl: 'https://mhs.springbranchisd.com/',
+    sourceLabel: 'Batch025 official school or football identity source',
+    verifiedAt: '2026-12-10',
+  },
+  {
+    slug: 'houston-milby',
+    mascot: 'Buffaloes',
+    sourceUrl: 'https://milby.houstonisd.org/athletics-extracurriculars/athletics',
+    sourceLabel: 'Batch025 official school or football identity source',
+    verifiedAt: '2026-12-10',
+  },
+  {
+    slug: 'houston-nimitz',
+    mascot: 'Cougars',
+    sourceUrl: 'https://nimitzhs.aldineisd.org/nimitz-football/',
+    sourceLabel: 'Batch025 official school or football identity source',
+    verifiedAt: '2026-12-10',
+  },
+  {
+    slug: 'houston-north-forest',
+    mascot: 'Bulldogs',
+    sourceUrl: 'https://northforest.houstonisd.org/',
+    sourceLabel: 'Batch025 official school or football identity source',
+    verifiedAt: '2026-12-10',
+  },
 ];
 
 export function getVerifiedFootballSchoolIdentity(slug: string) {

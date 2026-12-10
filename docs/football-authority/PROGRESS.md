@@ -1,3 +1,7 @@
+## 2026-12-10 — Batch025 first-five source guides proposed
+
+Exact assignment [#8136](https://github.com/keeptxred/TexasDefined/pull/8136) merged `02a852d183ee7d00059473f1f585dd7d046138d4` after 28 successful workflows. First five individually authored: Houston Math Science & Tech, Memorial, Milby, Nimitz and North Forest. Source-only work; registry still 580 VERIFIED / 0 IMPLEMENTED / 712 NOT_REVIEWED. Next: require first-five protected source checks, then individually author Northbrook, Northside, Scarborough, Sharpstown and Spring Woods. No graduation before all 25 and signed independent production proof. Source watch cursor recovery, eligibility promotion, and hunting retry fixes are merged in #8133, #8134, #8135; release delivery remains to be verified.
+
 ## 2026-12-10 — Batch025 exact 25-school assignment proposed
 
 Batch024 protected graduation [#8106](https://github.com/keeptxred/TexasDefined/pull/8106) merged `d5dff7cb5921198ee2cb8a30007451ad8a26cb81`; canonical registry confirmed 580 VERIFIED / 0 IMPLEMENTED / 712 NOT_REVIEWED. Reserve the exact next 25 without promoting any. See [BATCH025-INTAKE.md](BATCH025-INTAKE.md). Next: protect assignment; individually author Houston Math Science & Tech, Memorial, Milby, Nimitz and North Forest, then remaining 20 with official sources, exact campus/county reciprocity, delivery policy, signed production Chrome and independent ZIP audit. No Batch026 assignment.
