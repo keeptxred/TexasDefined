@@ -242,77 +242,77 @@
     "maxBodyBytes": 1600000,
     "perRunSourceCap": 25
   },
-  "nextSourceIndex": 0,
+  "nextSourceIndex": 25,
   "sources": [
     {
       "slug": "chilton",
       "url": "https://www.chiltonisd.org/athletics",
       "reviewAfter": "2026-11-07",
-      "contentFingerprint": null,
-      "lastObservedAt": null
+      "contentFingerprint": "19ad3713e385647fe2032e9c47c10b286721bcb1ce20bc65af2b4b217501e1da",
+      "lastObservedAt": "2026-12-05"
     },
     {
       "slug": "china-spring",
       "url": "https://www.chinaspringisd.net/page/athletics",
       "reviewAfter": "2026-11-07",
-      "contentFingerprint": null,
-      "lastObservedAt": null
+      "contentFingerprint": "03dd2dce7da21f00a26849103824d1066314ad35c5ee4d602f7be1f9ff45bd8a",
+      "lastObservedAt": "2026-12-05"
     },
     {
       "slug": "christoval",
       "url": "https://www.christovalisd.org/events",
       "reviewAfter": "2026-11-07",
-      "contentFingerprint": null,
-      "lastObservedAt": null
+      "contentFingerprint": "94f99fe00893d5fd35ea5a4dae96388ee123935c115458d50d2c8888634c28aa",
+      "lastObservedAt": "2026-12-05"
     },
     {
       "slug": "cibolo-steele",
       "url": "https://www.scucisd.org/o/steele/page/athletics/",
       "reviewAfter": "2026-11-07",
-      "contentFingerprint": null,
-      "lastObservedAt": null
+      "contentFingerprint": "72624abc492887439b7f8a50302d07ee32501d0cf4517496436283464d855b00",
+      "lastObservedAt": "2026-12-05"
     },
     {
       "slug": "cisco",
       "url": "https://www.ciscoisd.net/37047_3",
       "reviewAfter": "2026-11-07",
-      "contentFingerprint": null,
-      "lastObservedAt": null
+      "contentFingerprint": "db84aded18378f6473010924775439b7f773b618932fcf725d51e4a870e35ade",
+      "lastObservedAt": "2026-12-05"
     },
     {
       "slug": "clarendon",
       "url": "https://www.clarendonisd.net/",
       "reviewAfter": "2026-11-07",
-      "contentFingerprint": null,
-      "lastObservedAt": null
+      "contentFingerprint": "07d23f0d330dfff0a1b6ddff44736ee651ffd58a781d78bde7d4fa0b9aee9278",
+      "lastObservedAt": "2026-12-05"
     },
     {
       "slug": "clarksville",
       "url": "https://realignment.uiltexas.org/alignments/2026/2AD2FB2026.pdf",
       "reviewAfter": "2026-11-07",
-      "contentFingerprint": null,
-      "lastObservedAt": null
+      "contentFingerprint": "70ba00b7bd02d9b027d7a6b7804f1413fda48b8e5b67b98f7934f0cc939ce954",
+      "lastObservedAt": "2026-12-05"
     },
     {
       "slug": "claude",
       "url": "https://www.claudeisd.net/athletics",
       "reviewAfter": "2026-11-07",
-      "contentFingerprint": null,
-      "lastObservedAt": null
+      "contentFingerprint": "3335d5776a70ae305c9c6e044f2366044caae4979194cc4282fe8b4750300393",
+      "lastObservedAt": "2026-12-05"
     },
     {
       "slug": "cleburne",
       "url": "https://athletics.c-isd.com/sport/football/boys/?tab=schedule",
       "reviewAfter": "2026-10-31",
-      "contentFingerprint": null,
-      "lastObservedAt": null
+      "contentFingerprint": "ce18b6bbdee94b384d54da037a43f93390957840cf979ef54b6b4b537b948ad7",
+      "lastObservedAt": "2026-12-05"
     },
     {
       "slug": "cleveland",
       "url": "https://chs.clevelandisd.org/staff/?page_no=25",
       "reviewAfter": "2026-11-07",
-      "contentFingerprint": null,
-      "lastObservedAt": null
+      "contentFingerprint": "06e81e7bec076f1dd7043c18f1e5e270299fcadf035d7852b7d72c7593fb214d",
+      "lastObservedAt": "2026-12-05"
     },
     {
       "slug": "cleveland-tarkington",
@@ -325,8 +325,8 @@
       "slug": "clifton",
       "url": "https://www.cliftonisd.org/o/cisda/staff",
       "reviewAfter": "2026-10-31",
-      "contentFingerprint": null,
-      "lastObservedAt": null
+      "contentFingerprint": "06e81e7bec076f1dd7043c18f1e5e270299fcadf035d7852b7d72c7593fb214d",
+      "lastObservedAt": "2026-12-05"
     },
     {
       "slug": "clint",
@@ -353,71 +353,71 @@
       "slug": "uil-2026-alignment",
       "url": "https://realignment.uiltexas.org/",
       "reviewAfter": "2026-12-01",
-      "contentFingerprint": null,
-      "lastObservedAt": null
+      "contentFingerprint": "ad923b1560b1a27683516915d62fdc1b91ff9bb49ee38d948e3965ae323c67ce",
+      "lastObservedAt": "2026-12-05"
     },
     {
       "slug": "center",
       "url": "https://www.centerisd.org/page/dis.athletics",
       "reviewAfter": "2026-11-07",
-      "contentFingerprint": null,
-      "lastObservedAt": null
+      "contentFingerprint": "ae933c05c78c3fd2793168efdbd8b6efb7d44ef4ccc36a8e808c58629930a351",
+      "lastObservedAt": "2026-12-05"
     },
     {
       "slug": "center-point",
       "url": "https://cpisd.net/athletics",
       "reviewAfter": "2026-11-07",
-      "contentFingerprint": null,
-      "lastObservedAt": null
+      "contentFingerprint": "a4601eff65d69fd761609b008cb0805d1fad21ed323e7d4bd2d29ee35aa6b733",
+      "lastObservedAt": "2026-12-05"
     },
     {
       "slug": "centerville",
       "url": "https://www.centerville.k12.tx.us/46669_3",
       "reviewAfter": "2026-11-07",
-      "contentFingerprint": null,
-      "lastObservedAt": null
+      "contentFingerprint": "7afcc29914108fb83595f395f82ecdfc590439b84fc0062e6409e3b4931fe15d",
+      "lastObservedAt": "2026-12-05"
     },
     {
       "slug": "channelview",
       "url": "https://www.cvisd.org/page/athletics/",
       "reviewAfter": "2026-11-07",
-      "contentFingerprint": null,
-      "lastObservedAt": null
+      "contentFingerprint": "df7dc97bf04ac85c7d3b7c310aac012a1f552135c3491592ffb717a67ec550d6",
+      "lastObservedAt": "2026-12-05"
     },
     {
       "slug": "charlotte",
       "url": "https://www.charlotteisd.net/vnews/display.v/SEC/Athletics",
       "reviewAfter": "2026-11-07",
-      "contentFingerprint": null,
-      "lastObservedAt": null
+      "contentFingerprint": "07a1246a631f7cde20786d10136a9ec5e3a8db5e9d0c865d81b3c7a1f74390f5",
+      "lastObservedAt": "2026-12-05"
     },
     {
       "slug": "cherokee",
       "url": "https://www.cherokeeisd.net/live-feed/",
       "reviewAfter": "2026-11-07",
-      "contentFingerprint": null,
-      "lastObservedAt": null
+      "contentFingerprint": "617edbdfb7ca13f03d00e7e0efab37641c4dd6482274bbe9d1cc54446c15716a",
+      "lastObservedAt": "2026-12-05"
     },
     {
       "slug": "chester",
       "url": "https://www.chesterisd.com/page/athletics",
       "reviewAfter": "2026-11-07",
-      "contentFingerprint": null,
-      "lastObservedAt": null
+      "contentFingerprint": "a128480bd2ea46125be6b60fc76cbffbc307d37b13b454805078d94ce4732daf",
+      "lastObservedAt": "2026-12-05"
     },
     {
       "slug": "childress",
       "url": "https://www.childressisd.net/o/childress/page/athletic-schedules",
       "reviewAfter": "2026-11-07",
-      "contentFingerprint": null,
-      "lastObservedAt": null
+      "contentFingerprint": "1cae85661a98ee36b1a978b3b9ff92747fc82714772c8f36c636d9fcf33c225c",
+      "lastObservedAt": "2026-12-05"
     },
     {
       "slug": "chillicothe",
       "url": "https://www.cisd-tx.net/215133_2",
       "reviewAfter": "2026-11-07",
-      "contentFingerprint": null,
-      "lastObservedAt": null
+      "contentFingerprint": "772fecd03338be54b598aecb2879a78844e183a9c9a88a26c5ad079d56e5f0ab",
+      "lastObservedAt": "2026-12-05"
     },
     {
       "slug": "chico",
