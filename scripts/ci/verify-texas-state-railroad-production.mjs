@@ -55,16 +55,17 @@ const related = [
 ];
 
 const cached = new Map();
-async function getPage(path) {
-  if (!cached.has(path)) {
-    cached.set(path, (async () => {
+async function getPage(path, origin = site) {
+  const key = origin + path;
+  if (!cached.has(key)) {
+    cached.set(key, (async () => {
       // A brief canonical origin timeout must not fail an otherwise healthy
       // release. Re-request the exact ordinary visitor URL; never switch to
       // a cache-busted URL or relax the subsequent content assertions.
       let lastError;
       for (let attempt = 1; attempt <= 3; attempt++) {
         try {
-          const response = await fetch(new URL(path, site), {
+          const response = await fetch(new URL(path, origin), {
             headers: { Accept: "text/html, application/xml;q=0.9", "User-Agent": "TexasDefinedRailroadAuthorityValidator/1.0" },
             signal: AbortSignal.timeout(attempt === 1 ? 30000 : 40000),
           });
@@ -81,7 +82,7 @@ async function getPage(path) {
       throw new Error(path + ": failed after 3 exact-URL attempts: " + String(lastError));
     })());
   }
-  return cached.get(path);
+  return cached.get(key);
 }
 
 function hasLink(html, path) {
@@ -141,12 +142,12 @@ checks.push(check("Palestine reviewed local detail", async () => {
   for (const marker of ["Fort Houston", "July 1872", "Davey Dogwood Park", "Adrian Peterson"]) if (!main.includes(marker)) throw new Error("reviewed Palestine content missing: " + marker);
   for (const path of [slug, "/county/anderson", "/event/polar-express-palestine", "/explore/painted-churches/palestine-sacred-heart-catholic-church"]) if (!hasLink(main, path)) throw new Error("scoped loading removed a verified Palestine link: " + path);
 }));
-checks.push(check("Museum source-freshness on ordinary canonical HTML", async () => {
-  const page = await getPage(museumPath); // Normal visitor URL: deliberately no cache-busting query.
+for (const origin of origins) checks.push(check("Museum source-freshness on ordinary HTML: " + origin, async () => {
+  const page = await getPage(museumPath, origin); // Normal visitor URL: deliberately no cache-busting query.
   const main = page.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i)?.[1] ?? "";
   for (const marker of ["Rex Brasher bird art", "Frequently asked questions about", "Is admission to the Rusk museum free?", "When is the Heritage Center of Cherokee County open?", "2009 relocation"]) if (!main.includes(marker)) throw new Error("Museum authority content missing from initial main landmark: " + marker);
-  if (!hasLink(main, "/explore/piney-woods") || !hasLink(await getPage("/explore/piney-woods"), museumPath)) throw new Error("Missing reciprocal Piney Woods museum links");
-  if (!hasLink(main, "/destination/caddo-mounds-state-historic-site") || !hasLink(await getPage("/destination/caddo-mounds-state-historic-site"), museumPath)) throw new Error("Missing reciprocal Caddo Mounds museum links");
+  if (!hasLink(main, "/explore/piney-woods") || !hasLink(await getPage("/explore/piney-woods", origin), museumPath)) throw new Error("Missing reciprocal Piney Woods museum links");
+  if (!hasLink(main, "/destination/caddo-mounds-state-historic-site") || !hasLink(await getPage("/destination/caddo-mounds-state-historic-site", origin), museumPath)) throw new Error("Missing reciprocal Caddo Mounds museum links");
   for (const [label, marker] of [
     ["attributed November 2026 hours", "The Cherokeean Herald reported on November 4, 2026"],
     ["2026 local reporting citation", "thecherokeean.com/articles/55397/view"],
