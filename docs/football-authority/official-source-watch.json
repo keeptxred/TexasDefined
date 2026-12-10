@@ -83,15 +83,20 @@
       "mhs.fortbendisd.gov",
       "milby.houstonisd.org",
       "mvhs.clintweb.net",
+      "nhs.springbranchisd.com",
       "nimitzhs.aldineisd.org",
       "northforest.houstonisd.org",
+      "northside.houstonisd.org",
       "orhs.conroeisd.net",
       "paintcreek.esc14.net",
       "phs.comalisd.org",
       "realignment.uiltexas.org",
       "rphs.fortbendisd.gov",
+      "scarboroughhs.houstonisd.org",
+      "sharpstown.houstonisd.org",
       "sites.google.com",
       "svhs.comalisd.org",
+      "swh.springbranchisd.com",
       "ths.fortbendisd.gov",
       "tigersjags.fisd.us",
       "twhs.conroeisd.net",
@@ -1932,6 +1937,41 @@
     {
       "slug": "houston-north-forest",
       "url": "https://northforest.houstonisd.org/athletics-extracurriculars",
+      "reviewAfter": "2027-03-10",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "houston-northbrook",
+      "url": "https://nhs.springbranchisd.com/athletics",
+      "reviewAfter": "2027-03-10",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "houston-northside",
+      "url": "https://northside.houstonisd.org/athletics-extracurriculars/athletics",
+      "reviewAfter": "2027-03-10",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "houston-scarborough",
+      "url": "https://scarboroughhs.houstonisd.org/athletics-extracurriculars/athletics",
+      "reviewAfter": "2027-03-10",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "houston-sharpstown",
+      "url": "https://sharpstown.houstonisd.org/athletics-extracurriculars/athletics",
+      "reviewAfter": "2027-03-10",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "houston-spring-woods",
+      "url": "https://swh.springbranchisd.com/athletics",
       "reviewAfter": "2027-03-10",
       "contentFingerprint": null,
       "lastObservedAt": null
