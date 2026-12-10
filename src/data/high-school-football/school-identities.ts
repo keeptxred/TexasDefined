@@ -3469,6 +3469,41 @@ export const VERIFIED_FOOTBALL_SCHOOL_IDENTITIES: readonly VerifiedFootballSchoo
     sourceLabel: 'Batch025 official school or football identity source',
     verifiedAt: '2026-12-10',
   },
+  {
+    slug: 'houston-yates',
+    mascot: 'Lions',
+    sourceUrl: 'https://yates.houstonisd.org/athletics-extracurriculars/athletics',
+    sourceLabel: 'Batch025 official school or football identity source',
+    verifiedAt: '2026-12-10',
+  },
+  {
+    slug: 'howe',
+    mascot: 'Bulldogs',
+    sourceUrl: 'https://www.howeisd.net/',
+    sourceLabel: 'Batch025 official school or football identity source',
+    verifiedAt: '2026-12-10',
+  },
+  {
+    slug: 'hubbard',
+    mascot: 'Jaguars',
+    sourceUrl: 'https://www.hubbardisd.com/apps/pages/Athletics',
+    sourceLabel: 'Batch025 official school or football identity source',
+    verifiedAt: '2026-12-10',
+  },
+  {
+    slug: 'huffman-hargrave',
+    mascot: 'Falcons',
+    sourceUrl: 'https://www.huffmanisd.net/departments/athletics',
+    sourceLabel: 'Batch025 official school or football identity source',
+    verifiedAt: '2026-12-10',
+  },
+  {
+    slug: 'hughes-springs',
+    mascot: 'Mustangs',
+    sourceUrl: 'https://www.hsisd.net/page/Athletics',
+    sourceLabel: 'Batch025 official school or football identity source',
+    verifiedAt: '2026-12-10',
+  },
 ];
 
 export function getVerifiedFootballSchoolIdentity(slug: string) {
