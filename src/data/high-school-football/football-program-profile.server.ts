@@ -205,7 +205,10 @@ export async function getFootballProgramProfile(slug: string): Promise<FootballP
       ?? (await loadBatch010FootballProgramEditorial(legacy.featured.slug))
       ?? (await loadBatch009FootballProgramEditorial(legacy.featured.slug))
       ?? getFootballProgramEditorial(legacy.featured.slug);
-    const editorial = applyFootballMatchupSnapshot(authoredEditorial, legacy.featured.slug, footballMatchups);
+    const editorial = applyManuallyVerifiedFootballFinals(
+      applyFootballMatchupSnapshot(authoredEditorial, legacy.featured.slug, footballMatchups),
+      legacy.featured.slug,
+    );
     const profileContent = {
       displayName: legacy.featured.displayName,
       program: legacy.program,
