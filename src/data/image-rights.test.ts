@@ -264,6 +264,19 @@ test("historically verified fall photos keep their existing rights", () => {
   assert.equal(rights.license, "https://creativecommons.org/licenses/by/4.0/");
 });
 
+test("article loader checks actual image provenance rather than a filename allowlist", () => {
+  const source = readFileSync("src/routes/article.$slug.tsx", "utf8");
+  assert.ok(source.includes('(await import("@/data/image-rights")).imageRightsFor(article.hero.src)'));
+  assert.ok(!source.includes('Britten(?:%2520|%20| )USA'));
+  const original = "https://commons.wikimedia.org/wiki/Special:Redirect/file/Britten%20USA.jpg?width=1600";
+  const proxied = "/remote?url=" + encodeURIComponent(original);
+  const nested = "/remote?url=" + encodeURIComponent(proxied);
+  for (const url of [original, proxied, nested]) {
+    assert.equal(imageRightsFor(url)?.creator.name, "Dustin Moore");
+  }
+  assert.equal(imageRightsFor("https://example.org/wiki/Special:Redirect/file/Britten%20USA.jpg"), null);
+});
+
 test("both SEO head routes attach the verified data to the published ImageObject", () => {
   const article = readFileSync("src/routes/article.$slug.tsx", "utf8");
   const destination = readFileSync("src/routes/destination.$slug.tsx", "utf8");
