@@ -32,6 +32,7 @@
       "collinsvilleisd.org",
       "coveathletics.ccisd.com",
       "cpisd.net",
+      "csa.springbranchisd.com",
       "cshs.csisd.org",
       "dhs.comalisd.org",
       "dhs.fortbendisd.gov",
@@ -69,6 +70,7 @@
       "highislandisd.com",
       "highschool.farmersvilleisd.net",
       "hillsboroisdtx.sites.thrillshare.com",
+      "hmstc.houstonisd.org",
       "hs.sabineisd.org",
       "hsisl.harmonytx.org",
       "jhcisdhhs.ss19.sharpschool.com",
@@ -79,7 +81,10 @@
       "lantana.hcasaints.org",
       "madison.houstonisd.org",
       "mhs.fortbendisd.gov",
+      "milby.houstonisd.org",
       "mvhs.clintweb.net",
+      "nimitzhs.aldineisd.org",
+      "northforest.houstonisd.org",
       "orhs.conroeisd.net",
       "paintcreek.esc14.net",
       "phs.comalisd.org",
@@ -1893,6 +1898,41 @@
       "slug": "houston-madison",
       "url": "https://madison.houstonisd.org/athletics-extracurriculars/athletics",
       "reviewAfter": "2027-03-03",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "houston-math-sci-and-tech",
+      "url": "https://hmstc.houstonisd.org/athletics-extracurriculars/sports",
+      "reviewAfter": "2027-03-10",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "houston-memorial",
+      "url": "https://csa.springbranchisd.com/o/athletics/page/athletics-program",
+      "reviewAfter": "2027-03-10",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "houston-milby",
+      "url": "https://milby.houstonisd.org/athletics-extracurriculars/athletics",
+      "reviewAfter": "2027-03-10",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "houston-nimitz",
+      "url": "https://nimitzhs.aldineisd.org/nimitz-football/",
+      "reviewAfter": "2027-03-10",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "houston-north-forest",
+      "url": "https://northforest.houstonisd.org/athletics-extracurriculars",
+      "reviewAfter": "2027-03-10",
       "contentFingerprint": null,
       "lastObservedAt": null
     }
