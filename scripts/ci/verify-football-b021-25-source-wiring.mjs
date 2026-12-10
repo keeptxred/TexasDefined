@@ -1,5 +1,6 @@
 import {batch022PreAssignmentView,isBatch022Assigned,isBatch022SourceImplemented,certifiedBatch022} from './football-b022-source-state.mjs';
 import assert from 'node:assert/strict';
+import {assertHistoricalEligibility} from './football-google-eligibility-policy.mjs';
 import {readFileSync} from 'node:fs';
 import {B021_SLUGS,isBatch021Assigned,isBatch021SourceImplemented,batch021AssignmentView,batch021PreAssignmentView,certifiedBatch021} from './football-b021-source-state.mjs';
 import {certifiedBatch020} from './football-b020-source-state.mjs';
@@ -84,6 +85,6 @@ for(const slug of B021_SLUGS){
 const monitor=read('.github/workflows/check-football-authority-official-sources.yml');
 assert.ok(monitor.includes("43 12 * * 2")&&monitor.includes("23 12 * 8-12 6"),'Preserve existing refresh schedule');
 const google=JSON.parse(read('src/data/high-school-football/google-index-eligibility.generated.json'));
-assert.equal(B021_SLUGS.filter(s=>google.teamIndexableSlugs.includes(s)).length,16);
-assert.deepEqual(B021_SLUGS.filter(s=>!google.teamIndexableSlugs.includes(s)),["garden-city","garland-lakeview-cent","garrison","georgetown","gholson","giddings","gladewater-union-grove","glen-rose","goliad"]);
+// Keep the original signed policy partition immutable; later promotions are allowed only for individually verified records.
+assertHistoricalEligibility(rawReg,B021_SLUGS,["garden-city","garland-lakeview-cent","garrison","georgetown","gholson","giddings","gladewater-union-grove","glen-rose","goliad"],google.teamIndexableSlugs);
 console.log('PASS exact 25 Batch021 source guides, 125 independent overview paragraphs, 150 FAQs, 25 county edges and refresh coverage; 480 historical certifications retained; only exact signed evidence may certify 25 new rows.');

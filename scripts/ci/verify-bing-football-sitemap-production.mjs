@@ -1,4 +1,6 @@
 import assert from 'node:assert/strict';
+import {currentStagedSchoolSlug} from './football-google-eligibility-policy.mjs';
+const stagedPath='/texas-high-school-football-teams/'+currentStagedSchoolSlug();
 import manifest from '../../src/data/high-school-football/google-index-eligibility.generated.json' with { type: 'json' };
 
 // One bounded acceptance check, no browser cohorts and no sitewide crawl.
@@ -29,7 +31,7 @@ assert.equal(new Set(urls).size, urls.length, 'Bing supplemental feed must have 
 assert(urls.every((url) =>
   /^https:\/\/texasdefined\.com\/texas-high-school-football-(?:teams|districts)\/[a-z0-9-]+$/.test(url)
 ), 'Bing feed must contain only canonical football detail URLs');
-assert(urls.includes(origin + '/texas-high-school-football-teams/colorado-city-colorado'),
+assert(urls.includes(origin + stagedPath),
   'Known staged football page is missing from Bing supplemental feed');
 assert(!urls.includes(origin + '/texas-high-school-football-teams/jarrell'),
   'Protected Google-indexable team must not appear in supplemental feed');
@@ -56,12 +58,12 @@ assert(!(await index.text()).includes(sitemapPath),
 const primary = await get('/sitemap.xml');
 assert.equal(primary.status, 200);
 const primaryXml = await primary.text();
-assert(!primaryXml.includes(origin + '/texas-high-school-football-teams/colorado-city-colorado'),
+assert(!primaryXml.includes(origin + stagedPath),
   'Google sitemap must continue excluding staged football pages');
 assert(primaryXml.includes(origin + '/texas-high-school-football-teams/jarrell'),
   'Google sitemap must retain protected football pages');
 
-const sample = await get('/texas-high-school-football-teams/colorado-city-colorado');
+const sample = await get(stagedPath);
 assert.equal(sample.status, 200);
 const html = await sample.text();
 assert.match(html, /name=["']googlebot["'][^>]*content=["']noindex, follow["']/i,

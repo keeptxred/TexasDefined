@@ -1,5 +1,6 @@
 import {batch021PreAssignmentView,isBatch021Assigned,isBatch021SourceImplemented,certifiedBatch021} from './football-b021-source-state.mjs';
 import assert from 'node:assert/strict';
+import {assertHistoricalEligibility} from './football-google-eligibility-policy.mjs';
 import {readFileSync} from 'node:fs';
 import {B020_SLUGS,isBatch020SourceImplemented,batch020PreAssignmentView,certifiedBatch020} from './football-b020-source-state.mjs';
 import {certifiedBatch019} from './football-b019-source-state.mjs';
@@ -85,6 +86,6 @@ for(const slug of B020_SLUGS){
 const monitor=read('.github/workflows/check-football-authority-official-sources.yml');
 assert.ok(monitor.includes("43 12 * * 2")&&monitor.includes("23 12 * 8-12 6"),'Preserve existing refresh schedule');
 const google=JSON.parse(read('src/data/high-school-football/google-index-eligibility.generated.json'));
-assert.equal(B020_SLUGS.filter(s=>google.teamIndexableSlugs.includes(s)).length,20);
-assert.deepEqual(B020_SLUGS.filter(s=>!google.teamIndexableSlugs.includes(s)),['friendswood-clear-brook','friona','frisco-heritage','frisco-liberty','ganado']);
+// Keep the original signed policy partition immutable; later promotions are allowed only for individually verified records.
+assertHistoricalEligibility(rawReg,B020_SLUGS,['friendswood-clear-brook','friona','frisco-heritage','frisco-liberty','ganado'],google.teamIndexableSlugs);
 console.log('PASS exact 25 Batch020 source guides, 125 independent overview paragraphs, 150 FAQs, 25 county edges and refresh coverage; 455 historical certifications retained; only exact signed evidence may certify 25 new rows.');

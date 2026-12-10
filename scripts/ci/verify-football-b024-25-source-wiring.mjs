@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {assertHistoricalEligibility} from './football-google-eligibility-policy.mjs';
 import {readFileSync} from 'node:fs';
 import {B024_SLUGS,isBatch024Assigned,isBatch024SourceImplemented,certifiedBatch024,batch024AssignmentView,batch024PreAssignmentView} from './football-b024-source-state.mjs';
 import {certifiedBatch023} from './football-b023-source-state.mjs';
@@ -68,8 +69,8 @@ const schoolRoute=read('src/routes/texas-high-school-football-teams_.$slug.lazy.
 const countyRoute=read('src/routes/$kind.$slug.lazy.tsx');
 for(const group of groups){const method='getBatch024'+group[0].toUpperCase()+group.slice(1)+'FiveEditorial';const edgeName='BATCH024_'+group.toUpperCase()+'_FIVE_COUNTY_EDGES';assert.ok(server.includes(method+'(canonicalSlug)')&&server.includes(method+'(legacy.featured.slug)'));assert.ok(schoolRoute.includes(edgeName+'.map')&&countyRoute.includes(edgeName+'.filter'));}
 const google=JSON.parse(read('src/data/high-school-football/google-index-eligibility.generated.json'));
-assert.equal(B024_SLUGS.filter(s=>google.teamIndexableSlugs.includes(s)).length,17);
-assert.deepEqual(B024_SLUGS.filter(s=>!google.teamIndexableSlugs.includes(s)),["hermleigh","hico","hidalgo-early-college","holliday","houston-chavez","houston-furr","houston-heights","houston-kashmere"]);
+// Keep the original signed policy partition immutable; later promotions are allowed only for individually verified records.
+assertHistoricalEligibility(rawReg,B024_SLUGS,["hermleigh","hico","hidalgo-early-college","holliday","houston-chavez","houston-furr","houston-heights","houston-kashmere"],google.teamIndexableSlugs);
 const productionEvidence=read('scripts/ci/verify-football-b024-production.mjs');
 assert.match(productionEvidence,/const report=\{batch:24,sourceCommit:/,'Chrome artifact must identify Batch024');
 assert.match(productionEvidence,/assert\.equal\(report\.batch,24,/,'Runtime evidence must enforce Batch024 identity');

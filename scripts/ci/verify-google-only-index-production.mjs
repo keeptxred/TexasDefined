@@ -1,9 +1,10 @@
 import assert from 'node:assert/strict';
+import {currentStagedSchoolSlug} from './football-google-eligibility-policy.mjs';
 
 // Targeted, bounded post-deployment proof. Never perform a full-site crawl.
 const ORIGIN = 'https://texasdefined.com';
 const CASES = [
-  { path: '/texas-high-school-football-teams/colorado-city-colorado', excluded: true },
+  { path: '/texas-high-school-football-teams/'+currentStagedSchoolSlug(), excluded: true },
   { path: '/texas-high-school-football-teams/jarrell', excluded: false },
   { path: '/texas-high-school-football-districts/6a-district-7', excluded: false },
 ];

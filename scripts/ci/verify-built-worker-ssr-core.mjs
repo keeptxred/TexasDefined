@@ -1,5 +1,6 @@
 import { appendFileSync, mkdirSync, writeFileSync, readFileSync } from 'node:fs';
 import { spawn } from 'node:child_process';
+import {currentStagedSchoolSlug} from './football-google-eligibility-policy.mjs';
 import path from 'node:path';
 
 const host = process.env.BUILT_WORKER_SMOKE_HOST || '127.0.0.1';
@@ -88,7 +89,7 @@ const smokeTargets = [
   // One locally built Worker request proves the supplemental Bing XML is real
   // and includes a Google-staged page before any production deployment.
   { path: '/sitemap-bing-football.xml', requiredText: '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">', label: 'Bing-only staged football feed renders XML rather than a 404 or generic page' },
-  { path: '/sitemap-bing-football.xml', requiredText: 'https://texasdefined.com/texas-high-school-football-teams/colorado-city-colorado', label: 'Bing XML preserves discovery of a Google-noindexed team' },
+  { path: '/sitemap-bing-football.xml', requiredText: 'https://texasdefined.com/texas-high-school-football-teams/'+currentStagedSchoolSlug(), label: 'Bing XML preserves discovery of a Google-noindexed team' },
   // Ensure both cold generic and research-overlay UIL team SSR work before we deploy.
   // District 21 previously returned eight HTTP 500s while the district hub was healthy.
   { path: '/texas-high-school-football-teams/fort-bend-hightower', requiredText: 'data-football-d21-team-section="fort-bend-hightower"', label: 'District 21 team SSR must render source-checked football season instead of 500' },

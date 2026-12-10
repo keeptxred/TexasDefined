@@ -1,5 +1,6 @@
 import {isBatch023Assigned,isBatch023SourceImplemented,certifiedBatch023,batch023PreAssignmentView} from './football-b023-source-state.mjs';
 import assert from 'node:assert/strict';
+import {assertHistoricalEligibility} from './football-google-eligibility-policy.mjs';
 import {readFileSync} from 'node:fs';
 import {B022_SLUGS,isBatch022Assigned,isBatch022SourceImplemented,batch022AssignmentView,batch022PreAssignmentView,certifiedBatch022} from './football-b022-source-state.mjs';
 import {certifiedBatch021} from './football-b021-source-state.mjs';
@@ -80,8 +81,8 @@ const schoolRoute=read('src/routes/texas-high-school-football-teams_.$slug.lazy.
 const countyRoute=read('src/routes/$kind.$slug.lazy.tsx');
 for(const group of groups){const method='getBatch022'+group[0].toUpperCase()+group.slice(1)+'FiveEditorial';const edgeName='BATCH022_'+group.toUpperCase()+'_FIVE_COUNTY_EDGES';assert.ok(server.includes(method+'(canonicalSlug)')&&server.includes(method+'(legacy.featured.slug)'));assert.ok(schoolRoute.includes(edgeName+'.map')&&countyRoute.includes(edgeName+'.filter'));}
 const google=JSON.parse(read('src/data/high-school-football/google-index-eligibility.generated.json'));
-assert.equal(B022_SLUGS.filter(s=>google.teamIndexableSlugs.includes(s)).length,14);
-assert.deepEqual(B022_SLUGS.filter(s=>!google.teamIndexableSlugs.includes(s)),["gordon","gorman","grace-academy-georgetown","granbury","grandview","grapeland","grapevine","gregory-portland","groom","gustine","hale-center"]);
+// Keep the original signed policy partition immutable; later promotions are allowed only for individually verified records.
+assertHistoricalEligibility(rawReg,B022_SLUGS,["gordon","gorman","grace-academy-georgetown","granbury","grandview","grapeland","grapevine","gregory-portland","groom","gustine","hale-center"],google.teamIndexableSlugs);
 const productionEvidence=read('scripts/ci/verify-football-b022-production.mjs');
 assert.match(productionEvidence,/const report=\{batch:22,sourceCommit:/,'Chrome artifact must identify Batch022');
 assert.match(productionEvidence,/assert\.equal\(report\.batch,22,/,'Runtime evidence must enforce Batch022 identity');

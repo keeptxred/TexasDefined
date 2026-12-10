@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {assertHistoricalEligibility} from './football-google-eligibility-policy.mjs';
 import {batch020PreAssignmentView,isBatch020Assigned,isBatch020SourceImplemented,certifiedBatch020} from './football-b020-source-state.mjs';
 import {readFileSync} from 'node:fs';
 import {B019_SLUGS,isBatch019SourceImplemented,batch019HistoricalView,certifiedBatch019} from './football-b019-source-state.mjs';
@@ -86,6 +87,6 @@ for(const slug of B019_SLUGS){
 const monitor=read('.github/workflows/check-football-authority-official-sources.yml');
 assert.ok(monitor.includes("43 12 * * 2")&&monitor.includes("23 12 * 8-12 6"),'Preserve existing refresh schedule');
 const google=JSON.parse(read('src/data/high-school-football/google-index-eligibility.generated.json'));
-assert.equal(B019_SLUGS.filter(s=>google.teamIndexableSlugs.includes(s)).length,20);
-assert.deepEqual(B019_SLUGS.filter(s=>!google.teamIndexableSlugs.includes(s)),['fort-hancock','fort-worth-north-side','fort-worth-western-hills','frankston','fredericksburg']);
+// Keep the original signed policy partition immutable; later promotions are allowed only for individually verified records.
+assertHistoricalEligibility(rawReg,B019_SLUGS,['fort-hancock','fort-worth-north-side','fort-worth-western-hills','frankston','fredericksburg'],google.teamIndexableSlugs);
 console.log('PASS exact 25 Batch019 source guides, 125 independent overview paragraphs, 150 FAQs, 25 county edges and refresh coverage; 430 historical certifications retained; only exact signed evidence permits 25 new certifications.');

@@ -1,0 +1,5 @@
+# 2026-12-10: append-only Google eligibility recovery
+
+Candidate: 104 exact already-VERIFIED schools promoted from the current 959-team manifest to 1,063. No previously protected team or district removed. 229 team URLs remain Googlebot-only staged; 52 district URLs remain staged. Bing supplemental feed retains exactly 281 staged details. Actual Google indexing is not asserted. Original signed historical batch certificates, their policy partitions and registry records are unchanged. Source validators preserve each original protected URL and reject promotion of any originally staged school without actual production certification; bounded release smoke samples follow the current manifest rather than a frozen formerly-staged school.
+
+Supersedes the stale/blocked generated manifest-only #6524 candidate and related duplicate PRs after protected merge. Require canonical gate and live sitemap/robots delivery evidence; do not submit a full-site crawl or request indexing without validated release. Next: reconcile protected main and live release; no Batch025 assignment implied by this repair.
