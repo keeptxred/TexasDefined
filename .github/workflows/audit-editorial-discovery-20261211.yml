@@ -1,0 +1,83 @@
+name: One-off editorial discovery duplicate evidence
+on:
+  push:
+    branches: [audit/editorial-discovery-20261211]
+    paths: [.github/workflows/audit-editorial-discovery-20261211.yml]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  evidence:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download bounded internal research artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh run download 47971626347 --name viator-attractions-internal-review-47971626347 --dir /tmp/discovery
+      - name: Collect all sitemap matches and exact route evidence
+        shell: python
+        run: |
+          import json, re, unicodedata, urllib.request, urllib.parse, xml.etree.ElementTree as ET, concurrent.futures, subprocess, pathlib, html
+          origin='https://texasdefined.com'
+          data=json.load(open('/tmp/discovery/viator-attraction-review.json'))
+          def get(url):
+            req=urllib.request.Request(url,headers={'User-Agent':'TexasDefined-Editorial-Review/1.0','Accept':'*/*'})
+            try:
+              with urllib.request.urlopen(req,timeout=20) as r: return r.status,r.url,r.read(20_000_000).decode('utf-8','replace'),r.headers.get('X-Robots-Tag','')
+            except urllib.error.HTTPError as e: return e.code,e.url,'',e.headers.get('X-Robots-Tag','')
+            except Exception as e: return 0,url,str(type(e).__name__),''
+          status,_,robots,_=get(origin+'/robots.txt')
+          advertised=set(re.findall(r'(?im)^sitemap:\s*(https://texasdefined\.com/\S+)',robots))
+          advertised.update([origin+'/sitemap.xml',origin+'/sitemap-index.xml'])
+          pending=list(advertised); done={}; locs=set()
+          while pending:
+            url=pending.pop()
+            if url in done: continue
+            code,_,body,_=get(url)
+            try:
+              if code!=200: raise ValueError()
+              root=ET.fromstring(body)
+              kind=root.tag.split('}')[-1]
+              urls=[x.text.strip() for x in root.findall('.//{*}loc') if x.text]
+              if kind not in ('sitemapindex','urlset'): raise ValueError()
+              done[url]={'status':code,'kind':kind,'count':len(urls)}
+              if kind=='sitemapindex': pending.extend(x for x in urls if x.startswith(origin+'/') and x not in done)
+              else: locs.update(urllib.parse.urlparse(x).path for x in urls if x.startswith(origin+'/'))
+            except Exception: done[url]={'status':code,'error':'unavailable or invalid XML'}
+          def norm(s): return re.sub(r'[^a-z0-9]+',' ',unicodedata.normalize('NFKD',s).encode('ascii','ignore').decode().lower()).strip()
+          stop=set('the of and at in texas san fort el de park museum national historic state district city center avenue street'.split())
+          paths=[(p,set(norm(p).split())) for p in locs if not p.startswith(('/football/','/high-school-football/','/shop/'))]
+          rows=[]
+          for m in data['markets']:
+            for c in m['candidates']:
+              label=c['name']; base=re.sub(r'\s*\([^)]*\)','',label)
+              words=set(norm(base).split())-stop
+              if not words: words=set(norm(base).split())
+              matches=[p for p,t in paths if words <= t]
+              rows.append({'market':m['market'],'name':label,'matches':sorted(matches)[:50],'matchCount':len(matches)})
+          # Only independently verified public names for focused editorial overlap checks.
+          targets={
+            'san-antonio-historic-market-square':['historic-market-square','san-antonio-historic-market-square','san-antonio-market-square','market-square-san-antonio','el-mercado','el-mercado-san-antonio'],
+            'dallas-arts-district':['dallas-arts-district','arts-district-dallas','dallas-downtown-arts-district'],
+            'houston-market-square-park':['houston-market-square-park','market-square-park-houston','market-square-park','houston-market-square'],
+          }
+          families=['/destination/','/article/','/articles/','/explore/','/attraction/','/historic-site/','/guide/','/']
+          route_tasks=[(key,f+s) for key,slugs in targets.items() for s in slugs for f in families]
+          def probe(task):
+            key,p=task
+            code,url,body,robots=get(origin+p)
+            canonical=re.search(r'<link\b[^>]*rel=["\']canonical["\'][^>]*href=["\']([^"\']+)',body,re.I)
+            title=re.search(r'<title[^>]*>(.*?)</title>',body,re.I|re.S)
+            return {'target':key,'path':p,'status':code,'final':url,'canonical':canonical.group(1) if canonical else None,'title':html.unescape(title.group(1)) if title else None,'robots':robots,'sitemap':p in locs}
+          with concurrent.futures.ThreadPoolExecutor(max_workers=5) as pool: probes=list(pool.map(probe,route_tasks))
+          result={'robotsStatus':status,'advertised':sorted(advertised),'sitemaps':done,'totalUniquePaths':len(locs),'rows':rows,'probes':probes,'scope':'suggestions only; candidate records are not identity proof; no source data committed or published'}
+          pathlib.Path('.artifacts').mkdir(exist_ok=True)
+          pathlib.Path('.artifacts/editorial-discovery-evidence.json').write_text(json.dumps(result,indent=2))
+          print('Candidate rows:',len(rows),'Sitemap documents:',len(done),'Route probes:',len(probes),'Sitemap errors:',sum('error' in v for v in done.values()))
+      - uses: actions/upload-artifact@v4
+        with:
+          name: editorial-discovery-evidence
+          path: .artifacts/editorial-discovery-evidence.json
+          retention-days: 7
