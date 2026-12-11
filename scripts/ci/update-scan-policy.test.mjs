@@ -1213,3 +1213,27 @@ test('Alvin authority release checks all three canonical pages, normal visitor c
   assert.ok(oldSitemap.some(row => row.path === '/sitemap.xml' && !row.passed));
   assert.ok(oldSitemap.some(row => row.path === '/sitemap-explore.xml' && !row.passed));
 });
+
+
+test('unrelated football-only deploys cannot multiply expensive fishing and Austin live scans', async () => {
+  const { shouldRunRepeatedContentAcceptance } = await import('./scope-repeated-content-acceptance.mjs');
+  const plan = { head, baseline, shared: false, changedFiles: ['docs/football-authority/PROGRESS.md', 'src/data/high-school-football/program-editorial-b026.ts'] };
+  assert.equal(shouldRunRepeatedContentAcceptance(plan, head, 'workflow_run'), false);
+  for (const event of ['schedule', 'workflow_dispatch', 'pull_request']) assert.equal(shouldRunRepeatedContentAcceptance(plan, head, event), true);
+  for (const uncertain of [null, { ...plan, baseline: null }, { ...plan, shared: true }, { ...plan, head: baseline }, { ...plan, changedFiles: [] }]) {
+    assert.equal(shouldRunRepeatedContentAcceptance(uncertain, head, 'workflow_run'), true);
+  }
+  for (const changed of ['src/routes/$kind.$slug.lazy.tsx', 'src/server-entry.ts', 'package-lock.json', 'src/data/events/texas-event-calendar.server.ts', 'src/data/fishing/fish-species.ts', 'scripts/ci/audit-austin-four-guide-vitals.mjs', 'public/images/example.webp', 'scripts/ci/scope-repeated-content-acceptance.mjs']) {
+    assert.equal(shouldRunRepeatedContentAcceptance({ ...plan, changedFiles: [...plan.changedFiles, changed] }, head, 'workflow_run'), true, changed);
+  }
+  for (const name of ['austin-four-guide-vitals', 'fishing-thirteen-production']) {
+    const source = text('.github/workflows/' + name + '.yml');
+    assert.match(source, /workflow_dispatch:/);
+    assert.match(source, /schedule:/);
+    assert.match(source, /workflow_run:/);
+    assert.ok(source.includes('production-change-plan-${{ github.event.workflow_run.id }}'));
+    assert.ok(source.includes('run-id: ${{ github.event.workflow_run.id }}'));
+    assert.ok(source.includes('steps.acceptance_scope.outputs.run'));
+    assert.ok(source.includes('scope-repeated-content-acceptance.mjs'));
+  }
+});
