@@ -14,6 +14,10 @@ export type VerifiedFootballSchoolIdentity = {
 // Verify identities classification-first (6A, then 5A through 1A); the original user-supplied seed list
 // must never control profile availability, public order, or enrichment priority.
 export const VERIFIED_FOOTBALL_SCHOOL_IDENTITIES: readonly VerifiedFootballSchoolIdentity[] = [
+  { slug: 'humble-kingwood-park', mascot: 'Panthers', sourceUrl: 'https://www.humbleisd.net/o/kphs/article/2674074', sourceLabel: 'Official school or district athletics identity', verifiedAt: '2026-12-11' },
+  { slug: 'humble-kingwood', mascot: 'Mustangs', sourceUrl: 'https://www.humbleisd.net/article/2857557', sourceLabel: 'Official school or district athletics identity', verifiedAt: '2026-12-11' },
+  { slug: 'humble', mascot: 'Wildcats', colors: 'Purple and White', colorsSourceUrl: 'https://www.humbleisd.net/article/1139518', colorsSourceLabel: 'District alumni account', colorsVerifiedAt: '2026-12-11', sourceUrl: 'https://www.humbleisd.net/article/1139518', sourceLabel: 'Official school or district athletics identity', verifiedAt: '2026-12-11' },
+  { slug: 'hull-daisetta', mascot: 'Bobcats', sourceUrl: 'https://www.hdisd.net/34664_1', sourceLabel: 'Official school or district athletics identity', verifiedAt: '2026-12-11' },
   { slug: 'glen-rose', mascot: 'Tigers', sourceUrl: 'https://www.grisdtigers.com/', sourceLabel: 'Official school or district athletics identity', verifiedAt: '2026-12-03' },
   { slug: 'godley', mascot: 'Wildcats', sourceUrl: 'https://www.godleyisd.net/post-details/~board/godley-isd-news/post/danny-dudgeon-named-godley-athletic-director-and-head-football-coach-2024', sourceLabel: 'Official school or district athletics identity', verifiedAt: '2026-12-03' },
   { slug: 'goldthwaite', mascot: 'Eagles', sourceUrl: 'https://ges.goldisd.net/o/ghs/live-feed', sourceLabel: 'Official school or district athletics identity', verifiedAt: '2026-12-03' },
