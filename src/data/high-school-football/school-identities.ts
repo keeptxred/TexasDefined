@@ -14,6 +14,9 @@ export type VerifiedFootballSchoolIdentity = {
 // Verify identities classification-first (6A, then 5A through 1A); the original user-supplied seed list
 // must never control profile availability, public order, or enrichment priority.
 export const VERIFIED_FOOTBALL_SCHOOL_IDENTITIES: readonly VerifiedFootballSchoolIdentity[] = [
+  { slug: 'hutto', mascot: 'Hippos', sourceUrl: 'https://www.hipponation.org/', sourceLabel: 'Official school or district athletics identity', verifiedAt: '2026-12-11' },
+  { slug: 'huntsville', mascot: 'Hornets', sourceUrl: 'https://www.huntsville-isd.org/live_feeds/12945476', sourceLabel: 'Official school or district athletics identity', verifiedAt: '2026-12-11' },
+  { slug: 'huntington', mascot: 'Red Devils', sourceUrl: 'https://www.huntingtonisd.com/district/district_leadership/superintendent', sourceLabel: 'Official school or district athletics identity', verifiedAt: '2026-12-11' },
   { slug: 'humble-kingwood-park', mascot: 'Panthers', sourceUrl: 'https://www.humbleisd.net/o/kphs/article/2674074', sourceLabel: 'Official school or district athletics identity', verifiedAt: '2026-12-11' },
   { slug: 'humble-kingwood', mascot: 'Mustangs', sourceUrl: 'https://www.humbleisd.net/article/2857557', sourceLabel: 'Official school or district athletics identity', verifiedAt: '2026-12-11' },
   { slug: 'humble', mascot: 'Wildcats', colors: 'Purple and White', colorsSourceUrl: 'https://www.humbleisd.net/article/1139518', colorsSourceLabel: 'District alumni account', colorsVerifiedAt: '2026-12-11', sourceUrl: 'https://www.humbleisd.net/article/1139518', sourceLabel: 'Official school or district athletics identity', verifiedAt: '2026-12-11' },
