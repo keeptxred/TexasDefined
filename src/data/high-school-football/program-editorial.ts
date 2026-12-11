@@ -22075,62 +22075,62 @@ const PROGRAM_EDITORIAL: Record<string, FootballProgramEditorial> = {
       "sourceLabel": "2026 MaxPreps varsity match results with Oct. 2 Fort Worth Christian final",
       "games": [
         {
-          "date": "Aug. 21",
+          "date": "2026-08-21",
           "opponent": "Parish Episcopal",
           "site": "Home",
           "result": "W 31–11"
         },
         {
-          "date": "Aug. 28",
+          "date": "2026-08-28",
           "opponent": "Liberty Christian",
           "site": "Home",
           "result": "L 35–38"
         },
         {
-          "date": "Sept. 4",
+          "date": "2026-09-04",
           "opponent": "The Woodlands John Cooper",
           "site": "Away",
           "result": "W 44–7"
         },
         {
-          "date": "Sept. 11",
+          "date": "2026-09-11",
           "opponent": "Prestonwood Christian",
           "site": "Away",
           "result": "W 42–14"
         },
         {
-          "date": "Sept. 17",
+          "date": "2026-09-17",
           "opponent": "Lovejoy",
           "site": "Home",
           "result": "L 28–30"
         },
         {
-          "date": "Sept. 25",
+          "date": "2026-09-25",
           "opponent": "Gunter",
           "site": "Away",
           "result": "W 25–9"
         },
         {
-          "date": "Oct. 2",
+          "date": "2026-10-02",
           "opponent": "Fort Worth Christian",
           "site": "Home",
           "district": true,
           "result": "W 37–7"
         },
         {
-          "date": "Oct. 9",
+          "date": "2026-10-09",
           "opponent": "Fort Worth Southwest Christian",
           "site": "Away",
           "district": true
         },
         {
-          "date": "Oct. 16",
+          "date": "2026-10-16",
           "opponent": "Grapevine Faith Christian",
           "site": "Away",
           "district": true
         },
         {
-          "date": "Oct. 23",
+          "date": "2026-10-23",
           "opponent": "Midland Christian",
           "site": "Home",
           "district": true

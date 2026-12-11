@@ -1059,3 +1059,17 @@ test('Private and TAPPS profiles apply independent exact final-score ledger',()=
  assert.match(section,/applyManuallyVerifiedFootballFinals\(/);
  assert.match(section,/applyFootballMatchupSnapshot\(authoredEditorial, legacy\.featured\.slug, footballMatchups\)/);
 });
+
+
+test('All Saints exact manually reviewed fixture dates use ISO in the authored season and match the immutable ledger',()=>{
+ const source=readFileSync(join(ROOT,'src/data/high-school-football/program-editorial.ts'),'utf8');
+ const key='  "all-saints-fort-worth": ';
+ const start=source.indexOf(key),end=source.indexOf('\n  },',start)+4;
+ const school=JSON.parse(source.slice(start+key.length,end));
+ assert.equal(school.season.games.length,10);
+ assert.ok(school.season.games.every(g=>/^2026-\d{2}-\d{2}$/.test(g.date)));
+ const reviewedRows=rows.filter(r=>r.slug==='all-saints-fort-worth');
+ assert.equal(reviewedRows.length,3);
+ for(const r of reviewedRows){const game=school.season.games.find(g=>g.date===r.date);assert.equal(game.opponent,r.opponent);assert.equal(game.result,undefined);assert.ok(game.district);}
+ assert.deepEqual(reviewedRows.map(r=>[r.date,r.pointsFor,r.pointsAgainst]),[['2026-10-23',70,39],['2026-10-16',45,7],['2026-10-09',56,13]]);
+});

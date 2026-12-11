@@ -30,6 +30,8 @@ jobs:
           node-version: 22
       - name: Verify checker syntax
         run: node --check scripts/ci/verify-district11-production.mjs
+      - name: Test exact review date assertion with React SSR comment
+        run: node scripts/ci/verify-district11-production.mjs --self-test
       - name: Verify public and Worker District 11 SSR after successful release
         if: github.event_name != 'pull_request'
         run: node scripts/ci/verify-district11-production.mjs
