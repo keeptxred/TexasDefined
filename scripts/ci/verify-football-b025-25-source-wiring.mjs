@@ -1,3 +1,4 @@
+import {isBatch026Assigned,batch026PreAssignmentView} from './football-b026-source-state.mjs';
 import assert from 'node:assert/strict';
 import {assertHistoricalEligibility} from './football-google-eligibility-policy.mjs';
 import {readFileSync} from 'node:fs';
@@ -5,7 +6,14 @@ import {B025_SLUGS,isBatch025SourceImplemented,isBatch025Assigned,certifiedBatch
 import {certifiedBatch024} from './football-b024-source-state.mjs';
 import {validateLedger} from '../data/check-football-authority-official-sources.mjs';
 const read=p=>readFileSync(new URL('../../'+p,import.meta.url),'utf8');
-const rawReg=JSON.parse(read('docs/football-authority/REGISTRY.json'));
+const currentReg=JSON.parse(read('docs/football-authority/REGISTRY.json'));
+const rawReg=batch026PreAssignmentView(currentReg);
+if(currentReg.batch.number===26){
+ assert.ok(isBatch026Assigned(currentReg),'Exact Batch026 assignment only; never infer new certification');
+ for(const mutate of [r=>{r.batch.slugs[0]=r.batch.slugs[1]},r=>{r.schoolRecords.find(x=>x.batch===26).status='VERIFIED'},r=>{r.schoolRecords.find(x=>x.batch===26).actualProductionVerified=true},r=>{r.schoolRecords.find(x=>x.batch===26).technicalBrowserRun=1},r=>{r.counts.VERIFIED=606},r=>{r.completedBatches.find(x=>x.number===25).technicalAcceptance.artifactSha256='0'.repeat(64)}]){
+  const bad=structuredClone(currentReg);mutate(bad);assert.ok(!isBatch026Assigned(bad)||!certifiedBatch025(batch026PreAssignmentView(bad)),'Reject malformed assignment or historical certificate');
+ }
+}
 assert.ok(isBatch025SourceImplemented(rawReg)||certifiedBatch025(rawReg),'Exact source-only or independently signed certification');
 if(certifiedBatch025(rawReg)){for(const mutate of [r=>{r.schoolRecords.find(x=>x.batch===25).status='IMPLEMENTED'},r=>{r.schoolRecords.find(x=>x.batch===25).actualProductionVerified=false},r=>{r.schoolRecords.find(x=>x.batch===25).technicalBrowserRun=1},r=>{r.batch.slugs[0]=r.batch.slugs[1]},r=>{r.counts.VERIFIED=604},r=>{r.schoolRecords.find(x=>x.batch===25).schoolPhotoReuseRightsAccepted=true},r=>{r.batch.technicalAcceptance.independentZipSha256Matches=false},r=>{r.batch.technicalAcceptance.artifactSha256='0'.repeat(64)},r=>{r.batch.technicalAcceptance.googleSitemapEligible=15}]){const bad=structuredClone(rawReg);mutate(bad);assert.equal(certifiedBatch025(bad),false);assert.equal(batch025PreAssignmentView(bad),bad);}}
 const reg=batch025SourceView(rawReg);

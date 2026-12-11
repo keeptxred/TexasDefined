@@ -15,93 +15,48 @@
     "NOT_REVIEWED": 687
   },
   "batch": {
-    "number": 25,
+    "number": 26,
     "slugs": [
-      "houston-math-sci-and-tech",
-      "houston-memorial",
-      "houston-milby",
-      "houston-nimitz",
-      "houston-north-forest",
-      "houston-northbrook",
-      "houston-northside",
-      "houston-scarborough",
-      "houston-sharpstown",
-      "houston-spring-woods",
-      "houston-sterling",
-      "houston-strake-jesuit",
-      "houston-stratford",
-      "houston-waltrip",
-      "houston-washington",
-      "houston-westbury",
-      "houston-westside",
-      "houston-wheatley",
-      "houston-wisdom",
-      "houston-worthing",
-      "houston-yates",
-      "howe",
-      "hubbard",
-      "huffman-hargrave",
-      "hughes-springs"
+      "hull-daisetta",
+      "humble",
+      "humble-atascocita",
+      "humble-kingwood",
+      "humble-kingwood-park",
+      "humble-summer-creek",
+      "huntington",
+      "huntsville",
+      "hurst-bell",
+      "hutto",
+      "idalou",
+      "imperial-buena-vista",
+      "ingleside",
+      "ingram-moore",
+      "inspired-vision-academy-dallas",
+      "iola",
+      "iowa-park",
+      "ira",
+      "iraan",
+      "iredell",
+      "irving",
+      "irving-macarthur",
+      "irving-nimitz",
+      "italy",
+      "itasca"
     ],
-    "state": "VERIFIED_BATCH_025_COMPLETE",
-    "dateAssigned": "2026-12-10",
-    "selectionRule": "First 25 canonical NOT_REVIEWED records with null batch in stable registry order after protected Batch024 graduation PR #8106",
-    "individuallyVerified": 25,
-    "remainingAssigned": 0,
-    "assignmentBranch": "feat/football-b025-assign-25-20261210",
+    "state": "ASSIGNED_BATCH_026",
+    "dateAssigned": "2026-12-11",
+    "selectionRule": "First 25 canonical NOT_REVIEWED records with null batch in stable registry order after protected Batch025 graduation PR #8143",
+    "individuallyVerified": 0,
+    "remainingAssigned": 25,
+    "assignmentBranch": "feat/football-b026-assign-25-20261211",
     "maxSchoolsPerBatch": 25,
     "currentSchool": null,
-    "nextSchool": null,
-    "implementedOnBranch": 25,
-    "remainingToImplement": 0,
-    "remainingToVerify": 0,
-    "notes": "25 independent guides passed signed Worker Chrome: 75 viewports, 25 county links, 25 Googlebot checks, exact 14/11 Google/Bing sitemap split, 75 screenshots, same closing Worker and zero failures. Separate independent ZIP audit passed. All 580 historical certifications preserved; no photo rights, manual accessibility, editor approval, score or Google indexing claim.",
-    "noNextBatchAssigned": true,
-    "verifiedAt": "2026-12-11",
-    "completionBasis": "Non-skipped Chrome #48676802663, independently downloaded SHA256-verified artifact #16469533766 179dba3a434f8bc0083be5f316b4026437b94575b3ff5fd8a6fcec84d018a637; exact source 4739f8c1b731139b50d8ac1cd8708f9b5f9d069e, Worker 3bcc4017-d4f7-4120-b162-17df20e0383d, signed deployment ledger #8457712498; separate audit #48683019624 decoded 75 PNGs and validated every report/ledger assertion.",
-    "technicalAcceptance": {
-      "schoolCount": 25,
-      "viewports": [
-        1366,
-        390,
-        320
-      ],
-      "schoolCasesPassed": 75,
-      "schoolCasesFailed": 0,
-      "countyCasesPassed": 25,
-      "countyCasesFailed": 0,
-      "screenshotsSaved": 75,
-      "browserExecutionCount": 1,
-      "workerVersionMatchesDeploy": true,
-      "observedWorkerVersions": [
-        "3bcc4017-d4f7-4120-b162-17df20e0383d"
-      ],
-      "closingWorkerVersion": "3bcc4017-d4f7-4120-b162-17df20e0383d",
-      "productionDeploymentGitSha": "4739f8c1b731139b50d8ac1cd8708f9b5f9d069e",
-      "chromeRunId": 48676802663,
-      "chromeArtifactId": 16469533766,
-      "chromeRunUrl": "https://github.com/keeptxred/TexasDefined/actions/runs/48676802663",
-      "chromeArtifactUrl": "https://github.com/keeptxred/TexasDefined/actions/runs/48676802663/artifacts/16469533766",
-      "artifactSha256": "179dba3a434f8bc0083be5f316b4026437b94575b3ff5fd8a6fcec84d018a637",
-      "githubWorkerLedgerDeploymentId": 8457712498,
-      "sitemapNotAssertedByThisChromeRun": false,
-      "googleDeliveryPolicyChecks": 25,
-      "googleSitemapEligible": 14,
-      "googlebotStagedBingOnly": 11,
-      "sitemapGoogleFeed": "/sitemap.xml",
-      "sitemapBingFeed": "/sitemap-bing-football.xml",
-      "editorialHumanSignoffsClaimed": 0,
-      "manualAccessibilityAccepted": false,
-      "schoolPhotoReuseRightsAccepted": false,
-      "limitation": "Technical browser and delivered robots/sitemap policy only; not Google indexing, current scores, photo license rights, manual WCAG/ADA or human editorial approval.",
-      "independentArtifactAuditRunId": 48683019624,
-      "independentArtifactAuditJobId": 149638507913,
-      "independentArtifactAuditArtifactId": 16472838195,
-      "independentArtifactAuditArtifactSha256": "9cc33d49f7c2e28048286cf5447ddf8624e67c479d32b7ec7ac619e54c1f927c",
-      "independentArtifactAuditRunUrl": "https://github.com/keeptxred/TexasDefined/actions/runs/48683019624",
-      "independentZipSha256Matches": true,
-      "independentPngDecodes": 75
-    }
+    "nextSchool": "hull-daisetta",
+    "implementedOnBranch": 0,
+    "remainingToImplement": 25,
+    "remainingToVerify": 25,
+    "notes": "Assignment only. Preserve all 605 historical certifications; independently research each school and verify signed production Chrome and independent original artifact audit before graduation.",
+    "noNextBatchAssigned": true
   },
   "statusValues": [
     "NOT_REVIEWED",
@@ -20745,7 +20700,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/2AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/hull-daisetta",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 26
     },
     {
       "id": "uil:humble",
@@ -20759,7 +20714,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/6ABBFB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/humble",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 26
     },
     {
       "id": "uil:humble-atascocita",
@@ -20773,7 +20728,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/6ABBFB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/humble-atascocita",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 26
     },
     {
       "id": "uil:humble-kingwood",
@@ -20787,7 +20742,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/6ABBFB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/humble-kingwood",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 26
     },
     {
       "id": "uil:humble-kingwood-park",
@@ -20801,7 +20756,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/5AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/humble-kingwood-park",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 26
     },
     {
       "id": "uil:humble-summer-creek",
@@ -20815,7 +20770,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/6ABBFB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/humble-summer-creek",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 26
     },
     {
       "id": "uil:huntington",
@@ -20829,7 +20784,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/3AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/huntington",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 26
     },
     {
       "id": "uil:huntsville",
@@ -20843,7 +20798,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/5AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/huntsville",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 26
     },
     {
       "id": "uil:hurst-bell",
@@ -20857,7 +20812,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/6ABBFB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/hurst-bell",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 26
     },
     {
       "id": "uil:hutto",
@@ -20871,7 +20826,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/6ABBFB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/hutto",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 26
     },
     {
       "id": "uil:idalou",
@@ -20885,7 +20840,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/3AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/idalou",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 26
     },
     {
       "id": "uil:imperial-buena-vista",
@@ -20899,7 +20854,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/1AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/imperial-buena-vista",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 26
     },
     {
       "id": "uil:ingleside",
@@ -20913,7 +20868,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/4AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/ingleside",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 26
     },
     {
       "id": "uil:ingram-moore",
@@ -20927,7 +20882,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/3AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/ingram-moore",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 26
     },
     {
       "id": "uil:inspired-vision-academy-dallas",
@@ -20941,7 +20896,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/3AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/inspired-vision-academy-dallas",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 26
     },
     {
       "id": "uil:iola",
@@ -20955,7 +20910,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/2AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/iola",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 26
     },
     {
       "id": "uil:iowa-park",
@@ -20969,7 +20924,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/4AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/iowa-park",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 26
     },
     {
       "id": "uil:ira",
@@ -20983,7 +20938,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/1AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/ira",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 26
     },
     {
       "id": "uil:iraan",
@@ -20997,7 +20952,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/2AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/iraan",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 26
     },
     {
       "id": "uil:iredell",
@@ -21011,7 +20966,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/1AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/iredell",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 26
     },
     {
       "id": "uil:irving",
@@ -21025,7 +20980,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/6ABBFB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/irving",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 26
     },
     {
       "id": "uil:irving-macarthur",
@@ -21039,7 +20994,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/6ABBFB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/irving-macarthur",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 26
     },
     {
       "id": "uil:irving-nimitz",
@@ -21053,7 +21008,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/6ABBFB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/irving-nimitz",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 26
     },
     {
       "id": "uil:italy",
@@ -21067,7 +21022,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/2AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/italy",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 26
     },
     {
       "id": "uil:itasca",
@@ -21081,7 +21036,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/2AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/itasca",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 26
     },
     {
       "id": "uil:jacksboro",
