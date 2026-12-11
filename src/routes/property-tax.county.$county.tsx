@@ -143,6 +143,11 @@ function CountyPropertyTaxPage() {
           <p className="mt-3 max-w-3xl text-sm leading-7 text-muted-foreground">One of the special taxing units in Wharton County is West Wharton County Hospital District (Comptroller ID 241-201-11). The district describes its boundaries as west of the Colorado River; not every Wharton County parcel is necessarily within it. Our dedicated guide compares the official 2024 and 2025 rates, the district's public-hearing benchmarks and the tax impact on the average homestead, with direct local sources.</p>
           <a href="/property-tax/taxing-unit/west-wharton-county-hospital-district" className="mt-4 inline-block font-semibold text-primary underline underline-offset-2">West Wharton County Hospital District rate and history →</a>
         </section> : null}
+        {county.slug === 'knox' ? <section className="border-b border-border py-8" aria-labelledby="knox-county-tax-connection">
+          <h2 id="knox-county-tax-connection" className="font-display text-3xl">Knox County's own adopted tax rates</h2>
+          <p className="mt-3 max-w-3xl leading-7 text-muted-foreground">County general and special taxes are distinct from city, school and other district charges. Our county taxing-unit guide reconciles the local 2024 and 2025 adopted-rate sheets with the statewide history, explains a documented difference and shows how to verify an individual parcel.</p>
+          <a href="/property-tax/taxing-unit/knox-county" className="mt-4 inline-block font-semibold text-primary underline underline-offset-2">Knox County property tax rate and history →</a>
+        </section> : null}
         <CountyTaxRateSection countySlug={county.slug} countyName={county.name} />
         <CitationTrustPanel
           sources={sources}
