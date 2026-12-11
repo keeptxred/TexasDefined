@@ -53,13 +53,15 @@ function validDate(value: string) {
   return /^\d{4}-\d{2}-\d{2}$/.test(value);
 }
 
+const texasTodayIsoFormatter = new Intl.DateTimeFormat("en-US", {
+  timeZone: "America/Chicago",
+  year: "numeric",
+  month: "2-digit",
+  day: "2-digit",
+});
+
 function texasTodayIso(now = new Date()) {
-  const parts = new Intl.DateTimeFormat("en-US", {
-    timeZone: "America/Chicago",
-    year: "numeric",
-    month: "2-digit",
-    day: "2-digit",
-  }).formatToParts(now);
+  const parts = texasTodayIsoFormatter.formatToParts(now);
   const get = (type: "year" | "month" | "day") => parts.find((part) => part.type === type)?.value ?? "00";
   return `${get("year")}-${get("month")}-${get("day")}`;
 }
@@ -97,30 +99,36 @@ function calendarHref(search: GlobalEventCalendarSearch, dates: { start: string;
   return `/events${query ? `?${query}` : ""}#calendar`;
 }
 
+const formatDayFormatter = new Intl.DateTimeFormat("en-US", {
+  month: "long",
+  day: "numeric",
+  year: "numeric",
+  timeZone: "UTC",
+});
+
 function formatDay(value: string) {
-  return new Intl.DateTimeFormat("en-US", {
-    month: "long",
-    day: "numeric",
-    year: "numeric",
-    timeZone: "UTC",
-  }).format(new Date(`${value}T12:00:00Z`));
+  return formatDayFormatter.format(new Date(`${value}T12:00:00Z`));
 }
+
+const formatShortDayFormatter = new Intl.DateTimeFormat("en-US", {
+  month: "short",
+  day: "numeric",
+  year: "numeric",
+  timeZone: "UTC",
+});
 
 function formatShortDay(value: string) {
-  return new Intl.DateTimeFormat("en-US", {
-    month: "short",
-    day: "numeric",
-    year: "numeric",
-    timeZone: "UTC",
-  }).format(new Date(`${value}T12:00:00Z`));
+  return formatShortDayFormatter.format(new Date(`${value}T12:00:00Z`));
 }
 
+const formatMonthFormatter = new Intl.DateTimeFormat("en-US", {
+  month: "long",
+  year: "numeric",
+  timeZone: "UTC",
+});
+
 function formatMonth(value: string) {
-  return new Intl.DateTimeFormat("en-US", {
-    month: "long",
-    year: "numeric",
-    timeZone: "UTC",
-  }).format(new Date(`${value}-01T12:00:00Z`));
+  return formatMonthFormatter.format(new Date(`${value}-01T12:00:00Z`));
 }
 
 // Internal event records may store HH:mm:ss. Never expose raw SQL time strings
