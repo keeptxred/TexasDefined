@@ -4,6 +4,7 @@ import manifest from '../../src/data/high-school-football/google-index-eligibili
 
 const read = (path) => readFileSync(new URL('../../' + path, import.meta.url), 'utf8');
 const server = read('src/server.ts');
+const vite = read('vite.config.ts');
 const football = read('src/data/high-school-football/football-sitemap.server.ts');
 const collector = read('scripts/seo/sync-bing-webmaster.mjs');
 const robots = read('public/robots.txt');
@@ -18,7 +19,10 @@ const stagedCount = (1292 - manifest.teamIndexableSlugs.length) +
 assert(protectedCount >= 1099 && protectedCount <= 1484);
 assert(stagedCount >= 0 && stagedCount <= 385);
 assert(server.includes('/sitemap-bing-football.xml'));
-assert(server.includes('bingExcludedFootballSitemapEntries'));
+assert(server.includes('await import("virtual:td-bing-football-sitemap")'));
+assert(vite.includes('const { paths } = bingExcludedFootballSitemapEntries();'));
+assert(vite.includes('buildBingFootballSitemap(),'));
+assert(vite.includes('return "export const xml = " + JSON.stringify(xml) + ";";'));
 assert(server.includes('"application/xml; charset=utf-8"'));
 assert(football.includes('export function bingExcludedFootballSitemapEntries()'));
 assert(football.includes('isFootballTeamGoogleIndexReady'));
