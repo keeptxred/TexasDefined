@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T04:28:05.491Z",
+  "generatedAt": "2026-12-11T18:56:35.406Z",
   "sourceUrl": "https://tpwd.texas.gov/calendar",
   "events": [
     {
@@ -31,18 +31,6 @@
       "startDate": "2026-12-11",
       "parkKey": "choke-canyon",
       "officialUrl": "https://tpwd.texas.gov/calendar/choke-canyon/art-in-the-park-1/2026-12-11"
-    },
-    {
-      "title": "Big Tree Birding (Registration Required)",
-      "startDate": "2026-12-11",
-      "parkKey": "goose-island",
-      "officialUrl": "https://tpwd.texas.gov/calendar/goose-island/volunteer-birding-programs/big-tree-birding-registration-required/2026-12-11"
-    },
-    {
-      "title": "Birding 101 Hike",
-      "startDate": "2026-12-11",
-      "parkKey": "lake-brownwood",
-      "officialUrl": "https://tpwd.texas.gov/calendar/lake-brownwood/birding-101/2026-12-11"
     },
     {
       "title": "Butterfly and Dragonfly Tours",
@@ -81,18 +69,6 @@
       "officialUrl": "https://tpwd.texas.gov/calendar/purtis-creek/2026-programs/copy_of_january-2026/copy2_of_art-in-the-park/2026-12-11"
     },
     {
-      "title": "Do You See What I See? (Bald Eagle Watch)",
-      "startDate": "2026-12-11",
-      "parkKey": "lake-somerville-birch-creek",
-      "officialUrl": "https://tpwd.texas.gov/calendar/lake-somerville-birch-creek/do-you-see-what-i-see-bald-eagle-watch/2026-12-11"
-    },
-    {
-      "title": "Facebook Live - Rice Family Log Home Tour",
-      "startDate": "2026-12-11",
-      "parkKey": "mission-tejas",
-      "officialUrl": "https://tpwd.texas.gov/calendar/mission-tejas/facebook-live-history-of-mtsp/2026-12-11"
-    },
-    {
       "title": "Fleece Navidad (Skins & Skulls)",
       "startDate": "2026-12-11",
       "parkKey": "lake-somerville-state-park-nails-creek-unit",
@@ -117,28 +93,10 @@
       "officialUrl": "https://tpwd.texas.gov/calendar/tyler/juniors-events/copy_of_holiday-crafts/2026-12-11"
     },
     {
-      "title": "Homeschool Classes at the Park",
-      "startDate": "2026-12-11",
-      "parkKey": "guadalupe-river",
-      "officialUrl": "https://tpwd.texas.gov/calendar/guadalupe-river/homeschool-classes-at-the-park/2026-12-11"
-    },
-    {
-      "title": "Homeschool in the Park: Winter Vs. Wildlife",
-      "startDate": "2026-12-11",
-      "parkKey": "dinosaur-valley",
-      "officialUrl": "https://tpwd.texas.gov/calendar/dinosaur-valley/homeschool-in-the-park/2026-12-11"
-    },
-    {
       "title": "Indian Lodge Tour",
       "startDate": "2026-12-11",
       "parkKey": "davis-mountains",
       "officialUrl": "https://tpwd.texas.gov/calendar/davis-mountains/indian-lodge-tour-1/2026-12-11"
-    },
-    {
-      "title": "Island Trail Hike",
-      "startDate": "2026-12-11",
-      "parkKey": "martin-dies-jr",
-      "officialUrl": "https://tpwd.texas.gov/calendar/martin-dies-jr/island-trail-hike-1/2026-12-11"
     },
     {
       "title": "MDJSP: A History Lesson",
@@ -183,12 +141,6 @@
       "officialUrl": "https://tpwd.texas.gov/calendar/lake-somerville-state-park-nails-creek-unit/tracking-rudolph-tracks-walk/2026-12-11"
     },
     {
-      "title": "Trout Fishing",
-      "startDate": "2026-12-11",
-      "parkKey": "tyler",
-      "officialUrl": "https://tpwd.texas.gov/calendar/tyler/copy_of_trout-fishing/2026-12-11"
-    },
-    {
       "title": "Wilderness Survival Hike",
       "startDate": "2026-12-11",
       "parkKey": "lake-brownwood",
@@ -217,12 +169,6 @@
       "startDate": "2026-12-12",
       "parkKey": "tyler",
       "officialUrl": "https://tpwd.texas.gov/calendar/tyler/a-pineywoods-christmas-1/2026-12-12"
-    },
-    {
-      "title": "A Very Marshy Christmas",
-      "startDate": "2026-12-12",
-      "parkKey": "sea-rim",
-      "officialUrl": "https://tpwd.texas.gov/calendar/sea-rim/a-very-marshy-christmas-2/2026-12-12"
     },
     {
       "title": "Alabama-Coushatta Tribe Cultural Dance Performance",
@@ -1741,6 +1687,12 @@
       "startDate": "2026-12-19",
       "parkKey": "dinosaur-valley",
       "officialUrl": "https://tpwd.texas.gov/calendar/dinosaur-valley/yoga-under-the-harvest-moon/2026-12-19"
+    },
+    {
+      "title": "Winter Solstice Hike",
+      "startDate": "2026-12-19",
+      "parkKey": "lake-tawakoni",
+      "officialUrl": "https://tpwd.texas.gov/calendar/lake-tawakoni/winter-solstice-hike/2026-12-19"
     },
     {
       "title": "Winter Star Party",
@@ -3597,6 +3549,12 @@
       "officialUrl": "https://tpwd.texas.gov/calendar/old-tunnel/old-tunnel-first-day-guided-hike/2027-01-01"
     },
     {
+      "title": "ONLINE PROGRAM | Fun Facts: Mourning Doves",
+      "startDate": "2027-01-01",
+      "parkKey": "wyler-aerial-tramway",
+      "officialUrl": "https://tpwd.texas.gov/calendar/wyler-aerial-tramway/copy56_of_online-programs-fun-facts-prickly-pear-cactus/2027-01-01"
+    },
+    {
       "title": "Pictograph Tours (Reservations Required)",
       "startDate": "2027-01-01",
       "parkKey": "hueco-tanks",
@@ -4239,6 +4197,12 @@
       "officialUrl": "https://tpwd.texas.gov/calendar/davis-mountains/birding-walk-1/2027-01-20"
     },
     {
+      "title": "ONLINE PROGRAM | Ask-the-Expert: Texas A&M AgriLife Research - Agricultural and Food Economics",
+      "startDate": "2027-01-20",
+      "parkKey": "wyler-aerial-tramway",
+      "officialUrl": "https://tpwd.texas.gov/calendar/wyler-aerial-tramway/copy48_of_online-program-ask-the-expert/2027-01-20"
+    },
+    {
       "title": "Reading Ranger",
       "startDate": "2027-01-20",
       "parkKey": "buescher",
@@ -4633,6 +4597,12 @@
       "startDate": "2027-02-05",
       "parkKey": "caprock-canyons",
       "officialUrl": "https://tpwd.texas.gov/calendar/caprock-canyons/guided-geology-hike-1/2027-02-05"
+    },
+    {
+      "title": "ONLINE PROGRAM | Fun Facts: Jagged Ambush Bugs",
+      "startDate": "2027-02-05",
+      "parkKey": "wyler-aerial-tramway",
+      "officialUrl": "https://tpwd.texas.gov/calendar/wyler-aerial-tramway/copy57_of_online-programs-fun-facts-prickly-pear-cactus/2027-02-05"
     },
     {
       "title": "Reading with a Ranger at Pioneer Memorial Library",
@@ -5119,6 +5089,18 @@
       "startDate": "2027-03-10",
       "parkKey": "goose-island",
       "officialUrl": "https://tpwd.texas.gov/calendar/goose-island/whooper-walk-registration-required/2027-03-10"
+    },
+    {
+      "title": "Homeschool Class: Insects",
+      "startDate": "2027-03-11",
+      "parkKey": "lockhart",
+      "officialUrl": "https://tpwd.texas.gov/calendar/lockhart/expired-homeschool-events/copy3_of_homeschool-insects/2027-03-11"
+    },
+    {
+      "title": "Junior Ranger Academy",
+      "startDate": "2027-03-11",
+      "parkKey": "government-canyon",
+      "officialUrl": "https://tpwd.texas.gov/calendar/government-canyon/junior-ranger-academy_14/2027-03-11"
     }
   ]
 }
