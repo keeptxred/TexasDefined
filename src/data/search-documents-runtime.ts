@@ -24,6 +24,26 @@ function reportOptionalSearchFailure(label: string) {
   console.warn(`[search-documents-runtime] optional ${label} search enrichment unavailable`);
 }
 
+// The platform's article repository is backed by deployed editorial fixtures
+// (src/data/index.ts), not a live database. Reuse only its canonical public
+// href eligibility set; keep the live destination/fishing/event queries and
+// their failure policies on the original request path. Never retain a pending
+// cross-request promise or a partially resolved index.
+let staticArticleSearchIndex: ReadonlySet<string> | undefined;
+
+async function loadStaticArticleSearchIndex(): Promise<ReadonlySet<string>> {
+  if (staticArticleSearchIndex) return staticArticleSearchIndex;
+  const articleCatalog = await platform.articles.list(scope);
+  const index = new Set(
+    articleCatalog
+      .map(prepareArticleForDelivery)
+      .filter(isArticleDiscoveryReady)
+      .map((article) => `/article/${article.slug}`),
+  );
+  staticArticleSearchIndex = index;
+  return index;
+}
+
 export async function buildSearchDocuments(): Promise<SearchDocument[]> {
   let rawBase: SearchDocument[] = [];
   try {
@@ -38,13 +58,7 @@ export async function buildSearchDocuments(): Promise<SearchDocument[]> {
 
   if (rawBase.some((document) => document.kind === "article")) {
     try {
-      const articleCatalog = await platform.articles.list(scope);
-      const indexableArticleHrefs = new Set(
-        articleCatalog
-          .map(prepareArticleForDelivery)
-          .filter(isArticleDiscoveryReady)
-          .map((article) => `/article/${article.slug}`),
-      );
+      const indexableArticleHrefs = await loadStaticArticleSearchIndex();
       for (const document of rawBase) {
         if (document.kind !== "article" || !indexableArticleHrefs.has(document.href)) continue;
         base.push(document);
