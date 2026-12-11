@@ -15,7 +15,7 @@ const rights = readFileSync("src/data/heritage-photo-license-links.ts", "utf8");
 const author = readFileSync("src/routes/authors.$author.tsx", "utf8");
 const fallback = readFileSync("src/data/remote-evergreen-source-fallbacks.ts", "utf8");
 const licenseMetadata = readFileSync("src/data/image-rights.ts", "utf8");
-assert.ok(article.includes("Modern_Blue_Bell_Creameries_factory_located_in_Brenham"), "Blue Bell image source must load its verified rights");
+assert.ok(article.includes('(await import("@/data/image-rights")).imageRightsFor(article.hero.src)'), "Blue Bell image source must resolve through its exact verified rights registry without filename-gating");
 for (const token of ["Modern_Blue_Bell_Creameries_factory_located_in_Brenham,_Texas.jpg", "© 2008 Larry D. Moore", "https://creativecommons.org/licenses/by/4.0/", "acquireLicensePage"]) {
   assert.ok(licenseMetadata.includes(token), `Verified Blue Bell ImageObject rights missing: ${token}`);
 }
