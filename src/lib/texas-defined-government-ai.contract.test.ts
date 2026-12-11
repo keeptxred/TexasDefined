@@ -28,6 +28,18 @@ describe("Texas Defined AI Keep TX Red government grounding", () => {
     expect(primaryAi).toContain('researchOfficialQuestion(question)');
   });
 
+  it("loads AI modules only on the two existing AI paths", () => {
+    expect(serverEntry).not.toMatch(/import\s+\{\s*texasDefined(?:Government)?AiResponse\s*\}\s+from/);
+    const pathGuard = serverEntry.indexOf('if (aiPath === "/ask-texas" || aiPath === "/api/texas-defined-ai")');
+    const privacy = serverEntry.indexOf('const aiEnv = privacySafeAiEnvironment(env);');
+    const governmentImport = serverEntry.indexOf('await import("./lib/texas-defined-government-ai.server")');
+    const primaryImport = serverEntry.indexOf('await import("./lib/texas-defined-ai.server")');
+    expect(pathGuard).toBeGreaterThan(-1);
+    expect(privacy).toBeGreaterThan(pathGuard);
+    expect(governmentImport).toBeGreaterThan(privacy);
+    expect(primaryImport).toBeGreaterThan(governmentImport);
+  });
+
   it("combines KTR records with governed official-source verification", () => {
     expect(gateway).toContain('searchKeepTxRedGovernment(question)');
     expect(gateway).toContain('researchOfficialQuestion(question)');
