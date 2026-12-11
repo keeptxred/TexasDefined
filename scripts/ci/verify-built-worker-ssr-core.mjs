@@ -515,6 +515,22 @@ async function checkRenderRoute(group, attemptToken, timeoutMs = requestTimeoutM
         if (!entries.every((value) => /^https:\/\/texasdefined\.com\/texas-high-school-football-(?:teams|districts)\/[a-z0-9-]+$/.test(value))) {
           return 'Bing football supplemental feed contains a noncanonical or non-football URL';
         }
+        const registry = JSON.parse(readFileSync('docs/football-authority/REGISTRY.json', 'utf8'));
+        const stagedTeams = registry.schoolRecords
+          .filter((row) => !policy.teamIndexableSlugs.includes(row.slug))
+          .map((row) => 'https://texasdefined.com/texas-high-school-football-teams/' + row.slug);
+        const districtSlugs = new Set(registry.schoolRecords.filter((row) => row.association === 'UIL').map((row) =>
+          [row.classification.toLowerCase(), row.division === 1 ? 'division-i' : row.division === 2 ? 'division-ii' : null,
+            'district', String(row.district)].filter(Boolean).join('-')));
+        if (registry.schoolRecords.length !== 1292 || districtSlugs.size !== 192) {
+          return 'Bing football exact source registry counts are invalid';
+        }
+        const stagedDistricts = [...districtSlugs].filter((slug) => !policy.districtIndexableSlugs.includes(slug))
+          .map((slug) => 'https://texasdefined.com/texas-high-school-football-districts/' + slug);
+        const expectedLocations = [...stagedTeams, ...stagedDistricts].sort();
+        if (expectedLocations.length !== expected || JSON.stringify([...entries].sort()) !== JSON.stringify(expectedLocations)) {
+          return 'Bing football precomputed XML differs from the exact staged eligibility cohort';
+        }
       }
       if (licensedMardiGrasPages.has(group.path)) {
         const robotsMetaTags = body.match(/<meta\b[^>]*>/gi) || [];
