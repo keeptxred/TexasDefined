@@ -9,6 +9,10 @@ const districtSource = readFileSync('src/data/high-school-football/football-dist
 const verifiedDate = districtSource.match(/export const DISTRICT_11_VERIFIED_AT = '([0-9]{4}-[0-9]{2}-[0-9]{2})'/)?.[1];
 assert.ok(verifiedDate, 'Missing source-checked district review date');
 
+// React SSR can separate dynamic text with an empty hydration marker.
+// Strip only empty comments for the exact date phrase; do not relax the date or markup checks.
+export const hasVerifiedSourceDate = (html, date) => html.replace(/<!--\s*-->/g, '').includes(`District 11 2026 season results were source-checked ${date}`);
+
 const pathname = '/texas-high-school-football-districts/4a-division-i-district-11';
 const origins = [
   'https://texasdefined.com',
@@ -42,7 +46,6 @@ async function verify(origin) {
     'Royal',
     'Sealy',
     'West Columbia Columbia',
-    `District 11 2026 season results were source-checked ${verifiedDate}`,
     'not UIL-certified standings',
     '4a-1-region-iii-district-11',
     'data-football-district-section="coverage"',
@@ -51,6 +54,8 @@ async function verify(origin) {
     'data-football-district-section="district-11-game-day"',
     'data-football-district-records="source-derived"',
   ]) assert.ok(html.includes(phrase), origin + ' missing ' + phrase);
+
+  assert.ok(hasVerifiedSourceDate(html, verifiedDate), origin + ' missing exact source-reviewed date ' + verifiedDate);
 
   const title = html.match(/<title>([^<]+)<\/title>/i)?.[1] || '';
   assert.ok(title.includes('District 11-4A Division I Football: 2026 Scores'), origin + ' unexpected SEO title: ' + title);
@@ -74,6 +79,16 @@ async function verify(origin) {
   assert.ok(teamsIndex >= 0 && (sponsorIndex < 0 || teamsIndex < sponsorIndex), origin + ' sponsorship before teams');
   console.log('PASS District 11 exact-content HTTP/SSR check', JSON.stringify({origin, cards: cards.length, finals, scheduled, schools: 7, title, cacheStatus: response.headers.get('cf-cache-status')}));
 }
+if (process.argv.includes('--self-test')) {
+  const phrase = 'District 11 2026 season results were source-checked ';
+  assert.ok(hasVerifiedSourceDate(phrase + verifiedDate, verifiedDate));
+  assert.ok(hasVerifiedSourceDate(phrase + '<!-- -->' + verifiedDate, verifiedDate));
+  assert.ok(!hasVerifiedSourceDate(phrase + '<!-- -->2026-11-19', verifiedDate));
+  assert.ok(!hasVerifiedSourceDate(phrase + '<!-- date not rendered -->' + verifiedDate, verifiedDate));
+  assert.ok(!hasVerifiedSourceDate(phrase, verifiedDate));
+  console.log('PASS strict date assertion, including empty React SSR hydration marker');
+} else {
 const outcome = await Promise.allSettled(origins.map(verify));
 for (const result of outcome) if (result.status === 'rejected') console.error(result.reason);
 assert.ok(outcome.every((result) => result.status === 'fulfilled'), 'District 11 live publication acceptance failed');
+}
