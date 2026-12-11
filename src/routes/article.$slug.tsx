@@ -508,7 +508,10 @@ export const Route = createFileRoute("/article/$slug")({
       }),
       links: [
         canonicalLink(texasDefinedBrand, canonicalPath),
-        ...(!railroadHero && article.hero.width >= DISCOVER_MIN_IMAGE_WIDTH ? [{ rel: "preload", as: "image", href: article.hero.src, fetchPriority: "high" as const }] : []),
+        ...(culturalRegionsResponsiveHero(article.slug) ? [
+          { rel: "preload", as: "image", href: culturalRegionsResponsiveHero(article.slug)!.mobile, media: "(max-width: 639px)", fetchPriority: "high" as const },
+          { rel: "preload", as: "image", href: culturalRegionsResponsiveHero(article.slug)!.large, media: "(min-width: 640px)", fetchPriority: "high" as const },
+        ] : !railroadHero && article.hero.width >= DISCOVER_MIN_IMAGE_WIDTH ? [{ rel: "preload", as: "image", href: article.hero.src, fetchPriority: "high" as const }] : []),
       ],
       scripts: [{ type: "application/ld+json", children: JSON.stringify({ "@context": "https://schema.org", "@graph": schemaGraph }) }],
     };
@@ -517,9 +520,19 @@ export const Route = createFileRoute("/article/$slug")({
   component: ArticlePage,
 });
 
+// Keep the original Commons file and its license in metadata. The same-origin
+// broker supplies a smaller rendition of that identical photograph to phones.
+function culturalRegionsResponsiveHero(slug: string) {
+  if (slug !== "texas-cultural-regions-explained") return undefined;
+  const mobile = "/media/remote?url=" + encodeURIComponent("https://commons.wikimedia.org/wiki/Special:Redirect/file/Panna_Maria_(1_of_1).jpg?width=640");
+  const large = "/media/remote?url=" + encodeURIComponent("https://upload.wikimedia.org/wikipedia/commons/f/f8/Panna_Maria_%281_of_1%29.jpg");
+  return { mobile, large };
+}
+
 function ArticlePage() {
   const { article, graph, categories, destinations, authors, related, imageRights } = Route.useLoaderData();
   const railroadHero = article.slug === "texas-state-railroad-rusk-palestine-history-guide" ? reviewedPalestineRailroadImage(article.hero.src) : undefined;
+  const culturalHero = culturalRegionsResponsiveHero(article.slug);
   // BB-35's long lazy article hydrates after the root shell. Third-party
   // lodging integrations must not mutate this React-owned subtree until mount.
   useEffect(() => {
@@ -603,7 +616,7 @@ function ArticlePage() {
       </nav>
     </Container>
     <section className="relative isolate mt-4 overflow-hidden bg-ink text-ink-foreground">
-      <img src={railroadHero?.src ?? article.hero.src} srcSet={railroadHero?.srcSet} sizes={railroadHero?.sizes} alt={article.hero.alt} width={railroadHero?.width ?? article.hero.width} height={railroadHero?.height ?? article.hero.height} fetchPriority="high" decoding="async" className="absolute inset-0 size-full object-cover opacity-60" onError={(event) => { if (railroadHero) event.currentTarget.removeAttribute("srcset"); recoverOrHideImage(event.currentTarget, railroadHero ? { src: article.hero.src, alt: article.hero.alt } : undefined); }} />
+      {culturalHero ? <picture><source media="(max-width: 639px)" srcSet={culturalHero.mobile} /><img src={culturalHero?.large ?? railroadHero?.src ?? article.hero.src} srcSet={railroadHero?.srcSet} sizes={railroadHero?.sizes} alt={article.hero.alt} width={railroadHero?.width ?? article.hero.width} height={railroadHero?.height ?? article.hero.height} fetchPriority="high" decoding="async" className="absolute inset-0 size-full object-cover opacity-60" onError={(event) => { if (railroadHero || culturalHero) { event.currentTarget.removeAttribute("srcset"); event.currentTarget.parentElement?.querySelector("source")?.remove(); } recoverOrHideImage(event.currentTarget, railroadHero || culturalHero ? { src: article.hero.src, alt: article.hero.alt } : undefined); }} /></picture> : <img src={railroadHero?.src ?? article.hero.src} srcSet={railroadHero?.srcSet} sizes={railroadHero?.sizes} alt={article.hero.alt} width={railroadHero?.width ?? article.hero.width} height={railroadHero?.height ?? article.hero.height} fetchPriority="high" decoding="async" className="absolute inset-0 size-full object-cover opacity-60" onError={(event) => { if (railroadHero) event.currentTarget.removeAttribute("srcset"); recoverOrHideImage(event.currentTarget, railroadHero ? { src: article.hero.src, alt: article.hero.alt } : undefined); }} />}
       <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/70 to-ink/25" />
       <Container className="relative flex flex-col justify-end pb-10 pt-24 sm:pb-14 sm:pt-28" style={{ minHeight: "clamp(24rem, 48vw, 34rem)" }}>
         <p className="eyebrow text-ink-foreground/80">{isTexasExplainedCollectionArticle ? "Texas Explained" : categoryName}</p>
