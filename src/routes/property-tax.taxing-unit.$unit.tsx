@@ -46,7 +46,10 @@ export const Route = createFileRoute('/property-tax/taxing-unit/$unit')({
       : showSchoolAdoption
         ? `${latest.name}: locally adopted ${isdEvidence!.officialYear} school tax rate ${verifiedSchoolAdoption!.totalRate.toFixed(6)} per $100 from Hood CAD, M&O/I&S details, homeowner examples, homestead exemptions, and separately labeled Comptroller history through ${latest.year}.`
         : `${latest.name} property-tax rate history through ${latest.year}, distinguishing finalized statewide figures from separately verified local records, missing reports and documented source conflicts. M&O and I&S components are shown only when reported.`;
-    const searchDescription = hasWestWhartonAuthority || hasEsd3Adoption || showSchoolAdoption
+    const isKnoxCounty = latest.slug === 'knox-county';
+    const searchDescription = isKnoxCounty
+      ? `Knox County property tax rates through ${latest.year}: local general and special rates, state-record discrepancies, tax examples and parcel verification.`
+      : hasWestWhartonAuthority || hasEsd3Adoption || showSchoolAdoption
       ? description
       : `${latest.name} property tax rates through ${latest.year}. Compare Comptroller history, verified local records and missing reports.`;
     // A credible history can include a fully evidenced local supplement when
@@ -85,7 +88,7 @@ export const Route = createFileRoute('/property-tax/taxing-unit/$unit')({
           ...(record.localVerification
             ? [record.localVerification.sourceUrl, ...(record.localVerification.componentSourceUrl ? [record.localVerification.componentSourceUrl] : [])]
             : []),
-        ])), ...(hasEsd3Adoption ? [austinEsd3Sources.sourceRateTable, latestAustinEsd3Adopted.resolutionUrl] : []),
+        ])), ...(isKnoxCounty ? ['https://knoxcad.com/publications/', 'https://knoxcad.com/wp-content/uploads/2026/04/2025-KNOX-TAX-RATE.pdf', 'https://knoxcad.com/wp-content/uploads/2026/04/2024-KNOX-TAX-RATE.pdf'] : []), ...(hasEsd3Adoption ? [austinEsd3Sources.sourceRateTable, latestAustinEsd3Adopted.resolutionUrl] : []),
         ...(showSchoolAdoption ? [isdEvidence!.sourceUrl, isdEvidence!.sourceDocumentsUrl, isdEvidence!.exemptionSourceUrl] : []),
         ...(isdEvidence?.historicalComponents.flatMap((entry) => entry.components ? [entry.components.sourceUrl] : []) ?? []),
         ...(latest.slug === 'tolar-isd' ? [isdEvidence!.sourceUrl] : []),
