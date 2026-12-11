@@ -44,3 +44,20 @@ const visible = buildGlobalEventCalendarServer([event("aaa", { ticketing: ticket
 assert.ok(visible.results.some(x => x.ticketCta));
 assert.equal(visible.ticketDiscovery.length, 0);
 console.log("PASS: chronological rows/counts preserved; bounded exact-ticket discovery and ticket-only filter honor existing eligibility, dates and location");
+
+
+// Calendar civil-date labels must retain the exact UTC presentation even when
+// the formatter objects are reused across requests and Texas-day boundaries.
+const december = buildGlobalEventCalendarServer(rows, { ...search, start: day, end: day });
+assert.equal(december.monthLabel, "December 2035");
+assert.equal(december.dateSummary, "Selected December 12, 2035.");
+assert.equal(december.resultsHeading, "Events on December 12, 2035");
+assert.equal(december.calendarDays.find(x => x.date === day)?.selected, true);
+assert.ok(december.calendarDays.find(x => x.date === day)?.ariaLabel.endsWith("December 12, 2035"));
+assert.equal(december.results[0].dateLabel, "December 12, 2035");
+assert.equal(december.results[0].lastVerifiedLabel, "December 1, 2035");
+const leap = buildGlobalEventCalendarServer([], { ...search, start: "2028-02-29", end: "2028-02-29" });
+assert.equal(leap.monthLabel, "February 2028");
+assert.equal(leap.calendarDays.find(x => x.date === "2028-02-29")?.ariaLabel, "29, February 29, 2028, no events");
+assert.equal(leap.totalCount, 0);
+assert.deepEqual(buildGlobalEventCalendarServer(rows, { ...search, start: day, end: day }), december);
