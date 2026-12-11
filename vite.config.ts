@@ -61,7 +61,7 @@ function buildBingFootballSitemap(): Plugin {
   return {
     name: "texasdefined-build-bing-football-sitemap",
     resolveId(id) {
-      if (id === publicId) return resolvedId;
+      return id === publicId ? resolvedId : undefined;
     },
     load(id) {
       if (id !== resolvedId) return;
