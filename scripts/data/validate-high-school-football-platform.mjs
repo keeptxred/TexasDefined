@@ -1,3 +1,4 @@
+import {isBatch026Assigned} from '../ci/football-b026-source-state.mjs';
 import { isBatch025Assigned, isBatch025SourceImplemented, certifiedBatch025 } from '../ci/football-b025-source-state.mjs';
 import { isBatch024Assigned, isBatch024SourceImplemented, certifiedBatch024 } from '../ci/football-b024-source-state.mjs';
 import { isBatch023Assigned, isBatch023SourceImplemented, certifiedBatch023 } from '../ci/football-b023-source-state.mjs';
@@ -3201,6 +3202,9 @@ for (const cohort of ['first','second','third','fourth','fifth']) {
     } else if(r.batch.number===24){
       if((!isBatch024Assigned(r)&&!isBatch024SourceImplemented(r)&&!certifiedBatch024(r))||!certifiedBatch023(r)||!certifiedBatch022(r)||!certifiedBatch021(r)||!certifiedBatch020(r)||!certifiedBatch019(r)||!certifiedBatch018(r)||!certifiedBatch017(r)||!certifiedBatch016(r)||!certifiedBatch015(r))
         errors.push('Batch024 requires exact canonical assignment, source-implemented roster or signed certification and every signed historical certificate');
+    } else if(r.batch.number===26){
+      if(!isBatch026Assigned(r)||!certifiedBatch025(r)||!certifiedBatch024(r)||!certifiedBatch023(r)||!certifiedBatch022(r)||!certifiedBatch021(r)||!certifiedBatch020(r)||!certifiedBatch019(r)||!certifiedBatch018(r)||!certifiedBatch017(r)||!certifiedBatch016(r)||!certifiedBatch015(r))
+        errors.push('Batch026 requires exact canonical assignment and every signed historical certificate; no inferred source or production certification');
     } else if(r.batch.number===25){
       if((!isBatch025Assigned(r)&&!isBatch025SourceImplemented(r)&&!certifiedBatch025(r))||!certifiedBatch024(r)||!certifiedBatch023(r)||!certifiedBatch022(r)||!certifiedBatch021(r)||!certifiedBatch020(r)||!certifiedBatch019(r)||!certifiedBatch018(r)||!certifiedBatch017(r)||!certifiedBatch016(r)||!certifiedBatch015(r))
         errors.push('Batch025 requires exact canonical assignment, source-implemented roster or independent signed certification and every signed historical certificate');
