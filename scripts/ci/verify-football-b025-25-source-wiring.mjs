@@ -1,11 +1,14 @@
 import assert from 'node:assert/strict';
+import {assertHistoricalEligibility} from './football-google-eligibility-policy.mjs';
 import {readFileSync} from 'node:fs';
-import {B025_SLUGS,isBatch025SourceImplemented,isBatch025Assigned,batch025AssignmentView,batch025PreAssignmentView} from './football-b025-source-state.mjs';
+import {B025_SLUGS,isBatch025SourceImplemented,isBatch025Assigned,certifiedBatch025,batch025SourceView,batch025AssignmentView,batch025PreAssignmentView} from './football-b025-source-state.mjs';
 import {certifiedBatch024} from './football-b024-source-state.mjs';
 import {validateLedger} from '../data/check-football-authority-official-sources.mjs';
 const read=p=>readFileSync(new URL('../../'+p,import.meta.url),'utf8');
 const rawReg=JSON.parse(read('docs/football-authority/REGISTRY.json'));
-const reg=rawReg;
+assert.ok(isBatch025SourceImplemented(rawReg)||certifiedBatch025(rawReg),'Exact source-only or independently signed certification');
+if(certifiedBatch025(rawReg)){for(const mutate of [r=>{r.schoolRecords.find(x=>x.batch===25).status='IMPLEMENTED'},r=>{r.schoolRecords.find(x=>x.batch===25).actualProductionVerified=false},r=>{r.schoolRecords.find(x=>x.batch===25).technicalBrowserRun=1},r=>{r.batch.slugs[0]=r.batch.slugs[1]},r=>{r.counts.VERIFIED=604},r=>{r.schoolRecords.find(x=>x.batch===25).schoolPhotoReuseRightsAccepted=true},r=>{r.batch.technicalAcceptance.independentZipSha256Matches=false},r=>{r.batch.technicalAcceptance.artifactSha256='0'.repeat(64)},r=>{r.batch.technicalAcceptance.googleSitemapEligible=15}]){const bad=structuredClone(rawReg);mutate(bad);assert.equal(certifiedBatch025(bad),false);assert.equal(batch025PreAssignmentView(bad),bad);}}
+const reg=batch025SourceView(rawReg);
 assert.ok(isBatch025SourceImplemented(reg),'Exact source-only state, no production graduation');
 assert.ok(isBatch025Assigned(batch025AssignmentView(reg)),'Exact assigned roster preserved');
 assert.ok(certifiedBatch024(batch025PreAssignmentView(reg)),'All 580 previous signed certificates retained');
@@ -62,7 +65,7 @@ const countyRoute=read('src/routes/$kind.$slug.lazy.tsx');
 for(const group of groups){const method='getBatch025'+group[0].toUpperCase()+group.slice(1)+'FiveEditorial';const edgeName='BATCH025_'+group.toUpperCase()+'_FIVE_COUNTY_EDGES';assert.ok(server.includes(method+'(canonicalSlug)')&&server.includes(method+'(legacy.featured.slug)'));assert.ok(schoolRoute.includes(edgeName+'.map')&&countyRoute.includes(edgeName+'.filter'));}
 const google=JSON.parse(read('src/data/high-school-football/google-index-eligibility.generated.json'));
 // Keep the original signed policy partition immutable; later promotions are allowed only for individually verified records.
-assert.deepEqual(B025_SLUGS.filter(s=>google.teamIndexableSlugs.includes(s)),["houston-memorial","houston-milby","houston-nimitz","houston-northbrook","houston-sharpstown","houston-spring-woods","houston-strake-jesuit","houston-stratford","houston-waltrip","houston-westside","howe","hubbard","huffman-hargrave","hughes-springs"],'Source-only implementation must not promote any previously staged URL');
+assertHistoricalEligibility(rawReg,B025_SLUGS,["houston-math-sci-and-tech","houston-north-forest","houston-northside","houston-scarborough","houston-sterling","houston-washington","houston-westbury","houston-wheatley","houston-wisdom","houston-worthing","houston-yates"],google.teamIndexableSlugs);
 const productionEvidence=read('scripts/ci/verify-football-b025-production.mjs');
 assert.match(productionEvidence,/const report=\{batch:25,sourceCommit:/,'Chrome artifact must identify Batch025');
 assert.match(productionEvidence,/assert\.equal\(report\.batch,25,/,'Runtime evidence must enforce Batch025 identity');

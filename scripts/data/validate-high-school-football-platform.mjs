@@ -1,4 +1,4 @@
-import { isBatch025Assigned, isBatch025SourceImplemented } from '../ci/football-b025-source-state.mjs';
+import { isBatch025Assigned, isBatch025SourceImplemented, certifiedBatch025 } from '../ci/football-b025-source-state.mjs';
 import { isBatch024Assigned, isBatch024SourceImplemented, certifiedBatch024 } from '../ci/football-b024-source-state.mjs';
 import { isBatch023Assigned, isBatch023SourceImplemented, certifiedBatch023 } from '../ci/football-b023-source-state.mjs';
 import fs from 'node:fs';
@@ -3202,8 +3202,8 @@ for (const cohort of ['first','second','third','fourth','fifth']) {
       if((!isBatch024Assigned(r)&&!isBatch024SourceImplemented(r)&&!certifiedBatch024(r))||!certifiedBatch023(r)||!certifiedBatch022(r)||!certifiedBatch021(r)||!certifiedBatch020(r)||!certifiedBatch019(r)||!certifiedBatch018(r)||!certifiedBatch017(r)||!certifiedBatch016(r)||!certifiedBatch015(r))
         errors.push('Batch024 requires exact canonical assignment, source-implemented roster or signed certification and every signed historical certificate');
     } else if(r.batch.number===25){
-      if((!isBatch025Assigned(r)&&!isBatch025SourceImplemented(r))||!certifiedBatch024(r)||!certifiedBatch023(r)||!certifiedBatch022(r)||!certifiedBatch021(r)||!certifiedBatch020(r)||!certifiedBatch019(r)||!certifiedBatch018(r)||!certifiedBatch017(r)||!certifiedBatch016(r)||!certifiedBatch015(r))
-        errors.push('Batch025 requires exact canonical assignment or source-implemented roster and every signed historical certificate');
+      if((!isBatch025Assigned(r)&&!isBatch025SourceImplemented(r)&&!certifiedBatch025(r))||!certifiedBatch024(r)||!certifiedBatch023(r)||!certifiedBatch022(r)||!certifiedBatch021(r)||!certifiedBatch020(r)||!certifiedBatch019(r)||!certifiedBatch018(r)||!certifiedBatch017(r)||!certifiedBatch016(r)||!certifiedBatch015(r))
+        errors.push('Batch025 requires exact canonical assignment, source-implemented roster or independent signed certification and every signed historical certificate');
     } else if(r.batch.slugs.length!==25 || new Set(r.batch.slugs).size!==25 ||
        r.schoolRecords.filter(x=>x.status==='VERIFIED').length<280 ||
        r.batch.slugs.some(slug=>{
