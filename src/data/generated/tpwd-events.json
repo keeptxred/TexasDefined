@@ -1,55 +1,7 @@
 {
-  "generatedAt": "2026-12-10T01:33:11.705Z",
+  "generatedAt": "2026-12-11T04:28:05.491Z",
   "sourceUrl": "https://tpwd.texas.gov/calendar",
   "events": [
-    {
-      "title": "Afternoon Bayfront Birding (Registration Required)",
-      "startDate": "2026-12-10",
-      "parkKey": "goose-island",
-      "officialUrl": "https://tpwd.texas.gov/calendar/goose-island/volunteer-birding-programs/afternoon-bayfront-birding-registration-required/2026-12-10"
-    },
-    {
-      "title": "Astronomy with Buddy",
-      "startDate": "2026-12-10",
-      "parkKey": "south-llano-river",
-      "officialUrl": "https://tpwd.texas.gov/calendar/south-llano-river/copy5_of_astronomy-with-buddy-1/2026-12-10"
-    },
-    {
-      "title": "Awesome Opossums",
-      "startDate": "2026-12-10",
-      "parkKey": "martin-dies-jr",
-      "officialUrl": "https://tpwd.texas.gov/calendar/martin-dies-jr/awesome-opossums/2026-12-10"
-    },
-    {
-      "title": "Electric Tram Tour",
-      "startDate": "2026-12-10",
-      "parkKey": "estero-llano-grande",
-      "officialUrl": "https://tpwd.texas.gov/calendar/estero-llano-grande/electric-tram-tour/2026-12-10"
-    },
-    {
-      "title": "Homeschool Classes at the Park",
-      "startDate": "2026-12-10",
-      "parkKey": "guadalupe-river",
-      "officialUrl": "https://tpwd.texas.gov/calendar/guadalupe-river/homeschool-classes-at-the-park/2026-12-10"
-    },
-    {
-      "title": "Miles of Stars",
-      "startDate": "2026-12-10",
-      "parkKey": "davis-mountains",
-      "officialUrl": "https://tpwd.texas.gov/calendar/davis-mountains/miles-of-stars/2026-12-10"
-    },
-    {
-      "title": "Scenic Overlook Nature Walk",
-      "startDate": "2026-12-10",
-      "parkKey": "guadalupe-river",
-      "officialUrl": "https://tpwd.texas.gov/calendar/guadalupe-river/scenic-overlook-nature-hike/2026-12-10"
-    },
-    {
-      "title": "The Fantastic Flounder - Online Webinar",
-      "startDate": "2026-12-10",
-      "parkKey": "education",
-      "officialUrl": "https://tpwd.texas.gov/calendar/education/angler-ed/The%20Fantastic%20Flounder%20-%20Online%20Webinar/2026-12-10"
-    },
     {
       "title": "7th Annual Light Up the Park",
       "startDate": "2026-12-11",
@@ -2745,6 +2697,12 @@
       "officialUrl": "https://tpwd.texas.gov/calendar/fort-parker/new-years-eve-sunset-reflections/2026-12-31"
     },
     {
+      "title": "New Year's Midnight Hike (RSVP Required)",
+      "startDate": "2026-12-31",
+      "parkKey": "mother-neff",
+      "officialUrl": "https://tpwd.texas.gov/calendar/mother-neff/new-years-midnight-hike/2026-12-31"
+    },
+    {
       "title": "Stars, Trails, & New Beginnings!",
       "startDate": "2026-12-31",
       "parkKey": "copper-breaks",
@@ -2997,12 +2955,6 @@
       "officialUrl": "https://tpwd.texas.gov/calendar/lake-brownwood/first-day-hike-lakeside/2027-01-01"
     },
     {
-      "title": "First Day Hike - Hackenburg Loop",
-      "startDate": "2027-01-01",
-      "parkKey": "pedernales-falls",
-      "officialUrl": "https://tpwd.texas.gov/calendar/pedernales-falls/first-day-hike-hackenburg-loop/2027-01-01"
-    },
-    {
       "title": "First Day Hike - Madrone-Juniper Ridge Loop",
       "startDate": "2027-01-01",
       "parkKey": "pedernales-falls",
@@ -3027,6 +2979,12 @@
       "officialUrl": "https://tpwd.texas.gov/calendar/post-oak-ridge/first-day-hike-post-oak-ridge/2027-01-01"
     },
     {
+      "title": "First Day Hike - River Loop",
+      "startDate": "2027-01-01",
+      "parkKey": "pedernales-falls",
+      "officialUrl": "https://tpwd.texas.gov/calendar/pedernales-falls/first-day-hike-river-loop/2027-01-01"
+    },
+    {
       "title": "First Day Hike - Self Guided",
       "startDate": "2027-01-01",
       "parkKey": "palo-duro-canyon",
@@ -3037,6 +2995,12 @@
       "startDate": "2027-01-01",
       "parkKey": "lake-brownwood",
       "officialUrl": "https://tpwd.texas.gov/calendar/lake-brownwood/first-day-hike-self-guided/2027-01-01"
+    },
+    {
+      "title": "First Day Hike - Spicewood Springs",
+      "startDate": "2027-01-01",
+      "parkKey": "colorado-bend",
+      "officialUrl": "https://tpwd.texas.gov/calendar/colorado-bend/first-day-hike-or-bike/2027-01-01"
     },
     {
       "title": "First Day Hike - Start it Right!",
@@ -3171,6 +3135,12 @@
       "officialUrl": "https://tpwd.texas.gov/calendar/bentsen-rio-grande-valley/first-day-hike-resaca-vieja-trail-1/2027-01-01"
     },
     {
+      "title": "First Day Hike for Your Health",
+      "startDate": "2027-01-01",
+      "parkKey": "resaca-de-la-palma",
+      "officialUrl": "https://tpwd.texas.gov/calendar/resaca-de-la-palma/first-day-hike-for-your-health/2027-01-01"
+    },
+    {
       "title": "First Day Hike on the Overlook Trail",
       "startDate": "2027-01-01",
       "parkKey": "lake-somerville-state-park-nails-creek-unit",
@@ -3193,6 +3163,12 @@
       "startDate": "2027-01-01",
       "parkKey": "pedernales-falls",
       "officialUrl": "https://tpwd.texas.gov/calendar/pedernales-falls/first-day-hike-through-time/2027-01-01"
+    },
+    {
+      "title": "First Day Hike to Gorman Falls",
+      "startDate": "2027-01-01",
+      "parkKey": "colorado-bend",
+      "officialUrl": "https://tpwd.texas.gov/calendar/colorado-bend/first-day-hike-to-gorman-falls/2027-01-01"
     },
     {
       "title": "First Day Hike to the Taylor Track Site",
@@ -5125,6 +5101,24 @@
       "startDate": "2027-03-09",
       "parkKey": "lockhart",
       "officialUrl": "https://tpwd.texas.gov/calendar/lockhart/expired-homeschool-events/homeschool-insects/2027-03-09"
+    },
+    {
+      "title": "Homeschool Class: Insects",
+      "startDate": "2027-03-10",
+      "parkKey": "lockhart",
+      "officialUrl": "https://tpwd.texas.gov/calendar/lockhart/expired-homeschool-events/copy_of_homeschool-insects/2027-03-10"
+    },
+    {
+      "title": "Homeschool Class: Insects",
+      "startDate": "2027-03-10",
+      "parkKey": "lockhart",
+      "officialUrl": "https://tpwd.texas.gov/calendar/lockhart/expired-homeschool-events/copy2_of_homeschool-insects/2027-03-10"
+    },
+    {
+      "title": "Whooper Walk (Registration Required)",
+      "startDate": "2027-03-10",
+      "parkKey": "goose-island",
+      "officialUrl": "https://tpwd.texas.gov/calendar/goose-island/whooper-walk-registration-required/2027-03-10"
     }
   ]
 }
