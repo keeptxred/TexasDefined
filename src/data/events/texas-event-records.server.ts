@@ -363,21 +363,36 @@ export function loadTexasEventRecordsServer(): TexasEventRecord[] {
   // These short-lived factual links never create thin standalone event routes.
   const knownActivities = new Set(records.map(record =>
     `${eventIdentity(record.title, record.city)}:${record.startDate}:${record.venueId ?? ""}`));
+  const officialParkCoverage = new Map<string, TexasEventRecord[]>();
+  const rememberOfficialParkCoverage = (record: TexasEventRecord) => {
+    if (!(record.sourceName === "Texas Parks and Wildlife Department"
+      && record.officialEventUrl.startsWith("https://tpwd.texas.gov/calendar/"))) return;
+    const prefix = record.officialEventUrl.replace(/\/$/, "") + "/";
+    const matches = officialParkCoverage.get(prefix);
+    if (matches) matches.push(record);
+    else officialParkCoverage.set(prefix, [record]);
+  };
+  records.forEach(rememberOfficialParkCoverage);
   for (const activity of loadTpwdEventRecordsServer()) {
     const key = `${eventIdentity(activity.title, activity.city)}:${activity.startDate}:${activity.venueId ?? ""}`;
-    // The TPWD crawler may later discover a date already covered by an
-    // organizer-verified multi-day community holiday record. A dated park
-    // calendar entry must not appear twice merely because the TPWD feed URL
-    // adds a /YYYY-MM-DD suffix to the same original event detail URL.
-    const alreadyCoveredByOfficialPark = records.some((record) =>
-      record.sourceName === "Texas Parks and Wildlife Department"
-      && record.officialEventUrl.startsWith("https://tpwd.texas.gov/calendar/")
-      && activity.officialEventUrl.startsWith(record.officialEventUrl.replace(/\/$/, "") + "/")
-      && record.startDate <= activity.startDate
-      && (record.endDate ?? record.startDate) >= activity.startDate);
-    if (knownActivities.has(key) || alreadyCoveredByOfficialPark) continue;
+    if (knownActivities.has(key)) continue;
+    // Preserve the exact previous URL-prefix and inclusive date predicate,
+    // including activities admitted earlier in this loop. Index by slash
+    // boundaries instead of rescanning the whole statewide record array.
+    const activityUrl = activity.officialEventUrl;
+    let alreadyCoveredByOfficialPark = false;
+    for (let slash = activityUrl.indexOf("/"); slash !== -1; slash = activityUrl.indexOf("/", slash + 1)) {
+      const candidates = officialParkCoverage.get(activityUrl.slice(0, slash + 1));
+      if (candidates?.some((record) => record.startDate <= activity.startDate
+        && (record.endDate ?? record.startDate) >= activity.startDate)) {
+        alreadyCoveredByOfficialPark = true;
+        break;
+      }
+    }
+    if (alreadyCoveredByOfficialPark) continue;
     records.push(activity);
     knownActivities.add(key);
+    rememberOfficialParkCoverage(activity);
   }
 
   // Preserve the reviewed editorial record when Ticketmaster has the same event,
