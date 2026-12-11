@@ -79,6 +79,7 @@
       "khs.fortbendisd.gov",
       "lamar.houstonisd.org",
       "lantana.hcasaints.org",
+      "ldbell.hebisd.edu",
       "madison.houstonisd.org",
       "mhs.fortbendisd.gov",
       "milby.houstonisd.org",
@@ -238,6 +239,7 @@
       "www.hermleigh.esc14.net",
       "www.hfisd.net",
       "www.hico-isd.net",
+      "www.hipponation.org",
       "www.hisd.com",
       "www.hisdbrahmas.org",
       "www.hitchcockisd.org",
@@ -252,6 +254,8 @@
       "www.hubbardisd.com",
       "www.huffmanisd.net",
       "www.humbleisd.net",
+      "www.huntingtonisd.com",
+      "www.huntsville-isd.org",
       "www.jacketnationathletics.com",
       "www.lantana.hcasaints.org",
       "www.navarroisd.us",
@@ -2129,6 +2133,41 @@
     {
       "slug": "humble-kingwood-park",
       "url": "https://www.humbleisd.net/o/kphs/",
+      "reviewAfter": "2027-03-11",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "humble-summer-creek",
+      "url": "https://www.humbleisd.net/o/schs/page/football/",
+      "reviewAfter": "2027-03-11",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "huntington",
+      "url": "https://www.huntingtonisd.com/departments/Athletics/schedules",
+      "reviewAfter": "2027-03-11",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "huntsville",
+      "url": "https://www.huntsville-isd.org/page/huntsville-isd-stadium",
+      "reviewAfter": "2027-03-11",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "hurst-bell",
+      "url": "https://ldbell.hebisd.edu/activities/sports-teams",
+      "reviewAfter": "2027-03-11",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "hutto",
+      "url": "https://www.hipponation.org/bond2023/rezoning",
       "reviewAfter": "2027-03-11",
       "contentFingerprint": null,
       "lastObservedAt": null
