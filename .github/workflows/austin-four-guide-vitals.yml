@@ -14,6 +14,7 @@ on:
       - '.github/workflows/austin-four-guide-vitals.yml'
 permissions:
   contents: read
+  actions: read
 jobs:
   vitals:
     if: github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main')
@@ -26,19 +27,33 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Download exact protected release change plan
+        if: github.event_name == 'workflow_run'
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          name: production-change-plan-${{ github.event.workflow_run.id }}
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ github.token }}
+          path: .artifacts/acceptance-change-plan
+      - name: Scope expensive live acceptance conservatively
+        id: acceptance_scope
+        env:
+          DEPLOYED_SHA: ${{ github.event.workflow_run.head_sha || github.sha }}
+        run: node scripts/ci/scope-repeated-content-acceptance.mjs .artifacts/acceptance-change-plan/production-change-plan.json
       - name: Test exact URL identity and metric interpretation
         run: |
           node scripts/ci/audit-austin-four-guide-vitals.mjs --self-test
           node scripts/ci/audit-austin-four-lighthouse-local.mjs --self-test
       - name: Measure exact URL PageSpeed and field evidence
-        if: github.event_name != 'pull_request'
+        if: github.event_name != 'pull_request' && steps.acceptance_scope.outputs.run == 'true'
         id: psi
         continue-on-error: true
         env:
           PAGESPEED_API_KEY: ${{ secrets.PAGESPEED_API_KEY }}
         run: node scripts/ci/audit-austin-four-guide-vitals.mjs
       - name: Prepare independent local Lighthouse
-        if: github.event_name != 'pull_request'
+        if: github.event_name != 'pull_request' && steps.acceptance_scope.outputs.run == 'true'
         run: |
           set -euo pipefail
           npm install --prefix /tmp/texasdefined-austin-four-lighthouse --no-save --no-package-lock --ignore-scripts lighthouse@13.6.0
@@ -46,12 +61,12 @@ jobs:
           test -n "$CHROME_BIN"
           echo "CHROME_BIN=$CHROME_BIN" >> "$GITHUB_ENV"
       - name: Measure eight mobile and desktop Lighthouse cases
-        if: github.event_name != 'pull_request'
+        if: github.event_name != 'pull_request' && steps.acceptance_scope.outputs.run == 'true'
         id: local
         continue-on-error: true
         run: node scripts/ci/audit-austin-four-lighthouse-local.mjs
       - name: Preserve exact URL measurements and unavailable data
-        if: always() && github.event_name != 'pull_request'
+        if: always() && github.event_name != 'pull_request' && steps.acceptance_scope.outputs.run == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: austin-four-vitals-${{ github.run_id }}
