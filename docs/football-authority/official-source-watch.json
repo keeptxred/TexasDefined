@@ -229,6 +229,7 @@
       "www.hawkinsisd.org",
       "www.hawley.esc14.net",
       "www.hcisd.org",
+      "www.hdisd.net",
       "www.hearneisd.com",
       "www.hemphillisd.net",
       "www.hempsteadisd.org",
@@ -250,6 +251,7 @@
       "www.hsisd.net",
       "www.hubbardisd.com",
       "www.huffmanisd.net",
+      "www.humbleisd.net",
       "www.jacketnationathletics.com",
       "www.lantana.hcasaints.org",
       "www.navarroisd.us",
@@ -2093,6 +2095,41 @@
       "slug": "hughes-springs",
       "url": "https://www.hsisd.net/page/Athletics",
       "reviewAfter": "2027-03-10",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "hull-daisetta",
+      "url": "https://www.hdisd.net/34664_1",
+      "reviewAfter": "2027-03-11",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "humble",
+      "url": "https://www.humbleisd.net/page/athletics",
+      "reviewAfter": "2027-03-11",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "humble-atascocita",
+      "url": "https://www.humbleisd.net/o/ahs/page/ticket-information/",
+      "reviewAfter": "2027-03-11",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "humble-kingwood",
+      "url": "https://www.humbleisd.net/o/khs/page/football",
+      "reviewAfter": "2027-03-11",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "humble-kingwood-park",
+      "url": "https://www.humbleisd.net/o/kphs/",
+      "reviewAfter": "2027-03-11",
       "contentFingerprint": null,
       "lastObservedAt": null
     }

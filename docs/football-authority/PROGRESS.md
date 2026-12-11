@@ -1,3 +1,7 @@
+## 2026-12-11 — Batch026 first-five source guides proposed
+
+Assignment PR [#8151](https://github.com/keeptxred/TexasDefined/pull/8151) merged `cece349f3f5afe3e145c4a4ec632a831ec3f5c12`. First five individually authored: Hull-Daisetta (1979 title and September 2026 varsity cancellation, not permanent closure), Humble (Charles Street to Turner history), Atascocita (Coats transition), Kingwood (Williams transition), Kingwood Park (distinct Division II alignment). Five school dossiers, county reciprocity, source watch and exact cohort contract proposed. Live baseline text reviewed for four Humble ISD pages; Hull-Daisetta retrieval was inconclusive. No rights-cleared school photos or current complete scores claimed. Registry unchanged at 605 VERIFIED / 0 IMPLEMENTED / 687 NOT_REVIEWED. Next: protected first-five merge; individually research Summer Creek, Huntington, Huntsville, Hurst Bell, Hutto; all 25 signed production and independent ZIP audit required.
+
 ## 2026-12-11 — Batch026 exact 25-school assignment proposed
 
 Batch025 protected graduation [#8143](https://github.com/keeptxred/TexasDefined/pull/8143) is merged; main records 605 VERIFIED / 0 IMPLEMENTED / 687 NOT_REVIEWED. Reserve exact 25, Hull-Daisetta through Itasca, without changing any historical certification. [Intake](BATCH026-INTAKE.md). Next: protected assignment, five individual source cohorts, then signed Chrome and independent artifact audit. No new certification or indexing claims.
