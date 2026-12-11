@@ -25,7 +25,9 @@ for(const p of pages)for(const base of [origin,'https://texasdefined-site.freddy
   const canon=[...html.matchAll(/<link\b[^>]*rel=["']canonical["'][^>]*>/gi)];
   test(rec,'one canonical targeting public URL',canon.length===1&&canon[0][0].includes(origin+p.path),canon.map(x=>x[0]).join(' '));
   test(rec,'robots permits indexing',!/<meta\b[^>]*name=["']robots["'][^>]*noindex/i.test(html));
-  test(rec,'topic heading in SSR',p.heading.test((html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i)||[])[1]||''));
+  const rawHeading=(html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i)||[])[1]||'';
+  const headingText=rawHeading.replace(/<!--[\s\S]*?-->/g,'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim();
+  test(rec,'topic heading in SSR',p.heading.test(headingText),rawHeading);
  }catch(e){test(rec,'request completed',false,e.message)}
 }
 const browser=await chromium.launch({executablePath:'/usr/bin/google-chrome',headless:true,args:['--no-sandbox','--disable-dev-shm-usage']});
@@ -38,7 +40,13 @@ try{
    const r=await page.goto(origin+p.path,{waitUntil:'domcontentloaded',timeout:55000});
    test(rec,'HTTP 200',r?.status()===200,r?.status());
    await page.waitForFunction(markers=>{const main=document.querySelector('main');const ready=main&&document.querySelectorAll('main').length===1&&markers.every(m=>main.innerText.includes(m));if(!ready){delete window.__soft404Ready;return false}window.__soft404Ready??=performance.now();return performance.now()-window.__soft404Ready>=1500},p.markers,{timeout:45000});
-   const d=await page.evaluate(()=>({width:innerWidth,scrollWidth:document.documentElement.scrollWidth,headings:[...document.querySelectorAll('h1')].map(x=>x.innerText),main:document.querySelectorAll('main').length,title:document.title,description:document.querySelector('meta[name="description"]')?.content||'',canon:document.querySelector('link[rel="canonical"]')?.href,robots:[...document.querySelectorAll('meta[name="robots"]')].map(x=>x.content).join(' '),links:[...document.querySelectorAll('main a[href]')].map(x=>x.getAttribute('href')),hero:[...document.querySelectorAll('main img')].slice(0,1).map(x=>({alt:x.alt,loaded:x.complete&&x.naturalWidth>0})),words:document.querySelector('main')?.innerText.trim().split(/\s+/).length||0}));
+   // Content stability alone does not establish that the asynchronous lead image
+   // has finished loading. Wait for its actual completion, preserving a failure
+   // if the browser never receives usable image bytes.
+   if(p.path.startsWith('/article/')){
+    try{await page.waitForFunction(()=>{const img=document.querySelector('main img');return img?.complete&&img.naturalWidth>0},null,{timeout:20000})}catch{}
+   }
+   const d=await page.evaluate(()=>({width:innerWidth,scrollWidth:document.documentElement.scrollWidth,headings:[...document.querySelectorAll('h1')].map(x=>x.innerText),main:document.querySelectorAll('main').length,title:document.title,description:document.querySelector('meta[name="description"]')?.content||'',canon:document.querySelector('link[rel="canonical"]')?.href,robots:[...document.querySelectorAll('meta[name="robots"]')].map(x=>x.content).join(' '),links:[...document.querySelectorAll('main a[href]')].map(x=>x.getAttribute('href')),hero:[...document.querySelectorAll('main img')].slice(0,1).map(x=>({alt:x.alt,loaded:x.complete&&x.naturalWidth>0,src:x.currentSrc,complete:x.complete,naturalWidth:x.naturalWidth})),words:document.querySelector('main')?.innerText.trim().split(/\s+/).length||0}));
    test(rec,'no horizontal overflow',d.scrollWidth<=d.width+2,d.scrollWidth+'/'+d.width);
    test(rec,'one topic H1',d.headings.length===1&&p.heading.test(d.headings[0]),d.headings);
    test(rec,'one main landmark',d.main===1,d.main);
