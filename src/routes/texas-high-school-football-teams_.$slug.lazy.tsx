@@ -802,7 +802,7 @@ function Page() {
 
       {district21Team && <District21TeamSeason schoolName={schoolName} />}
 
-      {program && !district21Team && (editorial?.season || slug === 'frisco-lone-star' || !editorial?.notice) && <section id="football-current-season" className="scroll-mt-24 grid gap-8 border-b border-border py-8 sm:py-10 lg:grid-cols-[15rem_1fr]">
+      {(program || (slug === 'all-saints-fort-worth' && editorial?.season)) && !district21Team && (editorial?.season || slug === 'frisco-lone-star' || !editorial?.notice) && <section id="football-current-season" className="scroll-mt-24 grid gap-8 border-b border-border py-8 sm:py-10 lg:grid-cols-[15rem_1fr]">
         <div>
           <p className="eyebrow text-primary">Current season</p>
           <h2 className="mt-2 font-display text-3xl">{editorial?.season ? '2026 results & schedule' : slug === 'frisco-lone-star' ? 'Official 2026 schedule & game-day resources' : 'Official schedule and result links'}</h2>
@@ -851,11 +851,11 @@ function Page() {
             ? 'Frisco ISD publishes the official 2026 district-wide varsity football schedule linked below. Confirm your game, kickoff and shared venue with the school. Automated scores, win–loss records and standings are intentionally deferred and are not inferred here.'
             : 'TexasDefined does not publish an unverified team-specific schedule. Use UIL’s Texas Scoreboard and the school’s official athletics source for current dates and results; the UIL feed is submission-based, and it is not an official district-standings table.'}</p>}
           <div className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm font-semibold">
-            <a href="https://www.uiltexas.org/maxpreps/" target="_blank" rel="noreferrer noopener" className="text-primary underline underline-offset-4">UIL Texas Scoreboard gateway ↗</a>
+            {program ? <a href="https://www.uiltexas.org/maxpreps/" target="_blank" rel="noreferrer noopener" className="text-primary underline underline-offset-4">UIL Texas Scoreboard gateway ↗</a> : associationSourceUrl ? <a href={associationSourceUrl} target="_blank" rel="noreferrer noopener" className="text-primary underline underline-offset-4">Official private-school association football source ↗</a> : null}
             {editorial?.schedule && <a href={editorial.schedule.sourceUrl} target="_blank" rel="noreferrer noopener" className="text-primary underline underline-offset-4">{editorial.schedule.label} ↗</a>}
-            {program.schoolWebsite && <a href={program.schoolWebsite} target="_blank" rel="noreferrer noopener" className="text-primary underline underline-offset-4">Official school athletics / website ↗</a>}
+            {program?.schoolWebsite && <a href={program.schoolWebsite} target="_blank" rel="noreferrer noopener" className="text-primary underline underline-offset-4">Official school athletics / website ↗</a>}
             <a href="/article/texas-high-school-football-scores-schedules" className="text-primary underline underline-offset-4">How to verify scores, schedules & standings →</a>
-            <a href="/article/texas-high-school-football-2026-season-calendar" className="text-primary underline underline-offset-4">2026 UIL season calendar →</a>
+            {program && <a href="/article/texas-high-school-football-2026-season-calendar" className="text-primary underline underline-offset-4">2026 UIL season calendar →</a>}
           </div>
         </div>
       </section>}

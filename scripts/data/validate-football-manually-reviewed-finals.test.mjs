@@ -1073,3 +1073,18 @@ test('All Saints exact manually reviewed fixture dates use ISO in the authored s
  for(const r of reviewedRows){const game=school.season.games.find(g=>g.date===r.date);assert.equal(game.opponent,r.opponent);assert.equal(game.result,undefined);assert.ok(game.district);}
  assert.deepEqual(reviewedRows.map(r=>[r.date,r.pointsFor,r.pointsAgainst]),[['2026-10-23',70,39],['2026-10-16',45,7],['2026-10-09',56,13]]);
 });
+
+
+test('All Saints private TAPPS profile can render the dated score table without a UIL program',()=>{
+ const route=readFileSync(join(ROOT,'src/routes/texas-high-school-football-teams_.$slug.lazy.tsx'),'utf8');
+ const start=route.indexOf("{(program || (slug === 'all-saints-fort-worth' && editorial?.season)) && !district21Team");
+ assert.ok(start>=0,'The private source-verified season must not be excluded by the UIL object gate');
+ const section=route.slice(start,route.indexOf('\n      </section>}',start));
+ assert.ok(section.includes('editorial.season.games.map((game)'));
+ assert.ok(section.includes('dateTime={footballFixtureCalendarDate(game.date) ?? undefined}'));
+ assert.ok(section.includes('game.result'));
+ assert.ok(section.includes('program?.schoolWebsite'));
+ assert.ok(section.includes('{program ? <a href="https://www.uiltexas.org/maxpreps/"'));
+ assert.ok(section.includes('Official private-school association football source'));
+ assert.ok(section.includes('{program && <a href="/article/texas-high-school-football-2026-season-calendar"'));
+});
