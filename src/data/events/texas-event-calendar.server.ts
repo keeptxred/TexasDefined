@@ -53,13 +53,15 @@ function validDate(value: string) {
   return /^\d{4}-\d{2}-\d{2}$/.test(value);
 }
 
+const texasTodayIsoFormatter = new Intl.DateTimeFormat("en-US", {
+  timeZone: "America/Chicago",
+  year: "numeric",
+  month: "2-digit",
+  day: "2-digit",
+});
+
 function texasTodayIso(now = new Date()) {
-  const parts = new Intl.DateTimeFormat("en-US", {
-    timeZone: "America/Chicago",
-    year: "numeric",
-    month: "2-digit",
-    day: "2-digit",
-  }).formatToParts(now);
+  const parts = texasTodayIsoFormatter.formatToParts(now);
   const get = (type: "year" | "month" | "day") => parts.find((part) => part.type === type)?.value ?? "00";
   return `${get("year")}-${get("month")}-${get("day")}`;
 }
@@ -83,6 +85,39 @@ function calendarDays(monthKey: string) {
   return Array.from({ length: 42 }, (_, index) => new Date(start.getTime() + index * 86400000).toISOString().slice(0, 10));
 }
 
+// Count each occurrence across the visible 42-day grid without scanning the
+// entire matching inventory once for every day. Use the original predicate
+// if a boundary-year grid is not in lexical order.
+function calendarOccurrenceCounts(days: readonly string[], records: readonly TexasEventRecord[]) {
+  if (days.some((day, index) => index > 0 && day < days[index - 1])) {
+    return days.map((day) => records.filter((event) => event.startDate <= day && (event.endDate ?? event.startDate) >= day).length);
+  }
+  const difference = new Int32Array(days.length + 1);
+  function boundary(value: string, inclusive: boolean) {
+    let left = 0;
+    let right = days.length;
+    while (left < right) {
+      const mid = (left + right) >>> 1;
+      if (days[mid] < value || (inclusive && days[mid] === value)) left = mid + 1;
+      else right = mid;
+    }
+    return left;
+  }
+  for (const event of records) {
+    const start = event.startDate;
+    const end = event.endDate ?? start;
+    if (start > end || end < days[0] || start > days[days.length - 1]) continue;
+    const first = boundary(start, false);
+    const afterLast = boundary(end, true);
+    if (first < afterLast) {
+      difference[first]++;
+      difference[afterLast]--;
+    }
+  }
+  let count = 0;
+  return days.map((_, index) => count += difference[index]);
+}
+
 function calendarHref(search: GlobalEventCalendarSearch, dates: { start: string; end: string }) {
   const params = new URLSearchParams();
   const values = {
@@ -97,30 +132,36 @@ function calendarHref(search: GlobalEventCalendarSearch, dates: { start: string;
   return `/events${query ? `?${query}` : ""}#calendar`;
 }
 
+const formatDayFormatter = new Intl.DateTimeFormat("en-US", {
+  month: "long",
+  day: "numeric",
+  year: "numeric",
+  timeZone: "UTC",
+});
+
 function formatDay(value: string) {
-  return new Intl.DateTimeFormat("en-US", {
-    month: "long",
-    day: "numeric",
-    year: "numeric",
-    timeZone: "UTC",
-  }).format(new Date(`${value}T12:00:00Z`));
+  return formatDayFormatter.format(new Date(`${value}T12:00:00Z`));
 }
+
+const formatShortDayFormatter = new Intl.DateTimeFormat("en-US", {
+  month: "short",
+  day: "numeric",
+  year: "numeric",
+  timeZone: "UTC",
+});
 
 function formatShortDay(value: string) {
-  return new Intl.DateTimeFormat("en-US", {
-    month: "short",
-    day: "numeric",
-    year: "numeric",
-    timeZone: "UTC",
-  }).format(new Date(`${value}T12:00:00Z`));
+  return formatShortDayFormatter.format(new Date(`${value}T12:00:00Z`));
 }
 
+const formatMonthFormatter = new Intl.DateTimeFormat("en-US", {
+  month: "long",
+  year: "numeric",
+  timeZone: "UTC",
+});
+
 function formatMonth(value: string) {
-  return new Intl.DateTimeFormat("en-US", {
-    month: "long",
-    year: "numeric",
-    timeZone: "UTC",
-  }).format(new Date(`${value}-01T12:00:00Z`));
+  return formatMonthFormatter.format(new Date(`${value}-01T12:00:00Z`));
 }
 
 // Internal event records may store HH:mm:ss. Never expose raw SQL time strings
@@ -207,6 +248,8 @@ export function buildGlobalEventCalendarServer(
   }
   const monthKey = validDate(search.start) ? search.start.slice(0, 7) : today.slice(0, 7);
   const { start: monthStart, end: monthEnd } = monthBounds(monthKey);
+  const monthDays = calendarDays(monthKey);
+  const dayCounts = calendarOccurrenceCounts(monthDays, contextMatches);
   const nextEvent = contextMatches.find((event) => (event.endDate ?? event.startDate) >= today);
   const categories = [...new Set(records.map((event) => event.category))].sort();
   const cityOptions = [...new Set(records.map((event) => event.city).filter(Boolean))].sort();
@@ -242,8 +285,8 @@ export function buildGlobalEventCalendarServer(
     cityOptions,
     countyOptions,
     venueOptions,
-    calendarDays: calendarDays(monthKey).map((day) => {
-      const count = contextMatches.filter((event) => event.startDate <= day && (event.endDate ?? event.startDate) >= day).length;
+    calendarDays: monthDays.map((day, index) => {
+      const count = dayCounts[index];
       return {
         date: day,
         dayNumber: Number(day.slice(8)),

@@ -8,6 +8,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+  actions: read
   statuses: read
 concurrency:
   group: fishing-13-production-${{ github.event_name }}
@@ -31,20 +32,38 @@ jobs:
         run: |
           state="$(gh api "repos/$GITHUB_REPOSITORY/commits/$AUDIT_SHA/status" --jq '[.statuses[] | select(.context == "texasdefined-production")][0].state // "missing"')"
           test "$state" = success || { echo "::error::Cannot verify unpublished source $AUDIT_SHA ($state)."; exit 1; }
+      - name: Download exact protected release change plan
+        if: github.event_name == 'workflow_run'
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          name: production-change-plan-${{ github.event.workflow_run.id }}
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ github.token }}
+          path: .artifacts/acceptance-change-plan
+      - name: Scope expensive live acceptance conservatively
+        id: acceptance_scope
+        env:
+          DEPLOYED_SHA: ${{ github.event.workflow_run.head_sha || github.sha }}
+        run: node scripts/ci/scope-repeated-content-acceptance.mjs .artifacts/acceptance-change-plan/production-change-plan.json
       - name: Verify all thirteen public HTML routes and editorial content
+        if: steps.acceptance_scope.outputs.run == 'true'
         run: node scripts/ci/verify-fishing-thirteen-production.mjs
       - name: Verify all 42 live editorial-similarity pairs and canonical links
+        if: steps.acceptance_scope.outputs.run == 'true'
         run: node scripts/ci/verify-42-page-pairs-production.mjs
       - name: Install isolated Chrome driver
+        if: steps.acceptance_scope.outputs.run == 'true'
         run: |
           CHROME_BIN="$(command -v google-chrome || command -v chromium || command -v chromium-browser)"
           test -n "$CHROME_BIN"
           echo "CHROME_BIN=$CHROME_BIN" >> "$GITHUB_ENV"
           npm install --prefix /tmp/texasdefined-fishing-13-qa --no-save --no-package-lock --ignore-scripts playwright-core@1.56.1
       - name: Verify real mobile rendering and complete lake-list interactions
+        if: steps.acceptance_scope.outputs.run == 'true'
         run: node scripts/ci/verify-fishing-thirteen-mobile.mjs
       - name: Keep mobile diagnostics
-        if: always()
+        if: always() && steps.acceptance_scope.outputs.run == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: fishing-thirteen-mobile-${{ github.run_id }}

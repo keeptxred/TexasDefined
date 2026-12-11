@@ -36,13 +36,15 @@ import {
   type TexasEventTicketingMetadata,
 } from "./texas-event-record";
 
+const texasTodayIsoFormatter = new Intl.DateTimeFormat("en-US", {
+  timeZone: "America/Chicago",
+  year: "numeric",
+  month: "2-digit",
+  day: "2-digit",
+});
+
 function texasTodayIso(now = new Date()) {
-  const parts = new Intl.DateTimeFormat("en-US", {
-    timeZone: "America/Chicago",
-    year: "numeric",
-    month: "2-digit",
-    day: "2-digit",
-  }).formatToParts(now);
+  const parts = texasTodayIsoFormatter.formatToParts(now);
   const value = (type: "year" | "month" | "day") => parts.find((part) => part.type === type)?.value ?? "00";
   return `${value("year")}-${value("month")}-${value("day")}`;
 }
