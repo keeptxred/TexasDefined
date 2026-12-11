@@ -88,7 +88,7 @@ test('every District 21 school profile receives its own opponent-linked, source-
   assert.ok(teamPage.includes('{editorial?.notice && <aside'), 'preserve separate sourced notices');
   assert.ok(teamPage.includes('{editorial?.overview?.length ? <section'), 'preserve independently researched school profile detail');
   assert.ok(teamPage.includes('<District21TeamSeason schoolName={schoolName} />'), 'route integration');
-  assert.ok(teamPage.includes('program && !district21Team &&'), 'avoid duplicated current-season tables');
+  assert.ok(teamPage.includes("(program || (slug === 'all-saints-fort-worth' && editorial?.season)) && !district21Team &&"), 'avoid duplicated current-season tables while keeping the separately sourced private All Saints season');
   for (const name of known) assert.ok(teamSeason.includes(`'${name}':`), `missing team: ${name}`);
   assert.equal([...teamSeason.matchAll(/: 'fort-bend-|: 'houston-strake-jesuit'/g)].length, 8, 'eight unique canonical team slugs');
   for (const marker of [
