@@ -7,6 +7,7 @@ import viteReact from "@vitejs/plugin-react";
 import { defineConfig, type Plugin } from "vite";
 import tsConfigPaths from "vite-tsconfig-paths";
 import "./scripts/assets/materialize-generated-images.mjs";
+import { bingExcludedFootballSitemapEntries } from "./src/data/high-school-football/football-sitemap.server";
 
 // Diagnostic only: surfaces which source modules are actually retained in the main client chunk.
 // Does not alter code splitting, bundle budgets, emitted assets or mandatory gates.
@@ -51,10 +52,36 @@ function governedDiscoverAssetsPlugin(): Plugin {
   };
 }
 
+// Generate only this immutable, release-governed XML feed at build time.
+// Keep HTTP routing and host/SEO policy in the Worker; the public Google
+// sitemap and freshness-sensitive Explore sitemap are deliberately unchanged.
+function buildBingFootballSitemap(): Plugin {
+  const publicId = "virtual:td-bing-football-sitemap";
+  const resolvedId = "\0" + publicId;
+  return {
+    name: "texasdefined-build-bing-football-sitemap",
+    resolveId(id) {
+      if (id === publicId) return resolvedId;
+    },
+    load(id) {
+      if (id !== resolvedId) return;
+      const { paths } = bingExcludedFootballSitemapEntries();
+      const origin = "https://texasdefined.com";
+      const escapeXml = (value: string) => value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+      const xml = '<?xml version="1.0" encoding="UTF-8"?>\n' +
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+        paths.map((path) => `  <url><loc>${escapeXml(origin + path)}</loc></url>`).join('\n') +
+        '\n</urlset>\n';
+      return "export const xml = " + JSON.stringify(xml) + ";";
+    },
+  };
+}
+
 // Cloudflare Builds production smoke marker: safe no-op source change.
 export default defineConfig({
   plugins: [
     governedDiscoverAssetsPlugin(),
+    buildBingFootballSitemap(),
     reportClientMainModuleWeights(),
     cloudflare({ viteEnvironment: { name: "ssr" } }),
     tanstackStart({
