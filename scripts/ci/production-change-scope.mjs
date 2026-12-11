@@ -223,6 +223,23 @@ export function buildChangePlan({ changedFiles, sources = {}, baseline = null, h
     candidates.add('/corporate-events');
   }
 
+  // Verify the exact two GSC soft-404 recovery targets and Knox reciprocal link,
+  // rather than relying on a generic representative property-tax route.
+  const soft404RecoveryPages = new Set();
+  if (changedFiles.some(path => path === 'src/components/property/TaxingUnitRatePage.tsx'
+    || path === 'src/routes/property-tax.taxing-unit.$unit.tsx'
+    || path === 'src/routes/property-tax.county.$county.tsx')) {
+    for (const page of ['/property-tax/taxing-unit/knox-county', '/property-tax/county/knox']) {
+      candidates.add(page);
+      soft404RecoveryPages.add(page);
+    }
+    expectedHrefsByPage['/property-tax/taxing-unit/knox-county'] = ['/property-tax/county/knox'];
+    expectedHrefsByPage['/property-tax/county/knox'] = ['/property-tax/taxing-unit/knox-county'];
+  }
+  if (changedFiles.includes('src/data/fixtures/texas-cultural-regions-explained.ts')) {
+    soft404RecoveryPages.add('/article/texas-cultural-regions-explained');
+  }
+
   // The Texas icons landing route is lazy and does not carry a createFileRoute
   // declaration in its changed file. Verify both ends of its new cultural
   // answer/discovery links on the exact deployed Worker, not only generic health.
@@ -712,7 +729,7 @@ export function buildChangePlan({ changedFiles, sources = {}, baseline = null, h
   const boundedEventAuthorityPages = new Set([...eventAuthorityPages].slice(0, 8));
   const allPaths = [...candidates].sort();
   // A deploy smoke is explicitly a bounded sample, never a full-content certification.
-  const selectedPaths = [...new Set([...REPRESENTATIVE_PATHS.filter(p => candidates.has(p)), ...alvinAuthorityPages, ...texasCultureAuthorityPages, ...huntingAuthorityPages, ...corporateEventPages, ...battleshipVisitorPages, ...fredericksburgSitemapPaths, ...magoffinHomePages, ...moodyGardensPages, ...davisHillPages, ...imageRightsPages, ...texasDataPages, ...mardiGrasHubPages, ...katyFootballPages, ...loneStarFootballPages, ...boundedEventAuthorityPages, ...allPaths])].slice(0, PAGE_BUDGET - redirectChecks.length);
+  const selectedPaths = [...new Set([...REPRESENTATIVE_PATHS.filter(p => candidates.has(p)), ...soft404RecoveryPages, ...alvinAuthorityPages, ...texasCultureAuthorityPages, ...huntingAuthorityPages, ...corporateEventPages, ...battleshipVisitorPages, ...fredericksburgSitemapPaths, ...magoffinHomePages, ...moodyGardensPages, ...davisHillPages, ...imageRightsPages, ...texasDataPages, ...mardiGrasHubPages, ...katyFootballPages, ...loneStarFootballPages, ...boundedEventAuthorityPages, ...allPaths])].slice(0, PAGE_BUDGET - redirectChecks.length);
   const selectedExpectedHrefs = Object.fromEntries(selectedPaths.filter(p => expectedHrefsByPage[p]).map(p => [p, expectedHrefsByPage[p]]));
   const candidateCount = allPaths.length + redirectChecks.length;
   return { baseline, head, changedFiles, shared, selectedPaths, expectedHrefsByPage: selectedExpectedHrefs,
