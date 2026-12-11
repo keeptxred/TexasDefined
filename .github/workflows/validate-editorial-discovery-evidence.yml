@@ -1,0 +1,45 @@
+name: Validate editorial discovery evidence
+on:
+  pull_request:
+    paths:
+      - 'scripts/data/attraction-discovery-evidence*'
+      - 'scripts/data/weekly-viator-attraction-discovery.mjs'
+      - '.github/workflows/weekly-viator-attraction-discovery.yml'
+      - '.github/workflows/validate-editorial-discovery-evidence.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  evidence:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node --test scripts/data/attraction-discovery-evidence.test.mjs
+      - name: Retrieve previous successful main snapshot for read-only replay
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          prior=$(gh run list --workflow weekly-viator-attraction-discovery.yml --branch main --status success --limit 1 --json databaseId --jq '.[0].databaseId')
+          [[ "$prior" =~ ^[0-9]+$ ]]
+          mkdir -p .artifacts/previous
+          gh run download "$prior" --name "viator-attractions-internal-review-$prior" --dir .artifacts/previous
+      - name: Verify live source-only discovery and sitemap evidence
+        run: |
+          node --experimental-strip-types scripts/data/weekly-viator-attraction-discovery.mjs
+          node --input-type=module - <<'JS'
+          import assert from 'node:assert/strict';
+          import fs from 'node:fs';
+          const r=JSON.parse(fs.readFileSync('.artifacts/viator-attraction-review.json','utf8'));
+          const s=r.inventorySummary;
+          assert.equal(r.failures.length,0);
+          assert.equal(r.sitemapCoverage.status,'complete');
+          assert.equal(s.comparison,'comparable-bounded-snapshots');
+          assert.equal(s.references,s.uniqueReferences+s.repeatedReferences);
+          assert.equal(s.uniqueReferences,s.newlyObserved+s.previouslyObserved);
+          assert.ok(r.markets.every(m=>m.candidates.every(c=>c.eligibleForAutoPublication===false&&Array.isArray(c.possibleExistingPaths))));
+          console.log(JSON.stringify({sitemap:r.sitemapCoverage,summary:s}));
+          JS
