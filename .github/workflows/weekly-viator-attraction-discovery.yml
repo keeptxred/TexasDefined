@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: read
+  actions: read
   issues: write
 
 jobs:
@@ -18,6 +19,22 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Test discovery evidence rules
+        run: node --test scripts/data/attraction-discovery-evidence.test.mjs
+      - name: Retrieve previous successful main-branch research snapshot
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p .artifacts/previous
+          prior=$(gh run list --workflow weekly-viator-attraction-discovery.yml --branch main --status success --limit 1 --json databaseId --jq '.[0].databaseId' 2>/dev/null) || prior=""
+          if [[ "$prior" =~ ^[0-9]+$ ]] && [[ "$prior" != "$GITHUB_RUN_ID" ]]; then
+            if ! gh run download "$prior" --name "viator-attractions-internal-review-$prior" --dir .artifacts/previous; then
+              rm -f .artifacts/previous/viator-attraction-review.json
+              echo "Previous artifact unavailable; comparison will be unknown."
+            fi
+          else
+            echo "No successful prior run identified; comparison will be unknown."
+          fi
       - name: Retrieve bounded source-only attraction candidates
         run: node --experimental-strip-types scripts/data/weekly-viator-attraction-discovery.mjs
       - name: Preserve internal non-indexable editorial review evidence
@@ -39,16 +56,20 @@ jobs:
             const report = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : null;
             const markets = Array.isArray(report?.markets) ? report.markets : [];
             const candidates = markets.reduce((sum, market) => sum + (market.candidates?.length || 0), 0);
-            const possibleMatches = markets.reduce((sum, market) =>
-              sum + (market.candidates || []).filter(item => Boolean(item.possibleExistingSlug)).length, 0);
             const errors = Array.isArray(report?.failures) ? report.failures.length : 0;
+            const stats = report?.inventorySummary;
+            const coverage = report?.sitemapCoverage;
             const lines = [
               '### Weekly source-only attraction discovery — ' + new Date().toISOString().slice(0, 10),
               '',
               '- Checked Texas markets: **' + markets.length + '**',
-              '- Bounded candidate references for independent research: **' + candidates + '**',
-              '- Possible existing authority-guide matches (unconfirmed): **' + possibleMatches + '**',
-              '- Markets with source errors: **' + errors + '**',
+              '- Bounded candidate references: **' + (report ? candidates : 'unknown') + '**',
+              '- Unique provider references: **' + (stats?.uniqueReferences ?? 'unknown') + '**; repeated across/within markets: **' + (stats?.repeatedReferences ?? 'unknown') + '**',
+              '- Unique references with possible existing coverage (not identity proof): **' + (stats?.uniqueWithPossibleExistingCoverage ?? 'unknown') + '**',
+              '- Live sitemap screening: **' + (coverage?.status ?? 'unavailable') + '**' + (coverage?.status === 'complete' ? ' (' + coverage.uniquePathCount + ' unique paths across ' + coverage.documentCount + ' XML documents)' : ''),
+              '- Comparison against previous successful bounded snapshot: **' + (stats?.comparison === 'comparable-bounded-snapshots' ? stats.newlyObserved + ' newly observed, ' + stats.previouslyObserved + ' recurring, ' + stats.noLongerObserved + ' no longer observed' : 'unknown — baseline or market coverage unavailable') + '**',
+              '- Newly observed supplier references are not new page opportunities; recurring candidates may still need research.',
+              '- Markets with source errors: **' + (report ? errors : 'unknown') + '**',
               '- [Non-indexable research artifact and run details](' +
                 'https://github.com/' + context.repo.owner + '/' + context.repo.repo +
                 '/actions/runs/' + context.runId + ') — retained for 13 days.',
