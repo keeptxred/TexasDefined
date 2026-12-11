@@ -44,3 +44,14 @@ The exact retired-trigger inventory is `scripts/ci/update-scan-policy.json`.
 Only cache repair, stale deployment recovery and publication notification retain
 subscriptions to deployment completion. Event-refresh completion and optional
 water-probe status normalization are separate operational workflows.
+
+### Bounded unrelated-release suppression (December 11, 2026)
+
+The Austin four-guide vitals and fishing thirteen-page/42-pair/mobile acceptance
+workflows retain their scheduled/manual audits and existing relevant-deployment
+checks. A workflow_run may omit their expensive live portion only when the exact
+successful deployment's own production-change-plan artifact establishes a known
+baseline, matching head and exclusively high-school-football authority paths.
+Shared runtime, assets, unknown or mixed changes, missing/malformed artifacts,
+and manual/scheduled invocations retain all existing assertions. The canonical
+merge gate, protected release and required football acceptance are unchanged.
