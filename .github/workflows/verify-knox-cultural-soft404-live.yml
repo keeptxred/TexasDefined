@@ -10,7 +10,7 @@ permissions:
 jobs:
   live:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -20,6 +20,32 @@ jobs:
         run: npm install --prefix /tmp/td-soft404-qa --no-audit --no-fund playwright-core@1.56.1
       - name: Verify exact live SSR and responsive hydrated content
         run: node scripts/ci/verify-knox-cultural-soft404-live.mjs
+      - name: Measure real Chrome Lighthouse lab scores for both pages
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm install --prefix /tmp/td-soft404-qa --no-audit --no-fund lighthouse@13.6.0
+          mkdir -p .artifacts/soft404-qa/lighthouse
+          export CHROME_PATH=/usr/bin/google-chrome
+          for path in property-tax/taxing-unit/knox-county article/texas-cultural-regions-explained; do
+            slug="${path##*/}"
+            for device in mobile desktop; do
+              args=()
+              if [[ "$device" == desktop ]]; then args+=(--preset=desktop); fi
+              timeout 120s node /tmp/td-soft404-qa/node_modules/lighthouse/cli/index.js "https://texasdefined.com/$path" --quiet --output=json --output-path=".artifacts/soft404-qa/lighthouse/$slug-$device.json" --only-categories=performance,accessibility,best-practices,seo --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage" "${args[@]}"
+            done
+          done
+          node --input-type=module - <<'NODE'
+          import {readFileSync,readdirSync} from 'node:fs';
+          const dir='.artifacts/soft404-qa/lighthouse';
+          for(const f of readdirSync(dir).filter(f=>f.endsWith('.json'))){
+            const x=JSON.parse(readFileSync(dir+'/'+f,'utf8'));
+            const a=x.audits||{};
+            console.log('SOFT404_LIGHTHOUSE '+JSON.stringify({file:f,finalUrl:x.finalDisplayedUrl||x.finalUrl,error:x.runtimeError||null,scores:Object.fromEntries(Object.entries(x.categories||{}).map(([k,v])=>[k,v.score])),lcp:a['largest-contentful-paint']?.numericValue,cls:a['cumulative-layout-shift']?.numericValue,tbt:a['total-blocking-time']?.numericValue,failedAudits:Object.values(a).filter(v=>v.score!==null&&v.score<1&&v.scoreDisplayMode==='binary').map(v=>({id:v.id,title:v.title}))}));
+            if(x.runtimeError||!x.categories?.performance||!x.categories?.seo)process.exitCode=1;
+          }
+          NODE
       - name: Preserve exact page acceptance results
         if: always()
         uses: actions/upload-artifact@v4
