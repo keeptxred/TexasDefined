@@ -1,6 +1,5 @@
 import server from "./server";
 import { preserveReviewedPublicHtml, serveScopedPublicHtml } from "./lib/scoped-public-html-cache";
-import { texasBrandLocatorApiResponse } from "./lib/texas-brand-locator-api.server";
 import { texasDefinedNewsletterApiResponse } from "./lib/texas-defined-newsletter-api.server";
 import { texasDefinedOutcomeAnalyticsResponse } from "./lib/texas-defined-outcome-analytics.server";
 
@@ -118,8 +117,14 @@ export default {
     const outcomeAnalyticsResponse = await texasDefinedOutcomeAnalyticsResponse(request, env);
     if (outcomeAnalyticsResponse) return outcomeAnalyticsResponse;
 
-    const brandLocatorResponse = await texasBrandLocatorApiResponse(request);
-    if (brandLocatorResponse) return brandLocatorResponse;
+    // The locator imports geocoding, H-E-B and Supabase registry code.
+    // Its handler recognizes only this exact, case-sensitive pathname.
+    // Preserve its own method/origin validation and response precedence.
+    if (new URL(request.url).pathname === "/api/texas-brand-locator") {
+      const { texasBrandLocatorApiResponse } = await import("./lib/texas-brand-locator-api.server");
+      const brandLocatorResponse = await texasBrandLocatorApiResponse(request);
+      if (brandLocatorResponse) return brandLocatorResponse;
+    }
 
     // Do not initialize the AI search/catalog dependency graph on ordinary
     // public documents. Match the exact normalization used by both handlers;
