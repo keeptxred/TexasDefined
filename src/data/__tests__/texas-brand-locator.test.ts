@@ -212,7 +212,9 @@ describe("Texas brand locator", () => {
     expect(apiSource).toContain('const ENDPOINT_PATH = "/api/texas-brand-locator"');
     expect(apiSource).toContain("findExpandedTexasBrandLocationsServer");
     expect(hebFormatsSource).toContain("findExpandedTexasBrandLocationsNearPointServer");
-    expect(serverEntrySource).toContain('import { texasBrandLocatorApiResponse } from "./lib/texas-brand-locator-api.server"');
+    expect(serverEntrySource).not.toContain('import { texasBrandLocatorApiResponse } from "./lib/texas-brand-locator-api.server"');
+    expect(serverEntrySource).toContain('if (new URL(request.url).pathname === "/api/texas-brand-locator") {');
+    expect(serverEntrySource).toContain('const { texasBrandLocatorApiResponse } = await import("./lib/texas-brand-locator-api.server");');
     expect(serverEntrySource).toContain("const brandLocatorResponse = await texasBrandLocatorApiResponse(request)");
     expect(brandRouteSource).toContain("data-texas-brand-locator-anchor");
     expect(brandRouteSource).not.toContain("TexasBrandLocator");
