@@ -4,6 +4,7 @@ on:
     paths:
       - 'src/data/owner-reviewed-urban-authorities.ts'
       - 'ops/editorial/urban-authority-image-sources.json'
+      - 'src/routes/destination.$slug.tsx'
       - 'scripts/ci/verify-urban-authority.mjs'
       - '.github/workflows/urban-authority-acceptance.yml'
   workflow_run:
@@ -27,9 +28,9 @@ jobs:
         with:
           node-version: '22'
       - run: node scripts/ci/verify-urban-authority.mjs static
-      - name: Before publication - exact live duplicate and source image bytes
+      - name: Maintenance preflight - exact published canonicals, duplicates and photo bytes
         if: github.event_name == 'pull_request'
-        run: node scripts/ci/verify-urban-authority.mjs preflight
+        run: node scripts/ci/verify-urban-authority.mjs preflight-published
       - name: Prepare actual Chrome
         if: github.event_name != 'pull_request'
         run: |
