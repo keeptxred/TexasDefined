@@ -17,7 +17,7 @@ const records: MajorEventAuthorityRecord[] = [
     whyItMatters: "Cuero Turkeyfest turns the town's long-running turkey-racing identity into a three-day South Texas destination built around the Great Gobbler Gallop, parade traditions, live music, family events and community fundraising.",
     planningSections: [
       { title: "2027 Turkeyfest has not been scheduled on the official site", body: "The organizer's home page still says 'See Y'all Next Year for the 53rd Annual Turkeyfest,' repeats 2026 turkey race participants and also displays an older October 9–12 daily-hours table that is NOT the 2026 October 9–11 edition. Do not infer the 2027 dates or purchase admission based on stale tickets and conflicting historical hours; use a new year-specific announcement." },
-      { title: "Plan around the Great Gobbler Gallop and parade", body: "Turkeyfest's signature identity is the racing rivalry built around Cuero's Ruby Begonia, with the annual parade and other heritage programming surrounding the race. Arrive early on the day those traditions matter most to your trip." },
+      { title: "Plan around the Great Gobbler Gallop and parade", body: "Turkeyfest's signature identity is the racing rivalry built around Cuero's Ruby Begonia. The annual Turkeyfest Parade follows the Great Gobbler Gallop. Arrive early on the day those traditions matter most to your trip." },
       { title: "Keep Cuero and DeWitt County in the itinerary", body: "The festival is strongest as a small-town cultural weekend rather than a single concert stop. Leave time for downtown Cuero and other DeWitt County places around your fixed festival hours." },
     ],
     relatedLinks: [
