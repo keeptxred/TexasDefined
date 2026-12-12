@@ -40,6 +40,34 @@ const ticketmasterAuthorityMatchers = [
   { city: "Corpus Christi", slug: "hollydays-market-corpus-christi", prefix: "hollydays market corpus christi" },
 ] as const;
 
+function normalizeAuthorityName(value: string) {
+  return value.toLocaleLowerCase('en-US')
+    .replace(/\b20\d{2}\b/g, '')
+    .replace(/[^a-z0-9]+/g, ' ')
+    .replace(/\s+/g, ' ').trim();
+}
+
+// These authority rows are immutable for a deployed release. Preserve the
+// original first matching row for collisions, and keep explicit reviewed
+// prefix rules ahead of the exact-name fallback.
+let authorityByCityAndName: Map<string, Map<string, string>> | undefined;
+function authorityIndex() {
+  if (authorityByCityAndName) return authorityByCityAndName;
+  const byCity = new Map<string, Map<string, string>>();
+  for (const event of majorEventIndexRecords) {
+    const city = event.city.toLocaleLowerCase('en-US');
+    const name = normalizeAuthorityName(event.name);
+    let byName = byCity.get(city);
+    if (!byName) {
+      byName = new Map();
+      byCity.set(city, byName);
+    }
+    if (!byName.has(name)) byName.set(name, event.slug);
+  }
+  authorityByCityAndName = byCity;
+  return byCity;
+}
+
 export function ticketmasterAuthorityGuidePath(name: string, city: string) {
   const normalizedName = name.trim().toLocaleLowerCase("en-US");
   const normalizedCity = city.trim().toLocaleLowerCase("en-US");
@@ -50,16 +78,8 @@ export function ticketmasterAuthorityGuidePath(name: string, city: string) {
   if (match) return `/event/${match.slug}`;
   // Exact city + normalized organizer event name only. Never guess from a
   // city-wide title substring or from overlapping dates alone.
-  const normalizeName = (value: string) => value.toLocaleLowerCase('en-US')
-    .replace(/\b20\d{2}\b/g, '')
-    .replace(/[^a-z0-9]+/g, ' ')
-    .replace(/\s+/g, ' ').trim();
-  const canonical = normalizeName(name);
-  const indexed = majorEventIndexRecords.find((event) =>
-    event.city.toLocaleLowerCase('en-US') === normalizedCity
-    && normalizeName(event.name) === canonical,
-  );
-  return indexed ? `/event/${indexed.slug}` : undefined;
+  const slug = authorityIndex().get(normalizedCity)?.get(normalizeAuthorityName(name));
+  return slug === undefined ? undefined : `/event/${slug}`;
 }
 
 // Provider dates are interpreted in the event's Texas-local calendar, not in
