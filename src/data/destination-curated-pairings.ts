@@ -9,6 +9,9 @@ import type { Destination } from "./types";
  * gives state parks and adjacent attractions a reverse link back to the cavern.
  */
 const CURATED_PAIRINGS: Readonly<Record<string, readonly string[]>> = {
+  "san-antonio-historic-market-square": ["the-alamo","casa-navarro","san-antonio-river-walk"],
+  "dallas-arts-district": ["sixth-floor-museum-at-dealey-plaza","dallas-world-aquarium"],
+  "houston-market-square-park": ["houston-botanic-garden"],
   "mount-bonnell": ["congress-avenue-bridge-bats"],
   "congress-avenue-bridge-bats": ["historic-driskill-hotel", "mount-bonnell"],
   "texas-governors-mansion": ["texas-state-capitol", "historic-driskill-hotel", "lbj-presidential-library-austin"],

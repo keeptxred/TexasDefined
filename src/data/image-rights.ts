@@ -13,6 +13,9 @@ const commonsRights = [
 ] as const;
 
 const REVIEWED_ATTRACTION_IMAGE_RIGHTS = [
+  {"file":"San_Antonio's_Historic_Market_Square_in_2024.jpg","creator":"Jumpy542","license":"https://creativecommons.org/publicdomain/zero/1.0/","copyrightNotice":"CC0 1.0 dedication by Jumpy542"},
+  {"file":"Dallas_Skyline_with_Arts_District.jpg","creator":"Gattacal","license":"https://creativecommons.org/licenses/by-sa/4.0/","copyrightNotice":"© Gattacal"},
+  {"file":"Market_Square_Park.jpg","creator":"Brian Reading","license":"https://creativecommons.org/licenses/by-sa/3.0/","copyrightNotice":"© Brian Reading"},
   { file: "Retail_Stores_San_Augustine_(1_of_1).jpg", creator: "Renelibrary", license: "https://creativecommons.org/licenses/by-sa/4.0/", copyrightNotice: "© Renelibrary, July 2019" },
   { file: "Mission_Nuestra_Senora_de_los_Dolores_de_los_Ais_Site_(1_of_1).jpg", creator: "Renelibrary", license: "https://creativecommons.org/licenses/by-sa/4.0/", copyrightNotice: "© Renelibrary, February 2016" },
   { file: "San_augustine_county_tx_courthouse_2015.jpg", creator: "Larry D. Moore", license: "https://creativecommons.org/licenses/by/4.0/", copyrightNotice: "© 2015 Larry D. Moore" },

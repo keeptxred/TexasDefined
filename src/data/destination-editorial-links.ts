@@ -9,6 +9,72 @@ export type DestinationEditorialLink = {
 };
 
 const DESTINATION_EDITORIAL_LINKS: Record<string, DestinationEditorialLink[]> = {
+  "san-antonio-historic-market-square": [
+  {
+    "href": "/city/san-antonio",
+    "label": "San Antonio city guide",
+    "description": "Plan the wider city trip and compare visitor districts."
+  },
+  {
+    "href": "/county/bexar",
+    "label": "Bexar County guide",
+    "description": "Explore the county’s visitor network."
+  },
+  {
+    "href": "/explore/near/san-antonio",
+    "label": "Explore near San Antonio",
+    "description": "Find other regional trips alongside this downtown outing."
+  },
+  {
+    "href": "/destination/the-alamo",
+    "label": "The Alamo",
+    "description": "Compare market culture with the former mission and battle site."
+  }
+],
+  "dallas-arts-district": [
+  {
+    "href": "/city/dallas",
+    "label": "Dallas city guide",
+    "description": "Plan the wider city trip and compare visitor districts."
+  },
+  {
+    "href": "/county/dallas",
+    "label": "Dallas County guide",
+    "description": "Explore the county’s visitor network."
+  },
+  {
+    "href": "/explore/near/dallas",
+    "label": "Explore near Dallas",
+    "description": "Find other regional trips alongside this downtown outing."
+  },
+  {
+    "href": "/destination/sixth-floor-museum-at-dealey-plaza",
+    "label": "The Sixth Floor Museum",
+    "description": "Keep ticketed museums and other downtown history stops distinct."
+  }
+],
+  "houston-market-square-park": [
+  {
+    "href": "/city/houston",
+    "label": "Houston city guide",
+    "description": "Plan the wider city trip and compare visitor districts."
+  },
+  {
+    "href": "/county/harris",
+    "label": "Harris County guide",
+    "description": "Explore the county’s visitor network."
+  },
+  {
+    "href": "/explore/near/houston",
+    "label": "Explore near Houston",
+    "description": "Find other regional trips alongside this downtown outing."
+  },
+  {
+    "href": "/destination/houston-botanic-garden",
+    "label": "Houston Botanic Garden",
+    "description": "Compare a downtown public park with a larger ticketed botanical outing."
+  }
+],
   "congress-avenue-bridge-bats": [
     { href: "/destination/austin-nature-and-science-center", label: "Austin Nature & Science Center", description: "Choose a daytime nature-learning outing before seasonal bat viewing." },
     {

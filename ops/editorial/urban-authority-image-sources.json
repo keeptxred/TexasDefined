@@ -1,0 +1,71 @@
+[
+  {
+    "slug": "san-antonio-historic-market-square",
+    "photos": [
+      {
+        "file": "San_Antonio's_Historic_Market_Square_in_2024.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:San_Antonio's_Historic_Market_Square_in_2024.jpg",
+        "url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/San_Antonio's_Historic_Market_Square_in_2024.jpg?width=1280",
+        "creator": "Jumpy542",
+        "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "width": 1280,
+        "height": 853
+      },
+      {
+        "file": "2019-10-18_Market_Square_(San_Antonio).jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:2019-10-18_Market_Square_(San_Antonio).jpg",
+        "url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/2019-10-18_Market_Square_(San_Antonio).jpg?width=1280",
+        "creator": "H. Michael Karshis",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "width": 1280,
+        "height": 1088
+      }
+    ]
+  },
+  {
+    "slug": "dallas-arts-district",
+    "photos": [
+      {
+        "file": "Dallas_Skyline_with_Arts_District.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Dallas_Skyline_with_Arts_District.jpg",
+        "url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Dallas_Skyline_with_Arts_District.jpg?width=1280",
+        "creator": "Gattacal",
+        "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "width": 1280,
+        "height": 720
+      },
+      {
+        "file": "Dallas_Skyline_with_Arts_District_at_night.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Dallas_Skyline_with_Arts_District_at_night.jpg",
+        "url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Dallas_Skyline_with_Arts_District_at_night.jpg?width=960",
+        "creator": "Gattacal",
+        "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "width": 960,
+        "height": 540
+      }
+    ]
+  },
+  {
+    "slug": "houston-market-square-park",
+    "photos": [
+      {
+        "file": "Market_Square_Park.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Market_Square_Park.jpg",
+        "url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Market_Square_Park.jpg?width=1280",
+        "creator": "Brian Reading",
+        "license": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "width": 1280,
+        "height": 960
+      },
+      {
+        "file": "Market_Square_Park_Houston.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Market_Square_Park_Houston.jpg",
+        "url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Market_Square_Park_Houston.jpg?width=1280",
+        "creator": "Ymblanter",
+        "license": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "width": 1280,
+        "height": 960
+      }
+    ]
+  }
+]

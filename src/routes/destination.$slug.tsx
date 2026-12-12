@@ -171,6 +171,9 @@ const DESTINATION_EDITORIAL_SEO_TITLES: Readonly<Record<string,string>> = {
   "wilbarger-county-historical-museum-vernon": "Wilbarger County Historical Museum, Vernon: Visit Guide",
   "texas-broadcast-museum-kilgore": "Texas Broadcast Museum Kilgore: Hours, Admission & Exhibits",
   "mount-bonnell": "Mount Bonnell Austin: Hours, Parking, Hike & Lake Views",
+  "san-antonio-historic-market-square": "Historic Market Square San Antonio: Shops, Hours & Parking",
+  "dallas-arts-district": "Dallas Arts District: Museums, Tickets & Visitor Guide",
+  "houston-market-square-park": "Market Square Park Houston: History, Hours & Events",
   "congress-avenue-bridge-bats": "Austin Congress Avenue Bridge Bats: When & Where to Watch",
   "texas-governors-mansion": "Texas Governor’s Mansion: Free Tours, Reservations & History",
   "historic-driskill-hotel": "Historic Driskill Hotel Austin: History, Architecture & Visits",
@@ -295,7 +298,7 @@ export const Route = createFileRoute("/destination/$slug")({
     // These three canonical reviewed Commons heroes have exact-source licenses
     // in image-rights.ts. Lazy-load the registry only for those real photos,
     // retaining the bounded main-client performance budget.
-    const imageRights = /Retail_Stores_San_Augustine|Mission_Nuestra_Senora_de_los_Dolores_de_los_Ais_Site|San_augustine_county_tx_courthouse_2015|Red_River_Valley_Museum|Congress_Avenue_Bats|Texas_Governors_Mansion_Highsmith|Driskill_Hotel_|Mount_Bonnell_2008|South_Padre_Island_beach_panorama|San_Antonio_Japanese_Tea_Garden_2022|Fort_Worth_Water_Gardens_01|Houston_Botanic_Garden|heritage-center-cherokee-county-rusk-station-2004[.]jpg|vernon-county-jail-sanborn-1920[.]webp/.test(destination.hero.src)
+    const imageRights = /San_Antonio(?:'|%27)s_Historic_Market_Square_in_2024|Dallas_Skyline_with_Arts_District|Market_Square_Park[.]jpg|Retail_Stores_San_Augustine|Mission_Nuestra_Senora_de_los_Dolores_de_los_Ais_Site|San_augustine_county_tx_courthouse_2015|Red_River_Valley_Museum|Congress_Avenue_Bats|Texas_Governors_Mansion_Highsmith|Driskill_Hotel_|Mount_Bonnell_2008|South_Padre_Island_beach_panorama|San_Antonio_Japanese_Tea_Garden_2022|Fort_Worth_Water_Gardens_01|Houston_Botanic_Garden|heritage-center-cherokee-county-rusk-station-2004[.]jpg|vernon-county-jail-sanborn-1920[.]webp/.test(destination.hero.src)
       ? (await import("@/data/image-rights")).imageRightsFor(destination.hero.src) : null;
     // Exact-file image rights are destination-only. Do not import the photo
     // registry into the critical site-wide main client bundle.
@@ -522,6 +525,9 @@ function DestinationPage() {
   // Use the same exact-source rights returned to JSON-LD, never infer a
   // photographer or license merely from the attraction's name.
   const isReviewedAttraction = [
+    "san-antonio-historic-market-square",
+    "dallas-arts-district",
+    "houston-market-square-park",
     "san-antonio-japanese-tea-garden",
     "fort-worth-water-gardens",
     "houston-botanic-garden",
@@ -529,7 +535,7 @@ function DestinationPage() {
     "texas-governors-mansion",
     "historic-driskill-hotel",
   ].includes(destination.slug);
-  const reviewedAttractionFacts = destination.slug === "texas-broadcast-museum-kilgore" ? [
+  const reviewedAttractionFacts = destination.slug === "san-antonio-historic-market-square" || destination.slug === "dallas-arts-district" || destination.slug === "houston-market-square-park" ? (destination.visitorFacts ?? []).map(f => ({ question: f.label, answer: f.detail })) : destination.slug === "texas-broadcast-museum-kilgore" ? [
     { question: "Hours and address", answer: "Friday–Saturday, 10 a.m.–5 p.m.; 416 E Main Street, Kilgore, TX 75662. Groups by appointment: 903-985-8115." },
     { question: "Admission", answer: "$10 adults; $8 seniors, military, students and first responders; $5 ages 3–11; free under 3." },
     { question: "How long and what to see?", answer: "Allow 1–2 hours (editorial estimate) for the historic TV trucks, cameras, and radio and TV studios." },
@@ -643,7 +649,7 @@ function DestinationPage() {
           <a href={imageRights.acquireLicensePage} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 break-words">Original photograph and attribution</a>
           <span aria-hidden="true"> · </span>
           <a href={imageRights.license} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">
-            {imageRights.license.includes("/zero/") ? "CC0 1.0 dedication" : imageRights.license.includes("/licenses/by-sa/4.0/") ? "CC BY-SA 4.0 license" : imageRights.license.includes("/licenses/by/4.0/") ? "CC BY 4.0 license" : "Public domain and reuse terms"}
+            {imageRights.license.includes("/zero/") ? "CC0 1.0 dedication" : imageRights.license.includes("/licenses/by-sa/4.0/") ? "CC BY-SA 4.0 license" : imageRights.license.includes("/licenses/by-sa/3.0/") ? "CC BY-SA 3.0 license" : imageRights.license.includes("/licenses/by/4.0/") ? "CC BY 4.0 license" : "Public domain and reuse terms"}
           </a>
         </Container>
       </div>

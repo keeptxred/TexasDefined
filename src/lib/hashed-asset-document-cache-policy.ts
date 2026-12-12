@@ -6,6 +6,14 @@
 // replacement as outdated HTML. Keep their HTML revalidated against the
 // active module hashes without changing unrelated sections or static assets.
 const reviewedAttractionAuthorityHtmlPaths = new Set([
+  "/destination/san-antonio-historic-market-square",
+  "/destination/dallas-arts-district",
+  "/destination/houston-market-square-park",
+  "/explore/near/san-antonio",
+  "/explore/near/dallas",
+  "/explore/near/houston",
+  "/city/dallas",
+  "/county/dallas",
   "/destination/san-antonio-japanese-tea-garden",
   "/destination/fort-worth-water-gardens",
   "/destination/houston-botanic-garden",
