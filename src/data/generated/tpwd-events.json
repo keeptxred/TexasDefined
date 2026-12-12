@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T18:56:35.406Z",
+  "generatedAt": "2026-12-12T03:01:54.662Z",
   "sourceUrl": "https://tpwd.texas.gov/calendar",
   "events": [
     {
@@ -9,34 +9,16 @@
       "officialUrl": "https://tpwd.texas.gov/calendar/eisenhower/6th-annual-light-up-the-park/2026-12-11"
     },
     {
-      "title": "A Crafty Caddo Christmas",
-      "startDate": "2026-12-11",
-      "parkKey": "caddo-lake",
-      "officialUrl": "https://tpwd.texas.gov/calendar/caddo-lake/a-crafty-caddo-christmas/2026-12-11"
-    },
-    {
       "title": "A Pineywoods Christmas",
       "startDate": "2026-12-11",
       "parkKey": "tyler",
       "officialUrl": "https://tpwd.texas.gov/calendar/tyler/a-pineywoods-christmas-1/2026-12-11"
     },
     {
-      "title": "After Hours at TFFC",
-      "startDate": "2026-12-11",
-      "parkKey": "texas-freshwater-fisheries-center",
-      "officialUrl": "https://tpwd.texas.gov/calendar/texas-freshwater-fisheries-center/evening-fishin-at-tffc-4/2026-12-11"
-    },
-    {
       "title": "Arts & Crafts",
       "startDate": "2026-12-11",
       "parkKey": "choke-canyon",
       "officialUrl": "https://tpwd.texas.gov/calendar/choke-canyon/art-in-the-park-1/2026-12-11"
-    },
-    {
-      "title": "Butterfly and Dragonfly Tours",
-      "startDate": "2026-12-11",
-      "parkKey": "estero-llano-grande",
-      "officialUrl": "https://tpwd.texas.gov/calendar/estero-llano-grande/butterfly-and-dragonfly-walks/2026-12-11"
     },
     {
       "title": "Christmas in the Park",
@@ -51,28 +33,10 @@
       "officialUrl": "https://tpwd.texas.gov/calendar/atlanta/christmas-in-the-park/2026-12-11"
     },
     {
-      "title": "Christmas in the Park 2026",
-      "startDate": "2026-12-11",
-      "parkKey": "lake-bob-sandlin",
-      "officialUrl": "https://tpwd.texas.gov/calendar/lake-bob-sandlin/christmas-in-the-park-2022/2026-12-11"
-    },
-    {
       "title": "Christmas Star Party",
       "startDate": "2026-12-11",
       "parkKey": "tyler",
       "officialUrl": "https://tpwd.texas.gov/calendar/tyler/christmas-star-party/2026-12-11"
-    },
-    {
-      "title": "Crafty Christmas in the Park",
-      "startDate": "2026-12-11",
-      "parkKey": "purtis-creek",
-      "officialUrl": "https://tpwd.texas.gov/calendar/purtis-creek/2026-programs/copy_of_january-2026/copy2_of_art-in-the-park/2026-12-11"
-    },
-    {
-      "title": "Fleece Navidad (Skins & Skulls)",
-      "startDate": "2026-12-11",
-      "parkKey": "lake-somerville-state-park-nails-creek-unit",
-      "officialUrl": "https://tpwd.texas.gov/calendar/lake-somerville-state-park-nails-creek-unit/fleece-navidad-skins-skulls/2026-12-11"
     },
     {
       "title": "History in Lights",
@@ -81,76 +45,10 @@
       "officialUrl": "https://tpwd.texas.gov/calendar/goliad/history-in-lights-1/2026-12-11"
     },
     {
-      "title": "Holiday at the Lake",
-      "startDate": "2026-12-11",
-      "parkKey": "lake-brownwood",
-      "officialUrl": "https://tpwd.texas.gov/calendar/lake-brownwood/holiday-at-the-lake-3/2026-12-11"
-    },
-    {
-      "title": "Holiday Crafts",
-      "startDate": "2026-12-11",
-      "parkKey": "tyler",
-      "officialUrl": "https://tpwd.texas.gov/calendar/tyler/juniors-events/copy_of_holiday-crafts/2026-12-11"
-    },
-    {
-      "title": "Indian Lodge Tour",
-      "startDate": "2026-12-11",
-      "parkKey": "davis-mountains",
-      "officialUrl": "https://tpwd.texas.gov/calendar/davis-mountains/indian-lodge-tour-1/2026-12-11"
-    },
-    {
-      "title": "MDJSP: A History Lesson",
-      "startDate": "2026-12-11",
-      "parkKey": "martin-dies-jr",
-      "officialUrl": "https://tpwd.texas.gov/calendar/martin-dies-jr/mdjsp-a-history-lesson/2026-12-11"
-    },
-    {
       "title": "Meet The Longhorns",
       "startDate": "2026-12-11",
       "parkKey": "copper-breaks",
       "officialUrl": "https://tpwd.texas.gov/calendar/copper-breaks/copy_of_meet-the-longhorns-march-23/2026-12-11"
-    },
-    {
-      "title": "Seed Need",
-      "startDate": "2026-12-11",
-      "parkKey": "lake-casa-blanca",
-      "officialUrl": "https://tpwd.texas.gov/calendar/lake-casa-blanca/seed-need/2026-12-11"
-    },
-    {
-      "title": "Star Party",
-      "startDate": "2026-12-11",
-      "parkKey": "san-angelo",
-      "officialUrl": "https://tpwd.texas.gov/calendar/san-angelo/star-party-2/2026-12-11"
-    },
-    {
-      "title": "Story Readings by a Ranger",
-      "startDate": "2026-12-11",
-      "parkKey": "tyler",
-      "officialUrl": "https://tpwd.texas.gov/calendar/tyler/story-readings-by-a-ranger/2026-12-11"
-    },
-    {
-      "title": "The Lights at Liberty Grove - A Christmas in the Park Event",
-      "startDate": "2026-12-11",
-      "parkKey": "cooper-lake-doctors-creek",
-      "officialUrl": "https://tpwd.texas.gov/calendar/cooper-lake-doctors-creek/the-lights-at-liberty-grove-a-christmas-in-the-park-event-2/2026-12-11"
-    },
-    {
-      "title": "Tracking Rudolph Tracks Walk",
-      "startDate": "2026-12-11",
-      "parkKey": "lake-somerville-state-park-nails-creek-unit",
-      "officialUrl": "https://tpwd.texas.gov/calendar/lake-somerville-state-park-nails-creek-unit/tracking-rudolph-tracks-walk/2026-12-11"
-    },
-    {
-      "title": "Wilderness Survival Hike",
-      "startDate": "2026-12-11",
-      "parkKey": "lake-brownwood",
-      "officialUrl": "https://tpwd.texas.gov/calendar/lake-brownwood/wilderness-survival-hike/2026-12-11"
-    },
-    {
-      "title": "Wildlife's Guide to Surviving Winter - Hike",
-      "startDate": "2026-12-11",
-      "parkKey": "purtis-creek",
-      "officialUrl": "https://tpwd.texas.gov/calendar/purtis-creek/2026-programs/copy_of_january-2026/pinecone-bird-feeders/2026-12-11"
     },
     {
       "title": "7th Annual Light Up the Park",
@@ -600,7 +498,7 @@
       "title": "Sleigh Girl, Sleigh!!!",
       "startDate": "2026-12-12",
       "parkKey": "hueco-tanks",
-      "officialUrl": "https://tpwd.texas.gov/calendar/hueco-tanks/hikes/womens-hike-5/2026-12-12"
+      "officialUrl": "https://tpwd.texas.gov/calendar/hueco-tanks/womens-hike-5/2026-12-12"
     },
     {
       "title": "Sneak-Peek Hike **Reservation Required**",
@@ -2079,6 +1977,12 @@
       "officialUrl": "https://tpwd.texas.gov/calendar/albert-bessie-kronkosky-state-natural-area/bean-mountain-loop-hike/2026-12-26"
     },
     {
+      "title": "Bird Tour: Christmas Bird Count 2026",
+      "startDate": "2026-12-26",
+      "parkKey": "hueco-tanks",
+      "officialUrl": "https://tpwd.texas.gov/calendar/hueco-tanks/bird-tour-christmas-bird-count/2026-12-26"
+    },
+    {
       "title": "Bird Watching / Feeding",
       "startDate": "2026-12-26",
       "parkKey": "lake-corpus-christi",
@@ -2670,7 +2574,7 @@
       "title": "2027 First Day Hikes",
       "startDate": "2027-01-01",
       "parkKey": "hueco-tanks",
-      "officialUrl": "https://tpwd.texas.gov/calendar/hueco-tanks/hikes/2026-first-day-hikes/2027-01-01"
+      "officialUrl": "https://tpwd.texas.gov/calendar/hueco-tanks/2026-first-day-hikes/2027-01-01"
     },
     {
       "title": "B.A.R.K. Ranger First Day Hike",

@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-11T18:56:35.451Z",
+  "fetchedAt": "2026-12-12T03:01:54.717Z",
   "candidates": [
     {
       "name": "Behind the Chutes Tour Experience San Antonio Stock Show & Rodeo",
@@ -340,7 +340,8 @@
         "2027-03-04",
         "2027-03-06",
         "2027-03-08",
-        "2027-03-10"
+        "2027-03-10",
+        "2027-03-11"
       ],
       "venues": [
         "Reliant Stadium"
@@ -349,6 +350,7 @@
         "Z7r9jZ1AAZJj0",
         "Z7r9jZ1AAZJjP",
         "Z7r9jZ1AAZJjV",
+        "Z7r9jZ1AAZJjY",
         "Z7r9jZ1AAZJjw",
         "Z7r9jZ1AAZJjy"
       ],
@@ -356,6 +358,7 @@
         "https://www.ticketmaster.com/event/Z7r9jZ1AAZJj0",
         "https://www.ticketmaster.com/event/Z7r9jZ1AAZJjP",
         "https://www.ticketmaster.com/event/Z7r9jZ1AAZJjV",
+        "https://www.ticketmaster.com/event/Z7r9jZ1AAZJjY",
         "https://www.ticketmaster.com/event/Z7r9jZ1AAZJjw",
         "https://www.ticketmaster.com/event/Z7r9jZ1AAZJjy"
       ],
@@ -1281,7 +1284,6 @@
       "name": "South Pole Illuminated Festival  - McAllen Convention Center",
       "city": "McAllen",
       "dates": [
-        "2026-12-11",
         "2026-12-12",
         "2026-12-13",
         "2026-12-16",
@@ -1295,7 +1297,6 @@
       ],
       "ticketmasterIds": [
         "G5dIZ_pR6SmVi",
-        "G5dIZ_pR6srVh",
         "G5dIZ_pR6wrVO",
         "G5dIZ_piaSFZT",
         "G5dIZ_piaUIvX",
@@ -1304,7 +1305,6 @@
         "G5dIZ_piaszZi"
       ],
       "officialTicketUrls": [
-        "https://www.ticketmaster.com/south-pole-illuminated-festival-2026-mcallen-mcallen-texas-12-11-2026/event/3A00656BC7C5ED1B",
         "https://www.ticketmaster.com/south-pole-illuminated-festival-2026-mcallen-mcallen-texas-12-12-2026/event/3A00656BC7C9ED20",
         "https://www.ticketmaster.com/south-pole-illuminated-festival-2026-mcallen-mcallen-texas-12-13-2026/event/3A00656BC7CEED2C",
         "https://www.ticketmaster.com/south-pole-illuminated-festival-2026-mcallen-mcallen-texas-12-16-2026/event/3A00656B09C7802C",
@@ -1380,7 +1380,6 @@
       "name": "Stockyards Championship Rodeo",
       "city": "Fort Worth",
       "dates": [
-        "2026-12-11",
         "2026-12-12",
         "2026-12-13",
         "2026-12-26",
@@ -1456,7 +1455,6 @@
         "Z7r9jZ1AA7KqJ",
         "Z7r9jZ1AA7KqP",
         "Z7r9jZ1AAAfbY",
-        "Z7r9jZ1AAAfbt",
         "Z7r9jZ1AAvPq3",
         "Z7r9jZ1AAvPqK"
       ],
@@ -1499,7 +1497,6 @@
         "https://www.ticketmaster.com/event/Z7r9jZ1AA7KqJ",
         "https://www.ticketmaster.com/event/Z7r9jZ1AA7KqP",
         "https://www.ticketmaster.com/event/Z7r9jZ1AAAfbY",
-        "https://www.ticketmaster.com/event/Z7r9jZ1AAAfbt",
         "https://www.ticketmaster.com/event/Z7r9jZ1AAvPq3",
         "https://www.ticketmaster.com/event/Z7r9jZ1AAvPqK"
       ],
