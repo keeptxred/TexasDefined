@@ -1,8 +1,6 @@
 import server from "./server";
 import { preserveReviewedPublicHtml, serveScopedPublicHtml } from "./lib/scoped-public-html-cache";
 import { texasBrandLocatorApiResponse } from "./lib/texas-brand-locator-api.server";
-import { texasDefinedGovernmentAiResponse } from "./lib/texas-defined-government-ai.server";
-import { texasDefinedAiResponse } from "./lib/texas-defined-ai.server";
 import { texasDefinedNewsletterApiResponse } from "./lib/texas-defined-newsletter-api.server";
 import { texasDefinedOutcomeAnalyticsResponse } from "./lib/texas-defined-outcome-analytics.server";
 
@@ -123,12 +121,21 @@ export default {
     const brandLocatorResponse = await texasBrandLocatorApiResponse(request);
     if (brandLocatorResponse) return brandLocatorResponse;
 
-    const aiEnv = privacySafeAiEnvironment(env);
-    const governmentAiResponse = await texasDefinedGovernmentAiResponse(request, aiEnv);
-    if (governmentAiResponse) return governmentAiResponse;
+    // Do not initialize the AI search/catalog dependency graph on ordinary
+    // public documents. Match the exact normalization used by both handlers;
+    // government routing and privacy-safe telemetry retain their precedence.
+    const requestPath = new URL(request.url).pathname;
+    const aiPath = requestPath.length > 1 ? requestPath.replace(/\/+$/, "") : requestPath;
+    if (aiPath === "/ask-texas" || aiPath === "/api/texas-defined-ai") {
+      const aiEnv = privacySafeAiEnvironment(env);
+      const { texasDefinedGovernmentAiResponse } = await import("./lib/texas-defined-government-ai.server");
+      const governmentAiResponse = await texasDefinedGovernmentAiResponse(request, aiEnv);
+      if (governmentAiResponse) return governmentAiResponse;
 
-    const aiResponse = await texasDefinedAiResponse(request, aiEnv);
-    if (aiResponse) return aiResponse;
+      const { texasDefinedAiResponse } = await import("./lib/texas-defined-ai.server");
+      const aiResponse = await texasDefinedAiResponse(request, aiEnv);
+      if (aiResponse) return aiResponse;
+    }
 
     if (request.method === "GET" || request.method === "HEAD") {
       const url = new URL(request.url);

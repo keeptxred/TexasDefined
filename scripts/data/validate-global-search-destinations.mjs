@@ -12,6 +12,41 @@ const searchLazy = fs.readFileSync('src/routes/search.lazy.tsx', 'utf8');
 const searchRoute = `${searchShell}\n${searchLazy}`;
 const errors = [];
 
+// Exercise the exact deployed eligibility function independently of the
+// expensive fixture imports. A failed load must be retried; a successful
+// snapshot must reuse the unchanged editorial gate for this build only.
+const indexSource = searchRuntime.slice(
+  searchRuntime.indexOf("let staticArticleSearchIndex:"),
+  searchRuntime.indexOf("export async function buildSearchDocuments"),
+);
+let loads = 0;
+let fail = true;
+const platform = { articles: { list: async () => {
+  loads++;
+  if (fail) throw new Error("fixture load failed");
+  return [{ slug: "public", ready: true }, { slug: "held", ready: false }];
+} } };
+const scope = { brandId: "texasdefined" };
+const prepareArticleForDelivery = article => article;
+const isArticleDiscoveryReady = article => article.ready;
+const compileIndex = new Function("platform", "scope", "prepareArticleForDelivery", "isArticleDiscoveryReady",
+  indexSource.replace(": ReadonlySet<string> | undefined", "").replace(": Promise<ReadonlySet<string>>", "") + "\nreturn loadStaticArticleSearchIndex;");
+const loadIndex = compileIndex(platform, scope, prepareArticleForDelivery, isArticleDiscoveryReady);
+try {
+  await loadIndex();
+  errors.push("Static editorial search index swallowed a source failure.");
+} catch {
+  // Expected: no successful snapshot is retained on a failed source read.
+}
+fail = false;
+const firstIndex = await loadIndex();
+const secondIndex = await loadIndex();
+if (loads !== 2 || firstIndex !== secondIndex || firstIndex.size !== 1 || !firstIndex.has("/article/public") || firstIndex.has("/article/held")) {
+  errors.push("Static editorial search eligibility must reuse only a successful, publication-gated build snapshot.");
+}
+if (!searchRuntime.includes("await loadStaticArticleSearchIndex()")) errors.push("Global search does not reuse static editorial eligibility.");
+
+
 for (const feature of [
   'function destinationSearchDocument',
   'id: `destination:${destination.slug}`',

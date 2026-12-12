@@ -167,3 +167,56 @@ test("Winkler County has two independently verified 2026 holiday occurrences wit
  const cases=[["wink-christmas-parade-2026","Wink","2026-12-04","https://cityofwink.com/news-detail?item_id=36162",/does not establish a parade time or route/],["kermit-elf-run-2026","Kermit","2026-12-12","https://runsignup.com/Race/TX/Kermit/elfrunkermittx",/packet pickup from 7:30 to 8:15 a\.m\./]];
  for(const [slug,city,date,url,detail] of cases){const e=countyBackfill.find(x=>x.slug===slug);assert.ok(e);assert.equal(e.countySlug,"winkler");assert.equal(e.region,"big-bend");assert.equal(e.city,city);assert.equal(e.startDate,date);assert.equal(e.endDate,undefined);assert.equal(e.sourceVerifiedAt,"2026-11-24");assert.equal(e.officialEventUrl,url);assert.match(e.summary,detail);assert.equal(combined.filter(x=>x.slug===slug).length,1);assert.ok(activeVerifiedChristmasOccurrences(date).some(x=>x.slug===slug));assert.ok(!activeVerifiedChristmasOccurrences(date==="2026-12-04"?"2026-12-05":"2026-12-13").some(x=>x.slug===slug));}
 });
+
+
+test("indexed TPWD coverage preserves exact prefix/date and sequential deduplication decisions", () => {
+  const source = readFileSync("src/data/events/texas-event-records.server.ts", "utf8");
+  const start = source.indexOf("  const knownActivities = new Set(records.map(record =>");
+  const end = source.indexOf("  // Preserve the reviewed editorial record when Ticketmaster", start);
+  assert.ok(start >= 0 && end > start);
+  const block = source.slice(start, end)
+    .replace("new Map<string, TexasEventRecord[]>()", "new Map()")
+    .replace("(record: TexasEventRecord)", "(record)");
+  const indexed = new Function("records", "loadTpwdEventRecordsServer", "eventIdentity", block + "\nreturn records;");
+  const identity = (title, city) => title.trim().toLowerCase() + ":" + city.trim().toLowerCase();
+  const base = "https://tpwd.texas.gov/calendar/";
+  const make = (id, suffix, startDate, endDate, sourceName = "Texas Parks and Wildlife Department") => ({
+    id, title: id, city: "Town", venueId: "park", officialEventUrl: base + suffix, startDate, endDate, sourceName,
+  });
+  const original = (rows, activities) => {
+    const keyOf = row => identity(row.title, row.city) + ":" + row.startDate + ":" + (row.venueId ?? "");
+    const known = new Set(rows.map(keyOf));
+    for (const activity of activities) {
+      const covered = rows.some(record =>
+        record.sourceName === "Texas Parks and Wildlife Department"
+        && record.officialEventUrl.startsWith(base)
+        && activity.officialEventUrl.startsWith(record.officialEventUrl.replace(/\/$/, "") + "/")
+        && record.startDate <= activity.startDate
+        && (record.endDate ?? record.startDate) >= activity.startDate);
+      if (known.has(keyOf(activity)) || covered) continue;
+      rows.push(activity);
+      known.add(keyOf(activity));
+    }
+    return rows;
+  };
+  const rows = [
+    make("source", "park/holiday/", "2026-12-10", "2026-12-12"),
+    make("other-source", "park/other", "2026-12-10", "2026-12-12", "Other organizer"),
+  ];
+  const activities = [
+    make("before", "park/holiday/2026-12-09", "2026-12-09"),
+    make("start", "park/holiday/2026-12-10", "2026-12-10"),
+    make("end", "park/holiday/2026-12-12", "2026-12-12"),
+    make("after", "park/holiday/2026-12-13", "2026-12-13"),
+    make("similar", "park/holiday-extra/2026-12-11", "2026-12-11"),
+    make("other", "park/other/2026-12-11", "2026-12-11"),
+    make("parent", "park/new", "2026-12-10", "2026-12-12"),
+    make("child", "park/new/2026-12-11", "2026-12-11"),
+    make("child-after", "park/new/2026-12-13", "2026-12-13"),
+    make("parent", "park/duplicate", "2026-12-10"),
+  ];
+  const expected = original(rows.slice(), activities);
+  assert.deepEqual(indexed(rows.slice(), () => activities, identity), expected);
+  assert.deepEqual(expected.slice(rows.length).map(row => row.id),
+    ["before", "after", "similar", "other", "parent", "child-after"]);
+});
