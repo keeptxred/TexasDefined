@@ -1,0 +1,63 @@
+name: Urban authority publication acceptance
+on:
+  pull_request:
+    paths:
+      - 'src/data/owner-reviewed-urban-authorities.ts'
+      - 'ops/editorial/urban-authority-image-sources.json'
+      - 'scripts/ci/verify-urban-authority.mjs'
+      - '.github/workflows/urban-authority-acceptance.yml'
+  workflow_run:
+    workflows: [Deploy TexasDefined production]
+    types: [completed]
+  workflow_dispatch:
+  schedule:
+    - cron: '37 15 12 * *'
+permissions:
+  contents: read
+jobs:
+  acceptance:
+    if: github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main')
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.head_sha || github.event_name == 'pull_request' && github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/ci/verify-urban-authority.mjs static
+      - name: Before publication - exact live duplicate and source image bytes
+        if: github.event_name == 'pull_request'
+        run: node scripts/ci/verify-urban-authority.mjs preflight
+      - name: Prepare actual Chrome
+        if: github.event_name != 'pull_request'
+        run: |
+          echo "CHROME_BIN=$(command -v google-chrome || command -v chromium)" >> "$GITHUB_ENV"
+          npm install --prefix /tmp/texasdefined-wp-qa --no-save --no-package-lock --ignore-scripts playwright-core@1.56.1
+          mkdir -p artifacts/urban-authority
+      - name: Deployed exact canonical, browser, image and backlink acceptance
+        if: github.event_name != 'pull_request'
+        run: node scripts/ci/verify-urban-authority.mjs live
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: urban-authority-evidence-${{ github.run_id }}
+          path: artifacts/urban-authority/
+          retention-days: 30
+          if-no-files-found: warn
+  followup:
+    needs: acceptance
+    if: failure() && github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          title='Three urban authority guides require editorial review'
+          if [ -z "$(gh issue list --state open --search "\"$title\" in:title" --json number --jq '.[0].number // empty')" ]; then
+            gh issue create --title "$title" --body 'Monthly checks detected a live acceptance failure or 90-day source-review deadline. Inspect the artifact, verify venue facts independently, and correct or refresh the exact approved guides. Do not automatically restamp editorial dates.'
+          fi

@@ -50,6 +50,18 @@ async function discoverImagePurgeUrls() {
 const generatedDiscoverImageUrls = await discoverImagePurgeUrls();
 
 const alwaysPurgeUrls = [
+  `https://${zoneName}/destination/san-antonio-historic-market-square`,
+  `https://${zoneName}/destination/dallas-arts-district`,
+  `https://${zoneName}/destination/houston-market-square-park`,
+  `https://${zoneName}/city/san-antonio`,
+  `https://${zoneName}/county/bexar`,
+  `https://${zoneName}/explore/near/san-antonio`,
+  `https://${zoneName}/city/dallas`,
+  `https://${zoneName}/county/dallas`,
+  `https://${zoneName}/explore/near/dallas`,
+  `https://${zoneName}/city/houston`,
+  `https://${zoneName}/county/harris`,
+  `https://${zoneName}/explore/near/houston`,
   // Ten source-verified music history authority articles: earlier acceptance
   // only exercised nonce queries, which may hide older clean HTML at the edge.
   // Purge canonical HTML after a verified Worker replacement; never purge the zone.

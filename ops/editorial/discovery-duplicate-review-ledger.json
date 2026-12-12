@@ -91,6 +91,81 @@
           "reason": "Statewide list mention does not own the dedicated heritage hotel visitor intent. No standalone lodging inventory table or public hotel detail match."
         }
       ]
+    },
+    {
+      "entityKey": "san-antonio-historic-market-square",
+      "canonicalPath": "/destination/san-antonio-historic-market-square",
+      "decision": "new-canonical",
+      "checkedAt": "2026-12-11",
+      "evidenceUrl": "https://github.com/keeptxred/TexasDefined/actions/runs/48838197444",
+      "reason": "Independent bounded duplicate screen: all six XML documents and 104 cross-family route variants across the three entities; no exact matches in sitemap, live routes or scoped remote/alias/article/event/redirect records. Recheck on PR before publication; no verified aliases to redirect.",
+      "checks": {
+        "repositoryCatalog": "reviewed",
+        "remoteCatalog": "reviewed",
+        "articleAndLodgingInventory": "reviewed",
+        "redirectHistory": "reviewed",
+        "productionRoutes": "reviewed",
+        "productionSitemaps": "reviewed",
+        "intentOverlap": "reviewed"
+      },
+      "aliases": [],
+      "overlapResolutions": [
+        {
+          "existingPathOrDraft": "Existing city and county visitor guides; separate constituent attractions and events",
+          "action": "distinct-intent",
+          "reason": "Broader city guides and independently operated venues are complementary; this page serves the dedicated Historic Market Square, San Antonio visitor intent."
+        }
+      ]
+    },
+    {
+      "entityKey": "dallas-arts-district",
+      "canonicalPath": "/destination/dallas-arts-district",
+      "decision": "new-canonical",
+      "checkedAt": "2026-12-11",
+      "evidenceUrl": "https://github.com/keeptxred/TexasDefined/actions/runs/48838197444",
+      "reason": "Independent bounded duplicate screen: all six XML documents and 104 cross-family route variants across the three entities; no exact matches in sitemap, live routes or scoped remote/alias/article/event/redirect records. Recheck on PR before publication; no verified aliases to redirect.",
+      "checks": {
+        "repositoryCatalog": "reviewed",
+        "remoteCatalog": "reviewed",
+        "articleAndLodgingInventory": "reviewed",
+        "redirectHistory": "reviewed",
+        "productionRoutes": "reviewed",
+        "productionSitemaps": "reviewed",
+        "intentOverlap": "reviewed"
+      },
+      "aliases": [],
+      "overlapResolutions": [
+        {
+          "existingPathOrDraft": "Existing city and county visitor guides; separate constituent attractions and events",
+          "action": "distinct-intent",
+          "reason": "Broader city guides and independently operated venues are complementary; this page serves the dedicated Dallas Arts District visitor intent."
+        }
+      ]
+    },
+    {
+      "entityKey": "houston-market-square-park",
+      "canonicalPath": "/destination/houston-market-square-park",
+      "decision": "new-canonical",
+      "checkedAt": "2026-12-11",
+      "evidenceUrl": "https://github.com/keeptxred/TexasDefined/actions/runs/48838197444",
+      "reason": "Independent bounded duplicate screen: all six XML documents and 104 cross-family route variants across the three entities; no exact matches in sitemap, live routes or scoped remote/alias/article/event/redirect records. Recheck on PR before publication; no verified aliases to redirect.",
+      "checks": {
+        "repositoryCatalog": "reviewed",
+        "remoteCatalog": "reviewed",
+        "articleAndLodgingInventory": "reviewed",
+        "redirectHistory": "reviewed",
+        "productionRoutes": "reviewed",
+        "productionSitemaps": "reviewed",
+        "intentOverlap": "reviewed"
+      },
+      "aliases": [],
+      "overlapResolutions": [
+        {
+          "existingPathOrDraft": "Existing city and county visitor guides; separate constituent attractions and events",
+          "action": "distinct-intent",
+          "reason": "Broader city guides and independently operated venues are complementary; this page serves the dedicated Market Square Park, Houston visitor intent."
+        }
+      ]
     }
   ],
   "suppressedDrafts": [

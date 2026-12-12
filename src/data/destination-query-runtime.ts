@@ -1,6 +1,7 @@
 import { vanAreaOilMuseumAuthority } from "./van-area-oil-museum-authority";
 import { sutiCraftDistilleryAuthority } from "./suti-craft-distillery-authority";
 import { mountBonnellAuthority } from "./mount-bonnell-authority";
+import { ownerReviewedUrbanDestinations } from "./owner-reviewed-urban-authorities";
 import { ownerReviewedAustinDestinations } from "./owner-reviewed-austin-authorities";
 import { reviewedAttractionDestinations } from "./reviewed-attraction-authorities";
 import { isOfficialTexasNpsDestination } from "./texas-national-park-service-directory";
@@ -359,7 +360,7 @@ export async function listResolvedDestinations(params: Omit<DestinationQuery, "b
   const cityPassPreserved = await cityPassPreservedFor(params);
   const wacoPreserved = await wacoPreservedFor(params);
   // Preserve the existing remote/core/preserved/local source fallback contract.
-  const baseReady = reconcileExploreCatalog(mergeDestinations([vanAreaOilMuseumAuthority, sutiCraftDistilleryAuthority, mountBonnellAuthority, ...ownerReviewedAustinDestinations, ...reviewedAttractionDestinations], mergeDestinations(enriched, core, preserved, local)));
+  const baseReady = reconcileExploreCatalog(mergeDestinations([vanAreaOilMuseumAuthority, sutiCraftDistilleryAuthority, mountBonnellAuthority, ...ownerReviewedUrbanDestinations, ...ownerReviewedAustinDestinations, ...reviewedAttractionDestinations], mergeDestinations(enriched, core, preserved, local)));
   const wacoReady = reconcileExploreCatalog(mergeDestinations(wacoPreserved, baseReady));
   const primaryReady = reconcileExploreCatalog(mergeDestinations(
     wacoReady,
@@ -376,7 +377,7 @@ export async function listResolvedDestinations(params: Omit<DestinationQuery, "b
     cityPassPreserved,
     wacoPreserved,
   ));
-  const merged = mergeReadyCatalogs(reconcileExploreCatalog(mergeDestinations([vanAreaOilMuseumAuthority, sutiCraftDistilleryAuthority, mountBonnellAuthority, ...ownerReviewedAustinDestinations, ...reviewedAttractionDestinations], primaryReady)), fallbackReady);
+  const merged = mergeReadyCatalogs(reconcileExploreCatalog(mergeDestinations([vanAreaOilMuseumAuthority, sutiCraftDistilleryAuthority, mountBonnellAuthority, ...ownerReviewedUrbanDestinations, ...ownerReviewedAustinDestinations, ...reviewedAttractionDestinations], primaryReady)), fallbackReady);
   const scoped = filterDestinationsByScope(merged, params);
   // For bounded non-featured queries, apply the full Waco museum authority
   // upgrade only to actual returned rows. This avoids importing the 19 KB
@@ -395,7 +396,7 @@ async function getResolvedDestinationBase(slug: Slug) {
   }
   const comancheAuthority = reviewedComancheCanonical(slug);
   if (comancheAuthority) return comancheAuthority;
-  const reviewed = [vanAreaOilMuseumAuthority, sutiCraftDistilleryAuthority, mountBonnellAuthority, ...ownerReviewedAustinDestinations, ...reviewedAttractionDestinations].find((item) => item.slug === slug);
+  const reviewed = [vanAreaOilMuseumAuthority, sutiCraftDistilleryAuthority, mountBonnellAuthority, ...ownerReviewedUrbanDestinations, ...ownerReviewedAustinDestinations, ...reviewedAttractionDestinations].find((item) => item.slug === slug);
   if (reviewed) {
     const readyReviewed = resolveSeoReadyDestination(reviewed);
     if (readyReviewed) return readyReviewed;
@@ -536,7 +537,7 @@ export async function listResolvedDestinationSearchCatalog() {
     : [];
   // Preserve the established publication/readiness contract for the remote,
   // core and locally preserved index before overlaying source-verified Waco.
-  const preservedSearchCatalog = reconcileExploreCatalog(mergeDestinations([vanAreaOilMuseumAuthority, sutiCraftDistilleryAuthority, mountBonnellAuthority, ...ownerReviewedAustinDestinations, ...reviewedAttractionDestinations], reconcileExploreCatalog(mergeDestinations(enriched, core, preservedExploreDestinations))));
+  const preservedSearchCatalog = reconcileExploreCatalog(mergeDestinations([vanAreaOilMuseumAuthority, sutiCraftDistilleryAuthority, mountBonnellAuthority, ...ownerReviewedUrbanDestinations, ...ownerReviewedAustinDestinations, ...reviewedAttractionDestinations], reconcileExploreCatalog(mergeDestinations(enriched, core, preservedExploreDestinations))));
   const wacoFirstCatalog = reconcileExploreCatalog(mergeDestinations(wacoFallbacks, preservedSearchCatalog));
   const primaryReady = reconcileExploreCatalog(mergeDestinations(
     wacoFirstCatalog,
@@ -551,6 +552,6 @@ export async function listResolvedDestinationSearchCatalog() {
     cavernFallbacks,
     cityPassFallbacks,
   ));
-  const museumEnhancedCatalog = await enhanceWacoMuseumDestinations(mergeReadyCatalogs(reconcileExploreCatalog(mergeDestinations([vanAreaOilMuseumAuthority, sutiCraftDistilleryAuthority, mountBonnellAuthority, ...ownerReviewedAustinDestinations, ...reviewedAttractionDestinations], primaryReady)), fallbackReady));
+  const museumEnhancedCatalog = await enhanceWacoMuseumDestinations(mergeReadyCatalogs(reconcileExploreCatalog(mergeDestinations([vanAreaOilMuseumAuthority, sutiCraftDistilleryAuthority, mountBonnellAuthority, ...ownerReviewedUrbanDestinations, ...ownerReviewedAustinDestinations, ...reviewedAttractionDestinations], primaryReady)), fallbackReady));
   return reconcileExploreCatalog(museumEnhancedCatalog);
 }

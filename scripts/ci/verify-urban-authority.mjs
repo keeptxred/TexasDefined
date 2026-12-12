@@ -1,0 +1,83 @@
+import assert from "node:assert/strict";
+import {readFileSync,mkdirSync,writeFileSync} from "node:fs";
+import {createHash} from "node:crypto";
+import {parseGscSitemapXml,GSC_SITEMAP_SEEDS} from "./gsc-404-sitemap.mjs";
+const read=p=>readFileSync(p,"utf8");
+const records=JSON.parse(read("src/data/owner-reviewed-urban-authorities.ts").split("export const ownerReviewedUrbanDestinations: Destination[] = ")[1].trim().replace(/;$/,""));
+const manifest=JSON.parse(read("ops/editorial/urban-authority-image-sources.json"));
+const ledger=JSON.parse(read("ops/editorial/discovery-duplicate-review-ledger.json"));
+const mode=process.argv[2]||"static";
+const origin="https://texasdefined.com";
+const aliases={
+ "san-antonio-historic-market-square":["historic-market-square","san-antonio-historic-market-square","san-antonio-market-square","market-square-san-antonio","el-mercado","el-mercado-san-antonio"],
+ "dallas-arts-district":["dallas-arts-district","arts-district-dallas","dallas-downtown-arts-district"],
+ "houston-market-square-park":["houston-market-square-park","market-square-park-houston","market-square-park","houston-market-square"]
+};
+const families=["/destination/","/article/","/articles/","/explore/","/attraction/","/historic-site/","/guide/","/"];
+const evidence={mode,checkedAt:new Date().toISOString(),sourceSha:process.env.GITHUB_SHA,failures:[],routes:[],sitemaps:[],sources:[],photos:[],browser:[]};
+const safe=async(label,fn)=>{try{await fn()}catch(e){evidence.failures.push(label+": "+e.message);console.error(label,e.message)}};
+const output="artifacts/urban-authority";
+mkdirSync(output,{recursive:true});
+assert.deepEqual(records.map(r=>r.slug),Object.keys(aliases));
+for(const r of records){
+ const path="/destination/"+r.slug, m=manifest.find(x=>x.slug===r.slug);
+ assert.equal(ledger.reviews.find(x=>x.canonicalPath===path)?.decision,"new-canonical");
+ assert.ok(r.body.length>=11&&r.body.join(" ").split(/\s+/).length>=800,path+" original text");
+ assert.ok(r.visitorFaqs.length>=8&&r.authorityGuide.sources.length>=10&&r.authorityGuide.itineraries.length===3,path+" visitor depth");
+ assert.ok(Object.keys(r.bodyReferences).length>=8,path+" contextual citations");
+ for(const refs of Object.values(r.bodyReferences))for(const ref of refs)assert.ok(r.authorityGuide.sources.some(s=>s.url===ref.href),ref.href);
+ assert.equal(r.hero.src,m.photos[0].url); assert.equal(r.gallery[0].sourceUrl,m.photos[1].source);
+ assert.ok(read("src/data/image-rights.ts").includes(m.photos[0].file)); assert.ok(read("src/lib/reviewed-attraction-gallery-rights.ts").includes(m.photos[1].source));
+ const pattern=read("src/routes/destination.$slug.tsx").match(/const imageRights = (\/[^\n]+\/)\.test\(destination\.hero\.src\)/);
+ assert.ok(pattern&&new RegExp(pattern[1].slice(1,-1)).test(r.hero.src),path+" hero rights resolver");
+ for(const f of ["src/data/city-authority-profiles.ts","src/data/county-visitor-places.ts","src/lib/reviewed-attraction-canonical-redirect.ts","src/lib/hashed-asset-document-cache-policy.ts","scripts/ci/purge-cloudflare-cache.mjs"]) assert.ok(read(f).includes(path),f+" "+path);
+ for(const f of ["src/components/explore/MetroProximityHubPage.tsx","src/data/destination-editorial-links.ts","src/data/destination-curated-pairings.ts"]) assert.ok(read(f).includes('"'+r.slug+'"'),f+" "+path);
+ for(const f of ["src/data/destination-query-runtime.ts","src/routes/sitemap-explore[.]xml.ts"]) assert.ok(read(f).includes("ownerReviewedUrbanDestinations"),f);
+}
+console.log("Three static authority records passed.");
+const get=async(url,redirect="follow")=>fetch(url,{redirect,headers:{"user-agent":"TexasDefined Editorial SourceReview/1.0 (https://texasdefined.com/editorial-policy)","cache-control":"no-cache"},signal:AbortSignal.timeout(25000)});
+async function allSitemaps(){
+ const robots=await get(origin+"/robots.txt");assert.equal(robots.status,200);const text=await robots.text();
+ const pending=new Set([...GSC_SITEMAP_SEEDS,...[...text.matchAll(/^sitemap:\s*(https:\/\/texasdefined\.com\/[^\s]+\.xml)\s*$/gim)].map(x=>new URL(x[1]).pathname)]),seen=new Set(),counts=new Map();
+ while(pending.size){const path=pending.values().next().value;pending.delete(path);if(seen.has(path))continue;seen.add(path);const response=await get(origin+path);assert.equal(response.status,200,path);const result=parseGscSitemapXml(await response.text());evidence.sitemaps.push({path,kind:result.kind,count:result.paths.length});for(const p of result.paths)counts.set(p,(counts.get(p)||0)+1);for(const c of result.children)if(!seen.has(c))pending.add(c);}
+ return counts;
+}
+if(mode!=="static"){
+ let listed;await safe("all XML documents",async()=>{listed=await allSitemaps()});
+ if(listed){const tasks=[];for(const r of records){const canonical="/destination/"+r.slug;for(const v of aliases[r.slug].flatMap(s=>families.map(f=>f+s))){const expected=mode==="live"&&v===canonical;await safe("sitemap "+v,async()=>{assert.equal(listed.get(v)||0,expected?1:0,v)});tasks.push({v,expected});}}
+  let cursor=0;await Promise.all(Array.from({length:5},async()=>{while(cursor<tasks.length){const {v,expected}=tasks[cursor++];await safe("route "+v,async()=>{let res=await get(origin+v,"manual");evidence.routes.push({path:v,status:res.status,location:res.headers.get("location")});assert.ok(expected?res.status===200:[404,410].includes(res.status),v+" status "+res.status);await res.body?.cancel();});}}));
+ }
+ for(const m of manifest)for(const p of m.photos)await safe("exact photo "+p.file,async()=>{
+  const response=await get(p.url);assert.equal(response.status,200);assert.match(response.headers.get("content-type")||"",/^image\//);const bytes=Buffer.from(await response.arrayBuffer());assert.ok(bytes.length>10000&&bytes.length<8_000_000);const hash=createHash("sha256").update(bytes).digest("hex");evidence.photos.push({slug:m.slug,file:p.file,source:p.source,license:p.license,creator:p.creator,bytes:bytes.length,sha256:hash,finalUrl:response.url});
+ });
+ for(const r of records)for(const source of r.authorityGuide.sources)await safe("source "+source.url,async()=>{const response=await get(source.url);evidence.sources.push({slug:r.slug,url:source.url,status:response.status,finalUrl:response.url});await response.body?.cancel();assert.notEqual(response.status,404,"Official source removed");assert.notEqual(response.status,410,"Official source removed");});
+ for(const r of records){if(mode==="live")await safe("quarterly editorial due "+r.slug,async()=>{const age=(Date.now()-Date.parse(r.sourceCheckedAt))/86400000;assert.ok(age<=90,"Official sources require independent editorial reassessment; do not restamp automatically.");});}
+ if(mode==="live"){
+  const {createRequire}=await import("node:module");const require=createRequire(import.meta.url);const {chromium}=require("/tmp/texasdefined-wp-qa/node_modules/playwright-core");
+  const browser=await chromium.launch({headless:true,executablePath:process.env.CHROME_BIN||"/usr/bin/google-chrome",args:["--no-sandbox"]});
+  try{for(const r of records){
+   const canonical=origin+"/destination/"+r.slug;const m=manifest.find(x=>x.slug===r.slug);
+   const city=r.nearestTown.toLowerCase().replaceAll(" ","-");
+   for(const width of [1365,390,320])await safe("browser "+r.slug+" "+width,async()=>{
+    const page=await browser.newPage({viewport:{width,height:900}});try{
+     const response=await page.goto(canonical,{waitUntil:"domcontentloaded",timeout:45000});assert.equal(response.status(),200);
+     await page.locator("h1").first().waitFor();assert.equal(await page.locator('link[rel="canonical"]').getAttribute("href"),canonical);assert.ok(!/noindex/i.test(await page.locator('meta[name="robots"]').first().getAttribute("content").catch(()=>null)||""));assert.ok(!/noindex/i.test(response.headers()["x-robots-tag"]||""));
+     const h1=await page.locator("h1").count();assert.equal(h1,1);
+     
+     const main=page.locator("main").first();const text=await main.innerText();assert.ok(text.includes(r.visitorFacts[0].label));
+     const links=await main.locator("a[href]").evaluateAll(a=>a.map(x=>x.getAttribute("href")));
+     for(const path of ["/city/"+city,"/county/"+r.county.toLowerCase(),"/explore/near/"+city])assert.ok(links.includes(path)||links.includes(origin+path),path);
+     assert.ok(links.includes(m.photos[0].license),m.photos[0].license);assert.ok(links.includes(m.photos[1].license),m.photos[1].license);
+     for(const alt of [r.hero.alt,r.gallery[0].image.alt]){const img=page.getByAltText(alt,{exact:true}).first();await img.scrollIntoViewIfNeeded();await img.evaluate(el=>el.decode());assert.ok(await img.evaluate(el=>el.naturalWidth)>200,alt);}
+     const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1);assert.equal(overflow,false);
+     assert.ok(await page.locator('script[type="application/ld+json"]').count()>0);
+     evidence.browser.push({slug:r.slug,width,status:response.status(),title:await page.title(),h1,overflow});
+     await page.screenshot({path:output+"/"+r.slug+"-"+width+".png",fullPage:true});
+    }finally{await page.close()}
+   });
+   for(const path of ["/city/"+city,"/county/"+r.county.toLowerCase(),"/explore/near/"+city])await safe("backlink "+path,async()=>{const page=await browser.newPage();try{const res=await page.goto(origin+path,{waitUntil:"domcontentloaded",timeout:45000});assert.equal(res.status(),200);assert.ok(await page.locator('main a[href="/destination/'+r.slug+'"]').count()>0,path)}finally{await page.close()}});
+  }}finally{await browser.close()}
+ }
+}
+mkdirSync(output,{recursive:true});writeFileSync(output+"/evidence.json",JSON.stringify(evidence,null,2));
+assert.deepEqual(evidence.failures,[]);console.log(mode+" acceptance passed",evidence.routes.length,evidence.photos.length,evidence.browser.length);

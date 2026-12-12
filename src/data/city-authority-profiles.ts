@@ -188,6 +188,7 @@ const profiles: Record<string, CityAuthorityProfile> = {
       { name: 'Texas Medical Center', summary: 'A major employment and institutional district beside the Museum District whose hospitals, research campuses and transit patterns shape nearby housing and commuting.' },
     ],
     featured: [
+      {"eyebrow":"Downtown history","title":"Market Square Park, Houston","summary":"Visit the city’s founding-era civic square, public art and Lauren’s Garden; check current park events.","href":"/destination/houston-market-square-park"},
       { eyebrow: 'Garden & ecology', title: 'Houston Botanic Garden', summary: 'Plan a ticketed visit to plant collections, coastal prairie and wetlands near Sims Bayou; use the operator for current admission and closures.', href: '/destination/houston-botanic-garden' },
       { eyebrow: 'Space & science', title: 'Space Center Houston', summary: 'Plan a visit to the official visitor center for NASA Johnson Space Center and connect the city trip to Houston’s human-spaceflight history.', href: '/destination/space-center-houston' },
       { eyebrow: 'Family', title: 'Houston Zoo', summary: 'Use the dedicated Hermann Park zoo guide for one of the strongest family anchors in the Museum District.', href: '/destination/houston-zoo' },
@@ -274,6 +275,7 @@ const profiles: Record<string, CityAuthorityProfile> = {
       { name: 'Lower Greenville', summary: 'A restaurant, neighborhood and nightlife corridor northeast of downtown that feels distinct from the central business district.' },
     ],
     featured: [
+      {"eyebrow":"Arts & architecture","title":"Dallas Arts District","summary":"Compare independently ticketed museums, sculpture, performing arts and public architecture in one downtown district.","href":"/destination/dallas-arts-district"},
       { eyebrow: 'Heritage', title: 'Dallas Black History: Eight Landmark Places', summary: 'Research local Freedmen’s Towns, civil-rights organizing, Deep Ellum, the museum, a school, church and historic neighborhoods.', href: '/dallas-black-history' },
       { eyebrow: 'History', title: 'The Sixth Floor Museum at Dealey Plaza', summary: 'Use the dedicated destination guide to place the Kennedy assassination site within downtown Dallas history.', href: '/destination/sixth-floor-museum-at-dealey-plaza' },
       { eyebrow: 'Family', title: 'Dallas World Aquarium', summary: 'Plan the downtown aquarium-and-rainforest experience as an indoor anchor that can pair with nearby central-city stops.', href: '/destination/dallas-world-aquarium' },
@@ -541,6 +543,7 @@ const profiles: Record<string, CityAuthorityProfile> = {
       { name: 'Northwest & Medical Center', summary: 'Major health-care, university and suburban employment districts make northwest San Antonio a practical but car-oriented base.' },
     ],
     featured: [
+      {"eyebrow":"Market culture","title":"Historic Market Square, San Antonio","summary":"Explore two indoor markets, independent merchants, plaza traditions and free events; check holiday hours.","href":"/destination/san-antonio-historic-market-square"},
       { eyebrow: 'Free gardens', title: 'Japanese Tea Garden', summary: 'See the former limestone quarry, koi ponds and stone bridges at Brackenridge Park; the lower garden requires stairs.', href: '/destination/san-antonio-japanese-tea-garden' },
       { eyebrow: 'Texas history', title: 'The Alamo', summary: 'Start with the former mission and battle site, then connect it to the wider Spanish colonial mission story.', href: '/destination/the-alamo' },
       { eyebrow: 'Historic itinerary', title: 'Two-day San Antonio heritage route', summary: 'Plan the downtown Spanish plazas, José Antonio Navarro’s home, King William and all four NPS missions with verified access caveats.', href: '/article/historic-san-antonio-heritage-road-trip' },
