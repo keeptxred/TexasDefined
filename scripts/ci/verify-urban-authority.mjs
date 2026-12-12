@@ -7,6 +7,7 @@ const records=JSON.parse(read("src/data/owner-reviewed-urban-authorities.ts").sp
 const manifest=JSON.parse(read("ops/editorial/urban-authority-image-sources.json"));
 const ledger=JSON.parse(read("ops/editorial/discovery-duplicate-review-ledger.json"));
 const mode=process.argv[2]||"static";
+const isPublished=mode==="live"||mode==="preflight-published";
 const origin="https://texasdefined.com";
 const aliases={
  "san-antonio-historic-market-square":["historic-market-square","san-antonio-historic-market-square","san-antonio-market-square","market-square-san-antonio","el-mercado","el-mercado-san-antonio"],
@@ -14,7 +15,7 @@ const aliases={
  "houston-market-square-park":["houston-market-square-park","market-square-park-houston","market-square-park","houston-market-square"]
 };
 const families=["/destination/","/article/","/articles/","/explore/","/attraction/","/historic-site/","/guide/","/"];
-const evidence={mode,checkedAt:new Date().toISOString(),sourceSha:process.env.GITHUB_SHA,failures:[],routes:[],sitemaps:[],sources:[],photos:[],browser:[]};
+const evidence={mode,checkedAt:new Date().toISOString(),sourceSha:process.env.GITHUB_SHA,failures:[],routes:[],sitemaps:[],sources:[],photos:[],browser:[],backlinks:[]};
 const safe=async(label,fn)=>{try{await fn()}catch(e){evidence.failures.push(label+": "+e.message);console.error(label,e.message)}};
 const output="artifacts/urban-authority";
 mkdirSync(output,{recursive:true});
@@ -28,6 +29,7 @@ for(const r of records){
  for(const refs of Object.values(r.bodyReferences))for(const ref of refs)assert.ok(r.authorityGuide.sources.some(s=>s.url===ref.href),ref.href);
  assert.equal(r.hero.src,m.photos[0].url); assert.equal(r.gallery[0].sourceUrl,m.photos[1].source);
  assert.ok(read("src/data/image-rights.ts").includes(m.photos[0].file)); assert.ok(read("src/lib/reviewed-attraction-gallery-rights.ts").includes(m.photos[1].source));
+ assert.ok(read("src/routes/destination.$slug.tsx").includes("data-urban-metro-return-link"),"SSR metro return link");
  const pattern=read("src/routes/destination.$slug.tsx").match(/const imageRights = (\/[^\n]+\/)\.test\(destination\.hero\.src\)/);
  assert.ok(pattern&&new RegExp(pattern[1].slice(1,-1)).test(r.hero.src),path+" hero rights resolver");
  for(const f of ["src/data/city-authority-profiles.ts","src/data/county-visitor-places.ts","src/lib/reviewed-attraction-canonical-redirect.ts","src/lib/hashed-asset-document-cache-policy.ts","scripts/ci/purge-cloudflare-cache.mjs"]) assert.ok(read(f).includes(path),f+" "+path);
@@ -44,8 +46,8 @@ async function allSitemaps(){
 }
 if(mode!=="static"){
  let listed;await safe("all XML documents",async()=>{listed=await allSitemaps()});
- if(listed){const tasks=[];for(const r of records){const canonical="/destination/"+r.slug;for(const v of aliases[r.slug].flatMap(s=>families.map(f=>f+s))){const expected=mode==="live"&&v===canonical;await safe("sitemap "+v,async()=>{assert.equal(listed.get(v)||0,expected?1:0,v)});tasks.push({v,expected,canonical});}}
-  let cursor=0;await Promise.all(Array.from({length:5},async()=>{while(cursor<tasks.length){const {v,expected,canonical}=tasks[cursor++];await safe("route "+v,async()=>{let res=await get(origin+v,"manual");const row={path:v,status:res.status,location:res.headers.get("location")};evidence.routes.push(row);await res.body?.cancel();if(expected){assert.equal(res.status,200,v);return;}if([404,410].includes(res.status))return;assert.equal(res.status,301,v+" must be missing or a verified legacy redirect");assert.match(v,/^\/(?:attraction|historic-site)\//);const target=origin+"/destination/"+v.split("/").at(-1);assert.equal(new URL(row.location,origin).href,target,"unexpected legacy redirect target");const final=await get(target,"manual");row.final=target;row.finalStatus=final.status;await final.body?.cancel();assert.ok(mode==="live"&&target===origin+canonical?final.status===200:[404,410].includes(final.status),"unexpected terminal response "+final.status+" "+target);});}}));
+ if(listed){const tasks=[];for(const r of records){const canonical="/destination/"+r.slug;for(const v of aliases[r.slug].flatMap(s=>families.map(f=>f+s))){const expected=isPublished&&v===canonical;await safe("sitemap "+v,async()=>{assert.equal(listed.get(v)||0,expected?1:0,v)});tasks.push({v,expected,canonical});}}
+  let cursor=0;await Promise.all(Array.from({length:5},async()=>{while(cursor<tasks.length){const {v,expected,canonical}=tasks[cursor++];await safe("route "+v,async()=>{let res=await get(origin+v,"manual");const row={path:v,status:res.status,location:res.headers.get("location")};evidence.routes.push(row);await res.body?.cancel();if(expected){assert.equal(res.status,200,v);return;}if([404,410].includes(res.status))return;assert.equal(res.status,301,v+" must be missing or a verified legacy redirect");assert.ok(/^\/(?:attraction|historic-site)\//.test(v)||(isPublished&&v==="/explore/"+canonical.split("/").at(-1)),"unexpected redirect family "+v);const target=origin+"/destination/"+v.split("/").at(-1);assert.equal(new URL(row.location,origin).href,target,"unexpected legacy redirect target");const final=await get(target,"manual");row.final=target;row.finalStatus=final.status;await final.body?.cancel();assert.ok(isPublished&&target===origin+canonical?final.status===200:[404,410].includes(final.status),"unexpected terminal response "+final.status+" "+target);});}}));
  }
  for(const m of manifest)for(const p of m.photos)await safe("exact photo "+p.file,async()=>{
   const response=await get(p.url);assert.equal(response.status,200);assert.match(response.headers.get("content-type")||"",/^image\//);const bytes=Buffer.from(await response.arrayBuffer());assert.ok(bytes.length>10000&&bytes.length<8_000_000);const hash=createHash("sha256").update(bytes).digest("hex");evidence.photos.push({slug:m.slug,file:p.file,source:p.source,license:p.license,creator:p.creator,bytes:bytes.length,sha256:hash,finalUrl:response.url});
@@ -58,6 +60,7 @@ if(mode!=="static"){
   try{for(const r of records){
    const canonical=origin+"/destination/"+r.slug;const m=manifest.find(x=>x.slug===r.slug);
    const city=r.nearestTown.toLowerCase().replaceAll(" ","-");
+   await safe("SSR metro "+r.slug,async()=>{const response=await get(canonical);assert.equal(response.status,200);const html=await response.text();assert.ok(/<a\b[^>]*data-urban-metro-return-link[^>]*>/i.test(html),"missing stable SSR metro link");});
    for(const width of [1365,390,320])await safe("browser "+r.slug+" "+width,async()=>{
     const page=await browser.newPage({viewport:{width,height:900}});try{
      const response=await page.goto(canonical,{waitUntil:"domcontentloaded",timeout:45000});assert.equal(response.status(),200);
@@ -66,6 +69,7 @@ if(mode!=="static"){
      
      const main=page.locator("main").first();const text=await main.innerText();assert.ok(text.includes(r.visitorFacts[0].label));
      const links=await main.locator("a[href]").evaluateAll(a=>a.map(x=>x.getAttribute("href")));
+     assert.equal(await main.locator("a[data-urban-metro-return-link]").getAttribute("href"),"/explore/near/"+city);
      for(const path of ["/city/"+city,"/county/"+r.county.toLowerCase(),"/explore/near/"+city])assert.ok(links.includes(path)||links.includes(origin+path),path);
      assert.ok(links.includes(m.photos[0].license),m.photos[0].license);assert.ok(links.includes(m.photos[1].license),m.photos[1].license);
      for(const alt of [r.hero.alt,r.gallery[0].image.alt]){const img=page.getByAltText(alt,{exact:true}).first();await img.scrollIntoViewIfNeeded();await img.evaluate(el=>el.decode());assert.ok(await img.evaluate(el=>el.naturalWidth)>200,alt);}
@@ -75,7 +79,7 @@ if(mode!=="static"){
      await page.screenshot({path:output+"/"+r.slug+"-"+width+".png",fullPage:true});
     }finally{await page.close()}
    });
-   for(const path of ["/city/"+city,"/county/"+r.county.toLowerCase(),"/explore/near/"+city])await safe("backlink "+path,async()=>{const page=await browser.newPage();try{const res=await page.goto(origin+path,{waitUntil:"domcontentloaded",timeout:45000});assert.equal(res.status(),200);assert.ok(await page.locator('main a[href="/destination/'+r.slug+'"]').count()>0,path)}finally{await page.close()}});
+   for(const path of ["/city/"+city,"/county/"+r.county.toLowerCase(),"/explore/near/"+city])await safe("backlink "+path,async()=>{const page=await browser.newPage();try{const res=await page.goto(origin+path,{waitUntil:"domcontentloaded",timeout:45000});assert.equal(res.status(),200);assert.ok(await page.locator('main a[href="/destination/'+r.slug+'"]').count()>0,path);evidence.backlinks.push({slug:r.slug,path,status:res.status()})}finally{await page.close()}});
   }}finally{await browser.close()}
  }
 }
