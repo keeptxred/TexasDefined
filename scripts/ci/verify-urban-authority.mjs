@@ -39,7 +39,7 @@ const get=async(url,redirect="follow")=>fetch(url,{redirect,headers:{"user-agent
 async function allSitemaps(){
  const robots=await get(origin+"/robots.txt");assert.equal(robots.status,200);const text=await robots.text();
  const pending=new Set([...GSC_SITEMAP_SEEDS,...[...text.matchAll(/^sitemap:\s*(https:\/\/texasdefined\.com\/[^\s]+\.xml)\s*$/gim)].map(x=>new URL(x[1]).pathname)]),seen=new Set(),counts=new Map();
- while(pending.size){const path=pending.values().next().value;pending.delete(path);if(seen.has(path))continue;seen.add(path);const response=await get(origin+path);assert.equal(response.status,200,path);const result=parseGscSitemapXml(await response.text());evidence.sitemaps.push({path,kind:result.kind,count:result.paths.length});for(const p of result.paths)counts.set(p,(counts.get(p)||0)+1);for(const c of result.children)if(!seen.has(c))pending.add(c);}
+ while(pending.size){const path=pending.values().next().value;pending.delete(path);if(seen.has(path))continue;seen.add(path);const response=await get(origin+path);assert.equal(response.status,200,path);const xml=await response.text();if(/<rss\b/i.test(xml)&&!/<(?:sitemapindex|urlset)\b/i.test(xml)){evidence.sitemaps.push({path,kind:"rss-feed-not-sitemap",count:0});continue;}let result;try{result=parseGscSitemapXml(xml)}catch(e){throw Error(path+": "+e.message)}evidence.sitemaps.push({path,kind:result.kind,count:result.paths.length});for(const p of result.paths)counts.set(p,(counts.get(p)||0)+1);for(const c of result.children)if(!seen.has(c))pending.add(c);}
  return counts;
 }
 if(mode!=="static"){

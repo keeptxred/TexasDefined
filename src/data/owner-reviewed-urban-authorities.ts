@@ -641,7 +641,7 @@ export const ownerReviewedUrbanDestinations: Destination[] = [
     ],
     "body": [
       "Market Square Park sits at 301 Milam Street in downtown Houston. It is a compact public green space where you can see art, pause under trees or spend time between destinations on surrounding historic streets. The park's regular visitor hours are listed as 6 a.m. to 11 p.m. daily by Downtown Houston+. Public entry is free; an event, restaurant meal or parking space is a separate matter. A first-time visitor can see its main features in about 30–60 minutes.",
-      "The location is central to Houston’s earliest urban development. The city historical commission records that Market Square was laid out in 1836, bounded by Milam, Travis, Congress and Preston streets. For much of the following century, the square functioned as a public market and the seat of city government. This made it a meeting point for commerce and civic life, unlike a park set aside solely for recreation. The historical report notes the nearby significance of Allen’s Landing, another important early Houston location.",
+      "The location is central to Houston’s early urban development. The Harris County historical marker inventory records that surveyors Gail Borden Jr. and Moses Lapham laid out Congress Square in 1836. Bounded by Milam, Travis, Congress and Preston streets, it became a place for trade rather than the planned permanent Republic of Texas capitol. A municipal market house and city hall occupied the site beginning in the 1840s. The historic marker stands near the northeast corner of the present park.",
       "Downtown Houston+ describes four successive City Hall buildings at the square. The civic and market uses ended, the area later became a parking lot, and efforts to create green space took shape in the 1970s. A major redesign reopened the park in 2010. That sequence matters: the present lawn and paths are a contemporary landscape occupying a historic site, not surviving gardens from the Republic of Texas era. Look at the surrounding urban blocks as a way to understand the change in the center of the city.",
       "One recognizable feature is Points of View, a tall artwork by Texas sculptor James Surls, dedicated in 1992. It gives the square a visual focal point distinct from the surrounding restaurant and office buildings. The park also contains walking paths and mature trees. Pause near the art rather than rushing through solely as a shortcut to another attraction. The park's scale favors a quiet visit rather than a long hike or a large children's playground itinerary.",
       "Lauren’s Garden is a memorial within the park honoring Lauren Catuzzi, a Houstonian who died on United Airlines Flight 93 on September 11, 2001. The downtown organization held a 25th-anniversary remembrance in 2026. Give the memorial the space and respect it deserves; it is not an ordinary play or pet area. Families can explain the significance in age-appropriate terms before moving to the rest of the park. The dog run is a separate amenity and should be used according to its posted rules.",
@@ -649,7 +649,7 @@ export const ownerReviewedUrbanDestinations: Destination[] = [
       "The food kiosk and café have changed over time. Older park information announced a 2025 restaurant opening. The downtown organization separately lists a July 14, 2026 grand-opening event for Petite Lucie and now provides a venue page with listed daily hours of 7 a.m.–9 p.m. Confirm operating hours with the restaurant before planning around a meal. These dates explain why an older guide mentioning a previous tenant or a future opening is not reliable for present-day dining.",
       "If you are starting elsewhere downtown, walking to the park can be more convenient than moving the car. For a driving visit, choose a posted public lot or garage; the park does not include a reserved visitor parking space. Look at the street approaches when planning a wheelchair or stroller route, and confirm any temporary event barriers directly with the organizer. For a short midday stop, bring water in warm weather and allow time to sit in the shade; for an evening outing, plan your return route rather than relying on an assumed event ending time.",
       "Market Square works best as an introduction to Houston’s downtown history, a lunch setting or a pause before another destination. It is smaller and more civic in character than a sprawling regional park. The two documentary photographs show the landscape in 2011 and 2013; the newer onsite dining arrangements and current event setup should be checked against the operator’s information. TexasDefined's recommended visit length is an editorial guide, not a required reservation.",
-      "The park should not be confused with the larger Main Street Market Square Historic District. The city's preservation manual describes a roughly 12-full-block and four-partial-block district extending toward Buffalo Bayou, Fannin Street and Texas Avenue. The square is only one site within that area. If historic architecture is your main interest, use the city's boundary information to choose an additional walk; if you mainly want a brief shaded stop, stay within the park.",
+      "The park should not be confused with the larger Main Street/Market Square Historic District. The National Park Service's National Register record describes the district as roughly bounded by Buffalo Bayou, Fannin Street, Texas Avenue and Milam Street. The park is only one site within that wider neighborhood. If historic architecture is your main interest, use that district information for an additional walk. The state historical marker inventory provides the context for the original square itself, while the park operator describes the present landscape.",
       "The downtown transportation guide offers parking information and road or sidewalk closure resources. Use it for the actual day of your outing; event traffic and construction may change your preferred approach. For a group meeting at the park, agree on a street corner or other recognizable meeting point in advance. An advertised parking space or restaurant reservation is independent of park entry, and the park's operating hours do not establish when adjacent businesses close."
     ],
     "id": "reviewed-attraction-houston-market-square-park",
@@ -690,7 +690,7 @@ export const ownerReviewedUrbanDestinations: Destination[] = [
       {
         "question": "Where is the park?",
         "answer": "301 Milam Street, bounded by Milam, Travis, Congress and Preston.",
-        "sourceUrl": "https://houstontx.gov/citysec/backup/2008/031108.pdf"
+        "sourceUrl": "https://historicalcommission.harriscountytx.gov/Historical-Markers/Historical-Marker-Inventory/Marker-Details/market-square-old"
       },
       {
         "question": "Is there a dog area?",
@@ -714,8 +714,8 @@ export const ownerReviewedUrbanDestinations: Destination[] = [
       },
       {
         "question": "Is the park the same as the historic district?",
-        "answer": "No. The park occupies one block; the city's broader Main Street Market Square Historic District covers several surrounding blocks.",
-        "sourceUrl": "https://www.houstontx.gov/planning/HistoricPres/HistoricPreservationManual/historic_districts/main_street_boundaries.html"
+        "answer": "No. The park occupies one block; the National Register district extends roughly from Buffalo Bayou to Texas Avenue and between Milam and Fannin streets.",
+        "sourceUrl": "https://npgallery.nps.gov/AssetDetail/NRIS/83004471"
       }
     ],
     "visitorFacts": [
@@ -737,7 +737,7 @@ export const ownerReviewedUrbanDestinations: Destination[] = [
         "topic": "access",
         "label": "Location",
         "detail": "301 Milam St; a city-block park between four historic downtown streets.",
-        "sourceUrl": "https://houstontx.gov/citysec/backup/2008/031108.pdf",
+        "sourceUrl": "https://historicalcommission.harriscountytx.gov/Historical-Markers/Historical-Marker-Inventory/Marker-Details/market-square-old",
         "checkedAt": "2026-12-12"
       }
     ],
@@ -787,9 +787,9 @@ export const ownerReviewedUrbanDestinations: Destination[] = [
           "scope": "Address, hours, amenities, public art, programming"
         },
         {
-          "label": "Houston historical commission",
-          "url": "https://houstontx.gov/citysec/backup/2008/031108.pdf",
-          "scope": "Founding-era civic square and early city hall history"
+          "label": "Harris County historical marker inventory",
+          "url": "https://historicalcommission.harriscountytx.gov/Historical-Markers/Historical-Marker-Inventory/Marker-Details/market-square-old",
+          "scope": "1836 plat, city hall/market and marker location"
         },
         {
           "label": "Lauren’s Garden remembrance",
@@ -817,14 +817,14 @@ export const ownerReviewedUrbanDestinations: Destination[] = [
           "scope": "Travel options and closure information"
         },
         {
-          "label": "City historic district boundaries",
-          "url": "https://www.houstontx.gov/planning/HistoricPres/HistoricPreservationManual/historic_districts/main_street_boundaries.html",
-          "scope": "Broader district and park distinction"
+          "label": "National Park Service historic district record",
+          "url": "https://npgallery.nps.gov/AssetDetail/NRIS/83004471",
+          "scope": "National Register district boundaries"
         },
         {
-          "label": "City park inventory",
-          "url": "https://houstontx.gov/parks/pdfs/2011/HPARDInventory.pdf",
-          "scope": "Historical city park inventory"
+          "label": "Texas Historical Commission Atlas",
+          "url": "https://atlas.thc.texas.gov/Details/5201010724",
+          "scope": "Old Market Square marker record"
         },
         {
           "label": "Downtown news archive",
@@ -842,8 +842,8 @@ export const ownerReviewedUrbanDestinations: Destination[] = [
       ],
       "1": [
         {
-          "href": "https://houstontx.gov/citysec/backup/2008/031108.pdf",
-          "label": "Houston historical commission"
+          "href": "https://historicalcommission.harriscountytx.gov/Historical-Markers/Historical-Marker-Inventory/Marker-Details/market-square-old",
+          "label": "Harris County historical marker inventory"
         }
       ],
       "2": [
@@ -852,8 +852,8 @@ export const ownerReviewedUrbanDestinations: Destination[] = [
           "label": "Downtown Houston+ park guide"
         },
         {
-          "href": "https://houstontx.gov/citysec/backup/2008/031108.pdf",
-          "label": "Houston historical commission"
+          "href": "https://historicalcommission.harriscountytx.gov/Historical-Markers/Historical-Marker-Inventory/Marker-Details/market-square-old",
+          "label": "Harris County historical marker inventory"
         }
       ],
       "3": [
@@ -902,12 +902,12 @@ export const ownerReviewedUrbanDestinations: Destination[] = [
       ],
       "9": [
         {
-          "href": "https://www.houstontx.gov/planning/HistoricPres/HistoricPreservationManual/historic_districts/main_street_boundaries.html",
-          "label": "City historic district boundaries"
+          "href": "https://npgallery.nps.gov/AssetDetail/NRIS/83004471",
+          "label": "National Park Service historic district record"
         },
         {
-          "href": "https://houstontx.gov/parks/pdfs/2011/HPARDInventory.pdf",
-          "label": "City park inventory"
+          "href": "https://atlas.thc.texas.gov/Details/5201010724",
+          "label": "Texas Historical Commission Atlas"
         }
       ],
       "10": [
