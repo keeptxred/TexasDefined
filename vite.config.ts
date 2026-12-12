@@ -88,6 +88,23 @@ export default defineConfig({
       router: {
         autoCodeSplitting: false,
       },
+      // Isolated static-HTML experiment only. Keep normal production builds
+      // and routing unchanged: invoking this probe is not approval to deploy
+      // the generated asset. Do not enable it on the production workflow.
+      ...(process.env.TD_PRERENDER_PROBE === "1" ? {
+        prerender: {
+          enabled: true,
+          autoStaticPathsDiscovery: false,
+          autoSubfolderIndex: false,
+          crawlLinks: false,
+          concurrency: 1,
+          failOnError: true,
+          retryCount: 0,
+          maxRedirects: 0,
+          filter: ({ path }: { path: string }) => path === "/about",
+        },
+        pages: [{ path: "/about", prerender: { enabled: true, outputPath: "/about.html" } }],
+      } : {}),
     }),
     tsConfigPaths(),
     tailwindcss(),
