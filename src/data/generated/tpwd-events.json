@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T03:01:54.662Z",
+  "generatedAt": "2026-12-12T04:17:55.028Z",
   "sourceUrl": "https://tpwd.texas.gov/calendar",
   "events": [
     {
@@ -7,12 +7,6 @@
       "startDate": "2026-12-11",
       "parkKey": "eisenhower",
       "officialUrl": "https://tpwd.texas.gov/calendar/eisenhower/6th-annual-light-up-the-park/2026-12-11"
-    },
-    {
-      "title": "A Pineywoods Christmas",
-      "startDate": "2026-12-11",
-      "parkKey": "tyler",
-      "officialUrl": "https://tpwd.texas.gov/calendar/tyler/a-pineywoods-christmas-1/2026-12-11"
     },
     {
       "title": "Arts & Crafts",
@@ -23,26 +17,8 @@
     {
       "title": "Christmas in the Park",
       "startDate": "2026-12-11",
-      "parkKey": "guadalupe-river",
-      "officialUrl": "https://tpwd.texas.gov/calendar/guadalupe-river/christmas-in-the-park-1/2026-12-11"
-    },
-    {
-      "title": "Christmas in the Park",
-      "startDate": "2026-12-11",
       "parkKey": "atlanta",
       "officialUrl": "https://tpwd.texas.gov/calendar/atlanta/christmas-in-the-park/2026-12-11"
-    },
-    {
-      "title": "Christmas Star Party",
-      "startDate": "2026-12-11",
-      "parkKey": "tyler",
-      "officialUrl": "https://tpwd.texas.gov/calendar/tyler/christmas-star-party/2026-12-11"
-    },
-    {
-      "title": "History in Lights",
-      "startDate": "2026-12-11",
-      "parkKey": "goliad",
-      "officialUrl": "https://tpwd.texas.gov/calendar/goliad/history-in-lights-1/2026-12-11"
     },
     {
       "title": "Meet The Longhorns",
