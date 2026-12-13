@@ -12,7 +12,10 @@ export const REVIEWED_ATTRACTION_CANONICAL_PATHS = [
   "/destination/historic-driskill-hotel",
   "/destination/san-antonio-historic-market-square",
   "/destination/dallas-arts-district",
-  "/destination/houston-market-square-park"
+  "/destination/houston-market-square-park",
+  "/destination/south-congress-avenue-austin",
+  "/destination/log-cabin-village-fort-worth",
+  "/destination/el-paso-scenic-drive"
 ] as const;
 const canonicalPaths = new Set<string>(REVIEWED_ATTRACTION_CANONICAL_PATHS);
 
