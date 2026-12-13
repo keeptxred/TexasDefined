@@ -73,6 +73,7 @@
       "hmstc.houstonisd.org",
       "hs.sabineisd.org",
       "hsisl.harmonytx.org",
+      "ivsec.apluscharterschools.org",
       "jhcisdhhs.ss19.sharpschool.com",
       "judsonhs.judsonisd.org",
       "kashmere.houstonisd.org",
@@ -115,6 +116,7 @@
       "www.birdvilleschools.net",
       "www.boswellathletics.com",
       "www.brazosportisd.net",
+      "www.bvisd.net",
       "www.ccity.esc14.net",
       "www.centerisd.org",
       "www.centerville.k12.tx.us",
@@ -256,6 +258,9 @@
       "www.humbleisd.net",
       "www.huntingtonisd.com",
       "www.huntsville-isd.org",
+      "www.idalouisd.net",
+      "www.inglesideisd.org",
+      "www.ingramisd.net",
       "www.jacketnationathletics.com",
       "www.lantana.hcasaints.org",
       "www.navarroisd.us",
@@ -2169,6 +2174,41 @@
       "slug": "hutto",
       "url": "https://www.hipponation.org/bond2023/rezoning",
       "reviewAfter": "2027-03-11",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "idalou",
+      "url": "https://www.idalouisd.net/athletics",
+      "reviewAfter": "2027-03-13",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "imperial-buena-vista",
+      "url": "https://www.bvisd.net/page/athletics",
+      "reviewAfter": "2027-03-13",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "ingleside",
+      "url": "https://www.inglesideisd.org/o/ihs/news",
+      "reviewAfter": "2027-03-13",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "ingram-moore",
+      "url": "https://www.ingramisd.net/itmfootball",
+      "reviewAfter": "2027-03-13",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "inspired-vision-academy-dallas",
+      "url": "https://ivsec.apluscharterschools.org/95350_2",
+      "reviewAfter": "2027-03-13",
       "contentFingerprint": null,
       "lastObservedAt": null
     }
