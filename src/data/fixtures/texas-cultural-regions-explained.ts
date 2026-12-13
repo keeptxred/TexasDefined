@@ -20,6 +20,7 @@ export const texasCulturalRegionsExplainedArticle: Article = {
   },
   authorId: "a-marisol",
   publishedAt: "2026-08-13",
+  updatedAt: "2026-12-11",
   readingMinutes: 18,
   tags: [
     "texas cultural regions",
