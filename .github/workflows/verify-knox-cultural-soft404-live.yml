@@ -42,7 +42,7 @@ jobs:
           for(const f of readdirSync(dir).filter(f=>f.endsWith('.json'))){
             const x=JSON.parse(readFileSync(dir+'/'+f,'utf8'));
             const a=x.audits||{};
-            console.log('SOFT404_LIGHTHOUSE '+JSON.stringify({file:f,finalUrl:x.finalDisplayedUrl||x.finalUrl,error:x.runtimeError||null,scores:Object.fromEntries(Object.entries(x.categories||{}).map(([k,v])=>[k,v.score])),lcp:a['largest-contentful-paint']?.numericValue,cls:a['cumulative-layout-shift']?.numericValue,tbt:a['total-blocking-time']?.numericValue,failedAudits:Object.values(a).filter(v=>v.score!==null&&v.score<1&&v.scoreDisplayMode==='binary').map(v=>({id:v.id,title:v.title}))}));
+            console.log('SOFT404_LIGHTHOUSE '+JSON.stringify({file:f,finalUrl:x.finalDisplayedUrl||x.finalUrl,error:x.runtimeError||null,scores:Object.fromEntries(Object.entries(x.categories||{}).map(([k,v])=>[k,v.score])),lcp:a['largest-contentful-paint']?.numericValue,cls:a['cumulative-layout-shift']?.numericValue,tbt:a['total-blocking-time']?.numericValue,failedAudits:Object.values(a).filter(v=>v.score!==null&&v.score<1&&v.scoreDisplayMode==='binary').map(v=>({id:v.id,title:v.title,items:v.id==='deprecations'||v.id==='valid-source-maps'?v.details?.items:undefined})),lcpElement:a['largest-contentful-paint-element']?.details?.items,lcpBreakdown:a['lcp-breakdown-insight']?.details,networkImages:a['network-requests']?.details?.items?.filter(v=>v.resourceType==='Image').map(v=>({url:v.url,transferSize:v.transferSize,resourceSize:v.resourceSize,statusCode:v.statusCode}))}));
             if(x.runtimeError||!x.categories?.performance||!x.categories?.seo)process.exitCode=1;
           }
           NODE
