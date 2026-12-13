@@ -9,6 +9,9 @@ import type { Destination } from "./types";
  * gives state parks and adjacent attractions a reverse link back to the cavern.
  */
 const CURATED_PAIRINGS: Readonly<Record<string, readonly string[]>> = {
+  "south-congress-avenue-austin": ["congress-avenue-bridge-bats","historic-driskill-hotel","texas-state-capitol"],
+  "log-cabin-village-fort-worth": ["fort-worth-water-gardens","fort-worth-stockyards"],
+  "el-paso-scenic-drive": ["franklin-mountains-state-park","chamizal-national-memorial"],
   "san-antonio-historic-market-square": ["the-alamo","casa-navarro","san-antonio-river-walk"],
   "dallas-arts-district": ["sixth-floor-museum-at-dealey-plaza","dallas-world-aquarium"],
   "houston-market-square-park": ["houston-botanic-garden"],
