@@ -14,6 +14,11 @@ export type VerifiedFootballSchoolIdentity = {
 // Verify identities classification-first (6A, then 5A through 1A); the original user-supplied seed list
 // must never control profile availability, public order, or enrichment priority.
 export const VERIFIED_FOOTBALL_SCHOOL_IDENTITIES: readonly VerifiedFootballSchoolIdentity[] = [
+  { slug: 'inspired-vision-academy-dallas', mascot: 'Eagles', sourceUrl: 'https://ivsec.apluscharterschools.org/95350_2', sourceLabel: 'Official school or district athletics identity', verifiedAt: '2026-12-13' },
+  { slug: 'ingram-moore', mascot: 'Warriors', sourceUrl: 'https://www.ingramisd.net/itmfootball', sourceLabel: 'Official school or district athletics identity', verifiedAt: '2026-12-13' },
+  { slug: 'ingleside', mascot: 'Mustangs', sourceUrl: 'https://www.inglesideisd.org/o/ihs/article/3050909', sourceLabel: 'Official school or district athletics identity', verifiedAt: '2026-12-13', colors: 'Blue and white', colorsSourceUrl: 'https://www.inglesideisd.org/o/ihs/article/3050909', colorsSourceLabel: 'Official July 2026 announcement', colorsVerifiedAt: '2026-12-13' },
+  { slug: 'imperial-buena-vista', mascot: 'Longhorns', sourceUrl: 'https://www.bvisd.net/', sourceLabel: 'Official school or district athletics identity', verifiedAt: '2026-12-13' },
+  { slug: 'idalou', mascot: 'Wildcats', sourceUrl: 'https://idalouisd.net/hsfootball', sourceLabel: 'Official school or district athletics identity', verifiedAt: '2026-12-13' },
   { slug: 'hutto', mascot: 'Hippos', sourceUrl: 'https://www.hipponation.org/', sourceLabel: 'Official school or district athletics identity', verifiedAt: '2026-12-11' },
   { slug: 'huntsville', mascot: 'Hornets', sourceUrl: 'https://www.huntsville-isd.org/live_feeds/12945476', sourceLabel: 'Official school or district athletics identity', verifiedAt: '2026-12-11' },
   { slug: 'huntington', mascot: 'Red Devils', sourceUrl: 'https://www.huntingtonisd.com/district/district_leadership/superintendent', sourceLabel: 'Official school or district athletics identity', verifiedAt: '2026-12-11' },
