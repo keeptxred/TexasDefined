@@ -23,14 +23,20 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          fetch-depth: 0
           ref: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.head_sha || github.event_name == 'pull_request' && github.event.pull_request.head.sha || github.sha }}
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
       - run: node scripts/ci/verify-urban-authority.mjs static
-      - name: Maintenance preflight - exact published canonicals, duplicates and photo bytes
+      - name: Publication preflight - base cohort live, new candidates absent
         if: github.event_name == 'pull_request'
-        run: node scripts/ci/verify-urban-authority.mjs preflight-published
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          git show "$BASE_SHA:src/data/owner-reviewed-urban-authorities.ts" > /tmp/urban-base.ts
+          export URBAN_PREFLIGHT_PUBLISHED_SLUGS="$(node -e 'const fs=require("fs");console.log(JSON.parse(fs.readFileSync("/tmp/urban-base.ts","utf8").split("export const ownerReviewedUrbanDestinations: Destination[] = ")[1].trim().replace(/;$/,"")).map(r=>r.slug).join(","))')"
+          node scripts/ci/verify-urban-authority.mjs preflight
       - name: Prepare actual Chrome
         if: github.event_name != 'pull_request'
         run: |
@@ -58,7 +64,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: |
-          title='Three urban authority guides require editorial review'
+          title='Urban authority guides require editorial review'
           if [ -z "$(gh issue list --state open --search "\"$title\" in:title" --json number --jq '.[0].number // empty')" ]; then
             gh issue create --title "$title" --body 'Monthly checks detected a live acceptance failure or 90-day source-review deadline. Inspect the artifact, verify venue facts independently, and correct or refresh the exact approved guides. Do not automatically restamp editorial dates.'
           fi
