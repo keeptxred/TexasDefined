@@ -180,9 +180,18 @@ export function allTimeFootballHistoryFromLoaded(
   const isCarroll2003Typo = normalizeSchoolName(base.schoolName) === 'southlake carroll'
     && base.stateTitles === 9
     && /(?:^|[,;])03\*/.test(base.appearanceYears);
+  // The original championship-year UIL archive lists Ingleside's 1962 and
+  // 1964 finals as 1A. The aggregated appearances table currently labels
+  // both as 3A. Correct only this exact disputed row, leaving counts intact.
+  const isInglesideClassTypo = normalizeSchoolName(base.schoolName) === 'ingleside'
+    && base.stateTitles === 0 && base.stateFinalAppearances === 2
+    && /^3A:\s*1962,\s*(?:19)?64$/i.test(base.appearanceYears.trim());
   const documentedCorrection = isCarroll2003Typo ? {
     note: "UIL's summary incorrectly marks the 2003 Carroll appearance as a title. UIL's direct game recap says Katy won 16–15; Carroll ISD counts eight actual championships.",
     sourceUrl: 'https://www.uiltexas.org/100/football',
+  } : isInglesideClassTypo ? {
+    note: "UIL's original year-by-year championship list records both Ingleside runner-up appearances as Class 1A: Rotan 39–6 in 1962 and Archer City 13–6 in 1964. The aggregate row labels them 3A; the original classifications are displayed here.",
+    sourceUrl: 'https://wwwprod.uiltexas.org/historical-archives/athletics/archives/football/champions.html',
   } : undefined;
 
   const supplementedFinals = (recentHistory?.finals ?? [])
@@ -197,7 +206,7 @@ export function allTimeFootballHistoryFromLoaded(
   return {
     stateTitles: base.stateTitles - (isCarroll2003Typo ? 1 : 0) + supplementedFinals.filter((final) => final.result === 'Champion').length,
     stateFinalAppearances: base.stateFinalAppearances + supplementedFinals.length,
-    appearanceYears: isCarroll2003Typo ? base.appearanceYears.replace(/03\*/, '03') : base.appearanceYears,
+    appearanceYears: isCarroll2003Typo ? base.appearanceYears.replace(/03\*/, '03') : isInglesideClassTypo ? '1A:1962,64' : base.appearanceYears,
     documentedCorrection,
     publishedThroughYear: history.publishedThroughYear,
     supplementedFinals,

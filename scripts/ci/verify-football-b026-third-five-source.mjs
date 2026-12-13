@@ -16,4 +16,17 @@ assert.equal(new Set(paragraphs).size,25);assert.equal(new Set(questions).size,3
 const server=read('src/data/high-school-football/football-program-profile.server.ts');assert.ok(server.includes('getBatch026ThirdFiveEditorial(canonicalSlug)')&&server.includes('getBatch026ThirdFiveEditorial(legacy.featured.slug)'));
 assert.ok(read('src/routes/texas-high-school-football-teams_.$slug.lazy.tsx').includes('BATCH026_THIRD_FIVE_COUNTY_EDGES.map'));
 assert.ok(read('src/routes/$kind.$slug.lazy.tsx').includes('BATCH026_THIRD_FIVE_COUNTY_EDGES.filter'));
+// Test the real shared history function using Node22 type stripping; no network.
+const { allTimeFootballHistoryFromLoaded } = await import('../../src/data/high-school-football/uil-football-all-time-history.server.ts');
+const row={schoolName:'Ingleside',stateTitles:0,stateFinalAppearances:2,appearanceYears:'3A:1962,64'};
+const fixture={loadedAt:0,publishedThroughYear:2025,rows:[row],bySchool:new Map([['ingleside',row]])};
+const corrected=allTimeFootballHistoryFromLoaded(fixture,null,'Ingleside');
+assert.equal(corrected.appearanceYears,'1A:1962,64');
+assert.equal(corrected.stateFinalAppearances,2);
+assert.equal(corrected.stateTitles,0);
+assert.ok(corrected.documentedCorrection.sourceUrl.includes('champions.html'));
+row.appearanceYears='1A:1962,64';
+assert.equal(allTimeFootballHistoryFromLoaded(fixture,null,'Ingleside').documentedCorrection,undefined);
+row.schoolName='Other school';row.appearanceYears='3A:1962,64';
+assert.equal(allTimeFootballHistoryFromLoaded(fixture,null,'Ingleside').appearanceYears,'3A:1962,64');
 console.log('PASS third five individually authored Batch026 source guides and county/source watch wiring; no graduation.');
