@@ -171,6 +171,9 @@ const DESTINATION_EDITORIAL_SEO_TITLES: Readonly<Record<string,string>> = {
   "wilbarger-county-historical-museum-vernon": "Wilbarger County Historical Museum, Vernon: Visit Guide",
   "texas-broadcast-museum-kilgore": "Texas Broadcast Museum Kilgore: Hours, Admission & Exhibits",
   "mount-bonnell": "Mount Bonnell Austin: Hours, Parking, Hike & Lake Views",
+  "south-congress-avenue-austin": "South Congress Austin: Shops, Parking, Music & Visitor Guide",
+  "log-cabin-village-fort-worth": "Log Cabin Village Fort Worth: Hours, Admission & History",
+  "el-paso-scenic-drive": "El Paso Scenic Drive: Overlook, Sunday Closures & Access",
   "san-antonio-historic-market-square": "Historic Market Square San Antonio: Shops, Hours & Parking",
   "dallas-arts-district": "Dallas Arts District: Museums, Tickets & Visitor Guide",
   "houston-market-square-park": "Market Square Park Houston: History, Hours & Events",
@@ -298,7 +301,7 @@ export const Route = createFileRoute("/destination/$slug")({
     // These three canonical reviewed Commons heroes have exact-source licenses
     // in image-rights.ts. Lazy-load the registry only for those real photos,
     // retaining the bounded main-client performance budget.
-    const imageRights = /San_Antonio(?:'|%27)s_Historic_Market_Square_in_2024|Dallas_Skyline_with_Arts_District|Market_Square_Park[.]jpg|Retail_Stores_San_Augustine|Mission_Nuestra_Senora_de_los_Dolores_de_los_Ais_Site|San_augustine_county_tx_courthouse_2015|Red_River_Valley_Museum|Congress_Avenue_Bats|Texas_Governors_Mansion_Highsmith|Driskill_Hotel_|Mount_Bonnell_2008|South_Padre_Island_beach_panorama|San_Antonio_Japanese_Tea_Garden_2022|Fort_Worth_Water_Gardens_01|Houston_Botanic_Garden|heritage-center-cherokee-county-rusk-station-2004[.]jpg|vernon-county-jail-sanborn-1920[.]webp/.test(destination.hero.src)
+    const imageRights = /South_Congress_Avenue_-_Austin_|LCCN2015630832[.]tif|El_Paso_Scenic_Drive_Overlook[.]jpg|San_Antonio(?:'|%27)s_Historic_Market_Square_in_2024|Dallas_Skyline_with_Arts_District|Market_Square_Park[.]jpg|Retail_Stores_San_Augustine|Mission_Nuestra_Senora_de_los_Dolores_de_los_Ais_Site|San_augustine_county_tx_courthouse_2015|Red_River_Valley_Museum|Congress_Avenue_Bats|Texas_Governors_Mansion_Highsmith|Driskill_Hotel_|Mount_Bonnell_2008|South_Padre_Island_beach_panorama|San_Antonio_Japanese_Tea_Garden_2022|Fort_Worth_Water_Gardens_01|Houston_Botanic_Garden|heritage-center-cherokee-county-rusk-station-2004[.]jpg|vernon-county-jail-sanborn-1920[.]webp/.test(destination.hero.src)
       ? (await import("@/data/image-rights")).imageRightsFor(destination.hero.src) : null;
     // Exact-file image rights are destination-only. Do not import the photo
     // registry into the critical site-wide main client bundle.
@@ -525,6 +528,9 @@ function DestinationPage() {
   // Use the same exact-source rights returned to JSON-LD, never infer a
   // photographer or license merely from the attraction's name.
   const isReviewedAttraction = [
+    "south-congress-avenue-austin",
+    "log-cabin-village-fort-worth",
+    "el-paso-scenic-drive",
     "san-antonio-historic-market-square",
     "dallas-arts-district",
     "houston-market-square-park",
@@ -535,7 +541,7 @@ function DestinationPage() {
     "texas-governors-mansion",
     "historic-driskill-hotel",
   ].includes(destination.slug);
-  const reviewedAttractionFacts = destination.slug === "san-antonio-historic-market-square" || destination.slug === "dallas-arts-district" || destination.slug === "houston-market-square-park" ? (destination.visitorFacts ?? []).map(f => ({ question: f.label, answer: f.detail })) : destination.slug === "texas-broadcast-museum-kilgore" ? [
+  const reviewedAttractionFacts = ["san-antonio-historic-market-square","dallas-arts-district","houston-market-square-park","south-congress-avenue-austin","log-cabin-village-fort-worth","el-paso-scenic-drive"].includes(destination.slug) ? (destination.visitorFacts ?? []).map(f => ({ question: f.label, answer: f.detail })) : destination.slug === "texas-broadcast-museum-kilgore" ? [
     { question: "Hours and address", answer: "Friday–Saturday, 10 a.m.–5 p.m.; 416 E Main Street, Kilgore, TX 75662. Groups by appointment: 903-985-8115." },
     { question: "Admission", answer: "$10 adults; $8 seniors, military, students and first responders; $5 ages 3–11; free under 3." },
     { question: "How long and what to see?", answer: "Allow 1–2 hours (editorial estimate) for the historic TV trucks, cameras, and radio and TV studios." },
@@ -861,7 +867,7 @@ function DestinationPage() {
             {destination.accessibilityNotes && destination.slug !== "moody-gardens" && <div className="border-t border-border py-5 sm:col-span-2"><dt className="eyebrow text-muted-foreground">Accessibility</dt><dd className="mt-2 text-base leading-7">{destination.accessibilityNotes}</dd></div>}
             {destination.directions && <div className="border-t border-border py-5 sm:col-span-2"><dt className="eyebrow text-muted-foreground">Getting there</dt><dd className="mt-2 text-base leading-7">{destination.directions}</dd></div>}
           </dl>
-          {["san-antonio-historic-market-square", "dallas-arts-district", "houston-market-square-park"].includes(destination.slug) && <nav aria-label="Continue planning your city visit" className="mt-6 border-t border-border pt-5"><p className="text-sm leading-6 text-muted-foreground">Make this stop part of a longer city visit: compare other destinations and plan a practical route.</p><a data-urban-metro-return-link href={`/explore/near/${destination.slug === "san-antonio-historic-market-square" ? "san-antonio" : destination.slug === "dallas-arts-district" ? "dallas" : "houston"}`} className="mt-3 inline-block font-semibold text-primary underline underline-offset-4">Explore more near {destination.nearestTown} →</a></nav>}
+          {["san-antonio-historic-market-square","dallas-arts-district","houston-market-square-park","south-congress-avenue-austin","log-cabin-village-fort-worth","el-paso-scenic-drive"].includes(destination.slug) && <nav aria-label="Continue planning your city visit" className="mt-6 border-t border-border pt-5"><p className="text-sm leading-6 text-muted-foreground">Make this stop part of a longer city visit: compare other destinations and plan a practical route.</p><a data-urban-metro-return-link href={`/explore/near/${destination.nearestTown.toLowerCase().replaceAll(" ", "-")}`} className="mt-3 inline-block font-semibold text-primary underline underline-offset-4">Explore more near {destination.nearestTown} →</a></nav>}
           <div className="mt-7 flex flex-wrap gap-6">{destination.slug === "van-area-oil-and-historical-museum" && <a href="tel:+19032161765" className="font-semibold text-primary underline underline-offset-4">Call the museum: 903-216-1765</a>}{destination.slug === "suti-craft-distillery" && <a href="tel:+18173303976" className="font-semibold text-primary underline underline-offset-4">Call SuTi: 817-330-3976</a>}{validExternalUrl(destination.reservationUrl) && <a href={destination.reservationUrl} target="_blank" rel="noreferrer noopener" className="eyebrow border-b border-primary pb-1 text-primary">Reservations</a>}{validExternalUrl(destination.officialUrl) && <a href={destination.officialUrl} target="_blank" rel="noreferrer noopener" className="eyebrow border-b border-primary pb-1 text-primary">Official visitor information</a>}{isChokeCanyon && <a href="https://tpwd.texas.gov/state-parks/choke-canyon/alert" target="_blank" rel="noreferrer noopener" className="eyebrow border-b border-primary pb-1 text-primary">Current park alerts</a>}</div>
         </section>
         {/* Keep this contextual hotel module with the visitor planning information;
