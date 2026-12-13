@@ -166,6 +166,81 @@
           "reason": "Broader city guides and independently operated venues are complementary; this page serves the dedicated Market Square Park, Houston visitor intent."
         }
       ]
+    },
+    {
+      "entityKey": "south-congress-avenue-austin",
+      "canonicalPath": "/destination/south-congress-avenue-austin",
+      "decision": "new-canonical",
+      "checkedAt": "2026-12-12",
+      "evidenceUrl": "https://github.com/keeptxred/TexasDefined/actions/runs/49012024300",
+      "reason": "128 alias and route-family probes, six valid XML documents and 4,256 live paths, no competing canonical or exact remote entity/article/event/redirect match; issue #6380 comment 7657740647. Approval recorded in comment 7676005473. Recheck on protected PR.",
+      "checks": {
+        "repositoryCatalog": "reviewed",
+        "remoteCatalog": "reviewed",
+        "articleAndLodgingInventory": "reviewed",
+        "redirectHistory": "reviewed",
+        "productionRoutes": "reviewed",
+        "productionSitemaps": "reviewed",
+        "intentOverlap": "reviewed"
+      },
+      "aliases": [],
+      "overlapResolutions": [
+        {
+          "existingPathOrDraft": "/city/austin and /continental-club-austin-history",
+          "action": "distinct-intent",
+          "reason": "Broader city or contextual guides are complementary; the new place-specific guide addresses distinct visitor questions."
+        }
+      ]
+    },
+    {
+      "entityKey": "log-cabin-village-fort-worth",
+      "canonicalPath": "/destination/log-cabin-village-fort-worth",
+      "decision": "new-canonical",
+      "checkedAt": "2026-12-12",
+      "evidenceUrl": "https://github.com/keeptxred/TexasDefined/actions/runs/49012024300",
+      "reason": "128 alias and route-family probes, six valid XML documents and 4,256 live paths, no competing canonical or exact remote entity/article/event/redirect match; issue #6380 comment 7657740647. Approval recorded in comment 7676005473. Recheck on protected PR.",
+      "checks": {
+        "repositoryCatalog": "reviewed",
+        "remoteCatalog": "reviewed",
+        "articleAndLodgingInventory": "reviewed",
+        "redirectHistory": "reviewed",
+        "productionRoutes": "reviewed",
+        "productionSitemaps": "reviewed",
+        "intentOverlap": "reviewed"
+      },
+      "aliases": [],
+      "overlapResolutions": [
+        {
+          "existingPathOrDraft": "/city/fort-worth and independently operated attractions",
+          "action": "distinct-intent",
+          "reason": "Broader city or contextual guides are complementary; the new place-specific guide addresses distinct visitor questions."
+        }
+      ]
+    },
+    {
+      "entityKey": "el-paso-scenic-drive",
+      "canonicalPath": "/destination/el-paso-scenic-drive",
+      "decision": "new-canonical",
+      "checkedAt": "2026-12-12",
+      "evidenceUrl": "https://github.com/keeptxred/TexasDefined/actions/runs/49012024300",
+      "reason": "128 alias and route-family probes, six valid XML documents and 4,256 live paths, no competing canonical or exact remote entity/article/event/redirect match; issue #6380 comment 7657740647. Approval recorded in comment 7676005473. Recheck on protected PR.",
+      "checks": {
+        "repositoryCatalog": "reviewed",
+        "remoteCatalog": "reviewed",
+        "articleAndLodgingInventory": "reviewed",
+        "redirectHistory": "reviewed",
+        "productionRoutes": "reviewed",
+        "productionSitemaps": "reviewed",
+        "intentOverlap": "reviewed"
+      },
+      "aliases": [],
+      "overlapResolutions": [
+        {
+          "existingPathOrDraft": "/city/el-paso; /article/scenic-drives-in-texas; unpublished El Paso culture draft",
+          "action": "distinct-intent",
+          "reason": "Broader city or contextual guides are complementary; the new place-specific guide addresses distinct visitor questions."
+        }
+      ]
     }
   ],
   "suppressedDrafts": [
