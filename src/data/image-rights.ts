@@ -13,6 +13,9 @@ const commonsRights = [
 ] as const;
 
 const REVIEWED_ATTRACTION_IMAGE_RIGHTS = [
+  {"file":"South_Congress_Avenue_-_Austin_(36426710105).jpg","creator":"formulanone","license":"https://creativecommons.org/licenses/by-sa/2.0/","copyrightNotice":"© formulanone"},
+  {"file":"The_Shaw_cabin_and_gristmill_at_Log_Cabin_Village,_a_living-history_museum_complex_in_Fort_Worth,_Texas,_owned_and_operated_by_the_City_of_Fort_Worth_LCCN2015630832.tif","creator":"Carol M. Highsmith","license":"https://creativecommons.org/publicdomain/mark/1.0/","copyrightNotice":"Public domain — Carol M. Highsmith Archive, Library of Congress"},
+  {"file":"El_Paso_Scenic_Drive_Overlook.jpg","creator":"Nick Amoscato","license":"https://creativecommons.org/licenses/by/2.0/","copyrightNotice":"© Nick Amoscato"},
   {"file":"San_Antonio's_Historic_Market_Square_in_2024.jpg","creator":"Jumpy542","license":"https://creativecommons.org/publicdomain/zero/1.0/","copyrightNotice":"CC0 1.0 dedication by Jumpy542"},
   {"file":"Dallas_Skyline_with_Arts_District.jpg","creator":"Gattacal","license":"https://creativecommons.org/licenses/by-sa/4.0/","copyrightNotice":"© Gattacal"},
   {"file":"Market_Square_Park.jpg","creator":"Brian Reading","license":"https://creativecommons.org/licenses/by-sa/3.0/","copyrightNotice":"© Brian Reading"},
