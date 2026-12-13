@@ -67,5 +67,86 @@
         "height": 960
       }
     ]
+  },
+  {
+    "slug": "south-congress-avenue-austin",
+    "photos": [
+      {
+        "file": "South_Congress_Avenue_-_Austin_(36426710105).jpg",
+        "creator": "formulanone",
+        "licenseLabel": "CC BY-SA 2.0",
+        "license": "https://creativecommons.org/licenses/by-sa/2.0/",
+        "width": 1280,
+        "height": 853,
+        "alt": "South Congress Avenue looking north toward central Austin in May 2014",
+        "source": "https://commons.wikimedia.org/wiki/File:South_Congress_Avenue_-_Austin_(36426710105).jpg",
+        "url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/South_Congress_Avenue_-_Austin_(36426710105).jpg?width=1280"
+      },
+      {
+        "file": "SoCo.jpg",
+        "creator": "Justin Jensen",
+        "licenseLabel": "CC BY 2.0",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "width": 1280,
+        "height": 601,
+        "alt": "South Congress Avenue and the view toward the Texas Capitol in July 2010",
+        "source": "https://commons.wikimedia.org/wiki/File:SoCo.jpg",
+        "url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/SoCo.jpg?width=1280"
+      }
+    ]
+  },
+  {
+    "slug": "log-cabin-village-fort-worth",
+    "photos": [
+      {
+        "file": "The_Shaw_cabin_and_gristmill_at_Log_Cabin_Village,_a_living-history_museum_complex_in_Fort_Worth,_Texas,_owned_and_operated_by_the_City_of_Fort_Worth_LCCN2015630832.tif",
+        "creator": "Carol M. Highsmith",
+        "licenseLabel": "Public domain",
+        "license": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "width": 1280,
+        "height": 854,
+        "alt": "Shaw cabin and gristmill at Fort Worth Log Cabin Village photographed in 2014",
+        "source": "https://commons.wikimedia.org/wiki/File:The_Shaw_cabin_and_gristmill_at_Log_Cabin_Village,_a_living-history_museum_complex_in_Fort_Worth,_Texas,_owned_and_operated_by_the_City_of_Fort_Worth_LCCN2015630832.tif",
+        "url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/The_Shaw_cabin_and_gristmill_at_Log_Cabin_Village,_a_living-history_museum_complex_in_Fort_Worth,_Texas,_owned_and_operated_by_the_City_of_Fort_Worth_LCCN2015630832.tif?width=1280"
+      },
+      {
+        "file": "The_Parker_Cabin_at_Log_Cabin_Village,_a_house_museum_consisting_of_saved_rural_cabins_moved_to_a_central_site_in_Fort_Worth,_Texas_LCCN2015630835.tif",
+        "creator": "Carol M. Highsmith",
+        "licenseLabel": "Public domain",
+        "license": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "width": 1280,
+        "height": 854,
+        "alt": "Parker Cabin at Fort Worth Log Cabin Village photographed in 2014",
+        "source": "https://commons.wikimedia.org/wiki/File:The_Parker_Cabin_at_Log_Cabin_Village,_a_house_museum_consisting_of_saved_rural_cabins_moved_to_a_central_site_in_Fort_Worth,_Texas_LCCN2015630835.tif",
+        "url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/The_Parker_Cabin_at_Log_Cabin_Village,_a_house_museum_consisting_of_saved_rural_cabins_moved_to_a_central_site_in_Fort_Worth,_Texas_LCCN2015630835.tif?width=1280"
+      }
+    ]
+  },
+  {
+    "slug": "el-paso-scenic-drive",
+    "photos": [
+      {
+        "file": "El_Paso_Scenic_Drive_Overlook.jpg",
+        "creator": "Nick Amoscato",
+        "licenseLabel": "CC BY 2.0",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "width": 1280,
+        "height": 853,
+        "alt": "El Paso Scenic Drive overlook photographed in June 2018",
+        "source": "https://commons.wikimedia.org/wiki/File:El_Paso_Scenic_Drive_Overlook.jpg",
+        "url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/El_Paso_Scenic_Drive_Overlook.jpg?width=1280"
+      },
+      {
+        "file": "El_Paso_Scenic_Drive.jpg",
+        "creator": "Lechhansl",
+        "licenseLabel": "CC BY-SA 3.0",
+        "license": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "width": 1280,
+        "height": 960,
+        "alt": "View of El Paso and Ciudad Juárez from Scenic Drive in June 2004",
+        "source": "https://commons.wikimedia.org/wiki/File:El_Paso_Scenic_Drive.jpg",
+        "url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/El_Paso_Scenic_Drive.jpg?width=1280"
+      }
+    ]
   }
 ]
