@@ -73,6 +73,7 @@
       "hmstc.houstonisd.org",
       "hs.sabineisd.org",
       "hsisl.harmonytx.org",
+      "ihs.italyisd.org",
       "ivsec.apluscharterschools.org",
       "jhcisdhhs.ss19.sharpschool.com",
       "judsonhs.judsonisd.org",
@@ -81,11 +82,13 @@
       "lamar.houstonisd.org",
       "lantana.hcasaints.org",
       "ldbell.hebisd.edu",
+      "macarthur.irvingisd.net",
       "madison.houstonisd.org",
       "mhs.fortbendisd.gov",
       "milby.houstonisd.org",
       "mvhs.clintweb.net",
       "nhs.springbranchisd.com",
+      "nimitz.irvingisd.net",
       "nimitzhs.aldineisd.org",
       "northforest.houstonisd.org",
       "northside.houstonisd.org",
@@ -265,7 +268,9 @@
       "www.ipcisd.net",
       "www.ira.esc14.net",
       "www.iredell-isd.com",
+      "www.irvingisd.net",
       "www.isisd.net",
+      "www.itascaisd.org",
       "www.jacketnationathletics.com",
       "www.lantana.hcasaints.org",
       "www.navarroisd.us",
@@ -2248,6 +2253,41 @@
     {
       "slug": "iredell",
       "url": "https://www.iredell-isd.com/athletics/",
+      "reviewAfter": "2027-03-14",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "irving",
+      "url": "https://www.irvingisd.net/departments-services/athletics/2026-football-season",
+      "reviewAfter": "2027-03-14",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "irving-macarthur",
+      "url": "https://macarthur.irvingisd.net/about-us/about-us",
+      "reviewAfter": "2027-03-14",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "irving-nimitz",
+      "url": "https://nimitz.irvingisd.net/about-us/about-us",
+      "reviewAfter": "2027-03-14",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "italy",
+      "url": "https://ihs.italyisd.org/",
+      "reviewAfter": "2027-03-14",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "itasca",
+      "url": "https://www.itascaisd.org/page/athletics",
       "reviewAfter": "2027-03-14",
       "contentFingerprint": null,
       "lastObservedAt": null
