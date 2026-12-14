@@ -147,7 +147,7 @@ const profiles: Record<string, FootballProgramEditorial> = {
       "Iowa Park returned to the final in 1970 and finished level with Refugio, 7–7. Both schools were awarded the title. The official archive marks the outcome as co-champions, so a two-title count is accurate but a claim that the Hawks won both championship games outright would be misleading. Tommy Watkins coached the team in that championship era, as documented by retrospective local reporting.",
       "The program's history gained a new link to the 1990s in June 2026. KAUZ reported that the district selected Weldon Nelms, who previously coached Iowa Park from 1994 through 1999. The announcement followed the departure of Bryan Wood, whose 2025 team went 3–7 and missed the playoffs for the first time in twelve years. Nelms' championships at Wimberley belong to that school, not to the Hawks' title total.",
       "The Hawks' current UIL grouping is 4A Division II District 4. The historic Class 2A labels reflect the classifications of the 1969 and 1970 seasons, not the size of today's program. Fans comparing decades of results should retain the year, opponent and historical conference rather than normalizing all records into the current division.",
-      "Iowa Park CISD's school football page identifies the high-school campus on Bob Dawson Drive. The federal school directory confirms Wichita County. The district offers separate high-school and middle-school athletics ticket links and livestream resources, giving visitors a way to confirm the intended team and event. The school street address does not establish the exact public stadium entrance."
+      "Iowa Park CISD's school football page identifies the high-school campus on Bob Dawson Drive. The federal school directory confirms Wichita County. The district offers separate high-school and middle-school athletics ticket links and livestream resources, giving visitors a way to confirm the intended team and event. The school street address does not establish the exact public stadium entrance. The project architect traces the athletic complex to the early 1970s, after the Hawks' two title seasons, and describes a later district bond renovation of the stadium and school. Its scope included the field surface, eight-lane track, stands, lights and field house. This provides a separate facility-history reference without assuming the 1969 championship team played in the present stadium."
     ],
     "milestones": [
       {
@@ -163,6 +163,13 @@ const profiles: Record<string, FootballProgramEditorial> = {
         "body": "Hawks and Refugio tie 7–7; both are champions.",
         "sourceUrl": "https://www.uiltexas.org/football/archives/912083505b377dc371d22673781e9d77/P480",
         "sourceLabel": "Dated record or attributed reporting"
+      },
+      {
+        "date": "Early 1970s",
+        "title": "Hawk Stadium complex built",
+        "body": "The district project's architect dates the original athletic complex to the early 1970s and documents a later renovation.",
+        "sourceUrl": "https://www.slatx.us/projects/iowa-park-cisd---athletic-fields-and-high-school-renovations",
+        "sourceLabel": "Architect's project history"
       },
       {
         "date": "1994–99",
@@ -211,6 +218,14 @@ const profiles: Record<string, FootballProgramEditorial> = {
       "sourceUrl": "https://www.newschannel6now.com/2026/06/19/iowa-park-brings-back-familiar-face-coach-football-program/",
       "sourceLabel": "Attributed coaching evidence",
       "verifiedAt": "2026-12-14"
+    },
+    "venue": {
+      "name": "Hawk Stadium",
+      "sourceUrl": "https://www.slatx.us/projects/iowa-park-cisd---athletic-fields-and-high-school-renovations",
+      "sourceLabel": "Project architect's Iowa Park CISD renovation description",
+      "verifiedAt": "2026-12-14",
+      "note": "The architect identifies the existing complex as an early-1970s facility and describes a bond renovation including synthetic turf, track, lighting, seating, press box and field house. Confirm the game and spectator entrance through the district.",
+      "policyUrl": "https://www.ipcisd.net/o/iphs/page/football"
     }
   },
   "ira": {
@@ -312,6 +327,14 @@ const profiles: Record<string, FootballProgramEditorial> = {
       "sourceUrl": "https://ira.esc14.net/330855_2?offset=24&ppl=2",
       "sourceLabel": "Attributed coaching evidence",
       "verifiedAt": "2026-12-14"
+    },
+    "venue": {
+      "name": "Ira Bulldogs Field",
+      "sourceUrl": "https://sixmanfootball.com/teams/ira-bulldogs.1276/",
+      "sourceLabel": "Six-Man Football program venue listing",
+      "verifiedAt": "2026-12-14",
+      "note": "The specialist directory names the existing field. The separate state registration for a new athletic complex does not establish that a new field is open or that its spectator access is confirmed.",
+      "policyUrl": "https://www.ira.esc14.net/114750"
     }
   },
   "iraan": {
@@ -414,6 +437,14 @@ const profiles: Record<string, FootballProgramEditorial> = {
       "sourceUrl": "https://www.isisd.net/apps/pages/index.jsp?pREC_ID=2268867&type=d&uREC_ID=2625244",
       "sourceLabel": "Attributed coaching evidence",
       "verifiedAt": "2026-12-14"
+    },
+    "venue": {
+      "name": "Brave Stadium",
+      "sourceUrl": "https://texasbob.com/stadium/stadium.php?id=975",
+      "sourceLabel": "TexasBob specialist stadium directory",
+      "verifiedAt": "2026-12-14",
+      "note": "The home stadium is distinct from neutral playoff venues such as Mustang Bowl in Andrews. Verify any current location through the Iraan-Sheffield district.",
+      "policyUrl": "https://www.isisd.net/apps/pages/index.jsp?pREC_ID=2268837&type=d&uREC_ID=2625257"
     }
   },
   "iredell": {
