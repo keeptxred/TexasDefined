@@ -102,6 +102,14 @@ const profiles: Record<string, FootballProgramEditorial> = {
       "sourceUrl": "https://www.kcbd.com/2026/11/20/no-1-idalou-survives-scare-over-holliday-42-40/?outputType=amp",
       "sourceLabel": "Attributed current coaching evidence",
       "verifiedAt": "2026-12-13"
+    },
+    "venue": {
+      "name": "Reddell Field",
+      "sourceUrl": "https://www.texasfootball.com/team/idalou-wildcats",
+      "sourceLabel": "Dave Campbell’s Texas Football venue listing",
+      "verifiedAt": "2026-12-14",
+      "note": "The Wildcats' stadium name is documented by the specialist directory. Check Idalou ISD's football page for the specific game; the school mailing address is not a confirmed spectator entrance.",
+      "policyUrl": "https://idalouisd.net/hsfootball"
     }
   },
   "imperial-buena-vista": {
@@ -242,7 +250,7 @@ const profiles: Record<string, FootballProgramEditorial> = {
       "Two seasons later, the Mustangs returned to the title game. The UIL historical champions list records Archer City winning the 1964 Class 1A final 13–6. Neither appearance produced a championship. The school's two final appearances are nevertheless a significant achievement in the Coastal Bend's football history.",
       "There is a source-label discrepancy worth making explicit. UIL's all-time appearances page gives Ingleside zero titles and two appearances, but labels the historical years as 3A. The championship-year archive and champions list specify 1A. The years and outcome agree; the historical class in this editorial follows the original year-by-year records instead of repeating the conflicting summary.",
       "Ingleside High School's July 29, 2026 announcement identifies Travis Chrisman as head coach and calls on Mustang supporters to wear blue and white. The current UIL alignment places the program in 4A Division II District 16. MaxPreps reports a November 12 playoff defeat to Cuero, 42–14, independently corroborated by the Houston Chronicle's bi-district scoreboard.",
-      "The federal school directory locates the campus at 2807 Mustang Drive in San Patricio County. The campus is a specific ninth-through-twelfth-grade school rather than a generic Ingleside district address. Use the official high-school news and athletics announcements for ticket or venue information; neither the championship archives nor the campus address confirms a particular spectator gate."
+      "The federal school directory locates the campus at 2807 Mustang Drive in San Patricio County. The campus is a specific ninth-through-twelfth-grade school rather than a generic Ingleside district address. Use the official high-school news and athletics announcements for ticket or venue information; neither the championship archives nor the campus address confirms a particular spectator gate. The state registration for the district's 2020 stadium improvements locates the facility on Mustang Drive and describes replacement of the concession and restroom building, alongside ticket-room and visitor restroom work. That is useful facility history, not a promise about present-day admission or accessible routes."
     ],
     "milestones": [
       {
@@ -258,6 +266,13 @@ const profiles: Record<string, FootballProgramEditorial> = {
         "body": "Archer City defeats Ingleside 13–6 in the Class 1A final.",
         "sourceUrl": "https://wwwprod.uiltexas.org/historical-archives/athletics/archives/football/champions.html",
         "sourceLabel": "Dated official record or attributed reporting"
+      },
+      {
+        "date": "2019-12-05",
+        "title": "Stadium improvement project registered",
+        "body": "The state registration documents concession, restroom and ticket-room work at the high-school stadium.",
+        "sourceUrl": "https://www.tdlr.texas.gov/TABS/Search/Print/TABS2020006816",
+        "sourceLabel": "Texas Department of Licensing and Regulation project registration"
       },
       {
         "date": "2026-07-29",
@@ -306,6 +321,15 @@ const profiles: Record<string, FootballProgramEditorial> = {
       "sourceUrl": "https://www.inglesideisd.org/o/ihs/article/3050909",
       "sourceLabel": "Attributed current coaching evidence",
       "verifiedAt": "2026-12-13"
+    },
+    "venue": {
+      "name": "Mustang Stadium",
+      "address": "2807 Mustang Drive, Ingleside, TX 78362",
+      "sourceUrl": "https://www.tdlr.texas.gov/TABS/Search/Print/TABS2020006816",
+      "sourceLabel": "State stadium improvement registration; district names Mustang Stadium",
+      "verifiedAt": "2026-12-14",
+      "note": "The 2019 state registration identifies the stadium site and plans to replace concessions and restrooms and remodel ticket and visitor facilities. The state listing marks the project closed, not a current spectator accessibility guarantee.",
+      "policyUrl": "https://www.inglesideisd.org/live-feed?page_no=5"
     }
   },
   "ingram-moore": {
