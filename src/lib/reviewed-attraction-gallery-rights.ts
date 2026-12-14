@@ -3,6 +3,9 @@
  * generic topic-based image grants. Keep each license paired with its source.
  */
 const galleryRights = {
+  "https://commons.wikimedia.org/wiki/File:SoCo.jpg": {"creator":"Justin Jensen","license":"https://creativecommons.org/licenses/by/2.0/","licenseLabel":"CC BY 2.0"},
+  "https://commons.wikimedia.org/wiki/File:The_Parker_Cabin_at_Log_Cabin_Village,_a_house_museum_consisting_of_saved_rural_cabins_moved_to_a_central_site_in_Fort_Worth,_Texas_LCCN2015630835.tif": {"creator":"Carol M. Highsmith","license":"https://creativecommons.org/publicdomain/mark/1.0/","licenseLabel":"Public domain"},
+  "https://commons.wikimedia.org/wiki/File:El_Paso_Scenic_Drive.jpg": {"creator":"Lechhansl","license":"https://creativecommons.org/licenses/by-sa/3.0/","licenseLabel":"CC BY-SA 3.0"},
   "https://commons.wikimedia.org/wiki/File:2019-10-18_Market_Square_(San_Antonio).jpg": {"creator":"H. Michael Karshis","license":"https://creativecommons.org/licenses/by/2.0/","licenseLabel":"CC BY 2.0"},
   "https://commons.wikimedia.org/wiki/File:Dallas_Skyline_with_Arts_District_at_night.jpg": {"creator":"Gattacal","license":"https://creativecommons.org/licenses/by-sa/4.0/","licenseLabel":"CC BY-SA 4.0"},
   "https://commons.wikimedia.org/wiki/File:Market_Square_Park_Houston.jpg": {"creator":"Ymblanter","license":"https://creativecommons.org/licenses/by-sa/3.0/","licenseLabel":"CC BY-SA 3.0"},

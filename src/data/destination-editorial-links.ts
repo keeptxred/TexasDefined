@@ -9,6 +9,9 @@ export type DestinationEditorialLink = {
 };
 
 const DESTINATION_EDITORIAL_LINKS: Record<string, DestinationEditorialLink[]> = {
+  "south-congress-avenue-austin": [{"href":"/city/austin","label":"Austin city guide","description":"Plan a wider city visit."},{"href":"/county/travis","label":"Travis County guide","description":"Explore the county's history and visitor attractions."},{"href":"/explore/near/austin","label":"Explore near Austin","description":"Compare other destinations and practical trip routes."},{"href":"/continental-club-austin-history","label":"Continental Club history","description":"Explore the documented and disputed opening dates of the South Congress music venue."}],
+  "log-cabin-village-fort-worth": [{"href":"/city/fort-worth","label":"Fort Worth city guide","description":"Plan a wider city visit."},{"href":"/county/tarrant","label":"Tarrant County guide","description":"Explore the county's history and visitor attractions."},{"href":"/explore/near/fort-worth","label":"Explore near Fort Worth","description":"Compare other destinations and practical trip routes."},{"href":"/destination/fort-worth-stockyards","label":"Fort Worth Stockyards","description":"Compare domestic history with the later cattle and rail district."}],
+  "el-paso-scenic-drive": [{"href":"/city/el-paso","label":"El Paso city guide","description":"Plan a wider city visit."},{"href":"/county/el-paso","label":"El Paso County guide","description":"Explore the county's history and visitor attractions."},{"href":"/explore/near/el-paso","label":"Explore near El Paso","description":"Compare other destinations and practical trip routes."},{"href":"/destination/franklin-mountains-state-park","label":"Franklin Mountains State Park","description":"Plan a separate trail visit with state park access and weather guidance."}],
   "san-antonio-historic-market-square": [
   {
     "href": "/city/san-antonio",

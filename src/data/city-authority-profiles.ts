@@ -369,6 +369,7 @@ const profiles: Record<string, CityAuthorityProfile> = {
       { name: 'Panther Island & Trinity River', summary: 'River trails, event space and long-term redevelopment north of downtown connect the central city to the Trinity’s recreation network.' },
     ],
     featured: [
+      {"eyebrow":"Living history","title":"Log Cabin Village","summary":"Visit Fort Worth’s municipal living-history museum: relocated nineteenth-century homes, a gristmill, blacksmith shop and schoolhouse, with admission, accessibility and closure guidance.","href":"/destination/log-cabin-village-fort-worth"},
       { eyebrow: 'Western heritage', title: 'Fort Worth Stockyards', summary: 'Start with the city’s signature cattle, rail and Western-history district, then use the destination guide for current planning details.', href: '/destination/fort-worth-stockyards', image: { src: 'https://commons.wikimedia.org/wiki/Special:Redirect/file/Fort_Worth_Stock_Yards_Entrance_Wiki_(1_of_1).jpg?width=1200', alt: 'Fort Worth Stockyards entrance and historic district' } },
       { eyebrow: 'Art & architecture', title: 'Kimbell Art Museum', summary: 'Connect the city page directly to one of the Cultural District’s nationally significant museums and architectural landmarks.', href: '/destination/kimbell-art-museum-fort-worth', image: { src: 'https://commons.wikimedia.org/wiki/Special:Redirect/file/Kimbell_Art_Museum_Fort_Worth_01.jpg?width=1200', alt: 'Kimbell Art Museum in Fort Worth' } },
       { eyebrow: 'Family', title: 'Fort Worth Zoo', summary: 'Use the dedicated zoo guide for a major family attraction south of downtown.', href: '/destination/fort-worth-zoo', image: { src: 'https://commons.wikimedia.org/wiki/Special:Redirect/file/Museum%20of%20Living%20Art%20Fort%20Worth%20Zoo%2C%20March%202026.jpg?width=1200', alt: 'Fort Worth Zoo habitat complex' } },
@@ -455,6 +456,7 @@ const profiles: Record<string, CityAuthorityProfile> = {
       { name: 'West Austin & Hill Country edge', summary: 'Lake, greenbelt and limestone-hill landscapes begin to dominate west of the core, changing both recreation and commute patterns.' },
     ],
     featured: [
+      {"eyebrow":"Neighborhood culture","title":"South Congress Avenue, Austin","summary":"Walk Austin’s SoCo district with a practical guide to independent shops, roadside history, live music, parking, transit and how to combine the neighborhood with Lady Bird Lake.","href":"/destination/south-congress-avenue-austin"},
       { eyebrow: 'Texas history', title: 'Texas State Capitol', summary: 'Start with the Capitol and nearby state-history corridor for the clearest introduction to Austin’s civic role.', href: '/destination/texas-state-capitol' },
       { eyebrow: 'Architecture', title: 'Texas Governor’s Mansion', summary: 'Compare executive residence architecture with the Capitol; free tours require advance confirmation.', href: '/destination/texas-governors-mansion' },
       { eyebrow: 'Historic hotel', title: 'The Driskill', summary: 'Explore the Romanesque hotel exterior and history; confirm non-guest access with the operator.', href: '/destination/historic-driskill-hotel' },
@@ -633,6 +635,7 @@ const profiles: Record<string, CityAuthorityProfile> = {
       { name: 'Upper Valley', summary: 'The Rio Grande, irrigated land and lower-density neighborhoods give northwest El Paso a different landscape from the desert east side.' },
     ],
     featured: [
+      {"eyebrow":"Mountain viewpoint","title":"Scenic Drive, El Paso","summary":"Plan El Paso’s mountain-side Scenic Drive and Murchison Park overlook: views of two cities, road access, Sunday car-free periods, weather and safe viewpoint planning.","href":"/destination/el-paso-scenic-drive"},
       { eyebrow: 'Outdoors', title: 'Franklin Mountains State Park', summary: 'Use the mountain park to understand the geography that physically divides and defines El Paso.', href: '/destination/franklin-mountains-state-park' },
       { eyebrow: 'Living Tigua history', title: 'Ysleta del Sur Pueblo Cultural Center Museum', summary: 'Visit the Pueblo-operated museum for Tigua history and culture before following the nearby Mission Trail; check museum hours and public programs directly.', href: '/destination/ysleta-del-sur-pueblo-cultural-center-museum-el-paso' },
       { eyebrow: 'Historic hotel', title: 'Hotel Paso del Norte', summary: 'Explore Trost’s 1912 hotel, stained-glass dome, National Register history, restored interiors and today’s downtown lodging choices.', href: '/destination/hotel-paso-del-norte' },

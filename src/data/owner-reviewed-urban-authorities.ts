@@ -928,5 +928,1018 @@ export const ownerReviewedUrbanDestinations: Destination[] = [
       "6": "Practical visitor planning",
       "9": "The surrounding historic district"
     }
+  },
+  {
+    "slug": "south-congress-avenue-austin",
+    "name": "South Congress Avenue, Austin",
+    "nearestTown": "Austin",
+    "county": "Travis",
+    "region": "hill-country",
+    "category": "historic-sites",
+    "coordinates": {
+      "lat": 30.250837,
+      "lng": -97.749137
+    },
+    "address": "South Congress Avenue near Elizabeth Street, Austin, TX",
+    "summary": "Walk Austin’s SoCo district with a practical guide to independent shops, roadside history, live music, parking, transit and how to combine the neighborhood with Lady Bird Lake.",
+    "bestSeason": "October through April for comfortable walking; early or late hours in summer.",
+    "entryNote": "No district admission or common opening hours. Pay separately for purchases, parking and ticketed shows; confirm merchant hours.",
+    "managingAuthority": "City of Austin (public streets); independent businesses",
+    "officialUrl": "https://www.austintexas.org/explore/entertainment-districts/south-congress/",
+    "accessibilityNotes": "Public sidewalks and crossings vary by block; confirm step-free shop access directly, and use designated crossings. Do not assume every historic storefront has a level entrance.",
+    "highlights": [
+      "Historic roadside commercial corridor",
+      "View north toward the Capitol",
+      "Independent shopping and dining",
+      "Continental Club music history"
+    ],
+    "id": "reviewed-attraction-south-congress-avenue-austin",
+    "brandId": "texasdefined",
+    "sourceCheckedAt": "2026-12-13",
+    "updatedAt": "2026-12-13",
+    "body": [
+      "South Congress Avenue rewards an unhurried visit on foot rather than a drive past storefronts. The core of the district lies south of Lady Bird Lake, with a particularly useful starting point around Elizabeth Street. Pick a single side of the avenue for the first leg, cross only where a legal crossing is available, then return on the other side. There is no gate or district ticket; your time and spending depend on which shops, restaurants and performances you choose. Allow two hours for a first look or more if lunch is the main event.",
+      "The streetscape makes more sense when you look north. Congress Avenue links the state government center to the south side of the river, but the district south of the bridge has a different commercial history from the grand buildings north of it. Visit Austin describes a roadside strip that developed around motor travel in the 1930s. Travelers could stop for food, lodging or supplies. Today a visitor encounters a mix of newer retail and remnants of that smaller-scale roadside economy rather than a single preserved period.",
+      "One useful exercise is to compare building setbacks and entrances. A former motor court, a freestanding commercial building and a modern storefront orient themselves toward the road in different ways. This is a public neighborhood, not an open-air architectural museum; many buildings are active businesses and not all interiors are open to noncustomers. The point of walking slowly is to notice how the street has changed, without treating every vintage sign as proof of a business that still occupies the same building.",
+      "Music helps explain why South Congress is more than a shopping destination. The Continental Club at 1315 South Congress grew out of the mid-century supper-club era and became a notable live music room. Its own account dates the opening to 1955, whereas the Handbook of Texas gives 1957; those dates should not be collapsed into an unsupported certainty. TexasDefined's separate Continental Club history explores the competing records. Today's shows are independent ticketed or cover-charge events, and the venue's ticket page specifies age restrictions and exceptions.",
+      "For shopping, decide whether you want locally made goods, vintage finds or a specific brand before setting out. The district includes all of these categories, and it would be misleading to describe every business as independently owned or every item as made in Texas. Start with a few destinations from the official tourism district guide, then leave some unscheduled time for discovery. If your interest is an unusual gift, ask about the maker and provenance instead of assuming that Western styling establishes where something was produced.",
+      "Meals can anchor a visit without forcing the entire party into the same pace. Choose one planned restaurant and an optional café stop rather than building a timetable around several separate food lines. Individual hours and menus change, and a busy festival weekend may make waiting more consequential than the walking distance. For visitors with children, a daytime outing works particularly well because window-shopping and public streets do not depend on the admission policies of nighttime venues.",
+      "The city places South Congress within a parking management district. Its current paid-parking page lists enforcement Monday–Saturday from 8 a.m. to midnight, and Sunday from 1 p.m. to midnight. The city specifies Park ATX app payment in this area. This does not mean every space is public or free at all other times: residential restrictions, loading zones, private lots and temporary controls have their own rules. Read the sign at the particular space. Budget for parking before selecting a restaurant, and do not leave a vehicle in a customer-only space while visiting elsewhere.",
+      "CapMetro provides another way to approach the corridor. Its published maps identify Route 1 and Rapid 801 as North Lamar/South Congress services. Use the actual trip planner and stop-closure page for a departure from your hotel or other starting point. A route number does not guarantee a convenient stop on a particular day, and a rapid service may have a different stop pattern from a local bus. If using transit for an evening performance, check the return trip before buying tickets.",
+      "Accessibility is best evaluated one block and one business at a time. Sidewalks are exposed to heat, and changes in grade, crowded curb areas or older thresholds may matter for visitors using mobility equipment. A shorter out-and-back route with a confirmed accessible restaurant is often a better plan than crossing the entire district. Bring water in summer and use a shaded indoor break if needed. Do not stand in traffic for the view north; take photographs from lawful pedestrian space.",
+      "For a waterfront outing, use the northern end of the commercial corridor as a connection toward Lady Bird Lake and the Congress Avenue Bridge. The seasonal bat viewing experience has its own timing, conditions and viewing guidance; it is not an all-day guaranteed show. For a civic-history day, cross toward the Capitol and set aside separate time for the state buildings. Both pairings explain the geography of Austin more effectively than racing from a restaurant to every downtown attraction.",
+      "A good SoCo evening is deliberately different from a full downtown nightlife itinerary. Choose a confirmed show, allow enough time to eat beforehand, and decide how everyone will return. The public improvement district, established in 2014 and renewed in 2019 and 2024, supports the evolving streetscape, but no municipal designation promises uniform visitor services. This guide uses district, municipal, transport and venue sources; the 2010 and 2014 photographs illustrate street history, not the present shop roster."
+    ],
+    "bodyHeadings": {
+      "0": "Plan your visit",
+      "1": "History and significance",
+      "4": "What to see and do",
+      "6": "Practical visitor planning",
+      "9": "Build a longer visit"
+    },
+    "bodyReferences": {
+      "0": [
+        {
+          "href": "https://www.austintexas.org/explore/entertainment-districts/south-congress/",
+          "label": "Visit Austin — South Congress"
+        }
+      ],
+      "1": [
+        {
+          "href": "https://www.austintexas.org/austin-insider-blog/blog/post/historic-zilker-park-south-austin/",
+          "label": "Visit Austin — South Austin history"
+        },
+        {
+          "href": "https://www.austintexas.org/explore/entertainment-districts/south-congress/",
+          "label": "Visit Austin — South Congress"
+        }
+      ],
+      "2": [
+        {
+          "href": "https://www.austintexas.org/austin-insider-blog/blog/post/historic-zilker-park-south-austin/",
+          "label": "Visit Austin — South Austin history"
+        }
+      ],
+      "3": [
+        {
+          "href": "https://www.tshaonline.org/handbook/entries/continental-club",
+          "label": "Handbook of Texas — Continental Club"
+        },
+        {
+          "href": "https://continentalclub.com/austinclub",
+          "label": "Continental Club — official Austin venue"
+        },
+        {
+          "href": "https://continentalclub.com/austintickets",
+          "label": "Continental Club — current tickets"
+        }
+      ],
+      "4": [
+        {
+          "href": "https://www.austintexas.org/explore/entertainment-districts/south-congress/",
+          "label": "Visit Austin — South Congress"
+        }
+      ],
+      "5": [
+        {
+          "href": "https://www.austintexas.org/explore/entertainment-districts/south-congress/",
+          "label": "Visit Austin — South Congress"
+        },
+        {
+          "href": "https://continentalclub.com/austintickets",
+          "label": "Continental Club — current tickets"
+        }
+      ],
+      "6": [
+        {
+          "href": "https://www.austintexas.gov/transportation-public-works/paid-parking",
+          "label": "City of Austin — paid parking"
+        },
+        {
+          "href": "https://www.austintexas.gov/transportation-public-works/programs/parking-and-transportation-management-districts",
+          "label": "City of Austin — transportation management districts"
+        }
+      ],
+      "7": [
+        {
+          "href": "https://www.capmetro.org/ride/plan/schedmap?route=1",
+          "label": "CapMetro — Route 1"
+        },
+        {
+          "href": "https://www.capmetro.org/ride/plan/schedmap?route=801",
+          "label": "CapMetro — Route 801"
+        },
+        {
+          "href": "https://www.capmetro.org/ride/plan/schedmap/closedlist",
+          "label": "CapMetro — service changes"
+        }
+      ],
+      "8": [
+        {
+          "href": "https://www.austintexas.gov/transportation-public-works/paid-parking",
+          "label": "City of Austin — paid parking"
+        },
+        {
+          "href": "https://www.austintexas.gov/economic-development/south-congress-public-improvement-district",
+          "label": "City of Austin — South Congress improvement district"
+        }
+      ],
+      "9": [
+        {
+          "href": "https://www.austintexas.org/explore/entertainment-districts/south-congress/",
+          "label": "Visit Austin — South Congress"
+        }
+      ],
+      "10": [
+        {
+          "href": "https://www.austintexas.gov/economic-development/south-congress-public-improvement-district",
+          "label": "City of Austin — South Congress improvement district"
+        },
+        {
+          "href": "https://continentalclub.com/austintickets",
+          "label": "Continental Club — current tickets"
+        }
+      ]
+    },
+    "hero": {
+      "src": "https://commons.wikimedia.org/wiki/Special:Redirect/file/South_Congress_Avenue_-_Austin_(36426710105).jpg?width=1280",
+      "alt": "South Congress Avenue looking north toward central Austin in May 2014",
+      "width": 1280,
+      "height": 853,
+      "credit": "formulanone · Wikimedia Commons · CC BY-SA 2.0 · resized for web"
+    },
+    "gallery": [
+      {
+        "image": {
+          "src": "https://commons.wikimedia.org/wiki/Special:Redirect/file/SoCo.jpg?width=1280",
+          "alt": "South Congress Avenue and the view toward the Texas Capitol in July 2010",
+          "width": 1280,
+          "height": 601,
+          "credit": "Justin Jensen · Wikimedia Commons · CC BY 2.0 · resized for web"
+        },
+        "caption": "South Congress Avenue and the view toward the Texas Capitol in July 2010; historical documentary photograph, not evidence of today's conditions.",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:SoCo.jpg"
+      }
+    ],
+    "visitorFaqs": [
+      {
+        "question": "Is South Congress free to visit?",
+        "answer": "Yes, there is no general district admission. Parking, food, shopping and shows are separate.",
+        "sourceUrl": "https://www.austintexas.org/explore/entertainment-districts/south-congress/"
+      },
+      {
+        "question": "Where should I start?",
+        "answer": "Use the commercial corridor around Elizabeth Street as an orientation point, then walk a manageable loop.",
+        "sourceUrl": "https://www.austintexas.org/explore/entertainment-districts/south-congress/"
+      },
+      {
+        "question": "What are the parking hours?",
+        "answer": "City-listed paid street parking runs 8 a.m.–midnight Monday–Saturday and 1 p.m.–midnight Sunday. Follow the signs at your space.",
+        "sourceUrl": "https://www.austintexas.gov/transportation-public-works/paid-parking"
+      },
+      {
+        "question": "Can I take a bus?",
+        "answer": "CapMetro lists Route 1 and Rapid 801 on the corridor; check the stop and return schedule.",
+        "sourceUrl": "https://www.capmetro.org/ride/plan/schedmap?route=1"
+      },
+      {
+        "question": "Are shops open at the same time?",
+        "answer": "No. Check each merchant's schedule and holiday changes.",
+        "sourceUrl": "https://www.austintexas.org/explore/entertainment-districts/south-congress/"
+      },
+      {
+        "question": "Can children attend concerts?",
+        "answer": "Age rules are event-specific; the Continental Club ticket page generally lists 21+ unless otherwise noted.",
+        "sourceUrl": "https://continentalclub.com/austintickets"
+      },
+      {
+        "question": "Is the whole district wheelchair accessible?",
+        "answer": "Public paths and older entrances vary; confirm the specific route and business access.",
+        "sourceUrl": "https://www.austintexas.gov/transportation-public-works/programs/parking-and-transportation-management-districts"
+      },
+      {
+        "question": "How long should I allow?",
+        "answer": "Two hours is a useful editorial estimate for browsing, longer with a meal or show.",
+        "sourceUrl": "https://www.austintexas.org/explore/entertainment-districts/south-congress/"
+      }
+    ],
+    "visitorFacts": [
+      {
+        "topic": "admission",
+        "label": "District admission",
+        "detail": "Free public streets; individual purchases and ticketed venues cost separately.",
+        "sourceUrl": "https://www.austintexas.org/explore/entertainment-districts/south-congress/",
+        "checkedAt": "2026-12-13"
+      },
+      {
+        "topic": "parking",
+        "label": "Paid street parking",
+        "detail": "City-listed hours: Monday–Saturday 8 a.m.–midnight; Sunday 1 p.m.–midnight. Follow posted restrictions.",
+        "sourceUrl": "https://www.austintexas.gov/transportation-public-works/paid-parking",
+        "checkedAt": "2026-12-13"
+      },
+      {
+        "topic": "transit",
+        "label": "Transit",
+        "detail": "Check CapMetro Route 1 and Rapid 801 for current stops.",
+        "sourceUrl": "https://www.capmetro.org/ride/plan/schedmap?route=1",
+        "checkedAt": "2026-12-13"
+      }
+    ],
+    "authorityGuide": {
+      "whyItMatters": "Walk Austin’s SoCo district with a practical guide to independent shops, roadside history, live music, parking, transit and how to combine the neighborhood with Lady Bird Lake.",
+      "assessment": {
+        "recommendedVisit": "2 hours; longer with food or a concert",
+        "physicalEffort": "Low to moderate",
+        "weatherExposure": "Mixed indoor/outdoor",
+        "planningLevel": "Moderate",
+        "familyFit": "Daytime shopping and food; check music venue age rules.",
+        "firstTimeValue": "Roadside history, city geography and neighborhood culture in one walk."
+      },
+      "itineraries": [
+        {
+          "label": "First visit",
+          "duration": "2 hours",
+          "steps": [
+            "Begin near Elizabeth Street",
+            "Browse one side of the corridor",
+            "Cross legally and return with a café break"
+          ]
+        },
+        {
+          "label": "Waterfront and shops",
+          "duration": "Half day",
+          "steps": [
+            "Walk SoCo in cooler hours",
+            "Continue toward Lady Bird Lake",
+            "Check separate bat-viewing conditions if relevant"
+          ]
+        },
+        {
+          "label": "Music evening",
+          "duration": "3–4 hours",
+          "steps": [
+            "Confirm age and ticket rules",
+            "Eat before the show",
+            "Plan the return trip"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "label": "Visit Austin — South Congress",
+          "url": "https://www.austintexas.org/explore/entertainment-districts/south-congress/",
+          "scope": "District shops, dining and music"
+        },
+        {
+          "label": "City of Austin — paid parking",
+          "url": "https://www.austintexas.gov/transportation-public-works/paid-parking",
+          "scope": "On-street parking district and hours"
+        },
+        {
+          "label": "City of Austin — transportation management districts",
+          "url": "https://www.austintexas.gov/transportation-public-works/programs/parking-and-transportation-management-districts",
+          "scope": "Parking policy and district improvements"
+        },
+        {
+          "label": "Visit Austin — South Austin history",
+          "url": "https://www.austintexas.org/austin-insider-blog/blog/post/historic-zilker-park-south-austin/",
+          "scope": "Historical street development"
+        },
+        {
+          "label": "Handbook of Texas — Continental Club",
+          "url": "https://www.tshaonline.org/handbook/entries/continental-club",
+          "scope": "Music history and date"
+        },
+        {
+          "label": "Continental Club — current tickets",
+          "url": "https://continentalclub.com/austintickets",
+          "scope": "Show-specific admission and ages"
+        },
+        {
+          "label": "CapMetro — Route 1",
+          "url": "https://www.capmetro.org/ride/plan/schedmap?route=1",
+          "scope": "Local bus service"
+        },
+        {
+          "label": "CapMetro — Route 801",
+          "url": "https://www.capmetro.org/ride/plan/schedmap?route=801",
+          "scope": "Rapid route and schedules"
+        },
+        {
+          "label": "City of Austin — South Congress improvement district",
+          "url": "https://www.austintexas.gov/economic-development/south-congress-public-improvement-district",
+          "scope": "District history and public improvements"
+        },
+        {
+          "label": "CapMetro — service changes",
+          "url": "https://www.capmetro.org/ride/plan/schedmap/closedlist",
+          "scope": "Current stop closures"
+        },
+        {
+          "label": "Continental Club — official Austin venue",
+          "url": "https://continentalclub.com/austinclub",
+          "scope": "Venue history and show calendar"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "log-cabin-village-fort-worth",
+    "name": "Log Cabin Village",
+    "nearestTown": "Fort Worth",
+    "county": "Tarrant",
+    "region": "prairies-lakes",
+    "category": "historic-sites",
+    "coordinates": {
+      "lat": 32.72038,
+      "lng": -97.36178
+    },
+    "address": "2100 Log Cabin Village Lane, Fort Worth, TX 76109",
+    "summary": "Visit Fort Worth’s municipal living-history museum: relocated nineteenth-century homes, a gristmill, blacksmith shop and schoolhouse, with admission, accessibility and closure guidance.",
+    "bestSeason": "Spring and fall for the outdoor walks; check the closure calendar before any visit.",
+    "entryNote": "Tuesday–Saturday, 9:30 a.m.–4 p.m.; last admission 3 p.m. Current paid fees rise $1 January 1, 2027. Check upcoming closures.",
+    "managingAuthority": "City of Fort Worth",
+    "officialUrl": "https://www.logcabinvillage.org/",
+    "accessibilityNotes": "Operator lists wheelchair-accessible concrete paths; the Shaw gristmill is inaccessible inside, with an exterior interpretive sign. Other interiors can be viewed or entered. Bring your own mobility equipment.",
+    "highlights": [
+      "Relocated nineteenth-century log buildings",
+      "Shaw gristmill and domestic work",
+      "Marine School and blacksmithing",
+      "Living-history interpretation"
+    ],
+    "id": "reviewed-attraction-log-cabin-village-fort-worth",
+    "brandId": "texasdefined",
+    "sourceCheckedAt": "2026-12-13",
+    "updatedAt": "2026-12-13",
+    "body": [
+      "Log Cabin Village is a city-operated museum in Fort Worth's Forest Park area, not a campground or a set of overnight rentals. A visit is built around preserved buildings and the work that once took place in them. Begin by looking at the site map and deciding whether your priority is architecture, family life or historic trades. The museum is largely an outdoor walk between structures, so a little time planning around the weather makes the experience more rewarding. Allow about 90 minutes to two hours as an editorial estimate.",
+      "The village exists because the physical evidence of nineteenth-century North Texas was disappearing. During the 1950s preservation advocates from the Pioneer Texas Heritage Committee and Tarrant County Historical Society identified log houses worth saving. Six were moved and restored before the city museum opened to the public in 1966, according to the operator's history. That process means the collection is historic fabric assembled in a modern museum setting, not a single frontier town that has stood on this spot since the 1850s.",
+      "The museum continued expanding after opening. The Foster house joined the collection in 1974, the Marine School in 2003 and the relocated Reynolds smokehouse restoration was finished in 2005. The operator's structure histories are the best way to distinguish a building's original construction period, relocation and later restoration. Consider those dates separately when examining timber, doors and room arrangements: an artifact may be genuine without every feature being in its original location or unchanged since construction.",
+      "The Marine School connects the museum to the development of Fort Worth beyond the cabin period. The city's Mercado Plaza history describes the schoolhouse as an early public building associated with the Northside community. Set that beside domestic exhibits to compare how education was organized with how households spent the working day. The museum's furnishings and interpreters offer a different educational experience from simply reading a marker, but the survival of buildings is selective; not every community or household left the same material record.",
+      "Start with the Foster House, the museum entrance: enslaved builders constructed it around 1853, and its parlor illustrates Victorian furnishing tastes. The Parker Cabin, built in the 1840s or 1850s, offers a contrast: two separate log rooms flank a passage that allows air to move through the house. At the Shaw Cabin, dating to about 1854, interpreters explain how grain milling supported households; the building served several other purposes before becoming a museum exhibit. The blacksmith shop was constructed at the village in the 1980s as an educational reconstruction. Compare the preserved homes with that later interpretive structure. Ask staff which historic-trade demonstrations are running rather than assuming all will be available.",
+      "Household artifacts help show the difference between a modern appliance and a series of labor-intensive tasks. Heating, cooking, keeping clothing in repair and obtaining food competed for time and resources. Encourage children to choose one task and ask how it would have been accomplished without modern utilities. Avoid treating the word pioneer as a synonym for a single family experience; the wider history includes Indigenous communities, slavery, emancipation and differing patterns of land ownership. The museum's collection offers a particular lens, not a complete history of every Texan.",
+      "The current admission page lists Tuesday through Saturday from 9:30 a.m. until 4 p.m., with final entry at 3 p.m. Through December 31, 2026, the published paid categories are $7 for ages 18–59, $6 for ages 4–17 and eligible discounted adults, and $5 per person for qualifying groups of at least ten paying together. Children under four are currently free. The operator announces a $1 rise in admission fees on January 1, 2027; verify the new schedule and any under-four policy directly rather than treating the old prices as evergreen.",
+      "The closure calendar is particularly important this winter. It lists December 24–25 and December 31, 2026, January 1, 2027 and a longer January 14–February 1, 2027 closure. Do not assume an ordinary Tuesday–Saturday schedule overrides these dates. The museum FAQ contains a different weekday description within its photography guidance; for general admission, use the dedicated hours page and confirm with the museum if planning a Tuesday visit. School groups should use the separate group-program instructions.",
+      "The FAQ provides helpful concrete accessibility information rather than a blanket claim. Concrete paths are accessible to wheelchairs, but the Shaw gristmill interior is not; an outside interpretive sign substitutes for that interior view. Other building interiors can be viewed from an entrance or entered, depending on the structure. The museum does not lend strollers or wheelchairs. Service animals are permitted; ordinary pets are not. Visitors should bring drinking water and their own needed equipment, and use the operator's social story to prepare if helpful.",
+      "Forest Park is an appropriate second stop because the city identifies both the zoo and Log Cabin Village within the larger park setting. They are separate attractions with different opening hours and admission arrangements. For a relaxed family visit, plan the village first in cooler hours, then a picnic or another attraction rather than rushing to fit both major sites before their closing times. Food is not sold as meals at the museum; the FAQ notes nearby restaurants and picnic space adjacent to the parking area.",
+      "For local families, Fort Worth Public Library's pass program is worth checking before paying ordinary admission: eligible cardholders can reserve museum passes subject to current terms and availability. A school group, a casual family visit and a commercial photography session have separate requirements. The museum's policy forbids moving exhibit furnishings and drone photography; ask about commercial permits instead of assuming an admission ticket authorizes a commercial shoot. The archival photographs here document actual preserved buildings in 2014 and are not a claim that every exhibit is open today."
+    ],
+    "bodyHeadings": {
+      "0": "Plan your visit",
+      "1": "History and significance",
+      "4": "What to see and do",
+      "6": "Practical visitor planning",
+      "9": "Build a longer visit"
+    },
+    "bodyReferences": {
+      "0": [
+        {
+          "href": "https://www.logcabinvillage.org/",
+          "label": "Log Cabin Village — operator"
+        },
+        {
+          "href": "https://www.logcabinvillage.org/contact-us",
+          "label": "Contact the museum"
+        }
+      ],
+      "1": [
+        {
+          "href": "https://www.logcabinvillage.org/about",
+          "label": "Museum history"
+        }
+      ],
+      "2": [
+        {
+          "href": "https://www.logcabinvillage.org/about",
+          "label": "Museum history"
+        },
+        {
+          "href": "https://www.logcabinvillage.org/structures",
+          "label": "Structures"
+        }
+      ],
+      "3": [
+        {
+          "href": "https://www.fortworthtexas.gov/departments/parks/parks-and-trails/mercado-plaza-park",
+          "label": "Fort Worth — Mercado Plaza"
+        },
+        {
+          "href": "https://www.logcabinvillage.org/structures",
+          "label": "Structures"
+        }
+      ],
+      "4": [
+        {
+          "href": "https://www.logcabinvillage.org/structures",
+          "label": "Structures"
+        },
+        {
+          "href": "https://www.logcabinvillage.org/fieldtrip",
+          "label": "Group tours"
+        }
+      ],
+      "5": [
+        {
+          "href": "https://www.logcabinvillage.org/about",
+          "label": "Museum history"
+        },
+        {
+          "href": "https://www.logcabinvillage.org/structures",
+          "label": "Structures"
+        }
+      ],
+      "6": [
+        {
+          "href": "https://www.logcabinvillage.org/hours-and-admission",
+          "label": "Hours and admission"
+        }
+      ],
+      "7": [
+        {
+          "href": "https://www.logcabinvillage.org/hours-and-admission",
+          "label": "Hours and admission"
+        },
+        {
+          "href": "https://www.logcabinvillage.org/faq",
+          "label": "Visit FAQ"
+        },
+        {
+          "href": "https://www.logcabinvillage.org/upcoming-closures",
+          "label": "Upcoming closures"
+        }
+      ],
+      "8": [
+        {
+          "href": "https://www.logcabinvillage.org/faq",
+          "label": "Visit FAQ"
+        }
+      ],
+      "9": [
+        {
+          "href": "https://www.fortworthtexas.gov/departments/parks/parks-and-trails/forest-park",
+          "label": "Fort Worth — Forest Park"
+        },
+        {
+          "href": "https://www.logcabinvillage.org/faq",
+          "label": "Visit FAQ"
+        }
+      ],
+      "10": [
+        {
+          "href": "https://www.fortworthtexas.gov/departments/library/programs/library-passes",
+          "label": "Fort Worth library passes"
+        },
+        {
+          "href": "https://www.logcabinvillage.org/faq",
+          "label": "Visit FAQ"
+        }
+      ]
+    },
+    "hero": {
+      "src": "https://commons.wikimedia.org/wiki/Special:Redirect/file/The_Shaw_cabin_and_gristmill_at_Log_Cabin_Village,_a_living-history_museum_complex_in_Fort_Worth,_Texas,_owned_and_operated_by_the_City_of_Fort_Worth_LCCN2015630832.tif?width=1280",
+      "alt": "Shaw cabin and gristmill at Fort Worth Log Cabin Village photographed in 2014",
+      "width": 1280,
+      "height": 854,
+      "credit": "Carol M. Highsmith · Wikimedia Commons · Public domain · resized for web"
+    },
+    "gallery": [
+      {
+        "image": {
+          "src": "https://commons.wikimedia.org/wiki/Special:Redirect/file/The_Parker_Cabin_at_Log_Cabin_Village,_a_house_museum_consisting_of_saved_rural_cabins_moved_to_a_central_site_in_Fort_Worth,_Texas_LCCN2015630835.tif?width=1280",
+          "alt": "Parker Cabin at Fort Worth Log Cabin Village photographed in 2014",
+          "width": 1280,
+          "height": 854,
+          "credit": "Carol M. Highsmith · Wikimedia Commons · Public domain · resized for web"
+        },
+        "caption": "Parker Cabin at Fort Worth Log Cabin Village photographed in 2014; historical documentary photograph, not evidence of today's conditions.",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Parker_Cabin_at_Log_Cabin_Village,_a_house_museum_consisting_of_saved_rural_cabins_moved_to_a_central_site_in_Fort_Worth,_Texas_LCCN2015630835.tif"
+      }
+    ],
+    "visitorFaqs": [
+      {
+        "question": "What is the museum address?",
+        "answer": "2100 Log Cabin Village Lane, Fort Worth, TX 76109.",
+        "sourceUrl": "https://www.logcabinvillage.org/contact-us"
+      },
+      {
+        "question": "When is it open?",
+        "answer": "The dedicated hours page lists Tuesday–Saturday 9:30 a.m.–4 p.m.; last entry 3 p.m. Confirm closures.",
+        "sourceUrl": "https://www.logcabinvillage.org/hours-and-admission"
+      },
+      {
+        "question": "How much does admission cost?",
+        "answer": "Through December 31, 2026: $7 regular adult, $6 youth and eligible discounts, under four free, qualifying groups $5 each. Paid fees rise $1 January 1, 2027.",
+        "sourceUrl": "https://www.logcabinvillage.org/hours-and-admission"
+      },
+      {
+        "question": "When is the winter maintenance closure?",
+        "answer": "The operator lists January 14–February 1, 2027; check the live closure page.",
+        "sourceUrl": "https://www.logcabinvillage.org/upcoming-closures"
+      },
+      {
+        "question": "Can wheelchairs enter?",
+        "answer": "Concrete paths are accessible; Shaw gristmill is not accessible inside. Other interiors can be viewed or entered.",
+        "sourceUrl": "https://www.logcabinvillage.org/faq"
+      },
+      {
+        "question": "Are the buildings original?",
+        "answer": "Historic buildings were relocated and restored for the museum; they did not all originally stand here.",
+        "sourceUrl": "https://www.logcabinvillage.org/about"
+      },
+      {
+        "question": "Can I rent a cabin?",
+        "answer": "No. The museum is not lodging and does not offer cabin rentals.",
+        "sourceUrl": "https://www.logcabinvillage.org/faq"
+      },
+      {
+        "question": "Can library cardholders get passes?",
+        "answer": "Check the Fort Worth library pass program for eligibility and availability.",
+        "sourceUrl": "https://www.fortworthtexas.gov/departments/library/programs/library-passes"
+      }
+    ],
+    "visitorFacts": [
+      {
+        "topic": "admission",
+        "label": "Admission through Dec. 31, 2026",
+        "detail": "Adults $7; youth and eligible discounted adults $6; under 4 free; qualifying groups $5 each. Paid fees increase $1 Jan. 1, 2027.",
+        "sourceUrl": "https://www.logcabinvillage.org/hours-and-admission",
+        "checkedAt": "2026-12-13"
+      },
+      {
+        "topic": "hours",
+        "label": "Operating hours",
+        "detail": "Tuesday–Saturday 9:30 a.m.–4 p.m.; last entry 3 p.m.; check holiday closures.",
+        "sourceUrl": "https://www.logcabinvillage.org/hours-and-admission",
+        "checkedAt": "2026-12-13"
+      },
+      {
+        "topic": "accessibility",
+        "label": "Accessibility",
+        "detail": "Concrete paths are wheelchair accessible; Shaw gristmill interior is not.",
+        "sourceUrl": "https://www.logcabinvillage.org/faq",
+        "checkedAt": "2026-12-13"
+      }
+    ],
+    "authorityGuide": {
+      "whyItMatters": "Visit Fort Worth’s municipal living-history museum: relocated nineteenth-century homes, a gristmill, blacksmith shop and schoolhouse, with admission, accessibility and closure guidance.",
+      "assessment": {
+        "recommendedVisit": "90 minutes to 2 hours",
+        "physicalEffort": "Moderate",
+        "weatherExposure": "Mixed indoor/outdoor",
+        "planningLevel": "Moderate",
+        "familyFit": "Hands-on questions and interpreter-led learning; no guaranteed demonstrations.",
+        "firstTimeValue": "Compare original structures and everyday work in one museum."
+      },
+      "itineraries": [
+        {
+          "label": "Museum sampler",
+          "duration": "90 minutes",
+          "steps": [
+            "Review the map",
+            "Compare cabin interiors and historic trades",
+            "Ask an interpreter about one everyday task"
+          ]
+        },
+        {
+          "label": "Family history morning",
+          "duration": "2 hours",
+          "steps": [
+            "Start with the schoolhouse and homes",
+            "Look at the gristmill and blacksmith shop",
+            "Take a picnic break outside the museum"
+          ]
+        },
+        {
+          "label": "Fort Worth heritage day",
+          "duration": "Half day",
+          "steps": [
+            "Confirm the museum calendar",
+            "Visit Log Cabin Village",
+            "Continue to an independently scheduled Fort Worth attraction"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "label": "Log Cabin Village — operator",
+          "url": "https://www.logcabinvillage.org/",
+          "scope": "Museum and programming"
+        },
+        {
+          "label": "Hours and admission",
+          "url": "https://www.logcabinvillage.org/hours-and-admission",
+          "scope": "Hours, fees and dated increase"
+        },
+        {
+          "label": "Museum history",
+          "url": "https://www.logcabinvillage.org/about",
+          "scope": "Preservation and opening chronology"
+        },
+        {
+          "label": "Structures",
+          "url": "https://www.logcabinvillage.org/structures",
+          "scope": "Buildings and interpretation"
+        },
+        {
+          "label": "Visit FAQ",
+          "url": "https://www.logcabinvillage.org/faq",
+          "scope": "Accessibility, food and policies"
+        },
+        {
+          "label": "Upcoming closures",
+          "url": "https://www.logcabinvillage.org/upcoming-closures",
+          "scope": "Dated holidays and maintenance"
+        },
+        {
+          "label": "Group tours",
+          "url": "https://www.logcabinvillage.org/fieldtrip",
+          "scope": "School and group visits"
+        },
+        {
+          "label": "Contact the museum",
+          "url": "https://www.logcabinvillage.org/contact-us",
+          "scope": "Street address and contact"
+        },
+        {
+          "label": "Fort Worth library passes",
+          "url": "https://www.fortworthtexas.gov/departments/library/programs/library-passes",
+          "scope": "Eligible library cardholder passes"
+        },
+        {
+          "label": "Fort Worth — Forest Park",
+          "url": "https://www.fortworthtexas.gov/departments/parks/parks-and-trails/forest-park",
+          "scope": "Adjacent park and zoo geography"
+        },
+        {
+          "label": "Fort Worth — Mercado Plaza",
+          "url": "https://www.fortworthtexas.gov/departments/parks/parks-and-trails/mercado-plaza-park",
+          "scope": "Marine schoolhouse history"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "el-paso-scenic-drive",
+    "name": "Scenic Drive, El Paso",
+    "nearestTown": "El Paso",
+    "county": "El Paso",
+    "region": "big-bend",
+    "category": "road-trips",
+    "coordinates": {
+      "lat": 31.7824,
+      "lng": -106.4797
+    },
+    "address": "Scenic Drive at Murchison Park, El Paso, TX",
+    "summary": "Plan El Paso’s mountain-side Scenic Drive and Murchison Park overlook: views of two cities, road access, Sunday car-free periods, weather and safe viewpoint planning.",
+    "bestSeason": "Clear days in cooler months; check winds, heat, visibility and city road restrictions.",
+    "entryNote": "Public scenic road; no attraction admission listed. Sunday mornings are closed to motor vehicles for Scenic Sundays; check current municipal notices.",
+    "managingAuthority": "City of El Paso",
+    "officialUrl": "https://visitelpaso.com/places/scenic-drive",
+    "accessibilityNotes": "The city describes a paved linear trail, but steep terrain, limited pullouts and overlook conditions can constrain access. Do not assume accessible parking or a step-free overlook route; verify directly before travel.",
+    "highlights": [
+      "Murchison Park overlook",
+      "El Paso and Ciudad Juárez panorama",
+      "Southern Franklin Mountains landscape",
+      "Sunday car-free recreation"
+    ],
+    "id": "reviewed-attraction-el-paso-scenic-drive",
+    "brandId": "texasdefined",
+    "sourceCheckedAt": "2026-12-13",
+    "updatedAt": "2026-12-13",
+    "body": [
+      "Scenic Drive offers a short, paved mountain-side outing above El Paso without committing to a backcountry hike. The most useful plan is to choose one designated overlook, stop only if there is a lawful available space, and treat the road itself as a connection rather than a parking lot. Visit El Paso describes access via Rim Road from Mesa Street or Alabama Street. Allow roughly 30–60 minutes including the stop as an editorial estimate, not a promised journey time.",
+      "The Texas Historical Commission marker at Murchison Park traces the viewpoint idea back to 1881. In 1920, Mayor Charles Davis and the city council approved the road, and it was ready by October that year. The marker describes a 1.82-mile alignment climbing to 4,222 feet above sea level, roughly 500 feet higher than the Rio Grande. El Paso arranged improvements to the pavement and width in 1932; a Civilian Conservation Corps unit based at Fort Bliss worked on drainage culverts in 1934. Those changes show how an early automobile attraction became municipal infrastructure as well as a place to appreciate the Franklin Mountains.",
+      "At a clear overlook, the built environment below makes the relationship between the mountains, the urban basin and the river corridor easier to understand. El Paso and Ciudad Juárez are distinct cities on different sides of the international boundary, yet from high ground the continuous urban geography is visible. The view is a useful starting point for understanding their shared borderland setting, not a substitute for visiting either city's museums or neighborhoods. Mountains and urban development both shape what can be seen.",
+      "The city describes a Scenic Drive Linear Trail of 1.8 miles between Rim and Wheeling. The tourism office describes the scenic road as about two miles. These figures use different descriptions of the route, so do not infer an exact round-trip walking distance or an official hike distance from the tourism road length. Use the city's trail listing for the recreation segment and choose a turnaround point that suits your ability and available time.",
+      "Murchison Park is the named marker and overlook location, not a separate large destination requiring a full afternoon. The real value is spending a few minutes orienting yourself to the panorama. Bring a map or compare the direction of the ridges and the urban area rather than attempting to identify every building from memory. On a hazy or windy day, the view can be less distinct. Do not guarantee visibility of a particular landmark or a clear sunset from a fixed calendar date.",
+      "For photography, the time of day affects how the city and slopes appear, but access and safety take precedence over chasing perfect light. Use only the established stopping areas and remain on public ground; never stand in a travel lane or climb a wall for a photograph. If the overlook is full, continue safely rather than waiting in the lane. The published images date from 2018 and 2004, documenting the landscape at those times rather than current parking markings or road conditions.",
+      "Scenic Sundays are a real scheduling distinction. The municipal trails page states that Scenic Drive closes to motor vehicles on Sunday mornings for the program. A visitor driving to the viewpoint should avoid relying on an ordinary Sunday morning road opening; consult current city announcements for any seasonal change or special event. Walking and cycling during an organized car-free period are different from using the road when traffic is present. Stay within the posted limits and do not assume a previous year's precise closure hours still apply.",
+      "Even a short city outing can be affected by high desert weather. Strong winds, summer heat, storms or poor visibility can reduce the usefulness of a viewpoint visit. Consult the National Weather Service El Paso office and the city road notices, especially when planning around sunset or a narrow time window. For regional travel, DriveTexas helps with state highway conditions, but a state highway map is not proof that this municipal road is clear. Build in an alternative indoor attraction if the conditions are poor.",
+      "Accessibility requires attention to the terrain, rather than relying on the fact that visitors can arrive by car. Published sources establish that there is a public overlook, but do not establish the availability of a fully step-free viewing route or a guaranteed accessible parking bay. If someone cannot negotiate a grade or uneven transition, verify access with the city before making a special trip. A short drive with a safe lawful stop may be preferable to a walking itinerary; never stop in an unauthorized place to accommodate a view.",
+      "Scenic Drive and Franklin Mountains State Park serve different trip needs. The former is a short urban viewpoint experience; the state park is a separate managed area offering hikes, mountain biking and more exposed terrain, with its own entry information and rules. Visitors interested in a mountain trail should consult the state park's route and weather guidance instead of treating Scenic Drive as permission to access a trail anywhere along the road. Pair the overlook with a separately planned park visit only when time and conditions permit.",
+      "A city culture itinerary might place the overlook before or after a museum downtown. From the ridge, the urban geography provides context for the stories interpreted in El Paso's galleries, history museum and mission corridor. For a short stop on a road trip, keep the viewpoint and a meal as the main objectives rather than compressing a mountain outing, multiple missions and downtown into a single hour. Choose an alternative indoor stop if Scenic Drive is closed; the view is worth enjoying only when road and weather conditions allow."
+    ],
+    "bodyHeadings": {
+      "0": "Plan your visit",
+      "1": "History and significance",
+      "4": "What to see and do",
+      "6": "Practical visitor planning",
+      "9": "Build a longer visit"
+    },
+    "bodyReferences": {
+      "0": [
+        {
+          "href": "https://visitelpaso.com/places/scenic-drive",
+          "label": "Visit El Paso — Scenic Drive"
+        }
+      ],
+      "1": [
+        {
+          "href": "https://atlas.thc.texas.gov/Details/5141013138/print",
+          "label": "Texas Historical Commission — Scenic Drive marker"
+        }
+      ],
+      "2": [
+        {
+          "href": "https://visitelpaso.com/places/scenic-drive",
+          "label": "Visit El Paso — Scenic Drive"
+        },
+        {
+          "href": "https://visitelpaso.com/blog/top-5-must-see-attractions-in-el-paso",
+          "label": "Visit El Paso — top attractions"
+        }
+      ],
+      "3": [
+        {
+          "href": "https://www.elpasotexas.gov/parks/parks-planning/trails-and-trailheads",
+          "label": "El Paso — trails and trailheads"
+        },
+        {
+          "href": "https://visitelpaso.com/blog/top-5-must-see-attractions-in-el-paso",
+          "label": "Visit El Paso — top attractions"
+        }
+      ],
+      "4": [
+        {
+          "href": "https://atlas.thc.texas.gov/Details/5141013138/print",
+          "label": "Texas Historical Commission — Scenic Drive marker"
+        },
+        {
+          "href": "https://visitelpaso.com/places/scenic-drive",
+          "label": "Visit El Paso — Scenic Drive"
+        }
+      ],
+      "5": [
+        {
+          "href": "https://visitelpaso.com/places/scenic-drive",
+          "label": "Visit El Paso — Scenic Drive"
+        },
+        {
+          "href": "https://www.elpasotexas.gov/news",
+          "label": "El Paso — city news"
+        }
+      ],
+      "6": [
+        {
+          "href": "https://www.elpasotexas.gov/parks/parks-planning/trails-and-trailheads",
+          "label": "El Paso — trails and trailheads"
+        },
+        {
+          "href": "https://www.elpasotexas.gov/news",
+          "label": "El Paso — city news"
+        },
+        {
+          "href": "https://www.elpasotexas.gov/planning-and-inspections/special-events/event-types",
+          "label": "El Paso — event types"
+        }
+      ],
+      "7": [
+        {
+          "href": "https://www.elpasotexas.gov/news",
+          "label": "El Paso — city news"
+        },
+        {
+          "href": "https://www.weather.gov/epz/",
+          "label": "National Weather Service — El Paso"
+        },
+        {
+          "href": "https://drivetexas.org/",
+          "label": "DriveTexas"
+        }
+      ],
+      "8": [
+        {
+          "href": "https://visitelpaso.com/places/scenic-drive",
+          "label": "Visit El Paso — Scenic Drive"
+        },
+        {
+          "href": "https://www.elpasotexas.gov/parks/parks-planning/trails-and-trailheads",
+          "label": "El Paso — trails and trailheads"
+        }
+      ],
+      "9": [
+        {
+          "href": "https://tpwd.texas.gov/state-parks/franklin-mountains",
+          "label": "Texas Parks and Wildlife — Franklin Mountains"
+        },
+        {
+          "href": "https://visitelpaso.com/things-to-do/outdoors",
+          "label": "Visit El Paso — outdoors"
+        }
+      ],
+      "10": [
+        {
+          "href": "https://visitelpaso.com/things-to-do/outdoors",
+          "label": "Visit El Paso — outdoors"
+        },
+        {
+          "href": "https://visitelpaso.com/blog/top-5-must-see-attractions-in-el-paso",
+          "label": "Visit El Paso — top attractions"
+        }
+      ]
+    },
+    "hero": {
+      "src": "https://commons.wikimedia.org/wiki/Special:Redirect/file/El_Paso_Scenic_Drive_Overlook.jpg?width=1280",
+      "alt": "El Paso Scenic Drive overlook photographed in June 2018",
+      "width": 1280,
+      "height": 853,
+      "credit": "Nick Amoscato · Wikimedia Commons · CC BY 2.0 · resized for web"
+    },
+    "gallery": [
+      {
+        "image": {
+          "src": "https://commons.wikimedia.org/wiki/Special:Redirect/file/El_Paso_Scenic_Drive.jpg?width=1280",
+          "alt": "View of El Paso and Ciudad Juárez from Scenic Drive in June 2004",
+          "width": 1280,
+          "height": 960,
+          "credit": "Lechhansl · Wikimedia Commons · CC BY-SA 3.0 · resized for web"
+        },
+        "caption": "View of El Paso and Ciudad Juárez from Scenic Drive in June 2004; historical documentary photograph, not evidence of today's conditions.",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:El_Paso_Scenic_Drive.jpg"
+      }
+    ],
+    "visitorFaqs": [
+      {
+        "question": "Is Scenic Drive free?",
+        "answer": "No attraction admission is listed for the public road; separate attractions have their own charges.",
+        "sourceUrl": "https://visitelpaso.com/blog/10-ways-to-explore-el-paso-on-a-shoestring-budget"
+      },
+      {
+        "question": "How do I reach Scenic Drive?",
+        "answer": "Visit El Paso identifies Rim Road approaches from Mesa Street or Alabama Street.",
+        "sourceUrl": "https://visitelpaso.com/places/scenic-drive"
+      },
+      {
+        "question": "Is Scenic Drive open to cars on Sundays?",
+        "answer": "The city closes the road to vehicles Sunday mornings for Scenic Sundays; confirm current hours.",
+        "sourceUrl": "https://www.elpasotexas.gov/parks/parks-planning/trails-and-trailheads"
+      },
+      {
+        "question": "How long is the route?",
+        "answer": "The city lists a 1.8-mile linear trail; Visit El Paso describes a roughly two-mile scenic road.",
+        "sourceUrl": "https://www.elpasotexas.gov/parks/parks-planning/trails-and-trailheads"
+      },
+      {
+        "question": "Where is the overlook?",
+        "answer": "The THC marker is located at Murchison Park, also called Scenic Point.",
+        "sourceUrl": "https://atlas.thc.texas.gov/Details/5141013138/print"
+      },
+      {
+        "question": "Can I see Mexico from here?",
+        "answer": "On suitable days the view includes El Paso and Ciudad Juárez; visibility varies.",
+        "sourceUrl": "https://visitelpaso.com/places/scenic-drive"
+      },
+      {
+        "question": "Is this the same as Franklin Mountains State Park?",
+        "answer": "No. The state park is a separate destination with its own access rules.",
+        "sourceUrl": "https://tpwd.texas.gov/state-parks/franklin-mountains"
+      },
+      {
+        "question": "Is the overlook wheelchair accessible?",
+        "answer": "A fully step-free route and guaranteed accessible space have not been verified; confirm with the city.",
+        "sourceUrl": "https://www.elpasotexas.gov/parks/parks-planning/trails-and-trailheads"
+      }
+    ],
+    "visitorFacts": [
+      {
+        "topic": "admission",
+        "label": "Admission",
+        "detail": "Public road and overlook; no general admission listed.",
+        "sourceUrl": "https://visitelpaso.com/blog/10-ways-to-explore-el-paso-on-a-shoestring-budget",
+        "checkedAt": "2026-12-13"
+      },
+      {
+        "topic": "hours",
+        "label": "Sunday vehicle access",
+        "detail": "Municipal Scenic Sundays close the road to vehicles on Sunday mornings; verify current notices.",
+        "sourceUrl": "https://www.elpasotexas.gov/parks/parks-planning/trails-and-trailheads",
+        "checkedAt": "2026-12-13"
+      },
+      {
+        "topic": "access",
+        "label": "Road approach",
+        "detail": "Rim Road from Mesa Street or Alabama Street; use lawful designated stopping areas.",
+        "sourceUrl": "https://visitelpaso.com/places/scenic-drive",
+        "checkedAt": "2026-12-13"
+      }
+    ],
+    "authorityGuide": {
+      "whyItMatters": "Plan El Paso’s mountain-side Scenic Drive and Murchison Park overlook: views of two cities, road access, Sunday car-free periods, weather and safe viewpoint planning.",
+      "assessment": {
+        "recommendedVisit": "30–60 minutes by car with a stop",
+        "physicalEffort": "Low to moderate",
+        "weatherExposure": "Fully outdoors",
+        "planningLevel": "Moderate",
+        "familyFit": "Short viewpoint outing; supervise children near road and walls.",
+        "firstTimeValue": "See the urban and desert geography of two borderland cities."
+      },
+      "itineraries": [
+        {
+          "label": "Quick panorama",
+          "duration": "30–60 minutes",
+          "steps": [
+            "Check road and weather notices",
+            "Approach via Rim Road",
+            "Use a lawful available overlook space"
+          ]
+        },
+        {
+          "label": "Scenic Sunday",
+          "duration": "1–2 hours",
+          "steps": [
+            "Confirm current car-free period",
+            "Select a walk suited to your ability",
+            "Turn back before restrictions end"
+          ]
+        },
+        {
+          "label": "City and landscape",
+          "duration": "Half day",
+          "steps": [
+            "Choose a clear-weather viewpoint visit",
+            "Continue to a downtown museum",
+            "Save state park hikes for a separately planned outing"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "label": "Visit El Paso — Scenic Drive",
+          "url": "https://visitelpaso.com/places/scenic-drive",
+          "scope": "Road, approaches and viewpoint"
+        },
+        {
+          "label": "El Paso — trails and trailheads",
+          "url": "https://www.elpasotexas.gov/parks/parks-planning/trails-and-trailheads",
+          "scope": "Sunday closures, linear trail length"
+        },
+        {
+          "label": "Texas Historical Commission — Scenic Drive marker",
+          "url": "https://atlas.thc.texas.gov/Details/5141013138/print",
+          "scope": "Historical marker and location"
+        },
+        {
+          "label": "El Paso — city news",
+          "url": "https://www.elpasotexas.gov/news",
+          "scope": "Current municipal closures"
+        },
+        {
+          "label": "Visit El Paso — budget outings",
+          "url": "https://visitelpaso.com/blog/10-ways-to-explore-el-paso-on-a-shoestring-budget",
+          "scope": "Low-cost outlook"
+        },
+        {
+          "label": "Visit El Paso — top attractions",
+          "url": "https://visitelpaso.com/blog/top-5-must-see-attractions-in-el-paso",
+          "scope": "Road length and city orientation"
+        },
+        {
+          "label": "Texas Parks and Wildlife — Franklin Mountains",
+          "url": "https://tpwd.texas.gov/state-parks/franklin-mountains",
+          "scope": "Separate park and hiking rules"
+        },
+        {
+          "label": "Visit El Paso — outdoors",
+          "url": "https://visitelpaso.com/things-to-do/outdoors",
+          "scope": "Alternative outdoor stops"
+        },
+        {
+          "label": "El Paso — event types",
+          "url": "https://www.elpasotexas.gov/planning-and-inspections/special-events/event-types",
+          "scope": "Special events and road closures"
+        },
+        {
+          "label": "National Weather Service — El Paso",
+          "url": "https://www.weather.gov/epz/",
+          "scope": "Current regional weather"
+        },
+        {
+          "label": "DriveTexas",
+          "url": "https://drivetexas.org/",
+          "scope": "Regional highway conditions, not municipal road clearance"
+        }
+      ]
+    }
   }
 ];

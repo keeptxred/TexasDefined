@@ -50,6 +50,16 @@ async function discoverImagePurgeUrls() {
 const generatedDiscoverImageUrls = await discoverImagePurgeUrls();
 
 const alwaysPurgeUrls = [
+  `https://${zoneName}/destination/south-congress-avenue-austin`,
+  `https://${zoneName}/destination/log-cabin-village-fort-worth`,
+  `https://${zoneName}/destination/el-paso-scenic-drive`,
+  `https://${zoneName}/city/austin`,
+  `https://${zoneName}/city/fort-worth`,
+  `https://${zoneName}/city/el-paso`,
+  `https://${zoneName}/explore/near/austin`,
+  `https://${zoneName}/explore/near/fort-worth`,
+  `https://${zoneName}/explore/near/el-paso`,
+  `https://${zoneName}/county/travis`,
   `https://${zoneName}/destination/san-antonio-historic-market-square`,
   `https://${zoneName}/destination/dallas-arts-district`,
   `https://${zoneName}/destination/houston-market-square-park`,
