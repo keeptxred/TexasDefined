@@ -747,7 +747,7 @@ function ArticlePage() {
             insertBefore={footballTravelOffer} />
         ) : article.slug === "blue-bell-ice-cream-brenham-texas-history" ? (
           <ArticleBody blocks={article.body} entities={graph} sectionReferences={BLUE_BELL_SECTION_REFERENCES} />
-         ) : article.slug === "nacogdoches-san-augustine-historic-road-trip" ? <ArticleBody blocks={article.body} entities={graph} sectionReferences={SAN_AUGUSTINE_ROAD_TRIP_REFERENCES} /> : <ArticleBody blocks={article.body} entities={graph} sectionReferences={article.slug === "texas-cultural-regions-explained" ? CULTURAL_REGIONS_SECTION_REFERENCES : undefined} />}
+         ) : article.slug === "nacogdoches-san-augustine-historic-road-trip" ? <ArticleBody blocks={article.body} entities={graph} sectionReferences={SAN_AUGUSTINE_ROAD_TRIP_REFERENCES} /> : article.slug === "texas-cultural-regions-explained" ? <ArticleBody blocks={article.body} entities={graph} sectionReferences={CULTURAL_REGIONS_SECTION_REFERENCES} /> : <ArticleBody blocks={article.body} entities={graph} />}
       </div>
       {article.slug === "fredericksburg-texas-wineries-things-to-do-guide" ? (
         <Suspense fallback={<section className="my-10 border-t border-border pt-8" aria-label="Loading wine-country comparison and trip tools" />}>
