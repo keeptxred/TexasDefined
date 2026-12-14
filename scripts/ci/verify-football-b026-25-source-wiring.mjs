@@ -70,17 +70,21 @@ assert.match(browser,/const report=\{batch:26,sourceCommit:/);
 assert.match(browser,/assert\.equal\(report\.batch,26,/);
 // Original championship-year source corrections must not contradict shared history.
 const {allTimeFootballHistoryFromLoaded}=await import('../../src/data/high-school-football/uil-football-all-time-history.server.ts');
-for(const [schoolName,key,stateTitles,appearanceYears,expectedTitles,expectedYears] of [
+for(const [schoolName,key,stateTitles,appearanceYears,expectedTitles,expectedYears,finals=2] of [
  ['Hull-Daisetta','hull daisetta',1,'3A:1961,79*',1,'1A:1961,79*'],
  ['Iowa Park','iowa park',2,'4A:1969*,70*',2,'2A:1969*,70*'],
- ['Iraan','iraan',0,'3A:1996; 2AD2:2016',1,'2A:1996*; 2AD2:2016']
+ ['Iraan','iraan',0,'3A:1996; 2AD2:2016',1,'2A:1996*; 2AD2:2016'],
+ ['Huntsville','huntsville',2,'4A:1953*; 5A:1980*',2,'2A:1953*; 4A:1980*'],
+ ['Hurst Bell','hurst bell',0,'6A:1982',0,'5A:1982',1],
+ ['Hutto','hutto',0,'4AD2:2005',0,'3AD2:2005',1],
+ ['Idalou','idalou',1,'3AD2:2010*',1,'2AD2:2010*',1]
 ]){
- const row={schoolName,stateTitles,stateFinalAppearances:2,appearanceYears};
+ const row={schoolName,stateTitles,stateFinalAppearances:finals,appearanceYears};
  const fixture={loadedAt:0,publishedThroughYear:2025,rows:[row],bySchool:new Map([[key,row]])};
  const corrected=allTimeFootballHistoryFromLoaded(fixture,null,schoolName);
  assert.equal(corrected.stateTitles,expectedTitles);
  assert.equal(corrected.appearanceYears,expectedYears);
- assert.equal(corrected.stateFinalAppearances,2);
+ assert.equal(corrected.stateFinalAppearances,finals);
  assert.ok(corrected.documentedCorrection);
  row.stateTitles=expectedTitles;row.appearanceYears=expectedYears;
  assert.equal(allTimeFootballHistoryFromLoaded(fixture,null,schoolName).documentedCorrection,undefined);
@@ -100,4 +104,14 @@ for(const slug of ['humble','humble-atascocita','humble-kingwood','humble-kingwo
 }
 assert.ok(profileBySlug['hull-daisetta'].milestones.some(m=>m.date==='1961'&&m.body.includes('18–12')));
 assert.ok(profileBySlug.iraan.milestones.some(m=>m.date==='2016'&&m.body.includes('49–28')));
+for(const [slug,name] of Object.entries({'hull-daisetta':'Bobcat Field','idalou':'Taylor/Reddell Field','ingleside':'Mustang Stadium','iowa-park':'Hawk Stadium','ira':'Ira Bulldogs Field','iraan':'Brave Stadium','italy':'Gladiator Stadium','itasca':'Patton Field'})){
+ const v=profileBySlug[slug].venue;
+ assert.equal(v.name,name);
+ assert.ok(v.sourceUrl.startsWith('https://')&&v.policyUrl.startsWith('https://'));
+ if(slug!=='ingleside')assert.ok(!v.address,'No invented venue entrance '+slug);
+}
+assert.equal(profileBySlug['imperial-buena-vista'].venue.name,'Longhorn Stadium');
+assert.equal(profileBySlug['inspired-vision-academy-dallas'].venue.name,'Founders Stadium');
+assert.match(profileBySlug['inspired-vision-academy-dallas'].venue.policyUrl,/ivsec\.apluscharterschools\.org/);
+assert.equal(Object.values(profileBySlug).filter(p=>p.venue).length,25);
 console.log('PASS 25 individually authored Batch026 guides, 125 distinct overview paragraphs, 150 FAQs, 25 county edges and source watches; 605 historical certificates preserved; no graduation.');
