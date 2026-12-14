@@ -68,4 +68,36 @@ assert.deepEqual(B026_SLUGS.filter(s=>!google.teamIndexableSlugs.includes(s)),B0
 const browser=read('scripts/ci/verify-football-b026-production.mjs');
 assert.match(browser,/const report=\{batch:26,sourceCommit:/);
 assert.match(browser,/assert\.equal\(report\.batch,26,/);
+// Original championship-year source corrections must not contradict shared history.
+const {allTimeFootballHistoryFromLoaded}=await import('../../src/data/high-school-football/uil-football-all-time-history.server.ts');
+for(const [schoolName,key,stateTitles,appearanceYears,expectedTitles,expectedYears] of [
+ ['Hull-Daisetta','hull daisetta',1,'3A:1961,79*',1,'1A:1961,79*'],
+ ['Iowa Park','iowa park',2,'4A:1969*,70*',2,'2A:1969*,70*'],
+ ['Iraan','iraan',0,'3A:1996; 2AD2:2016',1,'2A:1996*; 2AD2:2016']
+]){
+ const row={schoolName,stateTitles,stateFinalAppearances:2,appearanceYears};
+ const fixture={loadedAt:0,publishedThroughYear:2025,rows:[row],bySchool:new Map([[key,row]])};
+ const corrected=allTimeFootballHistoryFromLoaded(fixture,null,schoolName);
+ assert.equal(corrected.stateTitles,expectedTitles);
+ assert.equal(corrected.appearanceYears,expectedYears);
+ assert.equal(corrected.stateFinalAppearances,2);
+ assert.ok(corrected.documentedCorrection);
+ row.stateTitles=expectedTitles;row.appearanceYears=expectedYears;
+ assert.equal(allTimeFootballHistoryFromLoaded(fixture,null,schoolName).documentedCorrection,undefined);
+ row.schoolName='Unrelated school';row.stateTitles=stateTitles;row.appearanceYears=appearanceYears;
+ assert.equal(allTimeFootballHistoryFromLoaded(fixture,null,schoolName).appearanceYears,appearanceYears);
+}
+const profileBySlug=Object.assign({},...groups.map(group=>{
+ const raw=read('src/data/high-school-football/program-editorial-b026-'+group+'-five.ts');
+ return JSON.parse(raw.slice(raw.indexOf('= {')+2,raw.indexOf('\n};')+2));
+}));
+for(const slug of ['humble','humble-atascocita','humble-kingwood','humble-kingwood-park','humble-summer-creek']){
+ const venue=profileBySlug[slug].venue;
+ assert.equal(venue.name,'Turner Stadium');
+ assert.match(venue.address,/1700 Wilson Road/);
+ assert.match(venue.sourceUrl,/humbleisd\.net\/o\/kphs\/article\/2368869/);
+ assert.ok(venue.policyUrl);
+}
+assert.ok(profileBySlug['hull-daisetta'].milestones.some(m=>m.date==='1961'&&m.body.includes('18–12')));
+assert.ok(profileBySlug.iraan.milestones.some(m=>m.date==='2016'&&m.body.includes('49–28')));
 console.log('PASS 25 individually authored Batch026 guides, 125 distinct overview paragraphs, 150 FAQs, 25 county edges and source watches; 605 historical certificates preserved; no graduation.');

@@ -34,13 +34,20 @@ const profiles: Record<string, FootballProgramEditorial> = {
       "verifiedAt": "2026-12-11"
     },
     "overview": [
-      "The 1979 championship is a defining reference point for Bobcat football. UIL's archived final records Hull-Daisetta defeating China Spring 28–18 in Class 1A in the 1979–80 school year. The historical class must be read in its own period, rather than being confused with the current 2A Division II designation. The victory belongs to the Daisetta high-school program, not to another Texas team with the Bobcat nickname.",
+      "Hull-Daisetta reached two Class 1A championship games eighteen years apart. In 1961 Albany defeated the Bobcats 18–12; in 1979 Hull-Daisetta returned to the final and beat China Spring 28–18. The two year-specific UIL archives establish one runner-up finish and one championship. The earlier loss makes the later victory especially meaningful in the program's history. Both finals belonged to the classification system of their respective seasons, not today's 2A Division II.",
       "On September 9, 2026, superintendent Tim Bartram announced through local media that the district was withdrawing from the remainder of the varsity schedule. The stated reason was the shortage of players available to field a safe team. ABC13's subsequent report independently corroborated the season cancellation. It is important to separate a scheduled game that was not played from a completed contest when interpreting records; an administrative forfeit is not an on-field performance.",
       "The same announcement described work to arrange junior varsity competition so remaining students could develop their skills. That plan was not a published replacement schedule, and the announcement did not permanently terminate Bobcat football. No claim is made here that the proposed JV fixtures took place or that a subsequent varsity season has been approved.",
       "Daisetta's municipal website identifies the school at 117 North Main, and the district athletics portal provides its calendar and Bobcats video channel. The campus is in Liberty County. A campus location is useful for finding school offices, but it is not a separately confirmed stadium gate or accessibility plan. The official district calendar should take precedence over older season-preview listings.",
       "The current UIL alignment retains Hull-Daisetta in District 12 of 2A Division II. Classification is an administrative placement, not proof that every scheduled contest went ahead. Fans researching the 1979 team, parents seeking current athletics information and visitors planning a trip should distinguish championship archives, realignment documents and the September 2026 cancellation notice."
     ],
     "milestones": [
+      {
+        "date": "1961",
+        "title": "First documented Class 1A state final",
+        "body": "Albany defeated Hull-Daisetta 18–12; the Bobcats returned eighteen years later to win the title.",
+        "sourceUrl": "https://www.uiltexas.org/football/archives/P576",
+        "sourceLabel": "UIL championship-year archive"
+      },
       {
         "date": "1979",
         "title": "Class 1A state champion",
@@ -65,8 +72,8 @@ const profiles: Record<string, FootballProgramEditorial> = {
     ],
     "faq": [
       {
-        "question": "Did Hull-Daisetta win a football state championship?",
-        "answer": "Yes. UIL records the Bobcats as 1979 Class 1A champions after a 28–18 win against China Spring."
+        "question": "How many state football finals did Hull-Daisetta reach?",
+        "answer": "Two documented Class 1A finals: a loss to Albany in 1961 (18–12) and a victory over China Spring in 1979 (28–18)."
       },
       {
         "question": "Why did the 2026 varsity season stop?",
@@ -190,6 +197,15 @@ const profiles: Record<string, FootballProgramEditorial> = {
       "sourceUrl": "https://www.humbleisd.net/article/1140261",
       "sourceLabel": "Official school/district coaching evidence",
       "verifiedAt": "2026-12-11"
+    },
+    "venue": {
+      "name": "Turner Stadium",
+      "address": "1700 Wilson Road, Humble, TX 77338",
+      "sourceUrl": "https://www.humbleisd.net/o/kphs/article/2368869",
+      "sourceLabel": "Humble ISD 2025 varsity schedule and venue announcement",
+      "verifiedAt": "2026-12-14",
+      "note": "The 2025 district varsity schedule placed all five Humble ISD programs' home games here. Its location beside Humble High explains why the campus and stadium share an address; Charles Street is a different, historic venue.",
+      "policyUrl": "https://www.humbleisd.net/page/athletics"
     }
   },
   "humble-atascocita": {
@@ -225,7 +241,7 @@ const profiles: Record<string, FootballProgramEditorial> = {
     },
     "overview": [
       "Atascocita's 2016 state semifinal run is a notable point in the school's football history. The district's February 2026 coaching announcement identifies that postseason achievement as part of Craig Stump's tenure. A semifinal is distinct from a championship-game appearance or a state title; neither should be inferred from the program's run to the final four.",
-      "Stump retired in January 2026 after fourteen seasons leading the Eagles. The district describes multiple double-digit-win seasons during that era. The Houston Chronicle's January report also documents repeated deep playoff runs, an important indication of the team's sustained competitive history. Those achievements belong to previous seasons and should not be treated as predictions for the new coaching staff.",
+      "Stump retired in January 2026 after fourteen seasons leading the Eagles. The district describes multiple double-digit-win seasons during that era. The Houston Chronicle's January report also documents repeated deep playoff runs, an important indication of the team's sustained competitive history. Those achievements belong to previous seasons and should not be treated as predictions for the new coaching staff. The district's August 2025 football preview provides a useful measure of the program's sustained playoff performance: entering that season, Atascocita had reached at least the third round for ten consecutive years and a regional final in each of the preceding four seasons. Those are dated streaks, not an assertion that they continued through 2026.",
       "Kyle Coats took over following his February 18 appointment. His earlier work included leading College Park to its 2025 district championship and serving as defensive coordinator for DeSoto's 2022 state-title team. These are relevant coaching credentials but are not Atascocita championships. The appointment and the prior coach's retirement explain why older Eagle profiles may name a different head coach.",
       "Humble ISD's February realignment announcement places Atascocita in 17-6A alongside Humble, Kingwood, Summer Creek, North Shore, C.E. King, Channelview and Crosby. The addition of Crosby and departure of Goose Creek Memorial change the comparison set from the previous cycle. District membership is not a ranking or a statement about the eventual playoff division.",
       "The Eagles' campus is on Will Clayton Parkway in Harris County. The school's ticket page is a better event-specific starting point than a general enrollment address because it identifies the district's digital ticket system for hosted contests. Check the actual stadium before traveling; Atascocita High's postal address does not automatically mean the game is played there."
@@ -237,6 +253,13 @@ const profiles: Record<string, FootballProgramEditorial> = {
         "body": "The district identifies the semifinal run under Craig Stump.",
         "sourceUrl": "https://www.humbleisd.net/article/2714547",
         "sourceLabel": "Dated historical record or school/district report"
+      },
+      {
+        "date": "2025-08-21",
+        "title": "A decade of deep playoff runs",
+        "body": "Humble ISD documented ten straight trips to at least the third playoff round, including four consecutive regional finals entering 2025.",
+        "sourceUrl": "https://www.humbleisd.net/o/kphs/article/2368869",
+        "sourceLabel": "Official district preseason historical recap"
       },
       {
         "date": "2026-01",
@@ -285,6 +308,15 @@ const profiles: Record<string, FootballProgramEditorial> = {
       "sourceUrl": "https://www.humbleisd.net/article/2714547",
       "sourceLabel": "Official school/district coaching evidence",
       "verifiedAt": "2026-12-11"
+    },
+    "venue": {
+      "name": "Turner Stadium",
+      "address": "1700 Wilson Road, Humble, TX 77338",
+      "sourceUrl": "https://www.humbleisd.net/o/kphs/article/2368869",
+      "sourceLabel": "Humble ISD 2025 varsity schedule and venue announcement",
+      "verifiedAt": "2026-12-14",
+      "note": "The district's August 2025 schedule located Eagles varsity home games here, rather than at the Will Clayton Parkway campus. Check each current fixture and ticket listing.",
+      "policyUrl": "https://www.humbleisd.net/page/athletics"
     }
   },
   "humble-kingwood": {
@@ -319,7 +351,7 @@ const profiles: Record<string, FootballProgramEditorial> = {
       "verifiedAt": "2026-12-11"
     },
     "overview": [
-      "The Mustangs' recent postseason benchmark is their Class 6A Division II regional final in 2024. The district's April 2026 hiring announcement describes that run as preceding the 5–5 season of 2025, when the team narrowly missed the postseason. Keeping the two years separate gives a clearer picture of the coaching transition than a rolling record without dates.",
+      "The Mustangs' recent postseason benchmark is their Class 6A Division II regional final in 2024. The district's April 2026 hiring announcement describes that run as preceding the 5–5 season of 2025, when the team narrowly missed the postseason. Keeping the two years separate gives a clearer picture of the coaching transition than a rolling record without dates. The district's August 2025 season preview put that 2024 regional final in longer perspective: it was Kingwood's deepest playoff advance since 1990. The 2024 team thus represents a three-decade benchmark rather than merely one more postseason qualification.",
       "Stacy Williams became the head football coach and athletic coordinator on April 30, 2026 after Cale Melton moved to Montgomery Lake Creek. Williams had previously worked on the Kingwood staff from 2019 through 2021 and then coached at The Woodlands. His return is a distinct local coaching story, rather than the continuation of the preceding head coach's tenure.",
       "The district's appointment biography also notes Williams' earlier playing career at Baylor after graduating from Houston Yates. It reports his participation in the Green Bay Packers' 2024 Bill Walsh Diversity Coaching Fellowship. These are the coach's personal credentials; they do not describe a Kingwood team championship or a professional affiliation of the high school.",
       "Kingwood competes with Humble, Atascocita and Summer Creek in the new 17-6A football alignment. North Shore, C.E. King and Channelview also remain in the grouping, with Crosby moving up to 6A. Kingwood Park, despite sharing the Kingwood postal community, plays in 5A Division II and does not belong in the Mustangs' district standings.",
@@ -329,8 +361,8 @@ const profiles: Record<string, FootballProgramEditorial> = {
       {
         "date": "2024",
         "title": "Regional final",
-        "body": "Kingwood reached the Class 6A Division II regional final.",
-        "sourceUrl": "https://www.humbleisd.net/article/2857557",
+        "body": "Kingwood reached the Class 6A Division II regional final. The district's August 2025 preview identified this as Kingwood's deepest run since 1990.",
+        "sourceUrl": "https://www.humbleisd.net/o/kphs/article/2368869",
         "sourceLabel": "Dated historical record or school/district report"
       },
       {
@@ -380,6 +412,15 @@ const profiles: Record<string, FootballProgramEditorial> = {
       "sourceUrl": "https://www.humbleisd.net/article/2857557",
       "sourceLabel": "Official school/district coaching evidence",
       "verifiedAt": "2026-12-11"
+    },
+    "venue": {
+      "name": "Turner Stadium",
+      "address": "1700 Wilson Road, Humble, TX 77338",
+      "sourceUrl": "https://www.humbleisd.net/o/kphs/article/2368869",
+      "sourceLabel": "Humble ISD 2025 varsity schedule and venue announcement",
+      "verifiedAt": "2026-12-14",
+      "note": "The 2025 district schedule placed Mustangs varsity home games here; the Kingwood Drive high-school campus is not the shared varsity stadium. Confirm the event's designated home or visitor side.",
+      "policyUrl": "https://www.humbleisd.net/page/athletics"
     }
   },
   "humble-kingwood-park": {
@@ -475,6 +516,15 @@ const profiles: Record<string, FootballProgramEditorial> = {
       "sourceUrl": "https://www.humbleisd.net/o/kphs/staff?page_no=3",
       "sourceLabel": "Official school/district coaching evidence",
       "verifiedAt": "2026-12-11"
+    },
+    "venue": {
+      "name": "Turner Stadium",
+      "address": "1700 Wilson Road, Humble, TX 77338",
+      "sourceUrl": "https://www.humbleisd.net/o/kphs/article/2368869",
+      "sourceLabel": "Humble ISD 2025 varsity schedule and venue announcement",
+      "verifiedAt": "2026-12-14",
+      "note": "The 2025 district schedule placed Panthers varsity home games here, alongside the four separate 6A programs. The Woodland Hills Drive campus is not Turner Stadium.",
+      "policyUrl": "https://www.humbleisd.net/page/athletics"
     }
   }
 };

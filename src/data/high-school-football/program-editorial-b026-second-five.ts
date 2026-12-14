@@ -34,7 +34,7 @@ const profiles: Record<string, FootballProgramEditorial> = {
       "verifiedAt": "2026-12-11"
     },
     "overview": [
-      "Summer Creek's breakthrough came in December 2023 when the Bulldogs defeated Cibolo Steele 38–14 in the semifinal. Humble ISD's report identified the program as the first in the district's 105-year history to advance to the football state championship game. DeSoto won that Class 6A Division II final; Summer Creek's 14–2 season established a first for the district without a state-title claim.",
+      "Summer Creek's breakthrough came in December 2023 when the Bulldogs defeated Cibolo Steele 38–14 in the semifinal. Humble ISD's report identified the program as the first in the district's 105-year history to advance to the football state championship game. DeSoto won that Class 6A Division II final; Summer Creek's 14–2 season established a first for the district without a state-title claim. By August 2025, the district's preseason review could point to consecutive Class 6A Division II state semifinal appearances in 2023 and 2024. The 2023 team advanced one round farther, making it important to distinguish back-to-back semifinal qualifications from back-to-back championship-game appearances.",
       "Head coach Kenny Harrison arrived in 2018. His December 2023 recognition as co-winner of the Touchdown Club of Houston's UIL coaching award, alongside North Shore's Willie Gaston, connected the Bulldogs' breakthrough to a longer district coaching tradition. Humble ISD notes that Kingwood's Mike Unger and Humble's Neal Quillin had previously earned that honor. The current school football directory still names Harrison.",
       "The 2023 season also produced an unusually productive rushing campaign: the district's January 2024 recap credits district MVP Lloyd Avant with 2,112 rushing yards and 30 touchdowns as a senior. Those numbers describe the historical season, not a current athlete or a projection. The school celebrated its 2026 coaching staff separately when defensive coordinator James Harper received statewide assistant-coach recognition in April.",
       "In November 2026 the school's live update documented the Bulldogs advancing from the area round after defeating Houston Lamar 58–14. The school subsequently described the season as ending in the regional semifinals of the Class 6A Division I playoffs. The different postseason division illustrates why a team’s regular-season 6A alignment should not be treated as a permanent Division I or Division II bracket designation.",
@@ -54,6 +54,13 @@ const profiles: Record<string, FootballProgramEditorial> = {
         "body": "A 14–2 finish and Division II runner-up, the district's first football finalist.",
         "sourceUrl": "https://www.humbleisd.net/o/ahs/article/1408988",
         "sourceLabel": "Dated historical record or attributed school/district/local report"
+      },
+      {
+        "date": "2024",
+        "title": "Second consecutive state-semifinal appearance",
+        "body": "The district's 2025 football preview confirms consecutive Division II semifinal runs in 2023 and 2024.",
+        "sourceUrl": "https://www.humbleisd.net/o/kphs/article/2368869",
+        "sourceLabel": "Official district preseason historical recap"
       },
       {
         "date": "2026-04-10",
@@ -102,6 +109,15 @@ const profiles: Record<string, FootballProgramEditorial> = {
       "sourceUrl": "https://www.humbleisd.net/o/schs/page/football/",
       "sourceLabel": "Attributed current coaching evidence",
       "verifiedAt": "2026-12-11"
+    },
+    "venue": {
+      "name": "Turner Stadium",
+      "address": "1700 Wilson Road, Humble, TX 77338",
+      "sourceUrl": "https://www.humbleisd.net/o/kphs/article/2368869",
+      "sourceLabel": "Humble ISD 2025 varsity schedule and venue announcement",
+      "verifiedAt": "2026-12-14",
+      "note": "The 2025 district varsity schedule placed Bulldogs home games at this shared stadium, not at the Weckford Boulevard campus. Confirm the exact event and ticket side through Humble ISD.",
+      "policyUrl": "https://www.humbleisd.net/page/athletics"
     }
   },
   "huntington": {

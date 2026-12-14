@@ -347,7 +347,7 @@ const profiles: Record<string, FootballProgramEditorial> = {
     },
     "overview": [
       "The 1996 state championship is a defining event in Iraan football history. UIL's original playoff record documents the Braves' 14–7 victory over Groveton in the Class 2A final. A Texas House congratulatory resolution in the following legislative session also recognizes that championship. The original class label should not be replaced by today's Division II designation.",
-      "The championship path included a close quarterfinal against Stamford, won 14–13. UIL's contemporaneous playoff archive makes that result independently traceable rather than relying on an undated historical win count. Winning the title after such a narrow elimination-round game is part of the team's specific 1996 story.",
+      "The championship path included a close quarterfinal against Stamford, won 14–13. UIL's contemporaneous playoff archive makes that result independently traceable rather than relying on an undated historical win count. Winning the title after such a narrow elimination-round game is part of the team's specific 1996 story. Twenty years later the Braves returned to the state championship game. UIL's 2016 championship preview listed both Iraan and Bremond at 15–0 entering the final; Bremond won 49–28 in Class 2A Division II. The 1996 champions and 2016 runners-up represent two separate peaks in the program's history, not two state titles.",
       "The district currently identifies Call Barnard as both secondary principal and head football coach. Its administration page distinguishes this role from athletic director Bryan Braddock, who is listed as head girls basketball coach. Families seeking football leadership should use these first-party assignments rather than assuming that the district athletic director also coaches football.",
       "In 2026, the district announced its advance to the area round against Ropes at Mustang Bowl in Andrews on November 20. MaxPreps subsequently reports a 66–8 loss to Ropes. The announcement and independently attributed result establish the particular playoff fixture, without reconstructing an entire schedule or implying that the neutral site was Iraan's permanent home field.",
       "Iraan High School is in Pecos County according to NCES. Its district also serves Sheffield; the school program is not Ira ISD's six-man team in Scurry County. The district's athletics home page lists a 2026 high-school football schedule separately from junior-high events. The current alignment is Class 2A Division II District 4; confirm the latest venue and ticket information through the district."
@@ -368,6 +368,13 @@ const profiles: Record<string, FootballProgramEditorial> = {
         "sourceLabel": "Dated record or attributed reporting"
       },
       {
+        "date": "2016",
+        "title": "Undefeated run to state final",
+        "body": "Iraan entered the 2A Division II championship game 15–0 and finished runner-up to Bremond, 49–28.",
+        "sourceUrl": "https://www.uiltexas.org/football/archives/P98",
+        "sourceLabel": "UIL championship-year archive"
+      },
+      {
         "date": "2026-11-20",
         "title": "Area-round appearance",
         "body": "The district confirms the Ropes game at Mustang Bowl.",
@@ -377,8 +384,8 @@ const profiles: Record<string, FootballProgramEditorial> = {
     ],
     "faq": [
       {
-        "question": "When did Iraan win a football state title?",
-        "answer": "1996, in Class 2A."
+        "question": "Has Iraan won a state title or reached other state finals?",
+        "answer": "Yes. Iraan won the 1996 Class 2A title against Groveton, 14–7, and finished 2016 Class 2A Division II runner-up to Bremond, 49–28."
       },
       {
         "question": "Who did Iraan beat in the championship?",
