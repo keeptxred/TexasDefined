@@ -513,7 +513,7 @@ const records: ChristmasExtendedRecord[] = [
       },
       {
         title: "Plan parking or the DART Red Line",
-        "body": "Public parking is $15 and separate from admission; Dallas Zoo members park free. A single parking purchase covers both portions of a Combo visit. Reserve parking ahead on high-demand nights or consider the DART Red Line; check the evening return timetable. Arrive near the time printed on your ticket rather than assuming unrestricted entry."
+        "body": "Public parking is $15 and separate from admission; Dallas Zoo members park free. A single parking purchase covers both portions of a Combo visit. The Zoo lists parking lot shuttles for Dec. 17–23 and Dec. 26–Jan. 2. Check the shuttle dates separately when choosing a Zoo Lights night. Reserve parking ahead on high-demand nights or consider the DART Red Line; check the evening return timetable. Arrive near the time printed on your ticket rather than assuming unrestricted entry."
       },
       {
         title: "Compare timed add-on extras separately",
