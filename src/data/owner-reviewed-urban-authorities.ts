@@ -30,7 +30,7 @@ export const ownerReviewedUrbanDestinations: Destination[] = [
       "The city traces the plaza’s origins to a 1730 grant by the Spanish Crown. San Antonio’s early plazas served as places where people traded meat, produce and other everyday goods. The Chili Queens later became associated with the evening food culture: women sold prepared chili and other dishes to customers outdoors. This is a story about the city's working food economy, not just the origin of a modern tourist menu. Look at today’s stalls as descendants of that commercial tradition rather than assuming the individual businesses are all centuries old.",
       "The market shifted toward the present site during the 1890s as San Antonio expanded. The marketplace reflected Mexican traditions alongside the contributions of merchants from other countries; the city’s historical account describes Italian and Chinese immigrant-owned businesses among those trading here. Pete Cortez, who later opened Mi Tierra, appears in that history. The food and shopfronts visitors see today are part of an evolving commercial community, not a frozen recreation of colonial life.",
       "After wholesale produce trading moved away during World War II, the market lost much of its earlier bustle. Local merchants helped press for redevelopment, and the public-private effort of the 1960s and 1970s culminated in the pedestrian market area by 1976. The design makes it possible to move from shop to shop and spend time outside without treating the square as a conventional shopping mall. The city’s historical account is useful for understanding why the area’s working businesses were central to the redevelopment.",
-      "For a first visit, choose a few shops rather than trying to see every stall. Compare artist-made goods with imported merchandise and ask sellers about materials or origin when those distinctions matter to you. Meals and snacks are another reason to linger; restaurant hours, waiting times and menus are independent of the public market’s opening schedule. If your objective is a low-cost family outing, the plaza and free city-listed programming can be the focus, while purchases remain optional.",
+      "If you have children who tire of browsing, split the outing into shopping and play. El Mercado and the Farmer’s Market building offer indoor browsing; afterward, head toward the west end of the market to The Pass beneath Interstate 35, between Commerce and Dolorosa streets. The city describes a public recreation area with local murals, a half basketball court, table tennis and swings, normally open 10 a.m.–6 p.m. It is free. This makes a useful change of pace for a family whose members do not all want to shop. Bring your own shopping budget; check the merchant directory for artisan work and ask about the origin of goods before purchasing.",
       "The city’s park directory lists normal opening hours from 10 a.m. to 6 p.m. daily. The market calendar reports holiday closures, including Christmas Day 2026, and warns that entertainment can change. Avoid promising a performance on a particular day; check the actual listing and use the indoor shops as an alternative if weather interrupts outdoor activity. December’s Gran Tamalada, for example, is a dated event rather than an everyday attraction.",
       "Parking is not included in a market visit. The city identifies its lot at 612 W Commerce Street, other nearby lots and garages, and metered curb spaces. Rates and available entrances can change, especially during large celebrations. Check the municipal parking map before driving; if you are already downtown, walking may avoid a second parking transaction. The market office can answer questions about accessible entrances and current detours.",
       "The square serves a different purpose from the Alamo, the missions and the River Walk: its principal draw is marketplace culture and local commerce. A short visit can fit between a downtown history stop and lunch, while a festival can take much of an afternoon. For families with younger visitors, prioritize a shaded or indoor break and a meeting point if crowds are heavy. City-listed accessible parking and restrooms are helpful, but confirm the actual route needed for your group rather than assuming every retailer is step-free.",
@@ -41,7 +41,7 @@ export const ownerReviewedUrbanDestinations: Destination[] = [
     "id": "reviewed-attraction-san-antonio-historic-market-square",
     "brandId": "texasdefined",
     "sourceCheckedAt": "2026-12-12",
-    "updatedAt": "2026-12-12",
+    "updatedAt": "2026-12-14",
     "hero": {
       "src": "https://commons.wikimedia.org/wiki/Special:Redirect/file/San_Antonio's_Historic_Market_Square_in_2024.jpg?width=1280",
       "alt": "Historic Market Square in San Antonio, photographed in March 2024",
@@ -142,18 +142,18 @@ export const ownerReviewedUrbanDestinations: Destination[] = [
           "label": "Quick browse",
           "duration": "60–90 minutes",
           "steps": [
-            "Enter from Commerce Street",
-            "Browse a few indoor stalls and outdoor artists",
-            "Stop for a snack or continue downtown"
+            "Enter from Commerce Street and browse El Mercado",
+            "Compare the indoor Farmer’s Market shops and working artists",
+            "If visiting with children, include The Pass before returning to Commerce Street"
           ]
         },
         {
           "label": "Market lunch",
           "duration": "2–3 hours",
           "steps": [
-            "Compare the shop and food directory",
-            "Explore the pedestrian plaza and have lunch",
-            "Leave time for the city’s historic center"
+            "Browse the market and choose a meal",
+            "Visit Centro de Artes if its separate gallery hours fit",
+            "Use the plaza or The Pass for a free break"
           ]
         },
         {
@@ -216,6 +216,11 @@ export const ownerReviewedUrbanDestinations: Destination[] = [
           "label": "Visit San Antonio listing",
           "url": "https://www.visitsanantonio.com/listing/historic-market-square/2944/",
           "scope": "Visitor orientation and separate businesses"
+        },
+        {
+          "label": "City of San Antonio — The Pass",
+          "url": "https://www.marketsquaresa.com/Explore-Shop/The-Pass",
+          "scope": "Free recreation area, location and regular hours"
         }
       ]
     },
@@ -242,6 +247,14 @@ export const ownerReviewedUrbanDestinations: Destination[] = [
         {
           "href": "https://www.marketsquaresa.com/",
           "label": "Market Square operator"
+        },
+        {
+          "href": "https://www.marketsquaresa.com/Explore-Shop/The-Pass",
+          "label": "City of San Antonio — The Pass"
+        },
+        {
+          "href": "https://www.marketsquaresa.com/Explore-Shop",
+          "label": "City of San Antonio — shopping and artisans"
         }
       ],
       "5": [
@@ -337,7 +350,7 @@ export const ownerReviewedUrbanDestinations: Destination[] = [
       "Performance choices work differently. The district directory includes the Meyerson Symphony Center, Winspear Opera House, Wyly Theatre and Moody Performance Hall, along with performing companies and smaller venues. A building’s appearance on the map is not evidence of an available performance, an interior tour or free admission. Start with the event listing, follow through to the actual presenter’s ticket page and check the performance location; do not assume a Dallas Opera or Dallas Symphony ticket is valid at another venue.",
       "Architecture is a worthwhile outing even if you skip a ticketed performance. Walk the public streets and observe how the venues relate to their surrounding plazas and pedestrian spaces. Klyde Warren Park offers an outdoor pause near the visual arts institutions. The district map also identifies the Perot Museum of Nature and Science as a separate visitor destination, not a wing of the Dallas Museum of Art. Avoid squeezing every museum into one afternoon. Select one substantial visit and add a short outdoor walk.",
       "For arrival, the district provides directions and parking information, including public parking shown on its map. The Pearl/Arts District DART stop is at 2200 Bryan Street; use a trip planner to check your actual line and return schedule. Walking between venues is possible, but allow time for intersections and heat. For an evening performance, plan the trip back before the show starts. A museum parking transaction does not necessarily cover a later performance venue.",
-      "Admission and access questions are best resolved venue by venue. The DMA and Nasher both have particular visitor policies; for accessible seating at a performance, confirm the location directly with the presenting venue. If the group's interests differ, a museum and park combination gives people a chance to rest or adjust their plans. In hot or wet weather, keep outdoor architecture stops short and anchor the trip around a confirmed indoor venue.",
+      "A Tuesday visit requires a different plan from a weekend. The Crow Museum of Asian Art at 2010 Flora Street offers free admission and ordinarily opens Tuesday through Sunday, 11 a.m.–5 p.m.; the DMA and Nasher normally close on Tuesdays. That makes the Crow a useful first-choice gallery when the other two are unavailable. Be sure to select its Dallas location, not the separate UT Dallas campus site in Richardson. The Crow's holiday FAQ also identifies additional December 2026 closures, including December 17, December 21–25 and December 28–January 1, 2027. For accessible performance seating, contact the presenting venue rather than assuming the gallery's arrangements apply.",
       "A practical first-time itinerary is a free DMA visit, a short walk through the district, and a break at Klyde Warren Park. A second trip could focus on sculpture and an individually booked performance. TexasDefined’s suggested two-to-four-hour duration is an editorial estimate, not an official booking. The two skyline photographs date from 2017 and show the district in its downtown setting; they are not a current construction or venue-access map.",
       "For a self-guided architecture route, use the district's visitor directory filters for public art and architecture. Begin at a confirmed open venue, choose a nearby public plaza and finish with a different type of cultural building instead of backtracking across downtown. The directory lists an architecture tour as a separate activity; verify whether it is operating on the date you want. Public exterior viewing does not confer access to private lobbies or ticketed performance spaces.",
       "At the performing-arts center, identify the exact theater and event before buying tickets. A show may have door times, accessibility arrangements and security requirements that differ from a gallery visit. If you want to pair an evening performance with a daytime museum, allow a separate meal and travel buffer. For a more informal outing, the public park and district streets offer alternatives when the preferred museum is closed or a performance is sold out."
@@ -345,7 +358,7 @@ export const ownerReviewedUrbanDestinations: Destination[] = [
     "id": "reviewed-attraction-dallas-arts-district",
     "brandId": "texasdefined",
     "sourceCheckedAt": "2026-12-12",
-    "updatedAt": "2026-12-12",
+    "updatedAt": "2026-12-14",
     "hero": {
       "src": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Dallas_Skyline_with_Arts_District.jpg?width=1280",
       "alt": "Dallas Arts District and downtown skyline in October 2017",
@@ -446,9 +459,9 @@ export const ownerReviewedUrbanDestinations: Destination[] = [
           "label": "Free art afternoon",
           "duration": "2–3 hours",
           "steps": [
-            "Reserve DMA general admission",
-            "Walk the district using the official map",
-            "Take a break at Klyde Warren Park"
+            "Wednesday–Sunday: confirm DMA general admission and ticket",
+            "Tuesday: check the Dallas Crow Museum calendar instead",
+            "Finish with a short walk and a break at Klyde Warren Park"
           ]
         },
         {
@@ -520,6 +533,16 @@ export const ownerReviewedUrbanDestinations: Destination[] = [
           "label": "AT&T Performing Arts Center",
           "url": "https://attpac.org/",
           "scope": "Individual performance tickets and venues"
+        },
+        {
+          "label": "Crow Museum — Dallas Arts District",
+          "url": "https://crowmuseum.org/dallas-arts-district/",
+          "scope": "Downtown location, free admission and regular hours"
+        },
+        {
+          "label": "Crow Museum — holiday FAQ",
+          "url": "https://crowmuseum.org/about-the-museum/faqs/",
+          "scope": "Additional closure dates"
         }
       ]
     },
@@ -582,6 +605,14 @@ export const ownerReviewedUrbanDestinations: Destination[] = [
         {
           "href": "https://www.nashersculpturecenter.org/visit/plan-a-visit",
           "label": "Nasher visitor information"
+        },
+        {
+          "href": "https://crowmuseum.org/dallas-arts-district/",
+          "label": "Crow Museum — Dallas Arts District"
+        },
+        {
+          "href": "https://crowmuseum.org/about-the-museum/faqs/",
+          "label": "Crow Museum — holiday FAQ"
         }
       ],
       "8": [
@@ -650,12 +681,12 @@ export const ownerReviewedUrbanDestinations: Destination[] = [
       "If you are starting elsewhere downtown, walking to the park can be more convenient than moving the car. For a driving visit, choose a posted public lot or garage; the park does not include a reserved visitor parking space. Look at the street approaches when planning a wheelchair or stroller route, and confirm any temporary event barriers directly with the organizer. For a short midday stop, bring water in warm weather and allow time to sit in the shade; for an evening outing, plan your return route rather than relying on an assumed event ending time.",
       "Market Square works best as an introduction to Houston’s downtown history, a lunch setting or a pause before another destination. It is smaller and more civic in character than a sprawling regional park. The two documentary photographs show the landscape in 2011 and 2013; the newer onsite dining arrangements and current event setup should be checked against the operator’s information. TexasDefined's recommended visit length is an editorial guide, not a required reservation.",
       "The park should not be confused with the larger Main Street/Market Square Historic District. The National Park Service's National Register record describes the district as roughly bounded by Buffalo Bayou, Fannin Street, Texas Avenue and Milam Street. The park is only one site within that wider neighborhood. If historic architecture is your main interest, use that district information for an additional walk. The state historical marker inventory provides the context for the original square itself, while the park operator describes the present landscape.",
-      "The downtown transportation guide offers parking information and road or sidewalk closure resources. Use it for the actual day of your outing; event traffic and construction may change your preferred approach. For a group meeting at the park, agree on a street corner or other recognizable meeting point in advance. An advertised parking space or restaurant reservation is independent of park entry, and the park's operating hours do not establish when adjacent businesses close."
+      "For a rail-and-history outing, start at METRORail's Preston stop on the Red Line, then head west along Preston toward the park at Milam. Walk the perimeter using the four streets that define the historic square, pause at Points of View and Lauren’s Garden, and continue north toward the Buffalo Bayou side of the wider historic district if street conditions allow. This is an editorial walking sequence, not a measured accessible route. If driving instead, the downtown parking map lets you compare garages and surface lots before leaving. Check its current road and sidewalk closures for detours, and use the METRO schedule for the return trip."
     ],
     "id": "reviewed-attraction-houston-market-square-park",
     "brandId": "texasdefined",
     "sourceCheckedAt": "2026-12-12",
-    "updatedAt": "2026-12-12",
+    "updatedAt": "2026-12-14",
     "hero": {
       "src": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Market_Square_Park.jpg?width=1280",
       "alt": "Market Square Park in downtown Houston in March 2011",
@@ -756,9 +787,9 @@ export const ownerReviewedUrbanDestinations: Destination[] = [
           "label": "Short history stop",
           "duration": "30–45 minutes",
           "steps": [
-            "Walk the park perimeter",
-            "See the public artwork and memorial",
-            "Continue to a separate downtown stop"
+            "Arrive via Preston Red Line station or a nearby legal parking space",
+            "Walk the Milam–Preston–Travis–Congress perimeter and visit the art and memorial",
+            "Continue toward the bayou-side historic district if sidewalks are open"
           ]
         },
         {
@@ -830,6 +861,11 @@ export const ownerReviewedUrbanDestinations: Destination[] = [
           "label": "Downtown news archive",
           "url": "https://downtownhouston.org/about/news",
           "scope": "2026 restaurant reporting and neighborhood news"
+        },
+        {
+          "label": "METRO — rail lines and stops",
+          "url": "https://www.ridemetro.org/riding-metro/transit-services/metrorail",
+          "scope": "Red Line Preston station and service information"
         }
       ]
     },
@@ -918,6 +954,10 @@ export const ownerReviewedUrbanDestinations: Destination[] = [
         {
           "href": "https://downtownhouston.org/navigate",
           "label": "Downtown navigation"
+        },
+        {
+          "href": "https://www.ridemetro.org/riding-metro/transit-services/metrorail",
+          "label": "METRO — rail lines and stops"
         }
       ]
     },
@@ -956,13 +996,13 @@ export const ownerReviewedUrbanDestinations: Destination[] = [
     "id": "reviewed-attraction-south-congress-avenue-austin",
     "brandId": "texasdefined",
     "sourceCheckedAt": "2026-12-13",
-    "updatedAt": "2026-12-13",
+    "updatedAt": "2026-12-14",
     "body": [
       "South Congress Avenue rewards an unhurried visit on foot rather than a drive past storefronts. The core of the district lies south of Lady Bird Lake, with a particularly useful starting point around Elizabeth Street. Pick a single side of the avenue for the first leg, cross only where a legal crossing is available, then return on the other side. There is no gate or district ticket; your time and spending depend on which shops, restaurants and performances you choose. Allow two hours for a first look or more if lunch is the main event.",
       "The streetscape makes more sense when you look north. Congress Avenue links the state government center to the south side of the river, but the district south of the bridge has a different commercial history from the grand buildings north of it. Visit Austin describes a roadside strip that developed around motor travel in the 1930s. Travelers could stop for food, lodging or supplies. Today a visitor encounters a mix of newer retail and remnants of that smaller-scale roadside economy rather than a single preserved period.",
       "One useful exercise is to compare building setbacks and entrances. A former motor court, a freestanding commercial building and a modern storefront orient themselves toward the road in different ways. This is a public neighborhood, not an open-air architectural museum; many buildings are active businesses and not all interiors are open to noncustomers. The point of walking slowly is to notice how the street has changed, without treating every vintage sign as proof of a business that still occupies the same building.",
       "Music helps explain why South Congress is more than a shopping destination. The Continental Club at 1315 South Congress grew out of the mid-century supper-club era and became a notable live music room. Its own account dates the opening to 1955, whereas the Handbook of Texas gives 1957; those dates should not be collapsed into an unsupported certainty. TexasDefined's separate Continental Club history explores the competing records. Today's shows are independent ticketed or cover-charge events, and the venue's ticket page specifies age restrictions and exceptions.",
-      "For shopping, decide whether you want locally made goods, vintage finds or a specific brand before setting out. The district includes all of these categories, and it would be misleading to describe every business as independently owned or every item as made in Texas. Start with a few destinations from the official tourism district guide, then leave some unscheduled time for discovery. If your interest is an unusual gift, ask about the maker and provenance instead of assuming that Western styling establishes where something was produced.",
+      "For a shopping-and-streetscape loop, start near Jo’s Coffee at 1300 South Congress, where the well-known love-message mural makes an easy meeting point. Across the corridor, the Continental Club anchors the music history discussed above. Head south toward Allens Boots, whose longstanding flagship and red boot sign provide a recognizable example of the district's Western retail identity. Compare that stop with local-art merchandise at Paper Work or a family treat at Big Top Candy Shop. These are examples of distinct shopping experiences, not paid recommendations or a claim that every product is Texas-made. Check individual hours and ask sellers about materials and origin when it matters.",
       "Meals can anchor a visit without forcing the entire party into the same pace. Choose one planned restaurant and an optional café stop rather than building a timetable around several separate food lines. Individual hours and menus change, and a busy festival weekend may make waiting more consequential than the walking distance. For visitors with children, a daytime outing works particularly well because window-shopping and public streets do not depend on the admission policies of nighttime venues.",
       "The city places South Congress within a parking management district. Its current paid-parking page lists enforcement Monday–Saturday from 8 a.m. to midnight, and Sunday from 1 p.m. to midnight. The city specifies Park ATX app payment in this area. This does not mean every space is public or free at all other times: residential restrictions, loading zones, private lots and temporary controls have their own rules. Read the sign at the particular space. Budget for parking before selecting a restaurant, and do not leave a vehicle in a customer-only space while visiting elsewhere.",
       "CapMetro provides another way to approach the corridor. Its published maps identify Route 1 and Rapid 801 as North Lamar/South Congress services. Use the actual trip planner and stop-closure page for a departure from your hotel or other starting point. A route number does not guarantee a convenient stop on a particular day, and a rapid service may have a different stop pattern from a local bus. If using transit for an evening performance, check the return trip before buying tickets.",
@@ -1018,6 +1058,14 @@ export const ownerReviewedUrbanDestinations: Destination[] = [
         {
           "href": "https://www.austintexas.org/explore/entertainment-districts/south-congress/",
           "label": "Visit Austin — South Congress"
+        },
+        {
+          "href": "https://www.austintexas.org/film-commission/film-tourism-guide/brothers/",
+          "label": "Visit Austin — South Congress filming locations"
+        },
+        {
+          "href": "https://www.austintexas.org/listings/allens-boots/4688/",
+          "label": "Visit Austin — Allens Boots"
         }
       ],
       "5": [
@@ -1181,9 +1229,9 @@ export const ownerReviewedUrbanDestinations: Destination[] = [
           "label": "First visit",
           "duration": "2 hours",
           "steps": [
-            "Begin near Elizabeth Street",
-            "Browse one side of the corridor",
-            "Cross legally and return with a café break"
+            "Meet at Jo’s Coffee near 1300 South Congress",
+            "Compare the Continental Club frontage, local art retail and Allens Boots",
+            "Return on the other side using a legal crossing; add a snack stop"
           ]
         },
         {
@@ -1260,6 +1308,16 @@ export const ownerReviewedUrbanDestinations: Destination[] = [
           "label": "Continental Club — official Austin venue",
           "url": "https://continentalclub.com/austinclub",
           "scope": "Venue history and show calendar"
+        },
+        {
+          "label": "Visit Austin — South Congress filming locations",
+          "url": "https://www.austintexas.org/film-commission/film-tourism-guide/brothers/",
+          "scope": "Jo's Coffee address and mural"
+        },
+        {
+          "label": "Visit Austin — Allens Boots",
+          "url": "https://www.austintexas.org/listings/allens-boots/4688/",
+          "scope": "Flagship retail history"
         }
       ]
     }
@@ -1291,15 +1349,15 @@ export const ownerReviewedUrbanDestinations: Destination[] = [
     "id": "reviewed-attraction-log-cabin-village-fort-worth",
     "brandId": "texasdefined",
     "sourceCheckedAt": "2026-12-13",
-    "updatedAt": "2026-12-13",
+    "updatedAt": "2026-12-14",
     "body": [
       "Log Cabin Village is a city-operated museum in Fort Worth's Forest Park area, not a campground or a set of overnight rentals. A visit is built around preserved buildings and the work that once took place in them. Begin by looking at the site map and deciding whether your priority is architecture, family life or historic trades. The museum is largely an outdoor walk between structures, so a little time planning around the weather makes the experience more rewarding. Allow about 90 minutes to two hours as an editorial estimate.",
       "The village exists because the physical evidence of nineteenth-century North Texas was disappearing. During the 1950s preservation advocates from the Pioneer Texas Heritage Committee and Tarrant County Historical Society identified log houses worth saving. Six were moved and restored before the city museum opened to the public in 1966, according to the operator's history. That process means the collection is historic fabric assembled in a modern museum setting, not a single frontier town that has stood on this spot since the 1850s.",
       "The museum continued expanding after opening. The Foster house joined the collection in 1974, the Marine School in 2003 and the relocated Reynolds smokehouse restoration was finished in 2005. The operator's structure histories are the best way to distinguish a building's original construction period, relocation and later restoration. Consider those dates separately when examining timber, doors and room arrangements: an artifact may be genuine without every feature being in its original location or unchanged since construction.",
       "The Marine School connects the museum to the development of Fort Worth beyond the cabin period. The city's Mercado Plaza history describes the schoolhouse as an early public building associated with the Northside community. Set that beside domestic exhibits to compare how education was organized with how households spent the working day. The museum's furnishings and interpreters offer a different educational experience from simply reading a marker, but the survival of buildings is selective; not every community or household left the same material record.",
       "Start with the Foster House, the museum entrance: enslaved builders constructed it around 1853, and its parlor illustrates Victorian furnishing tastes. The Parker Cabin, built in the 1840s or 1850s, offers a contrast: two separate log rooms flank a passage that allows air to move through the house. At the Shaw Cabin, dating to about 1854, interpreters explain how grain milling supported households; the building served several other purposes before becoming a museum exhibit. The blacksmith shop was constructed at the village in the 1980s as an educational reconstruction. Compare the preserved homes with that later interpretive structure. Ask staff which historic-trade demonstrations are running rather than assuming all will be available.",
-      "Household artifacts help show the difference between a modern appliance and a series of labor-intensive tasks. Heating, cooking, keeping clothing in repair and obtaining food competed for time and resources. Encourage children to choose one task and ask how it would have been accomplished without modern utilities. Avoid treating the word pioneer as a synonym for a single family experience; the wider history includes Indigenous communities, slavery, emancipation and differing patterns of land ownership. The museum's collection offers a particular lens, not a complete history of every Texan.",
-      "The current admission page lists Tuesday through Saturday from 9:30 a.m. until 4 p.m., with final entry at 3 p.m. Through December 31, 2026, the published paid categories are $7 for ages 18–59, $6 for ages 4–17 and eligible discounted adults, and $5 per person for qualifying groups of at least ten paying together. Children under four are currently free. The operator announces a $1 rise in admission fees on January 1, 2027; verify the new schedule and any under-four policy directly rather than treating the old prices as evergreen.",
+      "Make the cabin comparison an activity rather than a passive tour. At Pickard, ask about turning fiber into fabric; at the Seela house, try the activities the museum makes available to visitors; at Tompkins, ask whether candle dipping is available that day. The operator distinguishes the surviving hand-hewn houses, intended for longer-term habitation, from quickly erected round-log cabins. Look at the squared timber, the breezeway at Parker, and the later reconstructed blacksmith shop to understand why a museum of relocated buildings can show different periods and kinds of work. These are suggested learning tasks, not a guaranteed demonstration schedule.",
+      "The current admission page lists Tuesday through Saturday from 9:30 a.m. until 4 p.m., with final entry at 3 p.m. Through December 31, 2026, the published paid categories are $7 for ages 18–59, $6 for ages 4–17 and adults aged 60 or older, military members and veterans, and $5 per person for qualifying groups of at least ten paying together. Children under four are currently free, and the museum FAQ confirms free parking. For two regular-rate adults and two children aged 4–17, the current admission total is $26; with the announced increase to those four paid tickets, budget $30 from January 1, subject to confirmation. The operator announces a $1 rise in admission fees on January 1, 2027; verify the new schedule and any under-four policy directly rather than treating the old prices as evergreen.",
       "The closure calendar is particularly important this winter. It lists December 24–25 and December 31, 2026, January 1, 2027 and a longer January 14–February 1, 2027 closure. Do not assume an ordinary Tuesday–Saturday schedule overrides these dates. The museum FAQ contains a different weekday description within its photography guidance; for general admission, use the dedicated hours page and confirm with the museum if planning a Tuesday visit. School groups should use the separate group-program instructions.",
       "The FAQ provides helpful concrete accessibility information rather than a blanket claim. Concrete paths are accessible to wheelchairs, but the Shaw gristmill interior is not; an outside interpretive sign substitutes for that interior view. Other building interiors can be viewed from an entrance or entered, depending on the structure. The museum does not lend strollers or wheelchairs. Service animals are permitted; ordinary pets are not. Visitors should bring drinking water and their own needed equipment, and use the operator's social story to prepare if helpful.",
       "Forest Park is an appropriate second stop because the city identifies both the zoo and Log Cabin Village within the larger park setting. They are separate attractions with different opening hours and admission arrangements. For a relaxed family visit, plan the village first in cooler hours, then a picnic or another attraction rather than rushing to fit both major sites before their closing times. Food is not sold as meals at the museum; the FAQ notes nearby restaurants and picnic space adjacent to the parking area.",
@@ -1373,6 +1431,10 @@ export const ownerReviewedUrbanDestinations: Destination[] = [
         {
           "href": "https://www.logcabinvillage.org/hours-and-admission",
           "label": "Hours and admission"
+        },
+        {
+          "href": "https://www.logcabinvillage.org/faq",
+          "label": "Visit FAQ"
         }
       ],
       "7": [
@@ -1482,7 +1544,7 @@ export const ownerReviewedUrbanDestinations: Destination[] = [
       {
         "topic": "admission",
         "label": "Admission through Dec. 31, 2026",
-        "detail": "Adults $7; youth and eligible discounted adults $6; under 4 free; qualifying groups $5 each. Paid fees increase $1 Jan. 1, 2027.",
+        "detail": "Adults 18–59 $7; ages 4–17, 60+, military and veterans $6; under 4 free; groups of 10+ paying together $5 each. Two adults and two school-age children: $26 through Dec. 31. Paid fees rise $1 Jan. 1, 2027.",
         "sourceUrl": "https://www.logcabinvillage.org/hours-and-admission",
         "checkedAt": "2026-12-13"
       },
@@ -1525,9 +1587,9 @@ export const ownerReviewedUrbanDestinations: Destination[] = [
           "label": "Family history morning",
           "duration": "2 hours",
           "steps": [
-            "Start with the schoolhouse and homes",
-            "Look at the gristmill and blacksmith shop",
-            "Take a picnic break outside the museum"
+            "Compare the Foster and Parker houses",
+            "Ask at Pickard, Seela and Tompkins about textile work, chores and candles",
+            "Look at the Shaw mill before a picnic break outside the museum"
           ]
         },
         {
@@ -1626,7 +1688,7 @@ export const ownerReviewedUrbanDestinations: Destination[] = [
     "id": "reviewed-attraction-el-paso-scenic-drive",
     "brandId": "texasdefined",
     "sourceCheckedAt": "2026-12-13",
-    "updatedAt": "2026-12-13",
+    "updatedAt": "2026-12-14",
     "body": [
       "Scenic Drive offers a short, paved mountain-side outing above El Paso without committing to a backcountry hike. The most useful plan is to choose one designated overlook, stop only if there is a lawful available space, and treat the road itself as a connection rather than a parking lot. Visit El Paso describes access via Rim Road from Mesa Street or Alabama Street. Allow roughly 30–60 minutes including the stop as an editorial estimate, not a promised journey time.",
       "The Texas Historical Commission marker at Murchison Park traces the viewpoint idea back to 1881. In 1920, Mayor Charles Davis and the city council approved the road, and it was ready by October that year. The marker describes a 1.82-mile alignment climbing to 4,222 feet above sea level, roughly 500 feet higher than the Rio Grande. El Paso arranged improvements to the pavement and width in 1932; a Civilian Conservation Corps unit based at Fort Bliss worked on drainage culverts in 1934. Those changes show how an early automobile attraction became municipal infrastructure as well as a place to appreciate the Franklin Mountains.",
@@ -1638,7 +1700,7 @@ export const ownerReviewedUrbanDestinations: Destination[] = [
       "Even a short city outing can be affected by high desert weather. Strong winds, summer heat, storms or poor visibility can reduce the usefulness of a viewpoint visit. Consult the National Weather Service El Paso office and the city road notices, especially when planning around sunset or a narrow time window. For regional travel, DriveTexas helps with state highway conditions, but a state highway map is not proof that this municipal road is clear. Build in an alternative indoor attraction if the conditions are poor.",
       "Accessibility requires attention to the terrain, rather than relying on the fact that visitors can arrive by car. Published sources establish that there is a public overlook, but do not establish the availability of a fully step-free viewing route or a guaranteed accessible parking bay. If someone cannot negotiate a grade or uneven transition, verify access with the city before making a special trip. A short drive with a safe lawful stop may be preferable to a walking itinerary; never stop in an unauthorized place to accommodate a view.",
       "Scenic Drive and Franklin Mountains State Park serve different trip needs. The former is a short urban viewpoint experience; the state park is a separate managed area offering hikes, mountain biking and more exposed terrain, with its own entry information and rules. Visitors interested in a mountain trail should consult the state park's route and weather guidance instead of treating Scenic Drive as permission to access a trail anywhere along the road. Pair the overlook with a separately planned park visit only when time and conditions permit.",
-      "A city culture itinerary might place the overlook before or after a museum downtown. From the ridge, the urban geography provides context for the stories interpreted in El Paso's galleries, history museum and mission corridor. For a short stop on a road trip, keep the viewpoint and a meal as the main objectives rather than compressing a mountain outing, multiple missions and downtown into a single hour. Choose an alternative indoor stop if Scenic Drive is closed; the view is worth enjoying only when road and weather conditions allow."
+      "A particularly useful follow-on is the El Paso Museum of History at 510 North Santa Fe Street: the overlook puts the two-city geography in perspective, while the downtown museum provides historical interpretation indoors. The museum's visitor page lists free admission, Wednesday–Saturday 10 a.m.–6 p.m. and Sunday 11 a.m.–3 p.m., excluding city holidays. It also identifies a wheelchair-accessible Santa Fe Street entrance and a loan wheelchair. That makes it a practical alternative when wind, poor visibility or a road closure makes the overlook unsuitable. On a Sunday, plan your car visit after the Scenic Sundays restriction ends, or begin at the viewpoint on foot during the closure and visit the museum afterward if its calendar permits."
     ],
     "bodyHeadings": {
       "0": "Plan your visit",
@@ -1756,6 +1818,10 @@ export const ownerReviewedUrbanDestinations: Destination[] = [
         {
           "href": "https://visitelpaso.com/blog/top-5-must-see-attractions-in-el-paso",
           "label": "Visit El Paso — top attractions"
+        },
+        {
+          "href": "https://epmuseumofhistory.org/visit/plan-your-visit",
+          "label": "El Paso Museum of History — plan your visit"
         }
       ]
     },
@@ -1877,9 +1943,9 @@ export const ownerReviewedUrbanDestinations: Destination[] = [
           "label": "City and landscape",
           "duration": "Half day",
           "steps": [
-            "Choose a clear-weather viewpoint visit",
-            "Continue to a downtown museum",
-            "Save state park hikes for a separately planned outing"
+            "Visit the viewpoint when motor access and weather permit",
+            "Continue to the free El Paso Museum of History at 510 N. Santa Fe",
+            "Save Franklin Mountains State Park hikes for a separate outing"
           ]
         }
       ],
@@ -1938,6 +2004,11 @@ export const ownerReviewedUrbanDestinations: Destination[] = [
           "label": "DriveTexas",
           "url": "https://drivetexas.org/",
           "scope": "Regional highway conditions, not municipal road clearance"
+        },
+        {
+          "label": "El Paso Museum of History — plan your visit",
+          "url": "https://epmuseumofhistory.org/visit/plan-your-visit",
+          "scope": "Downtown museum location, admission, hours and accessible entrance"
         }
       ]
     }

@@ -71,7 +71,14 @@ if(mode!=="static"){
      await page.locator("h1").first().waitFor();assert.equal(await page.locator('link[rel="canonical"]').getAttribute("href"),canonical);assert.ok(!/noindex/i.test(await page.locator('meta[name="robots"]').first().getAttribute("content").catch(()=>null)||""));assert.ok(!/noindex/i.test(response.headers()["x-robots-tag"]||""));
      const h1=await page.locator("h1").count();assert.equal(h1,1);
      
-     const main=page.locator("main").first();const text=await main.innerText();assert.ok(text.includes(r.visitorFacts[0].label));
+     const main=page.locator("main").first();await main.getByText(r.authorityGuide.itineraries[0].steps[0],{exact:true}).first().waitFor({state:"visible",timeout:30000});const text=await main.innerText();assert.ok(text.includes(r.visitorFacts[0].label));
+     // Verify the editorial content itself on production, not just the shell or first fact card.
+     const normalize=value=>value.normalize("NFKC").replace(/\s+/g," ").trim();
+     const visible=normalize(text);
+     for(const [index,paragraph] of r.body.entries())assert.ok(visible.includes(normalize(paragraph)),r.slug+" missing or stale body paragraph "+(index+1));
+     for(const itinerary of r.authorityGuide.itineraries)for(const step of itinerary.steps)assert.ok(visible.includes(normalize(step)),r.slug+" missing or stale itinerary step: "+step);
+     const sourceLinks=await main.locator("a[href]").evaluateAll(nodes=>nodes.map(node=>node.href));
+     for(const source of r.authorityGuide.sources)assert.ok(sourceLinks.includes(new URL(source.url).href),r.slug+" missing visible source "+source.url);
      const links=await main.locator("a[href]").evaluateAll(a=>a.map(x=>x.getAttribute("href")));
      assert.equal(await main.locator("a[data-urban-metro-return-link]").getAttribute("href"),"/explore/near/"+city);
      for(const path of ["/city/"+city,"/county/"+r.county.toLowerCase().replaceAll(" ","-"),"/explore/near/"+city])assert.ok(links.includes(path)||links.includes(origin+path),path);
@@ -79,7 +86,7 @@ if(mode!=="static"){
      for(const alt of [r.hero.alt,r.gallery[0].image.alt]){const img=page.getByAltText(alt,{exact:true}).first();await img.scrollIntoViewIfNeeded();await img.evaluate(el=>el.decode());assert.ok(await img.evaluate(el=>el.naturalWidth)>200,alt);}
      const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1);assert.equal(overflow,false);
      assert.ok(await page.locator('script[type="application/ld+json"]').count()>0);
-     evidence.browser.push({slug:r.slug,width,status:response.status(),title:await page.title(),h1,overflow});
+     evidence.browser.push({slug:r.slug,width,status:response.status(),title:await page.title(),h1,overflow,editorialParagraphs:r.body.length,itinerarySteps:r.authorityGuide.itineraries.reduce((sum,i)=>sum+i.steps.length,0),sourceLinks:r.authorityGuide.sources.length});
      await page.screenshot({path:output+"/"+r.slug+"-"+width+".png",fullPage:true});
     }finally{await page.close()}
    });
