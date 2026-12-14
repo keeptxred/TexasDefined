@@ -197,6 +197,20 @@ export function allTimeFootballHistoryFromLoaded(
   const isIraanTitleTypo = normalizedName === 'iraan'
     && base.stateTitles === 0 && base.stateFinalAppearances === 2
     && /^3A:\s*1996\s*;\s*2AD2:\s*2016$/i.test(base.appearanceYears.trim());
+  // Championship-year records are authoritative for historical classes.
+  // Limit these repairs to the exact conflicting aggregate rows observed.
+  const isHuntsvilleClassTypo = normalizedName === 'huntsville'
+    && base.stateTitles === 2 && base.stateFinalAppearances === 2
+    && /^4A:\s*1953\*\s*;\s*5A:\s*1980\*$/i.test(base.appearanceYears.trim());
+  const isBellClassTypo = normalizedName === 'hurst bell'
+    && base.stateTitles === 0 && base.stateFinalAppearances === 1
+    && /^6A:\s*1982$/i.test(base.appearanceYears.trim());
+  const isHuttoClassTypo = normalizedName === 'hutto'
+    && base.stateTitles === 0 && base.stateFinalAppearances === 1
+    && /^4AD2:\s*2005$/i.test(base.appearanceYears.trim());
+  const isIdalouClassTypo = normalizedName === 'idalou'
+    && base.stateTitles === 1 && base.stateFinalAppearances === 1
+    && /^3AD2:\s*2010\*$/i.test(base.appearanceYears.trim());
   const documentedCorrection = isCarroll2003Typo ? {
     note: "UIL's summary incorrectly marks the 2003 Carroll appearance as a title. UIL's direct game recap says Katy won 16–15; Carroll ISD counts eight actual championships.",
     sourceUrl: 'https://www.uiltexas.org/100/football',
@@ -212,6 +226,18 @@ export function allTimeFootballHistoryFromLoaded(
   } : isIraanTitleTypo ? {
     note: "UIL's championship-year records show Iraan won the 1996 Class 2A title 14–7 over Groveton and lost the 2016 Class 2A Division II final 49–28 to Bremond. The aggregate row omits the 1996 title and mislabels its classification.",
     sourceUrl: 'https://www.uiltexas.org/historical-archives/athletics/archives/football/champions.html',
+  } : isHuntsvilleClassTypo ? {
+    note: "UIL championship-year records identify Huntsville's 1953 title as Class 2A and 1980 title as Class 4A, rather than the aggregate row's 4A and 5A.",
+    sourceUrl: 'https://www.uiltexas.org/historical-archives/athletics/archives/football/champions.html',
+  } : isBellClassTypo ? {
+    note: "UIL's 1982 championship-year record identifies Hurst Bell as the Class 5A runner-up to Beaumont West Brook, rather than the aggregate row's Class 6A.",
+    sourceUrl: 'https://www.uiltexas.org/historical-archives/athletics/archives/football/champions.html',
+  } : isHuttoClassTypo ? {
+    note: "The UIL 2005 championship-year archive records Hutto as Class 3A Division II runner-up to Tatum, rather than the aggregate row's Class 4A Division II.",
+    sourceUrl: 'https://www.uiltexas.org/football/archives/P240',
+  } : isIdalouClassTypo ? {
+    note: "The UIL 2010 championship-year archive records Idalou as Class 2A Division II champion over Lexington, rather than the aggregate row's Class 3A Division II.",
+    sourceUrl: 'https://www.uiltexas.org/football/archives/P184',
   } : undefined;
 
   const supplementedFinals = (recentHistory?.finals ?? [])
@@ -226,7 +252,7 @@ export function allTimeFootballHistoryFromLoaded(
   return {
     stateTitles: base.stateTitles - (isCarroll2003Typo ? 1 : 0) + (isIraanTitleTypo ? 1 : 0) + supplementedFinals.filter((final) => final.result === 'Champion').length,
     stateFinalAppearances: base.stateFinalAppearances + supplementedFinals.length,
-    appearanceYears: isCarroll2003Typo ? base.appearanceYears.replace(/03\*/, '03') : isInglesideClassTypo ? '1A:1962,64' : isHullDaisettaClassTypo ? '1A:1961,79*' : isIowaParkClassTypo ? '2A:1969*,70*' : isIraanTitleTypo ? '2A:1996*; 2AD2:2016' : base.appearanceYears,
+    appearanceYears: isCarroll2003Typo ? base.appearanceYears.replace(/03\*/, '03') : isInglesideClassTypo ? '1A:1962,64' : isHullDaisettaClassTypo ? '1A:1961,79*' : isIowaParkClassTypo ? '2A:1969*,70*' : isIraanTitleTypo ? '2A:1996*; 2AD2:2016' : isHuntsvilleClassTypo ? '2A:1953*; 4A:1980*' : isBellClassTypo ? '5A:1982' : isHuttoClassTypo ? '3AD2:2005' : isIdalouClassTypo ? '2AD2:2010*' : base.appearanceYears,
     documentedCorrection,
     publishedThroughYear: history.publishedThroughYear,
     supplementedFinals,
