@@ -3,6 +3,7 @@ on:
   pull_request:
     paths:
       - 'scripts/ci/audit-football-b026-artifact.py'
+      - 'scripts/ci/audit-football-b026-editorial-source.py'
       - '.github/workflows/audit-football-b026-artifact.yml'
       - 'scripts/ci/football-b026-audit-pins.json'
   workflow_dispatch:
@@ -19,6 +20,22 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Resolve pinned release SHA
+        id: source
+        shell: bash
+        run: |
+          set -euo pipefail
+          sha=$(jq -er '.sourceSha' scripts/ci/football-b026-audit-pins.json)
+          [[ "$sha" =~ ^[a-f0-9]{40}$ ]]
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+      - name: Check out exact accepted production source
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ steps.source.outputs.sha }}
+          path: accepted-source
+          persist-credentials: false
+      - name: Verify exact reviewed editorial content, source coverage and internal distinctness
+        run: python scripts/ci/audit-football-b026-editorial-source.py accepted-source scripts/ci/football-b026-audit-pins.json
       - name: Install independent PNG decoder
         run: python -m pip install Pillow==12.0.0
       - name: Independently download original ZIP and signed GitHub evidence
@@ -48,6 +65,8 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: b026-independent-audit
-          path: b026-independent-audit.json
+          path: |
+            b026-independent-audit.json
+            b026-independent-editorial-source-audit.json
           if-no-files-found: error
           retention-days: 7
