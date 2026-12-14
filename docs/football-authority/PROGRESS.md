@@ -1,3 +1,7 @@
+## 2026-12-14 — Batch026 exact-25 source implementation and signed acceptance wiring
+
+Final cohort PR #8177 merged `49e51530f7a5f7cd7115908064365e49a038fff7`. Exactly 25 records proposed as IMPLEMENTED only: 605 VERIFIED / 25 IMPLEMENTED / 662 NOT_REVIEWED. Prior certificates preserved. Live Chrome must validate exact signed source SHA and Worker UUID, all 75 viewports, all 25 county links, and current exact 17/8 Google/Bing delivery partition. No production, photography rights, human editorial signoff or manual accessibility certification claimed. Next: protected merge, signed deployment, successful non-skipped Chrome artifact, separately downloaded original ZIP audit and graduation only after proof.
+
 ## 2026-12-14 — Batch026 final-five source implementation proposed
 
 Fourth cohort PR #8173 merged `30b84bdf48a425f7f5802cb31bddff0437c1a17c`. Final five: Irving, Irving MacArthur, Irving Nimitz, Italy and Itasca. All five source-authored with official district, UIL and attributed reporting; Italy current coaching evidence remains third-party attributed. Itasca 2025 cancellation not permanent. Preserved concurrent Google eligibility update `3c36bf2ce093c2f2efcf7921e067652d7b899da8` unchanged. 25 authored after protected merge; no new production certification. Next exact-25 implementation state, signed deploy, 75 Chrome cases, independent original artifact audit and graduation. Preserve 605 prior certificates. Rights-cleared photographs remain unresolved.

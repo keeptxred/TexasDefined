@@ -1,4 +1,4 @@
-import {isBatch026Assigned,batch026PreAssignmentView} from './football-b026-source-state.mjs';
+import {isBatch026Assigned,isBatch026SourceImplemented,batch026AssignmentView,batch026PreAssignmentView} from './football-b026-source-state.mjs';
 import assert from 'node:assert/strict';
 import {assertHistoricalEligibility} from './football-google-eligibility-policy.mjs';
 import {readFileSync} from 'node:fs';
@@ -9,9 +9,9 @@ const read=p=>readFileSync(new URL('../../'+p,import.meta.url),'utf8');
 const currentReg=JSON.parse(read('docs/football-authority/REGISTRY.json'));
 const rawReg=batch026PreAssignmentView(currentReg);
 if(currentReg.batch.number===26){
- assert.ok(isBatch026Assigned(currentReg),'Exact Batch026 assignment only; never infer new certification');
+ assert.ok(isBatch026Assigned(batch026AssignmentView(currentReg)),'Exact Batch026 assignment or source-only implementation; never infer certification');
  for(const mutate of [r=>{r.batch.slugs[0]=r.batch.slugs[1]},r=>{r.schoolRecords.find(x=>x.batch===26).status='VERIFIED'},r=>{r.schoolRecords.find(x=>x.batch===26).actualProductionVerified=true},r=>{r.schoolRecords.find(x=>x.batch===26).technicalBrowserRun=1},r=>{r.counts.VERIFIED=606},r=>{r.completedBatches.find(x=>x.number===25).technicalAcceptance.artifactSha256='0'.repeat(64)}]){
-  const bad=structuredClone(currentReg);mutate(bad);assert.ok(!isBatch026Assigned(bad)||!certifiedBatch025(batch026PreAssignmentView(bad)),'Reject malformed assignment or historical certificate');
+  const bad=structuredClone(currentReg);mutate(bad);assert.ok(!isBatch026Assigned(batch026AssignmentView(bad))||!certifiedBatch025(batch026PreAssignmentView(bad)),'Reject malformed assignment or historical certificate');
  }
 }
 assert.ok(isBatch025SourceImplemented(rawReg)||certifiedBatch025(rawReg),'Exact source-only or independently signed certification');
