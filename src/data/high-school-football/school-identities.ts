@@ -14,6 +14,11 @@ export type VerifiedFootballSchoolIdentity = {
 // Verify identities classification-first (6A, then 5A through 1A); the original user-supplied seed list
 // must never control profile availability, public order, or enrichment priority.
 export const VERIFIED_FOOTBALL_SCHOOL_IDENTITIES: readonly VerifiedFootballSchoolIdentity[] = [
+  { slug: 'iredell', mascot: 'Dragons', sourceUrl: 'https://www.iredell-isd.com/athletics/', sourceLabel: 'Official school or district athletics identity', verifiedAt: '2026-12-14' },
+  { slug: 'iraan', mascot: 'Braves', sourceUrl: 'https://www.isisd.net/apps/news/article/2257415?categoryId=18590', sourceLabel: 'Official school or district athletics identity', verifiedAt: '2026-12-14' },
+  { slug: 'ira', mascot: 'Bulldogs', sourceUrl: 'https://www.ira.esc14.net/', sourceLabel: 'Official school or district athletics identity', verifiedAt: '2026-12-14' },
+  { slug: 'iowa-park', mascot: 'Hawks', sourceUrl: 'https://www.ipcisd.net/o/iphs/page/football', sourceLabel: 'Official school or district athletics identity', verifiedAt: '2026-12-14' },
+  { slug: 'iola', mascot: 'Bulldogs', sourceUrl: 'https://secondary.iolaisd.net/', sourceLabel: 'Official school or district athletics identity', verifiedAt: '2026-12-14' },
   { slug: 'inspired-vision-academy-dallas', mascot: 'Eagles', sourceUrl: 'https://ivsec.apluscharterschools.org/95350_2', sourceLabel: 'Official school or district athletics identity', verifiedAt: '2026-12-13' },
   { slug: 'ingram-moore', mascot: 'Warriors', sourceUrl: 'https://www.ingramisd.net/itmfootball', sourceLabel: 'Official school or district athletics identity', verifiedAt: '2026-12-13' },
   { slug: 'ingleside', mascot: 'Mustangs', sourceUrl: 'https://www.inglesideisd.org/o/ihs/article/3050909', sourceLabel: 'Official school or district athletics identity', verifiedAt: '2026-12-13', colors: 'Blue and white', colorsSourceUrl: 'https://www.inglesideisd.org/o/ihs/article/3050909', colorsSourceLabel: 'Official July 2026 announcement', colorsVerifiedAt: '2026-12-13' },
