@@ -1,144 +1,12 @@
 {
-  "generatedAt": "2026-12-13T02:59:41.686Z",
+  "generatedAt": "2026-12-14T02:31:05.204Z",
   "sourceUrl": "https://tpwd.texas.gov/calendar",
   "events": [
-    {
-      "title": "Meet The Longhorns",
-      "startDate": "2026-12-12",
-      "parkKey": "copper-breaks",
-      "officialUrl": "https://tpwd.texas.gov/calendar/copper-breaks/copy_of_meet-the-longhorns-march-23/2026-12-12"
-    },
-    {
-      "title": "Weekend Bird Walks",
-      "startDate": "2026-12-12",
-      "parkKey": "lake-corpus-christi",
-      "officialUrl": "https://tpwd.texas.gov/calendar/lake-corpus-christi/november-2026/weekend-bird-walks/2026-12-12"
-    },
-    {
-      "title": "All About Nature",
-      "startDate": "2026-12-13",
-      "parkKey": "lake-livingston",
-      "officialUrl": "https://tpwd.texas.gov/calendar/lake-livingston/all-about-nature-1/2026-12-13"
-    },
-    {
-      "title": "All About Us: a Guided Hike",
-      "startDate": "2026-12-13",
-      "parkKey": "brazos-bend",
-      "officialUrl": "https://tpwd.texas.gov/calendar/brazos-bend/all-about-us_11-28-26/2026-12-13"
-    },
-    {
-      "title": "Alligator Talk",
-      "startDate": "2026-12-13",
-      "parkKey": "lake-livingston",
-      "officialUrl": "https://tpwd.texas.gov/calendar/lake-livingston/alligator-talk-2/2026-12-13"
-    },
-    {
-      "title": "Bird Watching / Feeding",
-      "startDate": "2026-12-13",
-      "parkKey": "lake-corpus-christi",
-      "officialUrl": "https://tpwd.texas.gov/calendar/lake-corpus-christi/november-2026/bird-watching-feeding/2026-12-13"
-    },
-    {
-      "title": "Birding with a Ranger",
-      "startDate": "2026-12-13",
-      "parkKey": "choke-canyon",
-      "officialUrl": "https://tpwd.texas.gov/calendar/choke-canyon/birding-with-a-ranger/2026-12-13"
-    },
-    {
-      "title": "Design a Dino Ornament",
-      "startDate": "2026-12-13",
-      "parkKey": "dinosaur-valley",
-      "officialUrl": "https://tpwd.texas.gov/calendar/dinosaur-valley/copy2_of_design-a-dino/2026-12-13"
-    },
-    {
-      "title": "Electric Tram Tour",
-      "startDate": "2026-12-13",
-      "parkKey": "estero-llano-grande",
-      "officialUrl": "https://tpwd.texas.gov/calendar/estero-llano-grande/electric-tram-tour/2026-12-13"
-    },
-    {
-      "title": "Enchanting Rocks",
-      "startDate": "2026-12-13",
-      "parkKey": "enchanted-rock",
-      "officialUrl": "https://tpwd.texas.gov/calendar/enchanted-rock/geology-programs-daytime/enchanting-rocks-3/2026-12-13"
-    },
-    {
-      "title": "Hike Like a Geologist",
-      "startDate": "2026-12-13",
-      "parkKey": "enchanted-rock",
-      "officialUrl": "https://tpwd.texas.gov/calendar/enchanted-rock/geology-programs-daytime/hike-like-a-geologist/2026-12-13"
-    },
-    {
-      "title": "Holiday in the Park",
-      "startDate": "2026-12-13",
-      "parkKey": "sheldon-lake",
-      "officialUrl": "https://tpwd.texas.gov/calendar/sheldon-lake/holiday-in-the-park-3/2026-12-13"
-    },
-    {
-      "title": "Honey Creek Guided Walk--Registration Required",
-      "startDate": "2026-12-13",
-      "parkKey": "guadalupe-river",
-      "officialUrl": "https://tpwd.texas.gov/calendar/guadalupe-river/copy4_of_honey-creek-nature-hike/2026-12-13"
-    },
-    {
-      "title": "In Tune with the Trail Walk",
-      "startDate": "2026-12-13",
-      "parkKey": "dinosaur-valley",
-      "officialUrl": "https://tpwd.texas.gov/calendar/dinosaur-valley/in-tune-with-the-trail-walk/2026-12-13"
-    },
-    {
-      "title": "Kids' Holiday Craft Adventure",
-      "startDate": "2026-12-13",
-      "parkKey": "san-angelo",
-      "officialUrl": "https://tpwd.texas.gov/calendar/san-angelo/kids-holiday-craft-adventure/2026-12-13"
-    },
-    {
-      "title": "Lantern-lit Mine Tour",
-      "startDate": "2026-12-13",
-      "parkKey": "franklin-mountains",
-      "officialUrl": "https://tpwd.texas.gov/calendar/franklin-mountains/lantern-lit-mine-tour-6-24/2026-12-13"
-    },
-    {
-      "title": "Paws and Paths: Exploring the Bauer Unit *Registration Required*",
-      "startDate": "2026-12-13",
-      "parkKey": "guadalupe-river",
-      "officialUrl": "https://tpwd.texas.gov/calendar/guadalupe-river/paws-and-paths-exploring-the-bauer-unit-registration-required/2026-12-13"
-    },
-    {
-      "title": "Prospect Mine Tour",
-      "startDate": "2026-12-13",
-      "parkKey": "franklin-mountains",
-      "officialUrl": "https://tpwd.texas.gov/calendar/franklin-mountains/prospect-mine-tour-6-24/2026-12-13"
-    },
-    {
-      "title": "Santa's Gone Batty",
-      "startDate": "2026-12-13",
-      "parkKey": "old-tunnel",
-      "officialUrl": "https://tpwd.texas.gov/calendar/old-tunnel/santas-gone-batty/2026-12-13"
-    },
-    {
-      "title": "Track Talk",
-      "startDate": "2026-12-13",
-      "parkKey": "dinosaur-valley",
-      "officialUrl": "https://tpwd.texas.gov/calendar/dinosaur-valley/track-talk-15/2026-12-13"
-    },
     {
       "title": "Weekend Bird Walks",
       "startDate": "2026-12-13",
       "parkKey": "lake-corpus-christi",
       "officialUrl": "https://tpwd.texas.gov/calendar/lake-corpus-christi/november-2026/weekend-bird-walks/2026-12-13"
-    },
-    {
-      "title": "Wildlife Discovery",
-      "startDate": "2026-12-13",
-      "parkKey": "lake-casa-blanca",
-      "officialUrl": "https://tpwd.texas.gov/calendar/lake-casa-blanca/skins-and-skulls/2026-12-13"
-    },
-    {
-      "title": "World Birding Center Birding Tours",
-      "startDate": "2026-12-13",
-      "parkKey": "estero-llano-grande",
-      "officialUrl": "https://tpwd.texas.gov/calendar/estero-llano-grande/bird-walk/2026-12-13"
     },
     {
       "title": "Kids’ Golf Club",
@@ -2625,6 +2493,12 @@
       "officialUrl": "https://tpwd.texas.gov/calendar/huntsville/first-day-hikes-2-2-dogs-on-dogwood/2027-01-01"
     },
     {
+      "title": "First Day Hikes 2027 - BARK Ranger Hike",
+      "startDate": "2027-01-01",
+      "parkKey": "mckinney-falls",
+      "officialUrl": "https://tpwd.texas.gov/calendar/mckinney-falls/bark-ranger-1/2027-01-01"
+    },
+    {
       "title": "First Day Hikes 3@3",
       "startDate": "2027-01-01",
       "parkKey": "huntsville",
@@ -2835,6 +2709,12 @@
       "officialUrl": "https://tpwd.texas.gov/calendar/eisenhower/mismatched-moving-first-day-hike/2027-01-01"
     },
     {
+      "title": "New Year's Dutch Oven Cooking",
+      "startDate": "2027-01-01",
+      "parkKey": "lake-brownwood",
+      "officialUrl": "https://tpwd.texas.gov/calendar/lake-brownwood/new-years-dutch-oven-cooking/2027-01-01"
+    },
+    {
       "title": "Old Tunnel First Day Guided Hike",
       "startDate": "2027-01-01",
       "parkKey": "old-tunnel",
@@ -2881,6 +2761,12 @@
       "startDate": "2027-01-01",
       "parkKey": "old-tunnel",
       "officialUrl": "https://tpwd.texas.gov/calendar/old-tunnel/self-guided-first-day-hike/2027-01-01"
+    },
+    {
+      "title": "Self-Guided First Day Hike - 2027",
+      "startDate": "2027-01-01",
+      "parkKey": "mckinney-falls",
+      "officialUrl": "https://tpwd.texas.gov/calendar/mckinney-falls/self-guided-first-day-hike-1/2027-01-01"
     },
     {
       "title": "Self-Guided First Day Hike - Birch Creek",
@@ -4447,6 +4333,42 @@
       "startDate": "2027-03-12",
       "parkKey": "caprock-canyons",
       "officialUrl": "https://tpwd.texas.gov/calendar/caprock-canyons/birding-101-walk-and-talk/2027-03-12"
+    },
+    {
+      "title": "Bilingual Grit and Grace: Women's History Hike/ Valor y Gracia: Caminata de la Historia de las Mujeres",
+      "startDate": "2027-03-13",
+      "parkKey": "government-canyon",
+      "officialUrl": "https://tpwd.texas.gov/calendar/government-canyon/activities-committee-events/grit-and-grace-womens-history-hike_5/2027-03-13"
+    },
+    {
+      "title": "Brazos River Pickers",
+      "startDate": "2027-03-13",
+      "parkKey": "brazos-bend",
+      "officialUrl": "https://tpwd.texas.gov/calendar/brazos-bend/copy_of_brazos-river-pickers_10-03-26/2027-03-13"
+    },
+    {
+      "title": "Coffee with the Bison/ Bison Education",
+      "startDate": "2027-03-13",
+      "parkKey": "caprock-canyons",
+      "officialUrl": "https://tpwd.texas.gov/calendar/caprock-canyons/coffee-with-the-bison-bison-education-2/2027-03-13"
+    },
+    {
+      "title": "Cooking on the Dance Floor",
+      "startDate": "2027-03-13",
+      "parkKey": "abilene",
+      "officialUrl": "https://tpwd.texas.gov/calendar/abilene/copy_of_dutch-oven-cooking/2027-03-13"
+    },
+    {
+      "title": "Dutch Oven Cooking",
+      "startDate": "2027-03-13",
+      "parkKey": "purtis-creek",
+      "officialUrl": "https://tpwd.texas.gov/calendar/purtis-creek/dutch-oven/copy3_of_dutch-oven-cooking/2027-03-13"
+    },
+    {
+      "title": "Monarch and Friends Pollinator Fiesta",
+      "startDate": "2027-03-13",
+      "parkKey": "guadalupe-river",
+      "officialUrl": "https://tpwd.texas.gov/calendar/guadalupe-river/pollinators-and-parks/2027-03-13"
     }
   ]
 }
