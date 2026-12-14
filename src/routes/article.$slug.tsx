@@ -509,8 +509,8 @@ export const Route = createFileRoute("/article/$slug")({
       links: [
         canonicalLink(texasDefinedBrand, canonicalPath),
         ...(culturalRegionsResponsiveHero(article.slug) ? [
-          { rel: "preload", as: "image", href: culturalRegionsResponsiveHero(article.slug)!.mobile, media: "(max-width: 639px)", fetchPriority: "high" as const },
-          { rel: "preload", as: "image", href: culturalRegionsResponsiveHero(article.slug)!.large, media: "(min-width: 640px)", fetchPriority: "high" as const },
+          { rel: "preload", as: "image", href: culturalRegionsResponsiveHero(article.slug)!.mobile, imageSrcSet: culturalRegionsResponsiveHero(article.slug)!.mobileSrcSet, imageSizes: "100vw", media: "(max-width: 639px)", fetchPriority: "high" as const },
+          { rel: "preload", as: "image", href: culturalRegionsResponsiveHero(article.slug)!.large, imageSrcSet: culturalRegionsResponsiveHero(article.slug)!.srcSet, imageSizes: "100vw", media: "(min-width: 640px)", fetchPriority: "high" as const },
         ] : !railroadHero && article.hero.width >= DISCOVER_MIN_IMAGE_WIDTH ? [{ rel: "preload", as: "image", href: article.hero.src, fetchPriority: "high" as const }] : []),
       ],
       scripts: [{ type: "application/ld+json", children: JSON.stringify({ "@context": "https://schema.org", "@graph": schemaGraph }) }],
@@ -521,12 +521,15 @@ export const Route = createFileRoute("/article/$slug")({
 });
 
 // Keep the original Commons file and its license in metadata. The same-origin
-// broker supplies a smaller rendition of that identical photograph to phones.
+// local WebP renditions preserve that identical photograph without upstream fetches.
 function culturalRegionsResponsiveHero(slug: string) {
   if (slug !== "texas-cultural-regions-explained") return undefined;
-  const mobile = "/media/remote?url=" + encodeURIComponent("https://commons.wikimedia.org/wiki/Special:Redirect/file/Panna_Maria_(1_of_1).jpg?width=640");
-  const large = "/media/remote?url=" + encodeURIComponent("https://upload.wikimedia.org/wikipedia/commons/f/f8/Panna_Maria_%281_of_1%29.jpg");
-  return { mobile, large };
+  return {
+    mobile: "/images/editorial/optimized/panna-maria-480.webp",
+    large: "/images/editorial/optimized/panna-maria-1280.webp",
+    srcSet: "/images/editorial/optimized/panna-maria-480.webp 480w, /images/editorial/optimized/panna-maria-640.webp 640w, /images/editorial/optimized/panna-maria-960.webp 960w, /images/editorial/optimized/panna-maria-1280.webp 1280w",
+    mobileSrcSet: "/images/editorial/optimized/panna-maria-480.webp 480w, /images/editorial/optimized/panna-maria-640.webp 640w",
+  };
 }
 
 function ArticlePage() {
@@ -616,7 +619,7 @@ function ArticlePage() {
       </nav>
     </Container>
     <section className="relative isolate mt-4 overflow-hidden bg-ink text-ink-foreground">
-      {culturalHero ? <picture><source media="(max-width: 639px)" srcSet={culturalHero.mobile} /><img src={culturalHero?.large ?? railroadHero?.src ?? article.hero.src} srcSet={railroadHero?.srcSet} sizes={railroadHero?.sizes} alt={article.hero.alt} width={railroadHero?.width ?? article.hero.width} height={railroadHero?.height ?? article.hero.height} fetchPriority="high" decoding="async" className="absolute inset-0 size-full object-cover opacity-60" onError={(event) => { if (railroadHero || culturalHero) { event.currentTarget.removeAttribute("srcset"); event.currentTarget.parentElement?.querySelector("source")?.removeAttribute("srcset"); } recoverOrHideImage(event.currentTarget, railroadHero || culturalHero ? { src: article.hero.src, alt: article.hero.alt } : undefined); }} /></picture> : <img src={railroadHero?.src ?? article.hero.src} srcSet={railroadHero?.srcSet} sizes={railroadHero?.sizes} alt={article.hero.alt} width={railroadHero?.width ?? article.hero.width} height={railroadHero?.height ?? article.hero.height} fetchPriority="high" decoding="async" className="absolute inset-0 size-full object-cover opacity-60" onError={(event) => { if (railroadHero) event.currentTarget.removeAttribute("srcset"); recoverOrHideImage(event.currentTarget, railroadHero ? { src: article.hero.src, alt: article.hero.alt } : undefined); }} />}
+      {culturalHero ? <picture><source media="(max-width: 639px)" srcSet={culturalHero.mobileSrcSet} sizes="100vw" /><img src={culturalHero.large} srcSet={culturalHero.srcSet} sizes="100vw" alt={article.hero.alt} width={1280} height={844} fetchPriority="high" decoding="async" className="absolute inset-0 size-full object-cover opacity-60" onError={(event) => { if (railroadHero || culturalHero) { event.currentTarget.removeAttribute("srcset"); event.currentTarget.parentElement?.querySelector("source")?.removeAttribute("srcset"); } recoverOrHideImage(event.currentTarget, railroadHero || culturalHero ? { src: article.hero.src, alt: article.hero.alt } : undefined); }} /></picture> : <img src={railroadHero?.src ?? article.hero.src} srcSet={railroadHero?.srcSet} sizes={railroadHero?.sizes} alt={article.hero.alt} width={railroadHero?.width ?? article.hero.width} height={railroadHero?.height ?? article.hero.height} fetchPriority="high" decoding="async" className="absolute inset-0 size-full object-cover opacity-60" onError={(event) => { if (railroadHero) event.currentTarget.removeAttribute("srcset"); recoverOrHideImage(event.currentTarget, railroadHero ? { src: article.hero.src, alt: article.hero.alt } : undefined); }} />}
       <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/70 to-ink/25" />
       <Container className="relative flex flex-col justify-end pb-10 pt-24 sm:pb-14 sm:pt-28" style={{ minHeight: "clamp(24rem, 48vw, 34rem)" }}>
         <p className="eyebrow text-ink-foreground/80">{isTexasExplainedCollectionArticle ? "Texas Explained" : categoryName}</p>

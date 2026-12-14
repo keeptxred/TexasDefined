@@ -1,0 +1,39 @@
+{
+  "sourcePage": "https://commons.wikimedia.org/wiki/File:Panna_Maria_(1_of_1).jpg",
+  "original": "https://upload.wikimedia.org/wikipedia/commons/f/f8/Panna_Maria_%281_of_1%29.jpg",
+  "deliveredFrom": "https://texasdefined.com/media/remote?url=https%3A%2F%2Fupload.wikimedia.org%2Fwikipedia%2Fcommons%2Ff%2Ff8%2FPanna_Maria_%25281_of_1%2529.jpg",
+  "creator": "Renelibrary",
+  "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "sourceSha256": "8205e66278b508f101a067193842615636958d8b05cf6fc50cd01a0703f60877",
+  "sourceBytes": 206921,
+  "derivatives": [
+    {
+      "path": "/images/editorial/optimized/panna-maria-480.webp",
+      "width": 480,
+      "height": 317,
+      "bytes": 14896,
+      "sha256": "7198ce5dad66ca233397686a7f3830f8b4bb5279acdb3f8982787c507543f1f6"
+    },
+    {
+      "path": "/images/editorial/optimized/panna-maria-640.webp",
+      "width": 640,
+      "height": 422,
+      "bytes": 25760,
+      "sha256": "357c306025d05a028cb4636e362b1b3dc113f25651afc116ed604bb1575f8d67"
+    },
+    {
+      "path": "/images/editorial/optimized/panna-maria-960.webp",
+      "width": 960,
+      "height": 633,
+      "bytes": 56642,
+      "sha256": "63a28b5b73baf0875c806e7ec000ef7c94a4807a7bd806ff3665708cbe2d6ba1"
+    },
+    {
+      "path": "/images/editorial/optimized/panna-maria-1280.webp",
+      "width": 1280,
+      "height": 844,
+      "bytes": 101822,
+      "sha256": "8a28cb80179aa175434e68a8a212d67b41f31bd8cfe057d7d3c100c558b71a23"
+    }
+  ]
+}
