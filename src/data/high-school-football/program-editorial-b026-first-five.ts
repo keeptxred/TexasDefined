@@ -95,7 +95,15 @@ const profiles: Record<string, FootballProgramEditorial> = {
         "question": "Where can Bobcat supporters find revised events?",
         "answer": "Consult the official Hull-Daisetta ISD athletics calendar and district announcements; do not rely on an older varsity fixture list."
       }
-    ]
+    ],
+    "venue": {
+      "name": "Bobcat Field",
+      "sourceUrl": "https://www.setxsports.com/stadiums.php",
+      "sourceLabel": "SETXsports regional stadium directory; historic DCTF listing corroborates",
+      "verifiedAt": "2026-12-14",
+      "note": "Bobcat Field is listed as Hull-Daisetta's stadium. That does not override the district's September 2026 varsity cancellation; check the district before traveling to any newly announced contest.",
+      "policyUrl": "https://www.hdisd.net/34664_1"
+    }
   },
   "humble": {
     "slug": "humble",
