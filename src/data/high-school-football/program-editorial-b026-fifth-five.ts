@@ -367,7 +367,7 @@ const profiles: Record<string, FootballProgramEditorial> = {
       "The 2012 Gladiators joined those earlier semifinalists. They won five district games, including a 51–0 victory over Itasca, and defeated Honey Grove 33–20 during the playoffs. The local account identifies the state-semifinal finish and quarterfinal championship. Stamford was the eventual Class A Division I champion, not Italy.",
       "The same season produced postseason recognition for coach Hank Hollywood and players Marvin Cox, Ryheem Walker and Zain Byers. The local retrospective attributes the individual honors to the 2012 squad. Their awards are a specific part of football history, not a claim that the current roster earned the same recognition.",
       "MaxPreps lists Mike Loveless as the 2026 head coach, and Texas Football Roundup also identifies him in that role. A prior district handbook names Michael Loveless as football coach. The current evidence is third-party corroboration rather than a fresh school appointment announcement, so the coaching field preserves its attribution.",
-      "The October 23, 2026 meeting with Itasca ended in a 28–21 Italy defeat, as reported by the result listing and TexasHSFootball.com's rivalry account. That result contrasts with the 2012 meeting and does not predict a future fixture. Italy High School is on South College Street in Ellis County; its school event feed and district resources are the starting point for current venue and schedule details."
+      "The October 23, 2026 meeting with Itasca ended in a 28–21 Italy defeat, as reported by the result listing and TexasHSFootball.com's rivalry account. That result contrasts with the 2012 meeting and does not predict a future fixture. Italy High School is on South College Street in Ellis County; its school event feed and district resources are the starting point for current venue and schedule details. A September 2010 local report documents a different aspect of Gladiators football: former players serving on the school board and maintenance staff painted a gold-and-white checkerboard in the end zones for homecoming at Willis Field. A local artist also worked on the Jimmy Davis Memorial Field House. This is a dated example of alumni involvement, not a claim that the design remains today."
     ],
     "milestones": [
       {
@@ -376,6 +376,13 @@ const profiles: Record<string, FootballProgramEditorial> = {
         "body": "The local retrospective records the earlier semifinal teams.",
         "sourceUrl": "https://italyneotribune.com/stories/50ebc3e5c29e061706000001.html",
         "sourceLabel": "Dated official record or attributed report"
+      },
+      {
+        "date": "2010-09-17",
+        "title": "Alumni prepare Willis Field for homecoming",
+        "body": "Local reporting documents former Gladiators painting the end zones and a field-house tribute.",
+        "sourceUrl": "https://italyneotribune.com/stories/4dc92db3c29e0685030008e9.html",
+        "sourceLabel": "Contemporary local account"
       },
       {
         "date": "2012",
@@ -424,6 +431,14 @@ const profiles: Record<string, FootballProgramEditorial> = {
       "sourceUrl": "https://www.maxpreps.com/tx/italy/italy-gladiators/football/staff/",
       "sourceLabel": "Attributed coaching evidence",
       "verifiedAt": "2026-12-14"
+    },
+    "venue": {
+      "name": "Willis Field",
+      "sourceUrl": "https://www.texasfootball.com/team/italy-gladiators",
+      "sourceLabel": "Dave Campbell’s Texas Football venue listing",
+      "verifiedAt": "2026-12-14",
+      "note": "Italy's home field has its own documented community history. Check current events through the school; historical articles do not establish today's gate prices or access.",
+      "policyUrl": "https://ihs.italyisd.org/"
     }
   },
   "itasca": {
@@ -525,6 +540,14 @@ const profiles: Record<string, FootballProgramEditorial> = {
       "sourceUrl": "https://www.itascaisd.org/o/itasca-isd/staff?filter_id=%5B59380%5D&filter_ids=59380",
       "sourceLabel": "Attributed coaching evidence",
       "verifiedAt": "2026-12-14"
+    },
+    "venue": {
+      "name": "Patton Field",
+      "sourceUrl": "https://www.itascaisd.org/live-feed/?page_no=2",
+      "sourceLabel": "District football event announcement; specialist stadium directory corroborates",
+      "verifiedAt": "2026-12-14",
+      "note": "The district names Patton Field in its football event listings. Confirm the specific varsity or JV game and location, rather than assuming every Wampus Cats fixture is at home.",
+      "policyUrl": "https://www.itascaisd.org/page/athletics"
     }
   }
 };
