@@ -278,7 +278,7 @@
     "maxBodyBytes": 1600000,
     "perRunSourceCap": 25
   },
-  "nextSourceIndex": 25,
+  "nextSourceIndex": 50,
   "sources": [
     {
       "slug": "chilton",
@@ -459,29 +459,29 @@
       "slug": "chico",
       "url": "https://www.chicoisdtx.net/",
       "reviewAfter": "2026-11-07",
-      "contentFingerprint": null,
-      "lastObservedAt": null
+      "contentFingerprint": "58183e088057cb13c2abc2664a1a5e455a62274301248718342615c362e6f048",
+      "lastObservedAt": "2026-12-13"
     },
     {
       "slug": "clute-brazoswood",
       "url": "https://bwhs.brazosportisd.net/activities/athletics",
       "reviewAfter": "2026-11-07",
-      "contentFingerprint": null,
-      "lastObservedAt": null
+      "contentFingerprint": "b9f0caafec8fa326c5680dfa5112f4ad01eeaea6f432dbfedb40b95a56f1b978",
+      "lastObservedAt": "2026-12-13"
     },
     {
       "slug": "clyde",
       "url": "https://www.clydeisd.org/page/athleticinformation",
       "reviewAfter": "2026-11-07",
-      "contentFingerprint": null,
-      "lastObservedAt": null
+      "contentFingerprint": "f36987546e56afae52b295575c6831e5d4122eba40bc974dff0a32bc6415c200",
+      "lastObservedAt": "2026-12-13"
     },
     {
       "slug": "coahoma",
       "url": "https://www.coahomaisd.com/o/chs/athletics",
       "reviewAfter": "2026-11-07",
-      "contentFingerprint": null,
-      "lastObservedAt": null
+      "contentFingerprint": "e66dee1abdb342a2b1b8c0db7448bf99d2d06bd942cd1c0fea52bbf50547d4ed",
+      "lastObservedAt": "2026-12-13"
     },
     {
       "slug": "coldspring-oakhurst",
@@ -515,92 +515,92 @@
       "slug": "colleyville-heritage",
       "url": "https://chhs.gcisd.net/staff?page_no=3",
       "reviewAfter": "2026-11-07",
-      "contentFingerprint": null,
-      "lastObservedAt": null
+      "contentFingerprint": "06e81e7bec076f1dd7043c18f1e5e270299fcadf035d7852b7d72c7593fb214d",
+      "lastObservedAt": "2026-12-13"
     },
     {
       "slug": "collinsville",
       "url": "https://collinsvilleisd.org/football-schedules",
       "reviewAfter": "2026-11-07",
-      "contentFingerprint": null,
-      "lastObservedAt": null
+      "contentFingerprint": "89eb9b54e2807a7e1b79ceb48e0c6f52044ceb44350b48e8fcdf61d2d88c6981",
+      "lastObservedAt": "2026-12-13"
     },
     {
       "slug": "colmesneil",
       "url": "https://www.colmesneilisd.net/page/athletics/",
       "reviewAfter": "2026-11-07",
-      "contentFingerprint": null,
-      "lastObservedAt": null
+      "contentFingerprint": "33229fbcda3505c8c9f901142da35593e5a20a41683a5a55547743f1a9107179",
+      "lastObservedAt": "2026-12-13"
     },
     {
       "slug": "frisco-lone-star",
       "url": "https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/5799/Fisd/4e4f782e-9f60-4246-aa9a-6854740f2f4c/2026-Fball-Schedule-8-21.pdf?disposition=inline",
       "reviewAfter": "2027-01-29",
-      "contentFingerprint": null,
-      "lastObservedAt": null
+      "contentFingerprint": "fed1b52b4e67aa8713f97fde5979cc60910a10986b9a656e2a4160461e77ef78",
+      "lastObservedAt": "2026-12-13"
     },
     {
       "slug": "colorado-city-colorado",
       "url": "https://www.ccity.esc14.net/article/2238803",
       "reviewAfter": "2027-01-29",
-      "contentFingerprint": null,
-      "lastObservedAt": null
+      "contentFingerprint": "0fb0ce96c98eb1d5af7bd9067f2d04f15fb81d1c37633529f2e52a07ec632e8b",
+      "lastObservedAt": "2026-12-13"
     },
     {
       "slug": "columbus",
       "url": "https://chs.columbusisd.org/apps/pages/index.jsp?pREC_ID=2146838&type=d&uREC_ID=2105726",
       "reviewAfter": "2027-01-29",
-      "contentFingerprint": null,
-      "lastObservedAt": null
+      "contentFingerprint": "7d4d69b60ff10a4a4f9051e9934ee6a1ea9033fe3d55ab2f6d3e09dc778090b7",
+      "lastObservedAt": "2026-12-13"
     },
     {
       "slug": "comal-canyon",
       "url": "https://www.comalisd.org/apps/pages/athletics",
       "reviewAfter": "2027-01-29",
-      "contentFingerprint": null,
-      "lastObservedAt": null
+      "contentFingerprint": "5b001e9f4deef11acbb6392c154e98e54ae269e27f41b3907ebcc6dd259c4cfc",
+      "lastObservedAt": "2026-12-13"
     },
     {
       "slug": "comal-canyon-lake",
       "url": "https://clhs.comalisd.org/apps/pages/index.jsp?pREC_ID=2691168&type=u&uREC_ID=2799055",
       "reviewAfter": "2026-11-28",
-      "contentFingerprint": null,
-      "lastObservedAt": null
+      "contentFingerprint": "83088cdaa649cf71cef4ae6a12a9b530b2a08aa3177eb655c4b7b91ba890ee8c",
+      "lastObservedAt": "2026-12-13"
     },
     {
       "slug": "comal-davenport",
       "url": "https://dhs.comalisd.org/",
       "reviewAfter": "2027-01-29",
-      "contentFingerprint": null,
-      "lastObservedAt": null
+      "contentFingerprint": "f9aaaca2ee7dcf6e47d23ea82ada0c0d1f7c2eac7a52e64419fb3ceb9b453bb1",
+      "lastObservedAt": "2026-12-13"
     },
     {
       "slug": "comal-pieper",
       "url": "https://phs.comalisd.org/apps/staff/",
       "reviewAfter": "2027-01-29",
-      "contentFingerprint": null,
-      "lastObservedAt": null
+      "contentFingerprint": "6c316aad3c2e207fae0ea21b57ff4278c17c3d421fc40c0f81d39669cfd94811",
+      "lastObservedAt": "2026-12-13"
     },
     {
       "slug": "comal-smithson-valley",
       "url": "https://svhs.comalisd.org/",
       "reviewAfter": "2027-01-29",
-      "contentFingerprint": null,
-      "lastObservedAt": null
+      "contentFingerprint": "b743f617e7597d391fc91ed9de26b2302258f1001c315253b3dd9f4d79b5f3b8",
+      "lastObservedAt": "2026-12-13"
     },
     {
       "slug": "comanche",
       "url": "https://www.comancheisd.net/page/chs.staff_directory",
       "reviewAfter": "2027-01-29",
-      "contentFingerprint": null,
-      "lastObservedAt": null
+      "contentFingerprint": "af61ce80c16ffac53216d2f355f5e17a9e059ed8fc63e1601325b4307ad921c7",
+      "lastObservedAt": "2026-12-13"
     },
     {
       "slug": "comfort",
       "url": "https://www.comfortisd.net/46529_2",
       "reviewAfter": "2027-01-29",
-      "contentFingerprint": null,
-      "lastObservedAt": null
+      "contentFingerprint": "80e1b6122e7a9e2375371727120ccd7a7a4175e36ebc583bbb2409c897d67cf9",
+      "lastObservedAt": "2026-12-13"
     },
     {
       "slug": "commerce",
@@ -620,15 +620,15 @@
       "slug": "conroe",
       "url": "https://chs.conroeisd.net/o/chs/page/athletics",
       "reviewAfter": "2027-01-29",
-      "contentFingerprint": null,
-      "lastObservedAt": null
+      "contentFingerprint": "69d19073a91924f3cca3f7ecc0ef28c52848b6feafde4960b600bd8555ef4c41",
+      "lastObservedAt": "2026-12-13"
     },
     {
       "slug": "conroe-caney-creek",
       "url": "https://cchs.conroeisd.net/o/cchs/page/athletics",
       "reviewAfter": "2027-01-29",
-      "contentFingerprint": null,
-      "lastObservedAt": null
+      "contentFingerprint": "ba13c464f1d1f8f51eee6445dd3cee30533ea3ef3f69a97a36517d1659efcb9a",
+      "lastObservedAt": "2026-12-13"
     },
     {
       "slug": "conroe-grand-oaks",
