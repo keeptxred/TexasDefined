@@ -93,6 +93,61 @@ const BLUE_BELL_SECTION_REFERENCES: Record<string, ReadonlyArray<{ label: string
   "Visiting Blue Bell in Brenham": [{ label: "Official Brenham visitor information", url: "https://www.bluebell.com/visit-blue-bell/" }],
 };
 
+const CULTURAL_REGIONS_SECTION_REFERENCES: Record<string, ReadonlyArray<{ label: string; url: string }>> = {
+  "Before there was a Texas, there were Indigenous cultural landscapes": [
+    {
+      "label": "NPS: early Caddo history",
+      "url": "https://www.nps.gov/articles/000/early-caddo-history.htm"
+    },
+    {
+      "label": "NPS: Caddo sacred landscape and living nation",
+      "url": "https://www.nps.gov/elte/learn/historyculture/caddo-nation-introduction.htm"
+    }
+  ],
+  "East Texas absorbed the Lower South—and slavery with it": [
+    {
+      "label": "Texas State Library and Archives: slavery and the 1860 census",
+      "url": "https://www.tsl.texas.gov/treasures/earlystate/slavery-01.html"
+    }
+  ],
+  "Central Texas became a belt of European immigrant communities": [
+    {
+      "label": "Texas Historical Commission: Fayette County migration and historic sites",
+      "url": "https://thc.texas.gov/blog/finding-fayette-county"
+    },
+    {
+      "label": "Handbook of Texas: Czechs",
+      "url": "https://www.tshaonline.org/handbook/entries/czechs"
+    }
+  ],
+  "The Gulf Coast became Texas's doorway to the world": [
+    {
+      "label": "Texas Historical Commission: Houston's Asian heritage",
+      "url": "https://thc.texas.gov/blog/discover-asia-houston"
+    }
+  ],
+  "The Panhandle and Plains were shaped by Indigenous power, cattle, railroads and farming": [
+    {
+      "label": "NPS: bison, Comanche and Kiowa history",
+      "url": "https://www.nps.gov/articles/000/what-happened-to-the-bison.htm"
+    }
+  ],
+  "Compare three places without treating their cultures as boundaries": [
+    {
+      "label": "NPS: Caddo landscape",
+      "url": "https://www.nps.gov/elte/learn/historyculture/caddo-nation-introduction.htm"
+    },
+    {
+      "label": "THC: Fayette County",
+      "url": "https://thc.texas.gov/blog/finding-fayette-county"
+    },
+    {
+      "label": "THC: Houston's Asian heritage",
+      "url": "https://thc.texas.gov/blog/discover-asia-houston"
+    }
+  ]
+};
+
 const DISCOVER_MIN_IMAGE_WIDTH = 1200;
 const MOVING_TO_TEXAS_PILLAR_SLUG = "moving-to-texas-what-nobody-tells-you";
 const texasExplainedPillarOrder = [
@@ -692,7 +747,7 @@ function ArticlePage() {
             insertBefore={footballTravelOffer} />
         ) : article.slug === "blue-bell-ice-cream-brenham-texas-history" ? (
           <ArticleBody blocks={article.body} entities={graph} sectionReferences={BLUE_BELL_SECTION_REFERENCES} />
-         ) : article.slug === "nacogdoches-san-augustine-historic-road-trip" ? <ArticleBody blocks={article.body} entities={graph} sectionReferences={SAN_AUGUSTINE_ROAD_TRIP_REFERENCES} /> : <ArticleBody blocks={article.body} entities={graph} />}
+         ) : article.slug === "nacogdoches-san-augustine-historic-road-trip" ? <ArticleBody blocks={article.body} entities={graph} sectionReferences={SAN_AUGUSTINE_ROAD_TRIP_REFERENCES} /> : <ArticleBody blocks={article.body} entities={graph} sectionReferences={article.slug === "texas-cultural-regions-explained" ? CULTURAL_REGIONS_SECTION_REFERENCES : undefined} />}
       </div>
       {article.slug === "fredericksburg-texas-wineries-things-to-do-guide" ? (
         <Suspense fallback={<section className="my-10 border-t border-border pt-8" aria-label="Loading wine-country comparison and trip tools" />}>
