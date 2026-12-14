@@ -1,0 +1,60 @@
+name: Materialize licensed Panna Maria photo (temporary branch only)
+on:
+  push:
+    branches: [repair/cultural-photo-materialize-20261214]
+    paths: ['.github/workflows/materialize-panna-maria-photo-temp.yml']
+permissions:
+  contents: read
+jobs:
+  photo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Fetch exact already licensed public photo and encode bounded WebP derivatives
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm install --prefix /tmp/td-panna --no-audit --no-fund sharp@0.35.2
+          mkdir -p /tmp/td-panna/out
+          cd /tmp/td-panna
+          node --input-type=module - <<'NODE'
+          import sharp from 'sharp';
+          import {createHash} from 'node:crypto';
+          import {writeFile} from 'node:fs/promises';
+          const original='https://upload.wikimedia.org/wikipedia/commons/f/f8/Panna_Maria_%281_of_1%29.jpg';
+          const sourcePage='https://commons.wikimedia.org/wiki/File:Panna_Maria_(1_of_1).jpg';
+          const broker='https://texasdefined.com/media/remote?url='+encodeURIComponent(original);
+          const hash=b=>createHash('sha256').update(b).digest('hex');
+          let bytes, deliveredFrom;
+          for(const url of [broker,original]){
+            try{
+              const r=await fetch(url,{signal:AbortSignal.timeout(35000),headers:{'user-agent':'TexasDefinedImageAssetMaterializer/1.0 (https://texasdefined.com/about)',accept:'image/jpeg,image/*;q=0.8'}});
+              if(!r.ok||!r.headers.get('content-type')?.startsWith('image/'))throw Error('HTTP '+r.status);
+              const b=Buffer.from(await r.arrayBuffer()); const m=await sharp(b,{failOn:'error'}).metadata();
+              if(m.width<1200||Math.abs(m.width/m.height-5318/3506)>.01)throw Error('Unexpected source dimensions '+m.width+'x'+m.height);
+              bytes=b;deliveredFrom=url;break;
+            }catch(e){console.warn(String(e))}
+          }
+          if(!bytes)throw Error('Exact approved photograph unavailable');
+          const record={sourcePage,original,deliveredFrom,creator:'Renelibrary',license:'https://creativecommons.org/licenses/by-sa/4.0/',sourceSha256:hash(bytes),sourceBytes:bytes.length,derivatives:[]};
+          for(const w of [480,640,960,1280]){
+            const b=await sharp(bytes,{failOn:'error'}).resize({width:w,withoutEnlargement:true}).webp({quality:72}).toBuffer();
+            const m=await sharp(b).metadata();
+            if(m.width!==w||m.format!=='webp'||b.length>=bytes.length)throw Error('Derivative contract '+w);
+            const name='panna-maria-'+w+'.webp';
+            await writeFile('out/'+name,b);
+            record.derivatives.push({path:'/images/editorial/optimized/'+name,width:m.width,height:m.height,bytes:b.length,sha256:hash(b)});
+            // Chunk public licensed image bytes for authenticated GitHub blob handoff.
+            const s=b.toString('base64');for(let i=0;i<s.length;i+=8192)console.log('PANNA_ASSET '+w+' '+i+' '+s.slice(i,i+8192));
+          }
+          await writeFile('out/manifest.json',JSON.stringify(record,null,2));
+          console.log('PANNA_MANIFEST '+JSON.stringify(record));
+          NODE
+      - uses: actions/upload-artifact@v4
+        with:
+          name: panna-maria-reviewed-webp
+          path: /tmp/td-panna/out
