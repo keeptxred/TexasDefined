@@ -102,6 +102,14 @@ const profiles: Record<string, FootballProgramEditorial> = {
       "sourceUrl": "https://www.kcbd.com/2026/11/20/no-1-idalou-survives-scare-over-holliday-42-40/?outputType=amp",
       "sourceLabel": "Attributed current coaching evidence",
       "verifiedAt": "2026-12-13"
+    },
+    "venue": {
+      "name": "Taylor/Reddell Field",
+      "sourceUrl": "https://www.kcbd.com/2026/09/12/no-2-idalou-wildcats-outlast-levelland-59-36/",
+      "sourceLabel": "Dated local varsity football report; opposing district schedule corroborates",
+      "verifiedAt": "2026-12-14",
+      "note": "September 2026 local coverage and Levelland ISD's event listing identify Taylor/Reddell Field as the site of the Wildcats' 59–36 win over Levelland. Confirm current fixtures with Idalou ISD.",
+      "policyUrl": "https://idalouisd.net/hsfootball"
     }
   },
   "imperial-buena-vista": {
@@ -204,6 +212,14 @@ const profiles: Record<string, FootballProgramEditorial> = {
       "sourceUrl": "https://www.firstalert7.com/2026/08/17/pigskin-preview-buena-vista-longhorns/?outputType=amp",
       "sourceLabel": "Attributed current coaching evidence",
       "verifiedAt": "2026-12-13"
+    },
+    "venue": {
+      "name": "Longhorn Stadium",
+      "sourceUrl": "https://www.mrt.com/sports/highschool/article/midland-area-high-school-football-roundup-oct-24-21119354.php",
+      "sourceLabel": "Midland Reporter-Telegram dated 2025 football report",
+      "verifiedAt": "2026-12-14",
+      "note": "The October 24, 2025 Garden City game was reported at Longhorn Stadium in Imperial. This identifies a documented football venue, not a confirmed spectator entrance or future game assignment.",
+      "policyUrl": "https://www.bvisd.net/page/athletics"
     }
   },
   "ingleside": {
@@ -242,7 +258,7 @@ const profiles: Record<string, FootballProgramEditorial> = {
       "Two seasons later, the Mustangs returned to the title game. The UIL historical champions list records Archer City winning the 1964 Class 1A final 13–6. Neither appearance produced a championship. The school's two final appearances are nevertheless a significant achievement in the Coastal Bend's football history.",
       "There is a source-label discrepancy worth making explicit. UIL's all-time appearances page gives Ingleside zero titles and two appearances, but labels the historical years as 3A. The championship-year archive and champions list specify 1A. The years and outcome agree; the historical class in this editorial follows the original year-by-year records instead of repeating the conflicting summary.",
       "Ingleside High School's July 29, 2026 announcement identifies Travis Chrisman as head coach and calls on Mustang supporters to wear blue and white. The current UIL alignment places the program in 4A Division II District 16. MaxPreps reports a November 12 playoff defeat to Cuero, 42–14, independently corroborated by the Houston Chronicle's bi-district scoreboard.",
-      "The federal school directory locates the campus at 2807 Mustang Drive in San Patricio County. The campus is a specific ninth-through-twelfth-grade school rather than a generic Ingleside district address. Use the official high-school news and athletics announcements for ticket or venue information; neither the championship archives nor the campus address confirms a particular spectator gate."
+      "The federal school directory locates the campus at 2807 Mustang Drive in San Patricio County. The campus is a specific ninth-through-twelfth-grade school rather than a generic Ingleside district address. Use the official high-school news and athletics announcements for ticket or venue information; neither the championship archives nor the campus address confirms a particular spectator gate. The state registration for the district's 2020 stadium improvements locates the facility on Mustang Drive and describes replacement of the concession and restroom building, alongside ticket-room and visitor restroom work. That is useful facility history, not a promise about present-day admission or accessible routes."
     ],
     "milestones": [
       {
@@ -258,6 +274,13 @@ const profiles: Record<string, FootballProgramEditorial> = {
         "body": "Archer City defeats Ingleside 13–6 in the Class 1A final.",
         "sourceUrl": "https://wwwprod.uiltexas.org/historical-archives/athletics/archives/football/champions.html",
         "sourceLabel": "Dated official record or attributed reporting"
+      },
+      {
+        "date": "2019-12-05",
+        "title": "Stadium improvement project registered",
+        "body": "The state registration documents concession, restroom and ticket-room work at the high-school stadium.",
+        "sourceUrl": "https://www.tdlr.texas.gov/TABS/Search/Print/TABS2020006816",
+        "sourceLabel": "Texas Department of Licensing and Regulation project registration"
       },
       {
         "date": "2026-07-29",
@@ -306,6 +329,15 @@ const profiles: Record<string, FootballProgramEditorial> = {
       "sourceUrl": "https://www.inglesideisd.org/o/ihs/article/3050909",
       "sourceLabel": "Attributed current coaching evidence",
       "verifiedAt": "2026-12-13"
+    },
+    "venue": {
+      "name": "Mustang Stadium",
+      "address": "2807 Mustang Drive, Ingleside, TX 78362",
+      "sourceUrl": "https://www.tdlr.texas.gov/TABS/Search/Print/TABS2020006816",
+      "sourceLabel": "State stadium improvement registration; district names Mustang Stadium",
+      "verifiedAt": "2026-12-14",
+      "note": "The 2019 state registration identifies the stadium site and plans to replace concessions and restrooms and remodel ticket and visitor facilities. The state listing marks the project closed, not a current spectator accessibility guarantee.",
+      "policyUrl": "https://www.inglesideisd.org/live-feed?page_no=5"
     }
   },
   "ingram-moore": {
@@ -453,7 +485,7 @@ const profiles: Record<string, FootballProgramEditorial> = {
       "The A+ Charter Schools network also includes A+ Academy Secondary, a distinct campus with its own football team. The Eagles' program must be tracked independently from the Knights. The school network's own school directory and the federal Inspired Vision campus entry provide a more reliable identity check than a shorthand Dallas team name.",
       "The available MaxPreps archive shows the program listed in TCAF in 2021, UIL 3A Division I District 7 in 2022 and 2023, and 3A Division II District 8 in 2024 and 2025. The 2026–28 UIL registry now places the Eagles in 3A Division II District 6. These are dated directory observations, not a claim to have established the exact date or administrative reason for every association change.",
       "The 2026 results available through MaxPreps include a 46–24 win over UME Preparatory Academy on September 18 and a Gateway Charter Academy entry marked as a forfeit. A forfeit notation is not an on-field scoring result. Other third-party feeds differ on the cumulative season record, so the guide reports these individual attributed events rather than declaring a complete district standing.",
-      "The official athletics page identifies an event-ticket option and a separate school resource page lists a clear-bag policy. At the research date the football schedule itself was marked as forthcoming. The third-party staff page lists more than one person as head coach, while its season history leaves that role blank for 2026. Confirm both the current coach and event venue through the campus; a published school address is not necessarily the football field."
+      "The official athletics page identifies an event-ticket option and a separate school resource page lists a clear-bag policy. At the research date the football schedule itself was marked as forthcoming. The third-party staff page lists more than one person as head coach, while its season history leaves that role blank for 2026. Confirm both the current coach and event venue through the campus; a published school address is not necessarily the football field. A useful distinction for visiting families is the shared A+ Charter Schools venue: the specialist stadium directory names both Inspired Vision and A+ Academy as home teams at Founders Stadium. The secondary school's published resources include a stadium clear-bag policy. Review that policy and confirm the individual fixture before travel, rather than assuming the Bruton Road campus is the football ground."
     ],
     "milestones": [
       {
@@ -507,10 +539,19 @@ const profiles: Record<string, FootballProgramEditorial> = {
         "answer": "The school athletics page currently lists football with a forthcoming schedule; confirm directly with the school."
       },
       {
-        "question": "Was the Gateway Charter result a played game?",
-        "answer": "The third-party schedule marks it as a forfeit, not a verified on-field score."
+        "question": "Where should Inspired Vision football spectators check stadium rules?",
+        "answer": "The secondary school's Resources & Policies page links its Founders Stadium clear-bag policy. Confirm the game location with athletics; the stadium is separate from the Bruton Road campus."
       }
-    ]
+    ],
+    "venue": {
+      "name": "Founders Stadium",
+      "address": "10327 Rylie Road, Dallas, TX 75217",
+      "sourceUrl": "https://texasbob.com/stadium/stadium.php?id=1032",
+      "sourceLabel": "TexasBob stadium listing (2023); school policy independently confirms venue name",
+      "verifiedAt": "2026-12-14",
+      "note": "The stadium directory identifies both Inspired Vision and A+ Academy as home teams, distinct from the Bruton Road school campus. The school publishes a clear-bag policy for athletic events at Founders Stadium. Confirm the actual game and current entrance instructions.",
+      "policyUrl": "https://ivsec.apluscharterschools.org/141479_2"
+    }
   }
 };
 
