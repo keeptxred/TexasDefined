@@ -20,6 +20,7 @@ export const texasCulturalRegionsExplainedArticle: Article = {
   },
   authorId: "a-marisol",
   publishedAt: "2026-08-13",
+  updatedAt: "2026-12-11",
   readingMinutes: 18,
   tags: [
     "texas cultural regions",
@@ -40,7 +41,7 @@ export const texasCulturalRegionsExplainedArticle: Article = {
   internalLinks: [
     { href: "https://thc.texas.gov/preserve/tourism-and-economic-development/texas-heritage-trails", label: "Texas Historical Commission: ten heritage tourism regions", description: "Official tourism framework, distinct from this guide's interpretive regions." },
     { href: "https://atlas.thc.texas.gov/Details/5255005534", label: "Panna Maria historical marker", description: "Official marker record documenting the Polish settlement founded in 1854." },
-    { href: "https://home.nps.gov/articles/000/san-antonio-missions-on-el-camino-real-de-los-tejas.htm", label: "National Park Service: missions and the royal road", description: "Historical evidence for San Antonio's connections across the Spanish borderlands." },
+    { href: "https://www.nps.gov/articles/000/san-antonio-missions-on-el-camino-real-de-los-tejas.htm", label: "National Park Service: missions and the royal road", description: "Historical evidence for San Antonio's connections across the Spanish borderlands." },
     { href: "https://www.thetexasfreedomcoloniesproject.com/atlas", label: "Texas Freedom Colonies Project Atlas", description: "Research map of historic African American settlements and community histories." },
     { href: "/things-unique-to-texas/culture-music", label: "Texas traditions and cultural icons", description: "Browse the verified 250-item collection for regional music, celebrations, foodways and everyday Texas traditions." },
     { href: "/article/texas-german-belt", label: "The German-Texan heritage landscape", description: "Follow primary historical sources through New Braunfels, Fredericksburg and smaller towns." },
