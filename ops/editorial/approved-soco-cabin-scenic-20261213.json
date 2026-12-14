@@ -37,7 +37,7 @@
         "Music helps explain why South Congress is more than a shopping destination. The Continental Club at 1315 South Congress grew out of the mid-century supper-club era and became a notable live music room. Its own account dates the opening to 1955, whereas the Handbook of Texas gives 1957; those dates should not be collapsed into an unsupported certainty. TexasDefined's separate Continental Club history explores the competing records. Today's shows are independent ticketed or cover-charge events, and the venue's ticket page specifies age restrictions and exceptions.",
         "For shopping, decide whether you want locally made goods, vintage finds or a specific brand before setting out. The district includes all of these categories, and it would be misleading to describe every business as independently owned or every item as made in Texas. Start with a few destinations from the official tourism district guide, then leave some unscheduled time for discovery. If your interest is an unusual gift, ask about the maker and provenance instead of assuming that Western styling establishes where something was produced.",
         "Meals can anchor a visit without forcing the entire party into the same pace. Choose one planned restaurant and an optional café stop rather than building a timetable around several separate food lines. Individual hours and menus change, and a busy festival weekend may make waiting more consequential than the walking distance. For visitors with children, a daytime outing works particularly well because window-shopping and public streets do not depend on the admission policies of nighttime venues.",
-        "The city places South Congress within a parking management district. Its current paid-parking page lists enforcement Monday through Saturday from 8 a.m. to midnight and describes payment by Park ATX app in this area. This does not mean every space is public or free at all other times: residential restrictions, loading zones, private lots and temporary controls have their own rules. Read the sign at the particular space. Budget for parking before selecting a restaurant, and do not leave a vehicle in a customer-only space while visiting elsewhere.",
+        "The city places South Congress within a parking management district. Its current paid-parking page lists enforcement Monday–Saturday from 8 a.m. to midnight, and Sunday from 1 p.m. to midnight. The city specifies Park ATX app payment in this area. This does not mean every space is public or free at all other times: residential restrictions, loading zones, private lots and temporary controls have their own rules. Read the sign at the particular space. Budget for parking before selecting a restaurant, and do not leave a vehicle in a customer-only space while visiting elsewhere.",
         "CapMetro provides another way to approach the corridor. Its published maps identify Route 1 and Rapid 801 as North Lamar/South Congress services. Use the actual trip planner and stop-closure page for a departure from your hotel or other starting point. A route number does not guarantee a convenient stop on a particular day, and a rapid service may have a different stop pattern from a local bus. If using transit for an evening performance, check the return trip before buying tickets.",
         "Accessibility is best evaluated one block and one business at a time. Sidewalks are exposed to heat, and changes in grade, crowded curb areas or older thresholds may matter for visitors using mobility equipment. A shorter out-and-back route with a confirmed accessible restaurant is often a better plan than crossing the entire district. Bring water in summer and use a shaded indoor break if needed. Do not stand in traffic for the view north; take photographs from lawful pedestrian space.",
         "For a waterfront outing, use the northern end of the commercial corridor as a connection toward Lady Bird Lake and the Congress Avenue Bridge. The seasonal bat viewing experience has its own timing, conditions and viewing guidance; it is not an all-day guaranteed show. For a civic-history day, cross toward the Capitol and set aside separate time for the state buildings. Both pairings explain the geography of Austin more effectively than racing from a restaurant to every downtown attraction.",
@@ -187,7 +187,7 @@
         },
         {
           "question": "What are the parking hours?",
-          "answer": "The city lists paid on-street hours Monday–Saturday, 8 a.m.–midnight; obey individual signs and private-lot rules.",
+          "answer": "City-listed paid street parking runs 8 a.m.–midnight Monday–Saturday and 1 p.m.–midnight Sunday. Follow the signs at your space.",
           "sourceUrl": "https://www.austintexas.gov/transportation-public-works/paid-parking"
         },
         {
@@ -227,12 +227,12 @@
         {
           "topic": "parking",
           "label": "Paid street parking",
-          "detail": "Monday–Saturday, 8 a.m.–midnight in the city-listed district; follow posted restrictions.",
+          "detail": "City-listed hours: Monday–Saturday 8 a.m.–midnight; Sunday 1 p.m.–midnight. Follow posted restrictions.",
           "sourceUrl": "https://www.austintexas.gov/transportation-public-works/paid-parking",
           "checkedAt": "2026-12-13"
         },
         {
-          "topic": "transport",
+          "topic": "transit",
           "label": "Transit",
           "detail": "Check CapMetro Route 1 and Rapid 801 for current stops.",
           "sourceUrl": "https://www.capmetro.org/ride/plan/schedmap?route=1",
@@ -244,8 +244,8 @@
         "assessment": {
           "recommendedVisit": "2 hours; longer with food or a concert",
           "physicalEffort": "Low to moderate",
-          "weatherExposure": "Outdoor walking with indoor stops",
-          "planningLevel": "Moderate on event weekends",
+          "weatherExposure": "Mixed indoor/outdoor",
+          "planningLevel": "Moderate",
           "familyFit": "Daytime shopping and food; check music venue age rules.",
           "firstTimeValue": "Roadside history, city geography and neighborhood culture in one walk."
         },
@@ -370,7 +370,7 @@
         "The village exists because the physical evidence of nineteenth-century North Texas was disappearing. During the 1950s preservation advocates from the Pioneer Texas Heritage Committee and Tarrant County Historical Society identified log houses worth saving. Six were moved and restored before the city museum opened to the public in 1966, according to the operator's history. That process means the collection is historic fabric assembled in a modern museum setting, not a single frontier town that has stood on this spot since the 1850s.",
         "The museum continued expanding after opening. The Foster house joined the collection in 1974, the Marine School in 2003 and the relocated Reynolds smokehouse restoration was finished in 2005. The operator's structure histories are the best way to distinguish a building's original construction period, relocation and later restoration. Consider those dates separately when examining timber, doors and room arrangements: an artifact may be genuine without every feature being in its original location or unchanged since construction.",
         "The Marine School connects the museum to the development of Fort Worth beyond the cabin period. The city's Mercado Plaza history describes the schoolhouse as an early public building associated with the Northside community. Set that beside domestic exhibits to compare how education was organized with how households spent the working day. The museum's furnishings and interpreters offer a different educational experience from simply reading a marker, but the survival of buildings is selective; not every community or household left the same material record.",
-        "At the Shaw gristmill, look for the relationship between the building, water power and processing grain. At the blacksmith shop, consider the maintenance work that made tools and equipment usable. At the log homes, compare the rooms in terms of light, storage, cooking and shared space. These are questions to take to the interpreters, not promises that a specific demonstration will run continuously. The museum describes its educational program as an interpretation of everyday life in the middle and later nineteenth century.",
+        "Start with the Foster House, the museum entrance: enslaved builders constructed it around 1853, and its parlor illustrates Victorian furnishing tastes. The Parker Cabin, built in the 1840s or 1850s, offers a contrast: two separate log rooms flank a passage that allows air to move through the house. At the Shaw Cabin, dating to about 1854, interpreters explain how grain milling supported households; the building served several other purposes before becoming a museum exhibit. The blacksmith shop was constructed at the village in the 1980s as an educational reconstruction. Compare the preserved homes with that later interpretive structure. Ask staff which historic-trade demonstrations are running rather than assuming all will be available.",
         "Household artifacts help show the difference between a modern appliance and a series of labor-intensive tasks. Heating, cooking, keeping clothing in repair and obtaining food competed for time and resources. Encourage children to choose one task and ask how it would have been accomplished without modern utilities. Avoid treating the word pioneer as a synonym for a single family experience; the wider history includes Indigenous communities, slavery, emancipation and differing patterns of land ownership. The museum's collection offers a particular lens, not a complete history of every Texan.",
         "The current admission page lists Tuesday through Saturday from 9:30 a.m. until 4 p.m., with final entry at 3 p.m. Through December 31, 2026, the published paid categories are $7 for ages 18–59, $6 for ages 4–17 and eligible discounted adults, and $5 per person for qualifying groups of at least ten paying together. Children under four are currently free. The operator announces a $1 rise in admission fees on January 1, 2027; verify the new schedule and any under-four policy directly rather than treating the old prices as evergreen.",
         "The closure calendar is particularly important this winter. It lists December 24–25 and December 31, 2026, January 1, 2027 and a longer January 14–February 1, 2027 closure. Do not assume an ordinary Tuesday–Saturday schedule overrides these dates. The museum FAQ contains a different weekday description within its photography guidance; for general admission, use the dedicated hours page and confirm with the museum if planning a Tuesday visit. School groups should use the separate group-program instructions.",
@@ -578,9 +578,9 @@
         "whyItMatters": "Visit Fort Worth’s municipal living-history museum: relocated nineteenth-century homes, a gristmill, blacksmith shop and schoolhouse, with admission, accessibility and closure guidance.",
         "assessment": {
           "recommendedVisit": "90 minutes to 2 hours",
-          "physicalEffort": "Moderate outdoor walking",
-          "weatherExposure": "Outdoor paths and historic interiors",
-          "planningLevel": "Check hours and closures",
+          "physicalEffort": "Moderate",
+          "weatherExposure": "Mixed indoor/outdoor",
+          "planningLevel": "Moderate",
           "familyFit": "Hands-on questions and interpreter-led learning; no guaranteed demonstrations.",
           "firstTimeValue": "Compare original structures and everyday work in one museum."
         },
@@ -702,7 +702,7 @@
       "updatedAt": "2026-12-13",
       "body": [
         "Scenic Drive offers a short, paved mountain-side outing above El Paso without committing to a backcountry hike. The most useful plan is to choose one designated overlook, stop only if there is a lawful available space, and treat the road itself as a connection rather than a parking lot. Visit El Paso describes access via Rim Road from Mesa Street or Alabama Street. Allow roughly 30–60 minutes including the stop as an editorial estimate, not a promised journey time.",
-        "The Texas Historical Commission marker at Murchison Park identifies Scenic Drive as a historical feature as well as a viewpoint. Its location near the southern Franklin Mountains gives an immediate introduction to the landscape that El Paso grew around. The route opened in the early twentieth century; its significance lies in making the high slopes accessible to the city's visitors and residents. A short drive here is not interchangeable with a highway crossing or a tour through a state park.",
+        "The Texas Historical Commission marker at Murchison Park traces the viewpoint idea back to 1881. In 1920, Mayor Charles Davis and the city council approved the road, and it was ready by October that year. The marker describes a 1.82-mile alignment climbing to 4,222 feet above sea level, roughly 500 feet higher than the Rio Grande. El Paso arranged improvements to the pavement and width in 1932; a Civilian Conservation Corps unit based at Fort Bliss worked on drainage culverts in 1934. Those changes show how an early automobile attraction became municipal infrastructure as well as a place to appreciate the Franklin Mountains.",
         "At a clear overlook, the built environment below makes the relationship between the mountains, the urban basin and the river corridor easier to understand. El Paso and Ciudad Juárez are distinct cities on different sides of the international boundary, yet from high ground the continuous urban geography is visible. The view is a useful starting point for understanding their shared borderland setting, not a substitute for visiting either city's museums or neighborhoods. Mountains and urban development both shape what can be seen.",
         "The city describes a Scenic Drive Linear Trail of 1.8 miles between Rim and Wheeling. The tourism office describes the scenic road as about two miles. These figures use different descriptions of the route, so do not infer an exact round-trip walking distance or an official hike distance from the tourism road length. Use the city's trail listing for the recreation segment and choose a turnaround point that suits your ability and available time.",
         "Murchison Park is the named marker and overlook location, not a separate large destination requiring a full afternoon. The real value is spending a few minutes orienting yourself to the panorama. Bring a map or compare the direction of the ridges and the urban area rather than attempting to identify every building from memory. On a hazy or windy day, the view can be less distinct. Do not guarantee visibility of a particular landmark or a clear sunset from a fixed calendar date.",
@@ -921,9 +921,9 @@
         "whyItMatters": "Plan El Paso’s mountain-side Scenic Drive and Murchison Park overlook: views of two cities, road access, Sunday car-free periods, weather and safe viewpoint planning.",
         "assessment": {
           "recommendedVisit": "30–60 minutes by car with a stop",
-          "physicalEffort": "Low by car; walking can be steep",
-          "weatherExposure": "Exposed mountain road and overlook",
-          "planningLevel": "Check closures and visibility",
+          "physicalEffort": "Low to moderate",
+          "weatherExposure": "Fully outdoors",
+          "planningLevel": "Moderate",
           "familyFit": "Short viewpoint outing; supervise children near road and walls.",
           "firstTimeValue": "See the urban and desert geography of two borderland cities."
         },
