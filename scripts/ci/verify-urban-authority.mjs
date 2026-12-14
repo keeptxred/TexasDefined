@@ -71,7 +71,7 @@ if(mode!=="static"){
      await page.locator("h1").first().waitFor();assert.equal(await page.locator('link[rel="canonical"]').getAttribute("href"),canonical);assert.ok(!/noindex/i.test(await page.locator('meta[name="robots"]').first().getAttribute("content").catch(()=>null)||""));assert.ok(!/noindex/i.test(response.headers()["x-robots-tag"]||""));
      const h1=await page.locator("h1").count();assert.equal(h1,1);
      
-     const main=page.locator("main").first();const text=await main.innerText();assert.ok(text.includes(r.visitorFacts[0].label));
+     const main=page.locator("main").first();await main.locator(`[aria-labelledby="${r.slug}-itineraries"]`).waitFor({state:"visible",timeout:30000});const text=await main.innerText();assert.ok(text.includes(r.visitorFacts[0].label));
      // Verify the editorial content itself on production, not just the shell or first fact card.
      const normalize=value=>value.normalize("NFKC").replace(/\s+/g," ").trim();
      const visible=normalize(text);
