@@ -6,6 +6,9 @@ const parse = (path, symbol) => JSON.parse(read(path).split(symbol + ': ')[1].re
 const city = parse('src/data/van-city-authority-profile.ts','vanCityAuthorityProfile');
 const museum = parse('src/data/van-area-oil-museum-authority.ts','vanAreaOilMuseumAuthority');
 const slug = 'van-area-oil-and-historical-museum';
+const plain = html=>html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi,' ').replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi,' ').replace(/<[^>]*>/g,' ').replace(/&amp;/g,'&').replace(/&nbsp;|&#160;|&#x0*a0;/gi,' ').replace(/\s+/g,' ');
+assert.match(plain('26 &nbsp;miles northwest of Tyler'), /26\s+miles/i);
+assert.match(plain('Monday&#160;&amp;&#xA0;Wednesday'), /Monday\s*&\s*Wednesday/i);
 const paths = ['/city/van','/destination/van-area-oil-and-historical-museum','/county/van-zandt'];
 const includes = (path, value) => assert.ok(read(path).includes(value), path + ' missing ' + value);
 assert.equal(city.population2020, 2664);
@@ -57,11 +60,10 @@ if (!process.argv.includes('--live')) process.exit(0);
 const origin = (process.env.PRODUCTION_ORIGIN || 'https://texasdefined.com').replace(/\/$/, '');
 const report = { reviewedAt: new Date().toISOString(), failures: [], observations: [] };
 const fetchText = async url => {
-  const response = await fetch(url, { signal: AbortSignal.timeout(25000), headers: {'user-agent':'TexasDefined source and canonical monitoring'} });
+  const response = await fetch(url, { signal: AbortSignal.timeout(25000), headers: {'user-agent':'TexasDefinedSourceMonitor/1.0 (+https://texasdefined.com/)'} });
   assert.equal(response.status,200, url+' HTTP '+response.status);
   return await response.text();
 };
-const plain = html=>html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi,' ').replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi,' ').replace(/<[^>]*>/g,' ').replace(/&amp;/g,'&').replace(/\s+/g,' ');
 const verify = async (label, checks) => {try { await checks(); report.observations.push(label); } catch(e) { report.failures.push(label+': '+e.message); }};
 await Promise.all([
   verify('City visitor sources',async()=>{const t=plain(await fetchText('https://www.vantx.gov/')); assert.match(t,/72 miles/i); assert.match(t,/26\s+miles/i);}),
