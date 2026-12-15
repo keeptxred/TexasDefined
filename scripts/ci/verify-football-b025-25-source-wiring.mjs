@@ -1,4 +1,4 @@
-import {isBatch026Assigned,isBatch026SourceImplemented,batch026AssignmentView,batch026PreAssignmentView} from './football-b026-source-state.mjs';
+import {isBatch026Assigned,isBatch026SourceImplemented,certifiedBatch026,batch026SourceView,batch026AssignmentView,batch026PreAssignmentView} from './football-b026-source-state.mjs';
 import assert from 'node:assert/strict';
 import {assertHistoricalEligibility} from './football-google-eligibility-policy.mjs';
 import {readFileSync} from 'node:fs';
@@ -6,7 +6,9 @@ import {B025_SLUGS,isBatch025SourceImplemented,isBatch025Assigned,certifiedBatch
 import {certifiedBatch024} from './football-b024-source-state.mjs';
 import {validateLedger} from '../data/check-football-authority-official-sources.mjs';
 const read=p=>readFileSync(new URL('../../'+p,import.meta.url),'utf8');
-const currentReg=JSON.parse(read('docs/football-authority/REGISTRY.json'));
+const rawCurrentReg=JSON.parse(read('docs/football-authority/REGISTRY.json'));
+if(rawCurrentReg.batch.number===26)assert.ok(isBatch026Assigned(rawCurrentReg)||isBatch026SourceImplemented(rawCurrentReg)||certifiedBatch026(rawCurrentReg),'Reject malformed Batch026 state');
+const currentReg=batch026SourceView(rawCurrentReg);
 const rawReg=batch026PreAssignmentView(currentReg);
 if(currentReg.batch.number===26){
  assert.ok(isBatch026Assigned(batch026AssignmentView(currentReg)),'Exact Batch026 assignment or source-only implementation; never infer certification');

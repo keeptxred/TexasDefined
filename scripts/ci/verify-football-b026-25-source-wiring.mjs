@@ -1,10 +1,17 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {B026_SLUGS,B026_ORIGINAL_GOOGLE_ELIGIBLE,B026_ORIGINAL_GOOGLE_STAGED,isBatch026SourceImplemented,isBatch026Assigned,batch026AssignmentView,batch026PreAssignmentView} from './football-b026-source-state.mjs';
+import {B026_SLUGS,B026_ORIGINAL_GOOGLE_ELIGIBLE,B026_ORIGINAL_GOOGLE_STAGED,isBatch026SourceImplemented,certifiedBatch026,batch026SourceView,isBatch026Assigned,batch026AssignmentView,batch026PreAssignmentView} from './football-b026-source-state.mjs';
 import {certifiedBatch025} from './football-b025-source-state.mjs';
 import {validateLedger} from '../data/check-football-authority-official-sources.mjs';
 const read=p=>readFileSync(new URL('../../'+p,import.meta.url),'utf8');
-const reg=JSON.parse(read('docs/football-authority/REGISTRY.json'));
+const rawReg=JSON.parse(read('docs/football-authority/REGISTRY.json'));
+assert.ok(isBatch026SourceImplemented(rawReg)||certifiedBatch026(rawReg),'Exact source-only state or independently verified signed certificate');
+if(certifiedBatch026(rawReg)){
+  for(const mutate of [r=>{r.schoolRecords.find(x=>x.batch===26).status='IMPLEMENTED'},r=>{r.schoolRecords.find(x=>x.batch===26).actualProductionVerified=false},r=>{r.schoolRecords.find(x=>x.batch===26).technicalBrowserRun=1},r=>{r.batch.slugs[0]=r.batch.slugs[1]},r=>{r.counts.VERIFIED=629},r=>{r.schoolRecords.find(x=>x.batch===26).schoolPhotoReuseRightsAccepted=true},r=>{r.batch.technicalAcceptance.independentZipSha256Matches=false},r=>{r.batch.technicalAcceptance.artifactSha256='0'.repeat(64)},r=>{r.batch.technicalAcceptance.googleSitemapEligible=18},r=>{r.batch.technicalAcceptance.editorialSourceAuditPassed=false},r=>{r.completedBatches.find(x=>x.number===26).technicalAcceptance.independentPngDecodes=74}]){
+    const bad=structuredClone(rawReg);mutate(bad);assert.equal(certifiedBatch026(bad),false);assert.equal(batch026PreAssignmentView(bad),bad);
+  }
+}
+const reg=batch026SourceView(rawReg);
 assert.ok(isBatch026SourceImplemented(reg),'Exact 25 source-only records');
 assert.ok(isBatch026Assigned(batch026AssignmentView(reg)),'Exact original assigned roster preserved');
 assert.ok(certifiedBatch025(batch026PreAssignmentView(reg)),'Preserve all 605 historical certificates');
