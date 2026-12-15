@@ -175,6 +175,7 @@ export function ArticleBody({ blocks, entities = [], insertBeforeIndex, insertBe
           if (block.text.endsWith("?") && (
             (articleSlug === "chip-and-joanna-gaines-magnolia-waco" && blocks.slice(0, index).some(item => item.type === "heading" && item.text === "Frequently asked questions about Chip and Joanna Gaines"))
             || (articleSlug === "texas-high-school-football-playoffs-explained" && blocks.slice(0, index).some(item => item.type === "heading" && item.text === "Frequently asked questions"))
+            || (articleSlug === "texas-first-year-acreage" && blocks.slice(0, index).some(item => item.type === "heading" && item.text === "Frequently asked questions"))
             || (articleSlug === "east-texas-fall-colors" && blocks.slice(0, index).some(item => item.type === "heading" && item.text === "Frequently asked questions"))
             || (articleSlug === "hill-country-fall-colors" && blocks.slice(0, index).some(item => item.type === "heading" && item.text === "Frequently asked questions"))
             || (articleSlug === "moving-to-el-paso-guide" && blocks.slice(0, index).some(item => item.type === "heading" && item.text === "Frequently asked questions about moving to El Paso"))

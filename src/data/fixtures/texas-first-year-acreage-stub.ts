@@ -1,5 +1,11 @@
 import type { Article } from "../types";
 
+// A substantive, same-day editorial revision; the version distinguishes it for edge XML.
+export const ACREAGE_EDITORIAL_REVISION = "2026-12-15-v2";
+export const acreageSearchMetadata = {
+  title: "Texas Acreage: Tractor vs. Mini Skid Steer",
+  description: "Choose equipment for Texas acreage: compare tractors, mini skid steers and contractors for brush, fences and gravel drives, plus rent-versus-buy costs.",
+};
 export const texasFirstYearAcreageStub: Article = {
   id: "evergreen-texas-first-year-acreage",
   brandId: "texasdefined",
@@ -16,7 +22,8 @@ export const texasFirstYearAcreageStub: Article = {
   },
   authorId: "braden-chupp",
   publishedAt: "2026-12-15",
-  readingMinutes: 10,
+  updatedAt: "2026-12-15",
+  readingMinutes: 12,
   readingTimeVerified: true,
   tags: ["Texas acreage", "land ownership", "compact equipment", "brush clearing", "gravel driveways", "rural property"],
   featured: false,

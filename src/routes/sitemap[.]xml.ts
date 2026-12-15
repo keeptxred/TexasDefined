@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 
 import { texasDefinedBrand } from "@/brand/texasdefined";
+import { ACREAGE_EDITORIAL_REVISION } from "@/data/fixtures/texas-first-year-acreage-stub";
 import outdoorAdmission from "@/data/outdoor-guide-admission.json";
 import { CAMPING_OPERATIONAL_ALERTS } from "@/data/camping/official-alerts.generated";
 import { TEXAS_DEER_AUTHORITY_TOPIC } from "@/data/hunting/authority-deer";
@@ -63,6 +64,8 @@ function primarySitemapCacheRequest(request: Request): Request {
   cacheUrl.searchParams.set("linden-music-editorial-lastmod", "2026-11-24");
   cacheUrl.searchParams.set("outdoor-guides-editorial-lastmod", [OUTDOOR_GUIDES_LASTMOD, MTB_GUIDE_LASTMOD, STARGAZING_GUIDE_LASTMOD, outdoorAdmission.huntsville.adult, outdoorAdmission.rayRoberts.adult, outdoorAdmission.caprock.adult].join(":"));
   cacheUrl.searchParams.set("food-brand-editorial-lastmod", [FOOD_BRAND_LASTMOD, BRAND_ORIGINS_LASTMOD, MADE_IN_TEXAS_LASTMOD].join(":"));
+  // Supersede XML cached before the acreage article and its material same-day revision.
+  cacheUrl.searchParams.set("texas-acreage-editorial", ACREAGE_EDITORIAL_REVISION);
   cacheUrl.hash = "";
   return new Request(cacheUrl.toString(), { method: "GET" });
 }
