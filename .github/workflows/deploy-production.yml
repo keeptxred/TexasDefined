@@ -1850,7 +1850,7 @@ jobs:
               console.log("ACREAGE_LIGHTHOUSE "+JSON.stringify({device,finalUrl:x.finalDisplayedUrl,error:x.runtimeError||null,scores:Object.fromEntries(Object.entries(x.categories||{}).map(([k,v])=>[k,v.score])),lcp:a["largest-contentful-paint"]?.numericValue,cls:a["cumulative-layout-shift"]?.numericValue,tbt:a["total-blocking-time"]?.numericValue,failures:Object.values(a).filter(v=>v.score!==null&&v.score<1&&v.scoreDisplayMode==="binary").map(v=>({id:v.id,title:v.title,items:v.details?.items?.slice(0,3)}))}));
               if(x.runtimeError||!x.categories?.performance||!(x.categories?.accessibility?.score>=0.9)||!(x.categories?.seo?.score>=0.9))process.exitCode=1;
             }
-            NODE
+          NODE
           else
             decision=$?
             if [[ "$decision" == '10' ]]; then echo 'Acreage article unchanged; skip scoped browser acceptance.'; exit 0; fi

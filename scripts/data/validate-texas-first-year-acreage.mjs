@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import crypto from "node:crypto";
+import { spawnSync } from "node:child_process";
 const read = (name) => fs.readFileSync(name, "utf8");
 const body = read("src/data/fixtures/texas-first-year-acreage.ts");
 const stub = read("src/data/fixtures/texas-first-year-acreage-stub.ts");
@@ -61,4 +62,8 @@ assert.match(workflow, /p\.changedFiles\.some\(x=>.*texas-first-year-acreage/);
 assert.match(workflow, /node scripts\/ci\/verify-acreage-authority-live\.mjs/);
 assert.match(workflow, /lighthouse@13\.6\.0/);
 assert.match(workflow, /only-categories=performance,accessibility,best-practices,seo/);
+const acceptanceBlock = workflow.split("      - name: Verify revised Texas acreage article and mobile accessibility")[1].split("      - name: Preserve Texas acreage rendered and Lighthouse evidence")[0];
+const bashBody = acceptanceBlock.split("        run: |\n")[1].split("\n").map(line => line.slice(10)).join("\n");
+const bashCheck = spawnSync("bash", ["-n"], { input: bashBody, encoding: "utf8" });
+assert.equal(bashCheck.status, 0, bashCheck.stderr);
 console.log("Texas first-year acreage: source trail, original photo identities, practical examples, verified contributor schema, qualified commercial link, contextual and reciprocal links protected.");
