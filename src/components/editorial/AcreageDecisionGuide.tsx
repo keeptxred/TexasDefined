@@ -6,12 +6,12 @@ const options = [
 ] as const;
 
 export function AcreageDecisionGuide() {
-  return <section aria-labelledby="acreage-decision-title" className="my-9 rounded-xl border border-border bg-surface p-4 sm:p-6">
+  return <section aria-labelledby="acreage-decision-title" style={{ marginBlock: "2.25rem" }} className="rounded-xl border border-border bg-surface p-4 sm:p-6">
     <h2 id="acreage-decision-title" className="font-display text-2xl font-semibold leading-tight">Which machine fits your Texas acreage?</h2>
     <p className="mt-3 text-base leading-7 text-foreground">Choose a mini loader for confined recurring work, a tractor for open-ground maintenance, or hire a qualified contractor when the work is hazardous, specialized or infrequent. Match the job—not just the acreage—to the machine.</p>
-    <table className="my-5 w-full table-fixed border-collapse text-left text-sm leading-6">
+    <table style={{ marginBlock: "1.25rem" }} className="w-full table-fixed border-collapse text-left text-sm leading-6">
       <caption className="sr-only">Equipment options by common acreage jobs and important limitations</caption>
-      <thead><tr className="border-b border-border"><th scope="col" className="w-[34%] py-2 pr-2 align-top">Equipment choice</th><th scope="col" className="py-2 align-top">Best fit and limitations</th></tr></thead>
+      <thead><tr className="border-b border-border"><th scope="col" style={{ width: "34%" }} className="py-2 pr-2 align-top">Equipment choice</th><th scope="col" className="py-2 align-top">Best fit and limitations</th></tr></thead>
       <tbody>{options.map(option => <tr key={option.name} className="border-b border-border"><th scope="row" className="break-words py-3 pr-2 align-top font-semibold">{option.name}</th><td className="break-words py-3 align-top">{option.best}<span className="mt-1 block text-muted-foreground">{option.limit}</span></td></tr>)}</tbody>
     </table>
     <p className="text-sm leading-6 text-muted-foreground">Planning comparison, not model-specific operating advice. Follow approved machine and attachment manuals, and use trained operators.</p>

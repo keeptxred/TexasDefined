@@ -512,8 +512,9 @@ export const Route = createFileRoute("/article/$slug")({
 
     return {
       meta: buildMeta(texasDefinedBrand, {
-        title: article.slug === "texas-first-year-acreage" ? acreageSearchMetadata.title : article.title,
-        description: article.slug === "texas-first-year-acreage" ? acreageSearchMetadata.description : article.dek,
+        title: article.title,
+        description: article.dek,
+        ...(article.slug === "texas-first-year-acreage" ? acreageSearchMetadata : {}),
         type: "article",
         canonicalPath,
         image: railroadHero?.src ?? article.hero.src,
