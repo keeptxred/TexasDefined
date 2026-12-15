@@ -24,6 +24,8 @@ import { articleQuery, articlesQuery, authorsQuery, categoriesQuery } from "@/da
 import { getDestinationsBySlugs } from "@/data/destination-collections.functions";
 import type { loadTexasKnowledgeGraph } from "@/data/knowledge-graph";
 import { canonicalEntityPath } from "@/data/knowledge-graph/relationships";
+import { AcreageDecisionGuide } from "@/components/editorial/AcreageDecisionGuide";
+import { acreageSearchMetadata } from "@/data/fixtures/texas-first-year-acreage-stub";
 import { acreageSectionReferences } from "@/data/acreage-section-references";
 import { authorEntityFragment, guestContributorById, guestContributorSchema } from "@/data/guest-contributors";
 import { localArticleAuthoritySources } from "@/data/local-article-authority-sources";
@@ -301,7 +303,7 @@ export const Route = createFileRoute("/article/$slug")({
       // This guide has explicit, reviewed editorial links. A statewide alias scan
       // misidentifies the town of Rusk as Rusk County and the city of Austin
       // as Austin County; avoid that scan and curate its structured entities.
-      article.slug === "texas-state-railroad-rusk-palestine-history-guide"
+      (article.slug === "texas-state-railroad-rusk-palestine-history-guide" || article.slug === "texas-first-year-acreage")
         ? Promise.resolve([])
         : import("@/data/knowledge-graph").then(({ loadTexasKnowledgeGraph }) => loadTexasKnowledgeGraph()),
     ]);
@@ -445,6 +447,20 @@ export const Route = createFileRoute("/article/$slug")({
           { "@type": "Place", name: "Piney Woods", url: `${siteUrl}/explore/region/piney-woods` },
           { "@type": "GovernmentOrganization", name: "Texas Parks and Wildlife Department", url: "https://tpwd.texas.gov/" },
         ],
+      } : article.slug === "texas-first-year-acreage" ? {
+        // Exact article subjects, not ambiguous geography/animal/ordinary-word aliases.
+        about: [
+          { "@type": "Thing", name: "Texas rural acreage ownership" },
+          { "@type": "Thing", name: "Compact utility loaders and mini skid steers" },
+          { "@type": "Thing", name: "Compact tractors" },
+          { "@type": "Thing", name: "Brush, driveway and fence maintenance" },
+        ],
+        mentions: [
+          { "@type": "Organization", name: "Texas A&M AgriLife Extension", url: "https://agrilifeextension.tamu.edu/" },
+          { "@type": "GovernmentOrganization", name: "Texas Parks and Wildlife Department", url: "https://tpwd.texas.gov/" },
+          { "@type": "GovernmentOrganization", name: "Railroad Commission of Texas", url: "https://www.rrc.texas.gov/" },
+          { "@type": "GovernmentOrganization", name: "USDA Natural Resources Conservation Service", url: "https://www.nrcs.usda.gov/" },
+        ],
       } : {
         about: mentions.slice(0, 8).map((entity) => ({ "@id": `${siteUrl}${canonicalEntityPath(entity)}#entity` })),
         mentions: mentions.map((entity) => ({ "@type": schemaTypeForEntityKind(entity.kind), "@id": `${siteUrl}${canonicalEntityPath(entity)}#entity`, name: entity.name, url: `${siteUrl}${canonicalEntityPath(entity)}` })),
@@ -498,6 +514,7 @@ export const Route = createFileRoute("/article/$slug")({
       meta: buildMeta(texasDefinedBrand, {
         title: article.title,
         description: article.dek,
+        ...(article.slug === "texas-first-year-acreage" ? acreageSearchMetadata : {}),
         type: "article",
         canonicalPath,
         image: railroadHero?.src ?? article.hero.src,
@@ -696,7 +713,7 @@ function ArticlePage() {
             insertBefore={footballTravelOffer} />
         ) : article.slug === "blue-bell-ice-cream-brenham-texas-history" ? (
           <ArticleBody blocks={article.body} entities={graph} sectionReferences={BLUE_BELL_SECTION_REFERENCES} />
-         ) : article.slug === "texas-first-year-acreage" ? <ArticleBody blocks={article.body} entities={graph} sectionReferences={acreageSectionReferences} sectionReferenceLabel="References and related guidance" /> : article.slug === "nacogdoches-san-augustine-historic-road-trip" ? <ArticleBody blocks={article.body} entities={graph} sectionReferences={SAN_AUGUSTINE_ROAD_TRIP_REFERENCES} /> : <ArticleBody blocks={article.body} entities={graph} />}
+         ) : article.slug === "texas-first-year-acreage" ? <ArticleBody blocks={article.body} entities={graph} insertBeforeIndex={article.body.findIndex((block) => block.type === "heading" && block.text === "Start with the jobs, not the machine")} insertBefore={<AcreageDecisionGuide />} sectionReferences={acreageSectionReferences} sectionReferenceLabel="References and related guidance" /> : article.slug === "nacogdoches-san-augustine-historic-road-trip" ? <ArticleBody blocks={article.body} entities={graph} sectionReferences={SAN_AUGUSTINE_ROAD_TRIP_REFERENCES} /> : <ArticleBody blocks={article.body} entities={graph} />}
       </div>
       {article.slug === "fredericksburg-texas-wineries-things-to-do-guide" ? (
         <Suspense fallback={<section className="my-10 border-t border-border pt-8" aria-label="Loading wine-country comparison and trip tools" />}>

@@ -852,6 +852,7 @@ jobs:
             https://texasdefined.com/event/polar-express-palestine
             https://texasdefined.com/article/texas-railroads-town-growth-explained
             https://texasdefined.com/article/texas-historic-travel-transportation-guide
+            https://texasdefined.com/article/texas-first-year-acreage
             https://texasdefined.com/sitemap.xml
             https://texasdefined.com/events/christmas-events
             https://texasdefined.com/events
@@ -1819,6 +1820,49 @@ jobs:
         with:
           name: texas-food-brand-live-${{ github.run_id }}
           path: .artifacts/texas-food-brand-live/
+          if-no-files-found: ignore
+          retention-days: 14
+
+      # One article, only when its content or verifier materially changes.
+      # Required by the acreage-specific owner audit; never run a site-wide browser crawl.
+      - name: Verify revised Texas acreage article and mobile accessibility
+        id: live_acreage_authority
+        if: ${{ always() && steps.cloudflare.outcome == 'success' && steps.live_direct_health.outcome == 'success' && steps.live_canonical_health.outcome == 'success' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if node --input-type=module -e 'import fs from "node:fs"; const p=JSON.parse(fs.readFileSync(".artifacts/production-change-plan.json","utf8")); process.exit(p.changedFiles.some(x=>/^(src\/data\/fixtures\/texas-first-year-acreage(-stub)?\.ts|src\/data\/acreage-section-references\.ts|src\/components\/editorial\/AcreageDecisionGuide\.tsx|scripts\/ci\/verify-acreage-authority-live\.mjs)$/.test(x))?0:10)'; then
+            export CHROME_BIN="$(command -v google-chrome || command -v chromium || command -v chromium-browser)"
+            test -n "$CHROME_BIN"
+            npm install --prefix /tmp/texasdefined-acreage-qa --no-save --no-package-lock --ignore-scripts playwright-core@1.56.1 lighthouse@13.6.0
+            node scripts/ci/verify-acreage-authority-live.mjs
+            export CHROME_PATH="$CHROME_BIN"
+            for device in mobile desktop; do
+              args=()
+              if [[ "$device" == desktop ]]; then args+=(--preset=desktop); fi
+              timeout 120s node /tmp/texasdefined-acreage-qa/node_modules/lighthouse/cli/index.js "https://texasdefined.com/article/texas-first-year-acreage" --quiet --output=json --output-path=".artifacts/texas-acreage-authority/lighthouse-$device.json" --only-categories=performance,accessibility,best-practices,seo --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage" "${args[@]}"
+            done
+            node --input-type=module - <<'NODE'
+            import fs from "node:fs";
+            for(const device of ["mobile","desktop"]){
+              const x=JSON.parse(fs.readFileSync(".artifacts/texas-acreage-authority/lighthouse-"+device+".json","utf8"));
+              const a=x.audits||{};
+              console.log("ACREAGE_LIGHTHOUSE "+JSON.stringify({device,finalUrl:x.finalDisplayedUrl,error:x.runtimeError||null,scores:Object.fromEntries(Object.entries(x.categories||{}).map(([k,v])=>[k,v.score])),lcp:a["largest-contentful-paint"]?.numericValue,cls:a["cumulative-layout-shift"]?.numericValue,tbt:a["total-blocking-time"]?.numericValue,failures:Object.values(a).filter(v=>v.score!==null&&v.score<1&&v.scoreDisplayMode==="binary").map(v=>({id:v.id,title:v.title,items:v.details?.items?.slice(0,3)}))}));
+              if(x.runtimeError||!x.categories?.performance||!(x.categories?.accessibility?.score>=0.9)||!(x.categories?.seo?.score>=0.9))process.exitCode=1;
+            }
+          NODE
+          else
+            decision=$?
+            if [[ "$decision" == '10' ]]; then echo 'Acreage article unchanged; skip scoped browser acceptance.'; exit 0; fi
+            exit "$decision"
+          fi
+
+      - name: Preserve Texas acreage rendered and Lighthouse evidence
+        if: ${{ always() && steps.live_acreage_authority.outcome != 'skipped' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: texas-acreage-authority-live-${{ github.run_id }}
+          path: .artifacts/texas-acreage-authority/
           if-no-files-found: ignore
           retention-days: 14
 
