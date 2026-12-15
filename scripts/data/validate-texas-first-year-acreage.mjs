@@ -1,0 +1,37 @@
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import crypto from "node:crypto";
+const read = (name) => fs.readFileSync(name, "utf8");
+const body = read("src/data/fixtures/texas-first-year-acreage.ts");
+const stub = read("src/data/fixtures/texas-first-year-acreage-stub.ts");
+const refs = read("src/data/acreage-section-references.ts");
+const guest = read("src/data/guest-contributors.ts");
+const route = read("src/routes/article.$slug.tsx");
+const profile = read("src/routes/authors.$author.tsx");
+assert.match(stub, /authorId: "braden-chupp"/);
+assert.match(stub, /width: 1800,\s*height: 874/);
+assert.match(guest, /"@type": "Person"/);
+assert.match(guest, /affiliation: \{ "@type": "Organization", name: author.company/);
+assert.match(route, /guestContributorSchema\(author.id, authorUrl\) \?\?/);
+assert.match(profile, /guestContributorSchema\(loaderData.author.id, url\) \?\?/);
+assert.match(route, /href=\{guest.commercialUrl\}[^>]*rel="nofollow noopener noreferrer"/);
+assert.match(route, /sectionReferences=\{acreageSectionReferences\}/);
+assert.match(body, /commercial interest|employer sells equipment/);
+assert.match(body, /two business days before digging/);
+assert.match(body, /private.*line/i);
+assert.match(body, /about 13 working days/);
+assert.match(body, /hypothetical amounts/);
+assert.match(body, /3,390 pounds/);
+assert.match(body, /8,423 pounds/);
+assert.ok((body.match(/url: "https:\/\//g) ?? []).length >= 12);
+assert.ok((body.match(/href: "\//g) ?? []).length >= 5);
+assert.ok((refs.match(/url: "\//g) ?? []).length >= 4);
+assert.match(read("src/data/fixtures/lazy-evergreen.ts"), /texasFirstYearAcreageStub.slug/);
+for (const f of ["buying-land-in-texas-guide", "texas-ecoregions-habitats-guide"]) assert.ok(read(`src/data/fixtures/${f}.ts`).includes('href: "/article/texas-first-year-acreage"'));
+const rights = read("docs/image-rights/texas-first-year-acreage-2026-12-15.md");
+for (const f of ["auger-bits", "brush-cutter", "grapple-bucket"]) {
+  const bytes = fs.readFileSync(`public/images/editorial/texas-first-year-acreage/${f}.webp`);
+  assert.equal(bytes.toString("utf8", 8, 12), "WEBP");
+  assert.ok(rights.includes(crypto.createHash("sha256").update(bytes).digest("hex")));
+}
+console.log("Texas first-year acreage: source trail, original photo identities, practical examples, verified contributor schema, qualified commercial link, contextual and reciprocal links protected.");

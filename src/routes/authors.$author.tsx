@@ -1,5 +1,6 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 
+import { authorEntityFragment, guestContributorById, guestContributorSchema } from "@/data/guest-contributors";
 import { texasDefinedBrand } from "@/brand/texasdefined";
 import { ArticleCard } from "@/components/editorial/ArticleCard";
 import { Section, SectionHeader } from "@/components/editorial/SectionHeader";
@@ -65,10 +66,10 @@ export const Route = createFileRoute("/authors/$author")({
             description,
             inLanguage: texasDefinedBrand.identity.locale,
             isPartOf: { "@id": `${siteUrl}/#website` },
-            mainEntity: { "@id": `${url}#desk` },
+            mainEntity: { "@id": `${url}#${authorEntityFragment(loaderData.author.id)}` },
             breadcrumb: { "@id": `${url}#breadcrumbs` },
           },
-          {
+          guestContributorSchema(loaderData.author.id, url) ?? {
             "@type": "Organization",
             "@id": `${url}#desk`,
             name: loaderData.author.name,
@@ -112,15 +113,16 @@ export const Route = createFileRoute("/authors/$author")({
 
 function AuthorPage() {
   const { author, articles } = Route.useLoaderData();
+  const guest = guestContributorById(author.id);
   return <>
     <section className="border-b border-border bg-surface">
       <Container className="py-16 sm:py-24">
         <nav aria-label="Breadcrumb" className="text-[0.72rem] uppercase tracking-[0.14em] text-muted-foreground"><ol className="flex flex-wrap items-center gap-2"><li><Link to="/" className="hover:text-foreground">Front page</Link></li><li aria-hidden>·</li><li><Link to="/about" className="hover:text-foreground">About</Link></li><li aria-hidden>·</li><li aria-current="page" className="text-foreground">{author.name}</li></ol></nav>
-        <p className="eyebrow mt-9 text-primary">Texas Defined editorial desk</p>
+        <p className="eyebrow mt-9 text-primary">{guest ? "Independent guest contributor" : "Texas Defined editorial desk"}</p>
         <h1 className="mt-4 font-display text-5xl leading-[0.98] sm:text-7xl">{author.name}</h1>
         <p className="eyebrow mt-5 text-muted-foreground">{author.role}</p>
         <p className="mt-6 max-w-2xl text-lg leading-8 text-muted-foreground">{author.bio}</p>
-        <p className="mt-6 max-w-2xl text-sm leading-7 text-muted-foreground">This is an institutional Texas Defined byline, not a fictional individual. It identifies the editorial desk responsible for the published work. Read the <Link to="/editorial-policy" className="border-b border-primary text-primary">Editorial Policy</Link> for centralized sourcing, review, AI-assisted-workflow, independence, and correction standards. These are not repeated on every article.</p>
+        <p className="mt-6 max-w-2xl text-sm leading-7 text-muted-foreground">{guest ? "This contributor works for an outside commercial business. Texas Defined retains editorial control; no paid placement is implied." : "This is an institutional Texas Defined byline, not a fictional individual. It identifies the editorial desk responsible for the published work."} Read the <Link to="/editorial-policy" className="border-b border-primary text-primary">Editorial Policy</Link> for centralized sourcing, review, AI-assisted-workflow, independence, and correction standards. These are not repeated on every article.</p>
       </Container>
     </section>
 
@@ -134,8 +136,8 @@ function AuthorPage() {
     </Section> : null}
     <Section>
       <Container>
-        <SectionHeader eyebrow="Editorial archive" title={author.id === "a-hollis" ? "More articles from this editorial desk" : `Stories from ${author.name}`} description={author.id === "a-hollis" ? `${articles.length.toLocaleString("en-US")} additional published ${articles.length === 1 ? "article" : "articles"} in the main story archive. The ten research guides are listed above.` : `${articles.length.toLocaleString("en-US")} published ${articles.length === 1 ? "story" : "stories"} currently carry this desk byline.`} />
-        {articles.length > 0 ? <ul className="mt-10 grid gap-10 sm:grid-cols-2 lg:grid-cols-3">{articles.map((article) => <li key={article.id}><ArticleCard article={article} /></li>)}</ul> : <p className="mt-8 max-w-xl text-sm leading-7 text-muted-foreground">{author.id === "a-hollis" ? "No additional articles are currently attached to this desk in the main publishing archive; the music history guides above remain available." : "No published stories are currently attached to this editorial desk."}</p>}
+        <SectionHeader eyebrow="Editorial archive" title={author.id === "a-hollis" ? "More articles from this editorial desk" : `Stories from ${author.name}`} description={author.id === "a-hollis" ? `${articles.length.toLocaleString("en-US")} additional published ${articles.length === 1 ? "article" : "articles"} in the main story archive. The ten research guides are listed above.` : `${articles.length.toLocaleString("en-US")} published ${articles.length === 1 ? "story" : "stories"} currently carry this ${guest ? "contributor" : "desk"} byline.`} />
+        {articles.length > 0 ? <ul className="mt-10 grid gap-10 sm:grid-cols-2 lg:grid-cols-3">{articles.map((article) => <li key={article.id}><ArticleCard article={article} /></li>)}</ul> : <p className="mt-8 max-w-xl text-sm leading-7 text-muted-foreground">{author.id === "a-hollis" ? "No additional articles are currently attached to this desk in the main publishing archive; the music history guides above remain available." : guest ? "No published stories are currently attached to this contributor." : "No published stories are currently attached to this editorial desk."}</p>}
       </Container>
     </Section>
   </>;

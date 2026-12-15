@@ -8,6 +8,7 @@ import freezeHero from "@/assets/generated/texas-freeze-prep.jpg";
 import specialDistrictsHero from "@/assets/generated/texas-special-districts.jpg";
 
 import type { Article } from "../types";
+import { texasFirstYearAcreageStub } from "./texas-first-year-acreage-stub";
 import { buyingLandInTexasGuideStub } from "./buying-land-in-texas-guide-stub";
 import { texasCulturalRegionsExplainedStub } from "./texas-cultural-regions-explained-stub";
 import {
@@ -138,7 +139,7 @@ const mudsPidsHoasSpecialDistrictsStub: Article = {
 };
 
 export const lazyEvergreenArticleStubs: Article[] = [
-  ...texasThanksgivingArticleStubs, buyingLandInTexasGuideStub, texasFarmToMarketRoadsExplainedStub, texasRoadTripRulesStub, texasWildflowersGuideStub, texasTreesGuideStub,
+  ...texasThanksgivingArticleStubs, texasFirstYearAcreageStub, buyingLandInTexasGuideStub, texasFarmToMarketRoadsExplainedStub, texasRoadTripRulesStub, texasWildflowersGuideStub, texasTreesGuideStub,
   texasWildlifeGuideStub, texasCulturalRegionsExplainedStub, texasHomeArchitectureRegionsStub, texasHurricanePreparationStub,
   texasRoofsHailWindHeatStub, texasSchoolDistrictsExplainedStub, chooseElectricityPlanTexasStub, texasRiversExplainedStub,
   texasLakesReservoirsExplainedStub, texasHillCountryStub, texasTownCulturalRootsStub, texasCourthousesTownSquareStub,
@@ -196,6 +197,7 @@ export async function loadLazyEvergreenArticle(brandId: string, slug: string): P
     return texasThanksgivingArticles.find((article) => article.slug === slug) ?? null;
   }
 
+  if (slug === texasFirstYearAcreageStub.slug) { const { texasFirstYearAcreageArticle } = await import("./texas-first-year-acreage"); return texasFirstYearAcreageArticle; }
   if (slug === buyingLandInTexasGuideStub.slug) { const { buyingLandInTexasGuideArticle } = await import("./buying-land-in-texas-guide"); return addSourceLinks(buyingLandInTexasGuideArticle, buyingLandOfficialLinks); }
   if (slug === texasFarmToMarketRoadsExplainedStub.slug) { const { texasFarmToMarketRoadsExplainedArticle } = await import("./texas-farm-to-market-roads-explained"); return texasFarmToMarketRoadsExplainedArticle; }
   if (slug === texasRoadTripRulesStub.slug) { const { texasRoadTripRulesArticle } = await import("./texas-road-trip-rules"); return texasRoadTripRulesArticle; }
