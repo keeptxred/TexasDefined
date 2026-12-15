@@ -1,13 +1,7 @@
 {
-  "generatedAt": "2026-12-14T02:31:05.204Z",
+  "generatedAt": "2026-12-15T08:44:06.303Z",
   "sourceUrl": "https://tpwd.texas.gov/calendar",
   "events": [
-    {
-      "title": "Weekend Bird Walks",
-      "startDate": "2026-12-13",
-      "parkKey": "lake-corpus-christi",
-      "officialUrl": "https://tpwd.texas.gov/calendar/lake-corpus-christi/november-2026/weekend-bird-walks/2026-12-13"
-    },
     {
       "title": "Kids’ Golf Club",
       "startDate": "2026-12-15",
@@ -3363,6 +3357,18 @@
       "officialUrl": "https://tpwd.texas.gov/calendar/guadalupe-river/trout-time-at-guadalupe-river-state-park/2027-01-16"
     },
     {
+      "title": "Trout-a-Palooza - Burroughs Park",
+      "startDate": "2027-01-16",
+      "parkKey": "education",
+      "officialUrl": "https://tpwd.texas.gov/calendar/education/angler-ed/trout-a-palooza-BP-tx/2027-01-16"
+    },
+    {
+      "title": "Trout-a-Palooza - Dennis Johnston Park",
+      "startDate": "2027-01-16",
+      "parkKey": "education",
+      "officialUrl": "https://tpwd.texas.gov/calendar/education/angler-ed/trout-a-palooza-DJPark-tx/2027-01-16"
+    },
+    {
       "title": "Watercolors and Willets",
       "startDate": "2027-01-16",
       "parkKey": "sea-rim",
@@ -3721,6 +3727,12 @@
       "startDate": "2027-01-30",
       "parkKey": "lake-somerville-birch-creek",
       "officialUrl": "https://tpwd.texas.gov/calendar/lake-somerville-birch-creek/sunrise-hike-3/2027-01-30"
+    },
+    {
+      "title": "TroutFest on the Frio",
+      "startDate": "2027-01-30",
+      "parkKey": "education",
+      "officialUrl": "https://tpwd.texas.gov/calendar/education/angler-ed/troutfest-on-the-frio-1-30-2027/2027-01-30"
     },
     {
       "title": "Winter Wonderland",
@@ -4369,6 +4381,12 @@
       "startDate": "2027-03-13",
       "parkKey": "guadalupe-river",
       "officialUrl": "https://tpwd.texas.gov/calendar/guadalupe-river/pollinators-and-parks/2027-03-13"
+    },
+    {
+      "title": "Paws and Paths: Exploring the Bauer Unit *Registration Required*",
+      "startDate": "2027-03-14",
+      "parkKey": "guadalupe-river",
+      "officialUrl": "https://tpwd.texas.gov/calendar/guadalupe-river/paws-and-paths-exploring-the-bauer-unit-registration-required/2027-03-14"
     }
   ]
 }
