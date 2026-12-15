@@ -25,7 +25,7 @@ const expandedDetails: ExpandedDetails[] = [
     slug: "denton-blues-festival",
     whyItMatters: "The Denton Blues Festival compresses its 2026 program into one free day in Quakertown Park, making it an easy North Texas music anchor without a multi-day ticket commitment.",
     planningSections: [
-      { title: "Plan for the full one-day format", body: "The 2026 festival runs from 10 a.m. to 10:30 p.m. on September 19, so decide whether to settle in for a long day or target the acts you most want to hear." },
+      { title: "Check the festival year before planning", body: "The organizer listed September 19, 2026 as the festival’s only day. The 10 a.m. to 10:30 p.m. schedule was for that date. Check the official site for a new date and hours before booking travel." },
       { title: "Bring what a park festival requires", body: "The organizer encourages visitors to bring lawn chairs. Review current event guidance before packing so you know what is permitted in Quakertown Park." },
       { title: "Use downtown Denton around the festival", body: "The park is close to central Denton, making dining and other downtown stops practical before or after the music." },
     ],
