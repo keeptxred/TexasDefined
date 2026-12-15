@@ -39,3 +39,8 @@ The specific 25 June 2010 Van Zandt County Courthouse photograph belongs to Larr
 ## Sitemap freshness correction
 
 Exact live root XML on Worker 85ecad8b included city/county with December 6 while their substantive population, primary railway-source, county photo rights and comparative text edits are December 7. Advance just those two lastmods and the internal cache key from the same explicit date constant. The museum Explore sitemap already reports December 7. Do not restamp any URL for automated checks alone.
+
+
+## December 15 continuation — contemporary newspaper evidence
+
+Museum guide adds independent interpretation of four contemporary period reports from UNT’s Portal to Texas History: pre-discovery equipment preparation (Mineola Monitor, Jan 10 1929), storage and pipeline construction (Amarillo Daily News, Nov 15 1929), arrivals from Godley (Cleburne Times-Review, Nov 20 1929), and wells nearing completion (Canton Herald, Jan 31 1930). Linked as research resources, not represented as current museum holdings or reproduced images. Automated direct retrieval resolves to UNT’s DAM interstitial rather than the archived issue, so these permanent historical source links are deliberately not added to the automated current visitor-source monitoring manifest; the digitized article text was independently retrieved through search. Substantive museum revision date is Dec 15; prior visitor-source/dossier review dates remain unchanged because operator details are still unresolved.

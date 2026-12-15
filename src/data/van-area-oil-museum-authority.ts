@@ -58,7 +58,8 @@ export const vanAreaOilMuseumAuthority: Destination = {
     "The current city information does not establish a regular admission price, payment policy, detailed parking capacity, step-free access, accessible restrooms, photography permissions or an exhibit-by-exhibit list. Ask the museum directly if any matter to your visit. Allow about 45–75 minutes as an editorial planning estimate, longer if a group tour is available. Do not enter active oilfield property or assume historic industrial structures are open to climbing.",
     "Make this a half-day Van stop rather than driving straight through on Interstate 20. Consider the museum first, then the discovery-well marker and a separate outing at McMillan Park, where the city describes a lake, walking trail and nine-hole disc-golf course at 712 E. Main Street. The county guide connects the oil story to the salt industry in Grand Saline and railroad heritage in Wills Point. Farther east, Tyler and the Piney Woods offer a different kind of day trip, with their own park access and schedules.",
     "This independent guide was researched from the city's visitor information, state historical marker records and the Handbook of Texas. It is not a claim of a personal visit or an official museum reservation page. Published hours, entrance guidance and exhibit access should be confirmed directly; source-only checks do not change the guide's substantive revision date.",
-    "A 2022 district guide describes earlier displays of oil tools, wooden sucker rods, a miniature pumping model, surveying equipment, household objects and farm equipment. It also records a relocated nineteenth-century log cabin. These are documented historical examples, not a current inventory or a promise of operating demonstrations; ask staff what is displayed and which areas may be entered. The guide dates a former restaurant use of the warehouse to 1971–1982; that is not evidence of present food service."
+    "A 2022 district guide describes earlier displays of oil tools, wooden sucker rods, a miniature pumping model, surveying equipment, household objects and farm equipment. It also records a relocated nineteenth-century log cabin. These are documented historical examples, not a current inventory or a promise of operating demonstrations; ask staff what is displayed and which areas may be entered. The guide dates a former restaurant use of the warehouse to 1971–1982; that is not evidence of present food service.",
+    "Four newspapers in the Portal to Texas History let you follow the boom while it was happening. In January 1929, the Mineola Monitor reported that Pure Oil had moved drilling equipment to the lease near Van, months before the discovery. On November 15, the Amarillo Daily News reported that more than 200 workers were building oil storage and pipeline facilities. Five days later, the Cleburne Times-Review reported that at least seven people had left Godley for Van. By January 31, 1930, the Canton Herald was tracking several wells nearing completion and the effects of weather on operations. Read these accounts alongside the museum’s warehouse and railroad story: the discovery created demand for infrastructure and attracted people and businesses, not just more drilling. These reports are historical sources to explore before or after a visit, not evidence that the newspaper pages are exhibited at the museum."
   ],
   "bodyReferences": {
     "0": [
@@ -163,6 +164,24 @@ export const vanAreaOilMuseumAuthority: Destination = {
         "href": "https://aoghs.org/texas-petroleum-museums/",
         "label": "American Oil & Gas Historical Society"
       }
+    ],
+    "11": [
+      {
+        "href": "https://texashistory.unt.edu/ark:/67531/metapth286090/m1/1/",
+        "label": "Mineola Monitor, January 10, 1929, p. 1"
+      },
+      {
+        "href": "https://texashistory.unt.edu/ark:/67531/metapth1568009/m1/17/",
+        "label": "Amarillo Daily News, November 15, 1929, p. 17"
+      },
+      {
+        "href": "https://texashistory.unt.edu/ark:/67531/metapth1667221/m1/3/",
+        "label": "Cleburne Times-Review, November 20, 1929, p. 3"
+      },
+      {
+        "href": "https://texashistory.unt.edu/ark:/67531/metapth1515463/m1/1/",
+        "label": "Canton Herald, January 31, 1930, p. 1"
+      }
     ]
   },
   "officialUrl": "https://www.vantx.gov/2314/Van-Area-Oil-and-Historical-Museum",
@@ -171,7 +190,7 @@ export const vanAreaOilMuseumAuthority: Destination = {
   "directions": "The city's museum page lists 190 Redwood Street. Its 2025 marker ceremony announcement identifies 200 VZCR 1501, about two miles west of downtown. Confirm current entrance with 903-216-1765; mapped coordinates are approximate.",
   "accessibilityNotes": "Current accessible parking, step-free entry, restroom and seating details are not published on reviewed city pages. Call 903-216-1765 to discuss your needs.",
   "sourceCheckedAt": "2026-12-07",
-  "updatedAt": "2026-12-07",
+  "updatedAt": "2026-12-15",
   "visitorFaqs": [
     {
       "question": "Where is the Van Area Oil and Historical Museum?",
@@ -348,6 +367,26 @@ export const vanAreaOilMuseumAuthority: Destination = {
         "label": "Wikimedia Commons / DeGolyer Library, SMU",
         "url": "https://commons.wikimedia.org/wiki/File:In_the_East_Texas_Oil_Fields,_Turner,_Tex._in_Background_(7795790938).jpg",
         "scope": "Historical Turner oil-field image; no known copyright restrictions; not the museum."
+      },
+      {
+        "label": "Mineola Monitor, January 10, 1929, p. 1",
+        "url": "https://texashistory.unt.edu/ark:/67531/metapth286090/m1/1/",
+        "scope": "Pre-discovery reporting of Pure Oil’s drilling preparations and equipment at Van."
+      },
+      {
+        "label": "Amarillo Daily News, November 15, 1929, p. 17",
+        "url": "https://texashistory.unt.edu/ark:/67531/metapth1568009/m1/17/",
+        "scope": "Contemporary report of labor and construction of storage tanks and a pipeline."
+      },
+      {
+        "label": "Cleburne Times-Review, November 20, 1929, p. 3",
+        "url": "https://texashistory.unt.edu/ark:/67531/metapth1667221/m1/3/",
+        "scope": "Contemporary account of Godley residents leaving for the new oil town."
+      },
+      {
+        "label": "Canton Herald, January 31, 1930, p. 1",
+        "url": "https://texashistory.unt.edu/ark:/67531/metapth1515463/m1/1/",
+        "scope": "Local reporting of several wells nearing completion and weather affecting work."
       }
     ]
   }
