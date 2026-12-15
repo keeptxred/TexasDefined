@@ -36,6 +36,12 @@ const manifest = JSON.parse(read('public/museum-verification-manifest.json')).mu
 assert.equal(manifest.faqCount, 11);
 assert.equal(manifest.cadenceDays, 30);
 assert.ok(manifest.sources.some(x => x.sourceUrl.includes('aoghs.org')));
+const newspaperSources = ['metapth286090/m1/1/', 'metapth1568009/m1/17/', 'metapth1667221/m1/3/', 'metapth1515463/m1/1/'];
+assert.match(museum.body.at(-1), /not evidence that the newspaper pages are exhibited/);
+for (const id of newspaperSources) {
+  assert.ok(museum.bodyReferences[museum.body.length-1].some(x => x.href.endsWith(id)), 'Missing inline archival reference '+id);
+  assert.ok(museum.authorityGuide.sources.some(x => x.url.endsWith(id)), 'Missing archive research source '+id);
+}
 includes('src/data/museum-authority-network.ts', '"'+slug+'": {');
 includes('src/data/museum-visitor-faqs.ts', '"'+slug+'": [');
 includes('src/data/museum-authority-slugs.ts', slug);
@@ -71,7 +77,7 @@ await Promise.all([
     assert.equal((html.match(/<h1\b/gi)||[]).length,1,'exactly one H1');
     const t=plain(html);
     if(i===0){assert.match(t,/Piney Woods/i);assert.match(t,/2,664/);assert.ok(html.includes(paths[1]));}
-    if(i===1){assert.match(t,/Jarman/i);assert.match(t,/903-216-1765/);assert.match(t,/warehouse/i);assert.match(t,/miniature pump/i);assert.ok(html.includes(paths[0]));assert.ok(html.includes(paths[2]));}
+    if(i===1){assert.match(t,/Jarman/i);assert.match(t,/903-216-1765/);assert.match(t,/warehouse/i);assert.match(t,/miniature pump/i);assert.match(t,/Four newspapers in the Portal to Texas History/i);for(const id of newspaperSources)assert.ok(html.includes(id),'Missing live archival reference '+id);assert.ok(html.includes(paths[0]));assert.ok(html.includes(paths[2]));}
     if(i===2){assert.ok(html.includes(paths[0]));assert.ok(html.includes(paths[1]));}
   })),
   verify('Historic sites inbound link',async()=>{const html=await fetchText(origin+'/explore/historic-sites');assert.ok(html.includes('href="'+paths[1]+'"'));}),
