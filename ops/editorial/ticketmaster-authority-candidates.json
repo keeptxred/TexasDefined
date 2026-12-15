@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-14T02:31:05.251Z",
+  "fetchedAt": "2026-12-15T08:44:06.350Z",
   "candidates": [
     {
       "name": "Behind the Chutes Tour Experience San Antonio Stock Show & Rodeo",
@@ -415,6 +415,30 @@
       ],
       "officialTicketUrls": [
         "https://www.ticketmaster.com/event/Z7r9jZ1AAZJjJ"
+      ],
+      "status": "requires-organizer-verification",
+      "evidence": {
+        "organizerUrl": null,
+        "recurrenceVerified": false,
+        "currentScheduleVerified": false,
+        "imageRightsVerified": false
+      },
+      "publicationAllowed": false
+    },
+    {
+      "name": "Houston Rodeo - Artist TBA (Regional Mexican)",
+      "city": "Houston",
+      "dates": [
+        "2027-03-14"
+      ],
+      "venues": [
+        "Reliant Stadium"
+      ],
+      "ticketmasterIds": [
+        "Z7r9jZ1AAZJjS"
+      ],
+      "officialTicketUrls": [
+        "https://www.ticketmaster.com/event/Z7r9jZ1AAZJjS"
       ],
       "status": "requires-organizer-verification",
       "evidence": {
@@ -1298,21 +1322,18 @@
       "city": "McAllen",
       "dates": [
         "2026-12-25",
-        "2026-12-26",
-        "2026-12-27"
+        "2026-12-26"
       ],
       "venues": [
         "McAllen Convention Center"
       ],
       "ticketmasterIds": [
-        "G5dIZ_9ChSyyZ",
         "G5dIZ_9Chsaz9",
         "G5dIZ_9Chw_zi"
       ],
       "officialTicketUrls": [
         "https://www.ticketmaster.com/south-pole-illuminated-festival-mcallen-convention-mcallen-texas-12-25-2026/event/3A0065739BC49E17",
-        "https://www.ticketmaster.com/south-pole-illuminated-festival-mcallen-convention-mcallen-texas-12-26-2026/event/3A0065739BC99E2C",
-        "https://www.ticketmaster.com/south-pole-illuminated-festival-mcallen-convention-mcallen-texas-12-27-2026/event/3A0065739BCF9E40"
+        "https://www.ticketmaster.com/south-pole-illuminated-festival-mcallen-convention-mcallen-texas-12-26-2026/event/3A0065739BC99E2C"
       ],
       "status": "requires-organizer-verification",
       "evidence": {
@@ -1382,7 +1403,8 @@
         "2027-03-06",
         "2027-03-07",
         "2027-03-12",
-        "2027-03-13"
+        "2027-03-13",
+        "2027-03-14"
       ],
       "venues": [
         "Cowtown Coliseum"
@@ -1397,6 +1419,7 @@
         "Z7r9jZ1AA7-F6",
         "Z7r9jZ1AA7-F9",
         "Z7r9jZ1AA7-FF",
+        "Z7r9jZ1AA7-FJ",
         "Z7r9jZ1AA7-FK",
         "Z7r9jZ1AA7-FN",
         "Z7r9jZ1AA7-FO",
@@ -1438,6 +1461,7 @@
         "https://www.ticketmaster.com/event/Z7r9jZ1AA7-F6",
         "https://www.ticketmaster.com/event/Z7r9jZ1AA7-F9",
         "https://www.ticketmaster.com/event/Z7r9jZ1AA7-FF",
+        "https://www.ticketmaster.com/event/Z7r9jZ1AA7-FJ",
         "https://www.ticketmaster.com/event/Z7r9jZ1AA7-FK",
         "https://www.ticketmaster.com/event/Z7r9jZ1AA7-FN",
         "https://www.ticketmaster.com/event/Z7r9jZ1AA7-FO",
