@@ -13,6 +13,7 @@ import type {
   TaxonomyRepository,
 } from "../repositories";
 import { editorialDeskById, editorialDesks } from "../editorial-desks";
+import { guestContributors, guestContributorById } from "../guest-contributors";
 import { getFixtureExploreCategories } from "./texas-category-data";
 import { guideHref } from "../guide-links";
 import type { Article, SearchDocument } from "../types";
@@ -281,10 +282,10 @@ export const fixtureTaxonomy: TaxonomyRepository = {
     return regions;
   },
   async authors() {
-    return editorialDesks;
+    return [...editorialDesks, ...guestContributors];
   },
   async getAuthor(_scope, id) {
-    return editorialDeskById(id);
+    return editorialDeskById(id) ?? guestContributorById(id) ?? null;
   },
 };
 

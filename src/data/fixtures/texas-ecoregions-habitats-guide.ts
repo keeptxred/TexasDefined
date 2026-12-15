@@ -35,6 +35,7 @@ export const texasEcoregionsHabitatsGuideArticle: Article = {
   sourceName: "Texas Parks and Wildlife Department",
   sourceUrl: "https://tpwd.texas.gov/education/hunter-education/online-course/wildlife-conservation/texas-ecoregions",
   internalLinks: [
+    { href: "/article/texas-first-year-acreage", label: "Equipment planning for your first year on Texas acreage", description: "Apply regional terrain and soil differences to practical landowner decisions." },
     { href: "/data/texas-ecoregions.csv", label: "Download the Texas ecoregions reference CSV", description: "A reusable TexasDefined dataset with all 10 natural regions, broad orientation, landscape, vegetation and representative places." },
     { href: "/article/texas-wildlife-guide", label: "Texas wildlife by region", description: "Use habitat to understand why different animals occur in different parts of the state." },
     { href: "/article/texas-trees-guide", label: "Texas trees explained", description: "See how pine, oak, mesquite, juniper and other tree communities track major habitat changes." },

@@ -36,6 +36,7 @@ export const buyingLandInTexasGuideArticle: Article = {
   sourceName: "Texas Real Estate Commission",
   sourceUrl: "https://www.trec.texas.gov/forms/unimproved-property-contract-0",
   internalLinks: [
+    { href: "/article/texas-first-year-acreage", label: "Your first year on Texas acreage", description: "Choose equipment for brush clearing, fence projects and gravel driveway maintenance, and compare renting versus owning." },
     {
       href: "/real-estate",
       label: "Texas Homes & Land",

@@ -24,6 +24,8 @@ import { articleQuery, articlesQuery, authorsQuery, categoriesQuery } from "@/da
 import { getDestinationsBySlugs } from "@/data/destination-collections.functions";
 import type { loadTexasKnowledgeGraph } from "@/data/knowledge-graph";
 import { canonicalEntityPath } from "@/data/knowledge-graph/relationships";
+import { acreageSectionReferences } from "@/data/acreage-section-references";
+import { authorEntityFragment, guestContributorById, guestContributorSchema } from "@/data/guest-contributors";
 import { localArticleAuthoritySources } from "@/data/local-article-authority-sources";
 import { remoteEvergreenAuthoritySources } from "@/data/remote-evergreen-authority-sources";
 import { formatDate, formatReadingTime } from "@/domain/utils/format";
@@ -339,7 +341,7 @@ export const Route = createFileRoute("/article/$slug")({
       : null;
     const author = authors.find((item) => item.id === article.authorId);
     const authorUrl = author ? `${siteUrl}/authors/${author.id}` : null;
-    const authorId = authorUrl ? `${authorUrl}#desk` : `${siteUrl}/#organization`;
+    const authorId = authorUrl && author ? `${authorUrl}#${authorEntityFragment(author.id)}` : `${siteUrl}/#organization`;
     const fullText = articleText(article);
     const text = fullText.toLowerCase();
     const mentions = graph.filter((entity) => [entity.name, ...entity.aliases].some((label) => {
@@ -366,6 +368,7 @@ export const Route = createFileRoute("/article/$slug")({
       height: railroadHero?.height ?? article.hero.height,
       representativeOfPage: true,
       ...(article.hero.credit ? { creditText: article.hero.credit } : {}),
+      ...(article.slug === "texas-first-year-acreage" ? { creator: { "@type": "Organization", name: "Chupp Industrial" }, copyrightNotice: "Chupp Industrial; used with permission for this article" } : {}),
       ...(houstonCommuterImageRights ? {
         license: houstonCommuterImageRights.licenseUrl,
         acquireLicensePage: houstonCommuterImageRights.sourceUrl,
@@ -388,7 +391,7 @@ export const Route = createFileRoute("/article/$slug")({
       datePublished: article.publishedAt,
       dateModified: article.updatedAt ?? article.publishedAt,
     };
-    const authorSchema = author && authorUrl ? {
+    const authorSchema = author && authorUrl ? (guestContributorSchema(author.id, authorUrl) ?? {
       "@type": "Organization",
       "@id": authorId,
       name: author.name,
@@ -396,7 +399,7 @@ export const Route = createFileRoute("/article/$slug")({
       url: authorUrl,
       parentOrganization: { "@id": `${siteUrl}/#organization` },
       publishingPrinciples: `${siteUrl}/editorial-policy`,
-    } : null;
+    }) : null;
     const articleSchema = {
       "@type": "Article",
       "@id": `${articleUrl}#article`,
@@ -419,7 +422,7 @@ export const Route = createFileRoute("/article/$slug")({
       publisher: { "@id": `${siteUrl}/#organization` },
       publishingPrinciples: `${siteUrl}/editorial-policy`,
       ...(article.sourceUrl ? { citation: article.sourceUrl } : primarySource ? { citation: primarySource.url } : {}),
-      ...(article.slug === "nacogdoches-san-augustine-historic-road-trip" && article.sources?.length ? { citation: article.sources.map((source) => source.url) } : {}),
+      ...((article.slug === "nacogdoches-san-augustine-historic-road-trip" || guestContributorById(article.authorId)) && article.sources?.length ? { citation: article.sources.map((source) => source.url) } : {}),
       ...((texasExplainedPillarSlugs.has(article.slug) || texasExplainedSupportSlugs.has(article.slug)) ? {
         isPartOf: {
           "@type": "CollectionPage",
@@ -552,6 +555,7 @@ function ArticlePage() {
   const visibleSources = authoritySources.length ? authoritySources : (article.sources ?? []).map((source) => ({ ...source, scope: "" }));
   const hasAuthoritySourceSection = hasSourcesAndFurtherReading(article.body);
   const author = authors.find((item) => item.id === article.authorId) ?? null;
+  const guest = guestContributorById(article.authorId);
   const categoryName = categories.find((category) => category.slug === article.category)?.name
     ?? article.category.replace(/-/g, " ");
   const department = articleDepartment(article.category);
@@ -692,7 +696,7 @@ function ArticlePage() {
             insertBefore={footballTravelOffer} />
         ) : article.slug === "blue-bell-ice-cream-brenham-texas-history" ? (
           <ArticleBody blocks={article.body} entities={graph} sectionReferences={BLUE_BELL_SECTION_REFERENCES} />
-         ) : article.slug === "nacogdoches-san-augustine-historic-road-trip" ? <ArticleBody blocks={article.body} entities={graph} sectionReferences={SAN_AUGUSTINE_ROAD_TRIP_REFERENCES} /> : <ArticleBody blocks={article.body} entities={graph} />}
+         ) : article.slug === "texas-first-year-acreage" ? <ArticleBody blocks={article.body} entities={graph} sectionReferences={acreageSectionReferences} sectionReferenceLabel="References and related guidance" /> : article.slug === "nacogdoches-san-augustine-historic-road-trip" ? <ArticleBody blocks={article.body} entities={graph} sectionReferences={SAN_AUGUSTINE_ROAD_TRIP_REFERENCES} /> : <ArticleBody blocks={article.body} entities={graph} />}
       </div>
       {article.slug === "fredericksburg-texas-wineries-things-to-do-guide" ? (
         <Suspense fallback={<section className="my-10 border-t border-border pt-8" aria-label="Loading wine-country comparison and trip tools" />}>
@@ -709,6 +713,7 @@ function ArticlePage() {
         </Suspense>
       ) : null}
       {hasSchoolSupplyRail ? <><style>{`@media(min-width:1536px){.school-supply-responsive{position:absolute;left:calc(100% + 2rem);top:2.5rem;width:18rem;margin-top:0}}`}</style><Suspense fallback={null}><SchoolSupplyPartners className="school-supply-responsive mt-8 border border-border bg-surface p-5" /></Suspense></> : null}
+      {guest && <aside className="mt-10 border-y border-border py-6" aria-label="About the contributor"><h2 className="font-display text-2xl">About {guest.name}</h2><p className="mt-3 text-sm leading-7 text-muted-foreground">{guest.bio}</p><p className="mt-3 text-sm"><a href={guest.commercialUrl} target="_blank" rel="nofollow noopener noreferrer" className="font-semibold underline underline-offset-4">{guest.company} website</a> · Commercial website; no paid placement.</p></aside>}
       {article.hero.credit && <p className="mt-10 break-words text-xs text-muted-foreground">Image credit: {article.slug === "texas-high-school-football-playoffs-explained" ? <>
         <a href="https://commons.wikimedia.org/wiki/File:Celina_High_School,_Friday_Night_Football.jpg" target="_blank" rel="noopener noreferrer" className="font-semibold text-primary underline underline-offset-2">Heidi Knapp · original photograph</a>
         {" · "}
