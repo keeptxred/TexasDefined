@@ -25,7 +25,7 @@ import { getDestinationsBySlugs } from "@/data/destination-collections.functions
 import type { loadTexasKnowledgeGraph } from "@/data/knowledge-graph";
 import { canonicalEntityPath } from "@/data/knowledge-graph/relationships";
 import { AcreageDecisionGuide } from "@/components/editorial/AcreageDecisionGuide";
-import { acreageSearchMetadata } from "@/data/fixtures/texas-first-year-acreage-stub";
+import { acreageEditorialDisclosure, acreageSearchMetadata } from "@/data/fixtures/texas-first-year-acreage-stub";
 import { acreageSectionReferences } from "@/data/acreage-section-references";
 import { authorEntityFragment, guestContributorById, guestContributorSchema } from "@/data/guest-contributors";
 import { localArticleAuthoritySources } from "@/data/local-article-authority-sources";
@@ -659,6 +659,7 @@ function ArticlePage() {
         </div>
       ) : <Byline author={author} meta={`${formatDate(article.publishedAt)}${article.updatedAt && article.updatedAt !== article.publishedAt ? ` · Updated ${formatDate(article.updatedAt)}` : ""} · ${formatReadingTime(article.readingMinutes)}`} />}
       
+      {article.slug === "texas-first-year-acreage" && <p id="acreage-affiliation-disclosure" className="mt-3 text-sm text-muted-foreground">Chupp Industrial sells equipment. <a href="#authority-sources-heading" className="underline underline-offset-4 hover:text-primary">Editorial transparency &amp; sources</a>.</p>}
       {!isTexasRiversArticle && <nav aria-label="Editorial standards" className="mt-5 flex flex-wrap gap-x-5 gap-y-2 border-t border-border pt-4 text-xs text-muted-foreground">
         <a href="/editorial-policy" className="py-1 underline decoration-border underline-offset-4 hover:text-primary">Editorial policy</a>
         <a href="/sourcing-methodology" className="py-1 underline decoration-border underline-offset-4 hover:text-primary">How we source</a>
@@ -748,7 +749,8 @@ function ArticlePage() {
         <a href="/corrections-policy" className="py-1 underline decoration-border underline-offset-4 hover:text-primary">Corrections &amp; updates</a>
       </nav>}
       {!hasAuthoritySourceSection && visibleSources.length > 0 && <section className="mt-10 border-t border-border pt-6" aria-labelledby="authority-sources-heading">
-        <h2 id="authority-sources-heading" className="font-display text-2xl">Sources and further reading</h2>
+        <h2 id="authority-sources-heading" className="font-display text-2xl">{article.slug === "texas-first-year-acreage" ? "Editorial Transparency & Sources" : "Sources and further reading"}</h2>
+        {article.slug === "texas-first-year-acreage" && <p id="acreage-editorial-disclosure" className="mt-4 text-sm leading-7 text-muted-foreground">{acreageEditorialDisclosure}</p>}
         <ul className="mt-4 space-y-3 text-sm leading-6 text-muted-foreground">{visibleSources.map((source) => <li key={source.url}>
           <a href={source.url} target="_blank" rel="noreferrer" className="font-semibold text-foreground underline decoration-border underline-offset-4 hover:text-primary">{source.label} ↗</a>
           {source.scope && <span className="block">{source.scope}</span>}

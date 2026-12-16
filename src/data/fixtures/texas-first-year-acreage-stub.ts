@@ -1,7 +1,8 @@
 import type { Article } from "../types";
 
-// A substantive, same-day editorial revision; the version distinguishes it for edge XML.
-export const ACREAGE_EDITORIAL_REVISION = "2026-12-15-v2";
+// A same-day editorial presentation revision; the version distinguishes it for edge XML.
+export const ACREAGE_EDITORIAL_REVISION = "2026-12-15-v3";
+export const acreageEditorialDisclosure = "Guest contributor Braden Chupp of Chupp Industrial supplied the original article and equipment photographs. Texas Defined edited the guide, checked manufacturer and public-agency sources, and added independent planning examples. The contributor's employer sells equipment; this is not a product endorsement or a paid placement. Photos were taken at its Oklahoma shop, not on a Texas property. Sources checked December 15, 2026.";
 export const acreageSearchMetadata = {
   title: "Texas Acreage: Tractor vs. Mini Skid Steer",
   description: "Choose equipment for Texas acreage: compare tractors, mini skid steers and contractors for brush, fences and gravel drives, plus rent-versus-buy costs.",

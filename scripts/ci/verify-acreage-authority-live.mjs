@@ -34,6 +34,16 @@ try {
   check("comparison table SSR with header scope and four options", $('section[aria-labelledby="acreage-decision-title"] table tbody tr').length === 4 && $('section[aria-labelledby="acreage-decision-title"] th[scope="col"]').length === 2 && $('section[aria-labelledby="acreage-decision-title"] th[scope="row"]').length === 4);
   const faq = $("h3").toArray().filter(h => $(h).text().trim().endsWith("?"));
   check("six separately headed FAQs", faq.length === 6);
+  const intro = $("main").text();
+  const note = $("#acreage-editorial-disclosure");
+  const early = $("#acreage-affiliation-disclosure");
+  const notesHeading = $("#authority-sources-heading");
+  const disclosureText = note.text();
+  const leadIndex = intro.indexOf("You closed on the land.");
+  const faqIndex = intro.indexOf("Will cutting brush once keep it from returning?");
+  const noteIndex = intro.indexOf(disclosureText);
+  check("short commercial affiliation near byline before body", early.length === 1 && early.text().includes("Chupp Industrial sells equipment.") && early.find('a[href="#authority-sources-heading"]').length === 1 && intro.indexOf(early.text()) >= 0 && intro.indexOf(early.text()) < leadIndex);
+  check("complete original editorial disclosure moved after FAQs into sources", note.length === 1 && notesHeading.text() === "Editorial Transparency & Sources" && note.closest('section[aria-labelledby="authority-sources-heading"]').length === 1 && note.next("ul").find("li").length === 15 && leadIndex >= 0 && faqIndex > leadIndex && noteIndex > faqIndex && disclosureText.includes("not a product endorsement or a paid placement") && disclosureText.includes("Oklahoma shop, not on a Texas property") && disclosureText.includes("Sources checked December 15, 2026") && intro.split("Guest contributor Braden Chupp of Chupp Industrial supplied the original article").length === 2);
   check("all quick navigation targets exist", $('nav[aria-label="Jump to acreage planning topics"] a').toArray().length === 6 && $('nav[aria-label="Jump to acreage planning topics"] a').toArray().every(a => $(a).attr("href")?.startsWith("#") && $($(a).attr("href")).length === 1));
   check("qualified commercial link", $('a[href="https://chuppindustrial.com/products/mini-skid-steers"]').length === 1 && $('a[href="https://chuppindustrial.com/products/mini-skid-steers"]').attr("rel")?.split(/\s+/).includes("nofollow"));
   for (const link of ["/article/buying-land-in-texas-guide", "/article/texas-ecoregions-habitats-guide", "/article/texas-rural-wells-water-guide", "/article/texas-septic-systems-homeowner-guide", "/article/texas-wildfire-home-protection-guide", "/real-estate", "/authors/braden-chupp"]) {
