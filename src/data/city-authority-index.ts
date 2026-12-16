@@ -1,4 +1,5 @@
 export const CITY_AUTHORITY_INDEX = [
+  { name: 'Bryan', slug: 'bryan' },
   { name: 'Alvin', slug: 'alvin' },
   { name: 'Van', slug: 'van' },
   { name: 'Vernon', slug: 'vernon' },
