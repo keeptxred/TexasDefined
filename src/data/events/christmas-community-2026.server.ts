@@ -3165,7 +3165,7 @@ const verifiedOccurrences: ReadonlyArray<Pick<TexasEventRecord,
     "officialEventUrl": "https://www.destinationbryan.com/events/annual/holiday-stroll-in-historic-downtown-bryan/",
     "sourceName": "Destination Bryan tourism bureau",
     "sourceVerifiedAt": "2026-12-16",
-    "summary": "Destination Bryan reconfirms December 13–17, 2026 for downtown holiday activities hosted by participating businesses. Choose individual activities from the organizer schedule; admission and booking vary. The December 17 parade is a separate event."
+    "summary": "Destination Bryan reconfirms December 13–17, 2026 for downtown holiday activities hosted by participating businesses. Choose individual activities from the organizer schedule; admission and booking vary. The December 17 parade is a distinct event."
   },
   {
     "slug": "richardson-santas-village-walk2",
