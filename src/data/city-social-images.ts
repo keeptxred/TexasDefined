@@ -4,6 +4,7 @@ export type CitySocialImage = {
 };
 
 const CITY_SOCIAL_IMAGES: Readonly<Record<string, CitySocialImage>> = import.meta.env.SSR ? {
+  bryan: { src: 'https://commons.wikimedia.org/wiki/Special:Redirect/file/Downtown%20Bryan%2C%20TX%2C%20Historic%20District%20IMG%201026.JPG?width=1600', alt: 'Historic downtown Bryan commercial storefronts in 2009' },
   vernon: { src: 'https://upload.wikimedia.org/wikipedia/commons/b/ba/Downtown_Vernon%2C_TX_Picture_2209.jpg', alt: 'Downtown Vernon, Texas, photographed in July 2008' },
   van: { src: 'https://texasdefined.com/media/remote?url=https%3A%2F%2Fthumb.wikimedia.org%2Fwikipedia%2Fcommons%2Fthumb%2F2%2F2b%2FVanTexas_(1_of_1).jpg%2F1280px-VanTexas_(1_of_1).jpg', alt: 'Downtown Van, Texas, photographed January 19, 2019' },
   houston: { src: 'https://commons.wikimedia.org/wiki/Special:Redirect/file/Houston_texas_usa_skyline.jpg?width=1600', alt: 'Houston skyline viewed across the city' },
