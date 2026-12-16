@@ -33,6 +33,7 @@
       "collinsvilleisd.org",
       "coveathletics.ccisd.com",
       "cpisd.net",
+      "crhs.katyisd.org",
       "csa.springbranchisd.com",
       "cshs.csisd.org",
       "dhs.comalisd.org",
@@ -42,6 +43,7 @@
       "fbacademy.com",
       "fhs.bcisd.us",
       "fhs.forneyisd.net",
+      "fhs.katyisd.org",
       "fhs.myfisd.com",
       "files-backend.assets.thrillshare.com",
       "furr.houstonisd.org",
@@ -73,6 +75,7 @@
       "hillsboroisdtx.sites.thrillshare.com",
       "hmstc.houstonisd.org",
       "hs.sabineisd.org",
+      "hsikaty.harmonytx.org",
       "hsisl.harmonytx.org",
       "ihs.italyisd.org",
       "ivsec.apluscharterschools.org",
@@ -80,6 +83,7 @@
       "jhcisdhhs.ss19.sharpschool.com",
       "jhs.jarrellisd.org",
       "jhs.jisd.org",
+      "jhs.katyisd.org",
       "judsonhs.judsonisd.org",
       "kashmere.houstonisd.org",
       "khs.fortbendisd.gov",
@@ -88,6 +92,7 @@
       "ldbell.hebisd.edu",
       "macarthur.irvingisd.net",
       "madison.houstonisd.org",
+      "mchs.katyisd.org",
       "mhs.fortbendisd.gov",
       "milby.houstonisd.org",
       "mvhs.clintweb.net",
@@ -2408,6 +2413,41 @@
     {
       "slug": "karnes-city",
       "url": "https://www.kcisd.net/athletics",
+      "reviewAfter": "2027-03-15",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "katy-cinco-ranch",
+      "url": "https://crhs.katyisd.org/athletics/home",
+      "reviewAfter": "2027-03-15",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "katy-freeman",
+      "url": "https://fhs.katyisd.org/athletics/directory",
+      "reviewAfter": "2027-03-15",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "katy-harmony",
+      "url": "https://hsikaty.harmonytx.org/athletics/football",
+      "reviewAfter": "2027-03-15",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "katy-jordan",
+      "url": "https://jhs.katyisd.org/athletics/home",
+      "reviewAfter": "2027-03-15",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "katy-mayde-creek",
+      "url": "https://mchs.katyisd.org/athletics/directory",
       "reviewAfter": "2027-03-15",
       "contentFingerprint": null,
       "lastObservedAt": null
