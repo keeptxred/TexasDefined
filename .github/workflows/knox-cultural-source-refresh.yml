@@ -37,8 +37,11 @@ jobs:
           mkdir -p .artifacts/previous
           run=$(gh run list --workflow knox-cultural-source-refresh.yml --branch main --limit 20 --json databaseId,status --jq '[.[] | select(.status == "completed")][0].databaseId // empty')
           if [ -n "$run" ]; then
-            gh run download "$run" -n knox-cultural-source-review -D .artifacts/previous
-            cp .artifacts/previous/knox-cultural-source-review.json .artifacts/previous-knox-cultural-source-review.json
+            if gh run download "$run" -n knox-cultural-source-review -D .artifacts/previous; then
+              cp .artifacts/previous/knox-cultural-source-review.json .artifacts/previous-knox-cultural-source-review.json
+            else
+              echo "::warning::Prior artifact unavailable; establish new fingerprint baseline"
+            fi
           fi
       - name: Inspect authoritative sources and exact live pages
         if: github.event_name != 'pull_request'
@@ -62,7 +65,7 @@ jobs:
             title="Authority source review: $slug"
             body=$(jq -r --arg slug "$slug" '.alerts[] | select(.page | endswith("/"+$slug)) | "https://texasdefined.com"+.page+" "+.url+" — "+.reason' .artifacts/knox-cultural-source-review.json)
             [ -n "$body" ] || continue
-            issue=$(gh issue list --state open --search "\"$title\" in:title" --limit 100 --json number,title --jq '.[] | .number' | head -n 1)
+            issue=$(gh issue list --state open --search "\"$title\" in:title" --limit 100 --json number,title | jq -r --arg title "$title" '[.[] | select(.title == $title)][0].number // empty')
             body=$(printf '%s\n\nReview claim-level evidence and preserve original value, factual accuracy and helpfulness. Do not change dates or rates solely from a fingerprint or HTTP probe. Protected source-backed PR required.\nEvidence: %s/%s/actions/runs/%s' "$body" "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID")
             if [ -n "$issue" ]; then gh issue edit "$issue" --body "$body"; else gh issue create --title "$title" --body "$body"; fi
           done
