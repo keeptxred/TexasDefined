@@ -1,3 +1,4 @@
+import { bryanCityAuthorityProfile } from './bryan-city-authority-profile';
 import { vernonCityAuthorityProfile } from './vernon-city-authority-profile';
 import { vanCityAuthorityProfile } from './van-city-authority-profile';
 
@@ -57,6 +58,7 @@ export type CityAuthorityProfile = {
 };
 
 const profiles: Record<string, CityAuthorityProfile> = {
+  bryan: bryanCityAuthorityProfile,
   van: { ...vanCityAuthorityProfile },
   vernon: { ...vernonCityAuthorityProfile },
   alvin: {
