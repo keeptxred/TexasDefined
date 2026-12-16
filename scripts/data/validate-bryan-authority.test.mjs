@@ -23,10 +23,13 @@ test('county and destination guides connect back to Bryan; no invented future pa
   assert.match(county, /href: "\/city\/bryan"/);
   assert.match(county, /Plan a Brazos County visit around three different centers/);
   const record = JSON.parse(read('src/data/events/bryan-first-friday-2027.server.ts').match(/records: TexasEventRecord\[\] = (\[[\s\S]*?\]);/)[1]);
-  assert.equal(record.length,1);
+  assert.equal(record.length,2);
+  assert.equal(record[1].startDate,'2027-04-03');
+  assert.equal(record[1].officialEventUrl,'https://downtownbryan.org/art-fair');
+  assert.equal(record[0].startTime,'5:00 PM');
   assert.equal(record[0].startDate,'2027-01-08');
   assert.equal(record[0].countySlug,'brazos');
   assert.equal(record[0].status,'scheduled');
-  assert.match(record[0].officialEventUrl,/destinationbryan\.com/);
+  assert.match(record[0].officialEventUrl,/eventeny\.com\/events\/january-first-friday/);
   assert.match(read('src/data/events/texas-event-records.server.ts'), /getVerifiedBryanFirstFridayEvents2027\(\)/);
 });
