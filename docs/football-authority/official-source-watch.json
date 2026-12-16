@@ -95,6 +95,7 @@
       "mchs.katyisd.org",
       "mhs.fortbendisd.gov",
       "milby.houstonisd.org",
+      "mrhs.katyisd.org",
       "mvhs.clintweb.net",
       "nhs.springbranchisd.com",
       "nimitz.irvingisd.net",
@@ -102,19 +103,23 @@
       "northforest.houstonisd.org",
       "northside.houstonisd.org",
       "orhs.conroeisd.net",
+      "oths.katyisd.org",
       "paintcreek.esc14.net",
       "phs.comalisd.org",
+      "phs.katyisd.org",
       "realignment.uiltexas.org",
       "rphs.fortbendisd.gov",
       "scarboroughhs.houstonisd.org",
       "secondary.iolaisd.net",
       "sharpstown.houstonisd.org",
       "sites.google.com",
+      "slhs.katyisd.org",
       "ssh.springbranchisd.com",
       "sterling.houstonisd.org",
       "svhs.comalisd.org",
       "swh.springbranchisd.com",
       "ths.fortbendisd.gov",
+      "ths.katyisd.org",
       "tigersjags.fisd.us",
       "twhs.conroeisd.net",
       "waltrip.houstonisd.org",
@@ -2448,6 +2453,41 @@
     {
       "slug": "katy-mayde-creek",
       "url": "https://mchs.katyisd.org/athletics/directory",
+      "reviewAfter": "2027-03-15",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "katy-morton-ranch",
+      "url": "https://mrhs.katyisd.org/athletics/home",
+      "reviewAfter": "2027-03-15",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "katy-paetow",
+      "url": "https://phs.katyisd.org/athletics/home",
+      "reviewAfter": "2027-03-15",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "katy-seven-lakes",
+      "url": "https://slhs.katyisd.org/athletics/home",
+      "reviewAfter": "2027-03-15",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "katy-taylor",
+      "url": "https://ths.katyisd.org/athletics/home",
+      "reviewAfter": "2027-03-15",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "katy-tompkins",
+      "url": "https://oths.katyisd.org/athletics/home",
       "reviewAfter": "2027-03-15",
       "contentFingerprint": null,
       "lastObservedAt": null
