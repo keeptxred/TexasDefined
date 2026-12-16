@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-15T08:44:06.350Z",
+  "fetchedAt": "2026-12-16T05:05:10.657Z",
   "candidates": [
     {
       "name": "Behind the Chutes Tour Experience San Antonio Stock Show & Rodeo",
@@ -391,6 +391,30 @@
       ],
       "officialTicketUrls": [
         "https://www.ticketmaster.com/event/Z7r9jZ1AAZJjN"
+      ],
+      "status": "requires-organizer-verification",
+      "evidence": {
+        "organizerUrl": null,
+        "recurrenceVerified": false,
+        "currentScheduleVerified": false,
+        "imageRightsVerified": false
+      },
+      "publicationAllowed": false
+    },
+    {
+      "name": "Houston Rodeo - Artist TBA (Pop)",
+      "city": "Houston",
+      "dates": [
+        "2027-03-15"
+      ],
+      "venues": [
+        "Reliant Stadium"
+      ],
+      "ticketmasterIds": [
+        "Z7r9jZ1AAZJjg"
+      ],
+      "officialTicketUrls": [
+        "https://www.ticketmaster.com/event/Z7r9jZ1AAZJjg"
       ],
       "status": "requires-organizer-verification",
       "evidence": {
