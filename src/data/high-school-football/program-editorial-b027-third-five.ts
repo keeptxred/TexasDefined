@@ -430,7 +430,7 @@ const profiles: Record<string, FootballProgramEditorial> = {
         "answer": "Poss Johnson Field is the venue listed by Dave Campbell's Texas Football."
       },
       {
-        "question": "Where is the high school?",
+        "question": "Where is Karnes City High School located?",
         "answer": "400 TX-123, Karnes City, in Karnes County."
       },
       {

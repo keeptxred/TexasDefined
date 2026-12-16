@@ -171,7 +171,7 @@ const profiles: Record<string, FootballProgramEditorial> = {
         "answer": "15–1, according to the Houston Chronicle's championship coverage."
       },
       {
-        "question": "Who is listed as head coach for 2026?",
+        "question": "Who is Paetow's head coach for 2026?",
         "answer": "David Hicks Sr."
       },
       {
@@ -268,7 +268,7 @@ const profiles: Record<string, FootballProgramEditorial> = {
         "answer": "Seven Lakes won 35–0."
       },
       {
-        "question": "Who is listed as head coach for 2026?",
+        "question": "Who is Seven Lakes's head coach for 2026?",
         "answer": "Jimmy Hamon."
       },
       {
@@ -473,7 +473,7 @@ const profiles: Record<string, FootballProgramEditorial> = {
         "answer": "Jalen Milroe, a Super Bowl LX champion with Seattle."
       },
       {
-        "question": "Who is listed as head coach for 2026?",
+        "question": "Who is Tompkins's head coach for 2026?",
         "answer": "Todd McVey."
       }
     ],

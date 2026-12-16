@@ -446,7 +446,7 @@ const profiles: Record<string, FootballProgramEditorial> = {
         "answer": "The district recognized Kosi Okpala's Houston defensive player of the year award."
       },
       {
-        "question": "Who is the football coach?",
+        "question": "Who leads the Mayde Creek football program?",
         "answer": "The district's 2026 football preview lists Mike Arogbonlo."
       },
       {
