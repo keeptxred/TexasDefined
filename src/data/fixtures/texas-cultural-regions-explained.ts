@@ -20,7 +20,7 @@ export const texasCulturalRegionsExplainedArticle: Article = {
   },
   authorId: "a-marisol",
   publishedAt: "2026-08-13",
-  updatedAt: "2026-12-11",
+  updatedAt: "2026-12-14",
   readingMinutes: 18,
   tags: [
     "texas cultural regions",
@@ -99,7 +99,7 @@ export const texasCulturalRegionsExplainedArticle: Article = {
     p("Panna Maria: the Texas Historical Commission marker (Atlas 5255005534) dates the Polish community's founding to December 24, 1854. The site pictured above helps explain why South Central Texas cannot be described only through German and Czech settlement. Later Polish communities extended beyond the original settlement."),
     p("San Antonio: National Park Service research on the missions along El Camino Real de los Tejas shows how the road connected local settlements to a much larger Spanish imperial network. Read the missions as places of Indigenous and colonial encounter, not simply as surviving architecture."),
     p("Freedom colonies: the Texas Freedom Colonies Project Atlas documents historic African American settlements whose locations and histories are not always visible in conventional county or tourism maps. Its research is useful for comparing settlement geography with present-day communities; consult descendants and site access rules before visiting."),
-    p("Method: compare named settlements, migration routes, local institutions and economic histories using the original historical marker records, National Park Service interpretation, the Freedom Colonies Atlas and the state heritage-trails program linked in the sources below. The examples demonstrate cultural overlap rather than assign everyone in a place one identity. Source links reviewed December 11, 2026."),
+    p("Method: compare named settlements, migration routes, local institutions and economic histories using the original historical marker records, National Park Service interpretation, the Freedom Colonies Atlas and the state heritage-trails program linked in the sources below. The examples demonstrate cultural overlap rather than assign everyone in a place one identity. Source links reviewed December 14, 2026."),
     h("Cultural regions are layers, not official boundaries"),
     p("Texas has official counties, highways, river basins and political districts. It does not have an official set of cultural regions. Any cultural map is an interpretation of patterns that blur at the edges."),
     p("That is useful rather than inconvenient. A cultural region becomes visible when several things line up: settlement history, language, religion, agriculture, architecture, music, food, transportation and economic ties. When those patterns persist across generations, a place develops a recognizable local identity."),
@@ -115,8 +115,8 @@ export const texasCulturalRegionsExplainedArticle: Article = {
     h("Before there was a Texas, there were Indigenous cultural landscapes"),
     p("Any cultural map that starts with European settlement starts too late. Native peoples lived across what is now Texas for thousands of years, and the state contained multiple cultural worlds long before the word Texas described a modern political unit."),
     p("The Caddo built agricultural communities and trade networks in East Texas. Plains peoples including the Comanche and Kiowa developed powerful horse cultures across the grasslands. Other Native peoples lived along the Gulf Coast, in South Texas, along the Rio Grande and in the Trans-Pecos. Their territories shifted over time through trade, alliance, conflict, disease and forced displacement."),
-    p("European empires and later the Republic and United States did not arrive on empty land. Missions, ranches, forts, farms and towns were built within landscapes already known, used and named by Indigenous peoples. Some Native place names survived. Many communities did not, often because of warfare, disease, removal and the destruction of bison and other economic foundations."),
-    p("That history still matters culturally. Caddo heritage remains central to understanding East Texas, while Comanche history is inseparable from the Panhandle, Rolling Plains and much of Central and West Texas."),
+    p("European empires and later the Republic and United States did not arrive on empty land. Missions, ranches, forts, farms and towns were built within landscapes already known, used and named by Indigenous peoples. Some Native place names survived; warfare, disease, coerced removal and the loss of economic foundations displaced many communities. Their descendants and nations are not simply part of the past."),
+    p("The National Park Service identifies the Hasinai communities along the Neches and Angelina rivers and traces older Caddo trails that later became routes of colonial travel. The Caddo Nation is a living federally recognized nation headquartered in Binger, Oklahoma. The trail network helps explain why some later East Texas settlements grew where they did: roads could follow earlier Indigenous routes rather than create a new geography from scratch."),
 
     h("South Texas and San Antonio grew from a Spanish and Tejano foundation"),
     p("The cultural geography of South Texas cannot be understood as an Anglo-American culture later influenced by Mexico. Spanish and Mexican settlement came first in places such as San Antonio, Goliad, Laredo and the Rio Grande corridor, and Tejano communities helped establish ranching, trade, civic life and political institutions before Texas became a U.S. state."),
@@ -126,7 +126,7 @@ export const texasCulturalRegionsExplainedArticle: Article = {
 
     h("East Texas absorbed the Lower South—and slavery with it"),
     p("The Piney Woods and the river valleys of eastern Texas were the part of the state most directly connected to the American South. Migrants arrived from Louisiana, Arkansas, Tennessee, Mississippi, Alabama and other Southern states, bringing farming systems, Protestant churches, vernacular building traditions, foodways and political assumptions with them."),
-    p("They also brought slavery. Enslaved African Americans were forced into the cotton economy and other work across much of eastern and central Texas. By the eve of the Civil War, slavery and cotton had become central to the economy of many counties east of the frontier."),
+    p("They also brought slavery. Enslaved African Americans were forced into the cotton economy and other work across much of eastern and central Texas. The Texas State Library and Archives Commission reports that more than three in ten Texas residents were enslaved in 1860, with slavery concentrated in eastern Texas and expanding into central Texas. Cotton production and the forced movement of people help explain the regional ties to the South."),
     p("That history shaped a cultural region that cannot be reduced to white Southern settlement. African Americans built Texas agriculture, towns, churches, music, foodways, businesses and institutions under slavery and then created new communities after emancipation despite violence and segregation."),
     p("East Texas culture today carries all of those layers: Southern migration, Black Texas history, Caddo heritage, timber, cotton, oil, gospel, blues, church communities and deep ties to neighboring Louisiana."),
 
@@ -138,7 +138,7 @@ export const texasCulturalRegionsExplainedArticle: Article = {
     h("Central Texas became a belt of European immigrant communities"),
     p("The nineteenth century added a different migration stream across south-central Texas. German immigrants founded and populated communities from the coastal plain into the Hill Country, while Czech and Moravian immigrants established strong farming communities across Fayette, Lavaca, Washington, Burleson, Williamson, Bell, McLennan and neighboring counties."),
     p("These communities were not isolated museum pieces. They built churches, schools, newspapers, breweries, meat markets, farms, clubs, social halls and businesses. They spoke their own languages for generations while also trading, intermarrying and sharing institutions with neighboring Texans."),
-    p("The Texas Historical Commission notes that Germans became the state's largest European immigrant group by the end of the nineteenth century, while Czech settlement became especially visible in the agricultural belt of Central and East-Central Texas. Their influence survives far beyond genealogy."),
+    p("The Texas Historical Commission documents Germans as the largest European immigrant group in Texas by the late nineteenth century and notes that Czech settlement often developed near German communities. In Fayette County, for example, the preserved Kreische brewery and the Painted Churches reveal different institutions and migration stories in one area, not a single ethnic territory."),
     p("Sausage-making merged into barbecue traditions. Dance halls that began as ethnic social spaces became landmarks of Texas music. Czech pastries became highway food. German limestone construction helped define Hill Country townscapes. Church festivals became community traditions attended by people with no connection to the original immigrant group."),
 
     h("The Hill Country is a cultural crossroads, not just a landscape"),
@@ -208,6 +208,10 @@ export const texasCulturalRegionsExplainedArticle: Article = {
       "Notice which neighboring city or state the area seems economically and culturally connected to.",
       "Remember that living communities are not museum exhibits; heritage continues to change as new people arrive.",
     ),
+
+    h("Compare three places without treating their cultures as boundaries"),
+    p("Start with the question you want to answer. In the Neches and Angelina river valleys, a trail map and the National Park Service account of Caddo settlement reveal the importance of routes before later colonial towns. In Fayette County, the Kreische brewery and the Painted Churches demonstrate how nearby communities can have different histories while sharing a regional economy. In Houston, the Historical Commission’s account of Vietnamese resettlement after 1975 shows a much later example of migration shaped by coastal livelihoods and urban opportunity."),
+    p("The comparison is useful for a trip or a school project: the first example calls for Indigenous history and archaeology, the second for local institutions and migration records, and the third for more recent community history. A modern heritage tourism map can help find these places but cannot establish when or why their cultures formed. Treat each site as evidence of one part of a living community’s history, not as proof of a fixed cultural border. Check public access and the operating site’s own visitor information before visiting."),
 
     h("There is no contradiction in having many Texases"),
     p("Regional difference does not weaken Texas identity. It explains it."),
