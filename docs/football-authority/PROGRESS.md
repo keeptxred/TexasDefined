@@ -1,3 +1,7 @@
+## 2026-12-15 — Batch027 exact 25-school assignment proposed
+
+Batch026 protected graduation [#8186](https://github.com/keeptxred/TexasDefined/pull/8186) merged `1aff620c3542ca3ecd304630347e29933dbae0b1`; canonical registry confirms 630 VERIFIED / 0 IMPLEMENTED / 662 NOT_REVIEWED. Reserve only the exact next 25. See [BATCH027-INTAKE.md](BATCH027-INTAKE.md). Next: protected assignment, individual first-five research and implementation, then remaining 20 and signed Chrome/independent ZIP audit. No Batch028 or new certification.
+
 ## 2026-12-15 — Batch026 independent audit passed; exact-25 signed technical certification proposed
 
 [Chrome 49418435462](https://github.com/keeptxred/TexasDefined/actions/runs/49418435462) and [independent ZIP/editorial audit 49592540709](https://github.com/keeptxred/TexasDefined/actions/runs/49592540709) passed: 75/75 viewport checks, 25/25 county reciprocals, 25/25 delivery policies, 17/8 Google/Bing split, 75 distinct decoded PNGs, exact signed Worker and six reviewed editorial blobs, 125 distinct overview paragraphs, 150 distinct FAQ questions, 102 attributed milestones, 25 venue profiles. See [BATCH026-PRODUCTION-EVIDENCE.md](BATCH026-PRODUCTION-EVIDENCE.md). Proposed exact-25 certification: 630 VERIFIED / 0 IMPLEMENTED / 662 NOT_REVIEWED; all 605 historical certificates intact. No actual indexing, complete factual/score certification, photo rights, manual WCAG or human editorial approval claimed. Next: protected graduation merge and confirm main exact counts/certificates; do not assign Batch027.

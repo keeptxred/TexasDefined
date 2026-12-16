@@ -15,99 +15,48 @@
     "NOT_REVIEWED": 662
   },
   "batch": {
-    "number": 26,
+    "number": 27,
     "slugs": [
-      "hull-daisetta",
-      "humble",
-      "humble-atascocita",
-      "humble-kingwood",
-      "humble-kingwood-park",
-      "humble-summer-creek",
-      "huntington",
-      "huntsville",
-      "hurst-bell",
-      "hutto",
-      "idalou",
-      "imperial-buena-vista",
-      "ingleside",
-      "ingram-moore",
-      "inspired-vision-academy-dallas",
-      "iola",
-      "iowa-park",
-      "ira",
-      "iraan",
-      "iredell",
-      "irving",
-      "irving-macarthur",
-      "irving-nimitz",
-      "italy",
-      "itasca"
+      "jacksboro",
+      "jacksonville",
+      "jarrell",
+      "jasper",
+      "jayton",
+      "jefferson",
+      "jersey-village",
+      "jewett-leon",
+      "joaquin",
+      "johnson-city-lbj",
+      "jonesboro",
+      "joshua",
+      "jourdanton",
+      "junction",
+      "karnes-city",
+      "katy-cinco-ranch",
+      "katy-freeman",
+      "katy-harmony",
+      "katy-jordan",
+      "katy-mayde-creek",
+      "katy-morton-ranch",
+      "katy-paetow",
+      "katy-seven-lakes",
+      "katy-taylor",
+      "katy-tompkins"
     ],
-    "state": "VERIFIED_BATCH_026_COMPLETE",
-    "dateAssigned": "2026-12-11",
-    "selectionRule": "First 25 canonical NOT_REVIEWED records with null batch in stable registry order after protected Batch025 graduation PR #8143",
-    "individuallyVerified": 25,
-    "remainingAssigned": 0,
-    "assignmentBranch": "feat/football-b026-assign-25-20261211",
+    "state": "ASSIGNED_BATCH_027",
+    "dateAssigned": "2026-12-15",
+    "selectionRule": "First 25 canonical NOT_REVIEWED records with null batch in stable registry order after protected Batch026 graduation PR #8186",
+    "individuallyVerified": 0,
+    "remainingAssigned": 25,
+    "assignmentBranch": "feat/football-b027-assign-25-20261215",
     "maxSchoolsPerBatch": 25,
     "currentSchool": null,
-    "nextSchool": null,
-    "implementedOnBranch": 25,
-    "remainingToImplement": 0,
-    "remainingToVerify": 0,
-    "notes": "25 independent guides passed signed Worker Chrome: 75 viewports, 25 county links, 25 Googlebot checks, exact 17/8 Google/Bing sitemap split, 75 screenshots, same closing Worker and zero failures. Independent original ZIP and exact editorial source audit passed. All 605 historical certifications preserved; no photo rights, manual accessibility, editor approval, complete scores or Google indexing claim.",
-    "noNextBatchAssigned": true,
-    "verifiedAt": "2026-12-15",
-    "completionBasis": "Non-skipped Chrome #49418435462, independently downloaded SHA256-verified artifact #16820074762 a785f03db6cb3959afe84ad6cd6a16bf3d49a921613c3d941908f058d18971bd; exact source 81f8c90da088f7fd0c4e8261a8dc0a6370a88f45, Worker 086b8bc4-a093-4a2e-b966-0a18ebb6c05e, signed deployment ledger #8551865737; separate audit #49592540709 decoded 75 PNGs and verified every report/ledger assertion and six exact reviewed source blobs.",
-    "technicalAcceptance": {
-      "schoolCount": 25,
-      "viewports": [
-        1366,
-        390,
-        320
-      ],
-      "schoolCasesPassed": 75,
-      "schoolCasesFailed": 0,
-      "countyCasesPassed": 25,
-      "countyCasesFailed": 0,
-      "screenshotsSaved": 75,
-      "browserExecutionCount": 1,
-      "workerVersionMatchesDeploy": true,
-      "observedWorkerVersions": [
-        "086b8bc4-a093-4a2e-b966-0a18ebb6c05e"
-      ],
-      "closingWorkerVersion": "086b8bc4-a093-4a2e-b966-0a18ebb6c05e",
-      "productionDeploymentGitSha": "81f8c90da088f7fd0c4e8261a8dc0a6370a88f45",
-      "chromeRunId": 49418435462,
-      "chromeArtifactId": 16820074762,
-      "chromeRunUrl": "https://github.com/keeptxred/TexasDefined/actions/runs/49418435462",
-      "chromeArtifactUrl": "https://github.com/keeptxred/TexasDefined/actions/runs/49418435462/artifacts/16820074762",
-      "artifactSha256": "a785f03db6cb3959afe84ad6cd6a16bf3d49a921613c3d941908f058d18971bd",
-      "githubWorkerLedgerDeploymentId": 8551865737,
-      "sitemapNotAssertedByThisChromeRun": false,
-      "googleDeliveryPolicyChecks": 25,
-      "googleSitemapEligible": 17,
-      "googlebotStagedBingOnly": 8,
-      "sitemapGoogleFeed": "/sitemap.xml",
-      "sitemapBingFeed": "/sitemap-bing-football.xml",
-      "editorialHumanSignoffsClaimed": 0,
-      "manualAccessibilityAccepted": false,
-      "schoolPhotoReuseRightsAccepted": false,
-      "limitation": "Technical browser and delivered robots/sitemap policy only; not Google indexing, current scores, photo license rights, manual WCAG/ADA or human editorial approval.",
-      "independentArtifactAuditRunId": 49592540709,
-      "independentArtifactAuditJobId": 152713597038,
-      "independentArtifactAuditArtifactId": 16904834814,
-      "independentArtifactAuditArtifactSha256": "ddd9dbf47946664a6fd37ac7db7a63ad653fb51aa16b91bfa772e3d4520d104c",
-      "independentArtifactAuditRunUrl": "https://github.com/keeptxred/TexasDefined/actions/runs/49592540709",
-      "independentZipSha256Matches": true,
-      "independentPngDecodes": 75,
-      "editorialSourceAuditPassed": true,
-      "editorialSourceAuditOverviewParagraphs": 125,
-      "editorialSourceAuditFaqQuestions": 150,
-      "editorialSourceAuditMilestones": 102,
-      "editorialSourceAuditVenueCoverage": 25,
-      "editorialSourceAuditMaxFiveWordJaccard": 0.00510204081632653
-    }
+    "nextSchool": "jacksboro",
+    "implementedOnBranch": 0,
+    "remainingToImplement": 25,
+    "remainingToVerify": 25,
+    "notes": "Assignment only. Preserve all 630 historical certifications; independently research each school and verify signed production Chrome and independent original artifact audit before graduation.",
+    "noNextBatchAssigned": true
   },
   "statusValues": [
     "NOT_REVIEWED",
@@ -21401,7 +21350,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/3AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/jacksboro",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 27
     },
     {
       "id": "uil:jacksonville",
@@ -21415,7 +21364,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/4AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/jacksonville",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 27
     },
     {
       "id": "uil:jarrell",
@@ -21429,7 +21378,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/4AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/jarrell",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 27
     },
     {
       "id": "uil:jasper",
@@ -21443,7 +21392,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/4AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/jasper",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 27
     },
     {
       "id": "uil:jayton",
@@ -21457,7 +21406,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/1AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/jayton",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 27
     },
     {
       "id": "uil:jefferson",
@@ -21471,7 +21420,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/3AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/jefferson",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 27
     },
     {
       "id": "uil:jersey-village",
@@ -21485,7 +21434,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/6ABBFB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/jersey-village",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 27
     },
     {
       "id": "uil:jewett-leon",
@@ -21499,7 +21448,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/2AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/jewett-leon",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 27
     },
     {
       "id": "uil:joaquin",
@@ -21513,7 +21462,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/2AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/joaquin",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 27
     },
     {
       "id": "uil:johnson-city-lbj",
@@ -21527,7 +21476,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/2AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/johnson-city-lbj",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 27
     },
     {
       "id": "uil:jonesboro",
@@ -21541,7 +21490,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/1AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/jonesboro",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 27
     },
     {
       "id": "uil:joshua",
@@ -21555,7 +21504,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/5AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/joshua",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 27
     },
     {
       "id": "uil:jourdanton",
@@ -21569,7 +21518,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/3AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/jourdanton",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 27
     },
     {
       "id": "uil:junction",
@@ -21583,7 +21532,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/2AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/junction",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 27
     },
     {
       "id": "uil:karnes-city",
@@ -21597,7 +21546,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/3AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/karnes-city",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 27
     },
     {
       "id": "uil:katy",
@@ -21684,7 +21633,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/6ABBFB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/katy-cinco-ranch",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 27
     },
     {
       "id": "uil:katy-freeman",
@@ -21698,7 +21647,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/5AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/katy-freeman",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 27
     },
     {
       "id": "uil:katy-harmony",
@@ -21712,7 +21661,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/4AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/katy-harmony",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 27
     },
     {
       "id": "uil:katy-jordan",
@@ -21726,7 +21675,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/6ABBFB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/katy-jordan",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 27
     },
     {
       "id": "uil:katy-mayde-creek",
@@ -21740,7 +21689,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/6ABBFB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/katy-mayde-creek",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 27
     },
     {
       "id": "uil:katy-morton-ranch",
@@ -21754,7 +21703,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/6ABBFB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/katy-morton-ranch",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 27
     },
     {
       "id": "uil:katy-paetow",
@@ -21768,7 +21717,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/6ABBFB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/katy-paetow",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 27
     },
     {
       "id": "uil:katy-seven-lakes",
@@ -21782,7 +21731,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/6ABBFB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/katy-seven-lakes",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 27
     },
     {
       "id": "uil:katy-taylor",
@@ -21796,7 +21745,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/6ABBFB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/katy-taylor",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 27
     },
     {
       "id": "uil:katy-tompkins",
@@ -21810,7 +21759,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/6ABBFB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/katy-tompkins",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 27
     },
     {
       "id": "uil:kaufman",
