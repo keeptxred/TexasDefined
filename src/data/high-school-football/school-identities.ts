@@ -14,6 +14,11 @@ export type VerifiedFootballSchoolIdentity = {
 // Verify identities classification-first (6A, then 5A through 1A); the original user-supplied seed list
 // must never control profile availability, public order, or enrichment priority.
 export const VERIFIED_FOOTBALL_SCHOOL_IDENTITIES: readonly VerifiedFootballSchoolIdentity[] = [
+  { slug: 'jefferson', mascot: 'Bulldogs', sourceUrl: 'https://jeffersonisd.org/53803_3', sourceLabel: 'Official school or UIL athletics identity', verifiedAt: '2026-12-15' },
+  { slug: 'jersey-village', mascot: 'Falcons', sourceUrl: 'https://jerseyvillage.cfisd.net/athletics', sourceLabel: 'Official school or UIL athletics identity', verifiedAt: '2026-12-15' },
+  { slug: 'jewett-leon', mascot: 'Cougars', sourceUrl: 'https://www.leonisd.net/apps/pages/leonhighschool', sourceLabel: 'Official school or UIL athletics identity', verifiedAt: '2026-12-15' },
+  { slug: 'joaquin', mascot: 'Rams', sourceUrl: 'https://www.uiltexas.org/football/state-team-mp/joaquin-2025-2026-football', sourceLabel: 'Official school or UIL athletics identity', verifiedAt: '2026-12-15', colors: 'Blue, White and Black', colorsSourceUrl: 'https://www.uiltexas.org/football/state-team-mp/joaquin-2025-2026-football', colorsSourceLabel: 'Official 2025–26 UIL state team profile', colorsVerifiedAt: '2026-12-15' },
+  { slug: 'johnson-city-lbj', mascot: 'Eagles', sourceUrl: 'https://www.jc.txed.net/o/jcisd/page/high-school-homepage', sourceLabel: 'Official school or UIL athletics identity', verifiedAt: '2026-12-15' },
   { slug: 'jacksboro', mascot: 'Tigers', sourceUrl: 'https://www.jacksborotigers.com/sport/football/boys/', sourceLabel: 'Official school or UIL athletics identity', verifiedAt: '2026-12-15' },
   { slug: 'jacksonville', mascot: 'Indians', sourceUrl: 'https://jhs.jisd.org/86805_3', sourceLabel: 'Official school or UIL athletics identity', verifiedAt: '2026-12-15' },
   { slug: 'jarrell', mascot: 'Cougars', sourceUrl: 'https://jhs.jarrellisd.org/athletics/jarrell-high-school-athletics', sourceLabel: 'Official school or UIL athletics identity', verifiedAt: '2026-12-15' },

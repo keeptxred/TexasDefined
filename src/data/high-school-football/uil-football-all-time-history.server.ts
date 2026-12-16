@@ -217,6 +217,9 @@ export function allTimeFootballHistoryFromLoaded(
   const isJasperClassTypo = normalizedName === 'jasper'
     && base.stateTitles === 0 && base.stateFinalAppearances === 1
     && /^4AD2:\s*2004$/i.test(base.appearanceYears.trim());
+  const isJeffersonClassTypo = normalizedName === 'jefferson'
+    && base.stateTitles === 1 && base.stateFinalAppearances === 1
+    && /^4A:\s*1986\*$/i.test(base.appearanceYears.trim());
   const documentedCorrection = isCarroll2003Typo ? {
     note: "UIL's summary incorrectly marks the 2003 Carroll appearance as a title. UIL's direct game recap says Katy won 16–15; Carroll ISD counts eight actual championships.",
     sourceUrl: 'https://www.uiltexas.org/100/football',
@@ -250,6 +253,9 @@ export function allTimeFootballHistoryFromLoaded(
   } : isJasperClassTypo ? {
     note: "UIL's 2004 championship-year archive identifies Jasper as Class 3A Division II runner-up to Gilmer, not Class 4A Division II.",
     sourceUrl: 'https://www.uiltexas.org/football/archives/P248',
+  } : isJeffersonClassTypo ? {
+    note: "The original UIL 1986 playoff archive lists Jefferson as Class 3A champion over Cuero; the aggregate table labels the title 4A.",
+    sourceUrl: 'https://www.uiltexas.org/historical-archives/athletics/archives/football/playoff_text/86at_bfb.html',
   } : undefined;
 
   const supplementedFinals = (recentHistory?.finals ?? [])
@@ -264,7 +270,7 @@ export function allTimeFootballHistoryFromLoaded(
   return {
     stateTitles: base.stateTitles - (isCarroll2003Typo ? 1 : 0) + (isIraanTitleTypo ? 1 : 0) + supplementedFinals.filter((final) => final.result === 'Champion').length,
     stateFinalAppearances: base.stateFinalAppearances + supplementedFinals.length,
-    appearanceYears: isCarroll2003Typo ? base.appearanceYears.replace(/03\*/, '03') : isInglesideClassTypo ? '1A:1962,64' : isHullDaisettaClassTypo ? '1A:1961,79*' : isIowaParkClassTypo ? '2A:1969*,70*' : isIraanTitleTypo ? '2A:1996*; 2AD2:2016' : isHuntsvilleClassTypo ? '2A:1953*; 4A:1980*' : isBellClassTypo ? '5A:1982' : isHuttoClassTypo ? '3AD2:2005' : isIdalouClassTypo ? '2AD2:2010*' : isJacksboroClassTypo ? '2A:1962*,71*' : isJasperClassTypo ? '3AD2:2004' : base.appearanceYears,
+    appearanceYears: isCarroll2003Typo ? base.appearanceYears.replace(/03\*/, '03') : isInglesideClassTypo ? '1A:1962,64' : isHullDaisettaClassTypo ? '1A:1961,79*' : isIowaParkClassTypo ? '2A:1969*,70*' : isIraanTitleTypo ? '2A:1996*; 2AD2:2016' : isHuntsvilleClassTypo ? '2A:1953*; 4A:1980*' : isBellClassTypo ? '5A:1982' : isHuttoClassTypo ? '3AD2:2005' : isIdalouClassTypo ? '2AD2:2010*' : isJacksboroClassTypo ? '2A:1962*,71*' : isJasperClassTypo ? '3AD2:2004' : isJeffersonClassTypo ? '3A:1986*' : base.appearanceYears,
     documentedCorrection,
     publishedThroughYear: history.publishedThroughYear,
     supplementedFinals,
