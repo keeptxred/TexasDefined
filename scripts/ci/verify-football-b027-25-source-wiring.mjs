@@ -1,10 +1,17 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {B027_SLUGS,B027_ORIGINAL_GOOGLE_ELIGIBLE,B027_ORIGINAL_GOOGLE_STAGED,isBatch027SourceImplemented,isBatch027Assigned,batch027AssignmentView,batch027PreAssignmentView} from './football-b027-source-state.mjs';
+import {B027_SLUGS,B027_ORIGINAL_GOOGLE_ELIGIBLE,B027_ORIGINAL_GOOGLE_STAGED,isBatch027SourceImplemented,certifiedBatch027,batch027SourceView,isBatch027Assigned,batch027AssignmentView,batch027PreAssignmentView} from './football-b027-source-state.mjs';
 import {certifiedBatch026} from './football-b026-source-state.mjs';
 import {validateLedger} from '../data/check-football-authority-official-sources.mjs';
 const read=p=>readFileSync(new URL('../../'+p,import.meta.url),'utf8');
-const reg=JSON.parse(read('docs/football-authority/REGISTRY.json'));
+const rawReg=JSON.parse(read('docs/football-authority/REGISTRY.json'));
+assert.ok(isBatch027SourceImplemented(rawReg)||certifiedBatch027(rawReg),'Exact source-only state or independently audited signed certificate');
+if(certifiedBatch027(rawReg)){
+ for(const mutate of [r=>{r.schoolRecords.find(x=>x.batch===27).status='IMPLEMENTED'},r=>{r.schoolRecords.find(x=>x.batch===27).actualProductionVerified=false},r=>{r.schoolRecords.find(x=>x.batch===27).technicalBrowserRun=1},r=>{r.batch.slugs[0]=r.batch.slugs[1]},r=>{r.counts.VERIFIED=654},r=>{r.schoolRecords.find(x=>x.batch===27).schoolPhotoReuseRightsAccepted=true},r=>{r.batch.technicalAcceptance.independentZipSha256Matches=false},r=>{r.batch.technicalAcceptance.artifactSha256='0'.repeat(64)},r=>{r.batch.technicalAcceptance.googleSitemapEligible=21},r=>{r.batch.technicalAcceptance.editorialSourceAuditPassed=false},r=>{r.completedBatches.find(x=>x.number===27).technicalAcceptance.independentPngDecodes=74}]){
+  const bad=structuredClone(rawReg);mutate(bad);assert.equal(certifiedBatch027(bad),false);assert.equal(batch027PreAssignmentView(bad),bad);
+ }
+}
+const reg=batch027SourceView(rawReg);
 assert.ok(isBatch027SourceImplemented(reg),'Exact 25 source-only records required');
 assert.ok(isBatch027Assigned(batch027AssignmentView(reg)),'Original canonical roster preserved');
 assert.ok(certifiedBatch026(batch027PreAssignmentView(reg)),'Preserve all 630 historical certificates');
@@ -68,4 +75,4 @@ assert.deepEqual(B027_SLUGS.filter(s=>!google.teamIndexableSlugs.includes(s)),B0
 const browser=read('scripts/ci/verify-football-b027-production.mjs');
 assert.match(browser,/const report=\{batch:27,sourceCommit:/);
 assert.match(browser,/assert\.equal\(report\.batch,27,/);
-console.log('PASS 25 individually authored Batch027 guides, 125 distinct paragraphs, 150 distinct FAQ questions, 25 county edges and source watches; all 630 historical certificates preserved; no graduation.');
+console.log('PASS 25 individually authored Batch027 guides, 125 distinct paragraphs, 150 distinct FAQ questions, 25 county edges and source watches; all 630 historical certificates preserved; exact signed evidence required for graduation.');
