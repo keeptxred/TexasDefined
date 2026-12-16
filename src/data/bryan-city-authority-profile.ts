@@ -31,7 +31,7 @@ export const bryanCityAuthorityProfile: CityAuthorityProfile = {
       },
       {
         "question": "Are the history tours free?",
-        "answer": "Destination Bryan offers two free self-guided digital-passport routes. The walking route has 35 stops and the driving route 18; separately operated venues may charge or limit admission.",
+        "answer": "Destination Bryan offers two free self-guided digital-passport routes. The walking route has 35 stops and the driving route has 18 stops; separately operated venues may charge or limit admission.",
         "href": "https://www.destinationbryan.com/history/"
       },
       {
@@ -97,13 +97,13 @@ export const bryanCityAuthorityProfile: CityAuthorityProfile = {
       "title": "Lake Walk",
       "eyebrow": "Outdoors",
       "href": "https://lakewalktx.com/place/the-lookout-tower/",
-      "summary": "Explore the lake-area public-facing amenities and verify tower access and event hours."
+      "summary": "The 75-foot observation tower at 4100 Lake Atlas Drive offers three viewpoints overlooking the surrounding development. Check the operator's common-area rules and event calendar; an outdoor visit does not require climbing the tower."
     },
     {
       "title": "Legends Event Center",
       "eyebrow": "Sports and family activities",
       "href": "https://bryanlegends.com/",
-      "summary": "City-owned sports facility with courts, an arcade and scheduled public sessions; tournament access and open gym are distinct."
+      "summary": "The city-owned facility opened in December 2022. Its 16 indoor volleyball courts convert to eight basketball courts; four sand courts are separate. Check the operator's open-gym schedule, tournament admission, arcade costs and any required booking before visiting."
     },
     {
       "title": "Bryan Taco Trail",
@@ -133,7 +133,7 @@ export const bryanCityAuthorityProfile: CityAuthorityProfile = {
       },
       {
         "title": "Half-day history loop",
-        "summary": "Drive to Boonville Heritage Park and the African American Museum after downtown; stop at individual venues instead of attempting every passport check-in at once.",
+        "summary": "The 18-stop driving tour takes about an hour without extended stops. Begin with the county-seat story at Boonville Heritage Park, then visit the Brazos Valley African American Museum and learn about Freedman Town. The route also interprets the former interurban railway and RELLIS; stay on public roads and verify access before entering any campus or private property. Allow a half-day for interior visits.",
         "href": "https://www.destinationbryan.com/media/press-releases/destination-bryan-launches-two-free-self-guided-history-tours/"
       },
       {
@@ -188,6 +188,11 @@ export const bryanCityAuthorityProfile: CityAuthorityProfile = {
         "title": "Local history and art on a rainy day",
         "summary": "Choose the Carnegie History Center for research, the Brazos Valley African American Museum for cultural history, or a scheduled movie at the Queen. Each has a different purpose; do not treat the historical library as a children's play venue.",
         "href": "https://www.bcslibraries.org/libraries/"
+      },
+      {
+        "title": "Match the indoor stop to the age group",
+        "summary": "For a mixed-age group, pair a history museum with arcade time or an indoor playground, rather than expecting children to spend a whole afternoon in an archive. Destination Bryan's indoor guide lists Smarty Sprouts, Jumping World and other options; check each operator's age, height, waiver and supervision rules before paying.",
+        "href": "https://www.destinationbryan.com/media/press-releases/beat-the-weather-in-bryan-14-indoor-experiences-worth-exploring/"
       }
     ],
     "gettingAround": [
@@ -207,7 +212,7 @@ export const bryanCityAuthorityProfile: CityAuthorityProfile = {
     "shoppingEntertainment": [
       {
         "title": "Taco Trail",
-        "summary": "Pick two stops in the same part of town instead of treating the passport as a timed race. Check menus and hours; dietary needs and purchase costs vary.",
+        "summary": "Sign up for the digital passport and check in at participating locally owned restaurants to earn points toward rewards. For a two-stop comparison, try a traditional al pastor offering and a different preparation such as birria; the tourism bureau identifies Taqueria Poblana and Don Chente as examples, not independent taste-test winners. Check menus and dietary requirements directly, and spread visits over multiple meals instead of rushing to finish the trail.",
         "href": "https://www.destinationbryan.com/eat-drink/tacos/"
       },
       {
@@ -284,6 +289,42 @@ export const bryanCityAuthorityProfile: CityAuthorityProfile = {
         {
           "label": "Texas Historical Commission district listing",
           "href": "https://thc.texas.gov/news-releases/national-register-lists-downtown-bryan-historic-district"
+        }
+      ]
+    },
+    {
+      "title": "Annual traditions and edition-specific dates",
+      "summary": "Boonville Days, the Brazos Valley Fair & Rodeo, the songwriter festival, vineyard harvest events and Hispanic heritage celebrations are useful seasonal trip leads. Their 2026 editions are past; confirm each new edition directly rather than carrying old dates into 2027. The Downtown Bryan Street & Art Fair has its own confirmed April 2027 date.",
+      "links": [
+        {
+          "label": "Destination Bryan annual events",
+          "href": "https://www.destinationbryan.com/events/annual/"
+        },
+        {
+          "label": "Downtown Bryan Street & Art Fair",
+          "href": "https://downtownbryan.org/art-fair"
+        },
+        {
+          "label": "Brazos Valley Fair & Rodeo",
+          "href": "https://www.brazosvalleyfair.com/"
+        },
+        {
+          "label": "Brazos Valley Museum of Natural History",
+          "href": "https://www.brazosvalleymuseum.org/"
+        }
+      ]
+    },
+    {
+      "title": "Tournament travel and the local economy",
+      "summary": "Destination Bryan reports an estimated $18.2 million summer 2026 economic impact associated with Legends Event Center events, compared with $15.9 million in summer 2025. This is the tourism bureau's estimate including indirect effects, not facility revenue or an independently audited profit figure. For visitors, large tournaments are a reason to check lodging and venue access early.",
+      "links": [
+        {
+          "label": "Destination Bryan economic impact release",
+          "href": "https://www.destinationbryan.com/media/press-releases/legends-event-center-generates-18-2-million-in-summer-economic-impact-for-bryan/"
+        },
+        {
+          "label": "Legends operator",
+          "href": "https://bryanlegends.com/"
         }
       ]
     }
