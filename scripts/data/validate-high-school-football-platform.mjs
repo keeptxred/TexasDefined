@@ -1,4 +1,4 @@
-import {isBatch027Assigned} from '../ci/football-b027-source-state.mjs';
+import {isBatch027Assigned,isBatch027SourceImplemented} from '../ci/football-b027-source-state.mjs';
 import {isBatch026Assigned,isBatch026SourceImplemented,certifiedBatch026} from '../ci/football-b026-source-state.mjs';
 import { isBatch025Assigned, isBatch025SourceImplemented, certifiedBatch025 } from '../ci/football-b025-source-state.mjs';
 import { isBatch024Assigned, isBatch024SourceImplemented, certifiedBatch024 } from '../ci/football-b024-source-state.mjs';
@@ -3204,8 +3204,8 @@ for (const cohort of ['first','second','third','fourth','fifth']) {
       if((!isBatch024Assigned(r)&&!isBatch024SourceImplemented(r)&&!certifiedBatch024(r))||!certifiedBatch023(r)||!certifiedBatch022(r)||!certifiedBatch021(r)||!certifiedBatch020(r)||!certifiedBatch019(r)||!certifiedBatch018(r)||!certifiedBatch017(r)||!certifiedBatch016(r)||!certifiedBatch015(r))
         errors.push('Batch024 requires exact canonical assignment, source-implemented roster or signed certification and every signed historical certificate');
     } else if(r.batch.number===27){
-      if(!isBatch027Assigned(r)||!certifiedBatch026(r)||!certifiedBatch025(r)||!certifiedBatch024(r)||!certifiedBatch023(r)||!certifiedBatch022(r)||!certifiedBatch021(r)||!certifiedBatch020(r)||!certifiedBatch019(r)||!certifiedBatch018(r)||!certifiedBatch017(r)||!certifiedBatch016(r)||!certifiedBatch015(r))
-        errors.push('Batch027 requires exact canonical assignment and every signed historical certificate');
+      if((!isBatch027Assigned(r)&&!isBatch027SourceImplemented(r))||!certifiedBatch026(r)||!certifiedBatch025(r)||!certifiedBatch024(r)||!certifiedBatch023(r)||!certifiedBatch022(r)||!certifiedBatch021(r)||!certifiedBatch020(r)||!certifiedBatch019(r)||!certifiedBatch018(r)||!certifiedBatch017(r)||!certifiedBatch016(r)||!certifiedBatch015(r))
+        errors.push('Batch027 requires exact canonical assignment or source-only implementation and every signed historical certificate');
     } else if(r.batch.number===26){
       if((!isBatch026Assigned(r)&&!isBatch026SourceImplemented(r)&&!certifiedBatch026(r))||!certifiedBatch025(r)||!certifiedBatch024(r)||!certifiedBatch023(r)||!certifiedBatch022(r)||!certifiedBatch021(r)||!certifiedBatch020(r)||!certifiedBatch019(r)||!certifiedBatch018(r)||!certifiedBatch017(r)||!certifiedBatch016(r)||!certifiedBatch015(r))
         errors.push('Batch026 requires exact canonical assignment, source-only implementation or independently audited signed certification and every signed historical certificate');

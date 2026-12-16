@@ -1,3 +1,7 @@
+## 2026-12-16 — Batch027 exact-25 source implementation and signed acceptance wiring proposed
+
+All five individually researched cohorts authored with school-specific histories, campus sources, county reciprocals, FAQs, source watches and preservation of current separate results ledger. Proposed registry: 630 VERIFIED / 25 IMPLEMENTED / 637 NOT_REVIEWED. No production promotion: exact signed Worker Chrome 75 viewports, 25 reciprocal county cases, 25 Googlebot checks, 20/5 Google/Bing sitemap split and independent original ZIP audit still required. No rights-cleared photos, manual accessibility, human editorial approval or actual Google indexing claim. No Batch028.
+
 ## 2026-12-15 — Batch027 exact 25-school assignment proposed
 
 Batch026 protected graduation [#8186](https://github.com/keeptxred/TexasDefined/pull/8186) merged `1aff620c3542ca3ecd304630347e29933dbae0b1`; canonical registry confirms 630 VERIFIED / 0 IMPLEMENTED / 662 NOT_REVIEWED. Reserve only the exact next 25. See [BATCH027-INTAKE.md](BATCH027-INTAKE.md). Next: protected assignment, individual first-five research and implementation, then remaining 20 and signed Chrome/independent ZIP audit. No Batch028 or new certification.

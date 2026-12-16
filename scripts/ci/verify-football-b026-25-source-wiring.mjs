@@ -1,4 +1,4 @@
-import {isBatch027Assigned,batch027PreAssignmentView} from './football-b027-source-state.mjs';
+import {isBatch027Assigned,batch027AssignmentView,batch027PreAssignmentView} from './football-b027-source-state.mjs';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {B026_SLUGS,B026_ORIGINAL_GOOGLE_ELIGIBLE,B026_ORIGINAL_GOOGLE_STAGED,isBatch026SourceImplemented,certifiedBatch026,batch026SourceView,isBatch026Assigned,batch026AssignmentView,batch026PreAssignmentView} from './football-b026-source-state.mjs';
@@ -6,7 +6,7 @@ import {certifiedBatch025} from './football-b025-source-state.mjs';
 import {validateLedger} from '../data/check-football-authority-official-sources.mjs';
 const read=p=>readFileSync(new URL('../../'+p,import.meta.url),'utf8');
 const currentReg=JSON.parse(read('docs/football-authority/REGISTRY.json'));
-if(currentReg.batch.number===27){assert.ok(isBatch027Assigned(currentReg));for(const mutate of [r=>{r.batch.slugs[0]=r.batch.slugs[1]},r=>{r.schoolRecords.find(x=>x.batch===27).status='VERIFIED'},r=>{r.schoolRecords.find(x=>x.batch===27).actualProductionVerified=true},r=>{r.counts.VERIFIED=631},r=>{r.completedBatches.find(x=>x.number===26).technicalAcceptance.artifactSha256='0'.repeat(64)}]){const bad=structuredClone(currentReg);mutate(bad);assert.ok(!isBatch027Assigned(bad)||!certifiedBatch026(batch027PreAssignmentView(bad)));}}
+if(currentReg.batch.number===27){assert.ok(isBatch027Assigned(batch027AssignmentView(currentReg)));for(const mutate of [r=>{r.batch.slugs[0]=r.batch.slugs[1]},r=>{r.schoolRecords.find(x=>x.batch===27).status='VERIFIED'},r=>{r.schoolRecords.find(x=>x.batch===27).actualProductionVerified=true},r=>{r.counts.VERIFIED=631},r=>{r.completedBatches.find(x=>x.number===26).technicalAcceptance.artifactSha256='0'.repeat(64)}]){const bad=structuredClone(currentReg);mutate(bad);assert.ok(!isBatch027Assigned(batch027AssignmentView(bad))||!certifiedBatch026(batch027PreAssignmentView(bad)));}}
 const rawReg=batch027PreAssignmentView(currentReg);
 assert.ok(isBatch026SourceImplemented(rawReg)||certifiedBatch026(rawReg),'Exact source-only state or independently verified signed certificate');
 if(certifiedBatch026(rawReg)){
