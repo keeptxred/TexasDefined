@@ -61,6 +61,15 @@ const CITY_OVERRIDES: Record<string, AuthorityOverride> = {
       { type: 'jurisdiction-overlap', targetId: 'county:rockwall' },
     ],
   ),
+  bryan: {
+    ...city(
+      'Bryan is the Brazos County seat, with a railroad-era downtown, free self-guided history routes, museums and separate recreation districts at Midtown Park and Lake Walk. It is a distinct municipality from College Station and Texas A&M’s main campus; use current organizer and municipal information for events, services and exact-address decisions.',
+      'https://www.bryantx.gov/', 'central-texas', undefined,
+      ['brazos-valley', 'county-seat', 'railroad-history', 'historic-downtown', 'tourism'],
+      [{ type: 'located-in-county', targetId: 'county:brazos' }],
+    ),
+    sourceCheckedAt: '2026-12-16',
+  },
   'del-rio': {
     ...city(
     'Del Rio is the Val Verde County seat along the Rio Grande opposite Ciudad Acuña, built around the spring-fed San Felipe Creek and shaped by the US–Mexico border, Laughlin Air Force Base and nearby Amistad National Recreation Area. Del Rio is not the reservoir itself: the NPS visitor center, boat ramps and recreation sites lie west of the city and have separate lake-use permits and changing water-access conditions. Downtown museums, the San Felipe neighborhood and municipal services belong to the city, while school, utility, property-tax and county-service questions require an exact address.',
