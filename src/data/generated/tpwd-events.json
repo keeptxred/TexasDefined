@@ -1,19 +1,7 @@
 {
-  "generatedAt": "2026-12-15T08:44:06.303Z",
+  "generatedAt": "2026-12-16T05:05:10.607Z",
   "sourceUrl": "https://tpwd.texas.gov/calendar",
   "events": [
-    {
-      "title": "Kids’ Golf Club",
-      "startDate": "2026-12-15",
-      "parkKey": "lockhart",
-      "officialUrl": "https://tpwd.texas.gov/calendar/lockhart/not-my-programs/copy_of_kids2019-golf-club/2026-12-15"
-    },
-    {
-      "title": "Preschool in the Park: Tracks & Scats",
-      "startDate": "2026-12-15",
-      "parkKey": "lockhart",
-      "officialUrl": "https://tpwd.texas.gov/calendar/lockhart/preschool/copy6_of_preschool-in-the-park-birds/2026-12-15"
-    },
     {
       "title": "Archery 101",
       "startDate": "2026-12-16",
@@ -957,6 +945,12 @@
       "officialUrl": "https://tpwd.texas.gov/calendar/guadalupe-river/copy4_of_honey-creek-nature-hike/2026-12-20"
     },
     {
+      "title": "iNaturalist Hike",
+      "startDate": "2026-12-20",
+      "parkKey": "lake-arrowhead",
+      "officialUrl": "https://tpwd.texas.gov/calendar/lake-arrowhead/inaturalist-hike-26/2026-12-20"
+    },
+    {
       "title": "Know your Knots",
       "startDate": "2026-12-20",
       "parkKey": "lake-casa-blanca",
@@ -1479,6 +1473,12 @@
       "officialUrl": "https://tpwd.texas.gov/calendar/caddo-lake/spark-to-smores/2026-12-26"
     },
     {
+      "title": "The Atlatl",
+      "startDate": "2026-12-26",
+      "parkKey": "lake-arrowhead",
+      "officialUrl": "https://tpwd.texas.gov/calendar/lake-arrowhead/the-atlatl-34/2026-12-26"
+    },
+    {
       "title": "Track Talk",
       "startDate": "2026-12-26",
       "parkKey": "dinosaur-valley",
@@ -1615,6 +1615,12 @@
       "startDate": "2026-12-27",
       "parkKey": "dinosaur-valley",
       "officialUrl": "https://tpwd.texas.gov/calendar/dinosaur-valley/birding-101/2026-12-27"
+    },
+    {
+      "title": "Skins & Skulls",
+      "startDate": "2026-12-27",
+      "parkKey": "lake-arrowhead",
+      "officialUrl": "https://tpwd.texas.gov/calendar/lake-arrowhead/skins-skulls-28/2026-12-27"
     },
     {
       "title": "Track Talk",
@@ -3057,6 +3063,12 @@
       "officialUrl": "https://tpwd.texas.gov/calendar/davis-mountains/indian-lodge-tour-1/2027-01-08"
     },
     {
+      "title": "Star Party in the Borderlands *Reservations Required*",
+      "startDate": "2027-01-08",
+      "parkKey": "barton-warnock",
+      "officialUrl": "https://tpwd.texas.gov/calendar/barton-warnock/copy6_of_star-party-in-the-borderlands-reservations-required/2027-01-08"
+    },
+    {
       "title": "What's That Beak For?",
       "startDate": "2027-01-08",
       "parkKey": "lake-somerville-state-park-nails-creek-unit",
@@ -3163,6 +3175,12 @@
       "startDate": "2027-01-09",
       "parkKey": "lake-brownwood",
       "officialUrl": "https://tpwd.texas.gov/calendar/lake-brownwood/star-party-3/2027-01-09"
+    },
+    {
+      "title": "The Atlatl: A Hurl into the Past",
+      "startDate": "2027-01-09",
+      "parkKey": "barton-warnock",
+      "officialUrl": "https://tpwd.texas.gov/calendar/barton-warnock/copy3_of_the-atlatl-a-hurl-into-the-past-2/2027-01-09"
     },
     {
       "title": "Winter Bird Walk",
@@ -3661,6 +3679,12 @@
       "startDate": "2027-01-30",
       "parkKey": "brazos-bend",
       "officialUrl": "https://tpwd.texas.gov/calendar/brazos-bend/all-about-us_11-28-26/2027-01-30"
+    },
+    {
+      "title": "Art in the Park",
+      "startDate": "2027-01-30",
+      "parkKey": "purtis-creek",
+      "officialUrl": "https://tpwd.texas.gov/calendar/purtis-creek/copy_of_2026-programs/january-2026/copy_of_art-in-the-park/2027-01-30"
     },
     {
       "title": "Binoculars 101",
