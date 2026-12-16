@@ -14,6 +14,11 @@ export type VerifiedFootballSchoolIdentity = {
 // Verify identities classification-first (6A, then 5A through 1A); the original user-supplied seed list
 // must never control profile availability, public order, or enrichment priority.
 export const VERIFIED_FOOTBALL_SCHOOL_IDENTITIES: readonly VerifiedFootballSchoolIdentity[] = [
+  { slug: 'jacksboro', mascot: 'Tigers', sourceUrl: 'https://www.jacksborotigers.com/sport/football/boys/', sourceLabel: 'Official school or UIL athletics identity', verifiedAt: '2026-12-15' },
+  { slug: 'jacksonville', mascot: 'Indians', sourceUrl: 'https://jhs.jisd.org/86805_3', sourceLabel: 'Official school or UIL athletics identity', verifiedAt: '2026-12-15' },
+  { slug: 'jarrell', mascot: 'Cougars', sourceUrl: 'https://jhs.jarrellisd.org/athletics/jarrell-high-school-athletics', sourceLabel: 'Official school or UIL athletics identity', verifiedAt: '2026-12-15' },
+  { slug: 'jasper', mascot: 'Bulldogs', sourceUrl: 'https://athletics.jasperisd.net/23527_1', sourceLabel: 'Official school or UIL athletics identity', verifiedAt: '2026-12-15' },
+  { slug: 'jayton', mascot: 'Jaybirds', sourceUrl: 'https://www.uiltexas.org/football/state-team-mp/jayton-2026-2027-football', sourceLabel: 'Official school or UIL athletics identity', verifiedAt: '2026-12-15', colors: 'Black and Vegas Gold', colorsSourceUrl: 'https://www.uiltexas.org/football/state-team-mp/jayton-2026-2027-football', colorsSourceLabel: 'Official UIL state team profile', colorsVerifiedAt: '2026-12-15' },
   { slug: 'itasca', mascot: 'Wampus Cats', sourceUrl: 'https://www.itascaisd.org/page/athletics', sourceLabel: 'Official school or district athletics identity', verifiedAt: '2026-12-14' },
   { slug: 'italy', mascot: 'Gladiators', sourceUrl: 'https://ihs.italyisd.org/o/ihs/live-feed?page_no=17', sourceLabel: 'Official school or district athletics identity', verifiedAt: '2026-12-14' },
   { slug: 'iredell', mascot: 'Dragons', sourceUrl: 'https://www.iredell-isd.com/athletics/', sourceLabel: 'Official school or district athletics identity', verifiedAt: '2026-12-14' },

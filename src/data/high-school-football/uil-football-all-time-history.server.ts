@@ -211,6 +211,12 @@ export function allTimeFootballHistoryFromLoaded(
   const isIdalouClassTypo = normalizedName === 'idalou'
     && base.stateTitles === 1 && base.stateFinalAppearances === 1
     && /^3AD2:\s*2010\*$/i.test(base.appearanceYears.trim());
+  const isJacksboroClassTypo = normalizedName === 'jacksboro'
+    && base.stateTitles === 2 && base.stateFinalAppearances === 2
+    && /^4A:\s*1962\*,\s*(?:19)?71\*$/i.test(base.appearanceYears.trim());
+  const isJasperClassTypo = normalizedName === 'jasper'
+    && base.stateTitles === 0 && base.stateFinalAppearances === 1
+    && /^4AD2:\s*2004$/i.test(base.appearanceYears.trim());
   const documentedCorrection = isCarroll2003Typo ? {
     note: "UIL's summary incorrectly marks the 2003 Carroll appearance as a title. UIL's direct game recap says Katy won 16–15; Carroll ISD counts eight actual championships.",
     sourceUrl: 'https://www.uiltexas.org/100/football',
@@ -238,6 +244,12 @@ export function allTimeFootballHistoryFromLoaded(
   } : isIdalouClassTypo ? {
     note: "The UIL 2010 championship-year archive records Idalou as Class 2A Division II champion over Lexington, rather than the aggregate row's Class 3A Division II.",
     sourceUrl: 'https://www.uiltexas.org/football/archives/P184',
+  } : isJacksboroClassTypo ? {
+    note: "The UIL championship-year archive places Jacksboro's 1962 and 1971 championships in Class 2A, not the aggregate row's 4A.",
+    sourceUrl: 'https://www.uiltexas.org/historical-archives/athletics/archives/football/champions.html',
+  } : isJasperClassTypo ? {
+    note: "UIL's 2004 championship-year archive identifies Jasper as Class 3A Division II runner-up to Gilmer, not Class 4A Division II.",
+    sourceUrl: 'https://www.uiltexas.org/football/archives/P248',
   } : undefined;
 
   const supplementedFinals = (recentHistory?.finals ?? [])
@@ -252,7 +264,7 @@ export function allTimeFootballHistoryFromLoaded(
   return {
     stateTitles: base.stateTitles - (isCarroll2003Typo ? 1 : 0) + (isIraanTitleTypo ? 1 : 0) + supplementedFinals.filter((final) => final.result === 'Champion').length,
     stateFinalAppearances: base.stateFinalAppearances + supplementedFinals.length,
-    appearanceYears: isCarroll2003Typo ? base.appearanceYears.replace(/03\*/, '03') : isInglesideClassTypo ? '1A:1962,64' : isHullDaisettaClassTypo ? '1A:1961,79*' : isIowaParkClassTypo ? '2A:1969*,70*' : isIraanTitleTypo ? '2A:1996*; 2AD2:2016' : isHuntsvilleClassTypo ? '2A:1953*; 4A:1980*' : isBellClassTypo ? '5A:1982' : isHuttoClassTypo ? '3AD2:2005' : isIdalouClassTypo ? '2AD2:2010*' : base.appearanceYears,
+    appearanceYears: isCarroll2003Typo ? base.appearanceYears.replace(/03\*/, '03') : isInglesideClassTypo ? '1A:1962,64' : isHullDaisettaClassTypo ? '1A:1961,79*' : isIowaParkClassTypo ? '2A:1969*,70*' : isIraanTitleTypo ? '2A:1996*; 2AD2:2016' : isHuntsvilleClassTypo ? '2A:1953*; 4A:1980*' : isBellClassTypo ? '5A:1982' : isHuttoClassTypo ? '3AD2:2005' : isIdalouClassTypo ? '2AD2:2010*' : isJacksboroClassTypo ? '2A:1962*,71*' : isJasperClassTypo ? '3AD2:2004' : base.appearanceYears,
     documentedCorrection,
     publishedThroughYear: history.publishedThroughYear,
     supplementedFinals,

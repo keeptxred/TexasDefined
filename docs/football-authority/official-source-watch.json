@@ -11,6 +11,7 @@
       "anderson.conroeisd.net",
       "athletics.c-isd.com",
       "athletics.calallen.org",
+      "athletics.jasperisd.net",
       "austin.houstonisd.org",
       "bellaire.houstonisd.org",
       "bhs.fortbendisd.gov",
@@ -76,6 +77,8 @@
       "ihs.italyisd.org",
       "ivsec.apluscharterschools.org",
       "jhcisdhhs.ss19.sharpschool.com",
+      "jhs.jarrellisd.org",
+      "jhs.jisd.org",
       "judsonhs.judsonisd.org",
       "kashmere.houstonisd.org",
       "khs.fortbendisd.gov",
@@ -272,6 +275,8 @@
       "www.isisd.net",
       "www.itascaisd.org",
       "www.jacketnationathletics.com",
+      "www.jacksborotigers.com",
+      "www.jaytonjaybirds.com",
       "www.lantana.hcasaints.org",
       "www.navarroisd.us",
       "www.paintcreek.esc14.net",
@@ -2289,6 +2294,41 @@
       "slug": "itasca",
       "url": "https://www.itascaisd.org/page/athletics",
       "reviewAfter": "2027-03-14",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "jacksboro",
+      "url": "https://www.jacksborotigers.com/sport/football/boys/",
+      "reviewAfter": "2027-03-15",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "jacksonville",
+      "url": "https://jhs.jisd.org/86807_3",
+      "reviewAfter": "2027-03-15",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "jarrell",
+      "url": "https://jhs.jarrellisd.org/athletics/jarrell-high-school-athletics/schedules",
+      "reviewAfter": "2027-03-15",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "jasper",
+      "url": "https://athletics.jasperisd.net/23527_1",
+      "reviewAfter": "2027-03-15",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "jayton",
+      "url": "https://www.jaytonjaybirds.com/athletics",
+      "reviewAfter": "2027-03-15",
       "contentFingerprint": null,
       "lastObservedAt": null
     }
