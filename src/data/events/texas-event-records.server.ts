@@ -1,3 +1,4 @@
+import { getVerifiedBryanFirstFridayEvents2027 } from "./bryan-first-friday-2027.server";
 import { getGeneratedTexasEvents } from "../events-generated";
 import { loadTicketmasterEventsServer } from "./ticketmaster-events.server";
 import { getOfficialVenueEventSnapshots } from "./official-venue-events.server";
@@ -295,7 +296,7 @@ export function loadTexasEventRecordsServer(): TexasEventRecord[] {
     `${eventIdentity(record.title, record.city)}:${record.startDate}`));
   // Individually confirmed Refugio 2027 fair programs use the same deduplicated
   // statewide and county-scoped event pipeline as other organizer-led festivals.
-  for (const companion of [...getVerifiedMardiGrasCompanionCalendarEvents2027(), ...getVerifiedMardiGrasNewFestivalCalendarEvents2027(), ...getVerifiedRefugioFairCalendarEvents2027(), ...getVerifiedWillacyFairCalendarEvents2027(), ...getVerifiedTylerCountyDogwoodEvents2027(), ...getVerifiedSeymourSpringFlingEvent2027(), ...getVerifiedHowardCollingsworthVenuePrograms(), ...getVerifiedTerrellOchiltreePrograms(), ...getVerifiedStephensNationalTheatrePrograms()]) {
+  for (const companion of [...getVerifiedMardiGrasCompanionCalendarEvents2027(), ...getVerifiedMardiGrasNewFestivalCalendarEvents2027(), ...getVerifiedRefugioFairCalendarEvents2027(), ...getVerifiedBryanFirstFridayEvents2027(), ...getVerifiedWillacyFairCalendarEvents2027(), ...getVerifiedTylerCountyDogwoodEvents2027(), ...getVerifiedSeymourSpringFlingEvent2027(), ...getVerifiedHowardCollingsworthVenuePrograms(), ...getVerifiedTerrellOchiltreePrograms(), ...getVerifiedStephensNationalTheatrePrograms()]) {
     const key = `${eventIdentity(companion.title, companion.city)}:${companion.startDate}`;
     if (knownCompanions.has(key)) continue;
     records.push(companion);
