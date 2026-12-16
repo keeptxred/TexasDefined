@@ -58,7 +58,7 @@ export type CityAuthorityProfile = {
 };
 
 const profiles: Record<string, CityAuthorityProfile> = {
-  bryan: bryanCityAuthorityProfile,
+  bryan: { ...bryanCityAuthorityProfile },
   van: { ...vanCityAuthorityProfile },
   vernon: { ...vernonCityAuthorityProfile },
   alvin: {
