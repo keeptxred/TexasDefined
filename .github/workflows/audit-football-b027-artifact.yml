@@ -1,0 +1,72 @@
+name: Football Batch027 independent downloaded artifact audit
+on:
+  pull_request:
+    paths:
+      - 'scripts/ci/audit-football-b027-artifact.py'
+      - 'scripts/ci/audit-football-b027-editorial-source.py'
+      - '.github/workflows/audit-football-b027-artifact.yml'
+      - 'scripts/ci/football-b027-audit-pins.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+  deployments: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Resolve pinned release SHA
+        id: source
+        shell: bash
+        run: |
+          set -euo pipefail
+          sha=$(jq -er '.sourceSha' scripts/ci/football-b027-audit-pins.json)
+          [[ "$sha" =~ ^[a-f0-9]{40}$ ]]
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+      - name: Check out exact accepted production source
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ steps.source.outputs.sha }}
+          path: accepted-source
+          persist-credentials: false
+      - name: Verify exact reviewed editorial content, source coverage and internal distinctness
+        run: python scripts/ci/audit-football-b027-editorial-source.py accepted-source scripts/ci/football-b027-audit-pins.json
+      - name: Install independent PNG decoder
+        run: python -m pip install Pillow==12.0.0
+      - name: Independently download original ZIP and signed GitHub evidence
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          repo=keeptxred/TexasDefined
+          api=https://api.github.com/repos/$repo
+          pins=scripts/ci/football-b027-audit-pins.json
+          artifact=$(jq -er '.artifactId | tostring' "$pins")
+          chrome=$(jq -er '.chromeRun | tostring' "$pins")
+          ledger=$(jq -er '.ledgerId | tostring' "$pins")
+          deploy=$(jq -er '.deploymentRun | tostring' "$pins")
+          for id in "$artifact" "$chrome" "$ledger" "$deploy"; do [[ "$id" =~ ^[1-9][0-9]*$ ]] || exit 1; done
+          gh api "repos/$repo/actions/artifacts/${artifact}" > /tmp/b027-artifact-meta.json
+          gh api "repos/$repo/actions/runs/${chrome}" > /tmp/b027-chrome-run.json
+          gh api "repos/$repo/actions/runs/${chrome}/jobs" > /tmp/b027-chrome-jobs.json
+          gh api "repos/$repo/deployments/${ledger}" > /tmp/b027-deployment.json
+          gh api "repos/$repo/deployments/${ledger}/statuses" > /tmp/b027-deployment-statuses.json
+          gh api "repos/$repo/actions/runs/${deploy}" > /tmp/b027-deploy-run.json
+          curl --fail --silent --show-error --location --retry 2 --header "Authorization: Bearer $GH_TOKEN" --header "Accept: application/vnd.github+json" "$api/actions/artifacts/${artifact}/zip" --output /tmp/b027-original.zip
+          sha256sum /tmp/b027-original.zip
+      - name: Validate the ZIP bytes, all 75 PNGs, report, exact signed Worker and delivery policy
+        run: python scripts/ci/audit-football-b027-artifact.py /tmp/b027-original.zip /tmp/b027-artifact-meta.json /tmp/b027-chrome-run.json /tmp/b027-deployment.json /tmp/b027-deployment-statuses.json /tmp/b027-deploy-run.json /tmp/b027-chrome-jobs.json scripts/ci/football-b027-audit-pins.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: b027-independent-audit
+          path: |
+            b027-independent-audit.json
+            b027-independent-editorial-source-audit.json
+          if-no-files-found: error
+          retention-days: 7
