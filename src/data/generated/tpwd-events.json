@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16T05:05:10.607Z",
+  "generatedAt": "2026-12-16T16:21:14.866Z",
   "sourceUrl": "https://tpwd.texas.gov/calendar",
   "events": [
     {
@@ -25,18 +25,6 @@
       "startDate": "2026-12-16",
       "parkKey": "enchanted-rock",
       "officialUrl": "https://tpwd.texas.gov/calendar/enchanted-rock/trail-maintenance-mornings-2/trail-maintenance-mornings-1/2026-12-16"
-    },
-    {
-      "title": "Whooper Walk (Registration Required)",
-      "startDate": "2026-12-16",
-      "parkKey": "goose-island",
-      "officialUrl": "https://tpwd.texas.gov/calendar/goose-island/whooper-walk-registration-required/2026-12-16"
-    },
-    {
-      "title": "Wildlife Tracking",
-      "startDate": "2026-12-16",
-      "parkKey": "south-llano-river",
-      "officialUrl": "https://tpwd.texas.gov/calendar/south-llano-river/copy2_of_scat-and-tracks/2026-12-16"
     },
     {
       "title": "World Birding Center Birding Tours",
@@ -2931,6 +2919,18 @@
       "officialUrl": "https://tpwd.texas.gov/calendar/fort-richardson/paws-on-parade-1/2027-01-02"
     },
     {
+      "title": "Taking Aim with Archery - Ages 9+",
+      "startDate": "2027-01-02",
+      "parkKey": "purtis-creek",
+      "officialUrl": "https://tpwd.texas.gov/calendar/purtis-creek/copy_of_2026-programs/january-2026/taking-aim/2027-01-02"
+    },
+    {
+      "title": "Voyage through the Winter Night Sky",
+      "startDate": "2027-01-02",
+      "parkKey": "purtis-creek",
+      "officialUrl": "https://tpwd.texas.gov/calendar/purtis-creek/copy_of_2026-programs/january-2026/copy4_of_stargazing-101/2027-01-02"
+    },
+    {
       "title": "All About Us: a Guided Hike",
       "startDate": "2027-01-03",
       "parkKey": "brazos-bend",
@@ -2995,6 +2995,12 @@
       "startDate": "2027-01-07",
       "parkKey": "south-llano-river",
       "officialUrl": "https://tpwd.texas.gov/calendar/south-llano-river/copy6_of_astronomy-with-buddy-1/2027-01-07"
+    },
+    {
+      "title": "Coffee with a Ranger",
+      "startDate": "2027-01-07",
+      "parkKey": "lyndon-b-johnson",
+      "officialUrl": "https://tpwd.texas.gov/calendar/lyndon-b-johnson/coffee-with-a-ranger/2027-01-07"
     },
     {
       "title": "Coffee with the Superintendents",
@@ -3091,6 +3097,12 @@
       "startDate": "2027-01-09",
       "parkKey": "davis-mountains",
       "officialUrl": "https://tpwd.texas.gov/calendar/davis-mountains/art-in-the-park-1/2027-01-09"
+    },
+    {
+      "title": "BARK Ranger Academy",
+      "startDate": "2027-01-09",
+      "parkKey": "purtis-creek",
+      "officialUrl": "https://tpwd.texas.gov/calendar/purtis-creek/copy_of_2026-programs/january-2026/berry-special-edible-plants/2027-01-09"
     },
     {
       "title": "Birding 101",
@@ -3261,6 +3273,12 @@
       "officialUrl": "https://tpwd.texas.gov/calendar/goose-island/volunteer-birding-programs/afternoon-bayfront-birding-registration-required/2027-01-14"
     },
     {
+      "title": "Coffee with a Ranger",
+      "startDate": "2027-01-14",
+      "parkKey": "lyndon-b-johnson",
+      "officialUrl": "https://tpwd.texas.gov/calendar/lyndon-b-johnson/coffee-with-a-ranger/2027-01-14"
+    },
+    {
       "title": "Miles of Stars",
       "startDate": "2027-01-14",
       "parkKey": "davis-mountains",
@@ -3337,6 +3355,12 @@
       "startDate": "2027-01-16",
       "parkKey": "government-canyon",
       "officialUrl": "https://tpwd.texas.gov/calendar/government-canyon/copy_of_junior-ranger-academy_12/2027-01-16"
+    },
+    {
+      "title": "Kids Fishing Derby",
+      "startDate": "2027-01-16",
+      "parkKey": "fort-richardson",
+      "officialUrl": "https://tpwd.texas.gov/calendar/fort-richardson/kids-fishing-derby-3/2027-01-16"
     },
     {
       "title": "Otterly Amazing!",
@@ -3451,6 +3475,12 @@
       "startDate": "2027-01-21",
       "parkKey": "goose-island",
       "officialUrl": "https://tpwd.texas.gov/calendar/goose-island/volunteer-birding-programs/afternoon-bayfront-birding-registration-required/2027-01-21"
+    },
+    {
+      "title": "Coffee with a Ranger",
+      "startDate": "2027-01-21",
+      "parkKey": "lyndon-b-johnson",
+      "officialUrl": "https://tpwd.texas.gov/calendar/lyndon-b-johnson/coffee-with-a-ranger/2027-01-21"
     },
     {
       "title": "Log in and Learn",
@@ -3639,10 +3669,22 @@
       "officialUrl": "https://tpwd.texas.gov/calendar/goose-island/volunteer-birding-programs/afternoon-bayfront-birding-registration-required/2027-01-28"
     },
     {
+      "title": "Coffee with a Ranger",
+      "startDate": "2027-01-28",
+      "parkKey": "lyndon-b-johnson",
+      "officialUrl": "https://tpwd.texas.gov/calendar/lyndon-b-johnson/coffee-with-a-ranger/2027-01-28"
+    },
+    {
       "title": "Big Tree Birding (Registration Required)",
       "startDate": "2027-01-29",
       "parkKey": "goose-island",
       "officialUrl": "https://tpwd.texas.gov/calendar/goose-island/volunteer-birding-programs/big-tree-birding-registration-required/2027-01-29"
+    },
+    {
+      "title": "Fishing with a Ranger",
+      "startDate": "2027-01-29",
+      "parkKey": "purtis-creek",
+      "officialUrl": "https://tpwd.texas.gov/calendar/purtis-creek/copy_of_2026-programs/january-2026/fishing-with-a-ranger/2027-01-29"
     },
     {
       "title": "Guided Geology Hike",
@@ -3721,6 +3763,12 @@
       "startDate": "2027-01-30",
       "parkKey": "guadalupe-river",
       "officialUrl": "https://tpwd.texas.gov/calendar/guadalupe-river/copy4_of_honey-creek-nature-hike/2027-01-30"
+    },
+    {
+      "title": "Jr. Ranger Explorers",
+      "startDate": "2027-01-30",
+      "parkKey": "purtis-creek",
+      "officialUrl": "https://tpwd.texas.gov/calendar/purtis-creek/copy_of_2026-programs/january-2026/copy2_of_junior-ranger-journaling/2027-01-30"
     },
     {
       "title": "Kid Fish 2027",
@@ -4119,6 +4167,12 @@
       "officialUrl": "https://tpwd.texas.gov/calendar/guadalupe-river/copy4_of_honey-creek-nature-hike/2027-02-20"
     },
     {
+      "title": "Kids Fishing Derby",
+      "startDate": "2027-02-20",
+      "parkKey": "fort-richardson",
+      "officialUrl": "https://tpwd.texas.gov/calendar/fort-richardson/kids-fishing-derby-3/2027-02-20"
+    },
+    {
       "title": "Nighttime Bug Safari",
       "startDate": "2027-02-20",
       "parkKey": "lost-maples",
@@ -4353,6 +4407,12 @@
       "officialUrl": "https://tpwd.texas.gov/calendar/goose-island/whooper-walk-registration-required/2027-03-10"
     },
     {
+      "title": "Astronomy with Buddy",
+      "startDate": "2027-03-11",
+      "parkKey": "south-llano-river",
+      "officialUrl": "https://tpwd.texas.gov/calendar/south-llano-river/copy7_of_astronomy-with-buddy-1/2027-03-11"
+    },
+    {
       "title": "Homeschool Class: Insects",
       "startDate": "2027-03-11",
       "parkKey": "lockhart",
@@ -4411,6 +4471,18 @@
       "startDate": "2027-03-14",
       "parkKey": "guadalupe-river",
       "officialUrl": "https://tpwd.texas.gov/calendar/guadalupe-river/paws-and-paths-exploring-the-bauer-unit-registration-required/2027-03-14"
+    },
+    {
+      "title": "Coffee with the Bison/ Bison Education",
+      "startDate": "2027-03-16",
+      "parkKey": "caprock-canyons",
+      "officialUrl": "https://tpwd.texas.gov/calendar/caprock-canyons/coffee-with-the-bison-bison-education-3/2027-03-16"
+    },
+    {
+      "title": "Guided Geology Hike",
+      "startDate": "2027-03-16",
+      "parkKey": "caprock-canyons",
+      "officialUrl": "https://tpwd.texas.gov/calendar/caprock-canyons/guided-geology-hike-3/2027-03-16"
     }
   ]
 }
