@@ -2,7 +2,7 @@ import type { CityAuthorityProfile } from './city-authority-profiles';
 
 export const bryanCityAuthorityProfile: CityAuthorityProfile = {
   "population2020": 83980,
-  "censusUrl": "https://www.census.gov/quickfacts/bryancitytexas",
+  "censusUrl": "https://www.census.gov/quickfacts/fact/table/bryancitytexas/HSD310224",
   "jurisdiction": {
     "primaryCounty": "Brazos County",
     "counties": [
@@ -36,8 +36,8 @@ export const bryanCityAuthorityProfile: CityAuthorityProfile = {
       },
       {
         "question": "When is the January 2027 First Friday?",
-        "answer": "The organizer specifically moves the January edition to January 8, 2027. Do not use a recurring first-Friday rule for that month.",
-        "href": "https://www.destinationbryan.com/firstfriday/activities/"
+        "answer": "January 8, 2027, 5–10 p.m. The organizer's dated listing includes free garage parking and a campus shuttle beginning at 6 p.m., with the last return at 9:30 p.m.",
+        "href": "https://www.eventeny.com/events/january-first-friday-in-downtown-bryan-35575/"
       },
       {
         "question": "Can families use Legends Event Center without entering a tournament?",
@@ -48,6 +48,11 @@ export const bryanCityAuthorityProfile: CityAuthorityProfile = {
         "question": "Where can I find official event dates?",
         "answer": "Use Destination Bryan's current calendar and each venue's announcement; road closures, weather changes and ticket terms may differ.",
         "href": "https://www.destinationbryan.com/events/"
+      },
+      {
+        "question": "When is the next Downtown Bryan Street & Art Fair?",
+        "answer": "Saturday April 3, 2027, 10 a.m.–4 p.m., according to the Downtown Bryan Arts & Culture Association. Admission is free; purchases are separate. The tourism bureau's older April 2026 listing is not the 2027 schedule.",
+        "href": "https://downtownbryan.org/art-fair"
       }
     ]
   },
@@ -105,6 +110,18 @@ export const bryanCityAuthorityProfile: CityAuthorityProfile = {
       "eyebrow": "Local dining",
       "href": "https://www.destinationbryan.com/eat-drink/tacos/",
       "summary": "Build a meal around local taco businesses using the official passport; food purchases are separate from the free signup."
+    },
+    {
+      "title": "Carnegie History Center",
+      "eyebrow": "Local research",
+      "href": "https://www.bcslibraries.org/libraries/",
+      "summary": "A branch of the public library system specializing in local history and genealogy. Use its current hours; it is not simply a commercial museum."
+    },
+    {
+      "title": "The Queen Theatre",
+      "eyebrow": "Historic cinema",
+      "href": "https://www.bryantxentertainment.com/movie-theater/thequeen",
+      "summary": "110 South Main Street; check movie schedules and ticket availability before including a screening in a walking itinerary."
     }
   ],
   "tripPlanning": {
@@ -166,6 +183,11 @@ export const bryanCityAuthorityProfile: CityAuthorityProfile = {
         "title": "Lake Walk",
         "summary": "The tower and lake-area walking spaces can suit a short outdoor stop; verify weather and step-free alternatives for anyone unable to climb stairs.",
         "href": "https://lakewalktx.com/place/the-lookout-tower/"
+      },
+      {
+        "title": "Local history and art on a rainy day",
+        "summary": "Choose the Carnegie History Center for research, the Brazos Valley African American Museum for cultural history, or a scheduled movie at the Queen. Each has a different purpose; do not treat the historical library as a children's play venue.",
+        "href": "https://www.bcslibraries.org/libraries/"
       }
     ],
     "gettingAround": [
@@ -192,6 +214,11 @@ export const bryanCityAuthorityProfile: CityAuthorityProfile = {
         "title": "First Friday and local events",
         "summary": "Check the organizer for exact dates and activities. January 2027 is an exception to the usual monthly pattern.",
         "href": "https://www.destinationbryan.com/firstfriday/activities/"
+      },
+      {
+        "title": "Spring arts weekend",
+        "summary": "The 2027 art fair is scheduled for April 3. Plan browsing and hands-on activities before a meal; outdoor stalls and performances depend on weather. Check the association for updates.",
+        "href": "https://downtownbryan.org/art-fair"
       }
     ]
   },
@@ -248,11 +275,11 @@ export const bryanCityAuthorityProfile: CityAuthorityProfile = {
     },
     {
       "title": "Population and historical evidence",
-      "summary": "The 2020 decennial Census count is 83,980. The National Register designation documents downtown Bryan's collective historic significance, not access to every building.",
+      "summary": "The 2020 decennial count is 83,980; the July 1, 2025 Vintage 2025 estimate is 91,996, a 9.6% rise from the separate 2020 estimates base. The National Register designation recognizes downtown's collective historic significance, not access to every building.",
       "links": [
         {
           "label": "Census QuickFacts",
-          "href": "https://www.census.gov/quickfacts/bryancitytexas"
+          "href": "https://www.census.gov/quickfacts/fact/table/bryancitytexas/HSD310224"
         },
         {
           "label": "Texas Historical Commission district listing",
@@ -260,5 +287,10 @@ export const bryanCityAuthorityProfile: CityAuthorityProfile = {
         }
       ]
     }
-  ]
+  ],
+  "populationEstimate": {
+    "value": 91996,
+    "year": 2025,
+    "asOf": "July 1, 2025"
+  }
 };
