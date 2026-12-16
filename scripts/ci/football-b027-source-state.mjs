@@ -8,6 +8,20 @@ export function isBatch027Assigned(reg){
  return JSON.stringify(canonical)===JSON.stringify(B027_SLUGS)&&B027_SLUGS.every(slug=>{const r=rows.find(x=>x.slug===slug);return r?.batch===27&&r.status==='NOT_REVIEWED'&&r.actualProductionVerified!==true&&!r.technicalBrowserRun&&!r.acceptanceEvidenceArtifact&&!r.productionWorkerVersion&&!r.verifiedDeploymentGitSha&&!r.verifiedGithubWorkerLedgerDeploymentId&&r.manualAccessibilityAccepted!==true&&r.schoolPhotoReuseRightsAccepted!==true&&r.editorialHumanSignoff!==true;});
 }
 export function batch027PreAssignmentView(reg){
+ reg=batch027AssignmentView(reg);
  if(!isBatch027Assigned(reg))return reg;
  return {...reg,batch:reg.completedBatches.find(b=>b.number===26),schoolRecords:reg.schoolRecords.map(r=>r.batch===27?{...r,batch:null}:r)};
+}
+
+const SOURCE_BATCH=Object.freeze({"number":27,"slugs":["jacksboro","jacksonville","jarrell","jasper","jayton","jefferson","jersey-village","jewett-leon","joaquin","johnson-city-lbj","jonesboro","joshua","jourdanton","junction","karnes-city","katy-cinco-ranch","katy-freeman","katy-harmony","katy-jordan","katy-mayde-creek","katy-morton-ranch","katy-paetow","katy-seven-lakes","katy-taylor","katy-tompkins"],"state":"SOURCE_IMPLEMENTED_PENDING_PRODUCTION_PROOF","dateAssigned":"2026-12-15","selectionRule":"First 25 canonical NOT_REVIEWED records with null batch in stable registry order after protected Batch026 graduation PR #8186","individuallyVerified":0,"remainingAssigned":0,"assignmentBranch":"feat/football-b027-assign-25-20261215","maxSchoolsPerBatch":25,"currentSchool":null,"nextSchool":null,"implementedOnBranch":25,"remainingToImplement":0,"remainingToVerify":25,"notes":"Exactly 25 individual guides, source dossiers, verified identity and reciprocal campus county wiring implemented; no production certification until exact signed Chrome and independently audited artifact. Preserve all 630 historical certifications.","noNextBatchAssigned":true});
+export const B027_ORIGINAL_GOOGLE_ELIGIBLE=Object.freeze(["jacksboro","jacksonville","jarrell","jayton","jefferson","jewett-leon","jonesboro","joshua","junction","karnes-city","katy-cinco-ranch","katy-freeman","katy-harmony","katy-jordan","katy-mayde-creek","katy-morton-ranch","katy-paetow","katy-seven-lakes","katy-taylor","katy-tompkins"]);
+export const B027_ORIGINAL_GOOGLE_STAGED=Object.freeze(["jasper","jersey-village","joaquin","johnson-city-lbj","jourdanton"]);
+export function isBatch027SourceImplemented(reg){
+ const b=reg?.batch,rows=reg?.schoolRecords;
+ if(JSON.stringify(b)!==JSON.stringify(SOURCE_BATCH)||rows?.length!==1292||reg.counts?.VERIFIED!==630||reg.counts?.IMPLEMENTED!==25||reg.counts?.NOT_REVIEWED!==637||rows.filter(r=>r.status==='VERIFIED'&&r.batch<27).length!==630||rows.filter(r=>r.status==='VERIFIED').length!==630||rows.filter(r=>r.status==='IMPLEMENTED').length!==25||rows.filter(r=>r.status==='NOT_REVIEWED').length!==637||rows.filter(r=>r.batch===27).length!==25||reg.completedBatches?.filter(x=>x.number===26).length!==1||reg.completedBatches?.some(x=>x.number>=27))return false;
+ return B027_SLUGS.every(slug=>{const r=rows.find(x=>x.slug===slug);return r?.batch===27&&r.status==='IMPLEMENTED'&&r.actualProductionVerified===false&&r.manualAccessibilityAccepted===false&&r.schoolPhotoReuseRightsAccepted===false&&r.editorialHumanSignoff===false&&r.implementationEvidence==='docs/football-authority/schools/'+slug+'.md'&&!r.technicalBrowserRun&&!r.acceptanceEvidenceArtifact&&!r.productionWorkerVersion&&!r.verifiedDeploymentGitSha&&!r.verifiedGithubWorkerLedgerDeploymentId&&!r.productionVerifiedAt;});
+}
+export function batch027AssignmentView(reg){
+ if(!isBatch027SourceImplemented(reg))return reg;
+ return {...reg,batch:{...ASSIGNMENT},counts:{...reg.counts,VERIFIED:630,IMPLEMENTED:0,NOT_REVIEWED:662},schoolRecords:reg.schoolRecords.map(r=>{if(r.batch!==27)return r;const {actualProductionVerified,manualAccessibilityAccepted,schoolPhotoReuseRightsAccepted,editorialHumanSignoff,implementationEvidence,...record}=r;return {...record,status:'NOT_REVIEWED'};})};
 }
