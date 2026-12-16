@@ -1,0 +1,98 @@
+name: Destination Bryan daily source watch
+
+on:
+  schedule:
+    - cron: '41 13 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/destination-bryan-source-watch.yml'
+      - 'scripts/events/audit-destination-bryan*.mjs'
+      - 'scripts/events/audit-chamber-event-sources.mjs'
+  pull_request:
+    paths:
+      - '.github/workflows/destination-bryan-source-watch.yml'
+      - 'scripts/events/audit-destination-bryan*.mjs'
+      - 'scripts/events/audit-chamber-event-sources.mjs'
+
+permissions:
+  contents: read
+  actions: read
+  issues: write
+
+concurrency:
+  group: destination-bryan-source-watch-${{ github.event_name == 'pull_request' && github.event.pull_request.number || 'main' }}
+  cancel-in-progress: false
+
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate change detection and robots safeguards
+        run: node --test scripts/events/audit-destination-bryan.test.mjs
+      - name: Retrieve most recent successful baseline
+        if: github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          prior="$(gh run list --workflow destination-bryan-source-watch.yml --branch main --status success --limit 10 --json databaseId,event --jq '[.[] | select(.event != "pull_request")][0].databaseId // empty')"
+          if [[ -n "$prior" ]]; then
+            gh run download "$prior" --name destination-bryan-watch --dir .artifacts/previous
+          fi
+      - name: Check public media, calendar and visitor resources
+        id: scan
+        if: github.event_name != 'pull_request'
+        continue-on-error: true
+        run: node scripts/events/audit-destination-bryan.mjs
+      - name: Preserve comparison evidence
+        if: always() && github.event_name != 'pull_request'
+        uses: actions/upload-artifact@v4
+        with:
+          name: destination-bryan-watch
+          path: .artifacts/destination-bryan-watch.json
+          retention-days: 30
+          if-no-files-found: error
+      - name: Maintain one editorial research checkpoint
+        if: always() && github.event_name != 'pull_request'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('node:fs');
+            const file = '.artifacts/destination-bryan-watch.json';
+            if (!fs.existsSync(file)) { core.setFailed('Missing source report'); return; }
+            const r = JSON.parse(fs.readFileSync(file, 'utf8'));
+            const title = '[Events] Destination Bryan daily source watch';
+            const {owner, repo} = context.repo;
+            const issues = await github.paginate(github.rest.issues.listForRepo, {owner,repo,state:'open',per_page:100});
+            const existing = issues.find(i => !i.pull_request && i.title === title);
+            const run = context.serverUrl+'/'+owner+'/'+repo+'/actions/runs/'+context.runId;
+            const summary = [
+              'Daily public first-party source change discovery. Parent: #8204.',
+              'Last check: '+r.checkedAt+' — '+run,
+              'Monitored: '+r.pages.length+'; access issues: '+r.unavailable+'; changes/baselines: '+r.changes.length+'.',
+              '', '### Research observations',
+              ...r.changes.flatMap(c=>[
+                '- '+c.path+' — '+c.kind,
+                ...(c.links??[]).slice(0,12).map(l=>'  - New/changed listing: '+l.sourceUrl),
+                ...(c.noLongerListed??[]).slice(0,8).map(u=>'  - No longer listed (NOT cancelled): '+u),
+                ...(c.leadDates??[]).filter(l=>l.dateShownByDiscoverySource).slice(0,8).map(l=>'  - Unverified displayed date '+l.dateShownByDiscoverySource+': '+l.sourceUrl)
+              ]),
+              ...r.pages.filter(p=>p.state!=='ok').map(p=>'- Source unavailable: '+p.path+' — '+p.state),
+              '', 'Verify actual organizer, edition, dates, venue, admission/access and any changes before editing TexasDefined. Update existing canonical guides/calendar records with original helpful content only. No date rollover, auto-publication, image copying or email sending. Missing listings are not cancellation evidence. Full comparison evidence is in the run artifact.'
+            ].join('\n');
+            // Keep prior actionable findings in the issue timeline; no daily comment spam for identical reports.
+            if (!existing) await github.rest.issues.create({owner,repo,title,body:summary});
+            else if(r.changes.length || r.unavailable) await github.rest.issues.createComment({owner,repo,issue_number:existing.number,body:summary});
+            core.summary.addHeading('Destination Bryan source watch').addRaw(summary);
+            await core.summary.write();
+      - name: Surface complete access failures
+        if: github.event_name != 'pull_request' && steps.scan.outcome == 'failure'
+        run: exit 1
