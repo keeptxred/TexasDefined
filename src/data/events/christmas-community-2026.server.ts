@@ -3164,7 +3164,8 @@ const verifiedOccurrences: ReadonlyArray<Pick<TexasEventRecord,
     "venueName": "Historic Downtown Bryan businesses and venues",
     "officialEventUrl": "https://www.destinationbryan.com/events/annual/holiday-stroll-in-historic-downtown-bryan/",
     "sourceName": "Destination Bryan tourism bureau",
-    "summary": "Destination Bryan confirms Sunday–Thursday December 13–17, 2026 for the downtown Holiday Stroll. Participating businesses independently host history tours, craft activities, shopping and special entertainment; specific venues may require advance booking or paid participation. The December 17 parade is a distinct event."
+    "sourceVerifiedAt": "2026-12-16",
+    "summary": "Destination Bryan reconfirms December 13–17, 2026 for downtown holiday activities hosted by participating businesses. Choose individual activities from the organizer schedule; admission and booking vary. The December 17 parade is a distinct event."
   },
   {
     "slug": "richardson-santas-village-walk2",
@@ -3288,7 +3289,8 @@ const verifiedOccurrences: ReadonlyArray<Pick<TexasEventRecord,
     "venueName": "Historic Downtown Bryan · Bryan Avenue and Main Street",
     "officialEventUrl": "https://www.destinationbryan.com/events/annual/lighted-parade/",
     "sourceName": "Destination Bryan tourism bureau",
-    "summary": "Destination Bryan confirms Thursday December 17, 2026 at 7 p.m. for the free Candy Cane on Main lighted parade. Parade viewing is separate from earlier Holiday Stroll activities; confirm route, street closures and weather before arriving."
+    "sourceVerifiedAt": "2026-12-16",
+    "summary": "The organizer reconfirms the free Candy Cane on Main parade on Thursday December 17, 2026 at 7 p.m. Downtown closures begin at 1 p.m., with additional closures at 4 p.m. Roy Kelly Parking Garage is advertised as free from 4 p.m.; city lots are free after 5 p.m. Check the official closure map and signs before travel."
   },
   {
     "slug": "livingston-christmas-train-village-2026-4",

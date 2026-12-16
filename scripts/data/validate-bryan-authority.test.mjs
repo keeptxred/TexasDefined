@@ -1,0 +1,35 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+const read = path => readFileSync(new URL('../../'+path, import.meta.url),'utf8');
+const profile = JSON.parse(read('src/data/bryan-city-authority-profile.ts').split(' = ')[1].trim().replace(/;$/, ''));
+test('Bryan city authority is connected to the graph, directory and authored profile', () => {
+  assert.match(read('src/data/city-authority-index.ts'), /name: 'Bryan', slug: 'bryan'/);
+  assert.match(read('src/data/city-authority-profiles.ts'), /bryan: \{ \.\.\.bryanCityAuthorityProfile \}/);
+  assert.match(read('src/data/city-metro-authority.ts'), /bryan: \{/);
+  assert.equal(profile.population2020,83980);
+  assert.equal(profile.jurisdiction.primaryCounty,'Brazos County');
+  assert.match(profile.hero.credit,/CC BY-SA 3\.0/);
+  assert.ok(profile.editorial.faqs.length >= 5);
+  assert.ok(profile.districts.length >= 4);
+  assert.ok(profile.featured.length >= 6);
+  assert.ok(Object.values(profile.tripPlanning).every(items => items.length >= 2));
+  assert.match(JSON.stringify(profile), /35 stops/);
+  assert.match(JSON.stringify(profile), /18 stops/);
+  assert.match(JSON.stringify(profile), /January 8, 2027/);
+});
+test('county and destination guides connect back to Bryan; no invented future parade dates', () => {
+  const county = read('src/data/fixtures/brazos-county-bryan-college-station-aggieland-rivers.ts');
+  assert.match(county, /href: "\/city\/bryan"/);
+  assert.match(county, /Plan a Brazos County visit around three different centers/);
+  const record = JSON.parse(read('src/data/events/bryan-first-friday-2027.server.ts').match(/records: TexasEventRecord\[\] = (\[[\s\S]*?\]);/)[1]);
+  assert.equal(record.length,2);
+  assert.equal(record[1].startDate,'2027-04-03');
+  assert.equal(record[1].officialEventUrl,'https://downtownbryan.org/art-fair');
+  assert.equal(record[0].startTime,'5:00 PM');
+  assert.equal(record[0].startDate,'2027-01-08');
+  assert.equal(record[0].countySlug,'brazos');
+  assert.equal(record[0].status,'scheduled');
+  assert.match(record[0].officialEventUrl,/eventeny\.com\/events\/january-first-friday/);
+  assert.match(read('src/data/events/texas-event-records.server.ts'), /getVerifiedBryanFirstFridayEvents2027\(\)/);
+});
