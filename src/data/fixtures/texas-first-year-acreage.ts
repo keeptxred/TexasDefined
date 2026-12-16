@@ -37,7 +37,6 @@ export const texasFirstYearAcreageArticle: Article = {
   body: [
     p("You closed on the land. Now the brush is taller than you remember, the driveway washed out after the first hard rain, and the fence line is a guess. Most new landowners respond by shopping for a machine. That is the right instinct, but the wrong first step."),
     p("Start with the work you actually need to do, not the horsepower number. A compact loader can be useful for tight fence lines and material handling, a compact tractor for recurring open-ground work, and a larger loader or a qualified contractor for demanding clearing. The acreage alone does not decide which is best."),
-    p("Guest contributor Braden Chupp of Chupp Industrial supplied the original article and equipment photographs. Texas Defined edited the guide, checked manufacturer and public-agency sources, and added independent planning examples. The contributor's employer sells equipment; this is not a product endorsement or a paid placement. Photos were taken at its Oklahoma shop, not on a Texas property. Sources checked December 15, 2026."),
     h("Start with the jobs, not the machine"),
     p("Before you look at a single listing, write down every job you expect in the first twelve months. On a small tract, the list might include:"),
     list("Clear selected brush along fence lines, trails and a future homesite.", "Maintain the gravel driveway after storms.", "Replace fence posts and repair gates.", "Move gravel, feed, firewood or cleared brush."),
