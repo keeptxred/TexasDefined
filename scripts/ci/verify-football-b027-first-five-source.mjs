@@ -1,10 +1,10 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {isBatch027Assigned,batch027PreAssignmentView,B027_SLUGS} from './football-b027-source-state.mjs';
+import {isBatch027Assigned,batch027AssignmentView,batch027PreAssignmentView,B027_SLUGS} from './football-b027-source-state.mjs';
 import {certifiedBatch026} from './football-b026-source-state.mjs';
 const read=p=>readFileSync(new URL('../../'+p,import.meta.url),'utf8');
 const reg=JSON.parse(read('docs/football-authority/REGISTRY.json'));
-assert.ok(isBatch027Assigned(reg)&&certifiedBatch026(batch027PreAssignmentView(reg)),'Keep exact assigned roster and all 630 prior certifications');
+assert.ok(isBatch027Assigned(batch027AssignmentView(reg))&&certifiedBatch026(batch027PreAssignmentView(reg)),'Keep exact assigned roster and all 630 prior certifications');
 const raw=read('src/data/high-school-football/program-editorial-b027-first-five.ts');
 const profiles=JSON.parse(raw.slice(raw.indexOf('= {')+2,raw.indexOf('\n};')+2));
 const e=read('src/data/high-school-football/batch027-first-five-county-edges.ts');

@@ -14,6 +14,16 @@ export type VerifiedFootballSchoolIdentity = {
 // Verify identities classification-first (6A, then 5A through 1A); the original user-supplied seed list
 // must never control profile availability, public order, or enrichment priority.
 export const VERIFIED_FOOTBALL_SCHOOL_IDENTITIES: readonly VerifiedFootballSchoolIdentity[] = [
+  { slug: 'katy-morton-ranch', mascot: 'Mavericks', sourceUrl: 'https://mrhs.katyisd.org/athletics/home', sourceLabel: 'Official school or UIL athletics identity', verifiedAt: '2026-12-15' },
+  { slug: 'katy-paetow', mascot: 'Panthers', sourceUrl: 'https://phs.katyisd.org/athletics/home', sourceLabel: 'Official school or UIL athletics identity', verifiedAt: '2026-12-15' },
+  { slug: 'katy-seven-lakes', mascot: 'Spartans', sourceUrl: 'https://slhs.katyisd.org/athletics/home', sourceLabel: 'Official school or UIL athletics identity', verifiedAt: '2026-12-15' },
+  { slug: 'katy-taylor', mascot: 'Mustangs', sourceUrl: 'https://ths.katyisd.org/athletics/home', sourceLabel: 'Official school or UIL athletics identity', verifiedAt: '2026-12-15' },
+  { slug: 'katy-tompkins', mascot: 'Falcons', sourceUrl: 'https://oths.katyisd.org/athletics/home', sourceLabel: 'Official school or UIL athletics identity', verifiedAt: '2026-12-15' },
+  { slug: 'katy-cinco-ranch', mascot: 'Cougars', sourceUrl: 'https://crhs.katyisd.org/athletics/home', sourceLabel: 'Official school or UIL athletics identity', verifiedAt: '2026-12-15' },
+  { slug: 'katy-freeman', mascot: 'Golden Eagles', sourceUrl: 'https://fhs.katyisd.org/athletics/directory', sourceLabel: 'Official school or UIL athletics identity', verifiedAt: '2026-12-15' },
+  { slug: 'katy-harmony', mascot: 'Wildcats', sourceUrl: 'https://hsikaty.harmonytx.org/athletics/football', sourceLabel: 'Official school or UIL athletics identity', verifiedAt: '2026-12-15' },
+  { slug: 'katy-jordan', mascot: 'Warriors', sourceUrl: 'https://jhs.katyisd.org/athletics/home', sourceLabel: 'Official school or UIL athletics identity', verifiedAt: '2026-12-15' },
+  { slug: 'katy-mayde-creek', mascot: 'Rams', sourceUrl: 'https://mchs.katyisd.org/athletics/directory', sourceLabel: 'Official school or UIL athletics identity', verifiedAt: '2026-12-15' },
   { slug: 'jonesboro', mascot: 'Eagles', sourceUrl: 'https://www.jonesboroisd.net/', sourceLabel: 'Official school or UIL athletics identity', verifiedAt: '2026-12-15' },
   { slug: 'joshua', mascot: 'Owls', sourceUrl: 'https://www.joshuaisd.org/departments/athletics/jhs-athletics', sourceLabel: 'Official school or UIL athletics identity', verifiedAt: '2026-12-15' },
   { slug: 'jourdanton', mascot: 'Indians', sourceUrl: 'https://www.jisdtx.us/', sourceLabel: 'Official school or UIL athletics identity', verifiedAt: '2026-12-15' },
