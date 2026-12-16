@@ -105,7 +105,7 @@ export function EntityDepthSections({ entity, related }: { entity: TexasEntityRe
       <div className="grid gap-8 lg:grid-cols-[14rem_1fr]">
         <div>
           <p className="eyebrow text-primary">Local systems</p>
-          <h2 id="city-systems-heading" className="mt-2 font-display text-4xl">{editorial ? 'Vernon in pictures and facts' : `${entity.name} systems at a glance`}</h2>
+          <h2 id="city-systems-heading" className="mt-2 font-display text-4xl">{entity.slug === 'vernon' ? 'Vernon in pictures and facts' : `${entity.name} systems at a glance`}</h2>
         </div>
         <div>
           {entity.slug === "van" && cityProfile.supportingPhoto ? <figure className="mb-8 overflow-hidden border border-border bg-muted/20">
