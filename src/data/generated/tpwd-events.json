@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16T16:21:14.866Z",
+  "generatedAt": "2026-12-16T20:19:58.528Z",
   "sourceUrl": "https://tpwd.texas.gov/calendar",
   "events": [
     {
@@ -13,24 +13,6 @@
       "startDate": "2026-12-16",
       "parkKey": "daingerfield",
       "officialUrl": "https://tpwd.texas.gov/calendar/daingerfield/christmas-in-the-park/2026-12-16"
-    },
-    {
-      "title": "Morning Nature Walk",
-      "startDate": "2026-12-16",
-      "parkKey": "davis-mountains",
-      "officialUrl": "https://tpwd.texas.gov/calendar/davis-mountains/birding-walk-1/2026-12-16"
-    },
-    {
-      "title": "Trail Maintenance Mornings",
-      "startDate": "2026-12-16",
-      "parkKey": "enchanted-rock",
-      "officialUrl": "https://tpwd.texas.gov/calendar/enchanted-rock/trail-maintenance-mornings-2/trail-maintenance-mornings-1/2026-12-16"
-    },
-    {
-      "title": "World Birding Center Birding Tours",
-      "startDate": "2026-12-16",
-      "parkKey": "estero-llano-grande",
-      "officialUrl": "https://tpwd.texas.gov/calendar/estero-llano-grande/bird-walk/2026-12-16"
     },
     {
       "title": "Afternoon Bayfront Birding (Registration Required)",
@@ -2695,6 +2677,12 @@
       "startDate": "2027-01-01",
       "parkKey": "eisenhower",
       "officialUrl": "https://tpwd.texas.gov/calendar/eisenhower/mismatched-moving-first-day-hike/2027-01-01"
+    },
+    {
+      "title": "New Year's Day Star Party",
+      "startDate": "2027-01-01",
+      "parkKey": "caprock-canyons",
+      "officialUrl": "https://tpwd.texas.gov/calendar/caprock-canyons/new-years-day-star-party/2027-01-01"
     },
     {
       "title": "New Year's Dutch Oven Cooking",
