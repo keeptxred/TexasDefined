@@ -280,7 +280,12 @@
       "www.jaytonjaybirds.com",
       "www.jc.txed.net",
       "www.jeffersonisd.org",
+      "www.jisdtx.us",
       "www.joaquinisd.net",
+      "www.jonesboroisd.net",
+      "www.joshuaisd.org",
+      "www.junctionisd.net",
+      "www.kcisd.net",
       "www.lantana.hcasaints.org",
       "www.leonisd.net",
       "www.navarroisd.us",
@@ -2368,6 +2373,41 @@
     {
       "slug": "johnson-city-lbj",
       "url": "https://www.jc.txed.net/athletics/",
+      "reviewAfter": "2027-03-15",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "jonesboro",
+      "url": "https://www.jonesboroisd.net/",
+      "reviewAfter": "2027-03-15",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "joshua",
+      "url": "https://www.joshuaisd.org/departments/athletics/jhs-athletics",
+      "reviewAfter": "2027-03-15",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "jourdanton",
+      "url": "https://www.jisdtx.us/",
+      "reviewAfter": "2027-03-15",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "junction",
+      "url": "https://www.junctionisd.net/departments/athletics/schedules",
+      "reviewAfter": "2027-03-15",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "karnes-city",
+      "url": "https://www.kcisd.net/athletics",
       "reviewAfter": "2027-03-15",
       "contentFingerprint": null,
       "lastObservedAt": null

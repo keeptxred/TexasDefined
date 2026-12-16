@@ -14,6 +14,11 @@ export type VerifiedFootballSchoolIdentity = {
 // Verify identities classification-first (6A, then 5A through 1A); the original user-supplied seed list
 // must never control profile availability, public order, or enrichment priority.
 export const VERIFIED_FOOTBALL_SCHOOL_IDENTITIES: readonly VerifiedFootballSchoolIdentity[] = [
+  { slug: 'jonesboro', mascot: 'Eagles', sourceUrl: 'https://www.jonesboroisd.net/', sourceLabel: 'Official school or UIL athletics identity', verifiedAt: '2026-12-15' },
+  { slug: 'joshua', mascot: 'Owls', sourceUrl: 'https://www.joshuaisd.org/departments/athletics/jhs-athletics', sourceLabel: 'Official school or UIL athletics identity', verifiedAt: '2026-12-15' },
+  { slug: 'jourdanton', mascot: 'Indians', sourceUrl: 'https://www.jisdtx.us/', sourceLabel: 'Official school or UIL athletics identity', verifiedAt: '2026-12-15' },
+  { slug: 'junction', mascot: 'Eagles', sourceUrl: 'https://www.junctionisd.net/departments/athletics/schedules', sourceLabel: 'Official school or UIL athletics identity', verifiedAt: '2026-12-15' },
+  { slug: 'karnes-city', mascot: 'Badgers', sourceUrl: 'https://www.kcisd.net/athletics', sourceLabel: 'Official school or UIL athletics identity', verifiedAt: '2026-12-15' },
   { slug: 'jefferson', mascot: 'Bulldogs', sourceUrl: 'https://jeffersonisd.org/53803_3', sourceLabel: 'Official school or UIL athletics identity', verifiedAt: '2026-12-15' },
   { slug: 'jersey-village', mascot: 'Falcons', sourceUrl: 'https://jerseyvillage.cfisd.net/athletics', sourceLabel: 'Official school or UIL athletics identity', verifiedAt: '2026-12-15' },
   { slug: 'jewett-leon', mascot: 'Cougars', sourceUrl: 'https://www.leonisd.net/apps/pages/leonhighschool', sourceLabel: 'Official school or UIL athletics identity', verifiedAt: '2026-12-15' },
