@@ -1491,7 +1491,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          if node --input-type=module -e 'import fs from "node:fs"; const p=JSON.parse(fs.readFileSync(".artifacts/production-change-plan.json","utf8")); process.exit(p.changedFiles.some(x=>/^(src\/data\/fixtures\/texas-state-railroad-rusk-palestine-history-guide\.ts|src\/data\/museum-(authority-network|visitor-faqs|expansion-statewide-wave8)\.ts|src\/components\/editorial\/MuseumDossierContent\.tsx|scripts\/ci\/verify-railroad-rusk-browser\.mjs|public\/images\/editorial\/texas-state-railroad-depot-schematic\.svg)$/.test(x))?0:10)'; then
+          if node --input-type=module -e 'import fs from "node:fs"; const p=JSON.parse(fs.readFileSync(".artifacts/production-change-plan.json","utf8")); process.exit(p.changedFiles.some(x=>/^(src\/data\/fixtures\/texas-state-railroad-rusk-palestine-history-guide\.ts|src\/data\/museum-(authority-network|visitor-faqs|expansion-statewide-wave8)\.ts|src\/components\/editorial\/MuseumDossierContent\.tsx|scripts\/ci\/(verify-railroad-rusk-browser|railroad-reviewed-delivery)\.mjs|src\/data\/palestine-railroad-reviewed-images\.json|public\/images\/editorial\/texas-state-railroad-depot-schematic\.svg)$/.test(x))?0:10)'; then
             export CHROME_BIN="$(command -v google-chrome || command -v chromium)"
             test -n "$CHROME_BIN"
             npm install --prefix /tmp/texasdefined-rail-qa --no-save --no-package-lock --ignore-scripts playwright-core@1.56.1

@@ -1,5 +1,6 @@
 import { createRequire } from "node:module";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { reviewedDeliveryCandidates, matchesReviewedDelivery } from "./railroad-reviewed-delivery.mjs";
 const reviewedPhotos=JSON.parse(await readFile(new URL("../../src/data/palestine-railroad-reviewed-images.json",import.meta.url),"utf8"));
 const reviewedPhotoFiles=new Set(["Locomotive_125_Texas_State_Railroad_2024.jpg","TSR_300_at_Rusk.jpg","Car_42_Interior_Texas_State_Railroad_2024.jpg","Palestine_Depot_Platform_Texas_State_Railroad_2024.jpg","Texas_State_Railroad,_moving_locomotives.jpg"]);
 const photoByFile=new Map(reviewedPhotos.filter(p=>reviewedPhotoFiles.has(p.file)).map(p=>[p.file,p]));
@@ -30,7 +31,7 @@ try{
     const images=[];
     for(const key of route.assets){
      const photo=photoByFile.get(key);
-     const variants=photo?.derivatives.map(d=>d.path)||[];
+     const variants=photo?reviewedDeliveryCandidates(photo).map(d=>d.path):[];
      const selector=photo?variants.map(p=>'main img[src="'+p+'"], main img[src="'+origin+p+'"]').join(", "):'main img[src*="'+key+'"]';
      const target=page.locator(selector).first();
      if(!await target.count()){images.push({key,loaded:false,reason:"missing"});continue;}
@@ -38,8 +39,7 @@ try{
      await target.evaluate(img=>new Promise(resolve=>{if(img.complete)return resolve();img.addEventListener("load",resolve,{once:true});img.addEventListener("error",resolve,{once:true});setTimeout(resolve,12000)}));
      const observed=await target.evaluate((img,key)=>({key,loaded:img.complete&&img.naturalWidth>0,alt:img.alt,src:img.currentSrc||img.src,width:img.naturalWidth,srcset:img.getAttribute("srcset")||""}),key);
      if(photo){
-      const expected=variants.map(p=>origin+p);
-      observed.reviewedIdentity=expected.includes(observed.src)&&variants.every(p=>observed.srcset.includes(p));
+      observed.reviewedIdentity=matchesReviewedDelivery(photo,observed,origin);
      }
      images.push(observed);
     }

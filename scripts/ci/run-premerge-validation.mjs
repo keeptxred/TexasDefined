@@ -160,6 +160,7 @@ const prebuildChecks = [
   ['CONTENT/AUTHORITY', 'Prevent duplicate THC landmark images and lost indexable Holland Hotel page', 'node', ['scripts/data/validate-thc-landmark-authority-batch05.mjs']],
   ['SEO/SITEMAP', 'Syntax-check THC landmark production sitemap verifier', 'node', ['--check', 'scripts/ci/verify-thc-landmark-sitemap-production.mjs']],
   ['RAILROAD/AUTHORITY', 'Validate Texas State Railroad sources and reciprocal links', 'node', ['scripts/data/validate-texas-state-railroad-authority.mjs']],
+  ['RAILROAD/BROWSER', 'Validate exact licensed responsive image delivery and reject unreviewed candidates', 'node', ['--test', 'scripts/ci/railroad-reviewed-delivery.test.mjs']],
   ['MUSEUM/AUTHORITY', 'Validate museum visitor research, references, new museum requirements and reciprocal links', 'node', ['scripts/data/validate-museum-authority.mjs']],
   ['CONTENT/VERNON', 'Validate Vernon city authority, source attribution and reciprocal links', 'node', ['scripts/data/verify-vernon-authority.mjs']],
   ['CONTENT/RUSK-SYRUP', 'Protect Rusk County Syrup Capital, concluded 2026 festival, museum photo rights, sitemap and reciprocal links', 'node', ['scripts/data/validate-rusk-syrup-heritage.mjs']],
