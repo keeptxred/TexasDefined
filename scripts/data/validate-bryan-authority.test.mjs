@@ -5,7 +5,7 @@ const read = path => readFileSync(new URL('../../'+path, import.meta.url),'utf8'
 const profile = JSON.parse(read('src/data/bryan-city-authority-profile.ts').split(' = ')[1].trim().replace(/;$/, ''));
 test('Bryan city authority is connected to the graph, directory and authored profile', () => {
   assert.match(read('src/data/city-authority-index.ts'), /name: 'Bryan', slug: 'bryan'/);
-  assert.match(read('src/data/city-authority-profiles.ts'), /bryan: bryanCityAuthorityProfile/);
+  assert.match(read('src/data/city-authority-profiles.ts'), /bryan: \{ \.\.\.bryanCityAuthorityProfile \}/);
   assert.match(read('src/data/city-metro-authority.ts'), /bryan: \{/);
   assert.equal(profile.population2020,83980);
   assert.equal(profile.jurisdiction.primaryCounty,'Brazos County');
