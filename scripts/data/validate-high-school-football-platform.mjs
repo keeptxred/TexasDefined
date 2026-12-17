@@ -1,3 +1,4 @@
+import {isBatch030Assigned} from '../ci/football-b030-intake.mjs';
 import {isBatch028Assigned,isBatch028SourceImplemented,certifiedBatch028,isBatch029Assigned,certifiedBatch029} from '../ci/football-b028-source-state.mjs';
 import {isBatch027Assigned,isBatch027SourceImplemented,certifiedBatch027} from '../ci/football-b027-source-state.mjs';
 import {isBatch026Assigned,isBatch026SourceImplemented,certifiedBatch026} from '../ci/football-b026-source-state.mjs';
@@ -3204,6 +3205,9 @@ for (const cohort of ['first','second','third','fourth','fifth']) {
     } else if(r.batch.number===24){
       if((!isBatch024Assigned(r)&&!isBatch024SourceImplemented(r)&&!certifiedBatch024(r))||!certifiedBatch023(r)||!certifiedBatch022(r)||!certifiedBatch021(r)||!certifiedBatch020(r)||!certifiedBatch019(r)||!certifiedBatch018(r)||!certifiedBatch017(r)||!certifiedBatch016(r)||!certifiedBatch015(r))
         errors.push('Batch024 requires exact canonical assignment, source-implemented roster or signed certification and every signed historical certificate');
+    } else if(r.batch.number===30){
+      if(!isBatch030Assigned(r)||!certifiedBatch029(r)||!certifiedBatch028(r)||!certifiedBatch027(r)||!certifiedBatch026(r)||!certifiedBatch025(r)||!certifiedBatch024(r)||!certifiedBatch023(r)||!certifiedBatch022(r)||!certifiedBatch021(r)||!certifiedBatch020(r)||!certifiedBatch019(r)||!certifiedBatch018(r)||!certifiedBatch017(r)||!certifiedBatch016(r)||!certifiedBatch015(r))
+        errors.push('Batch030 requires exact canonical assignment and every exact signed historical certificate; source-only is not graduated');
     } else if(r.batch.number===29){
       if((!isBatch029Assigned(r)&&!certifiedBatch029(r))||!certifiedBatch028(r)||!certifiedBatch027(r)||!certifiedBatch026(r)||!certifiedBatch025(r)||!certifiedBatch024(r)||!certifiedBatch023(r)||!certifiedBatch022(r)||!certifiedBatch021(r)||!certifiedBatch020(r)||!certifiedBatch019(r)||!certifiedBatch018(r)||!certifiedBatch017(r)||!certifiedBatch016(r)||!certifiedBatch015(r))
         errors.push('Batch029 requires exact assigned or independently audited signed certificates for the next 25 canonical schools and every signed historical certificate');
