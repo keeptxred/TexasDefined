@@ -3,7 +3,7 @@
   "programs": [
     {
       "slug": "league-city-clear-springs",
-      "county": "Galveston (candidate)",
+      "county": "Galveston",
       "primary": "https://clearsprings.ccisd.net/student-life/athletics",
       "context": "https://www.tdlr.texas.gov/TABS/Projects/EABPRJB4808100",
       "alignment": {
@@ -18,7 +18,12 @@
         "Clear Springs is the Chargers’ campus; the state facility record identifies the school project on Palomino Lane instead of providing directions to a varsity stadium.",
         "Use the Chargers’ school athletics listing and the district’s venue designation for a specific matchup. The UIL district filing also lists other League City campuses with 'Clear' in the name."
       ],
-      "reviewState": "Draft: expand with independent campus/venue references, verified historical or district context and school-specific reader questions before implementation."
+      "reviewState": "Draft: expand with independent campus/venue references, verified historical or district context and school-specific reader questions before implementation.",
+      "campus": {
+        "address": "501 Palomino Lane, League City",
+        "countySource": "https://www.tdlr.texas.gov/TABS/Projects/EABPRJB4808100",
+        "scope": "Physical campus only; not a verified game venue."
+      }
     },
     {
       "slug": "leakey",
@@ -41,7 +46,7 @@
     },
     {
       "slug": "leander",
-      "county": "Williamson (candidate)",
+      "county": "Williamson",
       "primary": "https://lhs.leanderisd.org/campus_information/athletics",
       "context": "https://www.leanderisd.org/maps/",
       "alignment": {
@@ -56,7 +61,12 @@
         "Leander High School is one named campus, not a collective label for all of Leander ISD. The district maps page is useful for verifying the campus separately from a sports facility.",
         "UIL lists Leander and Rouse in the same 6A football district for this cycle. Keep those teams distinct when choosing a ticket or entering a venue address."
       ],
-      "reviewState": "Draft: expand with independent campus/venue references, verified historical or district context and school-specific reader questions before implementation."
+      "reviewState": "Draft: expand with independent campus/venue references, verified historical or district context and school-specific reader questions before implementation.",
+      "campus": {
+        "address": "3301 South Bagdad Rd, Leander",
+        "countySource": "https://www.tdlr.texas.gov/TABS/Projects/TABS2025000923",
+        "scope": "Physical campus only; not a verified game venue."
+      }
     },
     {
       "slug": "leander-glenn",
