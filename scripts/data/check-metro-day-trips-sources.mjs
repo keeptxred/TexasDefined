@@ -33,14 +33,14 @@ const regional = fs.readFileSync("src/data/metro-regional-authority.ts", "utf8")
 const townRefs = fs.readFileSync("src/data/metro-proximity-town-references.ts", "utf8");
 const newTownSources = [...townRefs.matchAll(/metroSlug: "(?:abilene|tyler|lubbock)",[^\n]*officialUrl: "(https:\/\/[^"]+)"/g)].map((match) => match[1]);
 const regionalUrls = [...regional.matchAll(/sourceUrl:\s*"(https:\/\/[^"]+)"/g)].map((match) => match[1]);
-if (newTownSources.length < 14 || regionalUrls.length < 10) throw new Error("Regional source inventory unexpectedly lost coverage");
+if (newTownSources.length < 14 || regionalUrls.length < 56) throw new Error("Regional source inventory unexpectedly lost coverage");
 const urls = [...new Set([
   ...regionalUrls,
   ...newTownSources,
   ...[...source.matchAll(/sourceUrl:\s*"(https:\/\/[^"]+)"/g)].map((match) => match[1]),
   ...elPasoOperatorLinks,
 ])];
-const expectedOperators = new Set(["tpwd.texas.gov", "www.nps.gov", "www.fws.gov", "www.elpasomissions.org", "www.vanhorntexas.org", "dma.org", "www.nashersculpturecenter.org", "www.killeentexas.gov", "www.discovertemple.com", "postcitytexas.com", "atlas.thc.texas.gov", "www.gladewatermuseum.org", "www.mineola.com"]);
+const expectedOperators = new Set(["tpwd.texas.gov", "www.nps.gov", "www.fws.gov", "www.elpasomissions.org", "www.vanhorntexas.org", "dma.org", "www.nashersculpturecenter.org", "www.killeentexas.gov", "www.discovertemple.com", "postcitytexas.com", "atlas.thc.texas.gov", "www.gladewatermuseum.org", "www.mineola.com", "caldwellcounty.texas.gov", "caldwellzoo.org", "cityofportaransas.org", "cuero.org", "home.nps.gov", "mcallenparks.net", "mcedc.net", "milestexas.com", "sansabatexas.com", "shiner.com", "texastimetravel.com", "thc.texas.gov", "tspb.texas.gov", "visitbrenhamtexas.com", "visitclifton.org", "visitllanocounty.com", "winnsborocenterforthearts.com", "www.achp.gov", "www.bellcountymuseum.org", "www.firstmondaycanton.com", "www.lampasaschamber.org", "www.mertzontexas.com", "www.museumofthecoastalbend.org", "www.pacificwarmuseum.org", "www.preservationgeorgetown.org", "www.swf-wc.usace.army.mil", "www.texasranger.org", "www.visittyler.com", "www.waco-texas.com", "www.hidalgocounty.us", "edinburgwbc.org"]);
 if (urls.length < 20) throw new Error("Day-trip source registry unexpectedly lost operator coverage");
 for (const url of urls) {
   const parsed = new URL(url);

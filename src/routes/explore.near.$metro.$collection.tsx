@@ -138,7 +138,10 @@ function MetroProximityCollectionPage() {
             {pageData.regionalAuthority.choices.map((choice) => <article key={choice.name} className="border-t border-border pt-5">
               <h3 className="font-display text-2xl">{choice.name}</h3>
               <p className="mt-3 text-sm leading-7 text-muted-foreground">{choice.detail}</p>
-              <a href={choice.sourceUrl} target="_blank" rel="noreferrer noopener" className="mt-3 inline-block text-sm font-semibold text-primary underline underline-offset-4">{choice.sourceLabel} ↗</a>
+              <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold text-primary">
+                <a href={choice.sourceUrl} target="_blank" rel="noreferrer noopener" className="underline underline-offset-4">{choice.sourceLabel} ↗</a>
+                <a href={`https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(metro.name + ", Texas")}&destination=${encodeURIComponent(choice.mapDestination)}&travelmode=driving`} target="_blank" rel="noreferrer noopener" className="underline underline-offset-4">Check current drive ↗</a>
+              </div>
             </article>)}
           </div>
           <p className="mt-7 max-w-4xl border-l-2 border-primary pl-5 text-sm leading-7">{pageData.regionalAuthority.plan}</p>

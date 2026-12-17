@@ -801,7 +801,16 @@ test("regional authority inventory genuinely fills the intended geographic bands
 });
 
 test("regional decision guides are exact-route, source-backed editorial additions", () => {
-  assert.equal(REGIONAL_AUTHORITY_GUIDES.length, 5);
+  assert.deepEqual(new Set(REGIONAL_AUTHORITY_GUIDES.map((guide) => guide.path)), new Set([
+    "dallas/things-to-do", "killeen-temple/things-to-do", "lubbock/small-towns-2-hours",
+    "tyler/small-towns-1-hour", "abilene/small-towns-1-hour", "waco/things-to-do",
+    "austin/small-towns-1-hour", "corpus-christi/small-towns", "san-angelo/small-towns-1-hour",
+    "texarkana/small-towns", "victoria/small-towns", "mcallen/lakes-rivers",
+    "san-angelo/small-towns-2-hours", "texarkana/lakes", "austin/historic-sites",
+    "austin/small-towns-2-hours", "austin/small-towns-3-hours", "killeen-temple/historic-sites",
+    "killeen-temple/small-towns-2-hours", "tyler/small-towns-2-hours", "tyler/things-to-do",
+    "victoria/historic-sites", "victoria/small-towns-2-hours", "victoria/small-towns-3-hours", "waco/lakes-rivers",
+  ]));
   assert.equal(new Set(REGIONAL_AUTHORITY_GUIDES.map((guide) => guide.path)).size, REGIONAL_AUTHORITY_GUIDES.length);
   for (const guide of REGIONAL_AUTHORITY_GUIDES) {
     const [metro, collection] = guide.path.split("/");
@@ -809,9 +818,11 @@ test("regional decision guides are exact-route, source-backed editorial addition
     assert.ok(getMetroProximityCollection(collection));
     assert.equal(getMetroRegionalAuthority(metro, collection), guide);
     assert.ok(guide.answer.length > 100 && guide.plan.length > 100);
-    assert.ok(guide.choices.length >= 2 && guide.choices.every((choice) => choice.detail.length > 100 && choice.sourceUrl.startsWith("https://")));
+    assert.ok(guide.choices.length >= 2 && guide.choices.every((choice) => choice.detail.length > 100 && choice.mapDestination.endsWith("Texas") && choice.sourceUrl.startsWith("https://")));
     assert.equal(new Set(guide.choices.map((choice) => choice.sourceUrl)).size, guide.choices.length);
   }
+  assert.equal(getMetroRegionalAuthority("mcallen", "lakes-rivers")?.choices.length, 5);
+  assert.equal(getMetroRegionalAuthority("texarkana", "lakes")?.choices.length, 5);
   assert.equal(getMetroRegionalAuthority("dallas", "day-trips"), null);
-  assert.equal(getMetroRegionalAuthority("austin", "small-towns-2-hours"), null);
+  assert.equal(getMetroRegionalAuthority("austin", "things-to-do"), null);
 });
