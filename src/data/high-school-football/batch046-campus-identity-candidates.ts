@@ -78,5 +78,45 @@ export const BATCH046_CAMPUS_IDENTITY_CANDIDATES = [
     "identitySource": "https://srhs.scurry-rosser.com/o/srhs/live_feeds/12777603/",
     "mascot": "Wildcats",
     "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "seagraves",
+    "campusId": "483960004499",
+    "schoolName": "Seagraves Schools",
+    "identitySource": "https://www.seagravesisd.net/",
+    "mascot": "Eagles",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "sealy",
+    "campusId": "483963004502",
+    "schoolName": "Sealy High School",
+    "identitySource": "https://www.sealytigers.com/sport/football/boys/",
+    "mascot": "Tigers",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "seguin",
+    "campusId": "483969004512",
+    "schoolName": "Seguin High School",
+    "identitySource": "https://www.seguin.k12.tx.us/page/aboutus",
+    "mascot": "Matadors",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "seminole",
+    "campusId": "483975004515",
+    "schoolName": "Seminole High School",
+    "identitySource": "https://www.seminoleathletics.org/news/120161",
+    "mascot": "Indians",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "seymour",
+    "campusId": "483978004520",
+    "schoolName": "Seymour High School",
+    "identitySource": "https://fan.hudl.com/usa/tx/munday/organization/18333/munday",
+    "mascot": "Panthers",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
   }
 ] as const;

@@ -431,5 +431,45 @@ export const BATCH046_CAMPUS_COUNTY_EVIDENCE = [
     "nces": "483957004497",
     "source": "https://rptsvr1.tea.texas.gov/cgi/sas/broker?_debug=0&_program=perfrept.perfmast.sas&_service=marykay&ccyy=2026&id=129910001&lev=C&prgopt=reports%2Facct%2Fsummary.sas",
     "addressSource": "https://www.scurry-rosser.com/o/srhs/page/contact-us"
+  },
+  {
+    "slug": "seagraves",
+    "county": "gaines",
+    "address": "1801 Ave K, Seagraves, TX 79359",
+    "nces": "483960004499",
+    "source": "https://nces.ed.gov/ccd/schoolsearch/school_list.asp?County=Gaines&Search=1&State=48",
+    "addressSource": "https://www.seagravesisd.net/o/sisd/page/campuses"
+  },
+  {
+    "slug": "sealy",
+    "county": "austin",
+    "address": "2372 Championship Dr, Sealy, TX 77474",
+    "nces": "483963004502",
+    "source": "https://www.austincounty.com/page/austin.schools",
+    "addressSource": "https://shs.sealyisd.com/about_us"
+  },
+  {
+    "slug": "seguin",
+    "county": "guadalupe",
+    "address": "1315 E Cedar St, Seguin, TX 78155",
+    "nces": "483969004512",
+    "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=483969004512",
+    "addressSource": "https://schools.seguin.k12.tx.us/page/SHS.home"
+  },
+  {
+    "slug": "seminole",
+    "county": "gaines",
+    "address": "2100 NW Ave D, Seminole, TX 79360",
+    "nces": "483975004515",
+    "source": "https://www.esc17.net/page/district.seminole",
+    "addressSource": "https://shs.seminoleisd.net/apps/contact/"
+  },
+  {
+    "slug": "seymour",
+    "county": "baylor",
+    "address": "500 Stadium Dr, Seymour, TX 76380",
+    "nces": "483978004520",
+    "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=483978004520",
+    "addressSource": "https://www.seymour-isd.net/35571"
   }
 ] as const;
