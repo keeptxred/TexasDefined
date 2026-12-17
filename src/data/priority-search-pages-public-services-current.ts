@@ -5,7 +5,7 @@ export const CURRENT_PUBLIC_SERVICE_PRIORITY_SEARCH_PAGES: Record<string, Priori
     eyebrow: "Texas driving",
     title: "EZ TAG vs. TxTag vs. TollTag: Which Texas Toll Tag Do You Need?",
     intro: "Texas has several toll-tag names, but drivers do not generally need separate tags for Houston, Austin and Dallas. Texas toll tags interoperate broadly, and the biggest 2026 difference is account management: HCTRA now services migrated TxTag accounts and issues new or replacement EZ TAG stickers.",
-    updated: "September 1, 2026",
+    updated: "December 17, 2026",
     quickAnswer: "You generally do not need three Texas toll tags. Existing TxTag stickers still work, but TxDOT says migrated TxTag accounts are now managed through HCTRA and customers needing a new or replacement sticker must order an EZ TAG from HCTRA. NTTA TollTag also works on other Texas toll roads, including lanes marked EZ TAG or TxTag. Choose based on current account terms and useful features, not a belief that each tag only works in one region.",
     sections: [
       {
@@ -25,7 +25,7 @@ export const CURRENT_PUBLIC_SERVICE_PRIORITY_SEARCH_PAGES: Record<string, Priori
         ],
       },
       {
-        heading: "How to choose a Texas toll tag in 2026",
+        heading: "How to choose a Texas toll tag",
         paragraphs: ["If you already have a working TxTag, TxDOT says you may keep using it while managing the migrated account through HCTRA. If you need a new or replacement HCTRA-serviced sticker, the current option is EZ TAG. NTTA continues to issue TollTag. Compare account terms, customer service and extras you may use, such as airport-parking features, rather than opening multiple accounts for regional coverage."],
         links: [
           { label: "HCTRA EZ TAG", href: "https://www.hctra.org/", external: true },
@@ -37,6 +37,24 @@ export const CURRENT_PUBLIC_SERVICE_PRIORITY_SEARCH_PAGES: Record<string, Priori
         heading: "Avoid duplicate-tag billing problems",
         paragraphs: ["TxDOT specifically warns against installing more than one electronic toll tag in a vehicle because multiple tags can interfere with reads or cause duplicate charges. Keep one intended tag installed, and keep the correct license plate and payment method current on the account."],
         links: [{ label: "TxDOT common toll-tag mistakes", href: "https://www.txdot.gov/discover/toll-roads-managed-lanes/paying-tolls/how-tags-work.html", external: true }],
+      },
+      {
+        heading: "Keep the right sticker and the right vehicle on your account",
+        paragraphs: [
+          "TxDOT recommends one tag per vehicle and says not to transfer an adhesive tag between vehicles. Add a new vehicle and the correct plate to the account and follow the issuer's instructions for its new tag. When selling a car, remove its tag and deactivate or remove the vehicle from your toll account. Separately submit the applicable TxDMV vehicle transfer notification.",
+          "A working tag with an insufficient account balance may not qualify for discounted tag rates and could lead to additional fees. If driving a rental vehicle, consult the rental company's toll program and the tag issuer before assuming a personal account can cover the rental."
+        ],
+        table: {
+          caption: "Texas toll tag choices by situation",
+          columns: ["Situation", "Action", "Avoid"],
+          rows: [
+            ["Migrated TxTag on same car", "Keep sticker; manage balance and plate at HCTRA", "Ordering an unnecessary second tag"],
+            ["New car or damaged HCTRA sticker", "Request EZ TAG through HCTRA", "Moving the old adhesive sticker"],
+            ["Prefer NTTA account services", "Review TollTag terms with NTTA", "Assuming every facility or parking program has the same terms"],
+            ["Sold car", "Remove sticker, remove vehicle from toll account and update title records", "Leaving billing attached to the old vehicle"]
+          ]
+        },
+        links: [{ label: "TxDOT current toll tag instructions", href: "https://www.txdot.gov/discover/toll-roads-managed-lanes/paying-tolls/how-tags-work.html", external: true }, { label: "TxDMV vehicle sale and notification instructions", href: "https://www.txdmv.gov/motorists/buying-or-selling-a-vehicle", external: true }]
       },
     ],
     related: [

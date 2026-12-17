@@ -38,12 +38,16 @@ assert.equal(parse(canonicalDoc+canonicalDoc).length, 2, 'Duplicate canonical li
 
 assert(live.includes('cf-mitigated'), 'Cloudflare bot challenges must not be mistaken for production success');
 for (const text of [
+  'Texas corporate events and team-building venues', 'How do you compare corporate event venues in Texas?',
+  'Illustrative budget comparison (not venue prices)',
   'A practical guide to corporate event types', 'Corporate events in Texas cities',
   'BreadcrumbList', 'ItemList',
   'Submitting this form does not request a quote from a venue',
   'I agree TexasDefined may use this information to contact me',
   'Capacity is not live availability.',
 ]) assert(live.includes(text), 'Missing honest public SSR acceptance marker: ' + text);
+assert(route.includes('Texas corporate events and team-building venues</h1>'), 'SSR smoke must verify the actual visible H1');
+assert(route.includes('<CorporateEventPlanningEvidence />'), 'SSR smoke must cover the new planning source section');
 assert(route.includes('<CorporateEventCategoryGuides />') && guide.includes('Ask before you commit'), 'Production markers must originate from real route components');
 assert(catalog.includes('capacityDetail'), 'Published venue capacity is metadata, not a booking assertion');
 assert(!live.includes('method: \'POST\'') && !live.includes('sendMail('),

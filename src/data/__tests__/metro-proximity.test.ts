@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import { getMetroRegionalAuthority, REGIONAL_AUTHORITY_GUIDES } from "../metro-regional-authority.ts";
 import { readFileSync } from "node:fs";
 
 import { hidalgoPumphouseAuthorityDestinations } from "../hidalgo-pumphouse-authority-destination.ts";
@@ -779,4 +780,49 @@ test("metro production browser acceptance proves an actual destination photo dec
     "do not add an image requirement that falsely indexes sparse El Paso inventory");
   assert.ok(browser.includes('check("no hydration errors"'),
     "image coverage does not replace existing React hydration protection");
+});
+
+test("regional authority inventory genuinely fills the intended geographic bands", () => {
+  for (const [metroSlug, collectionSlug, expected] of [
+    ["abilene", "small-towns-1-hour", ["clyde", "baird", "anson", "albany"]],
+    ["tyler", "small-towns-1-hour", ["mineola", "van", "gladewater", "henderson"]],
+    ["lubbock", "small-towns-2-hours", ["brownfield", "post", "floydada", "lamesa", "tulia", "muleshoe"]],
+  ] as const) {
+    const metro = getMetroProximityMetro(metroSlug)!;
+    const collection = getMetroProximityCollection(collectionSlug)!;
+    const references = selectMetroProximityTownReferences(metro, collection, []);
+    assert.deepEqual(new Set(references.map((row) => row.town.slug)), new Set(expected));
+    assert.ok(references.every((row) => row.distanceMiles > collection.minimumMiles && row.distanceMiles <= collection.radiusMiles));
+    assert.ok(references.every((row) => row.town.officialUrl.startsWith("https://") && row.town.sourceCheckedAt === "2026-12-17"));
+    assert.ok(isMetroProximityCollectionIndexReadyWithTownReferences([], metro, collection));
+    // Keep the existing gate authoritative; no inventory is not index-ready.
+    assert.equal(isMetroProximityCollectionIndexReady([], metro, collection), false);
+  }
+});
+
+test("regional decision guides are exact-route, source-backed editorial additions", () => {
+  assert.deepEqual(new Set(REGIONAL_AUTHORITY_GUIDES.map((guide) => guide.path)), new Set([
+    "dallas/things-to-do", "killeen-temple/things-to-do", "lubbock/small-towns-2-hours",
+    "tyler/small-towns-1-hour", "abilene/small-towns-1-hour", "waco/things-to-do",
+    "austin/small-towns-1-hour", "corpus-christi/small-towns", "san-angelo/small-towns-1-hour",
+    "texarkana/small-towns", "victoria/small-towns", "mcallen/lakes-rivers",
+    "san-angelo/small-towns-2-hours", "texarkana/lakes", "austin/historic-sites",
+    "austin/small-towns-2-hours", "austin/small-towns-3-hours", "killeen-temple/historic-sites",
+    "killeen-temple/small-towns-2-hours", "tyler/small-towns-2-hours", "tyler/things-to-do",
+    "victoria/historic-sites", "victoria/small-towns-2-hours", "victoria/small-towns-3-hours", "waco/lakes-rivers",
+  ]));
+  assert.equal(new Set(REGIONAL_AUTHORITY_GUIDES.map((guide) => guide.path)).size, REGIONAL_AUTHORITY_GUIDES.length);
+  for (const guide of REGIONAL_AUTHORITY_GUIDES) {
+    const [metro, collection] = guide.path.split("/");
+    assert.ok(getMetroProximityMetro(metro));
+    assert.ok(getMetroProximityCollection(collection));
+    assert.equal(getMetroRegionalAuthority(metro, collection), guide);
+    assert.ok(guide.answer.length > 100 && guide.plan.length > 100);
+    assert.ok(guide.choices.length >= 2 && guide.choices.every((choice) => choice.detail.length > 100 && choice.mapDestination.endsWith("Texas") && choice.sourceUrl.startsWith("https://")));
+    assert.equal(new Set(guide.choices.map((choice) => choice.sourceUrl)).size, guide.choices.length);
+  }
+  assert.equal(getMetroRegionalAuthority("mcallen", "lakes-rivers")?.choices.length, 5);
+  assert.equal(getMetroRegionalAuthority("texarkana", "lakes")?.choices.length, 5);
+  assert.equal(getMetroRegionalAuthority("dallas", "day-trips"), null);
+  assert.equal(getMetroRegionalAuthority("austin", "things-to-do"), null);
 });

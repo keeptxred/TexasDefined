@@ -185,8 +185,20 @@ assert.ok(iconSitemap.includes('CASS_MUSIC_ICON_LASTMOD_BY_PATH[path]'),
   'Icon sitemap must use exact date map instead of a blanket restamp');
 assert.ok(iconSitemap.includes('lastmod ?') && iconSitemap.includes('<lastmod>'),
   'Icon sitemap must serialize date only for editorially revised icons');
-assert.ok(iconRenderer.includes('modifiedTime: cassMusicPortraits[loaderData.icon.slug] ? "2026-11-24" : undefined'),
-  'Article modification metadata must reflect only the three genuinely revised musician profiles');
+// Later independently reviewed Icons cohorts may set their own genuine
+// revision date, but must not override the three Cass musician dates.
+const authorityContext = JSON.parse(fs.readFileSync('src/data/texas-icons-authority-20261217.json', 'utf8'));
+const authorityPortraits = fs.readFileSync('src/data/texas-icons-authority-portraits.ts', 'utf8');
+for (const slug of ['don-henley', 't-bone-walker', 'scott-joplin']) {
+  assert.ok(!Object.hasOwn(authorityContext, slug),
+    'New authority context must not override the independently verified Cass musician date: ' + slug);
+  assert.ok(!authorityPortraits.includes('"' + slug + '":'),
+    'New authority portrait map must not override the independently licensed Cass portrait: ' + slug);
+}
+assert.ok(iconRenderer.includes('modifiedTime: narrativeProfile?.authorityContext?.reviewedAt ?? (cassMusicPortraits[loaderData.icon.slug] ? "2026-11-24" : undefined)'),
+  'Article modification metadata must use the exact new cohort review date or preserve the three genuinely revised Cass musician dates');
+assert.ok(iconSitemap.includes('texasIconAuthorityLastmod(path) ?? CASS_MUSIC_ICON_LASTMOD_BY_PATH[path]'),
+  'Icon sitemap must retain exact reviewed cohort and Cass date maps, never apply a blanket restamp');
 assert.ok(countyRoute.includes("entity.slug === 'cass') return 'Cass County, Texas: Linden Music, Courthouse & Atlanta'"),
   'Cass County has regressed to a generic and non-distinctive search title');
 assert.ok(venueUI.includes('musicVenuePhotography["broken-spoke-austin-history"]'),
@@ -214,11 +226,14 @@ for(const value of [
   'creativecommons.org/publicdomain/mark/1.0/',
 ]) assert.ok(portraits.includes(value), 'Cass musician photo identity/license provenance missing: ' + value);
 assert.ok(!portraits.includes('TB_Walker.png'), 'Incorrectly attributed Minnesota T.B. Walker portrait');
-for(const value of ['cassMusicPortraits[icon.slug]', '"@type": "ImageObject"',
+for(const value of ['const portrait = authorityPortraits[icon.slug] ?? cassMusicPortraits[icon.slug]', '"@type": "ImageObject"',
   'license: portrait.licenseUrl', 'creditText: portrait.credit',
   'alt={portrait.alt}', 'loading="lazy"', 'portrait.sourcePage', 'portrait.licenseUrl',
-  'image: cassMusicPortraits[loaderData.icon.slug]?.src',
-  'imageAlt: cassMusicPortraits[loaderData.icon.slug]?.alt',
+  'const portrait = authorityPortraits[loaderData.icon.slug] ?? cassMusicPortraits[loaderData.icon.slug]',
+  'image: portrait?.src',
+  'imageAlt: portrait?.alt',
+  'imageWidth: portrait?.width',
+  'imageHeight: portrait?.height',
   'shown without editing'.replace(/^s/, 'S')]) {
   assert.ok(iconRenderer.includes(value), 'Artist photo accessibility/rights requirement missing: ' + value);
 }

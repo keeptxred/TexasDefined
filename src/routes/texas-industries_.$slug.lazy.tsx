@@ -1,6 +1,7 @@
 import { Link, createLazyFileRoute } from "@tanstack/react-router";
 
 import { Container } from "@/components/layout/Container";
+import { BUSINESS_PLANNING_REVIEWED_ON, BUSINESS_SITE_SELECTION } from "@/data/corporate-business-authority";
 import { TEXAS_INDUSTRIES, TEXAS_INDUSTRIES_VERIFIED_AT } from "@/data/texas-industries";
 
 export const Route = createLazyFileRoute("/texas-industries/$slug")({
@@ -9,6 +10,7 @@ export const Route = createLazyFileRoute("/texas-industries/$slug")({
 
 function TexasIndustryPage() {
   const industry = Route.useLoaderData();
+  const planning = BUSINESS_SITE_SELECTION[industry.slug];
   const related = TEXAS_INDUSTRIES.filter((item) => industry.relatedSectorSlugs.includes(item.slug));
 
   return (
@@ -54,6 +56,28 @@ function TexasIndustryPage() {
                   {industry.clusters.map((cluster) => <div key={cluster} className="bg-background p-5 text-sm font-semibold">{cluster}</div>)}
                 </div>
               </section>
+
+              {planning ? <section className="mt-12" aria-labelledby="site-selection-heading">
+                <h2 id="site-selection-heading" className="font-display text-3xl">{planning.title}</h2>
+                <p className="mt-4 leading-8 text-muted-foreground">{planning.answer}</p>
+                <div className="mt-6 grid gap-px border border-border bg-border md:grid-cols-2">
+                  {planning.scenarios.map((scenario) => <div key={scenario.title} className="bg-background p-6">
+                    <h3 className="font-display text-2xl">{scenario.title}</h3>
+                    <p className="mt-3 text-sm leading-7 text-muted-foreground">{scenario.evidence}</p>
+                  </div>)}
+                </div>
+                <p className="mt-5 text-sm leading-7 text-muted-foreground">{planning.decision}</p>
+                <h3 className="mt-6 font-semibold">Official starting points for this site-selection review</h3>
+                <ul className="mt-3 space-y-3 text-sm font-semibold">
+                  {planning.sources.map((source) => <li key={source.url}><a href={source.url} target="_blank" rel="noreferrer" className="text-primary underline underline-offset-4">{source.label} ↗</a></li>)}
+                </ul>
+                <p className="mt-4 text-xs text-muted-foreground">Site-selection source review: <time dateTime={BUSINESS_PLANNING_REVIEWED_ON}>December 17, 2026</time>. Illustrative planning cases, not specific business approvals, operating costs, or legal advice.</p>
+                <div className="mt-4 flex flex-wrap gap-x-6 gap-y-3 text-sm font-semibold">
+                  <a href="/article/corporate-relocation-to-texas" className="text-primary underline underline-offset-4">Corporate relocation decision guide</a>
+                  <a href="/start-a-business-in-texas" className="text-primary underline underline-offset-4">Texas business registration and permits</a>
+                  {industry.slug === "hospitality-tourism-culture" ? <a href="/corporate-events" className="text-primary underline underline-offset-4">Corporate event venue finder</a> : null}
+                </div>
+              </section> : null}
 
               <section className="mt-12">
                 <p className="text-xs font-semibold uppercase tracking-[0.16em] text-primary">Jobs & workforce</p>
