@@ -432,5 +432,45 @@ export const BATCH045_CAMPUS_COUNTY_EVIDENCE = [
     "nces": "484095004658",
     "source": "https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/6221/Nisd/819d9543-e906-434c-bc30-f8c70d3a4821/vatre-notice-of-election-english-for-posting.pdf?disposition=inline#page=15",
     "addressSource": "https://swhs.swisd.net/apps/contact/"
+  },
+  {
+    "slug": "san-antonio-veterans-memorial",
+    "county": "bexar",
+    "address": "7618 Evans Rd, San Antonio, TX 78266",
+    "nces": "482499012976",
+    "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=482499012976",
+    "addressSource": "https://veteransmemorial.judsonisd.org/o/veteransmemorial/live_feeds/12689920"
+  },
+  {
+    "slug": "san-antonio-wagner",
+    "county": "bexar",
+    "address": "3000 N Foster Rd, San Antonio, TX 78244",
+    "nces": "482499010445",
+    "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=482499010445&DistrictID=4824990&SchoolPageNum=2&Search=1",
+    "addressSource": "https://wagner.judsonisd.org/"
+  },
+  {
+    "slug": "san-antonio-young-mens-leadership",
+    "county": "bexar",
+    "address": "415 Gabriel St, San Antonio, TX 78202",
+    "nces": "483873013107",
+    "source": "https://www.bexar.org/DocumentCenter/View/49651/Aviso-De-Eleccion-North-East-Independent-School-District-Spanish#page=15",
+    "addressSource": "https://www.saisd.net/o/ymla/page/about/"
+  },
+  {
+    "slug": "san-augustine",
+    "county": "san-augustine",
+    "address": "1002 Barrett St, San Augustine, TX 75972",
+    "nces": "483876004414",
+    "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=483876004414&Miles=5&Search=1&Zip=75972",
+    "addressSource": "https://hs.saisd.us/apps/contact/"
+  },
+  {
+    "slug": "san-benito",
+    "county": "cameron",
+    "address": "450 S Williams Rd, San Benito, TX 78586",
+    "nces": "483879004426",
+    "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=483879004426",
+    "addressSource": "https://sbhs.sbcisd.net/contact-us"
   }
 ] as const;

@@ -78,5 +78,45 @@ export const BATCH045_CAMPUS_IDENTITY_CANDIDATES = [
     "identitySource": "https://swhs.swisd.net/apps/spotlightmessages/14080",
     "mascot": "Dragons",
     "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "san-antonio-veterans-memorial",
+    "campusId": "482499012976",
+    "schoolName": "Veterans Memorial High School",
+    "identitySource": "https://veteransmemorial.judsonisd.org/o/veteransmemorial/live_feeds/11869513",
+    "mascot": "Patriots",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "san-antonio-wagner",
+    "campusId": "482499010445",
+    "schoolName": "Karen Wagner High School",
+    "identitySource": "https://www.thunderbirdsathletics.org/sport/football/boys/?tab=schedule",
+    "mascot": "Thunderbirds",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "san-antonio-young-mens-leadership",
+    "campusId": "483873013107",
+    "schoolName": "Young Men's Leadership Academy",
+    "identitySource": "https://www.saisd.net/o/ymla/live_feeds/12971033",
+    "mascot": "Lions",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "san-augustine",
+    "campusId": "483876004414",
+    "schoolName": "San Augustine High School",
+    "identitySource": "https://www.saisd.us/apps/pages/index.jsp?pREC_ID=1989236&type=d&uREC_ID=230539",
+    "mascot": "Wolves",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "san-benito",
+    "campusId": "483879004426",
+    "schoolName": "San Benito High School",
+    "identitySource": "https://www.sbcisd.net/p/~board/district-news/post/2026-2027-football-schedule",
+    "mascot": "Greyhounds",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
   }
 ] as const;
