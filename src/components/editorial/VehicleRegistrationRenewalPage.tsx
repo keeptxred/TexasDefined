@@ -101,8 +101,8 @@ export function VehicleRegistrationRenewalPage() {
         </section>
 
         <section className="grid gap-8 border-b border-border py-10 lg:grid-cols-[15rem_1fr]">
-          <div><p className="eyebrow text-primary">Renewal troubleshooting</p><h2 className="mt-2 font-display text-3xl">What to do when online renewal is blocked</h2></div>
-          <div>
+          <div className="min-w-0"><p className="eyebrow text-primary">Renewal troubleshooting</p><h2 className="mt-2 font-display text-3xl">What to do when online renewal is blocked</h2></div>
+          <div className="min-w-0">
             <div className="overflow-x-auto border border-border"><table className="w-full text-left text-sm" style={{ minWidth: "34rem" }}>
               <caption className="px-4 py-3 text-left text-xs font-semibold text-muted-foreground">Common registration renewal blockers and the next step</caption>
               <thead className="border-y border-border bg-muted/40"><tr><th scope="col" className="px-4 py-3">Blocker</th><th scope="col" className="px-4 py-3">Action</th></tr></thead>
