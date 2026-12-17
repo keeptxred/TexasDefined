@@ -16,8 +16,8 @@ export function MovingCostCalculator() {
       <h2 id="moving-budget-inputs" className="sr-only">Moving budget inputs</h2>
       <NumberInput label="Move distance" value={state.distance} onChange={(v) => set('distance', v)} suffix="miles" help="Used only for the rough transportation baseline."/>
       <NumberInput label="Bedrooms" value={state.bedrooms} onChange={(v) => set('bedrooms', v)} min={0} max={20} help="Used only for the rough transportation baseline."/>
-      <CurrencyInput label="Written mover or truck estimate" value={state.writtenEstimate} onChange={(v) => set('writtenEstimate', v)} step={100} help="Enter 0 to use the built-in planning baseline."/>
-      <CurrencyInput label="Packing & supplies" value={state.packing} onChange={(v) => set('packing', v)} step={100}/>
+      <CurrencyInput label="Written mover or truck estimate" value={state.writtenEstimate} onChange={(v) => set('writtenEstimate', v)} step={100} help="Enter 0 for the illustrative baseline. If packing is included in your estimate, do not enter it again."/>
+      <CurrencyInput label="Packing & supplies" value={state.packing} onChange={(v) => set('packing', v)} step={100} help="Enter only separately payable items not included in the written estimate."/>
       <CurrencyInput label="Travel & temporary lodging" value={state.travel} onChange={(v) => set('travel', v)} step={100}/>
       <CurrencyInput label="Storage" value={state.storage} onChange={(v) => set('storage', v)} step={100}/>
       <CurrencyInput label="Deposits & setup" value={state.deposits} onChange={(v) => set('deposits', v)} step={100}/>

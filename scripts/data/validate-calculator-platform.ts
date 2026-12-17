@@ -5,8 +5,9 @@ import { BUDGET_GROUPS, calculateHouseholdBudget, createBudgetDefaults, migrateL
 import { calculateClosingCosts } from '../../src/lib/financial/closing-costs.ts';
 import { calculateHomeownershipCost } from '../../src/lib/financial/homeownership.ts';
 import { calculateMortgage, calculateMonthlyPrincipalInterest, calculateRefinance } from '../../src/lib/financial/mortgage.ts';
-import { calculateCategoryBudgetComparison, calculateFederalPaycheck2026, calculateGrossSalaryNeeded2026, calculateHomeInsurance, calculateUtilities } from '../../src/lib/financial/planning.ts';
+import { calculateCategoryBudgetComparison, calculateCostOfLiving, calculateMovingBudget, calculateSalaryComparison, calculateFederalPaycheck2026, calculateGrossSalaryNeeded2026, calculateHomeInsurance, calculateUtilities } from '../../src/lib/financial/planning.ts';
 import { calculateHomesteadSavings, calculatePropertyTax, calculateSpecialDistrictImpact } from '../../src/lib/financial/property-tax.ts';
+import { localBudgetScenarios, movingDecisionPanels, neutralHouseholdBudget } from '../../src/data/moving-budget-authority.ts';
 import { estimateRentVsBuy } from '../../src/lib/rent-vs-buy.ts';
 
 const close = (actual: number, expected: number, tolerance = 0.01, label = 'value') => {
@@ -92,6 +93,45 @@ close(homestead.annualSavings, 1400, 0.001, 'homestead annual savings');
 const categoryBudget = calculateCategoryBudgetComparison({ housing: 2000, utilities: 300 }, { housing: 2300, utilities: 350 });
 assert.deepEqual(categoryBudget, { currentMonthly: 2300, targetMonthly: 2650, monthlyDifference: 350, annualDifference: 4200 });
 
+// Editorial examples must remain reproducible with the same public calculator engines.
+const exampleDeltas = { frisco: 50, houston: -50, austin: -25, dallas: -50, 'fort-worth': 0, 'san-antonio': -25, 'el-paso': -200 };
+assert.deepEqual(Object.keys(localBudgetScenarios).sort(), Object.keys(exampleDeltas).sort());
+assert.equal(new Set(Object.values(localBudgetScenarios).map(({ source }) => source.url)).size, 7);
+assert.equal(new Set(Object.values(localBudgetScenarios).map(({ title }) => title)).size, 7);
+for (const [slug, scenario] of Object.entries(localBudgetScenarios)) {
+  const comparison = calculateCategoryBudgetComparison(neutralHouseholdBudget, scenario.target);
+  assert.equal(comparison.currentMonthly, 5700);
+  assert.equal(comparison.monthlyDifference, exampleDeltas[slug as keyof typeof exampleDeltas], slug);
+  assert.equal(comparison.annualDifference, comparison.monthlyDifference * 12, slug);
+  assert.match(scenario.source.url, /^https:\/\//);
+  assert.ok(scenario.verify.length > 80);
+}
+const decisionRoutes = {
+  moving: 'moving-to-texas', cost: 'texas-cost-of-living-calculator', movingCost: 'texas-moving-cost-calculator',
+  salaryComparison: 'texas-salary-comparison-by-city', salary: 'texas-salary-calculator',
+  budget: 'texas-budget-planner', rentBuy: 'texas-rent-vs-buy-calculator', affordability: 'texas-home-affordability-calculator',
+};
+assert.equal(new Set(Object.values(movingDecisionPanels).map(({ title }) => title)).size, 8);
+assert.deepEqual(Object.keys(movingDecisionPanels).sort(), Object.keys(decisionRoutes).sort());
+for (const [topic, panel] of Object.entries(movingDecisionPanels)) {
+  const surface = fs.readFileSync('src/routes/' + decisionRoutes[topic as keyof typeof decisionRoutes] + '.lazy.tsx', 'utf8');
+  assert.ok(surface.includes('MovingBudgetEvidence topic="' + topic + '"'), topic);
+  for (const source of panel.sources) {
+    assert.match(source.url, /^https:\/\//);
+    assert.ok(source.witness.length > 5 && source.use.length > 20);
+  }
+}
+assert.deepEqual(calculateCostOfLiving({ currentMonthlySpending: 4000, currentAreaIndex: 100, targetAreaIndex: 105 }), { equivalentMonthly: 4200, monthlyDifference: 200, annualDifference: 2400 });
+assert.equal(calculateSalaryComparison({ salary: 80000, currentIndex: 100, targetIndex: 110 }).equivalentSalary, 88000);
+assert.equal(calculateSalaryComparison({ salary: 80000, currentIndex: 100, targetIndex: 100 }).difference, 0);
+const writtenMovingExample = calculateMovingBudget({distanceMiles: 500, bedrooms: 3, writtenEstimate: 3700, packing: 0, travelLodging: 500, storage: 300, depositsSetup: 1200, contingencyPercent: 10});
+assert.equal(writtenMovingExample.usesWrittenEstimate, true);
+assert.equal(writtenMovingExample.subtotal, 5700);
+assert.equal(writtenMovingExample.total, 6270);
+const affordabilityExample = calculateAffordability({annualIncome: 96000, monthlyDebt: 900, downPayment: 40000, annualRatePercent: 6.5, termYears: 30, monthlyTaxesInsuranceHoa: 600, maxHousingRatioPercent: 28, maxTotalDebtRatioPercent: 36});
+assert.equal(affordabilityExample.housingBudget, 1980);
+assert.equal(affordabilityExample.principalInterestBudget, 1380);
+
 const salaryNeeded = calculateGrossSalaryNeeded2026({ annualTakeHomeTarget: 67933, filingStatus: 'single', preTaxRetirementBenefitsPercent: 6 });
 close(salaryNeeded.grossSalary, 90000, 0.01, 'inverse 2026 salary-needed consistency');
 
@@ -125,6 +165,11 @@ for (const file of componentFiles) {
 }
 const planningSource = fs.readFileSync('src/components/calculators/TexasPlanningCalculators.tsx', 'utf8');
 const financeSource = fs.readFileSync('src/components/calculators/TexasHomeFinanceCalculators.impl.tsx', 'utf8');
+assert.ok(planningSource.includes('currentIndex: 100, texasIndex: 100'), 'index defaults must be neutral, not unsupported market figures');
+assert.ok(financeSource.includes('currentIndex:100,targetIndex:100'), 'salary comparison defaults must be neutral');
+const localBudgetSource = fs.readFileSync('src/components/calculators/LocalCostOfLivingPage.tsx', 'utf8');
+assert.ok(localBudgetSource.includes('setCurrentBudget({ ...initialBudget }); setTargetBudget({ ...scenario.target });'), 'local worked example must populate the actual calculator');
+assert.ok(localBudgetSource.includes('calculateCategoryBudgetComparison(initialBudget, scenario.target)'), 'local worksheet must use shared arithmetic');
 assert.ok(!planningSource.includes('Math.pow(1 + monthlyRate'), 'planning calculator components must not implement mortgage amortization math');
 assert.ok(!financeSource.includes('Math.pow(1+m'), 'finance calculator components must not implement duplicate mortgage math');
 assert.ok(fs.readFileSync('src/components/property/PropertyCalculatorFramework.tsx', 'utf8').includes('BreakdownTable'), 'shared framework must include detailed breakdown tables');

@@ -1,3 +1,4 @@
+import { MovingBudgetEvidence } from '@/components/calculators/MovingBudgetEvidence';
 import { lazy, Suspense } from "react";
 import { createLazyFileRoute, Link, Outlet, useChildMatches } from "@tanstack/react-router";
 
@@ -106,6 +107,7 @@ function MovingToTexasPage() {
     <Suspense fallback={null}><RelocationCommandCenter /></Suspense>
     <Suspense fallback={null}><RelocationAuthorityLab showPlaceExplorer={false} /></Suspense>
     <Container className="pb-16 pt-12 sm:pb-24 sm:pt-16">
+      <MovingBudgetEvidence topic="moving" />
       <section className="mb-12 border-b border-border pb-10" aria-labelledby="moving-texas-origin-state">
         <div className="flex flex-wrap items-end justify-between gap-4"><div><p className="eyebrow text-primary">Moving from another state</p><h2 id="moving-texas-origin-state" className="mt-2 font-display text-3xl">Start with the state you are leaving</h2></div><Link to="/texas-vs-every-state" className="text-sm font-semibold text-primary">Compare Texas with all 49 states →</Link></div>
         <p className="mt-4 max-w-3xl text-sm leading-7 text-muted-foreground">These priority guides use the existing Texas-versus-state evidence system to answer moving-to-Texas questions without creating duplicate doorway pages. Use the state comparison first, then narrow the move to a Texas metro, county and exact address.</p>
