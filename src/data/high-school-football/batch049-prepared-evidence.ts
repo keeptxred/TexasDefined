@@ -517,5 +517,47 @@ export const BATCH049_CAMPUS_COUNTY_EVIDENCE = [
     "nces": "484317004904",
     "source": "https://rptsvr1.tea.texas.gov/cgi/sas/broker?_debug=0&_program=perfrept.perfmast.sas&_service=marykay&ccyy=2026&id=107907001&lev=C&prgopt=reports%2Facct%2Fca.sas",
     "addressSource": "https://www.trinidadisd.com/"
+  },
+  {
+    "slug": "trinity",
+    "county": "trinity",
+    "address": "500 East Caroline Street, Trinity, TX 75862",
+    "nces": "484320004907",
+    "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=484320004907",
+    "addressSource": "https://ths.trinityisd.net/"
+  },
+  {
+    "slug": "trinity-leadership-cedar-hill",
+    "county": "dallas",
+    "address": "1231 East Pleasant Run Road, Cedar Hill, TX 75104",
+    "nces": null,
+    "programId": "uil-trinity-leadership-cedar-hill",
+    "evidenceHold": "Official district and UIL distinguish Cedar Hill physically; federal NCES 480140913171 identifies Arlington in Tarrant, not Cedar Hill. Exact Cedar Hill-specific NCES/TEA identifier unresolved; do not reuse or substitute.",
+    "source": "https://www.texasleadership.net/family-resources/student-health-information",
+    "addressSource": "https://www.trinityleadership.net/cedar-hill/secondary-campus"
+  },
+  {
+    "slug": "troup",
+    "county": "smith",
+    "address": "927 Arp Drive, Troup, TX 75789",
+    "nces": "484323004910",
+    "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=484323004910",
+    "addressSource": "https://high.troupisd.org/"
+  },
+  {
+    "slug": "troy",
+    "county": "bell",
+    "address": "205 North Waco Road, Troy, TX 76579",
+    "nces": "484326004913",
+    "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=484326004913",
+    "addressSource": "https://ths.troyisd.org/37220_2"
+  },
+  {
+    "slug": "tulia",
+    "county": "swisher",
+    "address": "501 Hornet Place, Tulia, TX 79088",
+    "nces": "484332004918",
+    "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=484332004918",
+    "addressSource": "https://www.tuliaisd.net/o/ths"
   }
 ] as const;

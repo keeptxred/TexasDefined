@@ -159,5 +159,47 @@ export const BATCH049_CAMPUS_IDENTITY_CANDIDATES = [
     "mascot": "Trojans",
     "identitySource": "https://www.trinidadisd.com/",
     "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "trinity",
+    "campusId": "484320004907",
+    "schoolName": "Trinity High School",
+    "mascot": "Tigers",
+    "identitySource": "https://www.trinityisd.net/about",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "trinity-leadership-cedar-hill",
+    "campusId": null,
+    "programId": "uil-trinity-leadership-cedar-hill",
+    "evidenceHold": "Official district and UIL distinguish Cedar Hill physically; federal NCES 480140913171 identifies Arlington in Tarrant, not Cedar Hill. Exact Cedar Hill-specific NCES/TEA identifier unresolved; do not reuse or substitute.",
+    "schoolName": "Trinity Leadership Cedar Hill",
+    "mascot": "Tigers",
+    "identitySource": "https://www.trinityleadership.net/cedar-hill/transportation",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "troup",
+    "campusId": "484323004910",
+    "schoolName": "Troup High School",
+    "mascot": "Tigers",
+    "identitySource": "https://high.troupisd.org/apps/news/article/2096895",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "troy",
+    "campusId": "484326004913",
+    "schoolName": "Troy High School",
+    "mascot": "Trojans",
+    "identitySource": "https://ths.troyisd.org/37175_2",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "tulia",
+    "campusId": "484332004918",
+    "schoolName": "Tulia High School",
+    "mascot": "Hornets",
+    "identitySource": "https://www.tuliaisd.net/page/athletics/",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
   }
 ] as const;

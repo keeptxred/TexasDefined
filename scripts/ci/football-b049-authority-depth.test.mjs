@@ -8,14 +8,15 @@ import {BATCH049_CAMPUS_IDENTITY_CANDIDATES as identities} from '../../src/data/
 import {BATCH049_AUTHORITY_SECOND_FIVE} from '../../src/data/high-school-football/batch049-authority-second-five.ts';
 import {BATCH049_AUTHORITY_THIRD_FIVE} from '../../src/data/high-school-football/batch049-authority-third-five.ts';
 import {BATCH049_AUTHORITY_FOURTH_FIVE} from '../../src/data/high-school-football/batch049-authority-fourth-five.ts';
-const groups=[BATCH049_AUTHORITY_FIRST_FIVE, BATCH049_AUTHORITY_SECOND_FIVE, BATCH049_AUTHORITY_THIRD_FIVE, BATCH049_AUTHORITY_FOURTH_FIVE];
+import {BATCH049_AUTHORITY_FIFTH_FIVE} from '../../src/data/high-school-football/batch049-authority-fifth-five.ts';
+const groups=[BATCH049_AUTHORITY_FIRST_FIVE, BATCH049_AUTHORITY_SECOND_FIVE, BATCH049_AUTHORITY_THIRD_FIVE, BATCH049_AUTHORITY_FOURTH_FIVE, BATCH049_AUTHORITY_FIFTH_FIVE];
 const actual=Object.values(Object.assign({},...groups));
 const reg=JSON.parse(fs.readFileSync(new URL('../../docs/football-authority/REGISTRY.json',import.meta.url),'utf8'));
 test('B049 exact 25 prior-unreviewed canonicals and physical campus county evidence',()=>{
  assert.equal(roster.length,25);
  assert.equal(new Set(roster.map(r=>r.slug)).size,25);
  assert.deepEqual(county.map(x=>x.slug),roster.slice(0,county.length).map(x=>x.slug));
- assert.equal(new Set(county.map(x=>x.nces)).size,county.length);
+ assert.equal(new Set(county.map(x=>x.nces??x.programId)).size,county.length);
  assert.ok(county.every(x=>x.source.startsWith('https://')&&(x.county&&x.address || x.evidenceHold && x.programId && x.county===null && x.address===null)));
  assert.equal(new Set(county.filter(x=>x.address).map(x=>x.address)).size,county.filter(x=>x.address).length);
  for (const r of roster) {
@@ -80,3 +81,5 @@ test('B049 distinct rivalry levels, live field notices and physical Erath campus
 test('TMI current SPC primary and schedule placeholders do not become outcomes',()=>{const x=Object.fromEntries(actual.map(x=>[x.slug,x]));assert.equal(x['tmi-episcopal'].verifiedFootballAssociation.name,'Southwest Preparatory Conference');assert.match(x['tmi-episcopal'].milestones[1].body,/cross-country/);assert.match(x['tom-bean'].milestones[0].body,/no completed score/);assert.equal(county.find(x=>x.slug==='tioga').address,'855 McKnight Road, Tioga, TX 76271');});
 
 test('B049 Tomball pair and Trent/Trenton/Trinidad distinct football evidence',()=>{const x=Object.fromEntries(actual.map(x=>[x.slug,x]));assert.match(x.tomball.milestones[1].body,/47–26/);assert.match(x['tomball-memorial'].milestones[1].body,/Klein Memorial Stadium/);assert.match(x.trent.milestones[1].body,/junior-high win/);assert.match(x.trinidad.milestones[1].body,/varsity to follow middle school/);assert.equal(county.find(x=>x.slug==='trenton').county,'fannin');});
+
+test('B049 final roster distinguishes Trinity sites and excludes Arlington ID leakage',()=>{const x=Object.fromEntries(actual.map(x=>[x.slug,x]));assert.equal(actual.length,25);assert.equal(county.find(x=>x.slug==='trinity-leadership-cedar-hill').nces,null);assert.ok(!identities.some(x=>x.campusId==='480140913171'));assert.equal(county.find(x=>x.slug==='trinity').county,'trinity');assert.match(x['trinity-leadership-cedar-hill'].milestones[1].body,/44–6/);assert.match(x.troy.milestones[1].body,/Senior Night/);assert.match(x.tulia.milestones[1].body,/no final score/);});
