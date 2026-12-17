@@ -1,3 +1,7 @@
+## 2026-12-17 — Batch029 exact 25-school research assignment
+
+Following protected Batch028 graduation #8232, reserve only the next 25 canonical unreviewed schools, Klein Oak through Lamar Fulshear, in stable registry order. Counts remain 680 VERIFIED, 0 IMPLEMENTED and 612 NOT_REVIEWED. School source work and signed production verification are separate; no SEO, media or score imports in this assignment.
+
 ## 2026-12-17 — Batch028 signed production verification
 
 Exact 25 schools verified, 680 total VERIFIED, zero IMPLEMENTED pending and 612 NOT_REVIEWED. Protected source #8226 deployed in [50020862979](https://github.com/keeptxred/TexasDefined/actions/runs/50020862979); [signed Chrome](https://github.com/keeptxred/TexasDefined/actions/runs/50024064391) passed 75 responsive viewports and 25 county links. [Independent audit](https://github.com/keeptxred/TexasDefined/actions/runs/50026177656) matched original ZIP bytes, decoded all 75 PNGs and verified reviewed editorial blobs. Policy remains 17 Google-eligible and 8 staged Bing-only; actual Google indexing, manual accessibility, photo rights, complete scores and human editorial signoff are not asserted. No next cohort assigned by this checkpoint.

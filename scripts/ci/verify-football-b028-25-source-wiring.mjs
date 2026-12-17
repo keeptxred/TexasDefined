@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {B028_SLUGS,isBatch028Assigned,isBatch028SourceImplemented,certifiedBatch028,batch028SourceView,batch028AssignmentView,batch028PreAssignmentView} from './football-b028-source-state.mjs';
+import {B028_SLUGS,isBatch028Assigned,isBatch028SourceImplemented,certifiedBatch028,batch028SourceView,isBatch029Assigned,batch029PreAssignmentView,batch028AssignmentView,batch028PreAssignmentView} from './football-b028-source-state.mjs';
 import {certifiedBatch027} from './football-b027-source-state.mjs';
 import {validateLedger} from '../data/check-football-authority-official-sources.mjs';
 
@@ -19,6 +19,14 @@ if(current.batch.state==='VERIFIED_BATCH_028_COMPLETE'){
   r=>{r.schoolRecords.find(x=>x.batch===28).manualAccessibilityAccepted=true},r=>{r.schoolRecords.find(x=>x.batch===28).editorialHumanSignoff=true},
   r=>{r.completedBatches.pop()}
  ]){const altered=structuredClone(current);mutate(altered);assert.equal(certifiedBatch028(altered),false,'Reject incomplete evidence or unauthorized acceptance');}
+}
+if(current.batch.number===29){
+ assert.ok(isBatch029Assigned(current)&&certifiedBatch028(batch029PreAssignmentView(current)),'Stable exact next assignment and intact B028 certificate');
+ for (const mutate of [
+   r=>{r.batch.slugs.reverse()},r=>{r.schoolRecords.find(x=>x.batch===29).actualProductionVerified=true},
+   r=>{r.schoolRecords.find(x=>x.batch===29).implementationEvidence='unapproved.md'},
+   r=>{r.schoolRecords.find(x=>x.batch===null).batch=30}
+ ]){const bad=structuredClone(current);mutate(bad);assert.equal(isBatch029Assigned(bad),false);}
 }
 const reg=batch028SourceView(current);
 const implemented=isBatch028SourceImplemented(reg);
