@@ -8,7 +8,7 @@ const origin='https://texasdefined.com',out='artifacts/bryan-production';
 const targets=[
   {path:'/city/bryan',types:['City'],markers:['a railroad town with a life beyond Aggie gameday','35 stops','18 stops','Legends Event Center','Bryan Taco Trail','January 8, 2027','April 3, 2027'],links:['/county/brazos','/destination/downtown-bryan-historic-district','/destination/brazos-valley-museum-natural-history-bryan','https://www.destinationbryan.com/history/'],index:true},
   {path:'/county/brazos',types:['AdministrativeArea'],markers:['Plan a Brazos County visit around three different centers'],links:['/city/bryan'],index:true},
-  {path:'/destination/downtown-bryan-historic-district',types:['TouristAttraction','Place','LandmarksOrHistoricalBuildings'],markers:['35 stops','18 stops'],links:['/city/bryan','https://www.destinationbryan.com/history/'],index:true},
+  {path:'/destination/downtown-bryan-historic-district',types:['TouristAttraction','Place','LandmarksOrHistoricalBuildings'],markers:['35 stops','18-stop driving route'],links:['/city/bryan','https://www.destinationbryan.com/history/'],index:true,sitemap:'/sitemap-explore.xml'},
   {path:'/events?location=county%3Abrazos&start=2027-01-08&end=2027-01-08#calendar',markers:['First Friday in Historic Downtown Bryan'],links:[],index:false},
   {path:'/events?location=county%3Abrazos&start=2027-04-03&end=2027-04-03#calendar',markers:['Downtown Bryan Street & Art Fair'],links:[],index:false},
 ];
@@ -70,11 +70,18 @@ try{
  }
  const context=await browser.newContext();
  try{
-  const sitemap=await context.request.get(origin+'/sitemap.xml',{timeout:45000});
-  const xml=await sitemap.text();
+  const sitemapByPath=new Map();
   for(const t of targets.filter(t=>t.index)){
-   const listed=sitemap.status()===200&&xml.includes('<loc>'+origin+t.path+'</loc>');
-   report.sitemap.push({path:t.path,listed});if(!listed)report.failures.push({path:t.path,key:'sitemap'});
+   const sitemapPath=t.sitemap??'/sitemap.xml';
+   if(!sitemapByPath.has(sitemapPath)){
+    const response=await context.request.get(origin+sitemapPath,{timeout:45000});
+    sitemapByPath.set(sitemapPath,{status:response.status(),xml:await response.text()});
+    await response.dispose();
+   }
+   const {status,xml}=sitemapByPath.get(sitemapPath);
+   const listed=status===200&&xml.includes('<loc>'+origin+t.path+'</loc>');
+   report.sitemap.push({path:t.path,sitemap:sitemapPath,status,listed});
+   if(!listed)report.failures.push({path:t.path,sitemap:sitemapPath,key:'sitemap'});
   }
   for(const href of [...seenLinks].slice(0,60)){
    let row={href};
