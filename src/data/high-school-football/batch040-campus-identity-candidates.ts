@@ -118,5 +118,45 @@ export const BATCH040_CAMPUS_IDENTITY_CANDIDATES = [
     "identitySource": "https://www.pisd.us/page/athletics",
     "mascot": "Eagles",
     "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "ponder",
+    "campusId": "483531003992",
+    "schoolName": "Ponder High School",
+    "identitySource": "https://www.ponderisd.net/article/3205219",
+    "mascot": "Lions",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "port-arthur-memorial",
+    "campusId": "483540009317",
+    "schoolName": "Memorial High School (Port Arthur)",
+    "identitySource": "https://memorial.paisd.org/our-school/about-us",
+    "mascot": "Titans",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "port-isabel",
+    "campusId": "483525003989",
+    "schoolName": "Port Isabel Early College High School",
+    "identitySource": "https://www.pi-isd.net/o/pihs/live_feeds/12782344",
+    "mascot": "Tarpons",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "port-lavaca-calhoun",
+    "campusId": "481248000741",
+    "schoolName": "Calhoun High School (Port Lavaca)",
+    "identitySource": "https://calcoisd.org/chs",
+    "mascot": "Sandcrabs",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "port-neches-groves",
+    "campusId": "483543004020",
+    "schoolName": "Port Neches-Groves High School",
+    "identitySource": "https://pnghs.pngisd.org/student-life/athletics/indian-athletics",
+    "mascot": "Indians",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
   }
 ] as const;
