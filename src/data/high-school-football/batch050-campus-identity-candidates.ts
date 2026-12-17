@@ -119,5 +119,45 @@ export const BATCH050_CAMPUS_IDENTITY_CANDIDATES = [
     "identitySource": "https://www.ccaisd.net/",
     "mascotEvidence": "HOLD_PENDING_OFFICIAL_NAME",
     "note": "No primary exact written mascot source yet."
+  },
+  {
+    "slug": "van-vleck",
+    "campusId": "484395004988",
+    "schoolName": "Van Vleck High School",
+    "mascot": "Leopards",
+    "identitySource": "https://high-school.vvisd.org/",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "vanderbilt-industrial",
+    "campusId": "482415002690",
+    "schoolName": "Industrial High School",
+    "mascot": "Cobras",
+    "identitySource": "https://www.industrialisd.org/en-US/industrial-high-school-8875c0dc",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "vega",
+    "campusId": "484398004991",
+    "schoolName": "Vega High School",
+    "mascot": "Longhorns",
+    "identitySource": "https://www.vegalonghorn.com/",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "venus",
+    "campusId": "484401004993",
+    "schoolName": "Venus High School",
+    "mascot": "Bulldogs",
+    "identitySource": "https://www.vhs.venusisd.net/",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "veribest",
+    "campusId": "484404007463",
+    "schoolName": "Veribest High School",
+    "mascot": "Falcons",
+    "identitySource": "https://www.veribestisd.net/page/football",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
   }
 ] as const;

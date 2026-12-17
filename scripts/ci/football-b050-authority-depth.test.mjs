@@ -7,7 +7,8 @@ import {BATCH050_CAMPUS_IDENTITY_CANDIDATES as identities} from '../../src/data/
 import {BATCH050_AUTHORITY_FIRST_FIVE} from '../../src/data/high-school-football/batch050-authority-first-five.ts';
 import {BATCH050_AUTHORITY_SECOND_FIVE} from '../../src/data/high-school-football/batch050-authority-second-five.ts';
 import {BATCH050_AUTHORITY_THIRD_FIVE} from '../../src/data/high-school-football/batch050-authority-third-five.ts';
-const groups=[BATCH050_AUTHORITY_FIRST_FIVE, BATCH050_AUTHORITY_SECOND_FIVE, BATCH050_AUTHORITY_THIRD_FIVE];
+import {BATCH050_AUTHORITY_FOURTH_FIVE} from '../../src/data/high-school-football/batch050-authority-fourth-five.ts';
+const groups=[BATCH050_AUTHORITY_FIRST_FIVE, BATCH050_AUTHORITY_SECOND_FIVE, BATCH050_AUTHORITY_THIRD_FIVE, BATCH050_AUTHORITY_FOURTH_FIVE];
 const actual=Object.values(Object.assign({},...groups));
 const reg=JSON.parse(fs.readFileSync(new URL('../../docs/football-authority/REGISTRY.json',import.meta.url),'utf8'));
 test('B050 exact 25 prior-unreviewed canonicals and physical campus county evidence',()=>{
@@ -75,3 +76,5 @@ test('B050 second five: active charter league, separate venues and evidence hold
 });
 
 test('B050 third five pins geographic Valley Mills and holds Van Horn',()=>{const m=county.find(x=>x.slug==='valley-mills');assert.equal(m.county,'mclennan');assert.match(m.source,/-97\.453589/);assert.match(m.campusPointSource,/484376004977/);assert.equal(BATCH050_AUTHORITY_THIRD_FIVE['van-horn'].schedule.kind,'EVIDENCE_ONLY');});
+
+test('B050 fourth source slice has five exact entries',()=>{assert.equal(Object.keys(BATCH050_AUTHORITY_FOURTH_FIVE).length,5);});

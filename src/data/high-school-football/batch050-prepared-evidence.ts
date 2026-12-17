@@ -471,5 +471,45 @@ export const BATCH050_CAMPUS_COUNTY_EVIDENCE = [
     "nces": "481599001171",
     "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=481599001171",
     "addressSource": "https://www.ccaisd.net/"
+  },
+  {
+    "slug": "van-vleck",
+    "county": "matagorda",
+    "address": "8980 SH 35 N, Van Vleck, TX 77482",
+    "nces": "484395004988",
+    "source": "https://services1.arcgis.com/Ua5sjt3LWTPigjyD/ArcGIS/rest/services/Public_School_Locations_Current/FeatureServer/0/query?where=NCESSCH%3D%27484395004988%27&outFields=*&outSR=4326&f=json",
+    "addressSource": "https://high-school.vvisd.org/"
+  },
+  {
+    "slug": "vanderbilt-industrial",
+    "county": "jackson",
+    "address": "187 Fifth St, Vanderbilt, TX 77991",
+    "nces": "482415002690",
+    "source": "https://services1.arcgis.com/Ua5sjt3LWTPigjyD/ArcGIS/rest/services/Public_School_Locations_Current/FeatureServer/0/query?where=NCESSCH%3D%27482415002690%27&outFields=*&outSR=4326&f=json",
+    "addressSource": "https://www.industrialisd.org/en-US/industrial-high-school-8875c0dc"
+  },
+  {
+    "slug": "vega",
+    "county": "oldham",
+    "address": "200 Longhorn Dr, Vega, TX 79092",
+    "nces": "484398004991",
+    "source": "https://services1.arcgis.com/Ua5sjt3LWTPigjyD/ArcGIS/rest/services/Public_School_Locations_Current/FeatureServer/0/query?where=NCESSCH%3D%27484398004991%27&outFields=*&outSR=4326&f=json",
+    "addressSource": "https://www.vegalonghorn.com/"
+  },
+  {
+    "slug": "venus",
+    "county": "johnson",
+    "address": "12 Bulldog Dr, Venus, TX 76084",
+    "nces": "484401004993",
+    "source": "https://services1.arcgis.com/Ua5sjt3LWTPigjyD/ArcGIS/rest/services/Public_School_Locations_Current/FeatureServer/0/query?where=NCESSCH%3D%27484401004993%27&outFields=*&outSR=4326&f=json",
+    "addressSource": "https://www.vhs.venusisd.net/"
+  },
+  {
+    "slug": "veribest",
+    "county": "tom-green",
+    "address": "10062 FM Hwy 380, Veribest, TX 76861",
+    "nces": "484404007463",
+    "source": "https://services1.arcgis.com/Ua5sjt3LWTPigjyD/ArcGIS/rest/services/Public_School_Locations_Current/FeatureServer/0/query?where=NCESSCH%3D%27484404007463%27&outFields=*&outSR=4326&f=json",
+    "addressSource": "https://www.veribestisd.net/page/football"
   }
 ] as const;
