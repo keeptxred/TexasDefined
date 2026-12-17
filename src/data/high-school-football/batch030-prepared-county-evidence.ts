@@ -81,5 +81,20 @@ export const BATCH030_COUNTY_EVIDENCE = [
     "county": "martin",
     "address": "3011 State Hwy 176",
     "source": "https://www.tdlr.texas.gov/TABS/Projects/TABS2026005622"
+  },
+  {
+    "slug": "lefors",
+    "county": "gray",
+    "source": "https://www.tdlr.texas.gov/TABS/Search/Print/TABS2026011687"
+  },
+  {
+    "slug": "leander-rouse",
+    "county": "williamson",
+    "source": "https://www.tdlr.texas.gov/TABS/Projects/TABS2025002678"
+  },
+  {
+    "slug": "lewisville",
+    "county": "denton",
+    "source": "https://www.tdlr.texas.gov/TABS/Projects/TABS2026003141"
   }
 ] as const;
