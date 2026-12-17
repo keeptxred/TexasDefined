@@ -38,14 +38,7 @@ export const FOOTBALL_PROGRAM_EDITORIAL_B032_GROUP_5 = {
         "question": "Why not use an old seating diagram for a Raiders game?",
         "answer": "The district documents changes to home and guest seating. Follow its current event or facility guidance instead of a historical side label."
       }
-    ],
-    "venue": {
-      "name": "Raider Stadium",
-      "sourceUrl": "https://www.lumbertonisd.org/district-calendar",
-      "sourceLabel": "Official district or school facility evidence",
-      "verifiedAt": "2026-12-17",
-      "note": "Use this facility only when confirmed by the latest official event listing."
-    }
+    ]
   },
   "lyford": {
     "slug": "lyford",
@@ -89,7 +82,7 @@ export const FOOTBALL_PROGRAM_EDITORIAL_B032_GROUP_5 = {
       "sourceUrl": "https://lhs.lyfordcisd.net/live-feed?page_no=2",
       "sourceLabel": "Official district or school facility evidence",
       "verifiedAt": "2026-12-17",
-      "note": "Use this facility only when confirmed by the latest official event listing."
+      "note": "Official material documents varsity home use; confirm the exact fixture and location before traveling."
     }
   },
   "lytle": {
@@ -135,14 +128,7 @@ export const FOOTBALL_PROGRAM_EDITORIAL_B032_GROUP_5 = {
         "question": "Is Midnight Madness a Lytle varsity game?",
         "answer": "No. The school’s 2025 account describes a preseason practice tradition, not a game on the varsity schedule."
       }
-    ],
-    "venue": {
-      "name": "Joyce Stadium",
-      "sourceUrl": "https://www.lytleisd.org/article/2432068",
-      "sourceLabel": "Official district or school facility evidence",
-      "verifiedAt": "2026-12-17",
-      "note": "Use this facility only when confirmed by the latest official event listing."
-    }
+    ]
   },
   "mabank": {
     "slug": "mabank",
@@ -180,14 +166,7 @@ export const FOOTBALL_PROGRAM_EDITORIAL_B032_GROUP_5 = {
         "question": "Does Panther Stadium’s mention in bond materials prove renovations are finished?",
         "answer": "No. Those materials name proposed work. Use the current event instructions for the venue and access."
       }
-    ],
-    "venue": {
-      "name": "Panther Stadium",
-      "sourceUrl": "https://www.mabankisd.net/upload/page/0060/docs/Mabank_ISD_Bond_Press_Release_02102023.pdf",
-      "sourceLabel": "Official district or school facility evidence",
-      "verifiedAt": "2026-12-17",
-      "note": "Use this facility only when confirmed by the latest official event listing."
-    }
+    ]
   },
   "madisonville": {
     "slug": "madisonville",
@@ -231,7 +210,7 @@ export const FOOTBALL_PROGRAM_EDITORIAL_B032_GROUP_5 = {
       "sourceUrl": "https://www.madisonvillecisdathletics.org/sport/football/boys/?tab=schedule",
       "sourceLabel": "Official district or school facility evidence",
       "verifiedAt": "2026-12-17",
-      "note": "Use this facility only when confirmed by the latest official event listing."
+      "note": "Official material documents varsity home use; confirm the exact fixture and location before traveling."
     }
   }
 } satisfies Record<string, FootballProgramEditorial>;
