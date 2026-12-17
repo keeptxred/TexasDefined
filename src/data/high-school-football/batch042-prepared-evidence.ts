@@ -460,5 +460,44 @@ export const BATCH042_CAMPUS_COUNTY_EVIDENCE = [
     "address": "100 EAGLE DR",
     "nces": "483720004187",
     "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=483720004187&Miles=20&SchoolPageNum=2&Search=1&Zip=76050"
+  },
+  {
+    "slug": "rising-star",
+    "county": "eastland",
+    "address": "905 N MAIN ST",
+    "nces": "483723004189",
+    "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?DistrictID=4837230&ID=483723004189&Search=1"
+  },
+  {
+    "slug": "river-oaks-castleberry",
+    "county": "tarrant",
+    "address": "215 CHURCHILL RD",
+    "nces": "481317000817",
+    "source": "https://rptsvr1.tea.texas.gov/cgi/sas/broker?_debug=0&_program=perfrept.perfmast.sas&_service=marykay&ccyy=2026&id=220917001&lev=C&prgopt=reports%2Facct%2Fsummary.sas",
+    "addressSource": "https://www.castleberryisd.net/chs/"
+  },
+  {
+    "slug": "riviera-kaufer",
+    "county": "kleberg",
+    "address": "203 SEAHAWK DR",
+    "nces": "483732004193",
+    "source": "https://rptsvr1.tea.texas.gov/cgi/sas/broker?_debug=0&_program=perfrept.perfmast.sas&_service=marykay&ccyy=2025&dds_report=D6&id=137903001&lev=C&prgopt=reports%2Facct%2Fdomain1b.sas",
+    "addressSource": "https://www.rivieraisd.us/o/riviera/page/kaufer-early-college-high-school"
+  },
+  {
+    "slug": "robert-lee",
+    "county": "coke",
+    "address": "1323 HAMILTON",
+    "nces": "483738004196",
+    "source": "https://rptsvr1.tea.texas.gov/cgi/sas/broker?_debug=0&_program=perfrept.perfmast.sas&_service=marykay&ccyy=2025&dds_report=D1&id=041902001&lev=C&prgopt=reports%2Facct%2Fsummary.sas",
+    "addressSource": "https://www.rlisd.net/contact"
+  },
+  {
+    "slug": "robinson",
+    "county": "mclennan",
+    "address": "700 W TATE ST",
+    "nces": "483741004198",
+    "source": "https://rptsvr1.tea.texas.gov/cgi/sas/broker?_debug=0&_program=perfrept.perfmast.sas&_service=marykay&ccyy=2026&id=161922001&lev=C&prgopt=reports%2Facct%2Fdomain1b.sas",
+    "addressSource": "https://www.risdweb.org/o/robinson-isd/page/directions"
   }
 ] as const;

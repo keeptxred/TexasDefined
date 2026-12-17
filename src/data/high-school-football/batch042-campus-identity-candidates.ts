@@ -118,5 +118,45 @@ export const BATCH042_CAMPUS_IDENTITY_CANDIDATES = [
     "identitySource": "https://www.rvisd.net/apps/pages/index.jsp?type=d&uREC_ID=414982",
     "mascot": "Eagles",
     "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "rising-star",
+    "campusId": "483723004189",
+    "schoolName": "Rising Star High School",
+    "identitySource": "https://www.risingstarisd.org/",
+    "mascot": "Wildcats",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "river-oaks-castleberry",
+    "campusId": "481317000817",
+    "schoolName": "Castleberry High School",
+    "identitySource": "https://www.castleberryisd.net/news-and-media/calendar/homecoming",
+    "mascot": "Lions",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "riviera-kaufer",
+    "campusId": "483732004193",
+    "schoolName": "Kaufer Early College High School",
+    "identitySource": "https://www.rivieraisd.us/",
+    "mascot": "Seahawks",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "robert-lee",
+    "campusId": "483738004196",
+    "schoolName": "Robert Lee School",
+    "identitySource": "https://content.myconnectsuite.com/api/documents/5ec50dab5577479abc1d301deaad83f5.pdf",
+    "mascot": "Steers",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "robinson",
+    "campusId": "483741004198",
+    "schoolName": "Robinson High School",
+    "identitySource": "https://www.uiltexas.org/football/state-team-mp/robinson-2026-2027-football",
+    "mascot": "Rockets",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
   }
 ] as const;

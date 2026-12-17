@@ -45,7 +45,7 @@ export const BATCH042_AUTHORITY_THIRD_FIVE = {
         "date": "2024-10-19",
         "title": "Archived Crawford recap",
         "body": "Riesel's varsity Hudl team profile preserves a Crawford recap specifically labeled 2024.",
-        "sourceUrl": "https://fan.hudl.com/usa/tx/riesel/organization/21410/riesel-high-school/team/38894/boys-varsity-football",
+        "sourceUrl": "https://fan.hudl.com/usa/tx/riesel/organization/21410/riesel-high-school/watch?hr=SGlnaGxpZ2h0UmVlbFN1bW1hcnk2NzE0NThmOTVmNjMzNmVmYmNlMDk2ZjU%3D&oi=38894&ot=TEAM",
         "sourceLabel": "Official school district or state football record"
       },
       {
@@ -69,7 +69,8 @@ export const BATCH042_AUTHORITY_THIRD_FIVE = {
       "https://fan.hudl.com/usa/tx/riesel/organization/21410/riesel-high-school/team/38894/boys-varsity-football",
       "https://realignment.uiltexas.org/alignments/2026/2AD1FB2026.pdf",
       "https://rptsvr1.tea.texas.gov/cgi/sas/broker?_debug=0&_program=perfrept.perfmast.sas&_service=marykay&ccyy=2025&dest=P&id=161912001&lev=C&prgopt=reports%2Fsrc%2Fsrc.sas",
-      "https://www.rieselisd.org/contact"
+      "https://www.rieselisd.org/contact",
+      "https://fan.hudl.com/usa/tx/riesel/organization/21410/riesel-high-school/watch?hr=SGlnaGxpZ2h0UmVlbFN1bW1hcnk2NzE0NThmOTVmNjMzNmVmYmNlMDk2ZjU%3D&oi=38894&ot=TEAM"
     ],
     "association": "UIL",
     "classification": "2A",
