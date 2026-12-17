@@ -392,5 +392,45 @@ export const BATCH045_CAMPUS_COUNTY_EVIDENCE = [
     "nces": "482247002263",
     "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=482247002263&Miles=10&SchoolPageNum=5&Search=1&Zip=78073",
     "addressSource": "https://www.harlandale.net/o/mhs"
+  },
+  {
+    "slug": "san-antonio-memorial",
+    "county": "bexar",
+    "address": "1227 Memorial St, San Antonio, TX 78228",
+    "nces": "481815001628",
+    "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=481815001628&Miles=20&SchoolPageNum=4&Search=1&Zip=78237",
+    "addressSource": "https://memorial.eisd.net/"
+  },
+  {
+    "slug": "san-antonio-reagan",
+    "county": "bexar",
+    "address": "19000 Ronald Reagan, San Antonio, TX 78258",
+    "nces": "483294008116",
+    "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=483294008116",
+    "addressSource": "https://reagan.neisd.net/contact-us"
+  },
+  {
+    "slug": "san-antonio-roosevelt",
+    "county": "bexar",
+    "address": "5110 Walzem Rd, San Antonio, TX 78218",
+    "nces": "483294003655",
+    "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=483294003655",
+    "addressSource": "https://roosevelt.neisd.net/contact-us"
+  },
+  {
+    "slug": "san-antonio-southside",
+    "county": "bexar",
+    "address": "19190 US-281, San Antonio, TX 78221",
+    "nces": "484092004652",
+    "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=484092004652",
+    "addressSource": "https://southsideisd.org/shs/"
+  },
+  {
+    "slug": "san-antonio-southwest",
+    "county": "bexar",
+    "address": "11960 Dragon Ln, San Antonio, TX 78252",
+    "nces": "484095004658",
+    "source": "https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/6221/Nisd/819d9543-e906-434c-bc30-f8c70d3a4821/vatre-notice-of-election-english-for-posting.pdf?disposition=inline#page=15",
+    "addressSource": "https://swhs.swisd.net/apps/contact/"
   }
 ] as const;

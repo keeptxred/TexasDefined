@@ -38,5 +38,45 @@ export const BATCH045_CAMPUS_IDENTITY_CANDIDATES = [
     "identitySource": "https://www.harlandale.net/o/kms/article/3214208",
     "mascot": "Cowboys",
     "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "san-antonio-memorial",
+    "campusId": "481815001628",
+    "schoolName": "Memorial High School",
+    "identitySource": "https://memorial.eisd.net/o/mhs/live_feeds/13004402",
+    "mascot": "Minutemen",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "san-antonio-reagan",
+    "campusId": "483294008116",
+    "schoolName": "Ronald Reagan High School",
+    "identitySource": "https://reagan.neisd.net/Discover-Our-Campus/About-Us/Our-Campus/",
+    "mascot": "Rattlers",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "san-antonio-roosevelt",
+    "campusId": "483294003655",
+    "schoolName": "Theodore Roosevelt High School",
+    "identitySource": "https://roosevelt.neisd.net/Discover-Our-Campus/About-Us/Our-Campus/",
+    "mascot": "Rough Riders",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "san-antonio-southside",
+    "campusId": "484092004652",
+    "schoolName": "Southside High School",
+    "identitySource": "https://southsideisd.org/shs/",
+    "mascot": "Cardinals",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "san-antonio-southwest",
+    "campusId": "484095004658",
+    "schoolName": "Southwest High School",
+    "identitySource": "https://swhs.swisd.net/apps/spotlightmessages/14080",
+    "mascot": "Dragons",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
   }
 ] as const;

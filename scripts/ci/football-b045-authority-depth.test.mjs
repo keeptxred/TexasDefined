@@ -5,7 +5,8 @@ import {BATCH045_SOURCE_ROSTER as roster,BATCH045_CAMPUS_COUNTY_EVIDENCE as coun
 import {BATCH045_AUTHORITY_FIRST_FIVE} from '../../src/data/high-school-football/batch045-authority-first-five.ts';
 
 import {BATCH045_CAMPUS_IDENTITY_CANDIDATES as identities} from '../../src/data/high-school-football/batch045-campus-identity-candidates.ts';
-const groups=[BATCH045_AUTHORITY_FIRST_FIVE];
+import {BATCH045_AUTHORITY_SECOND_FIVE} from '../../src/data/high-school-football/batch045-authority-second-five.ts';
+const groups=[BATCH045_AUTHORITY_FIRST_FIVE, BATCH045_AUTHORITY_SECOND_FIVE];
 const actual=Object.values(Object.assign({},...groups));
 const reg=JSON.parse(fs.readFileSync(new URL('../../docs/football-authority/REGISTRY.json',import.meta.url),'utf8'));
 test('B045 exact 25 prior-unreviewed canonicals and physical campus county evidence',()=>{
@@ -65,3 +66,5 @@ test('B045 every reserved canonical has one exact official identity candidate',(
 test('B045 Southwest Legacy protection is unchanged while exact current UIL placement is proven',()=>{const l=actual.find(x=>x.slug==='san-antonio-legacy');assert.equal(l.association,'NON_UIL_UNVERIFIED');assert.deepEqual([l.verifiedFootballAssociation.name,l.verifiedFootballAssociation.classification,l.verifiedFootballAssociation.district],['UIL','6A',30]);assert.ok(l.sources.includes(l.verifiedFootballAssociation.source));assert.deepEqual(county.slice(0,2).map(x=>x.nces),['483294003645','484095012867']);assert.equal(actual[0].district,28);});
 
 test('B045 current exact Southwest Legacy physical campus is not the shared federal district address',()=>{const l=county.find(x=>x.slug==='san-antonio-legacy');assert.match(l.address,/4495 SW Verano Pkwy/);assert.match(l.source,/TABS2025011304/);assert.doesNotMatch(l.address,/11914/);});
+
+test('B045 verifies independent Southwest campus and exact Edgewood Memorial football division',()=>{assert.equal(actual.find(x=>x.slug==='san-antonio-memorial').division,2);const d=county.find(x=>x.slug==='san-antonio-southwest');assert.match(d.address,/11960 Dragon/);assert.notEqual(d.address,county.find(x=>x.slug==='san-antonio-legacy').address);assert.notEqual(d.nces,county.find(x=>x.slug==='san-antonio-legacy').nces);});
