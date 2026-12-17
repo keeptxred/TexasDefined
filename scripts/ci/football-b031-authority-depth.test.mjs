@@ -4,7 +4,7 @@ import {BATCH031_PUBLICATION} from '../../src/data/high-school-football/batch031
 import {BATCH031_RESERVED} from '../../src/data/high-school-football/batch031-preparation-sources.ts';
 import {BATCH031_CAMPUS_COUNTY_EVIDENCE} from '../../src/data/high-school-football/batch031-campus-county-evidence.ts';
 
-const depthReady = BATCH031_RESERVED.slice(0, 15);
+const depthReady = BATCH031_RESERVED.slice(0, 20);
 
 test('completed isolated slices meet Batch031 individualized depth, milestones and watch expectations',()=>{
   const allParagraphs = [], allQuestions = [], allAnswers = [];
