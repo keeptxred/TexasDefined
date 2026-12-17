@@ -8,7 +8,8 @@ import {BATCH042_CAMPUS_IDENTITY_CANDIDATES as identities} from '../../src/data/
 import {BATCH042_AUTHORITY_SECOND_FIVE} from '../../src/data/high-school-football/batch042-authority-second-five.ts';
 import {BATCH042_AUTHORITY_THIRD_FIVE} from '../../src/data/high-school-football/batch042-authority-third-five.ts';
 import {BATCH042_AUTHORITY_FOURTH_FIVE} from '../../src/data/high-school-football/batch042-authority-fourth-five.ts';
-const groups=[BATCH042_AUTHORITY_FIRST_FIVE, BATCH042_AUTHORITY_SECOND_FIVE, BATCH042_AUTHORITY_THIRD_FIVE, BATCH042_AUTHORITY_FOURTH_FIVE];
+import {BATCH042_AUTHORITY_FIFTH_FIVE} from '../../src/data/high-school-football/batch042-authority-fifth-five.ts';
+const groups=[BATCH042_AUTHORITY_FIRST_FIVE, BATCH042_AUTHORITY_SECOND_FIVE, BATCH042_AUTHORITY_THIRD_FIVE, BATCH042_AUTHORITY_FOURTH_FIVE, BATCH042_AUTHORITY_FIFTH_FIVE];
 const actual=Object.values(Object.assign({},...groups));
 const reg=JSON.parse(fs.readFileSync(new URL('../../docs/football-authority/REGISTRY.json',import.meta.url),'utf8'));
 test('B042 exact 25 prior-unreviewed canonicals and physical campus county evidence',()=>{
@@ -71,3 +72,5 @@ test('B042 every reserved canonical has one exact official identity candidate',(
 test('B042 separates four Lamar CISD campus points and placement',()=>{const four=county.slice(6,10);assert.deepEqual(four.map(x=>x.address),['4400 FM 723','8181 FM 762','7600 KOEBLEN RD','24945 EASTON RAMSEY WAY']);assert.ok(four.every(x=>x.county==='fort-bend'));assert.deepEqual(actual.slice(6,10).map(x=>[x.classification,x.division,x.district]),[['6A',null,23],['6A',null,23],['5A',1,11],['5A',2,11]]);});
 
 test('B042 separates Rio names, current divisions and actual source scope',()=>{const four=county.slice(11,15);assert.deepEqual(four.map(x=>[x.slug,x.county]),[['rio-grande-city','starr'],['rio-grande-city-grulla','starr'],['rio-hondo','cameron'],['rio-vista','johnson']]);assert.deepEqual(actual.slice(11,15).map(x=>[x.classification,x.division,x.district]),[['5A',1,16],['4A',2,16],['3A',1,16],['3A',2,5]]);});
+
+test('B042 final 25 exact physical county and campus identities; no candidate silently held or swapped',()=>{assert.equal(county.length,25);assert.equal(actual.length,25);assert.equal(identities.length,25);assert.equal(new Set(county.map(x=>x.nces)).size,25);assert.deepEqual(actual.map(x=>x.slug),roster.map(x=>x.slug));assert.ok(actual.every(x=>!x.publicationStatus?.hold));assert.equal(identities.find(x=>x.slug==='robstown').mascot,'Cotton Pickers');assert.equal(county.find(x=>x.slug==='rockport-fulton').county,'aransas');});

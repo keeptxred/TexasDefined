@@ -158,5 +158,45 @@ export const BATCH042_CAMPUS_IDENTITY_CANDIDATES = [
     "identitySource": "https://www.uiltexas.org/football/state-team-mp/robinson-2026-2027-football",
     "mascot": "Rockets",
     "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "robstown",
+    "campusId": "483744004204",
+    "schoolName": "Robstown Early College High School",
+    "identitySource": "https://rhs.robstownisd.org/apps/pages/index.jsp?pREC_ID=666873&type=d&uREC_ID=289827",
+    "mascot": "Cotton Pickers",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "roby",
+    "campusId": "483747004210",
+    "schoolName": "Roby CISD",
+    "identitySource": "https://www.robycisd.org/",
+    "mascot": "Lions",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "rochelle",
+    "campusId": "483750004212",
+    "schoolName": "Rochelle School",
+    "identitySource": "https://www.rochelleisd.net/live-feed?page_no=18%2F1000",
+    "mascot": "Hornets",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "rockdale",
+    "campusId": "483759004216",
+    "schoolName": "Rockdale High School",
+    "identitySource": "https://hs.rockdaleisd.net/",
+    "mascot": "Tigers",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "rockport-fulton",
+    "campusId": "480855000222",
+    "schoolName": "Rockport-Fulton High School",
+    "identitySource": "https://www.rfisd.us/apps/pages/index.jsp?pREC_ID=2188393&type=d&uREC_ID=2189382",
+    "mascot": "Pirates",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
   }
 ] as const;

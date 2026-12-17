@@ -499,5 +499,44 @@ export const BATCH042_CAMPUS_COUNTY_EVIDENCE = [
     "nces": "483741004198",
     "source": "https://rptsvr1.tea.texas.gov/cgi/sas/broker?_debug=0&_program=perfrept.perfmast.sas&_service=marykay&ccyy=2026&id=161922001&lev=C&prgopt=reports%2Facct%2Fdomain1b.sas",
     "addressSource": "https://www.risdweb.org/o/robinson-isd/page/directions"
+  },
+  {
+    "slug": "robstown",
+    "county": "nueces",
+    "address": "609 W HWY 44",
+    "nces": "483744004204",
+    "source": "https://rptsvr1.tea.texas.gov/cgi/sas/broker?_debug=0&_program=perfrept.perfmast.sas&_service=marykay&ccyy=2026&id=178909001&lev=C&prgopt=reports%2Facct%2Fsummary.sas",
+    "addressSource": "https://rhs.robstownisd.org/apps/maps/"
+  },
+  {
+    "slug": "roby",
+    "county": "fisher",
+    "address": "141 S COLLEGE ST",
+    "nces": "483747004210",
+    "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?County=Fisher+County&ID=483747004210&Search=1&State=48"
+  },
+  {
+    "slug": "rochelle",
+    "county": "mcculloch",
+    "address": "5902 LAFAYETTE AVE",
+    "nces": "483750004212",
+    "source": "https://rptsvr1.tea.texas.gov/cgi/sas/broker?_debug=0&_program=perfrept.perfmast.sas&_service=marykay&ccyy=2026&id=160904001&lev=C&prgopt=reports%2Facct%2Fsummary.sas",
+    "addressSource": "https://www.rochelleisd.net/athletics/"
+  },
+  {
+    "slug": "rockdale",
+    "county": "milam",
+    "address": "500 CHILDRESS",
+    "nces": "483759004216",
+    "source": "https://rptsvr1.tea.texas.gov/cgi/sas/broker?_debug=0&_program=perfrept.perfmast.sas&_service=marykay&ccyy=2026&id=166904001&lev=C&prgopt=reports%2Facct%2Fcomparison_group.sas",
+    "addressSource": "https://hs.rockdaleisd.net/"
+  },
+  {
+    "slug": "rockport-fulton",
+    "county": "aransas",
+    "address": "1801 OMOHUNDRO",
+    "nces": "480855000222",
+    "source": "https://rptsvr1.tea.texas.gov/cgi/sas/broker?_debug=0&_program=perfrept.perfmast.sas&_service=marykay&ccyy=2024&dds_report=D1&from_tprs=2025&id=004901001&lev=C&prgopt=reports%2Fsrc%2Fsrc.sas",
+    "addressSource": "https://rfhs.rfisd.us/apps/pages/index.jsp?pREC_ID=2183427&type=d&uREC_ID=2180000"
   }
 ] as const;
