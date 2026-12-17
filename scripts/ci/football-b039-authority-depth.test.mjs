@@ -7,7 +7,8 @@ import {BATCH039_AUTHORITY_FIRST_FIVE} from '../../src/data/high-school-football
 import {BATCH039_CAMPUS_IDENTITY_CANDIDATES as identities} from '../../src/data/high-school-football/batch039-campus-identity-candidates.ts';
 import {BATCH039_AUTHORITY_SECOND_FIVE} from '../../src/data/high-school-football/batch039-authority-second-five.ts';
 import {BATCH039_AUTHORITY_THIRD_FIVE} from '../../src/data/high-school-football/batch039-authority-third-five.ts';
-const groups=[BATCH039_AUTHORITY_FIRST_FIVE, BATCH039_AUTHORITY_SECOND_FIVE, BATCH039_AUTHORITY_THIRD_FIVE];
+import {BATCH039_AUTHORITY_FOURTH_FIVE} from '../../src/data/high-school-football/batch039-authority-fourth-five.ts';
+const groups=[BATCH039_AUTHORITY_FIRST_FIVE, BATCH039_AUTHORITY_SECOND_FIVE, BATCH039_AUTHORITY_THIRD_FIVE, BATCH039_AUTHORITY_FOURTH_FIVE];
 const actual=Object.values(Object.assign({},...groups));
 const reg=JSON.parse(fs.readFileSync(new URL('../../docs/football-authority/REGISTRY.json',import.meta.url),'utf8'));
 test('B039 exact 25 prior-unreviewed canonicals and physical campus county evidence',()=>{

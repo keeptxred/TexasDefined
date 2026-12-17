@@ -118,5 +118,45 @@ export const BATCH039_CAMPUS_IDENTITY_CANDIDATES = [
     "identitySource": "https://pawneeisd.net/",
     "mascot": "Indians",
     "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "pearland",
+    "campusId": "483444003863",
+    "schoolName": "Pearland High School",
+    "identitySource": "https://phs.pearlandisd.org/our-school-phs/campus-profile/about-pearland-high-school",
+    "mascot": "Oilers",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "pearland-dawson",
+    "campusId": "483444011446",
+    "schoolName": "Glenda Dawson High School",
+    "identitySource": "https://dhs.pearlandisd.org/athletics-dhs/dhs-athletic-calendar",
+    "mascot": "Eagles",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "pearsall",
+    "campusId": "483447003867",
+    "schoolName": "Pearsall High School",
+    "identitySource": "https://www.pearsallisd.org/article/2777504",
+    "mascot": "Mavericks",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "peaster",
+    "campusId": "483450003873",
+    "schoolName": "Peaster High School",
+    "identitySource": "https://phs.peaster.net/",
+    "mascot": "Greyhounds",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "pecos",
+    "campusId": "483455003881",
+    "schoolName": "Pecos High School",
+    "identitySource": "https://www.pbtisd.net/o/phs/article/1995715",
+    "mascot": "Eagles",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
   }
 ] as const;
