@@ -5,7 +5,8 @@ import {BATCH047_SOURCE_ROSTER as roster,BATCH047_CAMPUS_COUNTY_EVIDENCE as coun
 import {BATCH047_AUTHORITY_FIRST_FIVE} from '../../src/data/high-school-football/batch047-authority-first-five.ts';
 
 import {BATCH047_CAMPUS_IDENTITY_CANDIDATES as identities} from '../../src/data/high-school-football/batch047-campus-identity-candidates.ts';
-const groups=[BATCH047_AUTHORITY_FIRST_FIVE];
+import {BATCH047_AUTHORITY_SECOND_FIVE} from '../../src/data/high-school-football/batch047-authority-second-five.ts';
+const groups=[BATCH047_AUTHORITY_FIRST_FIVE, BATCH047_AUTHORITY_SECOND_FIVE];
 const actual=Object.values(Object.assign({},...groups));
 const reg=JSON.parse(fs.readFileSync(new URL('../../docs/football-authority/REGISTRY.json',import.meta.url),'utf8'));
 test('B047 exact 25 prior-unreviewed canonicals and physical campus county evidence',()=>{
@@ -69,4 +70,14 @@ assert.ok(!roster.some(x=>x.slug==='san-antonio-legacy'));
 assert.equal(actual.find(x=>x.slug==='silverton').format,'6-Man');
 assert.equal(identities.find(x=>x.slug==='simms-bowie').schoolName,'James Bowie High School');
 assert.ok(actual.find(x=>x.slug==='sinton').milestones.some(x=>x.date==='2026-11-12'));
+});
+
+test('B047 second five preserves distinct school, competition and event scopes',()=>{
+const by = slug=>actual.find(x=>x.slug===slug);
+assert.equal(by('smithville').classification,'3A');
+assert.match(by('smyer').milestones.find(x=>x.date==='2026-10-30').body,/at Seagraves/);
+assert.match(county.find(x=>x.slug==='snook').address,/Somerville/);
+assert.ok(!by('snook').name.includes('Somerville'));
+assert.match(by('slaton').milestones.find(x=>x.date==='2026-11-05').body,/junior varsity/);
+assert.match(by('snyder').milestones.find(x=>x.date==='2026-09-26').body,/without publishing a score/);
 });

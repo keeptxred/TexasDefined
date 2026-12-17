@@ -38,5 +38,45 @@ export const BATCH047_CAMPUS_IDENTITY_CANDIDATES = [
     "identitySource": "https://hs.stbobcats.net/en-US",
     "mascot": "Bobcats",
     "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "slaton",
+    "campusId": "484044004579",
+    "schoolName": "Slaton High School",
+    "identitySource": "https://www.slatonisd.net/36281_3",
+    "mascot": "Tigers",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "smithville",
+    "campusId": "484055004590",
+    "schoolName": "Smithville High School",
+    "identitySource": "https://www.smithvilleisd.org/page/tiger-stadium/",
+    "mascot": "Tigers",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "smyer",
+    "campusId": "484059004593",
+    "schoolName": "Smyer Schools",
+    "identitySource": "https://www.smyer-isd.org/",
+    "mascot": "Bobcats",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "snook",
+    "campusId": "484062004595",
+    "schoolName": "Snook Secondary",
+    "identitySource": "https://www.snookisd.org/athletics-2",
+    "mascot": "Bluejays",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "snyder",
+    "campusId": "484065004601",
+    "schoolName": "Snyder High School",
+    "identitySource": "https://www.snyderisd.net/article/3169595",
+    "mascot": "Tigers",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
   }
 ] as const;

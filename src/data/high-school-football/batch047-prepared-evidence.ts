@@ -391,5 +391,45 @@ export const BATCH047_CAMPUS_COUNTY_EVIDENCE = [
     "nces": "484041004576",
     "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=484041004576&Search=1",
     "addressSource": "https://hs.stbobcats.net/en-US"
+  },
+  {
+    "slug": "slaton",
+    "county": "lubbock",
+    "address": "105 North 20th Street, Slaton, TX 79364",
+    "nces": "484044004579",
+    "source": "https://rptsvr1.tea.texas.gov/cgi/sas/broker?_debug=0&_program=perfrept.perfmast.sas&_service=marykay&ccyy=2026&dds_report=D7&id=152903001&lev=C&prgopt=reports%2Facct%2Fcomparison_group.sas",
+    "addressSource": "https://www.esc17.net/page/district.slaton"
+  },
+  {
+    "slug": "smithville",
+    "county": "bastrop",
+    "address": "285 Highway 95 South, Smithville, TX 78957",
+    "nces": "484055004590",
+    "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=484055004590&Search=1",
+    "addressSource": "https://shs.smithvilleisd.org/o/shs/page/contact-us"
+  },
+  {
+    "slug": "smyer",
+    "county": "hockley",
+    "address": "401 Lincoln Street, Smyer, TX 79367",
+    "nces": "484059004593",
+    "source": "https://www.esc17.net/page/district.smyer",
+    "addressSource": "https://www.smyer-isd.org/"
+  },
+  {
+    "slug": "snook",
+    "county": "burleson",
+    "address": "10110 Farm-to-Market Road 2155, Somerville, TX 77879",
+    "nces": "484062004595",
+    "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=484062004595&Search=1",
+    "addressSource": "https://www.snookisd.org/page/about-snook-isd"
+  },
+  {
+    "slug": "snyder",
+    "county": "scurry",
+    "address": "3801 Austin Avenue, Snyder, TX 79549",
+    "nces": "484065004601",
+    "source": "https://rptsvr1.tea.texas.gov/cgi/sas/broker?_debug=0&_program=perfrept.perfmast.sas&_service=marykay&ccyy=2026&id=208902&lev=D&prgopt=reports%2Facct%2Fca.sas",
+    "addressSource": "https://www.snyderisd.net/page/our-district"
   }
 ] as const;
