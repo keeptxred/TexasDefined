@@ -11,8 +11,8 @@
     "other": 24,
     "total": 1292,
     "VERIFIED": 655,
-    "IMPLEMENTED": 0,
-    "NOT_REVIEWED": 637
+    "IMPLEMENTED": 25,
+    "NOT_REVIEWED": 612
   },
   "batch": {
     "number": 28,
@@ -43,19 +43,19 @@
       "klein-collins",
       "klein-forest"
     ],
-    "state": "ASSIGNED_BATCH_028",
+    "state": "SOURCE_IMPLEMENTED_PENDING_PRODUCTION_PROOF",
     "dateAssigned": "2026-12-16",
     "selectionRule": "First 25 canonical NOT_REVIEWED records with null batch in stable registry order after protected Batch027 graduation PR #8213",
     "individuallyVerified": 0,
-    "remainingAssigned": 25,
+    "remainingAssigned": 0,
     "assignmentBranch": "feat/football-b028-assign-25-20261216",
     "maxSchoolsPerBatch": 25,
     "currentSchool": null,
-    "nextSchool": "kaufman",
-    "implementedOnBranch": 0,
-    "remainingToImplement": 25,
+    "nextSchool": null,
+    "implementedOnBranch": 25,
+    "remainingToImplement": 0,
     "remainingToVerify": 25,
-    "notes": "Assignment only. Preserve all 655 historical certifications; independently research each school and verify signed production Chrome and independent original artifact audit before graduation.",
+    "notes": "Exactly 25 individual source guides, dossiers, identities, county reciprocals and connected source watches implemented; no production certification before signed Chrome and independent immutable artifact audit. Preserve all 655 historical certificates.",
     "noNextBatchAssigned": true
   },
   "statusValues": [
@@ -22072,8 +22072,13 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/4AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/kaufman",
-      "status": "NOT_REVIEWED",
-      "batch": 28
+      "status": "IMPLEMENTED",
+      "batch": 28,
+      "actualProductionVerified": false,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "implementationEvidence": "docs/football-authority/schools/kaufman.md"
     },
     {
       "id": "uil:keene",
@@ -22086,8 +22091,13 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/3AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/keene",
-      "status": "NOT_REVIEWED",
-      "batch": 28
+      "status": "IMPLEMENTED",
+      "batch": 28,
+      "actualProductionVerified": false,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "implementationEvidence": "docs/football-authority/schools/keene.md"
     },
     {
       "id": "uil:keller",
@@ -22100,8 +22110,13 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/6ABBFB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/keller",
-      "status": "NOT_REVIEWED",
-      "batch": 28
+      "status": "IMPLEMENTED",
+      "batch": 28,
+      "actualProductionVerified": false,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "implementationEvidence": "docs/football-authority/schools/keller.md"
     },
     {
       "id": "uil:keller-central",
@@ -22114,8 +22129,13 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/6ABBFB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/keller-central",
-      "status": "NOT_REVIEWED",
-      "batch": 28
+      "status": "IMPLEMENTED",
+      "batch": 28,
+      "actualProductionVerified": false,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "implementationEvidence": "docs/football-authority/schools/keller-central.md"
     },
     {
       "id": "uil:keller-fossil-ridge",
@@ -22128,8 +22148,13 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/5AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/keller-fossil-ridge",
-      "status": "NOT_REVIEWED",
-      "batch": 28
+      "status": "IMPLEMENTED",
+      "batch": 28,
+      "actualProductionVerified": false,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "implementationEvidence": "docs/football-authority/schools/keller-fossil-ridge.md"
     },
     {
       "id": "uil:keller-timber-creek",
@@ -22142,8 +22167,13 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/6ABBFB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/keller-timber-creek",
-      "status": "NOT_REVIEWED",
-      "batch": 28
+      "status": "IMPLEMENTED",
+      "batch": 28,
+      "actualProductionVerified": false,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "implementationEvidence": "docs/football-authority/schools/keller-timber-creek.md"
     },
     {
       "id": "uil:kemp",
@@ -22156,8 +22186,13 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/4AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/kemp",
-      "status": "NOT_REVIEWED",
-      "batch": 28
+      "status": "IMPLEMENTED",
+      "batch": 28,
+      "actualProductionVerified": false,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "implementationEvidence": "docs/football-authority/schools/kemp.md"
     },
     {
       "id": "uil:kenedy",
@@ -22170,8 +22205,13 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/2AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/kenedy",
-      "status": "NOT_REVIEWED",
-      "batch": 28
+      "status": "IMPLEMENTED",
+      "batch": 28,
+      "actualProductionVerified": false,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "implementationEvidence": "docs/football-authority/schools/kenedy.md"
     },
     {
       "id": "uil:kennedale",
@@ -22184,8 +22224,13 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/4AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/kennedale",
-      "status": "NOT_REVIEWED",
-      "batch": 28
+      "status": "IMPLEMENTED",
+      "batch": 28,
+      "actualProductionVerified": false,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "implementationEvidence": "docs/football-authority/schools/kennedale.md"
     },
     {
       "id": "uil:kerens",
@@ -22198,8 +22243,13 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/2AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/kerens",
-      "status": "NOT_REVIEWED",
-      "batch": 28
+      "status": "IMPLEMENTED",
+      "batch": 28,
+      "actualProductionVerified": false,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "implementationEvidence": "docs/football-authority/schools/kerens.md"
     },
     {
       "id": "uil:kermit",
@@ -22212,8 +22262,13 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/3AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/kermit",
-      "status": "NOT_REVIEWED",
-      "batch": 28
+      "status": "IMPLEMENTED",
+      "batch": 28,
+      "actualProductionVerified": false,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "implementationEvidence": "docs/football-authority/schools/kermit.md"
     },
     {
       "id": "uil:kerrville-tivy",
@@ -22226,8 +22281,13 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/4AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/kerrville-tivy",
-      "status": "NOT_REVIEWED",
-      "batch": 28
+      "status": "IMPLEMENTED",
+      "batch": 28,
+      "actualProductionVerified": false,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "implementationEvidence": "docs/football-authority/schools/kerrville-tivy.md"
     },
     {
       "id": "uil:kilgore",
@@ -22240,8 +22300,13 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/4AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/kilgore",
-      "status": "NOT_REVIEWED",
-      "batch": 28
+      "status": "IMPLEMENTED",
+      "batch": 28,
+      "actualProductionVerified": false,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "implementationEvidence": "docs/football-authority/schools/kilgore.md"
     },
     {
       "id": "uil:killeen",
@@ -22254,8 +22319,13 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/5AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/killeen",
-      "status": "NOT_REVIEWED",
-      "batch": 28
+      "status": "IMPLEMENTED",
+      "batch": 28,
+      "actualProductionVerified": false,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "implementationEvidence": "docs/football-authority/schools/killeen.md"
     },
     {
       "id": "uil:killeen-chaparral",
@@ -22268,8 +22338,13 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/6ABBFB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/killeen-chaparral",
-      "status": "NOT_REVIEWED",
-      "batch": 28
+      "status": "IMPLEMENTED",
+      "batch": 28,
+      "actualProductionVerified": false,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "implementationEvidence": "docs/football-authority/schools/killeen-chaparral.md"
     },
     {
       "id": "uil:killeen-ellison",
@@ -22282,8 +22357,13 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/5AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/killeen-ellison",
-      "status": "NOT_REVIEWED",
-      "batch": 28
+      "status": "IMPLEMENTED",
+      "batch": 28,
+      "actualProductionVerified": false,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "implementationEvidence": "docs/football-authority/schools/killeen-ellison.md"
     },
     {
       "id": "uil:killeen-harker-heights",
@@ -22296,8 +22376,13 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/6ABBFB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/killeen-harker-heights",
-      "status": "NOT_REVIEWED",
-      "batch": 28
+      "status": "IMPLEMENTED",
+      "batch": 28,
+      "actualProductionVerified": false,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "implementationEvidence": "docs/football-authority/schools/killeen-harker-heights.md"
     },
     {
       "id": "uil:killeen-shoemaker",
@@ -22310,8 +22395,13 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/5AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/killeen-shoemaker",
-      "status": "NOT_REVIEWED",
-      "batch": 28
+      "status": "IMPLEMENTED",
+      "batch": 28,
+      "actualProductionVerified": false,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "implementationEvidence": "docs/football-authority/schools/killeen-shoemaker.md"
     },
     {
       "id": "uil:kingsville-king",
@@ -22324,8 +22414,13 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/4AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/kingsville-king",
-      "status": "NOT_REVIEWED",
-      "batch": 28
+      "status": "IMPLEMENTED",
+      "batch": 28,
+      "actualProductionVerified": false,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "implementationEvidence": "docs/football-authority/schools/kingsville-king.md"
     },
     {
       "id": "featured:kinkaid",
@@ -22338,8 +22433,13 @@
       "format": null,
       "source": "src/data/high-school-football/featured-programs.ts",
       "url": "https://texasdefined.com/texas-high-school-football-teams/kinkaid",
-      "status": "NOT_REVIEWED",
-      "batch": 28
+      "status": "IMPLEMENTED",
+      "batch": 28,
+      "actualProductionVerified": false,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "implementationEvidence": "docs/football-authority/schools/kinkaid.md"
     },
     {
       "id": "uil:kirbyville",
@@ -22352,8 +22452,13 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/3AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/kirbyville",
-      "status": "NOT_REVIEWED",
-      "batch": 28
+      "status": "IMPLEMENTED",
+      "batch": 28,
+      "actualProductionVerified": false,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "implementationEvidence": "docs/football-authority/schools/kirbyville.md"
     },
     {
       "id": "uil:klein",
@@ -22366,8 +22471,13 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/6ABBFB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/klein",
-      "status": "NOT_REVIEWED",
-      "batch": 28
+      "status": "IMPLEMENTED",
+      "batch": 28,
+      "actualProductionVerified": false,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "implementationEvidence": "docs/football-authority/schools/klein.md"
     },
     {
       "id": "uil:klein-cain",
@@ -22380,8 +22490,13 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/6ABBFB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/klein-cain",
-      "status": "NOT_REVIEWED",
-      "batch": 28
+      "status": "IMPLEMENTED",
+      "batch": 28,
+      "actualProductionVerified": false,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "implementationEvidence": "docs/football-authority/schools/klein-cain.md"
     },
     {
       "id": "uil:klein-collins",
@@ -22394,8 +22509,13 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/6ABBFB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/klein-collins",
-      "status": "NOT_REVIEWED",
-      "batch": 28
+      "status": "IMPLEMENTED",
+      "batch": 28,
+      "actualProductionVerified": false,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "implementationEvidence": "docs/football-authority/schools/klein-collins.md"
     },
     {
       "id": "uil:klein-forest",
@@ -22408,8 +22528,13 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/6ABBFB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/klein-forest",
-      "status": "NOT_REVIEWED",
-      "batch": 28
+      "status": "IMPLEMENTED",
+      "batch": 28,
+      "actualProductionVerified": false,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "implementationEvidence": "docs/football-authority/schools/klein-forest.md"
     },
     {
       "id": "uil:klein-oak",

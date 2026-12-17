@@ -1,0 +1,35 @@
+name: Football Batch028 exact 25 source contract
+on:
+  pull_request:
+    paths:
+      - 'src/data/high-school-football/program-editorial-b028-fifth-five.ts'
+      - 'src/data/high-school-football/batch028-fifth-five-county-edges.ts'
+      - 'scripts/ci/verify-football-b028-fifth-five-source.mjs'
+      - 'src/data/high-school-football/football-program-profile.server.ts'
+      - 'docs/football-authority/official-source-watch.json'
+      - 'docs/football-authority/REGISTRY.json'
+      - 'scripts/ci/*b028*.mjs'
+      - 'scripts/ci/verify-football-b027-25-source-wiring.mjs'
+      - 'scripts/data/validate-high-school-football-platform.mjs'
+      - '.github/workflows/verify-football-b028-production.yml'
+      - '.github/workflows/verify-football-b028-fifth-five-source.yml'
+permissions:
+  contents: read
+jobs:
+  source-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate all source slices, historical certificates and exact source-only state
+        run: |
+          set -euo pipefail
+          for group in first second third fourth fifth; do
+            node "scripts/ci/verify-football-b028-$group-five-source.mjs"
+          done
+          node scripts/ci/verify-football-b028-25-source-wiring.mjs
+          node scripts/ci/verify-football-b027-25-source-wiring.mjs
+          node --check scripts/ci/verify-football-b028-production.mjs
+          node scripts/data/validate-high-school-football-platform.mjs

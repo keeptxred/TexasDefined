@@ -1,4 +1,4 @@
-import {isBatch028Assigned,batch028PreAssignmentView} from './football-b028-source-state.mjs';
+import {isBatch028Assigned,isBatch028SourceImplemented,batch028PreAssignmentView} from './football-b028-source-state.mjs';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {B027_SLUGS,B027_ORIGINAL_GOOGLE_ELIGIBLE,B027_ORIGINAL_GOOGLE_STAGED,isBatch027SourceImplemented,certifiedBatch027,batch027SourceView,isBatch027Assigned,batch027AssignmentView,batch027PreAssignmentView} from './football-b027-source-state.mjs';
@@ -7,9 +7,9 @@ import {validateLedger} from '../data/check-football-authority-official-sources.
 const read=p=>readFileSync(new URL('../../'+p,import.meta.url),'utf8');
 const currentReg=JSON.parse(read('docs/football-authority/REGISTRY.json'));
 if(currentReg.batch.number===28){
- assert.ok(isBatch028Assigned(currentReg),'Exact canonical Batch028 assignment');
+ assert.ok((isBatch028Assigned(currentReg)||isBatch028SourceImplemented(currentReg)),'Exact canonical Batch028 assignment or source state');
  for(const mutate of [r=>{r.batch.slugs[0]=r.batch.slugs[1]},r=>{r.schoolRecords.find(x=>x.batch===28).status='VERIFIED'},r=>{r.schoolRecords.find(x=>x.batch===28).actualProductionVerified=true},r=>{r.counts.VERIFIED=656},r=>{r.completedBatches.find(x=>x.number===27).technicalAcceptance.artifactSha256='0'.repeat(64)}]){
- const bad=structuredClone(currentReg);mutate(bad);assert.ok(!isBatch028Assigned(bad)||!certifiedBatch027(batch028PreAssignmentView(bad)));
+ const bad=structuredClone(currentReg);mutate(bad);assert.ok(!(isBatch028Assigned(bad)||isBatch028SourceImplemented(bad))||!certifiedBatch027(batch028PreAssignmentView(bad)));
  }
 }
 const rawReg=batch028PreAssignmentView(currentReg);
