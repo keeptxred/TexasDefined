@@ -38,5 +38,45 @@ export const BATCH046_CAMPUS_IDENTITY_CANDIDATES = [
     "identitySource": "https://www.westhardin.org/68219_3",
     "mascot": "Oilers",
     "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "savoy",
+    "campusId": "483945004484",
+    "schoolName": "Savoy High School",
+    "identitySource": "https://www.savoyisd.org/athletics",
+    "mascot": "Cardinals",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "schertz-clemens",
+    "campusId": "483948004488",
+    "schoolName": "Samuel Clemens High School",
+    "identitySource": "https://www.scucisd.org/o/chs/page/athletics/",
+    "mascot": "Buffaloes",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "schertz-john-paul-ii",
+    "campusId": "A1303403",
+    "schoolName": "St. John Paul II Catholic High School",
+    "identitySource": "https://www.johnpaul2chs.org/athletics",
+    "mascot": "Guardians",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "schulenburg",
+    "campusId": "483954004494",
+    "schoolName": "Schulenburg Secondary",
+    "identitySource": "https://www.schulenburgisd.net/78579_2",
+    "mascot": "Shorthorns",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "scurry-rosser",
+    "campusId": "483957004497",
+    "schoolName": "Scurry-Rosser High School",
+    "identitySource": "https://srhs.scurry-rosser.com/o/srhs/live_feeds/12777603/",
+    "mascot": "Wildcats",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
   }
 ] as const;

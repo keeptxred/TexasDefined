@@ -391,5 +391,45 @@ export const BATCH046_CAMPUS_COUNTY_EVIDENCE = [
     "nces": "484500005127",
     "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=484500005127",
     "addressSource": "https://www.westhardin.org/28349"
+  },
+  {
+    "slug": "savoy",
+    "county": "fannin",
+    "address": "605 E Hayes St, Savoy, TX 75479",
+    "nces": "483945004484",
+    "source": "https://rptsvr1.tea.texas.gov/cgi/sas/broker?_debug=0&_program=perfrept.perfmast.sas&_service=marykay&ccyy=2026&dds_report=D9&id=074911001&lev=C&prgopt=reports%2Facct%2Fdistinctions.sas",
+    "addressSource": "https://content.myconnectsuite.com/api/documents/9d4cfe4230f7417ab052019591d73d6b#page=1"
+  },
+  {
+    "slug": "schertz-clemens",
+    "county": "guadalupe",
+    "address": "1001 Elbel Rd, Schertz, TX 78154",
+    "nces": "483948004488",
+    "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=483948004488",
+    "addressSource": "https://www.scucisd.org/o/chs/page/at-a-glance"
+  },
+  {
+    "slug": "schertz-john-paul-ii",
+    "county": "comal",
+    "address": "6720 FM 482, New Braunfels, TX 78132",
+    "nces": "A1303403",
+    "source": "https://nces.ed.gov/surveys/pss/privateschoolsearch/school_detail.asp?ID=A1303403",
+    "addressSource": "https://johnpaul2chs.org/contact-us"
+  },
+  {
+    "slug": "schulenburg",
+    "county": "fayette",
+    "address": "503 College St, Schulenburg, TX 78956",
+    "nces": "483954004494",
+    "source": "https://rptsvr1.tea.texas.gov/cgi/sas/broker?_debug=0&_program=perfrept.perfmast.sas&_service=marykay&ccyy=2026&id=075903001&lev=C&prgopt=reports%2Facct%2Fsummary.sas",
+    "addressSource": "https://schulenburgisd.net/75620_2"
+  },
+  {
+    "slug": "scurry-rosser",
+    "county": "kaufman",
+    "address": "8321 S State Hwy 34, Scurry, TX 75158",
+    "nces": "483957004497",
+    "source": "https://rptsvr1.tea.texas.gov/cgi/sas/broker?_debug=0&_program=perfrept.perfmast.sas&_service=marykay&ccyy=2026&id=129910001&lev=C&prgopt=reports%2Facct%2Fsummary.sas",
+    "addressSource": "https://www.scurry-rosser.com/o/srhs/page/contact-us"
   }
 ] as const;
