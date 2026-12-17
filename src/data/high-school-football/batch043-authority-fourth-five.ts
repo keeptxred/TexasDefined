@@ -401,14 +401,16 @@ export const BATCH043_AUTHORITY_FOURTH_FIVE = {
         "sourceLabel": "Official school district or state football record"
       }
     ],
-    "watch": "https://www.rule.esc14.net/vnews/display.v/SEC/Athletics%7CFootball",
+    "watch": "https://www.rule.esc14.net/vnews/display.v/ART/6692b6c6f1886",
     "sources": [
       "https://www.rule.esc14.net/vnews/display.v/SEC/Athletics%7CFootball",
       "https://www.rule.esc14.net/pages/uploaded_files/school%20calendar%202024%20-%202024_25%20calendar.pdf#page=1",
       "https://www.nfhsnetwork.com/events/knox-city-high-school-knox-city-tx/gam40033f3cc2",
       "https://realignment.uiltexas.org/alignments/2026/1AD2FB2026.pdf",
       "https://www.uiltexas.org/form/aplus/register.php?-action=browse&-recid=9655",
-      "https://www.rule.esc14.net/"
+      "https://www.rule.esc14.net/",
+      "https://www.rule.esc14.net/vnews/display.v/ART/6692b6c6f1886",
+      "https://www.rule.esc14.net/vimages/shared/vnews/stories/6692b6c6f1886/2026%20Rule%20Bobcat%20Football%20Schedule.jpg"
     ],
     "association": "UIL",
     "classification": "1A",
@@ -417,7 +419,7 @@ export const BATCH043_AUTHORITY_FOURTH_FIVE = {
     "format": "6-Man",
     "schedule": {
       "label": "Rule Bobcats official football updates",
-      "sourceUrl": "https://www.rule.esc14.net/vnews/display.v/SEC/Athletics%7CFootball",
+      "sourceUrl": "https://www.rule.esc14.net/vnews/display.v/ART/6692b6c6f1886",
       "sourceLabel": "Official school district or athletics portal",
       "verifiedAt": "2026-12-17"
     }

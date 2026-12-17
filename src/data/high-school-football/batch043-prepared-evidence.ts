@@ -505,5 +505,42 @@ export const BATCH043_CAMPUS_COUNTY_EVIDENCE = [
     "nces": "483828004270",
     "source": "https://www.uiltexas.org/form/aplus/register.php?-action=browse&-recid=9655",
     "addressSource": "https://www.rule.esc14.net/"
+  },
+  {
+    "slug": "runge",
+    "county": "karnes",
+    "address": "600 N REIFFERT",
+    "nces": "483831004272",
+    "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=483831004272"
+  },
+  {
+    "slug": "rusk",
+    "county": "cherokee",
+    "address": "495 EAGLE DR",
+    "nces": "483836004274",
+    "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=483836004274"
+  },
+  {
+    "slug": "sabinal",
+    "county": "uvalde",
+    "address": "409 W CULLINS",
+    "nces": "483843004280",
+    "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?County=Uvalde+County&ID=483843004280&Search=1&State=48"
+  },
+  {
+    "slug": "sabine-pass",
+    "county": "jefferson",
+    "address": "5641 S GULFWAY DR",
+    "nces": "483849004285",
+    "source": "https://rptsvr1.tea.texas.gov/cgi/sas/broker?_debug=0&_program=perfrept.perfmast.sas&_service=marykay&ccyy=2026&id=123913001&lev=C&prgopt=reports%2Facct%2Fsummary.sas",
+    "addressSource": "https://www.sabinepass.net/page/contact-us"
+  },
+  {
+    "slug": "sadler-s-and-s-consolidated",
+    "county": "grayson",
+    "address": "404 S MAIN ST",
+    "nces": "483840004278",
+    "source": "https://rptsvr1.tea.texas.gov/cgi/sas/broker?_debug=0&_program=perfrept.perfmast.sas&_service=marykay&ccyy=2024&dds_report=D9&id=091914001&lev=C&prgopt=reports%2Facct%2Fschool_improvement.sas",
+    "addressSource": "https://www.sscisd.net/high-school"
   }
 ] as const;

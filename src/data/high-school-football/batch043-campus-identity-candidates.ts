@@ -158,5 +158,45 @@ export const BATCH043_CAMPUS_IDENTITY_CANDIDATES = [
     "identitySource": "https://www.rule.esc14.net/pages/uploaded_files/school%20calendar%202024%20-%202024_25%20calendar.pdf#page=1",
     "mascot": "Bobcats",
     "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "runge",
+    "campusId": "483831004272",
+    "schoolName": "Runge High School",
+    "identitySource": "https://www.rungeisd.org/vimages/shared/vnews/stories/4db86d7173ff3/2021-2022%20Athletic%20Handbook%20%20%20BA%2007.26.2021.pdf#page=1",
+    "mascot": "Yellowjackets",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "rusk",
+    "campusId": "483836004274",
+    "schoolName": "Rusk High School",
+    "identitySource": "https://rhs.ruskisd.net/about-us-2",
+    "mascot": "Eagles",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "sabinal",
+    "campusId": "483843004280",
+    "schoolName": "Sabinal Secondary",
+    "identitySource": "https://www.sabinalisd.net/athletics",
+    "mascot": "Yellowjackets",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "sabine-pass",
+    "campusId": "483849004285",
+    "schoolName": "Sabine Pass School",
+    "identitySource": "https://www.sabinepass.net/",
+    "mascot": "Sharks",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "sadler-s-and-s-consolidated",
+    "campusId": "483840004278",
+    "schoolName": "S&S Consolidated High School",
+    "identitySource": "https://www.sscisd.net/high-school",
+    "mascot": "Rams",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
   }
 ] as const;

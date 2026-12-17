@@ -8,7 +8,8 @@ import {BATCH043_CAMPUS_IDENTITY_CANDIDATES as identities} from '../../src/data/
 import {BATCH043_AUTHORITY_SECOND_FIVE} from '../../src/data/high-school-football/batch043-authority-second-five.ts';
 import {BATCH043_AUTHORITY_THIRD_FIVE} from '../../src/data/high-school-football/batch043-authority-third-five.ts';
 import {BATCH043_AUTHORITY_FOURTH_FIVE} from '../../src/data/high-school-football/batch043-authority-fourth-five.ts';
-const groups=[BATCH043_AUTHORITY_FIRST_FIVE, BATCH043_AUTHORITY_SECOND_FIVE, BATCH043_AUTHORITY_THIRD_FIVE, BATCH043_AUTHORITY_FOURTH_FIVE];
+import {BATCH043_AUTHORITY_FIFTH_FIVE} from '../../src/data/high-school-football/batch043-authority-fifth-five.ts';
+const groups=[BATCH043_AUTHORITY_FIRST_FIVE, BATCH043_AUTHORITY_SECOND_FIVE, BATCH043_AUTHORITY_THIRD_FIVE, BATCH043_AUTHORITY_FOURTH_FIVE, BATCH043_AUTHORITY_FIFTH_FIVE];
 const actual=Object.values(Object.assign({},...groups));
 const reg=JSON.parse(fs.readFileSync(new URL('../../docs/football-authority/REGISTRY.json',import.meta.url),'utf8'));
 test('B043 exact 25 prior-unreviewed canonicals and physical campus county evidence',()=>{
@@ -73,3 +74,5 @@ test('B043 Roscoe postal labels never collapse campuses or formats',()=>{assert.
 test('B043 Round Rock district does not imply a shared county or identity',()=>{const rr=county.slice(12,15);assert.deepEqual(rr.map(x=>[x.slug,x.county,x.nces]),[['round-rock','williamson','483808004254'],['round-rock-cedar-ridge','williamson','483808011097'],['round-rock-mcneil','travis','483808006469']]);assert.notEqual(county[9].address,county[10].address);});
 
 test('B043 county guard distinguishes Austin postal campuses and Royse City official reporting',()=>{assert.deepEqual(county.filter(x=>['round-rock-mcneil','round-rock-westwood','royse-city'].includes(x.slug)).map(x=>[x.slug,x.county]),[['round-rock-mcneil','travis'],['round-rock-westwood','williamson'],['royse-city','hunt']]);assert.match(county.find(x=>x.slug==='royse-city').countyCorroboration,/txdot/);});
+
+test('B043 complete 25 physical campuses, strict distinct identities and no unreported hold',()=>{assert.equal(county.length,25);assert.equal(actual.length,25);assert.equal(identities.length,25);assert.deepEqual(actual.map(x=>x.slug),roster.map(x=>x.slug));assert.ok(actual.every(x=>!x.publicationStatus?.hold));assert.deepEqual(county.slice(20).map(x=>x.county),['karnes','cherokee','uvalde','jefferson','grayson']);assert.notEqual(identities.find(x=>x.slug==='runge').campusId,identities.find(x=>x.slug==='sabinal').campusId);});
