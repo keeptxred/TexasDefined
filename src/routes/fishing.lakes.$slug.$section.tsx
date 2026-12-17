@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 
 import { texasDefinedBrand } from "@/brand/texasdefined";
@@ -110,6 +111,33 @@ export const Route = createFileRoute("/fishing/lakes/$slug/$section")({
   component: FishingLakeSectionRoute,
 });
 
+// One dated operator notice, not a generated park status or clearance.
+const BASTROP_TRAIL_NOTICE_END = Date.parse("2026-12-19T06:00:00Z"); // End of Dec 18 in Texas Central time.
+const BASTROP_TRAIL_NOTICE_SOURCE = "https://lcraparks.com/parks/lake-bastrop-south-shore-park";
+const showBastropTrailNotice = (now: number) => now < BASTROP_TRAIL_NOTICE_END;
+
+function BastropTrailNotice() {
+  // Never include this time-sensitive note in a potentially cached SSR response.
+  const [visible, setVisible] = useState(false);
+  useEffect(() => {
+    const sync = () => setVisible(showBastropTrailNotice(Date.now()));
+    sync();
+    const remaining = BASTROP_TRAIL_NOTICE_END - Date.now();
+    if (remaining <= 0) return;
+    const timer = window.setTimeout(sync, Math.min(remaining, 2_147_483_647));
+    window.addEventListener("focus", sync);
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener("focus", sync);
+    };
+  }, []);
+  if (!visible) return null;
+  return <aside className="mx-auto max-w-5xl px-4 py-3 text-sm" aria-label="Lake Bastrop South Shore trail advisory">
+    LCRA says some trails at Lake Bastrop South Shore Park may close December 18, 2026, due to a planned prescribed burn.{" "}
+    <a className="underline" href={BASTROP_TRAIL_NOTICE_SOURCE}>Check the official park notice</a> before heading to the trails.
+  </aside>;
+}
+
 function FishingLakeSectionRoute() {
   const data = Route.useLoaderData();
   if (data.kind === "conroe") return <>
@@ -118,6 +146,7 @@ function FishingLakeSectionRoute() {
   </>;
   return <>
     {isLiveLakeLevelSource(data.pageData.sources.liveLevel.url) && <LiveLakeLevelStrip lakeName={data.pageData.overview.name} sourceUrl={data.pageData.sources.liveLevel.url} snapshot={data.liveLakeLevel} />}
+    {data.pageData.slug === "lake-bastrop" && data.section === "camping" && <BastropTrailNotice />}
     <ShowcaseLakeGuide section={data.section} reports={data.reports} guides={data.guides} businesses={data.businesses} placements={data.placements} pageData={data.pageData} />
   </>;
 }
