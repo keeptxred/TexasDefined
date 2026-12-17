@@ -1,0 +1,127 @@
+{
+  "reservation": "https://github.com/keeptxred/TexasDefined/issues/8218#issuecomment-7815572456",
+  "productionVerified": false,
+  "scope": "Research draft only; individually check final published source and outlet before integration. No verified result or media claim.",
+  "programs": [
+    {
+      "slug": "lamesa",
+      "name": "Lamesa Golden Tornadoes",
+      "county": "Dawson",
+      "alignment": "3A DI District 2",
+      "primary": "https://www.torathletics.net/sport/football/boys/?tab=schedule",
+      "uil": "https://www.uiltexas.org/files/alignments/3ad1fb.pdf",
+      "context": "https://www.torathletics.net/news/97165",
+      "overview": [
+        "Lamesa High’s program uses Golden Tornadoes and the shortened Golden Tors. Keep the varsity schedule separate from the six-man program that UIL lists under Lamesa Klondike.",
+        "The school athletics schedule is the first stop for planning a Tors game. The district’s 2024 playoff account specifically names Golden Tornado Stadium, which verifies the stadium name without assuming every later fixture uses it.",
+        "The 2024 school account documents the team preparing for a bi-district rematch with Amarillo River Road. It is historical context, not a prediction or current record.",
+        "The UIL football filing places Lamesa in 3A Division I District 2 for 2026–28. The district number is specific to football, not a shorthand for every school sport.",
+        "If searching by town rather than team, confirm both Lamesa High and the opponent on the schedule. A city label alone does not distinguish the Golden Tors from neighboring programs."
+      ],
+      "faqThemes": [
+        "Golden Tors vs Klondike",
+        "current district",
+        "stadium name",
+        "dated playoff context",
+        "fixture schedule",
+        "Dawson campus identity"
+      ]
+    },
+    {
+      "slug": "lamesa-klondike",
+      "name": "Klondike Cougars",
+      "county": "Dawson",
+      "alignment": "1A DI District 5",
+      "primary": "https://klondike.esc17.net/page/athletics",
+      "uil": "https://realignment.uiltexas.org/alignments/2026/1AD1FB2026.pdf",
+      "context": "https://esc17.net/page/district.klondike",
+      "overview": [
+        "UIL labels the six-man team Lamesa Klondike. That designation uses Lamesa for place context, not to identify the Golden Tornadoes of Lamesa High.",
+        "Region 17 identifies the Klondike campus at 2911 County Road H, with a Lamesa mailing address in Dawson County. Do not confuse the rural campus with a Lamesa ISD property.",
+        "The district's athletics page is the program source. Use the posted matchup and host location instead of treating the school mailing address as a verified spectator entrance.",
+        "UIL’s 2026–28 six-man Division I District 5 includes Ackerly Sands, Borden County, Ira, O’Donnell and Westbrook with Klondike. This is football alignment, not its basketball district.",
+        "For a trip to see six-man football, first confirm the event is the Cougars’ varsity game; campus calendars can list several sports and school levels together."
+      ],
+      "faqThemes": [
+        "UIL name vs Lamesa High",
+        "Dawson campus",
+        "six-man classification",
+        "same-district opponents",
+        "fixture and gate lookup",
+        "campus vs venue"
+      ]
+    },
+    {
+      "slug": "lampasas",
+      "name": "Lampasas Badgers",
+      "county": "Lampasas",
+      "alignment": "4A DI District 12",
+      "primary": "https://www.lisdtx.org/Athletics/Football/",
+      "uil": "https://www.uiltexas.org/files/alignments/4ad1fb.pdf",
+      "context": "https://www.lisdtx.org/Athletics/Football-Live-StreamAway-Ticket-Sales/index.html",
+      "overview": [
+        "The Badgers’ district football page is the entry point for choosing the varsity schedule rather than a younger team’s fixture.",
+        "Lampasas ISD names Art Briles Stadium at Mike Copeland Field in its football ticket and streaming information. This names the game site, not the high school classroom campus.",
+        "The school district’s own 2024 schedule used the shorter Badger Field label. Prefer the current fixture’s stated venue when a historical schedule and a current ticket page describe the facility differently.",
+        "UIL’s football-specific series puts Lampasas in 4A Division I District 12 for 2026–28. Burnet, China Spring, Jarrell, Marble Falls and Stephenville appear in that filing.",
+        "Use the district’s live-stream and away-ticket page for a designated away game; home ticket instructions are not necessarily valid at an opponent’s venue."
+      ],
+      "faqThemes": [
+        "official football schedule",
+        "Badger/Mike Copeland Field terminology",
+        "venue vs campus",
+        "current UIL district",
+        "away tickets",
+        "official home stream"
+      ]
+    },
+    {
+      "slug": "lancaster",
+      "name": "Lancaster Tigers",
+      "county": "Dallas",
+      "alignment": "5A DI District 8",
+      "primary": "https://www.lancasterisd.org/o/lisd/page/athletic-facilities-safety-security-information",
+      "uil": "https://realignment.uiltexas.org/alignments/2026/2026_RR-Packet.pdf#page=29",
+      "context": "https://www.lancasterisd.org/article/2621675",
+      "overview": [
+        "Lancaster ISD’s athletic facilities page is the official starting point for stadium access and venue policies, separate from the general high school directory.",
+        "The district announced a head football coach and assistant athletic director in a dated release, illustrating why an older fixture listing should not be used to identify current staff without a fresh check.",
+        "UIL puts Lancaster in 5A Division I District 8 for 2026–28. Cedar Hill and DeSoto appear in the same football district, not necessarily in the same district for other sports.",
+        "An opponent’s stadium or a playoff venue need not be the facilities page’s Lancaster home site. Match the event listing, home/visitor designation and ticket source before choosing directions.",
+        "Keep this Lancaster Tigers guide grounded in Lancaster ISD sources; school names and mascots recur elsewhere, and a United States city search by mascot alone can surface the wrong program."
+      ],
+      "faqThemes": [
+        "district landscape",
+        "head coach source date",
+        "facility rules",
+        "home vs away venue",
+        "Dallas County identity",
+        "football vs other UIL regions"
+      ]
+    },
+    {
+      "slug": "langham-creek",
+      "name": "Langham Creek Lobos",
+      "county": "Harris",
+      "alignment": "6A District 16",
+      "primary": "https://www.cfisd.net/athletics/schedules/high-school-schedules/football-hs",
+      "uil": "https://langhamcreek.cfisd.net/langhamcreek-post-details/~board/2025-2026-cfisd-district-news/post/2026-uil-realignment-brings-changes-for-cfisd",
+      "context": "https://langhamcreek.cfisd.net/",
+      "overview": [
+        "The Lobos are Cypress-Fairbanks ISD’s Langham Creek High School. Use the named campus and team, not a generic Cypress search, to distinguish it from the district’s other high schools.",
+        "The district’s school-by-school football schedule is the useful planning link. A game’s host site can be a shared CFISD venue; the school campus address should not be substituted for it.",
+        "CFISD’s realignment announcement describes the 2026–28 district placement. Langham Creek is in 6A District 16 for football; the published slate includes Cy-Fair and Jersey Village.",
+        "CFISD also publishes postseason team announcements separately from regular schedules. Historic announcements are useful evidence of dated events but should not be read as current playoff assignments.",
+        "Confirm the game level and opponent in the district listing before choosing parking or a ticket link. A district athletic facility may host multiple schools over the same weekend."
+      ],
+      "faqThemes": [
+        "which CFISD school",
+        "where varsity schedule lives",
+        "when campus is not venue",
+        "current football district",
+        "regular versus playoff sources",
+        "Harris school identity"
+      ]
+    }
+  ]
+}
