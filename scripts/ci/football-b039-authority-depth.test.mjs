@@ -6,7 +6,8 @@ import {BATCH039_AUTHORITY_FIRST_FIVE} from '../../src/data/high-school-football
 
 import {BATCH039_CAMPUS_IDENTITY_CANDIDATES as identities} from '../../src/data/high-school-football/batch039-campus-identity-candidates.ts';
 import {BATCH039_AUTHORITY_SECOND_FIVE} from '../../src/data/high-school-football/batch039-authority-second-five.ts';
-const groups=[BATCH039_AUTHORITY_FIRST_FIVE, BATCH039_AUTHORITY_SECOND_FIVE];
+import {BATCH039_AUTHORITY_THIRD_FIVE} from '../../src/data/high-school-football/batch039-authority-third-five.ts';
+const groups=[BATCH039_AUTHORITY_FIRST_FIVE, BATCH039_AUTHORITY_SECOND_FIVE, BATCH039_AUTHORITY_THIRD_FIVE];
 const actual=Object.values(Object.assign({},...groups));
 const reg=JSON.parse(fs.readFileSync(new URL('../../docs/football-authority/REGISTRY.json',import.meta.url),'utf8'));
 test('B039 exact 25 prior-unreviewed canonicals and physical campus county evidence',()=>{
@@ -70,4 +71,11 @@ test('B039 separate Parish TAPPS evidence and exact new school points',()=>{
  assert.ok(p.sources.includes(p.nonUilAssociationEvidence.honorsEvidence));
  assert.deepEqual(county.filter(c=>!c.nces).map(c=>c.county),['dallas','howard']);
  assert.equal(new Set(county.map(c=>c.address)).size,25);assert.ok(county.every(c=>c.source.startsWith('https://')));
+});
+
+test('B039 evidence-only holds do not turn classification or stale schedules into active fixtures',()=>{
+ const held=actual.filter(x=>x.publicationStatus?.hold);
+ assert.deepEqual(held.map(x=>x.slug),['pathway-academy','pawnee']);
+ assert.equal(held[0].publicationStatus.verifiedCurrentSeasonEnd,null);assert.equal(held[1].publicationStatus.verifiedCurrentVarsityActivity,null);
+ assert.ok(held.every(x=>!('venue' in x)&&!('results' in x)&&x.association==='UIL'));
 });

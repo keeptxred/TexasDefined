@@ -78,5 +78,45 @@ export const BATCH039_CAMPUS_IDENTITY_CANDIDATES = [
     "identitySource": "https://memorial.pasadenaisd.org/campus-history-mission-statement",
     "mascot": "Mavericks",
     "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "pasadena-rayburn",
+    "campusId": "483432003843",
+    "schoolName": "Sam Rayburn High School",
+    "identitySource": "https://rayburn.pasadenaisd.org/52156_2",
+    "mascot": "Texans",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "pasadena-south-houston",
+    "campusId": "483432003849",
+    "schoolName": "South Houston High School",
+    "identitySource": "https://southhoustonhs.pasadenaisd.org/12435_4",
+    "mascot": "Trojans",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "pathway-academy",
+    "campusId": "TEA:114801001",
+    "schoolName": "Pathway Academy",
+    "identitySource": "https://www.pathwayhc.org/athletics",
+    "mascot": "Warriors",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "pattonville-prairiland",
+    "campusId": "483574004048",
+    "schoolName": "Prairiland High School",
+    "identitySource": "https://www.prairiland.net/18351",
+    "mascot": "Patriots",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "pawnee",
+    "campusId": "483441003859",
+    "schoolName": "Pawnee Early College High School",
+    "identitySource": "https://pawneeisd.net/",
+    "mascot": "Indians",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
   }
 ] as const;
