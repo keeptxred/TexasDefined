@@ -6,7 +6,7 @@ export const FOOTBALL_PROGRAM_EDITORIAL_B032_GROUP_5 = {
     "slug": "lumberton",
     "intro": "Lumberton Raiders football: 4A Division I District 9, official sources and game-day context.",
     "seo": {
-      "title": "Lumberton Raiders Football | Texas Defined",
+      "title": "Lumberton Raiders Football",
       "description": "Lumberton ISD’s local school history documents how changes to Raider Stadium seating turned a former guest-side area into the home side. Old photos or directions can be misleading; check current event notes instead of using the historical layout for a gate."
     },
     "schedule": {
@@ -76,7 +76,7 @@ export const FOOTBALL_PROGRAM_EDITORIAL_B032_GROUP_5 = {
     "slug": "lyford",
     "intro": "Lyford Bulldogs football: 3A Division I District 16, official sources and game-day context.",
     "seo": {
-      "title": "Lyford Bulldogs Football | Texas Defined",
+      "title": "Lyford Bulldogs Football",
       "description": "Lyford High’s district feed names Bulldog Stadium for varsity home events. One later district notice moved the Bishop game to Odem High School’s Owl Stadium, demonstrating how a nominal home listing can become a trip."
     },
     "schedule": {
@@ -153,7 +153,7 @@ export const FOOTBALL_PROGRAM_EDITORIAL_B032_GROUP_5 = {
     "slug": "lytle",
     "intro": "Lytle Pirates football: 3A Division I District 14, official sources and game-day context.",
     "seo": {
-      "title": "Lytle Pirates Football | Texas Defined",
+      "title": "Lytle Pirates Football",
       "description": "Lytle ISD’s Parents Night account names Joyce Stadium for a Bandera varsity game. The dated account identifies the school’s football setting; use the current event entry, not the article, for any later matchup."
     },
     "schedule": {
@@ -223,7 +223,7 @@ export const FOOTBALL_PROGRAM_EDITORIAL_B032_GROUP_5 = {
     "slug": "mabank",
     "intro": "Mabank Panthers football: 4A Division I District 7, official sources and game-day context.",
     "seo": {
-      "title": "Mabank Panthers Football | Texas Defined",
+      "title": "Mabank Panthers Football",
       "description": "The Mabank ISD athletics page separates varsity football ticket information from general junior-high and high-school purchases. Identify the Panthers fixture and its level before selecting a pass."
     },
     "schedule": {
@@ -293,7 +293,7 @@ export const FOOTBALL_PROGRAM_EDITORIAL_B032_GROUP_5 = {
     "slug": "madisonville",
     "intro": "Madisonville Mustangs football: 4A Division II District 9, official sources and game-day context.",
     "seo": {
-      "title": "Madisonville Mustangs Football | Texas Defined",
+      "title": "Madisonville Mustangs Football",
       "description": "The Madisonville CISD varsity football page shows the host and venue side by side. It labels local home games at Mustang Stadium and shows a separate named stadium for trips such as Needville or Brownsboro."
     },
     "schedule": {
