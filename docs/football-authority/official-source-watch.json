@@ -94,6 +94,7 @@
       "khs.kellerisd.net",
       "khs.kermitisd.org",
       "khs.kisd.org",
+      "khs.krumisd.net",
       "kleinhs.kleinisd.net",
       "lamar.houstonisd.org",
       "lantana.hcasaints.org",
@@ -229,6 +230,7 @@
       "www.gohamlin.com",
       "www.goldisd.net",
       "www.goliadisd.org",
+      "www.golobonation.com",
       "www.gonzalesisd.net",
       "www.gordonisd.net",
       "www.gormanisd.net",
@@ -323,6 +325,9 @@
       "www.knippaisd.net",
       "www.kopperlisd.org",
       "www.kountzeisd.org",
+      "www.kressonline.net",
+      "www.laferiaisd.org",
+      "www.lagrangeleopardsathletics.com",
       "www.lantana.hcasaints.org",
       "www.leonisd.net",
       "www.navarroisd.us",
@@ -2725,6 +2730,41 @@
     {
       "slug": "kountze",
       "url": "https://www.kountzeisd.org/117252",
+      "reviewAfter": "2027-03-17",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "kress",
+      "url": "https://www.kressonline.net/sports-schedules",
+      "reviewAfter": "2027-03-17",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "krum",
+      "url": "https://khs.krumisd.net/athletics/khs-athletics/football",
+      "reviewAfter": "2027-03-17",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "kyle-lehman",
+      "url": "https://www.golobonation.com/football",
+      "reviewAfter": "2027-03-17",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "la-feria",
+      "url": "https://www.laferiaisd.org/calendars/athletics_department",
+      "reviewAfter": "2027-03-17",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "la-grange",
+      "url": "https://www.lagrangeleopardsathletics.com/sport/football/boys",
       "reviewAfter": "2027-03-17",
       "contentFingerprint": null,
       "lastObservedAt": null
