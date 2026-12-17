@@ -1,0 +1,100 @@
+{
+  "productionVerified": false,
+  "programs": [
+    {
+      "slug": "laredo-united",
+      "county": "Webb",
+      "primary": "https://uhs.uisd.net/football",
+      "context": "https://uhs.uisd.net/175421_3",
+      "alignment": {
+        "classification": "6A",
+        "division": null,
+        "district": 30,
+        "format": "11-Man",
+        "source": "https://realignment.uiltexas.org/alignments/2026/6ABBFB2026.pdf",
+        "sourceSchool": "Laredo United"
+      },
+      "overview": [
+        "The United High Longhorns have their own football page within United ISD. Select that named campus rather than treating 'United' in a citywide schedule as the entire district.",
+        "The football class is shared with Alexander, Johnson and United South. The Longhorns are distinct from every one of those teams even when a district facility appears on the schedule."
+      ],
+      "reviewState": "Draft: expand with independent campus/venue references, verified historical or district context and school-specific reader questions before implementation."
+    },
+    {
+      "slug": "laredo-united-south",
+      "county": "Webb",
+      "primary": "https://ushs.uisd.net/athletics",
+      "context": "https://ushs.uisd.net/campus-info",
+      "alignment": {
+        "classification": "6A",
+        "division": null,
+        "district": 30,
+        "format": "11-Man",
+        "source": "https://realignment.uiltexas.org/alignments/2026/6ABBFB2026.pdf",
+        "sourceSchool": "Laredo United South"
+      },
+      "overview": [
+        "United South High School is the Panthers’ campus, not a southern athletic venue label or another name for United High.",
+        "The separate campus information and athletics pages make a useful two-step check: identify United South as the team, then confirm its particular opponent, home designation and site in official athletics listings."
+      ],
+      "reviewState": "Draft: expand with independent campus/venue references, verified historical or district context and school-specific reader questions before implementation."
+    },
+    {
+      "slug": "lazbuddie",
+      "county": "Parmer",
+      "primary": "https://www.lazbuddieisd.org/151275_2",
+      "context": "https://lazbuddieisd.org/",
+      "alignment": {
+        "classification": "1A",
+        "division": 2,
+        "district": 3,
+        "format": "6-Man",
+        "source": "https://realignment.uiltexas.org/alignments/2026/1AD2FB2026.pdf",
+        "sourceSchool": "Lazbuddie"
+      },
+      "overview": [
+        "Use the Lazbuddie school athletics page to distinguish varsity six-man football from younger teams and other sports in a small-school calendar.",
+        "Lazbuddie’s 2026–28 football filing is in 1A Division II; class and district numbers from other sports are not interchangeable. Identify the home school and exact game site before setting a route."
+      ],
+      "reviewState": "Draft: expand with independent campus/venue references, verified historical or district context and school-specific reader questions before implementation."
+    },
+    {
+      "slug": "league-city-clear-creek",
+      "county": "Galveston (candidate)",
+      "primary": "https://clearcreekhs.ccisd.net/student-life/athletics",
+      "context": "https://www.ccisd.net/athletics",
+      "alignment": {
+        "classification": "6A",
+        "division": null,
+        "district": 18,
+        "format": "11-Man",
+        "source": "https://realignment.uiltexas.org/alignments/2026/6ABBFB2026.pdf",
+        "sourceSchool": "LC Clear Creek"
+      },
+      "overview": [
+        "Clear Creek High School is a single named Wildcats campus within Clear Creek ISD. A CCISD schedule mentioning the district is not evidence that the team is Clear Creek High.",
+        "The UIL football filing places three League City Clear Creek ISD schools together; use the exact Clear Creek name when selecting a game. A shared district stadium is not the school’s street address."
+      ],
+      "reviewState": "Draft: expand with independent campus/venue references, verified historical or district context and school-specific reader questions before implementation."
+    },
+    {
+      "slug": "league-city-clear-falls",
+      "county": "Galveston (candidate)",
+      "primary": "https://clearfalls.ccisd.net/student-life/athletics",
+      "context": "https://www.ccisd.net/athletics/challenger-columbia-stadium",
+      "alignment": {
+        "classification": "6A",
+        "division": null,
+        "district": 18,
+        "format": "11-Man",
+        "source": "https://realignment.uiltexas.org/alignments/2026/6ABBFB2026.pdf",
+        "sourceSchool": "LC Clear Falls"
+      },
+      "overview": [
+        "Find the Knights by the full Clear Falls campus name, not by the neighboring Clear Creek or Clear Springs labels.",
+        "Clear Falls shares the current 6A football district with both of those schools. CCISD’s Challenger Columbia venue page is a separate facility reference; confirm the particular fixture is there before plotting a trip."
+      ],
+      "reviewState": "Draft: expand with independent campus/venue references, verified historical or district context and school-specific reader questions before implementation."
+    }
+  ]
+}
