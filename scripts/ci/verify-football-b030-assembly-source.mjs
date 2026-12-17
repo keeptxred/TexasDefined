@@ -1,6 +1,9 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {checkB030Registry,B030_SLUGS} from './football-b030-source-state.mjs';
+
+import {assertBatch030Identities} from './football-b030-identity-contract.mjs';
+import {VERIFIED_FOOTBALL_SCHOOL_IDENTITIES,getVerifiedFootballSchoolIdentity} from '../../src/data/high-school-football/school-identities.ts';
 import {validateLedger} from '../data/check-football-authority-official-sources.mjs';
 import {BATCH030_COUNTY_EDGES} from '../../src/data/high-school-football/batch030-county-edges.ts';
 import {BATCH030_COUNTY_EVIDENCE} from '../../src/data/high-school-football/batch030-prepared-county-evidence.ts';
@@ -9,6 +12,22 @@ import {getBatch030Editorial} from '../../src/data/high-school-football/program-
 const read=p=>readFileSync(new URL('../../'+p,import.meta.url),'utf8');
 const reg=JSON.parse(read('docs/football-authority/REGISTRY.json'));
 const mode=checkB030Registry(reg,{requireAssigned:process.argv.includes('--require-assigned')});
+const identitySource=read('src/data/high-school-football/school-identities.ts');
+const identityEvidence=JSON.parse(read('docs/football-authority/preparation/BATCH030-CAMPUS-IDENTITIES.json'));
+const identityArgs={batch:reg.batch,literal:identitySource,evidence:identityEvidence,rows:VERIFIED_FOOTBALL_SCHOOL_IDENTITIES,lookup:getVerifiedFootballSchoolIdentity};
+assertBatch030Identities(identityArgs);
+// This is only an assignment-shaped negative fixture. It does not synthesize a
+// protected registry certificate or enter the real-release workflow.
+const assigned={number:30,state:'ASSIGNED_BATCH_030',slugs:B030_SLUGS};
+const slugFixture='lenorah-grady';
+const cleared=identitySource.replace(/^.*slug: 'lenorah-grady'.*\n/m,'');
+assert.notEqual(cleared,identitySource,'literal remains directly testable');
+const missing=identityArgs.rows.filter(row=>row?.slug!==slugFixture);
+const removedIdentity={...identityArgs,batch:assigned,loadRequired:true,literal:cleared,rows:missing,lookup:slug=>missing.find(row=>row?.slug===slug)};
+assert.throws(()=>assertBatch030Identities(removedIdentity),/lenorah-grady exact literal mascot row/,'pre-certification assignment must fail on removed literal');
+assert.throws(()=>assertBatch030Identities({...removedIdentity,literal:identitySource}),/lenorah-grady exact runtime mascot row/,'literal decoration alone never passes');
+assert.throws(()=>assertBatch030Identities({...identityArgs,batch:assigned,loadRequired:true,literal:identitySource+"\n{ slug: 'lenorah-grady' }"}),/lenorah-grady exact literal mascot row/,'pre-certification assignment must fail on duplicate literal');
+assert.throws(()=>assertBatch030Identities({...identityArgs,batch:assigned,loadRequired:true,lookup:slug=>slug===slugFixture?{...getVerifiedFootballSchoolIdentity(slug),mascot:'Mustangs'}:getVerifiedFootballSchoolIdentity(slug)}),/lenorah-grady mascot differs/,'pre-certification assignment must fail on wrong mascot lookup');
 const ledger=JSON.parse(read('docs/football-authority/official-source-watch.json'));
 validateLedger(ledger,reg,'2026-12-17');
 assert.deepEqual(BATCH030_COUNTY_EDGES.map(x=>x.slug),B030_SLUGS);
@@ -63,4 +82,4 @@ const srv=read('src/data/high-school-football/football-program-profile.server.ts
 for(const key of ['canonicalSlug','legacy.featured.slug']) assert.ok(srv.includes('getBatch030Editorial('+key+')'));
 assert.ok(read('src/routes/$kind.$slug.lazy.tsx').includes('BATCH030_COUNTY_EDGES.filter'));
 assert.ok(read('src/routes/texas-high-school-football-teams_.$slug.lazy.tsx').includes('BATCH030_COUNTY_EDGES.map'));
-console.log(JSON.stringify({sourceOnly:true,mode,guides:25,countyEdges:25,sourceWatches:25,overviewParagraphs:125,questions:150,datedMilestones:76,liveEvidenceProduced:false}));
+console.log(JSON.stringify({sourceOnly:true,mode,guides:25,verifiedSchoolIdentities:25,countyEdges:25,sourceWatches:25,overviewParagraphs:125,questions:150,datedMilestones:76,liveEvidenceProduced:false}));

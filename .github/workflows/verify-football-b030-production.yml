@@ -119,7 +119,7 @@ jobs:
           FOOTBALL_VERIFIED_WORKER_LEDGER: ${{ steps.release.outputs.ledger_id }}
         run: |
           node --check scripts/ci/verify-football-b030-production.mjs
-          node scripts/ci/verify-football-b030-production.mjs
+          node --experimental-strip-types scripts/ci/verify-football-b030-production.mjs
       - name: Upload compact Batch030 machine evidence
         if: always() && steps.batch_scope.outputs.active == 'true' && steps.release.outputs.ready == 'true' && steps.release.outcome == 'success'
         uses: actions/upload-artifact@v4

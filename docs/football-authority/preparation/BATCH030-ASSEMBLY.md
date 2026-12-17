@@ -6,8 +6,12 @@ Prepared from protected main `daadcdad3a892f95dbbf401f03f01a43c68ea0ad` and exac
 
 1. Wait for the actual protected Batch029 graduation and its exact independent artifact audit. Rebase assembly onto newest main; preserve the earlier certificates, statuses and the source-watch cursor and findings on main.
 2. Perform separate exact protected Batch030 intake: ordered canonical roster, state `ASSIGNED_BATCH_030`, registry 705 VERIFIED / 0 IMPLEMENTED / 587 NOT_REVIEWED, with these 25 assigned rows still NOT_REVIEWED and no technical/human/media/Google indexing claim. The preparation script is intentionally a pre-intake check; run `node --experimental-strip-types scripts/ci/verify-football-b030-assembly-source.mjs --require-assigned` (no flag for this unassigned preview). The candidate gate checks the actual Batch029 completed certificate/readback shape against its actual evidence, not a simulated acceptance.
-3. After protected merge use only the new exact protected deployment and immutable Worker-ledger proof. Batch030’s production success trigger requires both origins, all 75 Chrome screens, all 25 paired campus county routes, all 25 Googlebot delivery/sitemap parity checks, exact single-branded metadata, and visible authored sections and FAQs. This detects delivery policy, not indexing.
+3. After protected merge use only the new exact protected deployment and immutable Worker-ledger proof. Batch030’s production success trigger requires both origins, all 75 Chrome screens, all 25 paired campus county routes, 25 actual school identity lookups with rendered mascot and exact official source, all 25 Googlebot delivery/sitemap parity checks, exact single-branded metadata, and visible authored sections and FAQs. This detects delivery policy, not indexing.
 4. Independently fetch/hash/decode the actual immutable Chrome ZIP before a separate graduation. Authentication, Worker, SHA, attempt and real artifact cannot be simulated by source checks.
+
+## Pre-certification identity prerequisite
+
+The central identity file contains 25 literal rows in this cohort: 23 newly source-verified and two preserved existing rows (Lancaster Tigers and Lewisville Fighting Farmers). The B030 manifest records each school's independently checked official source. No new colors are asserted. The assigned-shape negative tests remove a literal or runtime row, add a duplicate, and change a lookup mascot; all must fail before a source artifact can pass. On actual Chrome, the site's H1, SportsTeam JSON-LD and visible source link must each match this exact identity at every viewport. The 25 desktop identity results are recorded in the report for later archive audit.
 
 ## Assembly reconciliation
 

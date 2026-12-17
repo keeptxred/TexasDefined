@@ -6,6 +6,7 @@ on:
       - 'scripts/ci/*football-b030*'
       - 'src/data/high-school-football/*b030*'
       - 'src/data/high-school-football/*batch030*'
+      - 'src/data/high-school-football/school-identities.ts'
       - 'docs/football-authority/preparation/BATCH030-*'
       - 'docs/football-authority/REGISTRY.json'
 permissions:

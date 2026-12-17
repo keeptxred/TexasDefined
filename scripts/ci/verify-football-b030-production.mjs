@@ -1,6 +1,9 @@
 #!/usr/bin/env node
 // Batch030: real production Chrome, fail-closed on every assigned school and viewport.
 import assert from 'node:assert/strict';
+
+import { assertBatch030Identities } from './football-b030-identity-contract.mjs';
+import { VERIFIED_FOOTBALL_SCHOOL_IDENTITIES, getVerifiedFootballSchoolIdentity } from '../../src/data/high-school-football/school-identities.ts';
 import { checkB030Registry } from './football-b030-source-state.mjs';
 import { createHash } from 'node:crypto';
 import {readFileSync,mkdirSync,writeFileSync} from 'node:fs';
@@ -13,7 +16,7 @@ const worker=process.env.FOOTBALL_EXPECTED_WORKER_VERSION||'';
 const deployRun=process.env.FOOTBALL_TRIGGER_DEPLOY_RUN||'';
 const deployAttempt=process.env.FOOTBALL_TRIGGER_DEPLOY_ATTEMPT||'';
 const ledgerId=process.env.FOOTBALL_VERIFIED_WORKER_LEDGER||'';
-const report={batch:30,deployRun,deployAttempt,ledgerId,sourceCommit:source,workerVersion:worker,schoolSlugs:[],schoolChecks:[],countyChecks:[],screenshots:[],failures:[],googleDeliveryChecks:[],eligibilityManifestGitBlob:null,manifestPolicy:null,sitemapPolicy:null,technicalOnly:true};
+const report={batch:30,deployRun,deployAttempt,ledgerId,sourceCommit:source,workerVersion:worker,schoolSlugs:[],schoolChecks:[],countyChecks:[],identityChecks:[],screenshots:[],failures:[],googleDeliveryChecks:[],eligibilityManifestGitBlob:null,manifestPolicy:null,sitemapPolicy:null,technicalOnly:true};
 // Preserve October's evidence-based, Googlebot-only staging rather than
 // treating a passing Chrome render as permission to index thin profiles.
 let googleReady;
@@ -31,6 +34,11 @@ preflight('registry and source boundary',()=>{
  for(const slug of report.schoolSlugs)assert.equal(reg.schoolRecords.find(s=>s.slug===slug)?.status,'NOT_REVIEWED','no source-only production graduation: '+slug);
  const authored=readFileSync('src/data/high-school-football/football-program-profile.server.ts','utf8');
  assert.ok(authored.includes('getBatch030Editorial(canonicalSlug)'),'missing authored SSR loader');
+});
+preflight('exact school mascot identities before release acceptance',()=>{
+  assertBatch030Identities({batch:reg.batch,literal:readFileSync('src/data/high-school-football/school-identities.ts','utf8'),
+   evidence:JSON.parse(readFileSync('docs/football-authority/preparation/BATCH030-CAMPUS-IDENTITIES.json','utf8')),
+   rows:VERIFIED_FOOTBALL_SCHOOL_IDENTITIES,lookup:getVerifiedFootballSchoolIdentity,loadRequired:true});
 });
 preflight('release identity',()=>{
  assert.match(source,/^[a-f0-9]{40}$/);
@@ -124,7 +132,18 @@ try{
     assert.equal(data.title,expectedTitle,'exact single-branded program title '+slug);
     assert.equal(await page.locator('meta[property="og:title"]').getAttribute('content'),expectedTitle);
     assert.equal(await page.locator('meta[name="twitter:title"]').getAttribute('content'),expectedTitle);
-    assert.ok(data.schema.includes('SportsTeam'),'SportsTeam '+slug);
+    const identity=getVerifiedFootballSchoolIdentity(slug);
+    assert.ok(identity,'current canonical mascot '+slug);
+    assert.ok(data.h1[0].trim().endsWith(' '+identity.mascot+' Football'),'H1 exact mascot '+slug);
+    assert.ok(data.links.includes(identity.sourceUrl),'visible official mascot source link '+slug);
+    const schemaScripts=await page.locator('script[type="application/ld+json"]').allTextContents();
+    const teamNodes=schemaScripts.flatMap(raw=>{
+      try { const value=JSON.parse(raw); return (value?.['@graph']??[value]); }
+      catch { return []; } 
+    }).filter(node=>node?.['@type']==='SportsTeam' && node?.['@id']===origin+path+'#football-team');
+    assert.equal(teamNodes.length,1,'exact SportsTeam node '+slug);
+    assert.ok(teamNodes[0].name.endsWith(' '+identity.mascot),'SportsTeam exact mascot '+slug);
+    if(width===1366)report.identityChecks.push({slug,mascot:identity.mascot,sourceUrl:identity.sourceUrl,verifiedAt:identity.verifiedAt,pass:true});
     assert.ok(data.schema.includes('FAQPage'),'FAQPage '+slug);
     assert.ok(data.scroll<=width+8,'horizontal overflow '+slug+' '+width+' actual '+data.scroll);
     assert.equal(data.brokenImages,0,'broken image '+slug);
@@ -183,6 +202,7 @@ try{
 assert.equal(report.schoolChecks.length,75,'all 75 viewports required');
 assert.equal(report.googleDeliveryChecks.length,25,'all 25 Google delivery policies required');
 assert.equal(report.screenshots.length,75,'all 75 screenshot artifacts required');
+assert.equal(report.identityChecks.length,25,'all 25 rendered mascot source and schema checks required');
 assert.equal(report.countyChecks.length,25,'all 25 county reciprocal checks required');
 assert.deepEqual(report.failures,[],'Batch030 Chrome failure');
 // The Google-only sitemap must contain exactly the eligibility manifest's
@@ -237,4 +257,4 @@ try {
  save();
  throw error;
 }
-console.log(`PASS: 75 Batch030 Chrome viewports, 25 county reciprocals, 25 Googlebot/Bing metadata policies, ${report.sitemapPolicy.googleEligible} Google sitemap entries and ${report.sitemapPolicy.googleStaged} staged Bing feed entries, exact signed Worker/source; GSC indexing and human signoffs unasserted.`);
+console.log(`PASS: 75 Batch030 Chrome viewports, 25 county reciprocals, 25 source-backed mascot identities, 25 Googlebot/Bing metadata policies, ${report.sitemapPolicy.googleEligible} Google sitemap entries and ${report.sitemapPolicy.googleStaged} staged Bing feed entries, exact signed Worker/source; GSC indexing and human signoffs unasserted.`);
