@@ -29,18 +29,32 @@ if (!elPasoOperatorLinks.includes("https://tpwd.texas.gov/state-parks/parks/fran
   || !elPasoOperatorLinks.includes("https://www.nps.gov/gumo/planyourvisit/dunes.htm")) {
   throw new Error("El Paso close-in official operator source coverage incomplete");
 }
+const regional = fs.readFileSync("src/data/metro-regional-authority.ts", "utf8");
+const townRefs = fs.readFileSync("src/data/metro-proximity-town-references.ts", "utf8");
+const newTownSources = [...townRefs.matchAll(/metroSlug: "(?:abilene|tyler|lubbock)",[^\n]*officialUrl: "(https:\/\/[^"]+)"/g)].map((match) => match[1]);
+const regionalUrls = [...regional.matchAll(/sourceUrl:\s*"(https:\/\/[^"]+)"/g)].map((match) => match[1]);
+if (newTownSources.length < 14 || regionalUrls.length < 10) throw new Error("Regional source inventory unexpectedly lost coverage");
 const urls = [...new Set([
+  ...regionalUrls,
+  ...newTownSources,
   ...[...source.matchAll(/sourceUrl:\s*"(https:\/\/[^"]+)"/g)].map((match) => match[1]),
   ...elPasoOperatorLinks,
 ])];
-const expectedOperators = new Set(["tpwd.texas.gov", "www.nps.gov", "www.fws.gov", "www.elpasomissions.org", "www.vanhorntexas.org"]);
+const expectedOperators = new Set(["tpwd.texas.gov", "www.nps.gov", "www.fws.gov", "www.elpasomissions.org", "www.vanhorntexas.org", "dma.org", "www.nashersculpturecenter.org", "www.killeentexas.gov", "www.discovertemple.com", "postcitytexas.com", "atlas.thc.texas.gov", "www.gladewatermuseum.org", "www.mineola.com"]);
 if (urls.length < 20) throw new Error("Day-trip source registry unexpectedly lost operator coverage");
 for (const url of urls) {
   const parsed = new URL(url);
   if (!expectedOperators.has(parsed.hostname)) throw new Error("Unapproved curated operator host: " + parsed.hostname);
 }
 const checkedAt = new Date().toISOString();
-const report = { checkedAt, offline, total: urls.length, good: 0, notFound: [], uncertain: [], sources: [] };
+const regionalFactChecked = regional.match(/const checkedAt = "(\d{4}-\d{2}-\d{2})"/)?.[1];
+if (!regionalFactChecked) throw new Error("Regional factual review date missing");
+const due = new Date(regionalFactChecked + "T00:00:00Z");
+due.setUTCDate(due.getUTCDate() + 90);
+const factualReviewDue = due.toISOString().slice(0, 10);
+const needsFactualReview = checkedAt.slice(0, 10) >= factualReviewDue;
+const report = { checkedAt, offline, total: urls.length, good: 0, notFound: [], uncertain: [], sources: [], regionalFactChecked, factualReviewDue, needsFactualReview };
+if (needsFactualReview) console.warn("::warning::Regional attraction prices, schedules, marker access and town reference claims require editorial re-verification; HTTP success does not verify the facts.");
 if (!offline) {
   // Do not treat a single HEAD rejection, rate limit or network error as proof
   // that an official page no longer exists. Confirm 404/410 using a GET.

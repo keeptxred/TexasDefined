@@ -130,6 +130,22 @@ function MetroProximityCollectionPage() {
         </div>
       </section>}
 
+      {pageData.regionalAuthority && <section className="border-b border-border bg-background" data-regional-authority={pageData.regionalAuthority.path}>
+        <div className="mx-auto w-full max-w-7xl px-5 py-12 sm:px-8">
+          <h2 className="max-w-4xl font-display text-4xl">{pageData.regionalAuthority.heading}</h2>
+          <p className="mt-4 max-w-4xl leading-8 text-muted-foreground">{pageData.regionalAuthority.answer}</p>
+          <div className="mt-8 grid gap-8 md:grid-cols-2">
+            {pageData.regionalAuthority.choices.map((choice) => <article key={choice.name} className="border-t border-border pt-5">
+              <h3 className="font-display text-2xl">{choice.name}</h3>
+              <p className="mt-3 text-sm leading-7 text-muted-foreground">{choice.detail}</p>
+              <a href={choice.sourceUrl} target="_blank" rel="noreferrer noopener" className="mt-3 inline-block text-sm font-semibold text-primary underline underline-offset-4">{choice.sourceLabel} ↗</a>
+            </article>)}
+          </div>
+          <p className="mt-7 max-w-4xl border-l-2 border-primary pl-5 text-sm leading-7">{pageData.regionalAuthority.plan}</p>
+          <p className="mt-5 text-xs text-muted-foreground">Planning sources checked <time dateTime={pageData.regionalAuthority.checkedAt}>{pageData.regionalAuthority.checkedAt}</time>. Prices and schedules may change.</p>
+        </div>
+      </section>}
+
       {isDallasRoadRing && collection.slug === "small-towns-1-hour" && <section className="mx-auto grid w-full max-w-7xl items-center gap-10 px-5 py-12 sm:px-8 lg:grid-cols-2">
         <figure>
           <img

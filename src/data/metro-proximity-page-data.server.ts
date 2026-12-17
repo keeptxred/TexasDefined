@@ -23,6 +23,7 @@ import {
   type MetroProximityTownResult,
 } from "./metro-proximity-town-references";
 import { buildMetroProximityEventContextServer } from "./metro-proximity-events.server";
+import { getMetroRegionalAuthority } from "./metro-regional-authority";
 
 const siteUrl = `https://${texasDefinedBrand.identity.domain}`;
 
@@ -338,5 +339,6 @@ export async function loadMetroProximityCollectionPageDataServer(metroSlug: stri
       }),
     }],
   };
-  return { metro, collection, results, townReferences, optionCount, eventContext, indexReady, presentation, canonicalPath, title, description, reviewedAt, head };
+  const regionalAuthority = getMetroRegionalAuthority(metro.slug, collection.slug);
+  return { metro, collection, results, townReferences, optionCount, eventContext, indexReady, presentation, canonicalPath, title, description, reviewedAt, head, regionalAuthority };
 }
