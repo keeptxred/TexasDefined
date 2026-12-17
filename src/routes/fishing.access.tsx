@@ -33,5 +33,6 @@ export const Route = createFileRoute("/fishing/access")({
   },
   // Preload the route view before client hydration. A nested lazy boundary can
   // replace the already usable server form and drop a visitor's first choice.
+  pendingComponent: () => <div className="mx-auto max-w-6xl px-5 py-12 text-sm text-muted-foreground" role="status">Loading fishing access points…</div>,
   component: lazyRouteComponent(() => import("@/components/fishing/FishingAccessDirectory"), "FishingAccessRoutePage"),
 });
