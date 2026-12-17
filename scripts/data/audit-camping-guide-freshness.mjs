@@ -141,6 +141,26 @@ if (process.argv.includes("--self-test")) {
   assert.equal(/const EDITORIAL_UPDATED_AT = "(\d{4}-\d{2}-\d{2})";/.exec(editorialFixture)?.[1], "2026-11-04");
   assert.equal((Date.parse("2027-02-03T00:00:00Z")-Date.parse("2026-11-04T00:00:00Z"))/86400000 > 90, true,
     "overdue editorial reviews must be flagged without a synthetic new verification date");
+  const bastropRoute = fs.readFileSync('src/routes/fishing.lakes.$slug.$section.tsx', 'utf8');
+  assert.ok(bastropRoute.includes('data.pageData.slug === "lake-bastrop" && data.section === "camping" && <BastropTrailNotice />'),
+    "verified advisory must only surface on the Lake Bastrop camping route");
+  const cutoffMatch = bastropRoute.match(/const BASTROP_TRAIL_NOTICE_END = Date\.parse\("([^"]+)"\)/);
+  assert.ok(cutoffMatch, "visitor note has a finite cutoff");
+  const cutoff = Date.parse(cutoffMatch[1]);
+  assert.equal(cutoff, Date.parse("2026-12-19T06:00:00Z"));
+  assert.ok(bastropRoute.includes("(now: number) => now < BASTROP_TRAIL_NOTICE_END"));
+  const isInWindow = now => now < cutoff;
+  assert.equal(isInWindow(Date.parse("2026-12-19T05:59:59.999Z")), true);
+  assert.equal(isInWindow(Date.parse("2026-12-19T06:00:00.000Z")), false);
+  assert.equal(isInWindow(Date.parse("2026-12-20T06:00:00.000Z")), false);
+  const component = bastropRoute.slice(bastropRoute.indexOf("function BastropTrailNotice()"), bastropRoute.indexOf("function FishingLakeSectionRoute()"));
+  assert.match(component, /useState\(false\)/, "no stale advisory in cached SSR");
+  assert.match(component, /window\.setTimeout\(sync/, "expiry is reevaluated on an open tab");
+  assert.match(component, /if \(!visible\) return null/);
+  assert.match(component, /some trails at Lake Bastrop South Shore Park may close December 18, 2026/);
+  assert.match(component, /href=\{BASTROP_TRAIL_NOTICE_SOURCE\}/);
+  assert.ok(bastropRoute.includes('const BASTROP_TRAIL_NOTICE_SOURCE = "https://lcraparks.com/parks/lake-bastrop-south-shore-park"'));
+  assert.doesNotMatch(component, /open again|reopened|burn completed|campground closed/i);
   console.log("Camping source health classification self-test passed: source errors and separate editorial-review age clock.");
   process.exit(0);
 }
