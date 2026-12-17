@@ -121,6 +121,7 @@
       "sterling.houstonisd.org",
       "svhs.comalisd.org",
       "swh.springbranchisd.com",
+      "tchs.kellerisd.net",
       "ths.fortbendisd.gov",
       "ths.katyisd.org",
       "tigersjags.fisd.us",
@@ -301,6 +302,10 @@
       "www.kaufmanisd.net",
       "www.kcisd.net",
       "www.keeneisd.org",
+      "www.kempisd.org",
+      "www.kenedyisd.com",
+      "www.kennedaleisd.net",
+      "www.kerensisd.org",
       "www.lantana.hcasaints.org",
       "www.leonisd.net",
       "www.navarroisd.us",
@@ -2529,6 +2534,41 @@
       "slug": "keller-fossil-ridge",
       "url": "https://frhs.kellerisd.net/athletics",
       "reviewAfter": "2027-03-16",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "keller-timber-creek",
+      "url": "https://tchs.kellerisd.net/athletics",
+      "reviewAfter": "2027-03-17",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "kemp",
+      "url": "https://www.kempisd.org/133629_3",
+      "reviewAfter": "2027-03-17",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "kenedy",
+      "url": "https://www.kenedyisd.com/departments/athletics/football",
+      "reviewAfter": "2027-03-17",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "kennedale",
+      "url": "https://www.kennedaleisd.net/departments/sports",
+      "reviewAfter": "2027-03-17",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "kerens",
+      "url": "https://www.kerensisd.org/athletics",
+      "reviewAfter": "2027-03-17",
       "contentFingerprint": null,
       "lastObservedAt": null
     }

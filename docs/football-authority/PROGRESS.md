@@ -1,3 +1,7 @@
+## 2026-12-17 — Batch028 second-five source implementation proposed
+
+[#8216](https://github.com/keeptxred/TexasDefined/pull/8216) reached protected merge at c0c9100da448f241677eab064d5cacd252f683b5. The next exact cohort (Keller Timber Creek, Kemp, Kenedy, Kennedale, Kerens) has separate source-backed history, venue/campus guidance, FAQs, current UIL context, county reciprocals and quarterly source registrations. Restrict changes to publishing overlays and integration; no score rewrite, indexing promotion, license assumption or registry/certificate change. Signed postdeploy browser evidence and full-batch independent acceptance remain pending. Next source slice: Kermit through Killeen Chaparral after this merge is reconciled, then protect the remaining cohorts. No Batch029.
+
 ## 2026-12-16 — Batch028 first-five source implementation proposed
 
 Kaufman, Keene, Keller, Central and Fossil Ridge individually reviewed against live baselines and source evidence; 25 distinct overview paragraphs, 30 FAQs, four documented venue profiles and physical-campus county links. Keene's season-qualified varsity withdrawal documented; no invented stadium or permanent closure. Source-only, no new VERIFIED rows. Preserve 655 prior certificates. Next: protect first-five merge, then Keller Timber Creek, Kemp, Kenedy, Kennedale and Kerens. No Batch029.
