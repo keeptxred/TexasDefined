@@ -29,6 +29,7 @@ import { Route as sportsVenuesRoute } from "@/routes/sports-venues";
 import { Route as texasDataRoute } from "@/routes/texas-data";
 
 const patchedRoutes = new WeakSet<object>();
+type PreloadableRouteComponent = ComponentType & { preload?: () => unknown };
 
 /**
  * Some page routes also become TanStack layout parents because dot-named route
@@ -39,15 +40,24 @@ const patchedRoutes = new WeakSet<object>();
 function makeLeafOnlyParent(route: any) {
   if (patchedRoutes.has(route)) return;
 
-  const OriginalComponent = route.options.component as ComponentType | undefined;
+  const OriginalComponent = route.options.component as PreloadableRouteComponent | undefined;
   const originalHead = route.options.head as ((context: any) => unknown) | undefined;
 
+  function LeafOnlyParentRoute() {
+    const childMatches = useChildMatches();
+    if (childMatches.length > 0) return <Outlet />;
+    return OriginalComponent ? createElement(OriginalComponent) : <Outlet />;
+  }
+
+  // Forward TanStack's production split-component preload for the access
+  // directory. Keep the existing Outlet/head behavior and other routes intact.
+  // Without this hook, hydration mounts a pending fallback over the SSR form.
+  if (route === fishingAccessRoute && OriginalComponent?.preload) {
+    Object.assign(LeafOnlyParentRoute, { preload: OriginalComponent.preload });
+  }
+
   route.update({
-    component: function LeafOnlyParentRoute() {
-      const childMatches = useChildMatches();
-      if (childMatches.length > 0) return <Outlet />;
-      return OriginalComponent ? createElement(OriginalComponent) : <Outlet />;
-    },
+    component: LeafOnlyParentRoute,
     ...(originalHead
       ? {
           head: (context: any) => {

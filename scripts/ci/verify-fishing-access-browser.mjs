@@ -82,6 +82,7 @@ for (const { name, viewport, mobile } of cases) {
       kind.dispatchEvent(new Event("input", { bubbles: true }));
       kind.dispatchEvent(new Event("change", { bubbles: true }));
       window.__tdFishingAccessEarlyChoice = { beforeHydration, value: kind.value };
+      window.__tdFishingAccessSsrSelect = kind;
       observer.disconnect();
     };
     const observer = new MutationObserver(chooseFromSsr);
@@ -102,6 +103,9 @@ for (const { name, viewport, mobile } of cases) {
     await page.waitForLoadState("load", { timeout: 30000 });
     assert.deepEqual(await page.evaluate(() => window.__tdFishingAccessEarlyChoice), { beforeHydration: true, value: "pier" },
       name + ": the regression must select pier from the streamed form before hydration");
+    assert.equal(await page.getByLabel("Access type", { exact: true }).evaluate(
+      control => control === window.__tdFishingAccessSsrSelect), true,
+      name + ": hydration replaced the streamed access-type select");
     assert.equal(await page.getByLabel("Access type", { exact: true }).inputValue(), "pier",
       name + ": hydration discarded the visitor's early access-type choice");
     await assertSettledResponsiveLayout(page, viewport.width, name + " initial");
@@ -150,6 +154,16 @@ for (const { name, viewport, mobile } of cases) {
         page.getByRole("link", { name: "Clear", exact: true }).click(),
       ]);
     }
+    if (!mobile) {
+      const detail = origin + "/fishing/access/lake-lavon-clear-lake-park";
+      const response = await page.goto(detail, { waitUntil: "domcontentloaded", timeout: 45000 });
+      assert.equal(response?.status(), 200, "access detail HTTP status");
+      await page.getByRole("heading", { name: "Clear Lake Park", exact: true, level: 1 }).waitFor();
+      assert.equal(await page.locator('link[rel="canonical"]').getAttribute("href"), canonical + "/lake-lavon-clear-lake-park",
+        "access detail must own its canonical");
+      assert.equal(await page.getByLabel("Access type", { exact: true }).count(), 0,
+        "the directory form must not mount for its access detail child");
+    }
     assert.deepEqual(jsErrors, [], name + ": uncaught JavaScript exceptions");
     results.push({ viewport: name, renderedFacilities: before.count, canonical, browserFilters: true, earlySelectionPreserved: true, sourceLinks: true, noOverflow: true, errors: jsErrors });
   } catch (error) {
@@ -159,8 +173,37 @@ for (const { name, viewport, mobile } of cases) {
     await context.close();
   }
 }
+let nativeNoJavaScript = false;
+const plainContext = await browser.newContext({
+  viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, javaScriptEnabled: false,
+});
+const plain = await plainContext.newPage();
+try {
+  const response = await plain.goto(origin + "/fishing/access", { waitUntil: "domcontentloaded", timeout: 45000 });
+  assert.equal(response?.status(), 200, "native directory HTTP status");
+  const select = plain.getByLabel("Access type", { exact: true });
+  await select.selectOption("pier");
+  await Promise.all([
+    plain.waitForURL(url => url.pathname === "/fishing/access" && url.searchParams.get("kind") === "pier",
+      { waitUntil: "domcontentloaded", timeout: 30000 }),
+    plain.getByRole("button", { name: "Apply filters" }).click(),
+  ]);
+  await plain.getByRole("heading", { name: "Tailrace public fishing pier", exact: true }).waitFor();
+  assert.equal(await plain.getByRole("heading", { name: "Arkansas Bend", exact: true }).count(), 0);
+  await Promise.all([
+    plain.waitForURL(origin + "/fishing/access", { waitUntil: "domcontentloaded", timeout: 30000 }),
+    plain.getByRole("link", { name: "Clear", exact: true }).click(),
+  ]);
+  assert.equal(await plain.getByLabel("Access type", { exact: true }).inputValue(), "");
+  await plain.getByRole("heading", { name: "Arkansas Bend", exact: true }).waitFor();
+  nativeNoJavaScript = true;
+} catch (error) {
+  failures.push("native no-JavaScript form: " + String(error));
+} finally {
+  await plainContext.close();
+}
 await browser.close();
-const report = { checkedAt: new Date().toISOString(), origin, canonical, results, failures, conditions: "Ordinary public URL; real desktop/mobile Chrome; source-labeled access rows and four filters" };
+const report = { checkedAt: new Date().toISOString(), origin, canonical, results, nativeNoJavaScript, failures, conditions: "Ordinary public URL; real desktop/mobile Chrome; retained streamed select, source-labeled access rows, four filters, detail isolation and native form submission without JavaScript" };
 await writeFile(output + "/report.json", JSON.stringify(report, null, 2) + "\n");
 console.log(JSON.stringify(report));
 assert.deepEqual(failures, [], "Fishing access real-browser acceptance failed");

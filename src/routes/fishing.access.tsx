@@ -1,6 +1,7 @@
-import { createFileRoute, lazyRouteComponent } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 
 import { texasDefinedBrand } from "@/brand/texasdefined";
+import { FishingAccessRoutePage } from "@/components/fishing/FishingAccessDirectory";
 import { getFishingAccessDirectoryData } from "@/data/fishing/access-directory-data.functions";
 import { FISHING_ACCESS_DIRECTORY_PATH } from "@/data/fishing/local-routing";
 import { buildMeta, canonicalLink } from "@/lib/seo";
@@ -31,8 +32,8 @@ export const Route = createFileRoute("/fishing/access")({
       ]) }],
     };
   },
-  // Preload the route view before client hydration. A nested lazy boundary can
-  // replace the already usable server form and drop a visitor's first choice.
   pendingComponent: () => <div className="mx-auto max-w-6xl px-5 py-12 text-sm text-muted-foreground" role="status">Loading fishing access points…</div>,
-  component: lazyRouteComponent(() => import("@/components/fishing/FishingAccessDirectory"), "FishingAccessRoutePage"),
+  // The production router compiler already splits this view. Do not wrap its
+  // export in a second lazy component that cannot preload before hydration.
+  component: FishingAccessRoutePage,
 });
