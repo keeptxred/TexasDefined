@@ -15,7 +15,7 @@ const reg=JSON.parse(read('docs/football-authority/REGISTRY.json'));
 const mode=checkB030Registry(reg,{requireAssigned:process.argv.includes('--require-assigned')});
 const identitySource=read('src/data/high-school-football/school-identities.ts');
 const identityEvidence=JSON.parse(read('docs/football-authority/preparation/BATCH030-CAMPUS-IDENTITIES.json'));
-const identityArgs={loadRequired:mode!=='unassigned-preview',batch:reg.batch,literal:identitySource,evidence:identityEvidence,rows:VERIFIED_FOOTBALL_SCHOOL_IDENTITIES,lookup:getVerifiedFootballSchoolIdentity};
+const identityArgs={loadRequired:mode!=='unassigned-preview',batch:batch030AssignedHistoryView(reg).batch,literal:identitySource,evidence:identityEvidence,rows:VERIFIED_FOOTBALL_SCHOOL_IDENTITIES,lookup:getVerifiedFootballSchoolIdentity};
 assertBatch030Identities(identityArgs);
 // This is only an assignment-shaped negative fixture. It does not synthesize a
 // protected registry certificate or enter the real-release workflow.
