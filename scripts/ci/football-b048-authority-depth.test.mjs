@@ -5,7 +5,8 @@ import {BATCH048_SOURCE_ROSTER as roster,BATCH048_CAMPUS_COUNTY_EVIDENCE as coun
 import {BATCH048_AUTHORITY_FIRST_FIVE} from '../../src/data/high-school-football/batch048-authority-first-five.ts';
 
 import {BATCH048_CAMPUS_IDENTITY_CANDIDATES as identities} from '../../src/data/high-school-football/batch048-campus-identity-candidates.ts';
-const groups=[BATCH048_AUTHORITY_FIRST_FIVE];
+import {BATCH048_AUTHORITY_SECOND_FIVE} from '../../src/data/high-school-football/batch048-authority-second-five.ts';
+const groups=[BATCH048_AUTHORITY_FIRST_FIVE, BATCH048_AUTHORITY_SECOND_FIVE];
 const actual=Object.values(Object.assign({},...groups));
 const reg=JSON.parse(fs.readFileSync(new URL('../../docs/football-authority/REGISTRY.json',import.meta.url),'utf8'));
 test('B048 exact 25 prior-unreviewed canonicals and physical campus county evidence',()=>{
@@ -71,4 +72,14 @@ assert.match(rows.stamford.milestones.find(x=>x.date==='2026-11-06').body,/altho
 assert.equal(rows.stanton.district,3);
 assert.match(rows.stephenville.milestones.find(x=>x.date==='2026-12-19').body,/without a score/);
 assert.equal(county.find(x=>x.slug==='stephenville').address,'2650 West Overhill Drive, Stephenville, TX 76401');
+});
+
+test('B048 second five protects school identity and official completed contest precedence',()=>{
+const by=slug=>actual.find(x=>x.slug===slug);
+assert.equal(identities.find(x=>x.slug==='stinnett-west-texas').campusId,'484158004751');
+assert.match(county.find(x=>x.slug==='stockdale').note,/501 South 6th/);
+assert.match(by('sterling-city').milestones.find(x=>x.date==='2026-11-20').body,/not that the Eagles/);
+assert.match(by('strawn').milestones.find(x=>x.date==='2026-12-16').sourceUrl,/1A-D2_Box_Score/);
+assert.match(by('strawn').milestones.find(x=>x.date==='2026-12-16').body,/46–38/);
+assert.ok(!by('strawn').milestones.find(x=>x.date==='2026-12-16').body.includes('38–39'));
 });

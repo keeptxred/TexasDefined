@@ -391,5 +391,46 @@ export const BATCH048_CAMPUS_COUNTY_EVIDENCE = [
     "nces": "484152004746",
     "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=484152004746&Search=1",
     "addressSource": "https://www.sville.us/district-campus-info"
+  },
+  {
+    "slug": "sterling-city",
+    "county": "sterling",
+    "address": "700 7th Street, Sterling City, TX 76951",
+    "nces": "484155004749",
+    "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=484155004749&Search=1",
+    "addressSource": "https://www.sterlingcityisd.net/page/administration-office"
+  },
+  {
+    "slug": "stinnett-west-texas",
+    "county": "hutchinson",
+    "address": "600 South Stewart Avenue, Stinnett, TX 79083",
+    "nces": "484158004751",
+    "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=484158004751&Miles=10&Search=1&Zip=79083",
+    "addressSource": "https://www.pspcisd.net/page/high-school"
+  },
+  {
+    "slug": "stockdale",
+    "county": "wilson",
+    "address": "500 South 4th Street, Stockdale, TX 78160",
+    "nces": "484161004753",
+    "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?DistrictID=4841610&ID=484161004753&Search=1",
+    "addressSource": "https://highschool.stockdaleisd.org/apps/contact/",
+    "note": "Current school visitor address 500 South 4th Street; NCES physical line uses 501 South 6th Street for the same campus ID. Neither is a claimed stadium gate."
+  },
+  {
+    "slug": "stratford",
+    "county": "sherman",
+    "address": "503 North 8th Street, Stratford, TX 79084",
+    "nces": "484167004756",
+    "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=484167004756&Search=1",
+    "addressSource": "https://www.stratfordisd.net/high-school"
+  },
+  {
+    "slug": "strawn",
+    "county": "palo-pinto",
+    "address": "224 East Walnut Street, Strawn, TX 76475",
+    "nces": "484170004759",
+    "source": "https://nces.ed.gov/ccd/schoolsearch/school_list.asp?DistrictID=4841700",
+    "addressSource": "https://www.esc11.net/who-we-serve/public-schools"
   }
 ] as const;
