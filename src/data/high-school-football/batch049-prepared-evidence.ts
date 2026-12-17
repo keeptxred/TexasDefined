@@ -477,5 +477,45 @@ export const BATCH049_CAMPUS_COUNTY_EVIDENCE = [
     "nces": "484293004891",
     "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=484293004891",
     "addressSource": "https://tbisd.org/contact-information"
+  },
+  {
+    "slug": "tomball",
+    "county": "harris",
+    "address": "30330 Quinn Road, Tomball, TX 77375",
+    "nces": "484296004894",
+    "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=484296004894",
+    "addressSource": "https://ths.tomballisd.net/our-school"
+  },
+  {
+    "slug": "tomball-memorial",
+    "county": "harris",
+    "address": "19100 Northpointe Ridge Lane, Tomball, TX 77377",
+    "nces": "484296012380",
+    "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=484296012380",
+    "addressSource": "https://tmhs.tomballisd.net/"
+  },
+  {
+    "slug": "trent",
+    "county": "taylor",
+    "address": "12821 East Interstate 20, Trent, TX 79561",
+    "nces": "484311004900",
+    "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=484311004900",
+    "addressSource": "https://trent.municipalimpact.com/schools"
+  },
+  {
+    "slug": "trenton",
+    "county": "fannin",
+    "address": "2289 FM 815, Trenton, TX 75490",
+    "nces": "484314004902",
+    "source": "https://www.tdlr.texas.gov/TABS/Projects/TABS2023020689",
+    "addressSource": "https://www.trentonisd.org/page/athletics"
+  },
+  {
+    "slug": "trinidad",
+    "county": "henderson",
+    "address": "105 West Eaton Street, Trinidad, TX 75163",
+    "nces": "484317004904",
+    "source": "https://rptsvr1.tea.texas.gov/cgi/sas/broker?_debug=0&_program=perfrept.perfmast.sas&_service=marykay&ccyy=2026&id=107907001&lev=C&prgopt=reports%2Facct%2Fca.sas",
+    "addressSource": "https://www.trinidadisd.com/"
   }
 ] as const;

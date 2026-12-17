@@ -1,6 +1,6 @@
 # Batch049 isolated research
 
-Schools 1–15 have researched drafts; 16–25 remain.
+Schools 1–20 have researched drafts; 21–25 remain.
 
 Working-only exact reservation #8218 comment 7824039244. Exact protected roster held unchanged. No shared integration or release.
 
@@ -10,3 +10,5 @@ Working-only exact reservation #8218 comment 7824039244. Exact protected roster 
 - Thorndale Milam and Thrall Williamson generally use distinct venue/level records, even in local rivalry. Three Rivers varsity tickets identify Furlow-Johanson Field for individual dates, not a universal gate. Three Way is Erath physical with district serving two counties and the Braves Bulletin proves a 2026 result. Throckmorton late schedule corrections override original times for exact games.
 
 - Timpson school-posted 2026 final and historical Tolar runner-up; Tioga exact McKnight secondary campus; TMI current private SPC 3A rather than old TAPPS reference; preserve no score for Tom Bean blank entries.
+
+- Tomball and Memorial verified separately at different Harris campuses and same interschool fixture distinguished by home role; Trent varsity/junior high split; Trenton exact Fannin state school by physical construction record; Trinidad’s own 2026 active varsity notice separate from volleyball playoff.

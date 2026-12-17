@@ -119,5 +119,45 @@ export const BATCH049_CAMPUS_IDENTITY_CANDIDATES = [
     "mascot": "Tomcats",
     "identitySource": "https://tbhs.tbisd.org/",
     "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "tomball",
+    "campusId": "484296004894",
+    "schoolName": "Tomball High School",
+    "mascot": "Cougars",
+    "identitySource": "https://ths.tomballisd.net/our-school",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "tomball-memorial",
+    "campusId": "484296012380",
+    "schoolName": "Tomball Memorial High School",
+    "mascot": "Wildcats",
+    "identitySource": "https://tmhs.tomballisd.net/",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "trent",
+    "campusId": "484311004900",
+    "schoolName": "Trent School",
+    "mascot": "Gorillas",
+    "identitySource": "https://www.trentisd.org/live-feed/",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "trenton",
+    "campusId": "484314004902",
+    "schoolName": "Trenton High School",
+    "mascot": "Tigers",
+    "identitySource": "https://www.trentonisd.org/page/athletics",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "trinidad",
+    "campusId": "484317004904",
+    "schoolName": "Trinidad School",
+    "mascot": "Trojans",
+    "identitySource": "https://www.trinidadisd.com/",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
   }
 ] as const;
