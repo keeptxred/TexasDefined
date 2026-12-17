@@ -38,5 +38,45 @@ export const BATCH039_CAMPUS_IDENTITY_CANDIDATES = [
     "identitySource": "https://www.chisumisd.org/index.php?articleID=86981031&pageID=smartSiteFeed&psqFeed=true",
     "mascot": "Mustangs",
     "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "paris-north-lamar",
+    "campusId": "483301003667",
+    "schoolName": "North Lamar High School",
+    "identitySource": "https://www.northlamar.net/70498_3",
+    "mascot": "Panthers",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "parish-episcopal",
+    "campusId": "TDLR:TABS2019018274",
+    "schoolName": "Parish Episcopal School (Midway Upper School)",
+    "identitySource": "https://www.parish.org/athletics/inside-panther-athletics",
+    "mascot": "Panthers",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "pasadena",
+    "campusId": "483432003839",
+    "schoolName": "Pasadena High School",
+    "identitySource": "https://pasadena.pasadenaisd.org/397727_2",
+    "mascot": "Eagles",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "pasadena-dobie",
+    "campusId": "483432003821",
+    "schoolName": "J. Frank Dobie High School",
+    "identitySource": "https://www.pasadenaisd.org/currentnews?articleID=53879",
+    "mascot": "Longhorns",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "pasadena-memorial",
+    "campusId": "483432009283",
+    "schoolName": "Pasadena Memorial High School",
+    "identitySource": "https://memorial.pasadenaisd.org/campus-history-mission-statement",
+    "mascot": "Mavericks",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
   }
 ] as const;

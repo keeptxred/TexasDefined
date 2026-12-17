@@ -5,7 +5,8 @@ import {BATCH039_SOURCE_ROSTER as roster,BATCH039_CAMPUS_COUNTY_EVIDENCE as coun
 import {BATCH039_AUTHORITY_FIRST_FIVE} from '../../src/data/high-school-football/batch039-authority-first-five.ts';
 
 import {BATCH039_CAMPUS_IDENTITY_CANDIDATES as identities} from '../../src/data/high-school-football/batch039-campus-identity-candidates.ts';
-const groups=[BATCH039_AUTHORITY_FIRST_FIVE];
+import {BATCH039_AUTHORITY_SECOND_FIVE} from '../../src/data/high-school-football/batch039-authority-second-five.ts';
+const groups=[BATCH039_AUTHORITY_FIRST_FIVE, BATCH039_AUTHORITY_SECOND_FIVE];
 const actual=Object.values(Object.assign({},...groups));
 const reg=JSON.parse(fs.readFileSync(new URL('../../docs/football-authority/REGISTRY.json',import.meta.url),'utf8'));
 test('B039 exact 25 prior-unreviewed canonicals and physical campus county evidence',()=>{
@@ -51,7 +52,7 @@ test('B039 prepared slices retain exact depth, provenance and no guessed game cl
 
 test('B039 every reserved canonical has one exact official identity candidate',()=>{
  assert.deepEqual(identities.map(x=>x.slug),roster.slice(0,groups.length*5).map(x=>x.slug));
- assert.deepEqual(identities.map(x=>x.campusId),county.slice(0,groups.length*5).map(x=>x.nces));
+ assert.deepEqual(identities.map(x=>x.campusId),county.slice(0,groups.length*5).map(x=>x.nces??x.campusId));
  assert.equal(new Set(identities.map(x=>x.slug)).size,groups.length*5);
  assert.equal(new Set(identities.map(x=>x.campusId)).size,groups.length*5);
  assert.equal(new Set(identities.map(x=>x.identitySource)).size,groups.length*5);
@@ -61,4 +62,12 @@ test('B039 every reserved canonical has one exact official identity candidate',(
 
 
  assert.ok(actual.every(x=>{const id=identities.find(y=>y.slug===x.slug); return id.mascot===null || x.name.endsWith(id.mascot);}));
+});
+
+test('B039 separate Parish TAPPS evidence and exact new school points',()=>{
+ const p=actual.find(x=>x.slug==='parish-episcopal');
+ assert.equal(p.association,'NON_UIL_UNVERIFIED');assert.equal(p.nonUilAssociationEvidence.association,'TAPPS');assert.equal(p.nonUilAssociationEvidence.currentDistrict,null);
+ assert.ok(p.sources.includes(p.nonUilAssociationEvidence.honorsEvidence));
+ assert.deepEqual(county.filter(c=>!c.nces).map(c=>c.county),['dallas','howard']);
+ assert.equal(new Set(county.map(c=>c.address)).size,25);assert.ok(county.every(c=>c.source.startsWith('https://')));
 });

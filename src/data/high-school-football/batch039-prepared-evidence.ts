@@ -395,10 +395,12 @@ export const BATCH039_CAMPUS_COUNTY_EVIDENCE = [
   },
   {
     "slug": "parish-episcopal",
-    "county": null,
+    "county": "dallas",
     "nces": null,
-    "address": null,
-    "source": null
+    "campusId": "TDLR:TABS2019018274",
+    "address": "4101 Sigma Road",
+    "source": "https://www.tdlr.texas.gov/TABS/Projects/TABS2019018274",
+    "schoolSource": "https://www.parish.org/about-us/midway-overview"
   },
   {
     "slug": "pasadena",
@@ -437,10 +439,12 @@ export const BATCH039_CAMPUS_COUNTY_EVIDENCE = [
   },
   {
     "slug": "pathway-academy",
-    "county": null,
+    "county": "howard",
     "nces": null,
-    "address": null,
-    "source": null
+    "campusId": "TEA:114801001",
+    "address": "501 Birdwell Lane, Suite 30",
+    "source": "https://www.tdlr.texas.gov/TABS/Projects/TABS2026003431",
+    "schoolSource": "https://www.pathwayhc.org/contact-us"
   },
   {
     "slug": "pattonville-prairiland",
