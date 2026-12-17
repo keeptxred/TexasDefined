@@ -70,6 +70,10 @@ test('B036 every reserved canonical has one exact official identity candidate',(
  assert.equal(new Set(identities.map(x=>x.identitySource)).size,25);
  assert.ok(identities.every(x=>new URL(x.identitySource).protocol==='https:'&&x.schoolName&&!('colors' in x)));
  assert.ok(identities.every(x=>x.mascotEvidence==='DIRECT_OFFICIAL_NAME'?Boolean(x.mascot):x.mascot===null&&Boolean(x.note)));
- assert.deepEqual(identities.filter(x=>x.mascot===null).map(x=>x.slug),['newcastle']);
+ assert.ok(identities.every(x=>x.mascot&&x.mascotEvidence==='DIRECT_OFFICIAL_NAME'));
+ const newcastle=identities.find(x=>x.slug==='newcastle');
+ assert.equal(newcastle.mascot,'Bobcats');
+ assert.match(newcastle.identitySource,/newcastle_isd_parent_student_school_compact_2026-2027/);
+ assert.match(newcastle.mascotProof,/Bobcat Strong/);
  assert.ok(actual.every(x=>{const id=identities.find(y=>y.slug===x.slug); return id.mascot===null || x.name.endsWith(id.mascot);}));
 });

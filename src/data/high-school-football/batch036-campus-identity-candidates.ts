@@ -196,9 +196,10 @@ export const BATCH036_CAMPUS_IDENTITY_CANDIDATES = [
     "slug": "newcastle",
     "campusId": "483270011372",
     "schoolName": "Newcastle School",
-    "identitySource": "https://newcastleisd.net/251183_3",
-    "mascot": null,
-    "mascotEvidence": "NEEDS_OFFICIAL_NAME",
-    "note": "School's 2026 varsity schedule establishes exact Newcastle ISD program. Current accessible district sources do not directly spell out the nickname; historical reporting is not an official current campus assertion."
+    "identitySource": "https://files.smartsites.parentsquare.com/10817/newcastle_isd_parent_student_school_compact_2026-2027_final_1docx_-_google_docs.pdf",
+    "mascot": "Bobcats",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME",
+    "officialLanding": "https://newcastleisd.net/parent-engagement-2026-2027",
+    "mascotProof": "Current Newcastle ISD compact uses 'Bobcat Strong' and 'Newcastle ISD • Together we support every Bobcat.'"
   }
 ] as const;

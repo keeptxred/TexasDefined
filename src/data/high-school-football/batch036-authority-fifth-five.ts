@@ -333,16 +333,16 @@ export const BATCH036_AUTHORITY_FIFTH_FIVE = {
   },
   "newcastle": {
     "slug": "newcastle",
-    "name": "Newcastle",
+    "name": "Newcastle Bobcats",
     "seo": {
-      "title": "Newcastle Football: 1951 Final & Six-Man Guide",
-      "description": "Follow Newcastle football in Young County from its 1951 UIL final to documented six-man history and its school varsity schedule."
+      "title": "Newcastle Bobcats Football: 1951 Final & Six-Man Guide",
+      "description": "Follow Newcastle Bobcats football in Young County from its 1951 UIL final to documented six-man history and its school varsity schedule."
     },
     "watch": "https://newcastleisd.net/251183_3",
     "overview": [
-      "Newcastle’s varsity players represent Newcastle ISD in Young County. The district’s varsity football page is separate from junior varsity and junior high pages. Before using a calendar date, verify that the Newcastle team are the home or away team named for the specific high school varsity game, not a different school with the same mascot.",
+      "The Newcastle Bobcats represent Newcastle ISD in Young County. The district’s own 2026–27 school compact refers to its community as Bobcats. The district’s varsity football page is separate from junior varsity and junior high pages. Before using a calendar date, verify that the Bobcats are the home or away team named for the specific high school varsity game, not a different school with the same mascot.",
       "In the 1951–52 season the UIL finals archive lists Newcastle as the 1A runner-up against Giddings. An all-time appearances summary uses a different class shorthand for that year, so the actual season result is the useful primary record for the historic classification. Use that result instead of translating it into the current 1A format.",
-      "A separate 1997 UIL archive puts the Newcastle team in the six-man playoff field. It lists Newcastle alongside Woodson among district representatives and places the Newcastle team against Valera Panther Creek in bi-district. That establishes a dated six-man appearance without confusing it with the earlier finals entry or claiming a six-man state championship.",
+      "A separate 1997 UIL archive puts the Bobcats in the six-man playoff field. It lists Newcastle alongside Woodson among district representatives and places the Bobcats against Valera Panther Creek in bi-district. That establishes a dated six-man appearance without confusing it with the earlier finals entry or claiming a six-man state championship.",
       "The official 2026–28 football lineup places Newcastle in six-man 1A Division I District 9. If you are moving between a 1951 result, the 1997 bracket and a new district list, keep the rules and classification attached to their periods. A club’s mascot remains useful identification when the league’s category names have changed.",
       "For a current game use the district’s varsity football schedule and check updated opponent and host information before going. For a historical check, select the UIL’s exact season archive rather than only the all-time appearances summary. The district’s campus lies on Washington Avenue, but that fact does not establish home-game parking or entrances."
     ],
@@ -356,7 +356,7 @@ export const BATCH036_AUTHORITY_FIFTH_FIVE = {
         "answer": "The actual UIL season row calls it 1A; do not translate it into today’s six-man designation."
       },
       {
-        "question": "Who did the Newcastle team face in the 1997 six-man bracket?",
+        "question": "Who did the Bobcats face in the 1997 six-man bracket?",
         "answer": "UIL’s bi-district section lists Newcastle against Valera Panther Creek."
       },
       {
@@ -382,8 +382,8 @@ export const BATCH036_AUTHORITY_FIFTH_FIVE = {
       },
       {
         "date": "1997",
-        "title": "Newcastle team play in the six-man bi-district round",
-        "body": "The official history lists the Newcastle team against Valera Panther Creek.",
+        "title": "Bobcats play in the six-man bi-district round",
+        "body": "The official history lists the Bobcats against Valera Panther Creek.",
         "sourceUrl": "https://www.uiltexas.org/historical-archives/athletics/archives/football/playoff_text/97at_bfb.html",
         "sourceLabel": "University Interscholastic League"
       },
@@ -400,7 +400,9 @@ export const BATCH036_AUTHORITY_FIFTH_FIVE = {
       "https://www.uiltexas.org/football/archives/P672",
       "https://www.uiltexas.org/historical-archives/athletics/archives/football/playoff_text/97at_bfb.html",
       "https://realignment.uiltexas.org/alignments/2026/1AD1FB2026.pdf",
-      "https://newcastleisd.net/251184_3"
+      "https://newcastleisd.net/251184_3",
+      "https://files.smartsites.parentsquare.com/10817/newcastle_isd_parent_student_school_compact_2026-2027_final_1docx_-_google_docs.pdf",
+      "https://newcastleisd.net/parent-engagement-2026-2027"
     ],
     "association": "UIL",
     "classification": "1A",
@@ -408,7 +410,7 @@ export const BATCH036_AUTHORITY_FIFTH_FIVE = {
     "district": 9,
     "format": "6-Man",
     "schedule": {
-      "label": "Newcastle official football updates",
+      "label": "Newcastle Bobcats official football updates",
       "sourceUrl": "https://newcastleisd.net/251183_3",
       "sourceLabel": "Official school district or athletics portal",
       "verifiedAt": "2026-12-17"
