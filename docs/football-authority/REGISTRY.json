@@ -15,109 +15,48 @@
     "NOT_REVIEWED": 562
   },
   "batch": {
-    "number": 30,
+    "number": 31,
     "slugs": [
-      "lamesa",
-      "lamesa-klondike",
-      "lampasas",
-      "lancaster",
-      "langham-creek",
-      "laredo-alexander",
-      "laredo-cigarroa",
-      "laredo-johnson",
-      "laredo-martin",
-      "laredo-nixon",
-      "laredo-united",
-      "laredo-united-south",
-      "lazbuddie",
-      "league-city-clear-creek",
-      "league-city-clear-falls",
-      "league-city-clear-springs",
-      "leakey",
-      "leander",
-      "leander-glenn",
-      "leander-rouse",
-      "lefors",
-      "lenorah-grady",
-      "leonard",
-      "levelland",
-      "lewisville"
+      "lewisville-flower-mound",
+      "lewisville-hebron",
+      "lewisville-marcus",
+      "lewisville-the-colony",
+      "lexington",
+      "lh-legacy-ranch",
+      "liberty",
+      "liberty-christian-argyle",
+      "liberty-hill",
+      "lindale",
+      "linden-kildare",
+      "lindsay",
+      "lingleville",
+      "little-elm",
+      "little-river-academy",
+      "littlefield",
+      "livingston",
+      "llano",
+      "lockhart",
+      "lockney",
+      "lohn",
+      "lometa",
+      "lone-oak",
+      "longview",
+      "longview-pine-tree"
     ],
-    "state": "VERIFIED_BATCH_030_COMPLETE",
+    "state": "ASSIGNED_BATCH_031",
     "dateAssigned": "2026-12-17",
-    "selectionRule": "First 25 canonical NOT_REVIEWED records with null batch in stable registry order after protected Batch029 graduation PR #8267",
-    "individuallyVerified": 25,
-    "remainingAssigned": 0,
-    "assignmentBranch": "feat/football-b030-authority-source-20261217",
+    "selectionRule": "First 25 canonical NOT_REVIEWED records with null batch in stable registry order after protected Batch030 graduation PR #8271",
+    "individuallyVerified": 0,
+    "remainingAssigned": 25,
+    "assignmentBranch": "feat/football-b031-authority-source-20261217",
     "maxSchoolsPerBatch": 25,
     "currentSchool": null,
-    "nextSchool": null,
-    "implementedOnBranch": 25,
-    "remainingToImplement": 0,
-    "remainingToVerify": 0,
-    "notes": "Exact signed production Chrome passed 75 identity-gated school and screenshot cases, 25 county reciprocals, 25 policy checks and 19/6 sitemap delivery; independent original ZIP SHA-256 and all 75 PNG decodes plus exact 25 serialized mascot/source/date values and source audit passed. Mobile identity values were not separately serialized. No Google indexing, human editorial signoff, manual accessibility, photo rights, or current scores implied.",
-    "noNextBatchAssigned": true,
-    "verifiedAt": "2026-12-17",
-    "completionBasis": "Deploy #50152846458 attempt 1 and signed ledger #8645398507; automatic Chrome #50156822117 artifact #17164648711; independent original ZIP audit #50159652495 artifact #17166106193.",
-    "technicalAcceptance": {
-      "schoolCount": 25,
-      "viewports": [
-        1366,
-        390,
-        320
-      ],
-      "schoolCasesPassed": 75,
-      "schoolCasesFailed": 0,
-      "countyCasesPassed": 25,
-      "countyCasesFailed": 0,
-      "screenshotsSaved": 75,
-      "browserExecutionCount": 1,
-      "workerVersionMatchesDeploy": true,
-      "observedWorkerVersions": [
-        "e179bee1-ca0d-441d-ab8c-37d356dc0120"
-      ],
-      "closingWorkerVersion": "e179bee1-ca0d-441d-ab8c-37d356dc0120",
-      "productionDeploymentGitSha": "a1a00f1d136a2d621b05b460316d48754fc35b8c",
-      "chromeRunId": 50156822117,
-      "chromeArtifactId": 17164648711,
-      "chromeRunUrl": "https://github.com/keeptxred/TexasDefined/actions/runs/50156822117",
-      "chromeArtifactUrl": "https://github.com/keeptxred/TexasDefined/actions/runs/50156822117/artifacts/17164648711",
-      "artifactSha256": "6489fee3b92a48d7d7d83536434440f7424264c76d51002187bbef898fc13d20",
-      "githubWorkerLedgerDeploymentId": 8645398507,
-      "sitemapNotAssertedByThisChromeRun": false,
-      "googleDeliveryPolicyChecks": 25,
-      "googleSitemapEligible": 19,
-      "googlebotStagedBingOnly": 6,
-      "sitemapGoogleFeed": "/sitemap.xml",
-      "sitemapBingFeed": "/sitemap-bing-football.xml",
-      "editorialHumanSignoffsClaimed": 0,
-      "manualAccessibilityAccepted": false,
-      "schoolPhotoReuseRightsAccepted": false,
-      "limitation": "Technical browser and delivered robots/sitemap policy only; not Google indexing, current scores, photo license rights, manual WCAG/ADA or human editorial approval.",
-      "independentArtifactAuditRunId": 50159652495,
-      "independentArtifactAuditJobId": 154678799134,
-      "independentArtifactAuditArtifactId": 17166106193,
-      "independentArtifactAuditArtifactSha256": "aaae14dbacf3107b4ddc7a5242ed467538516eb995f9f6fa1a6696d2547c641c",
-      "independentArtifactAuditRunUrl": "https://github.com/keeptxred/TexasDefined/actions/runs/50159652495",
-      "independentZipSha256Matches": true,
-      "independentPngDecodes": 75,
-      "editorialSourceAuditPassed": true,
-      "editorialSourceAuditOverviewParagraphs": 125,
-      "editorialSourceAuditFaqQuestions": 150,
-      "editorialSourceAuditMilestones": 76,
-      "productionDeploymentRunId": 50152846458,
-      "googleEligibilityManifestGitBlob": "23b64dbdc2787f597a9a8bf3d0a15354f66081a7",
-      "productionDeploymentRunAttempt": 1,
-      "openingAndClosingOrigins": [
-        "https://texasdefined.com",
-        "https://texasdefined-site.freddy-coppola.workers.dev"
-      ],
-      "independentVerifiedSportsTeamIdentities": 25,
-      "chromeArtifactBytes": 73481537,
-      "independentArtifactAuditArtifactBytes": 2456,
-      "nativeIdentityGatedViewportCases": 75,
-      "mobileIdentityValuesSeparatelySerialized": false
-    }
+    "nextSchool": "lewisville-flower-mound",
+    "implementedOnBranch": 0,
+    "remainingToImplement": 25,
+    "remainingToVerify": 25,
+    "notes": "Exact canonical assignment. Preserve all 730 historical certifications. Actual protected deployment, 75 Chrome views, county and policy checks, and an independent immutable artifact audit are required.",
+    "noNextBatchAssigned": true
   },
   "statusValues": [
     "NOT_REVIEWED",
@@ -24084,7 +24023,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/6ABBFB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/lewisville-flower-mound",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 31
     },
     {
       "id": "uil:lewisville-hebron",
@@ -24098,7 +24037,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/6ABBFB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/lewisville-hebron",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 31
     },
     {
       "id": "uil:lewisville-marcus",
@@ -24112,7 +24051,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/6ABBFB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/lewisville-marcus",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 31
     },
     {
       "id": "uil:lewisville-the-colony",
@@ -24126,7 +24065,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/5AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/lewisville-the-colony",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 31
     },
     {
       "id": "uil:lexington",
@@ -24140,7 +24079,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/3AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/lexington",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 31
     },
     {
       "id": "uil:lh-legacy-ranch",
@@ -24154,7 +24093,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/5AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/lh-legacy-ranch",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 31
     },
     {
       "id": "uil:liberty",
@@ -24168,7 +24107,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/4AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/liberty",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 31
     },
     {
       "id": "featured:liberty-christian-argyle",
@@ -24182,7 +24121,7 @@
       "source": "src/data/high-school-football/featured-programs.ts",
       "url": "https://texasdefined.com/texas-high-school-football-teams/liberty-christian-argyle",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 31
     },
     {
       "id": "uil:liberty-hill",
@@ -24196,7 +24135,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/5AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/liberty-hill",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 31
     },
     {
       "id": "uil:lindale",
@@ -24210,7 +24149,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/4AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/lindale",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 31
     },
     {
       "id": "uil:linden-kildare",
@@ -24224,7 +24163,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/2AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/linden-kildare",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 31
     },
     {
       "id": "uil:lindsay",
@@ -24238,7 +24177,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/2AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/lindsay",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 31
     },
     {
       "id": "uil:lingleville",
@@ -24252,7 +24191,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/1AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/lingleville",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 31
     },
     {
       "id": "uil:little-elm",
@@ -24266,7 +24205,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/6ABBFB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/little-elm",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 31
     },
     {
       "id": "uil:little-river-academy",
@@ -24280,7 +24219,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/3AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/little-river-academy",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 31
     },
     {
       "id": "uil:littlefield",
@@ -24294,7 +24233,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/3AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/littlefield",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 31
     },
     {
       "id": "uil:livingston",
@@ -24308,7 +24247,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/4AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/livingston",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 31
     },
     {
       "id": "uil:llano",
@@ -24322,7 +24261,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/3AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/llano",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 31
     },
     {
       "id": "uil:lockhart",
@@ -24336,7 +24275,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/5AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/lockhart",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 31
     },
     {
       "id": "uil:lockney",
@@ -24350,7 +24289,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/2AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/lockney",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 31
     },
     {
       "id": "uil:lohn",
@@ -24364,7 +24303,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/1AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/lohn",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 31
     },
     {
       "id": "uil:lometa",
@@ -24378,7 +24317,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/1AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/lometa",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 31
     },
     {
       "id": "uil:lone-oak",
@@ -24392,7 +24331,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/3AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/lone-oak",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 31
     },
     {
       "id": "uil:longview",
@@ -24406,7 +24345,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/6ABBFB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/longview",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 31
     },
     {
       "id": "uil:longview-pine-tree",
@@ -24420,7 +24359,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/4AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/longview-pine-tree",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 31
     },
     {
       "id": "uil:longview-spring-hill",

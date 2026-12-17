@@ -1,3 +1,4 @@
+import {batch031PreAssignmentView} from '../ci/football-b031-preassignment.mjs';
 import {isBatch030Assigned,certifiedBatch030} from '../ci/football-b030-intake.mjs';
 import {isBatch028Assigned,isBatch028SourceImplemented,certifiedBatch028,isBatch029Assigned,certifiedBatch029} from '../ci/football-b028-source-state.mjs';
 import {isBatch027Assigned,isBatch027SourceImplemented,certifiedBatch027} from '../ci/football-b027-source-state.mjs';
@@ -2769,7 +2770,8 @@ for (const cohort of ['first','second','third','fourth','fifth']) {
 // VERIFIED and each assigned future school remains NOT_REVIEWED until
 // original primary-source editorial and protected release are complete.
 {
-  const r=batch009Certification;
+  const r=batch031PreAssignmentView(batch009Certification);
+  if(batch009Certification.batch.number===31 && r===batch009Certification) errors.push('Batch031 requires exact canonical intake and pinned protected Batch030 certificate');
   if(r.batch.number===11){
     const expected=[
       'colorado-city-colorado','columbus','comal-canyon','comal-canyon-lake',
