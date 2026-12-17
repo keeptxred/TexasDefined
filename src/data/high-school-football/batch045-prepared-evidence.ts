@@ -472,5 +472,46 @@ export const BATCH045_CAMPUS_COUNTY_EVIDENCE = [
     "nces": "483879004426",
     "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=483879004426",
     "addressSource": "https://sbhs.sbcisd.net/contact-us"
+  },
+  {
+    "slug": "san-diego",
+    "county": "duval",
+    "address": "235 S Hwy 359, San Diego, TX 78384",
+    "nces": "483882004430",
+    "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=483882004430",
+    "addressSource": "https://sdhs.sdisd.us/"
+  },
+  {
+    "slug": "san-elizario",
+    "county": "el-paso",
+    "address": "13981 Socorro Rd, San Elizario, TX 79849",
+    "nces": "483885004433",
+    "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=483885004433&Miles=10&Search=1&Zip=79838",
+    "addressSource": "https://sehs.seisd.net/contact-us"
+  },
+  {
+    "slug": "san-marcos",
+    "county": "hays",
+    "address": "2601 Rattler Rd, San Marcos, TX 78666",
+    "nces": "483897004452",
+    "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=483897004452&Miles=20&SchoolPageNum=2&Search=1&Zip=78676",
+    "addressSource": "https://smhs.smcisd.net/contact-us"
+  },
+  {
+    "slug": "san-perlita",
+    "county": "willacy",
+    "address": "22987 Trojan Dr, San Perlita, TX 78590",
+    "nces": "483900007484",
+    "source": "https://www.tdlr.texas.gov/TABS/Projects/TABS2025026214",
+    "addressSource": "https://www.spisd.org/29730_1",
+    "evidenceHold": "CURRENT_VARSITY_PARTICIPATION_UNVERIFIED"
+  },
+  {
+    "slug": "san-saba",
+    "county": "san-saba",
+    "address": "808 W Wallace, San Saba, TX 76877",
+    "nces": "483903004457",
+    "source": "https://nces.ed.gov/globallocator/index.asp?CS=FFE8C0A8&School=1&itemname=South&miles=20&search=1&sortby=name&zipcode=Res%2B%2B",
+    "addressSource": "https://www.san-saba.net/apps/pages/index.jsp?pREC_ID=958018&type=d&uREC_ID=444396"
   }
 ] as const;

@@ -118,5 +118,45 @@ export const BATCH045_CAMPUS_IDENTITY_CANDIDATES = [
     "identitySource": "https://www.sbcisd.net/p/~board/district-news/post/2026-2027-football-schedule",
     "mascot": "Greyhounds",
     "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "san-diego",
+    "campusId": "483882004430",
+    "schoolName": "San Diego High School",
+    "identitySource": "https://www.sdisd.us/o/sdhs/live_feeds/12572058",
+    "mascot": "Vaqueros",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "san-elizario",
+    "campusId": "483885004433",
+    "schoolName": "San Elizario High School",
+    "identitySource": "https://fan.hudl.com/usa/tx/san-elizario/organization/7768/san-elizario-high-school/team/19069/boys-varsity-football/",
+    "mascot": "Eagles",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "san-marcos",
+    "campusId": "483897004452",
+    "schoolName": "San Marcos High School",
+    "identitySource": "https://www.smcisd.net/hidden-resources/district-news/~board/aasmnews/post/de-zavala-classrooms-in-action",
+    "mascot": "Rattlers",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "san-perlita",
+    "campusId": "483900007484",
+    "schoolName": "San Perlita High School",
+    "identitySource": "https://www.spisd.org/",
+    "mascot": "Trojans",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "san-saba",
+    "campusId": "483903004457",
+    "schoolName": "San Saba High School",
+    "identitySource": "https://fan.hudl.com/usa/tx/san-saba/organization/7151/san-saba-high-school/team/17882/boys-varsity-football",
+    "mascot": "Armadillos",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
   }
 ] as const;

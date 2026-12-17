@@ -7,7 +7,8 @@ import {BATCH045_AUTHORITY_FIRST_FIVE} from '../../src/data/high-school-football
 import {BATCH045_CAMPUS_IDENTITY_CANDIDATES as identities} from '../../src/data/high-school-football/batch045-campus-identity-candidates.ts';
 import {BATCH045_AUTHORITY_SECOND_FIVE} from '../../src/data/high-school-football/batch045-authority-second-five.ts';
 import {BATCH045_AUTHORITY_THIRD_FIVE} from '../../src/data/high-school-football/batch045-authority-third-five.ts';
-const groups=[BATCH045_AUTHORITY_FIRST_FIVE, BATCH045_AUTHORITY_SECOND_FIVE, BATCH045_AUTHORITY_THIRD_FIVE];
+import {BATCH045_AUTHORITY_FOURTH_FIVE} from '../../src/data/high-school-football/batch045-authority-fourth-five.ts';
+const groups=[BATCH045_AUTHORITY_FIRST_FIVE, BATCH045_AUTHORITY_SECOND_FIVE, BATCH045_AUTHORITY_THIRD_FIVE, BATCH045_AUTHORITY_FOURTH_FIVE];
 const actual=Object.values(Object.assign({},...groups));
 const reg=JSON.parse(fs.readFileSync(new URL('../../docs/football-authority/REGISTRY.json',import.meta.url),'utf8'));
 test('B045 exact 25 prior-unreviewed canonicals and physical campus county evidence',()=>{
@@ -30,7 +31,7 @@ test('B045 exact 25 prior-unreviewed canonicals and physical campus county evide
 });
 test('B045 prepared slices retain exact depth, provenance and no guessed game claims',()=>{
  const ids=actual.map(x=>x.slug),words=[],q=[],a=[],w=[];
- assert.deepEqual(ids,roster.slice(0,groups.length*5).map(r=>r.slug));
+ assert.deepEqual(ids,roster.slice(0,groups.length*5).filter(r=>!county.find(c=>c.slug===r.slug)?.evidenceHold).map(r=>r.slug));
  for (const x of actual) {
    const r=roster.find(s=>s.slug===x.slug);
    for(const f of ['association','classification','division','district','format']) assert.equal(x[f],r[f],x.slug);
@@ -71,3 +72,5 @@ test('B045 current exact Southwest Legacy physical campus is not the shared fede
 test('B045 verifies independent Southwest campus and exact Edgewood Memorial football division',()=>{assert.equal(actual.find(x=>x.slug==='san-antonio-memorial').division,2);const d=county.find(x=>x.slug==='san-antonio-southwest');assert.match(d.address,/11960 Dragon/);assert.notEqual(d.address,county.find(x=>x.slug==='san-antonio-legacy').address);assert.notEqual(d.nces,county.find(x=>x.slug==='san-antonio-legacy').nces);});
 
 test('B045 current San Antonio YMLA varsity record and Gabriel campus are independently evidenced',()=>{const l=actual.find(x=>x.slug==='san-antonio-young-mens-leadership');assert.equal(l.district,15);assert.ok(l.milestones.some(m=>m.date==='2026-08-31'&&m.sourceUrl.endsWith('12971033')));assert.match(county.find(x=>x.slug===l.slug).address,/415 Gabriel/);});
+
+test('B045 San Perlita stays parked despite alignment and a separately described flag activity',()=>{const l=county.find(x=>x.slug==='san-perlita');assert.equal(l.evidenceHold,'CURRENT_VARSITY_PARTICIPATION_UNVERIFIED');assert.ok(!actual.some(x=>x.slug===l.slug));assert.equal(roster.find(x=>x.slug===l.slug).district,16);assert.equal(identities.find(x=>x.slug===l.slug).mascot,'Trojans');});

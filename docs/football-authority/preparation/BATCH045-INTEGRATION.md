@@ -2,7 +2,7 @@
 
 Exact working reservation: [#8218](https://github.com/keeptxred/TexasDefined/issues/8218#issuecomment-7822357577). Base `ccb38b2352ff5db06cf934e6553ed36edf4869ba`, protected registry blob `8177ba6396f9e913befb6da24d40e9da3a682f2c`. No shared registry, routes, watches, PR, or production changes.
 
-Schools 1–15 have researched drafts; 16–25 remain.
+Schools 1–20 have researched drafts; 21–25 remain.
 
 - Southwest Legacy High School Titans (official 2026–28 UIL 6A District 30) are distinct from NEISD LEE (Volunteers, 6A D28) and the Southwest High School Dragons separately listed in 6A D30. Additive evidence candidate only; registry row remains NON_UIL_UNVERIFIED pending separate integration review.
 - Do not merge the Harlandale ISD varsity Frontier Bowl with the separately dated Special Olympics flag football event.
@@ -11,3 +11,5 @@ Schools 1–15 have researched drafts; 16–25 remain.
 - Schools 6–10: Edgewood Memorial (4A DII 15, not Kennedy), NEISD Reagan and Roosevelt, Southside ISD Cardinals and Southwest ISD Southwest Dragons.
 
 - Schools 11–15: Judson Veterans Memorial, Judson Wagner, SAISD San Antonio YMLA exact active 2026 varsity, San Augustine and San Benito. No shared or inferred venue.
+
+- Schools 16–20: San Diego, San Elizario, San Marcos, San Saba profiles; San Perlita holds reserve position without profile. State alignment confirms a 1A DII District 16 listing but district’s official athletics sources lack affirmative current high-school varsity tackle football fixture/roster; an official flag-football item does not meet that bar. County and school mascot independently evidenced. Release only with affirmative 2026 school/team or official opponent varsity event.
