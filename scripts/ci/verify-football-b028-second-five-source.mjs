@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
+import {validateLedger} from '../data/check-football-authority-official-sources.mjs';
 import {isBatch028Assigned,batch028PreAssignmentView,B028_SLUGS} from './football-b028-source-state.mjs';
 import {certifiedBatch027} from './football-b027-source-state.mjs';
 const read=p=>readFileSync(new URL('../../'+p,import.meta.url),'utf8');
@@ -20,6 +21,7 @@ assert.notEqual(profiles.kenedy.campus.address,profiles.kenedy.venue.address);
 assert.ok(!profiles.kennedale.coach&&!profiles.kerens.coach,'Do not turn an AD or historical title into a current first-party coach claim');
 assert.match(profiles.kerens.venue.name,/Godley/);
 const paragraphs=[],questions=[];const watch=JSON.parse(read('docs/football-authority/official-source-watch.json'));
+validateLedger(watch,reg,'2026-12-17');
 for(const slug of slugs){const p=profiles[slug];assert.equal(p.overview.length,5);assert.equal(p.faq.length,6);assert.ok(p.milestones.length>=3&&!p.photo&&!p.season);assert.ok(JSON.stringify(p).replace(/https?:\/\/[^"]+/g,'').match(/[A-Za-zÀ-ÿ0-9’-]+/g).length>=460);paragraphs.push(...p.overview);questions.push(...p.faq.map(x=>x.question));const rows=watch.sources.filter(x=>x.slug===slug);assert.equal(rows.length,1);assert.equal(rows[0].url,p.schedule.sourceUrl);assert.match(p.schedule.sourceUrl,/^https:\/\//);assert.ok(read('docs/football-authority/schools/'+slug+'.md').includes('NOT production certified'));assert.ok(read('src/data/high-school-football/school-identities.ts').includes("slug: '"+slug+"'"));}
 assert.equal(new Set(paragraphs).size,25);assert.equal(new Set(questions).size,30);
 const server=read('src/data/high-school-football/football-program-profile.server.ts');assert.ok(server.includes('getBatch028SecondFiveEditorial(canonicalSlug)')&&server.includes('getBatch028SecondFiveEditorial(legacy.featured.slug)'));
