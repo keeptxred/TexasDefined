@@ -39,7 +39,7 @@ const areas = [
     summary: "Sandstone climbing at Penitentiary Hollow with formal registration requirements at park headquarters.",
     details: [
       "Lake Mineral Wells gives North Texas a public natural-rock option at Penitentiary Hollow. TPWD identifies the area as one of the relatively few natural climbing venues in North Texas and publishes a route map for the rock formations.",
-      "Registration is not optional: TPWD says individuals and groups must register at park headquarters and complete the required waiver before climbing or rappelling. Bouldering, free climbing and soloing are prohibited here, so this is NOT a destination for unroped bouldering. TPWD requires a parent or guardian present, or written parental permission, for participants younger than 17; registered groups require an approved guide. The climbing area closes at sundown and during wet conditions, and climbing north of the creek is forbidden. Use the designated bolted anchors, never the scenic-overlook structures; do not install hardware. The park publishes separate notices about rock-area closures; check those notices and confirm with staff at (940) 328-1171 before travel.",
+      "Registration is not optional: TPWD says individuals and groups must register at park headquarters and complete the required waiver before climbing or rappelling. Bouldering, free climbing and soloing are prohibited here, so this is NOT a destination for unroped bouldering. TPWD requires a parent or guardian present, or written parental permission, for participants younger than 17; only TPWD-approved guide services may lead groups. The climbing area closes at sundown and during wet conditions, and climbing north of the creek is forbidden. Use the designated bolted anchors, never the scenic-overlook structures; do not install hardware. The park publishes separate notices about rock-area closures; check those notices and confirm with staff at (940) 328-1171 before travel.",
     ],
   },
   {
@@ -74,7 +74,7 @@ const approachCards = [
   {
     area: "Lake Mineral Wells · Penitentiary Hollow",
     arrival: "Enter Lake Mineral Wells State Park, register at headquarters and use the Penitentiary Hollow designated parking/picnic area. The official rock-area map shows access from the parking lot via the stairway.",
-    action: "Complete the climbing waiver and any applicable minor consent; verify the rock area and approved-group guide requirements before carrying gear downhill.",
+    action: "Complete the climbing waiver and any applicable minor consent; verify rock-area access and TPWD’s requirements for guided groups before carrying gear downhill.",
     map: "https://tpwd.texas.gov/state-parks/lake-mineral-wells/rock-climbing",
     closed: "https://tpwd.texas.gov/state-parks/park-information/notices/lmw-trails-update",
     note: "Accessible picnic pads and parking do NOT mean the sandstone climbing routes or stairway descent are wheelchair accessible. Roped climbing only; no bouldering or soloing."
