@@ -39,8 +39,10 @@
       "schoolSource": "https://loraine.esc14.net/",
       "mascot": null,
       "mascotSource": null,
-      "evidence": "Public secondary evidence says Bulldogs, but no direct first-party naming document was independently verified; do not activate mascot or certify identity completion.",
-      "status": "PRIMARY_MASCOT_UNRESOLVED"
+      "evidence": "Loraine’s superintendent used Bulldogs in a signed 2012 letter archived by Texas Tech. Current secondary listings corroborate it, but no direct contemporary school/district naming source was verified: require current first-party corroboration before activation.",
+      "status": "PRIMARY_MASCOT_UNRESOLVED",
+      "historicalMascot": "Bulldogs",
+      "historicalMascotSource": "https://newspapers.swco.ttu.edu/bitstreams/9481dd84-db08-491d-b58b-c3e0ba8e95f1/download#page=20"
     },
     {
       "slug": "lorena",
