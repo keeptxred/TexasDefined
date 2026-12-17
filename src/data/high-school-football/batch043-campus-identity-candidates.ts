@@ -38,5 +38,45 @@ export const BATCH043_CAMPUS_IDENTITY_CANDIDATES = [
     "identitySource": "https://rhs.romaisd.com/clubs-and-athletics/gladiator-football",
     "mascot": "Gladiators",
     "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "ropes",
+    "campusId": "483783004235",
+    "schoolName": "Ropes School",
+    "identitySource": "https://www.ropesisd.us/athletics/football",
+    "mascot": "Eagles",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "roscoe-collegiate",
+    "campusId": "483786004238",
+    "schoolName": "Roscoe Collegiate High School",
+    "identitySource": "https://www.roscoe.esc14.net/upload/page/0101/Official%202025-2026%20RCISD%20Elementary%20Student%20Handbook.docx.pdf#page=6",
+    "mascot": "Plowboys",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "roscoe-highland",
+    "campusId": "482319002353",
+    "schoolName": "Highland School",
+    "identitySource": "https://www.highland.esc14.net/live-feed/",
+    "mascot": "Hornets",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "rosebud-lott",
+    "campusId": "483790004242",
+    "schoolName": "Rosebud-Lott High School",
+    "identitySource": "https://www.rlisd.org/o/rlhs/article/1317738/",
+    "mascot": "Cougars",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "rosenberg-lamar-consolidated",
+    "campusId": "482658002988",
+    "schoolName": "Lamar Consolidated High School",
+    "identitySource": "https://lamarchs.lcisd.org/",
+    "mascot": "Mustangs",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
   }
 ] as const;

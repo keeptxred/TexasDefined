@@ -390,5 +390,44 @@ export const BATCH043_CAMPUS_COUNTY_EVIDENCE = [
     "nces": "483774004228",
     "source": "https://rptsvr1.tea.texas.gov/cgi/sas/broker?_debug=0&_program=perfrept.perfmast.sas&_service=marykay&ccyy=2026&id=214903001&lev=C&prgopt=reports%2Facct%2Fsummary.sas",
     "addressSource": "https://www.romaisd.com/campus-directory"
+  },
+  {
+    "slug": "ropes",
+    "county": "hockley",
+    "address": "304 RANCH RD",
+    "nces": "483783004235",
+    "source": "https://rptsvr1.tea.texas.gov/cgi/sas/broker?_debug=0&_program=perfrept.perfmast.sas&_service=marykay&ccyy=2026&id=110905001&lev=C&prgopt=reports%2Facct%2Fsummary.sas",
+    "addressSource": "https://www.ropesisd.us/contact-us"
+  },
+  {
+    "slug": "roscoe-collegiate",
+    "county": "nolan",
+    "address": "1101 W 7TH ST",
+    "nces": "483786004238",
+    "source": "https://rptsvr1.tea.texas.gov/cgi/sas/broker?_debug=0&_program=perfrept.perfmast.sas&_service=marykay&ccyy=2026&id=177901001&lev=C&prgopt=reports%2Facct%2Fsummary.sas",
+    "addressSource": "https://www.roscoe.esc14.net/page/open/999/0/Roscoe%20ISD%2025-26%20MOU%20-%20unsigned.pdf#page=1"
+  },
+  {
+    "slug": "roscoe-highland",
+    "county": "nolan",
+    "address": "6625 FM 608",
+    "nces": "482319002353",
+    "source": "https://rptsvr1.tea.texas.gov/cgi/sas/broker?_debug=0&_program=perfrept.perfmast.sas&_service=marykay&ccyy=2026&id=177905001&lev=C&prgopt=reports%2Facct%2Fschool_improvement.sas",
+    "addressSource": "https://www.highland.esc14.net/o/hisd/page/athletics"
+  },
+  {
+    "slug": "rosebud-lott",
+    "county": "falls",
+    "address": "1789 US HWY 77",
+    "nces": "483790004242",
+    "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?DistrictType=1&DistrictType=2&DistrictType=3&DistrictType=4&DistrictType=5&DistrictType=6&DistrictType=7&ID=483790004242&Miles=20&NumOfSchoolsRange=more&NumOfStudentsRange=more&Search=1&Zip=76656"
+  },
+  {
+    "slug": "rosenberg-lamar-consolidated",
+    "county": "fort-bend",
+    "address": "4606 MUSTANG AVE",
+    "nces": "482658002988",
+    "source": "https://rptsvr1.tea.texas.gov/cgi/sas/broker?_debug=0&_program=perfrept.perfmast.sas&_service=marykay&ccyy=2026&dds_report=D5&id=079901001&lev=C&prgopt=reports%2Facct%2Fsummary.sas",
+    "addressSource": "https://lamarchs.lcisd.org/"
   }
 ] as const;
