@@ -6,7 +6,8 @@ import {BATCH044_AUTHORITY_FIRST_FIVE} from '../../src/data/high-school-football
 
 import {BATCH044_CAMPUS_IDENTITY_CANDIDATES as identities} from '../../src/data/high-school-football/batch044-campus-identity-candidates.ts';
 import {BATCH044_AUTHORITY_SECOND_FIVE} from '../../src/data/high-school-football/batch044-authority-second-five.ts';
-const groups=[BATCH044_AUTHORITY_FIRST_FIVE, BATCH044_AUTHORITY_SECOND_FIVE];
+import {BATCH044_AUTHORITY_THIRD_FIVE} from '../../src/data/high-school-football/batch044-authority-third-five.ts';
+const groups=[BATCH044_AUTHORITY_FIRST_FIVE, BATCH044_AUTHORITY_SECOND_FIVE, BATCH044_AUTHORITY_THIRD_FIVE];
 const actual=Object.values(Object.assign({},...groups));
 const reg=JSON.parse(fs.readFileSync(new URL('../../docs/football-authority/REGISTRY.json',import.meta.url),'utf8'));
 test('B044 exact 25 prior-unreviewed canonicals and physical campus county evidence',()=>{
@@ -67,3 +68,5 @@ test('B044 every reserved canonical has one exact official identity candidate',(
 });
 
 test('B044 private football records do not inherit or overwrite UIL registry placement',()=>{const p=actual.find(x=>x.slug==='san-antonio-antonian');assert.equal(p.association,'NON_UIL_UNVERIFIED');assert.equal(p.verifiedFootballAssociation.name,'TAPPS');assert.equal(p.verifiedFootballAssociation.currentDivision,null);assert.ok(p.sources.includes(p.verifiedFootballAssociation.source));assert.equal(actual.find(x=>x.slug==='san-angelo-texas-leadership').association,'UIL');});
+
+test('B044 current dated UIL placement beats stale Churchill campus text and preserves exact private IDs',()=>{assert.equal(actual.find(x=>x.slug==='san-antonio-churchill').district,28);assert.deepEqual(county.slice(11,13).map(x=>x.nces),['A1503654','A0109455']);for(const slug of ['san-antonio-central-catholic','san-antonio-christian']){const p=actual.find(x=>x.slug===slug);assert.equal(p.association,'NON_UIL_UNVERIFIED');assert.equal(p.verifiedFootballAssociation.name,'TAPPS');assert.equal(p.verifiedFootballAssociation.currentDistrict,null);assert.ok(p.sources.includes(p.verifiedFootballAssociation.source));}});

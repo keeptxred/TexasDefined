@@ -78,5 +78,45 @@ export const BATCH044_CAMPUS_IDENTITY_CANDIDATES = [
     "identitySource": "https://schools.saisd.net/article/3109472",
     "mascot": "Eagles",
     "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "san-antonio-burbank",
+    "campusId": "483873004330",
+    "schoolName": "Luther Burbank High School",
+    "identitySource": "https://www.saisd.net/article/2202399",
+    "mascot": "Bulldogs",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "san-antonio-central-catholic",
+    "campusId": "A1503654",
+    "schoolName": "Central Catholic High School – San Antonio",
+    "identitySource": "https://www.cchs-satx.org/apps/pages/athletics_social_media",
+    "mascot": "Buttons",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "san-antonio-christian",
+    "campusId": "A0109455",
+    "schoolName": "San Antonio Christian School",
+    "identitySource": "https://www.sachristian.org/athletics/",
+    "mascot": "Lions",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "san-antonio-churchill",
+    "campusId": "483294003630",
+    "schoolName": "Winston Churchill High School",
+    "identitySource": "https://churchill.neisd.net/Discover-Our-Campus/About-Us/Our-Campus/",
+    "mascot": "Chargers",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "san-antonio-cole",
+    "campusId": "482016001965",
+    "schoolName": "Robert G. Cole Middle/High School",
+    "identitySource": "https://fan.hudl.com/usa/tx/san-antonio/organization/16225/cole-high-school",
+    "mascot": "Cougars",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
   }
 ] as const;

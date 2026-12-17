@@ -427,5 +427,42 @@ export const BATCH044_CAMPUS_COUNTY_EVIDENCE = [
     "address": "400 EAGLELAND DR",
     "nces": "483873004407",
     "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?DistrictType=1&DistrictType=2&DistrictType=3&DistrictType=4&DistrictType=5&DistrictType=6&DistrictType=7&ID=483873004407&Miles=20&NumOfSchoolsRange=more&NumOfStudentsRange=more&Search=1&Zip=78204"
+  },
+  {
+    "slug": "san-antonio-burbank",
+    "county": "bexar",
+    "address": "1002 EDWARDS ST",
+    "nces": "483873004330",
+    "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=483873004330&Miles=10&SchoolPageNum=6&Search=1&Zip=78220"
+  },
+  {
+    "slug": "san-antonio-central-catholic",
+    "county": "bexar",
+    "address": "1403 N SAINT MARYS ST",
+    "nces": "A1503654",
+    "source": "https://nces.ed.gov/surveys/pss/privateschoolsearch/school_detail.asp?HiGrade=-1&ID=A1503654&IncGrade=-1&LoGrade=-1&NumOfStudentsRange=more&SchoolName=hs&SchoolPageNum=13&Search=1"
+  },
+  {
+    "slug": "san-antonio-christian",
+    "county": "bexar",
+    "address": "19202 REDLAND RD",
+    "nces": "A0109455",
+    "source": "https://nces.ed.gov/surveys/pss/privateschoolsearch/school_detail.asp?ID=A0109455"
+  },
+  {
+    "slug": "san-antonio-churchill",
+    "county": "bexar",
+    "address": "12049 BLANCO RD",
+    "nces": "483294003630",
+    "source": "https://rptsvr1.tea.texas.gov/cgi/sas/broker?_debug=0&_program=perfrept.perfmast.sas&_service=marykay&ccyy=2026&id=015910003&lev=C&prgopt=reports%2Facct%2Fcomparison_group.sas",
+    "addressSource": "https://churchill.neisd.net/contact-us"
+  },
+  {
+    "slug": "san-antonio-cole",
+    "county": "bexar",
+    "address": "4001 WINANS RD",
+    "nces": "482016001965",
+    "source": "https://rptsvr1.tea.texas.gov/cgi/sas/broker?_debug=0&_program=perfrept.perfmast.sas&_service=marykay&ccyy=2026&id=015914&lev=D&prgopt=reports%2Facct%2Fca.sas",
+    "addressSource": "https://rgcole.fshisd.net/"
   }
 ] as const;
