@@ -1,3 +1,51 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { registerHooks } from 'node:module';
+
+// Use the same merged, source-backed regular-season fixtures as the route. The
+// app bundler resolves these local imports; the standalone Node smoke does not.
+const footballDirectory = new URL('../../src/data/high-school-football/', import.meta.url).href;
+const snapshotUrl = new URL('football-matchups.snapshot.json', footballDirectory).href;
+const footballHooks = registerHooks({
+  resolve(specifier, context, nextResolve) {
+    if (context.parentURL?.startsWith(footballDirectory) && /^\.\/[\w-]+$/.test(specifier)) {
+      return nextResolve(specifier + '.ts', context);
+    }
+    return nextResolve(specifier, context);
+  },
+  load(url, context, nextLoad) {
+    if (url === snapshotUrl) return {
+      format: 'module', shortCircuit: true,
+      source: 'export default ' + JSON.stringify(JSON.parse(readFileSync(new URL(url), 'utf8'))),
+    };
+    return nextLoad(url, context);
+  },
+});
+const { getDistrictFootballGames } = await import('../../src/data/high-school-football/football-district-game-week.ts')
+  .finally(() => footballHooks.deregister());
+
+function katyScheduleMarkers(games, todayTexas) {
+  const scheduled = games.filter(game => game.status === 'scheduled');
+  return [
+    ...(scheduled.some(game => game.date >= todayTexas) ? ['data-status="schedule-only"', 'Result not verified'] : []),
+    ...(scheduled.some(game => game.date < todayTexas) ? ['data-football-district-overdue-results', 'result not yet verified'] : []),
+  ];
+}
+
+if (process.argv.includes('--self-test')) {
+  const today = '2026-10-01';
+  assert.deepEqual(katyScheduleMarkers([{ date: today, status: 'final' }], today), []);
+  assert.deepEqual(katyScheduleMarkers([{ date: today, status: 'scheduled' }], today), ['data-status="schedule-only"', 'Result not verified']);
+  assert.deepEqual(katyScheduleMarkers([{ date: '2026-09-30', status: 'scheduled' }], today), ['data-football-district-overdue-results', 'result not yet verified']);
+  assert.ok(getDistrictFootballGames('6a-district-22', '6A', 22).some(game => game.status === 'final'));
+  console.log('Katy schedule freshness self-test passed');
+  process.exit(0);
+}
+
+const dateParts = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Chicago', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(new Date());
+const todayTexas = ['year', 'month', 'day'].map(type => dateParts.find(part => part.type === type).value).join('-');
+const katyGames = getDistrictFootballGames('6a-district-22', '6A', 22);
+
 const pages = [
   {
     label: 'Beaumont public Mardi Gras historical parade photograph',
@@ -159,7 +207,7 @@ const pages = [
       'District records from reported games',
       'not UIL-certified standings',
       'Reported final scores',
-      'Scheduled / result awaiting verification',
+      ...katyScheduleMarkers(katyGames, todayTexas),
       'MaxPreps reported final',
       'UIL alignment source',
       'Katy Tompkins',
