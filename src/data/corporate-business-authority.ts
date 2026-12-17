@@ -46,7 +46,7 @@ export const BUSINESS_SITE_SELECTION: Readonly<Partial<Record<string, SectorPlan
       { title: "Port, rail or cross-border-dependent operations", evidence: "Identify the actual transfer facilities, intermodal access, handling arrangements and any agency requirements for the commodity being moved. Verify present-day routes and facility access; planned network improvements should be modeled as a separate future scenario." },
     ],
     decision: "Use the TxDOT statewide freight plan as context for infrastructure priorities, not a promise that a project is completed. A comparison is ready for executive review only when a proposed site has lane-specific carrier evidence, practical loading access and a workable disruption alternative.",
-    sources: [freight, permits],
+    sources: [freight, { label: "TxDOT truck route and lane guidance", url: "https://www.txdot.gov/manuals/trf/smk/regulatory_signs/truck_routes-i1008510.html" }, permits],
   },
   "technology-semiconductors": {
     title: "What should semiconductor and technology companies verify before relocating to Texas?",
@@ -66,7 +66,7 @@ export const BUSINESS_SITE_SELECTION: Readonly<Partial<Record<string, SectorPlan
       { title: "Repair, testing or regulated manufacturing", evidence: "Confirm the facility and activity requirements with the responsible authorities and contractual counterparts before budgeting a launch. Export classification is activity- and item-specific; the U.S. Bureau of Industry and Security explains the classification starting point, which is different from a customs tariff classification." },
     ],
     decision: "Require a responsible compliance owner to sign off on activity, site authorization and applicable export or contractual obligations. The regional aerospace cluster is a research lead, not proof that a particular business or location is authorized.",
-    sources: [{ label: "U.S. BIS export classification guidance", url: "https://www.bis.gov/licensing/classify-your-item" }, permits],
+    sources: [{ label: "U.S. BIS export classification guidance", url: "https://www.bis.gov/licensing/classify-your-item" }, { label: "FAA repair station certification resources", url: "https://www.faa.gov/aircraft/repair" }, permits],
   },
   "hospitality-tourism-culture": {
     title: "What should hospitality and corporate-event operators compare before choosing a Texas location?",
@@ -102,11 +102,18 @@ export const BUSINESS_STARTUP_PLANNING_SOURCES = [
   permits,
   licensing,
   { label: "Texas Comptroller — sales tax permits", url: "https://comptroller.texas.gov/taxes/permit/" },
+  { label: "Texas SOS Form 205 instructions and fee", url: "https://www.sos.texas.gov/business/form-205-instructions" },
+  { label: "Texas SOS business startup guidance", url: "https://www.sos.texas.gov/business/start-a-texas-business" },
+  { label: "Texas Comptroller franchise tax thresholds", url: "https://comptroller.texas.gov/taxes/franchise/" },
+  { label: "FinCEN beneficial ownership reporting", url: "https://www.fincen.gov/boi" },
+  { label: "IRS employer identification number", url: "https://www.irs.gov/businesses/small-businesses-self-employed/get-an-employer-identification-number" },
+  { label: "TWC new-hire reporting laws", url: "https://efte.twc.texas.gov/new_hire_reporting_laws.html" },
 ] as const;
 
 export const BUSINESS_RELOCATION_PLANNING_SOURCES = [
   { label: "Texas Governor — moving a business to Texas", url: "https://gov.texas.gov/business/page/moving-business-to-texas" },
   { label: "Texas economic development incentives", url: "https://gov.texas.gov/business/page/incentives" },
+  { label: "IRS Publication 15-B employer guidance", url: "https://www.irs.gov/publications/p15b" },
   permits,
 ] as const;
 

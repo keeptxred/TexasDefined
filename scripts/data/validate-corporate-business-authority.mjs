@@ -36,7 +36,7 @@ for (const [slug, guide] of Object.entries(BUSINESS_SITE_SELECTION)) {
   assert.equal(guide.scenarios.length, 2);
   for (const scenario of guide.scenarios) assert(scenario.evidence.length >= 180);
   assert(guide.decision.length >= 150);
-  assert(guide.sources.length >= 2);
+  assert(guide.sources.length >= 3);
 }
 assert(detail.includes("BUSINESS_SITE_SELECTION[industry.slug]"));
 assert(detail.includes("planning.sources.map"));
@@ -46,6 +46,8 @@ assert(event.includes("not venue prices") && event.includes("not to estimate wha
 assert(event.includes("No") || event.includes("does not hold bookings"));
 assert(event.includes("construction-phase changes"));
 assert(event.includes("<th scope=\"col\"") && event.includes("<th scope=\"row\""));
+assert(!startup.includes("www.sos.state.tx.us"), "Legacy SOS migration redirect is not an official instructions page");
+assert(startup.includes("https://www.sos.texas.gov/business/form-205-instructions"));
 assert(startup.includes("Home-based consulting business") && startup.includes("Retail storefront") && startup.includes("Food-service operation"));
 assert(article.includes("Illustrative arithmetic, not Texas market pricing"));
 for (const source of BUSINESS_RELOCATION_PLANNING_SOURCES) assert(article.includes(source.url));
