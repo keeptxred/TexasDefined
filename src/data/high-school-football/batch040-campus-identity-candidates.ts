@@ -158,5 +158,45 @@ export const BATCH040_CAMPUS_IDENTITY_CANDIDATES = [
     "identitySource": "https://pnghs.pngisd.org/student-life/athletics/indian-athletics",
     "mascot": "Indians",
     "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "post",
+    "campusId": "483549004026",
+    "schoolName": "Post High School",
+    "identitySource": "https://www.postisd.net/140575_2",
+    "mascot": "Antelopes",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "poteet",
+    "campusId": "483552004029",
+    "schoolName": "Poteet High School (Atascosa)",
+    "identitySource": "https://www.poteetisd.org/about/superintendent",
+    "mascot": "Aggies",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "poth",
+    "campusId": "483555004032",
+    "schoolName": "Poth High School",
+    "identitySource": "https://resources.finalsite.net/images/v1783626883/pothisdus/p0z63w9nkraqpw76qdt0/2026-2027PothFootballSchedules.pdf",
+    "mascot": "Pirates",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "pottsboro",
+    "campusId": "483558004036",
+    "schoolName": "Pottsboro High School",
+    "identitySource": "https://www.pottsboroisd.org/_files/ugd/689986_bcca78b538614a09ad45270adb223245.pdf#page=1",
+    "mascot": "Cardinals",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "prairie-lea",
+    "campusId": "483570023120",
+    "schoolName": "Prairie Lea High School",
+    "identitySource": "https://www.plisd.net/page/about-prairie-lea-isd/",
+    "mascot": "Indians",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
   }
 ] as const;
