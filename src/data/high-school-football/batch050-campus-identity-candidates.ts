@@ -78,5 +78,46 @@ export const BATCH050_CAMPUS_IDENTITY_CANDIDATES = [
     "mascot": "Panthers",
     "identitySource": "https://www.pcreek.net/en-US/football-7219de03",
     "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "valley-mills",
+    "campusId": "484376004977",
+    "schoolName": "Valley Mills High School",
+    "mascot": "Eagles",
+    "identitySource": "https://www.vmisd.net/page/athletics-home",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "valley-view",
+    "campusId": "484386004980",
+    "schoolName": "Valley View High School",
+    "mascot": "Eagles",
+    "identitySource": "https://www.vvisd.net/9238_4",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "van",
+    "campusId": "484392004985",
+    "schoolName": "Van High School",
+    "mascot": "Vandals",
+    "identitySource": "https://www.vanisd.org/o/athletics/live-feed",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "van-alstyne",
+    "campusId": "484389004982",
+    "schoolName": "Van Alstyne High School",
+    "mascot": "Panthers",
+    "identitySource": "https://www.vanalstyneisd.org/apps/news/article/2260754?categoryId=6123",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "van-horn",
+    "campusId": "481599001171",
+    "schoolName": "Van Horn School",
+    "mascot": null,
+    "identitySource": "https://www.ccaisd.net/",
+    "mascotEvidence": "HOLD_PENDING_OFFICIAL_NAME",
+    "note": "No primary exact written mascot source yet."
   }
 ] as const;

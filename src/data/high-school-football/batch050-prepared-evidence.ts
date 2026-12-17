@@ -430,5 +430,46 @@ export const BATCH050_CAMPUS_COUNTY_EVIDENCE = [
     "nces": "480000706343",
     "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=480000706343",
     "addressSource": "https://www.pcreek.net/en-US/about-us-af23aad3"
+  },
+  {
+    "slug": "valley-mills",
+    "county": "mclennan",
+    "address": "1 Eagle Way, Valley Mills, TX 76689",
+    "nces": "484376004977",
+    "source": "https://geocoding.geo.census.gov/geocoder/geographies/coordinates?x=-97.453589&y=31.645663&benchmark=Public_AR_Current&vintage=Current_Current&layers=Counties&format=json",
+    "addressSource": "https://www.vmisd.net/page/junior-senior-high-school",
+    "campusPointSource": "https://services1.arcgis.com/Ua5sjt3LWTPigjyD/ArcGIS/rest/services/Public_School_Locations_Current/FeatureServer/0/query?where=NCESSCH%3D%27484376004977%27&outFields=*&outSR=4326&f=json"
+  },
+  {
+    "slug": "valley-view",
+    "county": "cooke",
+    "address": "802 S Lee St, Valley View, TX 76272",
+    "nces": "484386004980",
+    "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=484386004980",
+    "addressSource": "https://www.vvisd.net/9230_4"
+  },
+  {
+    "slug": "van",
+    "county": "van-zandt",
+    "address": "985 N Maple St, Van, TX 75790",
+    "nces": "484392004985",
+    "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=484392004985",
+    "addressSource": "https://www.vanisd.org/o/vhs"
+  },
+  {
+    "slug": "van-alstyne",
+    "county": "grayson",
+    "address": "700 Collin McKinney Pkwy, Van Alstyne, TX 75495",
+    "nces": "484389004982",
+    "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=484389004982",
+    "addressSource": "https://hs.vanalstyneisd.org/apps/contact/"
+  },
+  {
+    "slug": "van-horn",
+    "county": "culberson",
+    "address": "200 W 7th St, Van Horn, TX 79855",
+    "nces": "481599001171",
+    "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=481599001171",
+    "addressSource": "https://www.ccaisd.net/"
   }
 ] as const;
