@@ -14,6 +14,7 @@ export function assertBatch031Identities({ batch, literal, evidence, rows, looku
     const row = lookup(p.slug);
     assert.ok(row, p.slug+' canonical identity lookup');
     for (const key of ['slug','mascot','sourceUrl','sourceLabel','verifiedAt']) assert.equal(row[key], p[key], p.slug+' '+key+' differs from independently reviewed evidence');
+    if (loadRequired) assert.ok(['direct-official-marker','preserved-runtime'].includes(p.directSourceStatus), p.slug+' exact direct mascot source confirmation pending');
     const source = new URL(row.sourceUrl);
     assert.equal(source.protocol, 'https:', p.slug+' primary HTTPS evidence');
     assert.ok(!source.username && !source.password && source.hostname.includes('.'), p.slug+' no credentialed or invalid URL');
