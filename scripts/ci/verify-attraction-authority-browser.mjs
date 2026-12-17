@@ -77,6 +77,30 @@ try {
             assert.ok(await img.evaluate(el=>el.complete && el.naturalWidth>0 && Boolean(el.alt)),name+" archival image load and accessible alt");
           }
           assert.ok(schema.some(item=>item.includes("RCA_Indian_Head_test_pattern.png") && item.includes("publicdomain/mark/1.0/")),name+" primary archival image rights");
+          // Check the exact seven source-reviewed ImageObjects, not merely a JSON substring.
+          const rightsGraph = schema.flatMap(raw => {
+            const parsed = JSON.parse(raw);
+            return Array.isArray(parsed) ? parsed : parsed["@graph"] ?? [parsed];
+          }).filter(node => node["@type"] === "ImageObject" && node["@id"]?.includes("/destination/texas-broadcast-museum-kilgore#") && /#(?:primaryimage|archive-image-\d+)$/.test(node["@id"]));
+          assert.equal(rightsGraph.length,7,name+" seven archival image metadata records");
+          const expectedRights = [
+            ["RCA_Indian_Head_test_pattern.png","Public domain in the United States; originally published without a copyright notice.","RCA"],
+            ["DuMont_Telecruiser_-_Early_TV_production_truck.jpg","Public domain in the United States; originally published without a copyright notice.","Grant Pulley and Hardware Co."],
+            ["News_Herald_building_IMG_5919.JPG","© 2012 Billy Hathorn","Billy Hathorn"],
+            ["OriginalKBTVandWFAAstationsite.jpg","© Txstateends","Txstateends"],
+            ["LCCN89714876.jpg","Public domain in the United States; no current U.S. copyright claimed.",null],
+            ["LCCN2003665156.jpg","Public domain in the United States; no current U.S. copyright claimed.",null],
+            ["Kilgore_May_2016_13_(Main_Street).jpg","© Michael Barera","Michael Barera"],
+          ];
+          for (const [filename,notice,creator] of expectedRights) {
+            const matches=rightsGraph.filter(node=>node.acquireLicensePage?.includes(filename));
+            assert.equal(matches.length,1,name+" exact source record: "+filename);
+            const node=matches[0];
+            assert.ok(node.contentUrl && node.creditText && node.license && node.acquireLicensePage,name+" image rights provenance: "+filename);
+            assert.equal(node.copyrightNotice,notice,name+" accurate copyright statement: "+filename);
+            if (creator) assert.equal(node.creator?.name,creator,name+" documented creator: "+filename);
+            else assert.equal(node.creator,undefined,name+" never fabricate unidentified photographers: "+filename);
+          }
         }
         const hero=page.locator("section img").first();
         await hero.waitFor({state:"attached",timeout:15000});
