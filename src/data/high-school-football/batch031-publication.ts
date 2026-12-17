@@ -1,3 +1,4 @@
+import { BATCH031_AUTHORITY_SECOND_FIVE } from './batch031-authority-second-five.ts';
 import { BATCH031_AUTHORITY_FIRST_FIVE } from './batch031-authority-first-five.ts';
 import { BATCH031_FIRST_FIVE } from './batch031-first-five-editorial.ts';
 import { BATCH031_SECOND_FIVE_PUBLICATION } from './batch031-second-five-publication.ts';
@@ -27,4 +28,5 @@ export const BATCH031_PUBLICATION: Readonly<Record<string, Batch031Publication>>
   ...BATCH031_FOURTH_FIVE_PUBLICATION,
   ...BATCH031_FIFTH_FIVE_PUBLICATION,
   ...BATCH031_AUTHORITY_FIRST_FIVE,
+  ...BATCH031_AUTHORITY_SECOND_FIVE,
 };

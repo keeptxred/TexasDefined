@@ -33,7 +33,8 @@ test('exact roster has independent physical county evidence without implying eve
   assert.equal(byId.lockhart.campusAddress, '906 Center Street');
   assert.match(data.lindsay.body.join(' '), /625 Knight Drive.*not a football gate/);
   assert.doesNotMatch(data.lindsay.body.join(' '), /628 Knight Drive/);
-  assert.match(data['lh-legacy-ranch'].body.join(' '), /1277 Legacy Ranch Drive.*temporary campus/);
+  assert.match(data['lh-legacy-ranch'].body.join(' '), /450 County Road 258[^.]*temporary (?:campus|high school)/);
+  assert.match(data['lh-legacy-ranch'].body.join(' '), /permanent campus at 1277 Legacy Ranch Drive/);
   assert.match(data['longview-pine-tree'].body.join(' '), /3737 W Loop 281.*not the high school office/);
   assert.doesNotMatch(byId['longview-pine-tree'].campusAddress, /3737/);
 });
