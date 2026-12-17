@@ -1,6 +1,6 @@
 # Batch048 isolated research
 
-Schools 1–20 have researched drafts; 21–25 remain.
+All 25 exact reservations have distinct researched drafts. Victoria St. Joseph active TAPPS verified; numeric current football district/division withheld as noted. No other campus/participation holds.
 
 Working-only exact reservation #8218 comment 7823704280, immutable base d333414469b5f05c33179574b91d797765fc4e2a. Exact campus IDs checked against accessible prior 175 candidates (041–047) and selected variants in protected registry. No shared integration or release.
 
@@ -11,3 +11,9 @@ Working-only exact reservation #8218 comment 7823704280, immutable base d3334144
 - Sudan and Sundown different school campuses and non-district fixture with separate divisions. Sulphur Springs exact school homecoming outcome vs scrimmage; Sunnyvale 2026 playoff note cannot recycle 2025 feed. Sunray 2A-I not Stratford 2A-II despite playing.
 
 - Sweeny disputed Brazosport host omitted; Sweetwater Nolan not Fisher and designated home at neutral Frenship; South Texas Taft Greyhounds distinct from San Antonio; Tahoka current .org watch; Tatum Rusk campus not district offices.
+
+- Taylor Williamson Ducks distinct from 2 protected prior Taylor names; Teague exact levels and different 11; Temple no playoff qualification from Bryan win; Tenaha exact campus and old UIL title, 2026 notice separate; Terrell venue/ticket dates separate from older 2025, Kaufman campus.
+
+## Duplicate-campus cross-check
+
+The 25 exact NCES/PSS identifiers are unique and do not intersect the 175 available exact identity rows from B041–B047. Checked the protected registry across all slugs for adjacent naming risks: Taylor Ducks are not Alief Taylor or Katy Taylor; South Texas Taft Greyhounds are not Northside ISD’s Taft; St. Joseph Victoria is keyed to its own private-school PSS record. This is not an assertion that every earlier feature had an NCES identifier on file.

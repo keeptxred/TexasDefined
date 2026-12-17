@@ -512,5 +512,46 @@ export const BATCH048_CAMPUS_COUNTY_EVIDENCE = [
     "nces": "484224004805",
     "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=484224004805&Search=1",
     "addressSource": "https://www.tatumisd.org/page/contact-and-directions"
+  },
+  {
+    "slug": "taylor",
+    "county": "williamson",
+    "address": "355 Farm-to-Market Road 973, Taylor, TX 76574",
+    "nces": "484228004808",
+    "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=484228004808&Search=1",
+    "addressSource": "https://ths.taylorisd.org/"
+  },
+  {
+    "slug": "teague",
+    "county": "freestone",
+    "address": "420 Loop 255, Teague, TX 75860",
+    "nces": "484230004813",
+    "source": "https://rptsvr1.tea.texas.gov/cgi/sas/broker?_debug=0&_program=perfrept.perfmast.sas&_service=marykay&ccyy=2026&id=081904001&lev=C&prgopt=reports%2Facct%2Fcomparison_group.sas",
+    "addressSource": "https://www.teagueisd.org/high-school-home"
+  },
+  {
+    "slug": "temple",
+    "county": "bell",
+    "address": "415 North 31st Street, Temple, TX 76504",
+    "nces": "484233004827",
+    "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=484233004827&Search=1",
+    "addressSource": "https://www.templewildcats.com/"
+  },
+  {
+    "slug": "tenaha",
+    "county": "shelby",
+    "address": "185 Tiger Drive, Tenaha, TX 75974",
+    "nces": "484236011969",
+    "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=484236011969&Search=1",
+    "addressSource": "https://www.tenahaisd.com/page/tenaha-mshs",
+    "note": "Federal campus record indexes 185 Tiger Drive; district’s Tenaha MS/HS page renders the shared 138 College Street district footer. UIL school registration supports Shelby independently. Neither is a football gate."
+  },
+  {
+    "slug": "terrell",
+    "county": "kaufman",
+    "address": "400 Poetry Road, Terrell, TX 75160",
+    "nces": "484245004841",
+    "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=484245004841&Search=1",
+    "addressSource": "https://www.terrellisd.org/o/ths/page/about"
   }
 ] as const;

@@ -8,7 +8,8 @@ import {BATCH048_CAMPUS_IDENTITY_CANDIDATES as identities} from '../../src/data/
 import {BATCH048_AUTHORITY_SECOND_FIVE} from '../../src/data/high-school-football/batch048-authority-second-five.ts';
 import {BATCH048_AUTHORITY_THIRD_FIVE} from '../../src/data/high-school-football/batch048-authority-third-five.ts';
 import {BATCH048_AUTHORITY_FOURTH_FIVE} from '../../src/data/high-school-football/batch048-authority-fourth-five.ts';
-const groups=[BATCH048_AUTHORITY_FIRST_FIVE, BATCH048_AUTHORITY_SECOND_FIVE, BATCH048_AUTHORITY_THIRD_FIVE, BATCH048_AUTHORITY_FOURTH_FIVE];
+import {BATCH048_AUTHORITY_FIFTH_FIVE} from '../../src/data/high-school-football/batch048-authority-fifth-five.ts';
+const groups=[BATCH048_AUTHORITY_FIRST_FIVE, BATCH048_AUTHORITY_SECOND_FIVE, BATCH048_AUTHORITY_THIRD_FIVE, BATCH048_AUTHORITY_FOURTH_FIVE, BATCH048_AUTHORITY_FIFTH_FIVE];
 const actual=Object.values(Object.assign({},...groups));
 const reg=JSON.parse(fs.readFileSync(new URL('../../docs/football-authority/REGISTRY.json',import.meta.url),'utf8'));
 test('B048 exact 25 prior-unreviewed canonicals and physical campus county evidence',()=>{
@@ -105,3 +106,14 @@ assert.equal(county.find(x=>x.slug==='tatum').address,'600 Crystal Farms Road, T
 });
 
 test('Tahoka uses campus address, not district footer',()=>assert.equal(county.find(x=>x.slug==='tahoka').address,'1925 Avenue P, Tahoka, TX 79373'));
+
+test('B048 exact final five no prior Taylor collision and no age/round leakage',()=>{
+const by=slug=>actual.find(x=>x.slug===slug);
+assert.equal(actual.length,25);
+assert.equal(identities.find(x=>x.slug==='taylor').campusId,'484228004808');
+assert.ok(!identities.some(x=>['alief-taylor','katy-taylor','northside-taft'].includes(x.slug)));
+assert.equal(by('teague').classification,'3A'); assert.equal(by('tenaha').classification,'2A');
+assert.match(by('temple').milestones.find(x=>x.date==='2026-10-30').body,/does not establish postseason qualification/);
+assert.match(by('tenaha').milestones.find(x=>x.date==='2026-11-13').body,/San Augustine/);
+assert.match(by('terrell').milestones.find(x=>x.date==='2026-11-12').body,/Dallas Samuel/);
+});

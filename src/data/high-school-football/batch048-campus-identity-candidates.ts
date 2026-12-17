@@ -158,5 +158,45 @@ export const BATCH048_CAMPUS_IDENTITY_CANDIDATES = [
     "identitySource": "https://www.tatumisd.org/",
     "mascot": "Eagles",
     "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "taylor",
+    "campusId": "484228004808",
+    "schoolName": "Taylor High School (Taylor ISD)",
+    "identitySource": "https://taylorducks.org/",
+    "mascot": "Ducks",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "teague",
+    "campusId": "484230004813",
+    "schoolName": "Teague High School",
+    "identitySource": "https://www.teagueisd.org/athletics",
+    "mascot": "Lions",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "temple",
+    "campusId": "484233004827",
+    "schoolName": "Temple High School",
+    "identitySource": "https://www.templewildcats.com/",
+    "mascot": "Wildcats",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "tenaha",
+    "campusId": "484236011969",
+    "schoolName": "Tenaha Schools (Middle/High)",
+    "identitySource": "https://www.tenahaisd.com/page/homepage",
+    "mascot": "Tigers",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "terrell",
+    "campusId": "484245004841",
+    "schoolName": "Terrell High School",
+    "identitySource": "https://www.terrellisd.org/o/ths/page/about",
+    "mascot": "Tigers",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
   }
 ] as const;
