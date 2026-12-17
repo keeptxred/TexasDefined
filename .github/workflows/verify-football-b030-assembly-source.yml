@@ -1,0 +1,24 @@
+name: Football Batch030 authority assembly source contract
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/verify-football-b030-*.yml'
+      - 'scripts/ci/*football-b030*'
+      - 'src/data/high-school-football/*b030*'
+      - 'src/data/high-school-football/*batch030*'
+      - 'docs/football-authority/preparation/BATCH030-*'
+      - 'docs/football-authority/REGISTRY.json'
+permissions:
+  contents: read
+jobs:
+  source-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --experimental-strip-types scripts/ci/verify-football-b030-assembly-source.mjs
+      - run: node --check scripts/ci/verify-football-b030-production.mjs

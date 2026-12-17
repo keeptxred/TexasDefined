@@ -44,7 +44,7 @@ export const BATCH030_SOURCE_WATCH_CANDIDATES = [
   },
   {
     "slug": "laredo-johnson",
-    "url": "https://lbj.uisd.net/campus-info",
+    "url": "https://www.uisd.net/athletics",
     "proposedCadence": "quarterly",
     "status": "candidate; verify source host and apply canonical ledger validation before registration"
   },
@@ -98,7 +98,7 @@ export const BATCH030_SOURCE_WATCH_CANDIDATES = [
   },
   {
     "slug": "leakey",
-    "url": "https://www.leakeyisd.org/",
+    "url": "https://www.leakeyisd.org/events",
     "proposedCadence": "quarterly",
     "status": "candidate; verify source host and apply canonical ledger validation before registration"
   },
@@ -110,13 +110,13 @@ export const BATCH030_SOURCE_WATCH_CANDIDATES = [
   },
   {
     "slug": "leander-glenn",
-    "url": "https://ghs.leanderisd.org/campus_information",
+    "url": "https://www.leanderisd.org/athletics/",
     "proposedCadence": "quarterly",
     "status": "candidate; verify source host and apply canonical ledger validation before registration"
   },
   {
     "slug": "leander-rouse",
-    "url": "https://rhs.leanderisd.org/campus_information",
+    "url": "https://www.leanderisd.org/athletics_ticketspasses/",
     "proposedCadence": "quarterly",
     "status": "candidate; verify source host and apply canonical ledger validation before registration"
   },
@@ -128,7 +128,7 @@ export const BATCH030_SOURCE_WATCH_CANDIDATES = [
   },
   {
     "slug": "lenorah-grady",
-    "url": "https://www.gradyisd.org/page/athletics",
+    "url": "https://www.gradyisd.org/athletics",
     "proposedCadence": "quarterly",
     "status": "candidate; verify source host and apply canonical ledger validation before registration"
   },

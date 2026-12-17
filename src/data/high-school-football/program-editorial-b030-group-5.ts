@@ -81,16 +81,16 @@ export const FOOTBALL_PROGRAM_EDITORIAL_B030_GROUP_5 = {
     },
     "schedule": {
       "label": "Official Grady Wildcats visitor information",
-      "sourceUrl": "https://www.gradyisd.org/page/athletics",
+      "sourceUrl": "https://www.gradyisd.org/athletics",
       "sourceLabel": "School or district athletics",
       "verifiedAt": "2026-12-17"
     },
     "overview": [
       "Grady ISD’s Wildcats are the Lenorah Grady entry in the UIL football records. The name identifies the district and its Lenorah location in Martin County, not a separate Lenorah High School football team. Use the Wildcats athletics page for the sport, then find the specific varsity event before treating any location on a school or district directory as a travel destination.",
       "The 2026–28 six-man Division I football filing puts the Wildcats in District 6 with schools including Fort Hancock, Garden City, Imperial Buena Vista and Rankin. Keep the actual schedule separate from the list of district opponents. It identifies the program’s league, but a calendar update can change the travel plan even when the matchup’s district status stays the same.",
-      "Grady ISD’s September 2026 feed documented construction near the football field and advised alternate access for that period. It is a concrete example of why a campus address or an older parking instruction should not control a later trip. Check the current game-week notice for parking updates and confirm there is no replacement instruction since the date of any old map.",
+      "The current Grady ISD athletics page is where the district keeps the football section. Start from the named varsity event rather than a standalone map or an older district homepage result. Event notices are the right place to verify any change to parking or roadside access, and the school’s address alone cannot settle an alternate entrance or event-specific layout.",
       "The UIL’s six-man playoff archive places Grady against Balmorhea in the 1996 bi-district round. A postseason bracket records one year and one competition; it does not imply the same district membership, schedule or parking for a new game. If reading an older entry labeled Lenorah Grady, match the year and school before trying to compare it with today’s Wildcats.",
-      "The district feed may also carry a same-day link for following a game remotely. Use the actual opponent and date before treating a broadcast link as current, and check whether the provider requires payment from the event notice rather than assuming all streams are free. For in-person travel, the fixture and access notice remain separate from any streaming instructions."
+      "The UIL’s 2003 six-man bracket separately identifies Lenorah Grady in a matchup with Fort Davis. That is another dated program record, not a forecast about the current season. For in-person travel, use the district’s current football notice and confirmed venue; for remote viewing, follow any game-specific link the district publishes without assuming a stream is available."
     ],
     "milestones": [
       {
@@ -108,11 +108,11 @@ export const FOOTBALL_PROGRAM_EDITORIAL_B030_GROUP_5 = {
         "sourceLabel": "University Interscholastic League"
       },
       {
-        "date": "2026-09",
-        "title": "Temporary construction access notice",
-        "body": "Grady ISD announced a temporary construction closure near the football field and instructed visitors to use alternate access.",
-        "sourceUrl": "https://www.gradyisd.org/live-feed/?page_no=3",
-        "sourceLabel": "Grady ISD"
+        "date": "2003",
+        "title": "Six-man playoff bracket entry against Fort Davis",
+        "body": "The UIL’s six-man bracket lists Lenorah Grady and Fort Davis in a first-round matchup.",
+        "sourceUrl": "https://www.uiltexas.org/historical-archives/athletics/archives/football/playoff_brackets/03_04/1Afb.pdf#page=1",
+        "sourceLabel": "University Interscholastic League"
       }
     ],
     "faq": [
@@ -129,16 +129,16 @@ export const FOOTBALL_PROGRAM_EDITORIAL_B030_GROUP_5 = {
         "answer": "It is Grady ISD’s Wildcats football program as listed by the UIL. Lenorah does not identify another high school within the same district."
       },
       {
-        "question": "Did Grady announce temporary access changes near the football field in 2026?",
-        "answer": "Yes. A September construction notice instructed visitors to use alternate access for the period described. Check current notices instead of using that old closure map."
+        "question": "Where should I verify an access change for a current Grady football game?",
+        "answer": "Start with the school’s current athletics football section and the exact fixture. A school-location pin or an older notice is not an event access plan."
       },
       {
         "question": "Where is Lenorah Grady’s 1996 playoff opponent recorded?",
         "answer": "The UIL official 1996 football archive records Balmorhea in the six-man bi-district round. The entry is a historical fixture, not a current result."
       },
       {
-        "question": "Does a Grady ISD football stream necessarily have free access?",
-        "answer": "No. The district has noted that the provider may charge for some streams. Check the exact game’s posted listing; the venue notice is separate."
+        "question": "What other early six-man postseason record names Lenorah Grady?",
+        "answer": "UIL’s 2003 six-man bracket lists Lenorah Grady against Fort Davis. Read it as an archival matchup, not a current game listing."
       }
     ]
   },

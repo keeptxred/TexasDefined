@@ -351,7 +351,29 @@
       "www.tcisd.org",
       "www.ugisd.org",
       "www.uhisd.com",
-      "yates.houstonisd.org"
+      "yates.houstonisd.org",
+      "www.torathletics.net",
+      "klondike.esc17.net",
+      "www.lisdtx.org",
+      "www.lancasterisd.org",
+      "www.cfisd.net",
+      "ahs.uisd.net",
+      "www.laredoisd.org",
+      "www.uisd.net",
+      "uhs.uisd.net",
+      "ushs.uisd.net",
+      "www.lazbuddieisd.org",
+      "clearcreekhs.ccisd.net",
+      "clearfalls.ccisd.net",
+      "clearsprings.ccisd.net",
+      "www.leakeyisd.org",
+      "lhs.leanderisd.org",
+      "www.leanderisd.org",
+      "www.leforsisd.net",
+      "www.gradyisd.org",
+      "www.leonardisd.net",
+      "www.levellandathletics.com",
+      "lhs.lisd.net"
     ],
     "sourceCountCap": 1500,
     "perSourceTimeoutMs": 12000,
@@ -2883,6 +2905,181 @@
     {
       "slug": "lamar-fulshear",
       "url": "https://www.lamarcisd.smartsiteshost.com/athletics",
+      "reviewAfter": "2027-03-17",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "lamesa",
+      "url": "https://www.torathletics.net/sport/football/boys/?tab=schedule",
+      "reviewAfter": "2027-03-17",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "lamesa-klondike",
+      "url": "https://klondike.esc17.net/page/athletics",
+      "reviewAfter": "2027-03-17",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "lampasas",
+      "url": "https://www.lisdtx.org/Athletics/Football/",
+      "reviewAfter": "2027-03-17",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "lancaster",
+      "url": "https://www.lancasterisd.org/o/lisd/page/athletic-facilities-safety-security-information",
+      "reviewAfter": "2027-03-17",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "langham-creek",
+      "url": "https://www.cfisd.net/athletics/schedules/high-school-schedules/football-hs",
+      "reviewAfter": "2027-03-17",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "laredo-alexander",
+      "url": "https://ahs.uisd.net/296696_2",
+      "reviewAfter": "2027-03-17",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "laredo-cigarroa",
+      "url": "https://www.laredoisd.org/o/lisdathletics/page/cigarroa-high-school-athletics-directory",
+      "reviewAfter": "2027-03-17",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "laredo-johnson",
+      "url": "https://www.uisd.net/athletics",
+      "reviewAfter": "2027-03-17",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "laredo-martin",
+      "url": "https://www.laredoisd.org/o/lisdathletics/page/martin-high-school-athletics-directory",
+      "reviewAfter": "2027-03-17",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "laredo-nixon",
+      "url": "https://www.laredoisd.org/o/lisdathletics/page/nixon-high-school-athletics-directory",
+      "reviewAfter": "2027-03-17",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "laredo-united",
+      "url": "https://uhs.uisd.net/football",
+      "reviewAfter": "2027-03-17",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "laredo-united-south",
+      "url": "https://ushs.uisd.net/athletics",
+      "reviewAfter": "2027-03-17",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "lazbuddie",
+      "url": "https://www.lazbuddieisd.org/151275_2",
+      "reviewAfter": "2027-03-17",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "league-city-clear-creek",
+      "url": "https://clearcreekhs.ccisd.net/student-life/athletics",
+      "reviewAfter": "2027-03-17",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "league-city-clear-falls",
+      "url": "https://clearfalls.ccisd.net/student-life/athletics",
+      "reviewAfter": "2027-03-17",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "league-city-clear-springs",
+      "url": "https://clearsprings.ccisd.net/student-life/athletics",
+      "reviewAfter": "2027-03-17",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "leakey",
+      "url": "https://www.leakeyisd.org/events",
+      "reviewAfter": "2027-03-17",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "leander",
+      "url": "https://lhs.leanderisd.org/campus_information/athletics",
+      "reviewAfter": "2027-03-17",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "leander-glenn",
+      "url": "https://www.leanderisd.org/athletics/",
+      "reviewAfter": "2027-03-17",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "leander-rouse",
+      "url": "https://www.leanderisd.org/athletics_ticketspasses/",
+      "reviewAfter": "2027-03-17",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "lefors",
+      "url": "https://www.leforsisd.net/athletics",
+      "reviewAfter": "2027-03-17",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "lenorah-grady",
+      "url": "https://www.gradyisd.org/athletics",
+      "reviewAfter": "2027-03-17",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "leonard",
+      "url": "https://www.leonardisd.net/page/athletics_calendars_high_school",
+      "reviewAfter": "2027-03-17",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "levelland",
+      "url": "https://www.levellandathletics.com/sport/football/boys/?tab=schedule",
+      "reviewAfter": "2027-03-17",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "lewisville",
+      "url": "https://lhs.lisd.net/our-school/athletics",
       "reviewAfter": "2027-03-17",
       "contentFingerprint": null,
       "lastObservedAt": null
