@@ -1,3 +1,7 @@
+## 2026-12-17 — Batch028 third-five source implementation proposed
+
+A scoped slice for Kermit, Kerrville Tivy, Kilgore, Killeen and Killeen Chaparral follows the protected second-five merge [#8220](https://github.com/keeptxred/TexasDefined/pull/8220). Author histories, visitor venue distinctions, county reciprocity, 30 source-specific FAQs and five bounded quarterly watches. Kermit's conflicting coaching directory and Tivy's conflicting historical score are explicitly handled without asserting the stale data. No new scores, photos, indexing change, registry edit or graduation. Next source slice: Killeen Ellison, Harker Heights, Shoemaker, Kingsville King and Kinkaid. Preserve exact signed production and independent full-batch gate before verification; no Batch029.
+
 ## 2026-12-17 — Batch028 second-five source implementation proposed
 
 [#8216](https://github.com/keeptxred/TexasDefined/pull/8216) reached protected merge at c0c9100da448f241677eab064d5cacd252f683b5. The next exact cohort (Keller Timber Creek, Kemp, Kenedy, Kennedale, Kerens) has separate source-backed history, venue/campus guidance, FAQs, current UIL context, county reciprocals and quarterly source registrations. Restrict changes to publishing overlays and integration; no score rewrite, indexing promotion, license assumption or registry/certificate change. Signed postdeploy browser evidence and full-batch independent acceptance remain pending. Next source slice: Kermit through Killeen Chaparral after this merge is reconciled, then protect the remaining cohorts. No Batch029.

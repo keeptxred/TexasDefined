@@ -90,6 +90,8 @@
       "kashmere.houstonisd.org",
       "khs.fortbendisd.gov",
       "khs.kellerisd.net",
+      "khs.kermitisd.org",
+      "khs.kisd.org",
       "lamar.houstonisd.org",
       "lantana.hcasaints.org",
       "ldbell.hebisd.edu",
@@ -306,6 +308,8 @@
       "www.kenedyisd.com",
       "www.kennedaleisd.net",
       "www.kerensisd.org",
+      "www.kerrvilleisd.net",
+      "www.killeenisd.org",
       "www.lantana.hcasaints.org",
       "www.leonisd.net",
       "www.navarroisd.us",
@@ -2568,6 +2572,41 @@
     {
       "slug": "kerens",
       "url": "https://www.kerensisd.org/athletics",
+      "reviewAfter": "2027-03-17",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "kermit",
+      "url": "https://khs.kermitisd.org/o/khs/documents/athletics/athletic-schedules/weekly-athletic-schedules-and-updates/25002467",
+      "reviewAfter": "2027-03-17",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "kerrville-tivy",
+      "url": "https://www.kerrvilleisd.net/departments-services/athletics",
+      "reviewAfter": "2027-03-17",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "kilgore",
+      "url": "https://khs.kisd.org/athletic-departments/bulldog-football",
+      "reviewAfter": "2027-03-17",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "killeen",
+      "url": "https://www.killeenisd.org/o/khs/page/athletics/",
+      "reviewAfter": "2027-03-17",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "killeen-chaparral",
+      "url": "https://www.killeenisd.org/o/chaparralhs/page/bobcat-athletics",
       "reviewAfter": "2027-03-17",
       "contentFingerprint": null,
       "lastObservedAt": null
