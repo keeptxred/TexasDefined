@@ -79,5 +79,45 @@ export const BATCH037_CAMPUS_IDENTITY_CANDIDATES = [
     "mascot": "Hawks",
     "identitySource": "https://birdvillehigh.birdvilleschools.net/our-school",
     "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "north-richland-hills-richland",
+    "campusId": "481023000495",
+    "schoolName": "Richland High School",
+    "identitySource": "https://richlandhigh.birdvilleschools.net/our-school",
+    "mascot": "Royals",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "northside-brandeis",
+    "campusId": "483312011431",
+    "schoolName": "Louis D. Brandeis High School",
+    "identitySource": "https://www.nisd.net/o/brandeis/page/about",
+    "mascot": "Broncos",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "northside-brennan",
+    "campusId": "483312012347",
+    "schoolName": "William J. Brennan High School",
+    "identitySource": "https://www.nisd.net/brennan/about",
+    "mascot": "Bears",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "northside-clark",
+    "campusId": "483312003722",
+    "schoolName": "Tom C. Clark High School",
+    "identitySource": "https://www.nisd.net/clark/services/college-and-career-go-center",
+    "mascot": "Cougars",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "northside-harlan",
+    "campusId": "483312012985",
+    "schoolName": "John Marshall Harlan High School",
+    "identitySource": "https://www.nisd.net/harlan/extracurriculars/athletics",
+    "mascot": "Hawks",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
   }
 ] as const;
