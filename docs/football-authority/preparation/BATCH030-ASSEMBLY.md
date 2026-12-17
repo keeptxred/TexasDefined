@@ -1,6 +1,6 @@
 # Batch030 integration assembly preview
 
-Prepared from protected main `daadcdad3a892f95dbbf401f03f01a43c68ea0ad` and exact staged content `f6f69228396da426532ee6c4706292309ce58aa3`. This branch does not change the registry or production and is not an intake or certification. The 25 school dossiers, five independent county link modules, app overlay and monitor rows are ready for review. The assembled app strips the already-authored page brand suffix before the shared metadata builder adds it once.
+Prepared from protected main `daadcdad3a892f95dbbf401f03f01a43c68ea0ad` and exact staged content `f6f69228396da426532ee6c4706292309ce58aa3`. This branch does not change the registry or production and is not an intake or certification. The 25 school dossiers (125 original paragraphs, 150 unique FAQs and 76 dated source records), five independent county link modules, app overlay and monitor rows are ready for review. The assembled app strips the already-authored page brand suffix before the shared metadata builder adds it once.
 
 ## Transfer and verify
 

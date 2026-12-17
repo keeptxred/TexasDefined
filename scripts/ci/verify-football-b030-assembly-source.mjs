@@ -30,7 +30,7 @@ for(let i=0;i<5;i++){
   assert.equal(e.overview.length,5);
   assert.ok(e.overview.join(' ').split(/\s+/).length>=225,p.slug+' inadequate depth');
   assert.equal(e.faq.length,6);
-  assert.equal(e.milestones.length,3);
+  assert.ok(e.milestones.length>=3,p.slug+' three or more distinct source records');
   assert.equal(e.seo.title.includes('Texas Defined'),false,'adapter uses single global brand suffix only');
   assert.ok(e.seo.title.length+' | Texas Defined'.length<=68,p.slug+' title budget');
   assert.ok(e.milestones.every(m=>m.date&&m.title&&m.body&&m.sourceUrl.startsWith('https://')));
@@ -55,7 +55,7 @@ for(let i=0;i<5;i++){
 assert.equal(new Set(pAll).size,125);
 assert.equal(new Set(qAll).size,150);
 assert.equal(new Set(aAll).size,150);
-assert.equal(mAll.length,75);
+assert.equal(mAll.length,76);
 assert.equal(getBatch030Editorial('lampasas').venue.name,'Badger Stadium');
 assert.doesNotMatch(JSON.stringify(getBatch030Editorial('lampasas')),/Art Briles|Mike Copeland/i);
 assert.equal(getBatch030Editorial('lenorah-grady').schedule.sourceUrl,'https://www.gradyisd.org/athletics');
@@ -63,4 +63,4 @@ const srv=read('src/data/high-school-football/football-program-profile.server.ts
 for(const key of ['canonicalSlug','legacy.featured.slug']) assert.ok(srv.includes('getBatch030Editorial('+key+')'));
 assert.ok(read('src/routes/$kind.$slug.lazy.tsx').includes('BATCH030_COUNTY_EDGES.filter'));
 assert.ok(read('src/routes/texas-high-school-football-teams_.$slug.lazy.tsx').includes('BATCH030_COUNTY_EDGES.map'));
-console.log(JSON.stringify({sourceOnly:true,mode,guides:25,countyEdges:25,sourceWatches:25,overviewParagraphs:125,questions:150,datedMilestones:75,liveEvidenceProduced:false}));
+console.log(JSON.stringify({sourceOnly:true,mode,guides:25,countyEdges:25,sourceWatches:25,overviewParagraphs:125,questions:150,datedMilestones:76,liveEvidenceProduced:false}));
