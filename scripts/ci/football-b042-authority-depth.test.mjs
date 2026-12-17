@@ -5,7 +5,8 @@ import {BATCH042_SOURCE_ROSTER as roster,BATCH042_CAMPUS_COUNTY_EVIDENCE as coun
 import {BATCH042_AUTHORITY_FIRST_FIVE} from '../../src/data/high-school-football/batch042-authority-first-five.ts';
 
 import {BATCH042_CAMPUS_IDENTITY_CANDIDATES as identities} from '../../src/data/high-school-football/batch042-campus-identity-candidates.ts';
-const groups=[BATCH042_AUTHORITY_FIRST_FIVE];
+import {BATCH042_AUTHORITY_SECOND_FIVE} from '../../src/data/high-school-football/batch042-authority-second-five.ts';
+const groups=[BATCH042_AUTHORITY_FIRST_FIVE, BATCH042_AUTHORITY_SECOND_FIVE];
 const actual=Object.values(Object.assign({},...groups));
 const reg=JSON.parse(fs.readFileSync(new URL('../../docs/football-authority/REGISTRY.json',import.meta.url),'utf8'));
 test('B042 exact 25 prior-unreviewed canonicals and physical campus county evidence',()=>{
@@ -64,3 +65,5 @@ test('B042 every reserved canonical has one exact official identity candidate',(
 
  assert.ok(actual.every(x=>{const id=identities.find(y=>y.slug===x.slug); return id.mascot===null || x.name.endsWith(id.mascot);}));
 });
+
+test('B042 separates four Lamar CISD campus points and placement',()=>{const four=county.slice(6,10);assert.deepEqual(four.map(x=>x.address),['4400 FM 723','8181 FM 762','7600 KOEBLEN RD','24945 EASTON RAMSEY WAY']);assert.ok(four.every(x=>x.county==='fort-bend'));assert.deepEqual(actual.slice(6,10).map(x=>[x.classification,x.division,x.district]),[['6A',null,23],['6A',null,23],['5A',1,11],['5A',2,11]]);});

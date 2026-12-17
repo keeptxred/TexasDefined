@@ -386,5 +386,40 @@ export const BATCH042_CAMPUS_COUNTY_EVIDENCE = [
     "address": "1600 N COIT RD",
     "nces": "483702004148",
     "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=483702004148"
+  },
+  {
+    "slug": "richland-springs",
+    "county": "san-saba",
+    "address": "700 W COYOTE TRL",
+    "nces": "483708004169",
+    "source": "https://www.uiltexas.org/form/aplus/register.php?-action=browse&-recid=11303"
+  },
+  {
+    "slug": "richmond-foster",
+    "county": "fort-bend",
+    "address": "4400 FM 723",
+    "nces": "482658008559",
+    "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=482658008559&Miles=5&SchoolPageNum=7&Search=1&Zip=77083"
+  },
+  {
+    "slug": "richmond-george-ranch",
+    "county": "fort-bend",
+    "address": "8181 FM 762",
+    "nces": "482658011891",
+    "source": "https://nces.ed.gov/ccd/schoolsearch/school_list.asp?Miles=20&Search=1&Zip=77469"
+  },
+  {
+    "slug": "richmond-randle",
+    "county": "fort-bend",
+    "address": "7600 KOEBLEN RD",
+    "nces": "482658013860",
+    "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=482658013860&SchoolPageNum=150&state=48"
+  },
+  {
+    "slug": "richmond-tomas",
+    "county": "fort-bend",
+    "address": "24945 EASTON RAMSEY WAY",
+    "nces": "482658022836",
+    "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=482658022836"
   }
 ] as const;
