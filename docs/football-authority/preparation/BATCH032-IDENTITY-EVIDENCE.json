@@ -1,0 +1,288 @@
+{
+  "batch": 32,
+  "reservation": "https://github.com/keeptxred/TexasDefined/issues/8218#issuecomment-7816018172",
+  "status": "STAGED_NOT_RUNTIME_VERIFIED",
+  "verifiedDate": "2026-12-17",
+  "colorsPolicy": "No school colors proposed or inferred.",
+  "activationPreconditions": [
+    "Every mascot must have reviewed first-party evidence before asserting a runtime label; keep unresolved entries unapproved",
+    "Before certification test the committed identity lookup and visible production states for all 25 on the exact accepted Worker"
+  ],
+  "records": [
+    {
+      "slug": "longview-spring-hill",
+      "school": "Spring Hill High School",
+      "district": "Spring Hill ISD",
+      "association": "UIL",
+      "schoolSource": "https://hs.shisd.net/apps/contact/",
+      "mascot": "Panthers",
+      "mascotSource": "https://www.shisd.net/apps/news/article/1816453",
+      "evidence": "District Panther Athletics ticket page",
+      "status": "SOURCE_VERIFIED_NOT_RUNTIME_VERIFIED"
+    },
+    {
+      "slug": "loop",
+      "school": "Loop School",
+      "district": "Loop ISD",
+      "association": "UIL",
+      "schoolSource": "https://www.loopisd.net/",
+      "mascot": "Longhorns",
+      "mascotSource": "https://www.loopisd.net/live-feed",
+      "evidence": "District athletics notices use Loop Longhorns",
+      "status": "SOURCE_VERIFIED_NOT_RUNTIME_VERIFIED"
+    },
+    {
+      "slug": "loraine",
+      "school": "Loraine School",
+      "district": "Loraine ISD",
+      "association": "UIL",
+      "schoolSource": "https://loraine.esc14.net/",
+      "mascot": null,
+      "mascotSource": null,
+      "evidence": "Public secondary evidence says Bulldogs, but no direct first-party naming document was independently verified; do not activate mascot or certify identity completion.",
+      "status": "PRIMARY_MASCOT_UNRESOLVED"
+    },
+    {
+      "slug": "lorena",
+      "school": "Lorena High School",
+      "district": "Lorena ISD",
+      "association": "UIL",
+      "schoolSource": "https://hs.lorenaisd.net/",
+      "mascot": "Leopards",
+      "mascotSource": "https://hs.lorenaisd.net/apps/news/article/1525050",
+      "evidence": "School’s title account describes the Leopards varsity football team",
+      "status": "SOURCE_VERIFIED_NOT_RUNTIME_VERIFIED"
+    },
+    {
+      "slug": "lorenzo",
+      "school": "Lorenzo High School",
+      "district": "Lorenzo ISD",
+      "association": "UIL",
+      "schoolSource": "https://www.lorenzoisd.net/page/athletics",
+      "mascot": "Hornets",
+      "mascotSource": "https://www.lorenzoisd.net/page/open/1846/0/8.27.2024%20UPdated%20football.pdf",
+      "evidence": "District-authored football schedule title names the Lorenzo Hornets",
+      "status": "SOURCE_VERIFIED_NOT_RUNTIME_VERIFIED"
+    },
+    {
+      "slug": "los-fresnos",
+      "school": "Los Fresnos High School",
+      "district": "Los Fresnos CISD",
+      "association": "UIL",
+      "schoolSource": "https://lfhs.lfcisd.net/",
+      "mascot": "Falcons",
+      "mascotSource": "https://athletics.lfcisd.net/apps/pages/index.jsp?pREC_ID=1967686&type=d&uREC_ID=1797460",
+      "evidence": "District football history calls the team the Falcons",
+      "status": "SOURCE_VERIFIED_NOT_RUNTIME_VERIFIED"
+    },
+    {
+      "slug": "louise",
+      "school": "Louise High School",
+      "district": "Louise ISD",
+      "association": "UIL",
+      "schoolSource": "https://www.louiseisd.org/",
+      "mascot": "Hornets",
+      "mascotSource": "https://www.louiseisd.org/social",
+      "evidence": "District labels its school sports channel Louise Hornets",
+      "status": "SOURCE_VERIFIED_NOT_RUNTIME_VERIFIED"
+    },
+    {
+      "slug": "lovelady",
+      "school": "Lovelady Junior High/High School",
+      "district": "Lovelady ISD",
+      "association": "UIL",
+      "schoolSource": "https://www.loveladyisd.net/files/user/3/file/JH-HS-Campus-Improvement-Plan-2016-2017.pdf",
+      "mascot": "Lions",
+      "mascotSource": "https://www.loveladyisd.net/files/user/3/file/2025%20Lovelady%20Lions%20Baseball%20Schedule_docx%20%281%29.pdf",
+      "evidence": "Official high-school schedule explicitly identifies school athletics as Lovelady Lions",
+      "status": "SOURCE_VERIFIED_NOT_RUNTIME_VERIFIED"
+    },
+    {
+      "slug": "lubbock",
+      "school": "Lubbock High School",
+      "district": "Lubbock ISD",
+      "association": "UIL",
+      "schoolSource": "https://www.lubbockisd.org/o/lhs",
+      "mascot": "Westerners",
+      "mascotSource": "https://www.lubbockisd.org/o/lhs",
+      "evidence": "School homepage explicitly says Home of the Westerners",
+      "status": "SOURCE_VERIFIED_NOT_RUNTIME_VERIFIED"
+    },
+    {
+      "slug": "lubbock-christian",
+      "school": "Lubbock Christian School",
+      "district": null,
+      "association": "TAPPS",
+      "schoolSource": "https://www.lubbockchristian.org/about-us/",
+      "mascot": "Eagles",
+      "mascotSource": "https://www.lubbockchristian.org/athletics/eagle-sportsnetwork.cfm",
+      "evidence": "Official athletics page names the Eagles sports network; school identifies its TAPPS membership",
+      "status": "SOURCE_VERIFIED_NOT_RUNTIME_VERIFIED"
+    },
+    {
+      "slug": "lubbock-cooper",
+      "school": "Lubbock-Cooper High School",
+      "district": "Lubbock-Cooper ISD",
+      "association": "UIL",
+      "schoolSource": "https://lchs.lcisd.net/",
+      "mascot": "Pirates",
+      "mascotSource": "https://www.lcisd.net/o/lchs/live-feed?page_no=22",
+      "evidence": "School bulletin names Pirate Varsity Football",
+      "status": "SOURCE_VERIFIED_NOT_RUNTIME_VERIFIED"
+    },
+    {
+      "slug": "lubbock-cooper-liberty",
+      "school": "Lubbock-Cooper Liberty High School",
+      "district": "Lubbock-Cooper ISD",
+      "association": "UIL",
+      "schoolSource": "https://liberty.lcisd.net/",
+      "mascot": "Patriots",
+      "mascotSource": "https://liberty.lcisd.net/o/libertyhs/live-feed?page_no=2",
+      "evidence": "Liberty varsity football bulletin explicitly names the Patriots",
+      "status": "SOURCE_VERIFIED_NOT_RUNTIME_VERIFIED"
+    },
+    {
+      "slug": "lubbock-coronado",
+      "school": "Coronado High School",
+      "district": "Lubbock ISD",
+      "association": "UIL",
+      "schoolSource": "https://www.lubbockisd.org/o/chs",
+      "mascot": "Mustangs",
+      "mascotSource": "https://www.lubbockisd.org/o/chs",
+      "evidence": "School homepage explicitly says Home of the Mustangs",
+      "status": "SOURCE_VERIFIED_NOT_RUNTIME_VERIFIED"
+    },
+    {
+      "slug": "lubbock-estacado",
+      "school": "Estacado High School",
+      "district": "Lubbock ISD",
+      "association": "UIL",
+      "schoolSource": "https://www.lubbockisd.org/o/ehs",
+      "mascot": "Matadors",
+      "mascotSource": "https://www.lubbockisd.org/o/ehs",
+      "evidence": "School homepage explicitly says Home of the Matadors",
+      "status": "SOURCE_VERIFIED_NOT_RUNTIME_VERIFIED"
+    },
+    {
+      "slug": "lubbock-monterey",
+      "school": "Monterey High School",
+      "district": "Lubbock ISD",
+      "association": "UIL",
+      "schoolSource": "https://www.lubbockisd.org/o/mhs/",
+      "mascot": "Plainsmen",
+      "mascotSource": "https://www.lubbockisd.org/o/mhs/page/history/",
+      "evidence": "School history identifies Monterey Plainsmen, distinct from Westerners",
+      "status": "SOURCE_VERIFIED_NOT_RUNTIME_VERIFIED"
+    },
+    {
+      "slug": "lubbock-roosevelt",
+      "school": "Roosevelt High School",
+      "district": "Roosevelt ISD",
+      "association": "UIL",
+      "schoolSource": "https://hs.roosevelt.k12.tx.us/",
+      "mascot": "Eagles",
+      "mascotSource": "https://hs.roosevelt.k12.tx.us/",
+      "evidence": "School homepage explicitly names Roosevelt Eagles",
+      "status": "SOURCE_VERIFIED_NOT_RUNTIME_VERIFIED"
+    },
+    {
+      "slug": "lucas-lovejoy",
+      "school": "Lovejoy High School",
+      "district": "Lovejoy ISD",
+      "association": "UIL",
+      "schoolSource": "https://lhs.lovejoyisd.net/",
+      "mascot": "Leopards",
+      "mascotSource": "https://www.lovejoyisd.net/live_feeds/13149187",
+      "evidence": "Official football notice explicitly names Lovejoy Leopards",
+      "status": "SOURCE_VERIFIED_NOT_RUNTIME_VERIFIED"
+    },
+    {
+      "slug": "lueders-avoca",
+      "school": "Lueders-Avoca High School",
+      "district": "Lueders-Avoca ISD",
+      "association": "UIL",
+      "schoolSource": "https://www.laisd.esc14.net/staff",
+      "mascot": "Raiders",
+      "mascotSource": "https://www.laisd.esc14.net/live-feed?page_no=3",
+      "evidence": "District bulletin explicitly names Raiders Varsity Football",
+      "status": "SOURCE_VERIFIED_NOT_RUNTIME_VERIFIED"
+    },
+    {
+      "slug": "lufkin",
+      "school": "Lufkin High School",
+      "district": "Lufkin ISD",
+      "association": "UIL",
+      "schoolSource": "https://www.lufkinisd.org/o/lhs",
+      "mascot": "Panthers",
+      "mascotSource": "https://www.lufkinisd.org/o/lhs/page/football",
+      "evidence": "High-school football page identifies the Lufkin Panthers",
+      "status": "SOURCE_VERIFIED_NOT_RUNTIME_VERIFIED"
+    },
+    {
+      "slug": "luling",
+      "school": "Luling High School",
+      "district": "Luling ISD",
+      "association": "UIL",
+      "schoolSource": "https://hs.luling.txed.net/",
+      "mascot": "Fighting Eagles",
+      "mascotSource": "https://www.luling.txed.net/",
+      "evidence": "District homepage uses Home of the Fighting Eagles",
+      "status": "SOURCE_VERIFIED_NOT_RUNTIME_VERIFIED"
+    },
+    {
+      "slug": "lumberton",
+      "school": "Lumberton High School",
+      "district": "Lumberton ISD",
+      "association": "UIL",
+      "schoolSource": "https://lhs.lumbertonisd.org/",
+      "mascot": "Raiders",
+      "mascotSource": "https://www.lumbertonisd.org/departments/athletics",
+      "evidence": "District and high school athletics materials identify the Raiders",
+      "status": "SOURCE_VERIFIED_NOT_RUNTIME_VERIFIED"
+    },
+    {
+      "slug": "lyford",
+      "school": "Lyford High School",
+      "district": "Lyford CISD",
+      "association": "UIL",
+      "schoolSource": "https://lhs.lyfordcisd.net/",
+      "mascot": "Bulldogs",
+      "mascotSource": "https://www.lyfordcisd.net/live-feed?page_no=1",
+      "evidence": "District football notice addresses the Bulldogs and identifies the Bulldog game day",
+      "status": "SOURCE_VERIFIED_NOT_RUNTIME_VERIFIED"
+    },
+    {
+      "slug": "lytle",
+      "school": "Lytle High School",
+      "district": "Lytle ISD",
+      "association": "UIL",
+      "schoolSource": "https://www.lytleisd.org/o/lhs/news",
+      "mascot": "Pirates",
+      "mascotSource": "https://www.lytleisd.org/article/3066052",
+      "evidence": "District kickoff notice identifies Lytle Pirates football",
+      "status": "SOURCE_VERIFIED_NOT_RUNTIME_VERIFIED"
+    },
+    {
+      "slug": "mabank",
+      "school": "Mabank High School",
+      "district": "Mabank ISD",
+      "association": "UIL",
+      "schoolSource": "https://www.mabankisd.net/page/mhs.home",
+      "mascot": "Panthers",
+      "mascotSource": "https://www.mabankisd.net/page/mhs.athletics",
+      "evidence": "School varsity and athletics page carries the Panthers program identity",
+      "status": "SOURCE_VERIFIED_NOT_RUNTIME_VERIFIED"
+    },
+    {
+      "slug": "madisonville",
+      "school": "Madisonville High School",
+      "district": "Madisonville CISD",
+      "association": "UIL",
+      "schoolSource": "https://hs.madisonvillecisd.org/campus-info",
+      "mascot": "Mustangs",
+      "mascotSource": "https://hs.madisonvillecisd.org/",
+      "evidence": "High-school homepage identifies Home of the Mustangs",
+      "status": "SOURCE_VERIFIED_NOT_RUNTIME_VERIFIED"
+    }
+  ]
+}
