@@ -146,7 +146,13 @@ forbidAll('unconditional county property child links', countyGuide, [
 ]);
 
 requireAll('statewide county enrichment', countyProfile, [
-  'countySeatsPromise', 'countyCensusFactsPromise',
+  "const loadCountySeats = retryableCountySource('Texas State Library county seats', fetchCountySeats)",
+  "const loadCountyCensusFacts = retryableCountySource('U.S. Census TIGERweb county facts', fetchCountyCensusFacts)",
+  "loadCountySeats()",
+  "loadCountyCensusFacts()",
+  "readCountySource(TSL_COUNTY_SEATS_URL, 'text/html'",
+  "readCountySource(url, 'application/json'",
+  "if (seatsResult.status === 'rejected' || censusFactsResult.status === 'rejected') evict()",
   'fetchCountySeats', 'fetchCountyCensusFacts',
   'Census2020/State_County/MapServer/1/query',
   "url.searchParams.set('where', \"STATE='48'\")",

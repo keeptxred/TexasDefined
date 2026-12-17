@@ -63,6 +63,7 @@ const prebuildChecks = [
   ['HOMEPAGE/DISCOVERY-READTIME', 'Verify all limited discovery card times from canonical article bodies', 'node', ['--experimental-strip-types', '--test', 'scripts/data/discovery-reading-time.test.mjs']],
 
   ['HOMEPAGE/LIVE', 'Fail on cached old HTML, wrong canonical or missing editorial link in mocked public responses', 'node', ['--test', 'scripts/ci/verify-homepage-fresh-production.test.mjs']],
+  ['SSR/COUNTY-SOURCES', 'Bound optional county reads and protect recovery after source transport failures', 'node', ['--experimental-strip-types', '--test', 'scripts/ci/county-profile-source.test.mjs']],
   ['CI/RELEASE-TRANSPORT', 'Keep fishing and playoff production probes strictly bounded under transient HTTP failures', 'node', ['--test', 'scripts/ci/fetch-live-html-with-retry.test.mjs']],
   ['HOMEPAGE/FIELD', 'Keep URL field, origin-only and lab performance evidence distinct', 'node', ['--test', 'scripts/ci/audit-homepage-vitals.test.mjs']],
   ['HOMEPAGE/SEO', 'Keep evergreen entry navigation, canonical schema and homepage event selection', 'node', ['scripts/data/validate-homepage-seo.mjs']],
