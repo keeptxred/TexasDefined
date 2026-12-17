@@ -13,6 +13,7 @@ import { corporateEventMarketMatches, corporateEventAreaMatches } from '@/data/c
 import { safeCorporateSharePlace } from '@/data/corporate-event-public-shortlist';
 import { GroupEventPartnerApplication } from '@/components/events/GroupEventPartnerApplication';
 import { ApprovedCorporateEventOffers } from '@/components/events/ApprovedCorporateEventOffers';
+import { CorporateEventPlanningEvidence } from '@/components/events/CorporateEventPlanningEvidence';
 import { CorporateEventMetroGuides } from '@/components/events/CorporateEventMetroGuides';
 import { CorporateEventCategoryGuides } from '@/components/events/CorporateEventCategoryGuides';
 import { CorporateEventRelatedResources } from '@/components/events/CorporateEventRelatedResources';
@@ -284,7 +285,7 @@ function CorporateEventsPage() {
       <Container className="py-12 sm:py-20">
         <nav aria-label="Breadcrumb" className="mb-5 text-sm text-background/80"><a className="underline underline-offset-2" href="/">Home</a> <span aria-hidden="true">/</span> <span aria-current="page">Corporate events</span></nav>
         <p className="eyebrow text-background/70">Texas Defined • Group experiences</p>
-        <h1 className="mt-4 max-w-5xl font-display text-5xl leading-[1.05] sm:text-6xl lg:text-7xl">Plan a company event worth leaving the office for.</h1>
+        <h1 className="mt-4 max-w-5xl font-display text-5xl leading-[1.05] sm:text-6xl lg:text-7xl">Texas corporate events and team-building venues</h1>
         <p className="mt-6 max-w-3xl text-lg leading-8 text-background/80">Compare sourced company outings and team-building venues throughout Texas, including Bryan–College Station, Tyler, Beaumont, Amarillo, McAllen and Midland–Odessa. Build a shareable shortlist and a proposal for management.</p>
         <div className="mt-8 flex flex-wrap gap-4 text-sm text-background/80"><span className="inline-flex items-center gap-2"><Users className="size-4" /> Group-size aware</span><span className="inline-flex items-center gap-2"><ClipboardList className="size-4" /> Shareable shortlist</span><span className="inline-flex items-center gap-2"><Check className="size-4" /> Official venue sources</span></div>
       </Container>
@@ -359,6 +360,7 @@ function CorporateEventsPage() {
       </div>
     </Container>
 
+    <CorporateEventPlanningEvidence />
     <CorporateEventMetroGuides />
     <CorporateEventCategoryGuides />
 

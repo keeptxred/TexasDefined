@@ -21,11 +21,16 @@ jobs:
         run: node --experimental-strip-types scripts/data/validate-corporate-event-sources.mjs
       - name: Review 30/60-day editorial due dates and official HTTPS URL reachability
         run: node --experimental-strip-types scripts/data/audit-corporate-event-sources.mjs
+      - name: Check quarterly corporate/business planning source review deadline
+        if: always()
+        run: node --experimental-strip-types scripts/data/audit-corporate-business-authority.mjs
       - name: Preserve source review report
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: corporate-event-editorial-source-audit
-          path: .artifacts/corporate-event-source-audit.json
+          path: |
+            .artifacts/corporate-event-source-audit.json
+            .artifacts/corporate-business-authority-review.json
           if-no-files-found: warn
           retention-days: 30
