@@ -5,7 +5,8 @@ import {BATCH038_SOURCE_ROSTER as roster,BATCH038_CAMPUS_COUNTY_EVIDENCE as coun
 import {BATCH038_AUTHORITY_FIRST_FIVE} from '../../src/data/high-school-football/batch038-authority-first-five.ts';
 
 import {BATCH038_CAMPUS_IDENTITY_CANDIDATES as identities} from '../../src/data/high-school-football/batch038-campus-identity-candidates.ts';
-const groups=[BATCH038_AUTHORITY_FIRST_FIVE];
+import {BATCH038_AUTHORITY_SECOND_FIVE} from '../../src/data/high-school-football/batch038-authority-second-five.ts';
+const groups=[BATCH038_AUTHORITY_FIRST_FIVE,BATCH038_AUTHORITY_SECOND_FIVE];
 const actual=Object.values(Object.assign({},...groups));
 const reg=JSON.parse(fs.readFileSync(new URL('../../docs/football-authority/REGISTRY.json',import.meta.url),'utf8'));
 test('B038 exact 25 prior-unreviewed canonicals and physical campus county evidence',()=>{
@@ -52,6 +53,9 @@ test('B038 prepared slices retain exact depth, provenance and no guessed game cl
  assert.equal(privateProfile.district,null);
  assert.deepEqual([privateProfile.nonUilAssociationEvidence.association,privateProfile.nonUilAssociationEvidence.class,privateProfile.nonUilAssociationEvidence.year],['SPC','3A','2026']);
  assert.ok(privateProfile.sources.includes(privateProfile.nonUilAssociationEvidence.championshipSource));
+ const olfen=actual.find(x=>x.slug==='olfen').verifiedVarsityActivity;
+ assert.deepEqual([olfen.season,olfen.verifiedDate,olfen.place,olfen.historicalSchoolSchedule,olfen.result],[2026,'2026-10-22','Trent','2024',null]);
+ assert.ok(olfen.verifiedSource.startsWith('https://www.trentisd.org/'));
  assert.match(actual.find(x=>x.slug==='odessa').overview.join(' '),/1946.*did not belong to the Permian Panthers/);
 });
 

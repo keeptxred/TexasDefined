@@ -39,5 +39,45 @@ export const BATCH038_CAMPUS_IDENTITY_CANDIDATES = [
     "identitySource": "https://ohs.ectorcountyisd.org/our-school/about-us/about-ohs",
     "mascot": "Bronchos",
     "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "odessa-compass-academy",
+    "campusId": "480141712503",
+    "schoolName": "Compass Academy Charter School",
+    "identitySource": "https://www.mycompassacademy.com/staff/?page_no=7",
+    "mascot": "Cougars",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "odessa-permian",
+    "campusId": "481800001589",
+    "schoolName": "Permian High School",
+    "identitySource": "https://phs.ectorcountyisd.org/our-school/phs-registrars-enrollment-withdrawal-student-records/phs-student-enrollment-withdrawal",
+    "mascot": "Panthers",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "odonnell",
+    "campusId": "483339003748",
+    "schoolName": "O’Donnell School",
+    "identitySource": "https://www.odonnell.esc17.net/football",
+    "mascot": "Eagles",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "oglesby",
+    "campusId": "483342003751",
+    "schoolName": "Oglesby School",
+    "identitySource": "https://www.oglesbyisd.net/apps/pages/index.jsp?pREC_ID=2525625&type=u&uREC_ID=2025255",
+    "mascot": "Tigers",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "olfen",
+    "campusId": "483357003754",
+    "schoolName": "Olfen School",
+    "identitySource": "https://www.olfenisd.net/olfen-isd-pto-news-and-store",
+    "mascot": "Mustangs",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
   }
 ] as const;
