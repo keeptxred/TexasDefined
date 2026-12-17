@@ -1,0 +1,35 @@
+name: One-off Museum District exterior photo evidence
+on:
+  push:
+    branches: [audit/editorial-discovery-20261216]
+    paths: [.github/workflows/audit-editorial-photo-alternative-20261216.yml]
+permissions:
+  contents: read
+jobs:
+  evidence:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: python -m pip install --quiet Pillow==11.3.0
+      - shell: python
+        run: |
+          import hashlib, pathlib, urllib.request, urllib.parse, io, json
+          from PIL import Image, ImageOps
+          name="MFA_houston.jpg"
+          md5=hashlib.md5(name.encode()).hexdigest()
+          url="https://upload.wikimedia.org/wikipedia/commons/"+md5[0]+"/"+md5[:2]+"/"+urllib.parse.quote(name)
+          with urllib.request.urlopen(urllib.request.Request(url,headers={"User-Agent":"TexasDefined-EditorialReview/1.0 (https://texasdefined.com/editorial-policy)"}),timeout=30) as r:
+            assert r.status==200 and r.headers.get("Content-Type","").startswith("image/")
+            data=r.read(5_000_001)
+          assert len(data)<=5_000_000
+          im=Image.open(io.BytesIO(data));im.load()
+          p=pathlib.Path("review");p.mkdir()
+          evidence=dict(file=name,url=url,width=im.width,height=im.height,bytes=len(data),sha256=hashlib.sha256(data).hexdigest())
+          im=ImageOps.exif_transpose(im).convert("RGB");im.thumbnail((1280,1280));im.save(p/"mfah-exterior.webp","WEBP",quality=82,method=6)
+          im.thumbnail((900,900));im.save(p/"preview.jpg",quality=88)
+          (p/"evidence.json").write_text(json.dumps(evidence,indent=2))
+      - uses: actions/upload-artifact@v4
+        with:
+          name: museum-district-exterior-review
+          path: review
+          retention-days: 7
