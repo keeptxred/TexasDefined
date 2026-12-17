@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {B030_SLUGS,isBatch030Assigned} from './football-b030-intake.mjs';
+import {B030_SLUGS,isBatch030Assigned,certifiedBatch030} from './football-b030-intake.mjs';
 import {certifiedBatch029} from './football-b028-source-state.mjs';
 export {B030_SLUGS};
 
@@ -62,6 +62,7 @@ export function checkB030Registry(reg, { requireAssigned = false } = {}) {
   assertIntakeRows(reg,false);
   return 'unassigned-preview';
  }
+ if(reg.batch.number===30){ assert.ok(certifiedBatch030(reg),'exact signed and independently audited Batch030 certificate required'); return 'historical-certified'; }
  assert.ok(validPriorTechnicalBatch(reg,30,B030_SLUGS),'Unexpected later registry state without real Batch030 acceptance');
  return 'historical-certified';
 }
