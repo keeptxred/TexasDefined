@@ -285,7 +285,11 @@ export const BATCH036_CAMPUS_COUNTY_EVIDENCE = [
     "county": "fort-bend",
     "address": "100 FRITZELLA",
     "nces": "483231003584",
-    "source": "https://nces.ed.gov/opengis/rest/services/K12_School_Locations/EDGE_GEOCODE_PUBLICSCH_2425/MapServer/0/88845?f=pjson"
+    "source": "https://nces.ed.gov/opengis/rest/services/K12_School_Locations/EDGE_GEOCODE_PUBLICSCH_2425/MapServer/0/88845?f=pjson",
+    "schoolContactAddress": "16400 Fritzella Road",
+    "schoolContactSource": "https://www.needvilleisd.com/o/needville-high-school/page/football",
+    "projectSource": "https://www.tdlr.texas.gov/TABS/Search/Print/TABS2026020506",
+    "notice": "NCES campus point reports 100 Fritzella; current school and exact TDLR project report 16400 Fritzella Road, still Fort Bend County. Neither record identifies a game entrance."
   },
   {
     "slug": "nevada-community",
