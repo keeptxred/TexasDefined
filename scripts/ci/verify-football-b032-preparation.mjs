@@ -14,8 +14,8 @@ assert.deepEqual(rows.map(r => r.slug), reserved);
 const active = new Set(registry.batch.slugs);
 const complete = new Set(registry.completedBatches.flatMap(b => b.slugs));
 const copy = rows.flatMap(r => [...r.overview, ...r.faq.map(f => f.answer)]);
-assert.equal(new Set(copy).size, 125, 'school copy and answers are unique');
-assert.equal(new Set(rows.flatMap(r => r.faq.map(f => f.question))).size, 50);
+assert.equal(new Set(copy).size, 275, 'school copy and answers are unique');
+assert.equal(new Set(rows.flatMap(r => r.faq.map(f => f.question))).size, 150);
 
 const campusRaw = raw('../../src/data/high-school-football/batch032-prepared-county-evidence.ts');
 const campusMatch = campusRaw.match(/ = (\[[\s\S]+\]) as const;/);
@@ -28,6 +28,23 @@ for (const pin of countyPins) {
   assert.match(pin.county, /^[a-z]+(?:-[a-z]+)*$/);
   if (pin.currentCampus) assert.equal(new URL(pin.currentCampus).protocol, 'https:');
 }
+const parseDataModule = file => {
+  const match = raw('../../src/data/high-school-football/' + file).match(/ = (\[[\s\S]+\]) as const;/);
+  assert.ok(match, file);
+  return JSON.parse(match[1]);
+};
+const edges = parseDataModule('batch032-prepared-county-edges.ts');
+assert.deepEqual(edges.map(row => row.slug), reserved, '25 paired-route inputs in order');
+const campusBySlug = new Map(countyPins.map(r => [r.slug, r.county]));
+for (const row of edges) {
+  assert.equal(row.county, campusBySlug.get(row.slug), row.slug + ' paired edge matches campus evidence');
+  assert.ok(row.name && row.context, row.slug + ' county reader context');
+}
+const candidates = parseDataModule('batch032-prepared-source-watch.ts');
+assert.deepEqual(candidates.map(r => r.slug), reserved);
+assert.ok(candidates.every(r => r.cadence === 'quarterly'));
+const watch = new Map(candidates.map(r => [r.slug, r]));
+
 const audit = read('../../docs/football-authority/preparation/BATCH032-HOME-VENUE-AUDIT.json');
 assert.equal(audit.productionVerified, false);
 assert.deepEqual(audit.schoolVenueAudit.map(row => row.slug), reserved);
@@ -60,12 +77,18 @@ for (const [i, group] of groups.entries()) {
     }
     const e = modules[p.slug];
     assert.equal(e.slug, p.slug);
-    assert.equal(p.overview.length, 3);
-    assert.equal(p.faq.length, 2);
+    assert.equal(p.overview.length, 5);
+    assert.ok(p.overview.join(' ').split(/\s+/).length >= 225, p.slug + ' substantive overview depth');
+    assert.equal(p.faq.length, 6);
+    assert.ok(p.faq.every(q => q.question.endsWith('?') && q.answer.split(/\s+/).length >= 10), p.slug + ' readable FAQ answers');
     assert.deepEqual(e.overview, p.overview);
     assert.deepEqual(e.faq, p.faq);
+    assert.deepEqual(e.milestones, p.milestones);
+    assert.equal(e.milestones.length, 3, p.slug + ' three sourced reader anchors');
+    assert.equal(new Set(e.milestones.map(m => m.sourceUrl)).size, 3, p.slug + ' distinct anchor sources');
+    assert.equal(watch.get(p.slug).sourceUrl, e.schedule.sourceUrl, p.slug + ' exact quarterly watch candidate matches school link');
     assert.equal(e.schedule.sourceUrl, p.primary);
-    assert.ok(e.seo.title.length <= 65 && e.seo.description.length >= 65);
+    assert.ok((e.seo.title + ' | Texas Defined').length <= 68 && e.seo.description.length >= 65);
     for (const link of [p.primary, p.context, p.campusEvidence, ...e.milestones.map(m => m.sourceUrl), ...(e.venue ? [e.venue.sourceUrl] : [])]) {
       assert.equal(new URL(link).protocol, 'https:', p.slug + ' direct source');
     }
@@ -84,4 +107,4 @@ for (const [i, group] of groups.entries()) {
     assert.ok(!e.venue?.address, p.slug + ' no unsourced gate');
   }
 }
-console.log('B032 PASS: 25 profiles, 50 Q&A, 75 disjoint reservations, 25 county pins, 11 supported home venues, 24 UIL records and one preserved non-UIL club. No production certification.');
+console.log('B032 PASS: 25 profiles, 125 overview paragraphs, 150 Q&A, 75 sourced milestones, 25 staged school/county pairs, 75 disjoint reservations, 25 county pins, 11 supported home venues, 24 UIL records and one preserved non-UIL club. No live route, indexing, or production certification.');
