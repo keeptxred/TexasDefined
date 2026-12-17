@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
+import {readBatch029Identities} from './football-b029-identity-contract.mjs';
 import {certifiedBatch028,isBatch029Assigned} from './football-b028-source-state.mjs';
 const read=p=>readFileSync(new URL('../../'+p,import.meta.url),'utf8');
 const reg=JSON.parse(read('docs/football-authority/REGISTRY.json'));
@@ -7,6 +8,14 @@ assert.ok(isBatch029Assigned(reg)&&certifiedBatch028(reg));
 assert.equal(reg.counts.VERIFIED,680);
 assert.equal(reg.counts.IMPLEMENTED,0);
 assert.equal(reg.counts.NOT_REVIEWED,612);
+const textIdentity=read('src/data/high-school-football/school-identities.ts');
+const roster=reg.batch.slugs;
+assert.equal(readBatch029Identities(textIdentity,roster).size,25);
+const last=roster.at(-1), row=textIdentity.split('\n').find(l=>l.includes("slug: '"+last+"'"));
+assert.ok(row);
+for(const corrupt of [textIdentity.replace(row,''),textIdentity.replace(row,row+'\n'+row),textIdentity.replace(row,row.replace('Official','Unverified'))]){
+ assert.throws(()=>readBatch029Identities(corrupt,roster),/identity|lamar-fulshear/,'reject missing, duplicate or unverified identity');
+}
 const flow=read('.github/workflows/verify-football-b029-production.yml');
 for(const marker of ["workflow_run:","workflows: ['Deploy TexasDefined production']","types: [completed]","branches: [main]","conclusion == 'success'","head_repository.full_name == github.repository","actions: read","deployments: read","source_run_attempt","TRIGGER_DEPLOY_ATTEMPT","source_run_id","length == 1","Complete TexasDefined production verification passed","football-b029-25-school-live-chrome-evidence","if-no-files-found: error"])assert.ok(flow.includes(marker),marker);
 assert.doesNotMatch(flow,/workflow_dispatch|pull_request:|deployments: write|contents: write/);
