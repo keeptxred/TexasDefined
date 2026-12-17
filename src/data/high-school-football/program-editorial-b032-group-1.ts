@@ -6,7 +6,7 @@ export const FOOTBALL_PROGRAM_EDITORIAL_B032_GROUP_1 = {
     "slug": "longview-spring-hill",
     "intro": "Spring Hill Panthers football: 4A Division II District 8, official sources and game-day context.",
     "seo": {
-      "title": "Spring Hill Panthers Football | Texas Defined",
+      "title": "Spring Hill Panthers Football",
       "description": "The Panthers are Spring Hill High School in Spring Hill ISD. UIL says Longview Spring Hill to distinguish this school from Longview High; search by the full team name when a calendar just says Longview."
     },
     "schedule": {
@@ -83,7 +83,7 @@ export const FOOTBALL_PROGRAM_EDITORIAL_B032_GROUP_1 = {
     "slug": "loop",
     "intro": "Loop Longhorns football: 1A Division II District 4, official sources and game-day context.",
     "seo": {
-      "title": "Loop Longhorns Football | Texas Defined",
+      "title": "Loop Longhorns Football",
       "description": "Loop’s district feed has carried junior-high and high-school football notices in the same update. Split those listings by team level before recording a kickoff; the later slot in one post is not a standing varsity start time."
     },
     "schedule": {
@@ -97,7 +97,7 @@ export const FOOTBALL_PROGRAM_EDITORIAL_B032_GROUP_1 = {
       "Region 17’s official directory identifies the school district in Gaines County. The directory supports campus context, not a spectator entrance for every Longhorns event.",
       "UIL places Loop in 1A Division II District 4 for six-man football, with Meadow, Southland, Welch Dawson, Wellman-Union and Wilson. A posted game against Lazbuddie need not be a district contest; UIL groups Lazbuddie elsewhere.",
       "The senior-night note against Welch Dawson is a useful example of how Loop’s calendar works: the school listed two team levels under one announcement. A visitor who saves a single time from a shared post can end up watching the wrong squad. Read the label on the relevant event and cross-check it when a later update names the same opponent.",
-      "A Southland notice illustrated a different pattern, with the junior-high game listed at Loop and the high-school game listed away. This is why a location attached to the first line of a campus bulletin is not evidence for the second. The district office and campus county record can orient readers without supplying a claimed stadium entrance."
+      "A Southland notice illustrated a different pattern, with the junior-high game listed at Loop and the high-school game listed away. This is why a location attached to the first line of a campus bulletin is not evidence for the second. The district office and campus county record can orient readers without supplying a claimed stadium entrance. The advisory used separate days as well as sites, a useful detail for households that follow both school levels."
     ],
     "milestones": [
       {
@@ -153,7 +153,7 @@ export const FOOTBALL_PROGRAM_EDITORIAL_B032_GROUP_1 = {
     "slug": "loraine",
     "intro": "Loraine Bulldogs football: 1A Division II District 7, official sources and game-day context.",
     "seo": {
-      "title": "Loraine Bulldogs Football | Texas Defined",
+      "title": "Loraine Bulldogs Football",
       "description": "Loraine’s Bulldogs and Lorena’s Leopards are separate programs. UIL places Loraine in six-man 1A Division II District 7; check the extra i when using a search or calendar."
     },
     "schedule": {
@@ -167,7 +167,7 @@ export const FOOTBALL_PROGRAM_EDITORIAL_B032_GROUP_1 = {
       "Loraine ISD lists Football under Athletics on its official home page. When the linked schedule is unavailable, the district’s contact information is preferable to assuming a third-party time or field remains current.",
       "UIL lists Blackwell, Olfen, Trent and Valera Panther Creek alongside Loraine. The state’s Loraine ISD project record confirms county-level campus context in Mitchell County but does not identify the entrance for a Bulldogs football game.",
       "A useful way to read a Bulldogs listing is to check the UIL opponent spelling before checking the time. UIL’s alignment calls the Panther Creek entry Valera Panther Creek, not a generic Panther Creek school. The alignment establishes which teams share a district; a school bulletin or district contact is still the better authority for a changed venue.",
-      "The district’s directory returns the South Lightfoot address for its school contact. That location can help confirm that websites are discussing the Mitchell County program, but a reader should not copy it into a turn-by-turn route for a Bulldogs game without a home event explicitly tying the game to that place. This guide does not give a purported stadium gate."
+      "The district’s directory returns the South Lightfoot address for its school contact. That location can help confirm that websites are discussing the Mitchell County program, but a reader should not copy it into a turn-by-turn route for a Bulldogs game without a home event explicitly tying the game to that place. This guide does not give a purported stadium gate. Both references answer which school is involved; neither should be used as proof of where the visiting side enters."
     ],
     "milestones": [
       {
@@ -223,7 +223,7 @@ export const FOOTBALL_PROGRAM_EDITORIAL_B032_GROUP_1 = {
     "slug": "lorena",
     "intro": "Lorena Leopards football: 3A Division I District 12, official sources and game-day context.",
     "seo": {
-      "title": "Lorena Leopards Football | Texas Defined",
+      "title": "Lorena Leopards Football",
       "description": "Lorena High’s 2026–28 district notice puts Leopard football in 3A Division I District 12. A separate older district notice describes a 4A alignment; its district number is not evidence of the current class."
     },
     "schedule": {
@@ -237,7 +237,7 @@ export const FOOTBALL_PROGRAM_EDITORIAL_B032_GROUP_1 = {
       "Lorena ISD names Leopard Stadium in its facilities material and has a separate football ticket route. A campus map can identify the school, but match the named venue to the varsity event, particularly for scrimmages and away games.",
       "The school published its Class 3A Division I state championship account after the 2021 title. It belongs to the Leopards’ history and does not substitute for a current UIL district or season record.",
       "The 2026–28 school announcement gives Lorena readers a point of comparison: Franklin, Little River Academy and Troy appear with the Leopards in its football list. Check that announcement’s season before interpreting an older China Spring or La Vega listing. An opponent can still appear on a non-district fixture even when its school is absent from the current district list.",
-      "The school event calendar labels its August 2026 game against La Vega as a scrimmage. That distinction matters to anyone tracking a season: a schedule entry can involve two varsity teams without being a district game or an official regular-season result. Ticketing and event information are more useful when you read the event type as well as the full name."
+      "The school event calendar labels its August 2026 game against La Vega as a scrimmage. That distinction matters to anyone tracking a season: a schedule entry can involve two varsity teams without being a district game or an official regular-season result. Ticketing and event information are more useful when you read the event type as well as the full name. The school notice lists the start and finish of the event under its own date."
     ],
     "milestones": [
       {
@@ -293,7 +293,7 @@ export const FOOTBALL_PROGRAM_EDITORIAL_B032_GROUP_1 = {
     "slug": "lorenzo",
     "intro": "Lorenzo Hornets football: 1A Division II District 3, official sources and game-day context.",
     "seo": {
-      "title": "Lorenzo Hornets Football | Texas Defined",
+      "title": "Lorenzo Hornets Football",
       "description": "Lorenzo ISD’s athletics page links a football schedule labeled for 2026 alongside non-football sports and handbooks. Use that labeled resource rather than a search result for an older Hornets season."
     },
     "schedule": {
@@ -307,7 +307,7 @@ export const FOOTBALL_PROGRAM_EDITORIAL_B032_GROUP_1 = {
       "The 2026–28 UIL packet groups Lorenzo with Amherst, Anton, Cotton Center, Hart and Lazbuddie in 1A Division II District 3. That confirms a six-man classification; it does not establish whether a listed date is at home.",
       "Texas Education Agency’s school archive identifies Lorenzo ISD in Crosby County. It is archival context, not modern parcel or entrance evidence, so confirm the game location with the district before traveling.",
       "For an opponent comparison, look for the Hornets’ actual season attachment rather than a differently dated PDF from the same district. The current athletics page presents football and basketball as separate schedule entries. Opening the attachment whose label matches the football season is a better first check than searching the website for the mascot alone.",
-      "There is also a small but useful geographic distinction: the school’s athletics page footer gives Lorenzo ISD’s mailing information, and the official NCES campus record identifies the Crosby County school. Neither says how to enter an event. That information belongs with the specific matchup and host notice, particularly if Lorenzo is the traveling team."
+      "There is also a small but useful geographic distinction: the school’s athletics page footer gives Lorenzo ISD’s mailing information, and the official NCES campus record identifies the Crosby County school. Neither says how to enter an event. That information belongs with the specific matchup and host notice, particularly if Lorenzo is the traveling team. The older 2024 Hornets schedule is still separately searchable, a reason to confirm the year on the school’s current football attachment."
     ],
     "milestones": [
       {
