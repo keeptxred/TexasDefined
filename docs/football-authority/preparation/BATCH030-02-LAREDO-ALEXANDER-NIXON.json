@@ -15,14 +15,17 @@
         "When scheduling a visit, use the United ISD fixture to verify host designation and actual stadium. The school directory identifies Alexander, not a confirmed stadium entrance."
       ],
       "status": "draft; campus and venue proof still needed before production",
-      "faqThemes": [
-        "school identity",
-        "current UIL football district",
-        "comparison with separate Laredo programs",
-        "district athletic listing",
-        "actual fixture venue",
-        "dated school context"
-      ]
+      "faqDrafts": [
+        {
+          "question": "Can I use a Laredo ISD schedule for Alexander?",
+          "answer": "Use the Alexander and United ISD athletics listings. Alexander is not one of Laredo ISD’s Martin, Nixon and Cigarroa programs."
+        },
+        {
+          "question": "Which local teams share Alexander’s district?",
+          "answer": "Johnson, United and United South all appear with Alexander in UIL’s 2026–28 District 30-6A football filing. Their school-level listings are separate."
+        }
+      ],
+      "reviewState": "Visitor and alignment draft staged; not release-certified."
     },
     {
       "slug": "laredo-cigarroa",
@@ -38,14 +41,17 @@
         "Laredo ISD reports synthetic turf at Shirley Field, but the report identifies a district facility, not an every-game venue guarantee. Look up the Toros’ exact fixture before using the facility address."
       ],
       "status": "draft; campus and venue proof still needed before production",
-      "faqThemes": [
-        "school identity",
-        "current UIL football district",
-        "comparison with separate Laredo programs",
-        "district athletic listing",
-        "actual fixture venue",
-        "dated school context"
-      ]
+      "faqDrafts": [
+        {
+          "question": "Does Cigarroa play in Martin and Nixon’s football district?",
+          "answer": "No. UIL places Cigarroa in 5A Division II District 16; Martin and Nixon are in 5A Division I District 14 for the same cycle."
+        },
+        {
+          "question": "Should I navigate to Shirley Field for every Toros listing?",
+          "answer": "No. The district’s Shirley Field announcement identifies the facility, not all Cigarroa games. Check the host information for the specific varsity matchup."
+        }
+      ],
+      "reviewState": "Visitor and alignment draft staged; not release-certified."
     },
     {
       "slug": "laredo-johnson",
@@ -61,14 +67,17 @@
         "The official LBJ campus page distinguishes the high school from its ninth-grade campus. The United ISD athletics calendar, not either campus address, should settle which stadium hosts a particular game."
       ],
       "status": "draft; campus and venue proof still needed before production",
-      "faqThemes": [
-        "school identity",
-        "current UIL football district",
-        "comparison with separate Laredo programs",
-        "district athletic listing",
-        "actual fixture venue",
-        "dated school context"
-      ]
+      "faqDrafts": [
+        {
+          "question": "Which LBJ does UIL list in District 30-6A?",
+          "answer": "The listing is for Laredo’s Lyndon B. Johnson High School in United ISD, not another Texas high school commonly called LBJ."
+        },
+        {
+          "question": "Do either of the LBJ campus addresses settle a game site?",
+          "answer": "No. The official school page separates the main and ninth-grade campuses. The district’s athletic event should establish the game site."
+        }
+      ],
+      "reviewState": "Visitor and alignment draft staged; not release-certified."
     },
     {
       "slug": "laredo-martin",
@@ -84,14 +93,17 @@
         "The district documents a Friendship Breakfast around Martin–Nixon rivalry week. That example gives local context; use the current LISD athletic listing, not the dated rivalry announcement, to plan a visit."
       ],
       "status": "draft; campus and venue proof still needed before production",
-      "faqThemes": [
-        "school identity",
-        "current UIL football district",
-        "comparison with separate Laredo programs",
-        "district athletic listing",
-        "actual fixture venue",
-        "dated school context"
-      ]
+      "faqDrafts": [
+        {
+          "question": "How do I distinguish Martin’s rivalry history from the current game?",
+          "answer": "Laredo ISD’s Friendship Breakfast account describes a prior rivalry week. Use the athletic directory as the entry point for the current game rather than taking dates from that event story."
+        },
+        {
+          "question": "Where does UIL put Martin football for 2026–28?",
+          "answer": "Martin shares 5A Division I District 14 with Nixon. Cigarroa’s alignment is separate."
+        }
+      ],
+      "reviewState": "Visitor and alignment draft staged; not release-certified."
     },
     {
       "slug": "laredo-nixon",
@@ -107,14 +119,17 @@
         "A district account documents the Friendship Breakfast in rivalry week. For a specific Martin–Nixon game, check which side is designated home and which stadium the fixture actually lists."
       ],
       "status": "draft; campus and venue proof still needed before production",
-      "faqThemes": [
-        "school identity",
-        "current UIL football district",
-        "comparison with separate Laredo programs",
-        "district athletic listing",
-        "actual fixture venue",
-        "dated school context"
-      ]
+      "faqDrafts": [
+        {
+          "question": "What should I check when Nixon plays Martin?",
+          "answer": "Verify the host and the stadium on the current Laredo ISD game notice. The two schools have separate athletics listings even though they share a district."
+        },
+        {
+          "question": "Which Nixon is this?",
+          "answer": "The Mustangs here are Nixon High School in Laredo ISD. Use that school’s athletics directory rather than selecting teams by city or mascot alone."
+        }
+      ],
+      "reviewState": "Visitor and alignment draft staged; not release-certified."
     }
   ]
 }
