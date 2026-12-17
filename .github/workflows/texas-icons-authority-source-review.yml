@@ -9,8 +9,8 @@ on:
       - "src/routes/sitemap-texas-icons[.]xml.ts"
       - "scripts/data/validate-texas-icons-authority-20261217.mjs"
       - ".github/workflows/texas-icons-authority-source-review.yml"
-  schedule:
-    - cron: "30 12 17 3,6,9,12 *"
+  # Recurring 90-day source checks use the existing Supabase authority registry.
+  # Manual dispatch is available for a bounded supplemental editorial review.
   workflow_dispatch:
 permissions:
   contents: read
