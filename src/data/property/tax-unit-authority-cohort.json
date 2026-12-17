@@ -1030,13 +1030,17 @@
         {
           "label": "Wichita Appraisal District 2025 adopted city rates (PDF)",
           "url": "https://wadtx.com/wp-content/uploads/2025/09/website-TAXRATES_2025.pdf"
+        },
+        {
+          "label": "Iowa Park city council adopted tax rate, September 28, 2026 minutes (PDF)",
+          "url": "https://www.iowaparktx.gov/AgendaCenter/ViewFile/Minutes/_09282026-68"
         }
       ],
       "parcel": {
         "label": "Wichita Appraisal District",
         "url": "https://wadtx.com/search/"
       },
-      "insight": "The city’s adopted total is unchanged; maintenance fell by $0.02014 and debt rose by the same amount. The table separately lists Iowa Park ISD, whose rate is not the municipal rate.",
+      "insight": "The September 28, 2026 city council minutes record adoption of the $0.6945 total (Resolution 26-18), matching the county table and prior-year CAD rate. The county shows maintenance fell by $0.02014 while debt rose by the same amount. Iowa Park ISD is separately listed and is not the municipal rate.",
       "verify": "Select CITY OF IOWA PARK on the county tax account, and add school or other unit rates only if those separate entities actually appear on that parcel."
     },
     {
