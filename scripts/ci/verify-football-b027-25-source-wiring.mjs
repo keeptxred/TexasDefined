@@ -1,10 +1,18 @@
+import {isBatch028Assigned,batch028PreAssignmentView} from './football-b028-source-state.mjs';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {B027_SLUGS,B027_ORIGINAL_GOOGLE_ELIGIBLE,B027_ORIGINAL_GOOGLE_STAGED,isBatch027SourceImplemented,certifiedBatch027,batch027SourceView,isBatch027Assigned,batch027AssignmentView,batch027PreAssignmentView} from './football-b027-source-state.mjs';
 import {certifiedBatch026} from './football-b026-source-state.mjs';
 import {validateLedger} from '../data/check-football-authority-official-sources.mjs';
 const read=p=>readFileSync(new URL('../../'+p,import.meta.url),'utf8');
-const rawReg=JSON.parse(read('docs/football-authority/REGISTRY.json'));
+const currentReg=JSON.parse(read('docs/football-authority/REGISTRY.json'));
+if(currentReg.batch.number===28){
+ assert.ok(isBatch028Assigned(currentReg),'Exact canonical Batch028 assignment');
+ for(const mutate of [r=>{r.batch.slugs[0]=r.batch.slugs[1]},r=>{r.schoolRecords.find(x=>x.batch===28).status='VERIFIED'},r=>{r.schoolRecords.find(x=>x.batch===28).actualProductionVerified=true},r=>{r.counts.VERIFIED=656},r=>{r.completedBatches.find(x=>x.number===27).technicalAcceptance.artifactSha256='0'.repeat(64)}]){
+ const bad=structuredClone(currentReg);mutate(bad);assert.ok(!isBatch028Assigned(bad)||!certifiedBatch027(batch028PreAssignmentView(bad)));
+ }
+}
+const rawReg=batch028PreAssignmentView(currentReg);
 assert.ok(isBatch027SourceImplemented(rawReg)||certifiedBatch027(rawReg),'Exact source-only state or independently audited signed certificate');
 if(certifiedBatch027(rawReg)){
  for(const mutate of [r=>{r.schoolRecords.find(x=>x.batch===27).status='IMPLEMENTED'},r=>{r.schoolRecords.find(x=>x.batch===27).actualProductionVerified=false},r=>{r.schoolRecords.find(x=>x.batch===27).technicalBrowserRun=1},r=>{r.batch.slugs[0]=r.batch.slugs[1]},r=>{r.counts.VERIFIED=654},r=>{r.schoolRecords.find(x=>x.batch===27).schoolPhotoReuseRightsAccepted=true},r=>{r.batch.technicalAcceptance.independentZipSha256Matches=false},r=>{r.batch.technicalAcceptance.artifactSha256='0'.repeat(64)},r=>{r.batch.technicalAcceptance.googleSitemapEligible=21},r=>{r.batch.technicalAcceptance.editorialSourceAuditPassed=false},r=>{r.completedBatches.find(x=>x.number===27).technicalAcceptance.independentPngDecodes=74}]){

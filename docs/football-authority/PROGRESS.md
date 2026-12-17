@@ -1,3 +1,7 @@
+## 2026-12-16 — Batch028 exact 25-school assignment proposed
+
+Batch027 protected graduation [#8213](https://github.com/keeptxred/TexasDefined/pull/8213) merged `082b5707e84c5c0e6e8ca79e5c170b6fea7c3644`, 31 successful workflows, exact main registry 655 VERIFIED / 0 IMPLEMENTED / 637 NOT_REVIEWED. Reserve Kaufman through Klein Forest; see [BATCH028-INTAKE.md](BATCH028-INTAKE.md). Next: protected assignment, individual first-five source guides then remaining 20, signed production Chrome, independent ZIP audit and exact-25 graduation. No new verification or Batch029.
+
 ## 2026-12-16 — Batch027 independent audit passed; protected exact-25 certification proposed
 
 [Independent audit #49828978919](https://github.com/keeptxred/TexasDefined/actions/runs/49828978919) passed and protected PR #8203 merged. Original ZIP hash, signed deployment and 75 PNGs independently verified; 75 viewport, 25 county and 25 delivery checks, exact 20/5 split; editorial audit 125 paragraphs, 150 FAQs, 83 milestones and 24 supported venues. See [BATCH027-PRODUCTION-EVIDENCE.md](BATCH027-PRODUCTION-EVIDENCE.md). Proposed 655 VERIFIED / 0 IMPLEMENTED / 637 NOT_REVIEWED, preserving all 630 prior records and certificates. Next: protected graduation merge and verify exact main registry; no Batch028 before that. No photo rights, actual Google indexing, full scores, manual accessibility or human signoff claimed.
