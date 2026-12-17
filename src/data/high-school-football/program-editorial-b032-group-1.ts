@@ -51,7 +51,7 @@ export const FOOTBALL_PROGRAM_EDITORIAL_B032_GROUP_1 = {
       "sourceUrl": "https://www.shisd.net/apps/pages/index.jsp?pREC_ID=2440203&type=d&uREC_ID=3761276",
       "sourceLabel": "Official district or school facility evidence",
       "verifiedAt": "2026-12-17",
-      "note": "Use this facility only when confirmed by the latest official event listing."
+      "note": "Official material documents varsity home use; confirm the exact fixture and location before traveling."
     }
   },
   "loop": {
@@ -173,14 +173,7 @@ export const FOOTBALL_PROGRAM_EDITORIAL_B032_GROUP_1 = {
         "question": "What stadium name does Lorena ISD use?",
         "answer": "The facilities listing names Leopard Stadium; confirm that your actual varsity event uses it before using the campus directions."
       }
-    ],
-    "venue": {
-      "name": "Leopard Stadium",
-      "sourceUrl": "https://www.lorenaisd.net/apps/pages/index.jsp?pREC_ID=1144116&type=d&uREC_ID=715528",
-      "sourceLabel": "Official district or school facility evidence",
-      "verifiedAt": "2026-12-17",
-      "note": "Use this facility only when confirmed by the latest official event listing."
-    }
+    ]
   },
   "lorenzo": {
     "slug": "lorenzo",
