@@ -115,7 +115,7 @@ test("Blue Bell factory photo uses verified 2008 photographer rights on exact Co
     `/media/remote?url=${encodeURIComponent("https://example.com/" + file)}`,
   ]) assert.equal(imageRightsFor(candidate), null, candidate);
   const route = readFileSync("src/routes/article.$slug.tsx", "utf8");
-  assert.ok(route.includes("Modern_Blue_Bell_Creameries_factory_located_in_Brenham"));
+  assert.ok(route.includes('(await import("@/data/image-rights")).imageRightsFor(article.hero.src)'));
   assert.ok(route.includes("...(imageRights ?? {})"));
   const ledger = readFileSync("src/data/heritage-photo-license-links.ts", "utf8");
   assert.ok(ledger.includes("File:Modern_Blue_Bell_Creameries_factory_located_in_Brenham,_Texas.jpg"));
@@ -135,7 +135,7 @@ test("1836 Edmund Francis Lee map uses public-domain mark, not private copyright
   }
   assert.equal(imageRightsFor("https://example.com/wiki/Special:Redirect/file/" + file), null);
   assert.equal(imageRightsFor("https://commons.wikimedia.org/wiki/Special:Redirect/file/replaced-" + file), null);
-  assert.ok(readFileSync("src/routes/article.$slug.tsx", "utf8").includes("Lee_Map_of_Texas_1836_UTA"));
+  assert.ok(readFileSync("src/routes/article.$slug.tsx", "utf8").includes('(await import("@/data/image-rights")).imageRightsFor(article.hero.src)'));
 });
 
 test("Big Tex, Magoffin Home and Fredericksburg Marktplatz use exact source-verified rights", () => {
@@ -164,9 +164,7 @@ test("Big Tex, Magoffin Home and Fredericksburg Marktplatz use exact source-veri
     ]) assert.equal(imageRightsFor(candidate), null, candidate);
   }
   const route = readFileSync("src/routes/article.$slug.tsx", "utf8");
-  for (const marker of ["State_Fair_of_Texas_September_2019_13", "Magoffin_home_2009", "Fredericksburg(?:%2520|%20| )July"]) {
-    assert.ok(route.includes(marker), marker);
-  }
+  assert.ok(route.includes('(await import("@/data/image-rights")).imageRightsFor(article.hero.src)'));
 });
 
 test("Ocho Restaurant cafe-table photo uses independently sourced Nan Palmero CC BY 2.0 rights", () => {
@@ -192,7 +190,7 @@ test("Ocho Restaurant cafe-table photo uses independently sourced Nan Palmero CC
     "/remote?url=" + encodeURIComponent("https://example.com/" + file),
   ]) assert.equal(imageRightsFor(candidate), null, candidate);
   const route = readFileSync("src/routes/article.$slug.tsx", "utf8");
-  assert.ok(route.includes("Cafe_Table_at_Ocho_Restaurant"));
+  assert.ok(route.includes('(await import("@/data/image-rights")).imageRightsFor(article.hero.src)'));
   assert.ok(route.includes("...(imageRights ?? {})"));
 });
 
@@ -217,13 +215,10 @@ test("Britten USA hero photo uses exact Commons-verified Dustin Moore CC BY 2.0 
     "/remote?url=" + encodeURIComponent("https://example.com/Britten%20USA.jpg"),
   ]) assert.equal(imageRightsFor(candidate), null, candidate);
   const route = readFileSync("src/routes/article.$slug.tsx", "utf8");
-  assert.ok(route.includes("Britten(?:%2520|%20| )USA"),
-    "The loader must recognize double-encoded Commons filenames in /media/remote");
+  assert.ok(route.includes('(await import("@/data/image-rights")).imageRightsFor(article.hero.src)'));
   const doubleEncoded = "https://texasdefined.com/media/remote?url=" + encodeURIComponent(source);
-  const loaderGate = /Britten(?:%2520|%20| )USA/;
-  assert.ok(loaderGate.test(doubleEncoded), "The previously missed live source must load the exact-rights module");
   assert.deepEqual(imageRightsFor(doubleEncoded), expected);
-  assert.ok(!loaderGate.test("https://commons.wikimedia.org/wiki/Special:Redirect/file/Unrelated.jpg"));
+  assert.equal(imageRightsFor("https://commons.wikimedia.org/wiki/Special:Redirect/file/Unrelated.jpg"), null);
   assert.ok(route.includes("...(imageRights ?? {})"));
 });
 
@@ -264,14 +259,28 @@ test("historically verified fall photos keep their existing rights", () => {
   assert.equal(rights.license, "https://creativecommons.org/licenses/by/4.0/");
 });
 
+test("article loader checks actual image provenance rather than a filename allowlist", () => {
+  const source = readFileSync("src/routes/article.$slug.tsx", "utf8");
+  assert.ok(source.includes('(await import("@/data/image-rights")).imageRightsFor(article.hero.src)'));
+  assert.ok(!source.includes('Britten(?:%2520|%20| )USA'));
+  const original = "https://commons.wikimedia.org/wiki/Special:Redirect/file/Britten%20USA.jpg?width=1600";
+  const proxied = "/remote?url=" + encodeURIComponent(original);
+  const nested = "/remote?url=" + encodeURIComponent(proxied);
+  for (const url of [original, proxied, nested]) {
+    assert.equal(imageRightsFor(url)?.creator.name, "Dustin Moore");
+  }
+  assert.equal(imageRightsFor("https://example.org/wiki/Special:Redirect/file/Britten%20USA.jpg"), null);
+});
+
 test("both SEO head routes attach the verified data to the published ImageObject", () => {
   const article = readFileSync("src/routes/article.$slug.tsx", "utf8");
   const destination = readFileSync("src/routes/destination.$slug.tsx", "utf8");
   assert.ok(article.includes("imageRightsFor(article.hero.src)"));
   assert.ok(article.includes("...(imageRights ?? {})"));
-  assert.ok(article.includes("ray-roberts-lake-isle-du-bois-unit"));
+  const registry = readFileSync("src/data/image-rights.ts", "utf8");
+  assert.ok(registry.includes("ray-roberts-lake-isle-du-bois-unit"));
   for (const photo of photos.slice(0, 4)) {
-    assert.ok(article.includes(photo.file.split("_")[0]), photo.page);
+    assert.ok(registry.includes(photo.file.split("_")[0]), photo.page);
   }
   assert.ok(article.includes("href={imageRights.acquireLicensePage}"),
     "Readers must receive the image's original source and reuse information");
