@@ -1,0 +1,7 @@
+# Batch041 isolated source preparation
+
+Exact [reservation](https://github.com/keeptxred/TexasDefined/issues/8218#issuecomment-7820102710), base `a1c617d707ba0deec733a9e33a88c36e31cf1f29`, registry blob `d2cfb82a96d74862c60b24036d9b85dfeafc2e18`. Schools 1–5 have researched drafts; 6–25 remain. All 25 exact-current physical-county records pinned: 24 NCES exact points, plus exact agency TDLR/current school address proof for Prosper Richland, whose NCES stale placeholder in Denton is not the current 3450 Prairie Drive Collin County campus. Three exact PSJA campuses separate from B040 original San Juan Bears, Boles ISD and Ford in Quinlan ISD separate. No route promotion or shared edits.
+
+Priddy reserved in evidence-only hold: district’s Aug 6 2025 schedule is historical; opposing coach interview reporting cancellation, no independently accessible exact 2026 school/UIL outcome. Keep old external fixtures, wins, forfeits and stadium unclaimed. Premont official dated games, Carlisle UIL quarterfinal date, Princeton dated school events and Progreso team-video plus direct identity recorded separately.
+
+First-five source checkpoint only; exact native test pending after execution connection repair. Do not count as tested/certified or promote before 4 native tests pass on immutable readback.
