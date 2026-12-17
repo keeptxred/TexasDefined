@@ -14,16 +14,16 @@ export const manifest = [
   { routes: ['/texas-dmv'], url: 'https://www.txdmv.gov/regional-service-centers', markers: [/bonded title/i] },
   { routes: ['/texas-dmv', '/texas-vehicle-registration', '/texas-toll-tags'], url: 'https://www.txdmv.gov/motorists/buying-or-selling-a-vehicle', markers: [/30 days/i, /vehicle transfer notification/i] },
   { routes: ['/texas-vehicle-registration','/texas-vehicle-registration-renewal','/texas-vehicle-registration-fees-taxes'], url: 'https://www.txdmv.gov/motorists/register-your-vehicle', markers: [/Bexar/i, /90 days/i, /50\.75/, /7\.50/] },
-  { routes: ['/texas-vehicle-registration','/texas-vehicle-registration-renewal'], url: 'https://www.dps.texas.gov/section/vehicle-inspection/faq/bexar-county-emission-inspections', markers: [/November 1,? 2026/i] },
+  { routes: ['/texas-vehicle-registration','/texas-vehicle-registration-renewal'], url: 'https://www.dps.texas.gov/section/vehicle-inspection/faq/bexar-county-emission-inspections', markers: [/Nov(?:ember)? 1\s*(?:st)?\s*,? 2026/i] },
   { routes: ['/texas-vehicle-registration-renewal','/replace-texas-registration-receipt'], url: 'https://www.txdmv.gov/motorists/track', markers: [/31 days/i] },
   { routes: ['/texas-vehicle-registration-fees-taxes'], url: 'https://comptroller.texas.gov/taxes/motor-vehicle/private-party-spv.php', markers: [/80 percent|80%/i, /30 calendar days/i] },
   { routes: ['/texas-vehicle-registration-fees-taxes'], url: 'https://www.txdmv.gov/sites/default/files/body-files/FeeChart_1C.pdf', pdf: true },
   { routes: ['/replace-texas-registration-receipt'], url: 'https://www.txdmv.gov/sites/default/files/form_files/VTR-275.pdf', pdf: true },
   { routes: ['/replace-texas-registration-receipt'], url: 'https://www.txdmv.gov/sites/default/files/form_files/VTR-60.pdf', pdf: true },
   { routes: ['/texas-toll-tags'], url: 'https://www.txdot.gov/discover/toll-roads-managed-lanes/paying-tolls/how-tags-work.html', markers: [/HCTRA/i, /EZ TAG/i] },
-  { routes: ['/find-my-utilities'], url: 'https://gis.puc.texas.gov/', markers: [/water/i, /electric/i] },
+  { routes: ['/find-my-utilities'], url: 'https://gis.puc.texas.gov/', interactive: true },
   { routes: ['/find-my-utilities'], url: 'https://opuc.texas.gov/consumer-advice-on-electric-bills-rate-plans/', markers: [/Power to Choose/i] },
-  { routes: ['/find-my-utilities'], url: 'https://www.puc.texas.gov/WaterSearch/SearchAddress/Find', markers: [/water/i] },
+  { routes: ['/find-my-utilities'], url: 'https://www.puc.texas.gov/WaterSearch/SearchAddress/Find', interactive: true },
 ];
 const DAY = 86_400_000;
 export function reviewDue(now = new Date()) {
@@ -34,6 +34,9 @@ export function classify(entry, { status, body, contentType }) {
   if (entry.pdf) return contentType.includes('application/pdf') && body.startsWith('%PDF-')
     ? { result: 'reachable-only', detail: 'PDF reachable; contents require human review' }
     : { result: 'source-changed', detail: 'Expected form or fee chart PDF' };
+  if (entry.interactive) return /text\/html/i.test(contentType) && body.length > 100
+    ? { result: 'reachable-only', detail: 'Interactive map or address form reachable; verify loaded application manually' }
+    : { result: 'source-changed', detail: 'Expected interactive HTML tool' };
   const normalized = body.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi,' ').replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi,' ').replace(/<[^>]+>/g,' ').replace(/&(?:nbsp|#160);/g,' ').replace(/\s+/g,' ');
   const missing = entry.markers.filter((re) => !re.test(normalized)).map(String);
   return missing.length ? { result: 'source-changed', detail: 'Missing expected marker: ' + missing.join(', ') } : { result: 'markers-present', detail: 'Presence only; not verified against all claims' };

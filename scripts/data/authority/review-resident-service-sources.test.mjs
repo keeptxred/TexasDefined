@@ -14,6 +14,9 @@ test('notice changes, source failure and PDF mismatch rather than blindly updati
   assert.equal(classify(entry,{status:403,body:'Coming soon',contentType:'text/html'}).result,'unverified-http');
   assert.equal(classify({pdf:true},{status:200,body:'Login',contentType:'text/html'}).result,'source-changed');
   assert.equal(classify({pdf:true},{status:200,body:'%PDF-example',contentType:'application/pdf'}).result,'reachable-only');
+  const bexar = manifest.find(row => row.url.includes('bexar-county-emission'));
+  assert.equal(classify(bexar,{status:200,body:'<p>Nov 1<sup>st</sup>, 2026</p>',contentType:'text/html'}).result,'markers-present');
+  assert.equal(classify({interactive:true},{status:200,body:'<html>' + 'x'.repeat(200) + '</html>',contentType:'text/html'}).result,'reachable-only');
   assert.equal((await checkEntry(entry, async () => {throw Error('network');})).result,'unverified-transport');
   assert.equal(reviewDue(new Date('2027-01-16T00:00:00Z')),false);
   assert.equal(reviewDue(new Date('2027-01-17T00:00:00Z')),true);
