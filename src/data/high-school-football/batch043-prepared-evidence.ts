@@ -465,5 +465,45 @@ export const BATCH043_CAMPUS_COUNTY_EVIDENCE = [
     "address": "5720 MCNEIL DR",
     "nces": "483808006469",
     "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=483808006469&Miles=10&SchoolPageNum=3&Search=1&Zip=78759"
+  },
+  {
+    "slug": "round-rock-stony-pt",
+    "county": "williamson",
+    "address": "1801 TIGER TRAIL",
+    "nces": "483808008412",
+    "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=483808008412"
+  },
+  {
+    "slug": "round-rock-westwood",
+    "county": "williamson",
+    "address": "12400 MELLOW MEADOW DR",
+    "nces": "483808005805",
+    "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=483808005805&Miles=20&NumOfSchoolsRange=more&NumOfStudentsRange=more&SchoolPageNum=2&Search=1&Zip=78730"
+  },
+  {
+    "slug": "royal",
+    "county": "waller",
+    "address": "34499 ROYAL RD",
+    "nces": "483819004264",
+    "source": "https://rptsvr1.tea.texas.gov/cgi/sas/broker?_debug=0&_program=perfrept.perfmast.sas&_service=marykay&ccyy=2026&id=237905002&lev=C&prgopt=reports%2Ftapr%2Fccmr_sub.sas",
+    "addressSource": "https://www.royal-isd.net/o/high-school/"
+  },
+  {
+    "slug": "royse-city",
+    "county": "hunt",
+    "address": "700 FM 2642",
+    "nces": "483822004268",
+    "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=483822004268",
+    "addressSource": "https://www.rcisd.org/o/rchs/page/contact-us/",
+    "countyCorroboration": "https://plans.txdot.gov/pub/txdot/get-involved/par/fm2642/090120-documentation-meeting.pdf#page=4",
+    "note": "NCES physical campus is Hunt; TEA TAPR Rockwall County district administrative header is not physical campus evidence."
+  },
+  {
+    "slug": "rule",
+    "county": "haskell",
+    "address": "1100 UNION AVE",
+    "nces": "483828004270",
+    "source": "https://www.uiltexas.org/form/aplus/register.php?-action=browse&-recid=9655",
+    "addressSource": "https://www.rule.esc14.net/"
   }
 ] as const;

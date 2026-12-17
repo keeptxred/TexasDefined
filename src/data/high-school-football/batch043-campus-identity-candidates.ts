@@ -118,5 +118,45 @@ export const BATCH043_CAMPUS_IDENTITY_CANDIDATES = [
     "identitySource": "https://mcneil.roundrockisd.org/o/mcneil/page/about-us",
     "mascot": "Mavericks",
     "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "round-rock-stony-pt",
+    "campusId": "483808008412",
+    "schoolName": "Stony Point High School",
+    "identitySource": "https://cedarvalley.roundrockisd.org/o/stonypoint/page/about-us",
+    "mascot": "Tigers",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "round-rock-westwood",
+    "campusId": "483808005805",
+    "schoolName": "Westwood High School",
+    "identitySource": "https://westwood.roundrockisd.org/o/westwood/page/about-us",
+    "mascot": "Warriors",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "royal",
+    "campusId": "483819004264",
+    "schoolName": "Royal High School",
+    "identitySource": "https://www.royal-isd.net/page/falcon-athletics",
+    "mascot": "Falcons",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "royse-city",
+    "campusId": "483822004268",
+    "schoolName": "Royse City High School",
+    "identitySource": "https://www.rcisd.org/o/rchs/article/1264566",
+    "mascot": "Bulldogs",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "rule",
+    "campusId": "483828004270",
+    "schoolName": "Rule School",
+    "identitySource": "https://www.rule.esc14.net/pages/uploaded_files/school%20calendar%202024%20-%202024_25%20calendar.pdf#page=1",
+    "mascot": "Bobcats",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
   }
 ] as const;
