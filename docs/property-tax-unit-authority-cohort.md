@@ -1,0 +1,18 @@
+# Local adopted-rate authority cohort: 25 existing taxing-unit pages
+
+Tracking: [#8248](https://github.com/keeptxred/TexasDefined/issues/8248), prioritized from finalized GSC 2026-11-17–2026-12-14. This is scoped to the 25 existing canonical slugs recorded in `src/data/property/tax-unit-authority-cohort.json`. It is independent of the statewide Comptroller import, TEA historical-component gap backlog, #8218/#4702, and already-concluded West Wharton hospital or separately active Vernon/Knox/Edna/Jackson ESD work.
+
+## Evidence and interpretation
+
+- Each record matches the existing route, taxing-unit classification and a county association before it is returned by the server. The 25 published URLs were individually checked before editing. No new routes or calculator inputs.
+- Reviewed December 17, 2026. There are 23 separately evidenced tax-year 2026 adopted rates, and 2 prior-year-only cases. Every local row lists source, year and components if reported. Data is stored as dollars per $100 **unit-taxable** value; the tables use fixed hypothetical taxable values of $100,000, $250,000 and $500,000, not house prices. Round charges to cents only at presentation.
+- Harris County source: adopted, maintenance and debt columns in each precisely named code's subtable. Other sources: CAD adopted tables, official truth-in-taxation county tables, district counsel public disclosures and a signed district tax order. A proposed, NNR or voter-approval figure is not an adopted rate.
+- MUD 457 (2026 county all-zero row; no confirmed adopted order) and Kendall WCID 2A (proposed 2026 TBD) are deliberately 2025-only. MUD 460 and 504 have all-zero county rows but independent explicit nonzero adopted 2026 district disclosures; no substitution into the county or statewide series. Road debt is included in the rates, not added to them. Tiki FWSD 6 (M09) has an unresolved 2025 statewide/local total conflict (0.085476 vs 0.194); the independently matched, local 2026 CAD total is 0.239. The local historical series is separately labeled. Harris MUD 109 2024 and Kendall 2A 2023 local records do not turn their statewide gaps into zero rates.
+- Beaumont ISD, Brazoria MUD 28 and Collin CR412 current locally published total-only reports do not establish current components. Do not extrapolate older splits.
+- Maintain the canonical, original history, robots/indexability threshold, and statewide calculator safety policies. Local evidence may describe a newer year but does not establish a finalized statewide rate, levy or receipt. No fabricated addresses, individual parcel details, or rate advice.
+
+## Verification and ongoing work
+
+Deterministic gate: `node scripts/data/validate-tax-unit-authority-cohort.mjs` and the monitor self-test are registered in the canonical premerge contract. Monthly read-only source watchdog verifies current and previous row text against source-year and matching entity identifiers, with bounded concurrency and timeouts. Evidence access failure or drift fails the job, retaining diagnostics, rather than silently updating values or marking review complete. The quarterly review deadline is 2027-03-17; the next editor should inspect actual adopted records, compare same-year statewide values and update precise sources, calculations and review date together. Do not set a new date merely because a job ran.
+
+After merge and deployment, run `node scripts/ci/verify-tax-unit-authority-cohort-production.mjs` for the 25 canonical routes and direct Worker origins; verify visible SSR source and unit identifiers, year, separate state history, canonical, and the 2 prior-year-only disclosures. The native site deployment and protected merge gate remain authoritative.

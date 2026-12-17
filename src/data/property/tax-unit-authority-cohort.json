@@ -1,0 +1,1136 @@
+{
+  "reviewedOn": "2026-12-17",
+  "recheckBy": "2027-03-17",
+  "records": [
+    {
+      "slug": "harris-county-mud-151",
+      "county": "harris",
+      "type": "special-district",
+      "identifier": "HC MUD 151 – 451",
+      "rows": [
+        {
+          "year": 2024,
+          "totalRate": 0.298,
+          "operationsRate": 0.298,
+          "debtRate": 0.0,
+          "roadRate": null,
+          "source": 0
+        },
+        {
+          "year": 2025,
+          "totalRate": 0.298,
+          "operationsRate": 0.298,
+          "debtRate": 0.0,
+          "roadRate": null,
+          "source": 0
+        },
+        {
+          "year": 2026,
+          "totalRate": 0.321,
+          "operationsRate": 0.321,
+          "debtRate": 0.0,
+          "roadRate": null,
+          "source": 0
+        }
+      ],
+      "sources": [
+        {
+          "label": "Harris County Tax Office adopted rates",
+          "url": "https://www.hctax.net/Property/TaxRates"
+        },
+        {
+          "label": "MUD 151 district documents and tax orders",
+          "url": "https://www.hcmud151.com/documents/"
+        }
+      ],
+      "parcel": {
+        "label": "Harris Central Appraisal District account lookup",
+        "url": "https://hcad.org/"
+      },
+      "insight": "The 2026 increase is entirely in maintenance and operations: the county reports no debt-rate component in either 2025 or 2026. On a fixed $250,000 district-taxable value, the increase is $57.50; a zero debt-rate component is not proof that there are no district obligations.",
+      "verify": "Match code 451 on the taxing-unit list. For a closing estimate, compare the district’s signed rate order with the tax bill instead of using a neighboring MUD’s rate."
+    },
+    {
+      "slug": "ricewood-mud",
+      "county": "harris",
+      "type": "special-district",
+      "identifier": "RICEWOOD MUD – 804",
+      "rows": [
+        {
+          "year": 2024,
+          "totalRate": 0.34,
+          "operationsRate": 0.16,
+          "debtRate": 0.18,
+          "roadRate": null,
+          "source": 0
+        },
+        {
+          "year": 2025,
+          "totalRate": 0.335,
+          "operationsRate": 0.165,
+          "debtRate": 0.17,
+          "roadRate": null,
+          "source": 0
+        },
+        {
+          "year": 2026,
+          "totalRate": 0.345,
+          "operationsRate": 0.175,
+          "debtRate": 0.17,
+          "roadRate": null,
+          "source": 0
+        }
+      ],
+      "sources": [
+        {
+          "label": "Harris County Tax Office adopted rates",
+          "url": "https://www.hctax.net/Property/TaxRates"
+        },
+        {
+          "label": "Ricewood MUD tax information",
+          "url": "https://ricewoodmud.com/tax-information/"
+        },
+        {
+          "label": "Ricewood’s district tax collector",
+          "url": "https://equitaxinc.com/districts/ricewood-mud/"
+        }
+      ],
+      "parcel": {
+        "label": "Harris Central Appraisal District account lookup",
+        "url": "https://hcad.org/"
+      },
+      "insight": "Ricewood’s rate increased by one cent per $100 from 2025 to 2026, entirely from operations; the debt rate held at $0.170. That is $25 more per $250,000 district-taxable value, before any change in appraisal.",
+      "verify": "Search Ricewood by name or county code 804. The separate collector and district tax-information page help distinguish the property-tax levy from the monthly utility charge."
+    },
+    {
+      "slug": "harris-county-mud-457",
+      "county": "harris",
+      "type": "special-district",
+      "identifier": "HC MUD 457 – 376",
+      "rows": [
+        {
+          "year": 2024,
+          "totalRate": 1.41,
+          "operationsRate": 0.225,
+          "debtRate": 1.185,
+          "roadRate": null,
+          "source": 0
+        },
+        {
+          "year": 2025,
+          "totalRate": 1.4158,
+          "operationsRate": 0.2308,
+          "debtRate": 1.185,
+          "roadRate": null,
+          "source": 0
+        }
+      ],
+      "sources": [
+        {
+          "label": "Harris County Tax Office adopted rates",
+          "url": "https://www.hctax.net/Property/TaxRates"
+        },
+        {
+          "label": "MUD 457 collector district record",
+          "url": "https://www.utilitytaxservice.com/DistrictDetail/376"
+        },
+        {
+          "label": "MUD 457 official district documents",
+          "url": "https://www.utilitytaxservice.com/DistrictDocsList/376"
+        }
+      ],
+      "parcel": {
+        "label": "Harris Central Appraisal District account lookup",
+        "url": "https://hcad.org/"
+      },
+      "insight": "The 2025 county rate was $1.4158 per $100; of that, $1.185 was the county’s combined debt category. The collector’s separate capital, contract and road items explain why a simple maintenance-only comparison would badly understate the unit levy.",
+      "verify": "Use county code 376 or the collector’s district record; ask for the latest signed order and an account-specific balance before using a 2026 closing estimate.",
+      "note": "The 2026 Harris County table displays all zeros; the collector record confirms the last dated 2025 amount, not an adopted 2026 zero. No verified 2026 rate is published here."
+    },
+    {
+      "slug": "cypress-fairbanks-isd",
+      "county": "harris",
+      "type": "school-district",
+      "identifier": "CYPRESS-FAIRBANKS ISD – 004",
+      "rows": [
+        {
+          "year": 2024,
+          "totalRate": 1.0869,
+          "operationsRate": 0.6869,
+          "debtRate": 0.4,
+          "roadRate": null,
+          "source": 0
+        },
+        {
+          "year": 2025,
+          "totalRate": 1.0669,
+          "operationsRate": 0.6669,
+          "debtRate": 0.4,
+          "roadRate": null,
+          "source": 0
+        },
+        {
+          "year": 2026,
+          "totalRate": 1.0369,
+          "operationsRate": 0.6669,
+          "debtRate": 0.37,
+          "roadRate": null,
+          "source": 0
+        }
+      ],
+      "sources": [
+        {
+          "label": "Harris County Tax Office adopted rates",
+          "url": "https://www.hctax.net/Property/TaxRates"
+        }
+      ],
+      "parcel": {
+        "label": "Harris Central Appraisal District account lookup",
+        "url": "https://hcad.org/"
+      },
+      "insight": "The county’s 2026 decline is $0.030 per $100 with operations unchanged at $0.6669. The entire difference is the interest-and-sinking rate. This is $75 less school tax on the same $250,000 school-taxable base, not necessarily $75 less on a homeowner’s total bill.",
+      "verify": "Confirm county code 004 and the school line on the account; the school district is not a city or municipal utility district, and the school-taxable value can differ from other lines."
+    },
+    {
+      "slug": "harris-county-mud-528",
+      "county": "harris",
+      "type": "special-district",
+      "identifier": "HC MUD 528 – 559",
+      "rows": [
+        {
+          "year": 2024,
+          "totalRate": 0.68,
+          "operationsRate": 0.26,
+          "debtRate": 0.42,
+          "roadRate": null,
+          "source": 0
+        },
+        {
+          "year": 2025,
+          "totalRate": 0.68,
+          "operationsRate": 0.22,
+          "debtRate": 0.46,
+          "roadRate": null,
+          "source": 0
+        },
+        {
+          "year": 2026,
+          "totalRate": 0.68,
+          "operationsRate": 0.21,
+          "debtRate": 0.47,
+          "roadRate": null,
+          "source": 0
+        }
+      ],
+      "sources": [
+        {
+          "label": "Harris County Tax Office adopted rates",
+          "url": "https://www.hctax.net/Property/TaxRates"
+        }
+      ],
+      "parcel": {
+        "label": "Harris Central Appraisal District account lookup",
+        "url": "https://hcad.org/"
+      },
+      "insight": "The $0.680 total has held from 2024 to 2026, but the mix has shifted from maintenance toward debt service. At $250,000 taxable, the 2026 rate assigns $525 to operations and $1,175 to debt. A flat total can conceal meaningful changes in its funding mix.",
+      "verify": "Use county code 559; compare the district’s debt allocation across tax years if assessing the MUD portion of ownership costs."
+    },
+    {
+      "slug": "galveston-county-fwsd-6-tiki",
+      "county": "galveston",
+      "type": "special-district",
+      "identifier": "GC Fresh Water Supply Dist. No. 6 – M09",
+      "rows": [
+        {
+          "year": 2025,
+          "totalRate": 0.194,
+          "operationsRate": 0.074,
+          "debtRate": 0.12,
+          "roadRate": null,
+          "source": 1
+        },
+        {
+          "year": 2026,
+          "totalRate": 0.239,
+          "operationsRate": 0.079,
+          "debtRate": 0.16,
+          "roadRate": null,
+          "source": 0
+        }
+      ],
+      "sources": [
+        {
+          "label": "Galveston CAD 2026 tax rates and exemptions (PDF)",
+          "url": "https://galvestoncad.org/wp-content/uploads/2026/11/2026-GALVESTON-COUNTY-TAX-RATES-EXEMPTIONS.pdf"
+        },
+        {
+          "label": "Galveston CAD 2025 tax rates and exemptions (PDF)",
+          "url": "https://galvestoncad.org/wp-content/uploads/2025/11/2025_Galveston_Tax_Rates.pdf"
+        },
+        {
+          "label": "Galveston County truth-in-taxation documents",
+          "url": "https://www.galvestoncountytx.gov/our-county/tax-assessor-collector/property-tax/truth-in-taxation"
+        }
+      ],
+      "parcel": {
+        "label": "Galveston CAD parcel and taxing-unit records",
+        "url": "https://galvestoncad.org/"
+      },
+      "insight": "On the CAD’s two same-unit adopted-rate tables, the 2026 increase is $0.045 per $100: $0.005 operations and $0.040 debt. The local-origin series is deliberately separate from statewide totals; the comparison does not use the 2025 Comptroller figure.",
+      "verify": "Find M09 on the parcel and do not confuse the freshwater district with Village of Tiki Island municipal code C56 or Galveston County MUD No. 6. Confirm the actual tax bill before combining them.",
+      "note": "Galveston CAD lists 0.194 in 2025, whereas the imported 2025 Comptroller total is 0.085476. The official local 2026 record is separately identified; the historical discrepancy is unresolved and neither series is silently overwritten."
+    },
+    {
+      "slug": "carrollton-farmers-branch-isd",
+      "county": "denton",
+      "type": "school-district",
+      "identifier": "Carrollton-Farmers Branch ISD (Denton/Dallas county records)",
+      "rows": [
+        {
+          "year": 2025,
+          "totalRate": 0.9481,
+          "operationsRate": 0.7481,
+          "debtRate": 0.2,
+          "roadRate": null,
+          "source": 0
+        },
+        {
+          "year": 2026,
+          "totalRate": 0.9481,
+          "operationsRate": 0.7481,
+          "debtRate": 0.2,
+          "roadRate": null,
+          "source": 0
+        }
+      ],
+      "sources": [
+        {
+          "label": "Denton County truth-in-taxation adopted rates",
+          "url": "https://taxweb.dentoncounty.gov/truth-in-taxation"
+        },
+        {
+          "label": "Dallas County truth-in-taxation adopted rates",
+          "url": "https://www.dallascounty.org/departments/tax/truth-taxation.php"
+        },
+        {
+          "label": "CFBISD board resolutions",
+          "url": "https://www.cfbisd.edu/about-us/board-of-trustees/resolutions"
+        }
+      ],
+      "parcel": {
+        "label": "Denton Central Appraisal District",
+        "url": "https://www.dentoncad.com/"
+      },
+      "insight": "Both county records list the same 2026 rate and components as 2025. An unchanged school rate does not guarantee an unchanged bill when the school-taxable value changes.",
+      "verify": "Use the CAD serving the property’s county, not the city in the district’s name. Dallas County parcels can be checked through the Dallas CAD as well as the linked Dallas County tax table."
+    },
+    {
+      "slug": "tomball-isd",
+      "county": "harris",
+      "type": "school-district",
+      "identifier": "TOMBALL ISD – 026",
+      "rows": [
+        {
+          "year": 2024,
+          "totalRate": 1.0629,
+          "operationsRate": 0.6669,
+          "debtRate": 0.396,
+          "roadRate": null,
+          "source": 0
+        },
+        {
+          "year": 2025,
+          "totalRate": 1.0629,
+          "operationsRate": 0.6669,
+          "debtRate": 0.396,
+          "roadRate": null,
+          "source": 0
+        },
+        {
+          "year": 2026,
+          "totalRate": 1.112095,
+          "operationsRate": 0.6598,
+          "debtRate": 0.452295,
+          "roadRate": null,
+          "source": 0
+        }
+      ],
+      "sources": [
+        {
+          "label": "Harris County Tax Office adopted rates",
+          "url": "https://www.hctax.net/Property/TaxRates"
+        }
+      ],
+      "parcel": {
+        "label": "Harris Central Appraisal District account lookup",
+        "url": "https://hcad.org/"
+      },
+      "insight": "The 2026 adopted school rate rises by $0.049195 per $100 despite a small drop in the maintenance rate; the debt-service rise more than offsets it. At $250,000 school-taxable value the net rate-only change is $122.99.",
+      "verify": "County code 026 identifies the ISD, not the City of Tomball. If an account is in another county associated with the school district, verify the district levy there."
+    },
+    {
+      "slug": "beaumont-isd",
+      "county": "jefferson",
+      "type": "school-district",
+      "identifier": "Beaumont ISD – 101",
+      "rows": [
+        {
+          "year": 2025,
+          "totalRate": 0.93481,
+          "operationsRate": null,
+          "debtRate": null,
+          "roadRate": null,
+          "source": 1
+        },
+        {
+          "year": 2026,
+          "totalRate": 0.92801,
+          "operationsRate": null,
+          "debtRate": null,
+          "roadRate": null,
+          "source": 0
+        }
+      ],
+      "sources": [
+        {
+          "label": "Jefferson CAD 2026 entity tax-rate summary (PDF)",
+          "url": "https://jcad.org/wp-content/uploads/2026/10/2026-ENTITY-TAX-RATE-SUMMARY-.pdf"
+        },
+        {
+          "label": "Jefferson CAD 2025 entity tax-rate summary (PDF)",
+          "url": "https://jcad.org/wp-content/uploads/2025/10/2025-TAX-RATES.pdf"
+        },
+        {
+          "label": "Beaumont ISD property-tax information",
+          "url": "https://www.bmtisd.com/departments/business-finance/homepage/financial-transparency/property-tax-information"
+        }
+      ],
+      "parcel": {
+        "label": "Jefferson Central Appraisal District",
+        "url": "https://jcad.org/"
+      },
+      "insight": "The CAD publishes a $0.00680 per $100 decrease, equivalent to $17 at $250,000 school-taxable value. Its entity summary publishes totals rather than an operations/debt breakdown; the statewide historical components remain separately attributed below.",
+      "verify": "Match entity 101 (school district) rather than Beaumont municipal tax or the CAD’s combined illustrative local tax totals. Verify the school line for the actual parcel."
+    },
+    {
+      "slug": "jarrell-isd",
+      "county": "williamson",
+      "type": "school-district",
+      "identifier": "Jarrell ISD (Williamson County truth-in-taxation)",
+      "rows": [
+        {
+          "year": 2024,
+          "totalRate": 1.1669,
+          "operationsRate": 0.6669,
+          "debtRate": 0.5,
+          "roadRate": null,
+          "source": 0
+        },
+        {
+          "year": 2025,
+          "totalRate": 1.1669,
+          "operationsRate": 0.6669,
+          "debtRate": 0.5,
+          "roadRate": null,
+          "source": 0
+        },
+        {
+          "year": 2026,
+          "totalRate": 1.1668,
+          "operationsRate": 0.6668,
+          "debtRate": 0.5,
+          "roadRate": null,
+          "source": 0
+        }
+      ],
+      "sources": [
+        {
+          "label": "Williamson County 2026 truth-in-taxation summary (PDF)",
+          "url": "https://www.wilcotx.gov/DocumentCenter/View/23189/2026-Truth-in-Taxation-Summary-1?bidId="
+        },
+        {
+          "label": "Jarrell ISD tax-rate information",
+          "url": "https://www.jarrellisd.org/departments/departments/business-office/business-office/tax-rate-information"
+        }
+      ],
+      "parcel": {
+        "label": "Williamson Central Appraisal District",
+        "url": "https://www.wcad.org/"
+      },
+      "insight": "The debt rate stayed at $0.5000 per $100 for all three local years shown, while the 2026 operations rate decreased just $0.0001. That is a 25-cent difference at $250,000 school-taxable value; quoting the rate to only three decimals would conceal the change.",
+      "verify": "Read the Jarrell ISD line, not the separately listed City of Jarrell. Verify the parcel’s school-district assignment at its CAD, including properties outside Williamson County."
+    },
+    {
+      "slug": "galena-park-isd",
+      "county": "harris",
+      "type": "school-district",
+      "identifier": "GALENA PARK ISD – 015",
+      "rows": [
+        {
+          "year": 2024,
+          "totalRate": 1.17191,
+          "operationsRate": 0.8376,
+          "debtRate": 0.33431,
+          "roadRate": null,
+          "source": 0
+        },
+        {
+          "year": 2025,
+          "totalRate": 1.2499,
+          "operationsRate": 0.87559,
+          "debtRate": 0.37431,
+          "roadRate": null,
+          "source": 0
+        },
+        {
+          "year": 2026,
+          "totalRate": 1.28301,
+          "operationsRate": 0.8687,
+          "debtRate": 0.41431,
+          "roadRate": null,
+          "source": 0
+        }
+      ],
+      "sources": [
+        {
+          "label": "Harris County Tax Office adopted rates",
+          "url": "https://www.hctax.net/Property/TaxRates"
+        }
+      ],
+      "parcel": {
+        "label": "Harris Central Appraisal District account lookup",
+        "url": "https://hcad.org/"
+      },
+      "insight": "Operations fell by $0.00689 per $100, but I&S rose by $0.04000; the resulting 2026 tax rate is $0.03311 higher. At a fixed $250,000 school-taxable value that is a net increase of $82.78.",
+      "verify": "Check district code 015 rather than Galena Park city tax. The district’s school boundary is the relevant limit; a municipal address alone is not sufficient."
+    },
+    {
+      "slug": "brazoria-county-mud-28",
+      "county": "brazoria",
+      "type": "special-district",
+      "identifier": "Brazoria County MUD #28 – M28",
+      "rows": [
+        {
+          "year": 2025,
+          "totalRate": 0.56,
+          "operationsRate": null,
+          "debtRate": null,
+          "roadRate": null,
+          "source": 1
+        },
+        {
+          "year": 2026,
+          "totalRate": 0.56,
+          "operationsRate": null,
+          "debtRate": null,
+          "roadRate": null,
+          "source": 0
+        }
+      ],
+      "sources": [
+        {
+          "label": "Brazoria CAD 2026 tax-rate table (PDF, December 1)",
+          "url": "https://brazoriacad.org/wp-content/uploads/2026/12/2026-Tax-Rates-12012026.pdf"
+        },
+        {
+          "label": "Brazoria CAD 2025 tax-rate table (PDF)",
+          "url": "https://brazoriacad.org/wp-content/uploads/2025/11/2025-Tax-Rates.pdf"
+        },
+        {
+          "label": "Brazoria County MUD 28 district website",
+          "url": "https://www.bcmud28.org/"
+        }
+      ],
+      "parcel": {
+        "label": "Brazoria CAD property search",
+        "url": "https://brazoriacad.org/"
+      },
+      "insight": "The CAD shows the total unchanged at $0.56 per $100. Both schedules also list a district-specific percentage homestead exemption with a minimum amount—do not automatically use a school-district exemption or infer a parcel’s district-taxable value from the published rate.",
+      "verify": "Match M28 on the Brazoria CAD account, not another district with the same numeric suffix. Review the exemption columns and obtain the actual district-taxable value before calculating."
+    },
+    {
+      "slug": "gladewater-isd",
+      "county": "gregg",
+      "type": "school-district",
+      "identifier": "Gladewater ISD (Gregg County truth-in-taxation)",
+      "rows": [
+        {
+          "year": 2025,
+          "totalRate": 1.008536,
+          "operationsRate": 0.7552,
+          "debtRate": 0.253336,
+          "roadRate": null,
+          "source": 0
+        },
+        {
+          "year": 2026,
+          "totalRate": 0.993023,
+          "operationsRate": 0.7495,
+          "debtRate": 0.243523,
+          "roadRate": null,
+          "source": 0
+        }
+      ],
+      "sources": [
+        {
+          "label": "Gregg County truth-in-taxation adopted-rate summary",
+          "url": "https://greggcounty.texas.gov/transparency/truth-in-taxation-summary"
+        },
+        {
+          "label": "Gladewater ISD bond information",
+          "url": "https://www.gladewaterisd.com/bond2026"
+        }
+      ],
+      "parcel": {
+        "label": "Gregg Appraisal District",
+        "url": "https://www.gcad.org/"
+      },
+      "insight": "Both rate components decreased in 2026; the net change is $0.015513 per $100. Keep the adopted annual rate distinct from the school district’s bond-election information, which may describe prospective rather than adopted tax outcomes.",
+      "verify": "Use the school-district entry in the county truth-in-taxation table; verify any parcel outside Gregg County in its own appraisal district rather than assuming the municipal rate."
+    },
+    {
+      "slug": "westlake-mud-1",
+      "county": "harris",
+      "type": "special-district",
+      "identifier": "WESTLAKE MUD 001 – 894",
+      "rows": [
+        {
+          "year": 2024,
+          "totalRate": 0.40575,
+          "operationsRate": 0.21575,
+          "debtRate": 0.19,
+          "roadRate": null,
+          "source": 0
+        },
+        {
+          "year": 2025,
+          "totalRate": 0.40575,
+          "operationsRate": 0.23575,
+          "debtRate": 0.17,
+          "roadRate": null,
+          "source": 0
+        },
+        {
+          "year": 2026,
+          "totalRate": 0.42,
+          "operationsRate": 0.25,
+          "debtRate": 0.17,
+          "roadRate": null,
+          "source": 0
+        }
+      ],
+      "sources": [
+        {
+          "label": "Harris County Tax Office adopted rates",
+          "url": "https://www.hctax.net/Property/TaxRates"
+        }
+      ],
+      "parcel": {
+        "label": "Harris Central Appraisal District account lookup",
+        "url": "https://hcad.org/"
+      },
+      "insight": "The debt rate has remained $0.17 per $100 since 2025; 2026’s increase to $0.42 is attributable to operations. Compare the $1,050 illustration at $250,000 district-taxable value to the 2025 $1,014.38 illustration rather than treating the entire increase as bond debt.",
+      "verify": "Verify county code 894, which names Westlake MUD No. 1; a Westlake neighborhood name is not proof of district membership."
+    },
+    {
+      "slug": "harris-county-mud-119",
+      "county": "harris",
+      "type": "special-district",
+      "identifier": "HC MUD 119 – 419",
+      "rows": [
+        {
+          "year": 2024,
+          "totalRate": 0.538,
+          "operationsRate": 0.267,
+          "debtRate": 0.271,
+          "roadRate": null,
+          "source": 0
+        },
+        {
+          "year": 2025,
+          "totalRate": 0.541,
+          "operationsRate": 0.259,
+          "debtRate": 0.282,
+          "roadRate": null,
+          "source": 0
+        },
+        {
+          "year": 2026,
+          "totalRate": 0.54,
+          "operationsRate": 0.28,
+          "debtRate": 0.26,
+          "roadRate": null,
+          "source": 0
+        }
+      ],
+      "sources": [
+        {
+          "label": "Harris County Tax Office adopted rates",
+          "url": "https://www.hctax.net/Property/TaxRates"
+        }
+      ],
+      "parcel": {
+        "label": "Harris Central Appraisal District account lookup",
+        "url": "https://hcad.org/"
+      },
+      "insight": "The 2026 total edges down only $0.001 per $100 because the $0.021 increase in operations nearly offsets the $0.022 decrease in debt. The local 2024 rate is substantially higher than the 2023 rate; this recent pattern is not a guarantee of future rates.",
+      "verify": "Select county code 419, then compare components as well as the total. The minor annual reduction is only $2.50 at a fixed $250,000 district-taxable value."
+    },
+    {
+      "slug": "harris-county-mud-304",
+      "county": "harris",
+      "type": "special-district",
+      "identifier": "HC MUD 304 – 179",
+      "rows": [
+        {
+          "year": 2024,
+          "totalRate": 0.644818,
+          "operationsRate": 0.386818,
+          "debtRate": 0.258,
+          "roadRate": null,
+          "source": 0
+        },
+        {
+          "year": 2025,
+          "totalRate": 0.64,
+          "operationsRate": 0.38,
+          "debtRate": 0.26,
+          "roadRate": null,
+          "source": 0
+        },
+        {
+          "year": 2026,
+          "totalRate": 0.64,
+          "operationsRate": 0.395,
+          "debtRate": 0.245,
+          "roadRate": null,
+          "source": 0
+        }
+      ],
+      "sources": [
+        {
+          "label": "Harris County Tax Office adopted rates",
+          "url": "https://www.hctax.net/Property/TaxRates"
+        }
+      ],
+      "parcel": {
+        "label": "Harris Central Appraisal District account lookup",
+        "url": "https://hcad.org/"
+      },
+      "insight": "The 2026 total matches 2025 at $0.64, while operations increase by $0.015 and debt decreases by the same amount. On a fixed $250,000 base, $37.50 shifts between the two categories without changing the unit’s total.",
+      "verify": "Confirm county code 179 for this numbered district; keep the annual ad valorem rate distinct from any water or sewer bill."
+    },
+    {
+      "slug": "spring-isd",
+      "county": "harris",
+      "type": "school-district",
+      "identifier": "SPRING ISD – 024",
+      "rows": [
+        {
+          "year": 2024,
+          "totalRate": 1.1069,
+          "operationsRate": 0.6669,
+          "debtRate": 0.44,
+          "roadRate": null,
+          "source": 0
+        },
+        {
+          "year": 2025,
+          "totalRate": 1.1369,
+          "operationsRate": 0.7169,
+          "debtRate": 0.42,
+          "roadRate": null,
+          "source": 0
+        },
+        {
+          "year": 2026,
+          "totalRate": 1.1069,
+          "operationsRate": 0.6669,
+          "debtRate": 0.44,
+          "roadRate": null,
+          "source": 0
+        }
+      ],
+      "sources": [
+        {
+          "label": "Harris County Tax Office adopted rates",
+          "url": "https://www.hctax.net/Property/TaxRates"
+        }
+      ],
+      "parcel": {
+        "label": "Harris Central Appraisal District account lookup",
+        "url": "https://hcad.org/"
+      },
+      "insight": "Maintenance drops from $0.7169 to $0.6669, while debt rises from $0.4200 to $0.4400. The net school-rate reduction is $0.03 per $100; separating the two pieces prevents incorrectly describing both components as falling.",
+      "verify": "Look for county code 024; a Spring mailing address can serve multiple school districts, so use the actual school assignment on the CAD account."
+    },
+    {
+      "slug": "collin-county-mud-cr412",
+      "county": "collin",
+      "type": "special-district",
+      "identifier": "Collin County MUD CR 412 – WM412 / 306",
+      "rows": [
+        {
+          "year": 2025,
+          "totalRate": 1,
+          "operationsRate": 0.26,
+          "debtRate": 0.74,
+          "roadRate": null,
+          "source": 1
+        },
+        {
+          "year": 2026,
+          "totalRate": 1,
+          "operationsRate": null,
+          "debtRate": null,
+          "roadRate": null,
+          "source": 0
+        }
+      ],
+      "sources": [
+        {
+          "label": "Collin County current tax rates by jurisdiction (PDF, page 2)",
+          "url": "https://www.collincountytx.gov/docs/default-source/tax-assessor/documents/taxratesummary.pdf"
+        },
+        {
+          "label": "CR412 district public tax disclosure (2025 components)",
+          "url": "https://districtdirectory.org/collin-county/collin-county-municipal-utility-district-no-cr412/"
+        }
+      ],
+      "parcel": {
+        "label": "Collin Central Appraisal District",
+        "url": "https://www.collincad.org/"
+      },
+      "insight": "The 2026 county total of $1.00 per $100 matches the $1.00 sum of the district’s 2025 reported $0.26 operations and $0.74 debt allocations. The district disclosure identifies the 2026 components as proposed; the county schedule establishes the adopted total but not the allocation, so the 2026 components are left unreported here.",
+      "verify": "Use WM412 (county jurisdiction number 306); other numbered Collin County MUDs may have the same rate but are separate taxing units. Confirm the account’s district and exemptions independently."
+    },
+    {
+      "slug": "harris-county-mud-109",
+      "county": "harris",
+      "type": "special-district",
+      "identifier": "HC MUD 109 – 409",
+      "rows": [
+        {
+          "year": 2024,
+          "totalRate": 0.435,
+          "operationsRate": 0.23,
+          "debtRate": 0.205,
+          "roadRate": null,
+          "source": 0
+        },
+        {
+          "year": 2025,
+          "totalRate": 0.435,
+          "operationsRate": 0.235,
+          "debtRate": 0.2,
+          "roadRate": null,
+          "source": 0
+        },
+        {
+          "year": 2026,
+          "totalRate": 0.435,
+          "operationsRate": 0.245,
+          "debtRate": 0.19,
+          "roadRate": null,
+          "source": 0
+        }
+      ],
+      "sources": [
+        {
+          "label": "Harris County Tax Office adopted rates",
+          "url": "https://www.hctax.net/Property/TaxRates"
+        }
+      ],
+      "parcel": {
+        "label": "Harris Central Appraisal District account lookup",
+        "url": "https://hcad.org/"
+      },
+      "insight": "The county’s 2024 adopted rate is $0.435, filling a gap in the statewide reporting record for that year without changing it. The total stays flat through 2026, but the M&O share rises and debt share falls.",
+      "verify": "Use county code 409 and compare the three county observations for a continuous local series. Do not treat a missing statewide 2024 rate as zero.",
+      "note": "The 2024 county rate is shown as independent local evidence, not a rewritten Comptroller row."
+    },
+    {
+      "slug": "harris-county-mud-130",
+      "county": "harris",
+      "type": "special-district",
+      "identifier": "HC MUD 130 – 430",
+      "rows": [
+        {
+          "year": 2024,
+          "totalRate": 0.29,
+          "operationsRate": 0.29,
+          "debtRate": 0.0,
+          "roadRate": null,
+          "source": 0
+        },
+        {
+          "year": 2025,
+          "totalRate": 0.31,
+          "operationsRate": 0.31,
+          "debtRate": 0.0,
+          "roadRate": null,
+          "source": 0
+        },
+        {
+          "year": 2026,
+          "totalRate": 0.32,
+          "operationsRate": 0.31,
+          "debtRate": 0.01,
+          "roadRate": null,
+          "source": 0
+        }
+      ],
+      "sources": [
+        {
+          "label": "Harris County Tax Office adopted rates",
+          "url": "https://www.hctax.net/Property/TaxRates"
+        }
+      ],
+      "parcel": {
+        "label": "Harris Central Appraisal District account lookup",
+        "url": "https://hcad.org/"
+      },
+      "insight": "The county shows no debt-rate component in 2025; in 2026 a $0.010 rate for debt appears while operations stays at $0.310. On $250,000 taxable, that new rate component represents $25.",
+      "verify": "Check county code 430 against the account; the rate record establishes the tax allocation, not the district’s overall debt balance or future obligations."
+    },
+    {
+      "slug": "harris-county-mud-460",
+      "county": "harris",
+      "type": "special-district",
+      "identifier": "HC MUD 460 – 241",
+      "rows": [
+        {
+          "year": 2024,
+          "totalRate": 0.74,
+          "operationsRate": 0.22,
+          "debtRate": 0.52,
+          "roadRate": null,
+          "source": 0
+        },
+        {
+          "year": 2025,
+          "totalRate": 0.74,
+          "operationsRate": 0.25,
+          "debtRate": 0.49,
+          "roadRate": null,
+          "source": 0
+        },
+        {
+          "year": 2026,
+          "totalRate": 0.74,
+          "operationsRate": 0.26,
+          "debtRate": 0.31,
+          "roadRate": 0.17,
+          "source": 1
+        }
+      ],
+      "sources": [
+        {
+          "label": "Harris County Tax Office adopted rates",
+          "url": "https://www.hctax.net/Property/TaxRates"
+        },
+        {
+          "label": "MUD 460 district counsel public disclosure",
+          "url": "https://www.sklawdistrictdata.org/harris-county/harris-county-municipal-utility-district-no-460/"
+        },
+        {
+          "label": "MUD 460 collector district record",
+          "url": "https://www.utilitytaxservice.com/DistrictDetail/241"
+        }
+      ],
+      "parcel": {
+        "label": "Harris Central Appraisal District account lookup",
+        "url": "https://hcad.org/"
+      },
+      "insight": "The district’s 2026 $0.74 total comprises $0.26 maintenance, $0.31 water/sewer debt and $0.17 road debt. The total matches 2025, but the published itemization is more specific than the county’s combined debt category.",
+      "verify": "Match county code 241 and use the district disclosure and collector record to verify current and prior itemization; road debt is part of the district rate, not an additional rate to add again.",
+      "note": "The Harris County 2026 row displays all zeros; the district counsel disclosure explicitly identifies the 2026 adopted nonzero rate. The latter is displayed separately, not substituted into the county or statewide record."
+    },
+    {
+      "slug": "harris-county-mud-504",
+      "county": "harris",
+      "type": "special-district",
+      "identifier": "HC MUD #504 – 337",
+      "rows": [
+        {
+          "year": 2024,
+          "totalRate": 1.05,
+          "operationsRate": 0.275,
+          "debtRate": 0.775,
+          "roadRate": null,
+          "source": 0
+        },
+        {
+          "year": 2025,
+          "totalRate": 1.05,
+          "operationsRate": 0.24,
+          "debtRate": 0.81,
+          "roadRate": null,
+          "source": 0
+        },
+        {
+          "year": 2026,
+          "totalRate": 1.07,
+          "operationsRate": 0.42,
+          "debtRate": 0.55,
+          "roadRate": 0.1,
+          "source": 1
+        }
+      ],
+      "sources": [
+        {
+          "label": "Harris County Tax Office adopted rates",
+          "url": "https://www.hctax.net/Property/TaxRates"
+        },
+        {
+          "label": "MUD 504 signed 2026 order levying taxes (PDF)",
+          "url": "https://hcmud504.org/static/bb5f7858b93d3db22f44b3bd9c6bdc99/2026_Order_Levying_Taxes_057cc69a9f.pdf"
+        },
+        {
+          "label": "MUD 504 district tax information",
+          "url": "https://hcmud504.org/tax-information/"
+        }
+      ],
+      "parcel": {
+        "label": "Harris Central Appraisal District account lookup",
+        "url": "https://hcad.org/"
+      },
+      "insight": "The signed 2026 order levies $0.55 for utility debt, $0.10 for road debt, and $0.42 for maintenance. The total increases $0.02 from 2025. On $250,000 taxable, the road allocation is $250 of the $2,675 unit tax—not a fourth charge added to that total.",
+      "verify": "Match county code 337 and consult the signed order. The district order names water, sewer and drainage debt separately from road debt; the county’s older figures are aggregated.",
+      "note": "The county 2026 row displays zeros, while the signed district order explicitly levies $1.07. Use the order for the local 2026 example; the statewide history remains unchanged."
+    },
+    {
+      "slug": "iowa-park",
+      "county": "wichita",
+      "type": "city",
+      "identifier": "CITY OF IOWA PARK (Wichita County)",
+      "rows": [
+        {
+          "year": 2025,
+          "totalRate": 0.6945,
+          "operationsRate": 0.63568,
+          "debtRate": 0.05882,
+          "roadRate": null,
+          "source": 0
+        },
+        {
+          "year": 2026,
+          "totalRate": 0.6945,
+          "operationsRate": 0.61554,
+          "debtRate": 0.07896,
+          "roadRate": null,
+          "source": 0
+        }
+      ],
+      "sources": [
+        {
+          "label": "Wichita County tax office truth-in-taxation adopted rates",
+          "url": "https://wichitatax.com/property-tax/truth-in-taxation/"
+        },
+        {
+          "label": "Wichita Appraisal District 2025 adopted city rates (PDF)",
+          "url": "https://wadtx.com/wp-content/uploads/2025/09/website-TAXRATES_2025.pdf"
+        }
+      ],
+      "parcel": {
+        "label": "Wichita Appraisal District",
+        "url": "https://wadtx.com/search/"
+      },
+      "insight": "The city’s adopted total is unchanged; maintenance fell by $0.02014 and debt rose by the same amount. The table separately lists Iowa Park ISD, whose rate is not the municipal rate.",
+      "verify": "Select CITY OF IOWA PARK on the county tax account, and add school or other unit rates only if those separate entities actually appear on that parcel."
+    },
+    {
+      "slug": "kendall-county-wcid-2a",
+      "county": "kendall",
+      "type": "special-district",
+      "identifier": "Kendall County Water Control and Improvement District No. 2A",
+      "rows": [
+        {
+          "year": 2023,
+          "totalRate": 0.95,
+          "operationsRate": 0.045,
+          "debtRate": 0.905,
+          "roadRate": null,
+          "source": 0
+        },
+        {
+          "year": 2024,
+          "totalRate": 0.95,
+          "operationsRate": 0.03,
+          "debtRate": 0.92,
+          "roadRate": null,
+          "source": 0
+        },
+        {
+          "year": 2025,
+          "totalRate": 0.95,
+          "operationsRate": 0.06,
+          "debtRate": 0.89,
+          "roadRate": null,
+          "source": 0
+        }
+      ],
+      "sources": [
+        {
+          "label": "District counsel tax-rate disclosure",
+          "url": "https://www.sklawdistrictdata.org/kendall-county/kendall-county-water-control-and-improvement-district-no-2a/"
+        },
+        {
+          "label": "Kendall County WCID 2A documents",
+          "url": "https://www.kendallcountytx.gov/305/KCWCID-2A"
+        }
+      ],
+      "parcel": {
+        "label": "Kendall Appraisal District",
+        "url": "https://kendallad.org/"
+      },
+      "insight": "The last three confirmed totals are all $0.95 per $100, although the debt and operations allocations differ. The locally disclosed 2023 rate also fills a statewide reporting gap; it is not a zero or a new statewide figure.",
+      "verify": "Confirm the suffix 2A on the account, then request the signed 2026 order from the district or its collector before budgeting with a 2026 number. A proposed or pending value is not adopted.",
+      "note": "The district disclosure marks the 2026 proposed rate as pending; the latest independently confirmed adopted rate shown here is tax year 2025."
+    },
+    {
+      "slug": "reid-road-mud-1",
+      "county": "harris",
+      "type": "special-district",
+      "identifier": "REID ROAD MUD 001 – 801",
+      "rows": [
+        {
+          "year": 2024,
+          "totalRate": 0.4,
+          "operationsRate": 0.2425,
+          "debtRate": 0.1575,
+          "roadRate": null,
+          "source": 0
+        },
+        {
+          "year": 2025,
+          "totalRate": 0.39098,
+          "operationsRate": 0.24098,
+          "debtRate": 0.15,
+          "roadRate": null,
+          "source": 0
+        },
+        {
+          "year": 2026,
+          "totalRate": 0.40381,
+          "operationsRate": 0.18,
+          "debtRate": 0.22381,
+          "roadRate": null,
+          "source": 0
+        }
+      ],
+      "sources": [
+        {
+          "label": "Harris County Tax Office adopted rates",
+          "url": "https://www.hctax.net/Property/TaxRates"
+        }
+      ],
+      "parcel": {
+        "label": "Harris Central Appraisal District account lookup",
+        "url": "https://hcad.org/"
+      },
+      "insight": "Reid Road No. 1’s 2026 debt allocation rises $0.07381 while operations decline $0.06098 per $100. The unit’s net rate increases $0.01283; nearby Reid Road No. 2 is a different county row with its own $0.304150 total.",
+      "verify": "Verify code 801 rather than Reid Road MUD No. 2 (code 802). The two similarly named districts must not be interchanged in a parcel estimate."
+    }
+  ]
+}
