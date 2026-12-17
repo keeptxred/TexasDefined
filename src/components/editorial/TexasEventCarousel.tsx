@@ -49,7 +49,7 @@ export function TexasEventCarousel({ events, title = "Upcoming events", eyebrow 
   };
 
   return <section className="ec" aria-labelledby={headingId}>
-    <div className="ec-h"><div><p className="eyebrow ec-e">{eyebrow}</p><h2 id={headingId} className="ec-t">{title}</h2></div><div className="ec-a"><a href={allEventsHref} className="ec-l">View all events</a><a href={calendarHref} className="ec-l">View Calendar</a>{events.length > 1 && <div className="ec-c" aria-label="Event carousel controls"><button type="button" onClick={() => scroll(-1)} className="ec-b" aria-label="Previous events">←</button><button type="button" onClick={() => scroll(1)} className="ec-b" aria-label="Next events">→</button></div>}</div></div>
+    <div className="ec-h"><div><p className="eyebrow ec-e">{eyebrow}</p><h2 id={headingId} className="ec-t">{title}</h2></div><div className="ec-a"><a href={allEventsHref} className="ec-l">View all events</a><a href={calendarHref} className="ec-l">View Calendar</a>{events.length > 1 && <div className="ec-c" role="group" aria-label="Event carousel controls"><button type="button" onClick={() => scroll(-1)} className="ec-b" aria-label="Previous events">←</button><button type="button" onClick={() => scroll(1)} className="ec-b" aria-label="Next events">→</button></div>}</div></div>
     {events.length ? <div ref={viewportRef} className="ec-v" tabIndex={0} role="region" aria-roledescription="carousel" aria-label={`${title} carousel`} onKeyDown={onKeyDown}>
       {events.map((event, index) => {
         const localRailPhoto = event.image && reviewedCalendarRailImage(event.image.url, event.image.sourceUrl, event.image.licenseUrl);
