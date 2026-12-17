@@ -2,7 +2,7 @@ import { Link } from '@tanstack/react-router';
 import { Container } from '@/components/layout/Container';
 
 const description = 'Texas vehicle registration fees, title charges, EV fees, sales and use tax, new-resident tax, gift tax and standard presumptive value explained.';
-const reviewedDate = 'September 14, 2026';
+const reviewedDate = 'December 17, 2026';
 
 const commonFees = [
   ['Cars and light trucks', '$50.75 base registration fee, plus $1 for TexasSure'],
@@ -13,6 +13,7 @@ const commonFees = [
   ['Local county fees', 'Vary by county; TxDMV lists up to $31.50 in common new-resident transactions'],
   ['Processing and handling', '$4.75'],
   ['Inspection replacement fee', '$7.50 for many annual non-commercial registrations'],
+  ['State emissions registration fee', '$2.75 when applicable; separate from testing-station charges'],
   ['New two-year vehicle inspection replacement fee', '$16.75'],
   ['Fully electric vehicle fee', '$200 annually; $400 with a qualifying initial two-year registration'],
 ] as const;
@@ -69,10 +70,18 @@ export function VehicleRegistrationFeesTaxesPage() {
             <p className="max-w-3xl text-base leading-7 text-muted-foreground">The final total depends on vehicle type and weight, county, title transaction, inspection status, plate choice, tax treatment and payment method. These are current statewide or commonly listed TxDMV amounts, not a guaranteed quote for a specific vehicle.</p>
             <div className="mt-6 overflow-x-auto border border-border">
               <table className="w-full min-w-[780px] text-left text-sm">
-                <thead className="border-b border-border bg-muted/40"><tr><th className="px-4 py-3">Charge</th><th className="px-4 py-3">Current planning amount</th></tr></thead>
-                <tbody className="divide-y divide-border">{commonFees.map(([name, amount]) => <tr key={name}><td className="px-4 py-3 font-semibold text-foreground">{name}</td><td className="px-4 py-3 text-muted-foreground">{amount}</td></tr>)}</tbody>
+                <caption className="px-4 py-3 text-left text-xs font-semibold text-muted-foreground">Selected fees; actual charges depend on the vehicle, registration county and transaction.</caption><thead className="border-b border-border bg-muted/40"><tr><th scope="col" className="px-4 py-3">Charge</th><th scope="col" className="px-4 py-3">Current planning amount</th></tr></thead>
+                <tbody className="divide-y divide-border">{commonFees.map(([name, amount]) => <tr key={name}><th scope="row" className="px-4 py-3 font-semibold text-foreground">{name}</th><td className="px-4 py-3 text-muted-foreground">{amount}</td></tr>)}</tbody>
               </table>
             </div>
+          </div>
+        </section>
+
+        <section className="grid gap-8 border-b border-border py-10 lg:grid-cols-[15rem_1fr]">
+          <div><p className="eyebrow text-primary">Worked example</p><h2 className="mt-2 font-display text-3xl">Build a renewal budget, not a quote</h2></div>
+          <div>
+            <p className="leading-7 text-muted-foreground">Assume a qualifying annual passenger-vehicle registration with a hypothetical $10 local fee, no specialty plate, no title transaction and no other charges. Add $50.75 base + $1 TexasSure + $10 local + $7.50 inspection replacement + $4.75 processing = $74.00. With the applicable $2.75 state emissions registration fee, that illustrative total is $76.75, before any emissions testing-station charge. With a qualifying fully electric vehicle and no emissions fee, adding $200 to $74.00 yields $274.00.</p>
+            <p className="mt-4 leading-7 text-muted-foreground">The $10 local fee is an assumption, not a specific county's charge. Consult the <a className="font-semibold underline underline-offset-4" href="https://www.txdmv.gov/sites/default/files/body-files/FeeChart_1C.pdf" target="_blank" rel="noreferrer noopener">TxDMV county fee chart ↗</a> for its stated effective period; the 2026 chart covers January 1 through December 31. Do not carry that year's figures forward without confirming the next chart.</p>
           </div>
         </section>
 
@@ -88,7 +97,8 @@ export function VehicleRegistrationFeesTaxesPage() {
           <div><p className="eyebrow text-primary">Private sales</p><h2 className="mt-2 font-display text-3xl">Standard presumptive value can control the taxable amount</h2></div>
           <div className="space-y-5 text-base leading-7 text-muted-foreground">
             <p>For many private-party used-vehicle purchases, Texas does not automatically accept a low bill-of-sale amount as the tax base. The Comptroller says tax is generally calculated on the greater of the actual sales price or 80% of the vehicle&apos;s standard presumptive value (SPV), unless an exception applies.</p>
-            <p>A timely certified appraisal can establish a different taxable value in qualifying cases. SPV does not apply to every transfer; dealer sales, salvage vehicles, eligible gifts, qualifying even trades and several other categories are treated differently.</p>
+            <p>A qualifying buyer can submit a certified appraisal within 30 calendar days of purchase, but the taxable amount cannot fall below the actual purchase price. The county determines the applicable SPV on the date the vehicle is titled. SPV does not apply to every transfer; dealer sales, salvage vehicles, eligible gifts, qualifying even trades and several other categories are treated differently.</p>
+            <p><strong className="text-foreground">Hypothetical example:</strong> A private-party purchase for $10,000 with an SPV of $15,000 has an 80% SPV threshold of $12,000. With no exception or qualifying appraisal, the greater $12,000 taxable base yields $750 in motor vehicle tax at 6.25%, not $625 based only on the sale price. Title and registration charges are separate.</p>
             <a className="inline-block font-semibold underline decoration-primary/50 underline-offset-4" href="https://comptroller.texas.gov/taxes/motor-vehicle/private-party-spv.php" target="_blank" rel="noreferrer noopener">Texas Comptroller: Private-party purchases and SPV ↗</a>
           </div>
         </section>

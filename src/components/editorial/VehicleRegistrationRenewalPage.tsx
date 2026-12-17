@@ -2,7 +2,7 @@ import { Link } from '@tanstack/react-router';
 import { Container } from '@/components/layout/Container';
 
 const description = 'Renew Texas vehicle registration online, by mail or in person. Check renewal timing, emissions rules, expired-registration limits and sticker delivery.';
-const reviewedDate = 'September 14, 2026';
+const reviewedDate = 'December 17, 2026';
 
 const faq = [
   {
@@ -19,7 +19,7 @@ const faq = [
   },
   {
     question: 'How long can an online registration sticker take to arrive?',
-    answer: 'TxDMV advises allowing approximately three weeks for processing, printing and mailing. The renewal receipt can serve as temporary proof of current registration while the sticker is in transit, subject to TxDMV guidance.',
+    answer: 'TxDMV advises allowing approximately three weeks for processing, printing and mailing. The TxDMV online renewal receipt can serve as proof of current registration for up to 31 days.',
   },
 ];
 
@@ -71,14 +71,15 @@ export function VehicleRegistrationRenewalPage() {
           <div><p className="eyebrow text-primary">Inspection rules</p><h2 className="mt-2 font-display text-3xl">Safety inspection changed; emissions did not disappear</h2></div>
           <div className="space-y-4 text-base leading-7 text-muted-foreground">
             <p>Texas ended the annual safety-inspection requirement for most non-commercial vehicles on January 1, 2025. That does not mean every vehicle can renew without an inspection step. Non-commercial vehicles registered in designated emissions counties still need a passing emissions inspection before renewal unless an exemption applies, and commercial vehicles remain subject to separate inspection requirements.</p>
-            <p>If you recently moved counties, check the current TxDMV list before renewing because the emissions rule follows the registration county. Do not rely on an older checklist or a prior county&apos;s requirements.</p>
+            <p>Bexar County began emissions inspections on November 1, 2026, for qualifying gasoline-powered vehicles aged 2 through 24 model years. TxDMV currently lists 18 emissions counties: Bexar, Brazoria, Collin, Dallas, Denton, El Paso, Ellis, Fort Bend, Galveston, Harris, Johnson, Kaufman, Montgomery, Parker, Rockwall, Tarrant, Travis and Williamson. Check current county and vehicle exemptions before renewing, especially if you have moved.</p>
+            <p><a className="font-semibold underline decoration-primary/50 underline-offset-4" href="https://www.dps.texas.gov/section/vehicle-inspection/faq/bexar-county-emission-inspections" target="_blank" rel="noreferrer noopener">DPS Bexar County emissions FAQ ↗</a></p>
           </div>
         </section>
 
         <section className="grid gap-8 border-b border-border py-10 lg:grid-cols-[15rem_1fr]">
           <div><p className="eyebrow text-primary">Expired registration</p><h2 className="mt-2 font-display text-3xl">Online eligibility is not the same as avoiding a citation</h2></div>
           <div className="space-y-4 text-base leading-7 text-muted-foreground">
-            <p>TxDMV allows a limited grace period for operating a vehicle after registration expires, but an expired registration can still lead to a citation. If a citation has already been issued, the normal online renewal path may no longer be available. Follow the official renewal system and any court or county instructions tied to the citation.</p>
+            <p>The twelve-month online renewal window does not authorize driving on an expired registration. An expired registration can lead to a citation. If a citation has already been issued, the normal online renewal path may no longer be available. Follow the official renewal system and any court or county instructions tied to the citation.</p>
             <p>Renewing late does not automatically erase a prior violation. Keep the renewal receipt and any documentation required to resolve the citation separately.</p>
           </div>
         </section>
@@ -86,8 +87,8 @@ export function VehicleRegistrationRenewalPage() {
         <section className="grid gap-8 border-b border-border py-10 lg:grid-cols-[15rem_1fr]">
           <div><p className="eyebrow text-primary">Sticker delivery</p><h2 className="mt-2 font-display text-3xl">Keep the receipt while the sticker is in transit</h2></div>
           <div className="space-y-4 text-base leading-7 text-muted-foreground">
-            <p>TxDMV advises allowing approximately three weeks for processing, printing and mailing after an online renewal. Its sticker-tracking guidance says the renewal receipt can be used as temporary proof of current registration while the sticker is being delivered.</p>
-            <p>If the sticker does not arrive, use the official <a className="font-semibold underline decoration-primary/50 underline-offset-4" href="https://www.txdmv.gov/motorists/track" target="_blank" rel="noreferrer noopener">Where&apos;s My Sticker? tracker ↗</a> or contact the county tax office responsible for the registration.</p>
+            <p>TxDMV advises allowing approximately three weeks for processing, printing and mailing after an online renewal; a two-business-day hold precedes sticker printing. Keep the official receipt, which can be used as proof of current registration for up to 31 days. Renewing late does not change your registration expiration month.</p>
+            <p>If the sticker does not arrive after an online renewal, have the license plate and last four VIN characters ready and use the official <a className="font-semibold underline decoration-primary/50 underline-offset-4" href="https://www.txdmv.gov/motorists/track" target="_blank" rel="noreferrer noopener">Where&apos;s My Sticker? tracker ↗</a> or contact the county tax office responsible for the registration. For renewal by mail or in person, start with the county.</p>
           </div>
         </section>
 
@@ -96,6 +97,23 @@ export function VehicleRegistrationRenewalPage() {
           <div className="space-y-4 text-base leading-7 text-muted-foreground">
             <p>A county office is often the right next step when the online system rejects the transaction, the vehicle record needs correction, there is a hold or citation, inspection status is not matching, or the owner needs a service that is not available online.</p>
             <p><Link className="font-semibold underline decoration-primary/50 underline-offset-4" to="/find-my-dmv">Find the relevant Texas vehicle-service office</Link> before traveling, and verify hours, appointment rules and accepted payment methods directly with the county.</p>
+          </div>
+        </section>
+
+        <section className="grid gap-8 border-b border-border py-10 lg:grid-cols-[15rem_1fr]">
+          <div><p className="eyebrow text-primary">Renewal troubleshooting</p><h2 className="mt-2 font-display text-3xl">What to do when online renewal is blocked</h2></div>
+          <div>
+            <div className="overflow-x-auto border border-border"><table className="w-full min-w-[34rem] text-left text-sm">
+              <caption className="px-4 py-3 text-left text-xs font-semibold text-muted-foreground">Common registration renewal blockers and the next step</caption>
+              <thead className="border-y border-border bg-muted/40"><tr><th scope="col" className="px-4 py-3">Blocker</th><th scope="col" className="px-4 py-3">Action</th></tr></thead>
+              <tbody className="divide-y divide-border">
+                <tr><th scope="row" className="px-4 py-3">No renewal notice</th><td className="px-4 py-3">Bring prior receipt, plate number or VIN and current government-issued photo identification to the county office.</td></tr>
+                <tr><th scope="row" className="px-4 py-3">Passing emissions record not found</th><td className="px-4 py-3">Take the vehicle inspection report to the county office; a subcontractor may not accept it.</td></tr>
+                <tr><th scope="row" className="px-4 py-3">Expired-registration citation or record hold</th><td className="px-4 py-3">Follow county and citation instructions; do not count the online renewal window as lawful driving time.</td></tr>
+                <tr><th scope="row" className="px-4 py-3">Paid online but sticker missing</th><td className="px-4 py-3">Use TxDMV tracking with plate and last four VIN characters; keep your receipt.</td></tr>
+              </tbody>
+            </table></div>
+            <p className="mt-4 text-sm leading-6 text-muted-foreground">If you need proof rather than a new sticker, see the <Link className="font-semibold underline underline-offset-4" to="/replace-texas-registration-receipt">duplicate registration receipt guide</Link>. TexasDefined does not collect plate or VIN data for these transactions.</p>
           </div>
         </section>
 

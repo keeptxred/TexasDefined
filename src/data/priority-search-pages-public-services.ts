@@ -5,13 +5,13 @@ export const PUBLIC_SERVICE_PRIORITY_SEARCH_PAGES: Record<string, PrioritySearch
     eyebrow: "Texas driving",
     title: "How to Track Your Texas Driver License or ID Card",
     intro: "Use the official Texas DPS mailing-status system to check whether a newly issued, renewed or replaced driver license or identification card is still being processed or has been mailed.",
-    updated: "November 12, 2026",
+    updated: "December 17, 2026",
     quickAnswer: "Texas DPS says a driver license or ID card usually takes two to three weeks from the transaction date to be mailed. Use the official DPS 'Where's my Driver License or ID card?' status tool to check your card rather than a third-party tracker.",
     sections: [
       {
         heading: "Use the official DPS card-status tool",
-        paragraphs: ["Texas Department of Public Safety provides a dedicated mailing-status lookup for driver licenses and identification cards. The lookup asks for identifying information that matches the license or ID record; TexasDefined does not collect that information."],
-        links: [{ label: "DPS: Where's my Driver License or ID card?", href: "https://www.dps.texas.gov/section/driver-license/wheres-my-driver-license-or-id-card", external: true }],
+        paragraphs: ["Texas Department of Public Safety provides a dedicated mailing-status lookup for driver licenses and identification cards. The lookup requests an eight-digit Texas driver license or ID number and the date of birth in MMDDYYYY format; TexasDefined does not collect that information."],
+        links: [{ label: "Open official DPS card status lookup", href: "https://www.dps.texas.gov/apps/DriverLicense/DLSearch/dLStatus.aspx", external: true }, { label: "DPS: Where's my Driver License or ID card?", href: "https://www.dps.texas.gov/section/driver-license/wheres-my-driver-license-or-id-card", external: true }],
       },
       {
         heading: "How long a Texas license normally takes",
@@ -45,7 +45,7 @@ export const PUBLIC_SERVICE_PRIORITY_SEARCH_PAGES: Record<string, PrioritySearch
       {
         "heading": "What to do when the system shows no result or the card is overdue",
         "paragraphs": [
-          "First check that the name, date of birth and identifying details match the DPS record. If you renewed recently, keep the transaction confirmation and any temporary card available while processing continues. Do not submit a second paid renewal just because the card has not arrived.",
+          "First check the eight-digit credential number and date of birth against the DPS record. If you renewed recently, keep the transaction confirmation and any temporary card available while processing continues. Do not submit a second paid renewal just because the card has not arrived.",
           "DPS says mailing ordinarily takes two to three weeks. When the lookup cannot resolve the issue, use the customer-service contact offered on the DPS page. Have your transaction date and reference documents ready, but share sensitive identification only through the official secure government channel. If you have moved since the transaction, ask DPS how to correct the address rather than assuming the postal service will forward the card."
         ],
         "links": [
@@ -61,10 +61,28 @@ export const PUBLIC_SERVICE_PRIORITY_SEARCH_PAGES: Record<string, PrioritySearch
           }
         ]
       },
+      {
+        heading: "Choose your next step based on your transaction",
+        paragraphs: [
+          "The two-to-three-week DPS estimate is for mailing, not guaranteed doorstep delivery. Count from the transaction, not from the day you booked an appointment. Do not interpret a missing result as proof that a credential was denied.",
+          "If you are a first-time applicant without the number requested by the tool, contact DPS using the instructions on the official status page. A pending card and an unresolved driving-privilege problem need separate inquiries."
+        ],
+        table: {
+          caption: "Card status decisions",
+          columns: ["Situation", "Next action", "Keep ready"],
+          rows: [
+            ["Transaction completed recently", "Check the official lookup; allow normal mailing time", "Transaction date and temporary credential, if issued"],
+            ["Tool cannot find your record", "Verify the number and birth date; follow DPS contact instructions", "Transaction confirmation"],
+            ["Mailing timeframe passed or mail is missing", "Check status first, then contact DPS; ask about address correction if you moved", "Transaction date and address on file"],
+            ["Question about driving eligibility", "Use DPS driver-license services rather than card tracking", "Official notices and license record"]
+          ]
+        },
+        links: [{ label: "DPS driver license services", href: "https://www.dps.texas.gov/section/driver-license", external: true }]
+      },
     ],
     related: [{ label: "Texas driver license", href: "/texas-drivers-license" }, { label: "Texas by Texas (TxT)", href: "/texas-by-texas-txt" }, { label: "Texas DMV", href: "/texas-dmv" }, { label: "Moving to Texas", href: "/moving-to-texas" }],
     faq: [
-      { question: "How long does a Texas driver license take to arrive?", answer: "Texas DPS says it usually takes two to three weeks from the transaction date for a driver license or ID card to be mailed." },
+      { question: "When does DPS usually mail a Texas driver license?", answer: "Texas DPS says it usually takes two to three weeks from the transaction date for a driver license or ID card to be mailed." },
       { question: "Can TexasDefined track my license for me?", answer: "No. Use the official DPS mailing-status tool. TexasDefined does not collect driver-license numbers, dates of birth or other identity information for this purpose." },
       { question: "Does TxDMV track driver licenses?", answer: "No. Texas DPS issues driver licenses and state ID cards. TxDMV handles vehicle titles and registration." },
     ],
@@ -74,7 +92,7 @@ export const PUBLIC_SERVICE_PRIORITY_SEARCH_PAGES: Record<string, PrioritySearch
     eyebrow: "Texas services",
     title: "What Is Texas by Texas (TxT)?",
     intro: "Texas by Texas, usually called TxT, is the State of Texas account for completing supported government transactions, managing linked services and receiving reminders from one dashboard.",
-    updated: "November 12, 2026",
+    updated: "December 17, 2026",
     quickAnswer: "TxT is the State of Texas government's official digital assistant and account system. Texas.gov currently lists services including eligible driver license and ID transactions, vehicle-registration renewal, boat-registration services and additional participating-agency transactions.",
     sections: [
       {
@@ -89,14 +107,14 @@ export const PUBLIC_SERVICE_PRIORITY_SEARCH_PAGES: Record<string, PrioritySearch
       },
       {
         heading: "What you need to create an account",
-        paragraphs: ["Texas.gov currently says account creation requires a personal email address, mobile phone number, a current Texas driver license or ID and a Social Security number for identity verification. Confirm current requirements with Texas.gov before starting."],
-        links: [{ label: "Create or learn about a TxT account", href: "https://www.texas.gov/texas-by-texas/", external: true }],
+        paragraphs: ["Texas.gov says applicants need a personal email address, mobile phone number and Social Security number for identity verification. Adults age 18 or older without a current Texas DL or ID may be able to create an account, but cannot access DPS or TxDMV services until they link a current eligible Texas credential. For applicants with a current DL or ID, have the audit (DD) number ready."],
+        links: [{ label: "Texas.gov account requirements", href: "https://www.texas.gov/help-support/frequently-asked-question/what-information-do-i-need-create-txt-account", external: true }, { label: "Texas.gov: accounts without a Texas DL or ID", href: "https://www.texas.gov/help-support/frequently-asked-question/i-dont-have-texas-dl-or-id-can-i-still-create-txt-account", external: true }],
       },
       {
         "heading": "Which transactions belong in TxT?",
         "paragraphs": [
           "Texas.gov lists driver license and ID renewal, replacement and address updates, certain learner-to-provisional upgrades, personal vehicle registration renewal, and supported boat-registration or decal transactions. Additional participating agencies may appear in the dashboard. A listed service is not a promise that your individual record is eligible to finish online.",
-          "TxT is most useful for households that manage more than one eligible state transaction and want reminders. It does not replace every agency office or resolve all documentation issues. For a first driver license, title dispute, complex vehicle ownership change or other transaction missing from the menu, use the responsible agency's instructions."
+          "TxT is most useful for an individual who manages more than one eligible state transaction and wants reminders. It does not replace every agency office or resolve all documentation issues. For a first driver license, title dispute, complex vehicle ownership change or other transaction missing from the menu, use the responsible agency's instructions."
         ],
         "table": {
           "caption": "TxT task routing — state service coverage verified on Texas.gov",
@@ -144,7 +162,7 @@ export const PUBLIC_SERVICE_PRIORITY_SEARCH_PAGES: Record<string, PrioritySearch
       {
         "heading": "Set up an account without confusing TxT with a private service",
         "paragraphs": [
-          "Use txt.texas.gov or the official Texas.gov link. Texas.gov says you need a personal email address, mobile number, current Texas driver license or state ID and Social Security number for identity verification. Set up sign-in and notification preferences in the state system, not in a TexasDefined form.",
+          "Use txt.texas.gov or the official Texas.gov link. Set up your individual account and notification preferences in the state system, not in a TexasDefined form. Keep each person’s account separate; sharing a household email or login does not establish eligibility for another person’s record.",
           "If identity verification fails, follow the account help in the official portal. TexasDefined does not create TxT accounts, handle state payments or collect your license number. Do not provide identity documents to a third-party guide, pop-up advertisement or unsolicited message."
         ],
         "links": [
@@ -163,7 +181,7 @@ export const PUBLIC_SERVICE_PRIORITY_SEARCH_PAGES: Record<string, PrioritySearch
       {
         "heading": "A practical example: license renewal and vehicle registration",
         "paragraphs": [
-          "A driver whose current card is eligible for online renewal can check the license task in TxT and pay through the government service. If the same household also needs to renew a passenger-vehicle registration, the registration task can be linked separately. The card is issued by DPS; the registration is a TxDMV and county-office service even though both can appear on the dashboard.",
+          "A driver whose current card is eligible for online renewal can check the license task in TxT and pay through the government service. If that driver also has an eligible personal vehicle registration, they can link that record separately. The card is issued by DPS; the registration is a TxDMV and county-office service even though both can appear on the dashboard.",
           "The deadlines are not interchangeable. A mailed driver license can take weeks to arrive; registration renewal has its own inspection and eligibility conditions. Keep each confirmation and follow the appropriate agency's tracking instructions."
         ],
         "links": [
@@ -179,9 +197,27 @@ export const PUBLIC_SERVICE_PRIORITY_SEARCH_PAGES: Record<string, PrioritySearch
           }
         ]
       },
+      {
+        heading: "Account creation and service eligibility are different",
+        paragraphs: [
+          "An account is not evidence that a license, vehicle or transaction is eligible. Someone moving to Texas who has no current Texas DL or ID should not try to renew vehicle registration in TxT; start with the agency's first-registration process. Other supported Texas Parks and Wildlife or Texas Department of Licensing and Regulation services may be available without linking a DL or ID.",
+          "A vehicle renewal, card replacement and first-time title transfer require different records. TxT can also retrieve supported vehicle renewal receipts, track stickers and update eligible mailing addresses. If a service is absent or eligibility fails, log out and follow the issuing agency’s instructions rather than creating duplicate accounts."
+        ],
+        table: {
+          caption: "TxT account routing",
+          columns: ["Applicant", "Account route", "Service limits"],
+          rows: [
+            ["Current Texas DL/ID", "Personal email, mobile, SSN and audit number", "Link credential; each task must be eligible"],
+            ["Adult without current Texas DL/ID", "Check Texas.gov's alternative account creation", "DPS and TxDMV unavailable without a current linked credential"],
+            ["Missing audit number or failed identity verification", "Follow official TxT help or DPS service instructions", "Do not share identity information with a third party"]
+          ]
+        },
+        links: [{ label: "Official TxT account FAQ", href: "https://www.texas.gov/help-support/frequently-asked-question/i-dont-have-texas-dl-or-id-can-i-still-create-txt-account", external: true }, { label: "Texas vehicle registration", href: "/texas-vehicle-registration" }]
+      },
     ],
     related: [{ label: "Track a Texas driver license", href: "/track-texas-drivers-license" }, { label: "Texas driver license", href: "/texas-drivers-license" }, { label: "Texas vehicle registration", href: "/texas-vehicle-registration" }, { label: "Texas resources", href: "/texas-resources" }],
     faq: [
+      { question: "Can I create a TxT account without a Texas driver license or ID?", answer: "Texas.gov allows eligible adults age 18 or older to create an account without a current Texas DL or ID, but DPS and TxDMV services require a current linked credential." },
       { question: "Is TxT an official Texas government service?", answer: "Yes. Texas by Texas (TxT) is provided through Texas.gov as the state's official digital government assistant and account system." },
       { question: "Can I renew my vehicle registration in TxT?", answer: "Texas.gov currently lists personal vehicle-registration renewal as a supported TxT service. Eligibility and available transactions should be confirmed in the official account." },
       { question: "Can I use TxT for a Texas driver license?", answer: "Texas.gov currently lists several eligible driver-license and ID transactions in TxT, including renewal, replacement and address changes. Not every transaction or applicant is necessarily eligible for online completion." },
@@ -192,7 +228,7 @@ export const PUBLIC_SERVICE_PRIORITY_SEARCH_PAGES: Record<string, PrioritySearch
     eyebrow: "Texas driving",
     title: "How to Replace a Lost Texas Vehicle Registration Receipt",
     intro: "Lost the receipt that proves your Texas vehicle registration? TxDMV provides a duplicate-receipt process using Form VTR-275, identification and the current duplicate-receipt fee.",
-    updated: "November 12, 2026",
+    updated: "December 17, 2026",
     quickAnswer: "TxDMV says a duplicate receipt for the current registration period can be requested with Form VTR-275, a copy of current government-issued photo identification and a $2 fee. Requests may be made through TxDMV or a county tax office using the methods the agency allows.",
     sections: [
       {
@@ -214,7 +250,7 @@ export const PUBLIC_SERVICE_PRIORITY_SEARCH_PAGES: Record<string, PrioritySearch
         "heading": "The four-step duplicate-receipt checklist",
         "paragraphs": [
           "1. Confirm you need proof of the current registration period, not a replacement windshield sticker or an entirely new registration. 2. Download and complete TxDMV Form VTR-275, selecting the duplicate registration receipt request. 3. Sign it, attach a copy of current government-issued photo ID and include the $2 fee. 4. Submit the packet in person at a county tax office or TxDMV Regional Service Center, or mail it to the address specified on the official form.",
-          "For a mailed request, follow the form's current instructions and never mail cash. If submitting to a county office, contact the county for accepted payment methods. TxDMV notes that the mailing address printed on the form is valid even when it has no street name."
+          "For a mailed request, follow the form's instructions for a check, money order or cashier's check payable to TxDMV; never mail cash. If submitting to a county office, contact the county for accepted payment methods. TxDMV notes that the mailing address printed on the form is valid even when it has no street name."
         ],
         "links": [
           {
@@ -247,6 +283,24 @@ export const PUBLIC_SERVICE_PRIORITY_SEARCH_PAGES: Record<string, PrioritySearch
             "external": false
           }
         ]
+      },
+      {
+        heading: "Do not pay for the wrong replacement",
+        paragraphs: [
+          "If you renewed online recently, check the TxDMV tracker or your TxT account for the renewal receipt before requesting a separate paid duplicate. A duplicate current-period receipt, a replacement sticker, and access to historical vehicle records are different requests. For records involving another owner, VTR-275 requires the applicable lawful purpose or authorization; do not request another person's record just because you have a plate number.",
+          "Verify the submission address on the current form. TxDMV does not accept emailed VTR-275 requests. If your county offers its own submission route, confirm the office's instructions before sending a copy of identification. TexasDefined does not receive or process these documents."
+        ],
+        table: {
+          caption: "Missing vehicle document decision guide",
+          columns: ["What is missing?", "Correct route", "Cost or scope"],
+          rows: [
+            ["Recent online renewal receipt", "Check tracker or TxT", "Try retrieving existing proof first"],
+            ["Current registration receipt", "VTR-275", "$2 duplicate receipt"],
+            ["Registration sticker or plate", "VTR-60 replacement process", "$6.50 replacement fee; confirm eligibility"],
+            ["Old registration records or another owner's information", "TxDMV motor vehicle records instructions", "Separate permitted-purpose and record request requirements"]
+          ]
+        },
+        links: [{ label: "TxDMV online sticker and receipt tracking", href: "https://www.txdmv.gov/motorists/track", external: true }, { label: "Official VTR-60 replacement form", href: "https://www.txdmv.gov/sites/default/files/form_files/VTR-60.pdf", external: true }, { label: "TxDMV records request guidance", href: "https://www.txdmv.gov/open-records", external: true }]
       },
     ],
     related: [{ label: "Texas vehicle registration", href: "/texas-vehicle-registration" }, { label: "Texas DMV", href: "/texas-dmv" }, { label: "Find my DMV or county office", href: "/find-my-dmv" }, { label: "Texas by Texas (TxT)", href: "/texas-by-texas-txt" }],

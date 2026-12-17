@@ -174,7 +174,7 @@ export const PRIORITY_SEARCH_PAGES: Record<string, PrioritySearchPageData> = {
     eyebrow: "Texas driving",
     title: "Texas Driver License: Renewals, Appointments, REAL ID and Address Changes",
     intro: "A practical Texas driver-license guide covering who runs the system, online services, office appointments, renewals, replacements, REAL ID and address changes.",
-    updated: "November 12, 2026",
+    updated: "December 17, 2026",
     quickAnswer: "Texas driver licenses are issued by the Texas Department of Public Safety, not TxDMV. DPS handles driver-license and ID services; TxDMV handles vehicle titles and registration.",
     sections: [
       {
@@ -325,7 +325,15 @@ export const PRIORITY_SEARCH_PAGES: Record<string, PrioritySearchPageData> = {
             "external": false
           }
         ]
-      }
+      },
+      {
+        heading: "December 2026 update: TexasDLDirect is coming, not universally available",
+        paragraphs: [
+          "DPS published an online application and virtual issuance FAQ on December 9, 2026 describing a forthcoming TexasDLDirect mobile service. DPS labels it coming soon; do not cancel an appointment or assume a first-time application, remote identity check or issuance is already available. Verify the official launch and your own eligibility directly with DPS.",
+          "For existing online renewal services, check the current credential for the audit number and prepare the requested identity verification details and payment method. If the audit number is unavailable or the verification cannot be completed, use the official DPS replacement or appointment instructions. A Texas residential address change generally must be made within 30 days; use the separate address-change service if renewal is not needed."
+        ],
+        links: [{ label: "DPS: online application and virtual issuance FAQ", href: "https://www.dps.texas.gov/section/driver-license/faq/online-application-and-virtual-issuance-customer-faqs", external: true }, { label: "DPS: change information on your driver license or ID card", href: "https://www.dps.texas.gov/section/driver-license/how-change-information-your-driver-license-or-id-card", external: true }]
+      },
     ],
     related: [{ label: "Texas DMV", href: "/texas-dmv" }, { label: "Texas vehicle registration", href: "/texas-vehicle-registration" }, { label: "Find my DMV", href: "/find-my-dmv" }, { label: "Moving to Texas", href: "/moving-to-texas" }],
   },
@@ -333,7 +341,7 @@ export const PRIORITY_SEARCH_PAGES: Record<string, PrioritySearchPageData> = {
     eyebrow: "Texas driving",
     title: "Texas DMV: Vehicle Registration, Titles and TxDMV Services",
     intro: "What the Texas Department of Motor Vehicles actually handles, how it differs from DPS, and where to go for registration, titles, dealer and motor-carrier services.",
-    updated: "November 12, 2026",
+    updated: "December 17, 2026",
     quickAnswer: "TxDMV handles vehicle registration, titles, dealer licensing and motor-carrier services. Texas DPS handles driver licenses and identification cards.",
     sections: [
       {
@@ -371,7 +379,7 @@ export const PRIORITY_SEARCH_PAGES: Record<string, PrioritySearchPageData> = {
               "TxDMV official site"
             ],
             [
-              "Property tax or license plate fees",
+              "License plate and registration fees",
               "County tax office / published TxDMV fees",
               "Registration fees and taxes guide"
             ]
@@ -456,7 +464,26 @@ export const PRIORITY_SEARCH_PAGES: Record<string, PrioritySearchPageData> = {
             "external": false
           }
         ]
-      }
+      },
+      {
+        heading: "County tax office versus a TxDMV Regional Service Center",
+        paragraphs: [
+          "Do not assume that the nearest location with TxDMV in its name can process every transaction. Start with your county tax assessor-collector for ordinary title applications or sticker renewals. Regional Service Centers provide selected services such as certified copies of titles, bonded-title eligibility letters, title corrections, title history and certain motor-carrier transactions. Check the specific service before traveling.",
+          "If you sold a vehicle, a transfer notification records your sale with TxDMV but is not a buyer's title application. A seller should submit the notification within 30 days of the sale; the buyer generally has 30 days to apply for title. Keep the confirmation and do not assume a toll account or ownership record automatically updates when money changes hands."
+        ],
+        table: {
+          caption: "Choose the office that handles your vehicle task",
+          columns: ["Task", "Start with", "Verify"],
+          rows: [
+            ["Ordinary registration or title transfer", "County tax office", "County instructions and appointment"],
+            ["Lost title or bonded-title eligibility", "TxDMV Regional Service Center", "Exact supporting documents"],
+            ["Sold vehicle still appearing in records", "TxDMV transfer notification and county as needed", "Notification is not title transfer"],
+            ["Historical vehicle information", "TxDMV records request", "Permitted purpose and identification"],
+            ["First or replacement driver license", "DPS", "Not a TxDMV service"]
+          ]
+        },
+        links: [{ label: "TxDMV Regional Service Centers and services", href: "https://www.txdmv.gov/regional-service-centers", external: true }, { label: "TxDMV county and in-person services", href: "https://www.txdmv.gov/motorists/in-person-services", external: true }, { label: "TxDMV buying and selling instructions", href: "https://www.txdmv.gov/motorists/buying-or-selling-a-vehicle", external: true }]
+      },
     ],
     related: [{ label: "Texas driver license", href: "/texas-drivers-license" }, { label: "Texas vehicle registration", href: "/texas-vehicle-registration" }, { label: "Find my DMV", href: "/find-my-dmv" }, { label: "Moving to Texas", href: "/moving-to-texas" }],
   },
@@ -464,12 +491,39 @@ export const PRIORITY_SEARCH_PAGES: Record<string, PrioritySearchPageData> = {
     eyebrow: "Texas driving",
     title: "Texas Vehicle Registration: Renewals, County Offices and TxDMV",
     intro: "A practical guide to Texas vehicle registration, including online renewal, county tax offices, registration notices, inspections and the difference between TxDMV and DPS.",
-    updated: "August 20, 2026",
+    updated: "December 17, 2026",
     quickAnswer: "Texas vehicle registration is a TxDMV program administered with county tax assessor-collector offices. Many registrations can be renewed online; driver-license services are handled separately by Texas DPS.",
     sections: [
       { heading: "How Texas vehicle registration works", paragraphs: ["TxDMV establishes statewide registration requirements while county tax assessor-collector offices handle many local registration and title transactions. The exact documents and fees depend on the transaction."], links: [{ label: "Official TxDMV registration information", href: "https://www.txdmv.gov/motorists/register-your-vehicle", external: true }] },
       { heading: "Renewing registration", paragraphs: ["Eligible vehicles can often be renewed online. Use the official TxDMV renewal system or your county office instructions and check the current inspection and emissions requirements that apply in your county."], links: [{ label: "TxDMV online services", href: "https://www.txdmv.gov/", external: true }, { label: "Find a local office", href: "/find-my-dmv" }] },
       { heading: "Registration is not a driver-license service", paragraphs: ["TxDMV handles registration and titles. DPS handles driver licenses and IDs. Keeping the two agencies straight can save an unnecessary office visit."], links: [{ label: "Texas driver-license guide", href: "/texas-drivers-license" }, { label: "Texas DMV guide", href: "/texas-dmv" }] },
+      {
+        heading: "Is the task registration, renewal, or a title change?",
+        paragraphs: [
+          "For a newly purchased vehicle, complete the title application and registration through the county office with the required ownership documents, identification, proof of financial responsibility and Form 130-U. For an existing registered vehicle, renewal updates registration; it does not transfer title. New residents generally must register within 30 days of moving, and TxDMV has a registration-only option for qualifying out-of-state-titled vehicles.",
+          "Before payment, confirm the VIN, county, owner name, mailing address and vehicle classification on the official record. The county can explain which forms and tax or registration charges are owed. If the title is not in the seller's name or a lien is unresolved, resolve ownership before paying."
+        ],
+        table: {
+          caption: "Texas vehicle record tasks",
+          columns: ["Situation", "Process", "Next step"],
+          rows: [
+            ["Existing Texas vehicle; sticker expiring", "Registration renewal", "Check emissions, insurance and online eligibility"],
+            ["Bought a used Texas vehicle", "Title application and registration", "County; title and Form 130-U"],
+            ["Moved in with an out-of-state title", "New-resident registration", "County; ownership and eligibility documents"],
+            ["Lost current receipt, not sticker", "Duplicate registration receipt", "VTR-275 or retrieve recent renewal receipt"],
+            ["Lost windshield sticker", "Replacement sticker", "Follow TxDMV replacement instructions"]
+          ]
+        },
+        links: [{ label: "TxDMV new resident instructions", href: "https://www.txdmv.gov/motorists/new-to-texas", external: true }, { label: "Official title and registration application", href: "https://www.txdmv.gov/sites/default/files/form_files/130-U.pdf", external: true }, { label: "Renew Texas registration", href: "/texas-vehicle-registration-renewal" }, { label: "Registration fees and taxes", href: "/texas-vehicle-registration-fees-taxes" }, { label: "Replace registration receipt", href: "/replace-texas-registration-receipt" }]
+      },
+      {
+        heading: "Bexar County emissions testing: November 2026 change",
+        paragraphs: [
+          "DPS began Bexar County emissions inspections on November 1, 2026. Eligible gasoline-powered vehicles aged 2 through 24 model years registered there now need emissions checks for registration unless an applicable exemption applies. The 2025 end of routine noncommercial safety inspections did not eliminate this requirement, and commercial vehicles are subject to separate safety inspections.",
+          "Check TxDMV's current emissions-county list and DPS's vehicle eligibility rules before your next registration. A recent move or change in vehicle type can change the requirements; a prior year's renewal receipt is not proof of eligibility now."
+        ],
+        links: [{ label: "DPS Bexar County emissions inspection FAQ", href: "https://www.dps.texas.gov/section/vehicle-inspection/faq/bexar-county-emission-inspections", external: true }, { label: "TxDMV registration and inspection requirements", href: "https://www.txdmv.gov/motorists/register-your-vehicle", external: true }]
+      },
     ],
     related: [{ label: "Texas DMV", href: "/texas-dmv" }, { label: "Texas driver license", href: "/texas-drivers-license" }, { label: "Find my DMV", href: "/find-my-dmv" }, { label: "Moving to Texas", href: "/moving-to-texas" }],
   },

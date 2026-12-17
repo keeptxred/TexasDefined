@@ -28,7 +28,7 @@ function authorityGraph(options: {
         description: options.description,
         url: pageUrl,
         mainEntityOfPage: pageUrl,
-        dateModified: '2026-09-14',
+        dateModified: '2026-12-17',
         author: { '@type': 'Organization', name: 'TexasDefined' },
         publisher: { '@id': `${siteUrl}/#organization` },
         isPartOf: { '@id': `${siteUrl}/#website` },
@@ -77,7 +77,7 @@ export function VehicleRegistrationRenewalSchema() {
       },
       {
         question: 'How long can an online registration sticker take to arrive?',
-        answer: 'TxDMV advises allowing approximately three weeks for processing, printing and mailing. The renewal receipt can serve as temporary proof of current registration while the sticker is in transit, subject to TxDMV guidance.',
+        answer: 'TxDMV advises allowing approximately three weeks for processing, printing and mailing. The TxDMV online renewal receipt can serve as proof of current registration for up to 31 days.',
       },
     ],
   })} />;
