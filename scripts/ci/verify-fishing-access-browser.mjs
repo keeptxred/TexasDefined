@@ -104,6 +104,9 @@ for (const { name, viewport, mobile } of cases) {
       { type: "kayak-launch", present: ["Paddle Point Park"], absent: ["Arkansas Bend", "Bachman Lake public bank-fishing shoreline"] },
     ];
     for (const t of tests) {
+      // Clear commits a fresh streamed document; hydration can replace the
+      // SSR select before the next click if we interact at commit alone.
+      await page.waitForLoadState("load", { timeout: 30000 });
       const select = page.getByLabel("Access type", { exact: true });
       await select.selectOption(t.type);
       await Promise.all([
@@ -116,7 +119,7 @@ for (const { name, viewport, mobile } of cases) {
       assert.ok((await page.evaluate(() => document.documentElement.scrollWidth)) <= viewport.width + 8, name + "/" + t.type + ": overflow");
       await Promise.all([
         page.waitForURL(origin + "/fishing/access", { waitUntil: "commit", timeout: 30000 }),
-        page.getByRole("link", { name: "Clear" }).click(),
+        page.getByRole("link", { name: "Clear", exact: true }).click(),
       ]);
     }
     assert.deepEqual(jsErrors, [], name + ": uncaught JavaScript exceptions");
