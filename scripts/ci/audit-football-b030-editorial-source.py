@@ -34,7 +34,7 @@ for path,sha in expected.items():
     data=(root/path).read_bytes()
     actual=hashlib.sha1(b'blob '+str(len(data)).encode()+b'\0'+data).hexdigest()
     assert actual==sha,('Reviewed editorial blob mismatch; review new revision before accepting',path,actual,sha)
-    if 'program-editorial-b030' in path:
+    if 'program-editorial-b030-group-' in path:
         raw=data.decode('utf-8')
         group=json.loads(raw[raw.index('= {')+2:raw.index(' satisfies')])
         assert len(group)==5 and not set(group)&set(profiles)
