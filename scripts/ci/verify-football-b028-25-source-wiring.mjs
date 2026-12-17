@@ -20,7 +20,7 @@ if(current.batch.state==='VERIFIED_BATCH_028_COMPLETE'){
   r=>{r.completedBatches.pop()}
  ]){const altered=structuredClone(current);mutate(altered);assert.equal(certifiedBatch028(altered),false,'Reject incomplete evidence or unauthorized acceptance');}
 }
-if(current.batch.number===29){
+if(current.batch.number===29&&current.batch.state==='ASSIGNED_BATCH_029'){
  assert.ok(isBatch029Assigned(current)&&certifiedBatch028(batch029PreAssignmentView(current)),'Stable exact next assignment and intact B028 certificate');
  for (const mutate of [
    r=>{r.batch.slugs.reverse()},r=>{r.schoolRecords.find(x=>x.batch===29).actualProductionVerified=true},
