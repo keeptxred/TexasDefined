@@ -14,7 +14,7 @@ const profiles: Record<string, FootballProgramEditorial> = {
       "label": "Editorial accent, not an official school color"
     },
     "seo": {
-      "title": "La Joya Coyotes Football: Coyote Boulevard and the Correct Varsity Schedule",
+      "title": "La Joya Coyotes Football: Schedule & Venue",
       "description": "La Joya High School is the Coyotes campus at 604 North Coyote Boulevard in La Joya. The district name appears on three football programs, so a search for La Joya ISD alone doesn't identify the team."
     },
     "schedule": {
