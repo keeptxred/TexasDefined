@@ -6,7 +6,7 @@ export const FOOTBALL_PROGRAM_EDITORIAL_B032_GROUP_3 = {
     "slug": "lubbock-cooper",
     "intro": "Lubbock-Cooper Pirates football: 5A Division II District 2, official sources and game-day context.",
     "seo": {
-      "title": "Lubbock-Cooper Pirates Football | Texas Defined",
+      "title": "Lubbock-Cooper Pirates Football",
       "description": "Lubbock-Cooper High fields the Pirates. Lubbock-Cooper ISD also fields Liberty’s Patriots, and its districtwide football ticket page can show both teams. Check which school and stadium your event actually names before choosing a seat."
     },
     "schedule": {
@@ -20,7 +20,7 @@ export const FOOTBALL_PROGRAM_EDITORIAL_B032_GROUP_3 = {
       "The district calls the Pirates’ facility Pirate Stadium at First United Park and publishes a parking map. Liberty’s Patriot Stadium is a separate entry, despite the similar team and stadium names.",
       "In the 2026–28 UIL football filing, the Pirates are 5A Division II District 2 alongside Coronado; Liberty has a different classification. Do not infer the district from the shared ticket system.",
       "Read the Pirates ticketing page as a two-school document. A general-admission headline can apply to both the Pirates and Patriots, while the reserved-seat instructions and venue information are separated. For a named Lubbock-Cooper High date, verify that the event says Pirate Stadium before relying on a map or section from the same district’s Liberty entry.",
-      "The district’s venue page also labels which parking map is for traveling spectators. Compare the designated home and visitor side after confirming the actual host, especially if an older event was a playoff or involved an off-campus opponent. The campus address on Woodrow Road verifies the school; it does not by itself identify a gate or current entry procedure."
+      "The district’s venue page also labels which parking map is for traveling spectators. Compare the designated home and visitor side after confirming the actual host, especially if an older event was a playoff or involved an off-campus opponent. The campus address on Woodrow Road verifies the school; it does not by itself identify a gate or current entry procedure. The same district page names general admission separately from other school sports, so a non-football event link cannot confirm varsity admission."
     ],
     "milestones": [
       {
@@ -83,7 +83,7 @@ export const FOOTBALL_PROGRAM_EDITORIAL_B032_GROUP_3 = {
     "slug": "lubbock-cooper-liberty",
     "intro": "Lubbock-Cooper Liberty Patriots football: 4A Division II District 3, official sources and game-day context.",
     "seo": {
-      "title": "Lubbock-Cooper Liberty Patriots Football | Texas Defined",
+      "title": "Lubbock-Cooper Liberty Patriots Football",
       "description": "Liberty High is Lubbock-Cooper ISD’s separate Patriots campus on Woodrow Road. In a game listing, the full name distinguishes it from Lubbock-Cooper High and from other Texas schools called Liberty."
     },
     "schedule": {
@@ -97,7 +97,7 @@ export const FOOTBALL_PROGRAM_EDITORIAL_B032_GROUP_3 = {
       "The school’s live feed announced Patriot Stadium’s grand opening and its inaugural home football game as one event. That account documents the start of play at that facility, not the start of football under every possible varsity or lower-level definition.",
       "UIL pairs Liberty with Estacado in 4A Division II District 3. The school also documented a later postseason game at Shotwell Stadium; use the actual host venue for playoff travel instead of defaulting to Patriot Stadium.",
       "Liberty’s September opening notice is easy to misread if it is used as a campus founding date. The district had previously announced Liberty as its second comprehensive high school. The start of the campus and the first home varsity event at a named stadium are two different milestones; neither should be confused with the creation of a district opponent.",
-      "For spectators, the school’s documented Shotwell Stadium postseason trip gives a practical check: open the current game notice even if you have attended Patriot Stadium before. The school directory, stadium name, reserved seating and postseason host each answer different questions. Use the opponent and kickoff shown by the school, and keep the campus address out of an away route."
+      "For spectators, the school’s documented Shotwell Stadium postseason trip gives a practical check: open the current game notice even if you have attended Patriot Stadium before. The school directory, stadium name, reserved seating and postseason host each answer different questions. Use the opponent and kickoff shown by the school, and keep the campus address out of an away route. This is most useful when a calendar labels the event only with the shared district acronym."
     ],
     "milestones": [
       {
@@ -160,7 +160,7 @@ export const FOOTBALL_PROGRAM_EDITORIAL_B032_GROUP_3 = {
     "slug": "lubbock-coronado",
     "intro": "Lubbock Coronado Mustangs football: 5A Division II District 2, official sources and game-day context.",
     "seo": {
-      "title": "Lubbock Coronado Mustangs Football | Texas Defined",
+      "title": "Lubbock Coronado Mustangs Football",
       "description": "Coronado is the Mustangs campus on 29th Drive. Its campus directory and district football facility answer different questions; the school address is not the address to use for a varsity game unless the fixture specifically says so."
     },
     "schedule": {
@@ -237,7 +237,7 @@ export const FOOTBALL_PROGRAM_EDITORIAL_B032_GROUP_3 = {
     "slug": "lubbock-estacado",
     "intro": "Lubbock Estacado Matadors football: 4A Division II District 3, official sources and game-day context.",
     "seo": {
-      "title": "Lubbock Estacado Matadors Football | Texas Defined",
+      "title": "Lubbock Estacado Matadors Football",
       "description": "The district advertises campus events like Meet the Matadors at Estacado’s own football field, but identifies Lowrey Field at PlainsCapital Park as a varsity football home. A notice about the campus field does not set the location of a league game."
     },
     "schedule": {
@@ -251,7 +251,7 @@ export const FOOTBALL_PROGRAM_EDITORIAL_B032_GROUP_3 = {
       "UIL’s championship archive records Estacado’s 1968 Class 3A title over Refugio. The old class label is part of that record, not the class readers should use to follow the current Matadors.",
       "The 2026–28 4A Division II District 3 includes Estacado and Lubbock-Cooper Liberty with Borger, Levelland and Perryton. The current record lives in the football alignment, not a multi-sport list.",
       "There are two legitimate uses of the phrase Estacado football field. The high school has advertised campus-based activities at its own field, while Lubbock ISD’s athletics facility guide assigns its varsity home games to Lowrey Field. A community event on school grounds does not override the venue label on the varsity schedule, and neither source establishes a visiting gate for an away match.",
-      "To compare history with today, read the two official records side by side. The historical champions archive names Refugio as Estacado’s 1968 title-game opponent; the current classification is in a different official packet. The archive is a concrete program milestone, not evidence for a current score, roster, playoff round or district membership."
+      "To compare history with today, read the two official records side by side. The historical champions archive names Refugio as Estacado’s 1968 title-game opponent; the current classification is in a different official packet. The archive is a concrete program milestone, not evidence for a current score, roster, playoff round or district membership. The school’s home page also uses Matadors, which is clearer than searching by the venue name alone."
     ],
     "milestones": [
       {
@@ -314,7 +314,7 @@ export const FOOTBALL_PROGRAM_EDITORIAL_B032_GROUP_3 = {
     "slug": "lubbock-monterey",
     "intro": "Lubbock Monterey Plainsmen football: 5A Division I District 2, official sources and game-day context.",
     "seo": {
-      "title": "Lubbock Monterey Plainsmen Football | Texas Defined",
+      "title": "Lubbock Monterey Plainsmen Football",
       "description": "Monterey’s school history recounts how the opening of the new high school in 1955 divided the former Westerners student body and how the schools chose the Silver Spurs trophy for their varsity football game. The rivalry has a concrete school origin, not just a shared city label."
     },
     "schedule": {
@@ -328,7 +328,7 @@ export const FOOTBALL_PROGRAM_EDITORIAL_B032_GROUP_3 = {
       "The Plainsmen and Westerners are again in the same UIL football grouping, 5A Division I District 2 for 2026–28. The district lists both teams among the schools based at Lowrey Field for varsity home football.",
       "Because a shared stadium may host either school, identify the Plainsmen’s matchup and the intended home or visitor side before opening the district ticket listing.",
       "The school account gives the Plainsmen name its local context: students who previously went to Lubbock High became Monterey students when the new school opened. Their councils and administration were involved in establishing the trophy. The tradition predates the classifications shown on the modern schedule, so it is best read as school history rather than a current district rule.",
-      "On a stadium listing the visiting side can be ambiguous until the actual fixture identifies the designated host. Monterey and the Westerners may both use the same Lubbock ISD facility. Follow the Panthers, Mustangs or Westerners name only when it is the opponent indicated on the Plainsmen’s specific event; a ticket page headed only by the stadium is not school identification."
+      "On a stadium listing the visiting side can be ambiguous until the actual fixture identifies the designated host. Monterey and the Westerners may both use the same Lubbock ISD facility. Follow another school’s name only when it is the opponent indicated on the Plainsmen’s specific event; a ticket page headed only by the stadium is not school identification."
     ],
     "milestones": [
       {
