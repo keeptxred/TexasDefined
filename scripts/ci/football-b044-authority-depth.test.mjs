@@ -5,7 +5,8 @@ import {BATCH044_SOURCE_ROSTER as roster,BATCH044_CAMPUS_COUNTY_EVIDENCE as coun
 import {BATCH044_AUTHORITY_FIRST_FIVE} from '../../src/data/high-school-football/batch044-authority-first-five.ts';
 
 import {BATCH044_CAMPUS_IDENTITY_CANDIDATES as identities} from '../../src/data/high-school-football/batch044-campus-identity-candidates.ts';
-const groups=[BATCH044_AUTHORITY_FIRST_FIVE];
+import {BATCH044_AUTHORITY_SECOND_FIVE} from '../../src/data/high-school-football/batch044-authority-second-five.ts';
+const groups=[BATCH044_AUTHORITY_FIRST_FIVE, BATCH044_AUTHORITY_SECOND_FIVE];
 const actual=Object.values(Object.assign({},...groups));
 const reg=JSON.parse(fs.readFileSync(new URL('../../docs/football-authority/REGISTRY.json',import.meta.url),'utf8'));
 test('B044 exact 25 prior-unreviewed canonicals and physical campus county evidence',()=>{
@@ -64,3 +65,5 @@ test('B044 every reserved canonical has one exact official identity candidate',(
 
  assert.ok(actual.every(x=>{const id=identities.find(y=>y.slug===x.slug); return id.mascot===null || x.name.endsWith(id.mascot);}));
 });
+
+test('B044 private football records do not inherit or overwrite UIL registry placement',()=>{const p=actual.find(x=>x.slug==='san-antonio-antonian');assert.equal(p.association,'NON_UIL_UNVERIFIED');assert.equal(p.verifiedFootballAssociation.name,'TAPPS');assert.equal(p.verifiedFootballAssociation.currentDivision,null);assert.ok(p.sources.includes(p.verifiedFootballAssociation.source));assert.equal(actual.find(x=>x.slug==='san-angelo-texas-leadership').association,'UIL');});

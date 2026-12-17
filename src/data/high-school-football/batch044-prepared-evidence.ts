@@ -390,5 +390,42 @@ export const BATCH044_CAMPUS_COUNTY_EVIDENCE = [
     "nces": "482160007458",
     "source": "https://rptsvr1.tea.texas.gov/cgi/sas/broker?_debug=0&_program=perfrept.perfmast.sas&_service=marykay&ccyy=2026&id=226907001&lev=C&prgopt=reports%2Facct%2Fsummary.sas",
     "addressSource": "https://hs.grapecreekisd.net/apps/pages/HSLocation"
+  },
+  {
+    "slug": "san-angelo-lake-view",
+    "county": "tom-green",
+    "address": "900 E 43RD ST",
+    "nces": "483870004312",
+    "source": "https://rptsvr1.tea.texas.gov/cgi/sas/broker?_debug=0&_program=perfrept.perfmast.sas&_service=marykay&ccyy=2026&id=226903002&lev=C&prgopt=reports%2Ftapr%2Fgradprofile.sas",
+    "addressSource": "https://www.lakeviewchiefs.org/sport/football/boys/"
+  },
+  {
+    "slug": "san-angelo-texas-leadership",
+    "county": "tom-green",
+    "address": "5687 MELROSE AVE",
+    "nces": "480140912357",
+    "source": "https://rptsvr1.tea.texas.gov/cgi/sas/broker?_debug=0&_program=perfrept.perfmast.sas&_service=marykay&ccyy=2025&id=226801001&lev=C&prgopt=reports%2Ftapr%2Fpaper_tapr.sas#page=23",
+    "addressSource": "https://www.tlca-sanangelo.com/campuses/high-school"
+  },
+  {
+    "slug": "san-antonio-alamo-heights",
+    "county": "bexar",
+    "address": "6900 BROADWAY ST",
+    "nces": "480759000045",
+    "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?County=bexar&ID=480759000045&Search=1&State=48"
+  },
+  {
+    "slug": "san-antonio-antonian",
+    "county": "bexar",
+    "address": "6425 W AVE",
+    "nces": "01322242",
+    "source": "https://nces.ed.gov/surveys/pss/privateschoolsearch/school_detail.asp?HiGrade=-1&ID=01322242&IncGrade=-1&LoGrade=-1&NumOfStudentsRange=more&SchoolName=hs&SchoolPageNum=2&Search=1"
+  },
+  {
+    "slug": "san-antonio-brackenridge",
+    "county": "bexar",
+    "address": "400 EAGLELAND DR",
+    "nces": "483873004407",
+    "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?DistrictType=1&DistrictType=2&DistrictType=3&DistrictType=4&DistrictType=5&DistrictType=6&DistrictType=7&ID=483873004407&Miles=20&NumOfSchoolsRange=more&NumOfStudentsRange=more&Search=1&Zip=78204"
   }
 ] as const;
