@@ -118,5 +118,45 @@ export const BATCH041_CAMPUS_IDENTITY_CANDIDATES = [
     "identitySource": "https://www.bolesisd.com/athletics-home",
     "mascot": "Hornets",
     "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "quinlan-ford",
+    "campusId": "483624004075",
+    "schoolName": "W. H. Ford High School",
+    "identitySource": "https://www.quinlanisd.net/?Itemid=227",
+    "mascot": "Panthers",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "quitman",
+    "campusId": "483630004078",
+    "schoolName": "Quitman High School",
+    "identitySource": "https://www.quitmanisd.net/",
+    "mascot": "Bulldogs",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "rains",
+    "campusId": "483636004081",
+    "schoolName": "Rains High School",
+    "identitySource": "https://www.rainsisd.org/live-feed/?page_no=3",
+    "mascot": "Wildcats",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "ralls",
+    "campusId": "483639004084",
+    "schoolName": "Ralls High School",
+    "identitySource": "https://www.rallsisd.org/",
+    "mascot": "Jackrabbits",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "ranger",
+    "campusId": "483648004090",
+    "schoolName": "Ranger High School",
+    "identitySource": "https://rhs.ranger.esc14.net/en-US/athletics-a626f1e1",
+    "mascot": "Bulldogs",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
   }
 ] as const;
