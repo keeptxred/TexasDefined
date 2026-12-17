@@ -1,11 +1,14 @@
 import assert from 'node:assert/strict';
+import {batch032PreAssignmentView,requireBatch032Assigned} from './football-b032-preassignment.mjs';
 import { readFileSync } from 'node:fs';
 const raw = p => readFileSync(new URL(p, import.meta.url), 'utf8');
 const read = p => JSON.parse(raw(p));
 const reserved = ["longview-spring-hill","loop","loraine","lorena","lorenzo","los-fresnos","louise","lovelady","lubbock","lubbock-christian","lubbock-cooper","lubbock-cooper-liberty","lubbock-coronado","lubbock-estacado","lubbock-monterey","lubbock-roosevelt","lucas-lovejoy","lueders-avoca","lufkin","luling","lumberton","lyford","lytle","mabank","madisonville"];
 // Snapshots of the two disjoint off-main rosters in issue 8218 comment 7815572456.
 const adjacent = ["lamesa","lamesa-klondike","lampasas","lancaster","langham-creek","laredo-alexander","laredo-cigarroa","laredo-johnson","laredo-martin","laredo-nixon","laredo-united","laredo-united-south","lazbuddie","league-city-clear-creek","league-city-clear-falls","league-city-clear-springs","leakey","leander","leander-glenn","leander-rouse","lefors","lenorah-grady","leonard","levelland","lewisville","lewisville-flower-mound","lewisville-hebron","lewisville-marcus","lewisville-the-colony","lexington","lh-legacy-ranch","liberty","liberty-christian-argyle","liberty-hill","lindale","linden-kildare","lindsay","lingleville","little-elm","little-river-academy","littlefield","livingston","llano","lockhart","lockney","lohn","lometa","lone-oak","longview","longview-pine-tree"];
-const registry = read('../../docs/football-authority/REGISTRY.json');
+const now = read('../../docs/football-authority/REGISTRY.json');
+if(now.batch.number===32) requireBatch032Assigned(now);
+const registry = batch032PreAssignmentView(now);
 const groups = ["BATCH032-01-SPRING-HILL-LORENZO.json","BATCH032-02-LOS-FRESNOS-LUBBOCK-CHRISTIAN.json","BATCH032-03-COOPER-MONTEREY.json","BATCH032-04-ROOSEVELT-LULING.json","BATCH032-05-LUMBERTON-MADISONVILLE.json"].map(p => read('../../docs/football-authority/preparation/' + p));
 assert.equal(new Set([...reserved, ...adjacent]).size, 75, 'B030, B031, B032 must all be disjoint');
 assert.ok(groups.every(g => !g.productionVerified && g.programs.length === 5));
