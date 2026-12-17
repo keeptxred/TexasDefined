@@ -7,7 +7,7 @@ export const BATCH034_FOURTH_FIVE_PUBLICATION = {
     "body": [
       "Meridian’s Yellow Jackets belong to Meridian ISD in Bosque County. The program’s football page lists 500 Yellow Jacket Drive as the school district address. A visitor should match the name of the stadium in the varsity announcement instead of assuming that is the public entrance.",
       "The district named Frank Pollard Stadium in its 2026 announcement for the varsity game against Cross Roads. That is a useful home venue reference, but the original notice describes one fixture. A current opponent’s notice can direct fans somewhere else, especially if conditions change.",
-      "Meridian ISD demonstrated that distinction in September 2026. It announced a game would move to Hico because of poor air quality. The schedule's previous site was not the venue after the announcement; check the district feed before taking the regular route.",
+      "Meridian ISD demonstrated that distinction in September 2026. It announced a game would move to Hico because of poor air quality. The schedule's previous site was not the venue after the announcement; check the district feed before taking the regular route. The district also kept a separately timed senior recognition event at Frank Pollard Stadium in another update. Verify which activity a notice describes before changing plans for kickoff.",
       "UIL’s October 19 revised 2A Division II football sheet lists Meridian in District 8 for 2026–28. Older school posts about a District 10 junior-high game belong to a different season or level and should not be used to describe the current varsity assignment.",
       "The original UIL football archive records Meridian in the 1986 and 1997 Class 1A postseason materials. Those are dated records, not titles or evidence of a current streak. The district football page and current UIL sheet serve different purposes."
     ],
@@ -57,7 +57,8 @@ export const BATCH034_FOURTH_FIVE_PUBLICATION = {
     "sources": [
       "https://www.meridianisd.org/page/football",
       "https://www.meridianisd.org/live-feed?page_no=5",
-      "https://www.uiltexas.org/files/alignments/FB2AD2_Rvsd10-19.pdf"
+      "https://www.uiltexas.org/files/alignments/FB2AD2_Rvsd10-19.pdf",
+      "https://www.meridianisd.org/live-feed"
     ]
   },
   "merkel": {
@@ -190,7 +191,7 @@ export const BATCH034_FOURTH_FIVE_PUBLICATION = {
       "UIL moved Mesquite High from 6A District 11 in 2024–26 to 5A Division I District 7 for 2026–28. John Horn remains in 6A. Date the season when comparing two football schedules; the old 6A assignment does not describe the current opponents.",
       "The Skeeters defeated San Antonio Taft for the 2001 UIL 5A Division I championship. The period championship archive confirms the class label. That historical 5A title and the current 5A district refer to different league arrangements, even though both use the same conference label.",
       "The district lists both Memorial Stadium and Hanby Stadium in its directions. Open the exact event and use the named stadium rather than assuming the facility nearest East Davis is always the varsity site. A neutral-site or away trip can use another district’s venue.",
-      "Mesquite ISD’s athletics page says its tickets are online and a scanned ticket cannot be reused. Check whether the selected event is varsity football and whether the district is hosting. The athletic department’s admissions rules and event listing serve different purposes from the campus directory."
+      "Mesquite ISD’s athletics page says its tickets are online and a scanned ticket cannot be reused. Check whether the selected event is varsity football and whether the district is hosting. The athletic department’s admissions rules and event listing serve different purposes from the campus directory. For a district-hosted game, the athletics page also says stadiums no longer use reserved seating. Check the current event before relying on an old assigned-seat ticket."
     ],
     "faq": [
       [
@@ -251,7 +252,7 @@ export const BATCH034_FOURTH_FIVE_PUBLICATION = {
       "John Horn High School’s Jaguars are based at 3300 East Cartwright Road. UIL uses Mesquite Horn for the team; that denotes the school program, not a different Horn campus or an alternate nickname for the Skeeters.",
       "The UIL sheet puts Horn in 6A District 10 for 2026–28. Its earlier 2024–26 district included Mesquite High in District 11. The two schools still share Mesquite ISD, but not this football district. Use the correct cycle when comparing them.",
       "The Horn campus calendar lists sub-varsity entries such as ninth-grade football. If several games against the same opponent appear in the week, open the entry labeled varsity and read the event’s site. The Cartwright Road campus is not evidence for the location of all varsity events.",
-      "Mesquite ISD has separate directions for Hanby Stadium and Memorial Stadium. Match one to the current Jaguars fixture instead of relying on either as an all-purpose home venue. Away games and neutral-site events can use a different district’s venue or digital ticket link.",
+      "Mesquite ISD has separate directions for Hanby Stadium and Memorial Stadium. Match one to the current Jaguars fixture instead of relying on either as an all-purpose home venue. Away games and neutral-site events can use a different district’s venue or digital ticket link. The district lists Hanby at 410 East Davis Street and Memorial at 2411 W. Scyene Road. The street names make a practical check when a ticket abbreviates the stadium name.",
       "The district’s athletic ticket page details online admission and says a scanned ticket cannot be reused. It also publishes rules for students attending district events. Check those rules on the exact event’s host site when traveling to a Jaguars road game."
     ],
     "faq": [

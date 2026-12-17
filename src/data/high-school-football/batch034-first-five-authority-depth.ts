@@ -6,7 +6,7 @@ export const BATCH034_FIRST_FIVE_AUTHORITY_DEPTH = {
     "watch": "https://memorial.mcallenisd.org/o/memorialhs/live-feed?page_no=2",
     "body": [
       "For an example of why the opponent line matters, the school's September 2026 Week 4 notice marked the Mustangs as playing at McHi but still named Veterans Memorial Stadium. The Week 5 notice gave the same venue for Rio Grande City with Memorial listed first. The two listings identify different matchups, not separate stadiums.",
-      "The school football page still labels one schedule 2025–26. For an upcoming date, start with a current school or district fixture and then follow the district's online ticket link. Use the school feed to distinguish a varsity kickoff from other football activities and do not apply an old kickoff time, pass rule or seating assignment."
+      "The school football page still labels one schedule 2025–26. For an upcoming date, start with a current school or district fixture and then follow the district's online ticket link. Use the school feed to distinguish a varsity kickoff from other football activities and do not apply an old kickoff time, pass rule or seating assignment. The football page also links a stadium map and clear-bag information; choose the section your ticket names before using the map."
     ],
     "faq": [
       [
@@ -42,6 +42,9 @@ export const BATCH034_FIRST_FIVE_AUTHORITY_DEPTH = {
         "School's Week 5 notice named Veterans Memorial Stadium for the varsity game against Rio Grande City.",
         "https://memorial.mcallenisd.org/o/memorialhs/live-feed?page_no=2"
       ]
+    ],
+    "sources": [
+      "https://memorial.mcallenisd.org/live-feed?page_no=52"
     ]
   },
   "mcallen-rowe": {
@@ -50,7 +53,7 @@ export const BATCH034_FIRST_FIVE_AUTHORITY_DEPTH = {
     "watch": "https://rowe.mcallenisd.org/live-feed",
     "body": [
       "One useful historical marker is the district's January 2025 appointment announcement for Henry Jamaar Taylor. It identifies the exact James Nikki Rowe High School roles and places the announcement after the school reported Robert Flores was stepping down. A dated appointment is evidence for that transition, not proof of the program's current staff.",
-      "For old reports that call Rowe a 6A school, check the season instead of treating the mismatch as a second team. The UIL's 2018 realignment rank sheet listed Rowe as 6A, while the current football sheet puts it in 5A Division I. Match district, division and year before comparing a historic schedule with today’s."
+      "For old reports that call Rowe a 6A school, check the season instead of treating the mismatch as a second team. The UIL's 2018 realignment rank sheet listed Rowe as 6A, while the current football sheet puts it in 5A Division I. Match district, division and year before comparing a historic schedule with today’s. The old UIL academic registration and the sports alignment answer separate questions: use the football alignment to confirm Rowe’s competitive football district, not the academic contact form."
     ],
     "faq": [
       [
@@ -86,6 +89,9 @@ export const BATCH034_FIRST_FIVE_AUTHORITY_DEPTH = {
         "District announced Henry Jamaar Taylor as the next football head coach and athletic coordinator.",
         "https://www.mcallenisd.org/article/1974358"
       ]
+    ],
+    "sources": [
+      "https://www.uiltexas.org/files/alignments/5ad1fb.pdf"
     ]
   },
   "mccamey": {
@@ -93,7 +99,7 @@ export const BATCH034_FIRST_FIVE_AUTHORITY_DEPTH = {
     "countySource": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=482970003346",
     "watch": "https://www.mcisd.esc18.net/athletics?filter_ids=128601",
     "body": [
-      "The UIL's 2006–07 state archive identifies McCamey as the 1A Division I finalist against Alto. Its contemporaneous bracket identifies the competition as eleven-man. This matters because some modern records use a different class label; use the original tournament designation when describing that Badgers season.",
+      "The UIL's 2006–07 state archive identifies McCamey as the 1A Division I finalist against Alto. Its contemporaneous bracket identifies the competition as eleven-man. This matters because some modern records use a different class label; use the original tournament designation when describing that Badgers season. The previous season’s bracket also places McCamey in the eleven-man playoffs, so the Alto game was not an isolated use of an eleven-player format.",
       "A recent district schedule illustrates how to read the map links: its list includes Badger Stadium for home entries and a named Wink High School address for a road entry. Treat an old search result for a past season as a record of that event, not a set of current ticket rules or a stadium's street address."
     ],
     "faq": [
@@ -130,6 +136,9 @@ export const BATCH034_FIRST_FIVE_AUTHORITY_DEPTH = {
         "UIL football revision lists McCamey in District 4.",
         "https://www.uiltexas.org/files/alignments/FB2AD2_Rvsd10-19.pdf"
       ]
+    ],
+    "sources": [
+      "https://www.uiltexas.org/historical-archives/athletics/archives/football/playoff_brackets/05_06/1A_bracket/1A_elev_man.html"
     ]
   },
   "mcgregor": {
@@ -138,7 +147,7 @@ export const BATCH034_FIRST_FIVE_AUTHORITY_DEPTH = {
     "watch": "https://www.mcgregor-isd.org/tickets",
     "body": [
       "Two years in the UIL archive illustrate why a program summary should preserve season labels. The championship record lists McGregor as a 2A finalist against Van in 1979 and as a 3A finalist against Cuero in 1987. Those are final appearances, not Bulldogs titles or claims about the modern playoff division.",
-      "The school’s August 2026 Meet the Bulldogs notice names Bulldog Stadium, but that was a community event, not a regular varsity game. Use the schedule to confirm visitor information for the fixture you are attending, and use the official Hudl link rather than an old community posting to find a ticket."
+      "The school’s August 2026 Meet the Bulldogs notice names Bulldog Stadium, but that was a community event, not a regular varsity game. Use the schedule to confirm visitor information for the fixture you are attending, and use the official Hudl link rather than an old community posting to find a ticket. The senior-pass instructions point local residents to the administration office; fans preparing to attend with a pass can arrange it separately from the gate."
     ],
     "faq": [
       [
@@ -174,6 +183,9 @@ export const BATCH034_FIRST_FIVE_AUTHORITY_DEPTH = {
         "District event calendar named Bulldog Stadium for Meet the Bulldogs.",
         "https://www.mcgregor-isd.org/event_view?calIDref=mcgregor-isd.org_iu1cru9omr0ldqnk8h7ka1mc90%40group.calendar.google.com&eventDate=2026-08-19&event_id=1msdlf58i8jst6r3hhdm92ddf5&feed_type=google"
       ]
+    ],
+    "sources": [
+      "https://www.mcgregor-isd.org/tickets"
     ]
   },
   "mckinney": {
@@ -182,7 +194,7 @@ export const BATCH034_FIRST_FIVE_AUTHORITY_DEPTH = {
     "watch": "https://www.mckinneyisd.net/o/as/page/football-mhs/",
     "body": [
       "The Lions won the UIL Conference 3A title against Bay City in 1979. The district's athletics Hall of Honor separately records the 1966 team as the first McKinney High state finalist and the 1986 team as a 4A finalist. Use those dated classifications rather than attaching the Lions' current 6A assignment to the old games.",
-      "For the 2026 home schedule the district published electronic tickets through HomeTown and no cash sales at the gate. Its seating and parking pages serve different purposes: use the seating map to choose the correct side and the route map to plan your approach once you have checked the varsity venue."
+      "For the 2026 home schedule the district published electronic tickets through HomeTown and no cash sales at the gate. Its seating and parking pages serve different purposes: use the seating map to choose the correct side and the route map to plan your approach once you have checked the varsity venue. The district’s parking guide says accessible spaces on the home side are at gate level, while the visitor side has a ramp toward its ticket area."
     ],
     "faq": [
       [
@@ -220,7 +232,8 @@ export const BATCH034_FIRST_FIVE_AUTHORITY_DEPTH = {
       ]
     ],
     "sources": [
-      "https://www.mckinneyisd.net/o/as/page/tickets/"
+      "https://www.mckinneyisd.net/o/as/page/tickets/",
+      "https://www.mckinneyisd.net/o/misd/page/stadium-direction-parking"
     ]
   }
 } as const;

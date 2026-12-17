@@ -68,7 +68,7 @@ export const BATCH034_THIRD_FIVE_PUBLICATION = {
     "body": [
       "The Melissa Cardinals’ school and Coach Kenny Deel Stadium are at 3030 Milrany Lane in Collin County. The district describes the football stadium as next to the high school; its separate arena information covers a different facility, so search for the stadium name as well as the address.",
       "Melissa’s school announced its August 28, 2026 varsity opener against Pulaski Academy at Coach Kenny Deel Stadium. Use the published fixture to confirm whether you are attending at home, at a host school, or at a neutral site; even some lower-level events also use the stadium.",
-      "The district posts separate spectator guidance for each season. Its 2026 notice described changes from presale to game-day pricing and designated a tailgating area. Check the next notice rather than carrying over last season’s prices, times, parking rules or admission terms.",
+      "The district posts separate spectator guidance for each season. Its 2026 notice described changes from presale to game-day pricing and designated a tailgating area. Check the next notice rather than carrying over last season’s prices, times, parking rules or admission terms. The high school’s opener announcement describes a charity benefit tied to ticket sales for that game, not a standing feature of every Melissa home event.",
       "Melissa won the 2011–12 UIL 2A Division I state championship against Hempstead. Some all-time summaries normalize older class labels, but the season championship archive names the title’s actual class. The present assignment is 5A Division I District 5, not the old championship class.",
       "Before setting out, use the athletics live feed or home-game notice to check the opponent and any special entry arrangements. The district’s 2023 graduation announcement called the event a stadium soft opening; graduation directions do not establish the route for a football game."
     ],
@@ -118,7 +118,8 @@ export const BATCH034_THIRD_FIVE_PUBLICATION = {
     "sources": [
       "https://www.melissaisd.org/o/athletics/page/athletic-facilities/",
       "https://www.melissaisd.org/o/athletics/article/3095168",
-      "https://www.uiltexas.org/files/alignments/5ad1fb.pdf"
+      "https://www.uiltexas.org/files/alignments/5ad1fb.pdf",
+      "https://www.melissaisd.org/o/mhs/article/3087288"
     ]
   },
   "memphis": {
@@ -127,7 +128,7 @@ export const BATCH034_THIRD_FIVE_PUBLICATION = {
     "watch": "https://www.memphisisd.net/athletics",
     "body": [
       "The Cyclones are the Memphis ISD football program in Hall County, Texas. The district uses 1501 High Street in its directory. Use the dated football schedule or host directions to identify a game entrance rather than treating the district's general address as a stadium gate.",
-      "The district athletics site publishes distinct high-school and junior-high schedules. Read the 2026 high-school football schedule and match the opponent and date before using a fixture notice. The same department also links a live viewing service, which is not a ticket to the stadium.",
+      "The district athletics site publishes distinct high-school and junior-high schedules. Read the 2026 high-school football schedule and match the opponent and date before using a fixture notice. The same department also links a live viewing service, which is not a ticket to the stadium. The Memphis ISD homepage also has a purchase link for game tickets. Start there when attending in person, rather than selecting the separate watch subscription advertised on Athletics.",
       "Memphis won the 1991 UIL Class 1A eleven-man football championship against Oakwood. The original UIL playoff account explicitly distinguishes that title from the separate six-man championship in the same season. A normalized all-time table is not the period classification.",
       "The Cyclones also appear in the 1994 UIL 2A playoff archive, which records a bi-district matchup with Stratford. Those dates tell different parts of the program history; do not infer a second championship or treat old opponents as a 2026 schedule.",
       "UIL’s October 19 revision places Memphis in 2A Division II District 5 for 2026–28. For game travel, use the actual host notice; the classification sheet establishes the district, not an entrance, parking rule, kickoff or ticket price."
@@ -179,7 +180,8 @@ export const BATCH034_THIRD_FIVE_PUBLICATION = {
       "https://www.memphisisd.net/",
       "https://www.memphisisd.net/general-information-and-map",
       "https://www.memphisisd.net/athletics",
-      "https://www.uiltexas.org/files/alignments/FB2AD2_Rvsd10-19.pdf"
+      "https://www.uiltexas.org/files/alignments/FB2AD2_Rvsd10-19.pdf",
+      "https://www.memphisisd.net/89169"
     ]
   },
   "menard": {
@@ -190,7 +192,7 @@ export const BATCH034_THIRD_FIVE_PUBLICATION = {
       "Menard’s Yellowjackets play for Menard ISD. The athletics department lists 221 E. San Saba Avenue in its site footer, while the 2026 varsity schedule appears in its own school announcement. Use the schedule’s host information rather than treating the office address as a field entrance.",
       "The UIL lists Menard in six-man Division I District 8 for 2026–28. Menard appears in the 1991 UIL archive under Class 1A eleven-man, so the sport’s format has not always been the same for the Yellowjackets. Compare like seasons when reading a bracket.",
       "The school published separate 2026 varsity and junior-high football schedules. Pick the varsity announcement and check the opponent before committing to a trip. The school’s live announcements may also include a pregame recognition or band event that adds context to the schedule.",
-      "Menard ISD's December 8, 2026 recap described the Yellowjackets’ trip to the state semifinals. That is a notable postseason milestone, not a claim of a state title. Use the district report and the UIL bracket rather than approximating a result from community discussion.",
+      "Menard ISD's December 8, 2026 recap described the Yellowjackets’ trip to the state semifinals. That is a notable postseason milestone, not a claim of a state title. Use the district report and the UIL bracket rather than approximating a result from community discussion. The district’s live feed separately identified a regional game against Borden County. The postseason recap and those game notices are better reference points than an undated schedule repost.",
       "For the next game look for the exact host and venue on the school athletics page or event notice. A playoff date can direct fans to a different city even when Menard is the designated home team; a static campus location and a past district game do not settle the site."
     ],
     "faq": [
@@ -240,7 +242,8 @@ export const BATCH034_THIRD_FIVE_PUBLICATION = {
       "https://www.menardisd.net/athletics",
       "https://www.menardisd.net/news/?page_no=1",
       "https://www.menardisd.net/live-feed/",
-      "https://www.uiltexas.org/files/alignments/1ad1fb.pdf"
+      "https://www.uiltexas.org/files/alignments/1ad1fb.pdf",
+      "https://www.menardisd.net/live-feed?page_no=1"
     ]
   },
   "mercedes": {
@@ -250,7 +253,7 @@ export const BATCH034_THIRD_FIVE_PUBLICATION = {
     "body": [
       "Mercedes High School’s Tigers are based at 1200 South Florida Avenue in Hidalgo County. The school’s football notices call the home venue Tiger Stadium. Use the exact fixture’s location rather than treating any stadium with that name, or the campus office address, as the correct gate.",
       "Mercedes shifts to 5A Division II District 15 in the 2026–28 UIL football sheet. The district’s 2024 playoff announcement described the Tigers in District 16 in the same division. The different district numbers belong to different cycles, not different Mercedes teams.",
-      "The district’s 2024 bi-district notice placed the Sharyland game at Tiger Stadium. Its area playoff announcement placed the next matchup in Corpus Christi despite designating Mercedes the home team. That distinction matters when choosing a ticket and travel destination.",
+      "The district’s 2024 bi-district notice placed the Sharyland game at Tiger Stadium. Its area playoff announcement placed the next matchup in Corpus Christi despite designating Mercedes the home team. That distinction matters when choosing a ticket and travel destination. For that Corpus Christi fixture, the district directed spectators to the host’s online ticket seller and said the gate would display a QR code rather than sell tickets directly.",
       "For season tickets the district has issued its own HomeTown instructions. A single neutral-site game may have different admission, a host ticket page or separate digital-only rules. Match the exact event rather than selecting the first Tigers ticket or reusing a postseason link.",
       "If you are looking at a stadium rules announcement tied to graduation or another event, verify that the same rules apply to the football date you are attending. The school feed and district game-day notice are better matches than a generic venue search."
     ],
@@ -301,7 +304,8 @@ export const BATCH034_THIRD_FIVE_PUBLICATION = {
       "https://mhs.misdtx.net/live-feed/?page_no=2",
       "https://www.misdtx.net/o/mhs/live-feed",
       "https://www.misdtx.net/live-feed/?page_no=2",
-      "https://www.uiltexas.org/files/alignments/5ad2fb.pdf"
+      "https://www.uiltexas.org/files/alignments/5ad2fb.pdf",
+      "https://mhs.misdtx.net/live-feed/?page_no=4"
     ]
   }
 } as const;

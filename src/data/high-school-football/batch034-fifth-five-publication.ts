@@ -7,7 +7,7 @@ export const BATCH034_FIFTH_FIVE_PUBLICATION = {
     "body": [
       "The Poteet Pirates in Mesquite are the school at 3300 Poteet Drive. The campus opened in 1986 as the district’s fourth high school. Use Mesquite Poteet when searching for football; the UIL also lists a separate school named Poteet in another conference.",
       "The Pirates are in 5A Division II District 5 for 2026–28. The UIL's prior football sheet listed Mesquite Poteet in District 6, so an older preview can show different opponents without describing another campus or a mistake in the team name.",
-      "The district lists Copeland Field at the school’s Poteet Drive address under baseball, not varsity football. It separately gives directions for Hanby Stadium on East Davis and Memorial Stadium on West Scyene. The varsity fixture determines which directions to use.",
+      "The district lists Copeland Field at the school’s Poteet Drive address under baseball, not varsity football. It separately gives directions for Hanby Stadium on East Davis and Memorial Stadium on West Scyene. The varsity fixture determines which directions to use. The district puts both Hanby and Memorial under football and soccer. Its use of the same facilities across schools makes the opponent and game date better checks than the venue name alone.",
       "Use the Poteet calendar and district athletic ticket site together. A calendar item can be a band or another school activity at a district stadium; check the varsity level, kickoff and opponent before using a football ticket or navigating to a shared stadium.",
       "Mesquite ISD’s athletics guidance says admission is online and a ticket cannot be reused after scanning. The policy applies to district events, not every road venue. Check the host’s instructions if the Pirates are designated away or playing at a neutral site."
     ],
@@ -70,7 +70,7 @@ export const BATCH034_FIFTH_FIVE_PUBLICATION = {
       "The district announced the 2024 opener against Westwood at the new Blackcat Stadium and later reported a seating ribbon cutting. Those notices establish the stadium name and dated milestones, not the location or spectator rules for every Blackcats game.",
       "For example, Mexia High’s November 2024 playoff notice put the game in Grand Prairie at Gopher Warrior Bowl. Use the location on the current fixture, especially for playoff rounds; an announcement headed Mexia football doesn’t necessarily indicate the game takes place in Mexia.",
       "UIL’s historical archive records the Blackcats as the 1989 Class 3A champion against Vernon. The archive preserves the period class and title result. Do not infer the modern Division I designation for that championship from today’s football alignment.",
-      "For tickets start with the district's current online sales page or the host's link on the event. The school’s past notices have used different entry arrangements; the correct answer depends on the current fixture rather than a prior cash, safety or parking policy."
+      "For tickets start with the district's current online sales page or the host's link on the event. The school’s past notices have used different entry arrangements; the correct answer depends on the current fixture rather than a prior cash, safety or parking policy. In separate 2024 notices, the district advised online-only general admission for the season but said cash could be accepted if needed at its homecoming game. That difference makes the event-specific notice useful."
     ],
     "faq": [
       [
@@ -118,7 +118,8 @@ export const BATCH034_FIFTH_FIVE_PUBLICATION = {
     "sources": [
       "https://www.mexiaisd.net/o/mexia-high-school",
       "https://www.mexiaisd.net/page/online-ticket-sales",
-      "https://www.uiltexas.org/files/alignments/3AD1FB_Rvsd11-4.pdf"
+      "https://www.uiltexas.org/files/alignments/3AD1FB_Rvsd11-4.pdf",
+      "https://www.mexiaisd.net/live-feed?page_no=14"
     ]
   },
   "miami": {
@@ -128,7 +129,7 @@ export const BATCH034_FIFTH_FIVE_PUBLICATION = {
     "body": [
       "Miami’s Warriors are the Miami ISD school program in Roberts County, Texas. The district lists 800 Warrior Way for the school. Use Miami ISD or the Warriors name in a search so that the results refer to the Texas Panhandle school, not the Florida city.",
       "The Warriors play six-man football. In the June 15 UIL revised sheet they are in Division II District 1 for 2026–28. That schedule group is football-specific; a district number in a different athletic, band or academic activity does not describe this league.",
-      "UIL’s historical archives list Miami in the 1990 and 1996 six-man bi-district round and as a district representative in the 2000 season. Those are dated appearances and show the school’s six-man history. They are not a championship listing or evidence of a current record.",
+      "UIL’s historical archives list Miami in the 1990 and 1996 six-man bi-district round and as a district representative in the 2000 season. Those are dated appearances and show the school’s six-man history. They are not a championship listing or evidence of a current record. In the 1996 bracket, Chillicothe was the bi-district opponent. The archived matchup is not appropriate for a live schedule, which should come from the district football page.",
       "For a current game open Miami ISD’s football page and match the date and opponent to the host notice. A general school address does not prove the field or entrance, and a playoff game can use another school’s venue regardless of the team designation.",
       "The athletics homepage still labels one gate-fee entry 2024–25 and also links to the current athletic information. Do not carry that dated fee onto the next game. Check the game’s host for current admission, and do not infer an accessible entrance or lot without a corresponding venue notice."
     ],
@@ -178,7 +179,8 @@ export const BATCH034_FIFTH_FIVE_PUBLICATION = {
     "sources": [
       "https://www.miamiisd.net/",
       "https://www.miamiisd.net/athletics-home",
-      "https://www.uiltexas.org/files/alignments/1AD2FB_Rvsd6-15.pdf"
+      "https://www.uiltexas.org/files/alignments/1AD2FB_Rvsd6-15.pdf",
+      "https://www.uiltexas.org/historical-archives/athletics/archives/football/playoff_text/96at_bfb.html"
     ]
   },
   "midland": {
@@ -190,7 +192,7 @@ export const BATCH034_FIFTH_FIVE_PUBLICATION = {
       "The City of Midland identifies Astound Broadband Stadium at the Scharbauer Sports Complex as a home venue for both programs. The complex is at 5514 Champions Drive. The Bulldogs’ high-school map also lists a separate Memorial Stadium; use the specific varsity fixture to make the choice.",
       "Midland ISD’s June 2024 board recap approved renewal of its city stadium lease through 2028–29. That verifies the district arrangement, but does not by itself establish the location of a scrimmage, road game or playoff fixture. The district's current schedules are the better source for that.",
       "The UIL archived Midland High as the 2002–03 UIL 5A Division I runner-up against Converse Judson. That is not a Midland Legacy title. In the official 2026–28 football sheet both Midland programs are in 6A District 2.",
-      "District athletics posts Astound stadium event rules separately from ticket information. Check whether the fixture is a regular-season home game before applying district pass guidance; a junior-high flex pass or a playoff listing belongs to a different admission category."
+      "District athletics posts Astound stadium event rules separately from ticket information. Check whether the fixture is a regular-season home game before applying district pass guidance; a junior-high flex pass or a playoff listing belongs to a different admission category. The district says eligible Gold Card holders can use it for Midland High and Lee regular-season varsity football; it separately markets the junior-high flex pass."
     ],
     "faq": [
       [
