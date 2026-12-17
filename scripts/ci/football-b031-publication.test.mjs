@@ -1,5 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
+import { BATCH031_CAMPUS_COUNTY_EVIDENCE as county } from '../../src/data/high-school-football/batch031-campus-county-evidence.ts';
 import { BATCH031_PUBLICATION as data } from '../../src/data/high-school-football/batch031-publication.ts';
 
 test('Batch 031 public export matches the 25 reserved schools and has distinct sourced answers', () => {
@@ -17,4 +18,22 @@ test('Batch 031 public export matches the 25 reserved schools and has distinct s
   assert.doesNotMatch(data.littlefield.body.join(' '), /1230/);
   assert.match(data.livingston.body.join(' '), /new Lion Stadium at the high school/);
   assert.match(data['liberty-christian-argyle'].body.join(' '), /TAPPS/);
+});
+
+test('exact roster has independent physical county evidence without implying event entrances', () => {
+  assert.deepEqual(county.map(pin => pin.slug), Object.keys(data));
+  assert.equal(new Set(county.map(pin => pin.slug)).size, 25);
+  assert.equal(new Set(county.map(pin => pin.countySource)).size, 25);
+  assert.ok(county.every(pin => new URL(pin.countySource).protocol === 'https:' && !('venue' in pin)));
+  const byId = Object.fromEntries(county.map(pin => [pin.slug, pin]));
+  assert.equal(byId['lewisville-hebron'].county, 'denton');
+  assert.equal(byId['lindsay'].campusAddress, '625 Knight Drive (directory address)');
+  assert.equal(byId['liberty-christian-argyle'].county, 'denton');
+  assert.equal(byId['lh-legacy-ranch'].campusAddress, '1277 Legacy Ranch Drive');
+  assert.equal(byId.lockhart.campusAddress, '906 Center Street');
+  assert.match(data.lindsay.body.join(' '), /625 Knight Drive.*not a football gate/);
+  assert.doesNotMatch(data.lindsay.body.join(' '), /628 Knight Drive/);
+  assert.match(data['lh-legacy-ranch'].body.join(' '), /1277 Legacy Ranch Drive.*temporary campus/);
+  assert.match(data['longview-pine-tree'].body.join(' '), /3737 W Loop 281.*not the high school office/);
+  assert.doesNotMatch(byId['longview-pine-tree'].campusAddress, /3737/);
 });

@@ -11,10 +11,10 @@ export const BATCH031_THIRD_FIVE = {
   "lindsay": {
     "county": "Cooke",
     "alignment": "2A Division II District 9",
-    "campus": "https://www.lindsayisd.org/pdf/student-handbook-2025-26b.pdf#page=25",
+    "campus": "https://www.txschools.gov/?id=049907&lng=en&tab=schools&view=district",
     "visitor": "https://www.lindsayisd.org/apps/pages/index.jsp?pREC_ID=1060487&type=d&uREC_ID=553425",
     "uil": "https://www.uiltexas.org/files/alignments/FB2AD2_Rvsd10-19.pdf",
-    "copy": "Lindsay's handbook lists the high school at 628 Knight Drive, while district notices sometimes use 625 Knight Drive for the high-school library. Neither is confirmed here as a game gate. The district’s fixture notice for a trip to Quinlan Boles gives an away field address, an example of why opponent and home designation matter. The official football page is the place to start for current Knights schedules."
+    "copy": "Lindsay ISD and the current state school directory use 625 Knight Drive for the high school. This directory address is not a verified game gate. The district’s fixture notice for a trip to Quinlan Boles gives an away field address, an example of why opponent and home designation matter. The official football page is the place to start for current Knights schedules."
   },
   "lingleville": {
     "county": "Erath",

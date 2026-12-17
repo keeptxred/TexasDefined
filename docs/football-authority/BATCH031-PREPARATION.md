@@ -1,6 +1,8 @@
 # Batch 031 preparation only
 
-Reserved in #8218 comment 7815572456. Not protected intake, not production, not certification. First five source research and initial differentiated visitor copy below; complete final dossiers, official source watches, scoped contract and serial integration before release. The next slice begins with lh-legacy-ranch. Liberty Christian remains NON_UIL_UNVERIFIED until explicit primary eligibility evidence.
+Reserved in #8218 comment 7815572456. Not protected intake, not production, not certification. All 25 publication drafts and primary campus-county records are staged on this isolated lane; no eligibility or indexing promotion. Before protected release, bind this exact roster (including distinct TAPPS identity where applicable) to source watches, reciprocal canonical county routes, public guide rendering and exact production acceptance. Liberty Christian's season-specific TAPPS membership evidence does not itself change the existing registry status.
+
+Independent [county and venue review](https://github.com/keeptxred/TexasDefined/issues/8218#issuecomment-7816347973) and `batch031-campus-county-evidence.ts` supersede provisional county notes below. The dated 2024–25 public school geocodes prove physical counties, not game venues; the Legacy Ranch record uses the permanent campus and Lockhart uses the district-facing address corroborated by TDLR. Treat all campus labels as distinct from admission or parking instructions.
 
 1. lewisville-flower-mound
 2. lewisville-hebron

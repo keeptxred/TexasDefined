@@ -3,10 +3,10 @@ export const BATCH031_SECOND_FIVE = {
   "lh-legacy-ranch": {
     "county": "Williamson",
     "alignment": "UIL 5A Division II District 13",
-    "campus": "https://lrhs.libertyhill.txed.net/",
+    "campus": "https://lrhs.lhisd.org/",
     "visitor": "https://www.libertyhill.txed.net/16550_3?articleID=497",
     "association": "https://www.uiltexas.org/files/alignments/5ad2fb.pdf",
-    "copy": "The district approved Legacy Ranch High School's first opening for fall 2024 in a building originally designed as a middle school. Do not confuse that initial location with the permanent campus: the district's newer campus notice lists 1277 Legacy Ranch Drive, whereas some earlier notices use 450 CR 258. Confirm exactly where the fixture is played. The UIL lists Legacy Ranch separately from Liberty Hill High in the same 2026–28 football district; the UIL's 2026 bi-district broadcast entry is actual varsity postseason evidence, not a first-kickoff date."
+    "copy": "The district approved Legacy Ranch High School's first opening for fall 2024 in a building originally designed as a middle school. Do not confuse that initial location with the permanent campus: the school's current directory lists 1277 Legacy Ranch Drive, whereas TCEQ identifies 450 CR 258 as the temporary campus in its June 2026 record. Confirm exactly where the fixture is played. The UIL lists Legacy Ranch separately from Liberty Hill High in the same 2026–28 football district; the UIL's 2026 bi-district broadcast entry is actual varsity postseason evidence, not a first-kickoff date."
   },
   "liberty": {
     "county": "Liberty",

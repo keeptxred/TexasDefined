@@ -83,7 +83,7 @@ export const BATCH031_FIFTH_FIVE_VISITOR_EVIDENCE = {
     ],
     "sources": [
       "https://www.ptisd.org/page/athletics/",
-      "https://www.ptisd.org/live-feed?page_no=24",
+      "https://www.ptisd.org/o/phs/live-feed?page_no=7",
       "https://www.ptisd.org/live-feed/?page_no=26",
       "https://www.uiltexas.org/files/alignments/4ad1fb.pdf"
     ]

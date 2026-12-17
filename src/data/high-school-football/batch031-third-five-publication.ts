@@ -27,7 +27,7 @@ export const BATCH031_THIRD_FIVE_PUBLICATION = {
     "body": [
       "Lindsay’s Knights play in 2A Division II District 9 for 2026–28. Use Lindsay ISD’s football page for the program and individual school announcements to check where a varsity game is played.",
       "The district has announced road games by giving the opponent’s field address and playoff games by naming the host stadium. A playoff notice can label Lindsay the home team even when the game is elsewhere; home designation can describe seating or team assignment rather than geography.",
-      "The school handbook lists the high school at 628 Knight Drive. That address helps identify the campus, but the school’s varsity fixture is the right place to check the actual game destination."
+      "The current school directory lists Lindsay High at 625 Knight Drive. That is a school contact address, not a football gate. Use the event’s venue and visitor information for the actual game destination."
     ],
     "faq": [
       [
@@ -40,7 +40,7 @@ export const BATCH031_THIRD_FIVE_PUBLICATION = {
       ]
     ],
     "sources": [
-      "https://www.lindsayisd.org/pdf/student-handbook-2025-26b.pdf#page=25",
+      "https://www.txschools.gov/?id=049907&lng=en&tab=schools&view=district",
       "https://www.lindsayisd.org/apps/pages/index.jsp?pREC_ID=1060487&termREC_ID=&type=d&uREC_ID=553425",
       "https://www.lindsayisd.org/apps/news/show_news.jsp?REC_ID=1035307&id=0",
       "https://lindsayisd.org/apps/news/show_news.jsp?REC_ID=1040913&id=0",

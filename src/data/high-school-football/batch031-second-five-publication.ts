@@ -3,7 +3,7 @@ export const BATCH031_SECOND_FIVE_PUBLICATION = {
   "lh-legacy-ranch": {
     "body": [
       "Legacy Ranch High School is the Wranglers program in Liberty Hill ISD. UIL puts Legacy Ranch in 5A Division II District 13 for 2026–28, alongside Liberty Hill High. The two teams share a school district and football district, not a varsity schedule.",
-      "The school board moved Legacy Ranch’s opening up to fall 2024 using a building designed as a middle school. A December 2025 campus bulletin still showed 450 County Road 258; newer school material lists 1277 Legacy Ranch Drive. If a search result offers two locations, use the newer school address for a campus visit.",
+      "The school board moved Legacy Ranch’s opening up to fall 2024 using a building designed as a middle school. The school later moved to the permanent campus at 1277 Legacy Ranch Drive. TCEQ calls 450 County Road 258 the temporary campus in its June 2026 record. If a search result offers two locations, use the newer school address for a campus visit.",
       "A football fixture can be at a host or neutral site. Check the opponent and designated venue before buying tickets or using either campus address as driving directions."
     ],
     "faq": [
@@ -13,13 +13,13 @@ export const BATCH031_SECOND_FIVE_PUBLICATION = {
       ],
       [
         "Which address should I use?",
-        "The newer campus notice lists 1277 Legacy Ranch Drive. For football use the address on the fixture."
+        "The school’s current directory lists 1277 Legacy Ranch Drive. For football use the address on the fixture."
       ]
     ],
     "sources": [
       "https://www.libertyhill.txed.net/16550_3?articleID=497",
-      "https://lrhs.libertyhill.txed.net/index.php?articleID=67064841&pageID=smartSiteFeed&psqFeed=true",
-      "https://lrhs.libertyhill.txed.net/index.php?articleID=72643135&pageID=smartSiteFeed&psqFeed=true",
+      "https://www.tceq.texas.gov/downloads/agency/decisions/agendas/backup/2026/2026-1155-mwd-rtc.pdf#page=4",
+      "https://lrhs.lhisd.org/about",
       "https://www.uiltexas.org/files/alignments/5ad2fb.pdf"
     ]
   },
