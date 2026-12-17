@@ -118,5 +118,45 @@ export const BATCH044_CAMPUS_IDENTITY_CANDIDATES = [
     "identitySource": "https://fan.hudl.com/usa/tx/san-antonio/organization/16225/cole-high-school",
     "mascot": "Cougars",
     "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "san-antonio-e-central",
+    "campusId": "481785001554",
+    "schoolName": "East Central High School",
+    "identitySource": "https://www.ecisd.net/departments/marketing-communications/district-brand-guide",
+    "mascot": "Hornets",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "san-antonio-edison",
+    "campusId": "483873004345",
+    "schoolName": "Thomas Edison High School",
+    "identitySource": "https://www.saisd.net/o/edison/article/2770482",
+    "mascot": "Golden Bears",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "san-antonio-harlandale",
+    "campusId": "482247002260",
+    "schoolName": "Harlandale High School",
+    "identitySource": "https://www.harlandale.net/o/hhs/page/about-the-school/",
+    "mascot": "Indians",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "san-antonio-highlands",
+    "campusId": "483873004360",
+    "schoolName": "Highlands High School",
+    "identitySource": "https://schools.saisd.net/upload/page/0026/Highlands%20Owl%20News-2-27-23.pdf#page=1",
+    "mascot": "Owls",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "san-antonio-holy-cross",
+    "campusId": "A2103726",
+    "schoolName": "Holy Cross of San Antonio",
+    "identitySource": "https://www.holycross-sa.org/vnews/display.v/ART/594c15be92b3b",
+    "mascot": "Knights",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
   }
 ] as const;

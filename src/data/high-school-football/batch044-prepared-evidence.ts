@@ -464,5 +464,43 @@ export const BATCH044_CAMPUS_COUNTY_EVIDENCE = [
     "nces": "482016001965",
     "source": "https://rptsvr1.tea.texas.gov/cgi/sas/broker?_debug=0&_program=perfrept.perfmast.sas&_service=marykay&ccyy=2026&id=015914&lev=D&prgopt=reports%2Facct%2Fca.sas",
     "addressSource": "https://rgcole.fshisd.net/"
+  },
+  {
+    "slug": "san-antonio-e-central",
+    "county": "bexar",
+    "address": "7173 FM 1628",
+    "nces": "481785001554",
+    "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=481785001554&Miles=20&SchoolPageNum=3&Search=1&Zip=78152"
+  },
+  {
+    "slug": "san-antonio-edison",
+    "county": "bexar",
+    "address": "701 SANTA MONICA ST",
+    "nces": "483873004345",
+    "source": "https://nces.ed.gov/globallocator/index.asp?CS=3DCB1F1F&PrivSchool=1&School=1&State=TX&city=San+Antonio&miles=15&search=1&zipcode=78212",
+    "addressSource": "https://schools.saisd.net/o/edison"
+  },
+  {
+    "slug": "san-antonio-harlandale",
+    "county": "bexar",
+    "address": "114 E GERALD AVE",
+    "nces": "482247002260",
+    "source": "https://nces.ed.gov/globallocator/index.asp?CS=31A9A8DC&College=1&Library=1&PrivSchool=1&School=1&State=&city=&itemname=har&miles=&search=1&sortby=name&zipcode=",
+    "addressSource": "https://www.harlandale.net/o/hhs/page/directions-and-contact-information"
+  },
+  {
+    "slug": "san-antonio-highlands",
+    "county": "bexar",
+    "address": "3118 ELGIN AVE",
+    "nces": "483873004360",
+    "source": "https://nces.ed.gov/globallocator/index.asp?CS=A9DF4E6F&PrivSchool=1&School=1&State=TX&city=San+Antonio&miles=15&search=1&zipcode=78244",
+    "addressSource": "https://schools.saisd.net/o/highlands"
+  },
+  {
+    "slug": "san-antonio-holy-cross",
+    "county": "bexar",
+    "address": "426 N SAN FELIPE AVE",
+    "nces": "A2103726",
+    "source": "https://nces.ed.gov/surveys/pss/privateschoolsearch/school_detail.asp?ID=A2103726"
   }
 ] as const;
