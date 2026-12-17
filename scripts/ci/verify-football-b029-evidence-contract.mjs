@@ -1,0 +1,32 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {certifiedBatch028,isBatch029Assigned} from './football-b028-source-state.mjs';
+const read=p=>readFileSync(new URL('../../'+p,import.meta.url),'utf8');
+const reg=JSON.parse(read('docs/football-authority/REGISTRY.json'));
+assert.ok(isBatch029Assigned(reg)&&certifiedBatch028(reg));
+assert.equal(reg.counts.VERIFIED,680);
+assert.equal(reg.counts.IMPLEMENTED,0);
+assert.equal(reg.counts.NOT_REVIEWED,612);
+const flow=read('.github/workflows/verify-football-b029-production.yml');
+for(const marker of ["workflow_run:","workflows: ['Deploy TexasDefined production']","types: [completed]","branches: [main]","conclusion == 'success'","head_repository.full_name == github.repository","actions: read","deployments: read","source_run_attempt","TRIGGER_DEPLOY_ATTEMPT","source_run_id","length == 1","Complete TexasDefined production verification passed","football-b029-25-school-live-chrome-evidence","if-no-files-found: error"])assert.ok(flow.includes(marker),marker);
+assert.doesNotMatch(flow,/workflow_dispatch|pull_request:|deployments: write|contents: write/);
+const chrome=read('scripts/ci/verify-football-b029-production.mjs');
+for(const marker of ['openingOriginProof','closingOriginProof','workerVersion','eligibilityManifestGitBlob','NOT_REVIEWED','sitemap-bing-football.xml','screenshots.length,75','schoolChecks.length,75','countyChecks.length,25','googleDeliveryChecks.length,25','closingProof'])assert.ok(chrome.includes(marker),marker);
+const paragraphs=[],questions=[],titles=[],rows=[];
+for(const slice of ['first','second','third','fourth','fifth']){
+ const raw=read('src/data/high-school-football/program-editorial-b029-'+slice+'-five.ts');
+ const p=JSON.parse(raw.slice(raw.indexOf('= {')+2,raw.indexOf('\n};')+2));
+ const text=read('src/data/high-school-football/batch029-'+slice+'-five-county-edges.ts');
+ const edges=JSON.parse(text.slice(text.indexOf('= [')+2,text.indexOf(' as const;')));
+ assert.deepEqual(Object.keys(p),edges.map(x=>x.slug));
+ for(const v of Object.values(p)){
+  rows.push(v.slug);paragraphs.push(...v.overview);questions.push(...v.faq.map(x=>x.question));titles.push(v.seo.title);
+ }
+}
+assert.deepEqual(rows,reg.batch.slugs);
+assert.equal(new Set(paragraphs).size,125);
+assert.equal(new Set(questions).size,150);
+assert.equal(new Set(titles).size,25);
+const manifest=JSON.parse(read('src/data/high-school-football/google-index-eligibility.generated.json'));
+const eligible=rows.filter(x=>manifest.teamIndexableSlugs.includes(x));
+console.log(JSON.stringify({sourceOnly:true,historicalVerified:680,exactGuides:25,googleEligibleDelivery:eligible.length,stagedDelivery:25-eligible.length,requiresRealProtectedChrome:true,graduated:false}));
