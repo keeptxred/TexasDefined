@@ -1,4 +1,5 @@
 import {createHash} from 'node:crypto';
+import {batch032PreAssignmentView} from './football-b032-preassignment.mjs';
 import assert from 'node:assert/strict';
 import * as prior from './football-b030-intake.mjs';
 import { BATCH031_RESERVED as slugs } from '../../src/data/high-school-football/batch031-preparation-sources.ts';
@@ -18,7 +19,7 @@ const roster=new Set(slugs);
 const forbidden=['productionVerifiedAt','technicalBrowserRun','acceptanceEvidenceArtifact','productionWorkerVersion','verifiedDeploymentGitSha','verifiedGithubWorkerLedgerDeploymentId','technicalCertificationNotes','implementationEvidence'];
 
 export function batch031PreAssignmentView(reg) {
- reg=batch031AssignedHistoryView(reg);
+ reg=batch031AssignedHistoryView(batch032PreAssignmentView(reg));
  if(typeof prior.certifiedBatch030!=='function' || !same(reg?.batch,B031_ASSIGNMENT)) return reg;
  const rows=reg.schoolRecords;
  if(rows?.length!==1292 || reg.completedBatches?.length!==30 ||
