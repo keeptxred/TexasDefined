@@ -1,3 +1,7 @@
+## 2026-12-17 — Batch028 final five source guides proposed
+
+After the fourth source slice [#8225](https://github.com/keeptxred/TexasDefined/pull/8225), Kirbyville, Klein, Klein Cain, Klein Collins and Klein Forest fill the remaining exact Batch028 source slots. Independent school facts, venue distinctions, county reciprocity, 30 FAQs and five bounded source-watch rows. Source-only: no imported scores, imagery, indexing updates, registry promotion, graduation or Batch029. Next after protected merge: reconcile the exact-25 source-only registry transition and separately capture signed production browser evidence plus independent artifact audit before graduation.
+
 ## 2026-12-17 — Batch028 fourth-five source implementation proposed
 
 Following protected third-five merge [#8223](https://github.com/keeptxred/TexasDefined/pull/8223), the next exact five school guides are Ellison, Harker Heights, Shoemaker, Kingsville King and Kinkaid. Source-backed editorial, venue guidance, county reciprocals and registered quarterly source review only. Keep Kinkaid on the legacy featured/non-UIL route with verified SPC 4A classification; do not reinterpret its conference title as UIL. No score, media, indexing, certification or registry change. Next: final five Kirbyville through Klein Forest, then signed production Chrome and independent full-cohort acceptance. No Batch029.
