@@ -9,7 +9,8 @@ import {VERIFIED_FOOTBALL_SCHOOL_IDENTITIES as rows,getVerifiedFootballSchoolIde
 const read=path=>readFileSync(path,'utf8');
 const evidence=JSON.parse(read('docs/football-authority/preparation/BATCH031-CAMPUS-IDENTITIES.json'));
 const literal=read('src/data/high-school-football/school-identities.ts');
-const registry=JSON.parse(read('docs/football-authority/REGISTRY.json'));
+import {batch032PreAssignmentView} from './football-b032-preassignment.mjs';
+const registry=batch032PreAssignmentView(JSON.parse(read('docs/football-authority/REGISTRY.json')));
 test('authoring does not assign or certify a new batch',()=>{
  if(registry.batch.number!==31){
   assert.equal(checkB031Registry(registry),'unassigned-preview');
