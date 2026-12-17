@@ -1,4 +1,4 @@
-import { createFileRoute, notFound } from '@tanstack/react-router';
+import { createFileRoute, notFound, redirect } from '@tanstack/react-router';
 
 import { texasDefinedBrand } from '@/brand/texasdefined';
 import { getFootballProgramProfilePage } from '@/data/high-school-football/football-program-profile.functions';
@@ -7,10 +7,16 @@ import { buildMeta, canonicalLink, jsonLd } from '@/lib/seo';
 import { applyGoogleOnlyNoindex } from '@/lib/google-only-indexing';
 import { isFootballTeamGoogleIndexReady } from '@/data/high-school-football/google-index-eligibility';
 
+import { exactFootballProfileRouteAlias } from '@/data/high-school-football/exact-route-aliases';
+
 const siteUrl = `https://${texasDefinedBrand.identity.domain}`;
 
 export const Route = createFileRoute('/texas-high-school-football-teams/$slug')({
   loader: async ({ params }) => {
+    const routeAlias = exactFootballProfileRouteAlias(params.slug);
+    if (routeAlias) {
+      throw redirect({ to: '/texas-high-school-football-teams/$slug', params: { slug: routeAlias }, statusCode: 301 });
+    }
     const profile = await getFootballProgramProfilePage(params.slug);
     if (!profile) throw notFound();
     // Existing governed loader fails closed and returns null while the launch hold is active.
