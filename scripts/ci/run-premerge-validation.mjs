@@ -287,6 +287,7 @@ const prebuildChecks = [
   ['DATA/CITATION', 'Validate downloadable source-backed generic Texas Data briefs', 'node', ['--experimental-strip-types', '--test', 'src/data/texas-data-download.test.ts']],
   ['EDITORIAL/REGIONS', 'Keep Texas regions guide practical without internal publishing terminology', 'node', ['--test', 'scripts/data/texas-regions-reader-copy.test.mjs']],
   ['RELOCATION/GOVERNANCE', 'Validate Texas relocation operating system', 'node', ['scripts/data/validate-relocation-tools.mjs']],
+  ['CONTENT/RESIDENT-SERVICES', 'Protect ten resident-service corrections and official source review', 'node', ['--test', 'scripts/data/authority/review-resident-service-sources.test.mjs']],
   ['CONTENT/AUTHORITY', 'Validate first-year acreage contributor and editorial provenance', 'node', ['scripts/data/validate-texas-first-year-acreage.mjs']],
   ['CONTENT/AUTHORITY', 'Validate Texas industries authority', 'node', ['scripts/data/validate-texas-industries-authority.mjs']],
   ['CONTENT/AUTHORITY', 'Validate Texas beaches and coast authority', 'node', ['scripts/data/validate-coastal-authority.mjs']],
