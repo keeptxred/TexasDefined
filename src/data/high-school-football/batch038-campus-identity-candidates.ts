@@ -159,5 +159,45 @@ export const BATCH038_CAMPUS_IDENTITY_CANDIDATES = [
     "identitySource": "https://www.paducahisd.org/football",
     "mascot": "Dragons",
     "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "paint-rock",
+    "campusId": "483398003779",
+    "schoolName": "Paint Rock School",
+    "identitySource": "https://paintrockisd.net/athletics",
+    "mascot": "Indians",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "palacios",
+    "campusId": "483402003782",
+    "schoolName": "Palacios High School",
+    "identitySource": "https://www.palaciosisd.org/info-a-z/alma-mater",
+    "mascot": "Sharks",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "palestine",
+    "campusId": "483405003788",
+    "schoolName": "Palestine High School",
+    "identitySource": "https://palestinesports.rankone.com/Website/Main/CustomPage?customPageId=10968",
+    "mascot": "Wildcats",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "palestine-westwood",
+    "campusId": "484329004915",
+    "schoolName": "Westwood High School",
+    "identitySource": "https://hs.westwoodisd.net/extracurricular/athletics",
+    "mascot": "Panthers",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "palmer",
+    "campusId": "483411003794",
+    "schoolName": "Palmer High School",
+    "identitySource": "https://www.palmer-isd.org/article/2540809",
+    "mascot": "Bulldogs",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
   }
 ] as const;
