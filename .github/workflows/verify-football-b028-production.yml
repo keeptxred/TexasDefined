@@ -1,0 +1,119 @@
+name: Football Batch028 25-school live Chrome evidence (no graduation)
+on:
+  workflow_run:
+    workflows: ['Deploy TexasDefined production']
+    types: [completed]
+    branches: [main]
+permissions:
+  contents: read
+  deployments: read
+  actions: read
+jobs:
+  chrome:
+    if: ${{ github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.head_repository.full_name == github.repository }}
+    concurrency:
+      group: texasdefined-b028-production-acceptance
+      cancel-in-progress: false
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Require 25 authored Batch028 guides without premature registry promotion
+        id: batch_scope
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --input-type=module <<'NODE'
+          import assert from 'node:assert/strict';
+          import {readFileSync,appendFileSync} from 'node:fs';
+          import {B028_SLUGS,isBatch028SourceImplemented} from './scripts/ci/football-b028-source-state.mjs';
+          const reg=JSON.parse(readFileSync('docs/football-authority/REGISTRY.json','utf8'));
+          assert.equal(B028_SLUGS.length,25,'exact 25-school roster required');
+          assert.equal(new Set(B028_SLUGS).size,25,'duplicate cohort school');
+          const rows=B028_SLUGS.map(slug=>reg.schoolRecords.find(row=>row.slug===slug));
+          assert.ok(rows.every(Boolean),'Registry omitted an assigned school');
+          const active=value=>appendFileSync(process.env.GITHUB_OUTPUT,'active='+value+String.fromCharCode(10));
+          if (rows.every(row=>row.status==='VERIFIED')) {
+            active(false);
+            console.log('Batch028 already graduated; no Chrome evidence produced.');
+          } else if (!rows.every(row=>row.status==='IMPLEMENTED')) {
+            assert.ok(rows.every(row=>row.batch===28&&row.status==='NOT_REVIEWED'),'Unexpected partial promotion in Batch028');
+            active(false);
+            console.log('Batch028 is not yet source-implemented; skipped, no Chrome evidence produced.');
+          } else {
+            assert.ok(isBatch028SourceImplemented(reg),'Batch028 exact source-only registry required');
+            active(true);
+          }
+          NODE
+      - name: Resolve exact live Worker to verified GitHub source SHA
+        if: steps.batch_scope.outputs.active == 'true'
+        id: release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TRIGGER_DEPLOY_SHA: ${{ github.event.workflow_run.head_sha }}
+          TRIGGER_DEPLOY_RUN: ${{ github.event.workflow_run.id }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$TRIGGER_DEPLOY_SHA" =~ ^[a-f0-9]{40}$ ]]
+          [[ "$TRIGGER_DEPLOY_RUN" =~ ^[1-9][0-9]*$ ]]
+          for attempt in 1 2 3 4 5; do
+            node scripts/ci/pin-football-b010-production-release.mjs
+            if grep -q '^ready=true$' "$GITHUB_OUTPUT"; then
+              resolved_sha=$(sed -n 's/^sha=//p' "$GITHUB_OUTPUT" | tail -n 1)
+              ledger_id=$(sed -n 's/^ledger_id=//p' "$GITHUB_OUTPUT" | tail -n 1)
+              if [ "$resolved_sha" != "$TRIGGER_DEPLOY_SHA" ] || ! [[ "$ledger_id" =~ ^[1-9][0-9]*$ ]]; then
+                echo '::error::Current verified Worker is not attributable to this triggering deployment. Do not certify a stale publication.'
+                exit 1
+              fi
+              recorded_run=$(gh api "repos/$GITHUB_REPOSITORY/deployments/$ledger_id" --jq '((.payload | if type == "string" then fromjson else . end).source_run_id) | tostring')
+              if [ "$recorded_run" != "$TRIGGER_DEPLOY_RUN" ]; then
+                echo '::error::Signed Worker ledger refers to another deployment workflow run. No acceptance evidence produced.'
+                exit 1
+              fi
+              exit 0
+            fi
+            if [ "$attempt" -lt 5 ]; then sleep 30; fi
+          done
+          echo '::error::No exact verified Worker ledger appeared within bounded retries.'
+          exit 1
+      - name: Check out exact published source
+        if: steps.batch_scope.outputs.active == 'true' && steps.release.outputs.ready == 'true'
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ steps.release.outputs.sha }}
+          persist-credentials: false
+      - name: Install isolated real Chrome driver
+        if: steps.batch_scope.outputs.active == 'true' && steps.release.outputs.ready == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          CHROME_BIN="$(command -v google-chrome || command -v chromium || command -v chromium-browser)"
+          test -n "$CHROME_BIN"
+          echo "CHROME_BIN=$CHROME_BIN" >> "$GITHUB_ENV"
+          npm install --prefix /tmp/td-b028-chrome --no-save --no-package-lock --ignore-scripts playwright-core@1.56.1
+      - name: Verify all Batch028 schools and counties in real Chrome
+        if: steps.batch_scope.outputs.active == 'true' && steps.release.outputs.ready == 'true'
+        env:
+          FOOTBALL_CHROME_SOURCE_SHA: ${{ steps.release.outputs.sha }}
+          FOOTBALL_EXPECTED_WORKER_VERSION: ${{ steps.release.outputs.worker }}
+          FOOTBALL_TRIGGER_DEPLOY_SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          node --check scripts/ci/verify-football-b028-production.mjs
+          node scripts/ci/verify-football-b028-production.mjs
+      - name: Upload compact Batch028 machine evidence
+        if: always() && steps.batch_scope.outputs.active == 'true' && steps.release.outputs.ready == 'true' && steps.release.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: football-b028-25-school-live-chrome-evidence
+          path: |
+            artifacts/b028-chrome-report.json
+            artifacts/b028-chrome-screenshots/*.png
+          retention-days: 7
+          if-no-files-found: error
