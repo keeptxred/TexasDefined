@@ -78,5 +78,45 @@ export const BATCH041_CAMPUS_IDENTITY_CANDIDATES = [
     "identitySource": "https://wolverines.psjaisd.us/about-us1",
     "mascot": "Wolverines",
     "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "psja-north",
+    "campusId": "483486006896",
+    "schoolName": "PSJA North Early College High School",
+    "identitySource": "https://raiders.psjaisd.us/",
+    "mascot": "Raiders",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "psja-southwest",
+    "campusId": "483486011513",
+    "schoolName": "PSJA Southwest Early College High School",
+    "identitySource": "https://javelinas.psjaisd.us/about-us1",
+    "mascot": "Javelinas",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "quanah",
+    "campusId": "483618004067",
+    "schoolName": "Quanah High School",
+    "identitySource": "https://meetings.boardbook.org/Documents/DownloadPDF/12961380?org=2244#page=1",
+    "mascot": "Indians",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "queen-city",
+    "campusId": "483621004071",
+    "schoolName": "Queen City High School",
+    "identitySource": "https://www.qcisd.net/",
+    "mascot": "Bulldogs",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "quinlan-boles",
+    "campusId": "481074000540",
+    "schoolName": "Boles High School",
+    "identitySource": "https://www.bolesisd.com/athletics-home",
+    "mascot": "Hornets",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
   }
 ] as const;
