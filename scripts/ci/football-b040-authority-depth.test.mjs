@@ -5,7 +5,8 @@ import {BATCH040_SOURCE_ROSTER as roster,BATCH040_CAMPUS_COUNTY_EVIDENCE as coun
 import {BATCH040_AUTHORITY_FIRST_FIVE} from '../../src/data/high-school-football/batch040-authority-first-five.ts';
 
 import {BATCH040_CAMPUS_IDENTITY_CANDIDATES as identities} from '../../src/data/high-school-football/batch040-campus-identity-candidates.ts';
-const groups=[BATCH040_AUTHORITY_FIRST_FIVE];
+import {BATCH040_AUTHORITY_SECOND_FIVE} from '../../src/data/high-school-football/batch040-authority-second-five.ts';
+const groups=[BATCH040_AUTHORITY_FIRST_FIVE, BATCH040_AUTHORITY_SECOND_FIVE];
 const actual=Object.values(Object.assign({},...groups));
 const reg=JSON.parse(fs.readFileSync(new URL('../../docs/football-authority/REGISTRY.json',import.meta.url),'utf8'));
 test('B040 exact 25 prior-unreviewed canonicals and physical campus county evidence',()=>{

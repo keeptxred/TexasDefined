@@ -38,5 +38,45 @@ export const BATCH040_CAMPUS_IDENTITY_CANDIDATES = [
     "identitySource": "https://whs.pfisd.net/",
     "mascot": "Wolves",
     "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "pharr-san-juan-alamo",
+    "campusId": "483486003921",
+    "schoolName": "PSJA Early College High School",
+    "identitySource": "https://bears.psjaisd.us/about-us",
+    "mascot": "Bears",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "pharr-valley-view",
+    "campusId": "484380021360",
+    "schoolName": "Valley View High School (Hidalgo)",
+    "identitySource": "https://vvhs.vviewisd.net/",
+    "mascot": "Tigers",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "pilot-point",
+    "campusId": "483492003929",
+    "schoolName": "Pilot Point High School",
+    "identitySource": "https://hs.pilotpointisd.com/",
+    "mascot": "Bearcats",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "pittsburg",
+    "campusId": "483501003937",
+    "schoolName": "Pittsburg High School",
+    "identitySource": "https://www.pittsburgisd.net/about-clone",
+    "mascot": "Pirates",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "plains",
+    "campusId": "483504003942",
+    "schoolName": "Plains High School",
+    "identitySource": "https://www.plainsisd.net/live-feed/?page_no=1",
+    "mascot": "Cowboys",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
   }
 ] as const;
