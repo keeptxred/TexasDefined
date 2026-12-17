@@ -159,5 +159,45 @@ export const BATCH037_CAMPUS_IDENTITY_CANDIDATES = [
     "identitySource": "https://www.nisd.net/sotomayor/about",
     "mascot": "Wildcats",
     "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "northside-stevens",
+    "campusId": "483312010437",
+    "schoolName": "John Paul Stevens High School",
+    "identitySource": "https://www.nisd.net/o/stevens/page/about",
+    "mascot": "Falcons",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "northside-taft",
+    "campusId": "483312006148",
+    "schoolName": "William Howard Taft High School",
+    "identitySource": "https://www.nisd.net/o/taft/page/about",
+    "mascot": "Raiders",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "northside-warren",
+    "campusId": "483312009134",
+    "schoolName": "Earl Warren High School",
+    "identitySource": "https://www.nisd.net/o/warren/page/about",
+    "mascot": "Warriors",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "northwest",
+    "campusId": "483318003732",
+    "schoolName": "Northwest High School",
+    "identitySource": "https://nhs.nisdtx.org/",
+    "mascot": "Texans",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "northwest-eaton",
+    "campusId": "483318013139",
+    "schoolName": "V.R. Eaton High School",
+    "identitySource": "https://ehs.nisdtx.org/our-school/about-us",
+    "mascot": "Eagles",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
   }
 ] as const;

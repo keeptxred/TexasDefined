@@ -8,7 +8,8 @@ import {BATCH037_CAMPUS_IDENTITY_CANDIDATES as identities} from '../../src/data/
 import {BATCH037_AUTHORITY_SECOND_FIVE} from '../../src/data/high-school-football/batch037-authority-second-five.ts';
 import {BATCH037_AUTHORITY_THIRD_FIVE} from '../../src/data/high-school-football/batch037-authority-third-five.ts';
 import {BATCH037_AUTHORITY_FOURTH_FIVE} from '../../src/data/high-school-football/batch037-authority-fourth-five.ts';
-const groups=[BATCH037_AUTHORITY_FIRST_FIVE,BATCH037_AUTHORITY_SECOND_FIVE,BATCH037_AUTHORITY_THIRD_FIVE,BATCH037_AUTHORITY_FOURTH_FIVE];
+import {BATCH037_AUTHORITY_FIFTH_FIVE} from '../../src/data/high-school-football/batch037-authority-fifth-five.ts';
+const groups=[BATCH037_AUTHORITY_FIRST_FIVE,BATCH037_AUTHORITY_SECOND_FIVE,BATCH037_AUTHORITY_THIRD_FIVE,BATCH037_AUTHORITY_FOURTH_FIVE,BATCH037_AUTHORITY_FIFTH_FIVE];
 const actual=Object.values(Object.assign({},...groups));
 const reg=JSON.parse(fs.readFileSync(new URL('../../docs/football-authority/REGISTRY.json',import.meta.url),'utf8'));
 test('B037 exact 25 prior-unreviewed canonicals and physical campus county evidence',()=>{
@@ -62,5 +63,7 @@ test('B037 every reserved canonical has one exact official identity candidate',(
  assert.ok(identities.every(x=>new URL(x.identitySource).protocol==='https:'&&x.schoolName&&!('colors' in x)));
  assert.ok(identities.every(x=>x.mascotEvidence==='DIRECT_OFFICIAL_NAME'?Boolean(x.mascot):x.mascot===null&&Boolean(x.note)));
  assert.ok(identities.every(x=>x.mascot&&x.mascotEvidence==='DIRECT_OFFICIAL_NAME'));
+ assert.equal(identities.length,25);
+ assert.equal(actual.length,25);
  assert.ok(actual.every(x=>{const id=identities.find(y=>y.slug===x.slug); return id.mascot===null || x.name.endsWith(id.mascot);}));
 });
