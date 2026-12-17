@@ -397,5 +397,45 @@ export const BATCH049_CAMPUS_COUNTY_EVIDENCE = [
     "evidenceHold": "Homeschool sports organization, no school campus. Its documented Waco facility is not a campus or universal game site.",
     "programId": "texas-wind-athletics",
     "venueAddress": "1100 East Lake Shore Drive, Waco, TX 76708"
+  },
+  {
+    "slug": "thorndale",
+    "county": "milam",
+    "address": "300 North Main Street, Thorndale, TX 76577",
+    "nces": "484263004870",
+    "addressSource": "https://www.thorndale.txed.net/63101_1",
+    "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=484263004870"
+  },
+  {
+    "slug": "thrall",
+    "county": "williamson",
+    "address": "601 South Bounds Street, Thrall, TX 76578",
+    "nces": "484266004872",
+    "addressSource": "https://www.thrallisd.org/athletics",
+    "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=484266004872"
+  },
+  {
+    "slug": "three-rivers",
+    "county": "live-oak",
+    "address": "351 South School Road, Three Rivers, TX 78071",
+    "nces": "484269004874",
+    "addressSource": "https://www.vancoevents.com/us/eventlist/trisd",
+    "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=484269004874"
+  },
+  {
+    "slug": "three-way-school",
+    "county": "erath",
+    "address": "21350 Highway 67, Stephenville, TX 76401",
+    "nces": "484272004876",
+    "addressSource": "https://www.twisd.us/athletics",
+    "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=484272004876"
+  },
+  {
+    "slug": "throckmorton",
+    "county": "throckmorton",
+    "address": "210 College Street, Throckmorton, TX 76483",
+    "nces": "484278004880",
+    "addressSource": "https://www.throck.org/page/athletics/",
+    "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=484278004880"
   }
 ] as const;

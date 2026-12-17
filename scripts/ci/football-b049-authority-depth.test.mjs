@@ -5,7 +5,8 @@ import {BATCH049_SOURCE_ROSTER as roster,BATCH049_CAMPUS_COUNTY_EVIDENCE as coun
 import {BATCH049_AUTHORITY_FIRST_FIVE} from '../../src/data/high-school-football/batch049-authority-first-five.ts';
 
 import {BATCH049_CAMPUS_IDENTITY_CANDIDATES as identities} from '../../src/data/high-school-football/batch049-campus-identity-candidates.ts';
-const groups=[BATCH049_AUTHORITY_FIRST_FIVE];
+import {BATCH049_AUTHORITY_SECOND_FIVE} from '../../src/data/high-school-football/batch049-authority-second-five.ts';
+const groups=[BATCH049_AUTHORITY_FIRST_FIVE, BATCH049_AUTHORITY_SECOND_FIVE];
 const actual=Object.values(Object.assign({},...groups));
 const reg=JSON.parse(fs.readFileSync(new URL('../../docs/football-authority/REGISTRY.json',import.meta.url),'utf8'));
 test('B049 exact 25 prior-unreviewed canonicals and physical campus county evidence',()=>{
@@ -70,3 +71,5 @@ const wind=county.find(x=>x.slug==='texas-wind-waco');
 assert.equal(wind.county,null);assert.equal(wind.address,null);assert.equal(wind.nces,null);assert.ok(wind.evidenceHold);
 const p=actual.find(x=>x.slug==='texas-wind-waco');assert.equal(p.verifiedFootballAssociation.name,'TAIAO');assert.equal(p.verifiedFootballAssociation.division,null);
 });
+
+test('B049 distinct rivalry levels, live field notices and physical Erath campus',()=>{const x=Object.fromEntries(actual.map(x=>[x.slug,x]));assert.equal(x.thorndale.classification,'2A');assert.equal(x.thrall.classification,'3A');assert.match(x['three-rivers'].milestones[0].body,/Furlow-Johanson Field/);assert.equal(county.find(c=>c.slug==='three-way-school').county,'erath');assert.match(x['three-way-school'].milestones[0].body,/54–8/);assert.match(x.throckmorton.milestones[0].body,/scrimmage/);});

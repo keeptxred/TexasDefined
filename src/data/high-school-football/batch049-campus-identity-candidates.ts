@@ -39,5 +39,45 @@ export const BATCH049_CAMPUS_IDENTITY_CANDIDATES = [
     "identitySource": "https://windathletics.sportngin.com/",
     "mascot": "Skyhawks",
     "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "thorndale",
+    "campusId": "484263004870",
+    "schoolName": "Thorndale High School",
+    "identitySource": "https://www.thorndale.txed.net/116623?articleID=74011",
+    "mascot": "Bulldogs",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "thrall",
+    "campusId": "484266004872",
+    "schoolName": "Thrall High School",
+    "identitySource": "https://www.thrallisd.org/page/athletic-tickets/",
+    "mascot": "Tigers",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "three-rivers",
+    "campusId": "484269004874",
+    "schoolName": "Three Rivers Junior/Senior High School",
+    "identitySource": "https://www.vancoevents.com/us/eventlist/trisd",
+    "mascot": "Bulldogs",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "three-way-school",
+    "campusId": "484272004876",
+    "schoolName": "Three Way Junior High/High School",
+    "identitySource": "https://www.twisd.us/index.php?articleID=85713739&pageID=smartSiteFeed&psqFeed=true",
+    "mascot": "Braves",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "throckmorton",
+    "campusId": "484278004880",
+    "schoolName": "Throckmorton Collegiate ISD School",
+    "identitySource": "https://www.throck.org/",
+    "mascot": "Greyhounds",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
   }
 ] as const;
