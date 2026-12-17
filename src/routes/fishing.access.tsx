@@ -1,12 +1,10 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { lazy, Suspense } from "react";
+import { createFileRoute, lazyRouteComponent } from "@tanstack/react-router";
 
 import { texasDefinedBrand } from "@/brand/texasdefined";
 import { getFishingAccessDirectoryData } from "@/data/fishing/access-directory-data.functions";
 import { FISHING_ACCESS_DIRECTORY_PATH } from "@/data/fishing/local-routing";
 import { buildMeta, canonicalLink } from "@/lib/seo";
 
-const FishingAccessDirectory = lazy(() => import("@/components/fishing/FishingAccessDirectory").then((module) => ({ default: module.FishingAccessDirectory })));
 
 export const Route = createFileRoute("/fishing/access")({
   validateSearch: (search: Record<string, unknown>) => ({
@@ -33,9 +31,8 @@ export const Route = createFileRoute("/fishing/access")({
       ]) }],
     };
   },
-  component: FishingAccessRoute,
+  // Preload the route view before client hydration. A nested lazy boundary can
+  // replace the already usable server form and drop a visitor's first choice.
+  pendingComponent: () => <div className="mx-auto max-w-6xl px-5 py-12 text-sm text-muted-foreground" role="status">Loading fishing access points…</div>,
+  component: lazyRouteComponent(() => import("@/components/fishing/FishingAccessDirectory"), "FishingAccessRoutePage"),
 });
-
-function FishingAccessRoute() {
-  return <Suspense fallback={<div className="mx-auto max-w-6xl px-5 py-12 text-sm text-muted-foreground" role="status">Loading fishing access points…</div>}><FishingAccessDirectory pageData={Route.useLoaderData()} search={Route.useSearch()} /></Suspense>;
-}
