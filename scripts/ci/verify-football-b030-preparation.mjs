@@ -63,4 +63,30 @@ for (const [i, p] of programs.entries()) {
   assert.ok(!e.venue?.address, p.slug + ' no implied spectator entrance');
 }
 
+const campusSource = readFileSync(new URL('../../src/data/high-school-football/batch030-prepared-county-evidence.ts', import.meta.url), 'utf8');
+const campusMatch = campusSource.match(/ = (\[[\s\S]+\]) as const;/);
+assert.ok(campusMatch, 'parse campus evidence without invoking app runtime');
+const campus = JSON.parse(campusMatch[1]);
+assert.deepEqual(campus.map(c => c.slug), reserved, 'one campus county record per exact ordered school');
+for (const pin of campus) {
+  const p = programs.find(record => record.slug === pin.slug);
+  assert.equal(pin.county, p.county.toLowerCase().replaceAll(' ', '-'), pin.slug + ' campus county matches dossier');
+  assert.equal(new URL(pin.source).protocol, 'https:');
+}
+const independent = {"lancaster":"dallas","laredo-johnson":"webb","laredo-united":"webb","lazbuddie":"parmer","leakey":"real","leander-glenn":"williamson","leonard":"fannin","levelland":"hockley"};
+for (const [slug, county] of Object.entries(independent)) {
+  const pin = campus.find(c => c.slug === slug);
+  assert.equal(pin.county, county, slug + ' independently corroborated');
+  assert.equal(new URL(pin.addressSource).protocol, 'https:', slug + ' exact school location source');
+}
+assert.ok(!campus.find(c => c.slug === 'leonard').address, 'Leonard county source is not a high school entrance');
+const lampasasGuide = editorials.find(e => e.slug === 'lampasas');
+const lampasasDraft = programs.find(e => e.slug === 'lampasas');
+assert.equal(lampasasGuide.venue.name, 'Badger Stadium');
+assert.equal(lampasasGuide.venue.sourceUrl, 'https://www.lisdtx.org/Athletics/');
+assert.equal(lampasasDraft.additionalEvidence.source, 'https://www.lrhsathletics.net/sport/football/boys/?tab=schedule');
+assert.equal(campus.find(c => c.slug === 'lampasas').address, '2716 U.S. 281', 'campus address stays separate');
+assert.ok(!lampasasGuide.venue.address);
+assert.doesNotMatch(JSON.stringify([lampasasGuide, lampasasDraft]), /Art Briles|Mike Copeland/i, 'away listing must not define Lampasas home venue');
+
 console.log('Batch 030 staged identities/primary links, unique openings, 50 answers, and no overlap: PASS (25/25; no production certification)');

@@ -19,6 +19,13 @@ export const BATCH030_COUNTY_EVIDENCE = [
     "source": "https://www.tdlr.texas.gov/TABS/Projects/EABPRJB6803842"
   },
   {
+    "slug": "lancaster",
+    "county": "dallas",
+    "address": "200 E Wintergreen Rd",
+    "source": "https://rptsvr1.tea.texas.gov/cgi/sas/broker?_debug=0&_program=perfrept.perfmast.sas&_service=marykay&ccyy=2026&id=057913001&lev=C&prgopt=reports%2Facct%2Fsummary.sas",
+    "addressSource": "https://txschools.gov/?id=057913001&lng=en&tab=overview&view=school"
+  },
+  {
     "slug": "langham-creek",
     "county": "harris",
     "address": "17610 FM 529",
@@ -37,6 +44,13 @@ export const BATCH030_COUNTY_EVIDENCE = [
     "source": "https://www.tdlr.texas.gov/TABS/Projects/TABS2024024851"
   },
   {
+    "slug": "laredo-johnson",
+    "county": "webb",
+    "address": "5626 Cielito Lindo Boulevard",
+    "source": "https://www.tdlr.texas.gov/TABS/Search/Print/EABPRJB4803250",
+    "addressSource": "https://www.uisd.net/schools"
+  },
+  {
     "slug": "laredo-martin",
     "county": "webb",
     "source": "https://www.tdlr.texas.gov/TABS/Projects/TABS2024003481"
@@ -47,10 +61,24 @@ export const BATCH030_COUNTY_EVIDENCE = [
     "source": "https://www.tdlr.texas.gov/TABS/Projects/TABS2020010173"
   },
   {
+    "slug": "laredo-united",
+    "county": "webb",
+    "address": "2811 United Avenue",
+    "source": "https://rptsvr1.tea.texas.gov/cgi/sas/broker?_debug=0&_program=perfrept.perfmast.sas&_service=marykay&ccyy=2025&id=240903001&lev=C&prgopt=reports%2Facct%2Fsummary.sas",
+    "addressSource": "https://txschools.gov/?id=240903001&view=school"
+  },
+  {
     "slug": "laredo-united-south",
     "county": "webb",
     "address": "4001 Avenida Los Presidentes",
     "source": "https://www.tdlr.texas.gov/TABS/Projects/TABS2023020116"
+  },
+  {
+    "slug": "lazbuddie",
+    "county": "parmer",
+    "address": "675 FM 1172",
+    "source": "https://rptsvr1.tea.texas.gov/cgi/sas/broker?_debug=0&_program=perfrept.perfmast.sas&_service=marykay&ccyy=2025&id=185904001&lev=C&prgopt=reports%2Facct%2Fschool_improvement.sas",
+    "addressSource": "https://lazbuddieisd.org/"
   },
   {
     "slug": "league-city-clear-creek",
@@ -71,10 +99,34 @@ export const BATCH030_COUNTY_EVIDENCE = [
     "source": "https://www.tdlr.texas.gov/TABS/Projects/EABPRJB4808100"
   },
   {
+    "slug": "leakey",
+    "county": "real",
+    "address": "429 US Highway 83 N",
+    "source": "https://rptsvr1.tea.texas.gov/cgi/sas/broker?_debug=0&_program=perfrept.perfmast.sas&_service=marykay&ccyy=2022&id=193902001&lev=C&prgopt=reports%2Facct%2Fdomain_comparison.sas",
+    "addressSource": "https://www.uiltexas.org/form/aplus/register.php?-action=browse&-recid=11193"
+  },
+  {
     "slug": "leander",
     "county": "williamson",
     "address": "3301 South Bagdad Rd",
     "source": "https://www.tdlr.texas.gov/TABS/Projects/TABS2025000923"
+  },
+  {
+    "slug": "leander-glenn",
+    "county": "williamson",
+    "address": "1320 Collaborative Way",
+    "source": "https://rptsvr1.tea.texas.gov/cgi/sas/broker?_debug=0&_program=perfrept.perfmast.sas&_service=marykay&ccyy=2026&dds_report=D9&id=246913006&lev=C&prgopt=reports%2Facct%2Fdistinctions.sas",
+    "addressSource": "https://ghs.leanderisd.org/"
+  },
+  {
+    "slug": "leander-rouse",
+    "county": "williamson",
+    "source": "https://www.tdlr.texas.gov/TABS/Projects/TABS2025002678"
+  },
+  {
+    "slug": "lefors",
+    "county": "gray",
+    "source": "https://www.tdlr.texas.gov/TABS/Search/Print/TABS2026011687"
   },
   {
     "slug": "lenorah-grady",
@@ -83,14 +135,17 @@ export const BATCH030_COUNTY_EVIDENCE = [
     "source": "https://www.tdlr.texas.gov/TABS/Projects/TABS2026005622"
   },
   {
-    "slug": "lefors",
-    "county": "gray",
-    "source": "https://www.tdlr.texas.gov/TABS/Search/Print/TABS2026011687"
+    "slug": "leonard",
+    "county": "fannin",
+    "source": "https://rptsvr1.tea.texas.gov/cgi/sas/broker?_debug=0&_program=perfrept.perfmast.sas&_service=marykay&ccyy=2026&dds_report=D6&id=074909001&lev=C&prgopt=reports%2Facct%2Fcomparison_group.sas",
+    "addressSource": "https://www.leonardisd.net/page/lisd.directions"
   },
   {
-    "slug": "leander-rouse",
-    "county": "williamson",
-    "source": "https://www.tdlr.texas.gov/TABS/Projects/TABS2025002678"
+    "slug": "levelland",
+    "county": "hockley",
+    "address": "1400 Hickory Street",
+    "source": "https://rptsvr1.tea.texas.gov/cgi/sas/broker?_debug=0&_program=perfrept.perfmast.sas&_service=marykay&ccyy=2026&id=110902001&lev=C&prgopt=reports%2Facct%2Fdomain1b.sas",
+    "addressSource": "https://hs.levellandisd.net/"
   },
   {
     "slug": "lewisville",

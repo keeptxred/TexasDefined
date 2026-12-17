@@ -112,7 +112,7 @@
     },
     {
       "slug": "leander-glenn",
-      "county": "Williamson (candidate)",
+      "county": "Williamson",
       "primary": "https://ghs.leanderisd.org/campus_information",
       "context": "https://news.leanderisd.org/uil-announces-realignment-for-2026-27-2027-28/",
       "alignment": {
@@ -145,7 +145,7 @@
     },
     {
       "slug": "leander-rouse",
-      "county": "Williamson (candidate)",
+      "county": "Williamson",
       "primary": "https://rhs.leanderisd.org/campus_information",
       "context": "https://www.leanderisd.org/athletics_ticketspasses/",
       "alignment": {

@@ -103,16 +103,16 @@ export const FOOTBALL_PROGRAM_EDITORIAL_B030_GROUP_1 = {
       "verifiedAt": "2026-12-17"
     },
     "venue": {
-      "name": "Art Briles Stadium at Mike Copeland Field",
-      "sourceUrl": "https://www.lisdtx.org/Athletics/Football-Live-StreamAway-Ticket-Sales/index.html",
+      "name": "Badger Stadium",
+      "sourceUrl": "https://www.lisdtx.org/Athletics/",
       "sourceLabel": "Official school or district venue evidence",
       "verifiedAt": "2026-12-17",
-      "note": "Lampasas ISD uses this name in its football ticket information. Confirm the current site on your fixture."
+      "note": "Lampasas ISD identifies Badger Stadium. Confirm the listed venue for the specific game; this is not a campus or spectator-entrance address."
     },
     "overview": [
       "The Badgers’ district football page is the entry point for choosing the varsity schedule rather than a younger team’s fixture.",
-      "Lampasas ISD names Art Briles Stadium at Mike Copeland Field in its football ticket and streaming information. This names the game site, not the high school classroom campus.",
-      "The school district’s own 2024 schedule used the shorter Badger Field label. Prefer the current fixture’s stated venue when a historical schedule and a current ticket page describe the facility differently.",
+      "Lampasas ISD calls its local football venue Badger Stadium. Legacy Ranch’s official 2026–27 varsity schedule identifies it for a game at Lampasas. The venue label is not a campus address.",
+      "Lampasas ISD’s 2024 schedule used Badger Field. Start with the current fixture: a game listed away or at a neutral site can take you to a different venue.",
       "UIL’s football-specific series puts Lampasas in 4A Division I District 12 for 2026–28. Burnet, China Spring, Jarrell, Marble Falls and Stephenville appear in that filing.",
       "Use the district’s live-stream and away-ticket page for a designated away game; home ticket instructions are not necessarily valid at an opponent’s venue."
     ],
@@ -127,8 +127,8 @@ export const FOOTBALL_PROGRAM_EDITORIAL_B030_GROUP_1 = {
     ],
     "faq": [
       {
-        "question": "Why do two different field names appear for Lampasas?",
-        "answer": "The dated and current Lampasas ISD materials use different labels. The district’s football ticket and stream page names Art Briles Stadium at Mike Copeland Field; use the event listing to confirm where your game is played."
+        "question": "What should I look for on a Lampasas home fixture?",
+        "answer": "Look for Badger Stadium on the current district home fixture. The older district schedule used Badger Field; use the event listing to confirm the venue and which side to enter."
       },
       {
         "question": "Where do I start for Lampasas away tickets?",
