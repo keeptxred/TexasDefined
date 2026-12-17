@@ -1,5 +1,7 @@
 # Batch 042 isolated research checkpoint
 
-Reservation: [#8218](https://github.com/keeptxred/TexasDefined/issues/8218#issuecomment-7820703953). Exact protected base a1a00f1d136a2d621b05b460316d48754fc35b8c, registry blob 07adbc93eca32d76ffa403335b8fab0dfae4121c. First five exact school-level NCES physical-address/county responses matched. Zero depth dossiers completed in this checkpoint; no publication or hold decision yet.
+Reservation: [#8218](https://github.com/keeptxred/TexasDefined/issues/8218#issuecomment-7820703953). Exact protected base a1a00f1d136a2d621b05b460316d48754fc35b8c, registry blob 07adbc93eca32d76ffa403335b8fab0dfae4121c. First five exact school-level NCES physical-address/county responses matched. Schools 1–5 have researched drafts; 6–25 remain. No publication or hold decision yet.
 
 Rice ISD Bulldogs in Rice, Navarro County, are not Rice Consolidated Raiders in Altair, Colorado County; the latter's district PDF does not substantiate any Bulldogs fixtures. The four Richardson ISD campuses are Dallas County, but the Lake Highlands campus is physically in Dallas, not Richardson. Preserve all four IDs and separate campus addresses from event venues. The official November 2026 sports update distinguishes Lake Highlands' undefeated district championship from Berkner's third-place finish. Exact upcoming events need current individual school/district sources.
+
+- First five: Rice Bulldogs only; four Richardson ISD mascots, distinct campus IDs and watch. Richardson–Pearce homecoming and official result kept distinct; RISD district vs playoff seeds not conflated.
