@@ -82,7 +82,7 @@ export const FOOTBALL_PROGRAM_EDITORIAL_B032_GROUP_4 = {
       "sourceUrl": "https://lhs.lovejoyisd.net/o/a/page/leopard-stadium-expectations/",
       "sourceLabel": "Official district or school facility evidence",
       "verifiedAt": "2026-12-17",
-      "note": "Use this facility only when confirmed by the latest official event listing."
+      "note": "Official material documents varsity home use; confirm the exact fixture and location before traveling."
     }
   },
   "lueders-avoca": {
@@ -121,14 +121,7 @@ export const FOOTBALL_PROGRAM_EDITORIAL_B032_GROUP_4 = {
         "question": "Which six-man grouping includes Lueders-Avoca?",
         "answer": "The 2026–28 UIL filing lists the Raiders in 1A Division II District 9 with schools including Knox City and Rule."
       }
-    ],
-    "venue": {
-      "name": "Lueders Football Field",
-      "sourceUrl": "https://www.laisd.esc14.net/page/athletics",
-      "sourceLabel": "Official district or school facility evidence",
-      "verifiedAt": "2026-12-17",
-      "note": "Use this facility only when confirmed by the latest official event listing."
-    }
+    ]
   },
   "lufkin": {
     "slug": "lufkin",
