@@ -60,7 +60,7 @@
     },
     {
       "slug": "league-city-clear-creek",
-      "county": "Galveston (candidate)",
+      "county": "Galveston",
       "primary": "https://clearcreekhs.ccisd.net/student-life/athletics",
       "context": "https://www.ccisd.net/athletics",
       "alignment": {
@@ -75,11 +75,16 @@
         "Clear Creek High School is a single named Wildcats campus within Clear Creek ISD. A CCISD schedule mentioning the district is not evidence that the team is Clear Creek High.",
         "The UIL football filing places three League City Clear Creek ISD schools together; use the exact Clear Creek name when selecting a game. A shared district stadium is not the school’s street address."
       ],
-      "reviewState": "Draft: expand with independent campus/venue references, verified historical or district context and school-specific reader questions before implementation."
+      "reviewState": "Draft: expand with independent campus/venue references, verified historical or district context and school-specific reader questions before implementation.",
+      "campus": {
+        "address": "2305 E Main St, League City",
+        "countySource": "https://www.tdlr.texas.gov/TABS/Projects/TABS2027003179",
+        "scope": "Physical campus only; not a verified game venue."
+      }
     },
     {
       "slug": "league-city-clear-falls",
-      "county": "Galveston (candidate)",
+      "county": "Galveston",
       "primary": "https://clearfalls.ccisd.net/student-life/athletics",
       "context": "https://www.ccisd.net/athletics/challenger-columbia-stadium",
       "alignment": {
@@ -94,7 +99,12 @@
         "Find the Knights by the full Clear Falls campus name, not by the neighboring Clear Creek or Clear Springs labels.",
         "Clear Falls shares the current 6A football district with both of those schools. CCISD’s Challenger Columbia venue page is a separate facility reference; confirm the particular fixture is there before plotting a trip."
       ],
-      "reviewState": "Draft: expand with independent campus/venue references, verified historical or district context and school-specific reader questions before implementation."
+      "reviewState": "Draft: expand with independent campus/venue references, verified historical or district context and school-specific reader questions before implementation.",
+      "campus": {
+        "address": "4380 Village Way, League City",
+        "countySource": "https://www.tdlr.texas.gov/TABS/Projects/EABPRJB1813957",
+        "scope": "Physical campus only; not a verified game venue."
+      }
     }
   ]
 }
