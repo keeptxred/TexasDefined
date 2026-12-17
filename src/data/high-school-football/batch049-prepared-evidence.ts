@@ -437,5 +437,45 @@ export const BATCH049_CAMPUS_COUNTY_EVIDENCE = [
     "nces": "484278004880",
     "addressSource": "https://www.throck.org/page/athletics/",
     "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=484278004880"
+  },
+  {
+    "slug": "timpson",
+    "county": "shelby",
+    "address": "836 Bear Drive, Timpson, TX 75975",
+    "nces": "484284004886",
+    "source": "https://www.tdlr.texas.gov/TABS/Projects/TABS2024021512",
+    "addressSource": "https://www.timpsonisd.com/athletics"
+  },
+  {
+    "slug": "tioga",
+    "county": "grayson",
+    "address": "855 McKnight Road, Tioga, TX 76271",
+    "nces": "484287004887",
+    "source": "https://nces.ed.gov/ccd/districtsearch/district_detail.asp?ID2=4842870",
+    "addressSource": "https://www.tiogaisd.net/vnews/display.v/ART/5b492013c0f9f"
+  },
+  {
+    "slug": "tmi-episcopal",
+    "county": "bexar",
+    "address": "20955 West Tejas Trail, San Antonio, TX 78257",
+    "nces": "01327182",
+    "source": "https://www.tdlr.texas.gov/TABS/Search/Print/TABS2024002797",
+    "addressSource": "https://nces.ed.gov/surveys/pss/privateschoolsearch/school_list.asp?Miles=20&SchoolPageNum=2&Search=1&Zip=78163"
+  },
+  {
+    "slug": "tolar",
+    "county": "hood",
+    "address": "301 Rock Church Highway, Tolar, TX 76476",
+    "nces": "484290004889",
+    "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=484290004889",
+    "addressSource": "https://ths.tolarisd.org/"
+  },
+  {
+    "slug": "tom-bean",
+    "county": "grayson",
+    "address": "7719 State Highway 11, Tom Bean, TX 75489",
+    "nces": "484293004891",
+    "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=484293004891",
+    "addressSource": "https://tbisd.org/contact-information"
   }
 ] as const;

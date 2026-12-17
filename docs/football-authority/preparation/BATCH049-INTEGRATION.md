@@ -1,6 +1,6 @@
 # Batch049 isolated research
 
-Schools 1–10 have researched drafts; 11–25 remain.
+Schools 1–15 have researched drafts; 16–25 remain.
 
 Working-only exact reservation #8218 comment 7824039244. Exact protected roster held unchanged. No shared integration or release.
 
@@ -8,3 +8,5 @@ Working-only exact reservation #8218 comment 7824039244. Exact protected roster 
 - Texas Wind is an active Waco homeschool sports organization, not a school campus. Official varsity schedule and program rules prove six-man tackle and program-confirmed TAIAO; association identity does not imply a current numeric class, division or district. Hold school-campus integration only; field address is typed as a venue, not a campus.
 
 - Thorndale Milam and Thrall Williamson generally use distinct venue/level records, even in local rivalry. Three Rivers varsity tickets identify Furlow-Johanson Field for individual dates, not a universal gate. Three Way is Erath physical with district serving two counties and the Braves Bulletin proves a 2026 result. Throckmorton late schedule corrections override original times for exact games.
+
+- Timpson school-posted 2026 final and historical Tolar runner-up; Tioga exact McKnight secondary campus; TMI current private SPC 3A rather than old TAPPS reference; preserve no score for Tom Bean blank entries.

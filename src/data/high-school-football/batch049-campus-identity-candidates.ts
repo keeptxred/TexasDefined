@@ -79,5 +79,45 @@ export const BATCH049_CAMPUS_IDENTITY_CANDIDATES = [
     "identitySource": "https://www.throck.org/",
     "mascot": "Greyhounds",
     "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "timpson",
+    "campusId": "484284004886",
+    "schoolName": "Timpson School",
+    "mascot": "Bears",
+    "identitySource": "https://www.timpsonisd.com/",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "tioga",
+    "campusId": "484287004887",
+    "schoolName": "Tioga School",
+    "mascot": "Bulldogs",
+    "identitySource": "https://www.tiogaisd.net/vnews/display.v/SEC/Schools/Departments%7CAthletics%3E%3EFootball",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "tmi-episcopal",
+    "campusId": "01327182",
+    "schoolName": "TMI Episcopal",
+    "mascot": "Panthers",
+    "identitySource": "https://www.tmi-sa.org/athletics",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "tolar",
+    "campusId": "484290004889",
+    "schoolName": "Tolar High School",
+    "mascot": "Rattlers",
+    "identitySource": "https://www.uiltexas.org/football/state-team-mp-archive/tolar-2023-2024-football",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "tom-bean",
+    "campusId": "484293004891",
+    "schoolName": "Tom Bean High School",
+    "mascot": "Tomcats",
+    "identitySource": "https://tbhs.tbisd.org/",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
   }
 ] as const;
