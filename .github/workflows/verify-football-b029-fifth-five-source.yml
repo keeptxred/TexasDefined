@@ -1,0 +1,19 @@
+name: Football Batch029 fifth-five source contract
+on:
+  pull_request:
+    paths:
+      - 'src/data/high-school-football/**'
+      - 'docs/football-authority/**'
+      - 'scripts/ci/*b029*.mjs'
+      - '.github/workflows/verify-football-b029-fifth-five-source.yml'
+permissions:
+  contents: read
+jobs:
+  source-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/ci/verify-football-b029-fifth-five-source.mjs

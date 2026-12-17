@@ -99,7 +99,9 @@
       "lamar.houstonisd.org",
       "lantana.hcasaints.org",
       "ldbell.hebisd.edu",
+      "ldhs.ldisd.net",
       "lpisdathletics.com",
+      "lwisd.org",
       "macarthur.irvingisd.net",
       "madison.houstonisd.org",
       "mchs.katyisd.org",
@@ -332,10 +334,13 @@
       "www.lagovistaisd.net",
       "www.lagrangeleopardsathletics.com",
       "www.lajoyaisd.com",
+      "www.lakebeltonathletics.com",
+      "www.lamarcisd.smartsiteshost.com",
       "www.lantana.hcasaints.org",
       "www.lapryorisd.net",
       "www.lavillaisd.org",
       "www.leonisd.net",
+      "www.leverettschapelisd.net",
       "www.lvisd.org",
       "www.navarroisd.us",
       "www.paintcreek.esc14.net",
@@ -2843,6 +2848,41 @@
     {
       "slug": "lago-vista",
       "url": "https://www.lagovistaisd.net/page/lhs.football",
+      "reviewAfter": "2027-03-17",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "laird-hill-leveretts-chapel",
+      "url": "https://www.leverettschapelisd.net/apps/events/",
+      "reviewAfter": "2027-03-17",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "lake-belton",
+      "url": "https://www.lakebeltonathletics.com/sport/football/boys/?tab=schedule",
+      "reviewAfter": "2027-03-17",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "lake-dallas",
+      "url": "https://ldhs.ldisd.net/departments/athletics",
+      "reviewAfter": "2027-03-17",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "lake-worth",
+      "url": "https://lwisd.org/lwhs-athletics-schedules",
+      "reviewAfter": "2027-03-17",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "lamar-fulshear",
+      "url": "https://www.lamarcisd.smartsiteshost.com/athletics",
       "reviewAfter": "2027-03-17",
       "contentFingerprint": null,
       "lastObservedAt": null
