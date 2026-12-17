@@ -44,6 +44,6 @@ export const BATCH033_PUBLICATION: Readonly<Record<string, Batch033Publication>>
       ...details,
       body: [...page.body, ...details.body],
       faq: [...page.faq, ...details.faq],
-      sources: [...new Set([...page.sources, ...details.sources])],
+      sources: [...new Set([...page.sources, ...details.sources, details.countySource, details.watch, ...details.milestones.map(([, , source]) => source)])],
     }];
   }));
