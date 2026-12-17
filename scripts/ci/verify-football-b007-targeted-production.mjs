@@ -2,11 +2,10 @@
 // Exact Batch 007 school-scoped Chrome evidence; never editorial acceptance.
 import assert from 'node:assert/strict';
 import {readFile,mkdir,writeFile} from 'node:fs/promises';
+import {stripTypeScriptTypes} from 'node:module';
 import {createRequire} from 'node:module';
 const require=createRequire(import.meta.url);
-const {chromium}=require('/tmp/td-b007-chrome/node_modules/playwright-core');
 const root='https://texasdefined.com',out='artifacts/b007-targeted-browser';
-await mkdir(out,{recursive:true});
 const registry=JSON.parse(await readFile('docs/football-authority/REGISTRY.json','utf8'));
 const editorial=await readFile('src/data/high-school-football/program-editorial.ts','utf8');
 const teamRoute=await readFile('src/routes/texas-high-school-football-teams_.$slug.lazy.tsx','utf8');
@@ -106,6 +105,55 @@ for(const school of schools){
  assert.equal(new Set(questions).size,questions.length,'Duplicated school-specific FAQ question '+school.slug);
 }
 
+// Use the checked-in, same-season publication overlay, not live results or
+// the older authored snapshot alone. Strip types from the existing pure rule
+// and bind its explicit JSON input; reject unexpected runtime dependencies.
+const overlayDir='src/data/high-school-football/';
+const overlaySnapshot=JSON.parse(await readFile(overlayDir+'football-manually-verified-finals-2026.snapshot.json','utf8'));
+assert.equal(overlaySnapshot.schemaVersion,1);
+assert.equal(overlaySnapshot.season,'2026');
+const overlaySource=stripTypeScriptTypes(await readFile(overlayDir+'football-manually-verified-final-overlay.ts','utf8'));
+const snapshotImport="import snapshot from './football-manually-verified-finals-2026.snapshot.json';";
+assert.ok(overlaySource.includes(snapshotImport),'Committed football overlay import changed');
+const pureOverlay=overlaySource.replace(snapshotImport,'const snapshot='+JSON.stringify(overlaySnapshot)+';');
+assert.ok(!/^\s*import\b/m.test(pureOverlay),'Unexpected runtime dependency in committed football overlay');
+const {applyManuallyVerifiedFootballFinals}=await import('data:text/javascript;base64,'+Buffer.from(pureOverlay).toString('base64'));
+const isFinal=game=>/^[WLT] /.test(game.result||'');
+const outcomeCount=(games,outcome)=>games.filter(game=>game.result?.startsWith(outcome+' ')).length;
+const recordFromFinals=games=>[outcomeCount(games,'W'),outcomeCount(games,'L'),...(outcomeCount(games,'T')?[outcomeCount(games,'T')]:[])].join('–');
+const shortRecord=record=>record?.match(/^\d+[–-]\d+(?:[–-]\d+)?/)?.[0]?.replaceAll('-','–');
+const finalCaption=game=>game.date+', '+({W:'Win',L:'Loss',T:'Tie'}[game.result[0]])+' against '+game.opponent+', '+game.result;
+const exactCaptionMatch=(observed,expected)=>observed.length===expected.length&&observed.every((value,index)=>value===expected[index]);
+for(const school of schools){
+ const effective=applyManuallyVerifiedFootballFinals(structuredClone(school.model),school.slug).season;
+ for(const game of effective.games)
+  assert.ok(/^2026-\d{2}-\d{2}$/.test(game.date)&&(!isFinal(game)||game.date<=reviewUtcDate),'Non-2026 or premature effective fixture '+school.slug);
+ assert.equal(new Set(effective.games.map(game=>game.date)).size,effective.games.length,'Duplicate effective fixture date '+school.slug);
+ const finals=effective.games.filter(isFinal);
+ assert.equal(shortRecord(effective.record),recordFromFinals(finals),'Effective record differs from committed finals '+school.slug);
+ school.effectiveSeason=effective;
+}
+if(process.argv.includes('--source-self-test')){
+ for(const [slug,record,last] of [
+  ['brackettville-brackett','4–6','2026-11-06, Win against Center Point, W 49–14'],
+  ['bridge-city','4–6','2026-10-30, Loss against Little Cypress–Mauriceville, L 7–28'],
+ ]){
+  const season=schools.find(school=>school.slug===slug).effectiveSeason;
+  const captions=season.games.filter(isFinal).map(finalCaption);
+  assert.equal(captions.length,10,slug);
+  assert.equal(shortRecord(season.record),record,slug);
+  assert.equal(captions.at(-1),last,slug);
+  assert.ok(exactCaptionMatch(captions,captions.slice()));
+  assert.ok(!exactCaptionMatch([...captions,'2026-11-13, Win against Extra, W 20–0'],captions));
+  assert.ok(!exactCaptionMatch(captions.map((text,i)=>i?text:text.replace('2026','2025')),captions));
+  assert.ok(!exactCaptionMatch(captions.map((text,i)=>i?text:text+' incorrect'),captions));
+ }
+ console.log('Batch007 source self-test PASS: 25 effective school models; both changed records; wrong extra, season and score rejected');
+ process.exit(0);
+}
+await mkdir(out,{recursive:true});
+const {chromium}=require('/tmp/td-b007-chrome/node_modules/playwright-core');
+
 const result={schema:'football-b007-targeted-browser-v2',method:'Production live HTTPS, precisely 25 schools at 1366/390/320 CSS pixels, 25 sitemap entries and reciprocal county links',candidateSha:process.env.GITHUB_SHA||null,productionSha:'not independently identified from HTML',editorialAccepted:false,photoRightsAccepted:false,schools:[],counties:[],sitemap:{status:0,checked:slugs.length,missing:[],error:null},observedWorkerVersions:[],summary:{schoolCases:0,schoolPass:0,schoolFail:0,countyCases:0,countyPass:0,countyFail:0,sitemapPass:0,sitemapFail:0,screenshots:0,graphicScreenshots:0,graphicPass:0,graphicFail:0,countyScreenshots:0,chunkErrors:0}};
 // A complete 25-school browser PASS without discoverable production sitemap URLs
 // is not a valid acceptance. This is one bounded fetch, not a crawl or poll.
@@ -158,6 +206,7 @@ try{
     ld:[...document.querySelectorAll('script[type="application/ld+json"]')].map(x=>x.textContent).join('\n'),
     rows:document.querySelectorAll('main tbody tr').length,
     historic:(()=>{const f=document.querySelector('main figure[aria-label*="sourced historical football milestones graphic"]');const cards=[...f?.querySelectorAll('ol > li')||[]];return {present:!!f,count:cards.length,labels:cards.map(x=>x.getAttribute('aria-label')),sourceLinks:[...f?.querySelectorAll('a[href]')||[]].map(a=>a.href),width:f?.getBoundingClientRect().width||0};})(),
+    seasonRecord:document.querySelector('#football-current-season dl dd')?.textContent?.trim()||'',
     graphic:(()=>{
      // Require the actual source-derived figure, not a matching body string,
      // generic school photo, off-site image or raw unhydrated SSR text.
@@ -178,7 +227,7 @@ try{
    row.h1=pageData.h1[0];row.canonical=pageData.canonical;
    row.cssWidth=pageData.cssWidth;row.gameRows=pageData.rows;
    const teamName=String(s.model.seo?.title||'').split(' Football')[0].replace(/ Six-Man$/,'');
-   const expectedRecord=String(s.model.season?.record||'').match(/^\d+[–-]\d+/)?.[0];
+   const expectedRecord=shortRecord(s.effectiveSeason.record);
    if(pageData.h1.length!==1||!/football/i.test(row.h1||''))errors.push('missing unique football H1');
    if(teamName&&!String(row.h1).toLowerCase().includes(teamName.toLowerCase()))errors.push('school H1 identity differs: '+teamName);
    if(!pageData.title.includes('Football'))errors.push('missing distinct football title');
@@ -186,7 +235,7 @@ try{
    if(!pageData.description||pageData.description.length<45)errors.push('missing SEO description');
    if(/noindex/i.test(pageData.robots))errors.push('unexpected noindex');
    if(!pageData.body.includes('2026'))errors.push('no current-season content');
-   if(s.model.season&&(!expectedRecord||!pageData.body.includes(expectedRecord)))errors.push('displayed W-L record differs from source record '+expectedRecord);
+   if(!expectedRecord||shortRecord(pageData.seasonRecord)!==expectedRecord)errors.push('displayed W-L record differs from effective source record '+expectedRecord+' / '+pageData.seasonRecord);
    if(coachCheckpoints[s.slug]){
     row.observedHeadCoaches=pageData.coaches;
     // Desktop and mobile fact presentations may both render in the DOM. Every
@@ -200,18 +249,17 @@ try{
    if(s.model.season&&pageData.rows<6)errors.push('insufficient dated game rows');
 
    if(s.model.season){
-   const finals=s.model.season.games.filter(game=>/^[WLT] /.test(game.result||''));
+   const finals=s.effectiveSeason.games.filter(isFinal);
    row.graphicCardCount=pageData.graphic.count;
    row.expectedGraphicFinals=finals.length;
    if(!pageData.graphic.present||!pageData.graphic.title)
     errors.push('Batch007 original school results graphic absent');
    if(pageData.graphic.count!==finals.length)
     errors.push('graphic finals count differs from source: '+pageData.graphic.count+' / '+finals.length);
-   for(const game of finals){
-    const outcome=game.result?.[0],label=outcome==='W'?'Win':outcome==='L'?'Loss':'Tie';
-    const caption=game.date+', '+label+' against '+game.opponent+', '+game.result;
-    if(!pageData.graphic.cardLabels.includes(caption))
-     errors.push('missing or mislabeled visual result: '+caption.slice(0,140));
+   const captions=finals.map(finalCaption);
+   if(!exactCaptionMatch(pageData.graphic.cardLabels,captions)){
+    const mismatch=captions.findIndex((caption,index)=>caption!==pageData.graphic.cardLabels[index]);
+    errors.push('wrong, missing, extra or misordered dated visual result at '+mismatch+': '+JSON.stringify([captions[mismatch],pageData.graphic.cardLabels[mismatch]]));
    }
    if(!pageData.graphic.sourceLinks.includes(s.model.season.sourceUrl))
     errors.push('results graphic lacks the documented individual season source link');
@@ -363,7 +411,7 @@ assert.equal(result.summary.sitemapFail,0,'Every assigned school must be discove
 assert.equal(workerVersions.size,1,'Production acceptance must identify exactly one Cloudflare Worker version; observed: '+(result.observedWorkerVersions.join(', ')||'none'));
 assert.equal(result.summary.screenshots,75,'Preserve every one of the 25 schools at all three viewport sizes');
 assert.equal(result.summary.graphicScreenshots,75,'Capture all 25 distinct published source-derived graphics at each of three responsive widths');
-assert.equal(result.summary.graphicFail,0,'Every displayed school result graphic must match the authored finals and accessible labels');
+assert.equal(result.summary.graphicFail,0,'Every displayed school result graphic must match the effective committed finals and accessible labels');
 assert.equal(result.summary.graphicPass,75,'All 25 school graphics must pass authored-final, source and accessible-label checks at all three widths');
 assert.equal(result.summary.countyScreenshots,result.summary.countyCases,'Preserve one screenshot per county for reciprocal-link diagnosis');
 assert.equal(result.summary.schoolFail,0,'Investigate school failures before technical acceptance');
