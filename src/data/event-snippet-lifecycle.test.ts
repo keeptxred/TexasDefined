@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { resolveEventSnippet } from "./event-snippet-lifecycle.ts";
+import { cleanMetaDescription } from "../lib/seo-snippet-trim.ts";
 
 const heart = {
   canonicalPath: "/event/heart-o-texas-fair-rodeo",
@@ -142,4 +143,24 @@ test("dated event routes evaluate the live clock once and preserve the existing 
       assert.equal(calls, 1);
     }
   }
+});
+
+test("expired Crossroads preserves its entity title and complete archived description", () => {
+  const source = {
+    canonicalPath: "/event/crossroads-of-texas-country-festival",
+    title: "Crossroads of Texas GO TEXAN Country Festival 2026: Date & Schedule",
+    description: "The 2026 edition is October 24.",
+    eventName: "Crossroads of Texas GO TEXAN Country Festival",
+    eventOccurrenceEndDate: "2026-10-24",
+  };
+  assert.deepEqual(resolveEventSnippet(source, "2026-10-24"), {
+    title: source.title,
+    description: source.description,
+  });
+  const faded = resolveEventSnippet(source, "2026-10-25");
+  assert.equal(faded.title, "Crossroads of Texas GO TEXAN Country Festival");
+  assert.equal(faded.description, "The last Crossroads of Texas GO TEXAN Country Festival has ended. See the visitor guide and check the official organizer for the next schedule.");
+  assert.equal(cleanMetaDescription(faded.description), faded.description);
+  assert.doesNotMatch(faded.title, /:$/);
+  assert.doesNotMatch(faded.description, /2026|tickets/i);
 });
