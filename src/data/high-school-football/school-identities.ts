@@ -14,6 +14,10 @@ export type VerifiedFootballSchoolIdentity = {
 // Verify identities classification-first (6A, then 5A through 1A); the original user-supplied seed list
 // must never control profile availability, public order, or enrichment priority.
 export const VERIFIED_FOOTBALL_SCHOOL_IDENTITIES: readonly VerifiedFootballSchoolIdentity[] = [
+  { slug: 'killeen-ellison', mascot: 'Eagles', sourceUrl: 'https://www.killeenisd.org/ehs', sourceLabel: 'Official school identity', verifiedAt: '2026-12-17' },
+  { slug: 'killeen-shoemaker', mascot: 'Grey Wolves', sourceUrl: 'https://www.killeenisd.org/o/shoemakerhs/', sourceLabel: 'Official school identity', verifiedAt: '2026-12-17' },
+  { slug: 'kingsville-king', mascot: 'Brahmas', sourceUrl: 'https://www.kingsvilleisd.com/apps/pages/index.jsp?uREC_ID=254080&type=d&pREC_ID=642077', sourceLabel: 'Official school identity', verifiedAt: '2026-12-17' },
+  { slug: 'kinkaid', mascot: 'Falcons', sourceUrl: 'https://www.kinkaid.org/index.cfm', sourceLabel: 'Official school identity', verifiedAt: '2026-12-17' },
   { slug: 'kermit', mascot: 'Yellowjackets', sourceUrl: 'https://www.kermitisd.org/o/khs', sourceLabel: 'Official school or district identity', verifiedAt: '2026-12-17' },
   { slug: 'kerrville-tivy', mascot: 'Antlers', sourceUrl: 'https://tivy.kerrvilleisd.net/about-us', sourceLabel: 'Official school or district identity', verifiedAt: '2026-12-17' },
   { slug: 'kilgore', mascot: 'Bulldogs', sourceUrl: 'https://khs.kisd.org/our-school/who-to-contact', sourceLabel: 'Official school or district identity', verifiedAt: '2026-12-17' },

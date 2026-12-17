@@ -61,6 +61,7 @@
       "haskell.esc14.net",
       "hawkinsisd.org",
       "hawley.esc14.net",
+      "hbes.killeenisd.org",
       "hcisd.org",
       "hcisdowls.net",
       "hearneisd.com",
@@ -69,6 +70,7 @@
       "hemphillisd.net",
       "hempsteadisd.org",
       "henrietta-isd.net",
+      "hes.killeenisd.org",
       "hhs.clintweb.net",
       "hhs.fortbendisd.gov",
       "hhs.hendersonisd.org",
@@ -310,6 +312,8 @@
       "www.kerensisd.org",
       "www.kerrvilleisd.net",
       "www.killeenisd.org",
+      "www.kingsvilleisd.com",
+      "www.kinkaid.org",
       "www.lantana.hcasaints.org",
       "www.leonisd.net",
       "www.navarroisd.us",
@@ -2607,6 +2611,41 @@
     {
       "slug": "killeen-chaparral",
       "url": "https://www.killeenisd.org/o/chaparralhs/page/bobcat-athletics",
+      "reviewAfter": "2027-03-17",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "killeen-ellison",
+      "url": "https://hbes.killeenisd.org/o/ehs/page/athletics",
+      "reviewAfter": "2027-03-17",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "killeen-harker-heights",
+      "url": "https://hes.killeenisd.org/o/hhhs/page/athletics",
+      "reviewAfter": "2027-03-17",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "killeen-shoemaker",
+      "url": "https://hbes.killeenisd.org/o/kisd/page/varsity-football-game-day",
+      "reviewAfter": "2027-03-17",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "kingsville-king",
+      "url": "https://www.kingsvilleisd.com/apps/pages/index.jsp?uREC_ID=364782&type=d&pREC_ID=809546",
+      "reviewAfter": "2027-03-17",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "kinkaid",
+      "url": "https://www.kinkaid.org/athletics/athletics-calendar",
       "reviewAfter": "2027-03-17",
       "contentFingerprint": null,
       "lastObservedAt": null
