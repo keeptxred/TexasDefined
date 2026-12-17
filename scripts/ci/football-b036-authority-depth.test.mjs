@@ -6,7 +6,8 @@ import {BATCH036_AUTHORITY_FIRST_FIVE} from '../../src/data/high-school-football
 
 import {BATCH036_AUTHORITY_SECOND_FIVE} from '../../src/data/high-school-football/batch036-authority-second-five.ts';
 import {BATCH036_AUTHORITY_THIRD_FIVE} from '../../src/data/high-school-football/batch036-authority-third-five.ts';
-const groups=[BATCH036_AUTHORITY_FIRST_FIVE,BATCH036_AUTHORITY_SECOND_FIVE,BATCH036_AUTHORITY_THIRD_FIVE];
+import {BATCH036_AUTHORITY_FOURTH_FIVE} from '../../src/data/high-school-football/batch036-authority-fourth-five.ts';
+const groups=[BATCH036_AUTHORITY_FIRST_FIVE,BATCH036_AUTHORITY_SECOND_FIVE,BATCH036_AUTHORITY_THIRD_FIVE,BATCH036_AUTHORITY_FOURTH_FIVE];
 const actual=Object.values(Object.assign({},...groups));
 const reg=JSON.parse(fs.readFileSync(new URL('../../docs/football-authority/REGISTRY.json',import.meta.url),'utf8'));
 test('B036 exact 25 prior-unreviewed canonicals and physical campus county evidence',()=>{
@@ -49,6 +50,11 @@ test('B036 prepared slices retain exact depth, provenance and no guessed game cl
    words.push(...x.overview); q.push(...x.faq.map(v=>v.question)); a.push(...x.faq.map(v=>v.answer));w.push(x.watch);
  }
  for(const arr of [words,q,a,w]) assert.equal(new Set(arr).size,arr.length);
+ const privatePrep=actual.find(x=>x.slug==='new-braunfels-christian');
+ assert.equal(privatePrep.association,'NON_UIL_UNVERIFIED');
+ assert.equal(privatePrep.district,null);
+ assert.ok(privatePrep.sources.some(s=>s.includes('tapps.biz')));
+ assert.deepEqual(['new-caney','new-caney-porter','new-caney-west-fork'].map(s=>actual.find(x=>x.slug===s).division),[1,2,2]);
  assert.match(actual.find(x=>x.slug==='muenster').overview.join(' '),/2A Division II title.*2A Division I District 6/);
  assert.match(actual.find(x=>x.slug==='mount-pleasant').overview.join(' '),/Titus County/);
  assert.match(actual.find(x=>x.slug==='mount-vernon').overview.join(' '),/Franklin County/);
