@@ -14,7 +14,7 @@ A district-renovation listing is evidence of scope, not a game-day restriction. 
 
 ## Milestones
 - 1999: Flower Mound High School dates its campus to this year.
-- 2023: the district's voter-approved bond program included campus stadium work; the project list is not a current closure notice.
+- 2024: the district lists stadium renovations under its 2024 projects; the project list is not a current closure notice.
 
 ## Questions
 **Is this the same team as Marcus?** No. Both are in Flower Mound, but the Jaguars and Marauders are distinct schools and varsity football programs.

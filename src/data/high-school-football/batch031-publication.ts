@@ -1,3 +1,4 @@
+import { BATCH031_AUTHORITY_FIRST_FIVE } from './batch031-authority-first-five.ts';
 import { BATCH031_FIRST_FIVE } from './batch031-first-five-editorial.ts';
 import { BATCH031_SECOND_FIVE_PUBLICATION } from './batch031-second-five-publication.ts';
 import { BATCH031_THIRD_FIVE_PUBLICATION } from './batch031-third-five-publication.ts';
@@ -8,6 +9,8 @@ export type Batch031Publication = {
   readonly body: readonly string[];
   readonly faq: readonly (readonly [string, string])[];
   readonly sources: readonly string[];
+  readonly milestones?: readonly (readonly [date: string, title: string, detail: string, sourceUrl: string])[];
+  readonly watch?: string;
 };
 
 // Only editorial public copy. Identity certification, indexing, and live routing are independent.
@@ -23,4 +26,5 @@ export const BATCH031_PUBLICATION: Readonly<Record<string, Batch031Publication>>
   ...BATCH031_THIRD_FIVE_PUBLICATION,
   ...BATCH031_FOURTH_FIVE_PUBLICATION,
   ...BATCH031_FIFTH_FIVE_PUBLICATION,
+  ...BATCH031_AUTHORITY_FIRST_FIVE,
 };

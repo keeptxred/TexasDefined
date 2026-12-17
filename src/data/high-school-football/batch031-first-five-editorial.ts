@@ -14,7 +14,7 @@ export const BATCH031_FIRST_FIVE = {
     "history": "https://www.lisd.net/resources/community/home/campus-specific-projects/high-schools/flower-mound-high-school",
     "milestones": [
       "1999: Flower Mound High School dates its campus to this year.",
-      "2023: the district's voter-approved bond program included campus stadium work; the project list is not a current closure notice."
+      "2024: the district lists stadium renovations under its 2024 projects; the project list is not a current closure notice."
     ],
     "body": [
       "The Jaguars are Flower Mound High School's team, not Marcus or Lewisville High. Use the 3411 Peters Colony Road campus listing, not the separate ninth-grade campus at 3411-A, to orient yourself. The school dates its campus to 1999; its athletics directory lists Brian Basil for football. The district's campus bond page lists stadium renovations; that entry is not a current closure or gate notice. Follow the fixture-specific stadium and ticket listing.",
