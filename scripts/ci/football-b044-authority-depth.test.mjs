@@ -8,7 +8,8 @@ import {BATCH044_CAMPUS_IDENTITY_CANDIDATES as identities} from '../../src/data/
 import {BATCH044_AUTHORITY_SECOND_FIVE} from '../../src/data/high-school-football/batch044-authority-second-five.ts';
 import {BATCH044_AUTHORITY_THIRD_FIVE} from '../../src/data/high-school-football/batch044-authority-third-five.ts';
 import {BATCH044_AUTHORITY_FOURTH_FIVE} from '../../src/data/high-school-football/batch044-authority-fourth-five.ts';
-const groups=[BATCH044_AUTHORITY_FIRST_FIVE, BATCH044_AUTHORITY_SECOND_FIVE, BATCH044_AUTHORITY_THIRD_FIVE, BATCH044_AUTHORITY_FOURTH_FIVE];
+import {BATCH044_AUTHORITY_FIFTH_FIVE} from '../../src/data/high-school-football/batch044-authority-fifth-five.ts';
+const groups=[BATCH044_AUTHORITY_FIRST_FIVE, BATCH044_AUTHORITY_SECOND_FIVE, BATCH044_AUTHORITY_THIRD_FIVE, BATCH044_AUTHORITY_FOURTH_FIVE, BATCH044_AUTHORITY_FIFTH_FIVE];
 const actual=Object.values(Object.assign({},...groups));
 const reg=JSON.parse(fs.readFileSync(new URL('../../docs/football-authority/REGISTRY.json',import.meta.url),'utf8'));
 test('B044 exact 25 prior-unreviewed canonicals and physical campus county evidence',()=>{
@@ -73,3 +74,5 @@ test('B044 private football records do not inherit or overwrite UIL registry pla
 test('B044 current dated UIL placement beats stale Churchill campus text and preserves exact private IDs',()=>{assert.equal(actual.find(x=>x.slug==='san-antonio-churchill').district,28);assert.deepEqual(county.slice(11,13).map(x=>x.nces),['A1503654','A0109455']);for(const slug of ['san-antonio-central-catholic','san-antonio-christian']){const p=actual.find(x=>x.slug===slug);assert.equal(p.association,'NON_UIL_UNVERIFIED');assert.equal(p.verifiedFootballAssociation.name,'TAPPS');assert.equal(p.verifiedFootballAssociation.currentDistrict,null);assert.ok(p.sources.includes(p.verifiedFootballAssociation.source));}});
 
 test('B044 Holy Cross TAPPS evidence never claims current district or UIL classification',()=>{const p=actual.find(x=>x.slug==='san-antonio-holy-cross');assert.equal(p.association,'NON_UIL_UNVERIFIED');assert.equal(p.verifiedFootballAssociation.name,'TAPPS');assert.equal(p.verifiedFootballAssociation.currentDistrict,null);assert.ok(p.sources.includes(p.verifiedFootballAssociation.source));assert.equal(county.find(x=>x.slug===p.slug).nces,'A2103726');});
+
+test('B044 complete exact 25 with four additive TAPPS records and no guessed current football placements',()=>{assert.equal(actual.length,25);assert.equal(identities.length,25);assert.equal(county.length,25);assert.deepEqual(actual.map(x=>x.slug),roster.map(x=>x.slug));assert.deepEqual(actual.filter(x=>x.verifiedFootballAssociation?.name==='TAPPS').map(x=>x.slug),['san-antonio-antonian','san-antonio-central-catholic','san-antonio-christian','san-antonio-holy-cross']);assert.ok(actual.filter(x=>x.verifiedFootballAssociation).every(x=>x.verifiedFootballAssociation.currentDistrict===null&&x.verifiedFootballAssociation.currentDivision===null));});

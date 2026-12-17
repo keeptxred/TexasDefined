@@ -502,5 +502,45 @@ export const BATCH044_CAMPUS_COUNTY_EVIDENCE = [
     "address": "426 N SAN FELIPE AVE",
     "nces": "A2103726",
     "source": "https://nces.ed.gov/surveys/pss/privateschoolsearch/school_detail.asp?ID=A2103726"
+  },
+  {
+    "slug": "san-antonio-houston",
+    "county": "Bexar",
+    "address": "4635 E Houston St, San Antonio, TX 78220",
+    "nces": "483873004363",
+    "source": "https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/6221/Nisd/d2152858-0bc4-4521-8904-0f81c6b6115e/bond-notice-of-election-spanish-for-posting.pdf?disposition=inline#page=15",
+    "addressSource": "https://www.saisd.net/o/bond/live_feeds/13570464"
+  },
+  {
+    "slug": "san-antonio-jefferson",
+    "county": "Bexar",
+    "address": "723 Donaldson Ave, San Antonio, TX 78201",
+    "nces": "483873004368",
+    "source": "https://www.tdlr.texas.gov/TABS/Projects/TABS2024009875",
+    "addressSource": "https://www.saisd.net/o/jefferson"
+  },
+  {
+    "slug": "san-antonio-johnson",
+    "county": "Bexar",
+    "address": "23203 Bulverde Rd, San Antonio, TX 78259",
+    "nces": "483294011973",
+    "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=483294011973&Search=1",
+    "addressSource": "https://johnson.neisd.net/Discover-Our-Campus/About-Us/Our-Campus/"
+  },
+  {
+    "slug": "san-antonio-kennedy",
+    "county": "Bexar",
+    "address": "1922 S General McMullen Dr, San Antonio, TX 78226",
+    "nces": "481815001624",
+    "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=481815001624&Search=1",
+    "addressSource": "https://www.eisd.net/o/jfk/"
+  },
+  {
+    "slug": "san-antonio-lanier",
+    "county": "Bexar",
+    "address": "1514 W Cesar E Chavez Blvd, San Antonio, TX 78207",
+    "nces": "483873004370",
+    "source": "https://www.tdlr.texas.gov/TABS/Projects/TABS2026017035",
+    "addressSource": "https://www.saisd.net/article/2201788"
   }
 ] as const;

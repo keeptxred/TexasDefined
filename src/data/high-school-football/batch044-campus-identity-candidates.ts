@@ -158,5 +158,45 @@ export const BATCH044_CAMPUS_IDENTITY_CANDIDATES = [
     "identitySource": "https://www.holycross-sa.org/vnews/display.v/ART/594c15be92b3b",
     "mascot": "Knights",
     "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "san-antonio-houston",
+    "campusId": "483873004363",
+    "schoolName": "Sam Houston High School",
+    "identitySource": "https://www.saisd.net/article/2808046",
+    "mascot": "Hurricanes",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "san-antonio-jefferson",
+    "campusId": "483873004368",
+    "schoolName": "Thomas Jefferson High School",
+    "identitySource": "https://www.saisd.net/article/3143778",
+    "mascot": "Mustangs",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "san-antonio-johnson",
+    "campusId": "483294011973",
+    "schoolName": "Claudia Taylor Lady Bird Johnson High School",
+    "identitySource": "https://johnson.neisd.net/Discover-Our-Campus/About-Us/Our-Campus/",
+    "mascot": "Jaguars",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "san-antonio-kennedy",
+    "campusId": "481815001624",
+    "schoolName": "John F. Kennedy High School",
+    "identitySource": "https://www.eisd.net/o/jfk/",
+    "mascot": "Rockets",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "san-antonio-lanier",
+    "campusId": "483873004370",
+    "schoolName": "Sidney Lanier High School",
+    "identitySource": "https://schools.saisd.net/o/saisd/page/lanier-high-school-graduation-2026",
+    "mascot": "Voks",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
   }
 ] as const;
