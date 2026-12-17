@@ -390,5 +390,45 @@ export const BATCH050_CAMPUS_COUNTY_EVIDENCE = [
     "nces": "484347004941",
     "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=484347004941",
     "addressSource": "https://www.tylerisd.org/o/legacy"
+  },
+  {
+    "slug": "universal-city-randolph",
+    "county": "bexar",
+    "address": "Building 1225, Randolph AFB, TX 78148",
+    "nces": "483645004088",
+    "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=483645004088",
+    "addressSource": "https://rss.rfisd.net/"
+  },
+  {
+    "slug": "uplift-hampton-prep",
+    "county": "dallas",
+    "address": "8915 South Hampton Road, Dallas, TX",
+    "nces": "480003012200",
+    "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=480003012200",
+    "addressSource": "https://txschools.gov/?id=057803007&lng=en&tab=overview&view=school"
+  },
+  {
+    "slug": "utopia",
+    "county": "uvalde",
+    "address": "258 School Street, Utopia, TX 78884",
+    "nces": "484368004965",
+    "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=484368004965",
+    "addressSource": "https://www.utopiaisd.net/"
+  },
+  {
+    "slug": "uvalde",
+    "county": "uvalde",
+    "address": "1 Coyote Trail, Uvalde, TX 78801",
+    "nces": "484372004971",
+    "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=484372004971",
+    "addressSource": "https://uhs.ucisd.net/"
+  },
+  {
+    "slug": "valera-panther-creek",
+    "county": "coleman",
+    "address": "129 Private Road 3421, Valera, TX 76884",
+    "nces": "480000706343",
+    "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=480000706343",
+    "addressSource": "https://www.pcreek.net/en-US/about-us-af23aad3"
   }
 ] as const;

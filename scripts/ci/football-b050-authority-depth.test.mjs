@@ -5,7 +5,8 @@ import {BATCH050_SOURCE_ROSTER as roster,BATCH050_CAMPUS_COUNTY_EVIDENCE as coun
 
 import {BATCH050_CAMPUS_IDENTITY_CANDIDATES as identities} from '../../src/data/high-school-football/batch050-campus-identity-candidates.ts';
 import {BATCH050_AUTHORITY_FIRST_FIVE} from '../../src/data/high-school-football/batch050-authority-first-five.ts';
-const groups=[BATCH050_AUTHORITY_FIRST_FIVE];
+import {BATCH050_AUTHORITY_SECOND_FIVE} from '../../src/data/high-school-football/batch050-authority-second-five.ts';
+const groups=[BATCH050_AUTHORITY_FIRST_FIVE, BATCH050_AUTHORITY_SECOND_FIVE];
 const actual=Object.values(Object.assign({},...groups));
 const reg=JSON.parse(fs.readFileSync(new URL('../../docs/football-authority/REGISTRY.json',import.meta.url),'utf8'));
 test('B050 exact 25 prior-unreviewed canonicals and physical campus county evidence',()=>{
@@ -64,3 +65,10 @@ test('B050 every reserved canonical has one exact official identity candidate',(
 
 
 test('B050 guards three Tyler identities and Valley physical GIS',()=>{assert.equal(new Set(identities.filter(x=>x.slug.startsWith('tyler')).map(x=>x.campusId)).size,3);assert.equal(county.find(x=>x.slug==='turkey-valley').county,'briscoe');assert.match(county.find(x=>x.slug==='turkey-valley').source,/census.gov/);});
+
+test('B050 second five: active charter league, separate venues and evidence holds',()=>{
+ const h=BATCH050_AUTHORITY_SECOND_FIVE['uplift-hampton-prep'], u=BATCH050_AUTHORITY_SECOND_FIVE.utopia;
+ assert.equal(h.association,'UIL'); assert.equal(h.verifiedFootballAssociation.abbreviation,'TCSAAL'); assert.equal(h.evidenceHold,'STALE_PROTECTED_UIL_ASSOCIATION'); assert.equal(u.evidenceHold,'VARSITY_FOOTBALL_UNVERIFIED'); assert.equal(u.schedule.kind,'EVIDENCE_ONLY'); assert.ok(!u.verifiedFootballAssociation);
+ assert.ok(BATCH050_AUTHORITY_SECOND_FIVE['universal-city-randolph'].milestones.some(m=>m.sourceUrl.includes('3AD1FB_Rvsd11-4')));
+ assert.ok(BATCH050_AUTHORITY_SECOND_FIVE['valera-panther-creek'].milestones.some(m=>m.sourceUrl.includes('1AD2FB_Rvsd6-15')));
+});
