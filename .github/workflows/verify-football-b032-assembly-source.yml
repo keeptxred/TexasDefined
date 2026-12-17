@@ -1,0 +1,21 @@
+name: Football Batch032 source and intake
+on:
+  pull_request:
+    paths:
+      - 'scripts/ci/*b032*'
+      - 'docs/football-authority/preparation/BATCH032-*'
+      - '.github/workflows/verify-football-b032-assembly-source.yml'
+permissions:
+  contents: read
+jobs:
+  exact-source:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: node scripts/ci/verify-football-b032-identity.mjs --require-ready
+      - run: node scripts/ci/verify-football-b032-preparation.mjs
+      - run: node scripts/ci/verify-football-b032-assembly-source.mjs
+      - run: node scripts/data/validate-high-school-football-platform.mjs
