@@ -78,5 +78,45 @@ export const BATCH043_CAMPUS_IDENTITY_CANDIDATES = [
     "identitySource": "https://lamarchs.lcisd.org/",
     "mascot": "Mustangs",
     "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "rosenberg-terry",
+    "campusId": "482658005534",
+    "schoolName": "B.F. Terry High School",
+    "identitySource": "https://terryhs.lcisd.org/",
+    "mascot": "Rangers",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "rotan",
+    "campusId": "483804004245",
+    "schoolName": "Rotan K-12",
+    "identitySource": "https://www.rotan.org/live-feed?page_no=2",
+    "mascot": "Yellowhammers",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "round-rock",
+    "campusId": "483808004254",
+    "schoolName": "Round Rock High School",
+    "identitySource": "https://redbud.roundrockisd.org/o/rrhs/page/about-us",
+    "mascot": "Dragons",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "round-rock-cedar-ridge",
+    "campusId": "483808011097",
+    "schoolName": "Cedar Ridge High School",
+    "identitySource": "https://forestcreek.roundrockisd.org/o/cedarridge/page/about-us",
+    "mascot": "Raiders",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "round-rock-mcneil",
+    "campusId": "483808006469",
+    "schoolName": "McNeil High School",
+    "identitySource": "https://mcneil.roundrockisd.org/o/mcneil/page/about-us",
+    "mascot": "Mavericks",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
   }
 ] as const;

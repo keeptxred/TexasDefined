@@ -429,5 +429,41 @@ export const BATCH043_CAMPUS_COUNTY_EVIDENCE = [
     "nces": "482658002988",
     "source": "https://rptsvr1.tea.texas.gov/cgi/sas/broker?_debug=0&_program=perfrept.perfmast.sas&_service=marykay&ccyy=2026&dds_report=D5&id=079901001&lev=C&prgopt=reports%2Facct%2Fsummary.sas",
     "addressSource": "https://lamarchs.lcisd.org/"
+  },
+  {
+    "slug": "rosenberg-terry",
+    "county": "fort-bend",
+    "address": "5500 AVE N",
+    "nces": "482658005534",
+    "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?DistrictID=4826580&ID=482658005534&Search=1"
+  },
+  {
+    "slug": "rotan",
+    "county": "fisher",
+    "address": "102 N MCKINLEY AVE",
+    "nces": "483804004245",
+    "source": "https://rptsvr1.tea.texas.gov/cgi/sas/broker?_debug=0&_program=perfrept.perfmast.sas&_service=marykay&ccyy=2026&ctg=1&domain=1&domain=3&id=076904&lev=D&prgopt=reports%2Facct%2Fdistrict-ratings.sas",
+    "addressSource": "https://www.rotan.org/staff"
+  },
+  {
+    "slug": "round-rock",
+    "county": "williamson",
+    "address": "201 DEEPWOOD DR",
+    "nces": "483808004254",
+    "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=483808004254"
+  },
+  {
+    "slug": "round-rock-cedar-ridge",
+    "county": "williamson",
+    "address": "2801 GATTIS SCHOOL RD",
+    "nces": "483808011097",
+    "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=483808011097"
+  },
+  {
+    "slug": "round-rock-mcneil",
+    "county": "travis",
+    "address": "5720 MCNEIL DR",
+    "nces": "483808006469",
+    "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=483808006469&Miles=10&SchoolPageNum=3&Search=1&Zip=78759"
   }
 ] as const;

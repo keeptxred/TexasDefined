@@ -6,7 +6,8 @@ import {BATCH043_AUTHORITY_FIRST_FIVE} from '../../src/data/high-school-football
 
 import {BATCH043_CAMPUS_IDENTITY_CANDIDATES as identities} from '../../src/data/high-school-football/batch043-campus-identity-candidates.ts';
 import {BATCH043_AUTHORITY_SECOND_FIVE} from '../../src/data/high-school-football/batch043-authority-second-five.ts';
-const groups=[BATCH043_AUTHORITY_FIRST_FIVE, BATCH043_AUTHORITY_SECOND_FIVE];
+import {BATCH043_AUTHORITY_THIRD_FIVE} from '../../src/data/high-school-football/batch043-authority-third-five.ts';
+const groups=[BATCH043_AUTHORITY_FIRST_FIVE, BATCH043_AUTHORITY_SECOND_FIVE, BATCH043_AUTHORITY_THIRD_FIVE];
 const actual=Object.values(Object.assign({},...groups));
 const reg=JSON.parse(fs.readFileSync(new URL('../../docs/football-authority/REGISTRY.json',import.meta.url),'utf8'));
 test('B043 exact 25 prior-unreviewed canonicals and physical campus county evidence',()=>{
@@ -67,3 +68,5 @@ test('B043 every reserved canonical has one exact official identity candidate',(
 });
 
 test('B043 Roscoe postal labels never collapse campuses or formats',()=>{assert.deepEqual(county.slice(6,8).map(x=>[x.slug,x.nces,x.address]),[['roscoe-collegiate','483786004238','1101 W 7TH ST'],['roscoe-highland','482319002353','6625 FM 608']]);assert.deepEqual(actual.slice(6,8).map(x=>x.format),['11-Man','6-Man']);});
+
+test('B043 Round Rock district does not imply a shared county or identity',()=>{const rr=county.slice(12,15);assert.deepEqual(rr.map(x=>[x.slug,x.county,x.nces]),[['round-rock','williamson','483808004254'],['round-rock-cedar-ridge','williamson','483808011097'],['round-rock-mcneil','travis','483808006469']]);assert.notEqual(county[9].address,county[10].address);});
