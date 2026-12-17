@@ -119,5 +119,45 @@ export const BATCH037_CAMPUS_IDENTITY_CANDIDATES = [
     "identitySource": "https://www.nisd.net/harlan/extracurriculars/athletics",
     "mascot": "Hawks",
     "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "northside-holmes",
+    "campusId": "483312003701",
+    "schoolName": "Oliver Wendell Holmes High School",
+    "identitySource": "https://www.nisd.net/o/holmes/page/about",
+    "mascot": "Huskies",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "northside-jay",
+    "campusId": "483312003706",
+    "schoolName": "John Jay High School",
+    "identitySource": "https://www.nisd.net/o/jay/page/about",
+    "mascot": "Mustangs",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "northside-marshall",
+    "campusId": "483312003711",
+    "schoolName": "John Marshall High School",
+    "identitySource": "https://www.nisd.net/o/marshall/page/about",
+    "mascot": "Rams",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "northside-oconnor",
+    "campusId": "483312007808",
+    "schoolName": "Sandra Day O’Connor High School",
+    "identitySource": "https://www.nisd.net/oconnor/about",
+    "mascot": "Panthers",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "northside-sotomayor",
+    "campusId": "483312013905",
+    "schoolName": "Sonia Sotomayor High School",
+    "identitySource": "https://www.nisd.net/sotomayor/about",
+    "mascot": "Wildcats",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
   }
 ] as const;
