@@ -8,4 +8,4 @@ Yellow Jackets varsity football at Jacket Stadium uses 400 Highway 71 East next 
 
 - [Campus](https://hs.llanoisd.org/apps/pages/index.jsp?hideMenu=0&pREC_ID=194730&type=d&uREC_ID=98354)
 - [District athletics or visitor source](https://www.llanoisd.org/apps/pages/index.jsp?pREC_ID=1804436&type=d&uREC_ID=1641855)
-- [UIL football](https://www.uiltexas.org/files/alignments/3ad1fb.pdf)
+- [UIL football](https://www.uiltexas.org/files/alignments/3AD1FB_Rvsd11-4.pdf)

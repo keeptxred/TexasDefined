@@ -29,4 +29,4 @@ An all-time UIL summary appears to describe the 1978 entry differently; prefer t
 - [Campus event/visitor information](https://www.lexingtonisd.net/apps/pages/index.jsp?uREC_ID=368542&type=d&pREC_ID=1077444)
 - [Athletics staff](https://lhs.lexingtonisd.net/apps/pages/index.jsp?pREC_ID=staff&type=d&uREC_ID=419958)
 - [Historical record](https://www.uiltexas.org/historical-archives/athletics/archives/football/champions.html)
-- [UIL current-cycle football](https://realignment.uiltexas.org/alignments/2026/3AD2FB2026.pdf)
+- [UIL current-cycle football](https://www.uiltexas.org/files/alignments/3AD2FB_Rvsd3-31.pdf)

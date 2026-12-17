@@ -8,4 +8,4 @@ Lockney’s Longhorns are listed in UIL 2A Division II rather than a six-man cla
 
 - [Campus](https://www.lockneyisd.net/)
 - [District athletics or visitor source](https://www.lockneyisd.net/apps/events/2026/10/9/54401806/?REC_ID=54401806&id=0)
-- [UIL football](https://www.uiltexas.org/files/alignments/2ad2fb.pdf)
+- [UIL football](https://www.uiltexas.org/files/alignments/FB2AD2_Rvsd10-19.pdf)

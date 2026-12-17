@@ -8,4 +8,4 @@ Lindsay's handbook lists the high school at 628 Knight Drive, while district not
 
 - [Campus](https://www.lindsayisd.org/pdf/student-handbook-2025-26b.pdf#page=25)
 - [District athletics or visitor source](https://www.lindsayisd.org/apps/pages/index.jsp?pREC_ID=1060487&type=d&uREC_ID=553425)
-- [Current UIL football](https://www.uiltexas.org/files/alignments/2ad2fb.pdf)
+- [Current UIL football](https://www.uiltexas.org/files/alignments/FB2AD2_Rvsd10-19.pdf)

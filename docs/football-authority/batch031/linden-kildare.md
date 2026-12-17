@@ -8,4 +8,4 @@ Find the Tigers' high school at 2913 Farm Road 125 South. The district athletics
 
 - [Campus](https://highschool.lkcisd.net/20831_1)
 - [District athletics or visitor source](https://lkcisd.net/38424_3)
-- [Current UIL football](https://www.uiltexas.org/files/alignments/2ad2fb.pdf)
+- [Current UIL football](https://www.uiltexas.org/files/alignments/FB2AD2_Rvsd10-19.pdf)

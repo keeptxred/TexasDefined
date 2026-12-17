@@ -5,7 +5,7 @@ export const BATCH031_FOURTH_FIVE = {
     "alignment": "3A Division II District 2",
     "campus": "https://lhs.lfdisd.org/",
     "visitor": "https://www.lfdisd.org/athletics",
-    "uil": "https://realignment.uiltexas.org/alignments/2026/3AD2FB2026.pdf",
+    "uil": "https://www.uiltexas.org/files/alignments/3AD2FB_Rvsd3-31.pdf",
     "copy": "The Wildcats' high school is at 1230 W. Waylon Jennings Boulevard. Use the athletics page and the specific varsity fixture to confirm the playing field rather than using a school office pin as a public gate. UIL District 2 pairs Littlefield with Idalou, Lubbock Roosevelt, Muleshoe and Slaton. That regional slate is a football-specific cycle, not a standing or record."
   },
   "livingston": {
@@ -21,7 +21,7 @@ export const BATCH031_FOURTH_FIVE = {
     "alignment": "3A Division I District 3",
     "campus": "https://hs.llanoisd.org/apps/pages/index.jsp?hideMenu=0&pREC_ID=194730&type=d&uREC_ID=98354",
     "visitor": "https://www.llanoisd.org/apps/pages/index.jsp?pREC_ID=1804436&type=d&uREC_ID=1641855",
-    "uil": "https://www.uiltexas.org/files/alignments/3ad1fb.pdf",
+    "uil": "https://www.uiltexas.org/files/alignments/3AD1FB_Rvsd11-4.pdf",
     "copy": "Yellow Jackets varsity football at Jacket Stadium uses 400 Highway 71 East next to Llano Junior High. The senior high at 2509 South State Highway 16 is a separate location used for school activities and other sports. Use the high school's current varsity schedule and district home-game ticket policy before choosing your route; don't infer playoff ticket terms from regular-season admission."
   },
   "lockhart": {
@@ -37,7 +37,7 @@ export const BATCH031_FOURTH_FIVE = {
     "alignment": "2A Division II District 3",
     "campus": "https://www.lockneyisd.net/",
     "visitor": "https://www.lockneyisd.net/apps/events/2026/10/9/54401806/?REC_ID=54401806&id=0",
-    "uil": "https://www.uiltexas.org/files/alignments/2ad2fb.pdf",
+    "uil": "https://www.uiltexas.org/files/alignments/FB2AD2_Rvsd10-19.pdf",
     "copy": "Lockney’s Longhorns are listed in UIL 2A Division II rather than a six-man class. The school district posts exact opponent/date entries for games such as Pathway Academy and Tahoka. Read the Where field on the current fixture, rather than using the general district address at 601 W. Poplar as a confirmed stadium entrance. The district's athletics honors summary does not specify a championship level for each count; don't expand it into a state-title claim."
   }
 } as const;

@@ -8,4 +8,4 @@ The Wildcats' high school is at 1230 W. Waylon Jennings Boulevard. Use the athle
 
 - [Campus](https://lhs.lfdisd.org/)
 - [District athletics or visitor source](https://www.lfdisd.org/athletics)
-- [UIL football](https://realignment.uiltexas.org/alignments/2026/3AD2FB2026.pdf)
+- [UIL football](https://www.uiltexas.org/files/alignments/3AD2FB_Rvsd3-31.pdf)

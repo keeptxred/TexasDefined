@@ -8,4 +8,4 @@ The Bumblebees are listed by UIL as Little River Academy. The district calls the
 
 - [Campus](https://www.academyisd.net/parents-community/parents-community-a-z/campus-information-and-times)
 - [District athletics or visitor source](https://www.academyisd.net/athletics/athletics-a-z-page/tickets)
-- [Current UIL football](https://www.uiltexas.org/files/alignments/3ad1fb.pdf)
+- [Current UIL football](https://www.uiltexas.org/files/alignments/3AD1FB_Rvsd11-4.pdf)
