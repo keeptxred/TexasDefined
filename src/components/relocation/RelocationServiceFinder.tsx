@@ -143,7 +143,7 @@ export function RelocationServiceFinder({ kind }: { kind: RelocationFinderKind }
         <div className="space-y-5 text-sm leading-7 text-muted-foreground">
           <p>Find the electric delivery utility first. It operates the local wires; where retail choice exists, a separate retail electricity provider sells the plan. Water and sewer may be served by different providers. A city or ZIP match alone cannot identify any of these providers.</p>
           <div className="overflow-x-auto border border-border">
-            <table className="w-full min-w-[34rem] text-left text-sm">
+            <table className="w-full text-left text-sm" style={{ minWidth: "34rem" }}>
               <caption className="px-4 py-3 text-left text-xs font-semibold">Official Texas service-area resources</caption>
               <thead className="border-y border-border bg-muted/40"><tr><th scope="col" className="px-4 py-3">Need</th><th scope="col" className="px-4 py-3">Start with</th><th scope="col" className="px-4 py-3">Confirm</th></tr></thead>
               <tbody className="divide-y divide-border">
