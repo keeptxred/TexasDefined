@@ -421,5 +421,44 @@ export const BATCH042_CAMPUS_COUNTY_EVIDENCE = [
     "address": "24945 EASTON RAMSEY WAY",
     "nces": "482658022836",
     "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=482658022836"
+  },
+  {
+    "slug": "riesel",
+    "county": "mclennan",
+    "address": "600 E FREDERICK ST",
+    "nces": "483711004171",
+    "source": "https://rptsvr1.tea.texas.gov/cgi/sas/broker?_debug=0&_program=perfrept.perfmast.sas&_service=marykay&ccyy=2025&dest=P&id=161912001&lev=C&prgopt=reports%2Fsrc%2Fsrc.sas",
+    "addressSource": "https://www.rieselisd.org/contact"
+  },
+  {
+    "slug": "rio-grande-city",
+    "county": "starr",
+    "address": "5726 N FM 755",
+    "nces": "483714004179",
+    "source": "https://rptsvr1.tea.texas.gov/cgi/sas/broker?_debug=0&_program=perfrept.perfmast.sas&_service=marykay&ccyy=2025&id=214901001&lev=C&prgopt=reports%2Facct%2Fcomparison_group.sas",
+    "addressSource": "https://rgchs.myrgcgisd.org/"
+  },
+  {
+    "slug": "rio-grande-city-grulla",
+    "county": "starr",
+    "address": "6884 E HWY 83",
+    "nces": "483714012124",
+    "source": "https://rptsvr1.tea.texas.gov/cgi/sas/broker?_debug=0&_program=perfrept.perfmast.sas&_service=marykay&ccyy=2026&dds_report=D6&id=214901003&lev=C&prgopt=reports%2Facct%2Fsummary.sas",
+    "addressSource": "https://ghs.myrgcgisd.org/"
+  },
+  {
+    "slug": "rio-hondo",
+    "county": "cameron",
+    "address": "22547 STATE HWY 345",
+    "nces": "483717004184",
+    "source": "https://rptsvr1.tea.texas.gov/cgi/sas/broker?_debug=0&_program=perfrept.perfmast.sas&_service=marykay&ccyy=2026&dds_report=D8&id=031911001&lev=C&prgopt=reports%2Facct%2Fca.sas",
+    "addressSource": "https://www.riohondoisd.net/page/athletics"
+  },
+  {
+    "slug": "rio-vista",
+    "county": "johnson",
+    "address": "100 EAGLE DR",
+    "nces": "483720004187",
+    "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=483720004187&Miles=20&SchoolPageNum=2&Search=1&Zip=76050"
   }
 ] as const;
