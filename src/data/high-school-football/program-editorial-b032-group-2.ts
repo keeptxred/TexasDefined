@@ -6,7 +6,7 @@ export const FOOTBALL_PROGRAM_EDITORIAL_B032_GROUP_2 = {
     "slug": "los-fresnos",
     "intro": "Los Fresnos Falcons football: 6A District 32, official sources and game-day context.",
     "seo": {
-      "title": "Los Fresnos Falcons Football | Texas Defined",
+      "title": "Los Fresnos Falcons Football",
       "description": "Los Fresnos CISD’s facilities directory separates Leo Aguilar Memorial Stadium from the high-school campus complex. The district has held varsity home football at the memorial stadium while the campus facilities may also appear on sub-varsity listings."
     },
     "schedule": {
@@ -83,7 +83,7 @@ export const FOOTBALL_PROGRAM_EDITORIAL_B032_GROUP_2 = {
     "slug": "louise",
     "intro": "Louise Hornets football: 2A Division II District 15, official sources and game-day context.",
     "seo": {
-      "title": "Louise Hornets Football | Texas Defined",
+      "title": "Louise Hornets Football",
       "description": "Louise ISD has a stand-alone varsity football page, separate from its all-sports list. Its published example of a September cancellation shows why downloading the preseason schedule alone can leave a fan with an outdated plan."
     },
     "schedule": {
@@ -97,7 +97,7 @@ export const FOOTBALL_PROGRAM_EDITORIAL_B032_GROUP_2 = {
       "The district says late changes are generally posted through SportsYou first and later copied to the district schedule and calendar. Use the public district page or contact the district if the latest game status is unclear.",
       "The calendar names Hornet Stadium on a dated Yorktown senior-night listing. That proves the district uses the name, not that every Hornets fixture is at that site.",
       "The Charlotte trip and the Yorktown senior-night entry also demonstrate why both the date and the location belong in a reader’s plan. The district calendar uses an explicit away marker for Charlotte and names Hornet Stadium on the Yorktown entry. Neither example establishes a fixed location for another game, even when it has the same start time.",
-      "The district’s all-sports schedule gives a clear hierarchy for checking freshness. Start on the dedicated varsity football page, check the general schedules and scores notice for cancellations, and use district confirmation if those channels disagree. Its previous Hull-Daisetta cancellation is a dated example of why an opponent that appears on a printed slate may not come to town."
+      "The district’s all-sports schedule gives a clear hierarchy for checking freshness. Start on the dedicated varsity football page, check the general schedules and scores notice for cancellations, and use district confirmation if those channels disagree. Its previous Hull-Daisetta cancellation is a dated example of why an opponent that appears on a printed slate may not come to town. A first-party cancellation note is also more specific than a blank result in a schedule widget."
     ],
     "milestones": [
       {
@@ -153,7 +153,7 @@ export const FOOTBALL_PROGRAM_EDITORIAL_B032_GROUP_2 = {
     "slug": "lovelady",
     "intro": "Lovelady Lions football: 2A Division I District 14, official sources and game-day context.",
     "seo": {
-      "title": "Lovelady Lions Football | Texas Defined",
+      "title": "Lovelady Lions Football",
       "description": "The Lovelady district’s materials refer to a combined junior-high and high-school campus. When looking for Lions football, confirm the varsity level explicitly rather than interpreting all school athletics as varsity."
     },
     "schedule": {
@@ -167,7 +167,7 @@ export const FOOTBALL_PROGRAM_EDITORIAL_B032_GROUP_2 = {
       "UIL places Lovelady in 2A Division I District 14 for 2026–28. That resolves its football assignment without borrowing a division or game venue from a non-football program.",
       "The official district material verified here does not provide a stable varsity fixture link. Start with Lovelady ISD for the game listing or confirmation; this guide does not adopt a venue or score solely from an outside directory.",
       "The Houston County record is an important search filter because there is also a school listed under the name Lovelady in Collin County. The relevant Lions are the Lovelady ISD school in the TEA campus archive. A school lookup result with a similar name is not a replacement for the district identity when reconciling football records.",
-      "The best currently supported reading path separates the Lions’ league assignment from fixture details. UIL can establish the program’s classification; the district site can confirm what it is offering to parents and students. If neither provides a stadium and kickoff for the chosen date, treat those details as unresolved rather than publishing a stale venue copied from a third party."
+      "The best currently supported reading path separates the Lions’ league assignment from fixture details. UIL can establish the program’s classification; the district site can confirm what it is offering to parents and students. If neither provides a stadium and kickoff for the chosen date, treat those details as unresolved rather than publishing a stale venue copied from a third party. The school handbook is a participation and campus source, not a promise that a particular football fixture is still on."
     ],
     "milestones": [
       {
@@ -223,7 +223,7 @@ export const FOOTBALL_PROGRAM_EDITORIAL_B032_GROUP_2 = {
     "slug": "lubbock",
     "intro": "Lubbock High Westerners football: 5A Division I District 2, official sources and game-day context.",
     "seo": {
-      "title": "Lubbock High Westerners Football | Texas Defined",
+      "title": "Lubbock High Westerners Football",
       "description": "Lubbock High School is the Westerners, not a label for every team in Lubbock ISD or every team with a Lubbock mailing address. The district’s Westerners athletics directory is the school-specific starting point."
     },
     "schedule": {
@@ -237,7 +237,7 @@ export const FOOTBALL_PROGRAM_EDITORIAL_B032_GROUP_2 = {
       "Lubbock High’s maps page distinguishes Lowrey Field from the school. The district also documents a Westerners home game there and lists the facility as PlainsCapital Park; treat those as paired names only if the actual fixture calls for that site.",
       "UIL puts Lubbock High and Monterey in 5A Division I District 2. Coronado appears on the Division II list, and Lubbock Christian is a private-school program outside UIL alignment.",
       "Lubbock High’s own directions page is a useful test of a map result. It distinguishes the school from Lowrey Field. The district’s facility page then names four schools sharing the varsity home site, so there is no safe shortcut from the stadium name to a particular school ticket. Read Westerners and the opponent together before selecting a listing.",
-      "Monterey’s school history describes how the two schools established the Silver Spurs trophy for their varsity game after Monterey opened in 1955. That context explains why a shared stadium and district does not make the Westerners and Plainsmen interchangeable. Use the current UIL packet, not the historic rivalry story, to identify other schools in their active football grouping."
+      "Monterey’s school history describes how the two schools established the Silver Spurs trophy for their varsity game after Monterey opened in 1955. That context explains why a shared stadium and district does not make the Westerners and Plainsmen interchangeable. Use the current UIL packet, not the historic rivalry story, to identify other schools in their active football grouping. The district’s varsity ticket shortcut likewise serves multiple schools, not just Lubbock High."
     ],
     "milestones": [
       {
@@ -300,7 +300,7 @@ export const FOOTBALL_PROGRAM_EDITORIAL_B032_GROUP_2 = {
     "slug": "lubbock-christian",
     "intro": "Lubbock Christian Eagles football: TAPPS school, official sources and game-day context.",
     "seo": {
-      "title": "Lubbock Christian Eagles Football | Texas Defined",
+      "title": "Lubbock Christian Eagles Football",
       "description": "Lubbock Christian School says it is a Texas Association of Private and Parochial Schools member. Its Eagles should not be folded into UIL standings alongside the Westerners or compared as if the two are in the same association."
     },
     "schedule": {
