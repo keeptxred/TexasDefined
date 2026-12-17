@@ -292,7 +292,10 @@ export const BATCH035_CAMPUS_COUNTY_EVIDENCE = [
     "county": "hidalgo",
     "address": "1802 W 18TH ST",
     "nces": "483104003496",
-    "source": "https://nces.ed.gov/opengis/rest/services/K12_School_Locations/EDGE_GEOCODE_PUBLICSCH_2425/MapServer/0/88718?f=pjson"
+    "source": "https://nces.ed.gov/opengis/rest/services/K12_School_Locations/EDGE_GEOCODE_PUBLICSCH_2425/MapServer/0/88718?f=pjson",
+    "schoolContactAddress": "1802 Cleo Dawson",
+    "schoolContactSource": "https://mhs.mcisd.net/",
+    "notice": "District and Hidalgo County give 1802 Cleo Dawson, while the NCES address for the same school is 1802 W 18th Street. Campus identity only."
   },
   {
     "slug": "mission-sharyland",
