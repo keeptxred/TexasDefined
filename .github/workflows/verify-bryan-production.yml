@@ -45,7 +45,8 @@ jobs:
               import {readFileSync,appendFileSync} from "node:fs";
               const p=JSON.parse(readFileSync(".artifacts/bryan-plan/production-change-plan.json","utf8"));
               if(!Array.isArray(p.changedFiles))throw Error("Missing deployment change scope");
-              const relevant=p.changedFiles.some(f=>/bryan|brazos|city-authority|EntityDepthSections|CountyGuideSections|thc-historic-landmarks|texas-event-records|christmas-community-2026|knowledge-graph\/relationships|\$kind\.\$slug|destination\.\$slug/.test(f));
+              const a11yComponents=new Set(["src/components/editorial/DestinationCard.tsx","src/components/editorial/TexasEventCarousel.tsx"]);
+              const relevant=p.changedFiles.some(f=>a11yComponents.has(f)||/bryan|brazos|city-authority|EntityDepthSections|CountyGuideSections|thc-historic-landmarks|texas-event-records|christmas-community-2026|knowledge-graph\/relationships|\$kind\.\$slug|destination\.\$slug/.test(f));
               appendFileSync(process.env.GITHUB_OUTPUT,"run="+relevant+"\n");
             '
           fi
