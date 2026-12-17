@@ -116,7 +116,7 @@ for (const { name, viewport, mobile } of cases) {
       assert.ok((await page.evaluate(() => document.documentElement.scrollWidth)) <= viewport.width + 8, name + "/" + t.type + ": overflow");
       await Promise.all([
         page.waitForURL(origin + "/fishing/access", { waitUntil: "commit", timeout: 30000 }),
-        page.getByRole("link", { name: "Clear" }).click(),
+        page.getByRole("link", { name: "Clear", exact: true }).click(),
       ]);
     }
     assert.deepEqual(jsErrors, [], name + ": uncaught JavaScript exceptions");
