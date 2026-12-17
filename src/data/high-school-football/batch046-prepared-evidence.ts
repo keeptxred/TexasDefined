@@ -511,5 +511,45 @@ export const BATCH046_CAMPUS_COUNTY_EVIDENCE = [
     "nces": "483999004534",
     "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=483999004534",
     "addressSource": "https://khs.sheldonisd.com/our-school"
+  },
+  {
+    "slug": "shepherd",
+    "county": "san-jacinto",
+    "address": "1 Pirate Ln, Shepherd, TX 77371",
+    "nces": "484002004541",
+    "source": "https://rptsvr1.tea.texas.gov/cgi/sas/broker?_debug=0&_program=perfrept.perfmast.sas&_service=marykay&ccyy=2026&id=204904001&lev=C&prgopt=reports%2Facct%2Fsummary.sas",
+    "addressSource": "https://shs.shepherdisd.net/"
+  },
+  {
+    "slug": "sherman",
+    "county": "grayson",
+    "address": "2907 W Travis St, Sherman, TX 75092",
+    "nces": "484008004550",
+    "source": "https://nces.ed.gov/ccd/schoolsearch/school_list.asp?ID=484008013943&Miles=10&SchoolPageNum=1&Search=1&Zip=75090",
+    "addressSource": "https://shs.shermanisd.net/about/contact-us"
+  },
+  {
+    "slug": "shiner",
+    "county": "lavaca",
+    "address": "510 County Rd 348, Shiner, TX 77984",
+    "nces": "484011004554",
+    "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=484011004554&Miles=20&Search=1&Zip=77964",
+    "addressSource": "https://www.shinerisd.net/about-shiner-isd"
+  },
+  {
+    "slug": "sidney",
+    "county": "comanche",
+    "address": "4100 Hwy 1689, Sidney, TX 76474",
+    "nces": "484017004556",
+    "source": "https://nces.ed.gov/ccd/districtsearch/district_detail.asp?ID2=4840170&details=1",
+    "addressSource": "https://www.sidney.esc14.net/page/Contact"
+  },
+  {
+    "slug": "sierra-blanca",
+    "county": "hudspeth",
+    "address": "500 Sierra Blanca Ave, Sierra Blanca, TX 79851",
+    "nces": "484020004558",
+    "source": "https://www.tdlr.texas.gov/TABS/Search/Print/TABS2025024532",
+    "addressSource": "https://www.sierrablancaisd.net/"
   }
 ] as const;

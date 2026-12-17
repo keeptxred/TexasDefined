@@ -8,7 +8,8 @@ import {BATCH046_CAMPUS_IDENTITY_CANDIDATES as identities} from '../../src/data/
 import {BATCH046_AUTHORITY_SECOND_FIVE} from '../../src/data/high-school-football/batch046-authority-second-five.ts';
 import {BATCH046_AUTHORITY_THIRD_FIVE} from '../../src/data/high-school-football/batch046-authority-third-five.ts';
 import {BATCH046_AUTHORITY_FOURTH_FIVE} from '../../src/data/high-school-football/batch046-authority-fourth-five.ts';
-const groups=[BATCH046_AUTHORITY_FIRST_FIVE, BATCH046_AUTHORITY_SECOND_FIVE, BATCH046_AUTHORITY_THIRD_FIVE, BATCH046_AUTHORITY_FOURTH_FIVE];
+import {BATCH046_AUTHORITY_FIFTH_FIVE} from '../../src/data/high-school-football/batch046-authority-fifth-five.ts';
+const groups=[BATCH046_AUTHORITY_FIRST_FIVE, BATCH046_AUTHORITY_SECOND_FIVE, BATCH046_AUTHORITY_THIRD_FIVE, BATCH046_AUTHORITY_FOURTH_FIVE, BATCH046_AUTHORITY_FIFTH_FIVE];
 const actual=Object.values(Object.assign({},...groups));
 const reg=JSON.parse(fs.readFileSync(new URL('../../docs/football-authority/REGISTRY.json',import.meta.url),'utf8'));
 test('B046 exact 25 prior-unreviewed canonicals and physical campus county evidence',()=>{
@@ -72,3 +73,5 @@ test('B046 Schertz public and private campuses are distinct and school-wide TAPP
 test('B046 Texas Seymour game is official and Seguin Matadors are the Guadalupe campus',()=>{const s=actual.find(x=>x.slug==='seymour');assert.ok(s.milestones.some(m=>m.date==='2026-10-16'&&m.sourceUrl.includes('uiltexas.org/football/state-team-mp')));assert.match(county.find(x=>x.slug===s.slug).address,/500 Stadium/);assert.equal(county.find(x=>x.slug==='seguin').county,'guadalupe');assert.ok(actual.find(x=>x.slug==='seguin').name.endsWith('Matadors'));});
 
 test('B046 Shamrock enrollment band never replaces current football placement and King playoff division is not a district value',()=>{const s=actual.find(x=>x.slug==='shamrock');assert.deepEqual([s.classification,s.division,s.district],['2A',2,5]);assert.ok(s.milestones.some(m=>m.sourceUrl.includes('26-28_Rank')));const k=actual.find(x=>x.slug==='sheldon-king');assert.deepEqual([k.classification,k.division,k.district],['6A',null,17]);assert.ok(k.overview.some(p=>p.includes('scheduled December 18 title fixture')));});
+
+test('B046 complete exact 25 with positive current varsity at both last six-man schools',()=>{assert.equal(actual.length,25);assert.equal(identities.length,25);assert.equal(county.length,25);assert.deepEqual(actual.map(x=>x.slug),roster.map(x=>x.slug));for(const slug of ['sidney','sierra-blanca']){const x=actual.find(x=>x.slug===slug);assert.equal(x.format,'6-Man');assert.ok(x.milestones.some(m=>m.sourceUrl.includes(slug==='sidney'?'sidney.esc14.net/upload':'sierrablancaisd.net/administration/calendaraa')));}assert.deepEqual(actual.filter(x=>x.verifiedFootballAssociation?.name==='TAPPS').map(x=>x.slug),['schertz-john-paul-ii']);});

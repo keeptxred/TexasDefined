@@ -158,5 +158,45 @@ export const BATCH046_CAMPUS_IDENTITY_CANDIDATES = [
     "identitySource": "https://khs.sheldonisd.com/our-school",
     "mascot": "Panthers",
     "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "shepherd",
+    "campusId": "484002004541",
+    "schoolName": "Shepherd High School",
+    "identitySource": "https://www.shepherdisd.net/page/shs-athletics",
+    "mascot": "Pirates",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "sherman",
+    "campusId": "484008004550",
+    "schoolName": "Sherman High School",
+    "identitySource": "https://www.shermanisd.net/athletics/stadium-guidelines/tommy-hudspeth-athletic-complex",
+    "mascot": "Bearcats",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "shiner",
+    "campusId": "484011004554",
+    "schoolName": "Shiner High School",
+    "identitySource": "https://www.shinerisd.net/about-shiner-isd",
+    "mascot": "Comanches",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "sidney",
+    "campusId": "484017004556",
+    "schoolName": "Sidney School",
+    "identitySource": "https://www.sidney.esc14.net/page/Athletics_old",
+    "mascot": "Eagles",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "sierra-blanca",
+    "campusId": "484020004558",
+    "schoolName": "Sierra Blanca School",
+    "identitySource": "https://www.sierrablancaisd.net/athletics/football",
+    "mascot": "Vaqueros",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
   }
 ] as const;
