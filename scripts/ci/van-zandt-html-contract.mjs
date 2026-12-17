@@ -4,6 +4,8 @@ export function verifyVanZandtCountyHtml(html, origin = 'https://texasdefined.co
   const visible = html
     .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, ' ')
     .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, ' ')
+    // React SSR separators are invisible and do not add a word boundary.
+    .replace(/<!--[\s\S]*?-->/g, '')
     .replace(/<[^>]*>/g, ' ')
     .replace(/&nbsp;|&#160;/gi, ' ')
     .replace(/&amp;/gi, '&')

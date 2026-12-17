@@ -36,3 +36,14 @@ test('missing Salt Palace reference and missing publication-specific date fail',
   assert.throws(() => verifyVanZandtCountyHtml(fixture().replace('grandsalinesaltpalace.com/', 'example.invalid/')), /grandsalinesaltpalace/);
   assert.throws(() => verifyVanZandtCountyHtml(fixture().replace('Guide updated October 26, 2026', 'Guide updated without date')), /Guide updated/);
 });
+
+test('SSR comments do not split inline text or manufacture word boundaries', () => {
+  const base = fixture();
+  const ssr = base.replace('Historical background:', 'Historical<!-- --> background<!-- -->:')
+    .replace(' Salt Palace Museum', '<!-- outer\ncomment --> Salt Palace Museum');
+  assert.deepEqual(verifyVanZandtCountyHtml(ssr), verifyVanZandtCountyHtml(base));
+  assert.throws(() => verifyVanZandtCountyHtml(base.replace('Historical background:', 'Historical<!-- -->background:')), /Historical background/);
+  for (const tag of ['script', 'style']) {
+    assert.throws(() => verifyVanZandtCountyHtml(base.replace('Historical background:', `<${tag}>Historical background<!-- -->:</${tag}>`)), /Historical background/);
+  }
+});
