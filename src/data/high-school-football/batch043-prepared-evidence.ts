@@ -353,6 +353,14 @@ export const BATCH043_SOURCE_ROSTER = [
 ] as const;
 export const BATCH043_CAMPUS_COUNTY_EVIDENCE = [
   {
+    "slug": "rocksprings",
+    "county": "edwards",
+    "address": "201 N HWY 377",
+    "nces": "480000304219",
+    "source": "https://rptsvr1.tea.texas.gov/cgi/sas/broker?_debug=0&_program=perfrept.perfmast.sas&_service=marykay&ccyy=2025&id=069901001&lev=C&prgopt=reports%2Facct%2Fsummary.sas",
+    "addressSource": "https://rockspringsisd.net/"
+  },
+  {
     "slug": "rockwall",
     "county": "rockwall",
     "address": "901 YELLOWJACKET LN",
@@ -365,5 +373,22 @@ export const BATCH043_CAMPUS_COUNTY_EVIDENCE = [
     "address": "801 LAURENCE DR",
     "nces": "483765011000",
     "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=483765011000"
+  },
+  {
+    "slug": "rogers",
+    "county": "bell",
+    "address": "210 ALVIN AILEY",
+    "nces": "483771004225",
+    "source": "https://rptsvr1.tea.texas.gov/cgi/sas/broker?_debug=0&_program=perfrept.perfmast.sas&_service=marykay&ccyy=2026&dds_report=D1&id=014907001&lev=C&prgopt=reports%2Facct%2Fca.sas",
+    "addressSource": "https://txschools.gov/?id=014907001&view=school",
+    "note": "School-level state directory is distinct from general district postal/contact address 1 Eagle Drive."
+  },
+  {
+    "slug": "roma",
+    "county": "starr",
+    "address": "2021 N US HWY 83",
+    "nces": "483774004228",
+    "source": "https://rptsvr1.tea.texas.gov/cgi/sas/broker?_debug=0&_program=perfrept.perfmast.sas&_service=marykay&ccyy=2026&id=214903001&lev=C&prgopt=reports%2Facct%2Fsummary.sas",
+    "addressSource": "https://www.romaisd.com/campus-directory"
   }
 ] as const;
