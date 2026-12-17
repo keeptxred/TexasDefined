@@ -30,11 +30,16 @@ export async function readCountySource<T>(
 }
 
 /** Coalesce in-flight requests but never retain a rejected source indefinitely. */
-export function retryableCountySource<T>(label: string, read: () => Promise<T>) {
+export function retryableCountySource<T>(label: string, read: () => Promise<T>, now = Date.now) {
   let pending: Promise<T> | undefined;
+  let retryAfter = 0;
   return () => {
-    pending ??= Promise.resolve().then(read).catch(error => {
+    if (retryAfter && now() >= retryAfter) {
       pending = undefined;
+      retryAfter = 0;
+    }
+    pending ??= Promise.resolve().then(read).catch(error => {
+      retryAfter = now() + 30_000;
       const reason = error instanceof Error && /^(?:HTTP \d{3}|County authority source deadline exceeded|No county records returned)$/.test(error.message)
         ? error.message : 'source transport or format failure';
       console.warn(`County profile optional source unavailable (${label}): ${reason}; retaining verified fallbacks only`);
