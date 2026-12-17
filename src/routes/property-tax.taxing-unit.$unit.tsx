@@ -28,6 +28,10 @@ export const Route = createFileRoute('/property-tax/taxing-unit/$unit')({
     if (!loaderData) return {};
     const { latest, history, isdEvidence, westWhartonHospitalDistrict, cohortEvidence } = loaderData;
     const cohortLatest = cohortEvidence?.rows.at(-1);
+    const sameYearState = cohortLatest ? history.find(record => record.year === cohortLatest.year) : null;
+    const cohortNeedsReconciliation = cohortLatest && (latest.year > cohortLatest.year
+      || (sameYearState && !sameYearState.rateUnavailable && sameYearState.totalRate != null
+        && Math.abs(sameYearState.totalRate - cohortLatest.totalRate) >= 0.0000001));
     const canonicalPath = `/property-tax/taxing-unit/${latest.slug}`;
     const hasEsd3Adoption = latest.slug === austinEsd3Sources.unitSlug;
     const wharton2025 = history.find((row) => row.year === 2025);
@@ -45,7 +49,7 @@ export const Route = createFileRoute('/property-tax/taxing-unit/$unit')({
       : hasEsd3Adoption
       ? `${latest.name}: locally adopted ${latestAustinEsd3Adopted.year} rate ${latestAustinEsd3Adopted.totalRate.toFixed(6)} per $100, signed district resolution, parcel-verification steps, and separately labeled Comptroller history through ${latest.year}.`
       : cohortEvidence && cohortLatest
-      ? `${latest.name} tax year ${cohortLatest.year}: independently sourced local rate ${cohortLatest.totalRate.toFixed(6)} per $100, rate-only examples, local parcel verification, and separately labeled statewide history.`
+      ? `${latest.name} tax year ${cohortLatest.year}: independently sourced local rate ${cohortLatest.totalRate.toFixed(6)} per $100, ${cohortNeedsReconciliation ? 'source reconciliation' : 'rate-only examples'}, local parcel verification, and separately labeled statewide history.`
       : showSchoolAdoption
         ? `${latest.name}: locally adopted ${isdEvidence!.officialYear} school tax rate ${verifiedSchoolAdoption!.totalRate.toFixed(6)} per $100 from Hood CAD, M&O/I&S details, homeowner examples, homestead exemptions, and separately labeled Comptroller history through ${latest.year}.`
         : `${latest.name} property-tax rate history through ${latest.year}, distinguishing finalized statewide figures from separately verified local records, missing reports and documented source conflicts. M&O and I&S components are shown only when reported.`;

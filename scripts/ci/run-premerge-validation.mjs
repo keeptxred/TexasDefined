@@ -159,6 +159,7 @@ const prebuildChecks = [
   ['PROPERTY-TAX/AUTHORITY', 'Validate scoped 25-unit adopted local-rate cohort, source conflicts and calculator isolation', 'node', ['scripts/data/validate-tax-unit-authority-cohort.mjs']],
   ['PROPERTY-TAX/AUTHORITY', 'Detect local adopted-rate source drift without automated data substitution', 'python3', ['scripts/data/monitor-tax-unit-authority-cohort.py', '--self-test']],
   ['PROPERTY-TAX/AUTHORITY', 'Syntax-check bounded 25-unit canonical and Worker SSR acceptance', 'node', ['--check', 'scripts/ci/verify-tax-unit-authority-cohort-production.mjs']],
+  ['PROPERTY-TAX/AUTHORITY', 'Render all 25 source-backed local authority sections and enforce conflict/staleness withholding', 'node', ['scripts/data/validate-tax-unit-authority-render.mjs']],
   ['SEO/ASSET-CACHE', 'Keep property-tax and football SSR HTML fresh across hashed asset deployments', 'node', ['--experimental-strip-types', '--test', 'src/lib/hashed-asset-document-cache-policy.test.ts']],
   ['DEPLOY/ASSETS', 'Prevent current and cross-release JS/CSS false-positive acceptance', 'node', ['--test', 'scripts/ci/verify-referenced-assets-production.test.mjs', 'scripts/ci/verify-active-worker-asset-bridge.test.mjs']],
   ['CI/DEPLOYMENT', 'Keep financial production page retries bounded and fail-closed', 'node', ['--test', 'scripts/ci/fetch-financial-production-html.test.mjs']],
