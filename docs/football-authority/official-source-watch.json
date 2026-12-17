@@ -319,6 +319,10 @@
       "www.kleincainathletics.com",
       "www.kleinforestathletics.com",
       "www.kleinisd.net",
+      "www.kleinoakathletics.com",
+      "www.knippaisd.net",
+      "www.kopperlisd.org",
+      "www.kountzeisd.org",
       "www.lantana.hcasaints.org",
       "www.leonisd.net",
       "www.navarroisd.us",
@@ -2686,6 +2690,41 @@
     {
       "slug": "klein-forest",
       "url": "https://www.kleinforestathletics.com/sport/football/boys/?tab=schedule",
+      "reviewAfter": "2027-03-17",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "klein-oak",
+      "url": "https://www.kleinoakathletics.com/sport/football/boys/?tab=schedule",
+      "reviewAfter": "2027-03-17",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "knippa",
+      "url": "https://www.knippaisd.net/Home/athletics/football",
+      "reviewAfter": "2027-03-17",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "knox-city",
+      "url": "https://sites.google.com/knoxcityschools.net/kchounds/home",
+      "reviewAfter": "2027-03-17",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "kopperl",
+      "url": "https://www.kopperlisd.org/football",
+      "reviewAfter": "2027-03-17",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "kountze",
+      "url": "https://www.kountzeisd.org/117252",
       "reviewAfter": "2027-03-17",
       "contentFingerprint": null,
       "lastObservedAt": null

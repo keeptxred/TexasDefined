@@ -14,6 +14,11 @@ export type VerifiedFootballSchoolIdentity = {
 // Verify identities classification-first (6A, then 5A through 1A); the original user-supplied seed list
 // must never control profile availability, public order, or enrichment priority.
 export const VERIFIED_FOOTBALL_SCHOOL_IDENTITIES: readonly VerifiedFootballSchoolIdentity[] = [
+  { slug: 'klein-oak', mascot: 'Panthers', sourceUrl: 'https://kleinoak.kleinisd.net/page/about-us', sourceLabel: 'Official school or district', verifiedAt: '2026-12-17' },
+  { slug: 'knippa', mascot: 'Rockcrushers', sourceUrl: 'https://www.knippaisd.net/about-us', sourceLabel: 'Official school or district', verifiedAt: '2026-12-17' },
+  { slug: 'knox-city', mascot: 'Greyhounds', sourceUrl: 'https://www.knoxcityschools.net/vnews/display.v/SEC/Administration', sourceLabel: 'Official school or district', verifiedAt: '2026-12-17' },
+  { slug: 'kopperl', mascot: 'Eagles', sourceUrl: 'https://kopperlisd.org/campus-map', sourceLabel: 'Official school or district', verifiedAt: '2026-12-17' },
+  { slug: 'kountze', mascot: 'Lions', sourceUrl: 'https://www.kountzeisd.org/khs', sourceLabel: 'Official school or district', verifiedAt: '2026-12-17' },
   { slug: 'kirbyville', mascot: 'Wildcats', sourceUrl: 'https://hs.kirbyvillecisd.org/', sourceLabel: 'Official school identity', verifiedAt: '2026-12-17' },
   { slug: 'klein', mascot: 'Bearkats', sourceUrl: 'https://kleinhs.kleinisd.net/', sourceLabel: 'Official school identity', verifiedAt: '2026-12-17' },
   { slug: 'klein-cain', mascot: 'Hurricanes', sourceUrl: 'https://kleincain.kleinisd.net/', sourceLabel: 'Official school identity', verifiedAt: '2026-12-17' },
