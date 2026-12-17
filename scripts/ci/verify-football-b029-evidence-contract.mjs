@@ -1,8 +1,25 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {certifiedBatch028,isBatch029Assigned} from './football-b028-source-state.mjs';
+import {certifiedBatch028,isBatch029Assigned,batch029AssignmentView,certifiedBatch029} from './football-b028-source-state.mjs';
 const read=p=>readFileSync(new URL('../../'+p,import.meta.url),'utf8');
-const reg=JSON.parse(read('docs/football-authority/REGISTRY.json'));
+const actual=JSON.parse(read('docs/football-authority/REGISTRY.json'));
+const graduated=certifiedBatch029(actual);
+if(actual.batch.state==='VERIFIED_BATCH_029_COMPLETE'){
+ assert.ok(graduated,'Graduation requires exact immutable original and audit evidence');
+ const p=JSON.parse(read('scripts/ci/football-b029-audit-pins.json'));
+ const e=actual.batch.technicalAcceptance;
+ assert.deepEqual(p,{sha256:e.artifactSha256,sourceSha:e.productionDeploymentGitSha,worker:e.closingWorkerVersion,chromeRun:e.chromeRunId,artifactId:e.chromeArtifactId,ledgerId:e.githubWorkerLedgerDeploymentId,deploymentRun:e.productionDeploymentRunId,deploymentAttempt:e.productionDeploymentRunAttempt});
+ for(const mutate of [
+  r=>{r.batch.slugs.reverse()},r=>{r.completedBatches.pop()},r=>{r.counts.VERIFIED=704},r=>{r.batch.technicalAcceptance.productionDeploymentRunAttempt=2},
+  r=>{r.batch.technicalAcceptance.independentPngDecodes=74},r=>{r.batch.technicalAcceptance.googleSitemapEligible=17},
+  r=>{r.batch.technicalAcceptance.independentArtifactAuditArtifactSha256='0'.repeat(64)},
+  r=>{r.schoolRecords.find(x=>x.batch===29).actualProductionVerified=false},
+  r=>{r.schoolRecords.find(x=>x.batch===29).schoolPhotoReuseRightsAccepted=true},
+  r=>{r.schoolRecords.find(x=>x.batch===29).editorialHumanSignoff=true},
+  r=>{r.schoolRecords.find(x=>x.batch===29).manualAccessibilityAccepted=true}
+ ]){const forged=structuredClone(actual);mutate(forged);assert.equal(certifiedBatch029(forged),false);}
+}
+const reg=batch029AssignmentView(actual);
 assert.ok(isBatch029Assigned(reg)&&certifiedBatch028(reg));
 assert.equal(reg.counts.VERIFIED,680);
 assert.equal(reg.counts.IMPLEMENTED,0);
@@ -29,4 +46,4 @@ assert.equal(new Set(questions).size,150);
 assert.equal(new Set(titles).size,25);
 const manifest=JSON.parse(read('src/data/high-school-football/google-index-eligibility.generated.json'));
 const eligible=rows.filter(x=>manifest.teamIndexableSlugs.includes(x));
-console.log(JSON.stringify({sourceOnly:true,historicalVerified:680,exactGuides:25,googleEligibleDelivery:eligible.length,stagedDelivery:25-eligible.length,requiresRealProtectedChrome:true,graduated:false}));
+console.log(JSON.stringify({sourceOnly:!graduated,historicalVerified:680,exactGuides:25,googleEligibleDelivery:eligible.length,stagedDelivery:25-eligible.length,requiresRealProtectedChrome:true,graduated}));
