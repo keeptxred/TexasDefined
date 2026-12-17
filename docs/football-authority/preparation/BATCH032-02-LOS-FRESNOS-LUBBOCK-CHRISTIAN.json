@@ -1,0 +1,155 @@
+{
+  "productionVerified": false,
+  "programs": [
+    {
+      "slug": "los-fresnos",
+      "name": "Los Fresnos Falcons",
+      "primary": "https://athletics.lfcisd.net/apps/pages/index.jsp?pREC_ID=1967686&type=d&uREC_ID=1797460",
+      "context": "https://athletics.lfcisd.net/apps/pages/index.jsp?pREC_ID=1958674&type=d&uREC_ID=1783003",
+      "campusEvidence": "https://athletics.lfcisd.net/apps/pages/index.jsp?pREC_ID=2078378&type=d&uREC_ID=1796821",
+      "alignment": {
+        "association": "UIL",
+        "classification": "6A",
+        "division": null,
+        "district": 32,
+        "format": "11-Man",
+        "source": "https://realignment.uiltexas.org/alignments/2026/6ABBFB2026.pdf"
+      },
+      "overview": [
+        "Los Fresnos CISD’s facilities directory separates Leo Aguilar Memorial Stadium from the high-school campus complex. The district has held varsity home football at the memorial stadium while the campus facilities may also appear on sub-varsity listings.",
+        "The district says the Falcons began playing six-man in 1930 and continued in that format until 1948. That is the program’s account of its early history; the current UIL filing is 6A District 32 and must not inherit the old game format.",
+        "The Leon­ardo Aguilar namesake account identifies him as a fullback on the 1970 Falcons. The stadium and team listings are useful for different purposes: choose the game by team, then use the specific venue entry."
+      ],
+      "faq": [
+        {
+          "question": "Which Los Fresnos facility should varsity fans look for?",
+          "answer": "The district’s varsity home material names Leo Aguilar Memorial Stadium. Confirm the fixture there before using its venue directions."
+        },
+        {
+          "question": "Did the Falcons always play 11-player football?",
+          "answer": "No. The school district documents an early six-man period beginning in 1930, distinct from the Falcons’ current UIL 6A assignment."
+        }
+      ]
+    },
+    {
+      "slug": "louise",
+      "name": "Louise Hornets",
+      "primary": "https://www.louiseisd.org/sports/schedules_scores/varsity_football",
+      "context": "https://www.louiseisd.org/sports/schedules_scores",
+      "campusEvidence": "https://www.louiseisd.org/",
+      "alignment": {
+        "association": "UIL",
+        "classification": "2A",
+        "division": 2,
+        "district": 15,
+        "format": "11-Man",
+        "source": "https://realignment.uiltexas.org/alignments/2026/2AD2FB2026.pdf"
+      },
+      "overview": [
+        "Louise ISD has a stand-alone varsity football page, separate from its all-sports list. Its published example of a September cancellation shows why downloading the preseason schedule alone can leave a fan with an outdated plan.",
+        "The district says late changes are generally posted through SportsYou first and later copied to the district schedule and calendar. Use the public district page or contact the district if the latest game status is unclear.",
+        "The calendar names Hornet Stadium on a dated Yorktown senior-night listing. That proves the district uses the name, not that every Hornets fixture is at that site."
+      ],
+      "faq": [
+        {
+          "question": "Where should I check for a Louise game cancellation?",
+          "answer": "Check the district’s schedules and scores page for updates. The district identifies SportsYou as its usual first route for late changes."
+        },
+        {
+          "question": "Does the Louise varsity list include away games?",
+          "answer": "Yes, the district has published trips such as Charlotte. Check whether your event names Hornet Stadium rather than relying on the team name."
+        }
+      ]
+    },
+    {
+      "slug": "lovelady",
+      "name": "Lovelady Lions",
+      "primary": "https://www.loveladyisd.net/",
+      "context": "https://www.loveladyisd.net/view/1330.pdf",
+      "campusEvidence": "https://www.loveladyisd.net/files/user/3/file/JH-HS-Campus-Improvement-Plan-2016-2017.pdf",
+      "alignment": {
+        "association": "UIL",
+        "classification": "2A",
+        "division": 1,
+        "district": 14,
+        "format": "11-Man",
+        "source": "https://realignment.uiltexas.org/alignments/2026/2AD1FB2026.pdf"
+      },
+      "overview": [
+        "The Lovelady district’s materials refer to a combined junior-high and high-school campus. When looking for Lions football, confirm the varsity level explicitly rather than interpreting all school athletics as varsity.",
+        "UIL places Lovelady in 2A Division I District 14 for 2026–28. That resolves its football assignment without borrowing a division or game venue from a non-football program.",
+        "The official district material verified here does not provide a stable varsity fixture link. Start with Lovelady ISD for the game listing or confirmation; this guide does not adopt a venue or score solely from an outside directory."
+      ],
+      "faq": [
+        {
+          "question": "Where does UIL classify Lovelady?",
+          "answer": "Lovelady is in 2A Division I District 14 in the 2026–28 football filing."
+        },
+        {
+          "question": "Can I use a junior-high calendar for a Lions varsity game?",
+          "answer": "No. District material covers both school levels; ask for confirmation of the exact varsity fixture before using any date or location."
+        }
+      ]
+    },
+    {
+      "slug": "lubbock",
+      "name": "Lubbock High Westerners",
+      "primary": "https://www.lubbockisd.org/o/athletics/page/lubbock-high-school",
+      "context": "https://www.lubbockisd.org/o/athletics/page/plainscapital-park",
+      "campusEvidence": "https://www.lubbockisd.org/o/lhs/page/maps-directions",
+      "alignment": {
+        "association": "UIL",
+        "classification": "5A",
+        "division": 1,
+        "district": 2,
+        "format": "11-Man",
+        "source": "https://realignment.uiltexas.org/alignments/2026/5AD1FB2026.pdf"
+      },
+      "overview": [
+        "Lubbock High School is the Westerners, not a label for every team in Lubbock ISD or every team with a Lubbock mailing address. The district’s Westerners athletics directory is the school-specific starting point.",
+        "Lubbock High’s maps page distinguishes Lowrey Field from the school. The district also documents a Westerners home game there and lists the facility as PlainsCapital Park; treat those as paired names only if the actual fixture calls for that site.",
+        "UIL puts Lubbock High and Monterey in 5A Division I District 2. Coronado appears on the Division II list, and Lubbock Christian is a private-school program outside UIL alignment."
+      ],
+      "faq": [
+        {
+          "question": "Are Lowrey Field and PlainsCapital Park related names?",
+          "answer": "Lubbock ISD presents them together on its facility page. Confirm the venue listed for the Westerners’ specific fixture."
+        },
+        {
+          "question": "Does a Lubbock ISD football listing automatically mean the Westerners?",
+          "answer": "No. Select Lubbock High and the named opponent because the district also publishes listings for other schools."
+        }
+      ]
+    },
+    {
+      "slug": "lubbock-christian",
+      "name": "Lubbock Christian Eagles",
+      "primary": "https://www.lubbockchristian.org/athletics/football.cfm",
+      "context": "https://www.lubbockchristian.org/about-us/",
+      "campusEvidence": "https://www.lubbockchristian.org/calendar.cfm",
+      "alignment": {
+        "association": "TAPPS",
+        "classification": null,
+        "division": null,
+        "district": null,
+        "format": null,
+        "source": "https://www.lubbockchristian.org/about-us/"
+      },
+      "overview": [
+        "Lubbock Christian School says it is a Texas Association of Private and Parochial Schools member. Its Eagles should not be folded into UIL standings alongside the Westerners or compared as if the two are in the same association.",
+        "The Eagles’ football page offers a printable schedule but directs readers to its activity calendar for current game times. The calendar also carries other teams and other levels, so confirm the varsity football item.",
+        "The school’s Henderson Cup account documents a TAPPS football runner-up finish as part of its 2024–25 reporting. That record is dated context rather than a current standings claim. No UIL class, division, district, or format is assigned here."
+      ],
+      "faq": [
+        {
+          "question": "Is Lubbock Christian part of Lubbock ISD football standings?",
+          "answer": "No. Lubbock Christian School identifies the Eagles program with TAPPS; Lubbock High’s Westerners are a separate UIL team."
+        },
+        {
+          "question": "Which source does Lubbock Christian prefer for updated kickoff times?",
+          "answer": "The school’s football page directs readers to its activity calendar for current times rather than relying on the printable schedule alone."
+        }
+      ]
+    }
+  ]
+}
