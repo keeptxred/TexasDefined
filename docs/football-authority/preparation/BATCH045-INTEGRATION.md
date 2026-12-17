@@ -6,3 +6,4 @@ Schools 1–5 have researched drafts; 6–25 remain.
 
 - Southwest Legacy High School Titans (official 2026–28 UIL 6A District 30) are distinct from NEISD LEE (Volunteers, 6A D28) and the Southwest High School Dragons separately listed in 6A D30. Additive evidence candidate only; registry row remains NON_UIL_UNVERIFIED pending separate integration review.
 - Do not merge the Harlandale ISD varsity Frontier Bowl with the separately dated Special Olympics flag football event.
+- Record conflicts resolved with exact district campus contacts and TDLR: Titans 4495 SW Verano Parkway Bldg. 100, Von Ormy; Southwest Dragons 11960 Dragon Lane, not the common NCES-listed district address at 11914 Dragon.

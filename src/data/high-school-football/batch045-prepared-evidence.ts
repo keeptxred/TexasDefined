@@ -363,10 +363,11 @@ export const BATCH045_CAMPUS_COUNTY_EVIDENCE = [
   {
     "slug": "san-antonio-legacy",
     "county": "bexar",
-    "address": "11914 Dragon Ln, San Antonio, TX 78252",
+    "address": "4495 SW Verano Pkwy Bldg 100, Von Ormy, TX 78073",
     "nces": "484095012867",
-    "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=484095012867&Search=1",
-    "addressSource": "https://swlhs.swisd.net/apps/contact/"
+    "source": "https://www.tdlr.texas.gov/TABS/Projects/TABS2025011304",
+    "addressSource": "https://swlhs.swisd.net/apps/contact/",
+    "identifierSource": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=484095012867&Search=1"
   },
   {
     "slug": "san-antonio-macarthur",

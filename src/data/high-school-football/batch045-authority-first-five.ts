@@ -91,8 +91,8 @@ export const BATCH045_AUTHORITY_FIRST_FIVE = {
       "description": "Find the Southwest Legacy Titans’ official varsity football updates, the UIL 6A District 30 placement and dated matchup evidence."
     },
     "overview": [
-      "The Titans are Southwest Legacy High School’s varsity football program. The federal school record identifies Southwest ISD and the physical campus at 11914 Dragon Lane. Although San Antonio is used for the address and the site slug, the strongest lookup includes the full Southwest Legacy school name and Titans mascot.",
-      "The Dragons at Southwest High School are a different team within Southwest ISD. The district lists separate athletics and ticket entries, and the school team channels both identify their November 6, 2026 matchup. That cross-check is stronger than joining the programs solely because they share a district and a road name.",
+      "The Titans are Southwest Legacy High School’s varsity football program. The school district identifies its physical campus at 4495 Southwest Verano Parkway, Building 100, in Von Ormy. The federal record carries the different district-level Dragon Lane address, so use the campus directory and state accessibility project for in-person campus identification.",
+      "The Dragons at Southwest High School are a different team within Southwest ISD. The district lists separate athletics and ticket entries, and the school team channels both identify their November 6, 2026 matchup. That cross-check is stronger than joining the programs solely because they share a district and the federal directory lists the same mailing address.",
       "The UIL’s active 2026–28 official football alignment lists the Titans in Class 6A District 30. The table separately names Southwest and the Titans alongside Del Rio, Eagle Pass and four Laredo teams. Older pages from before realignment are useful for history, but not for measuring District 30 standings now.",
       "The Southwest Legacy team channel records a September 25 fixture against United South. In a district that also includes United and a separate Johnson campus, keep the full opponent name when recording an event. These are distinct school identities, not interchangeable shorthand for a visit to the same area.",
       "Use Southwest ISD’s Legacy athletics landing page to look for current schedules and the district ticket page to identify the correct campus listing. Don’t plan from the federal pin alone: it verifies the campus, not the school level, admission policy, gates, parking or site of a particular game."
@@ -119,8 +119,8 @@ export const BATCH045_AUTHORITY_FIRST_FIVE = {
         "answer": "NCES records Southwest Legacy High School as 484095012867."
       },
       {
-        "question": "Does 11914 Dragon Lane establish Titan game-day directions?",
-        "answer": "It identifies the high school. Use the date-specific district notice for game access."
+        "question": "Does the federal Dragon Lane address establish Titan game-day directions?",
+        "answer": "No. The school places the Titans’ campus on Verano Parkway, and the host notice governs game-day access."
       }
     ],
     "milestones": [
@@ -153,7 +153,8 @@ export const BATCH045_AUTHORITY_FIRST_FIVE = {
       "https://realignment.uiltexas.org/alignments/2026/2026_RR-Packet.pdf#page=20",
       "https://fan.hudl.com/usa/tx/san-antonio/organization/75470/southwest-legacy-hig-high-school/team/269260/boys-varsity-football",
       "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=484095012867&Search=1",
-      "https://swlhs.swisd.net/apps/contact/"
+      "https://swlhs.swisd.net/apps/contact/",
+      "https://www.tdlr.texas.gov/TABS/Projects/TABS2025011304"
     ],
     "association": "NON_UIL_UNVERIFIED",
     "classification": null,

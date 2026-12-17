@@ -63,3 +63,5 @@ test('B045 every reserved canonical has one exact official identity candidate',(
 });
 
 test('B045 Southwest Legacy protection is unchanged while exact current UIL placement is proven',()=>{const l=actual.find(x=>x.slug==='san-antonio-legacy');assert.equal(l.association,'NON_UIL_UNVERIFIED');assert.deepEqual([l.verifiedFootballAssociation.name,l.verifiedFootballAssociation.classification,l.verifiedFootballAssociation.district],['UIL','6A',30]);assert.ok(l.sources.includes(l.verifiedFootballAssociation.source));assert.deepEqual(county.slice(0,2).map(x=>x.nces),['483294003645','484095012867']);assert.equal(actual[0].district,28);});
+
+test('B045 current exact Southwest Legacy physical campus is not the shared federal district address',()=>{const l=county.find(x=>x.slug==='san-antonio-legacy');assert.match(l.address,/4495 SW Verano Pkwy/);assert.match(l.source,/TABS2025011304/);assert.doesNotMatch(l.address,/11914/);});
