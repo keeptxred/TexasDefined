@@ -1,3 +1,4 @@
+import { readCountySource, retryableCountySource } from './county-profile-source';
 const TSL_COUNTY_SEATS_URL = 'https://www.tsl.texas.gov/ref/abouttx/countyseats.html';
 const CENSUS_TIGERWEB_COUNTIES_URL = 'https://tigerweb.geo.census.gov/arcgis/rest/services/Census2020/State_County/MapServer/1/query';
 const CENSUS_TIGERWEB_SOURCE_URL = 'https://tigerweb.geo.census.gov/arcgis/rest/services/Census2020/State_County/MapServer/1';
@@ -91,8 +92,8 @@ const VERIFIED_2025_CENSUS_ESTIMATES: Record<string, number> = {
 };
 
 const cache = new Map<string, Promise<CountyProfile>>();
-let countySeatsPromise: Promise<Map<string, string>> | undefined;
-let countyCensusFactsPromise: Promise<Map<string, CountyCensusFacts>> | undefined;
+const loadCountySeats = retryableCountySource('Texas State Library county seats', fetchCountySeats);
+const loadCountyCensusFacts = retryableCountySource('U.S. Census TIGERweb county facts', fetchCountyCensusFacts);
 
 export function loadCountyProfile(slug: string, countyName: string) {
   // A verified county-specific snapshot avoids blocking cold SSR on two statewide external lookups.
@@ -141,12 +142,16 @@ export function loadCountyProfile(slug: string, countyName: string) {
   }
   const cached = cache.get(slug);
   if (cached) return cached;
-  const promise = fetchCountyProfile(slug, countyName);
+  const evict = () => { if (cache.get(slug) === promise) cache.delete(slug); };
+  const promise = fetchCountyProfile(slug, countyName, evict).catch(error => {
+    evict();
+    throw error;
+  });
   cache.set(slug, promise);
   return promise;
 }
 
-async function fetchCountyProfile(slug: string, countyName: string): Promise<CountyProfile> {
+async function fetchCountyProfile(slug: string, countyName: string, evict: () => void): Promise<CountyProfile> {
   const [{ getCountyPropertyRecordBySlug }, { TEXAS_CITIES }] = await Promise.all([
     import('@/data/property/county-property-data'),
     import('@/data/texas-places'),
@@ -160,13 +165,12 @@ async function fetchCountyProfile(slug: string, countyName: string): Promise<Cou
     .map((city) => city.name)
     .sort((a, b) => a.localeCompare(b));
 
-  countySeatsPromise ??= fetchCountySeats();
-  countyCensusFactsPromise ??= fetchCountyCensusFacts();
-
   const [seatsResult, censusFactsResult] = await Promise.allSettled([
-    countySeatsPromise,
-    countyCensusFactsPromise,
+    loadCountySeats(),
+    loadCountyCensusFacts(),
   ]);
+  // Partial results are valid for this render, but must not pin a degraded profile.
+  if (seatsResult.status === 'rejected' || censusFactsResult.status === 'rejected') evict();
 
   const countySeatName = (seatsResult.status === 'fulfilled' ? seatsResult.value.get(normalizeCountyKey(baseName)) : undefined) ?? VERIFIED_COUNTY_SEAT_FALLBACKS[slug];
   const countySeatPlace = countySeatName ? toCountySeatPlace(countySeatName) : undefined;
@@ -222,9 +226,7 @@ function toCountySeatPlace(name: string): CountySeatPlace {
 }
 
 async function fetchCountySeats() {
-  const response = await fetch(TSL_COUNTY_SEATS_URL, { headers: { accept: 'text/html' } });
-  if (!response.ok) return new Map<string, string>();
-  const html = await response.text();
+  const html = await readCountySource(TSL_COUNTY_SEATS_URL, 'text/html', response => response.text());
   const result = new Map<string, string>();
   for (const row of html.matchAll(/<tr[^>]*>([\s\S]*?)<\/tr>/gi)) {
     const cells = [...row[1].matchAll(/<td[^>]*>([\s\S]*?)<\/td>/gi)].map((match) => stripHtml(match[1]));
@@ -233,6 +235,7 @@ async function fetchCountySeats() {
     const seat = cells[1].trim();
     if (county && seat) result.set(normalizeCountyKey(county), seat);
   }
+  if (result.size === 0) throw new Error('No county records returned');
   return result;
 }
 
@@ -243,10 +246,7 @@ async function fetchCountyCensusFacts() {
   url.searchParams.set('returnGeometry', 'false');
   url.searchParams.set('f', 'json');
 
-  const response = await fetch(url, { headers: { accept: 'application/json' } });
-  if (!response.ok) return new Map<string, CountyCensusFacts>();
-
-  const payload = await response.json() as { features?: TigerwebCountyFeature[] };
+  const payload = await readCountySource(url, 'application/json', async response => await response.json() as { features?: TigerwebCountyFeature[] });
   const squareMetersPerSquareMile = 2_589_988.110336;
   const result = new Map<string, CountyCensusFacts>();
 
@@ -269,6 +269,7 @@ async function fetchCountyCensusFacts() {
     });
   }
 
+  if (result.size === 0) throw new Error('No county records returned');
   return result;
 }
 
