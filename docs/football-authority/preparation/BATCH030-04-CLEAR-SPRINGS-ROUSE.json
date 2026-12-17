@@ -1,0 +1,100 @@
+{
+  "productionVerified": false,
+  "programs": [
+    {
+      "slug": "league-city-clear-springs",
+      "county": "Galveston (candidate)",
+      "primary": "https://clearsprings.ccisd.net/student-life/athletics",
+      "context": "https://www.tdlr.texas.gov/TABS/Projects/EABPRJB4808100",
+      "alignment": {
+        "classification": "6A",
+        "division": null,
+        "district": 18,
+        "format": "11-Man",
+        "source": "https://realignment.uiltexas.org/alignments/2026/6ABBFB2026.pdf",
+        "sourceSchool": "LC Clear Springs"
+      },
+      "overview": [
+        "Clear Springs is the Chargers’ campus; the state facility record identifies the school project on Palomino Lane instead of providing directions to a varsity stadium.",
+        "Use the Chargers’ school athletics listing and the district’s venue designation for a specific matchup. The UIL district filing also lists other League City campuses with 'Clear' in the name."
+      ],
+      "reviewState": "Draft: expand with independent campus/venue references, verified historical or district context and school-specific reader questions before implementation."
+    },
+    {
+      "slug": "leakey",
+      "county": "Real",
+      "primary": "https://www.leakeyisd.org/",
+      "context": "https://www.leakeyisd.net/",
+      "alignment": {
+        "classification": "1A",
+        "division": 1,
+        "district": 16,
+        "format": "6-Man",
+        "source": "https://realignment.uiltexas.org/alignments/2026/1AD1FB2026.pdf",
+        "sourceSchool": "Leakey"
+      },
+      "overview": [
+        "Leakey ISD is the starting point for choosing an Eagles fixture in the Frio-area community. Verify the varsity sports item rather than taking a districtwide calendar entry as a football game.",
+        "UIL lists Leakey in 1A Division I six-man football with Nueces Canyon and other schools. Its football alignment does not establish the location or condition of any game field."
+      ],
+      "reviewState": "Draft: expand with independent campus/venue references, verified historical or district context and school-specific reader questions before implementation."
+    },
+    {
+      "slug": "leander",
+      "county": "Williamson (candidate)",
+      "primary": "https://lhs.leanderisd.org/campus_information/athletics",
+      "context": "https://www.leanderisd.org/maps/",
+      "alignment": {
+        "classification": "6A",
+        "division": null,
+        "district": 24,
+        "format": "11-Man",
+        "source": "https://realignment.uiltexas.org/alignments/2026/6ABBFB2026.pdf",
+        "sourceSchool": "Leander"
+      },
+      "overview": [
+        "Leander High School is one named campus, not a collective label for all of Leander ISD. The district maps page is useful for verifying the campus separately from a sports facility.",
+        "UIL lists Leander and Rouse in the same 6A football district for this cycle. Keep those teams distinct when choosing a ticket or entering a venue address."
+      ],
+      "reviewState": "Draft: expand with independent campus/venue references, verified historical or district context and school-specific reader questions before implementation."
+    },
+    {
+      "slug": "leander-glenn",
+      "county": "Williamson (candidate)",
+      "primary": "https://ghs.leanderisd.org/campus_information",
+      "context": "https://news.leanderisd.org/uil-announces-realignment-for-2026-27-2027-28/",
+      "alignment": {
+        "classification": "5A",
+        "division": 1,
+        "district": 12,
+        "format": "11-Man",
+        "source": "https://realignment.uiltexas.org/alignments/2026/5AD1FB2026.pdf",
+        "sourceSchool": "Leander Glenn"
+      },
+      "overview": [
+        "Glenn’s school page gives the campus identity. The Leander ISD realignment post explains why the local school district’s campuses are not all in one football classification.",
+        "Glenn’s 5A Division I football placement differs from the 6A placement of Leander High and Rouse in this cycle. Select the exact school and current fixture in the district’s listings."
+      ],
+      "reviewState": "Draft: expand with independent campus/venue references, verified historical or district context and school-specific reader questions before implementation."
+    },
+    {
+      "slug": "leander-rouse",
+      "county": "Williamson (candidate)",
+      "primary": "https://rhs.leanderisd.org/campus_information",
+      "context": "https://www.leanderisd.org/athletics_ticketspasses/",
+      "alignment": {
+        "classification": "6A",
+        "division": null,
+        "district": 24,
+        "format": "11-Man",
+        "source": "https://realignment.uiltexas.org/alignments/2026/6ABBFB2026.pdf",
+        "sourceSchool": "Leander Rouse"
+      },
+      "overview": [
+        "The Rouse campus information page distinguishes Raiders school information from Leander ISD’s central athletics offerings.",
+        "Rouse shares the current 6A football district with Leander High, but a district listing by town alone may not identify the Raiders. Confirm the home designation and the applicable ticket listing before choosing directions."
+      ],
+      "reviewState": "Draft: expand with independent campus/venue references, verified historical or district context and school-specific reader questions before implementation."
+    }
+  ]
+}
