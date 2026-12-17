@@ -7,7 +7,8 @@ import {BATCH046_AUTHORITY_FIRST_FIVE} from '../../src/data/high-school-football
 import {BATCH046_CAMPUS_IDENTITY_CANDIDATES as identities} from '../../src/data/high-school-football/batch046-campus-identity-candidates.ts';
 import {BATCH046_AUTHORITY_SECOND_FIVE} from '../../src/data/high-school-football/batch046-authority-second-five.ts';
 import {BATCH046_AUTHORITY_THIRD_FIVE} from '../../src/data/high-school-football/batch046-authority-third-five.ts';
-const groups=[BATCH046_AUTHORITY_FIRST_FIVE, BATCH046_AUTHORITY_SECOND_FIVE, BATCH046_AUTHORITY_THIRD_FIVE];
+import {BATCH046_AUTHORITY_FOURTH_FIVE} from '../../src/data/high-school-football/batch046-authority-fourth-five.ts';
+const groups=[BATCH046_AUTHORITY_FIRST_FIVE, BATCH046_AUTHORITY_SECOND_FIVE, BATCH046_AUTHORITY_THIRD_FIVE, BATCH046_AUTHORITY_FOURTH_FIVE];
 const actual=Object.values(Object.assign({},...groups));
 const reg=JSON.parse(fs.readFileSync(new URL('../../docs/football-authority/REGISTRY.json',import.meta.url),'utf8'));
 test('B046 exact 25 prior-unreviewed canonicals and physical campus county evidence',()=>{
@@ -69,3 +70,5 @@ test('B046 current academy and Cameron campuses are distinct and use exact footb
 test('B046 Schertz public and private campuses are distinct and school-wide TAPPS class is not football class',()=>{const p=actual.find(x=>x.slug==='schertz-john-paul-ii');assert.equal(p.association,'NON_UIL_UNVERIFIED');assert.equal(p.verifiedFootballAssociation.name,'TAPPS');assert.equal(p.verifiedFootballAssociation.currentDivision,null);assert.equal(p.verifiedFootballAssociation.currentDistrict,null);assert.equal(county.find(x=>x.slug===p.slug).county,'comal');assert.equal(county.find(x=>x.slug==='schertz-clemens').county,'guadalupe');assert.ok(p.milestones.some(m=>m.date==='2026-09-25'));});
 
 test('B046 Texas Seymour game is official and Seguin Matadors are the Guadalupe campus',()=>{const s=actual.find(x=>x.slug==='seymour');assert.ok(s.milestones.some(m=>m.date==='2026-10-16'&&m.sourceUrl.includes('uiltexas.org/football/state-team-mp')));assert.match(county.find(x=>x.slug===s.slug).address,/500 Stadium/);assert.equal(county.find(x=>x.slug==='seguin').county,'guadalupe');assert.ok(actual.find(x=>x.slug==='seguin').name.endsWith('Matadors'));});
+
+test('B046 Shamrock enrollment band never replaces current football placement and King playoff division is not a district value',()=>{const s=actual.find(x=>x.slug==='shamrock');assert.deepEqual([s.classification,s.division,s.district],['2A',2,5]);assert.ok(s.milestones.some(m=>m.sourceUrl.includes('26-28_Rank')));const k=actual.find(x=>x.slug==='sheldon-king');assert.deepEqual([k.classification,k.division,k.district],['6A',null,17]);assert.ok(k.overview.some(p=>p.includes('scheduled December 18 title fixture')));});

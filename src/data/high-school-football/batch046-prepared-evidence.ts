@@ -471,5 +471,45 @@ export const BATCH046_CAMPUS_COUNTY_EVIDENCE = [
     "nces": "483978004520",
     "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=483978004520",
     "addressSource": "https://www.seymour-isd.net/35571"
+  },
+  {
+    "slug": "shallowater",
+    "county": "lubbock",
+    "address": "1009 State Champions Dr, Shallowater, TX 79363",
+    "nces": "483987004523",
+    "source": "https://rptsvr1.tea.texas.gov/cgi/sas/broker?_debug=0&_program=perfrept.perfmast.sas&_service=marykay&ccyy=2023&dds_report=D1&from_tprs=2025&id=152909001&lev=C&prgopt=reports%2Fsrc%2Fsrc.sas",
+    "addressSource": "https://highschool.shallowaterisd.net/"
+  },
+  {
+    "slug": "shamrock",
+    "county": "wheeler",
+    "address": "100 S Illinois St, Shamrock, TX 79079",
+    "nces": "483990004526",
+    "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=483990004526&Search=1",
+    "addressSource": "https://www.shamrockisd.net/"
+  },
+  {
+    "slug": "sharyland-pioneer",
+    "county": "hidalgo",
+    "address": "10001 N Shary Rd, Mission, TX 78572",
+    "nces": "483993012825",
+    "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=483993012825",
+    "addressSource": "https://www.sharylandisd.org/common/pages/UserFile.aspx?fileId=97004374#page=1"
+  },
+  {
+    "slug": "shelbyville",
+    "county": "shelby",
+    "address": "343 FM 417 W, Shelbyville, TX 75973",
+    "nces": "483996004532",
+    "source": "https://rptsvr1.tea.texas.gov/cgi/sas/broker?_debug=0&_program=perfrept.perfmast.sas&_service=marykay&ccyy=2026&id=210903002&lev=C&prgopt=reports%2Facct%2Fsummary.sas",
+    "addressSource": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=483996004532"
+  },
+  {
+    "slug": "sheldon-king",
+    "county": "harris",
+    "address": "11433 E Sam Houston Pkwy N, Houston, TX 77044",
+    "nces": "483999004534",
+    "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=483999004534",
+    "addressSource": "https://khs.sheldonisd.com/our-school"
   }
 ] as const;

@@ -118,5 +118,45 @@ export const BATCH046_CAMPUS_IDENTITY_CANDIDATES = [
     "identitySource": "https://fan.hudl.com/usa/tx/munday/organization/18333/munday",
     "mascot": "Panthers",
     "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "shallowater",
+    "campusId": "483987004523",
+    "schoolName": "Shallowater High School",
+    "identitySource": "https://www.shallowaterathletics.com/calendar",
+    "mascot": "Mustangs",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "shamrock",
+    "campusId": "483990004526",
+    "schoolName": "Shamrock High School",
+    "identitySource": "https://shamrockisd.net/34144_3",
+    "mascot": "Fighting Irish",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "sharyland-pioneer",
+    "campusId": "483993012825",
+    "schoolName": "Sharyland Pioneer High School",
+    "identitySource": "https://www.sharylandisd.org/departments/athletics",
+    "mascot": "Diamondbacks",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "shelbyville",
+    "campusId": "483996004532",
+    "schoolName": "Shelbyville School",
+    "identitySource": "https://www.shelbyville.k12.tx.us/98277_2",
+    "mascot": "Dragons",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "sheldon-king",
+    "campusId": "483999004534",
+    "schoolName": "C.E. King High School",
+    "identitySource": "https://khs.sheldonisd.com/our-school",
+    "mascot": "Panthers",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
   }
 ] as const;
