@@ -26,6 +26,7 @@
       "chs.commerceisd.org",
       "chs.conroeisd.net",
       "chs.fortbendisd.gov",
+      "chs.kellerisd.net",
       "clarendonisd.net",
       "clearbrook.ccisd.net",
       "clearlakehs.ccisd.net",
@@ -46,6 +47,7 @@
       "fhs.katyisd.org",
       "fhs.myfisd.com",
       "files-backend.assets.thrillshare.com",
+      "frhs.kellerisd.net",
       "furr.houstonisd.org",
       "ghs.georgetownisd.org",
       "ghs.grahamisd.com",
@@ -87,6 +89,7 @@
       "judsonhs.judsonisd.org",
       "kashmere.houstonisd.org",
       "khs.fortbendisd.gov",
+      "khs.kellerisd.net",
       "lamar.houstonisd.org",
       "lantana.hcasaints.org",
       "ldbell.hebisd.edu",
@@ -295,7 +298,9 @@
       "www.jonesboroisd.net",
       "www.joshuaisd.org",
       "www.junctionisd.net",
+      "www.kaufmanisd.net",
       "www.kcisd.net",
+      "www.keeneisd.org",
       "www.lantana.hcasaints.org",
       "www.leonisd.net",
       "www.navarroisd.us",
@@ -2489,6 +2494,41 @@
       "slug": "katy-tompkins",
       "url": "https://oths.katyisd.org/athletics/home",
       "reviewAfter": "2027-03-15",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "kaufman",
+      "url": "https://www.kaufmanisd.net/o/khs/page/football",
+      "reviewAfter": "2027-03-16",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "keene",
+      "url": "https://www.keeneisd.org/departments/athletics/schedules",
+      "reviewAfter": "2027-03-16",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "keller",
+      "url": "https://khs.kellerisd.net/athletics",
+      "reviewAfter": "2027-03-16",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "keller-central",
+      "url": "https://chs.kellerisd.net/athletics",
+      "reviewAfter": "2027-03-16",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "keller-fossil-ridge",
+      "url": "https://frhs.kellerisd.net/athletics",
+      "reviewAfter": "2027-03-16",
       "contentFingerprint": null,
       "lastObservedAt": null
     }

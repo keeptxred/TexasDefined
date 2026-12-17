@@ -1,3 +1,7 @@
+## 2026-12-16 — Batch028 first-five source implementation proposed
+
+Kaufman, Keene, Keller, Central and Fossil Ridge individually reviewed against live baselines and source evidence; 25 distinct overview paragraphs, 30 FAQs, four documented venue profiles and physical-campus county links. Keene's season-qualified varsity withdrawal documented; no invented stadium or permanent closure. Source-only, no new VERIFIED rows. Preserve 655 prior certificates. Next: protect first-five merge, then Keller Timber Creek, Kemp, Kenedy, Kennedale and Kerens. No Batch029.
+
 ## 2026-12-16 — Batch028 exact 25-school assignment proposed
 
 Batch027 protected graduation [#8213](https://github.com/keeptxred/TexasDefined/pull/8213) merged `082b5707e84c5c0e6e8ca79e5c170b6fea7c3644`, 31 successful workflows, exact main registry 655 VERIFIED / 0 IMPLEMENTED / 637 NOT_REVIEWED. Reserve Kaufman through Klein Forest; see [BATCH028-INTAKE.md](BATCH028-INTAKE.md). Next: protected assignment, individual first-five source guides then remaining 20, signed production Chrome, independent ZIP audit and exact-25 graduation. No new verification or Batch029.
