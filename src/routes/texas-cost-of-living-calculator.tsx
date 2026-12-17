@@ -2,7 +2,7 @@ import { createFileRoute } from '@tanstack/react-router';
 import { texasDefinedBrand } from '@/brand/texasdefined';
 import { buildCalculatorHead } from '@/lib/calculator-seo';
 
-const description = 'Compare current monthly spending with a Texas destination using adjustable comparable cost indexes, then build a detailed address-specific budget with local category planners.';
+const description = 'Compare a current household budget with a possible Texas destination using comparable price indexes and address-specific local category planners.';
 
 export const Route = createFileRoute('/texas-cost-of-living-calculator')({
   head: () => buildCalculatorHead(texasDefinedBrand, {
