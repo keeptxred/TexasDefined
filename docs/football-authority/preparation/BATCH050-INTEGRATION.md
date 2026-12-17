@@ -1,6 +1,6 @@
 # Batch050 isolated authority research
 
-Schools 1–20 have researched drafts or named evidence holds; 21–25 remain.
+Schools 1–25 have researched drafts or named evidence holds.
 
 Working-only reservation #8218 comment 7824494748. Protected comparison main cb633cb3c7cd1405f14482a79b47111384693219 and registry blob 59ee6cdc0a3b582ce86d02b081ef5f2eb8fb467b. No shared integrations or promotions.
 
@@ -13,3 +13,5 @@ Working-only reservation #8218 comment 7824494748. Protected comparison main cb6
 - Third five: exact five campuses. Valley Mills official NCES EDGE/Census point McLennan 48309; state Bosque label is not campus geography. Van Horn remains held for direct mascot and exact varsity schedule confirmation.
 
 - fourth: official exact school identity points and evidence; named holds remain excluded from promotion.
+
+- fifth: official exact school identity points and evidence; named holds remain excluded from promotion.

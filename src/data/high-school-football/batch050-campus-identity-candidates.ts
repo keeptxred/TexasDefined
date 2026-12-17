@@ -159,5 +159,45 @@ export const BATCH050_CAMPUS_IDENTITY_CANDIDATES = [
     "mascot": "Falcons",
     "identitySource": "https://www.veribestisd.net/page/football",
     "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "vernon",
+    "campusId": "484411004998",
+    "schoolName": "Vernon High School",
+    "mascot": "Lions",
+    "identitySource": "https://www.vernonisd.org/live-feed/?page_no=39",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "vernon-northside",
+    "campusId": "483309003728",
+    "schoolName": "Northside School",
+    "mascot": "Indians",
+    "identitySource": "https://www.northsideisd.us/football",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "victoria-east",
+    "campusId": "484415012267",
+    "schoolName": "Victoria East High School",
+    "mascot": "Titans",
+    "identitySource": "https://shields.visd.net/o/vehs/page/football",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "victoria-west",
+    "campusId": "484415012281",
+    "schoolName": "Victoria West High School",
+    "mascot": "Warriors",
+    "identitySource": "https://hopkins.visd.net/o/vwhs/article/2359278",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "vidor",
+    "campusId": "484416005025",
+    "schoolName": "Vidor High School",
+    "mascot": "Pirates",
+    "identitySource": "https://vhs.vidorisd.org/",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
   }
 ] as const;

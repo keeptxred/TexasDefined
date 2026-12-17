@@ -511,5 +511,45 @@ export const BATCH050_CAMPUS_COUNTY_EVIDENCE = [
     "nces": "484404007463",
     "source": "https://services1.arcgis.com/Ua5sjt3LWTPigjyD/ArcGIS/rest/services/Public_School_Locations_Current/FeatureServer/0/query?where=NCESSCH%3D%27484404007463%27&outFields=*&outSR=4326&f=json",
     "addressSource": "https://www.veribestisd.net/page/football"
+  },
+  {
+    "slug": "vernon",
+    "county": "wilbarger",
+    "address": "2102 Yucca Ln, Vernon, TX 76384",
+    "nces": "484411004998",
+    "source": "https://services1.arcgis.com/Ua5sjt3LWTPigjyD/ArcGIS/rest/services/Public_School_Locations_Current/FeatureServer/0/query?where=NCESSCH%3D%27484411004998%27&outFields=*&outSR=4326&f=json",
+    "addressSource": "https://www.vernonisd.org/live-feed/?page_no=39"
+  },
+  {
+    "slug": "vernon-northside",
+    "county": "wilbarger",
+    "address": "18040 Hwy 283 N, Vernon, TX 76384",
+    "nces": "483309003728",
+    "source": "https://services1.arcgis.com/Ua5sjt3LWTPigjyD/ArcGIS/rest/services/Public_School_Locations_Current/FeatureServer/0/query?where=NCESSCH%3D%27483309003728%27&outFields=*&outSR=4326&f=json",
+    "addressSource": "https://www.northsideisd.us/football"
+  },
+  {
+    "slug": "victoria-east",
+    "county": "victoria",
+    "address": "4103 E Mockingbird Ln, Victoria, TX 77904",
+    "nces": "484415012267",
+    "source": "https://services1.arcgis.com/Ua5sjt3LWTPigjyD/ArcGIS/rest/services/Public_School_Locations_Current/FeatureServer/0/query?where=NCESSCH%3D%27484415012267%27&outFields=*&outSR=4326&f=json",
+    "addressSource": "https://shields.visd.net/o/vehs/page/football"
+  },
+  {
+    "slug": "victoria-west",
+    "county": "victoria",
+    "address": "307 West Tropical Dr, Victoria, TX 77904",
+    "nces": "484415012281",
+    "source": "https://services1.arcgis.com/Ua5sjt3LWTPigjyD/ArcGIS/rest/services/Public_School_Locations_Current/FeatureServer/0/query?where=NCESSCH%3D%27484415012281%27&outFields=*&outSR=4326&f=json",
+    "addressSource": "https://hopkins.visd.net/o/vwhs/article/2359278"
+  },
+  {
+    "slug": "vidor",
+    "county": "orange",
+    "address": "500 Orange St, Vidor, TX 77662",
+    "nces": "484416005025",
+    "source": "https://services1.arcgis.com/Ua5sjt3LWTPigjyD/ArcGIS/rest/services/Public_School_Locations_Current/FeatureServer/0/query?where=NCESSCH%3D%27484416005025%27&outFields=*&outSR=4326&f=json",
+    "addressSource": "https://vhs.vidorisd.org/"
   }
 ] as const;
