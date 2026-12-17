@@ -8,7 +8,8 @@ import {BATCH045_CAMPUS_IDENTITY_CANDIDATES as identities} from '../../src/data/
 import {BATCH045_AUTHORITY_SECOND_FIVE} from '../../src/data/high-school-football/batch045-authority-second-five.ts';
 import {BATCH045_AUTHORITY_THIRD_FIVE} from '../../src/data/high-school-football/batch045-authority-third-five.ts';
 import {BATCH045_AUTHORITY_FOURTH_FIVE} from '../../src/data/high-school-football/batch045-authority-fourth-five.ts';
-const groups=[BATCH045_AUTHORITY_FIRST_FIVE, BATCH045_AUTHORITY_SECOND_FIVE, BATCH045_AUTHORITY_THIRD_FIVE, BATCH045_AUTHORITY_FOURTH_FIVE];
+import {BATCH045_AUTHORITY_FIFTH_FIVE} from '../../src/data/high-school-football/batch045-authority-fifth-five.ts';
+const groups=[BATCH045_AUTHORITY_FIRST_FIVE, BATCH045_AUTHORITY_SECOND_FIVE, BATCH045_AUTHORITY_THIRD_FIVE, BATCH045_AUTHORITY_FOURTH_FIVE, BATCH045_AUTHORITY_FIFTH_FIVE];
 const actual=Object.values(Object.assign({},...groups));
 const reg=JSON.parse(fs.readFileSync(new URL('../../docs/football-authority/REGISTRY.json',import.meta.url),'utf8'));
 test('B045 exact 25 prior-unreviewed canonicals and physical campus county evidence',()=>{
@@ -74,3 +75,5 @@ test('B045 verifies independent Southwest campus and exact Edgewood Memorial foo
 test('B045 current San Antonio YMLA varsity record and Gabriel campus are independently evidenced',()=>{const l=actual.find(x=>x.slug==='san-antonio-young-mens-leadership');assert.equal(l.district,15);assert.ok(l.milestones.some(m=>m.date==='2026-08-31'&&m.sourceUrl.endsWith('12971033')));assert.match(county.find(x=>x.slug===l.slug).address,/415 Gabriel/);});
 
 test('B045 San Perlita stays parked despite alignment and a separately described flag activity',()=>{const l=county.find(x=>x.slug==='san-perlita');assert.equal(l.evidenceHold,'CURRENT_VARSITY_PARTICIPATION_UNVERIFIED');assert.ok(!actual.some(x=>x.slug===l.slug));assert.equal(roster.find(x=>x.slug===l.slug).district,16);assert.equal(identities.find(x=>x.slug===l.slug).mascot,'Trojans');});
+
+test('B045 exact 25 accounted, only San Perlita held, two active six-man schools and current campus moves',()=>{assert.equal(roster.length,25);assert.equal(identities.length,25);assert.equal(county.length,25);assert.equal(actual.length,24);assert.deepEqual(county.filter(x=>x.evidenceHold).map(x=>x.slug),['san-perlita']);for(const slug of ['sanderson','santa-anna']){const x=actual.find(x=>x.slug===slug);assert.equal(x.format,'6-Man');assert.ok(x.milestones.some(m=>m.sourceUrl.includes(slug==='sanderson'?'high-school-football':'97004071')));}assert.match(county.find(x=>x.slug==='sanger').address,/3001 FM 455/);assert.match(county.find(x=>x.slug==='sanford-fritch').address,/538 Eagle/);});

@@ -513,5 +513,45 @@ export const BATCH045_CAMPUS_COUNTY_EVIDENCE = [
     "nces": "483903004457",
     "source": "https://nces.ed.gov/globallocator/index.asp?CS=FFE8C0A8&School=1&itemname=South&miles=20&search=1&sortby=name&zipcode=Res%2B%2B",
     "addressSource": "https://www.san-saba.net/apps/pages/index.jsp?pREC_ID=958018&type=d&uREC_ID=444396"
+  },
+  {
+    "slug": "sanderson",
+    "county": "terrell",
+    "address": "302 N 2nd St, Sanderson, TX 79848",
+    "nces": "484242004837",
+    "source": "https://rptsvr1.tea.texas.gov/cgi/sas/broker?_debug=0&_program=perfrept.perfmast.sas&_service=marykay&ccyy=2024&dds_report=D5&from_tprs=2025&id=222901001&lev=C&prgopt=reports%2Fsrc%2Fsrc.sas",
+    "addressSource": "https://www.terrell.esc18.net/about-us"
+  },
+  {
+    "slug": "sanford-fritch",
+    "county": "hutchinson",
+    "address": "538 Eagle Blvd, Fritch, TX 79036",
+    "nces": "483915004466",
+    "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?County=Hutchinson+County&ID=483915004466&Search=1&State=48",
+    "addressSource": "https://www.sfisd.net/46903_2"
+  },
+  {
+    "slug": "sanger",
+    "county": "denton",
+    "address": "3001 FM 455, Sanger, TX 76266",
+    "nces": "483918004468",
+    "source": "https://resources.finalsite.net/images/v1790693807/sangerisdnet/r42rhiy850jhycvtc3wq/CampusProfileSHS2026.pdf#page=1",
+    "addressSource": "https://shs.sangerisd.net/contact-us"
+  },
+  {
+    "slug": "santa-anna",
+    "county": "coleman",
+    "address": "701 Bowie, Santa Anna, TX 76878",
+    "nces": "483921004471",
+    "source": "https://rptsvr1.tea.texas.gov/cgi/sas/broker?_debug=0&_program=perfrept.perfmast.sas&_service=marykay&ccyy=2025&dds_report=D6&from_tprs=2025&id=042903001&lev=C&prgopt=reports%2Fsrc%2Fsrc.sas",
+    "addressSource": "https://www.santaannaisd.net/football"
+  },
+  {
+    "slug": "santa-fe",
+    "county": "galveston",
+    "address": "16000 Hwy 6, Santa Fe, TX 77510",
+    "nces": "483927004473",
+    "source": "https://rptsvr1.tea.texas.gov/cgi/sas/broker?_debug=0&_program=perfrept.perfmast.sas&_service=marykay&ccyy=2025&dds_report=D4&from_tprs=2025&id=084909001&lev=C&prgopt=reports%2Fsrc%2Fsrc.sas",
+    "addressSource": "https://sfhs.sfisd.org/"
   }
 ] as const;

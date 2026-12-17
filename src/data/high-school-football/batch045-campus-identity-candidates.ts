@@ -158,5 +158,45 @@ export const BATCH045_CAMPUS_IDENTITY_CANDIDATES = [
     "identitySource": "https://fan.hudl.com/usa/tx/san-saba/organization/7151/san-saba-high-school/team/17882/boys-varsity-football",
     "mascot": "Armadillos",
     "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "sanderson",
+    "campusId": "484242004837",
+    "schoolName": "Sanderson Schools",
+    "identitySource": "https://www.terrell.esc18.net/departments/athletics/high-school-football",
+    "mascot": "Eagles",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "sanford-fritch",
+    "campusId": "483915004466",
+    "schoolName": "Sanford-Fritch High School",
+    "identitySource": "https://www.sfisd.net/76675_2",
+    "mascot": "Eagles",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "sanger",
+    "campusId": "483918004468",
+    "schoolName": "Sanger High School",
+    "identitySource": "https://www.sangerisd.net/departments/athletics/game-schedules",
+    "mascot": "Indians",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "santa-anna",
+    "campusId": "483921004471",
+    "schoolName": "Santa Anna Secondary",
+    "identitySource": "https://www.santaannaisd.net/football",
+    "mascot": "Mountaineers",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "santa-fe",
+    "campusId": "483927004473",
+    "schoolName": "Santa Fe High School",
+    "identitySource": "https://fan.hudl.com/usa/tx/santa-fe/organization/7052/santa-fe-high-school/team/17705/boys-varsity-football/",
+    "mascot": "Indians",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
   }
 ] as const;
