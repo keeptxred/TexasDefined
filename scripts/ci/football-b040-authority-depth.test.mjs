@@ -6,7 +6,8 @@ import {BATCH040_AUTHORITY_FIRST_FIVE} from '../../src/data/high-school-football
 
 import {BATCH040_CAMPUS_IDENTITY_CANDIDATES as identities} from '../../src/data/high-school-football/batch040-campus-identity-candidates.ts';
 import {BATCH040_AUTHORITY_SECOND_FIVE} from '../../src/data/high-school-football/batch040-authority-second-five.ts';
-const groups=[BATCH040_AUTHORITY_FIRST_FIVE, BATCH040_AUTHORITY_SECOND_FIVE];
+import {BATCH040_AUTHORITY_THIRD_FIVE} from '../../src/data/high-school-football/batch040-authority-third-five.ts';
+const groups=[BATCH040_AUTHORITY_FIRST_FIVE, BATCH040_AUTHORITY_SECOND_FIVE, BATCH040_AUTHORITY_THIRD_FIVE];
 const actual=Object.values(Object.assign({},...groups));
 const reg=JSON.parse(fs.readFileSync(new URL('../../docs/football-authority/REGISTRY.json',import.meta.url),'utf8'));
 test('B040 exact 25 prior-unreviewed canonicals and physical campus county evidence',()=>{
@@ -67,3 +68,5 @@ test('B040 every reserved canonical has one exact official identity candidate',(
 
  assert.ok(actual.every(x=>{const id=identities.find(y=>y.slug===x.slug); return id.mascot===null || x.name.endsWith(id.mascot);}));
 });
+
+test('three Plano campuses carry distinct mascots and school IDs',()=>{const schools=['plano','plano-east','plano-west'];assert.deepEqual(schools.map(s=>identities.find(x=>x.slug===s).mascot),['Wildcats','Panthers','Wolves']);assert.equal(new Set(schools.map(s=>identities.find(x=>x.slug===s).campusId)).size,3);});

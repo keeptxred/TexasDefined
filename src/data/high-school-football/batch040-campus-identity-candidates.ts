@@ -78,5 +78,45 @@ export const BATCH040_CAMPUS_IDENTITY_CANDIDATES = [
     "identitySource": "https://www.plainsisd.net/live-feed/?page_no=1",
     "mascot": "Cowboys",
     "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "plainview",
+    "campusId": "483507021279",
+    "schoolName": "Plainview High School",
+    "identitySource": "https://www.plainviewisd.org/o/phs/",
+    "mascot": "Bulldogs",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "plano",
+    "campusId": "483510003969",
+    "schoolName": "Plano Senior High School",
+    "identitySource": "https://pshs.pisd.edu/about-us",
+    "mascot": "Wildcats",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "plano-east",
+    "campusId": "483510005796",
+    "schoolName": "Plano East Senior High School",
+    "identitySource": "https://pesh.pisd.edu/about-us",
+    "mascot": "Panthers",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "plano-west",
+    "campusId": "483510008150",
+    "schoolName": "Plano West Senior High School",
+    "identitySource": "https://pwsh.pisd.edu/about-us",
+    "mascot": "Wolves",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "pleasanton",
+    "campusId": "483519003984",
+    "schoolName": "Pleasanton High School",
+    "identitySource": "https://www.pisd.us/page/athletics",
+    "mascot": "Eagles",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
   }
 ] as const;
