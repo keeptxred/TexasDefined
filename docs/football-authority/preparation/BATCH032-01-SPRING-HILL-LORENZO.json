@@ -1,0 +1,155 @@
+{
+  "productionVerified": false,
+  "programs": [
+    {
+      "slug": "longview-spring-hill",
+      "name": "Spring Hill Panthers",
+      "primary": "https://www.shisd.net/apps/news/article/1816453",
+      "context": "https://www.shisd.net/apps/pages/index.jsp?pREC_ID=2440203&type=d&uREC_ID=3761276",
+      "campusEvidence": "https://hs.shisd.net/apps/contact/",
+      "alignment": {
+        "association": "UIL",
+        "classification": "4A",
+        "division": 2,
+        "district": 8,
+        "format": "11-Man",
+        "source": "https://realignment.uiltexas.org/alignments/2026/4AD2FB2026.pdf"
+      },
+      "overview": [
+        "The Panthers are Spring Hill High School in Spring Hill ISD. UIL says Longview Spring Hill to distinguish this school from Longview High; search by the full team name when a calendar just says Longview.",
+        "Spring Hill ISD’s facilities page labels Panther Stadium and publishes separate parking directions for home and visiting spectators. Check the stadium and home designation together: at a playoff or away game neither the campus directory nor the regular parking entry controls.",
+        "UIL’s 2026–28 4A Division II District 8 includes Carthage, Center, Gilmer, Pittsburg and Texarkana Pleasant Grove. A Spring Hill school notice also documents Carthage as a prior bi-district opponent; that older bulletin does not establish a current date or a postseason ticket policy."
+      ],
+      "faq": [
+        {
+          "question": "Which Longview-area team is listed here?",
+          "answer": "The Panthers are Spring Hill High School in Spring Hill ISD, not the Longview High Lobos."
+        },
+        {
+          "question": "Which map should visitors use for Panther Stadium?",
+          "answer": "Read Spring Hill ISD’s stadium facilities page and find the visitor instructions rather than following the general campus directory."
+        }
+      ]
+    },
+    {
+      "slug": "loop",
+      "name": "Loop Longhorns",
+      "primary": "https://www.loopisd.net/live-feed",
+      "context": "https://www.loopisd.net/live-feed/",
+      "campusEvidence": "https://esc17.net/page/district.loop",
+      "alignment": {
+        "association": "UIL",
+        "classification": "1A",
+        "division": 2,
+        "district": 4,
+        "format": "6-Man",
+        "source": "https://realignment.uiltexas.org/alignments/2026/1AD2FB2026.pdf"
+      },
+      "overview": [
+        "Loop’s district feed has carried junior-high and high-school football notices in the same update. Split those listings by team level before recording a kickoff; the later slot in one post is not a standing varsity start time.",
+        "Region 17’s official directory identifies the school district in Gaines County. The directory supports campus context, not a spectator entrance for every Longhorns event.",
+        "UIL places Loop in 1A Division II District 4 for six-man football, with Meadow, Southland, Welch Dawson, Wellman-Union and Wilson. A posted game against Lazbuddie need not be a district contest; UIL groups Lazbuddie elsewhere."
+      ],
+      "faq": [
+        {
+          "question": "How can I tell which Loop kickoff is varsity?",
+          "answer": "Read the team-level label in the event notice. The district has previously posted distinct junior-high and high-school times together."
+        },
+        {
+          "question": "Is Lazbuddie a Loop district opponent for 2026–28?",
+          "answer": "No. UIL places Lazbuddie in Division II District 3 and Loop in District 4 for this cycle."
+        }
+      ]
+    },
+    {
+      "slug": "loraine",
+      "name": "Loraine Bulldogs",
+      "primary": "https://loraine.esc14.net/",
+      "context": "https://www.tdlr.texas.gov/TABS/Projects/EABPRJB4812140",
+      "campusEvidence": "https://www.tdlr.texas.gov/TABS/Projects/EABPRJB4812140",
+      "alignment": {
+        "association": "UIL",
+        "classification": "1A",
+        "division": 2,
+        "district": 7,
+        "format": "6-Man",
+        "source": "https://realignment.uiltexas.org/alignments/2026/1AD2FB2026.pdf"
+      },
+      "overview": [
+        "Loraine’s Bulldogs and Lorena’s Leopards are separate programs. UIL places Loraine in six-man 1A Division II District 7; check the extra i when using a search or calendar.",
+        "Loraine ISD lists Football under Athletics on its official home page. When the linked schedule is unavailable, the district’s contact information is preferable to assuming a third-party time or field remains current.",
+        "UIL lists Blackwell, Olfen, Trent and Valera Panther Creek alongside Loraine. The state’s Loraine ISD project record confirms county-level campus context in Mitchell County but does not identify the entrance for a Bulldogs football game."
+      ],
+      "faq": [
+        {
+          "question": "Is this the team from Lorena outside Waco?",
+          "answer": "No. Loraine’s Bulldogs are a six-man program in Mitchell County; Lorena’s Leopards are a different varsity team."
+        },
+        {
+          "question": "Where do I check when a Loraine football link will not open?",
+          "answer": "Start at Athletics on the Loraine ISD home page and use the district’s published contact details for an exact varsity listing."
+        }
+      ]
+    },
+    {
+      "slug": "lorena",
+      "name": "Lorena Leopards",
+      "primary": "https://www.lorenaisd.net/apps/pages/athletics",
+      "context": "https://hs.lorenaisd.net/apps/news/article/2161482",
+      "campusEvidence": "https://www.tdlr.texas.gov/TABS/Projects/TABS2025011373",
+      "alignment": {
+        "association": "UIL",
+        "classification": "3A",
+        "division": 1,
+        "district": 12,
+        "format": "11-Man",
+        "source": "https://realignment.uiltexas.org/alignments/2026/3AD1FB2026.pdf"
+      },
+      "overview": [
+        "Lorena High’s 2026–28 district notice puts Leopard football in 3A Division I District 12. A separate older district notice describes a 4A alignment; its district number is not evidence of the current class.",
+        "Lorena ISD names Leopard Stadium in its facilities material and has a separate football ticket route. A campus map can identify the school, but match the named venue to the varsity event, particularly for scrimmages and away games.",
+        "The school published its Class 3A Division I state championship account after the 2021 title. It belongs to the Leopards’ history and does not substitute for a current UIL district or season record."
+      ],
+      "faq": [
+        {
+          "question": "Why do two Lorena district announcements mention different classes?",
+          "answer": "The school posted different cycles. Use its 2026–28 announcement and UIL’s corresponding filing for the active 3A Division I classification."
+        },
+        {
+          "question": "What stadium name does Lorena ISD use?",
+          "answer": "The facilities listing names Leopard Stadium; confirm that your actual varsity event uses it before using the campus directions."
+        }
+      ]
+    },
+    {
+      "slug": "lorenzo",
+      "name": "Lorenzo Hornets",
+      "primary": "https://www.lorenzoisd.net/page/athletics",
+      "context": "https://www.lorenzoisd.net/page/open/1846/0/26%20Football%20Schedule",
+      "campusEvidence": "https://rptsvr1.tea.texas.gov/perfreport/aeis/92/static/campus/L.html",
+      "alignment": {
+        "association": "UIL",
+        "classification": "1A",
+        "division": 2,
+        "district": 3,
+        "format": "6-Man",
+        "source": "https://realignment.uiltexas.org/alignments/2026/1AD2FB2026.pdf"
+      },
+      "overview": [
+        "Lorenzo ISD’s athletics page links a football schedule labeled for 2026 alongside non-football sports and handbooks. Use that labeled resource rather than a search result for an older Hornets season.",
+        "The 2026–28 UIL packet groups Lorenzo with Amherst, Anton, Cotton Center, Hart and Lazbuddie in 1A Division II District 3. That confirms a six-man classification; it does not establish whether a listed date is at home.",
+        "Texas Education Agency’s school archive identifies Lorenzo ISD in Crosby County. It is archival context, not modern parcel or entrance evidence, so confirm the game location with the district before traveling."
+      ],
+      "faq": [
+        {
+          "question": "Is Lorenzo’s game format the same as Loop’s?",
+          "answer": "Both schools are in six-man Division II, but UIL assigns Lorenzo to District 3 and Loop to District 4."
+        },
+        {
+          "question": "How can I avoid opening an older Hornets schedule?",
+          "answer": "Use Lorenzo ISD’s athletics page and choose the football schedule labeled for the applicable season, then verify the event site."
+        }
+      ]
+    }
+  ]
+}
