@@ -19,6 +19,12 @@ test('authoring does not assign or certify a new batch',()=>{
 test('25 exact identities, no duplicate, and independent mascot/source negatives',()=>{
  const input={batch:registry.batch,literal,evidence,rows,lookup};
  assert.ok(assertBatch031Identities(input));
+ const stagedWithoutPrimaryProof={...input,batch:{number:31,state:'ASSIGNED_BATCH_031',slugs:B031_SLUGS},loadRequired:true};
+ if(evidence.some(row=>row.directSourceStatus.startsWith('pending'))) {
+   assert.throws(()=>assertBatch031Identities(stagedWithoutPrimaryProof),/direct mascot source confirmation pending/);
+ } else {
+   assert.ok(assertBatch031Identities(stagedWithoutPrimaryProof));
+ }
  assert.throws(()=>assertBatch031Identities({...input,rows:[...rows,lookup(B031_SLUGS[0])]}),/runtime mascot/);
  assert.throws(()=>assertBatch031Identities({...input,lookup:slug=>({...lookup(slug),mascot:'Wrong'})}),/differs/);
  assert.throws(()=>assertBatch031Identities({...input,lookup:slug=>({...lookup(slug),sourceUrl:'https://example.com/'})}),/differs/);
