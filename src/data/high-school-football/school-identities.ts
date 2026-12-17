@@ -17,7 +17,7 @@ export const VERIFIED_FOOTBALL_SCHOOL_IDENTITIES: readonly VerifiedFootballSchoo
   { slug: "lewisville-the-colony", mascot: "Cougars", sourceUrl: "https://tchs.lisd.net/", sourceLabel: "Official school or district mascot evidence", verifiedAt: "2026-12-17" },
   { slug: "lexington", mascot: "Eagles", sourceUrl: "https://lhs.lexingtonisd.net/", sourceLabel: "Official school or district mascot evidence", verifiedAt: "2026-12-17" },
   { slug: "lh-legacy-ranch", mascot: "Wranglers", sourceUrl: "https://lrhs.lhisd.org/about", sourceLabel: "Official school or district mascot evidence", verifiedAt: "2026-12-17" },
-  { slug: "liberty", mascot: "Panthers", sourceUrl: "https://www.libertyisd.net/", sourceLabel: "Official school or district mascot evidence", verifiedAt: "2026-12-17" },
+  { slug: "liberty", mascot: "Panthers", sourceUrl: "https://drive.google.com/file/d/1eaeWodzO9XcqrfDlTtic5FtT5UTKgQTU/view", sourceLabel: "Liberty ISD varsity football schedule (2025; identity only)", verifiedAt: "2026-12-17" },
   { slug: "liberty-christian-argyle", mascot: "Warriors", sourceUrl: "https://www.libertychristian.com/student-life/athletics", sourceLabel: "Official school or district mascot evidence", verifiedAt: "2026-12-17" },
   { slug: "liberty-hill", mascot: "Panthers", sourceUrl: "https://lhhs.lhisd.org/about", sourceLabel: "Official school or district mascot evidence", verifiedAt: "2026-12-17" },
   { slug: "lindale", mascot: "Eagles", sourceUrl: "https://www.lindaleathletics.org/news/103476", sourceLabel: "Official school or district mascot evidence", verifiedAt: "2026-12-17" },

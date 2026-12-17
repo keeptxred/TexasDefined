@@ -68,13 +68,13 @@
   {
     "slug": "liberty",
     "mascot": "Panthers",
-    "sourceUrl": "https://www.libertyisd.net/",
-    "sourceLabel": "Official school or district mascot evidence",
+    "sourceUrl": "https://drive.google.com/file/d/1eaeWodzO9XcqrfDlTtic5FtT5UTKgQTU/view",
+    "sourceLabel": "Liberty ISD varsity football schedule (2025; identity only)",
     "verifiedAt": "2026-12-17",
-    "sourceMarker": "#BeAPanther",
+    "sourceMarker": "Liberty Panthers",
     "reviewedOn": "2026-12-17",
     "preexisting": false,
-    "directSourceStatus": "pending-exact-high-school-confirmation"
+    "directSourceStatus": "direct-official-marker"
   },
   {
     "slug": "liberty-christian-argyle",
