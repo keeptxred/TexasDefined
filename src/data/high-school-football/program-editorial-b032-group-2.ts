@@ -51,7 +51,7 @@ export const FOOTBALL_PROGRAM_EDITORIAL_B032_GROUP_2 = {
       "sourceUrl": "https://athletics.lfcisd.net/apps/pages/index.jsp?pREC_ID=1958674&type=d&uREC_ID=1783003",
       "sourceLabel": "Official district or school facility evidence",
       "verifiedAt": "2026-12-17",
-      "note": "Use this facility only when confirmed by the latest official event listing."
+      "note": "Official material documents varsity home use; confirm the exact fixture and location before traveling."
     }
   },
   "louise": {
@@ -172,7 +172,7 @@ export const FOOTBALL_PROGRAM_EDITORIAL_B032_GROUP_2 = {
       "sourceUrl": "https://www.lubbockisd.org/o/athletics/page/plainscapital-park",
       "sourceLabel": "Official district or school facility evidence",
       "verifiedAt": "2026-12-17",
-      "note": "Use this facility only when confirmed by the latest official event listing."
+      "note": "Official material documents varsity home use; confirm the exact fixture and location before traveling."
     }
   },
   "lubbock-christian": {
