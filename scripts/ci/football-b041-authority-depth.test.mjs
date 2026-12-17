@@ -5,7 +5,8 @@ import {BATCH041_SOURCE_ROSTER as roster,BATCH041_CAMPUS_COUNTY_EVIDENCE as coun
 import {BATCH041_AUTHORITY_FIRST_FIVE} from '../../src/data/high-school-football/batch041-authority-first-five.ts';
 
 import {BATCH041_CAMPUS_IDENTITY_CANDIDATES as identities} from '../../src/data/high-school-football/batch041-campus-identity-candidates.ts';
-const groups=[BATCH041_AUTHORITY_FIRST_FIVE];
+import {BATCH041_AUTHORITY_SECOND_FIVE} from '../../src/data/high-school-football/batch041-authority-second-five.ts';
+const groups=[BATCH041_AUTHORITY_FIRST_FIVE, BATCH041_AUTHORITY_SECOND_FIVE];
 const actual=Object.values(Object.assign({},...groups));
 const reg=JSON.parse(fs.readFileSync(new URL('../../docs/football-authority/REGISTRY.json',import.meta.url),'utf8'));
 test('B041 exact 25 prior-unreviewed canonicals and physical campus county evidence',()=>{
@@ -68,3 +69,5 @@ test('B041 every reserved canonical has one exact official identity candidate',(
 });
 
 test('Priddy status is not promoted from old schedules or league assignment',()=>{const p=actual.find(x=>x.slug==='priddy');assert.equal(p.publicationStatus.hold,true);assert.equal(p.publicationStatus.historicalScheduleYear,2025);assert.equal(p.publicationStatus.verifiedCurrentVarsityActivity,null);});
+
+test('B041 four Prosper football programs remain unique, Richland county is not inferred from old point',()=>{const s=['prosper','prosper-richland','prosper-rock-hill','prosper-walnut-grove'];assert.deepEqual(s.map(k=>identities.find(x=>x.slug===k).mascot),['Eagles','Raiders','Blue Hawks','Wildcats']);assert.equal(new Set(s.map(k=>identities.find(x=>x.slug===k).campusId)).size,4);assert.deepEqual(s.map(k=>actual.find(x=>x.slug===k).classification),['6A','5A','6A','6A']);assert.equal(county.find(x=>x.slug==='prosper-richland').county,'collin');});

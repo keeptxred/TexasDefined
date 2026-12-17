@@ -38,5 +38,45 @@ export const BATCH041_CAMPUS_IDENTITY_CANDIDATES = [
     "identitySource": "https://phs.progresoedu.net/",
     "mascot": "Red Ants",
     "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "prosper",
+    "campusId": "483600004064",
+    "schoolName": "Prosper High School",
+    "identitySource": "https://www.prosper-isd.net/o/phs/page/administration/",
+    "mascot": "Eagles",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "prosper-richland",
+    "campusId": "483600022953",
+    "schoolName": "Richland High School (Prosper)",
+    "identitySource": "https://www.prosper-isd.net/o/rhs/page/richland-hs-athletics",
+    "mascot": "Raiders",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "prosper-rock-hill",
+    "campusId": "483600013796",
+    "schoolName": "Rock Hill High School",
+    "identitySource": "https://www.prosper-isd.net/o/rhhs/article/2435410",
+    "mascot": "Blue Hawks",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "prosper-walnut-grove",
+    "campusId": "483600013870",
+    "schoolName": "Walnut Grove High School",
+    "identitySource": "https://www.prosper-isd.net/o/wghs/page/walnut-grove-hs-athletics",
+    "mascot": "Wildcats",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "psja-memorial",
+    "campusId": "483486007653",
+    "schoolName": "PSJA Memorial Early College High School",
+    "identitySource": "https://wolverines.psjaisd.us/about-us1",
+    "mascot": "Wolverines",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
   }
 ] as const;
