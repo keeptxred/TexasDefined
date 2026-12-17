@@ -42,6 +42,7 @@ function runCheck({ classification, label, command, args = [], dependsOnBuild = 
 }
 
 const prebuildChecks = [
+  ['CONTENT/HOME-GARDEN-HUB', 'Verify source review scope, irrigation example and exact licensed hub image', 'node', ['--experimental-strip-types', 'scripts/data/validate-home-garden-hub.mjs']],
   ['BRYAN/AUTHORITY', 'Verify Bryan city, county and organizer-confirmed events', 'node', ['--test', 'scripts/data/validate-bryan-authority.test.mjs']],
   ['SSR/DATES', 'Prevent browser timezone hydration mismatch for destination review dates', 'node', ['--test', 'scripts/ci/editorial-review-date.test.mjs']],
   ['AUSTIN/AUTHORITY', 'Validate Austin visitor facts, original editorial depth, image rights, sources and canonical contracts', 'node', ['scripts/ci/verify-austin-authority-batch.mjs']],
