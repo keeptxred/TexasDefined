@@ -472,5 +472,45 @@ export const BATCH048_CAMPUS_COUNTY_EVIDENCE = [
     "nces": "484191004777",
     "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=484191004777&Search=1",
     "addressSource": "https://www.sunrayisd.org/page/about"
+  },
+  {
+    "slug": "sweeny",
+    "county": "brazoria",
+    "address": "600 Ashley Wilson Road, Sweeny, TX 77480",
+    "nces": "484197004778",
+    "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=484197004778&Search=1",
+    "addressSource": "https://hs.sweenyisd.org/our-school"
+  },
+  {
+    "slug": "sweetwater",
+    "county": "nolan",
+    "address": "1205 Ragland Street, Sweetwater, TX 79556",
+    "nces": "484203004784",
+    "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=484203004784&Search=1",
+    "addressSource": "https://www.sweetwaterisd.net/o/highschool/page/campus-home"
+  },
+  {
+    "slug": "taft",
+    "county": "san-patricio",
+    "address": "502 Rincon Road, Taft, TX 78390",
+    "nces": "483312006148",
+    "source": "https://www.tdlr.texas.gov/TABS/Search/Print/TABS2025014877",
+    "addressSource": "https://www.taftisd.net/o/hs"
+  },
+  {
+    "slug": "tahoka",
+    "county": "lynn",
+    "address": "1925 Avenue P, Tahoka, TX 79373",
+    "nces": "484209004793",
+    "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=484209004793&Search=1",
+    "addressSource": "https://www.tahokaisd.org/athletics"
+  },
+  {
+    "slug": "tatum",
+    "county": "rusk",
+    "address": "600 Crystal Farms Road, Tatum, TX 75691",
+    "nces": "484224004805",
+    "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=484224004805&Search=1",
+    "addressSource": "https://www.tatumisd.org/page/contact-and-directions"
   }
 ] as const;

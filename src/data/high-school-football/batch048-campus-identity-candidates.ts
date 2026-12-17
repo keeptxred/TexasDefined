@@ -118,5 +118,45 @@ export const BATCH048_CAMPUS_IDENTITY_CANDIDATES = [
     "identitySource": "https://www.sunrayisd.org/page/about",
     "mascot": "Bobcats",
     "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "sweeny",
+    "campusId": "484197004778",
+    "schoolName": "Sweeny High School",
+    "identitySource": "https://hs.sweenyisd.org/our-school",
+    "mascot": "Bulldogs",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "sweetwater",
+    "campusId": "484203004784",
+    "schoolName": "Sweetwater High School",
+    "identitySource": "https://www.sweetwaterisd.net/o/highschool/live-feed",
+    "mascot": "Mustangs",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "taft",
+    "campusId": "483312006148",
+    "schoolName": "Taft High School (Taft ISD)",
+    "identitySource": "https://www.taftisd.net/page/athletic-schedules",
+    "mascot": "Greyhounds",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "tahoka",
+    "campusId": "484209004793",
+    "schoolName": "Tahoka High School",
+    "identitySource": "https://www.tahokaisd.org/",
+    "mascot": "Bulldogs",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "tatum",
+    "campusId": "484224004805",
+    "schoolName": "Tatum High School",
+    "identitySource": "https://www.tatumisd.org/",
+    "mascot": "Eagles",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
   }
 ] as const;

@@ -7,7 +7,8 @@ import {BATCH048_AUTHORITY_FIRST_FIVE} from '../../src/data/high-school-football
 import {BATCH048_CAMPUS_IDENTITY_CANDIDATES as identities} from '../../src/data/high-school-football/batch048-campus-identity-candidates.ts';
 import {BATCH048_AUTHORITY_SECOND_FIVE} from '../../src/data/high-school-football/batch048-authority-second-five.ts';
 import {BATCH048_AUTHORITY_THIRD_FIVE} from '../../src/data/high-school-football/batch048-authority-third-five.ts';
-const groups=[BATCH048_AUTHORITY_FIRST_FIVE, BATCH048_AUTHORITY_SECOND_FIVE, BATCH048_AUTHORITY_THIRD_FIVE];
+import {BATCH048_AUTHORITY_FOURTH_FIVE} from '../../src/data/high-school-football/batch048-authority-fourth-five.ts';
+const groups=[BATCH048_AUTHORITY_FIRST_FIVE, BATCH048_AUTHORITY_SECOND_FIVE, BATCH048_AUTHORITY_THIRD_FIVE, BATCH048_AUTHORITY_FOURTH_FIVE];
 const actual=Object.values(Object.assign({},...groups));
 const reg=JSON.parse(fs.readFileSync(new URL('../../docs/football-authority/REGISTRY.json',import.meta.url),'utf8'));
 test('B048 exact 25 prior-unreviewed canonicals and physical campus county evidence',()=>{
@@ -92,3 +93,15 @@ assert.equal(by('sunray').division,1);assert.equal(by('stratford').division,2);
 assert.match(by('sulphur-springs').milestones.find(x=>x.date==='2026-08-14').title,/scrimmage/);
 assert.match(by('sunnyvale').milestones.find(x=>x.date==='2026-11-13').body,/2026/);
 });
+
+test('B048 fourth five protects South Texas Taft, old-domain and host distinctions',()=>{
+const by=slug=>actual.find(x=>x.slug===slug);
+assert.equal(identities.find(x=>x.slug==='taft').campusId,'483312006148');
+assert.equal(county.find(x=>x.slug==='taft').county,'san-patricio');
+assert.ok(!by('tahoka').sources.some(x=>x.includes('tahokaisd.us')));
+assert.match(by('sweetwater').milestones.find(x=>x.date==='2026-11-12').body,/home, but/);
+assert.match(by('sweeny').milestones.find(x=>x.date==='2026-09-25').body,/not settled/);
+assert.equal(county.find(x=>x.slug==='tatum').address,'600 Crystal Farms Road, Tatum, TX 75691');
+});
+
+test('Tahoka uses campus address, not district footer',()=>assert.equal(county.find(x=>x.slug==='tahoka').address,'1925 Avenue P, Tahoka, TX 79373'));
