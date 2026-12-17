@@ -16,6 +16,24 @@ const complete = new Set(registry.completedBatches.flatMap(b => b.slugs));
 const copy = rows.flatMap(r => [...r.overview, ...r.faq.map(f => f.answer)]);
 assert.equal(new Set(copy).size, 125, 'school copy and answers are unique');
 assert.equal(new Set(rows.flatMap(r => r.faq.map(f => f.question))).size, 50);
+
+const campusRaw = raw('../../src/data/high-school-football/batch032-prepared-county-evidence.ts');
+const campusMatch = campusRaw.match(/ = (\[[\s\S]+\]) as const;/);
+assert.ok(campusMatch, 'isolated county evidence');
+const countyPins = JSON.parse(campusMatch[1]);
+assert.deepEqual(countyPins.map(row => row.slug), reserved);
+for (const pin of countyPins) {
+  const host = new URL(pin.source).hostname;
+  assert.ok(/(^|\.)(texas\.gov|state\.tx\.us|ed\.gov|esc17\.net)$/.test(host), pin.slug + ' state, federal or ESC county evidence');
+  assert.match(pin.county, /^[a-z]+(?:-[a-z]+)*$/);
+  if (pin.currentCampus) assert.equal(new URL(pin.currentCampus).protocol, 'https:');
+}
+const audit = read('../../docs/football-authority/preparation/BATCH032-HOME-VENUE-AUDIT.json');
+assert.equal(audit.productionVerified, false);
+assert.deepEqual(audit.schoolVenueAudit.map(row => row.slug), reserved);
+const provenHome = new Map(audit.schoolVenueAudit.map(row => [row.slug, row]));
+assert.equal(audit.schoolVenueAudit.filter(row => row.status === 'supported-home').length, 11);
+
 for (const [i, group] of groups.entries()) {
   const asset = raw('../../src/data/high-school-football/program-editorial-b032-group-' + (i + 1) + '.ts');
   const json = asset.match(/ = (\{[\s\S]+\}) satisfies Record<string, FootballProgramEditorial>;/);
@@ -52,7 +70,18 @@ for (const [i, group] of groups.entries()) {
       assert.equal(new URL(link).protocol, 'https:', p.slug + ' direct source');
     }
     for (const field of ['photo', 'season', 'coach']) assert.ok(!(field in e), p.slug + ' no invented evidence');
+
+    const venueCheck = provenHome.get(p.slug);
+    assert.ok(venueCheck.why.length >= 35, p.slug + ' positive or withheld rationale');
+    if (venueCheck.status === 'supported-home') {
+      assert.equal(e.venue?.name, venueCheck.name, p.slug + ' match exact proven home venue name');
+      assert.equal(e.venue?.sourceUrl, venueCheck.source, p.slug + ' match direct home-use evidence');
+      assert.equal(new URL(venueCheck.source).protocol, 'https:');
+    } else {
+      assert.equal(venueCheck.status, 'withheld');
+      assert.ok(!e.venue, p.slug + ' no home field without current home evidence');
+    }
     assert.ok(!e.venue?.address, p.slug + ' no unsourced gate');
   }
 }
-console.log('B032 PASS: 25 profiles, 50 Q&A, 75 disjoint reservations, 24 UIL records and one preserved non-UIL club. No production certification.');
+console.log('B032 PASS: 25 profiles, 50 Q&A, 75 disjoint reservations, 25 county pins, 11 supported home venues, 24 UIL records and one preserved non-UIL club. No production certification.');
