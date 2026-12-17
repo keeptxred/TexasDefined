@@ -432,5 +432,45 @@ export const BATCH048_CAMPUS_COUNTY_EVIDENCE = [
     "nces": "484170004759",
     "source": "https://nces.ed.gov/ccd/schoolsearch/school_list.asp?DistrictID=4841700",
     "addressSource": "https://www.esc11.net/who-we-serve/public-schools"
+  },
+  {
+    "slug": "sudan",
+    "county": "lamb",
+    "address": "107 West Highway 303, Sudan, TX 79371",
+    "nces": "484176004761",
+    "source": "https://esc17.net/page/district.sudan",
+    "addressSource": "https://squaremeals.com/Portals/8/FND%20Forms/Program%20Forms/School%20Data%202025%20-%202026.pdf?ver=bmlRwA8uTmq3elyPGw5XtA%3D%3D#page=135"
+  },
+  {
+    "slug": "sulphur-springs",
+    "county": "hopkins",
+    "address": "1200 Connally Street, Sulphur Springs, TX 75482",
+    "nces": "484182004769",
+    "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=484182004769&Search=1",
+    "addressSource": "https://sshs.ssisd.net/about-sshs"
+  },
+  {
+    "slug": "sundown",
+    "county": "hockley",
+    "address": "605 South School Street, Sundown, TX 79372",
+    "nces": "484185004773",
+    "source": "https://rptsvr1.tea.texas.gov/cgi/sas/broker?_debug=0&_program=perfrept.perfmast.sas&_service=marykay&ccyy=2026&dds_report=D7&id=110907001&lev=C&prgopt=reports%2Facct%2Fca.sas",
+    "addressSource": "https://www.sundownisd.com/documents/76693"
+  },
+  {
+    "slug": "sunnyvale",
+    "county": "dallas",
+    "address": "222 North Collins Road, Sunnyvale, TX 75182",
+    "nces": "484188011997",
+    "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=484188011997&Search=1",
+    "addressSource": "https://www.sunnyvaleisd.com/o/shs/page/shs-general-information"
+  },
+  {
+    "slug": "sunray",
+    "county": "moore",
+    "address": "900 Avenue Q, Sunray, TX 79086",
+    "nces": "484191004777",
+    "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=484191004777&Search=1",
+    "addressSource": "https://www.sunrayisd.org/page/about"
   }
 ] as const;

@@ -6,7 +6,8 @@ import {BATCH048_AUTHORITY_FIRST_FIVE} from '../../src/data/high-school-football
 
 import {BATCH048_CAMPUS_IDENTITY_CANDIDATES as identities} from '../../src/data/high-school-football/batch048-campus-identity-candidates.ts';
 import {BATCH048_AUTHORITY_SECOND_FIVE} from '../../src/data/high-school-football/batch048-authority-second-five.ts';
-const groups=[BATCH048_AUTHORITY_FIRST_FIVE, BATCH048_AUTHORITY_SECOND_FIVE];
+import {BATCH048_AUTHORITY_THIRD_FIVE} from '../../src/data/high-school-football/batch048-authority-third-five.ts';
+const groups=[BATCH048_AUTHORITY_FIRST_FIVE, BATCH048_AUTHORITY_SECOND_FIVE, BATCH048_AUTHORITY_THIRD_FIVE];
 const actual=Object.values(Object.assign({},...groups));
 const reg=JSON.parse(fs.readFileSync(new URL('../../docs/football-authority/REGISTRY.json',import.meta.url),'utf8'));
 test('B048 exact 25 prior-unreviewed canonicals and physical campus county evidence',()=>{
@@ -82,4 +83,12 @@ assert.match(by('sterling-city').milestones.find(x=>x.date==='2026-11-20').body,
 assert.match(by('strawn').milestones.find(x=>x.date==='2026-12-16').sourceUrl,/1A-D2_Box_Score/);
 assert.match(by('strawn').milestones.find(x=>x.date==='2026-12-16').body,/46–38/);
 assert.ok(!by('strawn').milestones.find(x=>x.date==='2026-12-16').body.includes('38–39'));
+});
+
+test('B048 third five preserves district-divisions and actual football event qualifiers',()=>{
+const by=slug=>actual.find(x=>x.slug===slug);
+assert.equal(by('sudan').division,2);assert.equal(by('sundown').division,1);
+assert.equal(by('sunray').division,1);assert.equal(by('stratford').division,2);
+assert.match(by('sulphur-springs').milestones.find(x=>x.date==='2026-08-14').title,/scrimmage/);
+assert.match(by('sunnyvale').milestones.find(x=>x.date==='2026-11-13').body,/2026/);
 });

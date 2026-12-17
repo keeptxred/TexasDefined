@@ -78,5 +78,45 @@ export const BATCH048_CAMPUS_IDENTITY_CANDIDATES = [
     "identitySource": "https://www.strawnschool.net/page/greyhound-athletics",
     "mascot": "Greyhounds",
     "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "sudan",
+    "campusId": "484176004761",
+    "schoolName": "Sudan High School",
+    "identitySource": "https://hornethq.my.canva.site/",
+    "mascot": "Hornets",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "sulphur-springs",
+    "campusId": "484182004769",
+    "schoolName": "Sulphur Springs High School",
+    "identitySource": "https://sshs.ssisd.net/about-sshs",
+    "mascot": "Wildcats",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "sundown",
+    "campusId": "484185004773",
+    "schoolName": "Sundown High School",
+    "identitySource": "https://www.sundownisd.com/",
+    "mascot": "Roughnecks",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "sunnyvale",
+    "campusId": "484188011997",
+    "schoolName": "Sunnyvale High School",
+    "identitySource": "https://www.sunnyvaleisd.com/o/shs/page/shs-general-information",
+    "mascot": "Raiders",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "sunray",
+    "campusId": "484191004777",
+    "schoolName": "Sunray High School",
+    "identitySource": "https://www.sunrayisd.org/page/about",
+    "mascot": "Bobcats",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
   }
 ] as const;
