@@ -373,7 +373,32 @@
       "www.gradyisd.org",
       "www.leonardisd.net",
       "www.levellandathletics.com",
-      "lhs.lisd.net"
+      "lhs.lisd.net",
+      "fmhs.lisd.net",
+      "www.lisd.net",
+      "mhs.lisd.net",
+      "tchs.lisd.net",
+      "lhs.lexingtonisd.net",
+      "www.lrhsathletics.net",
+      "www.libertyisd.net",
+      "www.libertychristian.com",
+      "lhhs.lhisd.org",
+      "www.lindaleathletics.org",
+      "lkcisd.net",
+      "www.lindsayisd.org",
+      "www.lingleville.us",
+      "www.littleelmisd.net",
+      "www.academyisd.net",
+      "www.lfdisd.org",
+      "livingstonisd.com",
+      "hs.llanoisd.org",
+      "www.lockhartisd.org",
+      "www.lockneyisd.net",
+      "www.lohnisd.net",
+      "www.lometaisd.org",
+      "www.loneoakbuffaloes.com",
+      "www.longviewisd.com",
+      "www.ptisd.org"
     ],
     "sourceCountCap": 1500,
     "perSourceTimeoutMs": 12000,
@@ -3080,6 +3105,181 @@
     {
       "slug": "lewisville",
       "url": "https://lhs.lisd.net/our-school/athletics",
+      "reviewAfter": "2027-03-17",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "lewisville-flower-mound",
+      "url": "https://fmhs.lisd.net/our-school/athletics",
+      "reviewAfter": "2027-03-17",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "lewisville-hebron",
+      "url": "https://www.lisd.net/our-district/athletics/campuses/hebron-high-school",
+      "reviewAfter": "2027-03-17",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "lewisville-marcus",
+      "url": "https://mhs.lisd.net/our-school/athletics/football-tickets",
+      "reviewAfter": "2027-03-17",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "lewisville-the-colony",
+      "url": "https://tchs.lisd.net/our-school/athletics",
+      "reviewAfter": "2027-03-17",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "lexington",
+      "url": "https://lhs.lexingtonisd.net/",
+      "reviewAfter": "2027-03-17",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "lh-legacy-ranch",
+      "url": "https://www.lrhsathletics.net/sport/football/boys/?tab=schedule",
+      "reviewAfter": "2027-03-17",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "liberty",
+      "url": "https://www.libertyisd.net/124178_2",
+      "reviewAfter": "2027-03-17",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "liberty-christian-argyle",
+      "url": "https://www.libertychristian.com/student-life/athletics",
+      "reviewAfter": "2027-03-17",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "liberty-hill",
+      "url": "https://lhhs.lhisd.org/",
+      "reviewAfter": "2027-03-17",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "lindale",
+      "url": "https://www.lindaleathletics.org/sport/football/boys/?tab=schedule",
+      "reviewAfter": "2027-03-17",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "linden-kildare",
+      "url": "https://lkcisd.net/54917_2",
+      "reviewAfter": "2027-03-17",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "lindsay",
+      "url": "https://www.lindsayisd.org/apps/pages/index.jsp?pREC_ID=1060487&termREC_ID=&type=d&uREC_ID=553425",
+      "reviewAfter": "2027-03-17",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "lingleville",
+      "url": "https://www.lingleville.us/o/lingleville-isd/page/football",
+      "reviewAfter": "2027-03-17",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "little-elm",
+      "url": "https://www.littleelmisd.net/support-services/athletics",
+      "reviewAfter": "2027-03-17",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "little-river-academy",
+      "url": "https://www.academyisd.net/athletics/athletics-a-z-page/academy-isd-athletics",
+      "reviewAfter": "2027-03-17",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "littlefield",
+      "url": "https://www.lfdisd.org/athletics",
+      "reviewAfter": "2027-03-17",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "livingston",
+      "url": "https://livingstonisd.com/athletics",
+      "reviewAfter": "2027-03-17",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "llano",
+      "url": "https://hs.llanoisd.org/index.jsp",
+      "reviewAfter": "2027-03-17",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "lockhart",
+      "url": "https://www.lockhartisd.org/community/lockhart-athletics-tickets",
+      "reviewAfter": "2027-03-17",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "lockney",
+      "url": "https://www.lockneyisd.net/",
+      "reviewAfter": "2027-03-17",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "lohn",
+      "url": "https://www.lohnisd.net/athletics",
+      "reviewAfter": "2027-03-17",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "lometa",
+      "url": "https://www.lometaisd.org/events",
+      "reviewAfter": "2027-03-17",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "lone-oak",
+      "url": "https://www.loneoakbuffaloes.com/sport/football/boys/?tab=schedule",
+      "reviewAfter": "2027-03-17",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "longview",
+      "url": "https://www.longviewisd.com/o/lhs",
+      "reviewAfter": "2027-03-17",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "longview-pine-tree",
+      "url": "https://www.ptisd.org/page/athletics/",
       "reviewAfter": "2027-03-17",
       "contentFingerprint": null,
       "lastObservedAt": null

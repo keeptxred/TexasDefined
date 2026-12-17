@@ -1,3 +1,4 @@
+import {batch031PreAssignmentView} from './football-b031-preassignment.mjs';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 
@@ -72,7 +73,7 @@ function projectCertified(reg) {
  return gitBlob(projected)===ASSIGNED_BLOB&&isBatch030Assigned(projected)?projected:null;
 }
 export const certifiedBatch030=reg=>projectCertified(reg)!==null;
-export const batch030AssignedHistoryView=reg=>projectCertified(reg)??reg;
+export const batch030AssignedHistoryView=reg=>projectCertified(batch031PreAssignmentView(reg))??reg;
 export function assertExactBatch030Graduation(pre, post) {
  assert.ok(isBatch030Assigned(pre)&&certifiedBatch030(post),'exact signed native and independently audited Batch030 transition');
  assert.deepEqual(batch030AssignedHistoryView(post),pre,'29 historical certificates and 1267 unrelated rows retained exactly');
