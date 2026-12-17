@@ -158,5 +158,45 @@ export const BATCH039_CAMPUS_IDENTITY_CANDIDATES = [
     "identitySource": "https://www.pbtisd.net/o/phs/article/1995715",
     "mascot": "Eagles",
     "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "penelope",
+    "campusId": "483456003885",
+    "schoolName": "Penelope School",
+    "identitySource": "https://www.penelopeisd.org/apps/news/show_news.jsp?REC_ID=1028770&id=0",
+    "mascot": "Wolverines",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "perrin-whitt",
+    "campusId": "483463003887",
+    "schoolName": "Perrin School",
+    "identitySource": "https://www.pwcisd.net/",
+    "mascot": "Pirates",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "perryton",
+    "campusId": "483465003889",
+    "schoolName": "Perryton High School",
+    "identitySource": "https://perrytonisd.org/47024_1",
+    "mascot": "Rangers",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "petersburg",
+    "campusId": "483468003893",
+    "schoolName": "Petersburg School",
+    "identitySource": "https://www.petersburgisd.net/live-feed?page_no=10",
+    "mascot": "Buffaloes",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "petrolia",
+    "campusId": "483471003896",
+    "schoolName": "Petrolia Junior High/High School",
+    "identitySource": "https://petroliacisd.org/19610_4",
+    "mascot": "Pirates",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
   }
 ] as const;

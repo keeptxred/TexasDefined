@@ -8,7 +8,8 @@ import {BATCH039_CAMPUS_IDENTITY_CANDIDATES as identities} from '../../src/data/
 import {BATCH039_AUTHORITY_SECOND_FIVE} from '../../src/data/high-school-football/batch039-authority-second-five.ts';
 import {BATCH039_AUTHORITY_THIRD_FIVE} from '../../src/data/high-school-football/batch039-authority-third-five.ts';
 import {BATCH039_AUTHORITY_FOURTH_FIVE} from '../../src/data/high-school-football/batch039-authority-fourth-five.ts';
-const groups=[BATCH039_AUTHORITY_FIRST_FIVE, BATCH039_AUTHORITY_SECOND_FIVE, BATCH039_AUTHORITY_THIRD_FIVE, BATCH039_AUTHORITY_FOURTH_FIVE];
+import {BATCH039_AUTHORITY_FIFTH_FIVE} from '../../src/data/high-school-football/batch039-authority-fifth-five.ts';
+const groups=[BATCH039_AUTHORITY_FIRST_FIVE, BATCH039_AUTHORITY_SECOND_FIVE, BATCH039_AUTHORITY_THIRD_FIVE, BATCH039_AUTHORITY_FOURTH_FIVE, BATCH039_AUTHORITY_FIFTH_FIVE];
 const actual=Object.values(Object.assign({},...groups));
 const reg=JSON.parse(fs.readFileSync(new URL('../../docs/football-authority/REGISTRY.json',import.meta.url),'utf8'));
 test('B039 exact 25 prior-unreviewed canonicals and physical campus county evidence',()=>{
@@ -79,4 +80,10 @@ test('B039 evidence-only holds do not turn classification or stale schedules int
  assert.deepEqual(held.map(x=>x.slug),['pathway-academy','pawnee']);
  assert.equal(held[0].publicationStatus.verifiedCurrentSeasonEnd,null);assert.equal(held[1].publicationStatus.verifiedCurrentVarsityActivity,null);
  assert.ok(held.every(x=>!('venue' in x)&&!('results' in x)&&x.association==='UIL'));
+});
+
+test('B039 all reservations accounted for: 23 intake candidates, two evidence-only holds',()=>{
+ assert.equal(actual.length,25);
+ assert.equal(actual.filter(x=>!x.publicationStatus?.hold).length,23);
+ assert.deepEqual(actual.map(x=>x.slug),roster.map(x=>x.slug));
 });
