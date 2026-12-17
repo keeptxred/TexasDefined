@@ -44,7 +44,7 @@ export const FOOTBALL_PROGRAM_EDITORIAL_B032_GROUP_3 = {
       "sourceUrl": "https://www.lcisd.net/page/athletic-venue-policy",
       "sourceLabel": "Official district or school facility evidence",
       "verifiedAt": "2026-12-17",
-      "note": "Use this facility only when confirmed by the latest official event listing."
+      "note": "Official material documents varsity home use; confirm the exact fixture and location before traveling."
     }
   },
   "lubbock-cooper-liberty": {
@@ -96,7 +96,7 @@ export const FOOTBALL_PROGRAM_EDITORIAL_B032_GROUP_3 = {
       "sourceUrl": "https://www.lcisd.net/page/ticketing-policy",
       "sourceLabel": "Official district or school facility evidence",
       "verifiedAt": "2026-12-17",
-      "note": "Use this facility only when confirmed by the latest official event listing."
+      "note": "Official material documents varsity home use; confirm the exact fixture and location before traveling."
     }
   },
   "lubbock-coronado": {
@@ -148,7 +148,7 @@ export const FOOTBALL_PROGRAM_EDITORIAL_B032_GROUP_3 = {
       "sourceUrl": "https://www.lubbockisd.org/o/athletics/page/plainscapital-park",
       "sourceLabel": "Official district or school facility evidence",
       "verifiedAt": "2026-12-17",
-      "note": "Use this facility only when confirmed by the latest official event listing."
+      "note": "Official material documents varsity home use; confirm the exact fixture and location before traveling."
     }
   },
   "lubbock-estacado": {
@@ -200,7 +200,7 @@ export const FOOTBALL_PROGRAM_EDITORIAL_B032_GROUP_3 = {
       "sourceUrl": "https://www.lubbockisd.org/o/athletics/page/plainscapital-park",
       "sourceLabel": "Official district or school facility evidence",
       "verifiedAt": "2026-12-17",
-      "note": "Use this facility only when confirmed by the latest official event listing."
+      "note": "Official material documents varsity home use; confirm the exact fixture and location before traveling."
     }
   },
   "lubbock-monterey": {
@@ -252,7 +252,7 @@ export const FOOTBALL_PROGRAM_EDITORIAL_B032_GROUP_3 = {
       "sourceUrl": "https://www.lubbockisd.org/o/athletics/page/plainscapital-park",
       "sourceLabel": "Official district or school facility evidence",
       "verifiedAt": "2026-12-17",
-      "note": "Use this facility only when confirmed by the latest official event listing."
+      "note": "Official material documents varsity home use; confirm the exact fixture and location before traveling."
     }
   }
 } satisfies Record<string, FootballProgramEditorial>;
