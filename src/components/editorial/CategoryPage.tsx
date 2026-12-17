@@ -50,7 +50,7 @@ function CategoryBreadcrumb({ belongsToExplore, belongsToTexasLife, current, inv
   );
 }
 
-export function CategoryPage({ category, eyebrow, title, intro, image, authorityHtml: originalAuthorityHtml, showDestinations = true, beforeStories, featuredTitle = "This month’s selection", maxFeaturedAgeDays }: {
+export function CategoryPage({ category, eyebrow, title, intro, image, authorityHtml: originalAuthorityHtml, showDestinations = true, heroCredit, beforeStories, featuredTitle = "This month’s selection", maxFeaturedAgeDays }: {
   category: CategorySlug;
   eyebrow: string;
   title: string;
@@ -58,6 +58,7 @@ export function CategoryPage({ category, eyebrow, title, intro, image, authority
   image?: ImageRef | undefined;
   authorityHtml?: string | null;
   showDestinations?: boolean;
+  heroCredit?: ReactNode;
   beforeStories?: ReactNode;
   featuredTitle?: string;
   maxFeaturedAgeDays?: number;
@@ -116,6 +117,8 @@ export function CategoryPage({ category, eyebrow, title, intro, image, authority
           </Container>
         </section>
       )}
+
+      {heroCredit}
 
       {category === "national-parks" ? <TexasNpsInventory /> : null}
 
