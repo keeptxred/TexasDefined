@@ -41,6 +41,8 @@ The seven sector pages compare at least three official alternatives each. TDLR/T
 
 ## Validation and review cadence
 
+Old-head native [Merge Gate run 50127421658](https://github.com/keeptxred/TexasDefined/actions/runs/50127421658) failed in two top-level checks from one underlying defect, not from build or runtime: the old patch removed the visitor workspace's existing nofollow query prefill. Corrected by keeping the original functional `/moving-to-texas?companyMove=employer#corporate-relocation` nofollow link **and** separate crawlable canonical editorial article link. Re-ran the exact failing `node scripts/data/validate-gsc-indexation-remediation.mjs` and full `npm run data:validate` locally, both exit 0. Await current-head native canonical premerge gate; older head successes/failures do not certify current head.
+
 Local targeted checks passed:
 - `node --experimental-strip-types scripts/data/validate-corporate-events.mjs` — includes exact ten-route, distinct content, source/disclosure and review deadline guards.
 - `node scripts/data/validate-texas-industries-authority.mjs`

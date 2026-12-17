@@ -42,7 +42,7 @@ export const START_BUSINESS_SEO_SECTIONS = [
   { heading: "Licenses, permits and local requirements", paragraphs: ["Texas does not require a general statewide business license, but regulated activities and professions can require state, federal, city or county approvals."], links: [] },
   { heading: "Hiring employees in Texas", paragraphs: ["Businesses that hire workers should review federal payroll and employment requirements, Texas unemployment-tax obligations and new-hire reporting rules."], links: [] },
   { heading: "Ongoing Texas business compliance", paragraphs: ["After launch, track tax and information-report deadlines, registered-agent details, permit renewals, local obligations and changes to ownership, addresses or entity records."], links: [] },
-  { heading: "Moving or expanding an existing company", paragraphs: ["If the business move includes employees or a new Texas site, business formation is only one part of the decision. Use the corporate relocation workflow for workforce, site-selection, housing, schools and commute planning."], links: [{ label: "Corporate relocation to Texas", href: "/article/corporate-relocation-to-texas" }] },
+  { heading: "Moving or expanding an existing company", paragraphs: ["If the business move includes employees or a new Texas site, business formation is only one part of the decision. Use the corporate relocation workflow for workforce, site-selection, housing, schools and commute planning."], links: [{ label: "Corporate relocation decision guide", href: "/article/corporate-relocation-to-texas" }] },
 ];
 
 export async function loadStartBusinessHead() {
