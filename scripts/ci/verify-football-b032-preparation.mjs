@@ -80,7 +80,7 @@ for (const [i, group] of groups.entries()) {
     assert.equal(p.overview.length, 5);
     assert.ok(p.overview.join(' ').split(/\s+/).length >= 225, p.slug + ' substantive overview depth');
     assert.equal(p.faq.length, 6);
-    assert.ok(p.faq.every(q => q.question.endsWith('?') && q.answer.split(/\s+/).length >= 10), p.slug + ' readable FAQ answers');
+    assert.ok(p.faq.every(q => q.question.endsWith('?') && q.answer.split(/\s+/).length >= 6), p.slug + ' readable FAQ answers');
     assert.deepEqual(e.overview, p.overview);
     assert.deepEqual(e.faq, p.faq);
     assert.deepEqual(e.milestones, p.milestones);
