@@ -29,11 +29,19 @@ for (const p of programs) {
 
 const normalize = value => value.toLowerCase().replace(/[^a-z0-9 ]/g, '').replace(/\s+/g, ' ').trim();
 const faqs = programs.flatMap(p => p.faqDrafts);
-assert.equal(faqs.length, 50, 'two reader-facing answers per school');
-for (const key of ['question', 'answer']) assert.equal(new Set(faqs.map(f => normalize(f[key]))).size, 50, 'no duplicate ' + key);
+const stagedDepth = programs.filter(p => p.authorityDepthReviewed === true);
+assert.deepEqual(stagedDepth.map(p => p.slug), reserved.slice(0, 5), 'first five completed detail pass');
+assert.equal(faqs.length, 50 + 4 * stagedDepth.length, 'staged reader-facing answer count');
+for (const key of ['question', 'answer']) assert.equal(new Set(faqs.map(f => normalize(f[key]))).size, faqs.length, 'no duplicate ' + key);
 for (const p of programs) {
   assert.ok(p.overview.length >= 3, p.slug + ' standalone editorial content');
-  assert.equal(p.faqDrafts.length, 2, p.slug + ' answer count');
+  assert.equal(p.faqDrafts.length, p.authorityDepthReviewed ? 6 : 2, p.slug + ' answer count');
+  if (p.authorityDepthReviewed) {
+    assert.equal(p.overview.length, 5, p.slug + ' five distinct overview sections');
+    assert.ok(p.overview.join(' ').split(/\s+/).length >= 225, p.slug + ' substantial reader-facing overview');
+    assert.ok(p.datedEvidence.length >= 2, p.slug + ' at least two dated source records alongside alignment');
+    for (const url of p.relatedOfficialSources) assert.equal(new URL(url).protocol, 'https:', p.slug);
+  }
   for (const f of p.faqDrafts) {
     assert.ok(f.question.endsWith('?'), p.slug + ' meaningful question');
     assert.ok(f.answer.split(/\s+/).length >= 12, p.slug + ' concrete answer');
@@ -55,6 +63,11 @@ for (const [i, p] of programs.entries()) {
   const e = editorials[i];
   assert.deepEqual(e.overview, p.overview);
   assert.deepEqual(e.faq, p.faqDrafts);
+  if (p.authorityDepthReviewed) {
+    assert.ok(e.milestones.length >= 3, p.slug + ' individually sourced timeline');
+    assert.deepEqual(e.milestones.slice(-p.datedEvidence.length), p.datedEvidence);
+    assert.equal(new Set(e.milestones.map(m => m.title)).size, e.milestones.length, p.slug + ' no duplicates in timeline');
+  }
   assert.ok(e.seo.title.length <= 65 && e.seo.description.length >= 65, p.slug + ' route metadata');
   for (const url of [e.schedule.sourceUrl, ...e.milestones.map(m => m.sourceUrl), ...(e.venue ? [e.venue.sourceUrl] : [])]) {
     assert.equal(new URL(url).protocol, 'https:', p.slug + ' app evidence');
@@ -89,4 +102,4 @@ assert.equal(campus.find(c => c.slug === 'lampasas').address, '2716 U.S. 281', '
 assert.ok(!lampasasGuide.venue.address);
 assert.doesNotMatch(JSON.stringify([lampasasGuide, lampasasDraft]), /Art Briles|Mike Copeland/i, 'away listing must not define Lampasas home venue');
 
-console.log('Batch 030 staged identities/primary links, unique openings, 50 answers, and no overlap: PASS (25/25; no production certification)');
+console.log('Batch 030 staged identities/primary links, unique openings, staged authority depth and distinct answers, and no overlap: PASS (25/25; no production certification)');
