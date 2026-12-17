@@ -1,0 +1,21 @@
+name: Football Batch028 second-five source contract
+on:
+  pull_request:
+    paths:
+      - 'src/data/high-school-football/program-editorial-b028-second-five.ts'
+      - 'src/data/high-school-football/batch028-second-five-county-edges.ts'
+      - 'scripts/ci/verify-football-b028-second-five-source.mjs'
+      - 'src/data/high-school-football/football-program-profile.server.ts'
+      - 'docs/football-authority/official-source-watch.json'
+      - '.github/workflows/verify-football-b028-second-five-source.yml'
+permissions:
+  contents: read
+jobs:
+  source-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/ci/verify-football-b028-second-five-source.mjs

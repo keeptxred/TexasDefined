@@ -14,6 +14,10 @@ export type VerifiedFootballSchoolIdentity = {
 // Verify identities classification-first (6A, then 5A through 1A); the original user-supplied seed list
 // must never control profile availability, public order, or enrichment priority.
 export const VERIFIED_FOOTBALL_SCHOOL_IDENTITIES: readonly VerifiedFootballSchoolIdentity[] = [
+  { slug: 'kemp', mascot: 'Yellowjackets', sourceUrl: 'https://www.kempisd.org/133629_3', sourceLabel: 'Official school or district identity', verifiedAt: '2026-12-17' },
+  { slug: 'kenedy', mascot: 'Lions', sourceUrl: 'https://www.kenedyisd.com/departments/athletics/football', sourceLabel: 'Official school or district identity', verifiedAt: '2026-12-17' },
+  { slug: 'kennedale', mascot: 'Wildcats', sourceUrl: 'https://www.kennedaleisd.net/departments/sports', sourceLabel: 'Official school or district identity', verifiedAt: '2026-12-17' },
+  { slug: 'kerens', mascot: 'Bobcats', sourceUrl: 'https://www.kerensisd.org/page/home-1', sourceLabel: 'Official school or district identity', verifiedAt: '2026-12-17' },
   { slug: 'keene', mascot: 'Chargers', sourceUrl: 'https://khs.keeneisd.org/', sourceLabel: 'Official school identity', verifiedAt: '2026-12-16' },
   { slug: 'kaufman', mascot: 'Lions', sourceUrl: 'https://www.kaufmanisd.net/o/khs/article/3126121', sourceLabel: 'Official school identity', verifiedAt: '2026-12-16' },
   { slug: 'katy-morton-ranch', mascot: 'Mavericks', sourceUrl: 'https://mrhs.katyisd.org/athletics/home', sourceLabel: 'Official school or UIL athletics identity', verifiedAt: '2026-12-15' },

@@ -2531,6 +2531,41 @@
       "reviewAfter": "2027-03-16",
       "contentFingerprint": null,
       "lastObservedAt": null
+    },
+    {
+      "slug": "keller-timber-creek",
+      "url": "https://tchs.kellerisd.net/athletics",
+      "reviewAfter": "2027-03-17",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "kemp",
+      "url": "https://www.kempisd.org/133629_3",
+      "reviewAfter": "2027-03-17",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "kenedy",
+      "url": "https://www.kenedyisd.com/departments/athletics/football",
+      "reviewAfter": "2027-03-17",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "kennedale",
+      "url": "https://www.kennedaleisd.net/departments/sports",
+      "reviewAfter": "2027-03-17",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "kerens",
+      "url": "https://www.kerensisd.org/athletics",
+      "reviewAfter": "2027-03-17",
+      "contentFingerprint": null,
+      "lastObservedAt": null
     }
   ]
 }
