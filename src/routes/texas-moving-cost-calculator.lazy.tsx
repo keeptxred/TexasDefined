@@ -1,3 +1,4 @@
+import { MovingBudgetEvidence } from '@/components/calculators/MovingBudgetEvidence';
 import { createLazyFileRoute, Link } from '@tanstack/react-router';
 import { CitationTrustPanel } from '@/components/authority/CitationTrustPanel';
 import { CalculatorPage } from '@/components/calculators/CalculatorPage';
@@ -40,6 +41,7 @@ function TexasMovingCostCalculatorPage() {
   return (
     <CalculatorPage eyebrow="Moving to or within Texas" title={pageTitle} description={movingCostDescription}>
       <MovingCostCalculator />
+      <MovingBudgetEvidence topic="movingCost" />
 
       <section className="mt-14 border-t border-border pt-10" aria-labelledby="moving-cost-method-heading">
         <p className="eyebrow text-primary">Moving estimate methodology</p>

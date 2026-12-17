@@ -39,7 +39,7 @@ export function TaxUnitAuthorityCohort({ evidence, history, name }: { evidence: 
     {conflict != null || olderThanState ? <p className="mt-5 max-w-4xl text-sm leading-6"><strong>Local estimate withheld:</strong> the newest locally documented row and statewide reporting need reconciliation before a rate-only estimate is presented.</p> : <>
       <h3 className="mt-8 font-display text-2xl">Illustrative {current.year} tax on a fixed taxable value</h3>
       <p className="mt-2 max-w-4xl text-sm leading-6">Taxable value ÷ 100 × adopted rate. These are hypothetical values already taxable by this specific unit, after any applicable unit-specific exemptions. They are not market values, parcel assessments or a complete bill.</p>
-      <div className="mt-4 overflow-x-auto"><table className="w-full min-w-[30rem] text-left text-sm">
+      <div className="mt-4 overflow-x-auto"><table className="w-full text-left text-sm" style={{ minWidth: '30rem' }}>
         <thead><tr className="border-b border-border"><th scope="col" className="py-3">Assumed taxable value</th><th scope="col">{prior.year} local rate</th><th scope="col">{current.year} local rate</th><th scope="col">Rate-only difference</th></tr></thead>
         <tbody>{[100000,250000,500000].map(value => <tr key={value} className="border-b border-border"><th scope="row" className="py-3 font-semibold">{money(value)}</th><td>{money(charge(value, prior.totalRate))}</td><td>{money(charge(value, current.totalRate))}</td><td>{signedMoney(charge(value, current.totalRate - prior.totalRate))}</td></tr>)}</tbody>
       </table></div>
