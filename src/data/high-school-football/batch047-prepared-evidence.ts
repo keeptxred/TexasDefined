@@ -511,5 +511,45 @@ export const BATCH047_CAMPUS_COUNTY_EVIDENCE = [
     "nces": "484107004669",
     "source": "https://rptsvr1.tea.texas.gov/cgi/sas/broker?_debug=0&_program=perfrept.perfmast.sas&_service=marykay&ccyy=2026&id=170907001&lev=C&prgopt=reports%2Facct%2Fcomparison_group.sas",
     "addressSource": "https://highschool.splendoraisd.org/"
+  },
+  {
+    "slug": "spring",
+    "county": "harris",
+    "address": "19428 Interstate 45 North, Spring, TX 77373",
+    "nces": "484122004720",
+    "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=484122004720&Search=1",
+    "addressSource": "https://www.springisd.org/o/shs"
+  },
+  {
+    "slug": "spring-dekaney",
+    "county": "harris",
+    "address": "22351 Imperial Valley Drive, Houston, TX 77073",
+    "nces": "484122010786",
+    "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=484122010786&Search=1",
+    "addressSource": "https://dhs.springisd.org/o/dhs/page/contact-us"
+  },
+  {
+    "slug": "spring-westfield",
+    "county": "harris",
+    "address": "16713 Ella Boulevard, Houston, TX 77090",
+    "nces": "484122004721",
+    "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=484122004721&Search=1",
+    "addressSource": "https://whs.springisd.org/o/whs/page/about-westfield"
+  },
+  {
+    "slug": "springtown",
+    "county": "parker",
+    "address": "915 West Highway 199, Springtown, TX 76082",
+    "nces": "484128004729",
+    "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=484128004729&Search=1",
+    "addressSource": "https://www.springtownisd.net/o/shs/page/contact-us"
+  },
+  {
+    "slug": "spur",
+    "county": "dickens",
+    "address": "800 North Williams Avenue, Spur, TX 79370",
+    "nces": "480000204732",
+    "source": "https://rptsvr1.tea.texas.gov/cgi/sas/broker?_debug=0&_program=perfrept.perfmast.sas&_service=marykay&ccyy=2026&id=063903001&lev=C&prgopt=reports%2Facct%2Fcomparison_group.sas",
+    "addressSource": "https://www.spurbulldogs.com/page/contact-us"
   }
 ] as const;

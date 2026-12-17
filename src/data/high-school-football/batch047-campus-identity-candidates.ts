@@ -158,5 +158,45 @@ export const BATCH047_CAMPUS_IDENTITY_CANDIDATES = [
     "identitySource": "https://www.splendoraisd.org/250976_3",
     "mascot": "Wildcats",
     "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "spring",
+    "campusId": "484122004720",
+    "schoolName": "Spring High School",
+    "identitySource": "https://www.springisd.org/o/SHS/live-feed?page_no=7",
+    "mascot": "Lions",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "spring-dekaney",
+    "campusId": "484122010786",
+    "schoolName": "Andy Dekaney High School",
+    "identitySource": "https://dhs.springisd.org/",
+    "mascot": "Wildcats",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "spring-westfield",
+    "campusId": "484122004721",
+    "schoolName": "Westfield High School",
+    "identitySource": "https://whs.springisd.org/o/whs/page/about-westfield",
+    "mascot": "Mustangs",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "springtown",
+    "campusId": "484128004729",
+    "schoolName": "Springtown High School",
+    "identitySource": "https://www.springtownisd.net/o/shs/",
+    "mascot": "Porcupines",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "spur",
+    "campusId": "480000204732",
+    "schoolName": "Spur School",
+    "identitySource": "https://www.spurbulldogs.com/",
+    "mascot": "Bulldogs",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
   }
 ] as const;

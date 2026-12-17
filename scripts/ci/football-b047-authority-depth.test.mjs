@@ -8,7 +8,8 @@ import {BATCH047_CAMPUS_IDENTITY_CANDIDATES as identities} from '../../src/data/
 import {BATCH047_AUTHORITY_SECOND_FIVE} from '../../src/data/high-school-football/batch047-authority-second-five.ts';
 import {BATCH047_AUTHORITY_THIRD_FIVE} from '../../src/data/high-school-football/batch047-authority-third-five.ts';
 import {BATCH047_AUTHORITY_FOURTH_FIVE} from '../../src/data/high-school-football/batch047-authority-fourth-five.ts';
-const groups=[BATCH047_AUTHORITY_FIRST_FIVE, BATCH047_AUTHORITY_SECOND_FIVE, BATCH047_AUTHORITY_THIRD_FIVE, BATCH047_AUTHORITY_FOURTH_FIVE];
+import {BATCH047_AUTHORITY_FIFTH_FIVE} from '../../src/data/high-school-football/batch047-authority-fifth-five.ts';
+const groups=[BATCH047_AUTHORITY_FIRST_FIVE, BATCH047_AUTHORITY_SECOND_FIVE, BATCH047_AUTHORITY_THIRD_FIVE, BATCH047_AUTHORITY_FOURTH_FIVE, BATCH047_AUTHORITY_FIFTH_FIVE];
 const actual=Object.values(Object.assign({},...groups));
 const reg=JSON.parse(fs.readFileSync(new URL('../../docs/football-authority/REGISTRY.json',import.meta.url),'utf8'));
 test('B047 exact 25 prior-unreviewed canonicals and physical campus county evidence',()=>{
@@ -102,4 +103,17 @@ assert.ok(by('southland').milestones.every(x=>x.sourceUrl.includes('southlandisd
 assert.match(by('south-san-antonio').milestones.find(x=>x.date==='2026-10-22').body,/freshman rather than varsity/);
 assert.match(by('spearman').milestones.find(x=>x.date==='2026-12-04').body,/visitors/);
 assert.match(by('splendora').milestones.find(x=>x.date==='2026-08-20').body,/scrimmage/);
+});
+
+test('B047 final exact 25 independently sourced campuses, six-man scopes and nonduplicating alias',()=>{
+assert.equal(actual.length,25);
+const spring=actual.filter(p=>['spring','spring-dekaney','spring-westfield'].includes(p.slug));
+assert.deepEqual(spring.map(p=>p.name),['Spring Lions','Dekaney Wildcats','Westfield Mustangs']);
+assert.equal(new Set(county.filter(c=>spring.some(p=>p.slug===c.slug)).map(c=>c.nces)).size,3);
+assert.ok(spring.every(p=>p.classification==='6A'&&p.district===14));
+assert.equal(actual.find(p=>p.slug==='springtown').classification,'4A');
+assert.equal(actual.find(p=>p.slug==='spur').division,1);
+assert.equal(actual.find(p=>p.slug==='southland').division,2);
+assert.equal(actual.filter(p=>p.name==='Southwest Legacy Titans').length,1);
+assert.ok(!actual.some(p=>p.slug==='san-antonio-legacy'));
 });
