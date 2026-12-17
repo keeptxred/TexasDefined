@@ -2,7 +2,7 @@
 export const BATCH034_FIRST_FIVE_AUTHORITY_DEPTH = {
   "mcallen-memorial": {
     "county": "Hidalgo",
-    "countySource": "https://nces.ed.gov/ccd/schoolsearch/school_list.asp?ID=483486009300&Miles=10&SchoolPageNum=7&Search=1&Zip=78539",
+    "countySource": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=482967005548",
     "watch": "https://memorial.mcallenisd.org/o/memorialhs/live-feed?page_no=2",
     "body": [
       "For an example of why the opponent line matters, the school's September 2026 Week 4 notice marked the Mustangs as playing at McHi but still named Veterans Memorial Stadium. The Week 5 notice gave the same venue for Rio Grande City with Memorial listed first. The two listings identify different matchups, not separate stadiums.",
@@ -90,7 +90,7 @@ export const BATCH034_FIRST_FIVE_AUTHORITY_DEPTH = {
   },
   "mccamey": {
     "county": "Upton",
-    "countySource": "https://nces.ed.gov/globallocator/index.asp?CS=6B60FC0&College=1&Library=1&PrivSchool=1&School=1&State=&city=&itemname=mcc&miles=&search=1&sortby=name&zipcode=",
+    "countySource": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=482970003346",
     "watch": "https://www.mcisd.esc18.net/athletics?filter_ids=128601",
     "body": [
       "The UIL's 2006–07 state archive identifies McCamey as the 1A Division I finalist against Alto. Its contemporaneous bracket identifies the competition as eleven-man. This matters because some modern records use a different class label; use the original tournament designation when describing that Badgers season.",
@@ -134,7 +134,7 @@ export const BATCH034_FIRST_FIVE_AUTHORITY_DEPTH = {
   },
   "mcgregor": {
     "county": "McLennan",
-    "countySource": "https://nces.ed.gov/ccd/schooLSearch/school_list.asp?County=Mclennan+County&Search=1&State=48",
+    "countySource": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=482982003354",
     "watch": "https://www.mcgregor-isd.org/tickets",
     "body": [
       "Two years in the UIL archive illustrate why a program summary should preserve season labels. The championship record lists McGregor as a 2A finalist against Van in 1979 and as a 3A finalist against Cuero in 1987. Those are final appearances, not Bulldogs titles or claims about the modern playoff division.",
@@ -155,7 +155,7 @@ export const BATCH034_FIRST_FIVE_AUTHORITY_DEPTH = {
       ],
       [
         "Which county contains the campus?",
-        "NCES's public school directory places the McGregor campus in McLennan County."
+        "The NCES campus record lists McGregor High School in McLennan County."
       ]
     ],
     "milestones": [

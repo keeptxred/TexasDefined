@@ -125,7 +125,7 @@ export const BATCH034_SECOND_FIVE_PUBLICATION = {
   },
   "mclean": {
     "county": "Gray",
-    "countySource": "https://nces.ed.gov/pubs2003/2003310c.pdf#page=43",
+    "countySource": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=482988003364",
     "watch": "https://www.mcleanisd.com/athletics",
     "body": [
       "McLean ISD lists 600 Rowe Street for the district and offers a football section on its athletics site. That street address identifies the school organization; for a game check the actual host and field on the current listing. A season archive does not establish the gate or parking route.",
@@ -157,7 +157,7 @@ export const BATCH034_SECOND_FIVE_PUBLICATION = {
       ],
       [
         "Which county is the program based in?",
-        "NCES's district directory associates McLean ISD in McLean with Gray County."
+        "The NCES campus record lists McLean School in Gray County."
       ]
     ],
     "milestones": [
@@ -185,7 +185,7 @@ export const BATCH034_SECOND_FIVE_PUBLICATION = {
   },
   "meadow": {
     "county": "Terry",
-    "countySource": "https://nces.ed.gov/ccd/districtsearch/district_detail.asp?ID2=4830000",
+    "countySource": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=483000003370",
     "watch": "https://www.meadowisd.net/athletics",
     "body": [
       "Meadow’s Broncos play six-man football. UIL’s June revision puts Meadow in Division II District 4 for 2026–28. The school district lists 604 4th Street in Meadow; that is its administrative address and does not identify the public entrance to the football field.",
@@ -217,7 +217,7 @@ export const BATCH034_SECOND_FIVE_PUBLICATION = {
       ],
       [
         "Which county is Meadow ISD in?",
-        "The NCES district record lists Terry County."
+        "The NCES campus record lists Meadow School in Terry County."
       ]
     ],
     "milestones": [
@@ -245,7 +245,7 @@ export const BATCH034_SECOND_FIVE_PUBLICATION = {
   },
   "medina": {
     "county": "Bandera",
-    "countySource": "https://nces.ed.gov/pubs2005/2005315b.pdf#page=161",
+    "countySource": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=483003003372",
     "watch": "https://www.medinaisd.org/page/page_calendar?calID=143122",
     "body": [
       "Medina ISD's Bobcats are based at One Bobcat Lane in Medina, in Bandera County. Do not confuse the team with Medina Valley or use Medina County as the campus county. The UIL lists the Medina Bobcats in six-man Division I District 16 for 2026–28.",
@@ -257,7 +257,7 @@ export const BATCH034_SECOND_FIVE_PUBLICATION = {
     "faq": [
       [
         "Is Medina High School in Medina County?",
-        "No. The NCES district directory places Medina ISD in Bandera County."
+        "No. The NCES campus record lists Medina School in Bandera County."
       ],
       [
         "Is Medina the same as Medina Valley?",

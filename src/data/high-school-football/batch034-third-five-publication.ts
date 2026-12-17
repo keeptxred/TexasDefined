@@ -123,7 +123,7 @@ export const BATCH034_THIRD_FIVE_PUBLICATION = {
   },
   "memphis": {
     "county": "Hall",
-    "countySource": "https://nces.ed.gov/globallocator/index.asp?CS=FFE8C0A8&School=1&itemname=South&miles=20&search=1&sortby=name&zipcode=Res++",
+    "countySource": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=483018003381",
     "watch": "https://www.memphisisd.net/athletics",
     "body": [
       "The Cyclones are the Memphis ISD football program in Hall County, Texas. The district uses 1501 High Street in its directory. Use the dated football schedule or host directions to identify a game entrance rather than treating the district's general address as a stadium gate.",

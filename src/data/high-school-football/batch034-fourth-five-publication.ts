@@ -62,7 +62,7 @@ export const BATCH034_FOURTH_FIVE_PUBLICATION = {
   },
   "merkel": {
     "county": "Taylor",
-    "countySource": "https://nces.ed.gov/globallocator/index.asp?CS=FFE8C0A8&School=1&itemname=South&miles=20&search=1&sortby=name&zipcode=Res++",
+    "countySource": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=483034003396",
     "watch": "https://www.merkelisd.net/schedules",
     "body": [
       "Merkel High School lists 2000 S. 7th Street in Taylor County. The district office is on South 5th Street and the middle school is on Ash. These school addresses are useful for identifying the correct Badgers campus, not establishing a varsity stadium gate.",
