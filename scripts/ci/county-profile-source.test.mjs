@@ -17,13 +17,19 @@ await assert.rejects(readCountySource(url, 'text/html', response => response.tex
   async () => ({ ok: false, status: 503 })), /HTTP 503/);
 
 let attempts = 0;
+let now = 100;
 const lookup = retryableCountySource('fixture', async () => {
   if (++attempts === 1) throw new Error('No county records returned');
   return new Map([['verified', 'example']]);
-});
+}, () => now);
 const first = lookup();
 assert.equal(lookup(), first, 'concurrent attempts must coalesce');
 await assert.rejects(first, /No county records returned/);
+now += 29_999;
+assert.equal(lookup(), first, 'the same failure is reused until the retry window');
+await assert.rejects(lookup(), /No county records returned/);
+assert.equal(attempts, 1, 'an outage must not retry on every request');
+now += 1;
 const valid = await lookup();
 assert.equal(valid.get('verified'), 'example');
 assert.equal(valid.get('not-listed'), undefined, 'valid absence is not a source error');
