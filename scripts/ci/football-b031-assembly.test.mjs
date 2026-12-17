@@ -14,6 +14,9 @@ test('authoring does not assign or certify a new batch',()=>{
  if(registry.batch.number!==31){
   assert.equal(checkB031Registry(registry),'unassigned-preview');
   assert.throws(()=>checkB031Registry(registry,{requireAssigned:true}),/protected assignment/);
+ } else if(registry.batch.state==='VERIFIED_BATCH_031_COMPLETE'){
+   assert.equal(checkB031Registry(registry),'historical-certified');
+   assert.throws(()=>checkB031Registry(registry,{requireAssigned:true}),/protected assignment/);
  } else assert.equal(checkB031Registry(registry,{requireAssigned:true}),'protected-intake');
  const fabricated={...registry,completedBatches:registry.completedBatches.filter(row=>row.number!==30),batch:{number:31,state:'ASSIGNED_BATCH_031',slugs:[...B031_SLUGS],individuallyVerified:0}};
  assert.throws(()=>checkB031Registry(fabricated,{requireAssigned:true}),/independently audited Batch030/);
@@ -55,5 +58,15 @@ test('exact URLs share the existing bounded watch, with normal evidence-field va
   const rows=ledger.sources.filter(row=>row.slug===slug);
   assert.equal(rows.length,1,slug);
   assert.equal(rows[0].url,getBatch031Editorial(slug).schedule.sourceUrl);
+ }
+});
+
+import {certifiedBatch031,batch031AssignedHistoryView,assertExactBatch031Graduation} from './football-b031-preassignment.mjs';
+test('exact graduation reverses to assigned blob and cannot accept tampered audit, school or unrelated data',()=>{
+ if(registry.batch.state!=='VERIFIED_BATCH_031_COMPLETE')return;
+ const prior=batch031AssignedHistoryView(registry);
+ assertExactBatch031Graduation(prior,registry);
+ for(const mutate of [r=>{r.batch.technicalAcceptance.independentArtifactAuditRunId++},r=>{r.schoolRecords[0].name+=' changed'},r=>{r.schoolRecords.find(x=>x.slug===B031_SLUGS[0]).technicalBrowserRun++}]){
+  const bad=structuredClone(registry); mutate(bad); assert.equal(certifiedBatch031(bad),false);
  }
 });
