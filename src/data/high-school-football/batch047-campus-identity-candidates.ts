@@ -78,5 +78,45 @@ export const BATCH047_CAMPUS_IDENTITY_CANDIDATES = [
     "identitySource": "https://www.snyderisd.net/article/3169595",
     "mascot": "Tigers",
     "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "somerset",
+    "campusId": "484074004623",
+    "schoolName": "Somerset High School",
+    "identitySource": "https://www.somersettx.gov/bulldog-football",
+    "mascot": "Bulldogs",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "somerville",
+    "campusId": "484077004626",
+    "schoolName": "Somerville High School",
+    "identitySource": "https://www.somervilleisd.org/live-feed?page_no=8",
+    "mascot": "Yeguas",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "sonora",
+    "campusId": "484080004629",
+    "schoolName": "Sonora Secondary School",
+    "identitySource": "https://cdnsm5-ss5.sharpschool.com/UserFiles/Servers/Server_3114456/File/CalendarsandSchedules/Athletic/2026-2027/2026%20Football%20Schedule.pdf#page=1",
+    "mascot": "Broncos",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "south-garland",
+    "campusId": "482034002042",
+    "schoolName": "South Garland High School",
+    "identitySource": "https://www.garlandisdschools.net/sghs/about/spirit-history",
+    "mascot": "Titans",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "south-grand-prairie",
+    "campusId": "482142002162",
+    "schoolName": "South Grand Prairie High School",
+    "identitySource": "https://sgphs.gpisd.org/school-news",
+    "mascot": "Warriors",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
   }
 ] as const;

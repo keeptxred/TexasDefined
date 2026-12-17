@@ -431,5 +431,45 @@ export const BATCH047_CAMPUS_COUNTY_EVIDENCE = [
     "nces": "484065004601",
     "source": "https://rptsvr1.tea.texas.gov/cgi/sas/broker?_debug=0&_program=perfrept.perfmast.sas&_service=marykay&ccyy=2026&id=208902&lev=D&prgopt=reports%2Facct%2Fca.sas",
     "addressSource": "https://www.snyderisd.net/page/our-district"
+  },
+  {
+    "slug": "somerset",
+    "county": "bexar",
+    "address": "7650 South Loop 1604 West, Somerset, TX 78069",
+    "nces": "484074004623",
+    "source": "https://rptsvr1.tea.texas.gov/cgi/sas/broker?_debug=0&_program=perfrept.perfmast.sas&_service=marykay&ccyy=2026&dds_report=D9&id=015909001&lev=C&prgopt=reports%2Facct%2Fdistinctions.sas",
+    "addressSource": "https://www.sisdk12.net/o/shs/page/contact-our-school/"
+  },
+  {
+    "slug": "somerville",
+    "county": "burleson",
+    "address": "570 8th Street, Somerville, TX 77879",
+    "nces": "484077004626",
+    "source": "https://rptsvr1.tea.texas.gov/cgi/sas/broker?_debug=0&_program=perfrept.perfmast.sas&_service=marykay&ccyy=2026&dds_report=D9&id=026902001&lev=C&prgopt=reports%2Facct%2Fdistinctions.sas",
+    "addressSource": "https://www.somervilleisd.org/o/shs"
+  },
+  {
+    "slug": "sonora",
+    "county": "sutton",
+    "address": "807 South Concho Avenue, Sonora, TX 76950",
+    "nces": "484080004629",
+    "source": "https://rptsvr1.tea.texas.gov/cgi/sas/broker?_debug=0&_program=perfrept.perfmast.sas&_service=marykay&ccyy=2025&id=218901&lev=D&prgopt=reports%2Facct%2Fca.sas",
+    "addressSource": "https://www.sonoraisd.net/contact_us"
+  },
+  {
+    "slug": "south-garland",
+    "county": "dallas",
+    "address": "600 Colonel Drive, Garland, TX 75043",
+    "nces": "482034002042",
+    "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=482034002042&Search=1",
+    "addressSource": "https://www.garlandisd.net/choose-your-school/school-directory/south-garland-high-school"
+  },
+  {
+    "slug": "south-grand-prairie",
+    "county": "dallas",
+    "address": "301 West Warrior Trail, Grand Prairie, TX 75052",
+    "nces": "482142002162",
+    "source": "https://rptsvr1.tea.texas.gov/cgi/sas/broker?_debug=0&_program=perfrept.perfmast.sas&_service=marykay&ccyy=2026&dds_report=D9&id=057910003&lev=C&prgopt=reports%2Facct%2Fdistinctions.sas",
+    "addressSource": "https://sgphs.gpisd.org/"
   }
 ] as const;
