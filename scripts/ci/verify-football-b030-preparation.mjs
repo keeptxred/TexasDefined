@@ -26,4 +26,20 @@ for (const p of programs) {
     assert.equal(p.alignment, r.classification + (r.division === 1 ? ' DI' : r.division === 2 ? ' DII' : '') + ' District ' + r.district, p.slug);
   }
 }
-console.log('Batch 030 staged identities/primary links, unique openings and no overlap: PASS (25/25; no production certification)');
+
+const normalize = value => value.toLowerCase().replace(/[^a-z0-9 ]/g, '').replace(/\s+/g, ' ').trim();
+const faqs = programs.flatMap(p => p.faqDrafts);
+assert.equal(faqs.length, 50, 'two reader-facing answers per school');
+for (const key of ['question', 'answer']) assert.equal(new Set(faqs.map(f => normalize(f[key]))).size, 50, 'no duplicate ' + key);
+for (const p of programs) {
+  assert.ok(p.overview.length >= 3, p.slug + ' standalone editorial content');
+  assert.equal(p.faqDrafts.length, 2, p.slug + ' answer count');
+  for (const f of p.faqDrafts) {
+    assert.ok(f.question.endsWith('?'), p.slug + ' meaningful question');
+    assert.ok(f.answer.split(/\s+/).length >= 12, p.slug + ' concrete answer');
+  }
+  if (p.additionalEvidence) assert.equal(new URL(p.additionalEvidence.source).protocol, 'https:', p.slug + ' public evidence');
+  assert.ok(!p.faqThemes && !p.faqDraft, p.slug + ' no dangling outline');
+}
+
+console.log('Batch 030 staged identities/primary links, unique openings, 50 answers, and no overlap: PASS (25/25; no production certification)');
