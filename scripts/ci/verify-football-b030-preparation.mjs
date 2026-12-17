@@ -42,4 +42,25 @@ for (const p of programs) {
   assert.ok(!p.faqThemes && !p.faqDraft, p.slug + ' no dangling outline');
 }
 
+
+const editorials = shards.flatMap((_, i) => {
+  const path = '../../src/data/high-school-football/program-editorial-b030-group-' + (i + 1) + '.ts';
+  const source = readFileSync(new URL(path, import.meta.url), 'utf8');
+  const match = source.match(/ = (\{[\s\S]+\}) satisfies Record<string, FootballProgramEditorial>;/);
+  assert.ok(match, 'typed staging module ' + (i + 1));
+  return Object.values(JSON.parse(match[1]));
+});
+assert.deepEqual(editorials.map(e => e.slug), reserved);
+for (const [i, p] of programs.entries()) {
+  const e = editorials[i];
+  assert.deepEqual(e.overview, p.overview);
+  assert.deepEqual(e.faq, p.faqDrafts);
+  assert.ok(e.seo.title.length <= 65 && e.seo.description.length >= 65, p.slug + ' route metadata');
+  for (const url of [e.schedule.sourceUrl, ...e.milestones.map(m => m.sourceUrl), ...(e.venue ? [e.venue.sourceUrl] : [])]) {
+    assert.equal(new URL(url).protocol, 'https:', p.slug + ' app evidence');
+  }
+  for (const field of ['photo', 'season', 'coach']) assert.ok(!(field in e), p.slug + ' exclude unverified ' + field);
+  assert.ok(!e.venue?.address, p.slug + ' no implied spectator entrance');
+}
+
 console.log('Batch 030 staged identities/primary links, unique openings, 50 answers, and no overlap: PASS (25/25; no production certification)');
