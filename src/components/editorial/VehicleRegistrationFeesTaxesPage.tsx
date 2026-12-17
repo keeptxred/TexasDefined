@@ -65,8 +65,8 @@ export function VehicleRegistrationFeesTaxesPage() {
         </header>
 
         <section className="grid gap-8 border-b border-border py-10 lg:grid-cols-[15rem_1fr]">
-          <div><p className="eyebrow text-primary">Common charges</p><h2 className="mt-2 font-display text-3xl">What can appear on the bill</h2></div>
-          <div>
+          <div className="min-w-0"><p className="eyebrow text-primary">Common charges</p><h2 className="mt-2 font-display text-3xl">What can appear on the bill</h2></div>
+          <div className="min-w-0">
             <p className="max-w-3xl text-base leading-7 text-muted-foreground">The final total depends on vehicle type and weight, county, title transaction, inspection status, plate choice, tax treatment and payment method. These are current statewide or commonly listed TxDMV amounts, not a guaranteed quote for a specific vehicle.</p>
             <div className="mt-6 overflow-x-auto border border-border">
               <table className="w-full min-w-[780px] text-left text-sm">
