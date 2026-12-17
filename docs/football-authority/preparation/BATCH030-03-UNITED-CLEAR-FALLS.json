@@ -16,9 +16,23 @@
       },
       "overview": [
         "The United High Longhorns have their own football page within United ISD. Select that named campus rather than treating 'United' in a citywide schedule as the entire district.",
-        "The football class is shared with Alexander, Johnson and United South. The Longhorns are distinct from every one of those teams even when a district facility appears on the schedule."
+        "The football class is shared with Alexander, Johnson and United South. The Longhorns are distinct from every one of those teams even when a district facility appears on the schedule.",
+        "Use United High’s football page to pick the Longhorns, then check the district athletics listing for the event. United ISD also publishes general information about its Student Activity Complex, which is not proof that a particular listing uses it."
       ],
-      "reviewState": "Draft: expand with independent campus/venue references, verified historical or district context and school-specific reader questions before implementation."
+      "reviewState": "Visitor and alignment draft staged; not release-certified.",
+      "additionalEvidence": {
+        "source": "https://www.uisd.net/athletics"
+      },
+      "faqDrafts": [
+        {
+          "question": "Is United High the same football team as United South?",
+          "answer": "No. United High is the Longhorns; United South is the Panthers. Both belong to United ISD and appear in the same UIL football district."
+        },
+        {
+          "question": "What if a listing just says United?",
+          "answer": "Check the full campus and opponent against United High’s football page before treating it as the Longhorns’ game."
+        }
+      ]
     },
     {
       "slug": "laredo-united-south",
@@ -35,9 +49,23 @@
       },
       "overview": [
         "United South High School is the Panthers’ campus, not a southern athletic venue label or another name for United High.",
-        "The separate campus information and athletics pages make a useful two-step check: identify United South as the team, then confirm its particular opponent, home designation and site in official athletics listings."
+        "The separate campus information and athletics pages make a useful two-step check: identify United South as the team, then confirm its particular opponent, home designation and site in official athletics listings.",
+        "The district directory lists United South as its own school. For local United ISD matchups, a shared district venue can make the published home designation more useful than geography alone."
       ],
-      "reviewState": "Draft: expand with independent campus/venue references, verified historical or district context and school-specific reader questions before implementation."
+      "reviewState": "Visitor and alignment draft staged; not release-certified.",
+      "additionalEvidence": {
+        "source": "https://www.uisd.net/schools/united-south"
+      },
+      "faqDrafts": [
+        {
+          "question": "What does United South mean on a Laredo fixture?",
+          "answer": "It identifies United South High School. It does not identify a southern gate or a stadium."
+        },
+        {
+          "question": "Are the Panthers and Alexander district opponents?",
+          "answer": "UIL lists both in the 2026–28 District 30-6A football filing. Use the named game listing to confirm the venue."
+        }
+      ]
     },
     {
       "slug": "lazbuddie",
@@ -54,9 +82,23 @@
       },
       "overview": [
         "Use the Lazbuddie school athletics page to distinguish varsity six-man football from younger teams and other sports in a small-school calendar.",
-        "Lazbuddie’s 2026–28 football filing is in 1A Division II; class and district numbers from other sports are not interchangeable. Identify the home school and exact game site before setting a route."
+        "Lazbuddie’s 2026–28 football filing is in 1A Division II; class and district numbers from other sports are not interchangeable. Identify the home school and exact game site before setting a route.",
+        "Lazbuddie publishes a separate 2026 varsity football schedule in its athletics section. Start with that file rather than filtering dates out of the general school calendar, where different levels and events can appear."
       ],
-      "reviewState": "Draft: expand with independent campus/venue references, verified historical or district context and school-specific reader questions before implementation."
+      "reviewState": "Visitor and alignment draft staged; not release-certified.",
+      "additionalEvidence": {
+        "source": "https://www.lazbuddieisd.org/151275_2"
+      },
+      "faqDrafts": [
+        {
+          "question": "What should I select to find a Lazbuddie varsity game?",
+          "answer": "The school athletics listing has a separately labeled varsity football schedule. Confirm the actual host and game site for the entry you plan to attend."
+        },
+        {
+          "question": "Which six-man division is Lazbuddie in?",
+          "answer": "UIL lists Lazbuddie in 1A Division II District 3 for 2026–28 football."
+        }
+      ]
     },
     {
       "slug": "league-city-clear-creek",
@@ -73,14 +115,28 @@
       },
       "overview": [
         "Clear Creek High School is a single named Wildcats campus within Clear Creek ISD. A CCISD schedule mentioning the district is not evidence that the team is Clear Creek High.",
-        "The UIL football filing places three League City Clear Creek ISD schools together; use the exact Clear Creek name when selecting a game. A shared district stadium is not the school’s street address."
+        "The UIL football filing places three League City Clear Creek ISD schools together; use the exact Clear Creek name when selecting a game. A shared district stadium is not the school’s street address.",
+        "Clear Creek ISD’s athletics page separates its Veterans Memorial Stadium and Challenger Columbia references. It also gives parking information near Clear Creek High’s baseball fields for Veterans Memorial; use that only if the Wildcats’ event actually names Veterans Memorial."
       ],
-      "reviewState": "Draft: expand with independent campus/venue references, verified historical or district context and school-specific reader questions before implementation.",
+      "reviewState": "Visitor and alignment draft staged; not release-certified.",
       "campus": {
         "address": "2305 E Main St, League City",
         "countySource": "https://www.tdlr.texas.gov/TABS/Projects/TABS2027003179",
         "scope": "Physical campus only; not a verified game venue."
-      }
+      },
+      "additionalEvidence": {
+        "source": "https://www.ccisd.net/athletics"
+      },
+      "faqDrafts": [
+        {
+          "question": "Which Clear Creek name is the team?",
+          "answer": "Clear Creek High School is the Wildcats campus. Clear Creek ISD runs multiple schools with their own teams."
+        },
+        {
+          "question": "Does CCISD publish parking information for Veterans Memorial?",
+          "answer": "Yes. Its district athletics page includes stadium-specific parking information. Confirm the game is at that stadium before using it."
+        }
+      ]
     },
     {
       "slug": "league-city-clear-falls",
@@ -97,14 +153,28 @@
       },
       "overview": [
         "Find the Knights by the full Clear Falls campus name, not by the neighboring Clear Creek or Clear Springs labels.",
-        "Clear Falls shares the current 6A football district with both of those schools. CCISD’s Challenger Columbia venue page is a separate facility reference; confirm the particular fixture is there before plotting a trip."
+        "Clear Falls shares the current 6A football district with both of those schools. CCISD’s Challenger Columbia venue page is a separate facility reference; confirm the particular fixture is there before plotting a trip.",
+        "The Challenger Columbia page is a direct district facility reference for games that show that name; pair its venue information with the Clear Falls campus listing to identify both the host site and the Knights’ particular matchup."
       ],
-      "reviewState": "Draft: expand with independent campus/venue references, verified historical or district context and school-specific reader questions before implementation.",
+      "reviewState": "Visitor and alignment draft staged; not release-certified.",
       "campus": {
         "address": "4380 Village Way, League City",
         "countySource": "https://www.tdlr.texas.gov/TABS/Projects/EABPRJB1813957",
         "scope": "Physical campus only; not a verified game venue."
-      }
+      },
+      "additionalEvidence": {
+        "source": "https://www.ccisd.net/athletics/challenger-columbia-stadium"
+      },
+      "faqDrafts": [
+        {
+          "question": "Is Challenger Columbia Stadium another name for Clear Falls High?",
+          "answer": "No. It is a Clear Creek ISD stadium. Use the separate Clear Falls athletics page to identify the Knights’ game."
+        },
+        {
+          "question": "How do I rule out a Clear Creek or Clear Springs event?",
+          "answer": "Check for Clear Falls and the opponent together in the current event. All three campuses appear in District 18-6A football."
+        }
+      ]
     }
   ]
 }
