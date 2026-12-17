@@ -67,7 +67,7 @@ export const BATCH034_FOURTH_FIVE_PUBLICATION = {
     "body": [
       "Merkel High School lists 2000 S. 7th Street in Taylor County. The district office is on South 5th Street and the middle school is on Ash. These school addresses are useful for identifying the correct Badgers campus, not establishing a varsity stadium gate.",
       "The district’s athletics schedule page uses tabs for individual sports and levels. Select varsity football first, then check which team is hosting. The district's Fan Hudl link is for viewing and should not be mistaken for a confirmed admission option for a particular game.",
-      "UIL’s March 31 football revision lists Merkel in 3A Division II District 4 for 2026–28. A district-produced 2022 schedule marked games as District 5 in the same division. Comparing the two distinguishes a new alignment cycle from an error about the school.",
+      "UIL’s April 1 football revision lists Merkel in 3A Division II District 4 for 2026–28. A district-produced 2022 schedule marked games as District 5 in the same division. Comparing the two distinguishes a new alignment cycle from an error about the school.",
       "The 2022 schedule also shows why the venue column matters: it listed Clifton at Cisco while other varsity games were marked Merkel. That is a dated example of a third site, not directions for the current year. Use the new fixture if a team name and location differ.",
       "The high school’s current activity posts can share an account with middle-school updates. Check that the post names the varsity roster or game, and then follow the host’s current ticket and gate notice. Do not apply a Pep Rally, school activity or sub-varsity site to the varsity kickoff."
     ],
@@ -109,7 +109,7 @@ export const BATCH034_FOURTH_FIVE_PUBLICATION = {
         "https://www.merkelisd.net/athletics-home"
       ],
       [
-        "2026-03-31",
+        "2026-04-01",
         "UIL revision lists Merkel in District 4.",
         "https://www.uiltexas.org/files/alignments/3AD2FB_Rvsd3-31.pdf"
       ]
