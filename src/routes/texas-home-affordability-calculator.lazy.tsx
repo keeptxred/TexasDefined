@@ -1,3 +1,4 @@
+import { MovingBudgetEvidence } from '@/components/calculators/MovingBudgetEvidence';
 import { createLazyFileRoute, Link } from '@tanstack/react-router';
 import { CalculatorPage } from '@/components/calculators/CalculatorPage';
 import { AffordabilityCalculator } from '@/components/calculators/TexasPlanningCalculators';
@@ -54,6 +55,7 @@ function TexasHomeAffordabilityCalculatorPage() {
   return (
     <CalculatorPage eyebrow="Texas home affordability estimator" title="Texas home affordability calculator" description={description}>
       <AffordabilityCalculator />
+      <MovingBudgetEvidence topic="affordability" />
       <section className="mt-14 border-t border-border pt-10" aria-labelledby="affordability-cost-heading">
         <p className="eyebrow text-primary">Look beyond the purchase price</p>
         <h2 id="affordability-cost-heading" className="mt-3 font-display text-3xl">Estimate the housing payment your budget can carry</h2>

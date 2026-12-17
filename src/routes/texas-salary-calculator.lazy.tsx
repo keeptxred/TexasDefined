@@ -1,3 +1,4 @@
+import { MovingBudgetEvidence } from '@/components/calculators/MovingBudgetEvidence';
 import { createLazyFileRoute, Link } from '@tanstack/react-router';
 import { CalculatorPage } from '@/components/calculators/CalculatorPage';
 import { SalaryCalculator } from '@/components/calculators/TexasPlanningCalculators';
@@ -30,6 +31,7 @@ function TexasSalaryCalculatorPage() {
     <CalculatorPage eyebrow="Texas take-home pay calculator" title="Texas paycheck and take-home pay calculator" description={salaryDescription}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: salaryFaqJsonLd }} />
       <SalaryCalculator />
+      <MovingBudgetEvidence topic="salary" />
       <section className="mt-14 border-t border-border pt-10" aria-labelledby="salary-estimate-heading">
         <p className="eyebrow text-primary">From salary to paycheck</p>
         <h2 id="salary-estimate-heading" className="mt-3 font-display text-3xl">Estimate after-tax income and take-home pay in Texas</h2>

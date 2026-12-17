@@ -1,6 +1,8 @@
 import { Link } from '@tanstack/react-router';
 import { useMemo, useState, type Dispatch, type SetStateAction } from 'react';
 
+import { localBudgetScenarios, neutralHouseholdBudget } from '@/data/moving-budget-authority';
+import { DecisionSources } from '@/components/calculators/MovingBudgetEvidence';
 import type { LocalCostOfLivingProfile } from '@/data/local-cost-of-living';
 import { BreakdownChart, CalculatorActions, readCalculatorStateFromUrl, useCalculatorPersistence } from '@/components/property/PropertyCalculatorFramework';
 import { calculateCategoryBudgetComparison } from '@/lib/financial/planning';
@@ -20,14 +22,7 @@ const labels: readonly [BudgetKey, string][] = [
   ['other', 'Other recurring costs'],
 ];
 
-const initialBudget: Budget = {
-  housing: 2200,
-  transportation: 800,
-  utilities: 350,
-  insurance: 450,
-  food: 900,
-  other: 1000,
-};
+const initialBudget: Budget = neutralHouseholdBudget;
 
 function BudgetColumn({ title, budget, onChange }: { title: string; budget: Budget; onChange: (key: BudgetKey, value: number) => void }) {
   return <section className="border border-border p-5">
@@ -66,6 +61,8 @@ export function LocalCostOfLivingPage({ profile }: { profile: LocalCostOfLivingP
       setTargetBudget({ housing: saved.targetHousing, transportation: saved.targetTransportation, utilities: saved.targetUtilities, insurance: saved.targetInsurance, food: saved.targetFood, other: saved.targetOther });
     },
   });
+  const scenario = localBudgetScenarios[profile.slug as keyof typeof localBudgetScenarios];
+  const exampleTotals = scenario ? calculateCategoryBudgetComparison(initialBudget, scenario.target) : null;
   const targetBreakdown = labels.map(([key, label]) => ({ label, value: targetBudget[key] }));
 
   return <main className="container py-10 lg:py-14">
@@ -100,6 +97,22 @@ export function LocalCostOfLivingPage({ profile }: { profile: LocalCostOfLivingP
       <p className="mt-5 max-w-3xl text-base leading-7 text-muted-foreground">{profile.localContext}</p>
       <div className="mt-6 grid gap-4 md:grid-cols-3">{profile.planningPoints.map((point, index) => <div key={point} className="border border-border p-5"><span className="text-xs font-semibold uppercase tracking-[0.14em] text-primary">Check {index + 1}</span><p className="mt-3 text-sm leading-6 text-muted-foreground">{point}</p></div>)}</div>
     </section>
+
+    {scenario && exampleTotals && <section className="mt-12 border-y border-border py-8" aria-labelledby="local-budget-example-heading">
+      <h2 id="local-budget-example-heading" className="font-display text-3xl">{scenario.title}</h2>
+      <p className="mt-4 max-w-3xl leading-7 text-muted-foreground">{scenario.context}</p>
+      <p className="mt-3 text-sm text-muted-foreground">Illustrative monthly amounts, not local quotes, city averages or a recommendation.</p>
+      <table className="mt-5 w-full text-sm text-left">
+        <caption className="sr-only">Illustrative current and possible {profile.name} household spending</caption>
+        <thead><tr className="border-b border-border"><th scope="col" className="py-2">Category</th><th scope="col" className="py-2 text-right">Current</th><th scope="col" className="py-2 text-right">Possible</th></tr></thead>
+        <tbody>{labels.map(([key, label]) => <tr key={key} className="border-b border-border"><th scope="row" className="py-2 font-medium">{label}</th><td className="py-2 text-right">{money(initialBudget[key])}</td><td className="py-2 text-right">{money(scenario.target[key])}</td></tr>)}</tbody>
+        <tfoot><tr><th scope="row" className="py-3">Monthly total</th><td className="py-3 text-right font-semibold">{money(exampleTotals.currentMonthly)}</td><td className="py-3 text-right font-semibold">{money(exampleTotals.targetMonthly)}</td></tr></tfoot>
+      </table>
+      <p className="mt-3 font-semibold">Possible minus current: {money(exampleTotals.monthlyDifference)}/month, {money(exampleTotals.annualDifference)}/year.</p>
+      <button type="button" onClick={() => { setCurrentBudget({ ...initialBudget }); setTargetBudget({ ...scenario.target }); }} className="mt-4 rounded border border-primary px-4 py-2 text-sm font-semibold text-primary hover:bg-muted focus-visible:ring-2 focus-visible:ring-primary">Use this example in the calculator above (replaces current entries)</button>
+      <p className="mt-5 max-w-3xl leading-7 text-muted-foreground">{scenario.verify}</p>
+      <DecisionSources sources={[scenario.source]} />
+    </section>}
 
     <section className="mt-12 border-t border-border pt-10" aria-labelledby="local-tools-heading">
       <p className="eyebrow text-primary">Replace estimates with better inputs</p>

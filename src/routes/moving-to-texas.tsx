@@ -9,7 +9,7 @@ import type { Article, Destination } from "@/data/types";
 import { buildEditorialCollectionHead, buildMeta, canonicalLink } from "@/lib/seo";
 
 const description = "A source-backed Texas relocation research center for comparing cities and counties, migration, jobs, insurance, schools, utilities, household costs, address-level jurisdictions and new-resident paperwork.";
-const imageAlt = "A two-lane Texas farm road running to the horizon";
+const imageAlt = "AI-generated illustration of a two-lane Texas farm road running to the horizon";
 const seoTitle = "Moving to Texas: Cities, Costs, Data & Relocation Guide";
 
 type MovingToTexasLoaderData = {
