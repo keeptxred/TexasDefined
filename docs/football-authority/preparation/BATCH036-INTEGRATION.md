@@ -1,0 +1,7 @@
+# Batch036 isolated prep
+
+- [Exact reservation](https://github.com/keeptxred/TexasDefined/issues/8218#issuecomment-7817079546), protected base `57c65c80e8ba37ea2f76802ff86ce06b9916456a`, registry blob `f1eff8094185c659fcc2d132679dab0f7de075b3`.
+- Schools 1–5 have publication-depth dossiers; 6–25 remain in preparation. All 25 exact physical county records are pinned, with 24 federal facility points and the exact state-recorded private secondary school. Campus records are not football gates.
+- New Braunfels High and NBCA secondary campus are in Comal; Long Creek has a New Braunfels mailing city but its physical campus is in Guadalupe. Three New Caney ISD campuses have distinct NCES IDs and streets; West Fork's Kingwood mailing city does not move its campus out of Montgomery County. Keep the private NBCA roster placeholder 'NON_UIL_UNVERIFIED' untouched in prep; official 2025–26 TAPPS Division III honors support historic participation, not current division or district without current primary evidence.
+- Muenster's 2024 and 2025 titles belong to 2A Division II; latest realignment and UIL 2026 state-team profile are Division I. Mount Pleasant vs Mount Vernon Tigers are distinct programs. Muleshoe's 2008 championship belongs in its actual classification; Mullin's six-man history does not establish a stadium or entrance.
+- Serial intake only: rerun protected overlap and canonicals, wire county links and watches, then independent production browser evidence. No PR, route, prod, indexability or promotion.
