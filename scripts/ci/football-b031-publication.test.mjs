@@ -35,6 +35,6 @@ test('exact roster has independent physical county evidence without implying eve
   assert.doesNotMatch(data.lindsay.body.join(' '), /628 Knight Drive/);
   assert.match(data['lh-legacy-ranch'].body.join(' '), /450 County Road 258[^.]*temporary (?:campus|high school)/);
   assert.match(data['lh-legacy-ranch'].body.join(' '), /permanent campus at 1277 Legacy Ranch Drive/);
-  assert.match(data['longview-pine-tree'].body.join(' '), /3737 W Loop 281.*not the high school office/);
+  assert.match(data['longview-pine-tree'].body.join(' '), /3737 W Loop 281.*high school location on West Fairmont Street instead/);
   assert.doesNotMatch(byId['longview-pine-tree'].campusAddress, /3737/);
 });

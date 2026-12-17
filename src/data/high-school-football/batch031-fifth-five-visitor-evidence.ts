@@ -66,7 +66,7 @@ export const BATCH031_FIFTH_FIVE_VISITOR_EVIDENCE = {
     "sources": [
       "https://www.longviewisd.com/o/lhs",
       "https://www.longviewisd.com/article/1667067",
-      "https://www.uiltexas.org/football/state-team/longview-2018-2019-football",
+      "https://www.uiltexas.org/football/archives/P74",
       "https://www.uiltexas.org/files/alignments/6abb.pdf"
     ]
   },

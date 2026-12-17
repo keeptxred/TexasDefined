@@ -4,7 +4,7 @@ Reserved in #8218 comment 7815572456. Not protected intake, not production, not 
 
 Independent [county and venue review](https://github.com/keeptxred/TexasDefined/issues/8218#issuecomment-7816347973) and `batch031-campus-county-evidence.ts` supersede provisional county notes below. The dated 2024–25 public school geocodes prove physical counties, not game venues; the Legacy Ranch record uses the permanent campus and Lockhart uses the district-facing address corroborated by TDLR. Treat all campus labels as distinct from admission or parking instructions.
 
-The first twenty have passed the isolated fuller editorial depth contract: five individually sourced paragraphs of at least 225 words, six different reader questions, three dated milestones and one school/district starting watch each. Later slices are still shorter drafts until their depth contracts land; none are live here.
+All 25 have passed the isolated fuller editorial depth contract: five individually sourced paragraphs of at least 225 words, six different reader questions, three dated milestones and one school/district starting watch each. Maintain the independent campus-county proof and chosen official watches when transferring the final `BATCH031_PUBLICATION` export. These watches are source candidates only, not scheduled jobs. App-facing title/summary and approved source-watch integration, canonical reciprocal links, production signed full-cohort validation and verification remain separate serial gates; no site changes here.
 
 1. lewisville-flower-mound
 2. lewisville-hebron
