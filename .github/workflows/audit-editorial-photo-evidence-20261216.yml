@@ -1,0 +1,53 @@
+name: One-off editorial photo suitability evidence
+on:
+  push:
+    branches: [audit/editorial-discovery-20261216]
+    paths: [.github/workflows/audit-editorial-photo-evidence-20261216.yml]
+permissions:
+  contents: read
+jobs:
+  photo-evidence:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - name: Install image decoder
+        run: python -m pip install --quiet Pillow==11.3.0
+      - name: Decode six original files and create review previews
+        shell: python
+        run: |
+          import hashlib, json, pathlib, urllib.request, urllib.parse, io
+          from PIL import Image, ImageOps, ImageDraw
+          out=pathlib.Path("photo-review");out.mkdir(exist_ok=True)
+          files=[
+            ("sixth-hero","b/b7","Sixth_Street_Austin.jpg"),
+            ("sixth-gallery","2/28","6th_Street_historic_district_Austin,_Texas.jpg"),
+            ("museum-hero","1/10","HoustonMuseumDistrict.jpg"),
+            ("museum-gallery","7/7a","Houston_Museum_District.jpg"),
+            ("park-hero","c/ce","Houston_May_2022_18_(Tranquillity_Park_and_skyline).jpg"),
+            ("park-gallery","4/40","TranquilityparkHouston2.JPG")
+          ]
+          rows=[]; sheet=Image.new("RGB",(1000,1140),"white");draw=ImageDraw.Draw(sheet)
+          for i,(label,folder,name) in enumerate(files):
+            url="https://upload.wikimedia.org/wikipedia/commons/"+folder+"/"+urllib.parse.quote(name)
+            row={"label":label,"file":name,"url":url}
+            try:
+              req=urllib.request.Request(url,headers={"User-Agent":"TexasDefined-EditorialReview/1.0 (https://texasdefined.com/editorial-policy)"})
+              with urllib.request.urlopen(req,timeout=30) as res:
+                row.update(status=res.status,contentType=res.headers.get("Content-Type"),finalUrl=res.url);data=res.read(15_000_001)
+              assert len(data)<=15_000_000 and row["contentType"].startswith("image/")
+              im=Image.open(io.BytesIO(data));im.load();row.update(bytes=len(data),sha256=hashlib.sha256(data).hexdigest(),width=im.width,height=im.height,format=im.format)
+              im=ImageOps.exif_transpose(im).convert("RGB");im.thumbnail((1280,1280));im.save(out/(label+".webp"),"WEBP",quality=82,method=6)
+              thumb=im.copy();thumb.thumbnail((480,345));x=(i%2)*500;y=(i//2)*380
+              sheet.paste(thumb,(x+(500-thumb.width)//2,y+24));draw.text((x+8,y+5),label,fill="black")
+            except Exception as e: row["error"]=str(e)
+            rows.append(row)
+          sheet.save(out/"contact-sheet.jpg",quality=88)
+          (out/"evidence.json").write_text(json.dumps(rows,indent=2))
+          print(json.dumps(rows,indent=2))
+          assert all("error" not in r for r in rows)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: editorial-photo-review-20261216
+          path: photo-review
+          retention-days: 7
