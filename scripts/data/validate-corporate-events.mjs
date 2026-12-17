@@ -243,3 +243,7 @@ for (const category of corporateEventCategories) {
     'Missing authored planning guidance for '+category.value);
 }
 console.log('Corporate events MVP contract checks passed');
+
+// Keep the independent planning authority component and the business/site-selection
+// cohort within the canonical pre-merge gate, without adding a competing crawler.
+await import('./validate-corporate-business-authority.mjs');

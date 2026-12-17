@@ -68,8 +68,10 @@ try {
         view.name + ': public SSR response contains a privileged service-key name');
       result.checks.push('Anonymous SSR excludes private corporate ledger and service-key identifiers');
       await page.getByRole('heading', {
-        level: 1, name: 'Plan a company event worth leaving the office for.',
+        level: 1, name: 'Texas corporate events and team-building venues',
       }).waitFor({ state: 'visible', timeout: 25_000 });
+      await page.getByRole('heading', { name: 'How do you compare corporate event venues in Texas?' }).waitFor();
+      await page.getByRole('heading', { name: 'Illustrative budget comparison (not venue prices)' }).waitFor();
       await page.getByRole('heading', { name: 'A practical guide to corporate event types' }).waitFor();
       await page.getByRole('heading', { name: 'Your event shortlist' }).waitFor();
       // The page headings above may already be present in SSR HTML before

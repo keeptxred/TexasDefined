@@ -14,7 +14,7 @@ import { absoluteUrl, buildMeta, canonicalLink, jsonLd } from '@/lib/seo';
 
 export const Route = createFileRoute('/property-tax/taxing-unit/$unit')({
   loader: async ({ params }) => {
-    const { history, peers, isdEvidence } = await getTaxingUnitRateHistory({ data: { slug: params.unit.trim().toLowerCase() } });
+    const { history, peers, isdEvidence, cohortEvidence } = await getTaxingUnitRateHistory({ data: { slug: params.unit.trim().toLowerCase() } });
     if (!history.length) throw notFound();
     const latest = history.at(-1)!;
     // This single audited district requires source-specific metadata. Keep the
@@ -22,11 +22,16 @@ export const Route = createFileRoute('/property-tax/taxing-unit/$unit')({
     const westWhartonHospitalDistrict = latest.slug === 'west-wharton-county-hospital-district'
       ? (await import('@/data/property/west-wharton-hospital-district')).westWhartonHospitalDistrict
       : null;
-    return { history, latest, peers, isdEvidence, westWhartonHospitalDistrict };
+    return { history, latest, peers, isdEvidence, westWhartonHospitalDistrict, cohortEvidence };
   },
   head: ({ loaderData }) => {
     if (!loaderData) return {};
-    const { latest, history, isdEvidence, westWhartonHospitalDistrict } = loaderData;
+    const { latest, history, isdEvidence, westWhartonHospitalDistrict, cohortEvidence } = loaderData;
+    const cohortLatest = cohortEvidence?.rows.at(-1);
+    const sameYearState = cohortLatest ? history.find(record => record.year === cohortLatest.year) : null;
+    const cohortNeedsReconciliation = cohortLatest && (latest.year > cohortLatest.year
+      || (sameYearState && !sameYearState.rateUnavailable && sameYearState.totalRate != null
+        && Math.abs(sameYearState.totalRate - cohortLatest.totalRate) >= 0.0000001));
     const canonicalPath = `/property-tax/taxing-unit/${latest.slug}`;
     const hasEsd3Adoption = latest.slug === austinEsd3Sources.unitSlug;
     const wharton2025 = history.find((row) => row.year === 2025);
@@ -43,13 +48,15 @@ export const Route = createFileRoute('/property-tax/taxing-unit/$unit')({
       ? `${latest.name}: locally adopted 2026 hospital-district tax rate (Wharton County), 2026 no-new-revenue/voter-approval benchmarks, a disclosed 2023 county/Comptroller rate conflict, 2024–25 levy analysis and parcel verification.`
       : hasEsd3Adoption
       ? `${latest.name}: locally adopted ${latestAustinEsd3Adopted.year} rate ${latestAustinEsd3Adopted.totalRate.toFixed(6)} per $100, signed district resolution, parcel-verification steps, and separately labeled Comptroller history through ${latest.year}.`
+      : cohortEvidence && cohortLatest
+      ? `${latest.name} tax year ${cohortLatest.year}: independently sourced local rate ${cohortLatest.totalRate.toFixed(6)} per $100, ${cohortNeedsReconciliation ? 'source reconciliation' : 'rate-only examples'}, local parcel verification, and separately labeled statewide history.`
       : showSchoolAdoption
         ? `${latest.name}: locally adopted ${isdEvidence!.officialYear} school tax rate ${verifiedSchoolAdoption!.totalRate.toFixed(6)} per $100 from Hood CAD, M&O/I&S details, homeowner examples, homestead exemptions, and separately labeled Comptroller history through ${latest.year}.`
         : `${latest.name} property-tax rate history through ${latest.year}, distinguishing finalized statewide figures from separately verified local records, missing reports and documented source conflicts. M&O and I&S components are shown only when reported.`;
     const isKnoxCounty = latest.slug === 'knox-county';
     const searchDescription = isKnoxCounty
       ? `Knox County property tax rates through ${latest.year}: local general and special rates, state-record discrepancies, tax examples and parcel verification.`
-      : hasWestWhartonAuthority || hasEsd3Adoption || showSchoolAdoption
+      : hasWestWhartonAuthority || hasEsd3Adoption || showSchoolAdoption || cohortEvidence
       ? description
       : `${latest.name} property tax rates through ${latest.year}. Compare Comptroller history, verified local records and missing reports.`;
     // A credible history can include a fully evidenced local supplement when
@@ -76,9 +83,10 @@ export const Route = createFileRoute('/property-tax/taxing-unit/$unit')({
         name: `${latest.name} property-tax rate history`,
         description,
         url: pageUrl,
-        temporalCoverage: `${history[0]?.year}/${hasWestWhartonAuthority ? Math.max(latest.year, westWhartonHospitalDistrict.localAdopted2026.year) : hasEsd3Adoption ? Math.max(latest.year, latestAustinEsd3Adopted.year) : showSchoolAdoption ? Math.max(latest.year, isdEvidence!.officialYear) : history.at(-1)?.year}`,
+        temporalCoverage: `${history[0]?.year}/${hasWestWhartonAuthority ? Math.max(latest.year, westWhartonHospitalDistrict.localAdopted2026.year) : hasEsd3Adoption ? Math.max(latest.year, latestAustinEsd3Adopted.year) : showSchoolAdoption ? Math.max(latest.year, isdEvidence!.officialYear) : cohortLatest ? Math.max(latest.year, cohortLatest.year) : history.at(-1)?.year}`,
         creator: { '@type': 'Organization', name: 'Texas Defined' },
         ...(hasWestWhartonAuthority ? { author: { '@type': 'Organization', name: 'Texas Defined Homes & Property Desk', url: 'https://texasdefined.com/authors/a-homes-land' } } : {}),
+        ...(cohortEvidence ? { dateModified: cohortEvidence.reviewedOn, author: { '@type': 'Organization', name: 'Texas Defined Homes & Property Desk', url: 'https://texasdefined.com/authors/a-homes-land' } } : {}),
         ...(hasWestWhartonAuthority ? { dateModified: westWhartonHospitalDistrict.lastVerified, identifier: westWhartonHospitalDistrict.officialTaxingUnitId, spatialCoverage: { '@type': 'Place', name: 'West Wharton County, Texas' } } : {}),
         // Cite every yearly Comptroller workbook as well as any separately
         // sourced local-rate evidence; do not imply the latest source covers
@@ -89,6 +97,7 @@ export const Route = createFileRoute('/property-tax/taxing-unit/$unit')({
             ? [record.localVerification.sourceUrl, ...(record.localVerification.componentSourceUrl ? [record.localVerification.componentSourceUrl] : [])]
             : []),
         ])), ...(isKnoxCounty ? ['https://knoxcad.com/publications/', 'https://knoxcad.com/wp-content/uploads/2026/04/2025-KNOX-TAX-RATE.pdf', 'https://knoxcad.com/wp-content/uploads/2026/04/2024-KNOX-TAX-RATE.pdf'] : []), ...(hasEsd3Adoption ? [austinEsd3Sources.sourceRateTable, latestAustinEsd3Adopted.resolutionUrl] : []),
+        ...(cohortEvidence?.sources.map(source => source.url) ?? []),
         ...(showSchoolAdoption ? [isdEvidence!.sourceUrl, isdEvidence!.sourceDocumentsUrl, isdEvidence!.exemptionSourceUrl] : []),
         ...(isdEvidence?.historicalComponents.flatMap((entry) => entry.components ? [entry.components.sourceUrl] : []) ?? []),
         ...(latest.slug === 'tolar-isd' ? [isdEvidence!.sourceUrl] : []),

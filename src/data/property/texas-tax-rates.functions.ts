@@ -30,6 +30,7 @@ export const getTaxingUnitRateHistory = createServerFn({ method: 'GET' })
         }).filter((item) => item.components != null),
       };
     })() : null;
-    return { history, peers, isdEvidence };
+    const cohortEvidence = (await import('@/data/property/tax-unit-authority-cohort')).getTaxUnitAuthority(latest);
+    return { history, peers, isdEvidence, cohortEvidence };
   });
 
