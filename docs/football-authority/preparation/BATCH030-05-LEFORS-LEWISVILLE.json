@@ -19,14 +19,21 @@
         "UIL classifies Lefors as 1A Division II six-man football. Its football grouping is a dated assignment, not a game-location or ticket source.",
         "The state accessibility-project record places Lefors ISD in Gray County. That is a campus identity check, not a verified varsity entrance; look up the Pirates’ exact matchup in the district calendar before choosing a destination."
       ],
-      "reviewState": "Draft: expand with independent campus/venue references, verified historical or district context and school-specific reader questions before implementation.",
+      "reviewState": "Visitor and alignment draft staged; not release-certified.",
       "additionalEvidence": {
-        "source": "https://www.tdlr.texas.gov/TABS/Search/Print/TABS2026011687"
+        "source": "https://www.tdlr.texas.gov/TABS/Search/Print/TABS2026011687",
+        "relatedSource": "https://www.leforsisd.net/events"
       },
-      "faqDraft": {
-        "question": "Does a Lefors ISD campus address confirm where to enter for a home game?",
-        "answer": "No. Check the district’s varsity event listing rather than treating the campus address as a stadium gate."
-      }
+      "faqDrafts": [
+        {
+          "question": "Does a Lefors ISD campus address confirm where to enter for a home game?",
+          "answer": "No. Check the district’s varsity event listing rather than treating the campus address as a stadium gate."
+        },
+        {
+          "question": "Which format do the Pirates play?",
+          "answer": "UIL lists Lefors in 1A Division II District 1 for six-man football. Its varsity events are separate from middle-school entries on the district feed."
+        }
+      ]
     },
     {
       "slug": "lenorah-grady",
@@ -46,14 +53,21 @@
         "The Wildcats’ six-man Division I district lists Fort Hancock, Garden City, Imperial Buena Vista and Rankin. Use the school’s actual schedule to resolve date, home designation and location.",
         "Grady ISD publishes game-week notices about access around the football field; its September 2026 announcement on nearby construction shows why the static campus listing is not a reliable parking guide."
       ],
-      "reviewState": "Draft: expand with independent campus/venue references, verified historical or district context and school-specific reader questions before implementation.",
+      "reviewState": "Visitor and alignment draft staged; not release-certified.",
       "additionalEvidence": {
-        "source": "https://www.gradyisd.org/live-feed?page_no=1"
+        "source": "https://www.gradyisd.org/live-feed?page_no=1",
+        "relatedSource": "https://www.gradyisd.org/page/athletics"
       },
-      "faqDraft": {
-        "question": "Where should I check whether access changed at Grady?",
-        "answer": "Check the district live feed for the game week. The campus listing does not establish whether a particular road is open."
-      }
+      "faqDrafts": [
+        {
+          "question": "Where should I check whether access changed at Grady?",
+          "answer": "Check the district live feed for the game week. The campus listing does not establish whether a particular road is open."
+        },
+        {
+          "question": "Which name does UIL use for Grady?",
+          "answer": "UIL lists the Wildcats as Lenorah Grady in 1A Division I District 6. The listing refers to Grady ISD’s team, not a second school called Lenorah High."
+        }
+      ]
     },
     {
       "slug": "leonard",
@@ -73,14 +87,21 @@
         "UIL lists Leonard in 3A Division II District 7, with nearby program names including Bells and Blue Ridge. This alignment does not track postponements or fixture venues.",
         "Leonard ISD directs football visitors to the stadium at US 69 and Texas 78 (Mulberry Street), distinct from its directions to the high school and district offices. Confirm the matchup is at home before using that intersection."
       ],
-      "reviewState": "Draft: expand with independent campus/venue references, verified historical or district context and school-specific reader questions before implementation.",
+      "reviewState": "Visitor and alignment draft staged; not release-certified.",
       "additionalEvidence": {
-        "source": "https://www.leonardisd.net/page/lisd.directions"
+        "source": "https://www.leonardisd.net/page/lisd.directions",
+        "relatedSource": "https://www.leonardisd.net/page/athletics_calendars_high_school"
       },
-      "faqDraft": {
-        "question": "Is Leonard Football Stadium at the district office?",
-        "answer": "Use the district’s stadium directions to US 69 and Texas 78 rather than navigating to the administration address on Tiger Alley."
-      }
+      "faqDrafts": [
+        {
+          "question": "Is Leonard Football Stadium at the district office?",
+          "answer": "Use the district’s stadium directions to US 69 and Texas 78 rather than navigating to the administration address on Tiger Alley."
+        },
+        {
+          "question": "Where does the Tigers’ varsity schedule appear?",
+          "answer": "Open Leonard ISD’s high-school athletics calendar and choose its football section. The junior-high sports listing is separate."
+        }
+      ]
     },
     {
       "slug": "levelland",
@@ -100,14 +121,21 @@
         "The football alignment lists Levelland in 4A Division II District 3 with schools such as Borger and Perryton. Use the named matchup for the varsity venue; the posted event can be away.",
         "Levelland ISD documented the ribbon cutting for HCCU Stadium in 2026. For a home game, use the district’s current event and football ticket page rather than treating the school calendar footer address as the stadium."
       ],
-      "reviewState": "Draft: expand with independent campus/venue references, verified historical or district context and school-specific reader questions before implementation.",
+      "reviewState": "Visitor and alignment draft staged; not release-certified.",
       "additionalEvidence": {
-        "source": "https://www.levellandisd.net/64241?articleID=74067"
+        "source": "https://www.levellandisd.net/64241?articleID=74067",
+        "relatedSource": "https://hs.levellandisd.net/athletics"
       },
-      "faqDraft": {
-        "question": "What stadium name should I look for on a Levelland home notice?",
-        "answer": "The district calls the facility HCCU Stadium. Follow the specific event directions for a game, since away listings can appear on the same calendar."
-      }
+      "faqDrafts": [
+        {
+          "question": "What stadium name should I look for on a Levelland home notice?",
+          "answer": "The district calls the facility HCCU Stadium. Follow the specific event directions for a game, since away listings can appear on the same calendar."
+        },
+        {
+          "question": "Where can I find the official Lobos football ticket path?",
+          "answer": "Start with Levelland High’s athletics page or follow the school’s named schedule. A calendar footer can show a school office address even on an away fixture."
+        }
+      ]
     },
     {
       "slug": "lewisville",
@@ -127,14 +155,21 @@
         "The 2026–28 6A football filing lists Lewisville with Flower Mound, Hebron and Marcus in District 5; the Colony’s program appears elsewhere in football. Pick the exact team before opening the district ticket portal.",
         "The Lewisville High athletics page identifies Max Goldsmith Stadium and links its parking map. The district campus page also displays differently labeled ticket buttons; check that your checkout names the Farmers and scheduled opponent before purchasing."
       ],
-      "reviewState": "Draft: expand with independent campus/venue references, verified historical or district context and school-specific reader questions before implementation.",
+      "reviewState": "Visitor and alignment draft staged; not release-certified.",
       "additionalEvidence": {
-        "source": "https://www.lisd.net/our-district/athletics/campuses/lewisville-high-school"
+        "source": "https://www.lisd.net/our-district/athletics/campuses/lewisville-high-school",
+        "relatedSource": "docs/football-authority/preparation/BATCH030-SUPPLEMENTAL-HISTORY.json"
       },
-      "faqDraft": {
-        "question": "What stadium is listed for Lewisville High?",
-        "answer": "The district lists Max Goldsmith Stadium and provides a campus map. Confirm the location against your actual game listing before driving."
-      }
+      "faqDrafts": [
+        {
+          "question": "What stadium is listed for Lewisville High?",
+          "answer": "The district lists Max Goldsmith Stadium and provides a campus map. Confirm the location against your actual game listing before driving."
+        },
+        {
+          "question": "Which championships are in Lewisville’s UIL records?",
+          "answer": "UIL’s 1993 and 1996 playoff archives document Lewisville titles in 5A Division II and 5A Division I respectively. Those labels are historical, not the current Farmers classification."
+        }
+      ]
     }
   ]
 }
