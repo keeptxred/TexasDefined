@@ -119,5 +119,45 @@ export const BATCH038_CAMPUS_IDENTITY_CANDIDATES = [
     "identitySource": "https://lcmhs.lcmcisd.org/season-review-2024",
     "mascot": "Bears",
     "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "orangefield",
+    "campusId": "483378003767",
+    "schoolName": "Orangefield High School",
+    "identitySource": "https://www.orangefieldisd.net/article/2874506",
+    "mascot": "Bobcats",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "ore-city",
+    "campusId": "483384003770",
+    "schoolName": "Ore City High School",
+    "identitySource": "https://www.ocisd.net/apps/pages/index.jsp?pREC_ID=2648036&type=d&uREC_ID=4414808",
+    "mascot": "Rebels",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "overton",
+    "campusId": "483387003772",
+    "schoolName": "Overton High School",
+    "identitySource": "https://www.overtonisd.org/article/2571310",
+    "mascot": "Mustangs",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "ozona",
+    "campusId": "481569001132",
+    "schoolName": "Ozona High School",
+    "identitySource": "https://www.ozonaschools.net/page/school-information",
+    "mascot": "Lions",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "paducah",
+    "campusId": "483390003775",
+    "schoolName": "Paducah High School",
+    "identitySource": "https://www.paducahisd.org/football",
+    "mascot": "Dragons",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
   }
 ] as const;
