@@ -23,6 +23,7 @@ const shape = data => {
       assert.equal(row.status, 'PRIMARY_MASCOT_UNRESOLVED');
       assert.equal(row.mascot, null);
       assert.equal(row.mascotSource, null);
+      if (row.historicalMascot) assert.equal(new URL(row.historicalMascotSource).protocol, 'https:');
     }
   }
   return ids;
