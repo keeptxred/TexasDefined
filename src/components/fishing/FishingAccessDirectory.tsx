@@ -1,17 +1,31 @@
-import { Link } from "@tanstack/react-router";
+import { getRouteApi, Link } from "@tanstack/react-router";
+import { useEffect, useRef } from "react";
 
 import { Container } from "@/components/layout/Container";
 import { fishingFoundationAnchor } from "@/data/fishing/slugs";
 import type { FishingAccessDirectoryData } from "@/data/fishing/access-directory-data.server";
 
+const Route = getRouteApi("/fishing/access");
+
+export function FishingAccessRoutePage() {
+  return <FishingAccessDirectory pageData={Route.useLoaderData()} search={Route.useSearch()} />;
+}
+
 export function FishingAccessDirectory({ pageData, search }: { pageData: FishingAccessDirectoryData; search: { lake?: string; kind?: string; city?: string; county?: string } }) {
+  const filtersForm = useRef<HTMLFormElement>(null);
+  useEffect(() => {
+    // The site shell can hydrate before the route's form exists on the client.
+    // Mark this exact form, without replacing or disabling its native controls.
+    const form = filtersForm.current;
+    if (form) form.dataset.fishingAccessHydrated = "true";
+  }, []);
   const rows = pageData.access.filter(({ point }) => (!search.lake || point.lakeIds.includes(search.lake)) && (!search.kind || point.kind === search.kind) && (!search.city || point.city === search.city) && (!search.county || point.county === search.county));
   return <>
     <Container className="pt-8 sm:pt-10"><nav aria-label="Breadcrumb" className="text-[0.72rem] uppercase tracking-[0.14em] text-muted-foreground"><ol className="flex flex-wrap items-center gap-2"><li><Link to="/">Front page</Link></li><li aria-hidden>·</li><li><Link to="/fishing">Fishing</Link></li><li aria-hidden>·</li><li aria-current="page">Access</li></ol></nav></Container>
     <header className="mt-5 border-y border-border bg-ink text-ink-foreground"><Container className="py-14 sm:py-20"><p className="eyebrow text-ink-foreground/65">Texas Defined Fishing</p><h1 className="mt-4 max-w-5xl font-display text-5xl leading-[0.96] sm:text-7xl">Texas Fishing Access</h1><p className="mt-6 max-w-3xl text-lg leading-8 text-ink-foreground/80">Boat ramps, marinas, shore access, piers and kayak launches tied to the lakes they actually serve. Fees, closures and launch usability can change, so every listing keeps source dates visible and directs readers to current official information.</p></Container></header>
     <Container className="py-12 sm:py-16">
       {pageData.access.length > 0 ? <p className="mb-8 max-w-3xl text-sm leading-7 text-muted-foreground">Current source-backed coverage: {pageData.access.length} facilities across {pageData.filters.lakes.length} Texas lakes. Coverage is still expanding; not every Texas lake or launch is listed. A listing does not mean a ramp is open, usable today or free.</p> : null}
-      <form method="get" className="grid gap-4 border-y border-border py-6 sm:grid-cols-2 lg:grid-cols-4">
+      <form method="get" ref={filtersForm} className="grid gap-4 border-y border-border py-6 sm:grid-cols-2 lg:grid-cols-4">
         <Filter name="lake" label="Lake" value={search.lake} options={pageData.filters.lakes.map((lake) => [lake.id, lake.name])} />
         <Filter name="kind" label="Access type" value={search.kind} options={pageData.filters.kinds.map((value) => [value, value.replaceAll("-", " ")])} />
         <Filter name="city" label="City" value={search.city} options={pageData.filters.cities.map((value) => [value, value])} />

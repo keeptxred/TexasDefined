@@ -69,6 +69,25 @@ for (const { name, viewport, mobile } of cases) {
   const context = await browser.newContext({ viewport, isMobile: mobile, hasTouch: mobile });
   await context.route(/googletagmanager|google-analytics|facebook\.com\/tr|\/api\/track/i, route => route.abort());
   const page = await context.newPage();
+  await page.addInitScript(() => {
+    // Simulate a visitor choosing a pier in the real SSR form, before React
+    // can replace the control. Seed only the first visit of this viewport.
+    if (location.pathname !== "/fishing/access" || location.search || sessionStorage.getItem("td-fishing-access-early-choice")) return;
+    const chooseFromSsr = () => {
+      const kind = document.querySelector("#fishing-access-filter-kind");
+      if (!kind || !Array.from(kind.options).some(option => option.value === "pier")) return;
+      sessionStorage.setItem("td-fishing-access-early-choice", "1");
+      const beforeHydration = document.documentElement.dataset.tdRootHydrated !== "1";
+      kind.value = "pier";
+      kind.dispatchEvent(new Event("input", { bubbles: true }));
+      kind.dispatchEvent(new Event("change", { bubbles: true }));
+      window.__tdFishingAccessEarlyChoice = { beforeHydration, value: kind.value };
+      observer.disconnect();
+    };
+    const observer = new MutationObserver(chooseFromSsr);
+    observer.observe(document, { childList: true, subtree: true });
+    chooseFromSsr();
+  });
   const jsErrors = [];
   page.on("pageerror", e => jsErrors.push(String(e)));
   try {
@@ -79,6 +98,12 @@ for (const { name, viewport, mobile } of cases) {
     // commit alone is insufficient for streamed SSR.
     await page.waitForFunction(() => document.querySelectorAll("article").length >= 300,
       null, { timeout: 45000 });
+    await page.locator('form[data-fishing-access-hydrated="true"]').waitFor({ timeout: 30000 });
+    await page.waitForLoadState("load", { timeout: 30000 });
+    assert.deepEqual(await page.evaluate(() => window.__tdFishingAccessEarlyChoice), { beforeHydration: true, value: "pier" },
+      name + ": the regression must select pier from the streamed form before hydration");
+    assert.equal(await page.getByLabel("Access type", { exact: true }).inputValue(), "pier",
+      name + ": hydration discarded the visitor's early access-type choice");
     await assertSettledResponsiveLayout(page, viewport.width, name + " initial");
     assert.equal(await page.locator('link[rel="canonical"]').getAttribute("href"), canonical);
     assert.doesNotMatch((await page.locator('meta[name="robots"]').evaluateAll(nodes => nodes.map(node => node.getAttribute("content") || "").join(" "))), /noindex/i, name + ": unexpected directory noindex");
@@ -104,13 +129,16 @@ for (const { name, viewport, mobile } of cases) {
       { type: "kayak-launch", present: ["Paddle Point Park"], absent: ["Arkansas Bend", "Bachman Lake public bank-fishing shoreline"] },
     ];
     for (const t of tests) {
-      // Clear commits a fresh streamed document; hydration can replace the
-      // SSR select before the next click if we interact at commit alone.
-      await page.waitForLoadState("load", { timeout: 30000 });
+      // Clear commits a fresh streamed document. The early-choice regression
+      // above covers interaction before hydration; this loop checks all four
+      // filters and reset behavior on each settled form.
+      await page.locator('form[data-fishing-access-hydrated="true"]').waitFor({ timeout: 30000 });
       const select = page.getByLabel("Access type", { exact: true });
       await select.selectOption(t.type);
+      assert.equal(await select.inputValue(), t.type, name + ": wrong selected kind before submit");
       await Promise.all([
-        page.waitForURL(new RegExp("kind=" + t.type), { waitUntil: "commit", timeout: 30000 }),
+        page.waitForURL(url => url.pathname === "/fishing/access" && url.searchParams.get("kind") === t.type,
+          { waitUntil: "commit", timeout: 30000 }),
         page.getByRole("button", { name: "Apply filters" }).click(),
       ]);
       for (const site of t.present) await listed(page, site, t.type === "boat-ramp" ? "boat ramp" : t.type === "kayak-launch" ? "kayak launch" : t.type === "pier" ? "pier" : "shore");
@@ -123,7 +151,7 @@ for (const { name, viewport, mobile } of cases) {
       ]);
     }
     assert.deepEqual(jsErrors, [], name + ": uncaught JavaScript exceptions");
-    results.push({ viewport: name, renderedFacilities: before.count, canonical, browserFilters: true, sourceLinks: true, noOverflow: true, errors: jsErrors });
+    results.push({ viewport: name, renderedFacilities: before.count, canonical, browserFilters: true, earlySelectionPreserved: true, sourceLinks: true, noOverflow: true, errors: jsErrors });
   } catch (error) {
     failures.push(name + ": " + String(error) + "; errors=" + jsErrors.join(";"));
     try { await page.screenshot({ path: output + "/" + name + "-failure.png", fullPage: false }); } catch {}
