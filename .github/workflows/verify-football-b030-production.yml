@@ -32,13 +32,13 @@ jobs:
           node --input-type=module <<'NODE'
           import assert from 'node:assert/strict';
           import {readFileSync,appendFileSync,existsSync} from 'node:fs';
-          import {checkB030Registry} from './scripts/ci/football-b030-source-state.mjs';
           const reg=JSON.parse(readFileSync('docs/football-authority/REGISTRY.json','utf8'));
           const active=value=>appendFileSync(process.env.GITHUB_OUTPUT,'active='+value+String.fromCharCode(10));
           if(reg.batch.number!==30||reg.batch.state==='VERIFIED_BATCH_030_COMPLETE'){
             active(false);
             console.log('Not a pending Batch030 source deployment; no evidence produced.');
           }else{
+            const {checkB030Registry}=await import('./scripts/ci/football-b030-source-state.mjs');
             assert.equal(checkB030Registry(reg,{requireAssigned:true}),'protected-intake','No production evidence until real protected intake and prior audited graduation');
             for(const slice of [1,2,3,4,5]){
               for(const file of ['program-editorial-b030-group-'+slice+'.ts','batch030-group-'+slice+'-county-edges.ts'])
