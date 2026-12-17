@@ -50,7 +50,7 @@ const checkedAt = new Date().toISOString();
 const regionalFactChecked = regional.match(/const checkedAt = "(\d{4}-\d{2}-\d{2})"/)?.[1];
 if (!regionalFactChecked) throw new Error("Regional factual review date missing");
 const due = new Date(regionalFactChecked + "T00:00:00Z");
-due.setUTCDate(due.getUTCDate() + 90);
+due.setUTCDate(due.getUTCDate() + 30);
 const factualReviewDue = due.toISOString().slice(0, 10);
 const needsFactualReview = checkedAt.slice(0, 10) >= factualReviewDue;
 const report = { checkedAt, offline, total: urls.length, good: 0, notFound: [], uncertain: [], sources: [], regionalFactChecked, factualReviewDue, needsFactualReview };
