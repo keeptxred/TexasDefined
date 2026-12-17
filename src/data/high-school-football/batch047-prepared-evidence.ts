@@ -471,5 +471,45 @@ export const BATCH047_CAMPUS_COUNTY_EVIDENCE = [
     "nces": "482142002162",
     "source": "https://rptsvr1.tea.texas.gov/cgi/sas/broker?_debug=0&_program=perfrept.perfmast.sas&_service=marykay&ccyy=2026&dds_report=D9&id=057910003&lev=C&prgopt=reports%2Facct%2Fdistinctions.sas",
     "addressSource": "https://sgphs.gpisd.org/"
+  },
+  {
+    "slug": "south-san-antonio",
+    "county": "bexar",
+    "address": "7535 Barlite Boulevard, San Antonio, TX 78224",
+    "nces": "484068004617",
+    "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=484068004617&Search=1",
+    "addressSource": "https://ssahs.southsanisd.net/about-us"
+  },
+  {
+    "slug": "southland",
+    "county": "garza",
+    "address": "190 Eighth Street, Southland, TX 79364",
+    "nces": "484089004650",
+    "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=484089004650&Search=1",
+    "addressSource": "https://www.esc17.net/page/district.southland"
+  },
+  {
+    "slug": "southwest-legacy",
+    "county": "bexar",
+    "address": "4495 Southwest Verano Parkway Building 100, Von Ormy, TX 78073",
+    "nces": "484095012867",
+    "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=484095012867&Search=1",
+    "addressSource": "https://swlhs.swisd.net/apps/contact/"
+  },
+  {
+    "slug": "spearman",
+    "county": "hansford",
+    "address": "403 East 11th Avenue, Spearman, TX 79081",
+    "nces": "484101004664",
+    "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?County=Hansford+County&ID=484101004664&Search=1&State=48",
+    "addressSource": "https://www.spearmanisd.net/"
+  },
+  {
+    "slug": "splendora",
+    "county": "montgomery",
+    "address": "23747 Farm-to-Market Road 2090, Splendora, TX 77372",
+    "nces": "484107004669",
+    "source": "https://rptsvr1.tea.texas.gov/cgi/sas/broker?_debug=0&_program=perfrept.perfmast.sas&_service=marykay&ccyy=2026&id=170907001&lev=C&prgopt=reports%2Facct%2Fcomparison_group.sas",
+    "addressSource": "https://highschool.splendoraisd.org/"
   }
 ] as const;

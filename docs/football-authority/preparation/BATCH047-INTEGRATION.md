@@ -1,6 +1,6 @@
 # Batch047 isolated research
 
-Schools 1–15 have researched drafts; 16–25 remain.
+Schools 1–20 have researched drafts; 21–25 remain.
 
 Working-only exact 25 IDs reserved in #8218 comment 7823385871. One authoritative Southwest Legacy Titans campus will be counted only once under `southwest-legacy`; B045 `san-antonio-legacy` alias is held under #8218 comments 7823394496/7823457946. No protected counts/routing/site changes in this branch.
 
@@ -9,3 +9,5 @@ Working-only exact 25 IDs reserved in #8218 comment 7823385871. One authoritativ
 - Slaton’s November Idalou item is JV, Smithville uses official UIL 3A football despite a generic district 4A label, Smyer host Senior Night is Seagraves not Smyer, Snook is separate from Somerville despite the mailing city, and Snyder’s dated result recap is not its earlier planning bulletin.
 
 - Somerset multi-county district, exact Bexar campus; Somerville and Snook are distinct opponents; Sonora keeps schedule symbols and visual location evidence separate; South Garland’s archived Colonels alias is historical, current Titans; South Grand Prairie shared stadium can host an away date.
+
+- South San Antonio varsity versus freshman ticket separation; Southland's live own 2026 varsity fixtures prove six-man activity; the one UIL Southwest Legacy Titans canonical consumes the reused B045 aliases dossier only once; Spearman play dates historical/visiting scoped; Splendora current sport-specific district and separate venue numbers.

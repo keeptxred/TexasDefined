@@ -118,5 +118,45 @@ export const BATCH047_CAMPUS_IDENTITY_CANDIDATES = [
     "identitySource": "https://sgphs.gpisd.org/school-news",
     "mascot": "Warriors",
     "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "south-san-antonio",
+    "campusId": "484068004617",
+    "schoolName": "South San Antonio High School",
+    "identitySource": "https://ssahs.southsanisd.net/about-us/principals-message",
+    "mascot": "Bobcats",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "southland",
+    "campusId": "484089004650",
+    "schoolName": "Southland School",
+    "identitySource": "https://www.southlandisd.net/227147_3",
+    "mascot": "Eagles",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "southwest-legacy",
+    "campusId": "484095012867",
+    "schoolName": "Southwest Legacy High School",
+    "identitySource": "https://swlhs.swisd.net/apps/news/article/1560216?categoryId=18910",
+    "mascot": "Titans",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "spearman",
+    "campusId": "484101004664",
+    "schoolName": "Spearman High School",
+    "identitySource": "https://www.spearmanisd.net/live-feed?page_no=1",
+    "mascot": "Lynx",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "splendora",
+    "campusId": "484107004669",
+    "schoolName": "Splendora High School",
+    "identitySource": "https://www.splendoraisd.org/250976_3",
+    "mascot": "Wildcats",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
   }
 ] as const;

@@ -7,7 +7,8 @@ import {BATCH047_AUTHORITY_FIRST_FIVE} from '../../src/data/high-school-football
 import {BATCH047_CAMPUS_IDENTITY_CANDIDATES as identities} from '../../src/data/high-school-football/batch047-campus-identity-candidates.ts';
 import {BATCH047_AUTHORITY_SECOND_FIVE} from '../../src/data/high-school-football/batch047-authority-second-five.ts';
 import {BATCH047_AUTHORITY_THIRD_FIVE} from '../../src/data/high-school-football/batch047-authority-third-five.ts';
-const groups=[BATCH047_AUTHORITY_FIRST_FIVE, BATCH047_AUTHORITY_SECOND_FIVE, BATCH047_AUTHORITY_THIRD_FIVE];
+import {BATCH047_AUTHORITY_FOURTH_FIVE} from '../../src/data/high-school-football/batch047-authority-fourth-five.ts';
+const groups=[BATCH047_AUTHORITY_FIRST_FIVE, BATCH047_AUTHORITY_SECOND_FIVE, BATCH047_AUTHORITY_THIRD_FIVE, BATCH047_AUTHORITY_FOURTH_FIVE];
 const actual=Object.values(Object.assign({},...groups));
 const reg=JSON.parse(fs.readFileSync(new URL('../../docs/football-authority/REGISTRY.json',import.meta.url),'utf8'));
 test('B047 exact 25 prior-unreviewed canonicals and physical campus county evidence',()=>{
@@ -90,4 +91,15 @@ assert.equal(identities.find(x=>x.slug==='south-garland').mascot,'Titans');
 assert.match(by('south-garland').milestones.find(x=>x.date==='2021').body,/Colonels to Titans/);
 assert.match(by('south-grand-prairie').milestones.find(x=>x.date==='2026-11-06').body,/away date/);
 assert.match(by('somerville').milestones.find(x=>x.date==='2026-10-30').body,/independently identifies Somerville/);
+});
+
+test('B047 fourth five protects canonical Titans and dated activity specificity',()=>{
+const by=slug=>actual.find(x=>x.slug===slug);
+const v=by('southwest-legacy'); assert.deepEqual([v.name,v.association,v.classification,v.district],['Southwest Legacy Titans','UIL','6A',30]);
+assert.equal(identities.find(x=>x.slug===v.slug).campusId,'484095012867');
+assert.ok(!actual.some(x=>x.slug==='san-antonio-legacy'||x.name.includes('Wolverines')));
+assert.ok(by('southland').milestones.every(x=>x.sourceUrl.includes('southlandisd.net')||x.sourceUrl.includes('uiltexas.org')));
+assert.match(by('south-san-antonio').milestones.find(x=>x.date==='2026-10-22').body,/freshman rather than varsity/);
+assert.match(by('spearman').milestones.find(x=>x.date==='2026-12-04').body,/visitors/);
+assert.match(by('splendora').milestones.find(x=>x.date==='2026-08-20').body,/scrimmage/);
 });
