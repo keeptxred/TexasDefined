@@ -104,6 +104,9 @@ for (const { name, viewport, mobile } of cases) {
       { type: "kayak-launch", present: ["Paddle Point Park"], absent: ["Arkansas Bend", "Bachman Lake public bank-fishing shoreline"] },
     ];
     for (const t of tests) {
+      // Clear commits a fresh streamed document; hydration can replace the
+      // SSR select before the next click if we interact at commit alone.
+      await page.waitForLoadState("load", { timeout: 30000 });
       const select = page.getByLabel("Access type", { exact: true });
       await select.selectOption(t.type);
       await Promise.all([
