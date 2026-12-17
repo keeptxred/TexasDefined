@@ -1,3 +1,7 @@
+## 2026-12-17 — Batch028 fourth-five source implementation proposed
+
+Following protected third-five merge [#8223](https://github.com/keeptxred/TexasDefined/pull/8223), the next exact five school guides are Ellison, Harker Heights, Shoemaker, Kingsville King and Kinkaid. Source-backed editorial, venue guidance, county reciprocals and registered quarterly source review only. Keep Kinkaid on the legacy featured/non-UIL route with verified SPC 4A classification; do not reinterpret its conference title as UIL. No score, media, indexing, certification or registry change. Next: final five Kirbyville through Klein Forest, then signed production Chrome and independent full-cohort acceptance. No Batch029.
+
 ## 2026-12-17 — Batch028 third-five source implementation proposed
 
 A scoped slice for Kermit, Kerrville Tivy, Kilgore, Killeen and Killeen Chaparral follows the protected second-five merge [#8220](https://github.com/keeptxred/TexasDefined/pull/8220). Author histories, visitor venue distinctions, county reciprocity, 30 source-specific FAQs and five bounded quarterly watches. Kermit's conflicting coaching directory and Tivy's conflicting historical score are explicitly handled without asserting the stale data. No new scores, photos, indexing change, registry edit or graduation. Next source slice: Killeen Ellison, Harker Heights, Shoemaker, Kingsville King and Kinkaid. Preserve exact signed production and independent full-batch gate before verification; no Batch029.
