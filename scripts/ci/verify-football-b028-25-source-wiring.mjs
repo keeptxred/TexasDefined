@@ -1,11 +1,26 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {B028_SLUGS,isBatch028Assigned,isBatch028SourceImplemented,batch028AssignmentView,batch028PreAssignmentView} from './football-b028-source-state.mjs';
+import {B028_SLUGS,isBatch028Assigned,isBatch028SourceImplemented,certifiedBatch028,batch028SourceView,batch028AssignmentView,batch028PreAssignmentView} from './football-b028-source-state.mjs';
 import {certifiedBatch027} from './football-b027-source-state.mjs';
 import {validateLedger} from '../data/check-football-authority-official-sources.mjs';
 
 const read=p=>readFileSync(new URL('../../'+p,import.meta.url),'utf8');
-const reg=JSON.parse(read('docs/football-authority/REGISTRY.json'));
+const current=JSON.parse(read('docs/football-authority/REGISTRY.json'));
+if(current.batch.state==='VERIFIED_BATCH_028_COMPLETE'){
+ assert.ok(certifiedBatch028(current),'No graduation without exact sealed audit certificate');
+ const pins=JSON.parse(read('scripts/ci/football-b028-audit-pins.json'));
+ const e=current.batch.technicalAcceptance;
+ assert.deepEqual(pins,{sha256:e.artifactSha256,sourceSha:e.productionDeploymentGitSha,worker:e.closingWorkerVersion,chromeRun:e.chromeRunId,artifactId:e.chromeArtifactId,ledgerId:e.githubWorkerLedgerDeploymentId,deploymentRun:e.productionDeploymentRunId});
+ for(const mutate of [
+  r=>{r.batch.slugs.reverse()},r=>{r.counts.VERIFIED=679},r=>{r.batch.technicalAcceptance.independentPngDecodes=74},
+  r=>{r.batch.technicalAcceptance.independentArtifactAuditArtifactSha256='0'.repeat(64)},
+  r=>{r.batch.technicalAcceptance.googleSitemapEligible=18},r=>{r.batch.technicalAcceptance.closingWorkerVersion='other'},
+  r=>{r.schoolRecords.find(x=>x.batch===28).technicalBrowserRun=1},r=>{r.schoolRecords.find(x=>x.batch===28).schoolPhotoReuseRightsAccepted=true},
+  r=>{r.schoolRecords.find(x=>x.batch===28).manualAccessibilityAccepted=true},r=>{r.schoolRecords.find(x=>x.batch===28).editorialHumanSignoff=true},
+  r=>{r.completedBatches.pop()}
+ ]){const altered=structuredClone(current);mutate(altered);assert.equal(certifiedBatch028(altered),false,'Reject incomplete evidence or unauthorized acceptance');}
+}
+const reg=batch028SourceView(current);
 const implemented=isBatch028SourceImplemented(reg);
 assert.ok(implemented,'The exact 25 authored schools must be source-only, pending production proof');
 assert.ok(isBatch028Assigned(batch028AssignmentView(reg)),'Source projection must restore exact 25 canonical assignment');
@@ -66,7 +81,7 @@ const index=JSON.parse(read('src/data/high-school-football/google-index-eligibil
 const eligible=B028_SLUGS.filter(slug=>index.teamIndexableSlugs.includes(slug));
 const staged=B028_SLUGS.filter(slug=>!index.teamIndexableSlugs.includes(slug));
 assert.equal(eligible.length+staged.length,25);
-console.log(JSON.stringify({state:implemented?'source implemented only':'assigned only',eligible,staged,publicProductionCertified:false}));
+console.log(JSON.stringify({state:certifiedBatch028(current)?'signed and independently audited':'source implemented only',eligible,staged,publicProductionCertified:certifiedBatch028(current)}));
 
 for (const mutate of [r=>{r.batch.slugs.reverse()},r=>{r.schoolRecords.find(x=>x.batch===28).status='VERIFIED'},r=>{r.schoolRecords.find(x=>x.batch===28).actualProductionVerified=true},r=>{r.schoolRecords.find(x=>x.batch===28).manualAccessibilityAccepted=true},r=>{r.schoolRecords.find(x=>x.batch===28).schoolPhotoReuseRightsAccepted=true},r=>{r.schoolRecords.find(x=>x.batch===28).editorialHumanSignoff=true},r=>{r.schoolRecords.find(x=>x.batch===28).technicalBrowserRun=1},r=>{r.schoolRecords.find(x=>x.batch===28).implementationEvidence='wrong.md'},r=>{r.counts.IMPLEMENTED=24},r=>{r.schoolRecords.find(x=>x.batch===null).batch=28}]){
  const bad=structuredClone(reg);mutate(bad);assert.equal(isBatch028SourceImplemented(bad),false,'Reject malformed evidence or premature production claim');
