@@ -10,6 +10,8 @@ on:
       - ".github/workflows/verify-metro-day-trips-sources.yml"
       - "scripts/data/check-metro-day-trips-sources.mjs"
       - "src/data/metro-day-trip-editorial.ts"
+      - "src/data/metro-regional-authority.ts"
+      - "src/data/metro-proximity-town-references.ts"
 
 permissions:
   contents: read

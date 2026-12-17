@@ -4,6 +4,7 @@ import { Container } from "@/components/layout/Container";
 import { texasDefinedBrand } from "@/brand/texasdefined";
 import { getTexasIconProfile } from "@/data/texas-icons.functions";
 import { cassMusicPortraits } from "@/data/texas-icons-cass-photography";
+import { authorityPortraits } from "@/data/texas-icons-authority-portraits";
 import {
   TEXAS_ICON_CATEGORIES,
   TEXAS_ICON_CATEGORY_AUTHORITY_HUBS,
@@ -53,21 +54,22 @@ export const Route = createFileRoute("/texas-icons/$slug")({
     if (!loaderData) return {};
     const canonicalPath = `/texas-icons/${loaderData.icon.slug}`;
     const narrativeProfile = (loaderData.talentProfile ?? loaderData.researchProfile) as TexasIconNarrativeProfile | null;
+    const portrait = authorityPortraits[loaderData.icon.slug] ?? cassMusicPortraits[loaderData.icon.slug];
     return {
       meta: buildMeta(texasDefinedBrand, {
         canonicalPath,
-        title: narrativeProfile?.seoTitle ?? cassMusicSeoTitles[loaderData.icon.slug] ?? `${loaderData.icon.name}: Texas Icon`,
-        description: cassMusicSeoTitles[loaderData.icon.slug]
+        title: narrativeProfile?.authorityContext?.seoTitle ?? narrativeProfile?.seoTitle ?? cassMusicSeoTitles[loaderData.icon.slug] ?? `${loaderData.icon.name}: Texas Icon`,
+        description: narrativeProfile?.authorityContext?.description ?? (cassMusicSeoTitles[loaderData.icon.slug]
           ? (narrativeProfile?.dek ?? loaderData.icon.summary)
-          : loaderData.icon.summary,
-        image: cassMusicPortraits[loaderData.icon.slug]?.src,
-        imageAlt: cassMusicPortraits[loaderData.icon.slug]?.alt,
-        imageWidth: cassMusicPortraits[loaderData.icon.slug]?.width,
-        imageHeight: cassMusicPortraits[loaderData.icon.slug]?.height,
+          : loaderData.icon.summary),
+        image: portrait?.src,
+        imageAlt: portrait?.alt,
+        imageWidth: portrait?.width,
+        imageHeight: portrait?.height,
         // The local heritage links and licensed photo publication materially
         // changed these three profiles on Nov 24. This is not a blanket
         // rewrite of older biography source-review dates.
-        modifiedTime: cassMusicPortraits[loaderData.icon.slug] ? "2026-11-24" : undefined,
+        modifiedTime: narrativeProfile?.authorityContext?.reviewedAt ?? (cassMusicPortraits[loaderData.icon.slug] ? "2026-11-24" : undefined),
         type: "article",
       }),
       links: [canonicalLink(texasDefinedBrand, canonicalPath)],
@@ -83,7 +85,7 @@ function TexasIconProfilePage() {
   const canonicalPath = `/texas-icons/${icon.slug}`;
   const canonicalUrl = `https://texasdefined.com${canonicalPath}`;
   const narrativeProfile: TexasIconNarrativeProfile = talentProfile ?? researchProfile!;
-  const portrait = cassMusicPortraits[icon.slug];
+  const portrait = authorityPortraits[icon.slug] ?? cassMusicPortraits[icon.slug];
   const schema = {
     "@context": "https://schema.org",
     "@type": schemaType(icon.subjectType),
@@ -241,7 +243,7 @@ function NarrativeProfile({
   slug: string;
 }) {
   const storyHeading = subjectType === "person" ? "Life and career" : "Story and significance";
-  const relatedReading = [...(profile.relatedLinks ?? []), ...(cassMusicHistoryLinks[slug] ?? [])]
+  const relatedReading = [...(profile.authorityContext?.relatedLinks ?? []), ...(profile.relatedLinks ?? []), ...(cassMusicHistoryLinks[slug] ?? [])]
     .filter((link, index, all) => all.findIndex((other) => other.href === link.href) === index);
   return (
     <>
@@ -254,6 +256,37 @@ function NarrativeProfile({
           {profile.overview.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
         </div>
       </section>
+
+      {profile.authorityContext ? (
+        <section className="grid gap-6 border-b border-border py-10 lg:grid-cols-[14rem_1fr]">
+          <h2 className="font-display text-3xl">{profile.authorityContext.heading}</h2>
+          <div className="max-w-3xl space-y-5 text-base leading-8">
+            {profile.authorityContext.notes.map((note) => (
+              <p key={note.source.url}>
+                {note.body}{" "}
+                <a href={note.source.url} rel="noreferrer" target="_blank" className="font-semibold text-primary underline underline-offset-4">
+                  {note.source.label} ↗
+                </a>
+              </p>
+            ))}
+            <div className="border-t border-border pt-5">
+              <h3 className="font-display text-2xl">{profile.authorityContext.question.question}</h3>
+              <p className="mt-2">{profile.authorityContext.question.answer}</p>
+              <p className="mt-2 text-sm text-muted-foreground">
+                Sources: {profile.authorityContext.notes
+                  .filter((note) => profile.authorityContext?.question.sources.includes(note.source.url))
+                  .map((note, index) => (
+                    <span key={note.source.url}>
+                      {index ? " · " : ""}
+                      <a href={note.source.url} rel="noreferrer" target="_blank" className="text-primary underline underline-offset-4">{note.source.label}</a>
+                    </span>
+                  ))}
+              </p>
+            </div>
+            <p className="text-sm text-muted-foreground">This section reviewed <time dateTime={profile.authorityContext.reviewedAt}>{profile.authorityContext.reviewedAt}</time>.</p>
+          </div>
+        </section>
+      ) : null}
 
       <section className="grid gap-6 border-b border-border py-10 lg:grid-cols-[14rem_1fr]">
         <div>

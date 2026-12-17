@@ -1,3 +1,4 @@
+import { BUSINESS_PLANNING_REVIEWED_ON, BUSINESS_STARTUP_PLANNING_SOURCES } from "@/data/corporate-business-authority";
 import { START_BUSINESS_FAQ } from "@/data/start-business-texas-guide";
 
 const steps = [
@@ -37,14 +38,15 @@ const checklist = [
 
 const sources = [
   ["Texas Governor — Start a Business", "https://gov.texas.gov/business/page/start-a-business"],
-  ["Texas Secretary of State — Form 205 LLC instructions", "https://www.sos.state.tx.us/corp/instructions/205.shtml"],
-  ["Texas Secretary of State — Business Organizations", "https://www.sos.state.tx.us/corp/index.shtml"],
+  ["Texas Secretary of State — Form 205 LLC instructions", "https://www.sos.texas.gov/business/form-205-instructions"],
+  ["Texas Secretary of State — Start a Texas Business", "https://www.sos.texas.gov/business/start-a-texas-business"],
   ["Texas Comptroller — Franchise Tax", "https://comptroller.texas.gov/taxes/franchise/"],
   ["Texas Comptroller — Sales Tax Permits", "https://comptroller.texas.gov/taxes/permit/"],
   ["Texas Business Permit Office", "https://gov.texas.gov/business/page/business-permits-office"],
   ["IRS — Get an Employer Identification Number", "https://www.irs.gov/businesses/small-businesses-self-employed/get-an-employer-identification-number"],
   ["FinCEN — Beneficial Ownership Information", "https://www.fincen.gov/boi"],
   ["Texas Workforce Commission — Businesses & Employers", "https://www.twc.texas.gov/businesses"],
+  ["Texas Workforce Commission — New Hire Reporting Laws", "https://efte.twc.texas.gov/new_hire_reporting_laws.html"],
   ["USPTO — Search the federal trademark database", "https://www.uspto.gov/trademarks/search"],
 ] as const;
 
@@ -57,8 +59,8 @@ export function StartBusinessTexasGuide() {
           <h1 className="mt-3 max-w-4xl font-display text-4xl font-bold sm:text-5xl">How to Start a Business in Texas</h1>
           <p className="mt-5 max-w-3xl text-lg leading-8 text-muted-foreground">A practical 2026 guide to choosing a structure, registering the business, getting an EIN, handling Texas taxes, checking licenses and permits, hiring employees and staying compliant after launch.</p>
           <div className="mt-5 flex flex-wrap gap-3 text-sm text-muted-foreground">
-            <span>Last verified: October 1, 2026</span>
-            <span>Official Texas and federal sources linked throughout</span>
+            <span>Core guide review: October 1, 2026</span>
+            <span>Updated: December 17, 2026</span><span>Official Texas and federal sources linked throughout</span>
           </div>
         </div>
       </section>
@@ -98,7 +100,7 @@ export function StartBusinessTexasGuide() {
             <h2 className="font-display text-3xl font-bold">Forming a Texas LLC</h2>
             <p className="mt-3 leading-7 text-muted-foreground">A Texas LLC generally files a Certificate of Formation with the Secretary of State, names a registered agent and registered office in Texas, and pays the current <strong className="text-foreground">$300</strong> filing fee. Formation is only the entity-creation step: you may still need an EIN, tax registrations, licenses, permits and local approvals before operating.</p>
             <p className="mt-3 leading-7 text-muted-foreground">The Secretary of State&apos;s Form 205 instructions are the best place to verify the filing fee and formation requirements before submitting.</p>
-            <a className="mt-4 inline-block font-semibold underline underline-offset-4" href="https://www.sos.state.tx.us/corp/instructions/205.shtml" target="_blank" rel="noreferrer">Texas LLC filing instructions →</a>
+            <a className="mt-4 inline-block font-semibold underline underline-offset-4" href="https://www.sos.texas.gov/business/form-205-instructions" target="_blank" rel="noreferrer">Texas LLC filing instructions →</a>
           </section>
 
           <section id="name-agent" className="border-b border-border py-10">
@@ -129,12 +131,24 @@ export function StartBusinessTexasGuide() {
             <h2 className="font-display text-3xl font-bold">Licenses, permits and local requirements</h2>
             <p className="mt-3 leading-7 text-muted-foreground">Texas does not issue a single general statewide business license. Restaurants, contractors, health-related businesses, regulated professions, alcohol sellers and many other activities can trigger specific requirements. Cities and counties can also impose zoning, building, fire, signage, health or other local rules.</p>
             <div className="mt-5 flex flex-wrap gap-4"><a className="font-semibold underline underline-offset-4" href="https://gov.texas.gov/business/page/business-permits-office" target="_blank" rel="noreferrer">Texas Business Permit Office</a><a className="font-semibold underline underline-offset-4" href="/county">Find Texas county information</a></div>
+            <h3 className="mt-8 font-display text-2xl font-bold">Which checks should happen before you sign a lease?</h3>
+            <p className="mt-3 leading-7 text-muted-foreground">Describe your actual activity and address first, then confirm the responsible agency and required authorization. The following illustrative decision paths are not exemptions, permissions or complete compliance checklists.</p>
+            <div className="mt-5 grid gap-4">
+              <div className="border border-border p-5"><h4 className="font-semibold">Home-based consulting business</h4><p className="mt-2 text-sm leading-6 text-muted-foreground">Confirm whether the service falls in a regulated profession, whether sales tax applies, and whether home-occupation rules or private lease restrictions allow the activity. Client visits, employees or signage may change which local rules apply.</p></div>
+              <div className="border border-border p-5"><h4 className="font-semibold">Retail storefront</h4><p className="mt-2 text-sm leading-6 text-muted-foreground">Confirm zoning, occupancy and signage requirements for the proposed address and use; determine if a sales-tax permit is required. Ask the landlord and local authority how inspections and build-out approvals affect the planned opening date before committing to the premises.</p></div>
+              <div className="border border-border p-5"><h4 className="font-semibold">Food-service operation</h4><p className="mt-2 text-sm leading-6 text-muted-foreground">Identify the applicable food-safety authority and any plan review, food-establishment, fire, occupancy and other local approvals. Document which work must occur before construction, inspection and opening; alcohol sales, if proposed, require a separate regulatory check.</p></div>
+            </div>
+            <p className="mt-5 text-sm leading-6 text-muted-foreground">For every unresolved item, record the activity, jurisdiction, agency contact, written requirement, expected application and approval dates, and who owns the task. Formation is not the same thing as permission to open a specific business location.</p>
+            <ul className="mt-4 space-y-2 text-sm font-semibold">
+              {BUSINESS_STARTUP_PLANNING_SOURCES.map((source) => <li key={source.url}><a href={source.url} target="_blank" rel="noreferrer" className="text-primary underline underline-offset-4">{source.label} ↗</a></li>)}
+            </ul>
+            <p className="mt-4 text-xs text-muted-foreground">Permit decision examples and key filing, tax, employer and agency sources reviewed <time dateTime={BUSINESS_PLANNING_REVIEWED_ON}>December 17, 2026</time>. Confirm actual requirements directly with the agency and local jurisdiction.</p>
           </section>
 
           <section id="employers" className="border-b border-border py-10">
             <h2 className="font-display text-3xl font-bold">Hiring employees in Texas</h2>
             <p className="mt-3 leading-7 text-muted-foreground">Hiring workers creates obligations beyond forming the business. Review federal payroll and employment requirements, determine whether Texas unemployment-tax registration applies, keep required employment records and follow new-hire reporting rules. Texas Workforce Commission guidance says employers generally must report new hires to the state&apos;s directory within 20 days of the employee&apos;s first day of paid work.</p>
-            <a className="mt-4 inline-block font-semibold underline underline-offset-4" href="https://www.twc.texas.gov/businesses" target="_blank" rel="noreferrer">Texas Workforce Commission resources →</a>
+            <a className="mt-4 inline-block font-semibold underline underline-offset-4" href="https://efte.twc.texas.gov/new_hire_reporting_laws.html" target="_blank" rel="noreferrer">Texas Workforce Commission new-hire reporting guidance →</a>
           </section>
 
           <section id="compliance" className="border-b border-border py-10">
@@ -146,7 +160,7 @@ export function StartBusinessTexasGuide() {
             <p className="text-xs font-semibold uppercase tracking-[0.14em] text-primary">Existing companies</p>
             <h2 className="mt-2 font-display text-3xl font-bold">Moving or expanding an existing company?</h2>
             <p className="mt-3 leading-7 text-muted-foreground"><strong className="text-foreground">If the business move includes employees or a new Texas site</strong>, formation and tax registration are only part of the project. You may also need to compare labor markets, commute corridors, housing, schools, utilities, incentives and site-level operating conditions.</p>
-            <div className="mt-5 flex flex-wrap gap-4"><a className="font-semibold underline underline-offset-4" href="/moving-to-texas?companyMove=employer#corporate-relocation" rel="nofollow">Corporate relocation to Texas</a><a className="font-semibold underline underline-offset-4" href="/texas-industries">Research Texas industries</a></div>
+            <div className="mt-5 flex flex-wrap gap-4"><a className="font-semibold underline underline-offset-4" href="/article/corporate-relocation-to-texas">Corporate relocation decision guide</a><a className="font-semibold underline underline-offset-4" href="/moving-to-texas?companyMove=employer#corporate-relocation" rel="nofollow">Open the employer relocation workspace</a><a className="font-semibold underline underline-offset-4" href="/texas-industries">Research Texas industries</a></div>
           </section>
 
           <section id="costs" className="border-b border-border py-10">

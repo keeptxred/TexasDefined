@@ -1,15 +1,15 @@
 import { createLazyFileRoute } from "@tanstack/react-router";
 
-import bluebonnets from "@/assets/bluebonnets.jpg";
+import { HOME_GARDEN_HERO } from "@/data/home-garden-hub-authority";
 import { CategoryPage } from "@/components/editorial/CategoryPage";
+import { TexasHomeGardenPlanner } from "@/components/editorial/TexasHomeGardenPlanner";
 
-const description = "Native plants that survive August, porches made for evening and rooms designed for Texas heat, light and everyday living.";
-const imageAlt = "Bluebonnets running to a fence line in spring";
+const description = "Plan a Texas yard and home around local weather, native plants, water use, seasonal upkeep and household preparation. Find practical guides and official sources.";
 
 export const Route = createLazyFileRoute("/home-garden")({
   component: HomeGardenPage,
 });
 
 function HomeGardenPage() {
-  return <CategoryPage category="home-garden" eyebrow="Home & Garden" title="A distinctly Texas way of living at home" intro={description} image={{ src: bluebonnets, alt: imageAlt, width: 1600, height: 1067 }} />;
+  return <CategoryPage category="home-garden" eyebrow="Home & Garden" title="Texas home and garden: plan for your place and season" intro={description} image={{ src: HOME_GARDEN_HERO.src, alt: HOME_GARDEN_HERO.alt, width: HOME_GARDEN_HERO.width, height: HOME_GARDEN_HERO.height }} beforeStories={<TexasHomeGardenPlanner />} />;
 }

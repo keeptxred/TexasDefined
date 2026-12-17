@@ -35,11 +35,13 @@ export const getTexasIconProfile = createServerFn({ method: "GET" })
         texasIconCorrectionSourceSlug,
       },
       { enrichTexasIconNarrativeContent },
+      { enrichTexasIconAuthorityContext },
     ] = await Promise.all([
       import("./texas-icons.server"),
       import("./texas-icons-editorial-holds.server"),
       import("./texas-icons-roster-corrections.server"),
       import("./texas-icons-content-enrichment.server"),
+      import("./texas-icons-authority-20261217.server"),
     ]);
     const sourceSlug = texasIconCorrectionSourceSlug(data.slug);
     const profile = await loadTexasIconProfileServer(sourceSlug);
@@ -52,7 +54,7 @@ export const getTexasIconProfile = createServerFn({ method: "GET" })
     return {
       ...profile,
       icon,
-      researchProfile: researchProfile ? enrichTexasIconNarrativeContent(researchProfile) : null,
+      researchProfile: researchProfile ? enrichTexasIconAuthorityContext(enrichTexasIconNarrativeContent(researchProfile)) : null,
       related: profile.related.map((candidate) =>
         applyTexasIconEditorialHoldSummary(applyTexasIconRosterCorrection(candidate))),
     };

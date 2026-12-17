@@ -7,6 +7,9 @@ const workflow = readFileSync('.github/workflows/corporate-events-responsive-pro
 const existing = readFileSync('src/routes/corporate-events.lazy.tsx','utf8');
 
 for (const marker of [
+  "level: 1, name: 'Texas corporate events and team-building venues'",
+  "How do you compare corporate event venues in Texas?",
+  "Illustrative budget comparison (not venue prices)",
   "name: 'mobile', width: 390", "name: 'tablet', width: 768",
   "name: 'desktop', width: 1365", "getByRole('spinbutton', { name: 'Number of guests' })",
   "await page.keyboard.press('Tab')",

@@ -42,6 +42,7 @@ function runCheck({ classification, label, command, args = [], dependsOnBuild = 
 }
 
 const prebuildChecks = [
+  ['CONTENT/HOME-GARDEN-HUB', 'Verify source review scope, irrigation example and exact licensed hub image', 'node', ['--experimental-strip-types', 'scripts/data/validate-home-garden-hub.mjs']],
   ['BRYAN/AUTHORITY', 'Verify Bryan city, county and organizer-confirmed events', 'node', ['--test', 'scripts/data/validate-bryan-authority.test.mjs']],
   ['SSR/DATES', 'Prevent browser timezone hydration mismatch for destination review dates', 'node', ['--test', 'scripts/ci/editorial-review-date.test.mjs']],
   ['AUSTIN/AUTHORITY', 'Validate Austin visitor facts, original editorial depth, image rights, sources and canonical contracts', 'node', ['scripts/ci/verify-austin-authority-batch.mjs']],
@@ -156,6 +157,10 @@ const prebuildChecks = [
   ['PERF/DESTINATION-PLANNER-LINKS', 'Project exact destination planner link cards on the server, preserve public parity', 'node', ['scripts/data/validate-destination-planner-payload.mjs']],
   ['PERF/ROUTE-SEARCH', 'Preserve search validation and defer newsletter schema until signup', 'node', ['--experimental-strip-types', '--test', 'src/lib/route-search-validation.test.ts']],
   ['PERF/PUBLIC-HTML-CACHE', 'Version-scoped anonymous document cache and fail-open safety', 'node', ['--experimental-strip-types', '--test', 'src/lib/scoped-public-html-cache.test.ts']],
+  ['PROPERTY-TAX/AUTHORITY', 'Validate scoped 25-unit adopted local-rate cohort, source conflicts and calculator isolation', 'node', ['scripts/data/validate-tax-unit-authority-cohort.mjs']],
+  ['PROPERTY-TAX/AUTHORITY', 'Detect local adopted-rate source drift without automated data substitution', 'python3', ['scripts/data/monitor-tax-unit-authority-cohort.py', '--self-test']],
+  ['PROPERTY-TAX/AUTHORITY', 'Syntax-check bounded 25-unit canonical and Worker SSR acceptance', 'node', ['--check', 'scripts/ci/verify-tax-unit-authority-cohort-production.mjs']],
+  ['PROPERTY-TAX/AUTHORITY', 'Render all 25 source-backed local authority sections and enforce conflict/staleness withholding', 'node', ['scripts/data/validate-tax-unit-authority-render.mjs']],
   ['SEO/ASSET-CACHE', 'Keep property-tax and football SSR HTML fresh across hashed asset deployments', 'node', ['--experimental-strip-types', '--test', 'src/lib/hashed-asset-document-cache-policy.test.ts']],
   ['DEPLOY/ASSETS', 'Prevent current and cross-release JS/CSS false-positive acceptance', 'node', ['--test', 'scripts/ci/verify-referenced-assets-production.test.mjs', 'scripts/ci/verify-active-worker-asset-bridge.test.mjs']],
   ['CI/DEPLOYMENT', 'Keep financial production page retries bounded and fail-closed', 'node', ['--test', 'scripts/ci/fetch-financial-production-html.test.mjs']],
@@ -287,6 +292,7 @@ const prebuildChecks = [
   ['DATA/CITATION', 'Validate downloadable source-backed generic Texas Data briefs', 'node', ['--experimental-strip-types', '--test', 'src/data/texas-data-download.test.ts']],
   ['EDITORIAL/REGIONS', 'Keep Texas regions guide practical without internal publishing terminology', 'node', ['--test', 'scripts/data/texas-regions-reader-copy.test.mjs']],
   ['RELOCATION/GOVERNANCE', 'Validate Texas relocation operating system', 'node', ['scripts/data/validate-relocation-tools.mjs']],
+  ['CONTENT/RESIDENT-SERVICES', 'Protect ten resident-service corrections and official source review', 'node', ['--test', 'scripts/data/authority/review-resident-service-sources.test.mjs']],
   ['CONTENT/AUTHORITY', 'Validate first-year acreage contributor and editorial provenance', 'node', ['scripts/data/validate-texas-first-year-acreage.mjs']],
   ['CONTENT/AUTHORITY', 'Validate Texas industries authority', 'node', ['scripts/data/validate-texas-industries-authority.mjs']],
   ['CONTENT/AUTHORITY', 'Validate Texas beaches and coast authority', 'node', ['scripts/data/validate-coastal-authority.mjs']],
