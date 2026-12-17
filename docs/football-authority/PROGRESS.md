@@ -2,6 +2,8 @@
 
 After protected Batch029 graduation [#8267](https://github.com/keeptxred/TexasDefined/pull/8267), assign exactly the next 25 canonical unreviewed schools, Lamesa through Lewisville. The 705 VERIFIED, zero IMPLEMENTED and 587 NOT_REVIEWED totals and all 29 historical certificates remain unchanged. This assignment does not certify Batch030, change indexing policy or import scores.
 
+The following source-assembly commit includes 25 distinct rendered school guides, 25 school identities, 25 county reciprocals in source, 25 bounded official watches, 125 overview sections, 150 FAQs and 76 dated records. These are source-only; the intact registry, signed deployment, real Chrome and independent original ZIP audit remain separate gates.
+
 ## 2026-12-17 — Batch029 signed production verification
 
 Exactly 25 schools certified; 705 total VERIFIED, zero IMPLEMENTED pending and 587 NOT_REVIEWED. [Protected deployment](https://github.com/keeptxred/TexasDefined/actions/runs/50138038158) published signed Worker evidence, [automatic production Chrome](https://github.com/keeptxred/TexasDefined/actions/runs/50142804698) passed 75 viewports and 25 county/Google delivery checks, and [independent original ZIP audit](https://github.com/keeptxred/TexasDefined/actions/runs/50144492294) matched the real bytes, decoded all 75 PNGs and confirmed reviewed editorial/runtime blobs and all 75 exact named SportsTeam viewport results. Current policy 16 Google-eligible / 9 staged Bing-only is delivery, not actual indexing. No photos, rights, manual accessibility, editorial approvals or score coverage claimed. No next cohort assigned here.
