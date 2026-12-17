@@ -14,6 +14,10 @@ export type VerifiedFootballSchoolIdentity = {
 // Verify identities classification-first (6A, then 5A through 1A); the original user-supplied seed list
 // must never control profile availability, public order, or enrichment priority.
 export const VERIFIED_FOOTBALL_SCHOOL_IDENTITIES: readonly VerifiedFootballSchoolIdentity[] = [
+  { slug: 'kermit', mascot: 'Yellowjackets', sourceUrl: 'https://www.kermitisd.org/o/khs', sourceLabel: 'Official school or district identity', verifiedAt: '2026-12-17' },
+  { slug: 'kerrville-tivy', mascot: 'Antlers', sourceUrl: 'https://tivy.kerrvilleisd.net/about-us', sourceLabel: 'Official school or district identity', verifiedAt: '2026-12-17' },
+  { slug: 'kilgore', mascot: 'Bulldogs', sourceUrl: 'https://khs.kisd.org/our-school/who-to-contact', sourceLabel: 'Official school or district identity', verifiedAt: '2026-12-17' },
+  { slug: 'killeen', mascot: 'Kangaroos', sourceUrl: 'https://www.killeenisd.org/o/khs', sourceLabel: 'Official school or district identity', verifiedAt: '2026-12-17' },
   { slug: 'kemp', mascot: 'Yellowjackets', sourceUrl: 'https://www.kempisd.org/133629_3', sourceLabel: 'Official school or district identity', verifiedAt: '2026-12-17' },
   { slug: 'kenedy', mascot: 'Lions', sourceUrl: 'https://www.kenedyisd.com/departments/athletics/football', sourceLabel: 'Official school or district identity', verifiedAt: '2026-12-17' },
   { slug: 'kennedale', mascot: 'Wildcats', sourceUrl: 'https://www.kennedaleisd.net/departments/sports', sourceLabel: 'Official school or district identity', verifiedAt: '2026-12-17' },
