@@ -30,7 +30,7 @@ for (const p of programs) {
 const normalize = value => value.toLowerCase().replace(/[^a-z0-9 ]/g, '').replace(/\s+/g, ' ').trim();
 const faqs = programs.flatMap(p => p.faqDrafts);
 const stagedDepth = programs.filter(p => p.authorityDepthReviewed === true);
-assert.deepEqual(stagedDepth.map(p => p.slug), reserved.slice(0, 15), 'first fifteen completed detail pass');
+assert.deepEqual(stagedDepth.map(p => p.slug), reserved.slice(0, 20), 'first twenty completed detail pass');
 assert.equal(faqs.length, 50 + 4 * stagedDepth.length, 'staged reader-facing answer count');
 for (const key of ['question', 'answer']) assert.equal(new Set(faqs.map(f => normalize(f[key]))).size, faqs.length, 'no duplicate ' + key);
 for (const p of programs) {
