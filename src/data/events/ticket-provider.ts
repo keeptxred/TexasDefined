@@ -70,3 +70,12 @@ export function providerForVerifiedTicketUrl(value: string): TexasEventTicketPro
     return null;
   }
 }
+
+/** A provider-feed listing is not an organizer or venue source. */
+export function isDiscoveredTicketProviderEvent(id: string) {
+  return id.startsWith("ticketmaster:");
+}
+
+export function eventSourceLinkLabel(id: string) {
+  return isDiscoveredTicketProviderEvent(id) ? "Third-party ticket listing ↗" : "Official event site ↗";
+}

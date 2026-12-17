@@ -163,14 +163,18 @@ export function resolveEventTicketCta(ticketing: TexasEventTicketingMetadata | u
   for (const link of links) {
     const href = safeHttpsUrl(link.officialTicketUrl);
     if (!href || isExpired(link.officialExpiresAt, now)) continue;
+    const discoveredProvider = link.source.kind === "provider" && link.source.name === "Ticketmaster"
+      && (link.provider === "ticketmaster" || link.provider === "ticketweb");
     return {
       href,
-      label: link.provider === "vivid-seats" ? "Resale Tickets →"
+      label: discoveredProvider ? "View Tickets →" : link.provider === "vivid-seats" ? "Resale Tickets →"
         : link.provider === "seatgeek" ? "View Tickets →" : "Official Tickets →",
       provider: link.provider,
       isAffiliate: false,
       rel: "noopener noreferrer",
-      disclosure: link.provider === "vivid-seats"
+      disclosure: discoveredProvider
+        ? "Third-party ticket listing · check whether tickets are primary or resale, and confirm seller and total fees before purchasing."
+        : link.provider === "vivid-seats"
         ? "Third-party resale marketplace · not the event organizer's box office. Ticket prices and fees may differ from face value."
         : link.provider === "seatgeek"
           ? "SeatGeek may offer primary or resale tickets. Confirm ticket type, seller, and total fees before purchasing."
