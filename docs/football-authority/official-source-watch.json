@@ -179,6 +179,7 @@
       "www.cvisd.org",
       "www.fabensisd.net",
       "www.fairfieldeagles.net",
+      "www.fannindelisd.net",
       "www.farwellschools.org",
       "www.fcisd.net",
       "www.fhisd.net",
@@ -328,10 +329,14 @@
       "www.kountzeisd.org",
       "www.kressonline.net",
       "www.laferiaisd.org",
+      "www.lagovistaisd.net",
       "www.lagrangeleopardsathletics.com",
       "www.lajoyaisd.com",
       "www.lantana.hcasaints.org",
+      "www.lapryorisd.net",
+      "www.lavillaisd.org",
       "www.leonisd.net",
+      "www.lvisd.org",
       "www.navarroisd.us",
       "www.paintcreek.esc14.net",
       "www.sa-ccs.org",
@@ -2803,6 +2808,41 @@
     {
       "slug": "la-porte",
       "url": "https://lpisdathletics.com/sports/football/schedule",
+      "reviewAfter": "2027-03-17",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "la-pryor",
+      "url": "https://www.lapryorisd.net/about-us/departments/athletics",
+      "reviewAfter": "2027-03-17",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "la-vernia",
+      "url": "https://www.lvisd.org/page/athletics/",
+      "reviewAfter": "2027-03-17",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "la-villa",
+      "url": "https://www.lavillaisd.org/o/lvechs/athletics",
+      "reviewAfter": "2027-03-17",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "ladonia-fannindel",
+      "url": "https://www.fannindelisd.net/athletics",
+      "reviewAfter": "2027-03-17",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "lago-vista",
+      "url": "https://www.lagovistaisd.net/page/lhs.football",
       "reviewAfter": "2027-03-17",
       "contentFingerprint": null,
       "lastObservedAt": null
