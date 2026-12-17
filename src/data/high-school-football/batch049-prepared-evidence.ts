@@ -383,8 +383,8 @@ export const BATCH049_CAMPUS_COUNTY_EVIDENCE = [
     "slug": "texas-city",
     "county": "galveston",
     "address": "1431 Ninth Avenue North, Texas City, TX 77590",
-    "nces": "484251004862",
-    "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=484251004862&Search=1",
+    "nces": "484251004865",
+    "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=484251004865&Search=1",
     "addressSource": "https://tchs.tcisd.org/"
   },
   {

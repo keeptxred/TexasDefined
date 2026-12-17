@@ -318,7 +318,7 @@ export const BATCH049_AUTHORITY_FIRST_FIVE = {
       "https://tchs.tcisd.org/o/tchs/live-feed?page_no=2",
       "https://www.tcisd.org/live_feeds/13827451",
       "https://realignment.uiltexas.org/alignments/2026/5AD2FB2026.pdf",
-      "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=484251004862&Search=1",
+      "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=484251004865&Search=1",
       "https://tchs.tcisd.org/"
     ],
     "association": "UIL",

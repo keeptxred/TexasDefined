@@ -12,3 +12,5 @@ Working-only exact reservation #8218 comment 7824039244. Exact protected roster 
 - Timpson school-posted 2026 final and historical Tolar runner-up; Tioga exact McKnight secondary campus; TMI current private SPC 3A rather than old TAPPS reference; preserve no score for Tom Bean blank entries.
 
 - Tomball and Memorial verified separately at different Harris campuses and same interschool fixture distinguished by home role; Trent varsity/junior high split; Trenton exact Fannin state school by physical construction record; Trinidad’s own 2026 active varsity notice separate from volleyball playoff.
+
+- Texas City campus ID is 484251004865; 484251004862 is Kohfeldt Elementary and was removed from this branch’s identity and county evidence.

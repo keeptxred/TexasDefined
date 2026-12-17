@@ -25,7 +25,7 @@ export const BATCH049_CAMPUS_IDENTITY_CANDIDATES = [
   },
   {
     "slug": "texas-city",
-    "campusId": "484251004862",
+    "campusId": "484251004865",
     "schoolName": "Texas City High School",
     "identitySource": "https://tchs.tcisd.org/o/tchs/live-feed?page_no=2",
     "mascot": "Stingarees",

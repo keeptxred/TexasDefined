@@ -69,6 +69,7 @@ test('B049 Texarkana campuses, neutral home team, and non-campus Texas Wind rema
 assert.equal(new Set(county.slice(0,3).map(x=>x.nces)).size,3);
 assert.equal(county.find(x=>x.slug==='texarkana-liberty-eylau').address,'2905 Leopard Drive, Texarkana, TX 75501');
 assert.match(actual.find(x=>x.slug==='texas-city').milestones.find(x=>x.date==='2026-11-20').body,/Pearland/);
+assert.equal(county.find(x=>x.slug==='texas-city').nces,'484251004865');
 const wind=county.find(x=>x.slug==='texas-wind-waco');
 assert.equal(wind.county,null);assert.equal(wind.address,null);assert.equal(wind.nces,null);assert.ok(wind.evidenceHold);
 const p=actual.find(x=>x.slug==='texas-wind-waco');assert.equal(p.verifiedFootballAssociation.name,'TAIAO');assert.equal(p.verifiedFootballAssociation.division,null);
