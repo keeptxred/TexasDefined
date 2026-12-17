@@ -94,6 +94,7 @@
       "khs.kellerisd.net",
       "khs.kermitisd.org",
       "khs.kisd.org",
+      "kleinhs.kleinisd.net",
       "lamar.houstonisd.org",
       "lantana.hcasaints.org",
       "ldbell.hebisd.edu",
@@ -314,6 +315,10 @@
       "www.killeenisd.org",
       "www.kingsvilleisd.com",
       "www.kinkaid.org",
+      "www.kirbyvillecisd.org",
+      "www.kleincainathletics.com",
+      "www.kleinforestathletics.com",
+      "www.kleinisd.net",
       "www.lantana.hcasaints.org",
       "www.leonisd.net",
       "www.navarroisd.us",
@@ -2646,6 +2651,41 @@
     {
       "slug": "kinkaid",
       "url": "https://www.kinkaid.org/athletics/athletics-calendar",
+      "reviewAfter": "2027-03-17",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "kirbyville",
+      "url": "https://www.kirbyvillecisd.org/fall-sports",
+      "reviewAfter": "2027-03-17",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "klein",
+      "url": "https://kleinhs.kleinisd.net/athletics",
+      "reviewAfter": "2027-03-17",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "klein-cain",
+      "url": "https://www.kleincainathletics.com/sport/football/boys/?tab=schedule",
+      "reviewAfter": "2027-03-17",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "klein-collins",
+      "url": "https://www.kleinisd.net/o/kleincollins/live-feed",
+      "reviewAfter": "2027-03-17",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "klein-forest",
+      "url": "https://www.kleinforestathletics.com/sport/football/boys/?tab=schedule",
       "reviewAfter": "2027-03-17",
       "contentFingerprint": null,
       "lastObservedAt": null
