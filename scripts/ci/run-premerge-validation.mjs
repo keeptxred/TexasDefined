@@ -64,6 +64,7 @@ const prebuildChecks = [
 
   ['HOMEPAGE/LIVE', 'Fail on cached old HTML, wrong canonical or missing editorial link in mocked public responses', 'node', ['--test', 'scripts/ci/verify-homepage-fresh-production.test.mjs']],
   ['SSR/COUNTY-SOURCES', 'Bound optional county reads and protect recovery after source transport failures', 'node', ['--experimental-strip-types', '--test', 'scripts/ci/county-profile-source.test.mjs']],
+  ['CI/WORKER-LEDGER', 'Require exact readback instead of duplicate verified Worker deployment writes', 'node', ['--test', 'scripts/ci/verified-worker-ledger.test.mjs']],
   ['CI/RELEASE-TRANSPORT', 'Keep fishing and playoff production probes strictly bounded under transient HTTP failures', 'node', ['--test', 'scripts/ci/fetch-live-html-with-retry.test.mjs']],
   ['HOMEPAGE/FIELD', 'Keep URL field, origin-only and lab performance evidence distinct', 'node', ['--test', 'scripts/ci/audit-homepage-vitals.test.mjs']],
   ['HOMEPAGE/SEO', 'Keep evergreen entry navigation, canonical schema and homepage event selection', 'node', ['scripts/data/validate-homepage-seo.mjs']],
