@@ -39,5 +39,45 @@ export const BATCH037_CAMPUS_IDENTITY_CANDIDATES = [
     "mascot": "Panthers",
     "identitySource": "https://www.crowleyisdtx.org/coachharris",
     "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "north-dallas",
+    "campusId": "481623001324",
+    "schoolName": "North Dallas High School",
+    "mascot": "Bulldogs",
+    "identitySource": "https://northdallas.dallasisd.org/our-school/about-north-dallas-high-school",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "north-forney",
+    "campusId": "481956010867",
+    "schoolName": "North Forney High School",
+    "mascot": "Falcons",
+    "identitySource": "https://nfhs.forneyisd.net/about-us",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "north-garland",
+    "campusId": "482034002036",
+    "schoolName": "North Garland High School",
+    "mascot": "Raiders",
+    "identitySource": "https://www.garlandisdschools.net/nghs/about",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "north-mesquite",
+    "campusId": "483039003413",
+    "schoolName": "North Mesquite High School",
+    "mascot": "Stallions",
+    "identitySource": "https://northmesquitehighschool.mesquiteisd.org/190322_2",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "north-richland-hills-birdville",
+    "campusId": "481023008368",
+    "schoolName": "Birdville High School",
+    "mascot": "Hawks",
+    "identitySource": "https://birdvillehigh.birdvilleschools.net/our-school",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
   }
 ] as const;
