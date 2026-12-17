@@ -1,0 +1,3 @@
+# Batch 043 isolated research checkpoint
+
+Reservation: [#8218](https://github.com/keeptxred/TexasDefined/issues/8218#issuecomment-7821070430). Exact protected base a1a00f1d136a2d621b05b460316d48754fc35b8c, registry blob 07adbc93eca32d76ffa403335b8fab0dfae4121c. 0/25 depth dossiers completed as of this checkpoint. Two school-specific NCES physical campus records distinguish Rockwall High School (901 Yellowjacket Lane, Rockwall) and Rockwall-Heath High School (801 Laurence Drive, Heath), both Rockwall County. No assumption about shared venue or football results. No publication or hold decisions yet.
