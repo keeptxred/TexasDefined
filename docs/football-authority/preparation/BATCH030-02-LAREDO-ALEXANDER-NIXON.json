@@ -1,0 +1,120 @@
+{
+  "productionVerified": false,
+  "programs": [
+    {
+      "slug": "laredo-alexander",
+      "name": "John B. Alexander Bulldogs",
+      "county": "Webb",
+      "alignment": "6A District 30",
+      "uil": "https://realignment.uiltexas.org/alignments/2026/2026_RR-Packet.pdf#page=31",
+      "primary": "https://ahs.uisd.net/296696_2",
+      "context": "https://www.uisd.net/athletics",
+      "overview": [
+        "The John B. Alexander campus is part of United ISD, not Laredo ISD. Its school athletics page and the district listing together distinguish Alexander from LBJ, United and United South.",
+        "The 2026–28 UIL football packet places Alexander with the three other United ISD programs alongside Del Rio, Eagle Pass, San Antonio Southwest and Southwest Legacy. Start with the dated football packet rather than an all-sports map.",
+        "When scheduling a visit, use the United ISD fixture to verify host designation and actual stadium. The school directory identifies Alexander, not a confirmed stadium entrance."
+      ],
+      "status": "draft; campus and venue proof still needed before production",
+      "faqThemes": [
+        "school identity",
+        "current UIL football district",
+        "comparison with separate Laredo programs",
+        "district athletic listing",
+        "actual fixture venue",
+        "dated school context"
+      ]
+    },
+    {
+      "slug": "laredo-cigarroa",
+      "name": "Cigarroa Toros",
+      "county": "Webb",
+      "alignment": "5A DII District 16",
+      "uil": "https://realignment.uiltexas.org/alignments/2026/2026_RR-Packet.pdf#page=30",
+      "primary": "https://www.laredoisd.org/o/lisdathletics/page/cigarroa-high-school-athletics-directory",
+      "context": "https://www.laredoisd.org/article/960426",
+      "overview": [
+        "Use the Cigarroa-specific athletics directory. It is a Laredo ISD program, not a United ISD team, and a municipal team search can mix the two districts.",
+        "For 2026–28 football, Cigarroa is in 5A Division II District 16, alongside La Joya Juarez-Lincoln, Mission Sharyland and other Rio Grande Valley programs. Martin and Nixon appear in different football alignment.",
+        "Laredo ISD reports synthetic turf at Shirley Field, but the report identifies a district facility, not an every-game venue guarantee. Look up the Toros’ exact fixture before using the facility address."
+      ],
+      "status": "draft; campus and venue proof still needed before production",
+      "faqThemes": [
+        "school identity",
+        "current UIL football district",
+        "comparison with separate Laredo programs",
+        "district athletic listing",
+        "actual fixture venue",
+        "dated school context"
+      ]
+    },
+    {
+      "slug": "laredo-johnson",
+      "name": "Lyndon B. Johnson Wolves",
+      "county": "Webb",
+      "alignment": "6A District 30",
+      "uil": "https://realignment.uiltexas.org/alignments/2026/2026_RR-Packet.pdf#page=31",
+      "primary": "https://lbj.uisd.net/campus-info",
+      "context": "https://www.uisd.net/athletics",
+      "overview": [
+        "United ISD’s Lyndon B. Johnson High School is Laredo’s LBJ. Use the full district and school name because a search for LBJ football alone also finds clubs elsewhere in Texas.",
+        "The Laredo program shares 6A District 30 football with Alexander, United and United South. A district fixture is not automatically at the nearest campus, especially for same-ISD matchups.",
+        "The official LBJ campus page distinguishes the high school from its ninth-grade campus. The United ISD athletics calendar, not either campus address, should settle which stadium hosts a particular game."
+      ],
+      "status": "draft; campus and venue proof still needed before production",
+      "faqThemes": [
+        "school identity",
+        "current UIL football district",
+        "comparison with separate Laredo programs",
+        "district athletic listing",
+        "actual fixture venue",
+        "dated school context"
+      ]
+    },
+    {
+      "slug": "laredo-martin",
+      "name": "Martin Tigers",
+      "county": "Webb",
+      "alignment": "5A DI District 14",
+      "uil": "https://realignment.uiltexas.org/alignments/2026/2026_RR-Packet.pdf#page=29",
+      "primary": "https://www.laredoisd.org/o/lisdathletics/page/martin-high-school-athletics-directory",
+      "context": "https://www.laredoisd.org/o/dchsehs/article/3231683",
+      "overview": [
+        "Laredo ISD provides a Martin-specific athletics directory. Keep the Tigers distinct from Dallas–Fort Worth programs with the Martin name.",
+        "UIL assigns Martin and Nixon to 5A Division I District 14 for 2026–28 football. This matches a local pairing but does not place Cigarroa in the same district.",
+        "The district documents a Friendship Breakfast around Martin–Nixon rivalry week. That example gives local context; use the current LISD athletic listing, not the dated rivalry announcement, to plan a visit."
+      ],
+      "status": "draft; campus and venue proof still needed before production",
+      "faqThemes": [
+        "school identity",
+        "current UIL football district",
+        "comparison with separate Laredo programs",
+        "district athletic listing",
+        "actual fixture venue",
+        "dated school context"
+      ]
+    },
+    {
+      "slug": "laredo-nixon",
+      "name": "Nixon Mustangs",
+      "county": "Webb",
+      "alignment": "5A DI District 14",
+      "uil": "https://realignment.uiltexas.org/alignments/2026/2026_RR-Packet.pdf#page=29",
+      "primary": "https://www.laredoisd.org/o/lisdathletics/page/nixon-high-school-athletics-directory",
+      "context": "https://www.laredoisd.org/o/dchsehs/article/3231683",
+      "overview": [
+        "Nixon’s Mustangs are the Nixon High School program in Laredo ISD. The separate school directory is better for selecting varsity contacts than a citywide football list.",
+        "The 2026–28 football filing places Nixon with Martin in 5A Division I District 14. Use the football-specific placement when comparing district peers; a schoolwide alignment list can mean a different sport.",
+        "A district account documents the Friendship Breakfast in rivalry week. For a specific Martin–Nixon game, check which side is designated home and which stadium the fixture actually lists."
+      ],
+      "status": "draft; campus and venue proof still needed before production",
+      "faqThemes": [
+        "school identity",
+        "current UIL football district",
+        "comparison with separate Laredo programs",
+        "district athletic listing",
+        "actual fixture venue",
+        "dated school context"
+      ]
+    }
+  ]
+}
