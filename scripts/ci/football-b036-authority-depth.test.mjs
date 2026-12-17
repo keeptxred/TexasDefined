@@ -7,7 +7,9 @@ import {BATCH036_AUTHORITY_FIRST_FIVE} from '../../src/data/high-school-football
 import {BATCH036_AUTHORITY_SECOND_FIVE} from '../../src/data/high-school-football/batch036-authority-second-five.ts';
 import {BATCH036_AUTHORITY_THIRD_FIVE} from '../../src/data/high-school-football/batch036-authority-third-five.ts';
 import {BATCH036_AUTHORITY_FOURTH_FIVE} from '../../src/data/high-school-football/batch036-authority-fourth-five.ts';
-const groups=[BATCH036_AUTHORITY_FIRST_FIVE,BATCH036_AUTHORITY_SECOND_FIVE,BATCH036_AUTHORITY_THIRD_FIVE,BATCH036_AUTHORITY_FOURTH_FIVE];
+import {BATCH036_AUTHORITY_FIFTH_FIVE} from '../../src/data/high-school-football/batch036-authority-fifth-five.ts';
+import {BATCH036_CAMPUS_IDENTITY_CANDIDATES as identities} from '../../src/data/high-school-football/batch036-campus-identity-candidates.ts';
+const groups=[BATCH036_AUTHORITY_FIRST_FIVE,BATCH036_AUTHORITY_SECOND_FIVE,BATCH036_AUTHORITY_THIRD_FIVE,BATCH036_AUTHORITY_FOURTH_FIVE,BATCH036_AUTHORITY_FIFTH_FIVE];
 const actual=Object.values(Object.assign({},...groups));
 const reg=JSON.parse(fs.readFileSync(new URL('../../docs/football-authority/REGISTRY.json',import.meta.url),'utf8'));
 test('B036 exact 25 prior-unreviewed canonicals and physical campus county evidence',()=>{
@@ -58,4 +60,16 @@ test('B036 prepared slices retain exact depth, provenance and no guessed game cl
  assert.match(actual.find(x=>x.slug==='muenster').overview.join(' '),/2A Division II title.*2A Division I District 6/);
  assert.match(actual.find(x=>x.slug==='mount-pleasant').overview.join(' '),/Titus County/);
  assert.match(actual.find(x=>x.slug==='mount-vernon').overview.join(' '),/Franklin County/);
+});
+
+test('B036 every reserved canonical has one exact official identity candidate',()=>{
+ assert.deepEqual(identities.map(x=>x.slug),roster.map(x=>x.slug));
+ assert.deepEqual(identities.map(x=>x.campusId),county.map(x=>x.nces));
+ assert.equal(new Set(identities.map(x=>x.slug)).size,25);
+ assert.equal(new Set(identities.map(x=>x.campusId)).size,25);
+ assert.equal(new Set(identities.map(x=>x.identitySource)).size,25);
+ assert.ok(identities.every(x=>new URL(x.identitySource).protocol==='https:'&&x.schoolName&&!('colors' in x)));
+ assert.ok(identities.every(x=>x.mascotEvidence==='DIRECT_OFFICIAL_NAME'?Boolean(x.mascot):x.mascot===null&&Boolean(x.note)));
+ assert.deepEqual(identities.filter(x=>x.mascot===null).map(x=>x.slug),['newcastle']);
+ assert.ok(actual.every(x=>{const id=identities.find(y=>y.slug===x.slug); return id.mascot===null || x.name.endsWith(id.mascot);}));
 });
