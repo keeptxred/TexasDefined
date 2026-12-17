@@ -1,0 +1,100 @@
+{
+  "productionVerified": false,
+  "programs": [
+    {
+      "slug": "lefors",
+      "county": "Gray",
+      "primary": "https://www.leforsisd.net/athletics",
+      "context": "https://www.leforsisd.net/live-feed",
+      "alignment": {
+        "classification": "1A",
+        "division": 2,
+        "district": 1,
+        "format": "6-Man",
+        "source": "https://realignment.uiltexas.org/alignments/2026/1AD2FB2026.pdf",
+        "sourceSchool": "Lefors"
+      },
+      "overview": [
+        "Select Lefors Pirates football in the district’s athletics listing; the live feed also includes non-varsity school activities that should not be mistaken for standings.",
+        "UIL classifies Lefors as 1A Division II six-man football. Its football grouping is a dated assignment, not a game-location or ticket source."
+      ],
+      "reviewState": "Draft: expand with independent campus/venue references, verified historical or district context and school-specific reader questions before implementation."
+    },
+    {
+      "slug": "lenorah-grady",
+      "county": "Martin",
+      "primary": "https://www.gradyisd.org/page/athletics",
+      "context": "https://www.gradyisd.org/",
+      "alignment": {
+        "classification": "1A",
+        "division": 1,
+        "district": 6,
+        "format": "6-Man",
+        "source": "https://realignment.uiltexas.org/alignments/2026/1AD1FB2026.pdf",
+        "sourceSchool": "Lenorah Grady"
+      },
+      "overview": [
+        "UIL’s Lenorah Grady designation connects the Wildcats to Grady ISD; it does not name a separate 'Lenorah High' program.",
+        "The Wildcats’ six-man Division I district lists Fort Hancock, Garden City, Imperial Buena Vista and Rankin. Use the school’s actual schedule to resolve date, home designation and location."
+      ],
+      "reviewState": "Draft: expand with independent campus/venue references, verified historical or district context and school-specific reader questions before implementation."
+    },
+    {
+      "slug": "leonard",
+      "county": "Fannin",
+      "primary": "https://www.leonardisd.net/page/athletics_calendars_high_school",
+      "context": "https://www.leonardisd.net/",
+      "alignment": {
+        "classification": "3A",
+        "division": 2,
+        "district": 7,
+        "format": "11-Man",
+        "source": "https://realignment.uiltexas.org/alignments/2026/3AD2FB2026.pdf",
+        "sourceSchool": "Leonard"
+      },
+      "overview": [
+        "The high school athletics calendar is the correct starting point for a Tigers game; do not mix it with the junior high calendar or a same-named out-of-town team.",
+        "UIL lists Leonard in 3A Division II District 7, with nearby program names including Bells and Blue Ridge. This alignment does not track postponements or fixture venues."
+      ],
+      "reviewState": "Draft: expand with independent campus/venue references, verified historical or district context and school-specific reader questions before implementation."
+    },
+    {
+      "slug": "levelland",
+      "county": "Hockley",
+      "primary": "https://www.levellandathletics.com/sport/football/boys/?tab=schedule",
+      "context": "https://hs.levellandisd.net/69483?articleID=83114",
+      "alignment": {
+        "classification": "4A",
+        "division": 2,
+        "district": 3,
+        "format": "11-Man",
+        "source": "https://realignment.uiltexas.org/alignments/2026/4AD2FB2026.pdf",
+        "sourceSchool": "Levelland"
+      },
+      "overview": [
+        "Levelland’s school athletics schedule gives a Lobos fixture directly, rather than relying on another Texas school that also uses Lobos.",
+        "The football alignment lists Levelland in 4A Division II District 3 with schools such as Borger and Perryton. Use the named matchup for the varsity venue; the posted event can be away."
+      ],
+      "reviewState": "Draft: expand with independent campus/venue references, verified historical or district context and school-specific reader questions before implementation."
+    },
+    {
+      "slug": "lewisville",
+      "county": "Denton",
+      "primary": "https://lhs.lisd.net/our-school/athletics",
+      "context": "https://www.lisd.net/our-district/athletics/campuses/lewisville-high-school",
+      "alignment": {
+        "classification": "6A",
+        "division": null,
+        "district": 5,
+        "format": "11-Man",
+        "source": "https://realignment.uiltexas.org/alignments/2026/6ABBFB2026.pdf",
+        "sourceSchool": "Lewisville"
+      },
+      "overview": [
+        "Lewisville High School is the Farmers’ named campus, not a generic label for all five Lewisville ISD high school programs.",
+        "The 2026–28 6A football filing lists Lewisville with Flower Mound, Hebron and Marcus in District 5; the Colony’s program appears elsewhere in football. Pick the exact team before opening the district ticket portal."
+      ],
+      "reviewState": "Draft: expand with independent campus/venue references, verified historical or district context and school-specific reader questions before implementation."
+    }
+  ]
+}
