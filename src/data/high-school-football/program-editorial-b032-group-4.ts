@@ -6,7 +6,7 @@ export const FOOTBALL_PROGRAM_EDITORIAL_B032_GROUP_4 = {
     "slug": "lubbock-roosevelt",
     "intro": "Roosevelt Eagles football: 3A Division II District 2, official sources and game-day context.",
     "seo": {
-      "title": "Roosevelt Eagles Football | Texas Defined",
+      "title": "Roosevelt Eagles Football",
       "description": "Lubbock Roosevelt is the Eagles school on County Road 3300. It is Roosevelt ISD, not one of the four Lubbock ISD varsity programs that the district lists for Lowrey Field."
     },
     "schedule": {
@@ -20,7 +20,7 @@ export const FOOTBALL_PROGRAM_EDITORIAL_B032_GROUP_4 = {
       "Roosevelt’s district-member page displays a different football district number from the dated statewide 2026–28 UIL filing. For this cycle, use the UIL packet: 3A Division II District 2; use the school calendar for the event rather than treating its old district row as the current alignment.",
       "Keep Roosevelt High School and the named opponent together when selecting a fixture. The mailing city alone does not establish who hosts or whether a secondary Lubbock listing refers to the Eagles.",
       "Region 17’s school directory separately identifies Roosevelt High on County Road 3300. That is a stronger same-school check than typing an Eagles mascot into a schedule search. It also keeps the County Road campus distinct from a Lubbock ISD event at Lowrey Field and from other Roosevelt schools outside this part of Texas.",
-      "When official references disagree, note what each was built to answer. The local district-member page is not labeled with an active UIL cycle and lists an older district number. The statewide filing is dated and identifies Roosevelt by the same Lubbock label. For game day, however, the local event calendar is the better source for a specific time or location."
+      "When official references disagree, note what each was built to answer. The local district-member page is not labeled with an active UIL cycle and lists an older district number. The statewide filing is dated and identifies Roosevelt by the same Lubbock label. For game day, however, the local event calendar is the better source for a specific time or location. The venue remains unpinned until an exact football event supports it."
     ],
     "milestones": [
       {
@@ -76,7 +76,7 @@ export const FOOTBALL_PROGRAM_EDITORIAL_B032_GROUP_4 = {
     "slug": "lucas-lovejoy",
     "intro": "Lovejoy Leopards football: 5A Division II District 3, official sources and game-day context.",
     "seo": {
-      "title": "Lovejoy Leopards Football | Texas Defined",
+      "title": "Lovejoy Leopards Football",
       "description": "UIL labels the school Lucas Lovejoy. Its high school is in Collin County, and the school district uses Lovejoy Leopards. The place name helps separate the program from similarly named schools without changing its team identity."
     },
     "schedule": {
@@ -153,7 +153,7 @@ export const FOOTBALL_PROGRAM_EDITORIAL_B032_GROUP_4 = {
     "slug": "lueders-avoca",
     "intro": "Lueders-Avoca Raiders football: 1A Division II District 9, official sources and game-day context.",
     "seo": {
-      "title": "Lueders-Avoca Raiders Football | Texas Defined",
+      "title": "Lueders-Avoca Raiders Football",
       "description": "The district name combines Lueders and Avoca, but the athletics page names Lueders Football Field and Avoca Basketball Gym as separate sites. Select the football field only for a game confirmed there."
     },
     "schedule": {
@@ -167,7 +167,7 @@ export const FOOTBALL_PROGRAM_EDITORIAL_B032_GROUP_4 = {
       "UIL places the Raiders in six-man 1A Division II District 9 with Benjamin, Haskell Paint Creek, Knox City and Rule. The bracket assignment does not say which small-town facility has the actual fixture.",
       "The district’s athletics page publishes a compact venue list. Its address footer serves the district office and does not prove a spectator gate; use the venue name and exact event together.",
       "The TEA campus list historically labels the high-school campus Avoca High under the combined district, while the current athletics directory names the football field in Lueders. Those statements are compatible because they describe different sites. The right first check for a fan is the district’s exact event, not which place appears first in a hyphenated name.",
-      "The team’s football district also covers nearby six-man opponents that can appear at other fields. Identify the varsity designation and host before using directions: a calendar can contain a basketball tournament, a school bulletin and a football date on the same site. Nothing in a county-level school record can tell you whether the Raiders are home on a particular night."
+      "The team’s football district also covers nearby six-man opponents that can appear at other fields. Identify the varsity designation and host before using directions: a calendar can contain a basketball tournament, a school bulletin and a football date on the same site. Nothing in a county-level school record can tell you whether the Raiders are home on a particular night. The official directory matters here because a single combined school name does not imply a single address for all sports."
     ],
     "milestones": [
       {
@@ -223,7 +223,7 @@ export const FOOTBALL_PROGRAM_EDITORIAL_B032_GROUP_4 = {
     "slug": "lufkin",
     "intro": "Lufkin Panthers football: 5A Division I District 9, official sources and game-day context.",
     "seo": {
-      "title": "Lufkin Panthers Football | Texas Defined",
+      "title": "Lufkin Panthers Football",
       "description": "The district’s varsity football page separates the Panthers schedule from lower-level materials, and its 2026 visitor information names Abe Martin Stadium. The athletics schedule also gives the field name John Outlaw Memorial Field."
     },
     "schedule": {
@@ -293,7 +293,7 @@ export const FOOTBALL_PROGRAM_EDITORIAL_B032_GROUP_4 = {
     "slug": "luling",
     "intro": "Luling Eagles football: 3A Division I District 13, official sources and game-day context.",
     "seo": {
-      "title": "Luling Eagles Football | Texas Defined",
+      "title": "Luling Eagles Football",
       "description": "Luling ISD’s school page calls its teams the Fighting Eagles. When the district’s activity listings use Eagles alone, verify the Luling High varsity event rather than selecting a younger team or another town’s program."
     },
     "schedule": {
@@ -307,7 +307,7 @@ export const FOOTBALL_PROGRAM_EDITORIAL_B032_GROUP_4 = {
       "The district’s athletic instructions describe how to select the district in its app before choosing a sport. That offers a better path to the latest exact schedule than substituting a generic school address.",
       "UIL lists Luling in 3A Division I District 13 for 2026–28 and cannot tell readers whether an individual Eagles fixture uses a particular field. This guide leaves the stadium gate unspecified without an event-specific official notice.",
       "Luling’s campus athletics and district athletics pages serve slightly different audiences. The school view identifies the high-school programs; the district view is the useful starting point when an update appears outside the campus calendar. A fan should match the exact opponent and varsity label instead of treating a mention of Eagles as confirmation that it concerns the high-school game.",
-      "A past Luling ISD notice advertised the varsity annual decal ceremony at the high-school cafeteria. That event explains why a football-related calendar title need not send a reader to a football field. The note is evidence of a program tradition, not an established varsity kickoff, location for a future fixture or instruction to enter the school for game day."
+      "A past Luling ISD notice advertised the varsity annual decal ceremony at the high-school cafeteria. That event explains why a football-related calendar title need not send a reader to a football field. The note is evidence of a program tradition, not an established varsity kickoff, location for a future fixture or instruction to enter the school for game day. The ceremony’s named school location is a historical event reference, not a reusable stadium pin."
     ],
     "milestones": [
       {
