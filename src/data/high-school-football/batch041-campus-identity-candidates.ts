@@ -158,5 +158,45 @@ export const BATCH041_CAMPUS_IDENTITY_CANDIDATES = [
     "identitySource": "https://rhs.ranger.esc14.net/en-US/athletics-a626f1e1",
     "mascot": "Bulldogs",
     "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "rankin",
+    "campusId": "483651004093",
+    "schoolName": "Rankin High School",
+    "identitySource": "https://www.rankinisd.net/o/rankin-isd/page/athletics",
+    "mascot": "Red Devils",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "raymondville",
+    "campusId": "483654004098",
+    "schoolName": "Raymondville Early College High School",
+    "identitySource": "https://rhs.raymondvilleisd.org/",
+    "mascot": "Bearkats",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "red-oak",
+    "campusId": "483666004106",
+    "schoolName": "Red Oak High School",
+    "identitySource": "https://www.redoakisd.org/post-details/~board/athletic-news/post/the-hawks-have-landed-in-6a-district-11",
+    "mascot": "Hawks",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "redwater",
+    "campusId": "483675004109",
+    "schoolName": "Redwater High School",
+    "identitySource": "https://www.redwaterisd.org/sports-home",
+    "mascot": "Dragons",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "refugio",
+    "campusId": "483678004111",
+    "schoolName": "Refugio High School",
+    "identitySource": "https://www.refugioisd.net/",
+    "mascot": "Bobcats",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
   }
 ] as const;
