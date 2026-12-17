@@ -99,6 +99,7 @@
       "lamar.houstonisd.org",
       "lantana.hcasaints.org",
       "ldbell.hebisd.edu",
+      "lpisdathletics.com",
       "macarthur.irvingisd.net",
       "madison.houstonisd.org",
       "mchs.katyisd.org",
@@ -328,6 +329,7 @@
       "www.kressonline.net",
       "www.laferiaisd.org",
       "www.lagrangeleopardsathletics.com",
+      "www.lajoyaisd.com",
       "www.lantana.hcasaints.org",
       "www.leonisd.net",
       "www.navarroisd.us",
@@ -336,6 +338,7 @@
       "www.scucisd.org",
       "www.strakejesuit.org",
       "www.tarkingtonisd.net",
+      "www.tcisd.org",
       "www.ugisd.org",
       "www.uhisd.com",
       "yates.houstonisd.org"
@@ -2765,6 +2768,41 @@
     {
       "slug": "la-grange",
       "url": "https://www.lagrangeleopardsathletics.com/sport/football/boys",
+      "reviewAfter": "2027-03-17",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "la-joya",
+      "url": "https://www.lajoyaisd.com/page/athletics",
+      "reviewAfter": "2027-03-17",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "la-joya-juarez-lincoln",
+      "url": "https://www.lajoyaisd.com/page/athletics",
+      "reviewAfter": "2027-03-17",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "la-joya-palmview",
+      "url": "https://www.lajoyaisd.com/page/athletics",
+      "reviewAfter": "2027-03-17",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "la-marque",
+      "url": "https://www.tcisd.org/page/athletics",
+      "reviewAfter": "2027-03-17",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "la-porte",
+      "url": "https://lpisdathletics.com/sports/football/schedule",
       "reviewAfter": "2027-03-17",
       "contentFingerprint": null,
       "lastObservedAt": null
