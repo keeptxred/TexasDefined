@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
+import {certifiedBatch030,batch030AssignedHistoryView,assertExactBatch030Graduation} from './football-b030-intake.mjs';
 import {checkB030Registry,B030_SLUGS} from './football-b030-source-state.mjs';
 
 import {assertBatch030Identities} from './football-b030-identity-contract.mjs';
@@ -14,7 +15,7 @@ const reg=JSON.parse(read('docs/football-authority/REGISTRY.json'));
 const mode=checkB030Registry(reg,{requireAssigned:process.argv.includes('--require-assigned')});
 const identitySource=read('src/data/high-school-football/school-identities.ts');
 const identityEvidence=JSON.parse(read('docs/football-authority/preparation/BATCH030-CAMPUS-IDENTITIES.json'));
-const identityArgs={batch:reg.batch,literal:identitySource,evidence:identityEvidence,rows:VERIFIED_FOOTBALL_SCHOOL_IDENTITIES,lookup:getVerifiedFootballSchoolIdentity};
+const identityArgs={loadRequired:mode!=='unassigned-preview',batch:reg.batch,literal:identitySource,evidence:identityEvidence,rows:VERIFIED_FOOTBALL_SCHOOL_IDENTITIES,lookup:getVerifiedFootballSchoolIdentity};
 assertBatch030Identities(identityArgs);
 // This is only an assignment-shaped negative fixture. It does not synthesize a
 // protected registry certificate or enter the real-release workflow.
@@ -83,3 +84,19 @@ for(const key of ['canonicalSlug','legacy.featured.slug']) assert.ok(srv.include
 assert.ok(read('src/routes/$kind.$slug.lazy.tsx').includes('BATCH030_COUNTY_EDGES.filter'));
 assert.ok(read('src/routes/texas-high-school-football-teams_.$slug.lazy.tsx').includes('BATCH030_COUNTY_EDGES.map'));
 console.log(JSON.stringify({sourceOnly:true,mode,guides:25,verifiedSchoolIdentities:25,countyEdges:25,sourceWatches:25,overviewParagraphs:125,questions:150,datedMilestones:76,liveEvidenceProduced:false}));
+
+if(reg.batch.state==='VERIFIED_BATCH_030_COMPLETE'){
+ const prior=batch030AssignedHistoryView(reg);
+ assertExactBatch030Graduation(prior,reg);
+ assert.equal(prior.completedBatches.length,29);
+ assert.equal(reg.schoolRecords.filter((row,i)=>JSON.stringify(row)===JSON.stringify(prior.schoolRecords[i])).length,1267);
+ for(const adulterate of [
+   r=>{r.batch.technicalAcceptance.independentArtifactAuditArtifactId++;},
+   r=>{r.completedBatches[0].state+='-modified';},
+   r=>{r.schoolRecords.find(x=>x.slug==='lamesa').actualProductionVerified=false;},
+   r=>{r.schoolRecords.find(x=>x.batch!==30).name+=' altered';}
+ ]) {
+   const forged=structuredClone(reg); adulterate(forged);
+   assert.equal(certifiedBatch030(forged),false);
+ }
+}
