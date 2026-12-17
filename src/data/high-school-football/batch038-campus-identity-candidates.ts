@@ -79,5 +79,45 @@ export const BATCH038_CAMPUS_IDENTITY_CANDIDATES = [
     "identitySource": "https://www.olfenisd.net/olfen-isd-pto-news-and-store",
     "mascot": "Mustangs",
     "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "olney",
+    "campusId": "483363003756",
+    "schoolName": "Olney High School",
+    "identitySource": "https://www.olneyisd.net/58812_3",
+    "mascot": "Cubs",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "olton",
+    "campusId": "483366003758",
+    "schoolName": "Olton High School",
+    "identitySource": "https://www.oltonisd.net/vimages/shared/vnews/stories/509486ebcb227/2025-2026%20Olton%20ISD%20Cheerleader_Mascot%20Handbook%20%281%29.pdf#page=1",
+    "mascot": "Mustangs",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "omaha-pewitt",
+    "campusId": "483480003902",
+    "schoolName": "Pewitt High School",
+    "identitySource": "https://www.pewittcisd.net/65847_3",
+    "mascot": "Brahmas",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "orange-grove",
+    "campusId": "483372003763",
+    "schoolName": "Orange Grove High School",
+    "identitySource": "https://hs.ogisd.net/apps/pages/index.jsp?pREC_ID=325711&type=d&uREC_ID=159248",
+    "mascot": "Bulldogs",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
+  },
+  {
+    "slug": "orange-little-cypress-mauriceville",
+    "campusId": "482769003105",
+    "schoolName": "Little Cypress-Mauriceville High School",
+    "identitySource": "https://lcmhs.lcmcisd.org/season-review-2024",
+    "mascot": "Bears",
+    "mascotEvidence": "DIRECT_OFFICIAL_NAME"
   }
 ] as const;
