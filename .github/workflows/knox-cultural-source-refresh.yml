@@ -1,0 +1,71 @@
+name: Knox County and cultural regions source freshness
+on:
+  schedule:
+    - cron: '37 13 * * 2'
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - '.github/workflows/knox-cultural-source-refresh.yml'
+      - 'scripts/data/monitor-knox-cultural-sources.mjs'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/knox-cultural-source-refresh.yml'
+      - 'scripts/data/monitor-knox-cultural-sources.mjs'
+permissions:
+  contents: read
+  actions: read
+  issues: write
+concurrency:
+  group: knox-cultural-source-refresh-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/data/monitor-knox-cultural-sources.mjs --self-test
+      - name: Restore prior successful source fingerprint evidence
+        if: github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p .artifacts/previous
+          run=$(gh run list --workflow knox-cultural-source-refresh.yml --branch main --limit 20 --json databaseId,status --jq '[.[] | select(.status == "completed")][0].databaseId // empty')
+          if [ -n "$run" ]; then
+            if gh run download "$run" -n knox-cultural-source-review -D .artifacts/previous; then
+              cp .artifacts/previous/knox-cultural-source-review.json .artifacts/previous-knox-cultural-source-review.json
+            else
+              echo "::warning::Prior artifact unavailable; establish new fingerprint baseline"
+            fi
+          fi
+      - name: Inspect authoritative sources and exact live pages
+        if: github.event_name != 'pull_request'
+        run: node scripts/data/monitor-knox-cultural-sources.mjs
+      - uses: actions/upload-artifact@v4
+        if: always() && github.event_name != 'pull_request'
+        with:
+          name: knox-cultural-source-review
+          path: .artifacts/knox-cultural-source-review.json
+          retention-days: 90
+          if-no-files-found: warn
+      - name: Open or update distinct source-review issues for protected editorial refresh
+        if: always() && github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f .artifacts/knox-cultural-source-review.json
+          for slug in knox-county texas-cultural-regions-explained; do
+            title="Authority source review: $slug"
+            body=$(jq -r --arg slug "$slug" '.alerts[] | select(.page | endswith("/"+$slug)) | "https://texasdefined.com"+.page+" "+.url+" — "+.reason' .artifacts/knox-cultural-source-review.json)
+            [ -n "$body" ] || continue
+            issue=$(gh issue list --state open --search "\"$title\" in:title" --limit 100 --json number,title | jq -r --arg title "$title" '[.[] | select(.title == $title)][0].number // empty')
+            body=$(printf '%s\n\nReview claim-level evidence and preserve original value, factual accuracy and helpfulness. Do not change dates or rates solely from a fingerprint or HTTP probe. Protected source-backed PR required.\nEvidence: %s/%s/actions/runs/%s' "$body" "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID")
+            if [ -n "$issue" ]; then gh issue edit "$issue" --body "$body"; else gh issue create --title "$title" --body "$body"; fi
+          done
