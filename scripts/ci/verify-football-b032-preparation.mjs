@@ -1,0 +1,58 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+const raw = p => readFileSync(new URL(p, import.meta.url), 'utf8');
+const read = p => JSON.parse(raw(p));
+const reserved = ["longview-spring-hill","loop","loraine","lorena","lorenzo","los-fresnos","louise","lovelady","lubbock","lubbock-christian","lubbock-cooper","lubbock-cooper-liberty","lubbock-coronado","lubbock-estacado","lubbock-monterey","lubbock-roosevelt","lucas-lovejoy","lueders-avoca","lufkin","luling","lumberton","lyford","lytle","mabank","madisonville"];
+// Snapshots of the two disjoint off-main rosters in issue 8218 comment 7815572456.
+const adjacent = ["lamesa","lamesa-klondike","lampasas","lancaster","langham-creek","laredo-alexander","laredo-cigarroa","laredo-johnson","laredo-martin","laredo-nixon","laredo-united","laredo-united-south","lazbuddie","league-city-clear-creek","league-city-clear-falls","league-city-clear-springs","leakey","leander","leander-glenn","leander-rouse","lefors","lenorah-grady","leonard","levelland","lewisville","lewisville-flower-mound","lewisville-hebron","lewisville-marcus","lewisville-the-colony","lexington","lh-legacy-ranch","liberty","liberty-christian-argyle","liberty-hill","lindale","linden-kildare","lindsay","lingleville","little-elm","little-river-academy","littlefield","livingston","llano","lockhart","lockney","lohn","lometa","lone-oak","longview","longview-pine-tree"];
+const registry = read('../../docs/football-authority/REGISTRY.json');
+const groups = ["BATCH032-01-SPRING-HILL-LORENZO.json","BATCH032-02-LOS-FRESNOS-LUBBOCK-CHRISTIAN.json","BATCH032-03-COOPER-MONTEREY.json","BATCH032-04-ROOSEVELT-LULING.json","BATCH032-05-LUMBERTON-MADISONVILLE.json"].map(p => read('../../docs/football-authority/preparation/' + p));
+assert.equal(new Set([...reserved, ...adjacent]).size, 75, 'B030, B031, B032 must all be disjoint');
+assert.ok(groups.every(g => !g.productionVerified && g.programs.length === 5));
+const rows = groups.flatMap(g => g.programs);
+assert.deepEqual(rows.map(r => r.slug), reserved);
+const active = new Set(registry.batch.slugs);
+const complete = new Set(registry.completedBatches.flatMap(b => b.slugs));
+const copy = rows.flatMap(r => [...r.overview, ...r.faq.map(f => f.answer)]);
+assert.equal(new Set(copy).size, 125, 'school copy and answers are unique');
+assert.equal(new Set(rows.flatMap(r => r.faq.map(f => f.question))).size, 50);
+for (const [i, group] of groups.entries()) {
+  const asset = raw('../../src/data/high-school-football/program-editorial-b032-group-' + (i + 1) + '.ts');
+  const json = asset.match(/ = (\{[\s\S]+\}) satisfies Record<string, FootballProgramEditorial>;/);
+  assert.ok(json, 'typed editorial module for group ' + (i + 1));
+  const modules = JSON.parse(json[1]);
+  assert.deepEqual(Object.keys(modules), group.programs.map(p => p.slug));
+  for (const p of group.programs) {
+    const matches = registry.schoolRecords.filter(r => r.slug === p.slug);
+    assert.equal(matches.length, 1, p.slug);
+    const [r] = matches;
+    assert.equal(r.status, 'NOT_REVIEWED', p.slug);
+    assert.equal(r.batch, null, p.slug);
+    assert.ok(!active.has(p.slug) && !complete.has(p.slug), p.slug + ' no registry overlap');
+    const authority = p.alignment;
+    for (const key of ['classification', 'division', 'district', 'format']) assert.equal(authority[key], r[key], p.slug + ' ' + key);
+    if (p.slug === 'lubbock-christian') {
+      assert.equal(authority.association, 'TAPPS');
+      assert.equal(r.association, 'NON_UIL_UNVERIFIED', 'leave registry intact in staging');
+      assert.ok(['classification', 'division', 'district', 'format'].every(k => authority[k] === null));
+      assert.equal(new URL(authority.source).hostname, 'www.lubbockchristian.org');
+    } else {
+      assert.equal(authority.association, 'UIL');
+      assert.equal(new URL(authority.source).hostname, 'realignment.uiltexas.org');
+    }
+    const e = modules[p.slug];
+    assert.equal(e.slug, p.slug);
+    assert.equal(p.overview.length, 3);
+    assert.equal(p.faq.length, 2);
+    assert.deepEqual(e.overview, p.overview);
+    assert.deepEqual(e.faq, p.faq);
+    assert.equal(e.schedule.sourceUrl, p.primary);
+    assert.ok(e.seo.title.length <= 65 && e.seo.description.length >= 65);
+    for (const link of [p.primary, p.context, p.campusEvidence, ...e.milestones.map(m => m.sourceUrl), ...(e.venue ? [e.venue.sourceUrl] : [])]) {
+      assert.equal(new URL(link).protocol, 'https:', p.slug + ' direct source');
+    }
+    for (const field of ['photo', 'season', 'coach']) assert.ok(!(field in e), p.slug + ' no invented evidence');
+    assert.ok(!e.venue?.address, p.slug + ' no unsourced gate');
+  }
+}
+console.log('B032 PASS: 25 profiles, 50 Q&A, 75 disjoint reservations, 24 UIL records and one preserved non-UIL club. No production certification.');
