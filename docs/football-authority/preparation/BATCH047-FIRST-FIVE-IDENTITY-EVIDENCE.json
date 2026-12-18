@@ -1,0 +1,40 @@
+{
+  "status": "SOURCE_PREP_ONLY",
+  "records": [
+    {
+      "slug": "silsbee",
+      "mascot": "Tigers",
+      "identitySource": "https://www.silsbeeisd.org/post-details/~board/district-wide/post/silsbee-tigers-wrap-up-2026-football-season",
+      "watch": "https://www.silsbeeisd.org/athletics",
+      "held": false
+    },
+    {
+      "slug": "silverton",
+      "mascot": "Owls",
+      "identitySource": "https://www.silvertonisd.net/vimages/shared/vnews/stories/699c8077f3c54/Silverton%20ISD%20Superintendent%20Search%20-%20Region%2016%20ESC%20%281%29.pdf",
+      "watch": "https://www.silvertonisd.net/vnews/display.v/ART/6970e3960b4e1",
+      "held": false
+    },
+    {
+      "slug": "simms-bowie",
+      "mascot": "Pirates",
+      "identitySource": "https://simmsisd.net/",
+      "watch": "https://www.simmsisd.net/88515_1",
+      "held": false
+    },
+    {
+      "slug": "sinton",
+      "mascot": "Pirates",
+      "identitySource": "https://www.sintonisd.net/football",
+      "watch": "https://www.sintonisd.net/football",
+      "held": false
+    },
+    {
+      "slug": "skidmore-tynan",
+      "mascot": "Bobcats",
+      "identitySource": "https://hs.stbobcats.net/en-US",
+      "watch": "https://stbobcats.net/en-US/athletics-6baa8bc1",
+      "held": false
+    }
+  ]
+}
