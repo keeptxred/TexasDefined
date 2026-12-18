@@ -1,0 +1,35 @@
+{
+  "status": "SOURCE_PREP_ONLY",
+  "records": [
+    {
+      "slug": "mount-pleasant",
+      "mascot": "Tigers",
+      "identitySource": "https://www.mpisd.net/tiger-athletics/",
+      "watch": "https://www.mpisd.net/resources/athletic-event-schedules/football/"
+    },
+    {
+      "slug": "mount-vernon",
+      "mascot": "Tigers",
+      "identitySource": "https://www.mtvernonisd.net/event_view?calIDref=mtvernonisd.net_icsqmq32jmehf4emc063ta3b2g%40group.calendar.google.com&eventDate=2026-10-16&event_id=6hn1asdj91rcjbso8bf2edoio3&feed_type=google",
+      "watch": "https://www.mtvernonisd.net/athletics"
+    },
+    {
+      "slug": "muenster",
+      "mascot": "Hornets",
+      "identitySource": "https://www.muensterisd.net/departments/athletics/hornet-football",
+      "watch": "https://www.muensterisd.net/departments/athletics/hornet-football"
+    },
+    {
+      "slug": "muleshoe",
+      "mascot": "Mules",
+      "identitySource": "https://www.muleshoeisd.net/live_feeds/12742167",
+      "watch": "https://www.muleshoeisd.net/events"
+    },
+    {
+      "slug": "mullin",
+      "mascot": "Bulldogs",
+      "identitySource": "https://www.mullinisd.net/",
+      "watch": "https://www.mullinisd.net/263468_3"
+    }
+  ]
+}

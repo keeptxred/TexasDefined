@@ -13,7 +13,7 @@ export const BATCH036_AUTHORITY_FIRST_FIVE = {
       "The Tigers are in UIL 5A Division II District 6 for the 2026–28 cycle. The older 2024–26 football sheet lists the team in District 7. When reconstructing a former season, match the year first; both numbers can be correct, but attaching the current label to an old district game makes the record misleading.",
       "The district announced a 2025 bi-district visit to Montgomery for Friday, November 14. The school supplied visitor ticket information and described a plan that required significant school transportation. The archived announcement helps explain what the school actually told travelers that week; it is not the source to use for this year’s game admission.",
       "For the 2026 season, Mount Pleasant ISD published a dedicated varsity schedule notice in May. The same district maintains a football schedule page that is the better starting point when you need the latest update. Publication of a season schedule is not confirmation that all dates later remained as originally shown.",
-      "For a playoff trip, distinguish the announcing school from the actual host and verify the event separately. The Tigers’ campus street address identifies the school; the Montgomery notice describes a different destination for one game. That difference is worth checking before opening navigation, even when the school’s name is prominent on the ticket."
+      "For a playoff trip, distinguish the announcing school from the actual host and verify the event separately. The Tigers’ campus street address identifies the school; the Montgomery notice describes a different destination for one game. That difference is worth checking before opening navigation, even when the school’s name is prominent on the ticket. When a search brings up Mount Vernon’s Tigers as well, use Mount Pleasant ISD’s football schedule and the dated opponent to pick the right team. Only then use the host directions, which need not point to Mount Pleasant."
     ],
     "faq": [
       {
@@ -69,7 +69,8 @@ export const BATCH036_AUTHORITY_FIRST_FIVE = {
       "https://www.mpisd.net/mphs/tigers-secure-playoff-spot/",
       "https://www.mpisd.net/blog/2026-varsity-football-schedule/",
       "https://realignment.uiltexas.org/alignments/2026/5AD2FB2026.pdf",
-      "https://realignment.uiltexas.org/alignments/2024/5AD2FB2024.pdf"
+      "https://realignment.uiltexas.org/alignments/2024/5AD2FB2024.pdf",
+      "https://www.mpisd.net/tiger-athletics/"
     ],
     "association": "UIL",
     "classification": "5A",
@@ -96,7 +97,7 @@ export const BATCH036_AUTHORITY_FIRST_FIVE = {
       "The 2026–28 official football lineup places the Tigers in 3A Division I District 7. This is their football placement, not a shortcut to finding other Mount Vernon sports. The school athletics page gathers many teams together, so the heading for football and the season on the linked document both matter.",
       "UIL’s 2000 playoff archive identifies Mount Vernon with Pittsburg and Winnsboro as district representatives. The bracket uses an earlier football conference system, so treat the record as evidence that the Tigers were in that postseason picture, not evidence that the same schools make up present 3A Division I District 7.",
       "The UIL state-team profile for Brock separates its playoff run from its regular season and lists Mount Vernon among the 2021 opponents in that postseason run. That makes the matchup much easier to verify than an undated highlight. It does not transfer Brock’s finalist designation or playoff slot to Mount Vernon.",
-      "To plan an upcoming trip, find a dated varsity listing on the district athletics site or linked school scheduling platform, then identify the host. Its 2025 junior varsity PDF is also visible and can look relevant in a search result, but it doesn’t tell you when the current varsity game is being played."
+      "To plan an upcoming trip, find a dated varsity listing on the district athletics site or linked school scheduling platform, then identify the host. Its 2025 junior varsity PDF is also visible and can look relevant in a search result, but it doesn’t tell you when the current varsity game is being played. For a result headed Tigers, compare the district and season before treating an archive as Mount Vernon’s. A school calendar entry and the UIL bracket answer different questions; use the dated calendar for travel."
     ],
     "faq": [
       {
@@ -151,7 +152,8 @@ export const BATCH036_AUTHORITY_FIRST_FIVE = {
       "https://www.mtvernonisd.net/athletics",
       "https://www.uiltexas.org/historical-archives/athletics/archives/football/playoff_text/00at_bfb.html",
       "https://www.uiltexas.org/football/state-team/brock-2021-2022-football",
-      "https://realignment.uiltexas.org/alignments/2026/3AD1FB2026.pdf"
+      "https://realignment.uiltexas.org/alignments/2026/3AD1FB2026.pdf",
+      "https://www.mtvernonisd.net/event_view?calIDref=mtvernonisd.net_icsqmq32jmehf4emc063ta3b2g%40group.calendar.google.com&eventDate=2026-10-16&event_id=6hn1asdj91rcjbso8bf2edoio3&feed_type=google"
     ],
     "association": "UIL",
     "classification": "3A",
@@ -178,7 +180,7 @@ export const BATCH036_AUTHORITY_FIRST_FIVE = {
       "The Hornets won the 2A Division II title in 2024 and repeated in 2025. Muenster ISD’s announcement and the UIL archive identify Shiner as the opponent in both finals. Looking up the year separately prevents the two games from becoming one combined record and keeps the historical division attached to both titles.",
       "Muenster moved to UIL 2A Division I District 6 for 2026–28. The UIL’s 2026 state-team profile now lists the Hornets in Division I, unlike its 2025–26 archived profile. The change does not alter the class under which they won those two championships. It explains why current and historical listings look different.",
       "The school district’s November 2026 district-title notice also previewed the playoff matchup against Hawley using a visitor designation for Muenster. Read the item for that game rather than applying the designation to every playoff. Assignment to the visitor side and the location of a game are separate decisions.",
-      "The football page links varsity, junior varsity and junior high schedules together. Choose the varsity line before using a time shared by another family. For a championship search, the UIL team page is useful context; for a school-night fixture or time change, check the district football page and the specific host’s notice."
+      "The football page links varsity, junior varsity and junior high schedules together. Choose the varsity line before using a time shared by another family. For a championship search, the UIL team page is useful context; for a school-night fixture or time change, check the district football page and the specific host’s notice. Keep the division alongside each archived title. Older Division II championships and a current Division I fixture can both correctly refer to the Hornets, but should not be placed in the same standings table."
     ],
     "faq": [
       {
@@ -262,7 +264,7 @@ export const BATCH036_AUTHORITY_FIRST_FIVE = {
       "Muleshoe won the 2A Division I football title in 2008. The UIL bracket traces the Mules to the final against Kirbyville and names Muleshoe the champion. That season’s conference is part of the historical achievement; it is not the class to use when looking up current football realignment or today’s district opponents.",
       "The 2026–28 UIL football assignment lists Muleshoe in 3A Division II District 2. The distinction between the historic 2A championship and its current 3A position shows how searching for Muleshoe and a division number without a season can send a fan to the wrong schedule or playoff field.",
       "The school district’s 2026 preseason pass FAQ treats junior high, junior varsity and varsity football as distinct ticket contexts. Its November early-release announcement, meanwhile, promoted a playoff trip associated with Canyon. Policies in a season pass announcement tell you about the school’s program, not necessarily the ticket procedure for a playoff away from home.",
-      "For a current week, open the district calendar and verify the dated opponent plus any official event update. For a historical season, consult the archived UIL bracket or official final instead. The school’s address identifies Muleshoe High School; it does not locate a neutral playoff site or tell visiting families where to park."
+      "For a current week, open the district calendar and verify the dated opponent plus any official event update. For a historical season, consult the archived UIL bracket or official final instead. The school’s address identifies Muleshoe High School; it does not locate a neutral playoff site or tell visiting families where to park. If a search surfaces the 2008 UIL bracket and a district live-feed post together, save the district post for the event it actually dates and cite the bracket separately for the older title."
     ],
     "faq": [
       {
@@ -345,7 +347,7 @@ export const BATCH036_AUTHORITY_FIRST_FIVE = {
       "Mullin plays six-man football in UIL 1A Division II District 12 for the 2026–28 cycle. The 2022–24 list shows a different district number, 15. The same schools can reappear against one another after a change in cycle, so the date and full six-man alignment matter more than familiarity with a matchup.",
       "One documented playoff run appears in the UIL archive for 1997. Mullin won its bi-district game against Richland Springs, then lost to Valera Panther Creek in the regional round. This says exactly how far the Bulldogs advanced that season without treating one playoff victory as a state title or a different season’s result.",
       "District 12 includes schools with similar program names or mascots, including the Zephyr Bulldogs under the current official alignment. If you hear simply that the Bulldogs are home, it is not enough to choose a destination. Find the original event and check the school on each side of its listing.",
-      "Start your search for newer dates on the district’s football page and verify travel details through the dated event or the opposing school. UIL’s alignment is appropriate for confirming the league or sport format; it does not supply kickoff and admission. The Mullin campus record likewise does not settle visitor parking."
+      "Start your search for newer dates on the district’s football page and verify travel details through the dated event or the opposing school. UIL’s alignment is appropriate for confirming the league or sport format; it does not supply kickoff and admission. The Mullin campus record likewise does not settle visitor parking. Use Mullin ISD rather than Bulldogs alone to narrow the search; the nickname also appears on other Texas schools’ schedules. The district’s football page should identify the matchup before you use a host’s directions."
     ],
     "faq": [
       {
@@ -400,7 +402,8 @@ export const BATCH036_AUTHORITY_FIRST_FIVE = {
       "https://www.mullinisd.net/263468_3",
       "https://www.uiltexas.org/historical-archives/athletics/archives/football/playoff_text/97at_bfb.html",
       "https://realignment.uiltexas.org/alignments/2022/1AD2FB2022.pdf",
-      "https://realignment.uiltexas.org/alignments/2026/1AD2FB2026.pdf"
+      "https://realignment.uiltexas.org/alignments/2026/1AD2FB2026.pdf",
+      "https://www.mullinisd.net/"
     ],
     "association": "UIL",
     "classification": "1A",
