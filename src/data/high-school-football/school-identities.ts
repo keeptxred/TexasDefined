@@ -14,6 +14,11 @@ export type VerifiedFootballSchoolIdentity = {
 // Verify identities classification-first (6A, then 5A through 1A); the original user-supplied seed list
 // must never control profile availability, public order, or enrichment priority.
 export const VERIFIED_FOOTBALL_SCHOOL_IDENTITIES: readonly VerifiedFootballSchoolIdentity[] = [
+  {"slug":"marlin","mascot":"Bulldogs","sourceUrl":"https://www.marlinisd.org/departments/athletics","sourceLabel":"Official campus or district mascot evidence","verifiedAt":"2026-12-17"},
+  {"slug":"marshall","mascot":"Mavericks","sourceUrl":"https://www.marshallisd.com/","sourceLabel":"Official campus or district mascot evidence","verifiedAt":"2026-12-17"},
+  {"slug":"mart","mascot":"Panthers","sourceUrl":"https://www.martisd.org/live-feed/?page_no=1","sourceLabel":"Official campus or district mascot evidence","verifiedAt":"2026-12-17"},
+  {"slug":"mason","mascot":"Punchers","sourceUrl":"https://www.masonisd.net/puncherdome","sourceLabel":"Official campus or district mascot evidence","verifiedAt":"2026-12-17"},
+  {"slug":"matador-motley-county","mascot":"Matadors","sourceUrl":"https://www.uiltexas.org/football/state-team-mp/matador-motley-county-2026-2027-football","sourceLabel":"Official campus or district mascot evidence","verifiedAt":"2026-12-17"},
   {"slug":"mansfield-timberview","mascot":"Wolves","sourceUrl":"https://timberview.mansfieldisd.org/about-us/history-facts","sourceLabel":"Official campus or district mascot evidence","verifiedAt":"2026-12-17"},
   {"slug":"manvel","mascot":"Mavericks","sourceUrl":"https://www.alvinisd.net/o/mhs/page/history-of-mhs","sourceLabel":"Official campus or district mascot evidence","verifiedAt":"2026-12-17"},
   {"slug":"marble-falls","mascot":"Mustangs","sourceUrl":"https://mfhs.mfisd.org/24822_3","sourceLabel":"Official campus or district mascot evidence","verifiedAt":"2026-12-17"},
