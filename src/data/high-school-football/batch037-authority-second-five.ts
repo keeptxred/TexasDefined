@@ -13,7 +13,7 @@ export const BATCH037_AUTHORITY_SECOND_FIVE = {
       "The school dates its building to 1922. Its long campus history and several distinct sports programs are reasons to check the actual season when a result simply mentions North Dallas. Baseball stories, alumni features and football appearances can sit beside one another in the district archives even when they describe different decades.",
       "Dallas ISD reported in November 2020 that the Bulldogs had reached their first football playoff game since 1952. That is a milestone of postseason qualification, not a state championship. The district article ties the year and the achievement to the actual school, which is stronger evidence than assuming playoff gaps from a partial scoreboard.",
       "North Dallas’s current 2026–28 football placement is UIL 4A Division I District 6. That designation refers to the football program, not any Dallas ISD district-wide purchasing or athletics policy. Older Bulldogs results will not necessarily carry the same classification; use the current placement for the district and a dated article for the past.",
-      "The school’s own page is the route to current campus athletics information. Match the varsity identifier and opponent before traveling, and use the actual game venue on the host notice rather than the address of the high school. For the 2020 playoff return, use the school district archive rather than a ticket or general athletics page."
+      "The school’s own page is the route to current campus athletics information. Match the varsity identifier and opponent before traveling, and use the actual game venue on the host notice rather than the address of the high school. For the 2020 playoff return, use the school district archive rather than a ticket or general athletics page. Use the district's dated playoff story for the North Dallas return, rather than pulling a result from North Forney or another team sharing the regional name. The campus athletics page is the better starting point for a new fixture."
     ],
     "faq": [
       {
@@ -96,7 +96,7 @@ export const BATCH037_AUTHORITY_SECOND_FIVE = {
       "Forney ISD announced North Forney and Forney as 10-6A co-district champions in 2025. This does not say the two teams shared all their results, and it does not convert a district achievement into a state title. It identifies the regular-season division of a shared distinction for those two named schools.",
       "The UIL’s 2026–28 placement keeps North Forney in 6A District 10. The individual division of a playoff bracket is a different item from the regular-season district number. If tracking postseason coverage, open the specific UIL round and identify North Forney rather than using another Forney team’s broadcast listing.",
       "The district announced its North Forney football coaching decision in 2024 through a post specifically written for the Falcons’ campus. That archival personnel notice is one way to trace the program’s own history, but it should not be relied on to identify a current contact. Use the latest athletics directory for that purpose.",
-      "For a trip, start with the North Forney High School athletics page and follow the dated varsity event. A district calendar can show other schools and teams from several levels at once. Confirm the host’s venue before relying on the high school’s Falcon Way address, which identifies the campus rather than the site of any game."
+      "For a trip, start with the North Forney High School athletics page and follow the dated varsity event. A district calendar can show other schools and teams from several levels at once. Confirm the host’s venue before relying on the high school’s Falcon Way address, which identifies the campus rather than the site of any game. Select North Forney and Falcons before following a district schedule result. If the ticket lists only the venue or event operator, verify the opponent against the exact campus fixture."
     ],
     "faq": [
       {
@@ -179,7 +179,7 @@ export const BATCH037_AUTHORITY_SECOND_FIVE = {
       "The school’s official history dates North Garland’s opening to the 1971–72 school year, when it became the district’s third high school. That milestone dates the campus identity; it does not automatically establish that a named Raider postseason record, a first varsity fixture or a particular athletic facility began the same day.",
       "UIL’s 2000–01 football archive names North Garland among postseason district representatives in a group with Garland High and North Mesquite. The listing is a useful check that the Raiders were recognized by their own school name. It is not proof that the earlier group is still today’s District 9.",
       "Today’s UIL football placement for 2026–28 is 6A District 9. To follow a school event, the Raiders’ Athletics page and Raider Reminder provide better context than a generic city search. The school calendar may list a parent meeting, younger-team football matchup, or another sport with the same opponent, so read the full entry.",
-      "If planning travel, identify the varsity host and venue independently of a school office address. When looking back instead, use the actual UIL season archive for that year. A shared district ticket provider is a convenience for families, not a reason to assume that all games are played at one school or at one venue."
+      "If planning travel, identify the varsity host and venue independently of a school office address. When looking back instead, use the actual UIL season archive for that year. A shared district ticket provider is a convenience for families, not a reason to assume that all games are played at one school or at one venue. Read the UIL season attached to a Raiders archive hit before using it as a historical result. A current district ticket listing should be matched to North Garland, not just a Garland venue name."
     ],
     "faq": [
       {
@@ -235,7 +235,8 @@ export const BATCH037_AUTHORITY_SECOND_FIVE = {
       "https://www.garlandisdschools.net/nghs/about/school-spirit-history",
       "https://www.uiltexas.org/historical-archives/athletics/archives/football/playoff_text/00at_bfb.html",
       "https://realignment.uiltexas.org/alignments/2026/6ABBFB2026.pdf",
-      "https://www.garlandisdschools.net/nghs/activities/raider-reminder"
+      "https://www.garlandisdschools.net/nghs/activities/raider-reminder",
+      "https://www.garlandisdschools.net/nghs/about"
     ],
     "association": "UIL",
     "classification": "6A",
@@ -262,7 +263,7 @@ export const BATCH037_AUTHORITY_SECOND_FIVE = {
       "The UIL’s 2018–19 Longview title-team record lists North Mesquite separately as a regular-season football opponent. Seeing the Stallions on a championship team’s season page does not make North Mesquite a finalist. Use the regular-season and playoff headings to identify the relationship and regard the opponent’s record as a cross-check.",
       "Mesquite ISD reported in 2025 that the Stallions secured their first football playoff berth since 2015 with a win against W.T. White. That diagnosis comes from the school district, not from a gap in available online box scores. Qualifying for a playoff spot also does not establish the result of any later round.",
       "The current UIL cycle puts North Mesquite in 5A Division I District 7. Check that the listing is specifically for football rather than borrowing a class from older archives or a different athletic schedule. The original date is especially important when a source mentions the Stallions but still places the team in an older league.",
-      "For current event details, use the campus calendar and district athletics notice together. The campus page can include ceremonies, other sports and younger teams along with varsity football. Match the host, opponent and date, and only use stadium directions that the event identifies. A campus address is not a general football entrance."
+      "For current event details, use the campus calendar and district athletics notice together. The campus page can include ceremonies, other sports and younger teams along with varsity football. Match the host, opponent and date, and only use stadium directions that the event identifies. A campus address is not a general football entrance. Look for Stallions when the feed includes a Mesquite ISD game, but do not infer that the district names the venue. Confirm the varsity line for North Mesquite and the place on that listing."
     ],
     "faq": [
       {
@@ -345,7 +346,7 @@ export const BATCH037_AUTHORITY_SECOND_FIVE = {
       "The Birdville school board’s June 1998 review records approval of the Birdville High School name and Hawks mascot for a new high school. The district facilities history dates the opening to 1999. These documents describe the present campus, not an assumption that an older Birdville district school or predecessor athletics program started in 1999.",
       "In the current football alignment the UIL places Birdville and Richland in 5A Division I District 6. Although the Hawks and Royals are district opponents and share a school governing district, each team has separate results. Include the mascot or the full campus name when a calendar footer just says Birdville ISD.",
       "The district calendar covers varsity football along with junior varsity, freshman and other school competitions. Locate the event specifically labeled Hawk varsity football, then make sure it is the latest dated entry. A label such as Richland High School Football Field in the surrounding schedule can belong to another event or another sport.",
-      "To check admissions or directions, use the specific game and facility information rather than routing directly to the academic campus on Mid Cities Boulevard. The site of a school, a practice field and the venue for a district or playoff game can differ. An official listing for one level is not evidence that other levels are at that same field."
+      "To check admissions or directions, use the specific game and facility information rather than routing directly to the academic campus on Mid Cities Boulevard. The site of a school, a practice field and the venue for a district or playoff game can differ. An official listing for one level is not evidence that other levels are at that same field. Use Birdville High and Hawks together; the shared Birdville ISD name also appears for other campuses. The exact host directions carry more weight than a broad district map for a playoff trip."
     ],
     "faq": [
       {
