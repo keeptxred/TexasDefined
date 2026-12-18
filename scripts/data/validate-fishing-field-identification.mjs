@@ -98,6 +98,26 @@ for(const [slug,row] of Object.entries(notes)){
   for(const target of row.related??[]) assert(target!==slug && complete.includes(target),slug+": invalid contextual species link");
   assert.equal(new Set(row.related??[]).size,(row.related??[]).length,slug+": duplicate links");
 }
+const noteUi = read("src/components/fishing/FishAuthorityNote.tsx");
+assert(notes.bowfin.extraSources.includes("bowfinComparison"), "bowfin identification must link the official lookalike comparison");
+assert.equal(new URL(sources.bowfinComparison.url).pathname, "/huntwild/wild/species/exotic/snakehead_bowfin.phtml");
+assert.match(notes.bowfin.guidance, /short anal fin/);
+assert.match(noteUi, /slug === "white-bass"[\s\S]*?href="\/fishing\/seasons#choose-month"/, "white bass must return readers to the monthly guide");
+assert.match(noteUi, /lake === "lake-lbj" \? "Lake LBJ"/, "Lake LBJ must retain its proper name in link text");
+assert.equal(notes["white-crappie"].source, "whiteCrappie", "White crappie needs its species-level TPWD reference");
+assert.equal(new URL(sources.whiteCrappie.url).pathname, "/huntwild/wild/species/wcp/");
+assert.match(notes["white-crappie"].guidance, /spawning males can darken/);
+assert(notes.crappie.extraSources.includes("forkCrappieRules") && notes.crappie.lakes.includes("lake-fork"), "The Lake Fork example must link to both the official rule and the trip guide");
+assert.equal(new URL(sources.forkCrappieRules.url).searchParams.get("water"), "0433");
+assert.match(notes.crappie.guidance, /December 1 through February's final day[\s\S]*?25[\s\S]*?March through November/);
+for (const slug of ["black-crappie", "white-crappie"]) {
+  assert(notes.crappie.related.includes(slug) && notes[slug].related.includes("crappie"), slug + ": missing return path to the comparison");
+}
+assert.equal(notes.warmouth.source, "comalWarmouth", "Warmouth needs the exact Comal waterbody record");
+assert.equal(new URL(sources.comalWarmouth.url).searchParams.get("WB_code"), "1115");
+assert.match(notes.warmouth.guidance, /June 2017[\s\S]*?not today's abundance/);
+assert(notes.warmouth.riverGuides.some(row => row.slug === "texas-comal-river-guide"), "Warmouth must link to the matching river guide");
+assert(read("src/data/fixtures/texas-river-recreation-guides.ts").includes('/fishing/species/warmouth'), "Comal River must return readers to the warmouth guide");
 for(const src of Object.values(sources)){assert.equal(new URL(src.url).hostname,"tpwd.texas.gov");assert(src.witness.length>3);}
 for(const slug of complete) assert(slug==="rainbow-trout" || Object.values(notes).some(row=>row.related?.includes(slug)),slug+": missing incoming contextual species link");
 assert(read("src/components/fishing/FishingSeasonDirectory.tsx").includes("/fishing/species/rainbow-trout"),"Stocking guide inbound link missing");
