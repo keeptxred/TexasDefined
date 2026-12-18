@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { generateKeyPairSync, sign } from "node:crypto";
 import { readFileSync } from "node:fs";
-import { audit, signedIdentity } from "./audit-read-fish-guide-2-release.mjs";
+import { audit, hostedIdentity, signedIdentity } from "./audit-read-fish-guide-2-release.mjs";
 
 const ledger = JSON.parse(readFileSync(new URL("../../docs/fishing/read-fish-guide-2-acceptance-898721ec.json", import.meta.url), "utf8"));
 const origin = "https://texasdefined.com";
@@ -42,3 +42,29 @@ for(const options of [{duplicate:true},{noindex:true}]){
 }
 await assert.rejects(audit({ledger,identity:{...identity,acceptanceSource:"wrong"},fetcher:()=>assert.fail()}),/attested/);
 console.log("PASS exact signed identity, scoped 39 GETs, contextual link observation, source attestation, guard stops, duplicate canonical, noindex and missing-browser fixture");
+
+const expected={workerVersion,sourceSha:"a".repeat(40),runId:"123",runAttempt:"1",deploymentId:"456",acceptanceSource:ledger.exactSource};
+const environment="texasdefined-verified-worker";
+const deployment={id:456,sha:expected.sourceSha,ref:expected.sourceSha,task:"verified-worker-ledger",environment,payload:{commit_sha:expected.sourceSha,worker_version:workerVersion,source_run_id:"123",source_run_attempt:"1",verified_at:"2026-12-18T01:00:00Z"}};
+const state={state:"success",environment,environment_url:"https://texasdefined-site.freddy-coppola.workers.dev",description:"Complete TexasDefined production verification passed"};
+const protectedStatus={sha:expected.sourceSha,statuses:[{context:"texasdefined-production",state:"success"}]};
+const run={id:123,run_attempt:1,head_sha:expected.sourceSha,status:"completed",conclusion:"success",path:".github/workflows/deploy-production.yml"};
+const reads=[];
+const result=await hostedIdentity(expected,async p=>{
+  reads.push(p);
+  return [[deployment],[state],protectedStatus,run][reads.length-1];
+});
+assert.equal(result.workerVersion,workerVersion);
+assert.equal(result.deploymentId,456);
+assert.equal(reads.length,4);
+for(const [responses,error] of [
+  [[[deployment,deployment]],/missing or duplicated/],
+  [[[deployment],[{...state,state:"failure"}]],/exact successful status/],
+  [[[deployment],[state],{...protectedStatus,statuses:[]}],/texasdefined-production/],
+  [[[deployment],[state],protectedStatus,{...run,head_sha:"b".repeat(40)}],/workflow attempt/],
+  [[[deployment],[state],protectedStatus,{...run,run_attempt:2}],/workflow attempt/],
+]){
+  let i=0;
+  await assert.rejects(hostedIdentity(expected,async()=>responses[i++]),error);
+}
+console.log("PASS native hosted exact deployment readback, protected source status, four-call bound, duplicate/failed/wrong-source/attempt negatives");
