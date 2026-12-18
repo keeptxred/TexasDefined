@@ -1,0 +1,22 @@
+import assert from 'node:assert/strict';
+import { readOfficialTpwdText, curlOfficial } from './read-official-tpwd-text.mjs';
+
+const A='https://tpwd.texas.gov/source';
+let calls=0;
+const fail=async(code)=>{throw {cause:{code}}};
+const fallback=async(url,o)=>{calls++;assert.equal(url,A);assert(o.remainingMs>0&&o.remainingMs<=18000);return new Response('marker');};
+const run=(request,more={})=>readOfficialTpwdText(A,{request,fallback,timeoutMs:18000,...more});
+assert.equal(await run(()=>fail('ECONNREFUSED')),'marker');
+await assert.rejects(run(async()=>new Response('x',{status:503})),/HTTP 503/);
+await assert.rejects(run(()=>fail('CERT_HAS_EXPIRED')),/tls/);
+let ticks=0;await assert.rejects(run(()=>fail('ECONNREFUSED'),{now:()=>ticks++?18001:0}),/ECONNREFUSED/);
+for(const location of ['http://tpwd.texas.gov/fish','https://example.org/fish']) await assert.rejects(run(async()=>new Response(null,{status:302,headers:{location}})),/noncanonical/);
+assert.equal(calls,1);
+assert.equal(await run(async()=>new Response('different content')),'different content');assert.equal(calls,1);
+await assert.rejects(run(()=>fail('ECONNREFUSED'),{fallback:async()=>new Response(null,{status:302,headers:{location:'https://example.org/fish'}})}),/noncanonical/);
+const result=await curlOfficial(A,{headers:{accept:'text/html'},signal:new AbortController().signal,remainingMs:9000},async(bin,args,opts)=>{
+assert.equal(bin,'curl');assert.equal(args[0],'--disable');assert(args.includes('=https')&&!args.includes('--location')&&!args.includes('--insecure')&&args.at(-1)===A&&opts.timeout===9000);
+return {stdout:'\n302\thttps://tpwd.texas.gov/next'};
+});
+assert.equal(result.status,302);assert.equal(result.headers.get('location'),'https://tpwd.texas.gov/next');
+console.log('9 offline transport-policy fixtures passed');
