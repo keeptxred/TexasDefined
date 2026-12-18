@@ -23,27 +23,80 @@ jobs:
       - run: node --test scripts/ci/football-southwest-legacy-alias.test.mjs
       - run: node scripts/ci/validate-bing-football-sitemap-policy.mjs
       - run: npm run build
-      - name: Verify the built app in credential-free Wrangler local mode
+      - name: Diagnose compiled football SSR in independently isolated Workers
         shell: bash
         run: |
           set -euo pipefail
-          origin=http://127.0.0.1:4173
-          log="$(mktemp)"
-          canary="$(mktemp)"
+          # New kernel network namespace; no interface except loopback, no default
+          # routes, no token inheritance. Fail before any Worker starts if unavailable.
+          sudo unshare --net bash -se -- "$PWD" "$USER" "$PATH" "$HOME" <<'ISOLATED'
+          set -euo pipefail
+          cd "$1"
+          runner="$2"
+          runner_path="$3"
+          runner_home="$4"
+          ip link set lo up
+          test "$(ip -o link show | wc -l)" -eq 1
+          test -z "$(ip -4 route show default)"
+          test -z "$(ip -6 route show default)"
           test -f dist/server/wrangler.json
-          setsid env -i PATH="$PATH" HOME="$HOME" CI=true NO_COLOR=1 WRANGLER_SEND_METRICS=false \
-            node_modules/.bin/wrangler dev --config dist/server/wrangler.json --local \
-            --ip 127.0.0.1 --port 4173 --inspector-port 0 >"$log" 2>&1 &
-          pid=$!
-          trap 'kill -TERM -- "-$pid" 2>/dev/null || true; wait "$pid" 2>/dev/null || true; cat "$log"; rm -f "$log" "$canary"' EXIT
-          for a in {1..60}; do
-            kill -0 "$pid" || { echo 'Local Wrangler exited before readiness' >&2; exit 1; }
-            if grep -Fq "Ready on $origin" "$log"; then break; fi
-            sleep 1
+          origin=http://127.0.0.1:4173
+          start_worker() {
+            log="$(mktemp)"
+            setsid runuser -u "$runner" -- env -i PATH="$runner_path" HOME="$runner_home" CI=true NO_COLOR=1 WRANGLER_SEND_METRICS=false \
+              node_modules/.bin/wrangler dev --config dist/server/wrangler.json --local \
+              --ip 127.0.0.1 --port 4173 --inspector-port 0 >"$log" 2>&1 &
+            pid=$!
+            for a in {1..60}; do
+              kill -0 "$pid" || return 1
+              if grep -Fq "Ready on $origin" "$log"; then return 0; fi
+              sleep 1
+            done
+            return 1
+          }
+          stop_worker() {
+            kill -TERM -- "-$pid" 2>/dev/null || true
+            wait "$pid" 2>/dev/null || true
+            cat "$log"
+            rm -f "$log"
+          }
+          trace() {
+            runuser -u "$runner" -- env -i PATH="$runner_path" node --input-type=module - "$1" <<'NODE'
+          const path = '/texas-high-school-football-teams/' + process.argv[2];
+          const start = Date.now();
+          const trace = (stage, detail = '') => console.log(path, stage, Date.now() - start, 'ms', detail);
+          trace('REQUEST');
+          try {
+            const response = await fetch('http://127.0.0.1:4173' + path, {
+              headers: { connection: 'close' }, redirect: 'manual', signal: AbortSignal.timeout(90_000),
+            });
+            trace('HEADERS', response.status);
+            const reader = response.body.getReader();
+            let bytes = 0;
+            let seenChunk = false;
+            for (;;) {
+              const { done, value } = await reader.read();
+              if (done) break;
+              if (!seenChunk) trace('FIRST CHUNK', value.byteLength);
+              seenChunk = true;
+              bytes += value.byteLength;
+            }
+            trace('EOF', bytes);
+            if (response.status !== 200 || !bytes) process.exitCode = 1;
+          } catch (e) {
+            trace('ERROR', e.name + ': ' + e.message);
+            process.exitCode = 1;
+          }
+          NODE
+          }
+          result=0
+          for school in gunter southwest-legacy; do
+            start_worker || { stop_worker; exit 1; }
+            trace "$school" || result=1
+            stop_worker
           done
-          grep -Fq "Ready on $origin" "$log"
-          status="$(curl --silent --show-error --output "$canary" --write-out '%{http_code}' \
-            --max-time 60 "$origin/guides/citypass-texas")"
-          test "$status" = 200
-          grep -Fqi 'CityPASS' "$canary"
-          node scripts/ci/verify-southwest-legacy-offline.mjs "$origin"
+          test "$result" = 0
+          start_worker || { stop_worker; exit 1; }
+          trap stop_worker EXIT
+          runuser -u "$runner" -- env -i PATH="$runner_path" node scripts/ci/verify-southwest-legacy-offline.mjs "$origin"
+          ISOLATED
