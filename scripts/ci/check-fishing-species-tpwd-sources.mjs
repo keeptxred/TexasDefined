@@ -86,13 +86,35 @@ for (let start = 0; start < species.length; start += 4) {
 const authority = fs.readFileSync("src/data/fishing/species-authority-notes.ts","utf8");
 const supplemental = JSON.parse(authority.split("export const FISH_AUTHORITY_SOURCES = ")[1].split(" as const;")[0]);
 const witnesses = { trout:["Trout Stocking Schedule","Mary Jo Peckham Park","Blanco State Park","Castell","Possum Kingdom Tailrace"], whitebassRun:["Chandler River Park","Colorado Bend State Park","Lake Buchanan"], trout2026:["319,915","Nov. 24"], lbjFish:["Guadalupe bass"], travisFish:["Guadalupe bass"], alabama:["Alabama Bass","Bluegill"], ladybird:["redbreast","redear","carp"], llano:["Guadalupe Bass","Channel Catfish","Largemouth"], fork:["Bowfin","Gar, Spotted","Drum, Freshwater"], rayburn:["Bowfin","Gar, Spotted","Drum, Freshwater"], flyrecords:["Sunfish, Longear","Brazos River","Sunfish, Warmouth","Comal River","Sunfish, Green","Somerville"], corpus:["Cichlid, Rio Grande","Carp, Common"], travis:["Cichlid, Rio Grande"] };
+const recordsEndpoints = new Set(["waterecords.php", "staterecords.php"]);
+function hasTpwdRecordData(html, pathname) {
+  if (!recordsEndpoints.has(pathname.split("/").at(-1))) return true;
+  const tables = html.match(/<table\b[^>]*>[\s\S]*?<\/table>/gi) ?? [];
+  // The official PHP endpoints can return HTTP 200 while serving only the
+  // page shell and a header-only table. Only actual table data can witness a record.
+  return tables.some((table) => /<tr\b[^>]*>(?:(?!<\/tr>)[\s\S])*?<td\b[^>]*>\s*[^<\s]/i.test(table));
+}
+
+const recordPagePath = "/fishboat/fish/action/waterecords.php";
+const emptyRecordsFixture = '<h1>Water Body Records for </h1><table><tr><th>Species</th></tr></table>';
+const nonemptyRecordsFixture = '<h1>Water Body Records for Example</h1><table><tr><th>Species</th></tr><tr><td>Example species</td></tr></table>';
+if (hasTpwdRecordData(emptyRecordsFixture, recordPagePath) ||
+    hasTpwdRecordData(emptyRecordsFixture, "/fishboat/fish/action/staterecords.php") ||
+    !hasTpwdRecordData(nonemptyRecordsFixture, recordPagePath) ||
+    !hasTpwdRecordData("<main>Official guidance</main>", "/regulations/outdoor-annual/fishing")) {
+  throw Error("TPWD records shell detection failed its self-check");
+}
+
 const entries = Object.entries(supplemental);
 for (let start=0;start<entries.length;start+=4) {
   const results=await Promise.all(entries.slice(start,start+4).map(async ([key,source])=>{
     try {
       const response=await fetch(source.url,{headers:{"user-agent":"TexasDefined-FishingSourceMonitor/1.1 (+https://texasdefined.com/fishing/species)",accept:"text/html"},redirect:"follow",signal:AbortSignal.timeout(20000)});
       if(!response.ok || new URL(response.url).hostname!=="tpwd.texas.gov") throw Error("Unexpected HTTP status or redirect: "+response.status);
-      const normalized=(await response.text()).replace(/<script[\s\S]*?<\/script>/gi," ").replace(/<style[\s\S]*?<\/style>/gi," ").replace(/<[^>]+>/g," ").replace(/\s+/g," ").toLowerCase();
+      const html=await response.text();
+      const pathname=new URL(source.url).pathname;
+      if (!hasTpwdRecordData(html, pathname)) throw Error("Official records unavailable: HTTP 200 page has no record data rows; no species change inferred");
+      const normalized=html.replace(/<script[\s\S]*?<\/script>/gi," ").replace(/<style[\s\S]*?<\/style>/gi," ").replace(/<[^>]+>/g," ").replace(/\s+/g," ").toLowerCase();
       for(const witness of witnesses[key]??[source.witness]) if(!normalized.includes(witness.toLowerCase())) throw Error("Missing source witness: "+witness);
       console.log("TPWD supplemental source identity: "+key+" "+source.url);
       return null;
