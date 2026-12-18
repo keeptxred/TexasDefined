@@ -1,0 +1,55 @@
+name: Isolated tax history SQL index fixture
+on:
+  push:
+    branches: ['evidence/tax-history-index-fixture']
+    paths: ['.github/workflows/isolated-tax-history-index-fixture.yml']
+permissions: {contents: read}
+jobs:
+  disposable:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Test exact result equality and logical buffers on disposable PostgreSQL
+        shell: bash
+        run: |
+          set -euo pipefail
+          PG_BIN="$(ls -d /usr/lib/postgresql/*/bin | sort -V | tail -1)"
+          test -x "$PG_BIN/initdb"
+          sudo unshare --net -- runuser -u "$USER" -- bash -se -- "$PG_BIN" <<'LOCAL'
+          set -euo pipefail
+          export PATH="$1:$PATH"
+          test -z "$(ip route show default)"
+          test -z "$(ip -6 route show default)"
+          root="$(mktemp -d)"
+          trap 'pg_ctl -D "$root/db" -m immediate stop >/dev/null 2>&1 || true; rm -rf "$root"' EXIT
+          initdb -D "$root/db" -A trust --no-locale >/dev/null
+          pg_ctl -D "$root/db" -l "$root/postgres.log" -o "-k $root -c listen_addresses=''" -w start >/dev/null
+          psql -X -v ON_ERROR_STOP=1 -h "$root" postgres <<'SQL'
+          CREATE TABLE rates (id text primary key, year integer, type text, name text, slug text, county_slugs text[], total_rate numeric, maintenance_operations_rate numeric, debt_service_rate numeric, levy numeric, source_url text, source_status text, variable_rate boolean, rate_variants numeric[], official_taxing_unit_ids text[], split_across_cads boolean, rate_unavailable boolean, imported_at timestamptz, UNIQUE(year,type,slug));
+          CREATE INDEX baseline_slug ON rates(slug);
+          CREATE INDEX baseline_year_type ON rates(year,type);
+          CREATE INDEX baseline_county ON rates USING GIN(county_slugs);
+          INSERT INTO rates SELECT 'u'||u||'y'||y, y, (ARRAY['county','city','school-district','special-district'])[u%4+1], 'Unit '||u, 'u'||u, ARRAY['c'||(u%254)], CASE WHEN u%31<>0 THEN 0.5::numeric END, 0.4, 0.1, CASE WHEN u%11=0 THEN 0 ELSE 42 END, 'https://example.test/state/'||y, CASE WHEN u%31=0 THEN 'not-reported' ELSE 'reported-final' END, false, '{}', ARRAY['id'||u], u%7=0, u%31=0, '2026-12-01T00:00:00Z'::timestamptz FROM generate_series(1,7200) u CROSS JOIN generate_series(2021,2025) y;
+          INSERT INTO rates SELECT 'u100city'||y,y,'city','Mixed earlier unit','u100',ARRAY['c100'],0.73,0.5,0.23,0,'https://example.test/mixed/'||y,'reported-final',true,ARRAY[0.73,0.75]::numeric[],ARRAY['city-id'],true,false,'2026-12-01T00:00:00Z' FROM generate_series(2021,2023) y;
+          ANALYZE rates;
+          CREATE TEMP TABLE baseline AS SELECT 'normal' as test,r.* FROM rates r WHERE slug='u101' UNION ALL SELECT 'typed',r.* FROM rates r WHERE slug='u100' AND type='city' UNION ALL SELECT 'mixed',r.* FROM rates r WHERE slug='u100' UNION ALL SELECT 'missing',r.* FROM rates r WHERE slug='missing';
+          SELECT 'BASELINE ordinary five-year';
+          EXPLAIN (ANALYZE,BUFFERS) SELECT * FROM rates WHERE slug='u101' ORDER BY year ASC;
+          SELECT 'BASELINE typed and mixed';
+          EXPLAIN (ANALYZE,BUFFERS) SELECT * FROM rates WHERE slug='u100' AND type='city' ORDER BY year ASC;
+          EXPLAIN (ANALYZE,BUFFERS) SELECT * FROM rates WHERE slug='u100' ORDER BY year ASC;
+          CREATE INDEX candidate_slug_year ON rates(slug,year);
+          ANALYZE rates;
+          SELECT 'CANDIDATE ordinary five-year';
+          EXPLAIN (ANALYZE,BUFFERS) SELECT * FROM rates WHERE slug='u101' ORDER BY year ASC;
+          SELECT 'CANDIDATE typed and mixed';
+          EXPLAIN (ANALYZE,BUFFERS) SELECT * FROM rates WHERE slug='u100' AND type='city' ORDER BY year ASC;
+          EXPLAIN (ANALYZE,BUFFERS) SELECT * FROM rates WHERE slug='u100' ORDER BY year ASC;
+          CREATE TEMP TABLE candidate AS SELECT 'normal' as test,r.* FROM rates r WHERE slug='u101' UNION ALL SELECT 'typed',r.* FROM rates r WHERE slug='u100' AND type='city' UNION ALL SELECT 'mixed',r.* FROM rates r WHERE slug='u100' UNION ALL SELECT 'missing',r.* FROM rates r WHERE slug='missing';
+          DO $$ BEGIN
+            IF EXISTS ((SELECT * FROM baseline EXCEPT ALL SELECT * FROM candidate) UNION ALL (SELECT * FROM candidate EXCEPT ALL SELECT * FROM baseline)) THEN RAISE EXCEPTION 'results differ'; END IF;
+          END $$;
+          SELECT test,count(*) FROM candidate GROUP BY test ORDER BY test;
+          SELECT 'All full rows and provenance match';
+          SQL
+          LOCAL
