@@ -98,7 +98,12 @@ export const fishingFishImages: Record<string, FishingVisualAsset> = {
   "longear-sunfish": { ...fish("fish-longear-sunfish", "Lepomis megalotis2 (white background).jpg", "Longear sunfish viewed from the side", "Duane Raver, U.S. Fish and Wildlife Service"), verifiedAt: "2026-11-15" },
   "redbreast-sunfish": { ...fish("fish-redbreast-sunfish", "Lepomis auritus (white background).jpg", "Redbreast sunfish viewed from the side", "Duane Raver, U.S. Fish and Wildlife Service"), verifiedAt: "2026-11-15" },
   "rio-grande-cichlid": { ...cc0Fish("fish-rio-grande-cichlid", "Herichthys cyanoguttatus 184228237.jpg", "Rio Grande cichlid with turquoise spotting in side view", "Nick Loveland"), verifiedAt: "2026-11-15" },
-  "largemouth-bass": fish("fish-largemouth-bass", "Largemouth Bass (Micropterus salmoides) (53118577249).jpg", "Largemouth bass in side view", "USFWS Mountain-Prairie / Sam Stukel"),
+  // Exact USFWS photograph, delivered from our own origin to avoid unreliable Commons redirects.
+  "largemouth-bass": {
+    ...fish("fish-largemouth-bass", "Largemouth Bass (Micropterus salmoides) (53118577249).jpg", "Largemouth bass in side view", "USFWS Mountain-Prairie / Sam Stukel", { width: 1280, height: 723 }),
+    src: "/images/fishing/largemouth-bass-usfws-20230614.jpg",
+    verifiedAt: "2026-12-17",
+  },
   "smallmouth-bass": fish("fish-smallmouth-bass", "Smallmouth bass.jpg", "Smallmouth bass", "Duane Raver, U.S. Fish and Wildlife Service"),
   "spotted-bass": fish("fish-spotted-bass", "Micropterus punctulatus 1.jpg", "Spotted bass", "Dick Biggins, U.S. Fish and Wildlife Service"),
   "guadalupe-bass": cc0Fish("fish-guadalupe-bass", "Micropterus treculii 423449040.jpg", "Guadalupe bass", "Nick Loveland"),
