@@ -37,6 +37,11 @@ export const garzaCountyPostCaprockLakeAlanHenryWestTexasArticle: Article = {
   featured: false,
   internalLinks: [
     {
+      href: "/fishing/lakes/alan-henry-reservoir",
+      label: "Fishing and public access at Alan Henry Reservoir",
+      description: "Use the reservoir guide to plan around Sam Wahl’s public access and verify boating, camping and fishing rules.",
+    },
+    {
       href: "/browse/counties",
       label: "Browse Texas counties",
       description: "Explore all 254 Texas county reference pages and enriched county guides.",
