@@ -1,0 +1,269 @@
+{
+  "status": "WORKING_EVIDENCE_ONLY",
+  "sourceBase": "a80b40374c0dba359a856184ebbf0cef4e2f8efe",
+  "protectedRegistryBlob": "b071095d3838431b4d111512c5f0deebe6410ccb",
+  "reservationComment": 7837136166,
+  "scope": "Twelve reserved source-only rows; no shared changes or production verification.",
+  "roster": [
+    {
+      "id": "uil:wolfe-city",
+      "name": "Wolfe City",
+      "slug": "wolfe-city",
+      "association": "UIL",
+      "classification": "2A",
+      "division": 1,
+      "district": 9,
+      "format": "11-Man",
+      "source": "https://realignment.uiltexas.org/alignments/2026/2AD1FB2026.pdf",
+      "url": "https://texasdefined.com/texas-high-school-football-teams/wolfe-city",
+      "status": "NOT_REVIEWED",
+      "batch": null
+    },
+    {
+      "id": "uil:wolfforth-frenship",
+      "name": "Wolfforth Frenship",
+      "slug": "wolfforth-frenship",
+      "association": "UIL",
+      "classification": "5A",
+      "division": 1,
+      "district": 2,
+      "format": "11-Man",
+      "source": "https://realignment.uiltexas.org/alignments/2026/5AD1FB2026.pdf",
+      "url": "https://texasdefined.com/texas-high-school-football-teams/wolfforth-frenship",
+      "status": "NOT_REVIEWED",
+      "batch": null
+    },
+    {
+      "id": "uil:woodsboro",
+      "name": "Woodsboro",
+      "slug": "woodsboro",
+      "association": "UIL",
+      "classification": "2A",
+      "division": 2,
+      "district": 16,
+      "format": "11-Man",
+      "source": "https://realignment.uiltexas.org/alignments/2026/2AD2FB2026.pdf",
+      "url": "https://texasdefined.com/texas-high-school-football-teams/woodsboro",
+      "status": "NOT_REVIEWED",
+      "batch": null
+    },
+    {
+      "id": "uil:woodson",
+      "name": "Woodson",
+      "slug": "woodson",
+      "association": "UIL",
+      "classification": "1A",
+      "division": 2,
+      "district": 10,
+      "format": "6-Man",
+      "source": "https://realignment.uiltexas.org/alignments/2026/1AD2FB2026.pdf",
+      "url": "https://texasdefined.com/texas-high-school-football-teams/woodson",
+      "status": "NOT_REVIEWED",
+      "batch": null
+    },
+    {
+      "id": "uil:woodville",
+      "name": "Woodville",
+      "slug": "woodville",
+      "association": "UIL",
+      "classification": "3A",
+      "division": 2,
+      "district": 12,
+      "format": "11-Man",
+      "source": "https://realignment.uiltexas.org/alignments/2026/3AD2FB2026.pdf",
+      "url": "https://texasdefined.com/texas-high-school-football-teams/woodville",
+      "status": "NOT_REVIEWED",
+      "batch": null
+    },
+    {
+      "id": "uil:wortham",
+      "name": "Wortham",
+      "slug": "wortham",
+      "association": "UIL",
+      "classification": "2A",
+      "division": 2,
+      "district": 8,
+      "format": "11-Man",
+      "source": "https://realignment.uiltexas.org/alignments/2026/2AD2FB2026.pdf",
+      "url": "https://texasdefined.com/texas-high-school-football-teams/wortham",
+      "status": "NOT_REVIEWED",
+      "batch": null
+    },
+    {
+      "id": "uil:wylie",
+      "name": "Wylie",
+      "slug": "wylie",
+      "association": "UIL",
+      "classification": "6A",
+      "division": null,
+      "district": 9,
+      "format": "11-Man",
+      "source": "https://realignment.uiltexas.org/alignments/2026/6ABBFB2026.pdf",
+      "url": "https://texasdefined.com/texas-high-school-football-teams/wylie",
+      "status": "NOT_REVIEWED",
+      "batch": null
+    },
+    {
+      "id": "uil:wylie-east",
+      "name": "Wylie East",
+      "slug": "wylie-east",
+      "association": "UIL",
+      "classification": "6A",
+      "division": null,
+      "district": 9,
+      "format": "11-Man",
+      "source": "https://realignment.uiltexas.org/alignments/2026/6ABBFB2026.pdf",
+      "url": "https://texasdefined.com/texas-high-school-football-teams/wylie-east",
+      "status": "NOT_REVIEWED",
+      "batch": null
+    },
+    {
+      "id": "uil:yoakum",
+      "name": "Yoakum",
+      "slug": "yoakum",
+      "association": "UIL",
+      "classification": "3A",
+      "division": 1,
+      "district": 13,
+      "format": "11-Man",
+      "source": "https://realignment.uiltexas.org/alignments/2026/3AD1FB2026.pdf",
+      "url": "https://texasdefined.com/texas-high-school-football-teams/yoakum",
+      "status": "NOT_REVIEWED",
+      "batch": null
+    },
+    {
+      "id": "uil:yorktown",
+      "name": "Yorktown",
+      "slug": "yorktown",
+      "association": "UIL",
+      "classification": "2A",
+      "division": 2,
+      "district": 15,
+      "format": "11-Man",
+      "source": "https://realignment.uiltexas.org/alignments/2026/2AD2FB2026.pdf",
+      "url": "https://texasdefined.com/texas-high-school-football-teams/yorktown",
+      "status": "NOT_REVIEWED",
+      "batch": null
+    },
+    {
+      "id": "uil:zapata",
+      "name": "Zapata",
+      "slug": "zapata",
+      "association": "UIL",
+      "classification": "4A",
+      "division": 1,
+      "district": 16,
+      "format": "11-Man",
+      "source": "https://realignment.uiltexas.org/alignments/2026/4AD1FB2026.pdf",
+      "url": "https://texasdefined.com/texas-high-school-football-teams/zapata",
+      "status": "NOT_REVIEWED",
+      "batch": null
+    },
+    {
+      "id": "uil:zephyr",
+      "name": "Zephyr",
+      "slug": "zephyr",
+      "association": "UIL",
+      "classification": "1A",
+      "division": 2,
+      "district": 12,
+      "format": "6-Man",
+      "source": "https://realignment.uiltexas.org/alignments/2026/1AD2FB2026.pdf",
+      "url": "https://texasdefined.com/texas-high-school-football-teams/zephyr",
+      "status": "NOT_REVIEWED",
+      "batch": null
+    }
+  ],
+  "groups": [
+    {
+      "group": "first-five",
+      "evidence": [
+        {
+          "slug": "wolfe-city",
+          "campusId": "484635005280",
+          "county": "hunt",
+          "address": "8353 HWY 34",
+          "countySource": "https://services1.arcgis.com/Ua5sjt3LWTPigjyD/ArcGIS/rest/services/Public_School_Locations_Current/FeatureServer/0/query?where=NCESSCH%3D%27484635005280%27&outFields=*&outSR=4326&f=json",
+          "schoolName": "WOLFE CITY H S",
+          "city": "WOLFE CITY",
+          "identitySource": "https://www.wcisd.net/o/wchs/live-feed",
+          "watch": "https://www.wcisd.net/page/football/",
+          "alignmentSource": "https://realignment.uiltexas.org/alignments/2026/2AD1FB2026.pdf",
+          "varsityEvidence": [
+            "https://www.wcisd.net/o/wchs/live_feeds/12934772",
+            "https://www.wcisd.net/page/football/"
+          ],
+          "verifiedDate": "2026-12-18"
+        },
+        {
+          "slug": "wolfforth-frenship",
+          "campusId": "481983001945",
+          "county": "lubbock",
+          "address": "902 N DOWDEN RD",
+          "countySource": "https://services1.arcgis.com/Ua5sjt3LWTPigjyD/ArcGIS/rest/services/Public_School_Locations_Current/FeatureServer/0/query?where=NCESSCH%3D%27481983001945%27&outFields=*&outSR=4326&f=json",
+          "schoolName": "FRENSHIP H S",
+          "city": "WOLFFORTH",
+          "identitySource": "https://fhs.frenship.net/apps/pages/index.jsp?pREC_ID=2535314&type=u&uREC_ID=832768",
+          "watch": "https://fhs.frenship.net/apps/pages/index.jsp?pREC_ID=2212895&type=d&uREC_ID=772256",
+          "alignmentSource": "https://realignment.uiltexas.org/alignments/2026/5AD1FB2026.pdf",
+          "varsityEvidence": [
+            "https://www.frenship.net/apps/news/article/2007649",
+            "https://www.frenship.net/apps/events/2026/10/16/59598041/?id=0&id=13&id=14&id=24&id=5"
+          ],
+          "verifiedDate": "2026-12-18"
+        },
+        {
+          "slug": "woodsboro",
+          "campusId": "484638005282",
+          "county": "refugio",
+          "address": "508 KASTEN ST",
+          "countySource": "https://services1.arcgis.com/Ua5sjt3LWTPigjyD/ArcGIS/rest/services/Public_School_Locations_Current/FeatureServer/0/query?where=NCESSCH%3D%27484638005282%27&outFields=*&outSR=4326&f=json",
+          "schoolName": "WOODSBORO H S",
+          "city": "WOODSBORO",
+          "identitySource": "https://www.wisd.net/our-district/about-our-district",
+          "watch": "https://www.wisd.net/departments/athletics/eagle-athletics",
+          "alignmentSource": "https://realignment.uiltexas.org/alignments/2026/2AD2FB2026.pdf",
+          "varsityEvidence": [
+            "https://www.uiltexas.org/football/state-team-mp/shiner-2024-2025-football",
+            "https://pigskinprep.com/archive/schedulespdf/Woodsboro.pdf"
+          ],
+          "verifiedDate": "2026-12-18"
+        },
+        {
+          "slug": "woodson",
+          "campusId": "484641005285",
+          "county": "throckmorton",
+          "address": "207 E HILL",
+          "countySource": "https://services1.arcgis.com/Ua5sjt3LWTPigjyD/ArcGIS/rest/services/Public_School_Locations_Current/FeatureServer/0/query?where=NCESSCH%3D%27484641005285%27&outFields=*&outSR=4326&f=json",
+          "schoolName": "WOODSON SCHOOL",
+          "city": "WOODSON",
+          "identitySource": "https://woodsonisd.net/",
+          "watch": "https://woodsonisd.net/athletics",
+          "alignmentSource": "https://realignment.uiltexas.org/alignments/2026/1AD2FB2026.pdf",
+          "varsityEvidence": [
+            "https://www.uiltexas.org/football/archives/P214",
+            "https://www.woodsonisd.net/event_view?calIDref=woodsonisd.net_mdu671kouam956d6m8udblf52o%40group.calendar.google.com&eventDate=2026-09-04&event_id=0p7lj6kun5368clvolimpmrkcu&feed_type=google"
+          ],
+          "verifiedDate": "2026-12-18"
+        },
+        {
+          "slug": "woodville",
+          "campusId": "484644005286",
+          "county": "tyler",
+          "address": "700 EAGLE DR",
+          "countySource": "https://services1.arcgis.com/Ua5sjt3LWTPigjyD/ArcGIS/rest/services/Public_School_Locations_Current/FeatureServer/0/query?where=NCESSCH%3D%27484644005286%27&outFields=*&outSR=4326&f=json",
+          "schoolName": "WOODVILLE H S",
+          "city": "WOODVILLE",
+          "identitySource": "https://www.woodvilleeagles.org/documents/athletics/20909",
+          "watch": "https://www.woodvilleeagles.org/page/sports-schedules",
+          "alignmentSource": "https://realignment.uiltexas.org/alignments/2026/3AD2FB2026.pdf",
+          "varsityEvidence": [
+            "https://www.uiltexas.org/football/state-team-mp-archive/woodville-2024-2025-football",
+            "https://www.woodvilleeagles.org/article/315054"
+          ],
+          "verifiedDate": "2026-12-18"
+        }
+      ]
+    }
+  ]
+}
