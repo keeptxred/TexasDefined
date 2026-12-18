@@ -2482,8 +2482,8 @@ export const LAKE_AUTHORITY_RESEARCH_WAVE1: Record<string, LakeAuthorityResearch
     ],
     "nearby": [
       {
-        "label": "Sam Wahl fishing pier and steep-bank lookout",
-        "description": "TPWD documents an improved fishing pier and boat dock at Sam Wahl Recreation Area, the lake's only public access site. The shoreline is unusually steep and restrooms lie a long uphill walk from the pier; this is specific practical visitor information for bank anglers.",
+        "label": "Sam Wahl fishing pier, visitor permits and steep-bank lookout",
+        "description": "TPWD documents an improved fishing pier and boat dock at Sam Wahl Recreation Area, the lake's only public access site. The shoreline is unusually steep and restrooms lie a long uphill walk from the pier; the City of Lubbock requires stopping at the permit office for staff service or its self-serve kiosk before using the recreation area.",
         "href": "https://tpwd.texas.gov/fishboat/fish/recreational/lakes/alan_henry/access.phtml",
         "external": true
       },
@@ -2496,6 +2496,7 @@ export const LAKE_AUTHORITY_RESEARCH_WAVE1: Record<string, LakeAuthorityResearch
     ],
     "reviewedAt": "2026-10-31",
     "sourceUrls": [
+      "https://www.mylubbock.us/350/Lake-Alan-Henry",
       "https://tpwd.texas.gov/fishboat/fish/recreational/lakes/alan_henry/access.phtml",
       "https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=0006",
       "https://tpwd.texas.gov/fishboat/fish/recreational/lakes/alan_henry/"
