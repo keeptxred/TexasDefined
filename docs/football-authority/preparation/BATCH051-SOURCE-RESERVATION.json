@@ -465,7 +465,7 @@
       "countySource": "https://services1.arcgis.com/Ua5sjt3LWTPigjyD/ArcGIS/rest/services/Public_School_Locations_Current/FeatureServer/0/query?where=NCESSCH%3D%27484458005084%27&outFields=*&outSR=4326&f=json"
     }
   ],
-  "preparedCount": 15,
+  "preparedCount": 20,
   "thirdFiveEvidence": [
     {
       "slug": "waskom",
@@ -516,6 +516,58 @@
       "identitySource": "https://www.weatherfordisd.com/apps/pages/index.jsp?pREC_ID=923739&type=d&uREC_ID=423370",
       "watch": "https://www.weatherfordisdkangaroos.com/sport/football/boys/?tab=schedule",
       "countySource": "https://services1.arcgis.com/Ua5sjt3LWTPigjyD/ArcGIS/rest/services/Public_School_Locations_Current/FeatureServer/0/query?where=NCESSCH%3D%27484480005100%27&outFields=*&outSR=4326&f=json"
+    }
+  ],
+  "fourthFiveEvidence": [
+    {
+      "slug": "weimar",
+      "campusId": "484482005106",
+      "county": "colorado",
+      "address": "506 W MAIN ST, WEIMAR, TX 78962",
+      "mascot": "Wildcats",
+      "identitySource": "https://www.weimarisd.org/live-feed",
+      "watch": "https://www.weimarisd.org/o/weimarhs/events",
+      "countySource": "https://services1.arcgis.com/Ua5sjt3LWTPigjyD/ArcGIS/rest/services/Public_School_Locations_Current/FeatureServer/0/query?where=NCESSCH%3D%27484482005106%27&outFields=*&outSR=4326&f=json"
+    },
+    {
+      "slug": "welch-dawson",
+      "campusId": "481635001399",
+      "county": "dawson",
+      "address": "600 BROWNFIELD HWY, WELCH, TX 79377",
+      "mascot": "Dragons",
+      "identitySource": "https://www.dawsonisd.us/football-3",
+      "watch": "https://www.dawsonisd.us/football-3",
+      "countySource": "https://services1.arcgis.com/Ua5sjt3LWTPigjyD/ArcGIS/rest/services/Public_School_Locations_Current/FeatureServer/0/query?where=NCESSCH%3D%27481635001399%27&outFields=*&outSR=4326&f=json"
+    },
+    {
+      "slug": "wellington",
+      "campusId": "484489005111",
+      "county": "collingsworth",
+      "address": "811 15TH ST, WELLINGTON, TX 79095",
+      "mascot": "Skyrockets",
+      "identitySource": "https://www.wellingtonisd.net/live-feed?page_no=2",
+      "watch": "https://www.wellingtonisd.net/athletics/",
+      "countySource": "https://services1.arcgis.com/Ua5sjt3LWTPigjyD/ArcGIS/rest/services/Public_School_Locations_Current/FeatureServer/0/query?where=NCESSCH%3D%27484489005111%27&outFields=*&outSR=4326&f=json"
+    },
+    {
+      "slug": "wellman-union",
+      "campusId": "484491005114",
+      "county": "terry",
+      "address": "501 TERRY AVE, WELLMAN, TX 79378",
+      "mascot": "Wildcats",
+      "identitySource": "https://wellman.esc17.net/",
+      "watch": "https://wellman.esc17.net/page/dis.athletics",
+      "countySource": "https://services1.arcgis.com/Ua5sjt3LWTPigjyD/ArcGIS/rest/services/Public_School_Locations_Current/FeatureServer/0/query?where=NCESSCH%3D%27484491005114%27&outFields=*&outSR=4326&f=json"
+    },
+    {
+      "slug": "weslaco",
+      "campusId": "484496005125",
+      "county": "hidalgo",
+      "address": "1005 W PIKE AVE, WESLACO, TX 78596",
+      "mascot": "Panthers",
+      "identitySource": "https://www.wisd.us/about-us/history",
+      "watch": "https://www.wisd.us/departments/athletics",
+      "countySource": "https://services1.arcgis.com/Ua5sjt3LWTPigjyD/ArcGIS/rest/services/Public_School_Locations_Current/FeatureServer/0/query?where=NCESSCH%3D%27484496005125%27&outFields=*&outSR=4326&f=json"
     }
   ]
 }
