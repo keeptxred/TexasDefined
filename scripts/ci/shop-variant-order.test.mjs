@@ -60,3 +60,16 @@ test("stickers and unusual one-size merchandise keep provider ordering", () => {
   assert.deepEqual(sortShopVariantsLargestFirst([]), []);
   assert.deepEqual(sortShopVariantsLargestFirst([newVariant(3, "One Size")]).map((v) => v.id), [3]);
 });
+
+test("visible option colors win over conflicting provider color metadata", () => {
+  const options = [
+    newVariant(1, "3XL / Red", "Red"),
+    newVariant(2, "2XL / Red", "#b00000"),
+    newVariant(3, "2XL / Black", "Black"),
+    newVariant(4, "2XL / White", "White"),
+    newVariant(5, "XL / Red", "Red"),
+  ];
+  const before = JSON.stringify(options);
+  assert.deepEqual(sortShopVariantsLargestFirst(options), [options[0], options[2], options[1], options[3], options[4]]);
+  assert.equal(JSON.stringify(options), before);
+});
