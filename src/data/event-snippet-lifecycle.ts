@@ -40,6 +40,14 @@ export function resolveEventSnippet(input: EventSnippetInput, texasToday: string
     .replace(new RegExp("\\s+" + expiredYear + "(?=[:\\s]|$)", "g"), "")
     .replace(/\s+/g, " ")
     .trim() || "This Texas event";
+  if (path === "/event/crossroads-of-texas-country-festival") {
+    // The full published name alone fits the branded title budget. Appending an
+    // expanded suffix leaves a hanging colon after title formatting.
+    return {
+      title: "Crossroads of Texas GO TEXAN Country Festival",
+      description: "The last Crossroads of Texas GO TEXAN Country Festival has ended. See the visitor guide and check the official organizer for the next schedule.",
+    };
+  }
   const title = eventName + ": Visitor Guide & Next Dates";
   const description = "The last published dates for " + eventName +
     " have passed. Explore visitor guidance and official organizer links; confirm the next schedule before traveling.";
