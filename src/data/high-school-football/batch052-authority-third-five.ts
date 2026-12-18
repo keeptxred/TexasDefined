@@ -120,7 +120,7 @@ export const BATCH052_AUTHORITY_THIRD_FIVE = {
       },
       {
         "question": "Which current UIL group includes Whitharral?",
-        "answer": "1A Six-Man Division I District 2 for 2026–28."
+        "answer": "Whitharral’s Panthers are in District 2 of UIL 1A Six-Man Division I for the 2026–28 cycle."
       }
     ],
     "milestones": [
