@@ -14,6 +14,12 @@ export type VerifiedFootballSchoolIdentity = {
 // Verify identities classification-first (6A, then 5A through 1A); the original user-supplied seed list
 // must never control profile availability, public order, or enrichment priority.
 export const VERIFIED_FOOTBALL_SCHOOL_IDENTITIES: readonly VerifiedFootballSchoolIdentity[] = [
+  // Batch033 first five: exact school/district mascots; no colors or reuse rights inferred.
+  {"slug":"magnolia","mascot":"Bulldogs","sourceUrl":"https://www.magnoliaisd.org/district/news/news-detail/~board/district-news/post/a-special-2026-magnolia-bowl","sourceLabel":"Official school or district","verifiedAt":"2026-12-17"},
+  {"slug":"magnolia-west","mascot":"Mustangs","sourceUrl":"https://www.magnoliaisd.org/district/news/news-detail/~board/district-news/post/a-special-2026-magnolia-bowl","sourceLabel":"Official school or district","verifiedAt":"2026-12-17"},
+  {"slug":"malakoff","mascot":"Tigers","sourceUrl":"https://www.malakoffisd.org/event_view?calIDref=127551&eventDate=2026-11-19&event_id=1316536&feed_type=ss","sourceLabel":"Official school or district","verifiedAt":"2026-12-17"},
+  {"slug":"malakoff-cross-roads","mascot":"Bobcats","sourceUrl":"https://www.crossroadsisd.org/contact-us","sourceLabel":"Cross Roads ISD official campus mascot image and description","verifiedAt":"2026-12-17"},
+  {"slug":"manor","mascot":"Mustangs","sourceUrl":"https://manorhigh.manorisd.net/about-us/school-profile","sourceLabel":"Official school or district","verifiedAt":"2026-12-17"},
   { slug: "longview-spring-hill", mascot: "Panthers", sourceUrl: "https://www.shisd.net/apps/news/article/1816453", sourceLabel: 'Official school or district mascot evidence', verifiedAt: '2026-12-17' },
   { slug: "loop", mascot: "Longhorns", sourceUrl: "https://www.loopisd.net/live-feed", sourceLabel: 'Official school or district mascot evidence', verifiedAt: '2026-12-17' },
   { slug: "loraine", mascot: "Bulldogs", sourceUrl: "https://loraine.esc14.net/football", sourceLabel: 'Official school or district mascot evidence', verifiedAt: '2026-12-17' },
