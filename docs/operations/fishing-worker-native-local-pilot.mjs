@@ -52,9 +52,9 @@ const scripts = [{
     if (u.hostname !== 'texasdefined.com' || u.pathname.endsWith('/')) return env.MAIN.fetch(request);
     const result = run(u.pathname+u.search,{authority:u.hostname,method:request.method,enabled:env.PILOT_ENABLED});
     if (result.owner === 'main') return env.MAIN.fetch(request);
-    if (u.pathname === cssPath && result.status === 200) return env.ASSET_REPLICA.fetch(request);
+    if (u.pathname === css && result.status === 200) return env.ASSET_REPLICA.fetch(request);
     return new Response(request.method === 'HEAD' ? null : result.body,{status:result.status,headers:{...result.headers,'x-test-owner':'fishing-local'}});
-  }};`.replace('u.pathname === cssPath','u.pathname === css'),
+  }};`,
   bindings:{PILOT_ENABLED:enabled},
   serviceBindings:{MAIN:'main-mock',ASSET_REPLICA:'asset-replica'}
 },{
@@ -69,7 +69,7 @@ const scripts = [{
     return new Response(request.method === 'HEAD' ? null : 'body{font:1rem system-ui}a:focus-visible{outline:3px solid currentColor}',{headers:{'x-test-owner':'asset-replica','content-type':'text/css','cache-control':'public, max-age=31536000, immutable'}});
   }};`
 }];
-const local = new Miniflare({ workers:scripts, host:'127.0.0.1',port:0 });
+const local = new Miniflare({ workers:scripts.map(({name,script,bindings,serviceBindings})=>({config:{name,type:'worker',compatibilityDate:'2026-08-11',manifest:{mainModule:'index.mjs',modulesRoot:process.cwd(),modules:{'index.mjs':{type:'esm',contents:script}}}, env:{...Object.fromEntries(Object.entries(bindings??{}).map(([k,value])=>[k,{type:'json',value}])),...Object.fromEntries(Object.entries(serviceBindings??{}).map(([k,workerName])=>[k,{type:'worker',workerName}]))}}})), host:'127.0.0.1',port:0 });
 try {
   for (const p of exactFamily) {
     const response = await local.dispatchFetch(origin+p+'?pilot=1',{redirect:'manual'});
