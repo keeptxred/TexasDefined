@@ -546,9 +546,18 @@ test('production build may emit two distinct article route chunks and both must 
     '/assets/article._slug-EAST.js',
     '/assets/article._slug-WEST.js',
   ]);
-  assert.throws(() => selectBuiltRouteAssets([...files,
-    'property-tax.taxing-unit._unit-ANOTHER.js']),
-    /Expected exactly one production client chunk/);
+});
+
+test('protected asset capture retains both observed tax-route chunks, with a required two-chunk cap', () => {
+  const football = 'texas-high-school-football-teams_._slug.lazy-ONE.js';
+  const tax = ['property-tax.taxing-unit._unit-D8rGLP_b.js', 'property-tax.taxing-unit._unit-HS4nbKW8.js'];
+  const expected = file => ({ path: '/assets/' + file, kind: 'js', source: 'built-client-chunk' });
+  assert.deepEqual(selectBuiltRouteAssets([tax[1], football, tax[0]]), [football, ...tax].map(expected));
+  assert.deepEqual(selectBuiltRouteAssets([football, tax[1]]), [football, tax[1]].map(expected));
+  assert.throws(() => selectBuiltRouteAssets([football]), /Expected one or two distinct production client chunk/);
+  assert.throws(() => selectBuiltRouteAssets([football, ...tax, tax[0]]), /Expected one or two distinct/);
+  assert.throws(() => selectBuiltRouteAssets([football, ...tax, 'property-tax.taxing-unit._unit-THIRD.js']),
+    /Expected one or two distinct/);
 });
 
 test('missing or ambiguous lazy-route chunks fail closed instead of silently skipping old Googlebot failures', () => {
