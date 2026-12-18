@@ -15,9 +15,30 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
-      - run: node scripts/ci/verify-football-b032-identity.mjs --require-ready
-      - run: node scripts/ci/verify-football-b032-preparation.mjs
-      - run: node scripts/ci/verify-football-b032-assembly-source.mjs
-      - run: node scripts/data/validate-high-school-football-platform.mjs
-
-      - run: node scripts/ci/verify-football-b032-production.mjs --check-bootstrap
+      - name: Detect exact completed Batch032 candidate
+        id: registry
+        run: |
+          state=$(jq -r '.batch.state' docs/football-authority/REGISTRY.json)
+          if [ "$state" = VERIFIED_BATCH_032_COMPLETE ]; then
+            test "$(jq -r '.batch.technicalAcceptance.productionDeploymentGitSha' docs/football-authority/REGISTRY.json)" = "07edee1f4e0b3305f8ee5f53653e2194e7386c51"
+            echo "completed=true" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/checkout@v4
+        if: steps.registry.outputs.completed == 'true'
+        with:
+          ref: 07edee1f4e0b3305f8ee5f53653e2194e7386c51
+          path: accepted-source
+          persist-credentials: false
+      - name: Validate exact scoped candidate transition
+        if: steps.registry.outputs.completed == 'true'
+        run: node --test scripts/ci/football-b032-graduation.test.mjs
+      - name: Verify original accepted source or prospective assignment
+        env:
+          COMPLETE: ${{ steps.registry.outputs.completed }}
+        run: |
+          if [ "$COMPLETE" = true ]; then cd accepted-source; fi
+          node scripts/ci/verify-football-b032-identity.mjs --require-ready
+          node scripts/ci/verify-football-b032-preparation.mjs
+          node scripts/ci/verify-football-b032-assembly-source.mjs
+          node scripts/data/validate-high-school-football-platform.mjs
+          node scripts/ci/verify-football-b032-production.mjs --check-bootstrap

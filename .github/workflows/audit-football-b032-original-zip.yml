@@ -22,6 +22,20 @@ jobs:
           ref: 07edee1f4e0b3305f8ee5f53653e2194e7386c51
           path: accepted-source
           persist-credentials: false
+      - name: Verify exact accepted source contracts and candidate transition
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Check immutable originally deployed source
+        working-directory: accepted-source
+        run: |
+          node scripts/ci/verify-football-b032-identity.mjs --require-ready
+          node scripts/ci/verify-football-b032-preparation.mjs
+          node scripts/ci/verify-football-b032-assembly-source.mjs
+          node scripts/data/validate-high-school-football-platform.mjs
+          node scripts/ci/verify-football-b032-production.mjs --check-bootstrap
+      - name: Check registry exact graduation delta
+        run: node --test scripts/ci/football-b032-graduation.test.mjs
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
