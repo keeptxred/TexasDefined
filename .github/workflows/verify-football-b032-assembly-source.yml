@@ -19,3 +19,5 @@ jobs:
       - run: node scripts/ci/verify-football-b032-preparation.mjs
       - run: node scripts/ci/verify-football-b032-assembly-source.mjs
       - run: node scripts/data/validate-high-school-football-platform.mjs
+
+      - run: node scripts/ci/verify-football-b032-production.mjs --check-bootstrap

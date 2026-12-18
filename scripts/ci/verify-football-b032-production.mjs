@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { BATCH032_PREPARED_COUNTY_EDGES } from '../../src/data/high-school-football/batch032-prepared-county-edges.ts';
 import { getBatch032Editorial } from '../../src/data/high-school-football/program-editorial-b032-loader.ts';
 
-import { VERIFIED_FOOTBALL_SCHOOL_IDENTITIES, getVerifiedFootballSchoolIdentity } from '../../src/data/high-school-football/school-identities.ts';
+import { getVerifiedFootballSchoolIdentity } from '../../src/data/high-school-football/school-identities.ts';
 import { requireBatch032Assigned } from './football-b032-preassignment.mjs';
 import { createHash } from 'node:crypto';
 import {readFileSync,mkdirSync,writeFileSync} from 'node:fs';
@@ -21,9 +21,10 @@ const report={batch:32,deployRun,deployAttempt,ledgerId,sourceCommit:source,work
 // Preserve October's evidence-based, Googlebot-only staging rather than
 // treating a passing Chrome render as permission to index thin profiles.
 let googleReady;
-mkdirSync('artifacts',{recursive:true});
-mkdirSync('artifacts/b032-chrome-screenshots',{recursive:true});
-const save=()=>writeFileSync('artifacts/b032-chrome-report.json',JSON.stringify(report,null,2)+'\n');
+const bootstrapOnly=process.argv.length===3&&process.argv[2]==='--check-bootstrap';
+assert.ok(bootstrapOnly||process.argv.length===2,'Unrecognized runner arguments');
+if(!bootstrapOnly) mkdirSync('artifacts/b032-chrome-screenshots',{recursive:true});
+const save=()=>{if(!bootstrapOnly)writeFileSync('artifacts/b032-chrome-report.json',JSON.stringify(report,null,2)+'\n');};
 const preflight=(name,fn)=>{try{fn();}catch(error){report.failures.push({slug:'preflight',width:0,error:name+': '+String(error.message||error)});save();throw error;}};
 const reg=JSON.parse(readFileSync('docs/football-authority/REGISTRY.json','utf8'));
 report.schoolSlugs=[...reg.batch.slugs];
@@ -41,7 +42,7 @@ preflight('exact school mascot identities before release acceptance',()=>{
   assert.deepEqual(rows.map(row=>row.slug),reg.batch.slugs);
   for(const row of rows){const id=getVerifiedFootballSchoolIdentity(row.slug);assert.equal(id?.mascot,row.mascot,row.slug);assert.ok(id?.sourceUrl?.startsWith('https://'),row.slug);}
 });
-preflight('release identity',()=>{
+if(!bootstrapOnly)preflight('release identity',()=>{
  assert.match(source,/^[a-f0-9]{40}$/);
  assert.match(worker,/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/);
  for(const id of [deployRun,deployAttempt,ledgerId])assert.match(id,/^[1-9][0-9]*$/);
@@ -60,11 +61,16 @@ preflight('eligibility manifest of the pinned source',()=>{
  assert.equal(eligible.length+staged.length,25,'Exact cohort must partition by committed policy');
  report.manifestPolicy={eligible,staged};
 });
-const parsed=BATCH032_CAMPUS_COUNTY_EVIDENCE.map(({slug,county})=>({slug,county}));
+const parsed=BATCH032_PREPARED_COUNTY_EDGES.map(({slug,county})=>({slug,county}));
 preflight('exactly 25 uniquely named campus counties',()=>{assert.equal(parsed.length,25);assert.equal(new Set(parsed.map(x=>x.slug)).size,25);assert.deepEqual(parsed.map(x=>x.slug),report.schoolSlugs);});
 const countyBySlug=new Map(parsed.map(({slug,county})=>[slug,county]));
 const editorialBySlug=Object.fromEntries(report.schoolSlugs.map(slug => [slug, getBatch032Editorial(slug)]));
 assert.deepEqual(Object.keys(editorialBySlug),report.schoolSlugs);
+for(const slug of report.schoolSlugs)assert.ok(editorialBySlug[slug]?.seo?.title&&countyBySlug.get(slug),slug+' exact browser bootstrap');
+if(bootstrapOnly){
+ console.log('Batch032 browser bootstrap passed: 25 assigned identities, county edges, editorial records and manifest policies; no live evidence.');
+ process.exit(0);
+}
 save();
 async function proveBothOrigins(){
  return await Promise.all([origin,directOrigin].map(async root=>{
