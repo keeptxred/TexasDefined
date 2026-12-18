@@ -52,6 +52,12 @@ export const FISH_AUTHORITY_SOURCES = {
     "label": "Lady Bird Lake paddling and angling guide",
     "witness": "redbreast"
   },
+  "chokeCanyonCatfishSurvey": {
+    "url": "https://tpwd.texas.gov/publications/pwdpubs/lake_survey/pwd_rp_t3200_1269/index.phtml",
+    "label": "Choke Canyon Reservoir: 2023–24 TPWD fisheries survey",
+    "witness": "Channel and Flathead Catfish were present in low abundance",
+    "checkedAt": "2026-12-18"
+  },
   "houston": {
     "url": "https://tpwd.texas.gov/fishboat/fish/recreational/lakes/houston/",
     "label": "Lake Houston fishery",
@@ -354,16 +360,18 @@ export const FISH_AUTHORITY_NOTES: Record<string,FishAuthorityNote> = {
     ]
   },
   "flathead-catfish": {
+    "editorialUpdatedAt": "2026-12-18",
     "title": "Flathead Catfish in Texas: Cover, Bait & Identification",
     "description": "Identify flathead catfish, select sheltered river or reservoir cover and check legal bait and harvest rules.",
-    "guidance": "A flathead's broad flattened head and less deeply forked tail help separate it from blue and channel catfish. Focus on the edges of submerged wood or protected holes rather than treating every catfish fishery as equivalent. A large fish needs body support during handling; confirm legal bait and local rules before targeting it.",
-    "source": "freshwater",
+    "guidance": "A flathead's broad flattened head and less deeply forked tail help separate it from blue and channel catfish. TPWD’s 2023–24 Choke Canyon Reservoir survey found flathead and channel catfish in low abundance while blue catfish remained abundant. If you are specifically after flathead, choose sheltered cover rather than assuming the reservoir’s blue-catfish numbers describe your target. Focus on the edges of submerged wood or protected holes rather than treating every catfish fishery as equivalent. A large fish needs body support during handling; confirm legal bait and local rules before targeting it.",
+    "source": "chokeCanyonCatfishSurvey",
+    "extraSources": ["freshwater"],
     "related": [
       "blue-catfish",
       "channel-catfish",
       "catfish"
     ],
-    "lakes": []
+    "lakes": ["choke-canyon-reservoir"]
   },
   "white-bass": {
     "title": "White Bass in Texas: Spring Runs & Identification",
@@ -426,9 +434,10 @@ export const FISH_AUTHORITY_NOTES: Record<string,FishAuthorityNote> = {
     ]
   },
   "freshwater-drum": {
+    "editorialUpdatedAt": "2026-12-18",
     "title": "Freshwater Drum in Texas: Identification & Documented Waters",
     "description": "Recognize freshwater drum and explore documented catches in Texas reservoirs; distinguish it from white bass.",
-    "guidance": "TPWD's Lake Fork and Sam Rayburn record tables document freshwater drum catches; a historical record establishes occurrence at the recorded date, not current abundance. Start around bottom contours where a small jig or natural bait can be presented near the substrate. Compare its body shape and markings with white bass rather than identifying fish by a silvery color.",
+    "guidance": "TPWD's Lake Fork and Sam Rayburn record tables document freshwater drum catches. TPWD lists a 22.50-pound Lake Fork rod-and-reel catch from April 2010 and a 6.67-pound Sam Rayburn rod-and-reel catch from March 2024. These are individual entries in the same method category, not comparable catch rates. A historical record establishes occurrence at the recorded date, not current abundance. Start around bottom contours where a small jig or natural bait can be presented near the substrate. Compare its body shape and markings with white bass rather than identifying fish by a silvery color.",
     "source": "fork",
     "related": [
       "white-bass",
