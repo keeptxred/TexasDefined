@@ -411,5 +411,62 @@
       "watch": "https://whitedeerisd.net/140713_2",
       "sourceScope": "Official district watch and current UIL varsity alignment."
     }
+  ],
+  "secondFiveEvidence": [
+    {
+      "slug": "white-oak",
+      "campusId": "484548005173",
+      "county": "gregg",
+      "address": "200 South White Oak Road, White Oak",
+      "mascot": "Roughnecks",
+      "identitySource": "https://www.wohs.smartsiteshost.com/",
+      "countySource": "https://services1.arcgis.com/Ua5sjt3LWTPigjyD/ArcGIS/rest/services/Public_School_Locations_Current/FeatureServer/0/query?where=NCESSCH%3D%27484548005173%27&outFields=*&outSR=4326&f=json",
+      "watch": "https://www.whiteoakathletics.com/sport/football/boys/",
+      "sourceScope": "Official district watch and current UIL varsity alignment."
+    },
+    {
+      "slug": "white-settlement-brewer",
+      "campusId": "484554005175",
+      "county": "tarrant",
+      "address": "1025 West Loop 820 North, Fort Worth",
+      "mascot": "Bears",
+      "identitySource": "https://www.wsisd.com/about-wsisd/campus-directory",
+      "countySource": "https://services1.arcgis.com/Ua5sjt3LWTPigjyD/ArcGIS/rest/services/Public_School_Locations_Current/FeatureServer/0/query?where=NCESSCH%3D%27484554005175%27&outFields=*&outSR=4326&f=json",
+      "watch": "https://athletics.wsisd.com/sports-schedules/brewer-high-school",
+      "sourceScope": "Official district watch and current UIL varsity alignment."
+    },
+    {
+      "slug": "whiteface",
+      "campusId": "484557005181",
+      "county": "cochran",
+      "address": "401 Antelope Boulevard, Whiteface",
+      "mascot": "Antelopes",
+      "identitySource": "https://www.whitefaceschool.net/",
+      "countySource": "https://services1.arcgis.com/Ua5sjt3LWTPigjyD/ArcGIS/rest/services/Public_School_Locations_Current/FeatureServer/0/query?where=NCESSCH%3D%27484557005181%27&outFields=*&outSR=4326&f=json",
+      "watch": "https://www.whitefaceschool.net/athletics",
+      "sourceScope": "Official district watch and current UIL varsity alignment."
+    },
+    {
+      "slug": "whitehouse",
+      "campusId": "484560005183",
+      "county": "smith",
+      "address": "901 East Main, Whitehouse",
+      "mascot": "Wildcats",
+      "identitySource": "https://www.whitehousewildcats.com/",
+      "countySource": "https://services1.arcgis.com/Ua5sjt3LWTPigjyD/ArcGIS/rest/services/Public_School_Locations_Current/FeatureServer/0/query?where=NCESSCH%3D%27484560005183%27&outFields=*&outSR=4326&f=json",
+      "watch": "https://www.whitehousewildcats.com/sport/football/boys/?tab=schedule",
+      "sourceScope": "Official district watch and current UIL varsity alignment."
+    },
+    {
+      "slug": "whitesboro",
+      "campusId": "484563005187",
+      "county": "grayson",
+      "address": "1 Bearcat Drive, Whitesboro",
+      "mascot": "Bearcats",
+      "identitySource": "https://hs.whitesboroisd.org/",
+      "countySource": "https://services1.arcgis.com/Ua5sjt3LWTPigjyD/ArcGIS/rest/services/Public_School_Locations_Current/FeatureServer/0/query?where=NCESSCH%3D%27484563005187%27&outFields=*&outSR=4326&f=json",
+      "watch": "https://hs.whitesboroisd.org/apps/pages/index.jsp?type=d&uREC_ID=334382",
+      "sourceScope": "Official district watch and current UIL varsity alignment."
+    }
   ]
 }
