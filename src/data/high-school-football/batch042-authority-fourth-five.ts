@@ -12,7 +12,7 @@ export const BATCH042_AUTHORITY_FOURTH_FIVE = {
       "The Wildcats are a six-man team in UIL Class 1A Division II District 11 for 2026–28. The division distinguishes their district from other small-school divisions. For a playoff result, check that the bracket says six-man, then confirm the division and season rather than treating a district fixture as a postseason entry.",
       "Rising Star's October 2026 calendar is especially useful for separating football levels. It showed junior high traveling to Rochelle on October 1, then the varsity Wildcats facing Rochelle at home the next evening. That is a concrete example of the same opponent appearing in two opposite directions.",
       "The following week the listings reversed for Evant: the junior-high game was at home October 8 and the varsity game was in Evant October 9. The district calendar shows the published plan. It does not provide a final or certify that a later reschedule did not move either game.",
-      "The district's homecoming archive documents a 2025 game against Gorman and separate parade and pep rally times. Do not recycle the old opponent for another year. For the next Friday, check the current district calendar and read the varsity title, direction, and any updates on that exact game before leaving."
+      "The district's homecoming archive documents a 2025 game against Gorman and separate parade and pep rally times. Do not recycle the old opponent for another year. For the next Friday, check the current district calendar and read the varsity title, direction, and any updates on that exact game before leaving. Save the 2025 Gorman matchup and the parade as different entries. The newest Wildcats calendar, not the old homecoming opponent, determines this season’s event."
     ],
     "faq": [
       {
@@ -96,7 +96,7 @@ export const BATCH042_AUTHORITY_FOURTH_FIVE = {
       "The Lions are in Class 4A Division I District 4 for the 2026–28 alignment. Start with the official state list for district membership. Use Castleberry's own varsity schedule for fixtures and scores, since the school directory does not say where a district or nondistrict game is actually played.",
       "On August 28, 2026, Castleberry's site recorded the Lions defeating North Side 62–14 at Farrington Field. That entry is explicitly away. The Fort Worth city label on the stadium line is not evidence Castleberry is the host, even when the Lions campus uses the same postal city.",
       "The September 11, 2026 school schedule recorded a 50–49 victory over Benbrook at W.O. Barnes Stadium. It is a different event from the North Side trip and a useful example of why the venue and the campus address should stay separate when describing a specific result.",
-      "The official site also has rows with dashes and a bye line. A stadium field on those entries need not mean a game took place. If you are planning a visit, select the actual listed opponent and verify the venue line and ticket notice for that date."
+      "The official site also has rows with dashes and a bye line. A stadium field on those entries need not mean a game took place. If you are planning a visit, select the actual listed opponent and verify the venue line and ticket notice for that date. A Castleberry bye or dash does not tell you a game happened just because a venue field is present. Confirm an opponent and current dated announcement before using directions."
     ],
     "faq": [
       {
@@ -179,7 +179,7 @@ export const BATCH042_AUTHORITY_FOURTH_FIVE = {
       "The current UIL football alignment names Riviera Kaufer in Class 2A Division II District 16. That is a district membership record. It does not say whether a particular matchup is in district or provide evidence that a rescheduled game was played on the first date posted.",
       "Riviera ISD's August 2026 feed introduced a Banquete event as a football scrimmage. That designation matters when readers are sorting a team's first on-field activities from regular-season games. A published scrimmage is useful for a chronology, but it should not be counted as a varsity win or loss.",
       "The district's September 25 parents' night post announced a Seahawks football game against the Trojans. In the same feed, De La Paz also had football listings, including a September 24 game at Charlotte. Pay attention to the date and campus label so the neighboring junior-high event is not reused as varsity.",
-      "For a future game, use Riviera ISD's calendar and school athletics updates and match the ticket by opponent and level. A homecoming dance can appear near game notices in the calendar without sharing a venue or ticket. Follow the game-specific instructions rather than directions to the Kaufer school building by default."
+      "For a future game, use Riviera ISD's calendar and school athletics updates and match the ticket by opponent and level. A homecoming dance can appear near game notices in the calendar without sharing a venue or ticket. Follow the game-specific instructions rather than directions to the Kaufer school building by default. Do not use a Kaufer scrimmage to establish a regular-season result or a homecoming dance to establish a football venue. The dated high-school event solves the travel question."
     ],
     "faq": [
       {
@@ -264,7 +264,7 @@ export const BATCH042_AUTHORITY_FOURTH_FIVE = {
       "The Steers play six-man football under UIL Class 1A Division I District 7 in the current cycle. The division distinguishes them from other six-man programs in this batch. Check the district marker on the school schedule if you need to know which opponents count in that season's district group.",
       "The school's 2026 football PDF puts the varsity schedule on page one. It tags Sterling City on September 18 as homecoming at Robert Lee. Separate pages put the junior varsity and junior high at Sterling City the night before. The opposition may be the same, but the date and direction change with level.",
       "The Steers' November 6 varsity listing shows Bronte at Robert Lee and marks it as district play. The other pages put younger athletes in Bronte on November 5. Those are announced fixtures, not official finals, and they should not be exchanged just because both name the two schools.",
-      "Go to the district's secondary athletics page for the newest football schedule and look at the season printed on the PDF before making travel plans. If you need directions for a game, confirm the site for that varsity event independently; a district's multiple levels often travel in opposite directions."
+      "Go to the district's secondary athletics page for the newest football schedule and look at the season printed on the PDF before making travel plans. If you need directions for a game, confirm the site for that varsity event independently; a district's multiple levels often travel in opposite directions. The Steers’ varsity entry and a Dogies game can point in opposite travel directions. Match school level before relying on the district PDF."
     ],
     "faq": [
       {
@@ -347,7 +347,7 @@ export const BATCH042_AUTHORITY_FOURTH_FIVE = {
       "The Rockets play Class 4A Division II football in District 13. For current membership, use the UIL alignment. The championship team record describes the 2026 bracket separately; a playoff opponent appearing there does not become one of the Rockets' district opponents.",
       "UIL reports that Robinson beat Rockport-Fulton 31–21 on November 20, 2026, during the playoffs. That result is dated and attached to a named opponent. A season record shown on a state team page remains a snapshot, so label the result individually rather than treating an in-progress tally as an all-time record.",
       "The Rockets advanced with a 38–28 listed semifinal win against West Orange-Stark on December 11. As checked December 17, the December 18 final against Brock was a future fixture, not a title claim. The school district posted travel information, while UIL still displayed a blank in the score field.",
-      "For current logistics, use the district's updates, then check UIL for the confirmed result after a game. A semifinal ticket post and championship stadium notice can have different rules. When verifying an event, match its round and opponent before reusing any admission conditions from an earlier playoff trip."
+      "For current logistics, use the district's updates, then check UIL for the confirmed result after a game. A semifinal ticket post and championship stadium notice can have different rules. When verifying an event, match its round and opponent before reusing any admission conditions from an earlier playoff trip. A scheduled final is not a completed score. For the Rockets’ postseason, match the round and date before applying a prior ticket notice or marking a result."
     ],
     "faq": [
       {
