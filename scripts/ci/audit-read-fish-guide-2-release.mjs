@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { createPublicKey, verify } from "node:crypto";
 import { pathToFileURL } from "node:url";
+import { createRequire } from "node:module";
 
 const ORIGIN = "https://texasdefined.com";
 const LEDGER = new URL("../../docs/fishing/read-fish-guide-2-acceptance-898721ec.json", import.meta.url);
@@ -90,11 +91,55 @@ export async function audit({ ledger, identity, fetcher = fetch, hydrate }) {
   return {identity,stopped:stop,coverage:"SSR technical checks only; contextual non-observations need review, not automatic editorial failures. No GSC data or grade.",rows:[...result.values()].map(({contextual,...r})=>r)};
 }
 
+export async function loopbackBrowser({ chromium, base, allowedPaths, executablePath }) {
+  const u = new URL(base);
+  if (u.protocol !== "http:" || u.hostname !== "127.0.0.1" || !u.port || u.username || u.password || u.pathname !== "/" || u.search || u.hash)
+    throw Error("Browser evidence requires a local IPv4 loopback preview");
+  const origin = u.origin, allowed = new Set(allowedPaths);
+  const browser = await chromium.launch({headless:true,executablePath});
+  return {
+    close:()=>browser.close(),
+    async hydrate(path) {
+      if (!allowed.has(path)) throw Error("Unlisted browser path");
+      const ctx = await browser.newContext({viewport:{width:390,height:844},serviceWorkers:"block"});
+      let assetCount = 0;
+      try {
+        await ctx.route("**/*", route => {
+          const req = route.request(), url = new URL(req.url());
+          if (req.method() !== "GET" || url.origin !== origin) return route.abort();
+          if (req.resourceType() === "document") return url.pathname === path && !url.search ? route.continue() : route.abort();
+          if (++assetCount > 80 || !/^\/assets\//.test(url.pathname) || !["script","stylesheet","font"].includes(req.resourceType())) return route.abort();
+          return route.continue();
+        });
+        const page = await ctx.newPage(), errors = [];
+        page.on("pageerror", error => errors.push(String(error)));
+        const response = await page.goto(origin+path,{waitUntil:"load",timeout:12000});
+        const heading = page.locator("main h1");
+        if (response?.status()!==200 || await heading.count()!==1 || !await heading.isVisible()) throw Error("Local browser landmark/heading failed");
+        await page.keyboard.press("Tab");
+        return {scope:"loopback compiled preview; images and data/third-party requests blocked; not a WCAG conformance check or proof of hydration",viewport:390,
+          heading:await heading.innerText(),keyboardFocus:await page.evaluate(()=>document.activeElement?.tagName ?? null),
+          horizontalOverflow:await page.evaluate(()=>Math.max(0,document.documentElement.scrollWidth-innerWidth)),pageErrors:errors};
+      } finally { await ctx.close(); }
+    }
+  };
+}
+
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const [, , receipt, key] = process.argv;
   if (!receipt || !key) throw Error("Usage: node audit-read-fish-guide-2-release.mjs SIGNED_RECEIPT.json TRUSTED_ED25519_PUBLIC_KEY.pem");
   const identity = signedIdentity(JSON.parse(readFileSync(receipt,"utf8")),readFileSync(key,"utf8"));
-  const outcome = await audit({ledger:JSON.parse(readFileSync(LEDGER,"utf8")),identity});
+  const ledger = JSON.parse(readFileSync(LEDGER,"utf8"));
+  let browser;
+  try {
+    if (process.env.FISH_ACCEPTANCE_LOOPBACK && process.env.PLAYWRIGHT_CORE_PATH) {
+      const {chromium} = createRequire(import.meta.url)(process.env.PLAYWRIGHT_CORE_PATH);
+      browser = await loopbackBrowser({chromium,base:process.env.FISH_ACCEPTANCE_LOOPBACK,allowedPaths:ledger.rows.map(r=>r.path),executablePath:process.env.CHROME_BIN});
+    }
+  } catch (error) { console.error("Optional local browser unavailable:",String(error)); }
+  let outcome;
+  try { outcome = await audit({ledger,identity,hydrate:browser?.hydrate}); }
+  finally { await browser?.close(); }
   console.log(JSON.stringify(outcome,null,2));
   if (outcome.rows.some(r=>r.outcome!=="pass")) process.exitCode=1;
 }
