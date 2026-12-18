@@ -1,0 +1,40 @@
+{
+  "status": "SOURCE_PREP_ONLY",
+  "records": [
+    {
+      "slug": "san-antonio-veterans-memorial",
+      "mascot": "Patriots",
+      "identitySource": "https://veteransmemorial.judsonisd.org/o/veteransmemorial/live_feeds/11869513",
+      "watch": "https://veteransmemorial.judsonisd.org/o/veteransmemorial/live-feed/",
+      "held": false
+    },
+    {
+      "slug": "san-antonio-wagner",
+      "mascot": "Thunderbirds",
+      "identitySource": "https://www.thunderbirdsathletics.org/sport/football/boys/?tab=schedule",
+      "watch": "https://wagner.judsonisd.org/o/wagner/live-feed",
+      "held": false
+    },
+    {
+      "slug": "san-antonio-young-mens-leadership",
+      "mascot": "Lions",
+      "identitySource": "https://www.saisd.net/o/ymla/live_feeds/12971033",
+      "watch": "https://www.saisd.net/o/ymla/live-feed/",
+      "held": false
+    },
+    {
+      "slug": "san-augustine",
+      "mascot": "Wolves",
+      "identitySource": "https://www.saisd.us/apps/pages/index.jsp?pREC_ID=1989236&type=d&uREC_ID=230539",
+      "watch": "https://www.saisd.us/apps/pages/index.jsp?pREC_ID=1989236&type=d&uREC_ID=230539",
+      "held": false
+    },
+    {
+      "slug": "san-benito",
+      "mascot": "Greyhounds",
+      "identitySource": "https://www.sbcisd.net/p/~board/district-news/post/2026-2027-football-schedule",
+      "watch": "https://sbhs.sbcisd.net/athletics/athletic-department",
+      "held": false
+    }
+  ]
+}
