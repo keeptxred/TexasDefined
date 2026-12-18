@@ -20,9 +20,22 @@ const headers = {
   "X-GitHub-Api-Version": "2022-11-28",
 };
 async function github(path) {
-  const response = await fetch(origin + path, { headers, signal: AbortSignal.timeout(25000) });
-  if (!response.ok) throw new Error("GitHub " + path + " HTTP " + response.status + ": " + (await response.text()).slice(0, 300));
-  return response.json();
+  // Retry transient gateway responses on read-only GitHub metadata, never
+  // auth/rate-limit errors or a returned failed protected deployment state.
+  const signal = AbortSignal.timeout(25000);
+  const gatewayStatuses = new Set([502, 503, 504]);
+  for (let attempt = 0; ; attempt++) {
+    signal.throwIfAborted();
+    const response = await fetch(origin + path, { headers, signal });
+    if (response.ok) return response.json();
+    if (!gatewayStatuses.has(response.status) || attempt === 2) {
+      throw new Error("GitHub " + path + " HTTP " + response.status + ": " + (await response.text()).slice(0, 300));
+    }
+    // Cancel rather than wait on a transient response body before trying again.
+    await response.body?.cancel();
+    console.warn("Transient GitHub GET HTTP " + response.status + " for " + path + "; retry " + (attempt + 1) + "/2.");
+    await new Promise(resolve => setTimeout(resolve, 1000 * (attempt + 1)));
+  }
 }
 let last = "missing";
 let previousMain = "";
