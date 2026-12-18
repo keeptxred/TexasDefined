@@ -2471,7 +2471,7 @@ export const LAKE_AUTHORITY_RESEARCH_WAVE1: Record<string, LakeAuthorityResearch
     "regulations": [
       {
         "label": "Alan Henry special bass rules",
-        "text": "TPWD's Alan Henry waterbody regulations identify local bass-size restrictions rather than allowing an angler to assume the statewide 14-inch largemouth minimum. Check the actual current reservoir schedule before harvesting largemouth or the stocked Alabama bass population (distinct from spotted bass in the TPWD fisheries survey); fish identification changes which limits apply.",
+        "text": "Checked December 18, 2026: TPWD lists a daily limit of five black bass total across species at Alan Henry Reservoir. Largemouth bass have no minimum length, but only two under 18 inches may be kept per day. Alabama, Guadalupe and spotted bass have no minimum length. Smallmouth bass, if present, have a 14-inch minimum. Check the linked TPWD rules before keeping fish; consumption advice is separate.",
         "sourceUrl": "https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=0006"
       },
       {
