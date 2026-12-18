@@ -412,5 +412,58 @@
       "countySource": "https://services1.arcgis.com/Ua5sjt3LWTPigjyD/ArcGIS/rest/services/Public_School_Locations_Current/FeatureServer/0/query?where=NCESSCH%3D%27484428005059%27&outFields=*&outSR=4326&f=json"
     }
   ],
-  "promotable": false
+  "promotable": false,
+  "secondFiveEvidence": [
+    {
+      "slug": "wall",
+      "campusId": "484441005069",
+      "county": "tom-green",
+      "address": "8065 Loop 570, Wall, TX 76957",
+      "mascot": "Hawks",
+      "identitySource": "https://www.wallisd.net/live_feeds/14006927/",
+      "watch": "https://www.wallisd.net/live-feed",
+      "countySource": "https://services1.arcgis.com/Ua5sjt3LWTPigjyD/ArcGIS/rest/services/Public_School_Locations_Current/FeatureServer/0/query?where=NCESSCH%3D%27484441005069%27&outFields=*&outSR=4326&f=json"
+    },
+    {
+      "slug": "waller",
+      "campusId": "484443005073",
+      "county": "harris",
+      "address": "31213 Waller Spring Creek Rd, Waller, TX 77484",
+      "mascot": "Bulldogs",
+      "identitySource": "https://whs.wallerisd.net/",
+      "watch": "https://www.wallerisd.net/departments/athletics-home/schedules",
+      "countySource": "https://services1.arcgis.com/Ua5sjt3LWTPigjyD/ArcGIS/rest/services/Public_School_Locations_Current/FeatureServer/0/query?where=NCESSCH%3D%27484443005073%27&outFields=*&outSR=4326&f=json"
+    },
+    {
+      "slug": "wallis-brazos",
+      "campusId": "484447005075",
+      "county": "austin",
+      "address": "16621 Highway 36 South, Wallis, TX 77485",
+      "mascot": "Cougars",
+      "identitySource": "https://www.brazosisd.net/upload/common/02%20Sports%20Schedules%202025-2026/2025%20Football%20Schedule.pdf#page=1",
+      "watch": "https://www.brazosisd.net/page/athletic.department",
+      "countySource": "https://services1.arcgis.com/Ua5sjt3LWTPigjyD/ArcGIS/rest/services/Public_School_Locations_Current/FeatureServer/0/query?where=NCESSCH%3D%27484447005075%27&outFields=*&outSR=4326&f=json"
+    },
+    {
+      "slug": "walnut-springs",
+      "campusId": "484452012079",
+      "county": "bosque",
+      "address": "184 Avenue A, Walnut Springs, TX 76690",
+      "mascot": "Hornets",
+      "identitySource": "https://www.walnutspringsisd.net/about",
+      "watch": "https://www.walnutspringsisd.net/athletics-1",
+      "countySource": "https://services1.arcgis.com/Ua5sjt3LWTPigjyD/ArcGIS/rest/services/Public_School_Locations_Current/FeatureServer/0/query?where=NCESSCH%3D%27484452012079%27&outFields=*&outSR=4326&f=json"
+    },
+    {
+      "slug": "warren",
+      "campusId": "484458005084",
+      "county": "tyler",
+      "address": "405 FM 3290 South, Warren, TX 77664",
+      "mascot": "Warriors",
+      "identitySource": "https://www.warrenisd.net/live-feed?page_no=3",
+      "watch": "https://www.warrenisd.net/documents/departments/athletics/athletics-sport-schedules/21593499",
+      "countySource": "https://services1.arcgis.com/Ua5sjt3LWTPigjyD/ArcGIS/rest/services/Public_School_Locations_Current/FeatureServer/0/query?where=NCESSCH%3D%27484458005084%27&outFields=*&outSR=4326&f=json"
+    }
+  ],
+  "preparedCount": 10
 }
