@@ -139,7 +139,7 @@ for (const marker of [
 ]) if (!authorityExpansion.includes(marker)) failures.push(`Live historic destination authority must not be blocked by a non-historic category: ${marker}`);
 // The legacy public historic route must not redirect through the non-primary
 // destination import before arriving at the established short canonical.
-const washingtonLegacyRoute = readFileSync("src/routes/historic-site.washington-on-the-brazos-state-historic-site.tsx", "utf8");
+const washingtonLegacyRoute = fs.readFileSync("src/routes/historic-site.washington-on-the-brazos-state-historic-site.tsx", "utf8");
 if (!washingtonLegacyRoute.includes('/destination/washington-on-the-brazos${location.searchStr || ""}') ||
     !washingtonLegacyRoute.includes('statusCode: 301') ||
     washingtonLegacyRoute.includes('/destination/washington-on-the-brazos-state-historic-site')) {
