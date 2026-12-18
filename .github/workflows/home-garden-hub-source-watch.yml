@@ -1,0 +1,38 @@
+name: Home and Garden hub source review
+on:
+  schedule:
+    - cron: '35 14 * * 3'
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+concurrency:
+  group: home-garden-hub-source-review
+  cancel-in-progress: false
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check bounded source reachability and factual review age
+        id: audit
+        continue-on-error: true
+        run: node --experimental-strip-types scripts/data/validate-home-garden-hub.mjs --watch
+      - name: Record one actionable editorial review issue
+        if: steps.audit.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          title='[source-review] Home & Garden hub source or quarterly factual review needed'
+          if gh issue list --repo "$GITHUB_REPOSITORY" --state open --search 'Home & Garden hub source or quarterly factual review needed in:title' --limit 25 --json title --jq '.[].title' | grep -Fxq "$title"; then
+            exit 0
+          fi
+          gh issue create --repo "$GITHUB_REPOSITORY" --title "$title" --body "Review /home-garden primary-source statements and actual source availability using $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID. Check claims against original sources; do not restamp dates after a transport-only 200 or mark linked articles reviewed. Checkpoint #8252."
+      - name: Surface unresolved source review
+        if: steps.audit.outcome == 'failure'
+        run: exit 1

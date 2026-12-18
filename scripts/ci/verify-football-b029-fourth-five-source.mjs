@@ -1,0 +1,38 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {isBatch029Assigned,batch029AssignmentView,certifiedBatch028} from './football-b028-source-state.mjs';
+import {validateLedger} from '../data/check-football-authority-official-sources.mjs';
+const read=p=>readFileSync(new URL('../../'+p,import.meta.url),'utf8');
+const reg=batch029AssignmentView(JSON.parse(read('docs/football-authority/REGISTRY.json')));
+assert.ok(isBatch029Assigned(reg)&&certifiedBatch028(reg));
+const dir='src/data/high-school-football/';
+const raw=read(dir+'program-editorial-b029-fourth-five.ts');
+const profiles=JSON.parse(raw.slice(raw.indexOf('= {')+2,raw.indexOf('\n};')+2));
+const edge=read(dir+'batch029-fourth-five-county-edges.ts');
+const edges=JSON.parse(edge.slice(edge.indexOf('= [')+2,edge.indexOf(' as const;')));
+assert.deepEqual(Object.keys(profiles),reg.batch.slugs.slice(15,20));
+assert.deepEqual(edges.map(x=>x.slug),Object.keys(profiles));
+assert.deepEqual(edges.map(x=>x.county),['zavala','wilson','hidalgo','fannin','travis']);
+const watch=JSON.parse(read('docs/football-authority/official-source-watch.json'));
+validateLedger(watch,reg,'2026-12-17');
+const ps=[], qs=[];
+for(const p of Object.values(profiles)){
+ assert.equal(p.overview.length,5);assert.equal(p.faq.length,6);assert.ok(p.overview.join(' ').split(/\s+/).length>=225);
+ assert.equal(p.milestones.length,3);assert.ok(p.milestones.every(m=>m.sourceUrl.startsWith('https://')));
+ assert.equal(watch.sources.filter(x=>x.slug===p.slug).length,1);
+ assert.equal(watch.sources.find(x=>x.slug===p.slug).url,p.schedule.sourceUrl);
+ assert.ok(!p.season&&!p.photo&&!p.coach);
+ ps.push(...p.overview);qs.push(...p.faq.map(f=>f.question));
+ assert.ok(read('docs/football-authority/schools/'+p.slug+'.md').includes('NOT production certified'));
+}
+assert.equal(new Set(ps).size,25);assert.equal(new Set(qs).size,30);
+assert.ok(!profiles['la-pryor'].venue&&!profiles['la-villa'].venue&&!profiles['la-villa'].campus);
+assert.match(profiles['la-vernia'].venue.address,/221 San Antonio/);
+assert.match(profiles['ladonia-fannindel'].venue.address,/661 Mill/);
+assert.match(profiles['lago-vista'].overview[1],/District 14.*District 13/);
+assert.ok(Object.values(profiles).every(p=>p.seo.title.length+' | Texas Defined'.length<=68));
+const srv=read(dir+'football-program-profile.server.ts');
+for(const v of ['canonicalSlug','legacy.featured.slug'])assert.ok(srv.includes('getBatch029FourthFiveEditorial('+v+')'));
+assert.ok(read('src/routes/$kind.$slug.lazy.tsx').includes('BATCH029_FOURTH_FIVE_COUNTY_EDGES.filter'));
+assert.ok(read('src/routes/texas-high-school-football-teams_.$slug.lazy.tsx').includes('BATCH029_FOURTH_FIVE_COUNTY_EDGES.map'));
+console.log('PASS Batch029 fourth five (source only): independent profiles, history boundaries, county reciprocals, source watches and preserved Batch028 certificate.');

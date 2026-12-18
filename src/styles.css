@@ -1,5 +1,9 @@
 @import "tailwindcss" source(none);
 @source "../src";
+/* Batch033 data contains source URLs and editorial prose, not utility class names.
+   Keep the route components and shared presentation in the normal scan. */
+@source not "./data/high-school-football/batch033-*.ts";
+@source not "./data/high-school-football/program-editorial-b033-*-five.ts";
 /* Network-only utilities are delivered by route-split stylesheet. */
 @source not "./routes/network.*.lazy.tsx";
 @source not "./routes/business.dashboard.lazy.tsx";

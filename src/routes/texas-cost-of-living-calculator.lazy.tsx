@@ -1,9 +1,10 @@
+import { MovingBudgetEvidence } from '@/components/calculators/MovingBudgetEvidence';
 import { createLazyFileRoute, Link } from '@tanstack/react-router';
 import { CalculatorPage } from '@/components/calculators/CalculatorPage';
 import { CostOfLivingCalculator } from '@/components/calculators/TexasPlanningCalculators';
 import { LOCAL_COST_OF_LIVING_PROFILES } from '@/data/local-cost-of-living';
 
-const description = 'Compare a current household budget with a possible Texas destination using adjustable housing, transportation, food, utilities and other cost assumptions rather than relying on one statewide average.';
+const description = 'Compare current monthly spending with a Texas destination using adjustable comparable cost indexes, then build a detailed address-specific budget with local category planners.';
 
 const faqs = [
   { question: 'What does a Texas cost-of-living calculator compare?', answer: 'It compares selected household spending categories under different assumptions. The result is most useful as a scenario for a move or job decision rather than an exact prediction of what a particular household will spend.' },
@@ -18,6 +19,7 @@ export const Route = createLazyFileRoute('/texas-cost-of-living-calculator')({ c
 function TexasCostOfLivingCalculatorPage() {
   return <CalculatorPage eyebrow="Texas moving and household budget" title="Texas cost of living calculator" description={description}>
     <CostOfLivingCalculator />
+      <MovingBudgetEvidence topic="cost" />
     <section className="mt-14 border-t border-border pt-10" aria-labelledby="local-cost-living-heading">
       <p className="eyebrow text-primary">Local household planning</p>
       <h2 id="local-cost-living-heading" className="mt-3 font-display text-3xl">Build a city budget around your household costs</h2>

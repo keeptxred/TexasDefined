@@ -1,0 +1,53 @@
+{
+  "productionVerified": false,
+  "items": [
+    {
+      "slug": "laredo-johnson",
+      "year": "2001",
+      "text": "LBJ opened as the fourth United ISD high school and serves south Laredo; the separate ninth-grade site is not the varsity program or visitor venue.",
+      "source": "https://lbj.uisd.net/"
+    },
+    {
+      "slug": "laredo-united",
+      "year": "1963 / 2009",
+      "text": "The school identifies 1963 as its establishment and 2009 as the opening of its current main facility. Use these as separate campus milestones, not a documented football founding date.",
+      "source": "https://uhs.uisd.net/"
+    },
+    {
+      "slug": "laredo-united-south",
+      "year": "2017",
+      "text": "United ISD’s district history identifies a separate freshman campus opening in 2017. This is a school construction milestone, not a new football program or stadium.",
+      "source": "https://uisd.net/218599_2"
+    },
+    {
+      "slug": "laredo-alexander",
+      "year": "2018",
+      "text": "The district traces Alexander’s separate ninth-grade campus to the 2013 bond package’s third phase. Do not treat the freshman campus as the high school's physical reciprocal county or venue without independent grounds.",
+      "source": "https://uisd.net/218599_2"
+    },
+    {
+      "slug": "leander-glenn",
+      "year": "2016",
+      "text": "Leander ISD announced a Glenn campus dedication and separately notes the school's 2016 opening. Keep that distinct from establishing the varsity team's first kickoff.",
+      "source": "https://news.leanderisd.org/save-the-date-glenn-high-school-dedication/"
+    },
+    {
+      "slug": "lewisville",
+      "year": "1993",
+      "text": "The UIL’s dated bracket lists the Farmers as Class 5A Division II state champions. Use that period-specific class and do not import it into current 6A standings.",
+      "source": "https://www.uiltexas.org/historical-archives/athletics/archives/football/playoff_text/93at_bfb.html"
+    },
+    {
+      "slug": "lewisville",
+      "year": "1996",
+      "text": "The UIL’s contemporary archive lists another Lewisville title in 5A Division I, a separate division from the 1993 championship.",
+      "source": "https://www.uiltexas.org/historical-archives/athletics/archives/football/playoff_text/96at_bfb.html"
+    },
+    {
+      "slug": "levelland",
+      "year": "1996",
+      "text": "UIL’s historical bracket records Levelland meeting Canyon in bi-district play, useful dated postseason context without quoting a current score or inventing a rivalry.",
+      "source": "https://www.uiltexas.org/historical-archives/athletics/archives/football/playoff_text/96at_bfb.html"
+    }
+  ]
+}

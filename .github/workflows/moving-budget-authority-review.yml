@@ -1,0 +1,54 @@
+name: Monthly Texas moving and household budget source review
+
+on:
+  schedule:
+    - cron: '42 15 5 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: moving-budget-source-review
+  cancel-in-progress: false
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate the source contract
+        run: node --experimental-strip-types scripts/data/monitor-moving-budget-authority.mjs --self-test
+      - name: Check official source markers and manual-review deadline
+        id: audit
+        continue-on-error: true
+        run: node --experimental-strip-types scripts/data/monitor-moving-budget-authority.mjs
+      - name: Preserve source review results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: moving-budget-source-review
+          path: artifacts/moving-budget-source-review.json
+          if-no-files-found: warn
+          retention-days: 30
+      - name: Open a durable review task when evidence needs attention
+        if: steps.audit.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          title='[source-review] Texas moving and household budget evidence needs verification'
+          if gh issue list --repo "$GITHUB_REPOSITORY" --state open --limit 100 --json title --jq '.[].title' | grep -Fxq "$title"; then
+            echo 'Existing source-review issue is already open; no duplicate created.' >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          gh issue create --repo "$GITHUB_REPOSITORY" --title "$title" --body "Source accessibility, expected content, review date, or the salary model tax year needs manual review. Inspect the report in $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID. Verify claim wording, current source releases, calculator inputs and model accuracy before changing public copy. This workflow does not automatically modify source review dates or calculator assumptions."
+      - name: Report required review
+        if: steps.audit.outcome == 'failure'
+        run: exit 1

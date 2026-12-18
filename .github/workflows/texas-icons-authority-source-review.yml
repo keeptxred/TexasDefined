@@ -1,0 +1,30 @@
+name: Texas Icons authority source review
+on:
+  pull_request:
+    paths:
+      - "src/data/texas-icons-authority-*"
+      - "src/data/texas-icons.functions.ts"
+      - "src/data/texas-icons-types.ts"
+      - "src/routes/texas-icons_.$slug.tsx"
+      - "src/routes/sitemap-texas-icons*xml.ts"
+      - "scripts/data/validate-texas-icons-authority-20261217.mjs"
+      - ".github/workflows/texas-icons-authority-source-review.yml"
+  # Recurring 90-day source checks use the existing Supabase authority registry.
+  # Manual dispatch is available for a bounded supplemental editorial review.
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  authority:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate exact cohort source and route contract
+        run: node scripts/data/validate-texas-icons-authority-20261217.mjs
+      - name: Flag evidence link changes and editorial review due date
+        if: github.event_name != 'pull_request'
+        run: node scripts/data/validate-texas-icons-authority-20261217.mjs --watch

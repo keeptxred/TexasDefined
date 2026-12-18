@@ -1,0 +1,54 @@
+name: Football Batch032 source and intake
+on:
+  pull_request:
+    paths:
+      - 'scripts/ci/*b032*'
+      - 'docs/football-authority/preparation/BATCH032-*'
+      - '.github/workflows/verify-football-b032-assembly-source.yml'
+permissions:
+  contents: read
+jobs:
+  exact-source:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Detect exact completed Batch032 candidate
+        id: registry
+        run: |
+          state=$(jq -r '.batch.state' docs/football-authority/REGISTRY.json)
+          if [[ "$state" == ASSIGNED_BATCH_033 || "$state" == VERIFIED_BATCH_033_COMPLETE ]]; then
+            node --input-type=module -e "import fs from 'node:fs'; import {batch033PreAssignmentView} from './scripts/ci/football-b033-intake.mjs'; import {certifiedBatch032} from './scripts/ci/football-b032-preassignment.mjs'; const r=JSON.parse(fs.readFileSync('docs/football-authority/REGISTRY.json')); if(!certifiedBatch032(batch033PreAssignmentView(r)))process.exit(1);"
+            echo "completed=true" >> "$GITHUB_OUTPUT"
+          elif [ "$state" = VERIFIED_BATCH_032_COMPLETE ]; then
+            test "$(jq -r '.batch.technicalAcceptance.productionDeploymentGitSha' docs/football-authority/REGISTRY.json)" = "07edee1f4e0b3305f8ee5f53653e2194e7386c51"
+            echo "completed=true" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/checkout@v4
+        if: steps.registry.outputs.completed == 'true'
+        with:
+          ref: 07edee1f4e0b3305f8ee5f53653e2194e7386c51
+          path: accepted-source
+          persist-credentials: false
+      - name: Validate exact scoped candidate transition
+        if: steps.registry.outputs.completed == 'true'
+        run: |
+          if [ "$(jq -r '.batch.state' docs/football-authority/REGISTRY.json)" = VERIFIED_BATCH_032_COMPLETE ]; then
+            node --test scripts/ci/football-b032-graduation.test.mjs
+          elif [ "$(jq -r '.batch.state' docs/football-authority/REGISTRY.json)" = ASSIGNED_BATCH_033 ]; then
+            node --test scripts/ci/football-b033-intake.test.mjs
+          else
+            node --input-type=module -e "import fs from 'node:fs'; import {certifiedBatch033} from './scripts/ci/football-b033-intake.mjs'; if(!certifiedBatch033(JSON.parse(fs.readFileSync('docs/football-authority/REGISTRY.json'))))process.exit(1);"
+          fi
+      - name: Verify original accepted source or prospective assignment
+        env:
+          COMPLETE: ${{ steps.registry.outputs.completed }}
+        run: |
+          if [ "$COMPLETE" = true ]; then cd accepted-source; fi
+          node scripts/ci/verify-football-b032-identity.mjs --require-ready
+          node scripts/ci/verify-football-b032-preparation.mjs
+          node scripts/ci/verify-football-b032-assembly-source.mjs
+          node scripts/data/validate-high-school-football-platform.mjs
+          node scripts/ci/verify-football-b032-production.mjs --check-bootstrap

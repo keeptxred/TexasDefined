@@ -10,7 +10,7 @@ type Place = { name: string; slug: string; county?: string; region?: string };
 
 const CONFIG = {
   school: ['Find the school district that serves an address', 'Start with local context, then verify the exact address with the Texas Education Agency.'],
-  utilities: ['Find utilities for a Texas address', 'Establish local context, then use official PUCT address tools for exact electric, water and sewer service territories.'],
+  utilities: ['Find utilities for a Texas address', 'Find local context, then use official state maps and contact the utility serving the exact electric, water or sewer service address. Retail electric choice is a separate question.'],
   voter: ['Find your Texas voter-registration path', 'Find county context, then use the Texas Secretary of State tools for official registration status and requirements.'],
   homestead: ['Find where to file a Texas homestead exemption', 'Find the county where the home is located, then use the local appraisal district for official filing instructions.'],
   'property-tax': ['Find your Texas property-tax offices', 'Find county context for appraisal-district, property-search and tax-office research.'],
@@ -19,7 +19,7 @@ const CONFIG = {
 
 const OFFICIAL = {
   school: ['TEA district locator', 'https://tea2.tea.texas.gov/families-and-students/school-district-locator/school-district-locator'],
-  utilities: ['PUCT utility lookup', 'https://www.puc.texas.gov/WaterSearch/SearchAddress/Find'],
+  utilities: ['PUCT water and sewer address lookup', 'https://www.puc.texas.gov/WaterSearch/SearchAddress/Find'],
   voter: ['Texas voter portal', 'https://teamrv-mvp.sos.texas.gov/MVP/mvp.do'],
   homestead: ['Texas property-tax exemptions', 'https://comptroller.texas.gov/taxes/property-tax/exemptions/'],
   'property-tax': ['Texas county property-tax directory', 'https://comptroller.texas.gov/taxes/property-tax/county-directory/'],
@@ -138,10 +138,39 @@ export function RelocationServiceFinder({ kind }: { kind: RelocationFinderKind }
         </div>
       </section>
 
+      {kind === 'utilities' ? <section className="grid gap-8 border-b border-border py-10 lg:grid-cols-[15rem_1fr]" aria-labelledby="utility-paths">
+        <div><p className="eyebrow text-primary">Reviewed December 17, 2026</p><h2 id="utility-paths" className="mt-2 font-display text-3xl">Choose the utility you need</h2></div>
+        <div className="space-y-5 text-sm leading-7 text-muted-foreground">
+          <p>Find the electric delivery utility first. It operates the local wires; where retail choice exists, a separate retail electricity provider sells the plan. Water and sewer may be served by different providers. A city or ZIP match alone cannot identify any of these providers.</p>
+          <div className="overflow-x-auto border border-border">
+            <table className="w-full text-left text-sm" style={{ minWidth: "34rem" }}>
+              <caption className="px-4 py-3 text-left text-xs font-semibold">Official Texas service-area resources</caption>
+              <thead className="border-y border-border bg-muted/40"><tr><th scope="col" className="px-4 py-3">Need</th><th scope="col" className="px-4 py-3">Start with</th><th scope="col" className="px-4 py-3">Confirm</th></tr></thead>
+              <tbody className="divide-y divide-border">
+                <tr><th scope="row" className="px-4 py-3">Water or sewer provider</th><td className="px-4 py-3"><a className="font-semibold underline underline-offset-4" href="https://www.puc.texas.gov/WaterSearch/SearchAddress/Find" target="_blank" rel="noreferrer noopener">PUCT water and sewer lookup</a></td><td className="px-4 py-3">Contact provider for address-specific connections, deposit and availability.</td></tr>
+                <tr><th scope="row" className="px-4 py-3">Electric delivery territory</th><td className="px-4 py-3"><a className="font-semibold underline underline-offset-4" href="https://gis.puc.texas.gov/" target="_blank" rel="noreferrer noopener">PUCT service-area maps</a></td><td className="px-4 py-3">Electric viewer is a general guide; verify with utility and official commission maps where needed.</td></tr>
+                <tr><th scope="row" className="px-4 py-3">Retail electricity plan choice</th><td className="px-4 py-3"><a className="font-semibold underline underline-offset-4" href="https://powertochoose.org/" target="_blank" rel="noreferrer noopener">Power to Choose</a></td><td className="px-4 py-3">Confirm address eligibility, contract length and plan terms before enrollment.</td></tr>
+                <tr><th scope="row" className="px-4 py-3">Municipal or cooperative electric service</th><td className="px-4 py-3"><a className="font-semibold underline underline-offset-4" href="https://opuc.texas.gov/consumer-advice-on-electric-bills-rate-plans/" target="_blank" rel="noreferrer noopener">Texas OPUC consumer guidance</a></td><td className="px-4 py-3">Contact the serving utility directly about rates and participation in retail choice.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h3 className="font-display text-2xl text-foreground">Before signing a lease or closing on a home</h3>
+          <ol className="list-decimal pl-6 space-y-2">
+            <li>Use the exact service address, including unit number, in the official lookup; use TexasDefined only for the city or county context.</li>
+            <li>Verify the electric delivery utility and whether the address is eligible for retail electricity choice.</li>
+            <li>Verify the water and sewer providers separately, and ask the provider whether the property is already connected.</li>
+            <li>Ask about start date, deposits, connection charges, required documents and whether an existing balance or meter issue must be resolved.</li>
+          </ol>
+          <p>Example: two homes with the same city mailing address might fall on different sides of a certified water service-area boundary or have different electric service arrangements. A pending service-area application is not an approved connection. The map helps identify who to call; only the providers can confirm service at the address.</p>
+          <h3 className="font-display text-2xl text-foreground">Can TexasDefined identify my exact utility provider?</h3>
+          <p>No. Our local search does not geocode or resolve a street address to a utility company. Use the official sources and confirm service directly. TexasDefined does not submit your saved address to those sites.</p>
+        </div>
+      </section> : null}
+
       <section className="grid gap-8 border-b border-border py-10 lg:grid-cols-[15rem_1fr]">
         <div><p className="eyebrow text-primary">Source of record</p><h2 className="mt-2 font-display text-3xl">Verify the exact address</h2></div>
         <div>
-          <p className="max-w-3xl text-sm leading-7 text-muted-foreground">Texas cities, counties, ZIP codes, school districts, appraisal districts and utility territories are different geographies. TexasDefined organizes the research; the responsible agency remains the source of record.</p>
+          <p className="max-w-3xl text-sm leading-7 text-muted-foreground">{kind === 'utilities' ? 'The utility lookup below is for water and sewer only. For electricity, use the separate sources above and confirm service with the relevant provider.' : 'Texas cities, counties, ZIP codes, school districts, appraisal districts and utility territories are different geographies. TexasDefined organizes the research; the responsible agency remains the source of record.'}</p>
           <a href={url} target="_blank" rel="noreferrer noopener" className="mt-5 inline-flex items-center border border-foreground px-4 py-2 text-sm font-semibold">{label} ↗</a>
         </div>
       </section>

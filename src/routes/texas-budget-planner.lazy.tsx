@@ -1,3 +1,4 @@
+import { MovingBudgetEvidence } from '@/components/calculators/MovingBudgetEvidence';
 import { createLazyFileRoute, Link } from '@tanstack/react-router';
 import { CalculatorPage } from '@/components/calculators/CalculatorPage';
 import { BudgetCalculator } from '@/components/calculators/TexasBudgetPlanner';
@@ -29,6 +30,7 @@ function TexasBudgetPlannerPage() {
       })),
     }) }} />
     <BudgetCalculator />
+      <MovingBudgetEvidence topic="budget" />
     <section className="mt-14 border-t border-border pt-10" aria-labelledby="budget-structure-heading"><p className="eyebrow text-primary">Make irregular costs monthly</p><h2 id="budget-structure-heading" className="mt-3 font-display text-3xl">A useful budget includes the bills that do not arrive every month</h2><div className="mt-5 max-w-3xl space-y-4 text-base leading-7 text-muted-foreground"><p>Start with take-home income and the recurring bills that are easy to see. Then add monthly reserves for predictable but irregular costs such as maintenance, insurance deductibles, vehicle expenses and seasonal utility swings.</p><p>The goal is not to force every household into one percentage formula. It is to make the full set of obligations visible enough that housing, transportation or debt decisions can be tested before they become fixed costs.</p></div></section>
     <section className="mt-12 border-t border-border pt-10" aria-labelledby="budget-links-heading"><p className="eyebrow text-primary">Fill in the biggest assumptions</p><h2 id="budget-links-heading" className="mt-3 font-display text-3xl">Use the other Texas tools to improve the budget inputs</h2><div className="mt-6 grid gap-4 md:grid-cols-3">
       <Link to="/texas-salary-calculator" className="border border-border p-5 hover:border-primary"><strong className="font-display text-xl">Take-home pay</strong><span className="mt-2 block text-sm leading-6 text-muted-foreground">Estimate paycheck income before building the monthly spending plan.</span></Link>

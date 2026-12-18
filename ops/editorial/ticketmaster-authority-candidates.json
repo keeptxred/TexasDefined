@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-16T20:19:58.575Z",
+  "fetchedAt": "2026-12-17T17:14:47.923Z",
   "candidates": [
     {
       "name": "Behind the Chutes Tour Experience San Antonio Stock Show & Rodeo",
@@ -343,13 +343,15 @@
         "2027-03-10",
         "2027-03-11",
         "2027-03-12",
-        "2027-03-13"
+        "2027-03-13",
+        "2027-03-16"
       ],
       "venues": [
         "Reliant Stadium"
       ],
       "ticketmasterIds": [
         "Z7r9jZ1AAZJj0",
+        "Z7r9jZ1AAZJjE",
         "Z7r9jZ1AAZJjM",
         "Z7r9jZ1AAZJjP",
         "Z7r9jZ1AAZJjV",
@@ -360,6 +362,7 @@
       ],
       "officialTicketUrls": [
         "https://www.ticketmaster.com/event/Z7r9jZ1AAZJj0",
+        "https://www.ticketmaster.com/event/Z7r9jZ1AAZJjE",
         "https://www.ticketmaster.com/event/Z7r9jZ1AAZJjM",
         "https://www.ticketmaster.com/event/Z7r9jZ1AAZJjP",
         "https://www.ticketmaster.com/event/Z7r9jZ1AAZJjV",
@@ -1309,7 +1312,6 @@
       "name": "South Pole Illuminated Festival  - McAllen Convention Center",
       "city": "McAllen",
       "dates": [
-        "2026-12-16",
         "2026-12-17",
         "2026-12-18",
         "2026-12-19",
@@ -1322,11 +1324,9 @@
         "G5dIZ_piaSFZT",
         "G5dIZ_piaUIvX",
         "G5dIZ_piaVFvq",
-        "G5dIZ_piagbvc",
-        "G5dIZ_piaszZi"
+        "G5dIZ_piagbvc"
       ],
       "officialTicketUrls": [
-        "https://www.ticketmaster.com/south-pole-illuminated-festival-2026-mcallen-mcallen-texas-12-16-2026/event/3A00656B09C7802C",
         "https://www.ticketmaster.com/south-pole-illuminated-festival-2026-mcallen-mcallen-texas-12-17-2026/event/3A00656B09CC803F",
         "https://www.ticketmaster.com/south-pole-illuminated-festival-2026-mcallen-mcallen-texas-12-18-2026/event/3A00656B09D0805D",
         "https://www.ticketmaster.com/south-pole-illuminated-festival-2026-mcallen-mcallen-texas-12-19-2026/event/3A00656B09D5806D",

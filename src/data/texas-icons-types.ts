@@ -19,9 +19,20 @@ export type TexasIconRosterEntry = {
   canonicalPath?: string;
 };
 
+export type TexasIconAuthorityContext = {
+  seoTitle: string;
+  description: string;
+  heading: string;
+  notes: readonly { body: string; source: { label: string; url: string } }[];
+  question: { question: string; answer: string; sources: readonly string[] };
+  relatedLinks: readonly { href: string; label: string; description: string }[];
+  reviewedAt: string;
+};
+
 export type TexasIconNarrativeProfile = {
   slug: string;
   seoTitle?: string;
+  authorityContext?: TexasIconAuthorityContext;
   dek: string;
   overview: readonly string[];
   definingWorks: readonly string[];

@@ -30,10 +30,12 @@ export const Route = createFileRoute("/sitemap-texas-icons.xml")({
           { loadTexasIconsServer },
           { applyTexasIconEditorialHoldSummary },
           { applyTexasIconRosterCorrection },
+          { texasIconAuthorityLastmod },
         ] = await Promise.all([
           import("@/data/texas-icons.server"),
           import("@/data/texas-icons-editorial-holds.server"),
           import("@/data/texas-icons-roster-corrections.server"),
+          import("@/data/texas-icons-authority-20261217.server"),
         ]);
 
         const data = await loadTexasIconsServer();
@@ -55,7 +57,7 @@ export const Route = createFileRoute("/sitemap-texas-icons.xml")({
 
         const entries = paths
           .map((path) => {
-            const lastmod = CASS_MUSIC_ICON_LASTMOD_BY_PATH[path];
+            const lastmod = texasIconAuthorityLastmod(path) ?? CASS_MUSIC_ICON_LASTMOD_BY_PATH[path];
             return `  <url>\n    <loc>${escapeXml(`${BASE_URL}${path}`)}</loc>${lastmod ? `\n    <lastmod>${lastmod}</lastmod>` : ""}\n  </url>`;
           })
           .join("\n");

@@ -66,7 +66,9 @@ function assertTexasDataContents(path, body) {
  */
 function assertCorporateEventContents(html, type) {
   const required = [
-    'Plan a company event worth leaving the office for.',
+    'Texas corporate events and team-building venues',
+    'How do you compare corporate event venues in Texas?',
+    'Illustrative budget comparison (not venue prices)',
     'Corporate events in Texas cities',
     'A practical guide to corporate event types',
     'Houston corporate events',

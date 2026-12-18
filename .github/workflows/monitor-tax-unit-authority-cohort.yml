@@ -1,0 +1,36 @@
+name: Review local property-tax authority sources
+
+on:
+  schedule:
+    - cron: '23 15 1 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tax-unit-authority-source-review
+  cancel-in-progress: false
+
+jobs:
+  check-adopted-rates:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - name: Ensure PDF text extraction available
+        run: command -v pdftotext || (sudo apt-get update && sudo apt-get install -y poppler-utils)
+      - name: Validate source dossier contract
+        run: node scripts/data/validate-tax-unit-authority-cohort.mjs
+      - name: Review dated adopted-rate source rows
+        shell: bash
+        run: |
+          set -o pipefail
+          python3 scripts/data/monitor-tax-unit-authority-cohort.py 2>&1 | tee tax-unit-source-review.log
+      - name: Preserve proof and failures for editorial review
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: tax-unit-source-review
+          path: tax-unit-source-review.log
+          if-no-files-found: warn
