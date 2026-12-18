@@ -1,0 +1,35 @@
+{
+  "status": "SOURCE_PREP_ONLY",
+  "records": [
+    {
+      "slug": "post",
+      "mascot": "Antelopes",
+      "identitySource": "https://www.postisd.net/140575_2",
+      "watch": "https://www.postisd.net/121793_3"
+    },
+    {
+      "slug": "poteet",
+      "mascot": "Aggies",
+      "identitySource": "https://www.poteetisd.org/about/superintendent",
+      "watch": "https://www.poteetisd.org/departments/athletics/football"
+    },
+    {
+      "slug": "poth",
+      "mascot": "Pirates",
+      "identitySource": "https://resources.finalsite.net/images/v1783626883/pothisdus/p0z63w9nkraqpw76qdt0/2026-2027PothFootballSchedules.pdf",
+      "watch": "https://www.pothisd.us/programs/athletics/athletics-schedules"
+    },
+    {
+      "slug": "pottsboro",
+      "mascot": "Cardinals",
+      "identitySource": "https://www.pottsboroisd.org/_files/ugd/689986_bcca78b538614a09ad45270adb223245.pdf#page=1",
+      "watch": "https://www.pottsboroisd.org/athletics"
+    },
+    {
+      "slug": "prairie-lea",
+      "mascot": "Indians",
+      "identitySource": "https://www.plisd.net/page/about-prairie-lea-isd/",
+      "watch": "https://www.plisd.net/events"
+    }
+  ]
+}
