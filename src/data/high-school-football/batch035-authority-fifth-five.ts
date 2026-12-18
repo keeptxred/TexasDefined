@@ -13,7 +13,7 @@ export const BATCH035_AUTHORITY_FIFTH_FIVE = {
       "The Bulldogs’ current football district number is 11. In the 2024–26 UIL six-man football sheet, Moran was in District 9. The change makes the year an essential part of identifying the right list of league opponents. Both documents are useful when read as records of their own realignment cycles.",
       "Moran ISD’s April 24, 2025 board agenda included discussion of student sports schedules for the following school year. That notice is a useful trail to dated school decisions, but an agenda item is not proof that the board adopted any particular game date. For a trip, look instead for a current event.",
       "The UIL’s profile of 2026 state finalist Strawn provides another check on the fall calendar: it lists Moran on October 30 in Strawn’s regular season. The team profile puts playoff rounds in a separate portion of its schedule, so this matchup does not imply that Moran was in a state playoff bracket.",
-      "Start with Moran ISD’s athletics section when finding a new game and work outward to a host-school listing if the reporting is thin. Use the correct year’s UIL six-man alignment for the district, and a game-specific notice for the kickoff. No alignment table can tell visiting fans where to enter."
+      "Start with Moran ISD’s athletics section when finding a new game and work outward to a host-school listing if the reporting is thin. Use the correct year’s UIL six-man alignment for the district, and a game-specific notice for the kickoff. No alignment table can tell visiting fans where to enter. The school’s 2019 varsity PDF establishes the Bulldogs label for that team; it is not evidence for this year’s opponents. On a mixed-year search result, go back to the athletics landing page before choosing an event."
     ],
     "faq": [
       {
@@ -69,7 +69,8 @@ export const BATCH035_AUTHORITY_FIFTH_FIVE = {
       "https://realignment.uiltexas.org/alignments/2024/1AD2FB2024.pdf",
       "https://www.moran.esc14.net/page/open/1873/0/Notice_of_School_Board_Meeting_4-24-2025.pdf",
       "https://www.uiltexas.org/football/state-team-mp/strawn-2026-2027-football",
-      "https://realignment.uiltexas.org/alignments/2026/1AD2FB2026.pdf"
+      "https://realignment.uiltexas.org/alignments/2026/1AD2FB2026.pdf",
+      "https://www.moran.esc14.net/page/open/1746/0/2019_Varsity_Football_Schedule.pdf#page=1"
     ],
     "association": "UIL",
     "classification": "1A",
@@ -96,7 +97,7 @@ export const BATCH035_AUTHORITY_FIFTH_FIVE = {
       "The Eagles moved from District 11 in UIL’s 2024–26 six-man alignment to District 13 for 2026–28. That does not make either document wrong. To re-create a previous fall, use that fall’s lineup; to decide whether a current matchup counts toward District 13, begin with the newer official placement.",
       "Morgan ISD published separate Eagles football schedules for 2026–27. For a specific example of why age level matters, the district’s homecoming notice listed junior high football away at Gholson on September 24 and high school football at home against Gholson the next day. The teams did not share the same host.",
       "The same September homecoming announcement also listed a parade, pep rally and dance on separate days. The football field’s appearance in the pep-rally listing described the event location, not another varsity kickoff. Compare the event label, day and opponent instead of treating every occurrence of football on the page as a game.",
-      "When an event poster and an older schedule disagree, look at which one came from Morgan ISD last, and check the opponent’s portal before an away drive. To compare standings, use UIL’s six-man conference and cycle, because the district school calendar may also carry athletics events unrelated to six-man football."
+      "When an event poster and an older schedule disagree, look at which one came from Morgan ISD last, and check the opponent’s portal before an away drive. To compare standings, use UIL’s six-man conference and cycle, because the district school calendar may also carry athletics events unrelated to six-man football. The school homepage establishes the Eagles identity. For game travel, use a dated football notice rather than the school homepage or a poster for an unrelated Eagles activity."
     ],
     "faq": [
       {
@@ -179,7 +180,7 @@ export const BATCH035_AUTHORITY_FIFTH_FIVE = {
       "Morton ISD documented an eleven-player football bi-district championship in November 2023. The school explained that it was the program’s first bi-district title in that format in more than a decade. The article describes that round, not a state championship, and gives a useful marker when comparing Morton’s different football eras.",
       "The current UIL placement is 2A Division II District 2 in eleven-player football. The alignment is the authority for that designation. A much older team history or a neighboring small school’s schedule may use a different format, so avoid treating old classifications as a permanent description of the Indians.",
       "A district feed archive identifies a Morton high school football team from 2020–21 and also invites people to a preseason Meet the Indians event. The pair illustrates a useful distinction: a recognition event or a team photo can establish how the school identified its program without supplying a contest location or a recorded result.",
-      "For a varsity game, match the opponent and date in the athletics scores or schedule view, then confirm any updated event information before traveling. A generic address at the bottom of the district feed identifies Morton Schools, not necessarily the field, parking area or gate that the particular host asks spectators to use."
+      "For a varsity game, match the opponent and date in the athletics scores or schedule view, then confirm any updated event information before traveling. A generic address at the bottom of the district feed identifies Morton Schools, not necessarily the field, parking area or gate that the particular host asks spectators to use. If a search surfaces Morton’s 2023 bi-district celebration, keep the round in the description. It identifies the Indians and the accomplishment, not a state final or a present kickoff."
     ],
     "faq": [
       {
@@ -261,7 +262,7 @@ export const BATCH035_AUTHORITY_FIFTH_FIVE = {
       "In the UIL’s 2026–28 cycle, Mount Calm belongs to 1A six-man Division II District 14. The previous cycle’s UIL sheet put the Panthers in District 12. Returning followers should use the new roster to decide which opponents were league games instead of extending the predecessor district’s matchups by assumption.",
       "The district’s October 2026 calendar identified Fannindel in a football senior-night entry and separately listed Bynum as an away football date. As with other small-school calendars, the opponent appears alongside events from other programs. Follow the dated varsity entry rather than using the calendar’s landing location for every contest.",
       "In the 2026 postseason Mount Calm met Strawn on December 4. The UIL’s broadcast guide identifies the round as the six-man semifinal, and the official Strawn state-team profile confirms the game in its playoff results. Those two records distinguish a late-round meeting from a regular-season District 14 game.",
-      "For a future Panthers game, use the athletics site to find the district calendar or boys athletics information. For a past playoff, select the correct season and six-man division before following the bracket. Neither the Panthers’ campus identification nor a playoff opponent’s name proves the home site or a spectator entrance."
+      "For a future Panthers game, use the athletics site to find the district calendar or boys athletics information. For a past playoff, select the correct season and six-man division before following the bracket. Neither the Panthers’ campus identification nor a playoff opponent’s name proves the home site or a spectator entrance. The district’s Panther logo and school identity are independent of the playoff venue. When following a semifinal, read the dated game listing for the actual host even if the school is identified correctly."
     ],
     "faq": [
       {
@@ -318,7 +319,8 @@ export const BATCH035_AUTHORITY_FIFTH_FIVE = {
       "https://www.mcisd1.org/calendar/~occur-id/216_2026-10-09T00%3A00%3A00Z_2026-10-09T01%3A00%3A00Z",
       "https://www.uiltexas.org/football/state-team-mp/strawn-2026-2027-football",
       "https://realignment.uiltexas.org/alignments/2026/1AD2FB2026.pdf",
-      "https://www.uiltexas.org/media/info/2026-football-broadcast-2a-6a-quarterfinals-1a-semifinals"
+      "https://www.uiltexas.org/media/info/2026-football-broadcast-2a-6a-quarterfinals-1a-semifinals",
+      "https://www.mcisd1.org/our-district/investing-in-mount-calm"
     ],
     "association": "UIL",
     "classification": "1A",
@@ -345,7 +347,7 @@ export const BATCH035_AUTHORITY_FIFTH_FIVE = {
       "In 2025 the Wildcats met Shiner in the state semifinal round. Shiner’s official UIL state-team sheet carries Mount Enterprise among its playoff opponents. That puts the Wildcats’ late season in the correct context without mistaking a semifinal appearance for a state final or treating an old opponent as a current district neighbor.",
       "The 2026–28 league document places Mount Enterprise in 2A Division II District 11. The district’s own athletics site links varsity and junior high positions separately, and its homepage has flagged updates to younger-team football dates. Check that the entry actually names varsity before replacing a date from the schedule you already have.",
       "Where an opponent carries a fuller event listing, compare both official school sources. Elysian Fields ISD called its September 18, 2026 varsity event an away game at Mt. Enterprise. That confirms which team was the host that night; it does not independently establish a spectator entrance or the venue for a later game.",
-      "If you came here to check a past Wildcats run, use the UIL team profile and bracket rather than pulling matchups from current district lists. When looking to attend, start from the district athletics page. A match can be listed under the opponent’s name or a level abbreviation, so open the event before choosing directions."
+      "If you came here to check a past Wildcats run, use the UIL team profile and bracket rather than pulling matchups from current district lists. When looking to attend, start from the district athletics page. A match can be listed under the opponent’s name or a level abbreviation, so open the event before choosing directions. Match the Wildcats label on the district site to Mount Enterprise and verify the sport on the dated athletics event. For a road game, the opponent’s official event may carry clearer site information than the school homepage."
     ],
     "faq": [
       {
@@ -400,7 +402,8 @@ export const BATCH035_AUTHORITY_FIFTH_FIVE = {
       "https://www.meisd.org/athletics.htm",
       "https://www.uiltexas.org/football/state-team-mp-archive/shiner-2025-2026-football",
       "https://realignment.uiltexas.org/alignments/2026/2AD2FB2026.pdf",
-      "https://www.efisd.net/event_view?calIDref=133448&eventDate=2026-09-18&event_id=1236330&feed_type=ss"
+      "https://www.efisd.net/event_view?calIDref=133448&eventDate=2026-09-18&event_id=1236330&feed_type=ss",
+      "https://meisd.org/"
     ],
     "association": "UIL",
     "classification": "2A",
