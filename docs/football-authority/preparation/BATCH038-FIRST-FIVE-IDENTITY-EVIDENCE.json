@@ -1,0 +1,35 @@
+{
+  "status": "SOURCE_PREP_ONLY",
+  "records": [
+    {
+      "slug": "northwest-nelson",
+      "mascot": "Bobcats",
+      "identitySource": "https://bnhs.nisdtx.org/our-school/about-us",
+      "watch": "https://bnhs.nisdtx.org/programs-activities/athletics"
+    },
+    {
+      "slug": "oakridge-arlington",
+      "mascot": "Owls",
+      "identitySource": "https://www.theoakridgeschool.org/news-and-media/academic-enews/2026-27-ashley-read-05-head-of-early-childhood/headofecc1016",
+      "watch": "https://www.theoakridgeschool.org/athletics"
+    },
+    {
+      "slug": "oakwood",
+      "mascot": "Panthers",
+      "identitySource": "https://www.oakwoodisd.net/live-feed?page_no=11",
+      "watch": "https://www.oakwoodisd.net/live-feed"
+    },
+    {
+      "slug": "odem",
+      "mascot": "Owls",
+      "identitySource": "https://ohs.oeisd.org/oeisdathletics",
+      "watch": "https://ohs.oeisd.org/oeisdathletics"
+    },
+    {
+      "slug": "odessa",
+      "mascot": "Bronchos",
+      "identitySource": "https://ohs.ectorcountyisd.org/our-school/about-us/about-ohs",
+      "watch": "https://ohs.ectorcountyisd.org/teams-organizations/athletics/boys-athletics/football"
+    }
+  ]
+}
