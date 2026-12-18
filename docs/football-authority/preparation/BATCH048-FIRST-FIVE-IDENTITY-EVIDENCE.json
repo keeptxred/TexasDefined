@@ -1,0 +1,40 @@
+{
+  "status": "SOURCE_PREP_ONLY",
+  "records": [
+    {
+      "slug": "st-joseph-victoria",
+      "mascot": "Flyers",
+      "identitySource": "https://www.stjflyers.com/athletics/?no_mobile=1",
+      "watch": "https://www.stjflyers.com/athletics/football.cfm",
+      "held": false
+    },
+    {
+      "slug": "stafford",
+      "mascot": "Spartans",
+      "identitySource": "https://shs.staffordmsd.org/become-a-spartan",
+      "watch": "https://www.staffordmsd.org/activities-athletics/teams/individual-team/~athletics-team-id/124",
+      "held": false
+    },
+    {
+      "slug": "stamford",
+      "mascot": "Bulldogs",
+      "identitySource": "https://shs.stamfordisd.net/",
+      "watch": "https://www.stamfordisd.net/apps/pages/index.jsp?pREC_ID=2682218&type=d&uREC_ID=4444084",
+      "held": false
+    },
+    {
+      "slug": "stanton",
+      "mascot": "Buffaloes",
+      "identitySource": "https://www.stanton.esc18.net/o/shs",
+      "watch": "https://www.stanton.esc18.net/o/shs/athletics/",
+      "held": false
+    },
+    {
+      "slug": "stephenville",
+      "mascot": "Yellow Jackets",
+      "identitySource": "https://www.staffordmsd.org/activities-athletics",
+      "watch": "https://svilleathletics.rankone.com/Website/Sports/Schedule/947149e7-5fe1-46ae-a5b9-744a66ac459a/3/a6555f5e-70d4-42de-ba60-d8f85bd04734",
+      "held": false
+    }
+  ]
+}
