@@ -90,7 +90,7 @@ export const riverRecreationGuideRecords = [
     "slug": "texas-comal-river-guide",
     "name": "Comal River",
     "title": "Comal River, New Braunfels: Tubing, Parks, Access, Rules & Visitor Guide",
-    "summary": "A practical New Braunfels Comal River guide distinguishing its short spring-fed municipal float corridor from the Guadalupe, with official access, local rules, conservation and nearby stays.",
+    "summary": "Plan a Comal River outing in New Braunfels: compare float access, parks and local rules on this spring-fed river, separate from the Guadalupe.",
     "hero": "https://upload.wikimedia.org/wikipedia/commons/b/ba/Comal_River_in_Landa_Park.jpg",
     "heroAlt": "Comal River flowing through Landa Park in New Braunfels, Texas",
     "region": "New Braunfels, Comal County",

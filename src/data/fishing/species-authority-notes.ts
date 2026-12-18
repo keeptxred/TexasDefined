@@ -121,6 +121,12 @@ export const FISH_AUTHORITY_SOURCES = {
     "label": "Texas historical fly-fishing records",
     "witness": "Longear"
   },
+  "comalWarmouth": {
+    "url": "https://tpwd.texas.gov/fishboat/fish/action/waterecords.php?WB_code=1115",
+    "label": "Comal River catch records",
+    "witness": "Sunfish, Warmouth",
+    "checkedAt": "2026-12-18"
+  },
   "cichlid": {
     "url": "https://tpwd.texas.gov/huntwild/wild/species/cichlid/",
     "label": "Rio Grande cichlid species account",
@@ -569,8 +575,12 @@ export const FISH_AUTHORITY_NOTES: Record<string,FishAuthorityNote> = {
   "warmouth": {
     "title": "Warmouth in Texas: Identification & Shallow Cover",
     "description": "Recognize warmouth by its eye streaks and broad mouth; compare it with green sunfish and bluegill.",
-    "guidance": "TPWD's historical fly-fishing records include a warmouth from the Comal River. Look for sheltered pockets with vegetation or wood, and work a small presentation slowly alongside cover. Unlike a bluegill, warmouth have a large mouth and conspicuous streaks radiating from the eye; compare with green sunfish before deciding which fish you caught.",
-    "source": "flyrecords",
+    "guidance": "A June 2017 fly-rod catch is documented in TPWD's Comal River records. It confirms a historical catch, not today's abundance or permission to cast from any riverbank. Look for sheltered pockets with vegetation or wood and work a small presentation slowly alongside cover. Compared with bluegill, warmouth have a broad mouth and dark lines radiating from the eye. If the mouth looks large but you see bright cheek streaks instead, use the green sunfish guide for a closer comparison.",
+    "source": "comalWarmouth",
+    "extraSources": [
+      "flyrecords"
+    ],
+    "editorialUpdatedAt": "2026-12-18",
     "related": [
       "green-sunfish",
       "bluegill",
