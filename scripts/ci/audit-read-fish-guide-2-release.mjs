@@ -16,11 +16,14 @@ function extract(html) {
   const clean = html.replace(/<!--[^]*?-->|<(script|style|template)\b[^>]*>[^]*?<\/\1>/gi, "");
   const tags = [...clean.matchAll(/<(?:link|meta)\b[^>]*>/gi)].map(m => m[0]);
   const main = clean.match(/<main\b[^>]*>([^]*?)<\/main>/i)?.[1] ?? "";
+  const narrative = main.replace(/<(nav|header|footer)\b[^>]*>[^]*?<\/\1>/gi, "");
   return {
     canonical: tags.filter(t => attribute(t, "rel") === "canonical").map(t => attribute(t, "href")),
     robots: tags.filter(t => attribute(t, "name")?.toLowerCase() === "robots").map(t => attribute(t, "content")),
+    crawlerRobots: tags.filter(t => /^(?:googlebot|bingbot)$/.test(attribute(t,"name")?.toLowerCase() ?? "")).map(t => attribute(t,"content")),
+    hasMainHeading: /<h1\b/i.test(main),
     h1: [...clean.matchAll(/<h1\b[^>]*>([^]*?)<\/h1>/gi)].map(m => decode(m[1].replace(/<[^>]*>/g,"").trim())),
-    contextual: [...main.matchAll(/<a\b[^>]*>/gi)].map(m => attribute(m[0],"href")).filter(Boolean),
+    contextual: [...narrative.matchAll(/<a\b[^>]*>/gi)].map(m => attribute(m[0],"href")).filter(Boolean),
   };
 }
 const deploymentEnvironment = "texasdefined-verified-worker";
@@ -63,7 +66,7 @@ export async function hostedIdentity(expected, read) {
   const action = await read("/actions/runs/"+run+"/attempts/"+attempt);
   if (action?.id!==Number(run) || action?.run_attempt!==Number(attempt) || action?.head_sha!==sourceSha ||
       action?.status!=="completed" || action?.conclusion!=="success" ||
-      !String(action?.path).startsWith(".github/workflows/deploy-production.yml"))
+      String(action?.path).split("@")[0]!==".github/workflows/deploy-production.yml")
     throw Error("Exact hosted protected workflow attempt did not succeed");
   return {origin:ORIGIN,sourceSha,workerVersion,runId:run,runAttempt:attempt,deploymentId:Number(deploymentId),
     acceptanceSource,provenance:"hosted-verified-worker-ledger"};
@@ -120,11 +123,14 @@ export async function audit({ ledger, identity, fetcher = fetch, hydrate }) {
         await response.body?.cancel(); continue;
       }
       const doc = extract(await response.text());
-      const indexable = doc.robots.length === 1 && /(?:^|[, ]+)index(?:$|[, ]+)/i.test(doc.robots[0] ?? "") && !/noindex/i.test(doc.robots[0] ?? "") && !/noindex/i.test(response.headers.get("x-robots-tag") ?? "");
-      const basic = response.status===200 && doc.canonical.length===1 && doc.canonical[0]===ORIGIN+item.path && doc.h1.length===1 && Boolean(doc.h1[0]) && indexable;
+      const robotsHeader = response.headers.get("x-robots-tag") ?? "";
+      const blocksIndex = value => /(?:^|[\s,:;])(?:noindex|none)(?=$|[\s,;])/i.test(value ?? "");
+      const indexable = doc.robots.length === 1 && /(?:^|[, ]+)index(?:$|[, ]+)/i.test(doc.robots[0] ?? "") && ![...doc.robots,...doc.crawlerRobots,robotsHeader].some(blocksIndex);
+      const contentType = response.headers.get("content-type") ?? "";
+      const basic = response.status===200 && /^text\/html(?:;|$)/i.test(contentType) && doc.hasMainHeading && doc.canonical.length===1 && doc.canonical[0]===ORIGIN+item.path && doc.h1.length===1 && Boolean(doc.h1[0]) && indexable;
       const contextual = new Set(doc.contextual.map(normalize));
       const outbound = Object.fromEntries(item.outbound.map(raw => [raw,contextual.has(normalize(raw)) ? "observed_in_main" : "not_observed_in_main"]));
-      result.set(item.path,{path:item.path,http:response.status,worker,canonical:doc.canonical,robots:doc.robots,h1:doc.h1,outcome:basic?"pass":"fail",outbound,contextual,a11yBrowser:{status:"not_run"}});
+      result.set(item.path,{path:item.path,http:response.status,worker,contentType,canonical:doc.canonical,robots:doc.robots,crawlerRobots:doc.crawlerRobots,robotsHeader,h1:doc.h1,outcome:basic?"pass":"fail",outbound,contextual,a11yBrowser:{status:"not_run"}});
     } catch (error) {
       stop = "request_or_response_error";
       result.set(item.path,{path:item.path,outcome:"guard_stopped",guard:stop,detail:String(error)});
@@ -184,10 +190,10 @@ export async function loopbackBrowser({ chromium, base, allowedPaths, executable
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const [, , receipt, key] = process.argv;
+  const [, , receipt] = process.argv;
   if (!receipt) throw Error("Usage: node audit-read-fish-guide-2-release.mjs EXPECTED_HOSTED_IDENTITY.json");
   const expected = JSON.parse(readFileSync(receipt,"utf8"));
-  const identity = key ? signedIdentity(expected,readFileSync(key,"utf8")) : await hostedIdentity(expected,githubReader(process.env.GITHUB_TOKEN));
+  const identity = await hostedIdentity(expected,githubReader(process.env.GITHUB_TOKEN));
   const ledger = JSON.parse(readFileSync(LEDGER,"utf8"));
   let browser;
   try {
