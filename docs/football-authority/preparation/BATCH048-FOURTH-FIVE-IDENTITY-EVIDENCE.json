@@ -1,0 +1,40 @@
+{
+  "status": "SOURCE_PREP_ONLY",
+  "records": [
+    {
+      "slug": "sweeny",
+      "mascot": "Bulldogs",
+      "identitySource": "https://hs.sweenyisd.org/our-school",
+      "watch": "https://www.sweenyisd.org/departments/athletics/football",
+      "held": false
+    },
+    {
+      "slug": "sweetwater",
+      "mascot": "Mustangs",
+      "identitySource": "https://www.sweetwaterisd.net/o/highschool/live-feed",
+      "watch": "https://www.sweetwaterisd.net/o/highschool/live-feed",
+      "held": false
+    },
+    {
+      "slug": "taft",
+      "mascot": "Greyhounds",
+      "identitySource": "https://www.taftisd.net/page/athletic-schedules",
+      "watch": "https://www.taftisd.net/page/athletic-schedules",
+      "held": false
+    },
+    {
+      "slug": "tahoka",
+      "mascot": "Bulldogs",
+      "identitySource": "https://www.tahokaisd.org/",
+      "watch": "https://www.tahokaisd.org/athletics",
+      "held": false
+    },
+    {
+      "slug": "tatum",
+      "mascot": "Eagles",
+      "identitySource": "https://www.tatumisd.org/",
+      "watch": "https://www.tatumisd.org/o/ths/events",
+      "held": false
+    }
+  ]
+}
