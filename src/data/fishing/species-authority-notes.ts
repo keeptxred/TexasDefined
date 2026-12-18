@@ -62,6 +62,18 @@ export const FISH_AUTHORITY_SOURCES = {
     "label": "Black crappie species account",
     "witness": "Black Crappie"
   },
+  "whiteCrappie": {
+    "url": "https://tpwd.texas.gov/huntwild/wild/species/wcp/",
+    "label": "White crappie species account",
+    "witness": "maximum of six spines",
+    "checkedAt": "2026-12-18"
+  },
+  "forkCrappieRules": {
+    "url": "https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=0433",
+    "label": "Lake Fork fishing regulations and winter crappie exception",
+    "witness": "all crappie caught must be retained",
+    "checkedAt": "2026-12-18"
+  },
   "whitebass": {
     "url": "https://tpwd.texas.gov/publications/pwdpubs/pwd_br_t3200_0022e/biology.phtml",
     "label": "Central Texas white bass biology",
@@ -246,31 +258,39 @@ export const FISH_AUTHORITY_NOTES: Record<string,FishAuthorityNote> = {
   },
   "crappie": {
     "title": "Texas Crappie Fishing: Black vs. White Crappie",
-    "description": "Compare black and white crappie and choose a depth, presentation and Texas fishing destination.",
-    "guidance": "Crappie is a group rather than one species. Start with brush piles or other fish-holding structure, then vary depth with a small jig or minnow until fish respond. Count dorsal spines and compare body markings if you need to distinguish white from black crappie; do not use a combined fishery listing as proof of either individual species. Black crappie usually have seven or eight dorsal spines, while white crappie usually have five or six. The general crappie fishing opportunity at a lake does not establish which of those species is currently present. Follow TPWD's combined crappie rules and any waterbody exceptions.",
+    "description": "Compare black and white crappie, find a starting depth and see why Lake Fork's winter harvest rule changes your trip.",
+    "guidance": "Use the front dorsal spines to tell them apart: black crappie usually have seven or eight; white crappie usually have five or six. Search brush with a jig or legal minnow, testing one depth at a time before moving. Check the lake rules before that first drop. Lake Fork is a useful planning example: from December 1 through February's final day, keep every crappie you catch until you reach the combined daily limit of 25, regardless of size. From March through November, the 10-inch minimum returns at Lake Fork. A combined crappie listing does not establish which individual species is present.",
     "source": "crappie",
     "related": [
       "black-crappie",
       "white-crappie"
     ],
-    "lakes": []
+    "lakes": [
+      "lake-fork"
+    ],
+    "extraSources": [
+      "whiteCrappie",
+      "forkCrappieRules"
+    ],
+    "editorialUpdatedAt": "2026-12-18"
   },
   "black-crappie": {
     "title": "Black Crappie in Texas: Identification & Brush Fishing",
-    "description": "Recognize black crappie and choose small jigs, cover and depth using its biology and Texas fishery evidence.",
-    "guidance": "TPWD describes black crappie as native to parts of central Texas and widely introduced. A first approach is to fish vertically beside brush, changing depth before changing lure color. Compare irregular dark markings and dorsal spines with white crappie. Clearer water can be a useful clue, but water clarity alone cannot identify an individual fish.",
+    "description": "Recognize black crappie by its dorsal spines and irregular blotches, then fish the edge of brush without guessing the depth.",
+    "guidance": "Look for seven or eight stiff spines at the front of the dorsal fin and irregular blotches rather than orderly bars. TPWD says black crappie are particularly abundant in clear, acidic East Texas waters, but clarity will not identify the fish in your hand. At submerged brush, lower a jig beside the outside edge rather than dropping it into the branches. Work down in steps; if you get a bite, return to that depth on the next drop. Switch to the two-species guide to compare a fish with ambiguous markings or review a harvest exception before you fish.",
     "source": "crappie",
     "related": [
       "white-crappie",
       "crappie"
     ],
-    "lakes": []
+    "lakes": [],
+    "editorialUpdatedAt": "2026-12-18"
   },
   "white-crappie": {
     "title": "White Crappie in Texas: Identification & Fishing Depth",
-    "description": "Compare white and black crappie markings, locate fish near structure and check current Texas rules.",
-    "guidance": "White crappie often show vertical bars rather than scattered dark flecks. When fishing cover, try a small jig or minnow at the upper edge first, then lower it in measured steps. Compare dorsal spines before calling a pale fish white crappie. TPWD's freshwater species index and combined crappie rules are useful cross-checks.",
-    "source": "freshwater",
+    "description": "Use dorsal spines and vertical bars to identify white crappie, including dark spring males, and make a measured search near cover.",
+    "guidance": "Check the spiny front portion of the dorsal fin: white crappie typically have five or six spines. The sides tend to show vertical bars, but TPWD notes that spawning males can darken at the throat in spring. Do not identify a dark fish by color alone. When fishing near cover, start with a small jig or legal minnow just over the cover. If you get no bites, lower the presentation in stages alongside it. Note the depth of the first bite before changing the bait. Check the combined crappie rules for that water rather than assuming the two species carry separate bags.",
+    "source": "whiteCrappie",
     "related": [
       "black-crappie",
       "crappie"
@@ -278,7 +298,8 @@ export const FISH_AUTHORITY_NOTES: Record<string,FishAuthorityNote> = {
     "lakes": [],
     "extraSources": [
       "limits"
-    ]
+    ],
+    "editorialUpdatedAt": "2026-12-18"
   },
   "catfish": {
     "title": "Texas Catfish Fishing: Blue, Channel & Flathead",

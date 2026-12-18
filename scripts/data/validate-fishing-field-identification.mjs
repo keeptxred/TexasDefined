@@ -104,6 +104,15 @@ assert.equal(new URL(sources.bowfinComparison.url).pathname, "/huntwild/wild/spe
 assert.match(notes.bowfin.guidance, /short anal fin/);
 assert.match(noteUi, /slug === "white-bass"[\s\S]*?href="\/fishing\/seasons#choose-month"/, "white bass must return readers to the monthly guide");
 assert.match(noteUi, /lake === "lake-lbj" \? "Lake LBJ"/, "Lake LBJ must retain its proper name in link text");
+assert.equal(notes["white-crappie"].source, "whiteCrappie", "White crappie needs its species-level TPWD reference");
+assert.equal(new URL(sources.whiteCrappie.url).pathname, "/huntwild/wild/species/wcp/");
+assert.match(notes["white-crappie"].guidance, /spawning males can darken/);
+assert(notes.crappie.extraSources.includes("forkCrappieRules") && notes.crappie.lakes.includes("lake-fork"), "The Lake Fork example must link to both the official rule and the trip guide");
+assert.equal(new URL(sources.forkCrappieRules.url).searchParams.get("water"), "0433");
+assert.match(notes.crappie.guidance, /December 1 through February's final day[\s\S]*?25[\s\S]*?March through November/);
+for (const slug of ["black-crappie", "white-crappie"]) {
+  assert(notes.crappie.related.includes(slug) && notes[slug].related.includes("crappie"), slug + ": missing return path to the comparison");
+}
 for(const src of Object.values(sources)){assert.equal(new URL(src.url).hostname,"tpwd.texas.gov");assert(src.witness.length>3);}
 for(const slug of complete) assert(slug==="rainbow-trout" || Object.values(notes).some(row=>row.related?.includes(slug)),slug+": missing incoming contextual species link");
 assert(read("src/components/fishing/FishingSeasonDirectory.tsx").includes("/fishing/species/rainbow-trout"),"Stocking guide inbound link missing");
