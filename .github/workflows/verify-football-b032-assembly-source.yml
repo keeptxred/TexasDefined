@@ -19,7 +19,10 @@ jobs:
         id: registry
         run: |
           state=$(jq -r '.batch.state' docs/football-authority/REGISTRY.json)
-          if [ "$state" = VERIFIED_BATCH_032_COMPLETE ]; then
+          if [ "$state" = ASSIGNED_BATCH_033 ]; then
+            node --input-type=module -e "import fs from 'node:fs'; import {batch033PreAssignmentView} from './scripts/ci/football-b033-intake.mjs'; import {certifiedBatch032} from './scripts/ci/football-b032-preassignment.mjs'; const r=JSON.parse(fs.readFileSync('docs/football-authority/REGISTRY.json')); if(!certifiedBatch032(batch033PreAssignmentView(r)))process.exit(1);"
+            echo "completed=true" >> "$GITHUB_OUTPUT"
+          elif [ "$state" = VERIFIED_BATCH_032_COMPLETE ]; then
             test "$(jq -r '.batch.technicalAcceptance.productionDeploymentGitSha' docs/football-authority/REGISTRY.json)" = "07edee1f4e0b3305f8ee5f53653e2194e7386c51"
             echo "completed=true" >> "$GITHUB_OUTPUT"
           fi
@@ -31,7 +34,12 @@ jobs:
           persist-credentials: false
       - name: Validate exact scoped candidate transition
         if: steps.registry.outputs.completed == 'true'
-        run: node --test scripts/ci/football-b032-graduation.test.mjs
+        run: |
+          if [ "$(jq -r '.batch.state' docs/football-authority/REGISTRY.json)" = VERIFIED_BATCH_032_COMPLETE ]; then
+            node --test scripts/ci/football-b032-graduation.test.mjs
+          else
+            node --test scripts/ci/football-b033-intake.test.mjs
+          fi
       - name: Verify original accepted source or prospective assignment
         env:
           COMPLETE: ${{ steps.registry.outputs.completed }}
