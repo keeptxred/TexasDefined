@@ -25,7 +25,7 @@ export const Route = createFileRoute("/fishing/species")({
       { "@type": "ListItem", position: 3, name: "Fish species", item: url },
     ] };
     return {
-      meta: buildMeta(texasDefinedBrand, { title: "Texas Fish Species Guide — Bass, Crappie, Catfish, Gar & Trout", description: "Identify Texas freshwater fish by illustrations and markings. Compare bass, crappie, catfish, gar, sunfish and trout, then find fishing guidance and official sources.", canonicalPath }),
+      meta: buildMeta(texasDefinedBrand, { title: "Texas Fish Species Guide — Bass, Crappie, Catfish, Gar & Trout", description: "Identify Texas freshwater fish by markings and illustrations. Compare lookalikes, then find fishing guidance and official sources.", canonicalPath }),
       links: [canonicalLink(texasDefinedBrand, canonicalPath)],
       scripts: [{ type: "application/ld+json", children: JSON.stringify({ "@context": "https://schema.org", "@graph": [webPage, breadcrumb] }) }],
     };
