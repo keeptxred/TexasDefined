@@ -1,0 +1,35 @@
+{
+  "status": "SOURCE_PREP_ONLY",
+  "records": [
+    {
+      "slug": "paint-rock",
+      "mascot": "Indians",
+      "identitySource": "https://paintrockisd.net/athletics",
+      "watch": "https://paintrockisd.net/athletics"
+    },
+    {
+      "slug": "palacios",
+      "mascot": "Sharks",
+      "identitySource": "https://www.palaciosisd.org/info-a-z/alma-mater",
+      "watch": "https://www.palaciosisd.org/athletics/athletic-schedules/football"
+    },
+    {
+      "slug": "palestine",
+      "mascot": "Wildcats",
+      "identitySource": "https://palestinesports.rankone.com/Website/Main/CustomPage?customPageId=10968",
+      "watch": "https://www.palestineschools.org/live-feed/"
+    },
+    {
+      "slug": "palestine-westwood",
+      "mascot": "Panthers",
+      "identitySource": "https://hs.westwoodisd.net/extracurricular/athletics",
+      "watch": "https://www.westwoodisd.net/departments/athletics/"
+    },
+    {
+      "slug": "palmer",
+      "mascot": "Bulldogs",
+      "identitySource": "https://www.palmer-isd.org/article/2540809",
+      "watch": "https://www.palmer-isd.org/page/phs-football"
+    }
+  ]
+}
