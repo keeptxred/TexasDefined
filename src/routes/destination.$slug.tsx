@@ -479,7 +479,7 @@ const indexable = audit.readyForIndexing && (isPrimaryTripPlannerDestination(des
           : destination.slug === "moody-gardens"
           ? "Plan Moody Gardens in Galveston: Aquarium and Rainforest Pyramids, ticket packages, parking, accessibility, seasonal attractions and practical visitor tips."
           : destination.slug === "galveston-bay"
-          ? "Explore Galveston Bay, Texas’s largest estuary. Find fishing, paddling, boating, wildlife and shoreline access guidance for Galveston, Kemah, Seabrook and Texas City."
+          ? "Galveston Bay is Texas’s largest estuary. See fishing, boating, paddling, wildlife and shoreline access guidance for Galveston, Kemah, Seabrook and Texas City."
           : destination.slug === "fort-mckavett"
           ? "Explore Fort McKavett State Historic Site in Menard County: Buffalo Soldier history, restored barracks, admission, accessibility and tour tips."
           : destination.summary,

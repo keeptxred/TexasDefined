@@ -108,8 +108,8 @@ export function bingExcludedFootballSitemapEntries() {
   ];
 
   const allTeams = new Set(teamPaths);
-  if (allTeams.size !== 1292) {
-    throw new Error(`Bing football feed expected 1,292 unique team profiles; found ${allTeams.size}.`);
+  if (allTeams.size !== 1291) {
+    throw new Error(`Bing football feed expected 1,291 unique team profiles after the one proven Southwest Legacy route alias; found ${allTeams.size}.`);
   }
 
   const districtPaths = new Set(UIL_FOOTBALL_PROGRAMS_2026.map((program) =>

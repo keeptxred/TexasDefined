@@ -1,0 +1,35 @@
+name: Southwest Legacy exact alias built proof
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/verify-southwest-legacy-alias.yml'
+      - 'src/data/high-school-football/exact-route-aliases.ts'
+      - 'scripts/ci/verify-southwest-legacy-offline.mjs'
+permissions:
+  contents: read
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: node --test scripts/ci/football-southwest-legacy-alias.test.mjs
+      - run: node scripts/ci/validate-bing-football-sitemap-policy.mjs
+      - run: npm run build
+      - name: Verify the built app without requesting production
+        run: |
+          set -euo pipefail
+          npm run preview -- --host 127.0.0.1 --port 4173 --strictPort >/tmp/td-8275-preview.log 2>&1 &
+          trap 'cat /tmp/td-8275-preview.log; kill "$!" 2>/dev/null || true' EXIT
+          for a in {1..40}; do
+            if curl -fsS --max-time 2 http://127.0.0.1:4173/ >/dev/null; then break; fi
+            sleep 2
+          done
+          node scripts/ci/verify-southwest-legacy-offline.mjs http://127.0.0.1:4173

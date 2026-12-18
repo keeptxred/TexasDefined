@@ -1,3 +1,15 @@
+## 2026-12-18 — Batch033 exact independent production graduation candidate
+
+Proposes 805 VERIFIED / 0 IMPLEMENTED / 487 NOT_REVIEWED after protected approval, with exactly 25 promotions and all 32 historical certificates intact. Exact protected production source 4206aaa3da69f4b42429aa6c239edc4de8883b1a; [ordinary deploy 50223765920](https://github.com/keeptxred/TexasDefined/actions/runs/50223765920), [original real Chrome 50226815293](https://github.com/keeptxred/TexasDefined/actions/runs/50226815293), [independent hosted audit 50228415564](https://github.com/keeptxred/TexasDefined/actions/runs/50228415564). Verifies 75 captured viewports, 25 county reciprocals, school identities, the 18 Google sitemap / 7 Google-staged split and both signed Worker origins. No actual Google indexing, live scores, photo rights, manual accessibility or human signoff claimed. No later assignment.
+
+## 2026-12-17 — Batch032 exact independent production graduation
+
+25 exact schools technically certified upon protected approval; proposed 780 VERIFIED / 0 IMPLEMENTED / 512 NOT_REVIEWED. Source 07edee1f4e0b3305f8ee5f53653e2194e7386c51; [deployment 50197635970](https://github.com/keeptxred/TexasDefined/actions/runs/50197635970), [original 50200596112](https://github.com/keeptxred/TexasDefined/actions/runs/50200596112), [independent hosted audit 50202164997](https://github.com/keeptxred/TexasDefined/actions/runs/50202164997). Exact signed protected deployment and native independent original ZIP audit: 75 rendered identity/viewport cases and PNG decodes, 25 campus county reciprocals and 25 Google/Bing policy checks, 19 Google sitemap eligible / 6 Bing-staged. No actual Google indexing, live scores, photo rights, manual accessibility or human signoff claimed.
+
+## 2026-12-17 — Batch031 exact independent production graduation
+
+25 exact schools certified; 755 VERIFIED, zero IMPLEMENTED, 537 remaining. Protected source d333414469b5f05c33179574b91d797765fc4e2a; [signed production 50171263465](https://github.com/keeptxred/TexasDefined/actions/runs/50171263465), [automatic Chrome 50175326810](https://github.com/keeptxred/TexasDefined/actions/runs/50175326810) original ZIP 17172223766, [independent audit 50177761100](https://github.com/keeptxred/TexasDefined/actions/runs/50177761100) original evidence 17172569534. All 75 serialized rendered identities and PNG decodes, 25 county reciprocals, 25 policy cases and exact 18/7 delivery verified. Not a Google indexing, human accessibility, photography rights or active-score claim. No later batch assigned.
+
 ## 2026-12-17 — Batch030 exact canonical source assignment
 
 After protected Batch029 graduation [#8267](https://github.com/keeptxred/TexasDefined/pull/8267), assign exactly the next 25 canonical unreviewed schools, Lamesa through Lewisville. The 705 VERIFIED, zero IMPLEMENTED and 587 NOT_REVIEWED totals and all 29 historical certificates remain unchanged. This assignment does not certify Batch030, change indexing policy or import scores.
