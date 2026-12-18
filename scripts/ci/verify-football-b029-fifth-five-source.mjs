@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {isBatch029Assigned,certifiedBatch028} from './football-b028-source-state.mjs';
+import {isBatch029Assigned,batch029AssignmentView,certifiedBatch028} from './football-b028-source-state.mjs';
 import {validateLedger} from '../data/check-football-authority-official-sources.mjs';
 const read=p=>readFileSync(new URL('../../'+p,import.meta.url),'utf8');
-const reg=JSON.parse(read('docs/football-authority/REGISTRY.json'));
+const reg=batch029AssignmentView(JSON.parse(read('docs/football-authority/REGISTRY.json')));
 assert.ok(isBatch029Assigned(reg)&&certifiedBatch028(reg));
 const dir='src/data/high-school-football/';
 const raw=read(dir+'program-editorial-b029-fifth-five.ts');
