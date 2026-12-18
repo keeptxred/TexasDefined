@@ -1,4 +1,3 @@
-import { DESTINATION_PHOTO_PLACEHOLDER } from "./destination-hero-placeholder";
 import type { Destination } from "./types";
 
 const SOURCE_CHECKED_AT = "2026-08-30";
@@ -19,10 +18,11 @@ export const houstonGalvestonMuseumDestinations: Destination[] = [
       "lng": -94.7906
     },
     "hero": {
-      "src": DESTINATION_PHOTO_PLACEHOLDER,
-      "alt": "",
+      "src": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Ocean_Star_Drilling_Rig_Galveston_Texas_2024.jpg?width=1600",
+      "alt": "Ocean Star offshore drilling rig at Galveston Harbor",
       "width": 1600,
-      "height": 1067
+      "height": 1067,
+      "credit": "Larry D. Moore · CC BY 4.0 · Wikimedia Commons · resized for web"
     },
     "address": "2002 Wharf Road, Galveston, TX 77550",
     "officialUrl": "https://energyeducation.org/oceanstar/",
