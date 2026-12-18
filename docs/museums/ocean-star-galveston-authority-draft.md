@@ -1,6 +1,6 @@
 # Ocean Star Museum in Galveston: visiting a retired offshore rig
 
-**Status:** Editorial draft, not routed or indexed. Proposed canonical: `/destination/ocean-star-offshore-drilling-rig-museum-galveston`. No media package or rights clearance claimed.
+**Status:** Editorial draft, not routed or indexed. Proposed canonical: `/destination/ocean-star-offshore-drilling-rig-museum-galveston`. The photo below is documented for this held candidate; no production upload or editorial clearance.
 
 The Ocean Star Museum lets you walk onto a retired offshore drilling rig without leaving Galveston Harbor. Start at the ticket office on the pier, then take the pedestrian bridge to the rig. The museum is self-guided. You can see drill bits, remotely operated equipment and scale models, then compare them with the machinery on the rig itself. The crew’s original living space was converted for museum use; the living quarters visitors see are a reconstruction, and the hull is not open to visitors.
 
@@ -26,3 +26,6 @@ The Ocean Star and the tall ship ELISSA answer different questions. Choose Ocean
 - [Galveston Historical Foundation: ELISSA](https://www.galvestonhistory.org/sites/1877-tall-ship-elissa-at-the-galveston-historic-seaport): separate operator/site and visitor intent, not an Ocean Star alias.
 
 **Integration acceptance:** Before routing, compare exact slug across all catalog and alias inputs and recheck the public destination and sitemap. Link from the existing unlinked Ocean Star item in `src/data/destination-curation-batch23.ts` only after the canonical exists. Verify 200 SSR and hydrated content, one matching self-canonical, no duplicates, working in/out links and proper robots/index disposition under the applicable authority and asset gates. Do not import operator images or imply permission. No design, code route, sitemap, or production changes in this draft.
+## Photo provenance
+
+[Ocean Star Drilling Rig Galveston Texas 2024.jpg](https://commons.wikimedia.org/wiki/File:Ocean_Star_Drilling_Rig_Galveston_Texas_2024.jpg), Larry D. Moore, 12 May 2024, photographer’s own work, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The file description and depicted-place metadata identify the Ocean Star rig in Galveston; the 4500×3000 original is delivered resized for web. Existing Commons attribution renders the original file and license links. The Trip Planner/index hold remains until the separate publication review.
