@@ -1,3 +1,23 @@
+import { execFile } from 'node:child_process';
+import { promisify } from 'node:util';
+
+const execCurl = promisify(execFile);
+const fallbackCodes = new Set(['connect:ECONNREFUSED','network:ENETUNREACH','network:EHOSTUNREACH']);
+async function curlOfficial(url, {headers,signal,remainingMs}, run = execCurl) {
+  if (signal.aborted || remainingMs < 1) throw new Error('official curl deadline expired');
+  const args = ['--disable','--silent','--show-error','--proto','=https','--proto-redir','=https','--max-redirs','0',
+    '--max-time',String(remainingMs/1000),'--write-out','\n%{http_code}\t%{redirect_url}'];
+  for (const [key,value] of Object.entries(headers ?? {})) args.push('--header',key+': '+value);
+  args.push('--url',officialUrl(url).href);
+  let stdout;
+  try { ({stdout}=await run('curl',args,{signal,timeout:remainingMs,maxBuffer:8*1024*1024,encoding:'utf8'})); }
+  catch { throw new Error('official curl transport failed'); }
+  const split = stdout.lastIndexOf('\n');
+  const meta = /^(\d{3})\t([^\r\n]*)$/.exec(stdout.slice(split+1));
+  if (split < 0 || !meta || Number(meta[1]) < 100 || Number(meta[1]) > 599) throw new Error('invalid official curl response metadata');
+  const status = Number(meta[1]);
+  return {status, ok:status>=200 && status<300, headers:new Headers(meta[2]?{location:meta[2]}:{}), text:async()=>stdout.slice(0,split)};
+}
 const allowedCodes = new Map([
   ['ENOTFOUND','dns'], ['EAI_AGAIN','dns'], ['ENETUNREACH','network'], ['EHOSTUNREACH','network'],
   ['ECONNREFUSED','connect'], ['ECONNRESET','connection'], ['EPIPE','connection'],
@@ -27,14 +47,22 @@ function officialUrl(value, base) {
     throw new Error('noncanonical official HTTPS destination rejected');
   return url;
 }
-export async function readOfficialTpwdText(input, { headers, timeoutMs, request = fetch }) {
+export async function readOfficialTpwdText(input, { headers, timeoutMs, request = fetch, fallback = request === fetch ? curlOfficial : undefined, now = Date.now }) {
   let url = officialUrl(input);
+  const deadline = now() + timeoutMs;
+  let fallbackUsed = false;
   const signal = AbortSignal.timeout(timeoutMs);
   const redirects = new Set([301, 302, 303, 307, 308]);
   for (let hop = 0; hop <= 3; hop++) {
     let response;
-    try { response = await request(url.href, { headers, signal, redirect: 'manual' }); }
-    catch (error) { throw new Error('request transport ' + (causeCodes(error).join(', ') || 'unknown')); }
+    try { response = fallbackUsed ? await fallback(url.href, {headers,signal,remainingMs:Math.max(0,deadline-now())}) : await request(url.href, { headers, signal, redirect: 'manual' }); }
+    catch (error) {
+      const codes = causeCodes(error), remainingMs = deadline - now();
+      if (!fallback || fallbackUsed || signal.aborted || remainingMs < 1 || !codes.length || !codes.every(code=>fallbackCodes.has(code)))
+        throw new Error('request transport ' + (codes.join(', ') || 'unknown'));
+      fallbackUsed = true;
+      response = await fallback(url.href,{headers,signal,remainingMs});
+    }
     if (redirects.has(response.status)) {
       const location = response.headers.get('location');
       await response.body?.cancel();
@@ -50,3 +78,5 @@ export async function readOfficialTpwdText(input, { headers, timeoutMs, request 
     catch (error) { throw new Error('body transport ' + (causeCodes(error).join(', ') || 'unknown')); }
   }
 }
+
+export { curlOfficial };
