@@ -19,11 +19,15 @@ function fixture(url, opts, options={}) {
   assert.equal(opts.redirect,"manual");
   const {pathname:path}=new URL(url);
   calls.push(path);
-  const headers={"x-texasdefined-worker-version":options.worker ?? workerVersion};
-  if(path===alias.path) return new Response(null,{status:301,headers:{...headers,location:origin+alias.target}});
+  const headers={"x-texasdefined-worker-version":options.worker ?? workerVersion,"content-type":options.contentType ?? "text/html; charset=utf-8",...(options.headerRobots?{"x-robots-tag":options.headerRobots}:{})};
+  if(path===alias.path) return new Response(null,{status:301,headers:{...headers,location:origin+alias.target+(options.wrongRedirect?"?unexpected=1":"")}});
   const link = ledger.rows.find(r=>r.path===path).outbound[0] ?? first;
   const canonical = '<link rel="canonical" href="'+origin+path+'">';
-  return new Response(canonical+(options.duplicate?canonical:"")+'<meta name="robots" content="'+(options.noindex?"noindex":"index")+', follow"><main><h1>Exact guide</h1><a href="'+link+'">Related</a></main>',{status:options.status ?? 200,headers});
+  const h = '<h1>Exact guide</h1>';
+  const contextual = '<a href="'+link+'">Related</a>';
+  return new Response(canonical+(options.duplicate?canonical:"")+'<meta name="robots" content="'+(options.noindex?"noindex":"index")+', follow">'+
+    (options.crawlerRobots?'<meta name="googlebot" content="none">':'')+
+    (options.offMain?h:'')+'<main>'+(options.offMain?'':h)+(options.navOnly?'<nav>'+contextual+'</nav>':contextual)+'</main>',{status:options.status ?? 200,headers});
 }
 const happy=await audit({ledger,identity,fetcher:(u,o)=>fixture(u,o)});
 assert.deepEqual(calls,[...ledger.rows.map(x=>x.path),alias.path]);
@@ -36,7 +40,7 @@ for(const options of [{worker:"wrong"},{status:503},{status:429}]){
   assert.equal(calls.length,1); assert.equal(x.rows[0].outcome,"guard_stopped");
   assert.equal(x.rows[1].outcome,"not_run_after_guard");
 }
-for(const options of [{duplicate:true},{noindex:true}]){
+for(const options of [{duplicate:true},{noindex:true},{headerRobots:'googlebot: noindex'},{crawlerRobots:true},{offMain:true},{contentType:'text/plain'},{status:302}]){
   const x=await audit({ledger,identity,fetcher:(u,o)=>fixture(u,o,u.endsWith(first)?options:{})});
   assert.equal(x.rows[0].outcome,"fail");
 }
@@ -68,3 +72,18 @@ for(const [responses,error] of [
   await assert.rejects(hostedIdentity(expected,async()=>responses[i++]),error);
 }
 console.log("PASS native hosted exact deployment readback, protected source status, four-call bound, duplicate/failed/wrong-source/attempt negatives");
+
+const navOnly = await audit({ledger,identity,fetcher:(u,o)=>fixture(u,o,{navOnly:true,wrongRedirect:true})});
+assert.equal(navOnly.rows[0].outcome,"pass");
+assert(!Object.values(navOnly.rows[0].outbound).includes("observed_in_main"));
+assert.equal(navOnly.rows.at(-1).outcome,"fail");
+let browserCalls=0;
+const browser = await audit({ledger,identity,fetcher:(u,o)=>fixture(u,o),hydrate:async path=>{
+  browserCalls++;
+  if(path===first) throw Error("fixture browser failed");
+  return {viewport:390};
+}});
+assert.equal(browserCalls,38);
+assert.equal(browser.rows[0].a11yBrowser.status,"not_verified");
+assert.equal(browser.rows[1].a11yBrowser.status,"observed");
+console.log("PASS header/crawler noindex, wrong-content and off-main heading guards, nav-only link exclusion, wrong alias target and optional browser replay");
