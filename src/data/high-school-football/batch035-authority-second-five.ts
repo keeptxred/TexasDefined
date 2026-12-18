@@ -13,7 +13,7 @@ export const BATCH035_AUTHORITY_SECOND_FIVE = {
       "The 2026–28 cycle is represented by the UIL’s revised 3A Division II football sheet, which lists Mildred in District 11. An older district welcome page describes a previous 2A classification; it does not beat the dated football-specific UIL filing. Use the athletics page for the fixture, and the UIL sheet for alignment.",
       "The UIL 2000–01 playoff text records Mildred’s area-round game against Wortham. In the 2012 season the Eagles reached the 2A Division II final against East Bernard. UIL places East Bernard in the champion column for that final. Neither season’s bracket indicates today’s opponents or turns Mildred into the 2012 winner.",
       "The district’s football page links the 2026 Eagles schedules. The school’s federal campus pin uses 5475 S. Highway 287 outside the separate Corsicana High address. That school record does not settle whose stadium the team will use, or which gate is open; read the location on the actual varsity event.",
-      "Before departing, compare the opponent, date and team level with the district notice. If Mildred is the road team, look for the host’s parking and admission instructions. A mailing-city label, a historic postseason bracket and a current school schedule identify different things; combine the correct school and current fixture before navigating."
+      "Before departing, compare the opponent, date and team level with the district notice. If Mildred is the road team, look for the host’s parking and admission instructions. A mailing-city label, a historic postseason bracket and a current school schedule identify different things; combine the correct school and current fixture before navigating. The district’s archived Palmer entry is explicitly junior varsity. It identifies the Eagles nickname, but for a varsity trip use the dated varsity schedule instead of inferring kickoff or site from Palmer."
     ],
     "faq": [
       {
@@ -70,7 +70,8 @@ export const BATCH035_AUTHORITY_SECOND_FIVE = {
       "https://www.uiltexas.org/historical-archives/athletics/archives/football/playoff_text/00at_bfb.html",
       "https://www.mildredisd.org/",
       "https://www.uiltexas.org/files/alignments/3AD2FB_Rvsd3-31.pdf",
-      "https://nces.ed.gov/opengis/rest/services/K12_School_Locations/EDGE_GEOCODE_PUBLICSCH_2425/MapServer/0/88694?f=pjson"
+      "https://nces.ed.gov/opengis/rest/services/K12_School_Locations/EDGE_GEOCODE_PUBLICSCH_2425/MapServer/0/88694?f=pjson",
+      "https://www.mildredisd.org/apps/events/2019/10/10/6558404/?id=4"
     ],
     "association": "UIL",
     "classification": "3A",
@@ -97,7 +98,7 @@ export const BATCH035_AUTHORITY_SECOND_FIVE = {
       "The school district’s athletics area and event feed list varsity, junior-high and JV football separately. Thursday notices can describe a lower-level home game, while a nearby varsity announcement sends the Bulldogs elsewhere on Friday. Read the level and site together before using a date or calling a ticket listing the varsity game.",
       "Miles ISD’s 2023 bi-district announcement gave San Angelo Stadium as the site of its game against Sterling City. The example shows how a playoff may take the Bulldogs to another city rather than the Miles campus. Use the date and host named in the new notice when planning a different playoff trip.",
       "UIL’s 2024–26 football sheet also put Miles in District 7, but the team list is not identical to the current revision. Compare the cycle on the sheet before copying its opponent list. The older listing is useful for reading archives, not for deciding who the Bulldogs play at home this season.",
-      "The district’s physical campus address identifies the school district, not a spectator gate or parking arrangement. For a home fixture use the site and instructions that appear on its notice. For an away date use the host’s directions, especially when an event feed displays several sporting activities at the same time."
+      "The district’s physical campus address identifies the school district, not a spectator gate or parking arrangement. For a home fixture use the site and instructions that appear on its notice. For an away date use the host’s directions, especially when an event feed displays several sporting activities at the same time. Use the Miles ISD name alongside Bulldogs when a ticket or broadcast search shows Milford or Millsap. Check the dated opponent on Miles’ own athletics page before opening the host’s directions."
     ],
     "faq": [
       {
@@ -180,7 +181,7 @@ export const BATCH035_AUTHORITY_SECOND_FIVE = {
       "UIL records consecutive Milford championships in 1979 and 1980. The title opponents were Cotton Center and Roscoe Highland, respectively. Those final results document two specific six-man seasons. They do not imply that today’s Bulldogs play every opponent in the older bracket or that a current venue matches the historical title site.",
       "The district posts football notices beside basketball, volleyball and school events in the live feed. Use varsity football and the named opponent to find the intended game, then check the individual entry for time and location. A Milford item labeled Bulldogs or home can be another team level or a different sport altogether.",
       "The federal school record identifies the campus at 205 Third Avenue. The district calendar and live notices are safer guides for travel because they can identify a host or event-specific spectator instructions. A football notice may point to another school for a road date, even though the host information is published from Milford.",
-      "Before traveling, confirm whether the Bulldogs are home, away or in a postseason matchup. Use the current host’s venue and ticket notice, not a district office mailing address or a playoff rule from another round. If a school event notice changes the time, read the updated listing rather than a frozen schedule image."
+      "Before traveling, confirm whether the Bulldogs are home, away or in a postseason matchup. Use the current host’s venue and ticket notice, not a district office mailing address or a playoff rule from another round. If a school event notice changes the time, read the updated listing rather than a frozen schedule image. The district feed’s season recap identifies Milford football, but recap and fixture are different records. Use the school event calendar or a newer dated update before committing to a future kickoff."
     ],
     "faq": [
       {
@@ -264,7 +265,7 @@ export const BATCH035_AUTHORITY_SECOND_FIVE = {
       "The UIL’s 1987 postseason text lists a Conference 3A bi-district meeting between Millsap and Eastland. That archive is a useful point in school football history but is not a record of current playoff qualifications. Historic opponent names and divisions should stay attached to their seasons, not copied forward onto this year’s schedule.",
       "In the 2024–26 cycle UIL listed the Bulldogs in 3A Division II District 6. The current 2026–28 revision instead lists Millsap in District 5. An older screenshot of District 6 could be accurate for its year while giving the wrong set of peers today, so check the cycle before comparing teams.",
       "Millsap ISD’s football page offers the 2026 schedule and separately points readers to its varsity radio coverage. A broadcast link is useful for listening, but not a substitute for the event’s ticket or location notice. Confirm the date, opponent and game site directly before leaving town or making a purchase.",
-      "The district athletics materials include a middle-school Bulldogs program as well as the high school. If a listing does not identify varsity, confirm which level is playing. The school campus address and another Bulldogs program’s event listing should not be used to select a gate; rely on the actual host’s site information."
+      "The district athletics materials include a middle-school Bulldogs program as well as the high school. If a listing does not identify varsity, confirm which level is playing. The school campus address and another Bulldogs program’s event listing should not be used to select a gate; rely on the actual host’s site information. Start at the football-specific district page instead of a generic Bulldogs athletics listing. Use the page’s school-level context to avoid matching a middle-school event with a high-school ticket."
     ],
     "faq": [
       {
@@ -348,7 +349,7 @@ export const BATCH035_AUTHORITY_SECOND_FIVE = {
       "The UIL championship archive records Mineola as the 2014 season’s 3A Division I finalist against Cameron Yoe. The 2016 season appears separately as a Mineola championship against Yoakum. Those are two different title games and opponents, even though both records use the same 3A Division I label.",
       "The current UIL football revision places Mineola in 3A Division I District 7 for 2026–28. That district identifies the Yellowjackets’ alignment, not a home schedule. A postseason game or earlier school calendar can accurately name a different site, so verify the matchup rather than relying on the district sheet as travel guidance.",
       "Mineola ISD’s event calendar includes multiple school levels. The listing can display middle-school or another varsity sport beside high-school football. Read the level, opponent and date before choosing an event. The school’s Jacket Stadium reference is useful for recognizing the field name, but it is not a permanent gate notice.",
-      "For a road game, match the school on the host’s ticket and venue announcement rather than searching for Yellowjackets or Jacket Stadium alone. Other Texas teams use those names. That final check helps prevent buying the correct sport at the wrong school or following a campus address when the game is elsewhere."
+      "For a road game, match the school on the host’s ticket and venue announcement rather than searching for Yellowjackets or Jacket Stadium alone. Other Texas teams use those names. That final check helps prevent buying the correct sport at the wrong school or following a campus address when the game is elsewhere. For a visiting fan, a dated Mineola High feed announcement is a better school-identity check than a statewide search for Jacket Stadium. The host notice still determines where spectators go."
     ],
     "faq": [
       {
@@ -405,7 +406,8 @@ export const BATCH035_AUTHORITY_SECOND_FIVE = {
       "https://www.uiltexas.org/football/archives/P132",
       "https://www.uiltexas.org/football/archives/029999ff16dbbd714b5cf475f72c3047/P96",
       "https://www.uiltexas.org/files/alignments/3AD1FB_Rvsd11-4.pdf",
-      "https://nces.ed.gov/opengis/rest/services/K12_School_Locations/EDGE_GEOCODE_PUBLICSCH_2425/MapServer/0/88707?f=pjson"
+      "https://nces.ed.gov/opengis/rest/services/K12_School_Locations/EDGE_GEOCODE_PUBLICSCH_2425/MapServer/0/88707?f=pjson",
+      "https://www.mineolaisd.net/o/mineola-hs/live-feed?page_no=3"
     ],
     "association": "UIL",
     "classification": "3A",
