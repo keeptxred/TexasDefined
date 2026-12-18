@@ -47,6 +47,18 @@ export const FISH_AUTHORITY_SOURCES = {
     "label": "Sam Rayburn historical fish records",
     "witness": "Bowfin"
   },
+  "garIdentification": {
+    "url": "https://tpwd.texas.gov/fishboat/fish/management/alligator-gar/identify-gar.phtml",
+    "label": "TPWD field comparison of four Texas gar species",
+    "witness": "Without close examination",
+    "checkedAt": "2026-12-18"
+  },
+  "ladybirdFishregs": {
+    "url": "https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=0737",
+    "label": "TPWD water-specific Lady Bird Lake fishing regulations",
+    "witness": "one carp 33 inches or greater",
+    "checkedAt": "2026-12-18"
+  },
   "ladybird": {
     "url": "https://tpwd.texas.gov/boating/paddling-trails/hill-country/lady-bird-lake/",
     "label": "Lady Bird Lake paddling and angling guide",
@@ -414,7 +426,7 @@ export const FISH_AUTHORITY_NOTES: Record<string,FishAuthorityNote> = {
   "alligator-gar": {
     "title": "Alligator Gar in Texas: Identification & Responsible Fishing",
     "description": "Recognize the broad-snouted alligator gar, compare spotted gar and check waterbody-specific harvest restrictions.",
-    "guidance": "Alligator gar differ from spotted gar in their broad snout. Identification matters before retention: TPWD's freshwater rules include alligator gar reporting requirements and waterbody-specific provisions. If targeting a large fish, plan handling before casting, use suitable equipment and avoid unnecessary air exposure. Check the current rules for the exact stretch of river.",
+    "guidance": "A juvenile alligator gar can be mistaken for spotted gar. Compare the broad, flattened snout with the spotted gar’s round marks on top of the head and on the paired fins; size or body spots alone are not enough. If you cannot identify the fish, do not keep it. Check TPWD rules for the exact stretch and method before fishing. Lady Bird Lake lists a daily bag of one alligator gar of any size; that is a rule, not evidence that alligator gar are currently present or abundant there.",
     "source": "limits",
     "related": [
       "spotted-gar",
@@ -422,7 +434,9 @@ export const FISH_AUTHORITY_NOTES: Record<string,FishAuthorityNote> = {
     ],
     "lakes": [],
     "extraSources": [
-      "freshwater"
+      "freshwater",
+      "garIdentification",
+      "ladybirdFishregs"
     ]
   },
   "freshwater-drum": {
@@ -515,7 +529,7 @@ export const FISH_AUTHORITY_NOTES: Record<string,FishAuthorityNote> = {
   "common-carp": {
     "title": "Common Carp in Texas: Identification & Bank Fishing",
     "description": "Recognize common carp and explore documented Texas carp waters, including Austin's Lady Bird Lake.",
-    "guidance": "TPWD's Lady Bird Lake paddling guide specifically describes large common carp. For a bank approach, look for safe legal access near feeding shallows, present a small bottom bait and watch for line movement rather than repeatedly casting over fish. Barbels near the mouth distinguish common carp from superficially similar fish; do not transfer this identification to grass carp or other carp species. Unlike bowfin, which is a native predator, common carp is an introduced bottom feeder; the two require very different fishing approaches. A July 2022 common-carp entry at Lake Corpus Christi documents a fish caught on dough bait; that is a historical observation, not an estimate of present stock or a recommended bait for every water.",
+    "guidance": "At Lady Bird Lake, find the barbels beside the upper jaw before using the carp rule; bronze color and a heavy body alone are not enough to distinguish a common carp from a buffalo. Measure the fish before keeping it: TPWD allows only one common carp 33 inches or longer per day at this lake; common carp under 33 inches have no daily bag limit there. Start a bank session at lawful access by watching for feeding shallows before putting a small bait on the bottom. TPWD’s July 2022 Lake Corpus Christi dough-bait record is a dated observation, not current abundance or a universal bait recommendation.",
     "source": "ladybird",
     "related": [
       "bowfin"
@@ -524,13 +538,14 @@ export const FISH_AUTHORITY_NOTES: Record<string,FishAuthorityNote> = {
       "lake-corpus-christi"
     ],
     "extraSources": [
-      "corpus"
+      "corpus",
+      "ladybirdFishregs"
     ]
   },
   "spotted-gar": {
     "title": "Spotted Gar in Texas: Identification & Backwater Fishing",
     "description": "Distinguish spotted gar from alligator gar and find documented historical Texas catch locations.",
-    "guidance": "TPWD records document spotted gar catches at Lake Fork and Sam Rayburn. Observe shallow edges and slow vegetated water before choosing a presentation; a surface sighting is not proof of the fish's exact species. Spotted fins and a narrower snout distinguish it from alligator gar, but verify current rules before handling or retaining any gar.",
+    "guidance": "Check the top of the head and paired fins for round dark spots. Body spots alone can fool you: TPWD warns that juvenile alligator gar can resemble spotted gar, and shortnose gar lack the dark spots on the head and paired fins. If you see only the fish’s back at the surface, leave the identification open rather than applying the wrong harvest rule. TPWD’s Lake Fork and Sam Rayburn records document past catches, not present abundance; look along sheltered vegetated edges as a starting point, not a promise of a catch.",
     "source": "rayburn",
     "related": [
       "alligator-gar",
@@ -541,7 +556,8 @@ export const FISH_AUTHORITY_NOTES: Record<string,FishAuthorityNote> = {
       "sam-rayburn-reservoir"
     ],
     "extraSources": [
-      "fork"
+      "fork",
+      "garIdentification"
     ]
   },
   "redear-sunfish": {
