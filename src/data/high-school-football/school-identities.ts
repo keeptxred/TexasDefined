@@ -14,6 +14,11 @@ export type VerifiedFootballSchoolIdentity = {
 // Verify identities classification-first (6A, then 5A through 1A); the original user-supplied seed list
 // must never control profile availability, public order, or enrichment priority.
 export const VERIFIED_FOOTBALL_SCHOOL_IDENTITIES: readonly VerifiedFootballSchoolIdentity[] = [
+  {"slug":"mansfield-timberview","mascot":"Wolves","sourceUrl":"https://timberview.mansfieldisd.org/about-us/history-facts","sourceLabel":"Official campus or district mascot evidence","verifiedAt":"2026-12-17"},
+  {"slug":"manvel","mascot":"Mavericks","sourceUrl":"https://www.alvinisd.net/o/mhs/page/history-of-mhs","sourceLabel":"Official campus or district mascot evidence","verifiedAt":"2026-12-17"},
+  {"slug":"marble-falls","mascot":"Mustangs","sourceUrl":"https://mfhs.mfisd.org/24822_3","sourceLabel":"Official campus or district mascot evidence","verifiedAt":"2026-12-17"},
+  {"slug":"marfa","mascot":"Shorthorns","sourceUrl":"https://www.marfaisd.com/live-feed?page_no=2","sourceLabel":"Official campus or district mascot evidence","verifiedAt":"2026-12-17"},
+  {"slug":"marion","mascot":"Bulldogs","sourceUrl":"https://mhs.marionisd.net/","sourceLabel":"Official campus or district mascot evidence","verifiedAt":"2026-12-17"},
   {"slug":"manor-new-tech","mascot":"Titans","sourceUrl":"https://newtechhigh.manorisd.net/about-us/school-profile","sourceLabel":"Official Manor New Tech school profile (uses singular Titan)","verifiedAt":"2026-12-17"},
   // Batch033 first five: exact school/district mascots; no colors or reuse rights inferred.
   {"slug":"magnolia","mascot":"Bulldogs","sourceUrl":"https://www.magnoliaisd.org/district/news/news-detail/~board/district-news/post/a-special-2026-magnolia-bowl","sourceLabel":"Official school or district","verifiedAt":"2026-12-17"},
