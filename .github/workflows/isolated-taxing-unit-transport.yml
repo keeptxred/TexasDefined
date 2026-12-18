@@ -8,6 +8,7 @@ on:
       - 'src/data/property/texas-tax-rates.*.ts'
       - 'src/routes/property-tax.taxing-unit.$unit.tsx'
       - 'src/components/property/TaxingUnitRatePage.tsx'
+      - 'src/server.ts'
 permissions:
   contents: read
 jobs:
