@@ -1,0 +1,59 @@
+name: Batch033 independent original ZIP audit
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/audit-football-b033-original-zip.yml'
+      - 'scripts/ci/audit-football-b033-original-zip-offline.py'
+      - 'docs/football-authority/preparation/BATCH033-INDEPENDENT-AUDIT-*.json'
+permissions:
+  actions: read
+  contents: read
+  deployments: read
+jobs:
+  independent-original:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 4206aaa3da69f4b42429aa6c239edc4de8883b1a
+          path: accepted-source
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install Pillow==12.0.0
+      - name: Validate release metadata and download the immutable original
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          repo=keeptxred/TexasDefined
+          for record in 'actions/artifacts/17196865710 artifact' 'actions/runs/50226815293 chrome' 'actions/runs/50226815293/attempts/1/jobs chrome-jobs' 'actions/runs/50223765920 deploy' 'actions/runs/50223765920/attempts/1/jobs deploy-jobs' 'deployments/8653980047 ledger' 'deployments/8653980047/statuses ledger-status'; do
+            read -r endpoint file <<< "$record"
+            gh api "repos/$repo/$endpoint" > "/tmp/b033-$file.json"
+          done
+          sha=4206aaa3da69f4b42429aa6c239edc4de8883b1a
+          worker=0f72f1a8-f894-4ebf-a350-2e501154c6b2
+          jq -e --arg s "$sha" '.id==17196865710 and .expired==false and .size_in_bytes==68423667 and .workflow_run.id==50226815293 and .workflow_run.head_sha==$s and .name=="football-b033-25-school-live-chrome-evidence" and .digest=="sha256:1e2428aaae7c96370815f9b9f7c48c64d24f4c87e76638909c87978f7492e26f"' /tmp/b033-artifact.json
+          jq -e --arg s "$sha" '.id==50226815293 and .head_sha==$s and .run_attempt==1 and .event=="workflow_run" and .head_branch=="main" and .conclusion=="success"' /tmp/b033-chrome.json
+          jq -e '.jobs[] | select(.id==154907194042 and .conclusion=="success") | (.steps|map(select(.conclusion=="success").name)) | (index("Verify all Batch033 schools and counties in real Chrome")!=null and index("Exercise the exact Chrome startup path offline before installing Chrome")!=null and index("Upload compact Batch033 machine evidence")!=null and index("Record original evidence artifact identity")!=null)' /tmp/b033-chrome-jobs.json
+          jq -e --arg s "$sha" '.id==50223765920 and .head_sha==$s and .run_attempt==1 and .head_branch=="main" and .conclusion=="success"' /tmp/b033-deploy.json
+          jq -e '(.jobs|length)==2 and ([.jobs[] | select(.conclusion=="success").id] | sort)==[154897274720,154906717733]' /tmp/b033-deploy-jobs.json
+          jq -e --arg s "$sha" --arg w "$worker" '.id==8653980047 and .sha==$s and .task=="verified-worker-ledger" and .environment=="texasdefined-verified-worker" and ((.payload|if type=="string" then fromjson else . end) | .commit_sha==$s and .worker_version==$w and (.source_run_id|tostring)=="50223765920" and (.source_run_attempt|tostring)=="1")' /tmp/b033-ledger.json
+          jq -e '.[0] | .state=="success" and .environment=="texasdefined-verified-worker" and .environment_url=="https://texasdefined-site.freddy-coppola.workers.dev" and .description=="Complete TexasDefined production verification passed"' /tmp/b033-ledger-status.json
+          while IFS=$'\t' read -r path expected; do
+            test "$(git -C accepted-source hash-object "$path")" = "$expected"
+          done < <(jq -r '.sourceBlobs | to_entries[] | [.key,.value] | @tsv' docs/football-authority/preparation/BATCH033-INDEPENDENT-AUDIT-PINS.json)
+          curl --fail --silent --show-error --location --retry 2 --header "Authorization: Bearer $GH_TOKEN" --header 'Accept: application/vnd.github+json' "https://api.github.com/repos/$repo/actions/artifacts/17196865710/zip" --output /tmp/b033-original.zip
+      - name: Verify original hash and decode all 75 independent PNG cases
+        run: python scripts/ci/audit-football-b033-original-zip-offline.py /tmp/b033-original.zip docs/football-authority/preparation/BATCH033-INDEPENDENT-AUDIT-PINS.json | tee b033-independent-hosted.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: b033-independent-original-hosted
+          path: b033-independent-hosted.json
+          if-no-files-found: error
+          retention-days: 7
