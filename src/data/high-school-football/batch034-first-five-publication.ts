@@ -49,7 +49,7 @@ export const BATCH034_FIRST_FIVE_PUBLICATION = {
   },
   "mccamey": {
     "body": [
-      "McCamey ISD's athletics schedule names Badger Stadium for designated football home fixtures. Individual entries include a map link; use the location on the event, not the district's 111 E. 11th Street address printed on other listings.",
+      "McCamey ISD's athletics schedule names Badger Stadium for designated football home fixtures. Individual entries include a map link; use the location on the event, not the district's 111 E. 11th Street address printed on other listings. If you are following remotely, begin with the district’s own game announcement: its feed has linked individual Badgers varsity broadcasts, which are distinct from the stadium directions and from streams for other school events.",
       "The district's football filter can show both home dates and road trips, including visits to other West Texas schools. Check the level and direction of the fixture before using the Badger Stadium map.",
       "UIL's October 19 revision lists the Badgers in 2A Division II District 4 for 2026–28. Some historical listings show other district numbers, so verify the cycle before comparing opponents."
     ],
