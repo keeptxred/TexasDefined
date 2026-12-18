@@ -9,7 +9,7 @@ export const BATCH034_FOURTH_FIVE_PUBLICATION = {
       "The district named Frank Pollard Stadium in its 2026 announcement for the varsity game against Cross Roads. That is a useful home venue reference, but the original notice describes one fixture. A current opponent’s notice can direct fans somewhere else, especially if conditions change.",
       "Meridian ISD demonstrated that distinction in September 2026. It announced a game would move to Hico because of poor air quality. The schedule's previous site was not the venue after the announcement; check the district feed before taking the regular route. The district also kept a separately timed senior recognition event at Frank Pollard Stadium in another update. Verify which activity a notice describes before changing plans for kickoff.",
       "UIL’s October 19 revised 2A Division II football sheet lists Meridian in District 8 for 2026–28. Older school posts about a District 10 junior-high game belong to a different season or level and should not be used to describe the current varsity assignment.",
-      "The original UIL football archive records Meridian in the 1986 and 1997 Class 1A postseason materials. Those are dated records, not titles or evidence of a current streak. The district football page and current UIL sheet serve different purposes."
+      "The original UIL football archive records Meridian in the 1986 and 1997 Class 1A postseason materials. Those are dated records, not titles or evidence of a current streak. The district football page and current UIL sheet serve different purposes. When the Meridian feed posts a varsity item beside a district junior-high announcement, use the event’s level and year first; the older district number on a junior-high item can send you to the wrong opponent."
     ],
     "faq": [
       [
@@ -70,7 +70,7 @@ export const BATCH034_FOURTH_FIVE_PUBLICATION = {
       "The district’s athletics schedule page uses tabs for individual sports and levels. Select varsity football first, then check which team is hosting. The district's Fan Hudl link is for viewing and should not be mistaken for a confirmed admission option for a particular game.",
       "UIL’s April 1 football revision lists Merkel in 3A Division II District 4 for 2026–28. A district-produced 2022 schedule marked games as District 5 in the same division. Comparing the two distinguishes a new alignment cycle from an error about the school.",
       "The 2022 schedule also shows why the venue column matters: it listed Clifton at Cisco while other varsity games were marked Merkel. That is a dated example of a third site, not directions for the current year. Use the new fixture if a team name and location differ.",
-      "The high school’s current activity posts can share an account with middle-school updates. Check that the post names the varsity roster or game, and then follow the host’s current ticket and gate notice. Do not apply a Pep Rally, school activity or sub-varsity site to the varsity kickoff."
+      "The high school’s current activity posts can share an account with middle-school updates. Check that the post names the varsity roster or game, and then follow the host’s current ticket and gate notice. Do not apply a Pep Rally, school activity or sub-varsity site to the varsity kickoff. The archived Clifton-at-Cisco line identifies Cisco as the location, not Clifton or Merkel. Apply the same reading to the new schedule before using either school’s campus for directions."
     ],
     "faq": [
       [
@@ -119,7 +119,8 @@ export const BATCH034_FOURTH_FIVE_PUBLICATION = {
       "https://mhs.merkelisd.net/",
       "https://www.merkelisd.net/contact-us",
       "https://www.merkelisd.net/athletics",
-      "https://www.uiltexas.org/files/alignments/3AD2FB_Rvsd3-31.pdf"
+      "https://www.uiltexas.org/files/alignments/3AD2FB_Rvsd3-31.pdf",
+      "https://www.merkelisd.net/upload/template/0026/2022%20Merkel%20Badgers%20Football%20Schedule.pdf#page=1"
     ]
   },
   "mertzon-irion-county": {
@@ -131,7 +132,7 @@ export const BATCH034_FOURTH_FIVE_PUBLICATION = {
       "Irion County ISD publishes a season football schedule on the athletics page as well as specific schedule-change notices. Use the latest announcement when an event conflicts with an earlier schedule. Open the exact opponent and level before relying on date, venue or broadcast information.",
       "The Hornets compete in six-man Division I District 8 for the 2026–28 cycle. Older UIL postseason archives place Mertzon Irion County in a Class 1A eleven-player bracket. Those historical entries do not contradict the current six-man assignment; they describe a different season.",
       "A broadcast listing and a ticket are separate. The district posts sports and production rules on its athletics page, but permission to broadcast a contest does not establish venue access for spectators. Buy only through the host’s current event listing when it is available.",
-      "For a neutral or visiting game, verify the host venue after checking the kickoff. A schedule can use the county name for the team and a different town for the field. The district watch page is a practical first stop, but use the host notice for admission and arrival."
+      "For a neutral or visiting game, verify the host venue after checking the kickoff. A schedule can use the county name for the team and a different town for the field. The district watch page is a practical first stop, but use the host notice for admission and arrival. Look for ‘Irion County’ on the school athletics page but ‘Mertzon Irion County’ on UIL football materials. Both identify the same program; the UIL label is useful for brackets, while the district’s fixture notice is where to confirm the site."
     ],
     "faq": [
       [
@@ -179,7 +180,8 @@ export const BATCH034_FOURTH_FIVE_PUBLICATION = {
     "sources": [
       "https://secondary.irion-isd.org/",
       "https://nces.ed.gov/ccd/districtsearch/district_detail.asp?ID2=4830360",
-      "https://www.uiltexas.org/files/alignments/1ad1fb.pdf"
+      "https://www.uiltexas.org/files/alignments/1ad1fb.pdf",
+      "https://www.irion-isd.org/70289"
     ]
   },
   "mesquite": {
@@ -191,7 +193,7 @@ export const BATCH034_FOURTH_FIVE_PUBLICATION = {
       "UIL moved Mesquite High from 6A District 11 in 2024–26 to 5A Division I District 7 for 2026–28. John Horn remains in 6A. Date the season when comparing two football schedules; the old 6A assignment does not describe the current opponents.",
       "The Skeeters defeated San Antonio Taft for the 2001 UIL 5A Division I championship. The period championship archive confirms the class label. That historical 5A title and the current 5A district refer to different league arrangements, even though both use the same conference label.",
       "The district lists both Memorial Stadium and Hanby Stadium in its directions. Open the exact event and use the named stadium rather than assuming the facility nearest East Davis is always the varsity site. A neutral-site or away trip can use another district’s venue.",
-      "Mesquite ISD’s athletics page says its tickets are online and a scanned ticket cannot be reused. Check whether the selected event is varsity football and whether the district is hosting. The athletic department’s admissions rules and event listing serve different purposes from the campus directory. For a district-hosted game, the athletics page also says stadiums no longer use reserved seating. Check the current event before relying on an old assigned-seat ticket."
+      "Mesquite ISD’s athletics page says its tickets are online and a scanned ticket cannot be reused. Check whether the selected event is varsity football and whether the district is hosting. The athletic department’s admissions rules and event listing serve different purposes from the campus directory. For a district-hosted game, the athletics page also says stadiums no longer use reserved seating. Check the current event before relying on an old assigned-seat ticket. Keep the stadium name in the navigation search as well as the street: Hanby is on East Davis, while Memorial is on West Scyene. An East Davis school address by itself does not select a stadium."
     ],
     "faq": [
       [
@@ -241,7 +243,8 @@ export const BATCH034_FOURTH_FIVE_PUBLICATION = {
       "https://mesquiteisd.org/stadium-directions",
       "https://mesquiteisd.org/143659_3",
       "https://realignment.uiltexas.org/alignments/2024/6ABBFB2024.pdf#page=1",
-      "https://www.uiltexas.org/files/alignments/5ad1fb.pdf"
+      "https://www.uiltexas.org/files/alignments/5ad1fb.pdf",
+      "https://mesquitehighschool.mesquiteisd.org/skeeter-brand"
     ]
   },
   "mesquite-horn": {
@@ -253,7 +256,7 @@ export const BATCH034_FOURTH_FIVE_PUBLICATION = {
       "The UIL sheet puts Horn in 6A District 10 for 2026–28. Its earlier 2024–26 district included Mesquite High in District 11. The two schools still share Mesquite ISD, but not this football district. Use the correct cycle when comparing them.",
       "The Horn campus calendar lists sub-varsity entries such as ninth-grade football. If several games against the same opponent appear in the week, open the entry labeled varsity and read the event’s site. The Cartwright Road campus is not evidence for the location of all varsity events.",
       "Mesquite ISD has separate directions for Hanby Stadium and Memorial Stadium. Match one to the current Jaguars fixture instead of relying on either as an all-purpose home venue. Away games and neutral-site events can use a different district’s venue or digital ticket link. The district lists Hanby at 410 East Davis Street and Memorial at 2411 W. Scyene Road. The street names make a practical check when a ticket abbreviates the stadium name.",
-      "The district’s athletic ticket page details online admission and says a scanned ticket cannot be reused. It also publishes rules for students attending district events. Check those rules on the exact event’s host site when traveling to a Jaguars road game."
+      "The district’s athletic ticket page details online admission and says a scanned ticket cannot be reused. It also publishes rules for students attending district events. Check those rules on the exact event’s host site when traveling to a Jaguars road game. For an abbreviated Mesquite ticket listing, check the district’s mascot directory against the school assignment: Jaguars means John Horn, whereas Skeeters means Mesquite High. That check is separate from choosing Hanby or Memorial."
     ],
     "faq": [
       [
@@ -302,7 +305,8 @@ export const BATCH034_FOURTH_FIVE_PUBLICATION = {
       "https://hornhighschool.mesquiteisd.org/",
       "https://mesquiteisd.org/stadium-directions",
       "https://mesquiteisd.org/143659_3",
-      "https://www.uiltexas.org/files/alignments/6abb.pdf"
+      "https://www.uiltexas.org/files/alignments/6abb.pdf",
+      "https://mesquiteisd.org/mascot-media-sites"
     ]
   }
 } as const;
