@@ -1,0 +1,40 @@
+{
+  "status": "SOURCE_PREP_ONLY",
+  "records": [
+    {
+      "slug": "san-angelo-lake-view",
+      "mascot": "Chiefs",
+      "identitySource": "https://lakeview.saisd.org/",
+      "watch": "https://www.lakeviewchiefs.org/sport/football/boys/",
+      "held": false
+    },
+    {
+      "slug": "san-angelo-texas-leadership",
+      "mascot": "Eagles",
+      "identitySource": "https://www.tlca-sanangelo.com/campuses/high-school/military-family-support-sanangelohs",
+      "watch": "https://www.tlca-sanangelo.com/athletics/schedules-information",
+      "held": false
+    },
+    {
+      "slug": "san-antonio-alamo-heights",
+      "mascot": "Mules",
+      "identitySource": "https://www.ahisd.net/article/3099340",
+      "watch": "https://cambridge.ahisd.net/o/ahisd/page/ahisdathletics",
+      "held": false
+    },
+    {
+      "slug": "san-antonio-antonian",
+      "mascot": "Apaches",
+      "identitySource": "https://www.antonian.org/athletics",
+      "watch": "https://www.antonian.org/athletics",
+      "held": false
+    },
+    {
+      "slug": "san-antonio-brackenridge",
+      "mascot": "Eagles",
+      "identitySource": "https://schools.saisd.net/article/3109472",
+      "watch": "https://www.saisd.net/o/brackenridge/events",
+      "held": false
+    }
+  ]
+}
