@@ -13,7 +13,7 @@ export const BATCH036_AUTHORITY_FOURTH_FIVE = {
       "The academy names TAPPS, the Texas Association of Private and Parochial Schools, as its interscholastic association. TAPPS’s 2025–26 football honors place New Braunfels Christian Academy in Division III for that season. That is good evidence for the historical football classification; it does not prove a new district number in a later cycle.",
       "The school’s current Wildcat athletics resource includes a varsity football contact, and its school athletics schedules are the best starting point for event details. A general honor or a listing for one sport will not necessarily give you another sport’s division. Use an explicitly football-specific source with its own season or year.",
       "The Texas Department of Licensing and Regulation registers the secondary-school project at 220 FM 1863 in Comal County. The academy itself distinguishes its elementary campus from the secondary campus. That exact address verifies which school building is being discussed; it is not a blanket claim about football parking or an away-game site.",
-      "If a schedule combines multiple Wildcats teams, check that it refers to the correct high school, varsity level and date. For interscholastic classification, look for TAPPS rather than a Texas public-school UIL table. For an individual game, use the school’s posted schedule and any newer notice from the official host."
+      "If a schedule combines multiple Wildcats teams, check that it refers to the correct high school, varsity level and date. For interscholastic classification, look for TAPPS rather than a Texas public-school UIL table. For an individual game, use the school’s posted schedule and any newer notice from the official host. Use the academy's official athletic schedule to distinguish high school football from other Wildcats entries. A previous TAPPS honor does not verify the current private-school division or district."
     ],
     "faq": [
       {
@@ -69,7 +69,8 @@ export const BATCH036_AUTHORITY_FOURTH_FIVE = {
       "https://www.tdlr.texas.gov/TABS/Search/Print/TABS2024014862",
       "https://tapps.biz/wp-content/uploads/2025/12/FB-All-District-DIV-III-2526-2.pdf#page=13",
       "https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/902/New_Braunfels_Christian_Academy/debc0194-8926-4bd3-8a37-303eb86eff68/26-27-Wildcat-Athletics-Contact-Sheet-.pdf",
-      "https://www.nbcatx.org/page/tapps"
+      "https://www.nbcatx.org/page/tapps",
+      "https://www.nbcatx.org/page/athletics-overview/"
     ],
     "association": "NON_UIL_UNVERIFIED",
     "classification": null,
@@ -96,7 +97,7 @@ export const BATCH036_AUTHORITY_FOURTH_FIVE = {
       "In September 2024 the district announced Long Creek’s first home game, against Austin Crockett. At the time, the district’s football planning used an existing school stadium. That early home designation did not mean a finished Long Creek campus field was already being used, and an old game listing should not set directions now.",
       "The district announced that the 2026 season would be Long Creek’s first with a senior class, district varsity football and UIL playoff eligibility. It assigned the Dragons to the same 5A Division II District 13 as the Unicorns. Eligibility for playoffs does not mean the team necessarily qualified; separate results would be needed.",
       "The inaugural varsity Mythic Matchup was scheduled for November 6, 2026 at Dragon Stadium against New Braunfels High. The district had already used the Mythic Matchup name for a middle school event in 2025. Those are different levels and milestones, so a 2025 photograph does not date the start of varsity district play.",
-      "If you are visiting for football, use the district’s Dragon Gameday Info and the newest opponent notice, not the address of the Unicorns. The different stadium names in the 2024 and 2026 releases tell a useful story about a new program. They should not be turned into undated directions or a parking assumption."
+      "If you are visiting for football, use the district’s Dragon Gameday Info and the newest opponent notice, not the address of the Unicorns. The different stadium names in the 2024 and 2026 releases tell a useful story about a new program. They should not be turned into undated directions or a parking assumption. When comparing a first-home-game story with the latest Dragon gameday instructions, keep the year visible. An older stadium name should not override the named venue in the newest varsity notice."
     ],
     "faq": [
       {
@@ -180,7 +181,7 @@ export const BATCH036_AUTHORITY_FOURTH_FIVE = {
       "UIL’s current football alignment gives New Caney High School 5A Division I District 9. Porter and West Fork are listed in Division II District 9, which is a different football group despite the matching number. When you find a District 9 table, check the division header before reading an opponent or standing as the Eagles’.",
       "A 2018–20 UIL alphabetical roster already illustrates the Eagles’ earlier 5A Division I history. College Station’s UIL 2021–22 state-team profile offers a second cross-check: it lists New Caney and New Caney Porter on separate regular-season rows, including separate scores. The team labels are meaningful even when both begin with the district name.",
       "On the district ticket site, New Caney High School varsity football has its own heading apart from Porter and West Fork. That makes the ticket page useful as a school-name filter. It does not make every single Eagles game a home contest or identify the correct venue for a particular school’s away game.",
-      "Use the Eagles’ boys athletics football section and match it with the dated host notice. If a document names only a district facility or a shared school district, verify the teams there before heading out. The Eagles’ physical campus on Loop 494 and the venue printed on a ticket serve different purposes."
+      "Use the Eagles’ boys athletics football section and match it with the dated host notice. If a document names only a district facility or a shared school district, verify the teams there before heading out. The Eagles’ physical campus on Loop 494 and the venue printed on a ticket serve different purposes. If a shared district ticket list gives only the seller's name, go back to the Eagles page and record the opponent. Choose the event using the school and date rather than the shared district name."
     ],
     "faq": [
       {
@@ -237,7 +238,8 @@ export const BATCH036_AUTHORITY_FOURTH_FIVE = {
       "https://www.uiltexas.org/football/state-team/college-station-2021-2022-football",
       "https://realignment.uiltexas.org/alignments/2026/5AD1FB2026.pdf",
       "https://www.newcaneyisd.org/departments/athletics/ticket-information",
-      "https://www.newcaneyisd.org/our-district/campus-facilities-directory"
+      "https://www.newcaneyisd.org/our-district/campus-facilities-directory",
+      "https://nchs.newcaneyisd.org/"
     ],
     "association": "UIL",
     "classification": "5A",
@@ -264,7 +266,7 @@ export const BATCH036_AUTHORITY_FOURTH_FIVE = {
       "UIL called the team New Caney Porter in its 2024–26 alphabetical sheet. That sheet placed the Spartans in 5A Division I District 11. In the 2026–28 football realignment they move into 5A Division II District 9. Read the year and the division together when locating district opponents or comparing results across the change.",
       "Porter’s new Division II league includes West Fork, another independent New Caney ISD team. The district facility directory gives Porter and West Fork different campus athletic complexes. Their league comparison is meaningful, but these distinct listings do not by themselves tell you the varsity venue for any game between them.",
       "The Spartans’ school athletics page links a 2026 composite football schedule, so an opponent can appear several times in the same place under different levels. Verify the varsity designation before using it for travel or scores. A campus playing on successive days may be fielding different teams or using opposing venues.",
-      "For tickets, start at the district’s separate Porter varsity football heading. For a location question, match the event details to the official host’s date. The New Caney ISD name can appear on the school, district and building pages; Porter’s own campus street on Sandy Lane is separate from those general district references."
+      "For tickets, start at the district’s separate Porter varsity football heading. For a location question, match the event details to the official host’s date. The New Caney ISD name can appear on the school, district and building pages; Porter’s own campus street on Sandy Lane is separate from those general district references. Use Porter's own team label when finding varsity football in a district list; Spartans identifies the program, not a facility. Confirm the listing's host separately from the Sandy Lane campus."
     ],
     "faq": [
       {
@@ -348,7 +350,7 @@ export const BATCH036_AUTHORITY_FOURTH_FIVE = {
       "West Fork’s administration notes the school opened in 2022. The official 2024–26 football alignment identifies West Fork separately from the Eagles and Spartans, and the boys athletics page names the Gator Football Program. Opening a high school and joining a particular UIL district are different milestones; do not merge their dates.",
       "In 2026–28 UIL lists New Caney West Fork in 5A Division II District 9 with Porter. New Caney High’s Eagles sit in a separate Division I group. Match the entire football classification, not just District 9, when selecting the Gators’ standings or deciding whether an opponent is part of that league.",
       "The facilities directory separately identifies West Fork’s school complex, and the district has a distinct heading for West Fork varsity football tickets. A shared district’s facility name or a home-game label is not enough to decide where the Gators will be playing every week. The event-specific notice should resolve that question.",
-      "Use the West Fork boys athletics program page for school identity and football links. For a new fixture, cross-check the dated opponent and host before selecting from a shared district’s ticket options. This matters particularly when a third-party search tags the school with Porter, Kingwood or the district name in different places."
+      "Use the West Fork boys athletics program page for school identity and football links. For a new fixture, cross-check the dated opponent and host before selecting from a shared district’s ticket options. This matters particularly when a third-party search tags the school with Porter, Kingwood or the district name in different places. A Kingwood mailing label and a Porter search result do not identify the same football program. Look for West Fork and Gators together on the school page before matching a district ticket."
     ],
     "faq": [
       {
