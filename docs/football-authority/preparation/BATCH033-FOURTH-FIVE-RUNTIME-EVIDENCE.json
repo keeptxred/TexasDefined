@@ -1,0 +1,118 @@
+{
+  "publicationState": "HELD_BRANCH_ONLY",
+  "cohort": "EXACT_FOURTH_FIVE",
+  "googleManifestBlob": "23b64dbdc2787f597a9a8bf3d0a15354f66081a7",
+  "records": [
+    {
+      "slug": "marlin",
+      "campusId": "482913003284",
+      "county": "Falls County",
+      "fips": "48145",
+      "federalAddress": "678 SUCCESS DR",
+      "primaryCountySource": "https://services1.arcgis.com/Ua5sjt3LWTPigjyD/ArcGIS/rest/services/Public_School_Locations_Current/FeatureServer/0/query?where=NCESSCH%3D%27482913003284%27&outFields=*&outSR=4326&f=json",
+      "watchCandidate": "https://www.marlinisd.org/departments/athletics",
+      "draftWords": 198,
+      "currentDistrictAddress": "1400 Capps St",
+      "addressSource": "https://resources.finalsite.net/images/v1788541646/marlinisdorg/ug65pcc71rxp1fyj4i0e/FINAL26_27SCOCdocx9.pdf#page=3",
+      "identitySource": "https://www.marlinisd.org/departments/athletics",
+      "watch": "https://www.marlinisd.org/departments/athletics",
+      "upgradedWords": 262,
+      "googleIndexable": true,
+      "sources": [
+        "https://www.marlinisd.org/departments/athletics",
+        "https://services1.arcgis.com/Ua5sjt3LWTPigjyD/ArcGIS/rest/services/Public_School_Locations_Current/FeatureServer/0/query?where=NCESSCH%3D%27482913003284%27&outFields=*&outSR=4326&f=json",
+        "https://www.uiltexas.org/football/archives/state-champions?year=2003",
+        "https://resources.finalsite.net/images/v1788541646/marlinisdorg/ug65pcc71rxp1fyj4i0e/FINAL26_27SCOCdocx9.pdf#page=3",
+        "https://realignment.uiltexas.org/alignments/2026/2AD1FB2026.pdf",
+        "https://high.marlinisd.org/important-information"
+      ]
+    },
+    {
+      "slug": "marshall",
+      "campusId": "482916003292",
+      "county": "Harrison County",
+      "fips": "48203",
+      "federalAddress": "1900 MAVERICK DR",
+      "primaryCountySource": "https://services1.arcgis.com/Ua5sjt3LWTPigjyD/ArcGIS/rest/services/Public_School_Locations_Current/FeatureServer/0/query?where=NCESSCH%3D%27482916003292%27&outFields=*&outSR=4326&f=json",
+      "watchCandidate": "https://www.marshallisd.com/o/athletics/page/gameday-information/",
+      "draftWords": 211,
+      "identitySource": "https://www.marshallisd.com/",
+      "watch": "https://www.marshallisd.com/o/athletics/page/gameday-information/",
+      "upgradedWords": 259,
+      "googleIndexable": true,
+      "sources": [
+        "https://www.marshallisd.com/",
+        "https://www.marshallisd.com/o/athletics/page/gameday-information/",
+        "https://services1.arcgis.com/Ua5sjt3LWTPigjyD/ArcGIS/rest/services/Public_School_Locations_Current/FeatureServer/0/query?where=NCESSCH%3D%27482916003292%27&outFields=*&outSR=4326&f=json",
+        "https://www.marshallisd.com/live_feeds/13017781",
+        "https://realignment.uiltexas.org/alignments/2026/5AD2FB2026.pdf",
+        "https://www.marshallisd.com/live-feed?page_no=8"
+      ]
+    },
+    {
+      "slug": "mart",
+      "campusId": "482919003301",
+      "county": "McLennan County",
+      "fips": "48309",
+      "federalAddress": "1100 J L DAVIS AVE",
+      "primaryCountySource": "https://services1.arcgis.com/Ua5sjt3LWTPigjyD/ArcGIS/rest/services/Public_School_Locations_Current/FeatureServer/0/query?where=NCESSCH%3D%27482919003301%27&outFields=*&outSR=4326&f=json",
+      "watchCandidate": "https://www.martisd.org/page/athletic-schedule",
+      "draftWords": 201,
+      "identitySource": "https://www.martisd.org/live-feed/?page_no=1",
+      "watch": "https://www.martisd.org/page/athletic-schedule",
+      "upgradedWords": 250,
+      "googleIndexable": false,
+      "sources": [
+        "https://www.martisd.org/live-feed/?page_no=1",
+        "https://www.martisd.org/page/athletic-schedule",
+        "https://services1.arcgis.com/Ua5sjt3LWTPigjyD/ArcGIS/rest/services/Public_School_Locations_Current/FeatureServer/0/query?where=NCESSCH%3D%27482919003301%27&outFields=*&outSR=4326&f=json",
+        "https://www.martisd.org/live-feed?page_no=2",
+        "https://realignment.uiltexas.org/alignments/2026/2AD2FB2026.pdf"
+      ]
+    },
+    {
+      "slug": "mason",
+      "campusId": "482928003307",
+      "county": "Mason County",
+      "fips": "48319",
+      "federalAddress": "1105 W COLLEGE AVE",
+      "primaryCountySource": "https://services1.arcgis.com/Ua5sjt3LWTPigjyD/ArcGIS/rest/services/Public_School_Locations_Current/FeatureServer/0/query?where=NCESSCH%3D%27482928003307%27&outFields=*&outSR=4326&f=json",
+      "watchCandidate": "https://masonisd.net/athletic-event-tickets-hometown-tic",
+      "draftWords": 217,
+      "identitySource": "https://www.masonisd.net/puncherdome",
+      "watch": "https://www.masonisd.net/athleticschedules",
+      "upgradedWords": 262,
+      "googleIndexable": true,
+      "sources": [
+        "https://www.masonisd.net/puncherdome",
+        "https://www.masonisd.net/athleticschedules",
+        "https://services1.arcgis.com/Ua5sjt3LWTPigjyD/ArcGIS/rest/services/Public_School_Locations_Current/FeatureServer/0/query?where=NCESSCH%3D%27482928003307%27&outFields=*&outSR=4326&f=json",
+        "https://www.masonisd.net/event_view?calIDref=masonisd.net_9g6m0rdcnov0uebimding34cq0%40group.calendar.google.com&eventDate=2026-08-28&event_id=2csvdmcds0ck9ccpmbav1hf0lj&feed_type=google",
+        "https://www.masonisd.net/event_view?calIDref=masonisd.net_9g6m0rdcnov0uebimding34cq0%40group.calendar.google.com&eventDate=2026-09-11&event_id=3fb0boenni4pc3i6thak941ql8&feed_type=google",
+        "https://realignment.uiltexas.org/alignments/2026/2AD1FB2026.pdf"
+      ]
+    },
+    {
+      "slug": "matador-motley-county",
+      "campusId": "483150003526",
+      "county": "Motley County",
+      "fips": "48345",
+      "federalAddress": "1600 BUNDY",
+      "primaryCountySource": "https://services1.arcgis.com/Ua5sjt3LWTPigjyD/ArcGIS/rest/services/Public_School_Locations_Current/FeatureServer/0/query?where=NCESSCH%3D%27483150003526%27&outFields=*&outSR=4326&f=json",
+      "watchCandidate": "https://www.motleyco.org/200754_3",
+      "draftWords": 217,
+      "identitySource": "https://www.uiltexas.org/football/state-team-mp/matador-motley-county-2026-2027-football",
+      "watch": "https://www.motleyco.org/200754_3",
+      "upgradedWords": 255,
+      "googleIndexable": false,
+      "sources": [
+        "https://www.uiltexas.org/football/state-team-mp/matador-motley-county-2026-2027-football",
+        "https://www.motleyco.org/200754_3",
+        "https://services1.arcgis.com/Ua5sjt3LWTPigjyD/ArcGIS/rest/services/Public_School_Locations_Current/FeatureServer/0/query?where=NCESSCH%3D%27483150003526%27&outFields=*&outSR=4326&f=json",
+        "https://www.uiltexas.org/football/state/results",
+        "https://realignment.uiltexas.org/alignments/2026/1AD2FB2026.pdf",
+        "https://www.uiltexas.org/football/state"
+      ]
+    }
+  ]
+}
