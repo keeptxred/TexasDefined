@@ -1,3 +1,4 @@
+import { getMesquitePtaaParticipation } from '@/data/high-school-football/mesquite-ptaa-participation';
 import { createFileRoute, notFound } from '@tanstack/react-router';
 
 import { texasDefinedBrand } from '@/brand/texasdefined';
@@ -15,7 +16,7 @@ export const Route = createFileRoute('/texas-high-school-football-teams/$slug')(
     if (!profile) throw notFound();
     // Existing governed loader fails closed and returns null while the launch hold is active.
     // Do not promote school partnerships or cancelled programs into paid game-night inventory.
-    const sponsorPlacement = profile.editorial?.notice
+    const sponsorPlacement = (profile.editorial?.notice || getMesquitePtaaParticipation(profile.slug))
       ? null
       : await getActiveSportsSponsorPlacement({ data: { surfacePath: `/texas-high-school-football-teams/${profile.slug}` } });
     return { ...profile, sponsorPlacement };
@@ -23,7 +24,9 @@ export const Route = createFileRoute('/texas-high-school-football-teams/$slug')(
   head: ({ loaderData, params }) => {
     // SSR may evaluate this before the loader has resolved; never issue a sticky noindex while loading.
     if (!loaderData) return { meta: applyGoogleOnlyNoindex([{ title: 'Football school profile' }], isFootballTeamGoogleIndexReady(params.slug)) };
-    const { displayName, slug, program, identity, privateAlignment, governingBodyHint, associationClassification, faq, editorial } = loaderData;
+    const { displayName, slug, program, identity, privateAlignment, governingBodyHint, associationClassification, faq: loadedFaq, editorial } = loaderData;
+    const participation = getMesquitePtaaParticipation(slug);
+    const faq = participation?.faq ?? loadedFaq;
     const canonicalPath = `/texas-high-school-football-teams/${slug}`;
     const classification = program
       ? `${program.classification}${program.division ? ` Division ${program.division === 1 ? 'I' : 'II'}` : ''}, District ${program.district}`
@@ -42,7 +45,7 @@ export const Route = createFileRoute('/texas-high-school-football-teams/$slug')(
         : governingBodyHint
           ? `${teamName} Football: ${governingBodyHint} Team Guide`
           : `${teamName} Football: Texas Team Guide`;
-    const description = editorial?.seo?.description ?? (program
+    const description = participation?.description ?? editorial?.seo?.description ?? (program
       ? `${teamName} football: ${classification}${enrollment}. See 2026 district opponents, verified school and venue links where available, UIL history, scores and schedule sources.`
       : `${teamName} football: ${classification}. See verified association, school, venue and current-season sources where available; non-UIL programs are not forced into UIL classifications.`);
     const url = `${siteUrl}${canonicalPath}`;
@@ -56,7 +59,7 @@ export const Route = createFileRoute('/texas-high-school-football-teams/$slug')(
     return {
       meta: applyGoogleOnlyNoindex(buildMeta(texasDefinedBrand, {
         canonicalPath,
-        title: editorial?.seo?.title ?? defaultTitle,
+        title: participation?.title ?? editorial?.seo?.title ?? defaultTitle,
         description,
       }), isFootballTeamGoogleIndexReady(slug)),
       links: [canonicalLink(texasDefinedBrand, canonicalPath)],
@@ -67,14 +70,14 @@ export const Route = createFileRoute('/texas-high-school-football-teams/$slug')(
             '@type': 'WebPage',
             '@id': `${url}#page`,
             url,
-            name: `${teamName} Football Profile`,
+            name: participation?.title ?? `${teamName} Football Profile`,
             description,
             // Only significant editorial revisions receive a truthful WebPage dateModified.
             dateModified: slug === 'aubrey' ? '2026-11-22' : undefined,
             isPartOf: { '@id': `${siteUrl}/#website` },
             about: {
               '@type': 'HighSchool',
-              name: displayName,
+              name: participation?.schoolName ?? displayName,
               address: program?.city ? {
                 '@type': 'PostalAddress',
                 addressLocality: program.city,
@@ -83,7 +86,7 @@ export const Route = createFileRoute('/texas-high-school-football-teams/$slug')(
               } : undefined,
             },
           },
-          {
+          ...(!participation ? [{
             '@type': 'SportsTeam',
             '@id': `${url}#football-team`,
             name: sportsTeamName,
@@ -103,7 +106,7 @@ export const Route = createFileRoute('/texas-high-school-football-teams/$slug')(
               },
             } : undefined,
             description: sportsTeamDescription,
-          },
+          }] : []),
           ...(faq.length ? [{
             '@type': 'FAQPage',
             '@id': `${url}#faq`,
@@ -123,7 +126,7 @@ export const Route = createFileRoute('/texas-high-school-football-teams/$slug')(
               { '@type': 'ListItem', position: 1, name: 'Home', item: `${siteUrl}/` },
               { '@type': 'ListItem', position: 2, name: 'Texas Sports', item: `${siteUrl}/sports` },
               { '@type': 'ListItem', position: 3, name: 'High School Football Teams', item: `${siteUrl}/texas-high-school-football-teams` },
-              { '@type': 'ListItem', position: 4, name: displayName, item: url },
+              { '@type': 'ListItem', position: 4, name: participation?.schoolName ?? displayName, item: url },
             ],
           },
         ],

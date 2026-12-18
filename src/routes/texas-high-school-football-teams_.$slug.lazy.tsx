@@ -1,3 +1,4 @@
+import { getMesquitePtaaParticipation } from '@/data/high-school-football/mesquite-ptaa-participation';
 import { BATCH033_FIFTH_FIVE_COUNTY_EDGES } from '@/data/high-school-football/batch033-fifth-five-county-evidence';
 import { BATCH033_FOURTH_FIVE_COUNTY_EDGES } from '@/data/high-school-football/batch033-fourth-five-county-evidence';
 import { BATCH033_THIRD_FIVE_COUNTY_EDGES } from '@/data/high-school-football/batch033-third-five-county-evidence';
@@ -718,6 +719,39 @@ function Page() {
   const enrollmentBasedBand = program
     ? uilFootballEnrollmentBandForEnrollment(program.uilEnrollment)
     : null;
+
+  const participation = getMesquitePtaaParticipation(slug);
+  if (participation) return (
+    <Container className="pb-16 pt-12 sm:pb-24 sm:pt-16">
+      <article className="mx-auto max-w-4xl space-y-8">
+        <nav aria-label="Breadcrumb" className="text-sm">
+          <Link to="/">Home</Link> / <Link to="/sports">Texas Sports</Link> /{' '}
+          <a href="/texas-high-school-football-teams">High school football teams</a> /{' '}
+          <span aria-current="page">{participation.schoolName}</span>
+        </nav>
+        <header>
+          <h1 className="font-display text-4xl sm:text-6xl">{participation.title}</h1>
+          <p className="mt-4 text-lg leading-8">{participation.description}</p>
+        </header>
+        <section aria-labelledby="ptaa-faq">
+          <h2 id="ptaa-faq" className="font-display text-2xl">Campus and football status</h2>
+          <dl className="mt-3 space-y-4">
+            {participation.faq.map(({ question, answer }) => (
+              <div key={question}><dt className="font-semibold">{question}</dt><dd className="mt-1">{answer}</dd></div>
+            ))}
+          </dl>
+        </section>
+        <section aria-labelledby="ptaa-sources">
+          <h2 id="ptaa-sources" className="font-display text-2xl">Official sources</h2>
+          <ul className="mt-3 list-disc space-y-2 pl-5">
+            {participation.sources.map(({ label, url }) => (
+              <li key={url}><a href={url} className="text-primary underline underline-offset-4">{label}</a></li>
+            ))}
+          </ul>
+        </section>
+      </article>
+    </Container>
+  );
 
   return (
     <Container className="pb-16 pt-12 sm:pb-24 sm:pt-16">
