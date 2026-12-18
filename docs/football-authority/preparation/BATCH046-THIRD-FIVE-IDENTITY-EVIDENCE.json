@@ -1,0 +1,40 @@
+{
+  "status": "SOURCE_PREP_ONLY",
+  "records": [
+    {
+      "slug": "seagraves",
+      "mascot": "Eagles",
+      "identitySource": "https://www.seagravesisd.net/",
+      "watch": "https://www.seagravesisd.net/page/high-school-athletic-dept",
+      "held": false
+    },
+    {
+      "slug": "sealy",
+      "mascot": "Tigers",
+      "identitySource": "https://www.sealytigers.com/sport/football/boys/",
+      "watch": "https://www.sealytigers.com/sport/football/boys/",
+      "held": false
+    },
+    {
+      "slug": "seguin",
+      "mascot": "Matadors",
+      "identitySource": "https://www.seguin.k12.tx.us/page/aboutus",
+      "watch": "https://www.seguin.k12.tx.us/page/athletics.home",
+      "held": false
+    },
+    {
+      "slug": "seminole",
+      "mascot": "Indians",
+      "identitySource": "https://www.seminoleathletics.org/news/120161",
+      "watch": "https://www.seminoleathletics.org/sport/football/boys/",
+      "held": false
+    },
+    {
+      "slug": "seymour",
+      "mascot": "Panthers",
+      "identitySource": "https://fan.hudl.com/usa/tx/munday/organization/18333/munday",
+      "watch": "https://www.seymour-isd.net/high-school",
+      "held": false
+    }
+  ]
+}
