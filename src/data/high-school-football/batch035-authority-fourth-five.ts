@@ -13,7 +13,7 @@ export const BATCH035_AUTHORITY_FOURTH_FIVE = {
       "The UIL archive records a 3–3 title-game tie with Sonora in 1971 and a 17–8 title win over De Leon in 1976. Those are historical 1A results; read the original classification in the archive rather than applying its present meaning to a comparison with today’s enrollment-based conference.",
       "The 2026–28 football cycle puts Barbers Hill in 6A District 18. That alignment number is different from the division assigned to a playoff entry: the UIL’s 2026 bi-district broadcast sheet lists the Eagles against Atascocita. A calendar can use both labels without saying the district produced two Eagles teams.",
       "Barbers Hill’s athletics department identifies Eagle Stadium for home varsity, junior varsity and freshman games. Because all three levels use the facility, Eagle Stadium alone does not confirm you are looking at the Friday team. Match the contest label and opponent on the official football page before using an athletics listing.",
-      "For an old box score, begin in the UIL archive by year and opponent, not with the current schedule. When arranging a future trip, do the reverse: open the athletics page first and confirm which team is hosting. The archive will not establish a gate assignment or guarantee a stream for a different night."
+      "For an old box score, begin in the UIL archive by year and opponent, not with the current schedule. When arranging a future trip, do the reverse: open the athletics page first and confirm which team is hosting. The archive will not establish a gate assignment or guarantee a stream for a different night. When a historic source lists Barbers Hill as co-champion, retain the co-title label instead of blending that season with the later outright title. The current football calendar is the better starting point for a trip."
     ],
     "faq": [
       {
@@ -95,7 +95,7 @@ export const BATCH035_AUTHORITY_FOURTH_FIVE = {
       "UIL’s 2026–28 placement puts Monte Alto in 2A Division I District 16 for eleven-player football. That document identifies a league assignment, not a complete set of game dates. In particular, do not turn an old district list or an open calendar slot into a claim about who plays on a specific Friday.",
       "When the district posted that football season was approaching on July 15, 2026, it gave families an official starting point for that year’s updates. Its athletics listing is the place to look for the individual event. A notice celebrating the return of football is different from a completed result or a revised kickoff.",
       "Homecoming material is especially easy to misread if it gets separated from the date. Monte Alto’s October 2025 notice advertises a parade and tailgate, and the school district posted a separate homecoming announcement in September 2026. Use the title of each item to distinguish the community gathering from the varsity game itself.",
-      "On a trip to watch the Blue Devils, compare the district calendar with the opponent’s own listing if a game appears to have moved. For a school appointment, use the early college campus listing instead. Neither the homecoming post nor the football realignment is enough on its own to identify where away visitors must enter."
+      "On a trip to watch the Blue Devils, compare the district calendar with the opponent’s own listing if a game appears to have moved. For a school appointment, use the early college campus listing instead. Neither the homecoming post nor the football realignment is enough on its own to identify where away visitors must enter. Keep the district’s homecoming notice as context for that game, not as a standing away-fan instruction. For a change of site, compare the opponent and date on the newer athletics notice."
     ],
     "faq": [
       {
@@ -178,7 +178,7 @@ export const BATCH035_AUTHORITY_FOURTH_FIVE = {
       "Both schools appear in UIL’s current 5A Division II District 9. Compare the team names before interpreting a replay, a score or a district place: the Bears and Lions share a school district but their wins, losses and playoff records are not shared. The district’s rivalry notice labels the teams separately.",
       "Montgomery ISD calls its head-to-head football game the Mo-Town Showdown. For September 18, 2026, the district identified a Bears side and a Lions side at MISD Stadium. That event has unusually detailed directions because both communities attend; the archived directions are not a standing promise about admission or seating for every game.",
       "The district’s stadium guide lists different approaches for home and away spectators. That distinction matters even within Montgomery ISD: a campus address, the broad athletic complex and MISD Stadium can all appear in search results. Choose the side specified on the latest dated notice instead of routing to a campus by name.",
-      "The Bears’ Montgomery High School clubs and activities page identifies the school’s football program independently of the district rivalry. For general program information begin there; for a specific ticket or access question use the district’s event posting. A rivalry announcement does not replace a full district schedule or prove a result."
+      "The Bears’ Montgomery High School clubs and activities page identifies the school’s football program independently of the district rivalry. For general program information begin there; for a specific ticket or access question use the district’s event posting. A rivalry announcement does not replace a full district schedule or prove a result. For a rivalry ticket, distinguish Bears as the school name from MISD as the facility operator. Then use the game listing to confirm the home or visitor designation, since shared district labels cannot settle it."
     ],
     "faq": [
       {
@@ -261,7 +261,7 @@ export const BATCH035_AUTHORITY_FOURTH_FIVE = {
       "The Lions share 5A Division II District 9 with Montgomery High in the 2026–28 UIL football cycle. The relationship therefore has two layers: families may hear both schools discussed in an MISD announcement, but the league table still gives each its own line. Other UIL sports can publish different district placements.",
       "Lake Creek’s campus faculty directory links to a Lions football schedule resource covering freshman, junior varsity and varsity. To avoid arriving for the wrong kickoff, look for the level designation first and compare it with the date. For a special event the school district can publish its own supplemental information.",
       "For the September 2026 Mo-Town Showdown, Montgomery ISD identified a Lake Creek Lions side of MISD Stadium separate from Montgomery’s Bears side. That was guidance for a dated rivalry game, not a permanent assumption to apply to every host. Review the newest instructions before using the location from a screenshot.",
-      "The high school campus on Homeplace Boulevard is useful for school identification. It is not the street address given in the district’s MISD Stadium guide for the matchup. Travelers should distinguish the Lions’ campus, an event’s actual venue and the instructions for entering on the correct side. Those are different pieces of information."
+      "The high school campus on Homeplace Boulevard is useful for school identification. It is not the street address given in the district’s MISD Stadium guide for the matchup. Travelers should distinguish the Lions’ campus, an event’s actual venue and the instructions for entering on the correct side. Those are different pieces of information. When a district page lists Lake Creek and Montgomery together, keep the Lions’ school name in the search for records. Use the district’s game-specific stadium instructions, not the school homepage, to route a trip."
     ],
     "faq": [
       {
@@ -344,7 +344,7 @@ export const BATCH035_AUTHORITY_FOURTH_FIVE = {
       "Moody’s October 2026 calendar shows why the date and team level must be read together. It listed junior varsity and middle school against Thorndale away on October 1 and Moody varsity against Thorndale at home October 2. One opponent on successive days did not mean both events used the same venue.",
       "On the following week the schedule reversed that pattern. Moody listed the younger groups against Rosebud-Lott at Bearcat Stadium on October 8, then listed the varsity at Rosebud-Lott October 9. For a varsity trip the younger teams’ home location is not a useful substitute for the Friday opponent’s listing.",
       "The calendar explicitly called the October 16 varsity game against Bruceville-Eddy the homecoming matchup at Bearcat Stadium. It also carried other school activities on surrounding days. If your purpose is to see football rather than attend a school celebration, use the specific varsity listing instead of relying on the broader homecoming banner.",
-      "Home and away indicated by the official district schedule are much stronger planning signals than the first location attached to a search result. Find the dated event from the Moody athletics portal and check the host’s own instructions if you are driving out of town. An archived October listing cannot tell you the next home date."
+      "Home and away indicated by the official district schedule are much stronger planning signals than the first location attached to a search result. Find the dated event from the Moody athletics portal and check the host’s own instructions if you are driving out of town. An archived October listing cannot tell you the next home date. If the varsity and younger listings share an opponent, copy the entire varsity event rather than forwarding just a date or opponent. That preserves the level and home-away distinction reflected in the school calendar."
     ],
     "faq": [
       {
@@ -398,7 +398,8 @@ export const BATCH035_AUTHORITY_FOURTH_FIVE = {
     "sources": [
       "https://hs.moodyisd.org/apps/pages/index.jsp?pREC_ID=1520547&type=d&uREC_ID=1170803",
       "https://www.moodyisd.org/apps/events/2026/10/?id=0&id=3",
-      "https://realignment.uiltexas.org/alignments/2026/2AD1FB2026.pdf"
+      "https://realignment.uiltexas.org/alignments/2026/2AD1FB2026.pdf",
+      "https://hs.moodyisd.org/apps/pages/index.jsp?pREC_ID=1507520&type=d&uREC_ID=1170832"
     ],
     "association": "UIL",
     "classification": "2A",
