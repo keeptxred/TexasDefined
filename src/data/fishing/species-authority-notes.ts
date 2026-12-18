@@ -225,6 +225,12 @@ export const FISH_AUTHORITY_SOURCES = {
     "witness": "Without close examination",
     "checkedAt": "2026-12-18"
   },
+  "garHarvestReporting": {
+    "url": "https://tpwd.texas.gov/regulations/outdoor-annual/fishing/freshwater-fishing/gar-closure",
+    "label": "TPWD alligator gar harvest reporting and temporary closures",
+    "witness": "must be reported within 24 hours",
+    "checkedAt": "2026-12-18"
+  },
   "ladybirdFishregs": {
     "url": "https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=0737",
     "label": "TPWD water-specific Lady Bird Lake fishing regulations",
@@ -538,7 +544,7 @@ export const FISH_AUTHORITY_NOTES: Record<string,FishAuthorityNote> = {
     "editorialUpdatedAt": "2026-12-18",
     "title": "Alligator Gar in Texas: Identification & Responsible Fishing",
     "description": "Recognize the broad-snouted alligator gar, compare spotted gar and check waterbody-specific harvest restrictions.",
-    "guidance": "A juvenile alligator gar can be mistaken for spotted gar. Compare the broad, flattened snout with the spotted gar’s round marks on top of the head and on the paired fins; size or body spots alone are not enough. If you cannot identify the fish, do not keep it. Check TPWD rules for the exact stretch and method before fishing. Lady Bird Lake lists a daily bag of one alligator gar of any size; that is a rule, not evidence that alligator gar are currently present or abundant there.",
+    "guidance": "A juvenile alligator gar can be mistaken for spotted gar. Compare the broad, flattened snout with the spotted gar’s round marks on top of the head and on the paired fins; size or body spots alone are not enough. If you cannot identify the fish, do not keep it. Check TPWD rules for the exact stretch and method before fishing. Lady Bird Lake lists a daily bag of one alligator gar of any size; that is a rule, not evidence that alligator gar are currently present or abundant there. If you lawfully keep an alligator gar from Texas public waters, report the harvest to TPWD within 24 hours using the Texas Hunt & Fish app or online. Falcon International Reservoir is the exception to this reporting requirement.",
     "source": "limits",
     "related": [
       "spotted-gar",
@@ -548,7 +554,8 @@ export const FISH_AUTHORITY_NOTES: Record<string,FishAuthorityNote> = {
     "extraSources": [
       "freshwater",
       "garIdentification",
-      "ladybirdFishregs"
+      "ladybirdFishregs",
+      "garHarvestReporting"
     ]
   },
   "freshwater-drum": {
