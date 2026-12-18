@@ -1,0 +1,40 @@
+{
+  "status": "SOURCE_PREP_ONLY",
+  "records": [
+    {
+      "slug": "pasadena-rayburn",
+      "mascot": "Texans",
+      "identitySource": "https://rayburn.pasadenaisd.org/52156_2",
+      "watch": "https://rayburn.pasadenaisd.org/89130_2",
+      "held": false
+    },
+    {
+      "slug": "pasadena-south-houston",
+      "mascot": "Trojans",
+      "identitySource": "https://southhoustonhs.pasadenaisd.org/12435_4",
+      "watch": "https://southhoustonhs.pasadenaisd.org/52165_2",
+      "held": false
+    },
+    {
+      "slug": "pathway-academy",
+      "mascot": "Warriors",
+      "identitySource": "https://www.pathwayhc.org/athletics",
+      "watch": "https://www.pathwayhc.org/event-calendar",
+      "held": true
+    },
+    {
+      "slug": "pattonville-prairiland",
+      "mascot": "Patriots",
+      "identitySource": "https://www.prairiland.net/18351",
+      "watch": "https://www.prairiland.net/123004_2",
+      "held": false
+    },
+    {
+      "slug": "pawnee",
+      "mascot": "Indians",
+      "identitySource": "https://pawneeisd.net/",
+      "watch": "https://www.pawneeisd.net/athletics",
+      "held": true
+    }
+  ]
+}
