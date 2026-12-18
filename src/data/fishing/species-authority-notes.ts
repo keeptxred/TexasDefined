@@ -278,7 +278,7 @@ export function fishAuthoritySourceCheckedAt(key: keyof typeof FISH_AUTHORITY_SO
 export interface FishAuthorityNote { editorialUpdatedAt?: string; title: string; description: string; guidance: string; source: keyof typeof FISH_AUTHORITY_SOURCES; extraSources?: readonly (keyof typeof FISH_AUTHORITY_SOURCES)[]; related: readonly string[]; lakes: readonly string[]; riverGuides?: readonly {slug:string; name:string}[]; }
 export const FISH_AUTHORITY_NOTES: Record<string,FishAuthorityNote> = {
   "largemouth-bass": {
-    "editorialUpdatedAt": "2026-12-09",
+    "editorialUpdatedAt": "2026-12-18",
     "title": "Largemouth Bass in Texas: Lakes, Tackle & Identification",
     "description": "Identify largemouth bass by jaw extension and markings, then choose a Texas lake or river and a presentation suited to its cover.",
     "guidance": "For a first trip, separate cover fishing from river fishing. Around flooded timber or vegetation, work the edges before moving deeper; in moving water, focus on current breaks rather than assuming a reservoir pattern will transfer. TPWD identifies the South Llano as an opportunity for both largemouth and Guadalupe bass, so compare the fish before applying harvest rules. Lake Fork is a lake-specific planning example: TPWD documents its largemouth fishery and special harvest rules. Pick a cover edge such as flooded timber and check the lake rules before deciding whether to keep a fish.",
@@ -303,6 +303,7 @@ export const FISH_AUTHORITY_NOTES: Record<string,FishAuthorityNote> = {
     ]
   },
   "smallmouth-bass": {
+    "editorialUpdatedAt": "2026-12-18",
     "title": "Smallmouth Bass in Texas: Rocky Water & Identification",
     "description": "Learn how to recognize smallmouth bass, choose rocky or flowing habitat and distinguish it from Texas' other black bass.",
     "guidance": "TPWD reports that smallmouth have been stocked in Texas, including Edwards Plateau streams. Rocky points, shoals and current edges offer a useful starting pattern; start with a small crawfish-style or minnow presentation and adjust to depth. Do not assume every Hill Country bass is a smallmouth: Guadalupe bass and hybrids complicate identification. For identification, look at the jaw with the mouth closed, check the connected dorsal fins, and compare the body bars. TPWD's species account gives 13–15 soft dorsal rays; use the comparison diagram because neither bars nor color alone settles the identification. At Stillhouse Hollow, TPWD describes a clear, deep reservoir with smallmouth bass. Use a small crawfish-style presentation on a rocky point and test the outer break if shallow rock has no activity; the lake page can help plan ramp access. This documents occurrence, not the day’s catch rate.",
@@ -349,6 +350,7 @@ export const FISH_AUTHORITY_NOTES: Record<string,FishAuthorityNote> = {
     "editorialUpdatedAt": "2026-11-30"
   },
   "spotted-bass": {
+    "editorialUpdatedAt": "2026-12-18",
     "title": "Spotted Bass in Texas: Identification & Fishing Habitat",
     "description": "Distinguish spotted bass from largemouth, Guadalupe and Alabama bass; learn which habitat and source records to check.",
     "guidance": "Do not count Alan Henry Reservoir's Alabama bass stocking as proof of spotted bass (Micropterus punctulatus). The two are separately recognized; TPWD's Alan Henry survey explains the historical management terminology. For spotted bass, verify the actual species in waterbody records and compare several identification traits rather than relying on a single spot or jaw measurement. TPWD groups Guadalupe, Alabama and spotted bass together for several visual characters; the jaw does not extend beyond the eye. Compare body markings and dorsal fins, and use confirmed geographic records as supporting evidence rather than treating a single mark as a definitive identification. Lake Palestine is a specific place to look: TPWD lists spotted bass by name there, separately from largemouth. Use that lake’s access guide and start where points or other cover meet a depth change; location alone cannot identify the fish.",
@@ -514,6 +516,7 @@ export const FISH_AUTHORITY_NOTES: Record<string,FishAuthorityNote> = {
     ]
   },
   "hybrid-striped-bass": {
+    "editorialUpdatedAt": "2026-12-18",
     "title": "Hybrid Striped Bass in Texas: Wipers & Identification",
     "description": "Understand the white bass and striped bass cross, distinguish hybrids and plan open-water fishing.",
     "guidance": "TPWD hatcheries produce a cross between a male white bass and female striped bass. A hybrid is not simply a striped bass with a broken stripe. Compare several characteristics using the official identification guidance; locate schools around baitfish and vary retrieval depth instead of assuming every surface disturbance is a hybrid. TPWD's comparison guide describes joined dorsal fins and broken stripes above the anal fin as hybrid clues. White bass typically have one tooth patch at the rear of the tongue; striped bass and hybrids have two. Use the full comparison, especially when the markings do not look typical. Belton Lake gives that approach a specific setting: TPWD describes hybrids traveling in schools on the main lake. Find the depth where fish are feeding before choosing a trolling pass or a legal live-bait presentation, then check Belton’s current rules before retaining any fish.",
