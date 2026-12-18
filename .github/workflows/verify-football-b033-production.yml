@@ -1,4 +1,4 @@
-name: Football Batch032 25-school live Chrome evidence (no graduation)
+name: Football Batch033 25-school live Chrome evidence (no graduation)
 on:
   workflow_run:
     workflows: ['Deploy TexasDefined production']
@@ -24,7 +24,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Require 25 authored Batch032 guides without premature registry promotion
+      - name: Require 25 authored Batch033 guides without premature registry promotion
         id: batch_scope
         shell: bash
         run: |
@@ -106,7 +106,7 @@ jobs:
           test -n "$CHROME_BIN"
           echo "CHROME_BIN=$CHROME_BIN" >> "$GITHUB_ENV"
           npm install --prefix /tmp/td-b033-chrome --no-save --no-package-lock --ignore-scripts playwright-core@1.56.1
-      - name: Verify all Batch032 schools and counties in real Chrome
+      - name: Verify all Batch033 schools and counties in real Chrome
         if: steps.batch_scope.outputs.active == 'true' && steps.release.outputs.ready == 'true'
         env:
           FOOTBALL_CHROME_SOURCE_SHA: ${{ steps.release.outputs.sha }}
@@ -118,7 +118,7 @@ jobs:
         run: |
           node --check scripts/ci/verify-football-b033-production.mjs
           node --experimental-strip-types scripts/ci/verify-football-b033-production.mjs
-      - name: Upload compact Batch032 machine evidence
+      - name: Upload compact Batch033 machine evidence
         id: original_evidence
         if: success() && steps.batch_scope.outputs.active == 'true' && steps.release.outputs.ready == 'true'
         uses: actions/upload-artifact@v4

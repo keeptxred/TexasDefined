@@ -1,11 +1,19 @@
 #!/usr/bin/env node
-// Batch032: real production Chrome, fail-closed on every assigned school and viewport.
+// Batch033: real production Chrome, fail-closed on every assigned school and viewport.
 import assert from 'node:assert/strict';
-import { BATCH032_PREPARED_COUNTY_EDGES } from '../../src/data/high-school-football/batch032-prepared-county-edges.ts';
-import { getBatch032Editorial } from '../../src/data/high-school-football/program-editorial-b033-loader.ts';
+import {FOOTBALL_PROGRAM_EDITORIAL_B033_FIRST_FIVE as p_first} from '../../src/data/high-school-football/program-editorial-b033-first-five.ts';
+import {BATCH033_FIRST_FIVE_COUNTY_EDGES as e_first} from '../../src/data/high-school-football/batch033-first-five-county-evidence.ts';
+import {FOOTBALL_PROGRAM_EDITORIAL_B033_SECOND_FIVE as p_second} from '../../src/data/high-school-football/program-editorial-b033-second-five.ts';
+import {BATCH033_SECOND_FIVE_COUNTY_EDGES as e_second} from '../../src/data/high-school-football/batch033-second-five-county-evidence.ts';
+import {FOOTBALL_PROGRAM_EDITORIAL_B033_THIRD_FIVE as p_third} from '../../src/data/high-school-football/program-editorial-b033-third-five.ts';
+import {BATCH033_THIRD_FIVE_COUNTY_EDGES as e_third} from '../../src/data/high-school-football/batch033-third-five-county-evidence.ts';
+import {FOOTBALL_PROGRAM_EDITORIAL_B033_FOURTH_FIVE as p_fourth} from '../../src/data/high-school-football/program-editorial-b033-fourth-five.ts';
+import {BATCH033_FOURTH_FIVE_COUNTY_EDGES as e_fourth} from '../../src/data/high-school-football/batch033-fourth-five-county-evidence.ts';
+import {FOOTBALL_PROGRAM_EDITORIAL_B033_FIFTH_FIVE as p_fifth} from '../../src/data/high-school-football/program-editorial-b033-fifth-five.ts';
+import {BATCH033_FIFTH_FIVE_COUNTY_EDGES as e_fifth} from '../../src/data/high-school-football/batch033-fifth-five-county-evidence.ts';
 
 import { getVerifiedFootballSchoolIdentity } from '../../src/data/high-school-football/school-identities.ts';
-import { requireBatch032Assigned } from './football-b033-preassignment.mjs';
+import { B033_ASSIGNMENT, batch033PreAssignmentView } from './football-b033-intake.mjs';
 import { createHash } from 'node:crypto';
 import {readFileSync,mkdirSync,writeFileSync} from 'node:fs';
 import {createRequire} from 'node:module';
@@ -31,16 +39,22 @@ const preflight=(name,fn)=>{try{fn();}catch(error){report.failures.push({slug:'p
 const reg=JSON.parse(readFileSync('docs/football-authority/REGISTRY.json','utf8'));
 report.schoolSlugs=[...reg.batch.slugs];
 preflight('registry and source boundary',()=>{
- requireBatch032Assigned(reg);
- assert.equal(report.batch,33,'Batch032 evidence must identify Batch032, not prior batch');
+ assert.deepEqual(reg.batch,B033_ASSIGNMENT,'exact Batch033 assignment');
+ assert.notEqual(batch033PreAssignmentView(reg),reg,'unchanged protected registry and prior certifications');
+ assert.equal(report.batch,33,'Batch033 evidence must identify Batch033, not prior batch');
  assert.equal(new Set(report.schoolSlugs).size,25,'exact 25 distinct canonical slugs');
- assert.equal(reg.schoolRecords.filter(s=>s.status==='VERIFIED').length,780,'preserve 780 historical certifications before Batch032 graduation');
+ assert.equal(reg.schoolRecords.filter(s=>s.status==='VERIFIED').length,780,'preserve 780 historical certifications before Batch033 graduation');
  for(const slug of report.schoolSlugs)assert.equal(reg.schoolRecords.find(s=>s.slug===slug)?.status,'NOT_REVIEWED','no source-only production graduation: '+slug);
  const authored=readFileSync('src/data/high-school-football/football-program-profile.server.ts','utf8');
- assert.ok(authored.includes('getBatch032Editorial(canonicalSlug)'),'missing authored SSR loader');
+ assert.ok(authored.includes('(FOOTBALL_PROGRAM_EDITORIAL_B033_FIRST_FIVE as Partial<Record<string, FootballProgramEditorial>>)[canonicalSlug]'),'missing authored SSR first slice');
+ assert.ok(authored.includes('(FOOTBALL_PROGRAM_EDITORIAL_B033_SECOND_FIVE as Partial<Record<string, FootballProgramEditorial>>)[canonicalSlug]'),'missing authored SSR second slice');
+ assert.ok(authored.includes('(FOOTBALL_PROGRAM_EDITORIAL_B033_THIRD_FIVE as Partial<Record<string, FootballProgramEditorial>>)[canonicalSlug]'),'missing authored SSR third slice');
+ assert.ok(authored.includes('(FOOTBALL_PROGRAM_EDITORIAL_B033_FOURTH_FIVE as Partial<Record<string, FootballProgramEditorial>>)[canonicalSlug]'),'missing authored SSR fourth slice');
+ assert.ok(authored.includes('(FOOTBALL_PROGRAM_EDITORIAL_B033_FIFTH_FIVE as Partial<Record<string, FootballProgramEditorial>>)[canonicalSlug]'),'missing authored SSR fifth slice');
 });
 preflight('exact school mascot identities before release acceptance',()=>{
-  const rows=JSON.parse(readFileSync('docs/football-authority/preparation/BATCH032-IDENTITY-EVIDENCE.json','utf8')).records;
+  const rows=["first","second","third","fourth","fifth"].flatMap(slice=>JSON.parse(readFileSync('docs/football-authority/preparation/BATCH033-'+slice.toUpperCase()+'-FIVE-RUNTIME-EVIDENCE.json','utf8')).records);
+  assert.equal(new Set(rows.map(row=>row.campusId)).size,25);
   assert.deepEqual(rows.map(row=>row.slug),reg.batch.slugs);
   for(const row of rows){const id=getVerifiedFootballSchoolIdentity(row.slug);assert.ok(id?.mascot?.length,row.slug);assert.equal(id?.sourceUrl,row.identitySource,row.slug);assert.ok(id.sourceUrl.startsWith('https://'),row.slug);}
 });
@@ -63,10 +77,10 @@ preflight('eligibility manifest of the pinned source',()=>{
  assert.deepEqual([eligible.length,staged.length],[18,7],'Exact B033 policy partition under committed manifest');
  report.manifestPolicy={eligible,staged};
 });
-const parsed=BATCH032_PREPARED_COUNTY_EDGES.map(({slug,county})=>({slug,county}));
+const parsed=[...e_first,...e_second,...e_third,...e_fourth,...e_fifth].map(({slug,county})=>({slug,county}));
 preflight('exactly 25 uniquely named campus counties',()=>{assert.equal(parsed.length,25);assert.equal(new Set(parsed.map(x=>x.slug)).size,25);assert.deepEqual(parsed.map(x=>x.slug),report.schoolSlugs);});
 const countyBySlug=new Map(parsed.map(({slug,county})=>[slug,county]));
-const editorialBySlug=Object.fromEntries(report.schoolSlugs.map(slug => [slug, getBatch032Editorial(slug)]));
+const editorialBySlug=Object.assign({},p_first,p_second,p_third,p_fourth,p_fifth);
 assert.deepEqual(Object.keys(editorialBySlug),report.schoolSlugs);
 for(const slug of report.schoolSlugs){
  const guide=editorialBySlug[slug];
@@ -74,7 +88,7 @@ for(const slug of report.schoolSlugs){
  assert.deepEqual([guide.overview.length,guide.faq.length,guide.milestones.length],[5,6,3],slug+' full profile');
 }
 if(bootstrapOnly){
- console.log('Batch032 browser bootstrap passed: 25 assigned identities, county edges, editorial records and manifest policies; no live evidence.');
+ console.log('Batch033 browser bootstrap passed: 25 assigned identities, county edges, editorial records and manifest policies; no live evidence.');
  process.exit(0);
 }
 save();
@@ -216,7 +230,7 @@ assert.equal(report.googleDeliveryChecks.length,25,'all 25 Google delivery polic
 assert.equal(report.screenshots.length,75,'all 75 screenshot artifacts required');
 assert.equal(report.identityChecks.length,75,'all 75 viewport-rendered mascot source and schema checks required');
 assert.equal(report.countyChecks.length,25,'all 25 county reciprocal checks required');
-assert.deepEqual(report.failures,[],'Batch032 Chrome failure');
+assert.deepEqual(report.failures,[],'Batch033 Chrome failure');
 // The Google-only sitemap must contain exactly the eligibility manifest's
 // cohort members; Bing's supplemental feed must contain the complement.
 // Neither feed implies an actual Google indexing decision.
@@ -260,7 +274,7 @@ try {
  });
  assert.equal(closingProof.status,200,'closing live Worker HTTP status');
  const closingWorker=closingProof.headers.get('x-texasdefined-worker-version')?.trim()||'';
- assert.equal(closingWorker,worker,'Worker changed during Batch032 acceptance');
+ assert.equal(closingWorker,worker,'Worker changed during Batch033 acceptance');
  report.closingProof={status:closingProof.status,workerVersion:closingWorker,checkedAt:new Date().toISOString()};
  report.closingOriginProof=await proveBothOrigins();
  save();
@@ -269,4 +283,4 @@ try {
  save();
  throw error;
 }
-console.log(`PASS: 75 Batch032 Chrome viewports, 25 county reciprocals, 25 source-backed mascot identities, 25 Googlebot/Bing metadata policies, ${report.sitemapPolicy.googleEligible} Google sitemap entries and ${report.sitemapPolicy.googleStaged} staged Bing feed entries, exact signed Worker/source; GSC indexing and human signoffs unasserted.`);
+console.log(`PASS: 75 Batch033 Chrome viewports, 25 county reciprocals, 25 source-backed mascot identities, 25 Googlebot/Bing metadata policies, ${report.sitemapPolicy.googleEligible} Google sitemap entries and ${report.sitemapPolicy.googleStaged} staged Bing feed entries, exact signed Worker/source; GSC indexing and human signoffs unasserted.`);
