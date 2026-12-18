@@ -532,6 +532,7 @@ export const FISH_AUTHORITY_NOTES: Record<string,FishAuthorityNote> = {
     ]
   },
   "alligator-gar": {
+    "editorialUpdatedAt": "2026-12-18",
     "title": "Alligator Gar in Texas: Identification & Responsible Fishing",
     "description": "Recognize the broad-snouted alligator gar, compare spotted gar and check waterbody-specific harvest restrictions.",
     "guidance": "A juvenile alligator gar can be mistaken for spotted gar. Compare the broad, flattened snout with the spotted gar’s round marks on top of the head and on the paired fins; size or body spots alone are not enough. If you cannot identify the fish, do not keep it. Check TPWD rules for the exact stretch and method before fishing. Lady Bird Lake lists a daily bag of one alligator gar of any size; that is a rule, not evidence that alligator gar are currently present or abundant there.",
@@ -646,6 +647,7 @@ export const FISH_AUTHORITY_NOTES: Record<string,FishAuthorityNote> = {
     ]
   },
   "common-carp": {
+    "editorialUpdatedAt": "2026-12-18",
     "title": "Common Carp in Texas: Identification & Bank Fishing",
     "description": "Recognize common carp and explore documented Texas carp waters, including Austin's Lady Bird Lake.",
     "guidance": "At Lady Bird Lake, find the barbels beside the upper jaw before using the carp rule; bronze color and a heavy body alone are not enough to distinguish a common carp from a buffalo. Measure the fish before keeping it: TPWD allows only one common carp 33 inches or longer per day at this lake; common carp under 33 inches have no daily bag limit there. Start a bank session at lawful access by watching for feeding shallows before putting a small bait on the bottom. TPWD’s July 2022 Lake Corpus Christi dough-bait record is a dated observation, not current abundance or a universal bait recommendation.",
@@ -662,6 +664,7 @@ export const FISH_AUTHORITY_NOTES: Record<string,FishAuthorityNote> = {
     ]
   },
   "spotted-gar": {
+    "editorialUpdatedAt": "2026-12-18",
     "title": "Spotted Gar in Texas: Identification & Backwater Fishing",
     "description": "Distinguish spotted gar from alligator gar and find documented historical Texas catch locations.",
     "guidance": "Check the top of the head and paired fins for round dark spots. Body spots alone can fool you: TPWD warns that juvenile alligator gar can resemble spotted gar, and shortnose gar lack the dark spots on the head and paired fins. If you see only the fish’s back at the surface, leave the identification open rather than applying the wrong harvest rule. TPWD’s Lake Fork and Sam Rayburn records document past catches, not present abundance; look along sheltered vegetated edges as a starting point, not a promise of a catch.",
