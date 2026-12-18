@@ -1,0 +1,40 @@
+{
+  "status": "SOURCE_PREP_ONLY",
+  "records": [
+    {
+      "slug": "taylor",
+      "mascot": "Ducks",
+      "identitySource": "https://taylorducks.org/",
+      "watch": "https://taylorducks.org/",
+      "held": false
+    },
+    {
+      "slug": "teague",
+      "mascot": "Lions",
+      "identitySource": "https://www.teagueisd.org/athletics",
+      "watch": "https://www.teagueisd.org/athletics",
+      "held": false
+    },
+    {
+      "slug": "temple",
+      "mascot": "Wildcats",
+      "identitySource": "https://www.templewildcats.com/",
+      "watch": "https://www.templewildcats.com/sport/football/boys/?tab=schedule",
+      "held": false
+    },
+    {
+      "slug": "tenaha",
+      "mascot": "Tigers",
+      "identitySource": "https://www.tenahaisd.com/page/homepage",
+      "watch": "https://www.tenahaisd.com/o/tenahaisd/page/athletics",
+      "held": false
+    },
+    {
+      "slug": "terrell",
+      "mascot": "Tigers",
+      "identitySource": "https://www.terrellisd.org/o/ths/page/about",
+      "watch": "https://www.terrellisd.org/o/ths/athletics/",
+      "held": false
+    }
+  ]
+}
