@@ -1,0 +1,40 @@
+{
+  "status": "SOURCE_PREP_ONLY",
+  "records": [
+    {
+      "slug": "south-san-antonio",
+      "mascot": "Bobcats",
+      "identitySource": "https://ssahs.southsanisd.net/about-us/principals-message",
+      "watch": "https://ssahs.southsanisd.net/calendar",
+      "held": false
+    },
+    {
+      "slug": "southland",
+      "mascot": "Eagles",
+      "identitySource": "https://www.southlandisd.net/227147_3",
+      "watch": "https://www.southlandisd.net/227147_3",
+      "held": false
+    },
+    {
+      "slug": "southwest-legacy",
+      "mascot": "Titans",
+      "identitySource": "https://swlhs.swisd.net/apps/news/article/1560216?categoryId=18910",
+      "watch": "https://www.swisd.net/apps/pages/index.jsp?pREC_ID=2318366&type=d&uREC_ID=2624505",
+      "held": false
+    },
+    {
+      "slug": "spearman",
+      "mascot": "Lynx",
+      "identitySource": "https://www.spearmanisd.net/live-feed?page_no=1",
+      "watch": "https://www.spearmanisd.net/live-feed/",
+      "held": false
+    },
+    {
+      "slug": "splendora",
+      "mascot": "Wildcats",
+      "identitySource": "https://www.splendoraisd.org/250976_3",
+      "watch": "https://www.splendoraisd.org/250976_3",
+      "held": false
+    }
+  ]
+}
