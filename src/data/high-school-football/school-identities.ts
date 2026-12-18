@@ -14,6 +14,11 @@ export type VerifiedFootballSchoolIdentity = {
 // Verify identities classification-first (6A, then 5A through 1A); the original user-supplied seed list
 // must never control profile availability, public order, or enrichment priority.
 export const VERIFIED_FOOTBALL_SCHOOL_IDENTITIES: readonly VerifiedFootballSchoolIdentity[] = [
+  {"slug":"mathis","mascot":"Pirates","sourceUrl":"https://mhs.mathisisd.org/facebook-1","sourceLabel":"Official campus or district mascot evidence","verifiedAt":"2026-12-17"},
+  {"slug":"maud","mascot":"Cardinals","sourceUrl":"https://www.maudisd.net/","sourceLabel":"Official campus or district mascot evidence","verifiedAt":"2026-12-17"},
+  {"slug":"may","mascot":"Tigers","sourceUrl":"https://www.mayisd.com/","sourceLabel":"Official campus or district mascot evidence","verifiedAt":"2026-12-17"},
+  {"slug":"maypearl","mascot":"Panthers","sourceUrl":"https://www.maypearlisd.org/about-our-district","sourceLabel":"Official campus or district mascot evidence","verifiedAt":"2026-12-17"},
+  {"slug":"mcallen","mascot":"Bulldogs","sourceUrl":"https://mchi.mcallenisd.org/o/mchi/page/contact","sourceLabel":"Official campus or district mascot evidence","verifiedAt":"2026-12-17"},
   {"slug":"marlin","mascot":"Bulldogs","sourceUrl":"https://www.marlinisd.org/departments/athletics","sourceLabel":"Official campus or district mascot evidence","verifiedAt":"2026-12-17"},
   {"slug":"marshall","mascot":"Mavericks","sourceUrl":"https://www.marshallisd.com/","sourceLabel":"Official campus or district mascot evidence","verifiedAt":"2026-12-17"},
   {"slug":"mart","mascot":"Panthers","sourceUrl":"https://www.martisd.org/live-feed/?page_no=1","sourceLabel":"Official campus or district mascot evidence","verifiedAt":"2026-12-17"},

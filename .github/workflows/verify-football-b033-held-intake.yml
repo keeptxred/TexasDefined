@@ -18,4 +18,4 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
-      - run: node --test scripts/ci/football-b033-intake.test.mjs scripts/ci/football-b033-publication.test.mjs scripts/ci/football-b033-first-ten-publication.test.mjs scripts/ci/football-b033-first-five-runtime.test.mjs scripts/ci/football-b033-second-five-runtime.test.mjs scripts/ci/football-b033-third-five-runtime.test.mjs scripts/ci/football-b033-fourth-five-runtime.test.mjs
+      - run: node --test scripts/ci/football-b033-intake.test.mjs scripts/ci/football-b033-publication.test.mjs scripts/ci/football-b033-first-ten-publication.test.mjs scripts/ci/football-b033-first-five-runtime.test.mjs scripts/ci/football-b033-second-five-runtime.test.mjs scripts/ci/football-b033-third-five-runtime.test.mjs scripts/ci/football-b033-fourth-five-runtime.test.mjs scripts/ci/football-b033-fifth-five-runtime.test.mjs scripts/ci/football-b033-all-runtime.test.mjs
