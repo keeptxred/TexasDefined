@@ -17,3 +17,18 @@ test('exact 25 existing assigned rows, 31 certificates and 1267 other records un
  assert.equal(diff,25);for(const k of ['VERIFIED','IMPLEMENTED','NOT_REVIEWED'])assert.equal(now.schoolRecords.filter(x=>x.status===k).length,now.counts[k]);
 });
 test('signed production, archived audit and split are exact',()=>{const x=now.batch.technicalAcceptance;assert.equal(x.productionDeploymentGitSha,'07edee1f4e0b3305f8ee5f53653e2194e7386c51');assert.equal(x.verifiedLedgerStatusId,25164961748);assert.equal(x.independentPngDecodes,75);assert.equal(x.independentRenderedIdentityViewportCases,75);assert.equal(x.googleSitemapEligible,19);assert.equal(x.googlebotStagedBingOnly,6);assert.equal(x.independentArtifactAuditRunId,50202164997);assert.equal(x.independentArtifactAuditArtifactId,17184361876);assert.equal(x.independentArtifactAuditArtifactSha256,'87a93a0b9d609eaec1d9d358db8e518304b7fbc428b7ffe314063441dba51eab');});
+
+import {batch032AssignedHistoryView,batch032PreAssignmentView,certifiedBatch032,requireBatch032Assigned} from './football-b032-preassignment.mjs';
+test('only this exact certification maps back to assigned history',()=>{
+ assert.equal(certifiedBatch032(now),true);
+ assert.deepEqual(batch032AssignedHistoryView(now),old);
+ assert.equal(batch032PreAssignmentView(now).batch.number,31);
+ assert.throws(()=>requireBatch032Assigned(now));
+ for(const change of [
+  x=>{x.completedBatches[15].state='FORGED';},
+  x=>{x.schoolRecords.find(r=>r.batch!==32).name+=' forged';},
+  x=>{x.schoolRecords.find(r=>r.batch===32).acceptanceEvidenceArtifact=1;},
+  x=>{x.batch.technicalAcceptance.independentArtifactAuditRunId=1;},
+  x=>{x.counts.VERIFIED=781;}
+ ]){const bad=structuredClone(now);change(bad);assert.equal(certifiedBatch032(bad),false);assert.equal(batch032PreAssignmentView(bad),bad);}
+});
