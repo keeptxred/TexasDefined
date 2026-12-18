@@ -151,16 +151,34 @@ try {
           }
           const required = ["How to Identify ", "Look for these markings", "Compare with similar fish", "Size in the field guide", "Texas waters and habitat", "On-the-water approach"];
           for (const phrase of required) if (!content.headings.some(h => h.includes(phrase))) row.failures.push("identification_section_missing_" + phrase.replaceAll(" ", "_"));
-          const fishImages = content.images.filter(i => i.alt.toLowerCase().includes(slug.replaceAll("-", " ").split(" ")[0]));
+          const first = slug.replaceAll("-", " ").split(" ")[0];
+          const fishImages = content.images.filter(i => i.alt.toLowerCase().includes(first));
           if (!fishImages.length) row.failures.push("species_image_alt_missing");
           else {
-            if (!fishImages.some(i => i.complete && i.naturalWidth > 40)) {
-              try {
-                await page.waitForFunction(first => [...document.images].some(i => (i.alt || "").toLowerCase().includes(first) && i.complete && i.naturalWidth > 40), slug.replaceAll("-", " ").split(" ")[0], { timeout: 12000 });
-              } catch { row.failures.push("species_image_not_decoded"); }
+            const selector = `img[alt*="${first}" i]`;
+            const image = page.locator(selector).first();
+            try {
+              // The dedicated largemouth guide places its identification photo far below
+              // the fold. Exercise real lazy-loading as a visitor scrolls; do not change
+              // loading policy or accept a tag that has not decoded.
+              if (!fishImages[0].complete || fishImages[0].naturalWidth <= 40) {
+                await image.scrollIntoViewIfNeeded({ timeout: 12000 });
+              }
+              await page.waitForFunction(sel => {
+                const im = document.querySelector(sel);
+                return Boolean(im?.complete && im.naturalWidth > 40 && im.naturalHeight > 40);
+              }, selector, { timeout: 12000 });
+              const decoded = await image.evaluate(im => ({ src: im.currentSrc || im.src, width: im.naturalWidth, height: im.naturalHeight }));
+              row.imageSrc = decoded.src;
+              row.imageDecoded = true;
+              if (slug === "largemouth-bass" && (decoded.src !== ORIGIN + "/images/fishing/largemouth-bass-usfws-20230614.jpg" || decoded.width !== 1280 || decoded.height !== 723)) {
+                row.failures.push("largemouth_governed_local_image_mismatch");
+              }
+            } catch {
+              row.imageSrc = fishImages[0].currentSrc;
+              row.imageDecoded = false;
+              row.failures.push("species_image_not_decoded");
             }
-            row.imageSrc = fishImages[0].currentSrc;
-            row.imageDecoded = !row.failures.includes("species_image_not_decoded");
           }
         }
         if (newFish.has(slug)) {
@@ -169,6 +187,7 @@ try {
         }
         if (row.jsErrors.length) row.failures.push("uncaught_js_error");
         if (width === 390 && newFish.has(slug)) {
+          await page.evaluate(() => window.scrollTo(0, 0));
           await page.screenshot({ path: OUT + "/" + slug + "-mobile-hero.png", animations: "disabled" });
           const section = page.locator("#field-identification");
           if (await section.count()) {
