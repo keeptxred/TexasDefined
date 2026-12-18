@@ -5,25 +5,26 @@ import {hostedIdentity} from './audit-read-fish-guide-2-release.mjs';
 const O='https://texasdefined.com', D='2026-12-18';
 const paths=['largemouth-bass','smallmouth-bass','spotted-bass','hybrid-striped-bass','alligator-gar','spotted-gar','common-carp'].map(s=>'/fishing/species/'+s);
 const conroe='/fishing/lakes/lake-conroe/camping';
-const attr=(tag,k)=>tag.match(new RegExp(String.raw`(?:^|s)${k}=["']([^"']*)["']`, 'i'))?.[1];
+const attr=(tag,k)=>tag.match(new RegExp(String.raw`(?:^|\s)${k}=["']([^"']*)["']`, 'i'))?.[1];
 const flat=v=>v&&typeof v==='object'?[v,...Object.values(v).flatMap(flat)]:[];
 const cagle=['check the official listing for your dates','confirm the current reservation process with the Forest Service','Stubblefield offers first-come primitive camping','day-use access point, not a campground'];
 
 function page(h,robot,path){
   const tags=re=>[...h.matchAll(re)].map(m=>m[0]);
-  assert.deepEqual(tags(/<link[^>]*>/gi).filter(t=>attr(t,'rel')==='canonical').map(t=>attr(t,'href')),[O+path],path);
-  assert.doesNotMatch([robot,...tags(/<meta[^>]*>/gi).filter(t=>/^(robots|googlebot|bingbot)$/i.test(attr(t,'name')??'')).map(t=>attr(t,'content')??'')].join(','),/(noindex|none)/i,path);
-  const main=h.match(/<main[^>]*>([sS]*?)</main>/i)?.[1]??'';
-  assert.match(main,/<h1/i,path);
+  assert.deepEqual(tags(/<link\b[^>]*>/gi).filter(t=>attr(t,'rel')==='canonical').map(t=>attr(t,'href')),[O+path],path);
+  assert.doesNotMatch([robot,...tags(/<meta\b[^>]*>/gi).filter(t=>/^(robots|googlebot|bingbot)$/i.test(attr(t,'name')??'')).map(t=>attr(t,'content')??'')].join(','),/\b(noindex|none)\b/i,path);
+  const main=h.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i)?.[1]??'';
+  assert.match(main,/<h1\b/i,path);
   if(path===conroe){for(const s of cagle)assert(main.includes(s),s);return;}
-  const nodes=[...h.matchAll(/<script[^>]*type=["']application/ld+json["'][^>]*>([sS]*?)</script>/gi)].flatMap(m=>flat(JSON.parse(m[1])));
+  const nodes=[...h.matchAll(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)].flatMap(m=>flat(JSON.parse(m[1])));
   const wp=nodes.filter(v=>[v['@type']].flat().includes('WebPage')&&(v.url===O+path||v['@id']===O+path));
   assert(wp.length&&wp.every(v=>v.dateModified===D),path+' WebPage dates '+JSON.stringify(wp.map(v=>v.dateModified)));
 }
 function sitemap(xml,targets=paths){for(const path of targets){
-  const rows=[...xml.matchAll(/<url>([sS]*?)</url>/gi)].map(m=>m[1]).filter(v=>v.includes('<loc>'+O+path+'</loc>'));
+  const rows=[...xml.matchAll(/<url>([\s\S]*?)<\/url>/gi)].map(m=>m[1]).filter(v=>v.includes('<loc>'+O+path+'</loc>'));
   assert.equal(rows.length,1,path);
-  assert(rows[0].includes('<lastmod>'+D+'</lastmod>'),path+' lastmod');
+  const observed=rows[0].match(/<lastmod>([^<]+)<\/lastmod>/i)?.[1];
+  assert.equal(observed,D,path+' sitemap lastmod '+(observed?'returned '+observed:'absent'));
 }}
 function check(r,worker,path,type){
   assert.equal(r.status,200,path);
@@ -32,7 +33,7 @@ function check(r,worker,path,type){
 }
 if(process.argv[2]==='--self-test'){
   const s=paths[0], html=p=>'<link href="'+O+p+'" rel="canonical"><meta name="robots" content="index,follow"><main><h1>A guide</h1>'+cagle.join('. ')+'</main>';
-  const h=html(s)+'<script type="application/ld+json">{"@graph":[{"@id":"'+O+s+'","@type":"WebPage","description":"\u003cProtected","dateModified":"'+D+'"}]}</script>';
+  const h=html(s)+'<script type="application/ld+json">{"@graph":[{"@id":"'+O+s+'","@type":"WebPage","description":"\\u003cProtected","dateModified":"'+D+'"}]}</script>';
   page(h,'',s);page(html(conroe),'',conroe);assert.throws(()=>page(h,'noindex',s));
   assert.throws(()=>page(h.replace(D,'2026-11-27'),'',s));
   assert.throws(()=>page(html(conroe).replace(cagle[1],''),'',conroe));
@@ -49,10 +50,11 @@ if(process.argv[2]==='--self-test'){
   });
   async function get(path,type){
     const r=await fetch(O+path,{redirect:'manual',signal:AbortSignal.timeout(25000),headers:{'Cache-Control':'no-cache, no-store'}});
+    console.log('HTTP',path,JSON.stringify(Object.fromEntries(['x-texasdefined-worker-version','cf-cache-status','age','cache-control','content-type'].map(k=>[k,r.headers.get(k)]))));
     check(r,identity.workerVersion,path,type);return r;
   }
   for(const p of [...paths,conroe]){
-    const r=await get(p,/text/html/i);page(await r.text(),r.headers.get('x-robots-tag')??'',p);console.log('PASS',p);
+    const r=await get(p,/text\/html/i);page(await r.text(),r.headers.get('x-robots-tag')??'',p);console.log('PASS',p);
   }
   const r=await get('/sitemap.xml',/xml/i);
   sitemap(await r.text());
