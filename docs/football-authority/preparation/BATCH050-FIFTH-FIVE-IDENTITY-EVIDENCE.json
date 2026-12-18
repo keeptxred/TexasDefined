@@ -1,0 +1,40 @@
+{
+  "status": "SOURCE_PREP_ONLY",
+  "records": [
+    {
+      "slug": "vernon",
+      "mascot": "Lions",
+      "identitySource": "https://www.vernonisd.org/live-feed/?page_no=39",
+      "watch": "https://vhs.vernonisd.org/live-feed/",
+      "held": false
+    },
+    {
+      "slug": "vernon-northside",
+      "mascot": "Indians",
+      "identitySource": "https://www.northsideisd.us/football",
+      "watch": "https://www.northsideisd.us/athletics",
+      "held": false
+    },
+    {
+      "slug": "victoria-east",
+      "mascot": "Titans",
+      "identitySource": "https://shields.visd.net/o/vehs/page/football",
+      "watch": "https://vehs.visd.net/o/vehs/page/football",
+      "held": false
+    },
+    {
+      "slug": "victoria-west",
+      "mascot": "Warriors",
+      "identitySource": "https://hopkins.visd.net/o/vwhs/article/2359278",
+      "watch": "https://howell.visd.net/o/vwhs/page/football",
+      "held": false
+    },
+    {
+      "slug": "vidor",
+      "mascot": "Pirates",
+      "identitySource": "https://vhs.vidorisd.org/",
+      "watch": "https://www.vidorisd.org/70287_2",
+      "held": false
+    }
+  ]
+}
