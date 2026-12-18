@@ -748,6 +748,18 @@ async function addBingVerificationMeta(request: Request, response: Response): Pr
 
 // h3 swallows in-handler throws into a normal 500 Response with body
 // {"unhandled":true,"message":"HTTPError"} — try/catch alone never fires for those.
+// Route loaders can commit an error response before server-function cache headers reach
+// the document. Keep the public document honest and uncached independently of that path.
+function taxingUnitUnavailableDocument(request: Request, response: Response): Response {
+  if (response.status < 500 || !["GET", "HEAD"].includes(request.method) ||
+    !/^\/property-tax\/taxing-unit\/[a-z0-9-]+\/?$/i.test(new URL(request.url).pathname)) return response;
+  const body = '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Property tax rates temporarily unavailable | Texas Defined</title><main><h1>Property tax rates temporarily unavailable</h1><p>We couldn’t load the verified rate history. Try again shortly or consult the <a href="https://comptroller.texas.gov/taxes/property-tax/rates/">Texas Comptroller’s official property tax rate workbooks</a>.</p></main></html>';
+  return new Response(request.method === "HEAD" ? null : body, {
+    status: 503,
+    headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "retry-after": "60" },
+  });
+}
+
 async function normalizeCatastrophicSsrResponse(response: Response): Promise<Response> {
   if (response.status < 500) return response;
   const contentType = response.headers.get("content-type") ?? "";
@@ -817,7 +829,7 @@ export default {
       // downstream CDN; the internal cache binds entries to this Worker release.
       const normalizedResponse = await serveAustinPublicHtml(request, env, ctx as {waitUntil?: (promise: Promise<unknown>) => void},
         async () => normalizeCatastrophicSsrResponse(await handler.fetch(request, env, ctx)));
-      return await addBingVerificationMeta(request, normalizedResponse);
+      return await addBingVerificationMeta(request, taxingUnitUnavailableDocument(request, normalizedResponse));
     } catch (error) {
       console.error(error);
       return new Response(renderErrorPage(), {
