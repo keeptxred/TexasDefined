@@ -1,0 +1,35 @@
+{
+  "status": "SOURCE_PREP_ONLY",
+  "records": [
+    {
+      "slug": "nederland",
+      "mascot": "Bulldogs",
+      "identitySource": "https://nhs.nederlandisd.org/campus-departments/athletic-dept/nhs-football",
+      "watch": "https://nhs.nederlandisd.org/campus-departments/athletic-dept/nhs-football"
+    },
+    {
+      "slug": "needville",
+      "mascot": "Blue Jays",
+      "identitySource": "https://www.needvilleisd.com/o/needville-high-school/",
+      "watch": "https://www.needvilleisd.com/o/needville-high-school/page/football"
+    },
+    {
+      "slug": "nevada-community",
+      "mascot": "Braves",
+      "identitySource": "https://www.communityisd.org/about-us/district-news/2026-football-schedule-available-now",
+      "watch": "https://www.communityisd.org/athletics"
+    },
+    {
+      "slug": "new-boston",
+      "mascot": "Lions",
+      "identitySource": "https://www.nbschools.net/168288_3",
+      "watch": "https://www.nbschools.net/168288_3"
+    },
+    {
+      "slug": "new-braunfels",
+      "mascot": "Unicorns",
+      "identitySource": "https://nbisd.org/news/2026-unicorn-gameday-info/",
+      "watch": "https://nbisd.org/news/2026-unicorn-gameday-info/"
+    }
+  ]
+}

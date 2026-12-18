@@ -13,7 +13,7 @@ export const BATCH036_AUTHORITY_THIRD_FIVE = {
       "The UIL results show Nederland facing Garland for the 1956 Class 3A title and returning to the final in 1957 against Sweetwater. Garland won the 1956 game; Nederland won the 1957 championship. The consecutive appearances are sometimes easier to remember than the differing outcomes, so check the year when retelling the story.",
       "Today’s conference number is not that of the 1957 Bulldogs. The 2026–28 football alignment puts Nederland in 5A Division II District 10. UIL’s retrospective tells the earlier championship story, while the current district file determines whether an opponent belongs to today’s division and football district.",
       "Nederland’s 2026 school football page marks Port Neches-Groves as a District opponent in Week 9. The fact that both schools appear in each other’s athletics results is not enough to identify the correct level. A team in another sport or the younger Bulldogs can appear under the same opponent in the consolidated calendar.",
-      "When trying to attend, read the event listing through to the host and current notice. If you are looking for historical final games, go directly to the season archive instead of back-propagating addresses or modern district numbers. The campus point establishes where the Bulldogs’ high school is located, not a stadium entrance."
+      "When trying to attend, read the event listing through to the host and current notice. If you are looking for historical final games, go directly to the season archive instead of back-propagating addresses or modern district numbers. The campus point establishes where the Bulldogs’ high school is located, not a stadium entrance. Use the school’s football page to identify Nederland before comparing a bracket that lists other Bulldogs. The archived result remains historical; the exact dated game carries spectator details."
     ],
     "faq": [
       {
@@ -96,7 +96,7 @@ export const BATCH036_AUTHORITY_THIRD_FIVE = {
       "Needville is listed in 4A Division I District 11 in UIL’s 2026–28 football realignment. Use this sport-specific district when checking league opponents. A school in the same academic district, another sport or a junior high matchup may appear on the Needville calendar without being a varsity football district contest.",
       "Needville ISD’s 2026 public ticket notice said that the school was reconfiguring reserved seating for home varsity football. It cautioned that old reserved seats might not carry over. This is a useful example of why last year’s season-ticket screenshot is not a dependable reference for a new seating assignment.",
       "The district maintains separate school resources for the football program and for athletics schedules. Use them together: first confirm that the Blue Jays game is high school varsity, then match the date and opponent on the dated schedule. A ticket publication is useful for admission guidance but not necessarily for kickoff changes.",
-      "The state project record and school page identify the academic campus, not a gate or parking entrance. If you are attending a game, read the official host’s specific notice before leaving; the home or away label can change which directions apply. That is particularly important for playoffs staged away from the listed campus."
+      "The state project record and school page identify the academic campus, not a gate or parking entrance. If you are attending a game, read the official host’s specific notice before leaving; the home or away label can change which directions apply. That is particularly important for playoffs staged away from the listed campus. Keep the documented campus-address difference next to the county record, not the directions to a game. Share the location entered by the host rather than either Fritzella Road school address by default."
     ],
     "faq": [
       {
@@ -152,7 +152,8 @@ export const BATCH036_AUTHORITY_THIRD_FIVE = {
       "https://www.tdlr.texas.gov/TABS/Search/Print/TABS2026020506",
       "https://www.needvilleisd.com/live_feeds/12696728",
       "https://realignment.uiltexas.org/alignments/2026/4AD1FB2026.pdf",
-      "https://www.needvilleisd.com/o/needville-high-school/page/athletics-schedules"
+      "https://www.needvilleisd.com/o/needville-high-school/page/athletics-schedules",
+      "https://www.needvilleisd.com/o/needville-high-school/"
     ],
     "association": "UIL",
     "classification": "4A",
@@ -179,7 +180,7 @@ export const BATCH036_AUTHORITY_THIRD_FIVE = {
       "Community ISD announced 2026 as the Braves’ first football season in 5A Division II. The UIL places the program in District 3 for the 2026–28 cycle. The older district announcement describes a preceding 4A football cycle. Keep the seasons attached to those numbers so a first 5A game is not dated from the old league.",
       "The district described a regular-season trip to face Frisco Liberty at Toyota Stadium after an August scrimmage against Prosper Richland. A scrimmage is not the same as the league opener, and a road opponent can use a stadium that is not the name of its school. The dated district schedule distinguishes all three.",
       "In its preseason release, the district put the September 18, 2026 homecoming against Azle and named Eagle Mountain as the opponent for the school’s first 5A district game. Those are different landmarks in the same month: one is the alumni and school celebration, the other the opener against a new district opponent.",
-      "Community athletics links the school-backed Braves Network for varsity football. Start with the athletics page if looking for coverage, and with a dated game notice if deciding where to travel. The school address and a particular football event can be in different cities; the Frisco trip is one example."
+      "Community athletics links the school-backed Braves Network for varsity football. Start with the athletics page if looking for coverage, and with a dated game notice if deciding where to travel. The school address and a particular football event can be in different cities; the Frisco trip is one example. The Braves Network link is appropriate for a stream search, while an opponent’s listing carries road directions. For the Frisco example these are two separate tasks, not alternative map pins."
     ],
     "faq": [
       {
@@ -261,7 +262,7 @@ export const BATCH036_AUTHORITY_THIRD_FIVE = {
       "The UIL’s 2011–12 Melissa state-team page lists New Boston as a playoff opponent. That provides an official historic cross-check even when the Lions’ own currently linked varsity schedule does not reach back to that season. Read the match among the playoff entries rather than assuming it was a game in the current district.",
       "In 2012–13 New Boston and Daingerfield met during the season and again in the postseason. The official Daingerfield state-team page records a regular-season loss to New Boston but a playoff victory over the Lions. Referring only to one result without the round can make these official accounts appear to contradict each other.",
       "The Lions’ current UIL football assignment is 3A Division II District 9 for 2026–28. That class and district do not describe the earlier Melissa or Daingerfield records. Use the season listed in the source to compare opponents, playoff rounds or any record attached to one of the two dates.",
-      "New Boston ISD also links football stadium maps separately from its school schedule. Verify the latest host and whether a varsity contest is at a neutral venue before choosing directions; the team named first is not always the stadium owner. For a historical check, use the opponent’s UIL result as a cross-reference rather than a travel guide."
+      "New Boston ISD also links football stadium maps separately from its school schedule. Verify the latest host and whether a varsity contest is at a neutral venue before choosing directions; the team named first is not always the stadium owner. For a historical check, use the opponent’s UIL result as a cross-reference rather than a travel guide. Compare the exact year and round before pairing New Boston with an older Daingerfield UIL record. Stadium maps are useful only after the current New Boston fixture names the venue."
     ],
     "faq": [
       {
@@ -343,7 +344,7 @@ export const BATCH036_AUTHORITY_THIRD_FIVE = {
       "The UIL’s season archive places the Unicorns in the 1948 1A state final against Monahans. The league’s historical class labels can differ from modern summary categories, so rely on the actual season row. Monahans won that game, and neither the opponent nor the classification is interchangeable with the later New Braunfels final.",
       "In the 2002 Class 4A Division I final, the Unicorns faced Texarkana Texas. The official season record shows New Braunfels again finishing runner-up. The two title-game appearances are distinct milestones, and using the 2002 opponent for the earlier final would hide more than half a century of difference between the games.",
       "New Braunfels ISD announced a move from 5A Division I to Division II for football in the 2026 realignment. The district placed the Unicorns and Long Creek together in District 13 and publicized their new matchup. That reflects a recent district and rivalry development, not a merger of the two campuses or records.",
-      "Use the Unicorn-specific gameday page to learn the school’s plans for home fixtures, and the newest event release for the actual kickoff and location. Long Creek has its own information, and district announcements can give separate home instructions for each team. The city name shared by the two school addresses is not a substitute."
+      "Use the Unicorn-specific gameday page to learn the school’s plans for home fixtures, and the newest event release for the actual kickoff and location. Long Creek has its own information, and district announcements can give separate home instructions for each team. The city name shared by the two school addresses is not a substitute. For a district gameday post, use the team in the title first: Unicorn and Dragon releases describe different programs. The mailing city is shared, but the campus and a given game’s venue must be checked separately."
     ],
     "faq": [
       {
