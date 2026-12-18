@@ -1,3 +1,4 @@
+import {batch033PreAssignmentView,certifiedBatch033} from '../ci/football-b033-intake.mjs';
 import {batch032PreAssignmentView} from '../ci/football-b032-preassignment.mjs';
 import {batch031PreAssignmentView} from '../ci/football-b031-preassignment.mjs';
 import {isBatch030Assigned,certifiedBatch030} from '../ci/football-b030-intake.mjs';
@@ -2771,6 +2772,10 @@ for (const cohort of ['first','second','third','fourth','fifth']) {
 // VERIFIED and each assigned future school remains NOT_REVIEWED until
 // original primary-source editorial and protected release are complete.
 {
+  if(batch009Certification.batch.number===33){
+    const r=batch009Certification;
+    if(r.batch.state==='VERIFIED_BATCH_033_COMPLETE'?!certifiedBatch033(r):batch033PreAssignmentView(r)===r)errors.push('Batch033 requires an exact source assignment or independently audited immutable completion');
+  }
   const active=batch032PreAssignmentView(batch009Certification);
   if(batch009Certification.batch.number===32 && active===batch009Certification) errors.push('Batch032 requires exact intake and immutable Batch031 certificate');
   const r=batch031PreAssignmentView(active);
