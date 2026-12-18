@@ -14,6 +14,28 @@ export type VerifiedFootballSchoolIdentity = {
 // Verify identities classification-first (6A, then 5A through 1A); the original user-supplied seed list
 // must never control profile availability, public order, or enrichment priority.
 export const VERIFIED_FOOTBALL_SCHOOL_IDENTITIES: readonly VerifiedFootballSchoolIdentity[] = [
+  {"slug":"mathis","mascot":"Pirates","sourceUrl":"https://mhs.mathisisd.org/facebook-1","sourceLabel":"Official campus or district mascot evidence","verifiedAt":"2026-12-17"},
+  {"slug":"maud","mascot":"Cardinals","sourceUrl":"https://www.maudisd.net/","sourceLabel":"Official campus or district mascot evidence","verifiedAt":"2026-12-17"},
+  {"slug":"may","mascot":"Tigers","sourceUrl":"https://www.mayisd.com/","sourceLabel":"Official campus or district mascot evidence","verifiedAt":"2026-12-17"},
+  {"slug":"maypearl","mascot":"Panthers","sourceUrl":"https://www.maypearlisd.org/about-our-district","sourceLabel":"Official campus or district mascot evidence","verifiedAt":"2026-12-17"},
+  {"slug":"mcallen","mascot":"Bulldogs","sourceUrl":"https://mchi.mcallenisd.org/o/mchi/page/contact","sourceLabel":"Official campus or district mascot evidence","verifiedAt":"2026-12-17"},
+  {"slug":"marlin","mascot":"Bulldogs","sourceUrl":"https://www.marlinisd.org/departments/athletics","sourceLabel":"Official campus or district mascot evidence","verifiedAt":"2026-12-17"},
+  {"slug":"marshall","mascot":"Mavericks","sourceUrl":"https://www.marshallisd.com/","sourceLabel":"Official campus or district mascot evidence","verifiedAt":"2026-12-17"},
+  {"slug":"mart","mascot":"Panthers","sourceUrl":"https://www.martisd.org/live-feed/?page_no=1","sourceLabel":"Official campus or district mascot evidence","verifiedAt":"2026-12-17"},
+  {"slug":"mason","mascot":"Punchers","sourceUrl":"https://www.masonisd.net/puncherdome","sourceLabel":"Official campus or district mascot evidence","verifiedAt":"2026-12-17"},
+  {"slug":"matador-motley-county","mascot":"Matadors","sourceUrl":"https://www.uiltexas.org/football/state-team-mp/matador-motley-county-2026-2027-football","sourceLabel":"Official campus or district mascot evidence","verifiedAt":"2026-12-17"},
+  {"slug":"mansfield-timberview","mascot":"Wolves","sourceUrl":"https://timberview.mansfieldisd.org/about-us/history-facts","sourceLabel":"Official campus or district mascot evidence","verifiedAt":"2026-12-17"},
+  {"slug":"manvel","mascot":"Mavericks","sourceUrl":"https://www.alvinisd.net/o/mhs/page/history-of-mhs","sourceLabel":"Official campus or district mascot evidence","verifiedAt":"2026-12-17"},
+  {"slug":"marble-falls","mascot":"Mustangs","sourceUrl":"https://mfhs.mfisd.org/24822_3","sourceLabel":"Official campus or district mascot evidence","verifiedAt":"2026-12-17"},
+  {"slug":"marfa","mascot":"Shorthorns","sourceUrl":"https://www.marfaisd.com/live-feed?page_no=2","sourceLabel":"Official campus or district mascot evidence","verifiedAt":"2026-12-17"},
+  {"slug":"marion","mascot":"Bulldogs","sourceUrl":"https://mhs.marionisd.net/","sourceLabel":"Official campus or district mascot evidence","verifiedAt":"2026-12-17"},
+  {"slug":"manor-new-tech","mascot":"Titans","sourceUrl":"https://newtechhigh.manorisd.net/about-us/school-profile","sourceLabel":"Official Manor New Tech school profile (uses singular Titan)","verifiedAt":"2026-12-17"},
+  // Batch033 first five: exact school/district mascots; no colors or reuse rights inferred.
+  {"slug":"magnolia","mascot":"Bulldogs","sourceUrl":"https://www.magnoliaisd.org/district/news/news-detail/~board/district-news/post/a-special-2026-magnolia-bowl","sourceLabel":"Official school or district","verifiedAt":"2026-12-17"},
+  {"slug":"magnolia-west","mascot":"Mustangs","sourceUrl":"https://www.magnoliaisd.org/district/news/news-detail/~board/district-news/post/a-special-2026-magnolia-bowl","sourceLabel":"Official school or district","verifiedAt":"2026-12-17"},
+  {"slug":"malakoff","mascot":"Tigers","sourceUrl":"https://www.malakoffisd.org/event_view?calIDref=127551&eventDate=2026-11-19&event_id=1316536&feed_type=ss","sourceLabel":"Official school or district","verifiedAt":"2026-12-17"},
+  {"slug":"malakoff-cross-roads","mascot":"Bobcats","sourceUrl":"https://www.crossroadsisd.org/contact-us","sourceLabel":"Cross Roads ISD official campus mascot image and description","verifiedAt":"2026-12-17"},
+  {"slug":"manor","mascot":"Mustangs","sourceUrl":"https://manorhigh.manorisd.net/about-us/school-profile","sourceLabel":"Official school or district","verifiedAt":"2026-12-17"},
   { slug: "longview-spring-hill", mascot: "Panthers", sourceUrl: "https://www.shisd.net/apps/news/article/1816453", sourceLabel: 'Official school or district mascot evidence', verifiedAt: '2026-12-17' },
   { slug: "loop", mascot: "Longhorns", sourceUrl: "https://www.loopisd.net/live-feed", sourceLabel: 'Official school or district mascot evidence', verifiedAt: '2026-12-17' },
   { slug: "loraine", mascot: "Bulldogs", sourceUrl: "https://loraine.esc14.net/football", sourceLabel: 'Official school or district mascot evidence', verifiedAt: '2026-12-17' },
