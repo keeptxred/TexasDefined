@@ -590,5 +590,75 @@
       },
       "notes": "Official UIL June 15 revision still names Wilson in District 4; alignment does not prove varsity participation. Two Feb 2026 regional sources report a superintendent announcement of a two-season varsity pause, but no primary copy surfaced in official public school board/athletics material. Secondary Oct 8 varsity result claim conflicts; Holy Cross schedule revised Sep 5 names an Oct 8 middle-school opponent and Oct 9 varsity open, which may predate a later change and is not definitive disproof. Need exact current official varsity competition or formal governing status before editing. No participation, forfeit, result, replacement or removal asserted."
     }
-  ]
+  ],
+  "fifthFiveEvidence": [
+    {
+      "slug": "windthorst",
+      "campusId": "484608005265",
+      "county": "archer",
+      "address": "100 Saint Marys Drive, Windthorst",
+      "mascot": "Trojans",
+      "identitySource": "https://secondary.windthorstisd.com/",
+      "countySource": "https://services1.arcgis.com/Ua5sjt3LWTPigjyD/ArcGIS/rest/services/Public_School_Locations_Current/FeatureServer/0/query?where=NCESSCH%3D%27484608005265%27&outFields=*&outSR=4326&f=json",
+      "watch": "https://www.windthorstisd.com/athletics",
+      "sourceScope": "Official district watch and current UIL varsity alignment."
+    },
+    {
+      "slug": "wink",
+      "campusId": "484617005269",
+      "county": "winkler",
+      "address": "200 North Rosey Dodd Avenue, Wink",
+      "mascot": "Wildcats",
+      "identitySource": "https://www.wlisd.net/departments/home",
+      "countySource": "https://services1.arcgis.com/Ua5sjt3LWTPigjyD/ArcGIS/rest/services/Public_School_Locations_Current/FeatureServer/0/query?where=NCESSCH%3D%27484617005269%27&outFields=*&outSR=4326&f=json",
+      "watch": "https://www.wlisd.net/departments/athletics",
+      "sourceScope": "Official district watch and current UIL varsity alignment."
+    },
+    {
+      "slug": "winnsboro",
+      "campusId": "484620005272",
+      "county": "wood",
+      "address": "634 Post Oak Street, Winnsboro",
+      "mascot": "Red Raiders",
+      "identitySource": "https://www.winnsboroisd.org/page/contact-information",
+      "countySource": "https://services1.arcgis.com/Ua5sjt3LWTPigjyD/ArcGIS/rest/services/Public_School_Locations_Current/FeatureServer/0/query?where=NCESSCH%3D%27484620005272%27&outFields=*&outSR=4326&f=json",
+      "watch": "https://www.winnsboroisd.org/athletics/",
+      "sourceScope": "Official district watch and current UIL varsity alignment."
+    },
+    {
+      "slug": "winona",
+      "campusId": "484623005274",
+      "county": "smith",
+      "address": "611 Wildcat Drive, Winona",
+      "mascot": "Wildcats",
+      "identitySource": "https://www.winonaisd.org/o/whs/page/welcome",
+      "countySource": "https://services1.arcgis.com/Ua5sjt3LWTPigjyD/ArcGIS/rest/services/Public_School_Locations_Current/FeatureServer/0/query?where=NCESSCH%3D%27484623005274%27&outFields=*&outSR=4326&f=json",
+      "watch": "https://www.winonaisd.org/o/whs/athletics",
+      "sourceScope": "Official district watch and current UIL varsity alignment."
+    },
+    {
+      "slug": "winters",
+      "campusId": "484626005276",
+      "county": "runnels",
+      "address": "205 East Jones Street, Winters",
+      "mascot": "Blizzards",
+      "identitySource": "https://www.wintersisd.org/o/wss/events",
+      "countySource": "https://services1.arcgis.com/Ua5sjt3LWTPigjyD/ArcGIS/rest/services/Public_School_Locations_Current/FeatureServer/0/query?where=NCESSCH%3D%27484626005276%27&outFields=*&outSR=4326&f=json",
+      "watch": "https://www.wintersisd.org/article/3022279",
+      "sourceScope": "Official district watch and current UIL varsity alignment."
+    }
+  ],
+  "verification": {
+    "prepared": 24,
+    "holds": 1,
+    "protectedStatus": "UNCHANGED_NOT_REVIEWED",
+    "currentUILRevisionsChecked": {
+      "2A-DII": "https://www.uiltexas.org/files/alignments/FB2AD2_Rvsd10-19.pdf",
+      "3A-DI": "https://www.uiltexas.org/files/alignments/3AD1FB_Rvsd11-4.pdf",
+      "3A-DII": "https://www.uiltexas.org/files/alignments/3AD2FB_Rvsd3-31.pdf",
+      "4A-DII": "https://www.uiltexas.org/files/alignments/4AD2FB_Rvsd2-27.pdf",
+      "1A-DII": "https://www.uiltexas.org/files/alignments/1AD2FB_Rvsd6-15.pdf"
+    },
+    "alignmentScope": "Official alignment confirms listed placement only, not active participation, fixture dates, or results. Exact UIL line names found in revised PDFs for applicable classifications."
+  }
 }
