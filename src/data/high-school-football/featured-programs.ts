@@ -357,6 +357,7 @@ const SEARCH_NAME_OVERRIDES: Readonly<Record<string, string>> = {
   "South Oak Cliff (Dallas)": "Dallas South Oak Cliff",
   "Southside": "San Antonio Southside",
   "Southwest": "San Antonio Southwest",
+  "San Antonio Legacy": "Southwest Legacy",
   "Summer Creek (Houston)": "Humble Summer Creek",
   "Terry": "Rosenberg Terry",
   "Tuloso-Midway": "Corpus Christi Tuloso-Midway",

@@ -13,10 +13,12 @@ const googlePolicy = read('src/lib/google-only-indexing.ts');
 
 // The weekly source-verified eligibility process may PROMOTE more pages. Never
 // freeze today's 385 exclusions as the permanent cohort size.
-const protectedCount = manifest.teamIndexableSlugs.length + manifest.districtIndexableSlugs.length;
-const stagedCount = (1292 - manifest.teamIndexableSlugs.length) +
+// The legacy slug stays in the persisted policy manifest (historical eligibility only).
+const effectiveGoogleTeamSlugs = manifest.teamIndexableSlugs.filter((slug) => slug !== 'san-antonio-legacy');
+const protectedCount = effectiveGoogleTeamSlugs.length + manifest.districtIndexableSlugs.length;
+const stagedCount = (1291 - effectiveGoogleTeamSlugs.length) +
   (192 - manifest.districtIndexableSlugs.length);
-assert(protectedCount >= 1099 && protectedCount <= 1484);
+assert(protectedCount >= 1098 && protectedCount <= 1483);
 assert(stagedCount >= 0 && stagedCount <= 385);
 assert(server.includes('/sitemap-bing-football.xml'));
 assert(server.includes('await import("virtual:td-bing-football-sitemap")'));
@@ -27,7 +29,7 @@ assert(server.includes('"application/xml; charset=utf-8"'));
 assert(football.includes('export function bingExcludedFootballSitemapEntries()'));
 assert(football.includes('isFootballTeamGoogleIndexReady'));
 assert(football.includes('isFootballDistrictGoogleIndexReady'));
-assert(football.includes('allTeams.size !== 1292'));
+assert(football.includes('allTeams.size !== 1291'));
 assert(football.includes('districtPaths.size !== 192'));
 assert(collector.includes('SubmitFeed'));
 assert(collector.includes('sitemap-bing-football.xml'));

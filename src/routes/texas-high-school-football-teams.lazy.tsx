@@ -14,7 +14,6 @@ const supplementalProfileSlugs = new Set([
   'st-joseph-victoria', 'utopia', 'san-antonio-central-catholic', 'san-antonio-antonian',
   'san-antonio-holy-cross', 'tmi-episcopal', 'san-antonio-christian', 'cornerstone-christian',
   'geneva-boerne', 'schertz-john-paul-ii', 'new-braunfels-christian', 'castle-hills',
-  'san-antonio-legacy',
 ]);
 const supplementalProfiles = FEATURED_HIGH_SCHOOL_FOOTBALL_PROGRAMS.filter((program) => supplementalProfileSlugs.has(program.slug));
 
