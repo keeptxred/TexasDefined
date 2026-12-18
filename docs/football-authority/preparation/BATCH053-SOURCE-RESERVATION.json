@@ -366,6 +366,47 @@
           "verifiedDate": "2026-12-18"
         }
       ]
+    },
+    {
+      "group": "final-two",
+      "evidence": [
+        {
+          "slug": "zapata",
+          "campusId": "484671005351",
+          "county": "zapata",
+          "address": "2009 STATE HWY 16",
+          "countySource": "https://services1.arcgis.com/Ua5sjt3LWTPigjyD/ArcGIS/rest/services/Public_School_Locations_Current/FeatureServer/0/query?where=NCESSCH%3D%27484671005351%27&outFields=*&outSR=4326&f=json",
+          "schoolName": "ZAPATA H S",
+          "city": "ZAPATA",
+          "identitySource": "https://zhs.zcisd.org/campus-profile",
+          "watch": "https://www.zcisd.org/athletics",
+          "alignmentSource": "https://realignment.uiltexas.org/alignments/2026/4AD1FB2026.pdf",
+          "currentAlignmentSource": "https://www.uiltexas.org/files/alignments/4ad1fb.pdf",
+          "varsityEvidence": [
+            "https://zhs.zcisd.org/event_view?calIDref=137758&eventDate=2025-10-03&event_id=1139241",
+            "https://files.smartsites.parentsquare.com/8923/2026__football_schedule.pdf"
+          ],
+          "verifiedDate": "2026-12-18"
+        },
+        {
+          "slug": "zephyr",
+          "campusId": "484677005356",
+          "county": "brown",
+          "address": "11625 C R 281",
+          "countySource": "https://services1.arcgis.com/Ua5sjt3LWTPigjyD/ArcGIS/rest/services/Public_School_Locations_Current/FeatureServer/0/query?where=NCESSCH%3D%27484677005356%27&outFields=*&outSR=4326&f=json",
+          "schoolName": "ZEPHYR SCHOOL",
+          "city": "ZEPHYR",
+          "identitySource": "https://zephyrisd.net/athletics/",
+          "watch": "https://zephyrisd.net/schedules/",
+          "alignmentSource": "https://realignment.uiltexas.org/alignments/2026/1AD2FB2026.pdf",
+          "currentAlignmentSource": "https://www.uiltexas.org/files/alignments/1AD2FB_Rvsd6-15.pdf",
+          "varsityEvidence": [
+            "https://zephyrisd.net/wp-content/uploads/2025/08/Zephyr-Football-Schedules-2025.pdf",
+            "https://zephyrisd.net/wp-content/uploads/2026/08/Copy-of-Zephyr-Football-Schedules-2026.pdf"
+          ],
+          "verifiedDate": "2026-12-18"
+        }
+      ]
     }
   ]
 }

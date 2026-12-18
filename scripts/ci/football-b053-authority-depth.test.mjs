@@ -87,3 +87,19 @@ test('content has unique practical depth, explicit sources and no universal venu
     }
   }
 });
+
+test('source-only handoff contains all exact 12 and keeps same-name schools apart',()=>{
+  assert.deepEqual(manifest.groups.map(g=>g.evidence.length),[5,5,2]);
+  assert.deepEqual(profiles.map(p=>p.slug),fixedSlugs);
+  assert.equal(manifest.status,'WORKING_EVIDENCE_ONLY');
+  const bySlug=s=>profiles.find(p=>p.slug===s);
+  assert.equal(bySlug('woodson').format,'6-Man');
+  assert.equal(bySlug('zephyr').format,'6-Man');
+  assert.equal(bySlug('zapata').district,16);
+  assert.equal(bySlug('zephyr').district,12);
+  assert.match(bySlug('zapata').overview.join(' '),/separate junior-varsity/);
+  assert.match(bySlug('zephyr').overview.join(' '),/junior varsity and junior-high/);
+  assert.match(bySlug('wylie').name,/Pirates$/);
+  assert.match(bySlug('wylie-east').name,/Raiders$/);
+  assert.notEqual(bySlug('wylie').watch,bySlug('wylie-east').watch);
+});
