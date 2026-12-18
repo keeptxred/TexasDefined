@@ -87,3 +87,27 @@ assert.equal(browserCalls,38);
 assert.equal(browser.rows[0].a11yBrowser.status,"not_verified");
 assert.equal(browser.rows[1].a11yBrowser.status,"observed");
 console.log("PASS header/crawler noindex, wrong-content and off-main heading guards, nav-only link exclusion, wrong alias target and optional browser replay");
+
+const seasons = "/fishing/seasons", whiteBass = "/fishing/species/white-bass";
+const lake = "/fishing/lakes/alan-henry-reservoir", garza = "/county/garza";
+for (const fragment of ["choose-month", "unknown"]) {
+  const verified = await audit({ledger,identity,fetcher:async (u,o)=>{
+    const path = new URL(u).pathname;
+    if (path===alias.path) return fixture(u,o);
+    const response=fixture(u,o,{navOnly:true});
+    let extra = "";
+    if (path===seasons) extra='<header><a href="'+first+'">Identify Texas freshwater fish</a></header><section id="choose-month">Month finder</section>';
+    if (path===whiteBass) extra='<p><a href="'+seasons+'#'+fragment+'">Compare Texas fishing options by month</a></p>';
+    if (path===lake) extra='<nav aria-label="Alan Henry Reservoir related authority guides"><a href="'+garza+'">Garza County</a></nav>';
+    return new Response((await response.text()).replace("</main>",extra+"</main>"),{headers:response.headers});
+  }});
+  const row = path => verified.rows.find(x=>x.path===path);
+  assert.equal(row(seasons).outbound[first],"observed_in_main");
+  assert.equal(row(first).inbound[seasons],"observed_in_main");
+  assert.equal(row(seasons).inbound[whiteBass],fragment==="choose-month"?"observed_in_main":"not_observed_fragment_missing");
+  assert.equal(row(lake).outbound[garza],"observed_in_topic_navigation");
+  assert.equal(row(garza).inbound[lake],"observed_in_topic_navigation");
+  assert.notEqual(row(first).outbound[row(first).path],"observed_in_topic_navigation");
+  assert.equal(row("/fishing/lakes/lake-conroe/camping").inbound["/fishing/lakes/lake-conroe"],"source_not_checked");
+}
+console.log("PASS local editorial header, named topic navigation, good/broken fragments and out-of-scope source negatives");

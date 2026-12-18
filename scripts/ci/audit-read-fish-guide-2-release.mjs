@@ -12,18 +12,30 @@ const attribute = (tag, name) => {
   const m = new RegExp("(?:^|\\s)" + name + "\\s*=\\s*([\"'])(.*?)\\1", "i").exec(tag);
   return m ? decode(m[2]) : null;
 };
+const topicNavLabels = new Set([
+  "Alan Henry Reservoir guide sections",
+  "Alan Henry Reservoir related authority guides",
+  "More Texas Defined guides related to Garza County",
+]);
+const linksIn = html => [...html.matchAll(/<a\b[^>]*>/gi)].map(m => attribute(m[0],"href")).filter(Boolean);
 function extract(html) {
   const clean = html.replace(/<!--[^]*?-->|<(script|style|template)\b[^>]*>[^]*?<\/\1>/gi, "");
   const tags = [...clean.matchAll(/<(?:link|meta)\b[^>]*>/gi)].map(m => m[0]);
   const main = clean.match(/<main\b[^>]*>([^]*?)<\/main>/i)?.[1] ?? "";
-  const narrative = main.replace(/<(nav|header|footer)\b[^>]*>[^]*?<\/\1>/gi, "");
+  const navigation = [];
+  const narrative = main.replace(/<footer\b[^>]*>[^]*?<\/footer>/gi,"")
+    .replace(/(<nav\b[^>]*>)([^]*?)<\/nav>/gi, (_,tag,body) => {
+      if (topicNavLabels.has(attribute(tag,"aria-label"))) navigation.push(...linksIn(body));
+      return "";
+    });
   return {
     canonical: tags.filter(t => attribute(t, "rel") === "canonical").map(t => attribute(t, "href")),
     robots: tags.filter(t => attribute(t, "name")?.toLowerCase() === "robots").map(t => attribute(t, "content")),
     crawlerRobots: tags.filter(t => /^(?:googlebot|bingbot)$/.test(attribute(t,"name")?.toLowerCase() ?? "")).map(t => attribute(t,"content")),
     hasMainHeading: /<h1\b/i.test(main),
     h1: [...clean.matchAll(/<h1\b[^>]*>([^]*?)<\/h1>/gi)].map(m => decode(m[1].replace(/<[^>]*>/g,"").trim())),
-    contextual: [...narrative.matchAll(/<a\b[^>]*>/gi)].map(m => attribute(m[0],"href")).filter(Boolean),
+    contextual: linksIn(narrative), navigation,
+    ids: new Set([...main.matchAll(/<[a-z][^>]*>/gi)].map(m => attribute(m[0],"id")).filter(Boolean)),
   };
 }
 const deploymentEnvironment = "texasdefined-verified-worker";
@@ -129,19 +141,37 @@ export async function audit({ ledger, identity, fetcher = fetch, hydrate }) {
       const contentType = response.headers.get("content-type") ?? "";
       const basic = response.status===200 && /^text\/html(?:;|$)/i.test(contentType) && doc.hasMainHeading && doc.canonical.length===1 && doc.canonical[0]===ORIGIN+item.path && doc.h1.length===1 && Boolean(doc.h1[0]) && indexable;
       const contextual = new Set(doc.contextual.map(normalize));
-      const outbound = Object.fromEntries(item.outbound.map(raw => [raw,contextual.has(normalize(raw)) ? "observed_in_main" : "not_observed_in_main"]));
-      result.set(item.path,{path:item.path,http:response.status,worker,contentType,canonical:doc.canonical,robots:doc.robots,crawlerRobots:doc.crawlerRobots,robotsHeader,h1:doc.h1,outcome:basic?"pass":"fail",outbound,contextual,a11yBrowser:{status:"not_run"}});
+      const navigation = new Set(doc.navigation.map(normalize));
+      result.set(item.path,{path:item.path,http:response.status,worker,contentType,canonical:doc.canonical,robots:doc.robots,crawlerRobots:doc.crawlerRobots,robotsHeader,h1:doc.h1,outcome:basic?"pass":"fail",contextual,navigation,ids:doc.ids,a11yBrowser:{status:"not_run"}});
     } catch (error) {
       stop = "request_or_response_error";
       result.set(item.path,{path:item.path,outcome:"guard_stopped",guard:stop,detail:String(error)});
     }
   }
+  function classify(source, raw) {
+    if (!source?.contextual) return "source_not_checked";
+    const expected = normalize(raw);
+    const internal = expected.startsWith("/");
+    const [path, expectedId] = internal ? expected.split("#",2) : [expected];
+    let unresolved = null;
+    for (const [links, label] of [[source.contextual,"observed_in_main"],[source.navigation,"observed_in_topic_navigation"]]) {
+      for (const link of links) {
+        const [actualPath, id] = internal ? link.split("#",2) : [link];
+        if (path !== actualPath || (expectedId && id !== expectedId)) continue;
+        if (!id) return label;
+        let decoded;
+        try { decoded = decodeURIComponent(id); } catch { unresolved ||= "not_observed_fragment_missing"; continue; }
+        const ids = result.get(path)?.ids;
+        if (ids?.has(decoded)) return label;
+        unresolved ||= ids ? "not_observed_fragment_missing" : "fragment_target_not_checked";
+      }
+    }
+    return unresolved ?? "not_observed_in_main";
+  }
   for (const r of pages) {
     const entry = result.get(r.path);
-    entry.inbound = Object.fromEntries(r.inbound.map(from => {
-      const context = result.get(from.split("#")[0])?.contextual;
-      return [from, context ? (context.has(r.path) ? "observed_in_main" : "not_observed_in_main") : "source_not_checked"];
-    }));
+    if (entry.contextual) entry.outbound = Object.fromEntries(r.outbound.map(raw => [raw,classify(entry,raw)]));
+    entry.inbound = Object.fromEntries(r.inbound.map(from => [from,classify(result.get(from.split("#")[0]),r.path)]));
   }
   // Optional adapter is called sequentially only for already verified paths. It must run
   // loopback, with third-party network blocked, and return check evidence, never a WCAG grade.
@@ -152,7 +182,7 @@ export async function audit({ ledger, identity, fetcher = fetch, hydrate }) {
     try { entry.a11yBrowser={status:"observed", evidence:await hydrate(r.path)}; }
     catch (error) { entry.a11yBrowser={status:"not_verified", detail:String(error)}; }
   }
-  return {identity,stopped:stop,coverage:"SSR technical checks only; contextual non-observations need review, not automatic editorial failures. No GSC data or grade.",rows:[...result.values()].map(({contextual,...r})=>r)};
+  return {identity,stopped:stop,coverage:"SSR technical checks only; contextual non-observations need review, not automatic editorial failures. No GSC data or grade.",rows:[...result.values()].map(({contextual,navigation,ids,...r})=>r)};
 }
 
 export async function loopbackBrowser({ chromium, base, allowedPaths, executablePath }) {
