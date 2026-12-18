@@ -1,0 +1,1077 @@
+{
+  "exactSource": "898721ece18529618744fc2a8e6e5529f9b6abe7",
+  "scope": "Repository-published canonical candidates and companion checks, not evidence of deployment. Inbound/outbound values are source-identified edges or expected acceptance edges, not observed rendered link checks. Lake base/nearby are primary change consumers; camping/regulations verify shared citation/schema/date nonregression. Conroe is a checked but unedited comparison page.",
+  "alias": [
+    {
+      "path": "/article/garza-county-post-caprock-lake-alan-henry-west-texas",
+      "expectedStatus": 301,
+      "target": "/county/garza"
+    }
+  ],
+  "rows": [
+    {
+      "path": "/fishing/species",
+      "sourceAuthority": [
+        "TPWD-backed identification records and individual source dates"
+      ],
+      "directAnswer": "Identify freshwater fish by markings and compare lookalikes.",
+      "seo": "Static canonical route; directory snippet shortened; verify live no redirects/one self-canonical.",
+      "googlePolicy": "Do not count listed URL as indexed; verify live robots/sitemap/identity.",
+      "inbound": [
+        "/fishing/seasons"
+      ],
+      "outbound": [
+        "/fishing/species/largemouth-bass",
+        "/fishing/species/smallmouth-bass",
+        "/fishing/species/guadalupe-bass",
+        "/fishing/species/spotted-bass",
+        "/fishing/species/crappie",
+        "/fishing/species/black-crappie",
+        "/fishing/species/white-crappie",
+        "/fishing/species/catfish",
+        "/fishing/species/blue-catfish",
+        "/fishing/species/channel-catfish",
+        "/fishing/species/flathead-catfish",
+        "/fishing/species/white-bass",
+        "/fishing/species/striped-bass",
+        "/fishing/species/hybrid-striped-bass",
+        "/fishing/species/alligator-gar",
+        "/fishing/species/freshwater-drum",
+        "/fishing/species/sunfish",
+        "/fishing/species/bluegill",
+        "/fishing/species/rainbow-trout",
+        "/fishing/species/bowfin",
+        "/fishing/species/common-carp",
+        "/fishing/species/spotted-gar",
+        "/fishing/species/redear-sunfish",
+        "/fishing/species/green-sunfish",
+        "/fishing/species/warmouth",
+        "/fishing/species/longear-sunfish",
+        "/fishing/species/redbreast-sunfish",
+        "/fishing/species/rio-grande-cichlid"
+      ],
+      "a11yBrowser": "not_run_at_exact_head",
+      "gscHistorical": "owner_reported_submission_not_google_index_evidence",
+      "gscCurrent": "unknown_not_queried",
+      "exactLive": "not_run_at_exact_head"
+    },
+    {
+      "path": "/fishing/species/largemouth-bass",
+      "sourceAuthority": [
+        "https://tpwd.texas.gov/fishboat/fish/recreational/rivers/lease_access/south_llano.phtml",
+        "https://tpwd.texas.gov/fishboat/fish/recreational/lakes/fork/",
+        "https://tpwd.texas.gov/regulations/outdoor-annual/fishing/freshwater-fishing/bass-identification"
+      ],
+      "directAnswer": "For a first trip, separate cover fishing from river fishing.",
+      "seo": "Largemouth Bass in Texas: Lakes, Tackle & Identification | Identify largemouth bass by jaw extension and markings, then choose a Texas lake or river and a presentation suited to its cover. | editorial date 2026-12-09; live metadata/robots/sitemap pending.",
+      "googlePolicy": "Editorial date is not field-survey freshness; verify rights/attribution and rendered sourcing, no index promise.",
+      "inbound": [
+        "/fishing/species",
+        "/fishing/species/smallmouth-bass",
+        "/fishing/species/guadalupe-bass",
+        "/fishing/species/spotted-bass"
+      ],
+      "outbound": [
+        "/fishing/species/guadalupe-bass",
+        "/fishing/species/spotted-bass",
+        "/fishing/species/smallmouth-bass",
+        "/fishing/lakes/lake-fork",
+        "/article/texas-llano-river-guide",
+        "https://tpwd.texas.gov/fishboat/fish/recreational/rivers/lease_access/south_llano.phtml",
+        "https://tpwd.texas.gov/fishboat/fish/recreational/lakes/fork/",
+        "https://tpwd.texas.gov/regulations/outdoor-annual/fishing/freshwater-fishing/bass-identification"
+      ],
+      "a11yBrowser": "not_run_at_exact_head",
+      "gscHistorical": "not_read",
+      "gscCurrent": "unknown_not_queried",
+      "exactLive": "not_run_at_exact_head"
+    },
+    {
+      "path": "/fishing/species/smallmouth-bass",
+      "sourceAuthority": [
+        "https://tpwd.texas.gov/huntwild/wild/species/smb/",
+        "https://tpwd.texas.gov/fishboat/fish/recreational/lakes/stillhouse_hollow/",
+        "https://tpwd.texas.gov/regulations/outdoor-annual/fishing/freshwater-fishing/bass-identification"
+      ],
+      "directAnswer": "TPWD reports that smallmouth have been stocked in Texas, including Edwards Plateau streams.",
+      "seo": "Smallmouth Bass in Texas: Rocky Water & Identification | Learn how to recognize smallmouth bass, choose rocky or flowing habitat and distinguish it from Texas' other black bass. | editorial date undefined; live metadata/robots/sitemap pending.",
+      "googlePolicy": "Editorial date is not field-survey freshness; verify rights/attribution and rendered sourcing, no index promise.",
+      "inbound": [
+        "/fishing/species",
+        "/fishing/species/largemouth-bass",
+        "/fishing/species/guadalupe-bass",
+        "/fishing/species/spotted-bass"
+      ],
+      "outbound": [
+        "/fishing/species/guadalupe-bass",
+        "/fishing/species/largemouth-bass",
+        "/fishing/species/spotted-bass",
+        "/fishing/lakes/stillhouse-hollow-reservoir",
+        "https://tpwd.texas.gov/huntwild/wild/species/smb/",
+        "https://tpwd.texas.gov/fishboat/fish/recreational/lakes/stillhouse_hollow/",
+        "https://tpwd.texas.gov/regulations/outdoor-annual/fishing/freshwater-fishing/bass-identification"
+      ],
+      "a11yBrowser": "not_run_at_exact_head",
+      "gscHistorical": "not_read",
+      "gscCurrent": "unknown_not_queried",
+      "exactLive": "not_run_at_exact_head"
+    },
+    {
+      "path": "/fishing/species/guadalupe-bass",
+      "sourceAuthority": [
+        "https://tpwd.texas.gov/fishboat/fish/recreational/rivers/lease_access/south_llano.phtml",
+        "https://tpwd.texas.gov/fishboat/fish/management/guadalupe-bass/",
+        "https://tpwd.texas.gov/huntwild/wild/species/gdb/",
+        "https://tpwd.texas.gov/fishboat/fish/recreational/lakes/lbj/index.phtml",
+        "https://tpwd.texas.gov/fishboat/fish/recreational/lakes/travis/"
+      ],
+      "directAnswer": "The South Llano River public-access reach is specifically identified by TPWD for Guadalupe bass.",
+      "seo": "Guadalupe Bass: Texas State Fish & Hill Country Fishing | Find the Texas state fish in flowing Hill Country waters; compare black bass markings and explore documented river access. | editorial date 2026-11-30; live metadata/robots/sitemap pending.",
+      "googlePolicy": "Editorial date is not field-survey freshness; verify rights/attribution and rendered sourcing, no index promise.",
+      "inbound": [
+        "/fishing/species",
+        "/fishing/species/largemouth-bass",
+        "/fishing/species/smallmouth-bass",
+        "/fishing/species/spotted-bass"
+      ],
+      "outbound": [
+        "/fishing/species/smallmouth-bass",
+        "/fishing/species/largemouth-bass",
+        "/fishing/species/spotted-bass",
+        "/fishing/lakes/lake-lbj",
+        "/fishing/lakes/lake-travis",
+        "/article/texas-llano-river-guide",
+        "https://tpwd.texas.gov/fishboat/fish/recreational/rivers/lease_access/south_llano.phtml",
+        "https://tpwd.texas.gov/fishboat/fish/management/guadalupe-bass/",
+        "https://tpwd.texas.gov/huntwild/wild/species/gdb/",
+        "https://tpwd.texas.gov/fishboat/fish/recreational/lakes/lbj/index.phtml",
+        "https://tpwd.texas.gov/fishboat/fish/recreational/lakes/travis/"
+      ],
+      "a11yBrowser": "not_run_at_exact_head",
+      "gscHistorical": "owner_reported_submission_not_google_index_evidence",
+      "gscCurrent": "unknown_not_queried",
+      "exactLive": "not_run_at_exact_head"
+    },
+    {
+      "path": "/fishing/species/spotted-bass",
+      "sourceAuthority": [
+        "https://tpwd.texas.gov/publications/pwdpubs/lake_survey/pwd_rp_t3200_1233/",
+        "https://tpwd.texas.gov/fishboat/fish/recreational/lakes/palestine/",
+        "https://tpwd.texas.gov/huntwild/wild/species/spb/",
+        "https://tpwd.texas.gov/regulations/outdoor-annual/fishing/freshwater-fishing/bass-identification"
+      ],
+      "directAnswer": "Do not count Alan Henry Reservoir's Alabama bass stocking as proof of spotted bass (Micropterus punctulatus).",
+      "seo": "Spotted Bass in Texas: Identification & Fishing Habitat | Distinguish spotted bass from largemouth, Guadalupe and Alabama bass; learn which habitat and source records to check. | editorial date undefined; live metadata/robots/sitemap pending.",
+      "googlePolicy": "Editorial date is not field-survey freshness; verify rights/attribution and rendered sourcing, no index promise.",
+      "inbound": [
+        "/fishing/species",
+        "/fishing/species/largemouth-bass",
+        "/fishing/species/smallmouth-bass",
+        "/fishing/species/guadalupe-bass"
+      ],
+      "outbound": [
+        "/fishing/species/largemouth-bass",
+        "/fishing/species/guadalupe-bass",
+        "/fishing/species/smallmouth-bass",
+        "/fishing/lakes/lake-palestine",
+        "https://tpwd.texas.gov/publications/pwdpubs/lake_survey/pwd_rp_t3200_1233/",
+        "https://tpwd.texas.gov/fishboat/fish/recreational/lakes/palestine/",
+        "https://tpwd.texas.gov/huntwild/wild/species/spb/",
+        "https://tpwd.texas.gov/regulations/outdoor-annual/fishing/freshwater-fishing/bass-identification"
+      ],
+      "a11yBrowser": "not_run_at_exact_head",
+      "gscHistorical": "not_read",
+      "gscCurrent": "unknown_not_queried",
+      "exactLive": "not_run_at_exact_head"
+    },
+    {
+      "path": "/fishing/species/crappie",
+      "sourceAuthority": [
+        "https://tpwd.texas.gov/huntwild/wild/species/crappie/",
+        "https://tpwd.texas.gov/huntwild/wild/species/wcp/",
+        "https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=0433"
+      ],
+      "directAnswer": "Use the front dorsal spines to tell them apart: black crappie usually have seven or eight; white crappie usually have five or six.",
+      "seo": "Texas Crappie Fishing: Black vs. White Crappie | Compare black and white crappie, find a starting depth and see why Lake Fork's winter harvest rule changes your trip. | editorial date 2026-12-18; live metadata/robots/sitemap pending.",
+      "googlePolicy": "Editorial date is not field-survey freshness; verify rights/attribution and rendered sourcing, no index promise.",
+      "inbound": [
+        "/fishing/species",
+        "/fishing/species/black-crappie",
+        "/fishing/species/white-crappie"
+      ],
+      "outbound": [
+        "/fishing/species/black-crappie",
+        "/fishing/species/white-crappie",
+        "/fishing/lakes/lake-fork",
+        "https://tpwd.texas.gov/huntwild/wild/species/crappie/",
+        "https://tpwd.texas.gov/huntwild/wild/species/wcp/",
+        "https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=0433"
+      ],
+      "a11yBrowser": "not_run_at_exact_head",
+      "gscHistorical": "not_read",
+      "gscCurrent": "unknown_not_queried",
+      "exactLive": "not_run_at_exact_head"
+    },
+    {
+      "path": "/fishing/species/black-crappie",
+      "sourceAuthority": [
+        "https://tpwd.texas.gov/huntwild/wild/species/crappie/"
+      ],
+      "directAnswer": "Look for seven or eight stiff spines at the front of the dorsal fin and irregular blotches rather than orderly bars.",
+      "seo": "Black Crappie in Texas: Identification & Brush Fishing | Recognize black crappie by its dorsal spines and irregular blotches, then fish the edge of brush without guessing the depth. | editorial date 2026-12-18; live metadata/robots/sitemap pending.",
+      "googlePolicy": "Editorial date is not field-survey freshness; verify rights/attribution and rendered sourcing, no index promise.",
+      "inbound": [
+        "/fishing/species",
+        "/fishing/species/crappie",
+        "/fishing/species/white-crappie"
+      ],
+      "outbound": [
+        "/fishing/species/white-crappie",
+        "/fishing/species/crappie",
+        "https://tpwd.texas.gov/huntwild/wild/species/crappie/"
+      ],
+      "a11yBrowser": "not_run_at_exact_head",
+      "gscHistorical": "not_read",
+      "gscCurrent": "unknown_not_queried",
+      "exactLive": "not_run_at_exact_head"
+    },
+    {
+      "path": "/fishing/species/white-crappie",
+      "sourceAuthority": [
+        "https://tpwd.texas.gov/huntwild/wild/species/wcp/",
+        "https://tpwd.texas.gov/regulations/outdoor-annual/fishing/freshwater-fishing/bag-length-limits"
+      ],
+      "directAnswer": "Check the spiny front portion of the dorsal fin: white crappie typically have five or six spines.",
+      "seo": "White Crappie in Texas: Identification & Fishing Depth | Use dorsal spines and vertical bars to identify white crappie, including dark spring males, and make a measured search near cover. | editorial date 2026-12-18; live metadata/robots/sitemap pending.",
+      "googlePolicy": "Editorial date is not field-survey freshness; verify rights/attribution and rendered sourcing, no index promise.",
+      "inbound": [
+        "/fishing/species",
+        "/fishing/species/crappie",
+        "/fishing/species/black-crappie"
+      ],
+      "outbound": [
+        "/fishing/species/black-crappie",
+        "/fishing/species/crappie",
+        "https://tpwd.texas.gov/huntwild/wild/species/wcp/",
+        "https://tpwd.texas.gov/regulations/outdoor-annual/fishing/freshwater-fishing/bag-length-limits"
+      ],
+      "a11yBrowser": "not_run_at_exact_head",
+      "gscHistorical": "not_read",
+      "gscCurrent": "unknown_not_queried",
+      "exactLive": "not_run_at_exact_head"
+    },
+    {
+      "path": "/fishing/species/catfish",
+      "sourceAuthority": [
+        "https://tpwd.texas.gov/fishboat/fish/recreational/lakes/houston/"
+      ],
+      "directAnswer": "Catfish is a practical fishing group, not one biological species.",
+      "seo": "Texas Catfish Fishing: Blue, Channel & Flathead | Choose between blue, channel and flathead catfish by habitat, bait and identification; check Texas harvest rules. | editorial date undefined; live metadata/robots/sitemap pending.",
+      "googlePolicy": "Editorial date is not field-survey freshness; verify rights/attribution and rendered sourcing, no index promise.",
+      "inbound": [
+        "/fishing/species",
+        "/fishing/species/blue-catfish",
+        "/fishing/species/channel-catfish",
+        "/fishing/species/flathead-catfish"
+      ],
+      "outbound": [
+        "/fishing/species/blue-catfish",
+        "/fishing/species/channel-catfish",
+        "/fishing/species/flathead-catfish",
+        "/fishing/lakes/lake-houston",
+        "https://tpwd.texas.gov/fishboat/fish/recreational/lakes/houston/"
+      ],
+      "a11yBrowser": "not_run_at_exact_head",
+      "gscHistorical": "not_read",
+      "gscCurrent": "unknown_not_queried",
+      "exactLive": "not_run_at_exact_head"
+    },
+    {
+      "path": "/fishing/species/blue-catfish",
+      "sourceAuthority": [
+        "https://tpwd.texas.gov/fishboat/fish/recreational/lakes/houston/"
+      ],
+      "directAnswer": "Lake Houston provides a documented example: TPWD points anglers toward the channels of both San Jacinto River forks.",
+      "seo": "Blue Catfish in Texas: River Channels & Fishing Tactics | Identify blue catfish, choose channel habitat and plan a trip around documented Texas fisheries. | editorial date undefined; live metadata/robots/sitemap pending.",
+      "googlePolicy": "Editorial date is not field-survey freshness; verify rights/attribution and rendered sourcing, no index promise.",
+      "inbound": [
+        "/fishing/species",
+        "/fishing/species/catfish",
+        "/fishing/species/channel-catfish",
+        "/fishing/species/flathead-catfish"
+      ],
+      "outbound": [
+        "/fishing/species/channel-catfish",
+        "/fishing/species/flathead-catfish",
+        "/fishing/species/catfish",
+        "/fishing/lakes/lake-houston",
+        "https://tpwd.texas.gov/fishboat/fish/recreational/lakes/houston/"
+      ],
+      "a11yBrowser": "not_run_at_exact_head",
+      "gscHistorical": "not_read",
+      "gscCurrent": "unknown_not_queried",
+      "exactLive": "not_run_at_exact_head"
+    },
+    {
+      "path": "/fishing/species/channel-catfish",
+      "sourceAuthority": [
+        "https://tpwd.texas.gov/fishboat/fish/recreational/rivers/lease_access/south_llano.phtml"
+      ],
+      "directAnswer": "TPWD identifies channel catfish at its South Llano River access reach.",
+      "seo": "Channel Catfish in Texas: Bank Fishing & Identification | Recognize channel catfish and choose practical bank or river fishing spots with verified Texas examples. | editorial date undefined; live metadata/robots/sitemap pending.",
+      "googlePolicy": "Editorial date is not field-survey freshness; verify rights/attribution and rendered sourcing, no index promise.",
+      "inbound": [
+        "/fishing/species",
+        "/fishing/species/catfish",
+        "/fishing/species/blue-catfish",
+        "/fishing/species/flathead-catfish"
+      ],
+      "outbound": [
+        "/fishing/species/blue-catfish",
+        "/fishing/species/flathead-catfish",
+        "/fishing/species/catfish",
+        "/article/texas-llano-river-guide",
+        "https://tpwd.texas.gov/fishboat/fish/recreational/rivers/lease_access/south_llano.phtml"
+      ],
+      "a11yBrowser": "not_run_at_exact_head",
+      "gscHistorical": "not_read",
+      "gscCurrent": "unknown_not_queried",
+      "exactLive": "not_run_at_exact_head"
+    },
+    {
+      "path": "/fishing/species/flathead-catfish",
+      "sourceAuthority": [
+        "https://tpwd.texas.gov/publications/pwdpubs/lake_survey/pwd_rp_t3200_1269/index.phtml",
+        "https://tpwd.texas.gov/landwater/water/aquaticspecies/inland.phtml"
+      ],
+      "directAnswer": "A flathead's broad flattened head and less deeply forked tail help separate it from blue and channel catfish.",
+      "seo": "Flathead Catfish in Texas: Cover, Bait & Identification | Identify flathead catfish, select sheltered river or reservoir cover and check legal bait and harvest rules. | editorial date 2026-12-18; live metadata/robots/sitemap pending.",
+      "googlePolicy": "Editorial date is not field-survey freshness; verify rights/attribution and rendered sourcing, no index promise.",
+      "inbound": [
+        "/fishing/species",
+        "/fishing/species/catfish",
+        "/fishing/species/blue-catfish",
+        "/fishing/species/channel-catfish"
+      ],
+      "outbound": [
+        "/fishing/species/blue-catfish",
+        "/fishing/species/channel-catfish",
+        "/fishing/species/catfish",
+        "/fishing/lakes/choke-canyon-reservoir",
+        "https://tpwd.texas.gov/publications/pwdpubs/lake_survey/pwd_rp_t3200_1269/index.phtml",
+        "https://tpwd.texas.gov/landwater/water/aquaticspecies/inland.phtml"
+      ],
+      "a11yBrowser": "not_run_at_exact_head",
+      "gscHistorical": "not_read",
+      "gscCurrent": "unknown_not_queried",
+      "exactLive": "not_run_at_exact_head"
+    },
+    {
+      "path": "/fishing/species/white-bass",
+      "sourceAuthority": [
+        "https://tpwd.texas.gov/publications/pwdpubs/pwd_br_t3200_0022e/biology.phtml",
+        "https://tpwd.texas.gov/regulations/outdoor-annual/fishing/freshwater-fishing/bass-identification",
+        "https://tpwd.texas.gov/newsmedia/releases/?req=20260223a",
+        "https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=0723"
+      ],
+      "directAnswer": "TPWD's Central Texas white bass biology guide explains the relationship between white, striped and hybrid striped bass.",
+      "seo": "White Bass in Texas: Spring Runs & Identification | Plan a white bass trip around seasonal movement; compare it with striped and hybrid striped bass. | editorial date 2026-12-18; live metadata/robots/sitemap pending.",
+      "googlePolicy": "Editorial date is not field-survey freshness; verify rights/attribution and rendered sourcing, no index promise.",
+      "inbound": [
+        "/fishing/species",
+        "/fishing/species/striped-bass",
+        "/fishing/species/hybrid-striped-bass",
+        "/fishing/species/freshwater-drum"
+      ],
+      "outbound": [
+        "/fishing/species/striped-bass",
+        "/fishing/species/hybrid-striped-bass",
+        "/fishing/species/freshwater-drum",
+        "/fishing/lakes/lake-palestine",
+        "/fishing/lakes/lake-buchanan",
+        "/fishing/seasons#choose-month",
+        "https://tpwd.texas.gov/publications/pwdpubs/pwd_br_t3200_0022e/biology.phtml",
+        "https://tpwd.texas.gov/regulations/outdoor-annual/fishing/freshwater-fishing/bass-identification",
+        "https://tpwd.texas.gov/newsmedia/releases/?req=20260223a",
+        "https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=0723"
+      ],
+      "a11yBrowser": "not_run_at_exact_head",
+      "gscHistorical": "owner_reported_submission_not_google_index_evidence",
+      "gscCurrent": "unknown_not_queried",
+      "exactLive": "not_run_at_exact_head"
+    },
+    {
+      "path": "/fishing/species/striped-bass",
+      "sourceAuthority": [
+        "https://tpwd.texas.gov/huntwild/wild/species/str/",
+        "https://tpwd.texas.gov/regulations/outdoor-annual/fishing/freshwater-fishing/bass-identification",
+        "https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=0723"
+      ],
+      "directAnswer": "Find baitfish and the depth at which a school is feeding before choosing a lure; when surface activity stops, work the depth that held the forage rather than staying shallow.",
+      "seo": "Striped Bass in Texas: Open-Water Fishing & Identification | Learn how to identify striped bass and approach open-water schools without confusing white or hybrid bass. | editorial date 2026-12-18; live metadata/robots/sitemap pending.",
+      "googlePolicy": "Editorial date is not field-survey freshness; verify rights/attribution and rendered sourcing, no index promise.",
+      "inbound": [
+        "/fishing/species",
+        "/fishing/species/white-bass",
+        "/fishing/species/hybrid-striped-bass",
+        "/fishing/species/freshwater-drum"
+      ],
+      "outbound": [
+        "/fishing/species/white-bass",
+        "/fishing/species/hybrid-striped-bass",
+        "https://tpwd.texas.gov/huntwild/wild/species/str/",
+        "https://tpwd.texas.gov/regulations/outdoor-annual/fishing/freshwater-fishing/bass-identification",
+        "https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=0723"
+      ],
+      "a11yBrowser": "not_run_at_exact_head",
+      "gscHistorical": "not_read",
+      "gscCurrent": "unknown_not_queried",
+      "exactLive": "not_run_at_exact_head"
+    },
+    {
+      "path": "/fishing/species/hybrid-striped-bass",
+      "sourceAuthority": [
+        "https://tpwd.texas.gov/fishboat/fish/management/hatcheries/fw_production.phtml",
+        "https://tpwd.texas.gov/fishboat/fish/recreational/lakes/belton/index.phtml",
+        "https://tpwd.texas.gov/regulations/outdoor-annual/fishing/freshwater-fishing/bass-identification",
+        "https://tpwd.texas.gov/publications/pwdpubs/pwd_br_t3200_0022e/biology.phtml"
+      ],
+      "directAnswer": "TPWD hatcheries produce a cross between a male white bass and female striped bass.",
+      "seo": "Hybrid Striped Bass in Texas: Wipers & Identification | Understand the white bass and striped bass cross, distinguish hybrids and plan open-water fishing. | editorial date undefined; live metadata/robots/sitemap pending.",
+      "googlePolicy": "Editorial date is not field-survey freshness; verify rights/attribution and rendered sourcing, no index promise.",
+      "inbound": [
+        "/fishing/species",
+        "/fishing/species/white-bass",
+        "/fishing/species/striped-bass"
+      ],
+      "outbound": [
+        "/fishing/species/striped-bass",
+        "/fishing/species/white-bass",
+        "/fishing/lakes/belton-lake",
+        "https://tpwd.texas.gov/fishboat/fish/management/hatcheries/fw_production.phtml",
+        "https://tpwd.texas.gov/fishboat/fish/recreational/lakes/belton/index.phtml",
+        "https://tpwd.texas.gov/regulations/outdoor-annual/fishing/freshwater-fishing/bass-identification",
+        "https://tpwd.texas.gov/publications/pwdpubs/pwd_br_t3200_0022e/biology.phtml"
+      ],
+      "a11yBrowser": "not_run_at_exact_head",
+      "gscHistorical": "not_read",
+      "gscCurrent": "unknown_not_queried",
+      "exactLive": "not_run_at_exact_head"
+    },
+    {
+      "path": "/fishing/species/alligator-gar",
+      "sourceAuthority": [
+        "https://tpwd.texas.gov/regulations/outdoor-annual/fishing/freshwater-fishing/bag-length-limits",
+        "https://tpwd.texas.gov/landwater/water/aquaticspecies/inland.phtml",
+        "https://tpwd.texas.gov/fishboat/fish/management/alligator-gar/identify-gar.phtml",
+        "https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=0737"
+      ],
+      "directAnswer": "A juvenile alligator gar can be mistaken for spotted gar.",
+      "seo": "Alligator Gar in Texas: Identification & Responsible Fishing | Recognize the broad-snouted alligator gar, compare spotted gar and check waterbody-specific harvest restrictions. | editorial date undefined; live metadata/robots/sitemap pending.",
+      "googlePolicy": "Editorial date is not field-survey freshness; verify rights/attribution and rendered sourcing, no index promise.",
+      "inbound": [
+        "/fishing/species",
+        "/fishing/species/bowfin",
+        "/fishing/species/spotted-gar"
+      ],
+      "outbound": [
+        "/fishing/species/spotted-gar",
+        "/fishing/species/bowfin",
+        "https://tpwd.texas.gov/regulations/outdoor-annual/fishing/freshwater-fishing/bag-length-limits",
+        "https://tpwd.texas.gov/landwater/water/aquaticspecies/inland.phtml",
+        "https://tpwd.texas.gov/fishboat/fish/management/alligator-gar/identify-gar.phtml",
+        "https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=0737"
+      ],
+      "a11yBrowser": "not_run_at_exact_head",
+      "gscHistorical": "not_read",
+      "gscCurrent": "unknown_not_queried",
+      "exactLive": "not_run_at_exact_head"
+    },
+    {
+      "path": "/fishing/species/freshwater-drum",
+      "sourceAuthority": [
+        "https://tpwd.texas.gov/fishboat/fish/action/waterecords.php?WB_code=0433",
+        "https://tpwd.texas.gov/fishboat/fish/action/waterecords.php?WB_code=0640"
+      ],
+      "directAnswer": "TPWD's Lake Fork and Sam Rayburn record tables document freshwater drum catches.",
+      "seo": "Freshwater Drum in Texas: Identification & Documented Waters | Recognize freshwater drum and explore documented catches in Texas reservoirs; distinguish it from white bass. | editorial date 2026-12-18; live metadata/robots/sitemap pending.",
+      "googlePolicy": "Editorial date is not field-survey freshness; verify rights/attribution and rendered sourcing, no index promise.",
+      "inbound": [
+        "/fishing/species",
+        "/fishing/species/white-bass"
+      ],
+      "outbound": [
+        "/fishing/species/white-bass",
+        "/fishing/species/striped-bass",
+        "/fishing/lakes/lake-fork",
+        "/fishing/lakes/sam-rayburn-reservoir",
+        "https://tpwd.texas.gov/fishboat/fish/action/waterecords.php?WB_code=0433",
+        "https://tpwd.texas.gov/fishboat/fish/action/waterecords.php?WB_code=0640"
+      ],
+      "a11yBrowser": "not_run_at_exact_head",
+      "gscHistorical": "owner_reported_submission_not_google_index_evidence",
+      "gscCurrent": "unknown_not_queried",
+      "exactLive": "not_run_at_exact_head"
+    },
+    {
+      "path": "/fishing/species/sunfish",
+      "sourceAuthority": [
+        "https://tpwd.texas.gov/boating/paddling-trails/hill-country/lady-bird-lake/",
+        "https://tpwd.texas.gov/landwater/water/aquaticspecies/inland.phtml"
+      ],
+      "directAnswer": "Start with three marks: mouth size, the dark flap on the gill cover, and the rear of the dorsal fin.",
+      "seo": "Texas Sunfish Guide: Bluegill, Redear & Other Species | Identify common Texas sunfish, choose light tackle and compare documented fishing opportunities. | editorial date 2026-12-18; live metadata/robots/sitemap pending.",
+      "googlePolicy": "Editorial date is not field-survey freshness; verify rights/attribution and rendered sourcing, no index promise.",
+      "inbound": [
+        "/fishing/species",
+        "/fishing/species/bluegill",
+        "/fishing/species/redear-sunfish",
+        "/fishing/species/green-sunfish",
+        "/fishing/species/warmouth",
+        "/fishing/species/longear-sunfish",
+        "/fishing/species/redbreast-sunfish",
+        "/fishing/species/rio-grande-cichlid"
+      ],
+      "outbound": [
+        "/fishing/species/bluegill",
+        "/fishing/species/redear-sunfish",
+        "/fishing/species/green-sunfish",
+        "/fishing/species/warmouth",
+        "/fishing/species/longear-sunfish",
+        "/fishing/species/redbreast-sunfish",
+        "/fishing/species/rio-grande-cichlid",
+        "https://tpwd.texas.gov/boating/paddling-trails/hill-country/lady-bird-lake/",
+        "https://tpwd.texas.gov/landwater/water/aquaticspecies/inland.phtml"
+      ],
+      "a11yBrowser": "not_run_at_exact_head",
+      "gscHistorical": "not_read",
+      "gscCurrent": "unknown_not_queried",
+      "exactLive": "not_run_at_exact_head"
+    },
+    {
+      "path": "/fishing/species/bluegill",
+      "sourceAuthority": [
+        "https://tpwd.texas.gov/publications/pwdpubs/lake_survey/pwd_rp_t3200_1233/",
+        "https://tpwd.texas.gov/huntwild/wild/species/index.phtml?o=bgl"
+      ],
+      "directAnswer": "Use the small mouth plus a dark spot toward the rear of the soft dorsal fin; faint vertical bars provide a third clue.",
+      "seo": "Bluegill in Texas: Identification & Light-Tackle Fishing | Identify bluegill by mouth and gill flap and fish small presentations near shallow cover. | editorial date 2026-12-18; live metadata/robots/sitemap pending.",
+      "googlePolicy": "Editorial date is not field-survey freshness; verify rights/attribution and rendered sourcing, no index promise.",
+      "inbound": [
+        "/fishing/species",
+        "/fishing/species/sunfish",
+        "/fishing/species/redear-sunfish",
+        "/fishing/species/green-sunfish",
+        "/fishing/species/warmouth",
+        "/fishing/species/longear-sunfish"
+      ],
+      "outbound": [
+        "/fishing/species/redear-sunfish",
+        "/fishing/species/green-sunfish",
+        "/fishing/species/longear-sunfish",
+        "/fishing/species/sunfish",
+        "/fishing/lakes/alan-henry-reservoir",
+        "https://tpwd.texas.gov/publications/pwdpubs/lake_survey/pwd_rp_t3200_1233/",
+        "https://tpwd.texas.gov/huntwild/wild/species/index.phtml?o=bgl"
+      ],
+      "a11yBrowser": "not_run_at_exact_head",
+      "gscHistorical": "owner_reported_submission_not_google_index_evidence",
+      "gscCurrent": "unknown_not_queried",
+      "exactLive": "not_run_at_exact_head"
+    },
+    {
+      "path": "/fishing/species/rainbow-trout",
+      "sourceAuthority": [
+        "https://tpwd.texas.gov/fishboat/fish/management/stocking/trout_stocking.phtml",
+        "https://tpwd.texas.gov/fishboat/fish/programs/neighborhood-fishin/stocking.phtml",
+        "https://tpwd.texas.gov/newsmedia/releases/?req=20261117a",
+        "https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=1244",
+        "https://tpwd.texas.gov/newsmedia/releases/?req=20261201a"
+      ],
+      "directAnswer": "To choose a Texas rainbow trout trip, first check the live 2026–27 stocking schedule; a scheduled date is not a confirmed release or a catch report.",
+      "seo": "Rainbow Trout in Texas: Winter Stocking & Fishing | Find TPWD's seasonal stocking schedule, distinguish stocked trout waters and plan a cold-season trip. | editorial date 2026-12-18; live metadata/robots/sitemap pending.",
+      "googlePolicy": "Editorial date is not field-survey freshness; verify rights/attribution and rendered sourcing, no index promise.",
+      "inbound": [
+        "/fishing/species",
+        "/fishing/seasons",
+        "/article/texas-llano-river-guide"
+      ],
+      "outbound": [
+        "/article/texas-llano-river-guide",
+        "https://tpwd.texas.gov/fishboat/fish/management/stocking/trout_stocking.phtml",
+        "https://tpwd.texas.gov/fishboat/fish/programs/neighborhood-fishin/stocking.phtml",
+        "https://tpwd.texas.gov/newsmedia/releases/?req=20261117a",
+        "https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=1244",
+        "https://tpwd.texas.gov/newsmedia/releases/?req=20261201a"
+      ],
+      "a11yBrowser": "not_run_at_exact_head",
+      "gscHistorical": "owner_reported_submission_not_google_index_evidence",
+      "gscCurrent": "unknown_not_queried",
+      "exactLive": "not_run_at_exact_head"
+    },
+    {
+      "path": "/fishing/species/bowfin",
+      "sourceAuthority": [
+        "https://tpwd.texas.gov/fishboat/fish/action/waterecords.php?WB_code=0433",
+        "https://tpwd.texas.gov/fishboat/fish/action/waterecords.php?WB_code=0640",
+        "https://tpwd.texas.gov/huntwild/wild/species/exotic/snakehead_bowfin.phtml"
+      ],
+      "directAnswer": "Lake Fork and Sam Rayburn have documented historical bowfin catches in TPWD records.",
+      "seo": "Bowfin in Texas: Identification & East Texas Backwaters | Identify native bowfin versus snakeheads and gar; explore documented Texas fish records. | editorial date 2026-12-18; live metadata/robots/sitemap pending.",
+      "googlePolicy": "Editorial date is not field-survey freshness; verify rights/attribution and rendered sourcing, no index promise.",
+      "inbound": [
+        "/fishing/species",
+        "/fishing/species/alligator-gar",
+        "/fishing/species/common-carp",
+        "/fishing/species/spotted-gar"
+      ],
+      "outbound": [
+        "/fishing/species/spotted-gar",
+        "/fishing/species/alligator-gar",
+        "/fishing/species/common-carp",
+        "/fishing/lakes/lake-fork",
+        "/fishing/lakes/sam-rayburn-reservoir",
+        "https://tpwd.texas.gov/fishboat/fish/action/waterecords.php?WB_code=0433",
+        "https://tpwd.texas.gov/fishboat/fish/action/waterecords.php?WB_code=0640",
+        "https://tpwd.texas.gov/huntwild/wild/species/exotic/snakehead_bowfin.phtml"
+      ],
+      "a11yBrowser": "not_run_at_exact_head",
+      "gscHistorical": "owner_reported_submission_not_google_index_evidence",
+      "gscCurrent": "unknown_not_queried",
+      "exactLive": "not_run_at_exact_head"
+    },
+    {
+      "path": "/fishing/species/common-carp",
+      "sourceAuthority": [
+        "https://tpwd.texas.gov/boating/paddling-trails/hill-country/lady-bird-lake/",
+        "https://tpwd.texas.gov/fishboat/fish/action/waterecords.php?WB_code=0201",
+        "https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=0737"
+      ],
+      "directAnswer": "At Lady Bird Lake, find the barbels beside the upper jaw before using the carp rule; bronze color and a heavy body alone are not enough to distinguish a common carp from a buffalo.",
+      "seo": "Common Carp in Texas: Identification & Bank Fishing | Recognize common carp and explore documented Texas carp waters, including Austin's Lady Bird Lake. | editorial date undefined; live metadata/robots/sitemap pending.",
+      "googlePolicy": "Editorial date is not field-survey freshness; verify rights/attribution and rendered sourcing, no index promise.",
+      "inbound": [
+        "/fishing/species",
+        "/fishing/species/bowfin"
+      ],
+      "outbound": [
+        "/fishing/species/bowfin",
+        "/fishing/lakes/lake-corpus-christi",
+        "https://tpwd.texas.gov/boating/paddling-trails/hill-country/lady-bird-lake/",
+        "https://tpwd.texas.gov/fishboat/fish/action/waterecords.php?WB_code=0201",
+        "https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=0737"
+      ],
+      "a11yBrowser": "not_run_at_exact_head",
+      "gscHistorical": "owner_reported_submission_not_google_index_evidence",
+      "gscCurrent": "unknown_not_queried",
+      "exactLive": "not_run_at_exact_head"
+    },
+    {
+      "path": "/fishing/species/spotted-gar",
+      "sourceAuthority": [
+        "https://tpwd.texas.gov/fishboat/fish/action/waterecords.php?WB_code=0640",
+        "https://tpwd.texas.gov/fishboat/fish/action/waterecords.php?WB_code=0433",
+        "https://tpwd.texas.gov/fishboat/fish/management/alligator-gar/identify-gar.phtml"
+      ],
+      "directAnswer": "Check the top of the head and paired fins for round dark spots.",
+      "seo": "Spotted Gar in Texas: Identification & Backwater Fishing | Distinguish spotted gar from alligator gar and find documented historical Texas catch locations. | editorial date undefined; live metadata/robots/sitemap pending.",
+      "googlePolicy": "Editorial date is not field-survey freshness; verify rights/attribution and rendered sourcing, no index promise.",
+      "inbound": [
+        "/fishing/species",
+        "/fishing/species/alligator-gar",
+        "/fishing/species/bowfin"
+      ],
+      "outbound": [
+        "/fishing/species/alligator-gar",
+        "/fishing/species/bowfin",
+        "/fishing/lakes/lake-fork",
+        "/fishing/lakes/sam-rayburn-reservoir",
+        "https://tpwd.texas.gov/fishboat/fish/action/waterecords.php?WB_code=0640",
+        "https://tpwd.texas.gov/fishboat/fish/action/waterecords.php?WB_code=0433",
+        "https://tpwd.texas.gov/fishboat/fish/management/alligator-gar/identify-gar.phtml"
+      ],
+      "a11yBrowser": "not_run_at_exact_head",
+      "gscHistorical": "not_read",
+      "gscCurrent": "unknown_not_queried",
+      "exactLive": "not_run_at_exact_head"
+    },
+    {
+      "path": "/fishing/species/redear-sunfish",
+      "sourceAuthority": [
+        "https://tpwd.texas.gov/boating/paddling-trails/hill-country/lady-bird-lake/",
+        "https://tpwd.texas.gov/huntwild/wild/species/sunfish/"
+      ],
+      "directAnswer": "Look for the colored outer edge of the gill flap on a deep-bodied fish with a relatively small mouth.",
+      "seo": "Redear Sunfish in Texas: Shellcracker Identification | Identify redear sunfish by its gill flap and find documented Texas light-tackle opportunities. | editorial date 2026-12-18; live metadata/robots/sitemap pending.",
+      "googlePolicy": "Editorial date is not field-survey freshness; verify rights/attribution and rendered sourcing, no index promise.",
+      "inbound": [
+        "/fishing/species",
+        "/fishing/species/sunfish",
+        "/fishing/species/bluegill",
+        "/fishing/species/longear-sunfish",
+        "/fishing/species/redbreast-sunfish"
+      ],
+      "outbound": [
+        "/fishing/species/bluegill",
+        "/fishing/species/longear-sunfish",
+        "/fishing/species/redbreast-sunfish",
+        "/fishing/species/sunfish",
+        "https://tpwd.texas.gov/boating/paddling-trails/hill-country/lady-bird-lake/",
+        "https://tpwd.texas.gov/huntwild/wild/species/sunfish/"
+      ],
+      "a11yBrowser": "not_run_at_exact_head",
+      "gscHistorical": "owner_reported_submission_not_google_index_evidence",
+      "gscCurrent": "unknown_not_queried",
+      "exactLive": "not_run_at_exact_head"
+    },
+    {
+      "path": "/fishing/species/green-sunfish",
+      "sourceAuthority": [
+        "https://tpwd.texas.gov/fishboat/fish/action/staterecords.php?age_group=all&browse=Go&env=FW&list=3",
+        "https://tpwd.texas.gov/huntwild/wild/species/greensunfish/"
+      ],
+      "directAnswer": "Use the large mouth and blue-green cheek lines together.",
+      "seo": "Green Sunfish in Texas: Identification & Small-Water Fishing | Recognize green sunfish by its large mouth and cheek markings and distinguish warmouth and bluegill. | editorial date 2026-12-18; live metadata/robots/sitemap pending.",
+      "googlePolicy": "Editorial date is not field-survey freshness; verify rights/attribution and rendered sourcing, no index promise.",
+      "inbound": [
+        "/fishing/species",
+        "/fishing/species/sunfish",
+        "/fishing/species/bluegill",
+        "/fishing/species/warmouth",
+        "/fishing/species/rio-grande-cichlid"
+      ],
+      "outbound": [
+        "/fishing/species/warmouth",
+        "/fishing/species/bluegill",
+        "/fishing/species/rio-grande-cichlid",
+        "/fishing/species/sunfish",
+        "/fishing/lakes/lake-somerville",
+        "https://tpwd.texas.gov/fishboat/fish/action/staterecords.php?age_group=all&browse=Go&env=FW&list=3",
+        "https://tpwd.texas.gov/huntwild/wild/species/greensunfish/"
+      ],
+      "a11yBrowser": "not_run_at_exact_head",
+      "gscHistorical": "not_read",
+      "gscCurrent": "unknown_not_queried",
+      "exactLive": "not_run_at_exact_head"
+    },
+    {
+      "path": "/fishing/species/warmouth",
+      "sourceAuthority": [
+        "https://tpwd.texas.gov/fishboat/fish/action/waterecords.php?WB_code=1115",
+        "https://tpwd.texas.gov/fishboat/fish/action/staterecords.php?age_group=all&browse=Go&env=FW&list=3"
+      ],
+      "directAnswer": "A June 2017 fly-rod catch is documented in TPWD's Comal River records.",
+      "seo": "Warmouth in Texas: Identification & Shallow Cover | Recognize warmouth by its eye streaks and broad mouth; compare it with green sunfish and bluegill. | editorial date 2026-12-18; live metadata/robots/sitemap pending.",
+      "googlePolicy": "Editorial date is not field-survey freshness; verify rights/attribution and rendered sourcing, no index promise.",
+      "inbound": [
+        "/fishing/species",
+        "/fishing/species/sunfish",
+        "/fishing/species/green-sunfish",
+        "/article/texas-comal-river-guide"
+      ],
+      "outbound": [
+        "/fishing/species/green-sunfish",
+        "/fishing/species/bluegill",
+        "/fishing/species/sunfish",
+        "/article/texas-comal-river-guide",
+        "https://tpwd.texas.gov/fishboat/fish/action/waterecords.php?WB_code=1115",
+        "https://tpwd.texas.gov/fishboat/fish/action/staterecords.php?age_group=all&browse=Go&env=FW&list=3"
+      ],
+      "a11yBrowser": "not_run_at_exact_head",
+      "gscHistorical": "not_read",
+      "gscCurrent": "unknown_not_queried",
+      "exactLive": "not_run_at_exact_head"
+    },
+    {
+      "path": "/fishing/species/longear-sunfish",
+      "sourceAuthority": [
+        "https://tpwd.texas.gov/fishboat/fish/action/staterecords.php?age_group=all&browse=Go&env=FW&list=3",
+        "https://tpwd.texas.gov/huntwild/wild/species/longearsunfish/"
+      ],
+      "directAnswer": "Look for the white trim around the elongated gill flap on an adult, not just bright body color.",
+      "seo": "Longear Sunfish in Texas: Creek Fish Identification | Distinguish longear sunfish from redbreast and redear sunfish and learn a stream fishing approach. | editorial date 2026-12-18; live metadata/robots/sitemap pending.",
+      "googlePolicy": "Editorial date is not field-survey freshness; verify rights/attribution and rendered sourcing, no index promise.",
+      "inbound": [
+        "/fishing/species",
+        "/fishing/species/sunfish",
+        "/fishing/species/bluegill",
+        "/fishing/species/redear-sunfish",
+        "/fishing/species/redbreast-sunfish"
+      ],
+      "outbound": [
+        "/fishing/species/redbreast-sunfish",
+        "/fishing/species/redear-sunfish",
+        "/fishing/species/bluegill",
+        "/fishing/species/sunfish",
+        "https://tpwd.texas.gov/fishboat/fish/action/staterecords.php?age_group=all&browse=Go&env=FW&list=3",
+        "https://tpwd.texas.gov/huntwild/wild/species/longearsunfish/"
+      ],
+      "a11yBrowser": "not_run_at_exact_head",
+      "gscHistorical": "not_read",
+      "gscCurrent": "unknown_not_queried",
+      "exactLive": "not_run_at_exact_head"
+    },
+    {
+      "path": "/fishing/species/redbreast-sunfish",
+      "sourceAuthority": [
+        "https://tpwd.texas.gov/boating/paddling-trails/hill-country/lady-bird-lake/",
+        "https://tpwd.texas.gov/huntwild/wild/species/redbreastsunfish/"
+      ],
+      "directAnswer": "Despite the names, adult redbreast often have a longer, narrower gill flap than longear.",
+      "seo": "Redbreast Sunfish in Texas: Stream & Lake Fishing | Identify redbreast sunfish by its long ear flap and explore documented light-tackle waters. | editorial date 2026-12-18; live metadata/robots/sitemap pending.",
+      "googlePolicy": "Editorial date is not field-survey freshness; verify rights/attribution and rendered sourcing, no index promise.",
+      "inbound": [
+        "/fishing/species",
+        "/fishing/species/sunfish",
+        "/fishing/species/redear-sunfish",
+        "/fishing/species/longear-sunfish"
+      ],
+      "outbound": [
+        "/fishing/species/longear-sunfish",
+        "/fishing/species/redear-sunfish",
+        "/fishing/species/sunfish",
+        "https://tpwd.texas.gov/boating/paddling-trails/hill-country/lady-bird-lake/",
+        "https://tpwd.texas.gov/huntwild/wild/species/redbreastsunfish/"
+      ],
+      "a11yBrowser": "not_run_at_exact_head",
+      "gscHistorical": "not_read",
+      "gscCurrent": "unknown_not_queried",
+      "exactLive": "not_run_at_exact_head"
+    },
+    {
+      "path": "/fishing/species/rio-grande-cichlid",
+      "sourceAuthority": [
+        "https://tpwd.texas.gov/huntwild/wild/species/cichlid/",
+        "https://tpwd.texas.gov/fishboat/fish/action/waterecords.php?WB_code=0201",
+        "https://tpwd.texas.gov/fishboat/fish/action/waterecords.php?WB_code=0743"
+      ],
+      "directAnswer": "Start with a clear side view rather than color alone: turquoise or cream speckling helps, but count the anal-fin spines below and behind the belly.",
+      "seo": "Rio Grande Cichlid in Texas: Native Range & Identification | Distinguish the Texas cichlid from sunfish and learn why warm, stable waters matter. | editorial date 2026-12-18; live metadata/robots/sitemap pending.",
+      "googlePolicy": "Editorial date is not field-survey freshness; verify rights/attribution and rendered sourcing, no index promise.",
+      "inbound": [
+        "/fishing/species",
+        "/fishing/species/sunfish",
+        "/fishing/species/green-sunfish"
+      ],
+      "outbound": [
+        "/fishing/species/green-sunfish",
+        "/fishing/species/sunfish",
+        "/fishing/lakes/lake-corpus-christi",
+        "/fishing/lakes/lake-travis",
+        "https://tpwd.texas.gov/huntwild/wild/species/cichlid/",
+        "https://tpwd.texas.gov/fishboat/fish/action/waterecords.php?WB_code=0201",
+        "https://tpwd.texas.gov/fishboat/fish/action/waterecords.php?WB_code=0743"
+      ],
+      "a11yBrowser": "not_run_at_exact_head",
+      "gscHistorical": "not_read",
+      "gscCurrent": "unknown_not_queried",
+      "exactLive": "not_run_at_exact_head"
+    },
+    {
+      "path": "/fishing/seasons",
+      "sourceAuthority": [
+        "TPWD stocking and source-bound seasonal data"
+      ],
+      "directAnswer": "Choose a month and check a fresh report, with an explicit no-fresh-report fallback.",
+      "seo": "FAQ JSON-LD derives from visible same-source FAQ; verify canonical and sitemap.",
+      "googlePolicy": "FAQ markup is not a rich-result promise.",
+      "inbound": [
+        "/fishing/species/white-bass"
+      ],
+      "outbound": [
+        "/fishing/species",
+        "/fishing/species/rainbow-trout"
+      ],
+      "a11yBrowser": "not_run_at_exact_head",
+      "gscHistorical": "not_read",
+      "gscCurrent": "unknown_not_queried",
+      "exactLive": "not_run_at_exact_head"
+    },
+    {
+      "path": "/fishing/lakes/lake-conroe/camping",
+      "sourceAuthority": [
+        "https://www.recreation.gov/camping/campgrounds/234004",
+        "https://www.recreation.gov/camping/campgrounds/10158882",
+        "https://tpwd.texas.gov/fishboat/fish/recreational/lakes/conroe/access.phtml"
+      ],
+      "directAnswer": "Cagle reservation differs from first-come Stubblefield and day-use Scott’s Ridge.",
+      "seo": "Repository path only; verify exact SSR canonical, metadata and robots.",
+      "googlePolicy": "No live availability, access guarantee, indexing claim or borrowed operator copy.",
+      "inbound": [
+        "/fishing/lakes/lake-conroe"
+      ],
+      "outbound": [
+        "/fishing/lakes/lake-conroe/access",
+        "/fishing/lakes/lake-conroe/regulations",
+        "/county/montgomery",
+        "/county/walker"
+      ],
+      "a11yBrowser": "not_run_at_exact_head",
+      "gscHistorical": "not_read",
+      "gscCurrent": "unknown_not_queried",
+      "exactLive": "not_run_at_exact_head"
+    },
+    {
+      "path": "/fishing/lakes/alan-henry-reservoir",
+      "sourceAuthority": [
+        "https://www.mylubbock.us/350/Lake-Alan-Henry",
+        "https://tpwd.texas.gov/fishboat/fish/recreational/lakes/alan_henry/access.phtml"
+      ],
+      "directAnswer": "Plan public fishing access around Sam Wahl and official permit rules.",
+      "seo": "Repository path only; verify exact SSR canonical, metadata and robots.",
+      "googlePolicy": "No live availability, access guarantee, indexing claim or borrowed operator copy.",
+      "inbound": [
+        "/fishing/lakes/alan-henry-reservoir/nearby",
+        "/county/garza"
+      ],
+      "outbound": [
+        "https://www.mylubbock.us/350/Lake-Alan-Henry",
+        "https://tpwd.texas.gov/fishboat/fish/recreational/lakes/alan_henry/access.phtml",
+        "/county/garza",
+        "/fishing/lakes/alan-henry-reservoir/nearby"
+      ],
+      "a11yBrowser": "not_run_at_exact_head",
+      "gscHistorical": "not_read",
+      "gscCurrent": "unknown_not_queried",
+      "exactLive": "not_run_at_exact_head"
+    },
+    {
+      "path": "/fishing/lakes/alan-henry-reservoir/nearby",
+      "sourceAuthority": [
+        "https://www.mylubbock.us/350/Lake-Alan-Henry",
+        "https://tpwd.texas.gov/fishboat/fish/recreational/lakes/alan_henry/access.phtml"
+      ],
+      "directAnswer": "Use the City permit office or kiosk before visiting Sam Wahl pier, ramp or camp.",
+      "seo": "Repository path only; verify exact SSR canonical, metadata and robots.",
+      "googlePolicy": "No live availability, access guarantee, indexing claim or borrowed operator copy.",
+      "inbound": [
+        "/fishing/lakes/alan-henry-reservoir",
+        "/county/garza"
+      ],
+      "outbound": [
+        "https://www.mylubbock.us/350/Lake-Alan-Henry",
+        "https://tpwd.texas.gov/fishboat/fish/recreational/lakes/alan_henry/access.phtml",
+        "/county/garza"
+      ],
+      "a11yBrowser": "not_run_at_exact_head",
+      "gscHistorical": "not_read",
+      "gscCurrent": "unknown_not_queried",
+      "exactLive": "not_run_at_exact_head"
+    },
+    {
+      "path": "/fishing/lakes/alan-henry-reservoir/camping",
+      "sourceAuthority": [
+        "https://www.mylubbock.us/350/Lake-Alan-Henry",
+        "https://tpwd.texas.gov/fishboat/fish/recreational/lakes/alan_henry/access.phtml"
+      ],
+      "directAnswer": "Distinguish public primitive camping from the separate TPWD-listed private RV option.",
+      "seo": "Repository path only; verify exact SSR canonical, metadata and robots.",
+      "googlePolicy": "No live availability, access guarantee, indexing claim or borrowed operator copy.",
+      "inbound": [
+        "/fishing/lakes/alan-henry-reservoir",
+        "/county/garza"
+      ],
+      "outbound": [
+        "https://www.mylubbock.us/350/Lake-Alan-Henry",
+        "https://tpwd.texas.gov/fishboat/fish/recreational/lakes/alan_henry/access.phtml",
+        "/county/garza",
+        "/fishing/lakes/alan-henry-reservoir/nearby"
+      ],
+      "a11yBrowser": "not_run_at_exact_head",
+      "gscHistorical": "not_read",
+      "gscCurrent": "unknown_not_queried",
+      "exactLive": "not_run_at_exact_head"
+    },
+    {
+      "path": "/fishing/lakes/alan-henry-reservoir/regulations",
+      "sourceAuthority": [
+        "https://www.mylubbock.us/350/Lake-Alan-Henry",
+        "https://tpwd.texas.gov/fishboat/fish/recreational/lakes/alan_henry/access.phtml"
+      ],
+      "directAnswer": "Use waterbody-specific rules and separate consumption guidance.",
+      "seo": "Repository path only; verify exact SSR canonical, metadata and robots.",
+      "googlePolicy": "No live availability, access guarantee, indexing claim or borrowed operator copy.",
+      "inbound": [
+        "/fishing/lakes/alan-henry-reservoir",
+        "/county/garza"
+      ],
+      "outbound": [
+        "https://www.mylubbock.us/350/Lake-Alan-Henry",
+        "https://tpwd.texas.gov/fishboat/fish/recreational/lakes/alan_henry/access.phtml",
+        "/county/garza",
+        "/fishing/lakes/alan-henry-reservoir/nearby"
+      ],
+      "a11yBrowser": "not_run_at_exact_head",
+      "gscHistorical": "not_read",
+      "gscCurrent": "unknown_not_queried",
+      "exactLive": "not_run_at_exact_head"
+    },
+    {
+      "path": "/county/garza",
+      "sourceAuthority": [
+        "https://tpwd.texas.gov/fishboat/fish/recreational/lakes/alan_henry/access.phtml",
+        "https://www.mylubbock.us/350/Lake-Alan-Henry"
+      ],
+      "directAnswer": "The county’s lake companion now points to the practical fishing guide.",
+      "seo": "Canonical county route; separately test old article one-hop 301, no duplicate index.",
+      "googlePolicy": "No live availability, access guarantee, indexing claim or borrowed operator copy.",
+      "inbound": [
+        "/fishing/lakes/alan-henry-reservoir"
+      ],
+      "outbound": [
+        "/fishing/lakes/alan-henry-reservoir",
+        "/county/borden",
+        "/county/crosby"
+      ],
+      "a11yBrowser": "not_run_at_exact_head",
+      "gscHistorical": "not_read",
+      "gscCurrent": "unknown_not_queried",
+      "exactLive": "not_run_at_exact_head"
+    },
+    {
+      "path": "/article/texas-llano-river-guide",
+      "sourceAuthority": [
+        "https://tpwd.texas.gov/fishboat/fish/recreational/rivers/lease_access/maso_llan.phtml",
+        "https://tpwd.texas.gov/state-parks/south-llano-river"
+      ],
+      "directAnswer": "Distinguish Maso-Llan’s reserved parking/carry/day use from Castell and South Llano.",
+      "seo": "Repository path only; verify exact SSR canonical, metadata and robots.",
+      "googlePolicy": "No live availability, access guarantee, indexing claim or borrowed operator copy.",
+      "inbound": [
+        "/fishing/species/guadalupe-bass",
+        "/county/llano"
+      ],
+      "outbound": [
+        "https://tpwd.texas.gov/fishboat/fish/recreational/rivers/lease_access/maso_llan.phtml",
+        "/fishing/species/rainbow-trout",
+        "/fishing/species/guadalupe-bass",
+        "/destination/south-llano-river-state-park"
+      ],
+      "a11yBrowser": "not_run_at_exact_head",
+      "gscHistorical": "not_read",
+      "gscCurrent": "unknown_not_queried",
+      "exactLive": "not_run_at_exact_head"
+    },
+    {
+      "path": "/article/texas-comal-river-guide",
+      "sourceAuthority": [
+        "https://www.newbraunfels.gov/comalriver",
+        "https://tpwd.texas.gov/fishboat/fish/action/waterecords.php?WB_code=1115"
+      ],
+      "directAnswer": "Plan Comal distinctly from Guadalupe; historical warmouth record is not current abundance.",
+      "seo": "Repository path only; verify exact SSR canonical, metadata and robots.",
+      "googlePolicy": "No live availability, access guarantee, indexing claim or borrowed operator copy.",
+      "inbound": [
+        "/fishing/species/warmouth"
+      ],
+      "outbound": [
+        "/fishing/species/warmouth",
+        "/county/comal"
+      ],
+      "a11yBrowser": "not_run_at_exact_head",
+      "gscHistorical": "not_read",
+      "gscCurrent": "unknown_not_queried",
+      "exactLive": "not_run_at_exact_head"
+    }
+  ]
+}
