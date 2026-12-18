@@ -59,7 +59,7 @@ for (let i=0;i<manifest.groups.length;i++) {
       assert.equal(profile.watch,item.watch);
       assert.equal(profile.schedule.sourceUrl,item.watch);
       assert.equal(profile.slug,item.slug);
-      assert.ok(profile.sources.includes(item.identitySource) && profile.sources.includes(item.alignmentSource));
+      assert.ok(profile.sources.includes(item.identitySource) && profile.sources.includes(item.alignmentSource) && profile.sources.includes(item.currentAlignmentSource));
       assert.ok(profile.sources.includes(item.countySource) && decodeURIComponent(item.countySource).includes(item.campusId));
       assert.ok(item.varsityEvidence.length>=2 && item.varsityEvidence.every(url=>profile.sources.includes(url)));
       for(const k of ['association','classification','division','district','format']) assert.equal(profile[k],row[k],item.slug);

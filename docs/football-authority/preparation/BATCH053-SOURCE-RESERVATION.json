@@ -189,6 +189,7 @@
           "identitySource": "https://www.wcisd.net/o/wchs/live-feed",
           "watch": "https://www.wcisd.net/page/football/",
           "alignmentSource": "https://realignment.uiltexas.org/alignments/2026/2AD1FB2026.pdf",
+          "currentAlignmentSource": "https://realignment.uiltexas.org/alignments/2026/2AD1FB2026.pdf",
           "varsityEvidence": [
             "https://www.wcisd.net/o/wchs/live_feeds/12934772",
             "https://www.wcisd.net/page/football/"
@@ -206,6 +207,7 @@
           "identitySource": "https://fhs.frenship.net/apps/pages/index.jsp?pREC_ID=2535314&type=u&uREC_ID=832768",
           "watch": "https://fhs.frenship.net/apps/pages/index.jsp?pREC_ID=2212895&type=d&uREC_ID=772256",
           "alignmentSource": "https://realignment.uiltexas.org/alignments/2026/5AD1FB2026.pdf",
+          "currentAlignmentSource": "https://realignment.uiltexas.org/alignments/2026/5AD1FB2026.pdf",
           "varsityEvidence": [
             "https://www.frenship.net/apps/news/article/2007649",
             "https://www.frenship.net/apps/events/2026/10/16/59598041/?id=0&id=13&id=14&id=24&id=5"
@@ -223,6 +225,7 @@
           "identitySource": "https://www.wisd.net/our-district/about-our-district",
           "watch": "https://www.wisd.net/departments/athletics/eagle-athletics",
           "alignmentSource": "https://realignment.uiltexas.org/alignments/2026/2AD2FB2026.pdf",
+          "currentAlignmentSource": "https://www.uiltexas.org/files/alignments/FB2AD2_Rvsd10-19.pdf",
           "varsityEvidence": [
             "https://www.uiltexas.org/football/state-team-mp/shiner-2024-2025-football",
             "https://pigskinprep.com/archive/schedulespdf/Woodsboro.pdf"
@@ -240,6 +243,7 @@
           "identitySource": "https://woodsonisd.net/",
           "watch": "https://woodsonisd.net/athletics",
           "alignmentSource": "https://realignment.uiltexas.org/alignments/2026/1AD2FB2026.pdf",
+          "currentAlignmentSource": "https://www.uiltexas.org/files/alignments/1AD2FB_Rvsd6-15.pdf",
           "varsityEvidence": [
             "https://www.uiltexas.org/football/archives/P214",
             "https://www.woodsonisd.net/event_view?calIDref=woodsonisd.net_mdu671kouam956d6m8udblf52o%40group.calendar.google.com&eventDate=2026-09-04&event_id=0p7lj6kun5368clvolimpmrkcu&feed_type=google"
@@ -257,9 +261,107 @@
           "identitySource": "https://www.woodvilleeagles.org/documents/athletics/20909",
           "watch": "https://www.woodvilleeagles.org/page/sports-schedules",
           "alignmentSource": "https://realignment.uiltexas.org/alignments/2026/3AD2FB2026.pdf",
+          "currentAlignmentSource": "https://www.uiltexas.org/files/alignments/3AD2FB_Rvsd3-31.pdf",
           "varsityEvidence": [
             "https://www.uiltexas.org/football/state-team-mp-archive/woodville-2024-2025-football",
             "https://www.woodvilleeagles.org/article/315054"
+          ],
+          "verifiedDate": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "group": "second-five",
+      "evidence": [
+        {
+          "slug": "wortham",
+          "campusId": "484647005290",
+          "county": "freestone",
+          "address": "109 S 5TH ST",
+          "countySource": "https://services1.arcgis.com/Ua5sjt3LWTPigjyD/ArcGIS/rest/services/Public_School_Locations_Current/FeatureServer/0/query?where=NCESSCH%3D%27484647005290%27&outFields=*&outSR=4326&f=json",
+          "schoolName": "WORTHAM H S",
+          "city": "WORTHAM",
+          "identitySource": "https://www.worthamisd.org/page/bulldogs-athletics",
+          "watch": "https://www.worthamisd.org/page/bulldogs-athletics",
+          "alignmentSource": "https://realignment.uiltexas.org/alignments/2026/2AD2FB2026.pdf",
+          "currentAlignmentSource": "https://www.uiltexas.org/files/alignments/FB2AD2_Rvsd10-19.pdf",
+          "varsityEvidence": [
+            "https://www.worthamisd.org/page/bulldogs-athletics",
+            "https://www.worthamisd.org/page/bulldogs-athletics",
+            "https://www.texashighschoolfootballhistory.com/archive/Schedulespdf/Wortham.pdf"
+          ],
+          "verifiedDate": "2026-12-18"
+        },
+        {
+          "slug": "wylie",
+          "campusId": "484653005295",
+          "county": "collin",
+          "address": "2550 W FM 544",
+          "countySource": "https://services1.arcgis.com/Ua5sjt3LWTPigjyD/ArcGIS/rest/services/Public_School_Locations_Current/FeatureServer/0/query?where=NCESSCH%3D%27484653005295%27&outFields=*&outSR=4326&f=json",
+          "schoolName": "WYLIE H S",
+          "city": "WYLIE",
+          "identitySource": "https://whs.wylieisd.net/our-school/about-us/campus-namesake",
+          "watch": "https://athletics.wylieisd.net/schools/whs",
+          "alignmentSource": "https://realignment.uiltexas.org/alignments/2026/6ABBFB2026.pdf",
+          "currentAlignmentSource": "https://www.uiltexas.org/files/alignments/6abb.pdf",
+          "varsityEvidence": [
+            "https://www.uiltexas.org/historical-archives/athletics/archives/football/champions.html",
+            "https://www.wylieisd.net/all-news/default-post-page/~board/wylie-isd-news/post/2026-crosstown-showdown-community-fan-information"
+          ],
+          "verifiedDate": "2026-12-18"
+        },
+        {
+          "slug": "wylie-east",
+          "campusId": "484653011511",
+          "county": "collin",
+          "address": "3000 WYLIE E DR",
+          "countySource": "https://services1.arcgis.com/Ua5sjt3LWTPigjyD/ArcGIS/rest/services/Public_School_Locations_Current/FeatureServer/0/query?where=NCESSCH%3D%27484653011511%27&outFields=*&outSR=4326&f=json",
+          "schoolName": "WYLIE EAST H S",
+          "city": "WYLIE",
+          "identitySource": "https://wehs.wylieisd.net/",
+          "watch": "https://athletics.wylieisd.net/schools/wehs/mens-football/wehs-football-calendar",
+          "alignmentSource": "https://realignment.uiltexas.org/alignments/2026/6ABBFB2026.pdf",
+          "currentAlignmentSource": "https://www.uiltexas.org/files/alignments/6abb.pdf",
+          "varsityEvidence": [
+            "https://wehs.wylieisd.net/our-school/about-us/campus-namesake",
+            "https://wehs.wylieisd.net/our-school/about-us/campus-namesake",
+            "https://www.wylieisd.net/all-news/default-post-page/~board/wylie-isd-news/post/2026-crosstown-showdown-community-fan-information"
+          ],
+          "verifiedDate": "2026-12-18"
+        },
+        {
+          "slug": "yoakum",
+          "campusId": "484662005299",
+          "county": "dewitt",
+          "address": "104 POTH ST",
+          "countySource": "https://services1.arcgis.com/Ua5sjt3LWTPigjyD/ArcGIS/rest/services/Public_School_Locations_Current/FeatureServer/0/query?where=NCESSCH%3D%27484662005299%27&outFields=*&outSR=4326&f=json",
+          "schoolName": "YOAKUM H S",
+          "city": "YOAKUM",
+          "identitySource": "https://highschool.yoakumisd.net/about-us/welcome",
+          "watch": "https://www.yoakumisd.net/athletics/athletics-calendar",
+          "alignmentSource": "https://realignment.uiltexas.org/alignments/2026/3AD1FB2026.pdf",
+          "currentAlignmentSource": "https://www.uiltexas.org/files/alignments/3AD1FB_Rvsd11-4.pdf",
+          "varsityEvidence": [
+            "https://www.uiltexas.org/football/state-team-mp-archive/yoakum-2025-2026-football",
+            "https://www.yoakumisd.net/news/nd/~board/yisd-news/post/season-football-tickets"
+          ],
+          "verifiedDate": "2026-12-18"
+        },
+        {
+          "slug": "yorktown",
+          "campusId": "484665005303",
+          "county": "dewitt",
+          "address": "417 W 4TH ST",
+          "countySource": "https://services1.arcgis.com/Ua5sjt3LWTPigjyD/ArcGIS/rest/services/Public_School_Locations_Current/FeatureServer/0/query?where=NCESSCH%3D%27484665005303%27&outFields=*&outSR=4326&f=json",
+          "schoolName": "YORKTOWN H S",
+          "city": "YORKTOWN",
+          "identitySource": "https://yisd.org/en-US",
+          "watch": "https://yisd.org/en-US/athletics-af1ffc62",
+          "alignmentSource": "https://realignment.uiltexas.org/alignments/2026/2AD2FB2026.pdf",
+          "currentAlignmentSource": "https://www.uiltexas.org/files/alignments/FB2AD2_Rvsd10-19.pdf",
+          "varsityEvidence": [
+            "https://www.uiltexas.org/football/state-team-mp/shiner-2024-2025-football",
+            "https://www.maxpreps.com/tx/yorktown/yorktown-wildcats/football/"
           ],
           "verifiedDate": "2026-12-18"
         }

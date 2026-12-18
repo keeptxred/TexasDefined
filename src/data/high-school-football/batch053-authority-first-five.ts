@@ -226,7 +226,7 @@ export const BATCH053_AUTHORITY_FIRST_FIVE = {
         "date": "2026–28",
         "title": "Current Woodsboro alignment in 2A DII",
         "body": "The official football cycle lists Woodsboro in District 16.",
-        "sourceUrl": "https://realignment.uiltexas.org/alignments/2026/2AD2FB2026.pdf",
+        "sourceUrl": "https://www.uiltexas.org/files/alignments/FB2AD2_Rvsd10-19.pdf",
         "sourceLabel": "University Interscholastic League"
       }
     ],
@@ -241,6 +241,7 @@ export const BATCH053_AUTHORITY_FIRST_FIVE = {
       "https://www.wisd.net/our-district/about-our-district",
       "https://www.uiltexas.org/football/state-team-mp/shiner-2024-2025-football",
       "https://pigskinprep.com/archive/schedulespdf/Woodsboro.pdf",
+      "https://www.uiltexas.org/files/alignments/FB2AD2_Rvsd10-19.pdf",
       "https://realignment.uiltexas.org/alignments/2026/2AD2FB2026.pdf",
       "https://services1.arcgis.com/Ua5sjt3LWTPigjyD/ArcGIS/rest/services/Public_School_Locations_Current/FeatureServer/0/query?where=NCESSCH%3D%27484638005282%27&outFields=*&outSR=4326&f=json"
     ],
@@ -309,7 +310,7 @@ export const BATCH053_AUTHORITY_FIRST_FIVE = {
         "date": "2026–28",
         "title": "Current Woodson six-man assignment",
         "body": "UIL places Woodson in 1A Six-Man Division II District 10.",
-        "sourceUrl": "https://realignment.uiltexas.org/alignments/2026/1AD2FB2026.pdf",
+        "sourceUrl": "https://www.uiltexas.org/files/alignments/1AD2FB_Rvsd6-15.pdf",
         "sourceLabel": "University Interscholastic League"
       }
     ],
@@ -325,6 +326,7 @@ export const BATCH053_AUTHORITY_FIRST_FIVE = {
       "https://www.woodsonisd.net/event_view?calIDref=woodsonisd.net_mdu671kouam956d6m8udblf52o%40group.calendar.google.com&eventDate=2026-09-04&event_id=0p7lj6kun5368clvolimpmrkcu&feed_type=google",
       "https://www.woodsonisd.net/event_view?calIDref=woodsonisd.net_mdu671kouam956d6m8udblf52o%40group.calendar.google.com&eventDate=2026-09-17&event_id=0bepi68gqgdlmrtvk35p95fbp9&feed_type=google",
       "https://www.uiltexas.org/football/archives/P214",
+      "https://www.uiltexas.org/files/alignments/1AD2FB_Rvsd6-15.pdf",
       "https://realignment.uiltexas.org/alignments/2026/1AD2FB2026.pdf",
       "https://services1.arcgis.com/Ua5sjt3LWTPigjyD/ArcGIS/rest/services/Public_School_Locations_Current/FeatureServer/0/query?where=NCESSCH%3D%27484641005285%27&outFields=*&outSR=4326&f=json"
     ],
@@ -393,7 +395,7 @@ export const BATCH053_AUTHORITY_FIRST_FIVE = {
         "date": "2026–28",
         "title": "Current Eagles alignment is 3A DII District 12",
         "body": "The official UIL football-cycle sheet identifies Woodville in District 12.",
-        "sourceUrl": "https://realignment.uiltexas.org/alignments/2026/3AD2FB2026.pdf",
+        "sourceUrl": "https://www.uiltexas.org/files/alignments/3AD2FB_Rvsd3-31.pdf",
         "sourceLabel": "University Interscholastic League"
       }
     ],
@@ -408,6 +410,7 @@ export const BATCH053_AUTHORITY_FIRST_FIVE = {
       "https://www.woodvilleeagles.org/documents/athletics/20909",
       "https://www.woodvilleeagles.org/article/315054",
       "https://www.uiltexas.org/football/state-team-mp-archive/woodville-2024-2025-football",
+      "https://www.uiltexas.org/files/alignments/3AD2FB_Rvsd3-31.pdf",
       "https://realignment.uiltexas.org/alignments/2026/3AD2FB2026.pdf",
       "https://services1.arcgis.com/Ua5sjt3LWTPigjyD/ArcGIS/rest/services/Public_School_Locations_Current/FeatureServer/0/query?where=NCESSCH%3D%27484644005286%27&outFields=*&outSR=4326&f=json"
     ],
