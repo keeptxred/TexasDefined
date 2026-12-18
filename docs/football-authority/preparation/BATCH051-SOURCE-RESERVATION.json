@@ -465,7 +465,7 @@
       "countySource": "https://services1.arcgis.com/Ua5sjt3LWTPigjyD/ArcGIS/rest/services/Public_School_Locations_Current/FeatureServer/0/query?where=NCESSCH%3D%27484458005084%27&outFields=*&outSR=4326&f=json"
     }
   ],
-  "preparedCount": 20,
+  "preparedCount": 25,
   "thirdFiveEvidence": [
     {
       "slug": "waskom",
@@ -568,6 +568,58 @@
       "identitySource": "https://www.wisd.us/about-us/history",
       "watch": "https://www.wisd.us/departments/athletics",
       "countySource": "https://services1.arcgis.com/Ua5sjt3LWTPigjyD/ArcGIS/rest/services/Public_School_Locations_Current/FeatureServer/0/query?where=NCESSCH%3D%27484496005125%27&outFields=*&outSR=4326&f=json"
+    }
+  ],
+  "fifthFiveEvidence": [
+    {
+      "slug": "weslaco-east",
+      "campusId": "484496008851",
+      "county": "hidalgo",
+      "address": "810 S PLEASANTVIEW DR, WESLACO, TX 78596",
+      "mascot": "Wildcats",
+      "identitySource": "https://www.wisd.us/about-us/history",
+      "watch": "https://wehs.wisd.us/mission/calendar",
+      "countySource": "https://services1.arcgis.com/Ua5sjt3LWTPigjyD/ArcGIS/rest/services/Public_School_Locations_Current/FeatureServer/0/query?where=NCESSCH%3D%27484496008851%27&outFields=*&outSR=4326&f=json"
+    },
+    {
+      "slug": "west",
+      "campusId": "484504005131",
+      "county": "mclennan",
+      "address": "1008 JERRY MASHEK DR, WEST, TX 76691",
+      "mascot": "Trojans",
+      "identitySource": "https://hs.westisd.net/trojan-academy",
+      "watch": "https://hs.westisd.net/316089_2",
+      "countySource": "https://services1.arcgis.com/Ua5sjt3LWTPigjyD/ArcGIS/rest/services/Public_School_Locations_Current/FeatureServer/0/query?where=NCESSCH%3D%27484504005131%27&outFields=*&outSR=4326&f=json"
+    },
+    {
+      "slug": "west-columbia-columbia",
+      "campusId": "481467000958",
+      "county": "brazoria",
+      "address": "521 S 16TH ST, WEST COLUMBIA, TX 77486",
+      "mascot": "Roughnecks",
+      "identitySource": "https://www.cbisd.com/live_feeds/12407063",
+      "watch": "https://www.cbisd.com/o/cbisd/page/football",
+      "countySource": "https://services1.arcgis.com/Ua5sjt3LWTPigjyD/ArcGIS/rest/services/Public_School_Locations_Current/FeatureServer/0/query?where=NCESSCH%3D%27481467000958%27&outFields=*&outSR=4326&f=json"
+    },
+    {
+      "slug": "west-mesquite",
+      "campusId": "483039003422",
+      "county": "dallas",
+      "address": "2500 MEMORIAL PKWY, MESQUITE, TX 75149",
+      "mascot": "Wranglers",
+      "identitySource": "https://westmesquitehighschool.mesquiteisd.org/wrangler-brand",
+      "watch": "https://westmesquitehighschool.mesquiteisd.org/227688_2",
+      "countySource": "https://services1.arcgis.com/Ua5sjt3LWTPigjyD/ArcGIS/rest/services/Public_School_Locations_Current/FeatureServer/0/query?where=NCESSCH%3D%27483039003422%27&outFields=*&outSR=4326&f=json"
+    },
+    {
+      "slug": "west-orange-stark",
+      "campusId": "484509005143",
+      "county": "orange",
+      "address": "1400 NEWTON ST, ORANGE, TX 77631",
+      "mascot": "Mustangs",
+      "identitySource": "https://www.woccisd.net/o/hs/article/3150847",
+      "watch": "https://www.woccisd.net/page/sports-schedules",
+      "countySource": "https://services1.arcgis.com/Ua5sjt3LWTPigjyD/ArcGIS/rest/services/Public_School_Locations_Current/FeatureServer/0/query?where=NCESSCH%3D%27484509005143%27&outFields=*&outSR=4326&f=json"
     }
   ]
 }
