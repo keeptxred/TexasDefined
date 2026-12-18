@@ -176,6 +176,24 @@ export const FISH_AUTHORITY_SOURCES = {
     "label": "Lake Travis fishing opportunities",
     "witness": "Guadalupe bass",
     "checkedAt": "2026-11-30"
+  },
+  "canyonTroutRules": {
+    "url": "https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=1244",
+    "label": "Guadalupe River trout zones and harvest rules",
+    "witness": "Trout Zone 2",
+    "checkedAt": "2026-12-18"
+  },
+  "huacoTroutAccess": {
+    "url": "https://tpwd.texas.gov/newsmedia/releases/?req=20261201a",
+    "label": "TPWD's December 2026 Camp Huaco Springs access announcement",
+    "witness": "Camp Huaco Springs falls under",
+    "checkedAt": "2026-12-18"
+  },
+  "texomaBassRules": {
+    "url": "https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=0723",
+    "label": "Lake Texoma white, striped and hybrid bass rules",
+    "witness": "Culling of striped bass",
+    "checkedAt": "2026-12-18"
   }
 } as const;
 export function fishAuthoritySourceCheckedAt(key: keyof typeof FISH_AUTHORITY_SOURCES) { const source = FISH_AUTHORITY_SOURCES[key]; return "checkedAt" in source ? source.checkedAt : FISH_AUTHORITY_EDITORIAL_UPDATED_AT; }
@@ -368,7 +386,7 @@ export const FISH_AUTHORITY_NOTES: Record<string,FishAuthorityNote> = {
   "white-bass": {
     "title": "White Bass in Texas: Spring Runs & Identification",
     "description": "Plan a white bass trip around seasonal movement; compare it with striped and hybrid striped bass.",
-    "guidance": "TPWD's Central Texas white bass biology guide explains the relationship between white, striped and hybrid striped bass. Look for moving schools and tributary access when fish are migrating; outside the run, search for schooling fish rather than assuming they remain in a creek. Examine tongue tooth patches together with other traits before using a species-specific limit. For spring bank fishing, compare the Neches River above Lake Palestine at Chandler River Park with the Colorado River above Lake Buchanan at Colorado Bend State Park. TPWD's February 2026 report identified these as access options and explained that upstream migration depends on river flow and reservoir connectivity; that report is not a forecast for 2027. When fish are moving through a tributary, try a small jig along current seams. If low water interrupts the run, consider reservoir schooling opportunities instead. Check current access and river levels before traveling.",
+    "guidance": "TPWD's Central Texas white bass biology guide explains the relationship between white, striped and hybrid striped bass. Look for moving schools and tributary access when fish are migrating; outside the run, search for schooling fish rather than assuming they remain in a creek. Examine tongue tooth patches together with other traits before using a species-specific limit. For spring bank fishing, compare the Neches River above Lake Palestine at Chandler River Park with the Colorado River above Lake Buchanan at Colorado Bend State Park. TPWD's February 2026 report identified these as access options and explained that upstream migration depends on river flow and reservoir connectivity; that report is not a forecast for 2027. When fish are moving through a tributary, try a small jig along current seams. If low water interrupts the run, consider reservoir schooling opportunities instead. Check current access and river levels before traveling. For a concrete identification-and-rules check, a 9-inch fish confidently identified as a white bass falls below the statewide 10-inch minimum; Lake Texoma sets no minimum for white bass and retains the 25-fish daily bag. Do not apply the white-bass limit to a juvenile striper or a hybrid. Compare body shape and stripes together with the tongue patches, then check the rule for the exact waterbody.",
     "source": "whitebass",
     "related": [
       "striped-bass",
@@ -381,20 +399,26 @@ export const FISH_AUTHORITY_NOTES: Record<string,FishAuthorityNote> = {
     ],
     "extraSources": [
       "blackBass",
-      "whitebassRun"
+      "whitebassRun",
+      "texomaBassRules"
     ],
-    "editorialUpdatedAt": "2026-11-30"
+    "editorialUpdatedAt": "2026-12-18"
   },
   "striped-bass": {
     "title": "Striped Bass in Texas: Open-Water Fishing & Identification",
     "description": "Learn how to identify striped bass and approach open-water schools without confusing white or hybrid bass.",
-    "guidance": "Use the TPWD species account to distinguish striped bass from its relatives. In a reservoir, a useful starting decision is to locate baitfish and the depth of feeding activity before selecting a lure or legal bait; a shoreline pattern will not necessarily work when schools move offshore. Compare multiple marks and tooth patches before keeping fish.",
+    "guidance": "Find baitfish and the depth at which a school is feeding before choosing a lure; when surface activity stops, work the depth that held the forage rather than staying shallow. For a fish in hand, a slender body, several strong stripes reaching the tail and two separated tongue patches support striped bass. A hybrid can also have two patches, so body depth and broken stripes matter together. TPWD describes Lake Texoma as an exception where striped bass reproduce naturally; that does not mean that other Texas reservoir populations are self-sustaining. Check size limits before keeping fish: a 17-inch striped bass falls short of the statewide 18-inch freshwater minimum, but Lake Texoma has no minimum. At Texoma the 10-fish daily bag is shared by striped and hybrid striped bass, only two fish of at least 20 inches may be kept per day, and culling is prohibited. Check the official rules for the exact water before fishing.",
     "source": "stripers",
     "related": [
       "white-bass",
       "hybrid-striped-bass"
     ],
-    "lakes": []
+    "lakes": [],
+    "editorialUpdatedAt": "2026-12-18",
+    "extraSources": [
+      "blackBass",
+      "texomaBassRules"
+    ]
   },
   "hybrid-striped-bass": {
     "title": "Hybrid Striped Bass in Texas: Wipers & Identification",
@@ -476,13 +500,15 @@ export const FISH_AUTHORITY_NOTES: Record<string,FishAuthorityNote> = {
   "rainbow-trout": {
     "title": "Rainbow Trout in Texas: Winter Stocking & Fishing",
     "description": "Find TPWD's seasonal stocking schedule, distinguish stocked trout waters and plan a cold-season trip.",
-    "guidance": "TPWD's 2026–2027 schedule includes Possum Kingdom Tailrace and Neighborhood Fishin' ponds; stocking dates are plans, not evidence of fish being present on the day you arrive. Match a small presentation to the current and available depth; check the latest schedule, public access and site-specific restrictions before traveling. The tailrace differs from the reservoir itself. For the 2026–27 season, TPWD announced a planned 319,915 trout statewide in November. Examples in the schedule reviewed November 30 include Mary Jo Peckham Park in Katy, Blanco State Park and the Llano River at Castell. A neighborhood pond is a sensible first outing for a beginner with light tackle; a flowing river calls for a presentation that drifts naturally and extra care around current. At the Possum Kingdom tailrace, check dam releases and river access separately from the reservoir. Use the live schedule to confirm the next stocking date rather than interpreting a scheduled date as a completed release.",
+    "guidance": "To choose a Texas rainbow trout trip, first check the live 2026–27 stocking schedule; a scheduled date is not a confirmed release or a catch report. For a sheltered bank trip, start with a listed neighborhood pond such as Mary Jo Peckham Park in Katy. A flowing tailrace is a different trip: check public access and dam releases as well as stocking. At the Canyon Tailrace below Canyon Dam, the access point changes the harvest decision. TPWD's December 1, 2026 notice places Camp Huaco Springs under the statewide five-trout daily limit with no minimum length. In special Zone 1, a 13-inch rainbow trout is inside the protected slot and cannot be kept; in Zone 2, which starts at the east Highway 306 crossing, it is below the 18-inch minimum. Both zones also restrict harvest to artificial lures. Use TPWD's boundaries to locate where you will actually fish, not the name of the river or the nearest stocking site. The November announcement's statewide 319,915 fish was a plan, not evidence that every listed site has already been stocked.",
     "source": "trout",
     "related": [],
     "lakes": [],
     "extraSources": [
       "neighborhood",
-      "trout2026"
+      "trout2026",
+      "canyonTroutRules",
+      "huacoTroutAccess"
     ],
     "riverGuides": [
       {
@@ -490,7 +516,7 @@ export const FISH_AUTHORITY_NOTES: Record<string,FishAuthorityNote> = {
         "name": "Llano River access and visitor guide"
       }
     ],
-    "editorialUpdatedAt": "2026-11-30"
+    "editorialUpdatedAt": "2026-12-18"
   },
   "bowfin": {
     "editorialUpdatedAt": "2026-12-18",
@@ -622,7 +648,7 @@ export const FISH_AUTHORITY_NOTES: Record<string,FishAuthorityNote> = {
   "rio-grande-cichlid": {
     "title": "Rio Grande Cichlid in Texas: Native Range & Identification",
     "description": "Distinguish the Texas cichlid from sunfish and learn why warm, stable waters matter.",
-    "guidance": "TPWD describes the Rio Grande cichlid as sensitive to cold and notes favorable spring-fed or heated waters. Focus on observation in warm, sheltered habitat rather than assuming every Texas lake contains the fish. Its turquoise spotting can resemble markings on sunfish, but it belongs to a different family. Compare body and fin shape before identification, and never move live fish between waters. TPWD also records catches at Lake Corpus Christi in 1993 and Lake Travis in 2024. These observations establish recorded occurrence at those dates, not a present population assessment or an indication that those lakes are its native range.",
+    "guidance": "Start with a clear side view rather than color alone: turquoise or cream speckling helps, but count the anal-fin spines below and behind the belly. TPWD describes five or six in Rio Grande cichlid, versus typically three in tilapia and most sunfishes. A forehead hump supports the identification on some adult males; a fish without one is not ruled out. The species is native to the lower Rio Grande, while TPWD documents established populations in some central Texas drainages, including the San Marcos and Guadalupe. Its cold sensitivity makes stable spring-fed habitat a better clue than a pin on a map. TPWD's 1993 Lake Corpus Christi and 2024 Lake Travis records show catches on those dates, not present abundance, native range at either lake, or a reason to move fish between waters.",
     "source": "cichlid",
     "related": [
       "green-sunfish",
@@ -635,7 +661,8 @@ export const FISH_AUTHORITY_NOTES: Record<string,FishAuthorityNote> = {
     "extraSources": [
       "corpus",
       "travis"
-    ]
+    ],
+    "editorialUpdatedAt": "2026-12-18"
   }
 };
 
