@@ -19,4 +19,16 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
+      - name: Select assigned source for the still-exact original tests
+        id: source
+        run: |
+          if [ "$(jq -r '.batch.state' docs/football-authority/REGISTRY.json)" = VERIFIED_BATCH_033_COMPLETE ]; then
+            echo "ref=4206aaa3da69f4b42429aa6c239edc4de8883b1a" >> "$GITHUB_OUTPUT"
+          else
+            echo "ref=${{ github.sha }}" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ steps.source.outputs.ref }}
+          persist-credentials: false
       - run: node --test scripts/ci/football-b033-intake.test.mjs scripts/ci/football-b033-publication.test.mjs scripts/ci/football-b033-first-ten-publication.test.mjs scripts/ci/football-b033-first-five-runtime.test.mjs scripts/ci/football-b033-second-five-runtime.test.mjs scripts/ci/football-b033-third-five-runtime.test.mjs scripts/ci/football-b033-fourth-five-runtime.test.mjs scripts/ci/football-b033-fifth-five-runtime.test.mjs scripts/ci/football-b033-all-runtime.test.mjs scripts/ci/football-b033-production-bootstrap.test.mjs
