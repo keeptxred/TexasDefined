@@ -235,7 +235,7 @@ const records: MajorEventAuthorityRecord[] = [
       },
       {
         title: "2027 calendar conflicts remain unresolved; music lineup not posted",
-        body: "The current detailed Bandera tourism entry still lists January 28–31, while its general save-the-dates page says January 28–30. Saturday, January 30 is the confirmed Main Street parade, with exact start time TBA. The tourism page still labels the music lineup as loading, so do not invent Sunday acts or parade start times."
+        body: "The current detailed Bandera tourism entry still lists January 28–31, while its general save-the-dates page says January 28–30. Saturday, January 30 is the confirmed Main Street parade, with exact start time TBA. Bandera tourism welcomes parade participants and says more details are coming. Check the event listing for entry instructions before making plans to join."
       },
       {
         title: "Build your day around Main Street closures",
