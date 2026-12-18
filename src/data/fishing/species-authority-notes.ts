@@ -1,6 +1,12 @@
 /** Species-specific practical guidance. Source examples are not new lake-species ratings or current catch reports. */
 export const FISH_AUTHORITY_EDITORIAL_UPDATED_AT = "2026-11-27";
 export const FISH_AUTHORITY_SOURCES = {
+  "bowfinComparison": {
+    "url": "https://tpwd.texas.gov/huntwild/wild/species/exotic/snakehead_bowfin.phtml",
+    "label": "Bowfin and northern snakehead identification comparison",
+    "witness": "Anal fin short",
+    "checkedAt": "2026-12-18"
+  },
   "blackBass": {
     "url": "https://tpwd.texas.gov/regulations/outdoor-annual/fishing/freshwater-fishing/bass-identification",
     "label": "Bass comparison and identification",
@@ -460,9 +466,10 @@ export const FISH_AUTHORITY_NOTES: Record<string,FishAuthorityNote> = {
     "editorialUpdatedAt": "2026-11-30"
   },
   "bowfin": {
+    "editorialUpdatedAt": "2026-12-18",
     "title": "Bowfin in Texas: Identification & East Texas Backwaters",
     "description": "Identify native bowfin versus snakeheads and gar; explore documented Texas fish records.",
-    "guidance": "Lake Fork and Sam Rayburn have documented historical bowfin catches in TPWD records. Search shallow vegetated edges and protected backwaters rather than the middle of open water; approach quietly and use a manageable bait or lure around woody cover. Its long dorsal fin and rounded tail help distinguish it from gar, while its ability to breathe air explains occasional surfacing. Common carp also uses slow water, but its feeding behavior is different from this predator.",
+    "guidance": "Lake Fork and Sam Rayburn have documented historical bowfin catches in TPWD records. Search shallow vegetated edges and protected backwaters rather than the middle of open water; approach quietly and use a manageable bait or lure around woody cover. Its long dorsal fin and rounded tail help distinguish it from gar, while its ability to breathe air explains occasional surfacing. If you are comparing a bowfin with a northern snakehead, take a side-on photo that shows the underside as well as the back. A bowfin has a short anal fin and no scales on its head; the northern snakehead has a much longer anal fin and enlarged head scales. Don't rely on a spot by the tail alone. Compare uncertain identifications with the TPWD illustrations. Common carp also uses slow water, but its feeding behavior is different from this predator.",
     "source": "fork",
     "related": [
       "spotted-gar",
@@ -474,7 +481,8 @@ export const FISH_AUTHORITY_NOTES: Record<string,FishAuthorityNote> = {
       "sam-rayburn-reservoir"
     ],
     "extraSources": [
-      "rayburn"
+      "rayburn",
+      "bowfinComparison"
     ]
   },
   "common-carp": {
