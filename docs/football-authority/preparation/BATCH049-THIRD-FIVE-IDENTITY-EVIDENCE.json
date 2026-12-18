@@ -1,0 +1,40 @@
+{
+  "status": "SOURCE_PREP_ONLY",
+  "records": [
+    {
+      "slug": "timpson",
+      "mascot": "Bears",
+      "identitySource": "https://www.timpsonisd.com/",
+      "watch": "https://www.timpsonisd.com/athletics",
+      "held": false
+    },
+    {
+      "slug": "tioga",
+      "mascot": "Bulldogs",
+      "identitySource": "https://www.tiogaisd.net/vnews/display.v/SEC/Schools/Departments%7CAthletics%3E%3EFootball",
+      "watch": "https://www.tiogaisd.net/vnews/display.v/SEC/Schools/Departments%7CAthletics%3E%3EFootball",
+      "held": false
+    },
+    {
+      "slug": "tmi-episcopal",
+      "mascot": "Panthers",
+      "identitySource": "https://www.tmi-sa.org/athletics",
+      "watch": "https://www.tmi-sa.org/athletics/teams-rosters/~athletics-team-id/133",
+      "held": false
+    },
+    {
+      "slug": "tolar",
+      "mascot": "Rattlers",
+      "identitySource": "https://www.uiltexas.org/football/state-team-mp-archive/tolar-2023-2024-football",
+      "watch": "https://resources.finalsite.net/images/v1787154034/tolarisdorg/nzomla5uiaoecui4ef5p/Full2026TolarFootballCompositeSchedule.pdf",
+      "held": false
+    },
+    {
+      "slug": "tom-bean",
+      "mascot": "Tomcats",
+      "identitySource": "https://tbhs.tbisd.org/",
+      "watch": "https://www.tombeanathletics.com/sport/football/boys/",
+      "held": false
+    }
+  ]
+}
