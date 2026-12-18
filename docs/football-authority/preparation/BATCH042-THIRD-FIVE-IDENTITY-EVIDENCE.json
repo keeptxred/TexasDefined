@@ -1,0 +1,40 @@
+{
+  "status": "SOURCE_PREP_ONLY",
+  "records": [
+    {
+      "slug": "riesel",
+      "mascot": "Indians",
+      "identitySource": "https://fan.hudl.com/usa/tx/riesel/organization/21410/riesel-high-school/team/38894/boys-varsity-football",
+      "watch": "https://www.rieselisd.org/athletics/football",
+      "held": false
+    },
+    {
+      "slug": "rio-grande-city",
+      "mascot": "Rattlers",
+      "identitySource": "https://www.myrgcgisd.org/live-feed?page_no=3",
+      "watch": "https://rgchs.myrgcgisd.org/athletics/",
+      "held": false
+    },
+    {
+      "slug": "rio-grande-city-grulla",
+      "mascot": "Gators",
+      "identitySource": "https://fan.hudl.com/grullagators",
+      "watch": "https://ghs.myrgcgisd.org/athletics",
+      "held": false
+    },
+    {
+      "slug": "rio-hondo",
+      "mascot": "Bobcats",
+      "identitySource": "https://www.rhisd.net/o/rhhs/live-feed",
+      "watch": "https://www.riohondoisd.net/page/athletics",
+      "held": false
+    },
+    {
+      "slug": "rio-vista",
+      "mascot": "Eagles",
+      "identitySource": "https://www.rvisd.net/apps/pages/index.jsp?type=d&uREC_ID=414982",
+      "watch": "https://www.rvisd.net/apps/pages/index.jsp?pREC_ID=932272&type=d&uREC_ID=479151",
+      "held": false
+    }
+  ]
+}

@@ -12,7 +12,7 @@ export const BATCH042_AUTHORITY_THIRD_FIVE = {
       "For the 2026–28 state cycle, the Indians belong to Class 2A Division I District 8. It's worth checking the year on a bracket or district list before comparing opponents, because an older result and the current district sheet answer different questions. The new alignment describes membership, not final scores.",
       "The team's varsity Hudl account shows footage attached to a 2024 Crawford recap. Use that older clip for context only. It documents a past matchup, and the date in a video label should not be confused with a future fixture or reused when checking a current week's football slate.",
       "The same team feed has an October 30, 2026 Itasca game recap. That gives a traceable record of the two varsity programs meeting that season. The recap title on its own does not give a final or ticket information, and it may use a publishing timestamp rather than a local kickoff.",
-      "Use the school football site for the most direct schedule link. Riesel's district calendar also includes schools at different levels, so check whether a listing is for varsity before sharing directions. An opponent's school site can corroborate date and location when a varsity notice changes close to game day."
+      "Use the school football site for the most direct schedule link. Riesel's district calendar also includes schools at different levels, so check whether a listing is for varsity before sharing directions. An opponent's school site can corroborate date and location when a varsity notice changes close to game day. Use the varsity label and current date together when a Riesel search returns a district event. Confirm the site through a newer game-specific notice if the schedule changed."
     ],
     "faq": [
       {
@@ -96,7 +96,7 @@ export const BATCH042_AUTHORITY_THIRD_FIVE = {
       "Rio Grande City competes in Class 5A Division I District 16 in 2026–28. The district also operates the Grulla football program, in Class 4A in this cycle. If a statewide schedule shortens the school name, use the official UIL entry and full mascot to identify which school it means.",
       "The district posted a Rattler varsity schedule in 2025 and labeled it accordingly. That season label is more dependable than a search snippet saying the page was recently crawled. Do not carry old kickoff times across to the next fall, even when an opponent is the same.",
       "For the current cycle, the PSJA Memorial team published a varsity recap of its October 16, 2026 trip to Rio Grande City. That independently identifies the Rattlers as the opponent, not the Grulla Gators. A recap heading supplies the matchup and date without becoming a verified score.",
-      "Start with the Rattlers' own campus athletics page. If you follow a link to the district ticket portal, look for Rio Grande City High, the opponent and the varsity level before using directions. A district's multi-campus calendar may show completely different games on the same Friday."
+      "Start with the Rattlers' own campus athletics page. If you follow a link to the district ticket portal, look for Rio Grande City High, the opponent and the varsity level before using directions. A district's multi-campus calendar may show completely different games on the same Friday. Select Rio Grande City High and Rattlers before choosing the ticket row. The same district calendar carries other schools and cannot resolve the host from its title alone."
     ],
     "faq": [
       {
@@ -180,7 +180,7 @@ export const BATCH042_AUTHORITY_THIRD_FIVE = {
       "The Gators are in Class 4A Division II District 16 for the 2026–28 UIL alignment. The Rattlers are in Class 5A in the same cycle, while Rio Hondo sits in Class 3A. Match all the classification fields, not just the number 16, when filtering district standings or a schedule.",
       "The Grulla team account provides a varsity recap for its La Feria visit on September 18, 2026. That record identifies the school traveling and the other team. It does not tell you how to reach La Feria for a later game or prove a venue without a separate event location.",
       "Ingleside appears in an October 29, 2026 Grulla recap. The team feed also includes multiple sports, so choose men's varsity football before assuming a recap is a football game. Use the school feed and dated event listings for game labels rather than treating every posted highlight as a final result.",
-      "To follow the Gators, use Grulla High School's own athletics page and its school events link rather than starting from the Rattlers site. For a ticket or drive, check the exact date, opponent and site on the same notice. The Grulla school address is a campus identifier, not automatic driving directions."
+      "To follow the Gators, use Grulla High School's own athletics page and its school events link rather than starting from the Rattlers site. For a ticket or drive, check the exact date, opponent and site on the same notice. The Grulla school address is a campus identifier, not automatic driving directions. Use Grulla High and Gators to isolate the school from the district’s Rattlers. Record the actual dated event site separately from the school’s physical address."
     ],
     "faq": [
       {
@@ -263,7 +263,7 @@ export const BATCH042_AUTHORITY_THIRD_FIVE = {
       "The Bobcats are in Class 3A Division I District 16 in the 2026–28 alignment. The number 16 repeats in other UIL football classifications. The division and classification matter when interpreting who Rio Hondo plays in district or comparing a MaxPreps page to the UIL document.",
       "The varsity Roma team's video from August 2026 identifies Rio Hondo in the preseason. Videos from an August workout or scrimmage do not belong on a regular-season results list without a separately dated final. Use the date as evidence of preseason activity, and the official schedule to validate game status.",
       "Rio Hondo High School announced a community pep rally and ribbon cutting at Bobcat Stadium for September 16, 2026, following the homecoming parade. The school described upgraded turf and new stadium guidelines. The ceremony points to district improvements, not the date or final score of a varsity game.",
-      "Before a trip, open Rio Hondo athletics and select the appropriate school and sport. Check whether the district notice gives the new stadium policies, a specific entrance or a visiting-side detail for that game. A post about the renovated turf does not guarantee the same visitor instructions all season."
+      "Before a trip, open Rio Hondo athletics and select the appropriate school and sport. Check whether the district notice gives the new stadium policies, a specific entrance or a visiting-side detail for that game. A post about the renovated turf does not guarantee the same visitor instructions all season. A turf ceremony may name the Rio Hondo venue without being a played football game. Use the dated varsity fixture for travel and an official result to establish a score."
     ],
     "faq": [
       {
@@ -346,7 +346,7 @@ export const BATCH042_AUTHORITY_THIRD_FIVE = {
       "The Eagles are in Class 3A Division II District 5 on the active UIL football sheet. A listing for 3A with a different division can display a separate schedule, even if an opponent or town appears elsewhere. Check the Eagles' actual district group rather than interpreting a statewide result list.",
       "Rio Vista ISD posted a home varsity football event against Kerens for August 28, 2026. The district listing establishes the planned matchup and level that night. Do not take a home designation on that calendar item as automatic proof of a precise street address, entrance or permanent football facility.",
       "The district calendar also gives an October 30, 2026 road game at Dublin. That is an away entry, not directions to Rio Vista High. The individual district event notices are the most useful source for identifying the side, and their kickoff or location should be rechecked when someone is traveling.",
-      "Start with the district athletics schedule and the high school football page for the upcoming season. District calendars may carry varsity, junior varsity and junior high entries on nearby dates. Before sharing directions or writing a game recap, match both the event level and final status to the exact opponent."
+      "Start with the district athletics schedule and the high school football page for the upcoming season. District calendars may carry varsity, junior varsity and junior high entries on nearby dates. Before sharing directions or writing a game recap, match both the event level and final status to the exact opponent. When the Eagles appear on both consecutive-day JV and varsity rows, keep the grade level in the note. A game with no final shown remains unconfirmed."
     ],
     "faq": [
       {
