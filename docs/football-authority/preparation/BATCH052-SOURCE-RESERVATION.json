@@ -468,5 +468,62 @@
       "watch": "https://hs.whitesboroisd.org/apps/pages/index.jsp?type=d&uREC_ID=334382",
       "sourceScope": "Official district watch and current UIL varsity alignment."
     }
+  ],
+  "thirdFiveEvidence": [
+    {
+      "slug": "whitewright",
+      "campusId": "484567005190",
+      "county": "grayson",
+      "address": "304 West Echols Lane, Whitewright",
+      "mascot": "Tigers",
+      "identitySource": "https://www.whitewrightisd.com/114013_2",
+      "countySource": "https://services1.arcgis.com/Ua5sjt3LWTPigjyD/ArcGIS/rest/services/Public_School_Locations_Current/FeatureServer/0/query?where=NCESSCH%3D%27484567005190%27&outFields=*&outSR=4326&f=json",
+      "watch": "https://www.whitewrightisd.com/114058_2",
+      "sourceScope": "Official district watch and current UIL varsity alignment."
+    },
+    {
+      "slug": "whitharral",
+      "campusId": "484569005193",
+      "county": "hockley",
+      "address": "201 Second Street, Whitharral",
+      "mascot": "Panthers",
+      "identitySource": "https://www.whitharralisd.org/about-us",
+      "countySource": "https://services1.arcgis.com/Ua5sjt3LWTPigjyD/ArcGIS/rest/services/Public_School_Locations_Current/FeatureServer/0/query?where=NCESSCH%3D%27484569005193%27&outFields=*&outSR=4326&f=json",
+      "watch": "https://whitharralisd.org/athletic-schedules",
+      "sourceScope": "Official district watch and current UIL varsity alignment."
+    },
+    {
+      "slug": "whitney",
+      "campusId": "484572005195",
+      "county": "hill",
+      "address": "1400 North Brazos, Whitney",
+      "mascot": "Wildcats",
+      "identitySource": "https://high.whitneyisd.org/about-our-school",
+      "countySource": "https://services1.arcgis.com/Ua5sjt3LWTPigjyD/ArcGIS/rest/services/Public_School_Locations_Current/FeatureServer/0/query?where=NCESSCH%3D%27484572005195%27&outFields=*&outSR=4326&f=json",
+      "watch": "https://www.whitneyisd.org/departments/athletics/sports-schedules",
+      "sourceScope": "Official district watch and current UIL varsity alignment."
+    },
+    {
+      "slug": "wichita-falls-city-view",
+      "campusId": "481413008954",
+      "county": "wichita",
+      "address": "1600 City View Drive, Wichita Falls",
+      "mascot": "Mustangs",
+      "identitySource": "https://cvjshs.cityview-isd.net/",
+      "countySource": "https://services1.arcgis.com/Ua5sjt3LWTPigjyD/ArcGIS/rest/services/Public_School_Locations_Current/FeatureServer/0/query?where=NCESSCH%3D%27481413008954%27&outFields=*&outSR=4326&f=json",
+      "watch": "https://events.hometownticketing.com/boxoffice/cityviewisd/entity/schools/2",
+      "sourceScope": "Official district watch and current UIL varsity alignment."
+    },
+    {
+      "slug": "wichita-falls-legacy",
+      "campusId": "484578023079",
+      "county": "wichita",
+      "address": "3003 Henry S. Grace Freeway, Wichita Falls",
+      "mascot": "Leopards",
+      "identitySource": "https://legacy.wfisd.net/new",
+      "countySource": "https://services1.arcgis.com/Ua5sjt3LWTPigjyD/ArcGIS/rest/services/Public_School_Locations_Current/FeatureServer/0/query?where=NCESSCH%3D%27484578023079%27&outFields=*&outSR=4326&f=json",
+      "watch": "https://www.wflegacyleopards.com/sport/football/boys/?tab=schedule",
+      "sourceScope": "Official district watch and current UIL varsity alignment."
+    }
   ]
 }
