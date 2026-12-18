@@ -12,7 +12,7 @@ export const BATCH043_AUTHORITY_THIRD_FIVE = {
       "The current UIL alignment lists Terry in Class 5A Division II District 11. Older previews may show a different grouping alongside a current header, so check the official state sheet for the year. For a football result, use the dated varsity standings or game record rather than general school information.",
       "Terry's own varsity schedule reports a 26–21 win over Gene Tomas on September 24, 2026, at Guy K. Traylor Memorial Stadium. The site is local to the district but the Rangers' row lists Terry away. That separates the venue's location from the official home and away roles.",
       "The October 23, 2026 matchup against Lamar Consolidated uses the same venue but is labeled a Terry home game. Its 19–6 Mustangs result belongs to that cross-campus fixture, not an aggregate district record. A team may use more than one district location across the season, as Terry's own listings show.",
-      "Follow the site field for the exact Terry varsity opponent rather than assuming the stadium from city or district identity. The event ticket may tell visitors which parking and gate rules apply. If a fixture line still shows dashes afterward, find a posted final before adding it to a season summary."
+      "Follow the site field for the exact Terry varsity opponent rather than assuming the stadium from city or district identity. The event ticket may tell visitors which parking and gate rules apply. If a fixture line still shows dashes afterward, find a posted final before adding it to a season summary. Track whether Terry is the designated host in the individual Traylor event. Another Lamar CISD team may use the same site with a different side or ticket notice."
     ],
     "faq": [
       {
@@ -94,7 +94,7 @@ export const BATCH043_AUTHORITY_THIRD_FIVE = {
       "Rotan plays six-man football in Class 1A Division I District 4, according to the 2026–28 UIL sheet. Roby is a separate Fisher County program in that group. The towns' calendars may both mention the same matchup, but the teams do not share standings, colors or football results.",
       "The district's September 2026 live feed advertised an evening varsity home game alongside varsity volleyball separately. The sports, levels and times are independent. A later post about the homecoming court is useful community context, but does not substitute for a named opponent and score entered in an official final.",
       "Roby CISD lists Rotan in its November varsity plan. Other listings can carry a different date if a game moved, so use the Roby grid to establish the scheduled pairing rather than promising the original date as what occurred. Verify the final result after finding the updated varsity event.",
-      "Rotan's official schedules page is the best starting point before a trip. Compare an opponent notice if a close-to-game change affects the published plan. The school address is on North McKinley, but a basketball gym or district office address in a general news post is not directions to the football event."
+      "Rotan's official schedules page is the best starting point before a trip. Compare an opponent notice if a close-to-game change affects the published plan. The school address is on North McKinley, but a basketball gym or district office address in a general news post is not directions to the football event. Treat the original Roby grid as evidence of a scheduled pairing, not a final. The Yellowhammers’ current varsity activity has separate source evidence."
     ],
     "faq": [
       {
@@ -178,7 +178,7 @@ export const BATCH043_AUTHORITY_THIRD_FIVE = {
       "Round Rock ISD's Walsh Middle School history traces the Dragon mascot to the 1925 football team. That is a documented school tradition rather than a statement about other district campuses. List each school's own nickname in contemporary results, and avoid assuming a school sharing a facility uses the same mascot.",
       "The Dragons are in 2026–28 Class 6A District 25. The current UIL group contains multiple Round Rock ISD campuses but is not the same thing as the school district boundaries. A league opponent can be another district campus or a team from a different district entirely.",
       "Round Rock's official 2026 varsity site shows a 45–25 win over Stony Point on September 25 at Dragon Stadium. The McNeil game on October 23 was listed at Kelly Reeves Athletic Complex. Same-district opponents can play in different locations, so a visiting fan should use the dated schedule row.",
-      "Open the Dragons' varsity schedule and check the season before relying on the address field or score column. The late Cedar Ridge listing in the checked view carries dashes, not a posted final. If planning to attend, use the current event ticket and venue notice, not a prior home game's directions."
+      "Open the Dragons' varsity schedule and check the season before relying on the address field or score column. The late Cedar Ridge listing in the checked view carries dashes, not a posted final. If planning to attend, use the current event ticket and venue notice, not a prior home game's directions. A dashed Cedar Ridge line is not a finished score. For a trip use the current Dragons ticket or venue notice; use an official result for the season ledger."
     ],
     "faq": [
       {
@@ -261,7 +261,7 @@ export const BATCH043_AUTHORITY_THIRD_FIVE = {
       "The UIL 2026–28 football alignment places Cedar Ridge in Class 6A District 25. Nearby Round Rock ISD teams appear in the same group with their own entries. For ladders, local rivalries and season results, the campus label and sport level are more dependable than the word Round Rock alone.",
       "The McNeil campus newsletter listed a varsity game against Cedar Ridge for October 2, 2026, at Kelly Reeves Athletic Complex and marked McNeil away. The younger games between the same schools were listed at different sites. A venue's district association does not determine the designated visitor for every matchup.",
       "Round Rock High's official schedule lists another date at Kelly Reeves against Cedar Ridge, November 6, 2026. The checked schedule did not show a final in that row. Use it to verify the pairing and location, not to infer a Raiders or Dragons win from the home and away labels.",
-      "The Cedar Ridge athletics directory is the best first place to follow the school, then check the dated varsity event and ticket instructions. A campus newsletter can also include several sports against the same opponent. Read the sport, team level and site together before making a trip or citing a score."
+      "The Cedar Ridge athletics directory is the best first place to follow the school, then check the dated varsity event and ticket instructions. A campus newsletter can also include several sports against the same opponent. Read the sport, team level and site together before making a trip or citing a score. Pick Cedar Ridge and Raiders before filtering the district schedule to varsity football. A campus newsletter can include a different sport against the same school."
     ],
     "faq": [
       {
@@ -345,7 +345,7 @@ export const BATCH043_AUTHORITY_THIRD_FIVE = {
       "The Mavericks compete in Class 6A District 25 in the 2026–28 UIL alignment. Round Rock High and Cedar Ridge are also in that football group, but they have separate varsity teams and schedule feeds. Football district names do not tell you the school mailing city or the location of a stadium.",
       "McNeil's official campus newsletter gave a varsity date with Cedar Ridge at Kelly Reeves Athletic Complex on October 2, 2026 and marked McNeil away. The same issue listed younger games at separate locations. Read only the varsity row when making directions or timing decisions for the high-school team.",
       "Round Rock's own athletics schedule reports a 49–7 Dragons win on October 23, 2026, with McNeil as the opponent at Kelly Reeves. This entry names a specific result and location. It does not make Kelly Reeves the field for every McNeil home game or its Austin campus address.",
-      "Use McNeil's varsity football schedule and the official MavMail update when they are both available. Pick the current season and match the exact opponent to the facility line. The school's campus masthead and district wide stadium names cannot replace game-by-game visitor instructions or establish a final score."
+      "Use McNeil's varsity football schedule and the official MavMail update when they are both available. Pick the current season and match the exact opponent to the facility line. The school's campus masthead and district wide stadium names cannot replace game-by-game visitor instructions or establish a final score. McNeil’s campus county is Travis despite Round Rock ISD’s name. For a game, the dated Mavericks listing gives the site without changing that campus record."
     ],
     "faq": [
       {
