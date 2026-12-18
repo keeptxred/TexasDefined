@@ -113,6 +113,10 @@ assert.match(notes.crappie.guidance, /December 1 through February's final day[\s
 for (const slug of ["black-crappie", "white-crappie"]) {
   assert(notes.crappie.related.includes(slug) && notes[slug].related.includes("crappie"), slug + ": missing return path to the comparison");
 }
+assert.match(notes["alligator-gar"].guidance, /If you lawfully keep an alligator gar from Texas public waters, report the harvest to TPWD within 24 hours[\s\S]*?Falcon International Reservoir is the exception/);
+assert(notes["alligator-gar"].extraSources.includes("garHarvestReporting"), "Alligator gar needs the official reporting and closure link");
+assert.equal(new URL(sources.garHarvestReporting.url).pathname, "/regulations/outdoor-annual/fishing/freshwater-fishing/gar-closure");
+assert.equal(sources.garHarvestReporting.witness, "must be reported within 24 hours");
 assert.equal(notes.warmouth.source, "comalWarmouth", "Warmouth needs the exact Comal waterbody record");
 assert.equal(new URL(sources.comalWarmouth.url).searchParams.get("WB_code"), "1115");
 assert.match(notes.warmouth.guidance, /June 2017[\s\S]*?not today's abundance/);
