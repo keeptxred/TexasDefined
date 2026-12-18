@@ -1,0 +1,40 @@
+{
+  "status": "SOURCE_PREP_ONLY",
+  "records": [
+    {
+      "slug": "richland-springs",
+      "mascot": "Coyotes",
+      "identitySource": "https://www.rscoyotes.net/",
+      "watch": "https://www.rscoyotes.net/events",
+      "held": false
+    },
+    {
+      "slug": "richmond-foster",
+      "mascot": "Falcons",
+      "identitySource": "https://fosterhs.lcisd.org/",
+      "watch": "https://fosterhs.lcisd.org/111999_2",
+      "held": false
+    },
+    {
+      "slug": "richmond-george-ranch",
+      "mascot": "Longhorns",
+      "identitySource": "https://grhs.lcisd.org/",
+      "watch": "https://www.gogrhslonghorns.com/sport/football/boys/?tab=schedule",
+      "held": false
+    },
+    {
+      "slug": "richmond-randle",
+      "mascot": "Lions",
+      "identitySource": "https://randlehs.lcisd.org/33842_1",
+      "watch": "https://randlehs.lcisd.org/33842",
+      "held": false
+    },
+    {
+      "slug": "richmond-tomas",
+      "mascot": "Gators",
+      "identitySource": "https://tomashs.lcisd.org/",
+      "watch": "https://tomashs.lcisd.org/football",
+      "held": false
+    }
+  ]
+}
