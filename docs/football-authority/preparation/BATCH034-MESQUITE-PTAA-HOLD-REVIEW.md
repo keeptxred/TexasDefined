@@ -1,0 +1,18 @@
+# Batch034 Mesquite PTAA release hold: bounded primary follow-up
+
+Only the 25th reserved record is under review. The 24 source-prepared profiles, protected registry, runtime and reservation are unchanged.
+
+## Physical campus established; varsity activity not established
+
+- The official [Mesquite Oates school](https://texas.ptaa.org/mesquite/) identifies the grades 5–12 site, as distinct from [Mesquite Elementary, Greenville and other PTAA campuses](https://texas.ptaa.org/about-us/campuses/).
+- Parsed the exact current NCES EDGE federal facility response: campus `480145113251`, Pioneer Technology (PTAA) Mesquite, 3200 Oates Drive, Mesquite TX 75150, Dallas County `48113`, survey year 2024–25. [Exact facility query](https://services1.arcgis.com/Ua5sjt3LWTPigjyD/ArcGIS/rest/services/Public_School_Locations_Current/FeatureServer/0/query?where=NCESSCH%3D%27480145113251%27&outFields=*&f=json). That is independent physical proof, not team participation or a venue.
+- Extracted both official UIL PDFs with pdftotext. [Initial football sheet](https://realignment.uiltexas.org/alignments/2026/3AD2FB2026.pdf) listed Mesquite PTAA in 3A Division II District 6. [The April 1 revision](https://www.uiltexas.org/files/alignments/3AD2FB_Rvsd3-31.pdf), explicitly linked as revised on the [UIL football alignment index](https://www.uiltexas.org/football/alignments), omits it from the entire revised sheet. District 6 instead lists Gateway, Dallas Madison, Inspired Vision, Maypearl and Scurry-Rosser.
+- The exact campus page describes athletics generally but does not establish high-school varsity tackle football. Bounded searches for a current exact school/league fixture or a first-party roster, cancellation or withdrawal, including online notices from the revised District 6 cohort, did not establish any. The general 2026–27 district calendar does not qualify. Similar Big Spring Pathway, non-Oates PTAA campuses, historic/non-varsity references and initial alignment are not substitutes. Omission does not prove a formal withdrawal or cancellation.
+
+## Protected rule behavior: native read-only fixture check
+
+Against protected source `4206aaa3da69f4b42429aa6c239edc4de8883b1a`, ran the verbatim future-assignment predicate from `scripts/data/validate-high-school-football-platform.mjs` in native Node using the exact prepared 24 and current real registry rows. Seventeen assertions passed: 24 alone fails the generic exact-25 gate; a roster with the exact 25th row retained `NOT_REVIEWED` can satisfy the generic assignment mechanics only; a false claim of production verification fails. Same counterfactual behavior checked with Pathway Academy, Pawnee, Priddy and San Perlita as unrelated held examples solely in local fixtures, not substitution candidates. All 31 protected certificates after the inaugural five-school pilot contain 25 verified schools; none is evidence of a later 24-school certification or a held-school exception. An assignment-only predicate is not a browser, editorial or graduation waiver.
+
+## Release decision
+
+Keep `mesquite-ptaa` exactly reserved, source-only, and unpromoted; do not substitute another school or represent 24 as 25. A future exact school/team announcement, named opponent’s official varsity tackle football fixture for this campus, or current association record could resolve participation. A formal first-party withdrawal could instead substantiate a distinct program-status disposition. Absent that, a shortened/split publication or new held-record lifecycle requires a separate, expressly approved protected policy decision before integration, never a relaxed check or made-up athletic profile. The 24 validated profiles may be assembled only in isolated prep; no publication or protected change was made.
