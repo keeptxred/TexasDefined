@@ -13,7 +13,7 @@ export const BATCH036_AUTHORITY_SECOND_FIVE = {
       "The UIL archive shows the Moguls and Tenaha meeting in consecutive state finals. Tenaha took the 2011 title game; Munday won the 2012 rematch. The archive has an entry for each season, and reversing those games changes who held the championship. Look up the year before referring to a title meeting.",
       "Both Munday–Tenaha finals were in what the archive calls 1A Division II football. That historic label does not imply those games were six-man. For 2026–28 the Moguls are explicitly in the eleven-player UIL 2A Division II District 6 list, apart from the current 1A six-man conference.",
       "Munday CISD highlights its current football team and directs families to school event information. The district also offers a way to watch some home sports through its site. That school link is more relevant to a current home game than a surviving replay from the Tenaha finals, but check availability for the event.",
-      "Use the official current event for kickoff and the year-specific UIL archive to check a season. A game from either historic final and a present-day Moguls game may all appear under a Munday football search. The requested level, season and opponent should agree before using a result or preparing for travel."
+      "Use the official current event for kickoff and the year-specific UIL archive to check a season. A game from either historic final and a present-day Moguls game may all appear under a Munday football search. The requested level, season and opponent should agree before using a result or preparing for travel. Select the 2011 or 2012 UIL final deliberately: both involved Tenaha, but reversing the season reverses the championship story. Neither result establishes a current fixture."
     ],
     "faq": [
       {
@@ -95,7 +95,7 @@ export const BATCH036_AUTHORITY_SECOND_FIVE = {
       "The current football lineup shows the Dragons in 5A Division II District 6. A district article from February 2024 says they were District 7 going into the two prior school years. The same announcement gives a different regrouping for basketball and volleyball, making it especially important not to borrow a line from the wrong sport.",
       "In October 2025 Nacogdoches posted its Whitehouse game at Dragon Stadium as a district varsity football game. For September 11, 2026 the district announced it would host Center and detailed pregame recognitions. Each is useful evidence about its own matchup; neither notice confirms the host or ticket details for a different season.",
       "The district’s August 2026 all-sports pass notice separated varsity football admission from a reserved seat. It also included other local teams’ home games. A visitor who wants a particular seat should look at the football-specific option for the dated game instead of assuming the broader admission notice guarantees a seat assignment.",
-      "If you are reconstructing a Dragon football schedule, begin with the athletics page and match opponent and season across the district announcement and league roster. For an upcoming contest, open the latest district post before leaving. It may distinguish game-day logistics, including seating or event requirements, from the league’s football scheduling information."
+      "If you are reconstructing a Dragon football schedule, begin with the athletics page and match opponent and season across the district announcement and league roster. For an upcoming contest, open the latest district post before leaving. It may distinguish game-day logistics, including seating or event requirements, from the league’s football scheduling information. Do not use the old district number to decide whether a current date is a league game. Pair the current alignment with the school’s dated Dragons fixture, and use the event post for spectator rules."
     ],
     "faq": [
       {
@@ -179,7 +179,7 @@ export const BATCH036_AUTHORITY_SECOND_FIVE = {
       "The current UIL football sheet places Natalia in 3A Division I District 14. District assignment is separate from the high school’s academic calendar, which can serve as orientation but does not provide a complete varsity game slate. Start with a specific football event on the district calendar to plan a trip.",
       "The school’s 2025 news page recorded two separate homecoming dates: the annual parade was October 8 and the football game was October 10 against Nixon-Smiley. Each team was the Mustangs. Using the dates and full school names prevents both confusing the parade with a contest and swapping the host with the visitor.",
       "Natalia ISD’s October 2026 district calendar lists football alongside volleyball and school closures. It also gives separate junior high and junior varsity football entries. For a football date, look for the varsity label rather than relying on the opponent name or the first autumn game displayed in the calendar grid.",
-      "For past games, use the dated school story or a sport-specific league archive. For an upcoming varsity date, use the current calendar entry and verify it with the game host when schedules differ. That source can tell you whether the contest is away; the high school campus location on its own cannot."
+      "For past games, use the dated school story or a sport-specific league archive. For an upcoming varsity date, use the current calendar entry and verify it with the game host when schedules differ. That source can tell you whether the contest is away; the high school campus location on its own cannot. The homecoming parade and varsity game are separate calendar events. When a listing says Mustangs, use the two school names to distinguish Natalia from Nixon-Smiley before choosing a ticket."
     ],
     "faq": [
       {
@@ -260,7 +260,7 @@ export const BATCH036_AUTHORITY_SECOND_FIVE = {
       "The UIL archive records Navasota as the 2012 Class 3A Division II champion against Gilmer. The same archive records a distinct 2014 Class 4A Division I championship against Argyle, decided in two overtimes. Treat the two finals as separate reference points: the opponent, class and year all changed.",
       "For current football, Navasota is listed in 4A Division I District 11 for 2026–28. The use of 4A Division I in both a historical and current source is not evidence that the district number or opponents remained unchanged. Use the 2014 final archive to describe the title and the new alignment to describe today’s team.",
       "The athletics page links a current-season Rattler football listing among its other sports. That link is a better starting point for a varsity fixture than a general district event feed where a younger team or unrelated activity can show up first. Check the level and date before sharing a time from the page.",
-      "Use a dated event or the host’s notice when directions are the reason for the lookup. Neither championship was routine evidence of a Rattler home venue, and the high school’s physical location does not establish where a playoff game is played. For history, start from the UIL’s official final rather than a reused highlight."
+      "Use a dated event or the host’s notice when directions are the reason for the lookup. Neither championship was routine evidence of a Rattler home venue, and the high school’s physical location does not establish where a playoff game is played. For history, start from the UIL’s official final rather than a reused highlight. Use the year and class printed in each UIL championship record when comparing the Rattlers’ titles. Present district labels describe the schedule today, not the classes attached to those older finals."
     ],
     "faq": [
       {
@@ -342,7 +342,7 @@ export const BATCH036_AUTHORITY_SECOND_FIVE = {
       "Nazareth plays six-man football in UIL 1A Division I, District 2, for the current 2026–28 cycle. The team shares the broad 1A football classification with both six-man divisions, so including Division I helps avoid selecting the wrong standings, particularly when a playoff bracket is abbreviated on mobile.",
       "A July 2025 District 2 executive committee meeting notice posted by Nazareth explicitly identified the same six-man division for that season. The notice documents administration and dates, not any result; use it to trace how the district was identified rather than to derive standings or claim every item on the agenda was adopted.",
       "Nazareth’s 2025–26 school workbook supplies varsity football context alongside information for other school activities. The extracurriculars page also links radio coverage for Nazareth football, basketball and baseball together. If a player page or video is not clearly dated, compare the opponent and sport with the activity calendar first.",
-      "To follow a Swifts game now, open the district’s extracurricular page and use the game information or activity calendar for the proper week. The availability of a radio feed does not establish that every contest will be carried, and the location of the high school does not establish where a road fixture or playoff will be staged."
+      "To follow a Swifts game now, open the district’s extracurricular page and use the game information or activity calendar for the proper week. The availability of a radio feed does not establish that every contest will be carried, and the location of the high school does not establish where a road fixture or playoff will be staged. Start with the district extracurricular page and use the dated athletics entry to identify the six-man game. A radio listing is useful for listening, not evidence of a gate, host or kickoff change."
     ],
     "faq": [
       {
@@ -397,7 +397,8 @@ export const BATCH036_AUTHORITY_SECOND_FIVE = {
       "https://www.nazarethisd.net/extracurriculars/extracurriculars",
       "https://resources.finalsite.net/images/v1753734299/nazarethisdnet/omwqffqbgnyd3kltalnl/1_new_FBDistrict2-1ADECMeetingAgendaJuly302025.pdf",
       "https://resources.finalsite.net/images/v1755086902/nazarethisdnet/jyaiox7ajjpc2wgqf8zw/2025-2026HSWorkbook.pdf",
-      "https://realignment.uiltexas.org/alignments/2026/1AD1FB2026.pdf"
+      "https://realignment.uiltexas.org/alignments/2026/1AD1FB2026.pdf",
+      "https://www.nazarethisd.net/old-homepage/nazareth-high-school-and-junior-high/high-school-and-junior-high"
     ],
     "association": "UIL",
     "classification": "1A",
