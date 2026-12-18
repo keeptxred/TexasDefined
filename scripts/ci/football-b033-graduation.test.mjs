@@ -24,3 +24,18 @@ test('signed production and separate audit are exact; historical projection reje
   x=>x.batch.technicalAcceptance.verifiedLedgerStatusId=1,x=>x.batch.technicalAcceptance.googleSitemapEligible=25,
  ]){const bad=structuredClone(now);change(bad);assert.equal(certifiedBatch033(bad),false);assert.equal(batch033PreAssignmentView(bad),bad);assert.equal(batch032PreAssignmentView(bad),bad);}
 });
+
+import { VERIFIED_FOOTBALL_SCHOOL_IDENTITIES as identity } from '../../src/data/high-school-football/school-identities.ts';
+import { validateVerifiedIdentityCoverage } from './football-verified-identity-coverage.mjs';
+test('platform uses the real aggregate and fails a missing, invalid, or duplicate researched identity',()=>{
+ const pins=read('docs/football-authority/preparation/BATCH033-INDEPENDENT-AUDIT-PINS.json');
+ assert.deepEqual(validateVerifiedIdentityCoverage(identity,now.schoolRecords),{duplicates:[],missing:[]});
+ for(const slug of old.batch.slugs){
+  const matches=identity.filter(r=>r?.slug===slug); assert.equal(matches.length,1);
+  const {mascot, sourceUrl, verifiedAt}=matches[0];assert.deepEqual({mascot,sourceUrl,verifiedAt},pins.ids[slug]);
+ }
+ const slug=old.batch.slugs[0], original=identity.find(r=>r?.slug===slug);
+ assert.deepEqual(validateVerifiedIdentityCoverage(identity.filter(r=>r?.slug!==slug),now.schoolRecords).missing,[slug]);
+ assert.deepEqual(validateVerifiedIdentityCoverage(identity.map(r=>r?.slug===slug?{...r,mascot:''}:r),now.schoolRecords).missing,[slug]);
+ assert.deepEqual(validateVerifiedIdentityCoverage([...identity,original],now.schoolRecords).duplicates,[slug]);
+});

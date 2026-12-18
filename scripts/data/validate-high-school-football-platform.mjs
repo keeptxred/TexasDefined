@@ -1,3 +1,5 @@
+import { VERIFIED_FOOTBALL_SCHOOL_IDENTITIES } from '../../src/data/high-school-football/school-identities.ts';
+import { validateVerifiedIdentityCoverage } from '../ci/football-verified-identity-coverage.mjs';
 import {batch033PreAssignmentView,certifiedBatch033} from '../ci/football-b033-intake.mjs';
 import {batch032PreAssignmentView} from '../ci/football-b032-preassignment.mjs';
 import {batch031PreAssignmentView} from '../ci/football-b031-preassignment.mjs';
@@ -259,25 +261,13 @@ const footballTeamSeasonOverlay = read(footballTeamSeasonOverlayPath);
   requireText(schoolIdentities,
     'identity?.slug === slug',
     'Fail-safe verified football identity lookup against missing array entries');
-  const identitySlugs = [...schoolIdentities.matchAll(/slug:\s*['"]([^'"]+)['"]/g)]
-    .map((match) => match[1]);
-  const verifiedIdentitySlugs = new Set(identitySlugs);
-  if (verifiedIdentitySlugs.size !== identitySlugs.length) {
-    const seen = new Set();
-    const duplicateSlugs = identitySlugs.filter((slug) => {
-      if (seen.has(slug)) return true;
-      seen.add(slug);
-      return false;
-    });
-    errors.push('Football identities duplicate canonical school slugs: ' + [...new Set(duplicateSlugs)].join(', '));
+  // Validate the same typed aggregate the live profile lookup consumes. Property
+  // formatting (e.g. JSON-style quoted keys) cannot change identity coverage.
+  const { duplicates, missing: researchedProgramsMissingVerifiedIdentity } =
+    validateVerifiedIdentityCoverage(VERIFIED_FOOTBALL_SCHOOL_IDENTITIES, footballAuthorityRegistry.schoolRecords);
+  if (duplicates.length) {
+    errors.push('Football identities duplicate canonical school slugs: ' + duplicates.join(', '));
   }
-  const researchedFootballRecords = footballAuthorityRegistry.schoolRecords.filter((record) =>
-    ['VERIFIED', 'DEPLOYED', 'MERGED', 'IMPLEMENTED'].includes(record.status),
-  );
-  const researchedProgramsMissingVerifiedIdentity = researchedFootballRecords
-    .filter((record) => !verifiedIdentitySlugs.has(record.slug))
-    .map((record) => record.slug)
-    .sort();
   if (researchedProgramsMissingVerifiedIdentity.length) {
     errors.push(
       `Researched/deployed football programs missing verified mascot identity records: ${researchedProgramsMissingVerifiedIdentity.join(', ')}`,
