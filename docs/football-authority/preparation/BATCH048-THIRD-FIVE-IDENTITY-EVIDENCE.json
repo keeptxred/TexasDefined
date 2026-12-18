@@ -1,0 +1,40 @@
+{
+  "status": "SOURCE_PREP_ONLY",
+  "records": [
+    {
+      "slug": "sudan",
+      "mascot": "Hornets",
+      "identitySource": "https://hornethq.my.canva.site/",
+      "watch": "https://hornethq.my.canva.site/",
+      "held": false
+    },
+    {
+      "slug": "sulphur-springs",
+      "mascot": "Wildcats",
+      "identitySource": "https://sshs.ssisd.net/about-sshs",
+      "watch": "https://www.sswildcats.com/sport/football/boys/?tab=schedule",
+      "held": false
+    },
+    {
+      "slug": "sundown",
+      "mascot": "Roughnecks",
+      "identitySource": "https://www.sundownisd.com/",
+      "watch": "https://www.sundownathletics.com/sport/football/boys/",
+      "held": false
+    },
+    {
+      "slug": "sunnyvale",
+      "mascot": "Raiders",
+      "identitySource": "https://www.sunnyvaleisd.com/o/shs/page/shs-general-information",
+      "watch": "https://www.sunnyvaleisd.com/o/shs/live-feed/",
+      "held": false
+    },
+    {
+      "slug": "sunray",
+      "mascot": "Bobcats",
+      "identitySource": "https://www.sunrayisd.org/page/about",
+      "watch": "https://www.sunrayisd.org/documents/athletics/printable-sports-schedules/20127338",
+      "held": false
+    }
+  ]
+}
