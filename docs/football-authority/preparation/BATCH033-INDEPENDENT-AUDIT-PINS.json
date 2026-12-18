@@ -1,0 +1,216 @@
+{
+  "sl": [
+    "magnolia",
+    "magnolia-west",
+    "malakoff",
+    "malakoff-cross-roads",
+    "manor",
+    "manor-new-tech",
+    "mansfield",
+    "mansfield-lake-ridge",
+    "mansfield-legacy",
+    "mansfield-summit",
+    "mansfield-timberview",
+    "manvel",
+    "marble-falls",
+    "marfa",
+    "marion",
+    "marlin",
+    "marshall",
+    "mart",
+    "mason",
+    "matador-motley-county",
+    "mathis",
+    "maud",
+    "may",
+    "maypearl",
+    "mcallen"
+  ],
+  "ids": {
+    "magnolia": {
+      "mascot": "Bulldogs",
+      "sourceUrl": "https://www.magnoliaisd.org/district/news/news-detail/~board/district-news/post/a-special-2026-magnolia-bowl",
+      "verifiedAt": "2026-12-17"
+    },
+    "magnolia-west": {
+      "mascot": "Mustangs",
+      "sourceUrl": "https://www.magnoliaisd.org/district/news/news-detail/~board/district-news/post/a-special-2026-magnolia-bowl",
+      "verifiedAt": "2026-12-17"
+    },
+    "malakoff": {
+      "mascot": "Tigers",
+      "sourceUrl": "https://www.malakoffisd.org/event_view?calIDref=127551&eventDate=2026-11-19&event_id=1316536&feed_type=ss",
+      "verifiedAt": "2026-12-17"
+    },
+    "malakoff-cross-roads": {
+      "mascot": "Bobcats",
+      "sourceUrl": "https://www.crossroadsisd.org/contact-us",
+      "verifiedAt": "2026-12-17"
+    },
+    "manor": {
+      "mascot": "Mustangs",
+      "sourceUrl": "https://manorhigh.manorisd.net/about-us/school-profile",
+      "verifiedAt": "2026-12-17"
+    },
+    "manor-new-tech": {
+      "mascot": "Titans",
+      "sourceUrl": "https://newtechhigh.manorisd.net/about-us/school-profile",
+      "verifiedAt": "2026-12-17"
+    },
+    "mansfield": {
+      "mascot": "Tigers",
+      "sourceUrl": "https://mansfield.mansfieldisd.org/about-us/history-facts",
+      "verifiedAt": "2026-09-20"
+    },
+    "mansfield-lake-ridge": {
+      "mascot": "Eagles",
+      "sourceUrl": "https://lakeridge.mansfieldisd.org/about-us/history-facts",
+      "verifiedAt": "2026-09-20"
+    },
+    "mansfield-legacy": {
+      "mascot": "Broncos",
+      "sourceUrl": "https://legacy.mansfieldisd.org/about-us/history-facts",
+      "verifiedAt": "2026-09-19"
+    },
+    "mansfield-summit": {
+      "mascot": "Jaguars",
+      "sourceUrl": "https://summit.mansfieldisd.org/about-us/history-facts",
+      "verifiedAt": "2026-09-19"
+    },
+    "mansfield-timberview": {
+      "mascot": "Wolves",
+      "sourceUrl": "https://timberview.mansfieldisd.org/about-us/history-facts",
+      "verifiedAt": "2026-12-17"
+    },
+    "manvel": {
+      "mascot": "Mavericks",
+      "sourceUrl": "https://www.alvinisd.net/o/mhs/page/history-of-mhs",
+      "verifiedAt": "2026-12-17"
+    },
+    "marble-falls": {
+      "mascot": "Mustangs",
+      "sourceUrl": "https://mfhs.mfisd.org/24822_3",
+      "verifiedAt": "2026-12-17"
+    },
+    "marfa": {
+      "mascot": "Shorthorns",
+      "sourceUrl": "https://www.marfaisd.com/live-feed?page_no=2",
+      "verifiedAt": "2026-12-17"
+    },
+    "marion": {
+      "mascot": "Bulldogs",
+      "sourceUrl": "https://mhs.marionisd.net/",
+      "verifiedAt": "2026-12-17"
+    },
+    "marlin": {
+      "mascot": "Bulldogs",
+      "sourceUrl": "https://www.marlinisd.org/departments/athletics",
+      "verifiedAt": "2026-12-17"
+    },
+    "marshall": {
+      "mascot": "Mavericks",
+      "sourceUrl": "https://www.marshallisd.com/",
+      "verifiedAt": "2026-12-17"
+    },
+    "mart": {
+      "mascot": "Panthers",
+      "sourceUrl": "https://www.martisd.org/live-feed/?page_no=1",
+      "verifiedAt": "2026-12-17"
+    },
+    "mason": {
+      "mascot": "Punchers",
+      "sourceUrl": "https://www.masonisd.net/puncherdome",
+      "verifiedAt": "2026-12-17"
+    },
+    "matador-motley-county": {
+      "mascot": "Matadors",
+      "sourceUrl": "https://www.uiltexas.org/football/state-team-mp/matador-motley-county-2026-2027-football",
+      "verifiedAt": "2026-12-17"
+    },
+    "mathis": {
+      "mascot": "Pirates",
+      "sourceUrl": "https://mhs.mathisisd.org/facebook-1",
+      "verifiedAt": "2026-12-17"
+    },
+    "maud": {
+      "mascot": "Cardinals",
+      "sourceUrl": "https://www.maudisd.net/",
+      "verifiedAt": "2026-12-17"
+    },
+    "may": {
+      "mascot": "Tigers",
+      "sourceUrl": "https://www.mayisd.com/",
+      "verifiedAt": "2026-12-17"
+    },
+    "maypearl": {
+      "mascot": "Panthers",
+      "sourceUrl": "https://www.maypearlisd.org/about-our-district",
+      "verifiedAt": "2026-12-17"
+    },
+    "mcallen": {
+      "mascot": "Bulldogs",
+      "sourceUrl": "https://mchi.mcallenisd.org/o/mchi/page/contact",
+      "verifiedAt": "2026-12-17"
+    }
+  },
+  "county": {
+    "magnolia": "montgomery",
+    "magnolia-west": "montgomery",
+    "malakoff": "henderson",
+    "malakoff-cross-roads": "henderson",
+    "manor": "travis",
+    "manor-new-tech": "travis",
+    "mansfield": "tarrant",
+    "mansfield-lake-ridge": "tarrant",
+    "mansfield-legacy": "tarrant",
+    "mansfield-summit": "tarrant",
+    "mansfield-timberview": "tarrant",
+    "manvel": "brazoria",
+    "marble-falls": "burnet",
+    "marfa": "presidio",
+    "marion": "guadalupe",
+    "marlin": "falls",
+    "marshall": "harrison",
+    "mart": "mclennan",
+    "mason": "mason",
+    "matador-motley-county": "motley",
+    "mathis": "san-patricio",
+    "maud": "bowie",
+    "may": "brown",
+    "maypearl": "ellis",
+    "mcallen": "hidalgo"
+  },
+  "ready": [
+    "magnolia",
+    "magnolia-west",
+    "malakoff-cross-roads",
+    "manor",
+    "manor-new-tech",
+    "mansfield",
+    "mansfield-lake-ridge",
+    "mansfield-summit",
+    "mansfield-timberview",
+    "manvel",
+    "marble-falls",
+    "marion",
+    "marlin",
+    "marshall",
+    "mason",
+    "mathis",
+    "may",
+    "mcallen"
+  ],
+  "blob": "23b64dbdc2787f597a9a8bf3d0a15354f66081a7",
+  "sourceBlobs": {
+    "docs/football-authority/REGISTRY.json": "7c58962677d9ef9c26cfba1b8313d1201a2203e9",
+    "src/data/high-school-football/school-identities.ts": "5f4d443a0f70d072ccb3332202d19bf33ece5863",
+    "src/data/high-school-football/batch033-first-five-county-evidence.ts": "b415505944a0c4b0edebc0233ee25a3bc3a7880f",
+    "src/data/high-school-football/batch033-second-five-county-evidence.ts": "cffaef6d12b3d5805ddbaf2e6b2fb8a8727fb265",
+    "src/data/high-school-football/batch033-third-five-county-evidence.ts": "8744b06929c1d6ca6209777dfc5c8cd72f1712b5",
+    "src/data/high-school-football/batch033-fourth-five-county-evidence.ts": "604b232649998366c415df5591a86f4d1ddc6b7d",
+    "src/data/high-school-football/batch033-fifth-five-county-evidence.ts": "9a0ca1a90d43a37c58e967665ce5a84711dd9d6e",
+    "src/data/high-school-football/google-index-eligibility.generated.json": "23b64dbdc2787f597a9a8bf3d0a15354f66081a7",
+    "scripts/ci/verify-football-b033-production.mjs": "82a08af1adb209d911a008a82b41a24a65c2dd45",
+    ".github/workflows/verify-football-b033-production.yml": "30fbbc2c7fbe2419393d949fd03811915c8bff0b"
+  }
+}

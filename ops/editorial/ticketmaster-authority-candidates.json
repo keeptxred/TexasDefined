@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-17T17:14:47.923Z",
+  "fetchedAt": "2026-12-18T16:49:52.791Z",
   "candidates": [
     {
       "name": "Behind the Chutes Tour Experience San Antonio Stock Show & Rodeo",
@@ -48,6 +48,30 @@
         "https://www.ticketmaster.com/behind-the-chutes-tour-experience-san-san-antonio-texas-02-24-2027/event/3A00658900378861",
         "https://www.ticketmaster.com/behind-the-chutes-tour-experience-san-san-antonio-texas-02-25-2027/event/3A006589003C8869",
         "https://www.ticketmaster.com/behind-the-chutes-tour-experience-san-san-antonio-texas-02-26-2027/event/3A0065890041887A"
+      ],
+      "status": "requires-organizer-verification",
+      "evidence": {
+        "organizerUrl": null,
+        "recurrenceVerified": false,
+        "currentScheduleVerified": false,
+        "imageRightsVerified": false
+      },
+      "publicationAllowed": false
+    },
+    {
+      "name": "Bill Pickett Invitational Rodeo",
+      "city": "Fort Worth",
+      "dates": [
+        "2027-02-13"
+      ],
+      "venues": [
+        "Cowtown Coliseum"
+      ],
+      "ticketmasterIds": [
+        "Z7r9jZ1AAkepo"
+      ],
+      "officialTicketUrls": [
+        "https://www.ticketmaster.com/event/Z7r9jZ1AAkepo"
       ],
       "status": "requires-organizer-verification",
       "evidence": {
@@ -312,16 +336,19 @@
       "name": "Houston Rodeo - Artist TBA (Christian)",
       "city": "Houston",
       "dates": [
-        "2027-03-07"
+        "2027-03-07",
+        "2027-03-17"
       ],
       "venues": [
         "Reliant Stadium"
       ],
       "ticketmasterIds": [
-        "Z7r9jZ1AAZJjt"
+        "Z7r9jZ1AAZJjt",
+        "Z7r9jZ1AAZJjz"
       ],
       "officialTicketUrls": [
-        "https://www.ticketmaster.com/event/Z7r9jZ1AAZJjt"
+        "https://www.ticketmaster.com/event/Z7r9jZ1AAZJjt",
+        "https://www.ticketmaster.com/event/Z7r9jZ1AAZJjz"
       ],
       "status": "requires-organizer-verification",
       "evidence": {
@@ -581,7 +608,6 @@
       "name": "Premier Womens Rodeo",
       "city": "Fort Worth",
       "dates": [
-        "2026-12-17",
         "2026-12-18",
         "2026-12-19",
         "2026-12-20"
@@ -592,14 +618,12 @@
       "ticketmasterIds": [
         "Z7r9jZ1A70g86",
         "Z7r9jZ1A7OYp7",
-        "Z7r9jZ1A7OYpA",
-        "Z7r9jZ1A7OprZ"
+        "Z7r9jZ1A7OYpA"
       ],
       "officialTicketUrls": [
         "https://www.ticketmaster.com/event/Z7r9jZ1A70g86",
         "https://www.ticketmaster.com/event/Z7r9jZ1A7OYp7",
-        "https://www.ticketmaster.com/event/Z7r9jZ1A7OYpA",
-        "https://www.ticketmaster.com/event/Z7r9jZ1A7OprZ"
+        "https://www.ticketmaster.com/event/Z7r9jZ1A7OYpA"
       ],
       "status": "requires-organizer-verification",
       "evidence": {
@@ -1312,7 +1336,6 @@
       "name": "South Pole Illuminated Festival  - McAllen Convention Center",
       "city": "McAllen",
       "dates": [
-        "2026-12-17",
         "2026-12-18",
         "2026-12-19",
         "2026-12-20"
@@ -1321,13 +1344,11 @@
         "McAllen Convention Center"
       ],
       "ticketmasterIds": [
-        "G5dIZ_piaSFZT",
         "G5dIZ_piaUIvX",
         "G5dIZ_piaVFvq",
         "G5dIZ_piagbvc"
       ],
       "officialTicketUrls": [
-        "https://www.ticketmaster.com/south-pole-illuminated-festival-2026-mcallen-mcallen-texas-12-17-2026/event/3A00656B09CC803F",
         "https://www.ticketmaster.com/south-pole-illuminated-festival-2026-mcallen-mcallen-texas-12-18-2026/event/3A00656B09D0805D",
         "https://www.ticketmaster.com/south-pole-illuminated-festival-2026-mcallen-mcallen-texas-12-19-2026/event/3A00656B09D5806D",
         "https://www.ticketmaster.com/south-pole-illuminated-festival-2026-mcallen-mcallen-texas-12-20-2026/event/3A00656B09DA807E"
@@ -1472,6 +1493,8 @@
         "Z7r9jZ1AA7Kq0",
         "Z7r9jZ1AA7KqJ",
         "Z7r9jZ1AA7KqP",
+        "Z7r9jZ1AA7z3o",
+        "Z7r9jZ1AA7zq4",
         "Z7r9jZ1AAvPq3",
         "Z7r9jZ1AAvPqK"
       ],
@@ -1514,6 +1537,8 @@
         "https://www.ticketmaster.com/event/Z7r9jZ1AA7Kq0",
         "https://www.ticketmaster.com/event/Z7r9jZ1AA7KqJ",
         "https://www.ticketmaster.com/event/Z7r9jZ1AA7KqP",
+        "https://www.ticketmaster.com/event/Z7r9jZ1AA7z3o",
+        "https://www.ticketmaster.com/event/Z7r9jZ1AA7zq4",
         "https://www.ticketmaster.com/event/Z7r9jZ1AAvPq3",
         "https://www.ticketmaster.com/event/Z7r9jZ1AAvPqK"
       ],
