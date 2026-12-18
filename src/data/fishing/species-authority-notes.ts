@@ -1,6 +1,12 @@
 /** Species-specific practical guidance. Source examples are not new lake-species ratings or current catch reports. */
 export const FISH_AUTHORITY_EDITORIAL_UPDATED_AT = "2026-11-27";
 export const FISH_AUTHORITY_SOURCES = {
+  "sunfishFieldGuide": {"url":"https://tpwd.texas.gov/publications/pwdpubs/pwd_rp_t3200_2168/pwd_rp_t3200_2168.pdf","label":"Guide to the Sunfish of Texas","witness":"Green Sunfish","checkedAt":"2026-12-18"},
+  "bluegillTpwd": {"url":"https://tpwd.texas.gov/huntwild/wild/species/index.phtml?o=bgl","label":"Bluegill species account","witness":"Lepomis macrochirus","checkedAt":"2026-12-18"},
+  "redearTpwd": {"url":"https://tpwd.texas.gov/huntwild/wild/species/sunfish/","label":"Redear sunfish species account","witness":"Lepomis microlophus","checkedAt":"2026-12-18"},
+  "greenSunfishTpwd": {"url":"https://tpwd.texas.gov/huntwild/wild/species/greensunfish/","label":"Green sunfish species account","witness":"Lepomis cyanellus","checkedAt":"2026-12-18"},
+  "longearTpwd": {"url":"https://tpwd.texas.gov/huntwild/wild/species/longearsunfish/","label":"Longear sunfish species account","witness":"Lepomis megalotis","checkedAt":"2026-12-18"},
+  "redbreastTpwd": {"url":"https://tpwd.texas.gov/huntwild/wild/species/redbreastsunfish/","label":"Redbreast sunfish species account","witness":"Lepomis auritus","checkedAt":"2026-12-18"},
   "bowfinComparison": {
     "url": "https://tpwd.texas.gov/huntwild/wild/species/exotic/snakehead_bowfin.phtml",
     "label": "Bowfin and northern snakehead identification comparison",
@@ -445,8 +451,10 @@ export const FISH_AUTHORITY_NOTES: Record<string,FishAuthorityNote> = {
   "sunfish": {
     "title": "Texas Sunfish Guide: Bluegill, Redear & Other Species",
     "description": "Identify common Texas sunfish, choose light tackle and compare documented fishing opportunities.",
-    "guidance": "Lady Bird Lake is an especially useful example because TPWD identifies redear and redbreast sunfish and recommends light tackle. Fish a small bait near cover first; try closer to the bottom when specifically looking for redear. Sunfish is a group name, so inspect the gill flap, mouth and markings before assigning a species. Bluegill's small mouth and dark ear flap differ from the larger mouth of green sunfish and warmouth. Redear's distinctive ear-flap border is useful when fishing for bottom-feeding sunfish. Compare individual species before assuming size or harvest rules.",
+    "guidance": "Start with three marks: mouth size, the dark flap on the gill cover, and the rear of the dorsal fin. A small mouth and dark spot on the soft dorsal point toward bluegill; a red or orange rim on the gill flap points toward redear. A long, narrow flap is more useful for redbreast than belly color, while adult longear usually have a distinct white trim. Green sunfish have a noticeably larger mouth. If marks conflict, leave the fish unidentified rather than using a single color cue. At Lady Bird Lake, TPWD documents redear and redbreast: start with a small presentation near cover, then move it nearer the bottom when targeting redear.",
     "source": "ladybird",
+    "extraSources": ["sunfishFieldGuide"],
+    "editorialUpdatedAt": "2026-12-18",
     "related": [
       "bluegill",
       "redear-sunfish",
@@ -461,8 +469,10 @@ export const FISH_AUTHORITY_NOTES: Record<string,FishAuthorityNote> = {
   "bluegill": {
     "title": "Bluegill in Texas: Identification & Light-Tackle Fishing",
     "description": "Identify bluegill by mouth and gill flap and fish small presentations near shallow cover.",
-    "guidance": "TPWD’s Alan Henry 2018–2021 fisheries survey identifies bluegill among the reservoir’s principal forage fish. This is biological survey evidence, not a current catch forecast or a recommendation to travel there specifically for bluegill. Compare bluegill with redear by the mouth, ear flap and body shape. Start with a small bait suspended under a float near cover; if fish follow without taking, reduce the presentation or change depth. A general sunfish listing does not establish a specific bluegill fishery.",
+    "guidance": "Use the small mouth plus a dark spot toward the rear of the soft dorsal fin; faint vertical bars provide a third clue. Redear also have a small mouth, so look for the colored margin of their flap rather than judging only body shape. Start a small bait under a float beside shallow cover; when fish follow without taking, first change depth a little, then downsize. TPWD's 2018–2021 Alan Henry survey describes bluegill as forage there. That documents their role in that reservoir, not a current catch forecast or a reason to expect a dedicated bluegill fishery.",
     "source": "alabama",
+    "extraSources": ["bluegillTpwd"],
+    "editorialUpdatedAt": "2026-12-18",
     "related": [
       "redear-sunfish",
       "green-sunfish",
@@ -547,8 +557,10 @@ export const FISH_AUTHORITY_NOTES: Record<string,FishAuthorityNote> = {
   "redear-sunfish": {
     "title": "Redear Sunfish in Texas: Shellcracker Identification",
     "description": "Identify redear sunfish by its gill flap and find documented Texas light-tackle opportunities.",
-    "guidance": "Lady Bird Lake is a documented redear opportunity in TPWD's paddling guide. Because redear feed near the bottom, try a small natural bait close to substrate and vary depth rather than assuming it will respond to a shallow bluegill pattern. Use the red or orange edge of the ear flap with mouth and body shape to separate it from other sunfish.",
+    "guidance": "Look for the colored outer edge of the gill flap on a deep-bodied fish with a relatively small mouth. Bluegill share the small mouth but usually show a distinct dark spot at the rear of the soft dorsal. At Lady Bird Lake, TPWD documents both redear and redbreast. To target redear, first set a small natural bait near the bottom rather than holding it at the same shallow depth as for bluegill. Change one depth at a time; identify a landed fish by marks, not by where it bit.",
     "source": "ladybird",
+    "extraSources": ["redearTpwd"],
+    "editorialUpdatedAt": "2026-12-18",
     "related": [
       "bluegill",
       "longear-sunfish",
@@ -560,8 +572,10 @@ export const FISH_AUTHORITY_NOTES: Record<string,FishAuthorityNote> = {
   "green-sunfish": {
     "title": "Green Sunfish in Texas: Identification & Small-Water Fishing",
     "description": "Recognize green sunfish by its large mouth and cheek markings and distinguish warmouth and bluegill.",
-    "guidance": "TPWD's historical fly-fishing records include a green sunfish from Somerville. This confirms a documented catch, not today's population or a ranked destination. Green sunfish can use small shallow habitats; try a small lure along rock, wood or a bank edge. Compare the large mouth and face markings with warmouth, then check local rules before retention.",
+    "guidance": "Use the large mouth and blue-green cheek lines together. A large mouth alone also fits warmouth; check instead for the darker lines radiating from the warmouth's eye. Bluegill usually have a much smaller mouth. Along small streams, work the edge of rock or wood before casting farther out. TPWD's Somerville fly record documents a historical catch only; it doesn't rank the lake as a destination or tell you what to expect now.",
     "source": "flyrecords",
+    "extraSources": ["greenSunfishTpwd"],
+    "editorialUpdatedAt": "2026-12-18",
     "related": [
       "warmouth",
       "bluegill",
@@ -597,8 +611,10 @@ export const FISH_AUTHORITY_NOTES: Record<string,FishAuthorityNote> = {
   "longear-sunfish": {
     "title": "Longear Sunfish in Texas: Creek Fish Identification",
     "description": "Distinguish longear sunfish from redbreast and redear sunfish and learn a stream fishing approach.",
-    "guidance": "A historical Texas fly-fishing record documents longear sunfish in the Brazos River. This is evidence of a past catch, not a recommendation for the entire river. Try a small presentation along a calm seam beside moving water, and compare the elongated ear flap and its edging with redbreast sunfish. Color can vary substantially between individuals.",
+    "guidance": "Look for the white trim around the elongated gill flap on an adult, not just bright body color. Redbreast can have an even longer, narrower flap with a pale lower edge; if the marks don't agree, leave the identification open. In a creek, try a small presentation on the quiet side of a seam or at a pool edge rather than in the strongest flow. TPWD's historical Brazos River fly record documents a past catch, not abundance throughout the river or access to any bank.",
     "source": "flyrecords",
+    "extraSources": ["longearTpwd"],
+    "editorialUpdatedAt": "2026-12-18",
     "related": [
       "redbreast-sunfish",
       "redear-sunfish",
@@ -610,8 +626,10 @@ export const FISH_AUTHORITY_NOTES: Record<string,FishAuthorityNote> = {
   "redbreast-sunfish": {
     "title": "Redbreast Sunfish in Texas: Stream & Lake Fishing",
     "description": "Identify redbreast sunfish by its long ear flap and explore documented light-tackle waters.",
-    "guidance": "TPWD identifies large redbreast sunfish in Lady Bird Lake and suggests light spinning or fly tackle. In flowing water, present a small bait near a current break; on the lake, try protected cover from a legal access point. A long narrow gill flap helps distinguish redbreast from redear and longear, but do not use breast color by itself.",
+    "guidance": "Despite the names, adult redbreast often have a longer, narrower gill flap than longear. A pale lower edge is useful, but don't use the belly's color alone. TPWD documents redbreast and redear at Lady Bird Lake and recommends light spinning or fly tackle. At a legal access point look for a protected shoreline edge; in a stream, try the slower pocket beside current. Use the gill flap to identify the fish, not the water or bait where you caught it.",
     "source": "ladybird",
+    "extraSources": ["redbreastTpwd"],
+    "editorialUpdatedAt": "2026-12-18",
     "related": [
       "longear-sunfish",
       "redear-sunfish",
