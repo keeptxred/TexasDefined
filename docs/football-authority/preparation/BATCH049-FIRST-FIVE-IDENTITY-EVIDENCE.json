@@ -1,0 +1,40 @@
+{
+  "status": "SOURCE_PREP_ONLY",
+  "records": [
+    {
+      "slug": "texarkana-liberty-eylau",
+      "mascot": "Leopards",
+      "identitySource": "https://www.leisd.net/football",
+      "watch": "https://www.leisd.net/football",
+      "held": false
+    },
+    {
+      "slug": "texarkana-pleasant-grove",
+      "mascot": "Hawks",
+      "identitySource": "https://www.pgisd.net/athletics-home",
+      "watch": "https://www.pgisd.net/athletics-home",
+      "held": false
+    },
+    {
+      "slug": "texarkana-texas",
+      "mascot": "Tigers",
+      "identitySource": "https://www.txkisd.net/athletics",
+      "watch": "https://www.txkisd.net/athletics",
+      "held": false
+    },
+    {
+      "slug": "texas-city",
+      "mascot": "Stingarees",
+      "identitySource": "https://tchs.tcisd.org/o/tchs/live-feed?page_no=2",
+      "watch": "https://tchs.tcisd.org/o/tchs/live-feed?page_no=2",
+      "held": false
+    },
+    {
+      "slug": "texas-wind-waco",
+      "mascot": "Skyhawks",
+      "identitySource": "https://windathletics.sportngin.com/",
+      "watch": "https://www.txwindathletics.net/team/275554/games",
+      "held": false
+    }
+  ]
+}
