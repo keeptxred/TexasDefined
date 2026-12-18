@@ -13,7 +13,7 @@ export const BATCH037_AUTHORITY_FIRST_FIVE = {
       "Newton won consecutive UIL 3A Division II titles in 2017 and 2018. The first final was against Gunter and the next was against Canadian. The league puts them in different season records, so check the year and the opponent when comparing the title runs instead of referring to both as one championship game.",
       "The Eagles returned to the final in the 2025 season, but that result belongs in a different column: the state archive lists Wall as champion and Newton as runner-up. The 2025 finalist appearance is a milestone on its own. It does not add another win to the 2017 and 2018 repeat.",
       "UIL’s latest football alignment gives Newton 3A Division II District 12 for 2026–28. That conference and division match the recent title-era labels, but current district membership and postseason opponents are separate things. Use the new alignment for the regular season and the relevant season archive to identify a final.",
-      "Newton ISD’s sports schedule section publishes the new football slate within its broader coverage of athletics. Check that the document is for the right season and varsity level, then use the dated game notice for a host or location. An old bracket and a campus address do not tell you where to enter for a new fixture."
+      "Newton ISD’s sports schedule section publishes the new football slate within its broader coverage of athletics. Check that the document is for the right season and varsity level, then use the dated game notice for a host or location. An old bracket and a campus address do not tell you where to enter for a new fixture. Keep the season printed alongside any Eagles playoff result, then use the school’s current varsity page to find next week’s opponent. The team name alone is not enough to choose a trip."
     ],
     "faq": [
       {
@@ -97,7 +97,7 @@ export const BATCH037_AUTHORITY_FIRST_FIVE = {
       "The district published a varsity football schedule specifically for the 2024 Mustangs. That page is one useful archived check for that season, not the place to find today’s kickoff. The separate district athletics hub and school event feed are better starting points when the question is about a current game.",
       "During the 2025 season Nixon-Smiley visited Natalia for the host’s homecoming. Natalia’s official school recap calls both teams Mustangs and identifies the October 10 game by the schools’ full names. That is a useful reminder that the mascot does not identify who hosted or whose homecoming appeared on the poster.",
       "Nixon-Smiley is in UIL 3A Division II District 15 in the 2026–28 football cycle. Its athletics hub lists multiple school levels and can lead to middle school schedules that also call their teams Mustangs. Confirm that the event says high school varsity before treating a listed opponent as a varsity district game.",
-      "For a rescheduled fixture, look at the latest dated notice from school athletics and from the host when possible. The Nixon-Smiley school feed has published travel-day kickoff changes, rather than relying on a single preseason schedule. The high school’s Ranch Road address is a campus identifier, not a gate code or travel instruction."
+      "For a rescheduled fixture, look at the latest dated notice from school athletics and from the host when possible. The Nixon-Smiley school feed has published travel-day kickoff changes, rather than relying on a single preseason schedule. The high school’s Ranch Road address is a campus identifier, not a gate code or travel instruction. Compare the time on a preseason schedule with the school feed’s later dated update. A newer kickoff changes when to leave; it does not necessarily change the listed site."
     ],
     "faq": [
       {
@@ -180,7 +180,7 @@ export const BATCH037_AUTHORITY_FIRST_FIVE = {
       "The UIL’s 1991 playoff record groups Nocona with Jacksboro as district representatives in the 2A bracket. The record is useful for tracing a documented football postseason rather than drawing conclusions from a list of memorable teams. It is not a claim that Nocona appeared in the state final that year.",
       "The UIL’s archived 2016–18 alignment is a separate snapshot that shows Nocona among a different slate of league opponents, including Henrietta, Holliday and Jacksboro. A nearby school can recur across seasons even when a conference changes. Compare the dated whole district list rather than treating one historical game as a permanent league rivalry.",
       "The current assignment for 2026–28 reads 2A Division I District 6. District 6 may appear in listings for other UIL classes. Filter to the football lineup and division before looking for Nocona or interpreting an opponent on its schedule as a district game. The federal school point fixes county, not a venue.",
-      "The district’s sports navigation is where to begin an upcoming trip, and its linked athletics site can help identify the right varsity team. Then look for a dated host notice or the school’s event calendar. A saved bracket or a campus listing on Clay Street is good identification but is not a substitute for the host’s game location."
+      "The district’s sports navigation is where to begin an upcoming trip, and its linked athletics site can help identify the right varsity team. Then look for a dated host notice or the school’s event calendar. A saved bracket or a campus listing on Clay Street is good identification but is not a substitute for the host’s game location. Use the Nocona school name and varsity level together when a search takes you to a district athletics portal. The school calendar and a host update can carry different information about the same game."
     ],
     "faq": [
       {
@@ -236,7 +236,8 @@ export const BATCH037_AUTHORITY_FIRST_FIVE = {
       "https://www.uiltexas.org/historical-archives/athletics/archives/football/playoff_text/91at_bfb.html",
       "https://realignment.uiltexas.org/alignments/2016/RR_Packet.pdf#page=16",
       "https://realignment.uiltexas.org/alignments/2026/2AD1FB2026.pdf",
-      "https://sites.google.com/noconaisd.net/noconaathletics/home"
+      "https://sites.google.com/noconaisd.net/noconaathletics/home",
+      "https://www.noconaisd.net/"
     ],
     "association": "UIL",
     "classification": "2A",
@@ -263,7 +264,7 @@ export const BATCH037_AUTHORITY_FIRST_FIVE = {
       "UIL’s 2008 Class 1A Division II bracket records Normangee playing Itasca in the postseason. The original division label belongs to that season. Today’s classification is different, and a historical listing with the number 1A should not be treated as a reason to look for the Panthers in a modern six-man league.",
       "The 2026–28 football alignment lists Normangee in eleven-player 2A Division I District 14. Use it to identify the current district slate, not to infer a kickoff or a gate. Search results may still use an earlier classification, so compare the date on the source before using an old school’s grouping.",
       "Normangee ISD’s September 2026 football schedule bundles seventh grade, eighth grade, JV and varsity schedules. The convenience comes with a trap: the same opponent can appear on more than one line. Match the team level and date before making plans or quoting a result as the high school varsity’s.",
-      "The district also labels its athletic booster organization Panther Club. That school source helps identify the program, but a fundraiser or booster announcement does not necessarily carry the latest changes for a particular matchup. Use the school athletics schedule and a dated event notice for any practical game-week question."
+      "The district also labels its athletic booster organization Panther Club. That school source helps identify the program, but a fundraiser or booster announcement does not necessarily carry the latest changes for a particular matchup. Use the school athletics schedule and a dated event notice for any practical game-week question. Use Panther Club to identify the school community, but look for the dated athletics notice to establish kickoff. In particular, Normangee and North Crowley are not interchangeable when a search returns only Panthers."
     ],
     "faq": [
       {
@@ -345,7 +346,7 @@ export const BATCH037_AUTHORITY_FIRST_FIVE = {
       "The UIL archive names North Crowley the 2003 Class 4A Division I state champion over Bay City. Crowley ISD’s 2024 football feature documents the Panthers’ later Class 6A Division I title over Austin Westlake. Both were Division I championships, but they were not in the same conference or against the same opponent.",
       "The current 2026–28 league assignment puts North Crowley in 6A District 11. At the 6A level UIL assigns a division for the postseason under its playoff structure. The association’s 2026 postseason team profile lists the Panthers as 6A Division II, which does not change their regular-season district.",
       "Crowley ISD’s athletics hub covers programs under separate team headings. A community announcement from the district may mention Crowley High and North Crowley in the same list. Verify the North Crowley varsity line, then match the date and the actual host before using a route or a scanned schedule attachment.",
-      "When comparing championship appearances, use the dated UIL archive for the finished result and the dated state-team profile for the current bracket. A pairing on the championship schedule is not a completed title result. Likewise, the high school’s South Hulen campus identifies the Panthers’ school, not where a neutral-site playoff was staged."
+      "When comparing championship appearances, use the dated UIL archive for the finished result and the dated state-team profile for the current bracket. A pairing on the championship schedule is not a completed title result. Likewise, the high school’s South Hulen campus identifies the Panthers’ school, not where a neutral-site playoff was staged. Treat a state-team profile as matchup evidence until an official final is posted. That distinction keeps an upcoming title game separate from any completed North Crowley result."
     ],
     "faq": [
       {
