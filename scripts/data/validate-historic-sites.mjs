@@ -137,6 +137,14 @@ for (const marker of [
   'const detail = historicAuthority[sourceSlug];',
   'if (!detail) return destination;',
 ]) if (!authorityExpansion.includes(marker)) failures.push(`Live historic destination authority must not be blocked by a non-historic category: ${marker}`);
+// The legacy public historic route must not redirect through the non-primary
+// destination import before arriving at the established short canonical.
+const washingtonLegacyRoute = readFileSync("src/routes/historic-site.washington-on-the-brazos-state-historic-site.tsx", "utf8");
+if (!washingtonLegacyRoute.includes('/destination/washington-on-the-brazos${location.searchStr || ""}') ||
+    !washingtonLegacyRoute.includes('statusCode: 301') ||
+    washingtonLegacyRoute.includes('/destination/washington-on-the-brazos-state-historic-site')) {
+  failures.push("Washington historic-site alias must preserve the query and target the short canonical in one 301.");
+}
 for (const liveSlug of ["goliad-state-park", "san-jacinto-battleground", "washington-on-the-brazos"]) {
   if (!expandedHistoricSlugs.includes(liveSlug) || !authorityExpansion.includes(`"${liveSlug}": {`)) failures.push(`Live historic route must retain its researched authority: ${liveSlug}`);
 }
@@ -691,3 +699,4 @@ for (const marker of ["Magoffin restoration alert is SSR-rendered", "Magoffin re
 
 if (failures.length) { console.error('Historic-sites validation failed:'); for (const failure of failures) console.error(`- ${failure}`); process.exit(1); }
 console.log(`Historic-sites validation passed: ${seedSlugs.length} statewide seeds, ${guideSlugs.size} destination-specific area guides, ${clusterIds.length} thematic clusters with valid seed links, ${exactHeroAliases.length + verifiedRemoteHeroes.length} exact verified hero mappings plus ${protectedNationalCemeteries.length} dedicated national-cemetery heroes, every protected hero matches a real seed, Lipantitlan geography is source-corrected, shared preserved-catalog publication, runtime enrichment, Texas History discovery and county cross-links are protected across eager and lazy route surfaces, and the Mayborn Museum dedicated authority route/data/current visitor guidance/post-purge regression contract is protected.`);
+
