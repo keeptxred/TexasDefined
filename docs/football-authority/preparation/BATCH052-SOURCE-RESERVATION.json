@@ -525,5 +525,70 @@
       "watch": "https://www.wflegacyleopards.com/sport/football/boys/?tab=schedule",
       "sourceScope": "Official district watch and current UIL varsity alignment."
     }
+  ],
+  "fourthFiveEvidence": [
+    {
+      "slug": "wichita-falls-memorial",
+      "campusId": "484578023080",
+      "county": "wichita",
+      "address": "6600 Kell West Boulevard, Wichita Falls",
+      "mascot": "Mavericks",
+      "identitySource": "https://memorial.wfisd.net/about",
+      "countySource": "https://services1.arcgis.com/Ua5sjt3LWTPigjyD/ArcGIS/rest/services/Public_School_Locations_Current/FeatureServer/0/query?where=NCESSCH%3D%27484578023080%27&outFields=*&outSR=4326&f=json",
+      "watch": "https://www.wfmemorialmavericks.com/sport/football/boys/?tab=schedule",
+      "sourceScope": "Official district watch and current UIL varsity alignment."
+    },
+    {
+      "slug": "wildorado",
+      "campusId": "484584005225",
+      "county": "oldham",
+      "address": "1523 South Locust Street, Wildorado",
+      "mascot": "Mustangs",
+      "identitySource": "https://www.wildoradoisd.org/district-directory",
+      "countySource": "https://services1.arcgis.com/Ua5sjt3LWTPigjyD/ArcGIS/rest/services/Public_School_Locations_Current/FeatureServer/0/query?where=NCESSCH%3D%27484584005225%27&outFields=*&outSR=4326&f=json",
+      "watch": "https://wildoradoisd.org/athletics",
+      "sourceScope": "Official district watch and current UIL varsity alignment."
+    },
+    {
+      "slug": "willis",
+      "campusId": "484590005228",
+      "county": "montgomery",
+      "address": "10005 Highway 75 North, Willis",
+      "mascot": "Wildkats",
+      "identitySource": "https://whs.willisisd.org/",
+      "countySource": "https://services1.arcgis.com/Ua5sjt3LWTPigjyD/ArcGIS/rest/services/Public_School_Locations_Current/FeatureServer/0/query?where=NCESSCH%3D%27484590005228%27&outFields=*&outSR=4326&f=json",
+      "watch": "https://www.willisisd.org/about/departments/athletics",
+      "sourceScope": "Official district watch and current UIL varsity alignment."
+    },
+    {
+      "slug": "wimberley",
+      "campusId": "480000906198",
+      "county": "hays",
+      "address": "100 Carney Lane, Wimberley",
+      "mascot": "Texans",
+      "identitySource": "https://whs.wimberleyisd.net/",
+      "countySource": "https://services1.arcgis.com/Ua5sjt3LWTPigjyD/ArcGIS/rest/services/Public_School_Locations_Current/FeatureServer/0/query?where=NCESSCH%3D%27480000906198%27&outFields=*&outSR=4326&f=json",
+      "watch": "https://www.wimberleyisd.net/departments1/athletics/schedules",
+      "sourceScope": "Official district watch and current UIL varsity alignment."
+    }
+  ],
+  "evidenceHolds": [
+    {
+      "slug": "wilson",
+      "campusId": "484599005241",
+      "county": "lynn",
+      "address": "1411 Green Avenue, Wilson",
+      "status": "HOLD_CURRENT_VARSITY_PARTICIPATION_CONFLICT",
+      "proof": {
+        "currentUIL": "https://www.uiltexas.org/files/alignments/1AD2FB_Rvsd6-15.pdf",
+        "schoolAthletics": "https://www.wilson.esc17.net/page/wilsonathletics",
+        "schoolBoard": "https://www.wilson.esc17.net/page/school-board",
+        "openLetterReported": "https://towntalkradio.com/uil-realignment-brings-familiar-challenges-and-new-opportunities-for-terry-county-schools/",
+        "datedCorroboration": "https://www.brownfieldonline.com/issues/2026-02-05/pages/7/",
+        "reportedOctoberMatch": "https://www.maxpreps.com/tx/wilson/wilson-mustangs/football/schedule/",
+        "opponentEarlierRevisedSchedule": "https://files.ecatholic.com/1406/documents/2026/9/FB%202026-1.pdf?t=1788658581000"
+      },
+      "notes": "Official UIL June 15 revision still names Wilson in District 4; alignment does not prove varsity participation. Two Feb 2026 regional sources report a superintendent announcement of a two-season varsity pause, but no primary copy surfaced in official public school board/athletics material. Secondary Oct 8 varsity result claim conflicts; Holy Cross schedule revised Sep 5 names an Oct 8 middle-school opponent and Oct 9 varsity open, which may predate a later change and is not definitive disproof. Need exact current official varsity competition or formal governing status before editing. No participation, forfeit, result, replacement or removal asserted."
+    }
   ]
 }
