@@ -9,7 +9,7 @@ export const BATCH034_FIFTH_FIVE_PUBLICATION = {
       "The Pirates are in 5A Division II District 5 for 2026–28. The UIL's prior football sheet listed Mesquite Poteet in District 6, so an older preview can show different opponents without describing another campus or a mistake in the team name.",
       "The district lists Copeland Field at the school’s Poteet Drive address under baseball, not varsity football. It separately gives directions for Hanby Stadium on East Davis and Memorial Stadium on West Scyene. The varsity fixture determines which directions to use. The district puts both Hanby and Memorial under football and soccer. Its use of the same facilities across schools makes the opponent and game date better checks than the venue name alone.",
       "Use the Poteet calendar and district athletic ticket site together. A calendar item can be a band or another school activity at a district stadium; check the varsity level, kickoff and opponent before using a football ticket or navigating to a shared stadium.",
-      "Mesquite ISD’s athletics guidance says admission is online and a ticket cannot be reused after scanning. The policy applies to district events, not every road venue. Check the host’s instructions if the Pirates are designated away or playing at a neutral site."
+      "Mesquite ISD’s athletics guidance says admission is online and a ticket cannot be reused after scanning. The policy applies to district events, not every road venue. Check the host’s instructions if the Pirates are designated away or playing at a neutral site. Include ‘Mesquite’ when sharing a Poteet fixture link. The Pirate Brand is a quick campus cross-check, but the ticket should still match the varsity opponent and the district stadium named for the event."
     ],
     "faq": [
       [
@@ -58,7 +58,8 @@ export const BATCH034_FIFTH_FIVE_PUBLICATION = {
       "https://poteethighschool.mesquiteisd.org/about-home",
       "https://mesquiteisd.org/stadium-directions",
       "https://mesquiteisd.org/143659_3",
-      "https://www.uiltexas.org/files/alignments/5ad2fb.pdf"
+      "https://www.uiltexas.org/files/alignments/5ad2fb.pdf",
+      "https://poteethighschool.mesquiteisd.org/pirate-brand"
     ]
   },
   "mexia": {
@@ -70,7 +71,7 @@ export const BATCH034_FIFTH_FIVE_PUBLICATION = {
       "The district announced the 2024 opener against Westwood at the new Blackcat Stadium and later reported a seating ribbon cutting. Those notices establish the stadium name and dated milestones, not the location or spectator rules for every Blackcats game.",
       "For example, Mexia High’s November 2024 playoff notice put the game in Grand Prairie at Gopher Warrior Bowl. Use the location on the current fixture, especially for playoff rounds; an announcement headed Mexia football doesn’t necessarily indicate the game takes place in Mexia.",
       "UIL’s historical archive records the Blackcats as the 1989 Class 3A champion against Vernon. The archive preserves the period class and title result. Do not infer the modern Division I designation for that championship from today’s football alignment.",
-      "For tickets start with the district's current online sales page or the host's link on the event. The school’s past notices have used different entry arrangements; the correct answer depends on the current fixture rather than a prior cash, safety or parking policy. In separate 2024 notices, the district advised online-only general admission for the season but said cash could be accepted if needed at its homecoming game. That difference makes the event-specific notice useful."
+      "For tickets start with the district's current online sales page or the host's link on the event. The school’s past notices have used different entry arrangements; the correct answer depends on the current fixture rather than a prior cash, safety or parking policy. In separate 2024 notices, the district advised online-only general admission for the season but said cash could be accepted if needed at its homecoming game. That difference makes the event-specific notice useful. If a search for the Blackcats finds a district post about Blackcat Field, check the sport before saving it: the district feed uses that name for a varsity baseball notice as well. Start with the varsity football fixture and its ticket link."
     ],
     "faq": [
       [
@@ -119,7 +120,8 @@ export const BATCH034_FIFTH_FIVE_PUBLICATION = {
       "https://www.mexiaisd.net/o/mexia-high-school",
       "https://www.mexiaisd.net/page/online-ticket-sales",
       "https://www.uiltexas.org/files/alignments/3AD1FB_Rvsd11-4.pdf",
-      "https://www.mexiaisd.net/live-feed?page_no=14"
+      "https://www.mexiaisd.net/live-feed?page_no=14",
+      "https://www.mexiaisd.net/live-feed?page_no=32"
     ]
   },
   "miami": {
@@ -131,7 +133,7 @@ export const BATCH034_FIFTH_FIVE_PUBLICATION = {
       "The Warriors play six-man football. In the June 15 UIL revised sheet they are in Division II District 1 for 2026–28. That schedule group is football-specific; a district number in a different athletic, band or academic activity does not describe this league.",
       "UIL’s historical archives list Miami in the 1990 and 1996 six-man bi-district round and as a district representative in the 2000 season. Those are dated appearances and show the school’s six-man history. They are not a championship listing or evidence of a current record. In the 1996 bracket, Chillicothe was the bi-district opponent. The archived matchup is not appropriate for a live schedule, which should come from the district football page.",
       "For a current game open Miami ISD’s football page and match the date and opponent to the host notice. A general school address does not prove the field or entrance, and a playoff game can use another school’s venue regardless of the team designation.",
-      "The athletics homepage still labels one gate-fee entry 2024–25 and also links to the current athletic information. Do not carry that dated fee onto the next game. Check the game’s host for current admission, and do not infer an accessible entrance or lot without a corresponding venue notice."
+      "The athletics homepage still labels one gate-fee entry 2024–25 and also links to the current athletic information. Do not carry that dated fee onto the next game. Check the game’s host for current admission, and do not infer an accessible entrance or lot without a corresponding venue notice. Start with the district’s football page rather than a city-only search. Check the dated host notice against the opponent; the 800 Warrior Way school address is a campus identifier, not a default stadium entrance."
     ],
     "faq": [
       [
@@ -192,7 +194,7 @@ export const BATCH034_FIFTH_FIVE_PUBLICATION = {
       "The City of Midland identifies Astound Broadband Stadium at the Scharbauer Sports Complex as a home venue for both programs. The complex is at 5514 Champions Drive. The Bulldogs’ high-school map also lists a separate Memorial Stadium; use the specific varsity fixture to make the choice.",
       "Midland ISD’s June 2024 board recap approved renewal of its city stadium lease through 2028–29. That verifies the district arrangement, but does not by itself establish the location of a scrimmage, road game or playoff fixture. The district's current schedules are the better source for that.",
       "The UIL archived Midland High as the 2002–03 UIL 5A Division I runner-up against Converse Judson. That is not a Midland Legacy title. In the official 2026–28 football sheet both Midland programs are in 6A District 2.",
-      "District athletics posts Astound stadium event rules separately from ticket information. Check whether the fixture is a regular-season home game before applying district pass guidance; a junior-high flex pass or a playoff listing belongs to a different admission category. The district says eligible Gold Card holders can use it for Midland High and Lee regular-season varsity football; it separately markets the junior-high flex pass."
+      "District athletics posts Astound stadium event rules separately from ticket information. Check whether the fixture is a regular-season home game before applying district pass guidance; a junior-high flex pass or a playoff listing belongs to a different admission category. The district says eligible Gold Card holders can use it for Midland High and Lee regular-season varsity football; it separately markets the junior-high flex pass. On a shared-stadium listing, match the school, opponent and date before opening the ticket link. Midland ISD also uses ‘Dawgs’ for a middle-school mascot in recognition of Midland High’s Bulldog tradition, so a nickname alone is not enough to identify the high-school event."
     ],
     "faq": [
       [
@@ -243,7 +245,8 @@ export const BATCH034_FIFTH_FIVE_PUBLICATION = {
       "https://midlandtexas.gov/CivicAlerts.aspx?AID=1651&ARC=2619",
       "https://www.midlandisd.net/departments/athletics/astound-broadband-stadium-information",
       "https://www.midlandisd.net/departments/athletics/tickets",
-      "https://www.uiltexas.org/files/alignments/6abb.pdf"
+      "https://www.uiltexas.org/files/alignments/6abb.pdf",
+      "https://www.midlandisd.net/departments/communications/district-news-releases/news-release-post/~board/district-news-releases-communications-40866/post/midland-isd-announces-the-name-and-mascot-for-new-middle-schools"
     ]
   }
 } as const;
