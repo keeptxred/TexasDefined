@@ -827,9 +827,10 @@ export default {
       // Read/cache only the raw publicly cacheable SSR response. Applying the
       // hashed-module no-store policy below still protects every visitor and
       // downstream CDN; the internal cache binds entries to this Worker release.
-      const normalizedResponse = await serveAustinPublicHtml(request, env, ctx as {waitUntil?: (promise: Promise<unknown>) => void},
+      const cachedOrRenderedResponse = await serveAustinPublicHtml(request, env, ctx as {waitUntil?: (promise: Promise<unknown>) => void},
         async () => normalizeCatastrophicSsrResponse(await handler.fetch(request, env, ctx)));
-      return await addBingVerificationMeta(request, taxingUnitUnavailableDocument(request, normalizedResponse));
+      const normalizedResponse = taxingUnitUnavailableDocument(request, cachedOrRenderedResponse);
+      return await addBingVerificationMeta(request, normalizedResponse);
     } catch (error) {
       console.error(error);
       return new Response(renderErrorPage(), {
