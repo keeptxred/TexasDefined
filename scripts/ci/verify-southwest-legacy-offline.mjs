@@ -13,9 +13,30 @@ async function request(path, { method = 'GET', timeout = 180_000 } = {}) {
   const start = Date.now();
   console.log('START', method, path, 'timeout-ms=' + timeout);
   try {
-    const res = await fetch(new URL(path, origin), { method, redirect: 'manual', signal: AbortSignal.timeout(timeout) });
-    const html = method === 'HEAD' ? '' : await res.text();
-    console.log('HTTP', res.status, method, path, 'elapsed-ms=' + (Date.now() - start));
+    // Match the independently successful cold controls. Do not reuse the
+    // redirect/HEAD socket for this Worker’s next route.
+    const res = await fetch(new URL(path, origin), {
+      method, redirect: 'manual', headers: { connection: 'close' },
+      signal: AbortSignal.timeout(timeout),
+    });
+    const trace = (phase, detail) => console.log(phase, method, path, 'elapsed-ms=' + (Date.now() - start), detail);
+    trace('HEADERS', res.status);
+    const decoder = new TextDecoder();
+    let html = '';
+    let bytes = 0;
+    if (res.body) {
+      const reader = res.body.getReader();
+      for (;;) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        if (!bytes) trace('FIRST CHUNK', value.byteLength);
+        bytes += value.byteLength;
+        html += decoder.decode(value, { stream: true });
+      }
+      html += decoder.decode();
+    }
+    if (method === 'HEAD') assert.equal(bytes, 0, 'HEAD must not return a body');
+    trace('EOF', bytes);
     return { res, html };
   } catch (cause) {
     throw new Error(method + ' ' + path + ' failed after ' + (Date.now() - start) + 'ms', { cause });
