@@ -1,3 +1,4 @@
+import { setResponseHeaders, setResponseStatus } from '@tanstack/react-start/server';
 import { createServerFn } from '@tanstack/react-start';
 import type { TexasTaxingUnitType } from '@/data/property/texas-tax-rates.generated';
 
@@ -5,10 +6,18 @@ export const getTaxingUnitRateHistory = createServerFn({ method: 'GET' })
   .inputValidator((data: { slug: string; type?: TexasTaxingUnitType }) => data)
   .handler(async ({ data }) => {
     const { getTaxingUnitRateHistoryServer, getSchoolDistrictPeerRatesServer } = await import('@/data/property/texas-tax-rates.server');
-    const history = await getTaxingUnitRateHistoryServer(data.slug, data.type);
+    const history = await getTaxingUnitRateHistoryServer(data.slug, data.type, 5_000).catch(() => {
+      setResponseStatus(503);
+      setResponseHeaders(new Headers({ 'cache-control': 'no-store', 'retry-after': '60' }));
+      throw new Error('Verified taxing-unit rates are temporarily unavailable.');
+    });
     const latest = history.at(-1);
+    let peerUnavailable = false;
     const peers = latest?.type === 'school-district' && latest.totalRate != null && !latest.rateUnavailable && latest.countySlugs.length
-      ? await getSchoolDistrictPeerRatesServer(latest.countySlugs[0], latest.year, latest.slug, latest.totalRate)
+      ? await getSchoolDistrictPeerRatesServer(latest.countySlugs[0], latest.year, latest.slug, latest.totalRate, 1_500).catch(() => {
+        peerUnavailable = true;
+        return [];
+      })
       : [];
     // Assemble immutable district-specific evidence on the server only.
     // Client route receives a small attributed result, not source catalogs.
@@ -31,6 +40,6 @@ export const getTaxingUnitRateHistory = createServerFn({ method: 'GET' })
       };
     })() : null;
     const cohortEvidence = (await import('@/data/property/tax-unit-authority-cohort')).getTaxUnitAuthority(latest);
-    return { history, peers, isdEvidence, cohortEvidence };
+    return { history, peers, peerUnavailable, isdEvidence, cohortEvidence };
   });
 
