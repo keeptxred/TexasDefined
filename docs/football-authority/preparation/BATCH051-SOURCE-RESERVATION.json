@@ -465,5 +465,57 @@
       "countySource": "https://services1.arcgis.com/Ua5sjt3LWTPigjyD/ArcGIS/rest/services/Public_School_Locations_Current/FeatureServer/0/query?where=NCESSCH%3D%27484458005084%27&outFields=*&outSR=4326&f=json"
     }
   ],
-  "preparedCount": 10
+  "preparedCount": 15,
+  "thirdFiveEvidence": [
+    {
+      "slug": "waskom",
+      "campusId": "484467005087",
+      "county": "harrison",
+      "address": "980 School Ave, Waskom, TX 75692",
+      "mascot": "Wildcats",
+      "identitySource": "https://www.waskomisd.net/57647_4",
+      "watch": "https://www.waskomisd.net/waskom-isd-composite-football-sched",
+      "countySource": "https://services1.arcgis.com/Ua5sjt3LWTPigjyD/ArcGIS/rest/services/Public_School_Locations_Current/FeatureServer/0/query?where=NCESSCH%3D%27484467005087%27&outFields=*&outSR=4326&f=json"
+    },
+    {
+      "slug": "water-valley",
+      "campusId": "484471005090",
+      "county": "tom-green",
+      "address": "17886 Wildcat Dr, Water Valley, TX 76958",
+      "mascot": "Wildcats",
+      "identitySource": "https://www.wvisd.net/article/2600209",
+      "watch": "https://www.wvisd.net/athletics",
+      "countySource": "https://services1.arcgis.com/Ua5sjt3LWTPigjyD/ArcGIS/rest/services/Public_School_Locations_Current/FeatureServer/0/query?where=NCESSCH%3D%27484471005090%27&outFields=*&outSR=4326&f=json"
+    },
+    {
+      "slug": "waxahachie",
+      "campusId": "484473005095",
+      "county": "ellis",
+      "address": "3001 US Hwy 287 Bypass, Waxahachie, TX 75167",
+      "mascot": "Indians",
+      "identitySource": "https://www.hachiesports.org/branding",
+      "watch": "https://www.hachiesports.org/sport/football/boys/?tab=schedules",
+      "countySource": "https://services1.arcgis.com/Ua5sjt3LWTPigjyD/ArcGIS/rest/services/Public_School_Locations_Current/FeatureServer/0/query?where=NCESSCH%3D%27484473005095%27&outFields=*&outSR=4326&f=json"
+    },
+    {
+      "slug": "waxahachie-life",
+      "campusId": "480005513098",
+      "county": "ellis",
+      "address": "170 W Butcher Rd, Waxahachie, TX 75165",
+      "mascot": "Mustangs",
+      "identitySource": "https://lifeschool.net/life-school-news/mustangs-on-the-rise-life-waxahachie-football-builds-a-turnaround-worth-celebrating-builtdifferent",
+      "watch": "https://lifeschool.net/athletics/life-school-athletics",
+      "countySource": "https://services1.arcgis.com/Ua5sjt3LWTPigjyD/ArcGIS/rest/services/Public_School_Locations_Current/FeatureServer/0/query?where=NCESSCH%3D%27480005513098%27&outFields=*&outSR=4326&f=json"
+    },
+    {
+      "slug": "weatherford",
+      "campusId": "484480005100",
+      "county": "parker",
+      "address": "2121 Bethel Rd, Weatherford, TX 76086",
+      "mascot": "Kangaroos",
+      "identitySource": "https://www.weatherfordisd.com/apps/pages/index.jsp?pREC_ID=923739&type=d&uREC_ID=423370",
+      "watch": "https://www.weatherfordisdkangaroos.com/sport/football/boys/?tab=schedule",
+      "countySource": "https://services1.arcgis.com/Ua5sjt3LWTPigjyD/ArcGIS/rest/services/Public_School_Locations_Current/FeatureServer/0/query?where=NCESSCH%3D%27484480005100%27&outFields=*&outSR=4326&f=json"
+    }
+  ]
 }
