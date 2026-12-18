@@ -1,0 +1,35 @@
+{
+  "status": "SOURCE_PREP_ONLY",
+  "records": [
+    {
+      "slug": "olney",
+      "mascot": "Cubs",
+      "identitySource": "https://www.olneyisd.net/58812_3",
+      "watch": "https://www.olneyisd.net/page/page_calendar?accessibility=enabled&calID=128888"
+    },
+    {
+      "slug": "olton",
+      "mascot": "Mustangs",
+      "identitySource": "https://www.oltonisd.net/vimages/shared/vnews/stories/509486ebcb227/2025-2026%20Olton%20ISD%20Cheerleader_Mascot%20Handbook%20%281%29.pdf#page=1",
+      "watch": "https://www.oltonisd.net/vnews/display.v/ART/5c48e4cc025b9"
+    },
+    {
+      "slug": "omaha-pewitt",
+      "mascot": "Brahmas",
+      "identitySource": "https://www.pewittcisd.net/65847_3",
+      "watch": "https://www.pewittcisd.net/65847_3"
+    },
+    {
+      "slug": "orange-grove",
+      "mascot": "Bulldogs",
+      "identitySource": "https://hs.ogisd.net/apps/pages/index.jsp?pREC_ID=325711&type=d&uREC_ID=159248",
+      "watch": "https://hs.ogisd.net/apps/events/"
+    },
+    {
+      "slug": "orange-little-cypress-mauriceville",
+      "mascot": "Bears",
+      "identitySource": "https://lcmhs.lcmcisd.org/season-review-2024",
+      "watch": "https://lcmhs.lcmcisd.org/football"
+    }
+  ]
+}
