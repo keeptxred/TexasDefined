@@ -12,7 +12,7 @@ export const BATCH049_AUTHORITY_FIFTH_FIVE = {
       "The Tigers here are distinct from Euless Trinity’s Trojans and the charter-school Tigers of Trinity Leadership Cedar Hill. Trinity ISD identifies Tucker the Tiger with its school district and uses a different tiger name for its middle school. Look at the full campus name to interpret a school or athletics listing.",
       "The September 4, 2026 district calendar listed the Tigers’ varsity game away at Groveton Junior-Senior High School. That was a specific calendar venue, not a second Trinity campus. A calendar row gives the planned fixture; use a school result source rather than a ticket or announcement to determine the outcome.",
       "Trinity’s school calendar listed Diboll on October 23 as a home varsity district game and Pink Out. The same district calendar also shows younger teams using a nearby or shared facility. A listing for TMS football cannot establish a varsity result even when opponent and street name look familiar.",
-      "The current UIL football alignment places the Tigers in 3A Division I District 9. Use the high-school Athletics page and choose Varsity Football, then check the event itself for match-day changes. A confirmed date on the school schedule is useful only with the school, level and opponent that source actually names."
+      "The current UIL football alignment places the Tigers in 3A Division I District 9. Use the high-school Athletics page and choose Varsity Football, then check the event itself for match-day changes. A confirmed date on the school schedule is useful only with the school, level and opponent that source actually names. Use Trinity ISD Tigers rather than another Trinity program from Euless or Cedar Hill. The specific game entry must still match the varsity opponent and date."
     ],
     "faq": [
       {
@@ -97,7 +97,7 @@ export const BATCH049_AUTHORITY_FIFTH_FIVE = {
       "The Cedar Hill Tigers are not Cedar Hill High School’s Longhorns, and not Trinity ISD’s Tigers in Trinity. The district’s Cedar Hill transportation page directly uses the Tiger name. The varsity video provider still displays an older Trinity Christian label in places; the actual team title and broadcast identify Cedar Hill.",
       "The current UIL 3A Division II District 6 football list specifically names Trinity Leadership Cedar Hill. The school’s own athletics page identifies eleven-man UIL football. This is not a private-league placement carried forward from an old school name, nor is it a claim that every charter-network campus has a separate varsity team.",
       "The program’s varsity Hudl account identifies the September 4, 2026 Life Oak Cliff fixture and the October 16 Inspired Vision recap. The school-origin broadcast for the latter shows Cedar Hill winning 44–6. Its player timestamp crosses into October 17 in UTC, so keep the October 16 local archive date.",
-      "Start at the school’s athletics schedule page and choose the Cedar Hill team or ticket link rather than the one for Arlington. Check the dated matchup if traveling. The school’s permanent Cedar Hill address and its ticket vendor’s entries for other sports do not establish the location of a future football game."
+      "Start at the school’s athletics schedule page and choose the Cedar Hill team or ticket link rather than the one for Arlington. Check the dated matchup if traveling. The school’s permanent Cedar Hill address and its ticket vendor’s entries for other sports do not establish the location of a future football game. Treat the Cedar Hill campus and its active varsity schedule as verified facts while leaving its precise federal or state school ID unset. The Arlington listing does not identify this school."
     ],
     "faq": [
       {
@@ -157,7 +157,6 @@ export const BATCH049_AUTHORITY_FIFTH_FIVE = {
       "https://fan.hudl.com/usa/tx/cedar-hill/organization/13277/trinity-christian-high-school/team/29883/boys-varsity-football",
       "https://fan.hudl.com/usa/tx/dallas/organization/46141/inspired-vision-acad-high-school/watch?b=QnJvYWRjYXN0NDE1MDA4NA%3D%3D",
       "https://realignment.uiltexas.org/alignments/2026/3AD2FB2026.pdf",
-      "https://fan.hudl.com/usa/tx/cedar-hill/organization/13277/trinity-christian-high-school/team/29883/boys-varsity-football",
       "https://www.trinityleadership.net/athletics/schedules-information/cedar-hill-tickets"
     ],
     "association": "UIL",
@@ -184,7 +183,7 @@ export const BATCH049_AUTHORITY_FIFTH_FIVE = {
       "The UIL championship archive records Troup’s 28–7 victory over Vega in the 1973–74 final, under the Class 1A label used in that record. The modern football placement is 3A Division II District 10 for 2026–28. Do not paste a historical class or a different sports alignment into current football standings.",
       "New Diana’s high-school football account has an October 23, 2026 varsity recap against Troup. The team’s highlights list identifies the game and date without a final score in the recap listing. The UIL bi-district media sheet also names Troup against De Kalb, which belongs to a separately dated postseason listing.",
       "The school’s older Bi-District Champs post mentions Hooks on Friday, November 21, at Rains High School. That archive is not a 2026 update. Use the year, school and opponent together when comparing postseason posts so a historical neutral site or a round label does not leak into a different game.",
-      "Troup High School Athletics publishes football stadium guidelines and a fan-expectations link. Use those for an event at the school’s venue only after identifying the fixture; a generic Meet the Tigers post at Tiger Stadium is not a varsity game. Confirm the latest announced site separately when the Tigers are traveling."
+      "Troup High School Athletics publishes football stadium guidelines and a fan-expectations link. Use those for an event at the school’s venue only after identifying the fixture; a generic Meet the Tigers post at Tiger Stadium is not a varsity game. Confirm the latest announced site separately when the Tigers are traveling. Keep any archived Troup result tied to its date. A newer Meet the Tigers item at the stadium is not itself a varsity football game."
     ],
     "faq": [
       {
@@ -271,7 +270,7 @@ export const BATCH049_AUTHORITY_FIFTH_FIVE = {
       "The school publishes the revised 2026 schedule with separate varsity, junior-varsity, and middle-school tables. The opening Jarrell and Chilton events are labeled scrimmages. A September 18 varsity bye has no opponent, and neither the bye nor the preseason events belongs in regular-season standings.",
       "On the revised varsity table Troy posted Caldwell at home for October 2 homecoming. The October 1 junior-varsity Caldwell listing was away, while a middle-school entry was at Troy. Students and visitors need the table heading as well as the opponent to avoid navigating to the wrong location.",
       "Troy posted Franklin at home for November 6 on the varsity line and marked the night for seniors; the JV fixture was November 5 at Franklin and middle-school games were in Troy. Those entries are schedule facts, not a final score. Use a completed game report from the school’s watch when one is provided.",
-      "The 2026–28 UIL sheet puts the Trojans in 3A Division I District 12. Troy High separates its own football schedule from Raymond Mays Middle School and links its audio providers. Use the school’s latest revision over a preseason copy when an opponent, label or kickoff differs."
+      "The 2026–28 UIL sheet puts the Trojans in 3A Division I District 12. Troy High separates its own football schedule from Raymond Mays Middle School and links its audio providers. Use the school’s latest revision over a preseason copy when an opponent, label or kickoff differs. Use the latest varsity Trojans revision rather than a Raymond Mays Middle School schedule. Check the event-specific listing for a changed kickoff or host."
     ],
     "faq": [
       {
@@ -355,7 +354,7 @@ export const BATCH049_AUTHORITY_FIFTH_FIVE = {
       "The active UIL alignment puts Tulia in 2A Division I District 2 with Farwell, Floydada, Hale Center and Olton. In the previous 2024–26 football cycle the UIL grouped it in 3A Division II District 1. The updated class changes the correct standings filter even though the campus and nickname are unchanged.",
       "UIL’s November 20, 2026 area-round media list names Ballinger against Tulia. The line is a broadcast arrangement rather than a completed score report and does not specify a spectator gate or an actual stadium address. Look for an additional school notice if attending or a verified results table if reporting.",
       "Tulia’s all-sports schedule can keep earlier entries and list football, JV and junior high on the same page. A repeated opponent and 0–0 placeholder do not establish the current varsity schedule or a played tie. Match the event year and the varsity level before carrying a score or opponent into a report.",
-      "Start with Tulia ISD Athletics and select Hornet Football or the athletic calendar. For a school trip, confirm the venue and kickoff with the specific event source, especially during playoff weeks. The federal Hornet Place address identifies the school campus but should not be used as blanket venue guidance."
+      "Start with Tulia ISD Athletics and select Hornet Football or the athletic calendar. For a school trip, confirm the venue and kickoff with the specific event source, especially during playoff weeks. The federal Hornet Place address identifies the school campus but should not be used as blanket venue guidance. Keep the current UIL alignment and the Hornets’ dated schedule in separate notes. The newest host notice remains the source for a playoff venue."
     ],
     "faq": [
       {
