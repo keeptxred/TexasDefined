@@ -1,0 +1,141 @@
+name: Football Batch034 24-school live Chrome evidence (no graduation)
+on:
+  workflow_run:
+    workflows: ['Deploy TexasDefined production']
+    types: [completed]
+    branches: [main]
+permissions:
+  contents: read
+  deployments: read
+  actions: read
+jobs:
+  chrome:
+    if: ${{ github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.head_repository.full_name == github.repository }}
+    concurrency:
+      group: texasdefined-b034-production-acceptance
+      cancel-in-progress: false
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Require 24 authored Batch034 guides without premature registry promotion
+        id: batch_scope
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --experimental-strip-types --input-type=module <<'NODE'
+          import assert from 'node:assert/strict';
+          import {readFileSync,appendFileSync} from 'node:fs';
+          const reg=JSON.parse(readFileSync('docs/football-authority/REGISTRY.json','utf8'));
+          const active=value=>appendFileSync(process.env.GITHUB_OUTPUT,'active='+value+String.fromCharCode(10));
+          if(reg.batch.number!==33||reg.batch.state!=='BATCH_034_OWNER_EXCEPTION_PENDING_PRODUCTION_PROOF'){
+            active(false);
+            console.log('Not a pending Batch034 source deployment; no evidence produced.');
+          }else{
+            const {batch034PreAssignmentView}=await import('./scripts/ci/football-b034-intake.mjs');
+            assert.notEqual(batch034PreAssignmentView(reg),reg,'Exact protected B034 pending roster required');
+            active(true);
+          }
+          NODE
+      - name: Resolve exact live Worker to verified GitHub source SHA
+        if: steps.batch_scope.outputs.active == 'true'
+        id: release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TRIGGER_DEPLOY_SHA: ${{ github.event.workflow_run.head_sha }}
+          TRIGGER_DEPLOY_RUN: ${{ github.event.workflow_run.id }}
+          TRIGGER_DEPLOY_ATTEMPT: ${{ github.event.workflow_run.run_attempt }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$TRIGGER_DEPLOY_SHA" =~ ^[a-f0-9]{40}$ ]]
+          [[ "$TRIGGER_DEPLOY_RUN" =~ ^[1-9][0-9]*$ ]]
+          [[ "$TRIGGER_DEPLOY_ATTEMPT" =~ ^[1-9][0-9]*$ ]]
+          for attempt in 1 2 3 4 5; do
+            node scripts/ci/pin-football-b010-production-release.mjs
+            if grep -q '^ready=true$' "$GITHUB_OUTPUT"; then
+              resolved_sha=$(sed -n 's/^sha=//p' "$GITHUB_OUTPUT" | tail -n 1)
+              ledger_id=$(sed -n 's/^ledger_id=//p' "$GITHUB_OUTPUT" | tail -n 1)
+              if [ "$resolved_sha" != "$TRIGGER_DEPLOY_SHA" ] || ! [[ "$ledger_id" =~ ^[1-9][0-9]*$ ]]; then
+                echo '::error::Current verified Worker is not attributable to this triggering deployment. Do not certify a stale publication.'
+                exit 1
+              fi
+              worker=$(sed -n 's/^worker=//p' "$GITHUB_OUTPUT" | tail -n 1)
+              gh api "repos/$GITHUB_REPOSITORY/actions/runs/$TRIGGER_DEPLOY_RUN" | jq -e --arg sha "$resolved_sha" --arg attempt "$TRIGGER_DEPLOY_ATTEMPT" '
+                .name == "Deploy TexasDefined production" and .head_branch == "main" and .head_sha == $sha and
+                (.run_attempt|tostring) == $attempt and .status == "completed" and .conclusion == "success"
+              ' >/dev/null
+              gh api "repos/$GITHUB_REPOSITORY/deployments?environment=texasdefined-verified-worker&task=verified-worker-ledger&sha=$resolved_sha&per_page=100" | jq -e --arg id "$ledger_id" --arg sha "$resolved_sha" --arg worker "$worker" --arg run "$TRIGGER_DEPLOY_RUN" --arg attempt "$TRIGGER_DEPLOY_ATTEMPT" '
+                map(select((.payload | if type == "string" then fromjson else . end) |
+                  (.source_run_id|tostring)==$run and (.source_run_attempt|tostring)==$attempt)) |
+                length == 1 and (.[0] | (.id|tostring)==$id and .sha==$sha and .environment=="texasdefined-verified-worker" and .task=="verified-worker-ledger" and
+                ((.payload | if type == "string" then fromjson else . end) | .commit_sha==$sha and .worker_version==$worker))
+              ' >/dev/null
+              gh api "repos/$GITHUB_REPOSITORY/deployments/$ledger_id/statuses?per_page=1" | jq -e '
+                .[0] | .state=="success" and .environment=="texasdefined-verified-worker" and
+                .description=="Complete TexasDefined production verification passed" and
+                .environment_url=="https://texasdefined-site.freddy-coppola.workers.dev"
+              ' >/dev/null
+              exit 0
+            fi
+            if [ "$attempt" -lt 5 ]; then sleep 30; fi
+          done
+          echo '::error::No exact verified Worker ledger appeared within bounded retries.'
+          exit 1
+      - name: Check out exact published source
+        if: steps.batch_scope.outputs.active == 'true' && steps.release.outputs.ready == 'true'
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ steps.release.outputs.sha }}
+          persist-credentials: false
+      - name: Exercise the exact Chrome startup path offline before installing Chrome
+        if: steps.batch_scope.outputs.active == 'true' && steps.release.outputs.ready == 'true'
+        run: node --experimental-strip-types scripts/ci/verify-football-b034-production.mjs --check-bootstrap
+      - name: Install isolated real Chrome driver
+        if: steps.batch_scope.outputs.active == 'true' && steps.release.outputs.ready == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          CHROME_BIN="$(command -v google-chrome || command -v chromium || command -v chromium-browser)"
+          test -n "$CHROME_BIN"
+          echo "CHROME_BIN=$CHROME_BIN" >> "$GITHUB_ENV"
+          npm install --prefix /tmp/td-b034-chrome --no-save --no-package-lock --ignore-scripts playwright-core@1.56.1
+      - name: Verify all Batch034 schools and counties in real Chrome
+        if: steps.batch_scope.outputs.active == 'true' && steps.release.outputs.ready == 'true'
+        env:
+          FOOTBALL_CHROME_SOURCE_SHA: ${{ steps.release.outputs.sha }}
+          FOOTBALL_EXPECTED_WORKER_VERSION: ${{ steps.release.outputs.worker }}
+          FOOTBALL_TRIGGER_DEPLOY_SHA: ${{ github.event.workflow_run.head_sha }}
+          FOOTBALL_TRIGGER_DEPLOY_RUN: ${{ github.event.workflow_run.id }}
+          FOOTBALL_TRIGGER_DEPLOY_ATTEMPT: ${{ github.event.workflow_run.run_attempt }}
+          FOOTBALL_VERIFIED_WORKER_LEDGER: ${{ steps.release.outputs.ledger_id }}
+        run: |
+          node --check scripts/ci/verify-football-b034-production.mjs
+          node --experimental-strip-types scripts/ci/verify-football-b034-production.mjs
+      - name: Upload compact Batch034 machine evidence
+        id: original_evidence
+        if: success() && steps.batch_scope.outputs.active == 'true' && steps.release.outputs.ready == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: football-b034-24-school-live-chrome-evidence
+          path: |
+            artifacts/b034-chrome-report.json
+            artifacts/b034-chrome-screenshots/*.png
+          retention-days: 7
+          if-no-files-found: error
+      - name: Record original evidence artifact identity
+        if: success() && steps.original_evidence.outcome == 'success'
+        env:
+          ARTIFACT_ID: ${{ steps.original_evidence.outputs.artifact-id }}
+          ARTIFACT_DIGEST: ${{ steps.original_evidence.outputs.artifact-digest }}
+        run: |
+          set -euo pipefail
+          [[ "$ARTIFACT_ID" =~ ^[1-9][0-9]*$ ]]
+          [[ "$ARTIFACT_DIGEST" =~ ^(sha256:)?[a-f0-9]{64}$ ]]
+          printf 'Original GitHub artifact ID: %s\nArchive SHA-256: %s\n' "$ARTIFACT_ID" "$ARTIFACT_DIGEST" >> "$GITHUB_STEP_SUMMARY"
