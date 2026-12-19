@@ -33,7 +33,7 @@ function variantAppearance(variant: ProductVariant) {
   const sizeIndex = segments.findIndex((part) => apparelSizeRank(part) !== null);
   return {
     rank: sizeIndex < 0 ? null : apparelSizeRank(segments[sizeIndex]),
-    color: (variant.color?.trim() || segments.filter((_, index) => index !== sizeIndex).join(" / ")).trim(),
+    color: (segments.filter((_, index) => index !== sizeIndex).join(" / ").trim() || variant.color?.trim() || "").trim(),
   };
 }
 

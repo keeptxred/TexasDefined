@@ -2471,7 +2471,7 @@ export const LAKE_AUTHORITY_RESEARCH_WAVE1: Record<string, LakeAuthorityResearch
     "regulations": [
       {
         "label": "Alan Henry special bass rules",
-        "text": "TPWD's Alan Henry waterbody regulations identify local bass-size restrictions rather than allowing an angler to assume the statewide 14-inch largemouth minimum. Check the actual current reservoir schedule before harvesting largemouth or the stocked Alabama bass population (distinct from spotted bass in the TPWD fisheries survey); fish identification changes which limits apply.",
+        "text": "Checked December 18, 2026: TPWD lists a daily limit of five black bass total across species at Alan Henry Reservoir. Largemouth bass have no minimum length, but only two under 18 inches may be kept per day. Alabama, Guadalupe and spotted bass have no minimum length. Smallmouth bass, if present, have a 14-inch minimum. Check the linked TPWD rules before keeping fish; consumption advice is separate.",
         "sourceUrl": "https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=0006"
       },
       {
@@ -2482,8 +2482,8 @@ export const LAKE_AUTHORITY_RESEARCH_WAVE1: Record<string, LakeAuthorityResearch
     ],
     "nearby": [
       {
-        "label": "Sam Wahl fishing pier and steep-bank lookout",
-        "description": "TPWD documents an improved fishing pier and boat dock at Sam Wahl Recreation Area, the lake's only public access site. The shoreline is unusually steep and restrooms lie a long uphill walk from the pier; this is specific practical visitor information for bank anglers.",
+        "label": "Sam Wahl fishing pier, visitor permits and steep-bank lookout",
+        "description": "TPWD documents an improved fishing pier and boat dock at Sam Wahl Recreation Area, the lake's only public access site. The shoreline is unusually steep and restrooms lie a long uphill walk from the pier; the City of Lubbock requires stopping at the permit office for staff service or its self-serve kiosk before using the recreation area.",
         "href": "https://tpwd.texas.gov/fishboat/fish/recreational/lakes/alan_henry/access.phtml",
         "external": true
       },
@@ -2496,6 +2496,7 @@ export const LAKE_AUTHORITY_RESEARCH_WAVE1: Record<string, LakeAuthorityResearch
     ],
     "reviewedAt": "2026-10-31",
     "sourceUrls": [
+      "https://www.mylubbock.us/350/Lake-Alan-Henry",
       "https://tpwd.texas.gov/fishboat/fish/recreational/lakes/alan_henry/access.phtml",
       "https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=0006",
       "https://tpwd.texas.gov/fishboat/fish/recreational/lakes/alan_henry/"
@@ -3819,7 +3820,7 @@ export const LAKE_AUTHORITY_RESEARCH_WAVE1: Record<string, LakeAuthorityResearch
       {
         "name": "Cagle Recreation Area — US Forest Service full-service RV campsite loops",
         "type": "USFS Lake Conroe electric/full-service RV campground",
-        "summary": "The US Forest Service's Recreation.gov Cagle campground profile confirms full-service RV hookups in two separate loops, with flush restrooms, hot showers, a two-lane concrete launch and adjacent hiking trails along Lake Conroe. It is reached from FM 1375 west of Interstate 45 near New Waverly; reserve a specific electric site and check the actual facility status.",
+        "summary": "The US Forest Service's Recreation.gov Cagle campground profile confirms full-service RV hookups in two separate loops, with flush restrooms, hot showers, a two-lane concrete launch and adjacent hiking trails along Lake Conroe. It is reached from FM 1375 west of Interstate 45 near New Waverly; check the official campground listing for your dates. If it does not let you book, confirm the reservation process and facility status with the Forest Service.",
         "href": "https://www.recreation.gov/camping/campgrounds/234004"
       },
       {

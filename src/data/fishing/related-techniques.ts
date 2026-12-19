@@ -39,6 +39,7 @@ export const relatedFishingTechniques: Record<PublishedFishingTechniqueSlug, Rel
     { slug: "trolling", label: "Trolling", reason: "Cover water when schools are roaming rather than fixed to one brush pile or bridge target." }
   ],
   "live-bait": [
+    { slug: "cut-bait", label: "Cut Bait", reason: "When targeting blue catfish in a channel or current seam, try a legal cut bait if scent matters more than live movement." },
     { slug: "trolling", label: "Trolling", reason: "Move through open water when fish and forage are spread across a broad zone." },
     { slug: "vertical-jigging", label: "Vertical Jigging", reason: "Stay directly over marked fish when precision matters more than coverage." },
     { slug: "jigs-and-minnows", label: "Jigs and Minnows", reason: "A crappie-focused alternative for brush, timber, bridges and suspended fish." }

@@ -150,11 +150,11 @@ export async function searchTaxingUnitsServer(query: string, year: number, limit
  * This is comparative context only: district boundaries are not inferred from
  * county association, and a person's parcel never inherits every district.
  */
-export async function getSchoolDistrictPeerRatesServer(countySlug: string, year: number, currentSlug: string, currentRate: number) {
+export async function getSchoolDistrictPeerRatesServer(countySlug: string, year: number, currentSlug: string, currentRate: number, timeoutMs?: number) {
   if (!/^[a-z0-9-]+$/.test(countySlug) || !Number.isInteger(year) || year < 2021 || year > 2100
     || !Number.isFinite(currentRate) || currentRate < 0) return [];
-  const rows = await cachedPublishedTax(`isd-peers:${countySlug}:${year}`, async () => {
-    const { data, error } = await db
+  const rows = await cachedPublishedTax(`isd-peers:${countySlug}:${year}${timeoutMs === undefined ? '' : ':bounded-page'}`, async () => {
+    let query = db
       .from('texas_property_tax_rates')
       .select('*')
       .eq('type', 'school-district')
@@ -162,6 +162,8 @@ export async function getSchoolDistrictPeerRatesServer(countySlug: string, year:
       .contains('county_slugs', [countySlug])
       .order('name', { ascending: true })
       .limit(200);
+    if (timeoutMs !== undefined) query = query.abortSignal(AbortSignal.timeout(timeoutMs));
+    const { data, error } = await query;
     if (error) throw error;
     return ((data ?? []) as TaxRateRow[]).map(mapTaxRateRow)
       .filter((entry) => !entry.rateUnavailable && !entry.variableRate && entry.sourceStatus === 'reported-final' && entry.totalRate != null);
@@ -171,14 +173,16 @@ export async function getSchoolDistrictPeerRatesServer(countySlug: string, year:
     .slice(0, 5);
 }
 
-export async function getTaxingUnitRateHistoryServer(slug: string, type?: TexasTaxingUnitType): Promise<TexasTaxRateRecord[]> {
-  return cachedPublishedTax(`unit-tax-history:${type ?? 'auto'}:${slug}`, async () => {
+export async function getTaxingUnitRateHistoryServer(slug: string, type?: TexasTaxingUnitType, timeoutMs?: number): Promise<TexasTaxRateRecord[]> {
+  return cachedPublishedTax(`unit-tax-history:${type ?? 'auto'}:${slug}${timeoutMs === undefined ? '' : ':bounded-page'}`, async () => {
+  const signal = timeoutMs === undefined ? undefined : AbortSignal.timeout(timeoutMs);
   let query = db
     .from('texas_property_tax_rates')
     .select('*')
     .eq('slug', slug)
     .order('year', { ascending: true });
   if (type) query = query.eq('type', type);
+  if (signal) query = query.abortSignal(signal);
   const { data, error } = await query;
   if (error) throw error;
   let records = ((data ?? []) as TaxRateRow[]).map(mapTaxRateRow);
@@ -198,11 +202,13 @@ export async function getTaxingUnitRateHistoryServer(slug: string, type?: TexasT
   // Local supplements are only joined to detailed taxing-unit history pages.
   // County rollups, statewide insights, and parcel calculators continue to
   // consume original Comptroller records without an implicit override.
-  const { data: localRows, error: localError } = await db
+  let localQuery = db
     .from('texas_tax_local_verified_rates')
     .select('tax_year,unit_type,slug,official_unit_id,total_rate,maintenance_operations_rate,debt_service_rate,source_url,component_source_url,source_agency,verified_on,evidence_note')
     .eq('slug', slug)
     .eq('status', 'verified');
+  if (signal) localQuery = localQuery.abortSignal(signal);
+  const { data: localRows, error: localError } = await localQuery;
   if (localError) throw localError;
   for (const record of records) {
     const local = (localRows ?? []).find((row: any) =>

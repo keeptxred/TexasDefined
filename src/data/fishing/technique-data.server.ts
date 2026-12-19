@@ -58,11 +58,16 @@ function buildFishingTechniqueDirectoryHead(entries: DirectoryHeadEntry[]) {
 
 function buildFishingTechniqueProfileHead(entry: ProfileHeadEntry) {
   const { technique, canonicalPath, featuredProfiles, featuredSources, species } = entry;
-  const description = technique.slug === "trolling"
+  const techniqueDescription = {
+    "vertical-jigging": "Learn how to fish slabs or spoons vertically near the bottom, with a TPWD Lake Tawakoni example and setup tips for Texas lakes.",
+    "soft-plastics": "Choose a rig and weight for Texas bass: fish Rayburn vegetation and brush, or use a lighter soft-plastic presentation in Canyon Lake’s clear water.",
+    "crankbaits": "Match crankbait running depth to the water: work rock at Lake Texoma, then compare Canyon Lake points and timber before choosing your retrieve.",
+    "spinnerbaits": "Choose blade flash, vibration and retrieve speed for Texas bass. Compare Lake Fork’s spring shoreline with wind and vegetation at Sam Rayburn.",
+    "topwater": "Choose a walking bait, popper or frog by cover and surface activity. Compare Canyon Lake’s rocky points with Sam Rayburn vegetation.",
+  } as Record<string, string>;
+  const description = techniqueDescription[technique.slug] ?? (technique.slug === "trolling"
     ? "How to troll for fish in Texas lakes: boat routes, running depth, safe passes, seasonal choices and water-specific species guidance."
-    : technique.slug === "vertical-jigging"
-    ? "Learn how to fish slabs or spoons vertically near the bottom, with a TPWD Lake Tawakoni example and setup tips for Texas lakes."
-    : `How to fish ${technique.name.toLowerCase()} in Texas: practical setup, where and when to use it, seasonal guidance, and source-backed lake and species applications.`;
+    : `How to fish ${technique.name.toLowerCase()} in Texas: practical setup, where and when to use it, seasonal guidance, and source-backed lake and species applications.`);
   const images = fishingTechniqueImages[technique.slug];
   const imageReady = isFishingTechniqueHeroReady(technique.slug);
   const authority = fishingTechniqueAuthorityContent[technique.slug as keyof typeof fishingTechniqueAuthorityContent];
