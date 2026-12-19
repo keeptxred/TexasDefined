@@ -9,7 +9,7 @@ const publicTargets = [
   ['github','api.github.com','https://api.github.com/repos/keeptxred/TexasDefined'],
 ];
 const proxyKeys=['HTTP_PROXY','HTTPS_PROXY','ALL_PROXY','NO_PROXY','http_proxy','https_proxy','all_proxy','no_proxy'];
-const dnsCodes = new Set(['ENODATA','ENOTFOUND','ETIMEOUT','ESERVFAIL','EREFUSED','ECANCELLED','EAI_AGAIN']);
+const dnsCodes = new Set(['ENODATA','ENOTFOUND','ETIMEOUT','ESERVFAIL','EREFUSED','ECANCELLED','EAI_AGAIN','ECONNREFUSED','ENETUNREACH','EHOSTUNREACH']);
 const curlClasses = new Map([[5,'proxy-dns'],[6,'dns'],[7,'connect'],[28,'timeout'],[35,'tls'],[52,'empty-response'],[55,'send'],[56,'receive'],[60,'tls']]);
 export async function diagnose({env=process.env, resolver=new Resolver({timeout:1500,tries:1}), curl=execCurl}={}) {
   const dns = async (host,family) => {
