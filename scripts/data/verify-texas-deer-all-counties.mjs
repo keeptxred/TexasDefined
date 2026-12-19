@@ -9,6 +9,38 @@ import {execFile} from 'node:child_process';
 import {promisify} from 'node:util';
 const execFileAsync=promisify(execFile);
 
+const nodeTransportCodes = Object.freeze({
+  ENOTFOUND:'dns', EAI_AGAIN:'dns', ECONNREFUSED:'connect', ENETUNREACH:'network', EHOSTUNREACH:'network',
+  ECONNRESET:'connection', EPIPE:'connection', ETIMEDOUT:'timeout', UND_ERR_CONNECT_TIMEOUT:'timeout',
+  UND_ERR_HEADERS_TIMEOUT:'timeout', UND_ERR_BODY_TIMEOUT:'timeout', UND_ERR_SOCKET:'connection',
+  CERT_HAS_EXPIRED:'tls', DEPTH_ZERO_SELF_SIGNED_CERT:'tls', ERR_TLS_CERT_ALTNAME_INVALID:'tls',
+  UNABLE_TO_VERIFY_LEAF_SIGNATURE:'tls'
+});
+function nodeFailureCode(error) {
+  const pending=[error], seen=new Set(), matches=new Set();
+  for(let examined=0;examined<12&&pending.length;examined++){
+    const item=pending.shift();
+    if(!item||typeof item!=='object'||seen.has(item))continue;
+    seen.add(item);
+    if(Object.hasOwn(nodeTransportCodes,item.code))matches.add(nodeTransportCodes[item.code]+':'+item.code);
+    if(item.name==='TimeoutError')matches.add('timeout:TimeoutError');
+    if(item.cause)pending.push(item.cause);
+    if(Array.isArray(item.errors))pending.push(...item.errors.slice(0,4));
+  }
+  return matches.size?[...matches].sort().join(','):'unclassified';
+}
+const curlCategories=Object.freeze({5:'proxy-dns',6:'dns',7:'connect',22:'http',28:'timeout',35:'tls',51:'tls',56:'receive',60:'tls',77:'tls',83:'tls',90:'tls'});
+function curlFailureCode(error) {
+  const code=error?.code;
+  if(error?.killed===true)return 'timeout:terminated';
+  if(!Number.isInteger(code)||code<1||code>125)return 'verification-or-process:unclassified';
+  return (curlCategories[code]??'process')+':'+code;
+}
+function countyTransportFailure(countyName,nodeError,curlError){
+  return countyName+': Node '+nodeFailureCode(nodeError)+'; curl '+curlFailureCode(curlError);
+}
+
+
 const countySource=fs.readFileSync('src/data/texas-places.ts','utf8');
 const names=countySource.match(/const COUNTY_NAMES = \x60([^\x60]+)\x60\.split\('\|'\);/)?.[1]?.split('|');
 if (!names || names.length !== 254 || new Set(names).size !== 254) {
@@ -64,7 +96,18 @@ if(process.argv.includes('--self-test')){
   assert.throws(()=>checkCountyContent({name:'Tarrant'},fixture('Tarrant','Mule Deer')));
   assert.throws(()=>checkCountyContent({name:'Tarrant'},fixture('Wrong County','White-tailed Deer')));
   assert.throws(()=>checkCountyContent({name:'El Paso'},fixture('Wrong County','Mule Deer')));
-  console.log('TPWD deer 254-county/11-batch coverage and official route contracts passed.');
+  const privateWitness='curl --header secret-token https://example.test/private?token=abc';
+  const nodeFailure=new TypeError(privateWitness,{cause:{errors:[{code:'ECONNREFUSED',message:privateWitness},{code:'https://example.test/private'}]}});
+  assert.equal(countyTransportFailure('Fixture',nodeFailure,{code:7,stderr:privateWitness,cmd:privateWitness}),'Fixture: Node connect:ECONNREFUSED; curl connect:7');
+  assert.equal(curlFailureCode({code:22,stderr:privateWitness}),'http:22');
+  assert.equal(curlFailureCode({code:60,stderr:privateWitness}),'tls:60');
+  assert.equal(curlFailureCode({code:28,stderr:privateWitness}),'timeout:28');
+  assert.equal(curlFailureCode({code:'7',message:privateWitness}),'verification-or-process:unclassified');
+  assert.equal(curlFailureCode({killed:true,message:privateWitness}),'timeout:terminated');
+  assert.equal(nodeFailureCode({cause:{code:'constructor',message:privateWitness}}),'unclassified');
+  const staleFallback=new Error('TPWD county identity or season mismatch; '+privateWitness);
+  assert.equal(countyTransportFailure('Fixture',nodeFailure,staleFallback),'Fixture: Node connect:ECONNREFUSED; curl verification-or-process:unclassified');
+  console.log('TPWD deer 254-county/11-batch coverage, official route contracts and sanitized transport diagnostics passed.');
   process.exit(0);
 }
 const now=new Date();
@@ -103,7 +146,7 @@ async function validateCounty(county){
       const verdict=checkCountyContent(county,stdout.slice(0,m.index));
       console.log('TPWD independent transport verified: '+county.name);
       return verdict;
-    }catch(fallback){throw new Error(county.name+': Node '+String(error).slice(0,80)+'; curl '+String(fallback).slice(0,120));}
+    }catch(fallback){throw new Error(countyTransportFailure(county.name,error,fallback));}
   }
   throw new Error(county.name+': '+String(error).slice(0,200));
 }
