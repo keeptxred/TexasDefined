@@ -61,6 +61,7 @@ export const mitchellCountyColoradoCityProfileArticle: Article = {
     { label: "Texas A&M AgriLife Extension — Colorado City’s 1877 Ranger camp and nickname", url: "https://agrilifeextension.tamu.edu/counties/mitchell-county/" },
     { label: "Texas Historical Commission — Texas & Pacific depot sites and first train", url: "https://atlas.thc.texas.gov/Details/5335004943" },
     { label: "Texas Historical Commission — Texas & Pacific Railway cattle and freight marker", url: "https://atlas.thc.texas.gov/Details/5335000210" },
+    { label: "Colorado City code §15.01.001(a) — Lake Champion and Champion Creek Reservoir names", url: "https://ecode360.com/45584393" },
     { label: "Advisory Council on Historic Preservation — Colorado City museums and Lake Champion fossils", url: "https://www.achp.gov/preserve-america/community/colorado-city-texas" },
     { label: "National Archives — Joseph Glidden’s wire-fence patent", url: "https://www.archives.gov/education/lessons/barbed-wire" },
     { label: "Ellwood House Museum — Ellwood and Glidden’s barbed-wire partnership", url: "https://www.ellwoodhouse.org/barbed-wire-and-il-ellwood" },
