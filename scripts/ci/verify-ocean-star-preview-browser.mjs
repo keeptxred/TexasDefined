@@ -11,7 +11,7 @@ const guide = "/destination/ocean-star-offshore-drilling-rig-museum-galveston";
 const source = "https://commons.wikimedia.org/wiki/File:Ocean_Star_Drilling_Rig_Galveston_Texas_2024.jpg";
 const license = "https://creativecommons.org/licenses/by/4.0/";
 const alt = "Ocean Star offshore drilling rig at Galveston Harbor";
-const links = ["/destination/galveston-railroad-museum", "/destination/bryan-museum-galveston"];
+const links = ["/destination/battleship-texas", "/destination/galveston-railroad-museum", "/destination/bryan-museum-galveston"];
 const dir = "artifacts/attraction-authority-browser";
 const child = spawn("node_modules/.bin/wrangler", ["dev", "--config", "dist/server/wrangler.json", "--local", "--ip", "127.0.0.1", "--port", "18129", "--inspector-port", "0"], {
   detached: true, stdio: ["ignore", "pipe", "pipe"], env: { ...process.env, CI: "true", WRANGLER_SEND_METRICS: "false" },
@@ -52,6 +52,9 @@ try {
       assert.equal(await page.getByRole("heading", { level: 1 }).count(), 1);
       assert.equal(await page.getByRole("heading", { level: 1 }).innerText(), "Ocean Star Museum");
       assert.ok(await page.getByRole("main").first().isVisible());
+      assert.match(await page.title(), /^Ocean Star Museum, Galveston: Rig Tour & Visitor Guide/);
+      assert.match(await page.locator('meta[name="description"]').getAttribute("content"), /ticket cutoff, parking and wheelchair access tips\.$/);
+      assert.match(await page.getByRole("main").innerText(), /closed for regular boarding/);
       const image = page.getByRole("img", { name: alt, exact: true });
       await image.scrollIntoViewIfNeeded();
       await page.waitForFunction(label => [...document.images].some(img => img.alt === label && img.complete && img.naturalWidth > 0), alt, { timeout: 35000 });
@@ -79,6 +82,8 @@ try {
       await page.screenshot({ path: dir + "/ocean-star-" + width + ".png" });
       await page.goto(origin + "/destination/battleship-texas", { waitUntil: "domcontentloaded", timeout: 45000 });
       assert.ok(await page.getByRole("main").locator('a[href="' + guide + '"]').count(), "Battleship Texas links to Ocean Star");
+      assert.match(await page.title(), /^Battleship Texas in Galveston: Closure, Viewing & Restoration/);
+      assert.match(await page.locator('meta[name="description"]').getAttribute("content"), /check plans for its Pier 15 berth\.$/);
       console.log("PASS Ocean Star local Chrome", width);
     } finally { await context.close(); }
   }

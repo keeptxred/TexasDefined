@@ -39,7 +39,7 @@ jobs:
       - name: Verify all three authority pages at desktop and mobile widths
         run: node scripts/ci/verify-attraction-authority-browser.mjs
       - name: Verify Ocean Star public release in local compiled preview
-        if: ${{ github.event.pull_request.number == 8291 }}
+        if: ${{ github.event.pull_request.number == 8314 || github.event_name == 'workflow_dispatch' }}
         run: node scripts/ci/verify-ocean-star-preview-browser.mjs
       - name: Preserve rendered screenshot and failure evidence
         if: always()
