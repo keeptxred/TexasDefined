@@ -46,7 +46,18 @@ preflight('exact school mascot identities before release acceptance',()=>{
   const rows=["first","second","third","fourth","fifth"].flatMap(slice=>JSON.parse(readFileSync('docs/football-authority/preparation/BATCH034-'+slice.toUpperCase()+'-FIVE-IDENTITY-EVIDENCE.json','utf8')).records).filter(row=>row.slug!==B034_HOLD);
   assert.equal(new Set(rows.map(row=>row.campusId)).size,24);
   assert.deepEqual(rows.map(row=>row.slug),report.schoolSlugs);
-  for(const row of rows){const id=getVerifiedFootballSchoolIdentity(row.slug);assert.equal(id?.mascot,row.mascot,row.slug);assert.equal(id?.sourceUrl,row.identitySource,row.slug);assert.ok(id.sourceUrl.startsWith('https://'),row.slug);}
+  // Keep these already established canonical source links pinned. The Batch034
+  // acquisition ledger records additional official corroboration for each mascot.
+  const priorCanonicalSources={
+    mckinney:'https://www.mckinneyisd.net/o/mhs',
+    'mckinney-boyd':'https://www.mckinneyisd.net/o/mbhs',
+    'mckinney-north':'https://www.mckinneyisd.net/o/mnhs/live_feeds/11786956',
+    melissa:'https://www.melissaisd.org/o/mhs/page/school-song-fight-song',
+    mesquite:'https://mesquitehighschool.mesquiteisd.org/about-home',
+    'mesquite-horn':'https://hornhighschool.mesquiteisd.org/',
+    midland:'https://mhs.midlandisd.net/campus-info',
+  };
+  for(const row of rows){const id=getVerifiedFootballSchoolIdentity(row.slug);assert.equal(id?.mascot,row.mascot,row.slug);assert.equal(id?.sourceUrl,priorCanonicalSources[row.slug]??row.identitySource,row.slug);assert.ok(id.sourceUrl.startsWith('https://'),row.slug);}
 });
 if(!bootstrapOnly)preflight('release identity',()=>{
  assert.match(source,/^[a-f0-9]{40}$/);

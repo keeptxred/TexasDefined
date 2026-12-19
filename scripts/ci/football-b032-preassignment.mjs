@@ -1,4 +1,5 @@
 import {batch033PreAssignmentView} from './football-b033-intake.mjs';
+import {batch034PreAssignmentView} from './football-b034-intake.mjs';
 import {createHash} from 'node:crypto';
 import assert from 'node:assert/strict';
 import * as prior from './football-b031-preassignment.mjs';
@@ -6,7 +7,7 @@ export const B032_ASSIGNMENT=Object.freeze({"number":32,"slugs":["longview-sprin
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 export function batch032PreAssignmentView(reg){
  const original=reg;
- reg=batch032AssignedHistoryView(batch033PreAssignmentView(reg));
+ reg=batch032AssignedHistoryView(batch033PreAssignmentView(batch034PreAssignmentView(reg)));
  if(!same(reg?.batch,B032_ASSIGNMENT)||reg.schoolRecords?.length!==1292||reg.completedBatches?.length!==31||reg.counts?.VERIFIED!==755||reg.counts.NOT_REVIEWED!==537||reg.counts.IMPLEMENTED!==0)return original;
  const slugs=B032_ASSIGNMENT.slugs, rows=reg.schoolRecords;
  if(rows.filter(r=>r.batch===32).length!==25||!same(rows.filter(r=>r.status==='NOT_REVIEWED'&&(r.batch===null||r.batch===32)).slice(0,25).map(r=>r.slug),slugs))return original;

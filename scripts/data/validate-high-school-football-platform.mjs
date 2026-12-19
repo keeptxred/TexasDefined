@@ -3257,7 +3257,7 @@ for (const cohort of ['first','second','third','fourth','fifth']) {
 // Batch010 first-five sourced contract. Do not confuse implementation with
 // successful published Chrome acceptance or official source rights.
 {
-  const reg=batch010View(batch034PreAssignmentView(JSON.parse(read('docs/football-authority/REGISTRY.json'))));
+  const reg=batch010View(JSON.parse(read('docs/football-authority/REGISTRY.json')));
   const first = ['chilton','china-spring','christoval','cibolo-steele','cisco'];
   const counties = ['falls','mclennan','tom-green','guadalupe','eastland'];
   const facts = ['Bennie Huitt','Josh Gregory','Tanner McLean','David Saenz','Kevin Stennett'];
@@ -3318,7 +3318,7 @@ for (const cohort of ['first','second','third','fourth','fifth']) {
 // six-man classification, original score graphics only for reported finals,
 // and dedicated non-skipped production browser acceptance.
 {
- const reg=batch010View(batch034PreAssignmentView(JSON.parse(read('docs/football-authority/REGISTRY.json'))));
+ const reg=batch010View(JSON.parse(read('docs/football-authority/REGISTRY.json')));
  const editorial=read('src/data/high-school-football/program-editorial-b010.ts');
  const loader=read('src/data/high-school-football/program-editorial-b010-loader.server.ts');
  const identity=read('src/data/high-school-football/school-identities.ts');
@@ -3376,7 +3376,7 @@ for (const cohort of ['first','second','third','fourth','fifth']) {
 // and require independently sourced 2026 coaching, correct Clint campus splits,
 // one date-scoped result graphic and exact-version browser acceptance.
 {
- const reg=batch010View(batch034PreAssignmentView(JSON.parse(read('docs/football-authority/REGISTRY.json'))));
+ const reg=batch010View(JSON.parse(read('docs/football-authority/REGISTRY.json')));
  const editorial=read('src/data/high-school-football/program-editorial-b010.ts');
  const loader=read('src/data/high-school-football/program-editorial-b010-loader.server.ts');
  const identity=read('src/data/high-school-football/school-identities.ts');
@@ -3427,7 +3427,7 @@ for (const cohort of ['first','second','third','fourth','fifth']) {
 // Batch010 fourth cohort: five newly researched, separately sourced programs.
 // A prepared GitHub branch is not proof of a published release or non-skipped Chrome.
 {
- const reg=batch010View(batch034PreAssignmentView(JSON.parse(read('docs/football-authority/REGISTRY.json'))));
+ const reg=batch010View(JSON.parse(read('docs/football-authority/REGISTRY.json')));
  const editorial=read('src/data/high-school-football/program-editorial-b010.ts');
  const loader=read('src/data/high-school-football/program-editorial-b010-loader.server.ts');
  const identities=read('src/data/high-school-football/school-identities.ts');
@@ -3486,7 +3486,7 @@ for (const cohort of ['first','second','third','fourth','fifth']) {
 // Batch010 final fifth cohort. All 25 have distinct source-backed authored
 // profiles, but none can become technically VERIFIED from a green skipped job.
 {
- const reg=batch010View(batch034PreAssignmentView(JSON.parse(read('docs/football-authority/REGISTRY.json'))));
+ const reg=batch010View(JSON.parse(read('docs/football-authority/REGISTRY.json')));
  const editorial=read('src/data/high-school-football/program-editorial-b010.ts');
  const loader=read('src/data/high-school-football/program-editorial-b010-loader.server.ts');
  const identities=read('src/data/high-school-football/school-identities.ts');
