@@ -1,0 +1,18 @@
+# Batch032 protected handoff
+
+Reservation: [issue #8218 comment 7816018172](https://github.com/keeptxred/TexasDefined/issues/8218#issuecomment-7816018172), exact base `daadcdad3a892f95dbbf401f03f01a43c68ea0ad`, registry blob `f1eff8094185c659fcc2d132679dab0f7de075b3`. This branch has 25 app-shaped records in five `program-editorial-b032-group-*.ts` files and parallel source dossiers. It does not touch shared routing, registry, active watch, certification, or deployment.
+
+- Run `node scripts/ci/verify-football-b032-preparation.mjs` before protected intake; this guard expects all 25 rows to be unassigned, confirms membership/order and exact UIL metadata, and rejects overlap against both the active/certified registry and the two earlier off-main reservations.
+- The sole non-UIL school, Lubbock Christian, identifies itself as a TAPPS member. Keep UIL class, district, division and format null. Do not infer TAPPS district or use a generic final alignment letter as an individual assignment.
+- Treat Roosevelt’s undated local district table as historical or stale relative to the 2026–28 UIL football packet, not as a data change. Keep Lufkin’s 2026 stadium transition explicitly dated; no future venue is claimed absent a current event. Do not reuse Lyford’s past relocation indefinitely.
+- The isolated watch file proposes 25 school-level sources. All 25 campus counties are evidence-pinned in `batch032-prepared-county-evidence.ts`, including exact NCES/TDLR/ESC entries and TEA campus archive entries paired with present school identity. No county is inferred solely from a mailing city. Some campus evidence is archival rather than a parcel survey, and none identifies a spectator entrance.
+- `BATCH032-HOME-VENUE-AUDIT.json` reconciles every school: 11 structured venue fields backed by documented home varsity use and 14 omitted. Five speculative or historical-only venue fields were removed. No visitor/away site, general facility listing, historic location, or bond proposal is used as a structured home venue.
+- Typed modules and source dossiers match the prior authoring depth gate: 125 unique overview paragraphs (at least 225 words each school's overview), 150 individually answered questions, and 75 sourced milestones/source anchors. The isolated paired-route input module contains 25 exact school/campus links and their reverse lookup inputs, not 25 live pairs. The automated source checks cannot substitute for exact production browser verification, independent editorial review, or GSC indexing. No scores, coach listings, photos, or unknown/current next stadium claims were added. Serial integration after earlier batches needs explicit global imports, current registry reread, delivery of the exact cohort, scoped quality and accessibility checks, official refresh reconciliation and exact production/ledger verification.
+
+## Runtime identity gate
+
+`BATCH032-IDENTITY-EVIDENCE.json` holds all 25 exact school identity candidates with official school/district URLs. All 25 have documented first-party mascot labels. Loraine’s current official football page identifies Bulldog Nation and the district homepage names BULLDOGS; UIL team history corroborates. No colors, logos or branding imported.
+
+Run `node scripts/ci/verify-football-b032-identity.mjs` for exact membership and embedded missing/duplicate negative tests. Before activating identities run the same command with `--require-ready`; all 25 prospective identities now have evidence. Before protected release, wire and assert actual 25 runtime identity lookups and visible school/mascot text on the expected production Worker before certification. This manifest is not a runtime map update.
+
+No new spend. No main or shared writes.

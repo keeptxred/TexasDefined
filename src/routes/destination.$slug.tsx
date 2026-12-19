@@ -167,6 +167,8 @@ function destinationExperienceTitle(name: string, categoryName: string) {
 // exceeded the internal 90-character live audit limit after brand suffixing.
 // Preserve the full institutional names in H1, schema and body copy.
 const DESTINATION_EDITORIAL_SEO_TITLES: Readonly<Record<string,string>> = {
+  "ocean-star-offshore-drilling-rig-museum-galveston": "Ocean Star Museum, Galveston: Rig Tour & Visitor Guide",
+  "battleship-texas": "Battleship Texas in Galveston: Closure, Viewing & Restoration",
   "red-river-valley-museum-vernon": "Red River Valley Museum, Vernon: Hours & Exhibits",
   "wilbarger-county-historical-museum-vernon": "Wilbarger County Historical Museum, Vernon: Visit Guide",
   "texas-broadcast-museum-kilgore": "Texas Broadcast Museum Kilgore: Hours, Admission & Exhibits",
@@ -359,14 +361,14 @@ const indexable = audit.readyForIndexing && (isPrimaryTripPlannerDestination(des
     // Match the actual visible recommendation cards, not the full discovery candidate pool.
     const relatedPlaces = isSuti || AUSTIN_REVIEWED_SLUGS.has(destination.slug) ? featuredDestinationRelationships(destination, relationshipGroups) : [...new Map(relationshipGroups.flatMap((group) => group.destinations).map((item) => [item.slug, item])).values()];
     const sutiContextImage = isSuti && imageUrl ? { "@type": "ImageObject", "@id": `${url}#primaryimage`, url: imageUrl, contentUrl: imageUrl, caption: destination.hero.alt, width: destination.hero.width, height: destination.hero.height, creditText: destination.hero.credit, creator: { "@type": "Person", name: "Lance Cheung" }, license: "https://creativecommons.org/publicdomain/mark/1.0/", acquireLicensePage: "https://commons.wikimedia.org/wiki/File:20200724-NRCS-LSC-0038-Rice_Harvesting.jpg" } : null;
-    const broadcastContextImage = destination.slug === "texas-broadcast-museum-kilgore" && imageUrl && destination.hero.credit?.includes("RCA") && destination.hero.src.includes("RCA_Indian_Head_test_pattern.png") ? { "@type": "ImageObject", "@id": `${url}#primaryimage`, url: imageUrl, contentUrl: imageUrl, caption: destination.hero.alt, width: destination.hero.width, height: destination.hero.height, creditText: destination.hero.credit, creator: { "@type": "Organization", name: "RCA" }, license: "https://creativecommons.org/publicdomain/mark/1.0/", acquireLicensePage: "https://commons.wikimedia.org/wiki/File:RCA_Indian_Head_test_pattern.png" } : null;
+    const broadcastContextImage = destination.slug === "texas-broadcast-museum-kilgore" && imageUrl && destination.hero.credit?.includes("RCA") && destination.hero.src.includes("RCA_Indian_Head_test_pattern.png") ? { "@type": "ImageObject", "@id": `${url}#primaryimage`, url: imageUrl, contentUrl: imageUrl, caption: destination.hero.alt, width: destination.hero.width, height: destination.hero.height, creditText: destination.hero.credit, creator: { "@type": "Organization", name: "RCA" }, copyrightNotice: "Public domain in the United States; originally published without a copyright notice.", license: "https://creativecommons.org/publicdomain/mark/1.0/", acquireLicensePage: "https://commons.wikimedia.org/wiki/File:RCA_Indian_Head_test_pattern.png" } : null;
     const broadcastArchiveImages = destination.slug === "texas-broadcast-museum-kilgore" ? (destination.gallery ?? []).flatMap((item, index) => {
       const duMont = item.sourceUrl === "https://commons.wikimedia.org/wiki/File:DuMont_Telecruiser_-_Early_TV_production_truck.jpg" && item.image.src.includes("DuMont_Telecruiser");
       const annex = item.sourceUrl === "https://commons.wikimedia.org/wiki/File:Kilgore,_TX,_News_Herald_building_IMG_5919.JPG" && item.image.src.includes("News_Herald_building");
       const reviewed = reviewedBroadcastArchiveRights(item);
       if (!duMont && !annex && !reviewed) return [];
       const assetUrl = absoluteUrl(texasDefinedBrand, item.image.src);
-      return [{ "@type": "ImageObject", "@id": `${url}#archive-image-${index + 1}`, url: assetUrl, contentUrl: assetUrl, caption: item.caption, width: item.image.width, height: item.image.height, creditText: item.image.credit, ...(reviewed ? (reviewed.creator ? { creator: reviewed.creator } : {}) : { creator: duMont ? { "@type": "Organization", name: "Grant Pulley and Hardware Co." } : { "@type": "Person", name: "Billy Hathorn" } }), license: reviewed?.license ?? (duMont ? item.sourceUrl : "https://creativecommons.org/licenses/by-sa/3.0/"), acquireLicensePage: item.sourceUrl }];
+      return [{ "@type": "ImageObject", "@id": `${url}#archive-image-${index + 1}`, url: assetUrl, contentUrl: assetUrl, caption: item.caption, width: item.image.width, height: item.image.height, creditText: item.image.credit, ...(reviewed ? (reviewed.creator ? { creator: reviewed.creator } : {}) : { creator: duMont ? { "@type": "Organization", name: "Grant Pulley and Hardware Co." } : { "@type": "Person", name: "Billy Hathorn" } }), copyrightNotice: duMont ? "Public domain in the United States; originally published without a copyright notice." : annex ? "© 2012 Billy Hathorn" : reviewed?.license === "https://creativecommons.org/licenses/by-sa/4.0/" && reviewed.creator ? `© ${reviewed.creator.name}` : "Public domain in the United States; no current U.S. copyright claimed.", license: reviewed?.license ?? (duMont ? item.sourceUrl : "https://creativecommons.org/licenses/by-sa/3.0/"), acquireLicensePage: item.sourceUrl }];
     }) : [];
     // Source-review date and substantive page modification are distinct events.
     // The reviewed Comanche museum record can retain an older source-check date
@@ -460,7 +462,11 @@ const indexable = audit.readyForIndexing && (isPrimaryTripPlannerDestination(des
     return {
       meta: buildMeta(texasDefinedBrand, {
         title: isDavisHill ? "Davis Hill State Natural Area: Access & History" : destination.slug === "martin-creek-lake-state-park-rv-area" ? "Martin Creek Lake State Park RV Camping: Sites, Hookups & Rules" : destination.slug === "martin-creek-lake-state-park" ? "Martin Creek Lake State Park: Trails, Fishing & Camping" : isGainesvilleMedalMuseum ? "Medal of Honor Host City Museum, Gainesville: Hours & Visitor Guide" : isOldSocorro ? "Old Socorro Mission, Texas: Archaeology, History & Closure" : destination.slug === "mayborn-museum-waco" ? "Mayborn Museum Waco: Hours, Tickets & Exhibits" : isZapataMuseum ? "Zapata County Museum of History: Exhibits, Hours & Admission" : isYsletaMuseum ? "Ysleta del Sur Pueblo Museum: Exhibits, Hours & Tigua History" : isYoungCountyMuseum ? "Young County Museum Graham: Exhibits, Hours & History" : (DESTINATION_EDITORIAL_SEO_TITLES[destination.slug] ?? destinationSeoTitle(destination.name, categoryName)),
-        description: isDavisHill
+        description: destination.slug === "ocean-star-offshore-drilling-rig-museum-galveston"
+          ? "Visit Galveston’s Ocean Star Museum at Pier 19: tour a retired offshore drilling rig, with ticket cutoff, parking and wheelchair access tips."
+          : destination.slug === "battleship-texas"
+          ? "Battleship Texas is closed for regular tours. Learn where to see the ship in Galveston, follow restoration and check plans for its Pier 15 berth."
+          : isDavisHill
           ? "Davis Hill State Natural Area in Liberty County is not open for ordinary visits. Learn about its salt dome, Trinity River habitats, history and TPWD plans."
           : destination.slug === "texas-broadcast-museum-kilgore"
           ? "Visit Kilgore’s Texas Broadcast Museum: Friday–Saturday hours, admission, vintage TV cameras, working studios and the 1949 DuMont Telecruiser."
@@ -479,7 +485,7 @@ const indexable = audit.readyForIndexing && (isPrimaryTripPlannerDestination(des
           : destination.slug === "moody-gardens"
           ? "Plan Moody Gardens in Galveston: Aquarium and Rainforest Pyramids, ticket packages, parking, accessibility, seasonal attractions and practical visitor tips."
           : destination.slug === "galveston-bay"
-          ? "Explore Galveston Bay, Texas’s largest estuary. Find fishing, paddling, boating, wildlife and shoreline access guidance for Galveston, Kemah, Seabrook and Texas City."
+          ? "Galveston Bay is Texas’s largest estuary. See fishing, boating, paddling, wildlife and shoreline access guidance for Galveston, Kemah, Seabrook and Texas City."
           : destination.slug === "fort-mckavett"
           ? "Explore Fort McKavett State Historic Site in Menard County: Buffalo Soldier history, restored barracks, admission, accessibility and tour tips."
           : destination.summary,

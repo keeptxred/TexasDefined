@@ -1,0 +1,211 @@
+{
+  "sl": [
+    "longview-spring-hill",
+    "loop",
+    "loraine",
+    "lorena",
+    "lorenzo",
+    "los-fresnos",
+    "louise",
+    "lovelady",
+    "lubbock",
+    "lubbock-christian",
+    "lubbock-cooper",
+    "lubbock-cooper-liberty",
+    "lubbock-coronado",
+    "lubbock-estacado",
+    "lubbock-monterey",
+    "lubbock-roosevelt",
+    "lucas-lovejoy",
+    "lueders-avoca",
+    "lufkin",
+    "luling",
+    "lumberton",
+    "lyford",
+    "lytle",
+    "mabank",
+    "madisonville"
+  ],
+  "ids": {
+    "longview-spring-hill": {
+      "mascot": "Panthers",
+      "sourceUrl": "https://www.shisd.net/apps/news/article/1816453",
+      "verifiedAt": "2026-12-17"
+    },
+    "loop": {
+      "mascot": "Longhorns",
+      "sourceUrl": "https://www.loopisd.net/live-feed",
+      "verifiedAt": "2026-12-17"
+    },
+    "loraine": {
+      "mascot": "Bulldogs",
+      "sourceUrl": "https://loraine.esc14.net/football",
+      "verifiedAt": "2026-12-17"
+    },
+    "lorena": {
+      "mascot": "Leopards",
+      "sourceUrl": "https://hs.lorenaisd.net/apps/news/article/1525050",
+      "verifiedAt": "2026-12-17"
+    },
+    "lorenzo": {
+      "mascot": "Hornets",
+      "sourceUrl": "https://www.lorenzoisd.net/page/open/1846/0/8.27.2024%20UPdated%20football.pdf",
+      "verifiedAt": "2026-12-17"
+    },
+    "los-fresnos": {
+      "mascot": "Falcons",
+      "sourceUrl": "https://athletics.lfcisd.net/apps/pages/index.jsp?pREC_ID=1967686&type=d&uREC_ID=1797460",
+      "verifiedAt": "2026-12-17"
+    },
+    "louise": {
+      "mascot": "Hornets",
+      "sourceUrl": "https://www.louiseisd.org/social",
+      "verifiedAt": "2026-12-17"
+    },
+    "lovelady": {
+      "mascot": "Lions",
+      "sourceUrl": "https://www.loveladyisd.net/files/user/3/file/2025%20Lovelady%20Lions%20Baseball%20Schedule_docx%20%281%29.pdf",
+      "verifiedAt": "2026-12-17"
+    },
+    "lubbock": {
+      "mascot": "Westerners",
+      "sourceUrl": "https://www.lubbockisd.org/o/lhs",
+      "verifiedAt": "2026-09-19"
+    },
+    "lubbock-christian": {
+      "mascot": "Eagles",
+      "sourceUrl": "https://www.lubbockchristian.org/athletics/eagle-sportsnetwork.cfm",
+      "verifiedAt": "2026-12-17"
+    },
+    "lubbock-cooper": {
+      "mascot": "Pirates",
+      "sourceUrl": "https://www.lcisd.net/o/lchs/live-feed?page_no=22",
+      "verifiedAt": "2026-12-17"
+    },
+    "lubbock-cooper-liberty": {
+      "mascot": "Patriots",
+      "sourceUrl": "https://liberty.lcisd.net/o/libertyhs/live-feed?page_no=2",
+      "verifiedAt": "2026-12-17"
+    },
+    "lubbock-coronado": {
+      "mascot": "Mustangs",
+      "sourceUrl": "https://www.lubbockisd.org/o/chs",
+      "verifiedAt": "2026-12-17"
+    },
+    "lubbock-estacado": {
+      "mascot": "Matadors",
+      "sourceUrl": "https://www.lubbockisd.org/o/ehs",
+      "verifiedAt": "2026-12-17"
+    },
+    "lubbock-monterey": {
+      "mascot": "Plainsmen",
+      "sourceUrl": "https://www.lubbockisd.org/o/mhs",
+      "verifiedAt": "2026-09-19"
+    },
+    "lubbock-roosevelt": {
+      "mascot": "Eagles",
+      "sourceUrl": "https://hs.roosevelt.k12.tx.us/",
+      "verifiedAt": "2026-12-17"
+    },
+    "lucas-lovejoy": {
+      "mascot": "Leopards",
+      "sourceUrl": "https://www.lovejoyisd.net/live_feeds/13149187",
+      "verifiedAt": "2026-12-17"
+    },
+    "lueders-avoca": {
+      "mascot": "Raiders",
+      "sourceUrl": "https://www.laisd.esc14.net/live-feed?page_no=3",
+      "verifiedAt": "2026-12-17"
+    },
+    "lufkin": {
+      "mascot": "Panthers",
+      "sourceUrl": "https://www.lufkinisd.org/o/lhs/page/football",
+      "verifiedAt": "2026-12-17"
+    },
+    "luling": {
+      "mascot": "Fighting Eagles",
+      "sourceUrl": "https://www.luling.txed.net/",
+      "verifiedAt": "2026-12-17"
+    },
+    "lumberton": {
+      "mascot": "Raiders",
+      "sourceUrl": "https://www.lumbertonisd.org/departments/athletics",
+      "verifiedAt": "2026-12-17"
+    },
+    "lyford": {
+      "mascot": "Bulldogs",
+      "sourceUrl": "https://www.lyfordcisd.net/live-feed?page_no=1",
+      "verifiedAt": "2026-12-17"
+    },
+    "lytle": {
+      "mascot": "Pirates",
+      "sourceUrl": "https://www.lytleisd.org/article/3066052",
+      "verifiedAt": "2026-12-17"
+    },
+    "mabank": {
+      "mascot": "Panthers",
+      "sourceUrl": "https://www.mabankisd.net/page/mhs.athletics",
+      "verifiedAt": "2026-12-17"
+    },
+    "madisonville": {
+      "mascot": "Mustangs",
+      "sourceUrl": "https://hs.madisonvillecisd.org/",
+      "verifiedAt": "2026-12-17"
+    }
+  },
+  "county": {
+    "longview-spring-hill": "gregg",
+    "loop": "gaines",
+    "loraine": "mitchell",
+    "lorena": "mclennan",
+    "lorenzo": "crosby",
+    "los-fresnos": "cameron",
+    "louise": "wharton",
+    "lovelady": "houston",
+    "lubbock": "lubbock",
+    "lubbock-christian": "lubbock",
+    "lubbock-cooper": "lubbock",
+    "lubbock-cooper-liberty": "lubbock",
+    "lubbock-coronado": "lubbock",
+    "lubbock-estacado": "lubbock",
+    "lubbock-monterey": "lubbock",
+    "lubbock-roosevelt": "lubbock",
+    "lucas-lovejoy": "collin",
+    "lueders-avoca": "jones",
+    "lufkin": "angelina",
+    "luling": "caldwell",
+    "lumberton": "hardin",
+    "lyford": "willacy",
+    "lytle": "atascosa",
+    "mabank": "kaufman",
+    "madisonville": "madison"
+  },
+  "ready": [
+    "longview-spring-hill",
+    "lorena",
+    "lorenzo",
+    "los-fresnos",
+    "louise",
+    "lovelady",
+    "lubbock",
+    "lubbock-christian",
+    "lubbock-cooper",
+    "lubbock-cooper-liberty",
+    "lubbock-coronado",
+    "lubbock-estacado",
+    "lubbock-monterey",
+    "lueders-avoca",
+    "lufkin",
+    "luling",
+    "lumberton",
+    "mabank",
+    "madisonville"
+  ],
+  "blob": "23b64dbdc2787f597a9a8bf3d0a15354f66081a7",
+  "sourceBlobs": {
+    "docs/football-authority/REGISTRY.json": "16379fc83bc78eac3680e282995a2d504f531826",
+    "src/data/high-school-football/school-identities.ts": "e3eab259f84294939d9e9afeafce45140102ba18",
+    "src/data/high-school-football/batch032-prepared-county-edges.ts": "10b0f2bd5b659f84fd5e5620536744ccdd8835e3",
+    "src/data/high-school-football/google-index-eligibility.generated.json": "23b64dbdc2787f597a9a8bf3d0a15354f66081a7"
+  }
+}

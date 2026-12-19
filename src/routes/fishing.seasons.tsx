@@ -3,20 +3,14 @@ import { lazy, Suspense } from "react";
 
 import { texasDefinedBrand } from "@/brand/texasdefined";
 import { getFishingSeasonData } from "@/data/fishing/season-data.functions";
-import { FISHING_SEASONS_PATH, FISHING_SEASONS_EDITORIAL_UPDATED_AT, isFishingSeasonFilter, type FishingSeasonFilter } from "@/data/fishing/season-routing";
+import { FISHING_SEASONS_FAQ, FISHING_SEASONS_PATH, FISHING_SEASONS_EDITORIAL_UPDATED_AT, isFishingSeasonFilter, type FishingSeasonFilter } from "@/data/fishing/season-routing";
 import { buildMeta, canonicalLink } from "@/lib/seo";
 
 const FishingSeasonDirectory = lazy(() => import("@/components/fishing/FishingSeasonDirectory").then((module) => ({ default: module.FishingSeasonDirectory })));
 const siteUrl = `https://${texasDefinedBrand.identity.domain}`;
-const description = "Plan Texas lake fishing by month with seasonal patterns, species and region filters, lake guides, and fresh fishing reports.";
+const description = "Plan Texas lake fishing by month, species and region. Find documented seasonal patterns, lake guides and current report availability.";
 type SeasonSearch = { season?: FishingSeasonFilter; species?: string; month?: string; region?: string };
 
-const faq = [
-  { question: "What should I fish for in Texas this month?", answer: "Choose a month to see the matching source-backed seasonal lake and species patterns, then check fresh reports for current conditions." },
-  { question: "How do I find winter fishing opportunities in Texas?", answer: "Choose Winter or December, January or February to see verified winter patterns plus year-round opportunities." },
-  { question: "What does year-round mean?", answer: "It means the verified fishery opportunity is not limited to one named season. It does not mean catch rates, water conditions or access are equally good every day." },
-  { question: "Where do I check what is happening right now?", answer: "Use the fresh-report section or the fishing reports directory. Expired reports are not presented as current conditions." },
-];
 
 export const Route = createFileRoute("/fishing/seasons")({
   validateSearch: (search: Record<string, unknown>): SeasonSearch => ({
@@ -40,7 +34,7 @@ export const Route = createFileRoute("/fishing/seasons")({
       "@graph": [
         { "@type": "CollectionPage", url: `${siteUrl}${FISHING_SEASONS_PATH}`, name: "Texas Lake Fishing Seasons", description, dateModified: FISHING_SEASONS_EDITORIAL_UPDATED_AT, mainEntity: { "@id": `${siteUrl}${FISHING_SEASONS_PATH}#lakes` } },
         { "@type": "ItemList", "@id": `${siteUrl}${FISHING_SEASONS_PATH}#lakes`, numberOfItems: lakes.length, itemListElement: lakes.map((lake, index) => ({ "@type": "ListItem", position: index + 1, name: lake.name, url: `${siteUrl}/fishing/lakes/${lake.slug}` })) },
-        { "@type": "FAQPage", mainEntity: faq.map((item) => ({ "@type": "Question", name: item.question, acceptedAnswer: { "@type": "Answer", text: item.answer } })) },
+        { "@type": "FAQPage", mainEntity: FISHING_SEASONS_FAQ.map((item) => ({ "@type": "Question", name: item.question, acceptedAnswer: { "@type": "Answer", text: item.answer } })) },
         { "@type": "BreadcrumbList", itemListElement: [
           { "@type": "ListItem", position: 1, name: "Front page", item: siteUrl },
           { "@type": "ListItem", position: 2, name: "Fishing", item: `${siteUrl}/fishing` },

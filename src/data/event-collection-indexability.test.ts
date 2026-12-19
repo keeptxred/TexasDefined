@@ -1,5 +1,8 @@
 import { describe, expect, it } from "vitest";
 
+import { cleanMetaDescription } from "../lib/seo-snippet-trim";
+import { EVENT_COLLECTION_BY_SLUG, EVENT_TOPIC_SLUGS } from "./event-collections";
+
 import {
   MINIMUM_INDEXABLE_EVERGREEN_EVENT_ITEMS,
   MINIMUM_INDEXABLE_TOURNAMENT_ITEMS,
@@ -13,6 +16,15 @@ describe("event collection indexability", () => {
     expect(MINIMUM_INDEXABLE_EVERGREEN_EVENT_ITEMS).toBe(3);
     expect(shouldIndexEvergreenEventCollection(2)).toBe(false);
     expect(shouldIndexEvergreenEventCollection(3)).toBe(true);
+  });
+
+  it("keeps the Texas Independence Day summary complete without opening a thin collection to search", () => {
+    const collection = EVENT_COLLECTION_BY_SLUG.get("texas-independence");
+    expect(collection?.path).toBe("/events/texas-independence");
+    expect(collection?.description).toBe("Find official event sources and visitor guides for Texas Independence Day and San Jacinto commemorations. Confirm each organizer’s schedule before you go.");
+    expect(cleanMetaDescription(collection!.description)).toBe(collection!.description);
+    expect(EVENT_TOPIC_SLUGS["texas-independence"]).toHaveLength(2);
+    expect(shouldIndexEvergreenEventCollection(EVENT_TOPIC_SLUGS["texas-independence"].length)).toBe(false);
   });
 
   it("opens tournament collections only at five entries", () => {

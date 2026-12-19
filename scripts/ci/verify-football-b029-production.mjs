@@ -2,6 +2,7 @@
 // Batch029: real production Chrome, fail-closed on every assigned school and viewport.
 import assert from 'node:assert/strict';
 import { isBatch029Assigned, certifiedBatch028 } from './football-b028-source-state.mjs';
+import { readBatch029Identities } from './football-b029-identity-contract.mjs';
 import { createHash } from 'node:crypto';
 import {readFileSync,mkdirSync,writeFileSync} from 'node:fs';
 import {createRequire} from 'node:module';
@@ -23,6 +24,7 @@ const save=()=>writeFileSync('artifacts/b029-chrome-report.json',JSON.stringify(
 const preflight=(name,fn)=>{try{fn();}catch(error){report.failures.push({slug:'preflight',width:0,error:name+': '+String(error.message||error)});save();throw error;}};
 const reg=JSON.parse(readFileSync('docs/football-authority/REGISTRY.json','utf8'));
 report.schoolSlugs=[...reg.batch.slugs];
+const mascotBySlug=readBatch029Identities(readFileSync('src/data/high-school-football/school-identities.ts','utf8'),report.schoolSlugs);
 preflight('registry and source boundary',()=>{
  assert.ok(isBatch029Assigned(reg),'exact untouched Batch029 assignment required');
  assert.equal(report.batch,29,'Batch029 evidence must identify Batch029, not prior batch');
@@ -108,7 +110,8 @@ try{
       links:[...document.querySelectorAll('main a[href]')].map(a=>a.getAttribute('href')),
       scroll:document.documentElement.scrollWidth,
       brokenImages:[...document.images].filter(i=>i.getBoundingClientRect().width&&i.complete&&!i.naturalWidth).length,
-      schema:[...document.querySelectorAll('script[type="application/ld+json"]')].map(n=>n.textContent).join('') }));
+      schema:[...document.querySelectorAll('script[type="application/ld+json"]')].map(n=>n.textContent).join(''),
+      schemaScripts:[...document.querySelectorAll('script[type="application/ld+json"]')].map(n=>n.textContent) }));
     assert.equal(data.canonical,origin+path,'canonical '+slug);
     // Delivery policy and sitemap consistency ARE checked below, but search
     // engine indexing itself is never inferred from a Chrome response.
@@ -128,6 +131,16 @@ try{
      assert.equal(await page.locator('meta[name="twitter:title"]').getAttribute('content'),title);
     }
     assert.ok(data.schema.includes('SportsTeam'),'SportsTeam '+slug);
+    const names=[];
+    const visit=(v)=>{
+     if(!v||typeof v!=='object')return;
+     if((Array.isArray(v['@type'])?v['@type']:[v['@type']]).includes('SportsTeam')&&typeof v.name==='string')names.push(v.name);
+     for(const x of Object.values(v))visit(x);
+    };
+    for(const text of data.schemaScripts)visit(JSON.parse(text));
+    const mascot=mascotBySlug.get(slug);
+    const sportsTeamName=names.find(n=>n.endsWith(' '+mascot));
+    assert.ok(sportsTeamName,'SportsTeam verified mascot name missing '+slug);
     assert.ok(data.schema.includes('FAQPage'),'FAQPage '+slug);
     assert.ok(data.scroll<=width+8,'horizontal overflow '+slug+' '+width+' actual '+data.scroll);
     assert.equal(data.brokenImages,0,'broken image '+slug);
@@ -146,7 +159,7 @@ try{
     const screenshotPath='artifacts/b029-chrome-screenshots/'+slug+'-'+width+'.png';
     await page.screenshot({path:screenshotPath,fullPage:true,timeout:30000});
     report.screenshots.push({slug,width,path:screenshotPath});
-    report.schoolChecks.push({slug,width,pass:true,county});
+    report.schoolChecks.push({slug,width,pass:true,county,mascot,sportsTeamName});
     if(width===1366){
      // Do not navigate the already-hydrated school page into a county route:
      // the school can have pending XHR, timers, image loads, and unload work.

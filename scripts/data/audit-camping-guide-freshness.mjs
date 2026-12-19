@@ -21,8 +21,15 @@ const shouldRetry = status => [408, 425, 429, 500, 502, 503, 504].includes(statu
 const campingFacts = /\bcamp(?:ing|ground|site)?s?\b|reserv|facilit|amenit|electric|hookup|shower|restroom|toilet|dump.station|water|generator|accessib|permit|clos(?:ure|ed)|fire|primitive|overnight|trailer|motorhome|rv\b/i;
 // Do not hash raw HTML, menus, timestamps, analytics or site scripts. This
 // fingerprint is a CHANGE SIGNAL only, never a license to restamp facts.
-function relevantSourceDigest(raw) {
-  const cleaned = raw.replace(/<(?:script|style|noscript|nav|header|footer|svg)\b[^>]*>[\s\S]*?<\/(?:script|style|noscript|nav|header|footer|svg)>/gi, ' ');
+function relevantSourceDigest(raw, sourceUrl) {
+  // This navigation item is rendered in a global TPWD vertical
+  // mega-menu outside <nav>. Do not ignore matching prose in campsite facts
+  // or any similarly named links on third-party domains.
+  const document = sourceUrl && new URL(sourceUrl).hostname === 'tpwd.texas.gov'
+    ? raw.replace(/<ul\s+class=["']menu vertical["']\s*>[\s\S]*?<\/ul>/gi, menu =>
+        menu.replace(/<li>\s*<a\s+href=["']\/huntwild\/apps#hunting-apps["']\s*>\s*Landowner Permits &amp; Tools\s*<\/a>\s*<\/li>/gi, ' '))
+    : raw;
+  const cleaned = document.replace(/<(?:script|style|noscript|nav|header|footer|svg)\b[^>]*>[\s\S]*?<\/(?:script|style|noscript|nav|header|footer|svg)>/gi, ' ');
   const facts = [...cleaned.matchAll(/<(?:p|li|h[1-6]|td|dt|dd)\b[^>]*>([\s\S]*?)<\/(?:p|li|h[1-6]|td|dt|dd)>/gi)]
     .map(m => m[1].replace(/<[^>]*>/g,' ').replace(/&(?:nbsp|amp|quot|#39|#x27);/gi,' ')
       .replace(/\s+/g,' ').trim().toLowerCase())
@@ -104,6 +111,23 @@ if (process.argv.includes("--self-test")) {
   assert.equal(shouldRetry(404), false);
   const sample = "<main><p>Campground reservations require advance booking.</p><li>RV sites have electric hookups and showers.</li></main>";
   assert.equal(relevantSourceDigest(sample), relevantSourceDigest("<script>var updated=Date.now()</script>" + sample), "analytics timestamps do not change campground fingerprint");
+  const park = "https://tpwd.texas.gov/state-parks/enchanted-rock/fees-facilities/campsites";
+  const item = '<li><a href="/huntwild/apps#hunting-apps">Landowner Permits &amp; Tools</a></li>';
+  const menu = '<ul class="menu vertical">' + item + '</ul>';
+  for (const profile of [sample, sample.replace("advance booking", "overnight permits")]) {
+    assert.equal(relevantSourceDigest(profile, park), relevantSourceDigest(menu + profile, park),
+      "only the exact TPWD global navigation insertion preserves the campground fingerprint");
+    assert.notEqual(relevantSourceDigest(profile, park), relevantSourceDigest(profile + "<p>Landowner permits tools apply to overnight campsites.</p>", park),
+      "an equivalent phrase in the facts body must still change the fingerprint");
+    assert.notEqual(relevantSourceDigest(profile, park), relevantSourceDigest(profile + "<ul class='campground-rules'>" + item + "</ul>", park),
+      "a matching link outside the structural menu must still count");
+    assert.notEqual(relevantSourceDigest(profile, "https://lcraparks.com/parks/park"),
+      relevantSourceDigest(menu + profile, "https://lcraparks.com/parks/park"),
+      "do not normalize unrelated authorities");
+    assert.notEqual(relevantSourceDigest(profile, park),
+      relevantSourceDigest(menu + profile.replace("electric hookups", "no electric hookups"), park),
+      "genuinely changed campground facilities remain detectable");
+  }
   assert.notEqual(relevantSourceDigest(sample), relevantSourceDigest(sample.replace("require advance booking", "are first come first served")), "reservation policy changes must be detected");
   assert.equal(relevantSourceDigest("<html><script>no campsites</script></html>"), null, "no evidence must not be treated as a verified fingerprint");
   const [reviewedUrl, reviewedWitness] = reviewedSources.entries().next().value;
@@ -117,6 +141,26 @@ if (process.argv.includes("--self-test")) {
   assert.equal(/const EDITORIAL_UPDATED_AT = "(\d{4}-\d{2}-\d{2})";/.exec(editorialFixture)?.[1], "2026-11-04");
   assert.equal((Date.parse("2027-02-03T00:00:00Z")-Date.parse("2026-11-04T00:00:00Z"))/86400000 > 90, true,
     "overdue editorial reviews must be flagged without a synthetic new verification date");
+  const bastropRoute = fs.readFileSync('src/routes/fishing.lakes.$slug.$section.tsx', 'utf8');
+  assert.ok(bastropRoute.includes('data.pageData.slug === "lake-bastrop" && data.section === "camping" && <BastropTrailNotice />'),
+    "verified advisory must only surface on the Lake Bastrop camping route");
+  const cutoffMatch = bastropRoute.match(/const BASTROP_TRAIL_NOTICE_END = Date\.parse\("([^"]+)"\)/);
+  assert.ok(cutoffMatch, "visitor note has a finite cutoff");
+  const cutoff = Date.parse(cutoffMatch[1]);
+  assert.equal(cutoff, Date.parse("2026-12-19T06:00:00Z"));
+  assert.ok(bastropRoute.includes("(now: number) => now < BASTROP_TRAIL_NOTICE_END"));
+  const isInWindow = now => now < cutoff;
+  assert.equal(isInWindow(Date.parse("2026-12-19T05:59:59.999Z")), true);
+  assert.equal(isInWindow(Date.parse("2026-12-19T06:00:00.000Z")), false);
+  assert.equal(isInWindow(Date.parse("2026-12-20T06:00:00.000Z")), false);
+  const component = bastropRoute.slice(bastropRoute.indexOf("function BastropTrailNotice()"), bastropRoute.indexOf("function FishingLakeSectionRoute()"));
+  assert.match(component, /useState\(false\)/, "no stale advisory in cached SSR");
+  assert.match(component, /window\.setTimeout\(sync/, "expiry is reevaluated on an open tab");
+  assert.match(component, /if \(!visible\) return null/);
+  assert.match(component, /some trails at Lake Bastrop South Shore Park may close December 18, 2026/);
+  assert.match(component, /href=\{BASTROP_TRAIL_NOTICE_SOURCE\}/);
+  assert.ok(bastropRoute.includes('const BASTROP_TRAIL_NOTICE_SOURCE = "https://lcraparks.com/parks/lake-bastrop-south-shore-park"'));
+  assert.doesNotMatch(component, /open again|reopened|burn completed|campground closed/i);
   console.log("Camping source health classification self-test passed: source errors and separate editorial-review age clock.");
   process.exit(0);
 }
@@ -192,7 +236,7 @@ if (process.argv.includes("--offline")) {
         let category = classification === "healthy" && crossHost ? "redirected-source" : classification;
         let fingerprint = null;
         if (category === "healthy" && /(?:text\/html|application\/xhtml\+xml)/i.test(response.headers.get("content-type") || "")) {
-          fingerprint = relevantSourceDigest((await response.text()).slice(0, 2_000_000));
+          fingerprint = relevantSourceDigest((await response.text()).slice(0, 2_000_000), response.url);
           if (fingerprint && previous.has(url) && previous.get(url) !== fingerprint &&
               !hasNewResearch(refs.get(url)) && !hasExactReviewedSource(url, fingerprint))
             category = "source-content-changed";
