@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // Batch034: real production Chrome, fail-closed on every assigned school and viewport.
 import assert from 'node:assert/strict';
-import { FOOTBALL_PROGRAM_EDITORIAL_B034 } from '../../src/data/high-school-football/program-editorial-b034.ts';
+import { getBatch034FootballEditorial } from '../../src/data/high-school-football/program-editorial-b034.ts';
+import { BATCH034_CAMPUS_EVIDENCE } from '../../src/data/high-school-football/batch034-county-edges.ts';
 import { BATCH034_PUBLICATION } from '../../src/data/high-school-football/batch034-publication.ts';
 
 import { getVerifiedFootballSchoolIdentity } from '../../src/data/high-school-football/school-identities.ts';
@@ -38,8 +39,8 @@ preflight('registry and source boundary',()=>{
  assert.equal(reg.schoolRecords.filter(s=>s.status==='VERIFIED').length,805,'preserve 805 historical certifications before Batch034 graduation');
  for(const slug of report.schoolSlugs)assert.equal(reg.schoolRecords.find(s=>s.slug===slug)?.status,'IMPLEMENTED','no source-only production graduation: '+slug);
  const authored=readFileSync('src/data/high-school-football/football-program-profile.server.ts','utf8');
- assert.ok(authored.includes('FOOTBALL_PROGRAM_EDITORIAL_B034'),'missing B034 authored SSR entry point');
- assert.ok(!Object.hasOwn(FOOTBALL_PROGRAM_EDITORIAL_B034,B034_HOLD)&&!Object.hasOwn(BATCH034_PUBLICATION,B034_HOLD),'held campus may not publish authored B034 content');
+ assert.ok(authored.includes('getBatch034FootballEditorial(canonicalSlug)'),'missing B034 authored SSR entry point');
+ assert.ok(getBatch034FootballEditorial(B034_HOLD)===undefined&&!Object.hasOwn(BATCH034_PUBLICATION,B034_HOLD),'held campus may not publish authored B034 content');
 });
 preflight('exact school mascot identities before release acceptance',()=>{
   const rows=["first","second","third","fourth","fifth"].flatMap(slice=>JSON.parse(readFileSync('docs/football-authority/preparation/BATCH034-'+slice.toUpperCase()+'-FIVE-IDENTITY-EVIDENCE.json','utf8')).records).filter(row=>row.slug!==B034_HOLD);
@@ -63,13 +64,15 @@ preflight('eligibility manifest of the pinned source',()=>{
  report.eligibilityManifestGitBlob=createHash('sha1').update('blob '+manifestBytes.length+'\0').update(manifestBytes).digest('hex');
  const eligible=report.schoolSlugs.filter(slug=>googleReady.has(slug));
  const staged=report.schoolSlugs.filter(slug=>!googleReady.has(slug));
- assert.equal(eligible.length+staged.length,24,'Exact policy partition under the committed eligibility manifest');
+ assert.deepEqual(eligible,["mcallen-memorial","mcgregor","mckinney","mckinney-boyd","mckinney-north","meadow","medina-valley-creek-view","melissa","mercedes","meridian","merkel","mesquite","mesquite-horn","mesquite-poteet","mexia","miami","midland"],'Retain exact 17 existing Google-eligible B034 schools');
+ assert.equal(staged.length,7,'Retain seven staged B034 schools');
+ assert.ok(!googleReady.has(B034_HOLD),'held campus may not become Google-eligible');
  report.manifestPolicy={eligible,staged};
 });
-const parsed=report.schoolSlugs.map(slug=>({slug,county:BATCH034_PUBLICATION[slug].county.toLowerCase().replace(/[^a-z0-9]+/g,'-')}));
+const parsed=report.schoolSlugs.map(slug=>({slug,county:BATCH034_PUBLICATION[slug].county}));
 preflight('exactly 24 uniquely named campus counties',()=>{assert.equal(parsed.length,24);assert.equal(new Set(parsed.map(x=>x.slug)).size,24);assert.deepEqual(parsed.map(x=>x.slug),report.schoolSlugs);});
 const countyBySlug=new Map(parsed.map(({slug,county})=>[slug,county]));
-const editorialBySlug=FOOTBALL_PROGRAM_EDITORIAL_B034;
+const editorialBySlug=Object.fromEntries(report.schoolSlugs.map(slug=>[slug,getBatch034FootballEditorial(slug)]));
 assert.deepEqual(Object.keys(editorialBySlug),report.schoolSlugs);
 for(const slug of report.schoolSlugs){
  const guide=editorialBySlug[slug];

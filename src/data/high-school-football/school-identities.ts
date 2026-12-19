@@ -14,6 +14,24 @@ export type VerifiedFootballSchoolIdentity = {
 // Verify identities classification-first (6A, then 5A through 1A); the original user-supplied seed list
 // must never control profile availability, public order, or enrichment priority.
 export const VERIFIED_FOOTBALL_SCHOOL_IDENTITIES: readonly VerifiedFootballSchoolIdentity[] = [
+  // Batch034: add only identities absent from earlier source registries.
+  {"slug":"mcallen-memorial","mascot":"Mustangs","sourceUrl":"https://memorial.mcallenisd.org/o/memorialhs/live-feed","sourceLabel":"Official school, district, or UIL mascot evidence","verifiedAt":"2026-12-17"},
+  {"slug":"mcallen-rowe","mascot":"Warriors","sourceUrl":"https://rowe.mcallenisd.org/live-feed/?page_no=11","sourceLabel":"Official school, district, or UIL mascot evidence","verifiedAt":"2026-12-17"},
+  {"slug":"mccamey","mascot":"Badgers","sourceUrl":"https://www.mcisd.esc18.net/live-feed/?page_no=14","sourceLabel":"Official school, district, or UIL mascot evidence","verifiedAt":"2026-12-17"},
+  {"slug":"mcgregor","mascot":"Bulldogs","sourceUrl":"https://www.mcgregor-isd.org/event_view?calIDref=mcgregor-isd.org_iu1cru9omr0ldqnk8h7ka1mc90%40group.calendar.google.com&eventDate=2026-08-19&event_id=1msdlf58i8jst6r3hhdm92ddf5&feed_type=google","sourceLabel":"Official school, district, or UIL mascot evidence","verifiedAt":"2026-12-17"},
+  {"slug":"mclean","mascot":"Tigers","sourceUrl":"https://www.uiltexas.org/football/state-team/mclean-2018-2019-football","sourceLabel":"Official school, district, or UIL mascot evidence","verifiedAt":"2026-12-17"},
+  {"slug":"meadow","mascot":"Broncos","sourceUrl":"https://www.meadowisd.net/live-feed?page_no=2","sourceLabel":"Official school, district, or UIL mascot evidence","verifiedAt":"2026-12-17"},
+  {"slug":"medina","mascot":"Bobcats","sourceUrl":"https://www.medinaisd.org/high-school","sourceLabel":"Official school, district, or UIL mascot evidence","verifiedAt":"2026-12-17"},
+  {"slug":"medina-valley-creek-view","mascot":"Cougars","sourceUrl":"https://creekviewhs.mvisd.com/apps/news/article/2118056?categoryId=25079","sourceLabel":"Official school, district, or UIL mascot evidence","verifiedAt":"2026-12-17"},
+  {"slug":"memphis","mascot":"Cyclones","sourceUrl":"https://www.memphisisd.net/","sourceLabel":"Official school, district, or UIL mascot evidence","verifiedAt":"2026-12-17"},
+  {"slug":"menard","mascot":"Yellowjackets","sourceUrl":"https://www.menardisd.net/article/3649783","sourceLabel":"Official school, district, or UIL mascot evidence","verifiedAt":"2026-12-17"},
+  {"slug":"mercedes","mascot":"Tigers","sourceUrl":"https://mhs.misdtx.net/live-feed/?page_no=2","sourceLabel":"Official school, district, or UIL mascot evidence","verifiedAt":"2026-12-17"},
+  {"slug":"meridian","mascot":"Yellow Jackets","sourceUrl":"https://www.meridianisd.org/page/football","sourceLabel":"Official school, district, or UIL mascot evidence","verifiedAt":"2026-12-17"},
+  {"slug":"merkel","mascot":"Badgers","sourceUrl":"https://www.merkelisd.net/upload/template/0026/2022%20Merkel%20Badgers%20Football%20Schedule.pdf#page=1","sourceLabel":"Official school, district, or UIL mascot evidence","verifiedAt":"2026-12-17"},
+  {"slug":"mertzon-irion-county","mascot":"Hornets","sourceUrl":"https://www.irion-isd.org/70289","sourceLabel":"Official school, district, or UIL mascot evidence","verifiedAt":"2026-12-17"},
+  {"slug":"mesquite-poteet","mascot":"Pirates","sourceUrl":"https://poteethighschool.mesquiteisd.org/pirate-brand","sourceLabel":"Official school, district, or UIL mascot evidence","verifiedAt":"2026-12-17"},
+  {"slug":"mexia","mascot":"Blackcats","sourceUrl":"https://www.mexiaisd.net/live-feed?page_no=32","sourceLabel":"Official school, district, or UIL mascot evidence","verifiedAt":"2026-12-17"},
+  {"slug":"miami","mascot":"Warriors","sourceUrl":"https://www.miamiisd.net/","sourceLabel":"Official school, district, or UIL mascot evidence","verifiedAt":"2026-12-17"},
   {"slug":"mathis","mascot":"Pirates","sourceUrl":"https://mhs.mathisisd.org/facebook-1","sourceLabel":"Official campus or district mascot evidence","verifiedAt":"2026-12-17"},
   {"slug":"maud","mascot":"Cardinals","sourceUrl":"https://www.maudisd.net/","sourceLabel":"Official campus or district mascot evidence","verifiedAt":"2026-12-17"},
   {"slug":"may","mascot":"Tigers","sourceUrl":"https://www.mayisd.com/","sourceLabel":"Official campus or district mascot evidence","verifiedAt":"2026-12-17"},

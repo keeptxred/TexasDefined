@@ -11,106 +11,55 @@
     "other": 24,
     "total": 1292,
     "VERIFIED": 805,
-    "IMPLEMENTED": 0,
-    "NOT_REVIEWED": 487
+    "IMPLEMENTED": 24,
+    "NOT_REVIEWED": 463
   },
   "batch": {
-    "number": 33,
+    "number": 34,
     "slugs": [
-      "magnolia",
-      "magnolia-west",
-      "malakoff",
-      "malakoff-cross-roads",
-      "manor",
-      "manor-new-tech",
-      "mansfield",
-      "mansfield-lake-ridge",
-      "mansfield-legacy",
-      "mansfield-summit",
-      "mansfield-timberview",
-      "manvel",
-      "marble-falls",
-      "marfa",
-      "marion",
-      "marlin",
-      "marshall",
-      "mart",
-      "mason",
-      "matador-motley-county",
-      "mathis",
-      "maud",
-      "may",
-      "maypearl",
-      "mcallen"
+      "mcallen-memorial",
+      "mcallen-rowe",
+      "mccamey",
+      "mcgregor",
+      "mckinney",
+      "mckinney-boyd",
+      "mckinney-north",
+      "mclean",
+      "meadow",
+      "medina",
+      "medina-valley-creek-view",
+      "melissa",
+      "memphis",
+      "menard",
+      "mercedes",
+      "meridian",
+      "merkel",
+      "mertzon-irion-county",
+      "mesquite",
+      "mesquite-horn",
+      "mesquite-poteet",
+      "mesquite-ptaa",
+      "mexia",
+      "miami",
+      "midland"
     ],
-    "state": "VERIFIED_BATCH_033_COMPLETE",
-    "dateAssigned": "2026-12-17",
-    "selectionRule": "First 25 unreviewed canonicals in protected Batch032 registry order; assignments only",
-    "individuallyVerified": 25,
-    "remainingAssigned": 0,
-    "assignmentBranch": "prep/football-b033-held-intake-20261217",
+    "state": "BATCH_034_OWNER_EXCEPTION_PENDING_PRODUCTION_PROOF",
+    "heldSlugs": [
+      "mesquite-ptaa"
+    ],
+    "dateAssigned": "2026-12-19",
+    "selectionRule": "Exact 25 protected registry reservations; owner-approved Batch034 one-time hold only",
+    "individuallyVerified": 0,
+    "remainingAssigned": 25,
+    "assignmentBranch": "prep/football-b034-one-time-policy",
     "maxSchoolsPerBatch": 25,
     "currentSchool": null,
     "nextSchool": null,
-    "implementedOnBranch": 25,
-    "remainingToImplement": 0,
-    "remainingToVerify": 0,
-    "notes": "Exact signed protected deployment and independent original ZIP audit: 75 rendered identity/viewport cases and PNG decodes, 25 campus county reciprocals and 25 Google/Bing delivery checks, 18 Google sitemap eligible and 7 staged in the Bing-only supplemental feed. No actual Google indexing, live scores, photo rights, manual accessibility or human signoff claimed.",
-    "noNextBatchAssigned": true,
-    "verifiedAt": "2026-12-18",
-    "completionBasis": "Deploy #50223765920 attempt 1, ledger #8653980047/status #25175653518; original live Chrome #50226815293 artifact #17196865710; independent hosted audit #50228415564 artifact #17195808149.",
-    "technicalAcceptance": {
-      "schoolCount": 25,
-      "viewports": [
-        1366,
-        390,
-        320
-      ],
-      "schoolCasesPassed": 75,
-      "schoolCasesFailed": 0,
-      "countyCasesPassed": 25,
-      "countyCasesFailed": 0,
-      "screenshotsSaved": 75,
-      "browserExecutionCount": 1,
-      "workerVersionMatchesDeploy": true,
-      "observedWorkerVersions": [
-        "0f72f1a8-f894-4ebf-a350-2e501154c6b2"
-      ],
-      "closingWorkerVersion": "0f72f1a8-f894-4ebf-a350-2e501154c6b2",
-      "productionDeploymentGitSha": "4206aaa3da69f4b42429aa6c239edc4de8883b1a",
-      "chromeRunId": 50226815293,
-      "chromeRunAttempt": 1,
-      "chromeJobId": 154907194042,
-      "chromeArtifactId": 17196865710,
-      "artifactSha256": "1e2428aaae7c96370815f9b9f7c48c64d24f4c87e76638909c87978f7492e26f",
-      "chromeArtifactBytes": 68423667,
-      "githubWorkerLedgerDeploymentId": 8653980047,
-      "verifiedLedgerStatusId": 25175653518,
-      "productionDeploymentRunId": 50223765920,
-      "productionDeploymentRunAttempt": 1,
-      "googleDeliveryPolicyChecks": 25,
-      "googleSitemapEligible": 18,
-      "googlebotStagedBingOnly": 7,
-      "googleEligibilityManifestGitBlob": "23b64dbdc2787f597a9a8bf3d0a15354f66081a7",
-      "independentArtifactAuditRunId": 50228415564,
-      "independentArtifactAuditJobId": 154912390561,
-      "independentArtifactAuditArtifactId": 17195808149,
-      "independentArtifactAuditArtifactSha256": "1d5f12d5a71c11552b1760602eea468e006e29552822abc6114be09c64953ddf",
-      "independentZipSha256Matches": true,
-      "independentPngDecodes": 75,
-      "independentVerifiedSportsTeamIdentities": 25,
-      "independentRenderedIdentityViewportCases": 75,
-      "mobileIdentityValuesSeparatelySerialized": true,
-      "openingAndClosingOrigins": [
-        "https://texasdefined.com",
-        "https://texasdefined-site.freddy-coppola.workers.dev"
-      ],
-      "manualAccessibilityAccepted": false,
-      "schoolPhotoReuseRightsAccepted": false,
-      "editorialHumanSignoffsClaimed": 0,
-      "independentPinnedSourceBlobCount": 10,
-      "negativeControlsRejected": 5
-    }
+    "implementedOnBranch": 24,
+    "remainingToImplement": 1,
+    "remainingToVerify": 25,
+    "notes": "24 source-implemented profiles pending protected production browser and independent artifact proof. Mesquite PTAA stays reserved NOT_REVIEWED. No graduation or Batch035 assignment.",
+    "noNextBatchAssigned": true
   },
   "statusValues": [
     "NOT_REVIEWED",
@@ -26026,8 +25975,8 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/5AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/mcallen-memorial",
-      "status": "NOT_REVIEWED",
-      "batch": null
+      "status": "IMPLEMENTED",
+      "batch": 34
     },
     {
       "id": "uil:mcallen-rowe",
@@ -26040,8 +25989,8 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/5AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/mcallen-rowe",
-      "status": "NOT_REVIEWED",
-      "batch": null
+      "status": "IMPLEMENTED",
+      "batch": 34
     },
     {
       "id": "uil:mccamey",
@@ -26054,8 +26003,8 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/2AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/mccamey",
-      "status": "NOT_REVIEWED",
-      "batch": null
+      "status": "IMPLEMENTED",
+      "batch": 34
     },
     {
       "id": "uil:mcgregor",
@@ -26068,8 +26017,8 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/3AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/mcgregor",
-      "status": "NOT_REVIEWED",
-      "batch": null
+      "status": "IMPLEMENTED",
+      "batch": 34
     },
     {
       "id": "uil:mckinney",
@@ -26082,8 +26031,8 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/6ABBFB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/mckinney",
-      "status": "NOT_REVIEWED",
-      "batch": null
+      "status": "IMPLEMENTED",
+      "batch": 34
     },
     {
       "id": "uil:mckinney-boyd",
@@ -26096,8 +26045,8 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/6ABBFB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/mckinney-boyd",
-      "status": "NOT_REVIEWED",
-      "batch": null
+      "status": "IMPLEMENTED",
+      "batch": 34
     },
     {
       "id": "uil:mckinney-north",
@@ -26110,8 +26059,8 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/5AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/mckinney-north",
-      "status": "NOT_REVIEWED",
-      "batch": null
+      "status": "IMPLEMENTED",
+      "batch": 34
     },
     {
       "id": "uil:mclean",
@@ -26124,8 +26073,8 @@
       "format": "6-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/1AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/mclean",
-      "status": "NOT_REVIEWED",
-      "batch": null
+      "status": "IMPLEMENTED",
+      "batch": 34
     },
     {
       "id": "uil:meadow",
@@ -26138,8 +26087,8 @@
       "format": "6-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/1AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/meadow",
-      "status": "NOT_REVIEWED",
-      "batch": null
+      "status": "IMPLEMENTED",
+      "batch": 34
     },
     {
       "id": "uil:medina",
@@ -26152,8 +26101,8 @@
       "format": "6-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/1AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/medina",
-      "status": "NOT_REVIEWED",
-      "batch": null
+      "status": "IMPLEMENTED",
+      "batch": 34
     },
     {
       "id": "uil:medina-valley-creek-view",
@@ -26166,8 +26115,8 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/4AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/medina-valley-creek-view",
-      "status": "NOT_REVIEWED",
-      "batch": null
+      "status": "IMPLEMENTED",
+      "batch": 34
     },
     {
       "id": "uil:melissa",
@@ -26180,8 +26129,8 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/5AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/melissa",
-      "status": "NOT_REVIEWED",
-      "batch": null
+      "status": "IMPLEMENTED",
+      "batch": 34
     },
     {
       "id": "uil:memphis",
@@ -26194,8 +26143,8 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/2AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/memphis",
-      "status": "NOT_REVIEWED",
-      "batch": null
+      "status": "IMPLEMENTED",
+      "batch": 34
     },
     {
       "id": "uil:menard",
@@ -26208,8 +26157,8 @@
       "format": "6-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/1AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/menard",
-      "status": "NOT_REVIEWED",
-      "batch": null
+      "status": "IMPLEMENTED",
+      "batch": 34
     },
     {
       "id": "uil:mercedes",
@@ -26222,8 +26171,8 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/5AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/mercedes",
-      "status": "NOT_REVIEWED",
-      "batch": null
+      "status": "IMPLEMENTED",
+      "batch": 34
     },
     {
       "id": "uil:meridian",
@@ -26236,8 +26185,8 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/2AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/meridian",
-      "status": "NOT_REVIEWED",
-      "batch": null
+      "status": "IMPLEMENTED",
+      "batch": 34
     },
     {
       "id": "uil:merkel",
@@ -26250,8 +26199,8 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/3AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/merkel",
-      "status": "NOT_REVIEWED",
-      "batch": null
+      "status": "IMPLEMENTED",
+      "batch": 34
     },
     {
       "id": "uil:mertzon-irion-county",
@@ -26264,8 +26213,8 @@
       "format": "6-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/1AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/mertzon-irion-county",
-      "status": "NOT_REVIEWED",
-      "batch": null
+      "status": "IMPLEMENTED",
+      "batch": 34
     },
     {
       "id": "uil:mesquite",
@@ -26278,8 +26227,8 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/5AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/mesquite",
-      "status": "NOT_REVIEWED",
-      "batch": null
+      "status": "IMPLEMENTED",
+      "batch": 34
     },
     {
       "id": "uil:mesquite-horn",
@@ -26292,8 +26241,8 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/6ABBFB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/mesquite-horn",
-      "status": "NOT_REVIEWED",
-      "batch": null
+      "status": "IMPLEMENTED",
+      "batch": 34
     },
     {
       "id": "uil:mesquite-poteet",
@@ -26306,8 +26255,8 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/5AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/mesquite-poteet",
-      "status": "NOT_REVIEWED",
-      "batch": null
+      "status": "IMPLEMENTED",
+      "batch": 34
     },
     {
       "id": "uil:mesquite-ptaa",
@@ -26321,7 +26270,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/3AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/mesquite-ptaa",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 34
     },
     {
       "id": "uil:mexia",
@@ -26334,8 +26283,8 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/3AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/mexia",
-      "status": "NOT_REVIEWED",
-      "batch": null
+      "status": "IMPLEMENTED",
+      "batch": 34
     },
     {
       "id": "uil:miami",
@@ -26348,8 +26297,8 @@
       "format": "6-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/1AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/miami",
-      "status": "NOT_REVIEWED",
-      "batch": null
+      "status": "IMPLEMENTED",
+      "batch": 34
     },
     {
       "id": "uil:midland",
@@ -26362,8 +26311,8 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/6ABBFB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/midland",
-      "status": "NOT_REVIEWED",
-      "batch": null
+      "status": "IMPLEMENTED",
+      "batch": 34
     },
     {
       "id": "uil:midland-greenwood",
