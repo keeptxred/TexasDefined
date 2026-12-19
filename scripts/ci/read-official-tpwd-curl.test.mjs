@@ -20,3 +20,17 @@ return {stdout:'\n302\thttps://tpwd.texas.gov/next'};
 });
 assert.equal(result.status,302);assert.equal(result.headers.get('location'),'https://tpwd.texas.gov/next');
 console.log('9 offline transport-policy fixtures passed');
+const cleanOutput=/SECRET|example\.invalid|stderr|--url/;
+for (const [failure, expected] of [
+  [{code:6},'dns; exit 6'], [{code:7},'connect; exit 7'],
+  [{code:28},'timeout; exit 28'], [{code:35},'tls; exit 35'],
+  [{code:60},'tls; exit 60'], [{code:99},'other; exit 99'],
+  [{code:'ENOENT'},'missing-curl'], [{code:'ERR_CHILD_PROCESS_STDIO_MAXBUFFER'},'output-limit'],
+  [{name:'AbortError'},'deadline'], [{killed:true},'child-terminated'],
+  [{code:'SECRET'},'unknown'],
+]) {
+  await assert.rejects(curlOfficial(A,{signal:new AbortController().signal,remainingMs:9000},async()=>{
+    throw Object.assign(new Error('SECRET --url https://example.invalid'), failure, {stderr:'SECRET'});
+  }), error=>error.message==='official curl transport failed ('+expected+')'&&!cleanOutput.test(error.message));
+}
+console.log('11 offline safe curl error-classification fixtures passed');
