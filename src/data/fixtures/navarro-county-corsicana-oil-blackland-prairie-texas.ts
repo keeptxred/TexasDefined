@@ -35,6 +35,8 @@ export const navarroCountyCorsicanaOilBlacklandPrairieArticle: Article = {
   ],
   featured: false,
   internalLinks: [
+    { href: "/destination/pioneer-village-corsicana", label: "Explore Pioneer Village in Corsicana", description: "See the Lefty Frizzell Museum and the Wolf Brand chili truck on the same visit." },
+    { href: "/texas-chili-con-carne-history", label: "Read the history of Texas chili", description: "Place Corsicana’s Wolf Brand story alongside the earlier history of chili con carne." },
     { href: "/browse/counties", label: "Browse Texas counties", description: "Explore all 254 Texas county references and county guides." },
     { href: "/county/ellis", label: "Explore Ellis County", description: "Continue north toward Waxahachie, Ennis and the Blackland Prairie south of Dallas." },
     { href: "/county/hill", label: "Explore Hill County", description: "Head west toward Hillsboro, cotton country and Lake Whitney." },
@@ -77,7 +79,7 @@ export const navarroCountyCorsicanaOilBlacklandPrairieArticle: Article = {
 
     h("Oil was discovered by accident in 1894"),
     p("Navarro County's most famous industrial story began with a search for water rather than petroleum. In 1894, a drilling crew working on a new municipal water supply for Corsicana struck oil. The discovery initially looked like a nuisance, but local entrepreneurs soon recognized its commercial potential."),
-    p("The Corsicana field became the first Texas oilfield to produce petroleum in economically important quantities. Production encouraged more drilling, attracted capital and demonstrated that Texas could support a commercial oil industry. It preceded the 1901 Spindletop gusher near Beaumont and belongs to the essential prehistory of the state's petroleum economy."),
+    p("The National Register nomination for the discovery well dates the oil strike to June 9, 1894. The Texas State Library and Archives Commission distinguishes this field from an earlier successful oil well in Brown County in 1880: Corsicana became the state’s first significant commercial oil venture, not the site of its first successful well. Production encouraged more drilling, attracted capital and demonstrated that Texas could support a commercial oil industry. It preceded the 1901 Spindletop gusher near Beaumont and belongs to the essential prehistory of the state's petroleum economy."),
 
     h("Corsicana helped pioneer refining in Texas"),
     p("Oil production quickly created demand for storage, transport and processing. By the late 1890s, Corsicana had a refinery capable of turning local crude into useful products. The J. S. Cullinan Company operation is often described as the first relatively modern refinery in Texas."),
@@ -87,6 +89,9 @@ export const navarroCountyCorsicanaOilBlacklandPrairieArticle: Article = {
     p("The combined effects of agriculture, railroads and oil allowed Corsicana to support institutions uncommon in smaller county seats. Banks, manufacturers, newspapers, schools, hospitals and civic organizations expanded as the city became a service center for a wide rural area."),
     p("Downtown still reflects that period of accumulated wealth. Commercial blocks, churches, public buildings and restored landmarks create a walkable record of late nineteenth- and early twentieth-century growth. Later highway development moved some activity away from the historic core, but the courthouse district remains the best place to read the city's older geography."),
 
+    h("A short downtown walk connects food and music history"),
+    p("In 2023 Corsicana marked 175 years since the selection of its townsite. The city’s anniversary calendar scheduled an October 12 time-capsule ceremony as part of the anniversary program. Start a downtown walk at Beaton Street and Fifth Avenue, near where Lyman Davis sold chili from a wagon beside the Blue Front Saloon in 1895. Visit Corsicana identifies the Kaiser Bill bronze there as a likeness of Davis’s pet wolf, the brand’s namesake. At Pioneer Village, the chili truck and Lefty Frizzell Museum give visitors a closer look at two of these local stories in one museum stop."),
+    p("Collin Street Bakery began on Collin Street in 1896. The downtown café now lists its address as 401 West Seventh Avenue, a different site from the original shop. Downtown is also a place to trace two Corsicana-born musicians: honky-tonk singer Lefty Frizzell and songwriter Billy Joe Shaver. The city scheduled Shaver’s bronze unveiling for October 28, 2025, and KERA confirmed it took place that day. Find the bronze across from the Palace Theatre. The Warehouse Living Arts Center is a separate downtown community theater that began at Navarro College in 1971; check the operator’s calendar if you want to see a performance."),
     h("Navarro College added a postwar educational anchor"),
     p("Navarro College was created in 1946 after county voters approved a public junior college. Its first student body included many World War II veterans using benefits under the GI Bill, and classes initially met at a former wartime flight-training site south of Corsicana."),
     p("The college moved to its present west Corsicana campus in 1951 and grew into an important regional institution. It gives the county an educational role that extends beyond local schools and helps support cultural resources, athletics and workforce development."),
@@ -99,6 +104,7 @@ export const navarroCountyCorsicanaOilBlacklandPrairieArticle: Article = {
     p("Navarro Mills Lake lies west of Corsicana on Richland Creek in the Trinity River basin. Federal construction began around 1960, and impoundment followed in 1963. The project was built primarily for flood control and water supply, with recreation becoming an important additional use."),
     p("The reservoir now supports boating, fishing, camping, wildlife habitat and public access managed by the U.S. Army Corps of Engineers. Its water also serves Corsicana and other communities. The lake is a modern infrastructure project, but it sits within the same creek system that shaped settlement and agriculture long before the dam was built."),
 
+    p("Lake Halbert Park is a Corsicana municipal stop, not another name for Navarro Mills Lake or Richland-Chambers Reservoir. Choose it for a shorter side trip from downtown; plan either larger reservoir separately and check its managing authority for access and conditions."),
     h("The Trinity River marks an eastern edge"),
     p("The Trinity River is both a county boundary and a reminder that Navarro County belongs to a much larger watershed. Water flowing through Richland Creek, Chambers Creek and smaller tributaries ultimately joins the Trinity and continues toward the Gulf of Mexico."),
     p("Bottomlands near the river differ from the open prairie farther west. They support more woodland, wetlands and floodplain habitat, adding ecological variety to a county often associated mainly with cotton fields and rolling black soil."),
@@ -134,5 +140,20 @@ export const navarroCountyCorsicanaOilBlacklandPrairieArticle: Article = {
     h("What defines Navarro County"),
     p("Navarro County is defined by connections. Prairie soils connected farmers to cotton markets. Railroads connected Corsicana to the state and nation. Oil connected local geology to a new industrial economy. Reservoirs connected rural watersheds to municipal growth, while highways later connected the county to Dallas and Houston."),
     p("Those connections are still visible in the landscape. A visitor can stand at the restored courthouse, follow the route of old rail lines, cross open Blackland fields, visit a college museum and finish the day beside a federal reservoir. Together they explain why Navarro County occupies a distinctive place in the story of North and Central Texas."),
+  ],
+  sources: [
+    { label: "Texas State Library and Archives Commission — early Texas commercial oil", url: "https://www.tsl.texas.gov/exhibits/railroad/oil/page1.html" },
+    { label: "National Register nomination — Corsicana discovery well", url: "https://atlas.thc.texas.gov/NR/pdfs/77001462/77001462.pdf#page=3" },
+    { label: "City of Corsicana — 2023 anniversary calendar", url: "https://www.cityofcorsicana.com/AgendaCenter/ViewFile/Agenda/_09252023-702#page=54" },
+    { label: "City of Corsicana — chili origins and location", url: "https://www.cityofcorsicana.com/470/Fun-Facts" },
+    { label: "Visit Corsicana — bakery and Kaiser Bill bronzes", url: "https://visitcorsicana.com/bronzes-3/" },
+    { label: "Texas Time Travel — original and current Collin Street Bakery sites", url: "https://texastimetravel.com/directory/collin-street-bakery/" },
+    { label: "Collin Street Bakery — current café locations", url: "https://collinstreet.com/pages/cafe-locations" },
+    { label: "Texas Country Music Hall of Fame — Lefty Frizzell", url: "https://tcmhof.com/latest-inductees" },
+    { label: "Nashville Songwriters Hall of Fame — Billy Joe Shaver", url: "https://www.nashvillesongwritersfoundation.com/Site/inductee?entry_id=2827" },
+    { label: "City of Corsicana Parks & Recreation Board — Shaver bronze unveiling date", url: "https://cityofcorsicana.com/ArchiveCenter/ViewFile/Item/3183#page=1" },
+    { label: "KERA — Shaver unveiling and statue location", url: "https://www.keranews.org/arts-culture/2025-11-25/corsicana-honors-late-outlaw-country-singer-songwriter-billy-joe-shaver-with-statue" },
+    { label: "Warehouse Living Arts Center — community theatre history", url: "https://www.thewlac.com/who-we-are.html" },
+    { label: "City of Corsicana — Lake Halbert Park", url: "https://cityofcorsicana.com/Facilities/Facility/Details/Lake-Halbert-Park-21" },
   ],
 };
