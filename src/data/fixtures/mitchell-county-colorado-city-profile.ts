@@ -5,7 +5,7 @@ export const mitchellCountyColoradoCityProfileArticle: Article = {
   id: "county-mitchell-colorado-city-profile", brandId: "texasdefined",
   slug: "mitchell-county-colorado-city-cattle-railroads-colorado-river-west-texas",
   title: "Mitchell County: Colorado City, Cattle Trails, Railroads and the Colorado River",
-  dek: "Mitchell County is a West Texas crossroads where Colorado City's cattle-boom history, the Texas & Pacific railroad, ranching, cotton, oil, reservoirs and the upper Colorado River meet.",
+  dek: "Explore Mitchell County through Colorado City's railroad boom, Renderbrook Ranch, Lake Champion mammoth fossils, and Lake Colorado City State Park.",
   category: "texas-history", region: "panhandle",
   hero: { src: "https://commons.wikimedia.org/wiki/Special:Redirect/file/Mitchell_County_Courthouse_September_2020.jpg?width=1600", alt: "Mitchell County Courthouse in Colorado City, Texas", width: 7213, height: 4814, credit: "Aualliso · CC BY-SA 4.0 · Wikimedia Commons" },
   authorId: "a-hollis", publishedAt: "2026-08-20", readingMinutes: 12,
