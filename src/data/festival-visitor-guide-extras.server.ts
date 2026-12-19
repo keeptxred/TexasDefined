@@ -149,16 +149,16 @@ const festivalGuideExtras: readonly Extras[] = [
     "slug": "dickens-on-the-strand",
     "quickFacts": [
       {
-        "label": "2026 festival",
-        "value": "December 4–6"
+        "label": "2027 festival",
+        "value": "December 3–5, 2027"
       },
       {
-        "label": "Friday access",
-        "value": "Fezziwig's Friday, 5–9 p.m., free"
+        "label": "2027 admission",
+        "value": "Prices and ticket sale date not confirmed"
       },
       {
-        "label": "Saturday / Sunday",
-        "value": "Saturday 10 a.m.–9 p.m.; Sunday noon–6 p.m."
+        "label": "2027 daily hours",
+        "value": "Not yet confirmed"
       },
       {
         "label": "Venue",
@@ -167,8 +167,8 @@ const festivalGuideExtras: readonly Extras[] = [
     ],
     "planningSections": [
       {
-        "title": "How much will 2026 admission cost?",
-        "body": "The Galveston Historical Foundation lists free Friday admission, with paid Saturday and Sunday entry. The initial published standard admission was $20 for adults and $13 for ages 7–12; the organizer announced a $5 increase on November 20. Check the current checkout rather than relying on those early prices. Children 6 and under enter free. VIP and special-event admission are separate."
+        "title": "When is Dickens on The Strand in 2027?",
+        "body": "Galveston Historical Foundation confirms December 3–5, 2027 at Galveston’s historic Strand. Daily hours, admission prices, and the ticket sale date are not confirmed. Wait for the organizer’s 2027 admission information before budgeting for a particular day."
       },
       {
         "title": "Walkable districts and accessible arrival",
@@ -176,7 +176,7 @@ const festivalGuideExtras: readonly Extras[] = [
       },
       {
         "title": "What to wear and what to leave behind",
-        "body": "Victorian dress is encouraged, and the organizer advertises half-price admission for visitors in Victorian costume, available at the gate only. Check the current terms before buying. Pets, ice chests and recreational wheeled devices are restricted; costume props can be screened."
+        "body": "Victorian dress is part of the festival. At the 2026 edition, a costume discount was advertised at the gate only; do not assume the discount will return in 2027. Pets, ice chests and recreational wheeled devices are restricted; costume props can be screened."
       },
       {
         "title": "A family-friendly Galveston weekend",
@@ -197,7 +197,7 @@ const festivalGuideExtras: readonly Extras[] = [
     ],
     "sources": [
       {
-        "label": "Galveston Historical Foundation 2026 tickets and special events",
+        "label": "Historical source: Galveston Historical Foundation 2026 tickets and special events",
         "url": "https://www.galvestonhistory.org/events/dickens-on-the-strand/tickets"
       },
       {

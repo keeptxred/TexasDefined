@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-18T16:49:52.791Z",
+  "fetchedAt": "2026-12-19T15:56:39.274Z",
   "candidates": [
     {
       "name": "Behind the Chutes Tour Experience San Antonio Stock Show & Rodeo",
@@ -371,7 +371,8 @@
         "2027-03-11",
         "2027-03-12",
         "2027-03-13",
-        "2027-03-16"
+        "2027-03-16",
+        "2027-03-18"
       ],
       "venues": [
         "Reliant Stadium"
@@ -385,7 +386,8 @@
         "Z7r9jZ1AAZJjY",
         "Z7r9jZ1AAZJjs",
         "Z7r9jZ1AAZJjw",
-        "Z7r9jZ1AAZJjy"
+        "Z7r9jZ1AAZJjy",
+        "Z7r9jZ1AAZJqZ"
       ],
       "officialTicketUrls": [
         "https://www.ticketmaster.com/event/Z7r9jZ1AAZJj0",
@@ -396,7 +398,8 @@
         "https://www.ticketmaster.com/event/Z7r9jZ1AAZJjY",
         "https://www.ticketmaster.com/event/Z7r9jZ1AAZJjs",
         "https://www.ticketmaster.com/event/Z7r9jZ1AAZJjw",
-        "https://www.ticketmaster.com/event/Z7r9jZ1AAZJjy"
+        "https://www.ticketmaster.com/event/Z7r9jZ1AAZJjy",
+        "https://www.ticketmaster.com/event/Z7r9jZ1AAZJqZ"
       ],
       "status": "requires-organizer-verification",
       "evidence": {
@@ -608,7 +611,6 @@
       "name": "Premier Womens Rodeo",
       "city": "Fort Worth",
       "dates": [
-        "2026-12-18",
         "2026-12-19",
         "2026-12-20"
       ],
@@ -617,12 +619,10 @@
       ],
       "ticketmasterIds": [
         "Z7r9jZ1A70g86",
-        "Z7r9jZ1A7OYp7",
         "Z7r9jZ1A7OYpA"
       ],
       "officialTicketUrls": [
         "https://www.ticketmaster.com/event/Z7r9jZ1A70g86",
-        "https://www.ticketmaster.com/event/Z7r9jZ1A7OYp7",
         "https://www.ticketmaster.com/event/Z7r9jZ1A7OYpA"
       ],
       "status": "requires-organizer-verification",
@@ -1336,7 +1336,6 @@
       "name": "South Pole Illuminated Festival  - McAllen Convention Center",
       "city": "McAllen",
       "dates": [
-        "2026-12-18",
         "2026-12-19",
         "2026-12-20"
       ],
@@ -1345,11 +1344,9 @@
       ],
       "ticketmasterIds": [
         "G5dIZ_piaUIvX",
-        "G5dIZ_piaVFvq",
         "G5dIZ_piagbvc"
       ],
       "officialTicketUrls": [
-        "https://www.ticketmaster.com/south-pole-illuminated-festival-2026-mcallen-mcallen-texas-12-18-2026/event/3A00656B09D0805D",
         "https://www.ticketmaster.com/south-pole-illuminated-festival-2026-mcallen-mcallen-texas-12-19-2026/event/3A00656B09D5806D",
         "https://www.ticketmaster.com/south-pole-illuminated-festival-2026-mcallen-mcallen-texas-12-20-2026/event/3A00656B09DA807E"
       ],
