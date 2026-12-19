@@ -632,7 +632,7 @@ export function loadMajorEventPageServer(slug: string) {
           ...(occurrenceEnrichment.organizer.url ? { url: occurrenceEnrichment.organizer.url } : {}),
         }
       : undefined;
-    const offers = occurrenceEnrichment?.offers?.filter((offer) => majorEventOfferIsActionable(offer)).map((offer) => ({
+    const offers = majorEventHasUnconfirmedTicketing(event.slug) ? undefined : occurrenceEnrichment?.offers?.filter((offer) => majorEventOfferIsActionable(offer)).map((offer) => ({
       "@type": "Offer",
       name: offer.name,
       url: offer.url,
@@ -662,7 +662,7 @@ export function loadMajorEventPageServer(slug: string) {
       location,
       ...(occurrenceEnrichment?.image ? { image: [occurrenceEnrichment.image.url] } : {}),
       ...(organizer ? { organizer } : {}),
-      ...(!majorEventHasUnconfirmedTicketing(event.slug) && !expiredConfirmedOccurrence && majorEventGuideOffersAllowed(occurrenceEnrichment?.lifecycle?.status, window.endDate ?? window.startDate) && offers?.length ? { offers } : {}),
+      ...(!expiredConfirmedOccurrence && majorEventGuideOffersAllowed(occurrenceEnrichment?.lifecycle?.status, window.endDate ?? window.startDate) && offers?.length ? { offers } : {}),
       ...(performers?.length ? { performer: performers } : {}),
     };
   });
