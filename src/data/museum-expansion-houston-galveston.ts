@@ -4,6 +4,89 @@ const SOURCE_CHECKED_AT = "2026-08-30";
 
 export const houstonGalvestonMuseumDestinations: Destination[] = [
   {
+    "id": "museum-expansion-ocean-star-galveston",
+    "brandId": "texasdefined",
+    "slug": "ocean-star-offshore-drilling-rig-museum-galveston",
+    "name": "Ocean Star Museum",
+    "summary": "Board a retired offshore drilling rig from Galveston’s Pier 19 and explore three exhibit levels, with rig machinery, drill bits and models that explain how offshore platforms differ.",
+    "category": "historic-sites",
+    "region": "gulf-coast",
+    "nearestTown": "Galveston",
+    "county": "Galveston County",
+    "coordinates": {
+      "lat": 29.3114,
+      "lng": -94.7906
+    },
+    "hero": {
+      "src": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Ocean_Star_Drilling_Rig_Galveston_Texas_2024.jpg?width=1600",
+      "alt": "Ocean Star offshore drilling rig at Galveston Harbor",
+      "width": 1600,
+      "height": 1067,
+      "credit": "Larry D. Moore · CC BY 4.0 · Wikimedia Commons · resized for web"
+    },
+    "address": "2002 Wharf Road, Galveston, TX 77550",
+    "officialUrl": "https://energyeducation.org/oceanstar/",
+    "managingAuthority": "Energy Education Foundation",
+    "sourceCheckedAt": "2026-12-18",
+    "updatedAt": "2026-12-18",
+    "bestSeason": "An indoor museum with a pier approach and exterior decks. Check the weather if you plan to spend time outside.",
+    "entryNote": "The operator lists Wednesday–Sunday, 10 a.m.–5 p.m., with tickets sold until 4 p.m. Check its published hours and holiday exceptions before visiting. Allow about 90 minutes for a self-guided visit.",
+    "directions": "Use the operator’s Pier 19 map to find the ticket office and pedestrian bridge. No boat is needed.",
+    "accessibilityNotes": "The museum operator says the entrance bridge is wheelchair accessible, an elevator serves the museum, and wheelchairs can navigate the rig floor and pipe deck. Check with the operator for specific access needs.",
+    "highlights": [
+      "Retired jack-up drilling rig",
+      "Three levels of self-guided exhibits",
+      "Rig-floor machinery and scale models",
+      "Pedestrian bridge from Pier 19"
+    ],
+    "bodyHeadings": {
+      "0": "From the pier to the rig",
+      "1": "A route through the exhibits",
+      "2": "What to check before driving",
+      "3": "Pair it with a second Galveston museum"
+    },
+    "body": [
+      "Start at the Pier 19 ticket office, then take the pedestrian bridge to a rig that worked in the Gulf of Mexico before becoming a museum in 1997. The platform itself is part of the exhibit. Visitors can see the rig floor and pipe deck, but not the hull. The crew quarters shown in the museum are a reconstruction, not preserved rooms from this rig.",
+      "Start with the introductory film if offshore drilling is new to you. At the models, look at what supports each type of platform, then see how the real equipment sits on the rig floor. If you’re visiting with children, ask them to find a model platform, a drill bit and equipment built to work underwater. The museum is run by an industry education foundation; its exhibits explain offshore drilling from that perspective.",
+      "An hour is enough for a focused visit, but leave about 90 minutes for the film, three exhibit levels and the decks. The museum offers no designated parking or validation. The operator identifies Port-managed spaces near the gift shop, parking at Pier 21 and metered city streets; check signs before paying. There is no food service on the rig, so plan meals before boarding or afterward.",
+      "For a day about working machinery, pair the rig with Galveston Railroad Museum’s locomotives and depot. For a different view of the harbor, choose the historic seaport and tall ship ELISSA, operated by Galveston Historical Foundation; check each attraction separately rather than assuming one ticket or schedule covers both. The Bryan Museum is an alternative if Texas and American West history is the main reason for your trip."
+    ],
+    "bodyReferences": {
+      "3": [
+        {
+          "href": "/destination/galveston-railroad-museum",
+          "label": "Galveston Railroad Museum"
+        },
+        {
+          "href": "/destination/bryan-museum-galveston",
+          "label": "The Bryan Museum"
+        }
+      ]
+    },
+    "visitorFaqs": [
+      {
+        "question": "Do I need a boat to board Ocean Star?",
+        "answer": "No. The ticket office is on Pier 19, and a pedestrian bridge connects the pier to the rig.",
+        "sourceUrl": "https://energyeducation.org/oceanstar/"
+      },
+      {
+        "question": "Can I tour the hull or original living quarters?",
+        "answer": "No public tours enter the hull. The original living space was converted to exhibits; the museum displays reconstructed quarters.",
+        "sourceUrl": "https://energyeducation.org/oceanstar/"
+      },
+      {
+        "question": "Does the museum validate parking?",
+        "answer": "No. Check the posted rules for pier spaces, nearby lots or metered street parking.",
+        "sourceUrl": "https://energyeducation.org/oceanstar/"
+      },
+      {
+        "question": "Where can I check accessibility before a visit?",
+        "answer": "The museum operator describes the entrance bridge, elevator and deck access on its visitor page. It also links to a virtual tour.",
+        "sourceUrl": "https://energyeducation.org/oceanstar/"
+      }
+    ]
+  },
+  {
     id: "museum-expansion-mfah",
     brandId: "texasdefined",
     slug: "museum-of-fine-arts-houston",
