@@ -42,6 +42,7 @@ jobs:
           node --check scripts/ci/check-fishing-species-tpwd-sources.mjs
           node --check scripts/ci/validate-fishing-thirteen-authority.mjs
           node --check scripts/ci/check-fishing-13-source-state.mjs
+          node --test scripts/ci/read-official-tpwd-curl.test.mjs
           node --check scripts/ci/verify-fishing-thirteen-production.mjs
           node --check scripts/ci/verify-fishing-thirteen-mobile.mjs
       - name: Validate the thirteen fishing authority pages
