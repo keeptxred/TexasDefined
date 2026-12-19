@@ -41,7 +41,7 @@ jobs:
             exit 0
           fi
           git diff --name-only HEAD^ HEAD > /tmp/td-qa-changed-files.txt
-          if grep -Eiq '^(src/(routes|components|data)/.*(fishing|shirt|shop|store|product|checkout|affiliate)|scripts/production/verify-fishing-shirts-|[.]github/workflows/verify-fishing-shirts-production[.]yml)' /tmp/td-qa-changed-files.txt; then
+          if grep -Eiq '^(src/(routes|components|data)/.*(fishing|shirt|shop|store|product|checkout|affiliate)|src/lib/shop-variant-order[.]ts$|scripts/ci/shop-variant-order[.]test[.]mjs$|scripts/production/verify-fishing-shirts-|[.]github/workflows/verify-fishing-shirts-production[.]yml)' /tmp/td-qa-changed-files.txt; then
             echo "run=true" >> "$GITHUB_OUTPUT"
             echo "Relevant deployed source changed: run focused browser QA."
           else
