@@ -1,0 +1,57 @@
+{
+  "status": "SOURCE_PREP_ONLY",
+  "records": [
+    {
+      "slug": "medina-valley-creek-view",
+      "mascot": "Cougars",
+      "identitySource": "https://creekviewhs.mvisd.com/apps/news/article/2118056?categoryId=25079",
+      "campusId": null,
+      "campusKey": "mvisd-creek-view-308-county-road-381",
+      "county": "Medina",
+      "countySource": "https://geocoding.geo.census.gov/geocoder/geographies/onelineaddress?address=308+County+Road+381+San+Antonio+TX+78253&benchmark=Public_AR_Current&vintage=Current_Current&format=json",
+      "watch": "https://creekviewhs.mvisd.com/apps/events/",
+      "campusIdentitySource": "https://creekviewhs.mvisd.com/apps/contact/",
+      "note": "Census match applies to exact district-listed street; do not infer an NCES identifier for this new campus."
+    },
+    {
+      "slug": "melissa",
+      "mascot": "Cardinals",
+      "identitySource": "https://www.melissaisd.org/o/athletics/article/2600216/",
+      "campusId": "483012010505",
+      "campusKey": "483012010505",
+      "county": "Collin",
+      "countySource": "https://nces.ed.gov/ccd/schooLSearch/school_detail.asp?ID=483012010505",
+      "watch": "https://www.melissaisd.org/o/athletics/live-feed"
+    },
+    {
+      "slug": "memphis",
+      "mascot": "Cyclones",
+      "identitySource": "https://www.memphisisd.net/",
+      "campusId": "483018003381",
+      "campusKey": "483018003381",
+      "county": "Hall",
+      "countySource": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=483018003381",
+      "watch": "https://www.memphisisd.net/athletics"
+    },
+    {
+      "slug": "menard",
+      "mascot": "Yellowjackets",
+      "identitySource": "https://www.menardisd.net/article/3649783",
+      "campusId": "483021003385",
+      "campusKey": "483021003385",
+      "county": "Menard",
+      "countySource": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=483021003385",
+      "watch": "https://www.menardisd.net/athletics"
+    },
+    {
+      "slug": "mercedes",
+      "mascot": "Tigers",
+      "identitySource": "https://mhs.misdtx.net/live-feed/?page_no=2",
+      "campusId": "483025003388",
+      "campusKey": "483025003388",
+      "county": "Hidalgo",
+      "countySource": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=483025003388",
+      "watch": "https://mhs.misdtx.net/live-feed"
+    }
+  ]
+}
