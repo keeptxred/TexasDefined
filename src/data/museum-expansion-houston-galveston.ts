@@ -49,7 +49,7 @@ export const houstonGalvestonMuseumDestinations: Destination[] = [
       "Start at the Pier 19 ticket office, then take the pedestrian bridge to a rig that worked in the Gulf of Mexico before becoming a museum in 1997. The platform itself is part of the exhibit. Visitors can see the rig floor and pipe deck, but not the hull. The crew quarters shown in the museum are a reconstruction, not preserved rooms from this rig.",
       "Start with the introductory film if offshore drilling is new to you. At the models, look at what supports each type of platform, then see how the real equipment sits on the rig floor. If you’re visiting with children, ask them to find a model platform, a drill bit and equipment built to work underwater. The museum is run by an industry education foundation; its exhibits explain offshore drilling from that perspective.",
       "An hour is enough for a focused visit, but leave about 90 minutes for the film, three exhibit levels and the decks. The museum offers no designated parking or validation. The operator identifies Port-managed spaces near the gift shop, parking at Pier 21 and metered city streets; check signs before paying. There is no food service on the rig, so plan meals before boarding or afterward.",
-      "For a day about working machinery, pair the rig with Galveston Railroad Museum’s locomotives and depot. For a different view of the harbor, choose the historic seaport and tall ship ELISSA, operated by Galveston Historical Foundation; check each attraction separately rather than assuming one ticket or schedule covers both. The Bryan Museum is an alternative if Texas and American West history is the main reason for your trip."
+      "For a day about working machinery, pair the rig with Galveston Railroad Museum’s locomotives and depot. For a different view of the harbor, choose the historic seaport and tall ship ELISSA, operated by Galveston Historical Foundation; check each attraction separately rather than assuming one ticket or schedule covers both. The Bryan Museum is an alternative if Texas and American West history is the main reason for your trip. For naval history, see our Battleship Texas guide for shore views and restoration updates. Unlike Ocean Star, the battleship is closed for regular boarding."
     ],
     "bodyReferences": {
       "3": [
@@ -60,6 +60,10 @@ export const houstonGalvestonMuseumDestinations: Destination[] = [
         {
           "href": "/destination/bryan-museum-galveston",
           "label": "The Bryan Museum"
+        },
+        {
+          "href": "/destination/battleship-texas",
+          "label": "Battleship Texas: shore views and restoration updates"
         }
       ]
     },

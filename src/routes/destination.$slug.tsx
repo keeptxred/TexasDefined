@@ -167,6 +167,8 @@ function destinationExperienceTitle(name: string, categoryName: string) {
 // exceeded the internal 90-character live audit limit after brand suffixing.
 // Preserve the full institutional names in H1, schema and body copy.
 const DESTINATION_EDITORIAL_SEO_TITLES: Readonly<Record<string,string>> = {
+  "ocean-star-offshore-drilling-rig-museum-galveston": "Ocean Star Museum, Galveston: Rig Tour & Visitor Guide",
+  "battleship-texas": "Battleship Texas in Galveston: Closure, Viewing & Restoration",
   "red-river-valley-museum-vernon": "Red River Valley Museum, Vernon: Hours & Exhibits",
   "wilbarger-county-historical-museum-vernon": "Wilbarger County Historical Museum, Vernon: Visit Guide",
   "texas-broadcast-museum-kilgore": "Texas Broadcast Museum Kilgore: Hours, Admission & Exhibits",
@@ -460,7 +462,11 @@ const indexable = audit.readyForIndexing && (isPrimaryTripPlannerDestination(des
     return {
       meta: buildMeta(texasDefinedBrand, {
         title: isDavisHill ? "Davis Hill State Natural Area: Access & History" : destination.slug === "martin-creek-lake-state-park-rv-area" ? "Martin Creek Lake State Park RV Camping: Sites, Hookups & Rules" : destination.slug === "martin-creek-lake-state-park" ? "Martin Creek Lake State Park: Trails, Fishing & Camping" : isGainesvilleMedalMuseum ? "Medal of Honor Host City Museum, Gainesville: Hours & Visitor Guide" : isOldSocorro ? "Old Socorro Mission, Texas: Archaeology, History & Closure" : destination.slug === "mayborn-museum-waco" ? "Mayborn Museum Waco: Hours, Tickets & Exhibits" : isZapataMuseum ? "Zapata County Museum of History: Exhibits, Hours & Admission" : isYsletaMuseum ? "Ysleta del Sur Pueblo Museum: Exhibits, Hours & Tigua History" : isYoungCountyMuseum ? "Young County Museum Graham: Exhibits, Hours & History" : (DESTINATION_EDITORIAL_SEO_TITLES[destination.slug] ?? destinationSeoTitle(destination.name, categoryName)),
-        description: isDavisHill
+        description: destination.slug === "ocean-star-offshore-drilling-rig-museum-galveston"
+          ? "Visit Galveston’s Ocean Star Museum at Pier 19: tour a retired offshore drilling rig, with ticket cutoff, parking and wheelchair access tips."
+          : destination.slug === "battleship-texas"
+          ? "Battleship Texas is closed for regular tours. Learn where to see the ship in Galveston, follow restoration and check plans for its Pier 15 berth."
+          : isDavisHill
           ? "Davis Hill State Natural Area in Liberty County is not open for ordinary visits. Learn about its salt dome, Trinity River habitats, history and TPWD plans."
           : destination.slug === "texas-broadcast-museum-kilgore"
           ? "Visit Kilgore’s Texas Broadcast Museum: Friday–Saturday hours, admission, vintage TV cameras, working studios and the 1949 DuMont Telecruiser."
