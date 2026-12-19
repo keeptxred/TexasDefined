@@ -130,6 +130,7 @@ function sportsVenuePriority(entity: TexasEntityRecord) {
 }
 
 function searchIntentTitle(entity: TexasEntityRecord) {
+  if (entity.kind === 'county' && entity.slug === 'navarro') return 'Navarro County, Texas: Corsicana, Oil History & Lakes';
   if (entity.kind === 'county' && entity.slug === 'anderson') return 'Anderson County, Texas: Palestine, Railroads & Dogwoods';
   if (entity.kind === 'county' && entity.slug === 'van-zandt') return 'Van Zandt County, Texas: Canton, Van & First Monday';
   if (entity.kind === 'county' && entity.slug === 'cass') return 'Cass County, Texas: Linden Music, Courthouse & Atlanta';

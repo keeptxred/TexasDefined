@@ -8,7 +8,7 @@ export const navarroCountyCorsicanaOilBlacklandPrairieArticle: Article = {
   brandId: "texasdefined",
   slug: "navarro-county-corsicana-oil-blackland-prairie-texas",
   title: "Navarro County: Corsicana, Oil History and the Blackland Prairie",
-  dek: "Navarro County combines the courthouse streets of Corsicana with Blackland Prairie farms, railroad history, one of Texas's foundational oil stories, small towns and the lake country of the Trinity River basin.",
+  dek: "Explore Corsicana and Navarro County, Texas: the 1894 oil strike, Wolf Brand Chili, Collin Street Bakery, music landmarks and three distinct lakes.",
   category: "texas-history",
   region: "north-texas",
   hero: {

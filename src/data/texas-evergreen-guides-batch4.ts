@@ -5,7 +5,7 @@ export const TEXAS_EVERGREEN_GUIDES_BATCH4: Record<string, TexasEvergreenGuide> 
     slug: "texas-chili-con-carne-history",
     eyebrow: "A bowl of red with a San Antonio story",
     title: "Texas Chili Con Carne: Chili Queens, San Antonio and the Bowl of Red",
-    dek: "Texas chili history runs through San Antonio street food, chile peppers, cattle-country cooking, commercial chili powder and a long-running argument over what belongs in the pot.",
+    dek: "Trace Texas chili con carne from San Antonio’s Chili Queens to Gebhardt’s chili powder, Corsicana’s Wolf Brand Chili and Terlingua cookoffs.",
     quickAnswer: "Texas chili con carne is best understood as a San Antonio-centered food tradition with Mexican and Tejano roots, later amplified by commercial chili powder, cookoffs and statewide mythology. Historic Chili Queens sold chili and other foods in San Antonio plazas, while later writers and competitions helped turn a local dish into a Texas identity marker.",
     sections: [
       { heading: "San Antonio is the essential starting point", body: ["Historic San Antonio supported open-air chili stands where vendors known as Chili Queens served chili con carne alongside tamales, enchiladas and other foods. The stands were part of an evening street-food culture centered around downtown plazas and markets.", "That matters because chili did not emerge from a vacuum or from one modern cookbook. It grew inside a borderland food culture where Mexican, Tejano, Anglo and immigrant influences overlapped."], links: [{ href: "/texas-food-trail", label: "Texas Food Trail" }] },
