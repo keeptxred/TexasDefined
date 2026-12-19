@@ -1,3 +1,4 @@
+import { MESQUITE_PTAA_FOOTBALL_SLUG, MESQUITE_PTAA_FOOTBALL_STATUS } from './mesquite-ptaa-football-status';
 import { footballClassificationRank, footballProgramProfilePath } from './program-slugs';
 import { UIL_FOOTBALL_PROGRAMS_2026, type UilFootballProgram } from './uil-football-alignments-2026.server';
 import {
@@ -57,6 +58,7 @@ export function footballDistrictProfilePath(
 const DISTRICT_BY_SLUG = new Map<string, UilFootballDistrictProfile>();
 
 for (const program of UIL_FOOTBALL_PROGRAMS_2026) {
+  if (footballProgramProfilePath(program.schoolName).endsWith('/' + MESQUITE_PTAA_FOOTBALL_SLUG)) continue;
   const slug = footballDistrictSlug(program.classification, program.division, program.district);
   const existing = DISTRICT_BY_SLUG.get(slug);
   const exactEnrollment = UIL_FOOTBALL_EXACT_ENROLLMENTS_2026_28[program.sourceSchoolName];
@@ -105,6 +107,7 @@ if (DISTRICT_BY_SLUG.size !== 192) {
 }
 
 for (const district of DISTRICT_BY_SLUG.values()) {
+  if (district.slug === '3a-division-ii-district-6') district.sourceUrl = MESQUITE_PTAA_FOOTBALL_STATUS.revisedAlignment;
   district.programs.sort((left, right) => left.schoolName.localeCompare(right.schoolName));
 }
 

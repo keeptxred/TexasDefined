@@ -1,3 +1,4 @@
+import { MESQUITE_PTAA_FOOTBALL_SLUG, MESQUITE_PTAA_FOOTBALL_STATUS } from '@/data/high-school-football/mesquite-ptaa-football-status';
 import { BATCH033_FIFTH_FIVE_COUNTY_EDGES } from '@/data/high-school-football/batch033-fifth-five-county-evidence';
 import { BATCH033_FOURTH_FIVE_COUNTY_EDGES } from '@/data/high-school-football/batch033-fourth-five-county-evidence';
 import { BATCH033_THIRD_FIVE_COUNTY_EDGES } from '@/data/high-school-football/batch033-third-five-county-evidence';
@@ -204,6 +205,32 @@ function renderFootballFaqAnswer(answer: string) {
 export const Route = createLazyFileRoute('/texas-high-school-football-teams/$slug')({ component: Page });
 
 function Page() {
+  const { slug } = Route.useLoaderData();
+  return slug === MESQUITE_PTAA_FOOTBALL_SLUG ? <MesquitePtaaStatus /> : <StandardFootballPage />;
+}
+
+function MesquitePtaaStatus() {
+  const { description, revisedAlignment, schoolSource, reporting } = MESQUITE_PTAA_FOOTBALL_STATUS;
+  return (
+    <main className="mx-auto max-w-3xl px-4 py-12">
+      <p className="eyebrow">2026 varsity football status</p>
+      <h1 className="mt-2 text-4xl font-bold">Mesquite PTAA football</h1>
+      <p className="mt-4 leading-7">{description}</p>
+      <h2 className="mt-8 text-xl font-bold">Which school is this?</h2>
+      <p className="mt-2 leading-7">This page is for the Mesquite Oates campus of Pioneer Technology &amp; Arts Academy at 3200 Oates Drive. It is a public charter campus, not part of Mesquite ISD.</p>
+      <h2 className="mt-8 text-xl font-bold">Did Mesquite PTAA play varsity football in 2026?</h2>
+      <p className="mt-2 leading-7">The February alignment listed Mesquite PTAA in Class 3A Division II, District 6. UIL omitted the school in its spring revision, and the Abilene Reporter-News reported Mesquite PTAA’s removal from the football alignment. We do not publish a varsity schedule, results, record or home venue without confirmation. An opponent’s early listing alone does not establish that a game was played or canceled.</p>
+      <ul className="mt-6 list-disc space-y-2 pl-5">
+        <li><a className="underline" href={revisedAlignment}>UIL’s revised 3A Division II football alignment (PDF)</a></li>
+        <li><a className="underline" href={schoolSource}>PTAA Mesquite campus information</a></li>
+        <li><a className="underline" href={reporting}>Abilene Reporter-News coverage of the alignment changes</a></li>
+        <li><a className="underline" href="/texas-high-school-football-teams">Browse Texas high school football teams</a></li>
+      </ul>
+    </main>
+  );
+}
+
+function StandardFootballPage() {
   const {
     displayName,
     slug,

@@ -1,3 +1,4 @@
+import { MESQUITE_PTAA_FOOTBALL_SLUG } from './mesquite-ptaa-football-status';
 import { FOOTBALL_PROGRAM_EDITORIAL_B033_FIFTH_FIVE } from './program-editorial-b033-fifth-five';
 import { FOOTBALL_PROGRAM_EDITORIAL_B033_FOURTH_FIVE } from './program-editorial-b033-fourth-five';
 import { FOOTBALL_PROGRAM_EDITORIAL_B033_THIRD_FIVE } from './program-editorial-b033-third-five';
@@ -211,6 +212,7 @@ function districtPeers(program: UilFootballProgram): FootballProgramProfilePeer[
   return UIL_FOOTBALL_PROGRAMS_2026
     .filter((candidate) =>
       candidate.schoolName !== program.schoolName
+      && footballProgramSlug(candidate.schoolName) !== MESQUITE_PTAA_FOOTBALL_SLUG
       && candidate.classification === program.classification
       && candidate.division === program.division
       && candidate.district === program.district,
@@ -517,7 +519,7 @@ function assertAllUilDirectoryInvariant() {
 assertAllUilDirectoryInvariant();
 
 export function getAllUilFootballPrograms(): FootballProgramDirectoryEntry[] {
-  return [...ALL_UIL_FOOTBALL_PROGRAMS];
+  return ALL_UIL_FOOTBALL_PROGRAMS.filter((program) => program.slug !== MESQUITE_PTAA_FOOTBALL_SLUG);
 }
 
 export function footballProgramSitemapEntries() {
