@@ -3,6 +3,21 @@ import { promisify } from 'node:util';
 
 const execCurl = promisify(execFile);
 const fallbackCodes = new Set(['connect:ECONNREFUSED','network:ENETUNREACH','network:EHOSTUNREACH']);
+const curlExitCategories = new Map([
+  [5, 'proxy-dns'], [6, 'dns'], [7, 'connect'], [18, 'partial-transfer'],
+  [23, 'local-output'], [28, 'timeout'], [35, 'tls'], [51, 'tls'],
+  [52, 'empty-response'], [55, 'send'], [56, 'receive'], [58, 'tls'],
+  [59, 'tls'], [60, 'tls'], [77, 'tls'],
+]);
+function curlFailure(error, signal) {
+  if (signal.aborted || error?.name === 'AbortError') return 'deadline';
+  if (error?.code === 'ENOENT') return 'missing-curl';
+  if (error?.code === 'ERR_CHILD_PROCESS_STDIO_MAXBUFFER') return 'output-limit';
+  if (Number.isInteger(error?.code) && error.code >= 1 && error.code <= 99)
+    return (curlExitCategories.get(error.code) ?? 'other') + '; exit ' + error.code;
+  if (error?.killed === true) return 'child-terminated';
+  return 'unknown';
+}
 async function curlOfficial(url, {headers,signal,remainingMs}, run = execCurl) {
   if (signal.aborted || remainingMs < 1) throw new Error('official curl deadline expired');
   const args = ['--disable','--silent','--show-error','--proto','=https','--proto-redir','=https','--max-redirs','0',
@@ -11,7 +26,7 @@ async function curlOfficial(url, {headers,signal,remainingMs}, run = execCurl) {
   args.push('--url',officialUrl(url).href);
   let stdout;
   try { ({stdout}=await run('curl',args,{signal,timeout:remainingMs,maxBuffer:8*1024*1024,encoding:'utf8'})); }
-  catch { throw new Error('official curl transport failed'); }
+  catch (error) { throw new Error('official curl transport failed (' + curlFailure(error, signal) + ')'); }
   const split = stdout.lastIndexOf('\n');
   const meta = /^(\d{3})\t([^\r\n]*)$/.exec(stdout.slice(split+1));
   if (split < 0 || !meta || Number(meta[1]) < 100 || Number(meta[1]) > 599) throw new Error('invalid official curl response metadata');
