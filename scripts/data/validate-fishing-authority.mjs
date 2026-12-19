@@ -18,6 +18,10 @@ const [llms, citationGuide, citationManifestSource, rootRoute, hub, lakesRoute, 
 const errors = [];
 const assert = (condition, message) => { if (!condition) errors.push(message); };
 
+const fishingTechniqueMetadata = await read("src/data/fishing/technique-data.server.ts");
+const verticalJiggingDescription = fishingTechniqueMetadata.match(/technique\.slug === "vertical-jigging"\s*\?\s*"([^"]+)"/)?.[1];
+assert(verticalJiggingDescription?.includes("slabs or spoons vertically near the bottom") && verticalJiggingDescription.includes("TPWD Lake Tawakoni") && verticalJiggingDescription.length <= 160 && verticalJiggingDescription.endsWith("."), "Vertical jigging needs a complete, source-specific description within the metadata budget.");
+
 const completeLakeGuides = [
   ["Lake Conroe", "lake-conroe"],
   ["Lake Fork", "lake-fork"],

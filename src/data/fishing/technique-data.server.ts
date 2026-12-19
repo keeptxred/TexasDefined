@@ -60,6 +60,8 @@ function buildFishingTechniqueProfileHead(entry: ProfileHeadEntry) {
   const { technique, canonicalPath, featuredProfiles, featuredSources, species } = entry;
   const description = technique.slug === "trolling"
     ? "How to troll for fish in Texas lakes: boat routes, running depth, safe passes, seasonal choices and water-specific species guidance."
+    : technique.slug === "vertical-jigging"
+    ? "Learn how to fish slabs or spoons vertically near the bottom, with a TPWD Lake Tawakoni example and setup tips for Texas lakes."
     : `How to fish ${technique.name.toLowerCase()} in Texas: practical setup, where and when to use it, seasonal guidance, and source-backed lake and species applications.`;
   const images = fishingTechniqueImages[technique.slug];
   const imageReady = isFishingTechniqueHeroReady(technique.slug);
