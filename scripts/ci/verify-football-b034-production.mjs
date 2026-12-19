@@ -66,7 +66,7 @@ preflight('eligibility manifest of the pinned source',()=>{
  assert.equal(eligible.length+staged.length,24,'Exact policy partition under the committed eligibility manifest');
  report.manifestPolicy={eligible,staged};
 });
-const parsed=report.schoolSlugs.map(slug=>({slug,county:BATCH034_PUBLICATION[slug].county}));
+const parsed=report.schoolSlugs.map(slug=>({slug,county:BATCH034_PUBLICATION[slug].county.toLowerCase().replace(/[^a-z0-9]+/g,'-')}));
 preflight('exactly 24 uniquely named campus counties',()=>{assert.equal(parsed.length,24);assert.equal(new Set(parsed.map(x=>x.slug)).size,24);assert.deepEqual(parsed.map(x=>x.slug),report.schoolSlugs);});
 const countyBySlug=new Map(parsed.map(({slug,county})=>[slug,county]));
 const editorialBySlug=FOOTBALL_PROGRAM_EDITORIAL_B034;

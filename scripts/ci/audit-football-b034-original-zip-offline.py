@@ -8,7 +8,7 @@ def audit(data,e):
  w=e['workerVersion']
  assert (r['batch'],str(r['deployRun']),str(r['deployAttempt']),str(r['ledgerId']),r['sourceCommit'],r['workerVersion'],r['technicalOnly'])==(34,str(e['deployRun']),str(e['deployAttempt']),str(e['ledgerId']),e['sourceSha'],w,True)
  assert (str(r['evidenceRun']),str(r['evidenceAttempt']))==(str(e['chromeRun']),str(e['chromeAttempt']))
- sl=e['sl']; assert len(sl)==len(set(sl))==24 and 'mesquite-ptaa' not in sl; pairs={(s,v) for s in sl for v in (1366,390,320)}
+ sl=e['sl']; assert sl==["mcallen-memorial","mcallen-rowe","mccamey","mcgregor","mckinney","mckinney-boyd","mckinney-north","mclean","meadow","medina","medina-valley-creek-view","melissa","memphis","menard","mercedes","meridian","merkel","mertzon-irion-county","mesquite","mesquite-horn","mesquite-poteet","mexia","miami","midland"]; pairs={(s,v) for s in sl for v in (1366,390,320)}
  assert r['schoolSlugs']==sl and not r['failures']
  for k in ('schoolChecks','identityChecks','screenshots'):assert len(r[k])==72 and {(x['slug'],x['width']) for x in r[k]}==pairs
  for k in ('openingOriginProof','closingOriginProof'):
