@@ -105,6 +105,8 @@ for (const source of sources) {
   const readable = html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, " ")
     .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, " ")
     .replace(/<[^>]+>/g, " ")
+    // TPWD’s exported trail table inserts encoded carriage returns between cells.
+    .replace(/&#(?:0*13|x0*d);/gi, " ")
     .replace(/&(?:nbsp|#160);/gi, " ")
     .replace(/&(?:amp|#38);/gi, "&")
     .replace(/&(?:ndash|mdash|#8211|#8212|#x2013|#x2014);/gi, "–")
