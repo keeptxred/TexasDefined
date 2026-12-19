@@ -39,6 +39,20 @@ try {
         row.workerVersion = response?.headers()["x-texasdefined-worker-version"] ?? null;
         const article = page.locator("article").first();
         await article.locator("h1").waitFor({ state: "visible", timeout: 12000 });
+        // With JavaScript disabled, DOMContentLoaded can occur before the
+        // stylesheet finishes loading. Measure the rendered page, not the
+        // brief unstyled navigation and article layout. A missing stylesheet
+        // still fails the bounded wait; the overflow assertion is unchanged.
+        const cssWaitDeadline = Date.now() + 30000;
+        for (;;) {
+          const ready = await page.evaluate(() => {
+            const stylesheets = [...document.querySelectorAll('link[rel="stylesheet"]')];
+            return stylesheets.length > 0 && stylesheets.every((link) => link.sheet !== null);
+          });
+          if (ready) break;
+          if (Date.now() >= cssWaitDeadline) throw new Error("Rendered page stylesheet did not load");
+          await new Promise((resolve) => setTimeout(resolve, 100));
+        }
         const visible = await article.innerText();
         const links = await article.locator("a[href]").evaluateAll((a) => a.map((link) => link.href));
         row.checks.content = visible.includes(record.heading) && visible.includes(record.question.question) &&

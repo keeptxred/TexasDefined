@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
+import { createHash } from "node:crypto";
 
 const read = (path) => fs.readFileSync(path, "utf8");
 const data = JSON.parse(read("src/data/texas-icons-authority-20261217.json"));
@@ -63,6 +64,19 @@ for (const key of ["src", "width", "height", "alt", "caption", "credit", "source
   assert.equal([...portraits.matchAll(new RegExp("\\b" + key + ":", "g"))].length, pictureSlugs.length, "complete image metadata: " + key);
 }
 assert.equal([...portraits.matchAll(/licenseUrl: PUBLIC_DOMAIN/g)].length, pictureSlugs.length);
+// The two source-linked, unedited public-domain previews must be served as
+// first-party files rather than an original-size Wikimedia redirect that
+// rate-limited production browser requests. Verify the exact reviewed bytes.
+for (const [slug, file, width, height, digest] of [
+  ["lyndon-b-johnson", "lyndon-b-johnson-1964.jpg", 500, 734, "ef9dd903a2f32d7b53b49c86a3d16aaab24579dc52b7c9caa527512d35efb192"],
+  ["david-robinson", "david-robinson-1986.jpg", 500, 666, "0d753b84c3fad4c63d8e9d3b5e9f9c073e272b3bc3145c360d08aaa98608e3f7"],
+]) {
+  const block = portraits.split('  "' + slug + '": {')[1].split("  },")[0];
+  assert(block.includes('src: "https://texasdefined.com/images/editorial/texas-icons/' + file + '"'));
+  assert(block.includes(`width: ${width}, height: ${height}`));
+  assert.equal(createHash("sha256").update(fs.readFileSync("public/images/editorial/texas-icons/" + file)).digest("hex"), digest);
+}
+assert(data["tom-landry"].notes.some((note) => note.source.url === "https://www.dallascowboys.com/news/ring-of-honor-tom-landry"));
 const imageSources = [...portraits.matchAll(/sourcePage: "(https:\/\/[^"]+)"/g)].map((m) => m[1]);
 for (const url of imageSources) sources.add(url);
 

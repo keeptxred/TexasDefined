@@ -37,6 +37,14 @@ interface EditorialCollectionSeo extends PageSeo {
   breadcrumbParentName?: string;
   breadcrumbParentPath?: string;
   items: EditorialCollectionItem[];
+  // Include only independently verified rights for the exact collection hero.
+  imageRights?: {
+    creator: { "@type": "Person" | "Organization"; name: string };
+    creditText: string;
+    copyrightNotice: string;
+    license: string;
+    isBasedOn: string;
+  };
 }
 
 const DEFAULT_INDEX_ROBOTS = "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1";
@@ -988,6 +996,12 @@ export function buildEditorialCollectionHead(brand: BrandConfig, page: Editorial
                   "@type": "ImageObject",
                   url: absoluteUrl(brand, page.image),
                   ...(page.imageAlt ? { caption: page.imageAlt } : {}),
+                  ...(page.imageRights ? {
+                    contentUrl: absoluteUrl(brand, page.image),
+                    ...(page.imageWidth ? { width: page.imageWidth } : {}),
+                    ...(page.imageHeight ? { height: page.imageHeight } : {}),
+                    ...page.imageRights,
+                  } : {}),
                 },
               }
             : {}),

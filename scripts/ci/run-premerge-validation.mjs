@@ -148,6 +148,7 @@ const prebuildChecks = [
   ['SEO/SITEMAP', 'Verify canonical editorial pages and public Network terms are governed by sitemap quality gates', 'node', ['scripts/data/validate-editorial-sitemap-parity.mjs']],
   ['CONTENT/AUTHORITY', 'Preserve San Augustine five-page source, indexability and historic photo contracts', 'node', ['--import', 'tsx', '--test', 'src/data/__tests__/san-augustine-authority.test.ts']],
   ['CONTENT/AUTHORITY', 'Validate true historic photo subjects and closed-original visit policies', 'node', ['scripts/data/validate-historic-sites.mjs']],
+  ['CONTENT/AUTHORITY/PHOTO-DELIVERY', 'Keep exact regional local-photo bytes, rights and credits', 'node', ['--experimental-strip-types', '--test', 'scripts/data/regional-local-photo-delivery.test.mjs']],
   ['SEO/SITEMAP', 'Syntax-check historic photo production verifier', 'node', ['--check', 'scripts/ci/verify-historic-photo-indexability-production.mjs']],
   ['FOOTBALL/AUTHORITY', 'Syntax-check Batch 005 live browser verifier', 'node', ['--check', 'scripts/ci/verify-football-batch-005-production.mjs']],
   ['DEPLOY/ASSETS', 'Test hashed JS and CSS continuity instrumentation', 'node', ['--test', 'scripts/ci/probe-asset-version-continuity.test.mjs']],
