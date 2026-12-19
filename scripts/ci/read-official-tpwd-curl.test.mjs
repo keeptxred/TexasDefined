@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { diagnose } from './diagnose-tpwd-public-connectivity.mjs';
 import { readOfficialTpwdText, curlOfficial } from './read-official-tpwd-text.mjs';
 
 const A='https://tpwd.texas.gov/source';
@@ -34,3 +35,21 @@ for (const [failure, expected] of [
   }), error=>error.message==='official curl transport failed ('+expected+')'&&!cleanOutput.test(error.message));
 }
 console.log('11 offline safe curl error-classification fixtures passed');
+let diagnosticRequests=0;
+const report=await diagnose({env:{HTTPS_PROXY:'SECRET'},resolver:{resolve4:async()=>['10.13.8.9'],resolve6:async()=>{throw {code:'ENODATA',message:'SECRET'}}},curl:async(bin,args,opts)=>{
+  assert.equal(bin,'curl');
+  assert(args.includes('=https')&&!args.includes('--insecure')&&!args.includes('--ipv4')&&!args.includes('--noproxy'));
+  assert(opts.timeout<=6500);
+  diagnosticRequests++;
+  if(args.at(-1).includes('tpwd.texas.gov')) throw {code:7,stderr:'SECRET'};
+  return {stdout:'200'};
+}});
+assert.equal(diagnosticRequests,2);
+assert.deepEqual(report.targets.map(x=>x.https),[{http:null,curl:'connect',exit:7},{http:200,curl:'ok'}]);
+assert.deepEqual(report.targets[0].A,{status:'ok',count:1});
+assert.deepEqual(report.targets[0].AAAA,{status:'ENODATA',count:0});
+assert.equal(report.proxyEnvironment.HTTPS_PROXY,true);
+assert.doesNotMatch(JSON.stringify(report),/SECRET|10\.13\.8\.9/);
+await assert.rejects(curlOfficial(A,{signal:new AbortController().signal,remainingMs:9000,initialTransport:['connect:ECONNREFUSED','SECRET']},async()=>{throw {code:7};}),
+  /^Error: official curl transport failed \(connect; exit 7\); initial Node connect:ECONNREFUSED$/);
+console.log('failure-only connectivity diagnostic and original transport classification fixtures passed');
