@@ -98,11 +98,13 @@ export const Route = createFileRoute('/$kind/$slug')({
       : undefined;
     let description = searchSnippetDescription(loaderData.entity);
     if (loaderData.entity.kind === 'county' && countySeriesArticle?.dek) description = countySeriesArticle.dek;
+    const mitchellCounty = loaderData.entity.kind === 'county' && loaderData.entity.slug === 'mitchell';
+    if (mitchellCounty) description = "Explore Mitchell County through Colorado City's railroad boom, Renderbrook Ranch, Lake Champion mammoth fossils, and Lake Colorado City State Park.";
     const indexable = isIndexableEntityPage(loaderData.entity);
     return {
       meta: buildMeta(texasDefinedBrand, {
         canonicalPath,
-        title: searchIntentTitle(loaderData.entity),
+        title: mitchellCounty ? 'Mitchell County: Colorado City & Local History' : searchIntentTitle(loaderData.entity),
         description,
         image: countyHeroImage?.src ?? countySeriesArticle?.hero.src ?? citySocialImage?.src ?? metroSocialImage?.src,
         imageAlt: countyHeroImage?.alt ?? countySeriesArticle?.hero.alt ?? citySocialImage?.alt ?? metroSocialImage?.alt,
