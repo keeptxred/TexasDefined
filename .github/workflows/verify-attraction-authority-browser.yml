@@ -38,7 +38,7 @@ jobs:
           npm install --prefix /tmp/texasdefined-wp-qa --no-save --no-package-lock --ignore-scripts playwright-core@1.56.1
       - name: Verify all three authority pages at desktop and mobile widths
         run: node scripts/ci/verify-attraction-authority-browser.mjs
-      - name: Verify held Ocean Star in local compiled preview
+      - name: Verify Ocean Star public release in local compiled preview
         if: ${{ github.event.pull_request.number == 8291 }}
         run: node scripts/ci/verify-ocean-star-preview-browser.mjs
       - name: Preserve rendered screenshot and failure evidence

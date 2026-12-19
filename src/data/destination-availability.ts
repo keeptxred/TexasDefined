@@ -38,7 +38,6 @@ const UNAVAILABLE_DESTINATION_SLUGS = new Set([
  * to recommend as an ordinary visitable public-beach destination.
  */
 const NON_PRIMARY_TRIP_PLANNER_SLUGS = new Set([
-  "ocean-star-offshore-drilling-rig-museum-galveston", // Editorial hold pending exact browser and publication review.
   // The Athens fisheries and Lubbock ranching guides have cleared owner publication review.
   // They are now subject to the same quality and visitability gates as other destinations.
   "barton-warnock-environmental-educational-center-state-park",

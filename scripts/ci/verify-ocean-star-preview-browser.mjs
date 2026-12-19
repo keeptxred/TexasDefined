@@ -32,12 +32,12 @@ try {
   const xml = await sitemap.text();
   assert.match(xml, /<urlset[\s>]/);
   assert.match(xml, /<loc>https:\/\/texasdefined\.com\/destination\//, "positive destination sitemap control");
-  assert.ok(!xml.includes(guide), "held guide is absent from rendered Explore sitemap");
+  assert.equal(xml.split("<loc>" + canonicalOrigin + guide + "</loc>").length - 1, 1, "canonical Ocean Star guide appears exactly once in Explore sitemap");
   console.log("PASS Explore sitemap lane (local runtime; not independent production data).");
 
   browser = await chromium.launch({ executablePath: process.env.CHROME_BIN, headless: true, args: ["--no-sandbox"] });
-  for (const width of [390, 320]) {
-    const context = await browser.newContext({ viewport: { width, height: 844 }, isMobile: true, hasTouch: true, serviceWorkers: "block" });
+  for (const width of [320, 390, 1440]) {
+    const context = await browser.newContext({ viewport: { width, height: 844 }, isMobile: width < 400, hasTouch: width < 400, serviceWorkers: "block" });
     try {
       await context.route(/(?:google-analytics|googletagmanager|connect\.facebook\.net|\/api\/analytics|\/api\/track)/i, route => route.abort());
       const page = await context.newPage();
@@ -45,7 +45,10 @@ try {
       assert.equal(response?.status(), 200);
       assert.equal(await page.locator('link[rel="canonical"]').count(), 1);
       assert.equal(await page.locator('link[rel="canonical"]').getAttribute("href"), canonicalOrigin + guide);
-      assert.equal(await page.locator('meta[name="robots"]').getAttribute("content"), "noindex, follow");
+      const robots = await page.locator('meta[name="robots"]').getAttribute("content");
+      assert.match(robots ?? "", /(?:^|,\s*)index(?:,|$)/i);
+      assert.doesNotMatch(robots ?? "", /noindex/i);
+      assert.doesNotMatch(response.headers()["x-robots-tag"] ?? "", /noindex/i);
       assert.equal(await page.getByRole("heading", { level: 1 }).count(), 1);
       assert.equal(await page.getByRole("heading", { level: 1 }).innerText(), "Ocean Star Museum");
       assert.ok(await page.getByRole("main").first().isVisible());
@@ -72,10 +75,10 @@ try {
         return data["@graph"] ?? [data];
       }));
       assert.ok(schema.some(node => node["@id"] === canonicalOrigin + guide + "#attraction"));
-      for (const path of links) assert.ok(await page.locator('a[href="' + path + '"]').count(), path);
+      for (const path of links) assert.ok(await page.getByRole("main").locator('a[href="' + path + '"]').count(), path);
       await page.screenshot({ path: dir + "/ocean-star-" + width + ".png" });
       await page.goto(origin + "/destination/battleship-texas", { waitUntil: "domcontentloaded", timeout: 45000 });
-      assert.ok(await page.locator('a[href="' + guide + '"]').count(), "Battleship Texas links to Ocean Star");
+      assert.ok(await page.getByRole("main").locator('a[href="' + guide + '"]').count(), "Battleship Texas links to Ocean Star");
       console.log("PASS Ocean Star local Chrome", width);
     } finally { await context.close(); }
   }

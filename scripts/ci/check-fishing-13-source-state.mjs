@@ -1,3 +1,4 @@
+import { readOfficialTpwdText } from './read-official-tpwd-text.mjs';
 /**
  * Monitor officially published TPWD text. Do not update verifiedAt from a HEAD
  * request, page view, or unchanged reachability response. Fail closed when the
@@ -117,15 +118,13 @@ const sources = [
 const errors=[];
 for(const source of sources) {
   try {
-    const response=await fetch(source.url,{headers:{"user-agent":"TexasDefined-FishingSourceMonitor/1.0 (+https://texasdefined.com/fishing/regulations)","accept":"text/html, text/plain;q=0.8"},signal:AbortSignal.timeout(18000)});
-    if(!response.ok)throw new Error(`HTTP ${response.status}`);
-    const raw=await response.text();
+    const raw=await readOfficialTpwdText(source.url,{headers:{"user-agent":"TexasDefined-FishingSourceMonitor/1.0 (+https://texasdefined.com/fishing/regulations)","accept":"text/html, text/plain;q=0.8"},timeoutMs:18000});
     const text=raw.replace(/<script[\s\S]*?<\/script>/gi," ").replace(/<style[\s\S]*?<\/style>/gi," ").replace(/<[^>]+>/g," ").replace(/&nbsp;|&#160;/gi," ").replace(/\s+/g," ");
     for(const check of source.checks){
       if(!check.pattern.test(text))errors.push(`${source.label}: expected evidence changed or missing: ${check.name}. Confirm the official page; do not automatically assume the old rule remains valid. ${source.url}`);
     }
     console.log(`Reviewed source reachability and signatures: ${source.label}`);
-  }catch(error){errors.push(`${source.label}: unable to confirm official source (${error.message}); investigate provider/TLS before asserting a rule change. ${source.url}`)}
+  }catch(error){errors.push(`${source.label}: unable to confirm official source (${error.message}); verify primary source access before asserting a rule change. ${source.url}`)}
 }
 if(errors.length){for(const error of errors)console.error(error);process.exitCode=1;}
 else console.log("PASS: Official TPWD regulations, Lake Abilene closure, ten reservoir technique sources, Aquilla access, license and harvest evidence and dated report availability unchanged.");

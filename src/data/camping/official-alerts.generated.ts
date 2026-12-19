@@ -36,8 +36,8 @@ export const CAMPING_OPERATIONAL_ALERTS = [
     "destinationSlug": "brazos-bend-state-park",
     "parkName": "Brazos Bend State Park",
     "sourceUrl": "https://tpwd.texas.gov/state-parks/brazos-bend/alert",
-    "notice": "TPWD lists park closures December 15–17, 2026; only permitted hunters may enter during these closures. Check current alerts before visiting.",
-    "checkedAt": "2026-12-12",
+    "notice": "Previously listed closure windows have elapsed; check the latest TPWD park alerts before making plans. Check current alerts before visiting.",
+    "checkedAt": "2026-12-18",
     "status": "confirmed"
   }
 ] as const;

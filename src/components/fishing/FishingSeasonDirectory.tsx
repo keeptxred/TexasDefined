@@ -2,7 +2,7 @@ import { Container } from "@/components/layout/Container";
 import consumptionAdvisories from "@/data/fishing/consumption-advisories.json";
 import { MONTHLY_FISHING_GUIDANCE } from "@/data/fishing/monthly-editorial";
 import type { FishingSeasonData } from "@/data/fishing/season-data.server";
-import { FISHING_SEASON_FILTERS, FISHING_SEASONS_PATH, FISHING_SEASONS_PAGE_REVIEWED_AT, FISHING_SEASONS_EDITORIAL_UPDATED_AT, type FishingSeasonFilter } from "@/data/fishing/season-routing";
+import { FISHING_SEASON_FILTERS, FISHING_SEASONS_FAQ, FISHING_SEASONS_PATH, FISHING_SEASONS_PAGE_REVIEWED_AT, FISHING_SEASONS_EDITORIAL_UPDATED_AT, type FishingSeasonFilter } from "@/data/fishing/season-routing";
 
 type SeasonSearch = { season?: FishingSeasonFilter; species?: string; month?: string; region?: string };
 
@@ -60,12 +60,13 @@ export function FishingSeasonDirectory({ data, search }: { data: FishingSeasonDa
       <Container className="py-14 sm:py-20">
         <p className="eyebrow text-ink-foreground/65">Texas Defined Fishing</p>
         <h1 className="mt-4 max-w-5xl font-display text-5xl leading-[0.96] sm:text-7xl">Texas Lake Fishing Seasons by Month</h1>
-        <p className="mt-6 max-w-3xl text-lg leading-8 text-ink-foreground/80">Choose a month, season, fish or Texas region to explore source-backed freshwater lake patterns—then check fresh fishing reports for current conditions before you go.</p>
+        <p className="mt-6 max-w-3xl text-lg leading-8 text-ink-foreground/80">Choose a month, season, fish or Texas region to explore source-backed freshwater lake patterns—then check whether a current report is available before you go.</p>
         <div className="mt-8 flex flex-wrap gap-5 text-sm">
           <a href="#choose-month" className="border-b border-ink-foreground pb-1 font-semibold">Choose a month ↓</a>
           <a href="#month-checklist" className="border-b border-ink-foreground/50 pb-1">Monthly field checklist ↓</a>
           <a href="#right-now" className="border-b border-ink-foreground/50 pb-1">Fishing right now ↓</a>
           <a href="/fishing/plan" className="border-b border-ink-foreground/50 pb-1">Trip planner →</a>
+          <a href="/fishing/species" className="border-b border-ink-foreground/50 pb-1">Identify Texas freshwater fish →</a>
           <a href="/fishing/regulations" className="border-b border-ink-foreground/50 pb-1">Regulations →</a>
         </div>
       </Container>
@@ -252,18 +253,12 @@ export function FishingSeasonDirectory({ data, search }: { data: FishingSeasonDa
       <section className="py-12" aria-labelledby="season-faq">
         <p className="eyebrow text-primary">Quick answers</p>
         <h2 id="season-faq" className="mt-2 font-display text-4xl">Texas fishing seasons FAQ</h2>
-        <div className="mt-7 grid gap-6 lg:grid-cols-2">{faq.map((item) => <article key={item.question} className="border-t border-border pt-5"><h3 className="font-display text-xl">{item.question}</h3><p className="mt-3 text-sm leading-7 text-muted-foreground">{item.answer}</p></article>)}</div>
+        <div className="mt-7 grid gap-6 lg:grid-cols-2">{FISHING_SEASONS_FAQ.map((item) => <article key={item.question} className="border-t border-border pt-5"><h3 className="font-display text-xl">{item.question}</h3><p className="mt-3 text-sm leading-7 text-muted-foreground">{item.answer}</p></article>)}</div>
       </section>
     </Container>
   </>;
 }
 
-const faq = [
-  { question: "What should I fish for in Texas this month?", answer: "Choose the month at the top of this page. TexasDefined maps that month to the matching seasonal layer, then shows only source-backed lake-and-species relationships. Check the fresh-report section for current conditions." },
-  { question: "How do I find winter fishing opportunities in Texas?", answer: "Choose Winter or December, January or February. The page will show verified winter patterns plus year-round opportunities without claiming every lake fishes the same way." },
-  { question: "What does year-round mean?", answer: "It means the verified fishery opportunity is not limited to one named season. It does not mean catch rates, water conditions or access are equally good every day." },
-  { question: "Where do I check what is happening right now?", answer: "Use the fresh-report section on this page or open the full fishing reports directory. Expired reports are not presented here as current conditions." },
-];
 
 function matchesSeason(patterns: Array<{ season: string }>, season: FishingSeasonFilter) { return patterns.some((pattern) => pattern.season === season || pattern.season === "year-round"); }
 function titleCase(value: string) { return value.replaceAll("-", " ").replace(/\b\w/g, (character) => character.toUpperCase()); }

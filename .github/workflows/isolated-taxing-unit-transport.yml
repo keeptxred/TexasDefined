@@ -1,0 +1,51 @@
+name: Isolated taxing-unit transport acceptance
+on:
+  push:
+    branches: ['repair/taxing-unit-ssr-transport']
+    paths:
+      - '.github/workflows/isolated-taxing-unit-transport.yml'
+      - 'scripts/ci/verify-taxing-unit-transport*.mjs'
+      - 'src/data/property/texas-tax-rates.*.ts'
+      - 'src/routes/property-tax.taxing-unit.$unit.tsx'
+      - 'src/components/property/TaxingUnitRatePage.tsx'
+      - 'src/server.ts'
+permissions:
+  contents: read
+jobs:
+  isolated:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      SUPABASE_URL: http://127.0.0.1:4186
+      VITE_SUPABASE_URL: http://127.0.0.1:4186
+      SUPABASE_PUBLISHABLE_KEY: sb_publishable_synthetic_tax_fixture_only
+      VITE_SUPABASE_PUBLISHABLE_KEY: sb_publishable_synthetic_tax_fixture_only
+      WRANGLER_SEND_METRICS: 'false'
+      PLAYWRIGHT_CORE_PATH: /tmp/texasdefined-tax-qa/node_modules/playwright-core
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci
+      - run: npm install --prefix /tmp/texasdefined-tax-qa --no-save --no-package-lock --ignore-scripts playwright-core@1.56.1
+      - name: Build with synthetic loopback endpoint and check source contracts
+        run: |
+          node --test scripts/ci/verify-taxing-unit-transport-contract.test.mjs
+          npm run build
+      - name: Prove raw status, rate recovery and Chromium in loopback-only namespace
+        shell: bash
+        run: |
+          set -euo pipefail
+          export CHROME_BIN="$(command -v google-chrome || command -v chromium || command -v chromium-browser)"
+          test -x "$CHROME_BIN"
+          sudo --preserve-env=PATH,HOME,CHROME_BIN,WRANGLER_SEND_METRICS,PLAYWRIGHT_CORE_PATH,SUPABASE_URL,VITE_SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY,VITE_SUPABASE_PUBLISHABLE_KEY \
+            unshare --net -- bash -euc '
+              ip link set lo up
+              test "$(ip -o link show | wc -l)" -eq 1
+              test -z "$(ip route show default)"
+              test -z "$(ip -6 route show default)"
+              exec runuser -u "$1" --preserve-environment -- node scripts/ci/verify-taxing-unit-transport-loopback.mjs
+            ' isolated "$USER"
