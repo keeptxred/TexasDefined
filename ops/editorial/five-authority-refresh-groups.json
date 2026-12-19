@@ -183,8 +183,8 @@
         6
       ],
       "maxReviewAgeDays": 7,
-      "lastFactReviewAt": "2026-11-24",
-      "lastFactReviewScope": "Reverified UIL 2026 playoff windows, classification qualification rules, December 9 exception and championship assignments by conference/division; no individual game or kickoff inferred.",
+      "lastFactReviewAt": "2026-12-19",
+      "lastFactReviewScope": "Compared UIL 2026 playoff windows including the 2A DII December 9 exception, conference qualification and all 12 championship division assignments against current UIL pages; verified the 2026 event's same-day admission, no re-entry, event-day card-only parking and clear-bag link. No score, team result, or future venue-rule carryover claimed.",
       "requiredLiveMarkers": [
         "Why the playoff path changes by classification",
         "6A, Divisions I and II",
@@ -226,6 +226,18 @@
             "December 16",
             "December 19",
             "AT&T Stadium"
+          ]
+        },
+        {
+          "name": "UIL championship spectator information",
+          "url": "https://www.uiltexas.org/football/state/football-state-championships-spectator-information",
+          "containsAny": [
+            "Football State Championships"
+          ],
+          "watchFacts": [
+            "There is no re-entry",
+            "Parking is only available for purchase on event day",
+            "All parking is credit card only"
           ]
         }
       ]
