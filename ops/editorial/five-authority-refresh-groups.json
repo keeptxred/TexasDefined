@@ -162,11 +162,11 @@
         }
       ],
       "currentEditorialArticle": {
-        "slug": "texas-sports-weekend-calendar-guide",
-        "publishedAt": "2026-11-14",
+        "slug": "houston-marathon-spectator-plan",
+        "publishedAt": "2026-12-19",
         "maxLeadAgeDays": 35,
         "sourceReviewRule": "The article is only a fresh sports lead for its first 35 days; do not silently re-date. Archive afterward and require a newer independently sourced article.",
-        "expectedLiveTitle": "Texas Sports Weekends: The Calendar Check Before You Buy Tickets",
+        "expectedLiveTitle": "How to Watch the Houston Marathon Without Chasing Road Closures",
         "renewalLeadDays": 7
       }
     },
