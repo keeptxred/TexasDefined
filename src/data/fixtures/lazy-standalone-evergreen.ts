@@ -1,3 +1,4 @@
+import decemberBowlHero from "@/assets/texas-december-bowl-trips-2026-hero.svg?no-inline";
 import rodeoHero from "@/assets/rodeo-101-hero-photo.jpg";
 import footballHero from "@/assets/high-school-football-hero.jpg";
 import kolacheHero from "@/assets/kolache-klobasnek-hero-photo.jpg";
@@ -5,6 +6,16 @@ import orderingBbqHero from "@/assets/ordering-bbq-hero-photo.jpg";
 import sixFlagsHero from "@/assets/six-flags-hero-photo.jpg";
 import type { Article } from "../types";
 import { USS_LEXINGTON_CV16_READING_MINUTES } from "./uss-lexington-reading-time.generated.ts";
+
+const texasDecemberBowlTrips2026Stub: Article = {
+  id: "authority-texas-december-bowl-trips-2026", brandId: "texasdefined", slug: "texas-december-bowl-trips-2026",
+  title: "Four December 2026 Bowls in Texas: Which Trip Fits?", dek: "Compare Fort Worth, San Antonio, El Paso and Houston by kickoff, admission and the trip home before you buy a December 2026 bowl ticket.", category: "sports",
+  hero: { src: decemberBowlHero, alt: "TexasDefined planning diagram showing four December 2026 football bowl kickoffs in Fort Worth, San Antonio, El Paso and Houston; not an event photograph", width: 1600, height: 900 },
+  authorId: "a-marisol", publishedAt: "2026-12-20", readingMinutes: 4,
+  tags: ["Texas December bowls", "Texas college football travel", "New Year's Eve bowls"], featured: true,
+  sourceName: "Official Armed Forces Bowl, Alamo Bowl, Sun Bowl and Kinder’s Texas Bowl organizers", sourceUrl: "https://www.armedforcesbowl.com/new-and-media/utsa-and-air-force-to-meet-in-24th-annual-lockheed-martin-armed-forces-bowl",
+  body: [], relatedCollections: [], relatedDestinations: [],
+};
 
 const texasSportsWeekendCalendarGuideStub: Article = {
   id: "authority-texas-sports-weekend-calendar-guide", brandId: "texasdefined", slug: "texas-sports-weekend-calendar-guide",
@@ -431,6 +442,7 @@ const fredericksburgJohnsonCityHistoricRoadTripStub: Article = {
 
 export const standaloneEvergreenStubs: Article[] = [
   historicSanAntonioHeritageRoadTripStub,
+  texasDecemberBowlTrips2026Stub,
   texasSportsWeekendCalendarGuideStub,
   rodeo101Stub,
   texasHighSchoolFootballClassificationsStub,
@@ -470,6 +482,7 @@ export const standaloneEvergreenStubs: Article[] = [
 
 export async function loadStandaloneEvergreenArticle(brandId: string, slug: string): Promise<Article | null> {
   if (brandId !== "texasdefined") return null;
+  if (slug === texasDecemberBowlTrips2026Stub.slug) return import("./texas-december-bowl-trips-2026").then((module) => module.texasDecemberBowlTrips2026Article);
   if (slug === texasSportsWeekendCalendarGuideStub.slug) return import("./texas-sports-weekend-calendar-guide").then((module) => module.texasSportsWeekendCalendarGuideArticle);
   if (slug === rodeo101Stub.slug) return import("./rodeo-101").then((module) => module.rodeo101Article);
   if (slug === texasHighSchoolFootballClassificationsStub.slug) return import("./texas-high-school-football-classifications").then((module) => module.texasHighSchoolFootballClassificationsArticle);

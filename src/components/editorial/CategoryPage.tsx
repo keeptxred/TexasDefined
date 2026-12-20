@@ -50,7 +50,7 @@ function CategoryBreadcrumb({ belongsToExplore, belongsToTexasLife, current, inv
   );
 }
 
-export function CategoryPage({ category, eyebrow, title, intro, image, authorityHtml: originalAuthorityHtml, showDestinations = true, beforeStories, featuredTitle = "This month’s selection", maxFeaturedAgeDays }: {
+export function CategoryPage({ category, eyebrow, title, intro, image, authorityHtml: originalAuthorityHtml, showDestinations = true, beforeStories, featuredTitle = "This month’s selection", maxFeaturedAgeDays, currentUntilBySlug }: {
   category: CategorySlug;
   eyebrow: string;
   title: string;
@@ -61,6 +61,7 @@ export function CategoryPage({ category, eyebrow, title, intro, image, authority
   beforeStories?: ReactNode;
   featuredTitle?: string;
   maxFeaturedAgeDays?: number;
+  currentUntilBySlug?: Readonly<Record<string, string>>;
 }) {
   const { data: articles } = useSuspenseQuery(articlesQuery({ category }));
   const { data: destinations } = useSuspenseQuery(destinationsQuery({ category }));
@@ -70,14 +71,17 @@ export function CategoryPage({ category, eyebrow, title, intro, image, authority
   const regionName = (id: string) => regions.find((region) => region.id === id)?.name;
   // A dated story is not a current sports update merely because it remains featured
   // in an archival collection. Other categories keep their existing editorial feed.
-  const cutoff = maxFeaturedAgeDays === undefined ? null : Date.now() - maxFeaturedAgeDays * 86_400_000;
+  const editorialNow = Date.now();
+  const cutoff = maxFeaturedAgeDays === undefined ? null : editorialNow - maxFeaturedAgeDays * 86_400_000;
   const currentArticles = cutoff === null ? articles : articles.filter((article) => {
     const published = Date.parse(article.publishedAt);
-    return Number.isFinite(published) && published >= cutoff && published <= Date.now();
+    const deadline = currentUntilBySlug?.[article.slug];
+    const current = deadline === undefined || (Number.isFinite(Date.parse(deadline)) && editorialNow < Date.parse(deadline));
+    return Number.isFinite(published) && published >= cutoff && published <= editorialNow && current;
   });
   const archivedArticles = cutoff === null ? [] : articles.filter((article) => !currentArticles.includes(article));
-  const lead = currentArticles[0];
-  const others = lead ? currentArticles.slice(1) : currentArticles;
+  const lead = (currentUntilBySlug && currentArticles.find((article) => Object.hasOwn(currentUntilBySlug, article.slug))) || currentArticles[0];
+  const others = lead ? currentArticles.filter((article) => article !== lead) : currentArticles;
   const belongsToTexasLife = TEXAS_LIFE_DEPARTMENTS.has(category);
   const belongsToExplore = !belongsToTexasLife;
   // The official 18-unit directory must always exist as SSR-rendered React
@@ -133,7 +137,7 @@ export function CategoryPage({ category, eyebrow, title, intro, image, authority
         <Section>
           <Container>
             <SectionHeader eyebrow="Featured story" title={featuredTitle} description="A closer look at one story from this section, selected by Texas Defined." />
-            <div className="mt-10 max-w-5xl"><ArticleCard article={lead} size="feature" /></div>
+            <div className="mt-10 max-w-5xl" data-current-sports-lead={currentUntilBySlug ? lead.slug : undefined}><ArticleCard article={lead} size="feature" /></div>
           </Container>
         </Section>
       )}
@@ -163,7 +167,7 @@ export function CategoryPage({ category, eyebrow, title, intro, image, authority
           <Container>
             <SectionHeader eyebrow="Archive, not current results" title="Earlier reporting and explainers" description="Original publication dates are retained. These stories are historical background, not a live sports scoreboard or current event feed. For today's results and official schedules use the governing organizations linked above." />
             <ul className="mt-10 grid gap-x-8 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
-              {archivedArticles.slice(0, 12).map((article) => <li key={article.id}><ArticleCard article={article} /></li>)}
+              {archivedArticles.slice(0, 12).map((article) => <li key={article.id} data-archived-sports-story={currentUntilBySlug ? article.slug : undefined}><ArticleCard article={article} /></li>)}
             </ul>
           </Container>
         </Section>

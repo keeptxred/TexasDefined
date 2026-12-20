@@ -10,8 +10,8 @@
         3
       ],
       "maxReviewAgeDays": 14,
-      "lastFactReviewAt": "2026-11-30",
-      "lastFactReviewScope": "Compared TPWD 2026–27 APH/LPU program and daily-permit official text: permit-year dates, $48/$12/$20, license and endorsements, exemptions, daily check-in/out, cancellation authority and final printed booklet. Canonical directory URL used after legacy index fetch timeout.",
+      "lastFactReviewAt": "2026-12-19",
+      "lastFactReviewScope": "Rechecked TPWD 2026–27 APH/LPU prices and authorization, regular daily fee/exemptions/check-station rules, and official walk-in badge/app versus paper arrival/departure registration. This does not restamp county/season sources.",
       "requiredLiveMarkers": [
         "Which public-land access route fits the hunt?",
         "TPWD",
@@ -42,6 +42,18 @@
             "$20",
             "check in and out each day"
           ]
+        },
+        {
+          "name": "TPWD walk-in registration",
+          "url": "https://tpwd.texas.gov/huntwild/hunt/public/annual_public_hunting/registration.phtml",
+          "containsAny": [
+            "On-site Registration and eOSR"
+          ],
+          "watchFacts": [
+            "before arriving at the unit",
+            "Part A",
+            "Part B"
+          ]
         }
       ]
     },
@@ -52,8 +64,8 @@
         1
       ],
       "maxReviewAgeDays": 30,
-      "lastFactReviewAt": "2026-11-14",
-      "lastFactReviewScope": "State park pet access, AVMA hot weather, Texas DSHS rabies and CDC harmful algae",
+      "lastFactReviewAt": "2026-12-19",
+      "lastFactReviewScope": "Compared TPWD statewide pet and Big Bend Ranch trail policies, DSHS in-state rabies and separate pet-entry requirements, CDC heat and suspected bloom response, and Cornell veterinary emergency signs. AVMA editorial reference retained; its text was unavailable for direct review.",
       "requiredLiveMarkers": [
         "Pick the outing before you pack for the dog",
         "Texas DSHS",
@@ -99,6 +111,38 @@
             "Never leave pets in a parked car",
             "Provide plenty of fresh water"
           ]
+        },
+        {
+          "name": "TPWD Big Bend Ranch pet trails",
+          "url": "https://tpwd.texas.gov/state-parks/big-bend-ranch/dog-policies/",
+          "containsAny": [
+            "Policies on Dogs at Big Bend Ranch State Park"
+          ],
+          "watchFacts": [
+            "Closed Canyon Trail",
+            "Hoodoos Trail"
+          ]
+        },
+        {
+          "name": "Texas DSHS pet entry",
+          "url": "https://www.dshs.texas.gov/disease-surveillance-epidemiology-section/zoonosis-control/pets/entry",
+          "containsAny": [
+            "Pet Entry Requirements"
+          ],
+          "watchFacts": [
+            "12 weeks of age or older"
+          ]
+        },
+        {
+          "name": "Cornell Veterinary Medicine heatstroke signs",
+          "url": "https://www.vet.cornell.edu/departments-centers-and-institutes/riney-canine-health-center/canine-health-topics/summer-heat-safety-tips-dogs",
+          "containsAny": [
+            "Summer heat safety tips for dogs"
+          ],
+          "watchFacts": [
+            "collapse",
+            "veterinary hospital immediately"
+          ]
         }
       ]
     },
@@ -115,8 +159,8 @@
         6
       ],
       "maxReviewAgeDays": 7,
-      "lastFactReviewAt": "2026-11-24",
-      "lastFactReviewScope": "Reverified UIL bracket rules, NCAA FBS and NBA official calendars, RODEOHOUSTON March 2–21 2027, COTA Formula E February 6, NASCAR March 5–7 and MotoGP April 23–25 2027; added distinct date and admission planning guidance. Original November 14 article retains its publication date.",
+      "lastFactReviewAt": "2026-12-20",
+      "lastFactReviewScope": "Reverified UIL brackets and completed championship game-book source, NCAA FBS scoreboard, RODEOHOUSTON March 2–21 and separately ticketed February 25–27 cook-off grounds, and COTA Formula E February 6, NASCAR March 5–7 and MotoGP April 23–25 with event-specific parking. No November lead re-date or replacement claimed.",
       "requiredLiveMarkers": [
         "Find the authoritative schedule, then plan the trip",
         "Choose the sport first"
@@ -159,15 +203,26 @@
           "watchFacts": [
             "March 5-7, 2027"
           ]
+        },
+        {
+          "name": "RODEOHOUSTON cook-off grounds admission",
+          "url": "https://www.rodeohouston.com/worlds-championship-bar-b-que/",
+          "containsAny": [
+            "Bar-B-Que Contest"
+          ],
+          "watchFacts": [
+            "February 25-27, 2027"
+          ]
         }
       ],
       "currentEditorialArticle": {
-        "slug": "texas-sports-weekend-calendar-guide",
-        "publishedAt": "2026-11-14",
+        "slug": "texas-december-bowl-trips-2026",
+        "publishedAt": "2026-12-20",
         "maxLeadAgeDays": 35,
-        "sourceReviewRule": "The article is only a fresh sports lead for its first 35 days; do not silently re-date. Archive afterward and require a newer independently sourced article.",
-        "expectedLiveTitle": "Texas Sports Weekends: The Calendar Check Before You Buy Tickets",
-        "renewalLeadDays": 7
+        "sourceReviewRule": "Do not re-date a published story. The 2026 bowl preview retires after December 31 Central time, earlier than the general 35-day limit.",
+        "expectedLiveTitle": "Four December 2026 Bowls in Texas: Which Trip Fits?",
+        "renewalLeadDays": 7,
+        "newsEndsAt": "2027-01-01T06:00:00.000Z"
       }
     },
     {
@@ -183,8 +238,8 @@
         6
       ],
       "maxReviewAgeDays": 7,
-      "lastFactReviewAt": "2026-11-24",
-      "lastFactReviewScope": "Reverified UIL 2026 playoff windows, classification qualification rules, December 9 exception and championship assignments by conference/division; no individual game or kickoff inferred.",
+      "lastFactReviewAt": "2026-12-19",
+      "lastFactReviewScope": "Compared UIL 2026 playoff windows including the 2A DII December 9 exception, conference qualification and all 12 championship division assignments against current UIL pages; verified the 2026 event's same-day admission, no re-entry, event-day card-only parking and clear-bag link. No score, team result, or future venue-rule carryover claimed.",
       "requiredLiveMarkers": [
         "Why the playoff path changes by classification",
         "6A, Divisions I and II",
@@ -227,6 +282,18 @@
             "December 19",
             "AT&T Stadium"
           ]
+        },
+        {
+          "name": "UIL championship spectator information",
+          "url": "https://www.uiltexas.org/football/state/football-state-championships-spectator-information",
+          "containsAny": [
+            "Football State Championships"
+          ],
+          "watchFacts": [
+            "There is no re-entry",
+            "Parking is only available for purchase on event day",
+            "All parking is credit card only"
+          ]
         }
       ]
     },
@@ -237,8 +304,8 @@
         5
       ],
       "maxReviewAgeDays": 14,
-      "lastFactReviewAt": "2026-11-30",
-      "lastFactReviewScope": "Reverified AT&T stadium designated lot/footprint, end time and cooking restrictions, A&M variable open-access areas, and federal serving, cooking and reheating temperatures. Other venues not represented as newly checked.",
+      "lastFactReviewAt": "2026-12-19",
+      "lastFactReviewScope": "Rechecked AT&T Stadium’s standard footprint, eligible lots, football end time, full oil-based cooking ban, designated coal disposal and Silver Lot 14 RV rules; Texas A&M open-access variability; and federal game-day holding, cooking, reheating and discard temperatures. Other venue sources retain earlier reviews.",
       "requiredLiveMarkers": [
         "Three trips, three very different packing decisions",
         "FoodSafety.gov",
@@ -254,7 +321,9 @@
           ],
           "watchFacts": [
             "9-feet wide and 12-feet deep",
-            "first come/first served"
+            "first come/first served",
+            "any oil-based cooking or frying",
+            "Silver Lot 14"
           ]
         },
         {
