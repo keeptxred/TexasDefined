@@ -1,0 +1,35 @@
+{
+  "status": "SOURCE_PREP_ONLY",
+  "records": [
+    {
+      "slug": "mildred",
+      "mascot": "Eagles",
+      "identitySource": "https://www.mildredisd.org/apps/events/2019/10/10/6558404/?id=4",
+      "watch": "https://www.mildredisd.org/apps/pages/index.jsp?pREC_ID=1278628&type=d&uREC_ID=866822"
+    },
+    {
+      "slug": "miles",
+      "mascot": "Bulldogs",
+      "identitySource": "https://www.milesisd.net/page/bulldogathletics",
+      "watch": "https://www.milesisd.net/page/bulldogathletics"
+    },
+    {
+      "slug": "milford",
+      "mascot": "Bulldogs",
+      "identitySource": "https://www.milfordisd.org/live-feed",
+      "watch": "https://www.milfordisd.org/live-feed"
+    },
+    {
+      "slug": "millsap",
+      "mascot": "Bulldogs",
+      "identitySource": "https://www.millsapisd.net/athletics/football",
+      "watch": "https://www.millsapisd.net/athletics/football"
+    },
+    {
+      "slug": "mineola",
+      "mascot": "Yellowjackets",
+      "identitySource": "https://www.mineolaisd.net/o/mineola-hs/live-feed?page_no=3",
+      "watch": "https://www.mineolaisd.net/events"
+    }
+  ]
+}
