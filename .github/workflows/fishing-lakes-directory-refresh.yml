@@ -114,7 +114,7 @@ jobs:
           const r = JSON.parse(fs.readFileSync('.artifacts/fishing-planner-official-coordinate-review.json', 'utf8'));
           process.exitCode = r.checks.some(row => row.error && row.url?.startsWith('https://tpwd.texas.gov/')) ? 0 : 1;
           NODE
-          then node scripts/ci/diagnose-tpwd-public-connectivity.mjs; fi
+          then node scripts/ci/diagnose-tpwd-public-connectivity.mjs --planner; fi
       - name: Preserve failed pull-request coordinate source evidence
         if: failure() && github.event_name == 'pull_request' && steps.lake-contract.outcome == 'failure'
         uses: actions/upload-artifact@v4
