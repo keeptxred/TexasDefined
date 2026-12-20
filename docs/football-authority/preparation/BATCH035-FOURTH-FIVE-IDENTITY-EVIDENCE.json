@@ -1,0 +1,35 @@
+{
+  "status": "SOURCE_PREP_ONLY",
+  "records": [
+    {
+      "slug": "mont-belvieu-barbers-hill",
+      "mascot": "Eagles",
+      "identitySource": "https://athletics.bhisd.net/sports/football",
+      "watch": "https://athletics.bhisd.net/sports/football"
+    },
+    {
+      "slug": "monte-alto",
+      "mascot": "Blue Devils",
+      "identitySource": "https://es.montealtoisd.org/article/2468234",
+      "watch": "https://www.montealtoisd.org/athletics"
+    },
+    {
+      "slug": "montgomery",
+      "mascot": "Bears",
+      "identitySource": "https://montgomeryhs.misd.org/for_students/clubs_activities",
+      "watch": "https://montgomeryhs.misd.org/for_students/clubs_activities"
+    },
+    {
+      "slug": "montgomery-lake-creek",
+      "mascot": "Lions",
+      "identitySource": "https://lakecreekhs.misd.org/",
+      "watch": "https://lakecreekhs.misd.org/directory/faculty/pat_kennedy"
+    },
+    {
+      "slug": "moody",
+      "mascot": "Bearcats",
+      "identitySource": "https://hs.moodyisd.org/apps/pages/index.jsp?pREC_ID=1507520&type=d&uREC_ID=1170832",
+      "watch": "https://hs.moodyisd.org/apps/pages/index.jsp?pREC_ID=1520547&type=d&uREC_ID=1170803"
+    }
+  ]
+}
