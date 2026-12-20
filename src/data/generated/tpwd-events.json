@@ -1,493 +1,7 @@
 {
-  "generatedAt": "2026-12-19T15:56:39.222Z",
+  "generatedAt": "2026-12-20T16:12:24.021Z",
   "sourceUrl": "https://tpwd.texas.gov/calendar",
   "events": [
-    {
-      "title": "\"X\" Marks the Geocache",
-      "startDate": "2026-12-19",
-      "parkKey": "enchanted-rock",
-      "officialUrl": "https://tpwd.texas.gov/calendar/enchanted-rock/geology-programs-daytime/x-marks-the-geocache/2026-12-19"
-    },
-    {
-      "title": "(Almost) Winter Solstice Sun Party",
-      "startDate": "2026-12-19",
-      "parkKey": "mother-neff",
-      "officialUrl": "https://tpwd.texas.gov/calendar/mother-neff/Sun-Party/2026-12-19"
-    },
-    {
-      "title": "A Polar Express Christmas Event!",
-      "startDate": "2026-12-19",
-      "parkKey": "palo-pinto-mountains",
-      "officialUrl": "https://tpwd.texas.gov/calendar/palo-pinto-mountains/2026/a-polar-express-christmas-event/2026-12-19"
-    },
-    {
-      "title": "All About Us: a Guided Hike",
-      "startDate": "2026-12-19",
-      "parkKey": "brazos-bend",
-      "officialUrl": "https://tpwd.texas.gov/calendar/brazos-bend/all-about-us_11-28-26/2026-12-19"
-    },
-    {
-      "title": "Archery 101",
-      "startDate": "2026-12-19",
-      "parkKey": "choke-canyon",
-      "officialUrl": "https://tpwd.texas.gov/calendar/choke-canyon/archery-101/2026-12-19"
-    },
-    {
-      "title": "Art in the Park",
-      "startDate": "2026-12-19",
-      "parkKey": "tyler",
-      "officialUrl": "https://tpwd.texas.gov/calendar/tyler/art-in-the-park/2026-12-19"
-    },
-    {
-      "title": "Art In The Park",
-      "startDate": "2026-12-19",
-      "parkKey": "davis-mountains",
-      "officialUrl": "https://tpwd.texas.gov/calendar/davis-mountains/art-in-the-park-1/2026-12-19"
-    },
-    {
-      "title": "Art in the Park- Decorate an Ornament",
-      "startDate": "2026-12-19",
-      "parkKey": "inks-lake",
-      "officialUrl": "https://tpwd.texas.gov/calendar/inks-lake/fy-27/december/art-in-the-park-decorate-an-ornament/2026-12-19"
-    },
-    {
-      "title": "Backyard Astronomy at Fort Leaton",
-      "startDate": "2026-12-19",
-      "parkKey": "fort-leaton",
-      "officialUrl": "https://tpwd.texas.gov/calendar/fort-leaton/backyard-astronomy/2026-12-19"
-    },
-    {
-      "title": "Backyard Bass",
-      "startDate": "2026-12-19",
-      "parkKey": "bonham",
-      "officialUrl": "https://tpwd.texas.gov/calendar/bonham/copy2_of_backyard-bass/2026-12-19"
-    },
-    {
-      "title": "Backyard Bass",
-      "startDate": "2026-12-19",
-      "parkKey": "sheldon-lake",
-      "officialUrl": "https://tpwd.texas.gov/calendar/sheldon-lake/backyard-bass-36/2026-12-19"
-    },
-    {
-      "title": "Bean Mountain Loop Hike",
-      "startDate": "2026-12-19",
-      "parkKey": "albert-bessie-kronkosky-state-natural-area",
-      "officialUrl": "https://tpwd.texas.gov/calendar/albert-bessie-kronkosky-state-natural-area/bean-mountain-loop-hike/2026-12-19"
-    },
-    {
-      "title": "Bird Watching / Feeding",
-      "startDate": "2026-12-19",
-      "parkKey": "lake-corpus-christi",
-      "officialUrl": "https://tpwd.texas.gov/calendar/lake-corpus-christi/november-2026/bird-watching-feeding/2026-12-19"
-    },
-    {
-      "title": "Birding with a Ranger",
-      "startDate": "2026-12-19",
-      "parkKey": "choke-canyon",
-      "officialUrl": "https://tpwd.texas.gov/calendar/choke-canyon/birding-with-a-ranger/2026-12-19"
-    },
-    {
-      "title": "Birdwatching with a Ranger",
-      "startDate": "2026-12-19",
-      "parkKey": "lake-bob-sandlin",
-      "officialUrl": "https://tpwd.texas.gov/calendar/lake-bob-sandlin/copy3_of_birding-101/2026-12-19"
-    },
-    {
-      "title": "Bug-Eat-Bug Hike",
-      "startDate": "2026-12-19",
-      "parkKey": "lockhart",
-      "officialUrl": "https://tpwd.texas.gov/calendar/lockhart/lpmn-hikes/copy7_of_tiny-predators-tiny-prey-hike/2026-12-19"
-    },
-    {
-      "title": "Campfires and Cocoa",
-      "startDate": "2026-12-19",
-      "parkKey": "ray-roberts-lake-johnson-branch-unit",
-      "officialUrl": "https://tpwd.texas.gov/calendar/ray-roberts-lake-johnson-branch-unit/copy_of_Campfires-and-Cocoa/2026-12-19"
-    },
-    {
-      "title": "Candle Making",
-      "startDate": "2026-12-19",
-      "parkKey": "goliad",
-      "officialUrl": "https://tpwd.texas.gov/calendar/goliad/candle-making/2026-12-19"
-    },
-    {
-      "title": "Celestial Safari: A Night Sky Program",
-      "startDate": "2026-12-19",
-      "parkKey": "brazos-bend",
-      "officialUrl": "https://tpwd.texas.gov/calendar/brazos-bend/celestial_safari_12-19-26/2026-12-19"
-    },
-    {
-      "title": "Christmas Campfire Story and S'mores",
-      "startDate": "2026-12-19",
-      "parkKey": "government-canyon",
-      "officialUrl": "https://tpwd.texas.gov/calendar/government-canyon/holiday-events/christmas-campfire-story-and-smores_2/2026-12-19"
-    },
-    {
-      "title": "Christmas for the Birds",
-      "startDate": "2026-12-19",
-      "parkKey": "guadalupe-river",
-      "officialUrl": "https://tpwd.texas.gov/calendar/guadalupe-river/christmas-for-the-birds/2026-12-19"
-    },
-    {
-      "title": "Christmas in the Park 2026",
-      "startDate": "2026-12-19",
-      "parkKey": "lake-whitney",
-      "officialUrl": "https://tpwd.texas.gov/calendar/lake-whitney/christmas-in-the-park-2025/2026-12-19"
-    },
-    {
-      "title": "Christmas Ornament Craft",
-      "startDate": "2026-12-19",
-      "parkKey": "village-creek",
-      "officialUrl": "https://tpwd.texas.gov/calendar/village-creek/copy_of_christmas-ornament-craft/2026-12-19"
-    },
-    {
-      "title": "Christmastime Constellations",
-      "startDate": "2026-12-19",
-      "parkKey": "pedernales-falls",
-      "officialUrl": "https://tpwd.texas.gov/calendar/pedernales-falls/christmastime-constellations/2026-12-19"
-    },
-    {
-      "title": "Clouds and Sun and Weather, Oh My!",
-      "startDate": "2026-12-19",
-      "parkKey": "mission-tejas",
-      "officialUrl": "https://tpwd.texas.gov/calendar/mission-tejas/clouds-and-sun-and-weather-oh-my/2026-12-19"
-    },
-    {
-      "title": "Cowboy Christmas",
-      "startDate": "2026-12-19",
-      "parkKey": "cleburne",
-      "officialUrl": "https://tpwd.texas.gov/calendar/cleburne/cowboy-christmas-1/2026-12-19"
-    },
-    {
-      "title": "Cowboy Coffee",
-      "startDate": "2026-12-19",
-      "parkKey": "inks-lake",
-      "officialUrl": "https://tpwd.texas.gov/calendar/inks-lake/fy-27/december/cowboy-coffee/2026-12-19"
-    },
-    {
-      "title": "Cross Timbers Christmas",
-      "startDate": "2026-12-19",
-      "parkKey": "lake-mineral-wells",
-      "officialUrl": "https://tpwd.texas.gov/calendar/lake-mineral-wells/cross-timbers-christmas/2026-12-19"
-    },
-    {
-      "title": "December Fishing 101 (Registration Required)",
-      "startDate": "2026-12-19",
-      "parkKey": "cedar-hill",
-      "officialUrl": "https://tpwd.texas.gov/calendar/cedar-hill/copy11_of_fishing-101-3/2026-12-19"
-    },
-    {
-      "title": "Dutch Oven December",
-      "startDate": "2026-12-19",
-      "parkKey": "lake-corpus-christi",
-      "officialUrl": "https://tpwd.texas.gov/calendar/lake-corpus-christi/december-2026/dutch-oven-december/2026-12-19"
-    },
-    {
-      "title": "Fire Craft",
-      "startDate": "2026-12-19",
-      "parkKey": "lake-bob-sandlin",
-      "officialUrl": "https://tpwd.texas.gov/calendar/lake-bob-sandlin/fire-building-101/2026-12-19"
-    },
-    {
-      "title": "Fishing with a Ranger",
-      "startDate": "2026-12-19",
-      "parkKey": "fort-boggy",
-      "officialUrl": "https://tpwd.texas.gov/calendar/fort-boggy/fishing-with-a-ranger-1/2026-12-19"
-    },
-    {
-      "title": "Fishing with a Ranger",
-      "startDate": "2026-12-19",
-      "parkKey": "bonham",
-      "officialUrl": "https://tpwd.texas.gov/calendar/bonham/copy8_of_fishing-with-a-ranger-2/2026-12-19"
-    },
-    {
-      "title": "Goose Island History Tour (Registration Required)",
-      "startDate": "2026-12-19",
-      "parkKey": "goose-island",
-      "officialUrl": "https://tpwd.texas.gov/calendar/goose-island/copy7_of_goose-island-tram-tour-registration-required/2026-12-19"
-    },
-    {
-      "title": "Guided Gambusia",
-      "startDate": "2026-12-19",
-      "parkKey": "sea-rim",
-      "officialUrl": "https://tpwd.texas.gov/calendar/sea-rim/copy2_of_guided-gambusia-6/2026-12-19"
-    },
-    {
-      "title": "Guided Hike on the Pecan Flats Trail",
-      "startDate": "2026-12-19",
-      "parkKey": "inks-lake",
-      "officialUrl": "https://tpwd.texas.gov/calendar/inks-lake/fy-27/december/guided-hike-on-the-pecan-flats-trail/2026-12-19"
-    },
-    {
-      "title": "Guided Nature Walk",
-      "startDate": "2026-12-19",
-      "parkKey": "mother-neff",
-      "officialUrl": "https://tpwd.texas.gov/calendar/mother-neff/guided-nature-walk/2026-12-19"
-    },
-    {
-      "title": "Guided Summit Hike",
-      "startDate": "2026-12-19",
-      "parkKey": "enchanted-rock",
-      "officialUrl": "https://tpwd.texas.gov/calendar/enchanted-rock/guided-summit-hikes/guided-summit-hike-1/2026-12-19"
-    },
-    {
-      "title": "Happy Holly-Days",
-      "startDate": "2026-12-19",
-      "parkKey": "bastrop",
-      "officialUrl": "https://tpwd.texas.gov/calendar/bastrop/christmas-under-the-pines/2026-12-19"
-    },
-    {
-      "title": "Hike and Seek",
-      "startDate": "2026-12-19",
-      "parkKey": "eisenhower",
-      "officialUrl": "https://tpwd.texas.gov/calendar/eisenhower/hike-and-seek/2026-12-19"
-    },
-    {
-      "title": "History of Enchanted Rock Campfire Chat",
-      "startDate": "2026-12-19",
-      "parkKey": "enchanted-rock",
-      "officialUrl": "https://tpwd.texas.gov/calendar/enchanted-rock/campfire-chats/history-of-erock-campfire-chat/2026-12-19"
-    },
-    {
-      "title": "Holiday Festival of Lights",
-      "startDate": "2026-12-19",
-      "parkKey": "inks-lake",
-      "officialUrl": "https://tpwd.texas.gov/calendar/inks-lake/fy-27/december/holiday-festival-of-lights/2026-12-19"
-    },
-    {
-      "title": "Holidays for the Birds",
-      "startDate": "2026-12-19",
-      "parkKey": "lockhart",
-      "officialUrl": "https://tpwd.texas.gov/calendar/lockhart/art-programs/copy_of_christmas-for-the-birds/2026-12-19"
-    },
-    {
-      "title": "Honey Creek Guided Walk--Registration Required",
-      "startDate": "2026-12-19",
-      "parkKey": "guadalupe-river",
-      "officialUrl": "https://tpwd.texas.gov/calendar/guadalupe-river/copy4_of_honey-creek-nature-hike/2026-12-19"
-    },
-    {
-      "title": "Kids Fishing Derby",
-      "startDate": "2026-12-19",
-      "parkKey": "fort-richardson",
-      "officialUrl": "https://tpwd.texas.gov/calendar/fort-richardson/kids-fishing-derby-3/2026-12-19"
-    },
-    {
-      "title": "Lockhart State Park Taffy Pull",
-      "startDate": "2026-12-19",
-      "parkKey": "lockhart",
-      "officialUrl": "https://tpwd.texas.gov/calendar/lockhart/copy_of_lockhart-state-park-taffy-pull/2026-12-19"
-    },
-    {
-      "title": "Look Out for Trout",
-      "startDate": "2026-12-19",
-      "parkKey": "blanco",
-      "officialUrl": "https://tpwd.texas.gov/calendar/blanco/look-out-for-trout/2026-12-19"
-    },
-    {
-      "title": "Meet The Longhorns",
-      "startDate": "2026-12-19",
-      "parkKey": "copper-breaks",
-      "officialUrl": "https://tpwd.texas.gov/calendar/copper-breaks/copy_of_meet-the-longhorns-march-23/2026-12-19"
-    },
-    {
-      "title": "Mission History Tour",
-      "startDate": "2026-12-19",
-      "parkKey": "goliad",
-      "officialUrl": "https://tpwd.texas.gov/calendar/goliad/copy3_of_guided-history-tour/2026-12-19"
-    },
-    {
-      "title": "Mission History Tour",
-      "startDate": "2026-12-19",
-      "parkKey": "goliad",
-      "officialUrl": "https://tpwd.texas.gov/calendar/goliad/guided-history-tour-1/2026-12-19"
-    },
-    {
-      "title": "Mr. and Mrs. Claws",
-      "startDate": "2026-12-19",
-      "parkKey": "cooper-lake-doctors-creek",
-      "officialUrl": "https://tpwd.texas.gov/calendar/cooper-lake-doctors-creek/mr-and-mrs-claws-1/2026-12-19"
-    },
-    {
-      "title": "Navidad Muy Crafty",
-      "startDate": "2026-12-19",
-      "parkKey": "hueco-tanks",
-      "officialUrl": "https://tpwd.texas.gov/calendar/hueco-tanks/navidad-muy-crafty/2026-12-19"
-    },
-    {
-      "title": "Notice. Wonder. Wander",
-      "startDate": "2026-12-19",
-      "parkKey": "bastrop",
-      "officialUrl": "https://tpwd.texas.gov/calendar/bastrop/copy2_of_natures-reset-button/2026-12-19"
-    },
-    {
-      "title": "O Post Oak Tree!",
-      "startDate": "2026-12-19",
-      "parkKey": "lake-somerville-birch-creek",
-      "officialUrl": "https://tpwd.texas.gov/calendar/lake-somerville-birch-creek/o-post-oak-tree/2026-12-19"
-    },
-    {
-      "title": "Ornament Decorating and Hot Chocolate at the Sandhills Section House",
-      "startDate": "2026-12-19",
-      "parkKey": "monahans-sandhills",
-      "officialUrl": "https://tpwd.texas.gov/calendar/monahans-sandhills/ornament-decorating-and-hot-chocolate-at-the-sandhills-section-house-2/2026-12-19"
-    },
-    {
-      "title": "Prehistoric Hunting - The Atlatl",
-      "startDate": "2026-12-19",
-      "parkKey": "pedernales-falls",
-      "officialUrl": "https://tpwd.texas.gov/calendar/pedernales-falls/prehistoric-hunting-the-atlatl_21/2026-12-19"
-    },
-    {
-      "title": "Ranger Guided Nature Walk",
-      "startDate": "2026-12-19",
-      "parkKey": "lake-casa-blanca",
-      "officialUrl": "https://tpwd.texas.gov/calendar/lake-casa-blanca/nature-hike/2026-12-19"
-    },
-    {
-      "title": "Roadrunner Roundup",
-      "startDate": "2026-12-19",
-      "parkKey": "eisenhower",
-      "officialUrl": "https://tpwd.texas.gov/calendar/eisenhower/roadrunner-roundup/2026-12-19"
-    },
-    {
-      "title": "Season's Readings",
-      "startDate": "2026-12-19",
-      "parkKey": "lake-somerville-state-park-nails-creek-unit",
-      "officialUrl": "https://tpwd.texas.gov/calendar/lake-somerville-state-park-nails-creek-unit/seasons-readings/2026-12-19"
-    },
-    {
-      "title": "Skulls and Shells",
-      "startDate": "2026-12-19",
-      "parkKey": "sea-rim",
-      "officialUrl": "https://tpwd.texas.gov/calendar/sea-rim/copy2_of_skulls-and-shells-13/2026-12-19"
-    },
-    {
-      "title": "Solar Viewing",
-      "startDate": "2026-12-19",
-      "parkKey": "south-llano-river",
-      "officialUrl": "https://tpwd.texas.gov/calendar/south-llano-river/copy3_of_solar-viewing/2026-12-19"
-    },
-    {
-      "title": "Spectacular Snakes!",
-      "startDate": "2026-12-19",
-      "parkKey": "brazos-bend",
-      "officialUrl": "https://tpwd.texas.gov/calendar/brazos-bend/spectacular-snakes_12-19-26/2026-12-19"
-    },
-    {
-      "title": "Tejas Christmas Ornaments",
-      "startDate": "2026-12-19",
-      "parkKey": "mission-tejas",
-      "officialUrl": "https://tpwd.texas.gov/calendar/mission-tejas/tejas-christmas-ornaments/2026-12-19"
-    },
-    {
-      "title": "Track Talk",
-      "startDate": "2026-12-19",
-      "parkKey": "dinosaur-valley",
-      "officialUrl": "https://tpwd.texas.gov/calendar/dinosaur-valley/track-talk-15/2026-12-19"
-    },
-    {
-      "title": "Trail of Lights",
-      "startDate": "2026-12-19",
-      "parkKey": "lake-mineral-wells",
-      "officialUrl": "https://tpwd.texas.gov/calendar/lake-mineral-wells/trail-of-lights/2026-12-19"
-    },
-    {
-      "title": "Twinkle Tour 2026",
-      "startDate": "2026-12-19",
-      "parkKey": "lake-tawakoni",
-      "officialUrl": "https://tpwd.texas.gov/calendar/lake-tawakoni/copy_of_twinkle-tour-2025/2026-12-19"
-    },
-    {
-      "title": "Weekend Bird Walks",
-      "startDate": "2026-12-19",
-      "parkKey": "lake-corpus-christi",
-      "officialUrl": "https://tpwd.texas.gov/calendar/lake-corpus-christi/november-2026/weekend-bird-walks/2026-12-19"
-    },
-    {
-      "title": "Weekend Bird Walks",
-      "startDate": "2026-12-19",
-      "parkKey": "lake-corpus-christi",
-      "officialUrl": "https://tpwd.texas.gov/calendar/lake-corpus-christi/december-2026/weekend-bird-walks/2026-12-19"
-    },
-    {
-      "title": "Welcome, Winter!",
-      "startDate": "2026-12-19",
-      "parkKey": "blanco",
-      "officialUrl": "https://tpwd.texas.gov/calendar/blanco/welcome-winter/2026-12-19"
-    },
-    {
-      "title": "Wild Craft",
-      "startDate": "2026-12-19",
-      "parkKey": "lake-corpus-christi",
-      "officialUrl": "https://tpwd.texas.gov/calendar/lake-corpus-christi/december-2026/wild-craft/2026-12-19"
-    },
-    {
-      "title": "Wildlife Viewing: Elm Lake",
-      "startDate": "2026-12-19",
-      "parkKey": "brazos-bend",
-      "officialUrl": "https://tpwd.texas.gov/calendar/brazos-bend/wildlife-viewing-elm_12-19-26/2026-12-19"
-    },
-    {
-      "title": "Winter Solstice Activity",
-      "startDate": "2026-12-19",
-      "parkKey": "albert-bessie-kronkosky-state-natural-area",
-      "officialUrl": "https://tpwd.texas.gov/calendar/albert-bessie-kronkosky-state-natural-area/winter-solstice/2026-12-19"
-    },
-    {
-      "title": "Winter Solstice Celebration: Fire Building 101 & S'mores",
-      "startDate": "2026-12-19",
-      "parkKey": "dinosaur-valley",
-      "officialUrl": "https://tpwd.texas.gov/calendar/dinosaur-valley/fire-building-101-1/2026-12-19"
-    },
-    {
-      "title": "Winter Solstice Celebration: Solstice Overlook Hike",
-      "startDate": "2026-12-19",
-      "parkKey": "dinosaur-valley",
-      "officialUrl": "https://tpwd.texas.gov/calendar/dinosaur-valley/solstice-hike/2026-12-19"
-    },
-    {
-      "title": "Winter Solstice Celebration: Stories in the Stars",
-      "startDate": "2026-12-19",
-      "parkKey": "dinosaur-valley",
-      "officialUrl": "https://tpwd.texas.gov/calendar/dinosaur-valley/stories-in-the-stars-1/2026-12-19"
-    },
-    {
-      "title": "Winter Solstice Celebration: Sunset Yoga",
-      "startDate": "2026-12-19",
-      "parkKey": "dinosaur-valley",
-      "officialUrl": "https://tpwd.texas.gov/calendar/dinosaur-valley/yoga-under-the-harvest-moon/2026-12-19"
-    },
-    {
-      "title": "Winter Solstice Hike",
-      "startDate": "2026-12-19",
-      "parkKey": "lake-tawakoni",
-      "officialUrl": "https://tpwd.texas.gov/calendar/lake-tawakoni/winter-solstice-hike/2026-12-19"
-    },
-    {
-      "title": "Winter Star Party",
-      "startDate": "2026-12-19",
-      "parkKey": "fort-boggy",
-      "officialUrl": "https://tpwd.texas.gov/calendar/fort-boggy/winter-star-party/2026-12-19"
-    },
-    {
-      "title": "Winter Wonders Hike",
-      "startDate": "2026-12-19",
-      "parkKey": "eisenhower",
-      "officialUrl": "https://tpwd.texas.gov/calendar/eisenhower/winter-wonders-hike/2026-12-19"
-    },
-    {
-      "title": "Woodland Winter Crafts",
-      "startDate": "2026-12-19",
-      "parkKey": "atlanta",
-      "officialUrl": "https://tpwd.texas.gov/calendar/atlanta/woodland-winter-crafts/2026-12-19"
-    },
-    {
-      "title": "World Birding Center Birding Tours",
-      "startDate": "2026-12-19",
-      "parkKey": "estero-llano-grande",
-      "officialUrl": "https://tpwd.texas.gov/calendar/estero-llano-grande/bird-walk/2026-12-19"
-    },
     {
       "title": "57th Annual Tree Lighting",
       "startDate": "2026-12-20",
@@ -505,12 +19,6 @@
       "startDate": "2026-12-20",
       "parkKey": "brazos-bend",
       "officialUrl": "https://tpwd.texas.gov/calendar/brazos-bend/alligators-feta_12-20-26/2026-12-20"
-    },
-    {
-      "title": "Arts in the Park",
-      "startDate": "2026-12-20",
-      "parkKey": "sheldon-lake",
-      "officialUrl": "https://tpwd.texas.gov/calendar/sheldon-lake/arts-in-the-park-33/2026-12-20"
     },
     {
       "title": "Backyard Bass",
@@ -573,22 +81,10 @@
       "officialUrl": "https://tpwd.texas.gov/calendar/guadalupe-river/copy4_of_honey-creek-nature-hike/2026-12-20"
     },
     {
-      "title": "iNaturalist Hike",
-      "startDate": "2026-12-20",
-      "parkKey": "lake-arrowhead",
-      "officialUrl": "https://tpwd.texas.gov/calendar/lake-arrowhead/inaturalist-hike-26/2026-12-20"
-    },
-    {
       "title": "Know your Knots",
       "startDate": "2026-12-20",
       "parkKey": "lake-casa-blanca",
       "officialUrl": "https://tpwd.texas.gov/calendar/lake-casa-blanca/know-your-knots/2026-12-20"
-    },
-    {
-      "title": "Rise of the Wild Prairie Guided Hike",
-      "startDate": "2026-12-20",
-      "parkKey": "galveston-island",
-      "officialUrl": "https://tpwd.texas.gov/calendar/galveston-island/copy2_of_prairie-adventure-hike/2026-12-20"
     },
     {
       "title": "The Atlatl",
@@ -601,12 +97,6 @@
       "startDate": "2026-12-20",
       "parkKey": "dinosaur-valley",
       "officialUrl": "https://tpwd.texas.gov/calendar/dinosaur-valley/track-talk-15/2026-12-20"
-    },
-    {
-      "title": "Tree Cookies",
-      "startDate": "2026-12-20",
-      "parkKey": "stephen-f-austin",
-      "officialUrl": "https://tpwd.texas.gov/calendar/stephen-f-austin/holiday-in-the-park/copy_of_tree-cookies/2026-12-20"
     },
     {
       "title": "Weekend Bird Walks",
@@ -2535,6 +2025,12 @@
       "officialUrl": "https://tpwd.texas.gov/calendar/martin-dies-jr/alligator-talk/2027-01-02"
     },
     {
+      "title": "Astronomy 101",
+      "startDate": "2027-01-02",
+      "parkKey": "pedernales-falls",
+      "officialUrl": "https://tpwd.texas.gov/calendar/pedernales-falls/astronomy-101_b/2027-01-02"
+    },
+    {
       "title": "Bentsen Birds",
       "startDate": "2027-01-02",
       "parkKey": "bentsen-rio-grande-valley",
@@ -2557,6 +2053,12 @@
       "startDate": "2027-01-02",
       "parkKey": "caprock-canyons",
       "officialUrl": "https://tpwd.texas.gov/calendar/caprock-canyons/coffee-with-the-bison-bison-education/2027-01-02"
+    },
+    {
+      "title": "Cowboy Coffee",
+      "startDate": "2027-01-02",
+      "parkKey": "inks-lake",
+      "officialUrl": "https://tpwd.texas.gov/calendar/inks-lake/fy-27/december/cowboy-coffee/2027-01-02"
     },
     {
       "title": "Cowboy Coffee",
@@ -2641,6 +2143,12 @@
       "startDate": "2027-01-02",
       "parkKey": "fort-richardson",
       "officialUrl": "https://tpwd.texas.gov/calendar/fort-richardson/paws-on-parade-1/2027-01-02"
+    },
+    {
+      "title": "Skins, Skulls, Scales and Scat",
+      "startDate": "2027-01-02",
+      "parkKey": "pedernales-falls",
+      "officialUrl": "https://tpwd.texas.gov/calendar/pedernales-falls/skins-skulls-and-scales-and-scat_4/2027-01-02"
     },
     {
       "title": "Taking Aim with Archery - Ages 9+",
@@ -2989,6 +2497,12 @@
       "startDate": "2027-01-09",
       "parkKey": "abilene",
       "officialUrl": "https://tpwd.texas.gov/calendar/abilene/copy_of_dutch-oven-cooking/2027-01-09"
+    },
+    {
+      "title": "Cowboy Coffee",
+      "startDate": "2027-01-09",
+      "parkKey": "inks-lake",
+      "officialUrl": "https://tpwd.texas.gov/calendar/inks-lake/fy-27/december/cowboy-coffee/2027-01-09"
     },
     {
       "title": "Discovery Night",
@@ -3373,6 +2887,12 @@
       "startDate": "2027-01-16",
       "parkKey": "caprock-canyons",
       "officialUrl": "https://tpwd.texas.gov/calendar/caprock-canyons/coffee-with-the-bison-bison-education/2027-01-16"
+    },
+    {
+      "title": "Cowboy Coffee",
+      "startDate": "2027-01-16",
+      "parkKey": "inks-lake",
+      "officialUrl": "https://tpwd.texas.gov/calendar/inks-lake/fy-27/december/cowboy-coffee/2027-01-16"
     },
     {
       "title": "Earn Your Junior Ranger Badge",
@@ -3789,6 +3309,12 @@
       "officialUrl": "https://tpwd.texas.gov/calendar/government-canyon/bluff-spurs-hike/2027-01-23"
     },
     {
+      "title": "Cowboy Coffee",
+      "startDate": "2027-01-23",
+      "parkKey": "inks-lake",
+      "officialUrl": "https://tpwd.texas.gov/calendar/inks-lake/fy-27/december/cowboy-coffee/2027-01-23"
+    },
+    {
       "title": "Discovery Night",
       "startDate": "2027-01-23",
       "parkKey": "estero-llano-grande",
@@ -4177,6 +3703,12 @@
       "startDate": "2027-01-30",
       "parkKey": "caprock-canyons",
       "officialUrl": "https://tpwd.texas.gov/calendar/caprock-canyons/coffee-with-the-bison-bison-education/2027-01-30"
+    },
+    {
+      "title": "Cowboy Coffee",
+      "startDate": "2027-01-30",
+      "parkKey": "inks-lake",
+      "officialUrl": "https://tpwd.texas.gov/calendar/inks-lake/fy-27/december/cowboy-coffee/2027-01-30"
     },
     {
       "title": "Discovery Tram Tour (PM)",
@@ -4651,6 +4183,12 @@
       "startDate": "2027-02-13",
       "parkKey": "government-canyon",
       "officialUrl": "https://tpwd.texas.gov/calendar/government-canyon/natures-gifts_5/2027-02-13"
+    },
+    {
+      "title": "Star Party",
+      "startDate": "2027-02-13",
+      "parkKey": "inks-lake",
+      "officialUrl": "https://tpwd.texas.gov/calendar/inks-lake/fy-27/february/star-party/2027-02-13"
     },
     {
       "title": "Star Party with the San Antonio Astronomical Association",
@@ -5149,6 +4687,48 @@
       "startDate": "2027-03-19",
       "parkKey": "caprock-canyons",
       "officialUrl": "https://tpwd.texas.gov/calendar/caprock-canyons/coffee-with-the-bison-bison-education-3/2027-03-19"
+    },
+    {
+      "title": "Bird Walk",
+      "startDate": "2027-03-20",
+      "parkKey": "government-canyon",
+      "officialUrl": "https://tpwd.texas.gov/calendar/government-canyon/birding-programs/bird-walk/2027-03-20"
+    },
+    {
+      "title": "Book Reading and Signing",
+      "startDate": "2027-03-20",
+      "parkKey": "caprock-canyons",
+      "officialUrl": "https://tpwd.texas.gov/calendar/caprock-canyons/book-reading-and-signing/2027-03-20"
+    },
+    {
+      "title": "Guided Paddle",
+      "startDate": "2027-03-20",
+      "parkKey": "martin-dies-jr",
+      "officialUrl": "https://tpwd.texas.gov/calendar/martin-dies-jr/guided-paddle/2027-03-20"
+    },
+    {
+      "title": "Guided Summit Hike",
+      "startDate": "2027-03-20",
+      "parkKey": "enchanted-rock",
+      "officialUrl": "https://tpwd.texas.gov/calendar/enchanted-rock/guided-summit-hikes/guided-summit-hike-4/2027-03-20"
+    },
+    {
+      "title": "Guided Women's Hike",
+      "startDate": "2027-03-20",
+      "parkKey": "caprock-canyons",
+      "officialUrl": "https://tpwd.texas.gov/calendar/caprock-canyons/guided-womens-hike/2027-03-20"
+    },
+    {
+      "title": "Marvel at the Moon",
+      "startDate": "2027-03-20",
+      "parkKey": "palo-pinto-mountains",
+      "officialUrl": "https://tpwd.texas.gov/calendar/palo-pinto-mountains/2027/programs-more-than-a-month-out/marvel-at-the-moon/2027-03-20"
+    },
+    {
+      "title": "Reptiles with a Ranger",
+      "startDate": "2027-03-20",
+      "parkKey": "lake-brownwood",
+      "officialUrl": "https://tpwd.texas.gov/calendar/lake-brownwood/reptiles-with-a-ranger/2027-03-20"
     }
   ]
 }
