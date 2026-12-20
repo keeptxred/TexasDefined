@@ -1,0 +1,36 @@
+{
+  "status": "SOURCE_PREP_ONLY",
+  "reservation": "https://github.com/keeptxred/TexasDefined/issues/8218#issuecomment-7816706186",
+  "records": [
+    {
+      "slug": "midland-greenwood",
+      "mascot": "Rangers",
+      "identitySource": "https://www.greenwood.esc18.net/",
+      "watch": "https://www.greenwood.esc18.net/103939_3"
+    },
+    {
+      "slug": "midland-lee",
+      "mascot": "Rebels",
+      "identitySource": "https://www.midlandisdsports-rebels.com/sport/football/boys/",
+      "watch": "https://www.midlandisdsports-rebels.com/sport/football/boys/"
+    },
+    {
+      "slug": "midlothian",
+      "mascot": "Panthers",
+      "identitySource": "https://mhs.midlothianisd.org/our-school/",
+      "watch": "https://www.midlothianisd.org/departments/athletics"
+    },
+    {
+      "slug": "midlothian-heritage",
+      "mascot": "Jaguars",
+      "identitySource": "https://www.midlothianisd.org/departments/fine-arts/band/heritage-hs-jaguar-band",
+      "watch": "https://hhs.midlothianisd.org/our-school/calendar"
+    },
+    {
+      "slug": "milano",
+      "mascot": "Eagles",
+      "identitySource": "https://www.milanoisd.net/29936_4",
+      "watch": "https://milanoisd.net/29934_4"
+    }
+  ]
+}

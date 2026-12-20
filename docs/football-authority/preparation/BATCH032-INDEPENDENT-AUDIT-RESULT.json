@@ -1,0 +1,55 @@
+{
+  "auditPass": true,
+  "bytes": 71002852,
+  "sha256": "2b597b9aa87b7b495e927dda43d18f75d83cb3a24d641499be6602011bafbafc",
+  "viewports": 75,
+  "identities": 25,
+  "countyCases": 25,
+  "googlePolicyCases": 25,
+  "png": 75,
+  "eligible": 19,
+  "staged": 6,
+  "opening": [
+    {
+      "origin": "https://texasdefined.com",
+      "status": 200,
+      "workerVersion": "6c0bed55-25b7-463a-952b-70ebdeac192b"
+    },
+    {
+      "origin": "https://texasdefined-site.freddy-coppola.workers.dev",
+      "status": 200,
+      "workerVersion": "6c0bed55-25b7-463a-952b-70ebdeac192b"
+    }
+  ],
+  "closing": [
+    {
+      "origin": "https://texasdefined.com",
+      "status": 200,
+      "workerVersion": "6c0bed55-25b7-463a-952b-70ebdeac192b"
+    },
+    {
+      "origin": "https://texasdefined-site.freddy-coppola.workers.dev",
+      "status": 200,
+      "workerVersion": "6c0bed55-25b7-463a-952b-70ebdeac192b"
+    }
+  ],
+  "artifactId": 17185255418,
+  "chromeRun": 50200596112,
+  "chromeJob": 154820668622,
+  "deployRun": 50197635970,
+  "deployJobs": [
+    154810635509,
+    154819866516
+  ],
+  "deployAttempt": 1,
+  "ledgerId": 8650759744,
+  "sourceSha": "07edee1f4e0b3305f8ee5f53653e2194e7386c51",
+  "sourceBlobs": {
+    "docs/football-authority/REGISTRY.json": "16379fc83bc78eac3680e282995a2d504f531826",
+    "src/data/high-school-football/school-identities.ts": "e3eab259f84294939d9e9afeafce45140102ba18",
+    "src/data/high-school-football/batch032-prepared-county-edges.ts": "10b0f2bd5b659f84fd5e5620536744ccdd8835e3",
+    "src/data/high-school-football/google-index-eligibility.generated.json": "23b64dbdc2787f597a9a8bf3d0a15354f66081a7"
+  },
+  "evidenceOnly": true,
+  "indexingProven": false
+}

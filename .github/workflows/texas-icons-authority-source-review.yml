@@ -6,7 +6,7 @@ on:
       - "src/data/texas-icons.functions.ts"
       - "src/data/texas-icons-types.ts"
       - "src/routes/texas-icons_.$slug.tsx"
-      - "src/routes/sitemap-texas-icons[.]xml.ts"
+      - "src/routes/sitemap-texas-icons*xml.ts"
       - "scripts/data/validate-texas-icons-authority-20261217.mjs"
       - ".github/workflows/texas-icons-authority-source-review.yml"
   # Recurring 90-day source checks use the existing Supabase authority registry.

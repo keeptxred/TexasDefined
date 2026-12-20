@@ -1,0 +1,50 @@
+{
+  "status": "SOURCE_PREP_ONLY",
+  "records": [
+    {
+      "slug": "meridian",
+      "mascot": "Yellow Jackets",
+      "identitySource": "https://www.meridianisd.org/page/football",
+      "campusId": "483030003394",
+      "county": "Bosque",
+      "countySource": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=483030003394",
+      "watch": "https://www.meridianisd.org/live-feed"
+    },
+    {
+      "slug": "merkel",
+      "mascot": "Badgers",
+      "identitySource": "https://www.merkelisd.net/upload/template/0026/2022%20Merkel%20Badgers%20Football%20Schedule.pdf#page=1",
+      "campusId": "483034003396",
+      "county": "Taylor",
+      "countySource": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=483034003396",
+      "watch": "https://www.merkelisd.net/schedules"
+    },
+    {
+      "slug": "mertzon-irion-county",
+      "mascot": "Hornets",
+      "identitySource": "https://www.irion-isd.org/70289",
+      "campusId": "483036003400",
+      "county": "Irion",
+      "countySource": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=483036003400",
+      "watch": "https://www.irion-isd.org/70289_1"
+    },
+    {
+      "slug": "mesquite",
+      "mascot": "Skeeters",
+      "identitySource": "https://mesquitehighschool.mesquiteisd.org/skeeter-brand",
+      "campusId": "483039003409",
+      "county": "Dallas",
+      "countySource": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=483039003409",
+      "watch": "https://mesquiteisd.org/143659_3"
+    },
+    {
+      "slug": "mesquite-horn",
+      "mascot": "Jaguars",
+      "identitySource": "https://mesquiteisd.org/mascot-media-sites",
+      "campusId": "483039008764",
+      "county": "Dallas",
+      "countySource": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=483039008764",
+      "watch": "https://hornhighschool.mesquiteisd.org/221877_2"
+    }
+  ]
+}

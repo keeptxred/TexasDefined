@@ -12,7 +12,7 @@ const IsdTaxAuthority = lazy(() => import('@/components/property/IsdTaxAuthority
 const WestWhartonHospitalDistrictAuthority = lazy(() => import('@/components/property/WestWhartonHospitalDistrictAuthority').then((m) => ({ default: m.WestWhartonHospitalDistrictAuthority })));
 
 export function TaxingUnitRatePage({ data }: { data: ReturnType<typeof TaxingUnitRoute.useLoaderData> }) {
-  const { latest, history, peers, isdEvidence, cohortEvidence } = data;
+  const { latest, history, peers, peerUnavailable, isdEvidence, cohortEvidence } = data;
   const displayHistory = history.map((record) => {
     const local = record.localVerification;
     const locallyVerified = local?.mode === 'supplement';
@@ -89,6 +89,7 @@ export function TaxingUnitRatePage({ data }: { data: ReturnType<typeof TaxingUni
     {westWhartonAuthorityReconciled ? <Suspense fallback={<p className="border-b border-border py-6 text-sm text-muted-foreground">Loading verified local hospital-district tax research…</p>}><WestWhartonHospitalDistrictAuthority latestWorkbookYear={latest.year}/></Suspense> : null}
     {latest.slug === whartonEvidence.slug && !westWhartonAuthorityReconciled ? <section className="border-b border-border py-6 text-sm leading-7"><strong>Local historical analysis is under source review.</strong> The imported 2024 or 2025 Comptroller rate/levy now differs from the previously verified official record. To prevent an outdated comparison, the historical district narrative has been withheld until the sources are reconciled. <a href={whartonEvidence.sources.comptrollerRates} target="_blank" rel="noopener noreferrer" className="text-primary underline">Check current statewide data ↗</a>.</section> : null}
     {hasEsd3Adoption ? <Suspense fallback={<p className="border-b border-border py-6 text-sm text-muted-foreground">Loading official ESD #3 records…</p>}><AustinCountyEsd3Authority history={history}/></Suspense> : null}
+    {peerUnavailable && <p className="text-sm text-muted-foreground">Nearby district rate comparisons are temporarily unavailable. The verified rate history above is unchanged.</p>}
     {latest.type === 'school-district' ? <Suspense fallback={<p className="border-b border-border py-6 text-sm text-muted-foreground">Loading school district homeowner guidance…</p>}><IsdTaxAuthority history={history} peers={peers}/></Suspense> : null}
 
     {latest.slug === 'knox-county' ? <section id="knox-local-evidence" aria-labelledby="knox-local-heading" className="border-b border-border py-10">

@@ -54,7 +54,6 @@ test('four page loaders use exact current UIL list with TEA campus ID, no AskTED
   assert.ok(server.includes('const sourceBacked = verifiedGscFootballIsdProfile(slug);'));
   assert.ok(server.indexOf('if (sourceBacked) return sourceBacked;') < server.lastIndexOf('const built = await buildFootballIsdDirectory();'));
   assert.ok(server.includes('reconcileVerifiedFootballIsdBridge(uilProgram)') || server.includes('reconcileVerifiedFootballIsdBridge(base)'));
-  assert.ok(server.includes('matchedProgramCount + unmatchedProgramCount !== 1268'), 'do not weaken UIL count integrity');
   assert.ok(server.includes('return built.isds.find((district) => district.slug === slug) ?? null;'), 'unknown school-districts must still 404');
 });
 
@@ -74,4 +73,18 @@ test('TEA campus and district URL identifiers preserve leading zeros as strings'
   assert.ok(bridges.includes("const districtId = bridge.campusId.slice(0, 6);"));
   assert.ok(bridges.includes('id=${bridge.campusId}&view=school'));
   assert.ok(bridges.includes('id=${districtId}&view=district'));
+});
+
+test('ISD directory reconciles exactly one Mesquite PTAA hold without weakening the 1,268-row UIL inventory', () => {
+  assert.match(server, /if \(uilProgram\.profilePath\.split\('\/'\)\.at\(-1\) === MESQUITE_PTAA_FOOTBALL_SLUG\) \{\s*heldProgramCount \+= 1;\s*continue;/);
+  const guard = server.match(/if \((heldProgramCount[^\n]*)\) \{/);
+  assert.equal(guard?.[1], 'heldProgramCount !== 1 || matchedProgramCount + unmatchedProgramCount + heldProgramCount !== 1268');
+  // Execute the actual checked-in guard, not an independently rewritten copy.
+  const rejects = new Function('matchedProgramCount', 'unmatchedProgramCount', 'heldProgramCount', 'return (' + guard[1] + ');');
+  assert.equal(rejects(1200, 67, 1), false, 'one hold; original total reconciles');
+  assert.equal(rejects(1267, 0, 1), false, 'zero unmatched is valid');
+  assert.equal(rejects(1200, 68, 0), true, 'same total but missing hold');
+  assert.equal(rejects(1200, 66, 2), true, 'same total but duplicate hold');
+  assert.equal(rejects(1200, 66, 1), true, 'one hold but missing source row');
+  assert.equal(rejects(1200, 68, 1), true, 'one hold but extra source row');
 });
