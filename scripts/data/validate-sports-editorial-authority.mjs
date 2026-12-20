@@ -49,7 +49,7 @@ for (const marker of [
   '"@type": "Article"',
   '"@type": "ItemList"',
   '"@type": "BreadcrumbList"',
-  'dateModified: "2026-11-30"',
+  'dateModified: "2026-12-19"',
   'articleSection: "Texas Sports & Game Day"',
 ]) {
   assert(tailgatingRoute.includes(marker), `Texas tailgating structured authority missing marker: ${marker}`);
@@ -62,7 +62,7 @@ for (const marker of [
   'Austin · Texas',
   'Lubbock · Texas Tech',
   'Arlington · major pro events',
-  'AT&T Stadium parking, Texas A&M general tailgating rules and federal game-day food safety were reviewed November 30, 2026; other venue references retain their earlier checks.',
+  'AT&T Stadium parking, Texas A&M general tailgating rules and federal game-day food safety were reviewed December 19, 2026; other venue references retain their earlier checks.',
   'https://12thman.com/tailgating',
   'https://12thman.com/tailgating/rules',
   'https://texaslonghorns.com/sports/2026/2/10/football-fan-guide',

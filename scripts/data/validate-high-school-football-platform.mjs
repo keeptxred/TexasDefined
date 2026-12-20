@@ -1,6 +1,6 @@
 import {batch035PreAssignmentView,certifiedBatch035,B035_CERTIFIED_STATE} from '../ci/football-b035-intake.mjs';
 import {batch036PreAssignmentView,certifiedBatch036,B036_CERTIFIED_STATE} from '../ci/football-b036-intake.mjs';
-import {batch037PreAssignmentView} from '../ci/football-b037-intake.mjs';
+import {batch037PreAssignmentView,certifiedBatch037,B037_CERTIFIED_STATE} from '../ci/football-b037-intake.mjs';
 import { VERIFIED_FOOTBALL_SCHOOL_IDENTITIES } from '../../src/data/high-school-football/school-identities.ts';
 import { validateVerifiedIdentityCoverage } from '../ci/football-verified-identity-coverage.mjs';
 import {batch034PreAssignmentView,batch034MatchingManifest} from '../ci/football-b034-intake.mjs';
@@ -2791,7 +2791,7 @@ for (const cohort of ['first','second','third','fourth','fifth']) {
   }
   if(batch009Certification.batch.number===35&&(batch009Certification.batch.state===B035_CERTIFIED_STATE?!certifiedBatch035(batch009Certification):batch035PreAssignmentView(batch009Certification)===batch009Certification))errors.push('Batch035 requires exact pending assignment or independently audited immutable 25-school completion');
   if(batch009Certification.batch.number===36&&(batch009Certification.batch.state===B036_CERTIFIED_STATE?!certifiedBatch036(batch009Certification):batch036PreAssignmentView(batch009Certification)===batch009Certification))errors.push('Batch036 requires exact pending assignment or independently audited immutable 25-school completion');
-  if(batch009Certification.batch.number===37&&batch037PreAssignmentView(batch009Certification)===batch009Certification)errors.push('Batch037 requires exact pending assignment after immutable Batch036 certification; no graduation accepted');
+  if(batch009Certification.batch.number===37&&(batch009Certification.batch.state===B037_CERTIFIED_STATE?!certifiedBatch037(batch009Certification):batch037PreAssignmentView(batch009Certification)===batch009Certification))errors.push('Batch037 requires exact pending assignment or independently audited immutable 25-school completion');
   if(batch009Certification.batch.number>=38)errors.push('Later football intake requires audited immutable Batch037 completion before assignment');
   if(batch009Certification.batch.number===33){
     const r=batch009Certification;

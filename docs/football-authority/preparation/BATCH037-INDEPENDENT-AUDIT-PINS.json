@@ -1,0 +1,219 @@
+{
+  "batch": 37,
+  "sourceSha": "1ddc6373ff4d85f06d89bd7765be9aeb8492f31d",
+  "pendingRegistryBlob": "86150e6b5bf4fa116aed2619bbd1e3bc8d9f40b5",
+  "runnerBlob": "56ddacdd770b85787074ef7d898d33ac6a881bf1",
+  "workflowBlob": "e843adfe1ec5e7d3f618afeee2b5b2b5a37f807c",
+  "sl": [
+    "newton",
+    "nixon-smiley",
+    "nocona",
+    "normangee",
+    "north-crowley",
+    "north-dallas",
+    "north-forney",
+    "north-garland",
+    "north-mesquite",
+    "north-richland-hills-birdville",
+    "north-richland-hills-richland",
+    "northside-brandeis",
+    "northside-brennan",
+    "northside-clark",
+    "northside-harlan",
+    "northside-holmes",
+    "northside-jay",
+    "northside-marshall",
+    "northside-oconnor",
+    "northside-sotomayor",
+    "northside-stevens",
+    "northside-taft",
+    "northside-warren",
+    "northwest",
+    "northwest-eaton"
+  ],
+  "county": {
+    "newton": "newton",
+    "nixon-smiley": "gonzales",
+    "nocona": "montague",
+    "normangee": "leon",
+    "north-crowley": "tarrant",
+    "north-dallas": "dallas",
+    "north-forney": "kaufman",
+    "north-garland": "dallas",
+    "north-mesquite": "dallas",
+    "north-richland-hills-birdville": "tarrant",
+    "north-richland-hills-richland": "tarrant",
+    "northside-brandeis": "bexar",
+    "northside-brennan": "bexar",
+    "northside-clark": "bexar",
+    "northside-harlan": "bexar",
+    "northside-holmes": "bexar",
+    "northside-jay": "bexar",
+    "northside-marshall": "bexar",
+    "northside-oconnor": "bexar",
+    "northside-sotomayor": "bexar",
+    "northside-stevens": "bexar",
+    "northside-taft": "bexar",
+    "northside-warren": "bexar",
+    "northwest": "denton",
+    "northwest-eaton": "tarrant"
+  },
+  "ids": {
+    "newton": {
+      "mascot": "Eagles",
+      "sourceUrl": "https://newtonisd.net/91126_2",
+      "verifiedAt": "2026-12-17"
+    },
+    "nixon-smiley": {
+      "mascot": "Mustangs",
+      "sourceUrl": "https://www.nixonsmiley.net/o/ns-high/live-feed",
+      "verifiedAt": "2026-12-17"
+    },
+    "nocona": {
+      "mascot": "Indians",
+      "sourceUrl": "https://www.noconaisd.net/",
+      "verifiedAt": "2026-12-17"
+    },
+    "normangee": {
+      "mascot": "Panthers",
+      "sourceUrl": "https://www.normangeeisd.org/page/panther-club",
+      "verifiedAt": "2026-12-17"
+    },
+    "north-crowley": {
+      "mascot": "Panthers",
+      "sourceUrl": "https://www.crowleyisdtx.org/coachharris",
+      "verifiedAt": "2026-09-20"
+    },
+    "north-dallas": {
+      "mascot": "Bulldogs",
+      "sourceUrl": "https://northdallas.dallasisd.org/our-school/about-north-dallas-high-school",
+      "verifiedAt": "2026-12-17"
+    },
+    "north-forney": {
+      "mascot": "Falcons",
+      "sourceUrl": "https://www.forneyisd.net/departments/athletics/high-school-athletics",
+      "verifiedAt": "2026-09-19"
+    },
+    "north-garland": {
+      "mascot": "Raiders",
+      "sourceUrl": "https://garlandisd.net/media/18378/download?inline=",
+      "verifiedAt": "2026-09-20"
+    },
+    "north-mesquite": {
+      "mascot": "Stallions",
+      "sourceUrl": "https://northmesquitehighschool.mesquiteisd.org/who-we-are",
+      "verifiedAt": "2026-09-19"
+    },
+    "north-richland-hills-birdville": {
+      "mascot": "Hawks",
+      "sourceUrl": "https://birdvillehigh.birdvilleschools.net/our-school",
+      "verifiedAt": "2026-12-17"
+    },
+    "north-richland-hills-richland": {
+      "mascot": "Royals",
+      "sourceUrl": "https://richlandhigh.birdvilleschools.net/our-school",
+      "verifiedAt": "2026-12-17"
+    },
+    "northside-brandeis": {
+      "mascot": "Broncos",
+      "sourceUrl": "https://www.nisd.net/o/brandeis/page/about",
+      "verifiedAt": "2026-12-17"
+    },
+    "northside-brennan": {
+      "mascot": "Bears",
+      "sourceUrl": "https://www.nisd.net/brennan/about",
+      "verifiedAt": "2026-12-17"
+    },
+    "northside-clark": {
+      "mascot": "Cougars",
+      "sourceUrl": "https://www.nisd.net/clark/services/college-and-career-go-center",
+      "verifiedAt": "2026-12-17"
+    },
+    "northside-harlan": {
+      "mascot": "Hawks",
+      "sourceUrl": "https://www.nisd.net/harlan/extracurriculars/athletics",
+      "verifiedAt": "2026-12-17"
+    },
+    "northside-holmes": {
+      "mascot": "Huskies",
+      "sourceUrl": "https://www.nisd.net/o/holmes/page/about",
+      "verifiedAt": "2026-12-17"
+    },
+    "northside-jay": {
+      "mascot": "Mustangs",
+      "sourceUrl": "https://www.nisd.net/o/jay/page/about",
+      "verifiedAt": "2026-12-17"
+    },
+    "northside-marshall": {
+      "mascot": "Rams",
+      "sourceUrl": "https://www.nisd.net/o/marshall/page/about",
+      "verifiedAt": "2026-12-17"
+    },
+    "northside-oconnor": {
+      "mascot": "Panthers",
+      "sourceUrl": "https://www.nisd.net/oconnor/about",
+      "verifiedAt": "2026-12-17"
+    },
+    "northside-sotomayor": {
+      "mascot": "Wildcats",
+      "sourceUrl": "https://www.nisd.net/sotomayor/about",
+      "verifiedAt": "2026-12-17"
+    },
+    "northside-stevens": {
+      "mascot": "Falcons",
+      "sourceUrl": "https://www.nisd.net/o/stevens/page/about",
+      "verifiedAt": "2026-12-17"
+    },
+    "northside-taft": {
+      "mascot": "Raiders",
+      "sourceUrl": "https://www.nisd.net/o/taft/page/about",
+      "verifiedAt": "2026-12-17"
+    },
+    "northside-warren": {
+      "mascot": "Warriors",
+      "sourceUrl": "https://www.nisd.net/o/warren/page/about",
+      "verifiedAt": "2026-12-17"
+    },
+    "northwest": {
+      "mascot": "Texans",
+      "sourceUrl": "https://nhs.nisdtx.org/our-school/about-us",
+      "verifiedAt": "2026-09-19"
+    },
+    "northwest-eaton": {
+      "mascot": "Eagles",
+      "sourceUrl": "https://ehs.nisdtx.org/our-school/about-us",
+      "verifiedAt": "2026-09-19"
+    }
+  },
+  "ready": [
+    "nixon-smiley",
+    "nocona",
+    "normangee",
+    "north-crowley",
+    "north-garland",
+    "north-richland-hills-birdville",
+    "northside-brandeis",
+    "northside-brennan",
+    "northside-harlan",
+    "northside-holmes",
+    "northside-jay",
+    "northside-oconnor",
+    "northside-sotomayor",
+    "northside-stevens",
+    "northside-taft",
+    "northside-warren",
+    "northwest",
+    "northwest-eaton"
+  ],
+  "blob": "23b64dbdc2787f597a9a8bf3d0a15354f66081a7",
+  "deployRun": 50689212675,
+  "deployAttempt": 1,
+  "ledgerId": 8712879116,
+  "workerVersion": "b3aab27d-2820-4d27-87c1-584479f99be3",
+  "chromeRun": 50691543652,
+  "chromeAttempt": 1,
+  "chromeJobId": 156419744663,
+  "artifactId": 17393195427,
+  "chromeArtifactBytes": 72093852,
+  "artifactSha256": "2718b8d2f34d5b4d16414572193bb955a5cea8e7aadbd294a8119e035a3e7bee"
+}
