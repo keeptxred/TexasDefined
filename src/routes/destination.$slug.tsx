@@ -262,18 +262,21 @@ export const Route = createFileRoute("/destination/$slug")({
       const { enrichResearchedHistoricSiteDepth } = await import("@/data/historic-site-depth-all");
       destination = enrichResearchedHistoricSiteDepth(destination);
     }
-    const hasImageRights = /South_Congress_Avenue_-_Austin_|LCCN2015630832[.]tif|El_Paso_Scenic_Drive_Overlook[.]jpg|San_Antonio(?:'|%27)s_Historic_Market_Square_in_2024|Dallas_Skyline_with_Arts_District|Market_Square_Park[.]jpg|Retail_Stores_San_Augustine|Mission_Nuestra_Senora_de_los_Dolores_de_los_Ais_Site|San_augustine_county_tx_courthouse_2015|Red_River_Valley_Museum|Congress_Avenue_Bats|Texas_Governors_Mansion_Highsmith|Driskill_Hotel_|Mount_Bonnell_2008|South_Padre_Island_beach_panorama|San_Antonio_Japanese_Tea_Garden_2022|Fort_Worth_Water_Gardens_01|Houston_Botanic_Garden|heritage-center-cherokee-county-rusk-station-2004[.]jpg|vernon-county-jail-sanborn-1920[.]webp/.test(destination.hero.src);
-    const loadImageRights = async () => hasImageRights
-      ? (await import("@/data/image-rights")).imageRightsFor(destination.hero.src) : null;
-    // Start the audited record's local rights and indexability work alongside
-    // planner links instead of making the first response wait for another wave.
+    const loadImageRights = async () => {
+      const imageRights = /South_Congress_Avenue_-_Austin_|LCCN2015630832[.]tif|El_Paso_Scenic_Drive_Overlook[.]jpg|San_Antonio(?:'|%27)s_Historic_Market_Square_in_2024|Dallas_Skyline_with_Arts_District|Market_Square_Park[.]jpg|Retail_Stores_San_Augustine|Mission_Nuestra_Senora_de_los_Dolores_de_los_Ais_Site|San_augustine_county_tx_courthouse_2015|Red_River_Valley_Museum|Congress_Avenue_Bats|Texas_Governors_Mansion_Highsmith|Driskill_Hotel_|Mount_Bonnell_2008|South_Padre_Island_beach_panorama|San_Antonio_Japanese_Tea_Garden_2022|Fort_Worth_Water_Gardens_01|Houston_Botanic_Garden|heritage-center-cherokee-county-rusk-station-2004[.]jpg|vernon-county-jail-sanborn-1920[.]webp/.test(destination.hero.src)
+        ? (await import("@/data/image-rights")).imageRightsFor(destination.hero.src) : null;
+      return imageRights;
+    };
+    const loadDestinationAudit = async () => {
+      const { auditDestination } = await import("@/data/destination-audit");
+      const audit: DestinationAuditResult = auditDestination(destination);
+      return audit;
+    };
+    // Start local rights and indexability work alongside the planner links.
     const reviewedAustin = AUSTIN_REVIEWED_SLUGS.has(destination.slug);
     const loadReviewedAustinAuthority = async () => {
-      const [imageRights, { auditDestination }] = await Promise.all([
-        loadImageRights(),
-        import("@/data/destination-audit"),
-      ]);
-      return { imageRights, audit: auditDestination(destination) };
+      const [imageRights, audit] = await Promise.all([loadImageRights(), loadDestinationAudit()]);
+      return { imageRights, audit };
     };
     const [completeGraph, categories, relationshipGroups, regions, relatedArticles, approvedPlannerLinks, reviewedAustinAuthority] = await Promise.all([
       // This researched guide's only live automatic entity targets are the
@@ -328,7 +331,7 @@ export const Route = createFileRoute("/destination/$slug")({
     // do not load unrelated statewide datasets into every initial client bundle.
     const audit: DestinationAuditResult = reviewedAustinAuthority
       ? reviewedAustinAuthority.audit
-      : (await import("@/data/destination-audit")).auditDestination(destination);
+      : await loadDestinationAudit();
     return { destination, graph, categories, regions, relatedArticles, relationshipGroups: relevantRelationshipGroups, dallasHeritage, imageRights, rights, ruskMuseum, audit, approvedPlannerLinks };
   },
   head: ({ loaderData, params }) => {
