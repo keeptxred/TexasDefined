@@ -15,7 +15,9 @@
       "requiredLiveMarkers": [
         "Which public-land access route fits the hunt?",
         "TPWD",
-        "Regular daily permit: generally $20"
+        "Regular daily permit: generally $20",
+        "Walk-in registration is not the daily-permit check station",
+        "TPWD walk-in paper and electronic registration steps"
       ],
       "officialSources": [
         {
@@ -41,6 +43,20 @@
           "watchFacts": [
             "$20",
             "check in and out each day"
+          ]
+        },
+        {
+          "name": "TPWD walk-in registration",
+          "url": "https://tpwd.texas.gov/huntwild/hunt/public/annual_public_hunting/registration.phtml",
+          "containsAny": [
+            "What is On-Site Registration",
+            "eOSR"
+          ],
+          "watchFacts": [
+            "before arriving at the unit",
+            "Part A",
+            "Part B",
+            "area specific paper forms only"
           ]
         }
       ]
