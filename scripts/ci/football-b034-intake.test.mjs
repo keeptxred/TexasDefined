@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {batch034PreAssignmentView as prior,B034_HOLD,B034_PENDING,B034_RESERVATIONS,B034_PROFILES} from './football-b034-intake.mjs';
+import {batch034PreAssignmentView as prior,B034_HOLD,B034_PENDING,B034_RESERVATIONS,B034_PROFILES,batch034LiveEvidenceScope} from './football-b034-intake.mjs';
 const actual=JSON.parse(readFileSync(new URL('../../docs/football-authority/REGISTRY.json',import.meta.url)));
 const base=actual.batch.number===34?prior(actual):actual;
 const school=reg=>reg.schoolRecords.find(x=>x.slug===B034_HOLD);
@@ -21,3 +21,16 @@ for(const [name, mutate] of [
  ['premature certificate',r=>r.batch.state='VERIFIED_BATCH_034_COMPLETE'],
  ['self-asserted evidence',r=>r.batch.technicalAcceptance={schoolCount:24}]
 ])test('reject '+name,()=>{const changed=structuredClone(candidate);mutate(changed);assert.equal(prior(changed),changed);});
+
+test('exact active Batch034 starts the live evidence job; unrelated cohorts skip',()=>{
+ assert.equal(batch034LiveEvidenceScope(base),false);
+ assert.equal(batch034LiveEvidenceScope(candidate),true);
+});
+test('a claimed Batch034 cannot silently skip or alter the held campus',()=>{
+ const wrong=structuredClone(candidate);wrong.batch.number=33;
+ assert.throws(()=>batch034LiveEvidenceScope(wrong),/Invalid Batch034/);
+ const bad=structuredClone(candidate);bad.batch.state='ASSIGNED_BATCH_033';
+ assert.throws(()=>batch034LiveEvidenceScope(bad),/Invalid Batch034/);
+ const held=structuredClone(candidate);school(held).status='VERIFIED';
+ assert.throws(()=>batch034LiveEvidenceScope(held),/Invalid Batch034/);
+});

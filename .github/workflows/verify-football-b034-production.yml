@@ -57,18 +57,12 @@ jobs:
         run: |
           set -euo pipefail
           node --experimental-strip-types --input-type=module <<'NODE'
-          import assert from 'node:assert/strict';
           import {readFileSync,appendFileSync} from 'node:fs';
+          import {batch034LiveEvidenceScope} from './scripts/ci/football-b034-intake.mjs';
           const reg=JSON.parse(readFileSync('docs/football-authority/REGISTRY.json','utf8'));
-          const active=value=>appendFileSync(process.env.GITHUB_OUTPUT,'active='+value+String.fromCharCode(10));
-          if(reg.batch.number!==33||reg.batch.state!=='BATCH_034_OWNER_EXCEPTION_PENDING_PRODUCTION_PROOF'){
-            active(false);
-            console.log('Not a pending Batch034 source deployment; no evidence produced.');
-          }else{
-            const {batch034PreAssignmentView}=await import('./scripts/ci/football-b034-intake.mjs');
-            assert.notEqual(batch034PreAssignmentView(reg),reg,'Exact protected B034 pending roster required');
-            active(true);
-          }
+          const active=batch034LiveEvidenceScope(reg);
+          appendFileSync(process.env.GITHUB_OUTPUT,'active='+active+String.fromCharCode(10));
+          if(!active)console.log('Not a pending Batch034 source deployment; no evidence produced.');
           NODE
       - name: Resolve exact live Worker to verified GitHub source SHA
         if: steps.batch_scope.outputs.active == 'true'

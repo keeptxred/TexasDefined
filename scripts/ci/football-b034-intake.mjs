@@ -30,3 +30,14 @@ export const batch034MatchingManifest=m=>m?.batch===34&&
  m.sourcePrepCommit==='17e7d88d0747b9c569586319cd2865754100c030'&&m.status==='SOURCE_PREP_ONLY'&&
  same(m.held,{slug:B034_HOLD,status:'NOT_REVIEWED'})&&
  same(m.reservedSlugs,B034_RESERVATIONS)&&same(m.candidateSlugs,B034_PROFILES);
+
+/** Select the live evidence run only for the exact pending Batch034 release.
+ * Anything purporting to be Batch034 must satisfy the immutable inverse; it
+ * must never go green by skipping the real evidence stages.
+ */
+export function batch034LiveEvidenceScope(reg){
+ const b=reg?.batch;
+ if(b?.number!==34 && b?.state!==B034_PENDING)return false;
+ if(batch034PreAssignmentView(reg)===reg)throw Error('Invalid Batch034 live evidence registry');
+ return true;
+}
