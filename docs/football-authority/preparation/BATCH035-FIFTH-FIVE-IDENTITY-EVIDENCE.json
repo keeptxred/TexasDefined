@@ -1,0 +1,35 @@
+{
+  "status": "SOURCE_PREP_ONLY",
+  "records": [
+    {
+      "slug": "moran",
+      "mascot": "Bulldogs",
+      "identitySource": "https://www.moran.esc14.net/page/open/1746/0/2019_Varsity_Football_Schedule.pdf#page=1",
+      "watch": "https://www.moran.esc14.net/athletics"
+    },
+    {
+      "slug": "morgan",
+      "mascot": "Eagles",
+      "identitySource": "https://www.morganisd.org/",
+      "watch": "https://www.morganisd.org/"
+    },
+    {
+      "slug": "morton",
+      "mascot": "Indians",
+      "identitySource": "https://www.mortonisd.net/article/1344124",
+      "watch": "https://www.mortonisd.net/athletics"
+    },
+    {
+      "slug": "mount-calm",
+      "mascot": "Panthers",
+      "identitySource": "https://www.mcisd1.org/our-district/investing-in-mount-calm",
+      "watch": "https://www.mcisd1.org/athletics"
+    },
+    {
+      "slug": "mount-enterprise",
+      "mascot": "Wildcats",
+      "identitySource": "https://meisd.org/",
+      "watch": "https://www.meisd.org/athletics.htm"
+    }
+  ]
+}

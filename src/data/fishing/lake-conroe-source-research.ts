@@ -10,7 +10,7 @@ export const LAKE_CONROE_RESEARCH: LakeAuthorityResearch = {
       {
         "name": "Cagle Recreation Area — US Forest Service full-service RV campsite loops",
         "type": "USFS Lake Conroe electric/full-service RV campground",
-        "summary": "The US Forest Service's Recreation.gov Cagle campground profile confirms full-service RV hookups in two separate loops, with flush restrooms, hot showers, a two-lane concrete launch and adjacent hiking trails along Lake Conroe. It is reached from FM 1375 west of Interstate 45 near New Waverly; reserve a specific electric site and check the actual facility status.",
+        "summary": "The US Forest Service's Recreation.gov Cagle campground profile confirms full-service RV hookups in two separate loops, with flush restrooms, hot showers, a two-lane concrete launch and adjacent hiking trails along Lake Conroe. It is reached from FM 1375 west of Interstate 45 near New Waverly; check the official campground listing for your dates. If it does not let you book, confirm the reservation process and facility status with the Forest Service.",
         "href": "https://www.recreation.gov/camping/campgrounds/234004"
       },
       {

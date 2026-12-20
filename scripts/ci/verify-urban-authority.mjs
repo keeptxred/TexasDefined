@@ -20,7 +20,7 @@ const aliases={
 };
 const families=["/destination/","/article/","/articles/","/explore/","/attraction/","/historic-site/","/guide/","/"];
 const evidence={mode,checkedAt:new Date().toISOString(),sourceSha:process.env.GITHUB_SHA,failures:[],routes:[],sitemaps:[],sources:[],photos:[],browser:[],backlinks:[]};
-const safe=async(label,fn)=>{try{await fn()}catch(e){evidence.failures.push(label+": "+e.message);console.error(label,e.message)}};
+const safe=async(label,fn)=>{try{await fn()}catch(e){const code=e?.cause?.code??e?.code;const detail=typeof code==="string"&&/^[A-Z0-9_]{1,64}$/.test(code)?e.message+" ["+code+"]":e.message;evidence.failures.push(label+": "+detail);console.error(label,detail)}};
 const output="artifacts/urban-authority";
 mkdirSync(output,{recursive:true});
 assert.deepEqual(records.map(r=>r.slug),Object.keys(aliases));

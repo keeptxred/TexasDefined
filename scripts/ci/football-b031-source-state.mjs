@@ -1,10 +1,14 @@
 import assert from 'node:assert/strict';
-import { batch031PreAssignmentView } from './football-b031-preassignment.mjs';
+import { batch031PreAssignmentView, certifiedBatch031 } from './football-b031-preassignment.mjs';
 import { BATCH031_RESERVED as B031_SLUGS } from '../../src/data/high-school-football/batch031-preparation-sources.ts';
 export { B031_SLUGS };
 export function checkB031Registry(reg, {requireAssigned = false} = {}) {
  const assigned = reg.batch.number === 31 && reg.batch.state === 'ASSIGNED_BATCH_031';
  if (requireAssigned) assert.ok(assigned, 'Batch031 live audit requires protected assignment');
+ if (!assigned && reg.batch.number===31) {
+   assert.ok(certifiedBatch031(reg),'exact signed independent Batch031 certificate required');
+   return 'historical-certified';
+ }
  if (assigned) {
    assert.ok(batch031PreAssignmentView(reg) !== reg, 'Missing exact independently audited Batch030 certificate and row proofs');
    assert.deepEqual(reg.batch.slugs, B031_SLUGS);

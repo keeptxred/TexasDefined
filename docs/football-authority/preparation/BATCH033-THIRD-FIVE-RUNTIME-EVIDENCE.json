@@ -1,0 +1,115 @@
+{
+  "publicationState": "HELD_BRANCH_ONLY",
+  "cohort": "EXACT_THIRD_FIVE",
+  "googleManifestBlob": "23b64dbdc2787f597a9a8bf3d0a15354f66081a7",
+  "records": [
+    {
+      "slug": "mansfield-timberview",
+      "campusId": "482892011022",
+      "county": "Tarrant County",
+      "fips": "48439",
+      "federalAddress": "7700 S WATSON RD",
+      "primaryCountySource": "https://services1.arcgis.com/Ua5sjt3LWTPigjyD/ArcGIS/rest/services/Public_School_Locations_Current/FeatureServer/0/query?where=NCESSCH%3D%27482892011022%27&outFields=*&outSR=4326&f=json",
+      "watchCandidate": "https://www.mansfieldisd.org/departments/athletics/schedules-tickets",
+      "draftWords": 209,
+      "identitySource": "https://timberview.mansfieldisd.org/about-us/history-facts",
+      "watch": "https://www.timberviewwolves.net/sport/football/boys/?tab=schedule",
+      "upgradedWords": 264,
+      "googleIndexable": true,
+      "sources": [
+        "https://timberview.mansfieldisd.org/about-us/history-facts",
+        "https://www.timberviewwolves.net/sport/football/boys/?tab=schedule",
+        "https://services1.arcgis.com/Ua5sjt3LWTPigjyD/ArcGIS/rest/services/Public_School_Locations_Current/FeatureServer/0/query?where=NCESSCH%3D%27482892011022%27&outFields=*&outSR=4326&f=json",
+        "https://www.mansfieldisd.org/news-events/newsroom/news-content/~board/district-news/post/misd-to-host-t-view-day-friday-as-timberview-heads-to-state",
+        "https://www.uiltexas.org/football/state-team-mp/mansfield-timberview-2026-2027-football",
+        "https://realignment.uiltexas.org/alignments/2026/5AD2FB2026.pdf"
+      ]
+    },
+    {
+      "slug": "manvel",
+      "campusId": "480809010456",
+      "county": "Brazoria County",
+      "fips": "48039",
+      "federalAddress": "19601 HWY 6",
+      "primaryCountySource": "https://services1.arcgis.com/Ua5sjt3LWTPigjyD/ArcGIS/rest/services/Public_School_Locations_Current/FeatureServer/0/query?where=NCESSCH%3D%27480809010456%27&outFields=*&outSR=4326&f=json",
+      "watchCandidate": "https://www.alvinisd.net/page/athletics/",
+      "draftWords": 208,
+      "identitySource": "https://www.alvinisd.net/o/mhs/page/history-of-mhs",
+      "watch": "https://www.alvinisd.net/o/mhs",
+      "upgradedWords": 259,
+      "googleIndexable": true,
+      "sources": [
+        "https://www.alvinisd.net/o/mhs/page/history-of-mhs",
+        "https://www.alvinisd.net/o/mhs",
+        "https://services1.arcgis.com/Ua5sjt3LWTPigjyD/ArcGIS/rest/services/Public_School_Locations_Current/FeatureServer/0/query?where=NCESSCH%3D%27480809010456%27&outFields=*&outSR=4326&f=json",
+        "https://gofan.co/event/6756026?schoolId=TX50348",
+        "https://realignment.uiltexas.org/alignments/2026/6ABBFB2026.pdf",
+        "https://www.alvinisd.net/page/athletics/",
+        "https://www.alvinisd.net/live_feeds/12404073"
+      ]
+    },
+    {
+      "slug": "marble-falls",
+      "campusId": "482901003274",
+      "county": "Burnet County",
+      "fips": "48053",
+      "federalAddress": "2101 MUSTANG DR",
+      "primaryCountySource": "https://services1.arcgis.com/Ua5sjt3LWTPigjyD/ArcGIS/rest/services/Public_School_Locations_Current/FeatureServer/0/query?where=NCESSCH%3D%27482901003274%27&outFields=*&outSR=4326&f=json",
+      "watchCandidate": "https://mfhs.mfisd.org/24848_3",
+      "draftWords": 222,
+      "identitySource": "https://mfhs.mfisd.org/24822_3",
+      "watch": "https://mfhs.mfisd.org/24848_3",
+      "upgradedWords": 262,
+      "googleIndexable": true,
+      "sources": [
+        "https://mfhs.mfisd.org/24822_3",
+        "https://mfhs.mfisd.org/24848_3",
+        "https://services1.arcgis.com/Ua5sjt3LWTPigjyD/ArcGIS/rest/services/Public_School_Locations_Current/FeatureServer/0/query?where=NCESSCH%3D%27482901003274%27&outFields=*&outSR=4326&f=json",
+        "https://mfhs.mfisd.org/event_view?calIDref=c_e0b02973629b162d6301fe50ccb6e68d3936bcd972360da002c265fabfbdbb98%40group.calendar.google.com&eventDate=2026-09-04&event_id=vg9go6bln1jg63hrpu8og8fo2o&feed_type=google",
+        "https://realignment.uiltexas.org/alignments/2026/4AD1FB2026.pdf"
+      ]
+    },
+    {
+      "slug": "marfa",
+      "campusId": "482904003277",
+      "county": "Presidio County",
+      "fips": "48377",
+      "federalAddress": "400 W LINCOLN ST",
+      "primaryCountySource": "https://services1.arcgis.com/Ua5sjt3LWTPigjyD/ArcGIS/rest/services/Public_School_Locations_Current/FeatureServer/0/query?where=NCESSCH%3D%27482904003277%27&outFields=*&outSR=4326&f=json",
+      "watchCandidate": "https://www.marfaisd.com/live-feed/",
+      "draftWords": 204,
+      "identitySource": "https://www.marfaisd.com/live-feed?page_no=2",
+      "watch": "https://www.marfaisd.com/live-feed/",
+      "upgradedWords": 262,
+      "googleIndexable": false,
+      "sources": [
+        "https://www.marfaisd.com/live-feed?page_no=2",
+        "https://www.marfaisd.com/live-feed/",
+        "https://services1.arcgis.com/Ua5sjt3LWTPigjyD/ArcGIS/rest/services/Public_School_Locations_Current/FeatureServer/0/query?where=NCESSCH%3D%27482904003277%27&outFields=*&outSR=4326&f=json",
+        "https://realignment.uiltexas.org/alignments/2026/1AD2FB2026.pdf",
+        "https://www.marfaisd.com/live-feed?page_no=11"
+      ]
+    },
+    {
+      "slug": "marion",
+      "campusId": "482910003280",
+      "county": "Guadalupe County",
+      "fips": "48187",
+      "federalAddress": "506 BULLDOG DR",
+      "primaryCountySource": "https://services1.arcgis.com/Ua5sjt3LWTPigjyD/ArcGIS/rest/services/Public_School_Locations_Current/FeatureServer/0/query?where=NCESSCH%3D%27482910003280%27&outFields=*&outSR=4326&f=json",
+      "watchCandidate": "https://www.marionisd.net/athletics",
+      "draftWords": 216,
+      "identitySource": "https://mhs.marionisd.net/",
+      "watch": "https://www.marionisd.net/athletics/football/",
+      "upgradedWords": 263,
+      "googleIndexable": true,
+      "sources": [
+        "https://mhs.marionisd.net/",
+        "https://www.marionisd.net/athletics/football/",
+        "https://services1.arcgis.com/Ua5sjt3LWTPigjyD/ArcGIS/rest/services/Public_School_Locations_Current/FeatureServer/0/query?where=NCESSCH%3D%27482910003280%27&outFields=*&outSR=4326&f=json",
+        "https://www.nfhsnetwork.com/events/uil/gam5d8d5e95cd",
+        "https://realignment.uiltexas.org/alignments/2026/3AD1FB2026.pdf"
+      ]
+    }
+  ]
+}

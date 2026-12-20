@@ -1,0 +1,132 @@
+{
+  "publicationState": "HELD_BRANCH_ONLY",
+  "cohort": "EXACT_FIRST_FIVE",
+  "googleManifestBlob": "23b64dbdc2787f597a9a8bf3d0a15354f66081a7",
+  "identitySourcesAreNotPhotoRights": true,
+  "records": [
+    {
+      "slug": "magnolia",
+      "campusId": "482874003254",
+      "county": "Montgomery County",
+      "fips": "48339",
+      "federalAddress": "14250 FM 1488",
+      "primaryCountySource": "https://services1.arcgis.com/Ua5sjt3LWTPigjyD/ArcGIS/rest/services/Public_School_Locations_Current/FeatureServer/0/query?where=NCESSCH%3D%27482874003254%27&outFields=*&outSR=4326&f=json",
+      "watchCandidate": "https://www.magnoliaisd.org/departments/athletics/tickets",
+      "draftWords": 209,
+      "currentDistrictAddress": "14350 FM 1488",
+      "addressSource": "https://mhs.magnoliaisd.org/",
+      "identitySource": "https://www.magnoliaisd.org/district/news/news-detail/~board/district-news/post/a-special-2026-magnolia-bowl",
+      "watch": "https://mhs.magnoliaisd.org/students-parents/calendar",
+      "googleIndexable": true,
+      "sources": [
+        "https://www.magnoliaisd.org/district/news/news-detail/~board/district-news/post/a-special-2026-magnolia-bowl",
+        "https://mhs.magnoliaisd.org/students-parents/calendar",
+        "https://services1.arcgis.com/Ua5sjt3LWTPigjyD/ArcGIS/rest/services/Public_School_Locations_Current/FeatureServer/0/query?where=NCESSCH%3D%27482874003254%27&outFields=*&outSR=4326&f=json",
+        "https://www.magnoliaisd.org/district/news/news-detail/~board/district-news/post/magnolia-bowl-2024",
+        "https://www.magnoliaisd.org/district/news/news-detail/~board/district-news/post/magnolia-bowl-2024-1760982829820",
+        "https://mhs.magnoliaisd.org/students-parents/seniors",
+        "https://www.magnoliaisd.org/district/calendar/~occur-id/23455112",
+        "https://mhs.magnoliaisd.org/",
+        "https://www.magnoliaisd.org/departments/athletics/tickets",
+        "https://www.uiltexas.org/files/alignments/6abb.pdf",
+        "https://www.magnoliaisd.org/departments/athletics/stadium-policies"
+      ]
+    },
+    {
+      "slug": "magnolia-west",
+      "campusId": "482874011311",
+      "county": "Montgomery County",
+      "fips": "48339",
+      "federalAddress": "42202 FM 1774",
+      "primaryCountySource": "https://services1.arcgis.com/Ua5sjt3LWTPigjyD/ArcGIS/rest/services/Public_School_Locations_Current/FeatureServer/0/query?where=NCESSCH%3D%27482874011311%27&outFields=*&outSR=4326&f=json",
+      "watchCandidate": "https://www.magnoliaisd.org/departments/athletics/tickets",
+      "draftWords": 217,
+      "identitySource": "https://www.magnoliaisd.org/district/news/news-detail/~board/district-news/post/a-special-2026-magnolia-bowl",
+      "watch": "https://mwhs.magnoliaisd.org/students-parents/calendar",
+      "googleIndexable": true,
+      "sources": [
+        "https://www.magnoliaisd.org/district/news/news-detail/~board/district-news/post/a-special-2026-magnolia-bowl",
+        "https://mwhs.magnoliaisd.org/students-parents/calendar",
+        "https://services1.arcgis.com/Ua5sjt3LWTPigjyD/ArcGIS/rest/services/Public_School_Locations_Current/FeatureServer/0/query?where=NCESSCH%3D%27482874011311%27&outFields=*&outSR=4326&f=json",
+        "https://www.magnoliaisd.org/district/news/news-detail/~board/district-news/post/magnolia-bowl-2024-1760982829820",
+        "https://www.magnoliaisd.org/district/calendar/~occur-id/1704452",
+        "https://mwhs.magnoliaisd.org/about",
+        "https://www.magnoliaisd.org/district/calendar/~occur-id/976160",
+        "https://www.magnoliaisd.org/departments/athletics/tickets",
+        "https://www.uiltexas.org/files/alignments/6abb.pdf",
+        "https://www.magnoliaisd.org/departments/athletics/stadium-policies"
+      ]
+    },
+    {
+      "slug": "malakoff",
+      "campusId": "482878003258",
+      "county": "Henderson County",
+      "fips": "48213",
+      "federalAddress": "14701 FM 3062",
+      "primaryCountySource": "https://services1.arcgis.com/Ua5sjt3LWTPigjyD/ArcGIS/rest/services/Public_School_Locations_Current/FeatureServer/0/query?where=NCESSCH%3D%27482878003258%27&outFields=*&outSR=4326&f=json",
+      "watchCandidate": "https://mhs.malakoffisd.org/",
+      "draftWords": 219,
+      "identitySource": "https://www.malakoffisd.org/event_view?calIDref=127551&eventDate=2026-11-19&event_id=1316536&feed_type=ss",
+      "watch": "https://mhs.malakoffisd.org/event_view?calIDref=127551&eventDate=2026-09-11&event_id=1201287&feed_type=ss",
+      "googleIndexable": false,
+      "sources": [
+        "https://www.malakoffisd.org/event_view?calIDref=127551&eventDate=2026-11-19&event_id=1316536&feed_type=ss",
+        "https://mhs.malakoffisd.org/event_view?calIDref=127551&eventDate=2026-09-11&event_id=1201287&feed_type=ss",
+        "https://services1.arcgis.com/Ua5sjt3LWTPigjyD/ArcGIS/rest/services/Public_School_Locations_Current/FeatureServer/0/query?where=NCESSCH%3D%27482878003258%27&outFields=*&outSR=4326&f=json",
+        "https://www.uiltexas.org/press-releases/detail/uil-football-state-championships-information2",
+        "https://www.uiltexas.org/football/archives/p106/p720/P24",
+        "https://mhs.malakoffisd.org/index.php?articleID=83246492&pageID=smartSiteFeed&psqFeed=true",
+        "https://www.uiltexas.org/files/alignments/3AD1FB_Rvsd11-4.pdf",
+        "https://hs.crossroadsisd.org/",
+        "https://www.uiltexas.org/football/state-team/malakoff-2018-2019-football"
+      ]
+    },
+    {
+      "slug": "malakoff-cross-roads",
+      "campusId": "481584005434",
+      "county": "Henderson County",
+      "fips": "48213",
+      "federalAddress": "14434 FM 59",
+      "primaryCountySource": "https://services1.arcgis.com/Ua5sjt3LWTPigjyD/ArcGIS/rest/services/Public_School_Locations_Current/FeatureServer/0/query?where=NCESSCH%3D%27481584005434%27&outFields=*&outSR=4326&f=json",
+      "watchCandidate": "https://www.crossroadsisd.org/athletics-home",
+      "draftWords": 204,
+      "identitySource": "https://www.crossroadsisd.org/contact-us",
+      "watch": "https://www.crossroadsisd.org/high-school-athletic-schedules",
+      "googleIndexable": true,
+      "sources": [
+        "https://www.crossroadsisd.org/contact-us",
+        "https://www.crossroadsisd.org/high-school-athletic-schedules",
+        "https://services1.arcgis.com/Ua5sjt3LWTPigjyD/ArcGIS/rest/services/Public_School_Locations_Current/FeatureServer/0/query?where=NCESSCH%3D%27481584005434%27&outFields=*&outSR=4326&f=json",
+        "https://www.uiltexas.org/historical-archives/athletics/archives/football/playoff_brackets/03_04/2Afb.pdf#page=1",
+        "https://www.crossroadsisd.org/event_view?calIDref=137436&eventDate=2026-09-18&event_id=1252393&feed_type=ss",
+        "https://www.uiltexas.org/files/alignments/FB2AD2_Rvsd10-19.pdf",
+        "https://hs.crossroadsisd.org/",
+        "https://www.crossroadsisd.org/athletics-home"
+      ]
+    },
+    {
+      "slug": "manor",
+      "campusId": "482889003263",
+      "county": "Travis County",
+      "fips": "48453",
+      "federalAddress": "14832 N FM 973",
+      "primaryCountySource": "https://services1.arcgis.com/Ua5sjt3LWTPigjyD/ArcGIS/rest/services/Public_School_Locations_Current/FeatureServer/0/query?where=NCESSCH%3D%27482889003263%27&outFields=*&outSR=4326&f=json",
+      "watchCandidate": "https://www.manorisd.net/departments/operations/athletics/athletic-schedules",
+      "draftWords": 208,
+      "identitySource": "https://manorhigh.manorisd.net/about-us/school-profile",
+      "watch": "https://fan.hudl.com/usa/tx/manor/organization/2576/manor-high-school/team/6148/boys-varsity-football",
+      "googleIndexable": true,
+      "sources": [
+        "https://manorhigh.manorisd.net/about-us/school-profile",
+        "https://fan.hudl.com/usa/tx/manor/organization/2576/manor-high-school/team/6148/boys-varsity-football",
+        "https://services1.arcgis.com/Ua5sjt3LWTPigjyD/ArcGIS/rest/services/Public_School_Locations_Current/FeatureServer/0/query?where=NCESSCH%3D%27482889003263%27&outFields=*&outSR=4326&f=json",
+        "https://realignment.uiltexas.org/alignments/2024/6ABBFB2024.pdf#page=1",
+        "https://www.uiltexas.org/files/alignments/5ad1fb.pdf",
+        "https://www.manorisd.net/departments/operations/athletics/athletic-facilities",
+        "https://www.manorisd.net/departments/operations/athletics/ticket-information",
+        "https://manorhigh.manorisd.net/",
+        "https://www.manorisd.net/departments/operations/athletics/athletic-schedules"
+      ]
+    }
+  ]
+}

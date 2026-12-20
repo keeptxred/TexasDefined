@@ -34,14 +34,32 @@ try {
     results.push(entry);
     page.on('pageerror', e => entry.errors.push(e.message));
     entry.imageNetwork = [];
+    const qaNetwork = [];
+    const qaConsole = [];
+    const record = (rawUrl, outcome) => {
+      const url = new URL(rawUrl);
+      if (url.origin !== new URL(origin).origin) return;
+      if (url.pathname !== '/api/public/store-products' && !/^\/assets\/[^/]+\.m?js$/.test(url.pathname)) return;
+      if (qaNetwork.length < 80) qaNetwork.push({ path: url.pathname, ...outcome });
+    };
+    page.on('console', msg => {
+      if (msg.type() === 'error' && msg.text().includes('Assigned TexasDefined shop catalog unavailable') && qaConsole.length < 3) {
+        // Do not retain provider payloads or raw request URLs.
+        qaConsole.push('Assigned TexasDefined shop catalog unavailable');
+      }
+    });
     page.on('response', response => {
+      record(response.url(), { status: response.status() });
       if (/images\\.printify\\.com|i\\.etsystatic\\.com/.test(response.url())) entry.imageNetwork.push({ status: response.status(), url: response.url().slice(0, 240) });
     });
     page.on('requestfailed', request => {
+      const reason = request.failure()?.errorText;
+      record(request.url(), { failed: /^net::ERR_[A-Z0-9_]+$/.test(reason ?? '') ? reason : 'request failed' });
       if (/images\\.printify\\.com|i\\.etsystatic\\.com/.test(request.url())) entry.imageNetwork.push({ failed: request.failure()?.errorText, url: request.url().slice(0, 240) });
     });
     try {
       const response = await page.goto(origin + row.path, { waitUntil: 'domcontentloaded', timeout: 60000 });
+      entry.documentStatus = response?.status();
       assert.equal(response?.status(), 200, `${row.path}: unexpected HTTP ${response?.status()}`);
       const section = page.locator('[aria-label="Texas Defined fishing shirts"]');
       await section.waitFor({ state: 'visible', timeout: 25000 });
@@ -79,7 +97,21 @@ try {
     } catch (error) {
       entry.error = String(error);
       process.exitCode = 1;
+      entry.qaNetwork = qaNetwork;
+      entry.qaConsole = qaConsole;
+      try {
+        entry.qaDom = await page.evaluate(() => {
+          const section = document.querySelector('[aria-label="Texas Defined fishing shirts"]');
+          return {
+            hasMainHeading: Boolean(document.querySelector('main h1')),
+            fishingGuideLoading: document.body?.textContent?.includes('Loading Texas fishing guide') ?? false,
+            hasMerchSection: Boolean(section),
+            merchProductLinks: section?.querySelectorAll('a[href^="/shop/product/"]').length ?? 0,
+          };
+        });
+      } catch { entry.qaDom = { unavailable: true }; }
       console.error(`FAIL ${row.name}: ${entry.error}`);
+      console.error('Fishing shirt failure diagnostics:', JSON.stringify({ row: row.name, status: entry.documentStatus, dom: entry.qaDom, network: qaNetwork, catalogErrors: qaConsole }));
     } finally {
       await context.close();
     }

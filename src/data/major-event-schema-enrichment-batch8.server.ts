@@ -87,6 +87,17 @@ export const majorEventSchemaEnrichmentBatch8: MajorEventSchemaEnrichment[] = [
   },
   {
     slug: "cowtown-marathon",
+    image: {
+      url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Will_Rogers_Memorial_Center_June_2016_01_%28Amon_G._Carter_Jr._Exhibits_Hall%29.jpg/1280px-Will_Rogers_Memorial_Center_June_2016_01_%28Amon_G._Carter_Jr._Exhibits_Hall%29.jpg",
+      alt: "Archival exterior of Amon G. Carter Jr. Exhibits Hall at Will Rogers Memorial Center in Fort Worth, the Cowtown packet-pickup and expo venue",
+      sourceUrl: "https://commons.wikimedia.org/wiki/File:Will_Rogers_Memorial_Center_June_2016_01_%28Amon_G._Carter_Jr._Exhibits_Hall%29.jpg",
+      sourceType: "wikimedia",
+      licenseName: "CC BY-SA 4.0",
+      licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+      rightsNote: "Michael Barera, June 11, 2016, via Wikimedia Commons. Resized preview; archival venue photograph, not race-day coverage.",
+      exactLocation: true,
+      approvedForCommercialUse: true,
+    },
     sources: [
       { label: "The Cowtown official 2027 races page", url: "https://cowtownmarathon.org/races/" },
       { label: "The Cowtown official full marathon page", url: "https://cowtownmarathon.org/races/full-marathon/" },
