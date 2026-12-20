@@ -1,3 +1,4 @@
+import { getB039ListedActivityNote } from '@/data/high-school-football/b039-held-football-status';
 import { createLazyFileRoute, Link } from '@tanstack/react-router';
 
 import { Container } from '@/components/layout/Container';
@@ -285,6 +286,7 @@ function Page() {
               {district.programs.map((program, index) => <li key={program.profilePath} className="bg-background"><a href={program.profilePath} className="group block h-full p-5 hover:bg-surface">
               <p className="text-xs font-semibold uppercase tracking-[0.1em] text-primary">Team {String(index + 1).padStart(2, '0')}</p>
               <h3 className="mt-2 font-display text-2xl leading-tight group-hover:text-primary">{district9Pilot ? district9DisplayName(program.schoolName) : program.schoolName}</h3>
+              {getB039ListedActivityNote(program.profilePath) && <p className="mt-2 text-xs text-muted-foreground">{getB039ListedActivityNote(program.profilePath)}</p>}
               <p className="mt-2 text-xs text-muted-foreground">{district.classification}{divisionRoman ? ` Division ${divisionRoman}` : ''}</p>
               <p className="mt-1 text-xs text-muted-foreground">UIL reported enrollment: <strong className="text-foreground">{formatEnrollment(program.uilEnrollment)}</strong></p>
               <p className="mt-3 text-xs text-muted-foreground">Team page →</p>

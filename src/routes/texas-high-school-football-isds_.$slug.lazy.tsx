@@ -1,3 +1,4 @@
+import { getB039ListedActivityNote } from '@/data/high-school-football/b039-held-football-status';
 import { createLazyFileRoute } from '@tanstack/react-router';
 
 import { Container } from '@/components/layout/Container';
@@ -59,6 +60,7 @@ function Page() {
               {' · UIL District ' + program.district}
             </p>
             <h3 className="mt-2 font-display text-2xl leading-tight">{program.schoolName}</h3>
+              {getB039ListedActivityNote(program.profilePath) && <p className="mt-2 text-xs text-muted-foreground">{getB039ListedActivityNote(program.profilePath)}</p>}
             <p className="mt-2 text-sm text-muted-foreground">{[program.city, program.countyName].filter(Boolean).join(' · ') || 'Texas'}</p>
             <dl className="mt-4 grid grid-cols-2 gap-4 border-t border-border pt-4 text-sm">
               {program.uilEnrollment > 0 && <div><dt className="text-xs uppercase tracking-[0.1em] text-muted-foreground">UIL enrollment</dt><dd className="mt-1 font-semibold">{program.uilEnrollment.toLocaleString('en-US')}</dd></div>}

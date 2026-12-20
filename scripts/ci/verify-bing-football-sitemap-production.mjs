@@ -1,13 +1,14 @@
 import assert from 'node:assert/strict';
-import {currentStagedSchoolSlug} from './football-google-eligibility-policy.mjs';
+import {currentStagedSchoolSlug,expectedBingFootballLocations,assertBingFootballLocations} from './football-google-eligibility-policy.mjs';
 const stagedPath='/texas-high-school-football-teams/'+currentStagedSchoolSlug();
 import manifest from '../../src/data/high-school-football/google-index-eligibility.generated.json' with { type: 'json' };
+import registry from '../../docs/football-authority/REGISTRY.json' with { type: 'json' };
 
 // One bounded acceptance check, no browser cohorts and no sitewide crawl.
 const origin = 'https://texasdefined.com';
 const sitemapPath = '/sitemap-bing-football.xml';
-const expectedCount = (1292 - manifest.teamIndexableSlugs.length) +
-  (192 - manifest.districtIndexableSlugs.length);
+const expected = expectedBingFootballLocations(registry,manifest);
+const expectedCount = expected.locations.length;
 const headers = {
   'user-agent': 'TexasDefined-Bing-Football-Discovery-Verification/1.0',
   'cache-control': 'no-cache',
@@ -25,12 +26,7 @@ assert.match(response.headers.get('content-type') ?? '', /(?:application|text)\/
 const workerVersion = response.headers.get('x-texasdefined-worker-version') ?? 'unreported';
 const xml = await response.text();
 assert.match(xml, /<urlset\s+xmlns="http:\/\/www\.sitemaps\.org\/schemas\/sitemap\/0\.9">/);
-const urls = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
-assert.equal(urls.length, expectedCount, 'Bing supplemental feed must cover every currently staged football detail URL');
-assert.equal(new Set(urls).size, urls.length, 'Bing supplemental feed must have unique URLs');
-assert(urls.every((url) =>
-  /^https:\/\/texasdefined\.com\/texas-high-school-football-(?:teams|districts)\/[a-z0-9-]+$/.test(url)
-), 'Bing feed must contain only canonical football detail URLs');
+const urls = assertBingFootballLocations(xml,expected);
 assert(urls.includes(origin + stagedPath),
   'Known staged football page is missing from Bing supplemental feed');
 assert(!urls.includes(origin + '/texas-high-school-football-teams/jarrell'),

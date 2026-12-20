@@ -92,7 +92,7 @@ if (!errors.length) {
     'loadAllFootballProgramsWithDirectory',
     'Football ISD slug collision',
     'Football ISD directory expected 1,268 UIL programs',
-    'heldProgramCount !== 1 || matchedProgramCount + unmatchedProgramCount + heldProgramCount !== 1268',
+    'heldProgramCount !== 2 || matchedProgramCount + unmatchedProgramCount + heldProgramCount !== 1268',
     'footballClassificationRank(right.classification)',
     'left.districtName.localeCompare(right.districtName)',
     'getFootballIsdDirectory',

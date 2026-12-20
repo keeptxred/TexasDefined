@@ -1,3 +1,4 @@
+import { getB039ListedActivityNote } from '@/data/high-school-football/b039-held-football-status';
 import { useMemo, useState } from 'react';
 
 import {
@@ -122,6 +123,7 @@ export function UilFootballProgramDirectory({ programs }: { programs: Program[] 
                       {` · District ${program.district}`}
                     </p>
                     <h4 className="mt-2 font-display text-xl leading-tight group-hover:text-primary">{program.schoolName}</h4>
+              {getB039ListedActivityNote(program.profilePath) && <p className="mt-2 text-xs text-muted-foreground">{getB039ListedActivityNote(program.profilePath)}</p>}
                     <p className="mt-2 text-xs text-muted-foreground">UIL enrollment {program.uilEnrollment.toLocaleString('en-US')} · {program.footballType}</p>
                     <p className="mt-1 text-xs font-semibold text-primary">Open team football guide →</p>
                   </a>)}

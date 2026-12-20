@@ -1,3 +1,4 @@
+import { getB039HeldFootballStatus, getB039ListedActivityNote } from '@/data/high-school-football/b039-held-football-status';
 import { BATCH035_COUNTY_EDGES } from '@/data/high-school-football/batch035-county-edges';
 import { BATCH034_COUNTY_EDGES } from '@/data/high-school-football/batch034-county-edges';
 import { MESQUITE_PTAA_FOOTBALL_SLUG, MESQUITE_PTAA_FOOTBALL_STATUS } from '@/data/high-school-football/mesquite-ptaa-football-status';
@@ -208,7 +209,31 @@ export const Route = createLazyFileRoute('/texas-high-school-football-teams/$slu
 
 function Page() {
   const { slug } = Route.useLoaderData();
+  const status = getB039HeldFootballStatus(slug);
+  if (status) return <B039HeldStatus status={status} />;
   return slug === MESQUITE_PTAA_FOOTBALL_SLUG ? <MesquitePtaaStatus /> : <StandardFootballPage />;
+}
+
+function B039HeldStatus({ status }: { status: NonNullable<ReturnType<typeof getB039HeldFootballStatus>> }) {
+  return (
+    <main className="mx-auto max-w-3xl px-4 py-12">
+      <p className="eyebrow">2026 varsity football status</p>
+      <h1 className="mt-2 text-4xl font-bold">{status.heading}</h1>
+      <p className="mt-4 leading-7">{status.description}</p>
+      <p className="mt-4 text-sm text-muted-foreground">Sources checked: December 20, 2026</p>
+      <h2 className="mt-8 text-xl font-bold">Which school is this?</h2>
+      <p className="mt-2 leading-7">{status.identity}</p>
+      {status.sections.map(([heading, paragraph]) => (
+        <section key={heading}><h2 className="mt-8 text-xl font-bold">{heading}</h2><p className="mt-2 leading-7">{paragraph}</p></section>
+      ))}
+      <h2 className="mt-8 text-xl font-bold">Sources and further reading</h2>
+      <ul className="mt-4 list-disc space-y-2 pl-5">
+        {[...status.sources, ...status.internal].map(([label, href]) => (
+          <li key={href}><a className="underline" href={href}>{label}</a></li>
+        ))}
+      </ul>
+    </main>
+  );
 }
 
 function MesquitePtaaStatus() {
@@ -1156,6 +1181,7 @@ function StandardFootballPage() {
           {districtPeers.map((peer) => <a key={peer.profilePath} href={peer.profilePath} className="group bg-background p-5 hover:bg-surface">
             <p className="text-xs font-semibold uppercase tracking-[0.1em] text-primary">{alignmentLabel(peer)} · District {peer.district}</p>
             <h3 className="mt-2 font-display text-2xl leading-tight group-hover:text-primary">{peer.schoolName}</h3>
+            {getB039ListedActivityNote(peer.profilePath) && <p className="mt-2 text-xs text-muted-foreground">{getB039ListedActivityNote(peer.profilePath)}</p>}
             <p className="mt-2 text-xs text-muted-foreground">{peer.footballType} · Open profile →</p>
           </a>)}
         </div>
