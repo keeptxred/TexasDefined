@@ -5,9 +5,11 @@ import {batch035LiveEvidenceScope,batch035PreAssignmentView,assertBatch035Worker
 const registry=JSON.parse(fs.readFileSync(new URL('../../docs/football-authority/REGISTRY.json',import.meta.url)));
 const active=batch035PreGraduationView(registry);
 if(registry.batch.state===B035_CERTIFIED_STATE)test('exact immutable audit closure and strictly rejected tampering',()=>{
- assert.ok(certifiedBatch035(registry));assert.equal(batch035LiveEvidenceScope(registry),false);
- for(const m of [r=>r.batch.technicalAcceptance.artifactId++,r=>r.completedBatches.pop(),r=>r.schoolRecords.find(x=>x.batch===35).actualProductionVerified=false,r=>r.schoolRecords.find(x=>x.slug==='mesquite-ptaa').status='VERIFIED',r=>r.schoolRecords.find(x=>x.batch===35).editorialHumanSignoff=true]){
-  const c=structuredClone(registry);m(c);assert.equal(certifiedBatch035(c),false);assert.throws(()=>batch035LiveEvidenceScope(c),/Invalid Batch035/);
+ assert.ok(certifiedBatch035(registry));
+ assert.deepEqual(batch035PreAssignmentView(registry),batch035PreAssignmentView(active));
+ assert.equal(batch035PreAssignmentView(registry).schoolRecords.find(x=>x.slug==='mesquite-ptaa').status,'NOT_REVIEWED');assert.equal(batch035LiveEvidenceScope(registry),false);
+ for(const m of [r=>r.batch.technicalAcceptance.artifactId++,r=>r.completedBatches.pop(),r=>r.completedBatches.push(r.completedBatches.at(-1)),r=>r.schoolRecords.push(r.schoolRecords.find(x=>x.batch===35)),r=>r.schoolRecords.find(x=>x.batch===35).actualProductionVerified=false,r=>r.schoolRecords.find(x=>x.slug==='mesquite-ptaa').status='VERIFIED',r=>r.schoolRecords.find(x=>x.batch===35).editorialHumanSignoff=true]){
+  const c=structuredClone(registry);m(c);assert.equal(certifiedBatch035(c),false);assert.equal(batch035PreAssignmentView(c),c);assert.throws(()=>batch035LiveEvidenceScope(c),/Invalid Batch035/);
  }
 });
 test('actual protected candidate runs, exact predecessor skips',()=>{

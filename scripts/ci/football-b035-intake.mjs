@@ -8,6 +8,9 @@ const registryBlob=reg=>{const b=Buffer.from(JSON.stringify(reg,null,2)+'\n');re
 
 // Active assignment is only a reversible registry view, not production evidence.
 export function batch035PreAssignmentView(reg){
+ return pendingPreAssignmentView(batch035PreGraduationView(reg));
+}
+function pendingPreAssignmentView(reg){
  const rows=reg?.schoolRecords, history=reg?.completedBatches;
  if(!same(reg?.batch,B035_ASSIGNMENT)||rows?.length!==1292||history?.length!==34||
     reg.counts?.VERIFIED!==829||reg.counts.NOT_REVIEWED!==463||reg.counts.IMPLEMENTED!==0)return reg;
@@ -49,6 +52,6 @@ export function batch035PreGraduationView(reg){
      y.status='NOT_REVIEWED';
      return y;
    })};
- return registryBlob(prior)==='71c182e32e1edc326aa3066c5b631d2bd26cae15'&&batch035PreAssignmentView(prior)!==prior?prior:reg;
+ return registryBlob(prior)==='71c182e32e1edc326aa3066c5b631d2bd26cae15'&&pendingPreAssignmentView(prior)!==prior?prior:reg;
 }
 export const certifiedBatch035=reg=>batch035PreGraduationView(reg)!==reg;
