@@ -4888,6 +4888,17 @@
       "primarySourceUrl": "https://www.houstonchronicle.com/sports/high-school/football/article/texas-playoff-football-scores-22530147.php",
       "secondarySourceUrl": "https://www.maxpreps.com/tx/iowa-colony/iowa-colony-pioneers/football/schedule/",
       "verificationMethod": "manual-editorial-review"
+    },
+    {
+      "slug": "allen",
+      "date": "2026-11-27",
+      "opponent": "Odessa Permian",
+      "pointsFor": 59,
+      "pointsAgainst": 21,
+      "verifiedAt": "2026-12-19",
+      "primarySourceUrl": "https://www.uiltexas.org/football/state-team-mp/allen-2026-2027-football",
+      "secondarySourceUrl": "https://www.allenisd.org/o/fas/article/3634487",
+      "verificationMethod": "manual-editorial-review"
     }
   ]
 }
