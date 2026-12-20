@@ -1,0 +1,17 @@
+{
+  "issue": 7233,
+  "page": "/event/dallas-warbird-weekend",
+  "updatedAt": "2026-12-20T20:21:13.557Z",
+  "facts": [
+    {
+      "sourceUrl": "https://flynaec.org/warbird-weekend/",
+      "sourceQuote": "B-29 FIFI Tours Available B-24 Diamond Lil Tours Available",
+      "newCopy": "For 2026, the education center listed tours of B-29 FIFI and B-24 Diamond Lil."
+    },
+    {
+      "sourceUrl": "https://flynaec.org/warbird-weekend/",
+      "sourceQuote": "Other aircraft on static display include: L-26 L-5 Citabria A-26",
+      "newCopy": "It listed the A-26 as a static display."
+    }
+  ]
+}
