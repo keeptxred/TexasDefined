@@ -68,7 +68,7 @@ const TEXASDEFINED_TECHNICAL_SEO_OVERRIDES: Record<string, TechnicalSeoOverride>
     ["@hiking-texas-trails-with-your-dog", "Hiking Texas Trails With Your Dog: Heat & Leash Rules"],
     ["@hogg-foundation-mental-health-texas-history", "Hogg Foundation for Mental Health: Texas History & Mission"],
     ["@ima-hogg-texas-legacy", "Ima Hogg: Texas Philanthropist, Art & Public Legacy"],
-    ["@juan-seguin-tejano-texas-revolution", "Juan Seguín: Tejano Revolutionary Leader & Texas Exile"],
+    ["@juan-seguin-tejano-texas-revolution", "Juan Seguín: Tejano Revolutionary Leader & Texas Exile", "Juan Seguín fought at San Jacinto, served the Republic of Texas and led San Antonio as mayor before anti-Tejano hostility forced him into exile."],
     ["@mirabeau-b-lamar-president-republic-texas", "Mirabeau B. Lamar: President of the Republic of Texas"],
     ["@sallie-hogg-texas-legacy", "Sallie Hogg: Texas First Lady & Public-Service Legacy"],
     ["@san-antonio-spurs-texas-basketball-culture", "San Antonio Spurs: Team Culture & Basketball History"],
