@@ -131,21 +131,16 @@ test('headline score hints are clearly unverified and cannot publish results',()
   assert.ok(hints.every(h=>h.verification==='unverified-headline-only'));
 });
 
-test('November 20 published final reconciles and is no longer overdue',()=>{
-  const result=scoreSnapshot(team,'2026-11-21');
-  assert.equal(result.record,'9–2');
-  assert.equal(result.districtRecord,'6–1');
-  assert.equal(result.pointsFor,546);
-  assert.equal(result.pointsAgainst,333);
-  assert.equal(result.completed,11);
-  assert.deepEqual(result.due,[]);
-  assert.ok(result.recordMatchesAuthor);
+test('November 20 historical checkpoint receives no effect from later final',()=>{
+ const prior=structuredClone(team);prior.season.games=prior.season.games.filter(g=>g.date<='2026-11-20');prior.season.record='9–2 overall · 6–1 district';
+ const result=scoreSnapshot(prior,'2026-11-21');
+ assert.equal(result.record,'9–2');assert.equal(result.districtRecord,'6–1');assert.equal(result.pointsFor,546);assert.equal(result.pointsAgainst,333);assert.equal(result.completed,11);assert.deepEqual(result.due,[]);assert.ok(result.recordMatchesAuthor);
 });
-
-
-test('November 27 semifinal is scheduled but not stale until the next Texas calendar day',()=>{
-  assert.deepEqual(scoreSnapshot(team,'2026-11-27').due,[]);
-  assert.deepEqual(scoreSnapshot(team,'2026-11-28').due,[{date:'2026-11-27',opponent:'Comal Davenport'}]);
-  assert.equal(scoreSnapshot(team,'2026-11-28').record,'9–2');
-  assert.ok(postGameSearchQueries(team,'2026-11-28').some(q=>q.query.includes('Comal Davenport')&&q.query.includes('2026-11-27')));
+test('November 27 independently confirmed final closes pending fixture and preserves district record',()=>{
+ const prior=structuredClone(team);delete prior.season.games.at(-1).result;prior.season.record='9–2 overall · 6–1 district';
+ assert.deepEqual(scoreSnapshot(prior,'2026-11-27').due,[]);
+ assert.deepEqual(scoreSnapshot(prior,'2026-11-28').due,[{date:'2026-11-27',opponent:'Comal Davenport'}]);
+ const actual=scoreSnapshot(team,'2026-12-20');
+ assert.equal(actual.record,'9–3');assert.equal(actual.districtRecord,'6–1');assert.equal(actual.pointsFor,567);assert.equal(actual.pointsAgainst,391);assert.equal(actual.completed,12);assert.equal(actual.districtOfficialRank,null);assert.deepEqual(actual.due,[]);assert.ok(actual.recordMatchesAuthor);
+ assert.equal(team.season.games.at(-1).result,'L 21–58');assert.ok(!team.season.games.at(-1).district);
 });

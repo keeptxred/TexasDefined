@@ -126,8 +126,11 @@ test('a season before the slug belongs to its own school, never the preceding sc
 });
 
 
-test('statewide monitor adds the new Canyon Lake semifinal to next-day review, never before kickoff day ends',()=>{
-  const due=(today)=>inventory({today}).pages.find(p=>p.slug==='comal-canyon-lake')?.overdue??[];
-  assert.ok(!due('2026-11-27').some(g=>g.date==='2026-11-27'));
-  assert.ok(due('2026-11-28').some(g=>g.date==='2026-11-27'),'Newly scheduled semifinal must enter the public-source next-day research queue');
+test('statewide monitor no longer treats the independently confirmed Canyon Lake final as overdue',()=>{
+ const due=(today)=>inventory({today}).pages.find(p=>p.slug==='comal-canyon-lake')?.overdue??[];
+ assert.ok(!due('2026-11-27').some(g=>g.date==='2026-11-27'));
+ assert.ok(!due('2026-11-28').some(g=>g.date==='2026-11-27'));
+ assert.ok(!due('2026-12-20').some(g=>g.date==='2026-11-27'));
+ const row=inspectEditorial(readFileSync(join(DIR,'program-editorial-comal-canyon-lake.ts'),'utf8'),'program-editorial-comal-canyon-lake.ts','2027-01-15').find(r=>r.slug==='comal-canyon-lake');
+ assert.equal(row.scoresPublished,12);assert.equal(row.reason,null,'Completed season must not reenter aged-score review');
 });
