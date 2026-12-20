@@ -1,6 +1,6 @@
 // Archival sources independently checked against DeGolyer Library / Wikimedia
-// metadata, and all three exact original images fetched through the existing
-// production media broker as HTTP 200 image/jpeg on 2026-11-24.
+// metadata. The local Our Band derivative uses the same archival original,
+// with the DeGolyer Library attribution and rights notice preserved.
 const photographs = [
   {
     original: "https://upload.wikimedia.org/wikipedia/commons/9/9a/A_Corner_in_one_of_City_Business_Blocks%2C_Alvin%2C_Tex_%2825635261034%29.jpg",
@@ -14,6 +14,7 @@ const photographs = [
   },
   {
     original: "https://upload.wikimedia.org/wikipedia/commons/f/f0/%27Our_Band%27_Alvin%2C_Tex_St._Scene_%2826147334682%29.jpg",
+    local: "/images/editorial/optimized/alvin-museum-v1/our-band-alvin-26147334682-1000.webp",
     source: "https://www.flickr.com/photos/smu_cul_digitalcollections/26147334682/",
     alt: "Historical postcard titled Our Band, Alvin, Texas, street scene",
     caption: "“Our Band,” an Alvin street scene dated approximately 1925–1942 by the library. The archive does not identify the individual musicians.",
@@ -40,7 +41,7 @@ export function AlvinHistoricalPhotographs({ includeDepot = true }: { includeDep
     <p className="mt-3 text-sm leading-6 text-muted-foreground">Archival postcards document Alvin’s commercial and community life. These are views of the town, not photographs of the museum’s interior or its current exhibits.</p>
     <div className="mt-5 grid gap-4 sm:grid-cols-2">
       {(includeDepot ? photographs : photographs.slice(0, 2)).map(photo => <figure key={photo.source} className="min-w-0 overflow-hidden border border-border bg-muted/20">
-        <img src={"/media/remote?url=" + encodeURIComponent(photo.original)} alt={photo.alt} width={photo.width} height={photo.height} loading="lazy" decoding="async" className="h-auto w-full" />
+        <img src={"local" in photo ? photo.local : "/media/remote?url=" + encodeURIComponent(photo.original)} alt={photo.alt} width={photo.width} height={photo.height} loading="lazy" decoding="async" className="h-auto w-full" />
         <figcaption className="space-y-2 p-4 text-xs leading-5 text-muted-foreground">
           <p>{photo.caption}</p>
           <p><a href={photo.source} target="_blank" rel="noopener noreferrer" className="underline">{photo.credit}</a> · <a href={photo.rightsUrl} target="_blank" rel="noopener noreferrer" className="underline">{photo.rights}</a></p>
