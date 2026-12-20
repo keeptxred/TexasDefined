@@ -17,6 +17,41 @@ const tasks = {
 const nowDay = new Date(new Date().toISOString().slice(0, 10) + "T00:00:00Z");
 const selected = config.groups.filter(group =>
   process.argv.includes("--all") || group.runUtcWeekdays.includes(nowDay.getUTCDay()));
+const sportsLeadContracts = new Map([
+  ["texas-sports-weekend-calendar-guide", {
+    stub: "texasSportsWeekendCalendarGuideStub",
+    fixture: "src/data/fixtures/texas-sports-weekend-calendar-guide.ts",
+    module: "./texas-sports-weekend-calendar-guide",
+    exported: "texasSportsWeekendCalendarGuideArticle",
+    primary: "https://www.uiltexas.org/football/playoff-brackets",
+    sources: [
+      "https://www.uiltexas.org/football/playoff-brackets",
+      "https://www.ncaa.com/scoreboard/football/fbs",
+      "https://www.nba.com/schedule",
+      "https://www.rodeohouston.com/event-calendar/",
+      "https://circuitoftheamericas.com/events/",
+    ],
+    minimumParagraphs: 12,
+    liveBodyMarker: "Start by deciding which calendar owns the answer",
+  }],
+  ["houston-marathon-spectator-plan", {
+    stub: "houstonMarathonSpectatorPlanStub",
+    fixture: "src/data/fixtures/houston-marathon-spectator-plan.ts",
+    module: "./houston-marathon-spectator-plan",
+    exported: "houstonMarathonSpectatorPlanArticle",
+    primary: "https://www.chevronhoustonmarathon.com/spectators/",
+    sources: [
+      "https://www.chevronhoustonmarathon.com/schedule/",
+      "https://www.chevronhoustonmarathon.com/spectators/",
+      "https://www.chevronhoustonmarathon.com/wp-content/uploads/2026/12/2027-COURSE-OPEN-CLOSE-SCHEDULE.pdf",
+      "https://www.ridemetro.org/",
+    ],
+    minimumParagraphs: 6,
+    liveBodyMarker: "Use the closure table to reject a bad transfer",
+    requiredLinks: ["/sports", "/event/chevron-houston-marathon", "/county/harris"],
+  }],
+]);
+
 const issues = [];
 const rows = [];
 // These are changes that materially affect permit eligibility, playoff travel
@@ -45,21 +80,47 @@ for (const group of config.groups) {
     assert.ok(group.currentEditorialArticle, "Current sports story must be enrolled in recurring review");
     const lead = group.currentEditorialArticle;
     const catalog = await readFile("src/data/fixtures/lazy-standalone-evergreen.ts", "utf8");
-    const story = await readFile("src/data/fixtures/texas-sports-weekend-calendar-guide.ts", "utf8");
-    assert.ok(catalog.includes('slug: "' + lead.slug + '"') &&
-      catalog.includes('if (slug === texasSportsWeekendCalendarGuideStub.slug)'), "Sports current story not available through catalog and detail route");
-    assert.ok(story.includes('publishedAt: "' + lead.publishedAt + '"'), "Current sports story published date inconsistent with reviewed source manifest");
-    assert.ok(story.includes('sourceUrl: "https://www.uiltexas.org/football/playoff-brackets"'), "Current sports story missing official primary source");
-    assert.ok(story.split('p("').length - 1 >= 12, "New sports story lacks distinct analytical paragraphs");
-    for (const url of [
-      "https://www.uiltexas.org/football/playoff-brackets",
-      "https://www.ncaa.com/scoreboard/football/fbs",
-      "https://www.nba.com/schedule",
-      "https://www.rodeohouston.com/event-calendar/",
-      "https://circuitoftheamericas.com/events/",
-    ]) assert.ok(story.includes(url), "New sports story missing source: " + url);
-    assert.ok(story.includes("Sources") || story.includes("sources: ["), "Sports story must carry a visible primary-source registry");
+    const validateSportsLead = async (enrolled) => {
+      const storySpec = sportsLeadContracts.get(enrolled.slug);
+      assert.ok(storySpec, "Sports lead is not explicitly enrolled in the catalog monitor");
+      const stubPrefix = "const " + storySpec.stub + ": Article = {";
+      const catalogParts = catalog.split(stubPrefix);
+      assert.equal(catalogParts.length, 2, "Sports current story lacks its unique catalog stub");
+      const stub = catalogParts[1].split("\n};", 1)[0];
+      const catalogList = catalog.split("export const standaloneEvergreenStubs: Article[] = [")[1]?.split("\n];", 1)[0];
+      assert.ok(catalogList?.split("\n").some(line => line.trim() === storySpec.stub + ",") &&
+        catalog.includes('if (slug === ' + storySpec.stub + '.slug) return import("' + storySpec.module +
+          '").then((module) => module.' + storySpec.exported + ');'),
+      "Sports current story not available through catalog and detail route");
+      const story = await readFile(storySpec.fixture, "utf8");
+      assert.ok(story.includes("export const " + storySpec.exported + ": Article = {"), "Sports story detail export mismatch");
+      const field = (body, name, value) => new RegExp('(?:^|[\\s,{])"?' + name + '"?\\s*:\\s*' +
+        JSON.stringify(value).replace(/[.*+?^$\x24{}()|[\]\\]/g, "\\$&") + '(?=\\s*[,}])', 'm').test(body);
+      for (const body of [stub, story]) {
+        assert.ok(field(body, "slug", enrolled.slug) && field(body, "title", enrolled.expectedLiveTitle) &&
+          field(body, "category", "sports"), "Sports story identity disagrees with registry or catalog");
+        assert.ok(field(body, "publishedAt", enrolled.publishedAt), "Sports story published date disagrees with registry or catalog");
+        assert.ok(field(body, "sourceUrl", storySpec.primary), "Sports story missing the expected official primary source");
+      }
+      const sources = story.match(/(?:^|\n)\s*"?sources"?\s*:\s*\[([\s\S]+?)\n\s*\],/m)?.[1];
+      assert.ok(sources, "Sports story must carry a visible primary-source registry");
+      for (const url of storySpec.sources) assert.ok(field(sources, "url", url), "Sports story missing source: " + url);
+      const paragraphs = story.match(/\bp\("/g)?.length ?? story.match(/"type"\s*:\s*"paragraph"/g)?.length ?? 0;
+      assert.ok(paragraphs >= storySpec.minimumParagraphs, "Sports story lacks distinct analytical paragraphs");
+      for (const link of storySpec.requiredLinks ?? [])
+        assert.ok(field(story, "href", link), "Sports story missing a contextual link: " + link);
+    };
 
+    await validateSportsLead(lead);
+    if (lead.slug !== "texas-sports-weekend-calendar-guide") {
+      await validateSportsLead({
+        slug: "texas-sports-weekend-calendar-guide",
+        publishedAt: "2026-11-14",
+        expectedLiveTitle: "Texas Sports Weekends: The Calendar Check Before You Buy Tickets",
+      });
+    }
+
+    assert.equal(lead.maxLeadAgeDays, 35, "Sports registry must match the fixed 35-day archive threshold");
     const storyDay = Date.parse(lead.publishedAt + "T00:00:00Z");
     const storyAge = Math.floor((nowDay.getTime() - storyDay) / 86_400_000);
     assert.ok(Number.isFinite(storyDay) && storyDay <= nowDay.getTime(), "Sports lead date invalid or future");
@@ -125,7 +186,19 @@ if (process.argv.includes("--production")) {
         " age=" + (age ?? "none") + " ray=" + (response.headers.get("cf-ray") || "unreported"));
       if (group.path === "/sports" && group.currentEditorialArticle) {
         const story = group.currentEditorialArticle;
-        assert.ok(html.includes(story.expectedLiveTitle), "Fresh sports story must lead the live hub while within the 35-day window");
+        const storySpec = sportsLeadContracts.get(story.slug);
+        const visibleHub = html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "");
+        const archiveAt = visibleHub.indexOf("Earlier reporting and explainers");
+        const featuredAt = visibleHub.indexOf("Featured from the sports desk");
+        const isWithinLeadWindow = Date.parse(story.publishedAt + "T00:00:00Z") >= Date.now() - story.maxLeadAgeDays * 86_400_000;
+        const storyHref = 'href="/article/' + story.slug + '"';
+        if (isWithinLeadWindow) {
+          const featuredRegion = featuredAt < 0 ? "" : visibleHub.slice(featuredAt, archiveAt > featuredAt ? archiveAt : undefined);
+          assert.ok(featuredRegion.includes(storyHref) && featuredRegion.includes(story.expectedLiveTitle),
+            "Fresh sports story must lead the live hub while within the 35-day window");
+        } else {
+          assert.ok(archiveAt >= 0 && visibleHub.slice(archiveAt).includes(storyHref), "Expired sports story is missing from the archive");
+        }
         const storyUrl = "https://texasdefined.com/article/" + story.slug +
           "?__td_refresh_proof=" + encodeURIComponent((process.env.GITHUB_RUN_ID || "local") + "-" + randomUUID());
         try {
@@ -138,8 +211,9 @@ if (process.argv.includes("--production")) {
           assert.equal(sr.status, 200, "Current sports story HTTP " + sr.status);
           assert.ok(sh.includes('href="https://texasdefined.com/article/' + story.slug + '"'),
             "Current sports article canonical missing or mismatched");
-          assert.ok(sh.includes(story.expectedLiveTitle) && sh.includes("NCAA"),
-            "Current sports article body/source missing");
+          const visibleStory = sh.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "");
+          assert.ok(visibleStory.includes(story.expectedLiveTitle) && visibleStory.includes(storySpec.liveBodyMarker) &&
+            visibleStory.includes('href="' + storySpec.primary + '"'), "Sports article body or exact official source missing");
           assert.ok(!/<meta[^>]+name=["']robots["'][^>]+noindex/i.test(sh), "Current sports story is noindex");
           console.log("REFRESH_LIVE_PASS /article/" + story.slug + " current sourced editorial detail");
         } catch (error) {

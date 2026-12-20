@@ -1,3 +1,4 @@
+import houstonSpectatorHero from "@/assets/houston-marathon-spectator-plan.svg?no-inline";
 import rodeoHero from "@/assets/rodeo-101-hero-photo.jpg";
 import footballHero from "@/assets/high-school-football-hero.jpg";
 import kolacheHero from "@/assets/kolache-klobasnek-hero-photo.jpg";
@@ -5,6 +6,36 @@ import orderingBbqHero from "@/assets/ordering-bbq-hero-photo.jpg";
 import sixFlagsHero from "@/assets/six-flags-hero-photo.jpg";
 import type { Article } from "../types";
 import { USS_LEXINGTON_CV16_READING_MINUTES } from "./uss-lexington-reading-time.generated.ts";
+
+const houstonMarathonSpectatorPlanStub: Article = {
+  "id": "authority-houston-marathon-spectator-plan",
+  "brandId": "texasdefined",
+  "slug": "houston-marathon-spectator-plan",
+  "title": "How to Watch the Houston Marathon Without Chasing Road Closures",
+  "dek": "Choose where to see a full- or half-marathon runner on January 17, 2027, read Houston’s closure table, and agree on a meeting point that does not depend on crossing the course.",
+  "category": "sports",
+  "hero": {
+    "src": houstonSpectatorHero,
+    "alt": "Conceptual diagram of one spectator viewing point and two possible routes; not a map of the Houston Marathon course",
+    "width": 1600,
+    "height": 900
+  },
+  "authorId": "a-marisol",
+  "publishedAt": "2026-12-19",
+  "readingMinutes": 4,
+  "tags": [
+    "Houston Marathon spectator planning",
+    "road race spectating",
+    "Houston sports",
+    "Texas running events"
+  ],
+  "featured": true,
+  "sourceName": "Chevron Houston Marathon and Houston METRO",
+  "sourceUrl": "https://www.chevronhoustonmarathon.com/spectators/",
+  "relatedCollections": [],
+  "relatedDestinations": [],
+  "body": []
+};
 
 const texasSportsWeekendCalendarGuideStub: Article = {
   id: "authority-texas-sports-weekend-calendar-guide", brandId: "texasdefined", slug: "texas-sports-weekend-calendar-guide",
@@ -431,6 +462,7 @@ const fredericksburgJohnsonCityHistoricRoadTripStub: Article = {
 
 export const standaloneEvergreenStubs: Article[] = [
   historicSanAntonioHeritageRoadTripStub,
+  houstonMarathonSpectatorPlanStub,
   texasSportsWeekendCalendarGuideStub,
   rodeo101Stub,
   texasHighSchoolFootballClassificationsStub,
@@ -470,6 +502,7 @@ export const standaloneEvergreenStubs: Article[] = [
 
 export async function loadStandaloneEvergreenArticle(brandId: string, slug: string): Promise<Article | null> {
   if (brandId !== "texasdefined") return null;
+  if (slug === houstonMarathonSpectatorPlanStub.slug) return import("./houston-marathon-spectator-plan").then((module) => module.houstonMarathonSpectatorPlanArticle);
   if (slug === texasSportsWeekendCalendarGuideStub.slug) return import("./texas-sports-weekend-calendar-guide").then((module) => module.texasSportsWeekendCalendarGuideArticle);
   if (slug === rodeo101Stub.slug) return import("./rodeo-101").then((module) => module.rodeo101Article);
   if (slug === texasHighSchoolFootballClassificationsStub.slug) return import("./texas-high-school-football-classifications").then((module) => module.texasHighSchoolFootballClassificationsArticle);
