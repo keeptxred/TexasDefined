@@ -346,8 +346,8 @@ export const BATCH046_AUTHORITY_FOURTH_FIVE = {
       "Sheldon C.E. King is the Panthers football program at C.E. King High School in northeastern Harris County. The school’s exact campus is 11433 East Sam Houston Parkway North. Do not confuse the high school with C.E. King Middle School, the district’s separate ninth-and-tenth-grade campus or another Texas King High School.",
       "The state’s current district football placement is Class 6A District 17. UIL’s postseason team sheet separately labels the Panthers 6A Division II for the state bracket. Those are compatible descriptions of different structures: a football district for the regular season and a playoff branch in the 6A postseason.",
       "The official UIL 2026 team sheet lists Houston North Shore on October 23 in the regular-season portion. North Shore’s varsity channel corroborates that match. Distinguishing that meeting from the December postseason is more useful than lumping all opponents from the same season into a single district tally.",
-      "The UIL also records the Panthers’ December 11 playoff win against Austin Westlake, followed by a scheduled December 18 title fixture against North Crowley. The dated listing for the final is not a score or a championship claim. Report completed games and scheduled games separately so readers can tell which result is actually known.",
-      "The exact Sheldon football site gives a direct place for new team and ticket information. Keep the campus address separate from the named facility in each host notice, particularly in the postseason. Dates and participating schools are useful facts without guessing access arrangements or borrowing directions from an unrelated King campus. A December 18 title pairing is scheduled evidence, not a completed result. Use Sheldon King’s district assignment for league comparisons and the dated event notice for the playoff site."
+      "C.E. King defeated Austin Westlake 30–27 on December 11. In the separate championship game, UIL confirms that C.E. King defeated North Crowley 41–24. The result belongs to the postseason bracket, not the regular-season district record or an all-time tally.",
+      "The exact Sheldon football site gives a direct place for new team and ticket information. Keep the campus address separate from the named facility in each host notice, particularly in the postseason. Dates and participating schools are useful facts without guessing access arrangements or borrowing directions from an unrelated King campus. Use Sheldon King’s district assignment for league comparisons and the dated event notice for the playoff site."
     ],
     "faq": [
       {
@@ -367,8 +367,8 @@ export const BATCH046_AUTHORITY_FOURTH_FIVE = {
         "answer": "The official UIL team sheet records a 30–27 win for C.E. King."
       },
       {
-        "question": "Does the December 18 listing establish a title result?",
-        "answer": "No. It lists North Crowley in a scheduled matchup, with no final result in the cited team sheet."
+        "question": "What was the 2026 state final against North Crowley?",
+        "answer": "C.E. King defeated North Crowley 41–24, according to the UIL’s official championship results."
       },
       {
         "question": "Where can I find current Panthers event updates?",
@@ -384,11 +384,11 @@ export const BATCH046_AUTHORITY_FOURTH_FIVE = {
         "sourceLabel": "Official school district or state football record"
       },
       {
-        "date": "2026-12-11",
-        "title": "Westlake state semifinal result",
-        "body": "The UIL state team sheet records the 30–27 Panther win over Austin Westlake in the playoff section and lists North Crowley separately for the scheduled final.",
-        "sourceUrl": "https://www.uiltexas.org/football/state-team-mp/sheldon-king-2026-2027-football",
-        "sourceLabel": "Official school district or state football record"
+        "date": "2026-12-18",
+        "title": "6A Division II state champion",
+        "body": "C.E. King defeated North Crowley 41–24. C.E. King defeated Austin Westlake 30–27 on December 11.",
+        "sourceUrl": "https://www.uiltexas.org/football/state/results",
+        "sourceLabel": "Official UIL championship results"
       },
       {
         "date": "2026–28",
@@ -405,7 +405,8 @@ export const BATCH046_AUTHORITY_FOURTH_FIVE = {
       "https://www.uiltexas.org/football/state-team-mp/sheldon-king-2026-2027-football",
       "https://realignment.uiltexas.org/alignments/2026/6ABBFB2026.pdf",
       "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=483999004534",
-      "https://fan.hudl.com/usa/tx/houston/organization/6854/north-shore-senior-high-school/team/17365/boys-varsity-football"
+      "https://fan.hudl.com/usa/tx/houston/organization/6854/north-shore-senior-high-school/team/17365/boys-varsity-football",
+      "https://www.uiltexas.org/football/state/results"
     ],
     "association": "UIL",
     "classification": "6A",

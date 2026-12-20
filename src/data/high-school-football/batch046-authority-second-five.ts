@@ -178,10 +178,10 @@ export const BATCH046_AUTHORITY_SECOND_FIVE = {
     },
     "overview": [
       "St. John Paul II Catholic High School is the private Guardians campus on FM 482. The school uses a New Braunfels postal address; the Schertz label appears in competition directories. The federal private-school entry identifies the exact physical campus in Comal County rather than assuming the county from either city name.",
-      "The official school athletics page confirms that the Guardians belong to TAPPS. It also explains the school-wide move into TAPPS 5A for the 2026–28 cycle. Do not read that general classification as the football team’s numeric division, district or playoff seed: football can be scheduled and grouped separately from other sports.",
+      "The school’s athletics page verifies high-school TAPPS membership. In the official 2026–27 TMS Football view, John Paul II Catholic High School-Schertz appears under Division V – Non-Aligned. John Paul II High School-Plano appears in a different group and is a different campus. The school-wide TAPPS 5A label does not supply football placement.",
       "The school’s Guardian alumni announcement lists its September 25, 2026 homecoming football game, and the athletics page provides a school-linked football schedule. Those primary materials establish a current program without requiring an estimate of its final record. Check the football game page before assuming an opponent, venue or dated admission rule.",
-      "TAPPS’s own 2025–26 Division III postseason honors list names John Paul II Catholic High School–Schertz. That is a useful historical check and distinguishes it from other schools named for John Paul II. It does not resolve the current football alignment, so the 2026 division and district remain unclaimed in this guide.",
-      "Public UIL opponents can appear on a private team’s schedule without changing the Guardians’ governing association. Before a visit, use the exact school and dated event rather than a generic school search, especially because Texas and other states have John Paul II programs with different mascots. The FM 482 address identifies only this physical campus. Treat prior association or school-wide enrollment classifications as distinct from current varsity football placement. Use the exact Guardians game notice for the next trip."
+      "TAPPS’s own 2025–26 Division III postseason honors list names John Paul II Catholic High School–Schertz. That is a useful historical check and distinguishes it from other schools named for John Paul II. Those honors are historical; the separate official 2026–27 TMS Football alignment controls the current placement.",
+      "Use the school’s dated varsity football postings for games, opponents and travel details. The official TMS assignment identifies placement only; it does not establish a game, score, playing format or 2027–28 assignment. The similarly named Plano program has its own football record."
     ],
     "faq": [
       {
@@ -197,8 +197,8 @@ export const BATCH046_AUTHORITY_SECOND_FIVE = {
         "answer": "No. That published classification describes the school-wide athletics alignment, not the current numeric football division."
       },
       {
-        "question": "What is the proof of current football activity?",
-        "answer": "The school lists a September 25, 2026 homecoming football game and links its football schedule."
+        "question": "What is the official 2026–27 TAPPS football placement for the Schertz Guardians?",
+        "answer": "TAPPS’s Football view lists John Paul II Catholic High School-Schertz under Division V – Non-Aligned. No numbered district is asserted."
       },
       {
         "question": "Is the 2025–26 Division III honors record current football placement?",
@@ -238,7 +238,9 @@ export const BATCH046_AUTHORITY_SECOND_FIVE = {
       "https://tapps.biz/wp-content/uploads/2025/12/FB-All-District-DIV-III-2526.pdf#page=17",
       "https://www.johnpaul2chs.org/alumni-1",
       "https://nces.ed.gov/surveys/pss/privateschoolsearch/school_detail.asp?ID=A1303403",
-      "https://johnpaul2chs.org/contact-us"
+      "https://johnpaul2chs.org/contact-us",
+      "https://tms.tapps.biz/embed-code/alignments/TVE9PQ==?academicYear=3",
+      "https://tapps.biz/2026-28-alignment-final/"
     ],
     "association": "NON_UIL_UNVERIFIED",
     "classification": null,
@@ -254,9 +256,14 @@ export const BATCH046_AUTHORITY_SECOND_FIVE = {
     "verifiedFootballAssociation": {
       "name": "TAPPS",
       "source": "https://www.johnpaul2chs.org/athletics",
-      "currentDivision": null,
+      "currentDivision": "Division V",
       "currentDistrict": null,
-      "whyPending": "School-wide TAPPS 5A; direct final current football alignment row or official non-aligned statement not available. Verified varsity team and historical 2025–26 Division III separately."
+      "currentAlignment": "Non-Aligned",
+      "currentSeason": "2026–27",
+      "officialRow": "John Paul II Catholic High School-Schertz",
+      "alignmentSource": "https://tms.tapps.biz/embed-code/alignments/TVE9PQ==?academicYear=3",
+      "finalAnnouncement": "https://tapps.biz/2026-28-alignment-final/",
+      "alignmentVerifiedAt": "2026-12-20"
     }
   },
   "schulenburg": {

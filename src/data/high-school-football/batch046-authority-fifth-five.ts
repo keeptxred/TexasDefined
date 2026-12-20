@@ -181,8 +181,8 @@ export const BATCH046_AUTHORITY_FIFTH_FIVE = {
       "The Shiner Comanches represent Shiner High School in Lavaca County. The district locates the school at 510 County Road 348. The campus mascot and attendance area distinguish these Comanches from other schools in Texas that may use the same name or appear in the same low-classification football bracket.",
       "Shiner ISD’s history says the district built the school on County Road 348 in 2007, beside Comanche Stadium. That is useful campus and community context. A football fixture may still be hosted elsewhere, especially in postseason play, and a school building should not become a permanent visitor instruction in a team entry.",
       "The current UIL regular-season alignment puts the Comanches in 2A Division I District 15. The UIL’s 2026 postseason team sheet separates regular-season games from the playoffs. Use that distinction when reporting a team record or comparing opponents that played the Comanches during different parts of the season.",
-      "The state team sheet records a December 10, 2026 win against San Augustine and separately lists Muenster in the title matchup. The district’s own December notice highlights the championship schedule. That notice confirms the event listing but does not supply a final result, so do not infer a state championship result from playoff qualification.",
-      "For upcoming dates, begin with district announcements and match the latest varsity event to the host’s official page. Shiner’s calendar contains school activities that can change around games as well. A closure or ticket notice is useful for families but it is not a replacement for a first-party game result. Keep a Shiner semifinal result and a later title pairing in separate records. A school closure notice or ticket release does not confirm the final score."
+      "Shiner defeated San Augustine 35–13 on December 10. In the separate championship game, UIL confirms that Muenster defeated Shiner 28–24. The result belongs to the postseason bracket, not the regular-season district record or an all-time tally.",
+      "For upcoming dates, begin with district announcements and match the latest varsity event to the host’s official page. Shiner’s calendar contains school activities that can change around games as well. A closure or ticket notice is useful for families but it is not a replacement for a first-party game result. Keep Shiner’s semifinal win and state-final loss in separate records. A school closure notice or ticket release does not confirm the final score."
     ],
     "faq": [
       {
@@ -202,8 +202,8 @@ export const BATCH046_AUTHORITY_FIFTH_FIVE = {
         "answer": "The UIL team sheet reports Shiner 35, San Augustine 13."
       },
       {
-        "question": "Does the Muenster title listing verify a state championship outcome?",
-        "answer": "No. It establishes the named matchup only; a separate official result is needed."
+        "question": "What was the 2026 state final against Muenster?",
+        "answer": "Muenster defeated Shiner 28–24, according to the UIL’s official championship results."
       },
       {
         "question": "Does a district school-calendar change supply the final score?",
@@ -219,11 +219,11 @@ export const BATCH046_AUTHORITY_FIFTH_FIVE = {
         "sourceLabel": "Official school district or state football record"
       },
       {
-        "date": "2026-12-10",
-        "title": "Semifinal win over San Augustine",
-        "body": "The official UIL team sheet records Shiner’s 35–13 semifinal win on December 10 and separately identifies the Muenster title fixture.",
-        "sourceUrl": "https://www.uiltexas.org/football/state-team-mp/shiner-2026-2027-football",
-        "sourceLabel": "Official school district or state football record"
+        "date": "2026-12-17",
+        "title": "2A Division I state runner-up",
+        "body": "Muenster defeated Shiner 28–24. Shiner defeated San Augustine 35–13 on December 10.",
+        "sourceUrl": "https://www.uiltexas.org/football/state/results",
+        "sourceLabel": "Official UIL championship results"
       },
       {
         "date": "2026–28",
@@ -240,7 +240,8 @@ export const BATCH046_AUTHORITY_FIFTH_FIVE = {
       "https://www.uiltexas.org/football/state-team-mp/shiner-2026-2027-football",
       "https://realignment.uiltexas.org/alignments/2026/2AD1FB2026.pdf",
       "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=484011004554&Miles=20&Search=1&Zip=77964",
-      "https://www.shinerisd.net/p/~board/shiner-isd-news/post/2a-di-football-state-championship-no-school-1217-1218"
+      "https://www.shinerisd.net/p/~board/shiner-isd-news/post/2a-di-football-state-championship-no-school-1217-1218",
+      "https://www.uiltexas.org/football/state/results"
     ],
     "association": "UIL",
     "classification": "2A",
