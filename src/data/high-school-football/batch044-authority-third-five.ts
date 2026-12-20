@@ -91,10 +91,10 @@ export const BATCH044_AUTHORITY_THIRD_FIVE = {
     },
     "overview": [
       "The Buttons are Central Catholic High School's varsity team in San Antonio. The private Marianist school is on North Saint Mary's Street in Bexar County. The Buttons name distinguishes this campus from other metropolitan Catholic high schools, including Antonian and Holy Cross, and from other schools named Central Catholic.",
-      "Central Catholic's own governance page identifies athletics membership in TAPPS. Its official league football honors place the team in Division I District 2 for the 2025–26 season. That's historical football evidence in its own right, not proof of an unrelated sport's conference or a new cycle that lacks a direct current record.",
+      "Central Catholic's own governance page identifies athletics membership in TAPPS. Its official league football honors place the team in Division I District 2 for the 2025–26 season. That's historical football evidence in its own right, not proof of an unrelated sport's conference or a subsequent season; the rendered current Football alignment provides a separate record. TAPPS lists Central Catholic-San Antonio in Football Division I, District 2, in its 2026–27 academic-year view. This alignment does not establish games, results or the next season.",
       "McCollum High School's team-published recap dates its varsity meeting with Central Catholic to August 28, 2026. The recap identifies McCollum as the away side and displays a 42–7 Buttons victory. That is a school-team primary record rather than just a scheduled event, even though it is from the opponent's feed.",
       "The Central Catholic school calendar also includes a football awards ceremony. The listed convocation-center address belongs to the awards event, not a football field. Similar language shows up on programs for future athletes or banquets; check the actual event title before interpreting a calendar listing as game information.",
-      "Use Central Catholic's own events page and athletics channels for the next varsity game. Check the name of the opposing school and level before choosing tickets or a livestream. The Buttons belong to a private-school association, but a non-league game can still appear against a public UIL opponent on their schedule. A game against a UIL school does not place Central Catholic in UIL. Use the Buttons’ private-school schedule for the dated game and reserve division or district claims for a final direct TAPPS record."
+      "Use Central Catholic's own events page and athletics channels for the next varsity game. Check the name of the opposing school and level before choosing tickets or a livestream. The Buttons belong to a private-school association, but a non-league game can still appear against a public UIL opponent on their schedule. A game against a UIL school does not place Central Catholic in UIL. Use the Buttons’ private-school schedule for the dated game and use the current TAPPS alignment for placement."
     ],
     "faq": [
       {
@@ -120,6 +120,10 @@ export const BATCH044_AUTHORITY_THIRD_FIVE = {
       {
         "question": "What source helps verify the Buttons' next schedule update?",
         "answer": "Use Central Catholic's official calendar and school athletics channels, then match the varsity opponent."
+      },
+      {
+        "question": "What is the official 2026–27 TAPPS football placement for Central Catholic-San Antonio?",
+        "answer": "TAPPS lists Central Catholic-San Antonio in Football Division I, District 2, in its 2026–27 academic-year view. This alignment does not establish games, results or the next season."
       }
     ],
     "milestones": [
@@ -153,7 +157,8 @@ export const BATCH044_AUTHORITY_THIRD_FIVE = {
       "https://fan.hudl.com/usa/tx/san-antonio/organization/18040/mccollum-high-school/watch?hr=SGlnaGxpZ2h0UmVlbFN1bW1hcnk2YTkzNzA3ODRhMjhkOGVjNGIzMTZmZmE%3D&oi=34647&ot=TEAM",
       "https://www.cchs-satx.org/apps/pages/index.jsp?pREC_ID=1684810&type=d&uREC_ID=1558699",
       "https://tapps.biz/2026-28-alignment-final/",
-      "https://nces.ed.gov/surveys/pss/privateschoolsearch/school_detail.asp?HiGrade=-1&ID=A1503654&IncGrade=-1&LoGrade=-1&NumOfStudentsRange=more&SchoolName=hs&SchoolPageNum=13&Search=1"
+      "https://nces.ed.gov/surveys/pss/privateschoolsearch/school_detail.asp?HiGrade=-1&ID=A1503654&IncGrade=-1&LoGrade=-1&NumOfStudentsRange=more&SchoolName=hs&SchoolPageNum=13&Search=1",
+      "https://tms.tapps.biz/embed-code/alignments/TVE9PQ==?academicYear=3"
     ],
     "association": "NON_UIL_UNVERIFIED",
     "classification": null,
@@ -169,9 +174,13 @@ export const BATCH044_AUTHORITY_THIRD_FIVE = {
     "verifiedFootballAssociation": {
       "name": "TAPPS",
       "source": "https://www.cchs-satx.org/apps/pages/index.jsp?pREC_ID=1684810&type=d&uREC_ID=1558699",
-      "currentDivision": null,
-      "currentDistrict": null,
-      "whyPending": "Direct current final football alignment unavailable; previous official honors remain historical. 2026 varsity participation directly documented by team-published opponent results."
+      "currentDivision": "Division I",
+      "currentDistrict": "District 2",
+      "currentSeason": "2026–27",
+      "alignmentSource": "https://tms.tapps.biz/embed-code/alignments/TVE9PQ==?academicYear=3",
+      "finalAnnouncement": "https://tapps.biz/2026-28-alignment-final/",
+      "officialRowLabel": "Central Catholic-San Antonio *",
+      "alignmentVerifiedAt": "2026-12-20"
     }
   },
   "san-antonio-christian": {
@@ -183,10 +192,10 @@ export const BATCH044_AUTHORITY_THIRD_FIVE = {
     },
     "overview": [
       "San Antonio Christian School fields the Lions on Redland Road in Bexar County. SACS identifies its own high-school and middle-school athletics pathways separately. Do not assume a game between two schools with Christian in the name belongs to the same association, or that a general Lions calendar refers to high-school football.",
-      "The high school's athletics page explains its TAPPS participation and mentions the independent middle-school association separately. TAPPS football honors list San Antonio Christian in Division II District 3 for 2025–26. Use that as historical football context rather than a replacement for a direct current alignment or a younger age group's rules.",
+      "The high school's athletics page explains its TAPPS participation and mentions the independent middle-school association separately. TAPPS football honors list San Antonio Christian in Division II District 3 for 2025–26. Use that as historical football context rather than a replacement for a direct current alignment or a younger age group's rules. TAPPS lists San Antonio Christian School in Football Division II, District 3, in its 2026–27 academic-year view. This alignment does not establish games, results or the next season.",
       "A St. Andrew's team-published recap identified a varsity preseason meeting at San Antonio Christian in August 2026. The date and level establish distinct varsity activity but should not be counted as a regular-season game without a game-classification source. A video platform can list preseason footage alongside later regular games.",
       "The Hyde Park opponent's varsity recap shows an October 16, 2026 loss for the Lions, 48–13. The source identifies the home side and game-level label. Use the named matchup and date for that result; it does not establish a Lions postseason outcome, schedule attendance policy or future home venue.",
-      "Check the San Antonio Christian athletics portal for the current varsity schedule, then choose the specific game and confirm travel or admission with the host. A middle school, preseason or tournament listing can look similar. If you need a score, use an official varsity final or team record for the exact matchup. Use San Antonio Christian’s explicitly marked varsity schedule instead of a younger Lions team. Keep TAPPS identity separate from any unverified current district number."
+      "Check the San Antonio Christian athletics portal for the current varsity schedule, then choose the specific game and confirm travel or admission with the host. A middle school, preseason or tournament listing can look similar. If you need a score, use an official varsity final or team record for the exact matchup. Use San Antonio Christian’s explicitly marked varsity schedule instead of a younger Lions team. Use the separately sourced TAPPS alignment for the current varsity district, not the middle-school circuit."
     ],
     "faq": [
       {
@@ -212,6 +221,10 @@ export const BATCH044_AUTHORITY_THIRD_FIVE = {
       {
         "question": "Where should followers check fresh Lions varsity games?",
         "answer": "Use the school's Rank One athletics schedule and select high-school varsity football."
+      },
+      {
+        "question": "What is the official 2026–27 TAPPS football placement for San Antonio Christian School?",
+        "answer": "TAPPS lists San Antonio Christian School in Football Division II, District 3, in its 2026–27 academic-year view. This alignment does not establish games, results or the next season."
       }
     ],
     "milestones": [
@@ -245,7 +258,8 @@ export const BATCH044_AUTHORITY_THIRD_FIVE = {
       "https://fan.hudl.com/usa/tx/austin/organization/128879/st-andrews-episcopal-high-school/watch?hr=SGlnaGxpZ2h0UmVlbFN1bW1hcnk2YTg5ZTY1YmJiNTFjMDMyMjE3YWNmYWU%3D&oi=434456&ot=TEAM",
       "https://fan.hudl.com/usa/tx/austin/organization/10202/hyde-parkschoo-high-school/watch?hr=SGlnaGxpZ2h0UmVlbFN1bW1hcnk2YWQzNDRmMDZiNWU3N2ExOWZlYzQxNTk%3D&oi=52074&ot=TEAM",
       "https://tapps.biz/2026-28-alignment-final/",
-      "https://nces.ed.gov/surveys/pss/privateschoolsearch/school_detail.asp?ID=A0109455"
+      "https://nces.ed.gov/surveys/pss/privateschoolsearch/school_detail.asp?ID=A0109455",
+      "https://tms.tapps.biz/embed-code/alignments/TVE9PQ==?academicYear=3"
     ],
     "association": "NON_UIL_UNVERIFIED",
     "classification": null,
@@ -261,9 +275,13 @@ export const BATCH044_AUTHORITY_THIRD_FIVE = {
     "verifiedFootballAssociation": {
       "name": "TAPPS",
       "source": "https://www.sachristian.org/athletics/",
-      "currentDivision": null,
-      "currentDistrict": null,
-      "whyPending": "Direct current final football alignment unavailable; previous official honors remain historical. 2026 varsity participation directly documented by team-published opponent results."
+      "currentDivision": "Division II",
+      "currentDistrict": "District 3",
+      "currentSeason": "2026–27",
+      "alignmentSource": "https://tms.tapps.biz/embed-code/alignments/TVE9PQ==?academicYear=3",
+      "finalAnnouncement": "https://tapps.biz/2026-28-alignment-final/",
+      "officialRowLabel": "San Antonio Christian School",
+      "alignmentVerifiedAt": "2026-12-20"
     }
   },
   "san-antonio-churchill": {

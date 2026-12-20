@@ -347,10 +347,10 @@ export const BATCH044_AUTHORITY_FOURTH_FIVE = {
     },
     "overview": [
       "Holy Cross of San Antonio fields the Knights, a private Catholic school team in Bexar County. The school campus is on North San Felipe. There are other schools called Holy Cross and other Knights programs, so match the San Antonio school and the varsity football team before using a fixture you found elsewhere.",
-      "The school's handbook identifies TAPPS for high-school sports and gives its younger athletics a different association. Holy Cross published a football recap in November 2025 referring to the Division III playoffs. Keep that competition label tied to the season rather than treating it as current if the new football division is not established.",
+      "The school's handbook identifies TAPPS for high-school sports and gives its younger athletics a different association. Holy Cross published a football recap in November 2025 referring to the Division III playoffs. Keep that competition label tied to the season rather than treating that recap as current evidence. TAPPS lists Holy Cross of San Antonio in Football Division III, District 3, in its 2026–27 academic-year view. This alignment does not establish games, results or the next season.",
       "The Lanier varsity account published a recap against Holy Cross dated August 28, 2026. That team-issued record independently confirms a current varsity matchup, including that a private program can face a UIL school. It does not mean the schools share an association or that a current playoff berth follows from that result.",
       "Holy Cross's school athletics page directs families to its own game video and schedule feed for 2026–27. A varsity listing or the program at a previous playoff does not automatically give the current playoff eligibility status. Use the league's current football notice for championship questions and the school for dated upcoming events.",
-      "For the next Knights game, check the schedule link from Holy Cross and match the campus, opponent and varsity level. Do not assume that a school street address guarantees where the home team plays or that a previous Lanier game establishes any visitor or admission arrangements for a later matchup. Keep Holy Cross’s current varsity evidence and its prior playoff classification separate. Neither is direct proof of a current TAPPS district or permanent site."
+      "For the next Knights game, check the schedule link from Holy Cross and match the campus, opponent and varsity level. Do not assume that a school street address guarantees where the home team plays or that a previous Lanier game establishes any visitor or admission arrangements for a later matchup. Keep Holy Cross’s current varsity evidence and its prior playoff classification separate. The official Football alignment independently establishes the current TAPPS district, not a permanent site."
     ],
     "faq": [
       {
@@ -376,6 +376,10 @@ export const BATCH044_AUTHORITY_FOURTH_FIVE = {
       {
         "question": "Where can I confirm the next Knights matchup?",
         "answer": "Start with the school athletics page and its linked schedule feed for the exact varsity event."
+      },
+      {
+        "question": "What is the official 2026–27 TAPPS football placement for Holy Cross of San Antonio?",
+        "answer": "TAPPS lists Holy Cross of San Antonio in Football Division III, District 3, in its 2026–27 academic-year view. This alignment does not establish games, results or the next season."
       }
     ],
     "milestones": [
@@ -409,7 +413,8 @@ export const BATCH044_AUTHORITY_FOURTH_FIVE = {
       "https://fan.hudl.com/usa/tx/san-antonio/organization/6897/lanier-high-school/team/17437/boys-varsity-football",
       "https://nces.ed.gov/surveys/pss/privateschoolsearch/school_detail.asp?ID=A2103726",
       "https://www.holycross-sa.org/vimages/shared/vnews/stories/550ae6a9532d4/2023%20-%202024%20%20Parent_Student%20Handbook%20.pdf#page=40",
-      "https://tapps.biz/2026-28-alignment-final/"
+      "https://tapps.biz/2026-28-alignment-final/",
+      "https://tms.tapps.biz/embed-code/alignments/TVE9PQ==?academicYear=3"
     ],
     "association": "NON_UIL_UNVERIFIED",
     "classification": null,
@@ -425,9 +430,13 @@ export const BATCH044_AUTHORITY_FOURTH_FIVE = {
     "verifiedFootballAssociation": {
       "name": "TAPPS",
       "source": "https://www.holycross-sa.org/vimages/shared/vnews/stories/550ae6a9532d4/2023%20-%202024%20%20Parent_Student%20Handbook%20.pdf#page=40",
-      "currentDivision": null,
-      "currentDistrict": null,
-      "whyPending": "Current official TMS football placement unavailable as noninteractive source. School 2025 football recap demonstrates historical Division III only. 2026 varsity team matchup verified by Lanier's team feed."
+      "currentDivision": "Division III",
+      "currentDistrict": "District 3",
+      "currentSeason": "2026–27",
+      "alignmentSource": "https://tms.tapps.biz/embed-code/alignments/TVE9PQ==?academicYear=3",
+      "finalAnnouncement": "https://tapps.biz/2026-28-alignment-final/",
+      "officialRowLabel": "Holy Cross of San Antonio *",
+      "alignmentVerifiedAt": "2026-12-20"
     }
   }
 } as const;

@@ -258,10 +258,10 @@ export const BATCH044_AUTHORITY_SECOND_FIVE = {
     },
     "overview": [
       "The Apaches are Antonian College Preparatory High School's team in Bexar County. The campus is on West Avenue. It is a private Catholic school in the Texas Association of Private and Parochial Schools, not the similarly abbreviated public San Antonio school programs covered by the UIL's district sheets.",
-      "The association's 2025–26 football honors name Antonian in Division I District 2 for that season. That is football-specific league evidence, but it should not be conflated with Antonian's basketball enrollment classification or silently carried into a new cycle. Check the final TAPPS football alignment for any newer district claim.",
+      "The association's 2025–26 football honors name Antonian in Division I District 2 for that season. That is football-specific league evidence, but it should not be conflated with Antonian's basketball enrollment classification or silently carried into a new cycle. TAPPS’s rendered 2026–27 Football alignment is the separate source for current placement. TAPPS lists Antonian College Preparatory H.S.-San Antonio in Football Division I, District 2, in its 2026–27 academic-year view. This alignment does not establish games, results or the next season.",
       "Antonian's public athletics calendar listed a varsity road contest at Concordia-Houston on September 25, 2026. The school event is a useful primary reference for the level and opponent. A single scheduled contest does not tell you the final score, district ranking or current lineup for either team.",
       "The school posted another dated varsity event against St. Thomas of Houston on October 23. The full school name matters because more than one program has St. Thomas in its label. Keep the event title and date together instead of using the school name alone to recover a game or final.",
-      "Start with Antonian athletics for the next varsity date, then corroborate current travel and spectator information on the corresponding school event. The school describes an on-campus football facility in its athletics overview, but not every event automatically uses the same site. A district or private association name is not a gate instruction. Use Antonian’s own varsity sports listing and keep TAPPS membership separate from any current football district not verified by final primary evidence. The host notice provides event-specific travel details."
+      "Start with Antonian athletics for the next varsity date, then corroborate current travel and spectator information on the corresponding school event. The school describes an on-campus football facility in its athletics overview, but not every event automatically uses the same site. A district or private association name is not a gate instruction. Use Antonian’s own varsity sports listing and use the official alignment for division and district, not attendance logistics. The host notice provides event-specific travel details."
     ],
     "faq": [
       {
@@ -287,6 +287,10 @@ export const BATCH044_AUTHORITY_SECOND_FIVE = {
       {
         "question": "Where can fans check the currently scheduled Apaches game?",
         "answer": "Start from Antonian's athletics page and open the new game-specific calendar notice."
+      },
+      {
+        "question": "What is the official 2026–27 TAPPS football placement for Antonian College Preparatory H.S.-San Antonio?",
+        "answer": "TAPPS lists Antonian College Preparatory H.S.-San Antonio in Football Division I, District 2, in its 2026–27 academic-year view. This alignment does not establish games, results or the next season."
       }
     ],
     "milestones": [
@@ -320,7 +324,8 @@ export const BATCH044_AUTHORITY_SECOND_FIVE = {
       "https://www.antonian.org/sys/calendar/event/page/4193562944cb476394ebc7c50a9a08c4%242b9cs7c9mta3nshka87gckfbmv/?end=10%2F23%2F2026+10%3A00+PM&provider=&start=10%2F23%2F2026+7%3A00+PM",
       "https://nces.ed.gov/surveys/pss/privateschoolsearch/school_detail.asp?HiGrade=-1&ID=01322242&IncGrade=-1&LoGrade=-1&NumOfStudentsRange=more&SchoolName=hs&SchoolPageNum=2&Search=1",
       "https://tapps.biz/2026-28-alignment-final/",
-      "https://tms.tapps.biz/embed-code/alignments/TVE9PQ%3D%3D?academicYear=3"
+      "https://tms.tapps.biz/embed-code/alignments/TVE9PQ%3D%3D?academicYear=3",
+      "https://tms.tapps.biz/embed-code/alignments/TVE9PQ==?academicYear=3"
     ],
     "association": "NON_UIL_UNVERIFIED",
     "classification": null,
@@ -336,9 +341,13 @@ export const BATCH044_AUTHORITY_SECOND_FIVE = {
     "verifiedFootballAssociation": {
       "name": "TAPPS",
       "source": "https://www.antonian.org/athletics",
-      "currentDivision": null,
-      "currentDistrict": null,
-      "whyPending": "Direct current final football alignment rows not accessible; 2025–26 league honor records remain historically scoped. Current active varsity confirmed by two 2026 school calendar events."
+      "currentDivision": "Division I",
+      "currentDistrict": "District 2",
+      "currentSeason": "2026–27",
+      "alignmentSource": "https://tms.tapps.biz/embed-code/alignments/TVE9PQ==?academicYear=3",
+      "finalAnnouncement": "https://tapps.biz/2026-28-alignment-final/",
+      "officialRowLabel": "Antonian College Preparatory H.S.-San Antonio",
+      "alignmentVerifiedAt": "2026-12-20"
     }
   },
   "san-antonio-brackenridge": {

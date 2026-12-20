@@ -14,6 +14,29 @@ export type VerifiedFootballSchoolIdentity = {
 // Verify identities classification-first (6A, then 5A through 1A); the original user-supplied seed list
 // must never control profile availability, public order, or enrichment priority.
 export const VERIFIED_FOOTBALL_SCHOOL_IDENTITIES: readonly VerifiedFootballSchoolIdentity[] = [
+  // Batch044: append only exact new school identities, preserving earlier evidence.
+  {"slug": "saint-jo", "mascot": "Panthers", "sourceUrl": "https://www.saintjoisd.net/85120_2", "sourceLabel": "Official school or district mascot evidence", "verifiedAt": "2026-12-17"},
+  {"slug": "salado", "mascot": "Eagles", "sourceUrl": "https://shs.saladoisd.org/departments/athletics/athletic-schedules", "sourceLabel": "Official school or district mascot evidence", "verifiedAt": "2026-12-17"},
+  {"slug": "san-angelo-grape-creek", "mascot": "Eagles", "sourceUrl": "https://www.grapecreekisd.net/apps/pages/Football", "sourceLabel": "Official school or district mascot evidence", "verifiedAt": "2026-12-17"},
+  {"slug": "san-angelo-lake-view", "mascot": "Chiefs", "sourceUrl": "https://lakeview.saisd.org/", "sourceLabel": "Official school or district mascot evidence", "verifiedAt": "2026-12-17"},
+  {"slug": "san-angelo-texas-leadership", "mascot": "Eagles", "sourceUrl": "https://www.tlca-sanangelo.com/campuses/high-school/military-family-support-sanangelohs", "sourceLabel": "Official school or district mascot evidence", "verifiedAt": "2026-12-17"},
+  {"slug": "san-antonio-alamo-heights", "mascot": "Mules", "sourceUrl": "https://www.ahisd.net/article/3099340", "sourceLabel": "Official school or district mascot evidence", "verifiedAt": "2026-12-17"},
+  {"slug": "san-antonio-antonian", "mascot": "Apaches", "sourceUrl": "https://www.antonian.org/athletics", "sourceLabel": "Official school or district mascot evidence", "verifiedAt": "2026-12-17"},
+  {"slug": "san-antonio-brackenridge", "mascot": "Eagles", "sourceUrl": "https://schools.saisd.net/article/3109472", "sourceLabel": "Official school or district mascot evidence", "verifiedAt": "2026-12-17"},
+  {"slug": "san-antonio-burbank", "mascot": "Bulldogs", "sourceUrl": "https://www.saisd.net/article/2202399", "sourceLabel": "Official school or district mascot evidence", "verifiedAt": "2026-12-17"},
+  {"slug": "san-antonio-central-catholic", "mascot": "Buttons", "sourceUrl": "https://www.cchs-satx.org/apps/pages/athletics_social_media", "sourceLabel": "Official school or district mascot evidence", "verifiedAt": "2026-12-17"},
+  {"slug": "san-antonio-christian", "mascot": "Lions", "sourceUrl": "https://www.sachristian.org/athletics/", "sourceLabel": "Official school or district mascot evidence", "verifiedAt": "2026-12-17"},
+  {"slug": "san-antonio-churchill", "mascot": "Chargers", "sourceUrl": "https://churchill.neisd.net/Discover-Our-Campus/About-Us/Our-Campus/", "sourceLabel": "Official school or district mascot evidence", "verifiedAt": "2026-12-17"},
+  {"slug": "san-antonio-cole", "mascot": "Cougars", "sourceUrl": "https://fan.hudl.com/usa/tx/san-antonio/organization/16225/cole-high-school", "sourceLabel": "Official school or district mascot evidence", "verifiedAt": "2026-12-17"},
+  {"slug": "san-antonio-e-central", "mascot": "Hornets", "sourceUrl": "https://www.ecisd.net/departments/marketing-communications/district-brand-guide", "sourceLabel": "Official school or district mascot evidence", "verifiedAt": "2026-12-17"},
+  {"slug": "san-antonio-edison", "mascot": "Golden Bears", "sourceUrl": "https://www.saisd.net/o/edison/article/2770482", "sourceLabel": "Official school or district mascot evidence", "verifiedAt": "2026-12-17"},
+  {"slug": "san-antonio-harlandale", "mascot": "Indians", "sourceUrl": "https://www.harlandale.net/o/hhs/page/about-the-school/", "sourceLabel": "Official school or district mascot evidence", "verifiedAt": "2026-12-17"},
+  {"slug": "san-antonio-highlands", "mascot": "Owls", "sourceUrl": "https://schools.saisd.net/upload/page/0026/Highlands%20Owl%20News-2-27-23.pdf#page=1", "sourceLabel": "Official school or district mascot evidence", "verifiedAt": "2026-12-17"},
+  {"slug": "san-antonio-holy-cross", "mascot": "Knights", "sourceUrl": "https://www.holycross-sa.org/vnews/display.v/ART/594c15be92b3b", "sourceLabel": "Official school or district mascot evidence", "verifiedAt": "2026-12-17"},
+  {"slug": "san-antonio-houston", "mascot": "Hurricanes", "sourceUrl": "https://www.saisd.net/article/2808046", "sourceLabel": "Official school or district mascot evidence", "verifiedAt": "2026-12-17"},
+  {"slug": "san-antonio-jefferson", "mascot": "Mustangs", "sourceUrl": "https://www.saisd.net/article/3143778", "sourceLabel": "Official school or district mascot evidence", "verifiedAt": "2026-12-17"},
+  {"slug": "san-antonio-kennedy", "mascot": "Rockets", "sourceUrl": "https://www.eisd.net/o/jfk/", "sourceLabel": "Official school or district mascot evidence", "verifiedAt": "2026-12-17"},
+  {"slug": "san-antonio-lanier", "mascot": "Voks", "sourceUrl": "https://schools.saisd.net/o/saisd/page/lanier-high-school-graduation-2026", "sourceLabel": "Official school or district mascot evidence", "verifiedAt": "2026-12-17"},
   // Batch035 adds only previously absent identities; existing sourced records remain unchanged.
   {"slug":"midland-greenwood","mascot":"Rangers","sourceUrl":"https://www.greenwood.esc18.net/","sourceLabel":"Official school, district, or UIL mascot evidence","verifiedAt":"2026-12-17"},
   {"slug":"midlothian-heritage","mascot":"Jaguars","sourceUrl":"https://www.midlothianisd.org/departments/fine-arts/band/heritage-hs-jaguar-band","sourceLabel":"Official school, district, or UIL mascot evidence","verifiedAt":"2026-12-17"},
