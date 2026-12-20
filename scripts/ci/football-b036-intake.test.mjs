@@ -2,9 +2,10 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
-import {B036_ASSIGNMENT,batch036PreAssignmentView,batch036LiveEvidenceScope,assertBatch036Worker,B035_PROTECTED_REGISTRY_BLOB} from './football-b036-intake.mjs';
+import {B036_ASSIGNMENT,batch036PreAssignmentView,batch036LiveEvidenceScope,assertBatch036Worker,B035_PROTECTED_REGISTRY_BLOB,batch036PreGraduationView,certifiedBatch036,B036_CERTIFIED_STATE} from './football-b036-intake.mjs';
 import {certifiedBatch035,batch035LiveEvidenceScope} from './football-b035-intake.mjs';
-const reg=JSON.parse(readFileSync(new URL('../../docs/football-authority/REGISTRY.json',import.meta.url),'utf8'));
+const actual=JSON.parse(readFileSync(new URL('../../docs/football-authority/REGISTRY.json',import.meta.url),'utf8'));
+const reg=batch036PreGraduationView(actual);
 const prior=batch036PreAssignmentView(reg);
 const blob=r=>{const b=Buffer.from(JSON.stringify(r,null,2)+'\n');return createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex');};
 test('exact pending assignment preserves prior immutable B035 and B034 hold',()=>{
@@ -33,4 +34,13 @@ for(const [label,mutate] of [
 ])test('reject '+label,()=>{const bad=structuredClone(reg);mutate(bad);assert.equal(batch036PreAssignmentView(bad),bad);assert.throws(()=>batch036LiveEvidenceScope(bad));});
 test('only exact Worker ID is accepted',()=>{
  const x='5237f3a2-d01a-401f-a899-31a8972d84cd';assert.doesNotThrow(()=>assertBatch036Worker(x,x));assert.throws(()=>assertBatch036Worker('same','same'));assert.throws(()=>assertBatch036Worker(x,''));
+});
+
+if(actual.batch.state===B036_CERTIFIED_STATE)test('exact immutable B036 closure and historical-proof negative controls',()=>{
+ assert.ok(certifiedBatch036(actual));assert.notEqual(reg,actual);assert.equal(batch036LiveEvidenceScope(actual),false);
+ assert.deepEqual(batch036PreAssignmentView(actual),prior);assert.equal(actual.counts.VERIFIED,879);assert.equal(actual.counts.NOT_REVIEWED,413);
+ assert.deepEqual(actual.schoolRecords.find(x=>x.slug==='mesquite-ptaa'),prior.schoolRecords.find(x=>x.slug==='mesquite-ptaa'));
+ for(const mutate of [r=>r.batch.technicalAcceptance.artifactId++,r=>r.counts.VERIFIED++,r=>r.completedBatches.pop(),r=>r.completedBatches[34].technicalAcceptance.worker='wrong',r=>r.schoolRecords.find(x=>x.slug==='mesquite-ptaa').status='VERIFIED',r=>r.schoolRecords.find(x=>x.slug==='mount-pleasant').actualProductionVerified=false,r=>r.schoolRecords.find(x=>x.slug==='mount-pleasant').editorialHumanSignoff=true,r=>r.schoolRecords.find(x=>x.slug==='mount-pleasant').productionWorkerVersion='wrong',r=>r.schoolRecords.push(r.schoolRecords[0])]){
+  const bad=structuredClone(actual);mutate(bad);assert.equal(certifiedBatch036(bad),false);assert.equal(batch036PreGraduationView(bad),bad);assert.throws(()=>batch036LiveEvidenceScope(bad));
+ }
 });

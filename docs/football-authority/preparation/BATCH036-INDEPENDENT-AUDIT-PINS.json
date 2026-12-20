@@ -1,0 +1,215 @@
+{
+  "batch": 36,
+  "sourceSha": "940569f820b854bdcb95e1ffcf307ff1156d50eb",
+  "pendingRegistryBlob": "ad2ed4b572675f515a3c0ebf6641aa0d59cae22c",
+  "runnerBlob": "5665fb53543b04daa49e5a6823eb65c7dbf23b54",
+  "workflowBlob": "e80243cb3f62d06621b41a1fefe765dfe11f8949",
+  "sl": [
+    "mount-pleasant",
+    "mount-vernon",
+    "muenster",
+    "muleshoe",
+    "mullin",
+    "munday",
+    "nacogdoches",
+    "natalia",
+    "navasota",
+    "nazareth",
+    "nederland",
+    "needville",
+    "nevada-community",
+    "new-boston",
+    "new-braunfels",
+    "new-braunfels-christian",
+    "new-braunfels-long-creek",
+    "new-caney",
+    "new-caney-porter",
+    "new-caney-west-fork",
+    "new-deal",
+    "new-home",
+    "new-london-west-rusk",
+    "new-waverly",
+    "newcastle"
+  ],
+  "county": {
+    "mount-pleasant": "titus",
+    "mount-vernon": "franklin",
+    "muenster": "cooke",
+    "muleshoe": "bailey",
+    "mullin": "mills",
+    "munday": "knox",
+    "nacogdoches": "nacogdoches",
+    "natalia": "medina",
+    "navasota": "grimes",
+    "nazareth": "castro",
+    "nederland": "jefferson",
+    "needville": "fort-bend",
+    "nevada-community": "collin",
+    "new-boston": "bowie",
+    "new-braunfels": "comal",
+    "new-braunfels-christian": "comal",
+    "new-braunfels-long-creek": "guadalupe",
+    "new-caney": "montgomery",
+    "new-caney-porter": "montgomery",
+    "new-caney-west-fork": "montgomery",
+    "new-deal": "lubbock",
+    "new-home": "lynn",
+    "new-london-west-rusk": "rusk",
+    "new-waverly": "walker",
+    "newcastle": "young"
+  },
+  "ids": {
+    "mount-pleasant": {
+      "mascot": "Tigers",
+      "sourceUrl": "https://www.mpisd.net/mphs/",
+      "verifiedAt": "2026-09-19"
+    },
+    "mount-vernon": {
+      "mascot": "Tigers",
+      "sourceUrl": "https://www.mtvernonisd.net/event_view?calIDref=mtvernonisd.net_icsqmq32jmehf4emc063ta3b2g%40group.calendar.google.com&eventDate=2026-10-16&event_id=6hn1asdj91rcjbso8bf2edoio3&feed_type=google",
+      "verifiedAt": "2026-12-17"
+    },
+    "muenster": {
+      "mascot": "Hornets",
+      "sourceUrl": "https://www.muensterisd.net/departments/athletics/hornet-football",
+      "verifiedAt": "2026-12-17"
+    },
+    "muleshoe": {
+      "mascot": "Mules",
+      "sourceUrl": "https://www.muleshoeisd.net/live_feeds/12742167",
+      "verifiedAt": "2026-12-17"
+    },
+    "mullin": {
+      "mascot": "Bulldogs",
+      "sourceUrl": "https://www.mullinisd.net/",
+      "verifiedAt": "2026-12-17"
+    },
+    "munday": {
+      "mascot": "Moguls",
+      "sourceUrl": "https://www.mundaycisd.net/",
+      "verifiedAt": "2026-12-17"
+    },
+    "nacogdoches": {
+      "mascot": "Dragons",
+      "sourceUrl": "https://www.nacisd.org/o/nhs/article/3122245",
+      "verifiedAt": "2026-12-17"
+    },
+    "natalia": {
+      "mascot": "Mustangs",
+      "sourceUrl": "https://www.nataliaisd.net/newsandannouncements",
+      "verifiedAt": "2026-12-17"
+    },
+    "navasota": {
+      "mascot": "Rattlers",
+      "sourceUrl": "https://www.navasotaisd.org/apps/pages/index.jsp?pREC_ID=263644&type=d&uREC_ID=136095",
+      "verifiedAt": "2026-12-17"
+    },
+    "nazareth": {
+      "mascot": "Swifts",
+      "sourceUrl": "https://www.nazarethisd.net/old-homepage/nazareth-high-school-and-junior-high/high-school-and-junior-high",
+      "verifiedAt": "2026-12-17"
+    },
+    "nederland": {
+      "mascot": "Bulldogs",
+      "sourceUrl": "https://nhs.nederlandisd.org/campus-departments/athletic-dept/nhs-football",
+      "verifiedAt": "2026-12-17"
+    },
+    "needville": {
+      "mascot": "Blue Jays",
+      "sourceUrl": "https://www.needvilleisd.com/o/needville-high-school/",
+      "verifiedAt": "2026-12-17"
+    },
+    "nevada-community": {
+      "mascot": "Braves",
+      "sourceUrl": "https://www.communityisd.org/about-us/district-news/2026-football-schedule-available-now",
+      "verifiedAt": "2026-12-17"
+    },
+    "new-boston": {
+      "mascot": "Lions",
+      "sourceUrl": "https://www.nbschools.net/168288_3",
+      "verifiedAt": "2026-12-17"
+    },
+    "new-braunfels": {
+      "mascot": "Unicorns",
+      "sourceUrl": "https://nbisd.org/news/2026-unicorn-gameday-info/",
+      "verifiedAt": "2026-12-17"
+    },
+    "new-braunfels-christian": {
+      "mascot": "Wildcats",
+      "sourceUrl": "https://www.nbcatx.org/page/athletics-overview/",
+      "verifiedAt": "2026-12-17"
+    },
+    "new-braunfels-long-creek": {
+      "mascot": "Dragons",
+      "sourceUrl": "https://nbisd.org/news/2026-dragon-gameday-info/",
+      "verifiedAt": "2026-12-17"
+    },
+    "new-caney": {
+      "mascot": "Eagles",
+      "sourceUrl": "https://nchs.newcaneyisd.org/",
+      "verifiedAt": "2026-12-17"
+    },
+    "new-caney-porter": {
+      "mascot": "Spartans",
+      "sourceUrl": "https://phs.newcaneyisd.org/our-school/about-phs",
+      "verifiedAt": "2026-12-17"
+    },
+    "new-caney-west-fork": {
+      "mascot": "Gators",
+      "sourceUrl": "https://wfhs.newcaneyisd.org/athletics/boys-athletics",
+      "verifiedAt": "2026-12-17"
+    },
+    "new-deal": {
+      "mascot": "Lions",
+      "sourceUrl": "https://www.ndisd.net/apps/events/2026/11/19/62104009/?id=0",
+      "verifiedAt": "2026-12-17"
+    },
+    "new-home": {
+      "mascot": "Leopards",
+      "sourceUrl": "https://www.newhomeisd.org/current/FootballSchedules.pdf#page=1",
+      "verifiedAt": "2026-12-17"
+    },
+    "new-london-west-rusk": {
+      "mascot": "Raiders",
+      "sourceUrl": "https://www.westruskisd.org/about-us",
+      "verifiedAt": "2026-12-17"
+    },
+    "new-waverly": {
+      "mascot": "Bulldogs",
+      "sourceUrl": "https://www.new-waverly.k12.tx.us/",
+      "verifiedAt": "2026-12-17"
+    },
+    "newcastle": {
+      "mascot": "Bobcats",
+      "sourceUrl": "https://files.smartsites.parentsquare.com/10817/newcastle_isd_parent_student_school_compact_2026-2027_final_1docx_-_google_docs.pdf",
+      "verifiedAt": "2026-12-17"
+    }
+  },
+  "ready": [
+    "mount-pleasant",
+    "mount-vernon",
+    "muenster",
+    "muleshoe",
+    "nacogdoches",
+    "navasota",
+    "nederland",
+    "needville",
+    "nevada-community",
+    "new-braunfels",
+    "new-caney",
+    "new-caney-porter",
+    "new-home",
+    "new-london-west-rusk"
+  ],
+  "blob": "23b64dbdc2787f597a9a8bf3d0a15354f66081a7",
+  "deployRun": 50663665756,
+  "deployAttempt": 1,
+  "ledgerId": 8709607769,
+  "workerVersion": "a6b4c446-65f2-494b-a2c9-3ae28810c2fa",
+  "chromeRun": 50665739765,
+  "chromeAttempt": 1,
+  "chromeJobId": 156338377510,
+  "artifactId": 17382665988,
+  "chromeArtifactBytes": 72517585,
+  "artifactSha256": "e81084f77af0b4af7ff6faa2d9c273c809e69a30e5f47f797dba5884db1dfcd1"
+}

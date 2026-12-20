@@ -34,6 +34,82 @@ jobs:
             node scripts/ci/verify-football-b036-production.mjs --check-bootstrap
           fi
 
+  independent-graduation:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ github.token }}
+      BASE_SHA: ${{ github.event.pull_request.base.sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Require exact protected graduation transition
+        id: graduation
+        run: |
+          set -euo pipefail
+          if [ "$(jq -r .batch.state docs/football-authority/REGISTRY.json)" != VERIFIED_BATCH_036_COMPLETE ]; then exit 0; fi
+          base_blob=$(gh api "repos/$GITHUB_REPOSITORY/contents/docs/football-authority/REGISTRY.json?ref=$BASE_SHA" --jq .sha)
+          head_blob=$(git hash-object docs/football-authority/REGISTRY.json)
+          if [ "$head_blob" = "$base_blob" ]; then exit 0; fi
+          test "$base_blob" = ad2ed4b572675f515a3c0ebf6641aa0d59cae22c
+          node --input-type=module -e "import fs from 'node:fs';import assert from 'node:assert/strict';import {certifiedBatch036,B036_CERTIFIED_BLOB} from './scripts/ci/football-b036-intake.mjs';assert.equal(process.argv[1],B036_CERTIFIED_BLOB);const r=JSON.parse(fs.readFileSync('docs/football-authority/REGISTRY.json','utf8'));assert.ok(certifiedBatch036(r));" "$head_blob"
+          echo 'run=true' >> "$GITHUB_OUTPUT"
+      - name: Fetch independent signed GitHub metadata and original ZIP
+        if: steps.graduation.outputs.run == 'true'
+        run: |
+          set -euo pipefail
+          pins=docs/football-authority/preparation/BATCH036-INDEPENDENT-AUDIT-PINS.json
+          source=$(jq -er .sourceSha "$pins")
+          deploy=$(jq -er '.deployRun|tostring' "$pins")
+          chrome=$(jq -er '.chromeRun|tostring' "$pins")
+          attempt=$(jq -er '.chromeAttempt|tostring' "$pins")
+          ledger=$(jq -er '.ledgerId|tostring' "$pins")
+          artifact=$(jq -er '.artifactId|tostring' "$pins")
+          [[ "$source" =~ ^[a-f0-9]{40}$ ]]
+          for id in "$deploy" "$chrome" "$attempt" "$ledger" "$artifact"; do [[ "$id" =~ ^[1-9][0-9]*$ ]]; done
+          repo="$GITHUB_REPOSITORY"
+          gh api "repos/$repo/commits/$source" | jq '{sha}' > /tmp/b036-source.json
+          gh api "repos/$repo/contents/docs/football-authority/REGISTRY.json?ref=$source" | jq '{sha}' > /tmp/b036-registry.json
+          gh api "repos/$repo/contents/scripts/ci/verify-football-b036-production.mjs?ref=$source" | jq '{sha}' > /tmp/b036-runner.json
+          gh api "repos/$repo/contents/.github/workflows/verify-football-b036-production.yml?ref=$source" | jq '{sha}' > /tmp/b036-workflow.json
+          gh api "repos/$repo/contents/src/data/high-school-football/google-index-eligibility.generated.json?ref=$source" | jq '{sha}' > /tmp/b036-manifest.json
+          gh api "repos/$repo/actions/runs/$deploy" > /tmp/b036-deploy.json
+          gh api "repos/$repo/actions/runs/$chrome" > /tmp/b036-chrome.json
+          gh api "repos/$repo/actions/runs/$chrome/attempts/$attempt/jobs" > /tmp/b036-jobs.json
+          gh api "repos/$repo/deployments/$ledger" > /tmp/b036-ledger.json
+          gh api "repos/$repo/deployments/$ledger/statuses?per_page=1" > /tmp/b036-ledger-statuses.json
+          gh api "repos/$repo/actions/artifacts/$artifact" > /tmp/b036-artifact.json
+          jq -n --slurpfile source /tmp/b036-source.json --slurpfile registry /tmp/b036-registry.json --slurpfile runner /tmp/b036-runner.json --slurpfile workflow /tmp/b036-workflow.json --slurpfile manifest /tmp/b036-manifest.json --slurpfile deploy /tmp/b036-deploy.json --slurpfile chrome /tmp/b036-chrome.json --slurpfile jobs /tmp/b036-jobs.json --slurpfile ledger /tmp/b036-ledger.json --slurpfile statuses /tmp/b036-ledger-statuses.json --slurpfile artifact /tmp/b036-artifact.json '{sourceCommit:$source[0],sourceFiles:{"docs/football-authority/REGISTRY.json":$registry[0],"scripts/ci/verify-football-b036-production.mjs":$runner[0],".github/workflows/verify-football-b036-production.yml":$workflow[0],"src/data/high-school-football/google-index-eligibility.generated.json":$manifest[0]},deployRun:$deploy[0],chromeRun:$chrome[0],chromeJobs:$jobs[0],ledger:$ledger[0],ledgerStatuses:$statuses[0],artifact:$artifact[0]}' > /tmp/b036-metadata.json
+          curl --fail --silent --show-error --location --header "Authorization: Bearer $GH_TOKEN" --header 'Accept: application/vnd.github+json' "https://api.github.com/repos/$repo/actions/artifacts/$artifact/zip" --output /tmp/b036-original.zip
+      - name: Re-audit exact original ZIP, decoded PNGs, and signed source metadata
+        if: steps.graduation.outputs.run == 'true'
+        run: |
+          set -euo pipefail
+          python -m pip install --disable-pip-version-check Pillow==11.3.0
+          python scripts/ci/audit-football-b036-original-zip-offline.py /tmp/b036-original.zip docs/football-authority/preparation/BATCH036-INDEPENDENT-AUDIT-PINS.json /tmp/b036-metadata.json | tee b036-independent-hosted.json
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const p=JSON.parse(fs.readFileSync('docs/football-authority/preparation/BATCH036-INDEPENDENT-AUDIT-PINS.json'));
+          const r=JSON.parse(fs.readFileSync('docs/football-authority/REGISTRY.json'));
+          const a=JSON.parse(fs.readFileSync('b036-independent-hosted.json'));
+          const t=r.batch.technicalAcceptance;
+          assert.deepEqual([t.sourceCommit,t.deploymentRunId,t.deploymentRunAttempt,t.ledgerId,t.worker,t.chromeRunId,t.chromeRunAttempt,t.chromeJobId,t.artifactId,t.artifactBytes,t.artifactSha256,t.manifestGitBlob],[p.sourceSha,p.deployRun,p.deployAttempt,p.ledgerId,p.workerVersion,p.chromeRun,p.chromeAttempt,p.chromeJobId,p.artifactId,p.chromeArtifactBytes,p.artifactSha256,p.blob]);
+          assert.deepEqual([a.auditPass,a.signedMetadataPass,a.technicalOnly,a.viewports,a.identities,a.countyCases,a.googlePolicyCases,a.decodedUnique,a.eligible,a.staged,a.negativeControls.length],[true,true,true,75,25,25,25,75,14,11,24]);
+          NODE
+      - uses: actions/upload-artifact@v4
+        if: steps.graduation.outputs.run == 'true'
+        with:
+          name: football-b036-independent-original-zip-audit
+          path: b036-independent-hosted.json
+          if-no-files-found: error
+
   chrome:
     if: ${{ github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.head_repository.full_name == github.repository }}
     concurrency:
