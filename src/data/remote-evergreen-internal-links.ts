@@ -57,6 +57,7 @@ const historyLinks: Record<string, ArticleInternalLink[]> = {
     iconsHub,
   ],
   "juan-seguin-tejano-texas-revolution": [
+    { href: "/county/guadalupe", label: "Visit Seguin in Guadalupe County", description: "Trace Walnut Springs, the town’s renaming for Seguín, and downtown landmarks in today’s county seat." },
     { href: "/article/sam-houston-texas-life-legacy", label: "Sam Houston and the Texas Revolution", description: "Connect Seguín's service with the larger revolutionary command and political story." },
     { href: "/article/stephen-f-austin-father-of-texas", label: "Stephen F. Austin and Mexican Texas", description: "Understand the settlement and political tensions that preceded the revolution." },
     { href: "/destination/the-alamo", label: "The Alamo historic-site guide", description: "Connect Seguín's wartime experience to San Antonio and the Alamo campaign." },
