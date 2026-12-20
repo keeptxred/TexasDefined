@@ -39,3 +39,33 @@ for(const [label,row] of [
  ['concatenated one-cell row',mk([exact.join('')])],
 ])test('Allen score control rejects '+label,()=>assert.throws(()=>assertAllenPermianFinal(readAllenScoreCells([row])),{code:'ERR_ASSERTION'}));
 test('duplicate Permian rows cannot satisfy the score control',()=>assert.throws(()=>assertAllenPermianFinal(readAllenScoreCells([mk(),mk()])),/exactly one/));
+
+import {B035_EXPECTED_TITLES,batch035ExpectedFromAuthored,assertBatch035SearchTitle} from './football-b035-title-control.mjs';
+import {getBatch035FootballEditorial} from '../../src/data/high-school-football/program-editorial-b035.ts';
+test('literal publication title expectations match every exact school and both budget modes',()=>{
+ assert.deepEqual(Object.keys(B035_EXPECTED_TITLES),active.batch.slugs);
+ for(const slug of active.batch.slugs){
+   const expected=B035_EXPECTED_TITLES[slug],authored=getBatch035FootballEditorial(slug).seo.title;
+   assert.equal(batch035ExpectedFromAuthored(authored),expected,slug);
+   assert.doesNotThrow(()=>assertBatch035SearchTitle(expected,expected));
+ }
+ assert.equal(Object.values(B035_EXPECTED_TITLES).filter(x=>x.endsWith(' | Texas Defined')).length,16);
+});
+test('52 chars are branded, 53 and 68 stay complete, 69 and embedded branding fail',()=>{
+ const at=n=>'F'.repeat(n);
+ assert.equal(batch035ExpectedFromAuthored(at(52)),at(52)+' | Texas Defined');
+ assert.equal(batch035ExpectedFromAuthored(at(53)),at(53));
+ assert.equal(batch035ExpectedFromAuthored(at(68)),at(68));
+ for(const invalid of [at(69),'Generic | Texas Defined','','   North Football'])assert.throws(()=>batch035ExpectedFromAuthored(invalid));
+});
+test('short titles require the correct brand and complete long titles reject forced or duplicate branding',()=>{
+ const short=B035_EXPECTED_TITLES['midland-lee'],long=B035_EXPECTED_TITLES['monte-alto'];
+ for(const [actual,expected] of [
+  [short.replace('Texas Defined','Other Brand'),short],
+  [short+' | Texas Defined',short],
+  [short.replace(' | Texas Defined',''),short],
+  [long+' | Texas Defined',long],
+  [long.slice(0,-6),long],
+  ['Generic Football Profile',long]
+ ])assert.throws(()=>assertBatch035SearchTitle(actual,expected));
+});
