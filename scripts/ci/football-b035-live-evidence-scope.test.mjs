@@ -18,3 +18,24 @@ test('wrong, empty, or missing Worker is never accepted',()=>{
  for(const x of [null,'','00000000-0000-0000-0000-000000000000'])assert.throws(()=>assertBatch035Worker(x,a),/mismatch/);
  assert.throws(()=>assertBatch035Worker('same','same'),/mismatch/);
 });
+
+import {readAllenScoreCells,assertAllenPermianFinal} from './football-b035-allen-score-control.mjs';
+const exact=['Nov 27, 2026','Odessa Permian','Neutral','W 59–21'];
+const mk=(cells=exact,date='2026-11-27')=>({cells:cells.map((textContent,i)=>({
+ textContent,querySelector:selector=>i===0&&selector==='time'?{getAttribute:name=>name==='datetime'?date:null}:null
+}))});
+test('real cell boundaries preserve the exact official result despite concatenated row text',()=>{
+ const row=mk();
+ assert.equal(row.cells.map(x=>x.textContent).join(''),'Nov 27, 2026Odessa PermianNeutralW 59–21');
+ assert.doesNotThrow(()=>assertAllenPermianFinal(readAllenScoreCells([mk(['Dec 4, 2026','Other school','Home','W 10–0'],'2026-12-04'),row])));
+});
+for(const [label,row] of [
+ ['wrong display date',mk(['Nov 28, 2026',...exact.slice(1)])],
+ ['wrong semantic date',mk(exact,'2026-11-28')],
+ ['wrong opponent',mk([exact[0],'Odessa High',...exact.slice(2)])],
+ ['wrong site',mk([exact[0],exact[1],'Home',exact[3]])],
+ ['wrong score',mk([...exact.slice(0,3),'W 59–12'])],
+ ['wrong outcome',mk([...exact.slice(0,3),'L 59–21'])],
+ ['concatenated one-cell row',mk([exact.join('')])],
+])test('Allen score control rejects '+label,()=>assert.throws(()=>assertAllenPermianFinal(readAllenScoreCells([row])),{code:'ERR_ASSERTION'}));
+test('duplicate Permian rows cannot satisfy the score control',()=>assert.throws(()=>assertAllenPermianFinal(readAllenScoreCells([mk(),mk()])),/exactly one/));

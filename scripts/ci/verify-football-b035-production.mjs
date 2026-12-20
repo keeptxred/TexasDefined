@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Batch035: real production Chrome, fail-closed on every assigned school and viewport.
 import assert from 'node:assert/strict';
+import {readAllenScoreCells,assertAllenPermianFinal} from './football-b035-allen-score-control.mjs';
 import { getBatch035FootballEditorial } from '../../src/data/high-school-football/program-editorial-b035.ts';
 import { BATCH035_RUNTIME } from '../../src/data/high-school-football/batch035-county-edges.ts';
 
@@ -107,9 +108,8 @@ try{
     const response=await control.goto(root+'/texas-high-school-football-teams/allen',{waitUntil:'domcontentloaded',timeout:45000});
     assert.equal(response?.status(),200,'Allen score control HTTP');
     assertBatch035Worker(await response.headerValue('x-texasdefined-worker-version'),worker);
-    const rows=(await control.locator('#football-current-season tr').allTextContents()).filter(t=>/Odessa Permian/i.test(t));
-    assert.equal(rows.length,1,'Allen exactly one Permian fixture row');
-    assert.match(rows[0],/\bW\s+59\s*[-–]\s*21\b/,'Allen exact reviewed 59–21 final');
+    const rows=await control.locator('#football-current-season tbody tr').evaluateAll(readAllenScoreCells);
+    assertAllenPermianFinal(rows);
     report.allenScoreControl.push({origin:root,slug:'allen',opponent:'Odessa Permian',score:'W 59-21',workerVersion:worker});
    }finally{await control.close();}
  }
