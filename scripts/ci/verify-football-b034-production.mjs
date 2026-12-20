@@ -80,8 +80,8 @@ preflight('eligibility manifest of the pinned source',()=>{
  assert.ok(!googleReady.has(B034_HOLD),'held campus may not become Google-eligible');
  report.manifestPolicy={eligible,staged};
 });
-const parsed=report.schoolSlugs.map(slug=>({slug,county:BATCH034_PUBLICATION[slug].county}));
-preflight('exactly 24 uniquely named campus counties',()=>{assert.equal(parsed.length,24);assert.equal(new Set(parsed.map(x=>x.slug)).size,24);assert.deepEqual(parsed.map(x=>x.slug),report.schoolSlugs);});
+const parsed=BATCH034_CAMPUS_EVIDENCE;
+preflight('exactly 24 uniquely named campus counties',()=>{assert.equal(parsed.length,24);assert.equal(new Set(parsed.map(x=>x.slug)).size,24);assert.deepEqual(parsed.map(x=>x.slug),report.schoolSlugs);assert.ok(parsed.every(({county})=>/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(county)),'every campus county must use its canonical route slug');});
 const countyBySlug=new Map(parsed.map(({slug,county})=>[slug,county]));
 const editorialBySlug=Object.fromEntries(report.schoolSlugs.map(slug=>[slug,getBatch034FootballEditorial(slug)]));
 assert.deepEqual(Object.keys(editorialBySlug),report.schoolSlugs);
