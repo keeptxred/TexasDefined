@@ -80,8 +80,8 @@ preflight('eligibility manifest of the pinned source',()=>{
  assert.ok(!googleReady.has(B034_HOLD),'held campus may not become Google-eligible');
  report.manifestPolicy={eligible,staged};
 });
-const parsed=report.schoolSlugs.map(slug=>({slug,county:BATCH034_PUBLICATION[slug].county}));
-preflight('exactly 24 uniquely named campus counties',()=>{assert.equal(parsed.length,24);assert.equal(new Set(parsed.map(x=>x.slug)).size,24);assert.deepEqual(parsed.map(x=>x.slug),report.schoolSlugs);});
+const parsed=BATCH034_CAMPUS_EVIDENCE;
+preflight('exactly 24 uniquely named campus counties',()=>{assert.equal(parsed.length,24);assert.equal(new Set(parsed.map(x=>x.slug)).size,24);assert.deepEqual(parsed.map(x=>x.slug),report.schoolSlugs);assert.ok(parsed.every(({county})=>/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(county)),'every campus county must use its canonical route slug');});
 const countyBySlug=new Map(parsed.map(({slug,county})=>[slug,county]));
 const editorialBySlug=Object.fromEntries(report.schoolSlugs.map(slug=>[slug,getBatch034FootballEditorial(slug)]));
 assert.deepEqual(Object.keys(editorialBySlug),report.schoolSlugs);
@@ -121,7 +121,9 @@ try{
     return p;
    };
    let page=await newSchoolPage();
+   let phase='school-navigation';
    try{
+    phase='school-navigation';
     let response;
     for(let attempt=1;attempt<=2;attempt++){
      try{
@@ -135,9 +137,13 @@ try{
       page=await newSchoolPage();
      }
     }
+    phase='school-http';
     assert.equal(response?.status(),200,'school HTTP '+slug);
+    phase='school-worker';
     assert.equal(await response.headerValue('x-texasdefined-worker-version'),worker,'mixed Worker '+slug);
+    phase='primary-heading-visibility';
     await page.locator('main h1').first().waitFor({state:'visible',timeout:20000});
+    phase='dom-snapshot';
     const data=await page.evaluate(()=>({h1:[...document.querySelectorAll('main h1')].map(n=>n.textContent),title:document.title,
       canonical:document.querySelector('link[rel=canonical]')?.href,robots:document.querySelector('meta[name=robots]')?.content||'',
       googlebot:document.querySelector('meta[name=googlebot]')?.content||'',
@@ -145,26 +151,34 @@ try{
       scroll:document.documentElement.scrollWidth,
       brokenImages:[...document.images].filter(i=>i.getBoundingClientRect().width&&i.complete&&!i.naturalWidth).length,
       schema:[...document.querySelectorAll('script[type="application/ld+json"]')].map(n=>n.textContent).join('') }));
+    phase='canonical';
     assert.equal(data.canonical,origin+path,'canonical '+slug);
     // Delivery policy and sitemap consistency ARE checked below, but search
     // engine indexing itself is never inferred from a Chrome response.
+    phase='search-delivery';
     const indexableForGoogle=googleReady.has(slug);
     assert.ok(!/\bnoindex\b/i.test(data.robots),'generic noindex would also hide from Bing: '+slug);
     assert.equal(/\bnoindex\b/i.test(data.googlebot),!indexableForGoogle,'Googlebot staging drift: '+slug);
     const xRobots=(await response.headerValue('x-robots-tag'))||'';
     assert.ok(!/\bnoindex\b/i.test(xRobots) || (/googlebot:\s*noindex/i.test(xRobots) && !indexableForGoogle),'generic X-Robots-Tag noindex: '+slug);
     if (width===1366) report.googleDeliveryChecks.push({slug,indexableForGoogle,googlebot:data.googlebot,robots:data.robots,xRobots});
+    phase='heading-count';
     assert.equal(data.h1.length,1,'H1 '+slug);
     assert.ok(/football/i.test(data.h1[0]||''),'football H1 '+slug);
     assert.ok(/football/i.test(data.title),'title '+slug+': '+data.title);
+    phase='search-title';
     const expectedTitle=editorialBySlug[slug].seo.title+' | Texas Defined';
     assert.equal(data.title,expectedTitle,'exact single-branded program title '+slug);
+    phase='social-title';
     assert.equal(await page.locator('meta[property="og:title"]').getAttribute('content'),expectedTitle);
     assert.equal(await page.locator('meta[name="twitter:title"]').getAttribute('content'),expectedTitle);
+    phase='mascot-identity';
     const identity=getVerifiedFootballSchoolIdentity(slug);
     assert.ok(identity,'current canonical mascot '+slug);
     assert.ok(data.h1[0].trim().endsWith(' '+identity.mascot+' Football'),'H1 exact mascot '+slug);
+    phase='mascot-source-link';
     assert.ok(data.links.includes(identity.sourceUrl),'visible official mascot source link '+slug);
+    phase='sports-team-schema';
     const schemaScripts=await page.locator('script[type="application/ld+json"]').allTextContents();
     const teamNodes=schemaScripts.flatMap(raw=>{
       try { const value=JSON.parse(raw); return (value?.['@graph']??[value]); }
@@ -173,21 +187,30 @@ try{
     assert.equal(teamNodes.length,1,'exact SportsTeam node '+slug);
     assert.ok(teamNodes[0].name.endsWith(' '+identity.mascot),'SportsTeam exact mascot '+slug);
     report.identityChecks.push({slug,width,heading:data.h1[0].trim(),teamName:teamNodes[0].name,visibleOfficialSourceUrl:data.links.find(link=>link===identity.sourceUrl),mascot:identity.mascot,verifiedAt:identity.verifiedAt,pass:true});
+    phase='faq-schema';
     assert.ok(data.schema.includes('FAQPage'),'FAQPage '+slug);
+    phase='layout-overflow';
     assert.ok(data.scroll<=width+8,'horizontal overflow '+slug+' '+width+' actual '+data.scroll);
+    phase='visible-image-decode';
     assert.equal(data.brokenImages,0,'broken image '+slug);
+    phase='script-or-asset-integrity';
     assert.deepEqual(errors,[],'browser errors '+slug);
+    phase='authored-overview';
     const authored=editorialBySlug[slug];
     const visible=await page.locator('main').innerText();
     const normalize=text=>text.replace(/\s+/g,' ').trim();
     for (const paragraph of authored.overview) assert.ok(normalize(visible).includes(normalize(paragraph)),'school-specific authored overview missing '+slug);
+    phase='authored-milestones';
     for (const milestone of authored.milestones) assert.ok(normalize(visible).includes(normalize(milestone.title)),'school-specific timeline missing '+slug);
+    phase='authored-faq';
     for (const item of authored.faq) assert.ok(normalize(visible).includes(normalize(item.question)),'school-specific FAQ missing '+slug);
+    phase='campus-county-link';
     const expectedCounty=countyBySlug.get(slug);
     const county='/county/'+expectedCounty;
     // School pages can legitimately link to several counties. Require the
     // verified campus county, not whichever county anchor happens to come first.
     assert.ok(data.links.includes(county) || data.links.includes(county+'/'),'missing school-to-campus-county link '+slug+' '+county);
+    phase='viewport-screenshot';
     const screenshotPath='artifacts/b034-chrome-screenshots/'+slug+'-'+width+'.png';
     await page.screenshot({path:screenshotPath,fullPage:true,timeout:30000});
     report.screenshots.push({slug,width,path:screenshotPath});
@@ -202,13 +225,18 @@ try{
      for(let attempt=1;attempt<=2&&!countyAccepted;attempt++){
       const countyPage=await context.newPage();
       try{
+       phase='county-navigation';
        const countyResponse=await countyPage.goto(origin+county,{waitUntil:'domcontentloaded',timeout:45000});
+       phase='county-http';
        assert.equal(countyResponse?.status(),200,'county HTTP '+county);
+       phase='county-worker';
        assert.equal(await countyResponse.headerValue('x-texasdefined-worker-version'),worker,'mixed county Worker '+county);
+       phase='county-hydration';
        await countyPage.waitForFunction(
          () => document.documentElement.dataset.tdFootballCountyHydrated === '1',
          null, {timeout:40000}
        );
+       phase='county-reciprocal';
        const reciprocalLink=countyPage.locator('main a[href="'+path+'"]');
        await reciprocalLink.first().waitFor({state:'visible',timeout:20000});
        assert.ok(await reciprocalLink.count()>0,'county reciprocal missing '+slug+' '+county);
@@ -223,11 +251,21 @@ try{
      }
      assert.ok(countyAccepted,'county verification not accepted '+slug);
     }
-   }catch(e){report.failures.push({slug,width,error:String(e.message||e).slice(0,400)});}
+   }catch(e){
+    const error=e?.name==='TimeoutError'?'timeout':e?.code==='ERR_ASSERTION'?'assertion':'runtime';
+    report.failures.push({slug,width,phase,error});
+   }
    finally{await context.close();}
   }
  }
 }finally{await browser.close();save();}
+if(report.failures.length){
+ const keys=new Map();
+ for(const {phase,error} of report.failures){const key=phase+':'+error;keys.set(key,(keys.get(key)??0)+1);}
+ console.error('Batch034 browser failures by stage: '+JSON.stringify(Object.fromEntries(keys)));
+ for(const {slug,width,phase,error} of report.failures.slice(0,12)) console.error('Batch034 browser failure: '+slug+' '+width+' '+phase+' '+error);
+ throw Error('Batch034 Chain: '+report.failures.length+' browser case(s) failed; no acceptance artifact');
+}
 assert.equal(report.schoolChecks.length,72,'all 72 viewports required');
 assert.equal(report.googleDeliveryChecks.length,24,'all 24 Google delivery policies required');
 assert.equal(report.screenshots.length,72,'all 72 screenshot artifacts required');
