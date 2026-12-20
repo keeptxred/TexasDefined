@@ -1,0 +1,35 @@
+{
+  "status": "SOURCE_PREP_ONLY",
+  "records": [
+    {
+      "slug": "northside-holmes",
+      "mascot": "Huskies",
+      "identitySource": "https://www.nisd.net/o/holmes/page/about",
+      "watch": "https://www.nisd.net/holmes/extracurriculars/athletics"
+    },
+    {
+      "slug": "northside-jay",
+      "mascot": "Mustangs",
+      "identitySource": "https://www.nisd.net/o/jay/page/about",
+      "watch": "https://www.nisd.net/jay/extracurriculars/sports"
+    },
+    {
+      "slug": "northside-marshall",
+      "mascot": "Rams",
+      "identitySource": "https://www.nisd.net/o/marshall/page/about",
+      "watch": "https://www.nisd.net/marshall/extracurriculars/athletics"
+    },
+    {
+      "slug": "northside-oconnor",
+      "mascot": "Panthers",
+      "identitySource": "https://www.nisd.net/oconnor/about",
+      "watch": "https://www.nisd.net/oconnor/extracurriculars"
+    },
+    {
+      "slug": "northside-sotomayor",
+      "mascot": "Wildcats",
+      "identitySource": "https://www.nisd.net/sotomayor/about",
+      "watch": "https://www.nisd.net/sotomayor/extracurriculars"
+    }
+  ]
+}

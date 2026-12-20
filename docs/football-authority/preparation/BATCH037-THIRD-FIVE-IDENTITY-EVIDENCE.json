@@ -1,0 +1,35 @@
+{
+  "status": "SOURCE_PREP_ONLY",
+  "records": [
+    {
+      "slug": "north-richland-hills-richland",
+      "mascot": "Royals",
+      "identitySource": "https://richlandhigh.birdvilleschools.net/our-school",
+      "watch": "https://richlandhigh.birdvilleschools.net/calendar-richland-hs"
+    },
+    {
+      "slug": "northside-brandeis",
+      "mascot": "Broncos",
+      "identitySource": "https://www.nisd.net/o/brandeis/page/about",
+      "watch": "https://www.nisd.net/brandeis/extracurriculars/boys-athletics"
+    },
+    {
+      "slug": "northside-brennan",
+      "mascot": "Bears",
+      "identitySource": "https://www.nisd.net/brennan/about",
+      "watch": "https://www.nisd.net/brennan/extracurriculars"
+    },
+    {
+      "slug": "northside-clark",
+      "mascot": "Cougars",
+      "identitySource": "https://www.nisd.net/clark/services/college-and-career-go-center",
+      "watch": "https://www.nisd.net/clark/extracurriculars/athletics"
+    },
+    {
+      "slug": "northside-harlan",
+      "mascot": "Hawks",
+      "identitySource": "https://www.nisd.net/harlan/extracurriculars/athletics",
+      "watch": "https://www.nisd.net/harlan/extracurriculars/athletics"
+    }
+  ]
+}
