@@ -4,6 +4,28 @@ on:
     workflows: ['Deploy TexasDefined production']
     types: [completed]
     branches: [main]
+  workflow_dispatch:
+    inputs:
+      source_sha:
+        description: Exact protected main commit already deployed
+        required: true
+        type: string
+      deploy_run:
+        description: Exact successful ordinary deployment run ID
+        required: true
+        type: string
+      deploy_attempt:
+        description: Exact successful ordinary deployment attempt
+        required: true
+        type: string
+      ledger_id:
+        description: Exact signed verified Worker ledger ID
+        required: true
+        type: string
+      worker_version:
+        description: Exact current Worker version
+        required: true
+        type: string
   pull_request:
     paths:
       - '**/*b037*'
@@ -35,16 +57,34 @@ jobs:
           fi
 
   chrome:
-    if: ${{ github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.head_repository.full_name == github.repository }}
+    if: ${{ github.event_name == 'workflow_dispatch' || (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.head_repository.full_name == github.repository) }}
     concurrency:
       group: texasdefined-b037-production-acceptance
       cancel-in-progress: false
     runs-on: ubuntu-latest
     timeout-minutes: 150
     steps:
+      - name: Require protected current main for evidence-only recovery
+        if: github.event_name == 'workflow_dispatch'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RECOVERY_SOURCE: ${{ inputs.source_sha }}
+          RECOVERY_LEDGER: ${{ inputs.ledger_id }}
+          RECOVERY_WORKER: ${{ inputs.worker_version }}
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REPOSITORY" = keeptxred/TexasDefined
+          test "$GITHUB_REF" = refs/heads/main
+          [[ "$RECOVERY_SOURCE" =~ ^[a-f0-9]{40}$ ]]
+          [[ "$RECOVERY_LEDGER" =~ ^[1-9][0-9]*$ ]]
+          [[ "$RECOVERY_WORKER" =~ ^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$ ]]
+          test "$RECOVERY_SOURCE" = "$GITHUB_SHA"
+          test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)" = "$RECOVERY_SOURCE"
+          echo "Evidence-only recovery for protected current main; no Worker is deployed by this workflow."
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.workflow_run.head_sha }}
+          ref: ${{ github.event_name == 'workflow_dispatch' && inputs.source_sha || github.event.workflow_run.head_sha }}
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
@@ -60,6 +100,7 @@ jobs:
           const reg=JSON.parse(readFileSync('docs/football-authority/REGISTRY.json','utf8'));
           const active=batch037LiveEvidenceScope(reg);
           appendFileSync(process.env.GITHUB_OUTPUT,'active='+active+String.fromCharCode(10));
+          if(!active&&process.env.GITHUB_EVENT_NAME==='workflow_dispatch')throw Error('Manual recovery requires a still-pending Batch037 registry');
           if(!active)console.log('Not a pending Batch037 source deployment; no evidence produced.');
           NODE
       - name: Resolve exact live Worker to verified GitHub source SHA
@@ -67,9 +108,11 @@ jobs:
         id: release
         env:
           GH_TOKEN: ${{ github.token }}
-          TRIGGER_DEPLOY_SHA: ${{ github.event.workflow_run.head_sha }}
-          TRIGGER_DEPLOY_RUN: ${{ github.event.workflow_run.id }}
-          TRIGGER_DEPLOY_ATTEMPT: ${{ github.event.workflow_run.run_attempt }}
+          TRIGGER_DEPLOY_SHA: ${{ github.event_name == 'workflow_dispatch' && inputs.source_sha || github.event.workflow_run.head_sha }}
+          TRIGGER_DEPLOY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.deploy_run || github.event.workflow_run.id }}
+          TRIGGER_DEPLOY_ATTEMPT: ${{ github.event_name == 'workflow_dispatch' && inputs.deploy_attempt || github.event.workflow_run.run_attempt }}
+          RECOVERY_LEDGER: ${{ inputs.ledger_id }}
+          RECOVERY_WORKER: ${{ inputs.worker_version }}
         shell: bash
         run: |
           set -euo pipefail
@@ -86,6 +129,10 @@ jobs:
                 exit 1
               fi
               worker=$(sed -n 's/^worker=//p' "$GITHUB_OUTPUT" | tail -n 1)
+              if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ]; then
+                test "$ledger_id" = "$RECOVERY_LEDGER"
+                test "$worker" = "$RECOVERY_WORKER"
+              fi
               gh api "repos/$GITHUB_REPOSITORY/actions/runs/$TRIGGER_DEPLOY_RUN" | jq -e --arg sha "$resolved_sha" --arg attempt "$TRIGGER_DEPLOY_ATTEMPT" '
                 .name == "Deploy TexasDefined production" and .head_branch == "main" and .head_sha == $sha and
                 (.run_attempt|tostring) == $attempt and .status == "completed" and .conclusion == "success"
@@ -130,9 +177,9 @@ jobs:
         env:
           FOOTBALL_CHROME_SOURCE_SHA: ${{ steps.release.outputs.sha }}
           FOOTBALL_EXPECTED_WORKER_VERSION: ${{ steps.release.outputs.worker }}
-          FOOTBALL_TRIGGER_DEPLOY_SHA: ${{ github.event.workflow_run.head_sha }}
-          FOOTBALL_TRIGGER_DEPLOY_RUN: ${{ github.event.workflow_run.id }}
-          FOOTBALL_TRIGGER_DEPLOY_ATTEMPT: ${{ github.event.workflow_run.run_attempt }}
+          FOOTBALL_TRIGGER_DEPLOY_SHA: ${{ github.event_name == 'workflow_dispatch' && inputs.source_sha || github.event.workflow_run.head_sha }}
+          FOOTBALL_TRIGGER_DEPLOY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.deploy_run || github.event.workflow_run.id }}
+          FOOTBALL_TRIGGER_DEPLOY_ATTEMPT: ${{ github.event_name == 'workflow_dispatch' && inputs.deploy_attempt || github.event.workflow_run.run_attempt }}
           FOOTBALL_VERIFIED_WORKER_LEDGER: ${{ steps.release.outputs.ledger_id }}
         run: |
           node --check scripts/ci/verify-football-b037-production.mjs
