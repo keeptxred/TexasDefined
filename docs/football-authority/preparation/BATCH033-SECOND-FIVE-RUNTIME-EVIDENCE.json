@@ -1,0 +1,131 @@
+{
+  "publicationState": "HELD_BRANCH_ONLY",
+  "cohort": "EXACT_SECOND_FIVE",
+  "googleManifestBlob": "23b64dbdc2787f597a9a8bf3d0a15354f66081a7",
+  "existingIdentitiesPreserved": [
+    "mansfield",
+    "mansfield-lake-ridge",
+    "mansfield-legacy",
+    "mansfield-summit"
+  ],
+  "records": [
+    {
+      "slug": "manor-new-tech",
+      "campusId": "482889011568",
+      "county": "Travis County",
+      "fips": "48453",
+      "federalAddress": "10323 HWY 290E",
+      "primaryCountySource": "https://services1.arcgis.com/Ua5sjt3LWTPigjyD/ArcGIS/rest/services/Public_School_Locations_Current/FeatureServer/0/query?where=NCESSCH%3D%27482889011568%27&outFields=*&outSR=4326&f=json",
+      "watchCandidate": "https://newtechhigh.manorisd.net/programs/athletics",
+      "draftWords": 221,
+      "identitySource": "https://newtechhigh.manorisd.net/about-us/school-profile",
+      "watch": "https://newtechhigh.manorisd.net/programs/athletics",
+      "upgradedWords": 263,
+      "googleIndexable": true,
+      "sources": [
+        "https://newtechhigh.manorisd.net/about-us/school-profile",
+        "https://newtechhigh.manorisd.net/programs/athletics",
+        "https://services1.arcgis.com/Ua5sjt3LWTPigjyD/ArcGIS/rest/services/Public_School_Locations_Current/FeatureServer/0/query?where=NCESSCH%3D%27482889011568%27&outFields=*&outSR=4326&f=json",
+        "https://fan.hudl.com/usa/tx/manor/organization/2576/manor-high-school/team/6148/boys-varsity-football",
+        "https://realignment.uiltexas.org/alignments/2026/4AD2FB2026.pdf",
+        "https://newtechhigh.manorisd.net/programs/athletics/ticket-information",
+        "https://www.manorisd.net/departments/operations/athletics/athletic-facilities"
+      ]
+    },
+    {
+      "slug": "mansfield",
+      "campusId": "482892009383",
+      "county": "Tarrant County",
+      "fips": "48439",
+      "federalAddress": "3001 E BROAD ST",
+      "primaryCountySource": "https://services1.arcgis.com/Ua5sjt3LWTPigjyD/ArcGIS/rest/services/Public_School_Locations_Current/FeatureServer/0/query?where=NCESSCH%3D%27482892009383%27&outFields=*&outSR=4326&f=json",
+      "watchCandidate": "https://www.mansfieldisd.org/departments/athletics/schedules-tickets",
+      "draftWords": 211,
+      "identitySource": "https://mansfield.mansfieldisd.org/about-us/history-facts",
+      "watch": "https://www.mansfieldtigers.net/sport/football/boys/",
+      "upgradedWords": 258,
+      "googleIndexable": true,
+      "sources": [
+        "https://mansfield.mansfieldisd.org/about-us/history-facts",
+        "https://www.mansfieldtigers.net/sport/football/boys/",
+        "https://services1.arcgis.com/Ua5sjt3LWTPigjyD/ArcGIS/rest/services/Public_School_Locations_Current/FeatureServer/0/query?where=NCESSCH%3D%27482892009383%27&outFields=*&outSR=4326&f=json",
+        "https://realignment.uiltexas.org/alignments/2026/6ABBFB2026.pdf",
+        "https://www.mansfieldisd.org/departments/athletics/our-stadiums",
+        "https://www.lakeridgeeagles.net/sport/football/boys/",
+        "https://www.summitjaguars.net/sport/football/boys/",
+        "https://www.mansfieldisd.org/departments/athletics/school-athletics-websites"
+      ]
+    },
+    {
+      "slug": "mansfield-lake-ridge",
+      "campusId": "482892011441",
+      "county": "Tarrant County",
+      "fips": "48439",
+      "federalAddress": "101 N DAY MIAR RD",
+      "primaryCountySource": "https://services1.arcgis.com/Ua5sjt3LWTPigjyD/ArcGIS/rest/services/Public_School_Locations_Current/FeatureServer/0/query?where=NCESSCH%3D%27482892011441%27&outFields=*&outSR=4326&f=json",
+      "watchCandidate": "https://www.mansfieldisd.org/departments/athletics/schedules-tickets",
+      "draftWords": 215,
+      "identitySource": "https://lakeridge.mansfieldisd.org/about-us/history-facts",
+      "watch": "https://www.lakeridgeeagles.net/sport/football/boys/",
+      "upgradedWords": 260,
+      "googleIndexable": true,
+      "sources": [
+        "https://lakeridge.mansfieldisd.org/about-us/history-facts",
+        "https://www.lakeridgeeagles.net/sport/football/boys/",
+        "https://services1.arcgis.com/Ua5sjt3LWTPigjyD/ArcGIS/rest/services/Public_School_Locations_Current/FeatureServer/0/query?where=NCESSCH%3D%27482892011441%27&outFields=*&outSR=4326&f=json",
+        "https://realignment.uiltexas.org/alignments/2026/6ABBFB2026.pdf",
+        "https://www.mansfieldtigers.net/sport/football/boys/",
+        "https://www.mansfieldisd.org/departments/athletics/our-stadiums",
+        "https://www.mansfieldisd.org/departments/athletics/school-athletics-websites"
+      ]
+    },
+    {
+      "slug": "mansfield-legacy",
+      "campusId": "482892011334",
+      "county": "Tarrant County",
+      "fips": "48439",
+      "federalAddress": "1263 N MAIN",
+      "primaryCountySource": "https://services1.arcgis.com/Ua5sjt3LWTPigjyD/ArcGIS/rest/services/Public_School_Locations_Current/FeatureServer/0/query?where=NCESSCH%3D%27482892011334%27&outFields=*&outSR=4326&f=json",
+      "watchCandidate": "https://www.mansfieldisd.org/departments/athletics/schedules-tickets",
+      "draftWords": 220,
+      "identitySource": "https://legacy.mansfieldisd.org/about-us/history-facts",
+      "watch": "https://www.legacybroncos.net/sport/football/boys/",
+      "upgradedWords": 261,
+      "googleIndexable": false,
+      "sources": [
+        "https://legacy.mansfieldisd.org/about-us/history-facts",
+        "https://www.legacybroncos.net/sport/football/boys/",
+        "https://services1.arcgis.com/Ua5sjt3LWTPigjyD/ArcGIS/rest/services/Public_School_Locations_Current/FeatureServer/0/query?where=NCESSCH%3D%27482892011334%27&outFields=*&outSR=4326&f=json",
+        "https://fan.hudl.com/usa/tx/mansfield/organization/6386/mansfield-legacy-high-school/team/16695/boys-varsity-football",
+        "https://realignment.uiltexas.org/alignments/2026/5AD1FB2026.pdf",
+        "https://www.summitjaguars.net/sport/football/boys/",
+        "https://www.mansfieldisd.org/departments/athletics/our-stadiums",
+        "https://www.mansfieldisd.org/departments/athletics/school-athletics-websites"
+      ]
+    },
+    {
+      "slug": "mansfield-summit",
+      "campusId": "482892009049",
+      "county": "Tarrant County",
+      "fips": "48439",
+      "federalAddress": "1071 W TURNER WARNELL RD",
+      "primaryCountySource": "https://services1.arcgis.com/Ua5sjt3LWTPigjyD/ArcGIS/rest/services/Public_School_Locations_Current/FeatureServer/0/query?where=NCESSCH%3D%27482892009049%27&outFields=*&outSR=4326&f=json",
+      "watchCandidate": "https://www.mansfieldisd.org/departments/athletics/schedules-tickets",
+      "draftWords": 210,
+      "identitySource": "https://summit.mansfieldisd.org/about-us/history-facts",
+      "watch": "https://www.summitjaguars.net/sport/football/boys/",
+      "upgradedWords": 253,
+      "googleIndexable": true,
+      "sources": [
+        "https://summit.mansfieldisd.org/about-us/history-facts",
+        "https://www.summitjaguars.net/sport/football/boys/",
+        "https://services1.arcgis.com/Ua5sjt3LWTPigjyD/ArcGIS/rest/services/Public_School_Locations_Current/FeatureServer/0/query?where=NCESSCH%3D%27482892009049%27&outFields=*&outSR=4326&f=json",
+        "https://realignment.uiltexas.org/alignments/2026/5AD1FB2026.pdf",
+        "https://www.mansfieldtigers.net/sport/football/boys/",
+        "https://www.legacybroncos.net/sport/football/boys/",
+        "https://www.mansfieldisd.org/departments/athletics/our-stadiums",
+        "https://www.mansfieldisd.org/departments/athletics/school-athletics-websites"
+      ]
+    }
+  ]
+}

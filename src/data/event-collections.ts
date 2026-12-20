@@ -48,7 +48,7 @@ export const EVENT_COLLECTIONS: EventCollectionDefinition[] = [
   {
     slug: "texas-independence", path: "/events/texas-independence",
     title: "Texas Independence Day & San Jacinto Heritage Events", eyebrow: "Texas history and living-history events",
-    description: "Plan Texas Independence Day celebrations around March 2 and San Jacinto commemorations around April 21, with official event sources and historic-site visitor guides.",
+    description: "Find official event sources and visitor guides for Texas Independence Day and San Jacinto commemorations. Confirm each organizer’s schedule before you go.",
     lead: "Texas Independence Day marks the March 2, 1836 adoption of the Texas Declaration of Independence at Washington-on-the-Brazos. The Battle of San Jacinto occurred April 21, 1836, and special reenactment weekends may fall on nearby dates. They are distinct commemorations and should never share an invented generic annual schedule.",
     planningTitle: "Know which historical moment you are visiting",
     planningIntro: "A state holiday or battle anniversary is not itself proof of a particular publicly scheduled reenactment. Historic-site operating hours, ceremony admission and special-program dates must all be checked separately.",

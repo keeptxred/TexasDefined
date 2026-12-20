@@ -41,7 +41,30 @@ includesAll("hunt", ["Four checks before you treat an area as available", "Match
 assert.ok(!source.huntingHub.includes("return <main>") && !source.huntingHub.includes("</main>"),
   "Hunting hub/topic components must not add nested main landmarks under the app shell");
 includesAll("tailgate", ["Three trips, three very different packing decisions", "A comparison that changes your packing list", "AT&amp;T Stadium · Arlington", "9 feet wide by 12 feet deep", "arlington-tailgate-diagram-desc", "Original TexasDefined dimensional diagram", "Houston Texans · NRG Stadium", "FoodSafety.gov", "https://www.foodsafety.gov/blog/game-day-food-safety-tips", "40°F or below", "one hour when outside temperatures exceed 90°F"]);
-includesAll("tailgateHead", ['dateModified: "2026-11-14"']);
+// The visible, scoped review note is part of the page. Keep it aligned with
+// the source ledger, without equating every later editorial change with a fact review.
+const refreshLedger = JSON.parse(await readFile("ops/editorial/five-authority-refresh-groups.json", "utf8"));
+const tailgateReviews = refreshLedger.groups.filter(group => group.path === "/texas-tailgating-guide");
+assert.equal(tailgateReviews.length, 1, "Tailgating needs one source-ledger entry");
+const today = new Date().toISOString().slice(0, 10);
+const assertDate = (value, label) => {
+  assert.match(value ?? "", /^\d{4}-\d{2}-\d{2}$/, label + " must be an ISO date");
+  const day = new Date(value + "T00:00:00Z");
+  assert.ok(Number.isFinite(day.getTime()) && day.toISOString().slice(0, 10) === value && value <= today,
+    label + " must be a real, non-future date");
+  return day;
+};
+const ledgerDate = tailgateReviews[0].lastFactReviewAt;
+const reviewed = assertDate(ledgerDate, "Tailgating ledger review");
+const displayDate = new Intl.DateTimeFormat("en-US", {
+  timeZone: "UTC", month: "long", day: "numeric", year: "numeric",
+}).format(reviewed);
+includesAll("tailgate", ["AT&T Stadium parking, Texas A&M general tailgating rules and federal game-day food safety were reviewed " + displayDate + "; other venue references retain their earlier checks."]);
+const publishedDates = [...source.tailgateHead.matchAll(/\bdateModified\s*:/g)];
+assert.equal(publishedDates.length, 1, "Tailgating structured metadata needs one dateModified");
+const modified = /^dateModified\s*:\s*["'](\d{4}-\d{2}-\d{2})["']\s*,/.exec(source.tailgateHead.slice(publishedDates[0].index))?.[1];
+assertDate(modified, "Tailgating dateModified");
+assert.ok(modified >= ledgerDate, "Tailgating dateModified must cover the visible review update");
 console.log("PASS five-hub focused authority content, source and topical-scope guards");
 
 if (process.argv.includes("--production")) {

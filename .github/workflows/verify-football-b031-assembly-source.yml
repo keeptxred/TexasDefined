@@ -1,0 +1,21 @@
+name: Football Batch031 source assembly
+on:
+  pull_request:
+    paths:
+      - 'src/data/high-school-football/*b031*'
+      - 'scripts/ci/*football-b031*'
+      - 'docs/football-authority/batch031/**'
+      - 'docs/football-authority/preparation/BATCH031-*'
+      - '.github/workflows/verify-football-b031-assembly-source.yml'
+permissions:
+  contents: read
+jobs:
+  exact-b031-source:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 23
+      - run: node --test scripts/ci/football-b031*.test.mjs
+      - run: node --check scripts/ci/verify-football-b031-production.mjs

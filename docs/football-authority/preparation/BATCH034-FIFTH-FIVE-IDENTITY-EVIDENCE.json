@@ -1,0 +1,41 @@
+{
+  "status": "SOURCE_PREP_ONLY",
+  "records": [
+    {
+      "slug": "mesquite-poteet",
+      "mascot": "Pirates",
+      "identitySource": "https://poteethighschool.mesquiteisd.org/pirate-brand",
+      "campusId": "483039006301",
+      "county": "Dallas",
+      "countySource": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=483039006301",
+      "watch": "https://poteethighschool.mesquiteisd.org/221905_2"
+    },
+    {
+      "slug": "mexia",
+      "mascot": "Blackcats",
+      "identitySource": "https://www.mexiaisd.net/live-feed?page_no=32",
+      "campusId": "483042003425",
+      "county": "Limestone",
+      "countySource": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=483042003425",
+      "watch": "https://www.mexiaisd.net/o/mexia-high-school/events"
+    },
+    {
+      "slug": "miami",
+      "mascot": "Warriors",
+      "identitySource": "https://www.miamiisd.net/",
+      "campusId": "483048003429",
+      "county": "Roberts",
+      "countySource": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=483048003429",
+      "watch": "https://www.miamiisd.net/football"
+    },
+    {
+      "slug": "midland",
+      "mascot": "Bulldogs",
+      "identitySource": "https://www.midlandisd.net/departments/communications/district-news-releases/news-release-post/~board/district-news-releases-communications-40866/post/midland-isd-announces-the-name-and-mascot-for-new-middle-schools",
+      "campusId": "483057003447",
+      "county": "Midland",
+      "countySource": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=483057003447",
+      "watch": "https://www.midlandisd.net/departments/athletics/schedules"
+    }
+  ]
+}
