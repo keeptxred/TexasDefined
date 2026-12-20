@@ -363,7 +363,13 @@ export function majorEventTicketInsideVerifiedSeasonServer(slug: string, candida
     && candidateDate <= (authority.endDate ?? authority.startDate));
 }
 
+// The organizer confirms the Dickens dates, not 2027 ticketing. An in-window provider listing is insufficient.
+function majorEventHasUnconfirmedTicketing(slug: string) {
+  return slug === "dickens-on-the-strand";
+}
+
 export function buildMajorEventTicketingMarkupServer(slug: string, now = new Date()) {
+  if (majorEventHasUnconfirmedTicketing(slug)) return "";
   // An official event can be cancelled, postponed, or rescheduled while its
   // Ticketmaster Discovery listing still carries old on-sale metadata.
   // Preserve source/organizer content elsewhere on the guide, but do not
@@ -536,7 +542,8 @@ export function loadMajorEventPageServer(slug: string) {
       getMajorEventSchemaOccurrenceEnrichmentServer(event.slug, window.label)?.lifecycle?.status,
       window.endDate ?? window.startDate,
     ));
-  const displayOffers = !expiredConfirmedOccurrence
+  const displayOffers = !majorEventHasUnconfirmedTicketing(event.slug)
+    && !expiredConfirmedOccurrence
     && majorEventGuideTicketsAllowed(schemaEnrichment?.lifecycle?.status)
     && eligibleOfferWindows.length
     ? [
@@ -625,7 +632,7 @@ export function loadMajorEventPageServer(slug: string) {
           ...(occurrenceEnrichment.organizer.url ? { url: occurrenceEnrichment.organizer.url } : {}),
         }
       : undefined;
-    const offers = occurrenceEnrichment?.offers?.filter((offer) => majorEventOfferIsActionable(offer)).map((offer) => ({
+    const offers = majorEventHasUnconfirmedTicketing(event.slug) ? undefined : occurrenceEnrichment?.offers?.filter((offer) => majorEventOfferIsActionable(offer)).map((offer) => ({
       "@type": "Offer",
       name: offer.name,
       url: offer.url,

@@ -1,0 +1,50 @@
+{
+  "status": "SOURCE_PREP_ONLY",
+  "records": [
+    {
+      "slug": "mckinney-boyd",
+      "mascot": "Broncos",
+      "identitySource": "https://www.mckinneyisd.net/o/MBHS",
+      "county": "Collin",
+      "campusId": "482985010501",
+      "countySource": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=482985010501",
+      "watch": "https://www.mckinneyisd.net/o/mbhs/events/"
+    },
+    {
+      "slug": "mckinney-north",
+      "mascot": "Bulldogs",
+      "identitySource": "https://www.mckinneyisd.net/o/mnhs/page/mnhs-athletics",
+      "county": "Collin",
+      "campusId": "482985008731",
+      "countySource": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=482985008731",
+      "watch": "https://www.mckinneyisd.net/o/mnhs/page/mnhs-athletics"
+    },
+    {
+      "slug": "mclean",
+      "mascot": "Tigers",
+      "identitySource": "https://www.uiltexas.org/football/state-team/mclean-2018-2019-football",
+      "county": "Gray",
+      "campusId": "482988003364",
+      "countySource": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=482988003364",
+      "watch": "https://www.mcleanisd.com/athletics"
+    },
+    {
+      "slug": "meadow",
+      "mascot": "Broncos",
+      "identitySource": "https://www.meadowisd.net/live-feed?page_no=2",
+      "county": "Terry",
+      "campusId": "483000003370",
+      "countySource": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=483000003370",
+      "watch": "https://www.meadowisd.net/athletics"
+    },
+    {
+      "slug": "medina",
+      "mascot": "Bobcats",
+      "identitySource": "https://www.medinaisd.org/high-school",
+      "county": "Bandera",
+      "campusId": "483003003372",
+      "countySource": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=483003003372",
+      "watch": "https://www.medinaisd.org/page/page_calendar?calID=143122"
+    }
+  ]
+}

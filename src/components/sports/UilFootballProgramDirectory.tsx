@@ -53,7 +53,7 @@ export function UilFootballProgramDirectory({ programs }: { programs: Program[] 
     <div className="grid gap-8 lg:grid-cols-[15rem_1fr]">
       <div>
         <p className="eyebrow text-primary">All current UIL programs</p>
-        <h2 className="mt-2 font-display text-3xl leading-tight">Browse all 1,268 Texas high school football programs</h2>
+        <h2 className="mt-2 font-display text-3xl leading-tight">Browse all {programs.length.toLocaleString('en-US')} Texas high school football programs</h2>
         <p className="mt-4 text-sm leading-7 text-muted-foreground">
           Every current UIL football program gets the same directory and profile treatment. The list is ordered by UIL enrollment classification—6A first through 1A—not by a TexasDefined quality score.
         </p>
@@ -75,7 +75,7 @@ export function UilFootballProgramDirectory({ programs }: { programs: Program[] 
             onClick={() => setClassification('ALL')}
             className={classification === 'ALL' ? 'border border-foreground px-3 py-2 text-sm font-semibold' : 'border border-border px-3 py-2 text-sm'}
           >
-            All 1,268
+            All {programs.length.toLocaleString('en-US')}
           </button>
           {CLASSIFICATIONS.map((item) => <button
             key={item}

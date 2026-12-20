@@ -1,0 +1,50 @@
+{
+  "status": "SOURCE_PREP_ONLY",
+  "records": [
+    {
+      "slug": "mcallen-memorial",
+      "mascot": "Mustangs",
+      "identitySource": "https://memorial.mcallenisd.org/o/memorialhs/live-feed",
+      "campusId": "482967005548",
+      "county": "Hidalgo",
+      "countySource": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=482967005548",
+      "watch": "https://memorial.mcallenisd.org/o/memorialhs/live-feed?page_no=2"
+    },
+    {
+      "slug": "mcallen-rowe",
+      "mascot": "Warriors",
+      "identitySource": "https://rowe.mcallenisd.org/live-feed/?page_no=11",
+      "campusId": "482967021345",
+      "county": "Hidalgo",
+      "countySource": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=482967021345",
+      "watch": "https://rowe.mcallenisd.org/live-feed"
+    },
+    {
+      "slug": "mccamey",
+      "mascot": "Badgers",
+      "identitySource": "https://www.mcisd.esc18.net/live-feed/?page_no=14",
+      "campusId": "482970003346",
+      "county": "Upton",
+      "countySource": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=482970003346",
+      "watch": "https://www.mcisd.esc18.net/athletics?filter_ids=128601"
+    },
+    {
+      "slug": "mcgregor",
+      "mascot": "Bulldogs",
+      "identitySource": "https://www.mcgregor-isd.org/event_view?calIDref=mcgregor-isd.org_iu1cru9omr0ldqnk8h7ka1mc90%40group.calendar.google.com&eventDate=2026-08-19&event_id=1msdlf58i8jst6r3hhdm92ddf5&feed_type=google",
+      "campusId": "482982003354",
+      "county": "McLennan",
+      "countySource": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=482982003354",
+      "watch": "https://www.mcgregor-isd.org/tickets"
+    },
+    {
+      "slug": "mckinney",
+      "mascot": "Lions",
+      "identitySource": "https://www.mckinneyisd.net/article/1725761",
+      "campusId": "482985003360",
+      "county": "Collin",
+      "countySource": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=482985003360",
+      "watch": "https://www.mckinneyisd.net/o/as/page/football-mhs/"
+    }
+  ]
+}
