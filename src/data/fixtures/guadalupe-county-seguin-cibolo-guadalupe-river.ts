@@ -34,6 +34,7 @@ export const guadalupeCountySeguinCiboloGuadalupeRiverArticle: Article = {
   ],
   featured: false,
   internalLinks: [
+    { href: "/article/juan-seguin-tejano-texas-revolution", label: "Juan Seguín and the Texas Revolution", description: "Read about the Tejano leader for whom Walnut Springs was renamed in 1839." },
     { href: "/browse/counties", label: "Browse Texas counties", description: "Explore all 254 Texas county references and county guides." },
     { href: "/sports", label: "Texas sports coverage", description: "Find statewide Texas sports guides alongside Seguin university football context." },
     { href: "/county/gonzales", label: "Explore Gonzales County", description: "Follow the Guadalupe River east toward Gonzales and the opening chapter of the Texas Revolution." },
@@ -45,6 +46,13 @@ export const guadalupeCountySeguinCiboloGuadalupeRiverArticle: Article = {
   relatedCollections: [],
   relatedDestinations: [],
   sources: [
+    { label: "UTSA Center for Archaeological Research — townsite agreement and renaming vote", url: "https://colfa.utsa.edu/_documents/car/asr-000/asr-30.pdf#page=5" },
+    { label: "Handbook of Texas — Seguin townsite", url: "https://www.tshaonline.org/handbook/entries/seguin-tx" },
+    { label: "National Register — King-Woods Farmstead and Hays’s Walnut Springs camp", url: "https://atlas.thc.texas.gov/NR/pdfs/100002268/100002268.pdf#page=16" },
+    { label: "Seguin Art League — acquisition and ground-floor opening", url: "https://www.seguinartleague.com/about" },
+    { label: "Handbook of Texas — Magnolia Hotel", url: "https://www.tshaonline.org/handbook/entries/magnolia-hotel-seguin" },
+    { label: "Visit Seguin — Magnolia Hotel visitor address", url: "https://visitseguin.com/directory/magnolia-hotel-bed-breakfast/" },
+    { label: "City of Seguin — Walnut Springs Park", url: "https://www.seguintexas.gov/facilities/facility/details/walnutspringspark-35" },
     { label: "Texas Lutheran University Athletics — Nov. 7 original 28–20 game recap and campus remembrance", url: "https://tlubulldogs.com/news/2026/11/7/football-tlu-holds-on-for-28-20-win-over-centenary-la.aspx" },
     { label: "Texas Lutheran Athletics — original 2026 team results and cumulative statistics", url: "https://tlubulldogs.com/sports/football/stats" },
     { label: "KSAT San Antonio — independently reported championship and TLU remembrance, Nov. 8, 2026", url: "https://www.ksat.com/sports/2026/11/08/texas-lutheran-football-honors-fallen-teammates-clinches-conference-championship/" },
@@ -58,8 +66,8 @@ export const guadalupeCountySeguinCiboloGuadalupeRiverArticle: Article = {
     p("That water network mattered long before political boundaries existed. Indigenous peoples used the river valleys for food, travel and camps. Spanish and Mexican travelers crossed the broader region, and later settlers chose land near reliable water, timber and fordable river crossings. Modern reservoirs, dams and flood-control concerns are newer chapters in the same story."),
 
     h("Seguin began as Walnut Springs"),
-    p("In 1838, former Texas Rangers and other settlers laid out a town near Walnut Springs on the Guadalupe River. The settlement was renamed Seguin in 1839 for Juan N. Seguín, the Tejano military and political leader who fought for Texas independence. The name anchors the county seat to the complicated, multicultural origins of the Texas Republic rather than to a purely Anglo settlement story."),
-    p("Seguin developed quickly because it occupied a practical location between San Antonio, Gonzales and the interior settlements. Troops and Rangers operating in the area provided a measure of security, and roads radiated from the town toward neighboring communities. Seguin became a natural market, stage stop and public center."),
+    p("The story starts at Walnut Springs. On August 12, 1838, Joseph S. Martin and a group of Gonzales Rangers agreed to lay out a townsite near Walnut Branch. On February 25, 1839, shareholders voted to rename it for Juan N. Seguín, the Tejano military and political leader who fought for Texas independence. The town name honors Seguín; it does not make him a founder of the town."),
+    p("The National Register nomination for the King-Woods Farmstead places Capt. John Coffee “Jack” Hays’s Ranger camp at Walnut Springs. A camp and a townsite are different pieces of history: the camp shows how this Guadalupe River crossing figured in frontier defense, while the town became a market and stage stop between San Antonio and Gonzales."),
 
     h("Guadalupe County became permanent in 1846"),
     p("The Republic of Texas briefly created Guadalupe County as a judicial county in 1842, but that experiment ended after the state’s highest court found the judicial-county arrangement unconstitutional. The present county was established by the Texas Legislature in 1846 from portions of Bexar and Gonzales counties after annexation to the United States."),
@@ -122,6 +130,10 @@ export const guadalupeCountySeguinCiboloGuadalupeRiverArticle: Article = {
     h("Geronimo and smaller communities preserve rural county history"),
     p("Geronimo, Marion, Kingsbury, Santa Clara and other smaller communities help preserve the scale and texture of older Guadalupe County. Some began around stores, schools, churches, mills or rail stops and still retain local identities distinct from Seguin or the suburban corridor."),
     p("These places are useful reminders that county history does not belong only to the courthouse seat. Rural churches, cemeteries, family farms and crossroads communities hold much of the county’s German, Mexican American, Black and Anglo heritage."),
+
+    h("Three stops that tell Seguin’s story"),
+    p("Start at Walnut Springs Park to place the town’s early creek setting, then continue downtown to 104 S. Austin Street. The Seguin Art League identifies its building with the Klein Opera House, bought it in 2014 and opened a ground-floor gallery and teaching space on May 19, 2022. The gallery is the visitor stop; do not assume the historic upstairs is open. Check the Art League’s current hours before going."),
+    p("At 203 S. Crockett Street, compare the Magnolia Hotel exterior with the gallery’s commercial block. The Handbook of Texas traces the hotel to Texas Ranger James Campbell’s two-room log house, which Joseph F. Johnson bought and expanded into a hotel. Hays married there in 1847. The city’s visitor directory lists lodging in a restored portion of the property, not general walk-in access to the historic rooms or balcony."),
 
     h("How to explore Guadalupe County"),
     p("Start in downtown Seguin at the Guadalupe County Courthouse and the surrounding historic district. From there, explore older neighborhoods, civic buildings and the city’s concrete-era architecture. The courthouse square gives the clearest introduction to the county’s governmental and commercial history."),
