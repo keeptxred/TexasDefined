@@ -18,3 +18,14 @@ export function batch035PreAssignmentView(reg){
  if(!same(prior.schoolRecords.filter(x=>x.batch===null&&x.status==='NOT_REVIEWED').slice(0,25).map(x=>x.slug),B035_ASSIGNMENT.slugs))return reg;
  return prior;
 }
+
+export function batch035LiveEvidenceScope(reg){
+ const b=reg?.batch;
+ if(b?.number!==35&&b?.state!=='ASSIGNED_BATCH_035')return false;
+ if(batch035PreAssignmentView(reg)===reg)throw Error('Invalid Batch035 live evidence registry');
+ return true;
+}
+export function assertBatch035Worker(actual,expected){
+ if(!/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/.test(expected??'')||actual!==expected)
+   throw Error('Batch035 pinned Worker mismatch');
+}
