@@ -70,7 +70,7 @@ preflight('eligibility manifest of the pinned source',()=>{
  assert.ok(!googleReady.has('mesquite-ptaa'),'held campus may not become Google-eligible');
  report.manifestPolicy={eligible,staged};
 });
-const parsed=BATCH035_CAMPUS_EVIDENCE;
+const parsed=BATCH035_RUNTIME;
 preflight('exactly 25 uniquely named campus counties',()=>{assert.equal(parsed.length,25);assert.equal(new Set(parsed.map(x=>x.slug)).size,25);assert.deepEqual(parsed.map(x=>x.slug),report.schoolSlugs);assert.ok(parsed.every(({county})=>/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(county)),'every campus county must use its canonical route slug');});
 const countyBySlug=new Map(parsed.map(({slug,county})=>[slug,county]));
 const editorialBySlug=Object.fromEntries(report.schoolSlugs.map(slug=>[slug,getBatch035FootballEditorial(slug)]));
