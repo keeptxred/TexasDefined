@@ -1,5 +1,6 @@
 import { VERIFIED_FOOTBALL_SCHOOL_IDENTITIES } from '../../src/data/high-school-football/school-identities.ts';
 import { validateVerifiedIdentityCoverage } from '../ci/football-verified-identity-coverage.mjs';
+import {batch034PreAssignmentView,batch034MatchingManifest} from '../ci/football-b034-intake.mjs';
 import {batch033PreAssignmentView,certifiedBatch033} from '../ci/football-b033-intake.mjs';
 import {batch032PreAssignmentView} from '../ci/football-b032-preassignment.mjs';
 import {batch031PreAssignmentView} from '../ci/football-b031-preassignment.mjs';
@@ -2762,11 +2763,18 @@ for (const cohort of ['first','second','third','fourth','fifth']) {
 // VERIFIED and each assigned future school remains NOT_REVIEWED until
 // original primary-source editorial and protected release are complete.
 {
+  if(batch009Certification.batch.number===34){
+    const m='docs/football-authority/preparation/BATCH034-APPROVED-INTAKE-ROSTER.json';
+    if(batch034PreAssignmentView(batch009Certification)===batch009Certification||
+       !fs.existsSync(path.join(root,m))||!batch034MatchingManifest(JSON.parse(read(m))))
+      errors.push('Batch034 requires the approved manifest, exact 24 pending profiles and unchanged Mesquite PTAA hold; no certification yet');
+  }
+  if(batch009Certification.batch.number>=35)errors.push('Later football intake requires audited immutable Batch034 completion before assignment');
   if(batch009Certification.batch.number===33){
     const r=batch009Certification;
     if(r.batch.state==='VERIFIED_BATCH_033_COMPLETE'?!certifiedBatch033(r):batch033PreAssignmentView(r)===r)errors.push('Batch033 requires an exact source assignment or independently audited immutable completion');
   }
-  const active=batch032PreAssignmentView(batch009Certification);
+  const active=batch032PreAssignmentView(batch034PreAssignmentView(batch009Certification));
   if(batch009Certification.batch.number===32 && active===batch009Certification) errors.push('Batch032 requires exact intake and immutable Batch031 certificate');
   const r=batch031PreAssignmentView(active);
   if(batch009Certification.batch.number===31 && r===batch009Certification) errors.push('Batch031 requires exact canonical intake and pinned protected Batch030 certificate');
@@ -3223,6 +3231,8 @@ for (const cohort of ['first','second','third','fourth','fifth']) {
     } else if(r.batch.number===25){
       if((!isBatch025Assigned(r)&&!isBatch025SourceImplemented(r)&&!certifiedBatch025(r))||!certifiedBatch024(r)||!certifiedBatch023(r)||!certifiedBatch022(r)||!certifiedBatch021(r)||!certifiedBatch020(r)||!certifiedBatch019(r)||!certifiedBatch018(r)||!certifiedBatch017(r)||!certifiedBatch016(r)||!certifiedBatch015(r))
         errors.push('Batch025 requires exact canonical assignment, source-implemented roster or independent signed certification and every signed historical certificate');
+    } else if(r.batch.number===34){
+      if(batch034PreAssignmentView(r)===r) errors.push('Batch034 does not allow generic verification or assignment');
     } else if(r.batch.slugs.length!==25 || new Set(r.batch.slugs).size!==25 ||
        r.schoolRecords.filter(x=>x.status==='VERIFIED').length<280 ||
        r.batch.slugs.some(slug=>{
