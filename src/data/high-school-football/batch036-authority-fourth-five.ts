@@ -10,10 +10,10 @@ export const BATCH036_AUTHORITY_FOURTH_FIVE = {
     "watch": "https://www.nbcatx.org/o/new-braunfels-christian-academy/page/athletic-schedules",
     "overview": [
       "New Braunfels Christian Academy’s Wildcats are a private-school sports program. The school directs families to separate elementary and secondary addresses. Use its secondary campus for the high school football program’s identity, and do not combine the Wildcats with the Unicorns or Long Creek Dragons when searching school calendars in New Braunfels.",
-      "The academy names TAPPS, the Texas Association of Private and Parochial Schools, as its interscholastic association. TAPPS’s 2025–26 football honors place New Braunfels Christian Academy in Division III for that season. That is good evidence for the historical football classification; it does not prove a new district number in a later cycle.",
-      "The school’s current Wildcat athletics resource includes a varsity football contact, and its school athletics schedules are the best starting point for event details. A general honor or a listing for one sport will not necessarily give you another sport’s division. Use an explicitly football-specific source with its own season or year.",
+      "The academy names TAPPS, the Texas Association of Private and Parochial Schools, as its interscholastic association. TAPPS’s 2025–26 football honors place New Braunfels Christian Academy in Division III for that season. For 2026/2027, TAPPS’s official alignment display now independently lists New Braunfels Christian Academy under Football – Division III – District 3. The older honors and current alignment are separate records.",
+      "The official alignment display labels the activity Football and provides a different activity for Football - 6 Man. Selecting 2026/2027 and Football exposes the Wildcats’ current Division III District 3 listing. The school’s current Wildcat athletics resource also includes a varsity football contact; use its athletic schedules to confirm individual events rather than inferring a game or result from the alignment.",
       "The Texas Department of Licensing and Regulation registers the secondary-school project at 220 FM 1863 in Comal County. The academy itself distinguishes its elementary campus from the secondary campus. That exact address verifies which school building is being discussed; it is not a blanket claim about football parking or an away-game site.",
-      "If a schedule combines multiple Wildcats teams, check that it refers to the correct high school, varsity level and date. For interscholastic classification, look for TAPPS rather than a Texas public-school UIL table. For an individual game, use the school’s posted schedule and any newer notice from the official host. Use the academy's official athletic schedule to distinguish high school football from other Wildcats entries. A previous TAPPS honor does not verify the current private-school division or district."
+      "If a schedule combines multiple Wildcats teams, check that it refers to the correct high school, varsity level and date. For current interscholastic placement, open the TAPPS alignment display and select 2026/2027 and Football; a public-school UIL table does not give the Wildcats’ private-school assignment. For an individual game, use the academy’s posted schedule and any newer event notice from the official host. An alignment lists an organization’s placement, not proof that a particular game occurred."
     ],
     "faq": [
       {
@@ -25,8 +25,8 @@ export const BATCH036_AUTHORITY_FOURTH_FIVE = {
         "answer": "Its official all-district football honors place the academy in Division III for that named season."
       },
       {
-        "question": "Does the 2025–26 honor sheet itself verify the present private-school district number?",
-        "answer": "No. A current cycle-specific football source is needed for that claim."
+        "question": "Where does TAPPS list the Wildcats for 2026–27?",
+        "answer": "Select 2026/2027 and Football in TAPPS’s official alignment display. New Braunfels Christian Academy appears under Division III, District 3. That display has a separate Football - 6 Man activity."
       },
       {
         "question": "Which building identifies the high school football program?",
@@ -58,10 +58,10 @@ export const BATCH036_AUTHORITY_FOURTH_FIVE = {
       },
       {
         "date": "2026–27",
-        "title": "School posts a varsity-football contact on its athletics resource",
-        "body": "The Wildcats’ official athletics contact sheet verifies the football role for the school year.",
-        "sourceUrl": "https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/902/New_Braunfels_Christian_Academy/debc0194-8926-4bd3-8a37-303eb86eff68/26-27-Wildcat-Athletics-Contact-Sheet-.pdf",
-        "sourceLabel": "Official school district or athletics portal"
+        "title": "TAPPS lists NBCA in Football, Division III, District 3",
+        "body": "The association’s official alignment display, with academic year 2026/2027 and activity Football selected, lists New Braunfels Christian Academy between Holy Cross of San Antonio and St. Francis Episcopal School-Houston. It does not document any game result.",
+        "sourceUrl": "https://tms.tapps.biz/embed-code/alignments/TVE9PQ==?academicYear=3",
+        "sourceLabel": "Texas Association of Private and Parochial Schools official TMS football alignment"
       }
     ],
     "sources": [
@@ -70,7 +70,10 @@ export const BATCH036_AUTHORITY_FOURTH_FIVE = {
       "https://tapps.biz/wp-content/uploads/2025/12/FB-All-District-DIV-III-2526-2.pdf#page=13",
       "https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/902/New_Braunfels_Christian_Academy/debc0194-8926-4bd3-8a37-303eb86eff68/26-27-Wildcat-Athletics-Contact-Sheet-.pdf",
       "https://www.nbcatx.org/page/tapps",
-      "https://www.nbcatx.org/page/athletics-overview/"
+      "https://www.nbcatx.org/page/athletics-overview/",
+      "https://tapps.biz/home/tapps-26-28-alignment/",
+      "https://tms.tapps.biz/embed-code/alignments/TVE9PQ==?academicYear=3",
+      "https://tapps.biz/2026-28-alignment-final/"
     ],
     "association": "NON_UIL_UNVERIFIED",
     "classification": null,
