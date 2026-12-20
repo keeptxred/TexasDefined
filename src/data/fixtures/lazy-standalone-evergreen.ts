@@ -80,7 +80,7 @@ const texasHighSchoolFootballScoresSchedulesStub: Article = {
 const texasHighSchoolFootball2026CalendarStub: Article = {
   id: "evergreen-texas-high-school-football-2026-calendar", brandId: "texasdefined", slug: "texas-high-school-football-2026-season-calendar",
   title: "Texas High School Football 2026 Calendar: Every UIL Week, Playoff Round & State Final",
-  dek: "The official 2026–27 UIL football calendar runs from August practices and Week One through November district certification, five playoff weeks and 12 state championship games at AT&T Stadium.",
+  dek: "Review the completed 2026–27 UIL football calendar, from August practice and district certification through five playoff rounds and all 12 state final scores in Arlington.",
   category: "sports",
   hero: { src: "https://commons.wikimedia.org/wiki/Special:Redirect/file/Arlington_June_2020_4_%28AT%26T_Stadium%29.jpg?width=1600", alt: "AT&T Stadium in Arlington, Texas, site of the 2026 UIL football state championships", width: 1600, height: 1067, credit: "Michael Barera · CC BY-SA 4.0 · Wikimedia Commons" },
   authorId: "a-marisol", publishedAt: "2026-09-19", readingMinutes: 10,

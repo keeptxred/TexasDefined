@@ -1673,10 +1673,24 @@ const footballTeamSeasonOverlay = read(footballTeamSeasonOverlayPath);
     'https://www.uiltexas.org/football',
     'Week One — August 27, 28 and 29',
     'Week Eleven — November 5, 6 and 7',
-    'November 7 is the UIL district-certification deadline',
+    'November 7 was the UIL district-certification deadline',
     'Playoff Week One — November 12, 13 and 14',
     'Playoff Week Three — November 26, 27 and 28',
     'December 16 through Saturday, December 19',
+    '2026 UIL state football championship results',
+    'December 16 — 1A Division II: Strawn 46–38 Matador Motley County',
+    'December 16 — 1A Division I: Gordon 84–64 Jayton',
+    'December 16 — 2A Division II: Windthorst 40–24 Bremond',
+    'December 17 — 3A Division II: Jefferson 72–21 Canadian',
+    'December 17 — 2A Division I: Muenster 28–24 Shiner',
+    'December 17 — 3A Division I: Columbus 14–10 Gunter',
+    'December 18 — 5A Division II: Fort Bend Crawford 55–54 Mansfield Timberview',
+    'December 18 — 4A Division II: Brock 41–0 Robinson',
+    'December 18 — 6A Division II: Sheldon King 41–24 North Crowley',
+    'December 19 — 5A Division I: Frisco Lone Star 56–35 Comal Smithson Valley',
+    'December 19 — 4A Division I: Stephenville 38–0 Lindale',
+    'December 19 — 6A Division I: Allen 42–7 Katy',
+    'Search the current team directory by school, ISD, city or county.',
     '1A Division II at 11:00 a.m.',
     '6A Division I at 7:00 p.m.',
     '/article/texas-high-school-football-scores-schedules',
@@ -1684,6 +1698,9 @@ const footballTeamSeasonOverlay = read(footballTeamSeasonOverlayPath);
     '/texas-high-school-football-teams',
     '/texas-high-school-football-districts',
   ]) requireText(footballCalendarGuide, marker, '2026 football season calendar guide');
+  for (const stale of ['will be crowned', 'is set for AT&T Stadium', 'Search all 1,268 UIL football programs']) {
+    if (footballCalendarGuide.includes(stale)) errors.push(`Completed 2026 football calendar retains obsolete wording: ${stale}`);
+  }
 
   for (const marker of [
     'texasHighSchoolFootballScoresSchedulesStub',
