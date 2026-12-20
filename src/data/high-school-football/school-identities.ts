@@ -14,6 +14,28 @@ export type VerifiedFootballSchoolIdentity = {
 // Verify identities classification-first (6A, then 5A through 1A); the original user-supplied seed list
 // must never control profile availability, public order, or enrichment priority.
 export const VERIFIED_FOOTBALL_SCHOOL_IDENTITIES: readonly VerifiedFootballSchoolIdentity[] = [
+  // Batch043: append only exact new school identities, preserving earlier evidence.
+  {"slug": "rocksprings", "mascot": "Angoras", "sourceUrl": "https://www.rockspringsisd.net/athleticsinformation", "sourceLabel": "Official school or district mascot evidence", "verifiedAt": "2026-12-17"},
+  {"slug": "rogers", "mascot": "Eagles", "sourceUrl": "https://www.rogersisd.org/high-school-home", "sourceLabel": "Official school or district mascot evidence", "verifiedAt": "2026-12-17"},
+  {"slug": "roma", "mascot": "Gladiators", "sourceUrl": "https://rhs.romaisd.com/clubs-and-athletics/gladiator-football", "sourceLabel": "Official school or district mascot evidence", "verifiedAt": "2026-12-17"},
+  {"slug": "ropes", "mascot": "Eagles", "sourceUrl": "https://www.ropesisd.us/athletics/football", "sourceLabel": "Official school or district mascot evidence", "verifiedAt": "2026-12-17"},
+  {"slug": "roscoe-collegiate", "mascot": "Plowboys", "sourceUrl": "https://www.roscoe.esc14.net/upload/page/0101/Official%202025-2026%20RCISD%20Elementary%20Student%20Handbook.docx.pdf#page=6", "sourceLabel": "Official school or district mascot evidence", "verifiedAt": "2026-12-17"},
+  {"slug": "roscoe-highland", "mascot": "Hornets", "sourceUrl": "https://www.highland.esc14.net/live-feed/", "sourceLabel": "Official school or district mascot evidence", "verifiedAt": "2026-12-17"},
+  {"slug": "rosebud-lott", "mascot": "Cougars", "sourceUrl": "https://www.rlisd.org/o/rlhs/article/1317738/", "sourceLabel": "Official school or district mascot evidence", "verifiedAt": "2026-12-17"},
+  {"slug": "rosenberg-lamar-consolidated", "mascot": "Mustangs", "sourceUrl": "https://lamarchs.lcisd.org/", "sourceLabel": "Official school or district mascot evidence", "verifiedAt": "2026-12-17"},
+  {"slug": "rosenberg-terry", "mascot": "Rangers", "sourceUrl": "https://terryhs.lcisd.org/", "sourceLabel": "Official school or district mascot evidence", "verifiedAt": "2026-12-17"},
+  {"slug": "rotan", "mascot": "Yellowhammers", "sourceUrl": "https://www.rotan.org/live-feed?page_no=2", "sourceLabel": "Official school or district mascot evidence", "verifiedAt": "2026-12-17"},
+  {"slug": "round-rock-cedar-ridge", "mascot": "Raiders", "sourceUrl": "https://forestcreek.roundrockisd.org/o/cedarridge/page/about-us", "sourceLabel": "Official school or district mascot evidence", "verifiedAt": "2026-12-17"},
+  {"slug": "round-rock-mcneil", "mascot": "Mavericks", "sourceUrl": "https://mcneil.roundrockisd.org/o/mcneil/page/about-us", "sourceLabel": "Official school or district mascot evidence", "verifiedAt": "2026-12-17"},
+  {"slug": "round-rock-stony-pt", "mascot": "Tigers", "sourceUrl": "https://cedarvalley.roundrockisd.org/o/stonypoint/page/about-us", "sourceLabel": "Official school or district mascot evidence", "verifiedAt": "2026-12-17"},
+  {"slug": "round-rock-westwood", "mascot": "Warriors", "sourceUrl": "https://westwood.roundrockisd.org/o/westwood/page/about-us", "sourceLabel": "Official school or district mascot evidence", "verifiedAt": "2026-12-17"},
+  {"slug": "royal", "mascot": "Falcons", "sourceUrl": "https://www.royal-isd.net/page/falcon-athletics", "sourceLabel": "Official school or district mascot evidence", "verifiedAt": "2026-12-17"},
+  {"slug": "rule", "mascot": "Bobcats", "sourceUrl": "https://www.rule.esc14.net/pages/uploaded_files/school%20calendar%202024%20-%202024_25%20calendar.pdf#page=1", "sourceLabel": "Official school or district mascot evidence", "verifiedAt": "2026-12-17"},
+  {"slug": "runge", "mascot": "Yellowjackets", "sourceUrl": "https://www.rungeisd.org/vimages/shared/vnews/stories/4db86d7173ff3/2021-2022%20Athletic%20Handbook%20%20%20BA%2007.26.2021.pdf#page=1", "sourceLabel": "Official school or district mascot evidence", "verifiedAt": "2026-12-17"},
+  {"slug": "rusk", "mascot": "Eagles", "sourceUrl": "https://rhs.ruskisd.net/about-us-2", "sourceLabel": "Official school or district mascot evidence", "verifiedAt": "2026-12-17"},
+  {"slug": "sabinal", "mascot": "Yellowjackets", "sourceUrl": "https://www.sabinalisd.net/athletics", "sourceLabel": "Official school or district mascot evidence", "verifiedAt": "2026-12-17"},
+  {"slug": "sabine-pass", "mascot": "Sharks", "sourceUrl": "https://www.sabinepass.net/", "sourceLabel": "Official school or district mascot evidence", "verifiedAt": "2026-12-17"},
+  {"slug": "sadler-s-and-s-consolidated", "mascot": "Rams", "sourceUrl": "https://www.sscisd.net/high-school", "sourceLabel": "Official school or district mascot evidence", "verifiedAt": "2026-12-17"},
   // Batch035 adds only previously absent identities; existing sourced records remain unchanged.
   {"slug":"midland-greenwood","mascot":"Rangers","sourceUrl":"https://www.greenwood.esc18.net/","sourceLabel":"Official school, district, or UIL mascot evidence","verifiedAt":"2026-12-17"},
   {"slug":"midlothian-heritage","mascot":"Jaguars","sourceUrl":"https://www.midlothianisd.org/departments/fine-arts/band/heritage-hs-jaguar-band","sourceLabel":"Official school, district, or UIL mascot evidence","verifiedAt":"2026-12-17"},
