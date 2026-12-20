@@ -1,0 +1,35 @@
+{
+  "status": "SOURCE_PREP_ONLY",
+  "records": [
+    {
+      "slug": "new-deal",
+      "mascot": "Lions",
+      "identitySource": "https://www.ndisd.net/apps/events/2026/11/19/62104009/?id=0",
+      "watch": "https://www.ndisd.net/apps/pages/FOOTBALL"
+    },
+    {
+      "slug": "new-home",
+      "mascot": "Leopards",
+      "identitySource": "https://www.newhomeisd.org/current/FootballSchedules.pdf#page=1",
+      "watch": "https://www.newhomeisd.org/football"
+    },
+    {
+      "slug": "new-london-west-rusk",
+      "mascot": "Raiders",
+      "identitySource": "https://www.westruskisd.org/about-us",
+      "watch": "https://www.westruskisd.org/departments/athletics"
+    },
+    {
+      "slug": "new-waverly",
+      "mascot": "Bulldogs",
+      "identitySource": "https://www.new-waverly.k12.tx.us/",
+      "watch": "https://www.new-waverly.k12.tx.us/o/nwa/athletics/"
+    },
+    {
+      "slug": "newcastle",
+      "mascot": "Bobcats",
+      "identitySource": "https://files.smartsites.parentsquare.com/10817/newcastle_isd_parent_student_school_compact_2026-2027_final_1docx_-_google_docs.pdf",
+      "watch": "https://newcastleisd.net/251183_3"
+    }
+  ]
+}
