@@ -1,0 +1,278 @@
+export const BATCH047_RUNTIME = [
+  {
+    "slug": "silsbee",
+    "county": "hardin",
+    "address": "1575 Highway 96 North, Silsbee, TX 77656",
+    "nces": "484023004562",
+    "source": "https://nces.ed.gov/ccd/schoolsearch/school_list.asp?Miles=15&Search=1&Zip=77612",
+    "addressSource": "https://shs.silsbeeisd.org/about-us/general-information/about-us",
+    "name": "Silsbee Tigers",
+    "schedule": "https://www.silsbeeisd.org/athletics",
+    "mascot": "Tigers"
+  },
+  {
+    "slug": "silverton",
+    "county": "briscoe",
+    "address": "700 Loretta Street, Silverton, TX 79257",
+    "nces": "484029004565",
+    "source": "https://www.silvertonisd.net/vimages/shared/vnews/stories/699c8077f3c54/Silverton%20ISD%20Superintendent%20Search%20-%20Region%2016%20ESC%20%281%29.pdf",
+    "addressSource": "https://www.silvertonisd.net/vnews/display.v/ContactUs",
+    "name": "Silverton Owls",
+    "schedule": "https://www.silvertonisd.net/vnews/display.v/ART/6970e3960b4e1",
+    "mascot": "Owls"
+  },
+  {
+    "slug": "simms-bowie",
+    "county": "bowie",
+    "address": "7497 U.S. Highway 67 West, Simms, TX 75574",
+    "nces": "484032004567",
+    "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=484032004567&Search=1",
+    "addressSource": "https://www.simmsisd.net/88515_1",
+    "name": "Simms Bowie Pirates",
+    "schedule": "https://www.simmsisd.net/88515_1",
+    "mascot": "Pirates"
+  },
+  {
+    "slug": "sinton",
+    "county": "san-patricio",
+    "address": "400 North Pirate Boulevard, Sinton, TX 78387",
+    "nces": "484035004571",
+    "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=484035004571&Search=1",
+    "addressSource": "https://www.sintonisd.net/shs",
+    "name": "Sinton Pirates",
+    "schedule": "https://www.sintonisd.net/football",
+    "mascot": "Pirates"
+  },
+  {
+    "slug": "skidmore-tynan",
+    "county": "bee",
+    "address": "213 West Walton, Skidmore, TX 78389",
+    "nces": "484041004576",
+    "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=484041004576&Search=1",
+    "addressSource": "https://hs.stbobcats.net/en-US",
+    "name": "Skidmore-Tynan Bobcats",
+    "schedule": "https://stbobcats.net/en-US/athletics-6baa8bc1",
+    "mascot": "Bobcats"
+  },
+  {
+    "slug": "slaton",
+    "county": "lubbock",
+    "address": "105 North 20th Street, Slaton, TX 79364",
+    "nces": "484044004579",
+    "source": "https://rptsvr1.tea.texas.gov/cgi/sas/broker?_debug=0&_program=perfrept.perfmast.sas&_service=marykay&ccyy=2026&dds_report=D7&id=152903001&lev=C&prgopt=reports%2Facct%2Fcomparison_group.sas",
+    "addressSource": "https://www.esc17.net/page/district.slaton",
+    "name": "Slaton Tigers",
+    "schedule": "https://slatonisd.net/36266_3",
+    "mascot": "Tigers"
+  },
+  {
+    "slug": "smithville",
+    "county": "bastrop",
+    "address": "285 Highway 95 South, Smithville, TX 78957",
+    "nces": "484055004590",
+    "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=484055004590&Search=1",
+    "addressSource": "https://shs.smithvilleisd.org/o/shs/page/contact-us",
+    "name": "Smithville Tigers",
+    "schedule": "https://shs.smithvilleisd.org/o/shs/page/athletics",
+    "mascot": "Tigers"
+  },
+  {
+    "slug": "smyer",
+    "county": "hockley",
+    "address": "401 Lincoln Street, Smyer, TX 79367",
+    "nces": "484059004593",
+    "source": "https://www.esc17.net/page/district.smyer",
+    "addressSource": "https://www.smyer-isd.org/",
+    "name": "Smyer Bobcats",
+    "schedule": "https://www.smyer-isd.org/37055_2",
+    "mascot": "Bobcats"
+  },
+  {
+    "slug": "snook",
+    "county": "burleson",
+    "address": "10110 Farm-to-Market Road 2155, Somerville, TX 77879",
+    "nces": "484062004595",
+    "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=484062004595&Search=1",
+    "addressSource": "https://www.snookisd.org/page/about-snook-isd",
+    "name": "Snook Bluejays",
+    "schedule": "https://www.snookisd.org/athletics-2",
+    "mascot": "Bluejays"
+  },
+  {
+    "slug": "snyder",
+    "county": "scurry",
+    "address": "3801 Austin Avenue, Snyder, TX 79549",
+    "nces": "484065004601",
+    "source": "https://rptsvr1.tea.texas.gov/cgi/sas/broker?_debug=0&_program=perfrept.perfmast.sas&_service=marykay&ccyy=2026&id=208902&lev=D&prgopt=reports%2Facct%2Fca.sas",
+    "addressSource": "https://www.snyderisd.net/page/our-district",
+    "name": "Snyder Tigers",
+    "schedule": "https://www.snyderisd.net/page/athletics",
+    "mascot": "Tigers"
+  },
+  {
+    "slug": "somerset",
+    "county": "bexar",
+    "address": "7650 South Loop 1604 West, Somerset, TX 78069",
+    "nces": "484074004623",
+    "source": "https://rptsvr1.tea.texas.gov/cgi/sas/broker?_debug=0&_program=perfrept.perfmast.sas&_service=marykay&ccyy=2026&dds_report=D9&id=015909001&lev=C&prgopt=reports%2Facct%2Fdistinctions.sas",
+    "addressSource": "https://www.sisdk12.net/o/shs/page/contact-our-school/",
+    "name": "Somerset Bulldogs",
+    "schedule": "https://www.sisdk12.net/o/shs/athletics",
+    "mascot": "Bulldogs"
+  },
+  {
+    "slug": "somerville",
+    "county": "burleson",
+    "address": "570 8th Street, Somerville, TX 77879",
+    "nces": "484077004626",
+    "source": "https://rptsvr1.tea.texas.gov/cgi/sas/broker?_debug=0&_program=perfrept.perfmast.sas&_service=marykay&ccyy=2026&dds_report=D9&id=026902001&lev=C&prgopt=reports%2Facct%2Fdistinctions.sas",
+    "addressSource": "https://www.somervilleisd.org/o/shs",
+    "name": "Somerville Yeguas",
+    "schedule": "https://www.somervilleisd.org/o/shs/athletics",
+    "mascot": "Yeguas"
+  },
+  {
+    "slug": "sonora",
+    "county": "sutton",
+    "address": "807 South Concho Avenue, Sonora, TX 76950",
+    "nces": "484080004629",
+    "source": "https://rptsvr1.tea.texas.gov/cgi/sas/broker?_debug=0&_program=perfrept.perfmast.sas&_service=marykay&ccyy=2025&id=218901&lev=D&prgopt=reports%2Facct%2Fca.sas",
+    "addressSource": "https://www.sonoraisd.net/contact_us",
+    "name": "Sonora Broncos",
+    "schedule": "https://www.sonoraisd.net/district/calendars__schedules/athletic_page",
+    "mascot": "Broncos"
+  },
+  {
+    "slug": "south-garland",
+    "county": "dallas",
+    "address": "600 Colonel Drive, Garland, TX 75043",
+    "nces": "482034002042",
+    "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=482034002042&Search=1",
+    "addressSource": "https://www.garlandisd.net/choose-your-school/school-directory/south-garland-high-school",
+    "name": "South Garland Titans",
+    "schedule": "https://www.garlandisdschools.net/sghs/athletics/mens-football",
+    "mascot": "Titans"
+  },
+  {
+    "slug": "south-grand-prairie",
+    "county": "dallas",
+    "address": "301 West Warrior Trail, Grand Prairie, TX 75052",
+    "nces": "482142002162",
+    "source": "https://rptsvr1.tea.texas.gov/cgi/sas/broker?_debug=0&_program=perfrept.perfmast.sas&_service=marykay&ccyy=2026&dds_report=D9&id=057910003&lev=C&prgopt=reports%2Facct%2Fdistinctions.sas",
+    "addressSource": "https://sgphs.gpisd.org/",
+    "name": "South Grand Prairie Warriors",
+    "schedule": "https://sgphs.gpisd.org/athletics/printable-schedules-and-additional-sport-information",
+    "mascot": "Warriors"
+  },
+  {
+    "slug": "south-san-antonio",
+    "county": "bexar",
+    "address": "7535 Barlite Boulevard, San Antonio, TX 78224",
+    "nces": "484068004617",
+    "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=484068004617&Search=1",
+    "addressSource": "https://ssahs.southsanisd.net/about-us",
+    "name": "South San Antonio Bobcats",
+    "schedule": "https://ssahs.southsanisd.net/calendar",
+    "mascot": "Bobcats"
+  },
+  {
+    "slug": "southland",
+    "county": "garza",
+    "address": "190 Eighth Street, Southland, TX 79364",
+    "nces": "484089004650",
+    "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=484089004650&Search=1",
+    "addressSource": "https://www.esc17.net/page/district.southland",
+    "name": "Southland Eagles",
+    "schedule": "https://www.southlandisd.net/227147_3",
+    "mascot": "Eagles"
+  },
+  {
+    "slug": "southwest-legacy",
+    "county": "bexar",
+    "address": "4495 Southwest Verano Parkway Building 100, Von Ormy, TX 78073",
+    "nces": "484095012867",
+    "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=484095012867&Search=1",
+    "addressSource": "https://swlhs.swisd.net/apps/contact/",
+    "name": "Southwest Legacy Titans",
+    "schedule": "https://www.swisd.net/apps/pages/index.jsp?pREC_ID=2318366&type=d&uREC_ID=2624505",
+    "mascot": "Titans"
+  },
+  {
+    "slug": "spearman",
+    "county": "hansford",
+    "address": "403 East 11th Avenue, Spearman, TX 79081",
+    "nces": "484101004664",
+    "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?County=Hansford+County&ID=484101004664&Search=1&State=48",
+    "addressSource": "https://www.spearmanisd.net/",
+    "name": "Spearman Lynx",
+    "schedule": "https://www.spearmanisd.net/live-feed/",
+    "mascot": "Lynx"
+  },
+  {
+    "slug": "splendora",
+    "county": "montgomery",
+    "address": "23747 Farm-to-Market Road 2090, Splendora, TX 77372",
+    "nces": "484107004669",
+    "source": "https://rptsvr1.tea.texas.gov/cgi/sas/broker?_debug=0&_program=perfrept.perfmast.sas&_service=marykay&ccyy=2026&id=170907001&lev=C&prgopt=reports%2Facct%2Fcomparison_group.sas",
+    "addressSource": "https://highschool.splendoraisd.org/",
+    "name": "Splendora Wildcats",
+    "schedule": "https://www.splendoraisd.org/250976_3",
+    "mascot": "Wildcats"
+  },
+  {
+    "slug": "spring",
+    "county": "harris",
+    "address": "19428 Interstate 45 North, Spring, TX 77373",
+    "nces": "484122004720",
+    "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=484122004720&Search=1",
+    "addressSource": "https://www.springisd.org/o/shs",
+    "name": "Spring Lions",
+    "schedule": "https://shs.springisd.org/page/athletics",
+    "mascot": "Lions"
+  },
+  {
+    "slug": "spring-dekaney",
+    "county": "harris",
+    "address": "22351 Imperial Valley Drive, Houston, TX 77073",
+    "nces": "484122010786",
+    "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=484122010786&Search=1",
+    "addressSource": "https://dhs.springisd.org/o/dhs/page/contact-us",
+    "name": "Dekaney Wildcats",
+    "schedule": "https://dhs.springisd.org/o/dhs/athletics",
+    "mascot": "Wildcats"
+  },
+  {
+    "slug": "spring-westfield",
+    "county": "harris",
+    "address": "16713 Ella Boulevard, Houston, TX 77090",
+    "nces": "484122004721",
+    "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=484122004721&Search=1",
+    "addressSource": "https://whs.springisd.org/o/whs/page/about-westfield",
+    "name": "Westfield Mustangs",
+    "schedule": "https://whs.springisd.org/athletics",
+    "mascot": "Mustangs"
+  },
+  {
+    "slug": "springtown",
+    "county": "parker",
+    "address": "915 West Highway 199, Springtown, TX 76082",
+    "nces": "484128004729",
+    "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=484128004729&Search=1",
+    "addressSource": "https://www.springtownisd.net/o/shs/page/contact-us",
+    "name": "Springtown Porcupines",
+    "schedule": "https://www.springtownisd.net/o/shs/athletics",
+    "mascot": "Porcupines"
+  },
+  {
+    "slug": "spur",
+    "county": "dickens",
+    "address": "800 North Williams Avenue, Spur, TX 79370",
+    "nces": "480000204732",
+    "source": "https://rptsvr1.tea.texas.gov/cgi/sas/broker?_debug=0&_program=perfrept.perfmast.sas&_service=marykay&ccyy=2026&id=063903001&lev=C&prgopt=reports%2Facct%2Fcomparison_group.sas",
+    "addressSource": "https://www.spurbulldogs.com/page/contact-us",
+    "name": "Spur Bulldogs",
+    "schedule": "https://www.spurbulldogs.com/athletics",
+    "mascot": "Bulldogs"
+  }
+] as const;
+export const BATCH047_COUNTY_EDGES = BATCH047_RUNTIME.map(({ slug, county, name }) => ({slug, county, name, context: "Verified school campus in this county; confirm the game venue separately."}));
