@@ -5,7 +5,7 @@ export const BATCH049_AUTHORITY_SECOND_FIVE = {
     "name": "Thorndale Bulldogs",
     "seo": {
       "title": "Thorndale Bulldogs Football: Schedule & UIL Guide",
-      "description": "Follow Thorndale Bulldogs varsity football with official school updates, documented milestones and the current UIL district."
+      "description": "Find Thorndale Bulldogs varsity football dates, the separate JV spreadsheet tab, homecoming vs. Thrall and 2A DI District 13."
     },
     "overview": [
       "Thorndale High School’s physical address is 300 North Main Street in Milam County. Its federal entry separately gives a post-office box. The mailing box cannot route a visitor, and the street address identifies the high school rather than a promised gate for every varsity football fixture.",
@@ -88,7 +88,7 @@ export const BATCH049_AUTHORITY_SECOND_FIVE = {
     "name": "Thrall Tigers",
     "seo": {
       "title": "Thrall Tigers Football: Schedule & UIL Guide",
-      "description": "Follow Thrall Tigers varsity football with official school updates, documented milestones and the current UIL district."
+      "description": "Follow Thrall Tigers football, school-posted varsity results, the distinct Thorndale rivalry dates and 3A DII District 13."
     },
     "overview": [
       "Thrall High School’s federal record gives 601 South Bounds Street in Williamson County. The athletics website’s district footer instead lists 107 South Bounds; its locator and mail lines are not interchangeable. For a specific game, open its own listing rather than assigning a stadium entrance from either address.",
@@ -170,7 +170,7 @@ export const BATCH049_AUTHORITY_SECOND_FIVE = {
     "name": "Three Rivers Bulldogs",
     "seo": {
       "title": "Three Rivers Bulldogs Football: Schedule & UIL Guide",
-      "description": "Follow Three Rivers Bulldogs varsity football with official school updates, documented milestones and the current UIL district."
+      "description": "Find Three Rivers Bulldogs varsity football tickets, dated Furlow-Johanson Field listings and 2A DII District 15—not Three Way School."
     },
     "overview": [
       "The Three Rivers Bulldogs represent the Three Rivers Junior/Senior High School campus at 351 South School Road in Live Oak County. The elementary school has a different South School Road number. Use the secondary-school record to identify the team and the sport-specific ticket page to identify the venue.",
@@ -251,7 +251,7 @@ export const BATCH049_AUTHORITY_SECOND_FIVE = {
     "name": "Three Way School Braves",
     "seo": {
       "title": "Three Way School Braves Football: Schedule & UIL Guide",
-      "description": "Follow Three Way School Braves varsity football with official school updates, documented milestones and the current UIL district."
+      "description": "Explore Three Way Braves six-man football, the physical Erath County campus, district bulletin and 1A DII District 13."
     },
     "overview": [
       "The Three Way Junior High/High School campus is at 21350 Highway 67, Stephenville mailing address, in Erath County. The Three Way district publishes a separate 247 County Road 207 office address and serves parts of Erath and Somervell. Neither its service area nor its postal city changes the campus’s county.",
@@ -334,7 +334,7 @@ export const BATCH049_AUTHORITY_SECOND_FIVE = {
     "name": "Throckmorton Greyhounds",
     "seo": {
       "title": "Throckmorton Greyhounds Football: Schedule & UIL Guide",
-      "description": "Follow Throckmorton Greyhounds varsity football with official school updates, documented milestones and the current UIL district."
+      "description": "Find Throckmorton Greyhounds six-man football, dated school-announced schedule corrections and 1A DII District 10."
     },
     "overview": [
       "The Greyhounds are based at the federal PK–12 campus listed as Throckmorton Collegiate ISD School. Its exact public-school address is 210 College Street, Throckmorton County. The district’s home page identifies the same school community and mascot. The address identifies the institution, not a visitor gate for every event.",

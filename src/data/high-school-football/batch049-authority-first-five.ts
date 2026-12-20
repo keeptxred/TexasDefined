@@ -5,7 +5,7 @@ export const BATCH049_AUTHORITY_FIRST_FIVE = {
     "name": "Texarkana Liberty-Eylau Leopards",
     "seo": {
       "title": "Texarkana Liberty-Eylau Leopards Football: Schedule & UIL Guide",
-      "description": "Follow Texarkana Liberty-Eylau Leopards varsity football with official school updates, documented milestones and the current UIL district."
+      "description": "Distinguish Liberty-Eylau from Texarkana’s other programs, find the Leopards’ varsity schedule, 3A DI District 8 and documented 1999 and 2006 titles."
     },
     "overview": [
       "Liberty-Eylau High School is the Bowie County campus on Leopard Drive. The federal school record gives 2905 Leopard Drive; the district athletics site displays 2901 as its footer. Use the school address to identify the Leopards, not to navigate to a spectator entrance or to assume every listed sport plays there.",
@@ -88,7 +88,7 @@ export const BATCH049_AUTHORITY_FIRST_FIVE = {
     "name": "Texarkana Pleasant Grove Hawks",
     "seo": {
       "title": "Texarkana Pleasant Grove Hawks Football: Schedule & UIL Guide",
-      "description": "Follow Texarkana Pleasant Grove Hawks varsity football with official school updates, documented milestones and the current UIL district."
+      "description": "Find Pleasant Grove Hawks varsity football, its 2017 title, 4A DII District 8 and separate McKnight Road campus and game instructions."
     },
     "overview": [
       "Pleasant Grove High School’s Bowie County campus is 5406 McKnight Road, Texarkana. The district athletics department posts 5405 McKnight Road for its contact listing. A football visitor needs the actual game instructions rather than a navigation guess based on the one-digit difference between the two directory addresses.",
@@ -172,7 +172,7 @@ export const BATCH049_AUTHORITY_FIRST_FIVE = {
     "name": "Texarkana Texas High Tigers",
     "seo": {
       "title": "Texarkana Texas High Tigers Football: Schedule & UIL Guide",
-      "description": "Follow Texarkana Texas High Tigers varsity football with official school updates, documented milestones and the current UIL district."
+      "description": "Explore Texas High Tigers football in Bowie County, the 2002 UIL title, Texas Tiger Football calendar and 5A DII District 6."
     },
     "overview": [
       "Texas High School is the Texarkana ISD campus at 4001 Summerhill Road in Bowie County. Looking up Texas High without the city or school district can surface Texas City High School instead. Its Tigers identity and Summerhill campus address are the useful checks before opening a schedule or a football ticket.",
@@ -255,7 +255,7 @@ export const BATCH049_AUTHORITY_FIRST_FIVE = {
     "name": "Texas City Stingarees",
     "seo": {
       "title": "Texas City Stingarees Football: Schedule & UIL Guide",
-      "description": "Follow Texas City Stingarees varsity football with official school updates, documented milestones and the current UIL district."
+      "description": "Follow Texas City Stingarees football, 5A DII District 10 and the distinct 2026 playoff sites at Stingaree Stadium and The Rig in Pearland."
     },
     "overview": [
       "Texas City High School is the Galveston County campus at 1431 Ninth Avenue North. It is the Stingarees’ school, not Texas High in Texarkana. The TCISD school feed calls the team both Stingarees and Stings; look for the full school and opponent when a local post uses the short nickname.",
@@ -338,11 +338,11 @@ export const BATCH049_AUTHORITY_FIRST_FIVE = {
     "name": "Texas Wind Waco Skyhawks",
     "seo": {
       "title": "Texas Wind Waco Skyhawks Football: Schedule & TAIAO Guide",
-      "description": "Follow Texas Wind Waco Skyhawks varsity football with official school updates, documented milestones and the TAIAO competition context."
+      "description": "Follow Waco’s Texas Wind Skyhawks homeschool six-man football, the official varsity schedule, TAIAO membership and verified 2025 Division I title."
     },
     "overview": [
       "Texas Wind Athletics describes itself as a Waco sports organization for homeschool athletes, not a conventional high school. It calls the team the Skyhawks and fields separate varsity, JV, junior-high and younger programs. Readers looking for varsity tackle should select the high-school varsity team instead of using the broader organization calendar.",
-      "The football program explains that the varsity and JV format is six-man tackle and that it competes with public, private and homeschool teams. The program expressly identifies football with the Texas Association of Independent Athletic Organizations. That does not establish a UIL district or a particular current TAIAO division, which are not claimed here.",
+      "The organization explains that varsity and JV play six-man tackle and identifies its football program with the Texas Association of Independent Athletic Organizations. TAIAO’s official championship history records Waco Texas Wind as the 2025 Division I varsity six-man champion, defeating BVCHEA 56–44. That is evidence of the historical title and format, not a new season’s numeric alignment or district.",
       "Texas Wind lists 1100 East Lake Shore Drive as its home game field and practice location. That is not a school campus. The 2026 varsity calendar even posts a contest tagged vs. Methodist Children’s Home at the other organization’s Herring Avenue location, so use the address in each dated entry.",
       "The September 19 varsity listing named Founders Classical Academy at the Waco field. The October 9 listing named Wise County Homeschool Athletics at the same field. These entries identify the scheduled opponents and venue; they do not establish the final score, any playoff advancement or whether a later notice changed an event.",
       "Open Texas Wind’s official current varsity schedule, then compare the listing with the latest event or ticket notice if traveling. A program may play an opponent from another association without joining that opponent’s district. Search the full Skyhawks program name rather than assuming a conventional Waco enrollment boundary or a school conference. Use the program’s own varsity rules and current Skyhawks schedule for its homeschool competition identity. The field named for an event is not an academic campus or district boundary."
@@ -365,8 +365,8 @@ export const BATCH049_AUTHORITY_FIRST_FIVE = {
         "answer": "No. The August 21 official varsity listing marked Methodist Children’s Home as vs. but supplied a Herring Avenue location."
       },
       {
-        "question": "Which association does the program itself identify?",
-        "answer": "The football page identifies TAIAO membership; this guide does not assign an unverified division or district."
+        "question": "Which association and title does the primary record verify?",
+        "answer": "Texas Wind’s football page identifies TAIAO membership; the association’s championship archive credits Waco Texas Wind with the 2025 Division I title. A new season’s division or district requires a separate current record."
       },
       {
         "question": "Where can I check the exact Skyhawks fixture?",
@@ -375,11 +375,11 @@ export const BATCH049_AUTHORITY_FIRST_FIVE = {
     ],
     "milestones": [
       {
-        "date": "2026-08-21",
-        "title": "Methodist Children’s Home listing names another site",
-        "body": "Texas Wind’s varsity schedule listed Methodist Children’s Home on Herring Avenue, despite marking the contest vs. rather than away.",
-        "sourceUrl": "https://www.txwindathletics.net/team/275554/games",
-        "sourceLabel": "Official school district or state football record"
+        "date": "2025",
+        "title": "TAIAO verifies Texas Wind's Division I varsity six-man title",
+        "body": "The association’s championship history identifies Waco Texas Wind as champion over BVCHEA, 56–44, with an unbeaten 14–0 season; this is the 2025 result, not the current season.",
+        "sourceUrl": "https://taiao.org/champions?sport=football",
+        "sourceLabel": "TAIAO official championship history"
       },
       {
         "date": "2026-09-19",
@@ -402,7 +402,9 @@ export const BATCH049_AUTHORITY_FIRST_FIVE = {
       "https://windathletics.sportngin.com/",
       "https://windathletics.sportngin.com/txwindfootball",
       "https://www.txwindathletics.net/program/football/21173",
-      "https://www.txwindathletics.net/about/about-us/90428"
+      "https://www.txwindathletics.net/about/about-us/90428",
+      "https://taiao.org/champions?sport=football",
+      "https://taiao.org/news/2026-taiao-steering-committee-nominees"
     ],
     "association": "NON_UIL_UNVERIFIED",
     "classification": null,
@@ -420,7 +422,16 @@ export const BATCH049_AUTHORITY_FIRST_FIVE = {
       "format": "Six-man tackle",
       "division": null,
       "district": null,
-      "source": "https://windathletics.sportngin.com/txwindfootball"
+      "source": "https://www.txwindathletics.net/program/football/21173",
+      "currentDivision": null,
+      "currentDistrict": null,
+      "verifiedAt": "2026-12-20",
+      "history": {
+        "season": "2025",
+        "division": "Division I",
+        "champion": true,
+        "source": "https://taiao.org/champions?sport=football"
+      }
     }
   }
 } as const;

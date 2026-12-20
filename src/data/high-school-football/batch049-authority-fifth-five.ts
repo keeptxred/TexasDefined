@@ -5,7 +5,7 @@ export const BATCH049_AUTHORITY_FIFTH_FIVE = {
     "name": "Trinity Tigers",
     "seo": {
       "title": "Trinity Tigers Football: Schedule & UIL Guide",
-      "description": "Follow Trinity Tigers varsity football with exact campus identity, dated evidence and an official schedule source."
+      "description": "Follow Trinity ISD Tigers varsity football, the physical Trinity County campus, dated Groveton and Diboll fixtures and 3A DI District 9."
     },
     "overview": [
       "Trinity High School is the Trinity ISD school at 500 East Caroline Street in Trinity County. The district serves territory in Walker County too, but the federal high-school record locates the campus in Trinity County. Do not derive the physical county from the district's entire attendance area.",
@@ -90,14 +90,14 @@ export const BATCH049_AUTHORITY_FIFTH_FIVE = {
     "name": "Trinity Leadership Cedar Hill Tigers",
     "seo": {
       "title": "Trinity Leadership Cedar Hill Football: Official Schedule",
-      "description": "Follow Trinity Leadership Cedar Hill Tigers varsity football with exact campus identity, dated evidence and an official schedule source."
+      "description": "Find Trinity Leadership Cedar Hill Tigers football, the Dallas County site, shared accountability identity and UIL 3A DII District 6."
     },
     "overview": [
-      "Trinity Leadership Cedar Hill’s public charter secondary campus is at 1231 East Pleasant Run Road in Dallas County. Its charter network also runs a distinct Arlington location at 2001 Brown Boulevard, which is the address in the readily available federal school record. Do not attach the Arlington identifier to this football campus.",
+      "Trinity Leadership Cedar Hill’s public charter secondary site is at 1231 East Pleasant Run Road in Dallas County. The charter’s distinct Arlington site is at 2001 Brown Boulevard; the readily available federal record uses the Arlington address. The district accountability page combines Arlington and Cedar Hill and links the TEA federal report for Trinity Leadership, number 226801003. That is shared accountability reporting, not a Cedar Hill-specific NCES identifier.",
       "The Cedar Hill Tigers are not Cedar Hill High School’s Longhorns, and not Trinity ISD’s Tigers in Trinity. The district’s Cedar Hill transportation page directly uses the Tiger name. The varsity video provider still displays an older Trinity Christian label in places; the actual team title and broadcast identify Cedar Hill.",
       "The current UIL 3A Division II District 6 football list specifically names Trinity Leadership Cedar Hill. The school’s own athletics page identifies eleven-man UIL football. This is not a private-league placement carried forward from an old school name, nor is it a claim that every charter-network campus has a separate varsity team.",
       "The program’s varsity Hudl account identifies the September 4, 2026 Life Oak Cliff fixture and the October 16 Inspired Vision recap. The school-origin broadcast for the latter shows Cedar Hill winning 44–6. Its player timestamp crosses into October 17 in UTC, so keep the October 16 local archive date.",
-      "Start at the school’s athletics schedule page and choose the Cedar Hill team or ticket link rather than the one for Arlington. Check the dated matchup if traveling. The school’s permanent Cedar Hill address and its ticket vendor’s entries for other sports do not establish the location of a future football game. Treat the Cedar Hill campus and its active varsity schedule as verified facts while leaving its precise federal or state school ID unset. The Arlington listing does not identify this school."
+      "Start at the school’s athletics schedule page and choose the Cedar Hill team or ticket link rather than the one for Arlington. Check the dated matchup if traveling. The school’s permanent Cedar Hill address and ticket entries for other sports do not establish a future football site. The district's combined accountability publication verifies the shared reporting identity separately from the Dallas County physical site. No distinct Cedar Hill-specific federal school ID is established."
     ],
     "faq": [
       {
@@ -105,8 +105,8 @@ export const BATCH049_AUTHORITY_FIFTH_FIVE = {
         "answer": "Only the Dallas County Cedar Hill secondary campus at 1231 East Pleasant Run Road."
       },
       {
-        "question": "Is the federal Arlington record for this team’s physical campus?",
-        "answer": "No. It shows an Arlington address in Tarrant County and is not evidence of a Cedar Hill-specific NCES identifier."
+        "question": "Does Trinity Leadership’s accountability number identify a separate Cedar Hill federal campus?",
+        "answer": "No. The district groups Arlington and Cedar Hill under a single TEA report numbered 226801003; the federal address record identifies Arlington. Use the Cedar Hill school address for the distinct physical site."
       },
       {
         "question": "Does Trinity Leadership Cedar Hill compete in UIL football?",
@@ -127,11 +127,11 @@ export const BATCH049_AUTHORITY_FIFTH_FIVE = {
     ],
     "milestones": [
       {
-        "date": "2026-09-04",
-        "title": "Exact current varsity Life Oak Cliff recap",
-        "body": "The Cedar Hill school’s varsity Hudl archive identifies Life Oak Cliff on the September 4 local game date.",
-        "sourceUrl": "https://fan.hudl.com/usa/tx/cedar-hill/organization/13277/trinity-christian-high-school/team/29883/boys-varsity-football",
-        "sourceLabel": "Official school district or athletic conference record"
+        "date": "2024–25",
+        "title": "District posts joint Arlington and Cedar Hill federal report",
+        "body": "The district accountability page groups the two locations together and links TEA report number 226801003. This does not identify a separate Cedar Hill-specific federal school ID.",
+        "sourceUrl": "https://www.texasleadership.net/fs/resource-manager/view/a0b38325-f9ac-4791-9536-8f047a28e0a4",
+        "sourceLabel": "Texas Education Agency federal report published by charter district"
       },
       {
         "date": "2026-10-16",
@@ -157,7 +157,10 @@ export const BATCH049_AUTHORITY_FIFTH_FIVE = {
       "https://fan.hudl.com/usa/tx/cedar-hill/organization/13277/trinity-christian-high-school/team/29883/boys-varsity-football",
       "https://fan.hudl.com/usa/tx/dallas/organization/46141/inspired-vision-acad-high-school/watch?b=QnJvYWRjYXN0NDE1MDA4NA%3D%3D",
       "https://realignment.uiltexas.org/alignments/2026/3AD2FB2026.pdf",
-      "https://www.trinityleadership.net/athletics/schedules-information/cedar-hill-tickets"
+      "https://www.trinityleadership.net/athletics/schedules-information/cedar-hill-tickets",
+      "https://www.texasleadership.net/compliance/district-campus-accountability",
+      "https://www.texasleadership.net/fs/resource-manager/view/a0b38325-f9ac-4791-9536-8f047a28e0a4",
+      "https://resources.finalsite.net/images/v1789155139/texasleadershipnet/erw4plxpwabva3hwgtjv/26-27TrinityLeadership-CampusImprovementPlanSpanish.pdf#page=9"
     ],
     "association": "UIL",
     "classification": "3A",
@@ -176,7 +179,7 @@ export const BATCH049_AUTHORITY_FIFTH_FIVE = {
     "name": "Troup Tigers",
     "seo": {
       "title": "Troup Tigers Football: Schedule & UIL Guide",
-      "description": "Follow Troup Tigers varsity football with exact campus identity, dated evidence and an official schedule source."
+      "description": "Explore Troup Tigers football, the 1973–74 title against Vega, official varsity guidance and UIL 3A DII District 10."
     },
     "overview": [
       "Troup High School’s campus is at 927 Arp Drive in Smith County. Use the Texas campus and full Tigers program name when opening a football result: a similar search can return Troup County High School in Georgia, which has its own Tigers and does not belong to Troup ISD.",
@@ -263,7 +266,7 @@ export const BATCH049_AUTHORITY_FIFTH_FIVE = {
     "name": "Troy Trojans",
     "seo": {
       "title": "Troy Trojans Football: Schedule & UIL Guide",
-      "description": "Follow Troy Trojans varsity football with exact campus identity, dated evidence and an official schedule source."
+      "description": "Find Troy Trojans varsity football’s revised schedule, distinct junior-level dates for Caldwell and Franklin, and 3A DI District 12."
     },
     "overview": [
       "Troy High School is at 205 North Waco Road in Bell County. Its football page separately publishes 1 Trojan Road as an athletics contact. Troy ISD’s campus map also labels the field house and Trojan Stadium as separate points. Use the game notice rather than assuming the contact address is the public entrance.",
@@ -347,7 +350,7 @@ export const BATCH049_AUTHORITY_FIFTH_FIVE = {
     "name": "Tulia Hornets",
     "seo": {
       "title": "Tulia Hornets Football: Schedule & UIL Guide",
-      "description": "Follow Tulia Hornets varsity football with exact campus identity, dated evidence and an official schedule source."
+      "description": "Follow Tulia Hornets football, the 2026–28 move to 2A DI District 2, UIL’s area-round media listing and official football resources."
     },
     "overview": [
       "Tulia High School’s campus is at 501 Hornet Place in Swisher County, distinct from the district’s North Dallas Avenue offices and junior-high site. The Tulia ISD athletic department directly identifies Hornet Football. Use the high school’s identity when reading results, not merely the most prominent district address.",

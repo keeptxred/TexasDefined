@@ -5,7 +5,7 @@ export const BATCH049_AUTHORITY_FOURTH_FIVE = {
     "name": "Tomball Cougars",
     "seo": {
       "title": "Tomball Cougars Football: Schedule & UIL Guide",
-      "description": "Follow Tomball Cougars varsity football with exact campus identity, dated evidence and an official schedule source."
+      "description": "Follow Tomball Cougars football, separate district venues, verified October 30 rivalry result and UIL 6A District 15."
     },
     "overview": [
       "Tomball High School is the Cougars campus on Quinn Road in Harris County. The district also includes the Tomball Memorial Wildcats and the Tomball West Tigers. Look for Tomball High and the Cougar name together before copying a schedule or score from the shared school district’s many sports listings.",
@@ -89,7 +89,7 @@ export const BATCH049_AUTHORITY_FOURTH_FIVE = {
     "name": "Tomball Memorial Wildcats",
     "seo": {
       "title": "Tomball Memorial Wildcats Football: Schedule & UIL Guide",
-      "description": "Follow Tomball Memorial Wildcats varsity football with exact campus identity, dated evidence and an official schedule source."
+      "description": "Find Tomball Memorial Wildcats football, dated George Ranch and Klein Forest results, and its separate campus within UIL 6A District 15."
     },
     "overview": [
       "The Wildcats attend Tomball Memorial High School, whose Harris County campus is 19100 Northpointe Ridge Lane. It is not the Tomball High School Cougars campus on Quinn Road. A result labeled simply Memorial can also refer to a different district’s high school; keep Tomball Memorial’s full name beside any entry.",
@@ -173,7 +173,7 @@ export const BATCH049_AUTHORITY_FOURTH_FIVE = {
     "name": "Trent Gorillas",
     "seo": {
       "title": "Trent Gorillas Football: Schedule & UIL Guide",
-      "description": "Follow Trent Gorillas varsity football with exact campus identity, dated evidence and an official schedule source."
+      "description": "Follow Trent Gorillas six-man football, school-posted varsity versus junior-high results and UIL 1A DII District 7."
     },
     "overview": [
       "Trent School is at 12821 East Interstate 20 in Taylor County. The federal school listing uses the district name for the single campus, and the school district’s live feed uses Gorillas for its teams. That is a different school from the Trenton Tigers in Fannin County.",
@@ -256,7 +256,7 @@ export const BATCH049_AUTHORITY_FOURTH_FIVE = {
     "name": "Trenton Tigers",
     "seo": {
       "title": "Trenton Tigers Football: Schedule & UIL Guide",
-      "description": "Follow Trenton Tigers varsity football with exact campus identity, dated evidence and an official schedule source."
+      "description": "Find Trenton Tigers football, the Fannin County high school, school and opponent fixture sources and UIL 2A DI District 9."
     },
     "overview": [
       "The state’s high-school construction record identifies Trenton High School at 2289 FM 815 in Fannin County. The district’s live posts display 2293 FM 815 as a general footer. They should not be interchanged as universal gate instructions, and neither makes this team the Trent Gorillas to the west.",
@@ -339,7 +339,7 @@ export const BATCH049_AUTHORITY_FOURTH_FIVE = {
     "name": "Trinidad Trojans",
     "seo": {
       "title": "Trinidad Trojans Football: Schedule & UIL Guide",
-      "description": "Follow Trinidad Trojans varsity football with exact campus identity, dated evidence and an official schedule source."
+      "description": "Explore Trinidad Trojans six-man football, the 1998 UIL title, a dated Fannindel schedule update and 1A DII District 14."
     },
     "overview": [
       "Trinidad School is the Henderson County campus at 105 West Eaton Street, sharing its address with the district’s campus listing. The district calls its teams the Trojans. The school address identifies the program, not an automatic entrance instruction when the team is away or a school event moves.",

@@ -5,7 +5,7 @@ export const BATCH049_AUTHORITY_THIRD_FIVE = {
     "name": "Timpson Bears",
     "seo": {
       "title": "Timpson Bears Football: Schedule & UIL Guide",
-      "description": "Follow Timpson Bears varsity football with exact campus identity, dated evidence and an official schedule source."
+      "description": "Follow Timpson Bears football, the 2023–24 title against Tolar, school-posted West Sabine result and 2A DI District 12."
     },
     "overview": [
       "Timpson’s high school campus is at 836 Bear Drive in Shelby County, as recorded by the state’s high-school renovation registration. The district also publishes a post-office drawer. Use the physical address to identify the school, and do not assume it tells a first-time visitor which stadium gate to use.",
@@ -89,7 +89,7 @@ export const BATCH049_AUTHORITY_THIRD_FIVE = {
     "name": "Tioga Bulldogs",
     "seo": {
       "title": "Tioga Bulldogs Football: Schedule & UIL Guide",
-      "description": "Follow Tioga Bulldogs varsity football with exact campus identity, dated evidence and an official schedule source."
+      "description": "Find the Tioga Bulldogs’ 2026 varsity football poster, McKnight Road campus, UIL playoff listing and 2A DI District 6."
     },
     "overview": [
       "Tioga High School’s campus is 855 McKnight Road in Grayson County. The district’s high-school dedication and handbook distinguish it from the elementary and middle site at 405 North Florence Street. When a school directory groups grades together, use the district’s explicit secondary address rather than the broad district point.",
@@ -173,7 +173,7 @@ export const BATCH049_AUTHORITY_THIRD_FIVE = {
     "name": "TMI Episcopal Panthers",
     "seo": {
       "title": "TMI Episcopal Panthers Football: Schedule & SPC Guide",
-      "description": "Follow TMI Episcopal Panthers varsity football with exact campus identity, dated evidence and an official schedule source."
+      "description": "Follow TMI Episcopal Panthers varsity football in the 2026 SPC 3A standings, official team calendar and separate Bexar County campus."
     },
     "overview": [
       "TMI Episcopal’s private high school campus is 20955 West Tejas Trail in northwest San Antonio, physically Bexar County. The Panthers are not Episcopal School of Dallas or Episcopal High School in the Houston area. A shared faith tradition or partially matched school name cannot identify whose varsity schedule you need.",
@@ -266,7 +266,7 @@ export const BATCH049_AUTHORITY_THIRD_FIVE = {
     "name": "Tolar Rattlers",
     "seo": {
       "title": "Tolar Rattlers Football: Schedule & UIL Guide",
-      "description": "Follow Tolar Rattlers varsity football with exact campus identity, dated evidence and an official schedule source."
+      "description": "Explore Tolar Rattlers football, dated homecoming at Rattler Stadium, its 2023–24 UIL runner-up season and current composite schedule."
     },
     "overview": [
       "Tolar High School’s physical address is 301 Rock Church Highway in Hood County. The public-school directory separately gives a post-office box for school mail. Use the street entry to locate the school, and a dated game announcement for the venue rather than treating the high-school address as an entrance.",
@@ -350,7 +350,7 @@ export const BATCH049_AUTHORITY_THIRD_FIVE = {
     "name": "Tom Bean Tomcats",
     "seo": {
       "title": "Tom Bean Tomcats Football: Schedule & UIL Guide",
-      "description": "Follow Tom Bean Tomcats varsity football with exact campus identity, dated evidence and an official schedule source."
+      "description": "Find Tom Bean Tomcats varsity football’s 2026 schedule, documented Tomcat Stadium fixtures and 2A DI District 9 without mistaking blanks for results."
     },
     "overview": [
       "Tom Bean High School’s physical campus is 7719 State Highway 11 in Grayson County. The district lists other addresses for administration and middle school, including 100 East Garner and 289 Franklin Road. Use the high-school contact entry to identify the Tomcats campus, then check the event listing for the venue.",
