@@ -1,3 +1,4 @@
+import { MESQUITE_PTAA_FOOTBALL_SLUG, MESQUITE_PTAA_FOOTBALL_STATUS } from '@/data/high-school-football/mesquite-ptaa-football-status';
 import { createFileRoute, notFound } from '@tanstack/react-router';
 
 import { texasDefinedBrand } from '@/brand/texasdefined';
@@ -15,7 +16,7 @@ export const Route = createFileRoute('/texas-high-school-football-teams/$slug')(
     if (!profile) throw notFound();
     // Existing governed loader fails closed and returns null while the launch hold is active.
     // Do not promote school partnerships or cancelled programs into paid game-night inventory.
-    const sponsorPlacement = profile.editorial?.notice
+    const sponsorPlacement = profile.slug === MESQUITE_PTAA_FOOTBALL_SLUG || profile.editorial?.notice
       ? null
       : await getActiveSportsSponsorPlacement({ data: { surfacePath: `/texas-high-school-football-teams/${profile.slug}` } });
     return { ...profile, sponsorPlacement };
@@ -25,6 +26,14 @@ export const Route = createFileRoute('/texas-high-school-football-teams/$slug')(
     if (!loaderData) return { meta: applyGoogleOnlyNoindex([{ title: 'Football school profile' }], isFootballTeamGoogleIndexReady(params.slug)) };
     const { displayName, slug, program, identity, privateAlignment, governingBodyHint, associationClassification, faq, editorial } = loaderData;
     const canonicalPath = `/texas-high-school-football-teams/${slug}`;
+    if (slug === MESQUITE_PTAA_FOOTBALL_SLUG) {
+      const { title, description } = MESQUITE_PTAA_FOOTBALL_STATUS;
+      return {
+        meta: [...applyGoogleOnlyNoindex(buildMeta(texasDefinedBrand, { canonicalPath, title, description }), false).filter(tag => tag.name !== 'robots'), { name: 'robots', content: 'noindex, follow' }],
+        links: [canonicalLink(texasDefinedBrand, canonicalPath)],
+        scripts: [jsonLd({ '@context': 'https://schema.org', '@type': 'WebPage', url: `${siteUrl}${canonicalPath}`, name: title, description })],
+      };
+    }
     const classification = program
       ? `${program.classification}${program.division ? ` Division ${program.division === 1 ? 'I' : 'II'}` : ''}, District ${program.district}`
       : privateAlignment
