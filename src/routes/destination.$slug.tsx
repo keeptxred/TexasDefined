@@ -278,7 +278,8 @@ export const Route = createFileRoute("/destination/$slug")({
       const [imageRights, audit] = await Promise.all([loadImageRights(), loadDestinationAudit()]);
       return { imageRights, audit };
     };
-    const [completeGraph, categories, relationshipGroups, regions, relatedArticles, approvedPlannerLinks, reviewedAustinAuthority] = await Promise.all([
+    const reviewedAustinAuthorityPromise = reviewedAustin ? loadReviewedAustinAuthority() : Promise.resolve(undefined);
+    const [completeGraph, categories, relationshipGroups, regions, relatedArticles, approvedPlannerLinks] = await Promise.all([
       // This researched guide's only live automatic entity targets are the
       // Alvin city mentions. County and museum-neighbor links are explicit.
       // Avoid statewide remote graph pagination and enrichment of every county
@@ -305,8 +306,9 @@ export const Route = createFileRoute("/destination/$slug")({
       AUSTIN_REVIEWED_SLUGS.has(destination.slug)
         ? getDestinationPlannerLinks({ data: { slug: destination.slug, nearestTown: destination.nearestTown, county: destination.county, coordinates: destination.coordinates, region: destination.region } })
         : Promise.resolve(undefined),
-      reviewedAustin ? loadReviewedAustinAuthority() : Promise.resolve(undefined),
+      reviewedAustinAuthorityPromise,
     ]);
+    const reviewedAustinAuthority = await reviewedAustinAuthorityPromise;
     const graph = destinationAutoLinkGraph(destination, completeGraph);
     const dallasHeritage = destination.nearestTown === "Dallas" && destination.category === "historic-sites" ? (await import("@/data/dallas-black-history-research")).dallasBlackHistoryFor(destination.slug) : undefined;
     // The RV campground is within this park, not a separate nearby attraction.
