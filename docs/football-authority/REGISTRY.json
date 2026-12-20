@@ -15,73 +15,48 @@
     "NOT_REVIEWED": 413
   },
   "batch": {
-    "number": 36,
+    "number": 37,
     "slugs": [
-      "mount-pleasant",
-      "mount-vernon",
-      "muenster",
-      "muleshoe",
-      "mullin",
-      "munday",
-      "nacogdoches",
-      "natalia",
-      "navasota",
-      "nazareth",
-      "nederland",
-      "needville",
-      "nevada-community",
-      "new-boston",
-      "new-braunfels",
-      "new-braunfels-christian",
-      "new-braunfels-long-creek",
-      "new-caney",
-      "new-caney-porter",
-      "new-caney-west-fork",
-      "new-deal",
-      "new-home",
-      "new-london-west-rusk",
-      "new-waverly",
-      "newcastle"
+      "newton",
+      "nixon-smiley",
+      "nocona",
+      "normangee",
+      "north-crowley",
+      "north-dallas",
+      "north-forney",
+      "north-garland",
+      "north-mesquite",
+      "north-richland-hills-birdville",
+      "north-richland-hills-richland",
+      "northside-brandeis",
+      "northside-brennan",
+      "northside-clark",
+      "northside-harlan",
+      "northside-holmes",
+      "northside-jay",
+      "northside-marshall",
+      "northside-oconnor",
+      "northside-sotomayor",
+      "northside-stevens",
+      "northside-taft",
+      "northside-warren",
+      "northwest",
+      "northwest-eaton"
     ],
-    "state": "VERIFIED_BATCH_036_COMPLETE",
+    "state": "ASSIGNED_BATCH_037",
     "dateAssigned": "2026-12-20",
-    "selectionRule": "First 25 unreserved NOT_REVIEWED schools in the exact certified Batch035 registry; no substitutes or exceptions",
-    "individuallyVerified": 25,
-    "remainingAssigned": 0,
-    "assignmentBranch": "prep/football-b036-authority-20261217",
+    "selectionRule": "First 25 unreserved NOT_REVIEWED schools in the exact certified Batch036 registry; no substitutes or exceptions",
+    "individuallyVerified": 0,
+    "remainingAssigned": 25,
+    "assignmentBranch": "prep/football-b037-authority-20261217",
     "maxSchoolsPerBatch": 25,
     "currentSchool": null,
-    "nextSchool": null,
-    "implementedOnBranch": 25,
-    "remainingToImplement": 0,
-    "remainingToVerify": 0,
-    "notes": "Exact 25 technical certifications from signed live Chrome and independently audited original ZIP, 75 unique decoded PNGs, 24 rejected negative controls. No indexing, editorial human review, manual accessibility or photo rights claimed.",
-    "noNextBatchAssigned": true,
-    "technicalAcceptance": {
-      "sourceCommit": "940569f820b854bdcb95e1ffcf307ff1156d50eb",
-      "deploymentRunId": 50663665756,
-      "deploymentRunAttempt": 1,
-      "ledgerId": 8709607769,
-      "worker": "a6b4c446-65f2-494b-a2c9-3ae28810c2fa",
-      "chromeRunId": 50665739765,
-      "chromeRunAttempt": 1,
-      "chromeJobId": 156338377510,
-      "artifactId": 17382665988,
-      "artifactBytes": 72517585,
-      "artifactSha256": "e81084f77af0b4af7ff6faa2d9c273c809e69a30e5f47f797dba5884db1dfcd1",
-      "schoolCount": 25,
-      "viewports": [
-        1366,
-        390,
-        320
-      ],
-      "schoolCasesPassed": 75,
-      "countyCasesPassed": 25,
-      "independentPngDecodes": 75,
-      "googleSitemapEligible": 14,
-      "googlebotStagedBingOnly": 11,
-      "manifestGitBlob": "23b64dbdc2787f597a9a8bf3d0a15354f66081a7"
-    }
+    "nextSchool": "newton",
+    "implementedOnBranch": 0,
+    "remainingToImplement": 25,
+    "remainingToVerify": 25,
+    "notes": "Exact formal intake candidate; no certification. Normal 25-school acceptance required. Mesquite PTAA remains separately held in Batch034.",
+    "noNextBatchAssigned": true
   },
   "statusValues": [
     "NOT_REVIEWED",
@@ -27836,7 +27811,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/3AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/newton",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 37
     },
     {
       "id": "uil:nixon-smiley",
@@ -27850,7 +27825,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/3AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/nixon-smiley",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 37
     },
     {
       "id": "uil:nocona",
@@ -27864,7 +27839,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/2AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/nocona",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 37
     },
     {
       "id": "uil:normangee",
@@ -27878,7 +27853,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/2AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/normangee",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 37
     },
     {
       "id": "uil:north-crowley",
@@ -27892,7 +27867,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/6ABBFB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/north-crowley",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 37
     },
     {
       "id": "uil:north-dallas",
@@ -27906,7 +27881,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/4AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/north-dallas",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 37
     },
     {
       "id": "uil:north-forney",
@@ -27920,7 +27895,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/6ABBFB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/north-forney",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 37
     },
     {
       "id": "uil:north-garland",
@@ -27934,7 +27909,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/6ABBFB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/north-garland",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 37
     },
     {
       "id": "uil:north-mesquite",
@@ -27948,7 +27923,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/5AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/north-mesquite",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 37
     },
     {
       "id": "uil:north-richland-hills-birdville",
@@ -27962,7 +27937,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/5AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/north-richland-hills-birdville",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 37
     },
     {
       "id": "uil:north-richland-hills-richland",
@@ -27976,7 +27951,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/5AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/north-richland-hills-richland",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 37
     },
     {
       "id": "uil:northside-brandeis",
@@ -27990,7 +27965,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/6ABBFB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/northside-brandeis",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 37
     },
     {
       "id": "uil:northside-brennan",
@@ -28004,7 +27979,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/6ABBFB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/northside-brennan",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 37
     },
     {
       "id": "uil:northside-clark",
@@ -28018,7 +27993,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/6ABBFB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/northside-clark",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 37
     },
     {
       "id": "uil:northside-harlan",
@@ -28032,7 +28007,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/6ABBFB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/northside-harlan",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 37
     },
     {
       "id": "uil:northside-holmes",
@@ -28046,7 +28021,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/6ABBFB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/northside-holmes",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 37
     },
     {
       "id": "uil:northside-jay",
@@ -28060,7 +28035,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/5AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/northside-jay",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 37
     },
     {
       "id": "uil:northside-marshall",
@@ -28074,7 +28049,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/6ABBFB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/northside-marshall",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 37
     },
     {
       "id": "uil:northside-oconnor",
@@ -28088,7 +28063,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/6ABBFB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/northside-oconnor",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 37
     },
     {
       "id": "uil:northside-sotomayor",
@@ -28102,7 +28077,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/6ABBFB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/northside-sotomayor",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 37
     },
     {
       "id": "uil:northside-stevens",
@@ -28116,7 +28091,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/6ABBFB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/northside-stevens",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 37
     },
     {
       "id": "uil:northside-taft",
@@ -28130,7 +28105,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/6ABBFB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/northside-taft",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 37
     },
     {
       "id": "uil:northside-warren",
@@ -28144,7 +28119,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/6ABBFB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/northside-warren",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 37
     },
     {
       "id": "uil:northwest",
@@ -28158,7 +28133,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/6ABBFB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/northwest",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 37
     },
     {
       "id": "uil:northwest-eaton",
@@ -28172,7 +28147,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/6ABBFB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/northwest-eaton",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 37
     },
     {
       "id": "uil:northwest-nelson",

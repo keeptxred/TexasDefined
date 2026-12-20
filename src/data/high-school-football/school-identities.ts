@@ -14,6 +14,26 @@ export type VerifiedFootballSchoolIdentity = {
 // Verify identities classification-first (6A, then 5A through 1A); the original user-supplied seed list
 // must never control profile availability, public order, or enrichment priority.
 export const VERIFIED_FOOTBALL_SCHOOL_IDENTITIES: readonly VerifiedFootballSchoolIdentity[] = [
+  // Batch037: add 19 previously absent source-backed identities; preserve six existing identity rows.
+  {"slug":"newton","mascot":"Eagles","sourceUrl":"https://newtonisd.net/91126_2","sourceLabel":"Official school, district, or UIL mascot evidence","verifiedAt":"2026-12-17"},
+  {"slug":"nixon-smiley","mascot":"Mustangs","sourceUrl":"https://www.nixonsmiley.net/o/ns-high/live-feed","sourceLabel":"Official school, district, or UIL mascot evidence","verifiedAt":"2026-12-17"},
+  {"slug":"nocona","mascot":"Indians","sourceUrl":"https://www.noconaisd.net/","sourceLabel":"Official school, district, or UIL mascot evidence","verifiedAt":"2026-12-17"},
+  {"slug":"normangee","mascot":"Panthers","sourceUrl":"https://www.normangeeisd.org/page/panther-club","sourceLabel":"Official school, district, or UIL mascot evidence","verifiedAt":"2026-12-17"},
+  {"slug":"north-dallas","mascot":"Bulldogs","sourceUrl":"https://northdallas.dallasisd.org/our-school/about-north-dallas-high-school","sourceLabel":"Official school, district, or UIL mascot evidence","verifiedAt":"2026-12-17"},
+  {"slug":"north-richland-hills-birdville","mascot":"Hawks","sourceUrl":"https://birdvillehigh.birdvilleschools.net/our-school","sourceLabel":"Official school, district, or UIL mascot evidence","verifiedAt":"2026-12-17"},
+  {"slug":"north-richland-hills-richland","mascot":"Royals","sourceUrl":"https://richlandhigh.birdvilleschools.net/our-school","sourceLabel":"Official school, district, or UIL mascot evidence","verifiedAt":"2026-12-17"},
+  {"slug":"northside-brandeis","mascot":"Broncos","sourceUrl":"https://www.nisd.net/o/brandeis/page/about","sourceLabel":"Official school, district, or UIL mascot evidence","verifiedAt":"2026-12-17"},
+  {"slug":"northside-brennan","mascot":"Bears","sourceUrl":"https://www.nisd.net/brennan/about","sourceLabel":"Official school, district, or UIL mascot evidence","verifiedAt":"2026-12-17"},
+  {"slug":"northside-clark","mascot":"Cougars","sourceUrl":"https://www.nisd.net/clark/services/college-and-career-go-center","sourceLabel":"Official school, district, or UIL mascot evidence","verifiedAt":"2026-12-17"},
+  {"slug":"northside-harlan","mascot":"Hawks","sourceUrl":"https://www.nisd.net/harlan/extracurriculars/athletics","sourceLabel":"Official school, district, or UIL mascot evidence","verifiedAt":"2026-12-17"},
+  {"slug":"northside-holmes","mascot":"Huskies","sourceUrl":"https://www.nisd.net/o/holmes/page/about","sourceLabel":"Official school, district, or UIL mascot evidence","verifiedAt":"2026-12-17"},
+  {"slug":"northside-jay","mascot":"Mustangs","sourceUrl":"https://www.nisd.net/o/jay/page/about","sourceLabel":"Official school, district, or UIL mascot evidence","verifiedAt":"2026-12-17"},
+  {"slug":"northside-marshall","mascot":"Rams","sourceUrl":"https://www.nisd.net/o/marshall/page/about","sourceLabel":"Official school, district, or UIL mascot evidence","verifiedAt":"2026-12-17"},
+  {"slug":"northside-oconnor","mascot":"Panthers","sourceUrl":"https://www.nisd.net/oconnor/about","sourceLabel":"Official school, district, or UIL mascot evidence","verifiedAt":"2026-12-17"},
+  {"slug":"northside-sotomayor","mascot":"Wildcats","sourceUrl":"https://www.nisd.net/sotomayor/about","sourceLabel":"Official school, district, or UIL mascot evidence","verifiedAt":"2026-12-17"},
+  {"slug":"northside-stevens","mascot":"Falcons","sourceUrl":"https://www.nisd.net/o/stevens/page/about","sourceLabel":"Official school, district, or UIL mascot evidence","verifiedAt":"2026-12-17"},
+  {"slug":"northside-taft","mascot":"Raiders","sourceUrl":"https://www.nisd.net/o/taft/page/about","sourceLabel":"Official school, district, or UIL mascot evidence","verifiedAt":"2026-12-17"},
+  {"slug":"northside-warren","mascot":"Warriors","sourceUrl":"https://www.nisd.net/o/warren/page/about","sourceLabel":"Official school, district, or UIL mascot evidence","verifiedAt":"2026-12-17"},
   // Batch036: add 24 previously absent official identities; preserve Mount Pleasant's existing source and date.
   {"slug":"mount-vernon","mascot":"Tigers","sourceUrl":"https://www.mtvernonisd.net/event_view?calIDref=mtvernonisd.net_icsqmq32jmehf4emc063ta3b2g%40group.calendar.google.com&eventDate=2026-10-16&event_id=6hn1asdj91rcjbso8bf2edoio3&feed_type=google","sourceLabel":"Official school, district, or UIL mascot evidence","verifiedAt":"2026-12-17"},
   {"slug":"muenster","mascot":"Hornets","sourceUrl":"https://www.muensterisd.net/departments/athletics/hornet-football","sourceLabel":"Official school, district, or UIL mascot evidence","verifiedAt":"2026-12-17"},

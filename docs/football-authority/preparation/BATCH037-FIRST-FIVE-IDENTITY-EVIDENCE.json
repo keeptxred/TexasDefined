@@ -1,0 +1,35 @@
+{
+  "status": "SOURCE_PREP_ONLY",
+  "records": [
+    {
+      "slug": "newton",
+      "mascot": "Eagles",
+      "identitySource": "https://newtonisd.net/91126_2",
+      "watch": "https://www.newtonisd.net/91155_2"
+    },
+    {
+      "slug": "nixon-smiley",
+      "mascot": "Mustangs",
+      "identitySource": "https://www.nixonsmiley.net/o/ns-high/live-feed",
+      "watch": "https://www.nixonsmiley.net/athletics"
+    },
+    {
+      "slug": "nocona",
+      "mascot": "Indians",
+      "identitySource": "https://www.noconaisd.net/",
+      "watch": "https://www.noconaisd.net/athletics"
+    },
+    {
+      "slug": "normangee",
+      "mascot": "Panthers",
+      "identitySource": "https://www.normangeeisd.org/page/panther-club",
+      "watch": "https://www.normangeeisd.org/athletics-home"
+    },
+    {
+      "slug": "north-crowley",
+      "mascot": "Panthers",
+      "identitySource": "https://www.crowleyisdtx.org/coachharris",
+      "watch": "https://www.crowleyisdtx.org/departments/athletics"
+    }
+  ]
+}
