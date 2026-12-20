@@ -1,0 +1,152 @@
+{
+  "productionVerified": false,
+  "schoolVenueAudit": [
+    {
+      "slug": "longview-spring-hill",
+      "status": "supported-home",
+      "name": "Panther Stadium",
+      "source": "https://www.shisd.net/apps/pages/index.jsp?pREC_ID=2440203&type=d&uREC_ID=3761276",
+      "why": "Spring Hill ISD football facility names Panther Stadium and gives separate home and visitor parking."
+    },
+    {
+      "slug": "loop",
+      "status": "withheld",
+      "why": "No independently established current varsity home ground in the staged official evidence."
+    },
+    {
+      "slug": "loraine",
+      "status": "withheld",
+      "why": "No independently established current varsity home ground in the staged official evidence."
+    },
+    {
+      "slug": "lorena",
+      "status": "withheld",
+      "why": "Facilities inventory names Leopard Stadium, but the verified current varsity football event did not independently identify it as home."
+    },
+    {
+      "slug": "lorenzo",
+      "status": "withheld",
+      "why": "No independently established current varsity home ground in the staged official evidence."
+    },
+    {
+      "slug": "los-fresnos",
+      "status": "supported-home",
+      "name": "Leo Aguilar Memorial Stadium",
+      "source": "https://athletics.lfcisd.net/apps/pages/index.jsp?pREC_ID=1958674&type=d&uREC_ID=1783003",
+      "why": "District facility page explicitly calls it home for varsity football; separate high-school complex can hold sub-varsity fixtures."
+    },
+    {
+      "slug": "louise",
+      "status": "withheld",
+      "why": "A dated official calendar named Hornet Stadium for Yorktown senior night; not yet represented as a structured current home pin."
+    },
+    {
+      "slug": "lovelady",
+      "status": "withheld",
+      "why": "No independently established current varsity home ground in the staged official evidence."
+    },
+    {
+      "slug": "lubbock",
+      "status": "supported-home",
+      "name": "Lowrey Field at PlainsCapital Park",
+      "source": "https://www.lubbockisd.org/o/athletics/page/plainscapital-park",
+      "why": "District explicitly names this school among the four varsity football home teams at the shared field; follow the specific matchup."
+    },
+    {
+      "slug": "lubbock-christian",
+      "status": "withheld",
+      "why": "No independently established current varsity home ground in the staged official evidence."
+    },
+    {
+      "slug": "lubbock-cooper",
+      "status": "supported-home",
+      "name": "Pirate Stadium at First United Park",
+      "source": "https://www.lcisd.net/page/athletic-venue-policy",
+      "why": "District links visiting game information and its parking map under Lubbock-Cooper High, separate from Liberty."
+    },
+    {
+      "slug": "lubbock-cooper-liberty",
+      "status": "supported-home",
+      "name": "Patriot Stadium",
+      "source": "https://www.lcisd.net/page/ticketing-policy",
+      "why": "District varsity ticketing separates Pirate Stadium from Patriot Stadium and publishes Liberty home seating under Patriot."
+    },
+    {
+      "slug": "lubbock-coronado",
+      "status": "supported-home",
+      "name": "Lowrey Field at PlainsCapital Park",
+      "source": "https://www.lubbockisd.org/o/athletics/page/plainscapital-park",
+      "why": "District explicitly names this school among the four varsity football home teams at the shared field; follow the specific matchup."
+    },
+    {
+      "slug": "lubbock-estacado",
+      "status": "supported-home",
+      "name": "Lowrey Field at PlainsCapital Park",
+      "source": "https://www.lubbockisd.org/o/athletics/page/plainscapital-park",
+      "why": "District explicitly names this school among the four varsity football home teams at the shared field; follow the specific matchup."
+    },
+    {
+      "slug": "lubbock-monterey",
+      "status": "supported-home",
+      "name": "Lowrey Field at PlainsCapital Park",
+      "source": "https://www.lubbockisd.org/o/athletics/page/plainscapital-park",
+      "why": "District explicitly names this school among the four varsity football home teams at the shared field; follow the specific matchup."
+    },
+    {
+      "slug": "lubbock-roosevelt",
+      "status": "withheld",
+      "why": "No independently established current varsity home ground in the staged official evidence."
+    },
+    {
+      "slug": "lucas-lovejoy",
+      "status": "supported-home",
+      "name": "Leopard Stadium",
+      "source": "https://lhs.lovejoyisd.net/o/a/page/leopard-stadium-expectations/",
+      "why": "District page explicitly identifies 2026 varsity home football expectations at Leopard Stadium, not its Godley away fixture."
+    },
+    {
+      "slug": "lueders-avoca",
+      "status": "withheld",
+      "why": "District lists the Lueders Football Field separately from Avoca Gym; no current varsity home-event proof was established."
+    },
+    {
+      "slug": "lufkin",
+      "status": "withheld",
+      "why": "District explicitly announced the Abe Martin Stadium transition in 2026. No verified subsequent home-season venue is asserted."
+    },
+    {
+      "slug": "luling",
+      "status": "withheld",
+      "why": "No independently established current varsity home ground in the staged official evidence."
+    },
+    {
+      "slug": "lumberton",
+      "status": "withheld",
+      "why": "District history identifies Raider Stadium and its calendar lists other sports there. That alone does not establish current varsity home football."
+    },
+    {
+      "slug": "lyford",
+      "status": "supported-home",
+      "name": "Bulldog Stadium",
+      "source": "https://lhs.lyfordcisd.net/live-feed?page_no=2",
+      "why": "School's 2026 home-game feed names Bulldog Stadium and says the associated tailgate precedes its own varsity home games. Exact game notice overrides any relocation."
+    },
+    {
+      "slug": "lytle",
+      "status": "withheld",
+      "why": "The September 2025 Parents Night article documents Joyce Stadium historically. No equivalent 2026 home-event proof was established."
+    },
+    {
+      "slug": "mabank",
+      "status": "withheld",
+      "why": "Panther Stadium appears in a bond proposal; a proposal or football tickets page alone does not prove current home-game use."
+    },
+    {
+      "slug": "madisonville",
+      "status": "supported-home",
+      "name": "Mustang Stadium",
+      "source": "https://www.madisonvillecisdathletics.org/sport/football/boys/?tab=schedule",
+      "why": "District varsity team schedule marks local games VS at Mustang Stadium; AT entries use other facilities."
+    }
+  ]
+}

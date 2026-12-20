@@ -8,7 +8,7 @@ export const garzaCountyPostCaprockLakeAlanHenryWestTexasArticle: Article = {
   brandId: "texasdefined",
   slug: "garza-county-post-caprock-lake-alan-henry-west-texas",
   title: "Garza County: Post, the Caprock, Ranch Country and Lake Alan Henry",
-  dek: "Garza County sits where the Llano Estacado breaks into rugged Brazos River country, with the planned town of Post, historic ranches, cotton, oil, C. W. Post's experiments and Lake Alan Henry all packed into one distinctive West Texas county.",
+  dek: "Explore Garza County through the town of Post, the Caprock Escarpment, ranching history and Lake Alan Henry, a fishing stop in Brazos River country.",
   category: "texas-history",
   region: "panhandle",
   hero: {
@@ -36,6 +36,11 @@ export const garzaCountyPostCaprockLakeAlanHenryWestTexasArticle: Article = {
   ],
   featured: false,
   internalLinks: [
+    {
+      href: "/fishing/lakes/alan-henry-reservoir",
+      label: "Fishing and public access at Alan Henry Reservoir",
+      description: "Use the reservoir guide to plan around Sam Wahl’s public access and verify boating, camping and fishing rules.",
+    },
     {
       href: "/browse/counties",
       label: "Browse Texas counties",

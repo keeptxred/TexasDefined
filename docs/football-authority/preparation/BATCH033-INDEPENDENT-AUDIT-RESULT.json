@@ -1,0 +1,58 @@
+{
+  "auditPass": true,
+  "bytes": 68423667,
+  "sha256": "1e2428aaae7c96370815f9b9f7c48c64d24f4c87e76638909c87978f7492e26f",
+  "viewports": 75,
+  "identities": 25,
+  "countyCases": 25,
+  "googlePolicyCases": 25,
+  "png": 75,
+  "eligible": 18,
+  "staged": 7,
+  "opening": [
+    {
+      "origin": "https://texasdefined.com",
+      "status": 200,
+      "workerVersion": "0f72f1a8-f894-4ebf-a350-2e501154c6b2"
+    },
+    {
+      "origin": "https://texasdefined-site.freddy-coppola.workers.dev",
+      "status": 200,
+      "workerVersion": "0f72f1a8-f894-4ebf-a350-2e501154c6b2"
+    }
+  ],
+  "closing": [
+    {
+      "origin": "https://texasdefined.com",
+      "status": 200,
+      "workerVersion": "0f72f1a8-f894-4ebf-a350-2e501154c6b2"
+    },
+    {
+      "origin": "https://texasdefined-site.freddy-coppola.workers.dev",
+      "status": 200,
+      "workerVersion": "0f72f1a8-f894-4ebf-a350-2e501154c6b2"
+    }
+  ],
+  "negativeControls": [
+    "original ZIP digest",
+    "exact cohort order",
+    "county identity",
+    "mascot identity",
+    "search-delivery policy"
+  ],
+  "releaseSource": "4206aaa3da69f4b42429aa6c239edc4de8883b1a",
+  "originalArtifactId": 17196865710,
+  "originalChromeRun": 50226815293,
+  "originalChromeAttempt": 1,
+  "originalChromeJob": 154907194042,
+  "ordinaryDeployRun": 50223765920,
+  "ordinaryDeployAttempt": 1,
+  "workerLedgerId": 8653980047,
+  "scope": "Independent offline decode/hash passed; authenticated hosted GitHub original, source and ledger replay passed. No graduation or indexing certification is implied by the artifact audit alone.",
+  "hostedReplay": {
+    "runId": 50228415564,
+    "jobId": 154912390561,
+    "reportArtifactId": 17195808149,
+    "reportArtifactSha256": "1d5f12d5a71c11552b1760602eea468e006e29552822abc6114be09c64953ddf"
+  }
+}

@@ -1,3 +1,4 @@
+import { MESQUITE_PTAA_FOOTBALL_SLUG } from './mesquite-ptaa-football-status';
 import {
   loadAllFootballProgramsWithDirectory,
   type FootballProgramDirectoryResult,
@@ -78,7 +79,12 @@ async function assembleFootballIsdDirectory(): Promise<BuiltFootballIsdDirectory
   const districtNameBySlug = new Map<string, string>();
   let unmatchedProgramCount = 0;
 
+  let heldProgramCount = 0;
   for (const uilProgram of programs) {
+    if (uilProgram.profilePath.split('/').at(-1) === MESQUITE_PTAA_FOOTBALL_SLUG) {
+      heldProgramCount += 1;
+      continue;
+    }
     const program = reconcileVerifiedFootballIsdBridge(uilProgram);
     if (!program.districtName) {
       unmatchedProgramCount += 1;
@@ -138,9 +144,9 @@ async function assembleFootballIsdDirectory(): Promise<BuiltFootballIsdDirectory
   }).sort((left, right) => left.districtName.localeCompare(right.districtName));
 
   const matchedProgramCount = isds.reduce((sum, district) => sum + district.programCount, 0);
-  if (matchedProgramCount + unmatchedProgramCount !== 1268) {
+  if (heldProgramCount !== 1 || matchedProgramCount + unmatchedProgramCount + heldProgramCount !== 1268) {
     throw new Error(
-      `Football ISD directory expected 1,268 UIL programs; matched ${matchedProgramCount} and left ${unmatchedProgramCount} unmatched.`,
+      `Football ISD directory expected 1,268 UIL programs; matched ${matchedProgramCount} left ${unmatchedProgramCount} unmatched, and held ${heldProgramCount}.`,
     );
   }
 

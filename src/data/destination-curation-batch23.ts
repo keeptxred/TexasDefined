@@ -39,7 +39,7 @@ const battleshipTexasAreaGuide: DestinationAreaGuide = {
   ),
   familyStops: items(
     ["Galveston Railroad Museum", "Downtown", "Historic locomotives and railcars add another large-scale transportation story for families."],
-    ["Ocean Star Offshore Drilling Rig & Museum", "Harbor district", "A real offshore drilling platform turns Gulf energy and marine engineering into a hands-on companion to naval technology."],
+    ["Ocean Star Offshore Drilling Rig & Museum", "Harbor district", "A real offshore drilling platform turns Gulf energy and marine engineering into a hands-on companion to naval technology.", "/destination/ocean-star-offshore-drilling-rig-museum-galveston"],
     ["Moody Gardens", "West side", "The aquarium and rainforest provide a high-confidence family option regardless of beach weather.", "/destination/moody-gardens"],
     ["Galveston Island Historic Pleasure Pier", "Seawall", "Amusement rides and Gulf views balance a museum-focused itinerary.", "/destination/galveston-island-historic-pleasure-pier"]
   ),

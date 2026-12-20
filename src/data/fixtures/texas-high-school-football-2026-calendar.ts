@@ -143,7 +143,7 @@ export const texasHighSchoolFootball2026CalendarArticle: Article = {
     h("What can still change"),
     p("UIL's football page is the controlling source for the statewide calendar. Individual schedules can change because of weather, venue conflicts or school decisions, and UIL can revise published information. TexasDefined therefore treats these dates as the current 2026–27 framework, not a substitute for a school's final game-day notice."),
     h("The simplest takeaway"),
-    p("The regular-season clock ends with district certification on November 7. The postseason begins the following week. Five playoff windows narrow the field, and the surviving twelve finalists arrive at AT&T Stadium for championships December 16–19."),
+    p("The regular-season clock ends with district certification on November 7. The postseason begins the following week. Five playoff rounds narrow the field to 24 teams, two in each of the 12 state championship games at AT&T Stadium in Arlington, December 16–19."),
     p("That structure makes the season much easier to follow: school schedule for this week's game, district page for competitive context, UIL bracket for the postseason path, and the statewide calendar for the bigger timeline.")
   ],
 };

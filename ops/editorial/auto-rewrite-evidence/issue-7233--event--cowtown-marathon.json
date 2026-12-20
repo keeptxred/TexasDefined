@@ -1,12 +1,12 @@
 {
   "issue": 7233,
   "page": "/event/cowtown-marathon",
-  "updatedAt": "2026-12-10T20:20:20.833Z",
+  "updatedAt": "2026-12-19T19:59:51.254Z",
   "facts": [
     {
       "sourceUrl": "https://cowtownmarathon.org/",
-      "sourceQuote": "The 2027 races include multiple virtual options.",
-      "newCopy": "The organizer also lists multiple virtual race options for 2027."
+      "sourceQuote": "For any questions or concerns regarding the Cowtown Marathon Weekend, please email us at info@cowtownmarathon.org",
+      "newCopy": "For race weekend questions, email info@cowtownmarathon.org."
     }
   ]
 }
