@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { batch035PreAssignmentView } from './football-b035-intake.mjs';
 // Batch034: real production Chrome, fail-closed on every assigned school and viewport.
 import assert from 'node:assert/strict';
 import { getBatch034FootballEditorial } from '../../src/data/high-school-football/program-editorial-b034.ts';
@@ -6,7 +7,7 @@ import { BATCH034_CAMPUS_EVIDENCE } from '../../src/data/high-school-football/ba
 import { BATCH034_PUBLICATION } from '../../src/data/high-school-football/batch034-publication.ts';
 
 import { getVerifiedFootballSchoolIdentity } from '../../src/data/high-school-football/school-identities.ts';
-import { B034_HOLD, B034_PROFILES, batch034MatchingManifest, batch034PreAssignmentView } from './football-b034-intake.mjs';
+import { B034_HOLD, B034_PROFILES, batch034MatchingManifest, batch034PreAssignmentView, certifiedBatch034 } from './football-b034-intake.mjs';
 import { createHash } from 'node:crypto';
 import {readFileSync,mkdirSync,writeFileSync} from 'node:fs';
 import {createRequire} from 'node:module';
@@ -29,15 +30,20 @@ assert.ok(bootstrapOnly||process.argv.length===2,'Unrecognized runner arguments'
 if(!bootstrapOnly) mkdirSync('artifacts/b034-chrome-screenshots',{recursive:true});
 const save=()=>{if(!bootstrapOnly)writeFileSync('artifacts/b034-chrome-report.json',JSON.stringify(report,null,2)+'\n');};
 const preflight=(name,fn)=>{try{fn();}catch(error){report.failures.push({slug:'preflight',width:0,error:name+': '+String(error.message||error)});save();throw error;}};
-const reg=JSON.parse(readFileSync('docs/football-authority/REGISTRY.json','utf8'));
+const protectedRegistry=JSON.parse(readFileSync('docs/football-authority/REGISTRY.json','utf8'));
+// Historical bootstrap must still inspect all B034 source and identity predicates.
+// Actual Chrome may only consume the unprojected pending B034 release registry.
+const reg=bootstrapOnly?batch035PreAssignmentView(protectedRegistry):protectedRegistry;
+const historical=bootstrapOnly&&certifiedBatch034(reg);
 report.schoolSlugs=[...B034_PROFILES];
 preflight('registry and source boundary',()=>{
  assert.ok(batch034MatchingManifest(JSON.parse(readFileSync('docs/football-authority/preparation/BATCH034-APPROVED-INTAKE-ROSTER.json','utf8'))),'exact approved candidate intake manifest');
  assert.notEqual(batch034PreAssignmentView(reg),reg,'unchanged protected registry and prior certifications');
  assert.equal(report.batch,34,'Batch034 evidence must identify Batch034, not prior batch');
  assert.equal(new Set(report.schoolSlugs).size,24,'exact 24 distinct canonical slugs');
- assert.equal(reg.schoolRecords.filter(s=>s.status==='VERIFIED').length,805,'preserve 805 historical certifications before Batch034 graduation');
- for(const slug of report.schoolSlugs)assert.equal(reg.schoolRecords.find(s=>s.slug===slug)?.status,'IMPLEMENTED','no source-only production graduation: '+slug);
+ assert.equal(reg.schoolRecords.filter(s=>s.status==='VERIFIED').length,historical?829:805,'preserve exact protected Batch034 certificate boundary');
+ assert.equal(reg.schoolRecords.find(s=>s.slug===B034_HOLD)?.status,'NOT_REVIEWED','preserve the reserved Mesquite PTAA hold');
+ for(const slug of report.schoolSlugs)assert.equal(reg.schoolRecords.find(s=>s.slug===slug)?.status,historical?'VERIFIED':'IMPLEMENTED','require exact historical or live-pending Batch034 status: '+slug);
  const authored=readFileSync('src/data/high-school-football/football-program-profile.server.ts','utf8');
  assert.ok(authored.includes('getBatch034FootballEditorial(canonicalSlug)'),'missing B034 authored SSR entry point');
  assert.ok(getBatch034FootballEditorial(B034_HOLD)===undefined&&!Object.hasOwn(BATCH034_PUBLICATION,B034_HOLD),'held campus may not publish authored B034 content');
