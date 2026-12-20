@@ -1,4 +1,5 @@
 import fs from "node:fs";
+import { createHash } from "node:crypto";
 
 const read = (path) => fs.readFileSync(path, "utf8");
 const fail = (message) => { throw new Error(`Fishing image library validation failed: ${message}`); };
@@ -84,6 +85,23 @@ for (const token of [
   "CC0 1.0 public-domain dedication",
   "Wikimedia Commons / iNaturalist",
 ]) requireText(files.library, token, `fish provenance contract missing ${token}`);
+
+// The recurring mobile decode failure came from the remote Commons redirect.
+// Protect the exact source identity, accurate dimensions, and certified local bytes.
+const bassBlock = files.library.match(/"largemouth-bass": \{([\s\S]*?)\n  \},/)?.[1];
+if (!bassBlock) fail("largemouth bass must retain its first-party governed photo");
+for (const marker of [
+  'fish("fish-largemouth-bass", "Largemouth Bass (Micropterus salmoides) (53118577249).jpg"',
+  'USFWS Mountain-Prairie / Sam Stukel',
+  'width: 1280, height: 723',
+  'src: "/images/fishing/largemouth-bass-usfws-20230614.jpg"',
+]) requireText(bassBlock, marker, `largemouth bass source/delivery contract missing ${marker}`);
+const bassPath = "public/images/fishing/largemouth-bass-usfws-20230614.jpg";
+if (!fs.existsSync(bassPath)) fail("governed largemouth bass photo missing from public assets");
+const bassBytes = fs.readFileSync(bassPath);
+if (createHash("sha256").update(bassBytes).digest("hex") !== "f9a65a346a4375aad4152114b72bc0a1ac516b0f74d385ed26a721c8d2a45aeb") {
+  fail("largemouth bass photo bytes differ from the verified 1280×723 USFWS source rendition; review rights and metadata before replacing");
+}
 
 const requiredLakes = [
   "lake-fork",

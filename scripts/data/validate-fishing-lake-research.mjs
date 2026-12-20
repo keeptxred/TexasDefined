@@ -16,6 +16,20 @@ const match = source.match(/export const LAKE_AUTHORITY_RESEARCH_WAVE1: Record<s
 if (!match) throw new Error("Fishing research dossier must use a machine-parseable, individually evidenced record.");
 const dossiers = JSON.parse(match[1]);
 
+const alan = dossiers["alan-henry-reservoir"]?.regulations ?? [];
+const bass = alan.find((rule) => rule.sourceUrl === "https://tpwd.texas.gov/fishboat/fish/action/fishregs2.php?water=0006");
+if (!bass || ![
+  /Checked [A-Za-z]+ \d{1,2}, 20\d{2}:/,
+  /five black bass total across species/,
+  /Largemouth bass have no minimum length, but only two under 18 inches may be kept per day/,
+  /Alabama, Guadalupe and spotted bass have no minimum length/,
+  /Smallmouth bass, if present, have a 14-inch minimum/,
+].every((witness) => witness.test(bass.text)) ||
+    !alan.some((rule) => rule !== bass && /consumption advisory/i.test(rule.label))) {
+  errors.push("Alan Henry requires a dated, official, combined bass-limit answer and distinct consumption advisory.");
+}
+
+
 function fromRegistry(name) {
   const block = slugs.match(new RegExp(name + "\\s*=\\s*\\[([^\\]]+)\\]", "s"))?.[1] ?? "";
   return [...block.matchAll(/"([a-z0-9-]+)"/g)].map((entry) => entry[1]);

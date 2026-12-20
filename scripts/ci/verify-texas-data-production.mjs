@@ -1,5 +1,15 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { TEXAS_CITIES, TEXAS_COUNTIES } from '../../src/data/texas-places.ts';
+import { buildCityCountyRelationships } from '../../src/data/city-county-relationships.ts';
+
+const cityCountyExpectedRows = buildCityCountyRelationships(TEXAS_CITIES, TEXAS_COUNTIES)
+  .sort((a, b) => a.city.name.localeCompare(b.city.name))
+  .map(({ city, counties, placeType }) => [
+    city.name, city.slug, placeType, `${city.county} County`,
+    counties.map(({ name }) => `${name} County`).join('; '), String(counties.length),
+    city.region, counties.every(({ county }) => county) ? 'matched' : 'pending',
+  ]);
 const censusCountyVintage = JSON.parse(readFileSync(new URL('../../src/data/generated/texas-county-growth-current.json', import.meta.url), 'utf8')).vintage;
 
 const currentBls = JSON.parse(readFileSync(new URL('../../src/data/generated/texas-metro-payrolls-current.json', import.meta.url), 'utf8'));
@@ -43,8 +53,8 @@ const csvSpecs = [
   {
     path: '/texas-data/city-county-relationships.csv',
     columns: ['city_name', 'city_slug', 'place_type', 'primary_directory_county', 'all_counties', 'county_count', 'region', 'county_registry_match'],
-    // The Del Rio authority rollout extended the checked-in city registry to 58 places.
-    rows: 58,
+    rows: cityCountyExpectedRows.length,
+    expectedRows: cityCountyExpectedRows,
     uniqueColumn: 'city_slug',
   },
   {
@@ -158,7 +168,7 @@ for (const origin of [domain, directWorker]) {
   console.log('PASS Census county detail vintage ' + censusCountyVintage + ' — ' + origin);
 }
 
-await Promise.all(csvSpecs.map(async ({ path, columns, rows, uniqueColumn }) => {
+await Promise.all(csvSpecs.map(async ({ path, columns, rows, uniqueColumn, expectedRows }) => {
   const { response, body } = await get(domain + path);
   assert.match(response.headers.get('content-type') || '', /text\/csv/i, path + ' content-type');
   assert.match(response.headers.get('content-disposition') || '', /attachment/i, path + ' download header');
@@ -173,6 +183,9 @@ await Promise.all(csvSpecs.map(async ({ path, columns, rows, uniqueColumn }) => 
     const keys = csvRows.slice(1).map(values => values[index]);
     assert.ok(keys.every(Boolean), path + ' blank ' + uniqueColumn);
     assert.equal(new Set(keys).size, rows, path + ' duplicate ' + uniqueColumn);
+  }
+  if (expectedRows) {
+    assert.deepEqual(csvRows.slice(1), expectedRows, path + ' rows differ from checked-in registry');
   }
   results.push({ check: path, rows, bytes: Buffer.byteLength(body), status: response.status, result: 'PASS' });
   console.log('PASS CSV ' + path + ' — ' + rows + ' data records');

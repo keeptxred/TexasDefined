@@ -1,0 +1,35 @@
+{
+  "status": "SOURCE_PREP_ONLY",
+  "records": [
+    {
+      "slug": "mineral-wells",
+      "mascot": "Rams",
+      "identitySource": "https://www.mwisd.net/index.php?articleID=96157097&pageID=smartSiteFeed&psqFeed=true",
+      "watch": "https://www.mwisd.net/"
+    },
+    {
+      "slug": "mission",
+      "mascot": "Eagles",
+      "identitySource": "https://www.mcisd.net/apps/news/article/2223154?categoryId=1286",
+      "watch": "https://www.mcisd.net/apps/pages/index.jsp?pREC_ID=797264&type=d&uREC_ID=217909"
+    },
+    {
+      "slug": "mission-sharyland",
+      "mascot": "Rattlers",
+      "identitySource": "https://shsathletics.sharylandisd.org/calendar",
+      "watch": "https://www.sharylandisd.org/departments/athletics"
+    },
+    {
+      "slug": "mission-veterans-memorial",
+      "mascot": "Patriots",
+      "identitySource": "https://www.mcisd.net/apps/news/article/2132808",
+      "watch": "https://www.mcisd.net/apps/pages/index.jsp?pREC_ID=479057&type=d&uREC_ID=217909"
+    },
+    {
+      "slug": "monahans",
+      "mascot": "Loboes",
+      "identitySource": "https://mhs.mwpisd.esc18.net/101262_2",
+      "watch": "https://www.mwpisd.esc18.net/68772_3"
+    }
+  ]
+}

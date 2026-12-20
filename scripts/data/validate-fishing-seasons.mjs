@@ -40,6 +40,10 @@ const pkg = JSON.parse(read("package.json"));
 const requireText = (text, token, label) => { if (!text.includes(token)) throw new Error(`Fishing Batch 12 validation failed: ${label}`); };
 
 requireText(routing, 'FISHING_SEASONS_PATH = "/fishing/seasons"', "canonical seasons path missing");
+requireText(route, "mainEntity: FISHING_SEASONS_FAQ.map", "FAQ schema must use the shared reader-visible answers");
+requireText(component, "{FISHING_SEASONS_FAQ.map", "visible FAQ must use the shared schema answers");
+requireText(routing, "If no fresh report is available", "fresh-report FAQ must give an honest fallback");
+requireText(component, 'href="/fishing/species"', "seasons must link readers back to species identification");
 for (const season of ["spring", "summer", "fall", "winter"]) requireText(routing, `"${season}"`, `season filter missing ${season}`);
 requireText(server, "isCompleteFishingLakeSlug", "season engine must be restricted to complete lake guides");
 requireText(server, "relation.seasonalPatterns.length > 0", "season engine may not synthesize missing seasonal patterns");

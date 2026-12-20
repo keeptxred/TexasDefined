@@ -1,0 +1,10 @@
+import { readOfficialTpwdText } from './read-official-tpwd-text.mjs';
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+const url='https://tpwd.texas.gov/source';
+const read=request=>readOfficialTpwdText(url,{timeoutMs:100,request});
+test('official redirect preserves same-origin HTTPS and witnesses',async()=>{let n=0;assert.equal(await read(async (u,o)=>{assert.equal(o.redirect,'manual');n++;return n===1?new Response(null,{status:301,headers:{location:'/official'}}):new Response('witness')}),'witness');assert.equal(n,2);});
+test('nested DNS code is visible, raw cause is not',async()=>{await assert.rejects(read(async()=>{const e=Object.assign(new Error('private address'),{code:'ENOTFOUND'});throw new TypeError('fetch failed',{cause:new AggregateError([e])});}),{message:'request transport dns:ENOTFOUND'});});
+test('403 is a failed single attempt, not retried',async()=>{let n=0;await assert.rejects(read(async()=>{n++;return new Response(null,{status:403});}),{message:'HTTP 403'});assert.equal(n,1);});
+test('noncanonical redirect is rejected before contact',async()=>{let n=0;await assert.rejects(read(async()=>{n++;return new Response(null,{status:302,headers:{location:'https://evil.example/source'}});}),{message:'noncanonical official HTTPS destination rejected'});assert.equal(n,1);});
+test('body transport diagnosis is independently fail-closed',async()=>{await assert.rejects(read(async()=>({status:200,ok:true,text:async()=>{throw Object.assign(new Error('private body'),{code:'UND_ERR_BODY_TIMEOUT'});}})),{message:'body transport timeout:UND_ERR_BODY_TIMEOUT'});});

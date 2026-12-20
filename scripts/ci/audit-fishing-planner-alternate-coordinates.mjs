@@ -7,6 +7,7 @@ import fs from "node:fs";
 import path from "node:path";
 import {gnisQueryForSummary,inspectGnisPoint} from "./fishing-gnis-coordinate-source.mjs";
 import {usgsQueryForMonitoringPage,inspectUsgsMonitoringPoint} from "./fishing-usgs-coordinate-source.mjs";
+import {wqpQueryForStationPage,inspectWqpPoint} from "./fishing-wqp-coordinate-source.mjs";
 
 const file = "src/data/fishing/planner-official-coordinate-fallbacks.json";
 const registry = JSON.parse(fs.readFileSync(file, "utf8"));
@@ -33,9 +34,9 @@ const clean = (html) => html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, " ")
   .replace(/&(?:nbsp|amp|quot|#39);/gi, " ")
   .replace(/\s+/g, " ").trim();
 
-async function fetchVerified(url){
+async function fetchVerified(url, redirect = "follow"){
  let last;for(let attempt=1;attempt<=2;attempt++){
-  try{const r=await fetch(url,{headers:{"User-Agent":"TexasDefinedFishingMapSources/1.0 (+https://texasdefined.com/fishing/plan)"},signal:AbortSignal.timeout(14000),redirect:"follow"});
+  try{const r=await fetch(url,{headers:{"User-Agent":"TexasDefinedFishingMapSources/1.0 (+https://texasdefined.com/fishing/plan)"},signal:AbortSignal.timeout(14000),redirect});
    if(!r.ok){const retryable=r.status===429||r.status>=500;await r.body?.cancel();const err=new Error("HTTP "+r.status);if(!retryable)throw Object.assign(err,{noRetry:true});throw err;}return r;
   }catch(err){last=err;if(attempt===2||err?.noRetry)break;await new Promise(resolve=>setTimeout(resolve,350));}
  }throw last;
@@ -43,8 +44,11 @@ async function fetchVerified(url){
 async function review([slug,record]){
  const gnis=gnisQueryForSummary(record.sourceUrl);
  const usgs=usgsQueryForMonitoringPage(record.sourceUrl);
+ const wqp=wqpQueryForStationPage(record.sourceUrl);
+ const verificationUrl=gnis?.queryUrl||usgs?.queryUrl||wqp?.queryUrl||record.sourceUrl;
  try{
-  const response=await fetchVerified(gnis?.queryUrl||usgs?.queryUrl||record.sourceUrl);
+  if (record.sourceUrl.startsWith("https://www.waterqualitydata.us/") && !wqp) throw new Error("unapproved official WQP station URL");
+  const response=await fetchVerified(verificationUrl, wqp ? "error" : "follow");
   if(gnis){
    const result=inspectGnisPoint(await response.json(),gnis.sourceId,record);
    checks.push({slug,url:record.sourceUrl,verificationUrl:gnis.queryUrl,status:response.status,...result});
@@ -57,13 +61,19 @@ async function review([slug,record]){
    if(result.issue)errors.push(slug+": "+result.issue+"; inspect source before changing a lake pin");
    return;
   }
+  if(wqp){
+   const result=inspectWqpPoint(await response.json(),wqp.sourceId,record);
+   checks.push({slug,url:record.sourceUrl,verificationUrl,status:response.status,...result});
+   if(result.issue)errors.push(slug+": "+result.issue+"; inspect source before changing a lake pin");
+   return;
+  }
   const text=clean((await response.text()).slice(0,1_000_000)).toLowerCase();
   const nameMatched=text.includes(record.sourceNeedle.toLowerCase());
   const latMatched=text.includes(String(record.lat)),lngMatched=text.includes(String(record.lng));
   checks.push({slug,url:record.sourceUrl,status:response.status,nameMatched,latMatched,lngMatched});
   if(!nameMatched||!latMatched||!lngMatched)errors.push(slug+": official source name or published coordinate has drifted; inspect before changing a map pin");
  }catch(error){
-  checks.push({slug,url:record.sourceUrl,verificationUrl:gnis?.queryUrl||usgs?.queryUrl,error:String(error?.message??error)});
+  checks.push({slug,url:record.sourceUrl,verificationUrl,error:String(error?.message??error)});
   errors.push(slug+": primary-source fetch failed; preserve existing reviewed point until investigated");
  }
 }

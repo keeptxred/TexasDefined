@@ -5,6 +5,7 @@
  * this script NEVER advances verifiedAt or silently changes fishing advice.
  */
 import fs from "node:fs";
+import { readOfficialTpwdText } from "./read-official-tpwd-text.mjs";
 import assert from "node:assert/strict";
 
 const names = [
@@ -51,18 +52,13 @@ for (let start = 0; start < species.length; start += 4) {
   const batch = species.slice(start, start + 4);
   const checks = await Promise.all(batch.map(async ({ slug, commonName, scientificName, url }) => {
     try {
-      const response = await fetch(url, {
+      const html = await readOfficialTpwdText(url, {
         headers: {
           "user-agent": "TexasDefined-FishingSourceMonitor/1.1 (+https://texasdefined.com/fishing/species)",
           accept: "text/html, text/plain;q=0.8",
         },
-        redirect: "follow",
-        signal: AbortSignal.timeout(20000),
+        timeoutMs: 20000,
       });
-      if (!response.ok) throw new Error("TPWD HTTP " + response.status);
-      if (new URL(response.url).hostname !== "tpwd.texas.gov")
-        throw new Error("Official source redirected to " + response.url);
-      const html = await response.text();
       const normalized = html
         .replace(/<script[\s\S]*?<\/script>/gi, " ")
         .replace(/<style[\s\S]*?<\/style>/gi, " ")
@@ -90,9 +86,8 @@ const entries = Object.entries(supplemental);
 for (let start=0;start<entries.length;start+=4) {
   const results=await Promise.all(entries.slice(start,start+4).map(async ([key,source])=>{
     try {
-      const response=await fetch(source.url,{headers:{"user-agent":"TexasDefined-FishingSourceMonitor/1.1 (+https://texasdefined.com/fishing/species)",accept:"text/html"},redirect:"follow",signal:AbortSignal.timeout(20000)});
-      if(!response.ok || new URL(response.url).hostname!=="tpwd.texas.gov") throw Error("Unexpected HTTP status or redirect: "+response.status);
-      const normalized=(await response.text()).replace(/<script[\s\S]*?<\/script>/gi," ").replace(/<style[\s\S]*?<\/style>/gi," ").replace(/<[^>]+>/g," ").replace(/\s+/g," ").toLowerCase();
+      const html=await readOfficialTpwdText(source.url,{headers:{"user-agent":"TexasDefined-FishingSourceMonitor/1.1 (+https://texasdefined.com/fishing/species)",accept:"text/html"},timeoutMs:20000});
+      const normalized=html.replace(/<script[\s\S]*?<\/script>/gi," ").replace(/<style[\s\S]*?<\/style>/gi," ").replace(/<[^>]+>/g," ").replace(/\s+/g," ").toLowerCase();
       for(const witness of witnesses[key]??[source.witness]) if(!normalized.includes(witness.toLowerCase())) throw Error("Missing source witness: "+witness);
       console.log("TPWD supplemental source identity: "+key+" "+source.url);
       return null;
