@@ -1,0 +1,35 @@
+{
+  "status": "SOURCE_PREP_ONLY",
+  "records": [
+    {
+      "slug": "new-braunfels-christian",
+      "mascot": "Wildcats",
+      "identitySource": "https://www.nbcatx.org/page/athletics-overview/",
+      "watch": "https://www.nbcatx.org/o/new-braunfels-christian-academy/page/athletic-schedules"
+    },
+    {
+      "slug": "new-braunfels-long-creek",
+      "mascot": "Dragons",
+      "identitySource": "https://nbisd.org/news/2026-dragon-gameday-info/",
+      "watch": "https://nbisd.org/news/2026-dragon-gameday-info/"
+    },
+    {
+      "slug": "new-caney",
+      "mascot": "Eagles",
+      "identitySource": "https://nchs.newcaneyisd.org/",
+      "watch": "https://nchs.newcaneyisd.org/athletics/boys-athletics"
+    },
+    {
+      "slug": "new-caney-porter",
+      "mascot": "Spartans",
+      "identitySource": "https://phs.newcaneyisd.org/our-school/about-phs",
+      "watch": "https://phs.newcaneyisd.org/athletics/boys-athletics"
+    },
+    {
+      "slug": "new-caney-west-fork",
+      "mascot": "Gators",
+      "identitySource": "https://wfhs.newcaneyisd.org/athletics/boys-athletics",
+      "watch": "https://wfhs.newcaneyisd.org/athletics/boys-athletics"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "status": "SOURCE_PREP_ONLY",
+  "records": [
+    {
+      "slug": "munday",
+      "mascot": "Moguls",
+      "identitySource": "https://www.mundaycisd.net/",
+      "watch": "https://www.mundaycisd.net/"
+    },
+    {
+      "slug": "nacogdoches",
+      "mascot": "Dragons",
+      "identitySource": "https://www.nacisd.org/o/nhs/article/3122245",
+      "watch": "https://www.nacisd.org/page/athletics"
+    },
+    {
+      "slug": "natalia",
+      "mascot": "Mustangs",
+      "identitySource": "https://www.nataliaisd.net/newsandannouncements",
+      "watch": "https://www.nataliaisd.net/sys/calendar/upcoming/page/c938d443d8f447a5ab2f4a842a08a5e6"
+    },
+    {
+      "slug": "navasota",
+      "mascot": "Rattlers",
+      "identitySource": "https://www.navasotaisd.org/apps/pages/index.jsp?pREC_ID=263644&type=d&uREC_ID=136095",
+      "watch": "https://www.navasotaisd.org/apps/pages/index.jsp?pREC_ID=263644&type=d&uREC_ID=136095"
+    },
+    {
+      "slug": "nazareth",
+      "mascot": "Swifts",
+      "identitySource": "https://www.nazarethisd.net/old-homepage/nazareth-high-school-and-junior-high/high-school-and-junior-high",
+      "watch": "https://www.nazarethisd.net/extracurriculars/extracurriculars"
+    }
+  ]
+}

@@ -11,7 +11,9 @@ import {BATCH035_AUTHORITY_FOURTH_FIVE} from '../../src/data/high-school-footbal
 import {BATCH035_AUTHORITY_FIFTH_FIVE} from '../../src/data/high-school-football/batch035-authority-fifth-five.ts';
 const groups=[BATCH035_AUTHORITY_FIRST_FIVE,BATCH035_AUTHORITY_SECOND_FIVE,BATCH035_AUTHORITY_THIRD_FIVE,BATCH035_AUTHORITY_FOURTH_FIVE,BATCH035_AUTHORITY_FIFTH_FIVE];
 const actual=Object.values(Object.assign({},...groups));
-const active=JSON.parse(fs.readFileSync(new URL('../../docs/football-authority/REGISTRY.json',import.meta.url),'utf8'));
+import {batch036PreAssignmentView} from './football-b036-intake.mjs';
+import {batch035PreGraduationView} from './football-b035-intake.mjs';
+const active=batch035PreGraduationView(batch036PreAssignmentView(JSON.parse(fs.readFileSync(new URL('../../docs/football-authority/REGISTRY.json',import.meta.url),'utf8'))));
 test('B035 exact 25 prior-unreviewed canonicals and physical campus county evidence',()=>{
  const reg=batch035PreAssignmentView(active);
  if(active.batch.number===35){

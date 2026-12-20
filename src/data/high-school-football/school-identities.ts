@@ -14,6 +14,31 @@ export type VerifiedFootballSchoolIdentity = {
 // Verify identities classification-first (6A, then 5A through 1A); the original user-supplied seed list
 // must never control profile availability, public order, or enrichment priority.
 export const VERIFIED_FOOTBALL_SCHOOL_IDENTITIES: readonly VerifiedFootballSchoolIdentity[] = [
+  // Batch036: add 24 previously absent official identities; preserve Mount Pleasant's existing source and date.
+  {"slug":"mount-vernon","mascot":"Tigers","sourceUrl":"https://www.mtvernonisd.net/event_view?calIDref=mtvernonisd.net_icsqmq32jmehf4emc063ta3b2g%40group.calendar.google.com&eventDate=2026-10-16&event_id=6hn1asdj91rcjbso8bf2edoio3&feed_type=google","sourceLabel":"Official school, district, or UIL mascot evidence","verifiedAt":"2026-12-17"},
+  {"slug":"muenster","mascot":"Hornets","sourceUrl":"https://www.muensterisd.net/departments/athletics/hornet-football","sourceLabel":"Official school, district, or UIL mascot evidence","verifiedAt":"2026-12-17"},
+  {"slug":"muleshoe","mascot":"Mules","sourceUrl":"https://www.muleshoeisd.net/live_feeds/12742167","sourceLabel":"Official school, district, or UIL mascot evidence","verifiedAt":"2026-12-17"},
+  {"slug":"mullin","mascot":"Bulldogs","sourceUrl":"https://www.mullinisd.net/","sourceLabel":"Official school, district, or UIL mascot evidence","verifiedAt":"2026-12-17"},
+  {"slug":"munday","mascot":"Moguls","sourceUrl":"https://www.mundaycisd.net/","sourceLabel":"Official school, district, or UIL mascot evidence","verifiedAt":"2026-12-17"},
+  {"slug":"nacogdoches","mascot":"Dragons","sourceUrl":"https://www.nacisd.org/o/nhs/article/3122245","sourceLabel":"Official school, district, or UIL mascot evidence","verifiedAt":"2026-12-17"},
+  {"slug":"natalia","mascot":"Mustangs","sourceUrl":"https://www.nataliaisd.net/newsandannouncements","sourceLabel":"Official school, district, or UIL mascot evidence","verifiedAt":"2026-12-17"},
+  {"slug":"navasota","mascot":"Rattlers","sourceUrl":"https://www.navasotaisd.org/apps/pages/index.jsp?pREC_ID=263644&type=d&uREC_ID=136095","sourceLabel":"Official school, district, or UIL mascot evidence","verifiedAt":"2026-12-17"},
+  {"slug":"nazareth","mascot":"Swifts","sourceUrl":"https://www.nazarethisd.net/old-homepage/nazareth-high-school-and-junior-high/high-school-and-junior-high","sourceLabel":"Official school, district, or UIL mascot evidence","verifiedAt":"2026-12-17"},
+  {"slug":"nederland","mascot":"Bulldogs","sourceUrl":"https://nhs.nederlandisd.org/campus-departments/athletic-dept/nhs-football","sourceLabel":"Official school, district, or UIL mascot evidence","verifiedAt":"2026-12-17"},
+  {"slug":"needville","mascot":"Blue Jays","sourceUrl":"https://www.needvilleisd.com/o/needville-high-school/","sourceLabel":"Official school, district, or UIL mascot evidence","verifiedAt":"2026-12-17"},
+  {"slug":"nevada-community","mascot":"Braves","sourceUrl":"https://www.communityisd.org/about-us/district-news/2026-football-schedule-available-now","sourceLabel":"Official school, district, or UIL mascot evidence","verifiedAt":"2026-12-17"},
+  {"slug":"new-boston","mascot":"Lions","sourceUrl":"https://www.nbschools.net/168288_3","sourceLabel":"Official school, district, or UIL mascot evidence","verifiedAt":"2026-12-17"},
+  {"slug":"new-braunfels","mascot":"Unicorns","sourceUrl":"https://nbisd.org/news/2026-unicorn-gameday-info/","sourceLabel":"Official school, district, or UIL mascot evidence","verifiedAt":"2026-12-17"},
+  {"slug":"new-braunfels-christian","mascot":"Wildcats","sourceUrl":"https://www.nbcatx.org/page/athletics-overview/","sourceLabel":"Official school, district, or UIL mascot evidence","verifiedAt":"2026-12-17"},
+  {"slug":"new-braunfels-long-creek","mascot":"Dragons","sourceUrl":"https://nbisd.org/news/2026-dragon-gameday-info/","sourceLabel":"Official school, district, or UIL mascot evidence","verifiedAt":"2026-12-17"},
+  {"slug":"new-caney","mascot":"Eagles","sourceUrl":"https://nchs.newcaneyisd.org/","sourceLabel":"Official school, district, or UIL mascot evidence","verifiedAt":"2026-12-17"},
+  {"slug":"new-caney-porter","mascot":"Spartans","sourceUrl":"https://phs.newcaneyisd.org/our-school/about-phs","sourceLabel":"Official school, district, or UIL mascot evidence","verifiedAt":"2026-12-17"},
+  {"slug":"new-caney-west-fork","mascot":"Gators","sourceUrl":"https://wfhs.newcaneyisd.org/athletics/boys-athletics","sourceLabel":"Official school, district, or UIL mascot evidence","verifiedAt":"2026-12-17"},
+  {"slug":"new-deal","mascot":"Lions","sourceUrl":"https://www.ndisd.net/apps/events/2026/11/19/62104009/?id=0","sourceLabel":"Official school, district, or UIL mascot evidence","verifiedAt":"2026-12-17"},
+  {"slug":"new-home","mascot":"Leopards","sourceUrl":"https://www.newhomeisd.org/current/FootballSchedules.pdf#page=1","sourceLabel":"Official school, district, or UIL mascot evidence","verifiedAt":"2026-12-17"},
+  {"slug":"new-london-west-rusk","mascot":"Raiders","sourceUrl":"https://www.westruskisd.org/about-us","sourceLabel":"Official school, district, or UIL mascot evidence","verifiedAt":"2026-12-17"},
+  {"slug":"new-waverly","mascot":"Bulldogs","sourceUrl":"https://www.new-waverly.k12.tx.us/","sourceLabel":"Official school, district, or UIL mascot evidence","verifiedAt":"2026-12-17"},
+  {"slug":"newcastle","mascot":"Bobcats","sourceUrl":"https://files.smartsites.parentsquare.com/10817/newcastle_isd_parent_student_school_compact_2026-2027_final_1docx_-_google_docs.pdf","sourceLabel":"Official school, district, or UIL mascot evidence","verifiedAt":"2026-12-17"},
   // Batch035 adds only previously absent identities; existing sourced records remain unchanged.
   {"slug":"midland-greenwood","mascot":"Rangers","sourceUrl":"https://www.greenwood.esc18.net/","sourceLabel":"Official school, district, or UIL mascot evidence","verifiedAt":"2026-12-17"},
   {"slug":"midlothian-heritage","mascot":"Jaguars","sourceUrl":"https://www.midlothianisd.org/departments/fine-arts/band/heritage-hs-jaguar-band","sourceLabel":"Official school, district, or UIL mascot evidence","verifiedAt":"2026-12-17"},
