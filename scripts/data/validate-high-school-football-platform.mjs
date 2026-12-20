@@ -1,4 +1,11 @@
-import {isBatch030Assigned} from '../ci/football-b030-intake.mjs';
+import {batch035PreAssignmentView,certifiedBatch035,B035_CERTIFIED_STATE} from '../ci/football-b035-intake.mjs';
+import { VERIFIED_FOOTBALL_SCHOOL_IDENTITIES } from '../../src/data/high-school-football/school-identities.ts';
+import { validateVerifiedIdentityCoverage } from '../ci/football-verified-identity-coverage.mjs';
+import {batch034PreAssignmentView,batch034MatchingManifest} from '../ci/football-b034-intake.mjs';
+import {batch033PreAssignmentView,certifiedBatch033} from '../ci/football-b033-intake.mjs';
+import {batch032PreAssignmentView} from '../ci/football-b032-preassignment.mjs';
+import {batch031PreAssignmentView} from '../ci/football-b031-preassignment.mjs';
+import {isBatch030Assigned,certifiedBatch030} from '../ci/football-b030-intake.mjs';
 import {isBatch028Assigned,isBatch028SourceImplemented,certifiedBatch028,isBatch029Assigned,certifiedBatch029} from '../ci/football-b028-source-state.mjs';
 import {isBatch027Assigned,isBatch027SourceImplemented,certifiedBatch027} from '../ci/football-b027-source-state.mjs';
 import {isBatch026Assigned,isBatch026SourceImplemented,certifiedBatch026} from '../ci/football-b026-source-state.mjs';
@@ -256,25 +263,13 @@ const footballTeamSeasonOverlay = read(footballTeamSeasonOverlayPath);
   requireText(schoolIdentities,
     'identity?.slug === slug',
     'Fail-safe verified football identity lookup against missing array entries');
-  const identitySlugs = [...schoolIdentities.matchAll(/slug:\s*['"]([^'"]+)['"]/g)]
-    .map((match) => match[1]);
-  const verifiedIdentitySlugs = new Set(identitySlugs);
-  if (verifiedIdentitySlugs.size !== identitySlugs.length) {
-    const seen = new Set();
-    const duplicateSlugs = identitySlugs.filter((slug) => {
-      if (seen.has(slug)) return true;
-      seen.add(slug);
-      return false;
-    });
-    errors.push('Football identities duplicate canonical school slugs: ' + [...new Set(duplicateSlugs)].join(', '));
+  // Validate the same typed aggregate the live profile lookup consumes. Property
+  // formatting (e.g. JSON-style quoted keys) cannot change identity coverage.
+  const { duplicates, missing: researchedProgramsMissingVerifiedIdentity } =
+    validateVerifiedIdentityCoverage(VERIFIED_FOOTBALL_SCHOOL_IDENTITIES, footballAuthorityRegistry.schoolRecords);
+  if (duplicates.length) {
+    errors.push('Football identities duplicate canonical school slugs: ' + duplicates.join(', '));
   }
-  const researchedFootballRecords = footballAuthorityRegistry.schoolRecords.filter((record) =>
-    ['VERIFIED', 'DEPLOYED', 'MERGED', 'IMPLEMENTED'].includes(record.status),
-  );
-  const researchedProgramsMissingVerifiedIdentity = researchedFootballRecords
-    .filter((record) => !verifiedIdentitySlugs.has(record.slug))
-    .map((record) => record.slug)
-    .sort();
   if (researchedProgramsMissingVerifiedIdentity.length) {
     errors.push(
       `Researched/deployed football programs missing verified mascot identity records: ${researchedProgramsMissingVerifiedIdentity.join(', ')}`,
@@ -1067,14 +1062,14 @@ const footballTeamSeasonOverlay = read(footballTeamSeasonOverlayPath);
 
 
   for (const marker of [
-    'Browse all 1,268 Texas high school football programs',
+    "Browse all {programs.length.toLocaleString('en-US')} Texas high school football programs",
     "const CLASSIFICATIONS = ['6A', '5A', '4A', '3A', '2A', '1A']",
     'const INITIAL_PROGRAMS_PER_CLASS = 24',
     'expandedClasses',
     'displayedPrograms',
     'Show all {classPrograms.length.toLocaleString()} {item} programs',
     'Every current UIL football program gets the same directory and profile treatment.',
-    'All 1,268',
+    "All {programs.length.toLocaleString('en-US')}",
     '6A → 1A · final UIL classification',
     'UIL classifications generally reflect enrollment',
     'the final UIL alignment controls football placement',
@@ -1236,7 +1231,7 @@ const footballTeamSeasonOverlay = read(footballTeamSeasonOverlayPath);
     "createLazyFileRoute('/texas-high-school-football-districts')",
     'Texas high school football districts',
     'Browse all 192 current UIL football districts',
-    'Search all 1,268 UIL programs',
+    'Search current UIL football programs',
   ]) requireText(footballDistrictIndexPage, marker, 'Football district directory page');
 
   forbidText(footballDistrictIndexPage, 'research profile', 'Football district directory page');
@@ -1571,7 +1566,7 @@ const footballTeamSeasonOverlay = read(footballTeamSeasonOverlayPath);
 
   requireText(finder, 'Open team football guide →', 'Football finder profile handoff');
   requireText(page, 'UilFootballProgramDirectory', 'Football finder all-UIL directory integration');
-  requireText(page, 'all 1,268 current UIL football programs as the authoritative school universe', 'Football finder all-UIL scope');
+  requireText(page, 'the available programs in the current UIL football alignment', 'Football finder all-UIL scope');
   requireText(page, '/article/texas-high-school-football-2026-season-calendar', 'Football finder calendar discovery');
   requireText(page, '6A, 5A, 4A, 3A, 2A, 1A', 'Football finder classification ordering');
   requireText(sitemap, 'footballProgramSitemapEntries', 'Football school profile sitemap');
@@ -1607,7 +1602,7 @@ const footballTeamSeasonOverlay = read(footballTeamSeasonOverlayPath);
     'initialQuery={q}',
     'Official UIL all-time state-title and state-final totals',
     'three-program comparison remain part of the finder',
-    'all 1,268 current UIL football programs as the authoritative school universe',
+    'the available programs in the current UIL football alignment',
   ]) requireText(page, marker, 'Football finder page');
 
   requireText(schoolDistrict, 'HighSchoolFootballLookup', 'School-district integration');
@@ -2769,7 +2764,22 @@ for (const cohort of ['first','second','third','fourth','fifth']) {
 // VERIFIED and each assigned future school remains NOT_REVIEWED until
 // original primary-source editorial and protected release are complete.
 {
-  const r=batch009Certification;
+  if(batch009Certification.batch.number===34){
+    const m='docs/football-authority/preparation/BATCH034-APPROVED-INTAKE-ROSTER.json';
+    if(batch034PreAssignmentView(batch009Certification)===batch009Certification||
+       !fs.existsSync(path.join(root,m))||!batch034MatchingManifest(JSON.parse(read(m))))
+      errors.push('Batch034 requires the approved manifest, exact 24 pending profiles and unchanged Mesquite PTAA hold; no certification yet');
+  }
+  if(batch009Certification.batch.number===35&&(batch009Certification.batch.state===B035_CERTIFIED_STATE?!certifiedBatch035(batch009Certification):batch035PreAssignmentView(batch009Certification)===batch009Certification))errors.push('Batch035 requires exact pending assignment or independently audited immutable 25-school completion');
+  if(batch009Certification.batch.number>=36)errors.push('Later football intake requires audited immutable Batch035 completion before assignment');
+  if(batch009Certification.batch.number===33){
+    const r=batch009Certification;
+    if(r.batch.state==='VERIFIED_BATCH_033_COMPLETE'?!certifiedBatch033(r):batch033PreAssignmentView(r)===r)errors.push('Batch033 requires an exact source assignment or independently audited immutable completion');
+  }
+  const active=batch032PreAssignmentView(batch034PreAssignmentView(batch009Certification));
+  if(batch009Certification.batch.number===32 && active===batch009Certification) errors.push('Batch032 requires exact intake and immutable Batch031 certificate');
+  const r=batch031PreAssignmentView(active);
+  if(batch009Certification.batch.number===31 && r===batch009Certification) errors.push('Batch031 requires exact canonical intake and pinned protected Batch030 certificate');
   if(r.batch.number===11){
     const expected=[
       'colorado-city-colorado','columbus','comal-canyon','comal-canyon-lake',
@@ -3206,8 +3216,8 @@ for (const cohort of ['first','second','third','fourth','fifth']) {
       if((!isBatch024Assigned(r)&&!isBatch024SourceImplemented(r)&&!certifiedBatch024(r))||!certifiedBatch023(r)||!certifiedBatch022(r)||!certifiedBatch021(r)||!certifiedBatch020(r)||!certifiedBatch019(r)||!certifiedBatch018(r)||!certifiedBatch017(r)||!certifiedBatch016(r)||!certifiedBatch015(r))
         errors.push('Batch024 requires exact canonical assignment, source-implemented roster or signed certification and every signed historical certificate');
     } else if(r.batch.number===30){
-      if(!isBatch030Assigned(r)||!certifiedBatch029(r)||!certifiedBatch028(r)||!certifiedBatch027(r)||!certifiedBatch026(r)||!certifiedBatch025(r)||!certifiedBatch024(r)||!certifiedBatch023(r)||!certifiedBatch022(r)||!certifiedBatch021(r)||!certifiedBatch020(r)||!certifiedBatch019(r)||!certifiedBatch018(r)||!certifiedBatch017(r)||!certifiedBatch016(r)||!certifiedBatch015(r))
-        errors.push('Batch030 requires exact canonical assignment and every exact signed historical certificate; source-only is not graduated');
+      if((!isBatch030Assigned(r)&&!certifiedBatch030(r))||!certifiedBatch029(r)||!certifiedBatch028(r)||!certifiedBatch027(r)||!certifiedBatch026(r)||!certifiedBatch025(r)||!certifiedBatch024(r)||!certifiedBatch023(r)||!certifiedBatch022(r)||!certifiedBatch021(r)||!certifiedBatch020(r)||!certifiedBatch019(r)||!certifiedBatch018(r)||!certifiedBatch017(r)||!certifiedBatch016(r)||!certifiedBatch015(r))
+        errors.push('Batch030 requires exact canonical assignment or independently audited signed certification and every exact signed historical certificate');
     } else if(r.batch.number===29){
       if((!isBatch029Assigned(r)&&!certifiedBatch029(r))||!certifiedBatch028(r)||!certifiedBatch027(r)||!certifiedBatch026(r)||!certifiedBatch025(r)||!certifiedBatch024(r)||!certifiedBatch023(r)||!certifiedBatch022(r)||!certifiedBatch021(r)||!certifiedBatch020(r)||!certifiedBatch019(r)||!certifiedBatch018(r)||!certifiedBatch017(r)||!certifiedBatch016(r)||!certifiedBatch015(r))
         errors.push('Batch029 requires exact assigned or independently audited signed certificates for the next 25 canonical schools and every signed historical certificate');
@@ -3223,6 +3233,8 @@ for (const cohort of ['first','second','third','fourth','fifth']) {
     } else if(r.batch.number===25){
       if((!isBatch025Assigned(r)&&!isBatch025SourceImplemented(r)&&!certifiedBatch025(r))||!certifiedBatch024(r)||!certifiedBatch023(r)||!certifiedBatch022(r)||!certifiedBatch021(r)||!certifiedBatch020(r)||!certifiedBatch019(r)||!certifiedBatch018(r)||!certifiedBatch017(r)||!certifiedBatch016(r)||!certifiedBatch015(r))
         errors.push('Batch025 requires exact canonical assignment, source-implemented roster or independent signed certification and every signed historical certificate');
+    } else if(r.batch.number===34){
+      if(batch034PreAssignmentView(r)===r) errors.push('Batch034 does not allow generic verification or assignment');
     } else if(r.batch.slugs.length!==25 || new Set(r.batch.slugs).size!==25 ||
        r.schoolRecords.filter(x=>x.status==='VERIFIED').length<280 ||
        r.batch.slugs.some(slug=>{

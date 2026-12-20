@@ -87,11 +87,13 @@ export async function retryOneTransportTimeout(action, pause=ms=>new Promise(don
 
 // Route-specific lazy chunks were observed returning 404 to verified Googlebot.
 // HTML <script>/<link> parsing alone cannot discover them: Vite references
-// these hashes from dynamic import expressions. Read only two exact bundle
-// canaries from the already-built client output, never crawl the whole site.
+// these hashes from dynamic import expressions. Read only the required route
+// families from the already-built client output, never crawl the whole site.
+// TanStack splits the tax route's component and error boundary into two client modules.
+const TAXING_UNIT_ROUTE_PATTERN = /^property-tax\.taxing-unit\._unit-[A-Za-z0-9_-]+\.js$/;
 const REQUIRED_BUILT_ROUTE_PATTERNS = [
   /^texas-high-school-football-teams_\._slug\.lazy-[A-Za-z0-9_-]+\.js$/,
-  /^property-tax\.taxing-unit\._unit-[A-Za-z0-9_-]+\.js$/,
+  TAXING_UNIT_ROUTE_PATTERN,
 ];
 // The old Googlebot 404s also included main/Container/styles/Header/Footer/
 // RouteStatusScreens/icon imports that are not always in server-rendered HTML.
@@ -258,13 +260,15 @@ export function selectBuiltRouteAssets(files) {
     // Vite may legitimately emit multiple differently hashed modules from the
     // same optional route family (observed article._slug: two emitted chunks).
     // Preserve each exact emitted filename; never guess or silently collapse
-    // modules. Keep the required route canaries unique and fail closed above
-    // a bounded family ceiling so the handoff cannot grow without limit.
+    // modules. Only the taxing-unit route has a two-chunk required allowance;
+    // other required routes remain singular and every emitted match is verified.
     const matches = files.filter(file => pattern.test(file)).sort();
-    const maxCount = required ? 1 : 8;
-    if ((required && matches.length !== 1) || matches.length > maxCount ||
+    const maxCount = pattern === TAXING_UNIT_ROUTE_PATTERN ? 2 : required ? 1 : 8;
+    if ((required && matches.length === 0) || matches.length > maxCount ||
         new Set(matches).size !== matches.length) {
-      throw new Error('Expected ' + (required ? 'exactly one' : 'at most eight distinct') +
+      const expectation = maxCount === 2 ? 'one or two distinct' :
+        required ? 'exactly one' : 'at most eight distinct';
+      throw new Error('Expected ' + expectation +
         ' production client chunk(s) for ' + pattern + ', found ' + matches.length);
     }
     return matches.map(file => ({ path: '/assets/' + file,

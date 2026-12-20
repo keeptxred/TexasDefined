@@ -67,29 +67,47 @@ function parseCounty(item, html) {
     sourceExcerpt: section ? section.slice(0, 170) : '',
   };
 }
-async function getCounty(item) {
+function transportFailure(error) {
+  const code = error?.cause?.code ?? error?.name ?? 'unknown';
+  // Do not emit the raw cause; it can contain network addresses or request details.
+  const safeCode = /^[A-Z_0-9]{2,40}$/.test(code) || code === 'TimeoutError' || code === 'AbortError' ?
+    code : 'unknown';
+  return new Error('TPWD transport unavailable (' + safeCode + ')');
+}
+async function getCounty(item, request = fetch, sleep = ms => new Promise(resolve => setTimeout(resolve, ms))) {
   const url = urlFor(item.slug);
   const delays = [0, 2500, 7000];
   let last;
   for (const delay of delays) {
-    if (delay) await new Promise(resolve => setTimeout(resolve, delay));
+    if (delay) await sleep(delay);
+    let r;
     try {
-      const r = await fetch(url, {
+      r = await request(url, {
         headers: { accept: 'text/html', 'user-agent': 'TexasDefined-official-deer-county-monitor/1.0' },
         signal: AbortSignal.timeout(20000),
       });
-      if (!r.ok) throw new Error(item.name + ': TPWD HTTP ' + r.status);
-      if (new URL(r.url).hostname !== 'tpwd.texas.gov') {
-        throw new Error(item.name + ': redirected away from official TPWD');
-      }
-      if (!(r.headers.get('content-type') || '').includes('text/html'))
-        throw new Error(item.name + ': non-HTML official response');
-      return parseCounty(item, await r.text());
-    } catch (error) { last = error; }
+    } catch (error) { last = transportFailure(error); continue; }
+    if (!r.ok) {
+      last = new Error(item.name + ': TPWD HTTP ' + r.status);
+      if ([408, 425, 429].includes(r.status) || r.status >= 500) continue;
+      throw last;
+    }
+    if (new URL(r.url).hostname !== 'tpwd.texas.gov') {
+      throw new Error(item.name + ': redirected away from official TPWD');
+    }
+    if (!(r.headers.get('content-type') || '').includes('text/html')) {
+      throw new Error(item.name + ': non-HTML official response');
+    }
+    let html;
+    try { html = await r.text(); }
+    catch (error) { last = transportFailure(error); continue; }
+    // Invalid primary-source identity or season is a factual blocker, not a
+    // transient retry; preserve the original validation failure immediately.
+    return parseCounty(item, html);
   }
   throw last;
 }
-function selfTest() {
+async function selfTest() {
   const counts = Array.from({length:shardCount}, (_,i) =>
     counties.filter((_,j) => j % shardCount === i).length);
   if (counts.reduce((a,b)=>a+b,0) !== 254 || Math.min(...counts) < 36 ||
@@ -107,9 +125,26 @@ function selfTest() {
     throw new Error('Missing deer section was not detected');
   try { parseCounty(item, html.replace(String(data.startYear), '1999')); throw new Error('Stale county year accepted'); }
   catch(e) { if (e.message === 'Stale county year accepted') throw e; }
+  const noWait = async () => {};
+  let attempts = 0;
+  const transport = new TypeError('fetch failed', { cause: { code: 'ECONNRESET', address: 'not-for-diagnostics' } });
+  const okFixture = source => ({ ok:true, url:urlFor(item.slug), headers:new Headers({'content-type':'text/html'}), text:async()=>source });
+  const recovered = await getCounty(item, async () => {
+    if (++attempts < 3) throw transport;
+    return okFixture(html);
+  }, noWait);
+  if (attempts !== 3 || recovered.deerRulesDigest !== actual.deerRulesDigest) throw new Error('Transient recovery changed acceptance evidence');
+  attempts = 0;
+  const stale = await getCounty(item, async () => {
+    attempts++; return okFixture(html.replace(String(data.startYear), '1999'));
+  }, noWait).catch(error => error);
+  if (!(stale instanceof Error) || !stale.message.includes('identity mismatch') || attempts !== 1) throw new Error('Invalid identity must fail without retry');
+  attempts = 0;
+  const unavailable = await getCounty(item, async () => { attempts++; throw transport; }, noWait).catch(error => error);
+  if (!(unavailable instanceof Error) || unavailable.message !== 'TPWD transport unavailable (ECONNRESET)' || attempts !== 3) throw new Error('Unavailable upstream must fail closed with safe diagnostics');
   console.log('254 official county URLs, seven shards, deer-only extraction and invalid-year rejection verified offline.');
 }
-if (process.argv.includes('--self-test')) { selfTest(); process.exit(0); }
+if (process.argv.includes('--self-test')) { await selfTest(); process.exit(0); }
 const output = { seasonYear: data.seasonYear, shard, checkedAt: new Date().toISOString(),
   checked: [], failures: [] };
 const queue = selected.slice();
