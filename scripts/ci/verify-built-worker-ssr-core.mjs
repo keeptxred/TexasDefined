@@ -31,7 +31,17 @@ const artifactDir = '.artifacts';
 const logPath = `${artifactDir}/built-worker-ssr-smoke.log`;
 const wranglerReadyMarker = `Ready on ${origin}`;
 
+const heldMesquitePtaaPath = '/texas-high-school-football-teams/mesquite-ptaa';
+const revisedDistrictSixPath = '/texas-high-school-football-districts/3a-division-ii-district-6';
+const heldMesquitePtaaUrl = 'https://texasdefined.com' + heldMesquitePtaaPath;
+const revisedDistrictSixPrograms = [
+  'Dallas Gateway Charter Academy', 'Dallas Madison', 'Inspired Vision Academy Dallas',
+  'Maypearl', 'Scurry-Rosser', 'Trinity Leadership Cedar Hill',
+];
+
 const smokeTargets = [
+  { path: heldMesquitePtaaPath, requiredText: 'not a current assignment', label: 'held Mesquite PTAA serves factual current status instead of active team copy' },
+  { path: revisedDistrictSixPath, requiredText: 'https://www.uiltexas.org/files/alignments/3AD2FB_Rvsd3-31.pdf', label: 'District 6 renders the revised official UIL alignment' },
   { path: '/explore/painted-churches/people', requiredText: 'Artists, architects, restorers and researchers.', label: 'Painted Church people hub' },
   { path: '/explore/painted-churches/people/gottfried-flury', requiredText: 'Godfrey Flury Collection, 1887–1981', label: 'Lazy Flury authority remains visible on SSR' },
   { path: '/explore/painted-churches/techniques', requiredText: 'How Texas Painted Churches Were Painted', label: 'Painted Church technique hub' },
@@ -512,7 +522,12 @@ async function checkRenderRoute(group, attemptToken, timeoutMs = requestTimeoutM
       // not merely the expected example URL. Fail BEFORE deploying any mismatch.
       if (group.path === '/sitemap-bing-football.xml') {
         const policy = JSON.parse(readFileSync('src/data/high-school-football/google-index-eligibility.generated.json', 'utf8'));
-        const expected = 1292 - policy.teamIndexableSlugs.length + 192 - policy.districtIndexableSlugs.length;
+        const registry = JSON.parse(readFileSync('docs/football-authority/REGISTRY.json', 'utf8'));
+        const heldRows = registry.schoolRecords.filter((row) => row.slug === 'mesquite-ptaa');
+        if (heldRows.length !== 1 || heldRows[0].status !== 'NOT_REVIEWED' || policy.teamIndexableSlugs.includes('mesquite-ptaa')) {
+          return 'Bing football exact Mesquite PTAA hold is missing, duplicated, or incorrectly index eligible';
+        }
+        const expected = 1292 - policy.teamIndexableSlugs.length + 192 - policy.districtIndexableSlugs.length - heldRows.length;
         const entries = [...body.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
         if (entries.length !== expected || new Set(entries).size !== entries.length) {
           return `Bing football sitemap count/uniqueness mismatch: ${entries.length} vs expected ${expected}`;
@@ -520,9 +535,9 @@ async function checkRenderRoute(group, attemptToken, timeoutMs = requestTimeoutM
         if (!entries.every((value) => /^https:\/\/texasdefined\.com\/texas-high-school-football-(?:teams|districts)\/[a-z0-9-]+$/.test(value))) {
           return 'Bing football supplemental feed contains a noncanonical or non-football URL';
         }
-        const registry = JSON.parse(readFileSync('docs/football-authority/REGISTRY.json', 'utf8'));
+        if (entries.includes(heldMesquitePtaaUrl)) return 'Bing football feed mistakenly advertises held Mesquite PTAA';
         const stagedTeams = registry.schoolRecords
-          .filter((row) => !policy.teamIndexableSlugs.includes(row.slug))
+          .filter((row) => row.slug !== 'mesquite-ptaa' && !policy.teamIndexableSlugs.includes(row.slug))
           .map((row) => 'https://texasdefined.com/texas-high-school-football-teams/' + row.slug);
         const districtSlugs = new Set(registry.schoolRecords.filter((row) => row.association === 'UIL').map((row) =>
           [row.classification.toLowerCase(), row.division === 1 ? 'division-i' : row.division === 2 ? 'division-ii' : null,
@@ -535,6 +550,27 @@ async function checkRenderRoute(group, attemptToken, timeoutMs = requestTimeoutM
         const expectedLocations = [...stagedTeams, ...stagedDistricts].sort();
         if (expectedLocations.length !== expected || JSON.stringify([...entries].sort()) !== JSON.stringify(expectedLocations)) {
           return 'Bing football precomputed XML differs from the exact staged eligibility cohort';
+        }
+      }
+      if (group.path === heldMesquitePtaaPath) {
+        const tags = body.match(/<meta\b[^>]*>/gi) || [];
+        for (const agent of ['robots', 'googlebot']) {
+          const meta = tags.filter((tag) => tag.includes('name="' + agent + '"'));
+          if (meta.length !== 1 || !/\bcontent="noindex, follow"/i.test(meta[0])) return 'Mesquite PTAA did not emit exactly one noindex rule for ' + agent;
+        }
+        if (!/<h1\b[^>]*>Mesquite PTAA football<\/h1>/i.test(body) || !body.includes('3AD2FB_Rvsd3-31.pdf')) {
+          return 'Mesquite PTAA status heading or revised UIL source missing';
+        }
+        const canonical = (body.match(/<link\b[^>]*>/gi) || []).filter((tag) => /\brel="canonical"/i.test(tag));
+        if (canonical.length !== 1 || !canonical[0].includes('href="' + heldMesquitePtaaUrl + '"') ||
+            /"@type"\s*:\s*"SportsTeam"|verified football milestones|Current alignment/i.test(body)) {
+          return 'Mesquite PTAA lost its canonical or exposed active program markup';
+        }
+      }
+      if (group.path === revisedDistrictSixPath) {
+        if (body.includes(heldMesquitePtaaPath) || /Mesquite PTAA/i.test(body) ||
+            !revisedDistrictSixPrograms.every((program) => body.includes(program))) {
+          return 'District 6 did not render the six revised UIL teams without Mesquite PTAA';
         }
       }
       if (licensedMardiGrasPages.has(group.path)) {

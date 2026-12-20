@@ -1,0 +1,205 @@
+{
+  "sourceSha": "730bad1b517374c65061b3f17ab68a298bfa42e2",
+  "deployRun": 50583580191,
+  "sl": [
+    "mcallen-memorial",
+    "mcallen-rowe",
+    "mccamey",
+    "mcgregor",
+    "mckinney",
+    "mckinney-boyd",
+    "mckinney-north",
+    "mclean",
+    "meadow",
+    "medina",
+    "medina-valley-creek-view",
+    "melissa",
+    "memphis",
+    "menard",
+    "mercedes",
+    "meridian",
+    "merkel",
+    "mertzon-irion-county",
+    "mesquite",
+    "mesquite-horn",
+    "mesquite-poteet",
+    "mexia",
+    "miami",
+    "midland"
+  ],
+  "county": {
+    "mcallen-memorial": "hidalgo",
+    "mcallen-rowe": "hidalgo",
+    "mccamey": "upton",
+    "mcgregor": "mclennan",
+    "mckinney": "collin",
+    "mckinney-boyd": "collin",
+    "mckinney-north": "collin",
+    "mclean": "gray",
+    "meadow": "terry",
+    "medina": "bandera",
+    "medina-valley-creek-view": "medina",
+    "melissa": "collin",
+    "memphis": "hall",
+    "menard": "menard",
+    "mercedes": "hidalgo",
+    "meridian": "bosque",
+    "merkel": "taylor",
+    "mertzon-irion-county": "irion",
+    "mesquite": "dallas",
+    "mesquite-horn": "dallas",
+    "mesquite-poteet": "dallas",
+    "mexia": "limestone",
+    "miami": "roberts",
+    "midland": "midland"
+  },
+  "ids": {
+    "mcallen-memorial": {
+      "sourceUrl": "https://memorial.mcallenisd.org/o/memorialhs/live-feed",
+      "mascot": "Mustangs",
+      "verifiedAt": "2026-12-17"
+    },
+    "mcallen-rowe": {
+      "sourceUrl": "https://rowe.mcallenisd.org/live-feed/?page_no=11",
+      "mascot": "Warriors",
+      "verifiedAt": "2026-12-17"
+    },
+    "mccamey": {
+      "sourceUrl": "https://www.mcisd.esc18.net/live-feed/?page_no=14",
+      "mascot": "Badgers",
+      "verifiedAt": "2026-12-17"
+    },
+    "mcgregor": {
+      "sourceUrl": "https://www.mcgregor-isd.org/event_view?calIDref=mcgregor-isd.org_iu1cru9omr0ldqnk8h7ka1mc90%40group.calendar.google.com&eventDate=2026-08-19&event_id=1msdlf58i8jst6r3hhdm92ddf5&feed_type=google",
+      "mascot": "Bulldogs",
+      "verifiedAt": "2026-12-17"
+    },
+    "mckinney": {
+      "sourceUrl": "https://www.mckinneyisd.net/o/mhs",
+      "mascot": "Lions",
+      "verifiedAt": "2026-09-19"
+    },
+    "mckinney-boyd": {
+      "sourceUrl": "https://www.mckinneyisd.net/o/mbhs",
+      "mascot": "Broncos",
+      "verifiedAt": "2026-09-19"
+    },
+    "mckinney-north": {
+      "sourceUrl": "https://www.mckinneyisd.net/o/mnhs/live_feeds/11786956",
+      "mascot": "Bulldogs",
+      "verifiedAt": "2026-09-19"
+    },
+    "mclean": {
+      "sourceUrl": "https://www.uiltexas.org/football/state-team/mclean-2018-2019-football",
+      "mascot": "Tigers",
+      "verifiedAt": "2026-12-17"
+    },
+    "meadow": {
+      "sourceUrl": "https://www.meadowisd.net/live-feed?page_no=2",
+      "mascot": "Broncos",
+      "verifiedAt": "2026-12-17"
+    },
+    "medina": {
+      "sourceUrl": "https://www.medinaisd.org/high-school",
+      "mascot": "Bobcats",
+      "verifiedAt": "2026-12-17"
+    },
+    "medina-valley-creek-view": {
+      "sourceUrl": "https://creekviewhs.mvisd.com/apps/news/article/2118056?categoryId=25079",
+      "mascot": "Cougars",
+      "verifiedAt": "2026-12-17"
+    },
+    "melissa": {
+      "sourceUrl": "https://www.melissaisd.org/o/mhs/page/school-song-fight-song",
+      "mascot": "Cardinals",
+      "verifiedAt": "2026-09-19"
+    },
+    "memphis": {
+      "sourceUrl": "https://www.memphisisd.net/",
+      "mascot": "Cyclones",
+      "verifiedAt": "2026-12-17"
+    },
+    "menard": {
+      "sourceUrl": "https://www.menardisd.net/article/3649783",
+      "mascot": "Yellowjackets",
+      "verifiedAt": "2026-12-17"
+    },
+    "mercedes": {
+      "sourceUrl": "https://mhs.misdtx.net/live-feed/?page_no=2",
+      "mascot": "Tigers",
+      "verifiedAt": "2026-12-17"
+    },
+    "meridian": {
+      "sourceUrl": "https://www.meridianisd.org/page/football",
+      "mascot": "Yellow Jackets",
+      "verifiedAt": "2026-12-17"
+    },
+    "merkel": {
+      "sourceUrl": "https://www.merkelisd.net/upload/template/0026/2022%20Merkel%20Badgers%20Football%20Schedule.pdf#page=1",
+      "mascot": "Badgers",
+      "verifiedAt": "2026-12-17"
+    },
+    "mertzon-irion-county": {
+      "sourceUrl": "https://www.irion-isd.org/70289",
+      "mascot": "Hornets",
+      "verifiedAt": "2026-12-17"
+    },
+    "mesquite": {
+      "sourceUrl": "https://mesquitehighschool.mesquiteisd.org/about-home",
+      "mascot": "Skeeters",
+      "verifiedAt": "2026-09-19"
+    },
+    "mesquite-horn": {
+      "sourceUrl": "https://hornhighschool.mesquiteisd.org/",
+      "mascot": "Jaguars",
+      "verifiedAt": "2026-09-20"
+    },
+    "mesquite-poteet": {
+      "sourceUrl": "https://poteethighschool.mesquiteisd.org/pirate-brand",
+      "mascot": "Pirates",
+      "verifiedAt": "2026-12-17"
+    },
+    "mexia": {
+      "sourceUrl": "https://www.mexiaisd.net/live-feed?page_no=32",
+      "mascot": "Blackcats",
+      "verifiedAt": "2026-12-17"
+    },
+    "miami": {
+      "sourceUrl": "https://www.miamiisd.net/",
+      "mascot": "Warriors",
+      "verifiedAt": "2026-12-17"
+    },
+    "midland": {
+      "sourceUrl": "https://mhs.midlandisd.net/campus-info",
+      "mascot": "Bulldogs",
+      "verifiedAt": "2026-09-19"
+    }
+  },
+  "ready": [
+    "mcallen-memorial",
+    "mcgregor",
+    "mckinney",
+    "mckinney-boyd",
+    "mckinney-north",
+    "meadow",
+    "medina-valley-creek-view",
+    "melissa",
+    "mercedes",
+    "meridian",
+    "merkel",
+    "mesquite",
+    "mesquite-horn",
+    "mesquite-poteet",
+    "mexia",
+    "miami",
+    "midland"
+  ],
+  "blob": "23b64dbdc2787f597a9a8bf3d0a15354f66081a7",
+  "deployAttempt": 1,
+  "ledgerId": 8699490665,
+  "workerVersion": "5237f3a2-d01a-401f-a899-31a8972d84cd",
+  "chromeRun": 50585633733,
+  "chromeAttempt": 1,
+  "chromeArtifactBytes": 67234074,
+  "artifactSha256": "4752adfedf3974a9a94c0364a2439410ed5c5a4218c7513a652b17f3bcaa25ef"
+}

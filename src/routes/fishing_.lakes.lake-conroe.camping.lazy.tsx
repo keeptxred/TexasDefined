@@ -82,7 +82,7 @@ function LakeConroeCamping() {
       <section aria-labelledby="conroe-camp-options">
         <p className="eyebrow text-primary">Stay near the lake</p>
         <h2 id="conroe-camp-options" className="mt-3 max-w-4xl font-display text-4xl sm:text-5xl">Start with the public-land options we can verify.</h2>
-        <p className="mt-5 max-w-3xl text-base leading-8 text-muted-foreground">These U.S. Forest Service recreation areas have different overnight rules. Cagle offers reservable developed RV sites, Stubblefield offers first-come primitive camping, and Scott's Ridge is a day-use access point, not a campground. Confirm current closures, fees and site availability with the operator before leaving home.</p>
+        <p className="mt-5 max-w-3xl text-base leading-8 text-muted-foreground">These U.S. Forest Service recreation areas have different overnight rules. Cagle has developed RV sites, Stubblefield offers first-come primitive camping, and Scott's Ridge is a day-use access point, not a campground. Confirm current closures, fees and site availability with the operator before leaving home.</p>
         <p className="mt-3 text-xs text-muted-foreground">Facilities researched {formatDate(sourceResearch.reviewedAt)}; published facts are not a live inventory.</p>
         <div className="mt-9 grid gap-6 lg:grid-cols-3">
           {sourceResearch.camping.map(site=><article key={site.name} className="border-t-2 border-foreground pt-5">
@@ -95,7 +95,7 @@ function LakeConroeCamping() {
       </section>
       <section aria-labelledby="conroe-camp-planning" className="mt-16 border-t border-border pt-8">
         <h2 id="conroe-camp-planning" className="font-display text-3xl">Choose the right overnight plan</h2>
-        <p className="mt-4 max-w-3xl text-sm leading-7 text-muted-foreground">Check the posted reservation and vehicle rules for Cagle before booking a specific electric campsite. Stubblefield's first-come policy means a listing is not a reserved space; have a backup. Scott's Ridge does not permit overnight camping, even though its boat ramp appears in lake-access directories. For boating, check the lake-level and ramp information separately from these campground descriptions.</p>
+        <p className="mt-4 max-w-3xl text-sm leading-7 text-muted-foreground">For Cagle, check the official listing for your dates and review its vehicle rules. If the listing does not let you book, confirm the current reservation process with the Forest Service. Stubblefield's first-come policy means a listing is not a reserved space; have a backup. Scott's Ridge does not permit overnight camping, even though its boat ramp appears in lake-access directories. For boating, check the lake-level and ramp information separately from these campground descriptions.</p>
         <h3 className="mt-8 font-display text-2xl">Connected Texas fishing and travel guides</h3>
         <p className="mt-3 text-sm text-muted-foreground">Match your overnight base to the lake access, fishing rules and nearby forest recreation you plan to use.</p>
         <div className="mt-5 grid gap-x-8 gap-y-3 sm:grid-cols-2">
