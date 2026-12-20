@@ -346,7 +346,7 @@ export const BATCH042_AUTHORITY_FOURTH_FIVE = {
       "Robinson High School is the Rockets campus on West Tate Street in McLennan County. The school district website gives a separate address for its administrative offices. For a football trip, do not substitute either office or high-school address for a site printed in the ticket notice.",
       "The Rockets play Class 4A Division II football in District 13. For current membership, use the UIL alignment. The championship team record describes the 2026 bracket separately; a playoff opponent appearing there does not become one of the Rockets' district opponents.",
       "UIL reports that Robinson beat Rockport-Fulton 31–21 on November 20, 2026, during the playoffs. That result is dated and attached to a named opponent. A season record shown on a state team page remains a snapshot, so label the result individually rather than treating an in-progress tally as an all-time record.",
-      "The Rockets advanced with a 38–28 listed semifinal win against West Orange-Stark on December 11. As checked December 17, the December 18 final against Brock was a future fixture, not a title claim. The school district posted travel information, while UIL still displayed a blank in the score field.",
+      "The Rockets advanced with a 38–28 listed semifinal win against West Orange-Stark on December 11. The UIL’s published championship results then show Brock winning the December 18 final 41–0, leaving Robinson as the 4A Division II runner-up. Those are separate games and scores.",
       "For current logistics, use the district's updates, then check UIL for the confirmed result after a game. A semifinal ticket post and championship stadium notice can have different rules. When verifying an event, match its round and opponent before reusing any admission conditions from an earlier playoff trip. A scheduled final is not a completed score. For the Rockets’ postseason, match the round and date before applying a prior ticket notice or marking a result."
     ],
     "faq": [
@@ -363,8 +363,8 @@ export const BATCH042_AUTHORITY_FOURTH_FIVE = {
         "answer": "West Orange-Stark, 38–28 according to UIL."
       },
       {
-        "question": "Had the December 18 Brock final happened when this was checked?",
-        "answer": "No. On December 17, 2026, UIL still showed it as a scheduled, unscored fixture."
+        "question": "Who won the December 18, 2026 state final?",
+        "answer": "Brock defeated Robinson 41–0, according to the UIL’s official 4A Division II championship results."
       },
       {
         "question": "Which UIL district contains Robinson?",
@@ -384,10 +384,10 @@ export const BATCH042_AUTHORITY_FOURTH_FIVE = {
         "sourceLabel": "Official school district or state football record"
       },
       {
-        "date": "2026-12-11",
-        "title": "Semifinal against West Orange-Stark",
-        "body": "UIL lists Robinson winning 38–28, with the Brock championship fixture still unscored when checked.",
-        "sourceUrl": "https://www.uiltexas.org/football/state-team-mp/robinson-2026-2027-football",
+        "date": "2026-12-18",
+        "title": "4A Division II state runner-up",
+        "body": "Brock won the December 18 championship game 41–0. Robinson had advanced by beating West Orange-Stark 38–28 on December 11.",
+        "sourceUrl": "https://www.uiltexas.org/football/state/results",
         "sourceLabel": "Official school district or state football record"
       },
       {
@@ -400,6 +400,7 @@ export const BATCH042_AUTHORITY_FOURTH_FIVE = {
     ],
     "watch": "https://www.risdweb.org/live-feed/",
     "sources": [
+      "https://www.uiltexas.org/football/state/results",
       "https://www.risdweb.org/live-feed/",
       "https://www.uiltexas.org/football/state-team-mp/robinson-2026-2027-football",
       "https://realignment.uiltexas.org/alignments/2026/4AD2FB2026.pdf",
