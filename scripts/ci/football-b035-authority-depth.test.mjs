@@ -1,6 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import {B035_ASSIGNMENT,batch035PreAssignmentView} from './football-b035-intake.mjs';
 import {BATCH035_SOURCE_ROSTER as roster,BATCH035_CAMPUS_COUNTY_EVIDENCE as county} from '../../src/data/high-school-football/batch035-prepared-evidence.ts';
 import {BATCH035_AUTHORITY_FIRST_FIVE} from '../../src/data/high-school-football/batch035-authority-first-five.ts';
 
@@ -10,8 +11,14 @@ import {BATCH035_AUTHORITY_FOURTH_FIVE} from '../../src/data/high-school-footbal
 import {BATCH035_AUTHORITY_FIFTH_FIVE} from '../../src/data/high-school-football/batch035-authority-fifth-five.ts';
 const groups=[BATCH035_AUTHORITY_FIRST_FIVE,BATCH035_AUTHORITY_SECOND_FIVE,BATCH035_AUTHORITY_THIRD_FIVE,BATCH035_AUTHORITY_FOURTH_FIVE,BATCH035_AUTHORITY_FIFTH_FIVE];
 const actual=Object.values(Object.assign({},...groups));
-const reg=JSON.parse(fs.readFileSync(new URL('../../docs/football-authority/REGISTRY.json',import.meta.url),'utf8'));
+const active=JSON.parse(fs.readFileSync(new URL('../../docs/football-authority/REGISTRY.json',import.meta.url),'utf8'));
 test('B035 exact 25 prior-unreviewed canonicals and physical campus county evidence',()=>{
+ const reg=batch035PreAssignmentView(active);
+ if(active.batch.number===35){
+   assert.notEqual(reg,active,'active B035 must invert to the exact signed predecessor');
+   assert.deepEqual(active.batch,B035_ASSIGNMENT);
+   assert.deepEqual(active.schoolRecords.filter(x=>x.batch===35).map(x=>x.slug),roster.map(x=>x.slug));
+ }
  assert.equal(roster.length,25);
  assert.equal(new Set(roster.map(r=>r.slug)).size,25);
  assert.deepEqual(county.map(x=>x.slug),roster.map(x=>x.slug));
