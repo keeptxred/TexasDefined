@@ -14,6 +14,29 @@ export type VerifiedFootballSchoolIdentity = {
 // Verify identities classification-first (6A, then 5A through 1A); the original user-supplied seed list
 // must never control profile availability, public order, or enrichment priority.
 export const VERIFIED_FOOTBALL_SCHOOL_IDENTITIES: readonly VerifiedFootballSchoolIdentity[] = [
+  // Batch040: append only exact new school identities, preserving earlier evidence.
+  {"slug": "pettus", "mascot": "Eagles", "sourceUrl": "https://www.pettusisd.org/221130_2", "sourceLabel": "Official school or district mascot evidence", "verifiedAt": "2026-12-17"},
+  {"slug": "pflugerville", "mascot": "Panthers", "sourceUrl": "https://phs.pfisd.net/about-us", "sourceLabel": "Official school or district mascot evidence", "verifiedAt": "2026-12-17"},
+  {"slug": "pflugerville-connally", "mascot": "Cougars", "sourceUrl": "https://chs.pfisd.net/", "sourceLabel": "Official school or district mascot evidence", "verifiedAt": "2026-12-17"},
+  {"slug": "pflugerville-hendrickson", "mascot": "Hawks", "sourceUrl": "https://hhs.pfisd.net/", "sourceLabel": "Official school or district mascot evidence", "verifiedAt": "2026-12-17"},
+  {"slug": "pflugerville-weiss", "mascot": "Wolves", "sourceUrl": "https://whs.pfisd.net/", "sourceLabel": "Official school or district mascot evidence", "verifiedAt": "2026-12-17"},
+  {"slug": "pharr-san-juan-alamo", "mascot": "Bears", "sourceUrl": "https://bears.psjaisd.us/about-us", "sourceLabel": "Official school or district mascot evidence", "verifiedAt": "2026-12-17"},
+  {"slug": "pharr-valley-view", "mascot": "Tigers", "sourceUrl": "https://vvhs.vviewisd.net/", "sourceLabel": "Official school or district mascot evidence", "verifiedAt": "2026-12-17"},
+  {"slug": "pilot-point", "mascot": "Bearcats", "sourceUrl": "https://hs.pilotpointisd.com/", "sourceLabel": "Official school or district mascot evidence", "verifiedAt": "2026-12-17"},
+  {"slug": "pittsburg", "mascot": "Pirates", "sourceUrl": "https://www.pittsburgisd.net/about-clone", "sourceLabel": "Official school or district mascot evidence", "verifiedAt": "2026-12-17"},
+  {"slug": "plains", "mascot": "Cowboys", "sourceUrl": "https://www.plainsisd.net/live-feed/?page_no=1", "sourceLabel": "Official school or district mascot evidence", "verifiedAt": "2026-12-17"},
+  {"slug": "plainview", "mascot": "Bulldogs", "sourceUrl": "https://www.plainviewisd.org/o/phs/", "sourceLabel": "Official school or district mascot evidence", "verifiedAt": "2026-12-17"},
+  {"slug": "pleasanton", "mascot": "Eagles", "sourceUrl": "https://www.pisd.us/page/athletics", "sourceLabel": "Official school or district mascot evidence", "verifiedAt": "2026-12-17"},
+  {"slug": "ponder", "mascot": "Lions", "sourceUrl": "https://www.ponderisd.net/article/3205219", "sourceLabel": "Official school or district mascot evidence", "verifiedAt": "2026-12-17"},
+  {"slug": "port-arthur-memorial", "mascot": "Titans", "sourceUrl": "https://memorial.paisd.org/our-school/about-us", "sourceLabel": "Official school or district mascot evidence", "verifiedAt": "2026-12-17"},
+  {"slug": "port-isabel", "mascot": "Tarpons", "sourceUrl": "https://www.pi-isd.net/o/pihs/live_feeds/12782344", "sourceLabel": "Official school or district mascot evidence", "verifiedAt": "2026-12-17"},
+  {"slug": "port-lavaca-calhoun", "mascot": "Sandcrabs", "sourceUrl": "https://calcoisd.org/chs", "sourceLabel": "Official school or district mascot evidence", "verifiedAt": "2026-12-17"},
+  {"slug": "port-neches-groves", "mascot": "Indians", "sourceUrl": "https://pnghs.pngisd.org/student-life/athletics/indian-athletics", "sourceLabel": "Official school or district mascot evidence", "verifiedAt": "2026-12-17"},
+  {"slug": "post", "mascot": "Antelopes", "sourceUrl": "https://www.postisd.net/140575_2", "sourceLabel": "Official school or district mascot evidence", "verifiedAt": "2026-12-17"},
+  {"slug": "poteet", "mascot": "Aggies", "sourceUrl": "https://www.poteetisd.org/about/superintendent", "sourceLabel": "Official school or district mascot evidence", "verifiedAt": "2026-12-17"},
+  {"slug": "poth", "mascot": "Pirates", "sourceUrl": "https://resources.finalsite.net/images/v1783626883/pothisdus/p0z63w9nkraqpw76qdt0/2026-2027PothFootballSchedules.pdf", "sourceLabel": "Official school or district mascot evidence", "verifiedAt": "2026-12-17"},
+  {"slug": "pottsboro", "mascot": "Cardinals", "sourceUrl": "https://www.pottsboroisd.org/_files/ugd/689986_bcca78b538614a09ad45270adb223245.pdf#page=1", "sourceLabel": "Official school or district mascot evidence", "verifiedAt": "2026-12-17"},
+  {"slug": "prairie-lea", "mascot": "Indians", "sourceUrl": "https://www.plisd.net/page/about-prairie-lea-isd/", "sourceLabel": "Official school or district mascot evidence", "verifiedAt": "2026-12-17"},
   // Batch035 adds only previously absent identities; existing sourced records remain unchanged.
   {"slug":"midland-greenwood","mascot":"Rangers","sourceUrl":"https://www.greenwood.esc18.net/","sourceLabel":"Official school, district, or UIL mascot evidence","verifiedAt":"2026-12-17"},
   {"slug":"midlothian-heritage","mascot":"Jaguars","sourceUrl":"https://www.midlothianisd.org/departments/fine-arts/band/heritage-hs-jaguar-band","sourceLabel":"Official school, district, or UIL mascot evidence","verifiedAt":"2026-12-17"},
