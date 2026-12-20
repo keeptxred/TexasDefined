@@ -29,7 +29,57 @@ jobs:
         run: |
           set -euo pipefail
           node --test scripts/ci/football-b035-live-evidence-scope.test.mjs
-          node scripts/ci/verify-football-b035-production.mjs --check-bootstrap
+          if [ "$(jq -r .batch.state docs/football-authority/REGISTRY.json)" != 'VERIFIED_BATCH_035_COMPLETE' ]; then
+            node scripts/ci/verify-football-b035-production.mjs --check-bootstrap
+          fi
+
+  independent-graduation:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - name: Scope independent proof to the exact certification transition
+        id: graduation
+        run: |
+          set -euo pipefail
+          if [ "$(jq -r .batch.state docs/football-authority/REGISTRY.json)" != 'VERIFIED_BATCH_035_COMPLETE' ]; then exit 0; fi
+          gh api "repos/$GITHUB_REPOSITORY/contents/docs/football-authority/REGISTRY.json?ref=${{ github.event.pull_request.base.sha }}" | jq -er .sha > /tmp/b035-base-blob
+          head_blob="$(git hash-object docs/football-authority/REGISTRY.json)"
+          [ "$head_blob" != "$(cat /tmp/b035-base-blob)" ] || exit 0
+          test "$(cat /tmp/b035-base-blob)" = '71c182e32e1edc326aa3066c5b631d2bd26cae15'
+          echo 'run=true' >> "$GITHUB_OUTPUT"
+      - name: Bind original Chrome artifact and signed ordinary deployment
+        if: steps.graduation.outputs.run == 'true'
+        run: |
+          set -euo pipefail
+          repo="$GITHUB_REPOSITORY"
+          sha='f8e6764ad79b63ba6a07917a2b9a8e1145df36f4'
+          gh api "repos/$repo/actions/runs/50616466905" | jq -e --arg sha "$sha" '.head_sha==$sha and .head_branch=="main" and .run_attempt==1 and .conclusion=="success"'
+          gh api "repos/$repo/actions/runs/50618325851" | jq -e --arg sha "$sha" '.head_sha==$sha and .head_branch=="main" and .run_attempt==1 and .event=="workflow_run" and .conclusion=="success"'
+          gh api "repos/$repo/actions/runs/50618325851/attempts/1/jobs" | jq -e '.jobs[] | select(.id==156190061839 and .conclusion=="success") | [.steps[] | select(.conclusion=="success") | .name] | (index("Verify all Batch035 schools and counties in real Chrome")!=null and index("Upload compact Batch035 machine evidence")!=null and index("Record original evidence artifact identity")!=null)'
+          gh api "repos/$repo/deployments/8703580687" | jq -e --arg sha "$sha" '.sha==$sha and .environment=="texasdefined-verified-worker" and .task=="verified-worker-ledger" and ((.payload|if type=="string" then fromjson else . end) | .commit_sha==$sha and .worker_version=="432b6d65-150e-4f50-b02e-7171dd64a0ba" and (.source_run_id|tostring)=="50616466905" and (.source_run_attempt|tostring)=="1")'
+          gh api "repos/$repo/deployments/8703580687/statuses?per_page=1" | jq -e '.[0] | .state=="success" and .environment=="texasdefined-verified-worker" and .environment_url=="https://texasdefined-site.freddy-coppola.workers.dev"'
+          gh api "repos/$repo/actions/artifacts/17362957070" | jq -e --arg sha "$sha" '.id==17362957070 and .expired==false and .name=="football-b035-25-school-live-chrome-evidence" and .workflow_run.id==50618325851 and .workflow_run.head_sha==$sha and .size_in_bytes==71682651 and .digest=="sha256:ea2a4978ea2f7d1ba1b592da337f9cc52df61955afee6e0e1b88a1a3a58f133b"'
+          curl --fail --silent --show-error --location --header "Authorization: Bearer $GH_TOKEN" --header 'Accept: application/vnd.github+json' "https://api.github.com/repos/$repo/actions/artifacts/17362957070/zip" --output /tmp/b035-original.zip
+      - name: Re-audit exact original ZIP and decode all 75 unique images
+        if: steps.graduation.outputs.run == 'true'
+        run: |
+          set -euo pipefail
+          python -m pip install --disable-pip-version-check Pillow==11.3.0
+          python scripts/ci/audit-football-b035-original-zip-offline.py /tmp/b035-original.zip docs/football-authority/preparation/BATCH035-INDEPENDENT-AUDIT-PINS.json | tee b035-independent-hosted.json
+      - uses: actions/upload-artifact@v4
+        if: steps.graduation.outputs.run == 'true'
+        with:
+          name: football-b035-independent-original-zip-audit
+          path: b035-independent-hosted.json
+          if-no-files-found: error
+
   chrome:
     if: ${{ github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.head_repository.full_name == github.repository }}
     concurrency:

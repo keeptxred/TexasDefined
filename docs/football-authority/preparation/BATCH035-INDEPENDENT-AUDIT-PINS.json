@@ -1,0 +1,207 @@
+{
+  "county": {
+    "midland-greenwood": "midland",
+    "midland-lee": "midland",
+    "midlothian": "ellis",
+    "midlothian-heritage": "ellis",
+    "milano": "milam",
+    "mildred": "navarro",
+    "miles": "runnels",
+    "milford": "ellis",
+    "millsap": "parker",
+    "mineola": "wood",
+    "mineral-wells": "palo-pinto",
+    "mission": "hidalgo",
+    "mission-sharyland": "hidalgo",
+    "mission-veterans-memorial": "hidalgo",
+    "monahans": "ward",
+    "mont-belvieu-barbers-hill": "chambers",
+    "monte-alto": "hidalgo",
+    "montgomery": "montgomery",
+    "montgomery-lake-creek": "montgomery",
+    "moody": "mclennan",
+    "moran": "shackelford",
+    "morgan": "bosque",
+    "morton": "cochran",
+    "mount-calm": "hill",
+    "mount-enterprise": "rusk"
+  },
+  "ids": {
+    "midland-greenwood": {
+      "mascot": "Rangers",
+      "sourceUrl": "https://www.greenwood.esc18.net/",
+      "verifiedAt": "2026-12-17"
+    },
+    "midland-lee": {
+      "mascot": "Rebels",
+      "sourceUrl": "https://www.midlandisd.net/community/lee-legacy-renaming/renaming-process/timeline",
+      "verifiedAt": "2026-09-19"
+    },
+    "midlothian": {
+      "mascot": "Panthers",
+      "sourceUrl": "https://mhs.midlothianisd.org/our-school",
+      "verifiedAt": "2026-09-19"
+    },
+    "midlothian-heritage": {
+      "mascot": "Jaguars",
+      "sourceUrl": "https://www.midlothianisd.org/departments/fine-arts/band/heritage-hs-jaguar-band",
+      "verifiedAt": "2026-12-17"
+    },
+    "milano": {
+      "mascot": "Eagles",
+      "sourceUrl": "https://www.milanoisd.net/29936_4",
+      "verifiedAt": "2026-12-17"
+    },
+    "mildred": {
+      "mascot": "Eagles",
+      "sourceUrl": "https://www.mildredisd.org/apps/events/2019/10/10/6558404/?id=4",
+      "verifiedAt": "2026-12-17"
+    },
+    "miles": {
+      "mascot": "Bulldogs",
+      "sourceUrl": "https://www.milesisd.net/page/bulldogathletics",
+      "verifiedAt": "2026-12-17"
+    },
+    "milford": {
+      "mascot": "Bulldogs",
+      "sourceUrl": "https://www.milfordisd.org/live-feed",
+      "verifiedAt": "2026-12-17"
+    },
+    "millsap": {
+      "mascot": "Bulldogs",
+      "sourceUrl": "https://www.millsapisd.net/athletics/football",
+      "verifiedAt": "2026-12-17"
+    },
+    "mineola": {
+      "mascot": "Yellowjackets",
+      "sourceUrl": "https://www.mineolaisd.net/o/mineola-hs/live-feed?page_no=3",
+      "verifiedAt": "2026-12-17"
+    },
+    "mineral-wells": {
+      "mascot": "Rams",
+      "sourceUrl": "https://www.mwisd.net/index.php?articleID=96157097&pageID=smartSiteFeed&psqFeed=true",
+      "verifiedAt": "2026-12-17"
+    },
+    "mission": {
+      "mascot": "Eagles",
+      "sourceUrl": "https://www.mcisd.net/apps/news/article/2223154?categoryId=1286",
+      "verifiedAt": "2026-12-17"
+    },
+    "mission-sharyland": {
+      "mascot": "Rattlers",
+      "sourceUrl": "https://shsathletics.sharylandisd.org/calendar",
+      "verifiedAt": "2026-12-17"
+    },
+    "mission-veterans-memorial": {
+      "mascot": "Patriots",
+      "sourceUrl": "https://www.mcisd.net/apps/news/article/2132808",
+      "verifiedAt": "2026-12-17"
+    },
+    "monahans": {
+      "mascot": "Loboes",
+      "sourceUrl": "https://mhs.mwpisd.esc18.net/101262_2",
+      "verifiedAt": "2026-12-17"
+    },
+    "mont-belvieu-barbers-hill": {
+      "mascot": "Eagles",
+      "sourceUrl": "https://athletics.bhisd.net/sports/football",
+      "verifiedAt": "2026-12-17"
+    },
+    "monte-alto": {
+      "mascot": "Blue Devils",
+      "sourceUrl": "https://es.montealtoisd.org/article/2468234",
+      "verifiedAt": "2026-12-17"
+    },
+    "montgomery": {
+      "mascot": "Bears",
+      "sourceUrl": "https://montgomeryhs.misd.org/for_students/clubs_activities",
+      "verifiedAt": "2026-12-17"
+    },
+    "montgomery-lake-creek": {
+      "mascot": "Lions",
+      "sourceUrl": "https://lakecreekhs.misd.org/",
+      "verifiedAt": "2026-12-17"
+    },
+    "moody": {
+      "mascot": "Bearcats",
+      "sourceUrl": "https://hs.moodyisd.org/apps/pages/index.jsp?pREC_ID=1507520&type=d&uREC_ID=1170832",
+      "verifiedAt": "2026-12-17"
+    },
+    "moran": {
+      "mascot": "Bulldogs",
+      "sourceUrl": "https://www.moran.esc14.net/page/open/1746/0/2019_Varsity_Football_Schedule.pdf#page=1",
+      "verifiedAt": "2026-12-17"
+    },
+    "morgan": {
+      "mascot": "Eagles",
+      "sourceUrl": "https://www.morganisd.org/",
+      "verifiedAt": "2026-12-17"
+    },
+    "morton": {
+      "mascot": "Indians",
+      "sourceUrl": "https://www.mortonisd.net/article/1344124",
+      "verifiedAt": "2026-12-17"
+    },
+    "mount-calm": {
+      "mascot": "Panthers",
+      "sourceUrl": "https://www.mcisd1.org/our-district/investing-in-mount-calm",
+      "verifiedAt": "2026-12-17"
+    },
+    "mount-enterprise": {
+      "mascot": "Wildcats",
+      "sourceUrl": "https://meisd.org/",
+      "verifiedAt": "2026-12-17"
+    }
+  },
+  "sl": [
+    "midland-greenwood",
+    "midland-lee",
+    "midlothian",
+    "midlothian-heritage",
+    "milano",
+    "mildred",
+    "miles",
+    "milford",
+    "millsap",
+    "mineola",
+    "mineral-wells",
+    "mission",
+    "mission-sharyland",
+    "mission-veterans-memorial",
+    "monahans",
+    "mont-belvieu-barbers-hill",
+    "monte-alto",
+    "montgomery",
+    "montgomery-lake-creek",
+    "moody",
+    "moran",
+    "morgan",
+    "morton",
+    "mount-calm",
+    "mount-enterprise"
+  ],
+  "ready": [
+    "midland-greenwood",
+    "midland-lee",
+    "midlothian",
+    "mildred",
+    "millsap",
+    "mineola",
+    "mineral-wells",
+    "mission-sharyland",
+    "mission-veterans-memorial",
+    "montgomery",
+    "montgomery-lake-creek",
+    "moody"
+  ],
+  "sourceSha": "f8e6764ad79b63ba6a07917a2b9a8e1145df36f4",
+  "workerVersion": "432b6d65-150e-4f50-b02e-7171dd64a0ba",
+  "ledgerId": 8703580687,
+  "deployRun": 50616466905,
+  "deployAttempt": 1,
+  "chromeRun": 50618325851,
+  "chromeAttempt": 1,
+  "chromeArtifactBytes": 71682651,
+  "artifactSha256": "ea2a4978ea2f7d1ba1b592da337f9cc52df61955afee6e0e1b88a1a3a58f133b",
+  "blob": "23b64dbdc2787f597a9a8bf3d0a15354f66081a7"
+}
