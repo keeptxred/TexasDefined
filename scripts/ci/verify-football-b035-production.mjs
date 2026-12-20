@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Batch035: real production Chrome, fail-closed on every assigned school and viewport.
 import assert from 'node:assert/strict';
+import {B035_EXPECTED_TITLES, batch035ExpectedFromAuthored, assertBatch035SearchTitle} from './football-b035-title-control.mjs';
 import {readAllenScoreCells,assertAllenPermianFinal} from './football-b035-allen-score-control.mjs';
 import { getBatch035FootballEditorial } from '../../src/data/high-school-football/program-editorial-b035.ts';
 import { BATCH035_RUNTIME } from '../../src/data/high-school-football/batch035-county-edges.ts';
@@ -76,9 +77,12 @@ preflight('exactly 25 uniquely named campus counties',()=>{assert.equal(parsed.l
 const countyBySlug=new Map(parsed.map(({slug,county})=>[slug,county]));
 const editorialBySlug=Object.fromEntries(report.schoolSlugs.map(slug=>[slug,getBatch035FootballEditorial(slug)]));
 assert.deepEqual(Object.keys(editorialBySlug),report.schoolSlugs);
+assert.deepEqual(Object.keys(B035_EXPECTED_TITLES),report.schoolSlugs);
+assert.equal(new Set(Object.values(B035_EXPECTED_TITLES)).size,25);
 for(const slug of report.schoolSlugs){
  const guide=editorialBySlug[slug];
  assert.ok(guide?.seo?.title&&countyBySlug.get(slug),slug+' exact browser bootstrap');
+ assert.equal(batch035ExpectedFromAuthored(guide.seo.title),B035_EXPECTED_TITLES[slug],slug+' full governed search/social title');
  assert.deepEqual([guide.overview.length,guide.faq.length,guide.milestones.length],[5,6,3],slug+' full profile');
 }
 if(bootstrapOnly){
@@ -171,11 +175,11 @@ try{
     assert.ok(/football/i.test(data.h1[0]||''),'football H1 '+slug);
     assert.ok(/football/i.test(data.title),'title '+slug+': '+data.title);
     phase='search-title';
-    const expectedTitle=editorialBySlug[slug].seo.title+' | Texas Defined';
-    assert.equal(data.title,expectedTitle,'exact single-branded program title '+slug);
+    const expectedTitle=B035_EXPECTED_TITLES[slug];
+    assertBatch035SearchTitle(data.title,expectedTitle);
     phase='social-title';
-    assert.equal(await page.locator('meta[property="og:title"]').getAttribute('content'),expectedTitle);
-    assert.equal(await page.locator('meta[name="twitter:title"]').getAttribute('content'),expectedTitle);
+    assertBatch035SearchTitle(await page.locator('meta[property="og:title"]').getAttribute('content'),expectedTitle);
+    assertBatch035SearchTitle(await page.locator('meta[name="twitter:title"]').getAttribute('content'),expectedTitle);
     phase='mascot-identity';
     const identity=getVerifiedFootballSchoolIdentity(slug);
     assert.ok(identity,'current canonical mascot '+slug);
