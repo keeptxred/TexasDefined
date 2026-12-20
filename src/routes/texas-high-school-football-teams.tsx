@@ -13,8 +13,8 @@ export const Route = createFileRoute(canonicalPath)({
   }),
   head: () => ({
     meta: [
-      { title: 'Texas High School Football Teams: All 1,268 UIL Programs' },
-      { name: 'description', content: 'Browse all 1,268 current UIL Texas high school football programs, ordered from 6A through 1A, or search by school, ISD, city or county.' },
+      { title: 'Texas High School Football Teams: Current UIL Programs' },
+      { name: 'description', content: 'Browse current UIL Texas high school football programs, ordered from 6A through 1A, or search by school, ISD, city or county.' },
     ],
     links: [{ rel: 'canonical', href: `https://texasdefined.com${canonicalPath}` }],
   }),

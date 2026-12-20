@@ -1,3 +1,4 @@
+import { MESQUITE_PTAA_FOOTBALL_SLUG } from './mesquite-ptaa-football-status';
 import { footballIsdProfilePath } from './football-isd-slugs';
 import { footballProgramProfilePath } from './program-slugs';
 import {
@@ -492,7 +493,9 @@ export async function searchFootballPrograms(options: {
     relevantDirectory = relevantDirectory.filter((record) => cleanName(record.districtName).includes(district));
   }
 
-  let candidates: readonly UilFootballProgram[] = UIL_FOOTBALL_PROGRAMS_2026;
+  let candidates: readonly UilFootballProgram[] = UIL_FOOTBALL_PROGRAMS_2026.filter(
+    (program) => footballProgramProfilePath(program.schoolName).split('/').at(-1) !== MESQUITE_PTAA_FOOTBALL_SLUG,
+  );
 
   if (county || district) {
     if (!directoryAvailable) {
