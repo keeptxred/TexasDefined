@@ -85,7 +85,7 @@ function Page() {
           </p>
           <div className="mt-5 flex flex-wrap gap-x-6 gap-y-3 text-sm font-semibold">
             <a href="/find-my-school-district" className="text-primary underline underline-offset-4">Find and verify the school district →</a>
-            <a href="/texas-high-school-football-teams" className="text-primary underline underline-offset-4">Browse all 1,268 UIL programs →</a>
+            <a href="/texas-high-school-football-teams" className="text-primary underline underline-offset-4">Browse current UIL football programs →</a>
           </div>
         </div>
       </section>

@@ -135,7 +135,7 @@ function Page() {
         <div><p className="eyebrow text-primary">Keep researching</p><h2 className="mt-2 font-display text-3xl">Compare the district with the statewide football picture</h2></div>
         <div className="grid gap-5 sm:grid-cols-2">
           <Related href="/find-my-school-district" title="Verify an address and school district" body="Start with the exact property address before comparing football programs." />
-          <Related href="/texas-high-school-football-teams" title="Browse all 1,268 UIL programs" body="Compare schools statewide by classification, enrollment, district and sourced football history." />
+          <Related href="/texas-high-school-football-teams" title="Browse current UIL football programs" body="Compare schools statewide by classification, enrollment, district and sourced football history." />
           <Related href="/texas-high-school-football-districts" title="Browse UIL competition districts" body="Do not confuse the school district/ISD with the UIL football competition district." />
           <Related href="/article/texas-high-school-football-classifications-1a-6a" title="Understand 1A through 6A" body="See how enrollment size, divisions and biennial realignment work." />
         </div>

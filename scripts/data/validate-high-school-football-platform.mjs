@@ -1061,14 +1061,14 @@ const footballTeamSeasonOverlay = read(footballTeamSeasonOverlayPath);
 
 
   for (const marker of [
-    'Browse all 1,268 Texas high school football programs',
+    "Browse all {programs.length.toLocaleString('en-US')} Texas high school football programs",
     "const CLASSIFICATIONS = ['6A', '5A', '4A', '3A', '2A', '1A']",
     'const INITIAL_PROGRAMS_PER_CLASS = 24',
     'expandedClasses',
     'displayedPrograms',
     'Show all {classPrograms.length.toLocaleString()} {item} programs',
     'Every current UIL football program gets the same directory and profile treatment.',
-    'All 1,268',
+    "All {programs.length.toLocaleString('en-US')}",
     '6A → 1A · final UIL classification',
     'UIL classifications generally reflect enrollment',
     'the final UIL alignment controls football placement',
@@ -1230,7 +1230,7 @@ const footballTeamSeasonOverlay = read(footballTeamSeasonOverlayPath);
     "createLazyFileRoute('/texas-high-school-football-districts')",
     'Texas high school football districts',
     'Browse all 192 current UIL football districts',
-    'Search all 1,268 UIL programs',
+    'Search current UIL football programs',
   ]) requireText(footballDistrictIndexPage, marker, 'Football district directory page');
 
   forbidText(footballDistrictIndexPage, 'research profile', 'Football district directory page');
@@ -1565,7 +1565,7 @@ const footballTeamSeasonOverlay = read(footballTeamSeasonOverlayPath);
 
   requireText(finder, 'Open team football guide →', 'Football finder profile handoff');
   requireText(page, 'UilFootballProgramDirectory', 'Football finder all-UIL directory integration');
-  requireText(page, 'all 1,268 current UIL football programs as the authoritative school universe', 'Football finder all-UIL scope');
+  requireText(page, 'the available programs in the current UIL football alignment', 'Football finder all-UIL scope');
   requireText(page, '/article/texas-high-school-football-2026-season-calendar', 'Football finder calendar discovery');
   requireText(page, '6A, 5A, 4A, 3A, 2A, 1A', 'Football finder classification ordering');
   requireText(sitemap, 'footballProgramSitemapEntries', 'Football school profile sitemap');
@@ -1601,7 +1601,7 @@ const footballTeamSeasonOverlay = read(footballTeamSeasonOverlayPath);
     'initialQuery={q}',
     'Official UIL all-time state-title and state-final totals',
     'three-program comparison remain part of the finder',
-    'all 1,268 current UIL football programs as the authoritative school universe',
+    'the available programs in the current UIL football alignment',
   ]) requireText(page, marker, 'Football finder page');
 
   requireText(schoolDistrict, 'HighSchoolFootballLookup', 'School-district integration');
