@@ -5,11 +5,11 @@ export const BATCH048_AUTHORITY_FIRST_FIVE = {
     "name": "Victoria St. Joseph Flyers",
     "seo": {
       "title": "Victoria St. Joseph Flyers Football: Schedule & TAPPS Guide",
-      "description": "Follow Victoria St. Joseph Flyers varsity football with official school updates, documented milestones and the TAPPS competition context."
+      "description": "Victoria St. Joseph Flyers varsity football: official school updates, documented milestones and verified TAPPS Division II District 4 alignment."
     },
     "overview": [
       "These Flyers are St. Joseph High School in Victoria, a private Catholic school on East Red River Street. Do not merge them with Brownsville St. Joseph Academy or a different St. Joseph Catholic school. The school traces its Victoria history to 1868, and its current athletics material identifies the team as Flyers.",
-      "The school says its athletics participate in TAPPS and describes a school-wide 5A level. Football uses its own divisions and districts; this is not UIL 5A and it does not settle the numeric current football placement by itself. The school’s football grid marks district matchups without identifying a number in its legend.",
+      "The school’s athletics overview identifies TAPPS and a school-wide 5A level. TAPPS uses a football-specific alignment: its official TMS table for 2026/2027, with Activity set to Football (separately listed from Football - 6 Man), lists St. Joseph High School-Victoria in Division II District 4. This is not UIL 5A, nor a school-wide district designation.",
       "The 2026 varsity sheet labels October 9 at Cypress Christian a district game. The adjacent junior-varsity sheet does not duplicate that same event, so use the correct age level. The school has published home designations at more than one site, including Goliad, Edna and Memorial on different dates.",
       "Fort Bend Christian appears on the October 23 varsity line, marked as Senior Night at Memorial. That line documents a specific dated event, not a default home field or any stadium access details. The school also publishes a field directory, useful for checking facility names after looking at the match’s own notice.",
       "The PDF’s November rows show potential playoff weekends that were not evidence of qualifying for the final. To separate a projected schedule from an actual result, confirm the Flyers’ exact school, any bracket designation and the documented game in the official association material. Otherwise, leave the result or endpoint unclaimed. Use the Victoria Flyers schedule and its own private-school identity before interpreting a St. Joseph result. Proposed playoff dates are not wins or numeric district placement."
@@ -21,7 +21,7 @@ export const BATCH048_AUTHORITY_FIRST_FIVE = {
       },
       {
         "question": "Does the school’s 5A label mean it plays UIL 5A?",
-        "answer": "No. Its official overview is describing TAPPS competition; its football placement belongs to the football-specific record."
+        "answer": "No. The official TAPPS 2026/2027 Football alignment lists Victoria St. Joseph in Division II District 4, under Football, which is listed separately from Football - 6 Man. This is not UIL 5A."
       },
       {
         "question": "Does the Flyers schedule identify a district opponent?",
@@ -72,7 +72,8 @@ export const BATCH048_AUTHORITY_FIRST_FIVE = {
       "https://nces.ed.gov/surveys/pss/privateschoolsearch/school_detail.asp?ID=01322639&Miles=20&Search=1&Zip=77974",
       "https://www.stjflyers.com/editoruploads/files/School%20Profile%202024-2025%20%28web%20website%20version%29.pdf#page=1",
       "https://www.stjflyers.com/athletics/field-locations.cfm",
-      "https://www.tapps.biz/fall-2026-playoff-brackets/"
+      "https://www.tapps.biz/fall-2026-playoff-brackets/",
+      "https://tms.tapps.biz/embed-code/alignments/TVE9PQ==?academicYear=3"
     ],
     "association": "NON_UIL_UNVERIFIED",
     "classification": null,
@@ -88,10 +89,15 @@ export const BATCH048_AUTHORITY_FIRST_FIVE = {
     "verifiedFootballAssociation": {
       "name": "TAPPS",
       "classification": null,
-      "district": null,
-      "division": null,
-      "format": "11-Man",
-      "source": "https://www.stjflyers.com/athletics/?no_mobile=1"
+      "district": 4,
+      "division": 2,
+      "format": null,
+      "source": "https://tms.tapps.biz/embed-code/alignments/TVE9PQ==?academicYear=3",
+      "observedAt": "2026-12-20",
+      "academicYear": "2026/2027",
+      "activity": "Football",
+      "row": "St. Joseph High School-Victoria",
+      "table": "Football - Division II - District 4"
     }
   },
   "stafford": {
