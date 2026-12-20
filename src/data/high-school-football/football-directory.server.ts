@@ -1,3 +1,4 @@
+import { isB039PathwayRemovedSlug, B039_PAWNEE_REVISED_ALIGNMENT } from './b039-held-football-status';
 import { MESQUITE_PTAA_FOOTBALL_SLUG } from './mesquite-ptaa-football-status';
 import { footballIsdProfilePath } from './football-isd-slugs';
 import { footballProgramProfilePath } from './program-slugs';
@@ -364,12 +365,14 @@ function bestDirectoryMatch(program: UilFootballProgram, matcher: TeaDirectoryMa
 function withDirectory(program: UilFootballProgram, matcher: TeaDirectoryMatcher): FootballProgramDirectoryResult {
   const record = bestDirectoryMatch(program, matcher);
   const exactEnrollment = UIL_FOOTBALL_EXACT_ENROLLMENTS_2026_28[program.sourceSchoolName];
+  const statusSource = footballProgramProfilePath(program.schoolName) === '/texas-high-school-football-teams/pawnee' ? { sourceUrl: B039_PAWNEE_REVISED_ALIGNMENT } : {};
   const exactFields = exactEnrollment ? {
     uilEnrollment: exactEnrollment.enrollment,
     uilSubmittedConference: exactEnrollment.submittedConference,
   } : {};
   return record ? {
     ...program,
+    ...statusSource,
     ...exactFields,
     profilePath: footballProgramProfilePath(program.schoolName),
     officialSchoolName: record.schoolName,
@@ -385,6 +388,7 @@ function withDirectory(program: UilFootballProgram, matcher: TeaDirectoryMatcher
     districtWebsite: record.districtWebsite,
   } : {
     ...program,
+    ...statusSource,
     ...exactFields,
     profilePath: footballProgramProfilePath(program.schoolName),
   };
@@ -494,7 +498,7 @@ export async function searchFootballPrograms(options: {
   }
 
   let candidates: readonly UilFootballProgram[] = UIL_FOOTBALL_PROGRAMS_2026.filter(
-    (program) => footballProgramProfilePath(program.schoolName).split('/').at(-1) !== MESQUITE_PTAA_FOOTBALL_SLUG,
+    (program) => footballProgramProfilePath(program.schoolName).split('/').at(-1) !== MESQUITE_PTAA_FOOTBALL_SLUG && !isB039PathwayRemovedSlug(footballProgramProfilePath(program.schoolName).split('/').at(-1)),
   );
 
   if (county || district) {

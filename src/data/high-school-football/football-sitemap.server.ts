@@ -1,3 +1,4 @@
+import { isB039PathwayRemovedSlug } from './b039-held-football-status';
 import { MESQUITE_PTAA_FOOTBALL_SLUG } from './mesquite-ptaa-football-status';
 import {
   FEATURED_HIGH_SCHOOL_FOOTBALL_PROGRAMS,
@@ -49,7 +50,7 @@ export function footballProgramSitemapEntries() {
     throw new Error(`UIL football sitemap expected 1,268 unique school profile paths; found ${uniquePaths.size}.`);
   }
 
-  return entries.filter((e) => e.path.split('/').at(-1) !== MESQUITE_PTAA_FOOTBALL_SLUG && isFootballTeamGoogleIndexReady(e.path.split('/').at(-1) ?? ''));
+  return entries.filter((e) => e.path.split('/').at(-1) !== MESQUITE_PTAA_FOOTBALL_SLUG && !isB039PathwayRemovedSlug(e.path.split('/').at(-1)) && isFootballTeamGoogleIndexReady(e.path.split('/').at(-1) ?? ''));
 }
 
 export function privateFootballProgramSitemapEntries() {
@@ -59,7 +60,7 @@ export function privateFootballProgramSitemapEntries() {
       path: `/texas-high-school-football-teams/${program.slug}`,
       lastmod: '2026-09-19',
     }))
-    .filter((e) => e.path.split('/').at(-1) !== MESQUITE_PTAA_FOOTBALL_SLUG && isFootballTeamGoogleIndexReady(e.path.split('/').at(-1) ?? ''));
+    .filter((e) => e.path.split('/').at(-1) !== MESQUITE_PTAA_FOOTBALL_SLUG && !isB039PathwayRemovedSlug(e.path.split('/').at(-1)) && isFootballTeamGoogleIndexReady(e.path.split('/').at(-1) ?? ''));
 }
 
 export function footballDistrictSitemapEntries() {
@@ -121,7 +122,7 @@ export function bingExcludedFootballSitemapEntries() {
   }
 
   const stagedTeams = [...allTeams].filter((path) =>
-    path.split('/').at(-1) !== MESQUITE_PTAA_FOOTBALL_SLUG && !isFootballTeamGoogleIndexReady(path.split('/').at(-1) ?? ''),
+    path.split('/').at(-1) !== MESQUITE_PTAA_FOOTBALL_SLUG && !isB039PathwayRemovedSlug(path.split('/').at(-1)) && !isFootballTeamGoogleIndexReady(path.split('/').at(-1) ?? ''),
   );
   const stagedDistricts = [...districtPaths].filter((path) =>
     !isFootballDistrictGoogleIndexReady(path.split('/').at(-1) ?? ''),

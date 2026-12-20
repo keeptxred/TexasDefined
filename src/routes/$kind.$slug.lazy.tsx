@@ -1,3 +1,4 @@
+import { getB039StatusCountyLink } from '@/data/high-school-football/b039-held-football-status';
 import { BATCH035_COUNTY_EDGES } from '@/data/high-school-football/batch035-county-edges';
 import { BATCH034_COUNTY_EDGES } from '@/data/high-school-football/batch034-county-edges';
 import { BATCH033_FIFTH_FIVE_COUNTY_EDGES } from '@/data/high-school-football/batch033-fifth-five-county-evidence';
@@ -587,6 +588,7 @@ function EntityPage() {
     window.dispatchEvent(new Event('texasdefined:county-hydrated'));
     return () => { delete document.documentElement.dataset.tdFootballCountyHydrated; };
   }, [entity.kind, entity.slug]);
+  const heldFootballLink = entity.kind === 'county' ? getB039StatusCountyLink(entity.slug) : null;
   const visibleRelated = relatedForDisplay(entity, related);
   const batch001FootballLink = entity.kind === 'county' ? batch001FootballCountyLinks[entity.slug] : undefined;
   // Concatenate research batches rather than choosing one map winner.
@@ -778,6 +780,7 @@ function EntityPage() {
         {entity.kind === 'county' ? <CountyVisitorPlaces countySlug={entity.slug} countyName={entity.name} /> : null}
         {entity.kind === 'county' ? <CountySportsDestinations county={entity} venues={countySportsVenues} /> : null}
         {entity.kind === 'county' ? <Suspense fallback={null}><CountyHighSchoolFootball county={entity} /></Suspense> : null}
+        {heldFootballLink && <section aria-label="School football status" className="border-b border-border py-8"><h2 className="font-display text-2xl">School football status</h2><p className="mt-2 text-sm leading-7">{heldFootballLink.summary}</p><a href={heldFootballLink.href} className="mt-2 inline-block text-primary underline underline-offset-4">{heldFootballLink.label} →</a></section>}
         {entity.kind === 'county' && researchedFootballCountyLinks.length > 0 ? <section aria-label="Independent football histories from this county" className="border-b border-border py-9">
           <p className="eyebrow text-primary">Researched local football programs</p>
           <h2 className="mt-2 font-display text-3xl">Football history connected to {entity.name}</h2>

@@ -1,3 +1,4 @@
+import { getB039HeldFootballProfile, isB039PathwayRemovedSlug } from './b039-held-football-status';
 import { getBatch035FootballEditorial } from './program-editorial-b035';
 import { getBatch034FootballEditorial } from './program-editorial-b034';
 import { getHeldMesquitePtaaProfile, MESQUITE_PTAA_FOOTBALL_SLUG } from './mesquite-ptaa-football-status';
@@ -215,6 +216,7 @@ function districtPeers(program: UilFootballProgram): FootballProgramProfilePeer[
     .filter((candidate) =>
       candidate.schoolName !== program.schoolName
       && footballProgramSlug(candidate.schoolName) !== MESQUITE_PTAA_FOOTBALL_SLUG
+      && !isB039PathwayRemovedSlug(footballProgramSlug(candidate.schoolName))
       && candidate.classification === program.classification
       && candidate.division === program.division
       && candidate.district === program.district,
@@ -234,6 +236,8 @@ export async function getFootballProgramProfile(slug: string): Promise<FootballP
   const seed = findUilProgram(slug);
   const heldProfile = getHeldMesquitePtaaProfile(seed ? footballProgramSlug(seed.schoolName) : slug);
   if (heldProfile) return heldProfile;
+  const b039Held = getB039HeldFootballProfile(seed ? footballProgramSlug(seed.schoolName) : slug);
+  if (b039Held) return b039Held;
 
   if (!seed) {
     const legacy = await getFeaturedFootballProgramProfile(slug);
@@ -523,7 +527,7 @@ function assertAllUilDirectoryInvariant() {
 assertAllUilDirectoryInvariant();
 
 export function getAllUilFootballPrograms(): FootballProgramDirectoryEntry[] {
-  return ALL_UIL_FOOTBALL_PROGRAMS.filter((program) => program.slug !== MESQUITE_PTAA_FOOTBALL_SLUG);
+  return ALL_UIL_FOOTBALL_PROGRAMS.filter((program) => program.slug !== MESQUITE_PTAA_FOOTBALL_SLUG && !isB039PathwayRemovedSlug(program.slug));
 }
 
 export function footballProgramSitemapEntries() {
@@ -534,12 +538,12 @@ export function footballProgramSitemapEntries() {
   if (entries.length !== 1268) {
     throw new Error(`UIL football sitemap expected 1,268 school profiles; found ${entries.length}.`);
   }
-  return entries;
+  return entries.filter((entry) => !isB039PathwayRemovedSlug(entry.path.split('/').at(-1)));
 }
 
 export function privateFootballProgramSitemapEntries() {
   return FEATURED_HIGH_SCHOOL_FOOTBALL_PROGRAMS
-    .filter((program) => !findLegacyUilProgram(program.slug))
+    .filter((program) => !findLegacyUilProgram(program.slug) && !isB039PathwayRemovedSlug(program.slug))
     .map((program) => ({
       path: `/texas-high-school-football-teams/${program.slug}`,
       lastmod: '2026-09-19',
