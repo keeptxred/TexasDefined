@@ -1,0 +1,252 @@
+[
+  {
+    "slug": "lamesa",
+    "mascot": "Golden Tornadoes",
+    "sourceUrl": "https://www.lamesaisd.net/",
+    "sourceLabel": "Official school or district identity",
+    "verifiedAt": "2026-12-17",
+    "sourceMarker": "Golden Tornadoes",
+    "reviewedOn": "2026-12-17",
+    "preexisting": false
+  },
+  {
+    "slug": "lamesa-klondike",
+    "mascot": "Cougars",
+    "sourceUrl": "https://klondike.esc17.net/page/athletics",
+    "sourceLabel": "Official school or district identity",
+    "verifiedAt": "2026-12-17",
+    "sourceMarker": "Cougar Football",
+    "reviewedOn": "2026-12-17",
+    "preexisting": false
+  },
+  {
+    "slug": "lampasas",
+    "mascot": "Badgers",
+    "sourceUrl": "https://www.lisdtx.org/Athletics/Football/",
+    "sourceLabel": "Official school or district identity",
+    "verifiedAt": "2026-12-17",
+    "sourceMarker": "Badger Football",
+    "reviewedOn": "2026-12-17",
+    "preexisting": false
+  },
+  {
+    "slug": "lancaster",
+    "mascot": "Tigers",
+    "sourceUrl": "https://www.lancasterisd.org/article/2747027",
+    "sourceLabel": "Lancaster ISD",
+    "verifiedAt": "2026-09-19",
+    "sourceMarker": "Tigers",
+    "reviewedOn": "2026-12-17",
+    "preexisting": true
+  },
+  {
+    "slug": "langham-creek",
+    "mascot": "Lobos",
+    "sourceUrl": "https://langhamcreek.cfisd.net/langhamcreek-post-details/~board/2026-2027-cfisd-district-news/post/six-cfisd-football-teams-qualify-for-playoffs",
+    "sourceLabel": "Official school or district identity",
+    "verifiedAt": "2026-12-17",
+    "sourceMarker": "The Lobos will face",
+    "reviewedOn": "2026-12-17",
+    "preexisting": false
+  },
+  {
+    "slug": "laredo-alexander",
+    "mascot": "Bulldogs",
+    "sourceUrl": "https://ahs.uisd.net/296696_2",
+    "sourceLabel": "Official school or district identity",
+    "verifiedAt": "2026-12-17",
+    "sourceMarker": "Bulldogs",
+    "reviewedOn": "2026-12-17",
+    "preexisting": false
+  },
+  {
+    "slug": "laredo-cigarroa",
+    "mascot": "Toros",
+    "sourceUrl": "https://www.laredoisd.org/o/dlgchs/",
+    "sourceLabel": "Official school or district identity",
+    "verifiedAt": "2026-12-17",
+    "sourceMarker": "Toros",
+    "reviewedOn": "2026-12-17",
+    "preexisting": false
+  },
+  {
+    "slug": "laredo-johnson",
+    "mascot": "Wolves",
+    "sourceUrl": "https://lbj.uisd.net/",
+    "sourceLabel": "Official school or district identity",
+    "verifiedAt": "2026-12-17",
+    "sourceMarker": "Wolves",
+    "reviewedOn": "2026-12-17",
+    "preexisting": false
+  },
+  {
+    "slug": "laredo-martin",
+    "mascot": "Tigers",
+    "sourceUrl": "https://www.laredoisd.org/article/2422561",
+    "sourceLabel": "Official school or district identity",
+    "verifiedAt": "2026-12-17",
+    "sourceMarker": "Tigers",
+    "reviewedOn": "2026-12-17",
+    "preexisting": false
+  },
+  {
+    "slug": "laredo-nixon",
+    "mascot": "Mustangs",
+    "sourceUrl": "https://www.laredoisd.org/live_feeds/13042626",
+    "sourceLabel": "Official school or district identity",
+    "verifiedAt": "2026-12-17",
+    "sourceMarker": "Nixon Mustangs",
+    "reviewedOn": "2026-12-17",
+    "preexisting": false
+  },
+  {
+    "slug": "laredo-united",
+    "mascot": "Longhorns",
+    "sourceUrl": "https://uhs.uisd.net/175421_3",
+    "sourceLabel": "Official school or district identity",
+    "verifiedAt": "2026-12-17",
+    "sourceMarker": "United Longhorns",
+    "reviewedOn": "2026-12-17",
+    "preexisting": false
+  },
+  {
+    "slug": "laredo-united-south",
+    "mascot": "Panthers",
+    "sourceUrl": "https://ushs.uisd.net/athletics",
+    "sourceLabel": "Official school or district identity",
+    "verifiedAt": "2026-12-17",
+    "sourceMarker": "Panthers",
+    "reviewedOn": "2026-12-17",
+    "preexisting": false
+  },
+  {
+    "slug": "lazbuddie",
+    "mascot": "Longhorns",
+    "sourceUrl": "https://lazbuddieisd.org/",
+    "sourceLabel": "Official school or district identity",
+    "verifiedAt": "2026-12-17",
+    "sourceMarker": "Longhorn",
+    "reviewedOn": "2026-12-17",
+    "preexisting": false
+  },
+  {
+    "slug": "league-city-clear-creek",
+    "mascot": "Wildcats",
+    "sourceUrl": "https://www.ccisd.net/schools",
+    "sourceLabel": "Official school or district identity",
+    "verifiedAt": "2026-12-17",
+    "sourceMarker": "Clear Creek Wildcats",
+    "reviewedOn": "2026-12-17",
+    "preexisting": false
+  },
+  {
+    "slug": "league-city-clear-falls",
+    "mascot": "Knights",
+    "sourceUrl": "https://clearfalls.ccisd.net/our-campus/about-us",
+    "sourceLabel": "Official school or district identity",
+    "verifiedAt": "2026-12-17",
+    "sourceMarker": "Knights",
+    "reviewedOn": "2026-12-17",
+    "preexisting": false
+  },
+  {
+    "slug": "league-city-clear-springs",
+    "mascot": "Chargers",
+    "sourceUrl": "https://www.ccisd.net/schools",
+    "sourceLabel": "Official school or district identity",
+    "verifiedAt": "2026-12-17",
+    "sourceMarker": "Clear Springs Chargers",
+    "reviewedOn": "2026-12-17",
+    "preexisting": false
+  },
+  {
+    "slug": "leakey",
+    "mascot": "Eagles",
+    "sourceUrl": "https://www.leakeyisd.org/",
+    "sourceLabel": "Official school or district identity",
+    "verifiedAt": "2026-12-17",
+    "sourceMarker": "Leakey Eagles Varsity Cheer",
+    "reviewedOn": "2026-12-17",
+    "preexisting": false
+  },
+  {
+    "slug": "leander",
+    "mascot": "Lions",
+    "sourceUrl": "https://www.leanderisd.org/wp-content/uploads/2025/03/Leander_ISD_HS_Course_Catalog_2025_2026_Spring_Update-1.pdf#page=2",
+    "sourceLabel": "Official school or district identity",
+    "verifiedAt": "2026-12-17",
+    "sourceMarker": "Mascot: Lions",
+    "reviewedOn": "2026-12-17",
+    "preexisting": false
+  },
+  {
+    "slug": "leander-glenn",
+    "mascot": "Grizzlies",
+    "sourceUrl": "https://ghs.leanderisd.org/",
+    "sourceLabel": "Official school or district identity",
+    "verifiedAt": "2026-12-17",
+    "sourceMarker": "Grizzlies",
+    "reviewedOn": "2026-12-17",
+    "preexisting": false
+  },
+  {
+    "slug": "leander-rouse",
+    "mascot": "Raiders",
+    "sourceUrl": "https://www.leanderisd.org/wp-content/uploads/2025/03/Leander_ISD_HS_Course_Catalog_2025_2026_Spring_Update-1.pdf#page=2",
+    "sourceLabel": "Official school or district identity",
+    "verifiedAt": "2026-12-17",
+    "sourceMarker": "Mascot: Raiders",
+    "reviewedOn": "2026-12-17",
+    "preexisting": false
+  },
+  {
+    "slug": "lefors",
+    "mascot": "Pirates",
+    "sourceUrl": "https://www.leforsisd.net/article/1817043",
+    "sourceLabel": "Official school or district identity",
+    "verifiedAt": "2026-12-17",
+    "sourceMarker": "Pirate Football Bye Week",
+    "reviewedOn": "2026-12-17",
+    "preexisting": false
+  },
+  {
+    "slug": "lenorah-grady",
+    "mascot": "Wildcats",
+    "sourceUrl": "https://www.gradyisd.org/athletics",
+    "sourceLabel": "Official school or district identity",
+    "verifiedAt": "2026-12-17",
+    "sourceMarker": "Wildcat",
+    "reviewedOn": "2026-12-17",
+    "preexisting": false
+  },
+  {
+    "slug": "leonard",
+    "mascot": "Tigers",
+    "sourceUrl": "https://www.leonardisd.net/upload/page/0107/sept%2010%202025%20Football%20Master%20Schedule.pdf",
+    "sourceLabel": "Official school or district identity",
+    "verifiedAt": "2026-12-17",
+    "sourceMarker": "Tiger Football",
+    "reviewedOn": "2026-12-17",
+    "preexisting": false
+  },
+  {
+    "slug": "levelland",
+    "mascot": "Lobos",
+    "sourceUrl": "https://www.levellandisd.net/64241?articleID=74067",
+    "sourceLabel": "Official school or district identity",
+    "verifiedAt": "2026-12-17",
+    "sourceMarker": "Lobos",
+    "reviewedOn": "2026-12-17",
+    "preexisting": false
+  },
+  {
+    "slug": "lewisville",
+    "mascot": "Fighting Farmers",
+    "sourceUrl": "https://lhs.lisd.net/our-school/general-information/history-of-lhs-and-mascots",
+    "sourceLabel": "Lewisville High School",
+    "verifiedAt": "2026-09-19",
+    "sourceMarker": "Fighting Farmers",
+    "reviewedOn": "2026-12-17",
+    "preexisting": true
+  }
+]

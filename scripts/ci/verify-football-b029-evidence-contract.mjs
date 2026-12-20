@@ -1,9 +1,10 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
+import {batch030PreAssignmentView} from './football-b030-intake.mjs';
 import {readBatch029Identities} from './football-b029-identity-contract.mjs';
 import {certifiedBatch028,isBatch029Assigned,batch029AssignmentView,certifiedBatch029} from './football-b028-source-state.mjs';
 const read=p=>readFileSync(new URL('../../'+p,import.meta.url),'utf8');
-const actual=JSON.parse(read('docs/football-authority/REGISTRY.json'));
+const actual=batch030PreAssignmentView(JSON.parse(read('docs/football-authority/REGISTRY.json')));
 const textIdentity=read('src/data/high-school-football/school-identities.ts');
 const roster=actual.batch.slugs;
 assert.equal(readBatch029Identities(textIdentity,roster).size,25);

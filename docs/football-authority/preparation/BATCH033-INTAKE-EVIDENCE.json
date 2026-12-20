@@ -1,0 +1,268 @@
+{
+  "sourceBase": "40499bedf52bc7ad988b90e93c4f7a03c315e98f",
+  "protectedRegistryBlobBefore": "d5e551e4a91b6f1486e8c7e5832081cf93d4134b",
+  "releaseReady": false,
+  "holds": [
+    "24 draft school profiles below 225 substantive words",
+    "21 exact direct mascot runtime identities not yet present on protected source",
+    "Repeated district-level watch candidates are not individual-school fixtures",
+    "Source watch, app and reciprocal county gates not integrated",
+    "No production or certificate eligibility"
+  ],
+  "rows": [
+    {
+      "slug": "magnolia",
+      "campusId": "482874003254",
+      "county": "Montgomery County",
+      "fips": "48339",
+      "federalAddress": "14250 FM 1488",
+      "primaryCountySource": "https://services1.arcgis.com/Ua5sjt3LWTPigjyD/ArcGIS/rest/services/Public_School_Locations_Current/FeatureServer/0/query?where=NCESSCH%3D%27482874003254%27&outFields=*&outSR=4326&f=json",
+      "watchCandidate": "https://www.magnoliaisd.org/departments/athletics/tickets",
+      "draftWords": 209,
+      "currentDistrictAddress": "14350 FM 1488",
+      "addressSource": "https://mhs.magnoliaisd.org/"
+    },
+    {
+      "slug": "magnolia-west",
+      "campusId": "482874011311",
+      "county": "Montgomery County",
+      "fips": "48339",
+      "federalAddress": "42202 FM 1774",
+      "primaryCountySource": "https://services1.arcgis.com/Ua5sjt3LWTPigjyD/ArcGIS/rest/services/Public_School_Locations_Current/FeatureServer/0/query?where=NCESSCH%3D%27482874011311%27&outFields=*&outSR=4326&f=json",
+      "watchCandidate": "https://www.magnoliaisd.org/departments/athletics/tickets",
+      "draftWords": 217
+    },
+    {
+      "slug": "malakoff",
+      "campusId": "482878003258",
+      "county": "Henderson County",
+      "fips": "48213",
+      "federalAddress": "14701 FM 3062",
+      "primaryCountySource": "https://services1.arcgis.com/Ua5sjt3LWTPigjyD/ArcGIS/rest/services/Public_School_Locations_Current/FeatureServer/0/query?where=NCESSCH%3D%27482878003258%27&outFields=*&outSR=4326&f=json",
+      "watchCandidate": "https://mhs.malakoffisd.org/",
+      "draftWords": 219
+    },
+    {
+      "slug": "malakoff-cross-roads",
+      "campusId": "481584005434",
+      "county": "Henderson County",
+      "fips": "48213",
+      "federalAddress": "14434 FM 59",
+      "primaryCountySource": "https://services1.arcgis.com/Ua5sjt3LWTPigjyD/ArcGIS/rest/services/Public_School_Locations_Current/FeatureServer/0/query?where=NCESSCH%3D%27481584005434%27&outFields=*&outSR=4326&f=json",
+      "watchCandidate": "https://www.crossroadsisd.org/athletics-home",
+      "draftWords": 204
+    },
+    {
+      "slug": "manor",
+      "campusId": "482889003263",
+      "county": "Travis County",
+      "fips": "48453",
+      "federalAddress": "14832 N FM 973",
+      "primaryCountySource": "https://services1.arcgis.com/Ua5sjt3LWTPigjyD/ArcGIS/rest/services/Public_School_Locations_Current/FeatureServer/0/query?where=NCESSCH%3D%27482889003263%27&outFields=*&outSR=4326&f=json",
+      "watchCandidate": "https://www.manorisd.net/departments/operations/athletics/athletic-schedules",
+      "draftWords": 208
+    },
+    {
+      "slug": "manor-new-tech",
+      "campusId": "482889011568",
+      "county": "Travis County",
+      "fips": "48453",
+      "federalAddress": "10323 HWY 290E",
+      "primaryCountySource": "https://services1.arcgis.com/Ua5sjt3LWTPigjyD/ArcGIS/rest/services/Public_School_Locations_Current/FeatureServer/0/query?where=NCESSCH%3D%27482889011568%27&outFields=*&outSR=4326&f=json",
+      "watchCandidate": "https://newtechhigh.manorisd.net/programs/athletics",
+      "draftWords": 221
+    },
+    {
+      "slug": "mansfield",
+      "campusId": "482892009383",
+      "county": "Tarrant County",
+      "fips": "48439",
+      "federalAddress": "3001 E BROAD ST",
+      "primaryCountySource": "https://services1.arcgis.com/Ua5sjt3LWTPigjyD/ArcGIS/rest/services/Public_School_Locations_Current/FeatureServer/0/query?where=NCESSCH%3D%27482892009383%27&outFields=*&outSR=4326&f=json",
+      "watchCandidate": "https://www.mansfieldisd.org/departments/athletics/schedules-tickets",
+      "draftWords": 211
+    },
+    {
+      "slug": "mansfield-lake-ridge",
+      "campusId": "482892011441",
+      "county": "Tarrant County",
+      "fips": "48439",
+      "federalAddress": "101 N DAY MIAR RD",
+      "primaryCountySource": "https://services1.arcgis.com/Ua5sjt3LWTPigjyD/ArcGIS/rest/services/Public_School_Locations_Current/FeatureServer/0/query?where=NCESSCH%3D%27482892011441%27&outFields=*&outSR=4326&f=json",
+      "watchCandidate": "https://www.mansfieldisd.org/departments/athletics/schedules-tickets",
+      "draftWords": 215
+    },
+    {
+      "slug": "mansfield-legacy",
+      "campusId": "482892011334",
+      "county": "Tarrant County",
+      "fips": "48439",
+      "federalAddress": "1263 N MAIN",
+      "primaryCountySource": "https://services1.arcgis.com/Ua5sjt3LWTPigjyD/ArcGIS/rest/services/Public_School_Locations_Current/FeatureServer/0/query?where=NCESSCH%3D%27482892011334%27&outFields=*&outSR=4326&f=json",
+      "watchCandidate": "https://www.mansfieldisd.org/departments/athletics/schedules-tickets",
+      "draftWords": 220
+    },
+    {
+      "slug": "mansfield-summit",
+      "campusId": "482892009049",
+      "county": "Tarrant County",
+      "fips": "48439",
+      "federalAddress": "1071 W TURNER WARNELL RD",
+      "primaryCountySource": "https://services1.arcgis.com/Ua5sjt3LWTPigjyD/ArcGIS/rest/services/Public_School_Locations_Current/FeatureServer/0/query?where=NCESSCH%3D%27482892009049%27&outFields=*&outSR=4326&f=json",
+      "watchCandidate": "https://www.mansfieldisd.org/departments/athletics/schedules-tickets",
+      "draftWords": 210
+    },
+    {
+      "slug": "mansfield-timberview",
+      "campusId": "482892011022",
+      "county": "Tarrant County",
+      "fips": "48439",
+      "federalAddress": "7700 S WATSON RD",
+      "primaryCountySource": "https://services1.arcgis.com/Ua5sjt3LWTPigjyD/ArcGIS/rest/services/Public_School_Locations_Current/FeatureServer/0/query?where=NCESSCH%3D%27482892011022%27&outFields=*&outSR=4326&f=json",
+      "watchCandidate": "https://www.mansfieldisd.org/departments/athletics/schedules-tickets",
+      "draftWords": 209
+    },
+    {
+      "slug": "manvel",
+      "campusId": "480809010456",
+      "county": "Brazoria County",
+      "fips": "48039",
+      "federalAddress": "19601 HWY 6",
+      "primaryCountySource": "https://services1.arcgis.com/Ua5sjt3LWTPigjyD/ArcGIS/rest/services/Public_School_Locations_Current/FeatureServer/0/query?where=NCESSCH%3D%27480809010456%27&outFields=*&outSR=4326&f=json",
+      "watchCandidate": "https://www.alvinisd.net/page/athletics/",
+      "draftWords": 208
+    },
+    {
+      "slug": "marble-falls",
+      "campusId": "482901003274",
+      "county": "Burnet County",
+      "fips": "48053",
+      "federalAddress": "2101 MUSTANG DR",
+      "primaryCountySource": "https://services1.arcgis.com/Ua5sjt3LWTPigjyD/ArcGIS/rest/services/Public_School_Locations_Current/FeatureServer/0/query?where=NCESSCH%3D%27482901003274%27&outFields=*&outSR=4326&f=json",
+      "watchCandidate": "https://mfhs.mfisd.org/24848_3",
+      "draftWords": 222
+    },
+    {
+      "slug": "marfa",
+      "campusId": "482904003277",
+      "county": "Presidio County",
+      "fips": "48377",
+      "federalAddress": "400 W LINCOLN ST",
+      "primaryCountySource": "https://services1.arcgis.com/Ua5sjt3LWTPigjyD/ArcGIS/rest/services/Public_School_Locations_Current/FeatureServer/0/query?where=NCESSCH%3D%27482904003277%27&outFields=*&outSR=4326&f=json",
+      "watchCandidate": "https://www.marfaisd.com/live-feed/",
+      "draftWords": 204
+    },
+    {
+      "slug": "marion",
+      "campusId": "482910003280",
+      "county": "Guadalupe County",
+      "fips": "48187",
+      "federalAddress": "506 BULLDOG DR",
+      "primaryCountySource": "https://services1.arcgis.com/Ua5sjt3LWTPigjyD/ArcGIS/rest/services/Public_School_Locations_Current/FeatureServer/0/query?where=NCESSCH%3D%27482910003280%27&outFields=*&outSR=4326&f=json",
+      "watchCandidate": "https://www.marionisd.net/athletics",
+      "draftWords": 216
+    },
+    {
+      "slug": "marlin",
+      "campusId": "482913003284",
+      "county": "Falls County",
+      "fips": "48145",
+      "federalAddress": "678 SUCCESS DR",
+      "primaryCountySource": "https://services1.arcgis.com/Ua5sjt3LWTPigjyD/ArcGIS/rest/services/Public_School_Locations_Current/FeatureServer/0/query?where=NCESSCH%3D%27482913003284%27&outFields=*&outSR=4326&f=json",
+      "watchCandidate": "https://www.marlinisd.org/departments/athletics",
+      "draftWords": 198,
+      "currentDistrictAddress": "1400 Capps St",
+      "addressSource": "https://resources.finalsite.net/images/v1788541646/marlinisdorg/ug65pcc71rxp1fyj4i0e/FINAL26_27SCOCdocx9.pdf#page=3"
+    },
+    {
+      "slug": "marshall",
+      "campusId": "482916003292",
+      "county": "Harrison County",
+      "fips": "48203",
+      "federalAddress": "1900 MAVERICK DR",
+      "primaryCountySource": "https://services1.arcgis.com/Ua5sjt3LWTPigjyD/ArcGIS/rest/services/Public_School_Locations_Current/FeatureServer/0/query?where=NCESSCH%3D%27482916003292%27&outFields=*&outSR=4326&f=json",
+      "watchCandidate": "https://www.marshallisd.com/o/athletics/page/gameday-information/",
+      "draftWords": 211
+    },
+    {
+      "slug": "mart",
+      "campusId": "482919003301",
+      "county": "McLennan County",
+      "fips": "48309",
+      "federalAddress": "1100 J L DAVIS AVE",
+      "primaryCountySource": "https://services1.arcgis.com/Ua5sjt3LWTPigjyD/ArcGIS/rest/services/Public_School_Locations_Current/FeatureServer/0/query?where=NCESSCH%3D%27482919003301%27&outFields=*&outSR=4326&f=json",
+      "watchCandidate": "https://www.martisd.org/page/athletic-schedule",
+      "draftWords": 201
+    },
+    {
+      "slug": "mason",
+      "campusId": "482928003307",
+      "county": "Mason County",
+      "fips": "48319",
+      "federalAddress": "1105 W COLLEGE AVE",
+      "primaryCountySource": "https://services1.arcgis.com/Ua5sjt3LWTPigjyD/ArcGIS/rest/services/Public_School_Locations_Current/FeatureServer/0/query?where=NCESSCH%3D%27482928003307%27&outFields=*&outSR=4326&f=json",
+      "watchCandidate": "https://masonisd.net/athletic-event-tickets-hometown-tic",
+      "draftWords": 217
+    },
+    {
+      "slug": "matador-motley-county",
+      "campusId": "483150003526",
+      "county": "Motley County",
+      "fips": "48345",
+      "federalAddress": "1600 BUNDY",
+      "primaryCountySource": "https://services1.arcgis.com/Ua5sjt3LWTPigjyD/ArcGIS/rest/services/Public_School_Locations_Current/FeatureServer/0/query?where=NCESSCH%3D%27483150003526%27&outFields=*&outSR=4326&f=json",
+      "watchCandidate": "https://www.motleyco.org/200754_3",
+      "draftWords": 217
+    },
+    {
+      "slug": "mathis",
+      "campusId": "482940003312",
+      "county": "San Patricio County",
+      "fips": "48409",
+      "federalAddress": "1615 E SAN PATRICIO AVE",
+      "primaryCountySource": "https://services1.arcgis.com/Ua5sjt3LWTPigjyD/ArcGIS/rest/services/Public_School_Locations_Current/FeatureServer/0/query?where=NCESSCH%3D%27482940003312%27&outFields=*&outSR=4326&f=json",
+      "watchCandidate": "https://www.mathisisd.org/departments-programs/athletics",
+      "draftWords": 231
+    },
+    {
+      "slug": "maud",
+      "campusId": "482946003317",
+      "county": "Bowie County",
+      "fips": "48037",
+      "federalAddress": "389 HOUSTON DR",
+      "primaryCountySource": "https://services1.arcgis.com/Ua5sjt3LWTPigjyD/ArcGIS/rest/services/Public_School_Locations_Current/FeatureServer/0/query?where=NCESSCH%3D%27482946003317%27&outFields=*&outSR=4326&f=json",
+      "watchCandidate": "https://www.maudisd.net/47783_3",
+      "draftWords": 219
+    },
+    {
+      "slug": "may",
+      "campusId": "482952003319",
+      "county": "Brown County",
+      "fips": "48049",
+      "federalAddress": "3400 CR 411 E",
+      "primaryCountySource": "https://services1.arcgis.com/Ua5sjt3LWTPigjyD/ArcGIS/rest/services/Public_School_Locations_Current/FeatureServer/0/query?where=NCESSCH%3D%27482952003319%27&outFields=*&outSR=4326&f=json",
+      "watchCandidate": "https://www.mayisd.com/page/athletics",
+      "draftWords": 219
+    },
+    {
+      "slug": "maypearl",
+      "campusId": "482958003323",
+      "county": "Ellis County",
+      "fips": "48139",
+      "federalAddress": "600 PHILLIPS ST",
+      "primaryCountySource": "https://services1.arcgis.com/Ua5sjt3LWTPigjyD/ArcGIS/rest/services/Public_School_Locations_Current/FeatureServer/0/query?where=NCESSCH%3D%27482958003323%27&outFields=*&outSR=4326&f=json",
+      "watchCandidate": "https://www.maypearlisd.org/departments-services/athletics",
+      "draftWords": 218
+    },
+    {
+      "slug": "mcallen",
+      "campusId": "482967003339",
+      "county": "Hidalgo County",
+      "fips": "48215",
+      "federalAddress": "2021 LA VISTA AVE",
+      "primaryCountySource": "https://services1.arcgis.com/Ua5sjt3LWTPigjyD/ArcGIS/rest/services/Public_School_Locations_Current/FeatureServer/0/query?where=NCESSCH%3D%27482967003339%27&outFields=*&outSR=4326&f=json",
+      "watchCandidate": "https://mchi.mcallenisd.org/o/mchi/page/football/",
+      "draftWords": 220
+    }
+  ]
+}

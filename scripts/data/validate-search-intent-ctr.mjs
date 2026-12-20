@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import ts from 'typescript';
 import { search } from '../../src/domain/search/engine.ts';
+import { cleanMetaDescription } from '../../src/lib/seo-snippet-trim.ts';
 
 const readRouteSurface = (file) => {
   const eagerSource = fs.readFileSync(file, 'utf8');
@@ -104,6 +105,15 @@ for (const token of [
   'shoreline access guidance',
 ]) {
   if (!destinationSnippetRoute.includes(token)) failures.push('Galveston Bay GSC CTR snippet lost: ' + token);
+}
+
+for (const [route, description, terms] of [
+  ['Naskila Leggett', casinoSnippetRoute.match(/const seoDescription = guide\.slug === "naskila-leggett"\s*\?\s*"([^"]*)"/)?.[1], ['24/7', '10314 US 59 N', 'temporary casino', '300+ electronic bingo machines']],
+  ['Galveston Bay', destinationSnippetRoute.match(/destination\.slug === "galveston-bay"\s*\?\s*"([^"]*)"/)?.[1], ['largest estuary', 'shoreline access', 'Seabrook and Texas City.']],
+]) {
+  if (!description || cleanMetaDescription(description) !== description || !terms.every((term) => description.includes(term)) || !description.endsWith('.')) {
+    failures.push(route + ' GSC description must retain its full verified wording within the published snippet budget.');
+  }
 }
 
 for (const required of [

@@ -92,7 +92,7 @@ if (!errors.length) {
     'loadAllFootballProgramsWithDirectory',
     'Football ISD slug collision',
     'Football ISD directory expected 1,268 UIL programs',
-    'matchedProgramCount + unmatchedProgramCount !== 1268',
+    'heldProgramCount !== 1 || matchedProgramCount + unmatchedProgramCount + heldProgramCount !== 1268',
     'footballClassificationRank(right.classification)',
     'left.districtName.localeCompare(right.districtName)',
     'getFootballIsdDirectory',
@@ -120,7 +120,7 @@ if (!errors.length) {
     'Texas high school football by ISD',
     'The ISD list itself is alphabetical',
     'School lists inside each ISD are ordered by UIL enrollment classification from 6A through 1A',
-    'Browse all 1,268 UIL programs',
+    'Browse current UIL football programs',
   ]) requireText(indexPage, marker, 'Football ISD index page');
 
   // Google fetched Katy ISD successfully on 2026-10-17 but recorded a
