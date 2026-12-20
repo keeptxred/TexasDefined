@@ -1,4 +1,4 @@
-import { MESQUITE_PTAA_FOOTBALL_SLUG } from './mesquite-ptaa-football-status';
+import { getHeldMesquitePtaaProfile, MESQUITE_PTAA_FOOTBALL_SLUG } from './mesquite-ptaa-football-status';
 import { FOOTBALL_PROGRAM_EDITORIAL_B033_FIFTH_FIVE } from './program-editorial-b033-fifth-five';
 import { FOOTBALL_PROGRAM_EDITORIAL_B033_FOURTH_FIVE } from './program-editorial-b033-fourth-five';
 import { FOOTBALL_PROGRAM_EDITORIAL_B033_THIRD_FIVE } from './program-editorial-b033-third-five';
@@ -230,6 +230,8 @@ function districtPeers(program: UilFootballProgram): FootballProgramProfilePeer[
 
 export async function getFootballProgramProfile(slug: string): Promise<FootballProgramProfile | null> {
   const seed = findUilProgram(slug);
+  const heldProfile = getHeldMesquitePtaaProfile(seed ? footballProgramSlug(seed.schoolName) : slug);
+  if (heldProfile) return heldProfile;
 
   if (!seed) {
     const legacy = await getFeaturedFootballProgramProfile(slug);

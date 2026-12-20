@@ -6,3 +6,24 @@ export const MESQUITE_PTAA_FOOTBALL_STATUS = {
   schoolSource: 'https://texas.ptaa.org/mesquite/',
   reporting: 'https://sports.yahoo.com/articles/big-spring-pathway-cancels-football-205240857.html',
 } as const;
+
+/** Do not serialize the original UIL row as a current-program fallback. */
+export function getHeldMesquitePtaaProfile(slug: string) {
+  if (slug !== MESQUITE_PTAA_FOOTBALL_SLUG) return null;
+  return {
+    slug: MESQUITE_PTAA_FOOTBALL_SLUG,
+    displayName: 'Mesquite PTAA',
+    program: null,
+    identity: null,
+    enrollmentLink: null,
+    districtPeers: [],
+    districtPath: null,
+    venueLinks: [],
+    privateAlignment: null,
+    privateAdmissions: null,
+    editorial: null,
+    profileSummary: MESQUITE_PTAA_FOOTBALL_STATUS.description,
+    quickFacts: [],
+    faq: [],
+  };
+}
