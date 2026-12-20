@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {batch034PreAssignmentView as prior,B034_HOLD,B034_PENDING,B034_RESERVATIONS,B034_PROFILES,batch034LiveEvidenceScope} from './football-b034-intake.mjs';
+import {batch034PreAssignmentView as prior,B034_HOLD,B034_PENDING,B034_RESERVATIONS,B034_PROFILES,batch034LiveEvidenceScope,certifiedBatch034} from './football-b034-intake.mjs';
 const actual=JSON.parse(readFileSync(new URL('../../docs/football-authority/REGISTRY.json',import.meta.url)));
 const base=actual.batch.number===34?prior(actual):actual;
 const school=reg=>reg.schoolRecords.find(x=>x.slug===B034_HOLD);
@@ -33,4 +33,22 @@ test('a claimed Batch034 cannot silently skip or alter the held campus',()=>{
  assert.throws(()=>batch034LiveEvidenceScope(bad),/Invalid Batch034/);
  const held=structuredClone(candidate);school(held).status='VERIFIED';
  assert.throws(()=>batch034LiveEvidenceScope(held),/Invalid Batch034/);
+});
+
+test('the archived one-time certificate accepts only exact verified rows and preserves the original held campus',()=>{
+ if(actual.batch.state!=='VERIFIED_BATCH_034_24_COMPLETE_WITH_MESQUITE_PTAA_HOLD')return;
+ assert.ok(certifiedBatch034(actual));
+ assert.equal(batch034LiveEvidenceScope(actual),false);
+ assert.equal(school(actual).status,'NOT_REVIEWED');
+ assert.equal(actual.counts.VERIFIED,829);
+ for(const change of [
+   x=>school(x).status='VERIFIED',
+   x=>x.batch.technicalAcceptance.chromeArtifactId++,
+   x=>x.completedBatches[32].individuallyVerified--,
+   x=>x.schoolRecords.find(r=>r.slug===B034_PROFILES[0]).technicalBrowserRun++,
+ ]){
+   const bad=structuredClone(actual);change(bad);
+   assert.equal(certifiedBatch034(bad),false);
+   assert.throws(()=>batch034LiveEvidenceScope(bad),/Invalid Batch034/);
+ }
 });

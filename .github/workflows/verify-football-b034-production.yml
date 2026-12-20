@@ -35,7 +35,44 @@ jobs:
           test "$(git rev-parse HEAD)" = '${{ github.event.pull_request.head.sha }}'
           node --test scripts/ci/football-b034-*.test.mjs
           node scripts/data/validate-high-school-football-platform.mjs
-          node scripts/ci/verify-football-b034-production.mjs --check-bootstrap
+          if [ "$(jq -r .batch.state docs/football-authority/REGISTRY.json)" = 'VERIFIED_BATCH_034_24_COMPLETE_WITH_MESQUITE_PTAA_HOLD' ]; then
+            node --input-type=module -e "import fs from 'node:fs'; import assert from 'node:assert/strict'; import {certifiedBatch034} from './scripts/ci/football-b034-intake.mjs'; assert.ok(certifiedBatch034(JSON.parse(fs.readFileSync('docs/football-authority/REGISTRY.json'))));"
+          else
+            node scripts/ci/verify-football-b034-production.mjs --check-bootstrap
+          fi
+  independent-graduation:
+    if: github.event_name == 'pull_request' && github.head_ref == 'prep/football-b034-exact-graduation'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - name: Bind original Chrome artifact and signed ordinary deployment
+        run: |
+          set -euo pipefail
+          repo="$GITHUB_REPOSITORY"
+          sha='730bad1b517374c65061b3f17ab68a298bfa42e2'
+          gh api "repos/$repo/actions/runs/50583580191" | jq -e --arg sha "$sha" '.head_sha==$sha and .head_branch=="main" and .run_attempt==1 and .conclusion=="success"'
+          gh api "repos/$repo/actions/runs/50585633733" | jq -e --arg sha "$sha" '.head_sha==$sha and .head_branch=="main" and .run_attempt==1 and .event=="workflow_run" and .conclusion=="success"'
+          gh api "repos/$repo/actions/runs/50585633733/attempts/1/jobs" | jq -e '.jobs[] | select(.id==156088147924 and .conclusion=="success") | [.steps[] | select(.conclusion=="success") | .name] | (index("Verify all Batch034 schools and counties in real Chrome")!=null and index("Upload compact Batch034 machine evidence")!=null and index("Record original evidence artifact identity")!=null)'
+          gh api "repos/$repo/deployments/8699490665" | jq -e --arg sha "$sha" '.sha==$sha and .environment=="texasdefined-verified-worker" and .task=="verified-worker-ledger" and ((.payload|if type=="string" then fromjson else . end) | .commit_sha==$sha and .worker_version=="5237f3a2-d01a-401f-a899-31a8972d84cd" and (.source_run_id|tostring)=="50583580191" and (.source_run_attempt|tostring)=="1")'
+          gh api "repos/$repo/deployments/8699490665/statuses?per_page=1" | jq -e '.[0] | .id==25327772092 and .state=="success" and .environment=="texasdefined-verified-worker" and .environment_url=="https://texasdefined-site.freddy-coppola.workers.dev"'
+          gh api "repos/$repo/actions/artifacts/17349702854" | jq -e --arg sha "$sha" '.id==17349702854 and .expired==false and .name=="football-b034-24-school-live-chrome-evidence" and .workflow_run.id==50585633733 and .workflow_run.head_sha==$sha and .size_in_bytes==67234074 and .digest=="sha256:4752adfedf3974a9a94c0364a2439410ed5c5a4218c7513a652b17f3bcaa25ef"'
+          curl --fail --silent --show-error --location --header "Authorization: Bearer $GH_TOKEN" --header 'Accept: application/vnd.github+json' "https://api.github.com/repos/$repo/actions/artifacts/17349702854/zip" --output /tmp/b034-original.zip
+      - name: Re-audit exact original ZIP and decode all 72 unique images
+        run: |
+          set -euo pipefail
+          python -m pip install --disable-pip-version-check Pillow==11.3.0
+          python scripts/ci/audit-football-b034-original-zip-offline.py /tmp/b034-original.zip docs/football-authority/preparation/BATCH034-INDEPENDENT-AUDIT-PINS.json | tee b034-independent-hosted.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: football-b034-independent-original-zip-audit
+          path: b034-independent-hosted.json
+          if-no-files-found: error
   chrome:
     if: ${{ github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.head_repository.full_name == github.repository }}
     concurrency:
