@@ -98,6 +98,9 @@ export const Route = createFileRoute('/$kind/$slug')({
       : undefined;
     let description = searchSnippetDescription(loaderData.entity);
     if (loaderData.entity.kind === 'county' && countySeriesArticle?.dek) description = countySeriesArticle.dek;
+    if (loaderData.entity.kind === 'county' && loaderData.entity.slug === 'guadalupe') {
+      description = 'Explore Guadalupe County through Seguin’s Walnut Springs origins, the Klein Opera House, the Magnolia Hotel, and the communities of Cibolo and Schertz.';
+    }
     const indexable = isIndexableEntityPage(loaderData.entity);
     return {
       meta: buildMeta(texasDefinedBrand, {
@@ -130,6 +133,7 @@ function sportsVenuePriority(entity: TexasEntityRecord) {
 }
 
 function searchIntentTitle(entity: TexasEntityRecord) {
+  if (entity.kind === 'county' && entity.slug === 'guadalupe') return 'Guadalupe County, Texas: Seguin History & Landmarks';
   if (entity.kind === 'county' && entity.slug === 'mitchell') return 'Mitchell County: Colorado City & Local History';
   if (entity.kind === 'county' && entity.slug === 'navarro') return 'Navarro County, Texas: Corsicana, Oil History & Lakes';
   if (entity.kind === 'county' && entity.slug === 'anderson') return 'Anderson County, Texas: Palestine, Railroads & Dogwoods';
