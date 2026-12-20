@@ -93,7 +93,7 @@ test('Allen–Odessa Permian remains overdue until its independently reviewed fi
  assert.deepEqual([fixture.pointsFor,fixture.pointsAgainst,fixture.verifiedAt],[59,21,'2026-12-19']);
  assert.equal(new URL(fixture.primarySourceUrl).hostname,'www.uiltexas.org');
  assert.equal(new URL(fixture.secondarySourceUrl).hostname,'www.allenisd.org');
- const overdue=(today)=>inventory({today,read:p=>p.endsWith('/football-manually-verified-finals-2026.snapshot.json')?JSON.stringify({...reviewed,verifiedFinals:rows.filter(row=>row.date<=today&&(row.playedDate??row.date)<=today&&row.verifiedAt<=today)}):readFileSync(p,'utf8')}).pages.find(p=>p.slug==='allen')?.overdue.some(g=>g.date==='2026-11-27');
+ const overdue=(today)=>inventory({today,read:p=>p.endsWith('/football-manually-verified-finals-2026.snapshot.json')?JSON.stringify({...reviewed,verifiedFinals:rows.filter(row=>row.date<=today&&(row.playedDate??row.date)<=today&&row.verifiedAt<=today)}):readFileSync(p,'utf8')}).pages.some(p=>p.slug==='allen'&&p.overdue.some(g=>g.date==='2026-11-27'));
  assert.equal(overdue('2026-11-28'),true,'played fixture remains overdue before editorial verification');
  assert.equal(overdue('2026-12-19'),false,'official reviewed final clears the overdue fixture');
 });
