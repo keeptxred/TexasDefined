@@ -14,6 +14,30 @@ export type VerifiedFootballSchoolIdentity = {
 // Verify identities classification-first (6A, then 5A through 1A); the original user-supplied seed list
 // must never control profile availability, public order, or enrichment priority.
 export const VERIFIED_FOOTBALL_SCHOOL_IDENTITIES: readonly VerifiedFootballSchoolIdentity[] = [
+  // Batch035 adds only previously absent identities; existing sourced records remain unchanged.
+  {"slug":"midland-greenwood","mascot":"Rangers","sourceUrl":"https://www.greenwood.esc18.net/","sourceLabel":"Official school, district, or UIL mascot evidence","verifiedAt":"2026-12-17"},
+  {"slug":"midlothian-heritage","mascot":"Jaguars","sourceUrl":"https://www.midlothianisd.org/departments/fine-arts/band/heritage-hs-jaguar-band","sourceLabel":"Official school, district, or UIL mascot evidence","verifiedAt":"2026-12-17"},
+  {"slug":"milano","mascot":"Eagles","sourceUrl":"https://www.milanoisd.net/29936_4","sourceLabel":"Official school, district, or UIL mascot evidence","verifiedAt":"2026-12-17"},
+  {"slug":"mildred","mascot":"Eagles","sourceUrl":"https://www.mildredisd.org/apps/events/2019/10/10/6558404/?id=4","sourceLabel":"Official school, district, or UIL mascot evidence","verifiedAt":"2026-12-17"},
+  {"slug":"miles","mascot":"Bulldogs","sourceUrl":"https://www.milesisd.net/page/bulldogathletics","sourceLabel":"Official school, district, or UIL mascot evidence","verifiedAt":"2026-12-17"},
+  {"slug":"milford","mascot":"Bulldogs","sourceUrl":"https://www.milfordisd.org/live-feed","sourceLabel":"Official school, district, or UIL mascot evidence","verifiedAt":"2026-12-17"},
+  {"slug":"millsap","mascot":"Bulldogs","sourceUrl":"https://www.millsapisd.net/athletics/football","sourceLabel":"Official school, district, or UIL mascot evidence","verifiedAt":"2026-12-17"},
+  {"slug":"mineola","mascot":"Yellowjackets","sourceUrl":"https://www.mineolaisd.net/o/mineola-hs/live-feed?page_no=3","sourceLabel":"Official school, district, or UIL mascot evidence","verifiedAt":"2026-12-17"},
+  {"slug":"mineral-wells","mascot":"Rams","sourceUrl":"https://www.mwisd.net/index.php?articleID=96157097&pageID=smartSiteFeed&psqFeed=true","sourceLabel":"Official school, district, or UIL mascot evidence","verifiedAt":"2026-12-17"},
+  {"slug":"mission","mascot":"Eagles","sourceUrl":"https://www.mcisd.net/apps/news/article/2223154?categoryId=1286","sourceLabel":"Official school, district, or UIL mascot evidence","verifiedAt":"2026-12-17"},
+  {"slug":"mission-sharyland","mascot":"Rattlers","sourceUrl":"https://shsathletics.sharylandisd.org/calendar","sourceLabel":"Official school, district, or UIL mascot evidence","verifiedAt":"2026-12-17"},
+  {"slug":"mission-veterans-memorial","mascot":"Patriots","sourceUrl":"https://www.mcisd.net/apps/news/article/2132808","sourceLabel":"Official school, district, or UIL mascot evidence","verifiedAt":"2026-12-17"},
+  {"slug":"monahans","mascot":"Loboes","sourceUrl":"https://mhs.mwpisd.esc18.net/101262_2","sourceLabel":"Official school, district, or UIL mascot evidence","verifiedAt":"2026-12-17"},
+  {"slug":"mont-belvieu-barbers-hill","mascot":"Eagles","sourceUrl":"https://athletics.bhisd.net/sports/football","sourceLabel":"Official school, district, or UIL mascot evidence","verifiedAt":"2026-12-17"},
+  {"slug":"monte-alto","mascot":"Blue Devils","sourceUrl":"https://es.montealtoisd.org/article/2468234","sourceLabel":"Official school, district, or UIL mascot evidence","verifiedAt":"2026-12-17"},
+  {"slug":"montgomery","mascot":"Bears","sourceUrl":"https://montgomeryhs.misd.org/for_students/clubs_activities","sourceLabel":"Official school, district, or UIL mascot evidence","verifiedAt":"2026-12-17"},
+  {"slug":"montgomery-lake-creek","mascot":"Lions","sourceUrl":"https://lakecreekhs.misd.org/","sourceLabel":"Official school, district, or UIL mascot evidence","verifiedAt":"2026-12-17"},
+  {"slug":"moody","mascot":"Bearcats","sourceUrl":"https://hs.moodyisd.org/apps/pages/index.jsp?pREC_ID=1507520&type=d&uREC_ID=1170832","sourceLabel":"Official school, district, or UIL mascot evidence","verifiedAt":"2026-12-17"},
+  {"slug":"moran","mascot":"Bulldogs","sourceUrl":"https://www.moran.esc14.net/page/open/1746/0/2019_Varsity_Football_Schedule.pdf#page=1","sourceLabel":"Official school, district, or UIL mascot evidence","verifiedAt":"2026-12-17"},
+  {"slug":"morgan","mascot":"Eagles","sourceUrl":"https://www.morganisd.org/","sourceLabel":"Official school, district, or UIL mascot evidence","verifiedAt":"2026-12-17"},
+  {"slug":"morton","mascot":"Indians","sourceUrl":"https://www.mortonisd.net/article/1344124","sourceLabel":"Official school, district, or UIL mascot evidence","verifiedAt":"2026-12-17"},
+  {"slug":"mount-calm","mascot":"Panthers","sourceUrl":"https://www.mcisd1.org/our-district/investing-in-mount-calm","sourceLabel":"Official school, district, or UIL mascot evidence","verifiedAt":"2026-12-17"},
+  {"slug":"mount-enterprise","mascot":"Wildcats","sourceUrl":"https://meisd.org/","sourceLabel":"Official school, district, or UIL mascot evidence","verifiedAt":"2026-12-17"},
   // Batch034: add only identities absent from earlier source registries.
   {"slug":"mcallen-memorial","mascot":"Mustangs","sourceUrl":"https://memorial.mcallenisd.org/o/memorialhs/live-feed","sourceLabel":"Official school, district, or UIL mascot evidence","verifiedAt":"2026-12-17"},
   {"slug":"mcallen-rowe","mascot":"Warriors","sourceUrl":"https://rowe.mcallenisd.org/live-feed/?page_no=11","sourceLabel":"Official school, district, or UIL mascot evidence","verifiedAt":"2026-12-17"},
