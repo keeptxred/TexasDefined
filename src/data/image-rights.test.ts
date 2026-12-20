@@ -1,7 +1,9 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { createHash } from "node:crypto";
 import test from "node:test";
 import { imageRightsFor } from "./image-rights.ts";
+import { movingHubHero } from "./moving-hub-hero.ts";
 import { verifiedLocalParkCredit } from "./verified-local-state-park-photo-credits.ts";
 import { stateParkHeroMap } from "./state-park-hero-map.ts";
 
@@ -362,4 +364,35 @@ test("Vernon and Wilbarger exact primary image sources have scoped machine-reada
   assert.match(route, /contentUrl: verifiedEntityHeroUrl/);
   assert.match(route, /creditText: verifiedEntityHero.credit, \.\.\.verifiedEntityHeroRights/);
   assert.match(route, /\/county\/wilbarger#entity/);
+});
+
+
+test("moving hub uses the exact documented Highsmith public-domain road photo across visible and structured metadata", () => {
+  const bytes = readFileSync(`public${movingHubHero.src}`);
+  assert.equal(createHash("sha256").update(bytes).digest("hex"), "3f93ef121da693e29e2682dd8c0c0a011c272aec577821bb9e760cbb51c947c8");
+  assert.equal(bytes.toString("ascii", 8, 12), "WEBP");
+  assert.equal(bytes.toString("ascii", 12, 16), "VP8 ");
+  assert.equal(bytes.readUInt16LE(26) & 0x3fff, movingHubHero.width);
+  assert.equal(bytes.readUInt16LE(28) & 0x3fff, movingHubHero.height);
+  assert.equal(movingHubHero.width, 1440);
+  assert.equal(movingHubHero.height, 961);
+  assert.equal(movingHubHero.source, "https://www.loc.gov/item/2014631666/");
+  assert.equal(movingHubHero.rights.creator.name, "Carol M. Highsmith");
+  assert.equal(movingHubHero.rights.isBasedOn, movingHubHero.source);
+  assert.equal(movingHubHero.rights.license, "https://guides.loc.gov/p-and-p-rights-and-restrictions#482_high.html");
+  assert.match(movingHubHero.rights.copyrightNotice, /Public domain/);
+  assert.match(movingHubHero.rights.creditText, /LC-DIG-highsm-27466/);
+  assert.match(movingHubHero.alt, /Texas Farm Road 1111.*Hudspeth County/);
+  const route = readFileSync("src/routes/moving-to-texas.tsx", "utf8");
+  const view = readFileSync("src/routes/moving-to-texas.lazy.tsx", "utf8");
+  const seo = readFileSync("src/lib/seo.ts", "utf8");
+  assert.match(route, /image: movingHubHero.src/);
+  assert.match(route, /imageRights: movingHubHero.rights/);
+  assert.match(route, /imageAlt: movingHubHero.alt/);
+  assert.match(view, /image=\{movingHubHero\} heroCredit=/);
+  assert.match(view, /href=\{movingHubHero.source\}/);
+  assert.match(view, /href=\{movingHubHero.rights.license\}/);
+  assert.match(seo, /contentUrl: absoluteUrl\(brand, page.image\)/);
+  assert.match(seo, /\.\.\.page.imageRights/);
+  assert.doesNotMatch(route + view, /road-trip.jpg|AI-generated illustration/);
 });

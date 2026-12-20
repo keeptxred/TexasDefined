@@ -139,8 +139,8 @@ export function RelocationServiceFinder({ kind }: { kind: RelocationFinderKind }
       </section>
 
       {kind === 'utilities' ? <section className="grid gap-8 border-b border-border py-10 lg:grid-cols-[15rem_1fr]" aria-labelledby="utility-paths">
-        <div><p className="eyebrow text-primary">Reviewed December 17, 2026</p><h2 id="utility-paths" className="mt-2 font-display text-3xl">Choose the utility you need</h2></div>
-        <div className="space-y-5 text-sm leading-7 text-muted-foreground">
+        <div className="min-w-0"><p className="eyebrow text-primary">Reviewed December 17, 2026</p><h2 id="utility-paths" className="mt-2 font-display text-3xl">Choose the utility you need</h2></div>
+        <div className="min-w-0 space-y-5 text-sm leading-7 text-muted-foreground">
           <p>Find the electric delivery utility first. It operates the local wires; where retail choice exists, a separate retail electricity provider sells the plan. Water and sewer may be served by different providers. A city or ZIP match alone cannot identify any of these providers.</p>
           <div className="overflow-x-auto border border-border">
             <table className="w-full text-left text-sm" style={{ minWidth: "34rem" }}>

@@ -37,9 +37,9 @@ export const historicSiteRemoteHeroes: Record<string, ImageRef> = {
     width: 1600, height: 900, credit: "E's & D's Adventures in Life · CC BY 2.0 · Wikimedia Commons",
   },
   "fannin-battleground": {
-    src: "https://commons.wikimedia.org/wiki/Special:Redirect/file/Statue_on_the_Battlefield_of_Coleto.jpg",
+    src: "/images/explore/historic-sites/fannin-battleground-obelisk.webp",
     alt: "Memorial obelisk at Fannin Battleground State Historic Site in Texas",
-    width: 1200, height: 1600, credit: "Ernest Mettendorf · Public domain · Wikimedia Commons",
+    width: 960, height: 1280, credit: "Ernest Mettendorf · Public domain · Wikimedia Commons · Resized WebP",
   },
   "first-capitol-of-texas": {
     src: "https://commons.wikimedia.org/wiki/Special:Redirect/file/First_Capitol_of_the_Republic_of_Texas_%283967003172%29.jpg",

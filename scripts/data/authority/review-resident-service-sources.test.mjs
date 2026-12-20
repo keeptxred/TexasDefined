@@ -63,3 +63,25 @@ test('protect high-impact corrections, decision support and readable schema pari
   }
   assert.ok(schema.includes("dateModified: '2026-12-17'"));
 });
+
+
+test('table grid children shrink on narrow viewports without collapsing the table', async () => {
+  const {readFileSync} = await import('node:fs');
+  const checks = [
+    ['src/components/editorial/VehicleRegistrationRenewalPage.tsx','Renewal troubleshooting','What to do when online renewal is blocked','style={{ minWidth: "34rem" }}'],
+    ['src/components/editorial/VehicleRegistrationFeesTaxesPage.tsx','Common charges','What can appear on the bill','min-w-[780px]'],
+    ['src/components/relocation/RelocationServiceFinder.tsx','Reviewed December 17, 2026','Choose the utility you need','style={{ minWidth: "34rem" }}'],
+  ];
+  for (const [file,eyebrow,heading,tableWidth] of checks) {
+    const source = readFileSync(new URL('../../../' + file,import.meta.url),'utf8');
+    const marker = source.indexOf(eyebrow);
+    assert.ok(marker >= 0);
+    const start = source.lastIndexOf('<section',marker);
+    const end = source.indexOf('</section>',marker);
+    const section = source.slice(start,end);
+    assert.ok(section.includes(heading));
+    assert.equal((section.match(/<div className="min-w-0(?:[ "])/g)||[]).length,2,file + ': both direct grid children shrink');
+    assert.ok(section.includes('overflow-x-auto'),file + ': intentional inner scrolling retained');
+    assert.ok(section.includes(tableWidth),file + ': readable table minimum retained');
+  }
+});

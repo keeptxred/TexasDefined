@@ -115,3 +115,31 @@ Official policy: https://thc.texas.gov/policies . THC is a trusted **research an
 - **Automation:** Existing monthly `.github/workflows/thc-atlas-census.yml` and weekly `.github/workflows/thc-landmark-watch.yml` are discovery/verifications, not publication or image-reuse approval. Atlas records can be wrong or sensitive. Keep duplicate/alias, identity, licensing and public-access reviews before indexing.
 
 Source status reconciliation (October 29, 2026): the official THC National Register page lists **Rosewood Elementary (Austin, Travis County) in October 2026** and **Patricia Welder and Hampton C. Robinson Jr. House** and **Cindy Walker House** in **July 2026**. See https://thc.texas.gov/preserve/designate-historic-properties/national-register-historic-places . The watcher now interprets visible month headings rather than markup-sensitive raw text matching.
+
+## Regional guide image delivery repair — December 17, 2026
+
+Actual desktop/mobile browser acceptance for the regional guide cohort found
+intermittent hotlink decode failures. These three assets retain the **exact
+same photographed subjects**, not replacement photos. The three specific
+local derivatives have linked source/creator credits and, where applicable,
+license links on destination heroes and visible listing cards. No field
+photography or present-day conditions are implied by the images.
+
+| Exact source, independently rechecked | Creator and reuse terms | Local asset and transformation |
+| --- | --- | --- |
+| [Statue on the Battlefield of Coleto.jpg](https://commons.wikimedia.org/wiki/File:Statue_on_the_Battlefield_of_Coleto.jpg), obelisk at Fannin Battleground. Wikimedia VRT authorization ticket #2008061010098048. | Ernest Mettendorf, worldwide public-domain dedication; unconditional reuse where dedication is restricted. | `/images/explore/historic-sites/fannin-battleground-obelisk.webp`, 960 × 1280 WebP encoding of the source's exact 960 × 1280 rendition (188,374 bytes, down from 279,355). |
+| [Dallas Holocaust & Human Rights Museum Photo.png](https://commons.wikimedia.org/wiki/File:Dallas_Holocaust_%26_Human_Rights_Museum_Photo.png), February 5, 2020, exact museum exterior. | MacTheWikiman; [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Existing derivative remains under CC BY-SA 4.0. | Reuse the already pinned and verified `/images/editorial/optimized/dallas-holocaust-human-rights-museum-1200.webp`, 1280 × 853, 141,376 bytes (original 3.29 MB PNG); no new image. |
+| [Goliad courthouse.jpg](https://commons.wikimedia.org/wiki/File:Goliad_courthouse.jpg), August 2, 2008, Goliad County Courthouse. | © 2008 Larry D. Moore; [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), source and license linked. | `/images/explore/small-towns/goliad-courthouse-2008.webp`, 960 × 895 WebP encoding of the exact source rendition (216,888 bytes, down from 278,299). |
+
+The Fannin and Goliad exact thumbnail URLs supplied by their Commons file
+pages returned HTTP 200 and actual JPEG bytes before conversion; the Fannin
+rate-limited original was not requested again. Checksums:
+
+- Fannin source rendition SHA-256 `522fef15b7a5dbc0aed7d53e9b9a901fda2a1aa64e2c6eb968e5f5bbfb14c42d`; local WebP `e76a5f8ac807e51535b83cf68721acb3323ccaa25e775c174763a4ba5b4e272c`.
+- Goliad source rendition SHA-256 `9c79d99f7a0cac598588806341e38fe3c4cfa0fb0675976e2228e56ad82772c6`; local WebP `8ca739cf240b52f91ef642d202a43bca765addc6bcab73a964df2db007f842db`.
+- Existing Dallas local WebP SHA-256 `521ca3531eae8f5cd6b7858c37d505379035c1d04b2a79c2d8894ac85f0915a2`; the repository's `pinned-remote-image-variants.ts` already maps this exact Commons file to that local asset.
+
+Retest the rendered image and credit on each affected regional guide at
+mobile and desktop sizes after the integrated Worker is deployed. A successful
+image decode does not constitute a new editorial certification or recheck of
+visitor facts.
