@@ -68,6 +68,9 @@ test('server-side scoreboard overlay refuses opponent/date mismatch and contradi
 
 
 test('November 24 postseason catch-up covers omitted fixtures without publishing future finals',()=>{
+ const cutoff='2026-11-24';
+ const datedRows=rows.filter(row=>row.date<=cutoff&&(row.playedDate??row.date)<=cutoff&&row.verifiedAt<=cutoff);
+ const historicalByFixture=new Map(datedRows.map(row=>[row.slug+'|'+row.date,row]));
  const expected=[['allen',12,0,7,0],['austin-westlake',11,1,6,0],['angleton',11,1,7,1],['amarillo',11,1,7,0],['belton',8,4,4,1]];
  const authored=readFileSync(join(ROOT,'src/data/high-school-football/program-editorial.ts'),'utf8');
  const dates={Jan:'01',Feb:'02',Mar:'03',Apr:'04',May:'05',Jun:'06',Jul:'07',Aug:'08',Sep:'09',Sept:'09',Oct:'10',Nov:'11',Dec:'12'};
@@ -78,11 +81,21 @@ test('November 24 postseason catch-up covers omitted fixtures without publishing
   assert.ok(start>=0&&end>start,slug);
   const team=JSON.parse(authored.slice(start+key.length,end));
   let wins=0,losses=0,districtWins=0,districtLosses=0;
-  for(const g of team.season.games){const r=byFixture.get(slug+'|'+iso(g.date));const result=r?(r.pointsFor>r.pointsAgainst?'W':'L'):g.result?.[0];if(iso(g.date)>'2026-11-24'){assert.equal(result,undefined,slug+' future score');continue;}assert.ok(result==='W'||result==='L',slug+' '+g.date);if(result==='W'){wins++;if(g.district)districtWins++;}else{losses++;if(g.district)districtLosses++;}}
+  for(const g of team.season.games){const r=historicalByFixture.get(slug+'|'+iso(g.date));const result=r?(r.pointsFor>r.pointsAgainst?'W':'L'):g.result?.[0];if(iso(g.date)>cutoff){assert.equal(result,undefined,slug+' future score');continue;}assert.ok(result==='W'||result==='L',slug+' '+g.date);if(result==='W'){wins++;if(g.district)districtWins++;}else{losses++;if(g.district)districtLosses++;}}
   assert.deepEqual([wins,losses,districtWins,districtLosses],[w,l,dw,dl],slug);
  }
- const state=inventory({today:'2026-11-24'});
+ const state=inventory({today:cutoff,read:p=>p.endsWith('/football-manually-verified-finals-2026.snapshot.json')?JSON.stringify({...reviewed,verifiedFinals:datedRows}):readFileSync(p,'utf8')});
  for(const [slug] of expected)assert.ok(!state.pages.find(p=>p.page.endsWith('/'+slug))?.overdue.length,slug);
+});
+
+test('Allen–Odessa Permian remains overdue until its independently reviewed final enters the dated ledger',()=>{
+ const fixture=byFixture.get('allen|2026-11-27');
+ assert.deepEqual([fixture.pointsFor,fixture.pointsAgainst,fixture.verifiedAt],[59,21,'2026-12-19']);
+ assert.equal(new URL(fixture.primarySourceUrl).hostname,'www.uiltexas.org');
+ assert.equal(new URL(fixture.secondarySourceUrl).hostname,'www.allenisd.org');
+ const overdue=(today)=>inventory({today,read:p=>p.endsWith('/football-manually-verified-finals-2026.snapshot.json')?JSON.stringify({...reviewed,verifiedFinals:rows.filter(row=>row.date<=today&&(row.playedDate??row.date)<=today&&row.verifiedAt<=today)}):readFileSync(p,'utf8')}).pages.some(p=>p.slug==='allen'&&p.overdue.some(g=>g.date==='2026-11-27'));
+ assert.equal(overdue('2026-11-28'),true,'played fixture remains overdue before editorial verification');
+ assert.equal(overdue('2026-12-19'),false,'official reviewed final clears the overdue fixture');
 });
 
 test('November 21 source-verified corrections preserve team-side orientation',()=>{

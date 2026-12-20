@@ -1,0 +1,126 @@
+{
+  "publicationState": "HELD_BRANCH_ONLY",
+  "cohort": "EXACT_FIFTH_FIVE",
+  "googleManifestBlob": "23b64dbdc2787f597a9a8bf3d0a15354f66081a7",
+  "records": [
+    {
+      "slug": "mathis",
+      "campusId": "482940003312",
+      "county": "San Patricio County",
+      "fips": "48409",
+      "federalAddress": "1615 E SAN PATRICIO AVE",
+      "primaryCountySource": "https://services1.arcgis.com/Ua5sjt3LWTPigjyD/ArcGIS/rest/services/Public_School_Locations_Current/FeatureServer/0/query?where=NCESSCH%3D%27482940003312%27&outFields=*&outSR=4326&f=json",
+      "watchCandidate": "https://www.mathisisd.org/departments-programs/athletics",
+      "draftWords": 231,
+      "identitySource": "https://mhs.mathisisd.org/facebook-1",
+      "watch": "https://www.mathisisd.org/departments-programs/athletics",
+      "upgradedWords": 254,
+      "googleIndexable": true,
+      "sources": [
+        "https://mhs.mathisisd.org/facebook-1",
+        "https://www.mathisisd.org/departments-programs/athletics",
+        "https://services1.arcgis.com/Ua5sjt3LWTPigjyD/ArcGIS/rest/services/Public_School_Locations_Current/FeatureServer/0/query?where=NCESSCH%3D%27482940003312%27&outFields=*&outSR=4326&f=json",
+        "https://www.uiltexas.org/football/archives/912083505b377dc371d22673781e9d77/P288",
+        "https://www.uiltexas.org/historical-archives/athletics/archives/football/playoff_brackets/03_04/3Afb.pdf",
+        "https://realignment.uiltexas.org/alignments/2026/3AD1FB2026.pdf",
+        "https://www.mathisisd.org/district-information/district-directory",
+        "https://www.mathisisd.org/community"
+      ]
+    },
+    {
+      "slug": "maud",
+      "campusId": "482946003317",
+      "county": "Bowie County",
+      "fips": "48037",
+      "federalAddress": "389 HOUSTON DR",
+      "primaryCountySource": "https://services1.arcgis.com/Ua5sjt3LWTPigjyD/ArcGIS/rest/services/Public_School_Locations_Current/FeatureServer/0/query?where=NCESSCH%3D%27482946003317%27&outFields=*&outSR=4326&f=json",
+      "watchCandidate": "https://www.maudisd.net/47783_3",
+      "draftWords": 219,
+      "identitySource": "https://www.maudisd.net/",
+      "watch": "https://www.maudisd.net/47783_3",
+      "upgradedWords": 259,
+      "googleIndexable": false,
+      "sources": [
+        "https://www.maudisd.net/",
+        "https://www.maudisd.net/47783_3",
+        "https://services1.arcgis.com/Ua5sjt3LWTPigjyD/ArcGIS/rest/services/Public_School_Locations_Current/FeatureServer/0/query?where=NCESSCH%3D%27482946003317%27&outFields=*&outSR=4326&f=json",
+        "https://www.uiltexas.org/historical-archives/athletics/archives/football/playoff_brackets/06_07/1A_bracket/1A_elev_man_div2.html",
+        "https://www.uiltexas.org/historical-archives/athletics/archives/football/playoff_brackets/08_09/pdf/1A_Division2.pdf",
+        "https://realignment.uiltexas.org/alignments/2026/2AD2FB2026.pdf",
+        "https://fan.hudl.com/usa/tx/maud/organization/4277/maud-high-school",
+        "https://www.uiltexas.org/files/alignments/FB2AD2_Rvsd10-19.pdf"
+      ]
+    },
+    {
+      "slug": "may",
+      "campusId": "482952003319",
+      "county": "Brown County",
+      "fips": "48049",
+      "federalAddress": "3400 CR 411 E",
+      "primaryCountySource": "https://services1.arcgis.com/Ua5sjt3LWTPigjyD/ArcGIS/rest/services/Public_School_Locations_Current/FeatureServer/0/query?where=NCESSCH%3D%27482952003319%27&outFields=*&outSR=4326&f=json",
+      "watchCandidate": "https://www.mayisd.com/page/athletics",
+      "draftWords": 219,
+      "identitySource": "https://www.mayisd.com/",
+      "watch": "https://www.mayisd.com/page/athletics",
+      "upgradedWords": 253,
+      "googleIndexable": true,
+      "sources": [
+        "https://www.mayisd.com/",
+        "https://www.mayisd.com/page/athletics",
+        "https://services1.arcgis.com/Ua5sjt3LWTPigjyD/ArcGIS/rest/services/Public_School_Locations_Current/FeatureServer/0/query?where=NCESSCH%3D%27482952003319%27&outFields=*&outSR=4326&f=json",
+        "https://www.uiltexas.org/football/archives/P46",
+        "https://realignment.uiltexas.org/alignments/2026/1AD1FB2026.pdf",
+        "https://www.uiltexas.org/football/all-time-appearances",
+        "https://www.mayisd.com/article/2554271"
+      ]
+    },
+    {
+      "slug": "maypearl",
+      "campusId": "482958003323",
+      "county": "Ellis County",
+      "fips": "48139",
+      "federalAddress": "600 PHILLIPS ST",
+      "primaryCountySource": "https://services1.arcgis.com/Ua5sjt3LWTPigjyD/ArcGIS/rest/services/Public_School_Locations_Current/FeatureServer/0/query?where=NCESSCH%3D%27482958003323%27&outFields=*&outSR=4326&f=json",
+      "watchCandidate": "https://www.maypearlisd.org/departments-services/athletics",
+      "draftWords": 218,
+      "identitySource": "https://www.maypearlisd.org/about-our-district",
+      "watch": "https://www.maypearlisd.org/departments-services/athletics",
+      "upgradedWords": 254,
+      "googleIndexable": false,
+      "sources": [
+        "https://www.maypearlisd.org/about-our-district",
+        "https://www.maypearlisd.org/departments-services/athletics",
+        "https://services1.arcgis.com/Ua5sjt3LWTPigjyD/ArcGIS/rest/services/Public_School_Locations_Current/FeatureServer/0/query?where=NCESSCH%3D%27482958003323%27&outFields=*&outSR=4326&f=json",
+        "https://realignment.uiltexas.org/alignments/2024/3AD1FBMAP.pdf",
+        "https://get.nfhsnetwork.com/events/uil/gamc5f3dc799f",
+        "https://realignment.uiltexas.org/alignments/2026/3AD2FB2026.pdf",
+        "https://mhs.maypearlisd.org/calendar",
+        "https://www.uiltexas.org/files/alignments/3AD2FB_Rvsd3-31.pdf"
+      ]
+    },
+    {
+      "slug": "mcallen",
+      "campusId": "482967003339",
+      "county": "Hidalgo County",
+      "fips": "48215",
+      "federalAddress": "2021 LA VISTA AVE",
+      "primaryCountySource": "https://services1.arcgis.com/Ua5sjt3LWTPigjyD/ArcGIS/rest/services/Public_School_Locations_Current/FeatureServer/0/query?where=NCESSCH%3D%27482967003339%27&outFields=*&outSR=4326&f=json",
+      "watchCandidate": "https://mchi.mcallenisd.org/o/mchi/page/football/",
+      "draftWords": 220,
+      "identitySource": "https://mchi.mcallenisd.org/o/mchi/page/contact",
+      "watch": "https://mchi.mcallenisd.org/o/mchi/page/football/",
+      "upgradedWords": 256,
+      "googleIndexable": true,
+      "sources": [
+        "https://mchi.mcallenisd.org/o/mchi/page/contact",
+        "https://mchi.mcallenisd.org/o/mchi/page/football/",
+        "https://services1.arcgis.com/Ua5sjt3LWTPigjyD/ArcGIS/rest/services/Public_School_Locations_Current/FeatureServer/0/query?where=NCESSCH%3D%27482967003339%27&outFields=*&outSR=4326&f=json",
+        "https://www.mcallenisd.org/o/mcallenisd/article/1222423",
+        "https://realignment.uiltexas.org/alignments/2024/5AD1FB2024.pdf",
+        "https://realignment.uiltexas.org/alignments/2026/5AD1FB2026.pdf",
+        "https://mchi.mcallenisd.org/page/athletics/",
+        "https://www.mcallenisd.org/page/athletics"
+      ]
+    }
+  ]
+}

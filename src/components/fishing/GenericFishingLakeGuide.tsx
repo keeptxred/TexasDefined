@@ -1,3 +1,4 @@
+import { LakeFishEvidenceLinks } from "@/components/fishing/LakeFishEvidenceLinks";
 import { FishingPhoto } from "@/components/fishing/FishingPhoto";
 import { FishingMerchSpotlight } from "@/components/fishing/FishingMerchSpotlight";
 import { Container } from "@/components/layout/Container";
@@ -89,6 +90,8 @@ export function GenericFishingLakeGuide({
           </article>; })}
         </div> : <p className="mt-7 max-w-3xl text-sm leading-7 text-muted-foreground">No verified lake-to-species relationship is published for this water yet. TexasDefined does not infer fish presence from nearby lakes.</p>}
       </section>
+
+      <LakeFishEvidenceLinks lakeSlug={lake.slug} />
 
       {(access.length || guides.length || businesses.length) ? <section className="border-y border-border py-12">
         <p className="eyebrow text-primary">Local planning</p>

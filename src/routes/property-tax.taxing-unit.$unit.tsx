@@ -14,7 +14,7 @@ import { absoluteUrl, buildMeta, canonicalLink, jsonLd } from '@/lib/seo';
 
 export const Route = createFileRoute('/property-tax/taxing-unit/$unit')({
   loader: async ({ params }) => {
-    const { history, peers, isdEvidence, cohortEvidence } = await getTaxingUnitRateHistory({ data: { slug: params.unit.trim().toLowerCase() } });
+    const { history, peers, peerUnavailable, isdEvidence, cohortEvidence } = await getTaxingUnitRateHistory({ data: { slug: params.unit.trim().toLowerCase() } });
     if (!history.length) throw notFound();
     const latest = history.at(-1)!;
     // This single audited district requires source-specific metadata. Keep the
@@ -22,7 +22,7 @@ export const Route = createFileRoute('/property-tax/taxing-unit/$unit')({
     const westWhartonHospitalDistrict = latest.slug === 'west-wharton-county-hospital-district'
       ? (await import('@/data/property/west-wharton-hospital-district')).westWhartonHospitalDistrict
       : null;
-    return { history, latest, peers, isdEvidence, westWhartonHospitalDistrict, cohortEvidence };
+    return { history, latest, peers, peerUnavailable, isdEvidence, westWhartonHospitalDistrict, cohortEvidence };
   },
   head: ({ loaderData }) => {
     if (!loaderData) return {};
@@ -108,6 +108,10 @@ export const Route = createFileRoute('/property-tax/taxing-unit/$unit')({
     };
   },
   component: Page,
+  errorComponent: () => <main className="mx-auto max-w-3xl px-4 py-12">
+    <h1 className="text-2xl font-semibold">Property tax rates temporarily unavailable</h1>
+    <p>We couldn’t load the verified rate history. Try again shortly or consult the <a className="underline" href="https://comptroller.texas.gov/taxes/property-tax/rates/">Texas Comptroller’s official property tax rate workbooks</a>.</p>
+  </main>,
 });
 
 function Page() {

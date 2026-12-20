@@ -25,7 +25,7 @@ export const Route = createFileRoute("/explore/casinos/$slug")({
       ? "Naskila Casino Leggett TX: Address, Hours & What's Open"
       : guide.title;
     const seoDescription = guide.slug === "naskila-leggett"
-      ? "Naskila Casino Leggett is open 24/7 at 10314 US 59 N near Livingston. Find the temporary casino, 300+ electronic bingo machines and dining—not the future resort."
+      ? "Naskila Casino Leggett is open 24/7 at 10314 US 59 N near Livingston. The temporary casino has 300+ electronic bingo machines and dining."
       : guide.dek;
     return {
       meta: buildMeta(texasDefinedBrand, {

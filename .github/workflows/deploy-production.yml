@@ -21,7 +21,9 @@ jobs:
       group: texasdefined-production
       cancel-in-progress: false
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    # Run 50356919682 exceeded the old aggregate cap before writing the verified Worker ledger.
+    # Keep per-step checks and production serialization unchanged.
+    timeout-minutes: 35
     environment: texasdefined-publication
     env:
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

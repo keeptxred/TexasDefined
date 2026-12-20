@@ -42,6 +42,7 @@ jobs:
           node --check scripts/ci/check-fishing-species-tpwd-sources.mjs
           node --check scripts/ci/validate-fishing-thirteen-authority.mjs
           node --check scripts/ci/check-fishing-13-source-state.mjs
+          node --test scripts/ci/read-official-tpwd-curl.test.mjs
           node --check scripts/ci/verify-fishing-thirteen-production.mjs
           node --check scripts/ci/verify-fishing-thirteen-mobile.mjs
       - name: Validate the thirteen fishing authority pages
@@ -89,6 +90,9 @@ jobs:
         if: ${{ steps.source_scope.outputs.review == 'true' }}
         name: Check 22 species identities and supplemental TPWD evidence without changing source dates
         run: node scripts/ci/check-fishing-species-tpwd-sources.mjs
+      - name: Diagnose official TPWD connection without changing source results
+        if: ${{ failure() && (steps.tpwd.conclusion == 'failure' || steps.tpwd_species.conclusion == 'failure') }}
+        run: node scripts/ci/diagnose-tpwd-public-connectivity.mjs
       - name: Open deduplicated official source investigation issue
         if: ${{ failure() && (steps.tpwd.conclusion == 'failure' || steps.tpwd_species.conclusion == 'failure') }}
         env:
