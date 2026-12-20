@@ -36,3 +36,10 @@ test('missing Salt Palace reference and missing publication-specific date fail',
   assert.throws(() => verifyVanZandtCountyHtml(fixture().replace('grandsalinesaltpalace.com/', 'example.invalid/')), /grandsalinesaltpalace/);
   assert.throws(() => verifyVanZandtCountyHtml(fixture().replace('Guide updated October 26, 2026', 'Guide updated without date')), /Guide updated/);
 });
+
+test('React SSR citation labels preserve their colon across comment boundaries', () => {
+ const html=fixture().replace('Historical background:', 'Historical background<!-- -->:');
+ assert.deepEqual(verifyVanZandtCountyHtml(html), {'County registry checked':'2026-08-04','Guide updated':'2026-10-26'});
+ assert.throws(() => verifyVanZandtCountyHtml(html.replace('Historical background<!-- -->:', 'Historical background')), /Historical background/);
+ assert.throws(() => verifyVanZandtCountyHtml(html.replace('Historical background<!-- -->:', 'Other citations<!-- -->:')), /Historical background/);
+});
