@@ -33,3 +33,16 @@ test('county and destination guides connect back to Bryan; no invented future pa
   assert.match(record[0].officialEventUrl,/eventeny\.com\/events\/january-first-friday/);
   assert.match(read('src/data/events/texas-event-records.server.ts'), /getVerifiedBryanFirstFridayEvents2027\(\)/);
 });
+
+test('Bryan current operator editions are distinct calendar records and the past holiday rows expire by Texas date', () => {
+  const source=read('src/data/events/bryan-first-friday-2027.server.ts');
+  const records=JSON.parse(source.match(/operatorRecords: TexasEventRecord\[\] = (\[[\s\S]*?\]);/)[1]);
+  assert.equal(records.length,5);assert.equal(new Set(records.map(r=>r.id)).size,5);
+  assert.deepEqual(records.map(r=>[r.startDate,r.startTime,r.endDate??null,r.endTime]),[['2026-12-31','7:00 PM','2027-01-01','12:30 AM'],['2027-01-10','1:00 PM',null,'2:30 PM'],['2027-01-15','4:30 PM',null,'6:30 PM'],['2027-01-17','1:00 PM',null,'2:30 PM'],['2027-01-10','3:00 PM',null,'6:00 PM']]);
+  for(const event of records){assert.equal(event.countySlug,'brazos');assert.equal(event.status,'scheduled');assert.match(event.guidePath,/^\/events\?location=county%3Abrazos&start=/);assert.ok(!event.image&&!event.ticketing);}
+  assert.match(records[0].officialEventUrl,/eventbrite\.com\/e\/tie-ing-up-the-year/);assert.match(records[1].officialEventUrl,/messinahof\.com\/events\/john-15-pruning-experience/);assert.match(records[4].officialEventUrl,/thekimbell\.com\/calendar-1\/hometown-sessions/);
+  assert.match(read('src/data/events/texas-event-records.server.ts'),/getVerifiedBryanOperatorCalendarEvents\(\)/);
+  const christmas=read('src/data/events/christmas-community-2026.server.ts');
+  const magic=christmas.split('"slug": "bryan-2026-holiday-magic-sue-haswell"')[1].split('\n  },')[0];assert.match(magic,/"startDate": "2026-12-08"/);assert.match(magic,/www\.bryantx\.gov\/special-events\/holiday-magic/);assert.doesNotMatch(magic,/"startDate": "2026-12-03"/);
+  assert.match(christmas,/\(occurrence.endDate \?\? occurrence.startDate\) >= today/);
+});
