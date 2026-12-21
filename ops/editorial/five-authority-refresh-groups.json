@@ -69,7 +69,9 @@
       "requiredLiveMarkers": [
         "Pick the outing before you pack for the dog",
         "Texas DSHS",
-        "CDC harmful-algae"
+        "CDC harmful-algae",
+        "30 days after the first rabies vaccination",
+        "Texas state parks separately require proof of current rabies vaccination"
       ],
       "officialSources": [
         {
@@ -130,7 +132,8 @@
             "Pet Entry Requirements"
           ],
           "watchFacts": [
-            "12 weeks of age or older"
+            "12 weeks of age or older",
+            "30 days must have lapsed since the initial vaccination"
           ]
         },
         {

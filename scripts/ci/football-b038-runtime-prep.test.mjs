@@ -1,3 +1,4 @@
+import {batch039PreAssignmentView} from './football-b039-intake.mjs';
 import {batch038PreAssignmentView} from './football-b038-intake.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -11,7 +12,7 @@ import { BATCH038_AUTHORITY_FOURTH_FIVE } from '../../src/data/high-school-footb
 import { BATCH038_AUTHORITY_FIFTH_FIVE } from '../../src/data/high-school-football/batch038-authority-fifth-five.ts';
 import { BATCH038_RUNTIME, BATCH038_COUNTY_EDGES, BATCH038_NEW_VERIFIED_IDENTITY_CANDIDATES, BATCH038_PRESERVED_IDENTITIES, getBatch038FootballEditorial } from '../../src/data/high-school-football/batch038-runtime-prep.ts';
 const source = { ...BATCH038_AUTHORITY_FIRST_FIVE, ...BATCH038_AUTHORITY_SECOND_FIVE, ...BATCH038_AUTHORITY_THIRD_FIVE, ...BATCH038_AUTHORITY_FOURTH_FIVE, ...BATCH038_AUTHORITY_FIFTH_FIVE };
-const registry = batch038PreAssignmentView(JSON.parse(readFileSync(new URL('../../docs/football-authority/REGISTRY.json', import.meta.url), 'utf8')));
+const registry = batch038PreAssignmentView(batch039PreAssignmentView(JSON.parse(readFileSync(new URL('../../docs/football-authority/REGISTRY.json', import.meta.url), 'utf8'))));
 const identityCode = readFileSync(new URL('../../src/data/high-school-football/school-identities.ts', import.meta.url), 'utf8');
 const slugs = BATCH038_SOURCE_ROSTER.map(r=>r.slug);
 test('exact 25 unique source roster and unreviewed registry membership', () => {

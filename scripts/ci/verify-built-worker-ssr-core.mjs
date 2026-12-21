@@ -1,6 +1,6 @@
 import { appendFileSync, mkdirSync, writeFileSync, readFileSync } from 'node:fs';
 import { spawn } from 'node:child_process';
-import {currentStagedSchoolSlug} from './football-google-eligibility-policy.mjs';
+import {currentStagedSchoolSlug,expectedBingFootballLocations,assertBingFootballLocations} from './football-google-eligibility-policy.mjs';
 import path from 'node:path';
 
 const host = process.env.BUILT_WORKER_SMOKE_HOST || '127.0.0.1';
@@ -523,33 +523,10 @@ async function checkRenderRoute(group, attemptToken, timeoutMs = requestTimeoutM
       if (group.path === '/sitemap-bing-football.xml') {
         const policy = JSON.parse(readFileSync('src/data/high-school-football/google-index-eligibility.generated.json', 'utf8'));
         const registry = JSON.parse(readFileSync('docs/football-authority/REGISTRY.json', 'utf8'));
-        const heldRows = registry.schoolRecords.filter((row) => row.slug === 'mesquite-ptaa');
-        if (heldRows.length !== 1 || heldRows[0].status !== 'NOT_REVIEWED' || policy.teamIndexableSlugs.includes('mesquite-ptaa')) {
-          return 'Bing football exact Mesquite PTAA hold is missing, duplicated, or incorrectly index eligible';
-        }
-        const expected = 1292 - policy.teamIndexableSlugs.length + 192 - policy.districtIndexableSlugs.length - heldRows.length;
-        const entries = [...body.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
-        if (entries.length !== expected || new Set(entries).size !== entries.length) {
-          return `Bing football sitemap count/uniqueness mismatch: ${entries.length} vs expected ${expected}`;
-        }
-        if (!entries.every((value) => /^https:\/\/texasdefined\.com\/texas-high-school-football-(?:teams|districts)\/[a-z0-9-]+$/.test(value))) {
-          return 'Bing football supplemental feed contains a noncanonical or non-football URL';
-        }
-        if (entries.includes(heldMesquitePtaaUrl)) return 'Bing football feed mistakenly advertises held Mesquite PTAA';
-        const stagedTeams = registry.schoolRecords
-          .filter((row) => row.slug !== 'mesquite-ptaa' && !policy.teamIndexableSlugs.includes(row.slug))
-          .map((row) => 'https://texasdefined.com/texas-high-school-football-teams/' + row.slug);
-        const districtSlugs = new Set(registry.schoolRecords.filter((row) => row.association === 'UIL').map((row) =>
-          [row.classification.toLowerCase(), row.division === 1 ? 'division-i' : row.division === 2 ? 'division-ii' : null,
-            'district', String(row.district)].filter(Boolean).join('-')));
-        if (registry.schoolRecords.length !== 1292 || districtSlugs.size !== 192) {
-          return 'Bing football exact source registry counts are invalid';
-        }
-        const stagedDistricts = [...districtSlugs].filter((slug) => !policy.districtIndexableSlugs.includes(slug))
-          .map((slug) => 'https://texasdefined.com/texas-high-school-football-districts/' + slug);
-        const expectedLocations = [...stagedTeams, ...stagedDistricts].sort();
-        if (expectedLocations.length !== expected || JSON.stringify([...entries].sort()) !== JSON.stringify(expectedLocations)) {
-          return 'Bing football precomputed XML differs from the exact staged eligibility cohort';
+        try {
+          assertBingFootballLocations(body,expectedBingFootballLocations(registry,policy));
+        } catch (error) {
+          return String(error.message || error);
         }
       }
       if (group.path === heldMesquitePtaaPath) {

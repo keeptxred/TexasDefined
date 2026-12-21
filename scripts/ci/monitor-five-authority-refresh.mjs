@@ -23,13 +23,83 @@ const rows = [];
 // or permitted tailgate footprint. A generic HTTP 200 must never override them.
 const requiredMaterialWatch = {
   "/hunting": ["TPWD APH access", "TPWD regular daily hunt"],
-  "/dogs": ["TPWD pets in state parks", "CDC pet heat precautions"],
+  "/dogs": ["TPWD pets in state parks", "CDC pet heat precautions", "Texas DSHS pet entry"],
   "/sports": ["RODEOHOUSTON events", "COTA upcoming events"],
   "/sports/friday-night-lights": ["UIL 2026 schedule", "UIL division qualification", "UIL championship schedule"],
   "/texas-tailgating-guide": ["AT&T Stadium parking"],
 };
+function assertDogEntryContract(content, group) {
+  const resident = "dogs and cats must receive rabies vaccination by four months of age";
+  const entry = "Entering Texas is a separate rule: dogs and cats 12 weeks or older need current rabies vaccination";
+  const initial = "30 days after the first rabies vaccination";
+  const park = "Texas state parks separately require proof of current rabies vaccination";
+  for (const claim of [resident, entry, initial, park]) {
+    assert.ok(content.includes(claim), "/dogs: missing distinct rabies rule: " + claim);
+  }
+  const source = group.officialSources.find(item => item.name === "Texas DSHS pet entry");
+  assert.equal(source?.url, "https://www.dshs.texas.gov/disease-surveillance-epidemiology-section/zoonosis-control/pets/entry");
+  assert.ok(content.includes('href="' + source.url + '"'), "/dogs: missing reader-visible DSHS entry link");
+  for (const marker of [initial, park]) assert.ok(group.requiredLiveMarkers.includes(marker), "/dogs: missing live rule guard");
+  for (const fact of ["12 weeks of age or older", "30 days must have lapsed since the initial vaccination"]) {
+    assert.ok(source.watchFacts?.includes(fact), "/dogs: missing material entry source watch: " + fact);
+  }
+}
+function assertBigBendDogContext(dogs, destination, parkSource) {
+  const parkRow = dogs.match(/<tr><th[^>]*>Big Bend Ranch State Park trail<\/th>[\s\S]*?<\/tr>/g) ?? [];
+  assert.equal(parkRow.length, 1, "/dogs: duplicate/missing Big Bend Ranch context");
+  const parkLink = '<Link to="/destination/big-bend-ranch-state-park" className="text-primary underline">Plan your Big Bend Ranch visit</Link>';
+  const policy = 'href="https://tpwd.texas.gov/state-parks/big-bend-ranch/dog-policies/"';
+  assert.equal(parkRow[0].split(parkLink).length, 2, "/dogs: contextual park link missing or duplicated");
+  assert.equal(dogs.split('to="/destination/big-bend-ranch-state-park"').length, 2, "/dogs: duplicate park target");
+  assert.ok(parkRow[0].includes(policy), "/dogs: official policy link missing from same row");
+  const guard = 'destination.slug === "big-bend-ranch-state-park" && paragraph.includes("Dogs are permitted on only certain park trails;")';
+  const fragment = destination.match(/\{destination\.slug === "big-bend-ranch-state-park" && paragraph\.includes\("Dogs are permitted on only certain park trails;"\) && <>[\s\S]*?<\/>\}/g) ?? [];
+  assert.equal(fragment.length, 1, "park: targeted pet paragraph guard must appear once");
+  assert.ok(fragment[0].includes(policy) && fragment[0].includes('href="/dogs"') && fragment[0].includes("Plan your dog’s heat, rabies and trail safety before this visit"), "park: contextual reciprocal and direct source missing");
+  assert.equal(fragment[0].split('href="/dogs"').length, 2, "park: duplicate contextual dogs link");
+  assert.ok(destination.includes('destination.bodyReferences ? paragraph : <AutoEntityLinks text={paragraph} entities={graph} maxLinks={spend(4)} policy={destinationPolicy} />'), "park: preserve governed automatic entity links");
+  const park = parkSource.split('"big-bend-ranch-state-park":')[1]?.split('"franklin-mountains-state-park":')[0];
+  assert.ok(park && park.split("Dogs are permitted on only certain park trails;").length === 2, "park: pinned pet paragraph missing/duplicated in governing source");
+  return guard;
+}
 for (const group of config.groups) {
   const content = await readFile(tasks[group.path], "utf8");
+  if (group.path === "/dogs") {
+    assertDogEntryContract(content, group);
+    const [parkDestination, parkSource] = await Promise.all([
+      readFile("src/routes/destination.$slug.tsx", "utf8"),
+      readFile("src/data/destination-curation-batch12.ts", "utf8"),
+    ]);
+    assertBigBendDogContext(content, parkDestination, parkSource);
+    const contextualParkLink = '<Link to="/destination/big-bend-ranch-state-park" className="text-primary underline">Plan your Big Bend Ranch visit</Link>';
+    const actualParkAnchor = '<a href="/dogs" className="text-primary underline underline-offset-4">Plan your dog’s heat, rabies and trail safety before this visit</a>';
+    const guard = 'destination.slug === "big-bend-ranch-state-park" && paragraph.includes("Dogs are permitted on only certain park trails;")';
+    for (const [dogText, parkText, dataText] of [
+      [content.replace(contextualParkLink, "") + contextualParkLink, parkDestination, parkSource],
+      [content.replace(contextualParkLink, contextualParkLink + contextualParkLink), parkDestination, parkSource],
+      [content, parkDestination.replace(actualParkAnchor, "") + actualParkAnchor, parkSource],
+      [content, parkDestination.replace(actualParkAnchor, actualParkAnchor + actualParkAnchor), parkSource],
+      [content, parkDestination.replace(guard, 'destination.slug === "other-park"'), parkSource],
+      [content, parkDestination.replace(guard, 'destination.slug === "big-bend-ranch-state-park"'), parkSource],
+      [content, parkDestination, parkSource.replace("Dogs are permitted on only certain park trails;", "Check rules;")],
+      [content, parkDestination.replace('href="https://tpwd.texas.gov/state-parks/big-bend-ranch/dog-policies/"', 'href="https://example.com"'), parkSource],
+      [content, parkDestination.replace('destination.bodyReferences ? paragraph : <AutoEntityLinks text={paragraph} entities={graph} maxLinks={spend(4)} policy={destinationPolicy} />', 'paragraph'), parkSource]
+    ]) assert.throws(() => assertBigBendDogContext(dogText, parkText, dataText), "/dogs: missing or overbroad reciprocal context must fail");
+    for (const [before, after] of [
+      ["by four months of age", "by 12 weeks of age"],
+      ["12 weeks or older", "four months or older"],
+      ["30 days after the first rabies vaccination", "one day after the first rabies vaccination"],
+      ["Texas state parks separately require proof of current rabies vaccination", "Texas state parks do not require vaccination proof"],
+      ['href="https://www.dshs.texas.gov/disease-surveillance-epidemiology-section/zoonosis-control/pets/entry"', 'href="https://example.com"']
+    ]) {
+      assert.ok(content.includes(before), "/dogs: incomplete negative-test fixture");
+      assert.throws(() => assertDogEntryContract(content.replace(before, after), group), "/dogs: rejected rule mutation required");
+    }
+    const missingWatch = JSON.parse(JSON.stringify(group));
+    const entrySource = missingWatch.officialSources.find(item => item.name === "Texas DSHS pet entry");
+    entrySource.watchFacts = entrySource.watchFacts.filter(fact => !fact.startsWith("30 days"));
+    assert.throws(() => assertDogEntryContract(content, missingWatch), "/dogs: missing 30-day watcher must fail");
+  }
   assert.ok(group.id && group.maxReviewAgeDays >= 1 && group.maxReviewAgeDays <= 90);
   assert.ok(Array.isArray(group.runUtcWeekdays) && group.runUtcWeekdays.length > 0);
   assert.ok(Array.isArray(group.officialSources) && group.officialSources.length > 0);
@@ -146,6 +216,7 @@ if (process.argv.includes("--production")) {
         (age === null || Number(age) === 0), "Cached HTML: " + status + ", Age " + age);
       for (const marker of group.requiredLiveMarkers)
         assert.ok(html.includes(marker), "Published hub missing current editorial marker " + marker);
+      if (group.path === "/dogs") assert.ok(html.includes('href="/destination/big-bend-ranch-state-park"') && html.includes("Plan your Big Bend Ranch visit"), "Published Dogs hub missing contextual Big Bend Ranch route");
       console.log("REFRESH_LIVE_PASS " + group.path + " cache=" + status +
         " age=" + (age ?? "none") + " ray=" + (response.headers.get("cf-ray") || "unreported"));
       if (group.path === "/sports" && group.currentEditorialArticle) {

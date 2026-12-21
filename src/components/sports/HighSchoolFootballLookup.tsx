@@ -1,3 +1,4 @@
+import { getB039ListedActivityNote } from '@/data/high-school-football/b039-held-football-status';
 import { type FormEvent, useCallback, useEffect, useMemo, useState } from 'react';
 
 type FootballProgram = {
@@ -236,6 +237,7 @@ export function HighSchoolFootballLookup({
                 <p className="text-xs font-semibold uppercase tracking-[0.12em] text-primary">{alignmentLabel(program)}</p>
               </div>
               <h4 className="mt-2 font-display text-2xl leading-tight">{program.schoolName}</h4>
+              {getB039ListedActivityNote(program.profilePath) && <p className="mt-2 text-xs text-muted-foreground">{getB039ListedActivityNote(program.profilePath)}</p>}
               {program.districtName && (program.isdProfilePath
                 ? <a href={program.isdProfilePath} className="mt-2 inline-block text-sm font-medium text-primary underline underline-offset-4">{program.districtName} football programs →</a>
                 : <p className="mt-2 text-sm font-medium">{program.districtName}</p>)}
@@ -321,7 +323,7 @@ function ProgramComparison({ programs, onClear }: { programs: FootballProgram[];
         <thead>
           <tr className="border-b border-border">
             <th className="p-3 text-xs uppercase tracking-[0.1em] text-muted-foreground">Measure</th>
-            {programs.map((program) => <th key={programKey(program)} className="p-3 font-display text-lg">{program.schoolName}</th>)}
+            {programs.map((program) => <th key={programKey(program)} className="p-3 font-display text-lg">{program.schoolName}{getB039ListedActivityNote(program.profilePath) && <span className="block mt-1 font-sans text-xs text-muted-foreground">{getB039ListedActivityNote(program.profilePath)}</span>}</th>)}
           </tr>
         </thead>
         <tbody>

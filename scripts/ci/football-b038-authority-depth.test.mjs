@@ -1,3 +1,4 @@
+import {batch039PreAssignmentView} from './football-b039-intake.mjs';
 import {batch038PreAssignmentView} from './football-b038-intake.mjs';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
@@ -13,7 +14,7 @@ import {BATCH038_AUTHORITY_FIFTH_FIVE} from '../../src/data/high-school-football
 const groups=[BATCH038_AUTHORITY_FIRST_FIVE,BATCH038_AUTHORITY_SECOND_FIVE, BATCH038_AUTHORITY_THIRD_FIVE, BATCH038_AUTHORITY_FOURTH_FIVE, BATCH038_AUTHORITY_FIFTH_FIVE];
 const actual=Object.values(Object.assign({},...groups));
 assert.equal(actual.length,25,'all five reserved slices are required');
-const reg=batch038PreAssignmentView(JSON.parse(fs.readFileSync(new URL('../../docs/football-authority/REGISTRY.json',import.meta.url),'utf8')));
+const reg=batch038PreAssignmentView(batch039PreAssignmentView(JSON.parse(fs.readFileSync(new URL('../../docs/football-authority/REGISTRY.json',import.meta.url),'utf8'))));
 test('B038 exact 25 prior-unreviewed canonicals and physical campus county evidence',()=>{
  assert.equal(roster.length,25);
  assert.equal(new Set(roster.map(r=>r.slug)).size,25);

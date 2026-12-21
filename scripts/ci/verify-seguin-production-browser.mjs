@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { createRequire } from "node:module";
 import { mkdir, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
+import { applyReviewedSeguinRemoteCorrection } from "../../src/data/seguin-remote-editorial-correction.ts";
 
 const publicOrigin = "https://texasdefined.com";
 const directOrigin = "https://texasdefined-site.freddy-coppola.workers.dev";
@@ -42,10 +43,10 @@ const pages = [
     linkText: "Visit Seguin in Guadalupe County",
     context: "Trace Walnut Springs, the town’s renaming for Seguín, and downtown landmarks in today’s county seat.",
     mainRegion: "main",
-    sources: ["https://www.tshaonline.org/handbook/entries/seguin-juan-nepomuceno","https://www.tsl.texas.gov/treasures/giants"],
+    sources: ["https://www.tshaonline.org/handbook/entries/seguin-juan-nepomuceno","https://www.tsl.texas.gov/treasures/giants","https://www.tsl.texas.gov/treasures/giants/seguin/seguin-01","https://www.thealamo.org/sculptures"],
     sourceRegion: "section[aria-labelledby='authority-sources-heading']",
-    facts: ["San Jacinto","Republic","mayor","exile"],
-    exclusions: [],
+    facts: ["San Jacinto","Republic","mayor","exile","left the besieged Alamo on a courier mission","September 1842 invasion of Texas","which Seguín said he did under duress","later fought U.S. forces during the Mexican War"],
+    exclusions: [/helped evacuate the Alamo/i,/There he was compelled to serve in the Mexican military/i],
     imageAlt: "Historic portrait of Juan Seguín in military uniform",
   },
 ];
@@ -92,6 +93,16 @@ function verifyLedger(deploymentRows, status, run, expected) {
   return {worker:payload.worker_version, ledger:String(d.id), ...expected};
 }
 
+function verifyManualPin(expected, release, currentMainSha, env) {
+  assert.equal(env.GITHUB_REF, "refs/heads/main");
+  assert.equal(env.GITHUB_SHA, expected.sha, "manual source must match workflow main SHA");
+  assert.equal(currentMainSha, expected.sha, "manual source no longer current main");
+  assert.ok(uuid.test(env.SEGUIN_EXPECTED_WORKER ?? ""), "manual Worker pin required");
+  assert.ok(intPattern.test(env.SEGUIN_EXPECTED_LEDGER ?? ""), "manual ledger pin required");
+  assert.equal(release.worker, env.SEGUIN_EXPECTED_WORKER, "manual Worker pin mismatch");
+  assert.equal(release.ledger, env.SEGUIN_EXPECTED_LEDGER, "manual ledger pin mismatch");
+}
+
 async function pinRelease() {
   const repo = process.env.GITHUB_REPOSITORY;
   assert.equal(repo, "keeptxred/TexasDefined");
@@ -119,7 +130,12 @@ async function pinRelease() {
   assert.ok(Number.isSafeInteger(matches[0].id)&&matches[0].id>0);
   const statuses = await gh("/deployments/"+matches[0].id+"/statuses?per_page=1");
   assert.equal(statuses.length,1);
-  return verifyLedger(rows,statuses[0],run,expected);
+  const release = verifyLedger(rows,statuses[0],run,expected);
+  if (process.env.GITHUB_EVENT_NAME === "workflow_dispatch") {
+    const mainRef = await gh("/git/ref/heads/main");
+    verifyManualPin(expected, release, mainRef.object?.sha, process.env);
+  }
+  return release;
 }
 
 function validateMeta(info, target) {
@@ -255,6 +271,8 @@ async function runProduction() {
         await save();
       }
     }
+    // Manual recovery is valid only while the exact signed main identity remains current.
+    if (process.env.GITHUB_EVENT_NAME === "workflow_dispatch") assert.deepEqual(await pinRelease(), report.release);
     report.rawClosing=await rawCheck("closing");
     validateCompleteness(report);
   } catch(error) {
@@ -273,6 +291,17 @@ function selfTest() {
   const status={state:"success",environment:"texasdefined-verified-worker",description:binding,environment_url:directOrigin};
   const rel=verifyLedger([d],status,run,ex);
   assert.equal(rel.ledger,"5");
+  const manualEnv = {GITHUB_REF:"refs/heads/main",GITHUB_SHA:ex.sha,SEGUIN_EXPECTED_WORKER:rel.worker,SEGUIN_EXPECTED_LEDGER:rel.ledger};
+  verifyManualPin(ex,rel,ex.sha,manualEnv);
+  for (const bad of [
+    {...manualEnv,GITHUB_REF:"refs/heads/other"},
+    {...manualEnv,GITHUB_SHA:"b".repeat(40)},
+    {...manualEnv,SEGUIN_EXPECTED_WORKER:""},
+    {...manualEnv,SEGUIN_EXPECTED_LEDGER:""},
+    {...manualEnv,SEGUIN_EXPECTED_WORKER:"88a19f7c-076c-4e0b-943a-9a7170b8596f"},
+    {...manualEnv,SEGUIN_EXPECTED_LEDGER:"6"},
+  ]) assert.throws(()=>verifyManualPin(ex,rel,ex.sha,bad));
+  assert.throws(()=>verifyManualPin(ex,rel,"b".repeat(40),manualEnv));
   for(const bad of [{...run,head_sha:"b".repeat(40)},{...run,run_attempt:1},{...run,conclusion:"failure"},{...run,path:".github/workflows/other.yml"}]) assert.throws(()=>verifyLedger([d],status,bad,ex));
   assert.throws(()=>verifyLedger([d,d],status,run,ex));
   assert.throws(()=>verifyLedger([d],{...status,state:"failure"},run,ex));
@@ -293,6 +322,32 @@ function selfTest() {
   validateCompleteness(report);
   assert.throws(()=>validateCompleteness({...report,cases:report.cases.slice(1)}));
   assert.throws(()=>validateCompleteness({...report,rawClosing:o.slice(1)}));
+  const articleSlug="juan-seguin-tejano-texas-revolution";
+  const oldA="He helped evacuate the Alamo, carried messages through Mexican lines and later fought at San Jacinto.";
+  const oldB="There he was compelled to serve in the Mexican military, placing him in the bitter position of fighting against the political community he had previously defended.";
+  const listed=["Handbook of Texas — Juan Nepomuceno Seguín: https://www.tshaonline.org/handbook/entries/seguin-juan-nepomuceno",
+    "Texas State Library and Archives Commission — Giants of Texas History: https://www.tsl.texas.gov/treasures/giants"];
+  const fixture=[{type:"paragraph",text:"Prelude. "+oldA+" Next."},{type:"heading",text:"Exile"},{type:"paragraph",text:oldB+" Later return."},{type:"heading",text:"Sources and further reading"},{type:"list",items:listed}];
+  const corrected=applyReviewedSeguinRemoteCorrection(articleSlug,fixture);
+  assert.equal(corrected.length,3);
+  assert.equal(corrected[0].text,"Prelude. He left the besieged Alamo on a courier mission and later fought at San Jacinto. Next.");
+  assert.match(corrected[2].text,/September 1842 invasion of Texas, which Seguín said he did under duress[.] His company later fought U[.]S[.] forces during the Mexican War[.] Later return[.]/);
+  assert.equal(fixture[0].text,"Prelude. "+oldA+" Next.");
+  assert.deepEqual(applyReviewedSeguinRemoteCorrection(articleSlug,corrected),corrected);
+  assert.equal(applyReviewedSeguinRemoteCorrection("another-history-article",fixture),fixture);
+  const duplicate=[{type:"paragraph",text:oldA+" "+oldA},...fixture.slice(1)];
+  assert.equal(applyReviewedSeguinRemoteCorrection(articleSlug,duplicate)[0].text,duplicate[0].text);
+  const near=[{type:"paragraph",text:oldA.replace("helped","assisted")},...fixture.slice(1)];
+  assert.equal(applyReviewedSeguinRemoteCorrection(articleSlug,near)[0].text,near[0].text);
+  for (const tail of [
+    [{type:"heading",text:"Different heading"},{type:"list",items:listed}],
+    [{type:"heading",text:"Sources and further reading"},{type:"list",items:[...listed,"Extra source"]}],
+    [{type:"heading",text:"Sources and further reading"},{type:"list",items:[listed[0],listed[1].replace("/giants","/other")]}],
+    [{type:"heading",text:"Sources and further reading"},{type:"list",items:listed},{type:"paragraph",text:"Extra body"}],
+  ]) {
+    const changed=[...fixture.slice(0,3),...tail];
+    assert.deepEqual(applyReviewedSeguinRemoteCorrection(articleSlug,changed).slice(3),tail);
+  }
   console.log("Seguin postflight offline controls pass: exact signed provenance, stale Worker, wrong canonical, clipped metadata, lost source/reciprocal href, and incomplete matrix all guarded.");
 }
 if(process.argv.includes("--self-test")) selfTest();

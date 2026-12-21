@@ -42,6 +42,46 @@ for(const r of records){
 }
 console.log("Six static authority records passed.");
 const get=async(url,redirect="follow")=>fetch(url,{redirect,headers:{"user-agent":"TexasDefined Editorial SourceReview/1.0 (https://texasdefined.com/editorial-policy)","cache-control":"no-cache"},signal:AbortSignal.timeout(25000)});
+// Diagnostics only: one existing request, untouched response/status contract,
+// no retry, no extra provider reads. Record timing and public delivery headers
+// even when the transport throws before a Response exists.
+async function recordUrbanRequest(request,row,key,url,redirect="follow",clock=()=>performance.now()){
+ const started=clock();
+ const observation={requestedUrl:url,redirectMode:redirect,elapsedMs:null,outcome:null,status:null,finalUrl:null,headers:{}};
+ row[key]=observation;
+ try{
+  const response=await request(url,redirect);
+  observation.outcome="http";
+  observation.status=response.status;
+  observation.finalUrl=response.url||null;
+  for(const name of ["x-texasdefined-worker-version","cf-ray","cf-cache-status","retry-after","age","cache-control","content-type"]){
+   const value=response.headers.get(name);
+   if(value!==null)observation.headers[name]=value;
+  }
+  return response;
+ }catch(error){
+  observation.outcome="transport-error";
+  const code=error?.cause?.code??error?.code;
+  observation.code=typeof code==="string"&&/^[A-Z0-9_]{1,64}$/.test(code)?code:null;
+  throw error;
+ }finally{observation.elapsedMs=Math.max(0,Math.round(clock()-started));}
+}
+async function testUrbanRequestDiagnostics(){
+ let calls=0,clock=0;
+ const now=()=>clock+=7;
+ for(const status of [200,404,503,403]){
+  const row={},response=new Response("unused",{status,headers:{"x-texasdefined-worker-version":"test-worker","cf-ray":"test-ray","cache-control":"no-store","retry-after":"10","x-private-test":"not-recorded"}});
+  const returned=await recordUrbanRequest(async(url,redirect)=>{calls++;assert.equal(url,"https://example.com/exact");assert.equal(redirect,"manual");return response;},row,"request","https://example.com/exact","manual",now);
+  assert.equal(returned,response);assert.equal(response.bodyUsed,false);
+  assert.equal(row.request.outcome,"http");assert.equal(row.request.status,status);assert.equal(row.request.elapsedMs,7);
+  assert.deepEqual(row.request.headers,{"x-texasdefined-worker-version":"test-worker","cf-ray":"test-ray","retry-after":"10","cache-control":"no-store","content-type":"text/plain;charset=UTF-8"});
+ }
+ const refusal=Object.assign(new TypeError("fetch failed"),{cause:Object.assign(new Error("connect refused"),{code:"ECONNREFUSED"})}),row={};
+ await assert.rejects(recordUrbanRequest(async()=>{calls++;throw refusal},row,"request","https://example.com/exact","follow",now),error=>error===refusal);
+ assert.equal(row.request.outcome,"transport-error");assert.equal(row.request.status,null);assert.equal(row.request.finalUrl,null);assert.equal(row.request.code,"ECONNREFUSED");assert.equal(row.request.elapsedMs,7);
+ assert.equal(calls,5,"one request per fixture; never retry or replace a failure");
+}
+await testUrbanRequestDiagnostics();console.log("Urban request diagnostics fixture pass (no network requests).");
 async function allSitemaps(){
  const robots=await get(origin+"/robots.txt");assert.equal(robots.status,200);const text=await robots.text();
  const pending=new Set([...GSC_SITEMAP_SEEDS,...[...text.matchAll(/^sitemap:\s*(https:\/\/texasdefined\.com\/[^\s]+\.xml)\s*$/gim)].map(x=>new URL(x[1]).pathname)]),seen=new Set(),counts=new Map();
@@ -51,12 +91,12 @@ async function allSitemaps(){
 if(mode!=="static"){
  let listed;await safe("all XML documents",async()=>{listed=await allSitemaps()});
  if(listed){const tasks=[];for(const r of records){const canonical="/destination/"+r.slug;for(const v of aliases[r.slug].flatMap(s=>families.map(f=>f+s))){const published=isPublished(r);const expected=published&&v===canonical;await safe("sitemap "+v,async()=>{assert.equal(listed.get(v)||0,expected?1:0,v)});tasks.push({v,expected,canonical,published});}}
-  let cursor=0;await Promise.all(Array.from({length:5},async()=>{while(cursor<tasks.length){const {v,expected,canonical,published}=tasks[cursor++];await safe("route "+v,async()=>{let res=await get(origin+v,"manual");const row={path:v,status:res.status,location:res.headers.get("location")};evidence.routes.push(row);await res.body?.cancel();if(expected){assert.equal(res.status,200,v);return;}if([404,410].includes(res.status))return;assert.equal(res.status,301,v+" must be missing or a verified legacy redirect");assert.ok(/^\/(?:attraction|historic-site)\//.test(v)||(published&&v==="/explore/"+canonical.split("/").at(-1)),"unexpected redirect family "+v);const target=origin+"/destination/"+v.split("/").at(-1);assert.equal(new URL(row.location,origin).href,target,"unexpected legacy redirect target");const final=await get(target,"manual");row.final=target;row.finalStatus=final.status;await final.body?.cancel();assert.ok(published&&target===origin+canonical?final.status===200:[404,410].includes(final.status),"unexpected terminal response "+final.status+" "+target);});}}));
+  let cursor=0;await Promise.all(Array.from({length:5},async()=>{while(cursor<tasks.length){const {v,expected,canonical,published}=tasks[cursor++];await safe("route "+v,async()=>{const row={path:v,expected,published,canonical,status:null,location:null};evidence.routes.push(row);let res=await recordUrbanRequest(get,row,"request",origin+v,"manual");row.status=res.status;row.location=res.headers.get("location");await res.body?.cancel();if(expected){assert.equal(res.status,200,v);return;}if([404,410].includes(res.status))return;assert.equal(res.status,301,v+" must be missing or a verified legacy redirect");assert.ok(/^\/(?:attraction|historic-site)\//.test(v)||(published&&v==="/explore/"+canonical.split("/").at(-1)),"unexpected redirect family "+v);const target=origin+"/destination/"+v.split("/").at(-1);assert.equal(new URL(row.location,origin).href,target,"unexpected legacy redirect target");row.final=target;row.expectedTerminalStatuses=published&&target===origin+canonical?[200]:[404,410];const final=await recordUrbanRequest(get,row,"terminalRequest",target,"manual");row.finalStatus=final.status;await final.body?.cancel();assert.ok(published&&target===origin+canonical?final.status===200:[404,410].includes(final.status),"unexpected terminal response "+final.status+" "+target);});}}));
  }
  for(const m of manifest)for(const p of m.photos)await safe("exact photo "+p.file,async()=>{
   const response=await get(p.url);assert.equal(response.status,200);assert.match(response.headers.get("content-type")||"",/^image\//);const bytes=Buffer.from(await response.arrayBuffer());assert.ok(bytes.length>10000&&bytes.length<8_000_000);const hash=createHash("sha256").update(bytes).digest("hex");evidence.photos.push({slug:m.slug,file:p.file,source:p.source,license:p.license,creator:p.creator,bytes:bytes.length,sha256:hash,finalUrl:response.url});
  });
- for(const r of records)for(const source of r.authorityGuide.sources)await safe("source "+source.url,async()=>{const response=await get(source.url);evidence.sources.push({slug:r.slug,url:source.url,status:response.status,finalUrl:response.url});await response.body?.cancel();assert.notEqual(response.status,404,"Official source removed");assert.notEqual(response.status,410,"Official source removed");});
+ for(const r of records)for(const source of r.authorityGuide.sources)await safe("source "+source.url,async()=>{const row={slug:r.slug,url:source.url,status:null,finalUrl:null};evidence.sources.push(row);const response=await recordUrbanRequest(get,row,"request",source.url);row.status=response.status;row.finalUrl=response.url;await response.body?.cancel();assert.notEqual(response.status,404,"Official source removed");assert.notEqual(response.status,410,"Official source removed");});
  for(const r of records){if(mode==="live")await safe("quarterly editorial due "+r.slug,async()=>{const age=(Date.now()-Date.parse(r.sourceCheckedAt))/86400000;assert.ok(age<=90,"Official sources require independent editorial reassessment; do not restamp automatically.");});}
  if(mode==="live"){
   const {createRequire}=await import("node:module");const require=createRequire(import.meta.url);const {chromium}=require("/tmp/texasdefined-wp-qa/node_modules/playwright-core");

@@ -1,5 +1,6 @@
 import type { Article, ArticleBlock, CategorySlug, TexasRegion } from "./types";
 import { DEFAULT_EDITORIAL_DESK_ID } from "./editorial-desks";
+import { applyReviewedSeguinRemoteCorrection } from "./seguin-remote-editorial-correction";
 
 const supabaseUrl = String(import.meta.env.VITE_TEXASDEFINED_SUPABASE_URL || import.meta.env.VITE_SUPABASE_URL || "").replace(/\/$/, "");
 const supabaseKey = String(import.meta.env.VITE_TEXASDEFINED_SUPABASE_ANON_KEY || import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY || "");
@@ -81,7 +82,7 @@ function mapRow(row: RemoteRow, evergreenInternalLinks: RemoteEvergreenInternalL
   const slug = text(row.slug);
   const title = text(row.title);
   const heroUrl = text(row.hero_url);
-  const blocks = body(row.body_json);
+  const blocks = applyReviewedSeguinRemoteCorrection(slug, body(row.body_json));
   if (!slug || !title || !heroUrl || blocks.length === 0) return null;
   const mappedRegion = region(row.region);
   const internalLinks = evergreenInternalLinks[slug]?.map(canonicalRemoteInternalLink);
