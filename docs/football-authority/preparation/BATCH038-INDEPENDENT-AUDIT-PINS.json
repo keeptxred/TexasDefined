@@ -1,0 +1,215 @@
+{
+  "batch": 38,
+  "sourceSha": "e4c1c11ea9167a260b8b257690d5ca9a67b96999",
+  "pendingRegistryBlob": "d03a874460c4e80271c11f83a6270b39505fb971",
+  "runnerBlob": "7936446416da88bf133c4d04640ba215c592720c",
+  "workflowBlob": "1060ad339b0b9b4b414981c4733963f0fe39feb5",
+  "blob": "23b64dbdc2787f597a9a8bf3d0a15354f66081a7",
+  "sl": [
+    "northwest-nelson",
+    "oakridge-arlington",
+    "oakwood",
+    "odem",
+    "odessa",
+    "odessa-compass-academy",
+    "odessa-permian",
+    "odonnell",
+    "oglesby",
+    "olfen",
+    "olney",
+    "olton",
+    "omaha-pewitt",
+    "orange-grove",
+    "orange-little-cypress-mauriceville",
+    "orangefield",
+    "ore-city",
+    "overton",
+    "ozona",
+    "paducah",
+    "paint-rock",
+    "palacios",
+    "palestine",
+    "palestine-westwood",
+    "palmer"
+  ],
+  "ready": [
+    "odem",
+    "odessa-compass-academy",
+    "odessa-permian",
+    "oglesby",
+    "olney",
+    "orange-grove",
+    "orange-little-cypress-mauriceville",
+    "orangefield",
+    "overton",
+    "ozona",
+    "paducah",
+    "palacios",
+    "palestine-westwood",
+    "palmer"
+  ],
+  "ids": {
+    "northwest-nelson": {
+      "mascot": "Bobcats",
+      "sourceUrl": "https://bnhs.nisdtx.org/our-school/about-us",
+      "verifiedAt": "2026-09-19"
+    },
+    "oakridge-arlington": {
+      "mascot": "Owls",
+      "sourceUrl": "https://www.theoakridgeschool.org/news-and-media/academic-enews/2026-27-ashley-read-05-head-of-early-childhood/headofecc1016",
+      "verifiedAt": "2026-12-17"
+    },
+    "oakwood": {
+      "mascot": "Panthers",
+      "sourceUrl": "https://www.oakwoodisd.net/live-feed?page_no=11",
+      "verifiedAt": "2026-12-17"
+    },
+    "odem": {
+      "mascot": "Owls",
+      "sourceUrl": "https://ohs.oeisd.org/oeisdathletics",
+      "verifiedAt": "2026-12-17"
+    },
+    "odessa": {
+      "mascot": "Bronchos",
+      "sourceUrl": "https://ohs.ectorcountyisd.org/our-school/about-us/about-ohs",
+      "verifiedAt": "2026-09-19"
+    },
+    "odessa-compass-academy": {
+      "mascot": "Cougars",
+      "sourceUrl": "https://www.mycompassacademy.com/staff/?page_no=7",
+      "verifiedAt": "2026-12-17"
+    },
+    "odessa-permian": {
+      "mascot": "Panthers",
+      "sourceUrl": "https://phs.ectorcountyisd.org/our-school/phs-registrars-enrollment-withdrawal-student-records/phs-student-enrollment-withdrawal",
+      "verifiedAt": "2026-09-19"
+    },
+    "odonnell": {
+      "mascot": "Eagles",
+      "sourceUrl": "https://www.odonnell.esc17.net/football",
+      "verifiedAt": "2026-12-17"
+    },
+    "oglesby": {
+      "mascot": "Tigers",
+      "sourceUrl": "https://www.oglesbyisd.net/apps/pages/index.jsp?pREC_ID=2525625&type=u&uREC_ID=2025255",
+      "verifiedAt": "2026-12-17"
+    },
+    "olfen": {
+      "mascot": "Mustangs",
+      "sourceUrl": "https://www.olfenisd.net/olfen-isd-pto-news-and-store",
+      "verifiedAt": "2026-12-17"
+    },
+    "olney": {
+      "mascot": "Cubs",
+      "sourceUrl": "https://www.olneyisd.net/58812_3",
+      "verifiedAt": "2026-12-17"
+    },
+    "olton": {
+      "mascot": "Mustangs",
+      "sourceUrl": "https://www.oltonisd.net/vimages/shared/vnews/stories/509486ebcb227/2025-2026%20Olton%20ISD%20Cheerleader_Mascot%20Handbook%20%281%29.pdf#page=1",
+      "verifiedAt": "2026-12-17"
+    },
+    "omaha-pewitt": {
+      "mascot": "Brahmas",
+      "sourceUrl": "https://www.pewittcisd.net/65847_3",
+      "verifiedAt": "2026-12-17"
+    },
+    "orange-grove": {
+      "mascot": "Bulldogs",
+      "sourceUrl": "https://hs.ogisd.net/apps/pages/index.jsp?pREC_ID=325711&type=d&uREC_ID=159248",
+      "verifiedAt": "2026-12-17"
+    },
+    "orange-little-cypress-mauriceville": {
+      "mascot": "Bears",
+      "sourceUrl": "https://lcmhs.lcmcisd.org/season-review-2024",
+      "verifiedAt": "2026-12-17"
+    },
+    "orangefield": {
+      "mascot": "Bobcats",
+      "sourceUrl": "https://www.orangefieldisd.net/article/2874506",
+      "verifiedAt": "2026-12-17"
+    },
+    "ore-city": {
+      "mascot": "Rebels",
+      "sourceUrl": "https://www.ocisd.net/apps/pages/index.jsp?pREC_ID=2648036&type=d&uREC_ID=4414808",
+      "verifiedAt": "2026-12-17"
+    },
+    "overton": {
+      "mascot": "Mustangs",
+      "sourceUrl": "https://www.overtonisd.org/article/2571310",
+      "verifiedAt": "2026-12-17"
+    },
+    "ozona": {
+      "mascot": "Lions",
+      "sourceUrl": "https://www.ozonaschools.net/page/school-information",
+      "verifiedAt": "2026-12-17"
+    },
+    "paducah": {
+      "mascot": "Dragons",
+      "sourceUrl": "https://www.paducahisd.org/football",
+      "verifiedAt": "2026-12-17"
+    },
+    "paint-rock": {
+      "mascot": "Indians",
+      "sourceUrl": "https://paintrockisd.net/athletics",
+      "verifiedAt": "2026-12-17"
+    },
+    "palacios": {
+      "mascot": "Sharks",
+      "sourceUrl": "https://www.palaciosisd.org/info-a-z/alma-mater",
+      "verifiedAt": "2026-12-17"
+    },
+    "palestine": {
+      "mascot": "Wildcats",
+      "sourceUrl": "https://palestinesports.rankone.com/Website/Main/CustomPage?customPageId=10968",
+      "verifiedAt": "2026-12-17"
+    },
+    "palestine-westwood": {
+      "mascot": "Panthers",
+      "sourceUrl": "https://hs.westwoodisd.net/extracurricular/athletics",
+      "verifiedAt": "2026-12-17"
+    },
+    "palmer": {
+      "mascot": "Bulldogs",
+      "sourceUrl": "https://www.palmer-isd.org/article/2540809",
+      "verifiedAt": "2026-12-17"
+    }
+  },
+  "county": {
+    "northwest-nelson": "denton",
+    "oakridge-arlington": "tarrant",
+    "oakwood": "leon",
+    "odem": "san-patricio",
+    "odessa": "ector",
+    "odessa-compass-academy": "ector",
+    "odessa-permian": "ector",
+    "odonnell": "lynn",
+    "oglesby": "coryell",
+    "olfen": "runnels",
+    "olney": "young",
+    "olton": "lamb",
+    "omaha-pewitt": "morris",
+    "orange-grove": "jim-wells",
+    "orange-little-cypress-mauriceville": "orange",
+    "orangefield": "orange",
+    "ore-city": "upshur",
+    "overton": "rusk",
+    "ozona": "crockett",
+    "paducah": "cottle",
+    "paint-rock": "concho",
+    "palacios": "matagorda",
+    "palestine": "anderson",
+    "palestine-westwood": "anderson",
+    "palmer": "ellis"
+  },
+  "deployRun": 50719495348,
+  "deployAttempt": 1,
+  "ledgerId": 8716665873,
+  "workerVersion": "e3eb303b-acfa-42c4-95fe-706f36bc3fc1",
+  "chromeRun": 50721987081,
+  "chromeAttempt": 1,
+  "chromeJobId": 156516130793,
+  "artifactId": 17405645772,
+  "chromeArtifactBytes": 70219215,
+  "artifactSha256": "e7d55e4031fa39942bb8fee7bcc1e3d84b4e484626a54aecd0bb392ec687b2e5"
+}
