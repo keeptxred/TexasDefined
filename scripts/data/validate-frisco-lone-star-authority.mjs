@@ -36,7 +36,7 @@ assert.ok(template.includes("slug !== 'frisco-lone-star' && slug !== 'comal-cany
 assert.ok(template.includes('Independent page sponsors and TexasDefined shop'));
 assert.ok(template.indexOf('Independent page sponsors and TexasDefined shop') > template.indexOf('Source trail'), 'Commercial modules must follow source-backed content');
 assert.ok(workflow.includes("cron: '43 12 * * 2'"));
-assert.ok(workflow.includes("cron: '23 12 * 8-12 6'"));
+assert.ok(workflow.includes("cron: '23 12 * * 6'"));
 assert.ok(monitor.includes('perRunSourceCap'));
 assert.ok(ledger.safety.perRunSourceCap <= 25, 'Keep source watcher bounded');
 const matches = ledger.sources.filter((row) => row.slug === 'frisco-lone-star');

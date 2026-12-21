@@ -95,6 +95,8 @@ export function findOfficialSourceUrls(value) {
 }
 export function sourceReviewEligible(issue) {
   if (!issue || issue.pull_request || issue.state !== 'open') return false;
+  // Exact football official-source queue is owned by the scheduled no-paid operations lane.
+  if (issue.title === 'Football official sources: date-sensitive changes require verified editorial review') return false;
   if (!/source|freshness|visitor.fact|editorial|authority|review|fact drift|update needed/i.test(issue.title || '')) return false;
   return issuePageSourcePairs(issue.body).length > 0;
 }

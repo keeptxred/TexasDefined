@@ -219,3 +219,12 @@ test('trusted editorial finisher periodically retries the oldest stranded bot PR
   assert.ok(finisher.includes('--match-head-commit "$validated_sha"'));
   assert.ok(!finisher.includes('openai/codex-action'));
 });
+
+
+test('exact football official source queue stays in its no-paid scheduled remediation lane',()=>{
+  const body='https://texasdefined.com/texas-high-school-football-teams/pettus official first-party source https://www.pettusisd.org/221130_2';
+  const issue={state:'open',title:'Football official sources: date-sensitive changes require verified editorial review',body};
+  assert.ok(issuePageSourcePairs(body).length>0);
+  assert.equal(sourceReviewEligible(issue),false);
+  assert.equal(sourceReviewEligible({...issue,title:'Independent verified school source review'}),true);
+});
