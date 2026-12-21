@@ -10,6 +10,9 @@ const sha = input => createHash('sha256').update(input).digest('hex');
 const origin = 'http://127.0.0.1:18841';
 const pages = ['/destination/mount-bonnell','/destination/congress-avenue-bridge-bats'];
 const runs = [1,2];
+// Vite route chunks include dotted segments (destination._slug-<hash>.js).
+// Allow only nonempty ASCII safe segments; never accept slashes, encoded paths or dot segments.
+const validAssetBasename = name => typeof name==='string' && /^[A-Za-z0-9_-]+(?:\.[A-Za-z0-9_-]+)*\.js(?![\s\S])/.test(name);
 const category = frame => {
   const url = frame?.url;
   if (!url) return '(native-or-unattributed)';
@@ -73,7 +76,11 @@ function selfTest() {
   assert.equal(sourceLabel('/home/runner/secret.txt'),null);
   assert.equal(sourceLabel('/repo/node_modules/react/index.js'),'node_modules/react/index.js');
   assert.equal(category({url:'http://127.0.0.1:18842/assets/main-abc.js'}),'(non-local)');
-  console.log('Austin sampled CPU attribution self test: 7 positive/negative controls pass');
+  for (const name of ['main-DpXVLzDQ.js','destination._slug-B1rp0HIF.js','destination._slug-DDaFhEoE.js','texas-high-school-football-districts_._slug.lazy-DkZRYGty.js']) assert(validAssetBasename(name),name);
+  for (const name of ['../main-abc.js','..js','.hidden.js','a..b.js','a/.b.js','a\\b.js','a%2Fb.js','a.js?x','a.js#x','a.js.map','/main.js','a b.js','a.js\n']) assert(!validAssetBasename(name),name);
+  const dotted=attribute({nodes:[{id:1,callFrame:{url:origin+'/assets/destination._slug-DDaFhEoE.js',lineNumber:0,columnNumber:0}}],samples:[1],timeDeltas:[20]},chunk=>{assert(validAssetBasename(chunk));return mapping;});
+  assert.equal(dotted.sourceUs['src/a.ts'],20);
+  console.log('Austin sampled CPU attribution self test: source map, dotted asset and invalid path controls pass');
 }
 if(process.argv.includes('--self-test')) {selfTest();process.exit(0);}
 selfTest();
@@ -98,7 +105,7 @@ const dir=path.resolve('dist/client/assets');assert(existsSync(dir),'client asse
 const maps=new Map(),pins={};
 function mapFor(chunk){
   if(maps.has(chunk))return maps.get(chunk);
-  assert(/^[A-Za-z0-9_-]+\.js$/.test(chunk),'invalid asset basename');
+  assert(validAssetBasename(chunk),`invalid asset basename: ${JSON.stringify(chunk)}`);
   const asset=path.join(dir,chunk),sourceMap=asset+'.map';
   if(!existsSync(sourceMap)) {maps.set(chunk,null);return null;}
   const bytes=readFileSync(asset),raw=readFileSync(sourceMap),data=JSON.parse(raw);
