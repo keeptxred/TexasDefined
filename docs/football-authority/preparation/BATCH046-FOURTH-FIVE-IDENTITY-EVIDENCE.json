@@ -1,0 +1,40 @@
+{
+  "status": "SOURCE_PREP_ONLY",
+  "records": [
+    {
+      "slug": "shallowater",
+      "mascot": "Mustangs",
+      "identitySource": "https://www.shallowaterathletics.com/calendar",
+      "watch": "https://www.shallowaterathletics.com/sport/football/boys/?tab=schedule",
+      "held": false
+    },
+    {
+      "slug": "shamrock",
+      "mascot": "Fighting Irish",
+      "identitySource": "https://shamrockisd.net/34144_3",
+      "watch": "https://www.shamrockisd.net/34143_3",
+      "held": false
+    },
+    {
+      "slug": "sharyland-pioneer",
+      "mascot": "Diamondbacks",
+      "identitySource": "https://www.sharylandisd.org/departments/athletics",
+      "watch": "https://sphsathletics.sharylandisd.org/sport/football/boys",
+      "held": false
+    },
+    {
+      "slug": "shelbyville",
+      "mascot": "Dragons",
+      "identitySource": "https://www.shelbyville.k12.tx.us/98277_2",
+      "watch": "https://www.shelbyville.k12.tx.us/98277_2",
+      "held": false
+    },
+    {
+      "slug": "sheldon-king",
+      "mascot": "Panthers",
+      "identitySource": "https://khs.sheldonisd.com/our-school",
+      "watch": "https://www.sheldonisd.com/departments/athletics/khs-sports/football",
+      "held": false
+    }
+  ]
+}

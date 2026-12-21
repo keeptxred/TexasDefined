@@ -1,0 +1,278 @@
+export const BATCH046_RUNTIME = [
+  {
+    "slug": "santa-gertrudis-acad",
+    "county": "kleberg",
+    "address": "1055 W Santa Gertrudis St, Kingsville, TX 78363",
+    "nces": "483930007019",
+    "source": "https://rptsvr1.tea.texas.gov/adhocrpt/adg19137.html",
+    "addressSource": "https://www.sgisd.net/apps/pages/index.jsp?pREC_ID=1262603&type=d&uREC_ID=928070",
+    "name": "Santa Gertrudis Academy Lions",
+    "schedule": "https://www.sgisd.net/apps/pages/index.jsp?pREC_ID=1264427&type=d&uREC_ID=930817",
+    "mascot": "Lions"
+  },
+  {
+    "slug": "santa-maria",
+    "county": "cameron",
+    "address": "11119 Old Military Rd, Santa Maria, TX 78592",
+    "nces": "483933021157",
+    "source": "https://nces.ed.gov/globallocator/index.asp?CS=E598018E&College=1&Library=1&PrivSchool=1&School=1&State=&city=&itemname=san&miles=&search=1&sortby=name&zipcode=",
+    "addressSource": "https://www.stisd.net/our-families/transportation",
+    "name": "Santa Maria Cougars",
+    "schedule": "https://smhs.smisd.net/departments/athletics-07",
+    "mascot": "Cougars"
+  },
+  {
+    "slug": "santa-rosa",
+    "county": "cameron",
+    "address": "102 Jesus R Cruz St, Santa Rosa, TX 78593",
+    "nces": "483936004480",
+    "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=483936004480&Miles=10&SchoolPageNum=2&Search=1&Zip=78538",
+    "addressSource": "https://srhs.srtx.org/about-us/campus-directory",
+    "name": "Santa Rosa Warriors",
+    "schedule": "https://www.srtx.org/departments/athletics",
+    "mascot": "Warriors"
+  },
+  {
+    "slug": "santo",
+    "county": "palo-pinto",
+    "address": "406 FM 2201, Santo, TX 76472",
+    "nces": "483939004482",
+    "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=483939004482&County=PALO+PINTO",
+    "addressSource": "https://www.santoisd.net/about-us/contact-us",
+    "name": "Santo Wildcats",
+    "schedule": "https://shs.santoisd.net/student-life/athletics/football",
+    "mascot": "Wildcats"
+  },
+  {
+    "slug": "saratoga-west-hardin",
+    "county": "hardin",
+    "address": "39227 Hwy 105, Saratoga, TX 77585",
+    "nces": "484500005127",
+    "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=484500005127",
+    "addressSource": "https://www.westhardin.org/28349",
+    "name": "West Hardin Oilers",
+    "schedule": "https://www.westhardin.org/68208_3",
+    "mascot": "Oilers"
+  },
+  {
+    "slug": "savoy",
+    "county": "fannin",
+    "address": "605 E Hayes St, Savoy, TX 75479",
+    "nces": "483945004484",
+    "source": "https://rptsvr1.tea.texas.gov/cgi/sas/broker?_debug=0&_program=perfrept.perfmast.sas&_service=marykay&ccyy=2026&dds_report=D9&id=074911001&lev=C&prgopt=reports%2Facct%2Fdistinctions.sas",
+    "addressSource": "https://content.myconnectsuite.com/api/documents/9d4cfe4230f7417ab052019591d73d6b#page=1",
+    "name": "Savoy Cardinals",
+    "schedule": "https://www.savoyisd.org/schedules",
+    "mascot": "Cardinals"
+  },
+  {
+    "slug": "schertz-clemens",
+    "county": "guadalupe",
+    "address": "1001 Elbel Rd, Schertz, TX 78154",
+    "nces": "483948004488",
+    "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=483948004488",
+    "addressSource": "https://www.scucisd.org/o/chs/page/at-a-glance",
+    "name": "Schertz Clemens Buffaloes",
+    "schedule": "https://www.scucisd.org/o/chs/page/athletics/",
+    "mascot": "Buffaloes"
+  },
+  {
+    "slug": "schertz-john-paul-ii",
+    "county": "comal",
+    "address": "6720 FM 482, New Braunfels, TX 78132",
+    "nces": "A1303403",
+    "source": "https://nces.ed.gov/surveys/pss/privateschoolsearch/school_detail.asp?ID=A1303403",
+    "addressSource": "https://johnpaul2chs.org/contact-us",
+    "name": "Schertz John Paul II Guardians",
+    "schedule": "https://www.johnpaul2chs.org/athletics",
+    "mascot": "Guardians"
+  },
+  {
+    "slug": "schulenburg",
+    "county": "fayette",
+    "address": "503 College St, Schulenburg, TX 78956",
+    "nces": "483954004494",
+    "source": "https://rptsvr1.tea.texas.gov/cgi/sas/broker?_debug=0&_program=perfrept.perfmast.sas&_service=marykay&ccyy=2026&id=075903001&lev=C&prgopt=reports%2Facct%2Fsummary.sas",
+    "addressSource": "https://schulenburgisd.net/75620_2",
+    "name": "Schulenburg Shorthorns",
+    "schedule": "https://www.schulenburgisd.net/51301_3",
+    "mascot": "Shorthorns"
+  },
+  {
+    "slug": "scurry-rosser",
+    "county": "kaufman",
+    "address": "8321 S State Hwy 34, Scurry, TX 75158",
+    "nces": "483957004497",
+    "source": "https://rptsvr1.tea.texas.gov/cgi/sas/broker?_debug=0&_program=perfrept.perfmast.sas&_service=marykay&ccyy=2026&id=129910001&lev=C&prgopt=reports%2Facct%2Fsummary.sas",
+    "addressSource": "https://www.scurry-rosser.com/o/srhs/page/contact-us",
+    "name": "Scurry-Rosser Wildcats",
+    "schedule": "https://www.scurry-rosser.com/live-feed/",
+    "mascot": "Wildcats"
+  },
+  {
+    "slug": "seagraves",
+    "county": "gaines",
+    "address": "1801 Ave K, Seagraves, TX 79359",
+    "nces": "483960004499",
+    "source": "https://nces.ed.gov/ccd/schoolsearch/school_list.asp?County=Gaines&Search=1&State=48",
+    "addressSource": "https://www.seagravesisd.net/o/sisd/page/campuses",
+    "name": "Seagraves Eagles",
+    "schedule": "https://www.seagravesisd.net/page/high-school-athletic-dept",
+    "mascot": "Eagles"
+  },
+  {
+    "slug": "sealy",
+    "county": "austin",
+    "address": "2372 Championship Dr, Sealy, TX 77474",
+    "nces": "483963004502",
+    "source": "https://www.austincounty.com/page/austin.schools",
+    "addressSource": "https://shs.sealyisd.com/about_us",
+    "name": "Sealy Tigers",
+    "schedule": "https://www.sealytigers.com/sport/football/boys/",
+    "mascot": "Tigers"
+  },
+  {
+    "slug": "seguin",
+    "county": "guadalupe",
+    "address": "1315 E Cedar St, Seguin, TX 78155",
+    "nces": "483969004512",
+    "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=483969004512",
+    "addressSource": "https://schools.seguin.k12.tx.us/page/SHS.home",
+    "name": "Seguin Matadors",
+    "schedule": "https://www.seguin.k12.tx.us/page/athletics.home",
+    "mascot": "Matadors"
+  },
+  {
+    "slug": "seminole",
+    "county": "gaines",
+    "address": "2100 NW Ave D, Seminole, TX 79360",
+    "nces": "483975004515",
+    "source": "https://www.esc17.net/page/district.seminole",
+    "addressSource": "https://shs.seminoleisd.net/apps/contact/",
+    "name": "Seminole Indians",
+    "schedule": "https://www.seminoleathletics.org/sport/football/boys/",
+    "mascot": "Indians"
+  },
+  {
+    "slug": "seymour",
+    "county": "baylor",
+    "address": "500 Stadium Dr, Seymour, TX 76380",
+    "nces": "483978004520",
+    "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=483978004520",
+    "addressSource": "https://www.seymour-isd.net/35571",
+    "name": "Seymour Panthers",
+    "schedule": "https://www.seymour-isd.net/high-school",
+    "mascot": "Panthers"
+  },
+  {
+    "slug": "shallowater",
+    "county": "lubbock",
+    "address": "1009 State Champions Dr, Shallowater, TX 79363",
+    "nces": "483987004523",
+    "source": "https://rptsvr1.tea.texas.gov/cgi/sas/broker?_debug=0&_program=perfrept.perfmast.sas&_service=marykay&ccyy=2023&dds_report=D1&from_tprs=2025&id=152909001&lev=C&prgopt=reports%2Fsrc%2Fsrc.sas",
+    "addressSource": "https://highschool.shallowaterisd.net/",
+    "name": "Shallowater Mustangs",
+    "schedule": "https://www.shallowaterathletics.com/sport/football/boys/?tab=schedule",
+    "mascot": "Mustangs"
+  },
+  {
+    "slug": "shamrock",
+    "county": "wheeler",
+    "address": "100 S Illinois St, Shamrock, TX 79079",
+    "nces": "483990004526",
+    "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=483990004526&Search=1",
+    "addressSource": "https://www.shamrockisd.net/",
+    "name": "Shamrock Fighting Irish",
+    "schedule": "https://www.shamrockisd.net/34143_3",
+    "mascot": "Fighting Irish"
+  },
+  {
+    "slug": "sharyland-pioneer",
+    "county": "hidalgo",
+    "address": "10001 N Shary Rd, Mission, TX 78572",
+    "nces": "483993012825",
+    "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=483993012825",
+    "addressSource": "https://www.sharylandisd.org/common/pages/UserFile.aspx?fileId=97004374#page=1",
+    "name": "Sharyland Pioneer Diamondbacks",
+    "schedule": "https://sphsathletics.sharylandisd.org/sport/football/boys",
+    "mascot": "Diamondbacks"
+  },
+  {
+    "slug": "shelbyville",
+    "county": "shelby",
+    "address": "343 FM 417 W, Shelbyville, TX 75973",
+    "nces": "483996004532",
+    "source": "https://rptsvr1.tea.texas.gov/cgi/sas/broker?_debug=0&_program=perfrept.perfmast.sas&_service=marykay&ccyy=2026&id=210903002&lev=C&prgopt=reports%2Facct%2Fsummary.sas",
+    "addressSource": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=483996004532",
+    "name": "Shelbyville Dragons",
+    "schedule": "https://www.shelbyville.k12.tx.us/98277_2",
+    "mascot": "Dragons"
+  },
+  {
+    "slug": "sheldon-king",
+    "county": "harris",
+    "address": "11433 E Sam Houston Pkwy N, Houston, TX 77044",
+    "nces": "483999004534",
+    "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=483999004534",
+    "addressSource": "https://khs.sheldonisd.com/our-school",
+    "name": "Sheldon C.E. King Panthers",
+    "schedule": "https://www.sheldonisd.com/departments/athletics/khs-sports/football",
+    "mascot": "Panthers"
+  },
+  {
+    "slug": "shepherd",
+    "county": "san-jacinto",
+    "address": "1 Pirate Ln, Shepherd, TX 77371",
+    "nces": "484002004541",
+    "source": "https://rptsvr1.tea.texas.gov/cgi/sas/broker?_debug=0&_program=perfrept.perfmast.sas&_service=marykay&ccyy=2026&id=204904001&lev=C&prgopt=reports%2Facct%2Fsummary.sas",
+    "addressSource": "https://shs.shepherdisd.net/",
+    "name": "Shepherd Pirates",
+    "schedule": "https://shs.shepherdisd.net/athletics",
+    "mascot": "Pirates"
+  },
+  {
+    "slug": "sherman",
+    "county": "grayson",
+    "address": "2907 W Travis St, Sherman, TX 75092",
+    "nces": "484008004550",
+    "source": "https://nces.ed.gov/ccd/schoolsearch/school_list.asp?ID=484008013943&Miles=10&SchoolPageNum=1&Search=1&Zip=75090",
+    "addressSource": "https://shs.shermanisd.net/about/contact-us",
+    "name": "Sherman Bearcats",
+    "schedule": "https://www.shermanisd.net/athletics",
+    "mascot": "Bearcats"
+  },
+  {
+    "slug": "shiner",
+    "county": "lavaca",
+    "address": "510 County Rd 348, Shiner, TX 77984",
+    "nces": "484011004554",
+    "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=484011004554&Miles=20&Search=1&Zip=77964",
+    "addressSource": "https://www.shinerisd.net/about-shiner-isd",
+    "name": "Shiner Comanches",
+    "schedule": "https://www.shinerisd.net/calendar-1",
+    "mascot": "Comanches"
+  },
+  {
+    "slug": "sidney",
+    "county": "comanche",
+    "address": "4100 Hwy 1689, Sidney, TX 76474",
+    "nces": "484017004556",
+    "source": "https://nces.ed.gov/ccd/districtsearch/district_detail.asp?ID2=4840170&details=1",
+    "addressSource": "https://www.sidney.esc14.net/page/Contact",
+    "name": "Sidney Eagles",
+    "schedule": "https://www.sidney.esc14.net/page/homepage",
+    "mascot": "Eagles"
+  },
+  {
+    "slug": "sierra-blanca",
+    "county": "hudspeth",
+    "address": "500 Sierra Blanca Ave, Sierra Blanca, TX 79851",
+    "nces": "484020004558",
+    "source": "https://www.tdlr.texas.gov/TABS/Search/Print/TABS2025024532",
+    "addressSource": "https://www.sierrablancaisd.net/",
+    "name": "Sierra Blanca Vaqueros",
+    "schedule": "https://www.sierrablancaisd.net/athletics/football",
+    "mascot": "Vaqueros"
+  }
+] as const;
+export const BATCH046_COUNTY_EDGES = BATCH046_RUNTIME.map(({ slug, county, name }) => ({slug, county, name, context: "Verified school campus in this county; confirm the game venue separately."}));
