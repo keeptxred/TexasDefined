@@ -1,0 +1,40 @@
+{
+  "status": "SOURCE_PREP_ONLY",
+  "records": [
+    {
+      "slug": "universal-city-randolph",
+      "mascot": "Ro-Hawks",
+      "identitySource": "https://rss.rfisd.net/apps/pages/index.jsp?pREC_ID=1170728&type=d&uREC_ID=767814",
+      "watch": "https://www.rfisd.net/apps/events/2026/11/?id=0&id=3&id=4",
+      "held": false
+    },
+    {
+      "slug": "uplift-hampton-prep",
+      "mascot": "Phoenixes",
+      "identitySource": "https://uplifteducation.org/schools/uplift-hampton/",
+      "watch": "https://texascharter.org/tc_team/26-27-uplift-hampton-varsity-tackle-11-man/",
+      "held": true
+    },
+    {
+      "slug": "utopia",
+      "mascot": "Buffalo",
+      "identitySource": "https://www.utopiaisd.net/",
+      "watch": "https://www.utopiaisd.net/page/athletics",
+      "held": true
+    },
+    {
+      "slug": "uvalde",
+      "mascot": "Coyotes",
+      "identitySource": "https://athletics.ucisd.net/o/athletics/page/schedules",
+      "watch": "https://athletics.ucisd.net/o/athletics/page/schedules",
+      "held": false
+    },
+    {
+      "slug": "valera-panther-creek",
+      "mascot": "Panthers",
+      "identitySource": "https://www.pcreek.net/en-US/football-7219de03",
+      "watch": "https://www.pcreek.net/en-US/football-7219de03",
+      "held": false
+    }
+  ]
+}

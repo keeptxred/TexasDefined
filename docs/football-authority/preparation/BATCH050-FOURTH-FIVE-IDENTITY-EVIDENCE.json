@@ -1,0 +1,40 @@
+{
+  "status": "SOURCE_PREP_ONLY",
+  "records": [
+    {
+      "slug": "van-vleck",
+      "mascot": "Leopards",
+      "identitySource": "https://high-school.vvisd.org/",
+      "watch": "https://high-school.vvisd.org/vvhs-athletic-schedules-info",
+      "held": false
+    },
+    {
+      "slug": "vanderbilt-industrial",
+      "mascot": "Cobras",
+      "identitySource": "https://www.industrialisd.org/en-US/industrial-high-school-8875c0dc",
+      "watch": "https://www.industrialisd.org/en-US/calendar",
+      "held": false
+    },
+    {
+      "slug": "vega",
+      "mascot": "Longhorns",
+      "identitySource": "https://www.vegalonghorn.com/",
+      "watch": "https://www.vegalonghorn.com/page/athletics",
+      "held": false
+    },
+    {
+      "slug": "venus",
+      "mascot": "Bulldogs",
+      "identitySource": "https://www.vhs.venusisd.net/",
+      "watch": "https://www.venusisd.net/en-US/athletics",
+      "held": false
+    },
+    {
+      "slug": "veribest",
+      "mascot": "Falcons",
+      "identitySource": "https://www.veribestisd.net/page/football",
+      "watch": "https://www.veribestisd.net/events",
+      "held": false
+    }
+  ]
+}
