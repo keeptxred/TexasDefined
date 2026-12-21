@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
 import { mkdir, writeFile } from "node:fs/promises";
+import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { applyReviewedSeguinRemoteCorrection } from "../../src/data/seguin-remote-editorial-correction.ts";
 import { ensureRemoteEvergreenSourceFallback } from "../../src/data/remote-evergreen-source-fallbacks.ts";
@@ -255,7 +256,20 @@ async function runProduction() {
         await page.addScriptTag({content:axe.source});
         const accessibility=await page.evaluate(async()=> {
           const audit=await window.axe.run({include:["main"]},{runOnly:{type:"tag",values:["wcag2a","wcag2aa","wcag21a","wcag21aa"]}});
-          return {violations:audit.violations.map(x=>({id:x.id,impact:x.impact,nodes:x.nodes.map(z=>z.target)})), incomplete:audit.incomplete.map(x=>x.id),applied:audit.passes.length+audit.violations.length};
+          return {violations:audit.violations.map(x=>({id:x.id,impact:x.impact,nodes:x.nodes.map(z=>z.target)})), incomplete:audit.incomplete.map(x=>x.id),
+            incompleteNodes:audit.incomplete.map(rule=>({id:rule.id,nodes:rule.nodes.map(node=>{
+              // Reporting only: a paint-dependent hero text target is never
+              // suppressed or declared passing. Unmatched/shadow targets stay unresolved.
+              let element=null;
+              if(node.target.length===1 && typeof node.target[0]==="string") {
+                try { element=document.querySelector(node.target[0]); } catch {}
+              }
+              const hero=element?.closest('[data-seguin-hero="true"]');
+              const hasText=Boolean(element?.textContent?.trim());
+              const decorative=Boolean(element?.closest('[aria-hidden="true"]') && !hasText);
+              const heroText=Boolean(rule.id==="color-contrast" && hero && (element?.matches("h1,p.eyebrow") || element?.classList.contains("text-ink-foreground/86")) && hasText && !decorative);
+              return {target:node.target,summary:node.failureSummary??null,classification:decorative?"decorative-hidden-no-text":heroText?"seguin-image-overlay-text-manual-review":"unresolved"};
+            })})),applied:audit.passes.length+audit.violations.length};
         });
         assert.ok(accessibility.applied>0, "axe ran no applicable rules");
         assert.deepEqual(accessibility.violations,[],JSON.stringify(accessibility.violations));
@@ -286,6 +300,40 @@ async function runProduction() {
   console.log(JSON.stringify({ release:report.release,passed:report.cases.length,expected:wantCases.length,failures:report.failures },null,2));
 }
 function selfTest() {
+  // Mathematical worst-case bound; not a rendered contrast claim. The image
+  // is 60% opaque and the reviewed hero's ink overlay never drops below 65%.
+  // A white image pixel is the worst background; test all 8 RGB corners at
+  // both image opacity bounds and all three existing foreground alpha values.
+  const heroSource=readFileSync(new URL("../../src/routes/article.$slug.tsx",import.meta.url),"utf8");
+  const styleSource=readFileSync(new URL("../../src/styles.css",import.meta.url),"utf8");
+  assert.ok(heroSource.includes('data-seguin-hero={article.slug === "juan-seguin-tejano-texas-revolution" ? "true" : undefined}'));
+  assert.ok(heroSource.includes('article.slug === "juan-seguin-tejano-texas-revolution"\n        ? "absolute inset-0 bg-gradient-to-t from-ink via-ink/70 to-ink/65"\n        : "absolute inset-0 bg-gradient-to-t from-ink via-ink/70 to-ink/25"'));
+  assert.ok(heroSource.includes("object-cover opacity-60"));
+  assert.ok(heroSource.includes("text-ink-foreground/80"));
+  assert.ok(heroSource.includes("text-ink-foreground/86"));
+  const rgb=(L,C,h)=>{
+    const a=C*Math.cos(h*Math.PI/180),b=C*Math.sin(h*Math.PI/180);
+    const l=(L+.3963377774*a+.2158037573*b)**3,m=(L-.1055613458*a-.0638541728*b)**3,s=(L-.0894841775*a-1.291485548*b)**3;
+    return [4.0767416621*l-3.3077115913*m+.2309699292*s,-1.2684380046*l+2.6097574011*m-.3413193965*s,-.0041960863*l-.7034186147*m+1.707614701*s].map(v=>Math.max(0,Math.min(1,v<=.0031308?12.92*v:1.055*v**(1/2.4)-.055)));
+  };
+  const mix=(a,b,p)=>a.map((x,i)=>p*x+(1-p)*b[i]);
+  const lum=c=>{const a=c.map(x=>x<=.04045?x/12.92:((x+.055)/1.055)**2.4);return .2126*a[0]+.7152*a[1]+.0722*a[2];};
+  const ratio=(a,b)=>(Math.max(lum(a),lum(b))+.05)/(Math.min(lum(a),lum(b))+.05);
+  for(const [inkToken,fgToken,inkValues,fgValues] of [
+    ["--ink: oklch(0.232 0.026 52)","--ink-foreground: oklch(0.96 0.012 85)",[.232,.026,52],[.96,.012,85]],
+    ["--ink: oklch(0.14 0.016 52)","--ink-foreground: oklch(0.95 0.012 85)",[.14,.016,52],[.95,.012,85]],
+  ]) {
+    assert.ok(styleSource.includes(inkToken)&&styleSource.includes(fgToken),"recheck changed palette");
+    const ink=rgb(...inkValues), fg=rgb(...fgValues);
+    for(const r of [0,1]) for(const g of [0,1]) for(const b of [0,1])
+      for(const imageOpacity of [0,.6]) for(const overlay of [.65,.70,1]) for(const textOpacity of [.80,.86,1]) {
+        const bg=mix(ink,mix([r,g,b],ink,imageOpacity),overlay);
+        assert.ok(ratio(mix(fg,bg,textOpacity),bg)>=4.5,"Seguín minimum contrast bound");
+      }
+    const oldBg=mix(ink,mix([1,1,1],ink,.60),.25);
+    assert.ok(ratio(mix(fg,oldBg,.80),oldBg)<4.5,"old minimum is not a safe worst-case bound");
+  }
+
   const ex={sha:"a".repeat(40),run:"1",attempt:"2"};
   const run={name:"Deploy TexasDefined production",path:".github/workflows/deploy-production.yml",head_branch:"main",head_sha:ex.sha,id:1,run_attempt:2,status:"completed",conclusion:"success"};
   const d={id:5,sha:ex.sha,ref:ex.sha,task:"verified-worker-ledger",environment:"texasdefined-verified-worker",payload:{source_run_id:"1",source_run_attempt:"2",commit_sha:ex.sha,worker_version:"88a19f7c-076c-4e0b-943a-9a7170b8596e",verified_at:"2026-12-20T17:52:00Z"}};
