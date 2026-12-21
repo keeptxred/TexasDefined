@@ -43,12 +43,12 @@ jobs:
           git merge-base --is-ancestor "$base" HEAD
           old=('src/data/high-school-football/football-matchups.ts' 'src/routes/texas-high-school-football-matchups.tsx' 'src/routes/texas-high-school-football-matchups_.$slug.tsx' 'src/routes/texas-high-school-football-playoff-brackets.tsx')
           new=('src/data/high-school-football/football-matchup-metadata.ts' 'src/routes/texas-high-school-football-matchups.lazy.tsx' 'src/routes/texas-high-school-football-matchups_.$slug.lazy.tsx' 'src/routes/texas-high-school-football-playoff-brackets.lazy.tsx')
-          printf '%s\n' "${old[@]}" "${new[@]}" scripts/ci/verify-matchup-route-split.mjs .github/workflows/football-matchup-route-split-parity.yml | LC_ALL=C sort > /tmp/matchup-expected
+          printf '%s\n' "${old[@]}" "${new[@]}" src/routeTree.gen.ts scripts/data/validate-high-school-football-platform.mjs scripts/ci/verify-matchup-route-split.mjs .github/workflows/football-matchup-route-split-parity.yml | LC_ALL=C sort > /tmp/matchup-expected
           git diff --name-only "$base" HEAD | LC_ALL=C sort | diff - /tmp/matchup-expected
           node --check scripts/ci/verify-matchup-route-split.mjs
           npm run build -- --sourcemap hidden
           MATCHUP_ARM=candidate node scripts/ci/verify-matchup-route-split.mjs
-          git restore --source="$base" -- "${old[@]}"
+          git restore --source="$base" -- "${old[@]}" src/routeTree.gen.ts
           rm -- "${new[@]}"
           rm -rf dist
           npm run build -- --sourcemap hidden
@@ -68,5 +68,6 @@ jobs:
         with:
           name: football-matchup-route-split-parity
           path: .artifacts/matchups-*.json
+          include-hidden-files: true
           if-no-files-found: error
           retention-days: 7
