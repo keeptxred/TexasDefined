@@ -34,7 +34,13 @@ export function verifyRawHeldPayload(html,slug){
  // Seroval compact null/array serialization must be accepted only when
  // its explicit raw representation is understood. Unknown encoding fails closed.
  for(const k of ['districtPeers','venueLinks','quickFacts','faq']){
-   assert.match(payload,new RegExp(keyPattern(k)+'\\[\\s*\\]'),slug+' raw empty '+k);
+   const matches=[...payload.matchAll(new RegExp(keyPattern(k),'g'))];
+   assert.equal(matches.length,1,slug+' exactly one raw '+k);
+   const rhs=payload.slice(matches[0].index+matches[0][0].length);
+   if(/^\[\s*\]\s*(?=[,}])/.test(rhs))continue;
+   const binding=/^\$R\[(0|[1-9]\d*)\]=\[\s*\]\s*(?=[,}])/.exec(rhs);
+   assert.ok(binding&&/;\$_TSR\.router=\(\$R=>/.test(payload),slug+' raw empty '+k);
+   assert.equal([...payload.matchAll(new RegExp('\\$R\\['+binding[1]+'\\]\\s*=(?!=)','g'))].length,1,slug+' unique raw empty array binding '+k);
  }
  assert.ok(payload.includes(status.description)||payload.includes(status.description.replaceAll('’','\\u2019')),slug+' raw status summary');
  assert.doesNotMatch(payload,/\b(?:uilEnrollment|verifiedFinals|homeVenueName|districtRecord|currentSeasonGames)\b/,slug+' leaked active football fields');
@@ -47,13 +53,26 @@ if(bootstrap){
   const p={...getB039HeldFootballProfile(slug),sponsorPlacement:null};
   const asHtml=x=>'<script>window.data='+JSON.stringify(x)+'</script>';
   verifyRawHeldPayload(asHtml(p),slug);
+  const wire=JSON.stringify(p).replace(/"(districtPeers|venueLinks|quickFacts|faq)":\[\]/g,(_,key,index)=>key+':$R['+(22+index)+']=[]');
+  const seroval=s=>'<script>;$_TSR.router=($R=>$R[0]='+s+')(self.$R.tsr);</script>';
+  verifyRawHeldPayload(seroval(wire),slug);
+  const bound=wire.match(/districtPeers:(\$R\[\d+\])=\[\]/);
+  assert.ok(bound);
+  for(const invalid of [
+   wire.replace(bound[0],bound[0].replace('=[]','=[1]')),
+   wire.replace(bound[0],'districtPeers:'+bound[1]),
+   wire.replace(bound[0],bound[0]+',districtPeers:[1]'),
+   wire.replace(bound[0],bound[0]+',extra:'+bound[1]+'=[1]'),
+   wire.replace(bound[0],bound[0]+'||[]'),
+  ])assert.throws(()=>verifyRawHeldPayload(seroval(invalid),slug));
+  assert.throws(()=>verifyRawHeldPayload('<script>window.data='+wire+'</script>',slug));
   assert.throws(()=>verifyRawHeldPayload(asHtml({...p,program:{uilEnrollment:150}}),slug));
   assert.throws(()=>verifyRawHeldPayload(asHtml({...p,sponsorPlacement:'test'}),slug));
   assert.throws(()=>verifyRawHeldPayload(asHtml({...p,faq:[{question:'fake'}]}),slug));
   assert.throws(()=>verifyRawHeldPayload('<h1>'+slug+'</h1>',slug));
   assert.throws(()=>verifyRawHeldPayload(asHtml(p)+asHtml(p),slug));
  }
- console.log('B039 held browser bootstrap: two valid and ten invalid raw-payload controls passed; no production reads.');
+ console.log('B039 held browser bootstrap: four valid and twenty-two invalid raw-payload controls passed; no production reads.');
  process.exit(0);
 }
 const source=process.env.FOOTBALL_CHROME_SOURCE_SHA||'',worker=process.env.FOOTBALL_EXPECTED_WORKER_VERSION||'';

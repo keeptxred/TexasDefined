@@ -3,6 +3,7 @@ import { createRequire } from "node:module";
 import { mkdir, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { applyReviewedSeguinRemoteCorrection } from "../../src/data/seguin-remote-editorial-correction.ts";
+import { ensureRemoteEvergreenSourceFallback } from "../../src/data/remote-evergreen-source-fallbacks.ts";
 
 const publicOrigin = "https://texasdefined.com";
 const directOrigin = "https://texasdefined-site.freddy-coppola.workers.dev";
@@ -348,6 +349,22 @@ function selfTest() {
     const changed=[...fixture.slice(0,3),...tail];
     assert.deepEqual(applyReviewedSeguinRemoteCorrection(articleSlug,changed).slice(3),tail);
   }
+  // Test the canonical convergence function, including bypassing the remote mapper.
+  const legacyArticle = {slug:articleSlug,body:fixture};
+  const delivered = ensureRemoteEvergreenSourceFallback(legacyArticle);
+  assert.deepEqual(delivered.body,corrected);
+  assert.equal(delivered.sourceUrl,"https://www.tshaonline.org/handbook/entries/seguin-juan-nepomuceno");
+  assert.equal(delivered.body.some(b=>b.type==="heading"&&b.text==="Sources and further reading"),false);
+  const mappedArticle = {slug:articleSlug,body:corrected,sourceName:delivered.sourceName,sourceUrl:delivered.sourceUrl};
+  assert.equal(ensureRemoteEvergreenSourceFallback(mappedArticle),mappedArticle);
+  const extraArticle = {slug:articleSlug,body:[...fixture.slice(0,-1),{type:"list",items:[...listed,"Extra source"]}]};
+  assert.deepEqual(ensureRemoteEvergreenSourceFallback(extraArticle).body.slice(-2),extraArticle.body.slice(-2));
+  const otherArticle = {slug:"sam-houston-texas-life-legacy",body:fixture.slice(0,3)};
+  const otherDelivered = ensureRemoteEvergreenSourceFallback(otherArticle);
+  assert.equal(otherDelivered.body.at(-2).text,"Sources and further reading");
+  assert.equal(otherDelivered.body[0].text,otherArticle.body[0].text);
+  const blueBell = {slug:"blue-bell-ice-cream-brenham-texas-history",body:fixture.slice(0,3)};
+  assert.equal(ensureRemoteEvergreenSourceFallback(blueBell).body,blueBell.body);
   console.log("Seguin postflight offline controls pass: exact signed provenance, stale Worker, wrong canonical, clipped metadata, lost source/reciprocal href, and incomplete matrix all guarded.");
 }
 if(process.argv.includes("--self-test")) selfTest();
