@@ -1,0 +1,40 @@
+{
+  "status": "SOURCE_PREP_ONLY",
+  "records": [
+    {
+      "slug": "premont",
+      "mascot": "Cowboys",
+      "identitySource": "https://pchs.premontisd.net/",
+      "watch": "https://premontisd.net/",
+      "held": false
+    },
+    {
+      "slug": "price-carlisle",
+      "mascot": "Indians",
+      "identitySource": "https://www.carlisleisd.org/",
+      "watch": "https://www.carlisleisd.org/athletics/",
+      "held": false
+    },
+    {
+      "slug": "priddy",
+      "mascot": "Pirates",
+      "identitySource": "https://www.priddyisd.net/article/2341739",
+      "watch": "https://www.priddyisd.net/events",
+      "held": true
+    },
+    {
+      "slug": "princeton",
+      "mascot": "Panthers",
+      "identitySource": "https://pshs.princetonisd.net/",
+      "watch": "https://www.princetonisd.net/departments/athletics/campuses/princeton-senior-high-school",
+      "held": false
+    },
+    {
+      "slug": "progreso",
+      "mascot": "Red Ants",
+      "identitySource": "https://phs.progresoedu.net/",
+      "watch": "https://www.progresoedu.net/campus-information",
+      "held": false
+    }
+  ]
+}

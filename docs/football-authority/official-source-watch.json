@@ -54,6 +54,7 @@
       "fhs.myfisd.com",
       "files-backend.assets.thrillshare.com",
       "fmhs.lisd.net",
+      "ford.quinlanisd.net",
       "frhs.kellerisd.net",
       "furr.houstonisd.org",
       "ghs.georgetownisd.org",
@@ -93,6 +94,7 @@
       "hsisl.harmonytx.org",
       "ihs.italyisd.org",
       "ivsec.apluscharterschools.org",
+      "javelinas.psjaisd.us",
       "jerseyvillage.cfisd.net",
       "jhcisdhhs.ss19.sharpschool.com",
       "jhs.jarrellisd.org",
@@ -141,8 +143,10 @@
       "phs.katyisd.org",
       "phs.pfisd.net",
       "phs.pittsburgisd.net",
+      "premontisd.net",
       "pshs.pisd.edu",
       "pwsh.pisd.edu",
+      "raiders.psjaisd.us",
       "realignment.uiltexas.org",
       "rphs.fortbendisd.gov",
       "scarboroughhs.houstonisd.org",
@@ -170,14 +174,17 @@
       "whs.fortbendisd.gov",
       "whs.pfisd.net",
       "wisdom.houstonisd.org",
+      "wolverines.psjaisd.us",
       "worthing.houstonisd.org",
       "www.academyisd.net",
       "www.aldineisd.org",
       "www.birdvilleschools.net",
+      "www.bolesisd.com",
       "www.boswellathletics.com",
       "www.brazosportisd.net",
       "www.bvisd.net",
       "www.calcoisd.org",
+      "www.carlisleisd.org",
       "www.ccity.esc14.net",
       "www.centerisd.org",
       "www.centerville.k12.tx.us",
@@ -412,7 +419,21 @@
       "www.poteetisd.org",
       "www.pothisd.us",
       "www.pottsboroisd.org",
+      "www.princetonisd.net",
+      "www.progresoedu.net",
+      "www.prosper-isd.net",
       "www.ptisd.org",
+      "www.qcisd.net",
+      "www.qisd.net",
+      "www.quitmanisd.net",
+      "www.rainsisd.org",
+      "www.rallsisd.org",
+      "www.raymondvilleisd.org",
+      "www.reddevilsportsnetwork.com",
+      "www.redoakisd.org",
+      "www.redwaterisd.org",
+      "www.refugioisd.net",
+      "www.rhs.ranger.esc14.net",
       "www.sa-ccs.org",
       "www.scucisd.org",
       "www.strakejesuit.org",
@@ -423,7 +444,8 @@
       "www.uhisd.com",
       "www.uisd.net",
       "www.vviewisd.net",
-      "yates.houstonisd.org"
+      "yates.houstonisd.org",
+      "zephyrisd.net"
     ],
     "sourceCountCap": 1500,
     "perSourceTimeoutMs": 12000,
@@ -3480,6 +3502,181 @@
     {
       "slug": "prairie-lea",
       "url": "https://www.plisd.net/events",
+      "reviewAfter": "2027-03-20",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "premont",
+      "url": "https://premontisd.net/",
+      "reviewAfter": "2027-03-20",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "price-carlisle",
+      "url": "https://www.carlisleisd.org/athletics/",
+      "reviewAfter": "2027-03-20",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "priddy",
+      "url": "https://zephyrisd.net/wp-content/uploads/2026/08/Copy-of-Zephyr-Football-Schedules-2026.pdf",
+      "reviewAfter": "2027-03-20",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "princeton",
+      "url": "https://www.princetonisd.net/departments/athletics/campuses/princeton-senior-high-school",
+      "reviewAfter": "2027-03-20",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "progreso",
+      "url": "https://www.progresoedu.net/campus-information",
+      "reviewAfter": "2027-03-20",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "prosper",
+      "url": "https://www.prosper-isd.net/o/phs/page/sports",
+      "reviewAfter": "2027-03-20",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "prosper-richland",
+      "url": "https://www.prosper-isd.net/o/rhs/page/football",
+      "reviewAfter": "2027-03-20",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "prosper-rock-hill",
+      "url": "https://www.prosper-isd.net/o/rhhs/page/coaches-directory/",
+      "reviewAfter": "2027-03-20",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "prosper-walnut-grove",
+      "url": "https://www.prosper-isd.net/o/wghs/events/",
+      "reviewAfter": "2027-03-20",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "psja-memorial",
+      "url": "https://wolverines.psjaisd.us/school-calendar",
+      "reviewAfter": "2027-03-20",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "psja-north",
+      "url": "https://raiders.psjaisd.us/school-calendar",
+      "reviewAfter": "2027-03-20",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "psja-southwest",
+      "url": "https://javelinas.psjaisd.us/athletics/football",
+      "reviewAfter": "2027-03-20",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "quanah",
+      "url": "https://www.qisd.net/parents-students/athletics/football",
+      "reviewAfter": "2027-03-20",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "queen-city",
+      "url": "https://www.qcisd.net/athletics",
+      "reviewAfter": "2027-03-20",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "quinlan-boles",
+      "url": "https://www.bolesisd.com/extra-curricular-activities-home",
+      "reviewAfter": "2027-03-20",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "quinlan-ford",
+      "url": "https://ford.quinlanisd.net/apps/pages/index.jsp?pREC_ID=staff&type=d&uREC_ID=385785",
+      "reviewAfter": "2027-03-20",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "quitman",
+      "url": "https://www.quitmanisd.net/o/quitman-isd/page/athletics",
+      "reviewAfter": "2027-03-20",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "rains",
+      "url": "https://www.rainsisd.org/athletics",
+      "reviewAfter": "2027-03-20",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "ralls",
+      "url": "https://www.rallsisd.org/apps/pages/index.jsp?pREC_ID=554582&type=d&uREC_ID=240209",
+      "reviewAfter": "2027-03-20",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "ranger",
+      "url": "https://www.rhs.ranger.esc14.net/en-US",
+      "reviewAfter": "2027-03-20",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "rankin",
+      "url": "https://www.reddevilsportsnetwork.com/sport/football/boys/?tab=schedule",
+      "reviewAfter": "2027-03-20",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "raymondville",
+      "url": "https://www.raymondvilleisd.org/athletics",
+      "reviewAfter": "2027-03-20",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "red-oak",
+      "url": "https://www.redoakisd.org/athletics-home/sports/football",
+      "reviewAfter": "2027-03-20",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "redwater",
+      "url": "https://www.redwaterisd.org/football",
+      "reviewAfter": "2027-03-20",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "refugio",
+      "url": "https://www.refugioisd.net/documents/athletic-schedules/447138",
       "reviewAfter": "2027-03-20",
       "contentFingerprint": null,
       "lastObservedAt": null
