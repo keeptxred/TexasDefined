@@ -14,6 +14,29 @@ export type VerifiedFootballSchoolIdentity = {
 // Verify identities classification-first (6A, then 5A through 1A); the original user-supplied seed list
 // must never control profile availability, public order, or enrichment priority.
 export const VERIFIED_FOOTBALL_SCHOOL_IDENTITIES: readonly VerifiedFootballSchoolIdentity[] = [
+  // Batch 049: append only source-checked prospective identities; existing official dates stay intact.
+  {"slug":"texarkana-liberty-eylau","mascot":"Leopards","sourceUrl":"https://www.leisd.net/football","sourceLabel":"Texarkana Liberty-Eylau Leopards official football identity source","verifiedAt":"2026-12-17"},
+  {"slug":"texarkana-texas","mascot":"Tigers","sourceUrl":"https://www.txkisd.net/athletics","sourceLabel":"Texarkana Texas High Tigers official football identity source","verifiedAt":"2026-12-17"},
+  {"slug":"texas-city","mascot":"Stingarees","sourceUrl":"https://tchs.tcisd.org/o/tchs/live-feed?page_no=2","sourceLabel":"Texas City Stingarees official football identity source","verifiedAt":"2026-12-17"},
+  {"slug":"thorndale","mascot":"Bulldogs","sourceUrl":"https://www.thorndale.txed.net/116623?articleID=74011","sourceLabel":"Thorndale Bulldogs official football identity source","verifiedAt":"2026-12-17"},
+  {"slug":"thrall","mascot":"Tigers","sourceUrl":"https://www.thrallisd.org/page/athletic-tickets/","sourceLabel":"Thrall Tigers official football identity source","verifiedAt":"2026-12-17"},
+  {"slug":"three-rivers","mascot":"Bulldogs","sourceUrl":"https://www.vancoevents.com/us/eventlist/trisd","sourceLabel":"Three Rivers Bulldogs official football identity source","verifiedAt":"2026-12-17"},
+  {"slug":"three-way-school","mascot":"Braves","sourceUrl":"https://www.twisd.us/index.php?articleID=85713739&pageID=smartSiteFeed&psqFeed=true","sourceLabel":"Three Way School Braves official football identity source","verifiedAt":"2026-12-17"},
+  {"slug":"throckmorton","mascot":"Greyhounds","sourceUrl":"https://www.throck.org/","sourceLabel":"Throckmorton Greyhounds official football identity source","verifiedAt":"2026-12-17"},
+  {"slug":"timpson","mascot":"Bears","sourceUrl":"https://www.timpsonisd.com/","sourceLabel":"Timpson Bears official football identity source","verifiedAt":"2026-12-17"},
+  {"slug":"tioga","mascot":"Bulldogs","sourceUrl":"https://www.tiogaisd.net/vnews/display.v/SEC/Schools/Departments%7CAthletics%3E%3EFootball","sourceLabel":"Tioga Bulldogs official football identity source","verifiedAt":"2026-12-17"},
+  {"slug":"tmi-episcopal","mascot":"Panthers","sourceUrl":"https://www.tmi-sa.org/athletics","sourceLabel":"TMI Episcopal Panthers official football identity source","verifiedAt":"2026-12-17"},
+  {"slug":"tolar","mascot":"Rattlers","sourceUrl":"https://www.uiltexas.org/football/state-team-mp-archive/tolar-2023-2024-football","sourceLabel":"Tolar Rattlers official football identity source","verifiedAt":"2026-12-17"},
+  {"slug":"tom-bean","mascot":"Tomcats","sourceUrl":"https://tbhs.tbisd.org/","sourceLabel":"Tom Bean Tomcats official football identity source","verifiedAt":"2026-12-17"},
+  {"slug":"tomball","mascot":"Cougars","sourceUrl":"https://ths.tomballisd.net/our-school","sourceLabel":"Tomball Cougars official football identity source","verifiedAt":"2026-12-17"},
+  {"slug":"tomball-memorial","mascot":"Wildcats","sourceUrl":"https://tmhs.tomballisd.net/","sourceLabel":"Tomball Memorial Wildcats official football identity source","verifiedAt":"2026-12-17"},
+  {"slug":"trent","mascot":"Gorillas","sourceUrl":"https://www.trentisd.org/live-feed/","sourceLabel":"Trent Gorillas official football identity source","verifiedAt":"2026-12-17"},
+  {"slug":"trenton","mascot":"Tigers","sourceUrl":"https://www.trentonisd.org/page/athletics","sourceLabel":"Trenton Tigers official football identity source","verifiedAt":"2026-12-17"},
+  {"slug":"trinidad","mascot":"Trojans","sourceUrl":"https://www.trinidadisd.com/","sourceLabel":"Trinidad Trojans official football identity source","verifiedAt":"2026-12-17"},
+  {"slug":"trinity","mascot":"Tigers","sourceUrl":"https://www.trinityisd.net/about","sourceLabel":"Trinity Tigers official football identity source","verifiedAt":"2026-12-17"},
+  {"slug":"troup","mascot":"Tigers","sourceUrl":"https://high.troupisd.org/apps/news/article/2096895","sourceLabel":"Troup Tigers official football identity source","verifiedAt":"2026-12-17"},
+  {"slug":"troy","mascot":"Trojans","sourceUrl":"https://ths.troyisd.org/37175_2","sourceLabel":"Troy Trojans official football identity source","verifiedAt":"2026-12-17"},
+  {"slug":"tulia","mascot":"Hornets","sourceUrl":"https://www.tuliaisd.net/page/athletics/","sourceLabel":"Tulia Hornets official football identity source","verifiedAt":"2026-12-17"},
   // Batch039: 23 active source-verified identities; two status-only holds excluded.
   {"slug":"pampa","mascot":"Harvesters","sourceUrl":"https://www.pampaisd.net/o/hpa/article/3185196","verifiedAt":"2026-12-17","sourceLabel":"Official school, district, or governing-body mascot evidence"},
   {"slug":"panhandle","mascot":"Panthers","sourceUrl":"https://www.panhandleisd.net/page/high-school","verifiedAt":"2026-12-17","sourceLabel":"Official school, district, or governing-body mascot evidence"},
