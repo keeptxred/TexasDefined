@@ -9,19 +9,29 @@ on:
         description: 'County batch 0-10, or all for complete diagnostic (blank = today)'
         required: false
         type: string
+      recover_issue_8358:
+        description: 'One-time evidence-only TPWD batch 2 incident recovery (#8358)'
+        required: false
+        default: false
+        type: boolean
   pull_request:
     branches: [main]
     paths:
       - 'scripts/data/verify-texas-deer-all-counties.mjs'
+      - 'scripts/data/recover-texas-deer-8358.mjs'
+      - 'scripts/data/recover-texas-deer-8358.node-test.mjs'
       - '.github/workflows/verify-texas-deer-all-counties.yml'
   push:
     branches: [main]
     paths:
       - 'scripts/data/verify-texas-deer-all-counties.mjs'
+      - 'scripts/data/recover-texas-deer-8358.mjs'
+      - 'scripts/data/recover-texas-deer-8358.node-test.mjs'
       - '.github/workflows/verify-texas-deer-all-counties.yml'
 
 permissions:
   contents: read
+  actions: read
   issues: write
 
 concurrency:
@@ -37,13 +47,14 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Prove all 254 county entries are assigned to 11 batches
-        run: node scripts/data/verify-texas-deer-all-counties.mjs --self-test
+      - name: Prove 254 county coverage, fail-closed transport and exact incident recovery guard
+        run: node --test scripts/data/recover-texas-deer-8358.node-test.mjs
       - name: Set bounded production batch identity
         if: github.event_name != 'pull_request'
         id: batch
         env:
           REQUESTED: ${{ inputs.batch }}
+          RECOVERY: ${{ inputs.recover_issue_8358 }}
         shell: bash
         run: |
           set -euo pipefail
@@ -52,13 +63,75 @@ jobs:
             selected="$(( $(date -u +%s) / 86400 % 11 ))"
           fi
           [[ "$selected" == 'all' || "$selected" =~ ^([0-9]|10)$ ]] || { echo 'Invalid batch'; exit 1; }
+          if [[ "$RECOVERY" == 'true' ]]; then
+            [[ "$GITHUB_REF" == 'refs/heads/main' && "$GITHUB_EVENT_NAME" == 'workflow_dispatch' && "$GITHUB_RUN_ATTEMPT" == '1' && "$selected" =~ ^([0-9]|10)$ && "$selected" != '2' ]] || { echo 'Recovery needs protected main, attempt one, and one separate healthy batch'; exit 1; }
+          fi
           echo "batch=$selected" >> "$GITHUB_OUTPUT"
       - name: Verify this day's official TPWD county pages
         id: official
         if: github.event_name != 'pull_request'
         env:
           TPWD_COUNTY_BATCH: ${{ steps.batch.outputs.batch }}
-        run: node scripts/data/verify-texas-deer-all-counties.mjs
+          RECOVERY: ${{ inputs.recover_issue_8358 }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ "$RECOVERY" != 'true' ]]; then
+            node scripts/data/verify-texas-deer-all-counties.mjs
+            exit
+          fi
+          dir="$RUNNER_TEMP/tpwd-8358-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          mkdir "$dir"
+          TPWD_COUNTY_EVIDENCE_PATH="$dir/healthy.json" node scripts/data/verify-texas-deer-all-counties.mjs | tee "$dir/healthy.log"
+          tail -n 1 "$dir/healthy.log" > "$dir/healthy-summary.json"
+      - name: Authenticate and claim this one exact TPWD incident recovery
+        if: github.event_name == 'workflow_dispatch' && inputs.recover_issue_8358 && steps.official.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          dir="$RUNNER_TEMP/tpwd-8358-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          api="repos/$GITHUB_REPOSITORY"
+          source=38380faa89558cce80e8d46e3b120e4378f416fc
+          gh api "$api/actions/runs/$GITHUB_RUN_ID" > "$dir/current.json"
+          gh api "$api/actions/runs/50698122288/attempts/1" > "$dir/original.json"
+          gh api "$api/actions/runs/50698122288/attempts/1/jobs?per_page=100" > "$dir/jobs.json"
+          gh api "$api/actions/jobs/156440535126/logs" > "$dir/original.log"
+          gh api "$api/git/ref/heads/main" > "$dir/main.json"
+          gh api "$api/compare/$source...$GITHUB_SHA" > "$dir/compare.json"
+          for p in src/data/texas-places.ts src/data/hunting/deer-season-dates.json scripts/data/verify-texas-deer-all-counties.mjs .github/workflows/verify-texas-deer-all-counties.yml; do
+            mkdir -p "$dir/original/$(dirname "$p")"
+            gh api -H 'Accept: application/vnd.github.raw+json' "$api/contents/$p?ref=$source" > "$dir/original/$p"
+          done
+          node scripts/data/recover-texas-deer-8358.mjs prepare "$dir"
+          [[ "$(gh api "$api/issues/8358" --jq '.state+" "+.title')" == 'open TPWD deer county rules verification failed (batch 2)' ]]
+          marker='<!-- tpwd-8358 exact original 50698122288/1/156440535126 declared once -->'
+          existing="$(gh api --paginate "$api/issues/8358/comments?per_page=100" --jq '.[] | select(.user.login=="github-actions[bot]") | .body')"
+          if grep -Fq -- "$marker" <<< "$existing"; then echo 'One targeted attempt was already claimed'; exit 1; fi
+          claim="$(gh api --method POST "$api/issues/8358/comments" -f body="$marker See https://github.com/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID (claim only; not proof).")"
+          jq -e --arg marker "$marker" '.user.login=="github-actions[bot]" and (.body | startswith($marker)) and (.id | type=="number")' <<< "$claim" >/dev/null
+      - name: Collect all 24 official county witnesses exactly once
+        if: github.event_name == 'workflow_dispatch' && inputs.recover_issue_8358
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          dir="$RUNNER_TEMP/tpwd-8358-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          api="repos/$GITHUB_REPOSITORY"
+          [[ "$(gh api "$api/git/ref/heads/main" --jq '.object.sha')" == "$GITHUB_SHA" ]]
+          TPWD_COUNTY_BATCH=2 TPWD_COUNTY_EVIDENCE_PATH="$dir/recovery.json" node scripts/data/verify-texas-deer-all-counties.mjs
+          gh api "$api/git/ref/heads/main" > "$dir/main.json"
+          node scripts/data/recover-texas-deer-8358.mjs finish "$dir"
+      - name: Publish immutable exact incident evidence
+        if: github.event_name == 'workflow_dispatch' && inputs.recover_issue_8358
+        uses: actions/upload-artifact@v4
+        with:
+          name: tpwd-8358-verified-${{ github.run_id }}-1
+          path: ${{ runner.temp }}/tpwd-8358-${{ github.run_id }}-1/proof.json
+          if-no-files-found: error
+          retention-days: 30
       - name: Open one issue per failing batch
         if: failure() && steps.official.outcome == 'failure'
         env:

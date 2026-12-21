@@ -9,7 +9,7 @@
  */
 import { readFileSync, mkdirSync, writeFileSync } from "node:fs";
 import { createHash } from "node:crypto";
-import { isTransientMuseumTransportError } from "./verify-changed-museum-production.mjs";
+import { isTransientMuseumTransportError, museumHttpFailure } from "./verify-changed-museum-production.mjs";
 import { primaryDestinationHeroSrc, primaryDestinationHeroAlt, isMissingPrimaryDestinationHero, matchesLocalAlvinPrimaryHero } from "./museum-primary-hero.mjs";
 
 const origin = (process.env.TD_PRODUCTION_ORIGIN || "https://texasdefined.com").replace(/\/+$/, "");
@@ -67,7 +67,8 @@ async function get(path) {
 }
 function analyzeRoute(c, doc) {
   const path = "/destination/" + c.slug, issues = [];
-  if (doc.status !== 200) issues.push("HTTP " + doc.status);
+  const httpFailure = museumHttpFailure(path, doc.status);
+  if (httpFailure) return httpFailure;
   if (!doc.type.includes("text/html")) issues.push("not HTML");
   const canonicalTag = (doc.body.match(/<link\b[^>]*rel=["']canonical["'][^>]*>/i) || [])[0] || "";
   const canonical = attr(canonicalTag, "href");

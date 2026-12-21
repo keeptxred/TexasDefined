@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { isMuseumProductionChange, isTransientMuseumTransportError } from "./verify-changed-museum-production.mjs";
+import { isMuseumProductionChange, isTransientMuseumTransportError, museumHttpFailure } from "./verify-changed-museum-production.mjs";
 
 test("museum destination/catalog/template/photo sources trigger complete postdeploy acceptance", () => {
   for (const path of [
@@ -43,4 +43,16 @@ test("only bounded museum transport failures qualify for retry, not content or H
     new Error("Wrong canonical"),
     null,
   ]) assert.equal(isTransientMuseumTransportError(error), false);
+});
+
+
+test("non-200 museum responses remain blocking without fabricated content conclusions", () => {
+  const path = "/destination/texas-country-music-hall-of-fame-carthage";
+  assert.equal(museumHttpFailure(path, 200), null);
+  for (const status of [404, 429, 500, 503]) {
+    assert.deepEqual(museumHttpFailure(path, status), {
+      path, status, canonical: null, robots: null, primaryHero: null,
+      primaryAlt: null, missingPhoto: null, issues: ["HTTP " + status],
+    });
+  }
 });
