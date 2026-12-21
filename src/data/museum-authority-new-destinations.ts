@@ -666,7 +666,7 @@ export const museumAuthorityDestinations: Destination[] = [
       "Loren Mozley’s 1942 mural, Emigrants at Nightfall, returned to its original setting after restoration by Lee Casbeer in 2015, supported by Nolan and Ruth Ryan. Compare this New Deal artwork with the outdoor murals along the Alvin Art Trail.",
       "For a downtown outing, visit the museum during its posted hours, then see the depot exterior at 200 Depot Centre Boulevard and National Oak Park. The Victorian Slover–Rogers Cottage is a separate appointment-only tour. Call ahead for prices, holiday hours and group visits.",
     ],
-    managingAuthority: "Alvin Historical Museum",
+    managingAuthority: "Alvin Museum Society, in partnership with the City of Alvin",
     officialUrl: "https://alvinmuseum.org/",
     address: "300 W Sealy St, Alvin, TX 77511",
     sourceCheckedAt: "2026-11-24",

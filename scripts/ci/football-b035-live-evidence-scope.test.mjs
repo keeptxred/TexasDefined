@@ -1,3 +1,4 @@
+import {batch039PreAssignmentView} from './football-b039-intake.mjs';
 import {batch038PreAssignmentView} from './football-b038-intake.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -5,7 +6,7 @@ import fs from 'node:fs';
 import {batch035LiveEvidenceScope,batch035PreAssignmentView,assertBatch035Worker,batch035PreGraduationView,certifiedBatch035,B035_CERTIFIED_STATE} from './football-b035-intake.mjs';
 import {batch036PreAssignmentView} from './football-b036-intake.mjs';
 import {batch037PreAssignmentView} from './football-b037-intake.mjs';
-const registry=batch036PreAssignmentView(batch037PreAssignmentView(batch038PreAssignmentView(JSON.parse(fs.readFileSync(new URL('../../docs/football-authority/REGISTRY.json',import.meta.url))))));
+const registry=batch036PreAssignmentView(batch037PreAssignmentView(batch038PreAssignmentView(batch039PreAssignmentView(JSON.parse(fs.readFileSync(new URL('../../docs/football-authority/REGISTRY.json',import.meta.url)))))));
 const active=batch035PreGraduationView(registry);
 if(registry.batch.state===B035_CERTIFIED_STATE)test('exact immutable audit closure and strictly rejected tampering',()=>{
  assert.ok(certifiedBatch035(registry));

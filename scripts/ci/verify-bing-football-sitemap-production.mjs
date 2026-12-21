@@ -1,21 +1,20 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import {currentStagedSchoolSlug} from './football-google-eligibility-policy.mjs';
+import {currentStagedSchoolSlug,expectedBingFootballLocations,assertBingFootballLocations} from './football-google-eligibility-policy.mjs';
 const stagedPath='/texas-high-school-football-teams/'+currentStagedSchoolSlug();
 import manifest from '../../src/data/high-school-football/google-index-eligibility.generated.json' with { type: 'json' };
 
 // One bounded acceptance check, no browser cohorts and no sitewide crawl.
 const origin = 'https://texasdefined.com';
 const sitemapPath = '/sitemap-bing-football.xml';
-const heldSlug = 'mesquite-ptaa';
-const heldPath = '/texas-high-school-football-teams/' + heldSlug;
+const heldSlugs = ['mesquite-ptaa','pathway-academy'];
+const heldPaths = heldSlugs.map(slug=>'/texas-high-school-football-teams/'+slug);
 const registry = JSON.parse(readFileSync(new URL('../../docs/football-authority/REGISTRY.json', import.meta.url), 'utf8'));
 assert.equal(registry.schoolRecords.length, 1292, 'Historic football registry size changed');
 assert.equal(new Set(registry.schoolRecords.map((row) => row.slug)).size, 1292, 'Historic football registry must contain unique slugs');
-const held = registry.schoolRecords.filter((row) => row.slug === heldSlug);
-assert.equal(held.length, 1, 'Mesquite PTAA must remain exactly one historic registry record');
-assert.equal(held[0].status, 'NOT_REVIEWED', 'Mesquite PTAA must remain held');
-assert(!manifest.teamIndexableSlugs.includes(heldSlug), 'Mesquite PTAA must not be Google-index eligible');
+const held = registry.schoolRecords.filter(row=>heldSlugs.includes(row.slug));
+assert.equal(held.length,2,'Both exact historical status holds must remain unique');
+for(const slug of heldSlugs){const row=held.find(x=>x.slug===slug);assert.equal(row?.status,'NOT_REVIEWED');assert(!manifest.teamIndexableSlugs.includes(slug));}
 const districts = new Set(registry.schoolRecords.filter((row) => row.association === 'UIL').map((row) =>
   [row.classification.toLowerCase(), row.division === 1 ? 'division-i' : row.division === 2 ? 'division-ii' : null,
     'district', String(row.district)].filter(Boolean).join('-')));
@@ -23,7 +22,7 @@ assert.equal(districts.size, 192, 'Historic UIL district inventory size changed'
 const expectedCount = (1292 - manifest.teamIndexableSlugs.length) +
   (192 - manifest.districtIndexableSlugs.length) - held.length;
 const expectedUrls = [
-  ...registry.schoolRecords.filter((row) => row.slug !== heldSlug && !manifest.teamIndexableSlugs.includes(row.slug))
+  ...registry.schoolRecords.filter((row) => !heldSlugs.includes(row.slug) && !manifest.teamIndexableSlugs.includes(row.slug))
     .map((row) => origin + '/texas-high-school-football-teams/' + row.slug),
   ...[...districts].filter((slug) => !manifest.districtIndexableSlugs.includes(slug))
     .map((slug) => origin + '/texas-high-school-football-districts/' + slug),
@@ -52,7 +51,8 @@ assert.equal(new Set(urls).size, urls.length, 'Bing supplemental feed must have 
 assert(urls.every((url) =>
   /^https:\/\/texasdefined\.com\/texas-high-school-football-(?:teams|districts)\/[a-z0-9-]+$/.test(url)
 ), 'Bing feed must contain only canonical football detail URLs');
-assert(!urls.includes(origin + heldPath), 'Held Mesquite PTAA must be absent from the Bing feed');
+for(const heldPath of heldPaths) assert(!urls.includes(origin+heldPath),'Removed status hold must be absent from Bing feed');
+assert.deepEqual(assertBingFootballLocations(xml,expectedBingFootballLocations(registry,manifest)),urls);
 assert.deepEqual([...urls].sort(), expectedUrls, 'Bing feed must match the exact staged index-eligibility cohort');
 assert(urls.includes(origin + stagedPath),
   'Known staged football page is missing from Bing supplemental feed');
@@ -81,7 +81,7 @@ assert(!(await index.text()).includes(sitemapPath),
 const primary = await get('/sitemap.xml');
 assert.equal(primary.status, 200);
 const primaryXml = await primary.text();
-assert(!primaryXml.includes(origin + heldPath), 'Held Mesquite PTAA must be absent from the Google sitemap');
+for(const heldPath of heldPaths) assert(!primaryXml.includes(origin+heldPath),'Removed status hold must be absent from Google sitemap');
 assert(!primaryXml.includes(origin + stagedPath),
   'Google sitemap must continue excluding staged football pages');
 assert(primaryXml.includes(origin + '/texas-high-school-football-teams/jarrell'),

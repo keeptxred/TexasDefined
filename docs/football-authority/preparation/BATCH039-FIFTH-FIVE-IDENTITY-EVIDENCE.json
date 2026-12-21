@@ -1,0 +1,40 @@
+{
+  "status": "SOURCE_PREP_ONLY",
+  "records": [
+    {
+      "slug": "penelope",
+      "mascot": "Wolverines",
+      "identitySource": "https://www.penelopeisd.org/apps/news/show_news.jsp?REC_ID=1028770&id=0",
+      "watch": "https://www.penelopeisd.org/apps/pages/index.jsp?type=d&uREC_ID=525578",
+      "held": false
+    },
+    {
+      "slug": "perrin-whitt",
+      "mascot": "Pirates",
+      "identitySource": "https://www.pwcisd.net/",
+      "watch": "https://www.pwcisd.net/hs-athletic-tournaments-schedules",
+      "held": false
+    },
+    {
+      "slug": "perryton",
+      "mascot": "Rangers",
+      "identitySource": "https://perrytonisd.org/47024_1",
+      "watch": "https://files.smartsites.parentsquare.com/6857/2026_ranger_football_schedule_-_schedule_2.pdf",
+      "held": false
+    },
+    {
+      "slug": "petersburg",
+      "mascot": "Buffaloes",
+      "identitySource": "https://www.petersburgisd.net/live-feed?page_no=10",
+      "watch": "https://www.petersburgisd.net/page/extracurricular",
+      "held": false
+    },
+    {
+      "slug": "petrolia",
+      "mascot": "Pirates",
+      "identitySource": "https://petroliacisd.org/19610_4",
+      "watch": "https://petroliacisd.org/19612_4",
+      "held": false
+    }
+  ]
+}

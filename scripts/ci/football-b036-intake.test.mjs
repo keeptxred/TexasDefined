@@ -1,3 +1,4 @@
+import {batch039PreAssignmentView} from './football-b039-intake.mjs';
 import {batch038PreAssignmentView} from './football-b038-intake.mjs';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
@@ -6,7 +7,7 @@ import {createHash} from 'node:crypto';
 import {B036_ASSIGNMENT,batch036PreAssignmentView,batch036LiveEvidenceScope,assertBatch036Worker,B035_PROTECTED_REGISTRY_BLOB,batch036PreGraduationView,certifiedBatch036,B036_CERTIFIED_STATE} from './football-b036-intake.mjs';
 import {certifiedBatch035,batch035LiveEvidenceScope} from './football-b035-intake.mjs';
 import {batch037PreAssignmentView} from './football-b037-intake.mjs';
-const actual=batch037PreAssignmentView(batch038PreAssignmentView(JSON.parse(readFileSync(new URL('../../docs/football-authority/REGISTRY.json',import.meta.url),'utf8'))));
+const actual=batch037PreAssignmentView(batch038PreAssignmentView(batch039PreAssignmentView(JSON.parse(readFileSync(new URL('../../docs/football-authority/REGISTRY.json',import.meta.url),'utf8')))));
 const reg=batch036PreGraduationView(actual);
 const prior=batch036PreAssignmentView(reg);
 const blob=r=>{const b=Buffer.from(JSON.stringify(r,null,2)+'\n');return createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex');};

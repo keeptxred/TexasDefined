@@ -1,9 +1,10 @@
+import {batch039PreAssignmentView} from './football-b039-intake.mjs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { B038_ASSIGNMENT, batch038PreAssignmentView, batch038LiveEvidenceScope, assertBatch038Worker, batch038PreGraduationView, certifiedBatch038, B038_CERTIFIED_STATE } from './football-b038-intake.mjs';
 import { certifiedBatch037 } from './football-b037-intake.mjs';
-const actual=JSON.parse(readFileSync(new URL('../../docs/football-authority/REGISTRY.json',import.meta.url),'utf8'));
+const actual=batch039PreAssignmentView(JSON.parse(readFileSync(new URL('../../docs/football-authority/REGISTRY.json',import.meta.url),'utf8')));
 const reg=batch038PreGraduationView(actual);
 const prior=batch038PreAssignmentView(reg);
 test('exact B038 pins actual prior protected B037 historical inventory',()=>{

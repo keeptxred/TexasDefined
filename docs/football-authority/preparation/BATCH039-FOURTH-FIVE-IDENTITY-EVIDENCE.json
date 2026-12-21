@@ -1,0 +1,40 @@
+{
+  "status": "SOURCE_PREP_ONLY",
+  "records": [
+    {
+      "slug": "pearland",
+      "mascot": "Oilers",
+      "identitySource": "https://phs.pearlandisd.org/our-school-phs/campus-profile/about-pearland-high-school",
+      "watch": "https://phs.pearlandisd.org/athletics-phs/mens/football",
+      "held": false
+    },
+    {
+      "slug": "pearland-dawson",
+      "mascot": "Eagles",
+      "identitySource": "https://dhs.pearlandisd.org/athletics-dhs/dhs-athletic-calendar",
+      "watch": "https://dhs.pearlandisd.org/athletics-dhs/mens/football",
+      "held": false
+    },
+    {
+      "slug": "pearsall",
+      "mascot": "Mavericks",
+      "identitySource": "https://www.pearsallisd.org/article/2777504",
+      "watch": "https://www.pearsallisd.org/page/athletics/",
+      "held": false
+    },
+    {
+      "slug": "peaster",
+      "mascot": "Greyhounds",
+      "identitySource": "https://phs.peaster.net/",
+      "watch": "https://www.peaster.net/departments/departments/departments-clone/football",
+      "held": false
+    },
+    {
+      "slug": "pecos",
+      "mascot": "Eagles",
+      "identitySource": "https://www.pbtisd.net/o/phs/article/1995715",
+      "watch": "https://www.pbtisd.net/o/pbtathletics",
+      "held": false
+    }
+  ]
+}

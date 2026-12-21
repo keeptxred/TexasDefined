@@ -14,6 +14,30 @@ export type VerifiedFootballSchoolIdentity = {
 // Verify identities classification-first (6A, then 5A through 1A); the original user-supplied seed list
 // must never control profile availability, public order, or enrichment priority.
 export const VERIFIED_FOOTBALL_SCHOOL_IDENTITIES: readonly VerifiedFootballSchoolIdentity[] = [
+  // Batch039: 23 active source-verified identities; two status-only holds excluded.
+  {"slug":"pampa","mascot":"Harvesters","sourceUrl":"https://www.pampaisd.net/o/hpa/article/3185196","verifiedAt":"2026-12-17","sourceLabel":"Official school, district, or governing-body mascot evidence"},
+  {"slug":"panhandle","mascot":"Panthers","sourceUrl":"https://www.panhandleisd.net/page/high-school","verifiedAt":"2026-12-17","sourceLabel":"Official school, district, or governing-body mascot evidence"},
+  {"slug":"paradise","mascot":"Panthers","sourceUrl":"https://pisd.net/pdf/Panther%20Athletics%20Parent%20Letter%202021-22.pdf#page=1","verifiedAt":"2026-12-17","sourceLabel":"Official school, district, or governing-body mascot evidence"},
+  {"slug":"paris","mascot":"Wildcats","sourceUrl":"https://www.parisisd.net/","verifiedAt":"2026-12-17","sourceLabel":"Official school, district, or governing-body mascot evidence"},
+  {"slug":"paris-chisum","mascot":"Mustangs","sourceUrl":"https://www.chisumisd.org/index.php?articleID=86981031&pageID=smartSiteFeed&psqFeed=true","verifiedAt":"2026-12-17","sourceLabel":"Official school, district, or governing-body mascot evidence"},
+  {"slug":"paris-north-lamar","mascot":"Panthers","sourceUrl":"https://www.northlamar.net/70498_3","verifiedAt":"2026-12-17","sourceLabel":"Official school, district, or governing-body mascot evidence"},
+  {"slug":"parish-episcopal","mascot":"Panthers","sourceUrl":"https://www.parish.org/athletics/inside-panther-athletics","verifiedAt":"2026-12-17","sourceLabel":"Official school, district, or governing-body mascot evidence"},
+  {"slug":"pasadena","mascot":"Eagles","sourceUrl":"https://pasadena.pasadenaisd.org/397727_2","verifiedAt":"2026-12-17","sourceLabel":"Official school, district, or governing-body mascot evidence"},
+  {"slug":"pasadena-dobie","mascot":"Longhorns","sourceUrl":"https://www.pasadenaisd.org/currentnews?articleID=53879","verifiedAt":"2026-12-17","sourceLabel":"Official school, district, or governing-body mascot evidence"},
+  {"slug":"pasadena-memorial","mascot":"Mavericks","sourceUrl":"https://memorial.pasadenaisd.org/campus-history-mission-statement","verifiedAt":"2026-12-17","sourceLabel":"Official school, district, or governing-body mascot evidence"},
+  {"slug":"pasadena-rayburn","mascot":"Texans","sourceUrl":"https://rayburn.pasadenaisd.org/52156_2","verifiedAt":"2026-12-17","sourceLabel":"Official school, district, or governing-body mascot evidence"},
+  {"slug":"pasadena-south-houston","mascot":"Trojans","sourceUrl":"https://southhoustonhs.pasadenaisd.org/12435_4","verifiedAt":"2026-12-17","sourceLabel":"Official school, district, or governing-body mascot evidence"},
+  {"slug":"pattonville-prairiland","mascot":"Patriots","sourceUrl":"https://www.prairiland.net/18351","verifiedAt":"2026-12-17","sourceLabel":"Official school, district, or governing-body mascot evidence"},
+  {"slug":"pearland","mascot":"Oilers","sourceUrl":"https://phs.pearlandisd.org/our-school-phs/campus-profile/about-pearland-high-school","verifiedAt":"2026-12-17","sourceLabel":"Official school, district, or governing-body mascot evidence"},
+  {"slug":"pearland-dawson","mascot":"Eagles","sourceUrl":"https://dhs.pearlandisd.org/athletics-dhs/dhs-athletic-calendar","verifiedAt":"2026-12-17","sourceLabel":"Official school, district, or governing-body mascot evidence"},
+  {"slug":"pearsall","mascot":"Mavericks","sourceUrl":"https://www.pearsallisd.org/article/2777504","verifiedAt":"2026-12-17","sourceLabel":"Official school, district, or governing-body mascot evidence"},
+  {"slug":"peaster","mascot":"Greyhounds","sourceUrl":"https://phs.peaster.net/","verifiedAt":"2026-12-17","sourceLabel":"Official school, district, or governing-body mascot evidence"},
+  {"slug":"pecos","mascot":"Eagles","sourceUrl":"https://www.pbtisd.net/o/phs/article/1995715","verifiedAt":"2026-12-17","sourceLabel":"Official school, district, or governing-body mascot evidence"},
+  {"slug":"penelope","mascot":"Wolverines","sourceUrl":"https://www.penelopeisd.org/apps/news/show_news.jsp?REC_ID=1028770&id=0","verifiedAt":"2026-12-17","sourceLabel":"Official school, district, or governing-body mascot evidence"},
+  {"slug":"perrin-whitt","mascot":"Pirates","sourceUrl":"https://www.pwcisd.net/","verifiedAt":"2026-12-17","sourceLabel":"Official school, district, or governing-body mascot evidence"},
+  {"slug":"perryton","mascot":"Rangers","sourceUrl":"https://perrytonisd.org/47024_1","verifiedAt":"2026-12-17","sourceLabel":"Official school, district, or governing-body mascot evidence"},
+  {"slug":"petersburg","mascot":"Buffaloes","sourceUrl":"https://www.petersburgisd.net/live-feed?page_no=10","verifiedAt":"2026-12-17","sourceLabel":"Official school, district, or governing-body mascot evidence"},
+  {"slug":"petrolia","mascot":"Pirates","sourceUrl":"https://petroliacisd.org/19610_4","verifiedAt":"2026-12-17","sourceLabel":"Official school, district, or governing-body mascot evidence"},
   // Batch038: 22 new official identities; preserve three existing exact source/date/colors records.
   {"slug":"oakridge-arlington","mascot":"Owls","sourceUrl":"https://www.theoakridgeschool.org/news-and-media/academic-enews/2026-27-ashley-read-05-head-of-early-childhood/headofecc1016","verifiedAt":"2026-12-17","sourceLabel":"Official school, district, or governing-body mascot evidence"},
   {"slug":"oakwood","mascot":"Panthers","sourceUrl":"https://www.oakwoodisd.net/live-feed?page_no=11","verifiedAt":"2026-12-17","sourceLabel":"Official school, district, or governing-body mascot evidence"},

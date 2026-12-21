@@ -1,0 +1,40 @@
+{
+  "status": "SOURCE_PREP_ONLY",
+  "records": [
+    {
+      "slug": "pampa",
+      "mascot": "Harvesters",
+      "identitySource": "https://www.pampaisd.net/o/hpa/article/3185196",
+      "watch": "https://www.pampaisd.net/o/hpa",
+      "held": false
+    },
+    {
+      "slug": "panhandle",
+      "mascot": "Panthers",
+      "identitySource": "https://www.panhandleisd.net/page/high-school",
+      "watch": "https://www.panhandlepanthersports.com/",
+      "held": false
+    },
+    {
+      "slug": "paradise",
+      "mascot": "Panthers",
+      "identitySource": "https://pisd.net/pdf/Panther%20Athletics%20Parent%20Letter%202021-22.pdf#page=1",
+      "watch": "https://pisd.net/hsfootball",
+      "held": false
+    },
+    {
+      "slug": "paris",
+      "mascot": "Wildcats",
+      "identitySource": "https://www.parisisd.net/",
+      "watch": "https://phs.parisisd.net/athletics-home",
+      "held": false
+    },
+    {
+      "slug": "paris-chisum",
+      "mascot": "Mustangs",
+      "identitySource": "https://www.chisumisd.org/index.php?articleID=86981031&pageID=smartSiteFeed&psqFeed=true",
+      "watch": "https://chisumisd.org/39570_3",
+      "held": false
+    }
+  ]
+}

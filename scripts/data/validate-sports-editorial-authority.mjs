@@ -19,6 +19,32 @@ const [policies, history, articleBody, articleRoute, rodeoArticle, footballArtic
 const errors = [];
 const assert = (condition, message) => { if (!condition) errors.push(message); };
 
+const [fridayNightRoute, fridayNightLazy] = await Promise.all([
+  read('src/routes/sports.friday-night-lights.tsx'),
+  read('src/routes/sports.friday-night-lights.lazy.tsx'),
+]);
+function fridayNightMetadataAndHistoricalContract(route, body) {
+  const descriptions = [...route.matchAll(/\{\s*name:\s*"description",\s*content:\s*"([^"]+)"\s*\}/g)].map(match => match[1]);
+  return descriptions.length === 1 && descriptions[0] === "Explore Texas high school football traditions, six-man and 11-man games, homecoming, playoffs, stadiums and practical game-day planning." &&
+    descriptions[0].length >= 120 && descriptions[0].length <= 160 &&
+    route.includes('const canonicalPath = "/sports/friday-night-lights";') &&
+    route.includes('rel: "canonical", href: `https://texasdefined.com${canonicalPath}`') &&
+    route.includes('Texas High School Football: Friday Night Lights, Traditions & Game-Day Guide') &&
+    body.includes('For the December 2026 event') &&
+    body.includes('These are examples from this championship, not promises about future events.') &&
+    body.includes('Schedule and spectator policy reviewed December 19, 2026.') &&
+    body.includes('https://www.uiltexas.org/football/state/football-state-championships-spectator-information');
+}
+assert(fridayNightMetadataAndHistoricalContract(fridayNightRoute, fridayNightLazy), 'Friday Night Lights exact descriptive metadata, canonical and dated spectator policy must remain intact.');
+for (const [route, body] of [
+  [fridayNightRoute.replace("Explore Texas high school football traditions, six-man and 11-man games, homecoming, playoffs, stadiums and practical game-day planning.", "Explore Texas high school football traditions, six-man and 11-man games, homecoming, playoffs, stadiums and practical game-day planning.                            Extra unrelated text."), fridayNightLazy],
+  [fridayNightRoute.replace('name: "description"', 'name: "unrelated"'), fridayNightLazy],
+  [fridayNightRoute.replace('/sports/friday-night-lights', '/sports'), fridayNightLazy],
+  [fridayNightRoute, fridayNightLazy.replace('For the December 2026 event', 'For all future championships')],
+  [fridayNightRoute, fridayNightLazy.replace('not promises about future events.', 'guaranteed for future events.')],
+  [fridayNightRoute, fridayNightLazy.replace('reviewed December 19, 2026.', 'reviewed December 21, 2026.')]
+]) assert(!fridayNightMetadataAndHistoricalContract(route, body), 'Friday Night Lights negative metadata/history mutation must fail.');
+
 assert(policies.includes("INTERNAL_LINK_POLICY_VERSION = '2.1.0'"), 'Sports editorial authority release must be governed by internal-link policy 2.1.0.');
 assert(policies.includes("INTERNAL_LINK_POLICY_REVIEWED_AT = '2026-08-14'"), 'Sports editorial authority policy review date must be recorded.');
 assert(policies.includes("'fair','sports-venue'"), 'Article internal-link policy must prefer verified sports-venue entities.');
