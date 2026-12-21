@@ -1,0 +1,40 @@
+{
+  "status": "SOURCE_PREP_ONLY",
+  "records": [
+    {
+      "slug": "psja-north",
+      "mascot": "Raiders",
+      "identitySource": "https://raiders.psjaisd.us/",
+      "watch": "https://raiders.psjaisd.us/school-calendar",
+      "held": false
+    },
+    {
+      "slug": "psja-southwest",
+      "mascot": "Javelinas",
+      "identitySource": "https://javelinas.psjaisd.us/about-us1",
+      "watch": "https://javelinas.psjaisd.us/athletics/football",
+      "held": false
+    },
+    {
+      "slug": "quanah",
+      "mascot": "Indians",
+      "identitySource": "https://meetings.boardbook.org/Documents/DownloadPDF/12961380?org=2244#page=1",
+      "watch": "https://www.qisd.net/parents-students/athletics/football",
+      "held": false
+    },
+    {
+      "slug": "queen-city",
+      "mascot": "Bulldogs",
+      "identitySource": "https://www.qcisd.net/",
+      "watch": "https://www.qcisd.net/athletics",
+      "held": false
+    },
+    {
+      "slug": "quinlan-boles",
+      "mascot": "Hornets",
+      "identitySource": "https://www.bolesisd.com/athletics-home",
+      "watch": "https://www.bolesisd.com/extra-curricular-activities-home",
+      "held": false
+    }
+  ]
+}

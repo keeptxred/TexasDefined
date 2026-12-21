@@ -28,7 +28,7 @@ const FOOTBALL_TEAMS = 'https://texasdefined.com/texas-high-school-football-team
 const FOOTBALL_DISTRICTS = 'https://texasdefined.com/texas-high-school-football-districts/';
 // Independently enforce both explicitly sourced status exclusions. Do not
 // infer a removal from a NOT_REVIEWED row or change eligibility/graduation.
-const REMOVED_FOOTBALL_STATUS_SLUGS = ['mesquite-ptaa','pathway-academy'];
+const REMOVED_FOOTBALL_STATUS_SLUGS = ['mesquite-ptaa','pathway-academy','priddy'];
 export function expectedBingFootballLocations(registry, manifest) {
  const rows=registry.schoolRecords;
  assert.equal(rows.length,1292,'Exact football source registry count');

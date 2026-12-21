@@ -111,6 +111,7 @@ if (DISTRICT_BY_SLUG.size !== 192) {
 for (const district of DISTRICT_BY_SLUG.values()) {
   if (district.slug === '3a-division-ii-district-6') district.sourceUrl = MESQUITE_PTAA_FOOTBALL_STATUS.revisedAlignment;
   if (district.slug === '2a-division-ii-district-3') district.sourceUrl = B039_PATHWAY_REVISED_ALIGNMENT;
+  if (district.slug === '1a-division-ii-district-12') district.sourceUrl = 'https://www.uiltexas.org/files/alignments/1AD2FB_Rvsd6-15.pdf';
   district.programs.sort((left, right) => left.schoolName.localeCompare(right.schoolName));
 }
 
