@@ -1,0 +1,40 @@
+{
+  "status": "SOURCE_PREP_ONLY",
+  "records": [
+    {
+      "slug": "rankin",
+      "mascot": "Red Devils",
+      "identitySource": "https://www.rankinisd.net/o/rankin-isd/page/athletics",
+      "watch": "https://www.reddevilsportsnetwork.com/sport/football/boys/?tab=schedule",
+      "held": false
+    },
+    {
+      "slug": "raymondville",
+      "mascot": "Bearkats",
+      "identitySource": "https://rhs.raymondvilleisd.org/",
+      "watch": "https://www.raymondvilleisd.org/athletics",
+      "held": false
+    },
+    {
+      "slug": "red-oak",
+      "mascot": "Hawks",
+      "identitySource": "https://www.redoakisd.org/post-details/~board/athletic-news/post/the-hawks-have-landed-in-6a-district-11",
+      "watch": "https://www.redoakisd.org/athletics-home/sports/football",
+      "held": false
+    },
+    {
+      "slug": "redwater",
+      "mascot": "Dragons",
+      "identitySource": "https://www.redwaterisd.org/sports-home",
+      "watch": "https://www.redwaterisd.org/football",
+      "held": false
+    },
+    {
+      "slug": "refugio",
+      "mascot": "Bobcats",
+      "identitySource": "https://www.refugioisd.net/",
+      "watch": "https://www.refugioisd.net/documents/athletic-schedules/447138",
+      "held": false
+    }
+  ]
+}

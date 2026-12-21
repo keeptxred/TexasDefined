@@ -14,6 +14,26 @@ export type VerifiedFootballSchoolIdentity = {
 // Verify identities classification-first (6A, then 5A through 1A); the original user-supplied seed list
 // must never control profile availability, public order, or enrichment priority.
 export const VERIFIED_FOOTBALL_SCHOOL_IDENTITIES: readonly VerifiedFootballSchoolIdentity[] = [
+  // Prospective Batch041: exact new mascot evidence; preserve live prior identities.
+  {"slug": "premont", "mascot": "Cowboys", "sourceUrl": "https://pchs.premontisd.net/", "sourceLabel": "Official school or district mascot evidence", "verifiedAt": "2026-12-17"},
+  {"slug": "price-carlisle", "mascot": "Indians", "sourceUrl": "https://www.carlisleisd.org/", "sourceLabel": "Official school or district mascot evidence", "verifiedAt": "2026-12-17"},
+  {"slug": "progreso", "mascot": "Red Ants", "sourceUrl": "https://phs.progresoedu.net/", "sourceLabel": "Official school or district mascot evidence", "verifiedAt": "2026-12-17"},
+  {"slug": "prosper-richland", "mascot": "Raiders", "sourceUrl": "https://www.prosper-isd.net/o/rhs/page/richland-hs-athletics", "sourceLabel": "Official school or district mascot evidence", "verifiedAt": "2026-12-17"},
+  {"slug": "psja-memorial", "mascot": "Wolverines", "sourceUrl": "https://wolverines.psjaisd.us/about-us1", "sourceLabel": "Official school or district mascot evidence", "verifiedAt": "2026-12-17"},
+  {"slug": "psja-north", "mascot": "Raiders", "sourceUrl": "https://raiders.psjaisd.us/", "sourceLabel": "Official school or district mascot evidence", "verifiedAt": "2026-12-17"},
+  {"slug": "psja-southwest", "mascot": "Javelinas", "sourceUrl": "https://javelinas.psjaisd.us/about-us1", "sourceLabel": "Official school or district mascot evidence", "verifiedAt": "2026-12-17"},
+  {"slug": "quanah", "mascot": "Indians", "sourceUrl": "https://meetings.boardbook.org/Documents/DownloadPDF/12961380?org=2244#page=1", "sourceLabel": "Official school or district mascot evidence", "verifiedAt": "2026-12-17"},
+  {"slug": "queen-city", "mascot": "Bulldogs", "sourceUrl": "https://www.qcisd.net/", "sourceLabel": "Official school or district mascot evidence", "verifiedAt": "2026-12-17"},
+  {"slug": "quinlan-boles", "mascot": "Hornets", "sourceUrl": "https://www.bolesisd.com/athletics-home", "sourceLabel": "Official school or district mascot evidence", "verifiedAt": "2026-12-17"},
+  {"slug": "quinlan-ford", "mascot": "Panthers", "sourceUrl": "https://www.quinlanisd.net/?Itemid=227", "sourceLabel": "Official school or district mascot evidence", "verifiedAt": "2026-12-17"},
+  {"slug": "quitman", "mascot": "Bulldogs", "sourceUrl": "https://www.quitmanisd.net/", "sourceLabel": "Official school or district mascot evidence", "verifiedAt": "2026-12-17"},
+  {"slug": "rains", "mascot": "Wildcats", "sourceUrl": "https://www.rainsisd.org/live-feed/?page_no=3", "sourceLabel": "Official school or district mascot evidence", "verifiedAt": "2026-12-17"},
+  {"slug": "ralls", "mascot": "Jackrabbits", "sourceUrl": "https://www.rallsisd.org/", "sourceLabel": "Official school or district mascot evidence", "verifiedAt": "2026-12-17"},
+  {"slug": "ranger", "mascot": "Bulldogs", "sourceUrl": "https://rhs.ranger.esc14.net/en-US/athletics-a626f1e1", "sourceLabel": "Official school or district mascot evidence", "verifiedAt": "2026-12-17"},
+  {"slug": "rankin", "mascot": "Red Devils", "sourceUrl": "https://www.rankinisd.net/o/rankin-isd/page/athletics", "sourceLabel": "Official school or district mascot evidence", "verifiedAt": "2026-12-17"},
+  {"slug": "raymondville", "mascot": "Bearkats", "sourceUrl": "https://rhs.raymondvilleisd.org/", "sourceLabel": "Official school or district mascot evidence", "verifiedAt": "2026-12-17"},
+  {"slug": "redwater", "mascot": "Dragons", "sourceUrl": "https://www.redwaterisd.org/sports-home", "sourceLabel": "Official school or district mascot evidence", "verifiedAt": "2026-12-17"},
+  {"slug": "refugio", "mascot": "Bobcats", "sourceUrl": "https://www.refugioisd.net/", "sourceLabel": "Official school or district mascot evidence", "verifiedAt": "2026-12-17"},
   // Batch039: 23 active source-verified identities; two status-only holds excluded.
   {"slug":"pampa","mascot":"Harvesters","sourceUrl":"https://www.pampaisd.net/o/hpa/article/3185196","verifiedAt":"2026-12-17","sourceLabel":"Official school, district, or governing-body mascot evidence"},
   {"slug":"panhandle","mascot":"Panthers","sourceUrl":"https://www.panhandleisd.net/page/high-school","verifiedAt":"2026-12-17","sourceLabel":"Official school, district, or governing-body mascot evidence"},
