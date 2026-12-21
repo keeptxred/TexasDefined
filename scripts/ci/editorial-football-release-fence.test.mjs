@@ -1,0 +1,69 @@
+import { editorialRotationFence, pendingFootballBatch } from './editorial-football-release-fence.mjs';
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+const sha = 'a'.repeat(40), now = Date.UTC(2026,11,21,17);
+const timestamp = mins => new Date(now-mins*60_000).toISOString();
+const pending = {number:40,state:'ASSIGNED_BATCH_040'};
+const prior = {number:39,state:'VERIFIED_BATCH_039_COMPLETE_WITH_TWO_RESERVED_HOLDS'};
+const complete = {number:40,state:'VERIFIED_BATCH_040_COMPLETE'};
+const run = (status,mins=20,more={}) => ({head_sha:sha,head_branch:'main',status,id:99,run_attempt:1,event:'workflow_run',created_at:timestamp(mins),run_started_at:timestamp(mins),updated_at:timestamp(mins),conclusion:status==='completed'?'success':null,...more});
+const deploy = (status,mins=20,more={}) => run(status,mins,{event:'push',...more});
+const success = (mins=20,more={}) => run('completed',mins,more);
+const proof = {state:'open',baseRef:'main',baseSha:sha,batch:40,stateName:'VERIFIED_BATCH_040_COMPLETE',sourceSha:sha,chromeRun:99,chromeAttempt:1,artifactSha256:'f'.repeat(64),createdAt:timestamp(15)};
+const go = (over={}) => editorialRotationFence({batch:pending,sha,mainCommittedAt:timestamp(20),deployRuns:[],chromeRuns:[],graduationPulls:[],now,...over});
+const cases = [
+  ['actual pending batch, deployment active',{deployRuns:[deploy('in_progress')]} ,'defer: exact current football source deployment'],
+  ['active Chrome',{chromeRuns:[run('in_progress')]} ,'defer: exact current football Chrome'],
+  ['queued Chrome',{chromeRuns:[run('queued')]} ,'defer'],
+  ['older Chrome success cannot defeat active deploy',{deployRuns:[deploy('queued',2)],chromeRuns:[success(20)]},'defer: exact current football source deployment'],
+  ['same ref but nonproduction event cannot lock',{deployRuns:[deploy('queued',2,{event:'pull_request'})],chromeRuns:[run('queued',2,{event:'pull_request'})]},'allow'],
+  ['old first attempt expires',{chromeRuns:[run('in_progress',166)]},'allow'],
+  ['actual later attempt with fresh start is protected',{chromeRuns:[run('in_progress',260,{run_attempt:2,run_started_at:timestamp(3),updated_at:timestamp(2)})]},'defer'],
+  ['actual later attempt queued and just updated is protected',{deployRuns:[deploy('queued',260,{run_attempt:2,run_started_at:null,updated_at:timestamp(2)})]},'defer'],
+  ['other SHA cannot lock',{chromeRuns:[run('queued',3,{head_sha:'b'.repeat(40)})]},'allow'],
+  ['other branch cannot lock',{chromeRuns:[run('queued',3,{head_branch:'bad-branch'})]},'allow'],
+  ['fresh exact commit trigger visibility gap',{mainCommittedAt:timestamp(2)},'defer: new exact pending main'],
+  ['expired commit visibility grace',{},'allow'],
+  ['fresh deployment complete, Chrome pending visibility',{deployRuns:[deploy('completed',3)]},'defer: awaiting automatic Chrome trigger'],
+  ['same-source newer deployment success beats old Chrome success',{deployRuns:[deploy('completed',2)],chromeRuns:[success(20)]},'defer: awaiting automatic Chrome trigger'],
+  ['fresh exact successful Chrome audit grace',{chromeRuns:[success(2)]},'defer: fresh exact Chrome'],
+  ['failed prior source does not indefinitely lock',{deployRuns:[deploy('completed',15)],chromeRuns:[success(12,{conclusion:'failure'})]},'allow'],
+  ['fresh exact graduation open',{chromeRuns:[success(20)],graduationPulls:[proof]},'defer: exact current football graduation'],
+  ['exact Chrome and expired proof grace',{chromeRuns:[success(20)]},'allow'],
+  ['stale graduation PR',{chromeRuns:[success(20)],graduationPulls:[{...proof,createdAt:timestamp(166)}]},'allow'],
+  ['unrelated graduation source',{chromeRuns:[success(20)],graduationPulls:[{...proof,sourceSha:'b'.repeat(40)}]},'allow'],
+  ['wrong graduation attempt',{chromeRuns:[success(20)],graduationPulls:[{...proof,chromeAttempt:2}]},'allow'],
+  ['expired completed run does not lock even if PR open',{chromeRuns:[success(166)],graduationPulls:[proof]},'allow'],
+  ['unverified prep PR',{chromeRuns:[success(20)],graduationPulls:[{...proof,stateName:'ASSIGNED_BATCH_040',sourceSha:null,chromeRun:null,chromeAttempt:null,artifactSha256:null}]},'allow'],
+  ['closed graduation PR',{chromeRuns:[success(20)],graduationPulls:[{...proof,state:'closed'}]},'allow'],
+  ['verified current registry resumes',{batch:complete,chromeRuns:[run('in_progress')]},'allow'],
+  ['exact previous verified reserved-holds state resumes',{batch:prior},'allow'],
+  ['future pending batch exact label',{batch:{number:53,state:'ASSIGNED_BATCH_053'},deployRuns:[deploy('queued')]},'defer'],
+  ['future completion exact label',{batch:{number:53,state:'VERIFIED_BATCH_053_COMPLETE_WITH_DEFERRED_HOLDS'}},'allow'],
+  ['valid historical batch before fence',{batch:{number:38,state:'historical state'}},'allow']
+];
+for (const [name,over,want] of cases) test(name,()=>assert.ok(go(over).startsWith(want), go(over)));
+const bad = [
+  ['missing registry',{batch:null}],
+  ['wrong label',{batch:{number:40,state:'ASSIGNED_BATCH_041'}}],
+  ['unknown state',{batch:{number:40,state:'COMPLETE'}}],
+  ['string batch number',{batch:{number:'40',state:'ASSIGNED_BATCH_040'}}],
+  ['bad main SHA',{sha:'short'}],
+  ['main commit future',{mainCommittedAt:timestamp(-1)}],
+  ['bad source deployment list',{deployRuns:{}}],
+  ['bad source deployment row',{deployRuns:[{head_sha:sha}]}],
+  ['invalid completed conclusion',{chromeRuns:[success(20,{conclusion:null})]}],
+  ['invalid timestamp',{chromeRuns:[run('queued',2,{created_at:'garbage'})]}],
+  ['future run timestamps',{chromeRuns:[run('queued',-1)]}],
+  ['invalid PR list',{graduationPulls:{}}],
+  ['invalid PR record',{graduationPulls:[{...proof,batch:null}]}],
+  ['future PR timestamp',{chromeRuns:[success(20)],graduationPulls:[{...proof,createdAt:timestamp(-1)}]}],
+  ['invalid certificate digest',{chromeRuns:[success(20)],graduationPulls:[{...proof,artifactSha256:'short'}]}],
+];
+for (const [name,over] of bad) test(name+' fails closed',()=>assert.throws(()=>go(over), /Invalid release reservation readback/));
+test('classifier is exact before any workflow API lookup',()=>{
+  assert.equal(pendingFootballBatch(pending),40);
+  assert.equal(pendingFootballBatch(prior),null);
+  assert.equal(pendingFootballBatch(complete),null);
+  assert.throws(()=>pendingFootballBatch({number:40,state:'ASSIGNED_BATCH_039'}));
+});

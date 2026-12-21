@@ -46,14 +46,17 @@ export const Route = createFileRoute('/$kind/$slug')({
       ? import('@/data/food-destination-entity-index').then(({ loadEntityFoodDestinations }) => loadEntityFoodDestinations(entity.kind, entity.slug))
       : Promise.resolve([]);
     if (entity.kind !== 'county') {
-      const [foodDestinations, countySportsVenues, countyStateParks] = await Promise.all([
+      const [foodDestinations, countySportsVenues, countyStateParks, bryanUpdatedAt] = await Promise.all([
         foodDestinationsPromise,
         countySportsVenuesPromise,
         entity.kind === 'city'
           ? import('@/data/state-park-county-index').then(({ getCityStateParkLinks }) => getCityStateParkLinks(entity.slug))
           : Promise.resolve([]),
+        entity.kind === 'city' && entity.slug === 'bryan'
+          ? import('@/data/bryan-city-authority-profile').then(({ bryanCityAuthorityProfile }) => bryanCityAuthorityProfile.updatedAt)
+          : Promise.resolve(undefined),
       ]);
-      return { entity, related, countyProfile: null, localGovernment: null, countySeriesArticle: null, countySportsVenues, foodDestinations, countyStateParks, countyWaterParks: [], countyHistoricSites: null };
+      return { entity, related, bryanUpdatedAt, countyProfile: null, localGovernment: null, countySeriesArticle: null, countySportsVenues, foodDestinations, countyStateParks, countyWaterParks: [], countyHistoricSites: null };
     }
     const countyStateParksPromise = import('@/data/state-park-county-index').then(({ getCountyStateParkLinks }) => getCountyStateParkLinks(entity.slug));
     const countyRvParksPromise = import('@/data/rv-parks/county-index').then(({ loadCountyRvParksSnapshot }) => loadCountyRvParksSnapshot(entity.slug));
@@ -83,7 +86,7 @@ export const Route = createFileRoute('/$kind/$slug')({
       countyHistoricSitesPromise,
     ]);
     const countyEntity = { ...entity, rvParks: countyRvParks, majorEvents: countyMajorEvents };
-    return { entity: countyEntity, related, countyProfile, localGovernment, countySeriesArticle, countySportsVenues, foodDestinations, countyStateParks, countyWaterParks, countyHistoricSites };
+    return { entity: countyEntity, related, bryanUpdatedAt: undefined, countyProfile, localGovernment, countySeriesArticle, countySportsVenues, foodDestinations, countyStateParks, countyWaterParks, countyHistoricSites };
   },
   head: ({ loaderData }) => {
     if (!loaderData) return {};
@@ -113,7 +116,7 @@ export const Route = createFileRoute('/$kind/$slug')({
         imageHeight: countyHeroImage?.height ?? countySeriesArticle?.hero.height,
         type: countySeriesArticle ? 'article' : 'website',
         publishedTime: countySeriesArticle?.publishedAt,
-        modifiedTime: countySeriesArticle?.updatedAt,
+        modifiedTime: countySeriesArticle?.updatedAt ?? loaderData.bryanUpdatedAt,
         robots: indexable ? undefined : 'noindex, follow, max-image-preview:large',
       }),
       links: [canonicalLink(texasDefinedBrand, canonicalPath)],
@@ -140,6 +143,7 @@ function searchIntentTitle(entity: TexasEntityRecord) {
   if (entity.kind === 'county' && entity.slug === 'van-zandt') return 'Van Zandt County, Texas: Canton, Van & First Monday';
   if (entity.kind === 'county' && entity.slug === 'cass') return 'Cass County, Texas: Linden Music, Courthouse & Atlanta';
   if (entity.kind === 'county' && entity.slug === 'brazoria') return 'Brazoria County, Texas: History, Alvin, Angleton & Gulf Coast';
+  if (entity.kind === 'county' && entity.slug === 'brazos') return 'Brazos County, Texas: Bryan, College Station & Aggieland';
   if (entity.kind === 'county' && entity.slug === 'wilbarger') return 'Wilbarger County, Texas: Vernon & Doan’s Crossing';
   if (entity.kind === 'city' && entity.slug === 'bryan') return 'Bryan, Texas: Downtown History, Things to Do & Travel Guide';
   if (entity.kind === 'city' && entity.slug === 'vernon') return 'Vernon, Texas: Bacon City USA & the Western Trail';
@@ -159,6 +163,7 @@ function searchSnippetDescription(entity: TexasEntityRecord) {
   if (entity.kind === 'city' && entity.slug === 'alvin') return 'Explore Alvin, Texas: the 1910 railroad depot, historical museum, Nolan Ryan exhibit, Froberg’s Farm, downtown murals and Bob Briscoe Park.';
   if (entity.kind === 'city' && entity.slug === 'bryan') return 'Explore downtown Bryan history tours, museums, Lake Walk, Midtown Park, the Taco Trail and local events with source-checked visitor planning.';
   if (entity.kind === 'city' && entity.slug === 'van') return 'Plan a Van, Texas stop on I-20 between Dallas and Tyler: oil museum, 1929 discovery, parks, local history and Piney Woods day trips.';
+  if (entity.kind === 'county' && entity.slug === 'brazos') return 'Explore Brazos County, Texas: Bryan’s railroad history, College Station and Texas A&M, the Brazos and Navasota rivers, museums and local events.';
   if (entity.kind === 'county' && entity.slug === 'van-zandt') return 'Explore Van Zandt County, Texas: Canton First Monday, Van oil history, Grand Saline salt, Wills Point railroads and nearby lakes.';
   if (entity.kind === "city" && entity.slug === "vernon") return "Discover Vernon, Texas: Eagle Flat history, Bacon City USA, Roy Orbison murals, two museums and Doan’s Crossing on the Great Western Trail.";
   if (entity.kind === 'agency') {

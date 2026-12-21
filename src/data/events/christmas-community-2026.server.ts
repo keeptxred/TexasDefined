@@ -1220,11 +1220,12 @@ const verifiedOccurrences: ReadonlyArray<Pick<TexasEventRecord,
     "countySlug": "brazos",
     "countyName": "Brazos County",
     "region": "prairies-lakes",
-    "startDate": "2026-12-03",
+    "startDate": "2026-12-08",
     "venueName": "Sue Haswell Memorial Park · 1142 E William Joel Bryan Parkway",
-    "officialEventUrl": "https://www.destinationbryan.com/blog/holiday-guide/",
-    "sourceName": "Destination Bryan tourism bureau",
-    "summary": "Destination Bryan's dated 2026 calendar lists free Holiday Magic on Thursday December 3, 5:30–8:30 p.m., with a snow hill, Santa photos, train rides, lights and family entertainment. This is separate from the November 20 downtown tree lighting."
+    "officialEventUrl": "https://www.bryantx.gov/special-events/holiday-magic/",
+    "sourceName": "City of Bryan Parks and Recreation — December 2 rescheduling notice",
+    "sourceVerifiedAt": "2026-12-21",
+    "summary": "The City of Bryan rescheduled Holiday Magic from December 3 to December 8, 2026, 5:30–8:30 p.m., because rain and wind were forecast. The city described free activities, admission, parking and shuttle service from Blinn College lots E, I and K; this was a distinct event from the November 20 downtown tree lighting. The 2026 edition date is now past."
   },
   {
     "slug": "jefferson-candlelight-tour-dec3",
