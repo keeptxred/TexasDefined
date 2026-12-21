@@ -29,5 +29,41 @@
       "watch": "https://www.san-saba.net/apps/pages/index.jsp?pREC_ID=957734&type=d&uREC_ID=444129",
       "held": false
     }
+  ],
+  "statusOnlyHolds": [
+    {
+      "slug": "san-perlita",
+      "held": true,
+      "checkedAt": "2026-12-21",
+      "originalAlignment": {
+        "association": "UIL",
+        "conference": "1A",
+        "division": 2,
+        "district": 16,
+        "format": "6-Man",
+        "source": "https://realignment.uiltexas.org/alignments/2026/1AD2FB2026.pdf"
+      },
+      "revisedAlignment": {
+        "date": "2026-06-15",
+        "source": "https://www.uiltexas.org/files/alignments/1AD2FB_Rvsd6-15.pdf",
+        "sha256": "a11569b046230f0d78bedea61bb7509ae85061ef443d9fed901243b01b29520e",
+        "bytes": 53127,
+        "listedDistrict16": [
+          "Benavides",
+          "Pawnee",
+          "Runge",
+          "Westhoff Academy"
+        ],
+        "sanPerlitaListed": false
+      },
+      "currentDistrictConfirmed": false,
+      "verifiedCurrentVarsityActivity": null,
+      "cancellationConfirmed": null,
+      "sources": [
+        "https://www.spisd.org/65621_3",
+        "https://www.spisd.org/"
+      ],
+      "note": "Original alignment is historical; revised list omits San Perlita. School athletics directory and flag football material do not establish varsity tackle activity. No result, forfeit, season cancellation or restart is inferred."
+    }
   ]
 }
