@@ -14,6 +14,29 @@ export type VerifiedFootballSchoolIdentity = {
 // Verify identities classification-first (6A, then 5A through 1A); the original user-supplied seed list
 // must never control profile availability, public order, or enrichment priority.
 export const VERIFIED_FOOTBALL_SCHOOL_IDENTITIES: readonly VerifiedFootballSchoolIdentity[] = [
+  // Prospective Batch052: source-verified identity candidates; preserve existing source dates.
+  {"slug":"west-sabine","mascot":"Tigers","sourceUrl":"https://www.westsabineisd.net/page/west-sabine-high-school","sourceLabel":"Official school or district mascot evidence","verifiedAt":"2026-12-18"},
+  {"slug":"westbrook","mascot":"Wildcats","sourceUrl":"https://www.westbrookisd.com/","sourceLabel":"Official school or district mascot evidence","verifiedAt":"2026-12-18"},
+  {"slug":"wharton","mascot":"Tigers","sourceUrl":"https://whs.whartonisd.net/","sourceLabel":"Official school or district mascot evidence","verifiedAt":"2026-12-18"},
+  {"slug":"wheeler","mascot":"Mustangs","sourceUrl":"https://www.wheelerisd.net/","sourceLabel":"Official school or district mascot evidence","verifiedAt":"2026-12-18"},
+  {"slug":"white-deer","mascot":"Bucks","sourceUrl":"https://whitedeerisd.net/","sourceLabel":"Official school or district mascot evidence","verifiedAt":"2026-12-18"},
+  {"slug":"white-oak","mascot":"Roughnecks","sourceUrl":"https://www.wohs.smartsiteshost.com/","sourceLabel":"Official school or district mascot evidence","verifiedAt":"2026-12-18"},
+  {"slug":"whiteface","mascot":"Antelopes","sourceUrl":"https://www.whitefaceschool.net/","sourceLabel":"Official school or district mascot evidence","verifiedAt":"2026-12-18"},
+  {"slug":"whitehouse","mascot":"Wildcats","sourceUrl":"https://www.whitehousewildcats.com/","sourceLabel":"Official school or district mascot evidence","verifiedAt":"2026-12-18"},
+  {"slug":"whitesboro","mascot":"Bearcats","sourceUrl":"https://hs.whitesboroisd.org/","sourceLabel":"Official school or district mascot evidence","verifiedAt":"2026-12-18"},
+  {"slug":"whitewright","mascot":"Tigers","sourceUrl":"https://www.whitewrightisd.com/114013_2","sourceLabel":"Official school or district mascot evidence","verifiedAt":"2026-12-18"},
+  {"slug":"whitharral","mascot":"Panthers","sourceUrl":"https://www.whitharralisd.org/about-us","sourceLabel":"Official school or district mascot evidence","verifiedAt":"2026-12-18"},
+  {"slug":"whitney","mascot":"Wildcats","sourceUrl":"https://high.whitneyisd.org/about-our-school","sourceLabel":"Official school or district mascot evidence","verifiedAt":"2026-12-18"},
+  {"slug":"wichita-falls-city-view","mascot":"Mustangs","sourceUrl":"https://cvjshs.cityview-isd.net/","sourceLabel":"Official school or district mascot evidence","verifiedAt":"2026-12-18"},
+  {"slug":"wichita-falls-legacy","mascot":"Leopards","sourceUrl":"https://legacy.wfisd.net/new","sourceLabel":"Official school or district mascot evidence","verifiedAt":"2026-12-18"},
+  {"slug":"wichita-falls-memorial","mascot":"Mavericks","sourceUrl":"https://memorial.wfisd.net/about","sourceLabel":"Official school or district mascot evidence","verifiedAt":"2026-12-18"},
+  {"slug":"wildorado","mascot":"Mustangs","sourceUrl":"https://www.wildoradoisd.org/district-directory","sourceLabel":"Official school or district mascot evidence","verifiedAt":"2026-12-18"},
+  {"slug":"wimberley","mascot":"Texans","sourceUrl":"https://whs.wimberleyisd.net/","sourceLabel":"Official school or district mascot evidence","verifiedAt":"2026-12-18"},
+  {"slug":"windthorst","mascot":"Trojans","sourceUrl":"https://secondary.windthorstisd.com/","sourceLabel":"Official school or district mascot evidence","verifiedAt":"2026-12-18"},
+  {"slug":"wink","mascot":"Wildcats","sourceUrl":"https://www.wlisd.net/departments/home","sourceLabel":"Official school or district mascot evidence","verifiedAt":"2026-12-18"},
+  {"slug":"winnsboro","mascot":"Red Raiders","sourceUrl":"https://www.winnsboroisd.org/page/contact-information","sourceLabel":"Official school or district mascot evidence","verifiedAt":"2026-12-18"},
+  {"slug":"winona","mascot":"Wildcats","sourceUrl":"https://www.winonaisd.org/o/whs/page/welcome","sourceLabel":"Official school or district mascot evidence","verifiedAt":"2026-12-18"},
+  {"slug":"winters","mascot":"Blizzards","sourceUrl":"https://www.wintersisd.org/o/wss/events","sourceLabel":"Official school or district mascot evidence","verifiedAt":"2026-12-18"},
   // Batch039: 23 active source-verified identities; two status-only holds excluded.
   {"slug":"pampa","mascot":"Harvesters","sourceUrl":"https://www.pampaisd.net/o/hpa/article/3185196","verifiedAt":"2026-12-17","sourceLabel":"Official school, district, or governing-body mascot evidence"},
   {"slug":"panhandle","mascot":"Panthers","sourceUrl":"https://www.panhandleisd.net/page/high-school","verifiedAt":"2026-12-17","sourceLabel":"Official school, district, or governing-body mascot evidence"},
