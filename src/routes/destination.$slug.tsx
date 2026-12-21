@@ -17,7 +17,7 @@ import { AnswerSummary } from "@/components/content/AnswerSummary";
 import { isHoustonBotanicRecyclingOfferActive } from "@/lib/houston-botanic-recycles";
 import { verifiedReviewedAttractionGalleryRights } from "@/lib/reviewed-attraction-gallery-rights";
 import { reviewedBroadcastArchiveRights } from "@/data/broadcast-museum-archive";
-import { broadcastMuseumEditorialIllustration } from "@/data/broadcast-museum-editorial-illustration";
+import { broadcastMuseumEditorialIllustration, broadcastMuseumBuildingRendering } from "@/data/broadcast-museum-editorial-illustration";
 import { ArticleCard } from "@/components/editorial/ArticleCard";
 import { DestinationCard } from "@/components/editorial/DestinationCard";
 import { MuseumDossierContent } from "@/components/editorial/MuseumDossierContent";
@@ -847,6 +847,16 @@ function DestinationPage() {
             <figcaption className="space-y-2 p-4 text-sm leading-6">
               <p>{broadcastMuseumEditorialIllustration.caption}</p>
               <p className="text-xs text-muted-foreground">{broadcastMuseumEditorialIllustration.credit}</p>
+            </figcaption>
+          </figure>
+        )}
+        {destination.slug === "texas-broadcast-museum-kilgore" && (
+          <figure data-broadcast-building-rendering="true" className="mt-6 min-w-0 overflow-hidden border border-border bg-surface">
+            <img src={broadcastMuseumBuildingRendering.src} alt={broadcastMuseumBuildingRendering.alt} width={broadcastMuseumBuildingRendering.width} height={broadcastMuseumBuildingRendering.height} loading="lazy" decoding="async" className="h-auto w-full object-contain" onError={(event) => recoverOrHideImage(event.currentTarget)} />
+            <figcaption className="space-y-2 p-4 text-sm leading-6">
+              <p>{broadcastMuseumBuildingRendering.caption}</p>
+              <p className="text-xs text-muted-foreground">{broadcastMuseumBuildingRendering.credit}</p>
+              <p className="text-xs"><a href={broadcastMuseumBuildingRendering.referenceUrl} target="_blank" rel="noopener noreferrer" className="text-primary underline underline-offset-2">{broadcastMuseumBuildingRendering.referenceLabel}</a></p>
             </figcaption>
           </figure>
         )}

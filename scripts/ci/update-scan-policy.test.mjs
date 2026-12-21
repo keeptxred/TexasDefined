@@ -1190,17 +1190,44 @@ test('Alvin authority release checks all three canonical pages, normal visitor c
     '/county/brazoria': 'Loren Mozley Guide updated 419,080 Official appraisal district contact details Official tax office contact details <a href="/city/alvin">Alvin</a>',
     '/destination/alvin-historical-museum': 'Loren Mozley Emigrants at Nightfall 2026 $5 12 and under <a href="https://bcsummerpassport.org/sites/">Passport</a><a href="/city/alvin">Alvin</a><a href="/county/brazoria">County</a>',
   };
-  const responseFor = (url, stale = false, staleDate = false) => {
+  const alvinDescription = 'Explore Alvin, Texas: the 1910 railroad depot, historical museum, Nolan Ryan exhibit, Froberg’s Farm, downtown murals and Bob Briscoe Park.';
+  const clippedDescription = 'Alvin is a Brazoria County railroad town that began as Morgan, honoring railroad worker Alvin Morgan. After another Texas town was found to use that name,…';
+  const alvinMeta = [
+    ['name', 'description'],
+    ['property', 'og:description'],
+    ['name', 'twitter:description'],
+  ].map(([attr, key]) => '<meta '+attr+'="'+key+'" content="'+alvinDescription+'">');
+  const responseFor = (url, stale = false, staleDate = false, mutateMeta = (tags) => tags) => {
     if (url.pathname === '/sitemap.xml' || url.pathname === '/sitemap-explore.xml') {
       const rows = url.pathname === '/sitemap.xml' ? paths.slice(0,2) : paths.slice(2);
       return new Response('<urlset>' + rows.map(path => '<url><loc>'+origin+path+'</loc><lastmod>'+(staleDate ? '2026-08-04' : '2026-11-24')+'</lastmod></url>').join('') + '</urlset>');
     }
     const body = stale && url.pathname === paths[2] && !url.searchParams.has('deploy_smoke') ? 'Explain the difference between the main historic museum' : contents[url.pathname] + ' 25635261034 26147334682 5822129305 DeGolyer Library No known copyright restrictions';
-    return new Response('<html><head><title>Alvin authority</title><link rel="canonical" href="'+origin+url.pathname+'"></head><body>'+body+'</body></html>');
+    const meta = url.pathname === paths[0] ? mutateMeta([...alvinMeta], url).join('') : '';
+    return new Response('<html><head><title>Alvin authority</title><link rel="canonical" href="'+origin+url.pathname+'">'+meta+'</head><body>'+body+'</body></html>');
   };
   const good = await verifyChangedPages({ plan, head, fetchImpl: async url => responseFor(url) });
   assert.equal(good.length, 5);
   assert.ok(good.every(row => row.passed), JSON.stringify(good));
+  // Each delivery mode must reject the exact old clipped copy, missing tag or
+  // duplicate tag independently for all three search/social snippets.
+  for (const [index, key] of ['description', 'og:description', 'twitter:description'].entries()) {
+    for (const cacheBusted of [true, false]) {
+      for (const kind of ['clipped', 'missing', 'duplicate']) {
+        const bad = await verifyChangedPages({ plan, head, fetchImpl: async url => responseFor(url, false, false, (tags, target) => {
+          if (target.searchParams.has('deploy_smoke') !== cacheBusted) return tags;
+          if (kind === 'clipped') tags[index] = tags[index].replace(alvinDescription, clippedDescription);
+          else if (kind === 'missing') tags.splice(index, 1);
+          else tags.push(tags[index]);
+          return tags;
+        }) });
+        const failure = bad.find(row => row.path === paths[0] && !row.passed);
+        assert.ok(failure, JSON.stringify({ key, cacheBusted, kind, bad }));
+        assert.ok(failure.error.includes(cacheBusted ? 'cache-busted' : 'ordinary visitor URL'), failure.error);
+        assert.ok(failure.error.endsWith('missing, duplicate or clipped '+key), failure.error);
+      }
+    }
+  }
   const stale = await verifyChangedPages({ plan, head, fetchImpl: async url => responseFor(url, true) });
   assert.ok(stale.some(row => row.path === paths[2] && !row.passed && /ordinary visitor URL/.test(row.error)));
   const stalePrice = await verifyChangedPages({ plan, head, fetchImpl: async url => {

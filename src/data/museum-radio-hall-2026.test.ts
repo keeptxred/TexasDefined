@@ -1,5 +1,5 @@
 import { additionalBroadcastArchiveImages, reviewedBroadcastArchiveRights } from "./broadcast-museum-archive";
-import { broadcastMuseumEditorialIllustration } from "./broadcast-museum-editorial-illustration";
+import { broadcastMuseumEditorialIllustration, broadcastMuseumBuildingRendering } from "./broadcast-museum-editorial-illustration";
 import { describe, expect, it } from "vitest";
 import { museumAuthorityDossiers } from "./museum-authority-network";
 import { museumVisitorFaqs } from "./museum-visitor-faqs";
@@ -67,6 +67,21 @@ describe("Texas Broadcast Museum original 2026 radio heritage", () => {
     expect(additionalBroadcastArchiveImages).toHaveLength(4);
     expect(broadcastMuseumEditorialIllustration).not.toHaveProperty("license");
     expect(broadcastMuseumEditorialIllustration).not.toHaveProperty("creator");
+    expect(broadcastMuseumBuildingRendering).toEqual({
+        "src": "/images/texas-broadcast-museum-building-rendering.webp",
+        "width": 1279,
+        "height": 853,
+        "alt": "AI-generated architectural rendering of the Texas Broadcast Museum’s original building at 416 E Main Street in Kilgore.",
+        "caption": "AI-generated architectural approximation of the Texas Broadcast Museum’s original building at 416 E Main Street, based on reference imagery published in Radio World on December 13, 2024. Not a documentary photograph, current exterior verification, or a wayfinding image.",
+        "credit": "Texas Defined · AI-generated architectural rendering",
+        "referenceUrl": "https://www.radioworld.com/news-and-business/texas-broadcast-museum-launches-email-magazine",
+        "referenceLabel": "2024 architectural reference: Radio World"
+    });
+    expect(broadcastMuseumBuildingRendering.src).not.toBe(broadcastMuseumEditorialIllustration.src);
+    expect(museum.hero.src).not.toContain(broadcastMuseumBuildingRendering.src);
+    expect(museum.gallery?.some(item => item.image.src.includes(broadcastMuseumBuildingRendering.src))).toBe(false);
+    expect(broadcastMuseumBuildingRendering).not.toHaveProperty("license");
+    expect(broadcastMuseumBuildingRendering).not.toHaveProperty("creator");
   });
   it("uses rights-cleared historical images and distinguishes them from the current museum", () => {
     const museum = statewideMuseumExpansionWave4Destinations.find((entry) => entry.slug === "texas-broadcast-museum-kilgore")!;

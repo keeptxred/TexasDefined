@@ -82,6 +82,27 @@ try {
           assert.equal((await caption.innerText()).replace(/\s+/g," ").trim(),"AI-generated editorial illustration of vintage broadcasting equipment; not a photograph of the Texas Broadcast Museum or its collection. Texas Defined · AI-generated editorial illustration",name+" exact illustration disclosure and credit");
           assert.equal(await caption.locator('a').count(),0,name+" no invented license or archival source");
           assert.ok(schema.every(item=>!item.includes("/images/texas-broadcast-museum-editorial-illustration.webp")),name+" illustration not misclassified as documentary or licensed-image schema");
+          const rendering=page.locator('figure[data-broadcast-building-rendering="true"]');
+          assert.equal(await rendering.count(),1,name+" exactly one supplemental AI architectural rendering");
+          assert.equal(await rendering.locator('xpath=ancestor::section[@aria-labelledby="destination-photo-archive"]').count(),0,name+" rendering outside the archival gallery");
+          const renderingImg=rendering.locator('img');
+          assert.equal(await renderingImg.count(),1,name+" exact building rendering image");
+          assert.equal(await renderingImg.getAttribute("src"),"/images/texas-broadcast-museum-building-rendering.webp",name+" exact local rendering asset");
+          assert.equal(await renderingImg.getAttribute("alt"),"AI-generated architectural rendering of the Texas Broadcast Museum’s original building at 416 E Main Street in Kilgore.",name+" descriptive synthetic-image alt");
+          assert.equal(await renderingImg.getAttribute("width"),"1279",name+" reserved rendering width");
+          assert.equal(await renderingImg.getAttribute("height"),"853",name+" reserved rendering height");
+          assert.equal(await renderingImg.getAttribute("loading"),"lazy",name+" supplementary rendering lazy loading");
+          await rendering.scrollIntoViewIfNeeded();
+          await renderingImg.evaluate(el=>el.decode());
+          assert.deepEqual(await renderingImg.evaluate(el=>({loaded:el.complete&&el.naturalWidth>0,width:el.naturalWidth,height:el.naturalHeight})),{loaded:true,width:1279,height:853},name+" decoded rendering dimensions");
+          assert.ok(await renderingImg.isVisible(),name+" actual visible rendering");
+          const renderingCaption=rendering.locator('figcaption');
+          assert.ok(await renderingCaption.isVisible(),name+" visible synthetic-building disclaimer");
+          assert.equal((await renderingCaption.innerText()).replace(/\s+/g," ").trim(),"AI-generated architectural approximation of the Texas Broadcast Museum’s original building at 416 E Main Street, based on reference imagery published in Radio World on December 13, 2024. Not a documentary photograph, current exterior verification, or a wayfinding image. Texas Defined · AI-generated architectural rendering 2024 architectural reference: Radio World",name+" exact rendering disclaimer and credit");
+          const reference=renderingCaption.locator('a');
+          assert.equal(await reference.count(),1,name+" reference source only, no invented license");
+          assert.equal(await reference.getAttribute("href"),"https://www.radioworld.com/news-and-business/texas-broadcast-museum-launches-email-magazine",name+" exact dated reference source");
+          assert.ok(schema.every(item=>!item.includes("/images/texas-broadcast-museum-building-rendering.webp")),name+" synthetic rendering not misclassified as documentary or licensed-image schema");
           const archive=page.locator('section[aria-labelledby="destination-photo-archive"] img');
           assert.equal(await archive.count(),6,name+" archival gallery count");
           for (const source of ["https://commons.wikimedia.org/wiki/File:OriginalKBTVandWFAAstationsite.jpg","https://commons.wikimedia.org/wiki/File:Thomas_Edison%2C_full-length_portrait%2C_seated%2C_facing_front%2C_with_phonograph_LCCN89714876.jpg","https://commons.wikimedia.org/wiki/File:Edison's_phonograph%2C_Experimental_Dept.%2C_Orange%2C_N.J_LCCN2003665156.jpg","https://commons.wikimedia.org/wiki/File:Kilgore_May_2016_13_(Main_Street).jpg"]) {

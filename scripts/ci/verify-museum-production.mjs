@@ -108,8 +108,17 @@ function analyzeRoute(c, doc) {
       if (images.length !== 1 || !images[0][0].includes('src="/images/texas-broadcast-museum-editorial-illustration.webp"') || !images[0][0].includes('alt="Illustration of a vintage tabletop radio, television, microphone, studio camera and control console."') || !images[0][0].includes('width="1280"') || !images[0][0].includes('height="853"')) issues.push("wrong or inaccessible editorial illustration image");
       if (!figure.includes("AI-generated editorial illustration of vintage broadcasting equipment; not a photograph of the Texas Broadcast Museum or its collection.") || !figure.includes("Texas Defined · AI-generated editorial illustration") || /<a\b/i.test(figure)) issues.push("missing exact illustration disclosure or invented archival source");
     }
+    const renderingFigures = [...decoded.matchAll(/<figure\b[^>]*data-broadcast-building-rendering="true"[^>]*>[\s\S]*?<\/figure>/gi)];
+    if (renderingFigures.length !== 1) issues.push("missing or duplicate supplemental AI architectural rendering");
+    else {
+      const figure = renderingFigures[0][0];
+      const images = [...figure.matchAll(/<img\b[^>]*>/gi)];
+      if (images.length !== 1 || !images[0][0].includes('src="/images/texas-broadcast-museum-building-rendering.webp"') || !images[0][0].includes('alt="AI-generated architectural rendering of the Texas Broadcast Museum’s original building at 416 E Main Street in Kilgore."') || !images[0][0].includes('width="1279"') || !images[0][0].includes('height="853"') || !images[0][0].includes('loading="lazy"')) issues.push("wrong or inaccessible architectural rendering image");
+      const links = [...figure.matchAll(/<a\b[^>]*>/gi)];
+      if (!figure.includes("AI-generated architectural approximation of the Texas Broadcast Museum’s original building at 416 E Main Street, based on reference imagery published in Radio World on December 13, 2024. Not a documentary photograph, current exterior verification, or a wayfinding image.") || !figure.includes("Texas Defined · AI-generated architectural rendering") || !figure.includes("2024 architectural reference: Radio World") || links.length !== 1 || !links[0][0].includes('href="https://www.radioworld.com/news-and-business/texas-broadcast-museum-launches-email-magazine"')) issues.push("missing exact synthetic-image disclaimer or reference provenance");
+    }
     const schemas = [...decoded.matchAll(/<script\b(?=[^>]*type=["']application\/ld\+json["'])[^>]*>[\s\S]*?<\/script>/gi)];
-    if (!schemas.length || schemas.some(([raw]) => raw.includes("/images/texas-broadcast-museum-editorial-illustration.webp"))) issues.push("supplemental illustration incorrectly published as archival image metadata");
+    if (!schemas.length || schemas.some(([raw]) => raw.includes("/images/texas-broadcast-museum-editorial-illustration.webp") || raw.includes("/images/texas-broadcast-museum-building-rendering.webp"))) issues.push("supplemental illustration or architectural rendering incorrectly published as archival image metadata");
     for (const expected of ["Texas Broadcast Museum Kilgore: Hours, Admission", "416 E Main Street", "500 E Main Street", "903-985-8115", "first responders", "under 12", "lee-harvey-oswald-camera/", "radio-studio/", "creativecommons.org/publicdomain/mark/1.0/", "/explore/region/piney-woods", "/texas-science-technology-industry"]) {
       if (!decoded.includes(expected)) issues.push("missing reviewed museum visitor or metadata evidence: " + expected);
     }
