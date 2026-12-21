@@ -231,3 +231,37 @@ test('live verifier fails on any homepage article-card/detail mismatch, not just
     assert.deepEqual(report.checks[0].discoveryCards[1].failures, []);
   } finally { rmSync(dir, { recursive: true, force: true }); }
 });
+
+test('detail freshness stays bounded without skipping, accepting timeout, or relaxing parity', async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'td-card-concurrency-'));
+  try {
+    const slugs = Array.from({length:7}, (_,i) => `fixture-card-${i}`);
+    const homepage = valid.replace('</main>', slugs.map(slug =>
+      `<article><a href="/article/${slug}">Fixture article</a><p>About 8 minutes</p></article>`).join('')+'</main>');
+    const origins = ['https://texasdefined.com','https://texasdefined-site.freddy-coppola.workers.dev'];
+    let active=0, max=0, seen=[];
+    const html = markup => new Response(markup,{headers:{'Content-Type':'text/html'}});
+    const makeFetch = (fail) => async url => {
+      if (url.pathname === '/') return html(homepage);
+      if (url.pathname.includes('uss-lexington')) return html(validArticle);
+      assert.ok(url.searchParams.has('_td_readtime_fresh'));
+      const slug=url.pathname.split('/').at(-1);
+      seen.push(url.origin+':'+slug);active++;max=Math.max(max,active);
+      try {
+        await new Promise(resolve=>setImmediate(resolve));
+        if(max>3) throw Error('fixture rejects burst above 3');
+        if(fail&&slug===slugs[3]) throw new DOMException('fixture detail timeout','TimeoutError');
+        return html('<main><h1>Fixture</h1><p>About 8 minutes</p></main>');
+      } finally {active--;}
+    };
+    const opt={origins,attempts:1,reportPath:join(dir,'report.json')};
+    const result=await verifyHomepageProduction({...opt,fetchImpl:makeFetch(false)});
+    assert.equal(max,3);assert.equal(seen.length,14);
+    assert.deepEqual(result.checks.map(x=>x.discoveryCards.map(c=>c.slug)),[slugs,slugs]);
+    max=0;seen=[];
+    await assert.rejects(()=>verifyHomepageProduction({...opt,fetchImpl:makeFetch(true)}), /article-request-failed:fixture-card-3/);
+    const report=JSON.parse(readFileSync(opt.reportPath,'utf8'));
+    assert.equal(report.state,'failed');assert.equal(max,3);assert.equal(seen.length,14);
+    assert.ok(report.checks.every(x=>x.discoveryCards[3].detailMinutes===null&&x.discoveryCards[3].status===null));
+  } finally { rmSync(dir,{recursive:true,force:true}); }
+});
