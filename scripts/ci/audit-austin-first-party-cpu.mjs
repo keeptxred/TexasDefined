@@ -31,15 +31,33 @@ function sourceLabel(s) {
   }
   return null;
 }
+function durationsFor(deltas) {
+  const out=[], stack=[];
+  for (const [i,d] of deltas.entries()) {
+    assert(Number.isSafeInteger(d), 'non-integer CPU profile delta at sample '+i);
+    out.push(Math.max(0,d));
+    if(d>0) stack.push(i);
+    let debt=Math.max(0,-d);
+    while(debt>0) {
+      assert(stack.length,'CPU profile timestamp precedes its start at sample '+i);
+      const k=stack.at(-1), used=Math.min(debt,out[k]);
+      out[k]-=used;debt-=used;
+      if(out[k]===0)stack.pop();
+    }
+  }
+  assert.equal(out.reduce((a,b)=>a+b,0),deltas.reduce((a,b)=>a+b,0));
+  return out;
+}
 function attribute(profile,mapFor) {
   const {nodes,samples,timeDeltas}=profile;
   assert(Array.isArray(nodes)&&Array.isArray(samples)&&samples.length>0);
   assert(Array.isArray(timeDeltas)&&samples.length===timeDeltas.length);
   const byId=new Map(nodes.map(n=>[n.id,n.callFrame]));
   assert.equal(byId.size,nodes.length);
+  const durations=durationsFor(timeDeltas);
   const result={totalUs:0,mappedUs:0,mainMappedUs:0,mainUnmappedUs:0,sourceUs:{},otherUs:{}};
   for(let i=0;i<samples.length;i++) {
-    const t=timeDeltas[i], frame=byId.get(samples[i]);assert(frame&&Number.isFinite(t)&&t>=0);
+    const t=durations[i], frame=byId.get(samples[i]);assert(frame, 'missing CPU call frame at sample '+i);
     result.totalUs+=t;
     const chunk=category(frame), main=/^main-/.test(chunk);
     let source=null;
@@ -80,6 +98,9 @@ function selfTest() {
   for (const name of ['../main-abc.js','..js','.hidden.js','a..b.js','a/.b.js','a\\b.js','a%2Fb.js','a.js?x','a.js#x','a.js.map','/main.js','a b.js','a.js\n']) assert(!validAssetBasename(name),name);
   const dotted=attribute({nodes:[{id:1,callFrame:{url:origin+'/assets/destination._slug-DDaFhEoE.js',lineNumber:0,columnNumber:0}}],samples:[1],timeDeltas:[20]},chunk=>{assert(validAssetBasename(chunk));return mapping;});
   assert.equal(dotted.sourceUs['src/a.ts'],20);
+  assert.deepEqual(durationsFor([20,30,-35,50,-50,70]),[15,0,0,0,0,70]);
+  assert.throws(()=>durationsFor([1,-2]));
+  assert.throws(()=>durationsFor([1,0.3]));
   console.log('Austin sampled CPU attribution self test: source map, dotted asset and invalid path controls pass');
 }
 if(process.argv.includes('--self-test')) {selfTest();process.exit(0);}
