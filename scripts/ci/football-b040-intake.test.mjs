@@ -1,9 +1,10 @@
+import {batch041PreAssignmentView} from './football-b041-intake.mjs';
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {readFileSync} from 'node:fs';
 import {B040_ASSIGNMENT,batch040PreAssignmentView,batch040LiveEvidenceScope,batch040PreGraduationView,certifiedBatch040} from './football-b040-intake.mjs';
 import {certifiedBatch039} from './football-b039-intake.mjs';
-const current=JSON.parse(readFileSync(new URL('../../docs/football-authority/REGISTRY.json',import.meta.url),'utf8'));
+const current=batch041PreAssignmentView(JSON.parse(readFileSync(new URL('../../docs/football-authority/REGISTRY.json',import.meta.url),'utf8')));
 const r=batch040PreGraduationView(current);
 test('exact B040 restores immutable B039 and no earlier hold is touched',()=>{
  const p=batch040PreAssignmentView(r);assert.notEqual(p,r);assert.ok(certifiedBatch039(p));assert.ok(batch040LiveEvidenceScope(r));assert.equal(batch040LiveEvidenceScope(p),false);

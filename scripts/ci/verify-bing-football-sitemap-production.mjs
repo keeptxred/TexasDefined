@@ -7,13 +7,13 @@ import manifest from '../../src/data/high-school-football/google-index-eligibili
 // One bounded acceptance check, no browser cohorts and no sitewide crawl.
 const origin = 'https://texasdefined.com';
 const sitemapPath = '/sitemap-bing-football.xml';
-const heldSlugs = ['mesquite-ptaa','pathway-academy'];
+const heldSlugs = ['mesquite-ptaa','pathway-academy','priddy'];
 const heldPaths = heldSlugs.map(slug=>'/texas-high-school-football-teams/'+slug);
 const registry = JSON.parse(readFileSync(new URL('../../docs/football-authority/REGISTRY.json', import.meta.url), 'utf8'));
 assert.equal(registry.schoolRecords.length, 1292, 'Historic football registry size changed');
 assert.equal(new Set(registry.schoolRecords.map((row) => row.slug)).size, 1292, 'Historic football registry must contain unique slugs');
 const held = registry.schoolRecords.filter(row=>heldSlugs.includes(row.slug));
-assert.equal(held.length,2,'Both exact historical status holds must remain unique');
+assert.equal(held.length,3,'All exact removed status holds must remain unique');
 for(const slug of heldSlugs){const row=held.find(x=>x.slug===slug);assert.equal(row?.status,'NOT_REVIEWED');assert(!manifest.teamIndexableSlugs.includes(slug));}
 const districts = new Set(registry.schoolRecords.filter((row) => row.association === 'UIL').map((row) =>
   [row.classification.toLowerCase(), row.division === 1 ? 'division-i' : row.division === 2 ? 'division-ii' : null,

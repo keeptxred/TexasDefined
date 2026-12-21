@@ -1,3 +1,4 @@
+import {batch041PreAssignmentView} from './football-b041-intake.mjs';
 import {createHash} from 'node:crypto';
 const raw=r=>JSON.stringify(r,null,2)+'\n';
 const blob=r=>{const b=Buffer.from(raw(r));return createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex');};
@@ -39,4 +40,4 @@ export function batch040PreGraduationView(reg){
  return pending;
 }
 export const certifiedBatch040=reg=>batch040PreGraduationView(reg)!==reg;
-export function batch040PreAssignmentView(reg){return pendingPreAssignmentView(batch040PreGraduationView(reg));}
+export function batch040PreAssignmentView(reg){return pendingPreAssignmentView(batch040PreGraduationView(batch041PreAssignmentView(reg)));}

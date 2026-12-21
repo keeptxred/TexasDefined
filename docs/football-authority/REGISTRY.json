@@ -15,75 +15,48 @@
     "NOT_REVIEWED": 315
   },
   "batch": {
-    "number": 40,
+    "number": 41,
     "slugs": [
-      "pettus",
-      "pflugerville",
-      "pflugerville-connally",
-      "pflugerville-hendrickson",
-      "pflugerville-weiss",
-      "pharr-san-juan-alamo",
-      "pharr-valley-view",
-      "pilot-point",
-      "pittsburg",
-      "plains",
-      "plainview",
-      "plano",
-      "plano-east",
-      "plano-west",
-      "pleasanton",
-      "ponder",
-      "port-arthur-memorial",
-      "port-isabel",
-      "port-lavaca-calhoun",
-      "port-neches-groves",
-      "post",
-      "poteet",
-      "poth",
-      "pottsboro",
-      "prairie-lea"
+      "premont",
+      "price-carlisle",
+      "priddy",
+      "princeton",
+      "progreso",
+      "prosper",
+      "prosper-richland",
+      "prosper-rock-hill",
+      "prosper-walnut-grove",
+      "psja-memorial",
+      "psja-north",
+      "psja-southwest",
+      "quanah",
+      "queen-city",
+      "quinlan-boles",
+      "quinlan-ford",
+      "quitman",
+      "rains",
+      "ralls",
+      "ranger",
+      "rankin",
+      "raymondville",
+      "red-oak",
+      "redwater",
+      "refugio"
     ],
-    "state": "VERIFIED_BATCH_040_COMPLETE",
+    "state": "ASSIGNED_BATCH_041",
     "dateAssigned": "2026-12-21",
-    "selectionRule": "First 25 unreserved NOT_REVIEWED schools in exact certified Batch039 registry; no substitutes or exceptions",
-    "individuallyVerified": 25,
-    "remainingAssigned": 0,
-    "assignmentBranch": "prep/football-b040-authority-20261217",
+    "selectionRule": "First 25 unreserved NOT_REVIEWED schools in exact certified Batch040 registry; Priddy status-only, no partial graduation authorized",
+    "individuallyVerified": 0,
+    "remainingAssigned": 25,
+    "assignmentBranch": "prep/football-b041-authority-20261217",
     "maxSchoolsPerBatch": 25,
     "currentSchool": null,
-    "nextSchool": null,
-    "implementedOnBranch": 25,
-    "remainingToImplement": 0,
-    "remainingToVerify": 0,
-    "notes": "Protected technical certification of exactly 25 schools after independent original signed Chrome ZIP audit. Preserve three previously reserved NOT_REVIEWED holds and all prior certificates; no Google indexing, manual accessibility acceptance, photo rights, editorial human signoff, or next batch assignment claimed. Source-governed quarterly refresh coverage enrolled through the existing year-round school watch and actionable review queue; checked as source-code evidence only.",
-    "noNextBatchAssigned": true,
-    "technicalAcceptance": {
-      "sourceCommit": "029f87a2bc181080da446dcfe6a4d84697beb1ac",
-      "deploymentRunId": 50852743983,
-      "deploymentRunAttempt": 1,
-      "ledgerId": 8734054366,
-      "worker": "2465e42a-1831-4d6c-84f6-cfcff41f13e3",
-      "chromeRunId": 50864776773,
-      "chromeRunAttempt": 1,
-      "chromeJobId": 156995804634,
-      "artifactId": 17463944724,
-      "artifactBytes": 69876047,
-      "artifactSha256": "7f3ebfe991cf569c562263ded3796014460b85aab8944940dbb8d72c7536f4fb",
-      "schoolCount": 25,
-      "viewports": [
-        1366,
-        390,
-        320
-      ],
-      "schoolCasesPassed": 75,
-      "countyCasesPassed": 25,
-      "independentPngDecodes": 75,
-      "googleSitemapEligible": 19,
-      "googlebotStagedBingOnly": 6,
-      "manifestGitBlob": "23b64dbdc2787f597a9a8bf3d0a15354f66081a7",
-      "officialSourceWatchGitBlob": "1caed9969b9717e95ce585abd855f0683d92bce4",
-      "officialSourceWatchWorkflowGitBlob": "31cd7622f8461baebeba08f23a18dc54cca81aa3"
-    }
+    "nextSchool": "premont",
+    "implementedOnBranch": 0,
+    "remainingToImplement": 25,
+    "remainingToVerify": 25,
+    "notes": "Exact pending assignment; 24 ordinary candidates and Priddy remains NOT_REVIEWED status-only. No prior exception or automatic graduation.",
+    "noNextBatchAssigned": true
   },
   "statusValues": [
     "NOT_REVIEWED",
@@ -30218,7 +30191,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/2AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/premont",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 41
     },
     {
       "id": "uil:price-carlisle",
@@ -30232,7 +30205,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/2AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/price-carlisle",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 41
     },
     {
       "id": "uil:priddy",
@@ -30246,7 +30219,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/1AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/priddy",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 41
     },
     {
       "id": "uil:princeton",
@@ -30260,7 +30233,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/6ABBFB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/princeton",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 41
     },
     {
       "id": "uil:progreso",
@@ -30274,7 +30247,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/3AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/progreso",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 41
     },
     {
       "id": "uil:prosper",
@@ -30288,7 +30261,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/6ABBFB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/prosper",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 41
     },
     {
       "id": "uil:prosper-richland",
@@ -30302,7 +30275,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/5AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/prosper-richland",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 41
     },
     {
       "id": "uil:prosper-rock-hill",
@@ -30316,7 +30289,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/6ABBFB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/prosper-rock-hill",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 41
     },
     {
       "id": "uil:prosper-walnut-grove",
@@ -30330,7 +30303,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/6ABBFB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/prosper-walnut-grove",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 41
     },
     {
       "id": "uil:psja-memorial",
@@ -30344,7 +30317,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/5AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/psja-memorial",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 41
     },
     {
       "id": "uil:psja-north",
@@ -30358,7 +30331,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/6ABBFB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/psja-north",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 41
     },
     {
       "id": "uil:psja-southwest",
@@ -30372,7 +30345,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/5AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/psja-southwest",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 41
     },
     {
       "id": "uil:quanah",
@@ -30386,7 +30359,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/2AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/quanah",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 41
     },
     {
       "id": "uil:queen-city",
@@ -30400,7 +30373,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/3AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/queen-city",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 41
     },
     {
       "id": "uil:quinlan-boles",
@@ -30414,7 +30387,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/2AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/quinlan-boles",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 41
     },
     {
       "id": "uil:quinlan-ford",
@@ -30428,7 +30401,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/4AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/quinlan-ford",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 41
     },
     {
       "id": "uil:quitman",
@@ -30442,7 +30415,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/3AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/quitman",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 41
     },
     {
       "id": "uil:rains",
@@ -30456,7 +30429,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/3AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/rains",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 41
     },
     {
       "id": "uil:ralls",
@@ -30470,7 +30443,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/2AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/ralls",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 41
     },
     {
       "id": "uil:ranger",
@@ -30484,7 +30457,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/1AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/ranger",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 41
     },
     {
       "id": "uil:rankin",
@@ -30498,7 +30471,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/1AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/rankin",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 41
     },
     {
       "id": "uil:raymondville",
@@ -30512,7 +30485,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/3AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/raymondville",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 41
     },
     {
       "id": "uil:red-oak",
@@ -30526,7 +30499,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/6ABBFB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/red-oak",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 41
     },
     {
       "id": "uil:redwater",
@@ -30540,7 +30513,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/3AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/redwater",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 41
     },
     {
       "id": "uil:refugio",
@@ -30554,7 +30527,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/2AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/refugio",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 41
     },
     {
       "id": "uil:rice",

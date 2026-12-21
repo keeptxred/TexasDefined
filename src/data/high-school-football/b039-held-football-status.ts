@@ -146,15 +146,56 @@ const B039_HELD_STATUS = {
         "/texas-high-school-football-teams"
       ]
     ]
+  },
+  "priddy": {
+    "title": "Priddy Football: 2026 Varsity Status",
+    "description": "UIL’s June 15 revision omits Priddy from six-man District 12. The school’s 2026 varsity activity and results have not been verified.",
+    "heading": "Priddy football",
+    "identity": "This status page concerns Priddy ISD in Mills County, Texas; it is not an active varsity football schedule.",
+    "sections": [
+      [
+        "What does the revised UIL alignment show?",
+        "The revised UIL 1A Division II District 12 alignment dated June 15, 2026 lists Blanket, Gustine, Mullin and Zephyr, not Priddy. The former listing is not proof of the school’s current varsity assignment."
+      ],
+      [
+        "What is known about the 2026 season?",
+        "Zephyr ISD’s posted 2026 varsity football schedule identifies the other District 12 teams. Priddy’s 2026 varsity participation and results have not been verified. The absence of a verified schedule or result is not proof that a particular game was canceled or forfeited."
+      ],
+      [
+        "How can readers verify an update?",
+        "Use a revised UIL alignment or an official school-issued varsity record. We withhold game listings, results, and any claims about a future restart until supported by those records."
+      ]
+    ],
+    "sources": [
+      [
+        "UIL June 15 revised alignment (PDF)",
+        "https://www.uiltexas.org/files/alignments/1AD2FB_Rvsd6-15.pdf"
+      ],
+      [
+        "Zephyr ISD 2026 varsity football schedule (PDF)",
+        "https://zephyrisd.net/wp-content/uploads/2026/08/Copy-of-Zephyr-Football-Schedules-2026.pdf"
+      ]
+    ],
+    "internal": [
+      [
+        "Mills County guide",
+        "/county/mills"
+      ],
+      [
+        "Browse Texas high school football teams",
+        "/texas-high-school-football-teams"
+      ]
+    ]
   }
 } as const;
 export const B039_PATHWAY_REVISED_ALIGNMENT = 'https://www.uiltexas.org/files/alignments/FB2AD2_Rvsd10-19.pdf';
 export const B039_PAWNEE_REVISED_ALIGNMENT = 'https://www.uiltexas.org/files/alignments/1AD2FB_Rvsd6-15.pdf';
 export function isB039PathwayRemovedSlug(slug: string | undefined) {
-  return slug === 'pathway-academy';
+  // Legacy name retained for existing callers; Priddy is the next explicitly removed held school.
+  return slug === 'pathway-academy' || slug === 'priddy';
 }
 export function getB039HeldFootballStatus(slug: string) {
-  if (slug === 'pathway-academy' || slug === 'pawnee') return B039_HELD_STATUS[slug];
+  if (slug === 'pathway-academy' || slug === 'pawnee' || slug === 'priddy') return B039_HELD_STATUS[slug];
   return null;
 }
 export function getB039ListedActivityNote(profilePath: string) {
@@ -163,6 +204,7 @@ export function getB039ListedActivityNote(profilePath: string) {
     : null;
 }
 export function getB039StatusCountyLink(county: string) {
+  if (county === 'mills') return { href: '/texas-high-school-football-teams/priddy', label: 'Priddy football status', summary: 'Omitted from UIL’s June 15 revised District 12 alignment; 2026 varsity participation unverified.' };
   if (county === 'howard') return { href: '/texas-high-school-football-teams/pathway-academy', label: 'Pathway Academy football status', summary: 'Originally listed in District 3; omitted from the October 19 revised UIL football alignment.' };
   if (county === 'bee') return { href: '/texas-high-school-football-teams/pawnee', label: 'Pawnee football status', summary: 'UIL lists Pawnee in District 16; its 2026 varsity activity and record remain unverified.' };
   return null;
@@ -171,7 +213,7 @@ export function getB039StatusCountyLink(county: string) {
 export function getB039HeldFootballProfile(slug: string) {
   const status = getB039HeldFootballStatus(slug);
   if (!status) return null;
-  return { slug, displayName: slug === 'pawnee' ? 'Pawnee' : 'Pathway Academy',
+  return { slug, displayName: slug === 'priddy' ? 'Priddy' : slug === 'pawnee' ? 'Pawnee' : 'Pathway Academy',
     program: null, identity: null, enrollmentLink: null, districtPeers: [], districtPath: null,
     venueLinks: [], privateAlignment: null, privateAdmissions: null, editorial: null,
     profileSummary: status.description, quickFacts: [], faq: [] };
