@@ -1,0 +1,35 @@
+{
+  "status": "SOURCE_PREP_ONLY",
+  "records": [
+    {
+      "slug": "odessa-compass-academy",
+      "mascot": "Cougars",
+      "identitySource": "https://www.mycompassacademy.com/staff/?page_no=7",
+      "watch": "https://www.mycompassacademy.com/athletics"
+    },
+    {
+      "slug": "odessa-permian",
+      "mascot": "Panthers",
+      "identitySource": "https://phs.ectorcountyisd.org/our-school/phs-registrars-enrollment-withdrawal-student-records/phs-student-enrollment-withdrawal",
+      "watch": "https://phs.ectorcountyisd.org/teams-organizations/athletics"
+    },
+    {
+      "slug": "odonnell",
+      "mascot": "Eagles",
+      "identitySource": "https://www.odonnell.esc17.net/football",
+      "watch": "https://www.odonnell.esc17.net/football"
+    },
+    {
+      "slug": "oglesby",
+      "mascot": "Tigers",
+      "identitySource": "https://www.oglesbyisd.net/apps/pages/index.jsp?pREC_ID=2525625&type=u&uREC_ID=2025255",
+      "watch": "https://www.oglesbyisd.net/"
+    },
+    {
+      "slug": "olfen",
+      "mascot": "Mustangs",
+      "identitySource": "https://www.olfenisd.net/olfen-isd-pto-news-and-store",
+      "watch": "https://www.olfenisd.net/varsity-football-schedule"
+    }
+  ]
+}

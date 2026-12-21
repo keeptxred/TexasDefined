@@ -15,73 +15,48 @@
     "NOT_REVIEWED": 388
   },
   "batch": {
-    "number": 37,
+    "number": 38,
     "slugs": [
-      "newton",
-      "nixon-smiley",
-      "nocona",
-      "normangee",
-      "north-crowley",
-      "north-dallas",
-      "north-forney",
-      "north-garland",
-      "north-mesquite",
-      "north-richland-hills-birdville",
-      "north-richland-hills-richland",
-      "northside-brandeis",
-      "northside-brennan",
-      "northside-clark",
-      "northside-harlan",
-      "northside-holmes",
-      "northside-jay",
-      "northside-marshall",
-      "northside-oconnor",
-      "northside-sotomayor",
-      "northside-stevens",
-      "northside-taft",
-      "northside-warren",
-      "northwest",
-      "northwest-eaton"
+      "northwest-nelson",
+      "oakridge-arlington",
+      "oakwood",
+      "odem",
+      "odessa",
+      "odessa-compass-academy",
+      "odessa-permian",
+      "odonnell",
+      "oglesby",
+      "olfen",
+      "olney",
+      "olton",
+      "omaha-pewitt",
+      "orange-grove",
+      "orange-little-cypress-mauriceville",
+      "orangefield",
+      "ore-city",
+      "overton",
+      "ozona",
+      "paducah",
+      "paint-rock",
+      "palacios",
+      "palestine",
+      "palestine-westwood",
+      "palmer"
     ],
-    "state": "VERIFIED_BATCH_037_COMPLETE",
+    "state": "ASSIGNED_BATCH_038",
     "dateAssigned": "2026-12-20",
-    "selectionRule": "First 25 unreserved NOT_REVIEWED schools in the exact certified Batch036 registry; no substitutes or exceptions",
-    "individuallyVerified": 25,
-    "remainingAssigned": 0,
-    "assignmentBranch": "prep/football-b037-authority-20261217",
+    "selectionRule": "First 25 unreserved NOT_REVIEWED schools in the exact certified Batch037 registry; no substitutes or exceptions",
+    "individuallyVerified": 0,
+    "remainingAssigned": 25,
+    "assignmentBranch": "prep/football-b038-authority-20261217",
     "maxSchoolsPerBatch": 25,
     "currentSchool": null,
-    "nextSchool": null,
-    "implementedOnBranch": 25,
-    "remainingToImplement": 0,
-    "remainingToVerify": 0,
-    "notes": "Exact 25 technical certifications from signed live Chrome and independently audited original ZIP, 75 unique decoded PNGs, 24 rejected negative controls. No indexing, editorial human review, manual accessibility or photo rights claimed.",
-    "noNextBatchAssigned": true,
-    "technicalAcceptance": {
-      "sourceCommit": "1ddc6373ff4d85f06d89bd7765be9aeb8492f31d",
-      "deploymentRunId": 50689212675,
-      "deploymentRunAttempt": 1,
-      "ledgerId": 8712879116,
-      "worker": "b3aab27d-2820-4d27-87c1-584479f99be3",
-      "chromeRunId": 50691543652,
-      "chromeRunAttempt": 1,
-      "chromeJobId": 156419744663,
-      "artifactId": 17393195427,
-      "artifactBytes": 72093852,
-      "artifactSha256": "2718b8d2f34d5b4d16414572193bb955a5cea8e7aadbd294a8119e035a3e7bee",
-      "schoolCount": 25,
-      "viewports": [
-        1366,
-        390,
-        320
-      ],
-      "schoolCasesPassed": 75,
-      "countyCasesPassed": 25,
-      "independentPngDecodes": 75,
-      "googleSitemapEligible": 18,
-      "googlebotStagedBingOnly": 7,
-      "manifestGitBlob": "23b64dbdc2787f597a9a8bf3d0a15354f66081a7"
-    }
+    "nextSchool": "northwest-nelson",
+    "implementedOnBranch": 0,
+    "remainingToImplement": 25,
+    "remainingToVerify": 25,
+    "notes": "Exact formal intake candidate; no certification. Normal 25-school acceptance required. Mesquite PTAA remains separately held in Batch034.",
+    "noNextBatchAssigned": true
   },
   "statusValues": [
     "NOT_REVIEWED",
@@ -28436,7 +28411,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/6ABBFB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/northwest-nelson",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 38
     },
     {
       "id": "featured:oakridge-arlington",
@@ -28450,7 +28425,7 @@
       "source": "src/data/high-school-football/featured-programs.ts",
       "url": "https://texasdefined.com/texas-high-school-football-teams/oakridge-arlington",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 38
     },
     {
       "id": "uil:oakwood",
@@ -28464,7 +28439,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/1AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/oakwood",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 38
     },
     {
       "id": "uil:odem",
@@ -28478,7 +28453,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/3AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/odem",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 38
     },
     {
       "id": "uil:odessa",
@@ -28492,7 +28467,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/6ABBFB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/odessa",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 38
     },
     {
       "id": "uil:odessa-compass-academy",
@@ -28506,7 +28481,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/3AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/odessa-compass-academy",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 38
     },
     {
       "id": "uil:odessa-permian",
@@ -28520,7 +28495,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/6ABBFB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/odessa-permian",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 38
     },
     {
       "id": "uil:odonnell",
@@ -28534,7 +28509,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/1AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/odonnell",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 38
     },
     {
       "id": "uil:oglesby",
@@ -28548,7 +28523,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/1AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/oglesby",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 38
     },
     {
       "id": "uil:olfen",
@@ -28562,7 +28537,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/1AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/olfen",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 38
     },
     {
       "id": "uil:olney",
@@ -28576,7 +28551,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/2AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/olney",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 38
     },
     {
       "id": "uil:olton",
@@ -28590,7 +28565,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/2AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/olton",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 38
     },
     {
       "id": "uil:omaha-pewitt",
@@ -28604,7 +28579,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/2AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/omaha-pewitt",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 38
     },
     {
       "id": "uil:orange-grove",
@@ -28618,7 +28593,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/3AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/orange-grove",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 38
     },
     {
       "id": "uil:orange-little-cypress-mauriceville",
@@ -28632,7 +28607,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/4AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/orange-little-cypress-mauriceville",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 38
     },
     {
       "id": "uil:orangefield",
@@ -28646,7 +28621,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/3AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/orangefield",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 38
     },
     {
       "id": "uil:ore-city",
@@ -28660,7 +28635,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/2AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/ore-city",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 38
     },
     {
       "id": "uil:overton",
@@ -28674,7 +28649,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/2AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/overton",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 38
     },
     {
       "id": "uil:ozona",
@@ -28688,7 +28663,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/2AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/ozona",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 38
     },
     {
       "id": "uil:paducah",
@@ -28702,7 +28677,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/1AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/paducah",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 38
     },
     {
       "id": "uil:paint-rock",
@@ -28716,7 +28691,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/1AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/paint-rock",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 38
     },
     {
       "id": "uil:palacios",
@@ -28730,7 +28705,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/3AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/palacios",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 38
     },
     {
       "id": "uil:palestine",
@@ -28744,7 +28719,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/4AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/palestine",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 38
     },
     {
       "id": "uil:palestine-westwood",
@@ -28758,7 +28733,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/3AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/palestine-westwood",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 38
     },
     {
       "id": "uil:palmer",
@@ -28772,7 +28747,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/3AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/palmer",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 38
     },
     {
       "id": "uil:pampa",
