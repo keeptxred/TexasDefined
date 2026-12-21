@@ -171,15 +171,15 @@ export const BATCH041_AUTHORITY_FIRST_FIVE = {
     "slug": "priddy",
     "name": "Priddy Pirates",
     "seo": {
-      "title": "Priddy Pirates Football: Schedule & UIL Guide",
-      "description": "Follow Priddy Pirates varsity football with official school updates, documented milestones and the current UIL district."
+      "title": "Priddy Pirates Football: 2026 Status & UIL History",
+      "description": "Priddy’s original 2026 UIL football placement was removed in the June revision. See dated school evidence and why current varsity results are unverified."
     },
     "overview": [
       "The Priddy Pirates are the football identity of the Priddy School campus on State Highway 16 in Mills County. The school’s 2025 Pirate football schedule identifies the program directly. Its date matters: an older page’s current-year copyright does not make the schedule in the article a 2026 schedule.",
       "The district’s August 6, 2025 notice supplies historical schedule evidence but should not be used to resume future fixtures. Third-party schedules can retain proposed dates even if a school later pulls its team. For this program, the lack of a verified 2026 source prevents using those entries to create an active varsity scorecard.",
-      "The state’s 2026–28 alignment includes Priddy in 1A Division II District 12 six-man. That listing is direct evidence of league placement as adopted. It is not evidence the school fielded a varsity team every season of the alignment or actually attended an event listed in an early calendar.",
-      "Local reporting on Mullin’s preseason includes a reported whole-season Priddy cancellation. Priddy’s own accessible schedule material does not independently resolve the 2026 status, so the safer treatment is to keep the roster spot and hold publication of active-current claims. Do not silently remove Priddy or credit an opponent with a win or forfeit.",
-      "The district’s events page is the appropriate channel for a future dated update. Before using any new listing, verify the season and exact varsity team, as the school can advertise a JV game separately. No campus point, old social post or third-party offer substitutes for an official decision or a reliable current fixture."
+      "The February 2026 UIL alignment initially placed Priddy in 1A Division II, District 12 six-man. The June 15 revised UIL sheet lists only Blanket, Gustine, Mullin and Zephyr in District 12, leaving Priddy without a confirmed current varsity district assignment in that revision. The original listing describes the initial placement, not the current revised roster.",
+      "Zephyr ISD's own 2026 varsity schedule, revised July 22, names three district games: Gustine on October 23, Blanket on October 30, and Mullin on November 6. Priddy does not appear on that schedule. Local preseason reporting also described Priddy’s season as canceled, but the school’s accessible records do not independently establish the reason or every individual proposed game’s outcome. Do not credit another school with a win or forfeit or infer a score.",
+      "The district’s events and athletics pages are useful for future dated updates. Verify the season and exact varsity team before relying on any listing; JV and other activities are different records. The current absence from the UIL revision and Zephyr’s schedule is not proof of universal nonparticipation or a future restart. No old schedule or third-party offer establishes a confirmed 2026 varsity game."
     ],
     "faq": [
       {
@@ -195,12 +195,12 @@ export const BATCH041_AUTHORITY_FIRST_FIVE = {
         "answer": "2025. The article is dated August 6, 2025."
       },
       {
-        "question": "Does the state district list clear the 2026 season?",
-        "answer": "No. It establishes placement only."
+        "question": "Is Priddy currently listed in UIL District 12?",
+        "answer": "Not in the June 15, 2026 revised alignment. The February original placement was 1A Division II, District 12; the revised list has four other schools."
       },
       {
         "question": "Why are current results not listed here?",
-        "answer": "A pre-season cancellation was reported and the direct school evidence does not confirm 2026 varsity participation."
+        "answer": "The June UIL revision omits Priddy, Zephyr's revised varsity schedule does not list it, and local reporting described a preseason cancellation. No direct school or governing result verifies a 2026 varsity game."
       },
       {
         "question": "Does an old proposed fixture count as a forfeit?",
@@ -216,25 +216,28 @@ export const BATCH041_AUTHORITY_FIRST_FIVE = {
         "sourceLabel": "Official school district or state football record"
       },
       {
-        "date": "2026",
-        "title": "UIL district placement remains listed",
-        "body": "The current realignment still includes Priddy in 1A Division II District 12, which does not by itself certify participation in specific games.",
-        "sourceUrl": "https://realignment.uiltexas.org/alignments/2026/1AD2FB2026.pdf",
-        "sourceLabel": "Official school district or state football record"
+        "date": "2026-06-15",
+        "title": "UIL revision omits Priddy",
+        "body": "The original February placement was 1A Division II District 12. The June 15 revision lists Blanket, Gustine, Mullin and Zephyr instead.",
+        "sourceUrl": "https://www.uiltexas.org/files/alignments/1AD2FB_Rvsd6-15.pdf",
+        "sourceLabel": "UIL revised official football alignment"
       },
       {
-        "date": "2026–28",
-        "title": "Current UIL alignment",
-        "body": "Priddy Pirates appear in 1A Division 2 District 12 on the active state football sheet.",
-        "sourceUrl": "https://realignment.uiltexas.org/alignments/2026/1AD2FB2026.pdf",
-        "sourceLabel": "Official school district or state football record"
+        "date": "2026-07-22",
+        "title": "District opponent revises its varsity schedule",
+        "body": "Zephyr ISD's revised varsity schedule lists district games with Gustine, Blanket and Mullin; none with Priddy. A schedule alone does not establish outcomes.",
+        "sourceUrl": "https://zephyrisd.net/wp-content/uploads/2026/08/Copy-of-Zephyr-Football-Schedules-2026.pdf",
+        "sourceLabel": "Official Zephyr ISD 2026 varsity schedule"
       }
     ],
     "watch": "https://www.priddyisd.net/events",
     "sources": [
       "https://www.priddyisd.net/events",
       "https://www.priddyisd.net/article/2341739",
-      "https://realignment.uiltexas.org/alignments/2026/1AD2FB2026.pdf"
+      "https://realignment.uiltexas.org/alignments/2026/1AD2FB2026.pdf",
+      "https://www.uiltexas.org/files/alignments/1AD2FB_Rvsd6-15.pdf",
+      "https://zephyrisd.net/wp-content/uploads/2026/08/Copy-of-Zephyr-Football-Schedules-2026.pdf",
+      "https://www.priddyisd.net/page/athletics"
     ],
     "association": "UIL",
     "classification": "1A",
@@ -251,8 +254,10 @@ export const BATCH041_AUTHORITY_FIRST_FIVE = {
       "hold": true,
       "historicalScheduleYear": 2025,
       "verifiedCurrentVarsityActivity": null,
-      "reason": "Primary school 2025 PDF is stale; reporting from opponent coach interview indicates cancellation before 2026 kickoff; no first-party dated 2026 varsity evidence or direct cancellation confirmation.",
-      "independentPublicReport": "https://www.brownwoodnews.com/wpb_gallery/gridiron-glance-26-mullin-bulldogs/"
+      "reason": "June 15 official UIL football revision omits Priddy from the original District 12 placement. Zephyr's July 22 official varsity schedule omits Priddy; local preseason accounts report season cancellation. No direct Priddy school cancellation notice or verified 2026 varsity result; preserve status-only hold, no scores or restart.",
+      "independentPublicReport": "https://www.brownwoodnews.com/wpb_gallery/gridiron-glance-26-mullin-bulldogs/",
+      "originalAlignmentOnly": true,
+      "currentDistrictConfirmed": false
     }
   },
   "princeton": {
