@@ -14,6 +14,28 @@ export type VerifiedFootballSchoolIdentity = {
 // Verify identities classification-first (6A, then 5A through 1A); the original user-supplied seed list
 // must never control profile availability, public order, or enrichment priority.
 export const VERIFIED_FOOTBALL_SCHOOL_IDENTITIES: readonly VerifiedFootballSchoolIdentity[] = [
+  // Prospective Batch050: source-verified identity candidates; preserve existing source dates.
+  {"slug":"turkey-valley","mascot":"Patriots","sourceUrl":"https://www.valleypatriots.com/","sourceLabel":"Official school or district mascot evidence","verifiedAt":"2026-12-17"},
+  {"slug":"tuscola-jim-ned","mascot":"Indians","sourceUrl":"https://schools.jimned.esc14.net/page/JohnathonMcclure-Home","sourceLabel":"Official school or district mascot evidence","verifiedAt":"2026-12-17"},
+  {"slug":"tyler-chapel-hill","mascot":"Bulldogs","sourceUrl":"https://chhs.chapelhillisd.org/","sourceLabel":"Official school or district mascot evidence","verifiedAt":"2026-12-17"},
+  {"slug":"universal-city-randolph","mascot":"Ro-Hawks","sourceUrl":"https://rss.rfisd.net/apps/pages/index.jsp?pREC_ID=1170728&type=d&uREC_ID=767814","sourceLabel":"Official school or district mascot evidence","verifiedAt":"2026-12-17"},
+  {"slug":"uvalde","mascot":"Coyotes","sourceUrl":"https://athletics.ucisd.net/o/athletics/page/schedules","sourceLabel":"Official school or district mascot evidence","verifiedAt":"2026-12-17"},
+  {"slug":"valera-panther-creek","mascot":"Panthers","sourceUrl":"https://www.pcreek.net/en-US/football-7219de03","sourceLabel":"Official school or district mascot evidence","verifiedAt":"2026-12-17"},
+  {"slug":"valley-mills","mascot":"Eagles","sourceUrl":"https://www.vmisd.net/page/athletics-home","sourceLabel":"Official school or district mascot evidence","verifiedAt":"2026-12-17"},
+  {"slug":"valley-view","mascot":"Eagles","sourceUrl":"https://www.vvisd.net/9238_4","sourceLabel":"Official school or district mascot evidence","verifiedAt":"2026-12-17"},
+  {"slug":"van","mascot":"Vandals","sourceUrl":"https://www.vanisd.org/o/athletics/live-feed","sourceLabel":"Official school or district mascot evidence","verifiedAt":"2026-12-17"},
+  {"slug":"van-alstyne","mascot":"Panthers","sourceUrl":"https://www.vanalstyneisd.org/apps/news/article/2260754?categoryId=6123","sourceLabel":"Official school or district mascot evidence","verifiedAt":"2026-12-17"},
+  {"slug":"van-horn","mascot":"Eagles","sourceUrl":"https://www.ccaisd.net/athletic-handbook-2025-26","sourceLabel":"Official school or district mascot evidence","verifiedAt":"2026-12-20"},
+  {"slug":"van-vleck","mascot":"Leopards","sourceUrl":"https://high-school.vvisd.org/","sourceLabel":"Official school or district mascot evidence","verifiedAt":"2026-12-17"},
+  {"slug":"vanderbilt-industrial","mascot":"Cobras","sourceUrl":"https://www.industrialisd.org/en-US/industrial-high-school-8875c0dc","sourceLabel":"Official school or district mascot evidence","verifiedAt":"2026-12-17"},
+  {"slug":"vega","mascot":"Longhorns","sourceUrl":"https://www.vegalonghorn.com/","sourceLabel":"Official school or district mascot evidence","verifiedAt":"2026-12-17"},
+  {"slug":"venus","mascot":"Bulldogs","sourceUrl":"https://www.vhs.venusisd.net/","sourceLabel":"Official school or district mascot evidence","verifiedAt":"2026-12-17"},
+  {"slug":"veribest","mascot":"Falcons","sourceUrl":"https://www.veribestisd.net/page/football","sourceLabel":"Official school or district mascot evidence","verifiedAt":"2026-12-17"},
+  {"slug":"vernon","mascot":"Lions","sourceUrl":"https://www.vernonisd.org/live-feed/?page_no=39","sourceLabel":"Official school or district mascot evidence","verifiedAt":"2026-12-17"},
+  {"slug":"vernon-northside","mascot":"Indians","sourceUrl":"https://www.northsideisd.us/football","sourceLabel":"Official school or district mascot evidence","verifiedAt":"2026-12-17"},
+  {"slug":"victoria-east","mascot":"Titans","sourceUrl":"https://shields.visd.net/o/vehs/page/football","sourceLabel":"Official school or district mascot evidence","verifiedAt":"2026-12-17"},
+  {"slug":"victoria-west","mascot":"Warriors","sourceUrl":"https://hopkins.visd.net/o/vwhs/article/2359278","sourceLabel":"Official school or district mascot evidence","verifiedAt":"2026-12-17"},
+  {"slug":"vidor","mascot":"Pirates","sourceUrl":"https://vhs.vidorisd.org/","sourceLabel":"Official school or district mascot evidence","verifiedAt":"2026-12-17"},
   // Batch039: 23 active source-verified identities; two status-only holds excluded.
   {"slug":"pampa","mascot":"Harvesters","sourceUrl":"https://www.pampaisd.net/o/hpa/article/3185196","verifiedAt":"2026-12-17","sourceLabel":"Official school, district, or governing-body mascot evidence"},
   {"slug":"panhandle","mascot":"Panthers","sourceUrl":"https://www.panhandleisd.net/page/high-school","verifiedAt":"2026-12-17","sourceLabel":"Official school, district, or governing-body mascot evidence"},

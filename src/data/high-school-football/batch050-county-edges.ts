@@ -256,3 +256,5 @@ export const BATCH050_RUNTIME = [
   }
 ] as const;
 export const BATCH050_PRESERVED_IDENTITY_SLUGS = ["tyler","tyler-legacy"] as const;
+// Client-only reciprocal school-campus edges from the exact source-ready roster.
+export const BATCH050_COUNTY_EDGES = BATCH050_RUNTIME.map(({slug,county,name}) => ({slug,county,name,context: `${name} football guide and verified school-campus county.`}));
