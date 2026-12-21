@@ -73,14 +73,14 @@ test('Pathway junior-high PDF and bounded board review do not establish varsity 
  assert.equal(getB039HeldFootballProfile('pathway-academy').program,null);
  assert.equal(getB039HeldFootballProfile('pawnee').program,null);
 });
-test('two exact discovery holds count without changing the 1268 raw UIL row invariant',()=>{
+test('three exact discovery holds count without changing the 1268 raw UIL row invariant',()=>{
  const server=read(d+'football-isds.server.ts');
  assert.match(server,/if \(uilProgram\.profilePath\.split\('\/'\)\.at\(-1\) === MESQUITE_PTAA_FOOTBALL_SLUG\) \{\s*heldProgramCount \+= 1;\s*continue;/);
  assert.match(server,/if \(isB039PathwayRemovedSlug\(uilProgram\.profilePath\.split\('\/'\)\.at\(-1\)\)\) \{\s*heldProgramCount \+= 1;\s*continue;/);
  const guard=server.match(/if \((heldProgramCount[^\n]*)\) \{/);
- assert.equal(guard?.[1],'heldProgramCount !== 2 || matchedProgramCount + unmatchedProgramCount + heldProgramCount !== 1268');
+ assert.equal(guard?.[1],'heldProgramCount !== 3 || matchedProgramCount + unmatchedProgramCount + heldProgramCount !== 1268');
  const rejects=Function('matchedProgramCount','unmatchedProgramCount','heldProgramCount','return ('+guard[1]+')');
- assert.equal(rejects(1200,66,2),false);assert.equal(rejects(1266,0,2),false);assert.equal(rejects(1200,67,1),true);assert.equal(rejects(1200,65,3),true);assert.equal(rejects(1200,65,2),true);assert.equal(rejects(1200,67,2),true);
+ assert.equal(rejects(1200,65,3),false);assert.equal(rejects(1265,0,3),false);assert.equal(rejects(1200,67,1),true);assert.equal(rejects(1200,66,2),true);assert.equal(rejects(1200,64,3),true);assert.equal(rejects(1200,66,3),true);
 });
 test('exact page selection, WebPage only, Pathway global noindex, Pawnee existing Google policy and no sponsor lookup',()=>{
  const head=read(route+'.tsx'),lazy=read(route+'.lazy.tsx');
