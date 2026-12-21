@@ -1,0 +1,35 @@
+{
+  "status": "SOURCE_PREP_ONLY",
+  "records": [
+    {
+      "slug": "plainview",
+      "mascot": "Bulldogs",
+      "identitySource": "https://www.plainviewisd.org/o/phs/",
+      "watch": "https://www.plainviewisd.org/live-feed"
+    },
+    {
+      "slug": "plano",
+      "mascot": "Wildcats",
+      "identitySource": "https://pshs.pisd.edu/about-us",
+      "watch": "https://pshs.pisd.edu/athletics/football"
+    },
+    {
+      "slug": "plano-east",
+      "mascot": "Panthers",
+      "identitySource": "https://pesh.pisd.edu/about-us",
+      "watch": "https://pesh.pisd.edu/athletics/athletics/football"
+    },
+    {
+      "slug": "plano-west",
+      "mascot": "Wolves",
+      "identitySource": "https://pwsh.pisd.edu/about-us",
+      "watch": "https://pwsh.pisd.edu/athletics/football"
+    },
+    {
+      "slug": "pleasanton",
+      "mascot": "Eagles",
+      "identitySource": "https://www.pisd.us/page/athletics",
+      "watch": "https://www.pisd.us/page/athletics-copy"
+    }
+  ]
+}

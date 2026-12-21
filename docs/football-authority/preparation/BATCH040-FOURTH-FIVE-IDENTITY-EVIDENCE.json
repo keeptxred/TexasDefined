@@ -1,0 +1,35 @@
+{
+  "status": "SOURCE_PREP_ONLY",
+  "records": [
+    {
+      "slug": "ponder",
+      "mascot": "Lions",
+      "identitySource": "https://www.ponderisd.net/article/3205219",
+      "watch": "https://www.ponderisd.net/events"
+    },
+    {
+      "slug": "port-arthur-memorial",
+      "mascot": "Titans",
+      "identitySource": "https://memorial.paisd.org/our-school/about-us",
+      "watch": "https://memorial.paisd.org/athletics/football"
+    },
+    {
+      "slug": "port-isabel",
+      "mascot": "Tarpons",
+      "identitySource": "https://www.pi-isd.net/o/pihs/live_feeds/12782344",
+      "watch": "https://www.pi-isd.net/o/pihs/page/athletics/"
+    },
+    {
+      "slug": "port-lavaca-calhoun",
+      "mascot": "Sandcrabs",
+      "identitySource": "https://calcoisd.org/chs",
+      "watch": "https://www.calcoisd.org/250795_2"
+    },
+    {
+      "slug": "port-neches-groves",
+      "mascot": "Indians",
+      "identitySource": "https://pnghs.pngisd.org/student-life/athletics/indian-athletics",
+      "watch": "https://www.pngisd.org/departments/athletics"
+    }
+  ]
+}
