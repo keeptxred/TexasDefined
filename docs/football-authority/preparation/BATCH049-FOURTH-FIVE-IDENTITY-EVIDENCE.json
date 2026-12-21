@@ -1,0 +1,40 @@
+{
+  "status": "SOURCE_PREP_ONLY",
+  "records": [
+    {
+      "slug": "tomball",
+      "mascot": "Cougars",
+      "identitySource": "https://ths.tomballisd.net/our-school",
+      "watch": "https://www.tomballcougars.com/sport/football/boys/?tab=schedule",
+      "held": false
+    },
+    {
+      "slug": "tomball-memorial",
+      "mascot": "Wildcats",
+      "identitySource": "https://tmhs.tomballisd.net/",
+      "watch": "https://www.tomballmemorialwildcats.com/sport/football/boys/?tab=schedule",
+      "held": false
+    },
+    {
+      "slug": "trent",
+      "mascot": "Gorillas",
+      "identitySource": "https://www.trentisd.org/live-feed/",
+      "watch": "https://www.trentisd.org/athletics?page_no=2",
+      "held": false
+    },
+    {
+      "slug": "trenton",
+      "mascot": "Tigers",
+      "identitySource": "https://www.trentonisd.org/page/athletics",
+      "watch": "https://www.trentonisd.org/page/athletics",
+      "held": false
+    },
+    {
+      "slug": "trinidad",
+      "mascot": "Trojans",
+      "identitySource": "https://www.trinidadisd.com/",
+      "watch": "https://www.trinidadisd.com/live-feed",
+      "held": false
+    }
+  ]
+}

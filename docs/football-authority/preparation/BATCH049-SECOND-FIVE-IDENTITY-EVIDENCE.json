@@ -1,0 +1,40 @@
+{
+  "status": "SOURCE_PREP_ONLY",
+  "records": [
+    {
+      "slug": "thorndale",
+      "mascot": "Bulldogs",
+      "identitySource": "https://www.thorndale.txed.net/116623?articleID=74011",
+      "watch": "https://www.thorndale.txed.net/63101_1",
+      "held": false
+    },
+    {
+      "slug": "thrall",
+      "mascot": "Tigers",
+      "identitySource": "https://www.thrallisd.org/page/athletic-tickets/",
+      "watch": "https://www.thrallisd.org/athletics",
+      "held": false
+    },
+    {
+      "slug": "three-rivers",
+      "mascot": "Bulldogs",
+      "identitySource": "https://www.vancoevents.com/us/eventlist/trisd",
+      "watch": "https://www.vancoevents.com/us/eventlist/trisd",
+      "held": false
+    },
+    {
+      "slug": "three-way-school",
+      "mascot": "Braves",
+      "identitySource": "https://www.twisd.us/index.php?articleID=85713739&pageID=smartSiteFeed&psqFeed=true",
+      "watch": "https://www.twisd.us/athletics",
+      "held": false
+    },
+    {
+      "slug": "throckmorton",
+      "mascot": "Greyhounds",
+      "identitySource": "https://www.throck.org/",
+      "watch": "https://www.throck.org/page/athletics/",
+      "held": false
+    }
+  ]
+}
