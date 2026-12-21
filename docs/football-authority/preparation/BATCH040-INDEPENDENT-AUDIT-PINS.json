@@ -1,0 +1,299 @@
+{
+  "sourceCommit": "029f87a2bc181080da446dcfe6a4d84697beb1ac",
+  "deployRun": "50852743983",
+  "deployAttempt": "1",
+  "ledgerId": "8734054366",
+  "workerVersion": "2465e42a-1831-4d6c-84f6-cfcff41f13e3",
+  "evidenceRun": "50864776773",
+  "evidenceAttempt": "1",
+  "chromeJobId": 156995804634,
+  "artifactId": 17463944724,
+  "bytes": 69876047,
+  "sha256": "7f3ebfe991cf569c562263ded3796014460b85aab8944940dbb8d72c7536f4fb",
+  "assigned": [
+    "pettus",
+    "pflugerville",
+    "pflugerville-connally",
+    "pflugerville-hendrickson",
+    "pflugerville-weiss",
+    "pharr-san-juan-alamo",
+    "pharr-valley-view",
+    "pilot-point",
+    "pittsburg",
+    "plains",
+    "plainview",
+    "plano",
+    "plano-east",
+    "plano-west",
+    "pleasanton",
+    "ponder",
+    "port-arthur-memorial",
+    "port-isabel",
+    "port-lavaca-calhoun",
+    "port-neches-groves",
+    "post",
+    "poteet",
+    "poth",
+    "pottsboro",
+    "prairie-lea"
+  ],
+  "eligible": [
+    "pflugerville-connally",
+    "pflugerville-hendrickson",
+    "pflugerville-weiss",
+    "pharr-san-juan-alamo",
+    "pilot-point",
+    "pittsburg",
+    "plains",
+    "plainview",
+    "plano",
+    "plano-east",
+    "plano-west",
+    "pleasanton",
+    "ponder",
+    "port-arthur-memorial",
+    "port-isabel",
+    "port-lavaca-calhoun",
+    "port-neches-groves",
+    "post",
+    "pottsboro"
+  ],
+  "staged": [
+    "pettus",
+    "pflugerville",
+    "pharr-valley-view",
+    "poteet",
+    "poth",
+    "prairie-lea"
+  ],
+  "identities": {
+    "pettus": {
+      "slug": "pettus",
+      "mascot": "Eagles",
+      "sourceUrl": "https://www.pettusisd.org/221130_2",
+      "sourceLabel": "Official school or district mascot evidence",
+      "verifiedAt": "2026-12-17"
+    },
+    "pflugerville": {
+      "slug": "pflugerville",
+      "mascot": "Panthers",
+      "sourceUrl": "https://phs.pfisd.net/about-us",
+      "sourceLabel": "Official school or district mascot evidence",
+      "verifiedAt": "2026-12-17"
+    },
+    "pflugerville-connally": {
+      "slug": "pflugerville-connally",
+      "mascot": "Cougars",
+      "sourceUrl": "https://chs.pfisd.net/",
+      "sourceLabel": "Official school or district mascot evidence",
+      "verifiedAt": "2026-12-17"
+    },
+    "pflugerville-hendrickson": {
+      "slug": "pflugerville-hendrickson",
+      "mascot": "Hawks",
+      "sourceUrl": "https://hhs.pfisd.net/",
+      "sourceLabel": "Official school or district mascot evidence",
+      "verifiedAt": "2026-12-17"
+    },
+    "pflugerville-weiss": {
+      "slug": "pflugerville-weiss",
+      "mascot": "Wolves",
+      "sourceUrl": "https://whs.pfisd.net/",
+      "sourceLabel": "Official school or district mascot evidence",
+      "verifiedAt": "2026-12-17"
+    },
+    "pharr-san-juan-alamo": {
+      "slug": "pharr-san-juan-alamo",
+      "mascot": "Bears",
+      "sourceUrl": "https://bears.psjaisd.us/about-us",
+      "sourceLabel": "Official school or district mascot evidence",
+      "verifiedAt": "2026-12-17"
+    },
+    "pharr-valley-view": {
+      "slug": "pharr-valley-view",
+      "mascot": "Tigers",
+      "sourceUrl": "https://vvhs.vviewisd.net/",
+      "sourceLabel": "Official school or district mascot evidence",
+      "verifiedAt": "2026-12-17"
+    },
+    "pilot-point": {
+      "slug": "pilot-point",
+      "mascot": "Bearcats",
+      "sourceUrl": "https://hs.pilotpointisd.com/",
+      "sourceLabel": "Official school or district mascot evidence",
+      "verifiedAt": "2026-12-17"
+    },
+    "pittsburg": {
+      "slug": "pittsburg",
+      "mascot": "Pirates",
+      "sourceUrl": "https://www.pittsburgisd.net/about-clone",
+      "sourceLabel": "Official school or district mascot evidence",
+      "verifiedAt": "2026-12-17"
+    },
+    "plains": {
+      "slug": "plains",
+      "mascot": "Cowboys",
+      "sourceUrl": "https://www.plainsisd.net/live-feed/?page_no=1",
+      "sourceLabel": "Official school or district mascot evidence",
+      "verifiedAt": "2026-12-17"
+    },
+    "plainview": {
+      "slug": "plainview",
+      "mascot": "Bulldogs",
+      "sourceUrl": "https://www.plainviewisd.org/o/phs/",
+      "sourceLabel": "Official school or district mascot evidence",
+      "verifiedAt": "2026-12-17"
+    },
+    "pleasanton": {
+      "slug": "pleasanton",
+      "mascot": "Eagles",
+      "sourceUrl": "https://www.pisd.us/page/athletics",
+      "sourceLabel": "Official school or district mascot evidence",
+      "verifiedAt": "2026-12-17"
+    },
+    "ponder": {
+      "slug": "ponder",
+      "mascot": "Lions",
+      "sourceUrl": "https://www.ponderisd.net/article/3205219",
+      "sourceLabel": "Official school or district mascot evidence",
+      "verifiedAt": "2026-12-17"
+    },
+    "port-arthur-memorial": {
+      "slug": "port-arthur-memorial",
+      "mascot": "Titans",
+      "sourceUrl": "https://memorial.paisd.org/our-school/about-us",
+      "sourceLabel": "Official school or district mascot evidence",
+      "verifiedAt": "2026-12-17"
+    },
+    "port-isabel": {
+      "slug": "port-isabel",
+      "mascot": "Tarpons",
+      "sourceUrl": "https://www.pi-isd.net/o/pihs/live_feeds/12782344",
+      "sourceLabel": "Official school or district mascot evidence",
+      "verifiedAt": "2026-12-17"
+    },
+    "port-lavaca-calhoun": {
+      "slug": "port-lavaca-calhoun",
+      "mascot": "Sandcrabs",
+      "sourceUrl": "https://calcoisd.org/chs",
+      "sourceLabel": "Official school or district mascot evidence",
+      "verifiedAt": "2026-12-17"
+    },
+    "port-neches-groves": {
+      "slug": "port-neches-groves",
+      "mascot": "Indians",
+      "sourceUrl": "https://pnghs.pngisd.org/student-life/athletics/indian-athletics",
+      "sourceLabel": "Official school or district mascot evidence",
+      "verifiedAt": "2026-12-17"
+    },
+    "post": {
+      "slug": "post",
+      "mascot": "Antelopes",
+      "sourceUrl": "https://www.postisd.net/140575_2",
+      "sourceLabel": "Official school or district mascot evidence",
+      "verifiedAt": "2026-12-17"
+    },
+    "poteet": {
+      "slug": "poteet",
+      "mascot": "Aggies",
+      "sourceUrl": "https://www.poteetisd.org/about/superintendent",
+      "sourceLabel": "Official school or district mascot evidence",
+      "verifiedAt": "2026-12-17"
+    },
+    "poth": {
+      "slug": "poth",
+      "mascot": "Pirates",
+      "sourceUrl": "https://resources.finalsite.net/images/v1783626883/pothisdus/p0z63w9nkraqpw76qdt0/2026-2027PothFootballSchedules.pdf",
+      "sourceLabel": "Official school or district mascot evidence",
+      "verifiedAt": "2026-12-17"
+    },
+    "pottsboro": {
+      "slug": "pottsboro",
+      "mascot": "Cardinals",
+      "sourceUrl": "https://www.pottsboroisd.org/_files/ugd/689986_bcca78b538614a09ad45270adb223245.pdf#page=1",
+      "sourceLabel": "Official school or district mascot evidence",
+      "verifiedAt": "2026-12-17"
+    },
+    "prairie-lea": {
+      "slug": "prairie-lea",
+      "mascot": "Indians",
+      "sourceUrl": "https://www.plisd.net/page/about-prairie-lea-isd/",
+      "sourceLabel": "Official school or district mascot evidence",
+      "verifiedAt": "2026-12-17"
+    },
+    "plano": {
+      "slug": "plano",
+      "mascot": "Wildcats",
+      "colors": "Maroon and white",
+      "sourceUrl": "https://pshs.pisd.edu/about-us",
+      "sourceLabel": "Plano Senior High School",
+      "verifiedAt": "2026-09-20"
+    },
+    "plano-east": {
+      "slug": "plano-east",
+      "mascot": "Panthers",
+      "colors": "Black and Gold",
+      "sourceUrl": "https://pesh.pisd.edu/about-us",
+      "sourceLabel": "Plano East Senior High School",
+      "verifiedAt": "2026-09-20"
+    },
+    "plano-west": {
+      "slug": "plano-west",
+      "mascot": "Wolves",
+      "colors": "Royal Blue, Black and White with Silver accent",
+      "sourceUrl": "https://pwsh.pisd.edu/about-us",
+      "sourceLabel": "Plano West Senior High School",
+      "verifiedAt": "2026-09-20"
+    }
+  },
+  "county": {
+    "pettus": "bee",
+    "pflugerville": "travis",
+    "pflugerville-connally": "travis",
+    "pflugerville-hendrickson": "travis",
+    "pflugerville-weiss": "travis",
+    "pharr-san-juan-alamo": "hidalgo",
+    "pharr-valley-view": "hidalgo",
+    "pilot-point": "denton",
+    "pittsburg": "camp",
+    "plains": "yoakum",
+    "plainview": "hale",
+    "plano": "collin",
+    "plano-east": "collin",
+    "plano-west": "collin",
+    "pleasanton": "atascosa",
+    "ponder": "denton",
+    "port-arthur-memorial": "jefferson",
+    "port-isabel": "cameron",
+    "port-lavaca-calhoun": "calhoun",
+    "port-neches-groves": "jefferson",
+    "post": "garza",
+    "poteet": "atascosa",
+    "poth": "wilson",
+    "pottsboro": "grayson",
+    "prairie-lea": "caldwell"
+  },
+  "sourceBlobs": {
+    "docs/football-authority/REGISTRY.json": "f12b1c75b95671b2f98e48aa9a4f5d142f2f0428",
+    "docs/football-authority/official-source-watch.json": "1caed9969b9717e95ce585abd855f0683d92bce4",
+    ".github/workflows/check-football-authority-official-sources.yml": "31cd7622f8461baebeba08f23a18dc54cca81aa3",
+    "scripts/editorial/sitewide-rewrite-target.mjs": "d653bddf778e75018d613c7756e0e3edc31e68c7",
+    "scripts/ci/football-b040-intake.mjs": "620dba32b87d5a381efd834d778d34bde4c90234",
+    "scripts/ci/verify-football-b040-production.mjs": "be2e7cb09c742c682ec440cf351b5b4d53c2c9be",
+    ".github/workflows/verify-football-b040-production.yml": "bdc68d7895944d2971ff41c078f2ea158f212bc8",
+    "scripts/ci/football-b040-title-control.mjs": "195e39653c59b8081bc27f7ffd5680068f7dd6d2",
+    "src/data/high-school-football/batch040-county-edges.ts": "89422e851a3b832dbcd43f62ee9c0aebb76d5210",
+    "src/data/high-school-football/google-index-eligibility.generated.json": "23b64dbdc2787f597a9a8bf3d0a15354f66081a7",
+    "src/data/high-school-football/school-identities.ts": "d3a3740416cb0e402c6fc5b1647a66d4c81d88ce",
+    "src/data/high-school-football/program-editorial-b040.ts": "0fad9f456a7c9999466e9ccf42ea730d85124b18",
+    "src/data/high-school-football/football-program-profile.server.ts": "12fa36da6bc47dbb6f0d51e96331154cabbc8c8b",
+    "src/data/high-school-football/football-manually-verified-finals-2026.snapshot.json": "0afceb186bf2106f4cbf0977c159697c70021732",
+    "src/routes/$kind.$slug.lazy.tsx": "c6fcae4fdfe15b2bf985b0c0a14f75f415db7eb3",
+    "src/routes/texas-high-school-football-teams_.$slug.lazy.tsx": "3b6a314b89d8187283ca2e078d47c4208cddb7e9",
+    "src/data/high-school-football/batch040-authority-first-five.ts": "05cbdcd85b43b29da08ba895b822d04bb95ab302",
+    "src/data/high-school-football/batch040-authority-second-five.ts": "e618b6adbcb256d5934f6c71c64d54e5d23e6cf5",
+    "src/data/high-school-football/batch040-authority-third-five.ts": "d91443b7dc00263d34c6cb9f6f38079423d8175e",
+    "src/data/high-school-football/batch040-authority-fourth-five.ts": "51420c17b84c1b2e2ed833d329d2c599185e0c0c",
+    "src/data/high-school-football/batch040-authority-fifth-five.ts": "991449c89d82e0e4aec2eb94f683f9b20b71b312"
+  }
+}
