@@ -1,0 +1,35 @@
+{
+  "status": "SOURCE_PREP_ONLY",
+  "records": [
+    {
+      "slug": "pharr-san-juan-alamo",
+      "mascot": "Bears",
+      "identitySource": "https://bears.psjaisd.us/about-us",
+      "watch": "https://bears.psjaisd.us/athletics/schedules"
+    },
+    {
+      "slug": "pharr-valley-view",
+      "mascot": "Tigers",
+      "identitySource": "https://vvhs.vviewisd.net/",
+      "watch": "https://www.vviewisd.net/page/football"
+    },
+    {
+      "slug": "pilot-point",
+      "mascot": "Bearcats",
+      "identitySource": "https://hs.pilotpointisd.com/",
+      "watch": "https://hs.pilotpointisd.com/athletics-announcements"
+    },
+    {
+      "slug": "pittsburg",
+      "mascot": "Pirates",
+      "identitySource": "https://www.pittsburgisd.net/about-clone",
+      "watch": "https://phs.pittsburgisd.net/calendars/link-three"
+    },
+    {
+      "slug": "plains",
+      "mascot": "Cowboys",
+      "identitySource": "https://www.plainsisd.net/live-feed/?page_no=1",
+      "watch": "https://www.plainsisd.net/athletics/"
+    }
+  ]
+}
