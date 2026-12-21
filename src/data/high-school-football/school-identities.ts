@@ -14,6 +14,16 @@ export type VerifiedFootballSchoolIdentity = {
 // Verify identities classification-first (6A, then 5A through 1A); the original user-supplied seed list
 // must never control profile availability, public order, or enrichment priority.
 export const VERIFIED_FOOTBALL_SCHOOL_IDENTITIES: readonly VerifiedFootballSchoolIdentity[] = [
+  // Prospective Batch053: source-verified identity candidates; preserve existing source dates.
+  {"slug":"wolfe-city","mascot":"Wolves","sourceUrl":"https://www.wcisd.net/o/wchs/live-feed","sourceLabel":"Official school or district mascot evidence","verifiedAt":"2026-12-18"},
+  {"slug":"woodsboro","mascot":"Eagles","sourceUrl":"https://www.wisd.net/our-district/about-our-district","sourceLabel":"Official school or district mascot evidence","verifiedAt":"2026-12-18"},
+  {"slug":"woodson","mascot":"Cowboys","sourceUrl":"https://woodsonisd.net/","sourceLabel":"Official school or district mascot evidence","verifiedAt":"2026-12-18"},
+  {"slug":"woodville","mascot":"Eagles","sourceUrl":"https://www.woodvilleeagles.org/documents/athletics/20909","sourceLabel":"Official school or district mascot evidence","verifiedAt":"2026-12-18"},
+  {"slug":"wortham","mascot":"Bulldogs","sourceUrl":"https://www.worthamisd.org/page/bulldogs-athletics","sourceLabel":"Official school or district mascot evidence","verifiedAt":"2026-12-18"},
+  {"slug":"yoakum","mascot":"Bulldogs","sourceUrl":"https://highschool.yoakumisd.net/about-us/welcome","sourceLabel":"Official school or district mascot evidence","verifiedAt":"2026-12-18"},
+  {"slug":"yorktown","mascot":"Wildcats","sourceUrl":"https://yisd.org/en-US","sourceLabel":"Official school or district mascot evidence","verifiedAt":"2026-12-18"},
+  {"slug":"zapata","mascot":"Hawks","sourceUrl":"https://zhs.zcisd.org/campus-profile","sourceLabel":"Official school or district mascot evidence","verifiedAt":"2026-12-18"},
+  {"slug":"zephyr","mascot":"Bulldogs","sourceUrl":"https://zephyrisd.net/athletics/","sourceLabel":"Official school or district mascot evidence","verifiedAt":"2026-12-18"},
   // Batch039: 23 active source-verified identities; two status-only holds excluded.
   {"slug":"pampa","mascot":"Harvesters","sourceUrl":"https://www.pampaisd.net/o/hpa/article/3185196","verifiedAt":"2026-12-17","sourceLabel":"Official school, district, or governing-body mascot evidence"},
   {"slug":"panhandle","mascot":"Panthers","sourceUrl":"https://www.panhandleisd.net/page/high-school","verifiedAt":"2026-12-17","sourceLabel":"Official school, district, or governing-body mascot evidence"},
