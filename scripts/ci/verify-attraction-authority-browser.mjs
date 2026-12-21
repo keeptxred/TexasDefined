@@ -63,6 +63,25 @@ try {
           assert.equal(await page.locator("[data-reviewed-body-heading]").count(),8,name+" researched section headings");
           assert.equal(await page.locator("[data-reviewed-paragraph-references]").count(),13,name+" source-linked paragraphs");
           assert.ok(schema.some(item=>item.includes("2022.031.0001") || item.includes("emuseum.jfk.org/objects/73556")),name+" primary accession citation in schema");
+          // The original illustration is supplemental, not an eighth archival photograph.
+          const illustration=page.locator('figure[data-broadcast-editorial-illustration="true"]');
+          assert.equal(await illustration.count(),1,name+" exactly one supplemental editorial illustration");
+          assert.equal(await illustration.locator('xpath=ancestor::section[@aria-labelledby="destination-photo-archive"]').count(),0,name+" illustration outside the archival gallery");
+          const illustrationImg=illustration.locator('img');
+          assert.equal(await illustrationImg.count(),1,name+" exact illustration image");
+          assert.equal(await illustrationImg.getAttribute("src"),"/images/texas-broadcast-museum-editorial-illustration.webp",name+" exact local illustration asset");
+          assert.equal(await illustrationImg.getAttribute("alt"),"Illustration of a vintage tabletop radio, television, microphone, studio camera and control console.",name+" descriptive illustration alt");
+          assert.equal(await illustrationImg.getAttribute("width"),"1280",name+" reserved illustration width");
+          assert.equal(await illustrationImg.getAttribute("height"),"853",name+" reserved illustration height");
+          await illustration.scrollIntoViewIfNeeded();
+          await illustrationImg.evaluate(el=>el.decode());
+          assert.deepEqual(await illustrationImg.evaluate(el=>({loaded:el.complete&&el.naturalWidth>0,width:el.naturalWidth,height:el.naturalHeight})),{loaded:true,width:1280,height:853},name+" decoded illustration dimensions");
+          assert.ok(await illustrationImg.isVisible(),name+" actual visible illustration");
+          const caption=illustration.locator('figcaption');
+          assert.ok(await caption.isVisible(),name+" visible synthetic-image disclosure");
+          assert.equal((await caption.innerText()).replace(/\s+/g," ").trim(),"AI-generated editorial illustration of vintage broadcasting equipment; not a photograph of the Texas Broadcast Museum or its collection. Texas Defined · AI-generated editorial illustration",name+" exact illustration disclosure and credit");
+          assert.equal(await caption.locator('a').count(),0,name+" no invented license or archival source");
+          assert.ok(schema.every(item=>!item.includes("/images/texas-broadcast-museum-editorial-illustration.webp")),name+" illustration not misclassified as documentary or licensed-image schema");
           const archive=page.locator('section[aria-labelledby="destination-photo-archive"] img');
           assert.equal(await archive.count(),6,name+" archival gallery count");
           for (const source of ["https://commons.wikimedia.org/wiki/File:OriginalKBTVandWFAAstationsite.jpg","https://commons.wikimedia.org/wiki/File:Thomas_Edison%2C_full-length_portrait%2C_seated%2C_facing_front%2C_with_phonograph_LCCN89714876.jpg","https://commons.wikimedia.org/wiki/File:Edison's_phonograph%2C_Experimental_Dept.%2C_Orange%2C_N.J_LCCN2003665156.jpg","https://commons.wikimedia.org/wiki/File:Kilgore_May_2016_13_(Main_Street).jpg"]) {

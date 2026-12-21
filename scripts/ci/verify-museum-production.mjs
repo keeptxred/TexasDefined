@@ -100,6 +100,16 @@ function analyzeRoute(c, doc) {
   if (c.phrase && !decode(doc.body).includes(c.phrase)) issues.push("researched visible visitor information absent: " + c.phrase);
   if (c.slug === "texas-broadcast-museum-kilgore") {
     const decoded = decode(doc.body);
+    const illustrationFigures = [...decoded.matchAll(/<figure\b[^>]*data-broadcast-editorial-illustration="true"[^>]*>[\s\S]*?<\/figure>/gi)];
+    if (illustrationFigures.length !== 1) issues.push("missing or duplicate supplemental editorial illustration");
+    else {
+      const figure = illustrationFigures[0][0];
+      const images = [...figure.matchAll(/<img\b[^>]*>/gi)];
+      if (images.length !== 1 || !images[0][0].includes('src="/images/texas-broadcast-museum-editorial-illustration.webp"') || !images[0][0].includes('alt="Illustration of a vintage tabletop radio, television, microphone, studio camera and control console."') || !images[0][0].includes('width="1280"') || !images[0][0].includes('height="853"')) issues.push("wrong or inaccessible editorial illustration image");
+      if (!figure.includes("AI-generated editorial illustration of vintage broadcasting equipment; not a photograph of the Texas Broadcast Museum or its collection.") || !figure.includes("Texas Defined · AI-generated editorial illustration") || /<a\b/i.test(figure)) issues.push("missing exact illustration disclosure or invented archival source");
+    }
+    const schemas = [...decoded.matchAll(/<script\b(?=[^>]*type=["']application\/ld\+json["'])[^>]*>[\s\S]*?<\/script>/gi)];
+    if (!schemas.length || schemas.some(([raw]) => raw.includes("/images/texas-broadcast-museum-editorial-illustration.webp"))) issues.push("supplemental illustration incorrectly published as archival image metadata");
     for (const expected of ["Texas Broadcast Museum Kilgore: Hours, Admission", "416 E Main Street", "500 E Main Street", "903-985-8115", "first responders", "under 12", "lee-harvey-oswald-camera/", "radio-studio/", "creativecommons.org/publicdomain/mark/1.0/", "/explore/region/piney-woods", "/texas-science-technology-industry"]) {
       if (!decoded.includes(expected)) issues.push("missing reviewed museum visitor or metadata evidence: " + expected);
     }

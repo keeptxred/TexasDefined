@@ -17,6 +17,7 @@ import { AnswerSummary } from "@/components/content/AnswerSummary";
 import { isHoustonBotanicRecyclingOfferActive } from "@/lib/houston-botanic-recycles";
 import { verifiedReviewedAttractionGalleryRights } from "@/lib/reviewed-attraction-gallery-rights";
 import { reviewedBroadcastArchiveRights } from "@/data/broadcast-museum-archive";
+import { broadcastMuseumEditorialIllustration } from "@/data/broadcast-museum-editorial-illustration";
 import { ArticleCard } from "@/components/editorial/ArticleCard";
 import { DestinationCard } from "@/components/editorial/DestinationCard";
 import { MuseumDossierContent } from "@/components/editorial/MuseumDossierContent";
@@ -840,6 +841,15 @@ function DestinationPage() {
           </aside>}
         </section>
         {destination.slug === "suti-craft-distillery" && <SutiEditorialIllustrations />}
+        {destination.slug === "texas-broadcast-museum-kilgore" && (
+          <figure data-broadcast-editorial-illustration="true" className="mt-10 min-w-0 overflow-hidden border border-border bg-surface">
+            <img src={broadcastMuseumEditorialIllustration.src} alt={broadcastMuseumEditorialIllustration.alt} width={broadcastMuseumEditorialIllustration.width} height={broadcastMuseumEditorialIllustration.height} loading="lazy" decoding="async" className="h-auto w-full object-contain" onError={(event) => recoverOrHideImage(event.currentTarget)} />
+            <figcaption className="space-y-2 p-4 text-sm leading-6">
+              <p>{broadcastMuseumEditorialIllustration.caption}</p>
+              <p className="text-xs text-muted-foreground">{broadcastMuseumEditorialIllustration.credit}</p>
+            </figcaption>
+          </figure>
+        )}
         {destination.gallery && destination.gallery.length > 0 && (
           <section aria-labelledby="destination-photo-archive" className="mt-12 border-t border-border pt-8">
             <p className="eyebrow text-primary">{oliveCompanyOwnerPhoto ? "Photos supplied by the business" : destination.slug === "texas-broadcast-museum-kilgore" ? "Broadcast history archive" : "Documentary photographs"}</p>
