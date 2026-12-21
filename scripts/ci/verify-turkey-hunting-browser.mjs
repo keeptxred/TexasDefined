@@ -39,6 +39,86 @@ const viewports = [
   { name: "mobile-390", width: 390, height: 844, mobile: true, bypass: false },
   { name: "small-mobile-320", width: 320, height: 720, mobile: true, bypass: false },
 ];
+async function verifySourceMedia(page, origin) {
+  const photo = page.locator("main img[alt^='" + turkeyPhoto.alt + "']");
+  assert.equal(await photo.count(), 1, "exact sourced turkey photo is required");
+  await photo.scrollIntoViewIfNeeded({ timeout: 15000 });
+  const photoDetails = await photo.evaluate(async img => {
+    let timer;
+    const src = img.currentSrc || img.src;
+    try {
+      await Promise.race([
+        img.decode(),
+        new Promise((_, reject) => { timer = setTimeout(() => reject(new Error("15s decode deadline")), 15000); }),
+      ]);
+    } catch (cause) {
+      throw new Error("Turkey photograph failed to decode: " + img.alt + " [" + src + "]", { cause });
+    } finally { clearTimeout(timer); }
+    return { complete: img.complete, width: img.naturalWidth, height: img.naturalHeight, src };
+  });
+  assert.ok(photoDetails.complete, "credited first-party turkey image must finish loading");
+  assert.equal(photoDetails.src, origin + turkeyPhoto.path, "turkey photo must use the exact first-party asset");
+  assert.deepEqual([photoDetails.width, photoDetails.height], [turkeyPhoto.width, turkeyPhoto.height], "real source image must decode at pinned dimensions");
+  const figure = photo.locator("xpath=ancestor::figure[1]");
+  assert.equal(await figure.count(), 1, "photo must have one enclosing figure");
+  const attribution = figure.locator("figcaption").getByRole("link", { name: /Robert Burton.*public domain/i });
+  assert.equal(await attribution.count(), 1, "photo caption must contain one exact credit/rights link");
+  assert.ok(await attribution.isVisible(), "photo credit/rights must be visible");
+  assert.equal(await attribution.getAttribute("href"), turkeyPhoto.source, "exact original photo credit/rights source");
+  const maps = page.getByRole("region", { name: "Official Texas turkey hunting zone maps" });
+  assert.equal(await maps.locator("img").count(), 0, "official maps are source links, not unlicensed copied images");
+  for (const { href, name } of officialMapLinks) {
+    const link = maps.getByRole("link", { name });
+    assert.equal(await link.count(), 1, "one accessible direct official map link");
+    assert.equal(await link.getAttribute("href"), href, "exact official TPWD map destination");
+    assert.equal(await link.getAttribute("target"), "_blank");
+    assert.match(await link.getAttribute("rel") ?? "", /\bnoopener\b/);
+    assert.ok(await link.isVisible(), "official map link must be visible");
+    await link.focus();
+    assert.ok(await link.evaluate(el => document.activeElement === el), "official map link must be keyboard reachable");
+  }
+}
+
+if (process.argv.includes("--source-media-fixture")) {
+  const jsx = readFileSync("src/components/hunting/TurkeySeasonGuide.tsx", "utf8");
+  const photo = jsx.match(/<figure>[\s\S]*?<\/figure>/g)?.find(markup => markup.includes(turkeyPhoto.path));
+  const maps = jsx.match(/<section\b[^>]*aria-labelledby="turkey-zone-maps"[^>]*>[\s\S]*?<\/section>/)?.[0];
+  assert.ok(photo && maps, "authored photo caption and map region are required");
+  const html = (photoMarkup, mapMarkup) => "<main>" + (photoMarkup + mapMarkup).replace(/\bclassName=/g, "class=").replace(/=\{(\d+)\}/g, '="$1"') + "</main>";
+  const fixtureOrigin = "http://turkey-media-fixture.invalid";
+  const bytes = readFileSync("public" + turkeyPhoto.path);
+  const browser = await chromium.launch({ headless: true, executablePath: process.env.CHROME_BIN || "/usr/bin/google-chrome", args: ["--no-sandbox", "--disable-dev-shm-usage"] });
+  try {
+    const page = await browser.newPage({ viewport: {width: 390, height: 844} });
+    let markup = html(photo, maps);
+    await page.route("**/*", route => {
+      if (route.request().url() === fixtureOrigin + turkeyPhoto.path) return route.fulfill({contentType:"image/webp",body:bytes});
+      if (route.request().url() === fixtureOrigin + "/") return route.fulfill({contentType:"text/html; charset=utf-8",body:markup});
+      return route.abort();
+    });
+    const load = async (photoMarkup, mapMarkup) => {
+      markup = html(photoMarkup, mapMarkup);
+      await page.goto(fixtureOrigin + "/", {waitUntil:"domcontentloaded"});
+    };
+    await load(photo, maps);
+    await verifySourceMedia(page, fixtureOrigin);
+    const scopedOldPhoto = page.locator("main img[alt^='" + turkeyPhoto.alt + "']");
+    assert.equal(await page.locator("main figure").filter({has:scopedOldPhoto}).count(), 0, "regression control: old relative selector must not match");
+    for (const [changedPhoto, changedMaps, expected] of [
+      [photo.replace("public domain", "unknown rights"), maps, /credit\/rights link/],
+      [photo.replace("<figcaption", "</figure><figure><figcaption"), maps, /credit\/rights link/],
+      [photo.replace("<figcaption", "<figcaption hidden"), maps, /credit\/rights link/],
+      [photo.replace(turkeyPhoto.source, "https://example.invalid/wrong"), maps, /exact original photo/],
+      [photo, maps.replace(officialMapLinks[0].href, "https://example.invalid/wrong"), /exact official TPWD map/],
+    ]) {
+      await load(changedPhoto, changedMaps);
+      await assert.rejects(verifySourceMedia(page, fixtureOrigin), expected);
+    }
+    console.log("Turkey source media Chromium fixture passed: exact authored photo, credit, official map links and five negative controls");
+  } finally { await browser.close(); }
+  process.exit(0);
+}
+
 await mkdir(proofDir, { recursive: true });
 const browser = await chromium.launch({
   headless: true,
@@ -118,39 +198,7 @@ try {
       for (const marker of essentialText) assert.ok(snapshot.pageText.includes(marker), spec.name + " stale or missing: " + marker);
       for (const row of calendar.rows) assert.ok(snapshot.pageText.includes(row.dates), "official season date missing: " + row.id);
 
-      const photo = page.locator("main img[alt^='" + turkeyPhoto.alt + "']");
-      assert.equal(await photo.count(), 1, "exact sourced turkey photo is required");
-      await photo.scrollIntoViewIfNeeded({ timeout: 15000 });
-      const photoDetails = await photo.evaluate(async img => {
-        let timer;
-        const src = img.currentSrc || img.src;
-        try {
-          await Promise.race([
-            img.decode(),
-            new Promise((_, reject) => { timer = setTimeout(() => reject(new Error("15s decode deadline")), 15000); }),
-          ]);
-        } catch (cause) {
-          throw new Error("Turkey photograph failed to decode: " + img.alt + " [" + src + "]", { cause });
-        } finally { clearTimeout(timer); }
-        return { complete: img.complete, width: img.naturalWidth, height: img.naturalHeight, src };
-      });
-      assert.ok(photoDetails.complete, "credited first-party turkey image must finish loading");
-      assert.equal(photoDetails.src, origin + turkeyPhoto.path, "turkey photo must use the exact first-party asset");
-      assert.deepEqual([photoDetails.width, photoDetails.height], [turkeyPhoto.width, turkeyPhoto.height], "real source image must decode at pinned dimensions");
-      const attribution = page.locator("main figure").filter({ has: photo }).getByRole("link", { name: /Robert Burton.*public domain/i });
-      assert.equal(await attribution.getAttribute("href"), turkeyPhoto.source, "exact original photo credit/rights source");
-      const maps = page.getByRole("region", { name: "Official Texas turkey hunting zone maps" });
-      assert.equal(await maps.locator("img").count(), 0, "official maps are source links, not unlicensed copied images");
-      for (const { href, name } of officialMapLinks) {
-        const link = maps.getByRole("link", { name });
-        assert.equal(await link.count(), 1, "one accessible direct official map link");
-        assert.equal(await link.getAttribute("href"), href, "exact official TPWD map destination");
-        assert.equal(await link.getAttribute("target"), "_blank");
-        assert.match(await link.getAttribute("rel") ?? "", /\bnoopener\b/);
-        assert.ok(await link.isVisible(), "official map link must be visible");
-        await link.focus();
-        assert.ok(await link.evaluate(el => document.activeElement === el), "official map link must be keyboard reachable");
-      }
+      await verifySourceMedia(page, origin);
       for (const item of snapshot.mainImages) {
         assert.ok(item.alt && item.alt.trim().length >= 12, "descriptive alt text on all article images");
         assert.ok(item.src.startsWith("https://"), "article images must use HTTPS");
