@@ -59,6 +59,32 @@ jobs:
             node scripts/ci/verify-football-b039-combined-evidence.mjs --self-test
           fi
 
+      - name: Independently redownload and audit exact B039 original production evidence
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          state=$(jq -er .batch.state docs/football-authority/REGISTRY.json)
+          if [ "$state" != VERIFIED_BATCH_039_COMPLETE_WITH_TWO_RESERVED_HOLDS ]; then
+            exit 0
+          fi
+          pins=docs/football-authority/preparation/BATCH039-INDEPENDENT-AUDIT-PINS.json
+          repo="$GITHUB_REPOSITORY"
+          source=$(jq -er .sourceCommit "$pins")
+          test "$(git hash-object docs/football-authority/REGISTRY.json)" = b3319d426f7e9f04d9ec2fa06dad86fe1c6def2f
+          test "$(git hash-object scripts/ci/football-b039-intake.mjs)" = 7bf9573ee5f90989bc814341bf6372a601ceaa10
+          gh api "repos/$repo/branches/main" > /tmp/b039-main.json
+          test "$(jq -er .commit.sha /tmp/b039-main.json)" = "$source"
+          for spec in deploy:actions/runs/50801477181 chrome:actions/runs/50806788838 chromeJob:actions/jobs/156794507582 ledger:deployments/8727052307 ledgerStatuses:deployments/8727052307/statuses artifact:actions/artifacts/17440343628; do
+            gh api "repos/$repo/${spec#*:}" > "/tmp/b039-${spec%%:*}.json"
+          done
+          gh api "repos/$repo/git/trees/$source?recursive=1" > /tmp/b039-tree.json
+          jq -e --slurpfile pins "$pins" '.tree as $t | reduce ($pins[0].sourceBlobs|keys[]) as $p ({}; .[$p]=([$t[]|select(.type=="blob" and .path==$p)|.sha] | if length==1 then .[0] else error($p) end))' /tmp/b039-tree.json > /tmp/b039-sourceBlobs.json
+          jq -n --slurpfile main /tmp/b039-main.json --slurpfile deploy /tmp/b039-deploy.json --slurpfile chrome /tmp/b039-chrome.json --slurpfile job /tmp/b039-chromeJob.json --slurpfile ledger /tmp/b039-ledger.json --slurpfile statuses /tmp/b039-ledgerStatuses.json --slurpfile artifact /tmp/b039-artifact.json --slurpfile blobs /tmp/b039-sourceBlobs.json '{main:$main[0],deploy:$deploy[0],chrome:$chrome[0],chromeJob:$job[0],ledger:$ledger[0],ledgerStatuses:$statuses[0],artifact:$artifact[0],sourceBlobs:$blobs[0]}' >/tmp/b039-metadata.json
+          curl --fail --silent --show-error --location --header "Authorization: Bearer $GH_TOKEN" --header 'Accept: application/vnd.github+json' "https://api.github.com/repos/$repo/actions/artifacts/17440343628/zip" --output /tmp/b039-original.zip
+          python -m pip install --disable-pip-version-check Pillow==11.3.0
+          python scripts/ci/audit-football-b039-original-zip-offline.py /tmp/b039-original.zip "$pins" /tmp/b039-metadata.json docs/football-authority/REGISTRY.json
+
   chrome:
     if: ${{ github.event_name == 'workflow_dispatch' || (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.head_repository.full_name == github.repository) }}
     concurrency:
