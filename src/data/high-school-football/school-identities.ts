@@ -14,6 +14,29 @@ export type VerifiedFootballSchoolIdentity = {
 // Verify identities classification-first (6A, then 5A through 1A); the original user-supplied seed list
 // must never control profile availability, public order, or enrichment priority.
 export const VERIFIED_FOOTBALL_SCHOOL_IDENTITIES: readonly VerifiedFootballSchoolIdentity[] = [
+  // Batch047: append only exact new school identities, preserving earlier evidence.
+  {"slug": "silsbee", "mascot": "Tigers", "sourceUrl": "https://www.silsbeeisd.org/post-details/~board/district-wide/post/silsbee-tigers-wrap-up-2026-football-season", "sourceLabel": "Official school or district mascot evidence", "verifiedAt": "2026-12-17"},
+  {"slug": "silverton", "mascot": "Owls", "sourceUrl": "https://www.silvertonisd.net/vimages/shared/vnews/stories/699c8077f3c54/Silverton%20ISD%20Superintendent%20Search%20-%20Region%2016%20ESC%20%281%29.pdf", "sourceLabel": "Official school or district mascot evidence", "verifiedAt": "2026-12-17"},
+  {"slug": "simms-bowie", "mascot": "Pirates", "sourceUrl": "https://simmsisd.net/", "sourceLabel": "Official school or district mascot evidence", "verifiedAt": "2026-12-17"},
+  {"slug": "sinton", "mascot": "Pirates", "sourceUrl": "https://www.sintonisd.net/football", "sourceLabel": "Official school or district mascot evidence", "verifiedAt": "2026-12-17"},
+  {"slug": "skidmore-tynan", "mascot": "Bobcats", "sourceUrl": "https://hs.stbobcats.net/en-US", "sourceLabel": "Official school or district mascot evidence", "verifiedAt": "2026-12-17"},
+  {"slug": "slaton", "mascot": "Tigers", "sourceUrl": "https://www.slatonisd.net/36281_3", "sourceLabel": "Official school or district mascot evidence", "verifiedAt": "2026-12-17"},
+  {"slug": "smithville", "mascot": "Tigers", "sourceUrl": "https://www.smithvilleisd.org/page/tiger-stadium/", "sourceLabel": "Official school or district mascot evidence", "verifiedAt": "2026-12-17"},
+  {"slug": "smyer", "mascot": "Bobcats", "sourceUrl": "https://www.smyer-isd.org/", "sourceLabel": "Official school or district mascot evidence", "verifiedAt": "2026-12-17"},
+  {"slug": "snook", "mascot": "Bluejays", "sourceUrl": "https://www.snookisd.org/athletics-2", "sourceLabel": "Official school or district mascot evidence", "verifiedAt": "2026-12-17"},
+  {"slug": "snyder", "mascot": "Tigers", "sourceUrl": "https://www.snyderisd.net/article/3169595", "sourceLabel": "Official school or district mascot evidence", "verifiedAt": "2026-12-17"},
+  {"slug": "somerset", "mascot": "Bulldogs", "sourceUrl": "https://www.somersettx.gov/bulldog-football", "sourceLabel": "Official school or district mascot evidence", "verifiedAt": "2026-12-17"},
+  {"slug": "somerville", "mascot": "Yeguas", "sourceUrl": "https://www.somervilleisd.org/live-feed?page_no=8", "sourceLabel": "Official school or district mascot evidence", "verifiedAt": "2026-12-17"},
+  {"slug": "sonora", "mascot": "Broncos", "sourceUrl": "https://cdnsm5-ss5.sharpschool.com/UserFiles/Servers/Server_3114456/File/CalendarsandSchedules/Athletic/2026-2027/2026%20Football%20Schedule.pdf#page=1", "sourceLabel": "Official school or district mascot evidence", "verifiedAt": "2026-12-17"},
+  {"slug": "south-san-antonio", "mascot": "Bobcats", "sourceUrl": "https://ssahs.southsanisd.net/about-us/principals-message", "sourceLabel": "Official school or district mascot evidence", "verifiedAt": "2026-12-17"},
+  {"slug": "southland", "mascot": "Eagles", "sourceUrl": "https://www.southlandisd.net/227147_3", "sourceLabel": "Official school or district mascot evidence", "verifiedAt": "2026-12-17"},
+  {"slug": "southwest-legacy", "mascot": "Titans", "sourceUrl": "https://swlhs.swisd.net/apps/news/article/1560216?categoryId=18910", "sourceLabel": "Official school or district mascot evidence", "verifiedAt": "2026-12-17"},
+  {"slug": "spearman", "mascot": "Lynx", "sourceUrl": "https://www.spearmanisd.net/live-feed?page_no=1", "sourceLabel": "Official school or district mascot evidence", "verifiedAt": "2026-12-17"},
+  {"slug": "splendora", "mascot": "Wildcats", "sourceUrl": "https://www.splendoraisd.org/250976_3", "sourceLabel": "Official school or district mascot evidence", "verifiedAt": "2026-12-17"},
+  {"slug": "spring-dekaney", "mascot": "Wildcats", "sourceUrl": "https://dhs.springisd.org/", "sourceLabel": "Official school or district mascot evidence", "verifiedAt": "2026-12-17"},
+  {"slug": "spring-westfield", "mascot": "Mustangs", "sourceUrl": "https://whs.springisd.org/o/whs/page/about-westfield", "sourceLabel": "Official school or district mascot evidence", "verifiedAt": "2026-12-17"},
+  {"slug": "springtown", "mascot": "Porcupines", "sourceUrl": "https://www.springtownisd.net/o/shs/", "sourceLabel": "Official school or district mascot evidence", "verifiedAt": "2026-12-17"},
+  {"slug": "spur", "mascot": "Bulldogs", "sourceUrl": "https://www.spurbulldogs.com/", "sourceLabel": "Official school or district mascot evidence", "verifiedAt": "2026-12-17"},
   // Batch039: 23 active source-verified identities; two status-only holds excluded.
   {"slug":"pampa","mascot":"Harvesters","sourceUrl":"https://www.pampaisd.net/o/hpa/article/3185196","verifiedAt":"2026-12-17","sourceLabel":"Official school, district, or governing-body mascot evidence"},
   {"slug":"panhandle","mascot":"Panthers","sourceUrl":"https://www.panhandleisd.net/page/high-school","verifiedAt":"2026-12-17","sourceLabel":"Official school, district, or governing-body mascot evidence"},
