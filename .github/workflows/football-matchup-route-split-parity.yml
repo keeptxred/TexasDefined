@@ -1,0 +1,72 @@
+name: Football matchup route split parity
+on:
+  pull_request:
+    paths:
+      - 'src/routes/texas-high-school-football-matchups*.tsx'
+      - 'src/routes/texas-high-school-football-playoff-brackets*.tsx'
+      - 'src/data/high-school-football/football-matchup*.ts'
+      - 'scripts/ci/verify-matchup-route-split.mjs'
+      - '.github/workflows/football-matchup-route-split-parity.yml'
+permissions:
+  contents: read
+concurrency:
+  group: matchup-parity-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  parity:
+    runs-on: ubuntu-latest
+    timeout-minutes: 24
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - name: Install pinned native browser driver
+        run: |
+          npm install --prefix /tmp/td-austin-cpu --no-save --no-package-lock --ignore-scripts playwright-core@1.56.1
+          CHROME_BIN="$(command -v google-chrome || command -v chromium || command -v chromium-browser)"
+          test -n "$CHROME_BIN"
+          echo "CHROME_BIN=$CHROME_BIN" >> "$GITHUB_ENV"
+      - name: Compare exact baseline and candidate without contacting production
+        env:
+          AUSTIN_PROFILE_SHA: ${{ github.event.pull_request.head.sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          base=f2425df0839a61e0b7f545a172888a654201e842
+          git merge-base --is-ancestor "$base" HEAD
+          old=('src/data/high-school-football/football-matchups.ts' 'src/routes/texas-high-school-football-matchups.tsx' 'src/routes/texas-high-school-football-matchups_.$slug.tsx' 'src/routes/texas-high-school-football-playoff-brackets.tsx')
+          new=('src/data/high-school-football/football-matchup-metadata.ts' 'src/routes/texas-high-school-football-matchups.lazy.tsx' 'src/routes/texas-high-school-football-matchups_.$slug.lazy.tsx' 'src/routes/texas-high-school-football-playoff-brackets.lazy.tsx')
+          printf '%s\n' "${old[@]}" "${new[@]}" scripts/ci/verify-matchup-route-split.mjs .github/workflows/football-matchup-route-split-parity.yml | LC_ALL=C sort > /tmp/matchup-expected
+          git diff --name-only "$base" HEAD | LC_ALL=C sort | diff - /tmp/matchup-expected
+          node --check scripts/ci/verify-matchup-route-split.mjs
+          npm run build -- --sourcemap hidden
+          MATCHUP_ARM=candidate node scripts/ci/verify-matchup-route-split.mjs
+          git restore --source="$base" -- "${old[@]}"
+          rm -- "${new[@]}"
+          rm -rf dist
+          npm run build -- --sourcemap hidden
+          MATCHUP_ARM=baseline node scripts/ci/verify-matchup-route-split.mjs
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {readFileSync} from 'node:fs';
+          const [a,b]=['baseline','candidate'].map(x=>JSON.parse(readFileSync('.artifacts/matchups-'+x+'.json','utf8')));
+          for(const k of ['browser','node','sourceSha'])assert.equal(a[k],b[k]);
+          assert.equal(a.cases.length,6);
+          assert.equal(b.cases.length,6);
+          const publicProof=r=>r.cases.map(({route,status,initial,ssr,selection})=>({route,status,initial,ssr,selection}));
+          assert.deepEqual(publicProof(a),publicProof(b));
+          console.log('Six-route parity and two cold Austin matchup-negative cases passed.');
+          JS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: football-matchup-route-split-parity
+          path: .artifacts/matchups-*.json
+          if-no-files-found: error
+          retention-days: 7
