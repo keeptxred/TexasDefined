@@ -1,0 +1,40 @@
+{
+  "status": "SOURCE_PREP_ONLY",
+  "records": [
+    {
+      "slug": "rocksprings",
+      "mascot": "Angoras",
+      "identitySource": "https://www.rockspringsisd.net/athleticsinformation",
+      "watch": "https://rockspringsisd.net/calendarsschedules",
+      "held": false
+    },
+    {
+      "slug": "rockwall",
+      "mascot": "Yellowjackets",
+      "identitySource": "https://rhs.rockwallisd.com/about-us/general-information/",
+      "watch": "https://fan.hudl.com/usa/tx/rockwall/organization/6378/rockwall-high-school/team/16686/boys-varsity-football",
+      "held": false
+    },
+    {
+      "slug": "rockwall-heath",
+      "mascot": "Hawks",
+      "identitySource": "https://rhhs.rockwallisd.com/about-us/about",
+      "watch": "https://rockwallathletics.rankone.com/Website/Sports/Schedule/9b0e9bc9-cefd-45ad-95b4-c345478e0774/3/0201468a-640e-4230-801c-e8fb300612ea",
+      "held": false
+    },
+    {
+      "slug": "rogers",
+      "mascot": "Eagles",
+      "identitySource": "https://www.rogersisd.org/high-school-home",
+      "watch": "https://rogersisd.org/schedules",
+      "held": false
+    },
+    {
+      "slug": "roma",
+      "mascot": "Gladiators",
+      "identitySource": "https://rhs.romaisd.com/clubs-and-athletics/gladiator-football",
+      "watch": "https://rhs.romaisd.com/clubs-and-athletics",
+      "held": false
+    }
+  ]
+}
