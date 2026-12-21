@@ -50,21 +50,9 @@ export function reconcile(stored,html,date){
   if(stored.seasonYear===updated.seasonYear&&sections.every((s,i)=>s.rows.every((r,j)=>r.dates===stored.sections[i].rows[j].dates)))return null;
   return updated;
 }
-export async function fetchOfficialSeason(url,fetchImpl=fetch){
-  const start=Date.now();
-  try{
-    const resp=await fetchImpl(url,{signal:AbortSignal.timeout(30000),headers:{'user-agent':'TexasDefined-species-seasons/1.0'}});
-    console.log(JSON.stringify({event:'tpwd-season-source-response',url,status:resp.status,finalUrl:resp.url,contentType:resp.headers.get('content-type'),elapsedMs:Date.now()-start}));
-    return resp;
-  }catch(error){
-    const nested=Array.isArray(error?.cause?.errors)?error.cause.errors:[];
-    console.error(JSON.stringify({event:'tpwd-season-source-transport-error',url,elapsedMs:Date.now()-start,errorName:error?.name??null,causeCode:error?.cause?.code??null,nestedCauseCodes:nested.map(item=>item?.code??null)}));
-    throw error;
-  }
-}
 export async function main(){
   const stored=JSON.parse(fs.readFileSync(FILE,'utf8')),date=new Date().toISOString().slice(0,10),url=seasonUrl(yearAt(date));
-  const resp=await fetchOfficialSeason(url);
+  const resp=await fetch(url,{signal:AbortSignal.timeout(30000),headers:{'user-agent':'TexasDefined-species-seasons/1.0'}});
   if(!resp.ok||new URL(resp.url).hostname!=='tpwd.texas.gov'||!(resp.headers.get('content-type')||'').includes('text/html'))throw Error('TPWD official source unreachable or untrusted');
   const html=await resp.text();if(html.length<6000)throw Error('Short TPWD response; no changes allowed');
   const updated=reconcile(stored,html,date);

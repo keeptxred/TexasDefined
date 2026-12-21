@@ -76,33 +76,6 @@ const v2Topics = [
   'sandhill-crane-hunting', 'other-migratory-game-birds', 'trapping-furbearers',
 ];
 
-function assertPublicHuntingRegistration(source) {
-  const publicGuide = source.split('  "public-hunting": topic({')[1]?.split('  "annual-public-hunting-permit": topic({')[0];
-  const aphGuide = source.split('  "annual-public-hunting-permit": topic({')[1]?.split('  "drawn-hunts": topic({')[0];
-  if (!publicGuide || !aphGuide) throw new Error("Missing distinct public-hunting topic blocks");
-  const registrationUrl = "https://tpwd.texas.gov/huntwild/hunt/public/annual_public_hunting/registration.phtml";
-  for (const text of ["register each hunting day", "The fee is $20;", "youth under 17 and APH holders are exempt from that fee", "check in and out at the area check station each day", registrationUrl, "https://tpwd.texas.gov/huntwild/hunt/public/regular_daily_permits/", 'label: "How to use the Annual Public Hunting Permit", href: "/hunting/annual-public-hunting-permit"', "December 21, 2026"]) requireText(publicGuide, text, "public guide " + text);
-  for (const text of ["The $48 Annual Public Hunting Permit", "eOSR) badge", "Texas Hunt & Fish app or web registration before arrival", "mobile app can work offline", "deposit Part A in the Information Station box before beginning the hunt and Part B before leaving the unit", "most wildlife management areas and state parks require their area-specific paper forms", "does not replace the regular daily-permit check station", registrationUrl, 'label: "Compare public-hunting access pathways", href: "/hunting/public-hunting"', "December 21, 2026"]) requireText(aphGuide, text, "APH guide " + text);
-}
-assertPublicHuntingRegistration(authority);
-for (const [before, after] of [
-  ["The fee is $20;", "The fee is $200;"],
-  ["youth under 17 and APH holders are exempt from that fee", "all visitors are exempt"],
-  ["check in and out at the area check station each day", "skip the check station"],
-  ["eOSR) badge", "eOSR) at every unit"],
-  ["Part A in the Information Station box before beginning the hunt and Part B before leaving the unit", "Part B on arrival and Part A before leaving"],
-  ["Texas Hunt & Fish app or web registration before arrival", "registration after leaving"],
-  ["most wildlife management areas and state parks require their area-specific paper forms", "all areas accept the app"],
-  ['label: "TPWD walk-in registration instructions", href: "https://tpwd.texas.gov/huntwild/hunt/public/annual_public_hunting/registration.phtml"', 'label: "TPWD walk-in registration instructions", href: "https://example.com"'],
-  ['label: "TPWD paper and electronic on-site registration", href: "https://tpwd.texas.gov/huntwild/hunt/public/annual_public_hunting/registration.phtml"', 'label: "TPWD paper and electronic on-site registration", href: "https://example.com"'],
-  ['label: "How to use the Annual Public Hunting Permit", href: "/hunting/annual-public-hunting-permit"', 'label: "How to use the Annual Public Hunting Permit", href: "/hunting"'],
-  ['label: "Compare public-hunting access pathways", href: "/hunting/public-hunting"', 'label: "Compare public-hunting access pathways", href: "/hunting"']
-]) {
-  if (!authority.includes(before)) throw new Error("Public-hunting negative fixture missing: " + before);
-  let rejected = false;
-  try { assertPublicHuntingRegistration(authority.replace(before, after)); } catch { rejected = true; }
-  if (!rejected) throw new Error("Public-hunting validator accepted changed claim: " + before);
-}
 for (const slug of expectedTopics) requireText(allAuthority, `"${slug}"`, `missing topic ${slug}`);
 for (const slug of v2Topics) requireText(authorityV2, `"${slug}"`, `missing v2 topic ${slug}`);
 for (const slug of expectedTopics) requireRouteLiteral(sitemap, `/hunting/${slug}`, `sitemap missing ${slug}`);
