@@ -161,12 +161,51 @@ jobs:
               echo "Main advanced during protected validation (attempt $attempt); rerun exact source/CI against new main."
               continue
             fi
+            # Do not queue automatic merges that may execute after this check.
+            # Read current main's pending football release immediately before the only merge call.
+            main_sha="$(git rev-parse origin/main)"
+            football_batch="$(git show "$main_sha:docs/football-authority/REGISTRY.json" | jq -ce '.batch')"
+            if jq -e '.number>=39 and .state==("ASSIGNED_BATCH_"+(.number|tostring|if length==2 then "0"+. else . end))' <<<"$football_batch" >/dev/null; then
+              batch_number="$(jq -er .number <<<"$football_batch")"
+              printf -v batch_dir '%03d' "$batch_number"
+              deploy_runs="$(gh api "repos/$REPO/actions/workflows/deploy-production.yml/runs?branch=main&head_sha=$main_sha&per_page=30" --jq '[.workflow_runs[]|{id,run_attempt,event,head_branch,head_sha,status,conclusion,created_at,updated_at}]')"
+              chrome_path=".github/workflows/verify-football-b${batch_dir}-production.yml"
+              chrome_runs='[]'
+              if git cat-file -e "$main_sha:$chrome_path" 2>/dev/null; then
+                chrome_runs="$(gh api "repos/$REPO/actions/workflows/verify-football-b${batch_dir}-production.yml/runs?branch=main&head_sha=$main_sha&per_page=30" --jq '[.workflow_runs[]|{id,run_attempt,event,head_branch,head_sha,status,conclusion,created_at,updated_at}]')"
+              else
+                echo "No active-batch Chrome workflow on exact main; only bounded source-deploy protection applies."
+              fi
+              # Authenticate plausible source-specific graduation PRs against the actual candidate registry;
+              # titles alone, generic notes and unrelated open PRs never create a reservation.
+              graduation_pulls='[]'
+              if jq -e 'any(.[]; .status=="completed" and .conclusion=="success")' <<<"$chrome_runs" >/dev/null; then
+                proposed="$(gh api "repos/$REPO/pulls?state=open&base=main&per_page=40" --jq "[.[] | select(.base.sha==\"$main_sha\" and .head.repo.full_name==\"$REPO\" and (.head.ref|startswith(\"football/b${batch_dir}-\"))) | {state,baseRef:.base.ref,baseSha:.base.sha,head:.head.sha,createdAt:.created_at}]")"
+                while IFS= read -r pr; do
+                  pr_sha="$(jq -er .head <<<"$pr")"
+                  [[ "$pr_sha" =~ ^[0-9a-f]{40}$ ]]
+                  proof="$(gh api -H 'Accept: application/vnd.github.raw+json' "repos/$REPO/contents/docs/football-authority/REGISTRY.json?ref=$pr_sha" | jq -ce '.batch | {batch:.number,stateName:.state,sourceSha:.technicalAcceptance.sourceCommit,chromeRun:.technicalAcceptance.chromeRunId,chromeAttempt:.technicalAcceptance.chromeRunAttempt,artifactSha256:.technicalAcceptance.artifactSha256}')"
+                  graduation_pulls="$(jq -ce --argjson pr "$pr" --argjson proof "$proof" '.+[$pr+$proof]' <<<"$graduation_pulls")"
+                done < <(jq -c '.[]' <<<"$proposed")
+              fi
+              decision="$(BATCH="$football_batch" LIVE_MAIN="$main_sha" DEPLOY="$deploy_runs" CHROME="$chrome_runs" GRADUATION="$graduation_pulls" node --input-type=module -e 'import {editorialRotationFence} from "./scripts/ci/editorial-football-release-fence.mjs"; const e=process.env; console.log(editorialRotationFence({batch:JSON.parse(e.BATCH),sha:e.LIVE_MAIN,deployRuns:JSON.parse(e.DEPLOY),chromeRuns:JSON.parse(e.CHROME),graduationPulls:JSON.parse(e.GRADUATION),now:Date.now()}));')"
+              if [[ "$decision" == defer:* ]]; then
+                echo "Editorial PR left open for the existing scheduled finisher: $decision" >> "$GITHUB_STEP_SUMMARY"
+                exit 0
+              fi
+              [[ "$decision" == allow:* ]]
+            fi
+            [[ "$(git ls-remote --exit-code origin refs/heads/main | cut -f1)" == "$main_sha" ]] || continue
             gh api --method POST "repos/$REPO/statuses/$validated_sha" \
               -f state=success -f context='Required merge gate' \
               -f description='Source quotes, exact source branch and protected CI verified' \
               -f target_url="$url" >/dev/null
-            gh pr merge "$url" --repo "$REPO" --merge --auto --match-head-commit "$validated_sha"
-            echo "Enabled protected auto merge after source-backed editorial certification: $url" >> "$GITHUB_STEP_SUMMARY"
+            # Exact-head, synchronous protected merge: no persistent auto-merge request.
+            pr_number="$(gh pr view "$url" --repo "$REPO" --json number --jq .number)"
+            [[ "$pr_number" =~ ^[1-9][0-9]*$ ]]
+            result="$(gh api --method PUT "repos/$REPO/pulls/$pr_number/merge" -f sha="$validated_sha" -f merge_method=merge)"
+            jq -e '.merged==true and (.sha|test("^[0-9a-f]{40}$"))' <<<"$result" >/dev/null
+            echo "Protected editorial merge completed after source-backed certification: $url" >> "$GITHUB_STEP_SUMMARY"
             published=true
             break
           done
