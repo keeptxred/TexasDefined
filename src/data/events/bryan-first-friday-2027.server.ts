@@ -128,7 +128,7 @@ const operatorRecords: TexasEventRecord[] = [
     "countyName": "Brazos County",
     "region": "prairies-lakes",
     "category": "culture",
-    "officialEventUrl": "https://messinahof.com/events/john-15-pruning-experience/",
+    "officialEventUrl": "https://messinahof.com/events/john-15-pruning-experience/var/ri-2.l-L1/",
     "status": "scheduled",
     "lastVerifiedAt": "2026-12-21",
     "lastUpdatedAt": "2026-12-21",

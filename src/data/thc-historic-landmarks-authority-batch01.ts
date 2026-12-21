@@ -297,8 +297,50 @@ export const thcHistoricLandmarkAuthorityBatch01Destinations: Destination[] = si
   hero: site.hero, bestSeason: site.bestSeason, entryNote: site.entryNote,
   accessibilityNotes: site.access, officialUrl: site.officialUrl,
   managingAuthority: site.operator,
-  sourceCheckedAt: site.slug === "downtown-bryan-historic-district" ? "2026-12-16" : "2026-10-12",
-  ...(site.slug === "downtown-bryan-historic-district" ? { updatedAt: "2026-12-21" } : {}),
+  sourceCheckedAt: "2026-10-12",
+  ...(site.slug === "downtown-bryan-historic-district" ? {
+    sourceCheckedAt: "2026-12-16",
+    updatedAt: "2026-12-21",
+    bodyHeadings: {
+      0: "From the townsite to the railroad",
+      1: "The 37-acre National Register district",
+      2: "Three downtown landmarks to compare",
+      3: "How preservation changed the streetscape",
+      4: "What the 2026 listing means for visitors",
+      5: "Choose a walking or driving history route",
+      6: "Parking for a short walk or half-day visit",
+    },
+    bodyReferences: {
+      0: [
+        { href: "https://150.bryantx.gov/timeline-pre-1871/", label: "City of Bryan historical timeline" },
+        { href: "https://thc.texas.gov/news-releases/national-register-lists-downtown-bryan-historic-district", label: "Texas Historical Commission district history" },
+      ],
+      1: [
+        { href: "https://www.nps.gov/subjects/nationalregister/weekly-list-2026-01-23.htm", label: "National Park Service listing and boundaries" },
+        { href: "https://thc.texas.gov/news-releases/national-register-lists-downtown-bryan-historic-district", label: "THC district resource counts" },
+      ],
+      2: [
+        { href: "https://www.bryantx.gov/news/posts/historic-downtown-bryan-earns-national-designation/", label: "City landmark overview" },
+        { href: "/city/bryan", label: "Bryan city guide and nearby attractions" },
+      ],
+      3: [
+        { href: "https://www.bryantx.gov/news/posts/historic-downtown-bryan-earns-national-designation/", label: "City preservation survey and grant" },
+      ],
+      4: [
+        { href: "https://www.nps.gov/subjects/nationalregister/weekly-list-2026-01-23.htm", label: "Federal listing date" },
+        { href: "https://thc.texas.gov/preserve/designate-historic-properties/national-register-historic-places/national-register-faq", label: "THC designation guidance" },
+      ],
+      5: [
+        { href: "https://www.destinationbryan.com/history/", label: "Official self-guided history routes" },
+        { href: "/county/brazos", label: "Brazos County's broader history" },
+      ],
+      6: [
+        { href: "https://www.bryantx.gov/downtownparking/", label: "City parking map and rules" },
+        { href: "https://brazoscountytx.gov/parking/", label: "Roy Kelly garage information" },
+        { href: "/events?location=county%3Abrazos#calendar", label: "Upcoming Bryan and Brazos County calendar" },
+      ],
+    },
+  } : {}),
   highlights: site.highlights, body: site.body,
   visitorFaqs: site.faqs, authorityGuide: editorialGuide(site),
 }));

@@ -10,6 +10,7 @@ export const HOMEPAGE_ORIGINS = [
   'https://texasdefined.com',
   'https://texasdefined-site.freddy-coppola.workers.dev',
 ];
+const HOMEPAGE_ARTICLE_CONCURRENCY = 3;
 const REPORT_PATH = '.artifacts/homepage-live-parity.json';
 const LEXINGTON_SLUG = 'uss-lexington-cv16-history-visitor-guide';
 const generatedReadingMinutes = readFileSync(
@@ -156,7 +157,7 @@ export async function verifyHomepageProduction({
           entry.discoveryCards = [];
           if (entry.failures.length === 0) {
             const cards = extractDiscoveryArticleCards(html).filter((card) => card.readingMinutes !== null).slice(0, 16);
-            const checked = await Promise.all(cards.map(async (card) => {
+            const checkCard = async (card) => {
               const detailUrl = new URL('/article/' + card.slug, origin);
               detailUrl.searchParams.set('_td_readtime_fresh', probe + '-' + attempt);
               const check = { slug: card.slug, displayedMinutes: card.readingMinutes, detailMinutes: null, status: null, failures: [] };
@@ -181,7 +182,13 @@ export async function verifyHomepageProduction({
                 check.error = String(error);
               }
               return check;
-            }));
+            };
+            // Keep the same complete matrix and deadlines, without a burst of
+            // parallel cache-busted article loads on a shared production Worker.
+            const checked = [];
+            for (let index = 0; index < cards.length; index += HOMEPAGE_ARTICLE_CONCURRENCY) {
+              checked.push(...await Promise.all(cards.slice(index, index + HOMEPAGE_ARTICLE_CONCURRENCY).map(checkCard)));
+            }
             entry.discoveryCards = checked;
             entry.failures.push(...checked.flatMap((check) =>
               check.failures.map((failure) => failure + ':' + check.slug)));
