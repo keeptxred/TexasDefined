@@ -57,20 +57,23 @@ export function EventsLandingPage({ data, search, breadcrumb }: { data: EventsLa
     ? "houston-livestock-show-rodeo"
     : featuredBaseSlug === "wurstfest-new-braunfels" ? "wurstfest" : featuredBaseSlug;
   const featuredGuide = majorEventGuides.find(({ slug }) => slug === featuredCanonicalSlug);
+  const bryanContrast = search.location === "county:brazos";
   return <>
-    <section className="ev-hero">
+    <section className={bryanContrast ? "ev-hero ev-hero-brazos-contrast" : "ev-hero"}>
       <img src={calendarBluebonnets1600} srcSet={`${calendarBluebonnets640} 640w, ${calendarBluebonnets800} 800w, ${calendarBluebonnets960} 960w, ${calendarBluebonnets1280} 1280w, ${calendarBluebonnets1600} 1600w`} sizes="100vw" alt="Bluebonnets running to a fence line in a Texas spring field" width={1600} height={1067} fetchPriority="high" decoding="async" className="ev-hero-img" onError={(event) => { const img=event.currentTarget; if (img.getAttribute("src") !== bluebonnets) { img.removeAttribute("srcset"); img.src=bluebonnets; } }} />
       <div className="ev-hero-shade" />
       <Container className="ev-hero-inner">
+        <div className={bryanContrast ? "ev-brazos-readable" : "contents"}>
         {breadcrumb}
         <p className="eyebrow ev-kicker">The Texas Calendar</p>
         <h1 className="ev-h1">What’s happening across Texas</h1>
         <p className="ev-intro">{routeDescription}</p>
         {featured && <div id={featured.id} className="ev-feature"><p className="eyebrow ev-feature-k">Featured event · {EVENT_LABELS[featured.category]}</p><h2>{featured.name}</h2><p className="ev-feature-copy">{featured.blurb}</p><p className="ev-feature-meta">{featuredDateLabel} · {featured.city}{regionName(featured.region) ? ` · ${regionName(featured.region)}` : ""}</p>{featuredVenueGuide && <p className="ev-venue">Venue: <a href={featuredVenueGuide.href}>{featuredVenueGuide.venueName} guide →</a></p>}<div className="ev-hero-links">{featuredGuide && <a href={featuredGuide.href} className="eyebrow ev-hero-link">Texas Defined event guide →</a>}{featured.officialUrl && <a href={featured.officialUrl} target="_blank" rel="noreferrer noopener" className="eyebrow ev-hero-link">Event details ↗</a>}{featuredVenueGuide && <a href={featuredVenueGuide.href} className="eyebrow ev-hero-link">Plan the venue →</a>}</div></div>}
+        </div>
       </Container>
     </section>
 
-    <Container><TexasEventCarousel events={upcomingEventRecords} title="Upcoming events across Texas" eyebrow="Verified statewide calendar" viewAllHref="/events#calendar" /></Container>
+    <Container className={bryanContrast ? "ev-brazos-carousel" : undefined}><TexasEventCarousel events={upcomingEventRecords} title="Upcoming events across Texas" eyebrow="Verified statewide calendar" viewAllHref="/events#calendar" /></Container>
 
     <Section><Container><SectionHeader eyebrow="Browse the calendar" title="Find something worth the trip" description="Choose a month or day, then narrow by location, event type or venue. Every filtered view has a shareable URL." /><GlobalEventCalendar calendarView={calendarView} regions={regions} search={search} /></Container></Section>
 
