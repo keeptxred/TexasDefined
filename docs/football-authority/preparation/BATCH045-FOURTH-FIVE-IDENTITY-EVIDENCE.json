@@ -1,0 +1,33 @@
+{
+  "status": "SOURCE_PREP_ONLY",
+  "records": [
+    {
+      "slug": "san-diego",
+      "mascot": "Vaqueros",
+      "identitySource": "https://www.sdisd.us/o/sdhs/live_feeds/12572058",
+      "watch": "https://sdhs.sdisd.us/o/sdhs/athletics",
+      "held": false
+    },
+    {
+      "slug": "san-elizario",
+      "mascot": "Eagles",
+      "identitySource": "https://fan.hudl.com/usa/tx/san-elizario/organization/7768/san-elizario-high-school/team/19069/boys-varsity-football/",
+      "watch": "https://www.seisd.net/departments/athletics/high-school-athletic-schedules",
+      "held": false
+    },
+    {
+      "slug": "san-marcos",
+      "mascot": "Rattlers",
+      "identitySource": "https://www.smcisd.net/hidden-resources/district-news/~board/aasmnews/post/de-zavala-classrooms-in-action",
+      "watch": "https://smhs.smcisd.net/athletics/boys-athletics",
+      "held": false
+    },
+    {
+      "slug": "san-saba",
+      "mascot": "Armadillos",
+      "identitySource": "https://fan.hudl.com/usa/tx/san-saba/organization/7151/san-saba-high-school/team/17882/boys-varsity-football",
+      "watch": "https://www.san-saba.net/apps/pages/index.jsp?pREC_ID=957734&type=d&uREC_ID=444129",
+      "held": false
+    }
+  ]
+}

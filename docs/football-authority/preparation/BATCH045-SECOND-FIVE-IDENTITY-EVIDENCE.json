@@ -1,0 +1,40 @@
+{
+  "status": "SOURCE_PREP_ONLY",
+  "records": [
+    {
+      "slug": "san-antonio-memorial",
+      "mascot": "Minutemen",
+      "identitySource": "https://memorial.eisd.net/o/mhs/live_feeds/13004402",
+      "watch": "https://memorial.eisd.net/o/mhs/live-feed",
+      "held": false
+    },
+    {
+      "slug": "san-antonio-reagan",
+      "mascot": "Rattlers",
+      "identitySource": "https://reagan.neisd.net/Discover-Our-Campus/About-Us/Our-Campus/",
+      "watch": "https://reagan.neisd.net/Student-Life/Discover-Your-Talents/Athletics/Football/",
+      "held": false
+    },
+    {
+      "slug": "san-antonio-roosevelt",
+      "mascot": "Rough Riders",
+      "identitySource": "https://roosevelt.neisd.net/Discover-Our-Campus/About-Us/Our-Campus/",
+      "watch": "https://fan.hudl.com/usa/tx/san-antonio/organization/7486/roosevelt-high-school/team/18537/boys-varsity-football",
+      "held": false
+    },
+    {
+      "slug": "san-antonio-southside",
+      "mascot": "Cardinals",
+      "identitySource": "https://southsideisd.org/shs/",
+      "watch": "https://southsideisd.org/athletics/",
+      "held": false
+    },
+    {
+      "slug": "san-antonio-southwest",
+      "mascot": "Dragons",
+      "identitySource": "https://swhs.swisd.net/apps/spotlightmessages/14080",
+      "watch": "https://www.swisd.net/apps/pages/index.jsp?pREC_ID=2268893&type=d&uREC_ID=2624505",
+      "held": false
+    }
+  ]
+}
