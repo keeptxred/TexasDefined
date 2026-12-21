@@ -1,0 +1,70 @@
+name: Austin paired mobile CPU attribution (diagnostic)
+on:
+  workflow_dispatch:
+    inputs:
+      source_sha:
+        description: Exact checked-out protected main source SHA of signed deployment
+        required: true
+        type: string
+      deploy_run:
+        description: Verified ordinary deployment run ID
+        required: true
+        type: string
+      ledger_id:
+        description: Verified signed Worker ledger ID
+        required: true
+        type: string
+      worker_version:
+        description: Verified exact current Worker version
+        required: true
+        type: string
+  pull_request:
+    paths:
+      - 'scripts/ci/audit-austin-paired-cpu-attribution.mjs'
+      - '.github/workflows/austin-paired-cpu-attribution.yml'
+permissions:
+  contents: read
+jobs:
+  attribution:
+    if: github.event_name == 'pull_request' || github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify attribution fixture
+        run: node scripts/ci/audit-austin-paired-cpu-attribution.mjs --self-test
+      - name: Exercise same Chrome profile transport against loopback fixture
+        if: github.event_name == 'pull_request'
+        run: |
+          set -euo pipefail
+          CHROME_BIN="$(command -v google-chrome || command -v chromium || command -v chromium-browser)"
+          test -n "$CHROME_BIN"
+          export CHROME_BIN
+          node scripts/ci/audit-austin-paired-cpu-attribution.mjs --fixture
+      - name: Capture bounded paired mobile CPU profiles
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          TD_SOURCE_SHA: ${{ inputs.source_sha }}
+          TD_SIGNED_DEPLOY_RUN: ${{ inputs.deploy_run }}
+          TD_SIGNED_LEDGER: ${{ inputs.ledger_id }}
+          TD_EXPECTED_WORKER_VERSION: ${{ inputs.worker_version }}
+        run: |
+          set -euo pipefail
+          test "$TD_SOURCE_SHA" = "$(git rev-parse HEAD)"
+          CHROME_BIN="$(command -v google-chrome || command -v chromium || command -v chromium-browser)"
+          test -n "$CHROME_BIN"
+          export CHROME_BIN
+          node scripts/ci/audit-austin-paired-cpu-attribution.mjs
+      - name: Save sanitized summary only
+        if: github.event_name == 'workflow_dispatch'
+        uses: actions/upload-artifact@v4
+        with:
+          name: austin-paired-cpu-attribution-${{ github.run_id }}
+          path: .artifacts/austin-paired-cpu-attribution.json
+          if-no-files-found: error
+          retention-days: 7

@@ -156,6 +156,7 @@ function searchIntentTitle(entity: TexasEntityRecord) {
 }
 
 function searchSnippetDescription(entity: TexasEntityRecord) {
+  if (entity.kind === 'city' && entity.slug === 'alvin') return 'Explore Alvin, Texas: the 1910 railroad depot, historical museum, Nolan Ryan exhibit, Froberg’s Farm, downtown murals and Bob Briscoe Park.';
   if (entity.kind === 'city' && entity.slug === 'bryan') return 'Explore downtown Bryan history tours, museums, Lake Walk, Midtown Park, the Taco Trail and local events with source-checked visitor planning.';
   if (entity.kind === 'city' && entity.slug === 'van') return 'Plan a Van, Texas stop on I-20 between Dallas and Tyler: oil museum, 1929 discovery, parks, local history and Piney Woods day trips.';
   if (entity.kind === 'county' && entity.slug === 'van-zandt') return 'Explore Van Zandt County, Texas: Canton First Monday, Van oil history, Grand Saline salt, Wills Point railroads and nearby lakes.';
