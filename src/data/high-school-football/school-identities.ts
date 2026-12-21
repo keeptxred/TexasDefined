@@ -14,6 +14,29 @@ export type VerifiedFootballSchoolIdentity = {
 // Verify identities classification-first (6A, then 5A through 1A); the original user-supplied seed list
 // must never control profile availability, public order, or enrichment priority.
 export const VERIFIED_FOOTBALL_SCHOOL_IDENTITIES: readonly VerifiedFootballSchoolIdentity[] = [
+  // Batch038: 22 new official identities; preserve three existing exact source/date/colors records.
+  {"slug":"oakridge-arlington","mascot":"Owls","sourceUrl":"https://www.theoakridgeschool.org/news-and-media/academic-enews/2026-27-ashley-read-05-head-of-early-childhood/headofecc1016","verifiedAt":"2026-12-17","sourceLabel":"Official school, district, or governing-body mascot evidence"},
+  {"slug":"oakwood","mascot":"Panthers","sourceUrl":"https://www.oakwoodisd.net/live-feed?page_no=11","verifiedAt":"2026-12-17","sourceLabel":"Official school, district, or governing-body mascot evidence"},
+  {"slug":"odem","mascot":"Owls","sourceUrl":"https://ohs.oeisd.org/oeisdathletics","verifiedAt":"2026-12-17","sourceLabel":"Official school, district, or governing-body mascot evidence"},
+  {"slug":"odessa-compass-academy","mascot":"Cougars","sourceUrl":"https://www.mycompassacademy.com/staff/?page_no=7","verifiedAt":"2026-12-17","sourceLabel":"Official school, district, or governing-body mascot evidence"},
+  {"slug":"odonnell","mascot":"Eagles","sourceUrl":"https://www.odonnell.esc17.net/football","verifiedAt":"2026-12-17","sourceLabel":"Official school, district, or governing-body mascot evidence"},
+  {"slug":"oglesby","mascot":"Tigers","sourceUrl":"https://www.oglesbyisd.net/apps/pages/index.jsp?pREC_ID=2525625&type=u&uREC_ID=2025255","verifiedAt":"2026-12-17","sourceLabel":"Official school, district, or governing-body mascot evidence"},
+  {"slug":"olfen","mascot":"Mustangs","sourceUrl":"https://www.olfenisd.net/olfen-isd-pto-news-and-store","verifiedAt":"2026-12-17","sourceLabel":"Official school, district, or governing-body mascot evidence"},
+  {"slug":"olney","mascot":"Cubs","sourceUrl":"https://www.olneyisd.net/58812_3","verifiedAt":"2026-12-17","sourceLabel":"Official school, district, or governing-body mascot evidence"},
+  {"slug":"olton","mascot":"Mustangs","sourceUrl":"https://www.oltonisd.net/vimages/shared/vnews/stories/509486ebcb227/2025-2026%20Olton%20ISD%20Cheerleader_Mascot%20Handbook%20%281%29.pdf#page=1","verifiedAt":"2026-12-17","sourceLabel":"Official school, district, or governing-body mascot evidence"},
+  {"slug":"omaha-pewitt","mascot":"Brahmas","sourceUrl":"https://www.pewittcisd.net/65847_3","verifiedAt":"2026-12-17","sourceLabel":"Official school, district, or governing-body mascot evidence"},
+  {"slug":"orange-grove","mascot":"Bulldogs","sourceUrl":"https://hs.ogisd.net/apps/pages/index.jsp?pREC_ID=325711&type=d&uREC_ID=159248","verifiedAt":"2026-12-17","sourceLabel":"Official school, district, or governing-body mascot evidence"},
+  {"slug":"orange-little-cypress-mauriceville","mascot":"Bears","sourceUrl":"https://lcmhs.lcmcisd.org/season-review-2024","verifiedAt":"2026-12-17","sourceLabel":"Official school, district, or governing-body mascot evidence"},
+  {"slug":"orangefield","mascot":"Bobcats","sourceUrl":"https://www.orangefieldisd.net/article/2874506","verifiedAt":"2026-12-17","sourceLabel":"Official school, district, or governing-body mascot evidence"},
+  {"slug":"ore-city","mascot":"Rebels","sourceUrl":"https://www.ocisd.net/apps/pages/index.jsp?pREC_ID=2648036&type=d&uREC_ID=4414808","verifiedAt":"2026-12-17","sourceLabel":"Official school, district, or governing-body mascot evidence"},
+  {"slug":"overton","mascot":"Mustangs","sourceUrl":"https://www.overtonisd.org/article/2571310","verifiedAt":"2026-12-17","sourceLabel":"Official school, district, or governing-body mascot evidence"},
+  {"slug":"ozona","mascot":"Lions","sourceUrl":"https://www.ozonaschools.net/page/school-information","verifiedAt":"2026-12-17","sourceLabel":"Official school, district, or governing-body mascot evidence"},
+  {"slug":"paducah","mascot":"Dragons","sourceUrl":"https://www.paducahisd.org/football","verifiedAt":"2026-12-17","sourceLabel":"Official school, district, or governing-body mascot evidence"},
+  {"slug":"paint-rock","mascot":"Indians","sourceUrl":"https://paintrockisd.net/athletics","verifiedAt":"2026-12-17","sourceLabel":"Official school, district, or governing-body mascot evidence"},
+  {"slug":"palacios","mascot":"Sharks","sourceUrl":"https://www.palaciosisd.org/info-a-z/alma-mater","verifiedAt":"2026-12-17","sourceLabel":"Official school, district, or governing-body mascot evidence"},
+  {"slug":"palestine","mascot":"Wildcats","sourceUrl":"https://palestinesports.rankone.com/Website/Main/CustomPage?customPageId=10968","verifiedAt":"2026-12-17","sourceLabel":"Official school, district, or governing-body mascot evidence"},
+  {"slug":"palestine-westwood","mascot":"Panthers","sourceUrl":"https://hs.westwoodisd.net/extracurricular/athletics","verifiedAt":"2026-12-17","sourceLabel":"Official school, district, or governing-body mascot evidence"},
+  {"slug":"palmer","mascot":"Bulldogs","sourceUrl":"https://www.palmer-isd.org/article/2540809","verifiedAt":"2026-12-17","sourceLabel":"Official school, district, or governing-body mascot evidence"},
   // Batch037: add 19 previously absent source-backed identities; preserve six existing identity rows.
   {"slug":"newton","mascot":"Eagles","sourceUrl":"https://newtonisd.net/91126_2","sourceLabel":"Official school, district, or UIL mascot evidence","verifiedAt":"2026-12-17"},
   {"slug":"nixon-smiley","mascot":"Mustangs","sourceUrl":"https://www.nixonsmiley.net/o/ns-high/live-feed","sourceLabel":"Official school, district, or UIL mascot evidence","verifiedAt":"2026-12-17"},

@@ -1,3 +1,4 @@
+import {batch038PreAssignmentView} from './football-b038-intake.mjs';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -13,7 +14,7 @@ const groups=[BATCH036_AUTHORITY_FIRST_FIVE,BATCH036_AUTHORITY_SECOND_FIVE,BATCH
 const actual=Object.values(Object.assign({},...groups));
 import {batch036PreAssignmentView} from './football-b036-intake.mjs';
 import {batch037PreAssignmentView} from './football-b037-intake.mjs';
-const active=batch037PreAssignmentView(JSON.parse(fs.readFileSync(new URL('../../docs/football-authority/REGISTRY.json',import.meta.url),'utf8')));
+const active=batch037PreAssignmentView(batch038PreAssignmentView(JSON.parse(fs.readFileSync(new URL('../../docs/football-authority/REGISTRY.json',import.meta.url),'utf8'))));
 const reg=batch036PreAssignmentView(active);
 if(active.batch.number===36)assert.notEqual(reg,active,'exact formal B036 assignment projects to immutable B035');
 test('B036 exact 25 prior-unreviewed canonicals and physical campus county evidence',()=>{

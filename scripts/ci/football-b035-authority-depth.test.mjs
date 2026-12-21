@@ -1,3 +1,4 @@
+import {batch038PreAssignmentView} from './football-b038-intake.mjs';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -14,7 +15,7 @@ const actual=Object.values(Object.assign({},...groups));
 import {batch036PreAssignmentView} from './football-b036-intake.mjs';
 import {batch035PreGraduationView} from './football-b035-intake.mjs';
 import {batch037PreAssignmentView} from './football-b037-intake.mjs';
-const active=batch035PreGraduationView(batch036PreAssignmentView(batch037PreAssignmentView(JSON.parse(fs.readFileSync(new URL('../../docs/football-authority/REGISTRY.json',import.meta.url),'utf8')))));
+const active=batch035PreGraduationView(batch036PreAssignmentView(batch037PreAssignmentView(batch038PreAssignmentView(JSON.parse(fs.readFileSync(new URL('../../docs/football-authority/REGISTRY.json',import.meta.url),'utf8'))))));
 test('B035 exact 25 prior-unreviewed canonicals and physical campus county evidence',()=>{
  const reg=batch035PreAssignmentView(active);
  if(active.batch.number===35){
