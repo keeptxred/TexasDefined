@@ -1,6 +1,30 @@
 {
-  "fetchedAt": "2026-12-20T16:12:24.062Z",
+  "fetchedAt": "2026-12-21T20:20:17.699Z",
   "candidates": [
+    {
+      "name": "15th Annual Hip Hop Cowboys Spring Rodeo",
+      "city": "Mesquite",
+      "dates": [
+        "2027-03-20"
+      ],
+      "venues": [
+        "Gomez Western Wear Arena"
+      ],
+      "ticketmasterIds": [
+        "Z7r9jZ1AAANev"
+      ],
+      "officialTicketUrls": [
+        "https://www.ticketmaster.com/event/Z7r9jZ1AAANev"
+      ],
+      "status": "requires-organizer-verification",
+      "evidence": {
+        "organizerUrl": null,
+        "recurrenceVerified": false,
+        "currentScheduleVerified": false,
+        "imageRightsVerified": false
+      },
+      "publicationAllowed": false
+    },
     {
       "name": "Behind the Chutes Tour Experience San Antonio Stock Show & Rodeo",
       "city": "San Antonio",
@@ -373,7 +397,9 @@
         "2027-03-13",
         "2027-03-16",
         "2027-03-18",
-        "2027-03-19"
+        "2027-03-19",
+        "2027-03-20",
+        "2027-03-21"
       ],
       "venues": [
         "Reliant Stadium"
@@ -382,12 +408,14 @@
         "Z7r9jZ1AAZJj-",
         "Z7r9jZ1AAZJj0",
         "Z7r9jZ1AAZJjE",
+        "Z7r9jZ1AAZJjI",
         "Z7r9jZ1AAZJjM",
         "Z7r9jZ1AAZJjP",
         "Z7r9jZ1AAZJjV",
         "Z7r9jZ1AAZJjY",
         "Z7r9jZ1AAZJjs",
         "Z7r9jZ1AAZJjw",
+        "Z7r9jZ1AAZJjx",
         "Z7r9jZ1AAZJjy",
         "Z7r9jZ1AAZJqZ"
       ],
@@ -395,12 +423,14 @@
         "https://www.ticketmaster.com/event/Z7r9jZ1AAZJj-",
         "https://www.ticketmaster.com/event/Z7r9jZ1AAZJj0",
         "https://www.ticketmaster.com/event/Z7r9jZ1AAZJjE",
+        "https://www.ticketmaster.com/event/Z7r9jZ1AAZJjI",
         "https://www.ticketmaster.com/event/Z7r9jZ1AAZJjM",
         "https://www.ticketmaster.com/event/Z7r9jZ1AAZJjP",
         "https://www.ticketmaster.com/event/Z7r9jZ1AAZJjV",
         "https://www.ticketmaster.com/event/Z7r9jZ1AAZJjY",
         "https://www.ticketmaster.com/event/Z7r9jZ1AAZJjs",
         "https://www.ticketmaster.com/event/Z7r9jZ1AAZJjw",
+        "https://www.ticketmaster.com/event/Z7r9jZ1AAZJjx",
         "https://www.ticketmaster.com/event/Z7r9jZ1AAZJjy",
         "https://www.ticketmaster.com/event/Z7r9jZ1AAZJqZ"
       ],
@@ -587,43 +617,19 @@
       "publicationAllowed": false
     },
     {
-      "name": "NCAA Division I Women's Volleyball National Championship",
-      "city": "San Antonio",
-      "dates": [
-        "2026-12-20"
-      ],
-      "venues": [
-        "Alamodome"
-      ],
-      "ticketmasterIds": [
-        "G5dIZ_ChhKlOh"
-      ],
-      "officialTicketUrls": [
-        "https://www.ticketmaster.com/2026-ncaa-division-i-womens-volleyball-san-antonio-texas-12-20-2026/event/3A0064E6DB4EB81B"
-      ],
-      "status": "requires-organizer-verification",
-      "evidence": {
-        "organizerUrl": null,
-        "recurrenceVerified": false,
-        "currentScheduleVerified": false,
-        "imageRightsVerified": false
-      },
-      "publicationAllowed": false
-    },
-    {
-      "name": "Premier Womens Rodeo",
+      "name": "NCAA Men's Basketball Championship - 2nd Round",
       "city": "Fort Worth",
       "dates": [
-        "2026-12-20"
+        "2027-03-20"
       ],
       "venues": [
-        "Cowtown Coliseum"
+        "Ariat Arena"
       ],
       "ticketmasterIds": [
-        "Z7r9jZ1A70g86"
+        "vvG1YZ_oNpq1QQ"
       ],
       "officialTicketUrls": [
-        "https://www.ticketmaster.com/event/Z7r9jZ1A70g86"
+        "https://www.ticketmaster.com/2027-ncaa-mens-basketball-championship-2nd-fort-worth-texas-03-20-2027/event/0C006518D674A69A"
       ],
       "status": "requires-organizer-verification",
       "evidence": {
@@ -1357,30 +1363,6 @@
       "publicationAllowed": false
     },
     {
-      "name": "South Pole Illuminated Festival  - McAllen Convention Center",
-      "city": "McAllen",
-      "dates": [
-        "2026-12-20"
-      ],
-      "venues": [
-        "McAllen Convention Center"
-      ],
-      "ticketmasterIds": [
-        "G5dIZ_piaUIvX"
-      ],
-      "officialTicketUrls": [
-        "https://www.ticketmaster.com/south-pole-illuminated-festival-2026-mcallen-mcallen-texas-12-20-2026/event/3A00656B09DA807E"
-      ],
-      "status": "requires-organizer-verification",
-      "evidence": {
-        "organizerUrl": null,
-        "recurrenceVerified": false,
-        "currentScheduleVerified": false,
-        "imageRightsVerified": false
-      },
-      "publicationAllowed": false
-    },
-    {
       "name": "South Pole Illuminated Festival - McAllen Convention Center",
       "city": "McAllen",
       "dates": [
@@ -1467,7 +1449,8 @@
         "2027-03-07",
         "2027-03-12",
         "2027-03-13",
-        "2027-03-14"
+        "2027-03-14",
+        "2027-03-21"
       ],
       "venues": [
         "Cowtown Coliseum"
@@ -1505,6 +1488,7 @@
         "Z7r9jZ1AA7KjA",
         "Z7r9jZ1AA7KjF",
         "Z7r9jZ1AA7KjZ",
+        "Z7r9jZ1AA7Kjd",
         "Z7r9jZ1AA7Kje",
         "Z7r9jZ1AA7Kjk",
         "Z7r9jZ1AA7Kjv",
@@ -1549,6 +1533,7 @@
         "https://www.ticketmaster.com/event/Z7r9jZ1AA7KjA",
         "https://www.ticketmaster.com/event/Z7r9jZ1AA7KjF",
         "https://www.ticketmaster.com/event/Z7r9jZ1AA7KjZ",
+        "https://www.ticketmaster.com/event/Z7r9jZ1AA7Kjd",
         "https://www.ticketmaster.com/event/Z7r9jZ1AA7Kje",
         "https://www.ticketmaster.com/event/Z7r9jZ1AA7Kjk",
         "https://www.ticketmaster.com/event/Z7r9jZ1AA7Kjv",
@@ -1559,6 +1544,30 @@
         "https://www.ticketmaster.com/event/Z7r9jZ1AA7zq4",
         "https://www.ticketmaster.com/event/Z7r9jZ1AAvPq3",
         "https://www.ticketmaster.com/event/Z7r9jZ1AAvPqK"
+      ],
+      "status": "requires-organizer-verification",
+      "evidence": {
+        "organizerUrl": null,
+        "recurrenceVerified": false,
+        "currentScheduleVerified": false,
+        "imageRightsVerified": false
+      },
+      "publicationAllowed": false
+    },
+    {
+      "name": "Suites:  NCAA Men's Basketball Championship: 2nd Round",
+      "city": "Fort Worth",
+      "dates": [
+        "2027-03-20"
+      ],
+      "venues": [
+        "Ariat Arena"
+      ],
+      "ticketmasterIds": [
+        "vvG1YZ_bY_SumM"
+      ],
+      "officialTicketUrls": [
+        "https://www.ticketmaster.com/suites-2027-ncaa-mens-basketball-championship-fort-worth-texas-03-20-2027/event/0C00658C19CCDBB7"
       ],
       "status": "requires-organizer-verification",
       "evidence": {
