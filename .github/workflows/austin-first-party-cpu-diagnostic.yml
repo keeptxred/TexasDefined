@@ -1,0 +1,49 @@
+name: Austin local first-party CPU attribution
+on:
+  pull_request:
+    paths:
+      - 'scripts/ci/audit-austin-first-party-cpu.mjs'
+      - '.github/workflows/austin-first-party-cpu-diagnostic.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: austin-first-party-cpu-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  local-profile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 22
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: package-lock.json
+      - name: Verify attribution contract
+        run: node scripts/ci/audit-austin-first-party-cpu.mjs --self-test
+      - name: Install pinned dependencies
+        run: npm ci --no-audit --no-fund
+      - name: Compile private local diagnostic source maps
+        run: npm run build -- --sourcemap hidden
+      - name: Install independent Chromium driver
+        run: |
+          npm install --prefix /tmp/td-austin-cpu --no-save --no-package-lock --ignore-scripts playwright-core@1.56.1
+          CHROME_BIN="$(command -v google-chrome || command -v chromium || command -v chromium-browser)"
+          test -n "$CHROME_BIN"
+          echo "CHROME_BIN=$CHROME_BIN" >> "$GITHUB_ENV"
+      - name: Measure two cold cases per exact Austin comparison route
+        env:
+          AUSTIN_PROFILE_SHA: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || github.sha }}
+        run: node scripts/ci/audit-austin-first-party-cpu.mjs
+      - name: Preserve aggregate attribution only
+        uses: actions/upload-artifact@v4
+        with:
+          name: austin-first-party-cpu-${{ github.run_id }}
+          path: .artifacts/austin-first-party-cpu.json
+          if-no-files-found: error
+          retention-days: 7
