@@ -132,8 +132,23 @@ requireText(turkeyQuarterlyFinisher, 'push|schedule|workflow_dispatch', 'schedul
 const turkeyBrowserContract = read('scripts/ci/verify-turkey-hunting-browser.mjs');
 const turkeyDeployContract = read('.github/workflows/deploy-production.yml');
 const turkeyScheduledContract = read('.github/workflows/monitor-hunting-live-freshness.yml');
-for (const marker of ['desktop-cache-bypassed', 'mobile-390', 'small-mobile-320', 'img.decode()', 'FAQ structured data', 'Article JSON-LD', 'TPWD spring wild turkey hunting zone map', 'TPWD fall wild turkey hunting zone map']) {
+for (const marker of ['desktop-cache-bypassed', 'mobile-390', 'small-mobile-320', 'img.decode()', 'FAQ structured data', 'Article JSON-LD']) {
   requireText(turkeyBrowserContract, marker, 'turkey Chrome evidence contract missing: ' + marker);
+}
+for (const marker of [
+  "https://tpwd.texas.gov/regulations/outdoor-annual/hunting/turkey-hunting-map-spring-zone",
+  "https://tpwd.texas.gov/regulations/outdoor-annual/hunting/turkey-hunting-map-fall-zone",
+  "Open TPWD’s official spring turkey zone map",
+  "Open TPWD’s official fall turkey zone map",
+  "getByRole(\"region\", { name: \"Official Texas turkey hunting zone maps\" })",
+  "maps.getByRole(\"link\", { name })",
+  "exact official TPWD map destination",
+  "official map link must be visible",
+  "official map link must be keyboard reachable",
+  "official maps are source links, not unlicensed copied images",
+  "exact original photo credit/rights source",
+]) {
+  requireText(turkeyBrowserContract, marker, 'turkey Chrome official map/photo source evidence missing: ' + marker);
 }
 requireText(turkeyDeployContract, 'node scripts/ci/verify-turkey-hunting-browser.mjs', 'turkey Chrome audit not gated by deployment');
 requireText(turkeyDeployContract, 'node scripts/ci/hunting-browser-release-scope.mjs', 'turkey browser gate must use verified production baseline rather than only last commit');

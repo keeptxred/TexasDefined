@@ -31,15 +31,15 @@ export function TurkeySeasonGuide() {
           </div>
           <figure>
             <img
-              src="https://www.fws.gov/carp/carp/sites/default/files/2021-06/rio_grande_wild_turkey_pair_buffalo_lake_nwr_robert_burton_usfws.jpg"
+              src="/images/hunting/rio-grande-wild-turkey-buffalo-lake.webp"
               alt="Rio Grande wild turkey gobbler displaying next to a hen at Buffalo Lake National Wildlife Refuge in Texas"
-              width={900}
-              height={650}
+              width={1200}
+              height={800}
               loading="lazy"
               decoding="async"
               className="aspect-video w-full rounded-sm object-cover"
             />
-            <figcaption className="mt-2 text-xs leading-5 text-muted-foreground">Rio Grande wild turkeys at Buffalo Lake NWR. Photo: Robert Burton / U.S. Fish &amp; Wildlife Service (public domain).</figcaption>
+            <figcaption className="mt-2 text-xs leading-5 text-muted-foreground">Rio Grande wild turkeys at Buffalo Lake NWR. Photo: <a href="https://www.fws.gov/media/rio-grande-turkeys-buffalo-lake-refuge" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">Robert Burton / U.S. Fish &amp; Wildlife Service (public domain)</a>.</figcaption>
           </figure>
         </div>
         <div className="mt-10 grid gap-4 sm:grid-cols-3">
@@ -73,18 +73,17 @@ export function TurkeySeasonGuide() {
           <h3 id="turkey-zone-maps" className="font-display text-3xl">Official Texas turkey hunting zone maps</h3>
           <p className="mt-3 max-w-4xl text-sm leading-7 text-muted-foreground">TPWD publishes separate spring and fall zone maps. <strong className="text-foreground">Maps identify broad zones, not guaranteed open counties.</strong> Matagorda and Wharton are closed for the 2026–27 season despite appearing in legacy one-gobbler lists. Always use the current county selector for legal dates, means and bag composition.</p>
           <div className="mt-6 grid gap-6 md:grid-cols-2">
-            <figure className="border border-border p-4">
-              <a href="https://tpwd.texas.gov/regulations/outdoor-annual/hunting/turkey-hunting-map-spring-zone" target="_blank" rel="noopener noreferrer">
-                <img src="https://tpwd.texas.gov/regulations/outdoor-annual/hunting/turkey-hunting-map-spring-zone" alt="TPWD spring wild turkey hunting zone map marking North, South, East and one-gobbler regions" width={950} height={920} className="aspect-square w-full object-contain" loading="lazy" decoding="async" />
-              </a>
-              <figcaption className="mt-3 text-xs leading-5 text-muted-foreground">Spring turkey zones — official TPWD map. <a href="https://tpwd.texas.gov/regulations/outdoor-annual/regs/animals/turkey" target="_blank" rel="noopener noreferrer" className="underline">Confirm county exceptions and closures ↗</a></figcaption>
-            </figure>
-            <figure className="border border-border p-4">
-              <a href="https://tpwd.texas.gov/regulations/outdoor-annual/hunting/turkey-hunting-map-fall-zone" target="_blank" rel="noopener noreferrer">
-                <img src="https://tpwd.texas.gov/regulations/outdoor-annual/hunting/turkey-hunting-map-fall-zone" alt="TPWD fall wild turkey hunting zone map marking North, South and Brooks–Kenedy–Kleberg–Willacy special region" width={930} height={1000} className="aspect-square w-full object-contain" loading="lazy" decoding="async" />
-              </a>
-              <figcaption className="mt-3 text-xs leading-5 text-muted-foreground">Fall turkey zones — official TPWD map. <a href="https://tpwd.texas.gov/regulations/outdoor-annual/regs/animals/turkey" target="_blank" rel="noopener noreferrer" className="underline">Check current county restrictions ↗</a></figcaption>
-            </figure>
+            <article className="border border-border p-4">
+              <h4 className="font-display text-2xl">Spring zone map</h4>
+              <p className="mt-2 text-sm leading-6 text-muted-foreground">Use the spring map to distinguish the North, South and East zones from one-gobbler areas. Then check whether the exact county and spring hunt type are open.</p>
+              <a href="https://tpwd.texas.gov/regulations/outdoor-annual/hunting/turkey-hunting-map-spring-zone" target="_blank" rel="noopener noreferrer" className="mt-3 inline-block font-semibold underline underline-offset-4">Open TPWD’s official spring turkey zone map ↗</a>
+            </article>
+            <article className="border border-border p-4">
+              <h4 className="font-display text-2xl">Fall zone map</h4>
+              <p className="mt-2 text-sm leading-6 text-muted-foreground">The fall map separates North and South from the special Brooks, Kenedy, Kleberg and Willacy region. Don't carry spring restrictions or dates over to fall.</p>
+              <a href="https://tpwd.texas.gov/regulations/outdoor-annual/hunting/turkey-hunting-map-fall-zone" target="_blank" rel="noopener noreferrer" className="mt-3 inline-block font-semibold underline underline-offset-4">Open TPWD’s official fall turkey zone map ↗</a>
+            </article>
+            <p className="md:col-span-2 text-sm leading-6 text-muted-foreground"><a href={tpwdTurkeyUrl} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">Confirm county restrictions and closures in the current TPWD regulations ↗</a></p>
           </div>
         </section>
         <section className="mt-10 border-t border-border pt-8" aria-labelledby="turkey-public-hunting-options">
