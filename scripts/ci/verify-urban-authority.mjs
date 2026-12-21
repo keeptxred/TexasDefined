@@ -45,6 +45,27 @@ const get=async(url,redirect="follow")=>fetch(url,{redirect,headers:{"user-agent
 // Diagnostics only: one existing request, untouched response/status contract,
 // no retry, no extra provider reads. Record timing and public delivery headers
 // even when the transport throws before a Response exists.
+function summarizeUrbanTransport(error){
+ const seen=new Set(),chain=[];
+ const token=value=>typeof value==="string"&&/^[A-Z0-9_]{1,64}$/.test(value)?value:null;
+ const safeName=value=>["Error","TypeError","AggregateError","TimeoutError","AbortError","SystemError"].includes(value)?value:null;
+ const ipFamily=value=>{
+  if(typeof value!=="string"||value.length>64)return null;
+  if(/^\d{1,3}(?:\.\d{1,3}){3}$/.test(value)&&value.split(".").every(part=>Number(part)<=255))return 4;
+  if(/^[0-9a-f:.]+$/i.test(value)&&value.includes(":")){try{new URL("http://["+value+"]/");return 6;}catch{}}
+  return null;
+ };
+ const walk=(item,depth,relation)=>{
+  if(!item||typeof item!=="object"||seen.has(item)||depth>4||chain.length>=12)return;
+  seen.add(item);
+  const family=ipFamily(item.address);
+  chain.push({relation,depth,name:safeName(item.name),code:token(item.code),syscall:["connect","getaddrinfo","getnameinfo","read","write"].includes(item.syscall)?item.syscall:null,errno:Number.isInteger(item.errno)?item.errno:null,port:Number.isInteger(item.port)&&item.port>=0&&item.port<=65535?item.port:null,addressFamily:family,addressScope:family===4?(/^127\./.test(item.address)?"loopback":/^(10\.|192\.168\.|172\.(?:1[6-9]|2\d|3[01])\.)/.test(item.address)?"private":/^169\.254\./.test(item.address)?"link-local":"other"):family===6?(/^::1$/i.test(item.address)?"loopback":/^f[cd]/i.test(item.address)?"private":/^fe[89ab]/i.test(item.address)?"link-local":"other"):null});
+  walk(item.cause,depth+1,"cause");
+  if(Array.isArray(item.errors))for(const nested of item.errors.slice(0,6))walk(nested,depth+1,"aggregate");
+ };
+ walk(error,0,"outer");
+ return chain;
+}
 async function recordUrbanRequest(request,row,key,url,redirect="follow",clock=()=>performance.now()){
  const started=clock();
  const observation={requestedUrl:url,redirectMode:redirect,elapsedMs:null,outcome:null,status:null,finalUrl:null,headers:{}};
@@ -63,6 +84,7 @@ async function recordUrbanRequest(request,row,key,url,redirect="follow",clock=()
   observation.outcome="transport-error";
   const code=error?.cause?.code??error?.code;
   observation.code=typeof code==="string"&&/^[A-Z0-9_]{1,64}$/.test(code)?code:null;
+  observation.errorChain=summarizeUrbanTransport(error);
   throw error;
  }finally{observation.elapsedMs=Math.max(0,Math.round(clock()-started));}
 }
@@ -79,7 +101,20 @@ async function testUrbanRequestDiagnostics(){
  const refusal=Object.assign(new TypeError("fetch failed"),{cause:Object.assign(new Error("connect refused"),{code:"ECONNREFUSED"})}),row={};
  await assert.rejects(recordUrbanRequest(async()=>{calls++;throw refusal},row,"request","https://example.com/exact","follow",now),error=>error===refusal);
  assert.equal(row.request.outcome,"transport-error");assert.equal(row.request.status,null);assert.equal(row.request.finalUrl,null);assert.equal(row.request.code,"ECONNREFUSED");assert.equal(row.request.elapsedMs,7);
- assert.equal(calls,5,"one request per fixture; never retry or replace a failure");
+ const err4=Object.assign(new Error("do not retain raw error message"),{code:"ECONNREFUSED",syscall:"connect",errno:-111,port:443,address:"192.168.1.2"});
+ const err6=Object.assign(new Error("do not retain address"),{code:"ENETUNREACH",syscall:"connect",port:443,address:"2001:db8::2"});
+ const aggregate=Object.assign(new AggregateError([err4,err6]),{code:"ECONNREFUSED"});
+ const nested=Object.assign(new TypeError("fetch failed"),{cause:aggregate}),nestedRow={};
+ await assert.rejects(recordUrbanRequest(async()=>{calls++;throw nested},nestedRow,"request","https://example.com/exact","follow",now),error=>error===nested);
+ assert.deepEqual(nestedRow.request.errorChain.map(e=>[e.relation,e.code,e.addressFamily,e.addressScope,e.port]),[["outer",null,null,null,null],["cause","ECONNREFUSED",null,null,null],["aggregate","ECONNREFUSED",4,"private",443],["aggregate","ENETUNREACH",6,"other",443]]);
+ assert.equal(nestedRow.request.elapsedMs,7);assert.equal(nestedRow.request.status,null);
+ assert.ok(!/192\.168\.1\.2|2001:db8::2|do not retain/.test(JSON.stringify(nestedRow)));
+ const cycle={name:"sensitive-name",code:"raw secret",address:"private-hostname",syscall:"secret",message:"secret"};cycle.cause=cycle;cycle.errors=Array(20).fill(cycle);
+ assert.deepEqual(summarizeUrbanTransport(cycle),[{relation:"outer",depth:0,name:null,code:null,syscall:null,errno:null,port:null,addressFamily:null,addressScope:null}]);
+ const deep={code:"EROOT"};let cursor=deep;for(let i=0;i<20;i++){cursor.cause={code:"EDEEP"};cursor=cursor.cause;}assert.equal(summarizeUrbanTransport(deep).length,5);
+ const wide={errors:Array.from({length:20},()=>({errors:Array.from({length:20},()=>({code:"EINNER"}))}))};assert.equal(summarizeUrbanTransport(wide).length,12);
+ const loop={errors:[{address:"127.0.0.1"},{address:"::1"},{address:"fd00::42"},{address:"169.254.1.2"},{address:"fe80::1"},{address:"untrusted-hostname"},{address:"10.0.0.1"}]};assert.deepEqual(summarizeUrbanTransport(loop).slice(1).map(e=>[e.addressFamily,e.addressScope]),[[4,"loopback"],[6,"loopback"],[6,"private"],[4,"link-local"],[6,"link-local"],[null,null]]);
+ assert.equal(calls,6,"one request per fixture; never retry or replace a failure");
 }
 await testUrbanRequestDiagnostics();console.log("Urban request diagnostics fixture pass (no network requests).");
 async function allSitemaps(){
