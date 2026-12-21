@@ -20,7 +20,7 @@ export const bryanCityAuthorityProfile: CityAuthorityProfile = {
   "editorial": {
     "headline": "Bryan, Texas: a railroad town with a life beyond Aggie gameday",
     "intro": [
-      "Bryan is the Brazos County seat, a separate city from neighboring College Station. Its 1866 railroad townsite and downtown commercial blocks developed before Texas A&M began instruction in 1876. Start downtown to understand the city's identity; use the wider Bryan–College Station area for a longer trip rather than assuming the university campus is in Bryan.",
+      "Bryan is the Brazos County seat, a separate city from neighboring College Station. The city's historic timeline traces the original 640-acre railroad townsite to William Joel Bryan's 1860 land sale; the county seat moved in 1866 and the first train arrived in 1867. Bryan incorporated in 1871, five years before Texas A&M began instruction. Start downtown to understand the city's identity; use the wider Bryan–College Station area for a longer trip rather than assuming the university campus is in Bryan.",
       "For a first visit, choose a walking history route and one indoor stop; add Lake Walk or Midtown Park only if you have time to drive between areas. Destination Bryan's two self-guided tours are useful starting points, but their published route times exclude meals, long museum visits and detours. Texas Defined's itinerary suggestions are editorial planning estimates, not firsthand trip reports. Sources reviewed December 16, 2026."
     ],
     "faqs": [
@@ -43,6 +43,11 @@ export const bryanCityAuthorityProfile: CityAuthorityProfile = {
         "question": "Can families use Legends Event Center without entering a tournament?",
         "answer": "The operator publishes open-gym sessions and arcade activities. Confirm current access, fees and court availability before visiting.",
         "href": "https://bryanlegends.com/"
+      },
+      {
+        "question": "Where should I park for a downtown history tour?",
+        "answer": "Use the city's parking map. The 139 marked two-hour curb spaces on Main Street from 23rd to 28th Street are timed 8 a.m.–5 p.m. on weekdays, except city-approved special events. For a longer museum-and-meal visit, select an untimed public space or the Roy Kelly garage; check posted signs.",
+        "href": "https://www.bryantx.gov/downtownparking/"
       },
       {
         "question": "Where can I find official event dates?",
@@ -198,7 +203,8 @@ export const bryanCityAuthorityProfile: CityAuthorityProfile = {
     "gettingAround": [
       {
         "title": "Downtown parking",
-        "summary": "Read posted time limits; special events change street access. Use the official event page for closures rather than a static itinerary."
+        "summary": "A 90-minute walk fits the two-hour zone only if you skip extended museum or dining stops. For a half-day visit, use an untimed public space or the Roy Kelly garage at 200 E. 27th St. The county lists ordinary garage parking at $1 per hour and separate event rates; confirm the current rules and street closures.",
+        "href": "https://brazoscountytx.gov/parking/"
       },
       {
         "title": "Football weekends",
@@ -259,8 +265,8 @@ export const bryanCityAuthorityProfile: CityAuthorityProfile = {
           "href": "https://www.destinationbryan.com/events/"
         },
         {
-          "label": "Texas events",
-          "href": "/events"
+          "label": "Upcoming Bryan and Brazos County events",
+          "href": "/events?location=county%3Abrazos#calendar"
         }
       ]
     },
@@ -289,6 +295,14 @@ export const bryanCityAuthorityProfile: CityAuthorityProfile = {
         {
           "label": "Texas Historical Commission district listing",
           "href": "https://thc.texas.gov/news-releases/national-register-lists-downtown-bryan-historic-district"
+        },
+        {
+          "label": "City of Bryan historical timeline",
+          "href": "https://150.bryantx.gov/timeline-pre-1871/"
+        },
+        {
+          "label": "City of Bryan municipal history",
+          "href": "https://www.bryantx.gov/about-bryan/"
         }
       ]
     },
