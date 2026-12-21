@@ -1,0 +1,35 @@
+{
+  "status": "SOURCE_PREP_ONLY",
+  "records": [
+    {
+      "slug": "pettus",
+      "mascot": "Eagles",
+      "identitySource": "https://www.pettusisd.org/221130_2",
+      "watch": "https://www.pettusisd.org/221130_2"
+    },
+    {
+      "slug": "pflugerville",
+      "mascot": "Panthers",
+      "identitySource": "https://phs.pfisd.net/about-us",
+      "watch": "https://phs.pfisd.net/athletics"
+    },
+    {
+      "slug": "pflugerville-connally",
+      "mascot": "Cougars",
+      "identitySource": "https://chs.pfisd.net/",
+      "watch": "https://chs.pfisd.net/athletics/boysathletics"
+    },
+    {
+      "slug": "pflugerville-hendrickson",
+      "mascot": "Hawks",
+      "identitySource": "https://hhs.pfisd.net/",
+      "watch": "https://hhs.pfisd.net/athletics"
+    },
+    {
+      "slug": "pflugerville-weiss",
+      "mascot": "Wolves",
+      "identitySource": "https://whs.pfisd.net/",
+      "watch": "https://whs.pfisd.net/athletics"
+    }
+  ]
+}
