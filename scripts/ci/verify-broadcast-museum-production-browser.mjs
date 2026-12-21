@@ -124,7 +124,36 @@ function verifyRights(data){
 function verifyMeta(m){
  assert.equal(m.title,title);assert.equal(m.description,description);assert.deepEqual(m.canonical,[publicOrigin+path]);assert.deepEqual(m.h1,["Texas Broadcast Museum"]);assert.equal(m.main,1);assert.match(m.robots,/\bindex\b/);assert.match(m.robots,/\bfollow\b/);assert.doesNotMatch(m.robots,/noindex|nofollow|none/i);
 }
+// Resolve image-overlay contrast via opaque background and actual computed color pixels.
+function heroContrastAudit(fixture=null){
+ const over=(f,b)=>[0,1,2].map(i=>f[i]*f[3]+b[i]*(1-f[3])).concat(1);
+ const luminance=c=>[0.2126,0.7152,0.0722].reduce((s,w,i)=>s+w*(c[i]<=0.04045?c[i]/12.92:((c[i]+0.055)/1.055)**2.4),0);
+ const ratio=(a,b)=>{const x=luminance(a),y=luminance(b);return (Math.max(x,y)+0.05)/(Math.min(x,y)+0.05);};
+ let bg,rows,solid;
+ if(fixture){({bg,rows,solid}=fixture);}
+ else{
+  const panels=[...document.querySelectorAll('[data-broadcast-hero-contrast="solid"]')];if(panels.length!==1)return {count:0,solid:false,rows:[]};
+  const panel=panels[0],canvas=document.createElement("canvas");canvas.width=1;canvas.height=1;const ctx=canvas.getContext("2d",{willReadFrequently:true});
+  const pixel=color=>{ctx.clearRect(0,0,1,1);ctx.fillStyle="transparent";ctx.fillStyle=color;ctx.fillRect(0,0,1,1);return [...ctx.getImageData(0,0,1,1).data].map(x=>x/255);};
+  const css=getComputedStyle(panel);bg=pixel(css.backgroundColor);solid=css.backgroundImage==="none"&&Number(css.opacity)===1&&css.mixBlendMode==="normal";
+  rows=[...panel.querySelectorAll("p,h1,a")].filter(x=>x.innerText?.trim()&&x.checkVisibility()).map(x=>({label:x.tagName,text:x.innerText.trim().slice(0,180),fg:pixel(getComputedStyle(x).color)}));
+ }
+ const back=[over(bg,[0,0,0,1]),over(bg,[1,1,1,1])];
+ const checks=rows.map(x=>({...x,ratio:Math.min(...back.map(b=>ratio(over(x.fg,b),b)))}));
+ return {solid:solid&&bg[3]===1,bg,count:checks.length,rows:checks};
+}
+function verifyHeroContrast(result){
+ assert.equal(result.solid,true,"hero must use an opaque, nonblended background instead of variable imagery");
+ assert.equal(result.count,5,"hero eyebrow, H1, summary, credit and credit link required");
+ assert.deepEqual(result.rows.map(x=>x.label),["P","H1","P","P","A"]);
+ assert.ok(result.rows.every(x=>Number.isFinite(x.ratio)&&x.ratio>=4.5),"hero text contrast below 4.5:1: "+JSON.stringify(result.rows));
+}
 function selfTest(){
+ const contrastFixture={bg:[0,0,0,1],solid:true,rows:["P","H1","P","P","A"].map(label=>({label,fg:[1,1,1,1]}))};
+ verifyHeroContrast(heroContrastAudit(contrastFixture));
+ assert.throws(()=>verifyHeroContrast(heroContrastAudit({...contrastFixture,bg:[0,0,0,0.5]})),/opaque/);
+ assert.throws(()=>verifyHeroContrast(heroContrastAudit({...contrastFixture,rows:contrastFixture.rows.map((x,i)=>i===3?{...x,fg:[0.3,0.3,0.3,1]}:x)})),/below 4.5/);
+ assert.throws(()=>verifyHeroContrast(heroContrastAudit({...contrastFixture,rows:contrastFixture.rows.slice(1)})),/required/);
   const ex={sha:"a".repeat(40),run:"1",attempt:"2"};
   const run={name:"Deploy TexasDefined production",path:".github/workflows/deploy-production.yml",head_branch:"main",head_sha:ex.sha,id:1,run_attempt:2,status:"completed",conclusion:"success"};
   const d={id:5,sha:ex.sha,ref:ex.sha,task:"verified-worker-ledger",environment:"texasdefined-verified-worker",payload:{source_run_id:"1",source_run_attempt:"2",commit_sha:ex.sha,worker_version:"88a19f7c-076c-4e0b-943a-9a7170b8596e",verified_at:"2026-12-20T17:52:00Z"}};
@@ -172,8 +201,9 @@ try{
   const row={origin:publicOrigin,width};report.cases.push(row);const context=await browser.newContext({viewport:{width,height:900},reducedMotion:"reduce",serviceWorkers:"block",extraHTTPHeaders:{"Cache-Control":"no-cache","Pragma":"no-cache"}});
   try{
    const page=await context.newPage(),errors=[];page.on("pageerror",e=>errors.push(e.message));
-   await page.addInitScript(()=>{window.__museumLab={lcp:null,cls:0};try{new PerformanceObserver(l=>{for(const e of l.getEntries())window.__museumLab.lcp=e.startTime;}).observe({type:"largest-contentful-paint",buffered:true});new PerformanceObserver(l=>{for(const e of l.getEntries())if(!e.hadRecentInput)window.__museumLab.cls+=e.value;}).observe({type:"layout-shift",buffered:true});}catch{}});
+   await page.addInitScript(()=>{window.__museumLab={lcp:null,cls:0};try{new PerformanceObserver(l=>{for(const e of l.getEntries()){const el=e.element;window.__museumLab.lcp={startTime:e.startTime,renderTime:e.renderTime,loadTime:e.loadTime,size:e.size,url:e.url||null,element:el?{tag:el.tagName,id:el.id||null,src:el.currentSrc||null,text:el.tagName==="IMG"?null:el.textContent?.trim().slice(0,100)}:null};}}).observe({type:"largest-contentful-paint",buffered:true});new PerformanceObserver(l=>{for(const e of l.getEntries())if(!e.hadRecentInput)window.__museumLab.cls+=e.value;}).observe({type:"layout-shift",buffered:true});}catch{}});
    const url=publicOrigin+path+"?td_museum_proof="+report.release.run+"-"+width;const response=await page.goto(url,{waitUntil:"domcontentloaded",timeout:25000});assert.equal(response?.status(),200);assert.equal(page.url(),url);verifyWorker(await response.allHeaders(),report.release);verifyRaw(await response.text());
+   const docHeaders=await response.allHeaders();row.responseTimingHeaders=Object.fromEntries(["cf-cache-status","age","server-timing","cache-control"].filter(k=>docHeaders[k]!==undefined).map(k=>[k,docHeaders[k]]));
    const main=page.locator("main");await main.locator("h1").waitFor({state:"visible",timeout:15000});
    row.meta=await page.evaluate(()=>({title:document.title,description:document.querySelector('meta[name=description]')?.content,canonical:[...document.querySelectorAll('link[rel=canonical]')].map(x=>x.href),h1:[...document.querySelectorAll('h1')].map(x=>x.textContent.trim()),main:document.querySelectorAll('main').length,robots:document.querySelector('meta[name=robots]')?.content}));verifyMeta(row.meta);
    const text=clean(await main.innerText());for(const x of ["$10 adults","$8 seniors","$5 ages 3–11","free under 3","under 12","416 E Main Street","500 E Main Street","903-985-8115","June 10, 1951","not confirmed"])assert.ok(text.includes(x),x);
@@ -184,8 +214,9 @@ try{
    const arc=page.locator('section[aria-labelledby="destination-photo-archive"] img');assert.equal(await arc.count(),6);row.archive=[];for(const img of await arc.all()){await img.scrollIntoViewIfNeeded();await img.evaluate(x=>x.decode());const a=await img.evaluate(x=>({src:x.getAttribute("src"),alt:x.alt,w:x.naturalWidth,h:x.naturalHeight,complete:x.complete}));assert.ok(a.complete&&a.w>0&&a.h>0&&a.alt);row.archive.push(a);}
    const schema=await page.locator('script[type="application/ld+json"]').allTextContents();const rights=schema.flatMap(x=>{const j=JSON.parse(x);return j["@graph"]??[j]}).filter(x=>x["@type"]==="ImageObject"&&x["@id"]?.includes(path+"#"));verifyRights(rights);assert.ok(figures.every(f=>schema.every(s=>!s.includes(f.src))));row.archiveRights=rights;
    row.layout=await page.evaluate(()=>({width:innerWidth,root:document.documentElement.scrollWidth,body:document.body.scrollWidth}));assert.equal(row.layout.width,width);assert.ok(Math.max(row.layout.root,row.layout.body)<=width+1);
+   row.heroContrast=await page.evaluate(heroContrastAudit);verifyHeroContrast(row.heroContrast);
    await page.addScriptTag({content:axe.source});const audit=await page.evaluate(async()=>{const a=await window.axe.run({include:["main"]},{runOnly:{type:"tag",values:["wcag2a","wcag2aa","wcag21a","wcag21aa"]}});return {violations:a.violations.map(v=>({id:v.id,impact:v.impact,nodes:v.nodes.map(n=>({target:n.target,summary:n.failureSummary}))})),incomplete:a.incomplete.map(v=>({id:v.id,targets:v.nodes.map(n=>n.target)})),passes:a.passes.length};});row.axe=audit;assert.ok(audit.passes>0);assert.deepEqual(audit.violations,[]);
-   row.lab=await page.evaluate(()=>{const n=performance.getEntriesByType("navigation")[0];return {label:"single unthrottled lab sample; not field CWV",ttfbMs:n?.responseStart,domContentLoadedMs:n?.domContentLoadedEventEnd,loadMs:n?.loadEventEnd,lcpMs:window.__museumLab.lcp,clsObserved:window.__museumLab.cls,figureResource:performance.getEntriesByType("resource").filter(x=>x.name.includes("texas-broadcast-museum-")&&x.name.endsWith(".webp")).map(x=>({name:x.name,encodedBodySize:x.encodedBodySize,transferSize:x.transferSize}))};});row.runtimeErrors=errors;assert.deepEqual(errors,[]);await page.screenshot({path:resolve(out,"museum-"+width+".png"),fullPage:true});row.pass=true;
+   row.lab=await page.evaluate(()=>{const n=performance.getEntriesByType("navigation")[0],lcp=window.__museumLab.lcp,resources=performance.getEntriesByType("resource"),url=lcp?.url||lcp?.element?.src;const r=url?resources.find(x=>x.name===url):null;const resource=r?{name:r.name,startTime:r.startTime,requestStart:r.requestStart,responseStart:r.responseStart,responseEnd:r.responseEnd,duration:r.duration,transferSize:r.transferSize,encodedBodySize:r.encodedBodySize,deliveryType:r.deliveryType||null,serverTiming:r.serverTiming?.map(x=>({name:x.name,duration:x.duration}))??[]}:null;const ordered=n&&r&&lcp&&r.startTime>=n.responseStart&&r.responseEnd>=r.startTime&&lcp.startTime>=r.responseEnd;return {label:"single unthrottled lab sample; not field CWV",ttfbMs:n?.responseStart,domContentLoadedMs:n?.domContentLoadedEventEnd,loadMs:n?.loadEventEnd,lcpMs:lcp?.startTime??null,lcp,resource,phaseMs:ordered?{ttfb:n.responseStart,resourceLoadDelay:r.startTime-n.responseStart,resourceLoadDuration:r.responseEnd-r.startTime,elementRenderDelay:lcp.startTime-r.responseEnd}:null,phaseLimit:ordered?null:"No matching ordered resource timing; resource phase not inferred.",navigation:n?{requestStart:n.requestStart,responseStart:n.responseStart,responseEnd:n.responseEnd,connectStart:n.connectStart,connectEnd:n.connectEnd,transferSize:n.transferSize,encodedBodySize:n.encodedBodySize,deliveryType:n.deliveryType||null,serverTiming:n.serverTiming?.map(x=>({name:x.name,duration:x.duration}))??[]}:null,clsObserved:window.__museumLab.cls,figureResource:resources.filter(x=>x.name.includes("texas-broadcast-museum-")&&x.name.endsWith(".webp")).map(x=>({name:x.name,encodedBodySize:x.encodedBodySize,transferSize:x.transferSize}))};});row.runtimeErrors=errors;assert.deepEqual(errors,[]);await page.screenshot({path:resolve(out,"museum-"+width+".png"),fullPage:true});row.pass=true;
   }catch(e){row.pass=false;row.error=String(e.message).slice(0,2000);}finally{await context.close();}
  }
  report.closing=await raw("closing");assert.deepEqual(report.closing,report.opening);assert.equal(report.cases.filter(x=>x.pass).length,2,JSON.stringify(report.cases.filter(x=>!x.pass)));await save();
