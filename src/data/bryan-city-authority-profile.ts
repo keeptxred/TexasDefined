@@ -1,6 +1,7 @@
 import type { CityAuthorityProfile } from './city-authority-profiles';
 
 export const bryanCityAuthorityProfile: CityAuthorityProfile = {
+  "updatedAt": "2026-12-21",
   "population2020": 83980,
   "censusUrl": "https://www.census.gov/quickfacts/fact/table/bryancitytexas/HSD310224",
   "jurisdiction": {
@@ -203,7 +204,7 @@ export const bryanCityAuthorityProfile: CityAuthorityProfile = {
     "gettingAround": [
       {
         "title": "Downtown parking",
-        "summary": "A 90-minute walk fits the two-hour zone only if you skip extended museum or dining stops. For a half-day visit, use an untimed public space or the Roy Kelly garage at 200 E. 27th St. The county lists ordinary garage parking at $1 per hour and separate event rates; confirm the current rules and street closures.",
+        "summary": "Choose a short downtown walk if you are using a two-hour space. Leave a buffer rather than relying on a tour estimate, and skip extended museum or dining stops. For a half-day visit, use an untimed public space or the Roy Kelly garage at 200 E. 27th St. The county lists ordinary garage parking at $1 per hour and separate event rates; confirm the current rules and street closures.",
         "href": "https://brazoscountytx.gov/parking/"
       },
       {

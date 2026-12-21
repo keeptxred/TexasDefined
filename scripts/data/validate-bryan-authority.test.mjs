@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import {evergreenTargets,readBryanCommittedGuideDates} from '../events/refresh-bryan-evergreen.mjs';
 const read = path => readFileSync(new URL('../../'+path, import.meta.url),'utf8');
 const profile = JSON.parse(read('src/data/bryan-city-authority-profile.ts').split(' = ')[1].trim().replace(/;$/, ''));
 test('Bryan city authority is connected to the graph, directory and authored profile', () => {
@@ -108,7 +109,10 @@ test('Bryan district dated substantive edit has explicit paragraph links; histor
   assert.match(source,/sourceCheckedAt: "2026-10-12"/);
   const bryan = source.split('...(site.slug === "downtown-bryan-historic-district" ? {')[1];
   assert.match(bryan,/sourceCheckedAt: "2026-12-16"/);
-  assert.match(bryan,/updatedAt: "2026-12-21"/);
+  const dates=readBryanCommittedGuideDates(Object.fromEntries(Object.keys(evergreenTargets).map(path=>[path,read(path)])));
+  assert.match(bryan,new RegExp('updatedAt: "'+dates['/destination/downtown-bryan-historic-district']+'"'));
+  assert.equal(profile.updatedAt,dates['/city/bryan']);
+  assert.doesNotMatch(read('src/data/bryan-city-authority-profile.ts'),/A \d+-minute walk fits/);
   assert.match(bryan,/bodyHeadings: \{/);
   assert.match(bryan,/bodyReferences: \{/);
   assert.match(bryan,/href: "\/city\/bryan"/);

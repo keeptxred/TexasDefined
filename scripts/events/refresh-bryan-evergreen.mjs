@@ -7,6 +7,33 @@ export const evergreenTargets={
  'src/data/fixtures/brazos-county-bryan-college-station-aggieland-rivers.ts':'https://texasdefined.com/county/brazos',
  'src/data/thc-historic-landmarks-authority-batch01.ts':'https://texasdefined.com/destination/downtown-bryan-historic-district',
 };
+export function bryanTexasDate(value){
+  const instant=value instanceof Date?value:new Date(value);
+  assert.ok(Number.isFinite(instant.valueOf()),'invalid source observation time');
+  const parts=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:'America/Chicago',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(instant).map(p=>[p.type,p.value]));
+  return parts.year+'-'+parts.month+'-'+parts.day;
+}
+const formatDay='[0-9]{4}-[0-9]{2}-[0-9]{2}';
+const scopedDates=[
+ new RegExp('"updatedAt": "('+formatDay+')"','g'),
+ new RegExp('updatedAt: "('+formatDay+')"','g'),
+ new RegExp('(\\.\\.\\.\\(site\\.slug === "downtown-bryan-historic-district" \\? \\{\\s*sourceCheckedAt: "2026-12-16",\\s*updatedAt: ")('+formatDay+')(")','g'),
+];
+const daySlot=(content,i)=>{
+ const exact=[...String(content).matchAll(scopedDates[i])];
+ assert.equal(exact.length,1,'no unique committed Bryan revision-date field');
+ const day=exact[0][i===2?2:1];
+ assert.ok(/^\d{4}-\d{2}-\d{2}$/.test(day)&&new Date(day+'T00:00:00.000Z').toISOString().slice(0,10)===day,'nonexistent authored revision date');
+ return {match:exact[0][0],day};
+};
+export function readBryanCommittedGuideDates(files,{now=new Date()}={}){
+ const today=bryanTexasDate(now);
+ return Object.fromEntries(Object.keys(evergreenTargets).map((path,i)=>{
+  const {day}=daySlot(files[path],i);
+  assert.ok(day>='2026-12-21'&&day<=today,'authored Bryan revision date is outside historical/today interval');
+  return [new URL(evergreenTargets[path]).pathname,day];
+ }));
+}
 const duration='(?:(\\d{1,2})\\s+hours?(?:\\s+(\\d{1,2})\\s+minutes?)?|(\\d{1,3})\\s+minutes?)';
 export function readBryanEvergreenSignal(clean,exactUrl){
   if(exactUrl!==SOURCE)return null;
@@ -41,7 +68,20 @@ export function planBryanEvergreenRefresh(report,files,{now=new Date()}={}){
   replace(county,/The published route estimates are roughly \d{1,3} minutes and (?:one hour|\d{1,3} minutes), respectively/g,()=> 'The published route estimates are roughly '+v.walkMinutes+' minutes and '+(v.driveMinutes===60?'one hour':v.driveMinutes+' minutes')+', respectively','walk-and-drive-times');
   replace(district,/Allow about \d{1,3} minutes for the official 35-stop walk/g,'Allow about '+v.walkMinutes+' minutes for the official 35-stop walk','walk-time-main');
   replace(district,/35 stops and a route estimate of about \d{1,3} minutes/g,'35 stops and a route estimate of about '+v.walkMinutes+' minutes','walk-time-answer');
-  return {changedFiles:Object.fromEntries(Object.keys(evergreenTargets).filter(p=>files[p]!==result[p]).map(p=>[p,result[p]])),evidence:{sourceUrl:SOURCE,fingerprint:row.fingerprint,checkedAt:row.checkedAt,observations:v,changes}};
+  const evidenceDay=bryanTexasDate(new Date(checked));
+  const currentDates=readBryanCommittedGuideDates(files,{now});
+  const revisionDates=[];
+  for(const [i,path] of Object.keys(evergreenTargets).entries()){
+   if(result[path]===files[path])continue;
+   const slot=daySlot(result[path],i), canonical=evergreenTargets[path];
+   assert.equal(slot.day,currentDates[new URL(canonical).pathname]);
+   assert.ok(evidenceDay>=slot.day,'refuse to backdate substantive page revision');
+   if(evidenceDay!==slot.day){
+    result[path]=result[path].replace(slot.match,slot.match.replace(slot.day,evidenceDay));
+    revisionDates.push({path,canonical,before:slot.day,after:evidenceDay});
+   }
+  }
+  return {changedFiles:Object.fromEntries(Object.keys(evergreenTargets).filter(p=>files[p]!==result[p]).map(p=>[p,result[p]])),evidence:{sourceUrl:SOURCE,fingerprint:row.fingerprint,checkedAt:row.checkedAt,evidenceDay,observations:v,changes,revisionDates}};
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
   const report=JSON.parse(fs.readFileSync('.artifacts/destination-bryan-watch.json','utf8'));

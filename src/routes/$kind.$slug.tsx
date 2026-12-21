@@ -46,14 +46,17 @@ export const Route = createFileRoute('/$kind/$slug')({
       ? import('@/data/food-destination-entity-index').then(({ loadEntityFoodDestinations }) => loadEntityFoodDestinations(entity.kind, entity.slug))
       : Promise.resolve([]);
     if (entity.kind !== 'county') {
-      const [foodDestinations, countySportsVenues, countyStateParks] = await Promise.all([
+      const [foodDestinations, countySportsVenues, countyStateParks, bryanUpdatedAt] = await Promise.all([
         foodDestinationsPromise,
         countySportsVenuesPromise,
         entity.kind === 'city'
           ? import('@/data/state-park-county-index').then(({ getCityStateParkLinks }) => getCityStateParkLinks(entity.slug))
           : Promise.resolve([]),
+        entity.kind === 'city' && entity.slug === 'bryan'
+          ? import('@/data/bryan-city-authority-profile').then(({ bryanCityAuthorityProfile }) => bryanCityAuthorityProfile.updatedAt)
+          : Promise.resolve(undefined),
       ]);
-      return { entity, related, countyProfile: null, localGovernment: null, countySeriesArticle: null, countySportsVenues, foodDestinations, countyStateParks, countyWaterParks: [], countyHistoricSites: null };
+      return { entity, related, bryanUpdatedAt, countyProfile: null, localGovernment: null, countySeriesArticle: null, countySportsVenues, foodDestinations, countyStateParks, countyWaterParks: [], countyHistoricSites: null };
     }
     const countyStateParksPromise = import('@/data/state-park-county-index').then(({ getCountyStateParkLinks }) => getCountyStateParkLinks(entity.slug));
     const countyRvParksPromise = import('@/data/rv-parks/county-index').then(({ loadCountyRvParksSnapshot }) => loadCountyRvParksSnapshot(entity.slug));
@@ -83,7 +86,7 @@ export const Route = createFileRoute('/$kind/$slug')({
       countyHistoricSitesPromise,
     ]);
     const countyEntity = { ...entity, rvParks: countyRvParks, majorEvents: countyMajorEvents };
-    return { entity: countyEntity, related, countyProfile, localGovernment, countySeriesArticle, countySportsVenues, foodDestinations, countyStateParks, countyWaterParks, countyHistoricSites };
+    return { entity: countyEntity, related, bryanUpdatedAt: undefined, countyProfile, localGovernment, countySeriesArticle, countySportsVenues, foodDestinations, countyStateParks, countyWaterParks, countyHistoricSites };
   },
   head: ({ loaderData }) => {
     if (!loaderData) return {};
@@ -113,7 +116,7 @@ export const Route = createFileRoute('/$kind/$slug')({
         imageHeight: countyHeroImage?.height ?? countySeriesArticle?.hero.height,
         type: countySeriesArticle ? 'article' : 'website',
         publishedTime: countySeriesArticle?.publishedAt,
-        modifiedTime: countySeriesArticle?.updatedAt,
+        modifiedTime: countySeriesArticle?.updatedAt ?? loaderData.bryanUpdatedAt,
         robots: indexable ? undefined : 'noindex, follow, max-image-preview:large',
       }),
       links: [canonicalLink(texasDefinedBrand, canonicalPath)],

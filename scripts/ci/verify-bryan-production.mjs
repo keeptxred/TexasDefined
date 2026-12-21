@@ -2,6 +2,7 @@
 import { createRequire } from 'node:module';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { readFileSync } from 'node:fs';
+import { evergreenTargets, readBryanCommittedGuideDates } from '../events/refresh-bryan-evergreen.mjs';
 import { deriveBryanCalendarScope, verifyBryanCalendarWitness } from './bryan-qa-calendar-scope.mjs';
 const require=createRequire(import.meta.url);
 const {chromium}=require('/tmp/td-bryan-qa/node_modules/playwright-core');
@@ -18,6 +19,7 @@ const committedEvents=readFileSync('src/data/events/bryan-first-friday-2027.serv
 const datedScope=deriveBryanCalendarScope(committedEvents,centralDate,{expanded:!!expectedWorker});
 
 const bryanCalendarHub='/events?location=county%3Abrazos#calendar';
+const expectedGuideDates=expectedWorker ? readBryanCommittedGuideDates(Object.fromEntries(Object.keys(evergreenTargets).map(path=>[path,readFileSync(path,'utf8')]))) : null;
 const acceptedGuideData={
  '/city/bryan':{
    title:'Bryan, Texas: Downtown History, Things to Do & Travel Guide',
@@ -36,7 +38,6 @@ const acceptedGuideData={
    description:"Explore Downtown Bryan's 37-acre National Register district: railroad history, a 35-stop walking tour, historic landmarks and current parking advice.",
    markers:['MP100012600','January 22, 2026','139 marked two-hour','8 a.m.–5 p.m.','Parking for a short walk or half-day visit'],
    hrefs:['/city/bryan','/county/brazos',bryanCalendarHub,'https://www.nps.gov/subjects/nationalregister/weekly-list-2026-01-23.htm','https://www.bryantx.gov/downtownparking/'],
-   modified:'2026-12-21',
  },
 };
 const targets=[
@@ -66,7 +67,7 @@ try{
     row.details=await page.evaluate(()=>{
       const schemas=[];let invalid=0;
       for(const s of document.querySelectorAll('script[type="application/ld+json"]'))try{const v=JSON.parse(s.textContent);schemas.push(...(Array.isArray(v)?v:v['@graph']??[v]))}catch{invalid++}
-      return {modified:schemas.filter(node=>[node['@type']].flat().includes('WebPage')).map(node=>node.dateModified).filter(Boolean),title:document.title,description:document.querySelector('meta[name=description]')?.content??'',canonical:document.querySelector('link[rel=canonical]')?.href,robots:document.querySelector('meta[name=robots]')?.content??'',h1:[...document.querySelectorAll('h1')].map(e=>e.innerText),types:schemas.flatMap(v=>[v['@type']].flat()),invalid,body:document.body.innerText,links:[...document.querySelectorAll('main a[href]')].map(a=>a.href),overflow:document.documentElement.scrollWidth-innerWidth,missingAlt:[...document.querySelectorAll('main img:not([alt])')].length,lcpMs:window.__lcp??null,navMs:performance.getEntriesByType('navigation')[0]?.domContentLoadedEventEnd??null};
+      return {metaModified:document.querySelector('meta[property="article:modified_time"]')?.content??'',modified:schemas.filter(node=>[node['@type']].flat().includes('WebPage')).map(node=>node.dateModified).filter(Boolean),title:document.title,description:document.querySelector('meta[name=description]')?.content??'',canonical:document.querySelector('link[rel=canonical]')?.href,robots:document.querySelector('meta[name=robots]')?.content??'',h1:[...document.querySelectorAll('h1')].map(e=>e.innerText),types:schemas.flatMap(v=>[v['@type']].flat()),invalid,body:document.body.innerText,links:[...document.querySelectorAll('main a[href]')].map(a=>a.href),overflow:document.documentElement.scrollWidth-innerWidth,missingAlt:[...document.querySelectorAll('main img:not([alt])')].length,lcpMs:window.__lcp??null,navMs:performance.getEntriesByType('navigation')[0]?.domContentLoadedEventEnd??null};
     });
     const d=row.details;
     row.checks.h1=d.h1.length===1;
@@ -90,7 +91,10 @@ try{
       row.checks.currentGuideContent=row.missingGuideMarkers.length===0;
       row.missingGuideLinks=guide.hrefs.filter(href=>!d.links.includes(new URL(href,origin).href));
       row.checks.currentGuideSourceAndReciprocals=row.missingGuideLinks.length===0;
-      if(guide.modified)row.checks.webPageDateModified=d.modified.includes(guide.modified);
+      const authoredDate=expectedGuideDates[target.path];
+      row.checks.authoredRevisionDate=target.path.startsWith('/destination/')
+        ? d.modified.some(value=>String(value).slice(0,10)===authoredDate)
+        : d.metaModified.slice(0,10)===authoredDate;
      }
     }
     if(!target.index){

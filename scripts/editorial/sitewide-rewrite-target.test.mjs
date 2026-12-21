@@ -219,3 +219,13 @@ test('trusted editorial finisher periodically retries the oldest stranded bot PR
   assert.ok(finisher.includes('--match-head-commit "$validated_sha"'));
   assert.ok(!finisher.includes('openai/codex-action'));
 });
+
+test('dedicated Bryan correction queues never enter the paid source writer',()=>{
+  const issue={state:'open',title:'Official source freshness',number:9999,
+    body:'https://texasdefined.com/city/bryan official source https://www.destinationbryan.com/history/'};
+  assert.equal(sourceReviewEligible(issue),true, 'an unrelated explicitly eligible source-review ticket remains eligible');
+  assert.equal(sourceReviewEligible({...issue,number:8207}),false, 'existing Bryan discovery issue stays excluded after a rename');
+  assert.equal(sourceReviewEligible({...issue,title:'[Events] Destination Bryan daily source watch'}),false, 'recreated discovery queue is excluded');
+  assert.equal(sourceReviewEligible({...issue,title:'[Events] Bryan date and venue exception queue'}),false, 'deterministic exception queue is excluded even with matched official sources');
+  assert.equal(sourceReviewEligible({...issue,title:'[Events] Bryan museum source review'}),true, 'no broad Bryan or event exclusion');
+});
