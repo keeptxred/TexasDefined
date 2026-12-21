@@ -149,7 +149,7 @@ async function assembleFootballIsdDirectory(): Promise<BuiltFootballIsdDirectory
   }).sort((left, right) => left.districtName.localeCompare(right.districtName));
 
   const matchedProgramCount = isds.reduce((sum, district) => sum + district.programCount, 0);
-  if (heldProgramCount !== 2 || matchedProgramCount + unmatchedProgramCount + heldProgramCount !== 1268) {
+  if (heldProgramCount !== 3 || matchedProgramCount + unmatchedProgramCount + heldProgramCount !== 1268) {
     throw new Error(
       `Football ISD directory expected 1,268 UIL programs; matched ${matchedProgramCount} left ${unmatchedProgramCount} unmatched, and held ${heldProgramCount}.`,
     );

@@ -166,7 +166,7 @@ try {
       await page.waitForFunction(()=>document.documentElement.dataset.tdRootHydrated==='1',{},{timeout:60000});
       await page.waitForTimeout(4000);
       const {profile}=await cdp.send('Profiler.stop');
-      const pageData=await page.evaluate(()=>({canonical:document.querySelector('link[rel=canonical]')?.href,h1:document.querySelector('h1')?.innerText,longTasks:window.__tdProfileLongTasks,overflow:document.documentElement.scrollWidth>innerWidth}));
+      const pageData=await page.evaluate(()=>({canonical:document.querySelector('link[rel=canonical]')?.href,h1:document.querySelector('h1')?.innerText,longTasks:window.__tdProfileLongTasks,dates:document.body.innerText.match(/\b(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:tember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?) (?:\d{1,2}, )?\d{4}\b/g) ?? [],overflow:document.documentElement.scrollWidth>innerWidth}));
       assert.equal(pageData.canonical,'https://texasdefined.com'+route);
       assert(pageData.h1&&Array.isArray(pageData.longTasks)&&!pageData.overflow);
       assert.equal(errors.length,0,'page runtime errors');

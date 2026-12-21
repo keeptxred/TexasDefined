@@ -3,6 +3,8 @@ on:
   pull_request:
     paths:
       - 'scripts/ci/audit-austin-first-party-cpu.mjs'
+      - 'scripts/ci/compare-austin-first-party-ab.mjs'
+      - 'src/lib/editorial-review-date.ts'
       - '.github/workflows/austin-first-party-cpu-diagnostic.yml'
   workflow_dispatch:
 permissions:
@@ -13,12 +15,13 @@ concurrency:
 jobs:
   local-profile:
     runs-on: ubuntu-latest
-    timeout-minutes: 22
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || github.sha }}
           persist-credentials: false
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -28,22 +31,49 @@ jobs:
         run: node scripts/ci/audit-austin-first-party-cpu.mjs --self-test
       - name: Install pinned dependencies
         run: npm ci --no-audit --no-fund
-      - name: Compile private local diagnostic source maps
-        run: npm run build -- --sourcemap hidden
       - name: Install independent Chromium driver
         run: |
           npm install --prefix /tmp/td-austin-cpu --no-save --no-package-lock --ignore-scripts playwright-core@1.56.1
           CHROME_BIN="$(command -v google-chrome || command -v chromium || command -v chromium-browser)"
           test -n "$CHROME_BIN"
           echo "CHROME_BIN=$CHROME_BIN" >> "$GITHUB_ENV"
-      - name: Measure two cold cases per exact Austin comparison route
+      - name: Profile exact baseline and formatter candidate on the same local runner
         env:
           AUSTIN_PROFILE_SHA: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || github.sha }}
-        run: node scripts/ci/audit-austin-first-party-cpu.mjs
+          AUSTIN_AB_BASE: f2425df0839a61e0b7f545a172888a654201e842
+        run: |
+          set -euo pipefail
+          src=src/lib/editorial-review-date.ts
+          test "$(git diff --name-only "$AUSTIN_AB_BASE" HEAD -- src)" = "$src"
+          test -z "$(git diff --name-only "$AUSTIN_AB_BASE" HEAD -- . ':(exclude)src/lib/editorial-review-date.ts' ':(exclude).github/workflows/austin-first-party-cpu-diagnostic.yml' ':(exclude)scripts/ci/audit-austin-first-party-cpu.mjs' ':(exclude)scripts/ci/compare-austin-first-party-ab.mjs')"
+          test "$(git rev-parse "$AUSTIN_AB_BASE:$src")" = "853f8bc9b3bd98110a26c9fa0611101aae4d8fbf"
+          mkdir -p .artifacts
+          cp "$src" .artifacts/austin-candidate.mts
+          git show "$AUSTIN_AB_BASE:$src" > .artifacts/austin-baseline.mts
+          node --input-type=module <<'NODE'
+          import assert from 'node:assert/strict';
+          import {formatEditorialReviewDate as a} from './.artifacts/austin-baseline.mts';
+          import {formatEditorialReviewDate as b} from './.artifacts/austin-candidate.mts';
+          const vs=[undefined,"","bad","2024-02-29","2026-12-21T23:55:00-06:00","0000-01-01"];
+          for(let i=0;i<400;i++)vs.push(new Date(Date.UTC(1910+i,i%12,i%31+1)).toISOString());
+          for(const v of vs)for(const d of [true,false])assert.equal(a(v,d),b(v,d));
+          NODE
+          trap 'cp .artifacts/austin-candidate.mts "$src"' EXIT
+          for phase in baseline candidate; do
+            cp ".artifacts/austin-$phase.mts" "$src"
+            rm -rf dist
+            npm run build -- --sourcemap hidden
+            node scripts/ci/audit-austin-first-party-cpu.mjs
+            mv .artifacts/austin-first-party-cpu.json ".artifacts/austin-$phase.json"
+          done
+          node scripts/ci/compare-austin-first-party-ab.mjs
       - name: Preserve aggregate attribution only
         uses: actions/upload-artifact@v4
         with:
           name: austin-first-party-cpu-${{ github.run_id }}
-          path: .artifacts/austin-first-party-cpu.json
+          path: |
+            .artifacts/austin-baseline.json
+            .artifacts/austin-candidate.json
+            .artifacts/austin-ab-summary.json
           if-no-files-found: error
           retention-days: 7
