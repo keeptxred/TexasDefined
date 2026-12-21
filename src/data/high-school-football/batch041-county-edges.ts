@@ -242,4 +242,4 @@ export const BATCH041_RUNTIME = [
     "mascot": "Bobcats"
   }
 ] as const;
-export const BATCH041_COUNTY_EDGES = BATCH041_RUNTIME.map(({ slug, county, name }) => ({slug, county, name, context: "Verified school campus in this county; confirm the game venue separately."}));
+export const BATCH041_COUNTY_EDGES = BATCH041_RUNTIME.map(({ slug, county, name }) => ({slug, county: county.replaceAll(' ', '-'), name, context: "Verified school campus in this county; confirm the game venue separately."}));

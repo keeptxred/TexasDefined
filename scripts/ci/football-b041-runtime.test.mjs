@@ -8,6 +8,8 @@ import { getVerifiedFootballSchoolIdentity, VERIFIED_FOOTBALL_SCHOOL_IDENTITIES 
 test('actual B041 loader retains all 24 sourced guides, snippets and reciprocal campus edges',()=>{
  assert.deepEqual(BATCH041_RUNTIME.map(r=>r.slug), BATCH041_SOURCE_ROSTER.filter(r=>r.slug!=='priddy').map(r=>r.slug));
  assert.equal(new Set(BATCH041_RUNTIME.map(r=>r.nces)).size,24);
+ assert.ok(BATCH041_COUNTY_EDGES.every(r=>/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(r.county)));
+ assert.equal(BATCH041_COUNTY_EDGES.find(r=>r.slug==='premont').county,'jim-wells');
  const title=new Set(),description=new Set();
  for(const r of BATCH041_RUNTIME){
   const g=get(r.slug);assert.equal(g.slug,r.slug);
@@ -16,7 +18,7 @@ test('actual B041 loader retains all 24 sourced guides, snippets and reciprocal 
   assert.ok(g.seo.title.length<=68&&!g.seo.title.includes(' | Texas Defined'));
   assert.ok(g.seo.description.length<=160&&g.seo.description.endsWith('.'));
   title.add(g.seo.title);description.add(g.seo.description);
-  assert.deepEqual(BATCH041_COUNTY_EDGES.filter(e=>e.slug===r.slug).map(e=>e.county),[r.county]);
+  assert.deepEqual(BATCH041_COUNTY_EDGES.filter(e=>e.slug===r.slug).map(e=>e.county),[r.county.replaceAll(' ', '-')]);
   assert.equal(VERIFIED_FOOTBALL_SCHOOL_IDENTITIES.filter(e=>e.slug===r.slug).length,1);
   assert.equal(getVerifiedFootballSchoolIdentity(r.slug).mascot,r.mascot);
  }
