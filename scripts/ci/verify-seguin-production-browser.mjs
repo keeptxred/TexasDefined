@@ -250,6 +250,23 @@ async function runProduction() {
         assert.equal(await hero.count(),1);
         await hero.scrollIntoViewIfNeeded();
         await page.waitForFunction(alt=>[...document.images].some(i=>i.alt===alt&&i.complete&&i.naturalWidth>0),target.imageAlt,{timeout:12000});
+        if (target.path===bioPath) {
+          const contrastPaint=await page.evaluate(()=>{
+            const region=document.querySelector('[data-seguin-hero="true"]');
+            const overlay=region&&[...region.children].find(node=>node instanceof HTMLElement&&node.style.backgroundImage);
+            if(!overlay)return false;
+            const expected="linear-gradient(to top, var(--ink), color-mix(in srgb, var(--ink) 70%, transparent), color-mix(in srgb, var(--ink) 65%, transparent))";
+            const temporary=document.createElement("div");
+            temporary.style.backgroundImage=expected;
+            region.append(temporary);
+            try {
+              const actual=getComputedStyle(overlay).backgroundImage;
+              const wanted=getComputedStyle(temporary).backgroundImage;
+              return wanted!=="none"&&actual===wanted;
+            } finally { temporary.remove(); }
+          });
+          assert.ok(contrastPaint,"reviewed hero inline contrast gradient did not resolve (CSS or CSP)");
+        }
         const sizing=await page.evaluate(()=>({width:window.innerWidth,page:document.documentElement.scrollWidth,body:document.body.scrollWidth}));
         assert.equal(sizing.width,width);
         assert.ok(Math.max(sizing.page,sizing.body) <= width+1, "horizontal overflow: "+JSON.stringify(sizing));
@@ -307,7 +324,12 @@ function selfTest() {
   const heroSource=readFileSync(new URL("../../src/routes/article.$slug.tsx",import.meta.url),"utf8");
   const styleSource=readFileSync(new URL("../../src/styles.css",import.meta.url),"utf8");
   assert.ok(heroSource.includes('data-seguin-hero={article.slug === "juan-seguin-tejano-texas-revolution" ? "true" : undefined}'));
-  assert.ok(heroSource.includes('article.slug === "juan-seguin-tejano-texas-revolution"\n        ? "absolute inset-0 bg-gradient-to-t from-ink via-ink/70 to-ink/65"\n        : "absolute inset-0 bg-gradient-to-t from-ink via-ink/70 to-ink/25"'));
+  // Keep the existing compiled utility unchanged and scope the paint-only
+  // override to the reviewed biography. Avoid introducing another utility
+  // (including in this test's source) into the protected client CSS budget.
+  assert.ok(heroSource.includes('<div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/70 to-ink/25"\n        style={article.slug === "juan-seguin-tejano-texas-revolution"'));
+  assert.ok(heroSource.includes('? { backgroundImage: "linear-gradient(to top, var(--ink), color-mix(in srgb, var(--ink) 70%, transparent), color-mix(in srgb, var(--ink) 65%, transparent))" }\n          : undefined} />'));
+  assert.ok(!heroSource.includes(["to","ink/65"].join("-")),"no new generated gradient utility");
   assert.ok(heroSource.includes("object-cover opacity-60"));
   assert.ok(heroSource.includes("text-ink-foreground/80"));
   assert.ok(heroSource.includes("text-ink-foreground/86"));

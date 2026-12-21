@@ -696,9 +696,10 @@ function ArticlePage() {
     </Container>
     <section className="relative isolate mt-4 overflow-hidden bg-ink text-ink-foreground" data-seguin-hero={article.slug === "juan-seguin-tejano-texas-revolution" ? "true" : undefined}>
       {culturalHero ? <picture><source media="(max-width: 639px)" srcSet={culturalHero.mobileSrcSet} sizes="100vw" /><img src={culturalHero.large} srcSet={culturalHero.srcSet} sizes="100vw" alt={article.hero.alt} width={1280} height={844} fetchPriority="high" decoding="async" className="absolute inset-0 size-full object-cover opacity-60" onError={(event) => { if (railroadHero || culturalHero) { event.currentTarget.removeAttribute("srcset"); event.currentTarget.parentElement?.querySelector("source")?.removeAttribute("srcset"); } recoverOrHideImage(event.currentTarget, railroadHero || culturalHero ? { src: article.hero.src, alt: article.hero.alt } : undefined); }} /></picture> : <img src={railroadHero?.src ?? article.hero.src} srcSet={railroadHero?.srcSet} sizes={railroadHero?.sizes} alt={article.hero.alt} width={railroadHero?.width ?? article.hero.width} height={railroadHero?.height ?? article.hero.height} fetchPriority="high" decoding="async" className="absolute inset-0 size-full object-cover opacity-60" onError={(event) => { if (railroadHero) event.currentTarget.removeAttribute("srcset"); recoverOrHideImage(event.currentTarget, railroadHero ? { src: article.hero.src, alt: article.hero.alt } : undefined); }} />}
-      <div className={article.slug === "juan-seguin-tejano-texas-revolution"
-        ? "absolute inset-0 bg-gradient-to-t from-ink via-ink/70 to-ink/65"
-        : "absolute inset-0 bg-gradient-to-t from-ink via-ink/70 to-ink/25"} />
+      <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/70 to-ink/25"
+        style={article.slug === "juan-seguin-tejano-texas-revolution"
+          ? { backgroundImage: "linear-gradient(to top, var(--ink), color-mix(in srgb, var(--ink) 70%, transparent), color-mix(in srgb, var(--ink) 65%, transparent))" }
+          : undefined} />
       <Container className="relative flex flex-col justify-end pb-10 pt-24 sm:pb-14 sm:pt-28" style={{ minHeight: "clamp(24rem, 48vw, 34rem)" }}>
         <p className="eyebrow text-ink-foreground/80">{isTexasExplainedCollectionArticle ? "Texas Explained" : categoryName}</p>
         <h1 className="mt-4 max-w-4xl font-display text-4xl leading-[1] sm:text-6xl lg:text-7xl">{articleDisplayTitle}</h1>
