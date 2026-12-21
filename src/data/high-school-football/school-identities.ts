@@ -14,6 +14,28 @@ export type VerifiedFootballSchoolIdentity = {
 // Verify identities classification-first (6A, then 5A through 1A); the original user-supplied seed list
 // must never control profile availability, public order, or enrichment priority.
 export const VERIFIED_FOOTBALL_SCHOOL_IDENTITIES: readonly VerifiedFootballSchoolIdentity[] = [
+  // Prospective Batch051: source-verified identity candidates; preserve existing source dates.
+  {"slug":"waco","mascot":"Lions","sourceUrl":"https://ath.wacoisd.org/schools/waco-high-school/overview","sourceLabel":"Official school, district, or governing-body mascot evidence","verifiedAt":"2026-12-17"},
+  {"slug":"waco-connally","mascot":"Cadets","sourceUrl":"https://highschool.connally.org/","sourceLabel":"Official school, district, or governing-body mascot evidence","verifiedAt":"2026-12-17"},
+  {"slug":"waco-la-vega","mascot":"Pirates","sourceUrl":"https://www.lavegaisd.org/departments/athletics","sourceLabel":"Official school, district, or governing-body mascot evidence","verifiedAt":"2026-12-17"},
+  {"slug":"waco-university","mascot":"Trojans","sourceUrl":"https://ath.wacoisd.org/schools/university-high-school/overview-uhs-trojans","sourceLabel":"Official school, district, or governing-body mascot evidence","verifiedAt":"2026-12-17"},
+  {"slug":"wall","mascot":"Hawks","sourceUrl":"https://www.wallisd.net/live_feeds/14006927/","sourceLabel":"Official school, district, or governing-body mascot evidence","verifiedAt":"2026-12-17"},
+  {"slug":"waller","mascot":"Bulldogs","sourceUrl":"https://whs.wallerisd.net/","sourceLabel":"Official school, district, or governing-body mascot evidence","verifiedAt":"2026-12-17"},
+  {"slug":"wallis-brazos","mascot":"Cougars","sourceUrl":"https://www.brazosisd.net/upload/common/02%20Sports%20Schedules%202025-2026/2025%20Football%20Schedule.pdf#page=1","sourceLabel":"Official school, district, or governing-body mascot evidence","verifiedAt":"2026-12-17"},
+  {"slug":"walnut-springs","mascot":"Hornets","sourceUrl":"https://www.walnutspringsisd.net/about","sourceLabel":"Official school, district, or governing-body mascot evidence","verifiedAt":"2026-12-17"},
+  {"slug":"warren","mascot":"Warriors","sourceUrl":"https://www.warrenisd.net/live-feed?page_no=3","sourceLabel":"Official school, district, or governing-body mascot evidence","verifiedAt":"2026-12-17"},
+  {"slug":"waskom","mascot":"Wildcats","sourceUrl":"https://www.waskomisd.net/57647_4","sourceLabel":"Official school, district, or governing-body mascot evidence","verifiedAt":"2026-12-17"},
+  {"slug":"water-valley","mascot":"Wildcats","sourceUrl":"https://www.wvisd.net/article/2600209","sourceLabel":"Official school, district, or governing-body mascot evidence","verifiedAt":"2026-12-17"},
+  {"slug":"waxahachie-life","mascot":"Mustangs","sourceUrl":"https://lifeschool.net/life-school-news/mustangs-on-the-rise-life-waxahachie-football-builds-a-turnaround-worth-celebrating-builtdifferent","sourceLabel":"Official school, district, or governing-body mascot evidence","verifiedAt":"2026-12-17"},
+  {"slug":"weimar","mascot":"Wildcats","sourceUrl":"https://www.weimarisd.org/live-feed","sourceLabel":"Official school, district, or governing-body mascot evidence","verifiedAt":"2026-12-17"},
+  {"slug":"welch-dawson","mascot":"Dragons","sourceUrl":"https://www.dawsonisd.us/football-3","sourceLabel":"Official school, district, or governing-body mascot evidence","verifiedAt":"2026-12-17"},
+  {"slug":"wellington","mascot":"Skyrockets","sourceUrl":"https://www.wellingtonisd.net/live-feed?page_no=2","sourceLabel":"Official school, district, or governing-body mascot evidence","verifiedAt":"2026-12-17"},
+  {"slug":"wellman-union","mascot":"Wildcats","sourceUrl":"https://wellman.esc17.net/","sourceLabel":"Official school, district, or governing-body mascot evidence","verifiedAt":"2026-12-17"},
+  {"slug":"weslaco","mascot":"Panthers","sourceUrl":"https://www.wisd.us/about-us/history","sourceLabel":"Official school, district, or governing-body mascot evidence","verifiedAt":"2026-12-17"},
+  {"slug":"weslaco-east","mascot":"Wildcats","sourceUrl":"https://www.wisd.us/about-us/history","sourceLabel":"Official school, district, or governing-body mascot evidence","verifiedAt":"2026-12-17"},
+  {"slug":"west","mascot":"Trojans","sourceUrl":"https://hs.westisd.net/trojan-academy","sourceLabel":"Official school, district, or governing-body mascot evidence","verifiedAt":"2026-12-17"},
+  {"slug":"west-columbia-columbia","mascot":"Roughnecks","sourceUrl":"https://www.cbisd.com/live_feeds/12407063","sourceLabel":"Official school, district, or governing-body mascot evidence","verifiedAt":"2026-12-17"},
+  {"slug":"west-orange-stark","mascot":"Mustangs","sourceUrl":"https://www.woccisd.net/o/hs/article/3150847","sourceLabel":"Official school, district, or governing-body mascot evidence","verifiedAt":"2026-12-17"},
   // Batch039: 23 active source-verified identities; two status-only holds excluded.
   {"slug":"pampa","mascot":"Harvesters","sourceUrl":"https://www.pampaisd.net/o/hpa/article/3185196","verifiedAt":"2026-12-17","sourceLabel":"Official school, district, or governing-body mascot evidence"},
   {"slug":"panhandle","mascot":"Panthers","sourceUrl":"https://www.panhandleisd.net/page/high-school","verifiedAt":"2026-12-17","sourceLabel":"Official school, district, or governing-body mascot evidence"},
