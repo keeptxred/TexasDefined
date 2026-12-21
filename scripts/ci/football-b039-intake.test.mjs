@@ -1,9 +1,10 @@
+import {batch040PreAssignmentView} from './football-b040-intake.mjs';
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {readFileSync} from 'node:fs';
 import {B039_ASSIGNMENT,B039_HELD_SLUGS,B039_CERTIFIED_BLOB,certifiedBatch039,batch039PreGraduationView,batch039PreAssignmentView,batch039LiveEvidenceScope} from './football-b039-intake.mjs';
 import {certifiedBatch038} from './football-b038-intake.mjs';
-const current=JSON.parse(readFileSync(new URL('../../docs/football-authority/REGISTRY.json',import.meta.url),'utf8'));
+const current=batch040PreAssignmentView(JSON.parse(readFileSync(new URL('../../docs/football-authority/REGISTRY.json',import.meta.url),'utf8')));
 const reg=batch039PreGraduationView(current);
 const prior=batch039PreAssignmentView(reg);
 import {createHash} from 'node:crypto';

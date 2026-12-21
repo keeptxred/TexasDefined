@@ -5,8 +5,8 @@ on:
   schedule:
     # Tuesday: verify school/UIL source changes year-round.
     - cron: '43 12 * * 2'
-    # Saturday during August–December: source review after Friday games.
-    - cron: '23 12 * 8-12 6'
+    # Saturday year-round: bounded 25-source rotation must complete within the quarterly review horizon.
+    - cron: '23 12 * * 6'
   pull_request:
     paths:
       - 'docs/football-authority/official-source-watch.json'
@@ -17,22 +17,20 @@ on:
       - '.github/workflows/check-football-authority-official-sources.yml'
 
 permissions:
-  contents: write
-  pull-requests: write
-  issues: write
+  contents: read
 
 concurrency:
   group: football-official-source-review-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
-  review:
+  validate:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
         with:
-          persist-credentials: true
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: 24
@@ -42,6 +40,24 @@ jobs:
           node scripts/data/check-football-authority-official-sources.mjs --validate
           node --test scripts/data/check-football-authority-official-sources.test.mjs
           node scripts/data/validate-frisco-lone-star-authority.mjs
+  review:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: validate
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write
+      actions: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 110
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
       - name: Inspect official source document changes, never unlicensed sports score feeds
         if: github.event_name != 'pull_request'
         env:
@@ -80,14 +96,27 @@ jobs:
             console.log('');
             const items=r[key];
             if(!items.length){console.log('None.');console.log('');continue;}
-            for(const item of items)console.log('- **'+item.slug+'** — '+item.url+' — '+(item.message||item.error||(item.reviewAfter?'Review date '+item.reviewAfter:'Check source and cross-verify data.')));
+            for(const item of items){ const canonical=item.slug==='uil-2026-alignment'?'Statewide UIL alignment evidence':'https://texasdefined.com/texas-high-school-football-teams/'+item.slug; console.log('- '+canonical+' — '+item.url+' — '+label+' — '+(item.message||item.error||(item.reviewAfter?'Review date '+item.reviewAfter:'Check source and cross-verify data.'))+' — ACTION: inspect source facts, implement verified correction or original addition in existing school dossier, protected test/merge/deploy and live regrade; record independent evidence or blocker.'); }
             console.log('');
           }
           console.log('Canonical school dossiers require independent factual verification. The authorized score workflow can propose checked PRs only when an approved score feed is configured.');
           NODE
           current="$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "$title in:title" --json number,title --limit 100 --jq '.[] | select(.title == "'"$title"'") | .number' | head -n 1)"
           if [[ -n "$current" ]]; then
-            gh issue edit "$current" --repo "$GITHUB_REPOSITORY" --body-file /tmp/football-official-sources-issue.md
+            gh issue view "$current" --repo "$GITHUB_REPOSITORY" --json body --jq '.body' > /tmp/football-existing-queue.md
+            node --input-type=module <<'NODE'
+          import {readFileSync,writeFileSync} from 'node:fs';
+          const prior=readFileSync('/tmp/football-existing-queue.md','utf8');
+          const incoming=readFileSync('/tmp/football-official-sources-issue.md','utf8');
+          const known=new Set(prior.split(/\r?\n/));
+          const delta=incoming.split(/\r?\n/).filter(line=>line.startsWith('- ')&&!known.has(line));
+          const body=delta.length?prior.trimEnd()+'\n\n## Additional unresolved source work\n'+delta.join('\n')+'\n':prior;
+          if(body.length>60000)throw Error('Action queue is full: reconcile completed and unresolved work before append. No unresolved work erased.');
+          writeFileSync('/tmp/football-merged-queue.md',body);
+          NODE
+            if ! cmp -s /tmp/football-existing-queue.md /tmp/football-merged-queue.md; then
+              gh issue edit "$current" --repo "$GITHUB_REPOSITORY" --body-file /tmp/football-merged-queue.md
+            fi
           else
             gh issue create --repo "$GITHUB_REPOSITORY" --title "$title" --body-file /tmp/football-official-sources-issue.md
           fi
@@ -104,9 +133,13 @@ jobs:
             exit 0
           fi
           title='Update bounded official football source fingerprints'
-          if gh pr list --repo "$GITHUB_REPOSITORY" --base main --state open --json title --jq '.[].title' | grep -Fxq "$title"; then
-            echo 'Source snapshot PR already open; no overlapping update.'
-            exit 0
+          current="$(gh pr list --repo "$GITHUB_REPOSITORY" --base main --state open --limit 100 --json title,number,headRefName,headRefOid --jq '[.[] | select(.title=="Update bounded official football source fingerprints")]')"
+          count="$(jq length <<< "$current")"
+          if [[ "$count" != 0 ]]; then
+            echo 'Source snapshot PR already open; preserve exact pending branch and new evidence for scheduled operations to reconcile and protected finish:'
+            jq -c '.[] | {number,headRefName,headRefOid}' <<< "$current"
+            # Current accepted changes may conflict with today's snapshot. Do not rerun old failed checks or create a duplicate.
+            exit 1
           fi
           branch="automation/football-source-watch-${GITHUB_RUN_ID}"
           git config user.name 'github-actions[bot]'
@@ -118,4 +151,21 @@ jobs:
           gh pr create --repo "$GITHUB_REPOSITORY" --base main --head "$branch" \
             --title "$title" \
             --body 'Automated technical provenance-only check of bounded primary school/UIL URLs. First observation establishes a baseline; subsequent changes open an issue for factual review. Does not claim new scores/coaches, scrape unlicensed sports feeds or bypass branch protection.'
-          gh pr merge "$branch" --repo "$GITHUB_REPOSITORY" --auto --squash
+          # The bot token does not start PR CI or a production push. Dispatch native checks on the exact trusted source-only branch.
+          head="$(git rev-parse HEAD)"
+          git fetch --no-tags origin main "$branch"
+          [[ "$(git rev-parse "origin/$branch")" == "$head" ]]
+          git merge-base --is-ancestor origin/main HEAD
+          [[ "$(git diff --name-only origin/main HEAD)" == "$ledger" ]]
+          bash scripts/ci/dispatch-validate-branch.sh "$branch" validate.yml > /tmp/football-watch-validate.log 2>&1 &
+          vp=$!
+          bash scripts/ci/dispatch-validate-branch.sh "$branch" merge-gate.yml > /tmp/football-watch-gate.log 2>&1 &
+          gp=$!
+          ok=true; wait "$vp" || ok=false; wait "$gp" || ok=false
+          tail -15 /tmp/football-watch-validate.log; tail -15 /tmp/football-watch-gate.log
+          [[ "$ok" == true ]]
+          git fetch --no-tags origin main "$branch"
+          [[ "$(git rev-parse "origin/$branch")" == "$head" ]]
+          git merge-base --is-ancestor origin/main HEAD
+          [[ "$(git diff --name-only origin/main HEAD)" == "$ledger" ]]
+          echo 'Native exact checks succeeded. Scheduled active operations owns protected status handoff, actual merge, production-current proof, and next rotation. No unattended stale main rotation or fact publication.'
