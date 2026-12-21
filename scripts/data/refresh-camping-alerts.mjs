@@ -166,6 +166,41 @@ function isVerified(source, text, asOf = day) {
 
 // Synthetic source fragments deliberately exercise the exact official-source
 // wording contract without touching the network or date-stamping snapshots.
+const TRANSIENT_OFFICIAL_TRANSPORT = new Set([
+  "ECONNREFUSED", "ECONNRESET", "ETIMEDOUT", "EAI_AGAIN", "UND_ERR_CONNECT_TIMEOUT"
+]);
+function officialTransportCode(err) {
+  return err?.cause?.code ?? err?.code ?? (err?.name === "AbortError" ? "ABORT" : null);
+}
+async function fetchOfficialAlert(source, {
+  fetchFn = fetch,
+  pause = ms => new Promise(resolve => setTimeout(resolve, ms))
+} = {}) {
+  for (let attempt = 1; attempt <= 2; attempt++) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 20000);
+    let failure;
+    try {
+      const res = await fetchFn(source.sourceUrl, { signal: controller.signal,
+        headers: { "user-agent": "TexasDefined Camping Source Monitor (editorial verification)" } });
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      return await res.text();
+    } catch (error) {
+      failure = error;
+    } finally {
+      clearTimeout(timer);
+    }
+    const code = officialTransportCode(failure);
+    const detail = (code ? code + " — " : "") + (failure?.message ?? String(failure));
+    if (attempt === 1 && TRANSIENT_OFFICIAL_TRANSPORT.has(code)) {
+      console.warn(source.destinationSlug + " " + source.sourceUrl + ": " + detail + "; retrying the same official URL once.");
+      await pause(1000);
+      continue;
+    }
+    throw new Error(source.destinationSlug + " " + source.sourceUrl + ": " + detail + " (attempt " + attempt + ")", { cause: failure });
+  }
+}
+
 const REVIEW_NOTICE = "The previously recorded advisory could not be verified verbatim. Check the park\'s current official alerts before travel; no resolution is assumed.";
 const sourceOutcome = (source, text, asOf = day) => {
   const confirmed = isVerified(source, text, asOf);
@@ -230,6 +265,34 @@ if (process.argv.includes("--self-test")) {
   const stillConfirmed = sourceOutcome(sources[0], fixtures[0]);
   assert.equal(stillConfirmed.status, "confirmed");
   assert(stillConfirmed.notice.includes("water disruptions"), "confirmed source retains source-backed operator notice");
+  const transportSource = sources[0];
+  const refused = () => new TypeError("fetch failed", {cause: Object.assign(new Error("connect refused"), {code:"ECONNREFUSED"})});
+  const attempts = [], pauses = [];
+  const fetchThenRecover = async (url, opts) => {
+    attempts.push([url, opts.signal.aborted, opts.headers["user-agent"]]);
+    if (attempts.length === 1) throw refused();
+    return {ok:true,text:async()=>fixtures[0]};
+  };
+  assert.equal(await fetchOfficialAlert(transportSource, {fetchFn:fetchThenRecover,pause:async ms=>pauses.push(ms)}), fixtures[0]);
+  assert.deepEqual(attempts, [
+    [transportSource.sourceUrl,false,"TexasDefined Camping Source Monitor (editorial verification)"],
+    [transportSource.sourceUrl,false,"TexasDefined Camping Source Monitor (editorial verification)"]
+  ], "retry must read the exact same public official URL with a fresh request");
+  assert.deepEqual(pauses,[1000], "bounded retry delay");
+  let repeats=0;
+  await assert.rejects(fetchOfficialAlert(transportSource, {fetchFn:async()=>{repeats++;throw refused();},pause:async()=>{}}),
+    err=>err.message.includes(transportSource.sourceUrl)&&err.message.includes("ECONNREFUSED")&&err.message.includes("attempt 2"));
+  assert.equal(repeats,2, "double outage must still fail closed");
+  for (const status of [403,404,503]) {
+    let attempts=0;
+    await assert.rejects(fetchOfficialAlert(transportSource, {fetchFn:async()=>{attempts++;return {ok:false,status};},pause:async()=>assert.fail("HTTP errors are not network retries")}),
+      new RegExp("HTTP " + status + ".*attempt 1"));
+    assert.equal(attempts,1);
+  }
+  let denied=0;
+  await assert.rejects(fetchOfficialAlert(transportSource, {fetchFn:async()=>{denied++;throw Object.assign(new Error("unverified certificate"),{code:"CERT_HAS_EXPIRED"});},pause:async()=>assert.fail("Do not retry a certificate failure")}), /CERT_HAS_EXPIRED.*attempt 1/);
+  assert.equal(denied,1);
+  console.log("Camping transport: same-official-URL bounded retry, fail-closed refusal, and HTTP/certificate rejection guarded.");
   console.log("Camping advisories: 5 positive source fixtures; changed dates, new closures, withdrawn restrictions, safe downgrades and date rollovers guarded.");
   process.exit(0);
 }
@@ -246,14 +309,7 @@ const priorMatch = oldFile.match(/export const CAMPING_OPERATIONAL_ALERTS = (\[[
 const oldAlerts = priorMatch ? JSON.parse(priorMatch[1]) : [];
 const rows = [];
 for (const source of sources) {
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 20000);
-  let html;
-  try {
-    const res = await fetch(source.sourceUrl, { signal: controller.signal, headers: { "user-agent": "TexasDefined Camping Source Monitor (editorial verification)" } });
-    if (!res.ok) throw new Error("HTTP " + res.status);
-    html = await res.text();
-  } finally { clearTimeout(timer); }
+  const html = await fetchOfficialAlert(source);
   const text = normalize(html);
   const expectedHeading = source.sourceUrl.includes("nps.gov") ? /Alerts & Conditions/i : /Park Alerts?/i;
   if (!expectedHeading.test(text) || text.length < 500) throw new Error("Invalid official alert page: " + source.sourceUrl);

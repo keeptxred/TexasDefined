@@ -2,6 +2,60 @@
 // This is an audit, not a content publisher. Reports failures for editorial follow-up.
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 
+// TIGERweb can transiently refuse a hosted connection before any HTTP response.
+ // Retrying the same pinned endpoint once is not independent evidence or a source waiver.
+const tigerTemporaryCodes = new Set(["ECONNREFUSED","ECONNRESET","ETIMEDOUT","EAI_AGAIN","UND_ERR_CONNECT_TIMEOUT","TimeoutError"]);
+const tigerCode = error => error?.cause?.code ?? error?.code ?? (error?.name === "TimeoutError" ? error.name : null);
+async function readCivicSource(url, timeout, headers, {
+  request = fetch,
+  pause = milliseconds => new Promise(resolve => setTimeout(resolve, milliseconds)),
+} = {}) {
+  const attempt = () => request(url, { signal: AbortSignal.timeout(timeout), ...(headers ? { headers } : {}) });
+  try { return await attempt(); } catch (error) {
+    if (new URL(url).hostname !== "tigerweb.geo.census.gov" || !tigerTemporaryCodes.has(tigerCode(error))) throw error;
+    console.warn("TIGERweb official source transport " + tigerCode(error) + "; retrying the same URL once: " + url);
+    await pause(750);
+    try { return await attempt(); } catch (retryError) {
+      const code = tigerCode(retryError);
+      throw new Error("TIGERweb official source transport failed after 2 attempts" +
+        (tigerTemporaryCodes.has(code) ? " [" + code + "]" : "") + ": " + url, { cause: retryError });
+    }
+  }
+}
+
+if (process.argv.includes("--self-test-census-transport")) {
+  const { default: assert } = await import("node:assert/strict");
+  const census = "https://tigerweb.geo.census.gov/arcgis/fixture";
+  const conn = () => new TypeError("fetch failed", {cause: {code: "ECONNREFUSED"}});
+  const reqs = [], waits = [];
+  const good = await readCivicSource(census, 12000, {accept:"text/html"}, { request: async (url, options) => {
+    reqs.push([url,options.signal,options.headers.accept]);
+    if(reqs.length===1) throw conn();
+    return new Response("official response", {status:200});
+  }, pause: async ms => waits.push(ms) });
+  assert.equal(await good.text(), "official response");
+  assert.deepEqual(reqs.map(([url,,header]) => [url,header]), [[census,"text/html"],[census,"text/html"]]);
+  assert.notEqual(reqs[0][1],reqs[1][1], "fresh timeout on bounded retry");
+  assert.deepEqual(waits,[750]);
+  let fails=0;
+  await assert.rejects(readCivicSource(census, 12000, null, {request:async()=>{fails++;throw conn();},pause:async()=>{}}), /after 2 attempts.*ECONNREFUSED/);
+  assert.equal(fails,2);
+  for(const status of [401,403,404,410,429,503]){
+    let calls=0;
+    const response=await readCivicSource(census, 12000, null, {request:async()=>{calls++;return new Response("HTTP failure",{status});},pause:async()=>assert.fail("HTTP cannot trigger transport retry")});
+    assert.equal(response.status,status);assert.equal(calls,1);
+  }
+  let tls=0;
+  await assert.rejects(readCivicSource(census, 12000, null, {request:async()=>{tls++;throw new TypeError("TLS failure",{cause:{code:"CERT_HAS_EXPIRED"}});},
+    pause:async()=>assert.fail("No certificate failure retries")}),/TLS failure/);
+  assert.equal(tls,1);
+  let other=0;
+  await assert.rejects(readCivicSource("https://www.census.gov/fixture",12000,null,{request:async()=>{other++;throw conn();},pause:async()=>assert.fail("Other hosts unchanged")}),/fetch failed/);
+  assert.equal(other,1);
+  console.log("Alvin/Brazoria TIGERweb transport controls passed; source and Civic content validation unchanged.");
+  process.exit(0);
+}
+
 const targets = [
   {
     path: '/city/alvin',
@@ -187,7 +241,7 @@ if (process.env.GITHUB_EVENT_NAME !== 'pull_request') {
     try {
       let payload;
       try {
-        const response = await fetch(rankSnapshot.sourceUrl, { signal: AbortSignal.timeout(25000) });
+        const response = await readCivicSource(rankSnapshot.sourceUrl, 25000);
         if (!response.ok) throw new Error('HTTP ' + response.status);
         payload = await response.json();
       } catch (error) {
@@ -217,7 +271,7 @@ if (process.env.GITHUB_EVENT_NAME !== 'pull_request') {
       let directStatus = 0;
       let directError = '';
       try {
-        const response = await fetch(url, { signal: AbortSignal.timeout(12000), headers: {'user-agent':'TexasDefined scheduled source integrity check/1.0'} });
+        const response = await readCivicSource(url, 12000, {'user-agent':'TexasDefined scheduled source integrity check/1.0'});
         directStatus = response.status;
         if (response.ok) {
           const visible = normalize((await response.text()).replace(/<(script|style|noscript)\b[^>]*>[\s\S]*?<\/\1>/gi, ' ').replace(/<[^>]*>/g, ' '));

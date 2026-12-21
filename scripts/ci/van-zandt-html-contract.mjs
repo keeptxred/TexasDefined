@@ -11,10 +11,13 @@ export function verifyVanZandtCountyHtml(html, origin = 'https://texasdefined.co
 
   for (const required of [
     'Van Zandt County essentials', 'County registry checked', 'Guide updated',
-    'Salt Palace Museum', 'does not collect property taxes', 'Historical background:',
+    'Salt Palace Museum', 'does not collect property taxes',
     'The story of Van Zandt County',
     'Taxing units in Van Zandt County', 'High school football in Van Zandt County',
   ]) assert.ok(visible.includes(required), 'County HTML missing: ' + required);
+
+  // React SSR can insert an empty comment between the label and its punctuation.
+  assert.match(visible, /\bHistorical background\s*:/, 'County HTML missing: Historical background:');
 
   const months = 'January|February|March|April|May|June|July|August|September|October|November|December';
   const dates = {};

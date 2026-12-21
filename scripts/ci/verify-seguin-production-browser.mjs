@@ -1,0 +1,299 @@
+import assert from "node:assert/strict";
+import { createRequire } from "node:module";
+import { mkdir, writeFile } from "node:fs/promises";
+import { resolve } from "node:path";
+
+const publicOrigin = "https://texasdefined.com";
+const directOrigin = "https://texasdefined-site.freddy-coppola.workers.dev";
+const origins = [publicOrigin, directOrigin];
+const widths = [320, 390, 1440];
+const countyPath = "/county/guadalupe";
+const bioPath = "/article/juan-seguin-tejano-texas-revolution";
+const pages = [
+  {
+    path: countyPath,
+    title: "Guadalupe County, Texas: Seguin History & Landmarks | Texas Defined",
+    description: "Explore Guadalupe County through Seguin’s Walnut Springs origins, the Klein Opera House, the Magnolia Hotel, and the communities of Cibolo and Schertz.",
+    h1: "Guadalupe County",
+    link: bioPath,
+    linkText: "Juan Seguín and the Texas Revolution",
+    context: "Read about the Tejano leader for whom Walnut Springs was renamed in 1839.",
+    mainRegion: "section[aria-labelledby='county-feature-heading']",
+    sources: [
+      "https://colfa.utsa.edu/_documents/car/asr-000/asr-30.pdf#page=5",
+      "https://www.tshaonline.org/handbook/entries/seguin-tx",
+      "https://atlas.thc.texas.gov/NR/pdfs/100002268/100002268.pdf#page=16",
+      "https://www.seguinartleague.com/about",
+      "https://www.tshaonline.org/handbook/entries/magnolia-hotel-seguin",
+      "https://visitseguin.com/directory/magnolia-hotel-bed-breakfast/",
+      "https://www.seguintexas.gov/facilities/facility/details/walnutspringspark-35",
+    ],
+    sourceRegion: "section[aria-labelledby='county-references-heading']",
+    facts: ["August 12, 1838","February 25, 1839","John Coffee","104 S. Austin Street","May 19, 2022","203 S. Crockett Street","two-room log house","Hays married there in 1847","do not assume the historic upstairs is open","not general walk-in access"],
+    exclusions: [/16 months/i,/first (moving|motion) picture/i,/90.foot/i,/Alamo bell/i,/brewery/i,/Rangers[’'] birthplace/i],
+    imageAlt: "Guadalupe County Courthouse in Seguin, Texas",
+  },
+  {
+    path: bioPath,
+    title: "Juan Seguín: Tejano Revolutionary Leader & Texas Exile",
+    description: "Juan Seguín fought at San Jacinto, served the Republic of Texas and led San Antonio as mayor before anti-Tejano hostility forced him into exile.",
+    h1: "Juan Seguín: The Tejano Leader Who Fought for Texas and Was Later Driven From Home",
+    link: countyPath,
+    linkText: "Visit Seguin in Guadalupe County",
+    context: "Trace Walnut Springs, the town’s renaming for Seguín, and downtown landmarks in today’s county seat.",
+    mainRegion: "main",
+    sources: ["https://www.tshaonline.org/handbook/entries/seguin-juan-nepomuceno","https://www.tsl.texas.gov/treasures/giants"],
+    sourceRegion: "section[aria-labelledby='authority-sources-heading']",
+    facts: ["San Jacinto","Republic","mayor","exile"],
+    exclusions: [],
+    imageAlt: "Historic portrait of Juan Seguín in military uniform",
+  },
+];
+const artifacts = process.env.SEGUIN_ARTIFACT_DIR || "artifacts/seguin-postdeploy";
+const timeout = 25000;
+const shaPattern = /^[a-f0-9]{40}$/;
+const intPattern = /^[1-9]\d*$/;
+const uuid = /^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i;
+const clean = value => String(value ?? "").replace(/\s+/g, " ").trim();
+const canonical = target => publicOrigin + target.path;
+const pairKey = (origin, path) => (origin === publicOrigin ? "public:" : "worker:") + path;
+const wantCases = [...origins.flatMap(o=>pages.flatMap(p=>widths.map(w=>pairKey(o,p.path)+":"+w)))];
+const binding = "Complete TexasDefined production verification passed";
+
+function parsePayload(d) { return typeof d.payload === "string" ? JSON.parse(d.payload) : d.payload; }
+function verifyLedger(deploymentRows, status, run, expected) {
+  assert.ok(shaPattern.test(expected.sha));
+  assert.ok(intPattern.test(expected.run));
+  assert.ok(intPattern.test(expected.attempt));
+  assert.equal(run.name, "Deploy TexasDefined production");
+  assert.equal(run.path?.split("@")[0], ".github/workflows/deploy-production.yml");
+  assert.equal(run.head_branch, "main");
+  assert.equal(run.head_sha, expected.sha);
+  assert.equal(String(run.id), expected.run);
+  assert.equal(String(run.run_attempt), expected.attempt);
+  assert.equal(run.status, "completed");
+  assert.equal(run.conclusion, "success");
+  assert.ok(Array.isArray(deploymentRows) && deploymentRows.length < 100);
+  const matches = deploymentRows.filter(d => {
+    const payload = parsePayload(d);
+    return String(payload?.source_run_id) === expected.run && String(payload?.source_run_attempt) === expected.attempt;
+  });
+  assert.equal(matches.length, 1, "missing or ambiguous signed deployment row");
+  const d = matches[0], payload = parsePayload(d);
+  assert.equal(d.environment, "texasdefined-verified-worker");
+  assert.equal(d.task, "verified-worker-ledger");
+  assert.equal(d.ref, expected.sha); assert.equal(d.sha, expected.sha);
+  assert.equal(payload.commit_sha, expected.sha);
+  assert.ok(uuid.test(payload.worker_version), "bad Worker id");
+  assert.ok(Number.isSafeInteger(d.id) && d.id > 0);
+  assert.ok(Number.isFinite(Date.parse(payload.verified_at)));
+  assert.equal(status.state, "success"); assert.equal(status.environment, "texasdefined-verified-worker");
+  assert.equal(status.description, binding); assert.equal(status.environment_url, directOrigin);
+  return {worker:payload.worker_version, ledger:String(d.id), ...expected};
+}
+
+async function pinRelease() {
+  const repo = process.env.GITHUB_REPOSITORY;
+  assert.equal(repo, "keeptxred/TexasDefined");
+  const expected = {sha:process.env.SEGUIN_DEPLOY_SHA,run:process.env.SEGUIN_DEPLOY_RUN,attempt:process.env.SEGUIN_DEPLOY_ATTEMPT};
+  assert.ok(shaPattern.test(expected.sha));
+  assert.ok(intPattern.test(expected.run));
+  assert.ok(intPattern.test(expected.attempt));
+  const token = process.env.GH_TOKEN;
+  assert.ok(token, "missing Github read token");
+  async function gh(endpoint) {
+    const resp = await fetch("https://api.github.com/repos/" + repo + endpoint, {
+      headers: {Authorization:"Bearer "+token,Accept:"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28"},
+      signal:AbortSignal.timeout(15000),
+    });
+    assert.ok(resp.ok, "GitHub release read failed (" + resp.status + ")");
+    return resp.json();
+  }
+  const q = new URLSearchParams({environment:"texasdefined-verified-worker",task:"verified-worker-ledger",sha:expected.sha,per_page:"100"});
+  const [run, rows] = await Promise.all([gh("/actions/runs/"+expected.run),gh("/deployments?"+q)]);
+  const matches = rows.filter(d => {
+    const p=parsePayload(d);
+    return String(p?.source_run_id)===expected.run && String(p?.source_run_attempt)===expected.attempt;
+  });
+  assert.equal(matches.length,1);
+  assert.ok(Number.isSafeInteger(matches[0].id)&&matches[0].id>0);
+  const statuses = await gh("/deployments/"+matches[0].id+"/statuses?per_page=1");
+  assert.equal(statuses.length,1);
+  return verifyLedger(rows,statuses[0],run,expected);
+}
+
+function validateMeta(info, target) {
+  assert.equal(clean(info.title), target.title, target.path + " title clipped or unexpected");
+  assert.ok(info.title.length <= 68);
+  assert.equal(clean(info.description), target.description, target.path + " description clipped or unexpected");
+  assert.ok(info.description.length <= 160);
+  assert.deepEqual(info.canonicals,[canonical(target)]);
+  assert.equal(info.h1, target.h1);
+  for(const policy of [info.robots,info.googlebot]) {
+    assert.match(policy,/(?:^|,\s*)index(?:,|$)/i);
+    assert.match(policy,/(?:^|,\s*)follow(?:,|$)/i);
+    assert.doesNotMatch(policy,/\b(?:noindex|none|nofollow)\b/i);
+  }
+}
+function verifyWorker(headers, release) {
+  assert.equal(headers["x-texasdefined-worker-version"], release.worker, "wrong, missing or superseded Worker");
+  assert.doesNotMatch(headers["x-robots-tag"] ?? "", /\b(?:noindex|none|nofollow)\b/i);
+}
+function verifyRawDocument(html, target) {
+  assert.ok(html.length > 1000);
+  assert.ok(html.includes('href="'+canonical(target)+'"'), "raw canonical absent");
+  assert.ok(html.includes('href="'+target.link+'"'), "raw contextual reverse URL missing");
+  for (const source of target.sources) assert.ok(html.includes('href="'+source+'"'), "raw source missing: "+source);
+}
+function validateCompleteness(report) {
+  assert.equal(report.rawOpening.length,4);
+  assert.equal(report.rawClosing.length,4);
+  assert.equal(new Set(report.rawOpening.map(x=>x.key)).size,4);
+  assert.deepEqual(report.rawClosing, report.rawOpening);
+  assert.deepEqual(report.cases.map(x=>x.key).sort(), [...wantCases].sort());
+  assert.equal(new Set(report.cases.map(x=>x.screenshot)).size,wantCases.length);
+  assert.equal(report.failures.length,0);
+  assert.ok(report.cases.every(x=>x.worker===report.release.worker && x.screenshot && x.coverage.complete));
+}
+
+async function runProduction() {
+  await mkdir(artifacts,{recursive:true});
+  const report={ release:null,rawOpening:[],rawClosing:[],cases:[],failures:[] };
+  const save=()=>writeFile(resolve(artifacts,"report.json"),JSON.stringify(report,null,2)+"\n");
+  let browser;
+  try {
+    report.release=await pinRelease();
+    const rawCheck=async(label) => {
+      const keys=[];
+      for(const origin of origins) for(const target of pages) {
+        const url = origin+target.path+"?td_seguin_proof="+encodeURIComponent(report.release.run+"-"+label+"-"+Date.now());
+        const r=await fetch(url,{redirect:"error",signal:AbortSignal.timeout(timeout),headers:{"Cache-Control":"no-cache","Pragma":"no-cache"}});
+        assert.equal(r.status,200);
+        verifyWorker(Object.fromEntries(r.headers),report.release);
+        verifyRawDocument(await r.text(),target);
+        keys.push({key:pairKey(origin,target.path),worker:report.release.worker,status:r.status});
+      }
+      return keys;
+    };
+    report.rawOpening=await rawCheck("opening");
+    const prefix=process.env.SEGUIN_BROWSER_PACKAGE_DIR || "/tmp/texasdefined-seguin-qa";
+    const require=createRequire(import.meta.url);
+    const { chromium }=require(prefix+"/node_modules/playwright-core");
+    const axe=require(prefix+"/node_modules/axe-core");
+    assert.ok(process.env.CHROME_BIN, "runner Chrome binary missing");
+    browser=await chromium.launch({executablePath:process.env.CHROME_BIN,headless:true});
+    for(const origin of origins) for(const target of pages) for(const width of widths) {
+      const key=pairKey(origin,target.path)+":"+width;
+      let context;
+      try {
+        context=await browser.newContext({viewport:{width,height:900},reducedMotion:"reduce",extraHTTPHeaders:{"Cache-Control":"no-cache","Pragma":"no-cache"}});
+        const page=await context.newPage();
+        const uncaught=[];
+        page.on("pageerror",err=>uncaught.push(err.message));
+        const url=origin+target.path+"?td_seguin_proof="+encodeURIComponent(report.release.run+"-"+width+"-"+Date.now());
+        const response=await page.goto(url,{waitUntil:"domcontentloaded",timeout});
+        assert.equal(response?.status(),200);
+        assert.equal(new URL(page.url()).origin,origin);
+        assert.equal(new URL(page.url()).pathname,target.path);
+        verifyWorker(await response.allHeaders(),report.release);
+        assert.equal(await page.locator("main").count(),1);
+        const main=page.locator("main");
+        assert.equal(await main.locator("h1").count(),1);
+        const info={
+          h1:clean(await main.locator("h1").innerText()),title:await page.title(),
+          description:await page.locator('meta[name="description"]').getAttribute("content"),
+          canonicals:await page.locator('link[rel="canonical"]').evaluateAll(xs=>xs.map(a=>a.getAttribute("href"))),
+          robots:await page.locator('meta[name="robots"]').getAttribute("content"),
+          googlebot:await page.locator('meta[name="googlebot"]').getAttribute("content"),
+        };
+        validateMeta(info,target);
+        const article=page.locator(target.mainRegion);
+        const text=clean(await article.innerText());
+        for (const fact of target.facts) assert.ok(text.includes(fact), "missing visible fact: "+fact);
+        for (const excluded of target.exclusions) assert.doesNotMatch(text,excluded);
+        const sources = [];
+        if(target.sources.length) {
+          const refs=page.locator(target.sourceRegion);
+          assert.equal(await refs.count(),1);
+          for (const source of target.sources) {
+            const l=refs.locator('a[href="'+source+'"]');
+            assert.equal(await l.count(),1);
+            assert.ok(clean(await l.textContent()),source);
+            sources.push(source);
+          }
+        }
+        const l=main.getByRole("link",{name:new RegExp("^"+target.linkText)});
+        assert.equal(await l.count(),1);
+        assert.equal(await l.getAttribute("href"),target.link);
+        assert.ok(clean(await l.textContent()).includes(target.context));
+        await l.focus();
+        assert.ok(await l.evaluate(a=>document.activeElement===a&&a.tabIndex>=0), "reciprocal link cannot be keyboard-focused");
+        const hero=main.getByAltText(target.imageAlt,{exact:true});
+        assert.equal(await hero.count(),1);
+        await hero.scrollIntoViewIfNeeded();
+        await page.waitForFunction(alt=>[...document.images].some(i=>i.alt===alt&&i.complete&&i.naturalWidth>0),target.imageAlt,{timeout:12000});
+        const sizing=await page.evaluate(()=>({width:window.innerWidth,page:document.documentElement.scrollWidth,body:document.body.scrollWidth}));
+        assert.equal(sizing.width,width);
+        assert.ok(Math.max(sizing.page,sizing.body) <= width+1, "horizontal overflow: "+JSON.stringify(sizing));
+        await page.addScriptTag({content:axe.source});
+        const accessibility=await page.evaluate(async()=> {
+          const audit=await window.axe.run({include:["main"]},{runOnly:{type:"tag",values:["wcag2a","wcag2aa","wcag21a","wcag21aa"]}});
+          return {violations:audit.violations.map(x=>({id:x.id,impact:x.impact,nodes:x.nodes.map(z=>z.target)})), incomplete:audit.incomplete.map(x=>x.id),applied:audit.passes.length+audit.violations.length};
+        });
+        assert.ok(accessibility.applied>0, "axe ran no applicable rules");
+        assert.deepEqual(accessibility.violations,[],JSON.stringify(accessibility.violations));
+        assert.deepEqual(uncaught,[]);
+        const filename=(origin===publicOrigin?"public":"worker")+"-"+(target.path===countyPath?"county":"biography")+"-"+width+".png";
+        await l.scrollIntoViewIfNeeded();
+        await page.screenshot({path:resolve(artifacts,filename),animations:"disabled"});
+        report.cases.push({key,worker:report.release.worker,screenshot:filename,width,info,sizing,accessibility,
+          coverage:{complete:true,rawContextHref:target.link,sourceHrefs:sources,visibleClaims:target.facts.length,excludedClaimPatterns:target.exclusions.length}});
+      } catch(error) {
+        report.failures.push({key,message:error.message});
+      } finally {
+        if(context) await context.close();
+        await save();
+      }
+    }
+    report.rawClosing=await rawCheck("closing");
+    validateCompleteness(report);
+  } catch(error) {
+    report.failures.push({phase:"release-or-acceptance",message:error.message});
+    process.exitCode=1;
+  } finally {
+    if(browser) await browser.close();
+    await save();
+  }
+  console.log(JSON.stringify({ release:report.release,passed:report.cases.length,expected:wantCases.length,failures:report.failures },null,2));
+}
+function selfTest() {
+  const ex={sha:"a".repeat(40),run:"1",attempt:"2"};
+  const run={name:"Deploy TexasDefined production",path:".github/workflows/deploy-production.yml",head_branch:"main",head_sha:ex.sha,id:1,run_attempt:2,status:"completed",conclusion:"success"};
+  const d={id:5,sha:ex.sha,ref:ex.sha,task:"verified-worker-ledger",environment:"texasdefined-verified-worker",payload:{source_run_id:"1",source_run_attempt:"2",commit_sha:ex.sha,worker_version:"88a19f7c-076c-4e0b-943a-9a7170b8596e",verified_at:"2026-12-20T17:52:00Z"}};
+  const status={state:"success",environment:"texasdefined-verified-worker",description:binding,environment_url:directOrigin};
+  const rel=verifyLedger([d],status,run,ex);
+  assert.equal(rel.ledger,"5");
+  for(const bad of [{...run,head_sha:"b".repeat(40)},{...run,run_attempt:1},{...run,conclusion:"failure"},{...run,path:".github/workflows/other.yml"}]) assert.throws(()=>verifyLedger([d],status,bad,ex));
+  assert.throws(()=>verifyLedger([d,d],status,run,ex));
+  assert.throws(()=>verifyLedger([d],{...status,state:"failure"},run,ex));
+  assert.throws(()=>verifyWorker({"x-texasdefined-worker-version":"a"},rel));
+  assert.throws(()=>verifyWorker({"x-texasdefined-worker-version":rel.worker,"x-robots-tag":"noindex"},rel));
+  for(const target of pages) {
+    const good={title:target.title,description:target.description,canonicals:[canonical(target)],h1:target.h1,robots:"index, follow",googlebot:"index, follow"};
+    validateMeta(good,target);
+    assert.throws(()=>validateMeta({...good,description:target.description.slice(0,-12)},target));
+    assert.throws(()=>validateMeta({...good,canonicals:[directOrigin+target.path]},target));
+    const raw="x".repeat(1000)+[canonical(target),target.link,...target.sources].map(s=>'<a href="'+s+'">link</a>').join("");
+    verifyRawDocument(raw,target);
+    assert.throws(()=>verifyRawDocument(raw.replace('href="'+target.link+'"','href="/wrong"'),target));
+    if(target.sources.length) assert.throws(()=>verifyRawDocument(raw.replace('href="'+target.sources[0]+'"','href="/unverified"'),target));
+  }
+  const o=origins.flatMap(origin=>pages.map(p=>({key:pairKey(origin,p.path),status:200,worker:rel.worker})));
+  const report={release:rel,rawOpening:o,rawClosing:o,cases:wantCases.map((key,i)=>({key,worker:rel.worker,screenshot:i+".png",coverage:{complete:true}})),failures:[]};
+  validateCompleteness(report);
+  assert.throws(()=>validateCompleteness({...report,cases:report.cases.slice(1)}));
+  assert.throws(()=>validateCompleteness({...report,rawClosing:o.slice(1)}));
+  console.log("Seguin postflight offline controls pass: exact signed provenance, stale Worker, wrong canonical, clipped metadata, lost source/reciprocal href, and incomplete matrix all guarded.");
+}
+if(process.argv.includes("--self-test")) selfTest();
+else await runProduction();

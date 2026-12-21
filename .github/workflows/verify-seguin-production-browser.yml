@@ -1,0 +1,94 @@
+name: Seguin signed production browser acceptance
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/verify-seguin-production-browser.yml'
+      - 'scripts/ci/verify-seguin-production-browser.mjs'
+  workflow_run:
+    workflows: ['Deploy TexasDefined production']
+    types: [completed]
+    branches: [main]
+
+permissions:
+  contents: read
+  actions: read
+  deployments: read
+
+jobs:
+  offline:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: |
+          node --check scripts/ci/verify-seguin-production-browser.mjs
+          node scripts/ci/verify-seguin-production-browser.mjs --self-test
+
+  chrome:
+    if: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.head_repository.full_name == github.repository }}
+    concurrency:
+      group: seguin-browser-${{ github.event.workflow_run.head_sha }}
+      cancel-in-progress: false
+    runs-on: ubuntu-latest
+    timeout-minutes: 16
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Only test exact Seguin-related protected releases
+        id: scope
+        shell: bash
+        run: |
+          set -euo pipefail
+          git diff --name-only HEAD^ HEAD > /tmp/td-seguin-changed.txt
+          if grep -Fxq 'src/data/fixtures/guadalupe-county-seguin-cibolo-guadalupe-river.ts' /tmp/td-seguin-changed.txt ||
+             grep -Fxq 'scripts/ci/verify-seguin-production-browser.mjs' /tmp/td-seguin-changed.txt ||
+             grep -Fxq '.github/workflows/verify-seguin-production-browser.yml' /tmp/td-seguin-changed.txt; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          elif git diff -U0 HEAD^ HEAD -- 'src/lib/seo.ts' 'src/routes/$kind.$slug.tsx' 'src/data/remote-evergreen-internal-links.ts' |
+               awk '/^[+-]/ && /juan-seguin-tejano-texas-revolution|Guadalupe County, Texas: Seguin History|Visit Seguin in Guadalupe County|Walnut Springs origins/ {found=1} END {exit !found}'; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=false" >> "$GITHUB_OUTPUT"
+            echo "Unrelated deployment: no Seguin browser evidence produced."
+          fi
+      - uses: actions/setup-node@v4
+        if: steps.scope.outputs.run == 'true'
+        with:
+          node-version: '24'
+      - name: Test release binding and install isolated repository-pinned browser QA dependencies
+        if: steps.scope.outputs.run == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --check scripts/ci/verify-seguin-production-browser.mjs
+          node scripts/ci/verify-seguin-production-browser.mjs --self-test
+          CHROME_BIN="$(command -v google-chrome || command -v chromium || command -v chromium-browser)"
+          test -n "$CHROME_BIN"
+          echo "CHROME_BIN=$CHROME_BIN" >> "$GITHUB_ENV"
+          npm install --prefix /tmp/texasdefined-seguin-qa --no-save --no-package-lock --ignore-scripts playwright-core@1.56.1 axe-core@4.10.3
+      - name: Verify signed Worker, raw sources and both pages in real Chrome and axe
+        if: steps.scope.outputs.run == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SEGUIN_DEPLOY_SHA: ${{ github.event.workflow_run.head_sha }}
+          SEGUIN_DEPLOY_RUN: ${{ github.event.workflow_run.id }}
+          SEGUIN_DEPLOY_ATTEMPT: ${{ github.event.workflow_run.run_attempt }}
+        run: node scripts/ci/verify-seguin-production-browser.mjs
+      - uses: actions/upload-artifact@v4
+        if: always() && steps.scope.outputs.run == 'true'
+        with:
+          name: seguin-signed-production-browser-${{ github.event.workflow_run.id }}
+          path: artifacts/seguin-postdeploy/
+          retention-days: 7
+          if-no-files-found: error

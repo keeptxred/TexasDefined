@@ -45,20 +45,45 @@ for (const group of config.groups) {
     assert.ok(group.currentEditorialArticle, "Current sports story must be enrolled in recurring review");
     const lead = group.currentEditorialArticle;
     const catalog = await readFile("src/data/fixtures/lazy-standalone-evergreen.ts", "utf8");
-    const story = await readFile("src/data/fixtures/texas-sports-weekend-calendar-guide.ts", "utf8");
-    assert.ok(catalog.includes('slug: "' + lead.slug + '"') &&
-      catalog.includes('if (slug === texasSportsWeekendCalendarGuideStub.slug)'), "Sports current story not available through catalog and detail route");
-    assert.ok(story.includes('publishedAt: "' + lead.publishedAt + '"'), "Current sports story published date inconsistent with reviewed source manifest");
-    assert.ok(story.includes('sourceUrl: "https://www.uiltexas.org/football/playoff-brackets"'), "Current sports story missing official primary source");
-    assert.ok(story.split('p("').length - 1 >= 12, "New sports story lacks distinct analytical paragraphs");
+    // The archived November contract remains checked verbatim; the current lead
+    // is deliberately mapped to an allowlisted fixture, never a manifest-derived path.
+    const archivedSlug = "texas-sports-weekend-calendar-guide";
+    const currentSlug = "texas-december-bowl-trips-2026";
+    const archived = await readFile("src/data/fixtures/texas-sports-weekend-calendar-guide.ts", "utf8");
+    assert.ok(catalog.includes('slug: "' + archivedSlug + '"') &&
+      catalog.includes('if (slug === texasSportsWeekendCalendarGuideStub.slug)'), "Archived sports story missing from catalog/detail");
+    assert.ok(archived.includes('publishedAt: "2026-11-14"'), "Do not re-date the archived November article");
+    assert.ok(archived.includes('sourceUrl: "https://www.uiltexas.org/football/playoff-brackets"'), "Archived story lost official primary source");
+    assert.ok(archived.split('p("').length - 1 >= 12 && archived.includes("sources: ["), "Archived analytical body or source registry absent");
     for (const url of [
       "https://www.uiltexas.org/football/playoff-brackets",
       "https://www.ncaa.com/scoreboard/football/fbs",
       "https://www.nba.com/schedule",
       "https://www.rodeohouston.com/event-calendar/",
       "https://circuitoftheamericas.com/events/",
-    ]) assert.ok(story.includes(url), "New sports story missing source: " + url);
-    assert.ok(story.includes("Sources") || story.includes("sources: ["), "Sports story must carry a visible primary-source registry");
+    ]) assert.ok(archived.includes(url), "Archived sports story missing source: " + url);
+
+    assert.equal(lead.slug, currentSlug, "Sports lead not included in the exact editorial fixture allowlist");
+    const story = await readFile("src/data/fixtures/texas-december-bowl-trips-2026.ts", "utf8");
+    assert.ok(catalog.includes('slug: "' + lead.slug + '"') &&
+      catalog.includes('if (slug === texasDecemberBowlTrips2026Stub.slug) return import("./texas-december-bowl-trips-2026").then((module) => module.texasDecemberBowlTrips2026Article)'), "Current sports story not available through catalog and detail route");
+    const expectedTitle = "Four December 2026 Bowls in Texas: Which Trip Fits?";
+    assert.equal(lead.expectedLiveTitle, expectedTitle, "Sports lead title does not match the reviewed feature");
+    for (const source of [catalog, story]) {
+      assert.ok(source.includes('title: ' + JSON.stringify(expectedTitle)), "Reviewed sports lead title missing");
+      assert.ok(source.includes('publishedAt: "' + lead.publishedAt + '"'), "Current sports publication date disagrees with reviewed manifest");
+    }
+    assert.ok(story.includes('sourceUrl: ' + JSON.stringify("https://www.armedforcesbowl.com/new-and-media/utsa-and-air-force-to-meet-in-24th-annual-lockheed-martin-armed-forces-bowl")), "Current sports story missing official primary source");
+    assert.equal(lead.maxLeadAgeDays, 35, "Do not extend the sports archive limit");
+    assert.equal(lead.newsEndsAt, "2027-01-01T06:00:00.000Z", "Do not extend the December event coverage deadline");
+    assert.ok(content.includes(JSON.stringify(currentSlug) + ': ' + JSON.stringify(lead.newsEndsAt)), "Hub archive deadline disagrees with source registry");
+    const leadAnalyses = [...story.matchAll(/^    p\("(.+)"\),$/gm)].map(match => match[1]);
+    assert.ok(new Set(leadAnalyses).size >= 12, "New sports story lacks distinct analytical paragraphs");
+    for (const url of ["https://www.armedforcesbowl.com/new-and-media/utsa-and-air-force-to-meet-in-24th-annual-lockheed-martin-armed-forces-bowl","https://www.alamobowl.com/18-houston-to-face-17-oregon-in-2026-valero-alamo-bowl/","https://sunbowl.org/news-and-media/news/sun-bowl-association-selects-smu-and-no-15-ucla-to-play-in-the-93rd-annual-old-el-paso-sun-bowl","https://www.kinderstexasbowl.com/insider/2026-kinders-texas-bowl-team-announcement","https://www.ncaa.com/scoreboard/football/fbs"])
+      assert.ok(story.includes(url), "New sports story missing its topic-specific source: " + url);
+    assert.ok(story.includes("sources: ["), "Sports story must carry a visible primary-source registry");
+    if (Date.now() >= Date.parse(lead.newsEndsAt))
+      issues.push("The December bowl comparison has ended. Keep its original date in the archive and enroll a new independently sourced sports story.");
 
     const storyDay = Date.parse(lead.publishedAt + "T00:00:00Z");
     const storyAge = Math.floor((nowDay.getTime() - storyDay) / 86_400_000);
@@ -125,7 +150,16 @@ if (process.argv.includes("--production")) {
         " age=" + (age ?? "none") + " ray=" + (response.headers.get("cf-ray") || "unreported"));
       if (group.path === "/sports" && group.currentEditorialArticle) {
         const story = group.currentEditorialArticle;
-        assert.ok(html.includes(story.expectedLiveTitle), "Fresh sports story must lead the live hub while within the 35-day window");
+        const currentWindow = Date.now() < Date.parse(story.newsEndsAt);
+        const currentMarker = 'data-current-sports-lead="' + story.slug + '"';
+        if (currentWindow) {
+          assert.ok(html.includes(story.expectedLiveTitle) && html.includes(currentMarker),
+            "Fresh sports story must be the featured live hub lead, not merely in the archive");
+        } else {
+          assert.ok(!html.includes(currentMarker) &&
+            html.includes('data-archived-sports-story="' + story.slug + '"'),
+            "Ended sports story must appear in the archive, never as current lead");
+        }
         const storyUrl = "https://texasdefined.com/article/" + story.slug +
           "?__td_refresh_proof=" + encodeURIComponent((process.env.GITHUB_RUN_ID || "local") + "-" + randomUUID());
         try {
@@ -136,6 +170,11 @@ if (process.argv.includes("--production")) {
           });
           const sh = await sr.text();
           assert.equal(sr.status, 200, "Current sports story HTTP " + sr.status);
+          const storyCache = (sr.headers.get("cf-cache-status") || "unreported").toUpperCase();
+          const storyAge = sr.headers.get("age");
+          assert.ok(sr.url.includes("__td_refresh_proof=") &&
+            !["HIT","STALE","UPDATING"].includes(storyCache) &&
+            (storyAge === null || Number(storyAge) === 0), "Cached or redirected live sports article");
           assert.ok(sh.includes('href="https://texasdefined.com/article/' + story.slug + '"'),
             "Current sports article canonical missing or mismatched");
           assert.ok(sh.includes(story.expectedLiveTitle) && sh.includes("NCAA"),

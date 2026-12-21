@@ -66,29 +66,7 @@ jobs:
         with:
           ref: ${{ github.event.workflow_run.head_sha || 'main' }}
           fetch-depth: 2
-      - name: Resolve canonical Worker to signed successful source release
-        id: release
-        env:
-          GH_TOKEN: ${{ github.token }}
-        shell: bash
-        run: |
-          set -euo pipefail
-          for attempt in 1 2 3 4 5; do
-            node scripts/ci/pin-football-b010-production-release.mjs
-            if grep -q '^ready=true$' "$GITHUB_OUTPUT"; then
-              echo "Signed active Worker release pinned on attempt $attempt"
-              exit 0
-            fi
-            if [[ "$attempt" -lt 5 ]]; then sleep 30; fi
-          done
-          echo 'No signed source/Worker proof; decline browser certification.' >&2
-          exit 1
-      - name: Check out exactly verified published source
-        uses: actions/checkout@v4
-        with:
-          ref: ${{ steps.release.outputs.sha }}
-          fetch-depth: 2
-      - name: Only check a Mardi Gras-affecting deployed change
+      - name: Scope the triggering change before pinning production
         id: scope
         shell: bash
         run: |
@@ -119,6 +97,36 @@ jobs:
             echo "changed=no" >> "$GITHUB_OUTPUT"
             echo "Unrelated release: no Mardi Gras browser check."
           fi
+      - name: Resolve canonical Worker to signed successful source release
+        if: steps.scope.outputs.changed == 'yes'
+        id: release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EXPECTED_RELEASE_SHA: ${{ github.event.workflow_run.head_sha || '' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          for attempt in 1 2 3 4 5; do
+            node scripts/ci/pin-football-b010-production-release.mjs
+            if grep -q '^ready=true$' "$GITHUB_OUTPUT"; then
+              pinned_sha="$(sed -n 's/^sha=//p' "$GITHUB_OUTPUT" | tail -n 1)"
+              if [[ -n "$EXPECTED_RELEASE_SHA" && "$pinned_sha" != "$EXPECTED_RELEASE_SHA" ]]; then
+                echo "Triggering release is no longer the active signed Worker; decline browser certification." >&2
+                exit 1
+              fi
+              echo "Signed active Worker release pinned on attempt $attempt"
+              exit 0
+            fi
+            if [[ "$attempt" -lt 5 ]]; then sleep 30; fi
+          done
+          echo 'No signed source/Worker proof; decline browser certification.' >&2
+          exit 1
+      - name: Check out exactly verified published source
+        if: steps.scope.outputs.changed == 'yes'
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ steps.release.outputs.sha }}
+          fetch-depth: 2
       - name: Prepare existing Chrome and temporary pinned Playwright core
         if: steps.scope.outputs.changed == 'yes'
         shell: bash
