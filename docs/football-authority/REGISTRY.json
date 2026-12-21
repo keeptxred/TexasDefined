@@ -15,83 +15,48 @@
     "NOT_REVIEWED": 340
   },
   "batch": {
-    "number": 39,
+    "number": 40,
     "slugs": [
-      "pampa",
-      "panhandle",
-      "paradise",
-      "paris",
-      "paris-chisum",
-      "paris-north-lamar",
-      "parish-episcopal",
-      "pasadena",
-      "pasadena-dobie",
-      "pasadena-memorial",
-      "pasadena-rayburn",
-      "pasadena-south-houston",
-      "pathway-academy",
-      "pattonville-prairiland",
-      "pawnee",
-      "pearland",
-      "pearland-dawson",
-      "pearsall",
-      "peaster",
-      "pecos",
-      "penelope",
-      "perrin-whitt",
-      "perryton",
-      "petersburg",
-      "petrolia"
+      "pettus",
+      "pflugerville",
+      "pflugerville-connally",
+      "pflugerville-hendrickson",
+      "pflugerville-weiss",
+      "pharr-san-juan-alamo",
+      "pharr-valley-view",
+      "pilot-point",
+      "pittsburg",
+      "plains",
+      "plainview",
+      "plano",
+      "plano-east",
+      "plano-west",
+      "pleasanton",
+      "ponder",
+      "port-arthur-memorial",
+      "port-isabel",
+      "port-lavaca-calhoun",
+      "port-neches-groves",
+      "post",
+      "poteet",
+      "poth",
+      "pottsboro",
+      "prairie-lea"
     ],
-    "state": "VERIFIED_BATCH_039_COMPLETE_WITH_TWO_RESERVED_HOLDS",
-    "dateAssigned": "2026-12-20",
-    "selectionRule": "First 25 unreserved NOT_REVIEWED schools in exact certified Batch038 registry; no substitutes or exceptions",
-    "individuallyVerified": 23,
-    "remainingAssigned": 2,
-    "assignmentBranch": "prep/football-b039-authority-20261217",
+    "state": "ASSIGNED_BATCH_040",
+    "dateAssigned": "2026-12-21",
+    "selectionRule": "First 25 unreserved NOT_REVIEWED schools in exact certified Batch039 registry; no substitutes or exceptions",
+    "individuallyVerified": 0,
+    "remainingAssigned": 25,
+    "assignmentBranch": "prep/football-b040-authority-20261217",
     "maxSchoolsPerBatch": 25,
     "currentSchool": null,
-    "nextSchool": null,
-    "implementedOnBranch": 23,
-    "remainingToImplement": 2,
-    "remainingToVerify": 2,
-    "notes": "One-time protected approval: 23 ordinary technical certifications. Pathway Academy and Pawnee remain reserved in Batch 039 and NOT_REVIEWED. No next batch assigned; no indexing or human/editorial signoff claim.",
-    "noNextBatchAssigned": true,
-    "heldNotReviewed": [
-      "pathway-academy",
-      "pawnee"
-    ],
-    "oneTimeApproval": {
-      "questionMessageId": "Sentinel_3f3ad5a98ccc819185fc2a635287e490",
-      "responseMessageId": "Sentinel_09b93ebbb6fc8191a2cd57bad11ac6b3"
-    },
-    "technicalAcceptance": {
-      "sourceCommit": "58b67fa08cb7722a6da6e97802cc7aeec5c1705c",
-      "deploymentRunId": 50801477181,
-      "deploymentRunAttempt": 1,
-      "ledgerId": 8727052307,
-      "worker": "2ba718f3-f3c7-45e9-9e6d-be02fec1c728",
-      "chromeRunId": 50806788838,
-      "chromeRunAttempt": 1,
-      "chromeJobId": 156794507582,
-      "artifactId": 17440343628,
-      "artifactBytes": 116164917,
-      "artifactSha256": "f1246291cbbf714cc4350bceb92a66537eee7a274db7fbcf35e515c07aec6a7a",
-      "schoolCount": 23,
-      "viewports": [
-        1366,
-        390,
-        320
-      ],
-      "schoolCasesPassed": 69,
-      "countyCasesPassed": 23,
-      "heldStatusCasesPassed": 12,
-      "supportCasesPassed": 36,
-      "independentPngDecodes": 117,
-      "googleSitemapEligible": 19,
-      "googlebotStagedBingOnly": 4,
-      "manifestGitBlob": "23b64dbdc2787f597a9a8bf3d0a15354f66081a7"
-    }
+    "nextSchool": "pettus",
+    "implementedOnBranch": 0,
+    "remainingToImplement": 25,
+    "remainingToVerify": 25,
+    "notes": "Exact pending assignment; offline preview is not production evidence or registry certification.",
+    "noNextBatchAssigned": true
   },
   "statusValues": [
     "NOT_REVIEWED",
@@ -29626,7 +29591,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/2AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/pettus",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 40
     },
     {
       "id": "uil:pflugerville",
@@ -29640,7 +29605,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/5AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/pflugerville",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 40
     },
     {
       "id": "uil:pflugerville-connally",
@@ -29654,7 +29619,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/5AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/pflugerville-connally",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 40
     },
     {
       "id": "uil:pflugerville-hendrickson",
@@ -29668,7 +29633,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/5AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/pflugerville-hendrickson",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 40
     },
     {
       "id": "uil:pflugerville-weiss",
@@ -29682,7 +29647,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/5AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/pflugerville-weiss",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 40
     },
     {
       "id": "uil:pharr-san-juan-alamo",
@@ -29696,7 +29661,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/6ABBFB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/pharr-san-juan-alamo",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 40
     },
     {
       "id": "uil:pharr-valley-view",
@@ -29710,7 +29675,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/4AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/pharr-valley-view",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 40
     },
     {
       "id": "uil:pilot-point",
@@ -29724,7 +29689,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/3AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/pilot-point",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 40
     },
     {
       "id": "uil:pittsburg",
@@ -29738,7 +29703,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/4AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/pittsburg",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 40
     },
     {
       "id": "uil:plains",
@@ -29752,7 +29717,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/2AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/plains",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 40
     },
     {
       "id": "uil:plainview",
@@ -29766,7 +29731,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/4AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/plainview",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 40
     },
     {
       "id": "uil:plano",
@@ -29780,7 +29745,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/6ABBFB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/plano",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 40
     },
     {
       "id": "uil:plano-east",
@@ -29794,7 +29759,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/6ABBFB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/plano-east",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 40
     },
     {
       "id": "uil:plano-west",
@@ -29808,7 +29773,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/6ABBFB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/plano-west",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 40
     },
     {
       "id": "uil:pleasanton",
@@ -29822,7 +29787,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/4AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/pleasanton",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 40
     },
     {
       "id": "uil:ponder",
@@ -29836,7 +29801,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/4AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/ponder",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 40
     },
     {
       "id": "uil:port-arthur-memorial",
@@ -29850,7 +29815,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/5AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/port-arthur-memorial",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 40
     },
     {
       "id": "uil:port-isabel",
@@ -29864,7 +29829,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/4AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/port-isabel",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 40
     },
     {
       "id": "uil:port-lavaca-calhoun",
@@ -29878,7 +29843,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/4AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/port-lavaca-calhoun",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 40
     },
     {
       "id": "uil:port-neches-groves",
@@ -29892,7 +29857,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/5AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/port-neches-groves",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 40
     },
     {
       "id": "uil:post",
@@ -29906,7 +29871,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/2AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/post",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 40
     },
     {
       "id": "uil:poteet",
@@ -29920,7 +29885,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/3AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/poteet",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 40
     },
     {
       "id": "uil:poth",
@@ -29934,7 +29899,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/3AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/poth",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 40
     },
     {
       "id": "uil:pottsboro",
@@ -29948,7 +29913,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/3AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/pottsboro",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 40
     },
     {
       "id": "uil:prairie-lea",
@@ -29962,7 +29927,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/1AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/prairie-lea",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 40
     },
     {
       "id": "uil:premont",
