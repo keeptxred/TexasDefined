@@ -1,5 +1,8 @@
 #!/usr/bin/env node
 import { batch035PreAssignmentView } from './football-b035-intake.mjs';
+import { batch036PreAssignmentView } from './football-b036-intake.mjs';
+import { batch037PreAssignmentView } from './football-b037-intake.mjs';
+import { batch038PreAssignmentView } from './football-b038-intake.mjs';
 // Batch034: real production Chrome, fail-closed on every assigned school and viewport.
 import assert from 'node:assert/strict';
 import { getBatch034FootballEditorial } from '../../src/data/high-school-football/program-editorial-b034.ts';
@@ -33,7 +36,7 @@ const preflight=(name,fn)=>{try{fn();}catch(error){report.failures.push({slug:'p
 const protectedRegistry=JSON.parse(readFileSync('docs/football-authority/REGISTRY.json','utf8'));
 // Historical bootstrap must still inspect all B034 source and identity predicates.
 // Actual Chrome may only consume the unprojected pending B034 release registry.
-const reg=bootstrapOnly?batch035PreAssignmentView(protectedRegistry):protectedRegistry;
+const reg=bootstrapOnly?batch035PreAssignmentView(batch036PreAssignmentView(batch037PreAssignmentView(batch038PreAssignmentView(protectedRegistry)))):protectedRegistry;
 const historical=bootstrapOnly&&certifiedBatch034(reg);
 report.schoolSlugs=[...B034_PROFILES];
 preflight('registry and source boundary',()=>{
