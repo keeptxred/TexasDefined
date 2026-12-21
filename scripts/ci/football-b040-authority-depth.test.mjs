@@ -1,6 +1,8 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import {batch040PreAssignmentView,batch040LiveEvidenceScope} from './football-b040-intake.mjs';
+import {certifiedBatch039} from './football-b039-intake.mjs';
 import {BATCH040_SOURCE_ROSTER as roster,BATCH040_CAMPUS_COUNTY_EVIDENCE as county} from '../../src/data/high-school-football/batch040-prepared-evidence.ts';
 import {BATCH040_AUTHORITY_FIRST_FIVE} from '../../src/data/high-school-football/batch040-authority-first-five.ts';
 
@@ -11,7 +13,13 @@ import {BATCH040_AUTHORITY_FOURTH_FIVE} from '../../src/data/high-school-footbal
 import {BATCH040_AUTHORITY_FIFTH_FIVE} from '../../src/data/high-school-football/batch040-authority-fifth-five.ts';
 const groups=[BATCH040_AUTHORITY_FIRST_FIVE, BATCH040_AUTHORITY_SECOND_FIVE, BATCH040_AUTHORITY_THIRD_FIVE, BATCH040_AUTHORITY_FOURTH_FIVE, BATCH040_AUTHORITY_FIFTH_FIVE];
 const actual=Object.values(Object.assign({},...groups));
-const reg=JSON.parse(fs.readFileSync(new URL('../../docs/football-authority/REGISTRY.json',import.meta.url),'utf8'));
+const active=JSON.parse(fs.readFileSync(new URL('../../docs/football-authority/REGISTRY.json',import.meta.url),'utf8'));
+const reg=batch040PreAssignmentView(active);
+test('B040 formal assignment reserves exactly the audited historical 25',()=>{
+ assert.notEqual(reg,active);assert.ok(batch040LiveEvidenceScope(active));assert.ok(certifiedBatch039(reg));
+ assert.deepEqual(active.schoolRecords.filter(r=>r.batch===40).map(r=>[r.slug,r.status]),roster.map(r=>[r.slug,'NOT_REVIEWED']));
+ assert.deepEqual(active.counts,reg.counts);assert.deepEqual(active.completedBatches,reg.completedBatches);
+});
 test('B040 exact 25 prior-unreviewed canonicals and physical campus county evidence',()=>{
  assert.equal(roster.length,25);
  assert.equal(new Set(roster.map(r=>r.slug)).size,25);
