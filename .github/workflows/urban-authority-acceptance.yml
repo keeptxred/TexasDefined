@@ -15,6 +15,7 @@ on:
     - cron: '37 15 12 * *'
 permissions:
   contents: read
+  actions: read
 jobs:
   acceptance:
     if: github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main')
@@ -29,6 +30,31 @@ jobs:
         with:
           node-version: '22'
       - run: node scripts/ci/verify-urban-authority.mjs static
+      - name: Wait for protected current-main production before preflight
+        if: github.event_name == 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          # Never combine an active protected deployment with production preflight.
+          # This token is read-only and not passed into the PR's verification script.
+          for attempt in $(seq 1 17); do
+            main_sha="$(gh api "repos/$GH_REPO/git/ref/heads/main" --jq '.object.sha')"
+            runs="$(gh api "repos/$GH_REPO/actions/workflows/337997987/runs?branch=main&per_page=30")"
+            if jq -e --arg sha "$main_sha" '
+              (.workflow_runs | length > 0) and
+              ([.workflow_runs[] | select(.status != "completed")] | length == 0) and
+              (.workflow_runs[0] | .head_sha == $sha and .status == "completed" and .conclusion == "success" and .head_branch == "main")
+            ' <<< "$runs" > /dev/null; then
+              echo "Protected production current and completed at $main_sha."
+              exit 0
+            fi
+            if [ "$attempt" -eq 17 ]; then
+              echo "::error::Protected production has not settled at the current main; no Urban production probe was started."
+              exit 1
+            fi
+            sleep 30
+          done
       - name: Publication preflight - base cohort live, new candidates absent
         if: github.event_name == 'pull_request'
         env:

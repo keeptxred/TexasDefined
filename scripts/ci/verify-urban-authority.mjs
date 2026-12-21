@@ -138,13 +138,61 @@ async function testUrbanRouteConcurrency() {
  await assert.rejects(runUrbanRouteChecks([1],()=>{throw Error("route failure")}),/route failure/);
 }
 await testUrbanRouteConcurrency();console.log("Urban bounded route fixture passed; all cases retained and failures propagate.");
+// A production acceptance cannot combine two Worker releases, even when each
+// separate route assertion appears correct. Opening and closing probes are
+// bounded and use the same public origin; route errors are never replaced.
+const urbanWorkerId=value=>typeof value==="string"&&/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(value);
+function assertUrbanWorkerEvidence(proof,routeRows){
+ const opening=proof.opening,closing=proof.closing;
+ assert.equal(opening?.status,200,"Opening origin did not return HTTP 200");
+ assert.equal(closing?.status,200,"Closing origin did not return HTTP 200");
+ const worker=opening?.headers?.["x-texasdefined-worker-version"];
+ assert.ok(urbanWorkerId(worker),"Opening origin has no valid Worker version");
+ assert.equal(closing?.headers?.["x-texasdefined-worker-version"],worker,"Worker rotated during Urban acceptance");
+ for(const row of routeRows) for(const key of ["request","terminalRequest"]){
+  const obs=row[key];if(!obs)continue;
+  assert.equal(obs.outcome,"http",row.path+" "+key+" did not return an HTTP response");
+  assert.equal(obs.headers?.["x-texasdefined-worker-version"],worker,row.path+" "+key+" Worker drift/missing");
+ }
+ return worker;
+}
+async function urbanOriginProof(row,key){
+ const response=await recordUrbanRequest(get,row,key,origin+"/","manual");
+ await response.body?.cancel();
+ assert.equal(response.status,200,key+" origin HTTP");
+ assert.ok(urbanWorkerId(row[key]?.headers?.["x-texasdefined-worker-version"]),key+" invalid or absent Worker");
+}
+function testUrbanWorkerEvidence(){
+ const a="2465e42a-1831-4d6c-84f6-cfcff41f13e3",b="96a5181b-90ce-46a2-8f23-e32c40f541d0";
+ const h=v=>({"x-texasdefined-worker-version":v}), p=(open,close)=>({opening:{status:200,headers:h(open)},closing:{status:200,headers:h(close)}});
+ const row=v=>({path:"/destination/arts-district-dallas",request:{status:404,outcome:"http",headers:h(v)},terminalRequest:{status:404,outcome:"http",headers:h(v)}});
+ assert.equal(assertUrbanWorkerEvidence(p(a,a),[row(a)]),a);
+ assert.throws(()=>assertUrbanWorkerEvidence(p(a,b),[row(a)]),/rotated/);
+ assert.throws(()=>assertUrbanWorkerEvidence(p(a,a),[row(b)]),/drift/);
+ const mismatch=row(a);mismatch.terminalRequest.headers=h(b);
+ assert.throws(()=>assertUrbanWorkerEvidence(p(a,a),[mismatch]),/drift/);
+ assert.throws(()=>assertUrbanWorkerEvidence(p(a,a),[row(null)]),/missing/);
+ assert.throws(()=>assertUrbanWorkerEvidence(p("invalid","invalid"),[]),/valid Worker/);
+ assert.throws(()=>assertUrbanWorkerEvidence(p(a,a),[{path:"/destination/arts-district-dallas",request:{status:null,outcome:"transport-error",headers:{}}}]),/did not return an HTTP response/);
+ const closed=p(a,a);closed.closing.status=503;
+ assert.throws(()=>assertUrbanWorkerEvidence(closed,[row(a)]),/Closing origin/);
+}
+testUrbanWorkerEvidence();console.log("Urban stable Worker evidence fixture passed.");
+function assertUrbanPublicHeader(headers,label){
+ const expected=evidence.workerProof?.opening?.headers?.["x-texasdefined-worker-version"];
+ const seen=typeof headers.get==="function"?headers.get("x-texasdefined-worker-version"):headers["x-texasdefined-worker-version"];
+ if(seen!==undefined&&seen!==null)assert.equal(seen,expected,label+" Worker drift");
+}
 async function allSitemaps(){
- const robots=await get(origin+"/robots.txt");assert.equal(robots.status,200);const text=await robots.text();
+ const robots=await get(origin+"/robots.txt");assert.equal(robots.status,200);assertUrbanPublicHeader(robots.headers,"robots");const text=await robots.text();
  const pending=new Set([...GSC_SITEMAP_SEEDS,...[...text.matchAll(/^sitemap:\s*(https:\/\/texasdefined\.com\/[^\s]+\.xml)\s*$/gim)].map(x=>new URL(x[1]).pathname)]),seen=new Set(),counts=new Map();
- while(pending.size){const path=pending.values().next().value;pending.delete(path);if(seen.has(path))continue;seen.add(path);const response=await get(origin+path);assert.equal(response.status,200,path);const xml=await response.text();if(/<rss\b/i.test(xml)&&!/<(?:sitemapindex|urlset)\b/i.test(xml)){evidence.sitemaps.push({path,kind:"rss-feed-not-sitemap",count:0});continue;}let result;try{result=parseGscSitemapXml(xml)}catch(e){throw Error(path+": "+e.message)}evidence.sitemaps.push({path,kind:result.kind,count:result.paths.length});for(const p of result.paths)counts.set(p,(counts.get(p)||0)+1);for(const c of result.children)if(!seen.has(c))pending.add(c);}
+ while(pending.size){const path=pending.values().next().value;pending.delete(path);if(seen.has(path))continue;seen.add(path);const response=await get(origin+path);assert.equal(response.status,200,path);assertUrbanPublicHeader(response.headers,path);const xml=await response.text();if(/<rss\b/i.test(xml)&&!/<(?:sitemapindex|urlset)\b/i.test(xml)){evidence.sitemaps.push({path,kind:"rss-feed-not-sitemap",count:0});continue;}let result;try{result=parseGscSitemapXml(xml)}catch(e){throw Error(path+": "+e.message)}evidence.sitemaps.push({path,kind:result.kind,count:result.paths.length});for(const p of result.paths)counts.set(p,(counts.get(p)||0)+1);for(const c of result.children)if(!seen.has(c))pending.add(c);}
  return counts;
 }
 if(mode!=="static"){
+ evidence.workerProof={};
+ await safe("opening origin Worker",()=>urbanOriginProof(evidence.workerProof,"opening"));
+ if(evidence.failures.length===0){
  let listed;await safe("all XML documents",async()=>{listed=await allSitemaps()});
  if(listed){const tasks=[];for(const r of records){const canonical="/destination/"+r.slug;for(const v of aliases[r.slug].flatMap(s=>families.map(f=>f+s))){const published=isPublished(r);const expected=published&&v===canonical;await safe("sitemap "+v,async()=>{assert.equal(listed.get(v)||0,expected?1:0,v)});tasks.push({v,expected,canonical,published});}}
   await runUrbanRouteChecks(tasks,async ({v,expected,canonical,published})=>{await safe("route "+v,async()=>{const row={path:v,expected,published,canonical,status:null,location:null};evidence.routes.push(row);let res=await recordUrbanRequest(get,row,"request",origin+v,"manual");row.status=res.status;row.location=res.headers.get("location");await res.body?.cancel();if(expected){assert.equal(res.status,200,v);return;}if([404,410].includes(res.status))return;assert.equal(res.status,301,v+" must be missing or a verified legacy redirect");assert.ok(/^\/(?:attraction|historic-site)\//.test(v)||(published&&v==="/explore/"+canonical.split("/").at(-1)),"unexpected redirect family "+v);const target=origin+"/destination/"+v.split("/").at(-1);assert.equal(new URL(row.location,origin).href,target,"unexpected legacy redirect target");row.final=target;row.expectedTerminalStatuses=published&&target===origin+canonical?[200]:[404,410];const final=await recordUrbanRequest(get,row,"terminalRequest",target,"manual");row.finalStatus=final.status;await final.body?.cancel();assert.ok(published&&target===origin+canonical?final.status===200:[404,410].includes(final.status),"unexpected terminal response "+final.status+" "+target);});});
@@ -160,10 +208,10 @@ if(mode!=="static"){
   try{for(const r of records){
    const canonical=origin+"/destination/"+r.slug;const m=manifest.find(x=>x.slug===r.slug);
    const city=r.nearestTown.toLowerCase().replaceAll(" ","-");
-   await safe("SSR metro "+r.slug,async()=>{const response=await get(canonical);assert.equal(response.status,200);const html=await response.text();assert.ok(/<a\b[^>]*data-urban-metro-return-link[^>]*>/i.test(html),"missing stable SSR metro link");});
+   await safe("SSR metro "+r.slug,async()=>{const response=await get(canonical);assert.equal(response.status,200);assertUrbanPublicHeader(response.headers,canonical);const html=await response.text();assert.ok(/<a\b[^>]*data-urban-metro-return-link[^>]*>/i.test(html),"missing stable SSR metro link");});
    for(const width of [1365,390,320])await safe("browser "+r.slug+" "+width,async()=>{
     const page=await browser.newPage({viewport:{width,height:900}});try{
-     const response=await page.goto(canonical,{waitUntil:"domcontentloaded",timeout:45000});assert.equal(response.status(),200);
+     const response=await page.goto(canonical,{waitUntil:"domcontentloaded",timeout:45000});assert.equal(response.status(),200);assertUrbanPublicHeader(response.headers(),canonical);
      await page.locator("h1").first().waitFor();assert.equal(await page.locator('link[rel="canonical"]').getAttribute("href"),canonical);assert.ok(!/noindex/i.test(await page.locator('meta[name="robots"]').first().getAttribute("content").catch(()=>null)||""));assert.ok(!/noindex/i.test(response.headers()["x-robots-tag"]||""));
      const h1=await page.locator("h1").count();assert.equal(h1,1);
      
@@ -186,9 +234,12 @@ if(mode!=="static"){
      await page.screenshot({path:output+"/"+r.slug+"-"+width+".png",fullPage:true});
     }finally{await page.close()}
    });
-   for(const path of ["/city/"+city,"/county/"+r.county.toLowerCase().replaceAll(" ","-"),"/explore/near/"+city])await safe("backlink "+path,async()=>{const page=await browser.newPage();try{const res=await page.goto(origin+path,{waitUntil:"domcontentloaded",timeout:45000});assert.equal(res.status(),200);assert.ok(await page.locator('main a[href="/destination/'+r.slug+'"]').count()>0,path);evidence.backlinks.push({slug:r.slug,path,status:res.status()})}finally{await page.close()}});
+   for(const path of ["/city/"+city,"/county/"+r.county.toLowerCase().replaceAll(" ","-"),"/explore/near/"+city])await safe("backlink "+path,async()=>{const page=await browser.newPage();try{const res=await page.goto(origin+path,{waitUntil:"domcontentloaded",timeout:45000});assert.equal(res.status(),200);assertUrbanPublicHeader(res.headers(),path);assert.ok(await page.locator('main a[href="/destination/'+r.slug+'"]').count()>0,path);evidence.backlinks.push({slug:r.slug,path,status:res.status()})}finally{await page.close()}});
   }}finally{await browser.close()}
  }
+ }
+ await safe("closing origin Worker",()=>urbanOriginProof(evidence.workerProof,"closing"));
+ await safe("stable origin and route Workers",async()=>{evidence.workerProof.workerVersion=assertUrbanWorkerEvidence(evidence.workerProof,evidence.routes)});
 }
 mkdirSync(output,{recursive:true});writeFileSync(output+"/evidence.json",JSON.stringify(evidence,null,2));
 assert.deepEqual(evidence.failures,[]);console.log(mode+" acceptance passed",evidence.routes.length,evidence.photos.length,evidence.browser.length);
