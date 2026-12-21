@@ -58,9 +58,10 @@ assert.ok(team.theme.accentHex !== '#315F4D', 'unsourced green Lions accent remo
 assert.ok(!team.overview.some((line) => line.includes('Upcoming Stratford') || line.includes('5–1 overall and 3–1')), 'no stale game copy');
 // Past, unconfirmed fixtures must not be promoted into future kickoffs,
 // reported finals or EventCompleted schema. Keep unknown results unknown.
-const sourceMatchup = read('src/data/high-school-football/football-matchups.ts');
-const listMatchup = read('src/routes/texas-high-school-football-matchups.tsx');
+const sourceMatchup = read('src/data/high-school-football/football-matchup-metadata.ts');
+const listMatchup = read('src/routes/texas-high-school-football-matchups.lazy.tsx');
 const detailMatchup = read('src/routes/texas-high-school-football-matchups_.$slug.tsx');
+const detailMatchupBody = read('src/routes/texas-high-school-football-matchups_.$slug.lazy.tsx');
 const oct23Game = snapshot.games.find((g) => g.slug === '2026-10-23-houston-lamar-at-houston-memorial');
 assert.equal(oct23Game?.status, 'final', 'Oct 23 Houston Memorial 35–16 result has been independently verified');
 assert.deepEqual([oct23Game?.homeScore,oct23Game?.awayScore],[35,16]);
@@ -76,7 +77,7 @@ assert.ok(sourceMatchup.includes("nowMillis >= startOfDateUtc + 48 * 60 * 60 * 1
 assert.ok(listMatchup.includes("'Past fixture · final not verified'") &&
   listMatchup.includes('footballMatchupIsPastUnconfirmed(game)'),
   'past unconfirmed fixture must not be advertised as scheduled in the list');
-assert.ok(detailMatchup.includes("'Past fixture · no verified final'") &&
+assert.ok(detailMatchupBody.includes("'Past fixture · no verified final'") &&
   detailMatchup.includes("'Game date passed; no final verified.'"),
   'individual matchup title/meta and body must say the final is not verified');
 assert.ok(detailMatchup.includes("eventStatus: 'https://schema.org/EventCompleted'") &&

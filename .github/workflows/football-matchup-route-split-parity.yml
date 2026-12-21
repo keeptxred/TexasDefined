@@ -39,11 +39,11 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          base=f2425df0839a61e0b7f545a172888a654201e842
+          base=705f855423eb0890972d140140c7e64b6a88c4e5
           git merge-base --is-ancestor "$base" HEAD
           old=('src/data/high-school-football/football-matchups.ts' 'src/routes/texas-high-school-football-matchups.tsx' 'src/routes/texas-high-school-football-matchups_.$slug.tsx' 'src/routes/texas-high-school-football-playoff-brackets.tsx')
           new=('src/data/high-school-football/football-matchup-metadata.ts' 'src/routes/texas-high-school-football-matchups.lazy.tsx' 'src/routes/texas-high-school-football-matchups_.$slug.lazy.tsx' 'src/routes/texas-high-school-football-playoff-brackets.lazy.tsx')
-          printf '%s\n' "${old[@]}" "${new[@]}" src/routeTree.gen.ts scripts/data/validate-high-school-football-platform.mjs scripts/ci/verify-matchup-route-split.mjs .github/workflows/football-matchup-route-split-parity.yml | LC_ALL=C sort > /tmp/matchup-expected
+          printf '%s\n' "${old[@]}" "${new[@]}" src/routeTree.gen.ts scripts/data/validate-high-school-football-platform.mjs scripts/data/validate-football-matchup-team-sync.mjs scripts/ci/verify-matchup-route-split.mjs .github/workflows/football-matchup-route-split-parity.yml | LC_ALL=C sort > /tmp/matchup-expected
           git diff --name-only "$base" HEAD | LC_ALL=C sort | diff - /tmp/matchup-expected
           node --check scripts/ci/verify-matchup-route-split.mjs
           npm run build -- --sourcemap hidden
