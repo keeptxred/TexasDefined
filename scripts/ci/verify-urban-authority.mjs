@@ -111,6 +111,33 @@ async function testUrbanRequestDiagnostics(){
  assert.equal(calls,5,"one request per fixture; never retry or replace a failure");
 }
 await testUrbanRequestDiagnostics();console.log("Urban request diagnostics fixture pass (no network requests).");
+// Keep route checks exhaustive, but reduce simultaneous public navigation load.
+// All original route and terminal assertions run once; a failed request remains a failure.
+async function runUrbanRouteChecks(tasks, check) {
+ let cursor=0;
+ await Promise.all(Array.from({length:Math.min(3,tasks.length)},async()=>{
+  while(cursor<tasks.length) await check(tasks[cursor++]);
+ }));
+}
+async function testUrbanRouteConcurrency() {
+ const tasks=Array.from({length:41},(_,i)=>i), seen=[], finished=[];
+ let active=0, peak=0;
+ await runUrbanRouteChecks(tasks,async (task)=>{
+  seen.push(task); active++; peak=Math.max(peak,active);
+  await Promise.resolve();
+  finished.push(task); active--;
+ });
+ assert.equal(peak,3);
+ assert.equal(active,0);
+ assert.deepEqual(seen,tasks);
+ assert.deepEqual(finished,tasks);
+ let emptyCalls=0;await runUrbanRouteChecks([],()=>emptyCalls++);
+ assert.equal(emptyCalls,0);
+ let singleton=0;await runUrbanRouteChecks([1],()=>singleton++);
+ assert.equal(singleton,1);
+ await assert.rejects(runUrbanRouteChecks([1],()=>{throw Error("route failure")}),/route failure/);
+}
+await testUrbanRouteConcurrency();console.log("Urban bounded route fixture passed; all cases retained and failures propagate.");
 async function allSitemaps(){
  const robots=await get(origin+"/robots.txt");assert.equal(robots.status,200);const text=await robots.text();
  const pending=new Set([...GSC_SITEMAP_SEEDS,...[...text.matchAll(/^sitemap:\s*(https:\/\/texasdefined\.com\/[^\s]+\.xml)\s*$/gim)].map(x=>new URL(x[1]).pathname)]),seen=new Set(),counts=new Map();
@@ -120,7 +147,7 @@ async function allSitemaps(){
 if(mode!=="static"){
  let listed;await safe("all XML documents",async()=>{listed=await allSitemaps()});
  if(listed){const tasks=[];for(const r of records){const canonical="/destination/"+r.slug;for(const v of aliases[r.slug].flatMap(s=>families.map(f=>f+s))){const published=isPublished(r);const expected=published&&v===canonical;await safe("sitemap "+v,async()=>{assert.equal(listed.get(v)||0,expected?1:0,v)});tasks.push({v,expected,canonical,published});}}
-  let cursor=0;await Promise.all(Array.from({length:5},async()=>{while(cursor<tasks.length){const {v,expected,canonical,published}=tasks[cursor++];await safe("route "+v,async()=>{const row={path:v,expected,published,canonical,status:null,location:null};evidence.routes.push(row);let res=await recordUrbanRequest(get,row,"request",origin+v,"manual");row.status=res.status;row.location=res.headers.get("location");await res.body?.cancel();if(expected){assert.equal(res.status,200,v);return;}if([404,410].includes(res.status))return;assert.equal(res.status,301,v+" must be missing or a verified legacy redirect");assert.ok(/^\/(?:attraction|historic-site)\//.test(v)||(published&&v==="/explore/"+canonical.split("/").at(-1)),"unexpected redirect family "+v);const target=origin+"/destination/"+v.split("/").at(-1);assert.equal(new URL(row.location,origin).href,target,"unexpected legacy redirect target");row.final=target;row.expectedTerminalStatuses=published&&target===origin+canonical?[200]:[404,410];const final=await recordUrbanRequest(get,row,"terminalRequest",target,"manual");row.finalStatus=final.status;await final.body?.cancel();assert.ok(published&&target===origin+canonical?final.status===200:[404,410].includes(final.status),"unexpected terminal response "+final.status+" "+target);});}}));
+  await runUrbanRouteChecks(tasks,async ({v,expected,canonical,published})=>{await safe("route "+v,async()=>{const row={path:v,expected,published,canonical,status:null,location:null};evidence.routes.push(row);let res=await recordUrbanRequest(get,row,"request",origin+v,"manual");row.status=res.status;row.location=res.headers.get("location");await res.body?.cancel();if(expected){assert.equal(res.status,200,v);return;}if([404,410].includes(res.status))return;assert.equal(res.status,301,v+" must be missing or a verified legacy redirect");assert.ok(/^\/(?:attraction|historic-site)\//.test(v)||(published&&v==="/explore/"+canonical.split("/").at(-1)),"unexpected redirect family "+v);const target=origin+"/destination/"+v.split("/").at(-1);assert.equal(new URL(row.location,origin).href,target,"unexpected legacy redirect target");row.final=target;row.expectedTerminalStatuses=published&&target===origin+canonical?[200]:[404,410];const final=await recordUrbanRequest(get,row,"terminalRequest",target,"manual");row.finalStatus=final.status;await final.body?.cancel();assert.ok(published&&target===origin+canonical?final.status===200:[404,410].includes(final.status),"unexpected terminal response "+final.status+" "+target);});});
  }
  for(const m of manifest)for(const p of m.photos)await safe("exact photo "+p.file,async()=>{
   const response=await get(p.url);assert.equal(response.status,200);assert.match(response.headers.get("content-type")||"",/^image\//);const bytes=Buffer.from(await response.arrayBuffer());assert.ok(bytes.length>10000&&bytes.length<8_000_000);const hash=createHash("sha256").update(bytes).digest("hex");evidence.photos.push({slug:m.slug,file:p.file,source:p.source,license:p.license,creator:p.creator,bytes:bytes.length,sha256:hash,finalUrl:response.url});
