@@ -1,17 +1,17 @@
 {
   "issue": 7233,
   "page": "/event/dobie-dichos",
-  "updatedAt": "2026-11-26T14:31:58.369826+00:00",
+  "updatedAt": "2026-12-21T12:24:30.927252Z",
   "facts": [
     {
       "sourceUrl": "https://www.dobiedichos.com/",
-      "sourceQuote": "Dobie Dichos Scroll OAKVILLE, TX November 6th, 2026 THE BEST LITTLE LITERARY EVENT IN TEXAS",
-      "newCopy": "The 2026 Dobie Dichos storytelling event was scheduled for November 6 in Oakville"
+      "sourceQuote": "OAKVILLE, TX November 6th, 2026 THE BEST LITTLE LITERARY EVENT IN TEXAS",
+      "newCopy": "The November 6, 2026 schedule"
     },
     {
       "sourceUrl": "https://www.dobiedichos.com/",
-      "sourceQuote": "Texas writers and performers from around the state attend this “every first Friday in November” Literary Event",
-      "newCopy": "The organizer describes Dobie Dichos as an annual event held on the first Friday in November."
+      "sourceQuote": "Program Only tickets available at the gate for $25.",
+      "newCopy": "the organizer listed Program Only tickets at the gate for $25."
     }
   ]
 }
