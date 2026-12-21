@@ -1,3 +1,21 @@
+export function assertNoUnexplainedUpcomingOmissions(previous, next) {
+  const now = new Date(next?.fetchedAt);
+  if (!Array.isArray(previous?.events) || !Array.isArray(next?.events) || !Number.isFinite(now.getTime())) {
+    throw new Error('Invalid Ticketmaster catalog comparison; previous catalog preserved');
+  }
+  // Use the earliest civil date currently applicable in Texas, including West Texas.
+  const local = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Denver', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(now);
+  const part = type => local.find(value => value.type === type).value;
+  const today = [part('year'), part('month'), part('day')].join('-');
+  const current = new Set(next.events.map(row => row.id));
+  const omitted = previous.events.filter(row =>
+    !current.has(row.id) && row.startDate >= today && row.status !== 'cancelled');
+  if (omitted.length) {
+    const ids = omitted.slice(0, 20).map(row => row.id).join(', ');
+    throw new Error(`Ticketmaster omitted ${omitted.length} upcoming occurrence(s): ${ids}; verify organizer status before removal; previous catalog preserved`);
+  }
+}
+
 const ENDPOINT = 'https://app.ticketmaster.com/discovery/v2/events.json';
 const DIRECT_TICKETMASTER_HOSTS = new Set(['www.ticketmaster.com', 'ticketmaster.com']);
 const APPROVED_IMPACT_HOST = 'ticketmaster.evyy.net';
