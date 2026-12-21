@@ -418,7 +418,6 @@ export const BATCH048_AUTHORITY_FIRST_FIVE = {
     "watch": "https://svilleathletics.rankone.com/Website/Sports/Schedule/947149e7-5fe1-46ae-a5b9-744a66ac459a/3/a6555f5e-70d4-42de-ba60-d8f85bd04734",
     "sources": [
       "https://svilleathletics.rankone.com/Website/Sports/Schedule/947149e7-5fe1-46ae-a5b9-744a66ac459a/3/a6555f5e-70d4-42de-ba60-d8f85bd04734",
-      "https://www.staffordmsd.org/activities-athletics",
       "https://www.uiltexas.org/football/archives/912083505b377dc371d22673781e9d77",
       "https://www.uiltexas.org/football/state-team-mp/stephenville-2026-2027-football",
       "https://realignment.uiltexas.org/alignments/2026/4AD1FB2026.pdf",

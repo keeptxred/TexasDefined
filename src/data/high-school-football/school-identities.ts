@@ -14,6 +14,30 @@ export type VerifiedFootballSchoolIdentity = {
 // Verify identities classification-first (6A, then 5A through 1A); the original user-supplied seed list
 // must never control profile availability, public order, or enrichment priority.
 export const VERIFIED_FOOTBALL_SCHOOL_IDENTITIES: readonly VerifiedFootballSchoolIdentity[] = [
+  // Batch 048: append only source-checked prospective identities; existing official dates stay intact.
+  {"slug":"st-joseph-victoria","mascot":"Flyers","sourceUrl":"https://www.stjflyers.com/athletics/?no_mobile=1","sourceLabel":"St. Joseph High School (Victoria)","verifiedAt":"2026-12-17"},
+  {"slug":"stafford","mascot":"Spartans","sourceUrl":"https://shs.staffordmsd.org/become-a-spartan","sourceLabel":"Stafford High School","verifiedAt":"2026-12-17"},
+  {"slug":"stamford","mascot":"Bulldogs","sourceUrl":"https://shs.stamfordisd.net/","sourceLabel":"Stamford High School","verifiedAt":"2026-12-17"},
+  {"slug":"stanton","mascot":"Buffaloes","sourceUrl":"https://www.stanton.esc18.net/o/shs","sourceLabel":"Stanton High School","verifiedAt":"2026-12-17"},
+  {"slug":"stephenville","mascot":"Yellow Jackets","sourceUrl":"https://www.uiltexas.org/football/state-team-mp/stephenville-2026-2027-football","sourceLabel":"UIL Stephenville football state team","verifiedAt":"2026-12-21"},
+  {"slug":"sterling-city","mascot":"Eagles","sourceUrl":"https://www.sterlingcitytexas.com/sterling-city-independent-school-district","sourceLabel":"Sterling City School","verifiedAt":"2026-12-17"},
+  {"slug":"stinnett-west-texas","mascot":"Comanches","sourceUrl":"https://www.pspcisd.net/","sourceLabel":"West Texas Secondary School","verifiedAt":"2026-12-17"},
+  {"slug":"stockdale","mascot":"Brahmas","sourceUrl":"https://www.stockdaletx.gov/schools","sourceLabel":"Stockdale High School","verifiedAt":"2026-12-17"},
+  {"slug":"stratford","mascot":"Elks","sourceUrl":"https://stratfordisd.net/page/page_calendar?accessibility=enabled&calID=140707","sourceLabel":"Stratford High School","verifiedAt":"2026-12-17"},
+  {"slug":"strawn","mascot":"Greyhounds","sourceUrl":"https://www.strawnschool.net/page/greyhound-athletics","sourceLabel":"Strawn School","verifiedAt":"2026-12-17"},
+  {"slug":"sudan","mascot":"Hornets","sourceUrl":"https://hornethq.my.canva.site/","sourceLabel":"Sudan High School","verifiedAt":"2026-12-17"},
+  {"slug":"sulphur-springs","mascot":"Wildcats","sourceUrl":"https://sshs.ssisd.net/about-sshs","sourceLabel":"Sulphur Springs High School","verifiedAt":"2026-12-17"},
+  {"slug":"sundown","mascot":"Roughnecks","sourceUrl":"https://www.sundownisd.com/","sourceLabel":"Sundown High School","verifiedAt":"2026-12-17"},
+  {"slug":"sunray","mascot":"Bobcats","sourceUrl":"https://www.sunrayisd.org/page/about","sourceLabel":"Sunray High School","verifiedAt":"2026-12-17"},
+  {"slug":"sweeny","mascot":"Bulldogs","sourceUrl":"https://hs.sweenyisd.org/our-school","sourceLabel":"Sweeny High School","verifiedAt":"2026-12-17"},
+  {"slug":"sweetwater","mascot":"Mustangs","sourceUrl":"https://www.sweetwaterisd.net/o/highschool/live-feed","sourceLabel":"Sweetwater High School","verifiedAt":"2026-12-17"},
+  {"slug":"taft","mascot":"Greyhounds","sourceUrl":"https://www.taftisd.net/page/athletic-schedules","sourceLabel":"Taft High School (Taft ISD)","verifiedAt":"2026-12-17"},
+  {"slug":"tahoka","mascot":"Bulldogs","sourceUrl":"https://www.tahokaisd.org/","sourceLabel":"Tahoka High School","verifiedAt":"2026-12-17"},
+  {"slug":"tatum","mascot":"Eagles","sourceUrl":"https://www.tatumisd.org/","sourceLabel":"Tatum High School","verifiedAt":"2026-12-17"},
+  {"slug":"taylor","mascot":"Ducks","sourceUrl":"https://taylorducks.org/","sourceLabel":"Taylor High School (Taylor ISD)","verifiedAt":"2026-12-17"},
+  {"slug":"teague","mascot":"Lions","sourceUrl":"https://www.teagueisd.org/athletics","sourceLabel":"Teague High School","verifiedAt":"2026-12-17"},
+  {"slug":"tenaha","mascot":"Tigers","sourceUrl":"https://www.tenahaisd.com/page/homepage","sourceLabel":"Tenaha Schools (Middle/High)","verifiedAt":"2026-12-17"},
+  {"slug":"terrell","mascot":"Tigers","sourceUrl":"https://www.terrellisd.org/o/ths/page/about","sourceLabel":"Terrell High School","verifiedAt":"2026-12-17"},
   // Batch039: 23 active source-verified identities; two status-only holds excluded.
   {"slug":"pampa","mascot":"Harvesters","sourceUrl":"https://www.pampaisd.net/o/hpa/article/3185196","verifiedAt":"2026-12-17","sourceLabel":"Official school, district, or governing-body mascot evidence"},
   {"slug":"panhandle","mascot":"Panthers","sourceUrl":"https://www.panhandleisd.net/page/high-school","verifiedAt":"2026-12-17","sourceLabel":"Official school, district, or governing-body mascot evidence"},

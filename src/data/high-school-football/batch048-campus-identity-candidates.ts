@@ -35,7 +35,7 @@ export const BATCH048_CAMPUS_IDENTITY_CANDIDATES = [
     "slug": "stephenville",
     "campusId": "484152004746",
     "schoolName": "Stephenville High School",
-    "identitySource": "https://www.staffordmsd.org/activities-athletics",
+    "identitySource": "https://www.uiltexas.org/football/state-team-mp/stephenville-2026-2027-football",
     "mascot": "Yellow Jackets",
     "mascotEvidence": "DIRECT_OFFICIAL_NAME"
   },

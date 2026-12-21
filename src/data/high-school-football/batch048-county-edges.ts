@@ -68,10 +68,10 @@ export const BATCH048_RUNTIME = [
     "name": "Stephenville Yellow Jackets",
     "canonicalProgramName": "Stephenville",
     "mascot": "Yellow Jackets",
-    "sourceUrl": "https://www.staffordmsd.org/activities-athletics",
-    "sourceLabel": "Stephenville High School",
-    "verifiedAt": "2026-12-17",
-    "researchIdentitySource": "https://www.staffordmsd.org/activities-athletics",
+    "sourceUrl": "https://www.uiltexas.org/football/state-team-mp/stephenville-2026-2027-football",
+    "sourceLabel": "UIL Stephenville football state team",
+    "verifiedAt": "2026-12-21",
+    "researchIdentitySource": "https://www.uiltexas.org/football/state-team-mp/stephenville-2026-2027-football",
     "schedule": "https://svilleathletics.rankone.com/Website/Sports/Schedule/947149e7-5fe1-46ae-a5b9-744a66ac459a/3/a6555f5e-70d4-42de-ba60-d8f85bd04734",
     "scheduleVerifiedAt": "2026-12-17"
   },
@@ -409,9 +409,9 @@ export const BATCH048_NEW_IDENTITIES = [
   {
     "slug": "stephenville",
     "mascot": "Yellow Jackets",
-    "sourceUrl": "https://www.staffordmsd.org/activities-athletics",
-    "sourceLabel": "Stephenville High School",
-    "verifiedAt": "2026-12-17"
+    "sourceUrl": "https://www.uiltexas.org/football/state-team-mp/stephenville-2026-2027-football",
+    "sourceLabel": "UIL Stephenville football state team",
+    "verifiedAt": "2026-12-21"
   },
   {
     "slug": "sterling-city",

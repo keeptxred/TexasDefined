@@ -108,3 +108,23 @@ test('St Joseph observed sport-specific TAPPS row, not an inferred format or pro
  const row=BATCH048_SOURCE_ROSTER[0];assert.deepEqual([row.association,row.classification,row.division,row.district,row.format],['NON_UIL_UNVERIFIED',null,null,null,null]);
  assert.match(p.overview.join(' '),/not wins or numeric district placement/);
 });
+
+test('Stephenville exact UIL primary source cannot be replaced with Stafford district or change prior identity pins',()=>{
+  const official='https://www.uiltexas.org/football/state-team-mp/stephenville-2026-2027-football';
+  const record=BATCH048_NEW_IDENTITIES.find(row=>row.slug==='stephenville');
+  const assertPrimary=row=>{assert.equal(row.sourceUrl,official);assert.equal(row.mascot,'Yellow Jackets');};
+  assertPrimary(record);
+  assert.throws(()=>assertPrimary({...record,sourceUrl:'https://www.staffordmsd.org/activities-athletics'}));
+  assert.equal(BATCH048_RUNTIME.length,25);
+  assert.equal(BATCH048_NEW_IDENTITIES.length,23);
+  assert.equal(Object.keys(BATCH048_RETAINED_IDENTITY_PINS).length,2);
+  for(const path of [
+    'docs/football-authority/preparation/BATCH048-FIRST-FIVE-IDENTITY-EVIDENCE.json',
+    'src/data/high-school-football/batch048-authority-first-five.ts',
+    'src/data/high-school-football/batch048-campus-identity-candidates.ts',
+    'src/data/high-school-football/batch048-county-edges.ts',
+    'src/data/high-school-football/school-identities.ts',
+  ]){
+    assert.ok(!read(path).includes('"https://www.staffordmsd.org/activities-athletics"'),path+' must not cite wrong district');
+  }
+});
