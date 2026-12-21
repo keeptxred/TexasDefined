@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import {readFileSync,mkdirSync,writeFileSync} from "node:fs";
 import {createHash} from "node:crypto";
+import {isIP} from "node:net";
 import {parseGscSitemapXml,GSC_SITEMAP_SEEDS} from "./gsc-404-sitemap.mjs";
 const read=p=>readFileSync(p,"utf8");
 const records=JSON.parse(read("src/data/owner-reviewed-urban-authorities.ts").split("export const ownerReviewedUrbanDestinations: Destination[] = ")[1].trim().replace(/;$/,""));
@@ -45,6 +46,23 @@ const get=async(url,redirect="follow")=>fetch(url,{redirect,headers:{"user-agent
 // Diagnostics only: one existing request, untouched response/status contract,
 // no retry, no extra provider reads. Record timing and public delivery headers
 // even when the transport throws before a Response exists.
+// Derive bounded transport stages from the actual failed attempt. Do not log
+// raw error causes, IPs or headers beyond the existing public allowlist.
+function urbanTransportPins(error) {
+ const seen=new Set(), pending=[error], attempts=[];
+ for(let inspected=0;inspected<16&&pending.length;inspected++){
+  const x=pending.shift();
+  if(!x||typeof x!=="object"||seen.has(x))continue;
+  seen.add(x);
+  if(x.cause)pending.push(x.cause);
+  if(Array.isArray(x.errors))pending.push(...x.errors.slice(0,8));
+  const code=typeof x.code==="string"&&/^[A-Z0-9_]{1,64}$/.test(x.code)?x.code:null;
+  const family=typeof x.address==="string"?isIP(x.address):0;
+  const stage=typeof x.syscall==="string"&&["connect","getaddrinfo","read","write"].includes(x.syscall)?x.syscall:null;
+  if(code||family||stage)attempts.push({code,family:family||null,stage});
+ }
+ return attempts;
+}
 async function recordUrbanRequest(request,row,key,url,redirect="follow",clock=()=>performance.now()){
  const started=clock();
  const observation={requestedUrl:url,redirectMode:redirect,elapsedMs:null,outcome:null,status:null,finalUrl:null,headers:{}};
@@ -61,6 +79,7 @@ async function recordUrbanRequest(request,row,key,url,redirect="follow",clock=()
   return response;
  }catch(error){
   observation.outcome="transport-error";
+  observation.transportAttempts=urbanTransportPins(error);
   const code=error?.cause?.code??error?.code;
   observation.code=typeof code==="string"&&/^[A-Z0-9_]{1,64}$/.test(code)?code:null;
   throw error;
@@ -79,6 +98,16 @@ async function testUrbanRequestDiagnostics(){
  const refusal=Object.assign(new TypeError("fetch failed"),{cause:Object.assign(new Error("connect refused"),{code:"ECONNREFUSED"})}),row={};
  await assert.rejects(recordUrbanRequest(async()=>{calls++;throw refusal},row,"request","https://example.com/exact","follow",now),error=>error===refusal);
  assert.equal(row.request.outcome,"transport-error");assert.equal(row.request.status,null);assert.equal(row.request.finalUrl,null);assert.equal(row.request.code,"ECONNREFUSED");assert.equal(row.request.elapsedMs,7);
+
+ const nested={cause:{code:"ETIMEDOUT",errors:[
+  {code:"ECONNREFUSED",address:"192.0.2.16",syscall:"connect",path:"secret"},
+  {code:"ENETUNREACH",address:"2001:db8::2",syscall:"connect"},
+  {code:"ERR_TLS_CERT_ALTNAME_INVALID",message:"request secret headers"},
+  {code:"EAI_AGAIN",hostname:"private.example",syscall:"getaddrinfo"},
+ ]}};
+ const pins=urbanTransportPins(nested);
+ assert.deepEqual(pins,[{code:"ETIMEDOUT",family:null,stage:null},{code:"ECONNREFUSED",family:4,stage:"connect"},{code:"ENETUNREACH",family:6,stage:"connect"},{code:"ERR_TLS_CERT_ALTNAME_INVALID",family:null,stage:null},{code:"EAI_AGAIN",family:null,stage:"getaddrinfo"}]);
+ assert.doesNotMatch(JSON.stringify(pins),/192\.0\.2|2001:|secret|private/);
  assert.equal(calls,5,"one request per fixture; never retry or replace a failure");
 }
 await testUrbanRequestDiagnostics();console.log("Urban request diagnostics fixture pass (no network requests).");

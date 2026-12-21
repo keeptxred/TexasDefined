@@ -298,7 +298,7 @@ for (const [slug,start,end] of [
 ]) check(slug,start,end);
 for (const [slug,begin,end] of [
   ["bryan-2026-lights-on-downtown","2026-11-20",undefined],
-  ["bryan-2026-holiday-magic-sue-haswell","2026-12-03",undefined],
+  ["bryan-2026-holiday-magic-sue-haswell","2026-12-08",undefined],
   ["bryan-2026-holiday-porch-stroll","2026-12-13",undefined],
   ["bryan-2026-downtown-holiday-stroll","2026-12-13","2026-12-17"],
   ["bryan-2026-lighted-parade","2026-12-17",undefined],
@@ -310,6 +310,19 @@ for (const [slug,begin,end] of [
   ["caldwell-2026-christmas-on-square","2026-12-11",undefined],
   ["navasota-2026-home-for-holidays-parade","2026-12-05",undefined],
 ]) check(slug,begin,end);
+// City of Bryan's December 2 notice moved this one-day event due to forecast rain/wind:
+// https://www.bryantx.gov/news/posts/holiday-magic-rescheduled-due-to-rainy-forecast/
+const bryanHolidayMagic = bySlug.get("bryan-2026-holiday-magic-sue-haswell");
+assert.equal(bryanHolidayMagic.startDate, "2026-12-08", "The City rescheduled Holiday Magic; December 3 was the superseded date");
+assert.equal(bryanHolidayMagic.endDate, undefined, "Holiday Magic must not become a multi-day window");
+assert.equal(bryanHolidayMagic.officialEventUrl, "https://www.bryantx.gov/special-events/holiday-magic/");
+assert.equal(bryanHolidayMagic.sourceVerifiedAt, "2026-12-21", "Keep the actual reschedule source review date");
+assert.match(bryanHolidayMagic.sourceName, /City of Bryan Parks and Recreation — December 2 rescheduling notice/);
+assert.match(bryanHolidayMagic.summary, /rescheduled Holiday Magic from December 3 to December 8, 2026, 5:30–8:30 p\.m\./);
+assert.match(bryanHolidayMagic.summary, /because rain and wind were forecast/);
+assert.match(bryanHolidayMagic.summary, /Blinn College lots E, I and K/);
+assert.match(bryanHolidayMagic.summary, /2026 edition date is now past\./, "A past scheduled date is not proof the event took place");
+assert.doesNotMatch(bryanHolidayMagic.summary, /\b(?:was held|took place|was successfully completed)\b/i, "No record of actual event outcome was verified");
 assert.ok(bySlug.get("bryan-2026-downtown-holiday-stroll").summary.includes("distinct event"), "Bryan parade and Stroll identities cannot be collapsed");
 assert.ok(bySlug.get("caldwell-2026-christmas-on-square").summary.includes("Friday December 11"), "2026 Caldwell source-date beats annual tradition assumptions");
 assert.ok(bySlug.get("navasota-2026-home-for-holidays-parade").sourceName.includes("School District"), "Do not imply organizer confirmation where only the district calendar supports the date");
