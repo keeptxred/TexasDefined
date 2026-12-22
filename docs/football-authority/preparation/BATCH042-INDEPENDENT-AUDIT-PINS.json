@@ -1,0 +1,289 @@
+{
+  "ids": {
+    "rice": {
+      "slug": "rice",
+      "mascot": "Bulldogs",
+      "sourceUrl": "https://www.rice-isd.org/live-feed?page_no=2",
+      "sourceLabel": "Official school or district mascot evidence",
+      "verifiedAt": "2026-12-17"
+    },
+    "richardson": {
+      "slug": "richardson",
+      "mascot": "Eagles",
+      "colors": "Purple and gold",
+      "sourceUrl": "https://schools.risd.org/RichardsonHS/%F0%9F%A6%85-eagle-pride-richardson-high-schools-2025-2026-year-in-review/",
+      "sourceLabel": "Richardson High School",
+      "verifiedAt": "2026-09-20"
+    },
+    "richardson-berkner": {
+      "slug": "richardson-berkner",
+      "mascot": "Rams",
+      "colors": "Green and White",
+      "sourceUrl": "https://schools.risd.org/BerknerHS/about-our-school/",
+      "sourceLabel": "Berkner High School and STEM Academy",
+      "verifiedAt": "2026-09-20"
+    },
+    "richardson-lake-highlands": {
+      "slug": "richardson-lake-highlands",
+      "mascot": "Wildcats",
+      "sourceUrl": "https://schools.risd.org/LakeHighlandsHS/",
+      "sourceLabel": "Lake Highlands High School",
+      "verifiedAt": "2026-09-20"
+    },
+    "richardson-pearce": {
+      "slug": "richardson-pearce",
+      "mascot": "Mustangs",
+      "sourceUrl": "https://schools.risd.org/PearceHS/events/2026-05-13/",
+      "sourceLabel": "Pearce High School",
+      "verifiedAt": "2026-09-20"
+    },
+    "richland-springs": {
+      "slug": "richland-springs",
+      "mascot": "Coyotes",
+      "sourceUrl": "https://www.rscoyotes.net/",
+      "sourceLabel": "Official school or district mascot evidence",
+      "verifiedAt": "2026-12-17"
+    },
+    "richmond-foster": {
+      "slug": "richmond-foster",
+      "mascot": "Falcons",
+      "sourceUrl": "https://fosterhs.lcisd.org/",
+      "sourceLabel": "Official school or district mascot evidence",
+      "verifiedAt": "2026-12-17"
+    },
+    "richmond-george-ranch": {
+      "slug": "richmond-george-ranch",
+      "mascot": "Longhorns",
+      "sourceUrl": "https://grhs.lcisd.org/",
+      "sourceLabel": "Official school or district mascot evidence",
+      "verifiedAt": "2026-12-17"
+    },
+    "richmond-randle": {
+      "slug": "richmond-randle",
+      "mascot": "Lions",
+      "colors": "Silver, Black and White",
+      "sourceUrl": "https://randlehs.lcisd.org/about-randle-hs",
+      "sourceLabel": "Randle High School",
+      "verifiedAt": "2026-09-19"
+    },
+    "richmond-tomas": {
+      "slug": "richmond-tomas",
+      "mascot": "Gators",
+      "sourceUrl": "https://tomashs.lcisd.org/",
+      "sourceLabel": "Official school or district mascot evidence",
+      "verifiedAt": "2026-12-17"
+    },
+    "riesel": {
+      "slug": "riesel",
+      "mascot": "Indians",
+      "sourceUrl": "https://fan.hudl.com/usa/tx/riesel/organization/21410/riesel-high-school/team/38894/boys-varsity-football",
+      "sourceLabel": "Official school or district mascot evidence",
+      "verifiedAt": "2026-12-17"
+    },
+    "rio-grande-city": {
+      "slug": "rio-grande-city",
+      "mascot": "Rattlers",
+      "sourceUrl": "https://www.myrgcgisd.org/live-feed?page_no=3",
+      "sourceLabel": "Official school or district mascot evidence",
+      "verifiedAt": "2026-12-17"
+    },
+    "rio-grande-city-grulla": {
+      "slug": "rio-grande-city-grulla",
+      "mascot": "Gators",
+      "sourceUrl": "https://fan.hudl.com/grullagators",
+      "sourceLabel": "Official school or district mascot evidence",
+      "verifiedAt": "2026-12-17"
+    },
+    "rio-hondo": {
+      "slug": "rio-hondo",
+      "mascot": "Bobcats",
+      "sourceUrl": "https://www.rhisd.net/o/rhhs/live-feed",
+      "sourceLabel": "Official school or district mascot evidence",
+      "verifiedAt": "2026-12-17"
+    },
+    "rio-vista": {
+      "slug": "rio-vista",
+      "mascot": "Eagles",
+      "sourceUrl": "https://www.rvisd.net/apps/pages/index.jsp?type=d&uREC_ID=414982",
+      "sourceLabel": "Official school or district mascot evidence",
+      "verifiedAt": "2026-12-17"
+    },
+    "rising-star": {
+      "slug": "rising-star",
+      "mascot": "Wildcats",
+      "sourceUrl": "https://www.risingstarisd.org/",
+      "sourceLabel": "Official school or district mascot evidence",
+      "verifiedAt": "2026-12-17"
+    },
+    "river-oaks-castleberry": {
+      "slug": "river-oaks-castleberry",
+      "mascot": "Lions",
+      "sourceUrl": "https://www.castleberryisd.net/news-and-media/calendar/homecoming",
+      "sourceLabel": "Official school or district mascot evidence",
+      "verifiedAt": "2026-12-17"
+    },
+    "riviera-kaufer": {
+      "slug": "riviera-kaufer",
+      "mascot": "Seahawks",
+      "sourceUrl": "https://www.rivieraisd.us/",
+      "sourceLabel": "Official school or district mascot evidence",
+      "verifiedAt": "2026-12-17"
+    },
+    "robert-lee": {
+      "slug": "robert-lee",
+      "mascot": "Steers",
+      "sourceUrl": "https://content.myconnectsuite.com/api/documents/5ec50dab5577479abc1d301deaad83f5.pdf",
+      "sourceLabel": "Official school or district mascot evidence",
+      "verifiedAt": "2026-12-17"
+    },
+    "robinson": {
+      "slug": "robinson",
+      "mascot": "Rockets",
+      "sourceUrl": "https://www.uiltexas.org/football/state-team-mp/robinson-2026-2027-football",
+      "sourceLabel": "Official school or district mascot evidence",
+      "verifiedAt": "2026-12-17"
+    },
+    "robstown": {
+      "slug": "robstown",
+      "mascot": "Cotton Pickers",
+      "sourceUrl": "https://rhs.robstownisd.org/apps/pages/index.jsp?pREC_ID=666873&type=d&uREC_ID=289827",
+      "sourceLabel": "Official school or district mascot evidence",
+      "verifiedAt": "2026-12-17"
+    },
+    "roby": {
+      "slug": "roby",
+      "mascot": "Lions",
+      "sourceUrl": "https://www.robycisd.org/",
+      "sourceLabel": "Official school or district mascot evidence",
+      "verifiedAt": "2026-12-17"
+    },
+    "rochelle": {
+      "slug": "rochelle",
+      "mascot": "Hornets",
+      "sourceUrl": "https://www.rochelleisd.net/live-feed?page_no=18%2F1000",
+      "sourceLabel": "Official school or district mascot evidence",
+      "verifiedAt": "2026-12-17"
+    },
+    "rockdale": {
+      "slug": "rockdale",
+      "mascot": "Tigers",
+      "sourceUrl": "https://hs.rockdaleisd.net/",
+      "sourceLabel": "Official school or district mascot evidence",
+      "verifiedAt": "2026-12-17"
+    },
+    "rockport-fulton": {
+      "slug": "rockport-fulton",
+      "mascot": "Pirates",
+      "sourceUrl": "https://www.rfisd.us/apps/pages/index.jsp?pREC_ID=2188393&type=d&uREC_ID=2189382",
+      "sourceLabel": "Official school or district mascot evidence",
+      "verifiedAt": "2026-12-17"
+    }
+  },
+  "county": {
+    "rice": "navarro",
+    "richardson": "dallas",
+    "richardson-berkner": "dallas",
+    "richardson-lake-highlands": "dallas",
+    "richardson-pearce": "dallas",
+    "richland-springs": "san-saba",
+    "richmond-foster": "fort-bend",
+    "richmond-george-ranch": "fort-bend",
+    "richmond-randle": "fort-bend",
+    "richmond-tomas": "fort-bend",
+    "riesel": "mclennan",
+    "rio-grande-city": "starr",
+    "rio-grande-city-grulla": "starr",
+    "rio-hondo": "cameron",
+    "rio-vista": "johnson",
+    "rising-star": "eastland",
+    "river-oaks-castleberry": "tarrant",
+    "riviera-kaufer": "kleberg",
+    "robert-lee": "coke",
+    "robinson": "mclennan",
+    "robstown": "nueces",
+    "roby": "fisher",
+    "rochelle": "mcculloch",
+    "rockdale": "milam",
+    "rockport-fulton": "aransas"
+  },
+  "sl": [
+    "rice",
+    "richardson",
+    "richardson-berkner",
+    "richardson-lake-highlands",
+    "richardson-pearce",
+    "richland-springs",
+    "richmond-foster",
+    "richmond-george-ranch",
+    "richmond-randle",
+    "richmond-tomas",
+    "riesel",
+    "rio-grande-city",
+    "rio-grande-city-grulla",
+    "rio-hondo",
+    "rio-vista",
+    "rising-star",
+    "river-oaks-castleberry",
+    "riviera-kaufer",
+    "robert-lee",
+    "robinson",
+    "robstown",
+    "roby",
+    "rochelle",
+    "rockdale",
+    "rockport-fulton"
+  ],
+  "eligible": [
+    "rice",
+    "richardson",
+    "richardson-berkner",
+    "richardson-pearce",
+    "richland-springs",
+    "richmond-george-ranch",
+    "rio-grande-city",
+    "rio-grande-city-grulla",
+    "rio-hondo",
+    "rio-vista",
+    "robinson",
+    "rockport-fulton"
+  ],
+  "staged": [
+    "richardson-lake-highlands",
+    "richmond-foster",
+    "richmond-randle",
+    "richmond-tomas",
+    "riesel",
+    "rising-star",
+    "river-oaks-castleberry",
+    "riviera-kaufer",
+    "robert-lee",
+    "robstown",
+    "roby",
+    "rochelle",
+    "rockdale"
+  ],
+  "sourceCommit": "4de3f959931ae8928ff1d7629d2a5b28f000d8d3",
+  "workerVersion": "4c8c53e3-c824-4a7f-8e3e-a3a2daabdf51",
+  "deployRun": 50987282875,
+  "deployAttempt": 1,
+  "ledgerId": 8749732429,
+  "evidenceRun": 50990692837,
+  "evidenceAttempt": 2,
+  "chromeJobId": 157667441065,
+  "artifactId": 17550540864,
+  "bytes": 71366550,
+  "sha256": "5631e5d37662396ff87ab1676ec6cc0f751cce3faa54513ad2728e8109c6476c",
+  "sourceBlobs": {
+    "scripts/ci/football-b042-formal-intake.test.mjs": "3a11a81ff97bc958bd3119e5a5f85f9017607ad1",
+    "scripts/ci/football-b042-draft-intake.test.mjs": "9d23b333736eec7dff3c698f50280904c5cf6754",
+    "scripts/ci/football-b042-authority-depth.test.mjs": "b24ba527503ee395a6091923703d98fa276b6306",
+    "scripts/ci/verify-football-b042-production.mjs": "a5a0e3f603d8ff7a9db2c11659fec5c01bc01b4d",
+    "src/data/high-school-football/batch042-county-edges.ts": "4a80a590918831d70fc56b29bf86c22ec9b6d8df",
+    "src/data/high-school-football/google-index-eligibility.generated.json": "23b64dbdc2787f597a9a8bf3d0a15354f66081a7",
+    "docs/football-authority/official-source-watch.json": "1bb44e2df9283bedfc9de78fb91fe60ff03e0fa5",
+    ".github/workflows/check-football-authority-official-sources.yml": "31cd7622f8461baebeba08f23a18dc54cca81aa3",
+    "scripts/ci/football-b042-intake.mjs": "62c646e8ac9bb039d54b494c33b7df435928a6cb",
+    ".github/workflows/verify-football-b042-production.yml": "1e4e0adfa6994f5bc3246a6baa21f2129dc6e5fd",
+    "docs/football-authority/REGISTRY.json": "dc39241f75f253fdc64af19ef8dd83dd72870a10"
+  }
+}

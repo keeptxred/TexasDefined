@@ -58,6 +58,45 @@ jobs:
           fi
 
 
+      - name: Independently redownload and audit exact B042 original production evidence
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          state=$(jq -er .batch.state docs/football-authority/REGISTRY.json)
+          if [ "$state" != VERIFIED_BATCH_042_COMPLETE ]; then
+            exit 0
+          fi
+          pins=docs/football-authority/preparation/BATCH041-INDEPENDENT-AUDIT-PINS.json
+          repo="$GITHUB_REPOSITORY"
+          test "$repo" = keeptxred/TexasDefined
+          source=$(jq -er .sourceCommit "$pins")
+          node --input-type=module -e "import {certifiedBatch042} from './scripts/ci/football-b042-intake.mjs';import {readFileSync} from 'node:fs';if(!certifiedBatch042(JSON.parse(readFileSync('docs/football-authority/REGISTRY.json','utf8'))))process.exit(1)"
+          gh api "repos/$repo/branches/main" > /tmp/b042-main.json
+          test "$(jq -er .commit.sha /tmp/b042-main.json)" = "$source"
+          for pair in deploy:deployRun chrome:evidenceRun chromeJob:chromeJobId ledger:ledgerId artifact:artifactId; do
+            key=${pair%%:*}
+            id=$(jq -er ".${pair#*:}" "$pins")
+            [[ "$id" =~ ^[1-9][0-9]*$ ]]
+            case "$key" in
+              deploy|chrome) endpoint="actions/runs/$id" ;;
+              chromeJob) endpoint="actions/jobs/$id" ;;
+              ledger) endpoint="deployments/$id" ;;
+              artifact) endpoint="actions/artifacts/$id" ;;
+              *) exit 1 ;;
+            esac
+            gh api "repos/$repo/$endpoint" > "/tmp/b042-$key.json"
+          done
+          ledger=$(jq -er .ledgerId "$pins")
+          artifact=$(jq -er .artifactId "$pins")
+          gh api "repos/$repo/deployments/$ledger/statuses?per_page=1" > /tmp/b042-ledgerStatuses.json
+          gh api "repos/$repo/git/trees/$source?recursive=1" > /tmp/b042-tree.json
+          jq -e --slurpfile pins "$pins" '.tree as $t | reduce ($pins[0].sourceBlobs|keys[]) as $p ({}; .[$p]=([$t[]|select(.type=="blob" and .path==$p)|.sha] | if length==1 then .[0] else error($p) end))' /tmp/b042-tree.json > /tmp/b042-sourceBlobs.json
+          jq -n --slurpfile main /tmp/b042-main.json --slurpfile deploy /tmp/b042-deploy.json --slurpfile chrome /tmp/b042-chrome.json --slurpfile job /tmp/b042-chromeJob.json --slurpfile ledger /tmp/b042-ledger.json --slurpfile statuses /tmp/b042-ledgerStatuses.json --slurpfile artifact /tmp/b042-artifact.json --slurpfile blobs /tmp/b042-sourceBlobs.json '{main:$main[0],deploy:$deploy[0],chrome:$chrome[0],chromeJob:$job[0],ledger:$ledger[0],ledgerStatuses:$statuses[0],artifact:$artifact[0],sourceBlobs:$blobs[0]}' >/tmp/b042-metadata.json
+          curl --fail --silent --show-error --location --header "Authorization: Bearer $GH_TOKEN" --header 'Accept: application/vnd.github+json' "https://api.github.com/repos/$repo/actions/artifacts/$artifact/zip" --output /tmp/b042-original.zip
+          python -m pip install --disable-pip-version-check Pillow==11.3.0
+          python scripts/ci/audit-football-b042-original-zip-offline.py /tmp/b042-original.zip "$pins" /tmp/b042-metadata.json docs/football-authority/REGISTRY.json
+
   chrome:
     if: ${{ github.event_name == 'workflow_dispatch' || (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.head_repository.full_name == github.repository) }}
     concurrency:
