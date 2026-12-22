@@ -1,0 +1,40 @@
+name: Urban official transport diagnosis
+on:
+  push:
+    branches: [ops-evidence/urban-official-transport-19fe23fc]
+    paths: [.github/workflows/urban-official-transport-evidence.yml]
+permissions: {}
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Three exact official URLs, separate transport observations
+        shell: bash
+        run: |
+          set -u
+          node --version
+          curl --version | head -1
+          ua='TexasDefined Editorial SourceReview/1.0 (https://texasdefined.com/editorial-policy)'
+          for url in https://atlas.thc.texas.gov/Details/5201010724 https://atlas.thc.texas.gov/Details/5141013138/print https://tpwd.texas.gov/state-parks/franklin-mountains; do
+            echo "Exact source: $url"
+            node --input-type=module - "$url" "$ua" <<'EOF'
+          import {lookup} from 'node:dns/promises';
+          const [url,ua]=process.argv.slice(2);
+          try {
+            const addresses=await lookup(new URL(url).hostname,{all:true});
+            console.log(JSON.stringify({families:addresses.map(x=>x.family)}));
+            const start=Date.now();
+            const r=await fetch(url,{redirect:'follow',headers:{'user-agent':ua,'cache-control':'no-cache'},signal:AbortSignal.timeout(25000)});
+            console.log(JSON.stringify({client:'node-fetch',status:r.status,final:r.url,elapsedMs:Date.now()-start,type:r.headers.get('content-type')}));
+            await r.body?.cancel();
+          } catch(e) {
+            console.log(JSON.stringify({client:'node-fetch',code:e.cause?.code??e.code??e.name,nested:e.cause?.errors?.map(x=>x.code)}));
+          }
+          EOF
+            curl --silent --show-error --location --max-redirs 5 --retry 0 --proto '=https' --proto-redir '=https' --connect-timeout 12 --max-time 25 --user-agent "$ua" -H 'cache-control: no-cache' --output /dev/null --write-out 'client=curl status=%{response_code} final=%{url_effective} connect=%{time_connect} tls=%{time_appconnect} elapsed=%{time_total} type=%{content_type}\n' "$url" || echo "curl transport exit=$?"
+          done
+          echo 'Diagnostic only; cannot authorize release or substitute for content acceptance.'
