@@ -1,0 +1,40 @@
+{
+  "status": "SOURCE_PREP_ONLY",
+  "records": [
+    {
+      "slug": "ropes",
+      "mascot": "Eagles",
+      "identitySource": "https://www.ropesisd.us/athletics/football",
+      "watch": "https://www.ropesisd.us/athletics/football",
+      "held": false
+    },
+    {
+      "slug": "roscoe-collegiate",
+      "mascot": "Plowboys",
+      "identitySource": "https://www.roscoe.esc14.net/upload/page/0101/Official%202025-2026%20RCISD%20Elementary%20Student%20Handbook.docx.pdf#page=6",
+      "watch": "https://www.roscoe.esc14.net/page/risd.athletics",
+      "held": false
+    },
+    {
+      "slug": "roscoe-highland",
+      "mascot": "Hornets",
+      "identitySource": "https://www.highland.esc14.net/live-feed/",
+      "watch": "https://www.highland.esc14.net/o/hisd/page/athletics",
+      "held": false
+    },
+    {
+      "slug": "rosebud-lott",
+      "mascot": "Cougars",
+      "identitySource": "https://www.rlisd.org/o/rlhs/article/1317738/",
+      "watch": "https://www.rlisd.org/o/rlhs/page/hs-football",
+      "held": false
+    },
+    {
+      "slug": "rosenberg-lamar-consolidated",
+      "mascot": "Mustangs",
+      "identitySource": "https://lamarchs.lcisd.org/",
+      "watch": "https://www.golchsmustangs.com/sport/football/boys/?tab=schedule",
+      "held": false
+    }
+  ]
+}

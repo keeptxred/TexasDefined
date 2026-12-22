@@ -1,0 +1,40 @@
+{
+  "status": "SOURCE_PREP_ONLY",
+  "records": [
+    {
+      "slug": "rosenberg-terry",
+      "mascot": "Rangers",
+      "identitySource": "https://terryhs.lcisd.org/",
+      "watch": "https://www.gothsrangers.com/sport/football/boys/",
+      "held": false
+    },
+    {
+      "slug": "rotan",
+      "mascot": "Yellowhammers",
+      "identitySource": "https://www.rotan.org/live-feed?page_no=2",
+      "watch": "https://www.rotan.org/page/schedules",
+      "held": false
+    },
+    {
+      "slug": "round-rock",
+      "mascot": "Dragons",
+      "identitySource": "https://redbud.roundrockisd.org/o/rrhs/page/about-us",
+      "watch": "https://www.roundrockdragons.com/sport/football/mens/?tab=schedule",
+      "held": false
+    },
+    {
+      "slug": "round-rock-cedar-ridge",
+      "mascot": "Raiders",
+      "identitySource": "https://forestcreek.roundrockisd.org/o/cedarridge/page/about-us",
+      "watch": "https://cedarridge.roundrockisd.org/athletics/",
+      "held": false
+    },
+    {
+      "slug": "round-rock-mcneil",
+      "mascot": "Mavericks",
+      "identitySource": "https://mcneil.roundrockisd.org/o/mcneil/page/about-us",
+      "watch": "https://www.mcneilmavericks.org/schedule/games/varsity",
+      "held": false
+    }
+  ]
+}
