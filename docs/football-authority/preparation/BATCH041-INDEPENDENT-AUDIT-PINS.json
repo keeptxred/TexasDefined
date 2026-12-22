@@ -1,0 +1,263 @@
+{
+  "sourceCommit": "705f855423eb0890972d140140c7e64b6a88c4e5",
+  "workerVersion": "d3de0071-c5e0-4885-abfa-488fd78cac2d",
+  "deployRun": 50925437735,
+  "deployAttempt": 1,
+  "ledgerId": 8742593467,
+  "evidenceRun": 50931082342,
+  "evidenceAttempt": 1,
+  "chromeJobId": 157223343287,
+  "artifactId": 17493698704,
+  "bytes": 96034340,
+  "sha256": "24f8968b04dfc7f8b20b4e64e078285161b3c859cf8f556c007a492b58cf6c12",
+  "sourceBlobs": {
+    "scripts/ci/football-b041-intake.mjs": "94d537caa11a8916820b8f1f3f38b8674cea7f58",
+    ".github/workflows/verify-football-b041-production.yml": "1a60887f2dcc5d980ba4125418e2c6d493932c92",
+    "scripts/ci/verify-football-b041-production.mjs": "d8faab55fe820b6a651ab7944dfa0709a3bc1753",
+    "scripts/ci/verify-football-b041-held-status-production.mjs": "56c6a04f07fe1944244940500b2323f0f725b088",
+    "docs/football-authority/official-source-watch.json": "347a36ba11959a0fe8915089d0a88aff30e5b816",
+    "docs/football-authority/REGISTRY.json": "f2fd995f87fdf8901eb3f9f1adc90770de5b7088",
+    "src/data/high-school-football/batch041-county-edges.ts": "cfbd52138e21b4e28a50d62ddc522d377d384979",
+    "src/data/high-school-football/google-index-eligibility.generated.json": "23b64dbdc2787f597a9a8bf3d0a15354f66081a7"
+  },
+  "expectedIdentity": {
+    "premont": {
+      "slug": "premont",
+      "mascot": "Cowboys",
+      "sourceUrl": "https://pchs.premontisd.net/",
+      "sourceLabel": "Official school or district mascot evidence",
+      "verifiedAt": "2026-12-17"
+    },
+    "price-carlisle": {
+      "slug": "price-carlisle",
+      "mascot": "Indians",
+      "sourceUrl": "https://www.carlisleisd.org/",
+      "sourceLabel": "Official school or district mascot evidence",
+      "verifiedAt": "2026-12-17"
+    },
+    "princeton": {
+      "slug": "princeton",
+      "mascot": "Panthers",
+      "sourceUrl": "https://www.princetonisd.net/departments/communications/branding",
+      "sourceLabel": "Princeton ISD branding",
+      "verifiedAt": "2026-09-19"
+    },
+    "progreso": {
+      "slug": "progreso",
+      "mascot": "Red Ants",
+      "sourceUrl": "https://phs.progresoedu.net/",
+      "sourceLabel": "Official school or district mascot evidence",
+      "verifiedAt": "2026-12-17"
+    },
+    "prosper": {
+      "slug": "prosper",
+      "mascot": "Eagles",
+      "sourceUrl": "https://www.prosper-isd.net/o/phs/live-feed?page_no=11",
+      "sourceLabel": "Prosper High School",
+      "verifiedAt": "2026-09-19"
+    },
+    "prosper-richland": {
+      "slug": "prosper-richland",
+      "mascot": "Raiders",
+      "sourceUrl": "https://www.prosper-isd.net/o/rhs/page/richland-hs-athletics",
+      "sourceLabel": "Official school or district mascot evidence",
+      "verifiedAt": "2026-12-17"
+    },
+    "prosper-rock-hill": {
+      "slug": "prosper-rock-hill",
+      "mascot": "Blue Hawks",
+      "sourceUrl": "https://www.prosper-isd.net/article/2435399",
+      "sourceLabel": "Prosper ISD Rock Hill homecoming history",
+      "verifiedAt": "2026-09-19"
+    },
+    "prosper-walnut-grove": {
+      "slug": "prosper-walnut-grove",
+      "mascot": "Wildcats",
+      "sourceUrl": "https://www.prosper-isd.net/o/wghs",
+      "sourceLabel": "Walnut Grove High School",
+      "verifiedAt": "2026-09-20"
+    },
+    "psja-memorial": {
+      "slug": "psja-memorial",
+      "mascot": "Wolverines",
+      "sourceUrl": "https://wolverines.psjaisd.us/about-us1",
+      "sourceLabel": "Official school or district mascot evidence",
+      "verifiedAt": "2026-12-17"
+    },
+    "psja-north": {
+      "slug": "psja-north",
+      "mascot": "Raiders",
+      "sourceUrl": "https://raiders.psjaisd.us/",
+      "sourceLabel": "Official school or district mascot evidence",
+      "verifiedAt": "2026-12-17"
+    },
+    "psja-southwest": {
+      "slug": "psja-southwest",
+      "mascot": "Javelinas",
+      "sourceUrl": "https://javelinas.psjaisd.us/about-us1",
+      "sourceLabel": "Official school or district mascot evidence",
+      "verifiedAt": "2026-12-17"
+    },
+    "quanah": {
+      "slug": "quanah",
+      "mascot": "Indians",
+      "sourceUrl": "https://meetings.boardbook.org/Documents/DownloadPDF/12961380?org=2244#page=1",
+      "sourceLabel": "Official school or district mascot evidence",
+      "verifiedAt": "2026-12-17"
+    },
+    "queen-city": {
+      "slug": "queen-city",
+      "mascot": "Bulldogs",
+      "sourceUrl": "https://www.qcisd.net/",
+      "sourceLabel": "Official school or district mascot evidence",
+      "verifiedAt": "2026-12-17"
+    },
+    "quinlan-boles": {
+      "slug": "quinlan-boles",
+      "mascot": "Hornets",
+      "sourceUrl": "https://www.bolesisd.com/athletics-home",
+      "sourceLabel": "Official school or district mascot evidence",
+      "verifiedAt": "2026-12-17"
+    },
+    "quinlan-ford": {
+      "slug": "quinlan-ford",
+      "mascot": "Panthers",
+      "sourceUrl": "https://www.quinlanisd.net/?Itemid=227",
+      "sourceLabel": "Official school or district mascot evidence",
+      "verifiedAt": "2026-12-17"
+    },
+    "quitman": {
+      "slug": "quitman",
+      "mascot": "Bulldogs",
+      "sourceUrl": "https://www.quitmanisd.net/",
+      "sourceLabel": "Official school or district mascot evidence",
+      "verifiedAt": "2026-12-17"
+    },
+    "rains": {
+      "slug": "rains",
+      "mascot": "Wildcats",
+      "sourceUrl": "https://www.rainsisd.org/live-feed/?page_no=3",
+      "sourceLabel": "Official school or district mascot evidence",
+      "verifiedAt": "2026-12-17"
+    },
+    "ralls": {
+      "slug": "ralls",
+      "mascot": "Jackrabbits",
+      "sourceUrl": "https://www.rallsisd.org/",
+      "sourceLabel": "Official school or district mascot evidence",
+      "verifiedAt": "2026-12-17"
+    },
+    "ranger": {
+      "slug": "ranger",
+      "mascot": "Bulldogs",
+      "sourceUrl": "https://rhs.ranger.esc14.net/en-US/athletics-a626f1e1",
+      "sourceLabel": "Official school or district mascot evidence",
+      "verifiedAt": "2026-12-17"
+    },
+    "rankin": {
+      "slug": "rankin",
+      "mascot": "Red Devils",
+      "sourceUrl": "https://www.rankinisd.net/o/rankin-isd/page/athletics",
+      "sourceLabel": "Official school or district mascot evidence",
+      "verifiedAt": "2026-12-17"
+    },
+    "raymondville": {
+      "slug": "raymondville",
+      "mascot": "Bearkats",
+      "sourceUrl": "https://rhs.raymondvilleisd.org/",
+      "sourceLabel": "Official school or district mascot evidence",
+      "verifiedAt": "2026-12-17"
+    },
+    "red-oak": {
+      "slug": "red-oak",
+      "mascot": "Hawk",
+      "colors": "Maroon and White",
+      "sourceUrl": "https://rohs.redoakisd.org/about-us",
+      "sourceLabel": "Red Oak High School",
+      "verifiedAt": "2026-09-20"
+    },
+    "redwater": {
+      "slug": "redwater",
+      "mascot": "Dragons",
+      "sourceUrl": "https://www.redwaterisd.org/sports-home",
+      "sourceLabel": "Official school or district mascot evidence",
+      "verifiedAt": "2026-12-17"
+    },
+    "refugio": {
+      "slug": "refugio",
+      "mascot": "Bobcats",
+      "sourceUrl": "https://www.refugioisd.net/",
+      "sourceLabel": "Official school or district mascot evidence",
+      "verifiedAt": "2026-12-17"
+    }
+  },
+  "expectedCounties": {
+    "premont": "/county/jim-wells",
+    "price-carlisle": "/county/rusk",
+    "princeton": "/county/collin",
+    "progreso": "/county/hidalgo",
+    "prosper": "/county/collin",
+    "prosper-richland": "/county/collin",
+    "prosper-rock-hill": "/county/collin",
+    "prosper-walnut-grove": "/county/collin",
+    "psja-memorial": "/county/hidalgo",
+    "psja-north": "/county/hidalgo",
+    "psja-southwest": "/county/hidalgo",
+    "quanah": "/county/hardeman",
+    "queen-city": "/county/cass",
+    "quinlan-boles": "/county/hunt",
+    "quinlan-ford": "/county/hunt",
+    "quitman": "/county/wood",
+    "rains": "/county/rains",
+    "ralls": "/county/crosby",
+    "ranger": "/county/eastland",
+    "rankin": "/county/upton",
+    "raymondville": "/county/willacy",
+    "red-oak": "/county/ellis",
+    "redwater": "/county/bowie",
+    "refugio": "/county/refugio"
+  },
+  "ordinaryOrder": [
+    "premont",
+    "price-carlisle",
+    "princeton",
+    "progreso",
+    "prosper",
+    "prosper-richland",
+    "prosper-rock-hill",
+    "prosper-walnut-grove",
+    "psja-memorial",
+    "psja-north",
+    "psja-southwest",
+    "quanah",
+    "queen-city",
+    "quinlan-boles",
+    "quinlan-ford",
+    "quitman",
+    "rains",
+    "ralls",
+    "ranger",
+    "rankin",
+    "raymondville",
+    "red-oak",
+    "redwater",
+    "refugio"
+  ],
+  "expectedEligible": [
+    "price-carlisle",
+    "prosper",
+    "prosper-richland",
+    "prosper-walnut-grove",
+    "psja-memorial",
+    "psja-north",
+    "quanah",
+    "queen-city",
+    "quitman",
+    "ralls",
+    "ranger",
+    "raymondville",
+    "red-oak",
+    "redwater",
+    "refugio"
+  ]
+}
