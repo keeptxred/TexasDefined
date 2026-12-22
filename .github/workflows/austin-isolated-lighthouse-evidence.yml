@@ -1,0 +1,103 @@
+name: Austin isolated route split Lighthouse evidence
+on:
+  push:
+    branches: ['ops-evidence/austin-matchup-lh-37634cb2']
+    paths: ['.github/workflows/austin-isolated-lighthouse-evidence.yml']
+permissions:
+  contents: read
+jobs:
+  lighthouse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --no-audit --no-fund
+      - name: Install audit tools
+        run: |
+          npm install --prefix /tmp/td-austin-lh --no-save --ignore-scripts --no-package-lock --no-audit --no-fund lighthouse@12.6.0 chrome-launcher@1.2.0
+          CHROME_BIN="$(command -v google-chrome || command -v chromium || command -v chromium-browser)"
+          test -n "$CHROME_BIN"
+          "$CHROME_BIN" --version
+          printf 'CHROME_BIN=%s\n' "$CHROME_BIN" >> "$GITHUB_ENV"
+      - name: Collect matched loopback-only reports
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = "37634cb2da5490785fa2e97843b1ec24fd2bd719"
+          test "$(git diff --name-only HEAD^ HEAD)" = ".github/workflows/austin-isolated-lighthouse-evidence.yml"
+          base=705f855423eb0890972d140140c7e64b6a88c4e5
+          git merge-base --is-ancestor "$base" HEAD
+          old=('src/data/high-school-football/football-matchups.ts' 'src/routes/texas-high-school-football-matchups.tsx' 'src/routes/texas-high-school-football-matchups_.$slug.tsx' 'src/routes/texas-high-school-football-playoff-brackets.tsx')
+          new=('src/data/high-school-football/football-matchup-metadata.ts' 'src/routes/texas-high-school-football-matchups.lazy.tsx' 'src/routes/texas-high-school-football-matchups_.$slug.lazy.tsx' 'src/routes/texas-high-school-football-playoff-brackets.lazy.tsx')
+          cat >/tmp/td-austin-lh/runner.mjs <<'RUNNER'
+          import assert from 'node:assert/strict';
+          import { readFileSync, writeFileSync, mkdirSync, copyFileSync } from 'node:fs';
+          import path from 'node:path';
+          import { spawn } from 'node:child_process';
+          import { setTimeout as delay } from 'node:timers/promises';
+          import lighthouse from '/tmp/td-austin-lh/node_modules/lighthouse/core/index.js';
+          import desktopConfig from '/tmp/td-austin-lh/node_modules/lighthouse/core/config/desktop-config.js';
+          import {launch} from '/tmp/td-austin-lh/node_modules/chrome-launcher/dist/index.js';
+          const origin='http://127.0.0.1:18841';
+          const routes=['/destination/mount-bonnell','/destination/congress-avenue-bridge-bats'];
+          const categories=['performance','accessibility','seo','best-practices'];
+          const arm=process.env.AUSTIN_LH_ARM;assert(['baseline','candidate'].includes(arm));
+          assert(process.env.GITHUB_ACTIONS==='true');
+          const config=JSON.parse(readFileSync('dist/server/wrangler.json','utf8'));
+          assert.equal(path.basename(config.main??''),'index.js');
+          delete config.ai;delete config.analytics_engine_datasets;
+          assert(!/"remote"\s*:\s*true/.test(JSON.stringify(config)),'remote binding refused');
+          config.main='.local-quality-worker.mjs';
+          config.assets={...config.assets,binding:'ASSETS'};
+          const wrapper=readFileSync('scripts/ci/local-audit-worker.mjs','utf8');
+          const outboundLine='const outboundFetch = globalThis.fetch.bind(globalThis);';
+          assert(wrapper.includes(outboundLine),'local wrapper changed; re-audit');
+          writeFileSync('dist/server/.local-quality-worker.mjs',wrapper.replace(outboundLine,'const outboundFetch = async () => { throw new Error("Austin diagnostic refuses external Worker fetch"); };'));
+          copyFileSync('scripts/ci/local-audit-worker-fetch.mjs','dist/server/.local-quality-worker-fetch.mjs');
+          writeFileSync('dist/server/.local-quality-wrangler.json',JSON.stringify(config));
+          const env={PATH:process.env.PATH,HOME:process.env.HOME,CI:'true',WRANGLER_SEND_METRICS:'false',NODE_ENV:'production'};
+          const worker=spawn('./node_modules/.bin/wrangler',['dev','--local','--config','dist/server/.local-quality-wrangler.json','--ip','127.0.0.1','--port','18841','--inspector-port','0','--log-level','warn'],{env,stdio:'ignore',detached:true});
+          try {
+            let ready=false;
+            for(let i=0;i<120 && worker.exitCode===null;i++){
+              try{const r=await fetch(origin+'/ads.txt',{signal:AbortSignal.timeout(1000)});if(r.status===200&&(await r.text()).includes('google.com')){ready=true;break;}}catch{}
+              await delay(500);
+            }
+            assert(ready,'Local Worker failed readiness');
+            mkdirSync('.artifacts/austin',{recursive:true});const rows=[];
+            for(const mode of ['mobile','desktop'])for(const route of routes)for(let trial=1;trial<=3;trial++){
+              const url=origin+route,r=await fetch(url,{redirect:'error',signal:AbortSignal.timeout(10000)});assert.equal(r.status,200);await r.arrayBuffer();
+              const chrome=await launch({chromePath:process.env.CHROME_BIN,chromeFlags:['--headless=new','--no-sandbox','--disable-background-networking','--proxy-server=http://127.0.0.1:1']});
+              try{
+                const {lhr}=await lighthouse(url,{port:chrome.port,logLevel:'error',onlyCategories:categories},mode==='desktop'?desktopConfig:undefined);
+                assert.equal(lhr.requestedUrl,url);assert.equal(lhr.finalDisplayedUrl,url);assert(!lhr.runtimeError);
+                const scores=Object.fromEntries(categories.map(k=>{const v=lhr.categories[k]?.score;assert(Number.isFinite(v)&&v>=0&&v<=1,k);return [k,v];}));
+                const row={arm,mode,route,trial,scores,lcp:lhr.audits['largest-contentful-paint']?.numericValue,tbt:lhr.audits['total-blocking-time']?.numericValue,cls:lhr.audits['cumulative-layout-shift']?.numericValue,lighthouseVersion:lhr.lighthouseVersion};assert([row.lcp,row.tbt,row.cls].every(Number.isFinite));rows.push(row);
+                writeFileSync('.artifacts/austin/'+arm+'-'+mode+'-'+route.split('/').at(-1)+'-'+trial+'.json',JSON.stringify(lhr));
+              }finally{await chrome.kill();}
+            }
+            assert.equal(rows.length,12);writeFileSync('.artifacts/austin/'+arm+'-summary.json',JSON.stringify({arm,base:'705f855423eb0890972d140140c7e64b6a88c4e5',candidate:'37634cb2da5490785fa2e97843b1ec24fd2bd719',rows},null,2));
+          } finally {try{process.kill(-worker.pid,'SIGKILL')}catch{}}
+          
+          RUNNER
+          node --check /tmp/td-austin-lh/runner.mjs
+          npm run build -- --sourcemap hidden
+          AUSTIN_LH_ARM=candidate node /tmp/td-austin-lh/runner.mjs
+          git restore --source="$base" -- "${old[@]}" src/routeTree.gen.ts
+          rm -- "${new[@]}"
+          rm -rf dist
+          npm run build -- --sourcemap hidden
+          AUSTIN_LH_ARM=baseline node /tmp/td-austin-lh/runner.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: austin-isolated-lighthouse-evidence
+          path: .artifacts/austin/*.json
+          include-hidden-files: true
+          if-no-files-found: ignore
+          retention-days: 7
