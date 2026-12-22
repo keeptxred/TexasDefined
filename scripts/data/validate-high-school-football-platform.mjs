@@ -1,4 +1,4 @@
-import {batch041PreAssignmentView,batch041LiveEvidenceScope} from '../ci/football-b041-intake.mjs';
+import {batch041PreAssignmentView,batch041LiveEvidenceScope,batch041PendingView,certifiedBatch041} from '../ci/football-b041-intake.mjs';
 import {certifiedBatch040} from '../ci/football-b040-intake.mjs';
 import {batch040PreAssignmentView} from '../ci/football-b040-intake.mjs';
 import {batch039PreAssignmentView,certifiedBatch039} from '../ci/football-b039-intake.mjs';
@@ -2800,7 +2800,7 @@ for (const cohort of ['first','second','third','fourth','fifth']) {
   if(batch009Certification.batch.number===38&&(batch009Certification.batch.state===B038_CERTIFIED_STATE?!certifiedBatch038(batch009Certification):batch038PreAssignmentView(batch009Certification)===batch009Certification))errors.push('Batch038 requires exact pending assignment or independently audited immutable 25-school completion');
   if(batch009Certification.batch.number===39&&batch039PreAssignmentView(batch009Certification)===batch009Certification)errors.push('Batch039 requires exact pending assignment or immutable approved 23-school graduation with two unresolved held statuses');
   if(batch009Certification.batch.number===40&&!certifiedBatch039(batch040PreAssignmentView(batch009Certification)))errors.push('Batch040 requires exact 25 reserved schools projected from the immutable independently audited Batch039 completion');
-  if(batch009Certification.batch.number===41&&(!batch041LiveEvidenceScope(batch009Certification)||!certifiedBatch040(batch041PreAssignmentView(batch009Certification))))errors.push('Batch041 requires exact 25 reserved slots, immutable B040 completion and no partial graduation');
+  if(batch009Certification.batch.number===41&&(!certifiedBatch041(batch009Certification)&&(!batch041LiveEvidenceScope(batch009Certification)||!certifiedBatch040(batch041PreAssignmentView(batch041PendingView(batch009Certification)))) ))errors.push('Batch041 requires exact pending intake or immutable owner-authorized 24-school completion with Priddy held');
   // Exact B041 pending intake is covered by its hash-locked B040 projection above. Unimplemented later cohorts remain blocked.
   if(batch009Certification.batch.number>41)errors.push('Later football intake requires independently audited immutable Batch041 completion before assignment');
   if(batch009Certification.batch.number===33){

@@ -9,6 +9,9 @@ const LAST=Object.freeze({"number":40,"slugs":["pettus","pflugerville","pflugerv
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 const blob=r=>{const s=JSON.stringify(r,null,2)+'\n';return createHash('sha1').update('blob '+Buffer.byteLength(s)+'\0').update(s).digest('hex')};
 export function batch041PreAssignmentView(reg){
+ return pendingPreAssignmentView(batch041PendingView(reg));
+}
+function pendingPreAssignmentView(reg){
  if(!same(reg?.batch,B041_ASSIGNMENT)||reg.schoolRecords?.length!==1292||reg.completedBatches?.length!==40||!same(reg.completedBatches.at(-1),LAST)||blob(reg)!==B041_PENDING_BLOB)return reg;
  const selected=reg.schoolRecords.filter(x=>x.batch===41);
  if(!same(selected.map(x=>x.slug),B041_ASSIGNMENT.slugs)||selected.some(x=>x.status!=='NOT_REVIEWED'||x.actualProductionVerified===true))return reg;
@@ -17,7 +20,31 @@ export function batch041PreAssignmentView(reg){
  return prior;
 }
 export function batch041LiveEvidenceScope(reg){
- if(reg?.batch?.number!==41)return false;
+ if(reg?.batch?.number!==41||certifiedBatch041(reg))return false;
  assert.notEqual(batch041PreAssignmentView(reg),reg,'Invalid exact Batch041 pending source assignment');
  return true;
 }
+
+export const B041_CERTIFIED_STATE='VERIFIED_BATCH_041_COMPLETE_WITH_ONE_RESERVED_HOLD';
+const APPROVAL=Object.freeze({questionMessageId:'Sentinel_d57ab32525448191a5799c4327eafd9c',responseMessageId:'Sentinel_2520b1390e1c8191be19a703c6782a84'});
+const READY=B041_ASSIGNMENT.slugs.filter(s=>!B041_HELD_SLUGS.includes(s));
+const CLAIMS=Object.freeze({"status":"VERIFIED","implementationEvidence":"Exact signed Chrome and independent original ZIP audit","actualProductionVerified":true,"manualAccessibilityAccepted":false,"schoolPhotoReuseRightsAccepted":false,"editorialHumanSignoff":false,"technicalBrowserRun":50931082342,"acceptanceEvidenceArtifact":17493698704,"productionWorkerVersion":"d3de0071-c5e0-4885-abfa-488fd78cac2d","verifiedDeploymentGitSha":"705f855423eb0890972d140140c7e64b6a88c4e5","verifiedGithubWorkerLedgerDeploymentId":8742593467});
+const PROOF=Object.freeze({"sourceCommit":"705f855423eb0890972d140140c7e64b6a88c4e5","deploymentRunId":50925437735,"deploymentRunAttempt":1,"ledgerId":8742593467,"worker":"d3de0071-c5e0-4885-abfa-488fd78cac2d","chromeRunId":50931082342,"chromeRunAttempt":1,"chromeJobId":157223343287,"artifactId":17493698704,"artifactBytes":96034340,"artifactSha256":"24f8968b04dfc7f8b20b4e64e078285161b3c859cf8f556c007a492b58cf6c12","schoolCount":24,"viewports":[1366,390,320],"schoolCasesPassed":72,"countyCasesPassed":24,"heldStatusCasesPassed":6,"supportCasesPassed":18,"independentPngDecodes":96,"googleSitemapEligible":15,"googlebotStagedBingOnly":9,"manifestGitBlob":"23b64dbdc2787f597a9a8bf3d0a15354f66081a7"});
+const COMPLETE=Object.freeze({...B041_ASSIGNMENT,state:B041_CERTIFIED_STATE,selectionRule:'Exactly 24 ordinary technical certifications from Batch041, with one reserved hold, authorized for this batch only',individuallyVerified:24,remainingAssigned:1,currentSchool:null,nextSchool:null,implementedOnBranch:24,remainingToImplement:1,remainingToVerify:1,notes:'Priddy remains reserved in Batch 041 and NOT_REVIEWED. No next batch assignment or Google indexing, accessibility, photo rights or human signoff claims.',heldNotReviewed:['priddy'],oneTimeApproval:APPROVAL,technicalAcceptance:PROOF});
+export function graduateBatch041(reg){
+ assert.match(APPROVAL.responseMessageId,/^Sentinel_[a-f0-9]+$/,'exact affirmative user response required');
+ assert.notEqual(APPROVAL.responseMessageId,APPROVAL.questionMessageId);
+ assert.notEqual(pendingPreAssignmentView(reg),reg,'exact pending input required');
+ return {...reg,counts:{...reg.counts,VERIFIED:1001,NOT_REVIEWED:291},batch:COMPLETE,schoolRecords:reg.schoolRecords.map(row=>row.batch===41&&READY.includes(row.slug)?{...row,...CLAIMS}:row),completedBatches:[...reg.completedBatches,COMPLETE]};
+}
+export function batch041PendingView(reg){
+ if(!same(reg?.batch,COMPLETE)||!same(reg?.completedBatches?.at(-1),COMPLETE))return reg;
+ try{
+  const pending={...reg,counts:{...reg.counts,VERIFIED:977,NOT_REVIEWED:315},batch:B041_ASSIGNMENT,schoolRecords:reg.schoolRecords.map(row=>{
+   if(row.batch!==41||!READY.includes(row.slug))return row;
+   const restored={...row};for(const k of Object.keys(CLAIMS))if(k!=='status')delete restored[k];restored.status='NOT_REVIEWED';return restored;
+  }),completedBatches:reg.completedBatches.slice(0,-1)};
+  return blob(pending)===B041_PENDING_BLOB&&same(graduateBatch041(pending),reg)?pending:reg;
+ }catch{return reg;}
+}
+export const certifiedBatch041=reg=>batch041PendingView(reg)!==reg;
