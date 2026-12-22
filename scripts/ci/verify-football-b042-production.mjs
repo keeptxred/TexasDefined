@@ -39,7 +39,7 @@ preflight('registry and source boundary',()=>{
  assert.equal(batch042LiveEvidenceScope(reg),true,'strict active Batch042 required');
  assert.equal(report.batch,42);
  assert.equal(new Set(report.schoolSlugs).size,25);
- assert.equal(reg.schoolRecords.filter(s=>s.status==='VERIFIED').length,952);
+ assert.equal(reg.schoolRecords.filter(s=>s.status==='VERIFIED').length,1001);
  assert.ok(getBatch042FootballEditorial('mesquite-ptaa')===undefined);
  assert.ok(readFileSync('src/data/high-school-football/football-program-profile.server.ts','utf8').includes('getBatch042FootballEditorial(canonicalSlug)'));
 });
