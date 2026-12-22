@@ -1,0 +1,40 @@
+{
+  "status": "SOURCE_PREP_ONLY",
+  "records": [
+    {
+      "slug": "round-rock-stony-pt",
+      "mascot": "Tigers",
+      "identitySource": "https://cedarvalley.roundrockisd.org/o/stonypoint/page/about-us",
+      "watch": "https://stonypoint.roundrockisd.org/athletics/",
+      "held": false
+    },
+    {
+      "slug": "round-rock-westwood",
+      "mascot": "Warriors",
+      "identitySource": "https://westwood.roundrockisd.org/o/westwood/page/about-us",
+      "watch": "https://www.westwoodwarriorsfb.com/schedule",
+      "held": false
+    },
+    {
+      "slug": "royal",
+      "mascot": "Falcons",
+      "identitySource": "https://www.royal-isd.net/page/falcon-athletics",
+      "watch": "https://www.royal-isd.net/o/high-school/live-feed/",
+      "held": false
+    },
+    {
+      "slug": "royse-city",
+      "mascot": "Bulldogs",
+      "identitySource": "https://www.rcisd.org/o/rchs/article/1264566",
+      "watch": "https://www.rcisd.org/documents/district/departments/athletics/rchs-football/25712428",
+      "held": false
+    },
+    {
+      "slug": "rule",
+      "mascot": "Bobcats",
+      "identitySource": "https://www.rule.esc14.net/pages/uploaded_files/school%20calendar%202024%20-%202024_25%20calendar.pdf#page=1",
+      "watch": "https://www.rule.esc14.net/vnews/display.v/ART/6692b6c6f1886",
+      "held": false
+    }
+  ]
+}

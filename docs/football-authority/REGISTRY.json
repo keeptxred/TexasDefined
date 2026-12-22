@@ -15,75 +15,48 @@
     "NOT_REVIEWED": 266
   },
   "batch": {
-    "number": 42,
+    "number": 43,
     "slugs": [
-      "rice",
-      "richardson",
-      "richardson-berkner",
-      "richardson-lake-highlands",
-      "richardson-pearce",
-      "richland-springs",
-      "richmond-foster",
-      "richmond-george-ranch",
-      "richmond-randle",
-      "richmond-tomas",
-      "riesel",
-      "rio-grande-city",
-      "rio-grande-city-grulla",
-      "rio-hondo",
-      "rio-vista",
-      "rising-star",
-      "river-oaks-castleberry",
-      "riviera-kaufer",
-      "robert-lee",
-      "robinson",
-      "robstown",
-      "roby",
-      "rochelle",
-      "rockdale",
-      "rockport-fulton"
+      "rocksprings",
+      "rockwall",
+      "rockwall-heath",
+      "rogers",
+      "roma",
+      "ropes",
+      "roscoe-collegiate",
+      "roscoe-highland",
+      "rosebud-lott",
+      "rosenberg-lamar-consolidated",
+      "rosenberg-terry",
+      "rotan",
+      "round-rock",
+      "round-rock-cedar-ridge",
+      "round-rock-mcneil",
+      "round-rock-stony-pt",
+      "round-rock-westwood",
+      "royal",
+      "royse-city",
+      "rule",
+      "runge",
+      "rusk",
+      "sabinal",
+      "sabine-pass",
+      "sadler-s-and-s-consolidated"
     ],
-    "state": "VERIFIED_BATCH_042_COMPLETE",
+    "state": "ASSIGNED_BATCH_043",
     "dateAssigned": "2026-12-22",
-    "selectionRule": "First 25 unreserved NOT_REVIEWED schools from exact certified Batch041",
-    "individuallyVerified": 25,
-    "remainingAssigned": 0,
-    "assignmentBranch": "draft/football-b042-intake-20261222",
+    "selectionRule": "First 25 unreserved NOT_REVIEWED schools from exact certified Batch042",
+    "individuallyVerified": 0,
+    "remainingAssigned": 25,
+    "assignmentBranch": "ops/football-b043-protected-intake-20261222",
     "maxSchoolsPerBatch": 25,
     "currentSchool": null,
-    "nextSchool": null,
+    "nextSchool": "rocksprings",
     "implementedOnBranch": 25,
     "remainingToImplement": 0,
-    "remainingToVerify": 0,
-    "notes": "Protected technical certification of exactly 25 schools after independent original signed Chrome ZIP audit. Preserve four earlier NOT_REVIEWED holds; no Google indexing, manual accessibility, school photo rights, editorial human signoff, or next batch assignment claimed. Source-watch enrollment is source-code evidence.",
-    "noNextBatchAssigned": true,
-    "technicalAcceptance": {
-      "sourceCommit": "4de3f959931ae8928ff1d7629d2a5b28f000d8d3",
-      "deploymentRunId": 50987282875,
-      "deploymentRunAttempt": 1,
-      "ledgerId": 8749732429,
-      "worker": "4c8c53e3-c824-4a7f-8e3e-a3a2daabdf51",
-      "chromeRunId": 50990692837,
-      "chromeRunAttempt": 2,
-      "chromeJobId": 157667441065,
-      "artifactId": 17550540864,
-      "artifactBytes": 71366550,
-      "artifactSha256": "5631e5d37662396ff87ab1676ec6cc0f751cce3faa54513ad2728e8109c6476c",
-      "schoolCount": 25,
-      "viewports": [
-        1366,
-        390,
-        320
-      ],
-      "schoolCasesPassed": 75,
-      "countyCasesPassed": 25,
-      "independentPngDecodes": 75,
-      "googleSitemapEligible": 12,
-      "googlebotStagedBingOnly": 13,
-      "manifestGitBlob": "23b64dbdc2787f597a9a8bf3d0a15354f66081a7",
-      "officialSourceWatchGitBlob": "1bb44e2df9283bedfc9de78fb91fe60ff03e0fa5",
-      "officialSourceWatchWorkflowGitBlob": "31cd7622f8461baebeba08f23a18dc54cca81aa3"
-    }
+    "remainingToVerify": 25,
+    "notes": "All 25 remain NOT_REVIEWED until exact signed current deployment and independent browser evidence. Previously reserved schools remain unchanged.",
+    "noNextBatchAssigned": true
   },
   "statusValues": [
     "NOT_REVIEWED",
@@ -31408,7 +31381,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/1AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/rocksprings",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 43
     },
     {
       "id": "uil:rockwall",
@@ -31422,7 +31395,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/6ABBFB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/rockwall",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 43
     },
     {
       "id": "uil:rockwall-heath",
@@ -31436,7 +31409,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/6ABBFB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/rockwall-heath",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 43
     },
     {
       "id": "uil:rogers",
@@ -31450,7 +31423,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/3AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/rogers",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 43
     },
     {
       "id": "uil:roma",
@@ -31464,7 +31437,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/5AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/roma",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 43
     },
     {
       "id": "uil:ropes",
@@ -31478,7 +31451,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/2AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/ropes",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 43
     },
     {
       "id": "uil:roscoe-collegiate",
@@ -31492,7 +31465,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/2AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/roscoe-collegiate",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 43
     },
     {
       "id": "uil:roscoe-highland",
@@ -31506,7 +31479,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/1AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/roscoe-highland",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 43
     },
     {
       "id": "uil:rosebud-lott",
@@ -31520,7 +31493,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/2AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/rosebud-lott",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 43
     },
     {
       "id": "uil:rosenberg-lamar-consolidated",
@@ -31534,7 +31507,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/5AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/rosenberg-lamar-consolidated",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 43
     },
     {
       "id": "uil:rosenberg-terry",
@@ -31548,7 +31521,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/5AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/rosenberg-terry",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 43
     },
     {
       "id": "uil:rotan",
@@ -31562,7 +31535,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/1AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/rotan",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 43
     },
     {
       "id": "uil:round-rock",
@@ -31576,7 +31549,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/6ABBFB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/round-rock",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 43
     },
     {
       "id": "uil:round-rock-cedar-ridge",
@@ -31590,7 +31563,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/6ABBFB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/round-rock-cedar-ridge",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 43
     },
     {
       "id": "uil:round-rock-mcneil",
@@ -31604,7 +31577,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/6ABBFB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/round-rock-mcneil",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 43
     },
     {
       "id": "uil:round-rock-stony-pt",
@@ -31618,7 +31591,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/6ABBFB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/round-rock-stony-pt",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 43
     },
     {
       "id": "uil:round-rock-westwood",
@@ -31632,7 +31605,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/6ABBFB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/round-rock-westwood",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 43
     },
     {
       "id": "uil:royal",
@@ -31646,7 +31619,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/4AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/royal",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 43
     },
     {
       "id": "uil:royse-city",
@@ -31660,7 +31633,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/6ABBFB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/royse-city",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 43
     },
     {
       "id": "uil:rule",
@@ -31674,7 +31647,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/1AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/rule",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 43
     },
     {
       "id": "uil:runge",
@@ -31688,7 +31661,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/1AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/runge",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 43
     },
     {
       "id": "uil:rusk",
@@ -31702,7 +31675,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/4AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/rusk",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 43
     },
     {
       "id": "uil:sabinal",
@@ -31716,7 +31689,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/2AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/sabinal",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 43
     },
     {
       "id": "uil:sabine-pass",
@@ -31730,7 +31703,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/2AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/sabine-pass",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 43
     },
     {
       "id": "uil:sadler-s-and-s-consolidated",
@@ -31744,7 +31717,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/3AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/sadler-s-and-s-consolidated",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 43
     },
     {
       "id": "uil:saginaw",

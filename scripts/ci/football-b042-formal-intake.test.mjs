@@ -1,9 +1,10 @@
+import {batch043PreAssignmentView} from './football-b043-intake.mjs';
 import {batch041PreAssignmentView} from './football-b041-intake.mjs';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import test from 'node:test';
 import {assignBatch042,batch042PreAssignmentView,batch042LiveEvidenceScope,B042_ROWS,graduateBatch042,batch042PendingView,certifiedBatch042} from './football-b042-intake.mjs';
-const raw=JSON.parse(readFileSync(new URL('../../docs/football-authority/REGISTRY.json',import.meta.url)));
+const raw=batch043PreAssignmentView(JSON.parse(readFileSync(new URL('../../docs/football-authority/REGISTRY.json',import.meta.url))));
 const base=batch042PreAssignmentView(raw);
 test('formal projector changes exactly 25 batch reservations and reverses byte-order-sensitive object',()=>{
  const next=assignBatch042(base);
