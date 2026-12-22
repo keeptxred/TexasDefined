@@ -122,3 +122,20 @@ test('Bryan district dated substantive edit has explicit paragraph links; histor
   assert.match(route,/Boolean\(destination\.bodyReferences\)/);
   assert.match(route,/dateTime=\{destination\.updatedAt\}/);
 });
+
+test('Bryan text-first related cards preserve links and do not advertise failed thumbnail bytes', () => {
+  const body=read('src/data/related-destination-hero.ts').split('export function omitBryanRelatedThumbnail')[1].replace('owner: string, src: string): boolean','owner, src)');
+  const omit=Function('return function omitBryanRelatedThumbnail'+body)();
+  const owner='downtown-bryan-historic-district';
+  const commons='https://commons.wikimedia.org/wiki/Special:Redirect/file/';
+  for (const filename of ['Brazos valley museum of natural history.jpg','Port_Isabel_Texas_Lighthouse.jpg']) {
+    const remote=commons+encodeURIComponent(filename)+'?width=1600';
+    assert.equal(omit(owner,remote),true);
+    assert.equal(omit(owner,'/media/remote?'+new URLSearchParams({url:remote})),true);
+    assert.equal(omit('another-destination',remote),false);
+  }
+  assert.equal(omit(owner,commons+'Downtown%20Bryan.JPG'),false);
+  assert.equal(omit(owner,commons.replace('wikimedia.org','example.org')+'Port_Isabel_Texas_Lighthouse.jpg'),false);
+  assert.match(read('src/components/editorial/DestinationRelationships.tsx'),/omitPhoto=\{omitBryanRelatedThumbnail\(destination.slug, item.hero.src\)\}/);
+  assert.match(read('src/routes/destination.$slug.tsx'),/omitBryanRelatedThumbnail\(destination.slug, item.hero.src\) \? null/);
+});
