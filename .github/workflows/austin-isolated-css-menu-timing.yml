@@ -1,0 +1,139 @@
+name: Austin mobile menu and timing evidence
+on:
+  push:
+    branches: ['ops-evidence/austin-cdp-menu-timing-37634cb2']
+    paths: ['.github/workflows/austin-isolated-css-menu-timing.yml']
+permissions:
+  contents: read
+jobs:
+  lighthouse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --no-audit --no-fund
+      - name: Install audit tools
+        run: |
+          npm install --prefix /tmp/td-austin-lh --no-save --ignore-scripts --no-package-lock --no-audit --no-fund playwright-core@1.58.2
+          CHROME_BIN="$(command -v google-chrome || command -v chromium || command -v chromium-browser)"
+          test -n "$CHROME_BIN"
+          "$CHROME_BIN" --version
+          printf 'CHROME_BIN=%s\n' "$CHROME_BIN" >> "$GITHUB_ENV"
+      - name: Collect matched loopback-only reports
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = "bf1c96c3818feee27eef00ea1c569e66a9ecbe70"
+          candidate=37634cb2da5490785fa2e97843b1ec24fd2bd719
+          git merge-base --is-ancestor "$candidate" HEAD
+          test "$(git diff --name-only HEAD^ HEAD)" = ".github/workflows/austin-isolated-css-menu-timing.yml"
+          cat >/tmp/td-austin-lh/runner.mjs <<'RUNNER'
+          import assert from 'node:assert/strict';
+          import { readFileSync, writeFileSync, mkdirSync, copyFileSync } from 'node:fs';
+          import path from 'node:path';
+          import { spawn } from 'node:child_process';
+          import { setTimeout as delay } from 'node:timers/promises';
+          const routes=['/destination/mount-bonnell','/destination/congress-avenue-bridge-bats'];
+          assert(process.env.GITHUB_ACTIONS==='true');
+          const config=JSON.parse(readFileSync('dist/server/wrangler.json','utf8'));
+          assert.equal(path.basename(config.main??''),'index.js');
+          delete config.ai;delete config.analytics_engine_datasets;
+          assert(!/"remote"\s*:\s*true/.test(JSON.stringify(config)),'remote binding refused');
+          config.main='.local-quality-worker.mjs';
+          config.assets={...config.assets,binding:'ASSETS'};
+          const wrapper=readFileSync('scripts/ci/local-audit-worker.mjs','utf8');
+          const outboundLine='const outboundFetch = globalThis.fetch.bind(globalThis);';
+          assert(wrapper.includes(outboundLine),'local wrapper changed; re-audit');
+          writeFileSync('dist/server/.local-quality-worker.mjs',wrapper.replace(outboundLine,'const outboundFetch = async () => { throw new Error("Austin diagnostic refuses external Worker fetch"); };'));
+          copyFileSync('scripts/ci/local-audit-worker-fetch.mjs','dist/server/.local-quality-worker-fetch.mjs');
+          writeFileSync('dist/server/.local-quality-wrangler.json',JSON.stringify(config));
+          const env={PATH:process.env.PATH,HOME:process.env.HOME,CI:'true',WRANGLER_SEND_METRICS:'false',NODE_ENV:'production'};
+          import {chromium} from '/tmp/td-austin-lh/node_modules/playwright-core/index.mjs';
+          mkdirSync('.artifacts/austin',{recursive:true});
+          let row=0;
+          for(const width of [320,390]) for(const route of routes){
+           const port=18841+row++, origin='http://127.0.0.1:'+port, url=origin+route;
+           const worker=spawn('./node_modules/.bin/wrangler',['dev','--local','--config','dist/server/.local-quality-wrangler.json','--ip','127.0.0.1','--port',String(port),'--inspector-port','0','--log-level','warn'],{env,stdio:'inherit',detached:true});
+           let browser;
+           try{
+             let ready=false; for(let i=0;i<80&&worker.exitCode===null;i++){try{const r=await fetch(origin+'/ads.txt',{signal:AbortSignal.timeout(1000)});if(r.status===200){await r.arrayBuffer();ready=true;break;}}catch{} await delay(500);}
+             assert(ready);
+             browser=await chromium.launch({executablePath:process.env.CHROME_BIN,args:['--no-sandbox','--disable-background-networking','--proxy-server=http://127.0.0.1:1']});
+             const context=await browser.newContext({viewport:{width,height:width===1440?900:844},reducedMotion:'reduce'});
+             await context.route('**/*',r=>r.request().url().startsWith(origin+'/')?r.continue():r.abort());
+             await context.addInitScript(()=>{window._lcp=[];new PerformanceObserver(list=>{for(const e of list.getEntries())window._lcp.push({startTime:e.startTime,renderTime:e.renderTime,url:e.url,tag:e.element?.tagName});}).observe({type:'largest-contentful-paint',buffered:true});});
+                async function verifyMenu(page){
+               const menu=page.locator('button[aria-controls="mobile-main-menu"]'), panel=page.locator('#mobile-main-menu');
+               assert.equal(await menu.count(),1);
+               assert.equal(await panel.count(),1);
+               assert(await menu.isVisible()); assert(await menu.isEnabled());
+               assert.equal(await menu.getAttribute('aria-expanded'),'false');assert(!(await panel.isVisible()));
+               await menu.focus();await page.keyboard.press('Enter');
+               await panel.waitFor({state:'visible',timeout:2000}); assert.equal(await menu.getAttribute('aria-expanded'),'true');
+               const menuTokens=await panel.evaluate(x=>[...new Set([x,...x.querySelectorAll('[class]')].flatMap(e=>Array.from(e.classList)))].sort());
+               await page.keyboard.press('Escape');
+               await panel.waitFor({state:'hidden',timeout:2000}); assert.equal(await menu.getAttribute('aria-expanded'),'false');
+               return menuTokens;
+             }
+             function verifyTiming(t){
+               assert(t.nav.responseStart>0 && t.nav.responseEnd>=t.nav.responseStart);
+               assert(t.hero.startTime>0 && t.hero.responseEnd>=t.hero.startTime && t.lcp.startTime>=t.hero.responseEnd-8);
+               assert(t.css.length && t.css.every(x=>x.responseEnd>0));
+             }
+             const timingFixture={nav:{responseStart:5,responseEnd:9},hero:{startTime:12,responseEnd:35},lcp:{startTime:40},css:[{responseEnd:20}]};verifyTiming(timingFixture);
+             assert.throws(()=>verifyTiming({...timingFixture,hero:{startTime:12,responseEnd:0}}));
+             const control=await context.newPage();
+             await control.setContent('<div onkeydown="if(event.key===\'Escape\'){menub.setAttribute(\'aria-expanded\',\'false\');document.getElementById(\'mobile-main-menu\').hidden=true}"><button id="menub" aria-controls="mobile-main-menu" aria-expanded="false" onclick="this.setAttribute(\'aria-expanded\',\'true\');document.getElementById(\'mobile-main-menu\').hidden=false">Menu</button><nav id="mobile-main-menu" hidden class="fixture">Links</nav></div>');
+             assert.deepEqual(await verifyMenu(control),['fixture']);
+             await control.locator('button').evaluate(e=>{e.onclick=null;e.disabled=true;});
+             await assert.rejects(()=>verifyMenu(control));
+             await control.close();
+          const p=await context.newPage(),d=await context.newCDPSession(p),sheets={};
+             d.on('CSS.styleSheetAdded',({header})=>{sheets[header.styleSheetId]=header});
+             await d.send('DOM.enable');await d.send('CSS.enable');await d.send('CSS.startRuleUsageTracking');
+             assert.equal((await p.goto(url,{waitUntil:'load'})).status(),200);
+             await p.locator('h1').waitFor();await p.waitForFunction(()=>window._lcp.length>0);
+             const paint=await p.evaluate(()=>({lcp:window._lcp,resources:performance.getEntriesByType('resource').filter(x=>/\.css($|\?)/.test(x.name)).map(x=>({url:x.name,responseEnd:x.responseEnd,transferSize:x.transferSize}))}));
+             const initial=(await d.send('CSS.takeCoverageDelta')).coverage;
+             for(let i=0;i<4;i++)await p.keyboard.press('Tab');
+             const focused=await p.evaluate(()=>document.activeElement?.outerHTML.slice(0,250));
+             const menu=p.locator('button[aria-controls="mobile-main-menu"]');
+             await menu.waitFor({state:'visible',timeout:5000});
+             await p.waitForFunction(()=>!document.querySelector('button[aria-controls="mobile-main-menu"]')?.disabled);
+             const menuTokens=await verifyMenu(p),toggled=true;
+             const timing=await p.evaluate(()=>{
+               const lcp=window._lcp.at(-1);const m=x=>{if(!x)throw Error('Missing resource timing');return {name:x.name,startTime:x.startTime,responseStart:x.responseStart,responseEnd:x.responseEnd};};
+               return {nav:m(performance.getEntriesByType('navigation')[0]),hero:m(performance.getEntriesByName(lcp.url).at(-1)),css:performance.getEntriesByType('resource').filter(x=>/\.css($|\?)/.test(x.name)).map(m),lcp};
+             });
+             verifyTiming(timing);
+             await p.evaluate(async()=>{for(const d of document.querySelectorAll('details'))d.open=true;for(let y=0;y<document.documentElement.scrollHeight;y+=600){window.scrollTo(0,y);await new Promise(requestAnimationFrame);}window.scrollTo(0,0);});
+             const interaction=(await d.send('CSS.stopRuleUsageTracking')).ruleUsage;
+             const css=[];
+             for(const [styleSheetId,h] of Object.entries(sheets).filter(([,h])=>h.sourceURL.startsWith(origin+'/')&&/\.css($|\?)/.test(h.sourceURL))){
+               const {text}=await d.send('CSS.getStyleSheetText',{styleSheetId});
+               const ranges=rows=>rows.filter(r=>r.styleSheetId===styleSheetId&&r.used).map(r=>[r.startOffset,r.endOffset]);
+               css.push({sourceURL:h.sourceURL,length:text.length,utf8Bytes:Buffer.byteLength(text),initial:ranges(initial),interaction:ranges(interaction)});
+               writeFileSync('.artifacts/austin/'+path.basename(new URL(h.sourceURL).pathname),text);
+             }
+             assert(css.length>0,'No local CSS sheets');
+             writeFileSync('.artifacts/austin/'+width+'-'+route.split('/').at(-1)+'.json',JSON.stringify({width,route,paint,focused,toggled,menuTokens,timing,css},null,2));
+           }finally{if(browser)await browser.close();try{process.kill(-worker.pid,'SIGKILL')}catch(e){if(e.code!=='ESRCH')throw e;}}
+          }
+          assert.equal(row,4);
+          RUNNER
+          node --check /tmp/td-austin-lh/runner.mjs
+          npm run build -- --sourcemap hidden
+          node /tmp/td-austin-lh/runner.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: austin-isolated-css-menu-timing
+          path: .artifacts/austin/
+          include-hidden-files: true
+          if-no-files-found: ignore
+          retention-days: 7
