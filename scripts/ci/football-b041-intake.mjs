@@ -9,6 +9,9 @@ const LAST=Object.freeze({"number":40,"slugs":["pettus","pflugerville","pflugerv
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 const blob=r=>{const s=JSON.stringify(r,null,2)+'\n';return createHash('sha1').update('blob '+Buffer.byteLength(s)+'\0').update(s).digest('hex')};
 export function batch041PreAssignmentView(reg){
+ return pendingPreAssignmentView(batch041PendingView(reg));
+}
+function pendingPreAssignmentView(reg){
  if(!same(reg?.batch,B041_ASSIGNMENT)||reg.schoolRecords?.length!==1292||reg.completedBatches?.length!==40||!same(reg.completedBatches.at(-1),LAST)||blob(reg)!==B041_PENDING_BLOB)return reg;
  const selected=reg.schoolRecords.filter(x=>x.batch===41);
  if(!same(selected.map(x=>x.slug),B041_ASSIGNMENT.slugs)||selected.some(x=>x.status!=='NOT_REVIEWED'||x.actualProductionVerified===true))return reg;
@@ -31,7 +34,7 @@ const COMPLETE=Object.freeze({...B041_ASSIGNMENT,state:B041_CERTIFIED_STATE,sele
 export function graduateBatch041(reg){
  assert.match(APPROVAL.responseMessageId,/^Sentinel_[a-f0-9]+$/,'exact affirmative user response required');
  assert.notEqual(APPROVAL.responseMessageId,APPROVAL.questionMessageId);
- assert.notEqual(batch041PreAssignmentView(reg),reg,'exact pending input required');
+ assert.notEqual(pendingPreAssignmentView(reg),reg,'exact pending input required');
  return {...reg,counts:{...reg.counts,VERIFIED:1001,NOT_REVIEWED:291},batch:COMPLETE,schoolRecords:reg.schoolRecords.map(row=>row.batch===41&&READY.includes(row.slug)?{...row,...CLAIMS}:row),completedBatches:[...reg.completedBatches,COMPLETE]};
 }
 export function batch041PendingView(reg){

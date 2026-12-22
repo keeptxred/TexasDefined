@@ -1,4 +1,4 @@
-import {batch041PreAssignmentView,batch041LiveEvidenceScope} from './football-b041-intake.mjs';
+import {batch041PreAssignmentView,batch041LiveEvidenceScope,batch041PendingView} from './football-b041-intake.mjs';
 import {certifiedBatch040} from './football-b040-intake.mjs';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
@@ -15,7 +15,7 @@ const groups=[BATCH041_AUTHORITY_FIRST_FIVE, BATCH041_AUTHORITY_SECOND_FIVE, BAT
 const actual=Object.values(Object.assign({},...groups));
 const active=JSON.parse(fs.readFileSync(new URL('../../docs/football-authority/REGISTRY.json',import.meta.url),'utf8'));
 const reg=batch041PreAssignmentView(active);
-assert.ok(batch041LiveEvidenceScope(active));assert.ok(certifiedBatch040(reg));
+assert.ok(batch041LiveEvidenceScope(batch041PendingView(active)));assert.ok(certifiedBatch040(reg));
 test('B041 exact 25 prior-unreviewed canonicals and physical campus county evidence',()=>{
  assert.equal(roster.length,25);
  assert.equal(new Set(roster.map(r=>r.slug)).size,25);
