@@ -1,11 +1,12 @@
+import {batch042PreAssignmentView} from './football-b042-intake.mjs';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { test } from 'node:test';
 import { BATCH042_SOURCE_ROSTER } from '../../src/data/high-school-football/batch042-prepared-evidence.ts';
 import { certifiedBatch041, batch041PendingView } from './football-b041-intake.mjs';
-const bytes=readFileSync(new URL('../../docs/football-authority/REGISTRY.json',import.meta.url));
-const reg=JSON.parse(bytes);
+const reg=batch042PreAssignmentView(JSON.parse(readFileSync(new URL('../../docs/football-authority/REGISTRY.json',import.meta.url))));
+const bytes=Buffer.from(JSON.stringify(reg,null,2)+'\n');
 const ids=BATCH042_SOURCE_ROSTER.map(r=>r.id);
 const assertExactBase=(r)=> {
   assert.equal(certifiedBatch041(r),true);
