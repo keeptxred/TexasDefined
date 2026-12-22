@@ -1,3 +1,4 @@
+import {batch043PreAssignmentView} from './football-b043-intake.mjs';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 
@@ -22,7 +23,7 @@ export function assignBatch042(reg){
  assert.deepEqual(reg.schoolRecords.filter(r=>r.batch===null&&r.status==='NOT_REVIEWED').slice(0,25).map(r=>[r.id,r.slug,r.url]),B042_ROWS);
  return {...reg,batch:B042_ASSIGNMENT,schoolRecords:reg.schoolRecords.map(r=>ids.has(r.id)?{...r,batch:42}:r)};
 }
-export function batch042PreAssignmentView(reg){return pendingPreAssignmentView(batch042PendingView(reg));}
+export function batch042PreAssignmentView(reg){return pendingPreAssignmentView(batch042PendingView(batch043PreAssignmentView(reg)));}
 function pendingPreAssignmentView(reg){
  if(!same(reg?.batch,B042_ASSIGNMENT)||!Array.isArray(reg?.schoolRecords)||reg.completedBatches?.length!==41)return reg;
  const assigned=reg.schoolRecords.filter(r=>r.batch===42);

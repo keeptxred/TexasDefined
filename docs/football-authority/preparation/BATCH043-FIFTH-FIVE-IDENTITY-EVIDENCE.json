@@ -1,0 +1,40 @@
+{
+  "status": "SOURCE_PREP_ONLY",
+  "records": [
+    {
+      "slug": "runge",
+      "mascot": "Yellowjackets",
+      "identitySource": "https://www.rungeisd.org/vimages/shared/vnews/stories/4db86d7173ff3/2021-2022%20Athletic%20Handbook%20%20%20BA%2007.26.2021.pdf#page=1",
+      "watch": "https://www.rungeisd.org/vnews/display.v/SEC/Athletics%20Department%7CFootball",
+      "held": false
+    },
+    {
+      "slug": "rusk",
+      "mascot": "Eagles",
+      "identitySource": "https://rhs.ruskisd.net/about-us-2",
+      "watch": "https://www.ruskathletics.com/sport/football/boys/?tab=schedule",
+      "held": false
+    },
+    {
+      "slug": "sabinal",
+      "mascot": "Yellowjackets",
+      "identitySource": "https://www.sabinalisd.net/athletics",
+      "watch": "https://www.sabinalisd.net/athletics",
+      "held": false
+    },
+    {
+      "slug": "sabine-pass",
+      "mascot": "Sharks",
+      "identitySource": "https://www.sabinepass.net/",
+      "watch": "https://www.sabinepass.net/live-feed",
+      "held": false
+    },
+    {
+      "slug": "sadler-s-and-s-consolidated",
+      "mascot": "Rams",
+      "identitySource": "https://www.sscisd.net/high-school",
+      "watch": "https://www.sscisd.net/66988",
+      "held": false
+    }
+  ]
+}

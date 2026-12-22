@@ -470,7 +470,32 @@
       "robycisd.org",
       "www.rochelleisd.net",
       "hs.rockdaleisd.net",
-      "www.rfisd.us"
+      "www.rfisd.us",
+      "rockspringsisd.net",
+      "fan.hudl.com",
+      "rockwallathletics.rankone.com",
+      "rogersisd.org",
+      "rhs.romaisd.com",
+      "www.ropesisd.us",
+      "www.roscoe.esc14.net",
+      "www.highland.esc14.net",
+      "www.rlisd.org",
+      "www.golchsmustangs.com",
+      "www.gothsrangers.com",
+      "www.rotan.org",
+      "www.roundrockdragons.com",
+      "cedarridge.roundrockisd.org",
+      "www.mcneilmavericks.org",
+      "stonypoint.roundrockisd.org",
+      "www.westwoodwarriorsfb.com",
+      "www.royal-isd.net",
+      "www.rcisd.org",
+      "www.rule.esc14.net",
+      "www.rungeisd.org",
+      "www.ruskathletics.com",
+      "www.sabinalisd.net",
+      "www.sabinepass.net",
+      "www.sscisd.net"
     ],
     "sourceCountCap": 1500,
     "perSourceTimeoutMs": 12000,
@@ -3877,6 +3902,181 @@
     {
       "slug": "rockport-fulton",
       "url": "https://www.rfisd.us/apps/pages/index.jsp?pREC_ID=2572097&type=d&uREC_ID=2189382",
+      "reviewAfter": "2027-03-22",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "rocksprings",
+      "url": "https://rockspringsisd.net/calendarsschedules",
+      "reviewAfter": "2027-03-22",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "rockwall",
+      "url": "https://fan.hudl.com/usa/tx/rockwall/organization/6378/rockwall-high-school/team/16686/boys-varsity-football",
+      "reviewAfter": "2027-03-22",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "rockwall-heath",
+      "url": "https://rockwallathletics.rankone.com/Website/Sports/Schedule/9b0e9bc9-cefd-45ad-95b4-c345478e0774/3/0201468a-640e-4230-801c-e8fb300612ea",
+      "reviewAfter": "2027-03-22",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "rogers",
+      "url": "https://rogersisd.org/schedules",
+      "reviewAfter": "2027-03-22",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "roma",
+      "url": "https://rhs.romaisd.com/clubs-and-athletics",
+      "reviewAfter": "2027-03-22",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "ropes",
+      "url": "https://www.ropesisd.us/athletics/football",
+      "reviewAfter": "2027-03-22",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "roscoe-collegiate",
+      "url": "https://www.roscoe.esc14.net/page/risd.athletics",
+      "reviewAfter": "2027-03-22",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "roscoe-highland",
+      "url": "https://www.highland.esc14.net/o/hisd/page/athletics",
+      "reviewAfter": "2027-03-22",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "rosebud-lott",
+      "url": "https://www.rlisd.org/o/rlhs/page/hs-football",
+      "reviewAfter": "2027-03-22",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "rosenberg-lamar-consolidated",
+      "url": "https://www.golchsmustangs.com/sport/football/boys/?tab=schedule",
+      "reviewAfter": "2027-03-22",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "rosenberg-terry",
+      "url": "https://www.gothsrangers.com/sport/football/boys/",
+      "reviewAfter": "2027-03-22",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "rotan",
+      "url": "https://www.rotan.org/page/schedules",
+      "reviewAfter": "2027-03-22",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "round-rock",
+      "url": "https://www.roundrockdragons.com/sport/football/mens/?tab=schedule",
+      "reviewAfter": "2027-03-22",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "round-rock-cedar-ridge",
+      "url": "https://cedarridge.roundrockisd.org/athletics/",
+      "reviewAfter": "2027-03-22",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "round-rock-mcneil",
+      "url": "https://www.mcneilmavericks.org/schedule/games/varsity",
+      "reviewAfter": "2027-03-22",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "round-rock-stony-pt",
+      "url": "https://stonypoint.roundrockisd.org/athletics/",
+      "reviewAfter": "2027-03-22",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "round-rock-westwood",
+      "url": "https://www.westwoodwarriorsfb.com/schedule",
+      "reviewAfter": "2027-03-22",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "royal",
+      "url": "https://www.royal-isd.net/o/high-school/live-feed/",
+      "reviewAfter": "2027-03-22",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "royse-city",
+      "url": "https://www.rcisd.org/documents/district/departments/athletics/rchs-football/25712428",
+      "reviewAfter": "2027-03-22",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "rule",
+      "url": "https://www.rule.esc14.net/vnews/display.v/ART/6692b6c6f1886",
+      "reviewAfter": "2027-03-22",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "runge",
+      "url": "https://www.rungeisd.org/vnews/display.v/SEC/Athletics%20Department%7CFootball",
+      "reviewAfter": "2027-03-22",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "rusk",
+      "url": "https://www.ruskathletics.com/sport/football/boys/?tab=schedule",
+      "reviewAfter": "2027-03-22",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "sabinal",
+      "url": "https://www.sabinalisd.net/athletics",
+      "reviewAfter": "2027-03-22",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "sabine-pass",
+      "url": "https://www.sabinepass.net/live-feed",
+      "reviewAfter": "2027-03-22",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "sadler-s-and-s-consolidated",
+      "url": "https://www.sscisd.net/66988",
       "reviewAfter": "2027-03-22",
       "contentFingerprint": null,
       "lastObservedAt": null
