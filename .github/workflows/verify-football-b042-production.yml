@@ -67,7 +67,7 @@ jobs:
           if [ "$state" != VERIFIED_BATCH_042_COMPLETE ]; then
             exit 0
           fi
-          pins=docs/football-authority/preparation/BATCH041-INDEPENDENT-AUDIT-PINS.json
+          pins=docs/football-authority/preparation/BATCH042-INDEPENDENT-AUDIT-PINS.json
           repo="$GITHUB_REPOSITORY"
           test "$repo" = keeptxred/TexasDefined
           source=$(jq -er .sourceCommit "$pins")
