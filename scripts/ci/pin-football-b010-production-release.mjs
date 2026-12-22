@@ -26,6 +26,28 @@ export function selectLiveVerifiedRelease(deployments,activeVersion) {
   }
   return null;
 }
+// A named timeout is an evidence deferral, never a successful pin. The bounded
+// Actions caller can make its next existing attempt. Other failures stay fatal.
+export class PinLookupTimeout extends Error {
+  constructor(stage,elapsedMs,cause){
+    super(stage+' timed out after '+elapsedMs+' ms',{cause});
+    this.name='PinLookupTimeout';
+  }
+}
+export async function withPinDeadline(stage,lookup,{timeoutMs=12000,createSignal=ms=>AbortSignal.timeout(ms),now=Date.now}={}){
+  const started=now(),signal=createSignal(timeoutMs);
+  try{
+    const result=await lookup(signal);
+    if(signal.aborted)throw signal.reason;
+    return result;
+  }catch(error){
+    if(signal.aborted && signal.reason?.name==='TimeoutError' &&
+      (error===signal.reason || error?.name==='TimeoutError' || error?.name==='AbortError')){
+      throw new PinLookupTimeout(stage,Math.max(0,now()-started),error);
+    }
+    throw error;
+  }
+}
 async function main() {
   const out=process.env.GITHUB_OUTPUT;
   assert.ok(out,'GitHub output required: evidence pin must execute inside Actions');
@@ -33,8 +55,9 @@ async function main() {
   write('ready','false');
   const token=process.env.GH_TOKEN;
   assert.ok(token,'GitHub read token required for authorized verified Worker ledger');
-  const response=await fetch('https://texasdefined.com/texas-high-school-football-teams/college-station',
-    {redirect:'manual',signal:AbortSignal.timeout(12000),headers:{'Cache-Control':'no-cache'}});
+  try {
+  const response=await withPinDeadline('canonical Worker header',signal=>fetch('https://texasdefined.com/texas-high-school-football-teams/college-station',
+    {redirect:'manual',signal,headers:{'Cache-Control':'no-cache'}}));
   if(response.status!==200) {
     console.log('DEFER: canonical football page is not HTTP 200; no false Chrome source attribution.');
     return;
@@ -46,24 +69,25 @@ async function main() {
   }
   const headers={Authorization:'Bearer '+token,Accept:'application/vnd.github+json',
     'X-GitHub-Api-Version':'2022-11-28'};
-  async function api(path){
-    const res=await fetch('https://api.github.com/repos/'+REPO+path,
-      {headers,signal:AbortSignal.timeout(12000)});
-    assert.equal(res.status,200,'Required GitHub verified-source lookup failed: '+path);
-    return res.json();
+  async function api(stage,path){
+    return withPinDeadline(stage,async signal=>{
+      const res=await fetch('https://api.github.com/repos/'+REPO+path,{headers,signal});
+      assert.equal(res.status,200,'Required GitHub verified-source lookup failed: '+path);
+      return res.json();
+    });
   }
-  const ledger=await api('/deployments?environment=texasdefined-verified-worker&per_page=100');
+  const ledger=await api('verified ledger listing','/deployments?environment=texasdefined-verified-worker&per_page=100');
   const candidate=selectLiveVerifiedRelease(ledger,worker);
   if(!candidate){
     console.log('DEFER: live Worker '+worker+' has no exact source-commit verified-release ledger yet.');
     return;
   }
-  const statuses=await api('/deployments/'+candidate.ledgerId+'/statuses?per_page=1');
+  const statuses=await api('verified ledger status','/deployments/'+candidate.ledgerId+'/statuses?per_page=1');
   if(!Array.isArray(statuses)||statuses[0]?.state!=='success'){
     console.log('DEFER: live Worker ledger has no successful production-verification status.');
     return;
   }
-  const run=await api('/actions/runs/'+candidate.runId);
+  const run=await api('verified deployment run','/actions/runs/'+candidate.runId);
   if(run.status!=='completed'||run.conclusion!=='success'||run.head_sha!==candidate.sha ||
     run.head_branch!=='main'){
     console.log('DEFER: verified-source run has not fully succeeded for this commit.');
@@ -75,6 +99,12 @@ async function main() {
   write('ready','true');
   console.log('Pinned published Worker '+worker+' to GitHub-verified source commit '+candidate.sha+
     ' and deployment ledger '+candidate.ledgerId+'.');
+  } catch(error){
+    if(!(error instanceof PinLookupTimeout))throw error;
+    // ready=false was written before any lookup. No source, Worker or ledger
+    // is emitted on deferral, and the caller must still pass all identity guards.
+    console.log('DEFER: '+error.message+'; no verified source attributed.');
+  }
 }
 if(process.argv[1]&&fileURLToPath(import.meta.url)===process.argv[1])
   main().catch(e=>{console.error('Release identity pin failed closed: '+e.message);process.exitCode=1;});

@@ -95,6 +95,11 @@ export function findOfficialSourceUrls(value) {
 }
 export function sourceReviewEligible(issue) {
   if (!issue || issue.pull_request || issue.state !== 'open') return false;
+  // Exact football official-source queue is owned by the scheduled no-paid operations lane.
+  if (issue.title === 'Football official sources: date-sensitive changes require verified editorial review') return false;
+  // Bryan owns a separate deterministic, protected no-paid-writer remediation lane.
+  // Preserve both old and recreated queue identity; unrelated source reviews still qualify.
+  if (issue.number === 8207 || ['[Events] Destination Bryan daily source watch', '[Events] Bryan date and venue exception queue'].includes(String(issue.title || '').trim())) return false;
   if (!/source|freshness|visitor.fact|editorial|authority|review|fact drift|update needed/i.test(issue.title || '')) return false;
   return issuePageSourcePairs(issue.body).length > 0;
 }

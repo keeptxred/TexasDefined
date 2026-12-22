@@ -15,6 +15,13 @@ export function isTransientMuseumTransportError(error) {
   return error?.name === "TypeError" && error?.message === "fetch failed";
 }
 
+/** An HTTP error is not a museum document. Keep the release blocked without
+ * inventing missing content or licensing regressions from its error body. */
+export function museumHttpFailure(path, status) {
+  if (status === 200) return null;
+  return { path, status, canonical: null, robots: null, primaryHero: null, primaryAlt: null, missingPhoto: null, issues: ["HTTP " + status] };
+}
+
 export function isMuseumProductionChange(changedFiles) {
   if (!Array.isArray(changedFiles)) throw Error("Production change plan must include changedFiles array");
   return changedFiles.some(path => (

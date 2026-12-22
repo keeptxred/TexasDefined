@@ -104,3 +104,9 @@
 @media (min-width: 768px) { .ev-grid4 { grid-template-columns: repeat(2,minmax(0,1fr)); } .ev-filter { grid-template-columns: repeat(2,minmax(0,1fr)); } }
 @media (min-width: 1024px) { .ev-split { grid-template-columns: 15rem minmax(0,1fr); align-items: start; } .ev-grid4 { grid-template-columns: repeat(4,minmax(0,1fr)); } .ev-grid3 { grid-template-columns: repeat(3,minmax(0,1fr)); } .ev-filter { grid-template-columns: repeat(4,minmax(0,1fr)); } }
 @media (min-width: 1280px) { .ev-cal-layout { grid-template-columns: minmax(0,1fr) 22rem; } .ev-status { position: sticky; top: 7rem; height: fit-content; } }
+
+/* Opaque, scoped backplate removes the photo as a text contrast variable. */
+.ev-hero-brazos-contrast .ev-brazos-readable { width: fit-content; max-width: 100%; background: var(--ink); color: var(--ink-foreground); padding: clamp(1rem, 3vw, 2rem); }
+.ev-hero-brazos-contrast .ev-brazos-readable :is(a,p,li,h1,h2) { color: var(--ink-foreground); }
+.ev-brazos-carousel .ec-c button { background: var(--ink); color: var(--ink-foreground); border-color: var(--ink); }
+.ev-brazos-carousel .ec-c button:focus-visible { outline: 2px solid currentColor; outline-offset: -4px; }

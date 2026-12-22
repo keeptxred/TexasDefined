@@ -1,0 +1,78 @@
+{
+  "auditPass": true,
+  "batch": 36,
+  "sourceSha": "940569f820b854bdcb95e1ffcf307ff1156d50eb",
+  "workerVersion": "a6b4c446-65f2-494b-a2c9-3ae28810c2fa",
+  "artifactId": 17382665988,
+  "bytes": 72517585,
+  "sha256": "e81084f77af0b4af7ff6faa2d9c273c809e69a30e5f47f797dba5884db1dfcd1",
+  "viewports": 75,
+  "identities": 25,
+  "countyCases": 25,
+  "googlePolicyCases": 25,
+  "png": 75,
+  "decodedUnique": 75,
+  "eligible": 14,
+  "staged": 11,
+  "opening": [
+    {
+      "origin": "https://texasdefined.com",
+      "status": 200,
+      "workerVersion": "a6b4c446-65f2-494b-a2c9-3ae28810c2fa"
+    },
+    {
+      "origin": "https://texasdefined-site.freddy-coppola.workers.dev",
+      "status": 200,
+      "workerVersion": "a6b4c446-65f2-494b-a2c9-3ae28810c2fa"
+    }
+  ],
+  "closing": [
+    {
+      "origin": "https://texasdefined.com",
+      "status": 200,
+      "workerVersion": "a6b4c446-65f2-494b-a2c9-3ae28810c2fa"
+    },
+    {
+      "origin": "https://texasdefined-site.freddy-coppola.workers.dev",
+      "status": 200,
+      "workerVersion": "a6b4c446-65f2-494b-a2c9-3ae28810c2fa"
+    }
+  ],
+  "signedMetadataPass": true,
+  "signedMetadata": {
+    "deployRun": 50663665756,
+    "deployAttempt": 1,
+    "ledgerId": 8709607769,
+    "chromeRun": 50665739765,
+    "chromeAttempt": 1,
+    "chromeJobId": 156338377510,
+    "artifactId": 17382665988
+  },
+  "technicalOnly": true,
+  "negativeControls": [
+    "original ZIP digest",
+    "exact cohort order",
+    "fixed county pin",
+    "fixed identity pin",
+    "duplicate ZIP member",
+    "unsafe ZIP path",
+    "missing viewport row",
+    "duplicate viewport row",
+    "wrong opening Worker",
+    "wrong closing Worker",
+    "wrong source",
+    "wrong Allen final",
+    "wrong mascot source",
+    "wrong county reciprocal",
+    "generic noindex",
+    "wrong Google eligibility",
+    "wrong report screenshot path",
+    "invalid PNG decode",
+    "same decoded pixels, distinct PNG bytes",
+    "wrong signed deploy source",
+    "wrong Chrome attempt",
+    "failed Chrome job",
+    "failed verified ledger",
+    "wrong original artifact digest"
+  ]
+}

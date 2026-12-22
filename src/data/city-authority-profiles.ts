@@ -20,6 +20,7 @@ export type CityAuthorityFeature = {
 };
 
 export type CityAuthorityProfile = {
+  updatedAt?: string;
   editorial?: { headline: string; intro: readonly string[]; faqs: readonly { question: string; answer: string; href: string }[] };
   population2020: number;
   censusUrl: string;

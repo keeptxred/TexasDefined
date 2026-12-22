@@ -5,6 +5,7 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { allowedByRobots, extractEventLeads } from './audit-chamber-event-sources.mjs';
+import {readBryanEvergreenSignal} from './refresh-bryan-evergreen.mjs';
 
 const origin = 'https://www.destinationbryan.com';
 const agent = 'TexasDefined-Events-Research/1.0 (+https://texasdefined.com/about)';
@@ -46,7 +47,13 @@ export function summarize(html, url) {
   });
   // Hash text, never retain source prose. Event evidence is discovery-only.
   const entries = [...links].map(([sourceUrl,title])=>({sourceUrl,title})).sort((a,b)=>a.sourceUrl.localeCompare(b.sourceUrl));
-  return { fingerprint:hash(text(clean) + JSON.stringify(entries) + JSON.stringify(leads)), links:entries, leads };
+  const sourceText = text(clean);
+  let evergreenHistory = null;
+  if(new URL(url).pathname==='/history/') {
+    try { evergreenHistory = readBryanEvergreenSignal(sourceText,url); }
+    catch { /* Keep broader discovery working; the active adapter fails closed. */ }
+  }
+  return { fingerprint:hash(sourceText + JSON.stringify(entries) + JSON.stringify(leads)), links:entries, leads, ...(evergreenHistory?{evergreenHistory}:{}) };
 }
 async function boundedText(response, max=2_000_000) {
   const reader=response.body?.getReader();

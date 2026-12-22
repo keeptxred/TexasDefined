@@ -1,0 +1,108 @@
+name: Broadcast Museum signed production browser acceptance
+
+on:
+  workflow_dispatch:
+    inputs:
+      source_sha:
+        description: Exact currently deployed main commit SHA
+        required: true
+        type: string
+      deploy_run:
+        description: Successful protected production deployment run ID
+        required: true
+        type: string
+      deploy_attempt:
+        description: Successful production run attempt
+        required: true
+        type: string
+      worker_version:
+        description: Expected signed deployed Worker version UUID
+        required: true
+        type: string
+      ledger_id:
+        description: Expected verified-worker GitHub deployment ledger ID
+        required: true
+        type: string
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/verify-broadcast-museum-production-browser.yml'
+      - 'scripts/ci/verify-broadcast-museum-production-browser.mjs'
+permissions:
+  contents: read
+  actions: read
+  deployments: read
+concurrency:
+  group: broadcast-museum-signed-browser
+  cancel-in-progress: false
+jobs:
+  offline:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: |
+          node --check scripts/ci/verify-broadcast-museum-production-browser.mjs
+          node scripts/ci/verify-broadcast-museum-production-browser.mjs --self-test
+  chrome:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Require exact current main identity
+        shell: bash
+        env:
+          PIN_SHA: ${{ inputs.source_sha }}
+          PIN_RUN: ${{ inputs.deploy_run }}
+          PIN_ATTEMPT: ${{ inputs.deploy_attempt }}
+          PIN_WORKER: ${{ inputs.worker_version }}
+          PIN_LEDGER: ${{ inputs.ledger_id }}
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = refs/heads/main
+          test "$PIN_SHA" = "$GITHUB_SHA"
+          [[ "$PIN_SHA" =~ ^[a-f0-9]{40}$ ]]
+          [[ "$PIN_RUN" =~ ^[1-9][0-9]*$ ]]
+          [[ "$PIN_ATTEMPT" =~ ^[1-9][0-9]*$ ]]
+          [[ "$PIN_WORKER" =~ ^[a-f0-9]{8}(-[a-f0-9]{4}){3}-[a-f0-9]{12}$ ]]
+          [[ "$PIN_LEDGER" =~ ^[1-9][0-9]*$ ]]
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.source_sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Test exact release binding and prepare pinned browser tools
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          node --check scripts/ci/verify-broadcast-museum-production-browser.mjs
+          node scripts/ci/verify-broadcast-museum-production-browser.mjs --self-test
+          CHROME_BIN="$(command -v google-chrome || command -v chromium || command -v chromium-browser)"
+          test -n "$CHROME_BIN"
+          echo "CHROME_BIN=$CHROME_BIN" >> "$GITHUB_ENV"
+          npm install --prefix /tmp/texasdefined-museum-qa --no-save --no-package-lock --ignore-scripts playwright-core@1.56.1 axe-core@4.10.3
+      - name: Verify one museum route on signed Worker, mobile and desktop
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MUSEUM_DEPLOY_SHA: ${{ inputs.source_sha }}
+          MUSEUM_DEPLOY_RUN: ${{ inputs.deploy_run }}
+          MUSEUM_DEPLOY_ATTEMPT: ${{ inputs.deploy_attempt }}
+          MUSEUM_EXPECTED_WORKER: ${{ inputs.worker_version }}
+          MUSEUM_EXPECTED_LEDGER: ${{ inputs.ledger_id }}
+        run: node scripts/ci/verify-broadcast-museum-production-browser.mjs
+      - uses: actions/upload-artifact@v4
+        if: always() && hashFiles('artifacts/museum-signed-production/report.json') != ''
+        with:
+          name: broadcast-museum-signed-browser-${{ inputs.deploy_run }}
+          path: artifacts/museum-signed-production/
+          retention-days: 7
+          if-no-files-found: error

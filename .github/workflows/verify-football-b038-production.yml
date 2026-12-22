@@ -1,0 +1,303 @@
+name: Football Batch038 25-school live Chrome evidence (no graduation)
+on:
+  workflow_run:
+    workflows: ['Deploy TexasDefined production']
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      source_sha:
+        description: Exact protected main commit already deployed
+        required: true
+        type: string
+      deploy_run:
+        description: Exact successful ordinary deployment run ID
+        required: true
+        type: string
+      deploy_attempt:
+        description: Exact successful ordinary deployment attempt
+        required: true
+        type: string
+      ledger_id:
+        description: Exact signed verified Worker ledger ID
+        required: true
+        type: string
+      worker_version:
+        description: Exact current Worker version
+        required: true
+        type: string
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+    paths:
+      - '**/*b038*'
+      - '**/*BATCH038*'
+      - 'docs/football-authority/REGISTRY.json'
+permissions:
+  contents: read
+  deployments: read
+  actions: read
+jobs:
+  b038-bootstrap:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Verify actual pending trigger and fail-closed inputs
+        run: |
+          set -euo pipefail
+          node --test scripts/ci/football-b038-*.test.mjs
+          node scripts/data/validate-high-school-football-platform.mjs
+          if [ "$(jq -r .batch.state docs/football-authority/REGISTRY.json)" = ASSIGNED_BATCH_038 ]; then
+            node scripts/ci/verify-football-b038-production.mjs --check-bootstrap
+          fi
+
+  independent-graduation:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ github.token }}
+      BASE_SHA: ${{ github.event.pull_request.base.sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Require exact protected graduation transition
+        id: graduation
+        run: |
+          set -euo pipefail
+          head_state=$(jq -er .batch.state docs/football-authority/REGISTRY.json)
+          head_batch=$(jq -er .batch.number docs/football-authority/REGISTRY.json)
+          base_blob=$(gh api "repos/$GITHUB_REPOSITORY/contents/docs/football-authority/REGISTRY.json?ref=$BASE_SHA" --jq .sha)
+          head_blob=$(git hash-object docs/football-authority/REGISTRY.json)
+          [[ "$base_blob" =~ ^[0-9a-f]{40}$ && "$head_blob" =~ ^[0-9a-f]{40}$ ]]
+          pending_blob=d03a874460c4e80271c11f83a6270b39505fb971
+          completed_blob=38abcf78cece8332589749ccdbe5a40b11cdc7b1
+          if [ "$head_blob" = "$base_blob" ]; then
+            echo 'No registry transition; no Batch038 graduation claimed.'
+            exit 0
+          fi
+          if [ "$base_blob" = "$pending_blob" ] || [ "$head_state" = VERIFIED_BATCH_038_COMPLETE ] ||
+             { [ "$base_blob" = "$completed_blob" ] && [ "$head_batch" = 38 ]; }; then
+            test "$base_blob" = "$pending_blob"
+            test "$head_blob" = "$completed_blob"
+            test "$head_batch" = 38
+            test "$head_state" = VERIFIED_BATCH_038_COMPLETE
+          else
+            echo 'Not a Batch038 graduation transition.'
+            exit 0
+          fi
+          node --input-type=module -e "import fs from 'node:fs';import assert from 'node:assert/strict';import {certifiedBatch038,B038_CERTIFIED_BLOB} from './scripts/ci/football-b038-intake.mjs';assert.equal(process.argv[1],B038_CERTIFIED_BLOB);const r=JSON.parse(fs.readFileSync('docs/football-authority/REGISTRY.json','utf8'));assert.ok(certifiedBatch038(r));" "$head_blob"
+          echo 'run=true' >> "$GITHUB_OUTPUT"
+      - name: Fetch independent signed GitHub metadata and original ZIP
+        if: steps.graduation.outputs.run == 'true'
+        run: |
+          set -euo pipefail
+          pins=docs/football-authority/preparation/BATCH038-INDEPENDENT-AUDIT-PINS.json
+          source=$(jq -er .sourceSha "$pins")
+          deploy=$(jq -er '.deployRun|tostring' "$pins")
+          chrome=$(jq -er '.chromeRun|tostring' "$pins")
+          attempt=$(jq -er '.chromeAttempt|tostring' "$pins")
+          ledger=$(jq -er '.ledgerId|tostring' "$pins")
+          artifact=$(jq -er '.artifactId|tostring' "$pins")
+          [[ "$source" =~ ^[a-f0-9]{40}$ ]]
+          for id in "$deploy" "$chrome" "$attempt" "$ledger" "$artifact"; do [[ "$id" =~ ^[1-9][0-9]*$ ]]; done
+          repo="$GITHUB_REPOSITORY"
+          gh api "repos/$repo/commits/$source" | jq '{sha}' > /tmp/b038-source.json
+          gh api "repos/$repo/contents/docs/football-authority/REGISTRY.json?ref=$source" | jq '{sha}' > /tmp/b038-registry.json
+          gh api "repos/$repo/contents/scripts/ci/verify-football-b038-production.mjs?ref=$source" | jq '{sha}' > /tmp/b038-runner.json
+          gh api "repos/$repo/contents/.github/workflows/verify-football-b038-production.yml?ref=$source" | jq '{sha}' > /tmp/b038-workflow.json
+          gh api "repos/$repo/contents/src/data/high-school-football/google-index-eligibility.generated.json?ref=$source" | jq '{sha}' > /tmp/b038-manifest.json
+          gh api "repos/$repo/actions/runs/$deploy" > /tmp/b038-deploy.json
+          gh api "repos/$repo/actions/runs/$chrome" > /tmp/b038-chrome.json
+          gh api "repos/$repo/actions/runs/$chrome/attempts/$attempt/jobs" > /tmp/b038-jobs.json
+          gh api "repos/$repo/deployments/$ledger" > /tmp/b038-ledger.json
+          gh api "repos/$repo/deployments/$ledger/statuses?per_page=1" > /tmp/b038-ledger-statuses.json
+          gh api "repos/$repo/actions/artifacts/$artifact" > /tmp/b038-artifact.json
+          jq -n --slurpfile source /tmp/b038-source.json --slurpfile registry /tmp/b038-registry.json --slurpfile runner /tmp/b038-runner.json --slurpfile workflow /tmp/b038-workflow.json --slurpfile manifest /tmp/b038-manifest.json --slurpfile deploy /tmp/b038-deploy.json --slurpfile chrome /tmp/b038-chrome.json --slurpfile jobs /tmp/b038-jobs.json --slurpfile ledger /tmp/b038-ledger.json --slurpfile statuses /tmp/b038-ledger-statuses.json --slurpfile artifact /tmp/b038-artifact.json '{sourceCommit:$source[0],sourceFiles:{"docs/football-authority/REGISTRY.json":$registry[0],"scripts/ci/verify-football-b038-production.mjs":$runner[0],".github/workflows/verify-football-b038-production.yml":$workflow[0],"src/data/high-school-football/google-index-eligibility.generated.json":$manifest[0]},deployRun:$deploy[0],chromeRun:$chrome[0],chromeJobs:$jobs[0],ledger:$ledger[0],ledgerStatuses:$statuses[0],artifact:$artifact[0]}' > /tmp/b038-metadata.json
+          curl --fail --silent --show-error --location --header "Authorization: Bearer $GH_TOKEN" --header 'Accept: application/vnd.github+json' "https://api.github.com/repos/$repo/actions/artifacts/$artifact/zip" --output /tmp/b038-original.zip
+      - name: Re-audit exact original ZIP, decoded PNGs, and signed source metadata
+        if: steps.graduation.outputs.run == 'true'
+        run: |
+          set -euo pipefail
+          python -m pip install --disable-pip-version-check Pillow==11.3.0
+          python scripts/ci/audit-football-b038-original-zip-offline.py /tmp/b038-original.zip docs/football-authority/preparation/BATCH038-INDEPENDENT-AUDIT-PINS.json /tmp/b038-metadata.json | tee b038-independent-hosted.json
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const p=JSON.parse(fs.readFileSync('docs/football-authority/preparation/BATCH038-INDEPENDENT-AUDIT-PINS.json'));
+          const r=JSON.parse(fs.readFileSync('docs/football-authority/REGISTRY.json'));
+          const a=JSON.parse(fs.readFileSync('b038-independent-hosted.json'));
+          const t=r.batch.technicalAcceptance;
+          assert.deepEqual([t.sourceCommit,t.deploymentRunId,t.deploymentRunAttempt,t.ledgerId,t.worker,t.chromeRunId,t.chromeRunAttempt,t.chromeJobId,t.artifactId,t.artifactBytes,t.artifactSha256,t.manifestGitBlob],[p.sourceSha,p.deployRun,p.deployAttempt,p.ledgerId,p.workerVersion,p.chromeRun,p.chromeAttempt,p.chromeJobId,p.artifactId,p.chromeArtifactBytes,p.artifactSha256,p.blob]);
+          assert.deepEqual([a.auditPass,a.signedMetadataPass,a.technicalOnly,a.viewports,a.identities,a.countyCases,a.googlePolicyCases,a.decodedUnique,a.eligible,a.staged,a.negativeControls.length],[true,true,true,75,25,25,25,75,14,11,24]);
+          NODE
+      - uses: actions/upload-artifact@v4
+        if: steps.graduation.outputs.run == 'true'
+        with:
+          name: football-b038-independent-original-zip-audit
+          path: b038-independent-hosted.json
+          if-no-files-found: error
+
+  chrome:
+    if: ${{ github.event_name == 'workflow_dispatch' || (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.head_repository.full_name == github.repository) }}
+    concurrency:
+      group: texasdefined-b038-production-acceptance
+      cancel-in-progress: false
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - name: Require protected current main for evidence-only recovery
+        if: github.event_name == 'workflow_dispatch'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RECOVERY_SOURCE: ${{ inputs.source_sha }}
+          RECOVERY_LEDGER: ${{ inputs.ledger_id }}
+          RECOVERY_WORKER: ${{ inputs.worker_version }}
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REPOSITORY" = keeptxred/TexasDefined
+          test "$GITHUB_REF" = refs/heads/main
+          [[ "$RECOVERY_SOURCE" =~ ^[a-f0-9]{40}$ ]]
+          [[ "$RECOVERY_LEDGER" =~ ^[1-9][0-9]*$ ]]
+          [[ "$RECOVERY_WORKER" =~ ^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$ ]]
+          test "$RECOVERY_SOURCE" = "$GITHUB_SHA"
+          test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)" = "$RECOVERY_SOURCE"
+          echo "Evidence-only recovery for protected current main; no Worker is deployed by this workflow."
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'workflow_dispatch' && inputs.source_sha || github.event.workflow_run.head_sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Require 25 authored Batch038 guides without premature registry promotion
+        id: batch_scope
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --experimental-strip-types --input-type=module <<'NODE'
+          import {readFileSync,appendFileSync} from 'node:fs';
+          import {batch038LiveEvidenceScope} from './scripts/ci/football-b038-intake.mjs';
+          const reg=JSON.parse(readFileSync('docs/football-authority/REGISTRY.json','utf8'));
+          const active=batch038LiveEvidenceScope(reg);
+          appendFileSync(process.env.GITHUB_OUTPUT,'active='+active+String.fromCharCode(10));
+          if(!active&&process.env.GITHUB_EVENT_NAME==='workflow_dispatch')throw Error('Manual recovery requires a still-pending Batch038 registry');
+          if(!active)console.log('Not a pending Batch038 source deployment; no evidence produced.');
+          NODE
+      - name: Resolve exact live Worker to verified GitHub source SHA
+        if: steps.batch_scope.outputs.active == 'true'
+        id: release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TRIGGER_DEPLOY_SHA: ${{ github.event_name == 'workflow_dispatch' && inputs.source_sha || github.event.workflow_run.head_sha }}
+          TRIGGER_DEPLOY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.deploy_run || github.event.workflow_run.id }}
+          TRIGGER_DEPLOY_ATTEMPT: ${{ github.event_name == 'workflow_dispatch' && inputs.deploy_attempt || github.event.workflow_run.run_attempt }}
+          RECOVERY_LEDGER: ${{ inputs.ledger_id }}
+          RECOVERY_WORKER: ${{ inputs.worker_version }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$TRIGGER_DEPLOY_SHA" =~ ^[a-f0-9]{40}$ ]]
+          [[ "$TRIGGER_DEPLOY_RUN" =~ ^[1-9][0-9]*$ ]]
+          [[ "$TRIGGER_DEPLOY_ATTEMPT" =~ ^[1-9][0-9]*$ ]]
+          for attempt in 1 2 3 4 5; do
+            node scripts/ci/pin-football-b010-production-release.mjs
+            if grep -q '^ready=true$' "$GITHUB_OUTPUT"; then
+              resolved_sha=$(sed -n 's/^sha=//p' "$GITHUB_OUTPUT" | tail -n 1)
+              ledger_id=$(sed -n 's/^ledger_id=//p' "$GITHUB_OUTPUT" | tail -n 1)
+              if [ "$resolved_sha" != "$TRIGGER_DEPLOY_SHA" ] || ! [[ "$ledger_id" =~ ^[1-9][0-9]*$ ]]; then
+                echo '::error::Current verified Worker is not attributable to this triggering deployment. Do not certify a stale publication.'
+                exit 1
+              fi
+              worker=$(sed -n 's/^worker=//p' "$GITHUB_OUTPUT" | tail -n 1)
+              if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ]; then
+                test "$ledger_id" = "$RECOVERY_LEDGER"
+                test "$worker" = "$RECOVERY_WORKER"
+              fi
+              gh api "repos/$GITHUB_REPOSITORY/actions/runs/$TRIGGER_DEPLOY_RUN" | jq -e --arg sha "$resolved_sha" --arg run "$TRIGGER_DEPLOY_RUN" --arg attempt "$TRIGGER_DEPLOY_ATTEMPT" --arg repo "$GITHUB_REPOSITORY" '
+                .name == "Deploy TexasDefined production" and .head_branch == "main" and .head_sha == $sha and .head_repository.full_name == $repo and
+                (.id|tostring) == $run and (.run_attempt|tostring) == $attempt and .status == "completed" and .conclusion == "success"
+              ' >/dev/null
+              gh api "repos/$GITHUB_REPOSITORY/deployments?environment=texasdefined-verified-worker&task=verified-worker-ledger&sha=$resolved_sha&per_page=100" | jq -e --arg id "$ledger_id" --arg sha "$resolved_sha" --arg worker "$worker" --arg run "$TRIGGER_DEPLOY_RUN" --arg attempt "$TRIGGER_DEPLOY_ATTEMPT" '
+                map(select((.payload | if type == "string" then fromjson else . end) |
+                  (.source_run_id|tostring)==$run and (.source_run_attempt|tostring)==$attempt)) |
+                length == 1 and (.[0] | (.id|tostring)==$id and .sha==$sha and .environment=="texasdefined-verified-worker" and .task=="verified-worker-ledger" and
+                ((.payload | if type == "string" then fromjson else . end) | .commit_sha==$sha and .worker_version==$worker))
+              ' >/dev/null
+              gh api "repos/$GITHUB_REPOSITORY/deployments/$ledger_id/statuses?per_page=1" | jq -e '
+                .[0] | .state=="success" and .environment=="texasdefined-verified-worker" and
+                .description=="Complete TexasDefined production verification passed" and
+                .environment_url=="https://texasdefined-site.freddy-coppola.workers.dev"
+              ' >/dev/null
+              if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ]; then
+                test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)" = "$resolved_sha"
+              fi
+              exit 0
+            fi
+            if [ "$attempt" -lt 5 ]; then sleep 30; fi
+          done
+          echo '::error::No exact verified Worker ledger appeared within bounded retries.'
+          exit 1
+      - name: Check out exact published source
+        if: steps.batch_scope.outputs.active == 'true' && steps.release.outputs.ready == 'true'
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ steps.release.outputs.sha }}
+          persist-credentials: false
+      - name: Exercise the exact Chrome startup path offline before installing Chrome
+        if: steps.batch_scope.outputs.active == 'true' && steps.release.outputs.ready == 'true'
+        run: node --experimental-strip-types scripts/ci/verify-football-b038-production.mjs --check-bootstrap
+      - name: Install isolated real Chrome driver
+        if: steps.batch_scope.outputs.active == 'true' && steps.release.outputs.ready == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          CHROME_BIN="$(command -v google-chrome || command -v chromium || command -v chromium-browser)"
+          test -n "$CHROME_BIN"
+          echo "CHROME_BIN=$CHROME_BIN" >> "$GITHUB_ENV"
+          npm install --prefix /tmp/td-b038-chrome --no-save --no-package-lock --ignore-scripts playwright-core@1.56.1
+      - name: Verify all Batch038 schools and counties in real Chrome
+        if: steps.batch_scope.outputs.active == 'true' && steps.release.outputs.ready == 'true'
+        env:
+          FOOTBALL_CHROME_SOURCE_SHA: ${{ steps.release.outputs.sha }}
+          FOOTBALL_EXPECTED_WORKER_VERSION: ${{ steps.release.outputs.worker }}
+          FOOTBALL_TRIGGER_DEPLOY_SHA: ${{ github.event_name == 'workflow_dispatch' && inputs.source_sha || github.event.workflow_run.head_sha }}
+          FOOTBALL_TRIGGER_DEPLOY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.deploy_run || github.event.workflow_run.id }}
+          FOOTBALL_TRIGGER_DEPLOY_ATTEMPT: ${{ github.event_name == 'workflow_dispatch' && inputs.deploy_attempt || github.event.workflow_run.run_attempt }}
+          FOOTBALL_VERIFIED_WORKER_LEDGER: ${{ steps.release.outputs.ledger_id }}
+        run: |
+          node --check scripts/ci/verify-football-b038-production.mjs
+          node --experimental-strip-types scripts/ci/verify-football-b038-production.mjs
+      - name: Upload compact Batch038 machine evidence
+        id: original_evidence
+        if: success() && steps.batch_scope.outputs.active == 'true' && steps.release.outputs.ready == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: football-b038-25-school-live-chrome-evidence
+          path: |
+            artifacts/b038-chrome-report.json
+            artifacts/b038-chrome-screenshots/*.png
+          retention-days: 7
+          if-no-files-found: error
+      - name: Record original evidence artifact identity
+        if: success() && steps.original_evidence.outcome == 'success'
+        env:
+          ARTIFACT_ID: ${{ steps.original_evidence.outputs.artifact-id }}
+          ARTIFACT_DIGEST: ${{ steps.original_evidence.outputs.artifact-digest }}
+        run: |
+          set -euo pipefail
+          [[ "$ARTIFACT_ID" =~ ^[1-9][0-9]*$ ]]
+          [[ "$ARTIFACT_DIGEST" =~ ^(sha256:)?[a-f0-9]{64}$ ]]
+          printf 'Original GitHub artifact ID: %s\nArchive SHA-256: %s\n' "$ARTIFACT_ID" "$ARTIFACT_DIGEST" >> "$GITHUB_STEP_SUMMARY"

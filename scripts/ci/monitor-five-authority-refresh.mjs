@@ -23,13 +23,83 @@ const rows = [];
 // or permitted tailgate footprint. A generic HTTP 200 must never override them.
 const requiredMaterialWatch = {
   "/hunting": ["TPWD APH access", "TPWD regular daily hunt"],
-  "/dogs": ["TPWD pets in state parks", "CDC pet heat precautions"],
+  "/dogs": ["TPWD pets in state parks", "CDC pet heat precautions", "Texas DSHS pet entry"],
   "/sports": ["RODEOHOUSTON events", "COTA upcoming events"],
   "/sports/friday-night-lights": ["UIL 2026 schedule", "UIL division qualification", "UIL championship schedule"],
   "/texas-tailgating-guide": ["AT&T Stadium parking"],
 };
+function assertDogEntryContract(content, group) {
+  const resident = "dogs and cats must receive rabies vaccination by four months of age";
+  const entry = "Entering Texas is a separate rule: dogs and cats 12 weeks or older need current rabies vaccination";
+  const initial = "30 days after the first rabies vaccination";
+  const park = "Texas state parks separately require proof of current rabies vaccination";
+  for (const claim of [resident, entry, initial, park]) {
+    assert.ok(content.includes(claim), "/dogs: missing distinct rabies rule: " + claim);
+  }
+  const source = group.officialSources.find(item => item.name === "Texas DSHS pet entry");
+  assert.equal(source?.url, "https://www.dshs.texas.gov/disease-surveillance-epidemiology-section/zoonosis-control/pets/entry");
+  assert.ok(content.includes('href="' + source.url + '"'), "/dogs: missing reader-visible DSHS entry link");
+  for (const marker of [initial, park]) assert.ok(group.requiredLiveMarkers.includes(marker), "/dogs: missing live rule guard");
+  for (const fact of ["12 weeks of age or older", "30 days must have lapsed since the initial vaccination"]) {
+    assert.ok(source.watchFacts?.includes(fact), "/dogs: missing material entry source watch: " + fact);
+  }
+}
+function assertBigBendDogContext(dogs, destination, parkSource) {
+  const parkRow = dogs.match(/<tr><th[^>]*>Big Bend Ranch State Park trail<\/th>[\s\S]*?<\/tr>/g) ?? [];
+  assert.equal(parkRow.length, 1, "/dogs: duplicate/missing Big Bend Ranch context");
+  const parkLink = '<Link to="/destination/big-bend-ranch-state-park" className="text-primary underline">Plan your Big Bend Ranch visit</Link>';
+  const policy = 'href="https://tpwd.texas.gov/state-parks/big-bend-ranch/dog-policies/"';
+  assert.equal(parkRow[0].split(parkLink).length, 2, "/dogs: contextual park link missing or duplicated");
+  assert.equal(dogs.split('to="/destination/big-bend-ranch-state-park"').length, 2, "/dogs: duplicate park target");
+  assert.ok(parkRow[0].includes(policy), "/dogs: official policy link missing from same row");
+  const guard = 'destination.slug === "big-bend-ranch-state-park" && paragraph.includes("Dogs are permitted on only certain park trails;")';
+  const fragment = destination.match(/\{destination\.slug === "big-bend-ranch-state-park" && paragraph\.includes\("Dogs are permitted on only certain park trails;"\) && <>[\s\S]*?<\/>\}/g) ?? [];
+  assert.equal(fragment.length, 1, "park: targeted pet paragraph guard must appear once");
+  assert.ok(fragment[0].includes(policy) && fragment[0].includes('href="/dogs"') && fragment[0].includes("Plan your dog’s heat, rabies and trail safety before this visit"), "park: contextual reciprocal and direct source missing");
+  assert.equal(fragment[0].split('href="/dogs"').length, 2, "park: duplicate contextual dogs link");
+  assert.ok(destination.includes('destination.bodyReferences ? paragraph : <AutoEntityLinks text={paragraph} entities={graph} maxLinks={spend(4)} policy={destinationPolicy} />'), "park: preserve governed automatic entity links");
+  const park = parkSource.split('"big-bend-ranch-state-park":')[1]?.split('"franklin-mountains-state-park":')[0];
+  assert.ok(park && park.split("Dogs are permitted on only certain park trails;").length === 2, "park: pinned pet paragraph missing/duplicated in governing source");
+  return guard;
+}
 for (const group of config.groups) {
   const content = await readFile(tasks[group.path], "utf8");
+  if (group.path === "/dogs") {
+    assertDogEntryContract(content, group);
+    const [parkDestination, parkSource] = await Promise.all([
+      readFile("src/routes/destination.$slug.tsx", "utf8"),
+      readFile("src/data/destination-curation-batch12.ts", "utf8"),
+    ]);
+    assertBigBendDogContext(content, parkDestination, parkSource);
+    const contextualParkLink = '<Link to="/destination/big-bend-ranch-state-park" className="text-primary underline">Plan your Big Bend Ranch visit</Link>';
+    const actualParkAnchor = '<a href="/dogs" className="text-primary underline underline-offset-4">Plan your dog’s heat, rabies and trail safety before this visit</a>';
+    const guard = 'destination.slug === "big-bend-ranch-state-park" && paragraph.includes("Dogs are permitted on only certain park trails;")';
+    for (const [dogText, parkText, dataText] of [
+      [content.replace(contextualParkLink, "") + contextualParkLink, parkDestination, parkSource],
+      [content.replace(contextualParkLink, contextualParkLink + contextualParkLink), parkDestination, parkSource],
+      [content, parkDestination.replace(actualParkAnchor, "") + actualParkAnchor, parkSource],
+      [content, parkDestination.replace(actualParkAnchor, actualParkAnchor + actualParkAnchor), parkSource],
+      [content, parkDestination.replace(guard, 'destination.slug === "other-park"'), parkSource],
+      [content, parkDestination.replace(guard, 'destination.slug === "big-bend-ranch-state-park"'), parkSource],
+      [content, parkDestination, parkSource.replace("Dogs are permitted on only certain park trails;", "Check rules;")],
+      [content, parkDestination.replace('href="https://tpwd.texas.gov/state-parks/big-bend-ranch/dog-policies/"', 'href="https://example.com"'), parkSource],
+      [content, parkDestination.replace('destination.bodyReferences ? paragraph : <AutoEntityLinks text={paragraph} entities={graph} maxLinks={spend(4)} policy={destinationPolicy} />', 'paragraph'), parkSource]
+    ]) assert.throws(() => assertBigBendDogContext(dogText, parkText, dataText), "/dogs: missing or overbroad reciprocal context must fail");
+    for (const [before, after] of [
+      ["by four months of age", "by 12 weeks of age"],
+      ["12 weeks or older", "four months or older"],
+      ["30 days after the first rabies vaccination", "one day after the first rabies vaccination"],
+      ["Texas state parks separately require proof of current rabies vaccination", "Texas state parks do not require vaccination proof"],
+      ['href="https://www.dshs.texas.gov/disease-surveillance-epidemiology-section/zoonosis-control/pets/entry"', 'href="https://example.com"']
+    ]) {
+      assert.ok(content.includes(before), "/dogs: incomplete negative-test fixture");
+      assert.throws(() => assertDogEntryContract(content.replace(before, after), group), "/dogs: rejected rule mutation required");
+    }
+    const missingWatch = JSON.parse(JSON.stringify(group));
+    const entrySource = missingWatch.officialSources.find(item => item.name === "Texas DSHS pet entry");
+    entrySource.watchFacts = entrySource.watchFacts.filter(fact => !fact.startsWith("30 days"));
+    assert.throws(() => assertDogEntryContract(content, missingWatch), "/dogs: missing 30-day watcher must fail");
+  }
   assert.ok(group.id && group.maxReviewAgeDays >= 1 && group.maxReviewAgeDays <= 90);
   assert.ok(Array.isArray(group.runUtcWeekdays) && group.runUtcWeekdays.length > 0);
   assert.ok(Array.isArray(group.officialSources) && group.officialSources.length > 0);
@@ -45,20 +115,45 @@ for (const group of config.groups) {
     assert.ok(group.currentEditorialArticle, "Current sports story must be enrolled in recurring review");
     const lead = group.currentEditorialArticle;
     const catalog = await readFile("src/data/fixtures/lazy-standalone-evergreen.ts", "utf8");
-    const story = await readFile("src/data/fixtures/texas-sports-weekend-calendar-guide.ts", "utf8");
-    assert.ok(catalog.includes('slug: "' + lead.slug + '"') &&
-      catalog.includes('if (slug === texasSportsWeekendCalendarGuideStub.slug)'), "Sports current story not available through catalog and detail route");
-    assert.ok(story.includes('publishedAt: "' + lead.publishedAt + '"'), "Current sports story published date inconsistent with reviewed source manifest");
-    assert.ok(story.includes('sourceUrl: "https://www.uiltexas.org/football/playoff-brackets"'), "Current sports story missing official primary source");
-    assert.ok(story.split('p("').length - 1 >= 12, "New sports story lacks distinct analytical paragraphs");
+    // The archived November contract remains checked verbatim; the current lead
+    // is deliberately mapped to an allowlisted fixture, never a manifest-derived path.
+    const archivedSlug = "texas-sports-weekend-calendar-guide";
+    const currentSlug = "texas-december-bowl-trips-2026";
+    const archived = await readFile("src/data/fixtures/texas-sports-weekend-calendar-guide.ts", "utf8");
+    assert.ok(catalog.includes('slug: "' + archivedSlug + '"') &&
+      catalog.includes('if (slug === texasSportsWeekendCalendarGuideStub.slug)'), "Archived sports story missing from catalog/detail");
+    assert.ok(archived.includes('publishedAt: "2026-11-14"'), "Do not re-date the archived November article");
+    assert.ok(archived.includes('sourceUrl: "https://www.uiltexas.org/football/playoff-brackets"'), "Archived story lost official primary source");
+    assert.ok(archived.split('p("').length - 1 >= 12 && archived.includes("sources: ["), "Archived analytical body or source registry absent");
     for (const url of [
       "https://www.uiltexas.org/football/playoff-brackets",
       "https://www.ncaa.com/scoreboard/football/fbs",
       "https://www.nba.com/schedule",
       "https://www.rodeohouston.com/event-calendar/",
       "https://circuitoftheamericas.com/events/",
-    ]) assert.ok(story.includes(url), "New sports story missing source: " + url);
-    assert.ok(story.includes("Sources") || story.includes("sources: ["), "Sports story must carry a visible primary-source registry");
+    ]) assert.ok(archived.includes(url), "Archived sports story missing source: " + url);
+
+    assert.equal(lead.slug, currentSlug, "Sports lead not included in the exact editorial fixture allowlist");
+    const story = await readFile("src/data/fixtures/texas-december-bowl-trips-2026.ts", "utf8");
+    assert.ok(catalog.includes('slug: "' + lead.slug + '"') &&
+      catalog.includes('if (slug === texasDecemberBowlTrips2026Stub.slug) return import("./texas-december-bowl-trips-2026").then((module) => module.texasDecemberBowlTrips2026Article)'), "Current sports story not available through catalog and detail route");
+    const expectedTitle = "Four December 2026 Bowls in Texas: Which Trip Fits?";
+    assert.equal(lead.expectedLiveTitle, expectedTitle, "Sports lead title does not match the reviewed feature");
+    for (const source of [catalog, story]) {
+      assert.ok(source.includes('title: ' + JSON.stringify(expectedTitle)), "Reviewed sports lead title missing");
+      assert.ok(source.includes('publishedAt: "' + lead.publishedAt + '"'), "Current sports publication date disagrees with reviewed manifest");
+    }
+    assert.ok(story.includes('sourceUrl: ' + JSON.stringify("https://www.armedforcesbowl.com/new-and-media/utsa-and-air-force-to-meet-in-24th-annual-lockheed-martin-armed-forces-bowl")), "Current sports story missing official primary source");
+    assert.equal(lead.maxLeadAgeDays, 35, "Do not extend the sports archive limit");
+    assert.equal(lead.newsEndsAt, "2027-01-01T06:00:00.000Z", "Do not extend the December event coverage deadline");
+    assert.ok(content.includes(JSON.stringify(currentSlug) + ': ' + JSON.stringify(lead.newsEndsAt)), "Hub archive deadline disagrees with source registry");
+    const leadAnalyses = [...story.matchAll(/^    p\("(.+)"\),$/gm)].map(match => match[1]);
+    assert.ok(new Set(leadAnalyses).size >= 12, "New sports story lacks distinct analytical paragraphs");
+    for (const url of ["https://www.armedforcesbowl.com/new-and-media/utsa-and-air-force-to-meet-in-24th-annual-lockheed-martin-armed-forces-bowl","https://www.alamobowl.com/18-houston-to-face-17-oregon-in-2026-valero-alamo-bowl/","https://sunbowl.org/news-and-media/news/sun-bowl-association-selects-smu-and-no-15-ucla-to-play-in-the-93rd-annual-old-el-paso-sun-bowl","https://www.kinderstexasbowl.com/insider/2026-kinders-texas-bowl-team-announcement","https://www.ncaa.com/scoreboard/football/fbs"])
+      assert.ok(story.includes(url), "New sports story missing its topic-specific source: " + url);
+    assert.ok(story.includes("sources: ["), "Sports story must carry a visible primary-source registry");
+    if (Date.now() >= Date.parse(lead.newsEndsAt))
+      issues.push("The December bowl comparison has ended. Keep its original date in the archive and enroll a new independently sourced sports story.");
 
     const storyDay = Date.parse(lead.publishedAt + "T00:00:00Z");
     const storyAge = Math.floor((nowDay.getTime() - storyDay) / 86_400_000);
@@ -121,11 +216,21 @@ if (process.argv.includes("--production")) {
         (age === null || Number(age) === 0), "Cached HTML: " + status + ", Age " + age);
       for (const marker of group.requiredLiveMarkers)
         assert.ok(html.includes(marker), "Published hub missing current editorial marker " + marker);
+      if (group.path === "/dogs") assert.ok(html.includes('href="/destination/big-bend-ranch-state-park"') && html.includes("Plan your Big Bend Ranch visit"), "Published Dogs hub missing contextual Big Bend Ranch route");
       console.log("REFRESH_LIVE_PASS " + group.path + " cache=" + status +
         " age=" + (age ?? "none") + " ray=" + (response.headers.get("cf-ray") || "unreported"));
       if (group.path === "/sports" && group.currentEditorialArticle) {
         const story = group.currentEditorialArticle;
-        assert.ok(html.includes(story.expectedLiveTitle), "Fresh sports story must lead the live hub while within the 35-day window");
+        const currentWindow = Date.now() < Date.parse(story.newsEndsAt);
+        const currentMarker = 'data-current-sports-lead="' + story.slug + '"';
+        if (currentWindow) {
+          assert.ok(html.includes(story.expectedLiveTitle) && html.includes(currentMarker),
+            "Fresh sports story must be the featured live hub lead, not merely in the archive");
+        } else {
+          assert.ok(!html.includes(currentMarker) &&
+            html.includes('data-archived-sports-story="' + story.slug + '"'),
+            "Ended sports story must appear in the archive, never as current lead");
+        }
         const storyUrl = "https://texasdefined.com/article/" + story.slug +
           "?__td_refresh_proof=" + encodeURIComponent((process.env.GITHUB_RUN_ID || "local") + "-" + randomUUID());
         try {
@@ -136,6 +241,11 @@ if (process.argv.includes("--production")) {
           });
           const sh = await sr.text();
           assert.equal(sr.status, 200, "Current sports story HTTP " + sr.status);
+          const storyCache = (sr.headers.get("cf-cache-status") || "unreported").toUpperCase();
+          const storyAge = sr.headers.get("age");
+          assert.ok(sr.url.includes("__td_refresh_proof=") &&
+            !["HIT","STALE","UPDATING"].includes(storyCache) &&
+            (storyAge === null || Number(storyAge) === 0), "Cached or redirected live sports article");
           assert.ok(sh.includes('href="https://texasdefined.com/article/' + story.slug + '"'),
             "Current sports article canonical missing or mismatched");
           assert.ok(sh.includes(story.expectedLiveTitle) && sh.includes("NCAA"),

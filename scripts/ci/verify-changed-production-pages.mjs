@@ -18,6 +18,21 @@ export const galvestonEditorialDate = verifiedGalvestonDate('src/data/major-even
 // Both cache-busted release checks and ordinary visitor URLs must expose
 // the corrected data. A successful query-string check alone can hide stale
 // canonical HTML if the exact path was omitted from Cloudflare purge targets.
+const alvinCityDescription = 'Explore Alvin, Texas: the 1910 railroad depot, historical museum, Nolan Ryan exhibit, Froberg’s Farm, downtown murals and Bob Briscoe Park.';
+export function assertAlvinCitySnippet(body, label) {
+  const head = body.match(/<head\b[^>]*>[\s\S]*?<\/head\s*>/i)?.[0] ?? '';
+  const tags = [...head.matchAll(/<meta\b[^>]*>/gi)].map(([tag])=>tag);
+  for (const key of ['description','og:description','twitter:description']) {
+    const matches = tags.filter(tag => {
+      const attr = key === 'og:description' ? 'property' : 'name';
+      return tag.match(new RegExp('\\b'+attr+'=["\']([^"\']+)["\']','i'))?.[1] === key;
+    });
+    const value = matches[0]?.match(/\bcontent=["']([^"']*)["']/i)?.[1];
+    if (matches.length !== 1 || value !== alvinCityDescription || value.length > 160 || /…|\.\.\.$/.test(value)) {
+      throw new Error('/city/alvin ' + label + ' missing, duplicate or clipped ' + key);
+    }
+  }
+}
 function assertTexasDataContents(path, body) {
   const requireText = (value) => {
     if (!body.includes(value)) throw new Error('Texas Data production content missing: ' + value);
@@ -589,6 +604,7 @@ for (const path of plan.selectedPaths) {
           markers['/destination/alvin-historical-museum'].push('$5', '12 and under', '2026');
         }
         const verifyAlvin = (body, label) => {
+          if (path === '/city/alvin') assertAlvinCitySnippet(body, label);
           const visible = body.replace(/<(script|style|noscript)\b[^>]*>[\s\S]*?<\/\1\s*>/gi, ' ').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ');
           for (const marker of markers[path]) {
             if (!(marker.startsWith('/') ? body.includes(marker) : visible.includes(marker))) throw new Error(path + ' ' + label + ' missing ' + marker);

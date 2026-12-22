@@ -37,7 +37,7 @@ jobs:
           node scripts/data/validate-high-school-football-platform.mjs
           if [ "$(jq -r .batch.state docs/football-authority/REGISTRY.json)" = 'VERIFIED_BATCH_034_24_COMPLETE_WITH_MESQUITE_PTAA_HOLD' ]; then
             node --input-type=module -e "import fs from 'node:fs'; import assert from 'node:assert/strict'; import {certifiedBatch034} from './scripts/ci/football-b034-intake.mjs'; assert.ok(certifiedBatch034(JSON.parse(fs.readFileSync('docs/football-authority/REGISTRY.json'))));"
-          elif [ "$(jq -r .batch.state docs/football-authority/REGISTRY.json)" = ASSIGNED_BATCH_035 ]; then
+          elif [[ "$(jq -r .batch.state docs/football-authority/REGISTRY.json)" =~ ^(ASSIGNED_BATCH_035|VERIFIED_BATCH_035_COMPLETE|ASSIGNED_BATCH_036|VERIFIED_BATCH_036_COMPLETE|ASSIGNED_BATCH_037|VERIFIED_BATCH_037_COMPLETE|ASSIGNED_BATCH_038|VERIFIED_BATCH_038_COMPLETE|ASSIGNED_BATCH_039)$ ]]; then
             node --test scripts/ci/football-b035-*.test.mjs
           else
             node scripts/ci/verify-football-b034-production.mjs --check-bootstrap

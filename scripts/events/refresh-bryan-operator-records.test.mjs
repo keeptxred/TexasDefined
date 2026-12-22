@@ -1,0 +1,14 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {evaluate,reconcile,exactSources} from './refresh-bryan-operator-records.mjs';
+const key='bryan-nye-bar-crawl:2026-12-31',pin=exactSources[key];
+const row={slug:'bryan-nye-bar-crawl',startDate:'2026-12-31',startTime:'7:00 PM',endDate:'2027-01-01',endTime:'12:30 AM',status:'scheduled',summary:'Original',lastVerifiedAt:'2026-12-21'};
+const event={'@type':'SocialEvent',name:pin.name,startDate:'2026-12-31T19:00:00-06:00',endDate:'2027-01-01T00:30:00-06:00',eventStatus:'https://schema.org/EventCancelled',url:pin.url,location:{address:{streetAddress:pin.address}}};
+const html=(e=event,visible='This event has been cancelled')=>'<main><h1>'+pin.name+'</h1><p>'+pin.address+'</p><p>'+visible+'</p></main><script type="application/ld+json">'+JSON.stringify(e)+'</script>';
+test('exact structured and visible cancellation updates only dated occurrence',()=>{const proof=evaluate(row,html(),pin.url);assert.equal(proof.state,'cancelled');const source='const operatorRecords: TexasEventRecord[] = '+JSON.stringify([row])+';';const out=reconcile(source,{[key]:proof},'2026-12-22');assert.equal(out.changed,1);assert.match(out.content,/"status": "cancelled"/);assert.match(out.content,/"startDate": "2026-12-31"/);assert.equal(reconcile(out.content,{[key]:proof},'2026-12-22').changed,0);});
+test('unsupported venue, date, missing explicit cancellation, wrong source and repeated events cannot write',()=>{for(const [e,visible,url] of [[{...event,location:{address:{streetAddress:'wrong'}}},undefined,pin.url],[{...event,startDate:'2027-01-02T19:00:00-06:00'},undefined,pin.url],[event,'Cancellation policy',pin.url],[event,undefined,'https://example.org/event'],[[event,event],undefined,pin.url],[{...event,name:'Other event'},undefined,pin.url],[{...event,eventStatus:'https://schema.org/EventRescheduled'},undefined,pin.url],[{...event,url:'https://example.org/event'},undefined,pin.url]])assert.equal(evaluate(row,html(e,visible),url).state,'review');const src='const operatorRecords: TexasEventRecord[] = '+JSON.stringify([row])+';';assert.deepEqual(reconcile(src,{[key]:{state:'review'}},'2026-12-22'),{changed:0,content:src});});
+test('unchanged official structured event does not restamp; reinstatement requires review',()=>{const current={...event,eventStatus:'https://schema.org/EventScheduled'};assert.equal(evaluate(row,html(current,'Scheduled event'),pin.url).state,'unchanged');assert.equal(evaluate({...row,status:'cancelled'},html(current,'Scheduled event'),pin.url).state,'review');});
+
+test('unrelated main notice cannot cancel a non-visible edition',()=>{assert.equal(evaluate(row,html().replace('<h1>'+pin.name+'</h1>','<h1>Another event</h1>'),pin.url).state,'review');});
+
+test('a separate structured event on the page prevents an inferred cancellation',()=>{assert.equal(evaluate(row,html([event,{...event,name:'Unrelated event'}]),pin.url).state,'review');});

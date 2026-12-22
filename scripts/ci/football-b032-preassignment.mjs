@@ -1,4 +1,8 @@
+import {batch039PreAssignmentView} from './football-b039-intake.mjs';
+import {batch038PreAssignmentView} from './football-b038-intake.mjs';
 import {batch035PreAssignmentView} from './football-b035-intake.mjs';
+import {batch036PreAssignmentView} from './football-b036-intake.mjs';
+import {batch037PreAssignmentView} from './football-b037-intake.mjs';
 import {batch033PreAssignmentView} from './football-b033-intake.mjs';
 import {batch034PreAssignmentView} from './football-b034-intake.mjs';
 import {createHash} from 'node:crypto';
@@ -8,7 +12,7 @@ export const B032_ASSIGNMENT=Object.freeze({"number":32,"slugs":["longview-sprin
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 export function batch032PreAssignmentView(reg){
  const original=reg;
- reg=batch032AssignedHistoryView(batch033PreAssignmentView(batch034PreAssignmentView(batch035PreAssignmentView(reg))));
+ reg=batch032AssignedHistoryView(batch033PreAssignmentView(batch034PreAssignmentView(batch035PreAssignmentView(batch036PreAssignmentView(batch037PreAssignmentView(batch038PreAssignmentView(batch039PreAssignmentView(reg))))))));
  if(!same(reg?.batch,B032_ASSIGNMENT)||reg.schoolRecords?.length!==1292||reg.completedBatches?.length!==31||reg.counts?.VERIFIED!==755||reg.counts.NOT_REVIEWED!==537||reg.counts.IMPLEMENTED!==0)return original;
  const slugs=B032_ASSIGNMENT.slugs, rows=reg.schoolRecords;
  if(rows.filter(r=>r.batch===32).length!==25||!same(rows.filter(r=>r.status==='NOT_REVIEWED'&&(r.batch===null||r.batch===32)).slice(0,25).map(r=>r.slug),slugs))return original;

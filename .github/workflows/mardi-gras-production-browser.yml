@@ -5,6 +5,8 @@ on:
     branches: [main]
     paths:
       - 'scripts/ci/verify-mardi-gras-browser.mjs'
+      - 'scripts/ci/scope-mardi-gras-acceptance.mjs'
+      - 'scripts/ci/scope-mardi-gras-acceptance.test.mjs'
       - '.github/workflows/mardi-gras-production-browser.yml'
       - 'scripts/events/check-mardi-gras-official-sources.mjs'
       - 'scripts/events/check-mardi-gras-official-sources.test.mjs'
@@ -47,6 +49,7 @@ jobs:
         run: |
           node --check scripts/ci/verify-mardi-gras-browser.mjs
           node scripts/ci/verify-mardi-gras-browser.mjs --self-test
+          node --test scripts/ci/scope-mardi-gras-acceptance.test.mjs
       - name: Test official-source normalization and protected 2027 publication guard
         run: |
           node --test scripts/events/check-mardi-gras-official-sources.test.mjs scripts/events/parse-mardi-gras-official-facts.test.mjs scripts/events/sync-mardi-gras-protected-2027.test.mjs
@@ -66,16 +69,37 @@ jobs:
         with:
           ref: ${{ github.event.workflow_run.head_sha || 'main' }}
           fetch-depth: 2
+      - name: Download exact protected release change plan
+        if: github.event_name == 'workflow_run'
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          name: production-change-plan-${{ github.event.workflow_run.id }}
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ github.token }}
+          path: .artifacts/acceptance-change-plan
+      - name: Scope the triggering release before pinning production
+        id: scope
+        env:
+          DEPLOYED_SHA: ${{ github.event.workflow_run.head_sha || github.sha }}
+        run: node scripts/ci/scope-mardi-gras-acceptance.mjs .artifacts/acceptance-change-plan/production-change-plan.json
       - name: Resolve canonical Worker to signed successful source release
+        if: steps.scope.outputs.changed == 'yes'
         id: release
         env:
           GH_TOKEN: ${{ github.token }}
+          EXPECTED_RELEASE_SHA: ${{ github.event.workflow_run.head_sha || '' }}
         shell: bash
         run: |
           set -euo pipefail
           for attempt in 1 2 3 4 5; do
             node scripts/ci/pin-football-b010-production-release.mjs
             if grep -q '^ready=true$' "$GITHUB_OUTPUT"; then
+              pinned_sha="$(sed -n 's/^sha=//p' "$GITHUB_OUTPUT" | tail -n 1)"
+              if [[ -n "$EXPECTED_RELEASE_SHA" && "$pinned_sha" != "$EXPECTED_RELEASE_SHA" ]]; then
+                echo "Triggering release is no longer the active signed Worker; decline browser certification." >&2
+                exit 1
+              fi
               echo "Signed active Worker release pinned on attempt $attempt"
               exit 0
             fi
@@ -84,41 +108,11 @@ jobs:
           echo 'No signed source/Worker proof; decline browser certification.' >&2
           exit 1
       - name: Check out exactly verified published source
+        if: steps.scope.outputs.changed == 'yes'
         uses: actions/checkout@v4
         with:
           ref: ${{ steps.release.outputs.sha }}
           fetch-depth: 2
-      - name: Only check a Mardi Gras-affecting deployed change
-        id: scope
-        shell: bash
-        run: |
-          set -euo pipefail
-          if [[ "$GITHUB_EVENT_NAME" == 'workflow_dispatch' || "$GITHUB_EVENT_NAME" == 'issue_comment' ]] ||
-             git diff --name-only HEAD^ HEAD -- \
-               'src/data/major-event-expanded-authority-tranche25.server.ts' \
-               'src/data/major-event-expanded-authority-tranche52.server.ts' \
-               'src/data/major-event-schema-enrichment-batch6.server.ts' \
-               'src/data/major-event-schema-enrichment-batch27.server.ts' \
-               'src/data/major-event-schema-enrichment-batch32.server.ts' \
-               'src/routes/events.mardi-gras.lazy.tsx' \
-               'src/routes/event.$slug.tsx' \
-               'src/routes/event.$slug.lazy.tsx' \
-               'src/data/events/mardi-gras-new-festivals-2027.server.ts' \
-               'src/data/events/mardi-gras-companion-events-2027.server.ts' \
-               'scripts/events/check-mardi-gras-official-sources.mjs' \
-               'scripts/events/parse-mardi-gras-official-facts.mjs' \
-               'scripts/events/sync-mardi-gras-protected-2027.mjs' \
-               'src/data/events/mardi-gras-verified-source-updates.json' \
-               'src/data/events/mardi-gras-auto-published.server.ts' \
-               'src/data/major-event-page.server.ts' \
-               'scripts/ci/verify-authority-canonical-freshness.mjs' \
-               'scripts/ci/verify-mardi-gras-browser.mjs' \
-               '.github/workflows/mardi-gras-production-browser.yml' | grep -q .; then
-            echo "changed=yes" >> "$GITHUB_OUTPUT"
-          else
-            echo "changed=no" >> "$GITHUB_OUTPUT"
-            echo "Unrelated release: no Mardi Gras browser check."
-          fi
       - name: Prepare existing Chrome and temporary pinned Playwright core
         if: steps.scope.outputs.changed == 'yes'
         shell: bash

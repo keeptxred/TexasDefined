@@ -9,33 +9,60 @@ on:
     paths:
       - '.github/workflows/destination-bryan-source-watch.yml'
       - 'scripts/events/audit-destination-bryan*.mjs'
+      - 'scripts/events/refresh-bryan-*.mjs'
+      - 'scripts/events/finish-bryan-verified-refresh*.sh'
+      - 'scripts/data/validate-bryan-authority.test.mjs'
+      - 'src/data/events/bryan-first-friday-2027.server.ts'
       - 'scripts/events/audit-chamber-event-sources.mjs'
   pull_request:
     paths:
       - '.github/workflows/destination-bryan-source-watch.yml'
       - 'scripts/events/audit-destination-bryan*.mjs'
+      - 'scripts/events/refresh-bryan-*.mjs'
+      - 'scripts/events/finish-bryan-verified-refresh*.sh'
+      - 'scripts/data/validate-bryan-authority.test.mjs'
+      - 'src/data/events/bryan-first-friday-2027.server.ts'
       - 'scripts/events/audit-chamber-event-sources.mjs'
 
 permissions:
   contents: read
   actions: read
-  issues: write
 
 concurrency:
   group: destination-bryan-source-watch-${{ github.event_name == 'pull_request' && github.event.pull_request.number || 'main' }}
   cancel-in-progress: false
 
 jobs:
-  monitor:
+  validate:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Validate change detection and robots safeguards
-        run: node --test scripts/events/audit-destination-bryan.test.mjs
+      - name: Validate deterministic source and protected lifecycle contracts
+        run: |
+          node --test scripts/events/audit-destination-bryan.test.mjs scripts/events/refresh-bryan-operator-records.test.mjs scripts/events/refresh-bryan-evergreen.node-test.mjs scripts/data/validate-bryan-authority.test.mjs
+          bash scripts/events/finish-bryan-verified-refresh.test.sh
+  monitor:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: validate
+    permissions:
+      contents: write
+      actions: write
+      issues: write
+      pull-requests: write
+      statuses: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 110
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
       - name: Retrieve most recent successful baseline
         if: github.event_name != 'pull_request'
         env:
@@ -86,13 +113,96 @@ jobs:
                 ...(c.leadDates??[]).filter(l=>l.dateShownByDiscoverySource).slice(0,8).map(l=>'  - Unverified displayed date '+l.dateShownByDiscoverySource+': '+l.sourceUrl)
               ]),
               ...r.pages.filter(p=>p.state!=='ok').map(p=>'- Source unavailable: '+p.path+' — '+p.state),
-              '', 'Verify actual organizer, edition, dates, venue, admission/access and any changes before editing TexasDefined. Update existing canonical guides/calendar records with original helpful content only. No date rollover, auto-publication, image copying or email sending. Missing listings are not cancellation evidence. Full comparison evidence is in the run artifact.'
+              '', 'Verify actual organizer, edition, dates, venue, admission/access and any changes before editing TexasDefined. Update existing canonical guides/calendar records with original helpful content only. No unsupported date rollover, automatic publication of new leads, image copying or email sending. Deterministic first-party corrections use the separate scoped protected publisher. Missing listings are not cancellation evidence. Full comparison evidence is in the run artifact.'
             ].join('\n');
             // Keep prior actionable findings in the issue timeline; no daily comment spam for identical reports.
             if (!existing) await github.rest.issues.create({owner,repo,title,body:summary});
             else if(r.changes.length || r.unavailable) await github.rest.issues.createComment({owner,repo,issue_number:existing.number,body:summary});
             core.summary.addHeading('Destination Bryan source watch').addRaw(summary);
             await core.summary.write();
+      - name: Reconcile exact dated operator records
+        id: operator
+        continue-on-error: true
+        run: |
+          mkdir -p .artifacts
+          node scripts/events/refresh-bryan-operator-records.mjs --write | tee .artifacts/bryan-operator-reconciliation.json
+      - name: Apply exact current evergreen evidence
+        id: evergreen
+        continue-on-error: true
+        run: node scripts/events/refresh-bryan-evergreen.mjs --apply-verified
+      - name: Refuse incomplete adapter mutations
+        shell: bash
+        env:
+          OPERATOR_OUTCOME: ${{ steps.operator.outcome }}
+          EVERGREEN_OUTCOME: ${{ steps.evergreen.outcome }}
+        run: |
+          set -euo pipefail
+          if [[ "$OPERATOR_OUTCOME" != success ]]; then
+            git restore -- src/data/events/bryan-first-friday-2027.server.ts
+          fi
+          if [[ "$EVERGREEN_OUTCOME" != success ]]; then
+            git restore -- src/data/bryan-city-authority-profile.ts src/data/fixtures/brazos-county-bryan-college-station-aggieland-rivers.ts src/data/thc-historic-landmarks-authority-batch01.ts
+          fi
+      - name: Preserve exact typed source evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bryan-verified-correction-evidence
+          path: |
+            .artifacts/bryan-operator-reconciliation.json
+            .artifacts/bryan-evergreen-plan.json
+          retention-days: 30
+          if-no-files-found: warn
+      - name: Finish or recover deterministic correction through native protection
+        id: finish
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash scripts/events/finish-bryan-verified-refresh.sh
+      - name: Maintain durable actionable source and release exceptions
+        if: always()
+        uses: actions/github-script@v7
+        env:
+          OPERATOR_OUTCOME: ${{ steps.operator.outcome }}
+          EVERGREEN_OUTCOME: ${{ steps.evergreen.outcome }}
+          FINISH_OUTCOME: ${{ steps.finish.outcome }}
+          FINISH_DEFERRED: ${{ steps.finish.outputs.deferred }}
+        with:
+          script: |
+            const fs = require('node:fs');
+            const read=p=>fs.existsSync(p)?JSON.parse(fs.readFileSync(p,'utf8')):null;
+            const r=read('.artifacts/bryan-operator-reconciliation.json');
+            const discovery=read('.artifacts/destination-bryan-watch.json');
+            const pending=Object.entries(r?.observations??{}).filter(([,o])=>o.state==='review').map(([key,o])=>'- '+key+': '+o.reason+' — '+o.sourceUrl);
+            for(const p of discovery?.pages??[])if(p.state!=='ok')pending.push('- Source access: '+p.path+' — '+p.state);
+            for(const change of discovery?.changes??[])for(const lead of change.links??[])pending.push('- New or changed listing: '+lead.sourceUrl+'; confirm actual organizer and edition before writing.');
+            if(process.env.OPERATOR_OUTCOME!=='success')pending.push('- Dated adapter failed; repair actual input or code, do not publish unverified date changes.');
+            if(process.env.EVERGREEN_OUTCOME!=='success')pending.push('- Evergreen adapter failed; check current first-party signal and exact authority slots.');
+            if(process.env.FINISH_DEFERRED==='true')pending.push('- Protected release fence active; recover the same Bryan PR after current signed release/evidence.');
+            if(process.env.FINISH_OUTCOME!=='success')pending.push('- Protected lifecycle failed; reconcile exact pending PR, native run and signed release; never repeat a failed check blindly.');
+            const title='[Events] Bryan date and venue exception queue';
+            const {owner,repo}=context.repo;
+            const issues=await github.paginate(github.rest.issues.listForRepo,{owner,repo,state:'open',per_page:100});
+            const issue=issues.find(i=>!i.pull_request&&i.title===title);
+            // This dedicated deterministic/manual research queue is not an input to the paid-model writer.
+            if(pending.length){
+              const body=['Exact source exceptions; owner #8204. No inference from missing listings or changed schema.',
+                ...pending.slice(0,100),
+                'Action: independently verify the exact operator edition, date/time, venue and access, correct the existing canonical record or guide, run protected checks, publish and verify the dated calendar and linked pages. Recover existing pending Bryan PRs; no duplicates or unverified new events. Separate source error from factual error.'].join('\n');
+              if(!issue)await github.rest.issues.create({owner,repo,title,body});
+              else {
+                const unseen=pending.filter(line=>!String(issue.body??'').includes(line));
+                if(unseen.length){
+                  const next=String(issue.body??'')+'\n\n### Additional unresolved evidence\n'+unseen.join('\n');
+                  if(next.length>60000)throw Error('Exception queue full; preserve existing open work and reconcile it before appending.');
+                  await github.rest.issues.update({owner,repo,issue_number:issue.number,body:next});
+                }
+              }
+            }
+            // A no-change scan never closes or erases a previous unresolved lead.
+      - name: Surface incomplete adapters or release failures
+        if: always() && (steps.operator.outcome == 'failure' || steps.evergreen.outcome == 'failure' || steps.finish.outcome == 'failure')
+        run: exit 1
       - name: Surface complete access failures
         if: github.event_name != 'pull_request' && steps.scan.outcome == 'failure'
         run: exit 1

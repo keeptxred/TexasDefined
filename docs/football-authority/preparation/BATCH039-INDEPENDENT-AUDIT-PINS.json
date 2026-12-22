@@ -1,0 +1,265 @@
+{
+  "assigned": [
+    "pampa",
+    "panhandle",
+    "paradise",
+    "paris",
+    "paris-chisum",
+    "paris-north-lamar",
+    "parish-episcopal",
+    "pasadena",
+    "pasadena-dobie",
+    "pasadena-memorial",
+    "pasadena-rayburn",
+    "pasadena-south-houston",
+    "pathway-academy",
+    "pattonville-prairiland",
+    "pawnee",
+    "pearland",
+    "pearland-dawson",
+    "pearsall",
+    "peaster",
+    "pecos",
+    "penelope",
+    "perrin-whitt",
+    "perryton",
+    "petersburg",
+    "petrolia"
+  ],
+  "identities": {
+    "pampa": {
+      "slug": "pampa",
+      "mascot": "Harvesters",
+      "sourceUrl": "https://www.pampaisd.net/o/hpa/article/3185196",
+      "verifiedAt": "2026-12-17",
+      "sourceLabel": "Official school, district, or governing-body mascot evidence"
+    },
+    "panhandle": {
+      "slug": "panhandle",
+      "mascot": "Panthers",
+      "sourceUrl": "https://www.panhandleisd.net/page/high-school",
+      "verifiedAt": "2026-12-17",
+      "sourceLabel": "Official school, district, or governing-body mascot evidence"
+    },
+    "paradise": {
+      "slug": "paradise",
+      "mascot": "Panthers",
+      "sourceUrl": "https://pisd.net/pdf/Panther%20Athletics%20Parent%20Letter%202021-22.pdf#page=1",
+      "verifiedAt": "2026-12-17",
+      "sourceLabel": "Official school, district, or governing-body mascot evidence"
+    },
+    "paris": {
+      "slug": "paris",
+      "mascot": "Wildcats",
+      "sourceUrl": "https://www.parisisd.net/",
+      "verifiedAt": "2026-12-17",
+      "sourceLabel": "Official school, district, or governing-body mascot evidence"
+    },
+    "paris-chisum": {
+      "slug": "paris-chisum",
+      "mascot": "Mustangs",
+      "sourceUrl": "https://www.chisumisd.org/index.php?articleID=86981031&pageID=smartSiteFeed&psqFeed=true",
+      "verifiedAt": "2026-12-17",
+      "sourceLabel": "Official school, district, or governing-body mascot evidence"
+    },
+    "paris-north-lamar": {
+      "slug": "paris-north-lamar",
+      "mascot": "Panthers",
+      "sourceUrl": "https://www.northlamar.net/70498_3",
+      "verifiedAt": "2026-12-17",
+      "sourceLabel": "Official school, district, or governing-body mascot evidence"
+    },
+    "parish-episcopal": {
+      "slug": "parish-episcopal",
+      "mascot": "Panthers",
+      "sourceUrl": "https://www.parish.org/athletics/inside-panther-athletics",
+      "verifiedAt": "2026-12-17",
+      "sourceLabel": "Official school, district, or governing-body mascot evidence"
+    },
+    "pasadena": {
+      "slug": "pasadena",
+      "mascot": "Eagles",
+      "sourceUrl": "https://pasadena.pasadenaisd.org/397727_2",
+      "verifiedAt": "2026-12-17",
+      "sourceLabel": "Official school, district, or governing-body mascot evidence"
+    },
+    "pasadena-dobie": {
+      "slug": "pasadena-dobie",
+      "mascot": "Longhorns",
+      "sourceUrl": "https://www.pasadenaisd.org/currentnews?articleID=53879",
+      "verifiedAt": "2026-12-17",
+      "sourceLabel": "Official school, district, or governing-body mascot evidence"
+    },
+    "pasadena-memorial": {
+      "slug": "pasadena-memorial",
+      "mascot": "Mavericks",
+      "sourceUrl": "https://memorial.pasadenaisd.org/campus-history-mission-statement",
+      "verifiedAt": "2026-12-17",
+      "sourceLabel": "Official school, district, or governing-body mascot evidence"
+    },
+    "pasadena-rayburn": {
+      "slug": "pasadena-rayburn",
+      "mascot": "Texans",
+      "sourceUrl": "https://rayburn.pasadenaisd.org/52156_2",
+      "verifiedAt": "2026-12-17",
+      "sourceLabel": "Official school, district, or governing-body mascot evidence"
+    },
+    "pasadena-south-houston": {
+      "slug": "pasadena-south-houston",
+      "mascot": "Trojans",
+      "sourceUrl": "https://southhoustonhs.pasadenaisd.org/12435_4",
+      "verifiedAt": "2026-12-17",
+      "sourceLabel": "Official school, district, or governing-body mascot evidence"
+    },
+    "pattonville-prairiland": {
+      "slug": "pattonville-prairiland",
+      "mascot": "Patriots",
+      "sourceUrl": "https://www.prairiland.net/18351",
+      "verifiedAt": "2026-12-17",
+      "sourceLabel": "Official school, district, or governing-body mascot evidence"
+    },
+    "pearland": {
+      "slug": "pearland",
+      "mascot": "Oilers",
+      "sourceUrl": "https://phs.pearlandisd.org/our-school-phs/campus-profile/about-pearland-high-school",
+      "verifiedAt": "2026-12-17",
+      "sourceLabel": "Official school, district, or governing-body mascot evidence"
+    },
+    "pearland-dawson": {
+      "slug": "pearland-dawson",
+      "mascot": "Eagles",
+      "sourceUrl": "https://dhs.pearlandisd.org/athletics-dhs/dhs-athletic-calendar",
+      "verifiedAt": "2026-12-17",
+      "sourceLabel": "Official school, district, or governing-body mascot evidence"
+    },
+    "pearsall": {
+      "slug": "pearsall",
+      "mascot": "Mavericks",
+      "sourceUrl": "https://www.pearsallisd.org/article/2777504",
+      "verifiedAt": "2026-12-17",
+      "sourceLabel": "Official school, district, or governing-body mascot evidence"
+    },
+    "peaster": {
+      "slug": "peaster",
+      "mascot": "Greyhounds",
+      "sourceUrl": "https://phs.peaster.net/",
+      "verifiedAt": "2026-12-17",
+      "sourceLabel": "Official school, district, or governing-body mascot evidence"
+    },
+    "pecos": {
+      "slug": "pecos",
+      "mascot": "Eagles",
+      "sourceUrl": "https://www.pbtisd.net/o/phs/article/1995715",
+      "verifiedAt": "2026-12-17",
+      "sourceLabel": "Official school, district, or governing-body mascot evidence"
+    },
+    "penelope": {
+      "slug": "penelope",
+      "mascot": "Wolverines",
+      "sourceUrl": "https://www.penelopeisd.org/apps/news/show_news.jsp?REC_ID=1028770&id=0",
+      "verifiedAt": "2026-12-17",
+      "sourceLabel": "Official school, district, or governing-body mascot evidence"
+    },
+    "perrin-whitt": {
+      "slug": "perrin-whitt",
+      "mascot": "Pirates",
+      "sourceUrl": "https://www.pwcisd.net/",
+      "verifiedAt": "2026-12-17",
+      "sourceLabel": "Official school, district, or governing-body mascot evidence"
+    },
+    "perryton": {
+      "slug": "perryton",
+      "mascot": "Rangers",
+      "sourceUrl": "https://perrytonisd.org/47024_1",
+      "verifiedAt": "2026-12-17",
+      "sourceLabel": "Official school, district, or governing-body mascot evidence"
+    },
+    "petersburg": {
+      "slug": "petersburg",
+      "mascot": "Buffaloes",
+      "sourceUrl": "https://www.petersburgisd.net/live-feed?page_no=10",
+      "verifiedAt": "2026-12-17",
+      "sourceLabel": "Official school, district, or governing-body mascot evidence"
+    },
+    "petrolia": {
+      "slug": "petrolia",
+      "mascot": "Pirates",
+      "sourceUrl": "https://petroliacisd.org/19610_4",
+      "verifiedAt": "2026-12-17",
+      "sourceLabel": "Official school, district, or governing-body mascot evidence"
+    }
+  },
+  "counties": {
+    "pampa": "gray",
+    "panhandle": "carson",
+    "paradise": "wise",
+    "paris": "lamar",
+    "paris-chisum": "lamar",
+    "paris-north-lamar": "lamar",
+    "parish-episcopal": "dallas",
+    "pasadena": "harris",
+    "pasadena-dobie": "harris",
+    "pasadena-memorial": "harris",
+    "pasadena-rayburn": "harris",
+    "pasadena-south-houston": "harris",
+    "pattonville-prairiland": "lamar",
+    "pearland": "brazoria",
+    "pearland-dawson": "brazoria",
+    "pearsall": "frio",
+    "peaster": "parker",
+    "pecos": "reeves",
+    "penelope": "hill",
+    "perrin-whitt": "jack",
+    "perryton": "ochiltree",
+    "petersburg": "hale",
+    "petrolia": "clay"
+  },
+  "heldSources": {
+    "pathway-academy": [
+      "https://realignment.uiltexas.org/alignments/2026/2AD2FB2026.pdf",
+      "https://www.uiltexas.org/files/alignments/FB2AD2_Rvsd10-19.pdf",
+      "https://www.pathwayhc.org/athletics",
+      "https://www.pathwayhc.org/staff",
+      "https://www.pathwayhc.org/_files/ugd/bf9188_86c19a9e869c48d89602c4a06a345443.pdf",
+      "https://www.pathwayhc.org/board-meetings",
+      "https://docs.google.com/document/d/1fPv12g1-_2h0ioROaPLQh-7Uqpq4-B5VDvHOgS1FC7M/edit?usp=sharing",
+      "https://www.lockneyisd.net/apps/events/2026/10/9/54401806/?REC_ID=54401806&id=0",
+      "https://www.lockneyisd.net/apps/events/2026/10/8/54404203/?REC_ID=54404203&id=0",
+      "https://www.myplainview.com/sports/article/lockney-starts-district-play-blowout-win-pathway-22471021.php",
+      "https://www.floydcountyrecord.com/2026/10/12/dominant-longhorns-blitz-pathway-academy-in-60-0-home-shutout/",
+      "https://www.firstalert7.com/2026/10/14/pathway-academy-suspends-2026-football-season/",
+      "https://sports.yahoo.com/articles/big-spring-pathway-cancels-football-205240857.html"
+    ],
+    "pawnee": [
+      "https://www.uiltexas.org/files/alignments/1AD2FB_Rvsd6-15.pdf",
+      "https://pawneeisd.net/athletics",
+      "https://pawneeisd.net/contact",
+      "https://www.rungeisd.org/vimages/shared/vnews/stories/4db8629881569/stinger_merge.pdf",
+      "https://www.nbcdfw.com/news/sports/hs-sports/big-game-friday-texas-high-school-football-scores-for-sept-17-19/4078611/",
+      "https://dev.texasfootball.com/team/pawnee-indians",
+      "https://www.pigskinprep.com/showweeklyscoresdetail.asp?cid=5&wk=4&yr=2026",
+      "https://www.maxpreps.com/tx/football/26-27/district/division-1a-6-man-2/?leagueid=1745939b-9e38-4912-8185-c2819799f6ed"
+    ]
+  },
+  "sourceCommit": "58b67fa08cb7722a6da6e97802cc7aeec5c1705c",
+  "workerVersion": "2ba718f3-f3c7-45e9-9e6d-be02fec1c728",
+  "deployRun": "50801477181",
+  "deployAttempt": "1",
+  "ledgerId": "8727052307",
+  "evidenceRun": "50806788838",
+  "evidenceAttempt": "1",
+  "chromeJobId": 156794507582,
+  "artifactId": 17440343628,
+  "bytes": 116164917,
+  "sha256": "f1246291cbbf714cc4350bceb92a66537eee7a274db7fbcf35e515c07aec6a7a",
+  "sourceBlobs": {
+    "docs/football-authority/REGISTRY.json": "be7da66a96b278968aad1a19899f8e111f27c4dd",
+    "scripts/ci/football-b039-intake.mjs": "ebe3387f750a0b9664dd6f51d5e2732a50ecdafc",
+    "scripts/ci/verify-football-b039-held-status-production.mjs": "9b2f92a1a26fe8a0d02a815eaa48ae7b8acec1e6",
+    "scripts/ci/verify-football-b039-production.mjs": "925cbd2228d8dbfecd2fe0412f38ef229a449b74",
+    "src/data/high-school-football/google-index-eligibility.generated.json": "23b64dbdc2787f597a9a8bf3d0a15354f66081a7",
+    "src/data/high-school-football/school-identities.ts": "d7ef96a8689afe45b2c6b96b9ac53b57d98d8d61",
+    "src/data/high-school-football/batch039-county-edges.ts": "55d966b81d6f02381b9ae2237876ea3548b3459b",
+    "src/data/high-school-football/b039-held-football-status.ts": "d74cc79155247647b93882bf780455f9e9d8112e"
+  }
+}

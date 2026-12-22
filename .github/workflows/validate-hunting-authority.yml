@@ -8,6 +8,7 @@ on:
       - 'src/data/hunting/**'
       - 'src/routes/hunting*'
       - 'src/components/hunting/**'
+      - 'public/images/hunting/rio-grande-wild-turkey-buffalo-lake.webp'
       - 'scripts/data/check-turkey-regulations.mjs'
       - 'scripts/data/refresh-turkey-season-calendar.mjs'
       - 'scripts/data/refresh-turkey-season-calendar.test.mjs'
@@ -88,3 +89,12 @@ jobs:
           node --check scripts/data/refresh-turkey-authority-quarterly.mjs
           bash -n scripts/automation/monitor-turkey-regulations.sh
           bash -n scripts/automation/refresh-turkey-authority-quarterly.sh
+
+      - name: Prove turkey photo credit, rights and map links in Chromium before deployment
+        shell: bash
+        run: |
+          set -euo pipefail
+          export CHROME_BIN="$(command -v google-chrome || command -v chromium || command -v chromium-browser)"
+          test -n "$CHROME_BIN"
+          npm install --prefix /tmp/texasdefined-wp-qa --no-save --no-package-lock --ignore-scripts playwright-core@1.56.1
+          node scripts/ci/verify-turkey-hunting-browser.mjs --source-media-fixture

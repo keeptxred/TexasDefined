@@ -1,4 +1,5 @@
 import { additionalBroadcastArchiveImages, reviewedBroadcastArchiveRights } from "./broadcast-museum-archive";
+import { broadcastMuseumEditorialIllustration, broadcastMuseumBuildingRendering } from "./broadcast-museum-editorial-illustration";
 import { describe, expect, it } from "vitest";
 import { museumAuthorityDossiers } from "./museum-authority-network";
 import { museumVisitorFaqs } from "./museum-visitor-faqs";
@@ -49,6 +50,38 @@ describe("Texas Broadcast Museum original 2026 radio heritage", () => {
     expect(references).toContain("https://www.loc.gov/collections/edison-company-motion-pictures-and-sound-recordings/articles-and-essays/history-of-edison-sound-recordings/history-of-the-cylinder-phonograph/");
     expect(museumAuthorityDossiers[museum.slug].connections.some(link => link.href === "/destination/sixth-floor-museum-at-dealey-plaza")).toBe(true);
     expect(museumAuthorityDossiers["sixth-floor-museum-at-dealey-plaza"].connections.some(link => link.href === "/destination/texas-broadcast-museum-kilgore")).toBe(true);
+  });
+  it("keeps the supplemental AI illustration separate from documentary evidence", () => {
+    const museum = statewideMuseumExpansionWave4Destinations.find(entry => entry.slug === "texas-broadcast-museum-kilgore")!;
+    expect(broadcastMuseumEditorialIllustration).toEqual({
+        "src": "/images/texas-broadcast-museum-editorial-illustration.webp",
+        "width": 1280,
+        "height": 853,
+        "alt": "Illustration of a vintage tabletop radio, television, microphone, studio camera and control console.",
+        "caption": "AI-generated editorial illustration of vintage broadcasting equipment; not a photograph of the Texas Broadcast Museum or its collection.",
+        "credit": "Texas Defined · AI-generated editorial illustration"
+    });
+    expect(museum.hero.src).not.toContain(broadcastMuseumEditorialIllustration.src);
+    expect(museum.gallery?.some(item => item.image.src.includes(broadcastMuseumEditorialIllustration.src))).toBe(false);
+    expect(museum.gallery).toHaveLength(6);
+    expect(additionalBroadcastArchiveImages).toHaveLength(4);
+    expect(broadcastMuseumEditorialIllustration).not.toHaveProperty("license");
+    expect(broadcastMuseumEditorialIllustration).not.toHaveProperty("creator");
+    expect(broadcastMuseumBuildingRendering).toEqual({
+        "src": "/images/texas-broadcast-museum-building-rendering.webp",
+        "width": 1279,
+        "height": 853,
+        "alt": "AI-generated architectural rendering of the Texas Broadcast Museum’s original building at 416 E Main Street in Kilgore.",
+        "caption": "AI-generated architectural approximation of the Texas Broadcast Museum’s original building at 416 E Main Street, based on reference imagery published in Radio World on December 13, 2024. Not a documentary photograph, current exterior verification, or a wayfinding image.",
+        "credit": "Texas Defined · AI-generated architectural rendering",
+        "referenceUrl": "https://www.radioworld.com/news-and-business/texas-broadcast-museum-launches-email-magazine",
+        "referenceLabel": "2024 architectural reference: Radio World"
+    });
+    expect(broadcastMuseumBuildingRendering.src).not.toBe(broadcastMuseumEditorialIllustration.src);
+    expect(museum.hero.src).not.toContain(broadcastMuseumBuildingRendering.src);
+    expect(museum.gallery?.some(item => item.image.src.includes(broadcastMuseumBuildingRendering.src))).toBe(false);
+    expect(broadcastMuseumBuildingRendering).not.toHaveProperty("license");
+    expect(broadcastMuseumBuildingRendering).not.toHaveProperty("creator");
   });
   it("uses rights-cleared historical images and distinguishes them from the current museum", () => {
     const museum = statewideMuseumExpansionWave4Destinations.find((entry) => entry.slug === "texas-broadcast-museum-kilgore")!;

@@ -2,6 +2,128 @@
 // This is an audit, not a content publisher. Reports failures for editorial follow-up.
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 
+// TIGERweb can transiently refuse a hosted connection before any HTTP response.
+ // Retrying the same pinned endpoint once is not independent evidence or a source waiver.
+const tigerTemporaryCodes = new Set(["ECONNREFUSED","ECONNRESET","ETIMEDOUT","EAI_AGAIN","UND_ERR_CONNECT_TIMEOUT","TimeoutError"]);
+const tigerCode = error => error?.cause?.code ?? error?.code ?? (error?.name === "TimeoutError" ? error.name : null);
+async function readCivicSource(url, timeout, headers, {
+  request = fetch,
+  pause = milliseconds => new Promise(resolve => setTimeout(resolve, milliseconds)),
+} = {}) {
+  const attempt = () => request(url, { signal: AbortSignal.timeout(timeout), ...(headers ? { headers } : {}) });
+  try { return await attempt(); } catch (error) {
+    if (new URL(url).hostname !== "tigerweb.geo.census.gov" || !tigerTemporaryCodes.has(tigerCode(error))) throw error;
+    console.warn("TIGERweb official source transport " + tigerCode(error) + "; retrying the same URL once: " + url);
+    await pause(750);
+    try { return await attempt(); } catch (retryError) {
+      const code = tigerCode(retryError);
+      throw new Error("TIGERweb official source transport failed after 2 attempts" +
+        (tigerTemporaryCodes.has(code) ? " [" + code + "]" : "") + ": " + url, { cause: retryError });
+    }
+  }
+}
+
+if (process.argv.includes("--self-test-census-transport")) {
+  const { default: assert } = await import("node:assert/strict");
+  const census = "https://tigerweb.geo.census.gov/arcgis/fixture";
+  const conn = () => new TypeError("fetch failed", {cause: {code: "ECONNREFUSED"}});
+  const reqs = [], waits = [];
+  const good = await readCivicSource(census, 12000, {accept:"text/html"}, { request: async (url, options) => {
+    reqs.push([url,options.signal,options.headers.accept]);
+    if(reqs.length===1) throw conn();
+    return new Response("official response", {status:200});
+  }, pause: async ms => waits.push(ms) });
+  assert.equal(await good.text(), "official response");
+  assert.deepEqual(reqs.map(([url,,header]) => [url,header]), [[census,"text/html"],[census,"text/html"]]);
+  assert.notEqual(reqs[0][1],reqs[1][1], "fresh timeout on bounded retry");
+  assert.deepEqual(waits,[750]);
+  let fails=0;
+  await assert.rejects(readCivicSource(census, 12000, null, {request:async()=>{fails++;throw conn();},pause:async()=>{}}), /after 2 attempts.*ECONNREFUSED/);
+  assert.equal(fails,2);
+  for(const status of [401,403,404,410,429,503]){
+    let calls=0;
+    const response=await readCivicSource(census, 12000, null, {request:async()=>{calls++;return new Response("HTTP failure",{status});},pause:async()=>assert.fail("HTTP cannot trigger transport retry")});
+    assert.equal(response.status,status);assert.equal(calls,1);
+  }
+  let tls=0;
+  await assert.rejects(readCivicSource(census, 12000, null, {request:async()=>{tls++;throw new TypeError("TLS failure",{cause:{code:"CERT_HAS_EXPIRED"}});},
+    pause:async()=>assert.fail("No certificate failure retries")}),/TLS failure/);
+  assert.equal(tls,1);
+  let other=0;
+  await assert.rejects(readCivicSource("https://www.census.gov/fixture",12000,null,{request:async()=>{other++;throw conn();},pause:async()=>assert.fail("Other hosts unchanged")}),/fetch failed/);
+  assert.equal(other,1);
+  console.log("Alvin/Brazoria TIGERweb transport controls passed; source and Civic content validation unchanged.");
+  process.exit(0);
+}
+
+
+const documentHeaderNames = ["x-texasdefined-worker-version", "cf-ray", "cf-cache-status", "cache-control", "content-type", "retry-after", "age"];
+async function readLiveAuthorityDocument(url, observation, {
+  request = fetch, clock = () => performance.now(),
+  sourceSha = process.env.GITHUB_SHA?.slice(0,12) ?? "manual",
+} = {}) {
+  const requestedUrl = url + "?alvin-authority=" + sourceSha;
+  const started = clock();
+  Object.assign(observation, { requestedUrl, outcome: null, status: null, finalUrl: null, headers: {} });
+  try {
+    const response = await request(requestedUrl, {
+      headers: { "user-agent": "TexasDefined scheduled source integrity check/1.0", "cache-control": "no-cache" },
+      signal: AbortSignal.timeout(25000),
+    });
+    observation.outcome = "http";
+    observation.status = response.status;
+    observation.finalUrl = response.url || null;
+    for (const name of documentHeaderNames) {
+      const value = response.headers.get(name);
+      if (value !== null) observation.headers[name] = value;
+    }
+    // Gateway or unavailable-page HTML is not the requested canonical document.
+    // Its status remains a blocking failure; never derive content/indexability
+    // judgments from an error body or accept a partial successful response.
+    if (response.status !== 200) {
+      await response.body?.cancel();
+      return null;
+    }
+    return await response.text();
+  } catch (error) {
+    observation.outcome = "retrieval-error";
+    const code = error?.cause?.code ?? error?.code;
+    observation.code = typeof code === "string" && /^[A-Z0-9_]{1,64}$/.test(code) ? code : null;
+    throw error;
+  } finally { observation.elapsedMs = Math.max(0, Math.round(clock() - started)); }
+}
+
+if (process.argv.includes("--self-test-live-document")) {
+  const { default: assert } = await import("node:assert/strict");
+  const url = "https://texasdefined.com/city/alvin", fixture = "abc123";
+  let requests = 0, clock = 0;
+  for (const status of [200, 206, 301, 403, 404, 410, 429, 503]) {
+    const observation = {};
+    const html = await readLiveAuthorityDocument(url, observation, {
+      sourceSha: fixture, clock: () => clock+=8,
+      request: async (actual, options) => {
+        requests++;
+        assert.equal(actual, url + "?alvin-authority=" + fixture);
+        assert.equal(options.headers["cache-control"], "no-cache");
+        return new Response("fixture body", {status, headers: {"cf-ray":"example-LAX","cache-control":"no-store","x-private":"not collected", ...(status===200?{"x-texasdefined-worker-version":"worker"}:{})}});
+      },
+    });
+    assert.equal(html, status === 200 ? "fixture body" : null);
+    assert.equal(observation.status, status);
+    assert.equal(observation.outcome, "http");
+    assert.equal(observation.elapsedMs, 8);
+    assert.equal(observation.headers["cf-ray"], "example-LAX");
+    assert.equal(observation.headers["x-private"], undefined);
+    assert.equal(observation.headers["x-texasdefined-worker-version"], status === 200 ? "worker" : undefined);
+  }
+  const failed = {}, refusal = new TypeError("fetch failed", {cause:{code:"ECONNREFUSED"}});
+  await assert.rejects(readLiveAuthorityDocument(url, failed, {request: async () => {requests++; throw refusal;}}), error => error === refusal);
+  assert.equal(failed.outcome,"retrieval-error"); assert.equal(failed.status,null); assert.equal(failed.code,"ECONNREFUSED");
+  assert.equal(requests,9,"one request per fixture; no retry, bypass or fallback");
+  console.log("Alvin public-document evidence controls passed; non-200 remains blocking and cannot supply semantic evidence.");
+  process.exit(0);
+}
+
 const targets = [
   {
     path: '/city/alvin',
@@ -18,6 +140,7 @@ const targets = [
 ];
 
 const checks = [];
+const liveDocuments = [];
 const check = (name, passed, detail) => checks.push({ name, passed, detail });
 const normalize = (text) => text.replace(/&(?:#39|apos);/g, "'").replace(/&amp;/g, '&').replace(/\s+/g, ' ');
 const source = {
@@ -42,6 +165,7 @@ const museumRecord = museumFiles[0].split('slug: "alvin-historical-museum"')[1]?
 const museumDossier = museumFiles[1].split('"alvin-historical-museum": {')[1]?.split('\n  },')[0] ?? '';
 check('Alvin museum documented seasonal admission', museumRecord.includes('2026 Summer Museum Passport') && museumRecord.includes('$5 admission') && museumDossier.includes('https://bcsummerpassport.org/sites/') && museumDossier.includes('confirm current'), 'Published 2026 admission with explicit current-price caveat');
 check('Museum visitor copy', !!museumRecord && !!museumDossier && !/Explain the difference|its exhibi"|inventing a fr"/.test(museumRecord + museumDossier), 'No known truncated text or editorial instruction');
+check('Alvin responsible museum organization', museumRecord.includes('managingAuthority: "Alvin Museum Society, in partnership with the City of Alvin"') && museumDossier.includes('https://alvinmuseum.org/tour-01_intro-to-museum/'), 'Operator’s institutional history identifies the society and city partnership');
 const alvinFaqSource = await readFile('src/data/museum-visitor-faqs.ts', 'utf8');
 const alvinFaq = alvinFaqSource.split('"alvin-historical-museum": [')[1]?.split('\n  "el-paso-holocaust-museum": [')[0] ?? '';
 check('Alvin museum depot FAQ primary-record date', alvinFaq.includes('October 25, 1910') && alvinFaq.includes('100003467.pdf') && alvinFaq.includes('city visitor listing instead says 1907') && !alvinFaq.includes('the 1907 depot'), 'Preserve primary National Register chronology in visitor FAQs');
@@ -187,7 +311,7 @@ if (process.env.GITHUB_EVENT_NAME !== 'pull_request') {
     try {
       let payload;
       try {
-        const response = await fetch(rankSnapshot.sourceUrl, { signal: AbortSignal.timeout(25000) });
+        const response = await readCivicSource(rankSnapshot.sourceUrl, 25000);
         if (!response.ok) throw new Error('HTTP ' + response.status);
         payload = await response.json();
       } catch (error) {
@@ -217,7 +341,7 @@ if (process.env.GITHUB_EVENT_NAME !== 'pull_request') {
       let directStatus = 0;
       let directError = '';
       try {
-        const response = await fetch(url, { signal: AbortSignal.timeout(12000), headers: {'user-agent':'TexasDefined scheduled source integrity check/1.0'} });
+        const response = await readCivicSource(url, 12000, {'user-agent':'TexasDefined scheduled source integrity check/1.0'});
         directStatus = response.status;
         if (response.ok) {
           const visible = normalize((await response.text()).replace(/<(script|style|noscript)\b[^>]*>[\s\S]*?<\/\1>/gi, ' ').replace(/<[^>]*>/g, ' '));
@@ -253,13 +377,12 @@ if (process.env.GITHUB_EVENT_NAME !== 'pull_request') {
 for (const target of targets) {
   const url = 'https://texasdefined.com' + target.path;
   try {
-    const response = await fetch(url + '?alvin-authority=' + (process.env.GITHUB_SHA?.slice(0,12) ?? 'manual'), {
-      headers: { 'user-agent': 'TexasDefined scheduled source integrity check/1.0', 'cache-control': 'no-cache' },
-      signal: AbortSignal.timeout(25000),
-    });
-    const html = await response.text();
+    const observation = { path: target.path };
+    liveDocuments.push(observation);
+    const html = await readLiveAuthorityDocument(url, observation);
+    check(url + ' HTTP', observation.status === 200, 'HTTP ' + observation.status + '; elapsed ' + observation.elapsedMs + 'ms; Worker ' + (observation.headers['x-texasdefined-worker-version'] ?? 'missing') + '; CF-Ray ' + (observation.headers['cf-ray'] ?? 'missing'));
+    if (html === null) continue; // HTTP failure recorded; semantic acceptance unavailable.
     const visible = normalize(html.replace(/<(script|style|noscript)\b[^>]*>[\s\S]*?<\/\1\s*>/gi, ' ').replace(/<[^>]*>/g, ' '));
-    check(url + ' HTTP', response.ok, 'HTTP ' + response.status);
     check(url + ' canonical', [...html.matchAll(/<link\b[^>]*>/gi)].some(([tag]) => /\brel=["']canonical["']/i.test(tag) && tag.match(/\bhref=["']([^"']+)["']/i)?.[1] === url), 'Self canonical');
     check(url + ' indexable', !/<meta[^>]+name=["']robots["'][^>]+noindex/i.test(html), 'No robots noindex');
     // The PR verifies researched source content before it is published. On the
@@ -281,6 +404,7 @@ for (const target of targets) {
       check(url + ' direct office contacts', ['Marcel Pierel III','979-849-7792','Kristin R. Bulanek','979-864-1320','Official appraisal district contact details','Official tax office contact details'].every(s=>visible.includes(s)), 'Dated contact facts must actually render; expired or missing facts require editorial review');
       for (const official of ['https://esearch.brazoriacad.org/','https://brazoriacad.org/property-tax-exemption-forms/','https://brazoriacad.org/how-to-efile-a-protest/','https://tax.brazoriacountytx.gov/']) check(url + ' official service ' + official, anchors.includes(official), 'Rendered direct service link');
     }
+    if (target.path === '/destination/alvin-historical-museum' && process.env.GITHUB_EVENT_NAME !== 'pull_request') check(url + ' managing organization quick answer', visible.includes('Who manages Alvin Historical Museum? Alvin Museum Society, in partnership with the City of Alvin'), 'Visible question and actual managing organization; source linked');
     if (target.path === '/destination/alvin-historical-museum' && process.env.GITHUB_EVENT_NAME !== 'pull_request') check(url + ' dated admission evidence', visible.includes('2026') && visible.includes('$5') && visible.includes('12 and under') && anchors.includes('https://bcsummerpassport.org/sites/'), 'Dated sourced price, not guaranteed current tariff');
     if (target.path === '/destination/alvin-historical-museum' && process.env.GITHUB_EVENT_NAME !== 'pull_request') check(url + ' depot FAQ primary chronology', visible.includes('October 25, 1910') && !visible.includes('the 1907 depot') && anchors.includes('https://atlas.thc.texas.gov/NR/pdfs/100003467/100003467.pdf'), 'Published FAQ agrees with National Register and links primary record');
     if (target.path.startsWith('/destination/')) check(url + ' no editorial instruction', !/Explain the difference between the main historic museum/.test(visible), 'No internal editorial language');
@@ -317,6 +441,7 @@ await mkdir('artifacts/alvin-brazoria-authority', { recursive: true });
 await writeFile('artifacts/alvin-brazoria-authority/latest.json', JSON.stringify({
   checkedAt: new Date().toISOString(),
   scope: targets.map((target) => target.path),
+  liveDocuments,
   passed: checks.filter(c=>c.passed).length,
   failed: checks.filter(c=>!c.passed),
   checks,

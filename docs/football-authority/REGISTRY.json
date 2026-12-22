@@ -10,78 +10,53 @@
     "uil": 1268,
     "other": 24,
     "total": 1292,
-    "VERIFIED": 854,
+    "VERIFIED": 977,
     "IMPLEMENTED": 0,
-    "NOT_REVIEWED": 438
+    "NOT_REVIEWED": 315
   },
   "batch": {
-    "number": 35,
+    "number": 41,
     "slugs": [
-      "midland-greenwood",
-      "midland-lee",
-      "midlothian",
-      "midlothian-heritage",
-      "milano",
-      "mildred",
-      "miles",
-      "milford",
-      "millsap",
-      "mineola",
-      "mineral-wells",
-      "mission",
-      "mission-sharyland",
-      "mission-veterans-memorial",
-      "monahans",
-      "mont-belvieu-barbers-hill",
-      "monte-alto",
-      "montgomery",
-      "montgomery-lake-creek",
-      "moody",
-      "moran",
-      "morgan",
-      "morton",
-      "mount-calm",
-      "mount-enterprise"
+      "premont",
+      "price-carlisle",
+      "priddy",
+      "princeton",
+      "progreso",
+      "prosper",
+      "prosper-richland",
+      "prosper-rock-hill",
+      "prosper-walnut-grove",
+      "psja-memorial",
+      "psja-north",
+      "psja-southwest",
+      "quanah",
+      "queen-city",
+      "quinlan-boles",
+      "quinlan-ford",
+      "quitman",
+      "rains",
+      "ralls",
+      "ranger",
+      "rankin",
+      "raymondville",
+      "red-oak",
+      "redwater",
+      "refugio"
     ],
-    "state": "VERIFIED_BATCH_035_COMPLETE",
-    "dateAssigned": "2026-12-20",
-    "selectionRule": "First 25 unreserved NOT_REVIEWED schools in the exact certified Batch034 registry; no substitutes or exceptions",
-    "individuallyVerified": 25,
-    "remainingAssigned": 0,
-    "assignmentBranch": "prep/football-b035-exact-intake",
+    "state": "ASSIGNED_BATCH_041",
+    "dateAssigned": "2026-12-21",
+    "selectionRule": "First 25 unreserved NOT_REVIEWED schools in exact certified Batch040 registry; Priddy status-only, no partial graduation authorized",
+    "individuallyVerified": 0,
+    "remainingAssigned": 25,
+    "assignmentBranch": "prep/football-b041-authority-20261217",
     "maxSchoolsPerBatch": 25,
     "currentSchool": null,
-    "nextSchool": null,
-    "implementedOnBranch": 25,
-    "remainingToImplement": 0,
-    "remainingToVerify": 0,
-    "notes": "Exact 25 technical certifications from signed live Chrome and independently audited original ZIP. No indexing, editorial human review, manual accessibility or photo rights claimed.",
-    "noNextBatchAssigned": true,
-    "technicalAcceptance": {
-      "sourceCommit": "f8e6764ad79b63ba6a07917a2b9a8e1145df36f4",
-      "deploymentRunId": 50616466905,
-      "deploymentRunAttempt": 1,
-      "ledgerId": 8703580687,
-      "worker": "432b6d65-150e-4f50-b02e-7171dd64a0ba",
-      "chromeRunId": 50618325851,
-      "chromeRunAttempt": 1,
-      "chromeJobId": 156190061839,
-      "artifactId": 17362957070,
-      "artifactBytes": 71682651,
-      "artifactSha256": "ea2a4978ea2f7d1ba1b592da337f9cc52df61955afee6e0e1b88a1a3a58f133b",
-      "schoolCount": 25,
-      "viewports": [
-        1366,
-        390,
-        320
-      ],
-      "schoolCasesPassed": 75,
-      "countyCasesPassed": 25,
-      "independentPngDecodes": 75,
-      "googleSitemapEligible": 12,
-      "googlebotStagedBingOnly": 13,
-      "manifestGitBlob": "23b64dbdc2787f597a9a8bf3d0a15354f66081a7"
-    }
+    "nextSchool": "premont",
+    "implementedOnBranch": 0,
+    "remainingToImplement": 25,
+    "remainingToVerify": 25,
+    "notes": "Exact pending assignment; 24 ordinary candidates and Priddy remains NOT_REVIEWED status-only. No prior exception or automatic graduation.",
+    "noNextBatchAssigned": true
   },
   "statusValues": [
     "NOT_REVIEWED",
@@ -27235,8 +27210,18 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/5AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/mount-pleasant",
-      "status": "NOT_REVIEWED",
-      "batch": null
+      "status": "VERIFIED",
+      "batch": 36,
+      "implementationEvidence": "Exact signed Chrome and independent original ZIP audit",
+      "actualProductionVerified": true,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "technicalBrowserRun": 50665739765,
+      "acceptanceEvidenceArtifact": 17382665988,
+      "productionWorkerVersion": "a6b4c446-65f2-494b-a2c9-3ae28810c2fa",
+      "verifiedDeploymentGitSha": "940569f820b854bdcb95e1ffcf307ff1156d50eb",
+      "verifiedGithubWorkerLedgerDeploymentId": 8709607769
     },
     {
       "id": "uil:mount-vernon",
@@ -27249,8 +27234,18 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/3AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/mount-vernon",
-      "status": "NOT_REVIEWED",
-      "batch": null
+      "status": "VERIFIED",
+      "batch": 36,
+      "implementationEvidence": "Exact signed Chrome and independent original ZIP audit",
+      "actualProductionVerified": true,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "technicalBrowserRun": 50665739765,
+      "acceptanceEvidenceArtifact": 17382665988,
+      "productionWorkerVersion": "a6b4c446-65f2-494b-a2c9-3ae28810c2fa",
+      "verifiedDeploymentGitSha": "940569f820b854bdcb95e1ffcf307ff1156d50eb",
+      "verifiedGithubWorkerLedgerDeploymentId": 8709607769
     },
     {
       "id": "uil:muenster",
@@ -27263,8 +27258,18 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/2AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/muenster",
-      "status": "NOT_REVIEWED",
-      "batch": null
+      "status": "VERIFIED",
+      "batch": 36,
+      "implementationEvidence": "Exact signed Chrome and independent original ZIP audit",
+      "actualProductionVerified": true,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "technicalBrowserRun": 50665739765,
+      "acceptanceEvidenceArtifact": 17382665988,
+      "productionWorkerVersion": "a6b4c446-65f2-494b-a2c9-3ae28810c2fa",
+      "verifiedDeploymentGitSha": "940569f820b854bdcb95e1ffcf307ff1156d50eb",
+      "verifiedGithubWorkerLedgerDeploymentId": 8709607769
     },
     {
       "id": "uil:muleshoe",
@@ -27277,8 +27282,18 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/3AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/muleshoe",
-      "status": "NOT_REVIEWED",
-      "batch": null
+      "status": "VERIFIED",
+      "batch": 36,
+      "implementationEvidence": "Exact signed Chrome and independent original ZIP audit",
+      "actualProductionVerified": true,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "technicalBrowserRun": 50665739765,
+      "acceptanceEvidenceArtifact": 17382665988,
+      "productionWorkerVersion": "a6b4c446-65f2-494b-a2c9-3ae28810c2fa",
+      "verifiedDeploymentGitSha": "940569f820b854bdcb95e1ffcf307ff1156d50eb",
+      "verifiedGithubWorkerLedgerDeploymentId": 8709607769
     },
     {
       "id": "uil:mullin",
@@ -27291,8 +27306,18 @@
       "format": "6-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/1AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/mullin",
-      "status": "NOT_REVIEWED",
-      "batch": null
+      "status": "VERIFIED",
+      "batch": 36,
+      "implementationEvidence": "Exact signed Chrome and independent original ZIP audit",
+      "actualProductionVerified": true,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "technicalBrowserRun": 50665739765,
+      "acceptanceEvidenceArtifact": 17382665988,
+      "productionWorkerVersion": "a6b4c446-65f2-494b-a2c9-3ae28810c2fa",
+      "verifiedDeploymentGitSha": "940569f820b854bdcb95e1ffcf307ff1156d50eb",
+      "verifiedGithubWorkerLedgerDeploymentId": 8709607769
     },
     {
       "id": "uil:munday",
@@ -27305,8 +27330,18 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/2AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/munday",
-      "status": "NOT_REVIEWED",
-      "batch": null
+      "status": "VERIFIED",
+      "batch": 36,
+      "implementationEvidence": "Exact signed Chrome and independent original ZIP audit",
+      "actualProductionVerified": true,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "technicalBrowserRun": 50665739765,
+      "acceptanceEvidenceArtifact": 17382665988,
+      "productionWorkerVersion": "a6b4c446-65f2-494b-a2c9-3ae28810c2fa",
+      "verifiedDeploymentGitSha": "940569f820b854bdcb95e1ffcf307ff1156d50eb",
+      "verifiedGithubWorkerLedgerDeploymentId": 8709607769
     },
     {
       "id": "uil:nacogdoches",
@@ -27319,8 +27354,18 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/5AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/nacogdoches",
-      "status": "NOT_REVIEWED",
-      "batch": null
+      "status": "VERIFIED",
+      "batch": 36,
+      "implementationEvidence": "Exact signed Chrome and independent original ZIP audit",
+      "actualProductionVerified": true,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "technicalBrowserRun": 50665739765,
+      "acceptanceEvidenceArtifact": 17382665988,
+      "productionWorkerVersion": "a6b4c446-65f2-494b-a2c9-3ae28810c2fa",
+      "verifiedDeploymentGitSha": "940569f820b854bdcb95e1ffcf307ff1156d50eb",
+      "verifiedGithubWorkerLedgerDeploymentId": 8709607769
     },
     {
       "id": "uil:natalia",
@@ -27333,8 +27378,18 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/3AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/natalia",
-      "status": "NOT_REVIEWED",
-      "batch": null
+      "status": "VERIFIED",
+      "batch": 36,
+      "implementationEvidence": "Exact signed Chrome and independent original ZIP audit",
+      "actualProductionVerified": true,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "technicalBrowserRun": 50665739765,
+      "acceptanceEvidenceArtifact": 17382665988,
+      "productionWorkerVersion": "a6b4c446-65f2-494b-a2c9-3ae28810c2fa",
+      "verifiedDeploymentGitSha": "940569f820b854bdcb95e1ffcf307ff1156d50eb",
+      "verifiedGithubWorkerLedgerDeploymentId": 8709607769
     },
     {
       "id": "uil:navasota",
@@ -27347,8 +27402,18 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/4AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/navasota",
-      "status": "NOT_REVIEWED",
-      "batch": null
+      "status": "VERIFIED",
+      "batch": 36,
+      "implementationEvidence": "Exact signed Chrome and independent original ZIP audit",
+      "actualProductionVerified": true,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "technicalBrowserRun": 50665739765,
+      "acceptanceEvidenceArtifact": 17382665988,
+      "productionWorkerVersion": "a6b4c446-65f2-494b-a2c9-3ae28810c2fa",
+      "verifiedDeploymentGitSha": "940569f820b854bdcb95e1ffcf307ff1156d50eb",
+      "verifiedGithubWorkerLedgerDeploymentId": 8709607769
     },
     {
       "id": "uil:nazareth",
@@ -27361,8 +27426,18 @@
       "format": "6-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/1AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/nazareth",
-      "status": "NOT_REVIEWED",
-      "batch": null
+      "status": "VERIFIED",
+      "batch": 36,
+      "implementationEvidence": "Exact signed Chrome and independent original ZIP audit",
+      "actualProductionVerified": true,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "technicalBrowserRun": 50665739765,
+      "acceptanceEvidenceArtifact": 17382665988,
+      "productionWorkerVersion": "a6b4c446-65f2-494b-a2c9-3ae28810c2fa",
+      "verifiedDeploymentGitSha": "940569f820b854bdcb95e1ffcf307ff1156d50eb",
+      "verifiedGithubWorkerLedgerDeploymentId": 8709607769
     },
     {
       "id": "uil:nederland",
@@ -27375,8 +27450,18 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/5AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/nederland",
-      "status": "NOT_REVIEWED",
-      "batch": null
+      "status": "VERIFIED",
+      "batch": 36,
+      "implementationEvidence": "Exact signed Chrome and independent original ZIP audit",
+      "actualProductionVerified": true,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "technicalBrowserRun": 50665739765,
+      "acceptanceEvidenceArtifact": 17382665988,
+      "productionWorkerVersion": "a6b4c446-65f2-494b-a2c9-3ae28810c2fa",
+      "verifiedDeploymentGitSha": "940569f820b854bdcb95e1ffcf307ff1156d50eb",
+      "verifiedGithubWorkerLedgerDeploymentId": 8709607769
     },
     {
       "id": "uil:needville",
@@ -27389,8 +27474,18 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/4AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/needville",
-      "status": "NOT_REVIEWED",
-      "batch": null
+      "status": "VERIFIED",
+      "batch": 36,
+      "implementationEvidence": "Exact signed Chrome and independent original ZIP audit",
+      "actualProductionVerified": true,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "technicalBrowserRun": 50665739765,
+      "acceptanceEvidenceArtifact": 17382665988,
+      "productionWorkerVersion": "a6b4c446-65f2-494b-a2c9-3ae28810c2fa",
+      "verifiedDeploymentGitSha": "940569f820b854bdcb95e1ffcf307ff1156d50eb",
+      "verifiedGithubWorkerLedgerDeploymentId": 8709607769
     },
     {
       "id": "uil:nevada-community",
@@ -27403,8 +27498,18 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/5AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/nevada-community",
-      "status": "NOT_REVIEWED",
-      "batch": null
+      "status": "VERIFIED",
+      "batch": 36,
+      "implementationEvidence": "Exact signed Chrome and independent original ZIP audit",
+      "actualProductionVerified": true,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "technicalBrowserRun": 50665739765,
+      "acceptanceEvidenceArtifact": 17382665988,
+      "productionWorkerVersion": "a6b4c446-65f2-494b-a2c9-3ae28810c2fa",
+      "verifiedDeploymentGitSha": "940569f820b854bdcb95e1ffcf307ff1156d50eb",
+      "verifiedGithubWorkerLedgerDeploymentId": 8709607769
     },
     {
       "id": "uil:new-boston",
@@ -27417,8 +27522,18 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/3AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/new-boston",
-      "status": "NOT_REVIEWED",
-      "batch": null
+      "status": "VERIFIED",
+      "batch": 36,
+      "implementationEvidence": "Exact signed Chrome and independent original ZIP audit",
+      "actualProductionVerified": true,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "technicalBrowserRun": 50665739765,
+      "acceptanceEvidenceArtifact": 17382665988,
+      "productionWorkerVersion": "a6b4c446-65f2-494b-a2c9-3ae28810c2fa",
+      "verifiedDeploymentGitSha": "940569f820b854bdcb95e1ffcf307ff1156d50eb",
+      "verifiedGithubWorkerLedgerDeploymentId": 8709607769
     },
     {
       "id": "uil:new-braunfels",
@@ -27431,8 +27546,18 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/5AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/new-braunfels",
-      "status": "NOT_REVIEWED",
-      "batch": null
+      "status": "VERIFIED",
+      "batch": 36,
+      "implementationEvidence": "Exact signed Chrome and independent original ZIP audit",
+      "actualProductionVerified": true,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "technicalBrowserRun": 50665739765,
+      "acceptanceEvidenceArtifact": 17382665988,
+      "productionWorkerVersion": "a6b4c446-65f2-494b-a2c9-3ae28810c2fa",
+      "verifiedDeploymentGitSha": "940569f820b854bdcb95e1ffcf307ff1156d50eb",
+      "verifiedGithubWorkerLedgerDeploymentId": 8709607769
     },
     {
       "id": "featured:new-braunfels-christian",
@@ -27445,8 +27570,18 @@
       "format": null,
       "source": "src/data/high-school-football/featured-programs.ts",
       "url": "https://texasdefined.com/texas-high-school-football-teams/new-braunfels-christian",
-      "status": "NOT_REVIEWED",
-      "batch": null
+      "status": "VERIFIED",
+      "batch": 36,
+      "implementationEvidence": "Exact signed Chrome and independent original ZIP audit",
+      "actualProductionVerified": true,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "technicalBrowserRun": 50665739765,
+      "acceptanceEvidenceArtifact": 17382665988,
+      "productionWorkerVersion": "a6b4c446-65f2-494b-a2c9-3ae28810c2fa",
+      "verifiedDeploymentGitSha": "940569f820b854bdcb95e1ffcf307ff1156d50eb",
+      "verifiedGithubWorkerLedgerDeploymentId": 8709607769
     },
     {
       "id": "uil:new-braunfels-long-creek",
@@ -27459,8 +27594,18 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/5AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/new-braunfels-long-creek",
-      "status": "NOT_REVIEWED",
-      "batch": null
+      "status": "VERIFIED",
+      "batch": 36,
+      "implementationEvidence": "Exact signed Chrome and independent original ZIP audit",
+      "actualProductionVerified": true,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "technicalBrowserRun": 50665739765,
+      "acceptanceEvidenceArtifact": 17382665988,
+      "productionWorkerVersion": "a6b4c446-65f2-494b-a2c9-3ae28810c2fa",
+      "verifiedDeploymentGitSha": "940569f820b854bdcb95e1ffcf307ff1156d50eb",
+      "verifiedGithubWorkerLedgerDeploymentId": 8709607769
     },
     {
       "id": "uil:new-caney",
@@ -27473,8 +27618,18 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/5AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/new-caney",
-      "status": "NOT_REVIEWED",
-      "batch": null
+      "status": "VERIFIED",
+      "batch": 36,
+      "implementationEvidence": "Exact signed Chrome and independent original ZIP audit",
+      "actualProductionVerified": true,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "technicalBrowserRun": 50665739765,
+      "acceptanceEvidenceArtifact": 17382665988,
+      "productionWorkerVersion": "a6b4c446-65f2-494b-a2c9-3ae28810c2fa",
+      "verifiedDeploymentGitSha": "940569f820b854bdcb95e1ffcf307ff1156d50eb",
+      "verifiedGithubWorkerLedgerDeploymentId": 8709607769
     },
     {
       "id": "uil:new-caney-porter",
@@ -27487,8 +27642,18 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/5AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/new-caney-porter",
-      "status": "NOT_REVIEWED",
-      "batch": null
+      "status": "VERIFIED",
+      "batch": 36,
+      "implementationEvidence": "Exact signed Chrome and independent original ZIP audit",
+      "actualProductionVerified": true,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "technicalBrowserRun": 50665739765,
+      "acceptanceEvidenceArtifact": 17382665988,
+      "productionWorkerVersion": "a6b4c446-65f2-494b-a2c9-3ae28810c2fa",
+      "verifiedDeploymentGitSha": "940569f820b854bdcb95e1ffcf307ff1156d50eb",
+      "verifiedGithubWorkerLedgerDeploymentId": 8709607769
     },
     {
       "id": "uil:new-caney-west-fork",
@@ -27501,8 +27666,18 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/5AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/new-caney-west-fork",
-      "status": "NOT_REVIEWED",
-      "batch": null
+      "status": "VERIFIED",
+      "batch": 36,
+      "implementationEvidence": "Exact signed Chrome and independent original ZIP audit",
+      "actualProductionVerified": true,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "technicalBrowserRun": 50665739765,
+      "acceptanceEvidenceArtifact": 17382665988,
+      "productionWorkerVersion": "a6b4c446-65f2-494b-a2c9-3ae28810c2fa",
+      "verifiedDeploymentGitSha": "940569f820b854bdcb95e1ffcf307ff1156d50eb",
+      "verifiedGithubWorkerLedgerDeploymentId": 8709607769
     },
     {
       "id": "uil:new-deal",
@@ -27515,8 +27690,18 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/2AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/new-deal",
-      "status": "NOT_REVIEWED",
-      "batch": null
+      "status": "VERIFIED",
+      "batch": 36,
+      "implementationEvidence": "Exact signed Chrome and independent original ZIP audit",
+      "actualProductionVerified": true,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "technicalBrowserRun": 50665739765,
+      "acceptanceEvidenceArtifact": 17382665988,
+      "productionWorkerVersion": "a6b4c446-65f2-494b-a2c9-3ae28810c2fa",
+      "verifiedDeploymentGitSha": "940569f820b854bdcb95e1ffcf307ff1156d50eb",
+      "verifiedGithubWorkerLedgerDeploymentId": 8709607769
     },
     {
       "id": "uil:new-home",
@@ -27529,8 +27714,18 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/2AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/new-home",
-      "status": "NOT_REVIEWED",
-      "batch": null
+      "status": "VERIFIED",
+      "batch": 36,
+      "implementationEvidence": "Exact signed Chrome and independent original ZIP audit",
+      "actualProductionVerified": true,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "technicalBrowserRun": 50665739765,
+      "acceptanceEvidenceArtifact": 17382665988,
+      "productionWorkerVersion": "a6b4c446-65f2-494b-a2c9-3ae28810c2fa",
+      "verifiedDeploymentGitSha": "940569f820b854bdcb95e1ffcf307ff1156d50eb",
+      "verifiedGithubWorkerLedgerDeploymentId": 8709607769
     },
     {
       "id": "uil:new-london-west-rusk",
@@ -27543,8 +27738,18 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/3AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/new-london-west-rusk",
-      "status": "NOT_REVIEWED",
-      "batch": null
+      "status": "VERIFIED",
+      "batch": 36,
+      "implementationEvidence": "Exact signed Chrome and independent original ZIP audit",
+      "actualProductionVerified": true,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "technicalBrowserRun": 50665739765,
+      "acceptanceEvidenceArtifact": 17382665988,
+      "productionWorkerVersion": "a6b4c446-65f2-494b-a2c9-3ae28810c2fa",
+      "verifiedDeploymentGitSha": "940569f820b854bdcb95e1ffcf307ff1156d50eb",
+      "verifiedGithubWorkerLedgerDeploymentId": 8709607769
     },
     {
       "id": "uil:new-waverly",
@@ -27557,8 +27762,18 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/3AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/new-waverly",
-      "status": "NOT_REVIEWED",
-      "batch": null
+      "status": "VERIFIED",
+      "batch": 36,
+      "implementationEvidence": "Exact signed Chrome and independent original ZIP audit",
+      "actualProductionVerified": true,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "technicalBrowserRun": 50665739765,
+      "acceptanceEvidenceArtifact": 17382665988,
+      "productionWorkerVersion": "a6b4c446-65f2-494b-a2c9-3ae28810c2fa",
+      "verifiedDeploymentGitSha": "940569f820b854bdcb95e1ffcf307ff1156d50eb",
+      "verifiedGithubWorkerLedgerDeploymentId": 8709607769
     },
     {
       "id": "uil:newcastle",
@@ -27571,8 +27786,18 @@
       "format": "6-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/1AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/newcastle",
-      "status": "NOT_REVIEWED",
-      "batch": null
+      "status": "VERIFIED",
+      "batch": 36,
+      "implementationEvidence": "Exact signed Chrome and independent original ZIP audit",
+      "actualProductionVerified": true,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "technicalBrowserRun": 50665739765,
+      "acceptanceEvidenceArtifact": 17382665988,
+      "productionWorkerVersion": "a6b4c446-65f2-494b-a2c9-3ae28810c2fa",
+      "verifiedDeploymentGitSha": "940569f820b854bdcb95e1ffcf307ff1156d50eb",
+      "verifiedGithubWorkerLedgerDeploymentId": 8709607769
     },
     {
       "id": "uil:newton",
@@ -27585,8 +27810,18 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/3AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/newton",
-      "status": "NOT_REVIEWED",
-      "batch": null
+      "status": "VERIFIED",
+      "batch": 37,
+      "implementationEvidence": "Exact signed Chrome and independent original ZIP audit",
+      "actualProductionVerified": true,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "technicalBrowserRun": 50691543652,
+      "acceptanceEvidenceArtifact": 17393195427,
+      "productionWorkerVersion": "b3aab27d-2820-4d27-87c1-584479f99be3",
+      "verifiedDeploymentGitSha": "1ddc6373ff4d85f06d89bd7765be9aeb8492f31d",
+      "verifiedGithubWorkerLedgerDeploymentId": 8712879116
     },
     {
       "id": "uil:nixon-smiley",
@@ -27599,8 +27834,18 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/3AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/nixon-smiley",
-      "status": "NOT_REVIEWED",
-      "batch": null
+      "status": "VERIFIED",
+      "batch": 37,
+      "implementationEvidence": "Exact signed Chrome and independent original ZIP audit",
+      "actualProductionVerified": true,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "technicalBrowserRun": 50691543652,
+      "acceptanceEvidenceArtifact": 17393195427,
+      "productionWorkerVersion": "b3aab27d-2820-4d27-87c1-584479f99be3",
+      "verifiedDeploymentGitSha": "1ddc6373ff4d85f06d89bd7765be9aeb8492f31d",
+      "verifiedGithubWorkerLedgerDeploymentId": 8712879116
     },
     {
       "id": "uil:nocona",
@@ -27613,8 +27858,18 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/2AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/nocona",
-      "status": "NOT_REVIEWED",
-      "batch": null
+      "status": "VERIFIED",
+      "batch": 37,
+      "implementationEvidence": "Exact signed Chrome and independent original ZIP audit",
+      "actualProductionVerified": true,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "technicalBrowserRun": 50691543652,
+      "acceptanceEvidenceArtifact": 17393195427,
+      "productionWorkerVersion": "b3aab27d-2820-4d27-87c1-584479f99be3",
+      "verifiedDeploymentGitSha": "1ddc6373ff4d85f06d89bd7765be9aeb8492f31d",
+      "verifiedGithubWorkerLedgerDeploymentId": 8712879116
     },
     {
       "id": "uil:normangee",
@@ -27627,8 +27882,18 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/2AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/normangee",
-      "status": "NOT_REVIEWED",
-      "batch": null
+      "status": "VERIFIED",
+      "batch": 37,
+      "implementationEvidence": "Exact signed Chrome and independent original ZIP audit",
+      "actualProductionVerified": true,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "technicalBrowserRun": 50691543652,
+      "acceptanceEvidenceArtifact": 17393195427,
+      "productionWorkerVersion": "b3aab27d-2820-4d27-87c1-584479f99be3",
+      "verifiedDeploymentGitSha": "1ddc6373ff4d85f06d89bd7765be9aeb8492f31d",
+      "verifiedGithubWorkerLedgerDeploymentId": 8712879116
     },
     {
       "id": "uil:north-crowley",
@@ -27641,8 +27906,18 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/6ABBFB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/north-crowley",
-      "status": "NOT_REVIEWED",
-      "batch": null
+      "status": "VERIFIED",
+      "batch": 37,
+      "implementationEvidence": "Exact signed Chrome and independent original ZIP audit",
+      "actualProductionVerified": true,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "technicalBrowserRun": 50691543652,
+      "acceptanceEvidenceArtifact": 17393195427,
+      "productionWorkerVersion": "b3aab27d-2820-4d27-87c1-584479f99be3",
+      "verifiedDeploymentGitSha": "1ddc6373ff4d85f06d89bd7765be9aeb8492f31d",
+      "verifiedGithubWorkerLedgerDeploymentId": 8712879116
     },
     {
       "id": "uil:north-dallas",
@@ -27655,8 +27930,18 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/4AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/north-dallas",
-      "status": "NOT_REVIEWED",
-      "batch": null
+      "status": "VERIFIED",
+      "batch": 37,
+      "implementationEvidence": "Exact signed Chrome and independent original ZIP audit",
+      "actualProductionVerified": true,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "technicalBrowserRun": 50691543652,
+      "acceptanceEvidenceArtifact": 17393195427,
+      "productionWorkerVersion": "b3aab27d-2820-4d27-87c1-584479f99be3",
+      "verifiedDeploymentGitSha": "1ddc6373ff4d85f06d89bd7765be9aeb8492f31d",
+      "verifiedGithubWorkerLedgerDeploymentId": 8712879116
     },
     {
       "id": "uil:north-forney",
@@ -27669,8 +27954,18 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/6ABBFB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/north-forney",
-      "status": "NOT_REVIEWED",
-      "batch": null
+      "status": "VERIFIED",
+      "batch": 37,
+      "implementationEvidence": "Exact signed Chrome and independent original ZIP audit",
+      "actualProductionVerified": true,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "technicalBrowserRun": 50691543652,
+      "acceptanceEvidenceArtifact": 17393195427,
+      "productionWorkerVersion": "b3aab27d-2820-4d27-87c1-584479f99be3",
+      "verifiedDeploymentGitSha": "1ddc6373ff4d85f06d89bd7765be9aeb8492f31d",
+      "verifiedGithubWorkerLedgerDeploymentId": 8712879116
     },
     {
       "id": "uil:north-garland",
@@ -27683,8 +27978,18 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/6ABBFB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/north-garland",
-      "status": "NOT_REVIEWED",
-      "batch": null
+      "status": "VERIFIED",
+      "batch": 37,
+      "implementationEvidence": "Exact signed Chrome and independent original ZIP audit",
+      "actualProductionVerified": true,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "technicalBrowserRun": 50691543652,
+      "acceptanceEvidenceArtifact": 17393195427,
+      "productionWorkerVersion": "b3aab27d-2820-4d27-87c1-584479f99be3",
+      "verifiedDeploymentGitSha": "1ddc6373ff4d85f06d89bd7765be9aeb8492f31d",
+      "verifiedGithubWorkerLedgerDeploymentId": 8712879116
     },
     {
       "id": "uil:north-mesquite",
@@ -27697,8 +28002,18 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/5AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/north-mesquite",
-      "status": "NOT_REVIEWED",
-      "batch": null
+      "status": "VERIFIED",
+      "batch": 37,
+      "implementationEvidence": "Exact signed Chrome and independent original ZIP audit",
+      "actualProductionVerified": true,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "technicalBrowserRun": 50691543652,
+      "acceptanceEvidenceArtifact": 17393195427,
+      "productionWorkerVersion": "b3aab27d-2820-4d27-87c1-584479f99be3",
+      "verifiedDeploymentGitSha": "1ddc6373ff4d85f06d89bd7765be9aeb8492f31d",
+      "verifiedGithubWorkerLedgerDeploymentId": 8712879116
     },
     {
       "id": "uil:north-richland-hills-birdville",
@@ -27711,8 +28026,18 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/5AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/north-richland-hills-birdville",
-      "status": "NOT_REVIEWED",
-      "batch": null
+      "status": "VERIFIED",
+      "batch": 37,
+      "implementationEvidence": "Exact signed Chrome and independent original ZIP audit",
+      "actualProductionVerified": true,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "technicalBrowserRun": 50691543652,
+      "acceptanceEvidenceArtifact": 17393195427,
+      "productionWorkerVersion": "b3aab27d-2820-4d27-87c1-584479f99be3",
+      "verifiedDeploymentGitSha": "1ddc6373ff4d85f06d89bd7765be9aeb8492f31d",
+      "verifiedGithubWorkerLedgerDeploymentId": 8712879116
     },
     {
       "id": "uil:north-richland-hills-richland",
@@ -27725,8 +28050,18 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/5AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/north-richland-hills-richland",
-      "status": "NOT_REVIEWED",
-      "batch": null
+      "status": "VERIFIED",
+      "batch": 37,
+      "implementationEvidence": "Exact signed Chrome and independent original ZIP audit",
+      "actualProductionVerified": true,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "technicalBrowserRun": 50691543652,
+      "acceptanceEvidenceArtifact": 17393195427,
+      "productionWorkerVersion": "b3aab27d-2820-4d27-87c1-584479f99be3",
+      "verifiedDeploymentGitSha": "1ddc6373ff4d85f06d89bd7765be9aeb8492f31d",
+      "verifiedGithubWorkerLedgerDeploymentId": 8712879116
     },
     {
       "id": "uil:northside-brandeis",
@@ -27739,8 +28074,18 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/6ABBFB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/northside-brandeis",
-      "status": "NOT_REVIEWED",
-      "batch": null
+      "status": "VERIFIED",
+      "batch": 37,
+      "implementationEvidence": "Exact signed Chrome and independent original ZIP audit",
+      "actualProductionVerified": true,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "technicalBrowserRun": 50691543652,
+      "acceptanceEvidenceArtifact": 17393195427,
+      "productionWorkerVersion": "b3aab27d-2820-4d27-87c1-584479f99be3",
+      "verifiedDeploymentGitSha": "1ddc6373ff4d85f06d89bd7765be9aeb8492f31d",
+      "verifiedGithubWorkerLedgerDeploymentId": 8712879116
     },
     {
       "id": "uil:northside-brennan",
@@ -27753,8 +28098,18 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/6ABBFB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/northside-brennan",
-      "status": "NOT_REVIEWED",
-      "batch": null
+      "status": "VERIFIED",
+      "batch": 37,
+      "implementationEvidence": "Exact signed Chrome and independent original ZIP audit",
+      "actualProductionVerified": true,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "technicalBrowserRun": 50691543652,
+      "acceptanceEvidenceArtifact": 17393195427,
+      "productionWorkerVersion": "b3aab27d-2820-4d27-87c1-584479f99be3",
+      "verifiedDeploymentGitSha": "1ddc6373ff4d85f06d89bd7765be9aeb8492f31d",
+      "verifiedGithubWorkerLedgerDeploymentId": 8712879116
     },
     {
       "id": "uil:northside-clark",
@@ -27767,8 +28122,18 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/6ABBFB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/northside-clark",
-      "status": "NOT_REVIEWED",
-      "batch": null
+      "status": "VERIFIED",
+      "batch": 37,
+      "implementationEvidence": "Exact signed Chrome and independent original ZIP audit",
+      "actualProductionVerified": true,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "technicalBrowserRun": 50691543652,
+      "acceptanceEvidenceArtifact": 17393195427,
+      "productionWorkerVersion": "b3aab27d-2820-4d27-87c1-584479f99be3",
+      "verifiedDeploymentGitSha": "1ddc6373ff4d85f06d89bd7765be9aeb8492f31d",
+      "verifiedGithubWorkerLedgerDeploymentId": 8712879116
     },
     {
       "id": "uil:northside-harlan",
@@ -27781,8 +28146,18 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/6ABBFB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/northside-harlan",
-      "status": "NOT_REVIEWED",
-      "batch": null
+      "status": "VERIFIED",
+      "batch": 37,
+      "implementationEvidence": "Exact signed Chrome and independent original ZIP audit",
+      "actualProductionVerified": true,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "technicalBrowserRun": 50691543652,
+      "acceptanceEvidenceArtifact": 17393195427,
+      "productionWorkerVersion": "b3aab27d-2820-4d27-87c1-584479f99be3",
+      "verifiedDeploymentGitSha": "1ddc6373ff4d85f06d89bd7765be9aeb8492f31d",
+      "verifiedGithubWorkerLedgerDeploymentId": 8712879116
     },
     {
       "id": "uil:northside-holmes",
@@ -27795,8 +28170,18 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/6ABBFB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/northside-holmes",
-      "status": "NOT_REVIEWED",
-      "batch": null
+      "status": "VERIFIED",
+      "batch": 37,
+      "implementationEvidence": "Exact signed Chrome and independent original ZIP audit",
+      "actualProductionVerified": true,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "technicalBrowserRun": 50691543652,
+      "acceptanceEvidenceArtifact": 17393195427,
+      "productionWorkerVersion": "b3aab27d-2820-4d27-87c1-584479f99be3",
+      "verifiedDeploymentGitSha": "1ddc6373ff4d85f06d89bd7765be9aeb8492f31d",
+      "verifiedGithubWorkerLedgerDeploymentId": 8712879116
     },
     {
       "id": "uil:northside-jay",
@@ -27809,8 +28194,18 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/5AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/northside-jay",
-      "status": "NOT_REVIEWED",
-      "batch": null
+      "status": "VERIFIED",
+      "batch": 37,
+      "implementationEvidence": "Exact signed Chrome and independent original ZIP audit",
+      "actualProductionVerified": true,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "technicalBrowserRun": 50691543652,
+      "acceptanceEvidenceArtifact": 17393195427,
+      "productionWorkerVersion": "b3aab27d-2820-4d27-87c1-584479f99be3",
+      "verifiedDeploymentGitSha": "1ddc6373ff4d85f06d89bd7765be9aeb8492f31d",
+      "verifiedGithubWorkerLedgerDeploymentId": 8712879116
     },
     {
       "id": "uil:northside-marshall",
@@ -27823,8 +28218,18 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/6ABBFB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/northside-marshall",
-      "status": "NOT_REVIEWED",
-      "batch": null
+      "status": "VERIFIED",
+      "batch": 37,
+      "implementationEvidence": "Exact signed Chrome and independent original ZIP audit",
+      "actualProductionVerified": true,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "technicalBrowserRun": 50691543652,
+      "acceptanceEvidenceArtifact": 17393195427,
+      "productionWorkerVersion": "b3aab27d-2820-4d27-87c1-584479f99be3",
+      "verifiedDeploymentGitSha": "1ddc6373ff4d85f06d89bd7765be9aeb8492f31d",
+      "verifiedGithubWorkerLedgerDeploymentId": 8712879116
     },
     {
       "id": "uil:northside-oconnor",
@@ -27837,8 +28242,18 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/6ABBFB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/northside-oconnor",
-      "status": "NOT_REVIEWED",
-      "batch": null
+      "status": "VERIFIED",
+      "batch": 37,
+      "implementationEvidence": "Exact signed Chrome and independent original ZIP audit",
+      "actualProductionVerified": true,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "technicalBrowserRun": 50691543652,
+      "acceptanceEvidenceArtifact": 17393195427,
+      "productionWorkerVersion": "b3aab27d-2820-4d27-87c1-584479f99be3",
+      "verifiedDeploymentGitSha": "1ddc6373ff4d85f06d89bd7765be9aeb8492f31d",
+      "verifiedGithubWorkerLedgerDeploymentId": 8712879116
     },
     {
       "id": "uil:northside-sotomayor",
@@ -27851,8 +28266,18 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/6ABBFB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/northside-sotomayor",
-      "status": "NOT_REVIEWED",
-      "batch": null
+      "status": "VERIFIED",
+      "batch": 37,
+      "implementationEvidence": "Exact signed Chrome and independent original ZIP audit",
+      "actualProductionVerified": true,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "technicalBrowserRun": 50691543652,
+      "acceptanceEvidenceArtifact": 17393195427,
+      "productionWorkerVersion": "b3aab27d-2820-4d27-87c1-584479f99be3",
+      "verifiedDeploymentGitSha": "1ddc6373ff4d85f06d89bd7765be9aeb8492f31d",
+      "verifiedGithubWorkerLedgerDeploymentId": 8712879116
     },
     {
       "id": "uil:northside-stevens",
@@ -27865,8 +28290,18 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/6ABBFB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/northside-stevens",
-      "status": "NOT_REVIEWED",
-      "batch": null
+      "status": "VERIFIED",
+      "batch": 37,
+      "implementationEvidence": "Exact signed Chrome and independent original ZIP audit",
+      "actualProductionVerified": true,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "technicalBrowserRun": 50691543652,
+      "acceptanceEvidenceArtifact": 17393195427,
+      "productionWorkerVersion": "b3aab27d-2820-4d27-87c1-584479f99be3",
+      "verifiedDeploymentGitSha": "1ddc6373ff4d85f06d89bd7765be9aeb8492f31d",
+      "verifiedGithubWorkerLedgerDeploymentId": 8712879116
     },
     {
       "id": "uil:northside-taft",
@@ -27879,8 +28314,18 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/6ABBFB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/northside-taft",
-      "status": "NOT_REVIEWED",
-      "batch": null
+      "status": "VERIFIED",
+      "batch": 37,
+      "implementationEvidence": "Exact signed Chrome and independent original ZIP audit",
+      "actualProductionVerified": true,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "technicalBrowserRun": 50691543652,
+      "acceptanceEvidenceArtifact": 17393195427,
+      "productionWorkerVersion": "b3aab27d-2820-4d27-87c1-584479f99be3",
+      "verifiedDeploymentGitSha": "1ddc6373ff4d85f06d89bd7765be9aeb8492f31d",
+      "verifiedGithubWorkerLedgerDeploymentId": 8712879116
     },
     {
       "id": "uil:northside-warren",
@@ -27893,8 +28338,18 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/6ABBFB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/northside-warren",
-      "status": "NOT_REVIEWED",
-      "batch": null
+      "status": "VERIFIED",
+      "batch": 37,
+      "implementationEvidence": "Exact signed Chrome and independent original ZIP audit",
+      "actualProductionVerified": true,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "technicalBrowserRun": 50691543652,
+      "acceptanceEvidenceArtifact": 17393195427,
+      "productionWorkerVersion": "b3aab27d-2820-4d27-87c1-584479f99be3",
+      "verifiedDeploymentGitSha": "1ddc6373ff4d85f06d89bd7765be9aeb8492f31d",
+      "verifiedGithubWorkerLedgerDeploymentId": 8712879116
     },
     {
       "id": "uil:northwest",
@@ -27907,8 +28362,18 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/6ABBFB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/northwest",
-      "status": "NOT_REVIEWED",
-      "batch": null
+      "status": "VERIFIED",
+      "batch": 37,
+      "implementationEvidence": "Exact signed Chrome and independent original ZIP audit",
+      "actualProductionVerified": true,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "technicalBrowserRun": 50691543652,
+      "acceptanceEvidenceArtifact": 17393195427,
+      "productionWorkerVersion": "b3aab27d-2820-4d27-87c1-584479f99be3",
+      "verifiedDeploymentGitSha": "1ddc6373ff4d85f06d89bd7765be9aeb8492f31d",
+      "verifiedGithubWorkerLedgerDeploymentId": 8712879116
     },
     {
       "id": "uil:northwest-eaton",
@@ -27921,8 +28386,18 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/6ABBFB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/northwest-eaton",
-      "status": "NOT_REVIEWED",
-      "batch": null
+      "status": "VERIFIED",
+      "batch": 37,
+      "implementationEvidence": "Exact signed Chrome and independent original ZIP audit",
+      "actualProductionVerified": true,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "technicalBrowserRun": 50691543652,
+      "acceptanceEvidenceArtifact": 17393195427,
+      "productionWorkerVersion": "b3aab27d-2820-4d27-87c1-584479f99be3",
+      "verifiedDeploymentGitSha": "1ddc6373ff4d85f06d89bd7765be9aeb8492f31d",
+      "verifiedGithubWorkerLedgerDeploymentId": 8712879116
     },
     {
       "id": "uil:northwest-nelson",
@@ -27935,8 +28410,18 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/6ABBFB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/northwest-nelson",
-      "status": "NOT_REVIEWED",
-      "batch": null
+      "status": "VERIFIED",
+      "batch": 38,
+      "implementationEvidence": "Exact signed Chrome and independent original ZIP audit",
+      "actualProductionVerified": true,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "technicalBrowserRun": 50721987081,
+      "acceptanceEvidenceArtifact": 17405645772,
+      "productionWorkerVersion": "e3eb303b-acfa-42c4-95fe-706f36bc3fc1",
+      "verifiedDeploymentGitSha": "e4c1c11ea9167a260b8b257690d5ca9a67b96999",
+      "verifiedGithubWorkerLedgerDeploymentId": 8716665873
     },
     {
       "id": "featured:oakridge-arlington",
@@ -27949,8 +28434,18 @@
       "format": null,
       "source": "src/data/high-school-football/featured-programs.ts",
       "url": "https://texasdefined.com/texas-high-school-football-teams/oakridge-arlington",
-      "status": "NOT_REVIEWED",
-      "batch": null
+      "status": "VERIFIED",
+      "batch": 38,
+      "implementationEvidence": "Exact signed Chrome and independent original ZIP audit",
+      "actualProductionVerified": true,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "technicalBrowserRun": 50721987081,
+      "acceptanceEvidenceArtifact": 17405645772,
+      "productionWorkerVersion": "e3eb303b-acfa-42c4-95fe-706f36bc3fc1",
+      "verifiedDeploymentGitSha": "e4c1c11ea9167a260b8b257690d5ca9a67b96999",
+      "verifiedGithubWorkerLedgerDeploymentId": 8716665873
     },
     {
       "id": "uil:oakwood",
@@ -27963,8 +28458,18 @@
       "format": "6-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/1AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/oakwood",
-      "status": "NOT_REVIEWED",
-      "batch": null
+      "status": "VERIFIED",
+      "batch": 38,
+      "implementationEvidence": "Exact signed Chrome and independent original ZIP audit",
+      "actualProductionVerified": true,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "technicalBrowserRun": 50721987081,
+      "acceptanceEvidenceArtifact": 17405645772,
+      "productionWorkerVersion": "e3eb303b-acfa-42c4-95fe-706f36bc3fc1",
+      "verifiedDeploymentGitSha": "e4c1c11ea9167a260b8b257690d5ca9a67b96999",
+      "verifiedGithubWorkerLedgerDeploymentId": 8716665873
     },
     {
       "id": "uil:odem",
@@ -27977,8 +28482,18 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/3AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/odem",
-      "status": "NOT_REVIEWED",
-      "batch": null
+      "status": "VERIFIED",
+      "batch": 38,
+      "implementationEvidence": "Exact signed Chrome and independent original ZIP audit",
+      "actualProductionVerified": true,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "technicalBrowserRun": 50721987081,
+      "acceptanceEvidenceArtifact": 17405645772,
+      "productionWorkerVersion": "e3eb303b-acfa-42c4-95fe-706f36bc3fc1",
+      "verifiedDeploymentGitSha": "e4c1c11ea9167a260b8b257690d5ca9a67b96999",
+      "verifiedGithubWorkerLedgerDeploymentId": 8716665873
     },
     {
       "id": "uil:odessa",
@@ -27991,8 +28506,18 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/6ABBFB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/odessa",
-      "status": "NOT_REVIEWED",
-      "batch": null
+      "status": "VERIFIED",
+      "batch": 38,
+      "implementationEvidence": "Exact signed Chrome and independent original ZIP audit",
+      "actualProductionVerified": true,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "technicalBrowserRun": 50721987081,
+      "acceptanceEvidenceArtifact": 17405645772,
+      "productionWorkerVersion": "e3eb303b-acfa-42c4-95fe-706f36bc3fc1",
+      "verifiedDeploymentGitSha": "e4c1c11ea9167a260b8b257690d5ca9a67b96999",
+      "verifiedGithubWorkerLedgerDeploymentId": 8716665873
     },
     {
       "id": "uil:odessa-compass-academy",
@@ -28005,8 +28530,18 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/3AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/odessa-compass-academy",
-      "status": "NOT_REVIEWED",
-      "batch": null
+      "status": "VERIFIED",
+      "batch": 38,
+      "implementationEvidence": "Exact signed Chrome and independent original ZIP audit",
+      "actualProductionVerified": true,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "technicalBrowserRun": 50721987081,
+      "acceptanceEvidenceArtifact": 17405645772,
+      "productionWorkerVersion": "e3eb303b-acfa-42c4-95fe-706f36bc3fc1",
+      "verifiedDeploymentGitSha": "e4c1c11ea9167a260b8b257690d5ca9a67b96999",
+      "verifiedGithubWorkerLedgerDeploymentId": 8716665873
     },
     {
       "id": "uil:odessa-permian",
@@ -28019,8 +28554,18 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/6ABBFB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/odessa-permian",
-      "status": "NOT_REVIEWED",
-      "batch": null
+      "status": "VERIFIED",
+      "batch": 38,
+      "implementationEvidence": "Exact signed Chrome and independent original ZIP audit",
+      "actualProductionVerified": true,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "technicalBrowserRun": 50721987081,
+      "acceptanceEvidenceArtifact": 17405645772,
+      "productionWorkerVersion": "e3eb303b-acfa-42c4-95fe-706f36bc3fc1",
+      "verifiedDeploymentGitSha": "e4c1c11ea9167a260b8b257690d5ca9a67b96999",
+      "verifiedGithubWorkerLedgerDeploymentId": 8716665873
     },
     {
       "id": "uil:odonnell",
@@ -28033,8 +28578,18 @@
       "format": "6-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/1AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/odonnell",
-      "status": "NOT_REVIEWED",
-      "batch": null
+      "status": "VERIFIED",
+      "batch": 38,
+      "implementationEvidence": "Exact signed Chrome and independent original ZIP audit",
+      "actualProductionVerified": true,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "technicalBrowserRun": 50721987081,
+      "acceptanceEvidenceArtifact": 17405645772,
+      "productionWorkerVersion": "e3eb303b-acfa-42c4-95fe-706f36bc3fc1",
+      "verifiedDeploymentGitSha": "e4c1c11ea9167a260b8b257690d5ca9a67b96999",
+      "verifiedGithubWorkerLedgerDeploymentId": 8716665873
     },
     {
       "id": "uil:oglesby",
@@ -28047,8 +28602,18 @@
       "format": "6-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/1AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/oglesby",
-      "status": "NOT_REVIEWED",
-      "batch": null
+      "status": "VERIFIED",
+      "batch": 38,
+      "implementationEvidence": "Exact signed Chrome and independent original ZIP audit",
+      "actualProductionVerified": true,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "technicalBrowserRun": 50721987081,
+      "acceptanceEvidenceArtifact": 17405645772,
+      "productionWorkerVersion": "e3eb303b-acfa-42c4-95fe-706f36bc3fc1",
+      "verifiedDeploymentGitSha": "e4c1c11ea9167a260b8b257690d5ca9a67b96999",
+      "verifiedGithubWorkerLedgerDeploymentId": 8716665873
     },
     {
       "id": "uil:olfen",
@@ -28061,8 +28626,18 @@
       "format": "6-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/1AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/olfen",
-      "status": "NOT_REVIEWED",
-      "batch": null
+      "status": "VERIFIED",
+      "batch": 38,
+      "implementationEvidence": "Exact signed Chrome and independent original ZIP audit",
+      "actualProductionVerified": true,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "technicalBrowserRun": 50721987081,
+      "acceptanceEvidenceArtifact": 17405645772,
+      "productionWorkerVersion": "e3eb303b-acfa-42c4-95fe-706f36bc3fc1",
+      "verifiedDeploymentGitSha": "e4c1c11ea9167a260b8b257690d5ca9a67b96999",
+      "verifiedGithubWorkerLedgerDeploymentId": 8716665873
     },
     {
       "id": "uil:olney",
@@ -28075,8 +28650,18 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/2AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/olney",
-      "status": "NOT_REVIEWED",
-      "batch": null
+      "status": "VERIFIED",
+      "batch": 38,
+      "implementationEvidence": "Exact signed Chrome and independent original ZIP audit",
+      "actualProductionVerified": true,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "technicalBrowserRun": 50721987081,
+      "acceptanceEvidenceArtifact": 17405645772,
+      "productionWorkerVersion": "e3eb303b-acfa-42c4-95fe-706f36bc3fc1",
+      "verifiedDeploymentGitSha": "e4c1c11ea9167a260b8b257690d5ca9a67b96999",
+      "verifiedGithubWorkerLedgerDeploymentId": 8716665873
     },
     {
       "id": "uil:olton",
@@ -28089,8 +28674,18 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/2AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/olton",
-      "status": "NOT_REVIEWED",
-      "batch": null
+      "status": "VERIFIED",
+      "batch": 38,
+      "implementationEvidence": "Exact signed Chrome and independent original ZIP audit",
+      "actualProductionVerified": true,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "technicalBrowserRun": 50721987081,
+      "acceptanceEvidenceArtifact": 17405645772,
+      "productionWorkerVersion": "e3eb303b-acfa-42c4-95fe-706f36bc3fc1",
+      "verifiedDeploymentGitSha": "e4c1c11ea9167a260b8b257690d5ca9a67b96999",
+      "verifiedGithubWorkerLedgerDeploymentId": 8716665873
     },
     {
       "id": "uil:omaha-pewitt",
@@ -28103,8 +28698,18 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/2AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/omaha-pewitt",
-      "status": "NOT_REVIEWED",
-      "batch": null
+      "status": "VERIFIED",
+      "batch": 38,
+      "implementationEvidence": "Exact signed Chrome and independent original ZIP audit",
+      "actualProductionVerified": true,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "technicalBrowserRun": 50721987081,
+      "acceptanceEvidenceArtifact": 17405645772,
+      "productionWorkerVersion": "e3eb303b-acfa-42c4-95fe-706f36bc3fc1",
+      "verifiedDeploymentGitSha": "e4c1c11ea9167a260b8b257690d5ca9a67b96999",
+      "verifiedGithubWorkerLedgerDeploymentId": 8716665873
     },
     {
       "id": "uil:orange-grove",
@@ -28117,8 +28722,18 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/3AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/orange-grove",
-      "status": "NOT_REVIEWED",
-      "batch": null
+      "status": "VERIFIED",
+      "batch": 38,
+      "implementationEvidence": "Exact signed Chrome and independent original ZIP audit",
+      "actualProductionVerified": true,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "technicalBrowserRun": 50721987081,
+      "acceptanceEvidenceArtifact": 17405645772,
+      "productionWorkerVersion": "e3eb303b-acfa-42c4-95fe-706f36bc3fc1",
+      "verifiedDeploymentGitSha": "e4c1c11ea9167a260b8b257690d5ca9a67b96999",
+      "verifiedGithubWorkerLedgerDeploymentId": 8716665873
     },
     {
       "id": "uil:orange-little-cypress-mauriceville",
@@ -28131,8 +28746,18 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/4AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/orange-little-cypress-mauriceville",
-      "status": "NOT_REVIEWED",
-      "batch": null
+      "status": "VERIFIED",
+      "batch": 38,
+      "implementationEvidence": "Exact signed Chrome and independent original ZIP audit",
+      "actualProductionVerified": true,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "technicalBrowserRun": 50721987081,
+      "acceptanceEvidenceArtifact": 17405645772,
+      "productionWorkerVersion": "e3eb303b-acfa-42c4-95fe-706f36bc3fc1",
+      "verifiedDeploymentGitSha": "e4c1c11ea9167a260b8b257690d5ca9a67b96999",
+      "verifiedGithubWorkerLedgerDeploymentId": 8716665873
     },
     {
       "id": "uil:orangefield",
@@ -28145,8 +28770,18 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/3AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/orangefield",
-      "status": "NOT_REVIEWED",
-      "batch": null
+      "status": "VERIFIED",
+      "batch": 38,
+      "implementationEvidence": "Exact signed Chrome and independent original ZIP audit",
+      "actualProductionVerified": true,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "technicalBrowserRun": 50721987081,
+      "acceptanceEvidenceArtifact": 17405645772,
+      "productionWorkerVersion": "e3eb303b-acfa-42c4-95fe-706f36bc3fc1",
+      "verifiedDeploymentGitSha": "e4c1c11ea9167a260b8b257690d5ca9a67b96999",
+      "verifiedGithubWorkerLedgerDeploymentId": 8716665873
     },
     {
       "id": "uil:ore-city",
@@ -28159,8 +28794,18 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/2AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/ore-city",
-      "status": "NOT_REVIEWED",
-      "batch": null
+      "status": "VERIFIED",
+      "batch": 38,
+      "implementationEvidence": "Exact signed Chrome and independent original ZIP audit",
+      "actualProductionVerified": true,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "technicalBrowserRun": 50721987081,
+      "acceptanceEvidenceArtifact": 17405645772,
+      "productionWorkerVersion": "e3eb303b-acfa-42c4-95fe-706f36bc3fc1",
+      "verifiedDeploymentGitSha": "e4c1c11ea9167a260b8b257690d5ca9a67b96999",
+      "verifiedGithubWorkerLedgerDeploymentId": 8716665873
     },
     {
       "id": "uil:overton",
@@ -28173,8 +28818,18 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/2AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/overton",
-      "status": "NOT_REVIEWED",
-      "batch": null
+      "status": "VERIFIED",
+      "batch": 38,
+      "implementationEvidence": "Exact signed Chrome and independent original ZIP audit",
+      "actualProductionVerified": true,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "technicalBrowserRun": 50721987081,
+      "acceptanceEvidenceArtifact": 17405645772,
+      "productionWorkerVersion": "e3eb303b-acfa-42c4-95fe-706f36bc3fc1",
+      "verifiedDeploymentGitSha": "e4c1c11ea9167a260b8b257690d5ca9a67b96999",
+      "verifiedGithubWorkerLedgerDeploymentId": 8716665873
     },
     {
       "id": "uil:ozona",
@@ -28187,8 +28842,18 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/2AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/ozona",
-      "status": "NOT_REVIEWED",
-      "batch": null
+      "status": "VERIFIED",
+      "batch": 38,
+      "implementationEvidence": "Exact signed Chrome and independent original ZIP audit",
+      "actualProductionVerified": true,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "technicalBrowserRun": 50721987081,
+      "acceptanceEvidenceArtifact": 17405645772,
+      "productionWorkerVersion": "e3eb303b-acfa-42c4-95fe-706f36bc3fc1",
+      "verifiedDeploymentGitSha": "e4c1c11ea9167a260b8b257690d5ca9a67b96999",
+      "verifiedGithubWorkerLedgerDeploymentId": 8716665873
     },
     {
       "id": "uil:paducah",
@@ -28201,8 +28866,18 @@
       "format": "6-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/1AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/paducah",
-      "status": "NOT_REVIEWED",
-      "batch": null
+      "status": "VERIFIED",
+      "batch": 38,
+      "implementationEvidence": "Exact signed Chrome and independent original ZIP audit",
+      "actualProductionVerified": true,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "technicalBrowserRun": 50721987081,
+      "acceptanceEvidenceArtifact": 17405645772,
+      "productionWorkerVersion": "e3eb303b-acfa-42c4-95fe-706f36bc3fc1",
+      "verifiedDeploymentGitSha": "e4c1c11ea9167a260b8b257690d5ca9a67b96999",
+      "verifiedGithubWorkerLedgerDeploymentId": 8716665873
     },
     {
       "id": "uil:paint-rock",
@@ -28215,8 +28890,18 @@
       "format": "6-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/1AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/paint-rock",
-      "status": "NOT_REVIEWED",
-      "batch": null
+      "status": "VERIFIED",
+      "batch": 38,
+      "implementationEvidence": "Exact signed Chrome and independent original ZIP audit",
+      "actualProductionVerified": true,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "technicalBrowserRun": 50721987081,
+      "acceptanceEvidenceArtifact": 17405645772,
+      "productionWorkerVersion": "e3eb303b-acfa-42c4-95fe-706f36bc3fc1",
+      "verifiedDeploymentGitSha": "e4c1c11ea9167a260b8b257690d5ca9a67b96999",
+      "verifiedGithubWorkerLedgerDeploymentId": 8716665873
     },
     {
       "id": "uil:palacios",
@@ -28229,8 +28914,18 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/3AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/palacios",
-      "status": "NOT_REVIEWED",
-      "batch": null
+      "status": "VERIFIED",
+      "batch": 38,
+      "implementationEvidence": "Exact signed Chrome and independent original ZIP audit",
+      "actualProductionVerified": true,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "technicalBrowserRun": 50721987081,
+      "acceptanceEvidenceArtifact": 17405645772,
+      "productionWorkerVersion": "e3eb303b-acfa-42c4-95fe-706f36bc3fc1",
+      "verifiedDeploymentGitSha": "e4c1c11ea9167a260b8b257690d5ca9a67b96999",
+      "verifiedGithubWorkerLedgerDeploymentId": 8716665873
     },
     {
       "id": "uil:palestine",
@@ -28243,8 +28938,18 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/4AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/palestine",
-      "status": "NOT_REVIEWED",
-      "batch": null
+      "status": "VERIFIED",
+      "batch": 38,
+      "implementationEvidence": "Exact signed Chrome and independent original ZIP audit",
+      "actualProductionVerified": true,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "technicalBrowserRun": 50721987081,
+      "acceptanceEvidenceArtifact": 17405645772,
+      "productionWorkerVersion": "e3eb303b-acfa-42c4-95fe-706f36bc3fc1",
+      "verifiedDeploymentGitSha": "e4c1c11ea9167a260b8b257690d5ca9a67b96999",
+      "verifiedGithubWorkerLedgerDeploymentId": 8716665873
     },
     {
       "id": "uil:palestine-westwood",
@@ -28257,8 +28962,18 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/3AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/palestine-westwood",
-      "status": "NOT_REVIEWED",
-      "batch": null
+      "status": "VERIFIED",
+      "batch": 38,
+      "implementationEvidence": "Exact signed Chrome and independent original ZIP audit",
+      "actualProductionVerified": true,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "technicalBrowserRun": 50721987081,
+      "acceptanceEvidenceArtifact": 17405645772,
+      "productionWorkerVersion": "e3eb303b-acfa-42c4-95fe-706f36bc3fc1",
+      "verifiedDeploymentGitSha": "e4c1c11ea9167a260b8b257690d5ca9a67b96999",
+      "verifiedGithubWorkerLedgerDeploymentId": 8716665873
     },
     {
       "id": "uil:palmer",
@@ -28271,8 +28986,18 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/3AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/palmer",
-      "status": "NOT_REVIEWED",
-      "batch": null
+      "status": "VERIFIED",
+      "batch": 38,
+      "implementationEvidence": "Exact signed Chrome and independent original ZIP audit",
+      "actualProductionVerified": true,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "technicalBrowserRun": 50721987081,
+      "acceptanceEvidenceArtifact": 17405645772,
+      "productionWorkerVersion": "e3eb303b-acfa-42c4-95fe-706f36bc3fc1",
+      "verifiedDeploymentGitSha": "e4c1c11ea9167a260b8b257690d5ca9a67b96999",
+      "verifiedGithubWorkerLedgerDeploymentId": 8716665873
     },
     {
       "id": "uil:pampa",
@@ -28285,8 +29010,18 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/4AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/pampa",
-      "status": "NOT_REVIEWED",
-      "batch": null
+      "status": "VERIFIED",
+      "batch": 39,
+      "implementationEvidence": "Exact signed Chrome and independent original ZIP audit",
+      "actualProductionVerified": true,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "technicalBrowserRun": 50806788838,
+      "acceptanceEvidenceArtifact": 17440343628,
+      "productionWorkerVersion": "2ba718f3-f3c7-45e9-9e6d-be02fec1c728",
+      "verifiedDeploymentGitSha": "58b67fa08cb7722a6da6e97802cc7aeec5c1705c",
+      "verifiedGithubWorkerLedgerDeploymentId": 8727052307
     },
     {
       "id": "uil:panhandle",
@@ -28299,8 +29034,18 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/2AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/panhandle",
-      "status": "NOT_REVIEWED",
-      "batch": null
+      "status": "VERIFIED",
+      "batch": 39,
+      "implementationEvidence": "Exact signed Chrome and independent original ZIP audit",
+      "actualProductionVerified": true,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "technicalBrowserRun": 50806788838,
+      "acceptanceEvidenceArtifact": 17440343628,
+      "productionWorkerVersion": "2ba718f3-f3c7-45e9-9e6d-be02fec1c728",
+      "verifiedDeploymentGitSha": "58b67fa08cb7722a6da6e97802cc7aeec5c1705c",
+      "verifiedGithubWorkerLedgerDeploymentId": 8727052307
     },
     {
       "id": "uil:paradise",
@@ -28313,8 +29058,18 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/3AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/paradise",
-      "status": "NOT_REVIEWED",
-      "batch": null
+      "status": "VERIFIED",
+      "batch": 39,
+      "implementationEvidence": "Exact signed Chrome and independent original ZIP audit",
+      "actualProductionVerified": true,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "technicalBrowserRun": 50806788838,
+      "acceptanceEvidenceArtifact": 17440343628,
+      "productionWorkerVersion": "2ba718f3-f3c7-45e9-9e6d-be02fec1c728",
+      "verifiedDeploymentGitSha": "58b67fa08cb7722a6da6e97802cc7aeec5c1705c",
+      "verifiedGithubWorkerLedgerDeploymentId": 8727052307
     },
     {
       "id": "uil:paris",
@@ -28327,8 +29082,18 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/4AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/paris",
-      "status": "NOT_REVIEWED",
-      "batch": null
+      "status": "VERIFIED",
+      "batch": 39,
+      "implementationEvidence": "Exact signed Chrome and independent original ZIP audit",
+      "actualProductionVerified": true,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "technicalBrowserRun": 50806788838,
+      "acceptanceEvidenceArtifact": 17440343628,
+      "productionWorkerVersion": "2ba718f3-f3c7-45e9-9e6d-be02fec1c728",
+      "verifiedDeploymentGitSha": "58b67fa08cb7722a6da6e97802cc7aeec5c1705c",
+      "verifiedGithubWorkerLedgerDeploymentId": 8727052307
     },
     {
       "id": "uil:paris-chisum",
@@ -28341,8 +29106,18 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/3AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/paris-chisum",
-      "status": "NOT_REVIEWED",
-      "batch": null
+      "status": "VERIFIED",
+      "batch": 39,
+      "implementationEvidence": "Exact signed Chrome and independent original ZIP audit",
+      "actualProductionVerified": true,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "technicalBrowserRun": 50806788838,
+      "acceptanceEvidenceArtifact": 17440343628,
+      "productionWorkerVersion": "2ba718f3-f3c7-45e9-9e6d-be02fec1c728",
+      "verifiedDeploymentGitSha": "58b67fa08cb7722a6da6e97802cc7aeec5c1705c",
+      "verifiedGithubWorkerLedgerDeploymentId": 8727052307
     },
     {
       "id": "uil:paris-north-lamar",
@@ -28355,8 +29130,18 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/4AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/paris-north-lamar",
-      "status": "NOT_REVIEWED",
-      "batch": null
+      "status": "VERIFIED",
+      "batch": 39,
+      "implementationEvidence": "Exact signed Chrome and independent original ZIP audit",
+      "actualProductionVerified": true,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "technicalBrowserRun": 50806788838,
+      "acceptanceEvidenceArtifact": 17440343628,
+      "productionWorkerVersion": "2ba718f3-f3c7-45e9-9e6d-be02fec1c728",
+      "verifiedDeploymentGitSha": "58b67fa08cb7722a6da6e97802cc7aeec5c1705c",
+      "verifiedGithubWorkerLedgerDeploymentId": 8727052307
     },
     {
       "id": "featured:parish-episcopal",
@@ -28369,8 +29154,18 @@
       "format": null,
       "source": "src/data/high-school-football/featured-programs.ts",
       "url": "https://texasdefined.com/texas-high-school-football-teams/parish-episcopal",
-      "status": "NOT_REVIEWED",
-      "batch": null
+      "status": "VERIFIED",
+      "batch": 39,
+      "implementationEvidence": "Exact signed Chrome and independent original ZIP audit",
+      "actualProductionVerified": true,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "technicalBrowserRun": 50806788838,
+      "acceptanceEvidenceArtifact": 17440343628,
+      "productionWorkerVersion": "2ba718f3-f3c7-45e9-9e6d-be02fec1c728",
+      "verifiedDeploymentGitSha": "58b67fa08cb7722a6da6e97802cc7aeec5c1705c",
+      "verifiedGithubWorkerLedgerDeploymentId": 8727052307
     },
     {
       "id": "uil:pasadena",
@@ -28383,8 +29178,18 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/5AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/pasadena",
-      "status": "NOT_REVIEWED",
-      "batch": null
+      "status": "VERIFIED",
+      "batch": 39,
+      "implementationEvidence": "Exact signed Chrome and independent original ZIP audit",
+      "actualProductionVerified": true,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "technicalBrowserRun": 50806788838,
+      "acceptanceEvidenceArtifact": 17440343628,
+      "productionWorkerVersion": "2ba718f3-f3c7-45e9-9e6d-be02fec1c728",
+      "verifiedDeploymentGitSha": "58b67fa08cb7722a6da6e97802cc7aeec5c1705c",
+      "verifiedGithubWorkerLedgerDeploymentId": 8727052307
     },
     {
       "id": "uil:pasadena-dobie",
@@ -28397,8 +29202,18 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/6ABBFB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/pasadena-dobie",
-      "status": "NOT_REVIEWED",
-      "batch": null
+      "status": "VERIFIED",
+      "batch": 39,
+      "implementationEvidence": "Exact signed Chrome and independent original ZIP audit",
+      "actualProductionVerified": true,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "technicalBrowserRun": 50806788838,
+      "acceptanceEvidenceArtifact": 17440343628,
+      "productionWorkerVersion": "2ba718f3-f3c7-45e9-9e6d-be02fec1c728",
+      "verifiedDeploymentGitSha": "58b67fa08cb7722a6da6e97802cc7aeec5c1705c",
+      "verifiedGithubWorkerLedgerDeploymentId": 8727052307
     },
     {
       "id": "uil:pasadena-memorial",
@@ -28411,8 +29226,18 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/6ABBFB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/pasadena-memorial",
-      "status": "NOT_REVIEWED",
-      "batch": null
+      "status": "VERIFIED",
+      "batch": 39,
+      "implementationEvidence": "Exact signed Chrome and independent original ZIP audit",
+      "actualProductionVerified": true,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "technicalBrowserRun": 50806788838,
+      "acceptanceEvidenceArtifact": 17440343628,
+      "productionWorkerVersion": "2ba718f3-f3c7-45e9-9e6d-be02fec1c728",
+      "verifiedDeploymentGitSha": "58b67fa08cb7722a6da6e97802cc7aeec5c1705c",
+      "verifiedGithubWorkerLedgerDeploymentId": 8727052307
     },
     {
       "id": "uil:pasadena-rayburn",
@@ -28425,8 +29250,18 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/6ABBFB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/pasadena-rayburn",
-      "status": "NOT_REVIEWED",
-      "batch": null
+      "status": "VERIFIED",
+      "batch": 39,
+      "implementationEvidence": "Exact signed Chrome and independent original ZIP audit",
+      "actualProductionVerified": true,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "technicalBrowserRun": 50806788838,
+      "acceptanceEvidenceArtifact": 17440343628,
+      "productionWorkerVersion": "2ba718f3-f3c7-45e9-9e6d-be02fec1c728",
+      "verifiedDeploymentGitSha": "58b67fa08cb7722a6da6e97802cc7aeec5c1705c",
+      "verifiedGithubWorkerLedgerDeploymentId": 8727052307
     },
     {
       "id": "uil:pasadena-south-houston",
@@ -28439,8 +29274,18 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/5AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/pasadena-south-houston",
-      "status": "NOT_REVIEWED",
-      "batch": null
+      "status": "VERIFIED",
+      "batch": 39,
+      "implementationEvidence": "Exact signed Chrome and independent original ZIP audit",
+      "actualProductionVerified": true,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "technicalBrowserRun": 50806788838,
+      "acceptanceEvidenceArtifact": 17440343628,
+      "productionWorkerVersion": "2ba718f3-f3c7-45e9-9e6d-be02fec1c728",
+      "verifiedDeploymentGitSha": "58b67fa08cb7722a6da6e97802cc7aeec5c1705c",
+      "verifiedGithubWorkerLedgerDeploymentId": 8727052307
     },
     {
       "id": "uil:pathway-academy",
@@ -28454,7 +29299,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/2AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/pathway-academy",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 39
     },
     {
       "id": "uil:pattonville-prairiland",
@@ -28467,8 +29312,18 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/3AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/pattonville-prairiland",
-      "status": "NOT_REVIEWED",
-      "batch": null
+      "status": "VERIFIED",
+      "batch": 39,
+      "implementationEvidence": "Exact signed Chrome and independent original ZIP audit",
+      "actualProductionVerified": true,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "technicalBrowserRun": 50806788838,
+      "acceptanceEvidenceArtifact": 17440343628,
+      "productionWorkerVersion": "2ba718f3-f3c7-45e9-9e6d-be02fec1c728",
+      "verifiedDeploymentGitSha": "58b67fa08cb7722a6da6e97802cc7aeec5c1705c",
+      "verifiedGithubWorkerLedgerDeploymentId": 8727052307
     },
     {
       "id": "uil:pawnee",
@@ -28482,7 +29337,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/1AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/pawnee",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 39
     },
     {
       "id": "uil:pearland",
@@ -28495,8 +29350,18 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/6ABBFB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/pearland",
-      "status": "NOT_REVIEWED",
-      "batch": null
+      "status": "VERIFIED",
+      "batch": 39,
+      "implementationEvidence": "Exact signed Chrome and independent original ZIP audit",
+      "actualProductionVerified": true,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "technicalBrowserRun": 50806788838,
+      "acceptanceEvidenceArtifact": 17440343628,
+      "productionWorkerVersion": "2ba718f3-f3c7-45e9-9e6d-be02fec1c728",
+      "verifiedDeploymentGitSha": "58b67fa08cb7722a6da6e97802cc7aeec5c1705c",
+      "verifiedGithubWorkerLedgerDeploymentId": 8727052307
     },
     {
       "id": "uil:pearland-dawson",
@@ -28509,8 +29374,18 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/6ABBFB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/pearland-dawson",
-      "status": "NOT_REVIEWED",
-      "batch": null
+      "status": "VERIFIED",
+      "batch": 39,
+      "implementationEvidence": "Exact signed Chrome and independent original ZIP audit",
+      "actualProductionVerified": true,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "technicalBrowserRun": 50806788838,
+      "acceptanceEvidenceArtifact": 17440343628,
+      "productionWorkerVersion": "2ba718f3-f3c7-45e9-9e6d-be02fec1c728",
+      "verifiedDeploymentGitSha": "58b67fa08cb7722a6da6e97802cc7aeec5c1705c",
+      "verifiedGithubWorkerLedgerDeploymentId": 8727052307
     },
     {
       "id": "uil:pearsall",
@@ -28523,8 +29398,18 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/4AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/pearsall",
-      "status": "NOT_REVIEWED",
-      "batch": null
+      "status": "VERIFIED",
+      "batch": 39,
+      "implementationEvidence": "Exact signed Chrome and independent original ZIP audit",
+      "actualProductionVerified": true,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "technicalBrowserRun": 50806788838,
+      "acceptanceEvidenceArtifact": 17440343628,
+      "productionWorkerVersion": "2ba718f3-f3c7-45e9-9e6d-be02fec1c728",
+      "verifiedDeploymentGitSha": "58b67fa08cb7722a6da6e97802cc7aeec5c1705c",
+      "verifiedGithubWorkerLedgerDeploymentId": 8727052307
     },
     {
       "id": "uil:peaster",
@@ -28537,8 +29422,18 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/3AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/peaster",
-      "status": "NOT_REVIEWED",
-      "batch": null
+      "status": "VERIFIED",
+      "batch": 39,
+      "implementationEvidence": "Exact signed Chrome and independent original ZIP audit",
+      "actualProductionVerified": true,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "technicalBrowserRun": 50806788838,
+      "acceptanceEvidenceArtifact": 17440343628,
+      "productionWorkerVersion": "2ba718f3-f3c7-45e9-9e6d-be02fec1c728",
+      "verifiedDeploymentGitSha": "58b67fa08cb7722a6da6e97802cc7aeec5c1705c",
+      "verifiedGithubWorkerLedgerDeploymentId": 8727052307
     },
     {
       "id": "uil:pecos",
@@ -28551,8 +29446,18 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/4AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/pecos",
-      "status": "NOT_REVIEWED",
-      "batch": null
+      "status": "VERIFIED",
+      "batch": 39,
+      "implementationEvidence": "Exact signed Chrome and independent original ZIP audit",
+      "actualProductionVerified": true,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "technicalBrowserRun": 50806788838,
+      "acceptanceEvidenceArtifact": 17440343628,
+      "productionWorkerVersion": "2ba718f3-f3c7-45e9-9e6d-be02fec1c728",
+      "verifiedDeploymentGitSha": "58b67fa08cb7722a6da6e97802cc7aeec5c1705c",
+      "verifiedGithubWorkerLedgerDeploymentId": 8727052307
     },
     {
       "id": "uil:penelope",
@@ -28565,8 +29470,18 @@
       "format": "6-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/1AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/penelope",
-      "status": "NOT_REVIEWED",
-      "batch": null
+      "status": "VERIFIED",
+      "batch": 39,
+      "implementationEvidence": "Exact signed Chrome and independent original ZIP audit",
+      "actualProductionVerified": true,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "technicalBrowserRun": 50806788838,
+      "acceptanceEvidenceArtifact": 17440343628,
+      "productionWorkerVersion": "2ba718f3-f3c7-45e9-9e6d-be02fec1c728",
+      "verifiedDeploymentGitSha": "58b67fa08cb7722a6da6e97802cc7aeec5c1705c",
+      "verifiedGithubWorkerLedgerDeploymentId": 8727052307
     },
     {
       "id": "uil:perrin-whitt",
@@ -28579,8 +29494,18 @@
       "format": "6-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/1AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/perrin-whitt",
-      "status": "NOT_REVIEWED",
-      "batch": null
+      "status": "VERIFIED",
+      "batch": 39,
+      "implementationEvidence": "Exact signed Chrome and independent original ZIP audit",
+      "actualProductionVerified": true,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "technicalBrowserRun": 50806788838,
+      "acceptanceEvidenceArtifact": 17440343628,
+      "productionWorkerVersion": "2ba718f3-f3c7-45e9-9e6d-be02fec1c728",
+      "verifiedDeploymentGitSha": "58b67fa08cb7722a6da6e97802cc7aeec5c1705c",
+      "verifiedGithubWorkerLedgerDeploymentId": 8727052307
     },
     {
       "id": "uil:perryton",
@@ -28593,8 +29518,18 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/4AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/perryton",
-      "status": "NOT_REVIEWED",
-      "batch": null
+      "status": "VERIFIED",
+      "batch": 39,
+      "implementationEvidence": "Exact signed Chrome and independent original ZIP audit",
+      "actualProductionVerified": true,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "technicalBrowserRun": 50806788838,
+      "acceptanceEvidenceArtifact": 17440343628,
+      "productionWorkerVersion": "2ba718f3-f3c7-45e9-9e6d-be02fec1c728",
+      "verifiedDeploymentGitSha": "58b67fa08cb7722a6da6e97802cc7aeec5c1705c",
+      "verifiedGithubWorkerLedgerDeploymentId": 8727052307
     },
     {
       "id": "uil:petersburg",
@@ -28607,8 +29542,18 @@
       "format": "6-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/1AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/petersburg",
-      "status": "NOT_REVIEWED",
-      "batch": null
+      "status": "VERIFIED",
+      "batch": 39,
+      "implementationEvidence": "Exact signed Chrome and independent original ZIP audit",
+      "actualProductionVerified": true,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "technicalBrowserRun": 50806788838,
+      "acceptanceEvidenceArtifact": 17440343628,
+      "productionWorkerVersion": "2ba718f3-f3c7-45e9-9e6d-be02fec1c728",
+      "verifiedDeploymentGitSha": "58b67fa08cb7722a6da6e97802cc7aeec5c1705c",
+      "verifiedGithubWorkerLedgerDeploymentId": 8727052307
     },
     {
       "id": "uil:petrolia",
@@ -28621,8 +29566,18 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/2AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/petrolia",
-      "status": "NOT_REVIEWED",
-      "batch": null
+      "status": "VERIFIED",
+      "batch": 39,
+      "implementationEvidence": "Exact signed Chrome and independent original ZIP audit",
+      "actualProductionVerified": true,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "technicalBrowserRun": 50806788838,
+      "acceptanceEvidenceArtifact": 17440343628,
+      "productionWorkerVersion": "2ba718f3-f3c7-45e9-9e6d-be02fec1c728",
+      "verifiedDeploymentGitSha": "58b67fa08cb7722a6da6e97802cc7aeec5c1705c",
+      "verifiedGithubWorkerLedgerDeploymentId": 8727052307
     },
     {
       "id": "uil:pettus",
@@ -28635,8 +29590,18 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/2AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/pettus",
-      "status": "NOT_REVIEWED",
-      "batch": null
+      "status": "VERIFIED",
+      "batch": 40,
+      "implementationEvidence": "Exact signed Chrome and independent original ZIP audit",
+      "actualProductionVerified": true,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "technicalBrowserRun": 50864776773,
+      "acceptanceEvidenceArtifact": 17463944724,
+      "productionWorkerVersion": "2465e42a-1831-4d6c-84f6-cfcff41f13e3",
+      "verifiedDeploymentGitSha": "029f87a2bc181080da446dcfe6a4d84697beb1ac",
+      "verifiedGithubWorkerLedgerDeploymentId": 8734054366
     },
     {
       "id": "uil:pflugerville",
@@ -28649,8 +29614,18 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/5AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/pflugerville",
-      "status": "NOT_REVIEWED",
-      "batch": null
+      "status": "VERIFIED",
+      "batch": 40,
+      "implementationEvidence": "Exact signed Chrome and independent original ZIP audit",
+      "actualProductionVerified": true,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "technicalBrowserRun": 50864776773,
+      "acceptanceEvidenceArtifact": 17463944724,
+      "productionWorkerVersion": "2465e42a-1831-4d6c-84f6-cfcff41f13e3",
+      "verifiedDeploymentGitSha": "029f87a2bc181080da446dcfe6a4d84697beb1ac",
+      "verifiedGithubWorkerLedgerDeploymentId": 8734054366
     },
     {
       "id": "uil:pflugerville-connally",
@@ -28663,8 +29638,18 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/5AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/pflugerville-connally",
-      "status": "NOT_REVIEWED",
-      "batch": null
+      "status": "VERIFIED",
+      "batch": 40,
+      "implementationEvidence": "Exact signed Chrome and independent original ZIP audit",
+      "actualProductionVerified": true,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "technicalBrowserRun": 50864776773,
+      "acceptanceEvidenceArtifact": 17463944724,
+      "productionWorkerVersion": "2465e42a-1831-4d6c-84f6-cfcff41f13e3",
+      "verifiedDeploymentGitSha": "029f87a2bc181080da446dcfe6a4d84697beb1ac",
+      "verifiedGithubWorkerLedgerDeploymentId": 8734054366
     },
     {
       "id": "uil:pflugerville-hendrickson",
@@ -28677,8 +29662,18 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/5AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/pflugerville-hendrickson",
-      "status": "NOT_REVIEWED",
-      "batch": null
+      "status": "VERIFIED",
+      "batch": 40,
+      "implementationEvidence": "Exact signed Chrome and independent original ZIP audit",
+      "actualProductionVerified": true,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "technicalBrowserRun": 50864776773,
+      "acceptanceEvidenceArtifact": 17463944724,
+      "productionWorkerVersion": "2465e42a-1831-4d6c-84f6-cfcff41f13e3",
+      "verifiedDeploymentGitSha": "029f87a2bc181080da446dcfe6a4d84697beb1ac",
+      "verifiedGithubWorkerLedgerDeploymentId": 8734054366
     },
     {
       "id": "uil:pflugerville-weiss",
@@ -28691,8 +29686,18 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/5AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/pflugerville-weiss",
-      "status": "NOT_REVIEWED",
-      "batch": null
+      "status": "VERIFIED",
+      "batch": 40,
+      "implementationEvidence": "Exact signed Chrome and independent original ZIP audit",
+      "actualProductionVerified": true,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "technicalBrowserRun": 50864776773,
+      "acceptanceEvidenceArtifact": 17463944724,
+      "productionWorkerVersion": "2465e42a-1831-4d6c-84f6-cfcff41f13e3",
+      "verifiedDeploymentGitSha": "029f87a2bc181080da446dcfe6a4d84697beb1ac",
+      "verifiedGithubWorkerLedgerDeploymentId": 8734054366
     },
     {
       "id": "uil:pharr-san-juan-alamo",
@@ -28705,8 +29710,18 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/6ABBFB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/pharr-san-juan-alamo",
-      "status": "NOT_REVIEWED",
-      "batch": null
+      "status": "VERIFIED",
+      "batch": 40,
+      "implementationEvidence": "Exact signed Chrome and independent original ZIP audit",
+      "actualProductionVerified": true,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "technicalBrowserRun": 50864776773,
+      "acceptanceEvidenceArtifact": 17463944724,
+      "productionWorkerVersion": "2465e42a-1831-4d6c-84f6-cfcff41f13e3",
+      "verifiedDeploymentGitSha": "029f87a2bc181080da446dcfe6a4d84697beb1ac",
+      "verifiedGithubWorkerLedgerDeploymentId": 8734054366
     },
     {
       "id": "uil:pharr-valley-view",
@@ -28719,8 +29734,18 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/4AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/pharr-valley-view",
-      "status": "NOT_REVIEWED",
-      "batch": null
+      "status": "VERIFIED",
+      "batch": 40,
+      "implementationEvidence": "Exact signed Chrome and independent original ZIP audit",
+      "actualProductionVerified": true,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "technicalBrowserRun": 50864776773,
+      "acceptanceEvidenceArtifact": 17463944724,
+      "productionWorkerVersion": "2465e42a-1831-4d6c-84f6-cfcff41f13e3",
+      "verifiedDeploymentGitSha": "029f87a2bc181080da446dcfe6a4d84697beb1ac",
+      "verifiedGithubWorkerLedgerDeploymentId": 8734054366
     },
     {
       "id": "uil:pilot-point",
@@ -28733,8 +29758,18 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/3AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/pilot-point",
-      "status": "NOT_REVIEWED",
-      "batch": null
+      "status": "VERIFIED",
+      "batch": 40,
+      "implementationEvidence": "Exact signed Chrome and independent original ZIP audit",
+      "actualProductionVerified": true,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "technicalBrowserRun": 50864776773,
+      "acceptanceEvidenceArtifact": 17463944724,
+      "productionWorkerVersion": "2465e42a-1831-4d6c-84f6-cfcff41f13e3",
+      "verifiedDeploymentGitSha": "029f87a2bc181080da446dcfe6a4d84697beb1ac",
+      "verifiedGithubWorkerLedgerDeploymentId": 8734054366
     },
     {
       "id": "uil:pittsburg",
@@ -28747,8 +29782,18 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/4AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/pittsburg",
-      "status": "NOT_REVIEWED",
-      "batch": null
+      "status": "VERIFIED",
+      "batch": 40,
+      "implementationEvidence": "Exact signed Chrome and independent original ZIP audit",
+      "actualProductionVerified": true,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "technicalBrowserRun": 50864776773,
+      "acceptanceEvidenceArtifact": 17463944724,
+      "productionWorkerVersion": "2465e42a-1831-4d6c-84f6-cfcff41f13e3",
+      "verifiedDeploymentGitSha": "029f87a2bc181080da446dcfe6a4d84697beb1ac",
+      "verifiedGithubWorkerLedgerDeploymentId": 8734054366
     },
     {
       "id": "uil:plains",
@@ -28761,8 +29806,18 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/2AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/plains",
-      "status": "NOT_REVIEWED",
-      "batch": null
+      "status": "VERIFIED",
+      "batch": 40,
+      "implementationEvidence": "Exact signed Chrome and independent original ZIP audit",
+      "actualProductionVerified": true,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "technicalBrowserRun": 50864776773,
+      "acceptanceEvidenceArtifact": 17463944724,
+      "productionWorkerVersion": "2465e42a-1831-4d6c-84f6-cfcff41f13e3",
+      "verifiedDeploymentGitSha": "029f87a2bc181080da446dcfe6a4d84697beb1ac",
+      "verifiedGithubWorkerLedgerDeploymentId": 8734054366
     },
     {
       "id": "uil:plainview",
@@ -28775,8 +29830,18 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/4AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/plainview",
-      "status": "NOT_REVIEWED",
-      "batch": null
+      "status": "VERIFIED",
+      "batch": 40,
+      "implementationEvidence": "Exact signed Chrome and independent original ZIP audit",
+      "actualProductionVerified": true,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "technicalBrowserRun": 50864776773,
+      "acceptanceEvidenceArtifact": 17463944724,
+      "productionWorkerVersion": "2465e42a-1831-4d6c-84f6-cfcff41f13e3",
+      "verifiedDeploymentGitSha": "029f87a2bc181080da446dcfe6a4d84697beb1ac",
+      "verifiedGithubWorkerLedgerDeploymentId": 8734054366
     },
     {
       "id": "uil:plano",
@@ -28789,8 +29854,18 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/6ABBFB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/plano",
-      "status": "NOT_REVIEWED",
-      "batch": null
+      "status": "VERIFIED",
+      "batch": 40,
+      "implementationEvidence": "Exact signed Chrome and independent original ZIP audit",
+      "actualProductionVerified": true,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "technicalBrowserRun": 50864776773,
+      "acceptanceEvidenceArtifact": 17463944724,
+      "productionWorkerVersion": "2465e42a-1831-4d6c-84f6-cfcff41f13e3",
+      "verifiedDeploymentGitSha": "029f87a2bc181080da446dcfe6a4d84697beb1ac",
+      "verifiedGithubWorkerLedgerDeploymentId": 8734054366
     },
     {
       "id": "uil:plano-east",
@@ -28803,8 +29878,18 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/6ABBFB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/plano-east",
-      "status": "NOT_REVIEWED",
-      "batch": null
+      "status": "VERIFIED",
+      "batch": 40,
+      "implementationEvidence": "Exact signed Chrome and independent original ZIP audit",
+      "actualProductionVerified": true,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "technicalBrowserRun": 50864776773,
+      "acceptanceEvidenceArtifact": 17463944724,
+      "productionWorkerVersion": "2465e42a-1831-4d6c-84f6-cfcff41f13e3",
+      "verifiedDeploymentGitSha": "029f87a2bc181080da446dcfe6a4d84697beb1ac",
+      "verifiedGithubWorkerLedgerDeploymentId": 8734054366
     },
     {
       "id": "uil:plano-west",
@@ -28817,8 +29902,18 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/6ABBFB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/plano-west",
-      "status": "NOT_REVIEWED",
-      "batch": null
+      "status": "VERIFIED",
+      "batch": 40,
+      "implementationEvidence": "Exact signed Chrome and independent original ZIP audit",
+      "actualProductionVerified": true,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "technicalBrowserRun": 50864776773,
+      "acceptanceEvidenceArtifact": 17463944724,
+      "productionWorkerVersion": "2465e42a-1831-4d6c-84f6-cfcff41f13e3",
+      "verifiedDeploymentGitSha": "029f87a2bc181080da446dcfe6a4d84697beb1ac",
+      "verifiedGithubWorkerLedgerDeploymentId": 8734054366
     },
     {
       "id": "uil:pleasanton",
@@ -28831,8 +29926,18 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/4AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/pleasanton",
-      "status": "NOT_REVIEWED",
-      "batch": null
+      "status": "VERIFIED",
+      "batch": 40,
+      "implementationEvidence": "Exact signed Chrome and independent original ZIP audit",
+      "actualProductionVerified": true,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "technicalBrowserRun": 50864776773,
+      "acceptanceEvidenceArtifact": 17463944724,
+      "productionWorkerVersion": "2465e42a-1831-4d6c-84f6-cfcff41f13e3",
+      "verifiedDeploymentGitSha": "029f87a2bc181080da446dcfe6a4d84697beb1ac",
+      "verifiedGithubWorkerLedgerDeploymentId": 8734054366
     },
     {
       "id": "uil:ponder",
@@ -28845,8 +29950,18 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/4AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/ponder",
-      "status": "NOT_REVIEWED",
-      "batch": null
+      "status": "VERIFIED",
+      "batch": 40,
+      "implementationEvidence": "Exact signed Chrome and independent original ZIP audit",
+      "actualProductionVerified": true,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "technicalBrowserRun": 50864776773,
+      "acceptanceEvidenceArtifact": 17463944724,
+      "productionWorkerVersion": "2465e42a-1831-4d6c-84f6-cfcff41f13e3",
+      "verifiedDeploymentGitSha": "029f87a2bc181080da446dcfe6a4d84697beb1ac",
+      "verifiedGithubWorkerLedgerDeploymentId": 8734054366
     },
     {
       "id": "uil:port-arthur-memorial",
@@ -28859,8 +29974,18 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/5AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/port-arthur-memorial",
-      "status": "NOT_REVIEWED",
-      "batch": null
+      "status": "VERIFIED",
+      "batch": 40,
+      "implementationEvidence": "Exact signed Chrome and independent original ZIP audit",
+      "actualProductionVerified": true,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "technicalBrowserRun": 50864776773,
+      "acceptanceEvidenceArtifact": 17463944724,
+      "productionWorkerVersion": "2465e42a-1831-4d6c-84f6-cfcff41f13e3",
+      "verifiedDeploymentGitSha": "029f87a2bc181080da446dcfe6a4d84697beb1ac",
+      "verifiedGithubWorkerLedgerDeploymentId": 8734054366
     },
     {
       "id": "uil:port-isabel",
@@ -28873,8 +29998,18 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/4AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/port-isabel",
-      "status": "NOT_REVIEWED",
-      "batch": null
+      "status": "VERIFIED",
+      "batch": 40,
+      "implementationEvidence": "Exact signed Chrome and independent original ZIP audit",
+      "actualProductionVerified": true,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "technicalBrowserRun": 50864776773,
+      "acceptanceEvidenceArtifact": 17463944724,
+      "productionWorkerVersion": "2465e42a-1831-4d6c-84f6-cfcff41f13e3",
+      "verifiedDeploymentGitSha": "029f87a2bc181080da446dcfe6a4d84697beb1ac",
+      "verifiedGithubWorkerLedgerDeploymentId": 8734054366
     },
     {
       "id": "uil:port-lavaca-calhoun",
@@ -28887,8 +30022,18 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/4AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/port-lavaca-calhoun",
-      "status": "NOT_REVIEWED",
-      "batch": null
+      "status": "VERIFIED",
+      "batch": 40,
+      "implementationEvidence": "Exact signed Chrome and independent original ZIP audit",
+      "actualProductionVerified": true,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "technicalBrowserRun": 50864776773,
+      "acceptanceEvidenceArtifact": 17463944724,
+      "productionWorkerVersion": "2465e42a-1831-4d6c-84f6-cfcff41f13e3",
+      "verifiedDeploymentGitSha": "029f87a2bc181080da446dcfe6a4d84697beb1ac",
+      "verifiedGithubWorkerLedgerDeploymentId": 8734054366
     },
     {
       "id": "uil:port-neches-groves",
@@ -28901,8 +30046,18 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/5AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/port-neches-groves",
-      "status": "NOT_REVIEWED",
-      "batch": null
+      "status": "VERIFIED",
+      "batch": 40,
+      "implementationEvidence": "Exact signed Chrome and independent original ZIP audit",
+      "actualProductionVerified": true,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "technicalBrowserRun": 50864776773,
+      "acceptanceEvidenceArtifact": 17463944724,
+      "productionWorkerVersion": "2465e42a-1831-4d6c-84f6-cfcff41f13e3",
+      "verifiedDeploymentGitSha": "029f87a2bc181080da446dcfe6a4d84697beb1ac",
+      "verifiedGithubWorkerLedgerDeploymentId": 8734054366
     },
     {
       "id": "uil:post",
@@ -28915,8 +30070,18 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/2AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/post",
-      "status": "NOT_REVIEWED",
-      "batch": null
+      "status": "VERIFIED",
+      "batch": 40,
+      "implementationEvidence": "Exact signed Chrome and independent original ZIP audit",
+      "actualProductionVerified": true,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "technicalBrowserRun": 50864776773,
+      "acceptanceEvidenceArtifact": 17463944724,
+      "productionWorkerVersion": "2465e42a-1831-4d6c-84f6-cfcff41f13e3",
+      "verifiedDeploymentGitSha": "029f87a2bc181080da446dcfe6a4d84697beb1ac",
+      "verifiedGithubWorkerLedgerDeploymentId": 8734054366
     },
     {
       "id": "uil:poteet",
@@ -28929,8 +30094,18 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/3AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/poteet",
-      "status": "NOT_REVIEWED",
-      "batch": null
+      "status": "VERIFIED",
+      "batch": 40,
+      "implementationEvidence": "Exact signed Chrome and independent original ZIP audit",
+      "actualProductionVerified": true,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "technicalBrowserRun": 50864776773,
+      "acceptanceEvidenceArtifact": 17463944724,
+      "productionWorkerVersion": "2465e42a-1831-4d6c-84f6-cfcff41f13e3",
+      "verifiedDeploymentGitSha": "029f87a2bc181080da446dcfe6a4d84697beb1ac",
+      "verifiedGithubWorkerLedgerDeploymentId": 8734054366
     },
     {
       "id": "uil:poth",
@@ -28943,8 +30118,18 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/3AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/poth",
-      "status": "NOT_REVIEWED",
-      "batch": null
+      "status": "VERIFIED",
+      "batch": 40,
+      "implementationEvidence": "Exact signed Chrome and independent original ZIP audit",
+      "actualProductionVerified": true,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "technicalBrowserRun": 50864776773,
+      "acceptanceEvidenceArtifact": 17463944724,
+      "productionWorkerVersion": "2465e42a-1831-4d6c-84f6-cfcff41f13e3",
+      "verifiedDeploymentGitSha": "029f87a2bc181080da446dcfe6a4d84697beb1ac",
+      "verifiedGithubWorkerLedgerDeploymentId": 8734054366
     },
     {
       "id": "uil:pottsboro",
@@ -28957,8 +30142,18 @@
       "format": "11-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/3AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/pottsboro",
-      "status": "NOT_REVIEWED",
-      "batch": null
+      "status": "VERIFIED",
+      "batch": 40,
+      "implementationEvidence": "Exact signed Chrome and independent original ZIP audit",
+      "actualProductionVerified": true,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "technicalBrowserRun": 50864776773,
+      "acceptanceEvidenceArtifact": 17463944724,
+      "productionWorkerVersion": "2465e42a-1831-4d6c-84f6-cfcff41f13e3",
+      "verifiedDeploymentGitSha": "029f87a2bc181080da446dcfe6a4d84697beb1ac",
+      "verifiedGithubWorkerLedgerDeploymentId": 8734054366
     },
     {
       "id": "uil:prairie-lea",
@@ -28971,8 +30166,18 @@
       "format": "6-Man",
       "source": "https://realignment.uiltexas.org/alignments/2026/1AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/prairie-lea",
-      "status": "NOT_REVIEWED",
-      "batch": null
+      "status": "VERIFIED",
+      "batch": 40,
+      "implementationEvidence": "Exact signed Chrome and independent original ZIP audit",
+      "actualProductionVerified": true,
+      "manualAccessibilityAccepted": false,
+      "schoolPhotoReuseRightsAccepted": false,
+      "editorialHumanSignoff": false,
+      "technicalBrowserRun": 50864776773,
+      "acceptanceEvidenceArtifact": 17463944724,
+      "productionWorkerVersion": "2465e42a-1831-4d6c-84f6-cfcff41f13e3",
+      "verifiedDeploymentGitSha": "029f87a2bc181080da446dcfe6a4d84697beb1ac",
+      "verifiedGithubWorkerLedgerDeploymentId": 8734054366
     },
     {
       "id": "uil:premont",
@@ -28986,7 +30191,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/2AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/premont",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 41
     },
     {
       "id": "uil:price-carlisle",
@@ -29000,7 +30205,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/2AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/price-carlisle",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 41
     },
     {
       "id": "uil:priddy",
@@ -29014,7 +30219,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/1AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/priddy",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 41
     },
     {
       "id": "uil:princeton",
@@ -29028,7 +30233,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/6ABBFB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/princeton",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 41
     },
     {
       "id": "uil:progreso",
@@ -29042,7 +30247,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/3AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/progreso",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 41
     },
     {
       "id": "uil:prosper",
@@ -29056,7 +30261,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/6ABBFB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/prosper",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 41
     },
     {
       "id": "uil:prosper-richland",
@@ -29070,7 +30275,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/5AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/prosper-richland",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 41
     },
     {
       "id": "uil:prosper-rock-hill",
@@ -29084,7 +30289,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/6ABBFB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/prosper-rock-hill",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 41
     },
     {
       "id": "uil:prosper-walnut-grove",
@@ -29098,7 +30303,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/6ABBFB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/prosper-walnut-grove",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 41
     },
     {
       "id": "uil:psja-memorial",
@@ -29112,7 +30317,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/5AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/psja-memorial",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 41
     },
     {
       "id": "uil:psja-north",
@@ -29126,7 +30331,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/6ABBFB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/psja-north",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 41
     },
     {
       "id": "uil:psja-southwest",
@@ -29140,7 +30345,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/5AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/psja-southwest",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 41
     },
     {
       "id": "uil:quanah",
@@ -29154,7 +30359,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/2AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/quanah",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 41
     },
     {
       "id": "uil:queen-city",
@@ -29168,7 +30373,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/3AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/queen-city",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 41
     },
     {
       "id": "uil:quinlan-boles",
@@ -29182,7 +30387,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/2AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/quinlan-boles",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 41
     },
     {
       "id": "uil:quinlan-ford",
@@ -29196,7 +30401,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/4AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/quinlan-ford",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 41
     },
     {
       "id": "uil:quitman",
@@ -29210,7 +30415,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/3AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/quitman",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 41
     },
     {
       "id": "uil:rains",
@@ -29224,7 +30429,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/3AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/rains",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 41
     },
     {
       "id": "uil:ralls",
@@ -29238,7 +30443,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/2AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/ralls",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 41
     },
     {
       "id": "uil:ranger",
@@ -29252,7 +30457,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/1AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/ranger",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 41
     },
     {
       "id": "uil:rankin",
@@ -29266,7 +30471,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/1AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/rankin",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 41
     },
     {
       "id": "uil:raymondville",
@@ -29280,7 +30485,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/3AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/raymondville",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 41
     },
     {
       "id": "uil:red-oak",
@@ -29294,7 +30499,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/6ABBFB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/red-oak",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 41
     },
     {
       "id": "uil:redwater",
@@ -29308,7 +30513,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/3AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/redwater",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 41
     },
     {
       "id": "uil:refugio",
@@ -29322,7 +30527,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/2AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/refugio",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 41
     },
     {
       "id": "uil:rice",
@@ -36588,6 +37793,363 @@
         "googleSitemapEligible": 12,
         "googlebotStagedBingOnly": 13,
         "manifestGitBlob": "23b64dbdc2787f597a9a8bf3d0a15354f66081a7"
+      }
+    },
+    {
+      "number": 36,
+      "slugs": [
+        "mount-pleasant",
+        "mount-vernon",
+        "muenster",
+        "muleshoe",
+        "mullin",
+        "munday",
+        "nacogdoches",
+        "natalia",
+        "navasota",
+        "nazareth",
+        "nederland",
+        "needville",
+        "nevada-community",
+        "new-boston",
+        "new-braunfels",
+        "new-braunfels-christian",
+        "new-braunfels-long-creek",
+        "new-caney",
+        "new-caney-porter",
+        "new-caney-west-fork",
+        "new-deal",
+        "new-home",
+        "new-london-west-rusk",
+        "new-waverly",
+        "newcastle"
+      ],
+      "state": "VERIFIED_BATCH_036_COMPLETE",
+      "dateAssigned": "2026-12-20",
+      "selectionRule": "First 25 unreserved NOT_REVIEWED schools in the exact certified Batch035 registry; no substitutes or exceptions",
+      "individuallyVerified": 25,
+      "remainingAssigned": 0,
+      "assignmentBranch": "prep/football-b036-authority-20261217",
+      "maxSchoolsPerBatch": 25,
+      "currentSchool": null,
+      "nextSchool": null,
+      "implementedOnBranch": 25,
+      "remainingToImplement": 0,
+      "remainingToVerify": 0,
+      "notes": "Exact 25 technical certifications from signed live Chrome and independently audited original ZIP, 75 unique decoded PNGs, 24 rejected negative controls. No indexing, editorial human review, manual accessibility or photo rights claimed.",
+      "noNextBatchAssigned": true,
+      "technicalAcceptance": {
+        "sourceCommit": "940569f820b854bdcb95e1ffcf307ff1156d50eb",
+        "deploymentRunId": 50663665756,
+        "deploymentRunAttempt": 1,
+        "ledgerId": 8709607769,
+        "worker": "a6b4c446-65f2-494b-a2c9-3ae28810c2fa",
+        "chromeRunId": 50665739765,
+        "chromeRunAttempt": 1,
+        "chromeJobId": 156338377510,
+        "artifactId": 17382665988,
+        "artifactBytes": 72517585,
+        "artifactSha256": "e81084f77af0b4af7ff6faa2d9c273c809e69a30e5f47f797dba5884db1dfcd1",
+        "schoolCount": 25,
+        "viewports": [
+          1366,
+          390,
+          320
+        ],
+        "schoolCasesPassed": 75,
+        "countyCasesPassed": 25,
+        "independentPngDecodes": 75,
+        "googleSitemapEligible": 14,
+        "googlebotStagedBingOnly": 11,
+        "manifestGitBlob": "23b64dbdc2787f597a9a8bf3d0a15354f66081a7"
+      }
+    },
+    {
+      "number": 37,
+      "slugs": [
+        "newton",
+        "nixon-smiley",
+        "nocona",
+        "normangee",
+        "north-crowley",
+        "north-dallas",
+        "north-forney",
+        "north-garland",
+        "north-mesquite",
+        "north-richland-hills-birdville",
+        "north-richland-hills-richland",
+        "northside-brandeis",
+        "northside-brennan",
+        "northside-clark",
+        "northside-harlan",
+        "northside-holmes",
+        "northside-jay",
+        "northside-marshall",
+        "northside-oconnor",
+        "northside-sotomayor",
+        "northside-stevens",
+        "northside-taft",
+        "northside-warren",
+        "northwest",
+        "northwest-eaton"
+      ],
+      "state": "VERIFIED_BATCH_037_COMPLETE",
+      "dateAssigned": "2026-12-20",
+      "selectionRule": "First 25 unreserved NOT_REVIEWED schools in the exact certified Batch036 registry; no substitutes or exceptions",
+      "individuallyVerified": 25,
+      "remainingAssigned": 0,
+      "assignmentBranch": "prep/football-b037-authority-20261217",
+      "maxSchoolsPerBatch": 25,
+      "currentSchool": null,
+      "nextSchool": null,
+      "implementedOnBranch": 25,
+      "remainingToImplement": 0,
+      "remainingToVerify": 0,
+      "notes": "Exact 25 technical certifications from signed live Chrome and independently audited original ZIP, 75 unique decoded PNGs, 24 rejected negative controls. No indexing, editorial human review, manual accessibility or photo rights claimed.",
+      "noNextBatchAssigned": true,
+      "technicalAcceptance": {
+        "sourceCommit": "1ddc6373ff4d85f06d89bd7765be9aeb8492f31d",
+        "deploymentRunId": 50689212675,
+        "deploymentRunAttempt": 1,
+        "ledgerId": 8712879116,
+        "worker": "b3aab27d-2820-4d27-87c1-584479f99be3",
+        "chromeRunId": 50691543652,
+        "chromeRunAttempt": 1,
+        "chromeJobId": 156419744663,
+        "artifactId": 17393195427,
+        "artifactBytes": 72093852,
+        "artifactSha256": "2718b8d2f34d5b4d16414572193bb955a5cea8e7aadbd294a8119e035a3e7bee",
+        "schoolCount": 25,
+        "viewports": [
+          1366,
+          390,
+          320
+        ],
+        "schoolCasesPassed": 75,
+        "countyCasesPassed": 25,
+        "independentPngDecodes": 75,
+        "googleSitemapEligible": 18,
+        "googlebotStagedBingOnly": 7,
+        "manifestGitBlob": "23b64dbdc2787f597a9a8bf3d0a15354f66081a7"
+      }
+    },
+    {
+      "number": 38,
+      "slugs": [
+        "northwest-nelson",
+        "oakridge-arlington",
+        "oakwood",
+        "odem",
+        "odessa",
+        "odessa-compass-academy",
+        "odessa-permian",
+        "odonnell",
+        "oglesby",
+        "olfen",
+        "olney",
+        "olton",
+        "omaha-pewitt",
+        "orange-grove",
+        "orange-little-cypress-mauriceville",
+        "orangefield",
+        "ore-city",
+        "overton",
+        "ozona",
+        "paducah",
+        "paint-rock",
+        "palacios",
+        "palestine",
+        "palestine-westwood",
+        "palmer"
+      ],
+      "state": "VERIFIED_BATCH_038_COMPLETE",
+      "dateAssigned": "2026-12-20",
+      "selectionRule": "First 25 unreserved NOT_REVIEWED schools in the exact certified Batch037 registry; no substitutes or exceptions",
+      "individuallyVerified": 25,
+      "remainingAssigned": 0,
+      "assignmentBranch": "prep/football-b038-authority-20261217",
+      "maxSchoolsPerBatch": 25,
+      "currentSchool": null,
+      "nextSchool": null,
+      "implementedOnBranch": 25,
+      "remainingToImplement": 0,
+      "remainingToVerify": 0,
+      "notes": "Exact 25 technical certifications from signed live Chrome and independently audited original ZIP, 75 unique decoded PNGs, 24 rejected negative controls. No indexing, editorial human review, manual accessibility or photo rights claimed.",
+      "noNextBatchAssigned": true,
+      "technicalAcceptance": {
+        "sourceCommit": "e4c1c11ea9167a260b8b257690d5ca9a67b96999",
+        "deploymentRunId": 50719495348,
+        "deploymentRunAttempt": 1,
+        "ledgerId": 8716665873,
+        "worker": "e3eb303b-acfa-42c4-95fe-706f36bc3fc1",
+        "chromeRunId": 50721987081,
+        "chromeRunAttempt": 1,
+        "chromeJobId": 156516130793,
+        "artifactId": 17405645772,
+        "artifactBytes": 70219215,
+        "artifactSha256": "e7d55e4031fa39942bb8fee7bcc1e3d84b4e484626a54aecd0bb392ec687b2e5",
+        "schoolCount": 25,
+        "viewports": [
+          1366,
+          390,
+          320
+        ],
+        "schoolCasesPassed": 75,
+        "countyCasesPassed": 25,
+        "independentPngDecodes": 75,
+        "googleSitemapEligible": 14,
+        "googlebotStagedBingOnly": 11,
+        "manifestGitBlob": "23b64dbdc2787f597a9a8bf3d0a15354f66081a7"
+      }
+    },
+    {
+      "number": 39,
+      "slugs": [
+        "pampa",
+        "panhandle",
+        "paradise",
+        "paris",
+        "paris-chisum",
+        "paris-north-lamar",
+        "parish-episcopal",
+        "pasadena",
+        "pasadena-dobie",
+        "pasadena-memorial",
+        "pasadena-rayburn",
+        "pasadena-south-houston",
+        "pathway-academy",
+        "pattonville-prairiland",
+        "pawnee",
+        "pearland",
+        "pearland-dawson",
+        "pearsall",
+        "peaster",
+        "pecos",
+        "penelope",
+        "perrin-whitt",
+        "perryton",
+        "petersburg",
+        "petrolia"
+      ],
+      "state": "VERIFIED_BATCH_039_COMPLETE_WITH_TWO_RESERVED_HOLDS",
+      "dateAssigned": "2026-12-20",
+      "selectionRule": "First 25 unreserved NOT_REVIEWED schools in exact certified Batch038 registry; no substitutes or exceptions",
+      "individuallyVerified": 23,
+      "remainingAssigned": 2,
+      "assignmentBranch": "prep/football-b039-authority-20261217",
+      "maxSchoolsPerBatch": 25,
+      "currentSchool": null,
+      "nextSchool": null,
+      "implementedOnBranch": 23,
+      "remainingToImplement": 2,
+      "remainingToVerify": 2,
+      "notes": "One-time protected approval: 23 ordinary technical certifications. Pathway Academy and Pawnee remain reserved in Batch 039 and NOT_REVIEWED. No next batch assigned; no indexing or human/editorial signoff claim.",
+      "noNextBatchAssigned": true,
+      "heldNotReviewed": [
+        "pathway-academy",
+        "pawnee"
+      ],
+      "oneTimeApproval": {
+        "questionMessageId": "Sentinel_3f3ad5a98ccc819185fc2a635287e490",
+        "responseMessageId": "Sentinel_09b93ebbb6fc8191a2cd57bad11ac6b3"
+      },
+      "technicalAcceptance": {
+        "sourceCommit": "58b67fa08cb7722a6da6e97802cc7aeec5c1705c",
+        "deploymentRunId": 50801477181,
+        "deploymentRunAttempt": 1,
+        "ledgerId": 8727052307,
+        "worker": "2ba718f3-f3c7-45e9-9e6d-be02fec1c728",
+        "chromeRunId": 50806788838,
+        "chromeRunAttempt": 1,
+        "chromeJobId": 156794507582,
+        "artifactId": 17440343628,
+        "artifactBytes": 116164917,
+        "artifactSha256": "f1246291cbbf714cc4350bceb92a66537eee7a274db7fbcf35e515c07aec6a7a",
+        "schoolCount": 23,
+        "viewports": [
+          1366,
+          390,
+          320
+        ],
+        "schoolCasesPassed": 69,
+        "countyCasesPassed": 23,
+        "heldStatusCasesPassed": 12,
+        "supportCasesPassed": 36,
+        "independentPngDecodes": 117,
+        "googleSitemapEligible": 19,
+        "googlebotStagedBingOnly": 4,
+        "manifestGitBlob": "23b64dbdc2787f597a9a8bf3d0a15354f66081a7"
+      }
+    },
+    {
+      "number": 40,
+      "slugs": [
+        "pettus",
+        "pflugerville",
+        "pflugerville-connally",
+        "pflugerville-hendrickson",
+        "pflugerville-weiss",
+        "pharr-san-juan-alamo",
+        "pharr-valley-view",
+        "pilot-point",
+        "pittsburg",
+        "plains",
+        "plainview",
+        "plano",
+        "plano-east",
+        "plano-west",
+        "pleasanton",
+        "ponder",
+        "port-arthur-memorial",
+        "port-isabel",
+        "port-lavaca-calhoun",
+        "port-neches-groves",
+        "post",
+        "poteet",
+        "poth",
+        "pottsboro",
+        "prairie-lea"
+      ],
+      "state": "VERIFIED_BATCH_040_COMPLETE",
+      "dateAssigned": "2026-12-21",
+      "selectionRule": "First 25 unreserved NOT_REVIEWED schools in exact certified Batch039 registry; no substitutes or exceptions",
+      "individuallyVerified": 25,
+      "remainingAssigned": 0,
+      "assignmentBranch": "prep/football-b040-authority-20261217",
+      "maxSchoolsPerBatch": 25,
+      "currentSchool": null,
+      "nextSchool": null,
+      "implementedOnBranch": 25,
+      "remainingToImplement": 0,
+      "remainingToVerify": 0,
+      "notes": "Protected technical certification of exactly 25 schools after independent original signed Chrome ZIP audit. Preserve three previously reserved NOT_REVIEWED holds and all prior certificates; no Google indexing, manual accessibility acceptance, photo rights, editorial human signoff, or next batch assignment claimed. Source-governed quarterly refresh coverage enrolled through the existing year-round school watch and actionable review queue; checked as source-code evidence only.",
+      "noNextBatchAssigned": true,
+      "technicalAcceptance": {
+        "sourceCommit": "029f87a2bc181080da446dcfe6a4d84697beb1ac",
+        "deploymentRunId": 50852743983,
+        "deploymentRunAttempt": 1,
+        "ledgerId": 8734054366,
+        "worker": "2465e42a-1831-4d6c-84f6-cfcff41f13e3",
+        "chromeRunId": 50864776773,
+        "chromeRunAttempt": 1,
+        "chromeJobId": 156995804634,
+        "artifactId": 17463944724,
+        "artifactBytes": 69876047,
+        "artifactSha256": "7f3ebfe991cf569c562263ded3796014460b85aab8944940dbb8d72c7536f4fb",
+        "schoolCount": 25,
+        "viewports": [
+          1366,
+          390,
+          320
+        ],
+        "schoolCasesPassed": 75,
+        "countyCasesPassed": 25,
+        "independentPngDecodes": 75,
+        "googleSitemapEligible": 19,
+        "googlebotStagedBingOnly": 6,
+        "manifestGitBlob": "23b64dbdc2787f597a9a8bf3d0a15354f66081a7",
+        "officialSourceWatchGitBlob": "1caed9969b9717e95ce585abd855f0683d92bce4",
+        "officialSourceWatchWorkflowGitBlob": "31cd7622f8461baebeba08f23a18dc54cca81aa3"
       }
     }
   ]

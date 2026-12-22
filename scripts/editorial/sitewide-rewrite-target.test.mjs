@@ -148,13 +148,38 @@ test('incomplete GitHub issue list fails closed instead of claiming complete sit
   assert.equal(pages,25);
 });
 
+const synchronousEditorialMerge = 'result="$(gh api --method PUT "repos/$REPO/pulls/$pr/merge" -f sha="$validated_sha" -f merge_method=merge)"';
+function assertProtectedEditorialMerge(finisher) {
+  const merge=finisher.indexOf(synchronousEditorialMerge);
+  const resultGate=finisher.indexOf('jq -e \'.merged==true and (.sha|test("^[0-9a-f]{40}$"))\' <<<"$result" >/dev/null');
+  const mergeSha=finisher.indexOf('merge_sha="$(jq -er .sha <<<"$result")"');
+  const prRead=finisher.indexOf('pr_state="$(gh api "repos/$REPO/pulls/$pr")"');
+  const receipt=finisher.indexOf('jq -e --arg head "$validated_sha" --arg merge "$merge_sha" \'.merged==true and .head.sha==$head and .merge_commit_sha==$merge\' <<<"$pr_state" >/dev/null');
+  const ancestry=finisher.indexOf('git merge-base --is-ancestor "$validated_sha" origin/main || {');
+  const currentMain=finisher.indexOf('if [[ "$(git rev-parse origin/main)" != "$merge_sha" || "$(git ls-remote --exit-code origin refs/heads/main | cut -f1)" != "$merge_sha" ]]; then');
+  const deploy=finisher.indexOf('gh workflow run deploy-production.yml --ref main --repo "$REPO"');
+  assert.ok(merge>=0,'protected synchronous merge must match the exact validated head');
+  assert.ok(resultGate>merge && mergeSha>resultGate,'must fail unless merge succeeds with a full SHA before recording the receipt');
+  assert.ok(prRead>mergeSha && receipt>prRead,'must independently re-read exact merged PR head and merge SHA');
+  assert.ok(ancestry>receipt && currentMain>ancestry,'must prove validated source in current main and refuse a moved main');
+  assert.match(finisher.slice(currentMain,deploy),/No competing dispatch[\s\S]*?exit 0[\s\S]*?fi/,'must stop before dispatch if main advanced');
+  assert.ok(deploy>currentMain,'deploy dispatch must run ONLY after exact confirmed protected merge');
+  assert.ok(!/gh\s+pr\s+merge[^\n]*--auto/.test(finisher),'no persistent queued merge');
+}
 test('automated source-backed PR merge requests real protected production deployment',()=>{
   const finisher=fs.readFileSync(new URL('../../.github/workflows/finish-sitewide-source-backed-rewrite.yml',import.meta.url),'utf8');
-  const sourceValidation=finisher.indexOf('git merge-base --is-ancestor "$validated_sha" origin/main');
-  const deploy=finisher.indexOf('gh workflow run deploy-production.yml --ref main --repo "$REPO"');
-  assert.ok(sourceValidation>=0,'must prove the validated source head is in current main');
-  assert.ok(deploy>sourceValidation,'deploy dispatch must run ONLY after confirmed protected merge');
-  assert.match(finisher,/\[\[ "\$merged" == true \]\] \|\|/,'must fail if auto-merge has not completed');
+  assertProtectedEditorialMerge(finisher);
+  for (const [needle,replacement] of [
+    ['-f sha="$validated_sha"','-f sha="$unverified_sha"'],
+    ['.merged==true and (.sha|test("^[0-9a-f]{40}$"))','.merged==false'],
+    ['and .head.sha==$head and .merge_commit_sha==$merge','and .head.sha==$head'],
+    ['git merge-base --is-ancestor "$validated_sha" origin/main || {','echo "skip ancestry"'],
+    ['if [[ "$(git rev-parse origin/main)" != "$merge_sha"','if [[ "$(git rev-parse origin/main)" == "$merge_sha"'],
+    ['No competing dispatch." >> "$GITHUB_STEP_SUMMARY"\n            exit 0','No competing dispatch." >> "$GITHUB_STEP_SUMMARY"\n            echo continue'],
+  ]) {
+    assert.ok(finisher.includes(needle),'negative control must mutate the real workflow');
+    assert.throws(()=>assertProtectedEditorialMerge(finisher.replace(needle,replacement)));
+  }
 });
 
 
@@ -216,6 +241,27 @@ test('trusted editorial finisher periodically retries the oldest stranded bot PR
   assert.ok(finisher.includes('sort_by(.createdAt)'));
   assert.ok(finisher.includes('"$author" == \'github-actions[bot]\''));
   assert.ok(finisher.includes('--base=origin/main --live-sources'));
-  assert.ok(finisher.includes('--match-head-commit "$validated_sha"'));
+  assert.ok(finisher.includes(synchronousEditorialMerge),'retry uses exact validated head for synchronous protected merge');
+  assertProtectedEditorialMerge(finisher);
+  assert.match(finisher,/Editorial PR left open for the existing scheduled finisher:[\s\S]*?exit 0/,'active proof deferral preserves the retryable PR');
   assert.ok(!finisher.includes('openai/codex-action'));
+});
+
+
+test('exact football official source queue stays in its no-paid scheduled remediation lane',()=>{
+  const body='https://texasdefined.com/texas-high-school-football-teams/pettus official first-party source https://www.pettusisd.org/221130_2';
+  const issue={state:'open',title:'Football official sources: date-sensitive changes require verified editorial review',body};
+  assert.ok(issuePageSourcePairs(body).length>0);
+  assert.equal(sourceReviewEligible(issue),false);
+  assert.equal(sourceReviewEligible({...issue,title:'Independent verified school source review'}),true);
+});
+
+test('dedicated Bryan correction queues never enter the paid source writer',()=>{
+  const issue={state:'open',title:'Official source freshness',number:9999,
+    body:'https://texasdefined.com/city/bryan official source https://www.destinationbryan.com/history/'};
+  assert.equal(sourceReviewEligible(issue),true, 'an unrelated explicitly eligible source-review ticket remains eligible');
+  assert.equal(sourceReviewEligible({...issue,number:8207}),false, 'existing Bryan discovery issue stays excluded after a rename');
+  assert.equal(sourceReviewEligible({...issue,title:'[Events] Destination Bryan daily source watch'}),false, 'recreated discovery queue is excluded');
+  assert.equal(sourceReviewEligible({...issue,title:'[Events] Bryan date and venue exception queue'}),false, 'deterministic exception queue is excluded even with matched official sources');
+  assert.equal(sourceReviewEligible({...issue,title:'[Events] Bryan museum source review'}),true, 'no broad Bryan or event exclusion');
 });

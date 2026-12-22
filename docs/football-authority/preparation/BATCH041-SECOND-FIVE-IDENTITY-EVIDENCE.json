@@ -1,0 +1,40 @@
+{
+  "status": "SOURCE_PREP_ONLY",
+  "records": [
+    {
+      "slug": "prosper",
+      "mascot": "Eagles",
+      "identitySource": "https://www.prosper-isd.net/o/phs/page/administration/",
+      "watch": "https://www.prosper-isd.net/o/phs/page/sports",
+      "held": false
+    },
+    {
+      "slug": "prosper-richland",
+      "mascot": "Raiders",
+      "identitySource": "https://www.prosper-isd.net/o/rhs/page/richland-hs-athletics",
+      "watch": "https://www.prosper-isd.net/o/rhs/page/football",
+      "held": false
+    },
+    {
+      "slug": "prosper-rock-hill",
+      "mascot": "Blue Hawks",
+      "identitySource": "https://www.prosper-isd.net/o/rhhs/article/2435410",
+      "watch": "https://www.prosper-isd.net/o/rhhs/page/coaches-directory/",
+      "held": false
+    },
+    {
+      "slug": "prosper-walnut-grove",
+      "mascot": "Wildcats",
+      "identitySource": "https://www.prosper-isd.net/o/wghs/page/walnut-grove-hs-athletics",
+      "watch": "https://www.prosper-isd.net/o/wghs/events/",
+      "held": false
+    },
+    {
+      "slug": "psja-memorial",
+      "mascot": "Wolverines",
+      "identitySource": "https://wolverines.psjaisd.us/about-us1",
+      "watch": "https://wolverines.psjaisd.us/school-calendar",
+      "held": false
+    }
+  ]
+}

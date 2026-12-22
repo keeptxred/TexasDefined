@@ -782,7 +782,18 @@
     void syncSurface();
     const main = document.getElementById("main");
     if (main) {
-      observer = new MutationObserver(scheduleSync);
+      observer = new MutationObserver(() => {
+        // The prewarm observer already watches this hydrated Mount Bonnell slot.
+        // Don't rescan an unchanged, offscreen placement on unrelated DOM updates.
+        if (
+          normalizePath() === "/destination/mount-bonnell" &&
+          deferredStayObserver && !deferredStayActivated &&
+          deferredStaySlot?.isConnected && main.contains(deferredStaySlot) &&
+          deferredStaySlot.matches("[data-stay-nearby-deferred][data-td-stay-slot-ready='1']") &&
+          !document.getElementById(SURFACE_ID)
+        ) return;
+        scheduleSync();
+      });
       observer.observe(main, { childList: true, subtree: true });
     }
 

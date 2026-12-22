@@ -1,0 +1,40 @@
+{
+  "status": "SOURCE_PREP_ONLY",
+  "records": [
+    {
+      "slug": "paris-north-lamar",
+      "mascot": "Panthers",
+      "identitySource": "https://www.northlamar.net/70498_3",
+      "watch": "https://www.northlamar.net/60358_3",
+      "held": false
+    },
+    {
+      "slug": "parish-episcopal",
+      "mascot": "Panthers",
+      "identitySource": "https://www.parish.org/athletics/inside-panther-athletics",
+      "watch": "https://www.parish.org/athletics/teams-schedules/details/~athletics-team-id/4",
+      "held": false
+    },
+    {
+      "slug": "pasadena",
+      "mascot": "Eagles",
+      "identitySource": "https://pasadena.pasadenaisd.org/397727_2",
+      "watch": "https://pasadena.pasadenaisd.org/47417_2",
+      "held": false
+    },
+    {
+      "slug": "pasadena-dobie",
+      "mascot": "Longhorns",
+      "identitySource": "https://www.pasadenaisd.org/currentnews?articleID=53879",
+      "watch": "https://dobie.pasadenaisd.org/49524_2",
+      "held": false
+    },
+    {
+      "slug": "pasadena-memorial",
+      "mascot": "Mavericks",
+      "identitySource": "https://memorial.pasadenaisd.org/campus-history-mission-statement",
+      "watch": "https://memorial.pasadenaisd.org/58724_3",
+      "held": false
+    }
+  ]
+}

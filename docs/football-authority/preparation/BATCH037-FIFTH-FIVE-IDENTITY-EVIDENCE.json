@@ -1,0 +1,35 @@
+{
+  "status": "SOURCE_PREP_ONLY",
+  "records": [
+    {
+      "slug": "northside-stevens",
+      "mascot": "Falcons",
+      "identitySource": "https://www.nisd.net/o/stevens/page/about",
+      "watch": "https://www.nisd.net/stevens/extracurriculars/falcon-football"
+    },
+    {
+      "slug": "northside-taft",
+      "mascot": "Raiders",
+      "identitySource": "https://www.nisd.net/o/taft/page/about",
+      "watch": "https://www.nisd.net/taft/extracurriculars/sportsathletics"
+    },
+    {
+      "slug": "northside-warren",
+      "mascot": "Warriors",
+      "identitySource": "https://www.nisd.net/o/warren/page/about",
+      "watch": "https://www.nisd.net/warren/extracurriculars/athletics"
+    },
+    {
+      "slug": "northwest",
+      "mascot": "Texans",
+      "identitySource": "https://nhs.nisdtx.org/",
+      "watch": "https://nhs.nisdtx.org/programs-activities/athletics"
+    },
+    {
+      "slug": "northwest-eaton",
+      "mascot": "Eagles",
+      "identitySource": "https://ehs.nisdtx.org/our-school/about-us",
+      "watch": "https://ehs.nisdtx.org/programs-activities/athletics"
+    }
+  ]
+}

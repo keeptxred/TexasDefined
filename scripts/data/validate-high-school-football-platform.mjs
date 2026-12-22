@@ -1,4 +1,11 @@
+import {batch041PreAssignmentView,batch041LiveEvidenceScope} from '../ci/football-b041-intake.mjs';
+import {certifiedBatch040} from '../ci/football-b040-intake.mjs';
+import {batch040PreAssignmentView} from '../ci/football-b040-intake.mjs';
+import {batch039PreAssignmentView,certifiedBatch039} from '../ci/football-b039-intake.mjs';
 import {batch035PreAssignmentView,certifiedBatch035,B035_CERTIFIED_STATE} from '../ci/football-b035-intake.mjs';
+import {batch036PreAssignmentView,certifiedBatch036,B036_CERTIFIED_STATE} from '../ci/football-b036-intake.mjs';
+import {batch037PreAssignmentView,certifiedBatch037,B037_CERTIFIED_STATE} from '../ci/football-b037-intake.mjs';
+import {batch038PreAssignmentView,certifiedBatch038,B038_CERTIFIED_STATE} from '../ci/football-b038-intake.mjs';
 import { VERIFIED_FOOTBALL_SCHOOL_IDENTITIES } from '../../src/data/high-school-football/school-identities.ts';
 import { validateVerifiedIdentityCoverage } from '../ci/football-verified-identity-coverage.mjs';
 import {batch034PreAssignmentView,batch034MatchingManifest} from '../ci/football-b034-intake.mjs';
@@ -1671,10 +1678,24 @@ const footballTeamSeasonOverlay = read(footballTeamSeasonOverlayPath);
     'https://www.uiltexas.org/football',
     'Week One — August 27, 28 and 29',
     'Week Eleven — November 5, 6 and 7',
-    'November 7 is the UIL district-certification deadline',
+    'November 7 was the UIL district-certification deadline',
     'Playoff Week One — November 12, 13 and 14',
     'Playoff Week Three — November 26, 27 and 28',
     'December 16 through Saturday, December 19',
+    '2026 UIL state football championship results',
+    'December 16 — 1A Division II: Strawn 46–38 Matador Motley County',
+    'December 16 — 1A Division I: Gordon 84–64 Jayton',
+    'December 16 — 2A Division II: Windthorst 40–24 Bremond',
+    'December 17 — 3A Division II: Jefferson 72–21 Canadian',
+    'December 17 — 2A Division I: Muenster 28–24 Shiner',
+    'December 17 — 3A Division I: Columbus 14–10 Gunter',
+    'December 18 — 5A Division II: Fort Bend Crawford 55–54 Mansfield Timberview',
+    'December 18 — 4A Division II: Brock 41–0 Robinson',
+    'December 18 — 6A Division II: Sheldon King 41–24 North Crowley',
+    'December 19 — 5A Division I: Frisco Lone Star 56–35 Comal Smithson Valley',
+    'December 19 — 4A Division I: Stephenville 38–0 Lindale',
+    'December 19 — 6A Division I: Allen 42–7 Katy',
+    'Search the current team directory by school, ISD, city or county.',
     '1A Division II at 11:00 a.m.',
     '6A Division I at 7:00 p.m.',
     '/article/texas-high-school-football-scores-schedules',
@@ -1682,6 +1703,9 @@ const footballTeamSeasonOverlay = read(footballTeamSeasonOverlayPath);
     '/texas-high-school-football-teams',
     '/texas-high-school-football-districts',
   ]) requireText(footballCalendarGuide, marker, '2026 football season calendar guide');
+  for (const stale of ['will be crowned', 'is set for AT&T Stadium', 'Search all 1,268 UIL football programs']) {
+    if (footballCalendarGuide.includes(stale)) errors.push(`Completed 2026 football calendar retains obsolete wording: ${stale}`);
+  }
 
   for (const marker of [
     'texasHighSchoolFootballScoresSchedulesStub',
@@ -2771,7 +2795,14 @@ for (const cohort of ['first','second','third','fourth','fifth']) {
       errors.push('Batch034 requires the approved manifest, exact 24 pending profiles and unchanged Mesquite PTAA hold; no certification yet');
   }
   if(batch009Certification.batch.number===35&&(batch009Certification.batch.state===B035_CERTIFIED_STATE?!certifiedBatch035(batch009Certification):batch035PreAssignmentView(batch009Certification)===batch009Certification))errors.push('Batch035 requires exact pending assignment or independently audited immutable 25-school completion');
-  if(batch009Certification.batch.number>=36)errors.push('Later football intake requires audited immutable Batch035 completion before assignment');
+  if(batch009Certification.batch.number===36&&(batch009Certification.batch.state===B036_CERTIFIED_STATE?!certifiedBatch036(batch009Certification):batch036PreAssignmentView(batch009Certification)===batch009Certification))errors.push('Batch036 requires exact pending assignment or independently audited immutable 25-school completion');
+  if(batch009Certification.batch.number===37&&(batch009Certification.batch.state===B037_CERTIFIED_STATE?!certifiedBatch037(batch009Certification):batch037PreAssignmentView(batch009Certification)===batch009Certification))errors.push('Batch037 requires exact pending assignment or independently audited immutable 25-school completion');
+  if(batch009Certification.batch.number===38&&(batch009Certification.batch.state===B038_CERTIFIED_STATE?!certifiedBatch038(batch009Certification):batch038PreAssignmentView(batch009Certification)===batch009Certification))errors.push('Batch038 requires exact pending assignment or independently audited immutable 25-school completion');
+  if(batch009Certification.batch.number===39&&batch039PreAssignmentView(batch009Certification)===batch009Certification)errors.push('Batch039 requires exact pending assignment or immutable approved 23-school graduation with two unresolved held statuses');
+  if(batch009Certification.batch.number===40&&!certifiedBatch039(batch040PreAssignmentView(batch009Certification)))errors.push('Batch040 requires exact 25 reserved schools projected from the immutable independently audited Batch039 completion');
+  if(batch009Certification.batch.number===41&&(!batch041LiveEvidenceScope(batch009Certification)||!certifiedBatch040(batch041PreAssignmentView(batch009Certification))))errors.push('Batch041 requires exact 25 reserved slots, immutable B040 completion and no partial graduation');
+  // Exact B041 pending intake is covered by its hash-locked B040 projection above. Unimplemented later cohorts remain blocked.
+  if(batch009Certification.batch.number>41)errors.push('Later football intake requires independently audited immutable Batch041 completion before assignment');
   if(batch009Certification.batch.number===33){
     const r=batch009Certification;
     if(r.batch.state==='VERIFIED_BATCH_033_COMPLETE'?!certifiedBatch033(r):batch033PreAssignmentView(r)===r)errors.push('Batch033 requires an exact source assignment or independently audited immutable completion');

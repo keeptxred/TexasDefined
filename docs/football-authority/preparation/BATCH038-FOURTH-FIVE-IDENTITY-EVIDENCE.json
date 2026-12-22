@@ -1,0 +1,35 @@
+{
+  "status": "SOURCE_PREP_ONLY",
+  "records": [
+    {
+      "slug": "orangefield",
+      "mascot": "Bobcats",
+      "identitySource": "https://www.orangefieldisd.net/article/2874506",
+      "watch": "https://www.orangefieldisd.net/live-feed/"
+    },
+    {
+      "slug": "ore-city",
+      "mascot": "Rebels",
+      "identitySource": "https://www.ocisd.net/apps/pages/index.jsp?pREC_ID=2648036&type=d&uREC_ID=4414808",
+      "watch": "https://www.ocisd.net/apps/events/"
+    },
+    {
+      "slug": "overton",
+      "mascot": "Mustangs",
+      "identitySource": "https://www.overtonisd.org/article/2571310",
+      "watch": "https://www.overtonisd.org/live-feed?page_no=1"
+    },
+    {
+      "slug": "ozona",
+      "mascot": "Lions",
+      "identitySource": "https://www.ozonaschools.net/page/school-information",
+      "watch": "https://www.ozonaschools.net/o/crockett-county-ccsd/page/schedules"
+    },
+    {
+      "slug": "paducah",
+      "mascot": "Dragons",
+      "identitySource": "https://www.paducahisd.org/football",
+      "watch": "https://www.paducahisd.org/85102"
+    }
+  ]
+}

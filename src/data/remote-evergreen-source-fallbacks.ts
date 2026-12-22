@@ -1,4 +1,5 @@
 import type { Article } from "./types";
+import { applyReviewedSeguinRemoteCorrection } from "./seguin-remote-editorial-correction.ts";
 
 type EvergreenPrimarySource = Readonly<{ name: string; url: string }>;
 
@@ -43,12 +44,17 @@ export function ensureRemoteEvergreenSourceFallback(article: Article): Article {
 
   const sourceName = article.sourceName?.trim() || fallback.name;
   const sourceUrl = article.sourceUrl?.trim() || fallback.url;
-  // Blue Bell has a reviewed multi-source bibliography in the article route; render its
-  // linked sources instead of auto-appending a plain-text single-source list.
+  // Correct this exact reviewed slug at canonical delivery convergence,
+  // including legacy/local records that never passed the remote mapper.
+  const reviewedBody = applyReviewedSeguinRemoteCorrection(article.slug, article.body);
+  // Blue Bell and Seguín have governed linked source panels. Never recreate
+  // the plain-text heading after removing the reviewed legacy list, because
+  // it suppresses the real panel. Keep unrecognized/extra source entries.
   const body = hasSourcesSection(article) || article.slug === "blue-bell-ice-cream-brenham-texas-history"
-    ? article.body
+    || article.slug === "juan-seguin-tejano-texas-revolution"
+    ? reviewedBody
     : [
-        ...article.body,
+        ...reviewedBody,
         { type: "heading" as const, text: SOURCES_HEADING },
         { type: "list" as const, items: [`${sourceName}: ${sourceUrl}`] },
       ];

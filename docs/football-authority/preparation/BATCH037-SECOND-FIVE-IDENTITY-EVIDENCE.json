@@ -1,0 +1,35 @@
+{
+  "status": "SOURCE_PREP_ONLY",
+  "records": [
+    {
+      "slug": "north-dallas",
+      "mascot": "Bulldogs",
+      "identitySource": "https://northdallas.dallasisd.org/our-school/about-north-dallas-high-school",
+      "watch": "https://northdallas.dallasisd.org/"
+    },
+    {
+      "slug": "north-forney",
+      "mascot": "Falcons",
+      "identitySource": "https://nfhs.forneyisd.net/about-us",
+      "watch": "https://nfhs.forneyisd.net/athletics"
+    },
+    {
+      "slug": "north-garland",
+      "mascot": "Raiders",
+      "identitySource": "https://www.garlandisdschools.net/nghs/about",
+      "watch": "https://www.garlandisdschools.net/nghs/athletics"
+    },
+    {
+      "slug": "north-mesquite",
+      "mascot": "Stallions",
+      "identitySource": "https://northmesquitehighschool.mesquiteisd.org/190322_2",
+      "watch": "https://northmesquitehighschool.mesquiteisd.org/221903_2"
+    },
+    {
+      "slug": "north-richland-hills-birdville",
+      "mascot": "Hawks",
+      "identitySource": "https://birdvillehigh.birdvilleschools.net/our-school",
+      "watch": "https://www.birdvilleschools.net/departments/athletics"
+    }
+  ]
+}

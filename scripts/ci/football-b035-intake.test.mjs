@@ -1,8 +1,12 @@
+import {batch039PreAssignmentView} from './football-b039-intake.mjs';
+import {batch038PreAssignmentView} from './football-b038-intake.mjs';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {B035_ASSIGNMENT,batch035PreAssignmentView as prior} from './football-b035-intake.mjs';
-const reg=JSON.parse(readFileSync(new URL('../../docs/football-authority/REGISTRY.json',import.meta.url)));
+import {batch036PreAssignmentView} from './football-b036-intake.mjs';
+import {batch037PreAssignmentView} from './football-b037-intake.mjs';
+const reg=batch036PreAssignmentView(batch037PreAssignmentView(batch038PreAssignmentView(batch039PreAssignmentView(JSON.parse(readFileSync(new URL('../../docs/football-authority/REGISTRY.json',import.meta.url)))))));
 const selected=new Set(B035_ASSIGNMENT.slugs);
 const base=reg.batch.number===35?prior(reg):reg;
 const candidate={...base,batch:structuredClone(B035_ASSIGNMENT),schoolRecords:base.schoolRecords.map(x=>selected.has(x.slug)?{...x,batch:35}:x)};

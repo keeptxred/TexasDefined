@@ -17,6 +17,7 @@ import { AnswerSummary } from "@/components/content/AnswerSummary";
 import { isHoustonBotanicRecyclingOfferActive } from "@/lib/houston-botanic-recycles";
 import { verifiedReviewedAttractionGalleryRights } from "@/lib/reviewed-attraction-gallery-rights";
 import { reviewedBroadcastArchiveRights } from "@/data/broadcast-museum-archive";
+import { broadcastMuseumEditorialIllustration, broadcastMuseumBuildingRendering } from "@/data/broadcast-museum-editorial-illustration";
 import { ArticleCard } from "@/components/editorial/ArticleCard";
 import { DestinationCard } from "@/components/editorial/DestinationCard";
 import { MuseumDossierContent } from "@/components/editorial/MuseumDossierContent";
@@ -262,6 +263,23 @@ export const Route = createFileRoute("/destination/$slug")({
       const { enrichResearchedHistoricSiteDepth } = await import("@/data/historic-site-depth-all");
       destination = enrichResearchedHistoricSiteDepth(destination);
     }
+    const loadImageRights = async () => {
+      const imageRights = /South_Congress_Avenue_-_Austin_|LCCN2015630832[.]tif|El_Paso_Scenic_Drive_Overlook[.]jpg|San_Antonio(?:'|%27)s_Historic_Market_Square_in_2024|Dallas_Skyline_with_Arts_District|Market_Square_Park[.]jpg|Retail_Stores_San_Augustine|Mission_Nuestra_Senora_de_los_Dolores_de_los_Ais_Site|San_augustine_county_tx_courthouse_2015|Red_River_Valley_Museum|Congress_Avenue_Bats|Texas_Governors_Mansion_Highsmith|Driskill_Hotel_|Mount_Bonnell_2008|South_Padre_Island_beach_panorama|San_Antonio_Japanese_Tea_Garden_2022|Fort_Worth_Water_Gardens_01|Houston_Botanic_Garden|heritage-center-cherokee-county-rusk-station-2004[.]jpg|vernon-county-jail-sanborn-1920[.]webp/.test(destination.hero.src)
+        ? (await import("@/data/image-rights")).imageRightsFor(destination.hero.src) : null;
+      return imageRights;
+    };
+    const loadDestinationAudit = async () => {
+      const { auditDestination } = await import("@/data/destination-audit");
+      const audit: DestinationAuditResult = auditDestination(destination);
+      return audit;
+    };
+    // Start local rights and indexability work alongside the planner links.
+    const reviewedAustin = AUSTIN_REVIEWED_SLUGS.has(destination.slug);
+    const loadReviewedAustinAuthority = async () => {
+      const [imageRights, audit] = await Promise.all([loadImageRights(), loadDestinationAudit()]);
+      return { imageRights, audit };
+    };
+    const reviewedAustinAuthorityPromise = reviewedAustin ? loadReviewedAustinAuthority() : Promise.resolve(undefined);
     const [completeGraph, categories, relationshipGroups, regions, relatedArticles, approvedPlannerLinks] = await Promise.all([
       // This researched guide's only live automatic entity targets are the
       // Alvin city mentions. County and museum-neighbor links are explicit.
@@ -289,7 +307,9 @@ export const Route = createFileRoute("/destination/$slug")({
       AUSTIN_REVIEWED_SLUGS.has(destination.slug)
         ? getDestinationPlannerLinks({ data: { slug: destination.slug, nearestTown: destination.nearestTown, county: destination.county, coordinates: destination.coordinates, region: destination.region } })
         : Promise.resolve(undefined),
+      reviewedAustinAuthorityPromise,
     ]);
+    const reviewedAustinAuthority = await reviewedAustinAuthorityPromise;
     const graph = destinationAutoLinkGraph(destination, completeGraph);
     const dallasHeritage = destination.nearestTown === "Dallas" && destination.category === "historic-sites" ? (await import("@/data/dallas-black-history-research")).dallasBlackHistoryFor(destination.slug) : undefined;
     // The RV campground is within this park, not a separate nearby attraction.
@@ -303,8 +323,7 @@ export const Route = createFileRoute("/destination/$slug")({
     // These three canonical reviewed Commons heroes have exact-source licenses
     // in image-rights.ts. Lazy-load the registry only for those real photos,
     // retaining the bounded main-client performance budget.
-    const imageRights = /South_Congress_Avenue_-_Austin_|LCCN2015630832[.]tif|El_Paso_Scenic_Drive_Overlook[.]jpg|San_Antonio(?:'|%27)s_Historic_Market_Square_in_2024|Dallas_Skyline_with_Arts_District|Market_Square_Park[.]jpg|Retail_Stores_San_Augustine|Mission_Nuestra_Senora_de_los_Dolores_de_los_Ais_Site|San_augustine_county_tx_courthouse_2015|Red_River_Valley_Museum|Congress_Avenue_Bats|Texas_Governors_Mansion_Highsmith|Driskill_Hotel_|Mount_Bonnell_2008|South_Padre_Island_beach_panorama|San_Antonio_Japanese_Tea_Garden_2022|Fort_Worth_Water_Gardens_01|Houston_Botanic_Garden|heritage-center-cherokee-county-rusk-station-2004[.]jpg|vernon-county-jail-sanborn-1920[.]webp/.test(destination.hero.src)
-      ? (await import("@/data/image-rights")).imageRightsFor(destination.hero.src) : null;
+    const imageRights = reviewedAustinAuthority ? reviewedAustinAuthority.imageRights : await loadImageRights();
     // Exact-file image rights are destination-only. Do not import the photo
     // registry into the critical site-wide main client bundle.
     const rights = /(state-capitol|presidential-library-austin|mission-san-jose)/.test(destination.slug)
@@ -313,8 +332,9 @@ export const Route = createFileRoute("/destination/$slug")({
     const ruskMuseum = ["heritage-center-cherokee-county-rusk", "van-area-oil-and-historical-museum"].includes(destination.slug) ? await Promise.all([import("@/data/museum-authority-network"), import("@/data/museum-visitor-faqs")]).then(([network, faq]) => ({ dossier: network.museumDossierFor(destination.slug), faqs: faq.museumVisitorFaqFor(destination.slug) })) : null;
     // Preserve the full indexing audit, including the RV curation overlays, but
     // do not load unrelated statewide datasets into every initial client bundle.
-    const { auditDestination } = await import("@/data/destination-audit");
-    const audit: DestinationAuditResult = auditDestination(destination);
+    const audit: DestinationAuditResult = reviewedAustinAuthority
+      ? reviewedAustinAuthority.audit
+      : await loadDestinationAudit();
     return { destination, graph, categories, regions, relatedArticles, relationshipGroups: relevantRelationshipGroups, dallasHeritage, imageRights, rights, ruskMuseum, audit, approvedPlannerLinks };
   },
   head: ({ loaderData, params }) => {
@@ -641,7 +661,7 @@ function DestinationPage() {
       <img src={responsiveHero?.src ?? destination.hero.src} srcSet={responsiveHero?.srcSet} sizes={responsiveHero?.sizes} alt={destination.hero.alt} width={alvinMuseumResponsive?.width ?? palestineResponsiveHero?.width ?? destination.hero.width} height={alvinMuseumResponsive?.height ?? palestineResponsiveHero?.height ?? destination.hero.height} fetchPriority="high" decoding="async" className="absolute inset-0 size-full object-cover opacity-65" onLoad={(event) => hideImageFallbackLabel(event.currentTarget)} onError={(event) => { if (responsiveHero) event.currentTarget.removeAttribute("srcset"); recoverOrHideImage(event.currentTarget, responsiveHero ? { src: destination.hero.src, alt: destination.hero.alt } : heroFallback); }} />
       <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/65 to-ink/15" />
       <Container className="relative flex flex-col justify-end" style={{ minHeight: "clamp(24rem, 52vw, 32rem)", paddingTop: "6rem", paddingBottom: "3rem" }}>
-        <div className={destination.slug === "alvin-historical-museum" ? "w-fit max-w-full bg-ink p-4 sm:p-6" : "contents"} data-alvin-hero-contrast={destination.slug === "alvin-historical-museum" ? "solid" : undefined}>
+        <div className={destination.slug === "downtown-bryan-historic-district" ? "w-fit max-w-full bg-ink p-4 sm:p-6" : destination.slug === "alvin-historical-museum" ? "w-fit max-w-full bg-ink p-4 sm:p-6" : "contents"} data-bryan-hero-contrast={destination.slug === "downtown-bryan-historic-district" ? "solid" : undefined} data-alvin-hero-contrast={destination.slug === "alvin-historical-museum" ? "solid" : undefined}>
         <p className="eyebrow text-ink-foreground/80">{region?.name ?? "Texas"} · {categoryName}</p>
         <h1 className="mt-4 max-w-4xl font-display text-5xl leading-[0.98] sm:text-7xl">{destination.slug === "palestine" ? "Palestine, Texas" : destination.name}</h1>
         <p className="mt-6 max-w-2xl text-lg leading-8 text-ink-foreground/85">{destination.summary}</p>
@@ -792,7 +812,7 @@ function DestinationPage() {
           <p className="eyebrow text-primary">{destination.slug === "moody-gardens" ? "Inside the pyramids" : "The experience"}</p>
           <h2 id="why-go" className="mt-3 font-display text-4xl leading-tight">{destination.slug === "moody-gardens" ? "Aquarium, Rainforest or Discovery: how to choose" : destinationExperienceTitle(destination.name, categoryName)}</h2>
           {destination.bodyReferences && <p className="mt-4 text-sm leading-6 text-muted-foreground" data-reviewed-editorial-byline>Researched by the <a href="/authors/a-hollis" className="underline underline-offset-4">Texas Defined Editorial Desk</a> · Updated <time dateTime={destination.updatedAt}>{destination.updatedAt}</time> · <a href="/editorial-policy" className="underline underline-offset-4">Editorial methodology</a> · <a href="/corrections-policy" className="underline underline-offset-4">Corrections</a>. Based on official records and {destination.slug === "wilbarger-county-historical-museum-vernon" ? "an archival map" : "documented photographs"}, not an on-site inspection.</p>}
-          <div className="editorial-body mt-7 text-foreground/90">{destination.body.map((paragraph, index) => <Fragment key={paragraph}>{destination.bodyHeadings?.[index] && <h3 className="mt-8 first:mt-0 font-display text-2xl leading-snug" data-reviewed-body-heading>{destination.bodyHeadings[index]}</h3>}<p className={destination.bodyHeadings?.[index] ? "mt-3" : "mt-6 first:mt-0"}>{destination.bodyReferences ? paragraph : <AutoEntityLinks text={paragraph} entities={graph} maxLinks={spend(4)} policy={destinationPolicy} />}{destination.bodyReferences?.[index]?.length ? <span data-reviewed-paragraph-references className="mt-2 block text-sm leading-6 text-muted-foreground">{destination.bodyReferences[index].map((reference, refIndex) => <span key={reference.href}>{refIndex > 0 && " · "}<a href={reference.href} className="text-primary underline underline-offset-4" {...(reference.href.startsWith("https://") ? { target: "_blank", rel: "noopener noreferrer" } : {})}>{reference.label}</a></span>)}</span> : null}</p></Fragment>)}</div>
+          <div className="editorial-body mt-7 text-foreground/90">{destination.body.map((paragraph, index) => <Fragment key={paragraph}>{destination.bodyHeadings?.[index] && <h3 className="mt-8 first:mt-0 font-display text-2xl leading-snug" data-reviewed-body-heading>{destination.bodyHeadings[index]}</h3>}<p className={destination.bodyHeadings?.[index] ? "mt-3" : "mt-6 first:mt-0"}>{destination.bodyReferences ? paragraph : <AutoEntityLinks text={paragraph} entities={graph} maxLinks={spend(4)} policy={destinationPolicy} />}{destination.slug === "la-salle-odyssey-texas-coast" && paragraph.startsWith("Austin is separate from the seven coastal stops.") && <> <a href="/destination/bullock-texas-state-history-museum" className="text-primary underline underline-offset-4">Plan a separate Bullock Museum visit for the original hull.</a></>}{destination.slug === "bullock-texas-state-history-museum" && paragraph.includes("Artifacts from La Belle, the ship lost during La Salle") && <> <a href="/destination/la-salle-odyssey-texas-coast" className="text-primary underline underline-offset-4">Follow the seven coastal museums in our La Salle Odyssey guide.</a></>}{destination.slug === "big-bend-ranch-state-park" && paragraph.includes("Dogs are permitted on only certain park trails;") && <> <a href="https://tpwd.texas.gov/state-parks/big-bend-ranch/dog-policies/" target="_blank" rel="noopener noreferrer" className="text-primary underline underline-offset-4">Check TPWD’s pet-trail policy</a>. <a href="/dogs" className="text-primary underline underline-offset-4">Plan your dog’s heat, rabies and trail safety before this visit</a>.</>}{destination.bodyReferences?.[index]?.length ? <span data-reviewed-paragraph-references className="mt-2 block text-sm leading-6 text-muted-foreground">{destination.bodyReferences[index].map((reference, refIndex) => <span key={reference.href}>{refIndex > 0 && " · "}<a href={reference.href} className="text-primary underline underline-offset-4" {...(reference.href.startsWith("https://") ? { target: "_blank", rel: "noopener noreferrer" } : {})}>{reference.label}</a></span>)}</span> : null}</p></Fragment>)}</div>
           {destination.slug === "heritage-center-cherokee-county-rusk" && <aside aria-label="Rusk prison ironworks and Texas State Railroad historical guide" className="mt-8 rounded-xl border border-border bg-surface p-6">
             <h3 className="font-display text-2xl">Explore Rusk's prison, ironworks and railroad history</h3>
             <p className="mt-3 leading-7 text-muted-foreground">The railroad began as an industrial line built with prison labor. Rusk's foundry produced cast iron for the Texas Capitol in the 1880s, decades before the route reached Palestine in 1909. The former penitentiary later became part of the Rusk State Hospital campus, which is not an open-air prison museum.</p>
@@ -821,6 +841,25 @@ function DestinationPage() {
           </aside>}
         </section>
         {destination.slug === "suti-craft-distillery" && <SutiEditorialIllustrations />}
+        {destination.slug === "texas-broadcast-museum-kilgore" && (
+          <figure data-broadcast-editorial-illustration="true" className="mt-10 min-w-0 overflow-hidden border border-border bg-surface">
+            <img src={broadcastMuseumEditorialIllustration.src} alt={broadcastMuseumEditorialIllustration.alt} width={broadcastMuseumEditorialIllustration.width} height={broadcastMuseumEditorialIllustration.height} loading="lazy" decoding="async" className="h-auto w-full object-contain" onError={(event) => recoverOrHideImage(event.currentTarget)} />
+            <figcaption className="space-y-2 p-4 text-sm leading-6">
+              <p>{broadcastMuseumEditorialIllustration.caption}</p>
+              <p className="text-xs text-muted-foreground">{broadcastMuseumEditorialIllustration.credit}</p>
+            </figcaption>
+          </figure>
+        )}
+        {destination.slug === "texas-broadcast-museum-kilgore" && (
+          <figure data-broadcast-building-rendering="true" className="mt-6 min-w-0 overflow-hidden border border-border bg-surface">
+            <img src={broadcastMuseumBuildingRendering.src} alt={broadcastMuseumBuildingRendering.alt} width={broadcastMuseumBuildingRendering.width} height={broadcastMuseumBuildingRendering.height} loading="lazy" decoding="async" className="h-auto w-full object-contain" onError={(event) => recoverOrHideImage(event.currentTarget)} />
+            <figcaption className="space-y-2 p-4 text-sm leading-6">
+              <p>{broadcastMuseumBuildingRendering.caption}</p>
+              <p className="text-xs text-muted-foreground">{broadcastMuseumBuildingRendering.credit}</p>
+              <p className="text-xs"><a href={broadcastMuseumBuildingRendering.referenceUrl} target="_blank" rel="noopener noreferrer" className="text-primary underline underline-offset-2">{broadcastMuseumBuildingRendering.referenceLabel}</a></p>
+            </figcaption>
+          </figure>
+        )}
         {destination.gallery && destination.gallery.length > 0 && (
           <section aria-labelledby="destination-photo-archive" className="mt-12 border-t border-border pt-8">
             <p className="eyebrow text-primary">{oliveCompanyOwnerPhoto ? "Photos supplied by the business" : destination.slug === "texas-broadcast-museum-kilgore" ? "Broadcast history archive" : "Documentary photographs"}</p>
