@@ -1,3 +1,4 @@
+import {batch042PreAssignmentView} from './football-b042-intake.mjs';
 import {createHash} from 'node:crypto';
 import assert from 'node:assert/strict';
 export const B041_ASSIGNMENT=Object.freeze({"number":41,"slugs":["premont","price-carlisle","priddy","princeton","progreso","prosper","prosper-richland","prosper-rock-hill","prosper-walnut-grove","psja-memorial","psja-north","psja-southwest","quanah","queen-city","quinlan-boles","quinlan-ford","quitman","rains","ralls","ranger","rankin","raymondville","red-oak","redwater","refugio"],"state":"ASSIGNED_BATCH_041","dateAssigned":"2026-12-21","selectionRule":"First 25 unreserved NOT_REVIEWED schools in exact certified Batch040 registry; Priddy status-only, no partial graduation authorized","individuallyVerified":0,"remainingAssigned":25,"assignmentBranch":"prep/football-b041-authority-20261217","maxSchoolsPerBatch":25,"currentSchool":null,"nextSchool":"premont","implementedOnBranch":0,"remainingToImplement":25,"remainingToVerify":25,"notes":"Exact pending assignment; 24 ordinary candidates and Priddy remains NOT_REVIEWED status-only. No prior exception or automatic graduation.","noNextBatchAssigned":true});
@@ -9,7 +10,7 @@ const LAST=Object.freeze({"number":40,"slugs":["pettus","pflugerville","pflugerv
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 const blob=r=>{const s=JSON.stringify(r,null,2)+'\n';return createHash('sha1').update('blob '+Buffer.byteLength(s)+'\0').update(s).digest('hex')};
 export function batch041PreAssignmentView(reg){
- return pendingPreAssignmentView(batch041PendingView(reg));
+ return pendingPreAssignmentView(batch041PendingView(batch042PreAssignmentView(reg)));
 }
 function pendingPreAssignmentView(reg){
  if(!same(reg?.batch,B041_ASSIGNMENT)||reg.schoolRecords?.length!==1292||reg.completedBatches?.length!==40||!same(reg.completedBatches.at(-1),LAST)||blob(reg)!==B041_PENDING_BLOB)return reg;
