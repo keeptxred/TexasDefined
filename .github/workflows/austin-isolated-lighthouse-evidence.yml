@@ -28,8 +28,10 @@ jobs:
       - name: Collect matched loopback-only reports
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD^)" = "37634cb2da5490785fa2e97843b1ec24fd2bd719"
-          test "$(git diff --name-only HEAD^ HEAD)" = ".github/workflows/austin-isolated-lighthouse-evidence.yml"
+          test "$(git rev-parse HEAD^)" = "e56208ecdfc447901e50ffbff896b89418eaa33c"
+          candidate=37634cb2da5490785fa2e97843b1ec24fd2bd719
+          git merge-base --is-ancestor "$candidate" HEAD
+          test "$(git diff --name-only "$candidate" HEAD)" = ".github/workflows/austin-isolated-lighthouse-evidence.yml"
           base=705f855423eb0890972d140140c7e64b6a88c4e5
           git merge-base --is-ancestor "$base" HEAD
           old=('src/data/high-school-football/football-matchups.ts' 'src/routes/texas-high-school-football-matchups.tsx' 'src/routes/texas-high-school-football-matchups_.$slug.tsx' 'src/routes/texas-high-school-football-playoff-brackets.tsx')
@@ -43,7 +45,6 @@ jobs:
           import lighthouse from '/tmp/td-austin-lh/node_modules/lighthouse/core/index.js';
           import desktopConfig from '/tmp/td-austin-lh/node_modules/lighthouse/core/config/desktop-config.js';
           import {launch} from '/tmp/td-austin-lh/node_modules/chrome-launcher/dist/index.js';
-          const origin='http://127.0.0.1:18841';
           const routes=['/destination/mount-bonnell','/destination/congress-avenue-bridge-bats'];
           const categories=['performance','accessibility','seo','best-practices'];
           const arm=process.env.AUSTIN_LH_ARM;assert(['baseline','candidate'].includes(arm));
@@ -61,16 +62,18 @@ jobs:
           copyFileSync('scripts/ci/local-audit-worker-fetch.mjs','dist/server/.local-quality-worker-fetch.mjs');
           writeFileSync('dist/server/.local-quality-wrangler.json',JSON.stringify(config));
           const env={PATH:process.env.PATH,HOME:process.env.HOME,CI:'true',WRANGLER_SEND_METRICS:'false',NODE_ENV:'production'};
-          const worker=spawn('./node_modules/.bin/wrangler',['dev','--local','--config','dist/server/.local-quality-wrangler.json','--ip','127.0.0.1','--port','18841','--inspector-port','0','--log-level','warn'],{env,stdio:'ignore',detached:true});
+          mkdirSync('.artifacts/austin',{recursive:true});const rows=[];
+          for(const mode of ['mobile','desktop'])for(const route of routes)for(let trial=1;trial<=3;trial++){
+            const port=18841+rows.length, origin='http://127.0.0.1:'+port;
+            console.log(`Collecting ${arm} ${mode} ${route} trial ${trial}`);
+          const worker=spawn('./node_modules/.bin/wrangler',['dev','--local','--config','dist/server/.local-quality-wrangler.json','--ip','127.0.0.1','--port',String(port),'--inspector-port','0','--log-level','warn'],{env,stdio:['ignore','inherit','inherit'],detached:true});
           try {
             let ready=false;
             for(let i=0;i<120 && worker.exitCode===null;i++){
               try{const r=await fetch(origin+'/ads.txt',{signal:AbortSignal.timeout(1000)});if(r.status===200&&(await r.text()).includes('google.com')){ready=true;break;}}catch{}
               await delay(500);
             }
-            assert(ready,'Local Worker failed readiness');
-            mkdirSync('.artifacts/austin',{recursive:true});const rows=[];
-            for(const mode of ['mobile','desktop'])for(const route of routes)for(let trial=1;trial<=3;trial++){
+            assert(ready,`Local Worker failed readiness: ${arm} ${mode} ${route} #${trial}; exit=${worker.exitCode} signal=${worker.signalCode}`);
               const url=origin+route,r=await fetch(url,{redirect:'error',signal:AbortSignal.timeout(10000)});assert.equal(r.status,200);await r.arrayBuffer();
               const chrome=await launch({chromePath:process.env.CHROME_BIN,chromeFlags:['--headless=new','--no-sandbox','--disable-background-networking','--proxy-server=http://127.0.0.1:1']});
               try{
@@ -80,9 +83,12 @@ jobs:
                 const row={arm,mode,route,trial,scores,lcp:lhr.audits['largest-contentful-paint']?.numericValue,tbt:lhr.audits['total-blocking-time']?.numericValue,cls:lhr.audits['cumulative-layout-shift']?.numericValue,lighthouseVersion:lhr.lighthouseVersion};assert([row.lcp,row.tbt,row.cls].every(Number.isFinite));rows.push(row);
                 writeFileSync('.artifacts/austin/'+arm+'-'+mode+'-'+route.split('/').at(-1)+'-'+trial+'.json',JSON.stringify(lhr));
               }finally{await chrome.kill();}
+            } finally {
+              try{process.kill(-worker.pid,'SIGKILL')}catch(error){if(error.code!=='ESRCH')throw error;}
             }
+          }
             assert.equal(rows.length,12);writeFileSync('.artifacts/austin/'+arm+'-summary.json',JSON.stringify({arm,base:'705f855423eb0890972d140140c7e64b6a88c4e5',candidate:'37634cb2da5490785fa2e97843b1ec24fd2bd719',rows},null,2));
-          } finally {try{process.kill(-worker.pid,'SIGKILL')}catch{}}
+
           
           RUNNER
           node --check /tmp/td-austin-lh/runner.mjs
