@@ -1,0 +1,40 @@
+{
+  "status": "SOURCE_PREP_ONLY",
+  "records": [
+    {
+      "slug": "rising-star",
+      "mascot": "Wildcats",
+      "identitySource": "https://www.risingstarisd.org/",
+      "watch": "https://www.risingstarisd.org/apps/events/?id=1",
+      "held": false
+    },
+    {
+      "slug": "river-oaks-castleberry",
+      "mascot": "Lions",
+      "identitySource": "https://www.castleberryisd.net/news-and-media/calendar/homecoming",
+      "watch": "https://www.castleberryathletics.com/sport/football/boys/?tab=schedule",
+      "held": false
+    },
+    {
+      "slug": "riviera-kaufer",
+      "mascot": "Seahawks",
+      "identitySource": "https://www.rivieraisd.us/",
+      "watch": "https://www.rivieraisd.us/events",
+      "held": false
+    },
+    {
+      "slug": "robert-lee",
+      "mascot": "Steers",
+      "identitySource": "https://content.myconnectsuite.com/api/documents/5ec50dab5577479abc1d301deaad83f5.pdf",
+      "watch": "https://www.rlisd.net/jhhsathletics",
+      "held": false
+    },
+    {
+      "slug": "robinson",
+      "mascot": "Rockets",
+      "identitySource": "https://www.uiltexas.org/football/state-team-mp/robinson-2026-2027-football",
+      "watch": "https://www.risdweb.org/live-feed/",
+      "held": false
+    }
+  ]
+}

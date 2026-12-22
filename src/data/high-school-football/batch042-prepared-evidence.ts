@@ -1,0 +1,542 @@
+// Isolated Batch042 evidence only.
+export const BATCH042_SOURCE_ROSTER = [
+  {
+    "id": "uil:rice",
+    "name": "Rice",
+    "slug": "rice",
+    "association": "UIL",
+    "classification": "3A",
+    "division": 2,
+    "district": 11,
+    "format": "11-Man",
+    "source": "https://realignment.uiltexas.org/alignments/2026/3AD2FB2026.pdf",
+    "url": "https://texasdefined.com/texas-high-school-football-teams/rice",
+    "status": "NOT_REVIEWED",
+    "batch": null
+  },
+  {
+    "id": "uil:richardson",
+    "name": "Richardson",
+    "slug": "richardson",
+    "association": "UIL",
+    "classification": "6A",
+    "division": null,
+    "district": 7,
+    "format": "11-Man",
+    "source": "https://realignment.uiltexas.org/alignments/2026/6ABBFB2026.pdf",
+    "url": "https://texasdefined.com/texas-high-school-football-teams/richardson",
+    "status": "NOT_REVIEWED",
+    "batch": null
+  },
+  {
+    "id": "uil:richardson-berkner",
+    "name": "Richardson Berkner",
+    "slug": "richardson-berkner",
+    "association": "UIL",
+    "classification": "6A",
+    "division": null,
+    "district": 7,
+    "format": "11-Man",
+    "source": "https://realignment.uiltexas.org/alignments/2026/6ABBFB2026.pdf",
+    "url": "https://texasdefined.com/texas-high-school-football-teams/richardson-berkner",
+    "status": "NOT_REVIEWED",
+    "batch": null
+  },
+  {
+    "id": "uil:richardson-lake-highlands",
+    "name": "Richardson Lake Highlands",
+    "slug": "richardson-lake-highlands",
+    "association": "UIL",
+    "classification": "6A",
+    "division": null,
+    "district": 7,
+    "format": "11-Man",
+    "source": "https://realignment.uiltexas.org/alignments/2026/6ABBFB2026.pdf",
+    "url": "https://texasdefined.com/texas-high-school-football-teams/richardson-lake-highlands",
+    "status": "NOT_REVIEWED",
+    "batch": null
+  },
+  {
+    "id": "uil:richardson-pearce",
+    "name": "Richardson Pearce",
+    "slug": "richardson-pearce",
+    "association": "UIL",
+    "classification": "6A",
+    "division": null,
+    "district": 7,
+    "format": "11-Man",
+    "source": "https://realignment.uiltexas.org/alignments/2026/6ABBFB2026.pdf",
+    "url": "https://texasdefined.com/texas-high-school-football-teams/richardson-pearce",
+    "status": "NOT_REVIEWED",
+    "batch": null
+  },
+  {
+    "id": "uil:richland-springs",
+    "name": "Richland Springs",
+    "slug": "richland-springs",
+    "association": "UIL",
+    "classification": "1A",
+    "division": 2,
+    "district": 8,
+    "format": "6-Man",
+    "source": "https://realignment.uiltexas.org/alignments/2026/1AD2FB2026.pdf",
+    "url": "https://texasdefined.com/texas-high-school-football-teams/richland-springs",
+    "status": "NOT_REVIEWED",
+    "batch": null
+  },
+  {
+    "id": "uil:richmond-foster",
+    "name": "Richmond Foster",
+    "slug": "richmond-foster",
+    "association": "UIL",
+    "classification": "6A",
+    "division": null,
+    "district": 23,
+    "format": "11-Man",
+    "source": "https://realignment.uiltexas.org/alignments/2026/6ABBFB2026.pdf",
+    "url": "https://texasdefined.com/texas-high-school-football-teams/richmond-foster",
+    "status": "NOT_REVIEWED",
+    "batch": null
+  },
+  {
+    "id": "uil:richmond-george-ranch",
+    "name": "Richmond George Ranch",
+    "slug": "richmond-george-ranch",
+    "association": "UIL",
+    "classification": "6A",
+    "division": null,
+    "district": 23,
+    "format": "11-Man",
+    "source": "https://realignment.uiltexas.org/alignments/2026/6ABBFB2026.pdf",
+    "url": "https://texasdefined.com/texas-high-school-football-teams/richmond-george-ranch",
+    "status": "NOT_REVIEWED",
+    "batch": null
+  },
+  {
+    "id": "uil:richmond-randle",
+    "name": "Richmond Randle",
+    "slug": "richmond-randle",
+    "association": "UIL",
+    "classification": "5A",
+    "division": 1,
+    "district": 11,
+    "format": "11-Man",
+    "source": "https://realignment.uiltexas.org/alignments/2026/5AD1FB2026.pdf",
+    "url": "https://texasdefined.com/texas-high-school-football-teams/richmond-randle",
+    "status": "NOT_REVIEWED",
+    "batch": null
+  },
+  {
+    "id": "uil:richmond-tomas",
+    "name": "Richmond Tomas",
+    "slug": "richmond-tomas",
+    "association": "UIL",
+    "classification": "5A",
+    "division": 2,
+    "district": 11,
+    "format": "11-Man",
+    "source": "https://realignment.uiltexas.org/alignments/2026/5AD2FB2026.pdf",
+    "url": "https://texasdefined.com/texas-high-school-football-teams/richmond-tomas",
+    "status": "NOT_REVIEWED",
+    "batch": null
+  },
+  {
+    "id": "uil:riesel",
+    "name": "Riesel",
+    "slug": "riesel",
+    "association": "UIL",
+    "classification": "2A",
+    "division": 1,
+    "district": 8,
+    "format": "11-Man",
+    "source": "https://realignment.uiltexas.org/alignments/2026/2AD1FB2026.pdf",
+    "url": "https://texasdefined.com/texas-high-school-football-teams/riesel",
+    "status": "NOT_REVIEWED",
+    "batch": null
+  },
+  {
+    "id": "uil:rio-grande-city",
+    "name": "Rio Grande City",
+    "slug": "rio-grande-city",
+    "association": "UIL",
+    "classification": "5A",
+    "division": 1,
+    "district": 16,
+    "format": "11-Man",
+    "source": "https://realignment.uiltexas.org/alignments/2026/5AD1FB2026.pdf",
+    "url": "https://texasdefined.com/texas-high-school-football-teams/rio-grande-city",
+    "status": "NOT_REVIEWED",
+    "batch": null
+  },
+  {
+    "id": "uil:rio-grande-city-grulla",
+    "name": "Rio Grande City Grulla",
+    "slug": "rio-grande-city-grulla",
+    "association": "UIL",
+    "classification": "4A",
+    "division": 2,
+    "district": 16,
+    "format": "11-Man",
+    "source": "https://realignment.uiltexas.org/alignments/2026/4AD2FB2026.pdf",
+    "url": "https://texasdefined.com/texas-high-school-football-teams/rio-grande-city-grulla",
+    "status": "NOT_REVIEWED",
+    "batch": null
+  },
+  {
+    "id": "uil:rio-hondo",
+    "name": "Rio Hondo",
+    "slug": "rio-hondo",
+    "association": "UIL",
+    "classification": "3A",
+    "division": 1,
+    "district": 16,
+    "format": "11-Man",
+    "source": "https://realignment.uiltexas.org/alignments/2026/3AD1FB2026.pdf",
+    "url": "https://texasdefined.com/texas-high-school-football-teams/rio-hondo",
+    "status": "NOT_REVIEWED",
+    "batch": null
+  },
+  {
+    "id": "uil:rio-vista",
+    "name": "Rio Vista",
+    "slug": "rio-vista",
+    "association": "UIL",
+    "classification": "3A",
+    "division": 2,
+    "district": 5,
+    "format": "11-Man",
+    "source": "https://realignment.uiltexas.org/alignments/2026/3AD2FB2026.pdf",
+    "url": "https://texasdefined.com/texas-high-school-football-teams/rio-vista",
+    "status": "NOT_REVIEWED",
+    "batch": null
+  },
+  {
+    "id": "uil:rising-star",
+    "name": "Rising Star",
+    "slug": "rising-star",
+    "association": "UIL",
+    "classification": "1A",
+    "division": 2,
+    "district": 11,
+    "format": "6-Man",
+    "source": "https://realignment.uiltexas.org/alignments/2026/1AD2FB2026.pdf",
+    "url": "https://texasdefined.com/texas-high-school-football-teams/rising-star",
+    "status": "NOT_REVIEWED",
+    "batch": null
+  },
+  {
+    "id": "uil:river-oaks-castleberry",
+    "name": "River Oaks Castleberry",
+    "slug": "river-oaks-castleberry",
+    "association": "UIL",
+    "classification": "4A",
+    "division": 1,
+    "district": 4,
+    "format": "11-Man",
+    "source": "https://realignment.uiltexas.org/alignments/2026/4AD1FB2026.pdf",
+    "url": "https://texasdefined.com/texas-high-school-football-teams/river-oaks-castleberry",
+    "status": "NOT_REVIEWED",
+    "batch": null
+  },
+  {
+    "id": "uil:riviera-kaufer",
+    "name": "Riviera Kaufer",
+    "slug": "riviera-kaufer",
+    "association": "UIL",
+    "classification": "2A",
+    "division": 2,
+    "district": 16,
+    "format": "11-Man",
+    "source": "https://realignment.uiltexas.org/alignments/2026/2AD2FB2026.pdf",
+    "url": "https://texasdefined.com/texas-high-school-football-teams/riviera-kaufer",
+    "status": "NOT_REVIEWED",
+    "batch": null
+  },
+  {
+    "id": "uil:robert-lee",
+    "name": "Robert Lee",
+    "slug": "robert-lee",
+    "association": "UIL",
+    "classification": "1A",
+    "division": 1,
+    "district": 7,
+    "format": "6-Man",
+    "source": "https://realignment.uiltexas.org/alignments/2026/1AD1FB2026.pdf",
+    "url": "https://texasdefined.com/texas-high-school-football-teams/robert-lee",
+    "status": "NOT_REVIEWED",
+    "batch": null
+  },
+  {
+    "id": "uil:robinson",
+    "name": "Robinson",
+    "slug": "robinson",
+    "association": "UIL",
+    "classification": "4A",
+    "division": 2,
+    "district": 13,
+    "format": "11-Man",
+    "source": "https://realignment.uiltexas.org/alignments/2026/4AD2FB2026.pdf",
+    "url": "https://texasdefined.com/texas-high-school-football-teams/robinson",
+    "status": "NOT_REVIEWED",
+    "batch": null
+  },
+  {
+    "id": "uil:robstown",
+    "name": "Robstown",
+    "slug": "robstown",
+    "association": "UIL",
+    "classification": "4A",
+    "division": 2,
+    "district": 16,
+    "format": "11-Man",
+    "source": "https://realignment.uiltexas.org/alignments/2026/4AD2FB2026.pdf",
+    "url": "https://texasdefined.com/texas-high-school-football-teams/robstown",
+    "status": "NOT_REVIEWED",
+    "batch": null
+  },
+  {
+    "id": "uil:roby",
+    "name": "Roby",
+    "slug": "roby",
+    "association": "UIL",
+    "classification": "1A",
+    "division": 1,
+    "district": 4,
+    "format": "6-Man",
+    "source": "https://realignment.uiltexas.org/alignments/2026/1AD1FB2026.pdf",
+    "url": "https://texasdefined.com/texas-high-school-football-teams/roby",
+    "status": "NOT_REVIEWED",
+    "batch": null
+  },
+  {
+    "id": "uil:rochelle",
+    "name": "Rochelle",
+    "slug": "rochelle",
+    "association": "UIL",
+    "classification": "1A",
+    "division": 2,
+    "district": 8,
+    "format": "6-Man",
+    "source": "https://realignment.uiltexas.org/alignments/2026/1AD2FB2026.pdf",
+    "url": "https://texasdefined.com/texas-high-school-football-teams/rochelle",
+    "status": "NOT_REVIEWED",
+    "batch": null
+  },
+  {
+    "id": "uil:rockdale",
+    "name": "Rockdale",
+    "slug": "rockdale",
+    "association": "UIL",
+    "classification": "3A",
+    "division": 1,
+    "district": 12,
+    "format": "11-Man",
+    "source": "https://realignment.uiltexas.org/alignments/2026/3AD1FB2026.pdf",
+    "url": "https://texasdefined.com/texas-high-school-football-teams/rockdale",
+    "status": "NOT_REVIEWED",
+    "batch": null
+  },
+  {
+    "id": "uil:rockport-fulton",
+    "name": "Rockport-Fulton",
+    "slug": "rockport-fulton",
+    "association": "UIL",
+    "classification": "4A",
+    "division": 2,
+    "district": 16,
+    "format": "11-Man",
+    "source": "https://realignment.uiltexas.org/alignments/2026/4AD2FB2026.pdf",
+    "url": "https://texasdefined.com/texas-high-school-football-teams/rockport-fulton",
+    "status": "NOT_REVIEWED",
+    "batch": null
+  }
+] as const;
+export const BATCH042_CAMPUS_COUNTY_EVIDENCE = [
+  {
+    "slug": "rice",
+    "county": "navarro",
+    "address": "1400 SW MCKINNEY ST",
+    "nces": "483696008005",
+    "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=483696008005"
+  },
+  {
+    "slug": "richardson",
+    "county": "dallas",
+    "address": "1250 W BELT LINE RD",
+    "nces": "483702004151",
+    "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=483702004151"
+  },
+  {
+    "slug": "richardson-berkner",
+    "county": "dallas",
+    "address": "1600 E SPRING VLY RD",
+    "nces": "483702004124",
+    "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=483702004124"
+  },
+  {
+    "slug": "richardson-lake-highlands",
+    "county": "dallas",
+    "address": "9449 CHURCH RD",
+    "nces": "483702004138",
+    "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=483702004138"
+  },
+  {
+    "slug": "richardson-pearce",
+    "county": "dallas",
+    "address": "1600 N COIT RD",
+    "nces": "483702004148",
+    "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=483702004148"
+  },
+  {
+    "slug": "richland-springs",
+    "county": "san-saba",
+    "address": "700 W COYOTE TRL",
+    "nces": "483708004169",
+    "source": "https://www.uiltexas.org/form/aplus/register.php?-action=browse&-recid=11303"
+  },
+  {
+    "slug": "richmond-foster",
+    "county": "fort-bend",
+    "address": "4400 FM 723",
+    "nces": "482658008559",
+    "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=482658008559&Miles=5&SchoolPageNum=7&Search=1&Zip=77083"
+  },
+  {
+    "slug": "richmond-george-ranch",
+    "county": "fort-bend",
+    "address": "8181 FM 762",
+    "nces": "482658011891",
+    "source": "https://nces.ed.gov/ccd/schoolsearch/school_list.asp?Miles=20&Search=1&Zip=77469"
+  },
+  {
+    "slug": "richmond-randle",
+    "county": "fort-bend",
+    "address": "7600 KOEBLEN RD",
+    "nces": "482658013860",
+    "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=482658013860&SchoolPageNum=150&state=48"
+  },
+  {
+    "slug": "richmond-tomas",
+    "county": "fort-bend",
+    "address": "24945 EASTON RAMSEY WAY",
+    "nces": "482658022836",
+    "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=482658022836"
+  },
+  {
+    "slug": "riesel",
+    "county": "mclennan",
+    "address": "600 E FREDERICK ST",
+    "nces": "483711004171",
+    "source": "https://rptsvr1.tea.texas.gov/cgi/sas/broker?_debug=0&_program=perfrept.perfmast.sas&_service=marykay&ccyy=2025&dest=P&id=161912001&lev=C&prgopt=reports%2Fsrc%2Fsrc.sas",
+    "addressSource": "https://www.rieselisd.org/contact"
+  },
+  {
+    "slug": "rio-grande-city",
+    "county": "starr",
+    "address": "5726 N FM 755",
+    "nces": "483714004179",
+    "source": "https://rptsvr1.tea.texas.gov/cgi/sas/broker?_debug=0&_program=perfrept.perfmast.sas&_service=marykay&ccyy=2025&id=214901001&lev=C&prgopt=reports%2Facct%2Fcomparison_group.sas",
+    "addressSource": "https://rgchs.myrgcgisd.org/"
+  },
+  {
+    "slug": "rio-grande-city-grulla",
+    "county": "starr",
+    "address": "6884 E HWY 83",
+    "nces": "483714012124",
+    "source": "https://rptsvr1.tea.texas.gov/cgi/sas/broker?_debug=0&_program=perfrept.perfmast.sas&_service=marykay&ccyy=2026&dds_report=D6&id=214901003&lev=C&prgopt=reports%2Facct%2Fsummary.sas",
+    "addressSource": "https://ghs.myrgcgisd.org/"
+  },
+  {
+    "slug": "rio-hondo",
+    "county": "cameron",
+    "address": "22547 STATE HWY 345",
+    "nces": "483717004184",
+    "source": "https://rptsvr1.tea.texas.gov/cgi/sas/broker?_debug=0&_program=perfrept.perfmast.sas&_service=marykay&ccyy=2026&dds_report=D8&id=031911001&lev=C&prgopt=reports%2Facct%2Fca.sas",
+    "addressSource": "https://www.riohondoisd.net/page/athletics"
+  },
+  {
+    "slug": "rio-vista",
+    "county": "johnson",
+    "address": "100 EAGLE DR",
+    "nces": "483720004187",
+    "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=483720004187&Miles=20&SchoolPageNum=2&Search=1&Zip=76050"
+  },
+  {
+    "slug": "rising-star",
+    "county": "eastland",
+    "address": "905 N MAIN ST",
+    "nces": "483723004189",
+    "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?DistrictID=4837230&ID=483723004189&Search=1"
+  },
+  {
+    "slug": "river-oaks-castleberry",
+    "county": "tarrant",
+    "address": "215 CHURCHILL RD",
+    "nces": "481317000817",
+    "source": "https://rptsvr1.tea.texas.gov/cgi/sas/broker?_debug=0&_program=perfrept.perfmast.sas&_service=marykay&ccyy=2026&id=220917001&lev=C&prgopt=reports%2Facct%2Fsummary.sas",
+    "addressSource": "https://www.castleberryisd.net/chs/"
+  },
+  {
+    "slug": "riviera-kaufer",
+    "county": "kleberg",
+    "address": "203 SEAHAWK DR",
+    "nces": "483732004193",
+    "source": "https://rptsvr1.tea.texas.gov/cgi/sas/broker?_debug=0&_program=perfrept.perfmast.sas&_service=marykay&ccyy=2025&dds_report=D6&id=137903001&lev=C&prgopt=reports%2Facct%2Fdomain1b.sas",
+    "addressSource": "https://www.rivieraisd.us/o/riviera/page/kaufer-early-college-high-school"
+  },
+  {
+    "slug": "robert-lee",
+    "county": "coke",
+    "address": "1323 HAMILTON",
+    "nces": "483738004196",
+    "source": "https://rptsvr1.tea.texas.gov/cgi/sas/broker?_debug=0&_program=perfrept.perfmast.sas&_service=marykay&ccyy=2025&dds_report=D1&id=041902001&lev=C&prgopt=reports%2Facct%2Fsummary.sas",
+    "addressSource": "https://www.rlisd.net/contact"
+  },
+  {
+    "slug": "robinson",
+    "county": "mclennan",
+    "address": "700 W TATE ST",
+    "nces": "483741004198",
+    "source": "https://rptsvr1.tea.texas.gov/cgi/sas/broker?_debug=0&_program=perfrept.perfmast.sas&_service=marykay&ccyy=2026&id=161922001&lev=C&prgopt=reports%2Facct%2Fdomain1b.sas",
+    "addressSource": "https://www.risdweb.org/o/robinson-isd/page/directions"
+  },
+  {
+    "slug": "robstown",
+    "county": "nueces",
+    "address": "609 W HWY 44",
+    "nces": "483744004204",
+    "source": "https://rptsvr1.tea.texas.gov/cgi/sas/broker?_debug=0&_program=perfrept.perfmast.sas&_service=marykay&ccyy=2026&id=178909001&lev=C&prgopt=reports%2Facct%2Fsummary.sas",
+    "addressSource": "https://rhs.robstownisd.org/apps/maps/"
+  },
+  {
+    "slug": "roby",
+    "county": "fisher",
+    "address": "141 S COLLEGE ST",
+    "nces": "483747004210",
+    "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?County=Fisher+County&ID=483747004210&Search=1&State=48"
+  },
+  {
+    "slug": "rochelle",
+    "county": "mcculloch",
+    "address": "5902 LAFAYETTE AVE",
+    "nces": "483750004212",
+    "source": "https://rptsvr1.tea.texas.gov/cgi/sas/broker?_debug=0&_program=perfrept.perfmast.sas&_service=marykay&ccyy=2026&id=160904001&lev=C&prgopt=reports%2Facct%2Fsummary.sas",
+    "addressSource": "https://www.rochelleisd.net/athletics/"
+  },
+  {
+    "slug": "rockdale",
+    "county": "milam",
+    "address": "500 CHILDRESS",
+    "nces": "483759004216",
+    "source": "https://rptsvr1.tea.texas.gov/cgi/sas/broker?_debug=0&_program=perfrept.perfmast.sas&_service=marykay&ccyy=2026&id=166904001&lev=C&prgopt=reports%2Facct%2Fcomparison_group.sas",
+    "addressSource": "https://hs.rockdaleisd.net/"
+  },
+  {
+    "slug": "rockport-fulton",
+    "county": "aransas",
+    "address": "1801 OMOHUNDRO",
+    "nces": "480855000222",
+    "source": "https://rptsvr1.tea.texas.gov/cgi/sas/broker?_debug=0&_program=perfrept.perfmast.sas&_service=marykay&ccyy=2024&dds_report=D1&from_tprs=2025&id=004901001&lev=C&prgopt=reports%2Fsrc%2Fsrc.sas",
+    "addressSource": "https://rfhs.rfisd.us/apps/pages/index.jsp?pREC_ID=2183427&type=d&uREC_ID=2180000"
+  }
+] as const;

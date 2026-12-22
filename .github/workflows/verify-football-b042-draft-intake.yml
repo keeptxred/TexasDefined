@@ -1,0 +1,24 @@
+name: Football Batch042 draft intake source and reservation controls
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+    paths:
+      - '**/*b042*'
+      - '**/*BATCH042*'
+permissions:
+  contents: read
+jobs:
+  draft-source-and-reservation-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Test all 25 source profiles and reversible draft projection
+        run: node --experimental-specifier-resolution=node --test scripts/ci/football-b042-*.test.mjs
+      - name: Verify current protected registry and historical compatibility
+        run: node scripts/data/validate-high-school-football-platform.mjs

@@ -1,0 +1,40 @@
+{
+  "status": "SOURCE_PREP_ONLY",
+  "records": [
+    {
+      "slug": "rice",
+      "mascot": "Bulldogs",
+      "identitySource": "https://www.rice-isd.org/live-feed?page_no=2",
+      "watch": "https://www.rice-isd.org/page/athletics",
+      "held": false
+    },
+    {
+      "slug": "richardson",
+      "mascot": "Eagles",
+      "identitySource": "https://schools.risd.org/RichardsonHS/",
+      "watch": "https://www.richardsoneagleathletics.com/sport/football/boys/?tab=schedule",
+      "held": false
+    },
+    {
+      "slug": "richardson-berkner",
+      "mascot": "Rams",
+      "identitySource": "https://schools.risd.org/BerknerHS/",
+      "watch": "https://www.berknerramathletics.com/sport/football/mens/?tab=schedule",
+      "held": false
+    },
+    {
+      "slug": "richardson-lake-highlands",
+      "mascot": "Wildcats",
+      "identitySource": "https://schools.risd.org/LakeHighlandsHS/",
+      "watch": "https://www.lhwildcatathletics.com/sport/football/boys/",
+      "held": false
+    },
+    {
+      "slug": "richardson-pearce",
+      "mascot": "Mustangs",
+      "identitySource": "https://schools.risd.org/PearceHS/",
+      "watch": "https://www.pearceathletics.org/football",
+      "held": false
+    }
+  ]
+}

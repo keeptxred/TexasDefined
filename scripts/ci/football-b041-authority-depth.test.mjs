@@ -13,7 +13,8 @@ import {BATCH041_AUTHORITY_FOURTH_FIVE} from '../../src/data/high-school-footbal
 import {BATCH041_AUTHORITY_FIFTH_FIVE} from '../../src/data/high-school-football/batch041-authority-fifth-five.ts';
 const groups=[BATCH041_AUTHORITY_FIRST_FIVE, BATCH041_AUTHORITY_SECOND_FIVE, BATCH041_AUTHORITY_THIRD_FIVE, BATCH041_AUTHORITY_FOURTH_FIVE, BATCH041_AUTHORITY_FIFTH_FIVE];
 const actual=Object.values(Object.assign({},...groups));
-const active=JSON.parse(fs.readFileSync(new URL('../../docs/football-authority/REGISTRY.json',import.meta.url),'utf8'));
+import {batch042PreAssignmentView} from './football-b042-intake.mjs';
+const active=batch042PreAssignmentView(JSON.parse(fs.readFileSync(new URL('../../docs/football-authority/REGISTRY.json',import.meta.url),'utf8')));
 const reg=batch041PreAssignmentView(active);
 assert.ok(batch041LiveEvidenceScope(batch041PendingView(active)));assert.ok(certifiedBatch040(reg));
 test('B041 exact 25 prior-unreviewed canonicals and physical campus county evidence',()=>{

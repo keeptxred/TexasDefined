@@ -15,82 +15,48 @@
     "NOT_REVIEWED": 291
   },
   "batch": {
-    "number": 41,
+    "number": 42,
     "slugs": [
-      "premont",
-      "price-carlisle",
-      "priddy",
-      "princeton",
-      "progreso",
-      "prosper",
-      "prosper-richland",
-      "prosper-rock-hill",
-      "prosper-walnut-grove",
-      "psja-memorial",
-      "psja-north",
-      "psja-southwest",
-      "quanah",
-      "queen-city",
-      "quinlan-boles",
-      "quinlan-ford",
-      "quitman",
-      "rains",
-      "ralls",
-      "ranger",
-      "rankin",
-      "raymondville",
-      "red-oak",
-      "redwater",
-      "refugio"
+      "rice",
+      "richardson",
+      "richardson-berkner",
+      "richardson-lake-highlands",
+      "richardson-pearce",
+      "richland-springs",
+      "richmond-foster",
+      "richmond-george-ranch",
+      "richmond-randle",
+      "richmond-tomas",
+      "riesel",
+      "rio-grande-city",
+      "rio-grande-city-grulla",
+      "rio-hondo",
+      "rio-vista",
+      "rising-star",
+      "river-oaks-castleberry",
+      "riviera-kaufer",
+      "robert-lee",
+      "robinson",
+      "robstown",
+      "roby",
+      "rochelle",
+      "rockdale",
+      "rockport-fulton"
     ],
-    "state": "VERIFIED_BATCH_041_COMPLETE_WITH_ONE_RESERVED_HOLD",
-    "dateAssigned": "2026-12-21",
-    "selectionRule": "Exactly 24 ordinary technical certifications from Batch041, with one reserved hold, authorized for this batch only",
-    "individuallyVerified": 24,
-    "remainingAssigned": 1,
-    "assignmentBranch": "prep/football-b041-authority-20261217",
+    "state": "ASSIGNED_BATCH_042",
+    "dateAssigned": "2026-12-22",
+    "selectionRule": "First 25 unreserved NOT_REVIEWED schools from exact certified Batch041",
+    "individuallyVerified": 0,
+    "remainingAssigned": 25,
+    "assignmentBranch": "draft/football-b042-intake-20261222",
     "maxSchoolsPerBatch": 25,
     "currentSchool": null,
-    "nextSchool": null,
-    "implementedOnBranch": 24,
-    "remainingToImplement": 1,
-    "remainingToVerify": 1,
-    "notes": "Priddy remains reserved in Batch 041 and NOT_REVIEWED. No next batch assignment or Google indexing, accessibility, photo rights or human signoff claims.",
-    "noNextBatchAssigned": true,
-    "heldNotReviewed": [
-      "priddy"
-    ],
-    "oneTimeApproval": {
-      "questionMessageId": "Sentinel_d57ab32525448191a5799c4327eafd9c",
-      "responseMessageId": "Sentinel_2520b1390e1c8191be19a703c6782a84"
-    },
-    "technicalAcceptance": {
-      "sourceCommit": "705f855423eb0890972d140140c7e64b6a88c4e5",
-      "deploymentRunId": 50925437735,
-      "deploymentRunAttempt": 1,
-      "ledgerId": 8742593467,
-      "worker": "d3de0071-c5e0-4885-abfa-488fd78cac2d",
-      "chromeRunId": 50931082342,
-      "chromeRunAttempt": 1,
-      "chromeJobId": 157223343287,
-      "artifactId": 17493698704,
-      "artifactBytes": 96034340,
-      "artifactSha256": "24f8968b04dfc7f8b20b4e64e078285161b3c859cf8f556c007a492b58cf6c12",
-      "schoolCount": 24,
-      "viewports": [
-        1366,
-        390,
-        320
-      ],
-      "schoolCasesPassed": 72,
-      "countyCasesPassed": 24,
-      "heldStatusCasesPassed": 6,
-      "supportCasesPassed": 18,
-      "independentPngDecodes": 96,
-      "googleSitemapEligible": 15,
-      "googlebotStagedBingOnly": 9,
-      "manifestGitBlob": "23b64dbdc2787f597a9a8bf3d0a15354f66081a7"
-    }
+    "nextSchool": "rice",
+    "implementedOnBranch": 25,
+    "remainingToImplement": 0,
+    "remainingToVerify": 25,
+    "notes": "All 25 remain NOT_REVIEWED until exact signed current deployment and independent browser evidence. Previously reserved schools remain unchanged.",
+    "noNextBatchAssigned": true
   },
   "statusValues": [
     "NOT_REVIEWED",
@@ -30815,7 +30781,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/3AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/rice",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 42
     },
     {
       "id": "uil:richardson",
@@ -30829,7 +30795,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/6ABBFB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/richardson",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 42
     },
     {
       "id": "uil:richardson-berkner",
@@ -30843,7 +30809,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/6ABBFB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/richardson-berkner",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 42
     },
     {
       "id": "uil:richardson-lake-highlands",
@@ -30857,7 +30823,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/6ABBFB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/richardson-lake-highlands",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 42
     },
     {
       "id": "uil:richardson-pearce",
@@ -30871,7 +30837,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/6ABBFB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/richardson-pearce",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 42
     },
     {
       "id": "uil:richland-springs",
@@ -30885,7 +30851,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/1AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/richland-springs",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 42
     },
     {
       "id": "uil:richmond-foster",
@@ -30899,7 +30865,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/6ABBFB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/richmond-foster",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 42
     },
     {
       "id": "uil:richmond-george-ranch",
@@ -30913,7 +30879,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/6ABBFB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/richmond-george-ranch",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 42
     },
     {
       "id": "uil:richmond-randle",
@@ -30927,7 +30893,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/5AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/richmond-randle",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 42
     },
     {
       "id": "uil:richmond-tomas",
@@ -30941,7 +30907,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/5AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/richmond-tomas",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 42
     },
     {
       "id": "uil:riesel",
@@ -30955,7 +30921,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/2AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/riesel",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 42
     },
     {
       "id": "uil:rio-grande-city",
@@ -30969,7 +30935,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/5AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/rio-grande-city",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 42
     },
     {
       "id": "uil:rio-grande-city-grulla",
@@ -30983,7 +30949,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/4AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/rio-grande-city-grulla",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 42
     },
     {
       "id": "uil:rio-hondo",
@@ -30997,7 +30963,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/3AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/rio-hondo",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 42
     },
     {
       "id": "uil:rio-vista",
@@ -31011,7 +30977,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/3AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/rio-vista",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 42
     },
     {
       "id": "uil:rising-star",
@@ -31025,7 +30991,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/1AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/rising-star",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 42
     },
     {
       "id": "uil:river-oaks-castleberry",
@@ -31039,7 +31005,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/4AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/river-oaks-castleberry",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 42
     },
     {
       "id": "uil:riviera-kaufer",
@@ -31053,7 +31019,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/2AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/riviera-kaufer",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 42
     },
     {
       "id": "uil:robert-lee",
@@ -31067,7 +31033,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/1AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/robert-lee",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 42
     },
     {
       "id": "uil:robinson",
@@ -31081,7 +31047,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/4AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/robinson",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 42
     },
     {
       "id": "uil:robstown",
@@ -31095,7 +31061,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/4AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/robstown",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 42
     },
     {
       "id": "uil:roby",
@@ -31109,7 +31075,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/1AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/roby",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 42
     },
     {
       "id": "uil:rochelle",
@@ -31123,7 +31089,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/1AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/rochelle",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 42
     },
     {
       "id": "uil:rockdale",
@@ -31137,7 +31103,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/3AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/rockdale",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 42
     },
     {
       "id": "uil:rockport-fulton",
@@ -31151,7 +31117,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/4AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/rockport-fulton",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 42
     },
     {
       "id": "uil:rocksprings",

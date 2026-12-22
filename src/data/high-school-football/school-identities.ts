@@ -14,6 +14,27 @@ export type VerifiedFootballSchoolIdentity = {
 // Verify identities classification-first (6A, then 5A through 1A); the original user-supplied seed list
 // must never control profile availability, public order, or enrichment priority.
 export const VERIFIED_FOOTBALL_SCHOOL_IDENTITIES: readonly VerifiedFootballSchoolIdentity[] = [
+  // Batch 042 source-backed identities; established identities are preserved.
+  {"slug": "rice", "mascot": "Bulldogs", "sourceUrl": "https://www.rice-isd.org/live-feed?page_no=2", "sourceLabel": "Official school or district mascot evidence", "verifiedAt": "2026-12-17"},
+  {"slug": "richland-springs", "mascot": "Coyotes", "sourceUrl": "https://www.rscoyotes.net/", "sourceLabel": "Official school or district mascot evidence", "verifiedAt": "2026-12-17"},
+  {"slug": "richmond-foster", "mascot": "Falcons", "sourceUrl": "https://fosterhs.lcisd.org/", "sourceLabel": "Official school or district mascot evidence", "verifiedAt": "2026-12-17"},
+  {"slug": "richmond-george-ranch", "mascot": "Longhorns", "sourceUrl": "https://grhs.lcisd.org/", "sourceLabel": "Official school or district mascot evidence", "verifiedAt": "2026-12-17"},
+  {"slug": "richmond-tomas", "mascot": "Gators", "sourceUrl": "https://tomashs.lcisd.org/", "sourceLabel": "Official school or district mascot evidence", "verifiedAt": "2026-12-17"},
+  {"slug": "riesel", "mascot": "Indians", "sourceUrl": "https://fan.hudl.com/usa/tx/riesel/organization/21410/riesel-high-school/team/38894/boys-varsity-football", "sourceLabel": "Official school or district mascot evidence", "verifiedAt": "2026-12-17"},
+  {"slug": "rio-grande-city", "mascot": "Rattlers", "sourceUrl": "https://www.myrgcgisd.org/live-feed?page_no=3", "sourceLabel": "Official school or district mascot evidence", "verifiedAt": "2026-12-17"},
+  {"slug": "rio-grande-city-grulla", "mascot": "Gators", "sourceUrl": "https://fan.hudl.com/grullagators", "sourceLabel": "Official school or district mascot evidence", "verifiedAt": "2026-12-17"},
+  {"slug": "rio-hondo", "mascot": "Bobcats", "sourceUrl": "https://www.rhisd.net/o/rhhs/live-feed", "sourceLabel": "Official school or district mascot evidence", "verifiedAt": "2026-12-17"},
+  {"slug": "rio-vista", "mascot": "Eagles", "sourceUrl": "https://www.rvisd.net/apps/pages/index.jsp?type=d&uREC_ID=414982", "sourceLabel": "Official school or district mascot evidence", "verifiedAt": "2026-12-17"},
+  {"slug": "rising-star", "mascot": "Wildcats", "sourceUrl": "https://www.risingstarisd.org/", "sourceLabel": "Official school or district mascot evidence", "verifiedAt": "2026-12-17"},
+  {"slug": "river-oaks-castleberry", "mascot": "Lions", "sourceUrl": "https://www.castleberryisd.net/news-and-media/calendar/homecoming", "sourceLabel": "Official school or district mascot evidence", "verifiedAt": "2026-12-17"},
+  {"slug": "riviera-kaufer", "mascot": "Seahawks", "sourceUrl": "https://www.rivieraisd.us/", "sourceLabel": "Official school or district mascot evidence", "verifiedAt": "2026-12-17"},
+  {"slug": "robert-lee", "mascot": "Steers", "sourceUrl": "https://content.myconnectsuite.com/api/documents/5ec50dab5577479abc1d301deaad83f5.pdf", "sourceLabel": "Official school or district mascot evidence", "verifiedAt": "2026-12-17"},
+  {"slug": "robinson", "mascot": "Rockets", "sourceUrl": "https://www.uiltexas.org/football/state-team-mp/robinson-2026-2027-football", "sourceLabel": "Official school or district mascot evidence", "verifiedAt": "2026-12-17"},
+  {"slug": "robstown", "mascot": "Cotton Pickers", "sourceUrl": "https://rhs.robstownisd.org/apps/pages/index.jsp?pREC_ID=666873&type=d&uREC_ID=289827", "sourceLabel": "Official school or district mascot evidence", "verifiedAt": "2026-12-17"},
+  {"slug": "roby", "mascot": "Lions", "sourceUrl": "https://www.robycisd.org/", "sourceLabel": "Official school or district mascot evidence", "verifiedAt": "2026-12-17"},
+  {"slug": "rochelle", "mascot": "Hornets", "sourceUrl": "https://www.rochelleisd.net/live-feed?page_no=18%2F1000", "sourceLabel": "Official school or district mascot evidence", "verifiedAt": "2026-12-17"},
+  {"slug": "rockdale", "mascot": "Tigers", "sourceUrl": "https://hs.rockdaleisd.net/", "sourceLabel": "Official school or district mascot evidence", "verifiedAt": "2026-12-17"},
+  {"slug": "rockport-fulton", "mascot": "Pirates", "sourceUrl": "https://www.rfisd.us/apps/pages/index.jsp?pREC_ID=2188393&type=d&uREC_ID=2189382", "sourceLabel": "Official school or district mascot evidence", "verifiedAt": "2026-12-17"},
   // Prospective Batch041: exact new mascot evidence; preserve live prior identities.
   {"slug": "premont", "mascot": "Cowboys", "sourceUrl": "https://pchs.premontisd.net/", "sourceLabel": "Official school or district mascot evidence", "verifiedAt": "2026-12-17"},
   {"slug": "price-carlisle", "mascot": "Indians", "sourceUrl": "https://www.carlisleisd.org/", "sourceLabel": "Official school or district mascot evidence", "verifiedAt": "2026-12-17"},

@@ -445,7 +445,32 @@
       "www.uisd.net",
       "www.vviewisd.net",
       "yates.houstonisd.org",
-      "zephyrisd.net"
+      "zephyrisd.net",
+      "www.rice-isd.org",
+      "www.richardsoneagleathletics.com",
+      "www.berknerramathletics.com",
+      "www.lhwildcatathletics.com",
+      "www.pearceathletics.org",
+      "www.rscoyotes.net",
+      "fosterhs.lcisd.org",
+      "www.gogrhslonghorns.com",
+      "randlehs.lcisd.org",
+      "tomashs.lcisd.org",
+      "www.rieselisd.org",
+      "rgchs.myrgcgisd.org",
+      "ghs.myrgcgisd.org",
+      "www.riohondoisd.net",
+      "www.rvisd.net",
+      "www.risingstarisd.org",
+      "www.castleberryathletics.com",
+      "www.rivieraisd.us",
+      "www.rlisd.net",
+      "www.risdweb.org",
+      "www.robstownisd.org",
+      "robycisd.org",
+      "www.rochelleisd.net",
+      "hs.rockdaleisd.net",
+      "www.rfisd.us"
     ],
     "sourceCountCap": 1500,
     "perSourceTimeoutMs": 12000,
@@ -3678,6 +3703,181 @@
       "slug": "refugio",
       "url": "https://www.refugioisd.net/documents/athletic-schedules/447138",
       "reviewAfter": "2027-03-20",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "rice",
+      "url": "https://www.rice-isd.org/page/athletics",
+      "reviewAfter": "2027-03-22",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "richardson",
+      "url": "https://www.richardsoneagleathletics.com/sport/football/boys/?tab=schedule",
+      "reviewAfter": "2027-03-22",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "richardson-berkner",
+      "url": "https://www.berknerramathletics.com/sport/football/mens/?tab=schedule",
+      "reviewAfter": "2027-03-22",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "richardson-lake-highlands",
+      "url": "https://www.lhwildcatathletics.com/sport/football/boys/",
+      "reviewAfter": "2027-03-22",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "richardson-pearce",
+      "url": "https://www.pearceathletics.org/football",
+      "reviewAfter": "2027-03-22",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "richland-springs",
+      "url": "https://www.rscoyotes.net/events",
+      "reviewAfter": "2027-03-22",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "richmond-foster",
+      "url": "https://fosterhs.lcisd.org/111999_2",
+      "reviewAfter": "2027-03-22",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "richmond-george-ranch",
+      "url": "https://www.gogrhslonghorns.com/sport/football/boys/?tab=schedule",
+      "reviewAfter": "2027-03-22",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "richmond-randle",
+      "url": "https://randlehs.lcisd.org/33842",
+      "reviewAfter": "2027-03-22",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "richmond-tomas",
+      "url": "https://tomashs.lcisd.org/football",
+      "reviewAfter": "2027-03-22",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "riesel",
+      "url": "https://www.rieselisd.org/athletics/football",
+      "reviewAfter": "2027-03-22",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "rio-grande-city",
+      "url": "https://rgchs.myrgcgisd.org/athletics/",
+      "reviewAfter": "2027-03-22",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "rio-grande-city-grulla",
+      "url": "https://ghs.myrgcgisd.org/athletics",
+      "reviewAfter": "2027-03-22",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "rio-hondo",
+      "url": "https://www.riohondoisd.net/page/athletics",
+      "reviewAfter": "2027-03-22",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "rio-vista",
+      "url": "https://www.rvisd.net/apps/pages/index.jsp?pREC_ID=932272&type=d&uREC_ID=479151",
+      "reviewAfter": "2027-03-22",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "rising-star",
+      "url": "https://www.risingstarisd.org/apps/events/?id=1",
+      "reviewAfter": "2027-03-22",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "river-oaks-castleberry",
+      "url": "https://www.castleberryathletics.com/sport/football/boys/?tab=schedule",
+      "reviewAfter": "2027-03-22",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "riviera-kaufer",
+      "url": "https://www.rivieraisd.us/events",
+      "reviewAfter": "2027-03-22",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "robert-lee",
+      "url": "https://www.rlisd.net/jhhsathletics",
+      "reviewAfter": "2027-03-22",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "robinson",
+      "url": "https://www.risdweb.org/live-feed/",
+      "reviewAfter": "2027-03-22",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "robstown",
+      "url": "https://www.robstownisd.org/apps/events/?id=6",
+      "reviewAfter": "2027-03-22",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "roby",
+      "url": "https://robycisd.org/20871_2",
+      "reviewAfter": "2027-03-22",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "rochelle",
+      "url": "https://www.rochelleisd.net/athletics/",
+      "reviewAfter": "2027-03-22",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "rockdale",
+      "url": "https://hs.rockdaleisd.net/o/hs/events/",
+      "reviewAfter": "2027-03-22",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "rockport-fulton",
+      "url": "https://www.rfisd.us/apps/pages/index.jsp?pREC_ID=2572097&type=d&uREC_ID=2189382",
+      "reviewAfter": "2027-03-22",
       "contentFingerprint": null,
       "lastObservedAt": null
     }

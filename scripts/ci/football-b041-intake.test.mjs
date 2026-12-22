@@ -1,12 +1,16 @@
+import {batch042PreAssignmentView} from './football-b042-intake.mjs';
+import path from 'node:path';
 import {test} from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';import {createHash} from 'node:crypto';
 import {B041_ASSIGNMENT,batch041PreAssignmentView,batch041LiveEvidenceScope,B041_HELD_SLUGS,certifiedBatch041,batch041PendingView,graduateBatch041} from './football-b041-intake.mjs';
 import {certifiedBatch040,batch040PreAssignmentView} from './football-b040-intake.mjs';
 import {certifiedBatch039} from './football-b039-intake.mjs';
 import {getB039HeldFootballStatus,getB039HeldFootballProfile,isB039PathwayRemovedSlug} from '../../src/data/high-school-football/b039-held-football-status.ts';
 import {validateLedger,selectSourceCohort} from '../data/check-football-authority-official-sources.mjs';
-const actualRegistry=JSON.parse(fs.readFileSync('docs/football-authority/REGISTRY.json','utf8'));
+const rawRegistry=JSON.parse(fs.readFileSync('docs/football-authority/REGISTRY.json','utf8'));
+const actualRegistry=batch042PreAssignmentView(rawRegistry);
 const registry=batch041PendingView(actualRegistry);
-const watch=JSON.parse(fs.readFileSync('docs/football-authority/official-source-watch.json','utf8'));
+const allWatch=JSON.parse(fs.readFileSync('docs/football-authority/official-source-watch.json','utf8'));
+const watch=actualRegistry===rawRegistry?allWatch:{...allWatch,sources:allWatch.sources.slice(0,461),nextSourceIndex:allWatch.nextSourceIndex%461};
 const gitBlob=x=>{const s=JSON.stringify(x,null,2)+'\n';return createHash('sha1').update('blob '+Buffer.byteLength(s)+'\0').update(s).digest('hex')};
 test('actual exact pending B041 and immutable B040/B039 projection',()=>{assert.equal(gitBlob(registry),'f2fd995f87fdf8901eb3f9f1adc90770de5b7088');const prior=batch041PreAssignmentView(registry);assert.equal(gitBlob(prior),'08c76c0dc611a81f6b12097afd90cf699794755f');assert.ok(certifiedBatch040(prior));assert.ok(certifiedBatch039(batch040PreAssignmentView(registry)));assert.ok(batch041LiveEvidenceScope(registry));assert.equal(batch041LiveEvidenceScope(prior),false);assert.deepEqual(registry.counts,{uil:1268,other:24,total:1292,VERIFIED:977,IMPLEMENTED:0,NOT_REVIEWED:315});assert.deepEqual(registry.schoolRecords.filter((x,i)=>JSON.stringify(x)!==JSON.stringify(prior.schoolRecords[i])).map(x=>[x.slug,x.status,x.batch]),B041_ASSIGNMENT.slugs.map(x=>[x,'NOT_REVIEWED',41]));});
 for(const [name,mutate] of Object.entries({reordered:x=>x.batch.slugs.reverse(),count:x=>x.counts.VERIFIED++,hold:x=>x.schoolRecords.find(r=>r.slug==='priddy').status='VERIFIED',oldHold:x=>x.schoolRecords.find(r=>r.slug==='pawnee').batch=null,history:x=>x.completedBatches.at(-1).technicalAcceptance.worker='wrong',duplicate:x=>x.schoolRecords[0]=x.schoolRecords.find(r=>r.slug==='priddy'),forged:x=>x.schoolRecords.find(r=>r.slug==='premont').actualProductionVerified=true}))test('reject '+name,()=>{const c=structuredClone(registry);mutate(c);assert.equal(batch041PreAssignmentView(c),c);assert.throws(()=>batch041LiveEvidenceScope(c));});
@@ -15,14 +19,15 @@ test('new 25 exact first-party watches and 19-run bounded cycle, no duplicate sc
 
 // Exercise the actual platform guard statements, not a second copy of their logic.
 test('platform forward intake gate accepts only exact B041 pending and rejects malformed or unsupported later cohorts',()=>{
+ const root=process.cwd();
  const source=fs.readFileSync('scripts/data/validate-high-school-football-platform.mjs','utf8');
  const start=source.indexOf('  if(batch009Certification.batch.number===41&&');
  const end=source.indexOf('  if(batch009Certification.batch.number===33){',start);
  assert.ok(start>=0&&end>start,'actual platform gate block must exist');
- const check=new Function('batch009Certification','batch041LiveEvidenceScope','certifiedBatch040','batch041PreAssignmentView','certifiedBatch041','batch041PendingView','errors',source.slice(start,end));
- const assertPass=record=>{const errors=[];check(record,batch041LiveEvidenceScope,certifiedBatch040,batch041PreAssignmentView,certifiedBatch041,batch041PendingView,errors);assert.deepEqual(errors,[]);};
+ const check=new Function('batch009Certification','batch041LiveEvidenceScope','certifiedBatch040','batch041PreAssignmentView','certifiedBatch041','batch041PendingView','batch042PreAssignmentView','fs','path','root','errors',source.slice(start,end));
+ const assertPass=record=>{const errors=[];check(record,batch041LiveEvidenceScope,certifiedBatch040,batch041PreAssignmentView,certifiedBatch041,batch041PendingView,batch042PreAssignmentView,fs,path,root,errors);assert.deepEqual(errors,[]);};
  const assertFail=record=>{const errors=[];let thrown=false;try{check(record,batch041LiveEvidenceScope,certifiedBatch040,batch041PreAssignmentView,certifiedBatch041,batch041PendingView,errors);}catch{thrown=true;}assert.ok(thrown||errors.length>0,'gate accepted unsupported registry');};
- assertPass(registry);assertPass(batch041PreAssignmentView(registry));
+ assertPass(registry);assertPass(batch041PreAssignmentView(registry));assertPass(actualRegistry);if(rawRegistry!==actualRegistry){assertPass(rawRegistry);assert.equal(validateLedger(allWatch,rawRegistry,'2026-12-22'),486);assert.equal(batch041LiveEvidenceScope(rawRegistry),false);}
  for(const mutate of [r=>r.batch.number=42,r=>r.batch.number=99,r=>r.batch.state='VERIFIED_BATCH_041_COMPLETE',r=>r.counts.VERIFIED++,r=>r.completedBatches.at(-1).technicalAcceptance.worker='wrong',r=>r.schoolRecords.find(x=>x.slug==='priddy').status='VERIFIED',r=>r.schoolRecords.find(x=>x.slug==='pawnee').batch=null]){const record=structuredClone(registry);mutate(record);assertFail(record);}
 });
 

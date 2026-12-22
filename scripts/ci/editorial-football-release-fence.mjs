@@ -1,5 +1,5 @@
 // Evaluates exact GitHub readbacks before the scheduled editorial finisher may
-// merge unrelated copy. This is a bounded coordination fence, not an atomic
+// merge unrelated copy. This is a registry-owned coordination fence, not an atomic
 // cross-workflow lock or a substitute for protected production evidence.
 const active = new Set(['queued', 'pending', 'requested', 'waiting', 'in_progress']);
 const minutes = n => n * 60_000;
@@ -65,9 +65,9 @@ export function editorialRotationFence({batch,sha,mainCommittedAt,deployRuns,chr
   if (exactGraduation) return 'defer: exact current football graduation PR awaits acceptance';
   if (successful.some(r => now - r.updated <= minutes(10))) return 'defer: fresh exact Chrome awaits independent ZIP audit';
   if (deploy.some(r => r.status === 'completed' && r.conclusion === 'success' && now - r.updated <= minutes(8))) return 'defer: awaiting automatic Chrome trigger';
-  if (successful.length) return 'allow: exact Chrome finished and graduation grace expired';
+  if (successful.length) return 'defer: exact Chrome finished but football intake remains assigned';
   // The push-triggered production run can be briefly absent from the list.
   // Bound this visibility grace to the exact main commit, never to wall-clock polling.
   if (now - committed <= minutes(8)) return 'defer: new exact pending main awaits source deployment visibility';
-  return 'allow: no exact active window';
+  return 'defer: football intake remains assigned without protected transition';
 }
