@@ -1,0 +1,45 @@
+{
+  "issue": 8277,
+  "scope": "Additive citation supplement only; no change to archival certification, status, routing, inbound county links or source registry. Campus locations are not stadium or venue evidence.",
+  "sourceCommit": "773afb3fd9f8cf0fc00627f96e2e8eec2daf39de",
+  "archivalPointers": {
+    "docs/football-authority/BATCH003_CAMPUS_LINK_EVIDENCE.md": "8d7061b1c4bd5dc7123c89cdfaa59f5acac504f7",
+    "docs/football-authority/REGISTRY.json": "b071095d3838431b4d111512c5f0deebe6410ccb"
+  },
+  "records": [
+    {
+      "slug": "amherst",
+      "priorCitation": "https://nces.ed.gov/ccd/schooLSearch/school_list.asp?ID=480930000389&SchoolPageNum=14&state=48",
+      "individualCitation": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=480816000188",
+      "campus": {
+        "NCESSCH": "480816000188",
+        "NAME": "AMHERST SCHOOL",
+        "STREET": "100 N MAIN",
+        "CITY": "AMHERST",
+        "ZIP": "79312",
+        "CNTY": "48279",
+        "NMCNTY": "Lamb County",
+        "SCHOOLYEAR": "2024-2025"
+      },
+      "countyRoute": "/county/lamb",
+      "facilityEvidence": "https://services1.arcgis.com/Ua5sjt3LWTPigjyD/ArcGIS/rest/services/Public_School_Locations_Current/FeatureServer/0/query?where=NCESSCH%3D%27480816000188%27&outFields=NCESSCH%2CNAME%2CSTREET%2CCITY%2CZIP%2CCNTY%2CNMCNTY%2CSCHOOLYEAR&f=json"
+    },
+    {
+      "slug": "andrews",
+      "priorCitation": "https://nces.ed.gov/ccd/schooLSearch/school_list.asp?ID=480930000389&SchoolPageNum=16&state=48",
+      "individualCitation": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=480828000194",
+      "campus": {
+        "NCESSCH": "480828000194",
+        "NAME": "ANDREWS H S",
+        "STREET": "1400 NW AVE K",
+        "CITY": "ANDREWS",
+        "ZIP": "79714",
+        "CNTY": "48003",
+        "NMCNTY": "Andrews County",
+        "SCHOOLYEAR": "2024-2025"
+      },
+      "countyRoute": "/county/andrews",
+      "facilityEvidence": "https://services1.arcgis.com/Ua5sjt3LWTPigjyD/ArcGIS/rest/services/Public_School_Locations_Current/FeatureServer/0/query?where=NCESSCH%3D%27480828000194%27&outFields=NCESSCH%2CNAME%2CSTREET%2CCITY%2CZIP%2CCNTY%2CNMCNTY%2CSCHOOLYEAR&f=json"
+    }
+  ]
+}
