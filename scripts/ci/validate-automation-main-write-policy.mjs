@@ -87,14 +87,30 @@ for (const contract of [
   'publish_required_status "$validated_sha"',
   "-f context='Required merge gate'",
   "-f state='success'",
-  '--auto',
+  'check_football_release_reservation()',
+  'defer_if_football_reserved',
+  'git show "$current_main:docs/football-authority/REGISTRY.json" | node scripts/ci/event-refresh-football-fence.mjs',
+  ".auto_merge != null",
+  '--disable-auto',
   '--match-head-commit "$validated_sha"',
-  'Protected auto-merge is waiting for branch policy',
+  'Protected event merge not complete',
   'git merge-base --is-ancestor "$validated_sha" origin/main',
   'gh workflow run deploy-production.yml --ref main --repo "$REPOSITORY"',
 ]) {
   requireText(eventFinisherPath, eventFinisher, contract);
 }
+// A bot PR must remain open rather than automatically merge during football
+// proof ownership. Require an actual final fresh-main read after status publication.
+forbidPattern(eventFinisherPath, eventFinisher, /^\s*--auto(?:\s|$)/m, 'enable deferred auto-merge');
+const finalGuard = eventFinisher.lastIndexOf('defer_if_football_reserved');
+const mergeRequest = eventFinisher.indexOf('if ! gh pr merge "$PR_URL"');
+if (!(eventFinisher.indexOf('publish_required_status "$validated_sha"') < finalGuard && finalGuard < mergeRequest)) {
+  failures.push('Event merge must check current football reservation after the exact status and before the protected merge');
+}
+const eventFencePath = 'scripts/ci/event-refresh-football-fence.mjs';
+const eventFence = read(eventFencePath);
+requireText(eventFencePath, eventFence, 'pendingFootballBatch(registry.batch)');
+requireText(eventFencePath, eventFence, 'JSON.parse(readFileSync(0');
 // Unrelated content releases must not repeatedly invalidate the exact-SHA
 // generated data gate. Only governed catalog drift calls for a new validation.
 requireText(eventFinisherPath, eventFinisher, 'shared_base="$(git merge-base origin/main "origin/$BRANCH")"');
@@ -184,4 +200,4 @@ if (failures.length) {
   process.exit(1);
 }
 
-console.log('Automation main-write policy passed: daily event refreshes are idempotent when only verification timestamps change, use exact-branch prevalidation, remain PR-only, and hand protected completion to a workflow_run finisher that accepts only governed event-catalog diffs, reconciles current main without force-push, reruns canonical validation plus the protected Merge Gate, publishes that exact validated result into the required GitHub Actions status context for GITHUB_TOKEN-created PRs, and enables protected auto-merge only for the exact validated PR head before verifying that head reached main and dispatching the existing protected production workflow; generated image changes remain reviewable PRs with explicit item-level rights review and official validation; Texas Defined AI demand intelligence remains privacy-safe and review-only with no direct-main or auto-merge path.');
+console.log('Automation main-write policy passed: daily event refreshes are idempotent when only verification timestamps change, use exact-branch prevalidation, remain PR-only, and hand protected completion to a workflow_run finisher that accepts only governed event-catalog diffs, reconciles current main without force-push, reruns canonical validation plus the protected Merge Gate, publishes that exact validated result into the required GitHub Actions status context for GITHUB_TOKEN-created PRs, and requests protected synchronous merge only for the exact validated PR head after confirming no pending football reservation before verifying that head reached main and dispatching the existing protected production workflow; generated image changes remain reviewable PRs with explicit item-level rights review and official validation; Texas Defined AI demand intelligence remains privacy-safe and review-only with no direct-main or auto-merge path.');
