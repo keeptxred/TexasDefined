@@ -120,8 +120,22 @@ jobs:
           current=$(git hash-object docs/football-authority/REGISTRY.json)
           [[ "$former" =~ ^[a-f0-9]{40}$ && "$current" =~ ^[a-f0-9]{40}$ ]]
           if [ "$former" = "$current" ]; then
-            echo 'run=false' >> "$GITHUB_OUTPUT"
-            echo 'Pending B045 was already present before this release. Use exact five-field manual recovery if fresh acceptance is required.'
+            if [ "$parent" = aa68eafea7ae431e47950004dfa3d479238dd7d8 ] && [ "$current" = f7fb2ebf535c37210dc50c2d5da384e076821756 ]; then
+              # One exact corrective release for the actual failed B045 native run.
+              # Any unexpected metadata or repeat attempt fails closed before Chrome.
+              dir=$(mktemp -d)
+              gh api "repos/$GITHUB_REPOSITORY/branches/main" > "$dir/main.json"
+              gh api "repos/$GITHUB_REPOSITORY/compare/$parent...$SOURCE_SHA" > "$dir/comparison.json"
+              gh api "repos/$GITHUB_REPOSITORY/actions/runs/51430597728" > "$dir/prior.json"
+              gh api "repos/$GITHUB_REPOSITORY/actions/jobs/158922215729" > "$dir/priorJob.json"
+              gh api "repos/$GITHUB_REPOSITORY/actions/runs/51430597728/artifacts?per_page=100" > "$dir/priorArtifacts.json"
+              gh api "repos/$GITHUB_REPOSITORY/actions/workflows/465922868/runs?head_sha=$SOURCE_SHA&per_page=100" > "$dir/currentRuns.json"
+              node scripts/ci/football-b045-one-time-recovery.mjs "$dir" "$parent" "$former" "$current"
+              echo 'run=true' >> "$GITHUB_OUTPUT"
+            else
+              echo 'run=false' >> "$GITHUB_OUTPUT"
+              echo 'Pending B045 was already present before this release. Use exact five-field manual recovery if fresh acceptance is required.'
+            fi
           else
             echo 'run=true' >> "$GITHUB_OUTPUT"
           fi
