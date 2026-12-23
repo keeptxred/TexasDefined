@@ -1,10 +1,10 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {readFileSync} from 'node:fs';
-import {assignBatch044,batch044PreAssignmentView,batch044LiveEvidenceScope,B044_ROWS} from './football-b044-intake.mjs';
+import {assignBatch044,batch044PreAssignmentView,batch044LiveEvidenceScope,batch044PendingView,B044_ROWS} from './football-b044-intake.mjs';
 import {certifiedBatch043} from './football-b043-intake.mjs';
 import {validateLedger,selectSourceCohort,TAPPS_ALIGNMENT_ID,TAPPS_ALIGNMENT_URL} from '../data/check-football-authority-official-sources.mjs';
-const raw=JSON.parse(readFileSync('docs/football-authority/REGISTRY.json','utf8'));
+const raw=batch044PendingView(JSON.parse(readFileSync('docs/football-authority/REGISTRY.json','utf8')));
 const prior=batch044PreAssignmentView(raw);
 test('exact B044 intake reverses the certified B043 checkpoint without moving count or earlier holds',()=>{
  assert.ok(batch044LiveEvidenceScope(raw));assert.ok(certifiedBatch043(prior));assert.deepEqual(assignBatch044(prior),raw);

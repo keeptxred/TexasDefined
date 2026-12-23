@@ -1,0 +1,322 @@
+{
+  "sl": [
+    "saginaw",
+    "saint-jo",
+    "salado",
+    "san-angelo-central",
+    "san-angelo-grape-creek",
+    "san-angelo-lake-view",
+    "san-angelo-texas-leadership",
+    "san-antonio-alamo-heights",
+    "san-antonio-antonian",
+    "san-antonio-brackenridge",
+    "san-antonio-burbank",
+    "san-antonio-central-catholic",
+    "san-antonio-christian",
+    "san-antonio-churchill",
+    "san-antonio-cole",
+    "san-antonio-e-central",
+    "san-antonio-edison",
+    "san-antonio-harlandale",
+    "san-antonio-highlands",
+    "san-antonio-holy-cross",
+    "san-antonio-houston",
+    "san-antonio-jefferson",
+    "san-antonio-johnson",
+    "san-antonio-kennedy",
+    "san-antonio-lanier"
+  ],
+  "county": {
+    "saginaw": "tarrant",
+    "saint-jo": "montague",
+    "salado": "bell",
+    "san-angelo-central": "tom-green",
+    "san-angelo-grape-creek": "tom-green",
+    "san-angelo-lake-view": "tom-green",
+    "san-angelo-texas-leadership": "tom-green",
+    "san-antonio-alamo-heights": "bexar",
+    "san-antonio-antonian": "bexar",
+    "san-antonio-brackenridge": "bexar",
+    "san-antonio-burbank": "bexar",
+    "san-antonio-central-catholic": "bexar",
+    "san-antonio-christian": "bexar",
+    "san-antonio-churchill": "bexar",
+    "san-antonio-cole": "bexar",
+    "san-antonio-e-central": "bexar",
+    "san-antonio-edison": "bexar",
+    "san-antonio-harlandale": "bexar",
+    "san-antonio-highlands": "bexar",
+    "san-antonio-holy-cross": "bexar",
+    "san-antonio-houston": "bexar",
+    "san-antonio-jefferson": "bexar",
+    "san-antonio-johnson": "bexar",
+    "san-antonio-kennedy": "bexar",
+    "san-antonio-lanier": "bexar"
+  },
+  "ids": {
+    "saginaw": {
+      "slug": "saginaw",
+      "mascot": "Rough Riders",
+      "sourceUrl": "https://shs.emsisd.com/about-us",
+      "sourceLabel": "Saginaw High School",
+      "verifiedAt": "2026-09-19"
+    },
+    "saint-jo": {
+      "slug": "saint-jo",
+      "mascot": "Panthers",
+      "sourceUrl": "https://www.saintjoisd.net/85120_2",
+      "sourceLabel": "Official school or district mascot evidence",
+      "verifiedAt": "2026-12-17"
+    },
+    "salado": {
+      "slug": "salado",
+      "mascot": "Eagles",
+      "sourceUrl": "https://shs.saladoisd.org/departments/athletics/athletic-schedules",
+      "sourceLabel": "Official school or district mascot evidence",
+      "verifiedAt": "2026-12-17"
+    },
+    "san-angelo-central": {
+      "slug": "san-angelo-central",
+      "mascot": "Bobcats",
+      "colors": "Blue and Orange",
+      "sourceUrl": "https://central.saisd.org/connect/news-item/~board/news/post/central-high-school-celebrates-homecoming-with-jungle-themed-spirit-week-parade-and-community-pep-rally",
+      "sourceLabel": "Central High School",
+      "verifiedAt": "2026-09-19"
+    },
+    "san-angelo-grape-creek": {
+      "slug": "san-angelo-grape-creek",
+      "mascot": "Eagles",
+      "sourceUrl": "https://www.grapecreekisd.net/apps/pages/Football",
+      "sourceLabel": "Official school or district mascot evidence",
+      "verifiedAt": "2026-12-17"
+    },
+    "san-angelo-lake-view": {
+      "slug": "san-angelo-lake-view",
+      "mascot": "Chiefs",
+      "sourceUrl": "https://lakeview.saisd.org/",
+      "sourceLabel": "Official school or district mascot evidence",
+      "verifiedAt": "2026-12-17"
+    },
+    "san-angelo-texas-leadership": {
+      "slug": "san-angelo-texas-leadership",
+      "mascot": "Eagles",
+      "sourceUrl": "https://www.tlca-sanangelo.com/campuses/high-school/military-family-support-sanangelohs",
+      "sourceLabel": "Official school or district mascot evidence",
+      "verifiedAt": "2026-12-17"
+    },
+    "san-antonio-alamo-heights": {
+      "slug": "san-antonio-alamo-heights",
+      "mascot": "Mules",
+      "sourceUrl": "https://www.ahisd.net/article/3099340",
+      "sourceLabel": "Official school or district mascot evidence",
+      "verifiedAt": "2026-12-17"
+    },
+    "san-antonio-antonian": {
+      "slug": "san-antonio-antonian",
+      "mascot": "Apaches",
+      "sourceUrl": "https://www.antonian.org/athletics",
+      "sourceLabel": "Official school or district mascot evidence",
+      "verifiedAt": "2026-12-17"
+    },
+    "san-antonio-brackenridge": {
+      "slug": "san-antonio-brackenridge",
+      "mascot": "Eagles",
+      "sourceUrl": "https://schools.saisd.net/article/3109472",
+      "sourceLabel": "Official school or district mascot evidence",
+      "verifiedAt": "2026-12-17"
+    },
+    "san-antonio-burbank": {
+      "slug": "san-antonio-burbank",
+      "mascot": "Bulldogs",
+      "sourceUrl": "https://www.saisd.net/article/2202399",
+      "sourceLabel": "Official school or district mascot evidence",
+      "verifiedAt": "2026-12-17"
+    },
+    "san-antonio-central-catholic": {
+      "slug": "san-antonio-central-catholic",
+      "mascot": "Buttons",
+      "sourceUrl": "https://www.cchs-satx.org/apps/pages/athletics_social_media",
+      "sourceLabel": "Official school or district mascot evidence",
+      "verifiedAt": "2026-12-17"
+    },
+    "san-antonio-christian": {
+      "slug": "san-antonio-christian",
+      "mascot": "Lions",
+      "sourceUrl": "https://www.sachristian.org/athletics/",
+      "sourceLabel": "Official school or district mascot evidence",
+      "verifiedAt": "2026-12-17"
+    },
+    "san-antonio-churchill": {
+      "slug": "san-antonio-churchill",
+      "mascot": "Chargers",
+      "sourceUrl": "https://churchill.neisd.net/Discover-Our-Campus/About-Us/Our-Campus/",
+      "sourceLabel": "Official school or district mascot evidence",
+      "verifiedAt": "2026-12-17"
+    },
+    "san-antonio-cole": {
+      "slug": "san-antonio-cole",
+      "mascot": "Cougars",
+      "sourceUrl": "https://fan.hudl.com/usa/tx/san-antonio/organization/16225/cole-high-school",
+      "sourceLabel": "Official school or district mascot evidence",
+      "verifiedAt": "2026-12-17"
+    },
+    "san-antonio-e-central": {
+      "slug": "san-antonio-e-central",
+      "mascot": "Hornets",
+      "sourceUrl": "https://www.ecisd.net/departments/marketing-communications/district-brand-guide",
+      "sourceLabel": "Official school or district mascot evidence",
+      "verifiedAt": "2026-12-17"
+    },
+    "san-antonio-edison": {
+      "slug": "san-antonio-edison",
+      "mascot": "Golden Bears",
+      "sourceUrl": "https://www.saisd.net/o/edison/article/2770482",
+      "sourceLabel": "Official school or district mascot evidence",
+      "verifiedAt": "2026-12-17"
+    },
+    "san-antonio-harlandale": {
+      "slug": "san-antonio-harlandale",
+      "mascot": "Indians",
+      "sourceUrl": "https://www.harlandale.net/o/hhs/page/about-the-school/",
+      "sourceLabel": "Official school or district mascot evidence",
+      "verifiedAt": "2026-12-17"
+    },
+    "san-antonio-highlands": {
+      "slug": "san-antonio-highlands",
+      "mascot": "Owls",
+      "sourceUrl": "https://schools.saisd.net/upload/page/0026/Highlands%20Owl%20News-2-27-23.pdf#page=1",
+      "sourceLabel": "Official school or district mascot evidence",
+      "verifiedAt": "2026-12-17"
+    },
+    "san-antonio-holy-cross": {
+      "slug": "san-antonio-holy-cross",
+      "mascot": "Knights",
+      "sourceUrl": "https://www.holycross-sa.org/vnews/display.v/ART/594c15be92b3b",
+      "sourceLabel": "Official school or district mascot evidence",
+      "verifiedAt": "2026-12-17"
+    },
+    "san-antonio-houston": {
+      "slug": "san-antonio-houston",
+      "mascot": "Hurricanes",
+      "sourceUrl": "https://www.saisd.net/article/2808046",
+      "sourceLabel": "Official school or district mascot evidence",
+      "verifiedAt": "2026-12-17"
+    },
+    "san-antonio-jefferson": {
+      "slug": "san-antonio-jefferson",
+      "mascot": "Mustangs",
+      "sourceUrl": "https://www.saisd.net/article/3143778",
+      "sourceLabel": "Official school or district mascot evidence",
+      "verifiedAt": "2026-12-17"
+    },
+    "san-antonio-johnson": {
+      "slug": "san-antonio-johnson",
+      "mascot": "Jaguar",
+      "colors": "Columbia Blue, Navy and Silver",
+      "sourceUrl": "https://johnson.neisd.net/Discover-Our-Campus/About-Us/Our-Campus/",
+      "sourceLabel": "Johnson High School",
+      "verifiedAt": "2026-09-19"
+    },
+    "san-antonio-kennedy": {
+      "slug": "san-antonio-kennedy",
+      "mascot": "Rockets",
+      "sourceUrl": "https://www.eisd.net/o/jfk/",
+      "sourceLabel": "Official school or district mascot evidence",
+      "verifiedAt": "2026-12-17"
+    },
+    "san-antonio-lanier": {
+      "slug": "san-antonio-lanier",
+      "mascot": "Voks",
+      "sourceUrl": "https://schools.saisd.net/o/saisd/page/lanier-high-school-graduation-2026",
+      "sourceLabel": "Official school or district mascot evidence",
+      "verifiedAt": "2026-12-17"
+    }
+  },
+  "eligible": [
+    "salado",
+    "san-angelo-central",
+    "san-angelo-grape-creek",
+    "san-angelo-lake-view",
+    "san-angelo-texas-leadership",
+    "san-antonio-alamo-heights",
+    "san-antonio-antonian",
+    "san-antonio-brackenridge",
+    "san-antonio-christian",
+    "san-antonio-churchill",
+    "san-antonio-edison",
+    "san-antonio-highlands",
+    "san-antonio-holy-cross",
+    "san-antonio-jefferson",
+    "san-antonio-johnson",
+    "san-antonio-kennedy",
+    "san-antonio-lanier"
+  ],
+  "staged": [
+    "saginaw",
+    "saint-jo",
+    "san-antonio-burbank",
+    "san-antonio-central-catholic",
+    "san-antonio-cole",
+    "san-antonio-e-central",
+    "san-antonio-harlandale",
+    "san-antonio-houston"
+  ],
+  "manifestBlob": "23b64dbdc2787f597a9a8bf3d0a15354f66081a7",
+  "sourceCommit": "5fa4734b01750298833cafb98873d684ebfbc4c2",
+  "workerVersion": "3f8d2e95-6481-4c67-ae07-1ee9c4ed8526",
+  "ledgerId": 8799600713,
+  "deployRun": 51400965444,
+  "deployAttempt": 1,
+  "evidenceRun": 51404628881,
+  "evidenceAttempt": 1,
+  "chromeJobId": 158832670216,
+  "artifactId": 17691768898,
+  "bytes": 73598180,
+  "sha256": "b38bf25b56debe08809eaa0a79b5f7dbe19c75a50f16d9f8eac7049be260169e",
+  "sourceBlobs": {
+    ".github/workflows/check-football-authority-official-sources.yml": "b9378fb84df0b672896075683bd93b11b1b02f39",
+    ".github/workflows/verify-football-b044-production.yml": "df14e38216078e5a3269b60e4e5ac285bb6501ae",
+    "docs/football-authority/OFFICIAL_SOURCE_ROTATION.md": "7af48d5b47030ce15fbd4ea3e8071c721ad3bd9e",
+    "docs/football-authority/REGISTRY.json": "8fd89d327f9627876cf391b712cd0cf6e3aba95f",
+    "docs/football-authority/official-source-watch.json": "b86fc6e4692072ec90a479e31f7091434f7eecd0",
+    "docs/football-authority/preparation/BATCH044-FIFTH-FIVE-IDENTITY-EVIDENCE.json": "c58c3d620c23b3e26a17819f5fc471e707bea3f0",
+    "docs/football-authority/preparation/BATCH044-FIRST-FIVE-IDENTITY-EVIDENCE.json": "7aac13573141fc3473d06d0ad4da5674e076b145",
+    "docs/football-authority/preparation/BATCH044-FOURTH-FIVE-IDENTITY-EVIDENCE.json": "7b136d4d3a52a1a753d51c3867c9533baf7590f0",
+    "docs/football-authority/preparation/BATCH044-INTEGRATION.md": "1a8a909e41bef74974c8ff21cab954f0377cdf4f",
+    "docs/football-authority/preparation/BATCH044-SECOND-FIVE-IDENTITY-EVIDENCE.json": "1ce9748e0dfdc4ad96d5b51ea7467219f900689c",
+    "docs/football-authority/preparation/BATCH044-THIRD-FIVE-IDENTITY-EVIDENCE.json": "74d70638b69bd84ac602a047d323c12c1df09b03",
+    "scripts/ci/football-b041-intake.test.mjs": "3d2e9e6dcbdc0ec2167d281972e14dda72080bad",
+    "scripts/ci/football-b043-formal-intake.test.mjs": "d3324480a6a81004e6cf4affe529eae05cbbd631",
+    "scripts/ci/football-b043-graduation.test.mjs": "7a5d227f2f2b038757a6f29ddfe461a8d8e75171",
+    "scripts/ci/football-b043-intake.mjs": "662555dc8992ca4ac7459f4fb80dd1a6b2c712d3",
+    "scripts/ci/football-b044-authority-depth.test.mjs": "682c83b35feca365360c7a5a5abae8cae02719b8",
+    "scripts/ci/football-b044-fifth-five-identity.test.mjs": "8428b450ba074685450309c76f381e828f8fe3a1",
+    "scripts/ci/football-b044-first-five-identity.test.mjs": "c300dd7d2d5cf8b59ed93a1e8805f2a97de1b41f",
+    "scripts/ci/football-b044-formal-intake.test.mjs": "5e40adb6a7ae2554b655114846c1390fb6e9bf6d",
+    "scripts/ci/football-b044-fourth-five-identity.test.mjs": "8df47ff89ceb2f6aef923a142f0b9bb4b21f3b1f",
+    "scripts/ci/football-b044-intake.mjs": "d0abc72129efc161f9c3100a56e4aee7c938c53e",
+    "scripts/ci/football-b044-runtime.test.mjs": "c9272f1726733f41bc05189788eb0fc605556fe8",
+    "scripts/ci/football-b044-second-five-identity.test.mjs": "c661bb43fc2f1a40d3088a9e926f1730257cacd7",
+    "scripts/ci/football-b044-third-five-identity.test.mjs": "e39d316033198265dbdfcc82d7d83950e5d71061",
+    "scripts/ci/football-b044-title-control.mjs": "434785f6ba216f1353abc6ec76c56f6a995a2a01",
+    "scripts/ci/verify-football-b011-fifth-five-source.test.mjs": "1968fed48e52a2a9e13b1416a91b1a1dab3602a3",
+    "scripts/ci/verify-football-b044-production.mjs": "ac28d4c2308e9818c1d3621174ee66ec020be24f",
+    "scripts/data/check-football-authority-official-sources.mjs": "2ae2bd1ac42a5e6ecc3960dd9805cce93016bf80",
+    "scripts/data/check-football-authority-official-sources.test.mjs": "d4b818f3fe1e4bc2f01f84e3e32846095394c2df",
+    "scripts/data/validate-high-school-football-platform.mjs": "c02ec9b3a48e5d3ab7256fef1168a1d7d1d520f8",
+    "src/data/high-school-football/batch044-authority-fifth-five.ts": "dfec31aecade632bb6db9684ee9fcda303993b38",
+    "src/data/high-school-football/batch044-authority-first-five.ts": "feb51460afc595036b2bbba4c622e1a40dfa3a7a",
+    "src/data/high-school-football/batch044-authority-fourth-five.ts": "435ad1618c92020e89fd0aee888f9c825cc03227",
+    "src/data/high-school-football/batch044-authority-second-five.ts": "4c2105ae0c400abb6839e1b1bb93aafbcd63ca3c",
+    "src/data/high-school-football/batch044-authority-third-five.ts": "ca85d89b8b917e10126c7ed663fe5a3a488ef16f",
+    "src/data/high-school-football/batch044-campus-identity-candidates.ts": "11ef02af8b0dea1fb3d1e9b23bf3261ad5526680",
+    "src/data/high-school-football/batch044-county-edges.ts": "7389e8ed4579842c0f8bb9b2e905c4d668627fab",
+    "src/data/high-school-football/batch044-prepared-evidence.ts": "7f6ea26f922aad07a9aa955138aca1ecc300f86b",
+    "src/data/high-school-football/football-program-profile.server.ts": "fb8c50b92444b775223721718ce66ad28b608460",
+    "src/data/high-school-football/google-index-eligibility.generated.json": "23b64dbdc2787f597a9a8bf3d0a15354f66081a7",
+    "src/data/high-school-football/program-editorial-b044.ts": "f622cea2d44672d9bc85e746414f98e475d02a93",
+    "src/data/high-school-football/school-identities.ts": "2ee4bae1041aff66f1bd3ab618035f4b405ddf77",
+    "src/routes/$kind.$slug.lazy.tsx": "28a4838af8931f3da0a787d5a2952299dad257ce",
+    "src/routes/texas-high-school-football-teams_.$slug.lazy.tsx": "eb14e4313d98d354738a464dad41062ced51778e"
+  }
+}
