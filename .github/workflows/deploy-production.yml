@@ -1392,6 +1392,7 @@ jobs:
         if: ${{ always() && steps.live_christmas_12_calendar.outcome == 'success' && steps.district5_browser_deps.outcome == 'success' && steps.change_scope.outputs.events == 'true' }}
         env:
           PRODUCTION_ORIGIN: https://texasdefined.com
+          EXPECTED_EVENT_WORKER_VERSION: ${{ steps.deployed_worker_version.outputs.version_id }}
         run: node scripts/ci/verify-events-mobile-browser.mjs
 
       - name: Preserve bounded event browser verification screenshots
