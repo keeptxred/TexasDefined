@@ -12,6 +12,7 @@ import type { Destination } from "./types";
 const PRESS = "https://tpwd.texas.gov/newsmedia/releases/?req=20261118a";
 const PARK = "https://tpwd.texas.gov/state-parks/albert-bessie-kronkosky";
 const ALERT = "https://tpwd.texas.gov/state-parks/albert-bessie-kronkosky/park-alert";
+const FIELD_REPORT = "https://tpwd.texas.gov/newsmedia/releases/?req=20261213a";
 const RANGER = "https://tpwd.texas.gov/state-parks/albert-bessie-kronkosky/ranger-notes";
 const INTERVIEW = "https://www.tpr.org/arts-culture/2026-11-17/a-nearly-4-000-acre-park-in-the-hill-country-is-almost-ready-to-greet-visitors";
 const HISTORY = "https://tpwd.texas.gov/state-parks/albert-bessie-kronkosky/history";
@@ -24,6 +25,8 @@ const OVERNIGHT_START = Date.parse("2026-12-15T06:00:00Z");
 export function applyKronkoskyOpeningAuthority(destination: Destination, now = Date.now()): Destination {
   if (destination.slug !== "albert-bessie-kronkosky-state-natural-area") return destination;
   // A scheduled opening is not a guarantee of an open gate; always consult the park alert.
+  const parkAlertDated = now >= Date.parse("2026-11-30T06:00:00Z");
+  const fieldReportPublished = now >= Date.parse("2026-12-13T06:00:00Z");
   const beforeDayUse = now < DAY_USE_START;
   const beforeCamping = now < OVERNIGHT_START;
   const openingStatus = beforeDayUse
@@ -76,6 +79,8 @@ export function applyKronkoskyOpeningAuthority(destination: Destination, now = D
         : beforeCamping
           ? "TPWD's announced December 1, 2026 day-use date has arrived, but overnight stays are not scheduled until December 15. The opening schedule does not guarantee an available day pass or override temporary closures. Check today's park alert and live reservation calendar."
           : "TPWD's announced December 1 day-use and December 15 overnight dates have now passed. These are historical agency announcements, not a guarantee that any gate, trail or campsite is currently available. Check the live TPWD alert and reservation inventory before traveling.",
+      ...(parkAlertDated ? ["In an alert dated November 30, 2026, TPWD reported that the southern part of Pipe Creek Loop was closed for construction. Check the current TPWD park alert for changes before planning that route."] : []),
+      ...(fieldReportPublished ? ["TPWD's December 13, 2026 statement documented a visitor and staff response at the natural area on December 12. This confirms activity at the site on that date, but does not establish the first overnight stay, current campsite inventory or access on any future date."] : []),
       "Plan the first visit around the kind of day you want. TPWD describes 26 miles of trails across different widths, surfaces and difficulty levels, not a uniformly easy 26-mile walk. A shorter outing can put the Nature Center and an appropriately chosen trail first; a longer visit might combine a steeper route with wildlife observation. Neither the TPWD release nor the currently accessible public map provides a verified name-and-mileage list for every trail. In a November 17 interview, the park superintendent described graded, smoother front-country paths suitable for many walkers and strollers alongside more demanding routes. Confirm a particular signed trail's name, exact length, surface, grade and condition with park staff rather than trusting a fabricated route table.",
       "The address is 7754 State Highway 46, Pipe Creek, Texas 78063, west of Boerne. TPWD's headquarters coordinates are 29.74032304, -98.83809256. Use that entrance for navigation: the property is extensive, and an interior pin is not interchangeable with the public gate. Coming from Boerne, follow Highway 46 west past Interstate 10 for about seven miles. Check the latest TPWD park alert and confirm current access before traveling, especially around opening week.",
       "Admission is listed at $6 per day for each visitor aged 13 or older, while children 12 and under enter free. The announced public-use hours are 7 a.m. to 10 p.m. daily; the park's reservation listing separately gives regular office hours of about 8:30 a.m. to 4:30 p.m. These are different things. A late-day arrival should not assume the office will be staffed, and people with an overnight booking should check their exact check-in instructions.",
@@ -148,6 +153,7 @@ export function applyKronkoskyOpeningAuthority(destination: Destination, now = D
         { label: "Texas State Parks reservations", url: BOOKING, scope: "Site types, overnight policies, hours, weather closures and site-by-site amenities; check calendar for actual bookability." },
         { label: "TPWD history of the natural area", url: HISTORY, scope: "Archaeology, ranching land use, the Kronkosky family and the 2011 state donation." },
         { label: "Current TPWD park alert", url: ALERT, scope: "Changes to access, opening dates and operational restrictions; check immediately before a visit." },
+        ...(fieldReportPublished ? [{ label: "TPWD field report, Dec. 13, 2026", url: FIELD_REPORT, scope: "Agency account confirms activity at the natural area December 12; it does not establish overnight availability." }] : []),
         { label: "TPWD ranger notes and facility photography", url: RANGER, scope: "Official facilities and park progress photographs; view at source, without reusing rights-restricted media." },
         { label: "TPR superintendent interview, Nov. 17, 2026", url: INTERVIEW, scope: "Original on-record descriptions of the four overnight choices, four-mile Red Bluff access and easier front-country trails." }
       ]
