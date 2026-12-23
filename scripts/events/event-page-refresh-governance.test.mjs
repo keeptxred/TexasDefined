@@ -582,6 +582,8 @@ test('Armed Forces Bowl December 2026 reader update retains exact edition and op
   assert.match(row, /11–2 and Air Force at 9–3/);
   assert.match(row, /Air Force is the home team on the east sideline; UTSA is on the west/);
   assert.match(row, /gate guidance is 2:30–3 p\.m\., while the stadium FAQ specifies 3 p\.m\.; these are not guaranteed gate-access times/);
+  const visiblePlanning = row.slice(row.indexOf("planningNotes: ["), row.indexOf("officialUrl:"));
+  assert.match(visiblePlanning, /Kickoff is scheduled for 4:30 p\.m\. Central on December 23, 2026, with ESPN coverage\./);
   assert.match(row, /dedicated fan-fest timeline lists parking opening at 12:30 p\.m\. Central and the Tailgate Outpost running 1–4 p\.m\. in Lot 6 east of the stadium/);
   assert.match(row, /relative parking and fan-fest times imply different openings/);
   assert.match(row, /official game-day parking map and confirm your specific lot and gate time/);
@@ -595,4 +597,22 @@ test('Armed Forces Bowl December 2026 reader update retains exact edition and op
   assert.ok(sourceStart >= 0);
   const sources = authority.slice(sourceStart, authority.indexOf('\n  ],', sourceStart));
   for (const url of ['/new-and-media/utsa-and-air-force-to-meet-in-24th-annual-lockheed-martin-armed-forces-bowl','/faqs','/amon-g-carter-stadium/faqs','/ticket-options','/tailgate-outpost','/game-day-parking']) assert.ok(sources.includes('https://www.armedforcesbowl.com'+url));
+});
+
+
+test('Moody holiday search titles remain intact without changing visitor-facing event names', () => {
+  const cases = [
+    ['src/data/major-event-expanded-authority-tranche57.server.ts','moody-gardens-ice-land','Moody Gardens ICE LAND: Caribbean Christmas 2026–27','Moody Gardens ICE LAND 2026–27: Visitor Guide'],
+    ['src/data/major-event-expanded-authority-tranche59.server.ts','moody-gardens-holiday-in-the-gardens','Moody Gardens Holiday in the Gardens 2026–27','Moody Gardens Holiday in the Gardens 2026–27'],
+  ];
+  for (const [file,slug,name,title] of cases) {
+    const src = fs.readFileSync(path.join(process.cwd(), file), 'utf8');
+    const start = src.indexOf('slug: "'+slug+'"');
+    assert.ok(start >= 0);
+    const row = src.slice(start, src.indexOf('\n  },', start));
+    assert.ok(row.includes('name: "'+name+'"') || row.includes('"name": "'+name+'"'));
+    assert.ok(row.includes('seoTitle: "'+title+'"') || row.includes('"seoTitle": "'+title+'"'));
+    assert.ok((title+' | Texas Defined').length <= 68);
+    assert.doesNotMatch(title, /[:,&]$/);
+  }
 });

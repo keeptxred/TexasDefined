@@ -399,6 +399,7 @@ const records: ChristmasAuthorityRecord[] = [
   {
     slug: "moody-gardens-ice-land",
     name: "Moody Gardens ICE LAND: Caribbean Christmas 2026–27",
+    seoTitle: "Moody Gardens ICE LAND 2026–27: Visitor Guide",
     city: "Galveston",
     countySlug: "galveston",
     countyName: "Galveston County",
