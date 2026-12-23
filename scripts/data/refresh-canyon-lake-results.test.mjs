@@ -8,6 +8,8 @@ const current=readEditorial(source);
 // Keep the historical area-round test fixture isolated from later scheduled games.
 const original=structuredClone(current);
 original.season.games=original.season.games.filter(g=>g.date<='2026-11-20');
+// Historical area-round update contract used the then-current next-game FAQ.
+original.faq[2]={"question":"When and where is Canyon Lake's next playoff game?","answer":"Comal Davenport is listed for Friday, November 27, 2026 at 3 p.m. Central at Warrior Coliseum in San Antonio, following Canyon Lake's 33–26 area-round win over Port Lavaca Calhoun. Houston Chronicle and both team schedules corroborate the date and kickoff; verify date, kickoff, venue and tickets with school athletics. The November 20 La Grange host notice is archived, not a current ticket offer."};
 const pending=structuredClone(original);
 delete pending.season.games.at(-1).result;
 pending.season.record='8–2 overall · 6–1 district (through Nov. 13; includes one playoff win)';
@@ -98,10 +100,12 @@ test('timezone-based review date is Texas-local rather than UTC rollover',()=>{
 });
 
 
-test('regional semifinal remains a future fixture through game day and becomes due next day',()=>{
-  const fixture=current.season.games.find(g=>g.date==='2026-11-27');
-  assert.deepEqual(fixture,{date:'2026-11-27',opponent:'Comal Davenport',site:'Neutral',kickoff:'3:00 PM'});
-  const empty={season:'2026',teamSlug:'comal-canyon-lake',games:[]};
-  for(const today of ['2026-11-24','2026-11-27'])assert.deepEqual(reconcile({editorial:current,primary:empty,secondary:empty,primaryHost,secondaryHost,today}).missing,[]);
-  assert.deepEqual(reconcile({editorial:current,primary:empty,secondary:empty,primaryHost,secondaryHost,today:'2026-11-28'}).missing,['2026-11-27 / Comal Davenport: two independent finals missing']);
+test('confirmed regional final is locked; independent review cannot reopen an already resolved date',()=>{
+ const fixture=current.season.games.find(g=>g.date==='2026-11-27');
+ assert.deepEqual(fixture,{date:'2026-11-27',opponent:'Comal Davenport',site:'Neutral',kickoff:'3:00 PM',result:'L 21–58'});
+ const empty={season:'2026',teamSlug:'comal-canyon-lake',games:[]};
+ const prior=structuredClone(current);delete prior.season.games.at(-1).result;
+ for(const today of ['2026-11-24','2026-11-27'])assert.deepEqual(reconcile({editorial:prior,primary:empty,secondary:empty,primaryHost,secondaryHost,today}).missing,[]);
+ assert.deepEqual(reconcile({editorial:prior,primary:empty,secondary:empty,primaryHost,secondaryHost,today:'2026-11-28'}).missing,['2026-11-27 / Comal Davenport: two independent finals missing']);
+ assert.deepEqual(reconcile({editorial:current,primary:empty,secondary:empty,primaryHost,secondaryHost,today:'2026-12-20'}).missing,[]);
 });

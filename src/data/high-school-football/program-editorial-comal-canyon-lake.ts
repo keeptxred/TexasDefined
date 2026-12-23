@@ -1,19 +1,19 @@
 import type { FootballProgramEditorial } from './program-editorial';
 
-/** Individually researched Canyon Lake Hawks snapshot, results reviewed Nov. 21; playoff fixture reviewed Nov. 24, 2026.
+/** Individually researched Canyon Lake Hawks snapshot, completed 2026 results reviewed Dec. 20.
  * Scores are source-attributed factual results, not a licensed or live feed.
  * All photo/logo rights remain ungranted; use the original school-colored artwork.
- * Next-round site and kickoff require school confirmation. */
+ * Historic event ticket notices are not current ticket offers. */
 const CANYON_LAKE: FootballProgramEditorial = {
   "slug": "comal-canyon-lake",
-  "intro": "Canyon Lake's Hawks are 9–2 overall and 6–1 in District 13 after a 33–26 area-round win over Port Lavaca Calhoun on November 20, 2026, an independently corroborated final. The regional semifinal against Comal Davenport is listed for Friday, November 27 at 3 p.m. Central at Warrior Coliseum in San Antonio. The November 23 Houston Chronicle playoff schedule and both teams' schedules agree; confirm tickets and any changes with school athletics before traveling.",
+  "intro": "Canyon Lake finished 2026 at 9–3 overall and 6–1 in District 13. After the Hawks beat Port Lavaca Calhoun 33–26 in the area round, Comal Davenport won their November 27 regional semifinal 58–21 at Pieper's Warrior Coliseum in San Antonio. The UIL-linked playoff bracket and the San Antonio Express-News game report independently agree on the final; this was a playoff loss, not another district result.",
   "theme": {
     "accentHex": "#246A46",
     "label": "Green-and-gold-inspired original TexasDefined design based on Canyon Lake High's published school colors; not an official Hawks emblem or licensed team photo."
   },
   "seo": {
     "title": "Canyon Lake Hawks Football 2026 | Scores, Playoffs & District 13",
-    "description": "Canyon Lake Hawks football 2026: 9–2 record, 33–26 Calhoun win, November 27 Davenport playoff rematch at 3 p.m., District 13 and official school sources."
+    "description": "Canyon Lake Hawks football 2026: 9–3 final record, 21–58 regional-semifinal loss to Davenport, District 13 results, school history and official sources."
   },
   "coach": {
     "name": "Sam Parker",
@@ -37,12 +37,12 @@ const CANYON_LAKE: FootballProgramEditorial = {
     "ticketUrl": "https://clhs.comalisd.org/apps/pages/index.jsp?pREC_ID=2607625&type=d&uREC_ID=1195906"
   },
   "season": {
-    "record": "9–2 overall · 6–1 district (through Nov. 20; includes two playoff wins)",
-    "recordLabel": "2026 completed varsity results through November 20, 2026 · checked Nov. 21",
-    "verifiedAt": "2026-11-21",
+    "record": "9–3 overall · 6–1 district (2026 season complete; three playoff games)",
+    "recordLabel": "2026 completed varsity results through November 27, 2026 · checked Dec. 20",
+    "verifiedAt": "2026-12-20",
     "sourceUrl": "https://www.maxpreps.com/tx/fischer/canyon-lake-hawks/football/schedule/",
-    "sourceLabel": "MaxPreps 2026 varsity game log through November 20; the Port Lavaca Calhoun 33–26 final was independently corroborated by San Antonio Express-News and Dave Campbell's Texas Football. Public reporting reviewed November 21, not a live or licensed feed.",
-    "latestResultSourceUrl": "https://www.expressnews.com/sports/high-school/article/football-playoff-scores-area-round-san-antonio-22541077.php",
+    "sourceLabel": "MaxPreps 2026 varsity game log; the Port Lavaca Calhoun 33–26 final was corroborated by San Antonio Express-News and Dave Campbell's Texas Football. The November 27 Davenport 58–21 final is confirmed in the UIL-linked playoff bracket and independent San Antonio Express-News on-site report. Public sources reviewed December 20, not a live or licensed feed.",
+    "latestResultSourceUrl": "https://www.expressnews.com/sports/high-school/article/football-playoffs-davenport-canyon-lake-score-22552744.php",
     "games": [
       {
         "date": "2026-09-04",
@@ -122,33 +122,34 @@ const CANYON_LAKE: FootballProgramEditorial = {
         "date": "2026-11-27",
         "opponent": "Comal Davenport",
         "site": "Neutral",
-        "kickoff": "3:00 PM"
+        "kickoff": "3:00 PM",
+        "result": "L 21–58"
       }
     ]
   },
   "venue": {
     "name": "Hawk Stadium",
-    "note": "Canyon Lake High's official October 23 home event identifies Hawk Stadium in Fischer. The November 20 neutral-site area playoff was played at a different location. The host La Grange High School's November 17 announcement specifically confirms Canyon Lake versus Calhoun, Friday November 20 at 7 p.m. at Leopard Stadium, 805 S. Vail St., La Grange, TX 78945. La Grange ISD requires online-only tickets and clear bags for this matchup. The host announcement is archived context, not a ticket offer for the next round. Recheck the next game's host for parking and accessibility. The November 27 regional semifinal is listed at Warrior Coliseum in San Antonio, not Leopard Stadium; the earlier La Grange ticket rules do not establish the new event's rules.",
+    "note": "Canyon Lake High's official October 23 home event identifies Hawk Stadium in Fischer. The November 20 neutral-site area playoff was played at a different location. The host La Grange High School's November 17 announcement specifically confirms Canyon Lake versus Calhoun, Friday November 20 at 7 p.m. at Leopard Stadium, 805 S. Vail St., La Grange, TX 78945. La Grange ISD requires online-only tickets and clear bags for this matchup. The host announcement is archived context, not a ticket offer for the next round. The November 27 regional semifinal was played at Pieper's Warrior Coliseum in San Antonio, according to the contemporaneous game report. Neither past venue's event-specific ticket rules establish future access, parking or accessibility.",
     "sourceUrl": "https://clhs.comalisd.org/apps/events/2026/10/23/59963650/?id=0",
-    "sourceLabel": "Canyon Lake High October 23 game calendar (Hawk Stadium); separate Nov. 20 playoff site from regional pairings",
-    "verifiedAt": "2026-11-21"
+    "sourceLabel": "Canyon Lake High October 23 game calendar (Hawk Stadium); Nov. 20 host announcement and Nov. 27 on-site game report identify separate neutral sites",
+    "verifiedAt": "2026-12-20"
   },
   "development": {
     "title": "2026 Canyon Lake: high-scoring District 13 run and playoff path",
-    "body": "After a 1–2 start, Canyon Lake closed the regular season with six straight district victories over Taylor, Austin Travis, Austin Northeast, Fredericksburg, Kerrville Tivy and Austin LBJ. Close wins over Tivy (53–50) and LBJ (50–40) illustrate that the offense's late-season surge often came with high scores allowed. The Pleasanton and Calhoun playoff wins extended the winning streak to eight. The 33–26 area-round result sets up a rematch with Davenport, the Hawks' only district loss. The September 11 Creek View final is reported as 54–18 by MaxPreps and 55–18 by one regional capsule; this page consistently uses the dated MaxPreps game log rather than blending conflicting providers.",
+    "body": "After a 1–2 start, Canyon Lake closed the regular season with six straight district victories over Taylor, Austin Travis, Austin Northeast, Fredericksburg, Kerrville Tivy and Austin LBJ. Close wins over Tivy (53–50) and LBJ (50–40) illustrate that the offense's late-season surge often came with high scores allowed. The Pleasanton and Calhoun playoff wins extended the winning streak to eight. The November 27 playoff rematch ended that streak in a 21–58 loss to Davenport, the same opponent that handed Canyon Lake its only district loss. Neither playoff meeting changes the regular-season district record. The September 11 Creek View final is reported as 54–18 by MaxPreps and 55–18 by one regional capsule; this page consistently uses the dated MaxPreps game log rather than blending conflicting providers.",
     "sourceUrl": "https://txhsfb.net/?p=29640",
-    "sourceLabel": "Texas High School Football area-round 4A Division I preview, Nov. 16, cross-checked with MaxPreps schedule",
-    "verifiedAt": "2026-11-21"
+    "sourceLabel": "Texas High School Football area-round 4A Division I preview, Nov. 16, MaxPreps schedule and San Antonio Express-News regional-semifinal game report",
+    "verifiedAt": "2026-12-20"
   },
   "overview": [
     "The Hawks represent Canyon Lake High School in Fischer, Comal County, not New Braunfels Canyon High's 6A Cougars. UIL's 2026–28 alignment assigns Comal Canyon Lake to 4A Division I District 13 with Austin Johnson (LBJ), Austin Northeast, Austin Travis, Comal Davenport, Fredericksburg, Kerrville Tivy and Taylor.",
-    "Canyon Lake finished the reported regular season 7–2 and 6–1 in District 13. San Antonio Express-News reporting on November 9 identifies the Hawks as 2026 district champions for the first time since 2022, while also calling Kerrville Tivy a share-holder of that championship; a published district results table lists both schools at 6–1. Thus the Hawks share the best district record, but an outright first-place tiebreak or playoff seed should not be inferred from wins alone. Canyon Lake's only district loss came against Davenport (56–41 on September 24). The November 13 bi-district win over Pleasanton, 49–28, brought the overall record to 8–2. The November 20 area-round victory over Calhoun, 33–26, raised the overall record to 9–2 without changing the district record.",
+    "Canyon Lake finished the reported regular season 7–2 and 6–1 in District 13. San Antonio Express-News reporting on November 9 identifies the Hawks as 2026 district champions for the first time since 2022, while also calling Kerrville Tivy a share-holder of that championship; a published district results table lists both schools at 6–1. Thus the Hawks share the best district record, but an outright first-place tiebreak or playoff seed should not be inferred from wins alone. Canyon Lake's only district loss came against Davenport (56–41 on September 24). The November 13 bi-district win over Pleasanton, 49–28, brought the overall record to 8–2. The November 20 area-round victory over Calhoun, 33–26, raised the overall record to 9–2 without changing the district record. The November 27 regional-semifinal loss to Davenport, 21–58, closed the reported season at 9–3 overall; the district mark remains 6–1.",
     "Three high-scoring wins from October 23 through November 6—50–32 over Fredericksburg, 53–50 over Tivy and 50–40 over Austin LBJ—added up to 153 Canyon Lake points and 122 allowed. That spread is more informative about the team's offensive strength and defensive exposure than an unsupported ranking.",
     "Comal ISD appointed Sam Parker head football coach in January 2024. The school's athletics directory uses his formal name Lawrence Parker in its athletic-director role. Dave Campbell's Texas Football recorded an improvement from 2–8 in 2023 to 8–4 in Parker's first 2024 season.",
-    "Across eleven reported 2026 finals through the area round, Canyon Lake totaled 546 points for and 333 against (+213), averaging 49.6 scored and 30.3 allowed per game. These calculations use the cited MaxPreps ledger, including the 33–26 final corroborated by the San Antonio Express-News. The Hawks' eight-game winning streak is now followed by a regional-semifinal rematch with Davenport.",
+    "Across twelve reported 2026 finals, Canyon Lake totaled 567 points for and 391 against (+176), averaging 47.3 scored and 32.6 allowed per game. These calculations use the cited game log, with the November 20 and November 27 playoff finals corroborated by contemporaneous reporting. The Hawks won eight consecutive games before their regional-semifinal loss.",
     "The MaxPreps recap published November 19 for the November 13 Pleasanton game credits Jace Wheeler with 266 passing yards, four passing touchdowns and 79 rushing yards, and Isaac Torres with 191 rushing yards and two touchdowns. These are reported single-game statistics from an automated recap using submitted data, not independently verified season totals.",
     "Canyon Lake High opened August 6, 2007, initially serving freshmen and sophomores. The school publishes green and gold as its colors. TexasDefined's football-field artwork uses those colors without copying school marks or suggesting affiliation.",
-    "The November 27 neutral-site rematch with Davenport is listed at 3 p.m. Central at Warrior Coliseum, San Antonio. The teams' September 24 district meeting ended 56–41 in Davenport's favor. A regional semifinal result will not enter the record until independently confirmed after the game."
+    "The November 27 neutral-site rematch at Pieper's Warrior Coliseum ended 58–21 in Davenport's favor. The September 24 district meeting ended 56–41 in Davenport's favor; the two scores represent distinct games, not a revised result. The second meeting was a playoff game, and Canyon Lake did not advance."
   ],
   "milestones": [
     {
@@ -208,25 +209,25 @@ const CANYON_LAKE: FootballProgramEditorial = {
       "sourceLabel": "San Antonio Express-News November 20 area-round scoreboard; independently cross-checked with MaxPreps game report"
     },
     {
-      "date": "November 27, 2026 (scheduled)",
-      "title": "Regional semifinal: Davenport rematch",
-      "body": "Houston Chronicle's November 23 statewide pairings list Canyon Lake (9–2) versus Davenport (9–3) on Friday, November 27 at 3 p.m. at Warrior Coliseum in San Antonio. Both MaxPreps team schedules agree with the date and kickoff. The November 24 review did not establish an event-specific school ticket link or gate policy. Confirm those details with Comal ISD before travel; this is a scheduled fixture, not a final.",
-      "sourceUrl": "https://www.houstonchronicle.com/sports/high-school/football/article/uil-texas-high-school-football-playoffs-schedule-22545644.php",
-      "sourceLabel": "Houston Chronicle November 23 regional semifinal pairings; both team schedules and UIL-listed broadcast corroborate"
+      "date": "November 27, 2026",
+      "title": "Regional semifinal: Davenport 58, Canyon Lake 21",
+      "body": "The UIL-linked Class 4A Division I bracket lists Canyon Lake 21 and Davenport 58 in the regional round. The San Antonio Express-News reported the November 27 final from Pieper's Warrior Coliseum and interviewed Davenport's coach. The loss ended the Hawks' 2026 playoff run and did not change their district record.",
+      "sourceUrl": "https://www.uiltexas.org/football/playoff-brackets/4AD1",
+      "sourceLabel": "UIL official 4A Division I bracket gateway (MaxPreps result data); independent San Antonio Express-News game report"
     }
   ],
   "faq": [
     {
       "question": "What is Canyon Lake's 2026 football record?",
-      "answer": "Through November 20, reviewed November 21, the Hawks are 9–2 overall and 6–1 in District 13, including two playoff wins. These are dated, source-attributed final results, not live scores."
+      "answer": "Canyon Lake finished 2026 at 9–3 overall and 6–1 in District 13, including two playoff wins and one playoff loss. The result ledger was checked December 20 and is not a live score feed."
     },
     {
       "question": "Who is the Canyon Lake Hawks head football coach?",
       "answer": "Sam Parker. Comal ISD appointed him in January 2024, and current 2026 football coverage continues to list him as head coach. The campus athletics staff entry displays his formal name Lawrence Parker."
     },
     {
-      "question": "When and where is Canyon Lake's next playoff game?",
-      "answer": "Comal Davenport is listed for Friday, November 27, 2026 at 3 p.m. Central at Warrior Coliseum in San Antonio, following Canyon Lake's 33–26 area-round win over Port Lavaca Calhoun. Houston Chronicle and both team schedules corroborate the date and kickoff; verify date, kickoff, venue and tickets with school athletics. The November 20 La Grange host notice is archived, not a current ticket offer."
+      "question": "How did Canyon Lake's 2026 playoff run end?",
+      "answer": "After beating Pleasanton 49–28 and Port Lavaca Calhoun 33–26, the Hawks lost 21–58 to Comal Davenport on November 27, 2026 at Pieper's Warrior Coliseum in San Antonio. The UIL-linked bracket and San Antonio Express-News on-site report agree; no further Canyon Lake playoff fixture followed."
     },
     {
       "question": "What happened in Canyon Lake's first playoff game?",
@@ -238,7 +239,7 @@ const CANYON_LAKE: FootballProgramEditorial = {
     },
     {
       "question": "Does Canyon Lake play at Hawk Stadium?",
-      "answer": "Canyon Lake High's October 23, 2026 event calendar listed Hawk Stadium for that home football game. Playoff games may use neutral sites; the November 20 matchup was played in La Grange. Verify venue and entrances for each fixture."
+      "answer": "Canyon Lake High's October 23, 2026 home event lists Hawk Stadium in Fischer. The November 20 playoff game was played in La Grange; the November 27 semifinal was played at Pieper's Warrior Coliseum. Verify venue and entrances for future fixtures."
     },
     {
       "question": "Is Canyon Lake the same school as New Braunfels Canyon?",
