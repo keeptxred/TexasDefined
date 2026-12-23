@@ -11,6 +11,27 @@ import { pathToFileURL } from "node:url";
 export const DEFAULT_REGISTRY = "ops/editorial/chamber-event-sources.json";
 export const DEFAULT_REPORT = ".artifacts/chamber-event-source-audit.json";
 const BOT = "TexasDefined-Events-Research/1.0 (+https://texasdefined.com/about)";
+const EXTENSION_ORIGIN = "https://agrilifeextension.tamu.edu";
+
+// The Extension's public robots.txt specifies a 10-second crawl-delay.
+// Pace every request (including robots) at this origin, with a fresh existing
+// 12-second deadline after the courtesy wait, and no additional requests.
+export function createExtensionCourtesyFetch(fetchImpl, {
+  nowMs = () => performance.now(),
+  wait = ms => new Promise(resolve => setTimeout(resolve, ms)),
+} = {}) {
+  let previousStart;
+  return async (url, options) => {
+    if (new URL(url).origin !== EXTENSION_ORIGIN) return fetchImpl(url, options);
+    if (previousStart !== undefined) {
+      const remaining = 10000 - (nowMs() - previousStart);
+      if (remaining > 0) await wait(remaining);
+    }
+    previousStart = nowMs();
+    return fetchImpl(url, { ...options, signal: AbortSignal.timeout(12000) });
+  };
+}
+
 const FESTIVAL_WORDS = /\b(festival|fair|christmas|holiday|parade|rodeo|celebration|jamboree|gusher days|farmers market|community market|homecoming|lights|tree lighting|syrup|blueberry|yamboree)\b/i;
 
 export function loadCountyNames(source) {
@@ -295,6 +316,7 @@ async function fetchPublicCalendar(source, fetchImpl, { discoverOnly = false } =
 
 export async function auditChamberSources({
   root = process.cwd(), now = new Date(), fetchImpl = fetch, offline = false,
+  extensionCourtesy = {},
 } = {}) {
   const counties = loadCountyNames(await readFile(resolve(root, "src/data/texas-places.ts"), "utf8"));
   const registry = JSON.parse(await readFile(resolve(root, DEFAULT_REGISTRY), "utf8"));
@@ -303,6 +325,7 @@ export async function auditChamberSources({
   for (const source of registry.sources)
     for (const slug of source.countySlugs) map.get(slug).sourceIds.push(source.id);
   const observations = [];
+  const pacedFetch = createExtensionCourtesyFetch(fetchImpl, extensionCourtesy);
   for (const source of registry.sources) {
     // Small verified inventories can all run daily; statewide growth is evenly
     // sharded across seven days to keep courtesy load bounded per publisher.
@@ -317,8 +340,8 @@ export async function auditChamberSources({
       ? { state: "quarantined-source", leads: [] }
       : offline ? { state: "offline-validation", leads: [] }
       : !due ? { state: "not-due", leads: [] }
-      : source.sourceKind === "contact-only" ? await fetchPublicCalendar(source,fetchImpl,{discoverOnly:true})
-      : await fetchPublicCalendar(source, fetchImpl);
+      : source.sourceKind === "contact-only" ? await fetchPublicCalendar(source,pacedFetch,{discoverOnly:true})
+      : await fetchPublicCalendar(source, pacedFetch);
     observations.push({ sourceId: source.id, organization: source.organization,
       countySlugs: source.countySlugs, officialUrl: source.homeUrl,
       calendarUrl: source.calendarUrl, sourceRole: source.sourceRole,

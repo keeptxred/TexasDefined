@@ -2,14 +2,22 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import {
-  loadCountyNames, validateRegistry, allowedByRobots, extractEventLeads, extractCalendarLinks, auditChamberSources,
+  loadCountyNames, validateRegistry, allowedByRobots, extractEventLeads, extractCalendarLinks, auditChamberSources as auditChamberSourcesRaw, createExtensionCourtesyFetch,
 } from "./audit-chamber-event-sources.mjs";
+
+// Every mock audit uses a deterministic monotonic clock instead of real sleeping.
+function auditChamberSources(options = {}) {
+  let clock = 0;
+  return auditChamberSourcesRaw({ ...options, extensionCourtesy: {
+    nowMs: () => clock, wait: async ms => { clock += ms; },
+  }});
+}
 
 const counties = loadCountyNames(readFileSync("src/data/texas-places.ts", "utf8"));
 const registry = JSON.parse(readFileSync("ops/editorial/chamber-event-sources.json", "utf8"));
 // Exact reviewed registry baseline; update once per accepted source batch.
-const REVIEWED_SOURCE_COUNT = 394;
-const REVIEWED_CALENDAR_COUNTIES = 205;
+const REVIEWED_SOURCE_COUNT = 396;
+const REVIEWED_CALENDAR_COUNTIES = 207;
 const REVIEWED_CALENDAR_GAPS = 254 - REVIEWED_CALENDAR_COUNTIES;
 
 test("all 254 canonical county guides are present in the research roster", () => {
@@ -1763,4 +1771,47 @@ test("Calliham Unit ranger calendar counts for McMullen only, never South Shore"
  assert.equal(source.sourceKind,"public-calendar");
  assert.equal(source.sourceRole,"discovery");
  assert.match(source.organization,/PARK ONLY/);
+});
+
+test("Edwards and Glasscock dated source reviews preserve narrow discovery, Eden remains empty",async()=>{
+ const byId=id=>registry.sources.find(s=>s.id===id);
+ for(const [id,county,kind,url] of [
+  ["edwards-county-chamber-community-calendar","edwards","public-calendar","https://www.edwardscountychamber.org/services"],
+  ["glasscock-county-agrilife","glasscock","public-calendar","https://agrilifeextension.tamu.edu/counties/glasscock-county/"],
+  ["eden-edc-public-calendar-monitor","concho","empty-calendar","https://www.edentexasedc.com/event-list"],
+ ]){
+  const s=byId(id);
+  assert.ok(s);assert.deepEqual(s.countySlugs,[county]);assert.equal(s.sourceKind,kind);
+  assert.equal(s.calendarUrl,url);assert.equal(s.sourceRole,"discovery");
+  assert.equal(s.reviewedAt,"2026-12-23");assert.equal(s.priority,"standard");
+  assert.equal(s.contactEmail,undefined);
+ }
+ assert.match(byId("glasscock-county-agrilife").organization,/LOCAL EXTENSION PROGRAMS ONLY/);
+ assert.equal(byId("eden-concho-chamber").sourceKind,"contact-only");
+ assert.equal(byId("edwards-county-desk").sourceKind,"contact-only");
+ const report=await auditChamberSources({offline:true});
+ assert.equal(report.sourceCount,REVIEWED_SOURCE_COUNT);
+ assert.equal(report.countiesWithExplicitCalendarSources,REVIEWED_CALENDAR_COUNTIES);
+ assert.equal(report.countiesNeedingCalendarEvidence,REVIEWED_CALENDAR_GAPS);
+ assert.ok(report.countiesNeedingCalendarEvidenceDetails.some(c=>c.slug==="concho"));
+ assert.ok(!report.countiesNeedingCalendarEvidenceDetails.some(c=>["edwards","glasscock"].includes(c.slug)));
+ assert.equal(report.sourceAvailabilityIsNotDateVerification,true);
+ assert.match(report.eventPublication,/^NO/);
+});
+
+test("Extension courtesy pacing applies to all same-origin starts without changing other origins or requests",async()=>{
+ let ms=0;const starts=[],waits=[],headers={"User-Agent":"research-test"};
+ const opts={headers,redirect:"follow",signal:AbortSignal.timeout(12000)};
+ const origin="https://agrilifeextension.tamu.edu";
+ const paced=createExtensionCourtesyFetch(async(url,options)=>{
+  starts.push({url,ms,options});ms+=25;return {ok:true};
+ },{nowMs:()=>ms,wait:async duration=>{waits.push(duration);ms+=duration;}});
+ await paced(origin+"/robots.txt",opts);
+ await paced(origin+"/counties/glasscock-county/",opts);
+ await paced("https://example.org/robots.txt",opts);
+ await paced(origin+"/robots.txt",opts);
+ assert.equal(starts.length,4);assert.deepEqual(waits,[9975,9950]);
+ assert.deepEqual(starts.map(x=>x.ms),[0,10000,10025,20000]);
+ assert.ok(starts.filter(x=>x.url.startsWith(origin)).every(x=>x.options.signal!==opts.signal&&x.options.headers===headers));
+ assert.equal(starts[2].options,opts);
 });

@@ -3598,18 +3598,18 @@
     },
     {
       "id": "glasscock-county-agrilife",
-      "organization": "Glasscock County Texas A&M AgriLife Extension local community events",
+      "organization": "Glasscock County Texas A&M AgriLife Extension — local community and 4-H program calendar (LOCAL EXTENSION PROGRAMS ONLY; not countywide festivals)",
       "countySlugs": [
         "glasscock"
       ],
       "homeUrl": "https://agrilifeextension.tamu.edu/counties/glasscock-county/",
       "calendarUrl": "https://agrilifeextension.tamu.edu/counties/glasscock-county/",
       "contactPageUrl": "https://www.co.glasscock.tx.us/page/CommCenter",
-      "reviewedAt": "2026-11-22",
+      "reviewedAt": "2026-12-23",
       "calendarType": "html",
       "priority": "standard",
       "sourceRole": "discovery",
-      "sourceKind": "contact-only"
+      "sourceKind": "public-calendar"
     },
     {
       "id": "hudspeth-county-government",
@@ -5967,6 +5967,36 @@
       "priority": "standard",
       "sourceRole": "discovery",
       "sourceKind": "public-calendar"
+    },
+    {
+      "id": "edwards-county-chamber-community-calendar",
+      "organization": "Edwards County Chamber of Commerce — public community events calendar",
+      "countySlugs": [
+        "edwards"
+      ],
+      "homeUrl": "https://www.edwardscountychamber.org/",
+      "calendarUrl": "https://www.edwardscountychamber.org/services",
+      "contactPageUrl": "https://www.edwardscountychamber.org/contact",
+      "reviewedAt": "2026-12-23",
+      "calendarType": "html",
+      "priority": "standard",
+      "sourceRole": "discovery",
+      "sourceKind": "public-calendar"
+    },
+    {
+      "id": "eden-edc-public-calendar-monitor",
+      "organization": "Eden Economic Development Corporation — public events page under date monitoring",
+      "countySlugs": [
+        "concho"
+      ],
+      "homeUrl": "https://www.edentexasedc.com/",
+      "calendarUrl": "https://www.edentexasedc.com/event-list",
+      "contactPageUrl": "https://www.edentexasedc.com/contact",
+      "reviewedAt": "2026-12-23",
+      "calendarType": "html",
+      "priority": "standard",
+      "sourceRole": "discovery",
+      "sourceKind": "empty-calendar"
     }
   ]
 }
