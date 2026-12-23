@@ -31,6 +31,7 @@ on:
       - "src/data/events/ticketing.ts"
       - "scripts/events/sync-ticketmaster-events.mjs"
       - "scripts/events/ticketmaster-discovery.mjs"
+      - "scripts/events/ticketmaster-discovery.test.mjs"
       - "scripts/events/verify-ticketmaster-link-batch.mjs"
       - "scripts/events/verify-editorial-ticket-links.mjs"
       - "scripts/events/verify-editorial-ticket-links.test.mjs"
@@ -169,6 +170,8 @@ jobs:
         if: steps.tpwd.outcome == 'failure'
         run: echo "::warning title=TPWD source temporarily unavailable::The prior TPWD event catalog remains unchanged and will expire automatically; other event providers still refresh."
 
+      - name: Verify Ticketmaster discovery and omission protection
+        run: node --test scripts/events/ticketmaster-discovery.test.mjs
       - name: Sync Ticketmaster Texas events
         env:
           TICKETMASTER_API_KEY: ${{ secrets.TICKETMASTER_API_KEY }}

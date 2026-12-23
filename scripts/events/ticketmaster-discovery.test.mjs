@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   fetchTexasEvents,
+  assertNoUnexplainedUpcomingOmissions,
   normalizeDiscoveryEvent,
   officialTicketmasterUrl,
   ticketmasterEventRejectionReason,
@@ -238,4 +239,15 @@ test('API failure fails closed without leaking request secrets', async () => {
     error => !error.message.includes('private-test-key') && /preserved/.test(error.message),
   );
   await assert.rejects(fetchTexasEvents({ apiKey: '', trackingBase: base }), /required/);
+});
+
+test('upcoming omission is not cancellation; exact explicit cancellation and civil-day expiry remain valid', () => {
+  const row = { id: 'arlington-example', startDate: '2027-02-18', status: 'onsale' };
+  const next = { fetchedAt: '2027-02-19T05:00:00Z', events: [] };
+  assert.throws(() => assertNoUnexplainedUpcomingOmissions({ events: [row] }, next), /arlington-example/);
+  assert.doesNotThrow(() => assertNoUnexplainedUpcomingOmissions({ events: [row] }, { ...next, events: [{ ...row, status: 'cancelled' }] }));
+  assert.doesNotThrow(() => assertNoUnexplainedUpcomingOmissions({ events: [row] }, { ...next, fetchedAt: '2027-02-19T07:00:00Z' }));
+  assert.doesNotThrow(() => assertNoUnexplainedUpcomingOmissions({ events: [{ ...row, status: 'cancelled' }] }, next));
+  assert.throws(() => assertNoUnexplainedUpcomingOmissions({ events: [row] }, { ...next, events: [{ ...row, id: 'different', status: 'cancelled' }] }), /arlington-example/);
+  assert.throws(() => assertNoUnexplainedUpcomingOmissions({ events: [row] }, { ...next, fetchedAt: 'invalid' }), /Invalid/);
 });
