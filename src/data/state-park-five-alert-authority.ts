@@ -78,20 +78,20 @@ const FIVE_PARKS: Readonly<Record<string, { entryNote: string; body: string[]; v
   ]
 },
   "lake-somerville-state-park": {
-  "entryNote": "Birch Creek Unit has a wood-only burn ban; charcoal and containerized fuel stoves allowed. Birch Creek pavilion and pier closures plus waterfowl-season partial trail closures require unit-specific planning.",
+  "entryNote": "Choose your unit and check TPWD’s posted closures, campsite availability and current fire rules before travel. Birch Creek pavilion and fishing-pier closures remain listed; partial waterfowl-season trail restrictions and separate hunting closures require unit-specific planning.",
   "body": [
     "Lake Somerville is a two-unit park complex with Birch Creek and Nails Creek located on different approaches to the reservoir, linked by a long Trailway. The named entrance dictates where the campsites, equestrian facilities, trail access and lakeside recreation can actually be found. TPWD distinguishes Birch Creek's developed camps from Nails Creek's equestrian sites and remote primitive Trailway camping; water and restroom availability vary accordingly.",
-    "TPWD's September 2026 notice bans WOOD fires at Birch Creek while allowing supervised charcoal cooking and containerized fuel stoves. Do not apply this particular unit rule to Nails Creek without checking its notice. The Birch Creek pavilions are closed and the fishing pier remains out of service. Flag Pond and Waldo's Loop areas may close from sunrise to noon during named duck and other waterfowl hunt seasons, but those partial trail restrictions are not a statement that both whole park units close for the day."
+    "The September 2026 Birch Creek wood-fire restriction is historical; the December 23, 2026 alert review no longer listed that rule. This does not establish permission for wood, charcoal or fuel stoves at either unit. Confirm current park and campsite fire restrictions before cooking. The Birch Creek pavilions are closed and the fishing pier remains out of service. Flag Pond and Waldo's Loop areas may close from sunrise to noon during named duck and other waterfowl hunt seasons, but those partial trail restrictions are not a statement that both whole park units close for the day."
   ],
   "visitorFaqs": [
     {
       "question": "Is charcoal allowed at the Birch Creek Unit?",
-      "answer": "Under the checked TPWD notice, Birch Creek prohibits wood fires but permits charcoal cooking and containerized fuel stoves. Confirm the current alert.",
+      "answer": "Do not assume charcoal, wood fires or fuel stoves are allowed. The prior September notice was absent from the December 23 alert review, which does not establish that any fire is permitted. Check current unit and campsite rules.",
       "sourceUrl": "https://tpwd.texas.gov/state-parks/lake-somerville/alert"
     },
     {
       "question": "Are all Lake Somerville trails closed during waterfowl hunts?",
-      "answer": "No. TPWD identifies specific Flag Pond and Waldo's Loop areas with sunrise-to-noon restrictions during designated seasons; the entire two-unit system is not described as closed.",
+      "answer": "No. TPWD identifies specific Flag Pond and Waldo's Loop areas with sunrise-to-noon restrictions during designated seasons; that recurring notice does not close both units. Separate posted hunting closures may affect a whole unit or much of the Trailway; check their dates and exceptions.",
       "sourceUrl": "https://tpwd.texas.gov/state-parks/lake-somerville/alert"
     }
   ]

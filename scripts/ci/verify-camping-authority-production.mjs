@@ -8,7 +8,7 @@ const generated = fs.readFileSync("src/data/camping/official-alerts.generated.ts
 const captured = generated.match(/export const CAMPING_OPERATIONAL_ALERTS = (\[[\s\S]*?\]) as const;/);
 if (!captured) throw Error("Official camping advisory snapshot could not be parsed");
 const expectedAlerts = JSON.parse(captured[1]);
-if (expectedAlerts.length !== 5 || expectedAlerts.some(x => !["confirmed", "needs-review"].includes(x.status)))
+if (expectedAlerts.length !== 6 || expectedAlerts.some(x => !["confirmed", "needs-review"].includes(x.status)))
   throw Error("Camping advisory snapshot invalid or unexpectedly changed");
 
 function verify(html, { synthetic = false } = {}) {
@@ -72,7 +72,7 @@ function verify(html, { synthetic = false } = {}) {
   if (advisoryCards.length !== expectedAlerts.length) errors.push("official advisory card count differs from source snapshot");
   for (const alert of expectedAlerts) {
     const card = advisoryCards.find(({ markup }) => [...markup.matchAll(/<h3\b[^>]*>([\s\S]*?)<\/h3>/gi)]
-      .some(([, heading]) => heading.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim() === alert.parkName));
+      .some(([, heading]) => heading.replace(/<[^>]+>/g, " ").replace(/&amp;/gi, "&").replace(/\s+/g, " ").trim() === alert.parkName));
     if (!card) {
       errors.push("missing monitored park advisory card: " + alert.parkName);
       continue;
@@ -101,6 +101,45 @@ function verify(html, { synthetic = false } = {}) {
   return { campgrounds: count, advisories: expectedAlerts.length, specificBookingLinks: 4 };
 }
 
+
+// Four bounded postdeployment cases: one destination, one old alias and
+// its exact two county reciprocals. Do not crawl or promote indexability.
+const SOMERVILLE_PATH = "/destination/lake-somerville-state-park";
+const SOMERVILLE_ALIAS = "/destination/lake-somerville-nails-creek-unit-state-park";
+function verifySomerville(html, now = Date.now()) {
+  const marker = html.match(/data-somerville-closure-status=["']([^"']+)["']/)?.[1];
+  const source = expectedAlerts.find(row => row.destinationSlug === "lake-somerville-state-park");
+  const active = [["birch","2027-01-08T18:00:00Z"],["trailway","2027-01-10T23:00:00Z"],["nails","2027-01-15T23:00:00Z"]].filter(([,end]) => now < Date.parse(end)).map(([id])=>id);
+  const expected = source?.status !== "confirmed" ? [] : active;
+  const status = source?.status !== "confirmed" ? "needs-review" : expected.length ? "posted" : "elapsed";
+  const actual = [...html.matchAll(/data-somerville-window=["']([^"']+)["']/g)].map(m=>m[1]);
+  assert.equal(marker,status,"Somerville exact advisory status");
+  assert.deepEqual(actual,expected,"Somerville exact unexpired windows");
+  const text = html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi," ").replace(/<[^>]*>/g," ").replace(/\s+/g," ");
+  assert.ok(text.includes("14222 Park Road 57") && text.includes("6280 FM 180"),"Somerville both gates");
+  assert.ok(!/wood-only burn ban; charcoal/i.test(text),"Somerville old affirmative fire permission");
+  if (expected.includes("nails")) assert.ok(text.includes("5 p.m. Central") && text.includes("noon") && text.includes("979-289-2392"),"Nails Creek conflict");
+  assert.ok(html.includes('href="/county/lee"') && html.includes('href="/county/burleson"'),"Somerville reciprocal county links");
+  assert.ok([...html.matchAll(/<link\b[^>]*>/gi)].some(([tag])=>/rel=["']canonical["']/i.test(tag)&&tag.includes("https://texasdefined.com"+SOMERVILLE_PATH)),"Somerville canonical");
+}
+async function verifySomervilleLive() {
+  const origin = "https://texasdefined.com";
+  const headers = { "user-agent": "TexasDefined Camping Authority Production Monitor/1.0", "cache-control": "no-cache" };
+  const opts = {headers,redirect:"manual",signal:AbortSignal.timeout(15000)};
+  const canonical = await fetch(origin+SOMERVILLE_PATH+"?camping_verify="+(process.env.GITHUB_RUN_ID||"manual"),opts);
+  assert.equal(canonical.status,200,"Somerville destination status");
+  verifySomerville(await canonical.text());
+  const alias = await fetch(origin+SOMERVILLE_ALIAS,{...opts,signal:AbortSignal.timeout(15000)});
+  assert.ok([301,308].includes(alias.status),"Somerville alias permanent redirect");
+  assert.equal(new URL(alias.headers.get("location"),origin).pathname,SOMERVILLE_PATH,"Somerville alias target");
+  for (const county of ["burleson","lee"]) {
+    const response = await fetch(origin+"/county/"+county+"?camping_verify="+(process.env.GITHUB_RUN_ID||"manual"),{...opts,signal:AbortSignal.timeout(15000)});
+    assert.equal(response.status,200,"Somerville county "+county);
+    assert.ok((await response.text()).includes('href="'+SOMERVILLE_PATH+'"'),"Somerville incoming county "+county);
+  }
+  console.log("PASS Somerville exact reader notices, canonical alias and both county reciprocals");
+}
+
 if (process.argv.includes("--self-test")) {
   const fixtures = [
     '<link rel="canonical" href="' + CANONICAL + '">',
@@ -115,7 +154,7 @@ if (process.argv.includes("--self-test")) {
     '<div>Campground finder Showing 72 of 72 verified profiles.</div>',
     '<div>Park camping / reservation instructions Notice verified</div>',
     '<section id="camping-alerts">',
-    ...expectedAlerts.map(alert => '<article><h3>' + alert.parkName + '</h3><p>' + alert.notice + '</p><a href="' + alert.sourceUrl + '">Official park alerts</a></article>'),
+    ...expectedAlerts.map(alert => '<article><h3>' + alert.parkName.replace(/&/g, '&amp;') + '</h3><p>' + alert.notice + '</p><a href="' + alert.sourceUrl + '">Official park alerts</a></article>'),
     '</section>',
     ...[
       "https://www.recreation.gov/camping/campgrounds/258851",
@@ -124,7 +163,7 @@ if (process.argv.includes("--self-test")) {
       "https://tpwd.texas.gov/state-parks/lake-mineral-wells/fees-facilities/campsites",
     ].map(href => '<a href="' + href + '">Source</a>'),
   ].join("");
-  assert.deepEqual(verify(fixtures, { synthetic: true }), { campgrounds: 72, advisories: 5, specificBookingLinks: 4 });
+  assert.deepEqual(verify(fixtures, { synthetic: true }), { campgrounds: 72, advisories: 6, specificBookingLinks: 4 });
   assert.throws(() => verify(fixtures.replace("Recent official park advisories", "Old alerts"), { synthetic: true }), /missing/);
   assert.throws(() => verify(fixtures.replace("Six Texas camping starting points, by trip", "Old generic list"), { synthetic: true }), /starting points/);
   assert.throws(() => verify(fixtures.replace("Shady Meadows full-hookup sites", "Generic Garner camping"), { synthetic: true }), /Shady Meadows/);
@@ -155,10 +194,11 @@ for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
     const html = await response.text();
     const result = verify(html);
     console.log("PASS Camping live SSR / canonical / booking targets / notices:", JSON.stringify(result));
-    process.exit(0);
+    break;
   } catch (error) {
     console.error("FAIL camping live check attempt " + attempt + "/" + MAX_ATTEMPTS + ": " + (error instanceof Error ? error.message : String(error)));
-    if (attempt < MAX_ATTEMPTS) await wait(5000);
+    if (attempt === MAX_ATTEMPTS) process.exit(1);
+    await wait(5000);
   }
 }
-process.exit(1);
+await verifySomervilleLive();

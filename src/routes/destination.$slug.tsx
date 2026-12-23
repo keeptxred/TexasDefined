@@ -15,6 +15,7 @@ import { relatedDestinationHeroSrc } from "@/data/related-destination-hero";
 import { AutoEntityLinks } from "@/components/content/AutoEntityLinks";
 import { AnswerSummary } from "@/components/content/AnswerSummary";
 import { isHoustonBotanicRecyclingOfferActive } from "@/lib/houston-botanic-recycles";
+import { SOMERVILLE_GATE_ANSWER, SOMERVILLE_ALERT_URL, SOMERVILLE_MAP_URL, somervilleClosureNotices } from "@/data/lake-somerville-closure-notices";
 import { verifiedReviewedAttractionGalleryRights } from "@/lib/reviewed-attraction-gallery-rights";
 import { reviewedBroadcastArchiveRights } from "@/data/broadcast-museum-archive";
 import { broadcastMuseumEditorialIllustration, broadcastMuseumBuildingRendering } from "@/data/broadcast-museum-editorial-illustration";
@@ -335,7 +336,7 @@ export const Route = createFileRoute("/destination/$slug")({
     const audit: DestinationAuditResult = reviewedAustinAuthority
       ? reviewedAustinAuthority.audit
       : await loadDestinationAudit();
-    return { destination, graph, categories, regions, relatedArticles, relationshipGroups: relevantRelationshipGroups, dallasHeritage, imageRights, rights, ruskMuseum, audit, approvedPlannerLinks };
+    return { destination, graph, categories, regions, relatedArticles, relationshipGroups: relevantRelationshipGroups, dallasHeritage, imageRights, rights, ruskMuseum, audit, approvedPlannerLinks, somervilleNotices: destination.slug === "lake-somerville-state-park" ? somervilleClosureNotices() : null };
   },
   head: ({ loaderData, params }) => {
     if (!loaderData) return { meta: [{ title: "Unavailable" }, { name: "robots", content: "noindex, nofollow" }] };
@@ -522,7 +523,7 @@ const indexable = audit.readyForIndexing && (isPrimaryTripPlannerDestination(des
 });
 
 function DestinationPage() {
-  const { destination, graph, categories, regions, relatedArticles, relationshipGroups, dallasHeritage, imageRights, ruskMuseum, approvedPlannerLinks } = Route.useLoaderData();
+  const { destination, graph, categories, regions, relatedArticles, relationshipGroups, dallasHeritage, imageRights, ruskMuseum, approvedPlannerLinks, somervilleNotices } = Route.useLoaderData();
   if (destination.slug === "old-socorro-mission") return <Suspense fallback={null}><OldSocorroMissionAuthority /></Suspense>;
   if (destination.slug === "davis-hill-state-park") return <Suspense fallback={null}><DavisHillAuthority /></Suspense>;
 
@@ -606,7 +607,7 @@ function DestinationPage() {
   const relatedRiverGuides = riverAuthorityLinksForDestination(destination.slug);
   const isHotelPasoDelNorte = destination.slug === "hotel-paso-del-norte";
 
-  const locationAnswer = isChokeCanyon
+  const locationAnswer = destination.slug === "lake-somerville-state-park" ? SOMERVILLE_GATE_ANSWER : isChokeCanyon
     ? `${destination.name} has two public units west of Three Rivers: Calliham in McMullen County and South Shore in Live Oak County.`
     : destinationLocationAnswer({
         name: destination.name,
@@ -727,6 +728,18 @@ function DestinationPage() {
       />
     )}
 
+    {somervilleNotices && (
+      <section className="bg-surface py-8 sm:py-10" aria-label="Lake Somerville unit and Trailway planning" data-somerville-closure-status={somervilleNotices.status}>
+        <Container>
+          <h2 className="font-display text-2xl">Check unit-specific hunting closures before visiting</h2>
+          <p className="mt-3 text-sm leading-7">Birch Creek in <Link to="/$kind/$slug" params={{ kind: "county", slug: "burleson" }} className="underline">Burleson County</Link> and Nails Creek in <Link to="/$kind/$slug" params={{ kind: "county", slug: "lee" }} className="underline">Lee County</Link> have separate entrances. <a href={SOMERVILLE_MAP_URL} className="underline">Official directions and maps</a>.</p>
+          {somervilleNotices.status === "needs-review" ? <p className="mt-3 text-sm leading-7">The previously reviewed dated notices need renewed official verification. Check the current TPWD alert and call the relevant headquarters; no reopening is assumed.</p> :
+            somervilleNotices.status === "elapsed" ? <p className="mt-3 text-sm leading-7">The reviewed January 2027 windows have elapsed. That does not establish current access; check the official alert before traveling.</p> :
+            <ul className="mt-4 space-y-4">{somervilleNotices.windows.map(notice => <li key={notice.id} className="border-t border-border pt-3" data-somerville-window={notice.id} data-closure-phase={notice.phase}><h3 className="font-semibold">{notice.title}</h3><p className="mt-2 text-sm leading-7">{notice.detail}</p><a href={notice.sourceUrl} className="text-sm underline">Official dated event notice</a></li>)}</ul>}
+          <p className="mt-4 text-sm leading-7"><a href={SOMERVILLE_ALERT_URL} className="underline">Current TPWD park alerts</a> · No listed window guarantees open access afterward. Recurring waterfowl-season morning restrictions, washed-out bridges and other park rules are separate.</p>
+        </Container>
+      </section>
+    )}
     <Suspense fallback={null}><DestinationVerifiedVisitorFacts destination={destination} /></Suspense>
 
     {/* Public attraction FAQs must be in the initial server HTML, not only a

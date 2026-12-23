@@ -89,6 +89,31 @@ function parseTPWDClosures(text, park) {
   }
   return result;
 }
+// Exact source-year and unit boundaries. January labels in the alert alone
+// omit the year: all three independent dated operator event notices are required.
+const SOMERVILLE_SLUG = "lake-somerville-state-park";
+const SOMERVILLE_DELIMITER = "\n=== SOMERVILLE DATED OPERATOR RECORD ===\n";
+function verifiedSomervilleWindows(text) {
+  const blocks = text.split(SOMERVILLE_DELIMITER);
+  if (blocks.length !== 4 || /\b(?:cancelled|canceled|reopened|no longer closed)\b/i.test(blocks.slice(1).join(" "))) return false;
+  const [alert, birch, trail, nails] = blocks;
+  const section = /Unit Closures\s+([\s\S]*?)Only permitted hunters will be allowed on these dates\./i.exec(alert)?.[1];
+  if (!section || !/^The Birch Creek Unit will be closed on the following dates:\s+(?:4 p\.m\. on Dec\. 1 to noon on Dec\. 4\s+)?4 p\.m\. on Jan\. 5 to noon on Jan\. 8\s+The Nails Creek Unit will be closed on the following dates:\s+4 p\.m\. on Jan\. 12 to 5 p\.m\. on Jan\. 15\s+The Trailway will be closed on the following dates:\s+(?:4 p\.m\. on Dec\. 4 to 5 p\.m\. on Dec\. 6\s+)?4 p\.m\. on Jan\. 8 to 5 p\.m\. on Jan\. 10\s*$/i.test(section)) return false;
+  return /Birch Creek CLOSED for Hunt/i.test(birch)
+    && /4:00p Tue, January 0?5, 2027 to 12:00p Fri, January 0?8, 2027/i.test(birch)
+    && /Birch Creek Unit will be CLOSED to all visitors and campers/i.test(birch)
+    && /Only permitted hunters will be allowed on site/i.test(birch)
+    && /Lake Somerville Trailway CLOSED for Youth Hunt/i.test(trail)
+    && /Sat, January 0?9, 2027 to Sun, January 10, 2027/i.test(trail)
+    && /Trailway will be CLOSED to all visitors/i.test(trail)
+    && /Nails Creek to the first bridge \(~2 miles\) and Birch Creek to Wolf Pond \(~3 miles\)/i.test(trail)
+    && /Only permitted hunters will be allowed on the trailway/i.test(trail)
+    && /Nails Creek CLOSED for Hunt/i.test(nails)
+    && /4:00p Tue, January 12, 2027 to 12:00p Fri, January 15, 2027/i.test(nails)
+    && /Nails Creek Unit will be CLOSED to all visitors and campers/i.test(nails)
+    && /Only permitted hunters will be allowed on site/i.test(nails)
+    && /\(979\) 289-2392/.test(nails);
+}
 const sources = [
   {
     destinationSlug: "goose-island-state-park", parkName: "Goose Island State Park",
@@ -133,6 +158,13 @@ const sources = [
     required: [/Reservations Recommended/i, /We often reach capacity/i, /recommend reservations for both camping and day use/i],
     notice: "TPWD recommends reserving both camping and day-use admission in advance because the park often reaches capacity. Check availability for your visit date.",
   },
+  {
+    destinationSlug: SOMERVILLE_SLUG, parkName: "Lake Somerville State Park & Trailway",
+    sourceUrl: "https://tpwd.texas.gov/state-parks/lake-somerville/alert",
+    required: [/Lake Somerville State Park & Trailway/i, /Unit Closures/i, /Only permitted hunters will be allowed on these dates/i],
+    supplemental: ["https://tpwd.texas.gov/calendar/lake-somerville-birch-creek/birch-creek-closed-for-hunt-1", "https://tpwd.texas.gov/calendar/lake-somerville-state-park-nails-creek-unit/lake-somerville-trailway-closed-for-youth-hunt-1", "https://tpwd.texas.gov/calendar/lake-somerville-state-park-nails-creek-unit/nails-creek-closed-for-hunt"],
+    notice: "TPWD lists separate Birch Creek, Nails Creek and Trailway wildlife-management hunt closures. Confirm the exact unit, dated window, Trailway exceptions and reopening with the official park before traveling.",
+  },
 ];
 // The entire current NPS road-closure list must match, not merely selected
 // substrings: otherwise additions or removals could silently preserve a
@@ -156,6 +188,7 @@ function verifiedBigBendRoadSet(text) {
 // original date meaning, including year rollovers, or no dated claim ships.
 function isVerified(source, text, asOf = day) {
   if (!source.required.every(pattern => pattern.test(text))) return false;
+  if (source.destinationSlug === SOMERVILLE_SLUG) return verifiedSomervilleWindows(text);
   if (source.destinationSlug === "enchanted-rock-state-natural-area")
     return parseTPWDClosures(text,source.destinationSlug) !== null;
   if (source.destinationSlug === "big-bend-national-park") return verifiedBigBendRoadSet(text);
@@ -231,7 +264,24 @@ if (process.argv.includes("--self-test")) {
     "Alerts & Conditions The following road closures are in effect until futher notice: Black Gap Road is c losed until further notice due to unsafe conditions from 2025 flash flooding events. To view weather forecasts for Big Bend and Brewster County",
     "Park Alerts Special Event The Brazos Bend 100 Trail Race will take place in the park Dec. 5 and 6, 2026. Day entrance will be first-come, first-served on Dec. 5, 2026. Day use passes will not be reservable. Park Closures The park will be closed on the following dates: Nov. 17 to Nov. 19 Dec. 15 to Dec. 17 Only permitted hunters will be allowed on these dates",
     "Park Alert Reservations Recommended We often reach capacity and highly recommend reservations for both camping and day use.",
+    ["Lake Somerville State Park & Trailway Park Alerts Unit Closures The Birch Creek Unit will be closed on the following dates: 4 p.m. on Dec. 1 to noon on Dec. 4 4 p.m. on Jan. 5 to noon on Jan. 8 The Nails Creek Unit will be closed on the following dates: 4 p.m. on Jan. 12 to 5 p.m. on Jan. 15 The Trailway will be closed on the following dates: 4 p.m. on Dec. 4 to 5 p.m. on Dec. 6 4 p.m. on Jan. 8 to 5 p.m. on Jan. 10 Only permitted hunters will be allowed on these dates.","Birch Creek CLOSED for Hunt 4:00p Tue, January 05, 2027 to 12:00p Fri, January 08, 2027 Lake Somerville State Park - Birch Creek Unit The Birch Creek Unit will be CLOSED to all visitors and campers during this time. Only permitted hunters will be allowed on site at the park during these dates.","Lake Somerville Trailway CLOSED for Youth Hunt Sat, January 09, 2027 to Sun, January 10, 2027 The Lake Somerville State Park Trailway will be CLOSED to all visitors during this time. You can still access the trailway from Nails Creek to the first bridge (~2 miles) and Birch Creek to Wolf Pond (~3 miles). Only permitted hunters will be allowed on the trailway during these dates.","Nails Creek CLOSED for Hunt 4:00p Tue, January 12, 2027 to 12:00p Fri, January 15, 2027 Lake Somerville State Park - Nails Creek Unit The Nails Creek Unit will be CLOSED to all visitors and campers during this time. Only permitted hunters will be allowed on site at the park during these dates. (979) 289-2392"].join(SOMERVILLE_DELIMITER),
   ];
+  const somerville = sources.find(x => x.destinationSlug === SOMERVILLE_SLUG);
+  const somervilleFixture = fixtures[5];
+  for (const [oldPart,newPart] of [
+    ["January 05, 2027","January 05, 2028"],
+    ["4 p.m. on Jan. 12 to 5 p.m. on Jan. 15","4 p.m. on Jan. 12 to noon on Jan. 15"],
+    ["January 09, 2027","January 08, 2027"],
+    ["first bridge (~2 miles)","first bridge (~5 miles)"],
+    ["The Trailway will be closed on the following dates:","The Nails Creek Unit will be closed on the following dates:"],
+    ["4 p.m. on Jan. 8 to 5 p.m. on Jan. 10","4 p.m. on Jan. 8 to 5 p.m. on Jan. 10 4 p.m. on Jan. 11 to noon on Jan. 12"],
+    ["Nails Creek CLOSED for Hunt","Nails Creek CLOSED for Hunt canceled"]
+  ]) {
+    const changed = sourceOutcome(somerville, somervilleFixture.replace(oldPart,newPart));
+    assert.equal(changed.status, "needs-review", oldPart);
+    assert.equal(changed.notice, REVIEW_NOTICE);
+  }
+  assert.equal(sourceOutcome(somerville, somervilleFixture.split(SOMERVILLE_DELIMITER).slice(0,3).join(SOMERVILLE_DELIMITER)).status, "needs-review");
   for (let i = 0; i < sources.length; i++) {
     assert.equal(isVerified(sources[i], fixtures[i], "2026-10-28"), true, sources[i].parkName + " fixture");
   }
@@ -293,7 +343,7 @@ if (process.argv.includes("--self-test")) {
   await assert.rejects(fetchOfficialAlert(transportSource, {fetchFn:async()=>{denied++;throw Object.assign(new Error("unverified certificate"),{code:"CERT_HAS_EXPIRED"});},pause:async()=>assert.fail("Do not retry a certificate failure")}), /CERT_HAS_EXPIRED.*attempt 1/);
   assert.equal(denied,1);
   console.log("Camping transport: same-official-URL bounded retry, fail-closed refusal, and HTTP/certificate rejection guarded.");
-  console.log("Camping advisories: 5 positive source fixtures; changed dates, new closures, withdrawn restrictions, safe downgrades and date rollovers guarded.");
+  console.log("Camping advisories: 6 positive source fixtures; changed dates, new closures, withdrawn restrictions, safe downgrades and date rollovers guarded.");
   process.exit(0);
 }
 
@@ -309,11 +359,28 @@ const priorMatch = oldFile.match(/export const CAMPING_OPERATIONAL_ALERTS = (\[[
 const oldAlerts = priorMatch ? JSON.parse(priorMatch[1]) : [];
 const rows = [];
 for (const source of sources) {
-  const html = await fetchOfficialAlert(source);
-  const text = normalize(html);
-  const expectedHeading = source.sourceUrl.includes("nps.gov") ? /Alerts & Conditions/i : /Park Alerts?/i;
-  if (!expectedHeading.test(text) || text.length < 500) throw new Error("Invalid official alert page: " + source.sourceUrl);
-  const { status, notice } = sourceOutcome(source, text, day);
+  let outcome;
+  try {
+    const html = await fetchOfficialAlert(source);
+    const text = normalize(html);
+    const expectedHeading = source.sourceUrl.includes("nps.gov") ? /Alerts & Conditions/i : /Park Alerts?/i;
+    if (!expectedHeading.test(text) || text.length < 500) throw new Error("Invalid official alert page: " + source.sourceUrl);
+    const texts = [text];
+    for (const url of source.supplemental ?? []) {
+      const event = normalize(await fetchOfficialAlert({destinationSlug: source.destinationSlug, sourceUrl: url}));
+      if (!/Calendar of Events/i.test(event) || event.length < 500) throw new Error("Invalid official dated event page: " + url);
+      texts.push(event);
+    }
+    outcome = sourceOutcome(source, texts.join(SOMERVILLE_DELIMITER), day);
+  } catch (error) {
+    // Somerville's precise dated reader module can safely suppress its window
+    // when any of four sources is unavailable. Other parks keep their existing
+    // fail-closed whole-snapshot transport rule. No reopening is inferred.
+    if (source.destinationSlug !== SOMERVILLE_SLUG) throw error;
+    console.warn("Somerville official source unavailable; downgrade dated notices to needs-review: " + error.message);
+    outcome = { status: "needs-review", notice: REVIEW_NOTICE };
+  }
+  const { status, notice } = outcome;
   const previous = oldAlerts.find(old => old.destinationSlug === source.destinationSlug);
   const unchanged = previous && previous.parkName === source.parkName
     && previous.sourceUrl === source.sourceUrl && previous.notice === notice && previous.status === status;
