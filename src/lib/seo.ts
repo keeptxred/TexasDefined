@@ -133,7 +133,6 @@ const TEXASDEFINED_TECHNICAL_SEO_OVERRIDES: Record<string, TechnicalSeoOverride>
     ["/texas-high-school-football-teams/allen", "Allen Eagles Football: UIL District & Team Guide"],
     ["/texas-high-school-football-teams/alto", "Alto Football: UIL District & Team Guide"],
     ["/texas-high-school-football-teams/anson", "Anson Football: UIL District & Team Guide"],
-    ["/texas-high-school-football-teams/san-antonio-young-mens-leadership", "San Antonio Young Men's Leadership Football Guide"],
     ["/county/bexar", "Bexar County, Texas Guide"],
     ["/explore", "Explore Texas: Places, Road Trips & Outdoors"],
     ["/explore/top-attractions", "Top 25 Texas Attractions"],

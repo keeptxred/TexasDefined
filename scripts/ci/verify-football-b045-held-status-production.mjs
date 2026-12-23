@@ -10,7 +10,7 @@ const prefix='/texas-high-school-football-teams/';
 const priddy=prefix+'priddy',pathway=prefix+'pathway-academy',pawnee=prefix+'pawnee',ptaa=prefix+'mesquite-ptaa';
 const district='/texas-high-school-football-districts/';
 const alias=prefix+'san-antonio-legacy',perlita=prefix+'san-perlita';
-const cases=[{path:alias,slug:'san-antonio-legacy',county:'bexar',held:true,globalNoindex:true},{path:perlita,slug:'san-perlita',county:'willacy',held:true,globalNoindex:true},{path:'/county/bexar',reciprocal:alias},{path:'/county/willacy',reciprocal:perlita},{path:district+'1a-division-ii-district-16',excluded:perlita,expected:['benavides','pawnee','runge','westhoff-academy'].map(x=>prefix+x),revised:'https://www.uiltexas.org/files/alignments/1AD2FB_Rvsd6-15.pdf'},{path:'/texas-high-school-football-teams',finder:true}];
+const cases=[{path:alias,slug:'san-antonio-legacy',county:'bexar',held:true,globalNoindex:true},{path:perlita,slug:'san-perlita',county:'willacy',held:true,globalNoindex:true},{path:'/county/bexar',reciprocal:alias},{path:'/county/willacy',reciprocal:perlita},{path:district+'1a-division-ii-district-16',excluded:perlita,expected:['benavides','pawnee','runge'].map(x=>prefix+x),unlinked:prefix+'westhoff-academy',qualification:"UIL’s June 15 revised alignment lists Benavides, Pawnee, Runge and Westhoff Academy in this district. The directory below links only the three schools with existing Texas Defined profiles. Westhoff Academy is named in the official alignment, but does not have a verified team profile in this directory; no game record, venue or team link is inferred. San Perlita was omitted from the revised alignment and its current varsity tackle activity remains unverified.",revised:'https://www.uiltexas.org/files/alignments/1AD2FB_Rvsd6-15.pdf'},{path:'/texas-high-school-football-teams',finder:true}];
 const normalize=s=>s.replace(/\s+/g,' ').trim();
 const keyPattern=k=>'(?:["\\x27]'+k+'["\\x27]|\\b'+k+'\\b)\\s*:\\s*';
 export function verifyRawHeldPayload(html,slug){
@@ -123,7 +123,7 @@ try{
      assert.equal(data.h1.length,1);assert.deepEqual(data.canonical,[origins[0]+c.path]);assert.ok(data.scroll<=width+1);assert.equal(data.brokenImages,0);
      if(c.held){verifyStatus(data,c,r.headers());const county='/county/'+c.county;const locator=page.locator('main a[href="'+county+'"]').first();assert.equal(await locator.count(),1);await locator.focus();assert.ok(await locator.evaluate(el=>document.activeElement===el));}
      if(c.reciprocal){assert.ok(allLinks(data,c.reciprocal));const a=page.locator('main a[href="'+c.reciprocal+'"]').first();await a.focus();assert.ok(await a.evaluate(el=>document.activeElement===el));}
-     if(c.excluded){assert.ok(!allLinks(data,c.excluded));for(const p of c.expected)assert.ok(allLinks(data,p),p);assert.ok(allLinks(data,c.revised));}
+     if(c.excluded){assert.ok(!allLinks(data,c.excluded));for(const p of c.expected)assert.ok(allLinks(data,p),p);assert.ok(allLinks(data,c.revised));if(c.unlinked){assert.ok(!allLinks(data,c.unlinked),'No invented Westhoff profile');assert.ok(data.main.includes(c.qualification),'Exact revised membership disclosure');}}
      if(c.listed){assert.ok(allLinks(data,c.listed));assert.ok(data.main.includes(c.qualification));}
      if(c.ptaa){assert.equal(data.h1[0].trim(),'Mesquite PTAA football');assert.ok(/noindex/i.test(data.robots));assert.ok(!data.schema.includes('SportsTeam')&&!data.schema.includes('FAQPage'));}
      if(c.finder){
