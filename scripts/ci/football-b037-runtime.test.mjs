@@ -1,3 +1,4 @@
+import {historicalManifestBeforeB045} from './football-b045-historical-manifest-projection.mjs';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -36,7 +37,7 @@ test('B036 prior exact cohort and PTAA never shadowed by B037',()=>{
 });
 test('manifest pins exact 18/7 and B034/B036 staging remains unchanged',()=>{
  const manifest=read('src/data/high-school-football/google-index-eligibility.generated.json');
- const b=Buffer.from(manifest);assert.equal(createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex'),'23b64dbdc2787f597a9a8bf3d0a15354f66081a7');
+ const b=Buffer.from(historicalManifestBeforeB045(manifest));assert.equal(createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex'),'23b64dbdc2787f597a9a8bf3d0a15354f66081a7');
  const ready=new Set(JSON.parse(manifest).teamIndexableSlugs);
  assert.deepEqual(B037_ASSIGNMENT.slugs.filter(s=>ready.has(s)),["nixon-smiley","nocona","normangee","north-crowley","north-garland","north-richland-hills-birdville","northside-brandeis","northside-brennan","northside-harlan","northside-holmes","northside-jay","northside-oconnor","northside-sotomayor","northside-stevens","northside-taft","northside-warren","northwest","northwest-eaton"]);
  assert.equal(B037_ASSIGNMENT.slugs.filter(s=>!ready.has(s)).length,7);assert.equal(ready.has('mesquite-ptaa'),false);assert.equal(ready.has('new-braunfels-christian'),false);

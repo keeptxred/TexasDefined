@@ -1,3 +1,4 @@
+import {historicalManifestBeforeB045} from './football-b045-historical-manifest-projection.mjs';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -34,7 +35,7 @@ test('primary TAPPS current placement and historic facts do not invent literal f
 });
 test('manifest pins exact 14/11 and holds Mesquite PTAA unchanged',()=>{
  const manifest=read('src/data/high-school-football/google-index-eligibility.generated.json');
- const b=Buffer.from(manifest);assert.equal(createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex'),'23b64dbdc2787f597a9a8bf3d0a15354f66081a7');
+ const b=Buffer.from(historicalManifestBeforeB045(manifest));assert.equal(createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex'),'23b64dbdc2787f597a9a8bf3d0a15354f66081a7');
  const ready=new Set(JSON.parse(manifest).teamIndexableSlugs);
  assert.deepEqual(B036_ASSIGNMENT.slugs.filter(s=>ready.has(s)),["mount-pleasant","mount-vernon","muenster","muleshoe","nacogdoches","navasota","nederland","needville","nevada-community","new-braunfels","new-caney","new-caney-porter","new-home","new-london-west-rusk"]);
  assert.equal(B036_ASSIGNMENT.slugs.filter(s=>!ready.has(s)).length,11);assert.equal(ready.has('mesquite-ptaa'),false);assert.equal(ready.has('new-braunfels-christian'),false);

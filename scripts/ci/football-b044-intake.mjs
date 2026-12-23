@@ -1,3 +1,4 @@
+import {batch045PreAssignmentView} from './football-b045-intake.mjs';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 export const B044_BASE_BLOB='7516bdc644e5d61a57c345b7f6efb3855d53625f';
@@ -51,6 +52,7 @@ export function graduateBatch044(reg){
  return {...reg,counts:{...reg.counts,VERIFIED:1076,NOT_REVIEWED:216},batch:COMPLETE,schoolRecords:reg.schoolRecords.map(row=>row.batch===44&&ids.has(row.id)?{...row,...CLAIMS}:row),completedBatches:[...reg.completedBatches,COMPLETE]};
 }
 export function batch044PendingView(reg){
+ reg=batch045PreAssignmentView(reg);
  if(!same(reg?.batch,COMPLETE)||!same(reg?.completedBatches?.at(-1),COMPLETE))return reg;
  try{
   const pending={...reg,counts:{...reg.counts,VERIFIED:1051,NOT_REVIEWED:241},batch:B044_ASSIGNMENT,schoolRecords:reg.schoolRecords.map(row=>{
