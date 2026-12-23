@@ -75,18 +75,19 @@ test('TEA campus and district URL identifiers preserve leading zeros as strings'
   assert.ok(bridges.includes('id=${districtId}&view=district'));
 });
 
-test('ISD directory reconciles exact Mesquite PTAA, Pathway and Priddy holds without weakening the 1,268-row UIL inventory', () => {
+test('ISD directory reconciles exact Mesquite PTAA, Pathway, Priddy and San Perlita holds without weakening the 1,268-row UIL inventory', () => {
   assert.match(server, /if \(uilProgram\.profilePath\.split\('\/'\)\.at\(-1\) === MESQUITE_PTAA_FOOTBALL_SLUG\) \{\s*heldProgramCount \+= 1;\s*continue;/);
   assert.match(server, /if \(isB039PathwayRemovedSlug\(uilProgram\.profilePath\.split\('\/'\)\.at\(-1\)\)\) \{\s*heldProgramCount \+= 1;\s*continue;/);
   const guard = server.match(/if \((heldProgramCount[^\n]*)\) \{/);
-  assert.equal(guard?.[1], 'heldProgramCount !== 3 || matchedProgramCount + unmatchedProgramCount + heldProgramCount !== 1268');
+  assert.equal(guard?.[1], 'heldProgramCount !== 4 || matchedProgramCount + unmatchedProgramCount + heldProgramCount !== 1268');
   // Execute the actual checked-in guard, not an independently rewritten copy.
   const rejects = new Function('matchedProgramCount', 'unmatchedProgramCount', 'heldProgramCount', 'return (' + guard[1] + ');');
-  assert.equal(rejects(1200, 65, 3), false, 'three exact holds; original total reconciles');
-  assert.equal(rejects(1265, 0, 3), false, 'zero unmatched is valid');
-  assert.equal(rejects(1200, 68, 0), true, 'same total but missing three holds');
-  assert.equal(rejects(1200, 67, 1), true, 'same total but missing two holds');
-  assert.equal(rejects(1200, 66, 2), true, 'same total but missing one hold');
-  assert.equal(rejects(1200, 64, 3), true, 'three holds but missing source row');
-  assert.equal(rejects(1200, 66, 3), true, 'three holds but extra source row');
+ assert.equal(rejects(1200,65,3),true,'same raw count but missing San Perlita hold');
+  assert.equal(rejects(1200, 64, 4), false, 'four exact holds; original total reconciles');
+  assert.equal(rejects(1264, 0, 4), false, 'zero unmatched is valid');
+  assert.equal(rejects(1200, 68, 0), true, 'same total but missing all four holds');
+  assert.equal(rejects(1200, 67, 1), true, 'same total but missing three holds');
+  assert.equal(rejects(1200, 66, 2), true, 'same total but missing two holds');
+  assert.equal(rejects(1200, 63, 4), true, 'four holds but missing source row');
+  assert.equal(rejects(1200, 65, 4), true, 'four holds but extra source row');
 });

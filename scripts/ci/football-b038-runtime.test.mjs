@@ -1,3 +1,4 @@
+import {historicalManifestBeforeB045} from './football-b045-historical-manifest-projection.mjs';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -42,7 +43,7 @@ test('Oakridge current association remains official SPC, staging, no invented UI
 });
 test('manifest pins exact 14/11 and older holds unchanged',()=>{
  const manifest=read('src/data/high-school-football/google-index-eligibility.generated.json');
- const b=Buffer.from(manifest);assert.equal(createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex'),'23b64dbdc2787f597a9a8bf3d0a15354f66081a7');
+ const b=Buffer.from(historicalManifestBeforeB045(manifest));assert.equal(createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex'),'23b64dbdc2787f597a9a8bf3d0a15354f66081a7');
  const ready=new Set(JSON.parse(manifest).teamIndexableSlugs);
  assert.deepEqual(slugs.filter(s=>ready.has(s)),["odem","odessa-compass-academy","odessa-permian","oglesby","olney","orange-grove","orange-little-cypress-mauriceville","orangefield","overton","ozona","paducah","palacios","palestine-westwood","palmer"]);
  assert.equal(slugs.filter(s=>!ready.has(s)).length,11);
