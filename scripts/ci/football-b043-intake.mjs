@@ -37,8 +37,26 @@ function reverse(reg,pin,assignment) {
  try{return blob(prior)===pin&&same(assign(prior,pin,assignment),reg)?prior:reg;}catch{return reg;}
 }
 export function assignBatch043(reg){return assign(reg,B043_BASE_BLOB,B043_ASSIGNMENT);}
-export function batch043PreAssignmentView(reg){return reverse(reg,B043_BASE_BLOB,B043_ASSIGNMENT);}
+export function batch043PreAssignmentView(reg){return reverse(batch043PendingView(reg),B043_BASE_BLOB,B043_ASSIGNMENT);}
 export function batch043LiveEvidenceScope(reg){
- if(reg?.batch?.number!==43)return false;
+ if(reg?.batch?.number!==43||certifiedBatch043(reg))return false;
  assert.notEqual(batch043PreAssignmentView(reg),reg,'invalid exact B043 intake');return true;
 }
+
+const CLAIMS=Object.freeze({"status":"VERIFIED","implementationEvidence":"Exact signed Chrome and independent original ZIP audit","actualProductionVerified":true,"manualAccessibilityAccepted":false,"schoolPhotoReuseRightsAccepted":false,"editorialHumanSignoff":false,"technicalBrowserRun":51252413536,"acceptanceEvidenceArtifact":17628049378,"productionWorkerVersion":"ae46904f-72c1-4f73-9da4-3b08edbc80ef","verifiedDeploymentGitSha":"97af3454502891966444c737772709c088660e26","verifiedGithubWorkerLedgerDeploymentId":8781091808});
+const COMPLETE=Object.freeze({"number":43,"slugs":["rocksprings","rockwall","rockwall-heath","rogers","roma","ropes","roscoe-collegiate","roscoe-highland","rosebud-lott","rosenberg-lamar-consolidated","rosenberg-terry","rotan","round-rock","round-rock-cedar-ridge","round-rock-mcneil","round-rock-stony-pt","round-rock-westwood","royal","royse-city","rule","runge","rusk","sabinal","sabine-pass","sadler-s-and-s-consolidated"],"state":"VERIFIED_BATCH_043_COMPLETE","dateAssigned":"2026-12-22","selectionRule":"First 25 unreserved NOT_REVIEWED schools from exact certified Batch042","individuallyVerified":25,"remainingAssigned":0,"assignmentBranch":"ops/football-b043-protected-intake-20261222","maxSchoolsPerBatch":25,"currentSchool":null,"nextSchool":null,"implementedOnBranch":25,"remainingToImplement":0,"remainingToVerify":0,"notes":"Protected technical certification of exactly 25 schools after independent original signed Chrome ZIP audit. Preserve four earlier NOT_REVIEWED holds; no Google indexing, manual accessibility, school photo rights, editorial human signoff, or next batch assignment claimed. Source-watch enrollment is source-code evidence.","noNextBatchAssigned":true,"technicalAcceptance":{"sourceCommit":"97af3454502891966444c737772709c088660e26","deploymentRunId":51248048150,"deploymentRunAttempt":1,"ledgerId":8781091808,"worker":"ae46904f-72c1-4f73-9da4-3b08edbc80ef","chromeRunId":51252413536,"chromeRunAttempt":1,"chromeJobId":158314735252,"artifactId":17628049378,"artifactBytes":72118025,"artifactSha256":"feac7c864e3fc9345e50dff05a468b2dba624c8110dc707169797172ba249021","schoolCount":25,"viewports":[1366,390,320],"schoolCasesPassed":75,"countyCasesPassed":25,"independentPngDecodes":75,"googleSitemapEligible":21,"googlebotStagedBingOnly":4,"manifestGitBlob":"23b64dbdc2787f597a9a8bf3d0a15354f66081a7","officialSourceWatchGitBlob":"5a211aab3ad8a3771d10e903a985246c05a3a84a","officialSourceWatchWorkflowGitBlob":"31cd7622f8461baebeba08f23a18dc54cca81aa3"}});
+export function graduateBatch043(reg){
+ assert.equal(blob(reg),'38ed134d92eb7c7703ab52de5b712d79002af1cb','exact pending B043 pin');
+ assert.notEqual(reverse(reg,B043_BASE_BLOB,B043_ASSIGNMENT),reg,'exact pending B043 required');
+ return {...reg,counts:{...reg.counts,VERIFIED:1051,NOT_REVIEWED:241},batch:COMPLETE,schoolRecords:reg.schoolRecords.map(row=>row.batch===43&&ids.has(row.id)?{...row,...CLAIMS}:row),completedBatches:[...reg.completedBatches,COMPLETE]};
+}
+export function batch043PendingView(reg){
+ if(!same(reg?.batch,COMPLETE)||!same(reg?.completedBatches?.at(-1),COMPLETE))return reg;
+ try{const pending={...reg,counts:{...reg.counts,VERIFIED:1026,NOT_REVIEWED:266},batch:B043_ASSIGNMENT,schoolRecords:reg.schoolRecords.map(row=>{
+ if(row.batch!==43||!ids.has(row.id))return row;
+ const restored={...row};for(const k of Object.keys(CLAIMS))if(k!=='status')delete restored[k];restored.status='NOT_REVIEWED';return restored;
+ }),completedBatches:reg.completedBatches.slice(0,-1)};
+ return blob(pending)==='38ed134d92eb7c7703ab52de5b712d79002af1cb'&&same(graduateBatch043(pending),reg)?pending:reg;
+ }catch{return reg;}
+}
+export const certifiedBatch043=reg=>batch043PendingView(reg)!==reg;
