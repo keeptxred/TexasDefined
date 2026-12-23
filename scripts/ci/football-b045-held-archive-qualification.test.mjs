@@ -1,0 +1,7 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {assertHeldNoActiveClaims,LEGACY_NEGATIVE_ARCHIVE_SENTENCE as sentence} from './football-b045-held-archive-qualification.mjs';
+const clean={main:'Archive heading '+sentence+' Further sources.',activeSeason:0,activeLabels:['San Antonio Legacy football','Official Southwest Legacy campus identity']};
+test('truthful exact negative archive sentence is accepted only for held alias',()=>{assert.doesNotThrow(()=>assertHeldNoActiveClaims(clean,'san-antonio-legacy'));assert.doesNotThrow(()=>assertHeldNoActiveClaims({main:'San Perlita football status',activeSeason:0,activeLabels:['San Perlita football']},'san-perlita'));});
+test('positive record/CTA outside qualification, real active heading, wrong or duplicated qualification and active panel fail',()=>{
+ for(const x of [{...clean,main:clean.main+' Current season record: 10–0'},{...clean,main:clean.main+' Sponsor this team'},{...clean,main:clean.main+' Shop team gear'},{...clean,main:sentence+sentence},{...clean,main:clean.main.replace('not a varsity','a varsity')},{...clean,activeLabels:['Current season record']},{...clean,activeLabels:['Sponsor this team']},{...clean,activeLabels:['Shop team gear']},{...clean,activeSeason:1},{...clean,activeLabels:undefined}])assert.throws(()=>assertHeldNoActiveClaims(x,'san-antonio-legacy'));
+ assert.throws(()=>assertHeldNoActiveClaims(clean,'san-perlita'));
+});

@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // B039 held-status production acceptance. Technical evidence only; no registry graduation.
 import assert from 'node:assert/strict';
+import {assertHeldNoActiveClaims} from './football-b045-held-archive-qualification.mjs';
 import { createRequire } from 'node:module';
 import { createHash } from 'node:crypto';
 import { mkdirSync, writeFileSync } from 'node:fs';
@@ -99,7 +100,7 @@ const verifyStatus=(data,c,headers)=>{
  assert.ok(/\bnoindex\b/i.test(data.googlebot),'Both held status pages remain Google staged');
  const xr=headers['x-robots-tag']||'';
  if(!c.globalNoindex)assert.ok(!/\bnoindex\b/i.test(xr)||/googlebot:\s*noindex/i.test(xr));
- assert.equal(data.activeSeason,0);assert.doesNotMatch(data.main,/\b(?:Shop team gear|Sponsor this team|Current season record)\b/i);
+ assertHeldNoActiveClaims(data,c.slug);
 };
 try{
  report.opening=await originProof();save();
@@ -119,7 +120,7 @@ try{
      const r=await page.goto(root+c.path,{waitUntil:'domcontentloaded',timeout:45000});assert.equal(r.status(),200);verifyWorker(r.headers());
      await page.locator('main h1').first().waitFor({state:'visible',timeout:20000});
      await page.waitForFunction(()=>document.documentElement.dataset.tdRootHydrated==='1',null,{timeout:40000});
-     const data=await page.evaluate(()=>({main:(document.querySelector('main')?.innerText||'').replace(/\s+/g,' ').trim(),h1:[...document.querySelectorAll('main h1')].map(x=>x.innerText),title:document.title,description:document.querySelector('meta[name=description]')?.content||'',canonical:[...document.querySelectorAll('link[rel=canonical]')].map(x=>x.href),robots:document.querySelector('meta[name=robots]')?.content||'',googlebot:document.querySelector('meta[name=googlebot]')?.content||'',links:[...document.querySelectorAll('main a[href]')].map(x=>x.getAttribute('href')),schema:[...document.querySelectorAll('script[type="application/ld+json"]')].map(x=>x.textContent).join(''),scroll:document.documentElement.scrollWidth,activeSeason:document.querySelectorAll('#football-current-season').length,brokenImages:[...document.images].filter(i=>i.getBoundingClientRect().width&&i.complete&&!i.naturalWidth).length}));
+     const data=await page.evaluate(()=>({main:(document.querySelector('main')?.innerText||'').replace(/\s+/g,' ').trim(),h1:[...document.querySelectorAll('main h1')].map(x=>x.innerText),title:document.title,description:document.querySelector('meta[name=description]')?.content||'',canonical:[...document.querySelectorAll('link[rel=canonical]')].map(x=>x.href),robots:document.querySelector('meta[name=robots]')?.content||'',googlebot:document.querySelector('meta[name=googlebot]')?.content||'',links:[...document.querySelectorAll('main a[href]')].map(x=>x.getAttribute('href')),schema:[...document.querySelectorAll('script[type="application/ld+json"]')].map(x=>x.textContent).join(''),scroll:document.documentElement.scrollWidth,activeSeason:document.querySelectorAll('#football-current-season').length,activeLabels:[...document.querySelectorAll('main h1,main h2,main h3,main h4,main h5,main h6,main a,main button,main [role=button]')].map(x=>(x.innerText||'').replace(/\s+/g,' ').trim()),brokenImages:[...document.images].filter(i=>i.getBoundingClientRect().width&&i.complete&&!i.naturalWidth).length}));
      assert.equal(data.h1.length,1);assert.deepEqual(data.canonical,[origins[0]+c.path]);assert.ok(data.scroll<=width+1);assert.equal(data.brokenImages,0);
      if(c.held){verifyStatus(data,c,r.headers());const county='/county/'+c.county;const locator=page.locator('main a[href="'+county+'"]').first();assert.equal(await locator.count(),1);await locator.focus();assert.ok(await locator.evaluate(el=>document.activeElement===el));}
      if(c.reciprocal){assert.ok(allLinks(data,c.reciprocal));const a=page.locator('main a[href="'+c.reciprocal+'"]').first();await a.focus();assert.ok(await a.evaluate(el=>document.activeElement===el));}
