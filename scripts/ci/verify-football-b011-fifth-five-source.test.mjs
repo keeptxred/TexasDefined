@@ -50,7 +50,25 @@ test('Private Cornerstone uses current Batch011 loader in non-UIL branch',()=>{
  const legacy=profile.slice(profile.indexOf('if (!seed) {'),profile.indexOf('const result = await searchFootballPrograms'));
  assert.ok(legacy.includes('loadBatch011FootballProgramEditorial(legacy.featured.slug)'),'Private profile must load latest school editorial');
  assert.ok(legacy.includes('districtPath: null'),'Do not inject fake UIL district link');
- assert.ok(legacy.includes('privateAlignment: legacy.privateAlignment'),'Preserve source-governed private/independent metadata');
+ // Later B044 adds a deliberately narrow official TAPPS override for four
+ // named schools only. Cornerstone is not in that map and keeps legacy data.
+ if(legacy.includes('getBatch044OfficialTappsAlignment(')){
+  const source=read('src/data/high-school-football/program-editorial-b044.ts');
+  const assertLegacyAlignment=(code,editorial)=>{
+   assert.ok(code.includes('const currentPrivateAlignment = getBatch044OfficialTappsAlignment(legacy.featured.slug) ?? legacy.privateAlignment;'),'Preserve source-governed private/independent fallback');
+   assert.equal((code.match(/privateAlignment: currentPrivateAlignment,/g)||[]).length,2,'Both legacy summary and returned profile must use the same governed alignment');
+   const table=editorial.match(/const officialTappsFootball = new Map[^\n]*>\((\[[\s\S]*?\]) as const\);/);
+   assert.ok(table,'Exact B044 official TAPPS table');
+   const rows=JSON.parse(table[1]);
+   assert.deepEqual(rows.map(row=>row[0]),['san-antonio-antonian','san-antonio-central-catholic','san-antonio-christian','san-antonio-holy-cross']);
+   assert.ok(editorial.includes('return officialTappsFootball.get(slug);'),'No cross-school override');
+   assert.equal(new Map(rows).get('cornerstone-christian'),undefined);
+  };
+  assertLegacyAlignment(legacy,source);
+  assert.throws(()=>assertLegacyAlignment(legacy.replace('?? legacy.privateAlignment','?? undefined'),source));
+  assert.throws(()=>assertLegacyAlignment(legacy.replace('privateAlignment: currentPrivateAlignment,','privateAlignment: legacy.privateAlignment,'),source));
+  assert.throws(()=>assertLegacyAlignment(legacy,source.replace('"san-antonio-antonian",','"cornerstone-christian",')));
+ }else assert.ok(legacy.includes('privateAlignment: legacy.privateAlignment'),'Preserve source-governed private/independent metadata');
  const featured=read('src/data/high-school-football/featured-programs.ts');
  assert.ok(featured.includes('"Cornerstone Christian"'),'Private San Antonio Warriors must resolve under legacy school eligibility');
 });
