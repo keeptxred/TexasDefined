@@ -9,8 +9,17 @@ const counties = loadCountyNames(readFileSync("src/data/texas-places.ts", "utf8"
 const registry = JSON.parse(readFileSync("ops/editorial/chamber-event-sources.json", "utf8"));
 // Exact reviewed registry baseline; update once per accepted source batch.
 const REVIEWED_SOURCE_COUNT = 394;
-const REVIEWED_CALENDAR_COUNTIES = 205;
+const REVIEWED_CALENDAR_COUNTIES = 206;
 const REVIEWED_CALENDAR_GAPS = 254 - REVIEWED_CALENDAR_COUNTIES;
+
+test("Childress Chamber verified calendar belongs only to Childress",()=>{
+ const source = registry.sources.find(x=>x.id==="childress-chamber");
+ assert.ok(source);
+ assert.equal(source.calendarUrl,"https://childress-chamber.com/google-calendar/");
+ assert.deepEqual(source.countySlugs,["childress"]);
+ assert.equal(source.sourceKind,"public-calendar");
+ assert.equal(source.sourceRole,"discovery");
+});
 
 test("all 254 canonical county guides are present in the research roster", () => {
   assert.equal(counties.length, 254);
