@@ -158,7 +158,7 @@ export const museumAuthorityDossiers: Record<string, MuseumAuthorityDossier> = {
       "texas-art"
     ],
     whyVisit: "The regional museum is a natural starting point for understanding the Red River country: ranching and the Waggoner family, art, natural history and wildlife are interpreted together. Unlike the former jail museum downtown, it offers galleries organized around regional subjects.",
-    visitorStrategy: "Plan 60–90 minutes as an editorial estimate. Start at the Waggoner Gallery, continue to the wildlife and art displays, then drive downtown for murals and a meal. Saturday closes earlier; Sunday and Monday are closed. The operator currently warns that renovation may temporarily close some areas. Ask about the galleries that matter to you before traveling; the lobby shop sells souvenirs and books. A café, cafeteria or other on-site dining operation was not confirmed in the operator visitor information; plan lunch separately in Vernon.",
+    visitorStrategy: "Plan 60–90 minutes as an editorial estimate. Start at the Waggoner Gallery, continue to the wildlife and art displays, then drive downtown for murals and a meal. Saturday closes earlier; Sunday and Monday are closed. The operator also lists closures on July 4, Thanksgiving Day, Christmas Eve, Christmas Day and New Year’s Day; the holiday schedule was checked December 23, 2026. Confirm holiday exceptions before driving. The operator currently warns that renovation may temporarily close some areas. Ask about the galleries that matter to you before traveling; the lobby shop sells souvenirs and books. A café, cafeteria or other on-site dining operation was not confirmed in the operator visitor information; plan lunch separately in Vernon.",
     accessibility: "The operator identifies a curb cut, manual entrance doors and staff help when requested by phone. Two manual wheelchairs are available subject to availability. The operator says exhibitions and restrooms are wheelchair accessible and permits motorized scooters and trained service animals. Contact 940-553-1848 for accommodation details or renovation-related access changes.",
     familiesAndGroups: "Families can alternate the wildlife specimens with ranch history and art to suit attention spans. Some specimens are taxidermy; prepare sensitive children accordingly. Advance-booked school tours are free; schedule at least one month ahead with one adult for each 15 students. Private tours and themed activity tours are separately priced. Call 940-553-1848 to make arrangements.",
     researchValue: "Use the ranch and studio interpretation as a starting point for researching Electra Waggoner Biggs and the role of ranch families in North Texas. Compare regional themes with the local memorabilia kept in the Cumberland Street historical museum; the regional museum offers scheduled staff-assisted research, including photographs and historical primary materials. Check the published $10 archive retrieval visit fee, member exemption and $1 per-page copy fee before booking.",
@@ -205,7 +205,7 @@ export const museumAuthorityDossiers: Record<string, MuseumAuthorityDossier> = {
       {
         label: "Museum visitor information",
         url: "https://www.rrvmuseum.org/visitor-information",
-        use: "Current regular hours, admission, directions and group contact"
+        use: "Current regular hours, holiday closures (checked December 23, 2026), admission, directions and group contact"
       },
       {
         label: "Museum accessibility",
