@@ -15,76 +15,48 @@
     "NOT_REVIEWED": 216
   },
   "batch": {
-    "number": 44,
+    "number": 45,
     "slugs": [
-      "saginaw",
-      "saint-jo",
-      "salado",
-      "san-angelo-central",
-      "san-angelo-grape-creek",
-      "san-angelo-lake-view",
-      "san-angelo-texas-leadership",
-      "san-antonio-alamo-heights",
-      "san-antonio-antonian",
-      "san-antonio-brackenridge",
-      "san-antonio-burbank",
-      "san-antonio-central-catholic",
-      "san-antonio-christian",
-      "san-antonio-churchill",
-      "san-antonio-cole",
-      "san-antonio-e-central",
-      "san-antonio-edison",
-      "san-antonio-harlandale",
-      "san-antonio-highlands",
-      "san-antonio-holy-cross",
-      "san-antonio-houston",
-      "san-antonio-jefferson",
-      "san-antonio-johnson",
-      "san-antonio-kennedy",
-      "san-antonio-lanier"
+      "san-antonio-lee",
+      "san-antonio-legacy",
+      "san-antonio-macarthur",
+      "san-antonio-madison",
+      "san-antonio-mccollum",
+      "san-antonio-memorial",
+      "san-antonio-reagan",
+      "san-antonio-roosevelt",
+      "san-antonio-southside",
+      "san-antonio-southwest",
+      "san-antonio-veterans-memorial",
+      "san-antonio-wagner",
+      "san-antonio-young-mens-leadership",
+      "san-augustine",
+      "san-benito",
+      "san-diego",
+      "san-elizario",
+      "san-marcos",
+      "san-perlita",
+      "san-saba",
+      "sanderson",
+      "sanford-fritch",
+      "sanger",
+      "santa-anna",
+      "santa-fe"
     ],
-    "state": "VERIFIED_BATCH_044_COMPLETE",
+    "state": "ASSIGNED_BATCH_045",
     "dateAssigned": "2026-12-23",
-    "selectionRule": "First 25 unreserved NOT_REVIEWED schools from exact certified Batch043",
-    "individuallyVerified": 25,
-    "remainingAssigned": 0,
-    "assignmentBranch": "ops/football-b044-protected-intake-20261223",
+    "selectionRule": "First 25 unreserved NOT_REVIEWED schools from exact certified Batch044",
+    "individuallyVerified": 0,
+    "remainingAssigned": 25,
+    "assignmentBranch": "ops/football-b045-protected-intake-20261223",
     "maxSchoolsPerBatch": 25,
     "currentSchool": null,
-    "nextSchool": null,
-    "implementedOnBranch": 25,
-    "remainingToImplement": 0,
-    "remainingToVerify": 0,
-    "notes": "Protected technical certification of exactly 25 schools after independent original signed Chrome ZIP audit. Preserve four earlier NOT_REVIEWED holds; no Google indexing, manual accessibility, school photo rights, editorial human signoff, or next batch assignment claimed. Source-watch enrollment is source-code evidence.",
-    "noNextBatchAssigned": true,
-    "technicalAcceptance": {
-      "sourceCommit": "5fa4734b01750298833cafb98873d684ebfbc4c2",
-      "deploymentRunId": 51400965444,
-      "deploymentRunAttempt": 1,
-      "ledgerId": 8799600713,
-      "worker": "3f8d2e95-6481-4c67-ae07-1ee9c4ed8526",
-      "chromeRunId": 51404628881,
-      "chromeRunAttempt": 1,
-      "chromeJobId": 158832670216,
-      "artifactId": 17691768898,
-      "artifactBytes": 73598180,
-      "artifactSha256": "b38bf25b56debe08809eaa0a79b5f7dbe19c75a50f16d9f8eac7049be260169e",
-      "schoolCount": 25,
-      "viewports": [
-        1366,
-        390,
-        320
-      ],
-      "schoolCasesPassed": 75,
-      "countyCasesPassed": 25,
-      "associationCasesPassed": 12,
-      "independentPngDecodes": 75,
-      "googleSitemapEligible": 17,
-      "googlebotStagedBingOnly": 8,
-      "manifestGitBlob": "23b64dbdc2787f597a9a8bf3d0a15354f66081a7",
-      "officialSourceWatchGitBlob": "b86fc6e4692072ec90a479e31f7091434f7eecd0",
-      "officialSourceWatchWorkflowGitBlob": "b9378fb84df0b672896075683bd93b11b1b02f39"
-    }
+    "nextSchool": "san-antonio-lee",
+    "implementedOnBranch": 23,
+    "remainingToImplement": 2,
+    "remainingToVerify": 25,
+    "notes": "23 ordinary candidates plus two explicit held status-only rows, all 25 NOT_REVIEWED. No graduation without actual signed evidence and separate owner disposition for holds.",
+    "noNextBatchAssigned": true
   },
   "statusValues": [
     "NOT_REVIEWED",
@@ -32609,7 +32581,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/6ABBFB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/san-antonio-lee",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 45
     },
     {
       "id": "featured:san-antonio-legacy",
@@ -32623,7 +32595,7 @@
       "source": "src/data/high-school-football/featured-programs.ts",
       "url": "https://texasdefined.com/texas-high-school-football-teams/san-antonio-legacy",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 45
     },
     {
       "id": "uil:san-antonio-macarthur",
@@ -32637,7 +32609,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/5AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/san-antonio-macarthur",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 45
     },
     {
       "id": "uil:san-antonio-madison",
@@ -32651,7 +32623,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/6ABBFB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/san-antonio-madison",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 45
     },
     {
       "id": "uil:san-antonio-mccollum",
@@ -32665,7 +32637,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/5AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/san-antonio-mccollum",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 45
     },
     {
       "id": "uil:san-antonio-memorial",
@@ -32679,7 +32651,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/4AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/san-antonio-memorial",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 45
     },
     {
       "id": "uil:san-antonio-reagan",
@@ -32693,7 +32665,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/6ABBFB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/san-antonio-reagan",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 45
     },
     {
       "id": "uil:san-antonio-roosevelt",
@@ -32707,7 +32679,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/6ABBFB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/san-antonio-roosevelt",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 45
     },
     {
       "id": "uil:san-antonio-southside",
@@ -32721,7 +32693,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/5AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/san-antonio-southside",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 45
     },
     {
       "id": "uil:san-antonio-southwest",
@@ -32735,7 +32707,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/6ABBFB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/san-antonio-southwest",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 45
     },
     {
       "id": "uil:san-antonio-veterans-memorial",
@@ -32749,7 +32721,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/5AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/san-antonio-veterans-memorial",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 45
     },
     {
       "id": "uil:san-antonio-wagner",
@@ -32763,7 +32735,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/6ABBFB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/san-antonio-wagner",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 45
     },
     {
       "id": "uil:san-antonio-young-mens-leadership",
@@ -32777,7 +32749,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/3AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/san-antonio-young-mens-leadership",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 45
     },
     {
       "id": "uil:san-augustine",
@@ -32791,7 +32763,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/2AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/san-augustine",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 45
     },
     {
       "id": "uil:san-benito",
@@ -32805,7 +32777,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/6ABBFB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/san-benito",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 45
     },
     {
       "id": "uil:san-diego",
@@ -32819,7 +32791,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/3AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/san-diego",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 45
     },
     {
       "id": "uil:san-elizario",
@@ -32833,7 +32805,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/4AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/san-elizario",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 45
     },
     {
       "id": "uil:san-marcos",
@@ -32847,7 +32819,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/6ABBFB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/san-marcos",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 45
     },
     {
       "id": "uil:san-perlita",
@@ -32861,7 +32833,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/1AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/san-perlita",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 45
     },
     {
       "id": "uil:san-saba",
@@ -32875,7 +32847,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/2AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/san-saba",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 45
     },
     {
       "id": "uil:sanderson",
@@ -32889,7 +32861,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/1AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/sanderson",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 45
     },
     {
       "id": "uil:sanford-fritch",
@@ -32903,7 +32875,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/2AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/sanford-fritch",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 45
     },
     {
       "id": "uil:sanger",
@@ -32917,7 +32889,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/4AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/sanger",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 45
     },
     {
       "id": "uil:santa-anna",
@@ -32931,7 +32903,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/1AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/santa-anna",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 45
     },
     {
       "id": "uil:santa-fe",
@@ -32945,7 +32917,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/5AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/santa-fe",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 45
     },
     {
       "id": "uil:santa-gertrudis-acad",

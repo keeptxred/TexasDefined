@@ -186,16 +186,108 @@ const B039_HELD_STATUS = {
         "/texas-high-school-football-teams"
       ]
     ]
+  },
+  "san-antonio-legacy": {
+    "title": "San Antonio Legacy Football: Campus Identity Status",
+    "description": "This archived listing refers to Southwest Legacy High School. It is not a separate varsity team or an independently verified football record.",
+    "heading": "San Antonio Legacy football",
+    "identity": "The earlier San Antonio Legacy listing refers to Southwest Legacy High School, the Titans campus in Southwest ISD (NCES 484095012867), at 4495 SW Verano Parkway in Von Ormy. This is not North East ISD’s LEE Volunteers or Southwest High School’s Dragons.",
+    "sections": [
+      [
+        "Why is this listing held?",
+        "The separate registry name and Southwest Legacy refer to one physical high school. UIL’s 2026–28 alignment identifies Southwest Legacy in Conference 6A District 30. That assignment belongs to the actual Southwest Legacy campus, not to a second team represented by this archived listing."
+      ],
+      [
+        "Where should readers verify the campus and football information?",
+        "Use the official Southwest Legacy campus and district athletics sources. This archived listing is not a varsity schedule, current season record, or certification of a second team. We do not publish a second set of games or results."
+      ]
+    ],
+    "sources": [
+      [
+        "Official Southwest Legacy campus identity",
+        "https://swlhs.swisd.net/apps/news/article/1560216?categoryId=18910"
+      ],
+      [
+        "NCES Southwest Legacy campus record",
+        "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=484095012867"
+      ],
+      [
+        "UIL original 2026–28 football alignment",
+        "https://realignment.uiltexas.org/alignments/2026/6ABBFB2026.pdf"
+      ],
+      [
+        "Southwest ISD athletics source",
+        "https://www.swisd.net/apps/pages/index.jsp?pREC_ID=2318366&type=d&uREC_ID=2624505"
+      ]
+    ],
+    "internal": [
+      [
+        "Bexar County guide",
+        "/county/bexar"
+      ],
+      [
+        "Browse Texas high school football teams",
+        "/texas-high-school-football-teams"
+      ]
+    ]
+  },
+  "san-perlita": {
+    "title": "San Perlita Football: 2026 Varsity Status",
+    "description": "UIL’s June 15 revision omits San Perlita from six-man District 16. Current varsity tackle football participation and results have not been verified.",
+    "heading": "San Perlita football",
+    "identity": "This status page concerns San Perlita ISD in Willacy County, Texas, not a verified active varsity football schedule.",
+    "sections": [
+      [
+        "What does the revised UIL alignment show?",
+        "The original February 2026 UIL alignment listed San Perlita in Conference 1A Division II District 16. The revised June 15 official alignment lists Benavides, Pawnee, Runge and Westhoff Academy, not San Perlita. The old listing does not establish a current assignment."
+      ],
+      [
+        "Does school information establish a current varsity tackle football season?",
+        "The school athletics directory identifies coordinators, and the school website displays flag football material. Neither establishes a current varsity tackle football fixture or result. That absence is not proof of a game cancellation, forfeit or season cancellation."
+      ],
+      [
+        "How should a reader verify future updates?",
+        "Check a revised UIL alignment or an official school-issued varsity record. We withhold schedules, scores, season records and any assertion of a restart until appropriate evidence exists."
+      ]
+    ],
+    "sources": [
+      [
+        "UIL original 2026–28 football alignment",
+        "https://realignment.uiltexas.org/alignments/2026/1AD2FB2026.pdf"
+      ],
+      [
+        "UIL June 15 revised football alignment",
+        "https://www.uiltexas.org/files/alignments/1AD2FB_Rvsd6-15.pdf"
+      ],
+      [
+        "San Perlita ISD athletics",
+        "https://www.spisd.org/65621_3"
+      ],
+      [
+        "San Perlita ISD official site",
+        "https://www.spisd.org/"
+      ]
+    ],
+    "internal": [
+      [
+        "Willacy County guide",
+        "/county/willacy"
+      ],
+      [
+        "Browse Texas high school football teams",
+        "/texas-high-school-football-teams"
+      ]
+    ]
   }
 } as const;
 export const B039_PATHWAY_REVISED_ALIGNMENT = 'https://www.uiltexas.org/files/alignments/FB2AD2_Rvsd10-19.pdf';
 export const B039_PAWNEE_REVISED_ALIGNMENT = 'https://www.uiltexas.org/files/alignments/1AD2FB_Rvsd6-15.pdf';
 export function isB039PathwayRemovedSlug(slug: string | undefined) {
   // Legacy name retained for existing callers; Priddy is the next explicitly removed held school.
-  return slug === 'pathway-academy' || slug === 'priddy';
+  return slug === 'pathway-academy' || slug === 'priddy' || slug === 'san-antonio-legacy' || slug === 'san-perlita';
 }
 export function getB039HeldFootballStatus(slug: string) {
-  if (slug === 'pathway-academy' || slug === 'pawnee' || slug === 'priddy') return B039_HELD_STATUS[slug];
+  if (slug === 'pathway-academy' || slug === 'pawnee' || slug === 'priddy' || slug === 'san-antonio-legacy' || slug === 'san-perlita') return B039_HELD_STATUS[slug];
   return null;
 }
 export function getB039ListedActivityNote(profilePath: string) {
@@ -204,6 +296,8 @@ export function getB039ListedActivityNote(profilePath: string) {
     : null;
 }
 export function getB039StatusCountyLink(county: string) {
+  if (county === 'bexar') return { href: '/texas-high-school-football-teams/san-antonio-legacy', label: 'San Antonio Legacy campus identity status', summary: 'Archived duplicate campus listing; not a separate varsity team.' };
+  if (county === 'willacy') return { href: '/texas-high-school-football-teams/san-perlita', label: 'San Perlita football status', summary: 'Omitted from the revised June 15 UIL alignment; current varsity tackle football unverified.' };
   if (county === 'mills') return { href: '/texas-high-school-football-teams/priddy', label: 'Priddy football status', summary: 'Omitted from UIL’s June 15 revised District 12 alignment; 2026 varsity participation unverified.' };
   if (county === 'howard') return { href: '/texas-high-school-football-teams/pathway-academy', label: 'Pathway Academy football status', summary: 'Originally listed in District 3; omitted from the October 19 revised UIL football alignment.' };
   if (county === 'bee') return { href: '/texas-high-school-football-teams/pawnee', label: 'Pawnee football status', summary: 'UIL lists Pawnee in District 16; its 2026 varsity activity and record remain unverified.' };
@@ -213,7 +307,7 @@ export function getB039StatusCountyLink(county: string) {
 export function getB039HeldFootballProfile(slug: string) {
   const status = getB039HeldFootballStatus(slug);
   if (!status) return null;
-  return { slug, displayName: slug === 'priddy' ? 'Priddy' : slug === 'pawnee' ? 'Pawnee' : 'Pathway Academy',
+  return { slug, displayName: slug === 'san-antonio-legacy' ? 'San Antonio Legacy' : slug === 'san-perlita' ? 'San Perlita' : slug === 'priddy' ? 'Priddy' : slug === 'pawnee' ? 'Pawnee' : 'Pathway Academy',
     program: null, identity: null, enrollmentLink: null, districtPeers: [], districtPath: null,
     venueLinks: [], privateAlignment: null, privateAdmissions: null, editorial: null,
     profileSummary: status.description, quickFacts: [], faq: [] };

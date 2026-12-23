@@ -21,11 +21,12 @@ jobs:
         with:
           node-version: '22'
       - run: node scripts/seo/generate-football-google-index-eligibility.mjs
+      - run: node --test scripts/seo/football-google-promotion-policy.test.mjs
       - uses: peter-evans/create-pull-request@v7
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
           branch: automation/google-football-index-eligibility
           base: main
-          commit-message: 'chore(seo): refresh verified Google football pages'
-          title: 'SEO: promote newly verified football pages in Google'
-          body: 'Generated from verified authority registry and fixed finalized owner GSC safety snapshot. No new deindexing of pages with recorded clicks.'
+          commit-message: 'chore(seo): refresh explicitly approved Google football pages'
+          title: 'SEO: refresh expressly approved football Google eligibility'
+          body: 'Generated from the fixed owner safety snapshot and separately approved editorial promotion evidence; exact held aliases are excluded. No bulk indexing request or technical-only promotion.'

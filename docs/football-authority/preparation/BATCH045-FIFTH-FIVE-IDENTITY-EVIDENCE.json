@@ -1,0 +1,40 @@
+{
+  "status": "SOURCE_PREP_ONLY",
+  "records": [
+    {
+      "slug": "sanderson",
+      "mascot": "Eagles",
+      "identitySource": "https://www.terrell.esc18.net/departments/athletics/high-school-football",
+      "watch": "https://www.terrell.esc18.net/departments/athletics/high-school-football",
+      "held": false
+    },
+    {
+      "slug": "sanford-fritch",
+      "mascot": "Eagles",
+      "identitySource": "https://www.sfisd.net/76675_2",
+      "watch": "https://www.sfisd.net/76675_2",
+      "held": false
+    },
+    {
+      "slug": "sanger",
+      "mascot": "Indians",
+      "identitySource": "https://www.sangerisd.net/departments/athletics/game-schedules",
+      "watch": "https://www.sangerisd.net/departments/athletics/game-schedules",
+      "held": false
+    },
+    {
+      "slug": "santa-anna",
+      "mascot": "Mountaineers",
+      "identitySource": "https://www.santaannaisd.net/football",
+      "watch": "https://www.santaannaisd.net/football",
+      "held": false
+    },
+    {
+      "slug": "santa-fe",
+      "mascot": "Indians",
+      "identitySource": "https://fan.hudl.com/usa/tx/santa-fe/organization/7052/santa-fe-high-school/team/17705/boys-varsity-football/",
+      "watch": "https://sfhs.sfisd.org/about/athletics",
+      "held": false
+    }
+  ]
+}

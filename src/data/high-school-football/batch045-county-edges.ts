@@ -1,0 +1,256 @@
+export const BATCH045_RUNTIME = [
+  {
+    "slug": "san-antonio-lee",
+    "county": "bexar",
+    "address": "1400 Jackson Keller Rd, San Antonio, TX 78213",
+    "nces": "483294003645",
+    "source": "https://www.tdlr.texas.gov/TABS/Search/Print/TABS2024008091",
+    "addressSource": "https://lee.neisd.net/Discover-Our-Campus/About-Us/Our-Campus/",
+    "name": "San Antonio LEE Volunteers",
+    "schedule": "https://lee.neisd.net/Student-Life/Discover-Your-Talents/Athletics/",
+    "mascot": "Volunteers"
+  },
+  {
+    "slug": "san-antonio-macarthur",
+    "county": "bexar",
+    "address": "2923 MacArthur View, San Antonio, TX 78217",
+    "nces": "483294003646",
+    "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=483294003646&Search=1",
+    "addressSource": "https://macarthur.neisd.net/Discover-Our-Campus/About-Us/Our-Campus/",
+    "name": "San Antonio MacArthur Brahmas",
+    "schedule": "https://macarthur.neisd.net/announcements/",
+    "mascot": "Brahmas"
+  },
+  {
+    "slug": "san-antonio-madison",
+    "county": "bexar",
+    "address": "5005 Stahl Rd, San Antonio, TX 78247",
+    "nces": "483294003647",
+    "source": "https://www.tdlr.texas.gov/TABS/Projects/EABPRJB8811336",
+    "addressSource": "https://madison.neisd.net/Discover-Our-Campus/About-Us/Our-Campus/",
+    "name": "San Antonio Madison Mavericks",
+    "schedule": "https://madison.neisd.net/Student-Life/Discover-Your-Talents/Athletics/Football/",
+    "mascot": "Mavericks"
+  },
+  {
+    "slug": "san-antonio-mccollum",
+    "county": "bexar",
+    "address": "500 W Formosa Blvd, San Antonio, TX 78221",
+    "nces": "482247002263",
+    "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=482247002263&Miles=10&SchoolPageNum=5&Search=1&Zip=78073",
+    "addressSource": "https://www.harlandale.net/o/mhs",
+    "name": "San Antonio McCollum Cowboys",
+    "schedule": "https://www.harlandale.net/o/mhs/news/",
+    "mascot": "Cowboys"
+  },
+  {
+    "slug": "san-antonio-memorial",
+    "county": "bexar",
+    "address": "1227 Memorial St, San Antonio, TX 78228",
+    "nces": "481815001628",
+    "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=481815001628&Miles=20&SchoolPageNum=4&Search=1&Zip=78237",
+    "addressSource": "https://memorial.eisd.net/",
+    "name": "San Antonio Memorial Minutemen",
+    "schedule": "https://memorial.eisd.net/o/mhs/live-feed",
+    "mascot": "Minutemen"
+  },
+  {
+    "slug": "san-antonio-reagan",
+    "county": "bexar",
+    "address": "19000 Ronald Reagan, San Antonio, TX 78258",
+    "nces": "483294008116",
+    "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=483294008116",
+    "addressSource": "https://reagan.neisd.net/contact-us",
+    "name": "San Antonio Reagan Rattlers",
+    "schedule": "https://reagan.neisd.net/Student-Life/Discover-Your-Talents/Athletics/Football/",
+    "mascot": "Rattlers"
+  },
+  {
+    "slug": "san-antonio-roosevelt",
+    "county": "bexar",
+    "address": "5110 Walzem Rd, San Antonio, TX 78218",
+    "nces": "483294003655",
+    "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=483294003655",
+    "addressSource": "https://roosevelt.neisd.net/contact-us",
+    "name": "San Antonio Roosevelt Rough Riders",
+    "schedule": "https://fan.hudl.com/usa/tx/san-antonio/organization/7486/roosevelt-high-school/team/18537/boys-varsity-football",
+    "mascot": "Rough Riders"
+  },
+  {
+    "slug": "san-antonio-southside",
+    "county": "bexar",
+    "address": "19190 US-281, San Antonio, TX 78221",
+    "nces": "484092004652",
+    "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=484092004652",
+    "addressSource": "https://southsideisd.org/shs/",
+    "name": "San Antonio Southside Cardinals",
+    "schedule": "https://southsideisd.org/athletics/",
+    "mascot": "Cardinals"
+  },
+  {
+    "slug": "san-antonio-southwest",
+    "county": "bexar",
+    "address": "11960 Dragon Ln, San Antonio, TX 78252",
+    "nces": "484095004658",
+    "source": "https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/6221/Nisd/819d9543-e906-434c-bc30-f8c70d3a4821/vatre-notice-of-election-english-for-posting.pdf?disposition=inline#page=15",
+    "addressSource": "https://swhs.swisd.net/apps/contact/",
+    "name": "San Antonio Southwest Dragons",
+    "schedule": "https://www.swisd.net/apps/pages/index.jsp?pREC_ID=2268893&type=d&uREC_ID=2624505",
+    "mascot": "Dragons"
+  },
+  {
+    "slug": "san-antonio-veterans-memorial",
+    "county": "bexar",
+    "address": "7618 Evans Rd, San Antonio, TX 78266",
+    "nces": "482499012976",
+    "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=482499012976",
+    "addressSource": "https://veteransmemorial.judsonisd.org/o/veteransmemorial/live_feeds/12689920",
+    "name": "Judson Veterans Memorial Patriots",
+    "schedule": "https://veteransmemorial.judsonisd.org/o/veteransmemorial/live-feed/",
+    "mascot": "Patriots"
+  },
+  {
+    "slug": "san-antonio-wagner",
+    "county": "bexar",
+    "address": "3000 N Foster Rd, San Antonio, TX 78244",
+    "nces": "482499010445",
+    "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=482499010445&DistrictID=4824990&SchoolPageNum=2&Search=1",
+    "addressSource": "https://wagner.judsonisd.org/",
+    "name": "San Antonio Wagner Thunderbirds",
+    "schedule": "https://wagner.judsonisd.org/o/wagner/live-feed",
+    "mascot": "Thunderbirds"
+  },
+  {
+    "slug": "san-antonio-young-mens-leadership",
+    "county": "bexar",
+    "address": "415 Gabriel St, San Antonio, TX 78202",
+    "nces": "483873013107",
+    "source": "https://www.bexar.org/DocumentCenter/View/49651/Aviso-De-Eleccion-North-East-Independent-School-District-Spanish#page=15",
+    "addressSource": "https://www.saisd.net/o/ymla/page/about/",
+    "name": "San Antonio YMLA Lions",
+    "schedule": "https://www.saisd.net/o/ymla/live-feed/",
+    "mascot": "Lions"
+  },
+  {
+    "slug": "san-augustine",
+    "county": "san-augustine",
+    "address": "1002 Barrett St, San Augustine, TX 75972",
+    "nces": "483876004414",
+    "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=483876004414&Miles=5&Search=1&Zip=75972",
+    "addressSource": "https://hs.saisd.us/apps/contact/",
+    "name": "San Augustine Wolves",
+    "schedule": "https://www.saisd.us/apps/pages/index.jsp?pREC_ID=1989236&type=d&uREC_ID=230539",
+    "mascot": "Wolves"
+  },
+  {
+    "slug": "san-benito",
+    "county": "cameron",
+    "address": "450 S Williams Rd, San Benito, TX 78586",
+    "nces": "483879004426",
+    "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=483879004426",
+    "addressSource": "https://sbhs.sbcisd.net/contact-us",
+    "name": "San Benito Greyhounds",
+    "schedule": "https://sbhs.sbcisd.net/athletics/athletic-department",
+    "mascot": "Greyhounds"
+  },
+  {
+    "slug": "san-diego",
+    "county": "duval",
+    "address": "235 S Hwy 359, San Diego, TX 78384",
+    "nces": "483882004430",
+    "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=483882004430",
+    "addressSource": "https://sdhs.sdisd.us/",
+    "name": "San Diego Vaqueros",
+    "schedule": "https://sdhs.sdisd.us/o/sdhs/athletics",
+    "mascot": "Vaqueros"
+  },
+  {
+    "slug": "san-elizario",
+    "county": "el-paso",
+    "address": "13981 Socorro Rd, San Elizario, TX 79849",
+    "nces": "483885004433",
+    "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=483885004433&Miles=10&Search=1&Zip=79838",
+    "addressSource": "https://sehs.seisd.net/contact-us",
+    "name": "San Elizario Eagles",
+    "schedule": "https://www.seisd.net/departments/athletics/high-school-athletic-schedules",
+    "mascot": "Eagles"
+  },
+  {
+    "slug": "san-marcos",
+    "county": "hays",
+    "address": "2601 Rattler Rd, San Marcos, TX 78666",
+    "nces": "483897004452",
+    "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=483897004452&Miles=20&SchoolPageNum=2&Search=1&Zip=78676",
+    "addressSource": "https://smhs.smcisd.net/contact-us",
+    "name": "San Marcos Rattlers",
+    "schedule": "https://smhs.smcisd.net/athletics/boys-athletics",
+    "mascot": "Rattlers"
+  },
+  {
+    "slug": "san-saba",
+    "county": "san-saba",
+    "address": "808 W Wallace, San Saba, TX 76877",
+    "nces": "483903004457",
+    "source": "https://nces.ed.gov/globallocator/index.asp?CS=FFE8C0A8&School=1&itemname=South&miles=20&search=1&sortby=name&zipcode=Res%2B%2B",
+    "addressSource": "https://www.san-saba.net/apps/pages/index.jsp?pREC_ID=958018&type=d&uREC_ID=444396",
+    "name": "San Saba Armadillos",
+    "schedule": "https://www.san-saba.net/apps/pages/index.jsp?pREC_ID=957734&type=d&uREC_ID=444129",
+    "mascot": "Armadillos"
+  },
+  {
+    "slug": "sanderson",
+    "county": "terrell",
+    "address": "302 N 2nd St, Sanderson, TX 79848",
+    "nces": "484242004837",
+    "source": "https://rptsvr1.tea.texas.gov/cgi/sas/broker?_debug=0&_program=perfrept.perfmast.sas&_service=marykay&ccyy=2024&dds_report=D5&from_tprs=2025&id=222901001&lev=C&prgopt=reports%2Fsrc%2Fsrc.sas",
+    "addressSource": "https://www.terrell.esc18.net/about-us",
+    "name": "Sanderson Eagles",
+    "schedule": "https://www.terrell.esc18.net/departments/athletics/high-school-football",
+    "mascot": "Eagles"
+  },
+  {
+    "slug": "sanford-fritch",
+    "county": "hutchinson",
+    "address": "538 Eagle Blvd, Fritch, TX 79036",
+    "nces": "483915004466",
+    "source": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?County=Hutchinson+County&ID=483915004466&Search=1&State=48",
+    "addressSource": "https://www.sfisd.net/46903_2",
+    "name": "Sanford-Fritch Eagles",
+    "schedule": "https://www.sfisd.net/76675_2",
+    "mascot": "Eagles"
+  },
+  {
+    "slug": "sanger",
+    "county": "denton",
+    "address": "3001 FM 455, Sanger, TX 76266",
+    "nces": "483918004468",
+    "source": "https://resources.finalsite.net/images/v1790693807/sangerisdnet/r42rhiy850jhycvtc3wq/CampusProfileSHS2026.pdf#page=1",
+    "addressSource": "https://shs.sangerisd.net/contact-us",
+    "name": "Sanger Indians",
+    "schedule": "https://www.sangerisd.net/departments/athletics/game-schedules",
+    "mascot": "Indians"
+  },
+  {
+    "slug": "santa-anna",
+    "county": "coleman",
+    "address": "701 Bowie, Santa Anna, TX 76878",
+    "nces": "483921004471",
+    "source": "https://rptsvr1.tea.texas.gov/cgi/sas/broker?_debug=0&_program=perfrept.perfmast.sas&_service=marykay&ccyy=2025&dds_report=D6&from_tprs=2025&id=042903001&lev=C&prgopt=reports%2Fsrc%2Fsrc.sas",
+    "addressSource": "https://www.santaannaisd.net/football",
+    "name": "Santa Anna Mountaineers",
+    "schedule": "https://www.santaannaisd.net/football",
+    "mascot": "Mountaineers"
+  },
+  {
+    "slug": "santa-fe",
+    "county": "galveston",
+    "address": "16000 Hwy 6, Santa Fe, TX 77510",
+    "nces": "483927004473",
+    "source": "https://rptsvr1.tea.texas.gov/cgi/sas/broker?_debug=0&_program=perfrept.perfmast.sas&_service=marykay&ccyy=2025&dds_report=D4&from_tprs=2025&id=084909001&lev=C&prgopt=reports%2Fsrc%2Fsrc.sas",
+    "addressSource": "https://sfhs.sfisd.org/",
+    "name": "Santa Fe Indians",
+    "schedule": "https://sfhs.sfisd.org/about/athletics",
+    "mascot": "Indians"
+  }
+] as const;
+export const BATCH045_COUNTY_EDGES = BATCH045_RUNTIME.map(({ slug, county, name }) => ({slug, county, name, context: "Verified school campus in this county; confirm the game venue separately."}));
