@@ -10,6 +10,8 @@ permissions:
   contents: read
 jobs:
   exact-responsive-before-after:
+    # This historical intervention must not require an already-fixed Worker to overflow again.
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'ops/b043-rotan-responsive-event-fence-20261223'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
