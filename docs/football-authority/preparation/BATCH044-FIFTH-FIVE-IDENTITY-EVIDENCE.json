@@ -1,0 +1,40 @@
+{
+  "status": "SOURCE_PREP_ONLY",
+  "records": [
+    {
+      "slug": "san-antonio-houston",
+      "mascot": "Hurricanes",
+      "identitySource": "https://www.saisd.net/article/2808046",
+      "watch": "https://www.saisd.net/o/samhouston/events",
+      "held": false
+    },
+    {
+      "slug": "san-antonio-jefferson",
+      "mascot": "Mustangs",
+      "identitySource": "https://www.saisd.net/article/3143778",
+      "watch": "https://www.saisd.net/o/jefferson/events",
+      "held": false
+    },
+    {
+      "slug": "san-antonio-johnson",
+      "mascot": "Jaguars",
+      "identitySource": "https://johnson.neisd.net/Discover-Our-Campus/About-Us/Our-Campus/",
+      "watch": "https://johnson.neisd.net/Student-Life/Discover-Your-Talents/Athletics/Football/",
+      "held": false
+    },
+    {
+      "slug": "san-antonio-kennedy",
+      "mascot": "Rockets",
+      "identitySource": "https://www.eisd.net/o/jfk/",
+      "watch": "https://www.eisd.net/o/jfk/live-feed",
+      "held": false
+    },
+    {
+      "slug": "san-antonio-lanier",
+      "mascot": "Voks",
+      "identitySource": "https://schools.saisd.net/o/saisd/page/lanier-high-school-graduation-2026",
+      "watch": "https://www.saisd.net/o/lanier/live-feed",
+      "held": false
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "status": "SOURCE_PREP_ONLY",
+  "records": [
+    {
+      "slug": "san-antonio-burbank",
+      "mascot": "Bulldogs",
+      "identitySource": "https://www.saisd.net/article/2202399",
+      "watch": "https://www.saisd.net/o/burbank/events",
+      "held": false
+    },
+    {
+      "slug": "san-antonio-central-catholic",
+      "mascot": "Buttons",
+      "identitySource": "https://www.cchs-satx.org/apps/pages/athletics_social_media",
+      "watch": "https://www.cchs-satx.org/apps/events/",
+      "held": false
+    },
+    {
+      "slug": "san-antonio-christian",
+      "mascot": "Lions",
+      "identitySource": "https://www.sachristian.org/athletics/",
+      "watch": "https://gosachristian.rankone.com/",
+      "held": false
+    },
+    {
+      "slug": "san-antonio-churchill",
+      "mascot": "Chargers",
+      "identitySource": "https://churchill.neisd.net/Discover-Our-Campus/About-Us/Our-Campus/",
+      "watch": "https://churchill.neisd.net/Student-Life/Discover-Your-Talents/Athletics/index.html",
+      "held": false
+    },
+    {
+      "slug": "san-antonio-cole",
+      "mascot": "Cougars",
+      "identitySource": "https://fan.hudl.com/usa/tx/san-antonio/organization/16225/cole-high-school",
+      "watch": "https://rgcole.fshisd.net/",
+      "held": false
+    }
+  ]
+}

@@ -62,7 +62,19 @@ jobs:
         if: github.event_name != 'pull_request'
         env:
           FOOTBALL_SOURCE_REVIEW_REPORT: artifacts/football-source-watch/report.json
-        run: node scripts/data/check-football-authority-official-sources.mjs --probe
+        shell: bash
+        run: |
+          set -euo pipefail
+          if node --input-type=module -e 'import {readFileSync} from "node:fs";import {selectSourceCohort,TAPPS_ALIGNMENT_ID} from "./scripts/data/check-football-authority-official-sources.mjs";const l=JSON.parse(readFileSync("docs/football-authority/official-source-watch.json","utf8"));process.exit(selectSourceCohort(l).some(r=>r.slug===TAPPS_ALIGNMENT_ID)?0:1)'; then
+            CHROME_BIN="$(command -v google-chrome || command -v chromium || command -v chromium-browser || true)"
+            if [[ -n "$CHROME_BIN" ]] && npm install --prefix /tmp/td-tapps-source-watch --no-save --no-package-lock --ignore-scripts playwright-core@1.56.1; then
+              export TAPPS_ALIGNMENT_CHROME_BIN="$CHROME_BIN"
+              export TAPPS_ALIGNMENT_BROWSER_MODULE=/tmp/td-tapps-source-watch/node_modules/playwright-core/index.mjs
+            else
+              echo 'TAPPS browser prerequisites failed; source observation will enter the existing corrective action queue.'
+            fi
+          fi
+          node scripts/data/check-football-authority-official-sources.mjs --probe
       - name: Preserve official-source change evidence
         if: always() && github.event_name != 'pull_request'
         uses: actions/upload-artifact@v4
@@ -91,12 +103,13 @@ jobs:
           console.log('Automated observation on '+r.checkedAt+' (UTC). **Do not interpret document changes as verified scores or coaching changes.**');
           console.log('Do not copy from an unauthorized provider, invent results, replace official photos, or bypass protected checks.');
           console.log('');
+          let tappsQueued=false;
           for(const [label,key] of [['Official-source content changed','sourceChanges'],['Football calendar review date reached','reviewDue'],['Official source unavailable/redirected','failures']]){
             console.log('## '+label);
             console.log('');
             const items=r[key];
             if(!items.length){console.log('None.');console.log('');continue;}
-            for(const item of items){ const canonical=item.slug==='uil-2026-alignment'?'Statewide UIL alignment evidence':'https://texasdefined.com/texas-high-school-football-teams/'+item.slug; console.log('- '+canonical+' — '+item.url+' — '+label+' — '+(item.message||item.error||(item.reviewAfter?'Review date '+item.reviewAfter:'Check source and cross-verify data.'))+' — ACTION: inspect source facts, implement verified correction or original addition in existing school dossier, protected test/merge/deploy and live regrade; record independent evidence or blocker.'); }
+            for(const item of items){ if(item.slug==='tapps-2026-27-football-alignment') { if(tappsQueued)continue; tappsQueued=true; console.log('- TAPPS 2026/27 Football activity 14 — '+item.url+' — ACTION: review exact year and district rows against https://tapps.biz/home/tapps-26-28-alignment/ and applicable school schedules; reconcile all current TAPPS Football guides including Antonian, Central Catholic, San Antonio Christian, Holy Cross, and New Braunfels Christian. Independently verify changed assignments or withdrawals, preserve separate six-man activity 15 and do not infer format or scores. Implement only evidence-backed scoped corrections in existing dossiers, protected test/merge/deploy, then verify public pages and regrade; keep this action open until resolved.'); continue; } const canonical=item.slug==='uil-2026-alignment'?'Statewide UIL alignment evidence':'https://texasdefined.com/texas-high-school-football-teams/'+item.slug; console.log('- '+canonical+' — '+item.url+' — '+label+' — '+(item.message||item.error||(item.reviewAfter?'Review date '+item.reviewAfter:'Check source and cross-verify data.'))+' — ACTION: inspect source facts, implement verified correction or original addition in existing school dossier, protected test/merge/deploy and live regrade; record independent evidence or blocker.'); }
             console.log('');
           }
           console.log('Canonical school dossiers require independent factual verification. The authorized score workflow can propose checked PRs only when an approved score feed is configured.');

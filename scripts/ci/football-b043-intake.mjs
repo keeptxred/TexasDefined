@@ -1,3 +1,4 @@
+import {batch044PreAssignmentView} from './football-b044-intake.mjs';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 export const B043_BASE_BLOB='467d20b73354e1376c03670865ff1f1c3d2bc679';
@@ -37,7 +38,7 @@ function reverse(reg,pin,assignment) {
  try{return blob(prior)===pin&&same(assign(prior,pin,assignment),reg)?prior:reg;}catch{return reg;}
 }
 export function assignBatch043(reg){return assign(reg,B043_BASE_BLOB,B043_ASSIGNMENT);}
-export function batch043PreAssignmentView(reg){return reverse(batch043PendingView(reg),B043_BASE_BLOB,B043_ASSIGNMENT);}
+export function batch043PreAssignmentView(reg){return reverse(batch043PendingView(batch044PreAssignmentView(reg)),B043_BASE_BLOB,B043_ASSIGNMENT);}
 export function batch043LiveEvidenceScope(reg){
  if(reg?.batch?.number!==43||certifiedBatch043(reg))return false;
  assert.notEqual(batch043PreAssignmentView(reg),reg,'invalid exact B043 intake');return true;
