@@ -1073,7 +1073,7 @@ export function qualifyPriorDeployJob(payload) {
   if (job.run_id === imageIncident.runId && job.id === imageIncident.jobId
       && failures.length === 1 && failures[0] === imageIncident.failedStep) {
     const source = readFileSync('src/routes/article.$slug.tsx', 'utf8');
-    if (!source.includes('Britten(?:%2520|%20| )USA')) {
+    if (!source.includes('(await import("@/data/image-rights")).imageRightsFor(article.hero.src)') || source.includes('Britten(?:%2520|%20| )USA')) {
       throw Error('The verified image-rights source gate is not repaired');
     }
     return { eligible: true, mode: 'exact-image-rights-incident-assets-only',
