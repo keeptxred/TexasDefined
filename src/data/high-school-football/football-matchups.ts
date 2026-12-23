@@ -1,4 +1,5 @@
 import snapshot from './football-matchups.snapshot.json';
+export { footballMatchupIsPastUnconfirmed, footballMatchupPath } from './football-matchup-metadata';
 
 export type FootballTeam = {
   name: string;
@@ -30,20 +31,6 @@ export type FootballMatchup = {
   round?: 'bi-district' | 'area' | 'regional' | 'quarterfinal' | 'semifinal' | 'final';
 };
 
-// Treat a still-unsourced scheduled result as unconfirmed after its listed
-// game date has clearly passed. Wait 48 hours from UTC start of the game day:
-// this avoids incorrectly calling a Texas Friday-evening kickoff past merely
-// because UTC already rolled to Saturday. Never infer completion or a final.
-export function footballMatchupIsPastUnconfirmed(
-  game: Pick<FootballMatchup, 'date' | 'status'>,
-  nowMillis: number = Date.now(),
-): boolean {
-  if (game.status === 'final') return false;
-  const startOfDateUtc = Date.parse(game.date + 'T00:00:00Z');
-  return Number.isFinite(startOfDateUtc) &&
-    nowMillis >= startOfDateUtc + 48 * 60 * 60 * 1000;
-}
-
 // This small, curated snapshot is not a live scoreboard. Never manufacture a score
 // from kickoff dates or advance a winner without a verified final.
 export const footballSnapshotUpdatedAt = snapshot.updatedAt;
@@ -57,10 +44,6 @@ export function getFootballMatchup(slug: string) {
 
 export function footballTeamPath(team: FootballTeam) {
   return '/texas-high-school-football-teams/' + team.slug;
-}
-
-export function footballMatchupPath(game: FootballMatchup) {
-  return '/texas-high-school-football-matchups/' + game.slug;
 }
 
 export function getFootballBracketGames(classification: string, division: 1 | 2) {
