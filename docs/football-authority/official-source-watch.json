@@ -495,7 +495,28 @@
       "www.ruskathletics.com",
       "www.sabinalisd.net",
       "www.sabinepass.net",
-      "www.sscisd.net"
+      "www.sscisd.net",
+      "www.saginawathletics.com",
+      "www.saintjoisd.net",
+      "www.saladoathletics.com",
+      "www.centralbobcats.org",
+      "www.grapecreekisd.net",
+      "www.lakeviewchiefs.org",
+      "www.tlca-sanangelo.com",
+      "cambridge.ahisd.net",
+      "www.antonian.org",
+      "www.saisd.net",
+      "www.cchs-satx.org",
+      "gosachristian.rankone.com",
+      "churchill.neisd.net",
+      "rgcole.fshisd.net",
+      "echs.ecisd.net",
+      "www.harlandale.net",
+      "schools.saisd.net",
+      "www.holycross-sa.org",
+      "johnson.neisd.net",
+      "www.eisd.net",
+      "tms.tapps.biz"
     ],
     "sourceCountCap": 1500,
     "perSourceTimeoutMs": 12000,
@@ -4078,6 +4099,188 @@
       "slug": "sadler-s-and-s-consolidated",
       "url": "https://www.sscisd.net/66988",
       "reviewAfter": "2027-03-22",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "saginaw",
+      "url": "https://www.saginawathletics.com/sport/football/boys/?tab=schedule",
+      "reviewAfter": "2027-03-23",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "saint-jo",
+      "url": "https://www.saintjoisd.net/85120_2",
+      "reviewAfter": "2027-03-23",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "salado",
+      "url": "https://www.saladoathletics.com/sport/football/boys/?tab=schedule",
+      "reviewAfter": "2027-03-23",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "san-angelo-central",
+      "url": "https://www.centralbobcats.org/sport/football/boys/",
+      "reviewAfter": "2027-03-23",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "san-angelo-grape-creek",
+      "url": "https://www.grapecreekisd.net/apps/pages/Football",
+      "reviewAfter": "2027-03-23",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "san-angelo-lake-view",
+      "url": "https://www.lakeviewchiefs.org/sport/football/boys/",
+      "reviewAfter": "2027-03-23",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "san-angelo-texas-leadership",
+      "url": "https://www.tlca-sanangelo.com/athletics/schedules-information",
+      "reviewAfter": "2027-03-23",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "san-antonio-alamo-heights",
+      "url": "https://cambridge.ahisd.net/o/ahisd/page/ahisdathletics",
+      "reviewAfter": "2027-03-23",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "san-antonio-antonian",
+      "url": "https://www.antonian.org/athletics",
+      "reviewAfter": "2027-03-23",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "san-antonio-brackenridge",
+      "url": "https://www.saisd.net/o/brackenridge/events",
+      "reviewAfter": "2027-03-23",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "san-antonio-burbank",
+      "url": "https://www.saisd.net/o/burbank/events",
+      "reviewAfter": "2027-03-23",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "san-antonio-central-catholic",
+      "url": "https://www.cchs-satx.org/apps/events/",
+      "reviewAfter": "2027-03-23",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "san-antonio-christian",
+      "url": "https://gosachristian.rankone.com/",
+      "reviewAfter": "2027-03-23",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "san-antonio-churchill",
+      "url": "https://churchill.neisd.net/Student-Life/Discover-Your-Talents/Athletics/index.html",
+      "reviewAfter": "2027-03-23",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "san-antonio-cole",
+      "url": "https://rgcole.fshisd.net/",
+      "reviewAfter": "2027-03-23",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "san-antonio-e-central",
+      "url": "https://echs.ecisd.net/about-us/calendar",
+      "reviewAfter": "2027-03-23",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "san-antonio-edison",
+      "url": "https://www.saisd.net/o/edison/page/athletic-schedule",
+      "reviewAfter": "2027-03-23",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "san-antonio-harlandale",
+      "url": "https://www.harlandale.net/o/hhs/events",
+      "reviewAfter": "2027-03-23",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "san-antonio-highlands",
+      "url": "https://schools.saisd.net/o/highlands",
+      "reviewAfter": "2027-03-23",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "san-antonio-holy-cross",
+      "url": "https://www.holycross-sa.org/vnews/display.v/SEC/Athletics%7CWelcome%20HC%20Fans%21",
+      "reviewAfter": "2027-03-23",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "san-antonio-houston",
+      "url": "https://www.saisd.net/o/samhouston/events",
+      "reviewAfter": "2027-03-23",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "san-antonio-jefferson",
+      "url": "https://www.saisd.net/o/jefferson/events",
+      "reviewAfter": "2027-03-23",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "san-antonio-johnson",
+      "url": "https://johnson.neisd.net/Student-Life/Discover-Your-Talents/Athletics/Football/",
+      "reviewAfter": "2027-03-23",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "san-antonio-kennedy",
+      "url": "https://www.eisd.net/o/jfk/live-feed",
+      "reviewAfter": "2027-03-23",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "san-antonio-lanier",
+      "url": "https://www.saisd.net/o/lanier/live-feed",
+      "reviewAfter": "2027-03-23",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "tapps-2026-27-football-alignment",
+      "url": "https://tms.tapps.biz/embed-code/alignments/TVE9PQ==?academicYear=3",
+      "reviewAfter": "2026-12-23",
       "contentFingerprint": null,
       "lastObservedAt": null
     }

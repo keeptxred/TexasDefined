@@ -1,0 +1,40 @@
+{
+  "status": "SOURCE_PREP_ONLY",
+  "records": [
+    {
+      "slug": "saginaw",
+      "mascot": "Rough Riders",
+      "identitySource": "https://shs.emsisd.com/about-us",
+      "watch": "https://www.saginawathletics.com/sport/football/boys/?tab=schedule",
+      "held": false
+    },
+    {
+      "slug": "saint-jo",
+      "mascot": "Panthers",
+      "identitySource": "https://www.saintjoisd.net/85120_2",
+      "watch": "https://www.saintjoisd.net/85120_2",
+      "held": false
+    },
+    {
+      "slug": "salado",
+      "mascot": "Eagles",
+      "identitySource": "https://shs.saladoisd.org/departments/athletics/athletic-schedules",
+      "watch": "https://www.saladoathletics.com/sport/football/boys/?tab=schedule",
+      "held": false
+    },
+    {
+      "slug": "san-angelo-central",
+      "mascot": "Bobcats",
+      "identitySource": "https://central.saisd.org/connect/news-item/~board/news/post/campus-spotlight-central-high-school-where-bobcats-pursue-hopes-and-dreams-starting-with-one-person-one-thing",
+      "watch": "https://www.centralbobcats.org/sport/football/boys/",
+      "held": false
+    },
+    {
+      "slug": "san-angelo-grape-creek",
+      "mascot": "Eagles",
+      "identitySource": "https://www.grapecreekisd.net/apps/pages/Football",
+      "watch": "https://www.grapecreekisd.net/apps/pages/Football",
+      "held": false
+    }
+  ]
+}

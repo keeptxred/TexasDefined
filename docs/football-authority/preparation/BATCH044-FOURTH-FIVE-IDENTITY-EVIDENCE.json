@@ -1,0 +1,40 @@
+{
+  "status": "SOURCE_PREP_ONLY",
+  "records": [
+    {
+      "slug": "san-antonio-e-central",
+      "mascot": "Hornets",
+      "identitySource": "https://www.ecisd.net/departments/marketing-communications/district-brand-guide",
+      "watch": "https://echs.ecisd.net/about-us/calendar",
+      "held": false
+    },
+    {
+      "slug": "san-antonio-edison",
+      "mascot": "Golden Bears",
+      "identitySource": "https://www.saisd.net/o/edison/article/2770482",
+      "watch": "https://www.saisd.net/o/edison/page/athletic-schedule",
+      "held": false
+    },
+    {
+      "slug": "san-antonio-harlandale",
+      "mascot": "Indians",
+      "identitySource": "https://www.harlandale.net/o/hhs/page/about-the-school/",
+      "watch": "https://www.harlandale.net/o/hhs/events",
+      "held": false
+    },
+    {
+      "slug": "san-antonio-highlands",
+      "mascot": "Owls",
+      "identitySource": "https://schools.saisd.net/upload/page/0026/Highlands%20Owl%20News-2-27-23.pdf#page=1",
+      "watch": "https://schools.saisd.net/o/highlands",
+      "held": false
+    },
+    {
+      "slug": "san-antonio-holy-cross",
+      "mascot": "Knights",
+      "identitySource": "https://www.holycross-sa.org/vnews/display.v/ART/594c15be92b3b",
+      "watch": "https://www.holycross-sa.org/vnews/display.v/SEC/Athletics%7CWelcome%20HC%20Fans%21",
+      "held": false
+    }
+  ]
+}
