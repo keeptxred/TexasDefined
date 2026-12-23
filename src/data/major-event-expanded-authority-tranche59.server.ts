@@ -232,7 +232,7 @@ const records: ChristmasExtendedRecord[] = [
     "venue": "Moody Gardens · 1 Hope Boulevard, Galveston",
     "officialUrl": "https://www.moodygardens.com/holiday-season",
     "sourceCheckedAt": "2026-12-22",
-    "seoTitle": "Moody Gardens Holiday in the Gardens 2026: Lights, ICE LAND & Tickets",
+    "seoTitle": "Moody Gardens Holiday in the Gardens 2026–27",
     "seoDescription": "Holiday in the Gardens runs Nov. 21, 2026–Jan. 2, 2027. Compare the Galveston lights trail, ICE LAND, holiday passes, free parking and family attractions.",
     "whyItMatters": "Holiday in the Gardens is the resort-wide Galveston holiday festival that connects the mile-long Holiday Lights Trail (formerly Festival of Lights), the independently featured ICE LAND: Caribbean Christmas, holiday films, skating, slides, dining and shows. Visitors should decide between a light-trail outing and a multi-attraction evening before choosing admissions.",
     "quickFacts": [
