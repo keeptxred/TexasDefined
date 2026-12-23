@@ -3,6 +3,7 @@ import { createRequire } from 'node:module';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { readFileSync } from 'node:fs';
 import { evergreenTargets, readBryanCommittedGuideDates } from '../events/refresh-bryan-evergreen.mjs';
+import { bryanContrastAudit } from './bryan-contrast-audit.mjs';
 import { deriveBryanCalendarScope, verifyBryanCalendarWitness } from './bryan-qa-calendar-scope.mjs';
 const require=createRequire(import.meta.url);
 const {chromium}=require('/tmp/td-bryan-qa/node_modules/playwright-core');
@@ -56,7 +57,7 @@ try{
    const row={path:target.path,mode:mode.name,errors:[],checks:{}};report.rows.push(row);
    const context=await browser.newContext({viewport:{width:mode.width,height:mode.height},javaScriptEnabled:mode.js,deviceScaleFactor:1});
    const page=await context.newPage();page.on('pageerror',e=>row.errors.push('JS: '+e.message));
-   if(mode.js)await page.addInitScript(()=>{window.__lcp=null;try{new PerformanceObserver(l=>{for(const e of l.getEntries())window.__lcp=e.startTime}).observe({type:'largest-contentful-paint',buffered:true})}catch{}});
+   if(mode.js)await page.addInitScript(()=>{window.__lcp=null;try{new PerformanceObserver(l=>{for(const e of l.getEntries()){window.__lcp=e.startTime;window.__lcpEntry={startTime:e.startTime,loadTime:e.loadTime,renderTime:e.renderTime,size:e.size,url:e.url||null,tag:e.element?.tagName??null,selector:e.element?.id||null}}}).observe({type:'largest-contentful-paint',buffered:true})}catch{}});
    try{
     const res=await page.goto(origin+target.path,{waitUntil:'domcontentloaded',timeout:55000});
     row.checks.http=res?.status()===200;row.workerVersion=res?.headers()['x-texasdefined-worker-version'];
@@ -67,7 +68,7 @@ try{
     row.details=await page.evaluate(()=>{
       const schemas=[];let invalid=0;
       for(const s of document.querySelectorAll('script[type="application/ld+json"]'))try{const v=JSON.parse(s.textContent);schemas.push(...(Array.isArray(v)?v:v['@graph']??[v]))}catch{invalid++}
-      return {metaModified:document.querySelector('meta[property="article:modified_time"]')?.content??'',modified:schemas.filter(node=>[node['@type']].flat().includes('WebPage')).map(node=>node.dateModified).filter(Boolean),title:document.title,description:document.querySelector('meta[name=description]')?.content??'',canonical:document.querySelector('link[rel=canonical]')?.href,robots:document.querySelector('meta[name=robots]')?.content??'',h1:[...document.querySelectorAll('h1')].map(e=>e.innerText),types:schemas.flatMap(v=>[v['@type']].flat()),invalid,body:document.body.innerText,links:[...document.querySelectorAll('main a[href]')].map(a=>a.href),overflow:document.documentElement.scrollWidth-innerWidth,missingAlt:[...document.querySelectorAll('main img:not([alt])')].length,lcpMs:window.__lcp??null,navMs:performance.getEntriesByType('navigation')[0]?.domContentLoadedEventEnd??null};
+      return {metaModified:document.querySelector('meta[property="article:modified_time"]')?.content??'',modified:schemas.filter(node=>[node['@type']].flat().includes('WebPage')).map(node=>node.dateModified).filter(Boolean),title:document.title,description:document.querySelector('meta[name=description]')?.content??'',canonical:document.querySelector('link[rel=canonical]')?.href,robots:document.querySelector('meta[name=robots]')?.content??'',h1:[...document.querySelectorAll('h1')].map(e=>e.innerText),types:schemas.flatMap(v=>[v['@type']].flat()),invalid,body:document.body.innerText,links:[...document.querySelectorAll('main a[href]')].map(a=>a.href),overflow:document.documentElement.scrollWidth-innerWidth,missingAlt:[...document.querySelectorAll('main img:not([alt])')].length,lcpMs:window.__lcp??null,lcpEntry:window.__lcpEntry??null,navMs:performance.getEntriesByType('navigation')[0]?.domContentLoadedEventEnd??null,navigation:(()=>{const n=performance.getEntriesByType('navigation')[0];return n?{responseStart:n.responseStart,responseEnd:n.responseEnd,domInteractive:n.domInteractive,domContentLoadedEventEnd:n.domContentLoadedEventEnd}:null})(),lcpResource:(()=>{const u=window.__lcpEntry?.url;if(!u)return null;const r=performance.getEntriesByName(u,'resource').at(-1);return r?{startTime:r.startTime,responseStart:r.responseStart,responseEnd:r.responseEnd,duration:r.duration,transferSize:r.transferSize}:null})()};
     });
     const d=row.details;
     row.checks.h1=d.h1.length===1;
@@ -129,6 +130,10 @@ try{
      await page.addScriptTag({content:axe.source});
      row.axe=await page.evaluate(async()=>{const a=await window.axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']},resultTypes:['violations','incomplete']});return {violations:a.violations.map(v=>({id:v.id,impact:v.impact,targets:v.nodes.map(n=>n.target)})),incomplete:a.incomplete.map(v=>({id:v.id,targets:v.nodes.map(n=>n.target)}))}});
      row.checks.axe=row.axe.violations.length===0;
+     if(target.path==='/destination/downtown-bryan-historic-district'||target.path.startsWith('/events?location=county%3Abrazos')){
+      row.contrast=await page.evaluate(bryanContrastAudit,{district:target.path==='/destination/downtown-bryan-historic-district',calendar:target.path.startsWith('/events?'),incomplete:row.axe.incomplete});
+      row.checks.scopedIncompleteContrast=row.contrast.pass;
+     }
      await page.keyboard.press('Tab');row.checks.keyboard=await page.evaluate(()=>!!document.activeElement&&document.activeElement!==document.body);
      for(const href of d.links)if(/^(https:\/\/texasdefined\.com\/(?:city\/bryan|county\/brazos|destination\/downtown-bryan-historic-district|destination\/brazos-valley-museum-natural-history-bryan)|https:\/\/(?:www\.)?destinationbryan\.com\/|https:\/\/(?:www\.)?bryanlegends\.com\/|https:\/\/lakewalktx\.com\/|https:\/\/downtownbryan\.org\/|https:\/\/www\.eventeny\.com\/events\/january-first-friday)/.test(href))seenLinks.add(href);
      await page.evaluate(()=>window.scrollTo(0,0));

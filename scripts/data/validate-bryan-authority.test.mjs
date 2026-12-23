@@ -38,10 +38,10 @@ test('county and destination guides connect back to Bryan; no invented future pa
 test('Bryan current operator editions are distinct calendar records and the past holiday rows expire by Texas date', () => {
   const source=read('src/data/events/bryan-first-friday-2027.server.ts');
   const records=JSON.parse(source.match(/operatorRecords: TexasEventRecord\[\] = (\[[\s\S]*?\]);/)[1]);
-  assert.equal(records.length,5);assert.equal(new Set(records.map(r=>r.id)).size,5);
-  assert.deepEqual(records.map(r=>[r.startDate,r.startTime,r.endDate??null,r.endTime]),[['2026-12-31','7:00 PM','2027-01-01','12:30 AM'],['2027-01-10','1:00 PM',null,'2:30 PM'],['2027-01-15','4:30 PM',null,'6:30 PM'],['2027-01-17','1:00 PM',null,'2:30 PM'],['2027-01-10','3:00 PM',null,'6:00 PM']]);
+  assert.equal(records.length,9);assert.equal(new Set(records.map(r=>r.id)).size,9);
+  assert.deepEqual(records.map(r=>[r.startDate,r.startTime,r.endDate??null,r.endTime]),[['2026-12-31','7:00 PM','2027-01-01','12:30 AM'],['2027-01-10','1:00 PM',null,'2:30 PM'],['2027-01-15','4:30 PM',null,'6:30 PM'],['2027-01-17','1:00 PM',null,'2:30 PM'],['2027-01-10','3:00 PM',null,'6:00 PM'],['2026-12-22','8:00 PM',null,'10:00 PM'],['2026-12-29','8:00 PM',null,'10:00 PM'],['2027-01-05','8:00 PM',null,'10:00 PM'],['2027-01-12','8:00 PM',null,'10:00 PM']]);
   for(const event of records){assert.equal(event.countySlug,'brazos');assert.ok(['scheduled','cancelled'].includes(event.status));if(event.status==='cancelled')assert.match(event.summary,/organizer explicitly cancelled this dated occurrence/);assert.match(event.guidePath,/^\/events\?location=county%3Abrazos&start=/);assert.ok(!event.image&&!event.ticketing);}
-  assert.match(records[0].officialEventUrl,/eventbrite\.com\/e\/tie-ing-up-the-year/);assert.match(records[1].officialEventUrl,/messinahof\.com\/events\/john-15-pruning-experience/);assert.match(records[4].officialEventUrl,/thekimbell\.com\/calendar-1\/hometown-sessions/);
+  assert.match(records[0].officialEventUrl,/eventbrite\.com\/e\/tie-ing-up-the-year/);assert.match(records[1].officialEventUrl,/messinahof\.com\/events\/john-15-pruning-experience/);assert.match(records[4].officialEventUrl,/thekimbell\.com\/calendar-1\/hometown-sessions/);for(const owl of records.slice(5)){assert.equal(owl.slug,'bryan-owl-trivia');assert.match(owl.officialEventUrl,/destinationbryan\.com\/events\/trivia-night-at-the-owl-2/);}
   assert.match(read('src/data/events/texas-event-records.server.ts'),/getVerifiedBryanOperatorCalendarEvents\(\)/);
   const christmas=read('src/data/events/christmas-community-2026.server.ts');
   const magic=christmas.split('"slug": "bryan-2026-holiday-magic-sue-haswell"')[1].split('\n  },')[0];assert.match(magic,/"startDate": "2026-12-08"/);assert.match(magic,/www\.bryantx\.gov\/special-events\/holiday-magic/);assert.doesNotMatch(magic,/"startDate": "2026-12-03"/);
@@ -121,4 +121,21 @@ test('Bryan district dated substantive edit has explicit paragraph links; histor
   const route = read('src/routes/destination.$slug.tsx');
   assert.match(route,/Boolean\(destination\.bodyReferences\)/);
   assert.match(route,/dateTime=\{destination\.updatedAt\}/);
+});
+
+test('Bryan text-first related cards preserve links and do not advertise failed thumbnail bytes', () => {
+  const body=read('src/data/related-destination-hero.ts').split('export function omitBryanRelatedThumbnail')[1].replace('owner: string, src: string): boolean','owner, src)');
+  const omit=Function('return function omitBryanRelatedThumbnail'+body)();
+  const owner='downtown-bryan-historic-district';
+  const commons='https://commons.wikimedia.org/wiki/Special:Redirect/file/';
+  for (const filename of ['Brazos valley museum of natural history.jpg','Port_Isabel_Texas_Lighthouse.jpg']) {
+    const remote=commons+encodeURIComponent(filename)+'?width=1600';
+    assert.equal(omit(owner,remote),true);
+    assert.equal(omit(owner,'/media/remote?'+new URLSearchParams({url:remote})),true);
+    assert.equal(omit('another-destination',remote),false);
+  }
+  assert.equal(omit(owner,commons+'Downtown%20Bryan.JPG'),false);
+  assert.equal(omit(owner,commons.replace('wikimedia.org','example.org')+'Port_Isabel_Texas_Lighthouse.jpg'),false);
+  assert.match(read('src/components/editorial/DestinationRelationships.tsx'),/omitPhoto=\{omitBryanRelatedThumbnail\(destination.slug, item.hero.src\)\}/);
+  assert.match(read('src/routes/destination.$slug.tsx'),/omitBryanRelatedThumbnail\(destination.slug, item.hero.src\) \? null/);
 });

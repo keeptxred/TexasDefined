@@ -11,7 +11,7 @@ import { heritagePhotoRightsForPath } from "@/data/heritage-photo-license-links"
 import { verifiedLocalParkCredit } from "@/data/verified-local-state-park-photo-credits";
 import { commonsHeroAttribution } from "@/lib/commons-hero-attribution";
 import { verifiedDevilsRiverPhotoRights } from "@/data/verified-devils-river-landscape";
-import { relatedDestinationHeroSrc } from "@/data/related-destination-hero";
+import { omitBryanRelatedThumbnail, relatedDestinationHeroSrc } from "@/data/related-destination-hero";
 import { AutoEntityLinks } from "@/components/content/AutoEntityLinks";
 import { AnswerSummary } from "@/components/content/AnswerSummary";
 import { isHoustonBotanicRecyclingOfferActive } from "@/lib/houston-botanic-recycles";
@@ -464,7 +464,7 @@ const indexable = audit.readyForIndexing && (isPrimaryTripPlannerDestination(des
       name: `Places related to ${destination.name}`,
       numberOfItems: relatedPlaces.length,
       itemListElement: relatedPlaces.map((item, index) => {
-        const sourceImage = relatedDestinationHeroSrc(item.slug, item.hero.src);
+        const sourceImage = omitBryanRelatedThumbnail(destination.slug, item.hero.src) ? null : relatedDestinationHeroSrc(item.slug, item.hero.src);
         return {
           "@type": "ListItem",
           position: index + 1,
