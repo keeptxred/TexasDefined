@@ -51,6 +51,9 @@ function checkPageHtml(id, html) {
     const now=Date.now(),winterActive=now>=Date.UTC(2026,11,18,6)&&now<Date.UTC(2027,0,4,6);
     const winterNotice=visible.includes("December 18, 2026 through January 3, 2027");
     const winterSource=tagAttributes(html,"a").some(tag=>hasAttribute(tag,"href")==="https://www.nctc.edu/events-calendar/events/winter-break---college-closed.php");
+    const veteransActive=now>=Date.UTC(2026,10,11,6)&&now<Date.UTC(2026,10,12,6);
+    const veteransNotice=visible.includes("IMPORTANT: NCTC lists all campuses CLOSED Wednesday, November 11, 2026");
+    record("museum-veterans-day-expiry",veteransNotice===veteransActive,"Expired active Veterans Day notice absent; historical source remains valid");
     record("museum-winter-closure",winterActive?(winterNotice&&winterSource):!winterNotice,"Current scoped winter-break notice and official event link (expired warning absent)");
     record("museum-recipient-reporting", html.includes("Duane E. Dewey") && html.includes("Roger Hugh C. Donlon"), "researched named recipient gallery context");
     record("museum-search-title", /<title[^>]*>[^<]*Medal of Honor Host City Museum[^<]*Gainesville/i.test(html), "unique museum-specific search title");

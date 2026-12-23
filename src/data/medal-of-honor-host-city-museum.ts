@@ -9,9 +9,10 @@ import type { Destination } from "./types";
  */
 // Time-limited visitor warning from NCTC's November 2026 events calendar.
 // It expires at local midnight in Gainesville (CST UTC−6), without another content deployment or manual seasonal audit.
-const veteransDayCampusClosure = Date.now() < Date.UTC(2026, 10, 12, 6)
-  ? "IMPORTANT: NCTC lists all campuses CLOSED Wednesday, November 11, 2026 (Veterans Day). Do not assume museum admission that day; verify any special access with museum staff. "
-  : "";
+export function veteransDayCampusClosure(now = Date.now()) {
+  return now >= Date.UTC(2026, 10, 11, 6) && now < Date.UTC(2026, 10, 12, 6);
+}
+const veteransDayClosureNote = "IMPORTANT: NCTC lists all campuses CLOSED Wednesday, November 11, 2026 (Veterans Day). Do not assume museum admission that day; verify any special access with museum staff. ";
 
 // Scoped operating notice from the event linked on the official NCTC museum page.
 // Gainesville is on Central Standard Time throughout this winter-break window.
@@ -70,7 +71,7 @@ export const medalOfHonorHostCityMuseumDestinations: Destination[] = [{
     },
   ],
   bestSeason: "A weekday visit can be planned year-round; regular and summer weekday hours differ. Verify campus holidays and event changes with North Central Texas College before driving.",
-  get entryNote() { return `${veteransDayCampusClosure}${campusWinterClosure() ? winterClosureNote : ""}Admission is free per the NCTC museum field-trip handbook. Regular posted hours: Monday–Thursday 8 a.m.–5 p.m., Friday 8 a.m.–noon; closed during ordinary weekend hours. The handbook separately lists summer Monday–Thursday 7:30 a.m.–5:30 p.m. and Friday closed. Confirm your date and building access at the official museum page.`; },
+  get entryNote() { return `${veteransDayCampusClosure() ? veteransDayClosureNote : ""}${campusWinterClosure() ? winterClosureNote : ""}Admission is free per the NCTC museum field-trip handbook. Regular posted hours: Monday–Thursday 8 a.m.–5 p.m., Friday 8 a.m.–noon; closed during ordinary weekend hours. The handbook separately lists summer Monday–Thursday 7:30 a.m.–5:30 p.m. and Friday closed. Confirm your date and building access at the official museum page.`; },
   address: "1525 W California St, Gainesville, TX 76240",
   officialUrl: "https://www.nctc.edu/museum/",
   managingAuthority: "North Central Texas College / Medal of Honor Host City Museum",
@@ -90,7 +91,7 @@ export const medalOfHonorHostCityMuseumDestinations: Destination[] = [{
     { topic: "hours", label: "Regular museum hours", detail: "Monday–Thursday 8 a.m.–5 p.m.; Friday 8 a.m.–noon. Check the official calendar for holidays and closures.", sourceUrl: "https://www.nctc.edu/museum/", checkedAt: "2026-11-08" },
     { topic: "hours", label: "Summer hours", detail: "NCTC's school-trip handbook lists Monday–Thursday 7:30 a.m.–5:30 p.m.; Friday closed during the summer schedule. Confirm which calendar currently applies.", sourceUrl: "https://www.nctc.edu/media/nctc/documents/pdf/Field%20Trip%20Handbook.pdf", checkedAt: "2026-11-08" },
     { topic: "reservations", label: "School group scheduling", detail: "School groups must book at least two weeks ahead; groups are capped at 100 including teachers and chaperones, with larger groups split across sessions.", sourceUrl: "https://www.nctc.edu/media/nctc/documents/pdf/Field%20Trip%20Handbook.pdf", checkedAt: "2026-11-08" },
-    ...(Date.now() < Date.UTC(2026, 10, 12, 6) ? [{
+    ...(veteransDayCampusClosure() ? [{
       topic: "hours" as const, label: "NCTC campus closure calendar",
       detail: "The NCTC calendar lists all campuses closed on November 11, 2026 (Veterans Day). Special museum access is not assumed.",
       sourceUrl: "https://www.nctc.edu/events-calendar/?day=11&month=11&search=day&year=2026",
@@ -121,7 +122,7 @@ export const medalOfHonorHostCityMuseumDestinations: Destination[] = [{
     "For school field trips, the logistics matter more than typical walk-in planning. NCTC requires reservations at least two weeks in advance, limits groups to 100 people including adults, asks for one chaperone per ten students, and requests arrival 15 minutes before the scheduled tour. It offers guided visits and self-guided activity-sheet options. Contact the museum for age-specific materials and any changes to these arrangements.",
     "Do not confuse the federal Medal of Honor with the Texas Legislative Medal of Honor, a separate state distinction. The Gainesville museum concentrates on the national award and Host City traditions; TexasDefined's Texas Medal of Honor stories guide supplies biographical background on Audie Murphy, Macario Garcia and Roy Benavidez. The two resources work best together without pretending every person in the article has a dedicated Gainesville exhibit.",
     "For accessibility, step-free routes, seating, hearing assistance, accessible parking, and sensory accommodations are not detailed sufficiently on the public museum page to make definite claims. Contact museum staff ahead of time at 940-668-3330 or MOH.HostCityMuseum@nctc.edu. A lack of published specifics should not be presented as evidence that an accommodation is unavailable.",
-    "See the original June 2025 KXII museum-opening coverage for a photograph of named recipient panels, and the government recipient indexes or published citations to check the wartime actions summarized here. The 2025 photo is a historical reference: current exhibit inventory has not been verified on-site. NCTC's official events calendar is the source for its November 11, 2026 campus closure, while its current museum page governs regular opening hours.",
+    "See the original June 2025 KXII museum-opening coverage for a photograph of named recipient panels, and the government recipient indexes or published citations to check the wartime actions summarized here. The 2025 photo is a historical reference: current exhibit inventory has not been verified on-site. NCTC's official events calendar recorded the November 11, 2026 campus closure; its current museum page governs regular opening hours.",
     "Sources and methodology: this independently written guide reconciles current NCTC museum hours with the handbook's summer schedule and earlier opening notices, and uses NCTC's Gainesville campus map to identify Building 2700. The separate CAF library memorial listing is treated as a different and potentially outdated facility description. Museum exhibits and accessibility details are presented conservatively; location coordinates derive from the OpenStreetMap museum record. No first-hand visit, current gallery inventory or special staff access is claimed. Published visitor guidance checked November 8–9, 2026; changing details require a fresh source review.",
   ],
   areaGuide: {
