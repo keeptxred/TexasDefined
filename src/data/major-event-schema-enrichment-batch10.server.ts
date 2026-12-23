@@ -89,8 +89,20 @@ export const majorEventSchemaEnrichmentBatch10: MajorEventSchemaEnrichment[] = [
   {
     slug: "east-texas-yamboree",
     organizer: organization("East Texas Yamboree Association", "https://www.yamboree.com/"),
+    image: {
+      url: "https://commons.wikimedia.org/wiki/Special:Redirect/file/Gilmer_September_2018_05_%28Upshur_County_Courthouse%29.jpg?width=1600",
+      alt: "Upshur County Courthouse at Gilmer's courthouse square, an East Texas Yamboree parade venue; September 2018 architectural photograph, not a Yamboree event photo",
+      sourceUrl: "https://commons.wikimedia.org/wiki/File:Gilmer_September_2018_05_(Upshur_County_Courthouse).jpg",
+      sourceType: "wikimedia",
+      licenseName: "CC BY-SA 4.0",
+      licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+      rightsNote: "Michael Barera, September 1, 2018; Wikimedia Commons, CC BY-SA 4.0. The organizer identifies courthouse square as the 2026 school-parade venue. Archival venue photograph, not a photograph of the Yamboree, its participants or current courthouse conditions. Wikimedia display resize and responsive crop may apply.",
+      exactLocation: true,
+      approvedForCommercialUse: true,
+    },
     sources: [
       { label: "East Texas Yamboree official 2026 site and nonprofit organizer", url: "https://www.yamboree.com/" },
+      { label: "East Texas Yamboree 2026 school parade at courthouse square (historical venue)", url: "https://www.yamboree.com/events-attractions/school-parade/" },
     ],
     verifiedAt: "2026-09-03",
   },
