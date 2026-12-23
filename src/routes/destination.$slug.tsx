@@ -336,7 +336,7 @@ export const Route = createFileRoute("/destination/$slug")({
     const audit: DestinationAuditResult = reviewedAustinAuthority
       ? reviewedAustinAuthority.audit
       : await loadDestinationAudit();
-    return { destination, graph, categories, regions, relatedArticles, relationshipGroups: relevantRelationshipGroups, dallasHeritage, imageRights, rights, ruskMuseum, audit, approvedPlannerLinks, somervilleNotices: destination.slug === "lake-somerville-state-park" ? somervilleClosureNotices() : null };
+    return { destination, graph, categories, regions, relatedArticles, relationshipGroups: relevantRelationshipGroups, dallasHeritage, imageRights, rights, ruskMuseum, somervilleNotices: destination.slug === "lake-somerville-state-park" ? somervilleClosureNotices() : null, audit, approvedPlannerLinks };
   },
   head: ({ loaderData, params }) => {
     if (!loaderData) return { meta: [{ title: "Unavailable" }, { name: "robots", content: "noindex, nofollow" }] };
