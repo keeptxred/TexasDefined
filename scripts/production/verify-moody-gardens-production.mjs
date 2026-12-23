@@ -46,7 +46,10 @@ const requiredFreshnessMarkers = [
   "This guide was substantively updated on",
   "Holiday day-of attraction calendar",
   "Official day-by-day attraction and holiday hours",
-  "November 24, 2026",
+  "December 22, 2026",
+  "extended general admission to 8 p.m.",
+  "changed parking procedures after 4 p.m.",
+  "moodygardens.com/holiday-season/faq",
 ];
 const staleClosureMarkers = [
   "children's museum entry is included with a Moody Gardens ticket",
@@ -147,8 +150,8 @@ for (const [label, rawUrl] of targets) {
   // The original Nov. 9 operator review remains visible, but real editorial
   // additions on Nov. 14 must have their own accurately dated WebPage markup.
   const currentSchemaDate = /"dateModified":"(\d{4}-\d{2}-\d{2})"/.exec(html)?.[1];
-  if (currentSchemaDate !== "2026-11-24") {
-    failures.push(`${label}: WebPage dateModified must reflect Nov. 24 substantive holiday change, found ${currentSchemaDate ?? "missing"}`);
+  if (currentSchemaDate !== "2026-12-22") {
+    failures.push(`${label}: WebPage dateModified must reflect Dec. 22 substantive holiday change, found ${currentSchemaDate ?? "missing"}`);
   }
   const canonicalLink = (html.match(/<link\b[^>]*>/gi) ?? [])
     .find((tag) => /\brel=["']canonical["']/i.test(tag));

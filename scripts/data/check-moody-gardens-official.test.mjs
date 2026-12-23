@@ -40,7 +40,7 @@ test("museum inclusion must be reviewed when the operator no longer confirms it"
 test("GCM's own admission page must preserve separate holiday closures and 9–10 member hour", () => {
   const admission = targetSources.find((source) => source.url === "https://www.galvestoncm.org/general-info-admission");
   assert.ok(admission, "dedicated GCM admission source must remain registered");
-  const page = html("<h2>New Hours at Moody Gardens</h2><p>GCM Members Only 9 to 10 AM; 10:00 AM – 5:00 PM General Admission (Ages 2+) $15 per person.</p><p>Everybody Plays: $5 per person for up to 5 guests with SNAP or Medicaid benefits. Does not include special events.</p><p>Closed on Thanksgiving Day, Christmas Eve and the Sunday after the Momus Parade.</p>");
+  const page = html("<h2>New Hours at Moody Gardens</h2><p>GCM Members Only 9 to 10 AM; 10:00 AM – 5:00 PM General Admission (Ages 2+) $15 per person. Special Event Hours 10:00 AM to 8:00 PM; parking procedures change after 4:00 PM.</p><p>Everybody Plays: $5 per person for up to 5 guests with SNAP or Medicaid benefits. Does not include special events.</p><p>Closed on Thanksgiving Day, Christmas Eve and the Sunday after the Momus Parade.</p>");
   assert.deepEqual(validateOperatorEvidence(admission, page), []);
   const changed = page.replace("Thanksgiving Day", "holiday omitted");
   assert.ok(validateOperatorEvidence(admission, changed).some((error) => error.includes("Thanksgiving Day")));
@@ -69,8 +69,19 @@ test("split editorial review and modification dates keep the older source-review
   assert.ok(validateEditorialReview(curation, Date.parse("2026-12-15T12:00:00Z")).some(e => e.includes("days old")));
   assert.match(curation, /fullGuideReviewed: "2026-11-09"/);
   assert.match(curation, /museumFactsReviewed: "2026-11-14"/);
-  assert.match(curation, /holidayFactsReviewed: "2026-11-24"/);
-  assert.match(curation, /lastSubstantiveEdit: "2026-11-24"/);
+  assert.match(curation, /holidayFactsReviewed: "2026-12-22"/);
+  assert.match(curation, /lastSubstantiveEdit: "2026-12-22"/);
+});
+
+test("holiday source controls fail on changed current price or separate-ticket scope", () => {
+  for (const source of targetSources.filter(s => s.seasonalUntil)) {
+    const current = html(source.markers.join(" . "));
+    assert.deepEqual(validateOperatorEvidence(source, current), []);
+    for (const marker of source.markers) assert.ok(validateOperatorEvidence(source, current.replace(marker, "withdrawn")).length > 0, marker);
+  }
+  const currentGuide = readFileSync("src/data/destination-curation-moody-gardens.ts", "utf8");
+  assert.ok(validateEditorialReview(currentGuide, Date.parse("2027-01-03T06:00:00Z")).some(e => e.includes("seasonal copy")));
+  assert.ok(!validateEditorialReview(currentGuide, Date.parse("2027-01-03T05:59:00Z")).some(e => e.includes("seasonal copy")));
 });
 
 test("a generic navigation 'now open' cannot hide a museum closure", () => {

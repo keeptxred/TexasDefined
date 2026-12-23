@@ -376,6 +376,19 @@ for (const marker of [
   'https://www.visitpalestine.com/events/2026/httpstexasstaterailroadnetevents2332',
   'href: "/events/christmas-events"',
 ]) if (!palestineAuthority.includes(marker)) fail("Palestine Polar Express booking authority missing " + marker);
+const palestineSlugStart = palestineAuthority.indexOf('slug: "polar-express-palestine"');
+const palestineSlugEnd = palestineAuthority.indexOf("\n  }\n];", palestineSlugStart);
+const palestineScopedAuthority = palestineSlugStart < 0 || palestineSlugEnd < 0 ? "" : palestineAuthority.slice(palestineSlugStart, palestineSlugEnd);
+for (const marker of [
+  "within two hours of your original departure",
+  "later train that same day may qualify, at $20 per ticket",
+  "A missed train is not refundable",
+  "last departure offers no later same-day option",
+  "at least 72 hours before the ride",
+  "does not take same-day linking requests",
+  "Accessible spaces are limited for each departure",
+  "excludes motorized wheelchairs and scooters",
+]) if (!palestineScopedAuthority.includes(marker)) fail("Palestine Polar Express event-specific visitor policy missing " + marker);
 for (const marker of [
   'data-polar-express-editorial-intro="true"',
   'data-polar-express-editorial-essentials="true"',

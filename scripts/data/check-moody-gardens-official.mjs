@@ -16,7 +16,7 @@ export const targetSources = [
   {
     name: "Galveston Children's Museum first-party admission and holiday exclusions",
     url: "https://www.galvestoncm.org/general-info-admission",
-    markers: ["GCM Members Only", "10:00 AM", "5:00 PM", "General Admission (Ages 2+)", "$15 per person", "$5 per person for up to 5 guests", "SNAP or Medicaid benefits", "Does not include special events", "Thanksgiving Day", "Christmas Eve", "Sunday after the Momus Parade"],
+    markers: ["GCM Members Only", "10:00 AM", "5:00 PM", "General Admission (Ages 2+)", "$15 per person", "$5 per person for up to 5 guests", "SNAP or Medicaid benefits", "Does not include special events", "Thanksgiving Day", "Christmas Eve", "Sunday after the Momus Parade", "8:00 PM", "parking procedures change after 4:00 PM"],
   },
   {
     name: "Aquarium Pyramid and Coral Reef Lab exhibit claims",
@@ -42,6 +42,18 @@ export const targetSources = [
     name: "Accessibility",
     url: "https://www.moodygardens.com/visitor-info/accessibility",
     markers: ["wheelchairs", "captioning", "Rainforest Pyramid"],
+  },
+  {
+    name: "2026-27 holiday ticket and show terms",
+    url: "https://www.moodygardens.com/holiday-season/faq",
+    markers: ["Holiday Evening Pass is $60 for adults and $45 for kids and seniors", "December 24 and 31", "separate reserved-seat ticket", "valid the day before, the day of or the day after"],
+    seasonalUntil: "2027-01-03T06:00:00Z",
+  },
+  {
+    name: "2026-27 holiday ticket prices",
+    url: "https://www.moodygardens.com/holiday-season",
+    markers: ["Holiday Lights Trail from $25, ICE LAND from $29, Holiday Evening Pass from $45", "Holiday Lights Trail $29, ICE LAND $35"],
+    seasonalUntil: "2027-01-03T06:00:00Z",
   },
   {
     name: "Daily hours",
@@ -112,8 +124,8 @@ export function validateEditorialReview(curation, now = Date.now()) {
 
   // Timed seasonal advice must be re-researched after the dated holiday ends.
   // A healthy source-marker check cannot make an expired recommendation current.
-  if (now >= Date.parse("2027-01-03T00:00:00Z")
-      && /Holiday in the Gardens is scheduled from November 21, 2026/.test(curation)) {
+  if (now >= Date.parse("2027-01-03T06:00:00Z")
+      && /Holiday in the Gardens (?:is scheduled from|runs) November 21, 2026/.test(curation)) {
     issues.push("Moody Gardens seasonal copy still recommends the 2026-27 holiday dates after that season ended.");
   }
   return issues;
@@ -184,6 +196,7 @@ export function validateOperatorEarlyClosureNotice(officialHtml, editorialNotice
 export async function runMoodyGardensMonitor() {
   const failures = [];
   for (const source of targetSources) {
+    if (source.seasonalUntil && Date.now() >= Date.parse(source.seasonalUntil)) continue;
     try {
       const response = await fetch(source.url, {
         signal: AbortSignal.timeout(20000),
