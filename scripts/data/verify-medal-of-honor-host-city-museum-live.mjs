@@ -47,6 +47,11 @@ function checkPageHtml(id, html) {
     record("museum-address", /1525\s*W(?:est)?\.?\s*California/i.test(html), "actual NCTC museum address in HTML");
     record("museum-primary-source", html.includes("nctc.edu/museum"), "NCTC source rendered in HTML");
     record("museum-visitor-facts", /(?:admission|free)/i.test(html) && /(?:Friday|8 a\.m\.)/i.test(html), "free admission and weekday visitor information");
+    const visible=html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi," ").replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi," ").replace(/<[^>]*>/g," ").replace(/\s+/g," ");
+    const now=Date.now(),winterActive=now>=Date.UTC(2026,11,18,6)&&now<Date.UTC(2027,0,4,6);
+    const winterNotice=visible.includes("December 18, 2026 through January 3, 2027");
+    const winterSource=tagAttributes(html,"a").some(tag=>hasAttribute(tag,"href")==="https://www.nctc.edu/events-calendar/events/winter-break---college-closed.php");
+    record("museum-winter-closure",winterActive?(winterNotice&&winterSource):!winterNotice,"Current scoped winter-break notice and official event link (expired warning absent)");
     record("museum-recipient-reporting", html.includes("Duane E. Dewey") && html.includes("Roger Hugh C. Donlon"), "researched named recipient gallery context");
     record("museum-search-title", /<title[^>]*>[^<]*Medal of Honor Host City Museum[^<]*Gainesville/i.test(html), "unique museum-specific search title");
     record("museum-canonical", canonicalLinks.some((tag) => hasAttribute(tag, "href") === root + slug), "exact self-referencing canonical link");

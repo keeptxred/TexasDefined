@@ -4,6 +4,10 @@ on:
     paths:
       - 'src/data/vernon-city-authority-profile.ts'
       - 'scripts/data/verify-vernon-authority.mjs'
+      - 'scripts/data/vernon-red-river-holiday-policy.mjs'
+      - 'scripts/data/vernon-red-river-holiday-policy.test.mjs'
+      - 'src/data/museum-expansion-statewide-wave6.ts'
+      - 'src/data/museum-authority-network.ts'
       - '.github/workflows/verify-vernon-authority.yml'
   workflow_dispatch:
   schedule:
@@ -24,7 +28,9 @@ jobs:
         with:
           node-version: '22'
       - name: Validate integrated source records
-        run: node scripts/data/verify-vernon-authority.mjs
+        run: |
+          node --test scripts/data/vernon-red-river-holiday-policy.test.mjs
+          node scripts/data/verify-vernon-authority.mjs
       - name: Verify live canonicals, official visitor sources and quarterly due dates
         if: github.event_name != 'pull_request'
         run: node scripts/data/verify-vernon-authority.mjs --live
@@ -42,7 +48,7 @@ jobs:
         run: |
           title='Vernon city authority source review'
           if ! gh issue list --state open --search "$title in:title" --json title --jq '.[].title' | grep -Fxq "$title"; then
-            gh issue create --title "$title" --body "Review the Vernon city authority guide, Census and festival details, verify reciprocal links and primary sitemap parity, and correct any failed checks. Evidence: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}. Do not advance review dates solely from HTTP success."
+            gh issue create --title "$title" --body "Review the Vernon city authority guide, Census and festival details, Red River Valley Museum visitor and holiday closure policy, verify reciprocal links and primary sitemap parity, and correct any failed checks. Evidence: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}. Do not advance review dates solely from HTTP success."
           fi
       - name: Prepare Chrome for explicit responsive acceptance
         if: github.event_name == 'workflow_dispatch'

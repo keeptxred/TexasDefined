@@ -1,0 +1,5 @@
+import test from "node:test";import assert from "node:assert/strict";import {checkRedRiverHolidayPolicy} from "./vernon-red-river-holiday-policy.mjs";
+const body="<h2>HOLIDAY HOURS:</h2><p>The Red River Valley Museum closes for the following holidays: July 4th, Thanksgiving Day, Christmas Eve, Christmas Day, and New Years Day.</p>";
+test("exact observed official closure policy matches, apostrophe variation accepted",()=>{assert.doesNotThrow(()=>checkRedRiverHolidayPolicy(body));assert.doesNotThrow(()=>checkRedRiverHolidayPolicy(body.replace("New Years","New Year&rsquo;s")));});
+for(const [a,b] of [["Christmas Eve, ",""],["Christmas Day","December 26"],["closes for","opens on"],["July 4th","July 5th"],["Thanksgiving Day","Thanksgiving weekend"]])test("changed policy must be reviewed: "+b,()=>assert.throws(()=>checkRedRiverHolidayPolicy(body.replace(a,b))));
+test("no hidden-script or unrelated holiday text can establish operator closure",()=>assert.throws(()=>checkRedRiverHolidayPolicy("<script>"+body+"</script><p>Christmas Eve</p>")));

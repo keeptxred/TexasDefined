@@ -13,6 +13,16 @@ const veteransDayCampusClosure = Date.now() < Date.UTC(2026, 10, 12, 6)
   ? "IMPORTANT: NCTC lists all campuses CLOSED Wednesday, November 11, 2026 (Veterans Day). Do not assume museum admission that day; verify any special access with museum staff. "
   : "";
 
+// Scoped operating notice from the event linked on the official NCTC museum page.
+// Gainesville is on Central Standard Time throughout this winter-break window.
+// Evaluate the window at access, not only module initialization, to avoid a stale
+// active warning on a warm worker. The dated message also remains unambiguous in older HTML.
+export function campusWinterClosure(now = Date.now()) {
+  return now >= Date.UTC(2026, 11, 18, 6) && now < Date.UTC(2027, 0, 4, 6);
+}
+const winterClosureSource = "https://www.nctc.edu/events-calendar/events/winter-break---college-closed.php";
+const winterClosureNote = "IMPORTANT: North Central Texas College lists all campuses closed December 18, 2026 through January 3, 2027 for winter break. Do not assume the museum is admitting visitors during this campus closure; confirm any special access with museum staff. The closure notice does not guarantee a particular reopening date. ";
+
 export const medalOfHonorHostCityMuseumDestinations: Destination[] = [{
   id: "gainesville-medal-of-honor-host-city-museum",
   brandId: "texasdefined",
@@ -60,7 +70,7 @@ export const medalOfHonorHostCityMuseumDestinations: Destination[] = [{
     },
   ],
   bestSeason: "A weekday visit can be planned year-round; regular and summer weekday hours differ. Verify campus holidays and event changes with North Central Texas College before driving.",
-  entryNote: `${veteransDayCampusClosure}Admission is free per the NCTC museum field-trip handbook. Regular posted hours: Monday–Thursday 8 a.m.–5 p.m., Friday 8 a.m.–noon; closed during ordinary weekend hours. The handbook separately lists summer Monday–Thursday 7:30 a.m.–5:30 p.m. and Friday closed. Confirm your date and building access at the official museum page.`,
+  get entryNote() { return `${veteransDayCampusClosure}${campusWinterClosure() ? winterClosureNote : ""}Admission is free per the NCTC museum field-trip handbook. Regular posted hours: Monday–Thursday 8 a.m.–5 p.m., Friday 8 a.m.–noon; closed during ordinary weekend hours. The handbook separately lists summer Monday–Thursday 7:30 a.m.–5:30 p.m. and Friday closed. Confirm your date and building access at the official museum page.`; },
   address: "1525 W California St, Gainesville, TX 76240",
   officialUrl: "https://www.nctc.edu/museum/",
   managingAuthority: "North Central Texas College / Medal of Honor Host City Museum",
@@ -75,7 +85,7 @@ export const medalOfHonorHostCityMuseumDestinations: Destination[] = [{
     "NCTC Gainesville campus location and nearby historic downtown",
     "Recipient gallery documented in 2025: Duane E. Dewey, Roger H. C. Donlon, Michael J. Fitzmaurice; current exhibits may differ",
   ],
-  visitorFacts: [
+  get visitorFacts() { return [
     { topic: "admission", label: "Admission", detail: "Free admission is stated in NCTC's field-trip handbook. Confirm whether special programming has separate arrangements.", sourceUrl: "https://www.nctc.edu/media/nctc/documents/pdf/Field%20Trip%20Handbook.pdf", checkedAt: "2026-11-08" },
     { topic: "hours", label: "Regular museum hours", detail: "Monday–Thursday 8 a.m.–5 p.m.; Friday 8 a.m.–noon. Check the official calendar for holidays and closures.", sourceUrl: "https://www.nctc.edu/museum/", checkedAt: "2026-11-08" },
     { topic: "hours", label: "Summer hours", detail: "NCTC's school-trip handbook lists Monday–Thursday 7:30 a.m.–5:30 p.m.; Friday closed during the summer schedule. Confirm which calendar currently applies.", sourceUrl: "https://www.nctc.edu/media/nctc/documents/pdf/Field%20Trip%20Handbook.pdf", checkedAt: "2026-11-08" },
@@ -86,9 +96,15 @@ export const medalOfHonorHostCityMuseumDestinations: Destination[] = [{
       sourceUrl: "https://www.nctc.edu/events-calendar/?day=11&month=11&search=day&year=2026",
       checkedAt: "2026-11-08",
     }] : []),
+    ...(campusWinterClosure() ? [{
+      topic: "hours" as const, label: "NCTC winter-break campus closure",
+      detail: "NCTC lists all campuses closed December 18, 2026 through January 3, 2027. Confirm museum-specific access directly before traveling; no special admission or reopening date is guaranteed.",
+      sourceUrl: winterClosureSource,
+      checkedAt: "2026-12-23",
+    }] : []),
     { topic: "parking", label: "Parking and bus arrival", detail: "The school handbook identifies an open lot opposite the museum entrance and bus drop-off/pick-up at the entrance. Check campus access for your visit.", sourceUrl: "https://www.nctc.edu/media/nctc/documents/pdf/Field%20Trip%20Handbook.pdf", checkedAt: "2026-11-08" },
     { topic: "parking", label: "Campus map: Museum Building 2700", detail: "The official NCTC Gainesville campus directory labels the Medal of Honor Host City Museum Building 2700. Use the map for wayfinding; it does not independently establish accessible parking, restroom arrangements or ordinary visitor bus permissions.", sourceUrl: "https://www.nctc.edu/media/nctc/documents/pdf/NCTC%20Gainesville%20Campus%20Map.pdf", checkedAt: "2026-11-09" },
-  ],
+  ]; },
   body: [
     "The Medal of Honor Host City Museum is a focused history destination on the North Central Texas College campus in Gainesville. Rather than attempting a complete history of every American war, it uses the experiences of Medal of Honor recipients to explore decisions, service, sacrifice and how stories of valor are preserved. The museum's own account describes historical artifacts, personal memorabilia, educational programs and changing community events.",
     "Gainesville's wider Host City story is central to what makes this stop distinctive. The community began welcoming living Medal of Honor recipients through the Host City Program in 2001. Annual visits, public recognition and educational activities give the museum a local civic purpose beyond displaying medals. This museum is not the National Medal of Honor Museum in Arlington, Texas; those are separate institutions with different experiences and access arrangements.",

@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {checkRedRiverHolidayPolicy,RR_VISITOR_SOURCE} from './vernon-red-river-holiday-policy.mjs';
 import { readFileSync, mkdirSync, writeFileSync } from 'node:fs';
 const read=path=>readFileSync(path,'utf8');
 const city=JSON.parse(read('src/data/vernon-city-authority-profile.ts').split('CityAuthorityProfile = ')[1].trim().replace(/;$/,''));
@@ -36,6 +37,10 @@ for (const p of paths.slice(2)) {
   for (const target of paths.filter(x=>x!==p)) assert.ok(dossier.includes(target),p+' -> '+target);
 }
 assert.ok(read('src/data/museum-authority-heroes.ts').includes('Red_River_Valley_Museum%2C_Vernon%2C_TX_Picture_2202.jpg'));
+const rrRecord=read('src/data/museum-expansion-statewide-wave6.ts').split('slug: "red-river-valley-museum-vernon"')[1].split('\n  },')[0];
+const rrDossier=read('src/data/museum-authority-network.ts').split('"red-river-valley-museum-vernon": {')[1].split('\n  },')[0];
+for(const section of [rrRecord,rrDossier]){for(const phrase of ["July 4","Thanksgiving Day","Christmas Eve","Christmas Day","New Year’s Day","December 23, 2026"]) assert.ok(section.includes(phrase),phrase);}
+assert.ok(rrRecord.includes('sourceCheckedAt: "2026-12-07"'));assert.ok(rrDossier.includes('reviewed: "2026-12-07"'));assert.ok(rrRecord.includes(RR_VISITOR_SOURCE));assert.ok(rrDossier.includes(RR_VISITOR_SOURCE));
 const cityLayout=read('src/components/content/EntityDepthSections.tsx');
 assert.ok(cityLayout.indexOf('entity.slug === "vernon" && cityProfile?.hero') < cityLayout.indexOf('contextItems.length > 0'));
 assert.ok(cityLayout.indexOf('entity.slug === "vernon" && questions.length') < cityLayout.indexOf('city-systems-heading'));
@@ -149,9 +154,10 @@ await Promise.all([
  verify('Vernon planning and zoning',async()=>{assert.match(await fetchText('https://www.vernontx.gov/97/Planning-and-Zoning',{defaultAgent:true}),/Zoning Map/i);}),
  verify('Vernon ISD',async()=>{assert.match(await fetchText('https://www.vernonisd.org/'),/Vernon ISD/i);}),
  verify('Wilbarger county property jurisdiction directory',async()=>{const t=await fetchText('https://comptroller.texas.gov/taxes/property-tax/county-directory/wilbarger.php');assert.match(t,/Vernon Independent School District/i);assert.match(t,/Northside Independent School District/i);assert.match(t,/Harrold Independent School District/i);}),
+ verify('Red River Valley Museum official holiday closure policy',async()=>checkRedRiverHolidayPolicy(await fetchText(RR_VISITOR_SOURCE))),
  verify('Wilbarger County clerk',async()=>{assert.match(await fetchText('https://www.co.wilbarger.tx.us/page/county.clerk'),/County Clerk/i);}),
  verify('City canonical and content',async()=>{const html=await fetchText(origin+paths[0]);assert.ok(html.includes(origin+paths[0]));assert.match(html,/<link\b[^>]*rel=["']canonical["'][^>]*>/i);assert.ok(!/<meta\b[^>]*name=["']robots["'][^>]*content=["'][^"']*noindex/i.test(html));assert.equal((html.match(/<h1\b/gi)||[]).length,1);assert.match(html,/Bacon City/i);assert.match(html,/Eagle Flat/i);assert.match(html,/Set up water, sewer and trash in Vernon/i);for(const p of paths.slice(1))assert.ok(html.includes(p),p);}),
- ...paths.slice(1).map(p=>verify(p+' reciprocal cluster links',async()=>{const html=await fetchText(origin+p); for (const target of paths.filter(x=>x!==p)) assert.ok(html.includes(target),p+' -> '+target);if(p===paths[1]) assert.match(html,/wilbarger-address-services/); })),
+ ...paths.slice(1).map(p=>verify(p+' reciprocal cluster links',async()=>{const html=await fetchText(origin+p); for (const target of paths.filter(x=>x!==p)) assert.ok(html.includes(target),p+' -> '+target);if(p===paths[1]) assert.match(html,/wilbarger-address-services/);if(p===paths[2]){for(const marker of ['Christmas Eve','Christmas Day','New Year'])assert.ok(html.includes(marker),p+' missing holiday '+marker);assert.ok(html.includes(RR_VISITOR_SOURCE),p+' missing direct official visitor source');} })),
  ...paths.map(p=>verify(p+' exact primary image metadata',async()=>verifyPrimaryImageMetadata(await fetchText(origin+p),origin+p))),
  verify('City primary sitemap',async()=>{assert.ok((await fetchText(origin+'/sitemap.xml')).includes('<loc>'+origin+paths[0]+'</loc>'));})
 ]);
