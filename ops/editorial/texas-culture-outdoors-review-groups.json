@@ -137,7 +137,7 @@
       "id": "outdoors-rock-climbing",
       "path": "/texas-rock-climbing-bouldering-guide",
       "cadence": "weekly",
-      "reviewedAt": "2026-11-18",
+      "reviewedAt": "2026-12-23",
       "maxReviewAgeDays": 21,
       "sourceFiles": [
         "src/routes/texas-rock-climbing-bouldering-guide.lazy.tsx"
