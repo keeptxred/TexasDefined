@@ -26,7 +26,7 @@ requireAll(subject, [
   "33.6185",
   "-97.16337",
   "sourceCheckedAt:",
-  "visitorFacts:",
+  "get visitorFacts() { return [",
   "areaGuide:",
   "accessibilityNotes:",
   "Medal of Honor Host City Museum",
