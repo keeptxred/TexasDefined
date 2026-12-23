@@ -793,9 +793,9 @@ function StandardFootballPage() {
 
       <header className="border-b border-border py-7 sm:py-10">
         <div className="grid gap-8 lg:grid-cols-2">
-          <div>
+          <div className="min-w-0">
             <p className="eyebrow text-primary">2026 Texas high school football</p>
-            <h1 className="mt-3 max-w-5xl font-display text-5xl leading-[0.96] sm:text-7xl">{footballName}</h1>
+            <h1 className="mt-3 max-w-5xl font-display text-5xl leading-[0.96] sm:text-7xl [overflow-wrap:anywhere]">{footballName}</h1>
             <p className="mt-5 max-w-4xl text-lg leading-8 text-muted-foreground" style={slug === 'aubrey' ? { fontSize: '1rem', lineHeight: 1.6 } : undefined}>
               {slug === 'aubrey'
                 ? 'Verified 2026 scores, season results, home tickets and Chaparral Stadium information.'

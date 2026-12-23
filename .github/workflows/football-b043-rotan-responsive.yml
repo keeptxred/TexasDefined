@@ -1,0 +1,27 @@
+name: Football Batch043 scoped responsive correction
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+    paths:
+      - 'src/routes/texas-high-school-football-teams_.$slug.lazy.tsx'
+      - 'scripts/ci/verify-b043-rotan-responsive.mjs'
+      - '.github/workflows/football-b043-rotan-responsive.yml'
+permissions:
+  contents: read
+jobs:
+  exact-responsive-before-after:
+    # This historical intervention must not require an already-fixed Worker to overflow again.
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'ops/b043-rotan-responsive-event-fence-20261223'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm install --prefix /tmp/td-rotan-chrome --no-save --ignore-scripts playwright-core@1.56.1
+      - run: node scripts/ci/verify-b043-rotan-responsive.mjs
+      - run: node scripts/ci/validate-automation-main-write-policy.mjs
