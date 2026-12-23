@@ -11,6 +11,80 @@ import { fileURLToPath } from 'node:url';
 export const CONFIG_PATH = 'docs/football-authority/official-source-watch.json';
 export const REPORT_PATH = process.env.FOOTBALL_SOURCE_REVIEW_REPORT || 'artifacts/football-source-watch/report.json';
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
+export const TAPPS_ALIGNMENT_ID = 'tapps-2026-27-football-alignment';
+export const TAPPS_ALIGNMENT_URL = 'https://tms.tapps.biz/embed-code/alignments/TVE9PQ==?academicYear=3';
+
+// The generic HTML fetch sees a React shell, not the association's facts.
+// Require the official visible Football activity 14 table after loading year 3.
+// Do not infer team format, results, or changes from the digest.
+export function canonicalTappsAlignment(snapshot) {
+  assert.equal(snapshot.url, TAPPS_ALIGNMENT_URL, 'Exact TAPPS alignment page');
+  assert.equal(snapshot.year.value, '3'); assert.equal(snapshot.year.label, '2026/2027');
+  assert.equal(snapshot.activity.value, '14'); assert.equal(snapshot.activity.label, 'Football');
+  assert.deepEqual(snapshot.filters, ['', ''], 'All divisions and districts must remain visible');
+  assert.ok(snapshot.tables.length >= 2 && snapshot.tables.length <= 40, 'Official TAPPS alignment tables unavailable or incomplete');
+  const seen = new Set();
+  for (const table of snapshot.tables) {
+    assert.match(table.heading, /^Football - Division (I|II|III|IV|V) - (District [1-9][0-9]*|Non-Aligned|Independent)$/);
+    assert.ok(!seen.has(table.heading), 'Duplicate TAPPS alignment table');
+    seen.add(table.heading);
+    assert.ok(table.schools.length >= 1 && table.schools.length <= 40 && table.schools.every(name=>name.trim()===name && name.length>=3 && name.length<=180), 'Actual TAPPS school rows required');
+    assert.equal(new Set(table.schools).size, table.schools.length, 'Duplicate TAPPS school row');
+    assert.ok(table.schools.every(name=>!/^Football - Division/.test(name)), 'Header is not a school row');
+  }
+  return JSON.stringify({year:'2026/2027',activity:'Football',tables:snapshot.tables.map(t=>({heading:t.heading,schools:[...t.schools].sort()})).sort((a,b)=>a.heading<b.heading?-1:a.heading>b.heading?1:0)});
+}
+
+// Reuse the existing runner Chrome and pinned browser client only for the single
+// association row in its normal rotation. No separate job/cron, credentials,
+// CAPTCHA automation, retries or requests to unapproved origins.
+export async function probeTappsAlignment(row, opts) {
+  assert.equal(row.url, TAPPS_ALIGNMENT_URL);
+  assert.ok(opts.allowed.has('tms.tapps.biz'));
+  const modulePath=process.env.TAPPS_ALIGNMENT_BROWSER_MODULE;
+  const executablePath=process.env.TAPPS_ALIGNMENT_CHROME_BIN;
+  if (!modulePath || !executablePath) throw Error('TAPPS rendered check prerequisites unavailable; inspect official activity 14');
+  const {chromium}=await import(modulePath);
+  const browser=await chromium.launch({executablePath,headless:true,timeout:opts.timeoutMs});
+  try {
+    const context=await browser.newContext({serviceWorkers:'block',acceptDownloads:false});
+    let requestCount=0;
+    await context.route('**/*', async route=>{
+      const req=route.request(), target=new URL(req.url());
+      if (target.protocol!=='https:' || target.hostname!=='tms.tapps.biz' || target.port || target.username || target.password ||
+          !['GET','HEAD'].includes(req.method()) || !['document','script','xhr','fetch','stylesheet'].includes(req.resourceType()) ||
+          ++requestCount>60) return route.abort();
+      // Do not follow an origin's redirect automatically. A redirect is an observation failure.
+      try {
+        const response=await route.fetch({maxRedirects:0,timeout:opts.timeoutMs,maxRetries:0});
+        if ([301,302,303,307,308].includes(response.status())) return route.abort();
+        return route.fulfill({response});
+      } catch {return route.abort();}
+    });
+    const page=await context.newPage();
+    page.setDefaultTimeout(opts.timeoutMs);
+    const response=await page.goto(TAPPS_ALIGNMENT_URL,{waitUntil:'domcontentloaded',timeout:opts.timeoutMs});
+    if (!response?.ok() || page.url()!==TAPPS_ALIGNMENT_URL) throw Error('TAPPS exact HTML navigation unavailable: '+(response?.status()??'no response'));
+    const year=page.locator('select#academic-year');
+    await year.waitFor({state:'visible'});
+    const activity=page.locator('select').filter({has:page.locator('option[value="14"]')});
+    await activity.locator('option[value="14"]').waitFor({state:'attached'});
+    assert.equal(await year.inputValue(),'3');
+    assert.equal(await activity.locator('option[value="14"]').textContent(),'Football');
+    await activity.selectOption({value:'14'});
+    await page.locator('table').filter({hasText:/Football - Division I - District/}).first().waitFor({state:'visible'});
+    const snapshot=await page.evaluate(()=>{
+      const select=[...document.querySelectorAll('select')];
+      const current=s=>({value:s.value,label:s.selectedOptions[0]?.text});
+      return {url:location.href,year:current(select[0]),activity:current(select[1]),filters:select.slice(2).map(s=>s.value),
+        tables:[...document.querySelectorAll('table')].map(t=>({heading:t.rows[0]?.innerText.trim(),schools:[...t.rows].slice(1).map(r=>r.innerText.trim())}))};
+    });
+    const canonical=canonicalTappsAlignment(snapshot);
+    const bytes=Buffer.byteLength(canonical);
+    assert.ok(bytes>=80 && bytes<=opts.maxBytes,'TAPPS alignment payload outside existing size limit');
+    return {fingerprint:createHash('sha256').update(canonical).digest('hex'),httpStatus:response.status(),finalUrl:page.url(),contentType:'text/html',bytes,year:snapshot.year.label,activity:snapshot.activity.value,tableCount:snapshot.tables.length,schoolCount:snapshot.tables.reduce((sum,table)=>sum+table.schools.length,0)};
+  } finally {await browser.close();}
+}
 
 export function isDue(date, today) {
   if (!DATE.test(date) || !DATE.test(today)) throw Error('Invalid ISO date');
@@ -48,9 +122,11 @@ export function validateLedger(data, registry, today) {
   for (const row of data.sources) {
     assert.ok(typeof row.slug === 'string' && !names.has(row.slug), 'Unique source ID');
     names.add(row.slug);
-    assert.ok(registryNames.has(row.slug) || row.slug === 'uil-2026-alignment', 'Canonical researched school only');
+    assert.ok(registryNames.has(row.slug) || row.slug === 'uil-2026-alignment' || row.slug === TAPPS_ALIGNMENT_ID, 'Canonical researched school or exact association marker only');
     assert.ok(typeof row.url === 'string' && row.url.startsWith('https://'));
     const url = new URL(row.url);
+    if (row.slug === TAPPS_ALIGNMENT_ID || url.hostname === 'tms.tapps.biz')
+      assert.ok(row.slug === TAPPS_ALIGNMENT_ID && row.url === TAPPS_ALIGNMENT_URL, 'Exact unique TAPPS Football alignment source only');
     assert.ok(allowed.has(url.hostname) && !url.username && !url.password && !url.hash, 'Explicitly authorized official host only');
     isDue(row.reviewAfter, today);
     assert.ok(row.contentFingerprint === null || /^[a-f0-9]{64}$/.test(row.contentFingerprint));
@@ -70,6 +146,7 @@ export function selectSourceCohort(data) {
 
 export async function probeSource(row, opts) {
   const { allowed, timeoutMs, maxBytes } = opts;
+  if (row.slug === TAPPS_ALIGNMENT_ID) return probeTappsAlignment(row, opts);
   // Validate every hop BEFORE requesting it. redirect:'follow' would first
   // fetch an off-allowlist URL and only then reveal the final hostname.
   let nextUrl = new URL(row.url);
@@ -133,7 +210,7 @@ async function main() {
   const summary = { checkedAt: today, sourceCount: ledger.sources.length,
     checkedSourceCount: selected.length, startingIndex, nextSourceIndex: null,
     baselineInitialized:[],
-    sourceChanges:[], reviewDue:[], failures:[], unchanged:[], policy:
+    sourceChanges:[], reviewDue:[], failures:[], unchanged:[], associationObservations:[], policy:
     'Hashes and HTTP availability are not verified score results, coaching changes or permission to reuse source text.' };
   const allowed = new Set(ledger.safety.approvedDomains);
   let dirty = false;
@@ -144,6 +221,7 @@ async function main() {
       const observed = await probeSource(row,{
         allowed, timeoutMs:ledger.safety.perSourceTimeoutMs, maxBytes:ledger.safety.maxBodyBytes
       });
+      if (row.slug === TAPPS_ALIGNMENT_ID) summary.associationObservations.push({slug:row.slug,url:row.url,httpStatus:observed.httpStatus,finalUrl:observed.finalUrl,fingerprint:observed.fingerprint,bytes:observed.bytes,year:observed.year,activity:observed.activity,tableCount:observed.tableCount,schoolCount:observed.schoolCount});
       if (!row.contentFingerprint) {
         row.contentFingerprint = observed.fingerprint;
         row.lastObservedAt = today;

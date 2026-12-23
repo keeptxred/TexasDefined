@@ -1,4 +1,5 @@
-import {batch043PreAssignmentView} from './football-b043-intake.mjs';
+import {batch043PreAssignmentView,certifiedBatch043} from './football-b043-intake.mjs';
+import {batch044PreAssignmentView} from './football-b044-intake.mjs';
 import {batch042PreAssignmentView,certifiedBatch042} from './football-b042-intake.mjs';
 import path from 'node:path';
 import {test} from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';import {createHash} from 'node:crypto';
@@ -25,10 +26,10 @@ test('platform forward intake gate accepts only exact B041 pending and rejects m
  const start=source.indexOf('  if(batch009Certification.batch.number===41&&');
  const end=source.indexOf('  if(batch009Certification.batch.number===33){',start);
  assert.ok(start>=0&&end>start,'actual platform gate block must exist');
- const check=new Function('batch009Certification','batch041LiveEvidenceScope','certifiedBatch040','batch041PreAssignmentView','certifiedBatch041','batch041PendingView','batch042PreAssignmentView','certifiedBatch042','batch043PreAssignmentView','fs','path','root','errors',source.slice(start,end));
- const assertPass=record=>{const errors=[];check(record,batch041LiveEvidenceScope,certifiedBatch040,batch041PreAssignmentView,certifiedBatch041,batch041PendingView,batch042PreAssignmentView,certifiedBatch042,batch043PreAssignmentView,fs,path,root,errors);assert.deepEqual(errors,[]);};
- const assertFail=record=>{const errors=[];let thrown=false;try{check(record,batch041LiveEvidenceScope,certifiedBatch040,batch041PreAssignmentView,certifiedBatch041,batch041PendingView,errors);}catch{thrown=true;}assert.ok(thrown||errors.length>0,'gate accepted unsupported registry');};
- assertPass(registry);assertPass(batch041PreAssignmentView(registry));assertPass(actualRegistry);if(rawRegistry!==actualRegistry){assertPass(rawRegistry);assert.equal(validateLedger(allWatch,rawRegistry,'2026-12-22'),rawRegistry.batch.number===43?511:486);assert.equal(batch041LiveEvidenceScope(rawRegistry),false);}
+ const check=new Function('batch009Certification','batch041LiveEvidenceScope','certifiedBatch040','batch041PreAssignmentView','certifiedBatch041','batch041PendingView','batch042PreAssignmentView','certifiedBatch042','batch043PreAssignmentView','certifiedBatch043','batch044PreAssignmentView','fs','path','root','errors',source.slice(start,end));
+ const assertPass=record=>{const errors=[];check(record,batch041LiveEvidenceScope,certifiedBatch040,batch041PreAssignmentView,certifiedBatch041,batch041PendingView,batch042PreAssignmentView,certifiedBatch042,batch043PreAssignmentView,certifiedBatch043,batch044PreAssignmentView,fs,path,root,errors);assert.deepEqual(errors,[]);};
+ const assertFail=record=>{const errors=[];let thrown=false;try{check(record,batch041LiveEvidenceScope,certifiedBatch040,batch041PreAssignmentView,certifiedBatch041,batch041PendingView,batch042PreAssignmentView,certifiedBatch042,batch043PreAssignmentView,certifiedBatch043,batch044PreAssignmentView,fs,path,root,errors);}catch{thrown=true;}assert.ok(thrown||errors.length>0,'gate accepted unsupported registry');};
+ assertPass(registry);assertPass(batch041PreAssignmentView(registry));assertPass(actualRegistry);if(rawRegistry!==actualRegistry){assertPass(rawRegistry);assert.equal(validateLedger(allWatch,rawRegistry,'2026-12-22'),rawRegistry.batch.number===44?537:rawRegistry.batch.number===43?511:486);assert.equal(batch041LiveEvidenceScope(rawRegistry),false);if(rawRegistry.batch.number===44){for(const mutate of [r=>r.counts.VERIFIED++,r=>r.schoolRecords.find(x=>x.batch===44).status='VERIFIED',r=>r.schoolRecords.find(x=>x.slug==='priddy').batch=44]){const bad=structuredClone(rawRegistry);mutate(bad);assertFail(bad);}}}
  for(const mutate of [r=>r.batch.number=42,r=>r.batch.number=99,r=>r.batch.state='VERIFIED_BATCH_041_COMPLETE',r=>r.counts.VERIFIED++,r=>r.completedBatches.at(-1).technicalAcceptance.worker='wrong',r=>r.schoolRecords.find(x=>x.slug==='priddy').status='VERIFIED',r=>r.schoolRecords.find(x=>x.slug==='pawnee').batch=null]){const record=structuredClone(registry);mutate(record);assertFail(record);}
 });
 

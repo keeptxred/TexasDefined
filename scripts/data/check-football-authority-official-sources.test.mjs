@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { normalizeVisibleText, isDue, validateLedger, selectSourceCohort, probeSource } from './check-football-authority-official-sources.mjs';
+import { normalizeVisibleText, isDue, validateLedger, selectSourceCohort, probeSource, canonicalTappsAlignment } from './check-football-authority-official-sources.mjs';
 
 test('source monitor ignores JavaScript/style UI churn and fingerprints visible source facts', () => {
   const one = '<html><head><title>A</title></head><body><script>nonce=123</script><style>.x{color:red}</style><main><h1>Football</h1><p>Coach Sample 2026</p></main></body></html>';
@@ -148,4 +148,60 @@ test('all Batch018 canonical schools have one first-party source in the bounded 
       'Do not scrape protected score/film vendors in official-source monitor: '+slug);
     assert.equal(row.contentFingerprint,null,'New school source must begin with no fabricated fingerprint');
   }
+});
+
+test('one association-level TAPPS source, exact activity/year and no duplicate school endpoint', () => {
+  const data=JSON.parse(readFileSync('docs/football-authority/official-source-watch.json','utf8'));
+  const registry=JSON.parse(readFileSync('docs/football-authority/REGISTRY.json','utf8'));
+  const marker= 'tapps-2026-27-football-alignment', url='https://tms.tapps.biz/embed-code/alignments/TVE9PQ==?academicYear=3';
+  assert.equal(data.sources.filter(row=>row.slug===marker).length,1);
+  assert.equal(data.sources.filter(row=>row.url===url).length,1);
+  assert.equal(data.safety.approvedDomains.filter(host=>host==='tms.tapps.biz').length,1);
+  assert.equal(validateLedger(data,registry,'2026-12-22'),data.sources.length);
+  for (const alter of [
+    row=>{row.url=url.replace('academicYear=3','academicYear=4');},
+    row=>{row.url=url.replace('TVE9PQ==','TVU9PQ==');},
+    row=>{row.url='https://tms.tapps.biz/';},
+    row=>{row.url=url.replace('==','%3D%3D');},
+    row=>{row.slug=registry.schoolRecords.find(s=>!data.sources.some(r=>r.slug===s.slug)).slug;}
+  ]) {
+    const clone=structuredClone(data);
+    alter(clone.sources.find(row=>row.slug===marker));
+    assert.throws(()=>validateLedger(clone,registry,'2026-12-22'),/Exact unique TAPPS/);
+  }
+  const clone=structuredClone(data);
+  clone.sources.push({...clone.sources.find(row=>row.slug===marker)});
+  assert.throws(()=>validateLedger(clone,registry,'2026-12-22'),/Unique source ID/);
+});
+test('rendered TAPPS alignment verifies exact year/activity, unfiltered real rows and stable order', () => {
+  const snapshot={url:'https://tms.tapps.biz/embed-code/alignments/TVE9PQ==?academicYear=3',year:{value:'3',label:'2026/2027'},
+    activity:{value:'14',label:'Football'},filters:['',''],tables:[{heading:'Football - Division I - District 2',schools:['Antonian','Central Catholic *']},
+      {heading:'Football - Division III - District 3',schools:['Holy Cross *','New Braunfels Christian Academy']}]};
+  const exact=canonicalTappsAlignment(snapshot);
+  const reversed=structuredClone(snapshot);reversed.tables.reverse();reversed.tables.forEach(t=>t.schools.reverse());
+  assert.equal(canonicalTappsAlignment(reversed),exact);
+  const corrected=structuredClone(snapshot);corrected.tables[0].schools.pop();assert.notEqual(canonicalTappsAlignment(corrected),exact);
+  for(const mutate of [s=>s.year.value='4',s=>s.activity.value='15',s=>s.activity.label='Football - 6 Man',s=>s.filters[0]='1',
+      s=>s.tables=[],s=>s.tables[0].schools=[],s=>s.tables[0].heading='Basketball - Division I - District 2',
+      s=>s.tables[0].schools.push('Antonian'),s=>s.tables.push(s.tables[0]),s=>s.url=s.url+'#wrong'])
+    {const clone=structuredClone(snapshot);mutate(clone);assert.throws(()=>canonicalTappsAlignment(clone));}
+});
+test('TAPPS source queue names existing affected guide work, not an invented school URL', () => {
+  const source=readFileSync('.github/workflows/check-football-authority-official-sources.yml','utf8');
+  assert.match(source,/item.slug==='tapps-2026-27-football-alignment'/);
+  assert.match(source,/New Braunfels Christian/);
+  assert.match(source,/protected test\/merge\/deploy, then verify public pages and regrade/);
+  assert.match(source,/keep this action open until resolved/);
+  const begin=source.indexOf("          import { readFileSync }");
+  const end=source.indexOf("          NODE\n",begin);
+  assert.ok(begin!==-1&&end>begin);
+  const script=source.slice(begin,end).split('\n').map(line=>line.replace(/^          /,'')).join('\n');
+  const row={slug:'tapps-2026-27-football-alignment',url:'https://tms.tapps.biz/embed-code/alignments/TVE9PQ==?academicYear=3',error:'failure',reviewAfter:'2026-12-22',message:'changed'};
+  const report={checkedAt:'2026-12-22',sourceChanges:[row],reviewDue:[row],failures:[row]};
+  const output=[];
+  const body=script.replace("import { readFileSync } from 'node:fs';\n","").replace("const r = JSON.parse(readFileSync('artifacts/football-source-watch/report.json','utf8'));","const r=report;");
+  const evaluate=new Function('report','console',body);
+  evaluate(report,{log:value=>output.push(value)});
+  assert.equal(output.filter(line=>line.startsWith('- TAPPS 2026/27 Football activity 14')).length,1);
+  assert.ok(!output.some(line=>line.includes('/texas-high-school-football-teams/tapps-2026-27')));
 });
