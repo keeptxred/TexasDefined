@@ -179,12 +179,49 @@ jobs:
             echo "Published protected Required merge gate status for validated event-refresh head $sha."
           }
 
+          # Read the registry from freshly fetched main, never the generated branch.
+          # A deferred generated PR remains open for the next scheduled refresh or
+          # explicit sync_run_id finish. Do not reserve GitHub auto-merge while a
+          # football intake owns the exact production proof slot.
+          check_football_release_reservation() {
+            git fetch --no-tags origin main || return 1
+            local current_main
+            current_main="$(git rev-parse origin/main)" || return 1
+            local decision
+            decision="$(git show "$current_main:docs/football-authority/REGISTRY.json" | node scripts/ci/event-refresh-football-fence.mjs)" || return 1
+            case "$decision" in
+              allow) return 0 ;;
+              defer:*) echo "::notice title=Football production proof reserved::$decision; preserving $PR_URL for a later finish."
+                       return 75 ;;
+              *) echo "::error title=Unexpected football release decision::$decision"; return 1 ;;
+            esac
+          }
+
+          defer_if_football_reserved() {
+            local rc
+            check_football_release_reservation || {
+              rc=$?
+              if [[ "$rc" == "75" ]]; then exit 0; fi
+              exit "$rc"
+            }
+          }
+
           git config user.name "Texas Defined Event Refresh Finisher"
           git config user.email "actions@users.noreply.github.com"
 
           for attempt in 1 2 3 4 5; do
             echo "Finisher attempt $attempt/5 for $PR_URL"
             git fetch --no-tags origin main "$BRANCH"
+
+            # Retire only a previously enabled automatic merge on this exact
+            # authenticated bot PR. A queued merge must never outlive the fence.
+            auto_merge="$(gh api "repos/$REPOSITORY/pulls/$PR_NUMBER" --jq '.auto_merge != null')"
+            case "$auto_merge" in
+              true) gh pr merge "$PR_URL" --repo "$REPOSITORY" --disable-auto ;;
+              false) ;;
+              *) echo "::error title=Invalid auto-merge readback::$auto_merge"; exit 1 ;;
+            esac
+            defer_if_football_reserved
 
             remote_head="$(git rev-parse "origin/$BRANCH")"
             api_head="$(gh api "repos/$REPOSITORY/pulls/$PR_NUMBER" --jq '.head.sha')"
@@ -259,40 +296,30 @@ jobs:
             # this does not bypass validation and is only reachable after exact-SHA validation.
             publish_required_status "$validated_sha"
 
-            gh pr merge "$PR_URL" \
+            # Re-read after the exact validation/status publication, immediately
+            # before requesting a normal synchronous protected merge. Never
+            # enable deferred auto-merge which could execute after this check.
+            defer_if_football_reserved
+            if ! gh pr merge "$PR_URL" \
               --repo "$REPOSITORY" \
               --merge \
-              --auto \
-              --match-head-commit "$validated_sha"
-
-            merged="false"
-            for merge_wait in $(seq 1 24); do
-              merged="$(gh api "repos/$REPOSITORY/pulls/$PR_NUMBER" --jq '.merged')"
-              if [[ "$merged" == "true" ]]; then
-                break
-              fi
-
-              current_api_head="$(gh api "repos/$REPOSITORY/pulls/$PR_NUMBER" --jq '.head.sha')"
-              if [[ "$current_api_head" != "$validated_sha" ]]; then
-                echo "::error title=Auto-merge head changed::Expected validated head $validated_sha, found $current_api_head."
-                exit 1
-              fi
-              echo "Protected auto-merge is waiting for branch policy ($merge_wait/24)."
-              sleep 5
-            done
-
+              --match-head-commit "$validated_sha"; then
+              echo "::notice title=Protected event merge not available::Leaving the PR open while rechecking current main and branch gates."
+              continue
+            fi
+            merged="$(gh api "repos/$REPOSITORY/pulls/$PR_NUMBER" --jq '.merged')"
             if [[ "$merged" != "true" ]]; then
-              echo "::notice title=Protected auto-merge still waiting::Rechecking current main before another finisher attempt."
+              echo "::notice title=Protected event merge not complete::Leaving the PR open without queued auto-merge."
               continue
             fi
 
             git fetch --no-tags origin main
             if ! git merge-base --is-ancestor "$validated_sha" origin/main; then
-              echo "::error title=Merge verification failed::$validated_sha is not an ancestor of current main after protected auto-merge."
+              echo "::error title=Merge verification failed::$validated_sha is not an ancestor of current main after protected merge."
               exit 1
             fi
 
-            echo "Event refresh merged through the protected auto-merge path at validated head $validated_sha."
+            echo "Event refresh merged through the protected merge path at validated head $validated_sha."
 
             # A merge authored with GITHUB_TOKEN does not raise a new push
             # workflow run. workflow_dispatch is the supported exception:

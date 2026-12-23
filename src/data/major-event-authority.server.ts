@@ -289,7 +289,12 @@ const verifiedTournamentRegionByCounty: Record<string, MajorEventIndexRecord["re
 // contains the detailed rules or a separately dated operational announcement.
 const tournamentPlanningSources: Record<string, MajorEventSource[]> = {
   "the-armed-forces-bowl": [
+    { label: "Official December 6 matchup announcement", url: "https://www.armedforcesbowl.com/new-and-media/utsa-and-air-force-to-meet-in-24th-annual-lockheed-martin-armed-forces-bowl" },
     { label: "Official current game-day FAQ", url: "https://www.armedforcesbowl.com/faqs" },
+    { label: "Stadium access, cashless and bag policy", url: "https://www.armedforcesbowl.com/amon-g-carter-stadium/faqs" },
+    { label: "Official fan and military ticket options", url: "https://www.armedforcesbowl.com/ticket-options" },
+    { label: "Official December 23 fan-fest timeline", url: "https://www.armedforcesbowl.com/tailgate-outpost" },
+    { label: "Official game-day parking map", url: "https://www.armedforcesbowl.com/game-day-parking" },
   ],
   "the-cotton-bowl-classic": [
     { label: "Official 91st Classic Huddle Up Fan Fest", url: "https://cottonbowl.com/sports/2026/10/19/huddle-up-fan-fest" },

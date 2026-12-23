@@ -231,8 +231,8 @@ const records: ChristmasExtendedRecord[] = [
     "endDate": "2027-01-02",
     "venue": "Moody Gardens · 1 Hope Boulevard, Galveston",
     "officialUrl": "https://www.moodygardens.com/holiday-season",
-    "sourceCheckedAt": "2026-11-21",
-    "seoTitle": "Moody Gardens Holiday in the Gardens 2026: Lights, ICE LAND & Tickets",
+    "sourceCheckedAt": "2026-12-22",
+    "seoTitle": "Moody Gardens Holiday in the Gardens 2026–27",
     "seoDescription": "Holiday in the Gardens runs Nov. 21, 2026–Jan. 2, 2027. Compare the Galveston lights trail, ICE LAND, holiday passes, free parking and family attractions.",
     "whyItMatters": "Holiday in the Gardens is the resort-wide Galveston holiday festival that connects the mile-long Holiday Lights Trail (formerly Festival of Lights), the independently featured ICE LAND: Caribbean Christmas, holiday films, skating, slides, dining and shows. Visitors should decide between a light-trail outing and a multi-attraction evening before choosing admissions.",
     "quickFacts": [
@@ -254,13 +254,13 @@ const records: ChristmasExtendedRecord[] = [
       },
       {
         "label": "Ticket choice",
-        "value": "Lights Trail from $24; ICE LAND from $29; Holiday Evening Pass from $55"
+        "value": "Published child/senior starting prices: Lights Trail $25; ICE LAND $29; Holiday Evening Pass $45"
       }
     ],
     planningSections: [
       {
         title: "Pick a lights-only visit or the Holiday Pass",
-        "body": "The Nov. 21 organizer price guide lists the trail from $24, ICE LAND from $29 and the Holiday Evening Pass from $55. The evening pass begins at 4 p.m. and combines ICE LAND, the trail, Aquarium Pyramid, one 3D and one 4D film, four Arctic Slide rides for guests at least 36 inches tall, one Kiddie Train ride for children no taller than 48 inches, and rink admission. Skate rentals cost extra. Choose a single attraction if time or height limits make the bundled activities impractical."
+        "body": "The Dec. 22 official rate check shows adult prices of $29 for the trail, $35 for ICE LAND and $60 for the evening pass; age 4–12 and 65+ prices are $25, $29 and $45 respectively. These are published rates, not a guarantee of availability or a final checkout total. The evening pass begins at 4 p.m. and combines ICE LAND, the trail, Aquarium Pyramid, one 3D and one 4D film, four Arctic Slide rides for guests at least 36 inches tall, one Kiddie Train ride for children no taller than 48 inches, and rink admission. Skate rentals cost extra. Choose a single attraction if time or height limits make the bundled activities impractical."
       },
       {
         title: "Know the ICE LAND temperature",
@@ -272,11 +272,11 @@ const records: ChristmasExtendedRecord[] = [
       },
       {
         title: "Use the official event calendar, not a season-long guess",
-        "body": "The current operating calendar lists ICE LAND, skating and the Arctic Slide from noon to 10 p.m.; the trail opens at 5:30 p.m. Trains operate from 2–4:30 p.m. and 5:30–10 p.m., with Santa photos scheduled from 6–10 p.m. Use the daily calendar for your date, particularly if combining the Aquarium Pyramid, films or separately scheduled shows."
+        "body": "The holiday trail is published as 5:30–10 p.m. The resort is open December 24, December 25 and December 31, with general attractions opening at noon Christmas Day. The children's museum is closed December 24, December 25 and January 1. The operator posts a fresh attraction calendar every Friday; consult the calendar for your own date, not the December 18–25 sheet for December 26–31. The evening attraction pass does not include A Very Electric Christmas, a separate reserved-seat show whose ticket includes one trail admission the day before, the day of, or the day after the performance."
       },
       {
         title: "Compare tickets directly with organizers",
-        "body": "For lower-priced tickets, the organizer identifies Value Nights as Sunday through Thursday between November 30 and December 17. Prices depend on the date and age group. Adult tickets cover ages 13–64; child and senior tickets cover ages 4–12 and 65+, respectively. Confirm the actual date-specific price and refund terms at checkout."
+        "body": "The earlier Value Nights ended December 17, 2026. The operator advertises a Food Drive Thursdays promotion for December 24 and 31, 2026, with a nonperishable donation and eligible 2-for-1 admission; check current offer terms and availability rather than assuming every attraction is included. Prices depend on the date and age group. Adult tickets cover ages 13–64; child and senior tickets cover ages 4–12 and 65+, respectively. Confirm the actual date-specific price and refund terms at checkout."
       },
       {
         title: "Make a Galveston coastal holiday itinerary",
@@ -288,6 +288,11 @@ const records: ChristmasExtendedRecord[] = [
       }
     ],
     relatedLinks: [
+      {
+        "href": "/destination/moody-gardens",
+        "label": "Moody Gardens visitor guide",
+        "description": "Compare the campus pyramids, museum closures and separate attraction admission"
+      },
       {
         "href": "/event/moody-gardens-ice-land",
         "label": "Moody Gardens ICE LAND",

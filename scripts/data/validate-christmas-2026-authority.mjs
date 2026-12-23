@@ -20,6 +20,23 @@ if (!santaRecord.includes('November 13, 2026–January 3, 2027') ||
   issues.push("Santa's Wonderland date/entrance details must remain first-party grounded");
 }
 
+const galaxyStart = authority.indexOf('slug: "galaxy-lights-space-center-houston"');
+const galaxyEnd = authority.indexOf('slug: "concho-christmas-tour-of-lights"', galaxyStart);
+const galaxy = galaxyStart < 0 || galaxyEnd < 0 ? "" : authority.slice(galaxyStart, galaxyEnd);
+for (const marker of [
+  "December 24 has daytime visiting hours only", "December 25 is closed",
+  "December 31 has a shorter 6–8 p.m. event window",
+  "usual 9 p.m. final entry does not establish the cutoff",
+  "a scheduled session is not proof tickets remain",
+  "separate evening ticket, not daytime general admission",
+  "https://spacecenter.org/hours-of-operation/",
+  "https://spacecenter.org/plan-your-visit-to-galaxy-lights-hours-parking-and-what-to-bring/",
+  "https://spacecenter.org/visitor-information/",
+]) {
+  if (!galaxy.includes(marker)) issues.push("Galaxy Lights holiday exception missing: " + marker);
+}
+if (galaxy.includes("Last admission is at 9 p.m.;")) issues.push("Galaxy Lights must not promise ordinary cutoff for a shortened session");
+
 const required = [
   "grapevine-christmas-capital-of-texas",
   "austin-trail-of-lights",

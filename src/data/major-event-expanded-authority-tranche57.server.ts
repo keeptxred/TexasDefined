@@ -399,6 +399,7 @@ const records: ChristmasAuthorityRecord[] = [
   {
     slug: "moody-gardens-ice-land",
     name: "Moody Gardens ICE LAND: Caribbean Christmas 2026–27",
+    seoTitle: "Moody Gardens ICE LAND 2026–27: Visitor Guide",
     city: "Galveston",
     countySlug: "galveston",
     countyName: "Galveston County",
@@ -408,7 +409,7 @@ const records: ChristmasAuthorityRecord[] = [
     endDate: "2027-01-02",
     venue: "Moody Gardens",
     officialUrl: "https://www.moodygardens.com/holiday-season/ice-land",
-    sourceCheckedAt: "2026-11-21",
+    sourceCheckedAt: "2026-12-22",
     whyItMatters: "ICE LAND is Galveston's signature indoor ice-sculpture centerpiece within the larger Holiday in the Gardens festival. The 2026 Caribbean Christmas theme uses more than two million pounds of ice in a nine-degree environment, and visitors often combine it with the outdoor Holiday Lights Trail and a Gulf Coast hotel weekend.",
     quickFacts: [
       {
@@ -439,7 +440,7 @@ const records: ChristmasAuthorityRecord[] = [
     planningSections: [
       {
         title: "Treat ICE LAND and Holiday Lights as distinct experiences",
-        body: "A standalone ICE LAND admission does not cover every attraction. The after-4-p.m. Holiday Evening Pass starts at $55 and includes the ice exhibit, the outdoor trail and the Aquarium Pyramid, among other activities. If ICE LAND is your main reason for visiting, the separate ticket lets you use the published noon–10 p.m. schedule rather than waiting until evening."
+        body: "A standalone ICE LAND admission does not cover every attraction. The official Dec. 22 price check lists the after-4-p.m. Holiday Evening Pass at $45 for ages 4–12 and seniors 65+, or $60 for adults 13–64; it covers the ice exhibit, trail and Aquarium Pyramid among other activities. Published prices do not guarantee checkout availability. If ICE LAND is your main reason for visiting, the separate ticket lets you use the published noon–10 p.m. schedule rather than waiting until evening."
       },
       {
         title: "Prepare for nine-degree temperatures",
@@ -459,7 +460,7 @@ const records: ChristmasAuthorityRecord[] = [
       },
       {
         title: "Check date-specific ticket availability",
-        body: "The official 2026 ICE LAND page lists adult admission at $35 and ages 4–12 or seniors 65+ at $29. The separate Holiday Pass includes ICE LAND, Holiday Lights, films and other attractions after 4 p.m., but skate rentals are extra. ICE LAND opens November 21 through January 2. The current daily-hours calendar lists noon–10 p.m., so check that calendar for your exact date rather than using the evening trail’s hours. The full festival offers lower-priced Value Nights Sunday–Thursday from November 30 through December 17; check the actual ticket products and price for your visit."
+        body: "The official 2026 ICE LAND page lists adult admission at $35 and ages 4–12 or seniors 65+ at $29. The separate Holiday Pass includes ICE LAND, Holiday Lights, films and other attractions after 4 p.m., but skate rentals are extra. ICE LAND opens November 21 through January 2. The current daily-hours calendar lists noon–10 p.m., so check that calendar for your exact date rather than using the evening trail’s hours. The earlier Value Nights ended December 17, 2026. The organizer advertises a nonperishable food-donation promotion for eligible admission on December 24 and 31; check its official terms and available ticket products. The operator posts new weekly hours on Fridays, so confirm December 26–31 hours separately from the December 18–25 sheet."
       }
     ],
     relatedLinks: [
@@ -472,6 +473,11 @@ const records: ChristmasAuthorityRecord[] = [
         href: "/events/christmas-events",
         label: "Texas Christmas events calendar",
         description: "Compare other seasonal events, dates and destinations."
+      },
+      {
+        href: "/event/moody-gardens-holiday-in-the-gardens",
+        label: "Holiday in the Gardens",
+        description: "Compare dated festival admission, trail and separate show tickets."
       },
       {
         href: "/destination/moody-gardens",
@@ -600,7 +606,7 @@ const records: ChristmasAuthorityRecord[] = [
     category: "seasonal",
     startDate: "2026-11-14",
     endDate: "2027-01-03",
-    dateNote: "Official 2026–27 Galaxy Lights runs on select dates November 14, 2026–January 3, 2027, with a published 6–10 p.m. event window. The site posts weather-related operating status each event day by 4 p.m.; the season-long range does not imply every night is operating.",
+    dateNote: "Official 2026–27 Galaxy Lights runs on select dates November 14, 2026–January 3, 2027, with typical hours of 6–10 p.m. The operator's December 22 schedule lists no Galaxy Lights on December 24, a full center closure December 25, and reduced hours of 6–8 p.m. on December 31, 2026. The site posts weather-related operating status each event day by 4 p.m.; the season-long range does not imply every night is operating.",
     venue: "Space Center Houston",
     officialUrl: "https://spacecenter.org/galaxy-lights/",
     sourceCheckedAt: "2026-11-21",
@@ -626,11 +632,11 @@ const records: ChristmasAuthorityRecord[] = [
     planningSections: [
       {
         title: "Reserve an exact operating date",
-        body: "Space Center Houston announces Galaxy Lights from November 14, 2026 through January 3, 2027 on SELECT dates with official 6–10 p.m. event hours. Allow approximately 90 minutes for the experience. Last admission is at 9 p.m.; use the individual date's ticket calendar rather than assuming every night in the season is open."
+        body: "For the remaining 2026 holiday week, the operator lists December 23 and December 26–30 from 6–10 p.m.; December 24 has daytime visiting hours only, and December 25 is closed. December 31 has a shorter 6–8 p.m. event window. Allow about 90 minutes and plan an early arrival on New Year's Eve: the usual 9 p.m. final entry does not establish the cutoff for a night ending at 8 p.m. Check the dated checkout before leaving; a scheduled session is not proof tickets remain."
       },
       {
         title: "Understand Galaxy Lights versus daytime admission",
-        body: "Galaxy Lights admission includes access to Space Center Houston exhibitions, but NASA Tram Tours and Starship Gallery are closed during the evening event. On November 21, the operator listed admission for ages four and older at $19.95–$27.95 depending on date, with children three and younger free. Groups of at least 20 can ask about discounted admission."
+        body: "Galaxy Lights requires a separate evening ticket, not daytime general admission. The evening ticket includes selected exhibitions, but NASA Tram Tours and Starship Gallery are closed during the light show. On November 21, the operator listed admission for ages four and older at $19.95–$27.95 depending on date, with children three and younger free. Groups of at least 20 can ask about discounted admission."
       },
       {
         title: "Look for space-specific seasonal highlights",
@@ -646,7 +652,7 @@ const records: ChristmasAuthorityRecord[] = [
       },
       {
         title: "Choose a date and buy directly",
-        body: "Use the Space Center Houston ticket link to confirm the date and current admission price. The organizer also lists musical performances on selected evenings, including the Space Center Intermediate Band on December 8."
+        body: "Use the official event checkout for remaining tickets and the operating-hours calendar for the exact evening. The organizer says the main lot is available, with parking free for members and a per-vehicle charge for other guests; payment starts by scanning lot QR codes. Its general visitor page lists a $10 charge plus service fee; confirm any event-specific total before visiting."
       }
     ],
     relatedLinks: [
@@ -670,7 +676,10 @@ const records: ChristmasAuthorityRecord[] = [
       {
         label: "Space Center Houston Galaxy Lights official guide",
         url: "https://spacecenter.org/galaxy-lights/"
-      }
+      },
+      { label: "Space Center Houston dated operating hours (checked December 22, 2026)", url: "https://spacecenter.org/hours-of-operation/" },
+      { label: "Space Center Houston official Galaxy Lights visitor planning", url: "https://spacecenter.org/plan-your-visit-to-galaxy-lights-hours-parking-and-what-to-bring/" },
+      { label: "Space Center Houston parking and visitor information", url: "https://spacecenter.org/visitor-information/" }
     ]
   },
   {

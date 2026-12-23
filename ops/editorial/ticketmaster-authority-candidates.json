@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-21T20:02:46.391Z",
+  "fetchedAt": "2026-12-22T18:00:38.970Z",
   "candidates": [
     {
       "name": "15th Annual Hip Hop Cowboys Spring Rodeo",
@@ -822,6 +822,30 @@
       ],
       "officialTicketUrls": [
         "https://www.ticketmaster.com/san-antonio-stock-show-rodeo-carnival-san-antonio-texas-02-28-2027/event/3A0064C1B1C49317"
+      ],
+      "status": "requires-organizer-verification",
+      "evidence": {
+        "organizerUrl": null,
+        "recurrenceVerified": false,
+        "currentScheduleVerified": false,
+        "imageRightsVerified": false
+      },
+      "publicationAllowed": false
+    },
+    {
+      "name": "San Antonio Stock Show & Rodeo Carnival Megapass",
+      "city": "San Antonio",
+      "dates": [
+        "2027-02-11"
+      ],
+      "venues": [
+        "Frost Bank Center"
+      ],
+      "ticketmasterIds": [
+        "G5dIZ__pOzgoC"
+      ],
+      "officialTicketUrls": [
+        "https://www.ticketmaster.com/san-antonio-stock-show-rodeo-carnival-san-antonio-texas-02-11-2027/event/3A006595A0E3544E"
       ],
       "status": "requires-organizer-verification",
       "evidence": {

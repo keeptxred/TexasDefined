@@ -569,3 +569,50 @@ test('UIL winter championship guides preserve confirmed dates and distinguish pe
   assert.match(wrestling, /2027 timetable will be released later/);
   assert.match(wrestling, /Do not use those entry times or ticket details for the 2027 Cypress tournament/);
 });
+
+
+test('Armed Forces Bowl December 2026 reader update retains exact edition and operational source distinctions', () => {
+  const profiles = fs.readFileSync(path.join(process.cwd(), 'src/data/tournaments/verified-profiles.ts'), 'utf8');
+  const start = profiles.indexOf('slug: "the-armed-forces-bowl"');
+  assert.ok(start >= 0);
+  const row = profiles.slice(start, profiles.indexOf('\n  },', start));
+  assert.match(row, /startDate: "2026-12-23"/);
+  assert.match(row, /endDate: "2026-12-23"/);
+  assert.match(row, /UTSA Roadrunners and Air Force Falcons/);
+  assert.match(row, /11–2 and Air Force at 9–3/);
+  assert.match(row, /Air Force is the home team on the east sideline; UTSA is on the west/);
+  assert.match(row, /gate guidance is 2:30–3 p\.m\., while the stadium FAQ specifies 3 p\.m\.; these are not guaranteed gate-access times/);
+  const visiblePlanning = row.slice(row.indexOf("planningNotes: ["), row.indexOf("officialUrl:"));
+  assert.match(visiblePlanning, /Kickoff is scheduled for 4:30 p\.m\. Central on December 23, 2026, with ESPN coverage\./);
+  assert.match(row, /dedicated fan-fest timeline lists parking opening at 12:30 p\.m\. Central and the Tailgate Outpost running 1–4 p\.m\. in Lot 6 east of the stadium/);
+  assert.match(row, /relative parking and fan-fest times imply different openings/);
+  assert.match(row, /official game-day parking map and confirm your specific lot and gate time/);
+  assert.doesNotMatch(row, /parking opening at noon|Tailgate Outpost at 1:30 p\.m\./i);
+  assert.match(row, /cashless.*clear bags.*does not allow strollers/);
+  assert.match(row, /up to four complimentary tickets.*verify status and availability/);
+  assert.match(row, /sourceCheckedAt: "2026-12-22"/);
+  assert.doesNotMatch(row, /plans to announce the teams|participating teams remain unannounced|guaranteed tickets/i);
+  const authority = fs.readFileSync(path.join(process.cwd(), 'src/data/major-event-authority.server.ts'), 'utf8');
+  const sourceStart = authority.indexOf('"the-armed-forces-bowl": [');
+  assert.ok(sourceStart >= 0);
+  const sources = authority.slice(sourceStart, authority.indexOf('\n  ],', sourceStart));
+  for (const url of ['/new-and-media/utsa-and-air-force-to-meet-in-24th-annual-lockheed-martin-armed-forces-bowl','/faqs','/amon-g-carter-stadium/faqs','/ticket-options','/tailgate-outpost','/game-day-parking']) assert.ok(sources.includes('https://www.armedforcesbowl.com'+url));
+});
+
+
+test('Moody holiday search titles remain intact without changing visitor-facing event names', () => {
+  const cases = [
+    ['src/data/major-event-expanded-authority-tranche57.server.ts','moody-gardens-ice-land','Moody Gardens ICE LAND: Caribbean Christmas 2026–27','Moody Gardens ICE LAND 2026–27: Visitor Guide'],
+    ['src/data/major-event-expanded-authority-tranche59.server.ts','moody-gardens-holiday-in-the-gardens','Moody Gardens Holiday in the Gardens 2026–27','Moody Gardens Holiday in the Gardens 2026–27'],
+  ];
+  for (const [file,slug,name,title] of cases) {
+    const src = fs.readFileSync(path.join(process.cwd(), file), 'utf8');
+    const start = src.indexOf('slug: "'+slug+'"');
+    assert.ok(start >= 0);
+    const row = src.slice(start, src.indexOf('\n  },', start));
+    assert.ok(row.includes('name: "'+name+'"') || row.includes('"name": "'+name+'"'));
+    assert.ok(row.includes('seoTitle: "'+title+'"') || row.includes('"seoTitle": "'+title+'"'));
+    assert.ok((title+' | Texas Defined').length <= 68);
+    assert.doesNotMatch(title, /[:,&]$/);
+  }
+});
