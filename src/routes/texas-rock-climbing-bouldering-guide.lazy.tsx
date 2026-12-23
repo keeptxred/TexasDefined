@@ -4,6 +4,7 @@ import { Container } from "@/components/layout/Container";
 
 const officialSources = [
   { label: "TPWD — Lake Mineral Wells live trails and rock-area closure notices", href: "https://tpwd.texas.gov/state-parks/park-information/notices/lmw-trails-update", note: "Check the climbing area status before travel: a park-wide open designation does not mean Penitentiary Hollow climbing is open." },
+  { label: "TPWD — Penitentiary Hollow route map (April 2020 PDF)", href: "https://tpwd.texas.gov/publications/pwdpubs/media/park_maps/pwd_mp_p4503_0103q.pdf", note: "Orientation and access map only; its old fee and route names do not supersede current climbing rules." },
   { label: "TPWD — Lake Mineral Wells minor parental consent form", href: "https://tpwd.texas.gov/publications/pwdforms/media/pwd_1424d_p4000_parental_consent.pdf", note: "Required parental permission form for minors; contact the park for current submission procedures." },
   { label: "Texas Parks & Wildlife — Hueco Tanks State Park & Historic Site", href: "https://tpwd.texas.gov/state-parks/hueco-tanks/activities", note: "Current park access, reservation, orientation, guided/self-guided area and climbing-tour information." },
   { label: "Texas Parks & Wildlife — Enchanted Rock Climbing & Bouldering", href: "https://tpwd.texas.gov/state-parks/enchanted-rock/more-info/rock-climb", note: "Official climbing management, protected-resource and climbing-rule guidance for Enchanted Rock." },
@@ -39,7 +40,7 @@ const areas = [
     summary: "Sandstone climbing at Penitentiary Hollow with formal registration requirements at park headquarters.",
     details: [
       "Lake Mineral Wells gives North Texas a public natural-rock option at Penitentiary Hollow. TPWD identifies the area as one of the relatively few natural climbing venues in North Texas and publishes a route map for the rock formations.",
-      "Registration is not optional: TPWD says individuals and groups must register at park headquarters and complete the required waiver before climbing or rappelling. Bouldering, free climbing and soloing are prohibited here, so this is NOT a destination for unroped bouldering. TPWD requires a parent or guardian present, or written parental permission, for participants younger than 17; registered groups require an approved guide. The climbing area closes at sundown and during wet conditions, and climbing north of the creek is forbidden. Use the designated bolted anchors, never the scenic-overlook structures; do not install hardware. The park publishes separate notices about rock-area closures; check those notices and confirm with staff at (940) 328-1171 before travel.",
+      "Registration is not optional: TPWD says individuals and groups must register at park headquarters and sign the liability release at headquarters on every visit before climbing or rappelling. Bouldering, free climbing and soloing are prohibited here, so this is NOT a destination for unroped bouldering. TPWD requires a parent or guardian present, or written parental permission, for participants younger than 17; only TPWD-approved guide services may lead groups. If arranging group instruction, confirm the applicable service approval and any training-group contract requirements with the park. The climbing area closes at sundown and during wet conditions, and climbing north of the creek is forbidden. Use the designated bolted anchors, never the scenic-overlook structures; do not install hardware. The park’s December 16, 2026 trail bulletin marked the rock-climbing area open, but weather and emergencies can close it again. Check the newest rock-area notice and contact park staff at (940) 328-1171 before travel. The current TPWD climbing page says no separate climbing fee with paid park entry, subject to a daily climber limit. Its April 2020 route-map PDF still prints an older $3 fee and includes route names referring to boulders: use the map for orientation, not as a current fee schedule or permission to boulder.",
     ],
   },
   {
@@ -49,7 +50,7 @@ const areas = [
     summary: "A Travis County park whose official trail map marks both North Shore and Climber's Canyon climbing areas along the Pedernales River landscape.",
     details: [
       "Reimers Ranch adds a county-managed climbing destination to the state and national-park mix. Travis County's current park map identifies two climbing areas—North Shore and Climber's Canyon—within a larger network of hiking, river and mountain-bike trails.",
-      "County park operations can differ from TPWD rules, and a map is not a substitute for current access instructions. Check Travis County Parks for current hours, fees, closures and any climbing-specific conditions before the trip. The wider park also shares space with river users, hikers and cyclists, so route planning should account for the whole recreation landscape rather than only the cliff line.",
+      "County park operations can differ from TPWD rules, and a map is not a substitute for current access instructions. Travis County describes ordinary park entry as first come, first served; its observatory has a separate reservation requirement. Check county hours, admission fees, access notices and climbing-specific conditions before the trip. The wider park also shares space with river users, hikers and cyclists, so route planning should account for the whole recreation landscape rather than only the cliff line.",
     ],
   },
 ] as const;
@@ -74,7 +75,7 @@ const approachCards = [
   {
     area: "Lake Mineral Wells · Penitentiary Hollow",
     arrival: "Enter Lake Mineral Wells State Park, register at headquarters and use the Penitentiary Hollow designated parking/picnic area. The official rock-area map shows access from the parking lot via the stairway.",
-    action: "Complete the climbing waiver and any applicable minor consent; verify the rock area and approved-group guide requirements before carrying gear downhill.",
+    action: "Sign the visit-specific liability release and bring any required parental permission; verify rock-area access, daily capacity and TPWD’s requirements for guided groups before carrying gear downhill.",
     map: "https://tpwd.texas.gov/state-parks/lake-mineral-wells/rock-climbing",
     closed: "https://tpwd.texas.gov/state-parks/park-information/notices/lmw-trails-update",
     note: "Accessible picnic pads and parking do NOT mean the sandstone climbing routes or stairway descent are wheelchair accessible. Roped climbing only; no bouldering or soloing."
@@ -119,7 +120,7 @@ function TexasClimbingGuidePage() {
             <p className="eyebrow text-primary">Public rock · access · stewardship</p>
             <h1 className="mt-3 max-w-4xl font-display text-5xl leading-[0.98] sm:text-7xl">Texas Rock Climbing &amp; Bouldering</h1>
             <p className="mt-6 max-w-3xl text-lg leading-8 text-muted-foreground">A visitor-first guide to four public Texas climbing areas: where they are, how their access systems differ, what the managing agencies protect, and where to verify current rules before you go.</p>
-            <p className="mt-5 text-xs text-muted-foreground">Source research and safety review by <Link to="/editorial-policy" className="font-semibold underline">TexasDefined Editorial Desk</Link> · updated November 20, 2026 from official land-manager guidance. Check alerts on the day of travel.</p>
+            <p className="mt-5 text-xs text-muted-foreground">Source research and safety review by <Link to="/editorial-policy" className="font-semibold underline">TexasDefined Editorial Desk</Link> · updated December 23, 2026 from official land-manager guidance. Check alerts on the day of travel.</p>
           </header>
 
           <figure className="border-b border-border py-8">
@@ -235,7 +236,7 @@ function TexasClimbingGuidePage() {
           <section className="py-10" aria-labelledby="sources">
             <p className="eyebrow text-primary">Official sources</p>
             <h2 id="sources" className="mt-2 font-display text-3xl">Verify access with the land manager</h2>
-            <p className="mt-4 max-w-3xl text-sm leading-7 text-muted-foreground">Rules, reservation systems, closures and operating conditions can change. These are the first-party sources used for this guide and should control current trip decisions. Source review: November 18, 2026. All access and open/closed status must still be rechecked on the day of travel.</p>
+            <p className="mt-4 max-w-3xl text-sm leading-7 text-muted-foreground">Rules, reservation systems, closures and operating conditions can change. These are the first-party sources used for this guide and should control current trip decisions. Source review: December 23, 2026. All access and open/closed status must still be rechecked on the day of travel.</p>
             <ul className="mt-6 divide-y divide-border border-y border-border">
               {officialSources.map((source) => (
                 <li key={source.href} className="py-4">
