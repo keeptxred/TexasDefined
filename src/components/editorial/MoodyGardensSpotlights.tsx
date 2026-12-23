@@ -125,9 +125,10 @@ export function MoodyGardensSpotlights() {
                 Holiday in the Gardens operates November 21, 2026–January 2, 2027, but the entire campus does not share one schedule. The operator lists ICE LAND from noon to 10 p.m. and the Holiday Lights Trail from 5:30 to 10 p.m. on its daily calendar. The Holiday Evening Pass is valid only after 4 p.m.; ice skate rental is additional. Do not use the evening start time as the opening time for the Aquarium, Rainforest, films or the children's museum.
               </p>
               <p className="mt-3 text-sm leading-6 text-muted-foreground">
-                Moody Gardens opens on Thanksgiving Day, Christmas Eve, Christmas Day, New Year's Eve and New Year's Day, with general attractions opening at noon on Christmas Day. The Galveston Children's Museum has separate holiday closures, including Thanksgiving, Christmas Eve, Christmas Day and New Year's Day; plan the museum visit on another day.
+                Moody Gardens opens on Thanksgiving Day, Christmas Eve, Christmas Day, New Year's Eve and New Year's Day, with general attractions opening at noon on Christmas Day. The Galveston Children's Museum closes on December 24, December 25 and January 1, even when the resort is open. For December 23–31, verify the specific attraction and date: the operator posts the following seven-day schedule on Fridays, so do not treat the December 18–25 calendar as the December 26–31 schedule. The holiday FAQ distinguishes the separately ticketed reserved-seat show from the evening attraction pass.
               </p>
               <a href="https://www.moodygardens.com/visitor-info/hours" target="_blank" rel="noreferrer noopener" className="mt-3 inline-block text-sm font-semibold text-primary underline underline-offset-4">Official day-by-day attraction and holiday hours</a>
+              <a href="https://www.moodygardens.com/holiday-season/faq" target="_blank" rel="noreferrer noopener" className="ml-4 mt-3 inline-block text-sm font-semibold text-primary underline underline-offset-4">Official holiday pass and show details</a>
               <a href="/event/moody-gardens-holiday-in-the-gardens" className="ml-4 mt-3 inline-block text-sm font-semibold text-primary underline underline-offset-4">Compare the holiday attraction tickets and dates</a>
             </div>
             <div className="mt-6 border-t border-border pt-5">
@@ -139,7 +140,7 @@ export function MoodyGardensSpotlights() {
                 Two adults and two children ages 4–12 would pay $60 before discounts for the museum only, not the Aquarium, Rainforest or theater. Senior (65+) and active military admission is $12 per person. The Everybody Plays program offers $5 per person for up to five guests with SNAP or Medicaid benefits, using a benefits card and photo ID; special events are excluded.
               </p>
               <p className="mt-3 text-sm leading-6 text-muted-foreground">
-                The museum closes on Thanksgiving Day, Christmas Eve, Christmas Day, New Year's Day, Easter and the Sunday after the Momus Parade, even if other pyramids are open. Check its current hours and eligibility before buying.
+                The museum closes on Thanksgiving Day, Christmas Eve, Christmas Day, New Year's Day, Easter and the Sunday after the Momus Parade, even if other pyramids are open. Its separate visitor information lists extended general admission to 8 p.m. during selected events or seasonal dates and changed parking procedures after 4 p.m. during Holiday in the Gardens. Do not assume the extension applies to a particular date. Check the museum hours and parking instructions before buying.
               </p>
               <a href="https://www.galvestoncm.org/general-info-admission" target="_blank" rel="noreferrer noopener" className="mt-3 inline-block text-sm font-semibold text-primary underline underline-offset-4">Official museum admission and discounts</a>
             </div>
@@ -198,7 +199,7 @@ export function MoodyGardensSpotlights() {
             <a href="https://www.moodygardens.com/visitor-info/accessibility" target="_blank" rel="noreferrer noopener" className="mt-4 inline-block text-sm font-semibold text-primary underline underline-offset-4">Official accessibility details</a>
           </div>
         </div>
-        <p className="mt-5 text-xs leading-5 text-muted-foreground">TexasDefined Editorial Desk reviewed the core Moody Gardens visitor policies on November 9, 2026, and checked the Galveston Children's Museum admission, member-hour, exhibits and holiday-closure details on November 14, 2026. Holiday attraction operating hours and Christmas/Thanksgiving exceptions were separately checked on November 24, 2026. This guide was substantively updated on <time dateTime={moodyGardensEditorialDates.lastSubstantiveEdit}>November 24, 2026</time> (separate from the original full-guide and museum reviews). Attraction hours, showtimes and ticket terms can change.</p>
+        <p className="mt-5 text-xs leading-5 text-muted-foreground">TexasDefined Editorial Desk reviewed the core Moody Gardens visitor policies on November 9, 2026, and checked the Galveston Children's Museum admission, member-hour, exhibits and holiday-closure details on November 14, 2026. Holiday schedule, ticket-scope and museum holiday-hour exceptions were separately checked on December 22, 2026. This guide was substantively updated on <time dateTime={moodyGardensEditorialDates.lastSubstantiveEdit}>December 22, 2026</time> (separate from the original full-guide and museum reviews). Attraction hours, showtimes and ticket terms can change.</p>
       </Container>
     </Section>
 

@@ -182,7 +182,7 @@ const records: MajorEventAuthorityRecord[] = [
       },
       {
         title: "Know the refund, rescheduling and missed-train rules",
-        body: "Per the railroad’s Polar Express FAQ, eligible cancellations at least 30 days ahead incur a $20 fee per ticket, with the remainder refunded. Cancellations within 30 days are not refundable. Rescheduling is subject to availability, unavailable within 14 days of original departure, and carries a $20 fee per ticket. Late arrivals are especially risky: collect physical boarding passes by 15 minutes before departure and be at the boarding platform before it closes 10 minutes ahead. Check the railroad’s full current policy before booking."
+        body: "Per the railroad’s Polar Express FAQ, eligible cancellations at least 30 days ahead incur a $20 fee per ticket, with the remainder refunded. Cancellations within 30 days are not refundable. Rescheduling is subject to availability, unavailable within 14 days of original departure, and carries a $20 fee per ticket. Late arrivals are especially risky: collect physical boarding passes by 15 minutes before departure and be at the boarding platform before it closes 10 minutes ahead. The event-specific FAQ, checked December 22, 2026, gives a narrow exception for a missed departure: go to the Palestine Depot ticket office within two hours of your original departure. Only an unsold seat on a later train that same day may qualify, at $20 per ticket plus or minus any difference in class price. A missed train is not refundable; the last departure offers no later same-day option. Confirm the rules with the railroad before travel."
       },
       {
         title: "Know which locomotive pulls the 2026 train",
@@ -202,7 +202,7 @@ const records: MajorEventAuthorityRecord[] = [
       },
       {
         title: "Understand First Class, Deluxe and Presidential differences",
-        body: "The railroad lists First Class booth seating, Deluxe First Class tables, Lower Dome Deluxe booths, and Presidential Class tables, chairs or couches. Most upgraded cars include a keepsake mug and temperature control, but arrangements differ by car. Presidential Car 42 couch and table booking may require separate reservations, and larger parties may need mixed seat types. Read the exact car description and configuration before buying."
+        body: "The railroad lists First Class booth seating, Deluxe First Class tables, Lower Dome Deluxe booths, and Presidential Class tables, chairs or couches. Most upgraded cars include a keepsake mug and temperature control, but arrangements differ by car. Presidential Car 42 couch and table booking may require separate reservations, and larger parties may need mixed seat types. Read the exact car description and configuration before buying. The holiday FAQ asks groups to make one reservation for easier seating; for separate confirmations, request linking by phone at least 72 hours before the ride, rather than the general excursion FAQ’s 48-hour window. The holiday ticket office does not take same-day linking requests."
       },
       {
         title: "Choose the Dome for views only if the stairs work",
@@ -210,7 +210,7 @@ const records: MajorEventAuthorityRecord[] = [
       },
       {
         title: "Arrange the dedicated accessible car directly",
-        body: "The Texas State Railroad lists a separate ADA-compliant car and directs guests to telephone its reservations desk at 855-632-7729 to book it. Do not assume any standard Coach, Dome, First Class or Presidential listing is accessible just because the train has an accessible option. Ask about specific mobility devices, seats, restrooms and boarding arrangements before travel."
+        body: "The Texas State Railroad lists a separate ADA-compliant car and directs guests to telephone its reservations desk at 855-632-7729 to book it. Do not assume any standard Coach, Dome, First Class or Presidential listing is accessible just because the train has an accessible option. Accessible spaces are limited for each departure. The holiday-specific FAQ excludes motorized wheelchairs and scooters from its permitted equipment list for the accessible car; do not assume a powered device can board. Ask about specific mobility devices, seats, restrooms and boarding arrangements before travel."
       },
       {
         title: "Prepare for the story and the onboard treats",

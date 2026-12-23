@@ -6,7 +6,10 @@ import { readFileSync } from "node:fs";
 // Dates are source-attributed to Palestine's 2026 city calendar, not seat guarantees.
 const origin = String(process.env.PRODUCTION_ORIGIN || "https://texasdefined.com").replace(/\/$/, "");
 const route = "/event/polar-express-palestine";
-const today = new Date().toISOString().slice(0, 10);
+// Match the reader-facing rollover at midnight in Texas, not UTC.
+const texasDateParts = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Chicago", year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(new Date());
+const datePart = type => texasDateParts.find(part => part.type === type)?.value;
+const today = `${datePart("year")}-${datePart("month")}-${datePart("day")}`;
 const runKey = encodeURIComponent([process.env.GITHUB_SHA || "local", process.env.GITHUB_RUN_ID || "manual"].join("-"));
 const pause = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
@@ -35,6 +38,10 @@ const expected = [
   ['diesel not mistaken for 2026 steam', "diesel locomotive"],
   ['refund rules', "$20"],
   ['boarding timing', "45 minutes"],
+  ['missed train limited exception', "within two hours of your original departure"],
+  ['same-day seat constraint', "later train that same day may qualify"],
+  ['holiday separate reservation deadline', "at least 72 hours before the ride"],
+  ['powered mobility device constraint', "excludes motorized wheelchairs and scooters"],
   ['Christmas event calendar cross-link', "/events/christmas-events"],
 ];
 
