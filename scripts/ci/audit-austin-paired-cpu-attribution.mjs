@@ -46,10 +46,31 @@ function summarize(profile) {
  assert.equal(nodes.size,profile.nodes.length);
  const parents=new Map();
  for(const n of nodes.values())for(const c of n.children||[]) {assert.ok(nodes.has(c));assert.ok(!parents.has(c));parents.set(c,n.id)}
+ // CDP encodes actual timestamps as signed deltas. Chrome DevTools itself
+ // reconstructs timestamps and sorts samples by time before rendering profiles.
+ // Keep each sample attached to its actual node; never abs()/clamp negative
+ // deltas or invent duration. Attribute only intervals between observed samples,
+ // assigning each interval to its earlier sample; omit unobserved boundary tails.
+ assert.ok(Number.isFinite(profile.startTime)&&Number.isFinite(profile.endTime)&&profile.endTime>profile.startTime,'invalid CDP profile bounds');
+ assert.ok(profile.samples.length>=2,'CPU profile requires at least two observed samples');
+ let elapsed=0,negativeDeltas=0;
+ const observed=profile.samples.map((id,i)=>{
+  const delta=profile.timeDeltas[i];
+  assert.ok(Number.isSafeInteger(delta),'non-integer CDP delta at sample '+i);
+  assert.ok(nodes.has(id),'CDP sample references unknown node at index '+i);
+  if(delta<0)negativeDeltas++;
+  elapsed+=delta;assert.ok(Number.isSafeInteger(elapsed),'invalid reconstructed CDP timestamp at sample '+i);
+  return {id,elapsed,index:i};
+ }).sort((a,b)=>a.elapsed-b.elapsed||a.index-b.index);
+ const first=observed[0].elapsed,last=observed.at(-1).elapsed,span=last-first;
+ assert.ok(span>0,'no observed CPU sample time span');
+ // Guard against gross clock or data corruption while allowing at most one
+ // configured 1ms sample interval of edge jitter on either profile boundary.
+ assert.ok(first>=-1000&&last<=profile.endTime-profile.startTime+1000,'CDP sample timestamps outside profile bounds');
  const groups={},frames=new Map();let total=0;
- for(let i=0;i<profile.samples.length;i++) {
-  let id=profile.samples[i], us=profile.timeDeltas[i];
-  assert.ok(Number.isFinite(us)&&us>=0&&nodes.has(id));total+=us;
+ for(let i=0;i<observed.length-1;i++) {
+  let id=observed[i].id, us=observed[i+1].elapsed-observed[i].elapsed;
+  assert.ok(Number.isSafeInteger(us)&&us>=0,'invalid sorted interval');total+=us;
   // The leaf's own URL is direct self time; a native leaf can inherit the
   // nearest attributed JS ancestor but is explicitly classified as ancestor-only.
   let frame=nodes.get(id).callFrame, a=identify(frame.url),mode='self';
@@ -62,12 +83,22 @@ function summarize(profile) {
    const key=JSON.stringify(loc), prior=frames.get(key)||{...loc,us:0};prior.us+=us;frames.set(key,prior);
   }
  }
- return {samples:profile.samples.length,totalSampledMs:total/1000,groupsMs:Object.fromEntries(Object.entries(groups).map(([k,v])=>[k,v/1000])),topFirstPartyFrames:[...frames.values()].sort((a,b)=>b.us-a.us).slice(0,35).map(({us,...x})=>({...x,sampledMs:us/1000}))};
+ assert.equal(total,span,'observed interval conservation');
+ return {samples:profile.samples.length,totalSampledMs:total/1000,timing:{method:'sorted observed adjacent interval attributed to earlier sample; boundary tails excluded',negativeDeltas,firstOffsetUs:first,lastOffsetUs:last,declaredDurationUs:profile.endTime-profile.startTime,observedSpanUs:span},groupsMs:Object.fromEntries(Object.entries(groups).map(([k,v])=>[k,v/1000])),topFirstPartyFrames:[...frames.values()].sort((a,b)=>b.us-a.us).slice(0,35).map(({us,...x})=>({...x,sampledMs:us/1000}))};
 }
 if(process.argv.includes('--self-test')){
- const sample={nodes:[{id:1,callFrame:{url:''},children:[2,4]},{id:2,callFrame:{url:origin+'/assets/main-DEMO.js?secret=x',functionName:'hydrate',lineNumber:0,columnNumber:15},children:[3]},{id:3,callFrame:{url:''}},{id:4,callFrame:{url:origin+'/cdn-cgi/challenge-platform/js?ray=secret'}}],samples:[2,3,4,1],timeDeltas:[1000,2000,3000,4000]};
- const x=summarize(sample);assert.equal(x.totalSampledMs,10);assert.equal(x.groupsMs['first-party-main:self'],1);assert.equal(x.groupsMs['first-party-main:ancestor-only'],2);assert.equal(x.groupsMs['cloudflare-security:self'],3);assert.equal(x.groupsMs['native-or-unattributed:self'],4);assert.equal(x.topFirstPartyFrames[0].column,15);assert.ok(!JSON.stringify(x).includes('secret'));
- assert.throws(()=>summarize({...sample,timeDeltas:[1]}));assert.throws(()=>summarize({...sample,samples:[99,3,4,1]}));
+ const sample={startTime:1000000,endTime:1010000,nodes:[{id:1,callFrame:{url:''},children:[2,4]},{id:2,callFrame:{url:origin+'/assets/main-DEMO.js?secret=x',functionName:'hydrate',lineNumber:0,columnNumber:15},children:[3]},{id:3,callFrame:{url:''}},{id:4,callFrame:{url:origin+'/cdn-cgi/challenge-platform/js?ray=secret'}}],samples:[2,3,4,1],timeDeltas:[1000,2000,3000,4000]};
+ const x=summarize(sample);assert.equal(x.totalSampledMs,9);assert.equal(x.groupsMs['first-party-main:self'],2);assert.equal(x.groupsMs['first-party-main:ancestor-only'],3);assert.equal(x.groupsMs['cloudflare-security:self'],4);assert.equal(x.timing.negativeDeltas,0);assert.equal(x.topFirstPartyFrames[0].column,15);assert.ok(!JSON.stringify(x).includes('secret'));
+ assert.throws(()=>summarize({...sample,timeDeltas:[1]}));assert.throws(()=>summarize({...sample,samples:[99,3,4,1]}),/unknown node/);
+ // The same exact samples at 1000/3000/6000/10000us, delivered out of
+ // order: 1000,6000,3000,10000, including one legitimate negative delta.
+ const reordered=summarize({...sample,samples:[2,4,3,1],timeDeltas:[1000,5000,-3000,7000]});
+ assert.equal(reordered.timing.negativeDeltas,1);assert.equal(reordered.totalSampledMs,x.totalSampledMs);assert.deepEqual(reordered.groupsMs,x.groupsMs);assert.deepEqual(reordered.topFirstPartyFrames,x.topFirstPartyFrames);
+ const early=summarize({...sample,timeDeltas:[-500,3500,3000,4000]});assert.equal(early.timing.firstOffsetUs,-500);assert.equal(early.totalSampledMs,10.5);
+ assert.throws(()=>summarize({...sample,timeDeltas:[1000,NaN,3000,4000]}),/non-integer CDP delta/);
+ assert.throws(()=>summarize({...sample,timeDeltas:[-5000,8000,3000,4000]}),/outside profile bounds/);
+ assert.throws(()=>summarize({...sample,timeDeltas:[1000,0,0,0]}),/no observed/);
+ assert.throws(()=>summarize({...sample,endTime:sample.startTime}),/invalid CDP profile bounds/);
  const commandLog=[],mock={send:async(method,params)=>{commandLog.push([method,params]);return {ok:true}}};
  assert.deepEqual(await boundedCdpCommand(mock,'Profiler.stop',{fixture:true}),{ok:true});assert.deepEqual(commandLog,[['Profiler.stop',{fixture:true}]]);
  await assert.rejects(boundedCdpCommand({send:async()=>{throw Error('CDP fixture refusal')}},'Profiler.start'),/fixture refusal/);
@@ -113,7 +144,7 @@ async function capture(path) {
 const results=[];try{await livePin(paths[0]);
 for(const path of paths)results.push(await capture(path));
 await livePin(paths[0]);assert.equal(results[0].mainAsset,results[1].mainAsset);
-const report={type:'paired-mobile-cpu-attribution-only',source,deploy,ledger,worker:expected,viewport:390,cpuThrottling:4,samplingIntervalUs:1000,notes:'Pins supplied by signed deployment owner. Not Lighthouse/TBT, not CrUX; one fresh system Chrome browser per URL, initialized by Playwright private pipe. No request interception, no disabled security or analytics. Compare direct sampled execution and ancestor-only separately; generated JS positions are zero-based, not original source.',results};
+const report={type:'paired-mobile-cpu-attribution-only',source,deploy,ledger,worker:expected,viewport:390,cpuThrottling:4,samplingIntervalUs:1000,notes:'Pins supplied by signed deployment owner. Not Lighthouse/TBT, not CrUX; one fresh system Chrome browser per URL, initialized by Playwright private pipe. No request interception, no disabled security or analytics. Compare direct sampled execution and ancestor-only separately; weights are actual sorted observed intervals, not exact CPU time or TBT; boundary tails excluded; generated JS positions are zero-based, not original source.',results};
 if(fixtureMode){assert.ok(results.every(x=>x.mainAsset===origin+'/assets/main-fixture.js'&&x.groupsMs['first-party-main:self']>0),'fixture did not capture app execution');console.log('AUSTIN_PAIRED_CPU_CHROME_FIXTURE_PASS');}
 else{await mkdir('.artifacts',{recursive:true});await writeFile('.artifacts/austin-paired-cpu-attribution.json',JSON.stringify(report,null,2)+'\n');console.log('AUSTIN_PAIRED_CPU_ATTRIBUTION_COMPLETE');}
 }finally{fixtureServer?.close()}
