@@ -1,0 +1,51 @@
+name: Football Batch052 draft source and local reader preview
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths:
+      - '**/*b052*'
+      - '**/*BATCH052*'
+permissions:
+  contents: read
+jobs:
+  draft-preview:
+    if: github.event.pull_request.draft == true
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Verify exact 25-school candidate reservation and existing protected registry
+        run: |
+          node --test scripts/ci/football-b052-*.test.mjs
+          node scripts/data/validate-high-school-football-platform.mjs
+      - name: Apply temporary draft-only local reader adapters
+        run: |
+          node scripts/ci/football-b052-preview-overlay.mjs --apply-preview
+          node --test scripts/ci/football-b052-runtime.preview.mjs
+      - name: Install locked dependencies and compile local preview
+        run: |
+          npm ci --no-audit --no-fund
+          npm run build
+      - name: Prepare runner Chrome and isolated driver
+        run: |
+          CHROME_BIN="$(command -v google-chrome || command -v chromium || command -v chromium-browser)"
+          test -n "$CHROME_BIN"
+          echo "CHROME_BIN=$CHROME_BIN" >> "$GITHUB_ENV"
+          npm install --prefix /tmp/td-b052-qa --no-save --no-package-lock --ignore-scripts playwright-core@1.56.1
+      - name: Test 24 prepared campus pages at three widths in local Chrome
+        run: node scripts/ci/verify-football-b052-draft-browser.mjs
+      - name: Retain local preview report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: b052-draft-local-reader-preview
+          path: artifacts/b052-draft-preview/
+          if-no-files-found: warn
+          retention-days: 14
