@@ -43,6 +43,38 @@ try{
   }else if(path==='/texas-investor-market-finder'){
    await p.locator('[aria-labelledby="market-data-title"][data-hydrated="true"]').waitFor({timeout:90000});const search=p.getByLabel(/Search place name or Census GEOID/);await search.focus();await search.pressSequentially('0500000US48201');assert.ok((await p.locator('table').first().innerText()).includes('Harris County'));
    assert.ok(await p.locator('a[href="/browse/cities"]').count());
+   // Add to actual compiled market finder browser test after hydration, for widths 320,390,1366.
+const context=p.locator('details[data-market-context]');
+await context.locator('summary').click();
+await page.locator('[data-market-context-body][data-hydrated="true"]').waitFor();
+assert.equal(await context.getByLabel('Benchmark county',{exact:true}).inputValue(),'');
+await context.getByLabel('Benchmark county',{exact:true}).selectOption('48201');
+await context.getByRole('row',{name:/2025 \+0\.62%/}).waitFor();
+await context.getByText(/Harris County ·/).waitFor();
+await context.getByLabel('Benchmark county',{exact:true}).selectOption('48011');
+await context.getByText('$1,107 / month',{exact:true}).waitFor();
+await context.getByRole('row',{name:/2025 Not published/}).waitFor();
+await context.getByLabel('Bedrooms',{exact:true}).selectOption('0');
+await context.getByText('$797 / month',{exact:true}).waitFor();
+await context.getByRole('row',{name:/2025 Not published/}).waitFor();
+await context.getByLabel('Bedrooms',{exact:true}).selectOption('2');
+await context.getByText('$1,107 / month',{exact:true}).waitFor();
+await context.getByLabel('FHFA history geography',{exact:true}).selectOption('zip5');
+await context.getByLabel('Five-digit ZIP code',{exact:true}).fill('75001');
+await context.getByRole('row',{name:/2025 -3\.05%/}).waitFor();
+await context.getByLabel('Five-digit ZIP code',{exact:true}).fill('79922');
+await context.getByText(/crosses the Texas state boundary/).waitFor();
+await context.getByLabel('Five-digit ZIP code',{exact:true}).fill('00000');
+await context.getByText(/Unmatched codes have no supplied lookup/).waitFor();
+await context.getByText('$1,107 / month',{exact:true}).waitFor(); // ZIP didn't alter chosen county HUD
+await context.getByLabel('Benchmark county',{exact:true}).selectOption('');
+await context.getByText('Select a county for its HUD benchmark.',{exact:true}).waitFor();
+if(await context.getByText('$1,107 / month',{exact:true}).count())throw Error('Clearing county retained selected HUD benchmark');
+await context.getByLabel('Five-digit ZIP code',{exact:true}).fill('75001');
+await context.getByRole('row',{name:/2025 -3\.05%/}).waitFor();
+await context.getByText('Select a county for its HUD benchmark.',{exact:true}).waitFor(); // ZIP selection cannot infer county
+if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('Market optional context horizontal overflow');
+
   }else if(path==='/texas-investor-property-screener'){
    const section=p.locator('[aria-labelledby="county-housing-value-title"][data-hydrated="true"]');await section.waitFor({timeout:90000});const open=section.locator('button[aria-controls="county-housing-value-controls"]');await open.click();await section.locator('#county-housing-value-controls').waitFor();assert.equal(await open.getAttribute('aria-expanded'),'true');const county=section.getByRole('combobox',{name:'County',exact:true});await county.selectOption('48085');assert.equal(await county.inputValue(),'48085');const result=section.getByTestId('county-value-count-48085');await result.waitFor();const expected=summarizeValueThreshold(countySnapshot.rows.find(r=>r[0]==='48085'),250000).lower.count;assert.ok((await result.innerText()).includes(expected.toLocaleString('en-US')));assert.match(await section.getByTestId('county-value-matches').innerText(),/^1 matching counties of 254/);assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
   }
