@@ -154,6 +154,27 @@ const operatorRecords: TexasEventRecord[] = [
     "lastVerifiedAt": "2026-12-21",
     "lastUpdatedAt": "2026-12-21",
     "sourceName": "The Kimbell official event page"
+  },
+  {
+    "id": "curated-bryan-operator:bryan-station-36-christmas-eve-dinner:2026-12-24",
+    "slug": "bryan-station-36-christmas-eve-dinner",
+    "title": "Christmas Eve Dinner at Station 36",
+    "summary": "The LaSalle Hotel lists a December 24 dinner at Station 36 from 4 to 9 p.m. Its separate holiday menu is $55 per person, with choices of starter, main course and dessert. Check the official reservation link before traveling; seating, dietary accommodations and final charges are not guaranteed.",
+    "guidePath": "/events?location=county%3Abrazos&start=2026-12-24&end=2026-12-24#calendar",
+    "startDate": "2026-12-24",
+    "startTime": "4:00 PM",
+    "endTime": "9:00 PM",
+    "venueName": "Station 36 at The LaSalle Hotel · 120 South Main Street",
+    "city": "Bryan",
+    "countySlug": "brazos",
+    "countyName": "Brazos County",
+    "region": "prairies-lakes",
+    "category": "seasonal",
+    "officialEventUrl": "https://www.lasalle-hotel.com/upcoming-events",
+    "status": "scheduled",
+    "lastVerifiedAt": "2026-12-23",
+    "lastUpdatedAt": "2026-12-23",
+    "sourceName": "The LaSalle Hotel official event and restaurant menu"
   }
 ];
 
