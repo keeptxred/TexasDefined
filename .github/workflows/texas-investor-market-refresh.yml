@@ -15,6 +15,18 @@ on:
       - 'src/routes/texas-investor-market-finder*.tsx'
       - 'scripts/data/refresh-texas-investor-market.py'
       - 'scripts/data/texas-investor-market.test.mjs'
+      - 'src/data/texas-fhfa-hpi.snapshot.json'
+      - 'src/data/hud-texas-fmr.snapshot.json'
+      - 'src/lib/financial/fhfa-market-trends.ts'
+      - 'src/lib/financial/hud-rent-benchmark.ts'
+      - 'src/components/calculators/MarketTrendContext.tsx'
+      - 'src/components/calculators/HudRentBenchmark.tsx'
+      - 'scripts/data/refresh-texas-fhfa-hpi.py'
+      - 'scripts/data/test-refresh-texas-fhfa-hpi.py'
+      - 'scripts/data/refresh-hud-texas-fmr.py'
+      - 'scripts/data/test_hud_texas_fmr_refresh.py'
+      - 'scripts/data/test-fhfa-hud-market-context.test.mjs'
+      - 'scripts/data/validate-hud-texas-fmr.test.mjs'
       - '.github/workflows/texas-investor-market-refresh.yml'
 permissions:
   contents: read
@@ -32,7 +44,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: node --experimental-strip-types --test scripts/data/texas-investor-market.test.mjs scripts/acs-neutral-aggregates.test.mjs scripts/data/validate-county-home-value-screen.test.mjs
+      - run: node --experimental-strip-types --test scripts/data/texas-investor-market.test.mjs scripts/acs-neutral-aggregates.test.mjs scripts/data/validate-county-home-value-screen.test.mjs scripts/data/test-fhfa-hud-market-context.test.mjs scripts/data/validate-hud-texas-fmr.test.mjs
+      - run: pip install --disable-pip-version-check openpyxl==3.1.5
+      - run: python scripts/data/test-refresh-texas-fhfa-hpi.py && python scripts/data/test_hud_texas_fmr_refresh.py
       - run: python scripts/data/refresh-texas-investor-market.py --verify-current
         if: github.event_name == 'pull_request'
   refresh:
@@ -56,16 +70,35 @@ jobs:
           node-version: '24'
       - name: Reconcile eight official same-vintage tables; hold newer vintages for coordinated migration
         run: python scripts/data/refresh-texas-investor-market.py
-      - run: node --experimental-strip-types --test scripts/data/texas-investor-market.test.mjs scripts/acs-neutral-aggregates.test.mjs scripts/data/validate-county-home-value-screen.test.mjs
+      - run: node --experimental-strip-types --test scripts/data/texas-investor-market.test.mjs scripts/acs-neutral-aggregates.test.mjs scripts/data/validate-county-home-value-screen.test.mjs scripts/data/test-fhfa-hud-market-context.test.mjs scripts/data/validate-hud-texas-fmr.test.mjs
+      - name: Reconcile official FHFA and HUD sources without replacing missing values
+        run: |
+          set -euo pipefail
+          pip install --disable-pip-version-check openpyxl==3.1.5
+          python scripts/data/refresh-texas-fhfa-hpi.py > /tmp/fhfa-next.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from importlib.util import spec_from_file_location,module_from_spec
+          p=Path('src/data/texas-fhfa-hpi.snapshot.json')
+          old=json.loads(p.read_text()); new=json.load(open('/tmp/fhfa-next.json'))
+          spec=spec_from_file_location('fhfa','scripts/data/refresh-texas-fhfa-hpi.py')
+          fhfa=module_from_spec(spec);spec.loader.exec_module(fhfa)
+          if fhfa.refresh_needed(old,new):p.write_text(json.dumps(new,ensure_ascii=False,separators=(',',':'))+'\n')
+          PY
+          python scripts/data/refresh-hud-texas-fmr.py --write
+      - run: node --experimental-strip-types --test scripts/data/test-fhfa-hud-market-context.test.mjs scripts/data/validate-hud-texas-fmr.test.mjs
       - name: Open protected source-data update only when changed
         uses: peter-evans/create-pull-request@v7
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
           branch: automation/texas-investor-market-census-refresh
-          commit-message: 'Refresh Texas investor market ACS five-year dataset'
-          title: 'Refresh Texas investor market ACS five-year dataset'
-          body: 'Update from newly published or revised official Census Summary File geography and B25064/B25077 tables. Strict same-vintage full GEO_ID join and null-preservation validated; no paid service. Normal protected review and production verification required.'
+          commit-message: 'Refresh Texas investor market official source datasets'
+          title: 'Refresh Texas investor market official source datasets'
+          body: 'Update from official Census eight-table, FHFA developmental annual, or reviewed HUD benchmark datasets. Exact source identities, vintages, coverage and null preservation; no paid service. Normal protected review and production verification required.'
           add-paths: |
             src/data/texas-investor-market.snapshot.json
             src/data/acs-2024-neutral-aggregates.json
             src/data/acs-county-home-value-bands.snapshot.json
+            src/data/texas-fhfa-hpi.snapshot.json
+            src/data/hud-texas-fmr.snapshot.json
