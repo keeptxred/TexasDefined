@@ -1,5 +1,5 @@
 import { createLazyFileRoute, Link } from '@tanstack/react-router';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { CalculatorPage } from '@/components/calculators/CalculatorPage';
 import { estimateTexasTitle, texasBasicTitlePremium, TITLE_SOURCES, TITLE_SOURCE_CHECKED, TITLE_RATE_EFFECTIVE, TITLE_GUARANTY_EFFECTIVE } from '@/lib/financial/texas-title-premium';
 
@@ -10,6 +10,7 @@ export const Route = createLazyFileRoute('/texas-title-insurance-calculator')({ 
 const dollars = (cents: number) => new Intl.NumberFormat('en-US', {style:'currency',currency:'USD'}).format(cents / 100);
 const inputStyle = 'mt-2 w-full rounded-sm border border-border bg-background px-3 py-2 text-foreground';
 function TexasTitleInsuranceCalculatorPage() {
+  const [hydrated,setHydrated]=useState(false);useEffect(()=>setHydrated(true),[]);
   const [ownerFace,setOwnerFace] = useState('400000');
   const [loanFace,setLoanFace] = useState('320000');
   const [confirmsR5,setConfirmsR5] = useState(false);
@@ -23,20 +24,20 @@ function TexasTitleInsuranceCalculatorPage() {
   catch (e) { error = e instanceof RangeError ? e.message : 'Check your inputs.'; }
   return <CalculatorPage eyebrow="Texas closing costs • official premium schedule" title="Texas title insurance calculator" description="Use the state-adopted premium schedule to estimate owner and lender title policies, a residential survey exception amendment and the current per-policy guaranty fee.">
     <p className="max-w-3xl text-sm leading-7 text-muted-foreground">Basic premium schedule effective <time dateTime={TITLE_RATE_EFFECTIVE}>{formatDate(TITLE_RATE_EFFECTIVE)}</time>; the $3 guaranty fee applies to closings after September 30, 2026. This current-rate residential planning model is not a settlement statement. Enter policy face amounts, which can differ from the purchase price or outstanding mortgage.</p>
-    <section className="mt-8 grid gap-6 lg:grid-cols-2" aria-labelledby="title-inputs"><div className="min-w-0 space-y-5">
+    <section className="mt-8 grid gap-6 lg:grid-cols-2" aria-labelledby="title-inputs" data-hydrated={hydrated?"true":"false"}><div className="min-w-0 space-y-5">
       <h2 id="title-inputs" className="font-display text-3xl">Enter your policy amounts</h2>
-      <label className="block font-semibold">Owner policy face amount ($)<input className={inputStyle} type="text" inputMode="numeric" value={ownerFace} onChange={e=>setOwnerFace(e.target.value)} aria-describedby="title-face-hint" /></label>
+      <label className="block font-semibold">Owner policy face amount ($)<input disabled={!hydrated} className={inputStyle} type="text" inputMode="numeric" value={ownerFace} onChange={e=>setOwnerFace(e.target.value)} aria-describedby="title-face-hint" /></label>
       <p id="title-face-hint" className="text-sm text-muted-foreground">Whole dollars, $1 to $1 billion. A policy of $25,000 or less uses the minimum basic premium.</p>
-      <label className="block font-semibold">Loan policy face amount ($)<input className={inputStyle} type="text" inputMode="numeric" value={loanFace} onChange={e=>setLoanFace(e.target.value)} /></label>
+      <label className="block font-semibold">Loan policy face amount ($)<input disabled={!hydrated} className={inputStyle} type="text" inputMode="numeric" value={loanFace} onChange={e=>setLoanFace(e.target.value)} /></label>
       <p className="text-sm text-muted-foreground">Enter zero if no lender policy is issued. This supports one lender policy only.</p>
       <fieldset className="border border-border p-4"><legend className="font-semibold">Simultaneous issue eligibility (Rate Rule R-5)</legend>
-        <label className="flex gap-3"><input type="checkbox" checked={confirmsR5} disabled={loan===0} onChange={e=>setConfirmsR5(e.target.checked)} /><span>All four conditions below have been confirmed by the title agent.</span></label>
+        <label className="flex gap-3"><input type="checkbox" checked={confirmsR5} disabled={!hydrated||loan===0} onChange={e=>setConfirmsR5(e.target.checked)} /><span>All four conditions below have been confirmed by the title agent.</span></label>
         <ul className="mt-3 list-disc space-y-1 pl-5 text-sm text-muted-foreground"><li>Owner and lender policies are issued at the same time.</li><li>Both policies have the same date.</li><li>The lender policy covers only land included in the owner policy.</li><li>The owner policy identifies the insured lender lien as an exception.</li></ul>
         <p className="mt-2 text-sm text-muted-foreground">When the lender coverage does not exceed owner coverage, R-5 yields a $100 lender-policy premium. If lender coverage exceeds owner coverage, the regulation adds the difference in basic premiums to $100. Without confirmation, this tool uses the separate basic lender rate.</p>
       </fieldset>
-      <label className="flex gap-3"><input type="checkbox" checked={survey} onChange={e=>setSurvey(e.target.checked)} /><span className="font-semibold">Add the owner policy residential area-and-boundary exception amendment (R-16).</span></label>
+      <label className="flex gap-3"><input disabled={!hydrated} type="checkbox" checked={survey} onChange={e=>setSurvey(e.target.checked)} /><span className="font-semibold">Add the owner policy residential area-and-boundary exception amendment (R-16).</span></label>
       <p className="text-sm text-muted-foreground">Five percent of the owner basic premium, minimum $20. Under R-16 the lender policy amendment itself is $0. Confirm applicability with the agent.</p>
-      <button className="border border-border px-4 py-2 font-semibold hover:border-primary" type="button" onClick={()=>{setOwnerFace('400000');setLoanFace('320000');setConfirmsR5(false);setSurvey(false);}}>Reset</button>
+      <button disabled={!hydrated} className="border border-border px-4 py-2 font-semibold hover:border-primary" type="button" onClick={()=>{setOwnerFace('400000');setLoanFace('320000');setConfirmsR5(false);setSurvey(false);}}>Reset</button>
     </div><div className="min-w-0 border border-border bg-surface p-5 sm:p-7" aria-live="polite" aria-atomic="true">
       <p className="eyebrow text-primary">Estimated title premiums and guaranty fees</p>
       {result ? <><p className="mt-3 break-words font-display text-4xl sm:text-5xl">{dollars(result.totalCents)}</p>
