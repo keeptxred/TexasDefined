@@ -111,7 +111,7 @@ export const friscoCityAuthorityProfile: CityAuthorityProfile = {
     },
     {
       "title": "Property tax: a worked municipal-only example",
-      "summary": "Using the adopted FY 2027 municipal rate of $0.425517 per $100 and a hypothetical $500,000 taxable value gives about $2,128 in city tax before rounding. This is not the full tax bill, a market-value estimate, or a prediction of exemptions. A county-line move can change other taxing units; use the actual city and appraisal records.",
+      "summary": "Using the adopted FY 2027 municipal rate of $0.425517 per $100 and a hypothetical $500,000 taxable value gives about $2,128 in city tax, rounded to the nearest dollar. This is not the full tax bill, a market-value estimate, or a prediction of exemptions. A county-line move can change other taxing units; use the actual city and appraisal records.",
       "links": [
         {
           "label": "City rate",
