@@ -4899,6 +4899,61 @@
       "primarySourceUrl": "https://www.uiltexas.org/football/state-team-mp/allen-2026-2027-football",
       "secondarySourceUrl": "https://www.allenisd.org/o/fas/article/3634487",
       "verificationMethod": "manual-editorial-review"
+    },
+    {
+      "slug": "amarillo",
+      "date": "2026-11-28",
+      "opponent": "Fort Worth Arlington Heights",
+      "pointsFor": 35,
+      "pointsAgainst": 28,
+      "primarySourceUrl": "https://www.presspass.news/2026/11/29/amarillo-high-sandies-hold-off-arlington-heights-reach-uil-state-quarterfinal-round-for-first-time-since-1992/",
+      "secondarySourceUrl": "https://www.maxpreps.com/tournament/T9IzeuJN60OqN3mH1cM0qw/UtLETD3SrUG3BnYdZc3-WA/football-26/2026-uil-texas-football-state-championships-2026-football-conference-5a-d1.htm",
+      "verifiedAt": "2026-12-24",
+      "verificationMethod": "manual-editorial-review"
+    },
+    {
+      "slug": "angleton",
+      "date": "2026-11-27",
+      "opponent": "La Porte",
+      "pointsFor": 30,
+      "pointsAgainst": 37,
+      "primarySourceUrl": "https://lpisdathletics.com/news/2026/11/28/football-bulldogs-defeat-angleton.aspx",
+      "secondarySourceUrl": "https://www.maxpreps.com/tournament/T9IzeuJN60OqN3mH1cM0qw/UtLETD3SrUG3BnYdZc3-WA/football-26/2026-uil-texas-football-state-championships-2026-football-conference-5a-d1.htm",
+      "verifiedAt": "2026-12-24",
+      "verificationMethod": "manual-editorial-review"
+    },
+    {
+      "slug": "austin-westlake",
+      "date": "2026-11-27",
+      "opponent": "Edinburg Vela",
+      "pointsFor": 65,
+      "pointsAgainst": 7,
+      "primarySourceUrl": "https://www.westlakenation.com/teams/fb",
+      "secondarySourceUrl": "https://www.maxpreps.com/tournament/T9IzeuJN60OqN3mH1cM0qw/6_8tQbSNWkCQ2Ng1s6bKIw/football-26/2026-uil-texas-football-state-championships-2026-football-conference-6a-d2.htm",
+      "verifiedAt": "2026-12-24",
+      "verificationMethod": "manual-editorial-review"
+    },
+    {
+      "slug": "cameron-yoe",
+      "date": "2026-11-27",
+      "opponent": "Lorena",
+      "pointsFor": 21,
+      "pointsAgainst": 62,
+      "primarySourceUrl": "https://www.kbtx.com/2026/11/08/2026-brazos-valley-high-school-football-playoff-pairings-results/",
+      "secondarySourceUrl": "https://www.maxpreps.com/tournament/T9IzeuJN60OqN3mH1cM0qw/il2A4x778EusgRk6t5UYDQ/football-26/2026-uil-texas-football-state-championships-2026-football-conference-3a-d1.htm",
+      "verifiedAt": "2026-12-24",
+      "verificationMethod": "manual-editorial-review"
+    },
+    {
+      "slug": "comal-canyon-lake",
+      "date": "2026-11-27",
+      "opponent": "Comal Davenport",
+      "pointsFor": 21,
+      "pointsAgainst": 58,
+      "primarySourceUrl": "https://www.expressnews.com/sports/high-school/article/football-playoffs-davenport-canyon-lake-score-22552744.php",
+      "secondarySourceUrl": "https://www.maxpreps.com/tournament/T9IzeuJN60OqN3mH1cM0qw/JKMjB4e-2kmUYUBjwilOkA/football-26/2026-uil-texas-football-state-championships-2026-football-conference-4a-d1.htm",
+      "verifiedAt": "2026-12-24",
+      "verificationMethod": "manual-editorial-review"
     }
   ]
 }

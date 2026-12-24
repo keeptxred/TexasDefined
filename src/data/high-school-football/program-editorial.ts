@@ -14511,10 +14511,10 @@ const PROGRAM_EDITORIAL: Record<string, FootballProgramEditorial> = {
       },
       {
         "date": "2026-11-27",
-        "title": "Regional semifinal — scheduled",
-        "body": "Edinburg Vela, 2:00 PM Central at Heroes Stadium, San Antonio. Listed as of November 24; verify current ticket and venue details with school athletics.",
-        "sourceUrl": "https://txhsfb.net/?p=30136",
-        "sourceLabel": "Published regional-semifinal pairing and venue; current team schedule cross-check"
+        "title": "Regional semifinal — final",
+        "body": "Westlake beat Edinburg Vela 65–7 at Heroes Stadium in San Antonio on November 27, advancing to the quarterfinals.",
+        "sourceUrl": "https://www.westlakenation.com/teams/fb",
+        "sourceLabel": "Dated regional-semifinal final, corroborated by the UIL-linked postseason bracket"
       },
       {
         "date": "2026-11-19",
@@ -14528,7 +14528,7 @@ const PROGRAM_EDITORIAL: Record<string, FootballProgramEditorial> = {
       "Four documented state football crowns set Westlake's historical stature: 1996, 2019, 2020 and 2021. The 2024 championship-game loss to North Crowley was a final appearance, not an additional title.",
       "Westlake Nation publishes precise historical streaks, including 71 consecutive district victories and 13 straight 10-win seasons. These are explicitly dated records and not automatically active 2026 streaks.",
       "Westlake High School's official athletic office is at 4100 Westbank Drive; football ticketing, exact game venues and accessibility arrangements must be checked for each 2026 matchup. The official team page lists the program in District 25-6A.",
-      "Westlake finished the regular season 9–1 and entered the Class 6A Division II regional semifinal after defeating Buda Hays 45–0 and Comal Pieper 59–14. The record is 11–1 overall and 6–0 in district through November 19. The next listed game is 2026-11-27 against Edinburg Vela at 2:00 PM Central, Heroes Stadium, San Antonio; verify any changes with school athletics."
+      "Westlake finished the regular season 9–1 and entered the Class 6A Division II regional semifinal after defeating Buda Hays 45–0 and Comal Pieper 59–14. The record is 11–1 overall and 6–0 in district through November 19. On November 27, Westlake defeated Edinburg Vela 65–7 at Heroes Stadium in San Antonio, making the reported record 12–1 at that point, not the final season record."
     ],
     "faq": [
       {
@@ -14544,8 +14544,8 @@ const PROGRAM_EDITORIAL: Record<string, FootballProgramEditorial> = {
         "answer": "Official Westlake Nation lists 4100 Westbank Drive, Austin, TX 78746."
       },
       {
-        "question": "What is the 2026 football record and next playoff game?",
-        "answer": "11–1 overall and 6–0 in district through November 19. The next listed game is 2026-11-27 against Edinburg Vela at 2:00 PM Central, Heroes Stadium, San Antonio. Check the school’s current event details."
+        "question": "What happened in the 2026 regional semifinal?",
+        "answer": "Westlake won 65–7 against Edinburg Vela on November 27 at Heroes Stadium in San Antonio, taking its reported record to 12–1 through that game."
       }
     ],
     "campus": {
@@ -18652,7 +18652,7 @@ const PROGRAM_EDITORIAL: Record<string, FootballProgramEditorial> = {
       "DCTF's program history attributes 30 playoff appearances, one state championship-game appearance and no state titles. The year and opponent of that sole historical title-game appearance require a separate UIL primary-source review and should not be inferred from the 2024 record.",
       "Current 2026 team staff lists Jason Brittain as head coach. MaxPreps also lists Brittain for the 13–2 season in 2024 and 9–2 finish in 2025, offering a school-specific coaching continuity story rather than recycling statewide football text.",
       "DCTF reports 2025 at 9–2 and 2023 at 7–5. An alternate historical source reports a different 2025 overall total; the page uses DCTF for this season record while identifying unverified discrepancies in the individual research audit.",
-      "Angleton finished the regular season 9–1, then beat Georgetown 17–10 and Beaumont United 31–12 in the Class 5A Division I playoffs. Its only reported loss was to Richmond Randle. The record is 11–1 overall and 7–1 in district through November 20. The next listed game is 2026-11-27 against La Porte at 7:00 PM Central, Alvin ISD Freedom Field; verify any changes with school athletics.",
+      "Angleton finished the regular season 9–1, then beat Georgetown 17–10 and Beaumont United 31–12 in the Class 5A Division I playoffs. Its regular-season loss was to Richmond Randle. The record is 11–1 overall and 7–1 in district through November 20. Angleton's November 27 regional semifinal ended in a 30–37 loss to La Porte at Alvin ISD Freedom Field. The Wildcats finished 11–2 overall and 7–1 in district.",
       "The named home venue is Wildcat Stadium. Its directory-listed 8,800 capacity is not verification of accessible seating, tickets or spectator parking, so visitors should confirm arrangements with Angleton ISD."
     ],
     "milestones": [
@@ -18686,10 +18686,10 @@ const PROGRAM_EDITORIAL: Record<string, FootballProgramEditorial> = {
       },
       {
         "date": "2026-11-27",
-        "title": "Regional semifinal — scheduled",
-        "body": "La Porte, 7:00 PM Central at Alvin ISD Freedom Field. Listed as of November 24; verify current ticket and venue details with school athletics.",
-        "sourceUrl": "https://lpisdathletics.com/news/2026/11/22/football-the-bulldogs-are-moving-on.aspx",
-        "sourceLabel": "Published regional-semifinal pairing and venue; current team schedule cross-check"
+        "title": "Regional semifinal — final",
+        "body": "La Porte defeated Angleton 37–30 on November 27 at Alvin ISD Freedom Field, ending the Wildcats' season.",
+        "sourceUrl": "https://lpisdathletics.com/news/2026/11/28/football-bulldogs-defeat-angleton.aspx",
+        "sourceLabel": "Dated regional-semifinal final, corroborated by the UIL-linked postseason bracket"
       },
       {
         "date": "2026-11-20",
@@ -18717,8 +18717,8 @@ const PROGRAM_EDITORIAL: Record<string, FootballProgramEditorial> = {
         "answer": "DCTF lists Wildcat Stadium in Angleton. Confirm stadium gate, accessible seating and tickets through Angleton ISD."
       },
       {
-        "question": "What is the 2026 football record and next playoff game?",
-        "answer": "11–1 overall and 7–1 in district through November 20. The next listed game is 2026-11-27 against La Porte at 7:00 PM Central, Alvin ISD Freedom Field. Check the school’s current event details."
+        "question": "What happened in the 2026 regional semifinal?",
+        "answer": "Angleton lost 30–37 to La Porte on November 27 at Alvin ISD Freedom Field, finishing 11–2 overall and 7–1 in district."
       }
     ]
   },
@@ -20265,7 +20265,7 @@ const PROGRAM_EDITORIAL: Record<string, FootballProgramEditorial> = {
       "Blair Cherry coached the 1934–36 three-peat. The Texas High School Football Hall of Fame credits Cherry with an 85–5–1 record across seven Amarillo seasons and later a Southwest Conference title at Texas. Howard Lynch's succeeding era yielded the 1940 state football crown and the 1948 final appearance. The current program history identifies Stan Maudlin among the historic Amarillo players who went on to collegiate success.",
       "The Sandies' own history page enumerates dozens of district championship seasons and the Amarillo–Tascosa football series: 45 wins, 21 losses and three ties at its published snapshot. That is a documented local rivalry, unlike merely grouping every present district opponent as a traditional rival. The exact series tally is a dated school-site figure, not a live result after 2026.",
       "The 2026–28 UIL alignment places Amarillo in Class 5A Division I District 2; its posted 2026 league games include Tascosa, Monterey, Abilene, Frenship, Lubbock and Caprock. The Amarillo Sandies football program's coaching roster names Chad Dunnam head football coach, while Amarillo ISD's official campus staff list corroborates his athletic director position.",
-      "The Sandies finished the regular season 9–1. Their Class 5A Division I postseason victories were 63–13 over El Paso Bel Air and 24–21 over Denton. The September 25 Frenship Memorial win (59–21) is a separate league game from the October 22 victory over Frenship (41–14). The record is 11–1 overall and 7–0 in district through November 20. The next listed game is 2026-11-28 against Fort Worth Arlington Heights at 3:00 PM Central, Astound Broadband Stadium, Midland; verify any changes with school athletics."
+      "The Sandies finished the regular season 9–1. Their Class 5A Division I postseason victories were 63–13 over El Paso Bel Air and 24–21 over Denton. The September 25 Frenship Memorial win (59–21) is a separate league game from the October 22 victory over Frenship (41–14). The record is 11–1 overall and 7–0 in district through November 20. On November 28, Amarillo defeated Fort Worth Arlington Heights 35–28 at Astound Broadband Stadium in Midland, reaching 12–1 at that point; this is not the final season record."
     ],
     "milestones": [
       {
@@ -20312,10 +20312,10 @@ const PROGRAM_EDITORIAL: Record<string, FootballProgramEditorial> = {
       },
       {
         "date": "2026-11-28",
-        "title": "Regional semifinal — scheduled",
-        "body": "Fort Worth Arlington Heights, 3:00 PM Central at Astound Broadband Stadium, Midland. Listed as of November 24; verify current ticket and venue details with school athletics.",
-        "sourceUrl": "https://txhsfb.net/?p=30139",
-        "sourceLabel": "Published regional-semifinal pairing and venue; current team schedule cross-check"
+        "title": "Regional semifinal — final",
+        "body": "Amarillo beat Fort Worth Arlington Heights 35–28 at Astound Broadband Stadium in Midland on November 28, advancing to the quarterfinals.",
+        "sourceUrl": "https://www.presspass.news/2026/11/29/amarillo-high-sandies-hold-off-arlington-heights-reach-uil-state-quarterfinal-round-for-first-time-since-1992/",
+        "sourceLabel": "Dated regional-semifinal final, corroborated by the UIL-linked postseason bracket"
       },
       {
         "date": "2026-11-20",
@@ -20358,8 +20358,8 @@ const PROGRAM_EDITORIAL: Record<string, FootballProgramEditorial> = {
         "answer": "The Sandies football program's published coaching roster lists Chad Dunnam as head football coach; Amarillo ISD lists him as athletic director."
       },
       {
-        "question": "What is the 2026 football record and next playoff game?",
-        "answer": "11–1 overall and 7–0 in district through November 20. The next listed game is 2026-11-28 against Fort Worth Arlington Heights at 3:00 PM Central, Astound Broadband Stadium, Midland. Check the school’s current event details."
+        "question": "What happened in the 2026 regional semifinal?",
+        "answer": "Amarillo won the November 28 regional semifinal 35–28 against Fort Worth Arlington Heights at Astound Broadband Stadium in Midland, bringing the reported record to 12–1 at that point."
       }
     ]
   },
