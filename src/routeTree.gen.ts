@@ -843,7 +843,9 @@ const TexasRentalPropertyCalculatorRoute =
     path: '/texas-rental-property-calculator',
     getParentRoute: () => rootRouteImport,
   } as any).lazy(() =>
-    import('./routes/texas-rental-property-calculator.lazy').then((d) => d.Route),
+    import('./routes/texas-rental-property-calculator.lazy').then(
+      (d) => d.Route,
+    ),
   )
 const TexasRentVsBuyCalculatorRoute =
   TexasRentVsBuyCalculatorRouteImport.update({
