@@ -20,6 +20,16 @@ if (!santaRecord.includes('November 13, 2026–January 3, 2027') ||
   issues.push("Santa's Wonderland date/entrance details must remain first-party grounded");
 }
 
+const zooStart = authority.indexOf('slug: "houston-zoo-lights"');
+const zooEnd = authority.indexOf('slug: "moody-gardens-ice-land"', zooStart);
+const zoo = authority.slice(zooStart, zooEnd);
+for (const marker of ["December 14–17 appreciation events are past dates", "Santa’s Workshop was listed only through December 23", "December 25 Christmas Night Package", "usual final-entry time does not establish the cutoff", "https://ticket.houstonzoo.org/zoolights"]) {
+  if (!zoo.includes(marker)) issues.push("Zoo Lights late-season exception missing: " + marker);
+}
+for (const marker of ["December 24 as 4–11 p.m.", "December 25 as 4 p.m.–midnight", "January 3 as 3–11 p.m.", "$42.20 adult", "$37.20 child", "$33.20 adult", "$28.20 child", "December 27 at 11:59 p.m.", "60 consecutive minutes", "within 48 hours", "https://www.santas-wonderland.com/rain-policy"]) {
+  if (!santaRecord.includes(marker)) issues.push("Santa’s Wonderland late-season fact missing: " + marker);
+}
+if (santaRecord.includes("online any-day prices were") || zoo.includes("can plan around the designated November 30 program")) issues.push("Past offer or sensory program presented as actionable");
 const galaxyStart = authority.indexOf('slug: "galaxy-lights-space-center-houston"');
 const galaxyEnd = authority.indexOf('slug: "concho-christmas-tour-of-lights"', galaxyStart);
 const galaxy = galaxyStart < 0 || galaxyEnd < 0 ? "" : authority.slice(galaxyStart, galaxyEnd);
