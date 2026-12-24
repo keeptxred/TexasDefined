@@ -1,0 +1,17 @@
+import assert from 'node:assert/strict';import {spawn} from 'node:child_process';import {createRequire} from 'node:module';import {estimateRentVsBuyTrajectory} from '../../src/lib/rent-vs-buy-trajectory.ts';
+const {chromium}=createRequire('/tmp/texasdefined-rvb-qa/package.json')('playwright-core');const origin='http://127.0.0.1:8795',route='/texas-rent-vs-buy-calculator';
+const defaults={monthlyRent:2200,annualRentGrowthRate:3,monthlyRentersInsurance:25,homePrice:400000,downPayment:80000,mortgageRate:6.5,loanTermYears:30,propertyTaxRate:2.1,annualHomeInsurance:2400,annualMaintenanceRate:1,monthlyHoa:0,buyerClosingCostRate:3,sellerClosingCostRate:6,comparisonYears:7,annualAppreciationRate:3};
+const money=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0});
+const period=month=>month%12===0?'Year '+month/12:month+' months';
+const worker=spawn('node_modules/.bin/wrangler',['dev','--config','dist/server/wrangler.json','--local','--ip','127.0.0.1','--port','8795','--inspector-port','0'],{stdio:'inherit',env:{...process.env,CI:'true'}});
+try{const end=Date.now()+180000;while(Date.now()<end){try{if((await fetch(origin+route,{signal:AbortSignal.timeout(10000)})).status===200)break}catch{}await new Promise(r=>setTimeout(r,2000))}
+ const b=await chromium.launch({executablePath:process.env.CHROME_BIN,headless:true,args:['--no-sandbox']});try{for(const width of [320,390,1366]){
+ const p=await b.newPage({viewport:{width,height:950}});try{
+ assert.equal((await p.goto(origin+route,{waitUntil:'domcontentloaded',timeout:90000})).status(),200);assert.equal(await p.locator('h1').count(),1);assert.equal(await p.locator('link[rel=canonical]').getAttribute('href'),'https://texasdefined.com'+route);
+ const first=p.getByTestId('rent-buy-first-break-even');await first.waitFor();const base=estimateRentVsBuyTrajectory(defaults);const label=base.firstBuyingOrTie?period(base.firstBuyingOrTie.month):'Not reached within the selected period';assert.ok((await first.innerText()).includes(label));assert.equal(await p.getByRole('row').count()>=8,true);
+ assert.equal(await p.getByTestId('rent-buy-opportunity-difference').count(),0);await p.getByText('Optional: compare savings opportunity cost',{exact:true}).click();await p.getByLabel('Enable optional savings scenario').check();await p.getByLabel('Your hypothetical annual savings return after costs (%)').fill('0');const v=p.getByTestId('rent-buy-opportunity-difference');await v.waitFor();assert.equal(await v.innerText(),money.format(estimateRentVsBuyTrajectory(defaults,0).rows.at(-1).opportunity.buyerWealthAdvantage));
+ await p.getByLabel('Your hypothetical annual savings return after costs (%)').fill('-5');assert.equal(await v.innerText(),money.format(estimateRentVsBuyTrajectory(defaults,-5).rows.at(-1).opportunity.buyerWealthAdvantage));
+ await p.getByLabel('Your hypothetical annual savings return after costs (%)').fill('');assert.equal(await v.count(),0);
+ await p.getByRole('spinbutton',{name:/Annual appreciation/}).fill('-5');const stress=estimateRentVsBuyTrajectory({...defaults,annualAppreciationRate:-5});assert.ok((await first.innerText()).includes(stress.firstBuyingOrTie?period(stress.firstBuyingOrTie.month):'Not reached within the selected period'));assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));console.log('PASS',width,'SSR canonical, annual parity, optional zero/negative/blank return, negative appreciation and viewport');
+ }finally{await p.close()}}}finally{await b.close()}
+}finally{worker.kill('SIGTERM')}
