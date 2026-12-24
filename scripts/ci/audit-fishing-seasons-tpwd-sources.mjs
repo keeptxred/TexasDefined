@@ -4,6 +4,7 @@
  * --plan verifies the catalog and required official links without network access.
  * --remote validates actual TPWD text on scheduled/dispatch review.
  */
+import { fishingSourceError } from "./fishing-source-error.mjs";
 import fs from "node:fs";
 const sourcePath = "src/data/fishing/monthly-editorial.ts";
 const text = fs.readFileSync(sourcePath, "utf8");
@@ -74,8 +75,8 @@ if (remote && !errors.length) {
       }
     }
     if (last) {
-      checks.push({ url, anchor: needle, result: "review_required", error: String(last) });
-      errors.push("Official source requires review: " + url + " — " + String(last));
+      checks.push({ url, anchor: needle, result: "review_required", error: fishingSourceError(last, true) });
+      errors.push("Official source requires review: " + url + " — " + fishingSourceError(last, true));
     }
   }
 }
