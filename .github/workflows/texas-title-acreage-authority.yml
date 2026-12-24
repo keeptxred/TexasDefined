@@ -1,0 +1,24 @@
+name: Texas title and acreage calculator authority
+on:
+  pull_request:
+    paths:
+      - 'src/lib/financial/texas-title-premium.ts'
+      - 'src/lib/financial/texas-acre-conversion.ts'
+      - 'src/routes/texas-title-insurance-calculator*.tsx'
+      - 'src/routes/texas-acreage-converter*.tsx'
+      - 'scripts/data/texas-title-acreage-authority.test.mjs'
+      - '.github/workflows/texas-title-acreage-authority.yml'
+permissions:
+  contents: read
+jobs:
+  focused:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node --experimental-strip-types --test scripts/data/texas-title-acreage-authority.test.mjs
