@@ -123,6 +123,8 @@ import { Route as TexasConjuntoTejanoRouteImport } from './routes/texas-conjunto
 import { Route as TexasComptrollerRouteImport } from './routes/texas-comptroller'
 import { Route as TexasCollegeTownsRouteImport } from './routes/texas-college-towns'
 import { Route as TexasClosingCostCalculatorRouteImport } from './routes/texas-closing-cost-calculator'
+import { Route as TexasSellerNetProceedsCalculatorRouteImport } from './routes/texas-seller-net-proceeds-calculator'
+import { Route as TexasHomeRenovationRoiCalculatorRouteImport } from './routes/texas-home-renovation-roi-calculator'
 import { Route as TexasCitiesNatureJobsRouteImport } from './routes/texas-cities-nature-jobs'
 import { Route as TexasChiliConCarneHistoryRouteImport } from './routes/texas-chili-con-carne-history'
 import { Route as TexasChickenFriedSteakGuideRouteImport } from './routes/texas-chicken-fried-steak-guide'
@@ -1356,6 +1358,22 @@ const TexasClosingCostCalculatorRoute =
     getParentRoute: () => rootRouteImport,
   } as any).lazy(() =>
     import('./routes/texas-closing-cost-calculator.lazy').then((d) => d.Route),
+  )
+const TexasSellerNetProceedsCalculatorRoute =
+  TexasSellerNetProceedsCalculatorRouteImport.update({
+    id: '/texas-seller-net-proceeds-calculator',
+    path: '/texas-seller-net-proceeds-calculator',
+    getParentRoute: () => rootRouteImport,
+  } as any).lazy(() =>
+    import('./routes/texas-seller-net-proceeds-calculator.lazy').then((d) => d.Route),
+  )
+const TexasHomeRenovationRoiCalculatorRoute =
+  TexasHomeRenovationRoiCalculatorRouteImport.update({
+    id: '/texas-home-renovation-roi-calculator',
+    path: '/texas-home-renovation-roi-calculator',
+    getParentRoute: () => rootRouteImport,
+  } as any).lazy(() =>
+    import('./routes/texas-home-renovation-roi-calculator.lazy').then((d) => d.Route),
   )
 const TexasCitiesNatureJobsRoute = TexasCitiesNatureJobsRouteImport.update({
   id: '/texas-cities-nature-jobs',
@@ -4093,6 +4111,8 @@ export interface FileRoutesByFullPath {
   '/texas-chili-con-carne-history': typeof TexasChiliConCarneHistoryRoute
   '/texas-cities-nature-jobs': typeof TexasCitiesNatureJobsRoute
   '/texas-closing-cost-calculator': typeof TexasClosingCostCalculatorRoute
+  '/texas-seller-net-proceeds-calculator': typeof TexasSellerNetProceedsCalculatorRoute
+  '/texas-home-renovation-roi-calculator': typeof TexasHomeRenovationRoiCalculatorRoute
   '/texas-college-towns': typeof TexasCollegeTownsRoute
   '/texas-comptroller': typeof TexasComptrollerRoute
   '/texas-conjunto-tejano': typeof TexasConjuntoTejanoRoute
@@ -4637,6 +4657,8 @@ export interface FileRoutesByTo {
   '/texas-chili-con-carne-history': typeof TexasChiliConCarneHistoryRoute
   '/texas-cities-nature-jobs': typeof TexasCitiesNatureJobsRoute
   '/texas-closing-cost-calculator': typeof TexasClosingCostCalculatorRoute
+  '/texas-seller-net-proceeds-calculator': typeof TexasSellerNetProceedsCalculatorRoute
+  '/texas-home-renovation-roi-calculator': typeof TexasHomeRenovationRoiCalculatorRoute
   '/texas-college-towns': typeof TexasCollegeTownsRoute
   '/texas-comptroller': typeof TexasComptrollerRoute
   '/texas-conjunto-tejano': typeof TexasConjuntoTejanoRoute
@@ -5183,6 +5205,8 @@ export interface FileRoutesById {
   '/texas-chili-con-carne-history': typeof TexasChiliConCarneHistoryRoute
   '/texas-cities-nature-jobs': typeof TexasCitiesNatureJobsRoute
   '/texas-closing-cost-calculator': typeof TexasClosingCostCalculatorRoute
+  '/texas-seller-net-proceeds-calculator': typeof TexasSellerNetProceedsCalculatorRoute
+  '/texas-home-renovation-roi-calculator': typeof TexasHomeRenovationRoiCalculatorRoute
   '/texas-college-towns': typeof TexasCollegeTownsRoute
   '/texas-comptroller': typeof TexasComptrollerRoute
   '/texas-conjunto-tejano': typeof TexasConjuntoTejanoRoute
@@ -5732,6 +5756,8 @@ export interface FileRouteTypes {
     | '/texas-chili-con-carne-history'
     | '/texas-cities-nature-jobs'
     | '/texas-closing-cost-calculator'
+    | '/texas-seller-net-proceeds-calculator'
+    | '/texas-home-renovation-roi-calculator'
     | '/texas-college-towns'
     | '/texas-comptroller'
     | '/texas-conjunto-tejano'
@@ -6276,6 +6302,8 @@ export interface FileRouteTypes {
     | '/texas-chili-con-carne-history'
     | '/texas-cities-nature-jobs'
     | '/texas-closing-cost-calculator'
+    | '/texas-seller-net-proceeds-calculator'
+    | '/texas-home-renovation-roi-calculator'
     | '/texas-college-towns'
     | '/texas-comptroller'
     | '/texas-conjunto-tejano'
@@ -6821,6 +6849,8 @@ export interface FileRouteTypes {
     | '/texas-chili-con-carne-history'
     | '/texas-cities-nature-jobs'
     | '/texas-closing-cost-calculator'
+    | '/texas-seller-net-proceeds-calculator'
+    | '/texas-home-renovation-roi-calculator'
     | '/texas-college-towns'
     | '/texas-comptroller'
     | '/texas-conjunto-tejano'
@@ -7369,6 +7399,8 @@ export interface RootRouteChildren {
   TexasChiliConCarneHistoryRoute: typeof TexasChiliConCarneHistoryRoute
   TexasCitiesNatureJobsRoute: typeof TexasCitiesNatureJobsRoute
   TexasClosingCostCalculatorRoute: typeof TexasClosingCostCalculatorRoute
+  TexasSellerNetProceedsCalculatorRoute: typeof TexasSellerNetProceedsCalculatorRoute
+  TexasHomeRenovationRoiCalculatorRoute: typeof TexasHomeRenovationRoiCalculatorRoute
   TexasCollegeTownsRoute: typeof TexasCollegeTownsRoute
   TexasComptrollerRoute: typeof TexasComptrollerRoute
   TexasConjuntoTejanoRoute: typeof TexasConjuntoTejanoRoute
@@ -8504,6 +8536,20 @@ declare module '@tanstack/react-router' {
       path: '/texas-closing-cost-calculator'
       fullPath: '/texas-closing-cost-calculator'
       preLoaderRoute: typeof TexasClosingCostCalculatorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/texas-seller-net-proceeds-calculator': {
+      id: '/texas-seller-net-proceeds-calculator'
+      path: '/texas-seller-net-proceeds-calculator'
+      fullPath: '/texas-seller-net-proceeds-calculator'
+      preLoaderRoute: typeof TexasSellerNetProceedsCalculatorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/texas-home-renovation-roi-calculator': {
+      id: '/texas-home-renovation-roi-calculator'
+      path: '/texas-home-renovation-roi-calculator'
+      fullPath: '/texas-home-renovation-roi-calculator'
+      preLoaderRoute: typeof TexasHomeRenovationRoiCalculatorRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/texas-cities-nature-jobs': {
@@ -12258,6 +12304,8 @@ const rootRouteChildren: RootRouteChildren = {
   TexasChiliConCarneHistoryRoute: TexasChiliConCarneHistoryRoute,
   TexasCitiesNatureJobsRoute: TexasCitiesNatureJobsRoute,
   TexasClosingCostCalculatorRoute: TexasClosingCostCalculatorRoute,
+  TexasSellerNetProceedsCalculatorRoute: TexasSellerNetProceedsCalculatorRoute,
+  TexasHomeRenovationRoiCalculatorRoute: TexasHomeRenovationRoiCalculatorRoute,
   TexasCollegeTownsRoute: TexasCollegeTownsRoute,
   TexasComptrollerRoute: TexasComptrollerRoute,
   TexasConjuntoTejanoRoute: TexasConjuntoTejanoRoute,
