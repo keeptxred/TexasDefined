@@ -1,0 +1,24 @@
+name: Football Batch051 parallel draft validation (no assignment or deploy)
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths:
+      - '**/*b051*'
+      - '**/*BATCH051*'
+      - '**/*batch051*'
+permissions:
+  contents: read
+jobs:
+  isolated-draft:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Test 25 source guides and exact reader integrations
+        run: node --test scripts/ci/football-b051-*.test.mjs
