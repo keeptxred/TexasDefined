@@ -281,6 +281,7 @@ function Page() {
           <h2 id="football-district-team-directory" className="mt-2 font-display text-3xl">District {district.district} schools</h2>
         </div>
         <div>
+          {district.slug === '1a-division-ii-district-16' && <p data-b045-district-membership-note className="mb-5 text-sm leading-7 text-muted-foreground">UIL’s June 15 revised alignment lists Benavides, Pawnee, Runge and Westhoff Academy in this district. The directory below links only the three schools with existing Texas Defined profiles. Westhoff Academy is named in the official alignment, but does not have a verified team profile in this directory; no game record, venue or team link is inferred. San Perlita was omitted from the revised alignment and its current varsity tackle activity remains unverified. <a href={district.sourceUrl} target="_blank" rel="noopener noreferrer" className="text-primary underline underline-offset-4">Read the revised UIL alignment ↗</a>.</p>}
           <nav aria-labelledby="football-district-team-directory">
             <ul className="grid gap-px border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
               {district.programs.map((program, index) => <li key={program.profilePath} className="bg-background"><a href={program.profilePath} className="group block h-full p-5 hover:bg-surface">

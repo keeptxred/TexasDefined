@@ -142,7 +142,9 @@ if (compactMetadataEntries.length) {
     }
     compactOverrides.set(canonicalPath, { title, description });
   }
-  if (compactOverrides.size !== 108) throw new Error('Technical SEO override count unexpectedly changed.');
+  // B045 YMLA's source-backed authored metadata supersedes this one former recovery override.
+  if (compactOverrides.size !== 107 || compactOverrides.has('/texas-high-school-football-teams/san-antonio-young-mens-leadership'))
+    throw new Error('Expected exactly 107 technical SEO overrides; YMLA must use its authored B045 title.');
   const suti = compactOverrides.get('/destination/suti-craft-distillery');
   if (suti?.title !== 'SuTi Craft Distillery, Kennedale: Tours, Hours & History' ||
       suti?.description !== 'Plan a visit to SuTi Craft Distillery in Kennedale, Texas: free tours and tastings, hours, Vietnamese rice spirits, founder history and visitor tips.')
