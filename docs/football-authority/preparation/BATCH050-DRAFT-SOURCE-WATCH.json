@@ -1,0 +1,100 @@
+{
+  "status": "DRAFT_NOT_ENROLLED",
+  "base": "7f4a2f7484c8c1e10a871ba39b2e79caa888f420",
+  "observations": [
+    {
+      "slug": "turkey-valley",
+      "url": "https://www.valleypatriots.com/251067_3"
+    },
+    {
+      "slug": "tuscola-jim-ned",
+      "url": "https://schools.jimned.esc14.net/page/jnhs.athletic_calendars"
+    },
+    {
+      "slug": "tyler",
+      "url": "https://fan.hudl.com/usa/tx/tyler/organization/6473/tyler-high-school/team/16810/boys-varsity-football"
+    },
+    {
+      "slug": "tyler-chapel-hill",
+      "url": "https://www.chapelhillisd.org/o/chhs/page/athletic-department"
+    },
+    {
+      "slug": "tyler-legacy",
+      "url": "https://fan.hudl.com/usa/tx/tyler/organization/7125/tyler-legacysc-high-school/team/91426/boys-varsity-football"
+    },
+    {
+      "slug": "universal-city-randolph",
+      "url": "https://www.rfisd.net/apps/events/2026/11/?id=0&id=3&id=4"
+    },
+    {
+      "slug": "uvalde",
+      "url": "https://athletics.ucisd.net/o/athletics/page/schedules"
+    },
+    {
+      "slug": "valera-panther-creek",
+      "url": "https://www.pcreek.net/en-US/football-7219de03"
+    },
+    {
+      "slug": "valley-mills",
+      "url": "https://www.vmisd.net/athletics?page_no=2"
+    },
+    {
+      "slug": "valley-view",
+      "url": "https://vvisd.net/athleticschedules"
+    },
+    {
+      "slug": "van",
+      "url": "https://www.vanisd.org/o/athletics/page/footballschedule"
+    },
+    {
+      "slug": "van-alstyne",
+      "url": "https://www.vanalstyneisd.org/apps/pages/index.jsp?pREC_ID=945460&type=d&uREC_ID=435073"
+    },
+    {
+      "slug": "van-vleck",
+      "url": "https://high-school.vvisd.org/vvhs-athletic-schedules-info"
+    },
+    {
+      "slug": "vanderbilt-industrial",
+      "url": "https://www.industrialisd.org/en-US/calendar"
+    },
+    {
+      "slug": "vega",
+      "url": "https://www.vegalonghorn.com/page/athletics"
+    },
+    {
+      "slug": "venus",
+      "url": "https://www.venusisd.net/en-US/athletics"
+    },
+    {
+      "slug": "veribest",
+      "url": "https://www.veribestisd.net/events"
+    },
+    {
+      "slug": "vernon",
+      "url": "https://vhs.vernonisd.org/live-feed/"
+    },
+    {
+      "slug": "vernon-northside",
+      "url": "https://www.northsideisd.us/athletics"
+    },
+    {
+      "slug": "victoria-east",
+      "url": "https://vehs.visd.net/o/vehs/page/football"
+    },
+    {
+      "slug": "victoria-west",
+      "url": "https://howell.visd.net/o/vwhs/page/football"
+    },
+    {
+      "slug": "vidor",
+      "url": "https://www.vidorisd.org/70287_2"
+    }
+  ],
+  "excluded": [
+    "uplift-hampton-prep",
+    "utopia",
+    "van-horn"
+  ],
+  "requirements": "Rebind to then-current certified predecessor; merge these exact rows into existing scheduled source watch only upon protected intake after source revalidation; no watch changes yet."
+}
