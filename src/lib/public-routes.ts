@@ -353,6 +353,7 @@ export const INDEXABLE_STATIC_PATHS = [
   "/texas-property-tax-estimator",
   "/texas-property-tax-protest-savings-calculator",
   "/texas-property-tax-rate-history",
+  "/texas-city-property-tax-rates",
   "/texas-refinance-savings-calculator",
   "/texas-rent-vs-buy-calculator",
   "/texas-salary-calculator",
