@@ -77,7 +77,7 @@ export function searchTexasKnowledgeGraph(query: string, limit = 25): TexasEntit
   return scoreEntities(TEXAS_ENTITY_REGISTRY, query, limit).map(currentStaticEntity);
 }
 
-export async function loadTexasKnowledgeGraph(options: { query?: string; limit?: number } = {}): Promise<TexasEntityRecord[]> {
+export async function loadTexasKnowledgeGraph(options: { query?: string; limit?: number } = {}, presentation: 'full' | 'identity-only' = 'full'): Promise<TexasEntityRecord[]> {
   let remote: TexasEntityRecord[] = [];
   let cityMetroAuthority: CityMetroAuthorityModule | undefined;
   let wildlifeSpecies: WildlifeSpeciesModule | undefined;
@@ -128,7 +128,8 @@ export async function loadTexasKnowledgeGraph(options: { query?: string; limit?:
   const graph = [...merged.values()];
   const sportsVenueIds = graph.filter((entity) => entity.kind === 'sports-venue').map((entity) => entity.id);
   let sportsVenueEditorialDescriptions: Record<string, string> = {};
-  if (sportsVenueIds.length) {
+  // Identity-only callers still use the exact merged graph, but do not need per-county geography or sports prose.
+  if (presentation === 'full' && sportsVenueIds.length) {
     try {
       sportsVenueEditorialDescriptions = await getSportsVenueEditorialDescriptions({ data: { ids: sportsVenueIds } });
     } catch (error) {
@@ -137,7 +138,7 @@ export async function loadTexasKnowledgeGraph(options: { query?: string; limit?:
   }
 
   const countyEntries = graph.filter((entity) => entity.kind === 'county');
-  const enrichedCounties = await Promise.all(countyEntries.map(enrichCountyGeographyEntity));
+  const enrichedCounties = presentation === 'full' ? await Promise.all(countyEntries.map(enrichCountyGeographyEntity)) : [];
   const enrichedById = new Map(enrichedCounties.map((entity) => [entity.id, entity]));
 
   for (const entity of graph) {
