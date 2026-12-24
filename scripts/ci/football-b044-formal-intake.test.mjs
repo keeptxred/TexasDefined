@@ -22,7 +22,7 @@ test('exact B044 intake reverses the certified B043 checkpoint without moving co
 });
 test('exact B044 school source rows and TAPPS marker join the bounded existing rotation',()=>{
  const full=JSON.parse(readFileSync('docs/football-authority/official-source-watch.json','utf8'));
- const live=JSON.parse(readFileSync('docs/football-authority/REGISTRY.json','utf8'));const actual=batch047PreAssignmentView(live);if(live.batch.number===47)assert.ok(certifiedBatch046(actual));
+ const live=JSON.parse(readFileSync('docs/football-authority/REGISTRY.json','utf8'));const actual=batch047PreAssignmentView(live);if(live.batch.number>=47)assert.ok(certifiedBatch046(actual));
  const all=live===actual?full:{...full,sources:full.sources.slice(0,587),nextSourceIndex:full.nextSourceIndex%587};
  const successor=batch046PreAssignmentView(actual);
  if(actual.batch.number===46){
