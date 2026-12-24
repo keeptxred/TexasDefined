@@ -81,6 +81,7 @@ import { Route as TexasMortgageCalculatorRouteImport } from './routes/texas-mort
 import { Route as TexasLivingRouteImport } from './routes/texas-living'
 import { Route as TexasJobsWithoutFourYearDegreeRouteImport } from './routes/texas-jobs-without-four-year-degree'
 import { Route as TexasJazzRouteImport } from './routes/texas-jazz'
+import { Route as TexasInvestorPropertyScreenerRouteImport } from './routes/texas-investor-property-screener'
 import { Route as TexasIndustriesRouteImport } from './routes/texas-industries'
 import { Route as TexasIconsRouteImport } from './routes/texas-icons'
 import { Route as TexasHorsebackRidingGuideRouteImport } from './routes/texas-horseback-riding-guide'
@@ -1060,6 +1061,16 @@ const TexasJazzRoute = TexasJazzRouteImport.update({
   path: '/texas-jazz',
   getParentRoute: () => rootRouteImport,
 } as any).lazy(() => import('./routes/texas-jazz.lazy').then((d) => d.Route))
+const TexasInvestorPropertyScreenerRoute =
+  TexasInvestorPropertyScreenerRouteImport.update({
+    id: '/texas-investor-property-screener',
+    path: '/texas-investor-property-screener',
+    getParentRoute: () => rootRouteImport,
+  } as any).lazy(() =>
+    import('./routes/texas-investor-property-screener.lazy').then(
+      (d) => d.Route,
+    ),
+  )
 const TexasIndustriesRoute = TexasIndustriesRouteImport.update({
   id: '/texas-industries',
   path: '/texas-industries',
@@ -4155,6 +4166,7 @@ export interface FileRoutesByFullPath {
   '/texas-horseback-riding-guide': typeof TexasHorsebackRidingGuideRoute
   '/texas-icons': typeof TexasIconsRoute
   '/texas-industries': typeof TexasIndustriesRoute
+  '/texas-investor-property-screener': typeof TexasInvestorPropertyScreenerRoute
   '/texas-jazz': typeof TexasJazzRoute
   '/texas-jobs-without-four-year-degree': typeof TexasJobsWithoutFourYearDegreeRoute
   '/texas-living': typeof TexasLivingRoute
@@ -4701,6 +4713,7 @@ export interface FileRoutesByTo {
   '/texas-horseback-riding-guide': typeof TexasHorsebackRidingGuideRoute
   '/texas-icons': typeof TexasIconsRoute
   '/texas-industries': typeof TexasIndustriesRoute
+  '/texas-investor-property-screener': typeof TexasInvestorPropertyScreenerRoute
   '/texas-jazz': typeof TexasJazzRoute
   '/texas-jobs-without-four-year-degree': typeof TexasJobsWithoutFourYearDegreeRoute
   '/texas-living': typeof TexasLivingRoute
@@ -5249,6 +5262,7 @@ export interface FileRoutesById {
   '/texas-horseback-riding-guide': typeof TexasHorsebackRidingGuideRoute
   '/texas-icons': typeof TexasIconsRoute
   '/texas-industries': typeof TexasIndustriesRoute
+  '/texas-investor-property-screener': typeof TexasInvestorPropertyScreenerRoute
   '/texas-jazz': typeof TexasJazzRoute
   '/texas-jobs-without-four-year-degree': typeof TexasJobsWithoutFourYearDegreeRoute
   '/texas-living': typeof TexasLivingRoute
@@ -5800,6 +5814,7 @@ export interface FileRouteTypes {
     | '/texas-horseback-riding-guide'
     | '/texas-icons'
     | '/texas-industries'
+    | '/texas-investor-property-screener'
     | '/texas-jazz'
     | '/texas-jobs-without-four-year-degree'
     | '/texas-living'
@@ -6346,6 +6361,7 @@ export interface FileRouteTypes {
     | '/texas-horseback-riding-guide'
     | '/texas-icons'
     | '/texas-industries'
+    | '/texas-investor-property-screener'
     | '/texas-jazz'
     | '/texas-jobs-without-four-year-degree'
     | '/texas-living'
@@ -6893,6 +6909,7 @@ export interface FileRouteTypes {
     | '/texas-horseback-riding-guide'
     | '/texas-icons'
     | '/texas-industries'
+    | '/texas-investor-property-screener'
     | '/texas-jazz'
     | '/texas-jobs-without-four-year-degree'
     | '/texas-living'
@@ -7443,6 +7460,7 @@ export interface RootRouteChildren {
   TexasHorsebackRidingGuideRoute: typeof TexasHorsebackRidingGuideRoute
   TexasIconsRoute: typeof TexasIconsRoute
   TexasIndustriesRoute: typeof TexasIndustriesRoute
+  TexasInvestorPropertyScreenerRoute: typeof TexasInvestorPropertyScreenerRoute
   TexasJazzRoute: typeof TexasJazzRoute
   TexasJobsWithoutFourYearDegreeRoute: typeof TexasJobsWithoutFourYearDegreeRoute
   TexasLivingRoute: typeof TexasLivingRoute
@@ -8243,6 +8261,13 @@ declare module '@tanstack/react-router' {
       path: '/texas-jazz'
       fullPath: '/texas-jazz'
       preLoaderRoute: typeof TexasJazzRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/texas-investor-property-screener': {
+      id: '/texas-investor-property-screener'
+      path: '/texas-investor-property-screener'
+      fullPath: '/texas-investor-property-screener'
+      preLoaderRoute: typeof TexasInvestorPropertyScreenerRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/texas-industries': {
@@ -12352,6 +12377,7 @@ const rootRouteChildren: RootRouteChildren = {
   TexasHorsebackRidingGuideRoute: TexasHorsebackRidingGuideRoute,
   TexasIconsRoute: TexasIconsRoute,
   TexasIndustriesRoute: TexasIndustriesRoute,
+  TexasInvestorPropertyScreenerRoute: TexasInvestorPropertyScreenerRoute,
   TexasJazzRoute: TexasJazzRoute,
   TexasJobsWithoutFourYearDegreeRoute: TexasJobsWithoutFourYearDegreeRoute,
   TexasLivingRoute: TexasLivingRoute,
