@@ -1,3 +1,5 @@
+import {batch046PreAssignmentView} from '../ci/football-b046-intake.mjs';
+import {certifiedBatch045} from '../ci/football-b045-intake.mjs';
 import {batch043PreAssignmentView,certifiedBatch043} from '../ci/football-b043-intake.mjs';
 import {batch044PreAssignmentView,certifiedBatch044} from '../ci/football-b044-intake.mjs';
 import {batch045PreAssignmentView} from '../ci/football-b045-intake.mjs';
@@ -2829,7 +2831,8 @@ for (const cohort of ['first','second','third','fourth','fifth']) {
     if(prior===batch009Certification||!certifiedBatch044(prior))errors.push('Batch045 requires exact pending intake projected from immutable Batch044 certification');
     for(const required of ['scripts/ci/verify-football-b045-production.mjs','.github/workflows/verify-football-b045-production.yml'])if(!fs.existsSync(path.join(root,required)))errors.push('Batch045 requires a signed production verifier: '+required);
   }
-  if(batch009Certification.batch.number>45)errors.push('Later football intake requires independently audited immutable Batch045 completion before assignment');
+  if(batch009Certification.batch.number===46){const prior=batch046PreAssignmentView(batch009Certification);if(prior===batch009Certification||!certifiedBatch045(prior))errors.push('Batch046 requires exact pending intake projected from immutable Batch045 certification');for(const required of ['scripts/ci/verify-football-b046-production.mjs','.github/workflows/verify-football-b046-production.yml'])if(!fs.existsSync(path.join(root,required)))errors.push('Batch046 requires a signed production verifier: '+required);}
+  if(batch009Certification.batch.number>46)errors.push('Later football intake requires independently audited immutable Batch046 completion before assignment');
   if(batch009Certification.batch.number===33){
     const r=batch009Certification;
     if(r.batch.state==='VERIFIED_BATCH_033_COMPLETE'?!certifiedBatch033(r):batch033PreAssignmentView(r)===r)errors.push('Batch033 requires an exact source assignment or independently audited immutable completion');
