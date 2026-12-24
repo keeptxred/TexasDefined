@@ -27,7 +27,7 @@ export const Route = createFileRoute("/sitemap-texas-icons.xml")({
     handlers: {
       GET: async () => {
         const [
-          { loadTexasIconsServer },
+          { loadTexasIconsSitemapServer },
           { applyTexasIconEditorialHoldSummary },
           { applyTexasIconRosterCorrection },
           { texasIconAuthorityLastmod },
@@ -38,7 +38,7 @@ export const Route = createFileRoute("/sitemap-texas-icons.xml")({
           import("@/data/texas-icons-authority-20261217.server"),
         ]);
 
-        const data = await loadTexasIconsServer();
+        const data = await loadTexasIconsSitemapServer();
         const present = (icon: (typeof data.icons)[number]) =>
           applyTexasIconEditorialHoldSummary(applyTexasIconRosterCorrection(icon));
         const paths = [...new Set(

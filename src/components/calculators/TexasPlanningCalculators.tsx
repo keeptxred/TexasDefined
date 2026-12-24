@@ -14,16 +14,17 @@ import {
   readCalculatorStateFromUrl,
   type CalculatorState,
 } from '@/components/property/PropertyCalculatorFramework';
-import { calculateAffordability } from '@/lib/financial/affordability';
+import { AFFORDABILITY_LOAN_TERMS, calculateAffordability, normalizeAffordabilityTermYears } from '@/lib/financial/affordability';
 import { calculateMortgage } from '@/lib/financial/mortgage';
 import { calculateCostOfLiving, calculateFederalPaycheck2026, calculateHomeInsurance, calculateMovingBudget, calculateUtilities } from '@/lib/financial/planning';
 import { issueMap } from '@/lib/financial/validation';
 import { estimateRentVsBuy } from '@/lib/rent-vs-buy';
+import { RentVsBuyTrajectory } from '@/components/calculators/RentVsBuyTrajectory';
 
 const money = formatMoney;
 
-function Workspace<T extends CalculatorState>({ storageKey, state, onRestore, defaults, children, note }: { storageKey: string; state: T; onRestore: (state: T) => void; defaults: T; children: ReactNode; note: string }) {
-  const persistence = useCalculatorPersistence({ storageKey, state, onRestore });
+function Workspace<T extends CalculatorState>({ storageKey, state, onRestore, defaults, children, note, restoreMissingDefaults }: { storageKey: string; state: T; onRestore: (state: T) => void; defaults: T; children: ReactNode; note: string; restoreMissingDefaults?: Partial<T> }) {
+  const persistence = useCalculatorPersistence({ storageKey, state, onRestore, restoreMissingDefaults });
   return <>
     <section className="mt-10 grid gap-5 border-y border-border py-7 sm:grid-cols-2 lg:grid-cols-3">{children}</section>
     <p className="mt-6 border-b border-border pb-6 text-sm leading-6 text-muted-foreground"><strong className="text-foreground">Planning estimate.</strong> {note}</p>
@@ -66,17 +67,20 @@ export function MortgageCalculator() {
   </>;
 }
 
-type AffordabilityState = { income: number; debt: number; down: number; rate: number; taxInsurance: number; housingRatio: number; totalDebtRatio: number };
-const AFFORDABILITY_DEFAULTS: AffordabilityState = { income: 120000, debt: 800, down: 60000, rate: 6.5, taxInsurance: 900, housingRatio: 28, totalDebtRatio: 36 };
+type AffordabilityState = { income: number; debt: number; down: number; rate: number; years: number; taxInsurance: number; housingRatio: number; totalDebtRatio: number };
+const AFFORDABILITY_DEFAULTS: AffordabilityState = { income: 120000, debt: 800, down: 60000, rate: 6.5, years: 30, taxInsurance: 900, housingRatio: 28, totalDebtRatio: 36 };
+const AFFORDABILITY_RESTORE_MISSING = { years: 30 };
+const sanitizeAffordabilityState = (state: AffordabilityState): AffordabilityState => ({ ...state, years: normalizeAffordabilityTermYears(state.years) });
 
 export function AffordabilityCalculator() {
-  const [state, setState] = useState(() => readCalculatorStateFromUrl(AFFORDABILITY_DEFAULTS));
+  const [state, setState] = useState(() => sanitizeAffordabilityState(readCalculatorStateFromUrl(AFFORDABILITY_DEFAULTS)));
   const set = <K extends keyof AffordabilityState>(key: K, value: AffordabilityState[K]) => setState((current) => ({ ...current, [key]: value }));
   const result = useMemo(() => calculateAffordability({
     annualIncome: state.income,
     monthlyDebt: state.debt,
     downPayment: state.down,
     annualRatePercent: state.rate,
+    termYears: state.years,
     monthlyTaxesInsuranceHoa: state.taxInsurance,
     maxHousingRatioPercent: state.housingRatio,
     maxTotalDebtRatioPercent: state.totalDebtRatio,
@@ -84,11 +88,12 @@ export function AffordabilityCalculator() {
   const errors = issueMap(result.issues);
   const constraint = result.bindingConstraint === 'housing-ratio' ? 'housing-only ratio' : 'total-debt ratio';
   return <>
-    <Workspace storageKey="texasdefined:affordability:v3" state={state} onRestore={setState} defaults={AFFORDABILITY_DEFAULTS} note="This is a planning model, not a lender decision. It limits the housing budget by both a housing-only ratio and a total-debt ratio, then uses the tighter result. Different lenders and loan programs use different underwriting rules.">
+    <Workspace storageKey="texasdefined:affordability:v3" state={state} onRestore={(restored) => setState(sanitizeAffordabilityState(restored))} defaults={AFFORDABILITY_DEFAULTS} restoreMissingDefaults={AFFORDABILITY_RESTORE_MISSING} note="This is a planning model, not a lender decision. It limits the housing budget by both a housing-only ratio and a total-debt ratio, then uses the tighter result. Different lenders and loan programs use different underwriting rules.">
       <CurrencyInput label="Annual household income" value={state.income} onChange={(v) => set('income', v)} step={1000} error={errors.annualIncome}/>
       <CurrencyInput label="Monthly non-housing debt" value={state.debt} onChange={(v) => set('debt', v)} step={50} error={errors.monthlyDebt}/>
       <CurrencyInput label="Available down payment" value={state.down} onChange={(v) => set('down', v)} step={1000} error={errors.downPayment}/>
       <PercentageInput label="Interest rate" value={state.rate} onChange={(v) => set('rate', v)} step={0.01} max={100}/>
+      <label className="block border-t border-border pt-4 text-sm font-semibold"><span>Fixed loan term</span><select className="mt-2 w-full border-0 border-b border-border bg-background px-0 py-3 text-base outline-none focus:border-primary" value={state.years} onChange={(event) => set('years', normalizeAffordabilityTermYears(Number(event.target.value)))}>{AFFORDABILITY_LOAN_TERMS.map((years) => <option key={years} value={years}>{years} years</option>)}</select></label>
       <CurrencyInput label="Monthly taxes, insurance & HOA" value={state.taxInsurance} onChange={(v) => set('taxInsurance', v)} step={50} error={errors.monthlyTaxesInsuranceHoa}/>
       <PercentageInput label="Housing-only planning ratio" value={state.housingRatio} onChange={(v) => set('housingRatio', v)} step={1} min={1} max={100} help="Share of gross monthly income available for total housing cost in this scenario."/>
       <PercentageInput label="Total-debt planning ratio" value={state.totalDebtRatio} onChange={(v) => set('totalDebtRatio', v)} step={1} min={1} max={100} help="Share of gross monthly income available for housing plus the non-housing debt entered above."/>
@@ -97,11 +102,11 @@ export function AffordabilityCalculator() {
       ['Gross monthly income', money(result.grossMonthlyIncome)],
       ['Target housing budget', money(result.housingBudget) + '/mo', `Limited by the ${constraint} in this scenario.`],
       ['P&I budget', money(result.principalInterestBudget) + '/mo'],
-      ['Possible home price', money(result.possibleHomePrice)],
+      ['Possible home price', money(result.possibleHomePrice), `${state.years}-year fixed-rate scenario; not a loan approval.`],
     ]}/>
     <MethodologyPanel>
       <p>The calculator computes two editable planning limits: housing cost as a share of gross income and total monthly debt as a share of gross income. It subtracts entered non-housing debt from the total-debt limit, uses whichever housing budget is lower, then subtracts entered taxes, insurance and HOA before solving for principal and interest.</p>
-      <p>The loan amount is solved with the same shared fixed-rate mortgage engine used by the mortgage and rent-versus-buy tools. The default 28% housing and 36% total-debt assumptions are planning reference points, not approval thresholds; different lenders and loan programs use different standards.</p>
+      <p>The loan amount is solved for your selected 15-, 20- or 30-year term using the same shared fixed-rate mortgage engine as the mortgage and rent-versus-buy tools. At an unchanged rate and monthly payment budget, a shorter term supports less principal; actual quoted interest rates may differ by term. The default 28% housing and 36% total-debt assumptions are planning reference points, not approval thresholds; different lenders and loan programs use different standards.</p>
       <p>For a personal affordability decision, also account for savings goals, repairs, maintenance, utilities, flood or wind coverage and other household priorities that underwriting ratios may not capture.</p>
     </MethodologyPanel>
   </>;
@@ -113,13 +118,14 @@ const RENT_BUY_DEFAULTS: RentBuyState = { rent: 2200, rentGrowth: 3, rentersInsu
 export function RentVsBuyCalculator() {
   const [state, setState] = useState(() => readCalculatorStateFromUrl(RENT_BUY_DEFAULTS));
   const set = <K extends keyof RentBuyState>(key: K, value: RentBuyState[K]) => setState((current) => ({ ...current, [key]: value }));
-  const result = useMemo(() => estimateRentVsBuy({ monthlyRent: state.rent, annualRentGrowthRate: state.rentGrowth, monthlyRentersInsurance: state.rentersInsurance, homePrice: state.price, downPayment: state.down, mortgageRate: state.mortgageRate, loanTermYears: state.loanYears, propertyTaxRate: state.propertyTaxRate, annualHomeInsurance: state.homeInsurance, annualMaintenanceRate: state.maintenanceRate, monthlyHoa: state.hoa, buyerClosingCostRate: state.buyerClosingRate, sellerClosingCostRate: state.sellerClosingRate, comparisonYears: state.years, annualAppreciationRate: state.appreciation }), [state]);
+  const input = useMemo(() => ({ monthlyRent: state.rent, annualRentGrowthRate: state.rentGrowth, monthlyRentersInsurance: state.rentersInsurance, homePrice: state.price, downPayment: state.down, mortgageRate: state.mortgageRate, loanTermYears: state.loanYears, propertyTaxRate: state.propertyTaxRate, annualHomeInsurance: state.homeInsurance, annualMaintenanceRate: state.maintenanceRate, monthlyHoa: state.hoa, buyerClosingCostRate: state.buyerClosingRate, sellerClosingCostRate: state.sellerClosingRate, comparisonYears: state.years, annualAppreciationRate: state.appreciation }), [state]);
+  const result = useMemo(() => estimateRentVsBuy(input), [input]);
   const differenceLabel = result.difference > 0 ? `${money(Math.abs(result.difference))} lower for buying` : result.difference < 0 ? `${money(Math.abs(result.difference))} lower for renting` : 'About even';
   const comparison = [{ label: 'Renting cost', value: result.renterCost }, { label: 'Buying net cost', value: result.ownerNetCost }];
   return <>
     <Workspace storageKey="texasdefined:rent-vs-buy:v2" state={state} onRestore={setState} defaults={RENT_BUY_DEFAULTS} note="This scenario amortizes the mortgage month by month and includes rent growth, renters insurance, property taxes, homeowners insurance, maintenance, HOA dues, buyer closing costs and selling costs.">
       <CurrencyInput label="Monthly rent" value={state.rent} onChange={(v) => set('rent', v)} step={50}/>
-      <PercentageInput label="Annual rent growth" value={state.rentGrowth} onChange={(v) => set('rentGrowth', v)} step={0.1} max={100}/>
+      <PercentageInput label="Annual rent growth" value={state.rentGrowth} onChange={(v) => set('rentGrowth', v)} step={0.1} min={-99.9} max={100}/>
       <CurrencyInput label="Renters insurance" value={state.rentersInsurance} onChange={(v) => set('rentersInsurance', v)} step={5}/>
       <CurrencyInput label="Home price" value={state.price} onChange={(v) => set('price', v)} step={1000}/>
       <CurrencyInput label="Down payment" value={state.down} onChange={(v) => set('down', v)} step={1000} max={state.price}/>
@@ -132,11 +138,12 @@ export function RentVsBuyCalculator() {
       <PercentageInput label="Buyer closing costs" value={state.buyerClosingRate} onChange={(v) => set('buyerClosingRate', v)} step={0.1} max={100}/>
       <PercentageInput label="Selling costs" value={state.sellerClosingRate} onChange={(v) => set('sellerClosingRate', v)} step={0.1} max={100}/>
       <NumberInput label="Comparison period" value={state.years} onChange={(v) => set('years', v)} min={1} max={50} suffix="years"/>
-      <PercentageInput label="Annual appreciation" value={state.appreciation} onChange={(v) => set('appreciation', v)} step={0.1} max={100}/>
+      <PercentageInput label="Annual appreciation" value={state.appreciation} onChange={(v) => set('appreciation', v)} step={0.1} min={-99.9} max={100}/>
     </Workspace>
     <Results values={[['Starting mortgage P&I', money(result.monthlyPrincipalInterest) + '/mo'], ['Rent paid', money(result.renterCost)], ['Owner cash outflow', money(result.ownerCashOutflow)], ['Remaining loan', money(result.remainingLoanBalance)], ['Net sale equity', money(result.endingSaleEquity)], ['Owner net cost', money(result.ownerNetCost)], ['Estimated difference', differenceLabel]]}/>
     <div className="mt-10"><BreakdownChart items={comparison}/></div>
-    <MethodologyPanel><p>The mortgage payment comes from the same shared mortgage engine used by TexasDefined mortgage calculators. The model then amortizes the loan month by month while applying the entered rent growth, appreciation, taxes, insurance, maintenance, HOA and transaction-cost assumptions.</p><p>It does not model tax deductions, investment returns on unused cash or every transaction-specific fee.</p></MethodologyPanel>
+    <RentVsBuyTrajectory input={input}/>
+    <MethodologyPanel><p>The mortgage payment comes from the same shared mortgage engine used by TexasDefined mortgage calculators. The model then amortizes the loan month by month while applying the entered rent growth, appreciation, taxes, insurance, maintenance, HOA and transaction-cost assumptions.</p><p>The default net-cost comparison excludes investment returns, tax deductions and transaction-specific fees not entered. The separate optional savings sensitivity uses an explicitly entered rate and equal-budget monthly contribution assumptions.</p></MethodologyPanel>
   </>;
 }
 
