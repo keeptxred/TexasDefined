@@ -191,7 +191,7 @@ const B039_HELD_STATUS = {
     "title": "San Antonio Legacy Football: Campus Identity Status",
     "description": "This archived listing refers to Southwest Legacy High School. It is not a separate varsity team or an independently verified football record.",
     "heading": "San Antonio Legacy football",
-    "identity": "The earlier San Antonio Legacy listing refers to Southwest Legacy High School, the Titans campus in Southwest ISD (NCES 484095012867), at 4495 SW Verano Parkway in Von Ormy. This is not North East ISD’s LEE Volunteers or Southwest High School’s Dragons.",
+    "identity": "The earlier San Antonio Legacy listing refers to Southwest Legacy High School, the Titans campus in Southwest ISD (NCES 484095012867), at 4495 SW Verano Parkway in Von Ormy. This is not North East ISD’s LEE Volunteers or Southwest High School’s Dragons. Legacy Christian Academy, at 2255 Horal, is a separate school.",
     "sections": [
       [
         "Why is this listing held?",
@@ -199,7 +199,7 @@ const B039_HELD_STATUS = {
       ],
       [
         "Where should readers verify the campus and football information?",
-        "Use the official Southwest Legacy campus and district athletics sources. This archived listing is not a varsity schedule, current season record, or certification of a second team. We do not publish a second set of games or results."
+        "Use the official Southwest Legacy campus and district athletics sources. This archived listing is not a varsity schedule, current season record, or certification of a second team. We do not publish a second set of games or results. Open the verified Southwest Legacy Titans team guide below for the actual campus."
       ]
     ],
     "sources": [
@@ -218,9 +218,17 @@ const B039_HELD_STATUS = {
       [
         "Southwest ISD athletics source",
         "https://www.swisd.net/apps/pages/index.jsp?pREC_ID=2318366&type=d&uREC_ID=2624505"
+      ],
+      [
+        "Legacy Christian Academy official campus contact (separate school)",
+        "https://lcasa.org/contact_us"
       ]
     ],
     "internal": [
+      [
+        "Southwest Legacy Titans football team guide (verified canonical campus)",
+        "/texas-high-school-football-teams/southwest-legacy"
+      ],
       [
         "Bexar County guide",
         "/county/bexar"

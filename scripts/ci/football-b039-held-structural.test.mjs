@@ -99,3 +99,18 @@ test('county reciprocal context and five directory-card qualifiers are scoped on
  const county=read('src/routes/$kind.$slug.lazy.tsx');assert.match(county,/entity.kind === 'county' \? getB039StatusCountyLink\(entity.slug\)/);assert.match(county,/href=\{heldFootballLink.href\}/);
  for(const path of ['src/components/sports/UilFootballProgramDirectory.tsx','src/components/sports/HighSchoolFootballLookup.tsx','src/routes/texas-high-school-football-districts_.$slug.lazy.tsx','src/routes/texas-high-school-football-isds_.$slug.lazy.tsx',route+'.lazy.tsx'])assert.match(read(path),/getB039ListedActivityNote\((program|peer).profilePath\)/);
 });
+
+test('archived San Antonio Legacy points to the one certified Southwest Legacy campus',()=>{
+ const slug='san-antonio-legacy', canonical='southwest-legacy', status=getB039HeldFootballStatus(slug), profile=getB039HeldFootballProfile(slug);
+ const path='/texas-high-school-football-teams/'+canonical;
+ assert.equal(status.internal.filter(([,href])=>href===path).length,1);
+ assert.match(status.identity,/Legacy Christian Academy, at 2255 Horal, is a separate school/);
+ assert.match(status.sections[1][1],/verified Southwest Legacy Titans team guide/);
+ assert.equal(status.sources.filter(([,url])=>url==='https://lcasa.org/contact_us').length,1);
+ assert.equal(isB039PathwayRemovedSlug(slug),true);assert.equal(isB039PathwayRemovedSlug(canonical),false);
+ assert.equal(profile.program,null);assert.equal(profile.identity,null);assert.deepEqual(profile.districtPeers,[]);
+ const rows=JSON.parse(read('docs/football-authority/REGISTRY.json')).schoolRecords;
+ const alias=rows.filter(r=>r.slug===slug),actual=rows.filter(r=>r.slug===canonical);
+ assert.equal(alias.length,1);assert.equal(actual.length,1);
+ assert.equal(alias[0].status,'NOT_REVIEWED');assert.equal(actual[0].status,'VERIFIED');
+});
