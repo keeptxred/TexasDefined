@@ -32,6 +32,10 @@
         [
           "?? getBatch045FootballEditorial(canonicalSlug)",
           "?? getBatch049FootballEditorial(canonicalSlug) ?? getBatch045FootballEditorial(canonicalSlug)"
+        ],
+        [
+          "const authoredEditorial = (batch044Membership ? getBatch044FootballEditorial(legacy.featured.slug) : undefined) ?? getBatch041FootballEditorial(legacy.featured.slug)",
+          "const authoredEditorial = (batch044Membership ? getBatch044FootballEditorial(legacy.featured.slug) : undefined) ?? getBatch049FootballEditorial(legacy.featured.slug) ?? getBatch041FootballEditorial(legacy.featured.slug)"
         ]
       ]
     },
@@ -74,5 +78,12 @@
         ]
       ]
     }
+  },
+  "causalRepair": {
+    "priorNativeRun": 51486234754,
+    "priorJob": 159110668820,
+    "priorBrowserCases": "66/69; TMI Episcopal missing prepared campus introduction at all widths",
+    "change": "Featured non-UIL route uses a separate authoredEditorial resolver. Add exact Batch049 adapter to this resolver after existing Batch044 TAPPS membership, before legacy editorial fallback. Adapter returns undefined for both reserved hold slugs; no private association change.",
+    "proof": "Unchanged compiled browser assertions must pass all 69 cases, including TMI 320,390,1366."
   }
 }
