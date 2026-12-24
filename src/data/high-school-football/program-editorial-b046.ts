@@ -4,7 +4,7 @@ import { BATCH046_AUTHORITY_THIRD_FIVE } from './batch046-authority-third-five.t
 import { BATCH046_AUTHORITY_FOURTH_FIVE } from './batch046-authority-fourth-five.ts';
 import { BATCH046_AUTHORITY_FIFTH_FIVE } from './batch046-authority-fifth-five.ts';
 import { BATCH046_RUNTIME } from './batch046-county-edges.ts';
-import type { FootballProgramEditorial } from './program-editorial.ts';
+import { getFootballProgramEditorial, type FootballProgramEditorial } from './program-editorial.ts';
 const authored = { ...BATCH046_AUTHORITY_FIRST_FIVE, ...BATCH046_AUTHORITY_SECOND_FIVE, ...BATCH046_AUTHORITY_THIRD_FIVE, ...BATCH046_AUTHORITY_FOURTH_FIVE, ...BATCH046_AUTHORITY_FIFTH_FIVE };
 const descriptions: Record<string,string> = {
   "santa-gertrudis-acad": "Find Santa Gertrudis Academy football updates for the West Santa Gertrudis high-school campus, separate from the district office and other school.",
@@ -37,7 +37,11 @@ const profiles = new Map<string, FootballProgramEditorial>();
 for (const row of BATCH046_RUNTIME) {
  const guide = authored[row.slug];
  if (!guide || guide.watch !== row.schedule || !descriptions[row.slug]) throw new Error(`Missing Batch046 source record: ${row.slug}`);
- profiles.set(row.slug, {slug: row.slug, intro: guide.overview[0], seo: { ...guide.seo, description: descriptions[row.slug] },
+ // Shamrock already has nine source-authored 2026 schedule fixtures. Keep the
+ // existing season (and its dated source fields) so the strict reviewed-finals
+ // overlay can reconcile all four district results without inventing a season.
+ const preserved = row.slug === 'shamrock' ? getFootballProgramEditorial(row.slug) : null;
+ profiles.set(row.slug, {...preserved, slug: row.slug, intro: guide.overview[0], seo: { ...guide.seo, description: descriptions[row.slug] },
    schedule: { label: `Check ${row.name} varsity football schedule and updates`, sourceUrl: guide.watch,
      sourceLabel: 'Official school, district, or athletics source', verifiedAt: guide.schedule.verifiedAt },
    overview: [...guide.overview], faq: guide.faq.map(item=>({...item})), milestones: guide.milestones.map(item=>({...item}))});
