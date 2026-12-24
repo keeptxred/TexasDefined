@@ -1,10 +1,10 @@
 export type MunicipalityRow = readonly [geoid: string, name: string, legalName: string, status: 'A' | 'I', lat: number, lon: number];
 export type HousingRow = readonly [geoid: string, kind: string, name: string, rent: number | null, rentMoe: number | null, value: number | null, valueMoe: number | null, rentRaw: string, rentMoeRaw: string, valueRaw: string, valueMoeRaw: string];
 export type CountyRecord = { code: string; name: string; slug: string };
-export type CountyParts = { source: string; sourceVintage: string; limitation: string; rows: readonly { geoid: string; countyGeoids: readonly string[] }[] };
+export type CountyParts = { source: string; countySource?: string; sourceVintage: string; limitation: string; tinyAssociations?: readonly {geoid:string;countyGeoid:string;areaM2:number}[]; localCaveats?: readonly {geoid:string;countyGeoid:string;note:string;source:string}[]; rows: readonly { geoid: string; countyGeoids: readonly string[] }[] };
 export type HousingSnapshot = { year: number; release: string; rows: readonly HousingRow[] };
 export type SupportingData = { housing?: HousingSnapshot; countyParts?: CountyParts };
-export type Municipality = { geoid: string; name: string; legalName: string; status: 'A' | 'I'; lat: number; lon: number; housing?: HousingRow; counties: CountyRecord[]; guideSlug?: string };
+export type Municipality = { geoid: string; name: string; legalName: string; status: 'A' | 'I'; lat: number; lon: number; housing?: HousingRow; counties: CountyRecord[]; countyCaveats: {text:string;source?:string}[]; guideSlug?: string };
 export const certifiedGuideByGeoid: Readonly<Record<string,string>> = {
   "4802272": "alvin",
   "4804000": "arlington",
@@ -38,7 +38,18 @@ export function buildMunicipalities(rows:readonly MunicipalityRow[],counties:rea
     }
   }
   const partsById=new Map<string,CountyRecord[]>();
+  const caveatsById=new Map<string,{text:string;source?:string}[]>();
+  const addCaveat=(geoid:string,caveat:{text:string;source?:string})=>caveatsById.set(geoid,[...(caveatsById.get(geoid)??[]),caveat]);
   if(support.countyParts){
+    for(const tiny of support.countyParts.tinyAssociations??[]){
+      const county=countyByFips.get(tiny.countyGeoid);
+      if(!county||!Number.isFinite(tiny.areaM2)||tiny.areaM2<=0||tiny.areaM2>=10000)throw new Error('Invalid small-area geometry caveat');
+      addCaveat(tiny.geoid,{text:`Very small positive-area intersection with ${county.name} (${tiny.areaM2.toLocaleString('en-US')} m²); may be a geometric sliver, not a parcel determination.`});
+    }
+    for(const local of support.countyParts.localCaveats??[]){
+      if(!countyByFips.has(local.countyGeoid)||!local.note||!local.source.startsWith('https://'))throw new Error('Invalid local boundary caveat');
+      addCaveat(local.geoid,{text:local.note,source:local.source});
+    }
     for(const row of support.countyParts.rows){
       if(!/^48\d{5}$/.test(row.geoid)||partsById.has(row.geoid))throw new Error('Malformed or duplicate county-parts identity');
       if(new Set(row.countyGeoids).size!==row.countyGeoids.length)throw new Error('Duplicate county component');
@@ -51,7 +62,7 @@ export function buildMunicipalities(rows:readonly MunicipalityRow[],counties:rea
     seen.add(geoid);
     const guide=certifiedGuideByGeoid[geoid];
     const housing=housingById.get('1600000US'+geoid);
-    return {geoid,name,legalName,status,lat,lon,housing,counties:partsById.get(geoid)??[],guideSlug:guide&&eligibleGuides.has(guide)?guide:undefined};
+    return {geoid,name,legalName,status,lat,lon,housing,counties:partsById.get(geoid)??[],countyCaveats:caveatsById.get(geoid)??[],guideSlug:guide&&eligibleGuides.has(guide)?guide:undefined};
   });
 }
 export type MunicipalityFilter = { search:string; status:'all'|'A'|'I'; county:string; sort:'name'|'rent'|'value' };
@@ -73,9 +84,9 @@ export function toggleMunicipality(selected:readonly string[],geoid:string,valid
   if(selected.includes(geoid))return selected.filter(id=>id!==geoid);
   return selected.length<compareLimit?[...selected,geoid]:[...selected];
 }
-const cell=(v:string|number|null|undefined)=>{if(v==null)return '';const s=typeof v==='string'&&/^[=+\-@\t\r]/.test(v)?"'"+v:String(v);return '"'+s.replaceAll('"','""')+'"'};
+const cell=(v:string|number|null|undefined)=>{if(v==null)return '';const s=typeof v==='string'&&/^[=+\-@\t\r]/.test(v)&&!/^[-+]?\d+(?:\.\d+)?$/.test(v)?"'"+v:String(v);return '"'+s.replaceAll('"','""')+'"'};
 export function municipalityCsv(records:readonly Municipality[],sourceBoundaryDate:string,housingRelease?:string,countyVintage?:string){
-  const header=['GEOID','Name','Legal Census name','Functional status','BAS boundary date','Centroid latitude','Centroid longitude','ACS release','Gross rent estimate','Gross rent MOE','Owner value estimate','Owner value MOE','Rent raw missing code','Rent MOE raw missing code','Value raw missing code','Value MOE raw missing code','County component vintage','County FIPS components','County names'];
-  const body=records.map(r=>[r.geoid,r.name,r.legalName,r.status==='A'?'Active':'Inactive',sourceBoundaryDate,r.lat,r.lon,r.housing?housingRelease:undefined,r.housing?.[3],r.housing?.[4],r.housing?.[5],r.housing?.[6],r.housing?.[7],r.housing?.[8],r.housing?.[9],r.housing?.[10],r.counties.length?countyVintage:undefined,r.counties.map(c=>'48'+c.code).join(';'),r.counties.map(c=>c.name).join(';')].map(cell).join(','));
+  const header=['GEOID','Name','Legal Census name','Functional status','BAS boundary date','Centroid latitude','Centroid longitude','ACS release','Gross rent estimate','Gross rent MOE','Owner value estimate','Owner value MOE','Rent raw missing code','Rent MOE raw missing code','Value raw missing code','Value MOE raw missing code','County component vintage','County FIPS components','County names','County geometry caveats'];
+  const body=records.map(r=>[r.geoid,r.name,r.legalName,r.status==='A'?'Active':'Inactive',sourceBoundaryDate,r.lat,r.lon,r.housing?housingRelease:undefined,r.housing?.[3],r.housing?.[4],r.housing?.[5],r.housing?.[6],r.housing?.[7],r.housing?.[8],r.housing?.[9],r.housing?.[10],r.counties.length?countyVintage:undefined,r.counties.map(c=>'48'+c.code).join(';'),r.counties.map(c=>c.name).join(';'),r.countyCaveats.map(c=>c.text+(c.source?' '+c.source:'')).join('; ')].map(cell).join(','));
   return [header.map(cell).join(','),...body].join('\r\n')+'\r\n';
 }

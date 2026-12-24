@@ -2,6 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {buildMunicipalities,filterMunicipalities,toggleMunicipality,municipalityCsv,certifiedGuideByGeoid} from '../../src/data/statewide-municipality-model.ts';
+import { TEXAS_COUNTIES } from '../../src/data/texas-places.ts';
 const roster=JSON.parse(readFileSync('src/data/statewide-municipalities.bas27.json','utf8'));
 const counties=[{code:'085',name:'Collin County',slug:'collin'},{code:'121',name:'Denton County',slug:'denton'}];
 const fakeHousing={year:2024,release:'2020–2024 ACS 5-Year Estimates',rows:[['1600000US4827684','incorporated','Frisco city, Texas',2300,100,500000,null,'','','','-333333333'],['1600000US4845744','incorporated','McKinney city, Texas',1800,50,400000,10000,'','','',''],['1600000US4870070','cdp','Not the city',100,10,1000,20,'','','','']]};
@@ -42,7 +43,26 @@ test('compare selection limit, distinct IDs, data export and suppression',()=>{
   selected=toggleMunicipality(selected,'4861592',ids);assert.equal(selected.length,3);
   assert.equal(toggleMunicipality(selected,'9999999',ids).length,3);
   let csv=municipalityCsv([r.find(x=>x.geoid==='4827684'),r.find(x=>x.geoid==='4870070')],roster.sourceBoundaryDate,fakeHousing.release,parts.sourceVintage);
-  assert.ok(csv.includes('48085;48121'));assert.ok(csv.includes("'-333333333"));
+  assert.ok(csv.includes('48085;48121'));assert.ok(csv.includes('"-333333333"'));
   assert.equal(csv.split('\r\n').filter(Boolean).length,3);
   assert.ok(csv.includes('4870070'));assert.ok(!csv.includes('Not the city'));
+});
+
+test('integrated original source assets reconcile all legal places without assuming date equivalence',()=>{
+ const housing=JSON.parse(readFileSync('src/data/texas-investor-market.snapshot.json','utf8'));
+ const geometry=JSON.parse(readFileSync('src/data/statewide-municipality-county-geometry.json','utf8'));
+ assert.equal(housing.year,2024);assert.equal(geometry.rows.length,1230);
+ const r=buildMunicipalities(roster.rows,TEXAS_COUNTIES,{housing,countyParts:geometry},new Set(['plano']));
+ assert.equal(r.length,1230);assert.equal(r.filter(x=>x.housing).length,1228);
+ assert.deepEqual(r.filter(x=>!x.housing).map(x=>x.geoid).sort(),['4808800','4870070']);
+ assert.equal(r.filter(x=>x.housing?.[3]!=null).length,1050);assert.equal(r.filter(x=>x.housing?.[4]!=null).length,1041);
+ assert.equal(r.filter(x=>x.housing?.[5]!=null).length,1187);assert.equal(r.filter(x=>x.housing?.[6]!=null).length,1180);
+ assert.equal(r.filter(x=>x.housing?.slice(3,7).every(n=>n!=null)).length,1025);
+ assert.equal(r.filter(x=>x.counties.length>0).length,1230);
+ assert.equal(r.reduce((n,x)=>n+x.counties.length,0),1417);assert.equal(r.filter(x=>x.counties.length>1).length,152);
+ assert.equal(r.find(x=>x.geoid==='4829000').countyCaveats.length,1);
+ assert.equal(r.find(x=>x.geoid==='4873316').countyCaveats.length,1);
+ assert.deepEqual(r.find(x=>x.geoid==='4829000').counties.map(c=>c.code).sort(),['085','113']);
+ const reno=r.filter(x=>x.name==='Reno');assert.equal(reno.length,2);assert.notEqual(reno[0].housing[0],reno[1].housing[0]);
+ assert.equal(r.find(x=>x.geoid==='4870070').counties[0].name,'Cameron County');
 });

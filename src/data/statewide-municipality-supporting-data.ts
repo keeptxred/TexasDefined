@@ -1,6 +1,10 @@
-import type { SupportingData } from './statewide-municipality-model';
+import housing from './texas-investor-market.snapshot.json';
+import geometry from './statewide-municipality-county-geometry.json';
+import type { SupportingData, HousingSnapshot, CountyParts } from './statewide-municipality-model';
 
-// Integration boundary: root combines the independently verified ACS snapshot
-// and same-GEOID county component asset before public acceptance. Do not invent
-// estimates or county mappings while those protected candidates are pending.
-export const statewideMunicipalitySupportingData: SupportingData = {};
+// Independent Census source layers retain their own vintage, original source
+// evidence, exact GEOID and missing codes. No name-only data join or substitution.
+export const statewideMunicipalitySupportingData: SupportingData = {
+  housing: housing as unknown as HousingSnapshot,
+  countyParts: geometry as unknown as CountyParts,
+};

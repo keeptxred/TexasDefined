@@ -42,6 +42,8 @@ try{
   if(process.env.REQUIRE_STATEWIDE_DATA==='1'){
    assert.match(await root.innerText(),/1,228 legal places have a same-GEOID/);
    assert.match(await cards.first().innerText(),/Not available/);
+   assert.match(await cards.first().innerText(),/Cameron County/);
+   await query.fill('4829000');assert.match(await cards.first().innerText(),/Rockwall/);assert.match(await cards.first().innerText(),/Collin County/);
    assert.equal(await root.getByLabel('County component').isDisabled(),false);
    await query.fill('4827684');assert.match(await cards.first().innerText(),/Collin County/);
    await root.getByLabel('County component').selectOption('121');assert.equal(await cards.count(),1);
