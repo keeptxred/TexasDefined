@@ -103,9 +103,9 @@ def main():
     if not args.verify_current:
         candidate=year+1
         if not release_is_published(candidate):
-            print(f'ACS five-year {candidate} not yet published; keep verified {year} snapshot.')
-            return
-        year=candidate
+            print(f'ACS five-year {candidate} not yet published; recheck original {year} data for revisions.')
+        else:
+            year=candidate
     paths=source_paths(year)
     with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:
         blobs=dict(pool.map(lambda k:(k,fetch(paths[k],160_000_000)),paths))
@@ -114,6 +114,9 @@ def main():
         if snapshot!=prior: raise ValueError('Current published files differ from pinned snapshot; review exact differences')
         print('Verified',len(snapshot['rows']),'geographies and all three original file digests.')
     else:
+        if snapshot==prior:
+            print('Official source feed and complete snapshot unchanged.',len(snapshot['rows']),'geographies.')
+            return
         OUTPUT.write_text(serialize(snapshot))
         print('Prepared',len(snapshot['rows']),'same-vintage geographies for protected data refresh PR')
 if __name__=='__main__': main()

@@ -49,7 +49,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
-      - name: Build next official five-year snapshot if released
+      - name: Build next official five-year snapshot if released; otherwise reconcile current source revision
         run: python scripts/data/refresh-texas-investor-market.py
       - run: node --experimental-strip-types --test scripts/data/texas-investor-market.test.mjs
       - name: Open protected source-data update only when changed
@@ -59,5 +59,5 @@ jobs:
           branch: automation/texas-investor-market-census-refresh
           commit-message: 'Refresh Texas investor market ACS five-year dataset'
           title: 'Refresh Texas investor market ACS five-year dataset'
-          body: 'Update from the newly published official Census Summary File geography and B25064/B25077 tables. Strict same-vintage full GEO_ID join and null-preservation validated; no paid service. Normal protected review and production verification required.'
+          body: 'Update from newly published or revised official Census Summary File geography and B25064/B25077 tables. Strict same-vintage full GEO_ID join and null-preservation validated; no paid service. Normal protected review and production verification required.'
           add-paths: src/data/texas-investor-market.snapshot.json
