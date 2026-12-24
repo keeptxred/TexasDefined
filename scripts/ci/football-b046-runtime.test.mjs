@@ -49,3 +49,27 @@ test('official TAPPS Football placement is Schertz Division V Non-Aligned, not P
  const server=fs.readFileSync('src/data/high-school-football/football-program-profile.server.ts','utf8');
  assert.match(server,/b046Private \? getBatch046FootballEditorial\(legacy.featured.slug\)/);
 });
+
+import { stripTypeScriptTypes } from 'node:module';
+import { getFootballProgramEditorial as getPrior } from '../../src/data/high-school-football/program-editorial.ts';
+test('Shamrock B046 retains original season and resolves all four independently reviewed finals',async()=>{
+ const prior=getPrior('shamrock'), selected=get('shamrock');
+ assert.equal(prior.season.games.length,9);assert.deepEqual(selected.season,prior.season);
+ for(const k of ['coach','campus','venue','theme'])assert.deepEqual(selected[k],prior[k]);
+ assert.equal(selected.overview.length,5);assert.equal(selected.seo.title,'Shamrock Fighting Irish Football: Schedule & UIL Guide');
+ const ledger=JSON.parse(fs.readFileSync('src/data/high-school-football/football-manually-verified-finals-2026.snapshot.json','utf8'));
+ const source=fs.readFileSync('src/data/high-school-football/football-manually-verified-final-overlay.ts','utf8')
+  .replace("import snapshot from './football-manually-verified-finals-2026.snapshot.json';",'const snapshot='+JSON.stringify(ledger)+';')
+  .replace("import type { FootballProgramEditorial } from './program-editorial';",'');
+ const {applyManuallyVerifiedFootballFinals}=await import('data:text/javascript;base64,'+Buffer.from(stripTypeScriptTypes(source)).toString('base64'));
+ const actual=applyManuallyVerifiedFootballFinals(selected,'shamrock');
+ assert.equal(actual.season.games.length,9);
+ const expected={'Wellington':'L 6–56','Clarendon':'L 32–58','Quanah':'L 36–54','Wheeler':'L 6–52'};
+ for(const [opponent,result] of Object.entries(expected))assert.equal(actual.season.games.find(g=>g.opponent===opponent)?.result,result);
+ for(const g of prior.season.games.filter(g=>g.result))assert.equal(actual.season.games.find(x=>x.opponent===g.opponent)?.result,g.result);
+ assert.equal(actual.season.record,'1–8 in 9 individually verified listed finals (partial season snapshot; 0–4 among listed district finals)');assert.ok(actual.season.recordLabel.includes('NOT full-season standings'));
+ assert.throws(()=>applyManuallyVerifiedFootballFinals({...selected,season:undefined},'shamrock'),/missing an authored 2026 season/);
+ const conflicted=structuredClone(selected);conflicted.season.games.find(x=>x.opponent==='Wheeler').result='W 52–6';
+ assert.throws(()=>applyManuallyVerifiedFootballFinals(conflicted,'shamrock'),/conflicts with previously published final/);
+ for(const row of BATCH046_RUNTIME.filter(row=>row.slug!=='shamrock'))assert.equal(get(row.slug).season,undefined);
+});
