@@ -15,7 +15,7 @@ const reviewed = Object.freeze({
     homepage: "https://adventuretex.com/",
     witness: "https://wildlifedepartment.com/fishing/fishing-guides",
     sourceKind: "oklahoma-licensed-guide-list",
-    identity: Object.freeze(["Adventure Texoma", "(903)744-6169", "Lake Texoma"]),
+    identity: Object.freeze(["Adventure Texoma", "(903)744-6169", "Texoma"]),
   }),
   "reel-um-n-sam-rayburn-guide": Object.freeze({
     homepage: "https://www.rayburncountry.com/",
@@ -63,12 +63,19 @@ export function isSameOperatorOrigin(requestUrl, responseUrl) {
   }
 }
 
-/** An official licensing entry must be one exact table row, never words from
- * multiple unrelated business records on an aggregated public roster. */
+/** An official licensing entry must be one exact table row with its three
+ * identity cells aligned in column order; unrelated rows or extra text are not proof. */
 export function officialFishingGuideSingleRowMatches(html, evidence) {
-  if (typeof html !== "string" || !Array.isArray(evidence) || evidence.length < 3) return false;
+  if (typeof html !== "string" || !Array.isArray(evidence) || evidence.length !== 3
+      || evidence.some(text => typeof text !== "string" || !text.trim())) return false;
   const simplify = (s) => s.replace(/<[^>]+>/g, " ").replace(/&(?:nbsp|amp);/gi, " ")
     .normalize("NFKD").toLowerCase().replace(/[^a-z0-9]/g, "");
-  const rows = html.match(/<tr\b[^>]*>[\s\S]*?<\/tr>/gi) ?? [];
-  return rows.filter(row => evidence.every(text => simplify(row).includes(simplify(text)))).length === 1;
+  const expected = evidence.map(simplify);
+  if (expected.some(text => !text)) return false;
+  const visible = html.replace(/<!--[\s\S]*?-->|<(script|style|template)\b[^>]*>[\s\S]*?<\/\1>/gi, "");
+  const rows = visible.match(/<tr\b[^>]*>[\s\S]*?<\/tr>/gi) ?? [];
+  return rows.filter(row => {
+    const cells = [...row.matchAll(/<td\b[^>]*>([\s\S]*?)<\/td>/gi)].map(match => simplify(match[1]));
+    return cells.length === expected.length && expected.every((text, index) => cells[index] === text);
+  }).length === 1;
 }
