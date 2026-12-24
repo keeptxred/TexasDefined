@@ -20,6 +20,13 @@ if (!santaRecord.includes('November 13, 2026–January 3, 2027') ||
   issues.push("Santa's Wonderland date/entrance details must remain first-party grounded");
 }
 
+const santaTitle = santaRecord.match(/seoTitle: "([^"]+)"/)?.[1];
+if (santaTitle !== "Santa's Wonderland 2026–27: Tickets & Hours" ||
+    (santaTitle + " | Texas Defined").length > 68 || /[:,&]$/.test(santaTitle) ||
+    !santaRecord.includes('name: "Santa\'s Wonderland Christmas Experience 2026–27"')) {
+  issues.push("Santa's Wonderland must preserve the full visitor-facing name and complete concise search title");
+}
+
 const zooStart = authority.indexOf('slug: "houston-zoo-lights"');
 const zooEnd = authority.indexOf('slug: "moody-gardens-ice-land"', zooStart);
 const zoo = authority.slice(zooStart, zooEnd);

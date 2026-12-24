@@ -203,6 +203,7 @@ const records: ChristmasAuthorityRecord[] = [
   {
     slug: "santas-wonderland-college-station",
     name: "Santa's Wonderland Christmas Experience 2026–27",
+    seoTitle: "Santa's Wonderland 2026–27: Tickets & Hours",
     city: "College Station",
     countySlug: "brazos",
     countyName: "Brazos County",
