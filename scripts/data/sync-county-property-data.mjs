@@ -1,5 +1,6 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import { canonicalCountySlugs, parseOfficialCountyMap, renderCountyMap, MAP_PATH } from './county-appraisal-directory.mjs';
 import { parseExistingCountySnapshot, preserveSourcedCountyLinks, isAmbiguousCountyWithdrawal, applyQuarantinedCountyRefresh } from './county-property-snapshot-codec.mjs';
 import { normalizeVerifiedCountyOfficeUrl, retryPublicOfficeGetAfterHeadStatus } from './county-office-link-normalization.mjs';
 
@@ -19,6 +20,7 @@ const countyCatalog = await fs.readFile('src/data/texas-places.ts', 'utf8');
 const namesLiteral = /const COUNTY_NAMES\s*=\s*`([^`]*)`/.exec(countyCatalog)?.[1];
 if (!namesLiteral) throw new Error('Cannot read canonical county names for office crosswalk');
 const canonicalSlugs = new Set(namesLiteral.split('|').map(slugify));
+const officialCountyMap = parseOfficialCountyMap(directoryHtml, canonicalCountySlugs(countyCatalog));
 const directorySlugs = new Set(counties.map((county) => county.slug));
 const unmatched = [...canonicalSlugs].filter((slug) => !directorySlugs.has(slug));
 const unexpected = [...directorySlugs].filter((slug) => !canonicalSlugs.has(slug));
@@ -143,6 +145,7 @@ if (curatedSlugs.size && Object.keys(nextCurated).length < Math.floor(curatedSlu
   throw new Error('Refusing to withdraw too many curated county contacts');
 await fs.writeFile(OUTPUT, renderSnapshot(nextCurated));
 await fs.writeFile(SUPPLEMENT_OUTPUT, renderSupplement(nextExtra));
+await fs.writeFile(MAP_PATH, renderCountyMap(officialCountyMap));
 const refreshed = results.filter((item) => item.enrichment).length;
 const withdrawn = results.filter((item) => item.fetched && !item.enrichment).length;
 console.log(`County property snapshot now contains ${nextCount} verified counties; refreshed ${refreshed}; withheld or withdrew ${withdrawn} because required office data was missing or stale.`);

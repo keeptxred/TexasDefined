@@ -23,10 +23,12 @@ const migrationPriorityCountySlugs = ['polk', 'mason'];
 
 export const Route = createFileRoute('/learn/appraisal-districts')({
   loader: async () => {
-    const [{ COUNTY_PROPERTY_RECORDS }, { TEXAS_COUNTIES }] = await Promise.all([
+    const [{ COUNTY_PROPERTY_RECORDS }, { TEXAS_COUNTIES }, { default: directory }] = await Promise.all([
       import('@/data/property/county-property-data'),
       import('@/data/texas-places'),
+      import('@/data/property/county-appraisal-directory.generated.json'),
     ]);
+    const officialCountyDirectoryBySlug: Record<string, string> = directory;
     const verifiedPropertyCounties = COUNTY_PROPERTY_RECORDS.filter(isCountyPropertyIndexReady);
     const verifiedPropertySlugs = new Set(verifiedPropertyCounties.map((county) => county.slug));
     const priorityCounties = priorityCountySlugs
@@ -36,7 +38,7 @@ export const Route = createFileRoute('/learn/appraisal-districts')({
       .map((slug) => TEXAS_COUNTIES.find((county) => county.slug === slug))
       .filter((county) => county !== undefined && verifiedPropertySlugs.has(county.slug));
 
-    return { verifiedPropertyCounties, verifiedPropertySlugList: [...verifiedPropertySlugs], priorityCounties, migrationPriorityCounties, TEXAS_COUNTIES };
+    return { verifiedPropertyCounties, verifiedPropertySlugList: [...verifiedPropertySlugs], priorityCounties, migrationPriorityCounties, TEXAS_COUNTIES, officialCountyDirectoryBySlug };
   },
   head: ({ loaderData }) => {
     const { verifiedPropertyCounties } = loaderData;
@@ -83,7 +85,7 @@ export const Route = createFileRoute('/learn/appraisal-districts')({
 });
 
 function AppraisalDistrictPage() {
-  const { verifiedPropertySlugList, priorityCounties, migrationPriorityCounties, TEXAS_COUNTIES } = Route.useLoaderData();
+  const { verifiedPropertySlugList, priorityCounties, migrationPriorityCounties, TEXAS_COUNTIES, officialCountyDirectoryBySlug } = Route.useLoaderData();
   const verifiedPropertySlugs = new Set(verifiedPropertySlugList);
 
   return <>
@@ -124,15 +126,15 @@ function AppraisalDistrictPage() {
       <section aria-labelledby="appraisal-county-directory" className="mt-12 border-t-2 border-foreground pt-8">
         <p className="eyebrow text-primary">All 254 counties</p>
         <h2 id="appraisal-county-directory" className="mt-2 font-display text-4xl">Find your county appraisal district</h2>
-        <p className="mt-4 max-w-3xl text-sm leading-7 text-muted-foreground">Choose a county to start with the right local office. Counties with complete property-tax research link directly to the local appraisal and tax guide; other counties link to the main county reference with the verified local resources currently available.</p>
+        <p className="mt-4 max-w-3xl text-sm leading-7 text-muted-foreground">Every county has a direct Texas Comptroller contact-directory link for its appraisal district and tax office. Follow the local district’s website from that source to find a property record. A contact-directory link is not a property-value database, current sale listing or independent verification of the downstream website. The Texas Defined county guide remains available beside the official link.</p>
         <ul className="mt-6 grid gap-x-6 sm:grid-cols-2 lg:grid-cols-4">
-          {TEXAS_COUNTIES.map((county) => <li key={county.slug} className="border-b border-border py-3">{verifiedPropertySlugs.has(county.slug) ? <Link to="/property-tax/county/$county" params={{ county: county.slug }} className="font-semibold hover:text-primary"><span className="text-primary">{county.name}</span> <span className="text-xs font-normal text-muted-foreground">appraisal & tax guide</span> →</Link> : <Link to="/county/$slug" params={{ slug: county.slug }} className="font-semibold hover:text-primary">{county.name} <span className="text-xs font-normal text-muted-foreground">county reference</span> →</Link>}</li>)}
+          {TEXAS_COUNTIES.map((county) => <li key={county.slug} className="border-b border-border py-3">{verifiedPropertySlugs.has(county.slug) ? <Link to="/property-tax/county/$county" params={{ county: county.slug }} className="font-semibold hover:text-primary"><span className="text-primary">{county.name}</span> <span className="text-xs font-normal text-muted-foreground">appraisal & tax guide</span> →</Link> : <Link to="/county/$slug" params={{ slug: county.slug }} className="font-semibold hover:text-primary">{county.name} <span className="text-xs font-normal text-muted-foreground">county reference</span> →</Link>}<a href={officialCountyDirectoryBySlug[county.slug]} className="mt-2 block text-sm font-semibold text-primary underline underline-offset-4" aria-label={`Official ${county.name} appraisal-district contact directory (Texas Comptroller)`}>Official appraisal-district contacts →</a></li>)}
         </ul>
       </section>
       <CitationTrustPanel
         className="mt-10"
         sources={[{ name: 'Texas Comptroller county appraisal-district directory', url: officialDirectoryUrl }]}
-        methodology="Texas Defined uses the Comptroller’s statewide directory as the authoritative starting point. Counties link directly to a local property-tax guide once the appraisal-district and tax-office sources are checked; otherwise this directory links to the main county reference until that local research is complete."
+        methodology="Texas Defined matched each of the 254 county links listed by the Texas Comptroller to the existing county identity catalog, including the state directory’s Dimmitt/Dimmit spelling. The map links to county-specific official contact information, not property-level data. Local research and search-indexing gates remain separate."
         lastVerified="August 3, 2026"
         title="Sources for this appraisal-district directory"
       />
