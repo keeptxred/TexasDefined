@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';import test from 'node:test';import {readFileSync} from 'node:fs';
-import {assignBatch045,batch045PreAssignmentView,batch045LiveEvidenceScope,B045_ROWS,B045_HELD_SLUGS} from './football-b045-intake.mjs';
+import {assignBatch045,batch045PreAssignmentView,batch045LiveEvidenceScope,batch045PendingView,B045_ROWS,B045_HELD_SLUGS} from './football-b045-intake.mjs';
 import {certifiedBatch044} from './football-b044-intake.mjs';
 import {validateLedger,selectSourceCohort} from '../data/check-football-authority-official-sources.mjs';
-const raw=JSON.parse(readFileSync('docs/football-authority/REGISTRY.json','utf8')),prior=batch045PreAssignmentView(raw);
+const raw=batch045PendingView(JSON.parse(readFileSync('docs/football-authority/REGISTRY.json','utf8'))),prior=batch045PreAssignmentView(raw);
 test('exact B045 pending reverses to certified B044, all holds and prior rows unchanged',()=>{
  assert.ok(certifiedBatch044(prior));assert.deepEqual(assignBatch045(prior),raw);assert.ok(batch045LiveEvidenceScope(raw));assert.deepEqual(raw.counts,prior.counts);assert.deepEqual(raw.completedBatches,prior.completedBatches);
  assert.deepEqual(raw.schoolRecords.filter(r=>r.batch===45).map(r=>[r.id,r.slug,r.url]),B045_ROWS);
