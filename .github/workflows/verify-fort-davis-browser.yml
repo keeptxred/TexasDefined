@@ -14,7 +14,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: football-authority-fort-davis-browser-production
+  group: ${{ github.event_name == 'pull_request' && github.event.pull_request.number && format('football-authority-fort-davis-browser-production-pr-{0}', github.event.pull_request.number) || 'football-authority-fort-davis-browser-production' }}
   cancel-in-progress: false
 
 jobs:
