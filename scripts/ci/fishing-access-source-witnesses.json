@@ -219,5 +219,28 @@
         "Small craft only"
       ]
     }
+  },
+  "ray-roberts-lake": {
+    "Buck Creek Park": {
+      "name": "Buck Creek",
+      "requires": [
+        "west side of US 377, approximately one mile south of Tioga",
+        "634.7 ft."
+      ]
+    },
+    "Isle du Bois State Park Unit": {
+      "name": "State Park, Isle du Bois Unit",
+      "requires": [
+        "639.75 ft.",
+        "Lighted fishing pier also available"
+      ]
+    },
+    "Johnson Branch State Park Unit": {
+      "name": "State Park, Johnson Branch Unit",
+      "requires": [
+        "636.2 ft.",
+        "(940) 637-2294"
+      ]
+    }
   }
 }

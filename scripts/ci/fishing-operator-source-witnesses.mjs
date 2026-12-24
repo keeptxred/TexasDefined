@@ -15,7 +15,7 @@ const reviewed = Object.freeze({
     homepage: "https://adventuretex.com/",
     witness: "https://wildlifedepartment.com/fishing/fishing-guides",
     sourceKind: "oklahoma-licensed-guide-list",
-    identity: Object.freeze(["Adventure Texoma", "(903)744-6169", "Lake Texoma"]),
+    identity: Object.freeze(["Adventure Texoma", "(903)744-6169", "Texoma"]),
   }),
   "reel-um-n-sam-rayburn-guide": Object.freeze({
     homepage: "https://www.rayburncountry.com/",

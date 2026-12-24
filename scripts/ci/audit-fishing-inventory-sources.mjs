@@ -103,7 +103,7 @@ for (const [slug, sites] of Object.entries(officialWitnesses)) {
   }
 }
 const cohort = new Date().getUTCDay() === 4 ? 1 : 0;
-// On witness changes, PR checks cover all 15 independently researched
+// On witness changes, PR checks cover all independently researched
 // exception groups. Scheduled Mon/Thu scans still cover every existing group.
 const batch = process.env.GITHUB_EVENT_NAME === "pull_request"
   ? network.filter((lake) => Boolean(officialWitnesses[lake.slug]))
