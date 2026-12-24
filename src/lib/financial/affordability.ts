@@ -1,6 +1,12 @@
 import { clamp, nonNegative, type ValidationIssue } from './validation.ts';
 import { calculateMonthlyPrincipalInterest } from './mortgage.ts';
 
+// Public scenario terms are explicit choices, not lender eligibility promises.
+export const AFFORDABILITY_LOAN_TERMS = [15, 20, 30] as const;
+export function normalizeAffordabilityTermYears(value: unknown): number {
+  return typeof value === 'number' && AFFORDABILITY_LOAN_TERMS.some((term) => term === value) ? value : 30;
+}
+
 export interface AffordabilityInputs {
   annualIncome: number;
   monthlyDebt: number;
