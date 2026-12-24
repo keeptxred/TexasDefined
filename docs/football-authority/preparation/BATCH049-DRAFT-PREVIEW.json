@@ -1,0 +1,78 @@
+{
+  "status": "DRAFT_PREVIEW_ONLY",
+  "baseline": "7f4a2f7484c8c1e10a871ba39b2e79caa888f420",
+  "registryBlob": "8eb8e44625673345c1555b9d2d398c8ac7182831",
+  "registryCounts": {
+    "VERIFIED": 1099,
+    "NOT_REVIEWED": 193
+  },
+  "conditional": [
+    "tioga"
+  ],
+  "holds": [
+    "texas-wind-waco",
+    "trinity-leadership-cedar-hill"
+  ],
+  "existingHolds": [
+    "mesquite-ptaa",
+    "pathway-academy",
+    "pawnee-runge",
+    "priddy",
+    "san-antonio-legacy",
+    "san-perlita"
+  ],
+  "sharedIntegration": {
+    "src/data/high-school-football/football-program-profile.server.ts": {
+      "preimage": "685c890721f83e4434d17854bffdaa9564e33539",
+      "replacements": [
+        [
+          "import { getBatch045FootballEditorial } from './program-editorial-b045';",
+          "import { getBatch049FootballEditorial } from './program-editorial-b049';\nimport { getBatch045FootballEditorial } from './program-editorial-b045';"
+        ],
+        [
+          "?? getBatch045FootballEditorial(canonicalSlug)",
+          "?? getBatch049FootballEditorial(canonicalSlug) ?? getBatch045FootballEditorial(canonicalSlug)"
+        ]
+      ]
+    },
+    "src/routes/texas-high-school-football-teams_.$slug.lazy.tsx": {
+      "preimage": "f7c04df639232ceb071a5e3882eed6dfe4240973",
+      "replacements": [
+        [
+          "import { BATCH045_COUNTY_EDGES } from '@/data/high-school-football/batch045-county-edges';",
+          "import { BATCH049_COUNTY_EDGES } from '@/data/high-school-football/batch049-county-edges';\nimport { BATCH045_COUNTY_EDGES } from '@/data/high-school-football/batch045-county-edges';"
+        ],
+        [
+          "...Object.fromEntries(BATCH045_COUNTY_EDGES.map(({ slug, county }) => [slug, county])),",
+          "...Object.fromEntries(BATCH049_COUNTY_EDGES.map(({ slug, county }) => [slug, county])), ...Object.fromEntries(BATCH045_COUNTY_EDGES.map(({ slug, county }) => [slug, county])),"
+        ],
+        [
+          "batch044PrivateBexar ? 'Bexar County' : schoolName",
+          "(batch044PrivateBexar || (!program && slug === 'tmi-episcopal' && researchedCountyLink === 'bexar')) ? 'Bexar County' : schoolName"
+        ]
+      ]
+    },
+    "src/routes/$kind.$slug.lazy.tsx": {
+      "preimage": "96bc0ceb9fb9c91727b5e356253b9d698468d938",
+      "replacements": [
+        [
+          "import { BATCH045_COUNTY_EDGES } from '@/data/high-school-football/batch045-county-edges';",
+          "import { BATCH049_COUNTY_EDGES } from '@/data/high-school-football/batch049-county-edges';\nimport { BATCH045_COUNTY_EDGES } from '@/data/high-school-football/batch045-county-edges';"
+        ],
+        [
+          "...BATCH045_COUNTY_EDGES.filter((edge) => edge.county === entity.slug).map(({ name, slug, context }) => ({ name, slug, context })),",
+          "...BATCH049_COUNTY_EDGES.filter((edge) => edge.county === entity.slug).map(({ name, slug, context }) => ({ name, slug, context })), ...BATCH045_COUNTY_EDGES.filter((edge) => edge.county === entity.slug).map(({ name, slug, context }) => ({ name, slug, context })),"
+        ]
+      ]
+    },
+    "src/data/high-school-football/school-identities.ts": {
+      "preimage": "26b7f43354b2ced2a3837b6d94ace48935300ee8",
+      "replacements": [
+        [
+          "  // Batch045 ordinary source-backed identities; two held rows excluded.",
+          "  // Draft Batch049 ordinary campus candidate identities; preserve Pleasant Grove and both holds.\n  {\"slug\":\"texarkana-liberty-eylau\",\"mascot\":\"Leopards\",\"sourceUrl\":\"https://www.leisd.net/football\",\"sourceLabel\":\"Official school or district mascot evidence\",\"verifiedAt\":\"2026-12-17\"},\n  {\"slug\":\"texarkana-texas\",\"mascot\":\"Tigers\",\"sourceUrl\":\"https://www.txkisd.net/athletics\",\"sourceLabel\":\"Official school or district mascot evidence\",\"verifiedAt\":\"2026-12-17\"},\n  {\"slug\":\"texas-city\",\"mascot\":\"Stingarees\",\"sourceUrl\":\"https://www.tcisd.org/live_feeds/13827451\",\"sourceLabel\":\"Official school or district mascot evidence\",\"verifiedAt\":\"2026-12-24\"},\n  {\"slug\":\"thorndale\",\"mascot\":\"Bulldogs\",\"sourceUrl\":\"https://www.thorndale.txed.net/116623?articleID=74011\",\"sourceLabel\":\"Official school or district mascot evidence\",\"verifiedAt\":\"2026-12-17\"},\n  {\"slug\":\"thrall\",\"mascot\":\"Tigers\",\"sourceUrl\":\"https://www.thrallisd.org/page/athletic-tickets/\",\"sourceLabel\":\"Official school or district mascot evidence\",\"verifiedAt\":\"2026-12-17\"},\n  {\"slug\":\"three-rivers\",\"mascot\":\"Bulldogs\",\"sourceUrl\":\"https://www.vancoevents.com/us/eventlist/trisd\",\"sourceLabel\":\"Official school or district mascot evidence\",\"verifiedAt\":\"2026-12-17\"},\n  {\"slug\":\"three-way-school\",\"mascot\":\"Braves\",\"sourceUrl\":\"https://www.twisd.us/index.php?articleID=85713739&pageID=smartSiteFeed&psqFeed=true\",\"sourceLabel\":\"Official school or district mascot evidence\",\"verifiedAt\":\"2026-12-17\"},\n  {\"slug\":\"throckmorton\",\"mascot\":\"Greyhounds\",\"sourceUrl\":\"https://www.throck.org/\",\"sourceLabel\":\"Official school or district mascot evidence\",\"verifiedAt\":\"2026-12-17\"},\n  {\"slug\":\"timpson\",\"mascot\":\"Bears\",\"sourceUrl\":\"https://www.timpsonisd.com/\",\"sourceLabel\":\"Official school or district mascot evidence\",\"verifiedAt\":\"2026-12-17\"},\n  {\"slug\":\"tioga\",\"mascot\":\"Bulldogs\",\"sourceUrl\":\"https://www.tiogaisd.net/vnews/display.v/SEC/Schools/Departments%7CAthletics%3E%3EFootball\",\"sourceLabel\":\"Official school or district mascot evidence\",\"verifiedAt\":\"2026-12-17\"},\n  {\"slug\":\"tmi-episcopal\",\"mascot\":\"Panthers\",\"sourceUrl\":\"https://www.tmi-sa.org/athletics\",\"sourceLabel\":\"Official school or district mascot evidence\",\"verifiedAt\":\"2026-12-17\"},\n  {\"slug\":\"tolar\",\"mascot\":\"Rattlers\",\"sourceUrl\":\"https://www.uiltexas.org/football/state-team-mp-archive/tolar-2023-2024-football\",\"sourceLabel\":\"Official school or district mascot evidence\",\"verifiedAt\":\"2026-12-17\"},\n  {\"slug\":\"tom-bean\",\"mascot\":\"Tomcats\",\"sourceUrl\":\"https://tbhs.tbisd.org/\",\"sourceLabel\":\"Official school or district mascot evidence\",\"verifiedAt\":\"2026-12-17\"},\n  {\"slug\":\"tomball\",\"mascot\":\"Cougars\",\"sourceUrl\":\"https://ths.tomballisd.net/our-school\",\"sourceLabel\":\"Official school or district mascot evidence\",\"verifiedAt\":\"2026-12-17\"},\n  {\"slug\":\"tomball-memorial\",\"mascot\":\"Wildcats\",\"sourceUrl\":\"https://tmhs.tomballisd.net/\",\"sourceLabel\":\"Official school or district mascot evidence\",\"verifiedAt\":\"2026-12-17\"},\n  {\"slug\":\"trent\",\"mascot\":\"Gorillas\",\"sourceUrl\":\"https://www.trentisd.org/live-feed/\",\"sourceLabel\":\"Official school or district mascot evidence\",\"verifiedAt\":\"2026-12-17\"},\n  {\"slug\":\"trenton\",\"mascot\":\"Tigers\",\"sourceUrl\":\"https://www.trentonisd.org/page/athletics\",\"sourceLabel\":\"Official school or district mascot evidence\",\"verifiedAt\":\"2026-12-17\"},\n  {\"slug\":\"trinidad\",\"mascot\":\"Trojans\",\"sourceUrl\":\"https://www.trinidadisd.com/\",\"sourceLabel\":\"Official school or district mascot evidence\",\"verifiedAt\":\"2026-12-17\"},\n  {\"slug\":\"trinity\",\"mascot\":\"Tigers\",\"sourceUrl\":\"https://www.trinityisd.net/about\",\"sourceLabel\":\"Official school or district mascot evidence\",\"verifiedAt\":\"2026-12-17\"},\n  {\"slug\":\"troup\",\"mascot\":\"Tigers\",\"sourceUrl\":\"https://high.troupisd.org/apps/news/article/2096895\",\"sourceLabel\":\"Official school or district mascot evidence\",\"verifiedAt\":\"2026-12-17\"},\n  {\"slug\":\"troy\",\"mascot\":\"Trojans\",\"sourceUrl\":\"https://ths.troyisd.org/37175_2\",\"sourceLabel\":\"Official school or district mascot evidence\",\"verifiedAt\":\"2026-12-17\"},\n  {\"slug\":\"tulia\",\"mascot\":\"Hornets\",\"sourceUrl\":\"https://www.tuliaisd.net/page/athletics/\",\"sourceLabel\":\"Official school or district mascot evidence\",\"verifiedAt\":\"2026-12-17\"},\n  // Batch045 ordinary source-backed identities; two held rows excluded."
+        ]
+      ]
+    }
+  }
+}
