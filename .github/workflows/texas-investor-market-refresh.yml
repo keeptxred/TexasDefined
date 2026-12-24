@@ -1,0 +1,63 @@
+name: Texas investor market source refresh
+on:
+  schedule:
+    - cron: '31 11 16 * *'
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'src/data/texas-investor-market.snapshot.json'
+      - 'src/lib/financial/texas-investor-market.ts'
+      - 'src/routes/texas-investor-market-finder*.tsx'
+      - 'scripts/data/refresh-texas-investor-market.py'
+      - 'scripts/data/texas-investor-market.test.mjs'
+      - '.github/workflows/texas-investor-market-refresh.yml'
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: node --experimental-strip-types --test scripts/data/texas-investor-market.test.mjs
+      - run: python scripts/data/refresh-texas-investor-market.py --verify-current
+        if: github.event_name == 'pull_request'
+  refresh:
+    if: github.event_name != 'pull_request' && github.ref_name == 'main'
+    needs: check
+    permissions:
+      contents: write
+      pull-requests: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    concurrency:
+      group: texas-investor-market-refresh
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Build next official five-year snapshot if released
+        run: python scripts/data/refresh-texas-investor-market.py
+      - run: node --experimental-strip-types --test scripts/data/texas-investor-market.test.mjs
+      - name: Open protected source-data update only when changed
+        uses: peter-evans/create-pull-request@v7
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          branch: automation/texas-investor-market-census-refresh
+          commit-message: 'Refresh Texas investor market ACS five-year dataset'
+          title: 'Refresh Texas investor market ACS five-year dataset'
+          body: 'Update from the newly published official Census Summary File geography and B25064/B25077 tables. Strict same-vintage full GEO_ID join and null-preservation validated; no paid service. Normal protected review and production verification required.'
+          add-paths: src/data/texas-investor-market.snapshot.json
