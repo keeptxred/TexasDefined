@@ -13,12 +13,16 @@ const server=await createServer({configFile:false,plugins:[react(),tailwindcss()
 await server.listen();
 const browser=await chromium.launch({executablePath:process.env.CHROME_BIN,headless:true,args:['--no-sandbox']});
 const results=[];
+const ssrFixture=await server.ssrLoadModule('/scripts/ci/fixtures/statewide-municipality-ssr.fixture.tsx');
+const initialMarkup=await ssrFixture.renderInitialDirectory();
+const nojs=await browser.newPage({javaScriptEnabled:false,viewport:{width:320,height:900}});
+try{await nojs.setContent(initialMarkup);const root=nojs.locator('[data-statewide-municipality-explorer][data-hydrated="false"]');await root.waitFor();assert.match(await root.getByRole('status').innerText(),/1,230 matching/);assert.equal(await root.locator('[data-municipality-geoid]').count(),24);const controls=root.locator('input,select,button');assert.ok(await controls.count()>24);for(const control of await controls.all())assert.equal(await control.isDisabled(),true);assert.ok(await root.getByRole('link',{name:'Census Current/BAS27 Texas incorporated places'}).count());console.log('PASS no-JS server-rendered initial data and disabled interactive controls');}finally{await nojs.close();}
 try{
  for(const width of [320,390,1366]){
   const context=await browser.newContext({viewport:{width,height:900},acceptDownloads:true});
   const page=await context.newPage();const errors=[];page.on('pageerror',e=>errors.push(String(e)));
   await page.goto('http://127.0.0.1:4178/scripts/ci/fixtures/statewide-municipality-browser.html');
-  const root=page.locator('[data-statewide-municipality-explorer]');await root.waitFor();
+  const root=page.locator('[data-statewide-municipality-explorer][data-hydrated="true"]');await root.waitFor();
   const query=root.locator('#municipality-query');
   const cards=root.locator('[data-municipality-geoid]');
   assert.match(await root.getByRole('status').innerText(),/1,230 matching/);
