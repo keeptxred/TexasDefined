@@ -17,6 +17,7 @@ const check=async(p,path)=>{
  assert.equal(await p.locator('link[rel=canonical]').getAttribute('href'),'https://texasdefined.com'+path,path);
  assert.ok((await p.title()).trim().length>=15,path);
  assert.ok((await p.locator('meta[name=description]').getAttribute('content')).length>=50,path);
+ if(path==='/texas-investor-market-finder')assert.equal(await p.locator('meta[name=description]').getAttribute('content'),"Compare Texas ACS rent and home-value medians with margins of error, FHFA price history and HUD benchmarks. Test your own investment scenario.");
  assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),path+' horizontal overflow');
 };
 try{
