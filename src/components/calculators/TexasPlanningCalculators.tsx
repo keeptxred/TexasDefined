@@ -19,6 +19,7 @@ import { calculateMortgage } from '@/lib/financial/mortgage';
 import { calculateCostOfLiving, calculateFederalPaycheck2026, calculateHomeInsurance, calculateMovingBudget, calculateUtilities } from '@/lib/financial/planning';
 import { issueMap } from '@/lib/financial/validation';
 import { estimateRentVsBuy } from '@/lib/rent-vs-buy';
+import { RentVsBuyTrajectory } from '@/components/calculators/RentVsBuyTrajectory';
 
 const money = formatMoney;
 
@@ -113,13 +114,14 @@ const RENT_BUY_DEFAULTS: RentBuyState = { rent: 2200, rentGrowth: 3, rentersInsu
 export function RentVsBuyCalculator() {
   const [state, setState] = useState(() => readCalculatorStateFromUrl(RENT_BUY_DEFAULTS));
   const set = <K extends keyof RentBuyState>(key: K, value: RentBuyState[K]) => setState((current) => ({ ...current, [key]: value }));
-  const result = useMemo(() => estimateRentVsBuy({ monthlyRent: state.rent, annualRentGrowthRate: state.rentGrowth, monthlyRentersInsurance: state.rentersInsurance, homePrice: state.price, downPayment: state.down, mortgageRate: state.mortgageRate, loanTermYears: state.loanYears, propertyTaxRate: state.propertyTaxRate, annualHomeInsurance: state.homeInsurance, annualMaintenanceRate: state.maintenanceRate, monthlyHoa: state.hoa, buyerClosingCostRate: state.buyerClosingRate, sellerClosingCostRate: state.sellerClosingRate, comparisonYears: state.years, annualAppreciationRate: state.appreciation }), [state]);
+  const input = useMemo(() => ({ monthlyRent: state.rent, annualRentGrowthRate: state.rentGrowth, monthlyRentersInsurance: state.rentersInsurance, homePrice: state.price, downPayment: state.down, mortgageRate: state.mortgageRate, loanTermYears: state.loanYears, propertyTaxRate: state.propertyTaxRate, annualHomeInsurance: state.homeInsurance, annualMaintenanceRate: state.maintenanceRate, monthlyHoa: state.hoa, buyerClosingCostRate: state.buyerClosingRate, sellerClosingCostRate: state.sellerClosingRate, comparisonYears: state.years, annualAppreciationRate: state.appreciation }), [state]);
+  const result = useMemo(() => estimateRentVsBuy(input), [input]);
   const differenceLabel = result.difference > 0 ? `${money(Math.abs(result.difference))} lower for buying` : result.difference < 0 ? `${money(Math.abs(result.difference))} lower for renting` : 'About even';
   const comparison = [{ label: 'Renting cost', value: result.renterCost }, { label: 'Buying net cost', value: result.ownerNetCost }];
   return <>
     <Workspace storageKey="texasdefined:rent-vs-buy:v2" state={state} onRestore={setState} defaults={RENT_BUY_DEFAULTS} note="This scenario amortizes the mortgage month by month and includes rent growth, renters insurance, property taxes, homeowners insurance, maintenance, HOA dues, buyer closing costs and selling costs.">
       <CurrencyInput label="Monthly rent" value={state.rent} onChange={(v) => set('rent', v)} step={50}/>
-      <PercentageInput label="Annual rent growth" value={state.rentGrowth} onChange={(v) => set('rentGrowth', v)} step={0.1} max={100}/>
+      <PercentageInput label="Annual rent growth" value={state.rentGrowth} onChange={(v) => set('rentGrowth', v)} step={0.1} min={-99.9} max={100}/>
       <CurrencyInput label="Renters insurance" value={state.rentersInsurance} onChange={(v) => set('rentersInsurance', v)} step={5}/>
       <CurrencyInput label="Home price" value={state.price} onChange={(v) => set('price', v)} step={1000}/>
       <CurrencyInput label="Down payment" value={state.down} onChange={(v) => set('down', v)} step={1000} max={state.price}/>
@@ -132,11 +134,12 @@ export function RentVsBuyCalculator() {
       <PercentageInput label="Buyer closing costs" value={state.buyerClosingRate} onChange={(v) => set('buyerClosingRate', v)} step={0.1} max={100}/>
       <PercentageInput label="Selling costs" value={state.sellerClosingRate} onChange={(v) => set('sellerClosingRate', v)} step={0.1} max={100}/>
       <NumberInput label="Comparison period" value={state.years} onChange={(v) => set('years', v)} min={1} max={50} suffix="years"/>
-      <PercentageInput label="Annual appreciation" value={state.appreciation} onChange={(v) => set('appreciation', v)} step={0.1} max={100}/>
+      <PercentageInput label="Annual appreciation" value={state.appreciation} onChange={(v) => set('appreciation', v)} step={0.1} min={-99.9} max={100}/>
     </Workspace>
     <Results values={[['Starting mortgage P&I', money(result.monthlyPrincipalInterest) + '/mo'], ['Rent paid', money(result.renterCost)], ['Owner cash outflow', money(result.ownerCashOutflow)], ['Remaining loan', money(result.remainingLoanBalance)], ['Net sale equity', money(result.endingSaleEquity)], ['Owner net cost', money(result.ownerNetCost)], ['Estimated difference', differenceLabel]]}/>
     <div className="mt-10"><BreakdownChart items={comparison}/></div>
-    <MethodologyPanel><p>The mortgage payment comes from the same shared mortgage engine used by TexasDefined mortgage calculators. The model then amortizes the loan month by month while applying the entered rent growth, appreciation, taxes, insurance, maintenance, HOA and transaction-cost assumptions.</p><p>It does not model tax deductions, investment returns on unused cash or every transaction-specific fee.</p></MethodologyPanel>
+    <RentVsBuyTrajectory input={input}/>
+    <MethodologyPanel><p>The mortgage payment comes from the same shared mortgage engine used by TexasDefined mortgage calculators. The model then amortizes the loan month by month while applying the entered rent growth, appreciation, taxes, insurance, maintenance, HOA and transaction-cost assumptions.</p><p>The default net-cost comparison excludes investment returns, tax deductions and transaction-specific fees not entered. The separate optional savings sensitivity uses an explicitly entered rate and equal-budget monthly contribution assumptions.</p></MethodologyPanel>
   </>;
 }
 
