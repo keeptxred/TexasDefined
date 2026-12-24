@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { createLazyFileRoute, Link } from '@tanstack/react-router';
 import { Container } from '@/components/layout/Container';
 import { TEXAS_COUNTY_SLUGS } from '@/data/texas-county-slugs';
@@ -18,6 +18,9 @@ function CountyLinks({names}:{names:string[]}) {
 }
 function reported(n:number|null, uncertain=false){return <>{fmtRate(n)}{uncertain&&n!=null?<span className="block text-xs text-muted-foreground">Verify locally</span>:null}</>;}
 function Page(){
+  // SSR still renders source rows and links; client-only controls must not accept input before their handlers mount.
+  const [hydrated,setHydrated]=useState(false);
+  useEffect(()=>setHydrated(true),[]);
   const [year,setYear]=useState(mostRecent.year);
   const [query,setQuery]=useState('');
   const initialCounty=Route.useSearch().county;
@@ -48,7 +51,7 @@ function Page(){
   }
   function switchYear(v:number){setYear(v);setCounty('');resetPage();}
   function header(key:SortKey,label:string){
-    return <th key={key} scope="col" aria-sort={sort===key?(ascending?'ascending':'descending'):'none'} className="p-3 text-left whitespace-nowrap" style={{verticalAlign:"bottom"}}><button className="font-semibold underline underline-offset-2" type="button" onClick={()=>{setAscending(sort===key?!ascending:true);setSort(key);resetPage();}}>{label}{sort===key?(ascending?' ↑':' ↓'):''}</button></th>;
+    return <th key={key} scope="col" aria-sort={sort===key?(ascending?'ascending':'descending'):'none'} className="p-3 text-left whitespace-nowrap" style={{verticalAlign:"bottom"}}><button className="font-semibold underline underline-offset-2" type="button" disabled={!hydrated} onClick={()=>{setAscending(sort===key?!ascending:true);setSort(key);resetPage();}}>{label}{sort===key?(ascending?' ↑':' ↓'):''}</button></th>;
   }
   const panel='rounded-xl border border-border bg-card p-4 md:p-6';
   return <Container className="py-8 space-y-8">
@@ -58,38 +61,38 @@ function Page(){
       <p>Texas Comptroller workbooks list <strong>{mostRecent.summaryCount.toLocaleString()} municipal taxing-unit IDs</strong> for {mostRecent.year}. Some jurisdictions occur in several counties; these are taxing-unit records, not a census of every incorporated place. Rates are dollars per $100 of taxable value. School, county and special-district levies are separate.</p>
       <p className="text-sm">Primary data: <a className="underline text-primary" href={rateSource}>Texas Comptroller annual Tax Rates and Levies</a>. The newest statewide file displayed is tax year {mostRecent.year}, not a claim about the latest city council adoption.</p>
     </header>
-    <section className={panel} aria-labelledby="find-rates"><h2 id="find-rates" className="text-2xl font-bold">Find and compare a city rate</h2>
+    <section className={panel} data-city-tax-hydrated={hydrated?"true":"false"} aria-labelledby="find-rates"><h2 id="find-rates" className="text-2xl font-bold">Find and compare a city rate</h2>
       <div className="grid gap-4 mt-4 md:grid-cols-3">
-        <label className="grid gap-1 font-medium">Search city, county or official ID<input type="search" className="rounded-md border border-border bg-background p-3 min-w-0" placeholder="Houston, Dallas, 101-…" value={query} onChange={e=>{setQuery(e.target.value);resetPage();}} /></label>
-        <label className="grid gap-1 font-medium">County<select className="rounded-md border border-border bg-background p-3 min-w-0" value={county} onChange={e=>{setCounty(e.target.value);resetPage();}}><option value="">All counties</option>{countyOptions.map(c=><option key={c}>{c}</option>)}</select></label>
-        <label className="grid gap-1 font-medium">Tax year<select className="rounded-md border border-border bg-background p-3" value={year} onChange={e=>switchYear(Number(e.target.value))}>{[...snapshots].reverse().map(s=><option key={s.year} value={s.year}>{s.year}</option>)}</select></label>
+        <label className="grid gap-1 font-medium">Search city, county or official ID<input type="search" className="rounded-md border border-border bg-background p-3 min-w-0" placeholder="Houston, Dallas, 101-…" disabled={!hydrated} aria-describedby="city-tax-search-status" value={query} onChange={e=>{setQuery(e.target.value);resetPage();}} /></label>
+        <label className="grid gap-1 font-medium">County<select className="rounded-md border border-border bg-background p-3 min-w-0" disabled={!hydrated} value={county} onChange={e=>{setCounty(e.target.value);resetPage();}}><option value="">All counties</option>{countyOptions.map(c=><option key={c}>{c}</option>)}</select></label>
+        <label className="grid gap-1 font-medium">Tax year<select className="rounded-md border border-border bg-background p-3" disabled={!hydrated} value={year} onChange={e=>switchYear(Number(e.target.value))}>{[...snapshots].reverse().map(s=><option key={s.year} value={s.year}>{s.year}</option>)}</select></label>
       </div>
-      <div className="mt-4 flex flex-wrap items-center gap-4"><label className="flex items-center gap-2"><input type="checkbox" checked={verified} onChange={e=>{setVerified(e.target.checked);resetPage();}}/> Comparable adopted rates only</label>
-        <button className="rounded-md border px-3 py-2" type="button" onClick={()=>{setQuery('');setCounty('');setVerified(false);setSort('name');setAscending(true);resetPage();}}>Reset filters</button>
+      <div className="mt-4 flex flex-wrap items-center gap-4"><label className="flex items-center gap-2"><input type="checkbox" disabled={!hydrated} checked={verified} onChange={e=>{setVerified(e.target.checked);resetPage();}}/> Comparable adopted rates only</label>
+        <button className="rounded-md border px-3 py-2" type="button" disabled={!hydrated} onClick={()=>{setQuery('');setCounty('');setVerified(false);setSort('name');setAscending(true);resetPage();}}>Reset filters</button>
       </div>
       <div className="mt-5 grid grid-cols-2 md:grid-cols-3 gap-3"><div className="rounded-md bg-muted p-3"><strong className="block text-xl">{snapshot.summaryCount.toLocaleString()}</strong><span>Official IDs ({year})</span></div><div className="rounded-md bg-muted p-3"><strong className="block text-xl">{snapshot.detailCount.toLocaleString()}</strong><span>County/CAD Detail rows</span></div><div className="rounded-md bg-muted p-3"><strong className="block text-xl">{comparable.toLocaleString()}</strong><span>Comparable adopted totals</span></div></div>
-      <div className="mt-5 flex flex-wrap gap-3"><button type="button" onClick={()=>exportRows(snapshot.rows,'all')} className="rounded-md bg-primary text-primary-foreground px-4 py-3 font-semibold">Download all {year} CSV</button><button type="button" onClick={()=>exportRows(filtered,'filtered')} disabled={!filtered.length} className="rounded-md border border-border px-4 py-3 disabled:opacity-50">Download filtered CSV ({filtered.length})</button></div>
+      <div className="mt-5 flex flex-wrap gap-3"><button type="button" disabled={!hydrated} onClick={()=>exportRows(snapshot.rows,'all')} className="rounded-md bg-primary text-primary-foreground px-4 py-3 font-semibold">Download all {year} CSV</button><button type="button" onClick={()=>exportRows(filtered,'filtered')} disabled={!hydrated||!filtered.length} className="rounded-md border border-border px-4 py-3 disabled:opacity-50">Download filtered CSV ({filtered.length})</button></div>
       <p className="mt-3 text-sm">CSV includes workbook URL, SHA-256, version dates, official ID, all reported rates and verification flags. Filters do not change the official data.</p>
-      <p className="mt-4 text-sm" role="status" aria-live="polite">{filtered.length.toLocaleString()} matching records. {filtered.length?('Showing '+((actualPage-1)*perPage+1)+'–'+Math.min(actualPage*perPage,filtered.length)+'.'):''} Select a column heading to sort; choose up to four cities to compare.</p>
+      <p className="mt-4 text-sm" id="city-tax-search-status" role="status" aria-live="polite">{!hydrated?"Interactive filters loading; official records are shown below. ":""}{filtered.length.toLocaleString()} matching records. {filtered.length?('Showing '+((actualPage-1)*perPage+1)+'–'+Math.min(actualPage*perPage,filtered.length)+'.'):''} Select a column heading to sort; choose up to four cities to compare.</p>
       <p id="table-help" className="text-xs text-muted-foreground mb-2">On a narrow screen, swipe or focus and horizontally scroll this table. Rates per $100; flagged raw values are not necessarily safe estimates.</p>
       <div role="region" aria-label="Scrollable municipal tax rates" tabIndex={0} aria-describedby="table-help" className="w-full overflow-x-auto rounded-md border border-border focus-visible:outline focus-visible:outline-2">
       <table className="w-full text-sm border-collapse"><caption className="sr-only">{year} official municipal taxing-unit rates and county memberships</caption><thead className="bg-muted"><tr><th scope="col" className="p-3">Compare</th>{columns.map(([k,l])=>header(k,l))}<th scope="col" className="p-3 text-left" style={{minWidth:"12rem"}}>Source notes</th></tr></thead>
       <tbody>{visible.map(row=>{const p=safeRate(priorMap.get(row[0]));const suspect=safeRate(row)==null;return <tr key={row[0]} className="border-t border-border align-top">
-        <td className="p-3"><input type="checkbox" aria-label={'Compare '+row[1]+' '+row[0]} checked={selected.includes(row[0])} disabled={selected.length>=4&&!selected.includes(row[0])} onChange={()=>choose(row)}/></td>
+        <td className="p-3"><input type="checkbox" aria-label={'Compare '+row[1]+' '+row[0]} checked={selected.includes(row[0])} disabled={!hydrated||(selected.length>=4&&!selected.includes(row[0]))} onChange={()=>choose(row)}/></td>
         <th scope="row" className="p-3 text-left" style={{minWidth:"10rem"}}><span className="block font-semibold">{row[1]}</span><span className="text-xs font-normal">{row[0]}</span>{latestMap.has(row[0])?<a className="block text-xs font-normal text-primary underline" href={'/property-tax/taxing-unit/'+latestMap.get(row[0])![9]}>Taxing-unit guide</a>:null}</th>
         <td className="p-3" style={{minWidth:"10rem"}}><CountyLinks names={row[2]}/></td>
         <td className="p-3 tabular-nums">{reported(row[3],suspect)}</td><td className="p-3 tabular-nums">{p==null?'—':fmtRate(p)}</td><td className="p-3 tabular-nums">{fmtDelta(delta(safeRate(row),p))}</td>
         <td className="p-3 tabular-nums">{reported(row[4],row[4]===0||suspect)}</td><td className="p-3 tabular-nums">{fmtDelta(nnrDelta(row))}</td><td className="p-3 tabular-nums">{reported(row[5],row[5]===0||suspect)}</td><td className="p-3 tabular-nums">{reported(row[6],suspect||row[8].includes('components-differ'))}</td><td className="p-3 tabular-nums">{reported(row[7],suspect||row[8].includes('components-differ'))}</td>
         <td className="p-3">{row[8].length?row[8].map(f=><div key={f}>{flagLabel(f)}</div>):'No detected rate inconsistency'}<a className="text-primary underline block text-xs" href={snapshot.sourceUrl}>Official {year} workbook</a></td>
       </tr>})}{!visible.length?<tr><td colSpan={12} className="p-6 text-center">No matching taxing units. Clear a filter or search by official ID.</td></tr>:null}</tbody></table></div>
-      <div className="mt-4 flex flex-wrap items-center gap-3"><button type="button" className="border rounded px-3 py-2 disabled:opacity-50" disabled={actualPage===1} onClick={()=>setPage(actualPage-1)}>Previous</button><span>Page {actualPage} of {maxPage}</span><button type="button" className="border rounded px-3 py-2 disabled:opacity-50" disabled={actualPage>=maxPage} onClick={()=>setPage(actualPage+1)}>Next</button></div>
+      <div className="mt-4 flex flex-wrap items-center gap-3"><button type="button" className="border rounded px-3 py-2 disabled:opacity-50" disabled={!hydrated||actualPage===1} onClick={()=>setPage(actualPage-1)}>Previous</button><span>Page {actualPage} of {maxPage}</span><button type="button" className="border rounded px-3 py-2 disabled:opacity-50" disabled={!hydrated||actualPage>=maxPage} onClick={()=>setPage(actualPage+1)}>Next</button></div>
     </section>
     <section className={panel} aria-labelledby="compare-city"><h2 id="compare-city" className="text-2xl font-bold">Compare selected cities at the same taxable value</h2><p className="mt-2">Select up to four taxing units above. Enter the taxable value after city-specific exemptions, not the purchase price. Estimates are municipal-only.</p>
-      <label className="block mt-4 font-semibold">Taxable property value ($)<input type="number" min="0" max="1000000000000" step="1" inputMode="decimal" className="block w-full max-w-sm rounded-md border border-border p-3 mt-1 bg-background" value={taxableInput} onChange={e=>setTaxableInput(e.target.value)}/></label>
+      <label className="block mt-4 font-semibold">Taxable property value ($)<input type="number" min="0" max="1000000000000" step="1" inputMode="decimal" className="block w-full max-w-sm rounded-md border border-border p-3 mt-1 bg-background" disabled={!hydrated} value={taxableInput} onChange={e=>setTaxableInput(e.target.value)}/></label>
       {!validValue?<p role="alert" className="mt-2">Enter a taxable value between $0 and $1 trillion.</p>:null}
-      {selected.length>0?<button type="button" className="mt-3 underline text-primary" onClick={()=>setSelected([])}>Clear comparison</button>:null}
+      {selected.length>0?<button type="button" disabled={!hydrated} className="mt-3 underline text-primary" onClick={()=>setSelected([])}>Clear comparison</button>:null}
       <div className="mt-4 grid gap-4 md:grid-cols-2">{chosen.map(row=>{const historical=snapshots.map(s=>({year:s.year,row:s.rows.find(r=>r[0]===row[0])})); const max=Math.max(.000001,...historical.map(v=>safeRate(v.row)??0));const priorValue=priorMap.get(row[0]);const annual=validValue?estimate(row,taxable):null;return <article key={row[0]} className="rounded-lg border p-4">
-        <div className="flex justify-between gap-2"><h3 className="font-bold text-xl">{row[1]}</h3><button type="button" className="text-primary underline" onClick={()=>choose(row)}>Remove</button></div>
+        <div className="flex justify-between gap-2"><h3 className="font-bold text-xl">{row[1]}</h3><button type="button" disabled={!hydrated} className="text-primary underline" onClick={()=>choose(row)}>Remove</button></div>
         <p><CountyLinks names={row[2]}/></p><p className="mt-3 text-2xl font-bold">{money(annual)} <span className="text-sm font-normal">annual city estimate</span></p>
         <p>Monthly: {money(annual==null?null:annual/12)} · Rate: {safeRate(row)==null?'Verify locally':fmtRate(safeRate(row))}</p>
         <p>Same-value annual change vs {year-1}: {signedMoney(validValue&&priorValue&&annual!=null&&estimate(priorValue,taxable)!=null?annual-estimate(priorValue,taxable)!:null)}</p>

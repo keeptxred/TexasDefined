@@ -255,10 +255,12 @@ export function useCalculatorPersistence<T extends CalculatorState>({
   storageKey,
   state,
   onRestore,
+  restoreMissingDefaults,
 }: {
   storageKey: string;
   state: T;
   onRestore: (state: T) => void;
+  restoreMissingDefaults?: Partial<T>;
 }) {
   const [status, setStatus] = useState('');
 
@@ -279,7 +281,8 @@ export function useCalculatorPersistence<T extends CalculatorState>({
         return;
       }
       const parsed = JSON.parse(raw) as Record<string, unknown>;
-      const restored = { ...state } as CalculatorState;
+      // Optional caller-specific migration for fields absent from older saved scenarios.
+      const restored = { ...state, ...restoreMissingDefaults } as CalculatorState;
       Object.entries(state).forEach(([key, currentValue]) => {
         const savedValue = parsed[key];
         if (typeof currentValue === 'number' && typeof savedValue === 'number' && Number.isFinite(savedValue)) restored[key] = savedValue;
@@ -291,7 +294,7 @@ export function useCalculatorPersistence<T extends CalculatorState>({
     } catch {
       setStatus('Saved inputs could not be restored.');
     }
-  }, [onRestore, state, storageKey]);
+  }, [onRestore, restoreMissingDefaults, state, storageKey]);
 
   const share = useCallback(async () => {
     if (typeof window === 'undefined') return;

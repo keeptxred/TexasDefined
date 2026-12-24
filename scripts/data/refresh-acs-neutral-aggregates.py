@@ -6,7 +6,10 @@ base='https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based
 spec={'B01003':2,'B19013':2,'B25003':6,'B08303':2,'B08013':2}
 def load(t):
  u=base+t.lower()+'.dat'
- with urllib.request.urlopen(u,timeout=100) as r: data=r.read()
+ with urllib.request.urlopen(u,timeout=150) as r:
+  assert r.geturl()==u
+  data=r.read(160_000_001)
+  assert 0<len(data)<=160_000_000
  lines=data.decode('utf-8-sig').splitlines()
  expect=['GEO_ID']+[f'{t}_{x}{i:03d}' for i in range(1,spec[t]//2+1) for x in ('E','M')]
  assert lines[0].split('|')[:len(expect)]==expect
@@ -16,7 +19,9 @@ def load(t):
   k=cells[0]
   if re.fullmatch(r'(?:0500000US48\d{3}|1600000US48\d{5})',k):
    assert k not in out
-   out[k]=[int(v) if v else None for v in cells[1:len(expect)]]
+   vals=[int(v) if v else None for v in cells[1:len(expect)]]
+   assert len(vals)==spec[t] and all(v is None or v>=0 or v in {-999999999,-888888888,-666666666,-555555555,-333333333,-222222222} for v in vals)
+   out[k]=vals
  meta=dict(url=u,bytes=len(data),sha256=hashlib.sha256(data).hexdigest(),rows=len(out),missing=sum(v is None or v<0 for row in out.values() for v in row),sentinels=sorted({v for row in out.values() for v in row if v is not None and v<0}),fields=expect[1:])
  return t,out,meta
 with concurrent.futures.ThreadPoolExecutor(max_workers=5) as e: parts=list(e.map(load,spec))

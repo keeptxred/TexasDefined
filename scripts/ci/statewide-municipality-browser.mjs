@@ -60,6 +60,15 @@ try{
   assert.equal(new Set(all.trimEnd().split(/\r?\n/).slice(1).map(l=>l.slice(1,8))).size,1230);
   const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth);assert.equal(overflow,false);
   assert.deepEqual(errors,[]);await page.screenshot({path:out+'/'+width+'.png'});results.push({width,results:1230,selectedDistinct:4,csvRows:1230,overflow,errors});
+  // Verify exact href and real TanStack client navigation to each fixture target.
+  const linkedTargets=[['Find property tax by address','/find-my-property-tax'],['Compare official city property tax rates','/texas-city-property-tax-rates'],['Explore statewide rental market indicators','/texas-investor-market-finder']];
+  for(const [label,destination] of linkedTargets){
+    const link=root.getByRole('link',{name:label,exact:true});assert.equal(await link.getAttribute('href'),destination);
+    await link.click();
+    const target=page.locator('[data-fixture-navigation-target="'+destination+'"]');await target.waitFor();
+    await target.getByRole('link',{name:'Return to directory'}).click();await root.waitFor();
+  }
+  assert.deepEqual(errors,[]);results.at(-1).linkTargets=linkedTargets.map(([,target])=>target);
   await context.close();
  }
 }finally{await browser.close();await server.close();writeFileSync(out+'/result.json',JSON.stringify(results,null,2));}

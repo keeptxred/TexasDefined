@@ -1,0 +1,31 @@
+export const SELLER_PLANNING_REVIEW = '2026-12-24';
+export const SELLER_SOURCES = [
+  {name:'TREC resale contract form 20-19 (effective July 1, 2026)',url:'https://www.trec.texas.gov/forms/one-four-family-residential-contract-resale',note:'Paragraphs 6, 12 and 13: who pays title, negotiated brokerage, seller expenses, prorations and later reconciliation.'},
+  {name:'TREC form 20-19, official PDF',url:'https://www.trec.texas.gov/sites/default/files/pdf-forms/20-19_4.pdf',note:'Read your signed version and applicable addenda; page 7 identifies through-closing-date proration and separate brokerage contributions.'},
+  {name:'CFPB — mortgage payoff amount',url:'https://www.consumerfinance.gov/ask-cfpb/what-is-a-payoff-amount-and-is-it-the-same-as-my-current-balance-en-205/',note:'A payoff quote can differ from the principal balance and include interest through the payoff date.'},
+  {name:'Texas Department of Insurance — basic premium rates',url:'https://www.tdi.texas.gov/title/titlerates2026.html',note:'March 1, 2026 rate schedule. Use a seller-specific title quote rather than treating the basic premium as all fees.'},
+  {name:'TDI title insurance FAQs',url:'https://www.tdi.texas.gov/title/titlefaqs.html',note:'The parties can negotiate who pays the owner policy; verify applicable charges and endorsements in the settlement quote.'},
+  {name:'IRS Publication 523',url:'https://www.irs.gov/publications/p523',note:'Sale proceeds and taxable gain are different; gain depends on amount realized, basis and any applicable exclusions.'},
+] as const;
+export const RENOVATION_SOURCES = [
+  {name:'IRS — selling your home, Publication 523',url:'https://www.irs.gov/publications/p523',note:'Relevant capital improvements and selling costs can affect basis or amount realized; this calculator does not calculate tax.'},
+  {name:'CFPB — mortgage payoff amount',url:'https://www.consumerfinance.gov/ask-cfpb/what-is-a-payoff-amount-and-is-it-the-same-as-my-current-balance-en-205/',note:'Debt payoff is a separate settlement amount; use the seller calculator for total cash rather than confusing sale-price lift with cash proceeds.'},
+  {name:'TREC — residential resale contract',url:'https://www.trec.texas.gov/forms/one-four-family-residential-contract-resale',note:'Contract expenses and brokerage amounts can vary; incremental selling costs in this tool are your assumptions.'},
+] as const;
+export const SELLER_FAQS = [
+  {question:'What is seller net proceeds?',answer:'The estimated sale price less seller settlement expenses and mortgage or other lien payoff, adjusted for current-year tax prorations. The cash at closing also excludes any sale proceeds received earlier, such as a credited option fee.'},
+  {question:'Should I use the loan balance or mortgage payoff?',answer:'Use a lender payoff statement for the planned settlement date. A principal balance may omit interest, release charges or other amounts required to satisfy the loan.'},
+  {question:'Is there a standard Texas real estate commission?',answer:'No fixed rate is assumed. Enter the negotiated total seller-paid brokerage compensation, including any agreed contribution toward buyer brokerage, only once. Other concessions are separate.'},
+  {question:'Who pays title insurance in Texas?',answer:'The contract specifies the payer. Use the seller portion of a current title quote, including applicable policy fees and endorsements; enter zero if the buyer pays it all. Do not also enter those amounts under settlement costs.'},
+  {question:'How is property tax prorated in this calculator?',answer:'For the TREC 20-19 through-closing-date assumption, the seller share equals annual tax times calendar days from January 1 through closing divided by the year length. Subtract current-year taxes already paid directly by the seller. A negative adjustment is a modeled credit; the closing agent reconciles actual contract terms and later tax-bill changes.'},
+  {question:'Can the seller need cash to close?',answer:'Yes. If liens and expenses exceed available proceeds, the estimate displays the signed shortfall instead of clipping the result to zero. Confirm any lender approval or funding requirement before accepting an offer.'},
+  {question:'Is the net amount my taxable gain?',answer:'No. Mortgage payoff affects cash proceeds but does not itself determine gain. Tax basis, selling expenses, exclusions and other circumstances are different calculations; consult IRS Publication 523 and a tax professional.'},
+] as const;
+export const RENOVATION_FAQS = [
+  {question:'What is renovation ROI?',answer:'This tool compares an assumed resale price increase with the project budget and incremental selling costs; net return percent equals net financial impact divided by modeled project spend. It does not predict the resale increase.'},
+  {question:'What does cost recoupment mean?',answer:'Gross cost recoupment divides the user-entered price lift by project, contingency and carrying costs before incremental selling fees. A 100 percent gross recoupment does not necessarily mean you break even after fees.'},
+  {question:'What happens if the improvement adds no resale value?',answer:'With no price lift, the project and incremental selling costs lower the modeled financial result. A negative resale lift can make it worse. No project cost means a percentage return is undefined, not infinite.'},
+  {question:'How do I estimate a resale increase?',answer:'Enter several editable assumptions based on comparable sales, scope, condition and professional advice. Do not treat renovation invoices, asking prices or generalized national cost-recovery reports as proof of your home’s value.'},
+  {question:'Can a remodeling project still be worthwhile with negative ROI?',answer:'Yes. Safety, usability, accessibility and personal enjoyment can matter even when resale proceeds do not repay the cost. The calculator measures financial difference only.'},
+  {question:'Can I use this for tax deductions or cost basis?',answer:'No. Some lasting improvements affect adjusted basis, but routine repairs and other categories can differ. Verify IRS guidance and your specific circumstances; the calculator does not determine tax treatment.'},
+] as const;

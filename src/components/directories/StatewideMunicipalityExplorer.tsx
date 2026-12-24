@@ -119,6 +119,7 @@ export function StatewideMunicipalityExplorer(){
         <ul className="mt-4 grid gap-3 text-sm sm:grid-cols-2">
           <li><Link className={linkClass} to="/find-my-property-tax">Find property tax by address</Link> · identify the taxing units, never apply a city rate from a name match.</li>
           <li><Link className={linkClass} to="/texas-city-property-tax-rates">Compare official city property tax rates</Link> · historical taxing-unit records, not a parcel tax bill or a city-name match.</li>
+          <li><Link className={linkClass} to="/texas-investor-market-finder">Explore statewide rental market indicators</Link> · separate county and Census place comparisons and individual property scenarios, not listing data.</li>
           <li><Link className={linkClass} to="/find-my-school-district">Find my school district</Link> · confirm assigned campus with the district.</li>
           <li><Link className={linkClass} to="/find-my-utilities">Find my utilities</Link> · verify service territory.</li>
           <li><Link className={linkClass} to="/texas-homeownership-cost-calculator">Estimate homeownership costs</Link> · enter your actual assumptions.</li>
