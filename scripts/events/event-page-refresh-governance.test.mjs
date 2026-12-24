@@ -580,16 +580,19 @@ test('Armed Forces Bowl December 2026 reader update retains exact edition and op
   assert.match(row, /endDate: "2026-12-23"/);
   assert.match(row, /UTSA Roadrunners and Air Force Falcons/);
   assert.match(row, /11–2 and Air Force at 9–3/);
-  assert.match(row, /Air Force is the home team on the east sideline; UTSA is on the west/);
-  assert.match(row, /gate guidance is 2:30–3 p\.m\., while the stadium FAQ specifies 3 p\.m\.; these are not guaranteed gate-access times/);
+  assert.match(row, /Air Force was listed as the home team on the east sideline and UTSA on the west/);
+  assert.match(row, /gate guidance was 2:30–3 p\.m\., while the stadium FAQ specified 3 p\.m\.; neither guaranteed individual access/);
   const visiblePlanning = row.slice(row.indexOf("planningNotes: ["), row.indexOf("officialUrl:"));
-  assert.match(visiblePlanning, /Kickoff is scheduled for 4:30 p\.m\. Central on December 23, 2026, with ESPN coverage\./);
-  assert.match(row, /dedicated fan-fest timeline lists parking opening at 12:30 p\.m\. Central and the Tailgate Outpost running 1–4 p\.m\. in Lot 6 east of the stadium/);
-  assert.match(row, /relative parking and fan-fest times imply different openings/);
-  assert.match(row, /official game-day parking map and confirm your specific lot and gate time/);
+  assert.match(visiblePlanning, /For the December 23 edition, kickoff was scheduled for 4:30 p\.m\. Central with ESPN coverage\./);
+  assert.match(row, /dedicated fan-fest schedule listed parking at 12:30 p\.m\. Central and the Tailgate Outpost from 1–4 p\.m\. in Lot 6 east of the stadium/);
+  assert.match(row, /general FAQ implied different parking and fan-fest times/);
+  assert.match(row, /Do not treat these past-edition details as next-edition instructions/);
   assert.doesNotMatch(row, /parking opening at noon|Tailgate Outpost at 1:30 p\.m\./i);
-  assert.match(row, /cashless.*clear bags.*does not allow strollers/);
-  assert.match(row, /up to four complimentary tickets.*verify status and availability/);
+  assert.match(row, /cashless.*clear bags.*no strollers/);
+  assert.match(row, /up to four complimentary tickets.*eligible veterans and military members/);
+  assert.match(row, /That kickoff time has passed; consult the official game centers for the result/);
+  assert.match(row, /Next edition|next edition’s date and matchup have not been verified/i);
+  assert.doesNotMatch(row, /Kickoff is scheduled|before leaving|before travel|final score|won the game/i);
   assert.match(row, /sourceCheckedAt: "2026-12-22"/);
   assert.doesNotMatch(row, /plans to announce the teams|participating teams remain unannounced|guaranteed tickets/i);
   const authority = fs.readFileSync(path.join(process.cwd(), 'src/data/major-event-authority.server.ts'), 'utf8');
@@ -597,6 +600,9 @@ test('Armed Forces Bowl December 2026 reader update retains exact edition and op
   assert.ok(sourceStart >= 0);
   const sources = authority.slice(sourceStart, authority.indexOf('\n  ],', sourceStart));
   for (const url of ['/new-and-media/utsa-and-air-force-to-meet-in-24th-annual-lockheed-martin-armed-forces-bowl','/faqs','/amon-g-carter-stadium/faqs','/ticket-options','/tailgate-outpost','/game-day-parking']) assert.ok(sources.includes('https://www.armedforcesbowl.com'+url));
+  assert.ok(sources.includes('https://goutsa.com/boxscore/9183'));
+  assert.ok(sources.includes('https://goairforcefalcons.com/game-center/27496'));
+  assert.match(authority,/profile\.slug === "the-armed-forces-bowl" && profile\.startDate === "2026-12-23"/);
 });
 
 

@@ -295,6 +295,8 @@ const tournamentPlanningSources: Record<string, MajorEventSource[]> = {
     { label: "Official fan and military ticket options", url: "https://www.armedforcesbowl.com/ticket-options" },
     { label: "Official December 23 fan-fest timeline", url: "https://www.armedforcesbowl.com/tailgate-outpost" },
     { label: "Official game-day parking map", url: "https://www.armedforcesbowl.com/game-day-parking" },
+    { label: "UTSA official December 23 game center", url: "https://goutsa.com/boxscore/9183" },
+    { label: "Air Force official December 23 game center", url: "https://goairforcefalcons.com/game-center/27496" },
   ],
   "the-cotton-bowl-classic": [
     { label: "Official 91st Classic Huddle Up Fan Fest", url: "https://cottonbowl.com/sports/2026/10/19/huddle-up-fan-fest" },
@@ -369,13 +371,13 @@ function getVerifiedTournamentAuthorityServer(slug: string): MajorEventAuthority
     category: "eventCategory" in profile ? profile.eventCategory : "category" in profile && profile.category === "rodeo-ranch" ? "rodeo" : "sport",
     startDate: profile.startDate,
     endDate: profile.endDate,
-    dateNote: `Texas Defined checked the current first-party event source on ${profile.sourceCheckedAt}. Reconfirm the official schedule before travel.`,
+    dateNote: profile.slug === "the-armed-forces-bowl" && profile.startDate === "2026-12-23" ? "December 23, 2026 edition: the scheduled 4:30 p.m. Central kickoff has passed. This guide preserves the dated visitor information checked December 22; consult the linked official game centers for the result. Next-edition details are not verified." : `Texas Defined checked the current first-party event source on ${profile.sourceCheckedAt}. Reconfirm the official schedule before travel.`,
     venue,
     officialUrl: profile.officialUrl,
     sourceCheckedAt: profile.sourceCheckedAt,
     whyItMatters: profile.whyItMatters,
     planningSections: profile.planningNotes.map((body, index) => ({
-      title: planningTitles[index] ?? "Plan from the official event source",
+      title: profile.slug === "the-armed-forces-bowl" && profile.startDate === "2026-12-23" ? (["December 23 edition matchup", "December 23 visitor arrangements", "What to verify for the next edition"][index] ?? "December 23 edition source notes") : (planningTitles[index] ?? "Plan from the official event source"),
       body,
     })),
     relatedLinks: [
