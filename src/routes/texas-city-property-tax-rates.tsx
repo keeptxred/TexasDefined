@@ -8,7 +8,7 @@ const pageUrl=absoluteUrl(texasDefinedBrand,canonicalPath);
 export const Route=createFileRoute('/texas-city-property-tax-rates')({
   validateSearch:(search:Record<string,unknown>)=>({county:typeof search.county==='string'&&/^[a-z0-9-]{1,50}$/.test(search.county)?search.county:undefined}),
   head:()=>({
-    meta:buildMeta(texasDefinedBrand,{canonicalPath,title,description}),
+    meta:buildMeta(texasDefinedBrand,{canonicalPath,title:title,description:description}),
     links:[canonicalLink(texasDefinedBrand,canonicalPath)],
     scripts:[jsonLd({'@context':'https://schema.org','@graph':[
       {'@type':'WebApplication','@id':pageUrl+'#tool',name:title,description,url:pageUrl,applicationCategory:'FinanceApplication',operatingSystem:'Any browser',isAccessibleForFree:true},

@@ -48,7 +48,7 @@ function Page(){
   }
   function switchYear(v:number){setYear(v);setCounty('');resetPage();}
   function header(key:SortKey,label:string){
-    return <th key={key} scope="col" aria-sort={sort===key?(ascending?'ascending':'descending'):'none'} className="p-3 text-left align-bottom whitespace-nowrap"><button className="font-semibold underline underline-offset-2" type="button" onClick={()=>{setAscending(sort===key?!ascending:true);setSort(key);resetPage();}}>{label}{sort===key?(ascending?' ↑':' ↓'):''}</button></th>;
+    return <th key={key} scope="col" aria-sort={sort===key?(ascending?'ascending':'descending'):'none'} className="p-3 text-left whitespace-nowrap" style={{verticalAlign:"bottom"}}><button className="font-semibold underline underline-offset-2" type="button" onClick={()=>{setAscending(sort===key?!ascending:true);setSort(key);resetPage();}}>{label}{sort===key?(ascending?' ↑':' ↓'):''}</button></th>;
   }
   const panel='rounded-xl border border-border bg-card p-4 md:p-6';
   return <Container className="py-8 space-y-8">
@@ -73,11 +73,11 @@ function Page(){
       <p className="mt-4 text-sm" role="status" aria-live="polite">{filtered.length.toLocaleString()} matching records. {filtered.length?('Showing '+((actualPage-1)*perPage+1)+'–'+Math.min(actualPage*perPage,filtered.length)+'.'):''} Select a column heading to sort; choose up to four cities to compare.</p>
       <p id="table-help" className="text-xs text-muted-foreground mb-2">On a narrow screen, swipe or focus and horizontally scroll this table. Rates per $100; flagged raw values are not necessarily safe estimates.</p>
       <div role="region" aria-label="Scrollable municipal tax rates" tabIndex={0} aria-describedby="table-help" className="w-full overflow-x-auto rounded-md border border-border focus-visible:outline focus-visible:outline-2">
-      <table className="w-full text-sm border-collapse"><caption className="sr-only">{year} official municipal taxing-unit rates and county memberships</caption><thead className="bg-muted"><tr><th scope="col" className="p-3">Compare</th>{columns.map(([k,l])=>header(k,l))}<th scope="col" className="p-3 text-left min-w-[12rem]">Source notes</th></tr></thead>
+      <table className="w-full text-sm border-collapse"><caption className="sr-only">{year} official municipal taxing-unit rates and county memberships</caption><thead className="bg-muted"><tr><th scope="col" className="p-3">Compare</th>{columns.map(([k,l])=>header(k,l))}<th scope="col" className="p-3 text-left" style={{minWidth:"12rem"}}>Source notes</th></tr></thead>
       <tbody>{visible.map(row=>{const p=safeRate(priorMap.get(row[0]));const suspect=safeRate(row)==null;return <tr key={row[0]} className="border-t border-border align-top">
         <td className="p-3"><input type="checkbox" aria-label={'Compare '+row[1]+' '+row[0]} checked={selected.includes(row[0])} disabled={selected.length>=4&&!selected.includes(row[0])} onChange={()=>choose(row)}/></td>
-        <th scope="row" className="p-3 text-left min-w-[10rem]"><span className="block font-semibold">{row[1]}</span><span className="text-xs font-normal">{row[0]}</span>{latestMap.has(row[0])?<a className="block text-xs font-normal text-primary underline" href={'/property-tax/taxing-unit/'+latestMap.get(row[0])![9]}>Taxing-unit guide</a>:null}</th>
-        <td className="p-3 min-w-[10rem]"><CountyLinks names={row[2]}/></td>
+        <th scope="row" className="p-3 text-left" style={{minWidth:"10rem"}}><span className="block font-semibold">{row[1]}</span><span className="text-xs font-normal">{row[0]}</span>{latestMap.has(row[0])?<a className="block text-xs font-normal text-primary underline" href={'/property-tax/taxing-unit/'+latestMap.get(row[0])![9]}>Taxing-unit guide</a>:null}</th>
+        <td className="p-3" style={{minWidth:"10rem"}}><CountyLinks names={row[2]}/></td>
         <td className="p-3 tabular-nums">{reported(row[3],suspect)}</td><td className="p-3 tabular-nums">{p==null?'—':fmtRate(p)}</td><td className="p-3 tabular-nums">{fmtDelta(delta(safeRate(row),p))}</td>
         <td className="p-3 tabular-nums">{reported(row[4],row[4]===0||suspect)}</td><td className="p-3 tabular-nums">{fmtDelta(nnrDelta(row))}</td><td className="p-3 tabular-nums">{reported(row[5],row[5]===0||suspect)}</td><td className="p-3 tabular-nums">{reported(row[6],suspect||row[8].includes('components-differ'))}</td><td className="p-3 tabular-nums">{reported(row[7],suspect||row[8].includes('components-differ'))}</td>
         <td className="p-3">{row[8].length?row[8].map(f=><div key={f}>{flagLabel(f)}</div>):'No detected rate inconsistency'}<a className="text-primary underline block text-xs" href={snapshot.sourceUrl}>Official {year} workbook</a></td>
