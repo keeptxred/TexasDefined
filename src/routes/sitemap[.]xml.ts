@@ -49,6 +49,9 @@ function primarySitemapCacheRequest(request: Request): Request {
   // do not serve obsolete cached XML after the protected release.
   // This is not a fabricated editorial <lastmod> date.
   cacheUrl.searchParams.set("gsc-tax-5xx-recovery", "two-source-verified-tax-units-v1");
+  // New substantive municipal-rate authority was published 2026-12-24 UTC.
+  // Prevent an old primary sitemap edge object from hiding its canonical URL.
+  cacheUrl.searchParams.set("city-property-tax-authority", "2026-12-24-v1");
   cacheUrl.searchParams.set("texas-flag-20261119", "archive-and-flag-day-authority-v2");
   cacheUrl.searchParams.set("dallas-editorial-lastmod", "2026-11-22");
   // Rusk county source-backed syrup designation, museum and archived event all changed on November 22.
@@ -85,6 +88,7 @@ const AUTHORITY_STATIC_PATHS = [
   "/everything-bigger-in-texas",
 ] as const;
 const STATIC_LASTMOD_BY_PATH: Readonly<Record<string, string>> = {
+  "/texas-city-property-tax-rates": "2026-12-24", // Actual protected publication, not the crawl clock.
   "/texas-brand-origin-stories": BRAND_ORIGINS_LASTMOD,
   "/made-in-texas": MADE_IN_TEXAS_LASTMOD,
   "/texas-chili-con-carne-history": FOOD_BRAND_LASTMOD,

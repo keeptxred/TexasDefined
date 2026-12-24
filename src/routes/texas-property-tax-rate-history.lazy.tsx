@@ -163,6 +163,7 @@ function Page() {
         <div>
           <p className="eyebrow text-primary">Historical tax data</p>
           <h1 className="mt-3 font-display text-5xl sm:text-7xl">Texas property tax rate history explorer</h1>
+        <p className="mt-3"><a href="/texas-city-property-tax-rates" className="text-primary underline">Compare all Texas city tax rates and download the source-linked CSV</a>.</p>
           <p className="mt-6 max-w-3xl text-lg leading-8 text-muted-foreground">
             Search a county, city, school district, MUD or other special district and see how its reported property-tax rate changed across available annual statewide records.
           </p>
