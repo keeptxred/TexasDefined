@@ -1,5 +1,9 @@
 name: Statewide Texas municipality authority coverage
 on:
+  pull_request:
+    paths:
+      - 'scripts/data/audit-statewide-texas-towns*'
+      - '.github/workflows/audit-statewide-texas-towns.yml'
   workflow_dispatch:
   schedule:
     - cron: '17 12 1 * *'
@@ -14,6 +18,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - run: node --test scripts/data/audit-statewide-texas-towns.test.mjs
       - name: Compare Census incorporated places with researched TexasDefined guides
         run: node scripts/data/audit-statewide-texas-towns.mjs --output=statewide-town-gaps.json
       - name: Archive exact official-roster coverage gaps
