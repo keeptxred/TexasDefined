@@ -1,0 +1,40 @@
+{
+  "status": "SOURCE_PREP_ONLY",
+  "records": [
+    {
+      "slug": "sterling-city",
+      "mascot": "Eagles",
+      "identitySource": "https://www.sterlingcitytexas.com/sterling-city-independent-school-district",
+      "watch": "https://www.sterlingcityisd.net/page/football",
+      "held": false
+    },
+    {
+      "slug": "stinnett-west-texas",
+      "mascot": "Comanches",
+      "identitySource": "https://www.pspcisd.net/",
+      "watch": "https://www.pspcisd.net/athletics",
+      "held": false
+    },
+    {
+      "slug": "stockdale",
+      "mascot": "Brahmas",
+      "identitySource": "https://www.stockdaletx.gov/schools",
+      "watch": "https://stockdaleisd.org/apps/pages/index.jsp?uREC_ID=4397814&type=d&pREC_ID=2618691",
+      "held": false
+    },
+    {
+      "slug": "stratford",
+      "mascot": "Elks",
+      "identitySource": "https://stratfordisd.net/page/page_calendar?accessibility=enabled&calID=140707",
+      "watch": "https://stratfordisd.net/page/page_calendar?accessibility=enabled&calID=140707",
+      "held": false
+    },
+    {
+      "slug": "strawn",
+      "mascot": "Greyhounds",
+      "identitySource": "https://www.strawnschool.net/page/greyhound-athletics",
+      "watch": "https://www.strawnschool.net/page/greyhound-athletics",
+      "held": false
+    }
+  ]
+}

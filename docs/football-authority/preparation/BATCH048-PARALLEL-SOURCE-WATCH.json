@@ -1,0 +1,133 @@
+{
+  "scope": "Draft-only candidate; no active source-watch ledger mutation until exact formal intake after B046 and B047. Existing cadence and checks remain authoritative.",
+  "baseSourceWatchBlob": "239fab92a8de7b22423311bcb048b68b2c756c28",
+  "sources": [
+    {
+      "slug": "st-joseph-victoria",
+      "url": "https://www.stjflyers.com/athletics/football.cfm"
+    },
+    {
+      "slug": "stafford",
+      "url": "https://www.staffordmsd.org/activities-athletics/teams/individual-team/~athletics-team-id/124"
+    },
+    {
+      "slug": "stamford",
+      "url": "https://www.stamfordisd.net/apps/pages/index.jsp?pREC_ID=2682218&type=d&uREC_ID=4444084"
+    },
+    {
+      "slug": "stanton",
+      "url": "https://www.stanton.esc18.net/o/shs/athletics/"
+    },
+    {
+      "slug": "stephenville",
+      "url": "https://svilleathletics.rankone.com/Website/Sports/Schedule/947149e7-5fe1-46ae-a5b9-744a66ac459a/3/a6555f5e-70d4-42de-ba60-d8f85bd04734"
+    },
+    {
+      "slug": "sterling-city",
+      "url": "https://www.sterlingcityisd.net/page/football"
+    },
+    {
+      "slug": "stinnett-west-texas",
+      "url": "https://www.pspcisd.net/athletics"
+    },
+    {
+      "slug": "stockdale",
+      "url": "https://stockdaleisd.org/apps/pages/index.jsp?uREC_ID=4397814&type=d&pREC_ID=2618691"
+    },
+    {
+      "slug": "stratford",
+      "url": "https://stratfordisd.net/page/page_calendar?accessibility=enabled&calID=140707"
+    },
+    {
+      "slug": "strawn",
+      "url": "https://www.strawnschool.net/page/greyhound-athletics"
+    },
+    {
+      "slug": "sudan",
+      "url": "https://hornethq.my.canva.site/"
+    },
+    {
+      "slug": "sulphur-springs",
+      "url": "https://www.sswildcats.com/sport/football/boys/?tab=schedule"
+    },
+    {
+      "slug": "sundown",
+      "url": "https://www.sundownathletics.com/sport/football/boys/"
+    },
+    {
+      "slug": "sunnyvale",
+      "url": "https://www.sunnyvaleisd.com/o/shs/live-feed/"
+    },
+    {
+      "slug": "sunray",
+      "url": "https://www.sunrayisd.org/documents/athletics/printable-sports-schedules/20127338"
+    },
+    {
+      "slug": "sweeny",
+      "url": "https://www.sweenyisd.org/departments/athletics/football"
+    },
+    {
+      "slug": "sweetwater",
+      "url": "https://www.sweetwaterisd.net/o/highschool/live-feed"
+    },
+    {
+      "slug": "taft",
+      "url": "https://www.taftisd.net/page/athletic-schedules"
+    },
+    {
+      "slug": "tahoka",
+      "url": "https://www.tahokaisd.org/athletics"
+    },
+    {
+      "slug": "tatum",
+      "url": "https://www.tatumisd.org/o/ths/events"
+    },
+    {
+      "slug": "taylor",
+      "url": "https://taylorducks.org/"
+    },
+    {
+      "slug": "teague",
+      "url": "https://www.teagueisd.org/athletics"
+    },
+    {
+      "slug": "temple",
+      "url": "https://www.templewildcats.com/sport/football/boys/?tab=schedule"
+    },
+    {
+      "slug": "tenaha",
+      "url": "https://www.tenahaisd.com/o/tenahaisd/page/athletics"
+    },
+    {
+      "slug": "terrell",
+      "url": "https://www.terrellisd.org/o/ths/athletics/"
+    }
+  ],
+  "hosts": [
+    "www.stjflyers.com",
+    "www.staffordmsd.org",
+    "www.stamfordisd.net",
+    "www.stanton.esc18.net",
+    "svilleathletics.rankone.com",
+    "www.sterlingcityisd.net",
+    "www.pspcisd.net",
+    "stockdaleisd.org",
+    "stratfordisd.net",
+    "www.strawnschool.net",
+    "hornethq.my.canva.site",
+    "www.sswildcats.com",
+    "www.sundownathletics.com",
+    "www.sunnyvaleisd.com",
+    "www.sunrayisd.org",
+    "www.sweenyisd.org",
+    "www.sweetwaterisd.net",
+    "www.taftisd.net",
+    "www.tahokaisd.org",
+    "www.tatumisd.org",
+    "taylorducks.org",
+    "www.teagueisd.org",
+    "www.templewildcats.com",
+    "www.tenahaisd.com",
+    "www.terrellisd.org"
+  ]
+}

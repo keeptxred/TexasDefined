@@ -1,0 +1,23 @@
+name: Football Batch048 isolated draft checks
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+    paths:
+      - '**/*b048*'
+      - '**/*BATCH048*'
+permissions:
+  contents: read
+jobs:
+  isolated-source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Run exact isolated authority, runtime and reader binding checks
+        run: node --test scripts/ci/football-b048-*.test.mjs
