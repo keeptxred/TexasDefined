@@ -39,6 +39,27 @@ const city = (
 });
 
 const CITY_OVERRIDES: Record<string, AuthorityOverride> = {
+  // These two existing directory pages receive original source-backed research first.
+  // Keep pending/noindex and the certified city index unchanged until independent
+  // browser, rights, reciprocal link, and active source-refresh acceptance.
+  frisco: {
+    ...city(
+      'Frisco spans Collin and Denton counties in the northern Dallas–Fort Worth area. The historic Rail District, municipal recreation and residential growth provide distinct visitor and relocation contexts. Use the city map to verify an address, county, applicable school district, utilities and property-tax jurisdiction before comparing homes or planning daily travel.',
+      'https://www.friscotexas.gov/', 'north-texas', 'metro-area:dallas-fort-worth', ['railroad-heritage', 'relocation-research'],
+      [{ type: 'jurisdiction-overlap', targetId: 'county:collin' }, { type: 'jurisdiction-overlap', targetId: 'county:denton' }],
+    ),
+    sourceCheckedAt: '2026-12-24',
+    status: 'pending-source-verification',
+  },
+  mckinney: {
+    ...city(
+      'McKinney is the Collin County seat and a northern Dallas–Fort Worth city with a historic courthouse square, municipal parks, and varied residential and employment areas. The city boundary does not include every McKinney postal community: confirm the city tax jurisdiction, appraisal record, district and public-service providers for the actual property.',
+      'https://www.mckinneytexas.org/', 'north-texas', 'metro-area:dallas-fort-worth', ['historic-downtown', 'relocation-research'],
+      [{ type: 'jurisdiction-overlap', targetId: 'county:collin' }],
+    ),
+    sourceCheckedAt: '2026-12-24',
+    status: 'pending-source-verification',
+  },
   houston: city(
     'Houston is a Gulf Coast metropolis shaped by bayous, the Houston Ship Channel, energy, medicine, aerospace, international trade and one of the country’s most diverse food and cultural landscapes. Downtown, the Museum District, the Texas Medical Center, neighborhoods inside the Loop and far-reaching suburban corridors make Houston a collection of distinct activity centers rather than a single compact core; local taxes, schools, flood exposure, utilities and services still depend on the exact address.',
     'https://www.houstontx.gov/', 'gulf-coast', 'metro-area:greater-houston', ['major-city', 'metro-core', 'airports', 'energy', 'port-logistics', 'aerospace'],

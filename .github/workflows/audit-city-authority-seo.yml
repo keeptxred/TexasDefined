@@ -6,6 +6,8 @@ on:
       - 'scripts/ci/audit-city-authority-seo.mjs'
       - 'src/data/city-authority-index.ts'
       - 'src/data/city-authority-profiles.ts'
+      - 'src/data/frisco-mckinney-city-authority-profiles.ts'
+      - 'scripts/ci/frisco-mckinney-staged-city.test.mjs'
       - 'src/data/city-metro-authority.ts'
       - 'src/data/city-industry-paths.ts'
       - 'src/data/texas-places.ts'
@@ -16,6 +18,8 @@ on:
       - 'scripts/ci/audit-city-authority-seo.mjs'
       - 'src/data/city-authority-index.ts'
       - 'src/data/city-authority-profiles.ts'
+      - 'src/data/frisco-mckinney-city-authority-profiles.ts'
+      - 'scripts/ci/frisco-mckinney-staged-city.test.mjs'
       - 'src/data/city-metro-authority.ts'
       - 'src/data/city-industry-paths.ts'
       - 'src/data/texas-places.ts'
@@ -34,6 +38,7 @@ jobs:
         with:
           node-version: '22'
       - run: node --check scripts/ci/audit-city-authority-seo.mjs
+      - run: node --experimental-strip-types --test scripts/ci/frisco-mckinney-staged-city.test.mjs
   research:
     name: Capture city SEO evidence - not indexing certification
     if: github.event_name != 'pull_request'
