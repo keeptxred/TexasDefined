@@ -1,4 +1,4 @@
-import {useMemo,useState} from 'react';
+import {useEffect,useMemo,useState} from 'react';
 import {parseScreeningCsv,screenScenarios,exampleCsv,template,exportScreened,MAX_TEXT,type ParseResult,type SortKey} from '@/lib/financial/investor-scenario-screener';
 const money=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:2});
 const format=(n:number|null,unit='')=>n===null?'N/A':unit==='money'?money.format(n):n.toFixed(2)+unit;
@@ -6,6 +6,7 @@ const fields=[['grossYield','Gross rental yield (%)'],['noi','Annual operating i
 const optionalNumber=(s:string)=>s.trim()===''?null:Number(s);
 function download(text:string,name:string){const url=URL.createObjectURL(new Blob([text],{type:'text/csv;charset=utf-8;'}));const a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
 export function InvestorScenarioScreener(){
+ const [hydrated,setHydrated]=useState(false);useEffect(()=>setHydrated(true),[]);
  const [raw,setRaw]=useState(exampleCsv),[parsed,setParsed]=useState<ParseResult>(()=>parseScreeningCsv(exampleCsv)),[uploadError,setUploadError]=useState('');
  const [query,setQuery]=useState(''),[gross,setGross]=useState(''),[cash,setCash]=useState(''),[dscr,setDscr]=useState(''),[price,setPrice]=useState('');
  const [sort,setSort]=useState<SortKey>('monthlyCashFlow'),[ascending,setAscending]=useState(false),[dirty,setDirty]=useState(false);
@@ -13,7 +14,7 @@ export function InvestorScenarioScreener(){
  const invalid=limits.some((x,i)=>x!==null&&(!Number.isFinite(x)||(i!==1&&x<0)));
  const rows=useMemo(()=>invalid||dirty?[]:screenScenarios(parsed.rows,{query,minGrossYield:limits[0],minCashFlow:limits[1],minDscr:limits[2],maxPrice:limits[3],sort,ascending}),[parsed,query,gross,cash,dscr,price,sort,ascending,invalid,dirty]);
  const importText=(v:string)=>{setRaw(v);setParsed(parseScreeningCsv(v));setDirty(false);setUploadError('')};
- return <section className="my-8 space-y-6" aria-label="Local scenario screener">
+ return <section data-hydrated={hydrated?"true":"false"} className="my-8 space-y-6" aria-label="Local scenario screener"><fieldset disabled={!hydrated} className="space-y-6">
  <p className="rounded border border-border p-4 leading-7">This is a scenario comparator, not a database of active properties or a market ranking. The two examples are made-up planning inputs, not listings or Texas market averages. Use your own anonymized labels and optional county names anywhere in Texas. No address, login, account or external upload is needed. Input is processed in this page only and is not saved when you close or reload it.</p>
  <div className="flex flex-wrap gap-3"><button type="button" className="rounded border px-3 py-2" onClick={()=>download(template,'investor-scenario-template.csv')}>Download empty CSV template</button><button type="button" className="rounded border px-3 py-2" onClick={()=>importText(exampleCsv)}>Load illustrative examples</button><button type="button" className="rounded border px-3 py-2" onClick={()=>importText(template)}>Clear scenarios</button></div>
  <div><label htmlFor="scenario-csv-upload" className="font-semibold">Open a user-created CSV file on this device</label><input id="scenario-csv-upload" className="mt-2 block w-full max-w-full text-sm" type="file" accept=".csv,text/csv,text/plain" onChange={async e=>{const f=e.currentTarget.files?.[0];e.currentTarget.value='';if(!f)return;if(f.size>MAX_TEXT){setUploadError('File too large; maximum 100 KB.');return}try{importText(await f.text())}catch{setUploadError('Could not read this local file.')}}}/>{uploadError&&<p role="alert">{uploadError}</p>}</div>
@@ -30,5 +31,5 @@ export function InvestorScenarioScreener(){
  <section aria-labelledby="screened-heading" aria-live="polite"><h2 id="screened-heading" className="text-2xl font-semibold">Screened scenario results</h2><p className="mt-2" data-testid="scenario-count">{dirty||invalid?'Results paused':rows.length+' of '+parsed.rows.length+' valid scenarios shown'}</p>
  {!dirty&&!invalid&&rows.length===0&&<p>No valid scenarios match your filters.</p>}
  <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{rows.map(row=><article className="min-w-0 border border-border rounded p-4" key={row.id}><h3 className="font-semibold break-words">{row.scenario}</h3><p className="text-sm break-words">{row.county||'County not supplied'}</p><dl className="mt-3 space-y-2">{([['Purchase price',format(row.input.price,'money')],['Gross yield',format(row.grossYield,'%')],['Annual NOI',format(row.noi,'money')],['Monthly cash flow',format(row.monthlyCashFlow,'money')],['Cap rate',format(row.capRate,'%')],['Cash-on-cash',format(row.cashOnCash,'%')],['Operating DSCR',format(row.operatingDscr,'×')]]).map(([k,v])=><div key={k} className="flex flex-wrap justify-between gap-2"><dt className="text-sm">{k}</dt><dd className="font-semibold break-words">{v}</dd></div>)}</dl></article>)}</div>
- <button type="button" className="mt-4 rounded border px-3 py-2 disabled:opacity-50" disabled={!rows.length} onClick={()=>download(exportScreened(rows),'screened-scenarios.csv')}>Export screened metrics CSV</button></section></section>;
+ <button type="button" className="mt-4 rounded border px-3 py-2 disabled:opacity-50" disabled={!rows.length} onClick={()=>download(exportScreened(rows),'screened-scenarios.csv')}>Export screened metrics CSV</button></section></fieldset></section>;
 }
