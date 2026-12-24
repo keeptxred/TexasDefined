@@ -30,14 +30,12 @@ jobs:
           cache: npm
       - run: node --test scripts/data/seller-planning-calculators.test.mjs
       - run: npm ci --no-audit --no-fund
-      - name: Start Vite local SSR, regenerating draft routes
+      - name: Build actual production Worker and validate generated routes
+        env:
+          NODE_OPTIONS: --max-old-space-size=4096
         run: |
-          npm run dev -- --host 127.0.0.1 --port 4173 >/tmp/td-seller-vite.log 2>&1 &
-          for i in $(seq 1 60); do
-            if curl -fsS --max-time 5 http://127.0.0.1:4173/texas-seller-net-proceeds-calculator >/tmp/td-seller-ssr.html; then break; fi
-            sleep 2
-          done
-          grep -q 'Texas Seller Net Proceeds Calculator' /tmp/td-seller-ssr.html
+          npm run build
+          git diff --exit-code -- src/routeTree.gen.ts
       - name: Verify real Chromium form interactions, downloads and responsive layout
         run: |
           set -euo pipefail

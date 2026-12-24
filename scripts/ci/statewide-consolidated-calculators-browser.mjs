@@ -2,6 +2,9 @@ import assert from 'node:assert/strict';
 import {spawn} from 'node:child_process';
 import {createRequire} from 'node:module';
 import {estimateTexasTitle} from '../../src/lib/financial/texas-title-premium.ts';
+import {readFileSync} from 'node:fs';
+import {summarizeValueThreshold} from '../../src/lib/financial/county-home-value-screen.ts';
+const countySnapshot=JSON.parse(readFileSync('src/data/acs-county-home-value-bands.snapshot.json','utf8'));
 const {chromium}=createRequire('/tmp/td-combined-calculators/package.json')('playwright-core');
 const origin='http://127.0.0.1:8794';
 const worker=spawn('node_modules/.bin/wrangler',['dev','--config','dist/server/wrangler.json','--local','--ip','127.0.0.1','--port','8794','--inspector-port','0'],{stdio:'inherit',env:{...process.env,CI:'true'}});
@@ -33,7 +36,7 @@ try{
    await p.getByLabel(/Search place name or Census GEOID/).fill('0500000US48201');assert.ok((await p.locator('table').first().innerText()).includes('Harris County'));
    assert.ok(await p.locator('a[href="/browse/cities"]').count());
   }else if(path==='/texas-investor-property-screener'){
-   await p.getByRole('button',{name:'Open free county value screener'}).click();const section=p.locator('[aria-labelledby="county-housing-value-title"]');await section.getByLabel('County',{exact:true}).selectOption('48085');assert.ok((await section.innerText()).includes('Collin County'));assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+   const section=p.locator('[aria-labelledby="county-housing-value-title"][data-hydrated="true"]');await section.waitFor({timeout:90000});const open=section.locator('button[aria-controls="county-housing-value-controls"]');await open.click();await section.locator('#county-housing-value-controls').waitFor();assert.equal(await open.getAttribute('aria-expanded'),'true');const county=section.getByRole('combobox',{name:'County',exact:true});await county.selectOption('48085');assert.equal(await county.inputValue(),'48085');const result=section.getByTestId('county-value-count-48085');await result.waitFor();const expected=summarizeValueThreshold(countySnapshot.rows.find(r=>r[0]==='48085'),250000).lower.count;assert.ok((await result.innerText()).includes(expected.toLocaleString('en-US')));assert.match(await section.getByTestId('county-value-matches').innerText(),/^1 matching counties of 254/);assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
   }
   console.log('PASS',width,path,'HTTP200/H1/canonical/metadata/hub/overflow');
  }

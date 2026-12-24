@@ -1,4 +1,4 @@
-import {useState} from 'react';
+import {useEffect,useState} from 'react';
 import {SELLER_EXAMPLE, RENOVATION_EXAMPLE, calculateSellerProceeds, calculateRenovationReturn, parseCalculatorNumber, calculatorCsv, type SellerInputs} from '@/lib/financial/seller-proceeds';
 const money = new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'});
 const percent = new Intl.NumberFormat('en-US',{style:'percent',maximumFractionDigits:1});
@@ -48,6 +48,7 @@ function SellerScenario({label,draft,setDraft}:{label:string;draft:SellerDraft;s
   </section>
 }
 export function SellerProceedsCalculator(){
+  const [hydrated,setHydrated]=useState(false);useEffect(()=>setHydrated(true),[]);
   const [a,setA]=useState(()=>sellerDraft(SELLER_EXAMPLE));
   const [b,setB]=useState(()=>sellerDraft({...SELLER_EXAMPLE,salePrice:410000,buyerConcessions:6000}));
   const ra=calculateSellerProceeds(sellerInput(a)),rb=calculateSellerProceeds(sellerInput(b));
@@ -58,7 +59,7 @@ export function SellerProceedsCalculator(){
     ['Tax charge (+) or credit (-)',ra.taxAdjustment,rb.taxAdjustment],['Brokerage',ra.broker,rb.broker],['Payoff',ra.payoff,rb.payoff],['Net settlement costs',ra.closingCosts,rb.closingCosts],
     ['Net transaction proceeds',ra.netTransactionProceeds,rb.netTransactionProceeds],['Closing cash signed',ra.cashAtClosing,rb.cashAtClosing],['Planning estimate; not settlement statement','',''],
   ])}
-  return <div className="space-y-4">
+  return <div data-seller-proceeds-hydrated={hydrated?"true":"false"} className="space-y-4">
     <p className="text-sm leading-6 text-muted-foreground">All numbers are illustrative assumptions, not typical Texas charges. Replace them with your written payoff, contract, tax and settlement amounts. Enter zero only if a charge does not apply. Do not enter personal information.</p>
     <div className="grid gap-4 lg:grid-cols-2"><SellerScenario label="A" draft={a} setDraft={setA}/><SellerScenario label="B" draft={b} setDraft={setB}/></div>
     <section className={panelClass} aria-label="Compare seller scenarios">
@@ -72,6 +73,7 @@ export function SellerProceedsCalculator(){
 const RenovationFields=[['projectCost','Project budget ($)'],['contingencyCost','Contingency allowance ($)'],['carryingCost','Added holding / financing costs ($)'],['addedSaleCost','Added fixed selling costs ($)'],['saleFeePercent','Incremental sale-based fee (%)'],['lowLift','Lower resale price lift ($)'],['baseLift','Middle resale price lift ($)'],['highLift','Higher resale price lift ($)']] as const;
 type RenoDraft=Record<(typeof RenovationFields)[number][0],string>;
 export function RenovationReturnCalculator(){
+  const [hydrated,setHydrated]=useState(false);useEffect(()=>setHydrated(true),[]);
   const [s,setS]=useState<RenoDraft>(()=>Object.fromEntries(Object.entries(RENOVATION_EXAMPLE).map(([k,v])=>[k,String(v)])) as RenoDraft);
   const n=(k:keyof RenoDraft)=>parseCalculatorNumber(s[k]);
   const base={projectCost:n('projectCost'),contingencyCost:n('contingencyCost'),carryingCost:n('carryingCost'),addedSaleCost:n('addedSaleCost'),saleFeePercent:n('saleFeePercent')};
@@ -83,7 +85,7 @@ export function RenovationReturnCalculator(){
     ['Input','Value'],...RenovationFields.map(([k,l])=>[l,s[k]]),['Scenario','Price lift','Project costs','Variable selling fee change','Net sale price benefit','Net impact','Gross cost recoup %','Net return %','Break-even lift'],
     ...results.flatMap((r,i)=>r?[[['Lower','Middle','Higher'][i],values[i],r.totalProjectCost,r.variableFeeDelta,r.netSaleLift,r.netImpact,r.grossRecoupPercent??'Not defined',r.netReturnPercent??'Not defined',r.breakEvenLift]]:[]),
   ])}
-  return <div className="space-y-4">
+  return <div data-renovation-return-hydrated={hydrated?"true":"false"} className="space-y-4">
     <section className={panelClass}><h2 className="font-display text-2xl">Project budget and resale scenarios</h2><p className="mt-2 text-sm text-muted-foreground">Illustrative assumptions, never a valuation or a published average. Use local comparable evidence and project bids. You may enter a negative resale lift.</p>
       <div className="mt-4 grid gap-3 sm:grid-cols-2">{RenovationFields.map(([key,label])=><label className="block min-w-0 text-sm font-medium" key={key}>{label}<input className={inputClass} aria-label={label} type="number" min={key.endsWith('Lift')?-100000000:0} max={key==='saleFeePercent'?99.99:100000000} step="0.01" value={s[key]} onChange={e=>setS({...s,[key]:e.currentTarget.value})}/></label>)}</div>
     </section>

@@ -1,4 +1,4 @@
-import {useMemo,useState} from 'react';
+import {useEffect,useMemo,useState} from 'react';
 import snapshotRaw from '@/data/acs-county-home-value-bands.snapshot.json';
 import {isCountyValueSnapshot,summarizeValueThreshold,hypotheticalGrossYield,type CountyValueSnapshot} from '@/lib/financial/county-home-value-screen';
 const snapshot=snapshotRaw as unknown as CountyValueSnapshot;
@@ -10,6 +10,7 @@ const cash=(n:number|null)=>n===null?'Unavailable':money.format(n);
 const slug=(name:string)=>name.replace(/ County$/,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const valueRange=(a:number|null,b:number|null,format:(n:number|null)=>string)=>a===null||b===null?'Unavailable':a===b?format(a):format(a)+'–'+format(b);
 export function CountyHousingValueScreen(){
+ const [hydrated,setHydrated]=useState(false);useEffect(()=>setHydrated(true),[]);
  const [threshold,setThreshold]=useState('250000'),[county,setCounty]=useState(''),[minShare,setMinShare]=useState('0'),[sort,setSort]=useState('share'),[page,setPage]=useState(1),[price,setPrice]=useState('250000'),[rent,setRent]=useState(''),[show,setShow]=useState(false);
  const thresholdValue=threshold.trim()?Number(threshold):NaN,share=Number(minShare.trim()),valid=Number.isSafeInteger(thresholdValue)&&thresholdValue>0&&thresholdValue<=1_000_000_000&&minShare.trim()!==''&&Number.isFinite(share)&&share>=0&&share<=100;
  const matches=useMemo(()=>{
@@ -27,15 +28,15 @@ export function CountyHousingValueScreen(){
  },[thresholdValue,county,valid,share,sort]);
  const pages=Math.max(1,Math.ceil(matches.length/12)),current=Math.min(page,pages);
  const scenarioYield=price.trim()&&rent.trim()?hypotheticalGrossYield(Number(price),Number(rent)):null;
- return <section aria-labelledby="county-housing-value-title" className="my-8 space-y-4 border border-border p-4 rounded-md">
+ return <section data-hydrated={hydrated?"true":"false"} aria-labelledby="county-housing-value-title" className="my-8 space-y-4 border border-border p-4 rounded-md">
  <h2 id="county-housing-value-title" className="text-2xl font-semibold">Screen Texas counties by reported home value</h2>
  <p className="leading-7">Explore all 254 Texas counties using {snapshot.release} public Census estimates. These are historical, respondent-reported values for owner-occupied housing units. This is not an appraisal roll, a list of homes for sale, recorded sales or a property-level rental estimate. It does not find or contact owners.</p>
- <button type="button" onClick={()=>setShow(v=>!v)} aria-expanded={show} aria-controls="county-housing-value-controls" className="rounded border px-3 py-2 font-semibold">{show?'Hide county value screener':'Open free county value screener'}</button>
+ <button type="button" disabled={!hydrated} onClick={()=>setShow(v=>!v)} aria-expanded={show} aria-controls="county-housing-value-controls" className="rounded border px-3 py-2 font-semibold">{show?'Hide county value screener':'Open free county value screener'}</button>
  {show&&<div id="county-housing-value-controls" className="space-y-4">
  {!ok?<p role="alert">The source data are unavailable; no estimates have been substituted.</p>:<>
  <fieldset className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"><legend className="sr-only">County value screening criteria</legend>
  <label>Reported value strictly below ($)<input aria-describedby="county-band-note" className="block w-full min-w-0 rounded border bg-background px-3 py-2" type="number" min="1" step="1" value={threshold} onChange={e=>{setThreshold(e.target.value);setPage(1)}}/></label>
- <label>County<select className="block w-full min-w-0 rounded border bg-background px-3 py-2" value={county} onChange={e=>{setCounty(e.target.value);setPage(1)}}><option value="">All 254 counties</option>{[...snapshot.rows].sort((a,b)=>a[1].localeCompare(b[1])).map(r=><option value={r[0]} key={r[0]}>{r[1]}</option>)}</select></label>
+ <label htmlFor="county-value-county">County<select id="county-value-county" aria-label="County" className="block w-full min-w-0 rounded border bg-background px-3 py-2" value={county} onChange={e=>{setCounty(e.target.value);setPage(1)}}><option value="">All 254 counties</option>{[...snapshot.rows].sort((a,b)=>a[1].localeCompare(b[1])).map(r=><option value={r[0]} key={r[0]}>{r[1]}</option>)}</select></label>
  <label>Minimum share below threshold (%)<input type="number" className="block w-full min-w-0 rounded border bg-background px-3 py-2" min="0" max="100" step="any" value={minShare} onChange={e=>{setMinShare(e.target.value);setPage(1)}}/></label>
  <label>Order by<select className="block w-full min-w-0 rounded border bg-background px-3 py-2" value={sort} onChange={e=>{setSort(e.target.value);setPage(1)}}><option value="share">Estimated threshold share (highest)</option><option value="count">Estimated count below (highest)</option><option value="median">Median reported home value (lowest)</option></select></label></fieldset>
  <p id="county-band-note" className="text-sm leading-6">At published endpoints, add complete value bands. For an in-between value, show the lower and upper complete-band estimates rather than inventing an estimate inside the band; filtering and ordering use the lower estimate. Estimates are not exact counts. A sum’s approximate 90% margin of error is calculated from the published component margins using the root-sum-of-squares formula; sampling uncertainty may overlap between counties.</p>

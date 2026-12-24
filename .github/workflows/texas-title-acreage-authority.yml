@@ -32,6 +32,10 @@ jobs:
       - name: Reconcile exact official rate schedule
         if: github.event_name == 'pull_request'
         run: |
+          if ! command -v pdftotext >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends poppler-utils
+          fi
           command -v pdftotext
           python3 scripts/data/refresh-texas-title-premium.py --verify-current
   refresh:
@@ -55,6 +59,10 @@ jobs:
         id: official
         run: |
           set -o pipefail
+          if ! command -v pdftotext >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends poppler-utils
+          fi
           command -v pdftotext
           python3 scripts/data/refresh-texas-title-premium.py 2>&1 | tee title-source-maintenance.log
       - name: Validate old frozen examples and current official exact chart
