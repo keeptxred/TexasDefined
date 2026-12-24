@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect,useState } from 'react';
 import { calculateRental,calculateBrrrr,rentalDefaults,brrrrDefaults,parseRentalFields } from '@/lib/financial/rental-investment';
 const commonFields = {
  monthlyRent:['Expected monthly rent ($)','Enter a comparable lease or your own scenario.'],vacancy:['Vacancy / collection loss (%)','Percent of potential annual rent not collected.'],
@@ -19,6 +19,8 @@ const fmt=(n:number|null,kind:'money'|'percent'|'ratio'='money')=>n===null?'Not 
 type Metric=[string,string];
 export function RentalInvestmentCalculator({mode}:{mode:'rental'|'brrrr'}){
  const isBrrrr=mode==='brrrr', defaults=isBrrrr?brrrrDefaults:rentalDefaults, fields=isBrrrr?brrrrFields:rentalFields;
+ const [hydrated,setHydrated]=useState(false);
+ useEffect(()=>setHydrated(true),[]);
  const [raw,setRaw]=useState(()=>toStrings(defaults));
  const [saved,setSaved]=useState<Metric[]|null>(null);
  const rental=mode==='rental'?calculateRental(parseRentalFields(rentalDefaults,raw)):null;
@@ -38,12 +40,12 @@ export function RentalInvestmentCalculator({mode}:{mode:'rental'|'brrrr'}){
   const csv=['Metric,Current scenario',...metrics.map(x=>x.map(escape).join(','))].join('\r\n');
   const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8;'}));const a=document.createElement('a'); a.href=url;a.download=mode+'-scenario.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
  }
- return <section aria-label={isBrrrr?'BRRRR property scenario':'Rental property scenario'} className="my-8 space-y-8">
+ return <section data-hydrated={hydrated?"true":"false"} aria-label={isBrrrr?'BRRRR property scenario':'Rental property scenario'} className="my-8 space-y-8">
  <p className="rounded border border-border p-4 text-sm">Illustrative editable assumptions only, not Texas market averages. Enter zero for an inapplicable cost; blank or invalid fields suppress results. No property address, identity, lender application, external submission or data storage is required.</p>
- <fieldset><legend className="mb-4 text-xl font-semibold">{isBrrrr?'Acquisition, rehabilitation, refinance and rent':'Acquisition, rent, operating costs and financing'}</legend>
+ <fieldset disabled={!hydrated}><legend className="mb-4 text-xl font-semibold">{isBrrrr?'Acquisition, rehabilitation, refinance and rent':'Acquisition, rent, operating costs and financing'}</legend>
  <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{Object.entries(fields).map(([k,[label,help]])=><div key={k} className="min-w-0">
  <label htmlFor={mode+'-'+k} className="block text-sm font-semibold">{label}</label><input id={mode+'-'+k} className="mt-2 w-full min-w-0 rounded border border-border bg-background px-3 py-2 text-base" type="number" min={0} step="any" value={raw[k]??''} aria-invalid={Boolean(issues[k])} aria-describedby={mode+'-'+k+'-help'} onChange={e=>setRaw(old=>({...old,[k]:e.target.value}))}/><p id={mode+'-'+k+'-help'} className="mt-1 text-xs leading-5 text-muted-foreground">{issues[k]??help}</p></div>)}</div></fieldset>
- <div className="flex flex-wrap items-center gap-3"><button className="rounded border border-border px-3 py-2" type="button" onClick={()=>{setRaw(toStrings(defaults));setSaved(null)}}>Reset example</button><button className="rounded border border-border px-3 py-2 disabled:opacity-50" disabled={!r} type="button" onClick={()=>setSaved(metrics)}>Save comparison in this session</button><button className="rounded border border-border px-3 py-2 disabled:opacity-50" disabled={!r} type="button" onClick={download}>Export results CSV</button><button className="rounded border border-border px-3 py-2" type="button" onClick={()=>window.print()}>Print</button></div>
+ <div className="flex flex-wrap items-center gap-3"><button className="rounded border border-border px-3 py-2" type="button" disabled={!hydrated} onClick={()=>{setRaw(toStrings(defaults));setSaved(null)}}>Reset example</button><button className="rounded border border-border px-3 py-2 disabled:opacity-50" disabled={!hydrated||!r} type="button" onClick={()=>setSaved(metrics)}>Save comparison in this session</button><button className="rounded border border-border px-3 py-2 disabled:opacity-50" disabled={!hydrated||!r} type="button" onClick={download}>Export results CSV</button><button className="rounded border border-border px-3 py-2" type="button" onClick={()=>window.print()}>Print</button></div>
  <section aria-labelledby={mode+'-results'} aria-live="polite" aria-atomic="false"><h2 id={mode+'-results'} className="text-2xl font-semibold">Scenario results</h2>
  {!r?<p role="alert">Correct the highlighted inputs to calculate; no zero substituted for missing information.</p>:<>
  <p className="mt-3 text-lg">Monthly cash flow after debt and reserve: <strong>{fmt(r.monthlyCashFlow)}</strong></p>

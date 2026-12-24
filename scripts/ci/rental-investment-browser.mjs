@@ -14,6 +14,7 @@ try{
    try{
     const response=await page.goto(origin+'/'+slug,{waitUntil:'domcontentloaded',timeout:90000});assert.equal(response.status(),200);
     await page.getByRole('heading',{name:'Scenario results'}).waitFor();
+    await page.locator('section[data-hydrated="true"]').waitFor({timeout:90000});
     assert.equal(await page.locator('h1').count(),1);assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),'https://texasdefined.com/'+slug);
     const money=n=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:2}).format(n);
     const marker=page.getByText('Monthly cash flow after debt and reserve:',{exact:false});
