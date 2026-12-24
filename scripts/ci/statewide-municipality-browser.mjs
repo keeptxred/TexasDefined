@@ -43,6 +43,13 @@ try{
    assert.match(await root.innerText(),/1,228 legal places have a same-GEOID/);
    assert.match(await cards.first().innerText(),/Not available/);
    assert.match(await cards.first().innerText(),/Cameron County/);
+   await cards.first().getByText('More historical ACS facts').click();assert.match(await cards.first().locator('[data-neutral-acs]').innerText(),/Historical population estimate\s+Not available/);
+   await query.fill('4808800');await cards.first().getByText('More historical ACS facts').click();assert.match(await cards.first().locator('[data-neutral-acs]').innerText(),/Historical population estimate\s+Not available/);
+   await query.fill('4835000');await cards.first().getByText('More historical ACS facts').click();assert.match(await cards.first().locator('[data-neutral-acs]').innerText(),/2,328,253/);
+   assert.match(await cards.first().locator('[data-neutral-acs]').innerText(),/27.2 minutes/);
+   await cards.first().getByRole('button',{name:/Compare Houston/}).click();
+   assert.match(await root.locator('article [data-neutral-acs]').innerText(),/64,813/);
+   await root.getByRole('button',{name:'Clear selections'}).click();
    await query.fill('4829000');assert.match(await cards.first().innerText(),/Rockwall/);assert.match(await cards.first().innerText(),/Collin County/);
    assert.equal(await root.getByLabel('County component').isDisabled(),false);
    await query.fill('4827684');assert.match(await cards.first().innerText(),/Collin County/);

@@ -7,6 +7,20 @@ import roster from '@/data/statewide-municipalities.bas27.json';
 import { statewideMunicipalitySupportingData } from '@/data/statewide-municipality-supporting-data';
 import { buildMunicipalities, compareLimit, filterMunicipalities, municipalityCsv, toggleMunicipality, type Municipality, type MunicipalityRow, type MunicipalityFilter } from '@/data/statewide-municipality-model';
 
+import {readNeutralAggregates} from '@/lib/acs-neutral-aggregates';
+const integer=new Intl.NumberFormat('en-US',{maximumFractionDigits:0});
+const countMetric=(value:number|null,margin:number|null)=>value==null?'Not available':integer.format(value)+(margin==null?' (margin unavailable)':' ± '+integer.format(margin));
+function NeutralFacts({r}:{r:Municipality}){
+  const a=r.neutral?readNeutralAggregates(r.neutral):null;
+  return <dl className="mt-3 space-y-1 text-sm" data-neutral-acs>
+    <dt>Historical population estimate</dt><dd className="font-semibold">{a?countMetric(a.population.estimate,a.population.margin):'Not available'}</dd>
+    <dt>Median household income (2024 dollars)</dt><dd className="font-semibold">{metric(a?.householdIncome.estimate,a?.householdIncome.margin)}</dd>
+    <dt>Occupied housing units</dt><dd className="font-semibold">{a?countMetric(a.occupied.estimate,a.occupied.margin):'Not available'}</dd>
+    <dt>Owner occupied units</dt><dd className="font-semibold">{a?countMetric(a.owner.estimate,a.owner.margin):'Not available'}</dd>
+    <dt>Renter occupied units</dt><dd className="font-semibold">{a?countMetric(a.renter.estimate,a.renter.margin):'Not available'}</dd>
+    <dt>Mean one-way commute (non-home workers age 16+)</dt><dd className="font-semibold">{a?.meanOneWayMinutes==null?'Not available':a.meanOneWayMinutes.toFixed(1)+' minutes (derived, no MOE calculated)'}</dd>
+  </dl>;
+}
 const currency=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0});
 const measure=(value:number|null|undefined)=>value==null?'Not available':currency.format(value);
 const metric=(estimate:number|null|undefined,moe:number|null|undefined)=>estimate==null?'Not available':measure(estimate)+(moe==null?' (margin unavailable)':' ± '+measure(moe));
@@ -28,6 +42,7 @@ export function StatewideMunicipalityExplorer(){
   const [page,setPage]=useState(0);
   const [selected,setSelected]=useState<string[]>([]);
   const hasHousing=!!supporting.housing;
+  const hasNeutral=!!supporting.neutral;
   const hasCounty=!!supporting.countyParts;
   const results=useMemo(()=>filterMunicipalities(records,{search,status:statusFilter,county,sort}),[records,search,statusFilter,county,sort]);
   const compare=selected.map(id=>records.find(r=>r.geoid===id)).filter((r):r is Municipality=>!!r);
@@ -36,10 +51,11 @@ export function StatewideMunicipalityExplorer(){
   const visible=results.slice(shownPage*pageSize,(shownPage+1)*pageSize);
   const active=records.filter(r=>r.status==='A').length;
   const matchedHousing=records.filter(r=>!!r.housing).length;
+  const matchedNeutral=records.filter(r=>!!r.neutral).length;
   const matchedCounty=records.filter(r=>r.counties.length>0).length;
   const renderCaveats=(r:Municipality)=>r.countyCaveats.map((c,i)=><p key={i} className="mt-2 text-xs leading-5 text-muted-foreground">{c.text} {c.source?<a href={c.source} className={linkClass}>Official local source</a>:null}</p>);
   function download(rows:readonly Municipality[]){
-    const csv=municipalityCsv(rows,roster.sourceBoundaryDate,supporting.housing?.release,supporting.countyParts?.sourceVintage);
+    const csv=municipalityCsv(rows,roster.sourceBoundaryDate,supporting.housing?.release,supporting.countyParts?.sourceVintage,supporting.neutral?.vintage);
     const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
     const a=document.createElement('a');a.href=url;a.download='texas-municipalities.csv';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
   }
@@ -55,6 +71,7 @@ export function StatewideMunicipalityExplorer(){
       </div>
       <p className="mt-3 text-sm leading-6 text-muted-foreground">Census Boundary and Annexation Survey boundary vintage: {roster.sourceBoundaryDate}. An inactive legal place does not necessarily mean dissolved. Same-named places have distinct GEOIDs. Centroids are mapping reference points, not parcel boundaries.</p>
       {hasHousing?<p className="mt-2 text-sm leading-6 text-muted-foreground">{matchedHousing.toLocaleString('en-US')} legal places have a same-GEOID incorporated-place ACS record ({supporting.housing?.release}); estimates may be suppressed and some margins of error cannot be calculated. ACS five-year historical geography and the current BAS legal roster are different vintages: matching an ID does not establish unchanged boundaries. Gross monthly rent includes utilities and refers to cash-rent renter-occupied units; owner value is an owner-estimated value for occupied owner units. Values are historical 2024 dollars, not listings, current property valuations, investment yield, or household quotes. Displayed margins are 90% confidence estimates.</p>:<p className="mt-2 text-sm text-muted-foreground">The historical housing-data integration is not available in this release. No estimates are inferred or substituted.</p>}
+      {hasNeutral?<p className="mt-2 text-sm leading-6 text-muted-foreground">{matchedNeutral.toLocaleString('en-US')} same-GEOID incorporated places have historical ACS population, income, housing tenure and commute records. Income is household median in 2024 inflation-adjusted dollars, not individual salary. Tenure counts occupied units only. Population is an ACS estimate, not a decennial count. Mean one-way minutes are aggregate reported minutes divided by workers age 16+ who did not work from home; a missing or invalid denominator yields no value. This is not a route-time estimate and no margin of error has been calculated for the derived mean. No demographic sorting or targeting is offered.</p>:null}
       {hasCounty?<p className="mt-2 text-sm leading-6 text-muted-foreground">{matchedCounty.toLocaleString('en-US')} records have same-ID Census county geometry ({supporting.countyParts?.sourceVintage}). {supporting.countyParts?.limitation} For a current address, use <Link className={linkClass} to="/find-my-county">Find My County</Link>.</p>:<p className="mt-2 text-sm text-muted-foreground">County-part evidence is not available in this release; city names and mailing addresses do not establish county jurisdiction. <Link className={linkClass} to="/find-my-county">Verify an exact address.</Link></p>}
       <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <label className={labelClass}>Place name or GEOID<input id="municipality-query" className={fieldClass} value={search} maxLength={100} onChange={e=>{setSearch(e.target.value);setPage(0)}} placeholder={hasCounty?'Name, county, or GEOID':'Name or GEOID'} /></label>
@@ -75,6 +92,7 @@ export function StatewideMunicipalityExplorer(){
           <h4 className="font-semibold">{r.legalName}</h4><p className="text-sm">GEOID {r.geoid} · {status(r)}</p>
           <p className="mt-2 text-sm">Dated county geometry: {r.counties.length?r.counties.map(c=>c.name).join(', '):'Not available'}</p>
           {renderCaveats(r)}{hasHousing?<dl className="mt-2 text-sm"><dt>Historical ACS gross rent</dt><dd className="font-semibold">{metric(r.housing?.[3],r.housing?.[4])}</dd><dt className="mt-2">Historical ACS owner value</dt><dd className="font-semibold">{metric(r.housing?.[5],r.housing?.[6])}</dd></dl>:null}
+          {hasNeutral?<NeutralFacts r={r}/>:null}
           {r.housing&&r.housing[2]!==r.legalName?<p className="mt-2 text-xs text-muted-foreground">ACS geography label: {r.housing[2]}</p>:null}
           <button type="button" aria-label={'Remove '+r.legalName+' '+r.geoid} className="mt-3 text-sm font-semibold underline" onClick={()=>setSelected(s=>toggleMunicipality(s,r.geoid,validIds))}>Remove</button>
         </article>)}</div><button type="button" className={'mt-4 '+actionClass} onClick={()=>download(compare)}>Download selected CSV</button></>:<p className="mt-2 text-sm text-muted-foreground">Choose places from the results to compare them side by side. Selections stay selected across filters.</p>}
@@ -86,6 +104,7 @@ export function StatewideMunicipalityExplorer(){
           <p className="mt-1 text-sm text-muted-foreground">Census GEOID {r.geoid} · {status(r)}</p>
           {hasCounty?<p className="mt-2 text-sm">Dated county geometry: {r.counties.length?r.counties.map((c,i)=><span key={c.code}>{i?', ':''}<Link className={linkClass} to="/$kind/$slug" params={{kind:'county',slug:c.slug}}>{c.name}</Link></span>):'Not available'}</p>:null}
           {renderCaveats(r)}{hasHousing?<dl className="mt-2 text-sm"><dt>Historical gross monthly rent</dt><dd className="font-semibold">{metric(r.housing?.[3],r.housing?.[4])}</dd><dt className="mt-2">Historical owner-occupied home value</dt><dd className="font-semibold">{metric(r.housing?.[5],r.housing?.[6])}</dd></dl>:null}
+          {hasNeutral?<details className="mt-3"><summary className="cursor-pointer text-sm font-semibold">More historical ACS facts</summary><NeutralFacts r={r}/></details>:null}
           {r.guideSlug?<p className="mt-3 text-sm"><Link className={linkClass} to="/$kind/$slug" params={{kind:'city',slug:r.guideSlug}}>Open existing city guide</Link></p>:null}
           <button type="button" className={'mt-4 '+actionClass} aria-label={(isSelected?'Remove ':'Compare ')+r.legalName+' '+r.geoid} aria-pressed={isSelected} disabled={!isSelected&&selected.length>=compareLimit} onClick={()=>setSelected(s=>toggleMunicipality(s,r.geoid,validIds))}>{isSelected?'Remove from comparison':'Compare place'}</button>
         </li>})}</ul>:<p className="mt-6 border-y border-border py-5">No legal municipality matched. Clear a filter or try the exact Census GEOID.</p>}
@@ -99,6 +118,7 @@ export function StatewideMunicipalityExplorer(){
         <p className="mt-2 leading-7">A citywide median cannot settle whether a particular home is affordable or its actual county, school, utility, flood exposure, insurance, or tax unit. No neighborhood demographic ranking, listing-price estimate, school recommendation, or universal commute time is made here. Use the same budget assumptions and test the actual origin and destination when comparing communities.</p>
         <ul className="mt-4 grid gap-3 text-sm sm:grid-cols-2">
           <li><Link className={linkClass} to="/find-my-property-tax">Find property tax by address</Link> · identify the taxing units, never apply a city rate from a name match.</li>
+          <li><Link className={linkClass} to="/texas-city-property-tax-rates">Compare official city property tax rates</Link> · historical taxing-unit records, not a parcel tax bill or a city-name match.</li>
           <li><Link className={linkClass} to="/find-my-school-district">Find my school district</Link> · confirm assigned campus with the district.</li>
           <li><Link className={linkClass} to="/find-my-utilities">Find my utilities</Link> · verify service territory.</li>
           <li><Link className={linkClass} to="/texas-homeownership-cost-calculator">Estimate homeownership costs</Link> · enter your actual assumptions.</li>
@@ -110,7 +130,7 @@ export function StatewideMunicipalityExplorer(){
       </section>
       <aside className="mt-6 border-t border-border pt-4 text-sm leading-6 text-muted-foreground">
         <h3 className="font-semibold text-foreground">Official source and methodology</h3>
-        <a className={linkClass} href={roster.source}>Census Current/BAS27 Texas incorporated places</a> · source boundary date {roster.sourceBoundaryDate}. <a className={linkClass} href="https://www.census.gov/programs-surveys/bas.html">Boundary and Annexation Survey methodology</a>. {hasHousing?<><a className={linkClass} href="https://www.census.gov/programs-surveys/acs/data/summary-file.2024.html">Census 2024 ACS summary file</a>. </>:null}{hasCounty?<a className={linkClass} href={supporting.countyParts?.source}>Official incorporated-place boundary source</a>:null}{supporting.countyParts?.countySource?<> · <a className={linkClass} href={supporting.countyParts.countySource}>Official county boundary source</a></>:null} CSV includes raw ACS missing codes; negative sentinel display values are intentionally absent from numeric columns. This independent research tool does not establish current parcel-level legal boundaries or offer financial advice.
+        <a className={linkClass} href={roster.source}>Census Current/BAS27 Texas incorporated places</a> · source boundary date {roster.sourceBoundaryDate}. <a className={linkClass} href="https://www.census.gov/programs-surveys/bas.html">Boundary and Annexation Survey methodology</a>. {hasHousing?<><a className={linkClass} href="https://www.census.gov/programs-surveys/acs/data/summary-file.2024.html">Census 2024 ACS summary file</a>. </>:null}{hasCounty?<a className={linkClass} href={supporting.countyParts?.source}>Official incorporated-place boundary source</a>:null}{supporting.countyParts?.countySource?<> · <a className={linkClass} href={supporting.countyParts.countySource}>Official county boundary source</a></>:null} {hasNeutral?<><a className={linkClass} href="https://www2.census.gov/programs-surveys/acs/tech_docs/subject_definitions/2024_ACSSubjectDefinitions.pdf">ACS 2024 subject definitions</a> · <a className={linkClass} href="https://data.census.gov/table/ACSDT5Y2024.B01003">Population</a> · <a className={linkClass} href="https://data.census.gov/table/ACSDT5Y2024.B19013">Household income</a> · <a className={linkClass} href="https://data.census.gov/table/ACSDT5Y2024.B25003">Housing tenure</a> · <a className={linkClass} href="https://data.census.gov/table/ACSDT5Y2024.B08303">Commute workers</a> · <a className={linkClass} href="https://data.census.gov/table/ACSDT5Y2024.B08013">Aggregate commute minutes</a>. </>:null}CSV includes raw ACS missing codes; negative sentinel display values are intentionally absent from numeric columns. This independent research tool does not establish current parcel-level legal boundaries or offer financial advice.
       </aside>
     </section>
   </Container>;

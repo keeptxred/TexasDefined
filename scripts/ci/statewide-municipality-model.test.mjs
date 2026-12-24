@@ -66,3 +66,22 @@ test('integrated original source assets reconcile all legal places without assum
  const reno=r.filter(x=>x.name==='Reno');assert.equal(reno.length,2);assert.notEqual(reno[0].housing[0],reno[1].housing[0]);
  assert.equal(r.find(x=>x.geoid==='4870070').counties[0].name,'Cameron County');
 });
+
+test('neutral actual ACS exact incorporated joins preserve historical CDP exclusion and no imputation',()=>{
+ const housing=JSON.parse(readFileSync('src/data/texas-investor-market.snapshot.json','utf8'));
+ const neutral=JSON.parse(readFileSync('src/data/acs-2024-neutral-aggregates.json','utf8'));
+ const r=buildMunicipalities(roster.rows,TEXAS_COUNTIES,{housing,neutral});
+ assert.equal(r.filter(x=>x.neutral).length,1228);
+ assert.ok(neutral.rows['1600000US4808800']);assert.equal(r.find(x=>x.geoid==='4808800').neutral,undefined);
+ assert.equal(r.find(x=>x.geoid==='4870070').neutral,undefined);
+ assert.equal(r.filter(x=>x.neutral?.[2]>=0).length,1188);
+ assert.equal(r.filter(x=>x.neutral?.[3]>=0).length,1175);
+ assert.equal(r.filter(x=>x.neutral?.[10]>0&&x.neutral?.[12]>0).length,1209);
+ const h=r.find(x=>x.geoid==='4835000');assert.deepEqual(h.neutral,[2328253,196,64813,822,930404,3659,391519,4830,538885,4871,978341,7818,26646980,315288]);
+ const csv=municipalityCsv([h],roster.sourceBoundaryDate,housing.release,undefined,neutral.vintage);
+ assert.match(csv,/Derived mean one-way commute minutes \(MOE not calculated\)/);
+ assert.ok(csv.includes('"27.24"'));
+ assert.throws(()=>buildMunicipalities(roster.rows,TEXAS_COUNTIES,{housing,neutral:{...neutral,rows:{}}}));
+ const bad={...neutral,rows:{...neutral.rows,'1600000US4835000':[...h.neutral.slice(0,4),1,...h.neutral.slice(5)]}};
+ assert.throws(()=>buildMunicipalities(roster.rows,TEXAS_COUNTIES,{housing,neutral:bad}));
+});

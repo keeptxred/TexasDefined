@@ -123,6 +123,7 @@ import { Route as TexasConjuntoTejanoRouteImport } from './routes/texas-conjunto
 import { Route as TexasComptrollerRouteImport } from './routes/texas-comptroller'
 import { Route as TexasCollegeTownsRouteImport } from './routes/texas-college-towns'
 import { Route as TexasClosingCostCalculatorRouteImport } from './routes/texas-closing-cost-calculator'
+import { Route as TexasCityPropertyTaxRatesRouteImport } from './routes/texas-city-property-tax-rates'
 import { Route as TexasCitiesNatureJobsRouteImport } from './routes/texas-cities-nature-jobs'
 import { Route as TexasChiliConCarneHistoryRouteImport } from './routes/texas-chili-con-carne-history'
 import { Route as TexasChickenFriedSteakGuideRouteImport } from './routes/texas-chicken-fried-steak-guide'
@@ -1356,6 +1357,14 @@ const TexasClosingCostCalculatorRoute =
     getParentRoute: () => rootRouteImport,
   } as any).lazy(() =>
     import('./routes/texas-closing-cost-calculator.lazy').then((d) => d.Route),
+  )
+const TexasCityPropertyTaxRatesRoute =
+  TexasCityPropertyTaxRatesRouteImport.update({
+    id: '/texas-city-property-tax-rates',
+    path: '/texas-city-property-tax-rates',
+    getParentRoute: () => rootRouteImport,
+  } as any).lazy(() =>
+    import('./routes/texas-city-property-tax-rates.lazy').then((d) => d.Route),
   )
 const TexasCitiesNatureJobsRoute = TexasCitiesNatureJobsRouteImport.update({
   id: '/texas-cities-nature-jobs',
@@ -4092,6 +4101,7 @@ export interface FileRoutesByFullPath {
   '/texas-chicken-fried-steak-guide': typeof TexasChickenFriedSteakGuideRoute
   '/texas-chili-con-carne-history': typeof TexasChiliConCarneHistoryRoute
   '/texas-cities-nature-jobs': typeof TexasCitiesNatureJobsRoute
+  '/texas-city-property-tax-rates': typeof TexasCityPropertyTaxRatesRoute
   '/texas-closing-cost-calculator': typeof TexasClosingCostCalculatorRoute
   '/texas-college-towns': typeof TexasCollegeTownsRoute
   '/texas-comptroller': typeof TexasComptrollerRoute
@@ -4636,6 +4646,7 @@ export interface FileRoutesByTo {
   '/texas-chicken-fried-steak-guide': typeof TexasChickenFriedSteakGuideRoute
   '/texas-chili-con-carne-history': typeof TexasChiliConCarneHistoryRoute
   '/texas-cities-nature-jobs': typeof TexasCitiesNatureJobsRoute
+  '/texas-city-property-tax-rates': typeof TexasCityPropertyTaxRatesRoute
   '/texas-closing-cost-calculator': typeof TexasClosingCostCalculatorRoute
   '/texas-college-towns': typeof TexasCollegeTownsRoute
   '/texas-comptroller': typeof TexasComptrollerRoute
@@ -5182,6 +5193,7 @@ export interface FileRoutesById {
   '/texas-chicken-fried-steak-guide': typeof TexasChickenFriedSteakGuideRoute
   '/texas-chili-con-carne-history': typeof TexasChiliConCarneHistoryRoute
   '/texas-cities-nature-jobs': typeof TexasCitiesNatureJobsRoute
+  '/texas-city-property-tax-rates': typeof TexasCityPropertyTaxRatesRoute
   '/texas-closing-cost-calculator': typeof TexasClosingCostCalculatorRoute
   '/texas-college-towns': typeof TexasCollegeTownsRoute
   '/texas-comptroller': typeof TexasComptrollerRoute
@@ -5731,6 +5743,7 @@ export interface FileRouteTypes {
     | '/texas-chicken-fried-steak-guide'
     | '/texas-chili-con-carne-history'
     | '/texas-cities-nature-jobs'
+    | '/texas-city-property-tax-rates'
     | '/texas-closing-cost-calculator'
     | '/texas-college-towns'
     | '/texas-comptroller'
@@ -6275,6 +6288,7 @@ export interface FileRouteTypes {
     | '/texas-chicken-fried-steak-guide'
     | '/texas-chili-con-carne-history'
     | '/texas-cities-nature-jobs'
+    | '/texas-city-property-tax-rates'
     | '/texas-closing-cost-calculator'
     | '/texas-college-towns'
     | '/texas-comptroller'
@@ -6820,6 +6834,7 @@ export interface FileRouteTypes {
     | '/texas-chicken-fried-steak-guide'
     | '/texas-chili-con-carne-history'
     | '/texas-cities-nature-jobs'
+    | '/texas-city-property-tax-rates'
     | '/texas-closing-cost-calculator'
     | '/texas-college-towns'
     | '/texas-comptroller'
@@ -7368,6 +7383,7 @@ export interface RootRouteChildren {
   TexasChickenFriedSteakGuideRoute: typeof TexasChickenFriedSteakGuideRoute
   TexasChiliConCarneHistoryRoute: typeof TexasChiliConCarneHistoryRoute
   TexasCitiesNatureJobsRoute: typeof TexasCitiesNatureJobsRoute
+  TexasCityPropertyTaxRatesRoute: typeof TexasCityPropertyTaxRatesRoute
   TexasClosingCostCalculatorRoute: typeof TexasClosingCostCalculatorRoute
   TexasCollegeTownsRoute: typeof TexasCollegeTownsRoute
   TexasComptrollerRoute: typeof TexasComptrollerRoute
@@ -8504,6 +8520,13 @@ declare module '@tanstack/react-router' {
       path: '/texas-closing-cost-calculator'
       fullPath: '/texas-closing-cost-calculator'
       preLoaderRoute: typeof TexasClosingCostCalculatorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/texas-city-property-tax-rates': {
+      id: '/texas-city-property-tax-rates'
+      path: '/texas-city-property-tax-rates'
+      fullPath: '/texas-city-property-tax-rates'
+      preLoaderRoute: typeof TexasCityPropertyTaxRatesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/texas-cities-nature-jobs': {
@@ -12257,6 +12280,7 @@ const rootRouteChildren: RootRouteChildren = {
   TexasChickenFriedSteakGuideRoute: TexasChickenFriedSteakGuideRoute,
   TexasChiliConCarneHistoryRoute: TexasChiliConCarneHistoryRoute,
   TexasCitiesNatureJobsRoute: TexasCitiesNatureJobsRoute,
+  TexasCityPropertyTaxRatesRoute: TexasCityPropertyTaxRatesRoute,
   TexasClosingCostCalculatorRoute: TexasClosingCostCalculatorRoute,
   TexasCollegeTownsRoute: TexasCollegeTownsRoute,
   TexasComptrollerRoute: TexasComptrollerRoute,

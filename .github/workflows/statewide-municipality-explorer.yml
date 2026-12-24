@@ -4,10 +4,10 @@ on:
     paths:
       - 'src/data/statewide-municipalit*'
       - 'src/data/texas-investor-market.snapshot.json'
+      - 'src/data/acs-2024-neutral-aggregates.json'
+      - 'src/lib/acs-neutral-aggregates.ts'
+      - 'scripts/acs-neutral-aggregates.test.mjs'
       - 'scripts/data/validate-statewide-municipality-county-geometry.test.mjs'
-      - 'scripts/data/statewide-municipality-geometry-refresh*'
-      - 'scripts/data/research-statewide-municipality-county-geometry-2026.py'
-      - '.github/workflows/statewide-municipality-geometry-refresh.yml'
       - 'src/components/directories/StatewideMunicipalityExplorer.tsx'
       - 'src/routes/browse.cities*'
       - 'scripts/ci/statewide-municipalit*'
@@ -26,7 +26,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --experimental-strip-types --test scripts/ci/statewide-municipality-model.test.mjs scripts/data/validate-statewide-municipality-county-geometry.test.mjs scripts/data/statewide-municipality-geometry-refresh.test.mjs
+      - run: node --experimental-strip-types --test scripts/acs-neutral-aggregates.test.mjs scripts/ci/statewide-municipality-model.test.mjs scripts/data/validate-statewide-municipality-county-geometry.test.mjs scripts/data/statewide-municipality-geometry-refresh.test.mjs
       - run: npm ci --ignore-scripts
       - name: Install isolated browser test driver
         run: |
