@@ -46,7 +46,7 @@ try{
    // Add to actual compiled market finder browser test after hydration, for widths 320,390,1366.
 const context=p.locator('details[data-market-context]');
 await context.locator('summary').click();
-await page.locator('[data-market-context-body][data-hydrated="true"]').waitFor();
+await p.locator('[data-market-context-body][data-hydrated="true"]').waitFor();
 assert.equal(await context.getByLabel('Benchmark county',{exact:true}).inputValue(),'');
 await context.getByLabel('Benchmark county',{exact:true}).selectOption('48201');
 await context.getByRole('row',{name:/2025 \+0\.62%/}).waitFor();
