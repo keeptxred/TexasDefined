@@ -7,6 +7,7 @@ const FILE='src/data/events/bryan-first-friday-2027.server.ts';
 const AGENT='TexasDefined-Events-Research/1.0 (+https://texasdefined.com/about)';
 const limits={maxBytes:1000000,timeout:18000};
 export const exactSources={
+ 'bryan-station-36-christmas-eve-dinner:2026-12-24':{name:'Christmas Eve Dinner',address:'120 S. Main St.',url:'https://www.lasalle-hotel.com/upcoming-events'},
  'bryan-nye-bar-crawl:2026-12-31':{name:'Tie-ing Up The Year: A Downtown Bryan Bar Crawl',address:'105 South Main Street',url:'https://www.eventbrite.com/e/tie-ing-up-the-year-a-downtown-bryan-bar-crawl-tickets-2006751216910'},
  'bryan-messina-hof-john-15-pruning:2027-01-10':{name:'John 15 Pruning Experience: Faith, Fellowship, & Reflection in the Vineyard',address:'4545 Old Reliance Road',url:'https://messinahof.com/events/john-15-pruning-experience/'},
  'bryan-messina-hof-john-15-pruning:2027-01-15':{name:'John 15 Pruning Experience: Faith, Fellowship, & Reflection in the Vineyard',address:'4545 Old Reliance Road',url:'https://messinahof.com/events/john-15-pruning-experience/var/ri-1.l-L1/'},
