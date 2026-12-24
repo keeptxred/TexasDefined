@@ -7,6 +7,8 @@ const canonicalPath = '/property-tax-calculators';
 const description = 'Free Texas property-tax calculators using official local taxing-unit rates for parcel estimates, major-county and city scenarios, bill breakdowns, comparisons, homestead savings, protests, escrow and more.';
 
 const tools = [
+  ['City property-tax rate comparison', 'Search all official municipal taxing-unit records by city or county, compare adopted and no-new-revenue rates, estimate city tax, and export source-linked CSV.', '/texas-city-property-tax-rates', 'I want to compare city tax rates'],
+
   ['Property tax estimator', 'Choose the county, school district, city and applicable special districts, then estimate annual and monthly property tax from finalized Comptroller-reported rates.', '/texas-property-tax-estimator', 'I want to estimate taxes for a property'],
   ['Property-tax bill breakdown', 'See how county, school, city and selected special-district rates contribute to the combined local property-tax burden.', '/texas-property-tax-bill-breakdown', 'I want to see where the tax bill goes'],
   ['County / location comparison', 'Build two exact local taxing-unit scenarios and compare annual and monthly property-tax cost instead of relying on county averages.', '/texas-property-tax-county-comparison-calculator', 'I am comparing places to live'],

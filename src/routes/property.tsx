@@ -37,6 +37,7 @@ const calculators = [
   { to: '/texas-property-tax-estimator', label: 'Official-Rate Property Tax Estimator', body: 'Build a parcel tax scenario from finalized county, school-district, city and special-district rates.' },
   { to: '/texas-property-tax-bill-breakdown', label: 'Tax Bill Breakdown', body: 'See what share of a combined rate comes from each selected taxing unit.' },
   { to: '/texas-property-tax-county-comparison-calculator', label: 'Location Comparison', body: 'Compare two exact local taxing-unit scenarios instead of county averages.' },
+  { to: '/texas-city-property-tax-rates', label: 'City Tax Rate Comparison', body: 'Search official municipal rates by city and county with no-new-revenue benchmarks, five-year history and source-linked CSV downloads.' },
   { to: '/texas-property-tax-rate-history', label: 'Rate History Explorer', body: 'Track counties, cities, school districts, municipal utility districts and other taxing units across retained annual files.' },
   { to: '/texas-mud-tax-impact-calculator', label: 'Utility / Special-District Impact', body: 'Measure the annual, monthly and long-term impact of a special-district rate.' },
   { to: '/texas-homeownership-cost-calculator', label: 'Homeownership Cost Calculator', body: 'Add official-rate property taxes, insurance, financing and recurring ownership costs.' },
