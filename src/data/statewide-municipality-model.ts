@@ -74,10 +74,16 @@ export function buildMunicipalities(rows:readonly MunicipalityRow[],counties:rea
     return {geoid,name,legalName,status,lat,lon,housing,neutral,counties:partsById.get(geoid)??[],countyCaveats:caveatsById.get(geoid)??[],guideSlug:guide&&eligibleGuides.has(guide)?guide:undefined};
   });
 }
-export type MunicipalityFilter = { search:string; status:'all'|'A'|'I'; county:string; sort:'name'|'rent'|'value' };
+export type MunicipalityFilter = { search:string; status:'all'|'A'|'I'; county:string; sort:'name'|'rent'|'value'; maxRent?:number; maxValue?:number; maxCommute?:number };
+// Inclusive user-chosen historical estimates, never a weighted city ranking.
+export function matchesMunicipalityLimits(r:Municipality,filter:Pick<MunicipalityFilter,'maxRent'|'maxValue'|'maxCommute'>){
+  const commute=r.neutral?readNeutralAggregates(r.neutral).meanOneWayMinutes:undefined;
+  const meets=(estimate:number|null|undefined,max:number|undefined)=>max===undefined||(Number.isFinite(max)&&max>=0&&estimate!=null&&Number.isFinite(estimate)&&estimate>=0&&estimate<=max);
+  return meets(r.housing?.[3],filter.maxRent)&&meets(r.housing?.[5],filter.maxValue)&&meets(commute,filter.maxCommute);
+}
 export function filterMunicipalities(records:readonly Municipality[],filter:MunicipalityFilter){
   const query=filter.search.trim().toLowerCase();
-  const result=records.filter(r=>(filter.status==='all'||r.status===filter.status)&&(!filter.county||r.counties.some(c=>c.code===filter.county))&&(!query||[r.name,r.legalName,r.geoid,...r.counties.map(c=>c.name)].some(v=>v.toLowerCase().includes(query))));
+  const result=records.filter(r=>matchesMunicipalityLimits(r,filter)&&(filter.status==='all'||r.status===filter.status)&&(!filter.county||r.counties.some(c=>c.code===filter.county))&&(!query||[r.name,r.legalName,r.geoid,...r.counties.map(c=>c.name)].some(v=>v.toLowerCase().includes(query))));
   const measure=(r:Municipality)=>filter.sort==='rent'?r.housing?.[3]:r.housing?.[5];
   return result.sort((a,b)=>{
     if(filter.sort!=='name'){
