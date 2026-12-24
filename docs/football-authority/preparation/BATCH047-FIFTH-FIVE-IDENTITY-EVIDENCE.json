@@ -1,0 +1,40 @@
+{
+  "status": "SOURCE_PREP_ONLY",
+  "records": [
+    {
+      "slug": "spring",
+      "mascot": "Lions",
+      "identitySource": "https://www.springisd.org/o/SHS/live-feed?page_no=7",
+      "watch": "https://shs.springisd.org/page/athletics",
+      "held": false
+    },
+    {
+      "slug": "spring-dekaney",
+      "mascot": "Wildcats",
+      "identitySource": "https://dhs.springisd.org/",
+      "watch": "https://dhs.springisd.org/o/dhs/athletics",
+      "held": false
+    },
+    {
+      "slug": "spring-westfield",
+      "mascot": "Mustangs",
+      "identitySource": "https://whs.springisd.org/o/whs/page/about-westfield",
+      "watch": "https://whs.springisd.org/athletics",
+      "held": false
+    },
+    {
+      "slug": "springtown",
+      "mascot": "Porcupines",
+      "identitySource": "https://www.springtownisd.net/o/shs/",
+      "watch": "https://www.springtownisd.net/o/shs/athletics",
+      "held": false
+    },
+    {
+      "slug": "spur",
+      "mascot": "Bulldogs",
+      "identitySource": "https://www.spurbulldogs.com/",
+      "watch": "https://www.spurbulldogs.com/athletics",
+      "held": false
+    }
+  ]
+}

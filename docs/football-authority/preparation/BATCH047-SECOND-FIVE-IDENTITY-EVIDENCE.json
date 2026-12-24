@@ -1,0 +1,40 @@
+{
+  "status": "SOURCE_PREP_ONLY",
+  "records": [
+    {
+      "slug": "slaton",
+      "mascot": "Tigers",
+      "identitySource": "https://www.slatonisd.net/36281_3",
+      "watch": "https://slatonisd.net/36266_3",
+      "held": false
+    },
+    {
+      "slug": "smithville",
+      "mascot": "Tigers",
+      "identitySource": "https://www.smithvilleisd.org/page/tiger-stadium/",
+      "watch": "https://shs.smithvilleisd.org/o/shs/page/athletics",
+      "held": false
+    },
+    {
+      "slug": "smyer",
+      "mascot": "Bobcats",
+      "identitySource": "https://www.smyer-isd.org/",
+      "watch": "https://www.smyer-isd.org/37055_2",
+      "held": false
+    },
+    {
+      "slug": "snook",
+      "mascot": "Bluejays",
+      "identitySource": "https://www.snookisd.org/athletics-2",
+      "watch": "https://www.snookisd.org/athletics-2",
+      "held": false
+    },
+    {
+      "slug": "snyder",
+      "mascot": "Tigers",
+      "identitySource": "https://www.snyderisd.net/article/3169595",
+      "watch": "https://www.snyderisd.net/page/athletics",
+      "held": false
+    }
+  ]
+}
