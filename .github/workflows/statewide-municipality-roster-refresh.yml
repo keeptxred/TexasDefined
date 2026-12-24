@@ -1,0 +1,85 @@
+name: Apply verified statewide municipality source changes
+on:
+  workflow_run:
+    workflows: ['Statewide Texas municipality authority coverage']
+    branches: [main]
+    types: [completed]
+  pull_request:
+    paths:
+      - 'scripts/data/statewide-municipality-roster-refresh*'
+      - 'src/data/statewide-municipalities.bas27.json'
+      - '.github/workflows/statewide-municipality-roster-refresh.yml'
+permissions:
+  contents: read
+concurrency:
+  group: statewide-municipality-roster-${{ github.event_name == 'workflow_run' && 'main' || github.ref }}
+  cancel-in-progress: false
+jobs:
+  controls:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test scripts/data/statewide-municipality-roster-refresh.test.mjs
+  correction:
+    if: github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.head_repository.full_name == github.repository && (github.event.workflow_run.event == 'schedule' || github.event.workflow_run.event == 'workflow_dispatch')
+    needs: controls
+    permissions:
+      actions: read
+      contents: write
+      pull-requests: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify exact trusted audit artifact and prepare any corrective draft
+        env:
+          GH_TOKEN: ${{ github.token }}
+          AUDIT_RUN_ID: ${{ github.event.workflow_run.id }}
+          AUDIT_SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          set -euo pipefail
+          [[ "$AUDIT_RUN_ID" =~ ^[1-9][0-9]*$ && "$AUDIT_SHA" =~ ^[0-9a-f]{40}$ ]]
+          test "$(git rev-parse HEAD)" = "$AUDIT_SHA"
+          git fetch --no-tags origin main
+          test "$(git rev-parse origin/main)" = "$AUDIT_SHA"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$AUDIT_RUN_ID" | jq -e --arg sha "$AUDIT_SHA" --arg repo "$GITHUB_REPOSITORY" '.head_sha==$sha and .head_branch=="main" and .head_repository.full_name==$repo and .status=="completed" and .conclusion=="success" and (.event=="schedule" or .event=="workflow_dispatch") and (.path|split("@")[0])==".github/workflows/audit-statewide-texas-towns.yml"' >/dev/null
+          gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/actions/runs/$AUDIT_RUN_ID/artifacts?name=statewide-town-authority-coverage&per_page=100" > "$RUNNER_TEMP/municipality-artifacts.json"
+          export ARTIFACT_ID=$(jq -er '[.[].artifacts[]|select(.name=="statewide-town-authority-coverage" and .expired==false)]|if length==1 then .[0].id else error("artifact identity") end' "$RUNNER_TEMP/municipality-artifacts.json")
+          export ARTIFACT_SHA256=$(jq -er '[.[].artifacts[]|select(.name=="statewide-town-authority-coverage" and .expired==false)][0].digest|sub("^sha256:";"")' "$RUNNER_TEMP/municipality-artifacts.json")
+          [[ "$ARTIFACT_ID" =~ ^[1-9][0-9]*$ && "$ARTIFACT_SHA256" =~ ^[0-9a-f]{64}$ ]]
+          curl --fail --silent --show-error --location --header "Authorization: Bearer $GH_TOKEN" --header 'Accept: application/vnd.github+json' "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/$ARTIFACT_ID/zip" --output "$RUNNER_TEMP/municipality.zip"
+          printf '%s  %s\n' "$ARTIFACT_SHA256" "$RUNNER_TEMP/municipality.zip" | sha256sum -c -
+          python - "$RUNNER_TEMP/municipality.zip" "$RUNNER_TEMP/municipality-audit.json" <<'PY'
+          import sys,zipfile
+          with zipfile.ZipFile(sys.argv[1]) as z:
+              assert z.namelist()==["statewide-town-gaps.json"] and z.testzip() is None
+              assert z.getinfo(z.namelist()[0]).file_size<3_000_000
+              with open(sys.argv[2],"wb") as f:f.write(z.read(z.namelist()[0]))
+          PY
+          file=src/data/statewide-municipalities.bas27.json
+          node scripts/data/statewide-municipality-roster-refresh.mjs "$RUNNER_TEMP/municipality-audit.json" --apply-verified
+          if git diff --quiet HEAD; then exit 0; fi
+          test "$(git diff --name-only HEAD)" = "$file"
+          pending=$(gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/pulls?base=main&state=open&per_page=100")
+          count=$(jq '[.[][]|select(.head.ref|startswith("automation/statewide-municipalities-"))]|length' <<< "$pending")
+          if [ "$count" != 0 ]; then echo "::error::A corrective draft already exists; reconcile exact source before replacing"; exit 1; fi
+          git fetch --no-tags origin main
+          test "$(git rev-parse origin/main)" = "$AUDIT_SHA"
+          branch="automation/statewide-municipalities-$AUDIT_RUN_ID"
+          git switch -c "$branch"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- "$file"
+          git commit -m "data: apply verified statewide municipality source correction"
+          git push origin "$branch"
+          gh pr create --draft --base main --head "$branch" --title "Correct verified statewide municipality roster" --body "Exact successful official-roster audit $AUDIT_RUN_ID, artifact $ARTIFACT_ID, verified SHA256 $ARTIFACT_SHA256. Only exact same-edition legal identity-preserving coordinate corrections; no new routes, no new ACS or county vintage claims. Review official evidence and protected checks before merge."
