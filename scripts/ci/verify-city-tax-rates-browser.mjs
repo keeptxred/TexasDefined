@@ -14,6 +14,12 @@ const report={sourceCommit:process.env.GITHUB_SHA,sourceHash:current.sourceSha25
 mkdirSync('artifacts/city-tax-rate-qa',{recursive:true});
 const browser=await chromium.launch({executablePath:process.env.CHROME_BIN,headless:true,args:['--no-sandbox']});
 try{
+ for(const origin of origins){
+  const sitemap = await fetch(origin+'/sitemap.xml',{headers:{'Cache-Control':'no-cache'},signal:AbortSignal.timeout(30000)});
+  assert.equal(sitemap.status,200,'primary sitemap '+origin);
+  const xml=await sitemap.text();
+  assert.equal(xml.split('<loc>https://texasdefined.com'+path+'</loc>').length-1,1,'exact single canonical city tool sitemap entry '+origin);
+ }
  for(const origin of origins) for(const width of [320,390,1366]){
   const context=await browser.newContext({viewport:{width,height:950},acceptDownloads:true});
   try{
@@ -38,10 +44,10 @@ try{
    assert.match(download.suggestedFilename(),new RegExp(''+current.year+'-filtered.csv$'));
    const file=await download.path();const csv=readFileSync(file,'utf8');
    assert.equal(csv.trim().split('\r\n').length,2);assert.ok(csv.includes('101-124-03')&&csv.includes(current.sourceSha256));
-   await p.getByLabel('Tax year',{exact:true}).selectOption(String(years[0]));
+   await p.getByRole('combobox',{name:'Tax year',exact:true}).selectOption(String(years[0]));
    await p.getByRole('table',{name:new RegExp(years[0]+' official municipal')}).getByRole('row').filter({hasText:'101-124-03'}).waitFor();
    await p.goto(origin+path+'?county=harris',{waitUntil:'domcontentloaded',timeout:45000});
-   await p.getByLabel('County',{exact:true}).waitFor();assert.equal(await p.getByLabel('County',{exact:true}).inputValue(),'Harris');
+   await p.getByRole('combobox',{name:'County',exact:true}).waitFor();assert.equal(await p.getByRole('combobox',{name:'County',exact:true}).inputValue(),'Harris');
    assert.equal(errors.length,0,errors.join('\n'));
    const screenshot='artifacts/city-tax-rate-qa/'+(origin===origins[0]?'canonical':'worker')+'-'+width+'.png';
    await p.screenshot({path:screenshot,fullPage:true});
