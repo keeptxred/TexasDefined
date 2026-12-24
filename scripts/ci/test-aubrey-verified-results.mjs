@@ -218,11 +218,32 @@ test('contradictions of already authored game finals cannot silently pass',()=>{
 test('Aubrey results remain citation-backed without a paid scheduled publisher',()=>{
   const workflow=readFileSync('.github/workflows/aubrey-verified-score-sync.yml','utf8');
   const shared=readFileSync('.github/workflows/refresh-football-scores-brackets.yml','utf8');
-  assert.ok(workflow.includes('group: aubrey-historical-score-tests'));
+  // Keep every PR validation independent while retaining the original global
+  // serialization key for dispatch and all non-PR events.
+  assertOwnedPrConcurrency(workflow,'aubrey-historical-score-tests');
   assert.ok(workflow.includes('node --test scripts/ci/test-aubrey-verified-results.mjs'));
   assert.ok(!workflow.includes('AUBREY_SCORE_FEED_PRIMARY_URL'));
   assert.ok(!workflow.includes('gh pr create'));
   assert.ok(!workflow.includes('schedule:'));
   assert.ok(shared.includes('inventory-statewide-football-scores.mjs --inventory'));
   assert.ok(shared.includes('research-statewide-football-scores.mjs --research'));
+});
+
+function assertOwnedPrConcurrency(source,group) {
+  const expected="  group: ${{ github.event_name == 'pull_request' && github.event.pull_request.number && format('"+group+"-pr-{0}', github.event.pull_request.number) || '"+group+"' }}";
+  const actual=source.match(/^concurrency:\n  group: .*\n  cancel-in-progress: .*$/m)?.[0];
+  assert.equal(actual,"concurrency:\n"+expected+"\n  cancel-in-progress: false");
+}
+test('historical Aubrey and Fort Davis PR groups preserve exact global non-PR serialization',()=>{
+  for(const [path,group] of [
+    ['.github/workflows/aubrey-verified-score-sync.yml','aubrey-historical-score-tests'],
+    ['.github/workflows/verify-fort-davis-browser.yml','football-authority-fort-davis-browser-production'],
+  ]) {
+    const source=readFileSync(path,'utf8');
+    assertOwnedPrConcurrency(source,group);
+    assert.throws(()=>assertOwnedPrConcurrency(source.replace(/  group: .*\n/,"  group: "+group+"\n"),group));
+    assert.throws(()=>assertOwnedPrConcurrency(source.replace('github.event.pull_request.number) ||','github.run_id) ||'),group));
+    assert.throws(()=>assertOwnedPrConcurrency(source.replace("|| '"+group+"'","|| 'other-group'"),group));
+    assert.throws(()=>assertOwnedPrConcurrency(source.replace('cancel-in-progress: false','cancel-in-progress: true'),group));
+  }
 });
