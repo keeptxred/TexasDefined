@@ -15,85 +15,48 @@
     "NOT_REVIEWED": 193
   },
   "batch": {
-    "number": 45,
+    "number": 46,
     "slugs": [
-      "san-antonio-lee",
-      "san-antonio-legacy",
-      "san-antonio-macarthur",
-      "san-antonio-madison",
-      "san-antonio-mccollum",
-      "san-antonio-memorial",
-      "san-antonio-reagan",
-      "san-antonio-roosevelt",
-      "san-antonio-southside",
-      "san-antonio-southwest",
-      "san-antonio-veterans-memorial",
-      "san-antonio-wagner",
-      "san-antonio-young-mens-leadership",
-      "san-augustine",
-      "san-benito",
-      "san-diego",
-      "san-elizario",
-      "san-marcos",
-      "san-perlita",
-      "san-saba",
-      "sanderson",
-      "sanford-fritch",
-      "sanger",
-      "santa-anna",
-      "santa-fe"
+      "santa-gertrudis-acad",
+      "santa-maria",
+      "santa-rosa",
+      "santo",
+      "saratoga-west-hardin",
+      "savoy",
+      "schertz-clemens",
+      "schertz-john-paul-ii",
+      "schulenburg",
+      "scurry-rosser",
+      "seagraves",
+      "sealy",
+      "seguin",
+      "seminole",
+      "seymour",
+      "shallowater",
+      "shamrock",
+      "sharyland-pioneer",
+      "shelbyville",
+      "sheldon-king",
+      "shepherd",
+      "sherman",
+      "shiner",
+      "sidney",
+      "sierra-blanca"
     ],
-    "state": "VERIFIED_BATCH_045_COMPLETE_WITH_TWO_RESERVED_HOLDS",
-    "dateAssigned": "2026-12-23",
-    "selectionRule": "Exactly 23 ordinary technical certifications from Batch045, with two reserved holds, authorized for this batch only",
-    "individuallyVerified": 23,
-    "remainingAssigned": 2,
-    "assignmentBranch": "ops/football-b045-protected-intake-20261223",
+    "state": "ASSIGNED_BATCH_046",
+    "dateAssigned": "2026-12-24",
+    "selectionRule": "First 25 unreserved NOT_REVIEWED schools from exact certified Batch045",
+    "individuallyVerified": 0,
+    "remainingAssigned": 25,
+    "assignmentBranch": "draft/football-b046-intake-20261224",
     "maxSchoolsPerBatch": 25,
     "currentSchool": null,
-    "nextSchool": null,
-    "implementedOnBranch": 23,
-    "remainingToImplement": 2,
-    "remainingToVerify": 2,
-    "notes": "San Antonio Legacy duplicate alias and San Perlita unverified varsity remain reserved in Batch045 and NOT_REVIEWED. No next assignment or Google indexing, manual accessibility, photo rights or human editorial signoff claims.",
-    "noNextBatchAssigned": true,
-    "heldNotReviewed": [
-      "san-antonio-legacy",
-      "san-perlita"
-    ],
-    "oneTimeApproval": {
-      "questionMessageId": "Sentinel_fcb89c6d2d1c819191468568173c5a2a",
-      "responseMessageId": "Sentinel_45c8ba795930819180cd132e9fb5a6e4"
-    },
-    "technicalAcceptance": {
-      "sourceCommit": "58aa0637c675d08404f9b3e23f563f2a4301051c",
-      "deploymentRunId": 51447871169,
-      "deploymentRunAttempt": 1,
-      "ledgerId": 8805063777,
-      "worker": "feeddd3e-d075-462c-838d-c4c47b6ec2a3",
-      "chromeRunId": 51452220936,
-      "chromeRunAttempt": 1,
-      "chromeJobId": 158996280051,
-      "artifactId": 17712188912,
-      "artifactBytes": 127192776,
-      "artifactSha256": "05f30c9325aecd75485ac5237fe5d61d00d191a1599765cd05ac167783045e69",
-      "schoolCount": 23,
-      "viewports": [
-        1366,
-        390,
-        320
-      ],
-      "schoolCasesPassed": 69,
-      "countyCasesPassed": 23,
-      "heldStatusCasesPassed": 12,
-      "supportCasesPassed": 24,
-      "independentPngDecodes": 105,
-      "googleSitemapEligible": 15,
-      "googlebotStagedBingOnly": 8,
-      "manifestGitBlob": "32f88377aecb637eda76323869aab5f061bce5e0",
-      "officialSourceWatchGitBlob": "239fab92a8de7b22423311bcb048b68b2c756c28",
-      "officialSourceWatchWorkflowGitBlob": "b9378fb84df0b672896075683bd93b11b1b02f39"
-    }
+    "nextSchool": "santa-gertrudis-acad",
+    "implementedOnBranch": 25,
+    "remainingToImplement": 0,
+    "remainingToVerify": 25,
+    "notes": "25 ordinary source-backed candidates, all NOT_REVIEWED. Separate signed Chrome and independent original audit before technical graduation.",
+    "noNextBatchAssigned": true
   },
   "statusValues": [
     "NOT_REVIEWED",
@@ -33198,7 +33161,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/3AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/santa-gertrudis-acad",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 46
     },
     {
       "id": "uil:santa-maria",
@@ -33212,7 +33175,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/2AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/santa-maria",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 46
     },
     {
       "id": "uil:santa-rosa",
@@ -33226,7 +33189,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/3AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/santa-rosa",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 46
     },
     {
       "id": "uil:santo",
@@ -33240,7 +33203,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/2AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/santo",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 46
     },
     {
       "id": "uil:saratoga-west-hardin",
@@ -33254,7 +33217,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/2AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/saratoga-west-hardin",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 46
     },
     {
       "id": "uil:savoy",
@@ -33268,7 +33231,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/1AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/savoy",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 46
     },
     {
       "id": "uil:schertz-clemens",
@@ -33282,7 +33245,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/6ABBFB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/schertz-clemens",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 46
     },
     {
       "id": "featured:schertz-john-paul-ii",
@@ -33296,7 +33259,7 @@
       "source": "src/data/high-school-football/featured-programs.ts",
       "url": "https://texasdefined.com/texas-high-school-football-teams/schertz-john-paul-ii",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 46
     },
     {
       "id": "uil:schulenburg",
@@ -33310,7 +33273,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/3AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/schulenburg",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 46
     },
     {
       "id": "uil:scurry-rosser",
@@ -33324,7 +33287,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/3AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/scurry-rosser",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 46
     },
     {
       "id": "uil:seagraves",
@@ -33338,7 +33301,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/2AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/seagraves",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 46
     },
     {
       "id": "uil:sealy",
@@ -33352,7 +33315,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/4AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/sealy",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 46
     },
     {
       "id": "uil:seguin",
@@ -33366,7 +33329,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/5AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/seguin",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 46
     },
     {
       "id": "uil:seminole",
@@ -33380,7 +33343,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/4AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/seminole",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 46
     },
     {
       "id": "uil:seymour",
@@ -33394,7 +33357,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/2AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/seymour",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 46
     },
     {
       "id": "uil:shallowater",
@@ -33408,7 +33371,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/3AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/shallowater",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 46
     },
     {
       "id": "uil:shamrock",
@@ -33422,7 +33385,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/2AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/shamrock",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 46
     },
     {
       "id": "uil:sharyland-pioneer",
@@ -33436,7 +33399,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/5AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/sharyland-pioneer",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 46
     },
     {
       "id": "uil:shelbyville",
@@ -33450,7 +33413,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/2AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/shelbyville",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 46
     },
     {
       "id": "uil:sheldon-king",
@@ -33464,7 +33427,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/6ABBFB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/sheldon-king",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 46
     },
     {
       "id": "uil:shepherd",
@@ -33478,7 +33441,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/4AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/shepherd",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 46
     },
     {
       "id": "uil:sherman",
@@ -33492,7 +33455,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/5AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/sherman",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 46
     },
     {
       "id": "uil:shiner",
@@ -33506,7 +33469,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/2AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/shiner",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 46
     },
     {
       "id": "uil:sidney",
@@ -33520,7 +33483,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/1AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/sidney",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 46
     },
     {
       "id": "uil:sierra-blanca",
@@ -33534,7 +33497,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/1AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/sierra-blanca",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 46
     },
     {
       "id": "uil:silsbee",
