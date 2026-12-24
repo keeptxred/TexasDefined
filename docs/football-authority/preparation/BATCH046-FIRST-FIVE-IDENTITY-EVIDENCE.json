@@ -1,0 +1,40 @@
+{
+  "status": "SOURCE_PREP_ONLY",
+  "records": [
+    {
+      "slug": "santa-gertrudis-acad",
+      "mascot": "Lions",
+      "identitySource": "https://www.sgisd.net/apps/pages/index.jsp?pREC_ID=1264427&type=d&uREC_ID=930817",
+      "watch": "https://www.sgisd.net/apps/pages/index.jsp?pREC_ID=1264427&type=d&uREC_ID=930817",
+      "held": false
+    },
+    {
+      "slug": "santa-maria",
+      "mascot": "Cougars",
+      "identitySource": "https://smhs.smisd.net/departments/athletics-07",
+      "watch": "https://smhs.smisd.net/departments/athletics-07",
+      "held": false
+    },
+    {
+      "slug": "santa-rosa",
+      "mascot": "Warriors",
+      "identitySource": "https://www.srtx.org/departments/athletics",
+      "watch": "https://www.srtx.org/departments/athletics",
+      "held": false
+    },
+    {
+      "slug": "santo",
+      "mascot": "Wildcats",
+      "identitySource": "https://shs.santoisd.net/",
+      "watch": "https://shs.santoisd.net/student-life/athletics/football",
+      "held": false
+    },
+    {
+      "slug": "saratoga-west-hardin",
+      "mascot": "Oilers",
+      "identitySource": "https://www.westhardin.org/68219_3",
+      "watch": "https://www.westhardin.org/68208_3",
+      "held": false
+    }
+  ]
+}

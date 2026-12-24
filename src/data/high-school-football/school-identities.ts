@@ -14,6 +14,29 @@ export type VerifiedFootballSchoolIdentity = {
 // Verify identities classification-first (6A, then 5A through 1A); the original user-supplied seed list
 // must never control profile availability, public order, or enrichment priority.
 export const VERIFIED_FOOTBALL_SCHOOL_IDENTITIES: readonly VerifiedFootballSchoolIdentity[] = [
+  // Batch046: append only exact new school identities, preserving earlier evidence.
+  {"slug": "santa-gertrudis-acad", "mascot": "Lions", "sourceUrl": "https://www.sgisd.net/apps/pages/index.jsp?pREC_ID=1264427&type=d&uREC_ID=930817", "sourceLabel": "Official school or district mascot evidence", "verifiedAt": "2026-12-17"},
+  {"slug": "santa-maria", "mascot": "Cougars", "sourceUrl": "https://smhs.smisd.net/departments/athletics-07", "sourceLabel": "Official school or district mascot evidence", "verifiedAt": "2026-12-17"},
+  {"slug": "santa-rosa", "mascot": "Warriors", "sourceUrl": "https://www.srtx.org/departments/athletics", "sourceLabel": "Official school or district mascot evidence", "verifiedAt": "2026-12-17"},
+  {"slug": "santo", "mascot": "Wildcats", "sourceUrl": "https://shs.santoisd.net/", "sourceLabel": "Official school or district mascot evidence", "verifiedAt": "2026-12-17"},
+  {"slug": "saratoga-west-hardin", "mascot": "Oilers", "sourceUrl": "https://www.westhardin.org/68219_3", "sourceLabel": "Official school or district mascot evidence", "verifiedAt": "2026-12-17"},
+  {"slug": "savoy", "mascot": "Cardinals", "sourceUrl": "https://www.savoyisd.org/athletics", "sourceLabel": "Official school or district mascot evidence", "verifiedAt": "2026-12-17"},
+  {"slug": "schertz-clemens", "mascot": "Buffaloes", "sourceUrl": "https://www.scucisd.org/o/chs/page/athletics/", "sourceLabel": "Official school or district mascot evidence", "verifiedAt": "2026-12-17"},
+  {"slug": "schertz-john-paul-ii", "mascot": "Guardians", "sourceUrl": "https://www.johnpaul2chs.org/athletics", "sourceLabel": "Official school or district mascot evidence", "verifiedAt": "2026-12-17"},
+  {"slug": "schulenburg", "mascot": "Shorthorns", "sourceUrl": "https://www.schulenburgisd.net/78579_2", "sourceLabel": "Official school or district mascot evidence", "verifiedAt": "2026-12-17"},
+  {"slug": "scurry-rosser", "mascot": "Wildcats", "sourceUrl": "https://srhs.scurry-rosser.com/o/srhs/live_feeds/12777603/", "sourceLabel": "Official school or district mascot evidence", "verifiedAt": "2026-12-17"},
+  {"slug": "seagraves", "mascot": "Eagles", "sourceUrl": "https://www.seagravesisd.net/", "sourceLabel": "Official school or district mascot evidence", "verifiedAt": "2026-12-17"},
+  {"slug": "sealy", "mascot": "Tigers", "sourceUrl": "https://www.sealytigers.com/sport/football/boys/", "sourceLabel": "Official school or district mascot evidence", "verifiedAt": "2026-12-17"},
+  {"slug": "seguin", "mascot": "Matadors", "sourceUrl": "https://www.seguin.k12.tx.us/page/aboutus", "sourceLabel": "Official school or district mascot evidence", "verifiedAt": "2026-12-17"},
+  {"slug": "seminole", "mascot": "Indians", "sourceUrl": "https://www.seminoleathletics.org/news/120161", "sourceLabel": "Official school or district mascot evidence", "verifiedAt": "2026-12-17"},
+  {"slug": "seymour", "mascot": "Panthers", "sourceUrl": "https://www.seymour-isd.net/", "sourceLabel": "Official school or district mascot evidence", "verifiedAt": "2026-12-23"},
+  {"slug": "shallowater", "mascot": "Mustangs", "sourceUrl": "https://www.shallowaterathletics.com/calendar", "sourceLabel": "Official school or district mascot evidence", "verifiedAt": "2026-12-17"},
+  {"slug": "sharyland-pioneer", "mascot": "Diamondbacks", "sourceUrl": "https://www.sharylandisd.org/departments/athletics", "sourceLabel": "Official school or district mascot evidence", "verifiedAt": "2026-12-17"},
+  {"slug": "shelbyville", "mascot": "Dragons", "sourceUrl": "https://www.shelbyville.k12.tx.us/98277_2", "sourceLabel": "Official school or district mascot evidence", "verifiedAt": "2026-12-17"},
+  {"slug": "shepherd", "mascot": "Pirates", "sourceUrl": "https://www.shepherdisd.net/page/shs-athletics", "sourceLabel": "Official school or district mascot evidence", "verifiedAt": "2026-12-17"},
+  {"slug": "shiner", "mascot": "Comanches", "sourceUrl": "https://www.shinerisd.net/about-shiner-isd", "sourceLabel": "Official school or district mascot evidence", "verifiedAt": "2026-12-17"},
+  {"slug": "sidney", "mascot": "Eagles", "sourceUrl": "https://www.sidney.esc14.net/page/Athletics_old", "sourceLabel": "Official school or district mascot evidence", "verifiedAt": "2026-12-17"},
+  {"slug": "sierra-blanca", "mascot": "Vaqueros", "sourceUrl": "https://www.sierrablancaisd.net/athletics/football", "sourceLabel": "Official school or district mascot evidence", "verifiedAt": "2026-12-17"},
   // Batch045 ordinary source-backed identities; two held rows excluded.
   {"slug":"san-antonio-lee","mascot":"Volunteers","sourceUrl":"https://lee.neisd.net/Discover-Our-Campus/About-Us/Our-Campus/","sourceLabel":"Official school or district mascot evidence","verifiedAt":"2026-12-17"},
   {"slug":"san-antonio-macarthur","mascot":"Brahmas","sourceUrl":"https://macarthur.neisd.net/Discover-Our-Campus/About-Us/Our-Campus/","sourceLabel":"Official school or district mascot evidence","verifiedAt":"2026-12-17"},
@@ -3947,7 +3970,6 @@ export const VERIFIED_FOOTBALL_SCHOOL_IDENTITIES: readonly VerifiedFootballSchoo
   { slug: 'lenorah-grady', mascot: 'Wildcats', sourceUrl: 'https://www.gradyisd.org/athletics', sourceLabel: 'Official school or district identity', verifiedAt: '2026-12-17' },
   { slug: 'leonard', mascot: 'Tigers', sourceUrl: 'https://www.leonardisd.net/upload/page/0107/sept%2010%202025%20Football%20Master%20Schedule.pdf', sourceLabel: 'Official school or district identity', verifiedAt: '2026-12-17' },
   { slug: 'levelland', mascot: 'Lobos', sourceUrl: 'https://www.levellandisd.net/64241?articleID=74067', sourceLabel: 'Official school or district identity', verifiedAt: '2026-12-17' },
-  // Batch047 independently sourced identities, retaining all previous records.
   {"slug": "silsbee", "mascot": "Tigers", "sourceUrl": "https://www.silsbeeisd.org/post-details/~board/district-wide/post/silsbee-tigers-wrap-up-2026-football-season", "sourceLabel": "Official school or district mascot evidence", "verifiedAt": "2026-12-17"},
   {"slug": "silverton", "mascot": "Owls", "sourceUrl": "https://www.silvertonisd.net/vimages/shared/vnews/stories/699c8077f3c54/Silverton%20ISD%20Superintendent%20Search%20-%20Region%2016%20ESC%20%281%29.pdf", "sourceLabel": "Official school or district mascot evidence", "verifiedAt": "2026-12-17"},
   {"slug": "simms-bowie", "mascot": "Pirates", "sourceUrl": "https://simmsisd.net/", "sourceLabel": "Official school or district mascot evidence", "verifiedAt": "2026-12-17"},

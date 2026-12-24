@@ -26,7 +26,7 @@ jobs:
   verify:
     if: ${{ github.event_name == 'workflow_dispatch' || github.event_name == 'schedule' || (github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.conclusion == 'success') }}
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 16
     steps:
       - uses: actions/checkout@v4
         with:
@@ -59,3 +59,20 @@ jobs:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL || 'https://ftkznprjljkhymknvhye.supabase.co' }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY || secrets.KEEP_TX_RED_SUPABASE_SERVICE_ROLE_KEY }}
         run: node scripts/ci/verify-texas-tax-live-observations.mjs
+
+      - name: Prepare real Chrome for city rate authority tool
+        run: |
+          CHROME_BIN="$(command -v google-chrome || command -v chromium || command -v chromium-browser)"
+          test -n "$CHROME_BIN"
+          echo "CHROME_BIN=$CHROME_BIN" >> "$GITHUB_ENV"
+          npm install --prefix /tmp/texasdefined-wp-qa --no-save --no-package-lock --ignore-scripts playwright-core@1.56.1
+      - name: Verify city search, estimates, sorting surface and exact CSV in mobile and desktop Chrome
+        run: node scripts/ci/verify-city-tax-rates-browser.mjs
+      - name: Retain city property-tax acceptance artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: city-property-tax-rates-browser
+          path: artifacts/city-tax-rate-qa/
+          if-no-files-found: warn
+          retention-days: 14

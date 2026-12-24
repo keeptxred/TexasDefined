@@ -115,10 +115,10 @@ function addLookupValue<T>(lookup: Map<string, T[]>, key: string, value: T) {
   lookup.set(normalized, existing);
 }
 
-async function buildResolutionContext(): Promise<ResolutionContext> {
+async function buildResolutionContext(presentation: 'full' | 'identity-only' = 'full'): Promise<ResolutionContext> {
   const [talentProfiles, graph] = await Promise.all([
     Promise.resolve(loadTexasTalentProfilesServer()),
-    loadTexasKnowledgeGraph(),
+    loadTexasKnowledgeGraph({}, presentation),
   ]);
   const talentsByKey = new Map<string, TalentProfile[]>();
   const entitiesByKey = new Map<string, TexasEntityRecord[]>();
@@ -280,7 +280,17 @@ function resolveTexasIcon(entry: TexasIconRosterEntry, context: ResolutionContex
 }
 
 export async function loadTexasIconsServer() {
-  const context = await buildResolutionContext();
+  return loadTexasIconsWithPresentation('full');
+}
+
+// Sitemap only: membership is derived from the same canonical identities and holds;
+// omit decorative county and sports descriptions, not identities or source data.
+export async function loadTexasIconsSitemapServer() {
+  return loadTexasIconsWithPresentation('identity-only');
+}
+
+async function loadTexasIconsWithPresentation(presentation: 'full' | 'identity-only') {
+  const context = await buildResolutionContext(presentation);
   const icons = TEXAS_ICON_ROSTER.map((entry) => resolveTexasIcon(entry, context).resolved);
   const categories = TEXAS_ICON_CATEGORIES.map((category) => ({
     ...category,

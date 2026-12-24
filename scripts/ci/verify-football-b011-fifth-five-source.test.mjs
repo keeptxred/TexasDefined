@@ -55,7 +55,19 @@ test('Private Cornerstone uses current Batch011 loader in non-UIL branch',()=>{
  if(legacy.includes('getBatch044OfficialTappsAlignment(')){
   const source=read('src/data/high-school-football/program-editorial-b044.ts');
   const assertLegacyAlignment=(code,editorial)=>{
-   assert.ok(code.includes('const currentPrivateAlignment = getBatch044OfficialTappsAlignment(legacy.featured.slug) ?? legacy.privateAlignment;'),'Preserve source-governed private/independent fallback');
+   const b046=code.includes('getBatch046OfficialPrivateAlignment(');
+   if(b046){
+    const later=read('src/data/high-school-football/program-editorial-b046.ts');
+    const assertB046Scope=(runtime,source)=>{
+     assert.ok(runtime.includes('const b046Private = getBatch046OfficialPrivateAlignment(legacy.featured.slug);'),'Only exact featured slug may request B046 alignment');
+     assert.ok(runtime.includes('const currentPrivateAlignment = b046Private ?? getBatch044OfficialTappsAlignment(legacy.featured.slug) ?? legacy.privateAlignment;'),'Preserve governed ordered private/independent fallback');
+     assert.ok(source.includes("if (slug !== 'schertz-john-paul-ii') return undefined;"),'Exact B046 private scope excludes Cornerstone and all other private schools');
+     assert.ok(source.includes("officialRow: 'John Paul II Catholic High School-Schertz'"),'Preserve exact official B046 school identity');
+    };
+    assertB046Scope(code,later);
+    assert.throws(()=>assertB046Scope(code,later.replace("slug !== 'schertz-john-paul-ii'","slug !== 'cornerstone-christian'")));
+    assert.throws(()=>assertB046Scope(code.replace('b046Private ?? getBatch044OfficialTappsAlignment','b046Private ?? undefined ?? getBatch044OfficialTappsAlignment'),later));
+   }else assert.ok(code.includes('const currentPrivateAlignment = getBatch044OfficialTappsAlignment(legacy.featured.slug) ?? legacy.privateAlignment;'),'Preserve source-governed private/independent fallback');
    assert.equal((code.match(/privateAlignment: currentPrivateAlignment,/g)||[]).length,2,'Both legacy summary and returned profile must use the same governed alignment');
    const table=editorial.match(/const officialTappsFootball = new Map[^\n]*>\((\[[\s\S]*?\]) as const\);/);
    assert.ok(table,'Exact B044 official TAPPS table');

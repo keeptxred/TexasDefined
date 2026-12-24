@@ -118,6 +118,7 @@ function CountyPropertyTaxPage() {
     <>
       <CountyPropertyTaxTemplate county={county} />
       <Container className="pb-12 sm:pb-16">
+        <section className="border-b border-border py-5"><h2 className="font-display text-2xl">Compare municipal tax rates in {county.name}</h2><p className="mt-2 text-sm text-muted-foreground">Search the source-linked annual city records, no-new-revenue rates and city-only cost estimates without leaving Texas Defined.</p><a className="mt-3 inline-block text-primary underline" href={`/texas-city-property-tax-rates?county=${county.slug}`}>Open city rates filtered to {county.name} →</a></section>
         <section className="border-y border-border py-10" aria-labelledby="county-calculator-flow-heading">
           <p className="eyebrow text-primary">Turn the rate data into a parcel estimate</p>
           <h2 id="county-calculator-flow-heading" className="mt-2 font-display text-4xl">Calculate {county.name} property taxes</h2>
