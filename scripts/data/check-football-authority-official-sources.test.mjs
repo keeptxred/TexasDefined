@@ -205,3 +205,22 @@ test('TAPPS source queue names existing affected guide work, not an invented sch
   assert.equal(output.filter(line=>line.startsWith('- TAPPS 2026/27 Football activity 14')).length,1);
   assert.ok(!output.some(line=>line.includes('/texas-high-school-football-teams/tapps-2026-27')));
 });
+
+test('bounded official-source rotation fits rolling 90-day windows with 10 missed accepted cycles',()=>{
+  const source=readFileSync('.github/workflows/check-football-authority-official-sources.yml','utf8');
+  const cron=[...source.matchAll(/cron: '([0-9]+) ([0-9]+) \* \* ([0-6])'/g)].map(x=>Number(x[3])).sort((a,b)=>a-b);
+  assert.deepEqual(cron,[2,4,6]);assert.match(source,/github\.event_name != 'schedule' \|\| github\.event\.repository\.private == false/);
+  assert.match(source,/group: football-official-source-review-\$\{\{ github\.ref \}\}/);assert.match(source,/cancel-in-progress: false/);
+  const opportunities=Array.from({length:7},(_,start)=>Array.from({length:90},(_,i)=>(start+i)%7).filter(d=>cron.includes(d)).length);
+  const min=Math.min(...opportunities);assert.equal(min,38);
+  const ledger=JSON.parse(readFileSync('docs/football-authority/official-source-watch.json','utf8'));
+  assert.equal(ledger.safety.perRunSourceCap,25);assert.ok(ledger.sources.length<=((min-10)*25),'Expand bounded cadence before accepting more than 700 watched endpoints');
+  const total=ledger.sources.length,required=Math.ceil(total/25);
+  assert.ok(required<=min-10);
+  // Only published cursor advances count. Missed/failed runs do not advance it.
+  for(let start=0;start<total;start++){
+    const copy={...ledger,nextSourceIndex:start},seen=new Set();
+    for(let k=0;k<required;k++){const selected=selectSourceCohort(copy);assert.equal(selected.length,25);for(const r of selected)seen.add(r.slug);copy.nextSourceIndex=(copy.nextSourceIndex+selected.length)%total;}
+    assert.equal(seen.size,total,'Any starting cursor covers exact current ledger');
+  }
+});

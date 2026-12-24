@@ -1,3 +1,5 @@
+import {batch047PreAssignmentView} from '../ci/football-b047-intake.mjs';
+import {certifiedBatch046} from '../ci/football-b046-intake.mjs';
 import {batch046PreAssignmentView} from '../ci/football-b046-intake.mjs';
 import {certifiedBatch045} from '../ci/football-b045-intake.mjs';
 import {batch043PreAssignmentView,certifiedBatch043} from '../ci/football-b043-intake.mjs';
@@ -2832,7 +2834,8 @@ for (const cohort of ['first','second','third','fourth','fifth']) {
     for(const required of ['scripts/ci/verify-football-b045-production.mjs','.github/workflows/verify-football-b045-production.yml'])if(!fs.existsSync(path.join(root,required)))errors.push('Batch045 requires a signed production verifier: '+required);
   }
   if(batch009Certification.batch.number===46){const prior=batch046PreAssignmentView(batch009Certification);if(prior===batch009Certification||!certifiedBatch045(prior))errors.push('Batch046 requires exact pending intake projected from immutable Batch045 certification');for(const required of ['scripts/ci/verify-football-b046-production.mjs','.github/workflows/verify-football-b046-production.yml'])if(!fs.existsSync(path.join(root,required)))errors.push('Batch046 requires a signed production verifier: '+required);}
-  if(batch009Certification.batch.number>46)errors.push('Later football intake requires independently audited immutable Batch046 completion before assignment');
+  if(batch009Certification.batch.number===47){const prior=batch047PreAssignmentView(batch009Certification);if(prior===batch009Certification||!certifiedBatch046(prior))errors.push('Batch047 requires exact pending intake projected from immutable Batch046 certification');for(const required of ['scripts/ci/verify-football-b047-production.mjs','.github/workflows/verify-football-b047-production.yml'])if(!fs.existsSync(path.join(root,required)))errors.push('Batch047 requires a signed production verifier: '+required);}
+  if(batch009Certification.batch.number>47)errors.push('Later football intake requires independently audited immutable Batch047 completion before assignment');
   if(batch009Certification.batch.number===33){
     const r=batch009Certification;
     if(r.batch.state==='VERIFIED_BATCH_033_COMPLETE'?!certifiedBatch033(r):batch033PreAssignmentView(r)===r)errors.push('Batch033 requires an exact source assignment or independently audited immutable completion');

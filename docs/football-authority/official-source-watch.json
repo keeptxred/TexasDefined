@@ -48,6 +48,7 @@
       "cshs.csisd.org",
       "dhs.comalisd.org",
       "dhs.fortbendisd.gov",
+      "dhs.springisd.org",
       "echs.ecisd.net",
       "ehs.fortbendisd.gov",
       "evhs.georgetownisd.org",
@@ -178,16 +179,22 @@
       "sdhs.sdisd.us",
       "secondary.iolaisd.net",
       "sfhs.sfisd.org",
+      "sgphs.gpisd.org",
       "sharpstown.houstonisd.org",
       "shs.santoisd.net",
       "shs.shepherdisd.net",
+      "shs.smithvilleisd.org",
+      "shs.springisd.org",
       "sites.google.com",
+      "slatonisd.net",
       "slhs.katyisd.org",
       "smhs.smcisd.net",
       "smhs.smisd.net",
       "southsideisd.org",
       "sphsathletics.sharylandisd.org",
+      "ssahs.southsanisd.net",
       "ssh.springbranchisd.com",
+      "stbobcats.net",
       "sterling.houstonisd.org",
       "stonypoint.roundrockisd.org",
       "svhs.comalisd.org",
@@ -211,6 +218,7 @@
       "wheatley.houstonisd.org",
       "whs.fortbendisd.gov",
       "whs.pfisd.net",
+      "whs.springisd.org",
       "wisdom.houstonisd.org",
       "wolverines.psjaisd.us",
       "worthing.houstonisd.org",
@@ -544,7 +552,22 @@
       "www.shinerisd.net",
       "www.sidney.esc14.net",
       "www.sierrablancaisd.net",
+      "www.silsbeeisd.org",
+      "www.silvertonisd.net",
+      "www.simmsisd.net",
+      "www.sintonisd.net",
+      "www.sisdk12.net",
+      "www.smyer-isd.org",
+      "www.snookisd.org",
+      "www.snyderisd.net",
+      "www.somervilleisd.org",
+      "www.sonoraisd.net",
+      "www.southlandisd.net",
+      "www.spearmanisd.net",
       "www.spisd.org",
+      "www.splendoraisd.org",
+      "www.springtownisd.net",
+      "www.spurbulldogs.com",
       "www.srtx.org",
       "www.sscisd.net",
       "www.strakejesuit.org",
@@ -4675,6 +4698,174 @@
     {
       "slug": "sierra-blanca",
       "url": "https://www.sierrablancaisd.net/athletics/football",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "silsbee",
+      "url": "https://www.silsbeeisd.org/athletics",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "silverton",
+      "url": "https://www.silvertonisd.net/vnews/display.v/ART/6970e3960b4e1",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "simms-bowie",
+      "url": "https://www.simmsisd.net/88515_1",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "sinton",
+      "url": "https://www.sintonisd.net/football",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "skidmore-tynan",
+      "url": "https://stbobcats.net/en-US/athletics-6baa8bc1",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "slaton",
+      "url": "https://slatonisd.net/36266_3",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "smithville",
+      "url": "https://shs.smithvilleisd.org/o/shs/page/athletics",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "smyer",
+      "url": "https://www.smyer-isd.org/37055_2",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "snook",
+      "url": "https://www.snookisd.org/athletics-2",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "snyder",
+      "url": "https://www.snyderisd.net/page/athletics",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "somerset",
+      "url": "https://www.sisdk12.net/o/shs/athletics",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "somerville",
+      "url": "https://www.somervilleisd.org/o/shs/athletics",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "sonora",
+      "url": "https://www.sonoraisd.net/district/calendars__schedules/athletic_page",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "south-garland",
+      "url": "https://www.garlandisdschools.net/sghs/athletics/mens-football",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "south-grand-prairie",
+      "url": "https://sgphs.gpisd.org/athletics/printable-schedules-and-additional-sport-information",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "south-san-antonio",
+      "url": "https://ssahs.southsanisd.net/calendar",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "southland",
+      "url": "https://www.southlandisd.net/227147_3",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "spearman",
+      "url": "https://www.spearmanisd.net/live-feed/",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "splendora",
+      "url": "https://www.splendoraisd.org/250976_3",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "spring",
+      "url": "https://shs.springisd.org/page/athletics",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "spring-dekaney",
+      "url": "https://dhs.springisd.org/o/dhs/athletics",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "spring-westfield",
+      "url": "https://whs.springisd.org/athletics",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "springtown",
+      "url": "https://www.springtownisd.net/o/shs/athletics",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "spur",
+      "url": "https://www.spurbulldogs.com/athletics",
       "reviewAfter": "2027-03-24",
       "contentFingerprint": null,
       "lastObservedAt": null
