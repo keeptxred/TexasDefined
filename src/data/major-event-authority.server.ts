@@ -295,20 +295,37 @@ const tournamentPlanningSources: Record<string, MajorEventSource[]> = {
     { label: "Official fan and military ticket options", url: "https://www.armedforcesbowl.com/ticket-options" },
     { label: "Official December 23 fan-fest timeline", url: "https://www.armedforcesbowl.com/tailgate-outpost" },
     { label: "Official game-day parking map", url: "https://www.armedforcesbowl.com/game-day-parking" },
+    { label: "UTSA official December 23 game center", url: "https://goutsa.com/boxscore/9183" },
+    { label: "Air Force official December 23 game center", url: "https://goairforcefalcons.com/game-center/27496" },
   ],
   "the-cotton-bowl-classic": [
     { label: "Official 91st Classic Huddle Up Fan Fest", url: "https://cottonbowl.com/sports/2026/10/19/huddle-up-fan-fest" },
+    { label: "Official 2027 CFP quarterfinal matchup and ticket notice", url: "https://cottonbowl.com/news/2026/12/19/football-iowa-notre-dame-set-for-the-2027-cfp-quarterfinal-at-the-91st-goodyear-cotton-bowl-classic" },
+    { label: "AT&T Stadium event", url: "https://attstadium.com/events/2027-cfp-quarterfinal-at-the-91st-goodyear-cotton-bowl-classic/" },
   ],
   "the-first-responder-bowl": [
-    { label: "Organizer FAQ with older launch information", url: "https://www.firstresponderbowl.com/faqs" },
+    { label: "Organizer December 2026 matchup announcement", url: "https://www.firstresponderbowl.com/news/2026/12/6/memphis-and-louisiana-tech-to-meet-in-servpro-first-responder-bowl" },
+    { label: "Current game-day FAQ", url: "https://www.firstresponderbowl.com/faqs" },
+    { label: "Current official parking", url: "https://www.firstresponderbowl.com/game-day-parking" },
+    { label: "Official ticket options and admission terms", url: "https://www.firstresponderbowl.com/tickets" },
   ],
   "the-sun-bowl": [
     { label: "Official 2026 Sun Bowl community and game-week schedule", url: "https://sunbowl.org/events" },
+    { label: "Official 2026 matchup announcement", url: "https://sunbowl.org/news-and-media/news/sun-bowl-association-selects-smu-and-no-15-ucla-to-play-in-the-93rd-annual-old-el-paso-sun-bowl" },
+    { label: "Official Fan Fiesta", url: "https://sunbowl.org/events/old-el-paso-sun-bowl-fan-fiesta-presented-by-el-paso-live" },
+    { label: "Official pregame fan party", url: "https://sunbowl.org/events/sun-bowl-pregame-fan-party-presented-by-visit-el-paso" },
+    { label: "Official parking and tailgating", url: "https://sunbowl.org/plan-your-game-day/parking-and-tailgating" },
+    { label: "Official stadium policies", url: "https://sunbowl.org/plan-your-game-day/stadium-policies" },
   ],
   "the-texas-bowl": [
     { label: "ESPN Events current Texas Bowl event page", url: "https://espnevents.com/texas-bowl/" },
     { label: "ESPN Events 2026–27 bowl announcement", url: "https://espnevents.com/press/event/espn-events-announces-17-game-college-football-bowl-schedule-for-2026-27-season/" },
     { label: "ESPN Events title sponsor and charitable beneficiary announcement", url: "https://espnevents.com/press/event/kinders-named-new-title-sponsor-of-the-texas-bowl/" },
+    { label: "Official 2026 matchup announcement", url: "https://www.kinderstexasbowl.com/insider/2026-kinders-texas-bowl-team-announcement" },
+    { label: "Official parking and arrival", url: "https://www.kinderstexasbowl.com/parking-arrival-texas-bowl" },
+    { label: "Official tickets", url: "https://www.kinderstexasbowl.com/tickets" },
+    { label: "Official bowl-week events", url: "https://www.kinderstexasbowl.com/bowl-week" },
+    { label: "Official Reliant Stadium venue", url: "https://www.houstontexans.com/stadium/" },
   ],
   "houston-livestock-show-and-rodeo": [
     { label: "RODEOHOUSTON November 17 genre calendar and ticket release", url: "https://www.rodeohouston.com/rodeohouston-previews-2027-entertainer-lineup-with-genre-calendar/" },
@@ -337,7 +354,7 @@ function getVerifiedTournamentAuthorityServer(slug: string): MajorEventAuthority
     ?? verifiedTournamentBatch7BySlug(slug);
   if (!profile) return null;
 
-  const venue = profile.slug === "the-texas-bowl" ? "NRG Stadium" : profile.venue;
+  const venue = profile.venue;
   const planningTitles = [
     "Start with the current organizer page",
     "Confirm the exact day and access plan",
@@ -354,13 +371,13 @@ function getVerifiedTournamentAuthorityServer(slug: string): MajorEventAuthority
     category: "eventCategory" in profile ? profile.eventCategory : "category" in profile && profile.category === "rodeo-ranch" ? "rodeo" : "sport",
     startDate: profile.startDate,
     endDate: profile.endDate,
-    dateNote: `Texas Defined checked the current first-party event source on ${profile.sourceCheckedAt}. Reconfirm the official schedule before travel.`,
+    dateNote: profile.slug === "the-armed-forces-bowl" && profile.startDate === "2026-12-23" ? "December 23, 2026 edition: the scheduled 4:30 p.m. Central kickoff has passed. This guide preserves the dated visitor information checked December 22; consult the linked official game centers for the result. Next-edition details are not verified." : `Texas Defined checked the current first-party event source on ${profile.sourceCheckedAt}. Reconfirm the official schedule before travel.`,
     venue,
     officialUrl: profile.officialUrl,
     sourceCheckedAt: profile.sourceCheckedAt,
     whyItMatters: profile.whyItMatters,
     planningSections: profile.planningNotes.map((body, index) => ({
-      title: planningTitles[index] ?? "Plan from the official event source",
+      title: profile.slug === "the-armed-forces-bowl" && profile.startDate === "2026-12-23" ? (["December 23 edition matchup", "December 23 visitor arrangements", "What to verify for the next edition"][index] ?? "December 23 edition source notes") : (planningTitles[index] ?? "Plan from the official event source"),
       body,
     })),
     relatedLinks: [
