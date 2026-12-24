@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link } from '@tanstack/react-router';
 import { Container } from '@/components/layout/Container';
 import { CITY_AUTHORITY_SLUGS } from '@/data/city-authority-index';
@@ -32,6 +32,8 @@ const linkClass='font-semibold text-primary underline underline-offset-4';
 const actionClass='border border-primary px-3 py-2 text-sm font-semibold text-primary disabled:cursor-not-allowed disabled:opacity-50';
 
 export function StatewideMunicipalityExplorer(){
+  const [hydrated,setHydrated]=useState(false);
+  useEffect(()=>setHydrated(true),[]);
   const supporting=statewideMunicipalitySupportingData;
   const records=useMemo(()=>buildMunicipalities(roster.rows as unknown as MunicipalityRow[],TEXAS_COUNTIES,supporting,CITY_AUTHORITY_SLUGS),[supporting]);
   const validIds=useMemo(()=>new Set(records.map(r=>r.geoid)),[records]);
@@ -60,7 +62,7 @@ export function StatewideMunicipalityExplorer(){
     const a=document.createElement('a');a.href=url;a.download='texas-municipalities.csv';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
   }
   return <Container className="py-10 sm:py-12">
-    <section aria-labelledby="statewide-municipality-heading" data-statewide-municipality-explorer>
+    <section aria-labelledby="statewide-municipality-heading" data-statewide-municipality-explorer data-hydrated={hydrated?'true':'false'}>
       <p className="eyebrow text-primary">Statewide municipal data</p>
       <h2 id="statewide-municipality-heading" className="mt-2 font-display text-3xl leading-tight sm:text-4xl">Search every Texas incorporated municipality</h2>
       <p className="mt-4 max-w-4xl leading-7">Search by legal place name or seven-digit Census GEOID, then compare up to four places. This is a statewide factual directory, not a ranking of cities or neighborhoods. It covers incorporated cities, towns and villages, not every postal community, neighborhood or census-designated place.</p>
@@ -73,20 +75,21 @@ export function StatewideMunicipalityExplorer(){
       {hasHousing?<p className="mt-2 text-sm leading-6 text-muted-foreground">{matchedHousing.toLocaleString('en-US')} legal places have a same-GEOID incorporated-place ACS record ({supporting.housing?.release}); estimates may be suppressed and some margins of error cannot be calculated. ACS five-year historical geography and the current BAS legal roster are different vintages: matching an ID does not establish unchanged boundaries. Gross monthly rent includes utilities and refers to cash-rent renter-occupied units; owner value is an owner-estimated value for occupied owner units. Values are historical 2024 dollars, not listings, current property valuations, investment yield, or household quotes. Displayed margins are 90% confidence estimates.</p>:<p className="mt-2 text-sm text-muted-foreground">The historical housing-data integration is not available in this release. No estimates are inferred or substituted.</p>}
       {hasNeutral?<p className="mt-2 text-sm leading-6 text-muted-foreground">{matchedNeutral.toLocaleString('en-US')} same-GEOID incorporated places have historical ACS population, income, housing tenure and commute records. Income is household median in 2024 inflation-adjusted dollars, not individual salary. Tenure counts occupied units only. Population is an ACS estimate, not a decennial count. Mean one-way minutes are aggregate reported minutes divided by workers age 16+ who did not work from home; a missing or invalid denominator yields no value. This is not a route-time estimate and no margin of error has been calculated for the derived mean. No demographic sorting or targeting is offered.</p>:null}
       {hasCounty?<p className="mt-2 text-sm leading-6 text-muted-foreground">{matchedCounty.toLocaleString('en-US')} records have same-ID Census county geometry ({supporting.countyParts?.sourceVintage}). {supporting.countyParts?.limitation} For a current address, use <Link className={linkClass} to="/find-my-county">Find My County</Link>.</p>:<p className="mt-2 text-sm text-muted-foreground">County-part evidence is not available in this release; city names and mailing addresses do not establish county jurisdiction. <Link className={linkClass} to="/find-my-county">Verify an exact address.</Link></p>}
+      {!hydrated?<p className="mt-2 text-sm text-muted-foreground" aria-live="polite">Interactive filters and CSV downloads become available when the directory loads. The initial records and source links are available below.</p>:null}
       <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <label className={labelClass}>Place name or GEOID<input id="municipality-query" className={fieldClass} value={search} maxLength={100} onChange={e=>{setSearch(e.target.value);setPage(0)}} placeholder={hasCounty?'Name, county, or GEOID':'Name or GEOID'} /></label>
-        <label className={labelClass}>Legal status<select className={fieldClass} value={statusFilter} onChange={e=>{setStatus(e.target.value as MunicipalityFilter['status']);setPage(0)}}><option value="all">All legal places</option><option value="A">Active</option><option value="I">Inactive</option></select></label>
-        <label className={labelClass}>County component<select className={fieldClass} value={county} disabled={!hasCounty} onChange={e=>{setCounty(e.target.value);setPage(0)}}><option value="">All / no county filter</option>{TEXAS_COUNTIES.map(c=><option key={c.code} value={c.code}>{c.name}</option>)}</select></label>
-        <label className={labelClass}>Sort<select className={fieldClass} value={sort} onChange={e=>{setSort(e.target.value as MunicipalityFilter['sort']);setPage(0)}}><option value="name">Place name, then GEOID</option>{hasHousing?<><option value="rent">Historical gross rent, low to high</option><option value="value">Historical owner value, low to high</option></>:null}</select></label>
+        <label className={labelClass}>Place name or GEOID<input disabled={!hydrated} id="municipality-query" className={fieldClass} value={search} maxLength={100} onChange={e=>{setSearch(e.target.value);setPage(0)}} placeholder={hasCounty?'Name, county, or GEOID':'Name or GEOID'} /></label>
+        <label className={labelClass}>Legal status<select disabled={!hydrated} className={fieldClass} value={statusFilter} onChange={e=>{setStatus(e.target.value as MunicipalityFilter['status']);setPage(0)}}><option value="all">All legal places</option><option value="A">Active</option><option value="I">Inactive</option></select></label>
+        <label className={labelClass}>County component<select className={fieldClass} value={county} disabled={!hydrated||!hasCounty} onChange={e=>{setCounty(e.target.value);setPage(0)}}><option value="">All / no county filter</option>{TEXAS_COUNTIES.map(c=><option key={c.code} value={c.code}>{c.name}</option>)}</select></label>
+        <label className={labelClass}>Sort<select disabled={!hydrated} className={fieldClass} value={sort} onChange={e=>{setSort(e.target.value as MunicipalityFilter['sort']);setPage(0)}}><option value="name">Place name, then GEOID</option>{hasHousing?<><option value="rent">Historical gross rent, low to high</option><option value="value">Historical owner value, low to high</option></>:null}</select></label>
       </div>
       <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
         <p role="status" aria-live="polite">{results.length.toLocaleString('en-US')} matching legal places · displaying {visible.length?shownPage*pageSize+1:0}–{shownPage*pageSize+visible.length}.</p>
-        <button type="button" className={actionClass} disabled={!results.length} onClick={()=>download(results)}>Download filtered CSV ({results.length})</button>
+        <button type="button" className={actionClass} disabled={!hydrated||!results.length} onClick={()=>download(results)}>Download filtered CSV ({results.length})</button>
       </div>
       <div className="mt-4 border border-border p-4" aria-labelledby="compare-municipalities-heading">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h3 id="compare-municipalities-heading" className="font-display text-2xl">Selected places ({compare.length}/{compareLimit})</h3>
-          <button type="button" className={actionClass} disabled={!compare.length} onClick={()=>setSelected([])}>Clear selections</button>
+          <button type="button" className={actionClass} disabled={!hydrated||!compare.length} onClick={()=>setSelected([])}>Clear selections</button>
         </div>
         {compare.length?<><div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">{compare.map(r=><article key={r.geoid} className="min-w-0 border border-border p-3">
           <h4 className="font-semibold">{r.legalName}</h4><p className="text-sm">GEOID {r.geoid} · {status(r)}</p>
@@ -94,8 +97,8 @@ export function StatewideMunicipalityExplorer(){
           {renderCaveats(r)}{hasHousing?<dl className="mt-2 text-sm"><dt>Historical ACS gross rent</dt><dd className="font-semibold">{metric(r.housing?.[3],r.housing?.[4])}</dd><dt className="mt-2">Historical ACS owner value</dt><dd className="font-semibold">{metric(r.housing?.[5],r.housing?.[6])}</dd></dl>:null}
           {hasNeutral?<NeutralFacts r={r}/>:null}
           {r.housing&&r.housing[2]!==r.legalName?<p className="mt-2 text-xs text-muted-foreground">ACS geography label: {r.housing[2]}</p>:null}
-          <button type="button" aria-label={'Remove '+r.legalName+' '+r.geoid} className="mt-3 text-sm font-semibold underline" onClick={()=>setSelected(s=>toggleMunicipality(s,r.geoid,validIds))}>Remove</button>
-        </article>)}</div><button type="button" className={'mt-4 '+actionClass} onClick={()=>download(compare)}>Download selected CSV</button></>:<p className="mt-2 text-sm text-muted-foreground">Choose places from the results to compare them side by side. Selections stay selected across filters.</p>}
+          <button type="button" disabled={!hydrated} aria-label={'Remove '+r.legalName+' '+r.geoid} className="mt-3 text-sm font-semibold underline" onClick={()=>setSelected(s=>toggleMunicipality(s,r.geoid,validIds))}>Remove</button>
+        </article>)}</div><button type="button" className={'mt-4 '+actionClass} disabled={!hydrated} onClick={()=>download(compare)}>Download selected CSV</button></>:<p className="mt-2 text-sm text-muted-foreground">Choose places from the results to compare them side by side. Selections stay selected across filters.</p>}
       </div>
       {visible.length?<ul aria-label="Municipality results" className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{visible.map(r=>{
         const isSelected=selected.includes(r.geoid);
@@ -106,12 +109,12 @@ export function StatewideMunicipalityExplorer(){
           {renderCaveats(r)}{hasHousing?<dl className="mt-2 text-sm"><dt>Historical gross monthly rent</dt><dd className="font-semibold">{metric(r.housing?.[3],r.housing?.[4])}</dd><dt className="mt-2">Historical owner-occupied home value</dt><dd className="font-semibold">{metric(r.housing?.[5],r.housing?.[6])}</dd></dl>:null}
           {hasNeutral?<details className="mt-3"><summary className="cursor-pointer text-sm font-semibold">More historical ACS facts</summary><NeutralFacts r={r}/></details>:null}
           {r.guideSlug?<p className="mt-3 text-sm"><Link className={linkClass} to="/$kind/$slug" params={{kind:'city',slug:r.guideSlug}}>Open existing city guide</Link></p>:null}
-          <button type="button" className={'mt-4 '+actionClass} aria-label={(isSelected?'Remove ':'Compare ')+r.legalName+' '+r.geoid} aria-pressed={isSelected} disabled={!isSelected&&selected.length>=compareLimit} onClick={()=>setSelected(s=>toggleMunicipality(s,r.geoid,validIds))}>{isSelected?'Remove from comparison':'Compare place'}</button>
+          <button type="button" className={'mt-4 '+actionClass} aria-label={(isSelected?'Remove ':'Compare ')+r.legalName+' '+r.geoid} aria-pressed={isSelected} disabled={!hydrated||(!isSelected&&selected.length>=compareLimit)} onClick={()=>setSelected(s=>toggleMunicipality(s,r.geoid,validIds))}>{isSelected?'Remove from comparison':'Compare place'}</button>
         </li>})}</ul>:<p className="mt-6 border-y border-border py-5">No legal municipality matched. Clear a filter or try the exact Census GEOID.</p>}
       <div aria-label="Municipality result pagination" className="mt-4 flex flex-wrap items-center gap-3">
-        <button type="button" className={actionClass} disabled={shownPage===0} onClick={()=>setPage(shownPage-1)}>Previous</button>
+        <button type="button" className={actionClass} disabled={!hydrated||shownPage===0} onClick={()=>setPage(shownPage-1)}>Previous</button>
         <span>Page {shownPage+1} of {pages}</span>
-        <button type="button" className={actionClass} disabled={shownPage>=pages-1} onClick={()=>setPage(shownPage+1)}>Next</button>
+        <button type="button" className={actionClass} disabled={!hydrated||shownPage>=pages-1} onClick={()=>setPage(shownPage+1)}>Next</button>
       </div>
       <section aria-labelledby="municipality-address-research" className="mt-8 border-t border-border pt-5">
         <h3 id="municipality-address-research" className="font-display text-2xl">Make the comparison useful at a specific address</h3>
