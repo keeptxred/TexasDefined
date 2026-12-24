@@ -7,7 +7,7 @@ try{
  const b=await chromium.launch({executablePath:process.env.CHROME_BIN,headless:true,args:['--no-sandbox']});
  try{for(const width of [320,390,1366]){const p=await b.newPage({viewport:{width,height:950},acceptDownloads:true});
  try{assert.equal((await p.goto(origin+route,{waitUntil:'domcontentloaded',timeout:90000})).status(),200);
- const count=p.getByTestId('scenario-count');await count.waitFor();await p.locator('section[data-hydrated="true"]').waitFor({timeout:90000});assert.equal(await p.locator('link[rel=canonical]').getAttribute('href'),'https://texasdefined.com'+route);assert.equal(await p.locator('h1').count(),1);
+ const count=p.getByTestId('scenario-count');await count.waitFor();await p.locator('section[aria-label="Local scenario screener"][data-hydrated="true"]').waitFor({timeout:90000});assert.equal(await p.locator('link[rel=canonical]').getAttribute('href'),'https://texasdefined.com'+route);assert.equal(await p.locator('h1').count(),1);
  assert.equal(await count.innerText(),'2 of 2 valid scenarios shown');const rows=parseScreeningCsv(exampleCsv).rows;const a=p.getByRole('region',{name:'Screened scenario results'}).getByRole('article').filter({has:p.getByRole('heading',{name:'Example A',exact:true})});assert.ok((await a.innerText()).includes(rows[0].grossYield.toFixed(2)+'%'));
  await p.getByLabel('Search scenario or county').fill('Example A');assert.equal(await count.innerText(),'1 of 2 valid scenarios shown');
  await p.getByLabel('Minimum monthly cash flow ($)').fill('999999');assert.equal(await count.innerText(),'0 of 2 valid scenarios shown');

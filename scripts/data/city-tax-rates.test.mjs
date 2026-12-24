@@ -52,3 +52,13 @@ test('CSV includes raw benchmark, quoted multi-county/source fields and same-ID 
  assert.equal(csv.trim().split('\r\n').length,3);
  const formula=[...example];formula[1]='=1+2';assert.ok(cityCsv(s,[formula]).includes("\"'=1+2\""));
 });
+
+test('SSR keeps database-free city rows visible, but interactive controls wait for the route mount',()=>{
+ const page=readFileSync('src/routes/texas-city-property-tax-rates.lazy.tsx','utf8');
+ assert.match(page,/\[hydrated,setHydrated\]=useState\(false\)/);
+ assert.match(page,/useEffect\(\(\)=>setHydrated\(true\),\[\]\)/);
+ assert.match(page,/data-city-tax-hydrated=\{hydrated\?"true":"false"\}/);
+ assert.match(page,/type="search"[^\n]*disabled=\{!hydrated\}/);
+ assert.match(page,/Official records|official records/);
+ assert.match(page,/role="status" aria-live="polite"/);
+});
