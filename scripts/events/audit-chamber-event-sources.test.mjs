@@ -8,7 +8,7 @@ import {
 const counties = loadCountyNames(readFileSync("src/data/texas-places.ts", "utf8"));
 const registry = JSON.parse(readFileSync("ops/editorial/chamber-event-sources.json", "utf8"));
 // Exact reviewed registry baseline; update once per accepted source batch.
-const REVIEWED_SOURCE_COUNT = 394;
+const REVIEWED_SOURCE_COUNT = 395;
 const REVIEWED_CALENDAR_COUNTIES = 205;
 const REVIEWED_CALENDAR_GAPS = 254 - REVIEWED_CALENDAR_COUNTIES;
 
@@ -1750,7 +1750,7 @@ test("Schleicher local Extension calendar qualifies only local dated programs; T
 
 test("Wink and Kermit original holiday announcements are event-specific, not a full Winkler calendar",()=>{
  for(const [id,url] of [["winkler-wink-city-christmas-parade-2026","https://cityofwink.com/news-detail?item_id=36162"],["winkler-kermit-elf-run-2026","https://runsignup.com/Race/TX/Kermit/elfrunkermittx"]]){const src=registry.sources.find(s=>s.id===id);assert.ok(src);assert.deepEqual(src.countySlugs,["winkler"]);assert.equal(src.sourceKind,"event-specific");assert.equal(src.calendarUrl,url);assert.match(src.organization,/EVENT ONLY/);assert.equal(src.contactEmail,undefined);}
- assert.equal(registry.sources.find(s=>s.id==="winkler-county-gov")?.sourceKind,"contact-only");
+ assert.equal(registry.sources.find(s=>s.id==="winkler-county-gov")?.sourceKind,"empty-calendar");
  assert.ok(!registry.sources.some(s=>s.sourceKind==="public-calendar"&&s.countySlugs.includes("winkler")));
 });
 
@@ -1763,4 +1763,57 @@ test("Calliham Unit ranger calendar counts for McMullen only, never South Shore"
  assert.equal(source.sourceKind,"public-calendar");
  assert.equal(source.sourceRole,"discovery");
  assert.match(source.organization,/PARK ONLY/);
+});
+
+
+test("December 24 source-monitor reconciliation improves actual endpoints without calendar promotion",async()=>{
+  const expectations = [
+  [
+    "eden-concho-chamber",
+    "concho",
+    "https://www.edentexas.com/calendar.aspx?CID=22,14,24,23",
+    "empty-calendar",
+    "https://www.edentexas.com/1247/Eden-Chamber-of-Commerce-Meetings"
+  ],
+  [
+    "van-horn-culberson-visitors",
+    "culberson",
+    "https://www.vanhorntexas.org/calendar.aspx?CID=34",
+    "empty-calendar",
+    "https://www.vanhorntexas.org/2159/Things-to-Do"
+  ],
+  [
+    "winkler-county-gov",
+    "winkler",
+    "https://www.co.winkler.tx.us/calendar.aspx?CID=14",
+    "empty-calendar",
+    "https://www.co.winkler.tx.us/"
+  ],
+  [
+    "childress-county-heritage-museum-programs",
+    "childress",
+    "https://www.childresscountymusem.com/programs",
+    "annual-events-list",
+    "https://www.childresscountymusem.com/contact"
+  ]
+];
+  for(const [id,county,url,kind,contact] of expectations){
+    const source=registry.sources.find(s=>s.id===id);
+    assert.ok(source,id);
+    assert.deepEqual(source.countySlugs,[county]);
+    assert.equal(source.calendarUrl,url);
+    assert.equal(source.contactPageUrl,contact);
+    assert.equal(source.sourceKind,kind);
+    assert.equal(source.sourceRole,"discovery");
+    assert.ok(source.reviewedAt >= "2026-12-24");
+    assert.equal(registry.sources.filter(s=>s.calendarUrl===url).length,1);
+    assert.equal(source.contactEmail,undefined);
+    assert.ok(!registry.sources.some(s=>s.countySlugs.includes(county)&&s.sourceKind==="public-calendar"));
+  }
+  const report=await auditChamberSources({offline:true});
+  assert.equal(report.countiesWithRegisteredSources,254);
+  assert.equal(report.countiesWithExplicitCalendarSources,REVIEWED_CALENDAR_COUNTIES);
+  assert.equal(report.countiesNeedingCalendarEvidence,REVIEWED_CALENDAR_GAPS);
+  assert.equal(report.sourceAvailabilityIsNotDateVerification,true);
+  assert.equal(report.candidateCount,0);
 });
