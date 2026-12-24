@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import {spawn} from 'node:child_process';
 import {createRequire} from 'node:module';
+import {calculateAffordability} from '../../src/lib/financial/affordability.ts';
 import {estimateTexasTitle} from '../../src/lib/financial/texas-title-premium.ts';
 import {readFileSync} from 'node:fs';
 import {summarizeValueThreshold} from '../../src/lib/financial/county-home-value-screen.ts';
@@ -21,7 +22,14 @@ const check=async(p,path)=>{
 try{
  let ready=false;for(let i=0;i<60;i++){try{const r=await fetch(origin+'/decide/financial-tools');if(r.ok){ready=true;break}}catch{}await new Promise(r=>setTimeout(r,1500))}assert.ok(ready,'local compiled Worker unavailable');
  const b=await chromium.launch({executablePath:process.env.CHROME_BIN,headless:true,args:['--no-sandbox']});
- try{for(const width of [320,390,1366]){const p=await b.newPage({viewport:{width,height:950}});const errors=[];p.on('pageerror',e=>errors.push(String(e)));
+ try{
+ const nojs=await b.newPage({javaScriptEnabled:false,viewport:{width:320,height:950}});
+ try{for(const [path,scope,marker] of [['/texas-title-insurance-calculator','[aria-labelledby="title-inputs"]','ESTIMATED TITLE PREMIUMS'],['/texas-investor-market-finder','[aria-labelledby="market-data-title"]','published geographies'],['/texas-home-affordability-calculator','[data-affordability-hydrated="false"]','Possible home price']]){
+ const response=await nojs.goto(origin+path,{waitUntil:'domcontentloaded'});assert.equal(response.status(),200);assert.equal(await nojs.locator('h1').count(),1);assert.ok((await nojs.locator('main').innerText()).toLowerCase().includes(marker.toLowerCase()));const controls=nojs.locator(scope).locator('input,select,button');assert.ok(await controls.count()>0);for(let i=0;i<await controls.count();i++)assert.equal(await controls.nth(i).isDisabled(),true,path+' no-JS enabled control');console.log('PASS no-JS SSR and disabled controls',path);}
+ const deal=nojs; // market scenario is checked separately below using no-JS actual selector
+ await deal.goto(origin+'/texas-investor-market-finder');for(const input of await deal.locator('[aria-labelledby="deal-inputs"] input').all())assert.equal(await input.isDisabled(),true);
+ }finally{await nojs.close()}
+ for(const width of [320,390,1366]){const p=await b.newPage({viewport:{width,height:950}});const errors=[];p.on('pageerror',e=>errors.push(String(e)));
  await check(p,'/decide/financial-tools');
  for(const path of paths)assert.ok(await p.locator('a[href="'+path+'"]').count()>=1,path+' hub discovery');
  await check(p,'/property');for(const path of paths)assert.ok(await p.locator('a[href="'+path+'"]').count()>=1,path+' property discovery');
@@ -29,18 +37,18 @@ try{
   await check(p,path);
   assert.ok(await p.locator('a[href="/decide/financial-tools"]').count()>=1,path+' return to hub');
   if(path==='/texas-title-insurance-calculator'){
-   await p.getByLabel(/Owner policy face amount/).fill('25000');await p.getByLabel(/Loan policy face amount/).fill('0');assert.ok((await p.locator('main').innerText()).includes(new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(estimateTexasTitle({ownerFace:25000,loanFace:0,confirmsR5:false,residentialSurveyAmendment:false}).totalCents/100)));
+   await p.locator('[aria-labelledby="title-inputs"][data-hydrated="true"]').waitFor({timeout:90000});const owner=p.getByLabel(/Owner policy face amount/);await owner.focus();await owner.press('Control+A');await owner.pressSequentially('25000');await p.getByLabel(/Loan policy face amount/).fill('0');assert.ok((await p.locator('main').innerText()).includes(new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(estimateTexasTitle({ownerFace:25000,loanFace:0,confirmsR5:false,residentialSurveyAmendment:false}).totalCents/100)));
   }else if(path==='/texas-acreage-converter'){
    const a=p.getByLabel('Area',{exact:true});await a.fill('2');assert.ok((await p.locator('main').innerText()).includes('87,120'));
   }else if(path==='/texas-investor-market-finder'){
-   await p.getByLabel(/Search place name or Census GEOID/).fill('0500000US48201');assert.ok((await p.locator('table').first().innerText()).includes('Harris County'));
+   await p.locator('[aria-labelledby="market-data-title"][data-hydrated="true"]').waitFor({timeout:90000});const search=p.getByLabel(/Search place name or Census GEOID/);await search.focus();await search.pressSequentially('0500000US48201');assert.ok((await p.locator('table').first().innerText()).includes('Harris County'));
    assert.ok(await p.locator('a[href="/browse/cities"]').count());
   }else if(path==='/texas-investor-property-screener'){
    const section=p.locator('[aria-labelledby="county-housing-value-title"][data-hydrated="true"]');await section.waitFor({timeout:90000});const open=section.locator('button[aria-controls="county-housing-value-controls"]');await open.click();await section.locator('#county-housing-value-controls').waitFor();assert.equal(await open.getAttribute('aria-expanded'),'true');const county=section.getByRole('combobox',{name:'County',exact:true});await county.selectOption('48085');assert.equal(await county.inputValue(),'48085');const result=section.getByTestId('county-value-count-48085');await result.waitFor();const expected=summarizeValueThreshold(countySnapshot.rows.find(r=>r[0]==='48085'),250000).lower.count;assert.ok((await result.innerText()).includes(expected.toLocaleString('en-US')));assert.match(await section.getByTestId('county-value-matches').innerText(),/^1 matching counties of 254/);assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
   }
   console.log('PASS',width,path,'HTTP200/H1/canonical/metadata/hub/overflow');
  }
- await check(p,'/texas-rent-vs-buy-calculator');await check(p,'/texas-home-affordability-calculator');
+ await check(p,'/texas-rent-vs-buy-calculator');await check(p,'/texas-home-affordability-calculator');await p.locator('[data-affordability-hydrated="true"]').waitFor({timeout:90000});const term=p.locator('label').filter({has:p.getByText('Fixed loan term',{exact:true})}).locator('select');await term.focus();await term.press('Home');assert.equal(await term.inputValue(),'15');const expectedHome=calculateAffordability({annualIncome:120000,monthlyDebt:800,downPayment:60000,annualRatePercent:6.5,termYears:15,monthlyTaxesInsuranceHoa:900,maxHousingRatioPercent:28,maxTotalDebtRatioPercent:36}).possibleHomePrice;const expectedLabel=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0}).format(expectedHome);assert.ok((await p.locator('main').innerText()).includes(expectedLabel));
  assert.equal(errors.length,0,errors.join('\n'));await p.close();
  }}finally{await b.close()}
 }finally{worker.kill('SIGTERM')}

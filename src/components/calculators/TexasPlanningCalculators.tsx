@@ -1,4 +1,4 @@
-import { useMemo, useState, type ReactNode } from 'react';
+import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import {
   BreakdownChart,
   BreakdownTable,
@@ -73,6 +73,7 @@ const AFFORDABILITY_RESTORE_MISSING = { years: 30 };
 const sanitizeAffordabilityState = (state: AffordabilityState): AffordabilityState => ({ ...state, years: normalizeAffordabilityTermYears(state.years) });
 
 export function AffordabilityCalculator() {
+  const [hydrated,setHydrated]=useState(false);useEffect(()=>setHydrated(true),[]);
   const [state, setState] = useState(() => sanitizeAffordabilityState(readCalculatorStateFromUrl(AFFORDABILITY_DEFAULTS)));
   const set = <K extends keyof AffordabilityState>(key: K, value: AffordabilityState[K]) => setState((current) => ({ ...current, [key]: value }));
   const result = useMemo(() => calculateAffordability({
@@ -88,6 +89,7 @@ export function AffordabilityCalculator() {
   const errors = issueMap(result.issues);
   const constraint = result.bindingConstraint === 'housing-ratio' ? 'housing-only ratio' : 'total-debt ratio';
   return <>
+    <fieldset className="min-w-0 border-0 p-0" disabled={!hydrated} data-affordability-hydrated={hydrated?"true":"false"}><legend className="sr-only">Affordability calculator controls</legend>
     <Workspace storageKey="texasdefined:affordability:v3" state={state} onRestore={(restored) => setState(sanitizeAffordabilityState(restored))} defaults={AFFORDABILITY_DEFAULTS} restoreMissingDefaults={AFFORDABILITY_RESTORE_MISSING} note="This is a planning model, not a lender decision. It limits the housing budget by both a housing-only ratio and a total-debt ratio, then uses the tighter result. Different lenders and loan programs use different underwriting rules.">
       <CurrencyInput label="Annual household income" value={state.income} onChange={(v) => set('income', v)} step={1000} error={errors.annualIncome}/>
       <CurrencyInput label="Monthly non-housing debt" value={state.debt} onChange={(v) => set('debt', v)} step={50} error={errors.monthlyDebt}/>
@@ -98,6 +100,7 @@ export function AffordabilityCalculator() {
       <PercentageInput label="Housing-only planning ratio" value={state.housingRatio} onChange={(v) => set('housingRatio', v)} step={1} min={1} max={100} help="Share of gross monthly income available for total housing cost in this scenario."/>
       <PercentageInput label="Total-debt planning ratio" value={state.totalDebtRatio} onChange={(v) => set('totalDebtRatio', v)} step={1} min={1} max={100} help="Share of gross monthly income available for housing plus the non-housing debt entered above."/>
     </Workspace>
+    </fieldset>
     <Results values={[
       ['Gross monthly income', money(result.grossMonthlyIncome)],
       ['Target housing budget', money(result.housingBudget) + '/mo', `Limited by the ${constraint} in this scenario.`],
