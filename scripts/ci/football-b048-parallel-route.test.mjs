@@ -1,4 +1,4 @@
-import {batch048LiveEvidenceScope,batch048PreAssignmentView,assignBatch048} from './football-b048-intake.mjs';
+import {batch048PendingView,batch048LiveEvidenceScope,batch048PreAssignmentView,assignBatch048} from './football-b048-intake.mjs';
 import {certifiedBatch047} from './football-b047-intake.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -6,7 +6,7 @@ import {readFileSync} from 'node:fs';
 import {BATCH048_RUNTIME,BATCH048_COUNTY_EDGES} from '../../src/data/high-school-football/batch048-county-edges.ts';
 import {getBatch048FootballEditorial as get} from '../../src/data/high-school-football/program-editorial-b048.ts';
 import {getVerifiedFootballSchoolIdentity} from '../../src/data/high-school-football/school-identities.ts';
-const read=p=>readFileSync(p,'utf8'), reg=JSON.parse(read('docs/football-authority/REGISTRY.json'));
+const read=p=>readFileSync(p,'utf8'), reg=batch048PendingView(JSON.parse(read('docs/football-authority/REGISTRY.json')));
 test('exact formal intake enrolls 25 pending rows without changing certification',()=>{
   const watch=JSON.parse(read('docs/football-authority/official-source-watch.json'));
   const candidate=JSON.parse(read('docs/football-authority/preparation/BATCH048-PARALLEL-SOURCE-WATCH.json'));
