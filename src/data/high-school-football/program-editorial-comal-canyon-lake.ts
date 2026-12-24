@@ -6,7 +6,7 @@ import type { FootballProgramEditorial } from './program-editorial';
  * Next-round site and kickoff require school confirmation. */
 const CANYON_LAKE: FootballProgramEditorial = {
   "slug": "comal-canyon-lake",
-  "intro": "Canyon Lake finished 9–3 overall and 6–1 in District 13 after a 21–58 regional-semifinal loss to Comal Davenport on November 27 at Warrior Coliseum in San Antonio. The UIL-linked bracket and San Antonio Express-News confirm the final.",
+  "intro": "Canyon Lake finished 2026 at 9–3 overall and 6–1 in District 13 after a 21–58 regional-semifinal loss to Comal Davenport on November 27 at Warrior Coliseum in San Antonio, an independently corroborated final in the UIL-linked bracket and San Antonio Express-News.",
   "theme": {
     "accentHex": "#246A46",
     "label": "Green-and-gold-inspired original TexasDefined design based on Canyon Lake High's published school colors; not an official Hawks emblem or licensed team photo."

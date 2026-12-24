@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {
   isSafePublicUrl,decodeXml,parseRss,scoreSnapshot,compileResearch,
-  markdownReport,research,SEARCH_QUERIES,REVIEW_PAGES,postGameSearchQueries,reportedScoreHints
+  markdownReport,research,SEARCH_QUERIES,REVIEW_PAGES,postGameSearchQueries,reportedScoreHints,reviewedRegionalSnapshot
 } from './research-canyon-lake-weekly.mjs';
 import {readEditorial} from './refresh-canyon-lake-results.mjs';
 
@@ -148,4 +148,19 @@ test('November 27 semifinal is scheduled but not stale until the next Texas cale
   assert.deepEqual(scoreSnapshot(team,'2026-11-28').due,[{date:'2026-11-27',opponent:'Comal Davenport'}]);
   assert.equal(scoreSnapshot(team,'2026-11-28').record,'9–2');
   assert.ok(postGameSearchQueries(team,'2026-11-28').some(q=>q.query.includes('Comal Davenport')&&q.query.includes('2026-11-27')));
+});
+
+ test('reviewed regional ledger resolves the exact next-day fixture without backdating or rewriting raw authored history',()=>{
+  const ledger=JSON.parse(readFileSync('src/data/high-school-football/football-manually-verified-finals-2026.snapshot.json','utf8'));
+  const before=reviewedRegionalSnapshot(team,ledger,'2026-11-28');
+  assert.deepEqual(scoreSnapshot(before,'2026-11-28').due,[{date:'2026-11-27',opponent:'Comal Davenport'}]);
+  const current=reviewedRegionalSnapshot(team,ledger,'2026-12-24');
+  const summary=scoreSnapshot(current,'2026-12-24');
+  assert.deepEqual([summary.record,summary.districtRecord,summary.pointsFor,summary.pointsAgainst,summary.completed,summary.recordMatchesAuthor],['9–3','6–1',567,391,12,true]);
+  assert.deepEqual(summary.due,[]);assert.equal(summary.latestFinal.result,'L 21–58');
+  assert.equal(team.season.games.at(-1).result,undefined);
+  for(const mutate of [r=>r.opponent='Different team',r=>r.secondarySourceUrl=r.primarySourceUrl,r=>r.pointsFor=r.pointsAgainst]){
+    const bad=structuredClone(ledger);mutate(bad.verifiedFinals.find(r=>r.slug===team.slug&&r.date==='2026-11-27'));
+    assert.throws(()=>reviewedRegionalSnapshot(team,bad,'2026-12-24'));
+  }
 });
