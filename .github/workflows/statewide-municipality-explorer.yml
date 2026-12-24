@@ -1,0 +1,38 @@
+name: Statewide municipality explorer contract and browser
+on:
+  pull_request:
+    paths:
+      - 'src/data/statewide-municipalit*'
+      - 'src/components/directories/StatewideMunicipalityExplorer.tsx'
+      - 'src/routes/browse.cities*'
+      - 'scripts/ci/statewide-municipalit*'
+      - 'scripts/ci/fixtures/statewide-municipalit*'
+      - '.github/workflows/statewide-municipality-explorer.yml'
+permissions:
+  contents: read
+jobs:
+  native-browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --experimental-strip-types --test scripts/ci/statewide-municipality-model.test.mjs
+      - run: npm ci --ignore-scripts
+      - name: Install isolated browser test driver
+        run: |
+          CHROME_BIN="$(command -v google-chrome || command -v chromium || command -v chromium-browser)"
+          test -n "$CHROME_BIN"
+          echo "CHROME_BIN=$CHROME_BIN" >> "$GITHUB_ENV"
+          npm install --prefix /tmp/td-municipality-browser --no-save --no-package-lock --ignore-scripts playwright-core@1.56.1
+      - name: Actual component browser search, compare and CSV at three viewports
+        run: node scripts/ci/statewide-municipality-browser.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: statewide-municipality-browser
+          path: artifacts/statewide-municipality-browser

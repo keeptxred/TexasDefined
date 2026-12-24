@@ -1,0 +1,81 @@
+export type MunicipalityRow = readonly [geoid: string, name: string, legalName: string, status: 'A' | 'I', lat: number, lon: number];
+export type HousingRow = readonly [geoid: string, kind: string, name: string, rent: number | null, rentMoe: number | null, value: number | null, valueMoe: number | null, rentRaw: string, rentMoeRaw: string, valueRaw: string, valueMoeRaw: string];
+export type CountyRecord = { code: string; name: string; slug: string };
+export type CountyParts = { source: string; sourceVintage: string; limitation: string; rows: readonly { geoid: string; countyGeoids: readonly string[] }[] };
+export type HousingSnapshot = { year: number; release: string; rows: readonly HousingRow[] };
+export type SupportingData = { housing?: HousingSnapshot; countyParts?: CountyParts };
+export type Municipality = { geoid: string; name: string; legalName: string; status: 'A' | 'I'; lat: number; lon: number; housing?: HousingRow; counties: CountyRecord[]; guideSlug?: string };
+export const certifiedGuideByGeoid: Readonly<Record<string,string>> = {
+  "4802272": "alvin",
+  "4804000": "arlington",
+  "4805000": "austin",
+  "4810912": "bryan",
+  "4817000": "corpus-christi",
+  "4819000": "dallas",
+  "4819792": "del-rio",
+  "4824000": "el-paso",
+  "4827000": "fort-worth",
+  "4835000": "houston",
+  "4835576": "hurst",
+  "4845000": "lubbock",
+  "4858016": "plano",
+  "4865000": "san-antonio",
+  "4874912": "van",
+  "4875308": "vernon"
+};
+export function buildMunicipalities(rows:readonly MunicipalityRow[],counties:readonly CountyRecord[],support:SupportingData={}, eligibleGuides:ReadonlySet<string>=new Set()):Municipality[]{
+  const seen=new Set<string>();
+  const countyByFips=new Map(counties.map(c=>['48'+c.code,c]));
+  if(countyByFips.size!==counties.length)throw new Error('Duplicate county FIPS');
+  const housingById=new Map<string,HousingRow>();
+  if(support.housing){
+    if(support.housing.year!==2024) throw new Error('Unreviewed ACS dataset vintage');
+    for(const h of support.housing.rows){
+      if(h[1]!=='incorporated')continue;
+      if(!/^1600000US48\d{5}$/.test(h[0])||housingById.has(h[0]))throw new Error('Malformed or duplicate incorporated ACS GEOID');
+      for(const value of h.slice(3,7))if(value!==null&&(typeof value!=='number'||!Number.isFinite(value)||value<0))throw new Error('Invalid ACS estimate or MOE');
+      housingById.set(h[0],h);
+    }
+  }
+  const partsById=new Map<string,CountyRecord[]>();
+  if(support.countyParts){
+    for(const row of support.countyParts.rows){
+      if(!/^48\d{5}$/.test(row.geoid)||partsById.has(row.geoid))throw new Error('Malformed or duplicate county-parts identity');
+      if(new Set(row.countyGeoids).size!==row.countyGeoids.length)throw new Error('Duplicate county component');
+      const mapped=row.countyGeoids.map(id=>{const county=countyByFips.get(id);if(!county)throw new Error('Unknown county FIPS');return county});
+      partsById.set(row.geoid,mapped.sort((a,b)=>a.name.localeCompare(b.name)));
+    }
+  }
+  return rows.map(([geoid,name,legalName,status,lat,lon])=>{
+    if(!/^48\d{5}$/.test(geoid)||seen.has(geoid)||!name||!legalName||!['A','I'].includes(status)||!Number.isFinite(lat)||!Number.isFinite(lon))throw new Error('Malformed legal roster identity');
+    seen.add(geoid);
+    const guide=certifiedGuideByGeoid[geoid];
+    const housing=housingById.get('1600000US'+geoid);
+    return {geoid,name,legalName,status,lat,lon,housing,counties:partsById.get(geoid)??[],guideSlug:guide&&eligibleGuides.has(guide)?guide:undefined};
+  });
+}
+export type MunicipalityFilter = { search:string; status:'all'|'A'|'I'; county:string; sort:'name'|'rent'|'value' };
+export function filterMunicipalities(records:readonly Municipality[],filter:MunicipalityFilter){
+  const query=filter.search.trim().toLowerCase();
+  const result=records.filter(r=>(filter.status==='all'||r.status===filter.status)&&(!filter.county||r.counties.some(c=>c.code===filter.county))&&(!query||[r.name,r.legalName,r.geoid,...r.counties.map(c=>c.name)].some(v=>v.toLowerCase().includes(query))));
+  const measure=(r:Municipality)=>filter.sort==='rent'?r.housing?.[3]:r.housing?.[5];
+  return result.sort((a,b)=>{
+    if(filter.sort!=='name'){
+      const x=measure(a),y=measure(b);
+      if(x==null&&y!=null)return 1;if(y==null&&x!=null)return -1;if(x!=null&&y!=null&&x!==y)return x-y;
+    }
+    return a.name.localeCompare(b.name)||a.geoid.localeCompare(b.geoid);
+  });
+}
+export const compareLimit=4;
+export function toggleMunicipality(selected:readonly string[],geoid:string,valid:ReadonlySet<string>){
+  if(!valid.has(geoid))return [...selected];
+  if(selected.includes(geoid))return selected.filter(id=>id!==geoid);
+  return selected.length<compareLimit?[...selected,geoid]:[...selected];
+}
+const cell=(v:string|number|null|undefined)=>{if(v==null)return '';const s=typeof v==='string'&&/^[=+\-@\t\r]/.test(v)?"'"+v:String(v);return '"'+s.replaceAll('"','""')+'"'};
+export function municipalityCsv(records:readonly Municipality[],sourceBoundaryDate:string,housingRelease?:string,countyVintage?:string){
+  const header=['GEOID','Name','Legal Census name','Functional status','BAS boundary date','Centroid latitude','Centroid longitude','ACS release','Gross rent estimate','Gross rent MOE','Owner value estimate','Owner value MOE','Rent raw missing code','Rent MOE raw missing code','Value raw missing code','Value MOE raw missing code','County component vintage','County FIPS components','County names'];
+  const body=records.map(r=>[r.geoid,r.name,r.legalName,r.status==='A'?'Active':'Inactive',sourceBoundaryDate,r.lat,r.lon,r.housing?housingRelease:undefined,r.housing?.[3],r.housing?.[4],r.housing?.[5],r.housing?.[6],r.housing?.[7],r.housing?.[8],r.housing?.[9],r.housing?.[10],r.counties.length?countyVintage:undefined,r.counties.map(c=>'48'+c.code).join(';'),r.counties.map(c=>c.name).join(';')].map(cell).join(','));
+  return [header.map(cell).join(','),...body].join('\r\n')+'\r\n';
+}

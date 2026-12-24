@@ -1,0 +1,56 @@
+import assert from 'node:assert/strict';
+import {readFileSync,mkdirSync,writeFileSync} from 'node:fs';
+import path from 'node:path';
+import {createServer} from 'vite';
+import react from '@vitejs/plugin-react';
+import tailwindcss from '@tailwindcss/vite';
+import {createRequire} from 'node:module';
+const require=createRequire('/tmp/td-municipality-browser/package.json');
+const {chromium}=require('playwright-core');
+const out='artifacts/statewide-municipality-browser';
+mkdirSync(out,{recursive:true});
+const server=await createServer({configFile:false,plugins:[react(),tailwindcss()],resolve:{alias:{'@':path.resolve('src')}},server:{host:'127.0.0.1',port:4178,strictPort:true}});
+await server.listen();
+const browser=await chromium.launch({executablePath:process.env.CHROME_BIN,headless:true,args:['--no-sandbox']});
+const results=[];
+try{
+ for(const width of [320,390,1366]){
+  const context=await browser.newContext({viewport:{width,height:900},acceptDownloads:true});
+  const page=await context.newPage();const errors=[];page.on('pageerror',e=>errors.push(String(e)));
+  await page.goto('http://127.0.0.1:4178/scripts/ci/fixtures/statewide-municipality-browser.html');
+  const root=page.locator('[data-statewide-municipality-explorer]');await root.waitFor();
+  const query=root.locator('#municipality-query');
+  const cards=root.locator('[data-municipality-geoid]');
+  assert.match(await root.getByRole('status').innerText(),/1,230 matching/);
+  assert.equal(await cards.count(),24);
+  await root.getByRole('button',{name:'Next',exact:true}).click();assert.match(await root.getByRole('status').innerText(),/25–48/);
+  await query.fill('Reno');
+  for(const id of ['4861592','4861604']){
+    const row=cards.filter({hasText:id});await row.getByRole('button',{name:/Compare Reno/}).click();
+  }
+  await query.fill('4827684');await cards.filter({hasText:'4827684'}).getByRole('button',{name:/Compare Frisco/}).click();
+  await query.fill('4870070');await cards.filter({hasText:'4870070'}).getByRole('button',{name:/Compare Starbase/}).click();
+  await query.fill('4808800');assert.equal(await cards.filter({hasText:'4808800'}).getByRole('button',{name:/Compare Bloomington/}).isDisabled(),true);
+  const selected=root.getByRole('heading',{name:'Selected places (4/4)'});await selected.waitFor();
+  const selectedFile=page.waitForEvent('download');await root.getByRole('button',{name:'Download selected CSV'}).click();
+  const csv=readFileSync(await (await selectedFile).path(),'utf8');assert.equal(csv.trimEnd().split(/\r?\n/).length,5);
+  for(const id of ['4861592','4861604','4827684','4870070'])assert.ok(csv.includes(id));
+  await root.getByRole('button',{name:'Clear selections'}).click();
+  await query.fill('');await root.getByLabel('Legal status').selectOption('I');
+  assert.equal(await cards.count(),3);assert.match(await root.getByRole('status').innerText(),/3 matching/);
+  await root.getByLabel('Legal status').selectOption('all');await query.fill('4870070');
+  if(process.env.REQUIRE_STATEWIDE_DATA==='1'){
+   assert.match(await root.innerText(),/1,228 legal places have a same-GEOID/);
+   assert.match(await cards.first().innerText(),/Not available/);
+   assert.equal(await root.getByLabel('County component').isDisabled(),false);
+   await query.fill('4827684');assert.match(await cards.first().innerText(),/Collin County/);
+   await root.getByLabel('County component').selectOption('121');assert.equal(await cards.count(),1);
+   await root.getByLabel('County component').selectOption('');
+  }
+  await query.fill('');const file=page.waitForEvent('download');await root.getByRole('button',{name:/Download filtered CSV/}).click();const all=readFileSync(await (await file).path(),'utf8');assert.equal(all.trimEnd().split(/\r?\n/).length,1231);
+  assert.equal(new Set(all.trimEnd().split(/\r?\n/).slice(1).map(l=>l.slice(1,8))).size,1230);
+  const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth);assert.equal(overflow,false);
+  assert.deepEqual(errors,[]);await page.screenshot({path:out+'/'+width+'.png'});results.push({width,results:1230,selectedDistinct:4,csvRows:1230,overflow,errors});
+  await context.close();
+ }
+}finally{await browser.close();await server.close();writeFileSync(out+'/result.json',JSON.stringify(results,null,2));}
