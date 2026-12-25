@@ -20,18 +20,40 @@ on:
       - 'scripts/data/validate-local-salary-needed-seo.mjs'
       - 'scripts/ci/run-premerge-validation.mjs'
       - 'package.json'
+      - 'scripts/ci/property-live-mobile*.mjs'
       - '.github/workflows/calculator-platform.yml'
   workflow_dispatch:
+    inputs:
+      live_property_mobile:
+        description: Run one exact signed-main live property mobile evidence check instead of local fixtures
+        type: boolean
+        default: false
+      source_sha:
+        type: string
+        required: false
+      deploy_run:
+        type: string
+        required: false
+      deploy_attempt:
+        type: string
+        required: false
+      ledger_id:
+        type: string
+        required: false
+      worker_version:
+        type: string
+        required: false
 
 permissions:
   contents: read
 
 concurrency:
-  group: calculator-platform-${{ github.ref }}
+  group: calculator-platform-${{ github.ref }}-${{ github.event_name == 'workflow_dispatch' && inputs.live_property_mobile && 'live-property' || 'fixtures' }}
   cancel-in-progress: true
 
 jobs:
   targeted:
+    if: github.event_name != 'workflow_dispatch' || !inputs.live_property_mobile
     name: Calculator math and build
     runs-on: ubuntu-latest
     timeout-minutes: 25
@@ -46,6 +68,8 @@ jobs:
           cache-dependency-path: package-lock.json
       - name: Install dependencies
         run: npm ci --no-audit --no-fund
+      - name: Validate signed property evidence guard
+        run: node --test scripts/ci/property-live-mobile-pins.test.mjs
       - name: Validate calculator platform
         run: npm run calculators:validate
       - name: Validate financial SEO contracts
@@ -71,4 +95,61 @@ jobs:
           name: calculator-performance-budget
           path: calculator-performance-budget.log
           if-no-files-found: warn
+          retention-days: 7
+
+  live-property-mobile:
+    if: github.event_name == 'workflow_dispatch' && inputs.live_property_mobile
+    name: Exact signed-main live property mobile
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      actions: read
+      deployments: read
+    env:
+      EXPECTED_SOURCE_SHA: ${{ inputs.source_sha }}
+      EXPECTED_DEPLOY_RUN: ${{ inputs.deploy_run }}
+      EXPECTED_DEPLOY_ATTEMPT: ${{ inputs.deploy_attempt }}
+      EXPECTED_LEDGER: ${{ inputs.ledger_id }}
+      EXPECTED_WORKER: ${{ inputs.worker_version }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Verify selected current-main signed deployment before browser work
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SOURCE_SHA"
+          node --test scripts/ci/property-live-mobile-pins.test.mjs
+          node scripts/ci/property-live-mobile-pins.mjs | tee property-live-opening.json
+      - name: Install pinned existing free Chrome driver and verify live pages
+        shell: bash
+        run: |
+          set -euo pipefail
+          CHROME_BIN="$(command -v google-chrome || command -v chromium || command -v chromium-browser)"
+          test -n "$CHROME_BIN"
+          export CHROME_BIN
+          npm install --prefix /tmp/td-combined-calculators --no-save --no-package-lock --ignore-scripts playwright-core@1.56.1
+          PLAYWRIGHT_PATH=/tmp/td-combined-calculators/node_modules/playwright-core node scripts/ci/property-live-mobile-proof.mjs | tee property-live-mobile.json
+      - name: Recheck current-main signed deployment after browser work
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          node scripts/ci/property-live-mobile-pins.mjs | tee property-live-closing.json
+          cmp property-live-opening.json property-live-closing.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: exact-property-mobile-${{ github.run_id }}
+          path: |
+            property-live-opening.json
+            property-live-mobile.json
+            property-live-closing.json
+          if-no-files-found: error
           retention-days: 7
