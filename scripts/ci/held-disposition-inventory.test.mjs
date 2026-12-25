@@ -1,5 +1,5 @@
 import test from 'node:test';import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';import {createHash} from 'node:crypto';
-import {validateInitialHeldDispositionCandidates,validateSignedHeldDispositionReceipt} from './held-disposition-inventory.mjs';
+import {validateInitialHeldDispositionCandidates,validateSignedHeldDispositionReceipt,validatePostFinalHeldWatchEnrollment} from './held-disposition-inventory.mjs';
 import {MESQUITE_PTAA_FOOTBALL_STATUS,getHeldMesquitePtaaProfile} from '../../src/data/high-school-football/mesquite-ptaa-football-status.ts';
 import {getB039HeldFootballStatus,getB039HeldFootballProfile} from '../../src/data/high-school-football/b039-held-football-status.ts';
 const raw=readFileSync('docs/football-authority/REGISTRY.json'); const reg=JSON.parse(raw);const overlay=JSON.parse(readFileSync('docs/football-authority/preparation/HELD-DISPOSITION-CANDIDATES-2026-12-25.json','utf8'));
@@ -36,4 +36,17 @@ test('held watcher retains exact official source enrollment and bounded action c
  assert.match(route,/Targeted school identity or 2026 varsity-status evidence reviewed: December 25, 2026 UTC/);
  assert.match(route,/Earlier source-review dates above are retained; this is not a new review of every source/);
  assert.match(route,/Targeted campus identity and UIL revised-alignment evidence reviewed: December 25, 2026 UTC/);
+});
+
+test('Mesquite volleyball source cannot prove football or broad UIL withdrawal',()=>{
+ const m=MESQUITE_PTAA_FOOTBALL_STATUS;assert.equal(m.volleyballBracket,'https://www.uiltexas.org/volleyball/playoff-brackets/3AD2');assert.match(m.volleyballResults,/volleyball-26/);assert.equal(m.boardArchive,'https://texas.ptaa.org/about-us/board-of-trustees/');
+ const route=readFileSync('src/routes/texas-high-school-football-teams_.$slug.lazy.tsx','utf8');const held=route.slice(route.indexOf('function MesquitePtaaStatus()'),route.indexOf('function StandardFootballPage()'));
+ assert.match(held,/April revision applies to football, not every sport/);assert.match(held,/separate volleyball record is not football participation/);assert.match(held,/absence of an item from published minutes is not proof of nonparticipation/);
+ for(const k of ['volleyballBracket','volleyballResults','boardArchive'])assert.ok(held.includes('href={'+k+'}'));
+});
+
+test('exact post-final three held source watches do not relax historical cohort or participation gates',()=>{
+ const w=JSON.parse(readFileSync('docs/football-authority/official-source-watch.json','utf8'));assert.equal(validatePostFinalHeldWatchEnrollment(w,reg),751);
+ for(const mutate of [x=>x.sources.pop(),x=>x.sources.push(structuredClone(x.sources.at(-1))),x=>x.sources[0].url='https://texas.ptaa.org/',x=>{[x.sources[0],x.sources[1]]=[x.sources[1],x.sources[0]]},x=>x.sources[748].url='https://texas.ptaa.org/',x=>x.sources[749].slug='mesquite-ptaa',x=>x.safety.approvedDomains=x.safety.approvedDomains.filter(h=>h!=='pawneeisd.net'),x=>x.safety.perRunSourceCap=26,x=>x.nextSourceIndex=751]){const b=structuredClone(w);mutate(b);assert.throws(()=>validatePostFinalHeldWatchEnrollment(b,reg));}
+ for(const mutate of [r=>r.batch.number=52,r=>r.batch.state='ASSIGNED_BATCH_053',r=>r.counts.VERIFIED++,r=>r.schoolRecords.find(x=>x.slug==='pawnee').status='VERIFIED']){const b=structuredClone(reg);mutate(b);assert.throws(()=>validatePostFinalHeldWatchEnrollment(w,b));}
 });

@@ -1,3 +1,5 @@
+import {validateLedger} from '../data/check-football-authority-official-sources.mjs';
+import {validatePostFinalHeldWatchEnrollment} from './held-disposition-inventory.mjs';
 import {batch048PendingView,batch048LiveEvidenceScope,batch048PreAssignmentView,assignBatch048} from './football-b048-intake.mjs';
 import {certifiedBatch047} from './football-b047-intake.mjs';
 import test from 'node:test';
@@ -8,7 +10,7 @@ import {getBatch048FootballEditorial as get} from '../../src/data/high-school-fo
 import {getVerifiedFootballSchoolIdentity} from '../../src/data/high-school-football/school-identities.ts';
 const read=p=>readFileSync(p,'utf8'), reg=batch048PendingView(JSON.parse(read('docs/football-authority/REGISTRY.json')));
 test('exact formal intake enrolls 25 pending rows without changing certification',()=>{
-  const full=JSON.parse(read('docs/football-authority/official-source-watch.json'));const watch=[661,686,711,736,748].includes(full.sources.length)?{...full,sources:full.sources.slice(0,636),nextSourceIndex:full.nextSourceIndex%636}:full;
+  const full=JSON.parse(read('docs/football-authority/official-source-watch.json'));if(full.sources.length===751){const raw=JSON.parse(read('docs/football-authority/REGISTRY.json'));assert.equal(validatePostFinalHeldWatchEnrollment(full,raw),751);assert.equal(validateLedger(full,raw,'2026-12-25'),751);}const watch=[661,686,711,736,748,751].includes(full.sources.length)?{...full,sources:full.sources.slice(0,636),nextSourceIndex:full.nextSourceIndex%636}:full;
   const candidate=JSON.parse(read('docs/football-authority/preparation/BATCH048-PARALLEL-SOURCE-WATCH.json'));
   assert.deepEqual(candidate.sources,BATCH048_RUNTIME.map(r=>({slug:r.slug,url:r.schedule})));
   assert.equal(new Set(candidate.sources.map(x=>x.url)).size,25);

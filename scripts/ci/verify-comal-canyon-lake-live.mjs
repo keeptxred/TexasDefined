@@ -9,22 +9,32 @@ import { readFileSync } from 'node:fs';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import { resolve } from 'node:path';
+import { reviewedRegionalSnapshot, scoreSnapshot } from '../data/research-canyon-lake-weekly.mjs';
+import { texasToday } from '../data/refresh-canyon-lake-results.mjs';
 
 const PAGE='/texas-high-school-football-teams/comal-canyon-lake';
 const sourceFile=readFileSync('src/data/high-school-football/program-editorial-comal-canyon-lake.ts','utf8');
 const sourceMatch=sourceFile.match(/const CANYON_LAKE: FootballProgramEditorial = ([\s\S]*?);\s*export function getCanyonLakeFootballEditorial/);
 assert.ok(sourceMatch,'Canyon Lake source contract is unavailable');
 const currentEditorial=JSON.parse(sourceMatch[1]);
+const ledger=JSON.parse(readFileSync('src/data/high-school-football/football-manually-verified-finals-2026.snapshot.json','utf8'));
+const today=texasToday();
+const effectiveEditorial=reviewedRegionalSnapshot(currentEditorial,ledger,today);
+const summary=scoreSnapshot(effectiveEditorial,today);
+assert.ok(summary.recordMatchesAuthor,'Current Canyon Lake results must reconcile to the reviewed source totals');
+const historicalSummary=scoreSnapshot(currentEditorial,today);
+const sourceApplied=effectiveEditorial.season.games.some((g,i)=>g.result!==currentEditorial.season.games[i]?.result);
 const EXPECTED_SCORE_SOURCE=currentEditorial.season.sourceLabel;
-const EXPECTED_RECORD=currentEditorial.season.record;
-const EXPECTED_RECORD_SUMMARY=EXPECTED_RECORD.match(/\d+–\d+ overall · \d+–\d+ district/);
-assert.ok(EXPECTED_RECORD_SUMMARY,'Expected sourced W–L totals');
-const currentScorePairs=currentEditorial.season.games.filter(g=>g.result)
-  .map(g=>g.result.slice(2).split('–').map(Number));
-const EXPECTED_FOR=String(currentScorePairs.reduce((sum,row)=>sum+row[0],0));
-const EXPECTED_AGAINST=String(currentScorePairs.reduce((sum,row)=>sum+row[1],0));
-const LATEST_RESULT=currentEditorial.season.games.filter(g=>g.result).at(-1);
+const EXPECTED_RECORD=sourceApplied
+  ? summary.record+' in '+summary.completed+' individually verified listed finals (partial season snapshot; '+summary.districtRecord+' among listed district finals)'
+  : currentEditorial.season.record;
+const EXPECTED_RECORD_SUMMARY=[EXPECTED_RECORD];
+const EXPECTED_FOR=String(historicalSummary.pointsFor);
+const EXPECTED_AGAINST=String(historicalSummary.pointsAgainst);
+const LATEST_RESULT=effectiveEditorial.season.games.filter(g=>g.result).at(-1);
 assert.ok(LATEST_RESULT,'Canyon Lake must preserve verified score history');
+const expectedFinals=effectiveEditorial.season.games.filter(g=>g.result);
+const dateLabel=date=>new Intl.DateTimeFormat('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'}).format(new Date(date+'T12:00:00Z'));
 const ARTIFACT='artifacts/comal-canyon-lake-live';
 const ORIGINS=[
   'https://texasdefined-site.freddy-coppola.workers.dev',
@@ -39,6 +49,7 @@ const REQUIRED=[
   'November 20', 'Sam Parker', 'Green and Gold',
   'Hawk Stadium', 'Leopard Stadium', 'Jace Wheeler',
   'Isaac Torres', EXPECTED_FOR, EXPECTED_AGAINST, LATEST_RESULT.result,
+  ...(sourceApplied?[effectiveEditorial.season.verifiedAt]:[]),
 ];
 const FORBIDDEN=[
   'Not listed by the verified source',
@@ -69,6 +80,13 @@ function checkHtml(html,location){
     location+' is serving an older score source label than the merged editorial release');
   assert.ok(text.includes(EXPECTED_RECORD),
     location+' does not match the merged score record');
+  const rows=[...html.matchAll(/<tr\b[^>]*>[\s\S]*?<\/tr>/gi)].map(match=>plain(match[0]));
+  for(const game of expectedFinals){
+    const matching=rows.filter(row=>row.includes(dateLabel(game.date))&&row.includes(game.opponent)&&row.includes(game.result));
+    assert.equal(matching.length,1,location+' must render exactly one dated final '+game.date+' '+game.opponent+' '+game.result);
+  }
+  assert.ok(html.includes(effectiveEditorial.season.latestResultSourceUrl),
+    location+' missing latest independently reviewed final source link');
   assert.deepEqual(FORBIDDEN.filter(s=>text.includes(s)),[],location+' serves retired boilerplate');
   assert.ok(html.includes(HERO),location+' missing original rights-safe artwork');
   assert.ok(html.includes(EXPECTED_CANONICAL),location+' missing canonical URL');

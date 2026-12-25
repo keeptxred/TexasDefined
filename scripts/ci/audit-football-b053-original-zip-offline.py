@@ -4,7 +4,14 @@ def check(condition,label):
  if not condition: raise AssertionError(label)
 ROOTS=('https://texasdefined.com','https://texasdefined-site.freddy-coppola.workers.dev')
 load=json.loads
-def metadata(p,m):
+def check_main_binding(p,m,registry_blob):
+ source=p['sourceCommit']; main=m['main']['commit']['sha']; h=m.get('history')
+ if main==source:
+  check(h is None,'unexpected historical metadata for original current audit');return
+ check(isinstance(h,dict) and h.get('main')==main,'historical current main binding')
+ check(registry_blob==h.get('registry')=='ea1322df4c5055b0bb62c40317b668050db9a65d','exact terminal historical registry blob')
+ a=h['ancestry'];check(a['status']=='ahead' and a['behind_by']==0 and a['ahead_by']>0 and a['base_commit']['sha']==source and a['merge_base_commit']['sha']==source,'historical source must be ancestor of main')
+def metadata(p,m,registry_blob):
  source=p['sourceCommit'];worker=p['workerVersion']
  for k,name,rid,attempt in [('deploy','Deploy TexasDefined production',p['deployRun'],p['deployAttempt']),('chrome','Football Batch053 12-school Chrome evidence (no graduation)',p['evidenceRun'],p['evidenceAttempt'])]:
   row=m[k]
@@ -18,7 +25,7 @@ def metadata(p,m):
   check(steps.get(k)=='success','step not passed: '+k)
  check(steps.get('Prevent repeat automatic evidence on unchanged pending registry')==('success' if event=='workflow_run' else 'skipped'),'exact auto/manual guard')
  check(steps.get('Require protected current main for evidence-only recovery')==('skipped' if event=='workflow_run' else 'success'),'exact manual guard')
- check(m['main']['commit']['sha']==source,'current main changed')
+ check_main_binding(p,m,registry_blob)
  led=m['ledger'];payload=load(led['payload']) if isinstance(led['payload'],str) else led['payload']
  check((str(led['id']),led['sha'],led['task'],led['environment'],payload['commit_sha'],payload['worker_version'],str(payload['source_run_id']),str(payload['source_run_attempt']))==(str(p['ledgerId']),source,'verified-worker-ledger','texasdefined-verified-worker',source,worker,str(p['deployRun']),str(p['deployAttempt'])),'signed Worker ledger binding')
  st=m['ledgerStatuses'][0]
@@ -26,7 +33,17 @@ def metadata(p,m):
  art=m['artifact'];run=art['workflow_run']
  check((str(art['id']),art['name'],str(art['size_in_bytes']),art['digest'],art['expired'],str(run['id']),run['head_sha'],run['head_branch'])==(str(p['artifactId']),'football-b053-live-chrome-evidence',str(p['bytes']),'sha256:'+p['sha256'],False,str(p['evidenceRun']),source,'main'),'exact original artifact metadata')
  check(m['sourceBlobs']==p['sourceBlobs'],'current source blob drift')
-p=json.load(open(sys.argv[2])); metadata(p,json.load(open(sys.argv[3])))
+p=json.load(open(sys.argv[2])); m=json.load(open(sys.argv[3])); registry_blob=None
+if len(sys.argv)==5:
+ rb=open(sys.argv[4],'rb').read(); registry_blob=hashlib.sha1(b'blob '+str(len(rb)).encode()+b'\x00'+rb).hexdigest()
+metadata(p,m,registry_blob)
+if m['main']['commit']['sha']!=p['sourceCommit']:
+ import copy
+ for mutate in [lambda bad:bad.update(history=None),lambda bad:bad['history'].update(registry='wrong'),lambda bad:bad['history']['ancestry'].update(behind_by=1),lambda bad:bad['history']['ancestry']['merge_base_commit'].update(sha='wrong')]:
+  bad=copy.deepcopy(m);mutate(bad)
+  try: check_main_binding(p,bad,registry_blob)
+  except (AssertionError,KeyError,TypeError): pass
+  else: raise AssertionError('bad historical main binding accepted')
 if len(sys.argv)==5:
  reg=json.load(open(sys.argv[4])); b=reg['batch']; t=b['technicalAcceptance']; check(b['number']==53 and b['state']=='VERIFIED_BATCH_053_COMPLETE' and b['slugs']==p['sl'],'exact graduating roster'); check(reg['counts']['VERIFIED']==1284 and reg['counts']['NOT_REVIEWED']==8,'exact final counts'); check((t['sourceCommit'],t['worker'],t['deploymentRunId'],t['ledgerId'],t['chromeRunId'],t['artifactId'],t['artifactBytes'],t['artifactSha256'])==(p['sourceCommit'],p['workerVersion'],p['deployRun'],p['ledgerId'],p['evidenceRun'],p['artifactId'],p['bytes'],p['sha256']),'exact registry proof pins'); check([x['slug'] for x in reg['schoolRecords'] if x['status']=='NOT_REVIEWED']==['mesquite-ptaa','pathway-academy','pawnee','priddy','san-antonio-legacy','san-perlita','utopia','wilson'],'eight exact earlier holds'); check([x['slug'] for x in reg['schoolRecords'] if x['batch']==53 and x['status']=='VERIFIED' and x['actualProductionVerified'] is True]==p['sl'],'exact 12 graded rows')
 import copy,re

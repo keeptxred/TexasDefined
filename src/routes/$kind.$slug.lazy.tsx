@@ -609,6 +609,7 @@ function EntityPage() {
     return () => { delete document.documentElement.dataset.tdFootballCountyHydrated; };
   }, [entity.kind, entity.slug]);
   const heldFootballLink = entity.kind === 'county' ? (getB039StatusCountyLink(entity.slug) ?? getB050StatusCountyLink(entity.slug) ?? getB052StatusCountyLink(entity.slug)) : null;
+  const showMesquitePtaaCountyStatus = entity.kind === 'county' && entity.slug === 'dallas';
   const visibleRelated = relatedForDisplay(entity, related);
   const batch001FootballLink = entity.kind === 'county' ? batch001FootballCountyLinks[entity.slug] : undefined;
   // Concatenate research batches rather than choosing one map winner.
@@ -800,7 +801,7 @@ function EntityPage() {
         {entity.kind === 'county' ? <CountyVisitorPlaces countySlug={entity.slug} countyName={entity.name} /> : null}
         {entity.kind === 'county' ? <CountySportsDestinations county={entity} venues={countySportsVenues} /> : null}
         {entity.kind === 'county' ? <Suspense fallback={null}><CountyHighSchoolFootball county={entity} /></Suspense> : null}
-        {heldFootballLink && <section aria-label="School football status" className="border-b border-border py-8"><h2 className="font-display text-2xl">School football status</h2><p className="mt-2 text-sm leading-7">{heldFootballLink.summary}</p><a href={heldFootballLink.href} className="mt-2 inline-block text-primary underline underline-offset-4">{heldFootballLink.label} →</a></section>}
+        {heldFootballLink && <section aria-label="School football status" className="border-b border-border py-8"><h2 className="font-display text-2xl">School football status</h2><p className="mt-2 text-sm leading-7">{heldFootballLink.summary}</p><a href={heldFootballLink.href} className="mt-2 inline-block text-primary underline underline-offset-4">{heldFootballLink.label} →</a>{showMesquitePtaaCountyStatus && <div className="mt-5 border-t border-border pt-4"><p className="text-sm leading-7">Mesquite PTAA Oates campus: the revised UIL football alignment omits the school; current varsity participation remains unverified.</p><a className="mt-2 inline-block text-primary underline underline-offset-4" href="/texas-high-school-football-teams/mesquite-ptaa">Mesquite PTAA Oates campus football status →</a></div>}</section>}
         {entity.kind === 'county' && researchedFootballCountyLinks.length > 0 ? <section aria-label="Independent football histories from this county" className="border-b border-border py-9">
           <p className="eyebrow text-primary">Researched local football programs</p>
           <h2 className="mt-2 font-display text-3xl">Football history connected to {entity.name}</h2>

@@ -27,7 +27,7 @@ test('Pathway removed from current active discovery, Pawnee remains listed and q
  assert.equal(B039_PAWNEE_REVISED_ALIGNMENT,'https://www.uiltexas.org/files/alignments/1AD2FB_Rvsd6-15.pdf');
  const pathway=getB039HeldFootballStatus('pathway-academy'),pawnee=getB039HeldFootballStatus('pawnee');
  assert.match(pathway.sections[0][1],/October 19 revision omits Pathway Academy/);assert.match(pathway.sections[2][1],/September 4 varsity game was canceled/);
- assert.match(pawnee.sections[0][1],/still lists Pawnee/);assert.match(pawnee.sections[1][1],/October 30 at 7:30 p.m. Central/);assert.match(pawnee.sections[2][1],/disagree on which team won/);
+ assert.match(pawnee.sections[0][1],/still lists Pawnee/);assert.match(pawnee.sections[1][1],/October 30 at 7:30 p.m. Central/);assert.match(pawnee.sections[2][1],/Associated Press September 18 roundup reported Pawnee as the forfeit winner over Benavides/);assert.match(pawnee.sections[2][1],/other game listings and later standings disagree/);assert.match(pawnee.sections[2][1],/attributed report, not a confirmed outcome/);assert.match(pawnee.sections[1][1],/Missing listings or agenda items are not proof of nonparticipation/);
  assert.equal(getB039ListedActivityNote('/texas-high-school-football-teams/pathway-academy'),null);
  assert.match(getB039ListedActivityNote('/texas-high-school-football-teams/pawnee'),/activity and record unverified/);
  assert.equal(getB039ListedActivityNote('/texas-high-school-football-teams/benavides'),null);
@@ -118,4 +118,15 @@ test('archived San Antonio Legacy points to the one certified Southwest Legacy c
  const alias=rows.filter(r=>r.slug===slug),actual=rows.filter(r=>r.slug===canonical);
  assert.equal(alias.length,1);assert.equal(actual.length,1);
  assert.equal(alias[0].status,'NOT_REVIEWED');assert.equal(actual[0].status,'VERIFIED');
+});
+
+test('Pawnee and San Perlita primary evidence does not certify varsity participation or results',()=>{
+ const pawnee=getB039HeldFootballStatus('pawnee'),sp=getB039HeldFootballStatus('san-perlita');
+ for(const url of ['https://meetings.boardbook.org/Public/Organization/1961','https://www.benavidesisd.net/departments/athletics'])assert.equal(pawnee.sources.filter(([,x])=>x===url).length,1);
+ assert.match(sp.sections[1][1],/Flag football material is not evidence of a varsity tackle team/);assert.match(sp.sections[1][1],/June 29 board minutes include an athletics report heading but record no decision/);assert.match(sp.sections[1][1],/not proof of a game cancellation, forfeit or season cancellation/);
+ assert.equal(sp.sources.filter(([,x])=>x==='https://meetings.boardbook.org/Documents/DownloadPDF/12707164?org=2203').length,1);assert.equal(getB039HeldFootballProfile('san-perlita').program,null);
+});
+
+test('Dallas county retains Hampton and separately links the distinct Mesquite campus status',()=>{
+ const c=read('src/routes/$kind.$slug.lazy.tsx');assert.match(c,/showMesquitePtaaCountyStatus = entity.kind === 'county' && entity.slug === 'dallas'/);assert.match(c,/href=\{heldFootballLink.href\}/);assert.equal((c.match(/href="\/texas-high-school-football-teams\/mesquite-ptaa"/g)??[]).length,1);assert.match(c,/Mesquite PTAA Oates campus football status/);assert.match(c,/current varsity participation remains unverified/);
 });

@@ -77,7 +77,19 @@ jobs:
           source=$(jq -er .sourceCommit "$pins")
           node --input-type=module -e "import {certifiedBatch053} from './scripts/ci/football-b053-intake.mjs';import {readFileSync} from 'node:fs';if(!certifiedBatch053(JSON.parse(readFileSync('docs/football-authority/REGISTRY.json','utf8'))))process.exit(1)"
           gh api "repos/$repo/branches/main" > /tmp/b053-main.json
-          test "$(jq -er .commit.sha /tmp/b053-main.json)" = "$source"
+          main=$(jq -er .commit.sha /tmp/b053-main.json)
+          [[ "$main" =~ ^[a-f0-9]{40}$ && "$source" =~ ^[a-f0-9]{40}$ ]]
+          printf 'null\n' > /tmp/b053-history.json
+          if [ "$main" != "$source" ]; then
+            # An already-graduated historical audit may re-read the same immutable evidence,
+            # never certify a later Worker or a changed terminal registry.
+            gh api "repos/$repo/compare/$source...$main" > /tmp/b053-ancestry.json
+            jq -e --arg source "$source" '.status=="ahead" and .behind_by==0 and .ahead_by>0 and .base_commit.sha==$source and .merge_base_commit.sha==$source' /tmp/b053-ancestry.json >/dev/null
+            main_registry=$(gh api "repos/$repo/contents/docs/football-authority/REGISTRY.json?ref=$main" --jq .sha)
+            test "$main_registry" = ea1322df4c5055b0bb62c40317b668050db9a65d
+            test "$(git hash-object docs/football-authority/REGISTRY.json)" = "$main_registry"
+            jq -n --arg main "$main" --arg registry "$main_registry" --slurpfile ancestry /tmp/b053-ancestry.json '{main:$main,registry:$registry,ancestry:$ancestry[0]}' >/tmp/b053-history.json
+          fi
           for pair in deploy:deployRun chrome:evidenceRun chromeJob:chromeJobId ledger:ledgerId artifact:artifactId; do
             key=${pair%%:*}
             id=$(jq -er ".${pair#*:}" "$pins")
@@ -96,7 +108,7 @@ jobs:
           gh api "repos/$repo/deployments/$ledger/statuses?per_page=1" > /tmp/b053-ledgerStatuses.json
           gh api "repos/$repo/git/trees/$source?recursive=1" > /tmp/b053-tree.json
           jq -e --slurpfile pins "$pins" '.tree as $t | reduce ($pins[0].sourceBlobs|keys[]) as $p ({}; .[$p]=([$t[]|select(.type=="blob" and .path==$p)|.sha] | if length==1 then .[0] else error($p) end))' /tmp/b053-tree.json > /tmp/b053-sourceBlobs.json
-          jq -n --slurpfile main /tmp/b053-main.json --slurpfile deploy /tmp/b053-deploy.json --slurpfile chrome /tmp/b053-chrome.json --slurpfile job /tmp/b053-chromeJob.json --slurpfile ledger /tmp/b053-ledger.json --slurpfile statuses /tmp/b053-ledgerStatuses.json --slurpfile artifact /tmp/b053-artifact.json --slurpfile blobs /tmp/b053-sourceBlobs.json '{main:$main[0],deploy:$deploy[0],chrome:$chrome[0],chromeJob:$job[0],ledger:$ledger[0],ledgerStatuses:$statuses[0],artifact:$artifact[0],sourceBlobs:$blobs[0]}' >/tmp/b053-metadata.json
+          jq -n --slurpfile main /tmp/b053-main.json --slurpfile history /tmp/b053-history.json --slurpfile deploy /tmp/b053-deploy.json --slurpfile chrome /tmp/b053-chrome.json --slurpfile job /tmp/b053-chromeJob.json --slurpfile ledger /tmp/b053-ledger.json --slurpfile statuses /tmp/b053-ledgerStatuses.json --slurpfile artifact /tmp/b053-artifact.json --slurpfile blobs /tmp/b053-sourceBlobs.json '{main:$main[0],history:$history[0],deploy:$deploy[0],chrome:$chrome[0],chromeJob:$job[0],ledger:$ledger[0],ledgerStatuses:$statuses[0],artifact:$artifact[0],sourceBlobs:$blobs[0]}' >/tmp/b053-metadata.json
           curl --fail --silent --show-error --location --header "Authorization: Bearer $GH_TOKEN" --header 'Accept: application/vnd.github+json' "https://api.github.com/repos/$repo/actions/artifacts/$artifact/zip" --output /tmp/b053-original.zip
           python -m pip install --disable-pip-version-check Pillow==11.3.0
           python scripts/ci/audit-football-b053-original-zip-offline.py /tmp/b053-original.zip "$pins" /tmp/b053-metadata.json docs/football-authority/REGISTRY.json
