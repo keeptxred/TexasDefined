@@ -1,5 +1,5 @@
 import test from 'node:test';import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';import {createHash} from 'node:crypto';
-import {validateInitialHeldDispositionCandidates} from './held-disposition-inventory.mjs';
+import {validateInitialHeldDispositionCandidates,validateSignedHeldDispositionReceipt} from './held-disposition-inventory.mjs';
 import {MESQUITE_PTAA_FOOTBALL_STATUS,getHeldMesquitePtaaProfile} from '../../src/data/high-school-football/mesquite-ptaa-football-status.ts';
 import {getB039HeldFootballStatus,getB039HeldFootballProfile} from '../../src/data/high-school-football/b039-held-football-status.ts';
 const raw=readFileSync('docs/football-authority/REGISTRY.json'); const reg=JSON.parse(raw);const overlay=JSON.parse(readFileSync('docs/football-authority/preparation/HELD-DISPOSITION-CANDIDATES-2026-12-25.json','utf8'));
@@ -13,4 +13,27 @@ test('both reader status pages remain status-only; canonical alias and official 
  assert.equal(MESQUITE_PTAA_FOOTBALL_STATUS.alignmentRevisionDate,'2026-04-01');assert.match(MESQUITE_PTAA_FOOTBALL_STATUS.schoolDirectory,/480145113251/);
  const route=readFileSync('src/routes/texas-high-school-football-teams_.$slug.lazy.tsx','utf8');const held=route.slice(route.indexOf('function MesquitePtaaStatus()'),route.indexOf('function StandardFootballPage()'));
  assert.match(held,/September 1 Abilene Reporter-News report separately says Mesquite PTAA canceled varsity football games/);assert.match(held,/April 1 revision/);assert.match(held,/do not establish every 2026 game/);assert.ok(held.includes('href="/county/dallas"'));assert.ok(held.includes('href={schoolDirectory}'));assert.ok(held.includes('href={alignmentRevisionIndex}'));assert.doesNotMatch(held,/reported Mesquite PTAA’s removal from the football alignment/);
+});
+
+test('signed historical-status acceptance remains separate from ordinary certificates',()=>{
+ const receipt=JSON.parse(readFileSync('docs/football-authority/preparation/HELD-DISPOSITION-SIGNED-ACCEPTANCE-2026-12-25.json','utf8'));
+ const metrics=validateSignedHeldDispositionReceipt(reg,overlay,receipt);
+ assert.equal(metrics.ordinaryVerified,1284);assert.equal(metrics.historicalHeld,8);assert.equal(metrics.signedTerminalStatusDispositions,2);assert.equal(metrics.signedPartialStatusDispositions,1);assert.equal(metrics.unresolvedTechnicalStatus,6);assert.equal(metrics.completeSeasonRecordCertifiedAmongDispositionCandidates,0);
+ for(const mutate of [x=>x.sourceRelease.worker='fake',x=>x.sourceRelease.status='failure',x=>x.sourceCommit='fake',x=>x.readers.pop(),x=>x.readers[0].errors.push('wrong source'),x=>x.readers[0].worker='fake',x=>x.readers[0].robots.robots='index',x=>x.readers[0].sha256='not-a-digest',x=>x.readers[1]=x.readers[0],x=>x.canonicalControls.pop(),x=>x.canonicalControls[0].sportsTeam=false,x=>x.dispositions[0].resolutionScope='TERMINAL_HISTORICAL_STATUS_ONLY',x=>x.dispositions[1].countsAsOrdinaryVerified=true,x=>x.dispositions[2].varsityGames=[]]){
+  const b=structuredClone(receipt);mutate(b);assert.throws(()=>validateSignedHeldDispositionReceipt(reg,overlay,b));
+ }
+});
+test('held watcher retains exact official source enrollment and bounded action criteria',()=>{
+ const l=JSON.parse(readFileSync('docs/football-authority/official-source-watch.json','utf8'));
+ assert.equal(l.safety.perRunSourceCap,25);assert.ok(l.sources.length>=751&&l.sources.length<=1025);
+ for(const [slug,url] of [['mesquite-ptaa','https://texas.ptaa.org/mesquite/'],['pawnee','https://pawneeisd.net/athletics'],['pathway-academy','https://www.pathwayhc.org/athletics'],['priddy','https://zephyrisd.net/wp-content/uploads/2026/08/Copy-of-Zephyr-Football-Schedules-2026.pdf'],['san-perlita','https://www.spisd.org/65621_3'],['utopia','https://www.realignment.uiltexas.org/alignments/2026/Alpha_26-28.pdf'],['wilson','https://www.wilson.esc17.net/page/wilsonathletics']]){
+  assert.equal(l.sources.filter(s=>s.slug===slug&&s.url===url).length,1);assert.ok(l.safety.approvedDomains.includes(new URL(url).hostname));
+ }
+ const workflow=readFileSync('.github/workflows/check-football-authority-official-sources.yml','utf8');
+ for(const slug of ['mesquite-ptaa','pawnee','priddy','san-perlita','utopia','wilson'])assert.match(workflow,new RegExp("'"+slug+"':"));
+ assert.match(workflow,/No new external contact, no score feed, and no ordinary registry graduation/);
+ const route=readFileSync('src/routes/texas-high-school-football-teams_.$slug.lazy.tsx','utf8');
+ assert.match(route,/Targeted school identity or 2026 varsity-status evidence reviewed: December 25, 2026 UTC/);
+ assert.match(route,/Earlier source-review dates above are retained; this is not a new review of every source/);
+ assert.match(route,/Targeted campus identity and UIL revised-alignment evidence reviewed: December 25, 2026 UTC/);
 });

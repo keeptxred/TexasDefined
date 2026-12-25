@@ -37,3 +37,39 @@ export function validateInitialHeldDispositionCandidates(reg, overlay){
  // Initial source disposition is not yet a signed reader-facing acceptance.
  return Object.freeze({ordinaryVerified:reg.counts.VERIFIED,historicalHeld:held.length,sourceDispositionCandidates:overlay.cases.length,terminalSourceResolvableCandidates:overlay.cases.filter(x=>x.resolutionScope==='TERMINAL_HISTORICAL_STATUS_ONLY').length,partialSourceStatusCandidates:overlay.cases.filter(x=>x.resolutionScope==='PARTIAL_ALIGNMENT_ONLY_PARTICIPATION_UNRESOLVED').length,signedTerminalStatusDispositions:0,signedPartialStatusDispositions:0,signedStatusDispositions:0,participationUnknownAmongDispositionCandidates:overlay.cases.filter(x=>x.fullSeasonParticipation==='UNKNOWN').length,completeSeasonRecordCertifiedAmongDispositionCandidates:0,remainingWithoutSourceDisposition:held.length-overlay.cases.length,unresolvedTechnicalStatus:held.length,unassigned:0});
 }
+
+// Independent reader observation is separate from ordinary team certification.
+// The raw-body SHA-256 fields are observations, not promises of byte-stable dynamic HTML.
+export function validateSignedHeldDispositionReceipt(reg, overlay, receipt) {
+ const initial=validateInitialHeldDispositionCandidates(reg,overlay);
+ assert.equal(receipt.schemaVersion,1);assert.equal(receipt.registryGitBlob,overlay.baseRegistryGitBlob);
+ assert.equal(receipt.sourceCommit,'bb7bf7d8e91352bb7935577f0ad4b3b935a91fde');
+ assert.equal(receipt.sourceRelease.runId,51807704834);assert.equal(receipt.sourceRelease.attempt,1);
+ assert.deepEqual(receipt.sourceRelease.jobIds,[160165273441,160173890995]);
+ assert.equal(receipt.sourceRelease.ledgerId,8846111739);assert.equal(receipt.sourceRelease.statusId,25823005073);
+ assert.equal(receipt.sourceRelease.worker,'8eefd815-7e4d-48de-bd23-50e4a5947c28');
+ assert.equal(receipt.sourceRelease.status,'success');assert.equal(receipt.sourceRelease.bothJobsPassed,true);
+ assert.equal(receipt.observationMethod,'INDEPENDENT_NO_CACHE_HTTP_SSR');
+ assert.equal(receipt.readers.length,16);
+ const hosts=['https://texasdefined.com','https://texasdefined-site.freddy-coppola.workers.dev'];
+ const held=reg.schoolRecords.filter(x=>x.status==='NOT_REVIEWED').map(x=>x.slug);
+ const noindex=['mesquite-ptaa','pathway-academy','priddy','san-antonio-legacy','san-perlita'];
+ assert.deepEqual(new Set(receipt.readers.map(x=>x.slug)),new Set(held));
+ const seen=new Set();
+ for(const x of receipt.readers){
+  assert.ok(hosts.includes(x.host));const key=x.host+'/'+x.slug;assert.ok(!seen.has(key));seen.add(key);
+  assert.equal(x.status,200);assert.equal(x.worker,receipt.sourceRelease.worker);assert.deepEqual(x.errors,[]);
+  assert.equal(x.h1.length,1);assert.deepEqual(x.canonical,['https://texasdefined.com/texas-high-school-football-teams/'+x.slug]);
+  assert.equal((x.robots.robots||'').includes('noindex'),noindex.includes(x.slug));
+  assert.equal((x.robots.googlebot||'').includes('noindex'),x.slug!=='wilson');
+  assert.match(x.sha256,/^[a-f0-9]{64}$/);assert.ok(x.sourceLinks>=2);assert.ok(x.visibleWords>=300);
+ }
+ assert.equal(receipt.canonicalControls.length,2);
+ assert.deepEqual(new Set(receipt.canonicalControls.map(x=>x.host)),new Set(hosts));
+ for(const x of receipt.canonicalControls){
+  assert.equal(x.canonicalControl,'southwest-legacy');assert.equal(x.status,200);assert.equal(x.worker,receipt.sourceRelease.worker);
+  assert.equal(x.h1.length,1);assert.deepEqual(x.canonical,['https://texasdefined.com/texas-high-school-football-teams/southwest-legacy']);assert.equal(x.sportsTeam,true);assert.match(x.sha256,/^[a-f0-9]{64}$/);
+ }
+ assert.deepEqual(receipt.dispositions,overlay.cases.map(c=>({id:c.id,disposition:c.disposition,resolutionScope:c.resolutionScope,countsAsOrdinaryVerified:false,varsityGames:null})));
+ return Object.freeze({...initial,signedTerminalStatusDispositions:2,signedPartialStatusDispositions:1,signedStatusDispositions:3,unresolvedTechnicalStatus:6});
+}
