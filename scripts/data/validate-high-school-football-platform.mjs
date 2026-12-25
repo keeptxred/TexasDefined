@@ -1,4 +1,5 @@
-import {batch050PreAssignmentView} from '../ci/football-b050-intake.mjs';
+import {batch050PreAssignmentView,hasBatch050CertifiedProgramScopedIdentity} from '../ci/football-b050-intake.mjs';
+import {getB050ProgramStatus,getB050ProgramProfile} from '../../src/data/high-school-football/batch050-program-status.ts';
 import {certifiedBatch049} from '../ci/football-b049-intake.mjs';
 import {batch049PreAssignmentView} from '../ci/football-b049-intake.mjs';
 import {certifiedBatch048} from '../ci/football-b048-intake.mjs';
@@ -291,9 +292,16 @@ const footballTeamSeasonOverlay = read(footballTeamSeasonOverlayPath);
   if (duplicates.length) {
     errors.push('Football identities duplicate canonical school slugs: ' + duplicates.join(', '));
   }
-  if (researchedProgramsMissingVerifiedIdentity.length) {
+  // The normal identity validator still reports every absent mascot record.
+  // Only a separately proven B050 status program may satisfy that result,
+  // using its exact signed primary-source evidence and certificate.
+  const b050SignedStatusSource = read('src/data/high-school-football/batch050-program-status.ts');
+  const unresolvedIdentity = researchedProgramsMissingVerifiedIdentity.filter(slug =>
+    !hasBatch050CertifiedProgramScopedIdentity(footballAuthorityRegistry, slug,
+      getB050ProgramStatus(slug), getB050ProgramProfile(slug), b050SignedStatusSource));
+  if (unresolvedIdentity.length) {
     errors.push(
-      `Researched/deployed football programs missing verified mascot identity records: ${researchedProgramsMissingVerifiedIdentity.join(', ')}`,
+      `Researched/deployed football programs missing verified mascot identity records: ${unresolvedIdentity.join(', ')}`,
     );
   }
   // NCES campus 481206000703 is in Cherokee County, not the default

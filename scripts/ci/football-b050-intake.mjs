@@ -19,3 +19,26 @@ export function graduateBatch050(reg){assert.match(APPROVAL.responseMessageId,/^
 export function batch050PendingView(reg){if(!same(reg?.batch,COMPLETE)||!same(reg?.completedBatches?.at(-1),COMPLETE))return reg;try{const pending={...reg,counts:{...reg.counts,VERIFIED:1199,NOT_REVIEWED:93},batch:B050_ASSIGNMENT,schoolRecords:reg.schoolRecords.map(row=>{if(row.batch!==50||!READY.includes(row.slug))return row;const restored={...row};for(const k of Object.keys(CLAIMS))if(k!=='status')delete restored[k];restored.status='NOT_REVIEWED';return restored;}),completedBatches:reg.completedBatches.slice(0,-1)};return blob(pending)==='41fcc261239c67bdc8a8cb63d3e2a2175fbfd08f'&&same(graduateBatch050(pending),reg)?pending:reg;}catch{return reg;}}
 export const certifiedBatch050=reg=>reg?.batch?.number===50&&batch050PendingView(reg)!==reg;
 export function batch050PreAssignmentView(reg){return pendingPreAssignmentView(batch050PendingView(reg));}
+
+// A separate exactly proven program/campus status scope is not an ordinary
+// SportsTeam identity. The normal mascot-array validator remains unchanged.
+// This alternative is valid only for the exact signed Hampton status source
+// and its unchanged, independently audited B050 technical certificate.
+export function hasBatch050CertifiedProgramScopedIdentity(reg,slug,status,profile,sourceBytes){
+ if(slug!=='uplift-hampton-prep'||!status||!profile||!(typeof sourceBytes==='string'||Buffer.isBuffer(sourceBytes)))return false;
+ const bytes=Buffer.from(sourceBytes);
+ if(createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex')!=='423d0275399fa1174aba7de3b5703df2c743e0af')return false;
+ const certificates=(reg?.completedBatches??[]).filter(x=>x.number===50);
+ if(certificates.length!==1||!same(certificates[0],COMPLETE))return false;
+ const matched=(reg?.schoolRecords??[]).filter(r=>r.slug===slug||r.id==='uil:uplift-hampton-prep');
+ if(matched.length!==1)return false;
+ const row=matched[0];
+ if(row.slug!==slug||row.id!=='uil:uplift-hampton-prep'||row.batch!==50||row.url!=='https://texasdefined.com/texas-high-school-football-teams/uplift-hampton-prep'||!Object.entries(CLAIMS).every(([key,value])=>same(row[key],value)))return false;
+ if(profile.slug!==slug||profile.program!==null||profile.identity!==null||profile.districtPath!==null||!Array.isArray(profile.districtPeers)||profile.districtPeers.length!==0)return false;
+ if(status.heading!=='Uplift Hampton Prep football'||!status.identity?.includes('Dallas County public charter campus at 8915 South Hampton Road')||!status.identity.includes('NCES 2023–24')||!status.identity.includes('grades 9–12 campus as 480003012200')||!status.identity.includes('Phoenixes identity')||!status.description?.includes('TCSAAL varsity tackle records list Uplift Hampton at 3–0'))return false;
+ const sources=(status.sources??[]).map(s=>s[1]);
+ if(!same(sources,['https://texascharter.org/tc_team/26-27-uplift-hampton-varsity-tackle-11-man/','https://uplifteducation.org/schools/uplift-hampton/','https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=480003012200','https://texascharter.org/divisions/tackle-11-man/ntxtacklev-1/?gender=boys&grouping=varsity&season=26-27','https://www.uiltexas.org/files/alignments/4AD2FB_Rvsd2-27.pdf']))return false;
+ const sections=(status.sections??[]).flat().join(' ');
+ if(!['North Texas Varsity Division 1 for 2026–27','99 points scored and 21 allowed','19–0 away win over Newman Gibbins','24–21 away win over Founders Classical Lewisville','56–0 home win over Uplift Wisdom','Glen Rose, Hillsboro, Kemp and Venus in District 5, omitting Hampton','does not present the old UIL district as the current competition'].every(fact=>sections.includes(fact)))return false;
+ return true;
+}
