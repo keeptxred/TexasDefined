@@ -1,42 +1,12 @@
 {
-  "generatedAt": "2026-12-25T15:18:51.861Z",
+  "generatedAt": "2026-12-25T17:49:50.145Z",
   "sourceUrl": "https://tpwd.texas.gov/calendar",
   "events": [
-    {
-      "title": "Big Tree Birding (Registration Required)",
-      "startDate": "2026-12-25",
-      "parkKey": "goose-island",
-      "officialUrl": "https://tpwd.texas.gov/calendar/goose-island/volunteer-birding-programs/big-tree-birding-registration-required/2026-12-25"
-    },
-    {
-      "title": "Christmas Bird Bingo",
-      "startDate": "2026-12-25",
-      "parkKey": "cedar-hill",
-      "officialUrl": "https://tpwd.texas.gov/calendar/cedar-hill/christmas-bird-bingo/2026-12-25"
-    },
-    {
-      "title": "Christmas Day Hike",
-      "startDate": "2026-12-25",
-      "parkKey": "davis-mountains",
-      "officialUrl": "https://tpwd.texas.gov/calendar/davis-mountains/christmas-day-hike/2026-12-25"
-    },
-    {
-      "title": "Christmas Morning Bird Walk",
-      "startDate": "2026-12-25",
-      "parkKey": "enchanted-rock",
-      "officialUrl": "https://tpwd.texas.gov/calendar/enchanted-rock/holiday-events/christmas-morning-bird-walk/2026-12-25"
-    },
     {
       "title": "Meet The Longhorns",
       "startDate": "2026-12-25",
       "parkKey": "copper-breaks",
       "officialUrl": "https://tpwd.texas.gov/calendar/copper-breaks/copy_of_meet-the-longhorns-march-23/2026-12-25"
-    },
-    {
-      "title": "Santa Hike",
-      "startDate": "2026-12-25",
-      "parkKey": "franklin-mountains",
-      "officialUrl": "https://tpwd.texas.gov/calendar/franklin-mountains/santa-hike26/2026-12-25"
     },
     {
       "title": "\"Where's Santa?\" Scavenger Hunt",
