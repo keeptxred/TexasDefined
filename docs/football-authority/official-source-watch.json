@@ -92,6 +92,7 @@
       "hhs.fortbendisd.gov",
       "hhs.hendersonisd.org",
       "hhs.pfisd.net",
+      "high.troupisd.org",
       "highislandisd.com",
       "highschool.farmersvilleisd.net",
       "hillsboroisdtx.sites.thrillshare.com",
@@ -166,6 +167,7 @@
       "randlehs.lcisd.org",
       "reagan.neisd.net",
       "realignment.uiltexas.org",
+      "resources.finalsite.net",
       "rgchs.myrgcgisd.org",
       "rgcole.fshisd.net",
       "rhs.romaisd.com",
@@ -206,8 +208,11 @@
       "taylorducks.org",
       "tchs.kellerisd.net",
       "tchs.lisd.net",
+      "tchs.tcisd.org",
       "ths.fortbendisd.gov",
       "ths.katyisd.org",
+      "ths.trinityisd.net",
+      "ths.troyisd.org",
       "tigersjags.fisd.us",
       "tms.tapps.biz",
       "tomashs.lcisd.org",
@@ -450,6 +455,7 @@
       "www.leakeyisd.org",
       "www.leanderisd.org",
       "www.leforsisd.net",
+      "www.leisd.net",
       "www.leonardisd.net",
       "www.leonisd.net",
       "www.levellandathletics.com",
@@ -477,6 +483,7 @@
       "www.paintcreek.esc14.net",
       "www.pearceathletics.org",
       "www.pettusisd.org",
+      "www.pgisd.net",
       "www.pi-isd.net",
       "www.pisd.us",
       "www.plainsisd.net",
@@ -600,11 +607,29 @@
       "www.tenahaisd.com",
       "www.terrell.esc18.net",
       "www.terrellisd.org",
+      "www.thorndale.txed.net",
+      "www.thrallisd.org",
+      "www.throck.org",
+      "www.timpsonisd.com",
+      "www.tiogaisd.net",
       "www.tlca-sanangelo.com",
+      "www.tmi-sa.org",
+      "www.tomballcougars.com",
+      "www.tomballmemorialwildcats.com",
+      "www.tombeanathletics.com",
       "www.torathletics.net",
+      "www.trentisd.org",
+      "www.trentonisd.org",
+      "www.trinidadisd.com",
+      "www.trinityleadership.net",
+      "www.tuliaisd.net",
+      "www.twisd.us",
+      "www.txkisd.net",
+      "www.txwindathletics.net",
       "www.ugisd.org",
       "www.uhisd.com",
       "www.uisd.net",
+      "www.vancoevents.com",
       "www.vviewisd.net",
       "www.westhardin.org",
       "www.westwoodwarriorsfb.com",
@@ -5066,6 +5091,181 @@
     {
       "slug": "terrell",
       "url": "https://www.terrellisd.org/o/ths/athletics/",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "texarkana-liberty-eylau",
+      "url": "https://www.leisd.net/football",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "texarkana-pleasant-grove",
+      "url": "https://www.pgisd.net/athletics-home",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "texarkana-texas",
+      "url": "https://www.txkisd.net/athletics",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "texas-city",
+      "url": "https://tchs.tcisd.org/o/tchs/live-feed",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "texas-wind-waco",
+      "url": "https://www.txwindathletics.net/team/275554/games",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "thorndale",
+      "url": "https://www.thorndale.txed.net/63101_1",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "thrall",
+      "url": "https://www.thrallisd.org/athletics",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "three-rivers",
+      "url": "https://www.vancoevents.com/us/eventlist/trisd",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "three-way-school",
+      "url": "https://www.twisd.us/athletics",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "throckmorton",
+      "url": "https://www.throck.org/page/athletics/",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "timpson",
+      "url": "https://www.timpsonisd.com/athletics",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "tioga",
+      "url": "https://www.tiogaisd.net/vnews/display.v/SEC/Schools/Departments%7CAthletics%3E%3EFootball",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "tmi-episcopal",
+      "url": "https://www.tmi-sa.org/athletics/teams-rosters/~athletics-team-id/133",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "tolar",
+      "url": "https://resources.finalsite.net/images/v1787154034/tolarisdorg/nzomla5uiaoecui4ef5p/Full2026TolarFootballCompositeSchedule.pdf",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "tom-bean",
+      "url": "https://www.tombeanathletics.com/sport/football/boys/",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "tomball",
+      "url": "https://www.tomballcougars.com/sport/football/boys/?tab=schedule",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "tomball-memorial",
+      "url": "https://www.tomballmemorialwildcats.com/sport/football/boys/?tab=schedule",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "trent",
+      "url": "https://www.trentisd.org/athletics?page_no=2",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "trenton",
+      "url": "https://www.trentonisd.org/page/athletics",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "trinidad",
+      "url": "https://www.trinidadisd.com/live-feed",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "trinity",
+      "url": "https://ths.trinityisd.net/athletics",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "trinity-leadership-cedar-hill",
+      "url": "https://www.trinityleadership.net/athletics/schedules-information",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "troup",
+      "url": "https://high.troupisd.org/apps/pages/index.jsp?pREC_ID=1782378&type=d&uREC_ID=1639544",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "troy",
+      "url": "https://ths.troyisd.org/37175_2",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "tulia",
+      "url": "https://www.tuliaisd.net/page/athletics/",
       "reviewAfter": "2027-03-24",
       "contentFingerprint": null,
       "lastObservedAt": null

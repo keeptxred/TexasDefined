@@ -15,76 +15,48 @@
     "NOT_REVIEWED": 118
   },
   "batch": {
-    "number": 48,
+    "number": 49,
     "slugs": [
-      "st-joseph-victoria",
-      "stafford",
-      "stamford",
-      "stanton",
-      "stephenville",
-      "sterling-city",
-      "stinnett-west-texas",
-      "stockdale",
-      "stratford",
-      "strawn",
-      "sudan",
-      "sulphur-springs",
-      "sundown",
-      "sunnyvale",
-      "sunray",
-      "sweeny",
-      "sweetwater",
-      "taft",
-      "tahoka",
-      "tatum",
-      "taylor",
-      "teague",
-      "temple",
-      "tenaha",
-      "terrell"
+      "texarkana-liberty-eylau",
+      "texarkana-pleasant-grove",
+      "texarkana-texas",
+      "texas-city",
+      "texas-wind-waco",
+      "thorndale",
+      "thrall",
+      "three-rivers",
+      "three-way-school",
+      "throckmorton",
+      "timpson",
+      "tioga",
+      "tmi-episcopal",
+      "tolar",
+      "tom-bean",
+      "tomball",
+      "tomball-memorial",
+      "trent",
+      "trenton",
+      "trinidad",
+      "trinity",
+      "trinity-leadership-cedar-hill",
+      "troup",
+      "troy",
+      "tulia"
     ],
-    "state": "VERIFIED_BATCH_048_COMPLETE",
-    "dateAssigned": "2026-12-24",
-    "selectionRule": "First 25 unreserved NOT_REVIEWED schools from exact certified Batch047",
-    "individuallyVerified": 25,
-    "remainingAssigned": 0,
-    "assignmentBranch": "draft/football-b048-parallel-implementation-20261224",
+    "state": "ASSIGNED_BATCH_049",
+    "dateAssigned": "2026-12-25",
+    "selectionRule": "First 25 unreserved NOT_REVIEWED schools from exact certified Batch048",
+    "individuallyVerified": 0,
+    "remainingAssigned": 25,
+    "assignmentBranch": "draft/football-b049-parallel-preview-20261224",
     "maxSchoolsPerBatch": 25,
     "currentSchool": null,
-    "nextSchool": null,
+    "nextSchool": "texarkana-liberty-eylau",
     "implementedOnBranch": 25,
     "remainingToImplement": 0,
-    "remainingToVerify": 0,
-    "notes": "Protected technical certification of exactly 25 schools after independent original signed Chrome ZIP audit. Preserve six earlier NOT_REVIEWED holds; no Google indexing, manual accessibility, school photo rights, editorial human signoff or next assignment claimed. Source-watch enrollment is source-code evidence.",
-    "noNextBatchAssigned": true,
-    "technicalAcceptance": {
-      "sourceCommit": "b33231cb75c7814f28d66dc1516bbf91c58ec2ac",
-      "deploymentRunId": 51685019164,
-      "deploymentRunAttempt": 1,
-      "ledgerId": 8832402820,
-      "worker": "82e31002-79d9-4bd0-baba-aa35039a2f67",
-      "chromeRunId": 51687563834,
-      "chromeRunAttempt": 1,
-      "chromeJobId": 159777750964,
-      "artifactId": 17808599795,
-      "artifactBytes": 70597075,
-      "artifactSha256": "944b4ec78988038cca2a2b3439189308fa7cd966a0159f0c7f9bd028ec32ce44",
-      "schoolCount": 25,
-      "viewports": [
-        1366,
-        390,
-        320
-      ],
-      "schoolCasesPassed": 75,
-      "countyCasesPassed": 25,
-      "associationCasesPassed": 3,
-      "independentPngDecodes": 75,
-      "googleSitemapEligible": 19,
-      "googlebotStagedBingOnly": 6,
-      "manifestGitBlob": "32f88377aecb637eda76323869aab5f061bce5e0",
-      "officialSourceWatchGitBlob": "96f43f9cbde0070a61d29cdd1c964c759cbdd5e1",
-      "officialSourceWatchWorkflowGitBlob": "f5dd70f1d7747ddc46e1a0ab6bca88e5b84804e1"
-    }
+    "remainingToVerify": 25,
+    "notes": "23 ordinary campus and two exact program-scoped candidates, all NOT_REVIEWED. Separate signed Chrome and independent original audit before technical graduation.",
+    "noNextBatchAssigned": true
   },
   "statusValues": [
     "NOT_REVIEWED",
@@ -35055,7 +35027,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/3AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/texarkana-liberty-eylau",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 49
     },
     {
       "id": "uil:texarkana-pleasant-grove",
@@ -35069,7 +35041,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/4AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/texarkana-pleasant-grove",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 49
     },
     {
       "id": "uil:texarkana-texas",
@@ -35083,7 +35055,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/5AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/texarkana-texas",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 49
     },
     {
       "id": "uil:texas-city",
@@ -35097,7 +35069,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/5AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/texas-city",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 49
     },
     {
       "id": "featured:texas-wind-waco",
@@ -35111,7 +35083,7 @@
       "source": "src/data/high-school-football/featured-programs.ts",
       "url": "https://texasdefined.com/texas-high-school-football-teams/texas-wind-waco",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 49
     },
     {
       "id": "uil:thorndale",
@@ -35125,7 +35097,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/2AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/thorndale",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 49
     },
     {
       "id": "uil:thrall",
@@ -35139,7 +35111,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/3AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/thrall",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 49
     },
     {
       "id": "uil:three-rivers",
@@ -35153,7 +35125,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/2AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/three-rivers",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 49
     },
     {
       "id": "uil:three-way-school",
@@ -35167,7 +35139,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/1AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/three-way-school",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 49
     },
     {
       "id": "uil:throckmorton",
@@ -35181,7 +35153,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/1AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/throckmorton",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 49
     },
     {
       "id": "uil:timpson",
@@ -35195,7 +35167,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/2AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/timpson",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 49
     },
     {
       "id": "uil:tioga",
@@ -35209,7 +35181,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/2AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/tioga",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 49
     },
     {
       "id": "featured:tmi-episcopal",
@@ -35223,7 +35195,7 @@
       "source": "src/data/high-school-football/featured-programs.ts",
       "url": "https://texasdefined.com/texas-high-school-football-teams/tmi-episcopal",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 49
     },
     {
       "id": "uil:tolar",
@@ -35237,7 +35209,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/3AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/tolar",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 49
     },
     {
       "id": "uil:tom-bean",
@@ -35251,7 +35223,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/2AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/tom-bean",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 49
     },
     {
       "id": "uil:tomball",
@@ -35265,7 +35237,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/6ABBFB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/tomball",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 49
     },
     {
       "id": "uil:tomball-memorial",
@@ -35279,7 +35251,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/6ABBFB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/tomball-memorial",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 49
     },
     {
       "id": "uil:trent",
@@ -35293,7 +35265,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/1AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/trent",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 49
     },
     {
       "id": "uil:trenton",
@@ -35307,7 +35279,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/2AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/trenton",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 49
     },
     {
       "id": "uil:trinidad",
@@ -35321,7 +35293,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/1AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/trinidad",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 49
     },
     {
       "id": "uil:trinity",
@@ -35335,7 +35307,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/3AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/trinity",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 49
     },
     {
       "id": "uil:trinity-leadership-cedar-hill",
@@ -35349,7 +35321,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/3AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/trinity-leadership-cedar-hill",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 49
     },
     {
       "id": "uil:troup",
@@ -35363,7 +35335,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/3AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/troup",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 49
     },
     {
       "id": "uil:troy",
@@ -35377,7 +35349,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/3AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/troy",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 49
     },
     {
       "id": "uil:tulia",
@@ -35391,7 +35363,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/2AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/tulia",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 49
     },
     {
       "id": "uil:turkey-valley",

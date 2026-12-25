@@ -1,6 +1,7 @@
+import {batch049PreAssignmentView} from './football-b049-intake.mjs';
 import test from 'node:test';import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';
 import {batch048PendingView,graduateBatch048,certifiedBatch048,batch048LiveEvidenceScope,batch048PreAssignmentView} from './football-b048-intake.mjs';
-const raw=JSON.parse(readFileSync('docs/football-authority/REGISTRY.json','utf8')),current=raw;
+const raw=JSON.parse(readFileSync('docs/football-authority/REGISTRY.json','utf8')),current=batch049PreAssignmentView(raw);
 test('B048 exact graduation is reversible and changes 25 assigned records only',()=>{
  if(current.batch.number!==48||current.batch.state!=='VERIFIED_BATCH_048_COMPLETE')return;
  assert.ok(certifiedBatch048(current));assert.equal(batch048LiveEvidenceScope(current),false);
