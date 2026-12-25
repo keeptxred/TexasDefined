@@ -7,7 +7,7 @@ import { isCountyPropertyIndexReady } from '@/data/property/county-property-sche
 import { buildMeta, canonicalLink, jsonLd } from '@/lib/seo';
 
 const description =
-  'Find the appraisal-district starting point for any of Texas’s 254 counties, check the property record, understand notices and act quickly when something does not look right.';
+  'Find official appraisal-district contacts for all 254 Texas counties. Check property records, appraisal notices, exemptions and protest deadlines.';
 const canonicalPath = '/learn/appraisal-districts';
 const siteUrl = `https://${texasDefinedBrand.identity.domain}`;
 const pageUrl = `${siteUrl}${canonicalPath}`;

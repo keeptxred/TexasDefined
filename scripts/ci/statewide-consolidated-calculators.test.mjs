@@ -22,3 +22,15 @@ test('shared historic ACS records join by full identity only; statewide county d
  assert.equal(c.size,254); assert.equal(b.rows.length,254);
  for(const r of b.rows){assert.equal(r[1],c.get(r[0])[2].replace(', Texas',''));assert.equal(r[4],c.get(r[0])[3]);assert.equal(r[5],c.get(r[0])[5]);}
 });
+
+test('statewide property directory descriptions retain full source wording within the SEO budget',()=>{
+ const expected=[
+  ['src/routes/learn.appraisal-districts.tsx',"Find official appraisal-district contacts for all 254 Texas counties. Check property records, appraisal notices, exemptions and protest deadlines."],
+  ['src/routes/browse.cities.tsx',"Explore 1,230 Texas municipalities by county and region. Compare historical Census housing and household data, and find local city guides."],
+ ];
+ for(const [file,description] of expected){
+  const source=read(file).match(/const description\s*=\s*(['"])(.*?)\1;/s)?.[2];
+  assert.equal(source,description,file+' description must be a complete source-backed sentence');
+  assert.ok(description.length<=160&&description.endsWith('.'),file+' exceeds canonical meta budget');
+ }
+});
