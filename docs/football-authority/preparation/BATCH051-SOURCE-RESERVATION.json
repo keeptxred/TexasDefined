@@ -374,8 +374,8 @@
       "county": "mclennan",
       "mascot": "Cadets",
       "identitySource": "https://highschool.connally.org/",
-      "watch": "https://www.connally.org/event_view?calIDref=connally.org_30l4rc62hh4erp6hmj8f26vug8%40group.calendar.google.com&eventDate=2026-10-23&event_id=3q0mft33el4il2lvm3otohvfkd&feed_type=google",
-      "scope": "Oct 23 Robinson Pink Out. Exclude Pflugerville John B. Connally NCES 483483007467.",
+      "watch": "https://www.cadetathletics.org/sport/football/boys/?tab=schedule",
+      "scope": "Oct 23 Robinson Pink Out archived notice retained. Dec 24 district Athletics link confirmed school varsity schedule with 2026–2027 and distinct Oct 23 Robinson row. Exclude Pflugerville John B. Connally NCES 483483007467.",
       "countySource": "https://services1.arcgis.com/Ua5sjt3LWTPigjyD/ArcGIS/rest/services/Public_School_Locations_Current/FeatureServer/0/query?where=NCESSCH%3D%27481497000992%27&outFields=*&outSR=4326&f=json"
     },
     {

@@ -144,16 +144,18 @@ export const BATCH051_AUTHORITY_FIRST_FIVE = {
         "sourceLabel": "Official school district or conference"
       }
     ],
-    "watch": "https://www.connally.org/event_view?calIDref=connally.org_30l4rc62hh4erp6hmj8f26vug8%40group.calendar.google.com&eventDate=2026-10-23&event_id=3q0mft33el4il2lvm3otohvfkd&feed_type=google",
+    "watch": "https://www.cadetathletics.org/sport/football/boys/?tab=schedule",
     "schedule": {
-      "label": "Waco Connally Cadets official football information",
-      "sourceUrl": "https://www.connally.org/event_view?calIDref=connally.org_30l4rc62hh4erp6hmj8f26vug8%40group.calendar.google.com&eventDate=2026-10-23&event_id=3q0mft33el4il2lvm3otohvfkd&feed_type=google",
-      "verifiedAt": "2026-12-17"
+      "label": "Connally High School varsity football schedule",
+      "sourceUrl": "https://www.cadetathletics.org/sport/football/boys/?tab=schedule",
+      "verifiedAt": "2026-12-24"
     },
     "sources": [
       "https://services1.arcgis.com/Ua5sjt3LWTPigjyD/ArcGIS/rest/services/Public_School_Locations_Current/FeatureServer/0/query?where=NCESSCH%3D%27481497000992%27&outFields=*&outSR=4326&f=json",
       "https://highschool.connally.org/",
       "https://www.connally.org/event_view?calIDref=connally.org_30l4rc62hh4erp6hmj8f26vug8%40group.calendar.google.com&eventDate=2026-10-23&event_id=3q0mft33el4il2lvm3otohvfkd&feed_type=google",
+      "https://www.cadetathletics.org/sport/football/boys/?tab=schedule",
+      "https://www.connally.org/athletics",
       "https://highschool.connally.org/event_view?calIDref=connally.org_30l4rc62hh4erp6hmj8f26vug8%40group.calendar.google.com&eventDate=2026-09-25&event_id=00qj95to57qufr2bujdvfmrdee&feed_type=google",
       "https://realignment.uiltexas.org/alignments/2026/4AD2FB2026.pdf"
     ],

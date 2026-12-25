@@ -28,11 +28,11 @@ test('B051 actual reader entry integration preserves other cohorts',()=>{
  assert.equal(get('weslaco-east').schedule.verifiedAt,'2026-12-24');
  assert.notEqual(get('weslaco-east').schedule.sourceUrl,get('weslaco').schedule.sourceUrl);
 });
-test('B051 watch proposal is exact and not enrolled in production',()=>{
+test('B051 exact watch proposal enrolled on formal pending branch',()=>{
  const proposal=JSON.parse(read('docs/football-authority/preparation/BATCH051-SOURCE-WATCH-PROPOSAL.json'));
  const watch=JSON.parse(read('docs/football-authority/official-source-watch.json'));
- assert.equal(proposal.status,'UNASSIGNED_DRAFT_ONLY');
+ assert.equal(proposal.status,'FORMAL_PENDING_BRANCH');
  assert.deepEqual(proposal.sources,BATCH051_RUNTIME.map(x=>({slug:x.slug,url:x.schedule})));
  assert.equal(new Set(proposal.sources.map(x=>x.url)).size,25);
- for(const x of proposal.sources) assert.ok(!watch.sources.some(y=>x.slug===y.slug||x.url===y.url));
+ for(const x of proposal.sources) assert.equal(watch.sources.filter(y=>x.slug===y.slug&&x.url===y.url).length,1);
 });

@@ -75,19 +75,19 @@ test('TEA campus and district URL identifiers preserve leading zeros as strings'
   assert.ok(bridges.includes('id=${districtId}&view=district'));
 });
 
-test('ISD directory reconciles exact Mesquite PTAA, Pathway, Priddy and San Perlita holds without weakening the 1,268-row UIL inventory', () => {
-  assert.match(server, /if \(uilProgram\.profilePath\.split\('\/'\)\.at\(-1\) === MESQUITE_PTAA_FOOTBALL_SLUG\) \{\s*heldProgramCount \+= 1;\s*continue;/);
-  assert.match(server, /if \(isB039PathwayRemovedSlug\(uilProgram\.profilePath\.split\('\/'\)\.at\(-1\)\)\) \{\s*heldProgramCount \+= 1;\s*continue;/);
+test('ISD directory reconciles exact Mesquite PTAA, Pathway, Priddy, San Perlita and Hampton current-UIL exclusions without weakening the 1,268-row UIL inventory', () => {
+  assert.match(server, /if \(uilProgram\.profilePath\.split\('\/'\)\.at\(-1\) === MESQUITE_PTAA_FOOTBALL_SLUG\) \{\s*heldProgramCount \+= 1;\s*heldProgramSlugs\.add\([^\n]+\);\s*continue;/);
+  assert.ok(server.includes("if (isB039PathwayRemovedSlug(uilProgram.profilePath.split('/').at(-1)) || isB050NotCurrentUil(uilProgram.profilePath.split('/').at(-1))) {"));
   const guard = server.match(/if \((heldProgramCount[^\n]*)\) \{/);
-  assert.equal(guard?.[1], 'heldProgramCount !== 4 || matchedProgramCount + unmatchedProgramCount + heldProgramCount !== 1268');
+  assert.equal(guard?.[1], 'heldProgramCount !== 5 || heldProgramSlugs.size !== expectedHeldProgramSlugs.length || !expectedHeldProgramSlugs.every(slug => heldProgramSlugs.has(slug)) || matchedProgramCount + unmatchedProgramCount + heldProgramCount !== 1268');
   // Execute the actual checked-in guard, not an independently rewritten copy.
-  const rejects = new Function('matchedProgramCount', 'unmatchedProgramCount', 'heldProgramCount', 'return (' + guard[1] + ');');
- assert.equal(rejects(1200,65,3),true,'same raw count but missing San Perlita hold');
-  assert.equal(rejects(1200, 64, 4), false, 'four exact holds; original total reconciles');
-  assert.equal(rejects(1264, 0, 4), false, 'zero unmatched is valid');
+  const expectedHeldProgramSlugs=['mesquite-ptaa','pathway-academy','priddy','san-perlita','uplift-hampton-prep'];assert.ok(server.includes('const expectedHeldProgramSlugs = '+JSON.stringify(expectedHeldProgramSlugs).replaceAll('"',"'")+';'));const actualGuard = new Function('matchedProgramCount', 'unmatchedProgramCount', 'heldProgramCount','heldProgramSlugs','expectedHeldProgramSlugs', 'return (' + guard[1] + ');');const rejects=(m,u,h,held=expectedHeldProgramSlugs)=>actualGuard(m,u,h,new Set(held),expectedHeldProgramSlugs);assert.equal(rejects(1200,63,5,[...expectedHeldProgramSlugs.slice(0,4),'allen']),true,'no hidden ordinary program exclusion');assert.equal(rejects(1200,63,5,expectedHeldProgramSlugs.slice(0,4)),true,'duplicate exclusion cannot compensate');
+ assert.equal(rejects(1200,64,4),true,'same raw count but missing Hampton exclusion');
+  assert.equal(rejects(1200, 63, 5), false, 'five exact exclusions; original total reconciles');
+  assert.equal(rejects(1263, 0, 5), false, 'zero unmatched is valid');
   assert.equal(rejects(1200, 68, 0), true, 'same total but missing all four holds');
   assert.equal(rejects(1200, 67, 1), true, 'same total but missing three holds');
   assert.equal(rejects(1200, 66, 2), true, 'same total but missing two holds');
-  assert.equal(rejects(1200, 63, 4), true, 'four holds but missing source row');
-  assert.equal(rejects(1200, 65, 4), true, 'four holds but extra source row');
+  assert.equal(rejects(1200, 62, 5), true, 'five exclusions but missing source row');
+  assert.equal(rejects(1200, 64, 5), true, 'five exclusions but extra source row');
 });

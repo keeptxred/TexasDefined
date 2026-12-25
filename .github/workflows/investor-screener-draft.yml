@@ -1,0 +1,33 @@
+name: Investor scenario screener isolated draft checks
+on:
+  pull_request:
+    paths:
+      - '**/*investor-property-screener*'
+      - '**/*investor-scenario-screener*'
+      - '**/*InvestorScenarioScreener*'
+      - '**/*investor-screener*'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: node --experimental-strip-types --test scripts/ci/investor-screener.test.mjs
+      - run: npm run build
+      - run: git diff --exit-code -- src/routeTree.gen.ts
+      - run: |
+          CHROME_BIN="$(command -v google-chrome || command -v chromium || command -v chromium-browser)"
+          test -n "$CHROME_BIN"
+          echo "CHROME_BIN=$CHROME_BIN" >> "$GITHUB_ENV"
+          npm install --prefix /tmp/texasdefined-screen-qa --no-save --no-package-lock --ignore-scripts playwright-core@1.56.1
+      - run: node --experimental-strip-types scripts/ci/investor-screener-browser.mjs

@@ -5,6 +5,8 @@ on:
   schedule:
     # Tuesday: verify school/UIL source changes year-round.
     - cron: '43 12 * * 2'
+    # Thursday: reserve missed-run slack for the expanded B047 source inventory.
+    - cron: '53 12 * * 4'
     # Saturday year-round: bounded 25-source rotation must complete within the quarterly review horizon.
     - cron: '23 12 * * 6'
   pull_request:
@@ -14,6 +16,8 @@ on:
       - 'scripts/data/validate-frisco-lone-star-authority.mjs'
       - 'scripts/data/check-football-authority-official-sources.mjs'
       - 'scripts/data/check-football-authority-official-sources.test.mjs'
+      - 'scripts/data/football-source-report-log.mjs'
+      - 'scripts/data/football-source-report-log.test.mjs'
       - '.github/workflows/check-football-authority-official-sources.yml'
 
 permissions:
@@ -25,6 +29,8 @@ concurrency:
 
 jobs:
   validate:
+    # Scheduled extension is free only while this remains a public repository using standard runners.
+    if: github.event_name != 'schedule' || github.event.repository.private == false
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -38,7 +44,7 @@ jobs:
         run: |
           node --check scripts/data/check-football-authority-official-sources.mjs
           node scripts/data/check-football-authority-official-sources.mjs --validate
-          node --test scripts/data/check-football-authority-official-sources.test.mjs
+          node --test scripts/data/check-football-authority-official-sources.test.mjs scripts/data/football-source-report-log.test.mjs
           node scripts/data/validate-frisco-lone-star-authority.mjs
   review:
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
@@ -58,6 +64,12 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
+      - name: Require existing public log retention before extra Thursday probe
+        if: github.event_name == 'schedule' && github.event.schedule == '53 12 * * 4'
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "${GITHUB_RETENTION_DAYS:-}" =~ ^[0-9]+$ ]] && (( GITHUB_RETENTION_DAYS >= 30 ))
       - name: Inspect official source document changes, never unlicensed sports score feeds
         if: github.event_name != 'pull_request'
         env:
@@ -75,8 +87,15 @@ jobs:
             fi
           fi
           node scripts/data/check-football-authority-official-sources.mjs --probe
+      - name: Preserve exact Thursday public report in retained workflow log without extra artifact storage
+        if: always() && github.event_name == 'schedule' && github.event.schedule == '53 12 * * 4'
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "${GITHUB_RETENTION_DAYS:-}" =~ ^[0-9]+$ ]] && (( GITHUB_RETENTION_DAYS >= 30 ))
+          node scripts/data/football-source-report-log.mjs encode artifacts/football-source-watch/report.json
       - name: Preserve official-source change evidence
-        if: always() && github.event_name != 'pull_request'
+        if: always() && github.event_name != 'pull_request' && !(github.event_name == 'schedule' && github.event.schedule == '53 12 * * 4')
         uses: actions/upload-artifact@v4
         with:
           name: football-official-source-review-${{ github.run_id }}
@@ -109,7 +128,7 @@ jobs:
             console.log('');
             const items=r[key];
             if(!items.length){console.log('None.');console.log('');continue;}
-            for(const item of items){ if(item.slug==='tapps-2026-27-football-alignment') { if(tappsQueued)continue; tappsQueued=true; console.log('- TAPPS 2026/27 Football activity 14 — '+item.url+' — ACTION: review exact year and district rows against https://tapps.biz/home/tapps-26-28-alignment/ and applicable school schedules; reconcile all current TAPPS Football guides including Antonian, Central Catholic, San Antonio Christian, Holy Cross, and New Braunfels Christian. Independently verify changed assignments or withdrawals, preserve separate six-man activity 15 and do not infer format or scores. Implement only evidence-backed scoped corrections in existing dossiers, protected test/merge/deploy, then verify public pages and regrade; keep this action open until resolved.'); continue; } const canonical=item.slug==='uil-2026-alignment'?'Statewide UIL alignment evidence':'https://texasdefined.com/texas-high-school-football-teams/'+item.slug; console.log('- '+canonical+' — '+item.url+' — '+label+' — '+(item.message||item.error||(item.reviewAfter?'Review date '+item.reviewAfter:'Check source and cross-verify data.'))+' — ACTION: inspect source facts, implement verified correction or original addition in existing school dossier, protected test/merge/deploy and live regrade; record independent evidence or blocker.'); }
+            for(const item of items){ if(item.slug==='tapps-2026-27-football-alignment') { if(tappsQueued)continue; tappsQueued=true; console.log('- TAPPS 2026/27 Football activity 14 — '+item.url+' — ACTION: review exact year and district rows against https://tapps.biz/home/tapps-26-28-alignment/ and applicable school schedules; reconcile all current TAPPS Football guides including Antonian, Central Catholic, San Antonio Christian, Holy Cross, and New Braunfels Christian. Independently verify changed assignments or withdrawals, preserve separate six-man activity 15 and do not infer format or scores. Implement only evidence-backed scoped corrections in existing dossiers, protected test/merge/deploy, then verify public pages and regrade; keep this action open until resolved.'); continue; } if(item.slug==='san-antonio-legacy' && item.url==='https://www.swisd.net/apps/pages/index.jsp?pREC_ID=2318366&type=d&uREC_ID=2624505') console.log('- https://texasdefined.com/texas-high-school-football-teams/southwest-legacy — '+item.url+' — '+label+' — ACTION: one physical Southwest Legacy campus NCES 484095012867, source observation remains under held historical alias san-antonio-legacy; independently verify canonical dossier, no additional fetch, no alias certification.'); const canonical=item.slug==='uil-2026-alignment'?'Statewide UIL alignment evidence':'https://texasdefined.com/texas-high-school-football-teams/'+item.slug; console.log('- '+canonical+' — '+item.url+' — '+label+' — '+(item.message||item.error||(item.reviewAfter?'Review date '+item.reviewAfter:'Check source and cross-verify data.'))+' — ACTION: inspect source facts, implement verified correction or original addition in existing school dossier, protected test/merge/deploy and live regrade; record independent evidence or blocker.'); }
             console.log('');
           }
           console.log('Canonical school dossiers require independent factual verification. The authorized score workflow can propose checked PRs only when an approved score feed is configured.');

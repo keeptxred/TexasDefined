@@ -8,6 +8,7 @@
 import assert from 'node:assert/strict';
 import {mkdir,readFile,writeFile} from 'node:fs/promises';
 import {createRequire} from 'node:module';
+import {canRestartB004Document,b004DocumentIssue} from './b004-contrast-document-guard.mjs';
 const require=createRequire(import.meta.url);
 const {chromium}=require('/tmp/texasdefined-football-b004-a11y/node_modules/playwright-core');
 const axe=require('/tmp/texasdefined-football-b004-a11y/node_modules/axe-core');
@@ -19,7 +20,7 @@ assert.deepEqual(registry.completedBatches.find(x=>x.number===4).slugs,schools,'
 const out='artifacts/football-b004-contrast-and-images';await mkdir(out,{recursive:true});
 const report={schema:'b004-focused-contrast-and-image-v1',testedCommit:process.env.PRODUCTION_COMMIT_SHA||process.env.GITHUB_SHA||null,
  createdAt:new Date().toISOString(),disclaimer:'Real rendered Chrome and axe focused rescans are automated; not NVDA/VoiceOver, human WCAG or event/facility access certification.',
- rows:[],imageAudit:[],summary:{rawContrastIncomplete:0,focusedPass:0,focusedViolation:0,focusedStillIncomplete:0,focusedNoEvidence:0,imagePages:0,photosWithCompleteClaim:0,photosWithoutCompleteClaim:0}};
+ rows:[],imageAudit:[],abandonedDocumentAudits:[],summary:{rawContrastIncomplete:0,focusedPass:0,focusedViolation:0,focusedStillIncomplete:0,focusedNoEvidence:0,imagePages:0,photosWithCompleteClaim:0,photosWithoutCompleteClaim:0}};
 const browser=await chromium.launch({headless:true,executablePath:process.env.CHROME_BIN||'/usr/bin/google-chrome',args:['--no-sandbox','--disable-dev-shm-usage']});
 const context=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
 async function hydrate(page,url){
@@ -35,6 +36,7 @@ async function hydrate(page,url){
   if(status===200){
    await page.locator('main h1').first().waitFor({state:'visible',timeout:30000});
    await page.waitForTimeout(850);
+   if(page.url()!==root+url)throw Error('Audit route drifted during HTTP200 hydration '+url);
    return;
   }
   lastStatus=status;
@@ -47,10 +49,14 @@ async function hydrate(page,url){
 try{
  for(const slug of [...schools,...counties.map(x=>'county-'+x)]){
   const isSchool=!slug.startsWith('county-'),route=isSchool?'/texas-high-school-football-teams/'+slug:'/county/'+slug.slice(7);
-  const row={id:slug,route,rawIncomplete:0,rawViolation:0,focused:[],errors:[]};report.rows.push(row);
-  const page=await context.newPage();
+  for(let attempt=1;attempt<=2;attempt++){
+  const summaryBefore=structuredClone(report.summary),imageBefore=report.imageAudit.length;
+  const row={id:slug,route,attempt,rawIncomplete:0,rawViolation:0,focused:[],errors:[]};report.rows.push(row);
+  const page=await context.newPage(),navigations=[];let auditing=false;
+  page.on('framenavigated',frame=>{if(auditing&&frame===page.mainFrame())navigations.push(frame.url())});
   try{
    await hydrate(page,route);
+   auditing=true;
    // County tax tables load client-side after the heading appears. Await real
    // populated table rows for all nine counties represented in the 255-node
    // initial audit, or fail closed rather than reporting a false zero.
@@ -64,8 +70,13 @@ try{
      catch(e) {
        firstError=String(e).slice(0,200);
        console.log('B004 county tax table initial load unavailable; bounded retry',slug,firstError);
-       await page.reload({waitUntil:'domcontentloaded',timeout:50000});
+       auditing=false;
+       // Existing explicit county data retry occurs before any evidence scan.
+       const reload=await page.reload({waitUntil:'domcontentloaded',timeout:50000});
+       if(reload?.status()!==200)throw Error('Required county retry did not reach HTTP200 '+slug);
        await page.locator('main h1').first().waitFor({state:'visible',timeout:30000});
+       if(page.url()!==root+route)throw Error('County retry route drifted '+slug);
+       auditing=true;
        try { await rateRows.waitFor({state:'visible',timeout:23000}); }
        catch(retryError) {
          const currentStatus=await page.locator('main [role="status"]').allInnerTexts().catch(()=>[]);
@@ -137,9 +148,26 @@ try{
    }
    console.log('B004 focused contrast',JSON.stringify({slug,raw:row.rawIncomplete,focused:row.focused.reduce((a,r)=>(a[r.status]=(a[r.status]||0)+1,a),{}),images:isSchool?report.imageAudit.at(-1).editorialPhotos.length:null}));
   }catch(e){row.errors.push(String(e).slice(0,500));console.log('B004 focused test ERROR',slug,String(e).slice(0,200))}
-  finally{await page.close()}
+  finally{
+   const observedUrl=page.url();row.documentAudit={expectedUrl:root+route,observedUrl,navigations:[...navigations]};
+   await page.close();
+  }
+  const documentState={attempt,...row.documentAudit,row,missingPhotoClaims:report.summary.photosWithoutCompleteClaim-summaryBefore.photosWithoutCompleteClaim};
+  const error=b004DocumentIssue(documentState);
+  if(error&&canRestartB004Document(documentState)){
+   // Never apply old CSS selectors to the replacement document. Retain the failed attempt separately.
+   report.abandonedDocumentAudits.push({row,imageAudit:report.imageAudit.slice(imageBefore),reason:error});
+   report.rows.pop();report.imageAudit.splice(imageBefore);report.summary=summaryBefore;
+   console.warn('B004 same-route document replacement: one complete new audit',slug);
+   continue;
+  }
+  if(error)row.errors.push(error);
+  break;
+  }
  }
 }finally{await context.close();await browser.close()}
+report.summary.abandonedDocumentAttempts=report.abandonedDocumentAudits.length;
+report.summary.abandonedOriginalIncomplete=report.abandonedDocumentAudits.reduce((total,a)=>total+a.row.rawIncomplete,0);
 report.summary.unreviewed=report.summary.rawContrastIncomplete-report.summary.focusedPass;
 report.summary.errors=report.rows.filter(x=>x.errors.length).map(x=>x.id);
 report.summary.status=report.summary.focusedViolation||report.summary.focusedNoEvidence||report.summary.focusedStillIncomplete||report.summary.photosWithoutCompleteClaim||report.summary.errors.length||report.summary.unreviewed
@@ -147,6 +175,9 @@ report.summary.status=report.summary.focusedViolation||report.summary.focusedNoE
 await writeFile(out+'/report.json',JSON.stringify(report,null,2)+'\n');
 console.log('Batch004 all focused contrast and editorial image findings',JSON.stringify(report.summary));
 assert(!report.summary.focusedViolation,'Confirmed focused contrast failure');
+assert(!report.rows.some(row=>row.rawViolation),'Confirmed initial full-document contrast failure');
+assert.equal(report.rows.length,schools.length+counties.length,'All exact routes required');
+assert.equal(report.summary.imagePages,schools.length,'All school photo inventories required');
 assert(!report.summary.errors.length,'Unusable audit routes');
 assert(!report.summary.photosWithoutCompleteClaim,'Photo credited without complete license claim');
 assert.equal(report.summary.unreviewed,0,'Some original contrast incompletes remain unresolved on focused rescans');

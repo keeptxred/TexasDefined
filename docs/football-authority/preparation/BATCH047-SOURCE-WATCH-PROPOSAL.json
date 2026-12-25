@@ -1,0 +1,164 @@
+{
+  "schemaVersion": 1,
+  "scope": "B047 draft only. Rebind to certified B046, recompute exact cohort and enroll official source watch before formal intake. No registry assignment, source feed or schedule execution in this draft.",
+  "existingCadence": "Retain current source-watch scheduled rotation and material-change research gates.",
+  "observations": [
+    {
+      "slug": "silsbee",
+      "url": "https://www.silsbeeisd.org/athletics",
+      "existingObservationOwner": null
+    },
+    {
+      "slug": "silverton",
+      "url": "https://www.silvertonisd.net/vnews/display.v/ART/6970e3960b4e1",
+      "existingObservationOwner": null
+    },
+    {
+      "slug": "simms-bowie",
+      "url": "https://www.simmsisd.net/88515_1",
+      "existingObservationOwner": null
+    },
+    {
+      "slug": "sinton",
+      "url": "https://www.sintonisd.net/football",
+      "existingObservationOwner": null
+    },
+    {
+      "slug": "skidmore-tynan",
+      "url": "https://stbobcats.net/en-US/athletics-6baa8bc1",
+      "existingObservationOwner": null
+    },
+    {
+      "slug": "slaton",
+      "url": "https://slatonisd.net/36266_3",
+      "existingObservationOwner": null
+    },
+    {
+      "slug": "smithville",
+      "url": "https://shs.smithvilleisd.org/o/shs/page/athletics",
+      "existingObservationOwner": null
+    },
+    {
+      "slug": "smyer",
+      "url": "https://www.smyer-isd.org/37055_2",
+      "existingObservationOwner": null
+    },
+    {
+      "slug": "snook",
+      "url": "https://www.snookisd.org/athletics-2",
+      "existingObservationOwner": null
+    },
+    {
+      "slug": "snyder",
+      "url": "https://www.snyderisd.net/page/athletics",
+      "existingObservationOwner": null
+    },
+    {
+      "slug": "somerset",
+      "url": "https://www.sisdk12.net/o/shs/athletics",
+      "existingObservationOwner": null
+    },
+    {
+      "slug": "somerville",
+      "url": "https://www.somervilleisd.org/o/shs/athletics",
+      "existingObservationOwner": null
+    },
+    {
+      "slug": "sonora",
+      "url": "https://www.sonoraisd.net/district/calendars__schedules/athletic_page",
+      "existingObservationOwner": null
+    },
+    {
+      "slug": "south-garland",
+      "url": "https://www.garlandisdschools.net/sghs/athletics/mens-football",
+      "existingObservationOwner": null
+    },
+    {
+      "slug": "south-grand-prairie",
+      "url": "https://sgphs.gpisd.org/athletics/printable-schedules-and-additional-sport-information",
+      "existingObservationOwner": null
+    },
+    {
+      "slug": "south-san-antonio",
+      "url": "https://ssahs.southsanisd.net/calendar",
+      "existingObservationOwner": null
+    },
+    {
+      "slug": "southland",
+      "url": "https://www.southlandisd.net/227147_3",
+      "existingObservationOwner": null
+    },
+    {
+      "slug": "southwest-legacy",
+      "url": "https://www.swisd.net/apps/pages/index.jsp?pREC_ID=2318366&type=d&uREC_ID=2624505",
+      "existingObservationOwner": "san-antonio-legacy"
+    },
+    {
+      "slug": "spearman",
+      "url": "https://www.spearmanisd.net/live-feed/",
+      "existingObservationOwner": null
+    },
+    {
+      "slug": "splendora",
+      "url": "https://www.splendoraisd.org/250976_3",
+      "existingObservationOwner": null
+    },
+    {
+      "slug": "spring",
+      "url": "https://shs.springisd.org/page/athletics",
+      "existingObservationOwner": null
+    },
+    {
+      "slug": "spring-dekaney",
+      "url": "https://dhs.springisd.org/o/dhs/athletics",
+      "existingObservationOwner": null
+    },
+    {
+      "slug": "spring-westfield",
+      "url": "https://whs.springisd.org/athletics",
+      "existingObservationOwner": null
+    },
+    {
+      "slug": "springtown",
+      "url": "https://www.springtownisd.net/o/shs/athletics",
+      "existingObservationOwner": null
+    },
+    {
+      "slug": "spur",
+      "url": "https://www.spurbulldogs.com/athletics",
+      "existingObservationOwner": null
+    }
+  ],
+  "aliasPolicy": {
+    "campusId": "484095012867",
+    "heldSlug": "san-antonio-legacy",
+    "canonicalSlug": "southwest-legacy",
+    "url": "https://www.swisd.net/apps/pages/index.jsp?pREC_ID=2318366&type=d&uREC_ID=2624505",
+    "rule": "Preserve held record and its existing physical URL observation. Reuse that observation for canonical review; do not add second HTTP fetch or change held certification."
+  },
+  "newHosts": [
+    "dhs.springisd.org",
+    "sgphs.gpisd.org",
+    "shs.smithvilleisd.org",
+    "shs.springisd.org",
+    "slatonisd.net",
+    "ssahs.southsanisd.net",
+    "stbobcats.net",
+    "whs.springisd.org",
+    "www.silsbeeisd.org",
+    "www.silvertonisd.net",
+    "www.simmsisd.net",
+    "www.sintonisd.net",
+    "www.sisdk12.net",
+    "www.smyer-isd.org",
+    "www.snookisd.org",
+    "www.snyderisd.net",
+    "www.somervilleisd.org",
+    "www.sonoraisd.net",
+    "www.southlandisd.net",
+    "www.spearmanisd.net",
+    "www.splendoraisd.org",
+    "www.springtownisd.net",
+    "www.spurbulldogs.com"
+  ]
+}

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { calculateAffordability } from '../../src/lib/financial/affordability.ts';
+import { AFFORDABILITY_LOAN_TERMS, calculateAffordability, normalizeAffordabilityTermYears } from '../../src/lib/financial/affordability.ts';
 import { BUDGET_GROUPS, calculateHouseholdBudget, createBudgetDefaults, migrateLegacyBudget, sanitizeBudget, createBudgetCsv, createBudgetShareQuery } from '../../src/lib/financial/budget-planner.ts';
 import { calculateClosingCosts } from '../../src/lib/financial/closing-costs.ts';
 import { calculateHomeownershipCost } from '../../src/lib/financial/homeownership.ts';
@@ -64,6 +64,19 @@ close(affordability.grossMonthlyIncome, 10000, 0.001, 'gross monthly income');
 close(affordability.housingBudget, 2800, 0.001, 'housing budget');
 close(affordability.principalInterestBudget, 1900, 0.001, 'affordability P&I budget');
 assert.equal(affordability.bindingConstraint, 'housing-ratio');
+const termFixture = {annualIncome:120000,monthlyDebt:800,downPayment:60000,annualRatePercent:6.5,monthlyTaxesInsuranceHoa:900,maxHousingRatioPercent:28,maxTotalDebtRatioPercent:36};
+const terms = AFFORDABILITY_LOAN_TERMS.map(termYears=>calculateAffordability({...termFixture,termYears}));
+assert.deepEqual(AFFORDABILITY_LOAN_TERMS,[15,20,30]);
+assert.equal(terms[2].possibleHomePrice,affordability.possibleHomePrice,'legacy 30-year default unchanged');
+assert.ok(terms[0].possibleHomePrice<terms[1].possibleHomePrice && terms[1].possibleHomePrice<terms[2].possibleHomePrice,'shorter fixed term must reduce price under same rate and monthly budget');
+for (const [i,term] of AFFORDABILITY_LOAN_TERMS.entries()) { close(calculateMonthlyPrincipalInterest(terms[i].loanAmount,6.5,term),1900,0.000001,'term-specific inverse P&I'); assert.equal(terms[i].housingBudget,2800); assert.equal(normalizeAffordabilityTermYears(term),term); close(calculateAffordability({...termFixture,annualRatePercent:0,termYears:term}).loanAmount,1900*term*12,0.000001,'zero rate term'); }
+for (const bad of [undefined,null,0,14,18,31,Infinity,NaN,'15']) assert.equal(normalizeAffordabilityTermYears(bad),30,'invalid shared/restored term defaults to 30');
+const affordabilityUi = fs.readFileSync('src/components/calculators/TexasPlanningCalculators.tsx','utf8');
+const affordabilityFramework = fs.readFileSync('src/components/property/PropertyCalculatorFramework.tsx','utf8');
+assert.ok(affordabilityUi.includes('termYears: state.years,\n    monthlyTaxesInsuranceHoa: state.taxInsurance'));
+assert.ok(affordabilityUi.includes('restoreMissingDefaults={AFFORDABILITY_RESTORE_MISSING}') && affordabilityUi.includes('const AFFORDABILITY_RESTORE_MISSING = { years: 30 }'));
+assert.ok(affordabilityUi.includes('sanitizeAffordabilityState(readCalculatorStateFromUrl(AFFORDABILITY_DEFAULTS))'));
+assert.ok(affordabilityFramework.includes('const restored = { ...state, ...restoreMissingDefaults }'));
 const debtConstrained = calculateAffordability({ annualIncome: 120000, monthlyDebt: 1800, downPayment: 60000, annualRatePercent: 6.5, monthlyTaxesInsuranceHoa: 900, maxHousingRatioPercent: 28, maxTotalDebtRatioPercent: 36 });
 close(debtConstrained.housingBudget, 1800, 0.001, 'total-debt constrained housing budget');
 assert.equal(debtConstrained.bindingConstraint, 'total-debt-ratio');

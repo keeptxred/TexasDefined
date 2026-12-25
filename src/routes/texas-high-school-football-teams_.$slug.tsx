@@ -1,4 +1,5 @@
 import { getB039HeldFootballStatus, isB039PathwayRemovedSlug } from '@/data/high-school-football/b039-held-football-status';
+import { getB050ProgramStatus } from '@/data/high-school-football/batch050-program-status';
 import { MESQUITE_PTAA_FOOTBALL_SLUG, MESQUITE_PTAA_FOOTBALL_STATUS } from '@/data/high-school-football/mesquite-ptaa-football-status';
 import { createFileRoute, notFound } from '@tanstack/react-router';
 
@@ -17,7 +18,7 @@ export const Route = createFileRoute('/texas-high-school-football-teams/$slug')(
     if (!profile) throw notFound();
     // Existing governed loader fails closed and returns null while the launch hold is active.
     // Do not promote school partnerships or cancelled programs into paid game-night inventory.
-    const sponsorPlacement = profile.slug === MESQUITE_PTAA_FOOTBALL_SLUG || getB039HeldFootballStatus(profile.slug) || profile.editorial?.notice
+    const sponsorPlacement = profile.slug === MESQUITE_PTAA_FOOTBALL_SLUG || getB039HeldFootballStatus(profile.slug) || getB050ProgramStatus(profile.slug) || profile.editorial?.notice
       ? null
       : await getActiveSportsSponsorPlacement({ data: { surfacePath: `/texas-high-school-football-teams/${profile.slug}` } });
     return { ...profile, sponsorPlacement };
@@ -27,7 +28,7 @@ export const Route = createFileRoute('/texas-high-school-football-teams/$slug')(
     if (!loaderData) return { meta: applyGoogleOnlyNoindex([{ title: 'Football school profile' }], isFootballTeamGoogleIndexReady(params.slug)) };
     const { displayName, slug, program, identity, privateAlignment, governingBodyHint, associationClassification, faq, editorial } = loaderData;
     const canonicalPath = `/texas-high-school-football-teams/${slug}`;
-    const status = getB039HeldFootballStatus(slug);
+    const status = getB039HeldFootballStatus(slug) ?? getB050ProgramStatus(slug);
     if (status) {
       const { title, description } = status;
       const statusMeta = applyGoogleOnlyNoindex(buildMeta(texasDefinedBrand, { canonicalPath, title, description }), isFootballTeamGoogleIndexReady(slug));

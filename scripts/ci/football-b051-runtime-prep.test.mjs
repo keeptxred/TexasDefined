@@ -12,7 +12,8 @@ import {
 } from '../../src/data/high-school-football/batch051-runtime-prep.ts';
 
 const reservation = JSON.parse(fs.readFileSync(new URL('../../docs/football-authority/preparation/BATCH051-SOURCE-RESERVATION.json',import.meta.url),'utf8'));
-const registry = JSON.parse(fs.readFileSync(new URL('../../docs/football-authority/REGISTRY.json',import.meta.url),'utf8'));
+import {batch051PreAssignmentView} from './football-b051-intake.mjs';
+const registry = batch051PreAssignmentView(JSON.parse(fs.readFileSync(new URL('../../docs/football-authority/REGISTRY.json',import.meta.url),'utf8')));
 const original = { ...BATCH051_AUTHORITY_FIRST_FIVE, ...BATCH051_AUTHORITY_SECOND_FIVE, ...BATCH051_AUTHORITY_THIRD_FIVE, ...BATCH051_AUTHORITY_FOURTH_FIVE, ...BATCH051_AUTHORITY_FIFTH_FIVE };
 const evidence = ['first','second','third','fourth','fifth'].flatMap(group=>reservation[group+'FiveEvidence']);
 const existing = [['waco-midway','Panthers','https://www.midwayisd.org/businesses-organizations'],['waxahachie','Indians','https://www.wisd.org/departments/public-relations'],['weatherford','Kangaroos','https://www.weatherfordisd.com/apps/pages/index.jsp?pREC_ID=923739&type=d&uREC_ID=423370'],['west-mesquite','Wranglers','https://westmesquitehighschool.mesquiteisd.org/who-we-are']];
@@ -49,7 +50,7 @@ test('B051 25 distinct runtime editorials, county edges and bounded school sourc
   assert.deepEqual(g.milestones,raw.milestones);
   for(const m of g.milestones)assert.ok(raw.sources.includes(m.sourceUrl));
   assert.equal(g.schedule.sourceUrl,row.schedule);
-  assert.equal(g.schedule.verifiedAt,row.slug==='weslaco-east'?'2026-12-24':'2026-12-17');
+  assert.equal(g.schedule.verifiedAt,['weslaco-east','waco-connally'].includes(row.slug)?'2026-12-24':'2026-12-17');
   assert.ok(g.schedule.sourceLabel.length>0);
   assert.equal(g.seo.description,row.description);
   assert.ok(g.seo.description.length>=75&&g.seo.description.length<=160&&g.seo.title.length<=65,row.slug);
@@ -65,8 +66,10 @@ test('B051 25 distinct runtime editorials, county edges and bounded school sourc
  const c=getBatch051FootballEditorial('waco-connally'), d=getBatch051FootballEditorial('welch-dawson');
  assert.match(c.intro,/900 North Lacy Drive.*901/);
  assert.match(c.overview[3],/Mac Peoples Stadium at 900 North Lacy Drive.*distinct from the athletics-office address/);
- assert.equal(c.schedule.officialScheduleUrl,'https://www.cadetathletics.org/');
- assert.match(c.schedule.label,/Archived/);
+ assert.equal(c.schedule.officialScheduleUrl,'https://www.cadetathletics.org/sport/football/boys/?tab=schedule');
+ assert.equal(c.schedule.sourceUrl,'https://www.cadetathletics.org/sport/football/boys/?tab=schedule');
+ assert.match(c.schedule.label,/varsity football schedule/);
+ assert.equal(c.milestones.find(x=>x.date==='2026-10-23').sourceUrl,'https://www.connally.org/event_view?calIDref=connally.org_30l4rc62hh4erp6hmj8f26vug8%40group.calendar.google.com&eventDate=2026-10-23&event_id=3q0mft33el4il2lvm3otohvfkd&feed_type=google');
  assert.match(d.overview[3],/October 29 varsity game at Loop.*not a verified numeric result/);
  assert.equal(d.notice.sourceUrl,'https://get.nfhsnetwork.com/events/loop-high-school-loop-tx/gam18cc69de12');
  assert.match(d.notice.body,/broadcaster’s Eagles label does not supersede the district’s own Dragon Football identity/);

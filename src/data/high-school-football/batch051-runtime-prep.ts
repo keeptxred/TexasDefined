@@ -49,8 +49,8 @@ export const BATCH051_RUNTIME = [
     "verifiedAt": "2026-12-17",
     "sourceLabel": "Official school, district, or governing-body mascot evidence",
     "preserveExistingIdentity": false,
-    "schedule": "https://www.connally.org/event_view?calIDref=connally.org_30l4rc62hh4erp6hmj8f26vug8%40group.calendar.google.com&eventDate=2026-10-23&event_id=3q0mft33el4il2lvm3otohvfkd&feed_type=google",
-    "scheduleVerifiedAt": "2026-12-17",
+    "schedule": "https://www.cadetathletics.org/sport/football/boys/?tab=schedule",
+    "scheduleVerifiedAt": "2026-12-24",
     "description": "Find Connally ISD Cadets football, the dated Ponder and Robinson events, Mac Peoples Stadium guidance and the distinct McLennan County school.",
     "context": "Connally Cadets’ archived homecoming and Pink Out event at Mac Peoples.",
     "association": "UIL",
@@ -620,9 +620,11 @@ export const BATCH051_SOURCE_SUPPLEMENTS = {
       "https://www.connally.org/page/contact-district/",
       "https://highschool.connally.org/61031",
       "https://www.connally.org/",
-      "https://www.cadetathletics.org/"
+      "https://www.cadetathletics.org/",
+      "https://www.cadetathletics.org/sport/football/boys/?tab=schedule",
+      "https://www.connally.org/athletics"
     ],
-    "officialScheduleUrl": "https://www.cadetathletics.org/",
+    "officialScheduleUrl": "https://www.cadetathletics.org/sport/football/boys/?tab=schedule",
     "notice": {
       "title": "Use the event address rather than a school-office address",
       "body": "Connally High School’s homepage and the federal campus point identify 900 N Lacy Drive. The separate district contact directory and athletics office use 901 N Lacy Drive. These sources identify the same school program but do not establish an entrance. The October 23 Robinson event specifically names Mac Peoples Stadium at 900 N Lacy Drive; check the host's current event directions before future travel.",
@@ -678,8 +680,8 @@ for (const row of BATCH051_RUNTIME) {
     overview[0] = "Connally High School's Cadets represent Connally ISD in McLennan County. The campus homepage and exact federal point use 900 North Lacy Drive, while the district contact directory and athletics office give 901. The Waco postal city does not put this school in Waco ISD, which fields the Lions and Trojans nearby.";
     overview[3] = "The district's October 23 Robinson notice identifies varsity only and names Mac Peoples Stadium at 900 North Lacy Drive. That dated event supplies its location, distinct from the athletics-office address. It does not establish an entrance, seating assignment, or a venue for an away game.";
     faq[1].answer = "The federal campus point and campus homepage use 900 North Lacy Drive; the district directory and athletics office use 901.";
-    schedule.label = 'Archived Connally October 23 varsity fixture';
-    schedule.sourceLabel = 'Dated official district event, not an upcoming schedule';
+    schedule.label = 'Connally High School varsity football schedule';
+    schedule.sourceLabel = 'District-linked athletics portal with season selector; archived October 23 notice remains a milestone';
     schedule.officialScheduleUrl = BATCH051_SOURCE_SUPPLEMENTS['waco-connally'].officialScheduleUrl;
     notice = { ...BATCH051_SOURCE_SUPPLEMENTS['waco-connally'].notice };
   }

@@ -73,19 +73,18 @@ test('Pathway junior-high PDF and bounded board review do not establish varsity 
  assert.equal(getB039HeldFootballProfile('pathway-academy').program,null);
  assert.equal(getB039HeldFootballProfile('pawnee').program,null);
 });
-test('four exact discovery holds count without changing the 1268 raw UIL row invariant',()=>{
+test('five exact current UIL exclusions count without changing the 1268 raw UIL row invariant',()=>{
  const server=read(d+'football-isds.server.ts');
- assert.match(server,/if \(uilProgram\.profilePath\.split\('\/'\)\.at\(-1\) === MESQUITE_PTAA_FOOTBALL_SLUG\) \{\s*heldProgramCount \+= 1;\s*continue;/);
- assert.match(server,/if \(isB039PathwayRemovedSlug\(uilProgram\.profilePath\.split\('\/'\)\.at\(-1\)\)\) \{\s*heldProgramCount \+= 1;\s*continue;/);
- const guard=server.match(/if \((heldProgramCount[^\n]*)\) \{/);
- assert.equal(guard?.[1],'heldProgramCount !== 4 || matchedProgramCount + unmatchedProgramCount + heldProgramCount !== 1268');
- const rejects=Function('matchedProgramCount','unmatchedProgramCount','heldProgramCount','return ('+guard[1]+')');
- assert.equal(rejects(1200,65,3),true,'same raw count but missing San Perlita hold');
- assert.equal(rejects(1200,64,4),false);assert.equal(rejects(1264,0,4),false);assert.equal(rejects(1200,67,1),true);assert.equal(rejects(1200,66,2),true);assert.equal(rejects(1200,63,4),true);assert.equal(rejects(1200,65,4),true);
+ assert.match(server,/if \(uilProgram\.profilePath\.split\('\/'\)\.at\(-1\) === MESQUITE_PTAA_FOOTBALL_SLUG\) \{\s*heldProgramCount \+= 1;\s*heldProgramSlugs\.add\([^\n]+\);\s*continue;/);
+ assert.ok(server.includes("if (isB039PathwayRemovedSlug(uilProgram.profilePath.split('/').at(-1)) || isB050NotCurrentUil(uilProgram.profilePath.split('/').at(-1))) {"));
+ const guard=server.match(/if \((heldProgramCount[^\n]*)\) \{/);assert.ok(guard);
+ const expected=['mesquite-ptaa','pathway-academy','priddy','san-perlita','uplift-hampton-prep'];
+ const rejects=Function('matchedProgramCount','unmatchedProgramCount','heldProgramCount','heldProgramSlugs','expectedHeldProgramSlugs','return ('+guard[1]+')');
+ assert.equal(rejects(1200,63,5,new Set(expected),expected),false);assert.equal(rejects(1263,0,5,new Set(expected),expected),false);assert.equal(rejects(1200,64,4,new Set(expected),expected),true);assert.equal(rejects(1200,63,5,new Set([...expected.slice(0,4),'allen']),expected),true);assert.equal(rejects(1200,63,5,new Set(expected.slice(0,4)),expected),true);assert.equal(rejects(1200,62,5,new Set(expected),expected),true);assert.equal(rejects(1200,64,5,new Set(expected),expected),true);
 });
 test('exact page selection, WebPage only, Pathway global noindex, Pawnee existing Google policy and no sponsor lookup',()=>{
  const head=read(route+'.tsx'),lazy=read(route+'.lazy.tsx');
- assert.match(head,/profile.slug === MESQUITE_PTAA_FOOTBALL_SLUG \|\| getB039HeldFootballStatus\(profile.slug\) \|\| profile.editorial\?\.notice/);
+ assert.match(head,/profile.slug === MESQUITE_PTAA_FOOTBALL_SLUG \|\| getB039HeldFootballStatus\(profile.slug\) \|\| getB050ProgramStatus\(profile.slug\) \|\| profile.editorial\?\.notice/);
  const status=head.slice(head.indexOf('const status = getB039HeldFootballStatus(slug)'),head.indexOf('if (slug === MESQUITE_PTAA_FOOTBALL_SLUG)'));
  assert.match(status,/WebPage/);assert.doesNotMatch(status,/SportsTeam|FAQPage/);assert.match(status,/isB039PathwayRemovedSlug\(slug\).*noindex, follow.*: statusMeta/);assert.match(status,/isFootballTeamGoogleIndexReady\(slug\)/);
  assert.match(lazy,/if \(status\) return <B039HeldStatus status=\{status\} \/>/);
@@ -96,6 +95,6 @@ test('exact page selection, WebPage only, Pathway global noindex, Pawnee existin
 test('county reciprocal context and five directory-card qualifiers are scoped only to Pawnee',()=>{
  for(const [county,slug] of [['bee','pawnee'],['howard','pathway-academy']]){const c=getB039StatusCountyLink(county);assert.equal(c.href,'/texas-high-school-football-teams/'+slug);assert.ok(getB039HeldFootballStatus(slug).internal.some(([,href])=>href==='/county/'+county));}
  assert.equal(getB039StatusCountyLink('dallas'),null);assert.equal(getB039StatusCountyLink('__proto__'),null);
- const county=read('src/routes/$kind.$slug.lazy.tsx');assert.match(county,/entity.kind === 'county' \? getB039StatusCountyLink\(entity.slug\)/);assert.match(county,/href=\{heldFootballLink.href\}/);
+ const county=read('src/routes/$kind.$slug.lazy.tsx');assert.match(county,/entity.kind === 'county' \? \(getB039StatusCountyLink\(entity.slug\) \?\? getB050StatusCountyLink\(entity.slug\)\)/);assert.match(county,/href=\{heldFootballLink.href\}/);
  for(const path of ['src/components/sports/UilFootballProgramDirectory.tsx','src/components/sports/HighSchoolFootballLookup.tsx','src/routes/texas-high-school-football-districts_.$slug.lazy.tsx','src/routes/texas-high-school-football-isds_.$slug.lazy.tsx',route+'.lazy.tsx'])assert.match(read(path),/getB039ListedActivityNote\((program|peer).profilePath\)/);
 });

@@ -1,5 +1,5 @@
 {
-  "status": "UNASSIGNED_DRAFT_ONLY",
+  "status": "FORMAL_PENDING_BRANCH",
   "sourceBaseline": "239fab92a8de7b22423311bcb048b68b2c756c28",
   "policy": "Current 562 rows have zero slug or URL overlap. 25 distinct future watches, no addition; later formal authorized intake require exact allowlist host www.wisd.us and other new exact hosts, preserving prior watch bytes, existing cadence, no automatic score inference.",
   "sources": [
@@ -9,7 +9,7 @@
     },
     {
       "slug": "waco-connally",
-      "url": "https://www.connally.org/event_view?calIDref=connally.org_30l4rc62hh4erp6hmj8f26vug8%40group.calendar.google.com&eventDate=2026-10-23&event_id=3q0mft33el4il2lvm3otohvfkd&feed_type=google"
+      "url": "https://www.cadetathletics.org/sport/football/boys/?tab=schedule"
     },
     {
       "slug": "waco-la-vega",
