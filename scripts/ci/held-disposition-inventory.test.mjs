@@ -37,3 +37,10 @@ test('held watcher retains exact official source enrollment and bounded action c
  assert.match(route,/Earlier source-review dates above are retained; this is not a new review of every source/);
  assert.match(route,/Targeted campus identity and UIL revised-alignment evidence reviewed: December 25, 2026 UTC/);
 });
+
+test('Mesquite volleyball source cannot prove football or broad UIL withdrawal',()=>{
+ const m=MESQUITE_PTAA_FOOTBALL_STATUS;assert.equal(m.volleyballBracket,'https://www.uiltexas.org/volleyball/playoff-brackets/3AD2');assert.match(m.volleyballResults,/volleyball-26/);assert.equal(m.boardArchive,'https://texas.ptaa.org/about-us/board-of-trustees/');
+ const route=readFileSync('src/routes/texas-high-school-football-teams_.$slug.lazy.tsx','utf8');const held=route.slice(route.indexOf('function MesquitePtaaStatus()'),route.indexOf('function StandardFootballPage()'));
+ assert.match(held,/April revision applies to football, not every sport/);assert.match(held,/separate volleyball record is not football participation/);assert.match(held,/absence of an item from published minutes is not proof of nonparticipation/);
+ for(const k of ['volleyballBracket','volleyballResults','boardArchive'])assert.ok(held.includes('href={'+k+'}'));
+});

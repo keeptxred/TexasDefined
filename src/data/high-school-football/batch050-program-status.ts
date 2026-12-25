@@ -63,7 +63,7 @@ const B050_PROGRAM_STATUS = {
       ],
       [
         "Is there a current varsity football schedule?",
-        "The school athletics and events pages do not establish a current varsity tackle schedule or other football association. Mascot, general athletics listings, and school-calendar documents cannot establish a varsity game, cancellation, forfeit or final score."
+        "Utopia ISD’s current athletics page lists separate high-school schedules for volleyball, cross country, tennis, girls’ and boys’ basketball, track and golf; its junior-high schedules cover volleyball, cross country, tennis, basketball and track. Neither published list includes football. The linked high-school volleyball schedule is dated 2026, and the 2026–27 Athletic Handbook addresses UIL eligibility and general athletic conduct but does not expressly state whether another football program exists. Together with the UIL record, these sources establish no listed current football assignment or schedule, not universal nonparticipation. No game, cancellation, forfeit or score is verified."
       ],
       [
         "What would establish a future change?",
@@ -82,7 +82,9 @@ const B050_PROGRAM_STATUS = {
       [
         "Utopia ISD public events",
         "https://www.utopiaisd.net/events"
-      ]
+      ],
+      ["Utopia ISD 2026–27 Athletic Handbook","https://drive.google.com/file/d/1eGsSHimeB60gEgSWFlJxDvhqU7zZ81HX/view?usp=sharing"],
+      ["Utopia ISD 2026 high-school volleyball schedule","https://docs.google.com/spreadsheets/d/1JFiswJorUaxT3bEP6hrRNrFzQ9JL-p_qlWIhN3XLENQ/edit#gid=0"]
     ],
     "internal": [
       [

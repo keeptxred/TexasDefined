@@ -1,0 +1,83 @@
+#!/usr/bin/env node
+// Post-final eight held-status pages and one distinct canonical team. Evidence only.
+import assert from 'node:assert/strict';
+import {createRequire} from 'node:module';
+import {mkdirSync,writeFileSync,readFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+import {getB039HeldFootballStatus} from '../../src/data/high-school-football/b039-held-football-status.ts';
+import {getB050ProgramStatus} from '../../src/data/high-school-football/batch050-program-status.ts';
+import {getB052ProgramStatus} from '../../src/data/high-school-football/batch052-program-status.ts';
+import {MESQUITE_PTAA_FOOTBALL_STATUS} from '../../src/data/high-school-football/mesquite-ptaa-football-status.ts';
+const root='https://texasdefined.com',direct='https://texasdefined-site.freddy-coppola.workers.dev',prefix='/texas-high-school-football-teams/';
+const cases=[
+ ['mesquite-ptaa','dallas',true,true],['pathway-academy','howard',true,true],['pawnee','bee',false,true],
+ ['priddy','mills',true,true],['san-antonio-legacy','bexar',true,true],['san-perlita','willacy',true,true],
+ ['utopia','uvalde',false,true],['wilson','lynn',false,false],['southwest-legacy','bexar',false,false]
+].map(([slug,county,globalNoindex,googleNoindex])=>({slug,county,globalNoindex,googleNoindex,held:slug!=='southwest-legacy'}));
+const widths=[1366,390,320], normalize=s=>s.replace(/\s+/g,' ').trim();
+const statusFor=s=>getB039HeldFootballStatus(s)??getB050ProgramStatus(s)??getB052ProgramStatus(s);
+export function validateStatusSnapshot(d,c,width){
+ assert.equal(d.h1.length,1);assert.deepEqual(d.canonical,[root+prefix+c.slug]);assert.ok(d.scroll<=width+1,'Horizontal document overflow');assert.equal(d.viewport,width);
+ assert.equal(d.mainCount,1);assert.equal(d.brokenImages,0);assert.ok(d.title.length<=90&&d.title.includes('Texas Defined'));assert.ok(d.description.length>=50&&d.description.length<=160,'Meta description outside bounds');
+ assert.equal(/\bnoindex\b/i.test(d.robots),c.globalNoindex);assert.equal(/\bnoindex\b/i.test(d.googlebot),c.googleNoindex);
+ const link=u=>d.links.includes(u)||d.links.includes(root+u);
+ assert.ok(link('/county/'+c.county),'County return missing');
+ if(c.held){
+  assert.equal(d.activeSeason,0);assert.ok(d.schema.includes('WebPage')&&!d.schema.includes('SportsTeam')&&!d.schema.includes('FAQPage'));
+  assert.doesNotMatch(d.main,/\b(?:Shop team gear|Sponsor this team|Current season record)\b/i);
+  const st=statusFor(c.slug);
+  if(st){
+   assert.equal(normalize(d.h1[0]),st.heading);assert.equal(d.description,st.description);assert.ok(d.title.includes(st.title));
+   assert.ok(d.main.includes(normalize(st.identity)));
+   for(const [h,p] of st.sections){assert.ok(d.main.includes(normalize(h)));assert.ok(d.main.includes(normalize(p)),h);}
+   for(const [,u] of [...st.sources,...st.internal])assert.ok(link(u),u);
+  }else{
+   assert.equal(c.slug,'mesquite-ptaa');assert.equal(d.h1[0].trim(),'Mesquite PTAA football');
+   assert.equal(d.description,MESQUITE_PTAA_FOOTBALL_STATUS.description);assert.ok(d.title.includes(MESQUITE_PTAA_FOOTBALL_STATUS.title));
+   for(const u of ['originalAlignment','alignmentRevisionIndex','revisedAlignment','schoolSource','schoolDirectory','reporting','volleyballBracket','volleyballResults','boardArchive'])assert.ok(link(MESQUITE_PTAA_FOOTBALL_STATUS[u]),u);
+   assert.match(d.main,/April 1 revision/);assert.match(d.main,/do not establish every 2026 game/);assert.match(d.main,/separate volleyball record is not football participation/);
+  }
+  if(['mesquite-ptaa','pathway-academy','pawnee','priddy','san-antonio-legacy','san-perlita','utopia'].includes(c.slug))assert.match(d.main,/evidence reviewed: December 25, 2026 UTC/);
+  if(c.slug==='san-antonio-legacy')assert.ok(link(prefix+'southwest-legacy'));
+ }else{
+  assert.match(d.h1[0],/Southwest Legacy Titans Football/i);assert.ok(d.schema.includes('SportsTeam'));
+ }
+}
+export function bootstrap(){
+ const reg=JSON.parse(readFileSync('docs/football-authority/REGISTRY.json','utf8'));assert.equal(reg.counts.VERIFIED,1284);assert.equal(reg.counts.NOT_REVIEWED,8);assert.equal(reg.batch.number,53);assert.equal(reg.schoolRecords.filter(x=>x.status==='NOT_REVIEWED').length,8);
+ for(const c of cases){const r=reg.schoolRecords.filter(x=>x.slug===c.slug);assert.equal(r.length,1);assert.equal(r[0].status,c.held?'NOT_REVIEWED':'VERIFIED');if(c.held)assert.ok(c.slug==='mesquite-ptaa'||statusFor(c.slug));}
+ assert.equal(new Set(cases.map(x=>x.slug)).size,9);assert.deepEqual(widths,[1366,390,320]);
+ const c=cases[1],s=statusFor(c.slug);const d={h1:[s.heading],canonical:[root+prefix+c.slug],scroll:320,viewport:320,mainCount:1,brokenImages:0,title:s.title+' | Texas Defined',description:s.description,robots:'noindex, follow',googlebot:'noindex, follow',schema:'WebPage',activeSeason:0,main:normalize([s.identity,...s.sections.flat(),'Targeted evidence reviewed: December 25, 2026 UTC'].join(' ')),links:[...s.sources,...s.internal].map(x=>x[1])};validateStatusSnapshot(d,c,320);
+ for(const mutate of [x=>x.scroll=400,x=>x.viewport=390,x=>x.h1.push('duplicate'),x=>x.canonical=[],x=>x.schema+=' SportsTeam',x=>x.activeSeason=1,x=>x.robots='index',x=>x.googlebot='index',x=>x.links.pop(),x=>x.description='',x=>x.main='fake',x=>x.mainCount=0,x=>x.brokenImages=1]){const b=structuredClone(d);mutate(b);assert.throws(()=>validateStatusSnapshot(b,c,320));}
+ console.log('Exact nine cases, three widths and thirteen fail-closed snapshot controls passed; no production access.');
+}
+if(process.argv.includes('--check-bootstrap')){bootstrap();process.exit(0);}
+bootstrap();
+const source=process.env.HELD_SOURCE_SHA||'',worker=process.env.HELD_WORKER||'',ledger=process.env.HELD_LEDGER_ID||'',deployRun=process.env.HELD_DEPLOY_RUN||'',deployAttempt=process.env.HELD_DEPLOY_ATTEMPT||'';
+assert.match(source,/^[a-f0-9]{40}$/);assert.match(worker,/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/);for(const x of [ledger,deployRun,deployAttempt])assert.match(x,/^[1-9][0-9]*$/);
+const require=createRequire(import.meta.url);const {chromium}=require('/tmp/td-held-final-chrome/node_modules/playwright-core');const axe=require('/tmp/td-held-final-chrome/node_modules/axe-core');
+const browser=await chromium.launch({executablePath:process.env.CHROME_BIN,headless:true,args:['--no-sandbox','--disable-dev-shm-usage']});
+const out='artifacts/held-final-chrome';mkdirSync(out,{recursive:true});const report={scope:'all-eight-held-status-plus-distinct-canonical',sourceCommit:source,workerVersion:worker,ledgerId:ledger,deployRun,deployAttempt,opening:[],closing:[],cases:[],countySupport:[],failures:[],noGraduation:true};
+const save=()=>writeFileSync(out+'/report.json',JSON.stringify(report,null,2)+'\n');
+async function proof(){const results=[];for(const o of [root,direct]){const r=await fetch(o+prefix+'pathway-academy',{redirect:'manual',headers:{'Cache-Control':'no-cache'},signal:AbortSignal.timeout(25000)});assert.equal(r.status,200);assert.equal(r.headers.get('x-texasdefined-worker-version'),worker);await r.body?.cancel();results.push({origin:o,status:200,worker});}return results;}
+try{
+ report.opening=await proof();save();
+ for(const c of cases)for(const width of widths){
+  const page=await browser.newPage({viewport:{width,height:900},extraHTTPHeaders:{'Cache-Control':'no-cache','Pragma':'no-cache'}});
+  const errors=[];page.on('pageerror',e=>errors.push(String(e)));page.on('response',r=>{if(r.status()>=400&&/\.(?:js|css)(?:\?|$)/.test(r.url())&&r.url().startsWith(root))errors.push('Asset HTTP '+r.status());});
+  try{
+   const r=await page.goto(root+prefix+c.slug,{waitUntil:'domcontentloaded',timeout:45000});assert.equal(r.status(),200);assert.equal(r.headers()['x-texasdefined-worker-version'],worker);await page.locator('main h1').first().waitFor({state:'visible',timeout:20000});await page.waitForFunction(()=>document.documentElement.dataset.tdRootHydrated==='1',null,{timeout:40000});
+   const d=await page.evaluate(()=>({main:(document.querySelector('main')?.innerText||'').replace(/\s+/g,' ').trim(),mainCount:document.querySelectorAll('main').length,h1:[...document.querySelectorAll('main h1')].map(x=>x.innerText),title:document.title,description:document.querySelector('meta[name=description]')?.content||'',canonical:[...document.querySelectorAll('link[rel=canonical]')].map(x=>x.href),robots:document.querySelector('meta[name=robots]')?.content||'',googlebot:document.querySelector('meta[name=googlebot]')?.content||'',links:[...document.querySelectorAll('main a[href]')].map(x=>x.getAttribute('href')),schema:[...document.querySelectorAll('script[type="application/ld+json"]')].map(x=>x.textContent).join(''),scroll:document.documentElement.scrollWidth,viewport:innerWidth,activeSeason:document.querySelectorAll('#football-current-season').length,brokenImages:[...document.images].filter(i=>i.getBoundingClientRect().width&&i.complete&&!i.naturalWidth).length}));
+   validateStatusSnapshot(d,c,width);const county=page.locator('main a[href="/county/'+c.county+'"]').first();await county.focus();assert.ok(await county.evaluate(x=>document.activeElement===x),'County keyboard focus');
+   await page.addScriptTag({content:axe.source});const a11y=await page.evaluate(async()=>await axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa']}}));assert.deepEqual(a11y.violations.map(v=>v.id),[]);assert.deepEqual(errors,[]);
+   const screenshot=c.slug+'-'+width+'.png';await page.screenshot({path:out+'/'+screenshot,fullPage:true,timeout:30000});
+   report.cases.push({slug:c.slug,width,status:200,worker,pass:true,visibleWords:d.main.split(' ').length,sourceLinks:d.links.filter(x=>x.startsWith('https://')&&!x.startsWith(root)).length,canonical:d.canonical[0],robots:d.robots,googlebot:d.googlebot,axeViolations:0,keyboardCountyFocus:true,noOverflow:true,brokenImages:0,bodyTextSha256:createHash('sha256').update(d.main).digest('hex'),screenshot});
+  }catch(e){report.failures.push({slug:c.slug,width,error:String(e).slice(0,320),errors:errors.map(x=>x.slice(0,100))});try{await page.screenshot({path:out+'/failure-'+c.slug+'-'+width+'.png',fullPage:true,timeout:10000});}catch{}}finally{await page.close();save();}
+ }
+ // Verify every county backlink in a hydrated browser once, including separate canonical control.
+ for(const county of new Set(cases.map(c=>c.county))){
+  const p=await browser.newPage({viewport:{width:390,height:900},extraHTTPHeaders:{'Cache-Control':'no-cache'}});
+  try{const r=await p.goto(root+'/county/'+county,{waitUntil:'domcontentloaded',timeout:45000});assert.equal(r.status(),200);assert.equal(r.headers()['x-texasdefined-worker-version'],worker);await p.waitForFunction(()=>document.documentElement.dataset.tdRootHydrated==='1',null,{timeout:40000});const need=cases.filter(c=>c.county===county);for(const c of need){const link=p.locator('main a[href="'+prefix+c.slug+'"]').first();assert.ok(await link.count(),c.slug+' county reciprocal missing');}report.countySupport.push({county,slugCount:need.length,pass:true});}catch(e){report.failures.push({county,error:String(e).slice(0,320)});}finally{await p.close();save();}
+ }
+ report.closing=await proof();assert.equal(report.cases.length,27);assert.equal(report.countySupport.length,8);assert.deepEqual(report.failures,[]);
+}finally{save();await browser.close();}

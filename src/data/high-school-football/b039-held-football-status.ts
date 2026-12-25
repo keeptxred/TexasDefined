@@ -103,11 +103,11 @@ const B039_HELD_STATUS = {
       ],
       [
         "Is a current school football schedule published?",
-        "Pawnee ISD’s public athletics page, checked December 25, 2026 UTC, lists volleyball, cross-country, basketball, track and field, powerlifting, golf and tennis, but does not provide a varsity football schedule. The district's own calendar and athletics contacts are the appropriate places to check current fixtures; a missing listing is not proof of nonparticipation. A Runge ISD 2026 schedule PDF lists a planned away varsity game at Pawnee on October 30 at 7:30 p.m. Central, and lists a separate Stinger game at Pawnee at 5 p.m. These are schedule entries only; they establish neither actual play nor a cancellation, forfeit or score."
+        "Pawnee ISD’s public athletics page, checked December 25, 2026 UTC, lists volleyball, cross-country, basketball, track and field, powerlifting, golf and tennis, but does not provide a varsity football schedule. The district's campus calendar and athletics contacts are the appropriate places to check current fixtures. Its August 11, September 8, October 13 and November 10 board agendas contain no explicit varsity football decision; they do not establish what was discussed under general reports. Missing listings or agenda items are not proof of nonparticipation. A Runge ISD 2026 schedule PDF lists a planned away varsity game at Pawnee on October 30 at 7:30 p.m. Central, and lists a separate Stinger game at Pawnee at 5 p.m. These are schedule entries only; they establish neither actual play nor a cancellation, forfeit or score."
       ],
       [
         "What happened on September 18?",
-        "Reports concerning the September 18 Benavides matchup disagree on which team won and whether the result was a forfeit. The UIL-partner schedule and other independent services also disagree with the later aggregate standings. We have not found a school-issued final result or certified district record that resolves these discrepancies, so we do not publish a winner, score, forfeit, cancellation, season record or claim that the game was played."
+        "The Associated Press September 18 roundup reported Pawnee as the forfeit winner over Benavides, but other game listings and later standings disagree. This is an attributed report, not a confirmed outcome. The UIL-partner schedule and other independent services also disagree with the later aggregate standings. We have not found a school-issued final result or certified district record that resolves these discrepancies, so we do not publish a winner, score, forfeit, cancellation, season record or claim that the game was played."
       ]
     ],
     "sources": [
@@ -122,6 +122,14 @@ const B039_HELD_STATUS = {
       [
         "Pawnee ISD campus contact",
         "https://pawneeisd.net/contact"
+      ],
+      [
+        "Pawnee ISD public board agenda archive",
+        "https://meetings.boardbook.org/Public/Organization/1961"
+      ],
+      [
+        "Benavides ISD athletics (opponent official site)",
+        "https://www.benavidesisd.net/departments/athletics"
       ],
       [
         "Runge ISD posted football schedule (PDF)",
@@ -167,7 +175,7 @@ const B039_HELD_STATUS = {
       ],
       [
         "What is known about the 2026 season?",
-        "Brownwood News reporter Derrick Stuckly reported in preseason previews of Mullin (August 15, 2026) and Blanket (August 20, updated August 27) that Priddy had canceled its season; the Blanket report attributed the decision to insufficient players. These are reports by the same journalist, not separate school confirmations. Zephyr ISD’s official schedule identifies the other District 12 teams. An indexed secondary schedule nonetheless lists a September 17 Moran fixture with a 1–0 entry. We found no school-issued confirmation of that result or of the cancellation, and do not treat the secondary listing as a completed game or record."
+        "Brownwood News reporter Derrick Stuckly reported in preseason previews of Mullin (August 15, 2026) and Blanket (August 20, updated August 27) that Priddy had canceled its season; the Blanket report attributed the decision to insufficient players. These are reports by the same journalist, not separate school confirmations. Zephyr ISD’s official schedule identifies the other District 12 teams. An indexed secondary schedule nonetheless lists a September 17 Moran fixture with a 1–0 entry. Benjamin ISD’s official calendar instead scheduled Benjamin varsity football at Moran that day at 7:30 p.m. Central, with a separate junior-high contest at 5 p.m. Brownwood News’s September 19 results reported a 55–0 Benjamin win over Moran. The school calendar establishes the planned matchup, not the final score or an official Priddy cancellation. We found no school-issued confirmation of Priddy’s disputed fixture or of the reported season cancellation, and we do not treat the secondary 1–0 listing as a completed game or record."
       ],
       [
         "How can readers verify an update?",
@@ -185,6 +193,9 @@ const B039_HELD_STATUS = {
       ],
       ["Brownwood News: Mullin preseason report, August 15, 2026","https://www.brownwoodnews.com/wpb_gallery/gridiron-glance-26-mullin-bulldogs/"],
       ["Brownwood News: Blanket preseason report, August 20, 2026","https://www.brownwoodnews.com/wpb_gallery/gridiron-glance-26-blanket-tigers/"],
+      ["Benjamin ISD September 17 varsity calendar event at Moran","https://www.benjaminisd.net/event_view?calIDref=c_9a840a42408579eb60a09588349f86c012b9a4fb2938d0df7d3bfe66e1205f05%40group.calendar.google.com&eventDate=2026-09-17&event_id=087j2ifcpcrs0o465ghb2k4omk&feed_type=google"],
+      ["Benjamin ISD September 17 junior-high calendar event at Moran","https://www.benjaminisd.net/event_view?calIDref=c_9a840a42408579eb60a09588349f86c012b9a4fb2938d0df7d3bfe66e1205f05%40group.calendar.google.com&eventDate=2026-09-17&event_id=5fh723m1b072ichm01bc5c3hs3&feed_type=google"],
+      ["Brownwood News: September 19 results report","https://www.brownwoodnews.com/2026/09/19/local-high-school-football-standings-after-week-4/"],
       ["Priddy ISD historical schedule, August 6, 2025","https://www.priddyisd.net/article/2341739"]
     ],
     "internal": [
@@ -262,7 +273,7 @@ const B039_HELD_STATUS = {
       ],
       [
         "Does school information establish a current varsity tackle football season?",
-        "The school athletics directory identifies coordinators, and the school website displays flag football material. Neither establishes a current varsity tackle football fixture or result. That absence is not proof of a game cancellation, forfeit or season cancellation."
+        "No current varsity tackle football fixture or result has been confirmed. The district athletics directory, checked December 25, 2026 UTC, identifies boys’ and girls’ athletics coordinators but does not publish a varsity tackle football schedule or final result. Flag football material is not evidence of a varsity tackle team. The published June 29 board minutes include an athletics report heading but record no decision about varsity tackle football. These source limitations are not proof of a game cancellation, forfeit or season cancellation."
       ],
       [
         "How should a reader verify future updates?",
@@ -285,6 +296,10 @@ const B039_HELD_STATUS = {
       [
         "San Perlita ISD official high-school campus listing",
         "https://www.spisd.org/29730_1"
+      ],
+      [
+        "San Perlita ISD June 29, 2026 published board meeting minutes (PDF)",
+        "https://meetings.boardbook.org/Documents/DownloadPDF/12707164?org=2203"
       ],
       [
         "San Perlita ISD official site",
