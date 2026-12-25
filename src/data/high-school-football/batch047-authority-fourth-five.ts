@@ -171,7 +171,7 @@ export const BATCH047_AUTHORITY_FOURTH_FIVE = {
     "slug": "southwest-legacy",
     "name": "Southwest Legacy Titans",
     "seo": {
-      "title": "Southwest Legacy Titans Football: Schedule & UIL Guide",
+      "title": "Southwest Legacy Titans Football: UIL & Schedule",
       "description": "Follow Southwest Legacy Titans varsity football with official school updates, documented milestones and the current UIL district."
     },
     "overview": [

@@ -260,7 +260,7 @@ function B039HeldStatus({ status }: { status: NonNullable<ReturnType<typeof getB
 function MesquitePtaaStatus() {
   const { description, originalAlignment, alignmentRevisionIndex, revisedAlignment, schoolSource, schoolDirectory, reporting, volleyballBracket, volleyballResults, boardArchive } = MESQUITE_PTAA_FOOTBALL_STATUS;
   return (
-    <main className="mx-auto max-w-3xl px-4 py-12">
+    <article className="mx-auto max-w-3xl px-4 py-12">
       <p className="eyebrow">2026 varsity football status</p>
       <h1 className="mt-2 text-4xl font-bold">Mesquite PTAA football</h1>
       <p className="mt-4 leading-7">{description}</p>
@@ -284,7 +284,7 @@ function MesquitePtaaStatus() {
         <li><a className="underline" href="/county/dallas">Dallas County guide</a></li>
         <li><a className="underline" href="/texas-high-school-football-teams">Browse Texas high school football teams</a></li>
       </ul>
-    </main>
+    </article>
   );
 }
 
