@@ -78,7 +78,7 @@ export const Route = createFileRoute('/texas-high-school-football-teams/$slug')(
     return {
       meta: applyGoogleOnlyNoindex(buildMeta(texasDefinedBrand, {
         canonicalPath,
-        title: editorial?.seo?.title ?? defaultTitle,
+        title: slug === 'southwest-legacy' ? 'Southwest Legacy Titans Football: UIL & Schedule' : editorial?.seo?.title ?? defaultTitle,
         description,
       }), isFootballTeamGoogleIndexReady(slug)),
       links: [canonicalLink(texasDefinedBrand, canonicalPath)],

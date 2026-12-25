@@ -221,7 +221,7 @@ const B039_HELD_STATUS = {
       ],
       [
         "Where should readers verify the campus and football information?",
-        "Use the official Southwest Legacy campus and district athletics sources. This archived listing is not a varsity schedule, current season record, or certification of a second team. We do not publish a second set of games or results. Open the verified Southwest Legacy Titans team guide below for the actual campus."
+        "Use the official Southwest Legacy campus and district athletics sources. This archived listing is not a varsity schedule, verified win–loss record, or certification of a second team. We do not publish a second set of games or results. Open the verified Southwest Legacy Titans team guide below for the actual campus."
       ]
     ],
     "sources": [
