@@ -15,85 +15,48 @@
     "NOT_REVIEWED": 69
   },
   "batch": {
-    "number": 50,
+    "number": 51,
     "slugs": [
-      "turkey-valley",
-      "tuscola-jim-ned",
-      "tyler",
-      "tyler-chapel-hill",
-      "tyler-legacy",
-      "universal-city-randolph",
-      "uplift-hampton-prep",
-      "utopia",
-      "uvalde",
-      "valera-panther-creek",
-      "valley-mills",
-      "valley-view",
-      "van",
-      "van-alstyne",
-      "van-horn",
-      "van-vleck",
-      "vanderbilt-industrial",
-      "vega",
-      "venus",
-      "veribest",
-      "vernon",
-      "vernon-northside",
-      "victoria-east",
-      "victoria-west",
-      "vidor"
+      "waco",
+      "waco-connally",
+      "waco-la-vega",
+      "waco-midway",
+      "waco-university",
+      "wall",
+      "waller",
+      "wallis-brazos",
+      "walnut-springs",
+      "warren",
+      "waskom",
+      "water-valley",
+      "waxahachie",
+      "waxahachie-life",
+      "weatherford",
+      "weimar",
+      "welch-dawson",
+      "wellington",
+      "wellman-union",
+      "weslaco",
+      "weslaco-east",
+      "west",
+      "west-columbia-columbia",
+      "west-mesquite",
+      "west-orange-stark"
     ],
-    "state": "VERIFIED_BATCH_050_COMPLETE_WITH_ONE_RESERVED_HOLD",
+    "state": "ASSIGNED_BATCH_051",
     "dateAssigned": "2026-12-25",
-    "selectionRule": "Exactly 24 technical certifications from Batch050 including one separately scoped Hampton TCSAAL case; Utopia reserved, authorized for this batch only",
-    "individuallyVerified": 24,
-    "remainingAssigned": 1,
-    "assignmentBranch": "draft/football-b050-parallel-implementation-20261224",
+    "selectionRule": "First 25 unreserved NOT_REVIEWED schools from exact certified Batch050 partial graduation",
+    "individuallyVerified": 0,
+    "remainingAssigned": 25,
+    "assignmentBranch": "draft/football-b051-parallel-implementation-20261224",
     "maxSchoolsPerBatch": 25,
     "currentSchool": null,
-    "nextSchool": null,
-    "implementedOnBranch": 24,
-    "remainingToImplement": 1,
-    "remainingToVerify": 1,
-    "notes": "23 ordinary campus plus Hampton exact TCSAAL program/campus scope. Utopia no current UIL football assignment, other varsity participation unverified: reserved and NOT_REVIEWED. Preserve six earlier reserves. No Google indexing, manual accessibility, school photo rights or human editorial signoff claim.",
-    "noNextBatchAssigned": true,
-    "heldNotReviewed": [
-      "utopia"
-    ],
-    "oneTimeApproval": {
-      "questionMessageId": "Sentinel_2335c1fe95448191b1905b0f60fd6f47",
-      "responseMessageId": "Sentinel_9b2258a53ccc8191bb214868150ea69a",
-      "response": "Certify 24 when verified; keep Utopia open"
-    },
-    "technicalAcceptance": {
-      "sourceCommit": "2c2d55461bec0d7f8ce0f234bbd12feb93264729",
-      "deploymentRunId": 51704394862,
-      "deploymentRunAttempt": 1,
-      "ledgerId": 8834477942,
-      "worker": "8b8b6c56-08f3-454b-a7da-a10b3041f43f",
-      "chromeRunId": 51706806835,
-      "chromeRunAttempt": 1,
-      "chromeJobId": 159841073432,
-      "artifactId": 17816854675,
-      "artifactBytes": 65679429,
-      "artifactSha256": "ef8ccae3fd0fecd2051367b71bd8f5b14d9047c09fd4dddbae653b12d6d83536",
-      "schoolCount": 24,
-      "viewports": [
-        1366,
-        390,
-        320
-      ],
-      "schoolCasesPassed": 72,
-      "countyCasesPassed": 24,
-      "associationCasesPassed": 3,
-      "heldStatusCasesPassed": 3,
-      "independentPngDecodes": 72,
-      "googleSitemapEligible": 16,
-      "googlebotStagedBingOnly": 8,
-      "manifestGitBlob": "32f88377aecb637eda76323869aab5f061bce5e0",
-      "officialSourceWatchGitBlob": "fedf1f79f6d7170edf2ab58165a0f0507f80a4fa",
-      "officialSourceWatchWorkflowGitBlob": "f5dd70f1d7747ddc46e1a0ab6bca88e5b84804e1"
-    }
+    "nextSchool": "waco",
+    "implementedOnBranch": 25,
+    "remainingToImplement": 0,
+    "remainingToVerify": 25,
+    "notes": "25 ordinary source-backed campus programs, all NOT_REVIEWED. Preserve seven earlier reserves. Separate signed Chrome and independent original audit before technical graduation.",
+    "noNextBatchAssigned": true
   },
   "statusValues": [
     "NOT_REVIEWED",
@@ -36254,7 +36217,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/5AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/waco",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 51
     },
     {
       "id": "uil:waco-connally",
@@ -36268,7 +36231,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/4AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/waco-connally",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 51
     },
     {
       "id": "uil:waco-la-vega",
@@ -36282,7 +36245,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/4AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/waco-la-vega",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 51
     },
     {
       "id": "uil:waco-midway",
@@ -36296,7 +36259,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/6ABBFB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/waco-midway",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 51
     },
     {
       "id": "uil:waco-university",
@@ -36310,7 +36273,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/5AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/waco-university",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 51
     },
     {
       "id": "uil:wall",
@@ -36324,7 +36287,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/3AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/wall",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 51
     },
     {
       "id": "uil:waller",
@@ -36338,7 +36301,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/6ABBFB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/waller",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 51
     },
     {
       "id": "uil:wallis-brazos",
@@ -36352,7 +36315,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/3AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/wallis-brazos",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 51
     },
     {
       "id": "uil:walnut-springs",
@@ -36366,7 +36329,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/1AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/walnut-springs",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 51
     },
     {
       "id": "uil:warren",
@@ -36380,7 +36343,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/3AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/warren",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 51
     },
     {
       "id": "uil:waskom",
@@ -36394,7 +36357,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/2AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/waskom",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 51
     },
     {
       "id": "uil:water-valley",
@@ -36408,7 +36371,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/1AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/water-valley",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 51
     },
     {
       "id": "uil:waxahachie",
@@ -36422,7 +36385,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/6ABBFB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/waxahachie",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 51
     },
     {
       "id": "uil:waxahachie-life",
@@ -36436,7 +36399,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/4AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/waxahachie-life",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 51
     },
     {
       "id": "uil:weatherford",
@@ -36450,7 +36413,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/6ABBFB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/weatherford",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 51
     },
     {
       "id": "uil:weimar",
@@ -36464,7 +36427,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/2AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/weimar",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 51
     },
     {
       "id": "uil:welch-dawson",
@@ -36478,7 +36441,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/1AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/welch-dawson",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 51
     },
     {
       "id": "uil:wellington",
@@ -36492,7 +36455,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/2AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/wellington",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 51
     },
     {
       "id": "uil:wellman-union",
@@ -36506,7 +36469,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/1AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/wellman-union",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 51
     },
     {
       "id": "uil:weslaco",
@@ -36520,7 +36483,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/6ABBFB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/weslaco",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 51
     },
     {
       "id": "uil:weslaco-east",
@@ -36534,7 +36497,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/5AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/weslaco-east",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 51
     },
     {
       "id": "uil:west",
@@ -36548,7 +36511,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/3AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/west",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 51
     },
     {
       "id": "uil:west-columbia-columbia",
@@ -36562,7 +36525,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/4AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/west-columbia-columbia",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 51
     },
     {
       "id": "uil:west-mesquite",
@@ -36576,7 +36539,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/5AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/west-mesquite",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 51
     },
     {
       "id": "uil:west-orange-stark",
@@ -36590,7 +36553,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/4AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/west-orange-stark",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 51
     },
     {
       "id": "uil:west-sabine",

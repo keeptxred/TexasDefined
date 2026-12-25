@@ -105,6 +105,7 @@
       "hs.pilotpointisd.com",
       "hs.rockdaleisd.net",
       "hs.sabineisd.org",
+      "hs.westisd.net",
       "hsikaty.harmonytx.org",
       "hsisl.harmonytx.org",
       "ihs.italyisd.org",
@@ -134,6 +135,7 @@
       "lhs.leanderisd.org",
       "lhs.lexingtonisd.net",
       "lhs.lisd.net",
+      "lifeschool.net",
       "livingstonisd.com",
       "lkcisd.net",
       "lpisdathletics.com",
@@ -223,6 +225,7 @@
       "tomashs.lcisd.org",
       "twhs.conroeisd.net",
       "uhs.uisd.net",
+      "uhs.wacoisd.org",
       "ushs.uisd.net",
       "vehs.visd.net",
       "veteransmemorial.judsonisd.org",
@@ -231,12 +234,15 @@
       "wagner.judsonisd.org",
       "waltrip.houstonisd.org",
       "washington.houstonisd.org",
+      "wellman.esc17.net",
       "westbury.houstonisd.org",
+      "westmesquitehighschool.mesquiteisd.org",
       "westside.houstonisd.org",
       "wheatley.houstonisd.org",
       "whs.fortbendisd.gov",
       "whs.pfisd.net",
       "whs.springisd.org",
+      "whs.wacoisd.org",
       "wisdom.houstonisd.org",
       "wolverines.psjaisd.us",
       "worthing.houstonisd.org",
@@ -247,11 +253,14 @@
       "www.birdvilleschools.net",
       "www.bolesisd.com",
       "www.boswellathletics.com",
+      "www.brazosisd.net",
       "www.brazosportisd.net",
       "www.bvisd.net",
+      "www.cadetathletics.org",
       "www.calcoisd.org",
       "www.carlisleisd.org",
       "www.castleberryathletics.com",
+      "www.cbisd.com",
       "www.cchs-satx.org",
       "www.ccity.esc14.net",
       "www.centerisd.org",
@@ -287,6 +296,7 @@
       "www.coppellisd.com",
       "www.cpcisd.net",
       "www.cvisd.org",
+      "www.dawsonisd.us",
       "www.eisd.net",
       "www.fabensisd.net",
       "www.fairfieldeagles.net",
@@ -368,6 +378,7 @@
       "www.gunterisd.org",
       "www.guthriejags.com",
       "www.gwisd.us",
+      "www.hachiesports.org",
       "www.hamiltonisd.org",
       "www.happyisd.net",
       "www.hardinisd.net",
@@ -489,6 +500,7 @@
       "www.lrhsathletics.net",
       "www.lvisd.org",
       "www.mcneilmavericks.org",
+      "www.midwayisd.org",
       "www.navarroisd.us",
       "www.northsideisd.us",
       "www.paintcreek.esc14.net",
@@ -653,8 +665,19 @@
       "www.vidorisd.org",
       "www.vmisd.net",
       "www.vviewisd.net",
+      "www.wallerisd.net",
+      "www.wallisd.net",
+      "www.walnutspringsisd.net",
+      "www.warrenisd.net",
+      "www.waskomisd.net",
+      "www.weatherfordisdkangaroos.com",
+      "www.weimarisd.org",
+      "www.wellingtonisd.net",
       "www.westhardin.org",
       "www.westwoodwarriorsfb.com",
+      "www.wisd.us",
+      "www.woccisd.net",
+      "www.wvisd.net",
       "yates.houstonisd.org",
       "zephyrisd.net"
     ],
@@ -5464,6 +5487,181 @@
       "slug": "utopia",
       "url": "https://www.realignment.uiltexas.org/alignments/2026/Alpha_26-28.pdf",
       "reviewAfter": "2027-03-25",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "waco",
+      "url": "https://whs.wacoisd.org/whs-athletics/sports/football",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "waco-connally",
+      "url": "https://www.cadetathletics.org/sport/football/boys/?tab=schedule",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "waco-la-vega",
+      "url": "https://fan.hudl.com/lavegapirates",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "waco-midway",
+      "url": "https://www.midwayisd.org/programs-services/football",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "waco-university",
+      "url": "https://uhs.wacoisd.org/uhs-athletics/sports/football",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "wall",
+      "url": "https://www.wallisd.net/live-feed",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "waller",
+      "url": "https://www.wallerisd.net/departments/athletics-home/schedules",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "wallis-brazos",
+      "url": "https://www.brazosisd.net/page/athletic.department",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "walnut-springs",
+      "url": "https://www.walnutspringsisd.net/athletics-1",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "warren",
+      "url": "https://www.warrenisd.net/documents/departments/athletics/athletics-sport-schedules/21593499",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "waskom",
+      "url": "https://www.waskomisd.net/waskom-isd-composite-football-sched",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "water-valley",
+      "url": "https://www.wvisd.net/athletics",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "waxahachie",
+      "url": "https://www.hachiesports.org/sport/football/boys/?tab=schedules",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "waxahachie-life",
+      "url": "https://lifeschool.net/athletics/life-school-athletics",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "weatherford",
+      "url": "https://www.weatherfordisdkangaroos.com/sport/football/boys/?tab=schedule",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "weimar",
+      "url": "https://www.weimarisd.org/o/weimarhs/events",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "welch-dawson",
+      "url": "https://www.dawsonisd.us/football-3",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "wellington",
+      "url": "https://www.wellingtonisd.net/athletics/",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "wellman-union",
+      "url": "https://wellman.esc17.net/page/dis.athletics",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "weslaco",
+      "url": "https://www.wisd.us/departments/athletics",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "weslaco-east",
+      "url": "https://www.wisd.us/parentsstudents",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "west",
+      "url": "https://hs.westisd.net/316089_2",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "west-columbia-columbia",
+      "url": "https://www.cbisd.com/o/cbisd/page/football",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "west-mesquite",
+      "url": "https://westmesquitehighschool.mesquiteisd.org/227688_2",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "west-orange-stark",
+      "url": "https://www.woccisd.net/page/sports-schedules",
+      "reviewAfter": "2027-03-24",
       "contentFingerprint": null,
       "lastObservedAt": null
     }
