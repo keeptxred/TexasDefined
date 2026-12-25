@@ -8,6 +8,8 @@ on:
       - main
     paths:
       - 'scripts/data/sync-county-property-data.mjs'
+      - 'scripts/data/county-appraisal-directory.mjs'
+      - 'scripts/data/verify-county-appraisal-directory.mjs'
       - '.github/workflows/sync-county-property-data.yml'
       - '.github/workflows/finish-county-property-refresh.yml'
   workflow_dispatch:
@@ -58,6 +60,8 @@ jobs:
       - name: Validate generated snapshot and crawl policy
         run: |
           node --test scripts/data/county-property-snapshot-codec.test.mjs scripts/data/county-office-link-normalization.test.mjs
+          node --test scripts/data/county-appraisal-directory.test.mjs
+          node scripts/data/verify-county-appraisal-directory.mjs
           node scripts/data/validate-county-property-enrichment.mjs
           node scripts/data/validate-generated-page-quality.mjs
           node scripts/data/validate-entity-template-quality.mjs
@@ -70,7 +74,7 @@ jobs:
         id: changes
         shell: bash
         run: |
-          if git diff --quiet -- src/data/property/county-property-enrichment.generated.ts src/data/property/county-property-supplement.server.ts; then
+          if git diff --quiet -- src/data/property/county-property-enrichment.generated.ts src/data/property/county-property-supplement.server.ts src/data/property/county-appraisal-directory.generated.json; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
             echo "County property snapshot is already current."
           else
@@ -97,7 +101,7 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git checkout -b "$branch"
-          git add src/data/property/county-property-enrichment.generated.ts src/data/property/county-property-supplement.server.ts
+          git add src/data/property/county-property-enrichment.generated.ts src/data/property/county-property-supplement.server.ts src/data/property/county-appraisal-directory.generated.json
           git commit -m 'Refresh verified county property data'
           git push origin "$branch"
           echo "name=$branch" >> "$GITHUB_OUTPUT"

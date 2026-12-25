@@ -42,11 +42,15 @@ export function StatewideMunicipalityExplorer(){
   const [county,setCounty]=useState('');
   const [sort,setSort]=useState<MunicipalityFilter['sort']>('name');
   const [page,setPage]=useState(0);
+  const [maxRent,setMaxRent]=useState('');
+  const [maxValue,setMaxValue]=useState('');
+  const [maxCommute,setMaxCommute]=useState('');
+  const max=(s:string)=>s===''?undefined:Number(s);
   const [selected,setSelected]=useState<string[]>([]);
   const hasHousing=!!supporting.housing;
   const hasNeutral=!!supporting.neutral;
   const hasCounty=!!supporting.countyParts;
-  const results=useMemo(()=>filterMunicipalities(records,{search,status:statusFilter,county,sort}),[records,search,statusFilter,county,sort]);
+  const results=useMemo(()=>filterMunicipalities(records,{search,status:statusFilter,county,sort,maxRent:max(maxRent),maxValue:max(maxValue),maxCommute:max(maxCommute)}),[records,search,statusFilter,county,sort,maxRent,maxValue,maxCommute]);
   const compare=selected.map(id=>records.find(r=>r.geoid===id)).filter((r):r is Municipality=>!!r);
   const pages=Math.max(1,Math.ceil(results.length/pageSize));
   const shownPage=Math.min(page,pages-1);
@@ -82,6 +86,17 @@ export function StatewideMunicipalityExplorer(){
         <label className={labelClass}>County component<select className={fieldClass} value={county} disabled={!hydrated||!hasCounty} onChange={e=>{setCounty(e.target.value);setPage(0)}}><option value="">All / no county filter</option>{TEXAS_COUNTIES.map(c=><option key={c.code} value={c.code}>{c.name}</option>)}</select></label>
         <label className={labelClass}>Sort<select disabled={!hydrated} className={fieldClass} value={sort} onChange={e=>{setSort(e.target.value as MunicipalityFilter['sort']);setPage(0)}}><option value="name">Place name, then GEOID</option>{hasHousing?<><option value="rent">Historical gross rent, low to high</option><option value="value">Historical owner value, low to high</option></>:null}</select></label>
       </div>
+      <fieldset className="mt-5 border border-border p-4" data-municipality-priorities>
+        <legend className="px-1 font-semibold">Narrow by your planning priorities</legend>
+        <p className="text-sm leading-6">Choose any upper limits to shortlist places using historical ACS estimates, not actual asking prices or travel times. All selected limits must match; places with missing estimates for a selected limit are excluded. Estimates (not their uncertainty bounds) are compared before rounding. No preference scores or neighborhood recommendations.</p>
+        <div className="mt-3 grid gap-3 sm:grid-cols-3">
+          <label className={labelClass}>Maximum historical monthly gross rent<select className={fieldClass} disabled={!hydrated||!hasHousing} value={maxRent} onChange={e=>{setMaxRent(e.target.value);setPage(0)}}><option value="">Any / unknown included</option>{[750,1000,1250,1500,1750,2000,2500,3000].map(n=><option key={n} value={n}>{currency.format(n)}</option>)}</select></label>
+          <label className={labelClass}>Maximum historical owner home value<select className={fieldClass} disabled={!hydrated||!hasHousing} value={maxValue} onChange={e=>{setMaxValue(e.target.value);setPage(0)}}><option value="">Any / unknown included</option>{[100000,150000,200000,250000,300000,400000,500000,750000,1000000].map(n=><option key={n} value={n}>{currency.format(n)}</option>)}</select></label>
+          <label className={labelClass}>Maximum historical mean one-way commute<select className={fieldClass} disabled={!hydrated||!hasNeutral} value={maxCommute} onChange={e=>{setMaxCommute(e.target.value);setPage(0)}}><option value="">Any / unknown included</option>{[10,15,20,25,30,40,50,60].map(n=><option key={n} value={n}>{n} minutes</option>)}</select></label>
+        </div>
+        <p className="mt-3 text-xs leading-5 text-muted-foreground">The commute measure is the reported historical mean for non-home workers age 16+, not a drive from a specific home to work; verify your actual route and travel time. Housing estimates have sampling uncertainty; consult the displayed margins and check actual addresses for taxes and school district boundaries.</p>
+        <button type="button" className={'mt-3 '+actionClass} disabled={!hydrated||!(maxRent||maxValue||maxCommute)} onClick={()=>{setMaxRent('');setMaxValue('');setMaxCommute('');setPage(0)}}>Clear planning limits</button>
+      </fieldset>
       <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
         <p role="status" aria-live="polite">{results.length.toLocaleString('en-US')} matching legal places · displaying {visible.length?shownPage*pageSize+1:0}–{shownPage*pageSize+visible.length}.</p>
         <button type="button" className={actionClass} disabled={!hydrated||!results.length} onClick={()=>download(results)}>Download filtered CSV ({results.length})</button>
@@ -107,6 +122,7 @@ export function StatewideMunicipalityExplorer(){
           <p className="mt-1 text-sm text-muted-foreground">Census GEOID {r.geoid} · {status(r)}</p>
           {hasCounty?<p className="mt-2 text-sm">Dated county geometry: {r.counties.length?r.counties.map((c,i)=><span key={c.code}>{i?', ':''}<Link className={linkClass} to="/$kind/$slug" params={{kind:'county',slug:c.slug}}>{c.name}</Link></span>):'Not available'}</p>:null}
           {renderCaveats(r)}{hasHousing?<dl className="mt-2 text-sm"><dt>Historical gross monthly rent</dt><dd className="font-semibold">{metric(r.housing?.[3],r.housing?.[4])}</dd><dt className="mt-2">Historical owner-occupied home value</dt><dd className="font-semibold">{metric(r.housing?.[5],r.housing?.[6])}</dd></dl>:null}
+          {hasNeutral?<p className="mt-2 text-sm">Historical mean one-way commute: {r.neutral&&readNeutralAggregates(r.neutral).meanOneWayMinutes!=null?readNeutralAggregates(r.neutral).meanOneWayMinutes?.toFixed(1)+' minutes':'Not available'}</p>:null}
           {hasNeutral?<details className="mt-3"><summary className="cursor-pointer text-sm font-semibold">More historical ACS facts</summary><NeutralFacts r={r}/></details>:null}
           {r.guideSlug?<p className="mt-3 text-sm"><Link className={linkClass} to="/$kind/$slug" params={{kind:'city',slug:r.guideSlug}}>Open existing city guide</Link></p>:null}
           <button type="button" className={'mt-4 '+actionClass} aria-label={(isSelected?'Remove ':'Compare ')+r.legalName+' '+r.geoid} aria-pressed={isSelected} disabled={!hydrated||(!isSelected&&selected.length>=compareLimit)} onClick={()=>setSelected(s=>toggleMunicipality(s,r.geoid,validIds))}>{isSelected?'Remove from comparison':'Compare place'}</button>

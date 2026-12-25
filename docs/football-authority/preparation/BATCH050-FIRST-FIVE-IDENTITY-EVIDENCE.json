@@ -1,0 +1,40 @@
+{
+  "status": "SOURCE_PREP_ONLY",
+  "records": [
+    {
+      "slug": "turkey-valley",
+      "mascot": "Patriots",
+      "identitySource": "https://www.valleypatriots.com/",
+      "watch": "https://www.valleypatriots.com/251067_3",
+      "held": false
+    },
+    {
+      "slug": "tuscola-jim-ned",
+      "mascot": "Indians",
+      "identitySource": "https://schools.jimned.esc14.net/page/JohnathonMcclure-Home",
+      "watch": "https://schools.jimned.esc14.net/page/jnhs.athletic_calendars",
+      "held": false
+    },
+    {
+      "slug": "tyler",
+      "mascot": "Lions",
+      "identitySource": "https://www.tylerisd.org/o/tylerhigh",
+      "watch": "https://fan.hudl.com/usa/tx/tyler/organization/6473/tyler-high-school/team/16810/boys-varsity-football",
+      "held": false
+    },
+    {
+      "slug": "tyler-chapel-hill",
+      "mascot": "Bulldogs",
+      "identitySource": "https://chhs.chapelhillisd.org/",
+      "watch": "https://www.chapelhillisd.org/o/chhs/page/athletic-department",
+      "held": false
+    },
+    {
+      "slug": "tyler-legacy",
+      "mascot": "Red Raiders",
+      "identitySource": "https://www.tylerisd.org/o/legacy",
+      "watch": "https://fan.hudl.com/usa/tx/tyler/organization/7125/tyler-legacysc-high-school/team/91426/boys-varsity-football",
+      "held": false
+    }
+  ]
+}

@@ -1,4 +1,6 @@
-import { editorialRotationFence, pendingFootballBatch } from './editorial-football-release-fence.mjs';
+import { editorialRotationFence, pendingFootballBatch, readyFootballIntakeCandidates, readyFootballIntakeFence } from './editorial-football-release-fence.mjs';
+import {readFileSync} from 'node:fs';
+import {execFileSync} from 'node:child_process';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 const sha = 'a'.repeat(40), now = Date.UTC(2026,11,21,17);
@@ -68,4 +70,54 @@ test('classifier is exact before any workflow API lookup',()=>{
   assert.equal(pendingFootballBatch(prior),null);
   assert.equal(pendingFootballBatch(complete),null);
   assert.throws(()=>pendingFootballBatch({number:40,state:'ASSIGNED_BATCH_039'}));
+});
+
+test('ready next intake only reserves exact formal registry reversal and same-repo PR',()=>{
+ const repo='keeptxred/TexasDefined', sha='a'.repeat(40), headRef='draft/football-b051-parallel-implementation-20261224';
+ const registry={counts:{VERIFIED:1223,NOT_REVIEWED:69},batch:{number:50,state:'VERIFIED_BATCH_050_COMPLETE_WITH_ONE_RESERVED_HOLD'},completedBatches:[{number:50,state:'VERIFIED_BATCH_050_COMPLETE_WITH_ONE_RESERVED_HOLD'}],schoolRecords:[{id:'old',slug:'old',batch:1,status:'VERIFIED'},{id:'hold',slug:'utopia',batch:50,status:'NOT_REVIEWED'},...Array.from({length:25},(_,i)=>({id:'u'+i,slug:'u'+i,batch:null,status:'NOT_REVIEWED'}))]};
+ const pull={number:8427,state:'open',draft:false,baseRef:'main',baseSha:sha,headRef,headSha:'b'.repeat(40),headRepo:repo};
+ const batch={number:51,state:'ASSIGNED_BATCH_051',assignmentBranch:headRef,slugs:registry.schoolRecords.slice(2).map(r=>r.slug),individuallyVerified:0,remainingAssigned:25,remainingToVerify:25,maxSchoolsPerBatch:25,noNextBatchAssigned:true,implementedOnBranch:25,remainingToImplement:0};
+ const candidate={...registry,batch,schoolRecords:registry.schoolRecords.map(r=>r.batch===null?{...r,batch:51}:r)};
+ const run=(p=pull,c=candidate)=>readyFootballIntakeFence({registry,sha,repo,pull:p,candidate:c});
+ assert.match(run(),/^defer:/);
+ for(const p of [{...pull,draft:true},{...pull,headRepo:'fork/repo'},{...pull,baseRef:'dev'},{...pull,baseSha:'c'.repeat(40)},{...pull,headRef:'draft/football-b052-parallel-preview-20261224'},{...pull,state:'closed'}]) assert.match(run(p),/^allow:/);
+ for(const mutate of [r=>r.counts.VERIFIED++,r=>r.schoolRecords[1].batch=51,r=>r.schoolRecords[2].status='VERIFIED',r=>r.batch.slugs.reverse(),r=>r.completedBatches.pop(),r=>r.batch.remainingAssigned--,r=>r.batch.assignmentBranch='wrong',r=>r.batch=registry.batch]) {const c=structuredClone(candidate);mutate(c);assert.match(run(pull,c),/^allow:/);}
+ assert.throws(()=>run({...pull,draft:null}),/Invalid release reservation/);
+ assert.throws(()=>run(pull,{}),/Invalid release reservation/);
+ assert.deepEqual(readyFootballIntakeCandidates({registry,sha,repo,pulls:[{...pull,draft:true},pull]}),[pull]);
+ assert.throws(()=>readyFootballIntakeCandidates({registry:{...registry,completedBatches:[]},sha,repo,pulls:[pull]}),/Invalid release reservation/);
+ // Final 12-school cohort is allowed only if it exhausts the available remainder.
+ const remaining={...registry,batch:{number:52,state:'VERIFIED_BATCH_052_COMPLETE_WITH_ONE_RESERVED_HOLD'},completedBatches:[{number:52,state:'VERIFIED_BATCH_052_COMPLETE_WITH_ONE_RESERVED_HOLD'}],schoolRecords:registry.schoolRecords.slice(0,14)};
+ const p53={...pull,headRef:'draft/football-b053-parallel-preview-20261224'};
+ const b53={...batch,number:53,state:'ASSIGNED_BATCH_053',assignmentBranch:p53.headRef,slugs:remaining.schoolRecords.slice(2).map(r=>r.slug),remainingAssigned:12,remainingToVerify:12,implementedOnBranch:12};
+ const c53={...remaining,batch:b53,schoolRecords:remaining.schoolRecords.map(r=>r.batch===null?{...r,batch:53}:r)};
+ assert.match(readyFootballIntakeFence({registry:remaining,sha,repo,pull:p53,candidate:c53}),/^defer:/);
+});
+
+test('both automatic finishers read exact main helper at last protected merge gate',()=>{
+ const editor=readFileSync('.github/workflows/finish-sitewide-source-backed-rewrite.yml','utf8');
+ const events=readFileSync('.github/workflows/finish-texas-events-refresh.yml','utf8');
+ const shell=readFileSync('scripts/ci/ready-football-intake-fence.sh','utf8');
+ assert.ok(editor.includes('git show "$main_sha:scripts/ci/ready-football-intake-fence.sh"'));
+ assert.ok(editor.indexOf('ready_decision="$(bash "$ready_fence" "$REPO" "$main_sha")"')>editor.indexOf("context='Required merge gate'"));
+ assert.ok(editor.indexOf('ready_decision="$(bash "$ready_fence" "$REPO" "$main_sha")"')<editor.indexOf('result="$(gh api --method PUT "repos/$REPO/pulls/$pr/merge"'));
+ assert.ok(events.includes('git show "$current_main:scripts/ci/ready-football-intake-fence.sh"'));
+ assert.ok(events.lastIndexOf('defer_if_football_reserved')>events.indexOf('publish_required_status "$validated_sha"'));
+ assert.ok(events.lastIndexOf('defer_if_football_reserved')<events.indexOf('if ! gh pr merge "$PR_URL"'));
+ assert.ok(shell.includes('gh api --paginate'));
+ assert.ok(shell.includes('git show "$main_sha:docs/football-authority/REGISTRY.json"'));
+ assert.ok(shell.includes('REGISTRY.json?ref=$candidate'));
+ assert.doesNotMatch(shell,/gh api --method |gh pr merge/);
+ execFileSync('bash',['-n','scripts/ci/ready-football-intake-fence.sh']);
+});
+
+test('exact exhausted B053 roster cannot reserve a nonexistent B054 or reassign eight holds',()=>{
+ const registry=JSON.parse(readFileSync('docs/football-authority/REGISTRY.json','utf8'));
+ if(registry.batch.number!==53||registry.batch.state!=='VERIFIED_BATCH_053_COMPLETE')return;
+ const repo='keeptxred/TexasDefined', sha='a'.repeat(40);
+ assert.equal(registry.schoolRecords.filter(r=>r.batch===null&&r.status==='NOT_REVIEWED').length,0);
+ assert.ok(registry.schoolRecords.filter(r=>r.status==='NOT_REVIEWED').every(r=>r.batch!==null));
+ const pull={number:999999,state:'open',draft:false,baseRef:'main',baseSha:sha,headRef:'draft/football-b054-parallel-preview-20261225',headSha:'b'.repeat(40),headRepo:repo};
+ assert.deepEqual(readyFootballIntakeCandidates({registry,sha,repo,pulls:[pull]}),[]);
+ assert.match(readyFootballIntakeFence({registry,sha,repo,pull,candidate:null}),/^allow:/);
 });

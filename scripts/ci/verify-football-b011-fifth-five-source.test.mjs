@@ -60,11 +60,24 @@ test('Private Cornerstone uses current Batch011 loader in non-UIL branch',()=>{
     const later=read('src/data/high-school-football/program-editorial-b046.ts');
     const assertB046Scope=(runtime,source)=>{
      assert.ok(runtime.includes('const b046Private = getBatch046OfficialPrivateAlignment(legacy.featured.slug);'),'Only exact featured slug may request B046 alignment');
+     const b048=runtime.includes('getBatch048OfficialPrivateAlignment(');
+     if(b048){
+      const later048=read('src/data/high-school-football/program-editorial-b048.ts');
+      assert.ok(runtime.includes('const b048Private = getBatch048OfficialPrivateAlignment(legacy.featured.slug);'),'Only exact featured slug may request B048 alignment');
+      assert.ok(runtime.includes('const currentPrivateAlignment = '+(runtime.includes('getBatch049ProgramPrivateAlignment(')?'b049Private ?? ':'')+'b048Private ?? b046Private ?? getBatch044OfficialTappsAlignment(legacy.featured.slug) ?? legacy.privateAlignment;'),'Preserve exact B048 → B046 → B044 → legacy order');
+      assert.ok(later048.includes("if(slug!=='st-joseph-victoria')return undefined;"),'Exact B048 private scope excludes Cornerstone and every other private school');
+      assert.ok(later048.includes("officialRowLabel:'St. Joseph High School-Victoria'"),'Preserve exact official Victoria identity');
+     }else {
      assert.ok(runtime.includes('const currentPrivateAlignment = b046Private ?? getBatch044OfficialTappsAlignment(legacy.featured.slug) ?? legacy.privateAlignment;'),'Preserve governed ordered private/independent fallback');
+     }
      assert.ok(source.includes("if (slug !== 'schertz-john-paul-ii') return undefined;"),'Exact B046 private scope excludes Cornerstone and all other private schools');
      assert.ok(source.includes("officialRow: 'John Paul II Catholic High School-Schertz'"),'Preserve exact official B046 school identity');
     };
     assertB046Scope(code,later);
+    if(code.includes('getBatch048OfficialPrivateAlignment(')){
+     assert.throws(()=>assertB046Scope(code.replace('b048Private ?? b046Private','b046Private ?? b048Private'),later));
+     assert.throws(()=>assertB046Scope(code.replace('getBatch048OfficialPrivateAlignment(legacy.featured.slug)','getBatch048OfficialPrivateAlignment(otherSlug)'),later));
+    }
     assert.throws(()=>assertB046Scope(code,later.replace("slug !== 'schertz-john-paul-ii'","slug !== 'cornerstone-christian'")));
     assert.throws(()=>assertB046Scope(code.replace('b046Private ?? getBatch044OfficialTappsAlignment','b046Private ?? undefined ?? getBatch044OfficialTappsAlignment'),later));
    }else assert.ok(code.includes('const currentPrivateAlignment = getBatch044OfficialTappsAlignment(legacy.featured.slug) ?? legacy.privateAlignment;'),'Preserve source-governed private/independent fallback');

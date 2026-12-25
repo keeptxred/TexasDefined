@@ -46,6 +46,8 @@ on:
       - 'src/data/fishing/fixtures.ts'
       - 'src/routes/fishing.lakes.tsx'
       - 'scripts/ci/audit-fishing-lakes-directory-sources.mjs'
+      - 'scripts/ci/fishing-source-error.mjs'
+      - 'scripts/ci/fishing-source-error.test.mjs'
       - 'scripts/ci/fishing-fort-parker-alert-matcher.mjs'
       - 'scripts/ci/fishing-fort-parker-alert-matcher.test.mjs'
       - 'scripts/ci/audit-fishing-lake-regulation-sources.mjs'
@@ -88,6 +90,7 @@ jobs:
           node scripts/ci/audit-fishing-seasons-tpwd-sources.mjs --plan
           node --check scripts/ci/verify-fishing-lakes-fresh-production.mjs
           node --test scripts/ci/verify-fishing-lakes-fresh-production.test.mjs
+          node --test scripts/ci/fishing-source-error.test.mjs
           node --check scripts/ci/audit-fishing-lakes-directory-sources.mjs
           node --test scripts/ci/fishing-fort-parker-alert-matcher.test.mjs
           node --check scripts/ci/audit-fishing-lake-regulation-sources.mjs

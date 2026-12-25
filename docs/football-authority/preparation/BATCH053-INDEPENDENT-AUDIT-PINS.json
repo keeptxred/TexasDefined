@@ -1,0 +1,191 @@
+{
+  "sl": [
+    "wolfe-city",
+    "wolfforth-frenship",
+    "woodsboro",
+    "woodson",
+    "woodville",
+    "wortham",
+    "wylie",
+    "wylie-east",
+    "yoakum",
+    "yorktown",
+    "zapata",
+    "zephyr"
+  ],
+  "county": {
+    "wolfe-city": "hunt",
+    "wolfforth-frenship": "lubbock",
+    "woodsboro": "refugio",
+    "woodson": "throckmorton",
+    "woodville": "tyler",
+    "wortham": "freestone",
+    "wylie": "collin",
+    "wylie-east": "collin",
+    "yoakum": "dewitt",
+    "yorktown": "dewitt",
+    "zapata": "zapata",
+    "zephyr": "brown"
+  },
+  "ids": {
+    "wolfe-city": {
+      "slug": "wolfe-city",
+      "mascot": "Wolves",
+      "sourceUrl": "https://www.wcisd.net/o/wchs/live-feed",
+      "sourceLabel": "Official school or district mascot evidence",
+      "verifiedAt": "2026-12-18"
+    },
+    "wolfforth-frenship": {
+      "slug": "wolfforth-frenship",
+      "mascot": "Tigers",
+      "colors": "Blue and Gold",
+      "sourceUrl": "https://www.frenship.net/apps/pages/index.jsp?uREC_ID=837036&type=d&pREC_ID=1166210",
+      "sourceLabel": "Frenship ISD school songs",
+      "verifiedAt": "2026-09-19"
+    },
+    "woodsboro": {
+      "slug": "woodsboro",
+      "mascot": "Eagles",
+      "sourceUrl": "https://www.wisd.net/our-district/about-our-district",
+      "sourceLabel": "Official school or district mascot evidence",
+      "verifiedAt": "2026-12-18"
+    },
+    "woodson": {
+      "slug": "woodson",
+      "mascot": "Cowboys",
+      "sourceUrl": "https://woodsonisd.net/",
+      "sourceLabel": "Official school or district mascot evidence",
+      "verifiedAt": "2026-12-18"
+    },
+    "woodville": {
+      "slug": "woodville",
+      "mascot": "Eagles",
+      "sourceUrl": "https://www.woodvilleeagles.org/documents/athletics/20909",
+      "sourceLabel": "Official school or district mascot evidence",
+      "verifiedAt": "2026-12-18"
+    },
+    "wortham": {
+      "slug": "wortham",
+      "mascot": "Bulldogs",
+      "sourceUrl": "https://www.worthamisd.org/page/bulldogs-athletics",
+      "sourceLabel": "Official school or district mascot evidence",
+      "verifiedAt": "2026-12-18"
+    },
+    "wylie": {
+      "slug": "wylie",
+      "mascot": "Pirates",
+      "sourceUrl": "https://www.wylieisd.net/our-community/bonds/bond-2019/floor-plan-maps",
+      "sourceLabel": "Wylie ISD",
+      "verifiedAt": "2026-09-20"
+    },
+    "wylie-east": {
+      "slug": "wylie-east",
+      "mascot": "Raiders",
+      "colors": "Blue and white",
+      "sourceUrl": "https://wehs.wylieisd.net/our-school/about-us/school-songs",
+      "sourceLabel": "Wylie East High School",
+      "verifiedAt": "2026-09-20"
+    },
+    "yoakum": {
+      "slug": "yoakum",
+      "mascot": "Bulldogs",
+      "sourceUrl": "https://highschool.yoakumisd.net/about-us/welcome",
+      "sourceLabel": "Official school or district mascot evidence",
+      "verifiedAt": "2026-12-18"
+    },
+    "yorktown": {
+      "slug": "yorktown",
+      "mascot": "Wildcats",
+      "sourceUrl": "https://yisd.org/en-US",
+      "sourceLabel": "Official school or district mascot evidence",
+      "verifiedAt": "2026-12-18"
+    },
+    "zapata": {
+      "slug": "zapata",
+      "mascot": "Hawks",
+      "sourceUrl": "https://zhs.zcisd.org/campus-profile",
+      "sourceLabel": "Official school or district mascot evidence",
+      "verifiedAt": "2026-12-18"
+    },
+    "zephyr": {
+      "slug": "zephyr",
+      "mascot": "Bulldogs",
+      "sourceUrl": "https://zephyrisd.net/athletics/",
+      "sourceLabel": "Official school or district mascot evidence",
+      "verifiedAt": "2026-12-18"
+    }
+  },
+  "eligible": [
+    "wolfforth-frenship",
+    "woodville",
+    "wylie",
+    "yoakum",
+    "zapata",
+    "zephyr"
+  ],
+  "staged": [
+    "wolfe-city",
+    "woodsboro",
+    "woodson",
+    "wortham",
+    "wylie-east",
+    "yorktown"
+  ],
+  "titles": {
+    "wolfe-city": "Wolfe City Wolves Football: Schedule & School Guide | Texas Defined",
+    "wolfforth-frenship": "Frenship Tigers Football: Schedule & School Guide | Texas Defined",
+    "woodsboro": "Woodsboro Eagles Football: Schedule & School Guide | Texas Defined",
+    "woodson": "Woodson Cowboys Football: Schedule & School Guide | Texas Defined",
+    "woodville": "Woodville Eagles Football: Schedule & School Guide | Texas Defined",
+    "wortham": "Wortham Bulldogs Football: Schedule & School Guide | Texas Defined",
+    "wylie": "Wylie Pirates Football: Schedule & School Guide | Texas Defined",
+    "wylie-east": "Wylie East Raiders Football: Schedule & School Guide | Texas Defined",
+    "yoakum": "Yoakum Bulldogs Football: Schedule & School Guide | Texas Defined",
+    "yorktown": "Yorktown Wildcats Football: Schedule & School Guide | Texas Defined",
+    "zapata": "Zapata Hawks Football: Schedule & School Guide | Texas Defined",
+    "zephyr": "Zephyr Bulldogs Football: Schedule & School Guide | Texas Defined"
+  },
+  "schedules": {
+    "wolfe-city": "https://www.wcisd.net/page/football/",
+    "wolfforth-frenship": "https://fhs.frenship.net/apps/pages/index.jsp?pREC_ID=2212895&type=d&uREC_ID=772256",
+    "woodsboro": "https://www.wisd.net/departments/athletics/eagle-athletics",
+    "woodson": "https://woodsonisd.net/athletics",
+    "woodville": "https://www.woodvilleeagles.org/page/sports-schedules",
+    "wortham": "https://www.worthamisd.org/page/bulldogs-athletics",
+    "wylie": "https://athletics.wylieisd.net/schools/whs/mens-football/whs-football-calendar",
+    "wylie-east": "https://athletics.wylieisd.net/schools/wehs/mens-football/wehs-football-calendar",
+    "yoakum": "https://www.yoakumisd.net/athletics/athletics-calendar",
+    "yorktown": "https://yisd.org/en-US/athletics-af1ffc62",
+    "zapata": "https://www.zcisd.org/athletics",
+    "zephyr": "https://zephyrisd.net/schedules/"
+  },
+  "sourceCommit": "33675296a2a2efff4d0149f56621102dc5ab9659",
+  "workerVersion": "f3c901fc-fdd5-45c9-abad-8507f55ec182",
+  "deployRun": 51744205135,
+  "deployAttempt": 1,
+  "ledgerId": 8838844457,
+  "evidenceRun": 51746666841,
+  "evidenceAttempt": 1,
+  "chromeJobId": 159969832550,
+  "artifactId": 17834010025,
+  "bytes": 34002317,
+  "sha256": "7675e7c107a39817c2a0cbbcbfca28ba8d4cd26556dbd72a5c64f85f46ac8584",
+  "sourceBlobs": {
+    "docs/football-authority/REGISTRY.json": "890ec6f854d2b2cdca2e81fced7340915b36b61b",
+    "docs/football-authority/official-source-watch.json": "237074310b587d94aa7e63540179c3c8c519161d",
+    ".github/workflows/check-football-authority-official-sources.yml": "a4139be1ba9c7379ee55712f11e96116d7a0fe72",
+    ".github/workflows/verify-football-b053-production.yml": "e480e92d179d253fa5bc402b3f313fd7f02e83e2",
+    "scripts/ci/verify-football-b053-production.mjs": "3c874bf435badd70087cb5a7938492dec4252ba1",
+    "src/data/high-school-football/google-index-eligibility.generated.json": "32f88377aecb637eda76323869aab5f061bce5e0",
+    "src/data/high-school-football/football-manually-verified-finals-2026.snapshot.json": "0afceb186bf2106f4cbf0977c159697c70021732",
+    "src/data/high-school-football/batch053-county-edges.ts": "b2bf2e275c5fa147130e1fcf424d5daeab186e66",
+    "src/data/high-school-football/program-editorial-b053.ts": "fd06465126bd3e1241c32b6e0f6e2d67f8da30bb",
+    "src/data/high-school-football/batch053-authority-first-five.ts": "f198b6e412179c8f9530ef1c7940204d0c03b6e6",
+    "src/data/high-school-football/batch053-authority-second-five.ts": "62d2c3dfde72fae41fe951dc4f15d29438dc8026",
+    "src/data/high-school-football/batch053-authority-final-two.ts": "c4c3e34bb242b6b782c8f8b307d91f5ba39300b9",
+    "src/data/high-school-football/school-identities.ts": "093113bc9be8fdae22cbc57128d78f2d3a0496eb",
+    "src/data/high-school-football/football-program-profile.server.ts": "797576da747ff9733a53ff1e18273244e0176fbb",
+    "src/routes/$kind.$slug.lazy.tsx": "44cf13dc980803a8f85f28206afef12e05d5dd32",
+    "src/routes/texas-high-school-football-teams_.$slug.lazy.tsx": "38d94a9eb0f4434413aa4c057565b79361172b7c"
+  }
+}

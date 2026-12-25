@@ -1,3 +1,4 @@
+import {batch048PreAssignmentView} from './football-b048-intake.mjs';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 export const B047_BASE_BLOB='3918d1a47f3fec9356dfe2dce4a45a412d6030f0';
@@ -19,6 +20,7 @@ export function graduateBatch047(reg){
  return {...reg,counts:{...reg.counts,VERIFIED:1149,NOT_REVIEWED:143},batch:COMPLETE,schoolRecords:reg.schoolRecords.map(row=>row.batch===47&&ids.has(row.id)?{...row,...CLAIMS}:row),completedBatches:[...reg.completedBatches,COMPLETE]};
 }
 export function batch047PendingView(reg){
+ const successor=batch048PreAssignmentView(reg);if(successor!==reg)reg=successor;
  if(!same(reg?.batch,COMPLETE)||!same(reg?.completedBatches?.at(-1),COMPLETE))return reg;
  try{const pending={...reg,counts:{...reg.counts,VERIFIED:1124,NOT_REVIEWED:168},batch:B047_ASSIGNMENT,schoolRecords:reg.schoolRecords.map(row=>{if(row.batch!==47||!ids.has(row.id))return row;const restored={...row};for(const k of Object.keys(CLAIMS))if(k!=='status')delete restored[k];restored.status='NOT_REVIEWED';return restored;}),completedBatches:reg.completedBatches.slice(0,-1)};
  return blob(pending)==='9fdf802b93c5cad1e723358ba805c1ea3ede9380'&&same(graduateBatch047(pending),reg)?pending:reg;}catch{return reg;}
