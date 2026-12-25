@@ -96,7 +96,7 @@ jobs:
           [[ -n "$changed" ]] || { echo '::error::Empty generated snapshot'; exit 1; }
           while IFS= read -r file; do
             case "$file" in
-              src/data/property/county-property-enrichment.generated.ts|src/data/property/county-property-supplement.server.ts) ;;
+              src/data/property/county-property-enrichment.generated.ts|src/data/property/county-property-supplement.server.ts|src/data/property/county-appraisal-directory.generated.json) ;;
               *) echo "::error::Unapproved county refresh file $file"; exit 1 ;;
             esac
           done <<< "$changed"
@@ -179,7 +179,12 @@ jobs:
             Object.keys(previous).length+' next='+Object.keys(next).length+
             ' unchanged='+retained+' updated='+updated);
           NODE
-          node --test scripts/data/county-property-snapshot-codec.test.mjs
+          node --test scripts/data/county-property-snapshot-codec.test.mjs scripts/data/county-appraisal-directory.test.mjs
+          if ! git diff --quiet origin/main HEAD -- src/data/property/county-appraisal-directory.generated.json; then
+            node scripts/data/verify-county-appraisal-directory.mjs --live
+          else
+            node scripts/data/verify-county-appraisal-directory.mjs
+          fi
           node scripts/data/validate-county-property-enrichment.mjs
           }
           # Bound all GitHub validation attempts. If main keeps changing shared
@@ -215,7 +220,7 @@ jobs:
               case "$file" in
                 # Source data and source-run authority cannot change beneath a
                 # bot refresh, even with another validation pass.
-                src/data/property/*|scripts/data/county-*|scripts/data/sync-county-property-data.mjs|.github/workflows/finish-county-property-refresh.yml|.github/workflows/sync-county-property-data.yml)
+                src/data/property/*|scripts/data/county-*|scripts/data/verify-county-appraisal-directory.mjs|scripts/data/sync-county-property-data.mjs|.github/workflows/finish-county-property-refresh.yml|.github/workflows/sync-county-property-data.yml)
                   echo "::error::Main changed trusted county source/data after checks: $file"; exit 1
                   ;;
                 # These isolated B009/B010 football helpers are not invoked
@@ -225,7 +230,7 @@ jobs:
                   ;;
                 # Shared CI/lockfiles or county page contracts require a new
                 # exact-head gate on a freshly rebased data-only branch.
-                src/routes/property-tax*|src/components/property/*|src/components/content/*Property*|src/data/local-government-profile.ts|src/data/texas-data-center*|scripts/data/validate-county-property-enrichment.mjs|scripts/ci/*|.github/workflows/validate.yml|.github/workflows/merge-gate.yml|package.json|package-lock.json|pnpm-lock.yaml)
+                src/routes/learn.appraisal-districts.tsx|src/routes/property-tax*|src/components/property/*|src/components/content/*Property*|src/data/local-government-profile.ts|src/data/texas-data-center*|scripts/data/validate-county-property-enrichment.mjs|scripts/ci/*|.github/workflows/validate.yml|.github/workflows/merge-gate.yml|package.json|package-lock.json|pnpm-lock.yaml)
                   needs_revalidation=true
                   ;;
               esac

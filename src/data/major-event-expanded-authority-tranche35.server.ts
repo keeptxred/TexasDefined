@@ -74,7 +74,7 @@ const records: MajorEventAuthorityRecord[] = [
     sourceCheckedAt: "2026-11-24",
     whyItMatters: "The Ford Holiday River Parade is San Antonio's signature start to the Christmas season, combining illuminated river floats, live entertainment and the River Walk lighting ceremony in one of Texas's most recognizable visitor districts.",
     quickFacts: [
-      { label: "Confirmed date", value: "Friday, November 27, 2026" },
+      { label: "Parade date", value: "Friday, November 27, 2026 (completed)" },
       { label: "Parade begins", value: "6 p.m. near Tobin Center" },
       { label: "Broadcast begins", value: "7:05 p.m. from Arneson River Theatre" },
       { label: "Free viewing", value: "East River Walk between Pecan Street and Richmond Avenue, first come" },
@@ -83,12 +83,12 @@ const records: MajorEventAuthorityRecord[] = [
       { label: "2026 theme", value: "Holiday Wishes Come True; Witte Museum is Grand Marshal" },
     ],
     planningSections: [
-      { title: "Use the correct parade timing and starting point", body: "The 45th Ford Holiday River Parade and River Walk lighting ceremony is scheduled November 27, 2026, beginning at 6 p.m. by the Tobin Center; its televised segment begins at 7:05 p.m. at the Arneson River Theatre. Those times describe different parts of the river route, not the arrival time at every viewing section." },
+      { title: "How to read the 2026 schedule", body: "The organizer has thanked visitors for the 2026 parade and looks forward to seeing them in 2027. The 45th parade and lighting ceremony took place on November 27, 2026, beginning at 6 p.m. by the Tobin Center; its televised segment was scheduled to begin at 7:05 p.m. at the Arneson River Theatre. Those times describe different parts of the river route, not the arrival time at every viewing section." },
       { title: "Decide between paid seats and limited free viewing", body: "Organizers sell reserved seats through official River Walk ticketing. A separate first-come free area lies on the east side of the River Walk between Pecan Street and Richmond Avenue; bring your own chair and arrive earlier. The organizer does not offer refunds or exchanges on reserved seats." },
       { title: "Know family ticketing and item restrictions", body: "Children ages two and up require tickets for ticketed viewing areas. The organizer prohibits strollers, ice chests and carriers on the River Walk for this event, so families need to plan light and verify how babies, seating and bags are accommodated at their chosen section." },
       { title: "Choose an accessible viewing section in advance", body: "The official 2026 page identifies designated ADA sections including the Tobin Center, Hotel Valencia, Main Plaza, Arneson River Theatre and others. Purchase the applicable accessible section or contact the organizer in advance; not every block of the narrow River Walk has equivalent access." },
       { title: "Book a dinner package only if it includes a view", body: "Some riverside restaurants sell dinner-and-parade packages, but an ordinary restaurant reservation does not necessarily include reserved parade viewing. Verify which seat, timing, menu, tax and cancellation terms are included in the exact restaurant package." },
-      { title: "Allow for the holiday crowd and closures", body: "The city’s current downtown-events notice lists no street closures for this parade; however, River Walk access and reserved seating are restricted. The current operator page also displays a route image labeled 2025, so do not assume that older graphic is the final 2026 seating layout. Confirm your 2026 section with the ticket provider and plan an exit meeting point outside the River Walk crowd." },
+      { title: "Allow for the holiday crowd and closures", body: "The 2026 city notice listed no street closures for the parade, and the operator’s route image was labeled 2025. For 2027, check the city’s street closure notices and confirm your section against the parade map for that year. Plan an exit meeting point outside the River Walk crowd." },
     ],
     relatedLinks: [
       { href: "/browse/counties#county-bexar", label: "Explore Bexar County", description: "Build more San Antonio and Bexar County stops around the parade." },

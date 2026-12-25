@@ -64,7 +64,7 @@ test('Private Cornerstone uses current Batch011 loader in non-UIL branch',()=>{
      if(b048){
       const later048=read('src/data/high-school-football/program-editorial-b048.ts');
       assert.ok(runtime.includes('const b048Private = getBatch048OfficialPrivateAlignment(legacy.featured.slug);'),'Only exact featured slug may request B048 alignment');
-      assert.ok(runtime.includes('const currentPrivateAlignment = b048Private ?? b046Private ?? getBatch044OfficialTappsAlignment(legacy.featured.slug) ?? legacy.privateAlignment;'),'Preserve exact B048 → B046 → B044 → legacy order');
+      assert.ok(runtime.includes('const currentPrivateAlignment = '+(runtime.includes('getBatch049ProgramPrivateAlignment(')?'b049Private ?? ':'')+'b048Private ?? b046Private ?? getBatch044OfficialTappsAlignment(legacy.featured.slug) ?? legacy.privateAlignment;'),'Preserve exact B048 → B046 → B044 → legacy order');
       assert.ok(later048.includes("if(slug!=='st-joseph-victoria')return undefined;"),'Exact B048 private scope excludes Cornerstone and every other private school');
       assert.ok(later048.includes("officialRowLabel:'St. Joseph High School-Victoria'"),'Preserve exact official Victoria identity');
      }else {

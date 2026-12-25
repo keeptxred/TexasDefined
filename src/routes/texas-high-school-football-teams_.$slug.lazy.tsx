@@ -1,4 +1,6 @@
 import { getB039HeldFootballStatus, getB039ListedActivityNote } from '@/data/high-school-football/b039-held-football-status';
+import { getB050ProgramStatus } from '@/data/high-school-football/batch050-program-status';
+import { getB052ProgramStatus } from '@/data/high-school-football/batch052-program-status';
 import { BATCH035_COUNTY_EDGES } from '@/data/high-school-football/batch035-county-edges';
 import { BATCH036_COUNTY_EDGES } from '@/data/high-school-football/batch036-county-edges';
 import { BATCH037_COUNTY_EDGES } from '@/data/high-school-football/batch037-county-edges';
@@ -9,7 +11,12 @@ import { BATCH042_COUNTY_EDGES } from '@/data/high-school-football/batch042-coun
 import { BATCH043_COUNTY_EDGES } from '@/data/high-school-football/batch043-county-edges';
 import { BATCH046_COUNTY_EDGES } from '@/data/high-school-football/batch046-county-edges';
 import { BATCH047_COUNTY_EDGES } from '@/data/high-school-football/batch047-county-edges';
+import { BATCH053_COUNTY_EDGES } from '@/data/high-school-football/batch053-county-edges';
+import { BATCH051_COUNTY_EDGES } from '@/data/high-school-football/batch051-county-edges';
 import { BATCH048_COUNTY_EDGES } from '@/data/high-school-football/batch048-county-edges';
+import { BATCH049_ACCEPTED_COUNTY_EDGES } from '@/data/high-school-football/batch049-program-scope';
+import { BATCH050_COUNTY_EDGES } from '@/data/high-school-football/batch050-county-edges';
+import { BATCH052_COUNTY_EDGES } from '@/data/high-school-football/batch052-county-edges';
 import { BATCH045_COUNTY_EDGES } from '@/data/high-school-football/batch045-county-edges';
 import { BATCH044_COUNTY_EDGES } from '@/data/high-school-football/batch044-county-edges';
 import { BATCH039_COUNTY_EDGES } from '@/data/high-school-football/batch039-county-edges';
@@ -222,18 +229,18 @@ export const Route = createLazyFileRoute('/texas-high-school-football-teams/$slu
 
 function Page() {
   const { slug } = Route.useLoaderData();
-  const status = getB039HeldFootballStatus(slug);
+  const status = getB039HeldFootballStatus(slug) ?? getB050ProgramStatus(slug) ?? getB052ProgramStatus(slug);
   if (status) return <B039HeldStatus status={status} />;
   return slug === MESQUITE_PTAA_FOOTBALL_SLUG ? <MesquitePtaaStatus /> : <StandardFootballPage />;
 }
 
-function B039HeldStatus({ status }: { status: NonNullable<ReturnType<typeof getB039HeldFootballStatus>> }) {
+function B039HeldStatus({ status }: { status: NonNullable<ReturnType<typeof getB039HeldFootballStatus> | ReturnType<typeof getB050ProgramStatus> | ReturnType<typeof getB052ProgramStatus>> }) {
   return (
     <article className="mx-auto max-w-3xl px-4 py-12">
       <p className="eyebrow">2026 varsity football status</p>
       <h1 className="mt-2 text-4xl font-bold">{status.heading}</h1>
       <p className="mt-4 leading-7">{status.description}</p>
-      <p className="mt-4 text-sm text-muted-foreground">Sources checked: {status.heading === 'San Perlita football' ? 'December 21, 2026 UTC' : status.heading === 'San Antonio Legacy football' ? 'December 17, 2026' : status.heading === 'Priddy football' ? 'December 21, 2026 UTC' : status.heading === 'Pathway Academy football' ? 'December 20–21, 2026 UTC' : 'December 20, 2026'}</p>
+      <p className="mt-4 text-sm text-muted-foreground">Sources checked: {status.heading === 'Wilson football' ? 'December 24, 2026 UTC' : status.heading === 'Uplift Hampton Prep football' || status.heading === 'Utopia football' ? 'December 24, 2026 UTC' : status.heading === 'San Perlita football' ? 'December 21, 2026 UTC' : status.heading === 'San Antonio Legacy football' ? 'December 17, 2026' : status.heading === 'Priddy football' ? 'December 21, 2026 UTC' : status.heading === 'Pathway Academy football' ? 'December 20–21, 2026 UTC' : 'December 20, 2026'}</p>
       <h2 className="mt-8 text-xl font-bold">Which school is this?</h2>
       <p className="mt-2 leading-7">{status.identity}</p>
       {status.sections.map(([heading, paragraph]) => (
@@ -360,7 +367,7 @@ function StandardFootballPage() {
     ...Object.fromEntries(BATCH026_FOURTH_FIVE_COUNTY_EDGES.map(({ slug, county }) => [slug, county])),
     ...Object.fromEntries(BATCH026_THIRD_FIVE_COUNTY_EDGES.map(({ slug, county }) => [slug, county])),
     ...Object.fromEntries(BATCH026_SECOND_FIVE_COUNTY_EDGES.map(({ slug, county }) => [slug, county])),
-    ...Object.fromEntries(BATCH027_FIFTH_FIVE_COUNTY_EDGES.map(({ slug, county }) => [slug, county])), ...Object.fromEntries(BATCH027_FOURTH_FIVE_COUNTY_EDGES.map(({ slug, county }) => [slug, county])), ...Object.fromEntries(BATCH027_THIRD_FIVE_COUNTY_EDGES.map(({ slug, county }) => [slug, county])), ...Object.fromEntries(BATCH027_SECOND_FIVE_COUNTY_EDGES.map(({ slug, county }) => [slug, county])), ...Object.fromEntries(BATCH028_FIRST_FIVE_COUNTY_EDGES.map(({ slug, county }) => [slug, county])), ...Object.fromEntries(BATCH028_SECOND_FIVE_COUNTY_EDGES.map(({ slug, county }) => [slug, county])), ...Object.fromEntries(BATCH028_THIRD_FIVE_COUNTY_EDGES.map(({ slug, county }) => [slug, county])), ...Object.fromEntries(BATCH028_FOURTH_FIVE_COUNTY_EDGES.map(({ slug, county }) => [slug, county])), ...Object.fromEntries(BATCH028_FIFTH_FIVE_COUNTY_EDGES.map(({ slug, county }) => [slug, county])), ...Object.fromEntries(BATCH029_FIRST_FIVE_COUNTY_EDGES.map(({ slug, county }) => [slug, county])), ...Object.fromEntries(BATCH029_SECOND_FIVE_COUNTY_EDGES.map(({ slug, county }) => [slug, county])), ...Object.fromEntries(BATCH029_THIRD_FIVE_COUNTY_EDGES.map(({ slug, county }) => [slug, county])), ...Object.fromEntries(BATCH029_FOURTH_FIVE_COUNTY_EDGES.map(({ slug, county }) => [slug, county])), ...Object.fromEntries(BATCH029_FIFTH_FIVE_COUNTY_EDGES.map(({ slug, county }) => [slug, county])), ...Object.fromEntries(BATCH033_FIFTH_FIVE_COUNTY_EDGES.map(({ slug, county }) => [slug, county])), ...Object.fromEntries(BATCH033_FOURTH_FIVE_COUNTY_EDGES.map(({ slug, county }) => [slug, county])), ...Object.fromEntries(BATCH033_THIRD_FIVE_COUNTY_EDGES.map(({ slug, county }) => [slug, county])), ...Object.fromEntries(BATCH033_SECOND_FIVE_COUNTY_EDGES.map(({ slug, county }) => [slug, county])), ...Object.fromEntries(BATCH033_FIRST_FIVE_COUNTY_EDGES.map(({ slug, county }) => [slug, county])), ...Object.fromEntries(BATCH035_COUNTY_EDGES.map(({ slug, county }) => [slug, county])), ...Object.fromEntries(BATCH036_COUNTY_EDGES.map(({ slug, county }) => [slug, county])), ...Object.fromEntries(BATCH037_COUNTY_EDGES.map(({ slug, county }) => [slug, county])), ...Object.fromEntries(BATCH038_COUNTY_EDGES.map(({ slug, county }) => [slug, county])), ...Object.fromEntries(BATCH040_COUNTY_EDGES.map(({ slug, county }) => [slug, county])), ...Object.fromEntries(BATCH041_COUNTY_EDGES.map(({ slug, county }) => [slug, county])), ...Object.fromEntries(BATCH042_COUNTY_EDGES.map(({ slug, county }) => [slug, county])), ...Object.fromEntries(BATCH043_COUNTY_EDGES.map(({ slug, county }) => [slug, county])), ...Object.fromEntries(BATCH045_COUNTY_EDGES.map(({ slug, county }) => [slug, county])), ...Object.fromEntries(BATCH046_COUNTY_EDGES.map(({ slug, county }) => [slug, county])), ...Object.fromEntries(BATCH047_COUNTY_EDGES.map(({ slug, county }) => [slug, county])), ...Object.fromEntries(BATCH048_COUNTY_EDGES.map(({ slug, county }) => [slug, county])), ...Object.fromEntries(BATCH044_COUNTY_EDGES.map(({ slug, county }) => [slug, county])), ...Object.fromEntries(BATCH039_COUNTY_EDGES.map(({ slug, county }) => [slug, county])), ...Object.fromEntries(BATCH034_COUNTY_EDGES.map(({ slug, county }) => [slug, county])), ...Object.fromEntries(BATCH032_PREPARED_COUNTY_EDGES.map(({ slug, county }) => [slug, county])), ...Object.fromEntries(BATCH031_COUNTY_EDGES.map(({ slug, county }) => [slug, county])), ...Object.fromEntries(BATCH030_COUNTY_EDGES.map(({ slug, county }) => [slug, county])), ...Object.fromEntries(BATCH027_FIRST_FIVE_COUNTY_EDGES.map(({ slug, county }) => [slug, county])),
+    ...Object.fromEntries(BATCH027_FIFTH_FIVE_COUNTY_EDGES.map(({ slug, county }) => [slug, county])), ...Object.fromEntries(BATCH027_FOURTH_FIVE_COUNTY_EDGES.map(({ slug, county }) => [slug, county])), ...Object.fromEntries(BATCH027_THIRD_FIVE_COUNTY_EDGES.map(({ slug, county }) => [slug, county])), ...Object.fromEntries(BATCH027_SECOND_FIVE_COUNTY_EDGES.map(({ slug, county }) => [slug, county])), ...Object.fromEntries(BATCH028_FIRST_FIVE_COUNTY_EDGES.map(({ slug, county }) => [slug, county])), ...Object.fromEntries(BATCH028_SECOND_FIVE_COUNTY_EDGES.map(({ slug, county }) => [slug, county])), ...Object.fromEntries(BATCH028_THIRD_FIVE_COUNTY_EDGES.map(({ slug, county }) => [slug, county])), ...Object.fromEntries(BATCH028_FOURTH_FIVE_COUNTY_EDGES.map(({ slug, county }) => [slug, county])), ...Object.fromEntries(BATCH028_FIFTH_FIVE_COUNTY_EDGES.map(({ slug, county }) => [slug, county])), ...Object.fromEntries(BATCH029_FIRST_FIVE_COUNTY_EDGES.map(({ slug, county }) => [slug, county])), ...Object.fromEntries(BATCH029_SECOND_FIVE_COUNTY_EDGES.map(({ slug, county }) => [slug, county])), ...Object.fromEntries(BATCH029_THIRD_FIVE_COUNTY_EDGES.map(({ slug, county }) => [slug, county])), ...Object.fromEntries(BATCH029_FOURTH_FIVE_COUNTY_EDGES.map(({ slug, county }) => [slug, county])), ...Object.fromEntries(BATCH029_FIFTH_FIVE_COUNTY_EDGES.map(({ slug, county }) => [slug, county])), ...Object.fromEntries(BATCH033_FIFTH_FIVE_COUNTY_EDGES.map(({ slug, county }) => [slug, county])), ...Object.fromEntries(BATCH033_FOURTH_FIVE_COUNTY_EDGES.map(({ slug, county }) => [slug, county])), ...Object.fromEntries(BATCH033_THIRD_FIVE_COUNTY_EDGES.map(({ slug, county }) => [slug, county])), ...Object.fromEntries(BATCH033_SECOND_FIVE_COUNTY_EDGES.map(({ slug, county }) => [slug, county])), ...Object.fromEntries(BATCH033_FIRST_FIVE_COUNTY_EDGES.map(({ slug, county }) => [slug, county])), ...Object.fromEntries(BATCH035_COUNTY_EDGES.map(({ slug, county }) => [slug, county])), ...Object.fromEntries(BATCH036_COUNTY_EDGES.map(({ slug, county }) => [slug, county])), ...Object.fromEntries(BATCH037_COUNTY_EDGES.map(({ slug, county }) => [slug, county])), ...Object.fromEntries(BATCH038_COUNTY_EDGES.map(({ slug, county }) => [slug, county])), ...Object.fromEntries(BATCH040_COUNTY_EDGES.map(({ slug, county }) => [slug, county])), ...Object.fromEntries(BATCH041_COUNTY_EDGES.map(({ slug, county }) => [slug, county])), ...Object.fromEntries(BATCH042_COUNTY_EDGES.map(({ slug, county }) => [slug, county])), ...Object.fromEntries(BATCH043_COUNTY_EDGES.map(({ slug, county }) => [slug, county])), ...Object.fromEntries(BATCH049_ACCEPTED_COUNTY_EDGES.map(({ slug, county }) => [slug, county])), ...Object.fromEntries(BATCH050_COUNTY_EDGES.map(({ slug, county }) => [slug, county])), ...Object.fromEntries(BATCH052_COUNTY_EDGES.map(({ slug, county }) => [slug, county])), ...Object.fromEntries(BATCH045_COUNTY_EDGES.map(({ slug, county }) => [slug, county])), ...Object.fromEntries(BATCH046_COUNTY_EDGES.map(({ slug, county }) => [slug, county])), ...Object.fromEntries(BATCH047_COUNTY_EDGES.map(({ slug, county }) => [slug, county])), ...Object.fromEntries(BATCH053_COUNTY_EDGES.map(({ slug, county }) => [slug, county])), ...Object.fromEntries(BATCH051_COUNTY_EDGES.map(({ slug, county }) => [slug, county])), ...Object.fromEntries(BATCH048_COUNTY_EDGES.map(({ slug, county }) => [slug, county])), ...Object.fromEntries(BATCH044_COUNTY_EDGES.map(({ slug, county }) => [slug, county])), ...Object.fromEntries(BATCH039_COUNTY_EDGES.map(({ slug, county }) => [slug, county])), ...Object.fromEntries(BATCH034_COUNTY_EDGES.map(({ slug, county }) => [slug, county])), ...Object.fromEntries(BATCH032_PREPARED_COUNTY_EDGES.map(({ slug, county }) => [slug, county])), ...Object.fromEntries(BATCH031_COUNTY_EDGES.map(({ slug, county }) => [slug, county])), ...Object.fromEntries(BATCH030_COUNTY_EDGES.map(({ slug, county }) => [slug, county])), ...Object.fromEntries(BATCH027_FIRST_FIVE_COUNTY_EDGES.map(({ slug, county }) => [slug, county])),
     ...Object.fromEntries(BATCH026_FIRST_FIVE_COUNTY_EDGES.map(({ slug, county }) => [slug, county])),
     ...Object.fromEntries(BATCH025_FIRST_FIVE_COUNTY_EDGES.map(({ slug, county }) => [slug, county])),
     ...Object.fromEntries(BATCH024_FIRST_FIVE_COUNTY_EDGES.map(({ slug, county }) => [slug, county])),
@@ -951,9 +958,9 @@ function StandardFootballPage() {
             {editorial.season.latestResultSourceUrl && <a href={editorial.season.latestResultSourceUrl} target="_blank" rel="noreferrer noopener" className="mt-3 inline-block text-sm font-semibold text-primary underline underline-offset-4">Verify latest recorded final ↗</a>}
           </> : <p className="max-w-4xl text-sm leading-7 text-muted-foreground">{slug === 'frisco-lone-star'
             ? 'Frisco ISD publishes the official 2026 district-wide varsity football schedule linked below. Confirm your game, kickoff and shared venue with the school. Automated scores, win–loss records and standings are intentionally deferred and are not inferred here.'
-            : 'TexasDefined does not publish an unverified team-specific schedule. Use UIL’s Texas Scoreboard and the school’s official athletics source for current dates and results; the UIL feed is submission-based, and it is not an official district-standings table.'}</p>}
+            : slug === 'texas-wind-waco' ? 'Use the linked official TAIAO playoff bracket and Texas Wind athletics schedule for current dates and results. The two documented playoff finals are not a complete season record.' : 'TexasDefined does not publish an unverified team-specific schedule. Use UIL’s Texas Scoreboard and the school’s official athletics source for current dates and results; the UIL feed is submission-based, and it is not an official district-standings table.'}</p>}
           <div className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm font-semibold">
-            {program ? <a href="https://www.uiltexas.org/maxpreps/" target="_blank" rel="noreferrer noopener" className="text-primary underline underline-offset-4">UIL Texas Scoreboard gateway ↗</a> : associationSourceUrl ? <a href={associationSourceUrl} target="_blank" rel="noreferrer noopener" className="text-primary underline underline-offset-4">Official private-school association football source ↗</a> : null}
+            {program ? <a href="https://www.uiltexas.org/maxpreps/" target="_blank" rel="noreferrer noopener" className="text-primary underline underline-offset-4">UIL Texas Scoreboard gateway ↗</a> : associationSourceUrl ? <a href={associationSourceUrl} target="_blank" rel="noreferrer noopener" className="text-primary underline underline-offset-4">{slug === 'texas-wind-waco' ? 'Official TAIAO football source ↗' : 'Official private-school association football source ↗'}</a> : null}
             {editorial?.schedule && <a href={editorial.schedule.sourceUrl} target="_blank" rel="noreferrer noopener" className="text-primary underline underline-offset-4">{editorial.schedule.label} ↗</a>}
             {program?.schoolWebsite && <a href={program.schoolWebsite} target="_blank" rel="noreferrer noopener" className="text-primary underline underline-offset-4">Official school athletics / website ↗</a>}
             <a href="/article/texas-high-school-football-scores-schedules" className="text-primary underline underline-offset-4">How to verify scores, schedules & standings →</a>
@@ -1097,7 +1104,7 @@ function StandardFootballPage() {
 
       <section className="grid gap-8 border-b border-border py-10 lg:grid-cols-[15rem_1fr]">
         <div>
-          <p className="eyebrow text-primary">School snapshot</p>
+          <p className="eyebrow text-primary">{slug === 'texas-wind-waco' ? 'Program snapshot' : 'School snapshot'}</p>
           <h2 className="mt-2 font-display text-3xl">Where this program fits</h2>
         </div>
         <div>
@@ -1151,7 +1158,7 @@ function StandardFootballPage() {
               <Snapshot label="Source type" value={privateAlignment.sourceKind === 'official-association' ? 'Official association' : 'Current secondary source'} />
             </dl>
             <p className="mt-4 max-w-3xl text-sm leading-7 text-muted-foreground">
-              Private-school football uses its association’s own alignment system. TAPPS divisions, SPC classes and TAIAO divisions are not equivalent to UIL 1A–6A classifications.
+              {slug === 'texas-wind-waco' ? 'Texas Wind is a homeschool athletics program, not a conventional school campus. TAIAO Division I North is an association region, not a UIL district.' : 'Private-school football uses its association’s own alignment system. TAPPS divisions, SPC classes and TAIAO divisions are not equivalent to UIL 1A–6A classifications.'}
             </p>
             {batch044PrivateBexar && associationSourceUrl && <a href={associationSourceUrl} target="_blank" rel="noreferrer noopener" className="mt-3 block text-sm font-semibold text-primary underline underline-offset-4">School’s TAPPS membership source ↗</a>}
             <p className="mt-2 text-xs leading-6 text-muted-foreground">Alignment checked {privateAlignment.verifiedAt}. {privateAlignment.sourceKind === 'official-association' ? 'This placement comes from the governing association.' : 'This placement is current but uses a secondary football source because the association’s embedded alignment is not directly machine-readable here.'}</p>
@@ -1166,7 +1173,7 @@ function StandardFootballPage() {
             </div>
           </>}
           <div className="mt-5 flex flex-wrap gap-x-6 gap-y-3 text-sm font-semibold">
-            {countyPath && <a href={countyPath} className="text-primary">Open {batch044PrivateBexar ? 'Bexar County' : schoolName === 'Katy' ? 'Fort Bend County' : schoolName === 'Abbott' ? 'Hill County' : program?.countyName} guide →</a>}
+            {countyPath && <a href={countyPath} className="text-primary">Open {batch044PrivateBexar ? 'Bexar County' : (!program && slug === 'tmi-episcopal' && researchedCountyLink === 'bexar') ? 'Bexar County' : schoolName === 'Katy' ? 'Fort Bend County' : schoolName === 'Abbott' ? 'Hill County' : slug === 'texas-wind-waco' ? 'McLennan County (home football venue)' : program?.countyName} guide →</a>}
             {cityGuide && <a href={'/city/' + cityGuide.slug} className="text-primary">Explore {cityGuide.name} city guide →</a>}
             {program && <a href="/find-my-school-district" className="text-primary">Verify a school district by address →</a>}
             {program?.sourceUrl && <a href={program.sourceUrl} target="_blank" rel="noreferrer noopener" className="text-primary">Official UIL alignment ↗</a>}
@@ -1279,12 +1286,12 @@ function StandardFootballPage() {
       {identity && <section className="grid gap-8 border-b border-border py-10 lg:grid-cols-[15rem_1fr]">
         <div>
           <p className="eyebrow text-primary">Mascot & identity</p>
-          <h2 className="mt-2 font-display text-3xl">School identity</h2>
+          <h2 className="mt-2 font-display text-3xl">{slug === 'texas-wind-waco' ? 'Program identity' : 'School identity'}</h2>
         </div>
         <div>
           <dl className="grid gap-px border border-border bg-border sm:grid-cols-2">
             <Snapshot label="Mascot" value={identity.mascot} />
-            <Snapshot label="School colors" value={identity.colors || 'Not listed by the verified source'} />
+            <Snapshot label={slug === 'texas-wind-waco' ? 'Program colors' : 'School colors'} value={identity.colors || 'Not listed by the verified source'} />
           </dl>
           <p className="mt-4 text-xs leading-6 text-muted-foreground">Mascot evidence last reviewed <time dateTime={identity.verifiedAt}>{formatFootballDate(identity.verifiedAt)}</time>. Mascot and colors appear only when TexasDefined has a named source it can cite; color evidence may have a separate source and review date.</p>
           <div className="mt-3 flex flex-wrap gap-x-6 gap-y-2 text-sm font-semibold">
@@ -1361,7 +1368,7 @@ function StandardFootballPage() {
             {program?.sourceUrl && <a href={program.sourceUrl} target="_blank" rel="noreferrer noopener" className="text-primary underline underline-offset-4">UIL alignment source ↗</a>}
             {program?.teaSchoolProfileUrl && <a href={program.teaSchoolProfileUrl} target="_blank" rel="noreferrer noopener" className="text-primary underline underline-offset-4">TEA school profile ↗</a>}
             {program?.teaDistrictProfileUrl && <a href={program.teaDistrictProfileUrl} target="_blank" rel="noreferrer noopener" className="text-primary underline underline-offset-4">TEA district profile ↗</a>}
-            {identity && <a href={identity.sourceUrl} target="_blank" rel="noreferrer noopener" className="text-primary underline underline-offset-4">School mascot / identity source ↗</a>}
+            {identity && <a href={identity.sourceUrl} target="_blank" rel="noreferrer noopener" className="text-primary underline underline-offset-4">{slug === 'texas-wind-waco' ? 'Program mascot / identity source ↗' : 'School mascot / identity source ↗'}</a>}
             {identity?.colors && colorsSourceUrl && colorsSourceUrl !== identity.sourceUrl && <a href={colorsSourceUrl} target="_blank" rel="noreferrer noopener" className="text-primary underline underline-offset-4">School color source ↗</a>}
             {privateAlignment && <a href={privateAlignment.sourceUrl} target="_blank" rel="noreferrer noopener" className="text-primary underline underline-offset-4">Association alignment source ↗</a>}
             {editorial?.coach && <a href={editorial.coach.sourceUrl} target="_blank" rel="noreferrer noopener" className="text-primary underline underline-offset-4">Coach source ↗</a>}
