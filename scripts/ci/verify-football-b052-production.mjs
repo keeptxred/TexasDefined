@@ -9,6 +9,7 @@ import { BATCH052_RUNTIME, BATCH052_COUNTY_EDGES } from '../../src/data/high-sch
 
 import { getVerifiedFootballSchoolIdentity } from '../../src/data/high-school-football/school-identities.ts';
 import { B052_ASSIGNMENT, batch052LiveEvidenceScope } from './football-b052-intake.mjs';
+import {assertBatch052ReportScope} from './football-b052-report-scope.mjs';
 import { createHash } from 'node:crypto';
 import {readFileSync,mkdirSync,writeFileSync} from 'node:fs';
 import {createRequire} from 'node:module';
@@ -25,7 +26,7 @@ const evidenceAttempt=process.env.GITHUB_RUN_ATTEMPT||'';
 const assertBatch052Worker=(actual,expected)=>assert.equal(actual,expected,'exact worker');
 const B052_IDENTITIES={"west-sabine":{"slug":"west-sabine","mascot":"Tigers","sourceUrl":"https://www.westsabineisd.net/page/west-sabine-high-school","sourceLabel":"Official school or district mascot evidence","verifiedAt":"2026-12-18"},"westbrook":{"slug":"westbrook","mascot":"Wildcats","sourceUrl":"https://www.westbrookisd.com/","sourceLabel":"Official school or district mascot evidence","verifiedAt":"2026-12-18"},"wharton":{"slug":"wharton","mascot":"Tigers","sourceUrl":"https://whs.whartonisd.net/","sourceLabel":"Official school or district mascot evidence","verifiedAt":"2026-12-18"},"wheeler":{"slug":"wheeler","mascot":"Mustangs","sourceUrl":"https://www.wheelerisd.net/","sourceLabel":"Official school or district mascot evidence","verifiedAt":"2026-12-18"},"white-deer":{"slug":"white-deer","mascot":"Bucks","sourceUrl":"https://whitedeerisd.net/","sourceLabel":"Official school or district mascot evidence","verifiedAt":"2026-12-18"},"white-oak":{"slug":"white-oak","mascot":"Roughnecks","sourceUrl":"https://www.wohs.smartsiteshost.com/","sourceLabel":"Official school or district mascot evidence","verifiedAt":"2026-12-18"},"white-settlement-brewer":{"slug":"white-settlement-brewer","mascot":"Bears","sourceUrl":"https://brewerhighschool.wsisd.com/our-school","sourceLabel":"Brewer High School","verifiedAt":"2026-09-19"},"whiteface":{"slug":"whiteface","mascot":"Antelopes","sourceUrl":"https://www.whitefaceschool.net/","sourceLabel":"Official school or district mascot evidence","verifiedAt":"2026-12-18"},"whitehouse":{"slug":"whitehouse","mascot":"Wildcats","sourceUrl":"https://www.whitehousewildcats.com/","sourceLabel":"Official school or district mascot evidence","verifiedAt":"2026-12-18"},"whitesboro":{"slug":"whitesboro","mascot":"Bearcats","sourceUrl":"https://hs.whitesboroisd.org/","sourceLabel":"Official school or district mascot evidence","verifiedAt":"2026-12-18"},"whitewright":{"slug":"whitewright","mascot":"Tigers","sourceUrl":"https://www.whitewrightisd.com/114013_2","sourceLabel":"Official school or district mascot evidence","verifiedAt":"2026-12-18"},"whitharral":{"slug":"whitharral","mascot":"Panthers","sourceUrl":"https://www.whitharralisd.org/about-us","sourceLabel":"Official school or district mascot evidence","verifiedAt":"2026-12-18"},"whitney":{"slug":"whitney","mascot":"Wildcats","sourceUrl":"https://high.whitneyisd.org/about-our-school","sourceLabel":"Official school or district mascot evidence","verifiedAt":"2026-12-18"},"wichita-falls-city-view":{"slug":"wichita-falls-city-view","mascot":"Mustangs","sourceUrl":"https://cvjshs.cityview-isd.net/","sourceLabel":"Official school or district mascot evidence","verifiedAt":"2026-12-18"},"wichita-falls-legacy":{"slug":"wichita-falls-legacy","mascot":"Leopards","sourceUrl":"https://legacy.wfisd.net/new","sourceLabel":"Official school or district mascot evidence","verifiedAt":"2026-12-18"},"wichita-falls-memorial":{"slug":"wichita-falls-memorial","mascot":"Mavericks","sourceUrl":"https://memorial.wfisd.net/about","sourceLabel":"Official school or district mascot evidence","verifiedAt":"2026-12-18"},"wildorado":{"slug":"wildorado","mascot":"Mustangs","sourceUrl":"https://www.wildoradoisd.org/district-directory","sourceLabel":"Official school or district mascot evidence","verifiedAt":"2026-12-18"},"willis":{"slug":"willis","mascot":"Wildkats","colors":"Purple and White","sourceUrl":"https://whs.willisisd.org/about-us/about-whs","sourceLabel":"Willis High School","verifiedAt":"2026-09-19"},"wimberley":{"slug":"wimberley","mascot":"Texans","sourceUrl":"https://whs.wimberleyisd.net/","sourceLabel":"Official school or district mascot evidence","verifiedAt":"2026-12-18"},"windthorst":{"slug":"windthorst","mascot":"Trojans","sourceUrl":"https://secondary.windthorstisd.com/","sourceLabel":"Official school or district mascot evidence","verifiedAt":"2026-12-18"},"wink":{"slug":"wink","mascot":"Wildcats","sourceUrl":"https://www.wlisd.net/departments/home","sourceLabel":"Official school or district mascot evidence","verifiedAt":"2026-12-18"},"winnsboro":{"slug":"winnsboro","mascot":"Red Raiders","sourceUrl":"https://www.winnsboroisd.org/page/contact-information","sourceLabel":"Official school or district mascot evidence","verifiedAt":"2026-12-18"},"winona":{"slug":"winona","mascot":"Wildcats","sourceUrl":"https://www.winonaisd.org/o/whs/page/welcome","sourceLabel":"Official school or district mascot evidence","verifiedAt":"2026-12-18"},"winters":{"slug":"winters","mascot":"Blizzards","sourceUrl":"https://www.wintersisd.org/o/wss/events","sourceLabel":"Official school or district mascot evidence","verifiedAt":"2026-12-18"}};
 const B052_DEPTH={"west-sabine":[5,6,3],"westbrook":[5,6,3],"wharton":[5,6,3],"wheeler":[5,6,3],"white-deer":[5,6,3],"white-oak":[5,6,3],"white-settlement-brewer":[5,6,3],"whiteface":[5,6,3],"whitehouse":[5,6,3],"whitesboro":[5,6,3],"whitewright":[5,6,3],"whitharral":[5,6,3],"whitney":[5,6,3],"wichita-falls-city-view":[5,6,3],"wichita-falls-legacy":[5,6,3],"wichita-falls-memorial":[5,6,3],"wildorado":[5,6,3],"willis":[5,6,3],"wimberley":[5,6,3],"windthorst":[5,6,3],"wink":[5,6,3],"winnsboro":[5,6,3],"winona":[5,6,3],"winters":[5,6,3]};
-const report={batch:51,evidenceRun,evidenceAttempt,deployRun,deployAttempt,ledgerId,sourceCommit:source,workerVersion:worker,schoolSlugs:[],schoolChecks:[],countyChecks:[],identityChecks:[],associationChecks:[],screenshots:[],failures:[],googleDeliveryChecks:[],eligibilityManifestGitBlob:null,manifestPolicy:null,sitemapPolicy:null,technicalOnly:true,noGraduation:true};
+const report={batch:null,evidenceRun,evidenceAttempt,deployRun,deployAttempt,ledgerId,sourceCommit:source,workerVersion:worker,schoolSlugs:[],schoolChecks:[],countyChecks:[],identityChecks:[],associationChecks:[],screenshots:[],failures:[],googleDeliveryChecks:[],eligibilityManifestGitBlob:null,manifestPolicy:null,sitemapPolicy:null,technicalOnly:true,noGraduation:true};
 // Preserve October's evidence-based, Googlebot-only staging rather than
 // treating a passing Chrome render as permission to index thin profiles.
 let googleReady;
@@ -35,10 +36,11 @@ if(!bootstrapOnly) mkdirSync('artifacts/b052-chrome-screenshots',{recursive:true
 const save=()=>{if(!bootstrapOnly)writeFileSync('artifacts/b052-chrome-report.json',JSON.stringify(report,null,2)+'\n');};
 const preflight=(name,fn)=>{try{fn();}catch(error){report.failures.push({slug:'preflight',width:0,error:name+': '+String(error.message||error)});save();throw error;}};
 const reg=JSON.parse(readFileSync('docs/football-authority/REGISTRY.json','utf8'));
+report.batch=reg.batch.number;
 report.assignedSlugs=[...B052_ASSIGNMENT.slugs];report.heldSlugs=['wilson'];report.schoolSlugs=report.assignedSlugs.filter(s=>!isB052ParticipationHold(s));report.heldStatusChecks=[];
 preflight('registry and source boundary',()=>{
  assert.equal(batch052LiveEvidenceScope(reg),true,'strict active Batch052 required');
- assert.equal(report.batch,51);
+ assertBatch052ReportScope(report,B052_ASSIGNMENT);
  assert.equal(new Set(report.assignedSlugs).size,25);assert.equal(report.schoolSlugs.length,24);
  assert.equal(reg.schoolRecords.filter(s=>s.status==='VERIFIED').length,1248);
  assert.equal(reg.schoolRecords.filter(s=>s.status==='NOT_REVIEWED').length,44);
@@ -294,7 +296,8 @@ try{
     }
    }catch(e){
     const error=e?.name==='TimeoutError'?'timeout':e?.code==='ERR_ASSERTION'?'assertion':'runtime';
-    report.failures.push({slug,width,phase,error});
+    const httpStatus=(phase==='school-http'||phase==='county-http')&&Number.isInteger(e?.actual)&&e.actual>=100&&e.actual<=599?e.actual:null;
+    report.failures.push({slug,width,phase,error,httpStatus});
    }
    finally{await context.close();}
   }
@@ -304,7 +307,7 @@ if(report.failures.length){
  const keys=new Map();
  for(const {phase,error} of report.failures){const key=phase+':'+error;keys.set(key,(keys.get(key)??0)+1);}
  console.error('Batch052 browser failures by stage: '+JSON.stringify(Object.fromEntries(keys)));
- for(const {slug,width,phase,error} of report.failures.slice(0,12)) console.error('Batch052 browser failure: '+slug+' '+width+' '+phase+' '+error);
+ for(const {slug,width,phase,error,httpStatus} of report.failures.slice(0,12)) console.error('Batch052 browser failure: '+slug+' '+width+' '+phase+' '+error+(httpStatus===null||httpStatus===undefined?'':' HTTP '+httpStatus));
  throw Error('Batch052 Chain: '+report.failures.length+' browser case(s) failed; no acceptance artifact');
 }
 assert.equal(report.schoolChecks.length,72,'all 72 ordinary viewports required');
