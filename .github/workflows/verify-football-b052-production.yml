@@ -123,8 +123,24 @@ jobs:
           current=$(git hash-object docs/football-authority/REGISTRY.json)
           [[ "$former" =~ ^[a-f0-9]{40}$ && "$current" =~ ^[a-f0-9]{40}$ ]]
           if [ "$former" = "$current" ]; then
-            echo 'run=false' >> "$GITHUB_OUTPUT"
-            echo 'Pending B052 was already present before this release. Use exact five-field manual recovery if fresh acceptance is required.'
+            recovery=false
+            if [[ "$parent" == d6e14deb73adb6fe53fbed951c8f27d9d0277951 && "$current" == f4a6485dc5234a0cd1c2dd006d52206d70f775ee ]]; then
+              old_verifier="$(gh api "repos/$GITHUB_REPOSITORY/contents/scripts/ci/verify-football-b052-production.mjs?ref=$parent" --jq .sha)"
+              new_verifier="$(git hash-object scripts/ci/verify-football-b052-production.mjs)"
+              if [[ -f scripts/ci/football-b052-report-scope.mjs && -f scripts/ci/football-b052-report-recovery-trigger.mjs ]]; then
+                report_scope="$(git hash-object scripts/ci/football-b052-report-scope.mjs)"
+                compare="$(gh api "repos/$GITHUB_REPOSITORY/compare/$parent...$SOURCE_SHA" | jq -ce '{compare:{base:.base_commit.sha,mergeBase:.merge_base_commit.sha,aheadBy:.ahead_by,behindBy:.behind_by,status,head:(.commits[-1].sha)},files:[.files[]|{filename,status}]}')"
+                recovery="$(PARENT="$parent" SOURCE="$SOURCE_SHA" FORMER="$former" CURRENT="$current" OLD_VERIFIER="$old_verifier" NEW_VERIFIER="$new_verifier" REPORT_SCOPE="$report_scope" COMPARE="$compare" node --input-type=module -e 'import {isExactBatch052ReportRecovery} from "./scripts/ci/football-b052-report-recovery-trigger.mjs";const e=process.env;console.log(isExactBatch052ReportRecovery({parent:e.PARENT,source:e.SOURCE,former:e.FORMER,current:e.CURRENT,oldVerifier:e.OLD_VERIFIER,newVerifier:e.NEW_VERIFIER,reportScope:e.REPORT_SCOPE,...JSON.parse(e.COMPARE)}));')"
+              fi
+            fi
+            if [[ "$recovery" == true ]]; then
+              echo 'run=true' >> "$GITHUB_OUTPUT"
+              echo 'Exact one-time B052 report-correction release; fresh ordinary-signed Chrome evidence required.'
+            else
+              [[ "$recovery" == false ]]
+              echo 'run=false' >> "$GITHUB_OUTPUT"
+              echo 'Pending B052 was already present before this release. Use exact five-field manual recovery if fresh acceptance is required.'
+            fi
           else
             echo 'run=true' >> "$GITHUB_OUTPUT"
           fi
