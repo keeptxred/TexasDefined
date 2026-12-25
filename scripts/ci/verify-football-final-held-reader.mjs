@@ -51,7 +51,8 @@ export function bootstrap(){
  for(const mutate of [x=>x.scroll=400,x=>x.viewport=390,x=>x.h1.push('duplicate'),x=>x.canonical=[],x=>x.schema+=' SportsTeam',x=>x.activeSeason=1,x=>x.robots='index',x=>x.googlebot='index',x=>x.links.pop(),x=>x.description='',x=>x.main='fake',x=>x.mainCount=0,x=>x.brokenImages=1]){const b=structuredClone(d);mutate(b);assert.throws(()=>validateStatusSnapshot(b,c,320));}
  const alias=statusFor('san-antonio-legacy');assert.ok(alias.sections.some(([,p])=>p.includes('not a varsity schedule, verified win–loss record, or certification of a second team')));
  const lazy=readFileSync('src/routes/texas-high-school-football-teams_.$slug.lazy.tsx','utf8');const mesquite=lazy.slice(lazy.indexOf('function MesquitePtaaStatus()'),lazy.indexOf('function StandardFootballPage()'));assert.match(mesquite,/<article className=/);assert.doesNotMatch(mesquite,/<\/?main(?:\s|>)/);
- const head=readFileSync('src/routes/texas-high-school-football-teams_.$slug.tsx','utf8');assert.ok(head.includes("slug === 'southwest-legacy' ? 'Southwest Legacy Titans Football: UIL & Schedule'"));
+ const head=readFileSync('src/routes/texas-high-school-football-teams_.$slug.tsx','utf8');assert.ok(head.includes('title: editorial?.seo?.title ?? defaultTitle'));assert.ok(!head.includes("slug === 'southwest-legacy' ?"));
+ const authored=readFileSync('src/data/high-school-football/batch047-authority-fourth-five.ts','utf8');assert.ok(authored.includes('"title": "Southwest Legacy Titans Football: UIL & Schedule"'));
  console.log('Exact nine cases, three widths, thirteen fail-closed snapshot controls and three reader repairs passed; no production access.');
 }
 if(process.argv.includes('--check-bootstrap')){bootstrap();process.exit(0);}

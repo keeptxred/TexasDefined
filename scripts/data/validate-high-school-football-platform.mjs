@@ -338,7 +338,7 @@ const footballTeamSeasonOverlay = read(footballTeamSeasonOverlayPath);
     '`${teamName} Football: ${privateAlignment.association} Team Guide`',
     '`${teamName} Football: ${governingBodyHint} Team Guide`',
     '`${teamName} Football: Texas Team Guide`',
-    "title: slug === 'southwest-legacy' ? 'Southwest Legacy Titans Football: UIL & Schedule' : editorial?.seo?.title ?? defaultTitle",
+    'title: editorial?.seo?.title ?? defaultTitle',
     "const description = editorial?.seo?.description ?? (program",
     'non-UIL programs are not forced into UIL classifications',
     "const sportsTeamDescription = editorial?.programStatus === 'historical'",

@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 // Literal, independently audited metadata expectations, in exact roster order.
 // Production buildMeta preserves the full primary title without the optional
 // publisher suffix when it alone fits the 68-character TexasDefined envelope.
-export const B047_EXPECTED_TITLES=Object.freeze({
+export const B047_HISTORICAL_EXPECTED_TITLES=Object.freeze({
   "silsbee": "Silsbee Tigers Football: Schedule & UIL Guide | Texas Defined",
   "silverton": "Silverton Owls Football: Schedule & UIL Guide | Texas Defined",
   "simms-bowie": "Simms Bowie Pirates Football: Schedule & UIL Guide | Texas Defined",
@@ -28,6 +28,11 @@ export const B047_EXPECTED_TITLES=Object.freeze({
   "spring-westfield": "Westfield Mustangs Football: Schedule & UIL Guide | Texas Defined",
   "springtown": "Springtown Porcupines Football: Schedule & UIL Guide | Texas Defined",
   "spur": "Spur Bulldogs Football: Schedule & UIL Guide | Texas Defined"
+});
+// Preserve the original B047 audited title table; the later final-held reader
+// correction changes only the current authored Southwest Legacy title.
+export const B047_EXPECTED_TITLES=Object.freeze({...B047_HISTORICAL_EXPECTED_TITLES,
+  "southwest-legacy": "Southwest Legacy Titans Football: UIL & Schedule | Texas Defined"
 });
 const publisher=' | Texas Defined';
 export function batch047ExpectedFromAuthored(title){
