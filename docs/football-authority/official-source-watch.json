@@ -15,6 +15,7 @@
       "athletics.jasperisd.net",
       "athletics.ucisd.net",
       "athletics.wsisd.com",
+      "athletics.wylieisd.net",
       "austin.houstonisd.org",
       "bears.psjaisd.us",
       "bellaire.houstonisd.org",
@@ -59,6 +60,7 @@
       "fbacademy.com",
       "fhs.bcisd.us",
       "fhs.forneyisd.net",
+      "fhs.frenship.net",
       "fhs.katyisd.org",
       "fhs.myfisd.com",
       "files-backend.assets.thrillshare.com",
@@ -251,6 +253,7 @@
       "wildoradoisd.org",
       "wisdom.houstonisd.org",
       "wolverines.psjaisd.us",
+      "woodsonisd.net",
       "worthing.houstonisd.org",
       "www.academyisd.net",
       "www.aldineisd.org",
@@ -676,6 +679,7 @@
       "www.walnutspringsisd.net",
       "www.warrenisd.net",
       "www.waskomisd.net",
+      "www.wcisd.net",
       "www.weatherfordisdkangaroos.com",
       "www.weimarisd.org",
       "www.wellingtonisd.net",
@@ -699,11 +703,17 @@
       "www.winnsboroisd.org",
       "www.winonaisd.org",
       "www.wintersisd.org",
+      "www.wisd.net",
       "www.wisd.us",
       "www.wlisd.net",
       "www.woccisd.net",
+      "www.woodvilleeagles.org",
+      "www.worthamisd.org",
       "www.wvisd.net",
+      "www.yoakumisd.net",
+      "www.zcisd.org",
       "yates.houstonisd.org",
+      "yisd.org",
       "zephyrisd.net"
     ],
     "sourceCountCap": 1500,
@@ -5861,6 +5871,90 @@
     {
       "slug": "winters",
       "url": "https://www.wintersisd.org/athletics",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "wolfe-city",
+      "url": "https://www.wcisd.net/page/football/",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "wolfforth-frenship",
+      "url": "https://fhs.frenship.net/apps/pages/index.jsp?pREC_ID=2212895&type=d&uREC_ID=772256",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "woodsboro",
+      "url": "https://www.wisd.net/departments/athletics/eagle-athletics",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "woodson",
+      "url": "https://woodsonisd.net/athletics",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "woodville",
+      "url": "https://www.woodvilleeagles.org/page/sports-schedules",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "wortham",
+      "url": "https://www.worthamisd.org/page/bulldogs-athletics",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "wylie",
+      "url": "https://athletics.wylieisd.net/schools/whs/mens-football/whs-football-calendar",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "wylie-east",
+      "url": "https://athletics.wylieisd.net/schools/wehs/mens-football/wehs-football-calendar",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "yoakum",
+      "url": "https://www.yoakumisd.net/athletics/athletics-calendar",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "yorktown",
+      "url": "https://yisd.org/en-US/athletics-af1ffc62",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "zapata",
+      "url": "https://www.zcisd.org/athletics",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "zephyr",
+      "url": "https://zephyrisd.net/schedules/",
       "reviewAfter": "2027-03-24",
       "contentFingerprint": null,
       "lastObservedAt": null

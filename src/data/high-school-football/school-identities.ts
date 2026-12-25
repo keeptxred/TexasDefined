@@ -4109,6 +4109,16 @@ export const VERIFIED_FOOTBALL_SCHOOL_IDENTITIES: readonly VerifiedFootballSchoo
   {"slug":"west","mascot":"Trojans","sourceUrl":"https://hs.westisd.net/trojan-academy","sourceLabel":"Official school, district, or governing-body mascot evidence","verifiedAt":"2026-12-17"},
   {"slug":"west-columbia-columbia","mascot":"Roughnecks","sourceUrl":"https://www.cbisd.com/live_feeds/12407063","sourceLabel":"Official school, district, or governing-body mascot evidence","verifiedAt":"2026-12-17"},
   {"slug":"west-orange-stark","mascot":"Mustangs","sourceUrl":"https://www.woccisd.net/o/hs/article/3150847","sourceLabel":"Official school, district, or governing-body mascot evidence","verifiedAt":"2026-12-17"},
+  // Batch053 source-backed identity candidates; prior pins unchanged.
+  {"slug":"wolfe-city","mascot":"Wolves","sourceUrl":"https://www.wcisd.net/o/wchs/live-feed","sourceLabel":"Official school or district mascot evidence","verifiedAt":"2026-12-18"},
+  {"slug":"woodsboro","mascot":"Eagles","sourceUrl":"https://www.wisd.net/our-district/about-our-district","sourceLabel":"Official school or district mascot evidence","verifiedAt":"2026-12-18"},
+  {"slug":"woodson","mascot":"Cowboys","sourceUrl":"https://woodsonisd.net/","sourceLabel":"Official school or district mascot evidence","verifiedAt":"2026-12-18"},
+  {"slug":"woodville","mascot":"Eagles","sourceUrl":"https://www.woodvilleeagles.org/documents/athletics/20909","sourceLabel":"Official school or district mascot evidence","verifiedAt":"2026-12-18"},
+  {"slug":"wortham","mascot":"Bulldogs","sourceUrl":"https://www.worthamisd.org/page/bulldogs-athletics","sourceLabel":"Official school or district mascot evidence","verifiedAt":"2026-12-18"},
+  {"slug":"yoakum","mascot":"Bulldogs","sourceUrl":"https://highschool.yoakumisd.net/about-us/welcome","sourceLabel":"Official school or district mascot evidence","verifiedAt":"2026-12-18"},
+  {"slug":"yorktown","mascot":"Wildcats","sourceUrl":"https://yisd.org/en-US","sourceLabel":"Official school or district mascot evidence","verifiedAt":"2026-12-18"},
+  {"slug":"zapata","mascot":"Hawks","sourceUrl":"https://zhs.zcisd.org/campus-profile","sourceLabel":"Official school or district mascot evidence","verifiedAt":"2026-12-18"},
+  {"slug":"zephyr","mascot":"Bulldogs","sourceUrl":"https://zephyrisd.net/athletics/","sourceLabel":"Official school or district mascot evidence","verifiedAt":"2026-12-18"},
 ];
 
 export function getVerifiedFootballSchoolIdentity(slug: string) {

@@ -15,85 +15,35 @@
     "NOT_REVIEWED": 20
   },
   "batch": {
-    "number": 52,
+    "number": 53,
     "slugs": [
-      "west-sabine",
-      "westbrook",
-      "wharton",
-      "wheeler",
-      "white-deer",
-      "white-oak",
-      "white-settlement-brewer",
-      "whiteface",
-      "whitehouse",
-      "whitesboro",
-      "whitewright",
-      "whitharral",
-      "whitney",
-      "wichita-falls-city-view",
-      "wichita-falls-legacy",
-      "wichita-falls-memorial",
-      "wildorado",
-      "willis",
-      "wilson",
-      "wimberley",
-      "windthorst",
-      "wink",
-      "winnsboro",
-      "winona",
-      "winters"
+      "wolfe-city",
+      "wolfforth-frenship",
+      "woodsboro",
+      "woodson",
+      "woodville",
+      "wortham",
+      "wylie",
+      "wylie-east",
+      "yoakum",
+      "yorktown",
+      "zapata",
+      "zephyr"
     ],
-    "state": "VERIFIED_BATCH_052_COMPLETE_WITH_ONE_RESERVED_HOLD",
+    "state": "ASSIGNED_BATCH_053",
     "dateAssigned": "2026-12-25",
-    "selectionRule": "Exactly 24 technical certifications from Batch052; Wilson reserved, authorized for this batch only",
-    "individuallyVerified": 24,
-    "remainingAssigned": 1,
-    "assignmentBranch": "draft/football-b052-parallel-preview-20261224",
+    "selectionRule": "Exact remaining 12 unreserved NOT_REVIEWED schools from actual certified Batch052 partial graduation",
+    "individuallyVerified": 0,
+    "remainingAssigned": 12,
+    "assignmentBranch": "draft/football-b053-parallel-preview-20261224",
     "maxSchoolsPerBatch": 25,
     "currentSchool": null,
-    "nextSchool": null,
-    "implementedOnBranch": 24,
-    "remainingToImplement": 1,
-    "remainingToVerify": 1,
-    "notes": "24 ordinary source-backed campus programs. Wilson current varsity participation remains disputed; status-only, NOT_REVIEWED and reserved. Preserve seven earlier reserves. No Google indexing, manual accessibility, school photo rights or human editorial signoff claim.",
-    "noNextBatchAssigned": true,
-    "heldNotReviewed": [
-      "wilson"
-    ],
-    "oneTimeApproval": {
-      "questionMessageId": "Sentinel_34b14371e30081919c9fca2f241cbc67",
-      "responseMessageId": "Sentinel_0b46dae2bfe08191b76aff57e09126cc",
-      "response": "Certify 24 when verified; keep Wilson open"
-    },
-    "technicalAcceptance": {
-      "sourceCommit": "dc3d0a1a7b6d759658585954151148e535c4305a",
-      "deploymentRunId": 51732940512,
-      "deploymentRunAttempt": 1,
-      "ledgerId": 8837593187,
-      "worker": "02f1fb17-ef96-4bb5-831d-ea7933f910b8",
-      "chromeRunId": 51735353383,
-      "chromeRunAttempt": 1,
-      "chromeJobId": 159933615637,
-      "artifactId": 17829785138,
-      "artifactBytes": 68709014,
-      "artifactSha256": "3abe89c5ff568941c1afa447f47e091f03e377448aa85e139de8ffdac87bc601",
-      "schoolCount": 24,
-      "viewports": [
-        1366,
-        390,
-        320
-      ],
-      "schoolCasesPassed": 72,
-      "countyCasesPassed": 24,
-      "associationCasesPassed": 0,
-      "heldStatusCasesPassed": 3,
-      "independentPngDecodes": 72,
-      "googleSitemapEligible": 19,
-      "googlebotStagedBingOnly": 5,
-      "manifestGitBlob": "32f88377aecb637eda76323869aab5f061bce5e0",
-      "officialSourceWatchGitBlob": "0db430ab8310da5bfccdc7d273e2728f0c67d60e",
-      "officialSourceWatchWorkflowGitBlob": "a4139be1ba9c7379ee55712f11e96116d7a0fe72"
-    }
+    "nextSchool": "wolfe-city",
+    "implementedOnBranch": 12,
+    "remainingToImplement": 0,
+    "remainingToVerify": 12,
+    "notes": "12 ordinary source-backed UIL campus programs, all NOT_REVIEWED; preserve eight earlier reserves including Wilson. Separate signed Chrome and independent original artifact audit before any technical graduation.",
+    "noNextBatchAssigned": true
   },
   "statusValues": [
     "NOT_REVIEWED",
@@ -37513,7 +37463,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/2AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/wolfe-city",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 53
     },
     {
       "id": "uil:wolfforth-frenship",
@@ -37527,7 +37477,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/5AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/wolfforth-frenship",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 53
     },
     {
       "id": "uil:woodsboro",
@@ -37541,7 +37491,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/2AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/woodsboro",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 53
     },
     {
       "id": "uil:woodson",
@@ -37555,7 +37505,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/1AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/woodson",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 53
     },
     {
       "id": "uil:woodville",
@@ -37569,7 +37519,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/3AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/woodville",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 53
     },
     {
       "id": "uil:wortham",
@@ -37583,7 +37533,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/2AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/wortham",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 53
     },
     {
       "id": "uil:wylie",
@@ -37597,7 +37547,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/6ABBFB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/wylie",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 53
     },
     {
       "id": "uil:wylie-east",
@@ -37611,7 +37561,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/6ABBFB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/wylie-east",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 53
     },
     {
       "id": "uil:yoakum",
@@ -37625,7 +37575,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/3AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/yoakum",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 53
     },
     {
       "id": "uil:yorktown",
@@ -37639,7 +37589,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/2AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/yorktown",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 53
     },
     {
       "id": "uil:zapata",
@@ -37653,7 +37603,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/4AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/zapata",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 53
     },
     {
       "id": "uil:zephyr",
@@ -37667,7 +37617,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/1AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/zephyr",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 53
     }
   ],
   "completedBatches": [

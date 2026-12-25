@@ -1,3 +1,4 @@
+import {batch053PreAssignmentView} from './football-b053-intake.mjs';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 export const B052_BASE_BLOB='dc1ee8be281be0ed21f7fe26ecb14b576294f557';
@@ -17,4 +18,4 @@ const READY=B052_ROWS.map(x=>x[1]).filter(s=>s!=='wilson');
 export function graduateBatch052(reg){assert.match(APPROVAL.responseMessageId,/^Sentinel_[a-f0-9]+$/);assert.notEqual(APPROVAL.responseMessageId,APPROVAL.questionMessageId);assert.equal(blob(reg),'f4a6485dc5234a0cd1c2dd006d52206d70f775ee','exact pending B052');assert.notEqual(pendingPreAssignmentView(reg),reg,'exact pending source required');assert.equal(READY.length,24);return {...reg,counts:{...reg.counts,VERIFIED:1272,NOT_REVIEWED:20},batch:COMPLETE,schoolRecords:reg.schoolRecords.map(row=>row.batch===52&&READY.includes(row.slug)?{...row,...CLAIMS}:row),completedBatches:[...reg.completedBatches,COMPLETE]};}
 export function batch052PendingView(reg){if(!same(reg?.batch,COMPLETE)||!same(reg?.completedBatches?.at(-1),COMPLETE))return reg;try{const pending={...reg,counts:{...reg.counts,VERIFIED:1248,NOT_REVIEWED:44},batch:B052_ASSIGNMENT,schoolRecords:reg.schoolRecords.map(row=>{if(row.batch!==52||!READY.includes(row.slug))return row;const restored={...row};for(const k of Object.keys(CLAIMS))if(k!=='status')delete restored[k];restored.status='NOT_REVIEWED';return restored;}),completedBatches:reg.completedBatches.slice(0,-1)};return blob(pending)==='f4a6485dc5234a0cd1c2dd006d52206d70f775ee'&&same(graduateBatch052(pending),reg)?pending:reg;}catch{return reg;}}
 export const certifiedBatch052=reg=>reg?.batch?.number===52&&batch052PendingView(reg)!==reg;
-export function batch052PreAssignmentView(reg){return pendingPreAssignmentView(batch052PendingView(reg));}
+export function batch052PreAssignmentView(reg){return pendingPreAssignmentView(batch052PendingView(batch053PreAssignmentView(reg)));}
