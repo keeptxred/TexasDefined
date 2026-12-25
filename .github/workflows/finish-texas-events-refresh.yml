@@ -190,7 +190,18 @@ jobs:
             local decision
             decision="$(git show "$current_main:docs/football-authority/REGISTRY.json" | node scripts/ci/event-refresh-football-fence.mjs)" || return 1
             case "$decision" in
-              allow) return 0 ;;
+              allow)
+                local ready_fence
+                ready_fence="$(mktemp "${RUNNER_TEMP:-/tmp}/event-ready-football.XXXXXXXX")" || return 1
+                git show "$current_main:scripts/ci/ready-football-intake-fence.sh" > "$ready_fence" || { rm -f -- "$ready_fence"; return 1; }
+                decision="$(bash "$ready_fence" "$REPOSITORY" "$current_main")" || { rm -f -- "$ready_fence"; return 1; }
+                rm -f -- "$ready_fence"
+                [[ "$(git ls-remote --exit-code origin refs/heads/main | cut -f1)" == "$current_main" ]] || return 1
+                case "$decision" in
+                  allow:*) return 0 ;;
+                  defer:*) echo "::notice title=Football production proof reserved::$decision; preserving $PR_URL for a later finish."; return 75 ;;
+                  *) echo "::error title=Unexpected ready football release decision::$decision"; return 1 ;;
+                esac ;;
               defer:*) echo "::notice title=Football production proof reserved::$decision; preserving $PR_URL for a later finish."
                        return 75 ;;
               *) echo "::error title=Unexpected football release decision::$decision"; return 1 ;;

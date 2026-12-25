@@ -1585,18 +1585,18 @@
     },
     {
       "id": "eden-concho-chamber",
-      "organization": "Eden Chamber of Commerce and City of Eden",
+      "organization": "Eden Chamber of Commerce and City of Eden — public calendar monitored; only federal holiday listed in December",
       "countySlugs": [
         "concho"
       ],
       "homeUrl": "https://www.edentexas.com/",
-      "calendarUrl": "https://www.edentexasedc.com/arts-culture",
+      "calendarUrl": "https://www.edentexas.com/calendar.aspx?CID=22,14,24,23",
       "contactPageUrl": "https://www.edentexas.com/1247/Eden-Chamber-of-Commerce-Meetings",
-      "reviewedAt": "2026-11-22",
+      "reviewedAt": "2026-12-24",
       "calendarType": "html",
       "priority": "holiday",
       "sourceRole": "discovery",
-      "sourceKind": "contact-only"
+      "sourceKind": "empty-calendar"
     },
     {
       "id": "gainesville-cooke-chamber",
@@ -3493,18 +3493,18 @@
     },
     {
       "id": "van-horn-culberson-visitors",
-      "organization": "Town of Van Horn official visitor and festivals guide",
+      "organization": "Town of Van Horn Convention Center Visitors Bureau — empty public calendar monitored",
       "countySlugs": [
         "culberson"
       ],
       "homeUrl": "https://www.vanhorntexas.org/",
-      "calendarUrl": "https://www.vanhorntexas.org/DocumentCenter/View/1317/Van-Horn-Brochure",
+      "calendarUrl": "https://www.vanhorntexas.org/calendar.aspx?CID=34",
       "contactPageUrl": "https://www.vanhorntexas.org/2159/Things-to-Do",
-      "reviewedAt": "2026-11-22",
+      "reviewedAt": "2026-12-24",
       "calendarType": "html",
       "priority": "holiday",
       "sourceRole": "discovery",
-      "sourceKind": "contact-only"
+      "sourceKind": "empty-calendar"
     },
     {
       "id": "carrizo-springs-dimmit-city",
@@ -4095,18 +4095,18 @@
     },
     {
       "id": "winkler-county-gov",
-      "organization": "Winkler County (Kermit and Wink) official community contact",
+      "organization": "Winkler County government — county calendar monitored; only federal holiday listed in December",
       "countySlugs": [
         "winkler"
       ],
       "homeUrl": "https://www.co.winkler.tx.us/",
-      "calendarUrl": "https://www.co.winkler.tx.us/",
+      "calendarUrl": "https://www.co.winkler.tx.us/calendar.aspx?CID=14",
       "contactPageUrl": "https://www.co.winkler.tx.us/",
-      "reviewedAt": "2026-11-22",
+      "reviewedAt": "2026-12-24",
       "calendarType": "html",
       "priority": "standard",
       "sourceRole": "discovery",
-      "sourceKind": "contact-only"
+      "sourceKind": "empty-calendar"
     },
     {
       "id": "destination-waco-community-calendar",
@@ -5967,6 +5967,21 @@
       "priority": "standard",
       "sourceRole": "discovery",
       "sourceKind": "public-calendar"
+    },
+    {
+      "id": "childress-county-heritage-museum-programs",
+      "organization": "Childress County Heritage Museum — recurring programs only; edition and time require confirmation",
+      "countySlugs": [
+        "childress"
+      ],
+      "homeUrl": "https://www.childresscountymusem.com/",
+      "calendarUrl": "https://www.childresscountymusem.com/programs",
+      "contactPageUrl": "https://www.childresscountymusem.com/contact",
+      "reviewedAt": "2026-12-24",
+      "calendarType": "html",
+      "priority": "standard",
+      "sourceRole": "discovery",
+      "sourceKind": "annual-events-list"
     }
   ]
 }

@@ -257,20 +257,24 @@ function B039HeldStatus({ status }: { status: NonNullable<ReturnType<typeof getB
 }
 
 function MesquitePtaaStatus() {
-  const { description, revisedAlignment, schoolSource, reporting } = MESQUITE_PTAA_FOOTBALL_STATUS;
+  const { description, originalAlignment, alignmentRevisionIndex, revisedAlignment, schoolSource, schoolDirectory, reporting } = MESQUITE_PTAA_FOOTBALL_STATUS;
   return (
     <main className="mx-auto max-w-3xl px-4 py-12">
       <p className="eyebrow">2026 varsity football status</p>
       <h1 className="mt-2 text-4xl font-bold">Mesquite PTAA football</h1>
       <p className="mt-4 leading-7">{description}</p>
       <h2 className="mt-8 text-xl font-bold">Which school is this?</h2>
-      <p className="mt-2 leading-7">This page is for the Mesquite Oates campus of Pioneer Technology &amp; Arts Academy at 3200 Oates Drive. It is a public charter campus, not part of Mesquite ISD.</p>
+      <p className="mt-2 leading-7">This page is for the Mesquite Oates campus of Pioneer Technology &amp; Arts Academy at 3200 Oates Drive (NCES 480145113251), in Dallas County. The federal 2025–26 school directory and the school’s own campus page identify the same address. It is a public charter campus, not part of Mesquite ISD.</p>
       <h2 className="mt-8 text-xl font-bold">Did Mesquite PTAA play varsity football in 2026?</h2>
-      <p className="mt-2 leading-7">The February alignment listed Mesquite PTAA in Class 3A Division II, District 6. UIL omitted the school in its spring revision, and the Abilene Reporter-News reported Mesquite PTAA’s removal from the football alignment. We do not publish a varsity schedule, results, record or home venue without confirmation. An opponent’s early listing alone does not establish that a game was played or canceled.</p>
+      <p className="mt-2 leading-7">The February alignment listed Mesquite PTAA in Class 3A Division II, District 6. UIL’s official archive identifies an April 1 revision; the revised District 6 roster lists six schools and excludes Mesquite PTAA. A September 1 Abilene Reporter-News report separately says Mesquite PTAA canceled varsity football games. The revised UIL placement is verified; the sources do not establish every 2026 game or confirm a full-season varsity record. We do not publish a schedule, results, record or home venue without confirmation. An opponent’s early listing alone does not establish that a game was played or canceled.</p>
       <ul className="mt-6 list-disc space-y-2 pl-5">
+        <li><a className="underline" href={originalAlignment}>UIL original 3A Division II alignment (February)</a></li>
+        <li><a className="underline" href={alignmentRevisionIndex}>UIL official football alignment archive (April 1 revision)</a></li>
         <li><a className="underline" href={revisedAlignment}>UIL’s revised 3A Division II football alignment (PDF)</a></li>
+        <li><a className="underline" href={schoolDirectory}>NCES Mesquite PTAA campus identity (2025–26 directory)</a></li>
         <li><a className="underline" href={schoolSource}>PTAA Mesquite campus information</a></li>
-        <li><a className="underline" href={reporting}>Abilene Reporter-News coverage of the alignment changes</a></li>
+        <li><a className="underline" href={reporting}>Abilene Reporter-News report of canceled charter-school varsity games (September 1)</a></li>
+        <li><a className="underline" href="/county/dallas">Dallas County guide</a></li>
         <li><a className="underline" href="/texas-high-school-football-teams">Browse Texas high school football teams</a></li>
       </ul>
     </main>

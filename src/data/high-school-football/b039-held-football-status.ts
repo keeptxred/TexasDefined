@@ -1,7 +1,7 @@
 const B039_HELD_STATUS = {
   "pathway-academy": {
     "title": "Pathway Academy Football: 2026 Varsity Status",
-    "description": "UIL’s October 19 revision omits Pathway Academy from football District 3. The school’s late-season suspension was reported; a restart is not confirmed.",
+    "description": "Pathway Academy announced its varsity season ended October 10, 2026. UIL’s October 19 revision omits the school; a future restart is not confirmed.",
     "heading": "Pathway Academy football",
     "identity": "This is Pathway Academy in Big Spring, Howard County, a public charter campus at 501 Birdwell Lane, Suite 30. Its staff directory identifies a head football coach and its athletics page identifies the Warriors football program.",
     "sections": [
@@ -11,11 +11,11 @@ const B039_HELD_STATUS = {
       ],
       [
         "What is known about the 2026 season?",
-        "Lockney ISD’s calendar scheduled a varsity home district game against Pathway Academy on October 9; the October 8 junior-high game was distinct. The Plainview Herald’s October 10 game coverage includes postgame comments from Lockney’s head coach, and Floyd County Record’s October 12 coverage independently reports the Friday game. Those reports corroborate actual play; they are not an official district certification or complete Pathway season record. On December 21, 2026 UTC, the school athletics page’s Warrior Football Schedule link led to a document labeled Junior High Schedule, not a varsity schedule. It cannot establish the varsity team’s later games or results."
+        "Lockney ISD’s calendar scheduled a varsity home district game against Pathway Academy on October 9; the October 8 junior-high game was distinct. The Plainview Herald’s October 10 game coverage includes postgame comments from Lockney’s head coach, and Floyd County Record’s October 12 coverage independently reports the Friday game. Those reports corroborate actual play; they are not an official district certification or complete Pathway season record. The school-team Hudl varsity page also contains a game recap for the August 28 matchup against Munday, posted September 1; the archive independently documents earlier varsity activity, but its incomplete and inconsistent aggregate and later schedule cards do not establish a certified record. On December 21, 2026 UTC, the school athletics page’s Warrior Football Schedule link led to a document labeled Junior High Schedule, not a varsity schedule. It cannot establish the varsity team’s later games or results."
       ],
       [
-        "Why is the late-season schedule withheld?",
-        "KOSA reported in October that the school had announced it would not play its remaining four games. The report attributed the decision to insufficient available players. We have not retrieved the school’s original announcement directly. The publicly posted September 21 and October 26 approved board minutes reviewed December 21, 2026 UTC did not independently document that suspension; the October meeting followed the UIL revision. That is not proof that the suspension did not occur. UIL’s subsequent revised alignment independently confirms the listing changed. We do not publish individual late-season cancellation or forfeit labels, an official season record, or a guaranteed 2027 restart without appropriate records. In September, the Abilene Reporter-News reported that Pathway’s head coach and Coleman ISD officials confirmed the September 4 varsity game was canceled amid early-season player injuries. That dated cancellation is distinct from the later suspension report."
+        "When did the varsity season conclude?",
+        "In its October 13, 2026 public announcement, Pathway Academy stated that its 2026–27 varsity football season concluded effective October 10 because the school could not field a full roster and prioritized student safety. KOSA also reported the decision. The September 21 and October 26 approved board minutes reviewed December 21, 2026 UTC did not independently document that suspension; that absence is not evidence against the school’s subsequently retrieved original announcement. UIL’s October 19 revised alignment confirms the subsequent removal from District 3. The school expressed an intention to return to competition in the following season, not a confirmed restart or new assignment. The announcement establishes the season's conclusion, not individual remaining-game outcomes; we do not publish unverified cancellation or forfeit labels, a certified season record or a guaranteed 2027 schedule. In September, the Abilene Reporter-News reported that Pathway’s head coach and Coleman ISD officials confirmed the September 4 varsity game was canceled amid early-season player injuries. That dated cancellation is distinct from the later suspension report."
       ]
     ],
     "sources": [
@@ -64,6 +64,14 @@ const B039_HELD_STATUS = {
         "https://www.floydcountyrecord.com/2026/10/12/dominant-longhorns-blitz-pathway-academy-in-60-0-home-shutout/"
       ],
       [
+        "Pathway Academy October 13 school announcement (effective October 10)",
+        "https://www.instagram.com/p/DeddIAPRHti/"
+      ],
+      [
+        "Pathway Academy varsity team Hudl archive and August 28 Munday game recap",
+        "https://fan.hudl.com/usa/tx/big-spring/organization/194043/pathway-academy/team/948245/boys-varsity-football"
+      ],
+      [
         "KOSA report of the school’s season announcement",
         "https://www.firstalert7.com/2026/10/14/pathway-academy-suspends-2026-football-season/"
       ],
@@ -95,7 +103,7 @@ const B039_HELD_STATUS = {
       ],
       [
         "Is a current school football schedule published?",
-        "Pawnee ISD’s current athletics page lists volleyball, cross-country, basketball, track and other sports but does not provide a varsity football schedule. A Runge ISD 2026 schedule PDF lists a planned away varsity game at Pawnee on October 30 at 7:30 p.m. Central, and lists a separate Stinger game at Pawnee at 5 p.m. These are schedule entries only; they establish neither actual play nor a cancellation, forfeit or score."
+        "Pawnee ISD’s public athletics page, checked December 25, 2026 UTC, lists volleyball, cross-country, basketball, track and field, powerlifting, golf and tennis, but does not provide a varsity football schedule. The district's own calendar and athletics contacts are the appropriate places to check current fixtures; a missing listing is not proof of nonparticipation. A Runge ISD 2026 schedule PDF lists a planned away varsity game at Pawnee on October 30 at 7:30 p.m. Central, and lists a separate Stinger game at Pawnee at 5 p.m. These are schedule entries only; they establish neither actual play nor a cancellation, forfeit or score."
       ],
       [
         "What happened on September 18?",
@@ -159,11 +167,11 @@ const B039_HELD_STATUS = {
       ],
       [
         "What is known about the 2026 season?",
-        "Zephyr ISD’s posted 2026 varsity football schedule identifies the other District 12 teams. Priddy’s 2026 varsity participation and results have not been verified. The absence of a verified schedule or result is not proof that a particular game was canceled or forfeited."
+        "Brownwood News reporter Derrick Stuckly reported in preseason previews of Mullin (August 15, 2026) and Blanket (August 20, updated August 27) that Priddy had canceled its season; the Blanket report attributed the decision to insufficient players. These are reports by the same journalist, not separate school confirmations. Zephyr ISD’s official schedule identifies the other District 12 teams. An indexed secondary schedule nonetheless lists a September 17 Moran fixture with a 1–0 entry. We found no school-issued confirmation of that result or of the cancellation, and do not treat the secondary listing as a completed game or record."
       ],
       [
         "How can readers verify an update?",
-        "Use a revised UIL alignment or an official school-issued varsity record. We withhold game listings, results, and any claims about a future restart until supported by those records."
+        "The school’s August 2025 published schedule is historical, not proof of 2026 participation. An updated school or opponent record establishing the 2026 decision, including whether the reported Moran fixture occurred, would resolve the uncertainty. We withhold game listings, results, and future restart claims until supported by official records."
       ]
     ],
     "sources": [
@@ -174,7 +182,10 @@ const B039_HELD_STATUS = {
       [
         "Zephyr ISD 2026 varsity football schedule (PDF)",
         "https://zephyrisd.net/wp-content/uploads/2026/08/Copy-of-Zephyr-Football-Schedules-2026.pdf"
-      ]
+      ],
+      ["Brownwood News: Mullin preseason report, August 15, 2026","https://www.brownwoodnews.com/wpb_gallery/gridiron-glance-26-mullin-bulldogs/"],
+      ["Brownwood News: Blanket preseason report, August 20, 2026","https://www.brownwoodnews.com/wpb_gallery/gridiron-glance-26-blanket-tigers/"],
+      ["Priddy ISD historical schedule, August 6, 2025","https://www.priddyisd.net/article/2341739"]
     ],
     "internal": [
       [
@@ -191,7 +202,7 @@ const B039_HELD_STATUS = {
     "title": "San Antonio Legacy Football: Campus Identity Status",
     "description": "This archived listing refers to Southwest Legacy High School. It is not a separate varsity team or an independently verified football record.",
     "heading": "San Antonio Legacy football",
-    "identity": "The earlier San Antonio Legacy listing refers to Southwest Legacy High School, the Titans campus in Southwest ISD (NCES 484095012867), at 4495 SW Verano Parkway in Von Ormy. This is not North East ISD’s LEE Volunteers or Southwest High School’s Dragons.",
+    "identity": "The earlier San Antonio Legacy listing refers to Southwest Legacy High School, the Titans campus in Southwest ISD (NCES 484095012867), at 4495 SW Verano Parkway in Von Ormy. This is not North East ISD’s LEE Volunteers or Southwest High School’s Dragons. Legacy Christian Academy, at 2255 Horal, is a separate school.",
     "sections": [
       [
         "Why is this listing held?",
@@ -199,7 +210,7 @@ const B039_HELD_STATUS = {
       ],
       [
         "Where should readers verify the campus and football information?",
-        "Use the official Southwest Legacy campus and district athletics sources. This archived listing is not a varsity schedule, current season record, or certification of a second team. We do not publish a second set of games or results."
+        "Use the official Southwest Legacy campus and district athletics sources. This archived listing is not a varsity schedule, current season record, or certification of a second team. We do not publish a second set of games or results. Open the verified Southwest Legacy Titans team guide below for the actual campus."
       ]
     ],
     "sources": [
@@ -218,9 +229,17 @@ const B039_HELD_STATUS = {
       [
         "Southwest ISD athletics source",
         "https://www.swisd.net/apps/pages/index.jsp?pREC_ID=2318366&type=d&uREC_ID=2624505"
+      ],
+      [
+        "Legacy Christian Academy official campus contact (separate school)",
+        "https://lcasa.org/contact_us"
       ]
     ],
     "internal": [
+      [
+        "Southwest Legacy Titans football team guide (verified canonical campus)",
+        "/texas-high-school-football-teams/southwest-legacy"
+      ],
       [
         "Bexar County guide",
         "/county/bexar"
@@ -235,7 +254,7 @@ const B039_HELD_STATUS = {
     "title": "San Perlita Football: 2026 Varsity Status",
     "description": "UIL’s June 15 revision omits San Perlita from six-man District 16. Current varsity tackle football participation and results have not been verified.",
     "heading": "San Perlita football",
-    "identity": "This status page concerns San Perlita ISD in Willacy County, Texas, not a verified active varsity football schedule.",
+    "identity": "This is San Perlita High School in San Perlita ISD, Willacy County, Texas. The district identifies grades 9–12 at 22987 Trojan Drive. This is not a verified active varsity football schedule.",
     "sections": [
       [
         "What does the revised UIL alignment show?",
@@ -262,6 +281,10 @@ const B039_HELD_STATUS = {
       [
         "San Perlita ISD athletics",
         "https://www.spisd.org/65621_3"
+      ],
+      [
+        "San Perlita ISD official high-school campus listing",
+        "https://www.spisd.org/29730_1"
       ],
       [
         "San Perlita ISD official site",
@@ -299,7 +322,7 @@ export function getB039StatusCountyLink(county: string) {
   if (county === 'bexar') return { href: '/texas-high-school-football-teams/san-antonio-legacy', label: 'San Antonio Legacy campus identity status', summary: 'Archived duplicate campus listing; not a separate varsity team.' };
   if (county === 'willacy') return { href: '/texas-high-school-football-teams/san-perlita', label: 'San Perlita football status', summary: 'Omitted from the revised June 15 UIL alignment; current varsity tackle football unverified.' };
   if (county === 'mills') return { href: '/texas-high-school-football-teams/priddy', label: 'Priddy football status', summary: 'Omitted from UIL’s June 15 revised District 12 alignment; 2026 varsity participation unverified.' };
-  if (county === 'howard') return { href: '/texas-high-school-football-teams/pathway-academy', label: 'Pathway Academy football status', summary: 'Originally listed in District 3; omitted from the October 19 revised UIL football alignment.' };
+  if (county === 'howard') return { href: '/texas-high-school-football-teams/pathway-academy', label: 'Pathway Academy football status', summary: 'School announced varsity season conclusion effective October 10; omitted from October 19 revised UIL alignment.' };
   if (county === 'bee') return { href: '/texas-high-school-football-teams/pawnee', label: 'Pawnee football status', summary: 'UIL lists Pawnee in District 16; its 2026 varsity activity and record remain unverified.' };
   return null;
 }

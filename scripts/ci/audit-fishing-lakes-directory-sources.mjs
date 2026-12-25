@@ -1,3 +1,4 @@
+import { fishingSourceError } from "./fishing-source-error.mjs";
 import fs from "node:fs";
 import path from "node:path";
 import { matchesFortParkerAlertText } from "./fishing-fort-parker-alert-matcher.mjs";
@@ -43,7 +44,7 @@ async function checkAdvisory(slug, record) {
     checks.push({ slug, url: record.sourceUrl, response: response.status, matched });
     if (!matched) errors.push(slug + ": official source no longer supports the published restriction verbatim; review before changing public advice");
   } catch (error) {
-    checks.push({ slug, url: record.sourceUrl, error: String(error?.message ?? error) });
+    checks.push({ slug, url: record.sourceUrl, error: fishingSourceError(error) });
     errors.push(slug + ": official source unavailable; do not silently remove or restamp prior restriction");
   }
 }

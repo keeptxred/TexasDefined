@@ -38,15 +38,18 @@ test('Pathway removed from current active discovery, Pawnee remains listed and q
 });
 function assertPathwayPrimarySourceLimits(status){
  const sourceUrls=status.sources.map(([,url])=>url);
- for(const url of ['https://www.pathwayhc.org/_files/ugd/bf9188_86c19a9e869c48d89602c4a06a345443.pdf','https://www.pathwayhc.org/board-meetings','https://docs.google.com/document/d/1fPv12g1-_2h0ioROaPLQh-7Uqpq4-B5VDvHOgS1FC7M/edit?usp=sharing']){
+ for(const url of ['https://www.pathwayhc.org/_files/ugd/bf9188_86c19a9e869c48d89602c4a06a345443.pdf','https://www.pathwayhc.org/board-meetings','https://docs.google.com/document/d/1fPv12g1-_2h0ioROaPLQh-7Uqpq4-B5VDvHOgS1FC7M/edit?usp=sharing','https://www.instagram.com/p/DeddIAPRHti/','https://fan.hudl.com/usa/tx/big-spring/organization/194043/pathway-academy/team/948245/boys-varsity-football']){
   assert.equal(sourceUrls.filter(candidate=>candidate===url).length,1,'Missing or duplicated verified primary source '+url);
  }
  assert.match(status.sections[1][1],/document labeled Junior High Schedule, not a varsity schedule/);
  assert.match(status.sections[1][1],/cannot establish the varsity team’s later games or results/);
+ assert.match(status.sections[1][1],/game recap for the August 28 matchup against Munday, posted September 1/);
  assert.match(status.sections[2][1],/September 21 and October 26 approved board minutes reviewed December 21, 2026 UTC did not independently document that suspension/);
- assert.match(status.sections[2][1],/That is not proof that the suspension did not occur/);
- assert.match(status.sections[2][1],/have not retrieved the school’s original announcement directly/);
- assert.match(status.sections[2][1],/We do not publish individual late-season cancellation or forfeit labels, an official season record, or a guaranteed 2027 restart/);
+ assert.match(status.sections[2][1],/that absence is not evidence against the school’s subsequently retrieved original announcement/);
+ assert.match(status.sections[2][1],/October 13, 2026 public announcement/);
+ assert.match(status.sections[2][1],/concluded effective October 10/);
+ assert.match(status.sections[2][1],/announcement establishes the season's conclusion, not individual remaining-game outcomes/);
+ assert.match(status.sections[2][1],/we do not publish unverified cancellation or forfeit labels, a certified season record or a guaranteed 2027 schedule/);
 }
 test('Pathway junior-high PDF and bounded board review do not establish varsity outcomes',()=>{
  const status=getB039HeldFootballStatus('pathway-academy');
@@ -54,18 +57,21 @@ test('Pathway junior-high PDF and bounded board review do not establish varsity 
  for(const [section,before,after] of [
   [1,'Junior High Schedule, not a varsity schedule','Varsity Schedule'],
   [1,'cannot establish the varsity team’s later games or results','establishes the varsity team’s later games and results'],
+  [1,'game recap for the August 28 matchup against Munday, posted September 1','game recap against another school'],
   [2,'did not independently document that suspension','confirmed the suspension'],
-  [2,'That is not proof that the suspension did not occur','That proves the suspension did not occur'],
-  [2,'have not retrieved the school’s original announcement directly','retrieved the original announcement'],
-  [2,'We do not publish individual late-season cancellation or forfeit labels, an official season record, or a guaranteed 2027 restart','We confirm a 2027 restart']
+  [2,'that absence is not evidence against the school’s subsequently retrieved original announcement','that absence disproves the school'],
+  [2,'October 13, 2026 public announcement','October 14, 2026 public announcement'],
+  [2,'concluded effective October 10','concluded effective October 11'],
+  [2,"announcement establishes the season's conclusion, not individual remaining-game outcomes","announcement proves every remaining game's outcome"],
+  [2,'we do not publish unverified cancellation or forfeit labels, a certified season record or a guaranteed 2027 schedule','We confirm a 2027 restart']
  ]){
   const bad=JSON.parse(JSON.stringify(status));
   assert.ok(bad.sections[section][1].includes(before));
   bad.sections[section][1]=bad.sections[section][1].replace(before,after);
   assert.throws(()=>assertPathwayPrimarySourceLimits(bad));
  }
- for(const mode of ['remove','duplicate']){
-  const bad=JSON.parse(JSON.stringify(status)),i=bad.sources.findIndex(([,url])=>url.includes('bf9188_86c19a9e869c48d89602c4a06a345443.pdf'));
+ for(const mode of ['remove','duplicate'])for(const sourceToken of ['bf9188_86c19a9e869c48d89602c4a06a345443.pdf','DeddIAPRHti','948245/boys-varsity-football']){
+  const bad=JSON.parse(JSON.stringify(status)),i=bad.sources.findIndex(([,url])=>url.includes(sourceToken));
   assert.ok(i>=0);
   if(mode==='remove')bad.sources.splice(i,1);else bad.sources.push(bad.sources[i]);
   assert.throws(()=>assertPathwayPrimarySourceLimits(bad));
@@ -97,4 +103,19 @@ test('county reciprocal context and five directory-card qualifiers are scoped on
  assert.equal(getB039StatusCountyLink('dallas'),null);assert.equal(getB039StatusCountyLink('__proto__'),null);
  const county=read('src/routes/$kind.$slug.lazy.tsx');assert.match(county,/entity.kind === 'county' \? \(getB039StatusCountyLink\(entity.slug\) \?\? getB050StatusCountyLink\(entity.slug\) \?\? getB052StatusCountyLink\(entity.slug\)\)/);assert.match(county,/href=\{heldFootballLink.href\}/);
  for(const path of ['src/components/sports/UilFootballProgramDirectory.tsx','src/components/sports/HighSchoolFootballLookup.tsx','src/routes/texas-high-school-football-districts_.$slug.lazy.tsx','src/routes/texas-high-school-football-isds_.$slug.lazy.tsx',route+'.lazy.tsx'])assert.match(read(path),/getB039ListedActivityNote\((program|peer).profilePath\)/);
+});
+
+test('archived San Antonio Legacy points to the one certified Southwest Legacy campus',()=>{
+ const slug='san-antonio-legacy', canonical='southwest-legacy', status=getB039HeldFootballStatus(slug), profile=getB039HeldFootballProfile(slug);
+ const path='/texas-high-school-football-teams/'+canonical;
+ assert.equal(status.internal.filter(([,href])=>href===path).length,1);
+ assert.match(status.identity,/Legacy Christian Academy, at 2255 Horal, is a separate school/);
+ assert.match(status.sections[1][1],/verified Southwest Legacy Titans team guide/);
+ assert.equal(status.sources.filter(([,url])=>url==='https://lcasa.org/contact_us').length,1);
+ assert.equal(isB039PathwayRemovedSlug(slug),true);assert.equal(isB039PathwayRemovedSlug(canonical),false);
+ assert.equal(profile.program,null);assert.equal(profile.identity,null);assert.deepEqual(profile.districtPeers,[]);
+ const rows=JSON.parse(read('docs/football-authority/REGISTRY.json')).schoolRecords;
+ const alias=rows.filter(r=>r.slug===slug),actual=rows.filter(r=>r.slug===canonical);
+ assert.equal(alias.length,1);assert.equal(actual.length,1);
+ assert.equal(alias[0].status,'NOT_REVIEWED');assert.equal(actual[0].status,'VERIFIED');
 });

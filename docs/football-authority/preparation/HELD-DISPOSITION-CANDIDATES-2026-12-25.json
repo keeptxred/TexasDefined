@@ -1,0 +1,148 @@
+{
+  "schemaVersion": 1,
+  "baseRegistryGitBlob": "ea1322df4c5055b0bb62c40317b668050db9a65d",
+  "scope": "Source-backed disposition candidates for held historical records; registry remains unchanged. Technical page acceptance required before reporting a disposition closed. Do not count as ordinary active-team certification.",
+  "cases": [
+    {
+      "id": "uil:mesquite-ptaa",
+      "slug": "mesquite-ptaa",
+      "originalBatch": 34,
+      "registryStatus": "NOT_REVIEWED",
+      "disposition": "VERIFIED_REVISED_ALIGNMENT_REMOVAL",
+      "sourceCheckedAt": "2026-12-25",
+      "claim": "Original February UIL 3A DII District 6 included Mesquite PTAA; the official April 1 revised football alignment excludes it. No full-season participation, game, result, withdrawal or 0–0 claim.",
+      "school": {
+        "nces": "480145113251",
+        "address": "3200 Oates Dr, Mesquite, TX 75150",
+        "county": "dallas"
+      },
+      "sources": [
+        {
+          "role": "original-alignment",
+          "url": "https://realignment.uiltexas.org/alignments/2026/3AD2FB2026.pdf"
+        },
+        {
+          "role": "revision-date",
+          "url": "https://www.uiltexas.org/football/alignments/archives"
+        },
+        {
+          "role": "revised-alignment",
+          "url": "https://www.uiltexas.org/files/alignments/3AD2FB_Rvsd3-31.pdf"
+        },
+        {
+          "role": "campus",
+          "url": "https://texas.ptaa.org/mesquite/"
+        },
+        {
+          "role": "federal-campus",
+          "url": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=480145113251&Search=1"
+        },
+        {
+          "role": "corroborating-report-not-full-season",
+          "url": "https://sports.yahoo.com/articles/big-spring-pathway-cancels-football-205240857.html"
+        }
+      ],
+      "remainingDistrict": [
+        "Dallas Gateway Charter Academy",
+        "Dallas Madison",
+        "Inspired Vision Academy Dallas",
+        "Maypearl",
+        "Scurry-Rosser",
+        "Trinity Leadership Cedar Hill"
+      ],
+      "fullSeasonParticipation": "UNKNOWN",
+      "varsityGames": null,
+      "countsAsOrdinaryVerified": false,
+      "status": "SOURCE_VERIFIED_PENDING_PRODUCTION",
+      "addsOrdinaryTeamCertificate": false,
+      "resolutionScope": "PARTIAL_ALIGNMENT_ONLY_PARTICIPATION_UNRESOLVED"
+    },
+    {
+      "id": "featured:san-antonio-legacy",
+      "slug": "san-antonio-legacy",
+      "originalBatch": 45,
+      "registryStatus": "NOT_REVIEWED",
+      "disposition": "VERIFIED_ARCHIVED_DUPLICATE_ALIAS",
+      "sourceCheckedAt": "2026-12-25",
+      "claim": "Archived historical starter name is resolved to the separate already-verified canonical Southwest Legacy Titans campus, not a new independently certified football team. Legacy Christian Academy is a distinct school.",
+      "starterSourcePosition": 227,
+      "canonical": {
+        "id": "uil:southwest-legacy",
+        "slug": "southwest-legacy",
+        "registryStatus": "VERIFIED",
+        "batch": 47,
+        "nces": "484095012867",
+        "address": "4495 SW Verano Pkwy Bldg 100, Von Ormy, TX 78073",
+        "acceptanceEvidenceArtifact": 17801371925
+      },
+      "sources": [
+        {
+          "role": "campus",
+          "url": "https://swlhs.swisd.net/apps/news/article/1560216?categoryId=18910"
+        },
+        {
+          "role": "federal-campus",
+          "url": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=484095012867&Search=1"
+        },
+        {
+          "role": "current-uil",
+          "url": "https://www.uiltexas.org/files/alignments/6abb.pdf"
+        },
+        {
+          "role": "district-athletics",
+          "url": "https://www.swisd.net/apps/pages/index.jsp?pREC_ID=2318366&type=d&uREC_ID=2624505"
+        },
+        {
+          "role": "distinct-legacy-christian-campus",
+          "url": "https://lcasa.org/contact_us"
+        }
+      ],
+      "fullSeasonParticipation": "NOT_A_SEPARATE_TEAM",
+      "varsityGames": null,
+      "countsAsOrdinaryVerified": false,
+      "status": "SOURCE_VERIFIED_PENDING_PRODUCTION",
+      "addsOrdinaryTeamCertificate": false,
+      "resolutionScope": "TERMINAL_HISTORICAL_STATUS_ONLY"
+    },
+    {
+      "id": "uil:pathway-academy",
+      "slug": "pathway-academy",
+      "originalBatch": 39,
+      "registryStatus": "NOT_REVIEWED",
+      "disposition": "VERIFIED_SCHOOL_ANNOUNCED_SEASON_CONCLUSION",
+      "sourceCheckedAt": "2026-12-25",
+      "claim": "School public October 13 announcement establishes varsity season conclusion effective October 10 due insufficient available athletes and safety. School-team Hudl archive and independent October 9 game coverage establish earlier varsity activity but not a complete schedule, scores, results, forfeits or guaranteed restart.",
+      "announcementDate": "2026-10-13",
+      "effectiveDate": "2026-10-10",
+      "schoolAccount": "pathwayacademytx",
+      "sources": [
+        {
+          "role": "school-announcement",
+          "url": "https://www.instagram.com/p/DeddIAPRHti/"
+        },
+        {
+          "role": "school-team-varsity-archive",
+          "url": "https://fan.hudl.com/usa/tx/big-spring/organization/194043/pathway-academy/team/948245/boys-varsity-football"
+        },
+        {
+          "role": "revised-uil",
+          "url": "https://www.uiltexas.org/files/alignments/FB2AD2_Rvsd10-19.pdf"
+        },
+        {
+          "role": "official-school-athletics",
+          "url": "https://www.pathwayhc.org/athletics"
+        },
+        {
+          "role": "corroborating-announcement-report",
+          "url": "https://www.firstalert7.com/2026/10/14/pathway-academy-suspends-2026-football-season/"
+        }
+      ],
+      "fullSeasonParticipation": "CONCLUDED_EFFECTIVE_2026-10-10_COMPLETE_RECORD_UNKNOWN",
+      "varsityGames": null,
+      "countsAsOrdinaryVerified": false,
+      "addsOrdinaryTeamCertificate": false,
+      "status": "SOURCE_VERIFIED_PENDING_PRODUCTION",
+      "resolutionScope": "TERMINAL_HISTORICAL_STATUS_ONLY"
+    }
+  ]
+}

@@ -175,6 +175,27 @@ const operatorRecords: TexasEventRecord[] = [
     "lastVerifiedAt": "2026-12-23",
     "lastUpdatedAt": "2026-12-23",
     "sourceName": "The LaSalle Hotel official event and restaurant menu"
+  },
+  {
+    "id": "curated-bryan-operator:bryan-st-andrews-music-play:2027-01-08",
+    "slug": "bryan-st-andrews-music-play",
+    "title": "Music Play with Ms. Patty at Saint Andrew’s",
+    "summary": "Saint Andrew’s dated event confirms January 8 at 9:30 a.m. in downtown Bryan. The free class is for infants, toddlers and preschoolers with their caregivers; singing and movement are part of the program. The dated calendar reserves until 10:30 a.m., while the program page lists its usual end at 10:15 a.m.; check with the church before arranging a tight departure. Use the church’s Music Play program page for first-visit registration guidance.",
+    "guidePath": "/events?location=county%3Abrazos&start=2027-01-08&end=2027-01-08#calendar",
+    "startDate": "2027-01-08",
+    "startTime": "9:30 AM",
+    "endTime": "10:30 AM",
+    "venueName": "Saint Andrew’s Episcopal Church · 217 W. 26th Street",
+    "city": "Bryan",
+    "countySlug": "brazos",
+    "countyName": "Brazos County",
+    "region": "prairies-lakes",
+    "category": "culture",
+    "officialEventUrl": "https://standrewsbcs.org/event/music-play-with-ms-patty/2027-01-08/",
+    "status": "scheduled",
+    "lastVerifiedAt": "2026-12-24",
+    "lastUpdatedAt": "2026-12-24",
+    "sourceName": "Saint Andrew’s Episcopal Church — dated event calendar and Music Play program"
   }
 ];
 

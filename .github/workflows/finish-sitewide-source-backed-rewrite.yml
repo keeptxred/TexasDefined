@@ -206,6 +206,16 @@ jobs:
               -f target_url="$url" >/dev/null
             # Exact-head, synchronous protected merge: no persistent auto-merge request.
             [[ "$pr" =~ ^[1-9][0-9]*$ ]]
+            if [[ -z "$batch_number" ]]; then
+              ready_fence="$RUNNER_TEMP/sitewide-ready-football-fence-$main_sha.sh"
+              git show "$main_sha:scripts/ci/ready-football-intake-fence.sh" > "$ready_fence"
+              ready_decision="$(bash "$ready_fence" "$REPO" "$main_sha")"
+              case "$ready_decision" in
+                defer:*) echo "Editorial PR left open for the existing scheduled finisher: $ready_decision" >> "$GITHUB_STEP_SUMMARY"; exit 0 ;;
+                allow:*) ;;
+                *) echo "::error::Invalid ready football reservation result"; exit 1 ;;
+              esac
+            fi
             [[ "$(git ls-remote --exit-code origin refs/heads/main | cut -f1)" == "$main_sha" ]] || continue
             result="$(gh api --method PUT "repos/$REPO/pulls/$pr/merge" -f sha="$validated_sha" -f merge_method=merge)"
             jq -e '.merged==true and (.sha|test("^[0-9a-f]{40}$"))' <<<"$result" >/dev/null

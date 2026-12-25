@@ -227,14 +227,39 @@ export async function research({team,today,clock=new Date(),fetchFeed=limitedTex
   const heads=await Promise.all(REVIEW_PAGES.map(head));
   return compileResearch({team,today,headResults:heads,feeds,checkedAt:clock.toISOString()});
 }
+// Use only the separately approved editorial ledger in scheduled research; never
+// turn search headlines, raw third-party results or a future date into a final.
+export function reviewedRegionalSnapshot(team,registry,today){
+  if(registry.schemaVersion!==1||registry.season!=='2026'||!Array.isArray(registry.verifiedFinals))throw Error('Invalid reviewed football ledger');
+  const matches=registry.verifiedFinals.filter(r=>r.slug==='comal-canyon-lake'&&r.date==='2026-11-27');
+  if(!matches.length)return team;
+  if(matches.length!==1)throw Error('Duplicate Canyon Lake regional review');
+  const row=matches[0], game=team.season.games.find(g=>g.date===row.date);
+  if(!game||game.opponent!==row.opponent||row.opponent!=='Comal Davenport'||row.verificationMethod!=='manual-editorial-review'||!/^2026-\d{2}-\d{2}$/.test(row.verifiedAt)||row.verifiedAt<row.date||row.outcome!==undefined||!Number.isInteger(row.pointsFor)||!Number.isInteger(row.pointsAgainst)||Math.min(row.pointsFor,row.pointsAgainst)<0||row.pointsFor===row.pointsAgainst)throw Error('Invalid Canyon Lake regional review');
+  const a=new URL(row.primarySourceUrl),b=new URL(row.secondarySourceUrl);
+  if(a.protocol!=='https:'||b.protocol!=='https:'||a.hostname===b.hostname)throw Error('Regional review needs distinct HTTPS sources');
+  if(row.verifiedAt>today||row.date>=today)return team;
+  const result=(row.pointsFor>row.pointsAgainst?'W ':'L ')+row.pointsFor+'–'+row.pointsAgainst;
+  if(game.result&&game.result!==result)throw Error('Conflicting published Canyon Lake final');
+  const updated=structuredClone(team);
+  updated.season.games.find(g=>g.date===row.date).result=result;
+  const summary=scoreSnapshot(updated,today);
+  updated.season.record=summary.record+' overall · '+summary.districtRecord+' district (reviewed through Nov. 27)';
+  updated.season.verifiedAt=row.verifiedAt;
+  updated.season.latestResultSourceUrl=row.primarySourceUrl;
+  return updated;
+}
+
 async function main(){
   const mode=process.argv[2];
   assert.ok(['--validate','--research'].includes(mode),'Usage: --validate or --research');
-  const team=readEditorial(readFileSync(SOURCE,'utf8'));
+  const rawTeam=readEditorial(readFileSync(SOURCE,'utf8'));
+  const ledger=JSON.parse(readFileSync('src/data/high-school-football/football-manually-verified-finals-2026.snapshot.json','utf8'));
+  const today=texasToday();
+  const team=reviewedRegionalSnapshot(rawTeam,ledger,today);
   assert.equal(SEARCH_QUERIES.length,4);
   assert.equal(REVIEW_PAGES.length,5);
   for(const item of REVIEW_PAGES)assert.ok(isSafePublicUrl(item.url));
-  const today=texasToday();
   scoreSnapshot(team,today);
   if(mode==='--validate'){console.log('PASS: Canyon Lake weekly RSS discovery, current team score arithmetic and official-source inventory');return;}
   const report=await research({team,today});

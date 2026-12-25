@@ -680,3 +680,16 @@ test('First Responder, Alamo and Johnson City Lights exact late-December 2026 re
   for(const phrase of ['general lighting is from about 5:45 p.m. until midnight','PEC headquarters display has its own 6 p.m.–midnight hours','Courthouse is at 101 E. Pecan Drive','headquarters oak-tree display is at 201 S. Avenue F','open free nightly 6 p.m.–midnight through January 3, 2027','December 23 and December 26–31','not December 24–25','Do not assume parking at the PEC headquarters is available']) assert.ok(j.includes(phrase),phrase);
   assert.doesNotMatch(j,/PEC display at 101 E\. Pecan/);
 });
+
+test('December 24 source reconciliation keeps full and targeted reviews distinct', () => {
+  const inventory = collectEventPageRefreshInventory();
+  const bySlug = new Map(inventory.permanent.map(e => [e.slug, e]));
+  assert.ok(bySlug.get('johnson-city-christmas-lights-spectacular').sourceCheckedAt >= '2026-12-23');
+  assert.ok(bySlug.get('concho-christmas-tour-of-lights').sourceCheckedAt >= '2026-12-24');
+  const holiday = fs.readFileSync('src/data/major-event-expanded-authority-tranche57.server.ts','utf8');
+  const concho = holiday.slice(holiday.indexOf('slug: "concho-christmas-tour-of-lights"'), holiday.indexOf('\n  },',holiday.indexOf('slug: "concho-christmas-tour-of-lights"')));
+  for(const phrase of ['December 31 as 6–9 p.m.', 'Thursday until 10 p.m.', 'both dates are past', 'no admission fee', 'suggested $8 donation','community-hosts']) assert.ok(concho.includes(phrase),phrase);
+  const sand = fs.readFileSync('src/data/major-event-expanded-authority-tranche15.server.ts','utf8');
+  for(const phrase of ['official 2027 event page confirmed January 7–16','Etix ticket seller','individual ticket inventory, prices','https://ectorcountycoliseum.com/event/sandhills-stock-show-rodeo-2027/','An AXS listing for January 17']) assert.ok(sand.includes(phrase),phrase);
+  assert.ok(bySlug.get('sandhills-stock-show-rodeo').sourceUrl === 'https://sandhillsstockshow.com/' || bySlug.get('sandhills-stock-show-rodeo').sourceUrl === 'https://sandhillsssr.com/');
+});

@@ -1,0 +1,39 @@
+import assert from 'node:assert/strict';
+const allowed = Object.freeze({
+ 'uil:mesquite-ptaa':{slug:'mesquite-ptaa',batch:34,disposition:'VERIFIED_REVISED_ALIGNMENT_REMOVAL',fullSeasonParticipation:'UNKNOWN',roles:{'original-alignment':'https://realignment.uiltexas.org/alignments/2026/3AD2FB2026.pdf','revision-date':'https://www.uiltexas.org/football/alignments/archives','revised-alignment':'https://www.uiltexas.org/files/alignments/3AD2FB_Rvsd3-31.pdf','campus':'https://texas.ptaa.org/mesquite/','federal-campus':'https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=480145113251&Search=1','corroborating-report-not-full-season':'https://sports.yahoo.com/articles/big-spring-pathway-cancels-football-205240857.html'}},
+ 'featured:san-antonio-legacy':{slug:'san-antonio-legacy',batch:45,disposition:'VERIFIED_ARCHIVED_DUPLICATE_ALIAS',fullSeasonParticipation:'NOT_A_SEPARATE_TEAM',roles:{'campus':'https://swlhs.swisd.net/apps/news/article/1560216?categoryId=18910','federal-campus':'https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=484095012867&Search=1','current-uil':'https://www.uiltexas.org/files/alignments/6abb.pdf','district-athletics':'https://www.swisd.net/apps/pages/index.jsp?pREC_ID=2318366&type=d&uREC_ID=2624505','distinct-legacy-christian-campus':'https://lcasa.org/contact_us'}},
+ 'uil:pathway-academy':{"slug":"pathway-academy","batch":39,"disposition":"VERIFIED_SCHOOL_ANNOUNCED_SEASON_CONCLUSION","fullSeasonParticipation":"CONCLUDED_EFFECTIVE_2026-10-10_COMPLETE_RECORD_UNKNOWN","roles":{"school-announcement":"https://www.instagram.com/p/DeddIAPRHti/","school-team-varsity-archive":"https://fan.hudl.com/usa/tx/big-spring/organization/194043/pathway-academy/team/948245/boys-varsity-football","revised-uil":"https://www.uiltexas.org/files/alignments/FB2AD2_Rvsd10-19.pdf","official-school-athletics":"https://www.pathwayhc.org/athletics","corroborating-announcement-report":"https://www.firstalert7.com/2026/10/14/pathway-academy-suspends-2026-football-season/"}}
+});
+export function validateInitialHeldDispositionCandidates(reg, overlay){
+ assert.equal(overlay.schemaVersion,1);
+ assert.equal(overlay.baseRegistryGitBlob,'ea1322df4c5055b0bb62c40317b668050db9a65d');
+ assert.equal(reg.batch.number,53);assert.equal(reg.batch.state,'VERIFIED_BATCH_053_COMPLETE');
+ assert.deepEqual(reg.counts,{uil:1268,other:24,total:1292,VERIFIED:1284,IMPLEMENTED:0,NOT_REVIEWED:8});
+ assert.equal(reg.completedBatches.length,53);assert.equal(reg.schoolRecords.length,1292);
+ assert.equal(reg.schoolRecords.filter(r=>r.status==='VERIFIED').length,1284);
+ const held=reg.schoolRecords.filter(r=>r.status==='NOT_REVIEWED');
+ assert.equal(held.length,8);assert.equal(held.filter(r=>r.batch===null).length,0);
+ assert.equal(new Set(reg.schoolRecords.map(r=>r.id)).size,1292);
+ assert.equal(overlay.cases.length,3);assert.deepEqual(overlay.cases.map(c=>c.id),Object.keys(allowed));
+ for(const c of overlay.cases){
+  const v=allowed[c.id];assert.ok(v);
+  const row=held.find(r=>r.id===c.id);assert.ok(row);
+  assert.equal(row.slug,v.slug);assert.equal(row.batch,v.batch);assert.equal(c.slug,v.slug);assert.equal(c.originalBatch,v.batch);assert.equal(c.registryStatus,'NOT_REVIEWED');
+  assert.equal(c.disposition,v.disposition);assert.equal(c.fullSeasonParticipation,v.fullSeasonParticipation);assert.equal(c.resolutionScope,c.id==='uil:mesquite-ptaa'?'PARTIAL_ALIGNMENT_ONLY_PARTICIPATION_UNRESOLVED':'TERMINAL_HISTORICAL_STATUS_ONLY');
+  assert.equal(c.countsAsOrdinaryVerified,false);assert.equal(c.addsOrdinaryTeamCertificate,false);assert.equal(c.varsityGames,null);
+  assert.equal(c.status,'SOURCE_VERIFIED_PENDING_PRODUCTION');assert.equal(c.sourceCheckedAt,'2026-12-25');assert.ok(!Object.hasOwn(c,'productionAcceptance'));
+  assert.equal(c.sources.length,Object.keys(v.roles).length);assert.equal(new Set(c.sources.map(x=>x.role)).size,c.sources.length);
+  assert.deepEqual(Object.fromEntries(c.sources.map(x=>[x.role,x.url])),v.roles);
+  if(c.id==='uil:mesquite-ptaa'){
+   assert.deepEqual(c.school,{nces:'480145113251',address:'3200 Oates Dr, Mesquite, TX 75150',county:'dallas'});
+   assert.deepEqual(c.remainingDistrict,['Dallas Gateway Charter Academy','Dallas Madison','Inspired Vision Academy Dallas','Maypearl','Scurry-Rosser','Trinity Leadership Cedar Hill']);
+  }else if(c.id==='featured:san-antonio-legacy'){
+   assert.equal(c.starterSourcePosition,227);assert.equal(c.canonical.id,'uil:southwest-legacy');assert.equal(c.canonical.slug,'southwest-legacy');assert.equal(c.canonical.nces,'484095012867');
+   const actual=reg.schoolRecords.filter(r=>r.id===c.canonical.id);assert.equal(actual.length,1);assert.equal(actual[0].status,'VERIFIED');assert.equal(actual[0].batch,47);assert.equal(actual[0].acceptanceEvidenceArtifact,c.canonical.acceptanceEvidenceArtifact);
+  }else{
+   assert.equal(c.id,'uil:pathway-academy');assert.equal(c.schoolAccount,'pathwayacademytx');assert.equal(c.announcementDate,'2026-10-13');assert.equal(c.effectiveDate,'2026-10-10');assert.ok(!Object.hasOwn(c,'verifiedSeasonRecord'));assert.ok(!Object.hasOwn(c,'scores'));
+  }
+ }
+ // Initial source disposition is not yet a signed reader-facing acceptance.
+ return Object.freeze({ordinaryVerified:reg.counts.VERIFIED,historicalHeld:held.length,sourceDispositionCandidates:overlay.cases.length,terminalSourceResolvableCandidates:overlay.cases.filter(x=>x.resolutionScope==='TERMINAL_HISTORICAL_STATUS_ONLY').length,partialSourceStatusCandidates:overlay.cases.filter(x=>x.resolutionScope==='PARTIAL_ALIGNMENT_ONLY_PARTICIPATION_UNRESOLVED').length,signedTerminalStatusDispositions:0,signedPartialStatusDispositions:0,signedStatusDispositions:0,participationUnknownAmongDispositionCandidates:overlay.cases.filter(x=>x.fullSeasonParticipation==='UNKNOWN').length,completeSeasonRecordCertifiedAmongDispositionCandidates:0,remainingWithoutSourceDisposition:held.length-overlay.cases.length,unresolvedTechnicalStatus:held.length,unassigned:0});
+}

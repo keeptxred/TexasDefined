@@ -695,10 +695,10 @@ const records: ChristmasAuthorityRecord[] = [
     category: "seasonal",
     startDate: "2026-12-05",
     endDate: "2026-12-31",
-    dateNote: "Concho Christmas Celebration confirms the San Angelo drive-through Tour of Lights December 5–31, 2026, daily 6–10 p.m. Sunday–Thursday and 6 p.m.–midnight Friday–Saturday. The 2.5-mile route enters at Bryant Boulevard and First Street (598 W. First Street). There is no mandatory entry ticket, and any voluntary donation must not be presented as a required fee.",
+    dateNote: "Concho Christmas Celebration confirms the San Angelo drive-through Tour of Lights December 5–31, 2026, daily 6–10 p.m. Sunday–Thursday and 6 p.m.–midnight Friday–Saturday; the organizer’s Community Hosts page separately lists December 31 as 6–9 p.m., so plan for that earlier cutoff and confirm before travel. The 2.5-mile route enters at Bryant Boulevard and First Street (598 W. First Street). There is no mandatory entry ticket, and any voluntary donation must not be presented as a required fee.",
     venue: "Concho River / 598 W. First Street",
     officialUrl: "https://www.conchochristmascelebration.com/tour-of-lights",
-    sourceCheckedAt: "2026-11-30",
+    sourceCheckedAt: "2026-12-24",
     whyItMatters: "Concho Christmas is a long-running San Angelo community tradition built around a 2.5-mile drive of roughly three million lights along the Concho River. Unlike timed walk-through ticket destinations, the Tour of Lights is vehicle-based with no required admission charge and a suggested donation.",
     quickFacts: [
       {
@@ -707,7 +707,7 @@ const records: ChristmasAuthorityRecord[] = [
       },
       {
         label: "Sunday–Thursday",
-        value: "6–10 p.m."
+        value: "6–10 p.m.; December 31 host schedule lists 6–9 p.m."
       },
       {
         label: "Friday–Saturday",
@@ -733,15 +733,15 @@ const records: ChristmasAuthorityRecord[] = [
       },
       {
         title: "Choose a day by crowd tolerance",
-        body: "The published 2026 schedule runs December 5–31, 6–10 p.m. Sunday through Thursday and until midnight on Fridays and Saturdays. A weeknight may be calmer, although weather and school vacation schedules affect demand."
+        body: "The published 2026 schedule runs December 5–31, 6–10 p.m. Sunday through Thursday and until midnight on Fridays and Saturdays. The December 24 review found the organizer’s Community Hosts page specifically listing 6–9 p.m. on December 31, although the general visitor schedule shows Thursday until 10 p.m. Plan for the earlier cutoff and reconfirm with the organizer. A weeknight may be calmer, although weather and school vacation schedules affect demand."
       },
       {
         title: "Know what free means",
         body: "The organization states there is no admission fee and requests a suggested $8 donation per vehicle. Do not describe the donation as a mandatory $8 ticket or sell third-party admission."
       },
       {
-        title: "Do the opening-night festivities separately",
-        body: "The December 5 tree lighting begins at 5:15 p.m. at Concho Avenue and Chadbourne Street; the downtown parade follows at 6 p.m. Arrive on foot for these downtown events, then plan the vehicle light-tour route separately."
+        title: "Opening-night festivities are already past",
+        body: "The organizer’s 2026 homepage identifies the December 5 tree lighting at 5:15 p.m. and parade at 6 p.m.; both dates are past. The remaining visitor activity is the drive-through Tour of Lights. Do not infer another parade or tree lighting from the separate older detail pages."
       },
       {
         title: "Add downtown San Angelo",
@@ -774,8 +774,7 @@ const records: ChristmasAuthorityRecord[] = [
         url: "https://www.conchochristmascelebration.com/"
       },
       { label: "Official driving and tall-vehicle routes", url: "https://www.conchochristmascelebration.com/concho-christmas-celebration-driving-route" },
-      { label: "Community tree lighting", url: "https://www.conchochristmascelebration.com/tree-lighting-ceremony" },
-      { label: "Downtown parade", url: "https://www.conchochristmascelebration.com/parade" }
+      { label: "Community Hosts — December 31 special hours", url: "https://www.conchochristmascelebration.com/community-hosts" }
     ]
   },
   {

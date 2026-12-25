@@ -1433,11 +1433,11 @@ const BATCH008_EDITORIAL: Record<string, FootballProgramEditorial> = {
   },
   'cameron-yoe': {
     slug: 'cameron-yoe',
-    intro: "Cameron Yoe is 11–1 overall and 6–1 in district through November 20, 2026, after beating Edna and Orangefield in the playoffs. The Yoemen face Lorena again November 27 in Salado. The program has four state championships, six title-game appearances and 49 playoff trips. The October 23 Little River Academy win has conflicting score and forfeit reports; both are identified below.",
+    intro: "Cameron Yoe finished 11–2 overall and 6–1 in district after a 21–62 regional-semifinal loss to Lorena on November 27 in Salado. The program has four state championships, six title-game appearances and 49 playoff trips. The October 23 Little River Academy win has conflicting score and forfeit reports; both are identified below.",
     theme: { accentHex: '#7A263A', label: 'Original TexasDefined maroon editorial treatment; no Cameron ISD logo or school-owned photography reproduced.' },
     seo: {
       title: 'Cameron Yoe Football | 2026 Scores, Aaron Babino & 4 State Titles',
-      description: 'Cameron Yoe football: 11–1 through Nov. 20, 50–48 area-round win over Orangefield, Nov. 27 Lorena rematch, Aaron Babino and four state titles.'
+      description: 'Cameron Yoe football: 11–2 final, 50–48 area-round win over Orangefield, 21–62 regional loss to Lorena, Aaron Babino and four state titles.'
     },
     coach: {
       name: 'Aaron Babino',
@@ -1504,7 +1504,7 @@ const BATCH008_EDITORIAL: Record<string, FootballProgramEditorial> = {
       { date: 'October 23, 2026', title: 'Academy win carries conflicting score treatment', body: 'KBTX reports Cameron 31-13 in a played game; MaxPreps currently shows Cameron 13-10 with an FF label. The disagreement remains visible.', sourceUrl: 'https://www.kbtx.com/2026/10/24/cameron-yoe-stays-perfect-tops-academy-31-13/', sourceLabel: 'KBTX local postgame report' },
       { date: 'November 13, 2026', title: 'Bi-district win over Edna', body: 'KBTX, AP and both team schedules report a 35–28 Cameron Yoe victory. Some other scoreboard feeds reported 14–7; the ledger uses the corroborated local report and AP final, not the conflicting feed.', sourceUrl: 'https://www.kbtx.com/2026/11/08/2026-brazos-valley-high-school-football-playoff-pairings-results/', sourceLabel: 'KBTX playoff results; AP and both current team schedules corroborate' },
       { date: 'November 20, 2026', title: 'Area-round win in three overtimes', body: 'Cameron Yoe defeated Orangefield 50–48. Houston Chronicle and Beaumont Enterprise report the same final; the current MaxPreps schedule records three overtimes. An inconsistent 54–48 game-page entry is not used.', sourceUrl: 'https://www.beaumontenterprise.com/sports/high-school/article/high-school-football-second-round-playoff-scores-22542847.php', sourceLabel: 'Beaumont Enterprise area-round report, cross-checked against Houston Chronicle and the team schedule' },
-      { date: 'November 27, 2026', title: 'Scheduled regional semifinal against Lorena', body: 'Lorena ISD lists the rematch at 7 p.m. Central at Salado Eagle Stadium, 640 Thomas Arnold Road, Salado. Check school athletics before traveling for changes and ticket details.', sourceUrl: 'https://www.lorenaisd.net/apps/events/2026/11/27/63105883/?id=5', sourceLabel: 'Lorena ISD official event calendar, checked November 24' }
+      { date: 'November 27, 2026', title: 'Regional semifinal final against Lorena', body: 'Lorena defeated Cameron Yoe 62–21 on November 27 at Salado Eagle Stadium. The school calendar documents the site; the UIL-linked bracket and KBTX corroborate the final.', sourceUrl: 'https://www.kbtx.com/2026/11/08/2026-brazos-valley-high-school-football-playoff-pairings-results/', sourceLabel: 'KBTX regional semifinal final, confirmed by UIL-linked bracket' }
     ],
     overview: [
       'C.H. Yoe High School is in Cameron, Milam County, at 303 E. 12th Street.',
@@ -1512,14 +1512,14 @@ const BATCH008_EDITORIAL: Record<string, FootballProgramEditorial> = {
       'UIL places Cameron Yoe in Class 3A Division I District 12 for 2026-28.',
       "The program owns four state titles, six title-game appearances and 49 playoff appearances according to Dave Campbell's.",
       'The October 23 Little River Academy win has conflicting score and forfeit reports. KBTX and AP corroborate the November 13 Edna final of 35–28; other feeds list 14–7. Houston Chronicle and Beaumont Enterprise corroborate the November 20 Orangefield final of 50–48; an inconsistent game-page entry lists 54–48.',
-      'The regional semifinal is scheduled for November 27 at 7 p.m. in Salado, against the Lorena team that won their November 6 district game 64–14.'
+      'Lorena won the November 27 regional semifinal in Salado 62–21, distinct from the November 6 district result of 64–14.'
     ],
     faq: [
       { question: 'Who coaches Cameron Yoe football in 2026?', answer: 'Aaron Babino. Cameron ISD officially lists him as Athletic Director / Head Football Coach.' },
       { question: 'How many state football titles has Cameron Yoe won?', answer: 'Four: 1981, 2012, 2013 and 2014.' },
       { question: 'What happened in the Cameron Yoe-Little River Academy game?', answer: 'KBTX reports a played 31-13 Cameron win on October 23. MaxPreps currently shows a 13-10 Cameron win marked FF. TexasDefined preserves the source conflict.' },
-      { question: 'What is Cameron Yoe’s 2026 football record?', answer: 'Through November 20, Cameron Yoe is 11–1 overall and 6–1 in district, including wins over Edna and Orangefield. The October 23 win has conflicting score reports.' },
-      { question: 'When and where is Cameron Yoe’s next playoff game?', answer: 'Lorena ISD lists Friday, November 27 at 7 p.m. at Salado Eagle Stadium, 640 Thomas Arnold Road, Salado. Confirm game and ticket details with school athletics before traveling.' },
+      { question: 'How did Cameron Yoe finish the 2026 season?', answer: 'Cameron Yoe finished 11–2 overall and 6–1 in district after losing to Lorena in the regional semifinal. The October 23 win has conflicting score reports.' },
+      { question: 'What happened in Cameron Yoe’s regional semifinal?', answer: 'Lorena defeated Cameron Yoe 62–21 on November 27 at Salado Eagle Stadium, ending the Yoemen’s playoff run.' },
       { question: 'Where does Cameron Yoe play?', answer: "Dave Campbell's identifies Yoe Field as the program stadium; playoff games can be played at neutral sites." }
     ]
   },

@@ -71,3 +71,50 @@ export function editorialRotationFence({batch,sha,mainCommittedAt,deployRuns,chr
   if (now - committed <= minutes(8)) return 'defer: new exact pending main awaits source deployment visibility';
   return 'defer: football intake remains assigned without protected transition';
 }
+
+// A same-repository, ready exact next intake owns the brief pre-merge interval
+// before its assignment is present on main. Branch names only discover possible
+// candidates: the exact registry reversal is the reservation evidence.
+const same = (a,b) => JSON.stringify(a) === JSON.stringify(b);
+export function readyFootballIntakeCandidates({registry,sha,repo,pulls}) {
+  if (!fullSha(sha) || repo !== 'keeptxred/TexasDefined' || !Array.isArray(pulls) || !registry || !Array.isArray(registry.schoolRecords)) bad('ready-intake list');
+  if (pendingFootballBatch(registry.batch) !== null || registry.batch.number < 39) return [];
+  if (!Array.isArray(registry.completedBatches) || !same(registry.completedBatches.at(-1),registry.batch) ||
+      registry.schoolRecords.some(r=>!r || typeof r.id!=='string' || typeof r.slug!=='string' || typeof r.status!=='string' || !Object.hasOwn(r,'batch')) ||
+      new Set(registry.schoolRecords.map(r=>r.id)).size!==registry.schoolRecords.length ||
+      new Set(registry.schoolRecords.map(r=>r.slug)).size!==registry.schoolRecords.length) bad('current certified registry identity/history');
+  // Once the exact final ordinary roster is exhausted, held reservations are not a next batch.
+  if (!registry.schoolRecords.some(r=>r.status==='NOT_REVIEWED' && r.batch===null)) return [];
+  const label = String(registry.batch.number + 1).padStart(3,'0');
+  const branch = new RegExp('^(?:draft/football-b'+label+'-(?:parallel-implementation|parallel-preview|intake)|ops/football-b'+label+'-protected-intake)-[0-9]{8}$');
+  const candidates = [];
+  for (const p of pulls) {
+    if (!p || typeof p.headRef !== 'string') bad('ready-intake head metadata');
+    if (!branch.test(p.headRef)) continue;
+    if (!id(p.number) || typeof p.draft !== 'boolean' || typeof p.state !== 'string' || typeof p.baseRef !== 'string' || !fullSha(p.baseSha) || !fullSha(p.headSha)) bad('ready-intake PR metadata');
+    if (p.state === 'open' && !p.draft && p.baseRef === 'main' && p.baseSha === sha && p.headRepo === repo) candidates.push(p);
+  }
+  return candidates;
+}
+export function readyFootballIntakeFence({registry,sha,repo,pull,candidate}) {
+  if (!readyFootballIntakeCandidates({registry,sha,repo,pulls:[pull]}).length) return 'allow: no ready exact next football candidate';
+  if (!candidate || !candidate.batch || !Array.isArray(candidate.schoolRecords) || !Array.isArray(candidate.completedBatches)) bad('candidate registry readback');
+  const batch = candidate.batch, next = registry.batch.number + 1;
+  const eligible = registry.schoolRecords.filter(r=>r.status==='NOT_REVIEWED' && r.batch===null).slice(0,25);
+  const slugs = eligible.map(r=>r.slug), ids = new Set(eligible.map(r=>r.id));
+  if (!eligible.length || ids.size !== eligible.length || new Set(slugs).size !== eligible.length) return 'allow: no exact next football intake';
+  if (batch.number !== next || batch.state !== 'ASSIGNED_BATCH_'+String(next).padStart(3,'0') ||
+      batch.assignmentBranch !== pull.headRef || !same(batch.slugs,slugs) ||
+      batch.individuallyVerified !== 0 || batch.remainingAssigned !== eligible.length ||
+      batch.remainingToVerify !== eligible.length || batch.maxSchoolsPerBatch !== 25 ||
+      batch.noNextBatchAssigned !== true || !Number.isSafeInteger(batch.implementedOnBranch) ||
+      batch.implementedOnBranch < 0 || batch.implementedOnBranch > eligible.length ||
+      batch.remainingToImplement !== eligible.length - batch.implementedOnBranch)
+    return 'allow: candidate does not match exact next intake';
+  // Only the selected rows may change, and only their batch assignment.
+  // An exact field-level reconstruction preserves prior certificates, counts,
+  // holds and the final predecessor history. It also excludes a preview that
+  // has not undergone formal intake, even if its title or branch looks right.
+  const expected = {...registry,batch,schoolRecords:registry.schoolRecords.map(r=>ids.has(r.id)?{...r,batch:next}:r)};
+  return same(candidate,expected) ? 'defer: ready exact next football intake PR #'+pull.number : 'allow: candidate registry is not exact next intake';
+}

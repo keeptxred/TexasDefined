@@ -10,7 +10,7 @@ const WILSON_STATUS={
     ],
     [
       "Why is the October 8 fixture not certified?",
-      "The school’s athletics page describes football among sports available in junior high and high school but does not publish a distinct varsity football schedule. Earlier regional reporting described a varsity pause, while later secondary score listings identify an October 8 game with Holy Cross Catholic Academy. Holy Cross’s publicly linked September 5 revised schedule instead lists middle-school Plainview Classical on October 8 and a varsity open date October 9. It may predate a later change. The conflicting record does not independently establish a current varsity game, result, forfeit or cancellation."
+      "The school’s athletics page describes football among sports available in junior high and high school but does not publish a distinct varsity football schedule. TownTalk Radio’s February 3, 2026 report attributes a two-season varsity pause to then-superintendent Wesley Jones’s open letter, citing low player numbers. We have not located the original letter. KCBD’s October 8 scoreboard reported Holy Cross Catholic Academy 46, Wilson 0 under 1A; the scoreboard does not independently identify the grade level or establish that Wilson fielded a varsity team. Holy Cross’s publicly linked September 5 revised schedule instead lists middle-school Plainview Classical on October 8 and a varsity open date October 9. It may predate a later change. The conflicting record does not independently establish a current varsity game, result, forfeit or cancellation."
     ],
     [
       "What would establish the current program?",
@@ -37,7 +37,9 @@ const WILSON_STATUS={
     [
       "Earlier Holy Cross revised football schedule",
       "https://files.ecatholic.com/1406/documents/2026/9/FB%202026-1.pdf?t=1788658581000"
-    ]
+    ],
+    ["TownTalk Radio, February 3, 2026 realignment report","https://towntalkradio.com/uil-realignment-brings-familiar-challenges-and-new-opportunities-for-terry-county-schools/"],
+    ["KCBD, October 8, 2026 reported score","https://www.kcbd.com/2026/10/09/end-zone-final-scores-highlights-thursday-oct-8/"]
   ],
   "internal": [
     [
