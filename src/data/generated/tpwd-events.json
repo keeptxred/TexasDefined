@@ -1,19 +1,7 @@
 {
-  "generatedAt": "2026-12-24T17:48:15.454Z",
+  "generatedAt": "2026-12-25T15:18:51.861Z",
   "sourceUrl": "https://tpwd.texas.gov/calendar",
   "events": [
-    {
-      "title": "Afternoon Bayfront Birding (Registration Required)",
-      "startDate": "2026-12-24",
-      "parkKey": "goose-island",
-      "officialUrl": "https://tpwd.texas.gov/calendar/goose-island/volunteer-birding-programs/afternoon-bayfront-birding-registration-required/2026-12-24"
-    },
-    {
-      "title": "Electric Tram Tour",
-      "startDate": "2026-12-24",
-      "parkKey": "estero-llano-grande",
-      "officialUrl": "https://tpwd.texas.gov/calendar/estero-llano-grande/electric-tram-tour/2026-12-24"
-    },
     {
       "title": "Big Tree Birding (Registration Required)",
       "startDate": "2026-12-25",
@@ -493,6 +481,18 @@
       "startDate": "2026-12-27",
       "parkKey": "sheldon-lake",
       "officialUrl": "https://tpwd.texas.gov/calendar/sheldon-lake/guided-hike-8/2026-12-27"
+    },
+    {
+      "title": "Guided Hike at Enchanted Rock Backcountry Area",
+      "startDate": "2026-12-27",
+      "parkKey": "enchanted-rock",
+      "officialUrl": "https://tpwd.texas.gov/calendar/enchanted-rock/guided-hike-at-new-property/guided-hike-at-new-northern-enchanted-rock-property-2/2026-12-27"
+    },
+    {
+      "title": "Guided Hike at Southern Enchanted Rock Property",
+      "startDate": "2026-12-27",
+      "parkKey": "enchanted-rock",
+      "officialUrl": "https://tpwd.texas.gov/calendar/enchanted-rock/guided-hike-at-new-property/guided-hike-at-south-enchanted-rock-sna-1/2026-12-27"
     },
     {
       "title": "Hike to the Valley Spring Creek Waterfall",
@@ -1797,7 +1797,7 @@
       "officialUrl": "https://tpwd.texas.gov/calendar/dinosaur-valley/track-talk-10/2027-01-01"
     },
     {
-      "title": "Trekking Into 2027!",
+      "title": "Trekking Into 2027! (ALL SPOTS FOR THE HIKE HAVE BEEN BOOKED)",
       "startDate": "2027-01-01",
       "parkKey": "copper-breaks",
       "officialUrl": "https://tpwd.texas.gov/calendar/copper-breaks/trekking-into-2027-1/2027-01-01"
@@ -2929,6 +2929,12 @@
       "startDate": "2027-01-15",
       "parkKey": "lake-somerville-state-park-nails-creek-unit",
       "officialUrl": "https://tpwd.texas.gov/calendar/lake-somerville-state-park-nails-creek-unit/geocaching-101-2/2027-01-15"
+    },
+    {
+      "title": "History of Enchanted Rock Campfire Chat",
+      "startDate": "2027-01-15",
+      "parkKey": "enchanted-rock",
+      "officialUrl": "https://tpwd.texas.gov/calendar/enchanted-rock/campfire-chats/history-of-erock-campfire-chat/2027-01-15"
     },
     {
       "title": "Journey Through the Post Oak Savannah",
@@ -5281,6 +5287,12 @@
       "startDate": "2027-03-21",
       "parkKey": "government-canyon",
       "officialUrl": "https://tpwd.texas.gov/calendar/government-canyon/activities-committee-events/spring-has-sprung-2/2027-03-21"
+    },
+    {
+      "title": "Log in and Learn",
+      "startDate": "2027-03-25",
+      "parkKey": "caprock-canyons",
+      "officialUrl": "https://tpwd.texas.gov/calendar/caprock-canyons/log-in-and-learn-2/2027-03-25"
     }
   ]
 }
