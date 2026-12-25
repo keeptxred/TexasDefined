@@ -1,0 +1,327 @@
+{
+  "sourceCommit": "0e862225cbc4b7eca7fb71a1fa325b25a45661ee",
+  "workerVersion": "e6017e12-d720-4c21-895e-257c9eb39017",
+  "deployRun": 51716734246,
+  "deployAttempt": 1,
+  "ledgerId": 8835850948,
+  "evidenceRun": 51719235275,
+  "evidenceAttempt": 1,
+  "chromeJobId": 159881626099,
+  "artifactId": 17823215457,
+  "bytes": 69628303,
+  "sha256": "4023acae9b40d7ff24e1016d47174d9e8462bb7453ae3e58feea83e38557e96a",
+  "sl": [
+    "waco",
+    "waco-connally",
+    "waco-la-vega",
+    "waco-midway",
+    "waco-university",
+    "wall",
+    "waller",
+    "wallis-brazos",
+    "walnut-springs",
+    "warren",
+    "waskom",
+    "water-valley",
+    "waxahachie",
+    "waxahachie-life",
+    "weatherford",
+    "weimar",
+    "welch-dawson",
+    "wellington",
+    "wellman-union",
+    "weslaco",
+    "weslaco-east",
+    "west",
+    "west-columbia-columbia",
+    "west-mesquite",
+    "west-orange-stark"
+  ],
+  "county": {
+    "waco": "mclennan",
+    "waco-connally": "mclennan",
+    "waco-la-vega": "mclennan",
+    "waco-midway": "mclennan",
+    "waco-university": "mclennan",
+    "wall": "tom-green",
+    "waller": "harris",
+    "wallis-brazos": "austin",
+    "walnut-springs": "bosque",
+    "warren": "tyler",
+    "waskom": "harrison",
+    "water-valley": "tom-green",
+    "waxahachie": "ellis",
+    "waxahachie-life": "ellis",
+    "weatherford": "parker",
+    "weimar": "colorado",
+    "welch-dawson": "dawson",
+    "wellington": "collingsworth",
+    "wellman-union": "terry",
+    "weslaco": "hidalgo",
+    "weslaco-east": "hidalgo",
+    "west": "mclennan",
+    "west-columbia-columbia": "brazoria",
+    "west-mesquite": "dallas",
+    "west-orange-stark": "orange"
+  },
+  "ids": {
+    "waco": {
+      "slug": "waco",
+      "mascot": "Lions",
+      "sourceUrl": "https://ath.wacoisd.org/schools/waco-high-school/overview",
+      "sourceLabel": "Official school, district, or governing-body mascot evidence",
+      "verifiedAt": "2026-12-17"
+    },
+    "waco-connally": {
+      "slug": "waco-connally",
+      "mascot": "Cadets",
+      "sourceUrl": "https://highschool.connally.org/",
+      "sourceLabel": "Official school, district, or governing-body mascot evidence",
+      "verifiedAt": "2026-12-17"
+    },
+    "waco-la-vega": {
+      "slug": "waco-la-vega",
+      "mascot": "Pirates",
+      "sourceUrl": "https://www.lavegaisd.org/departments/athletics",
+      "sourceLabel": "Official school, district, or governing-body mascot evidence",
+      "verifiedAt": "2026-12-17"
+    },
+    "waco-midway": {
+      "slug": "waco-midway",
+      "mascot": "Panthers",
+      "sourceUrl": "https://www.midwayisd.org/businesses-organizations",
+      "sourceLabel": "Midway ISD branding",
+      "verifiedAt": "2026-09-19"
+    },
+    "waco-university": {
+      "slug": "waco-university",
+      "mascot": "Trojans",
+      "sourceUrl": "https://ath.wacoisd.org/schools/university-high-school/overview-uhs-trojans",
+      "sourceLabel": "Official school, district, or governing-body mascot evidence",
+      "verifiedAt": "2026-12-17"
+    },
+    "wall": {
+      "slug": "wall",
+      "mascot": "Hawks",
+      "sourceUrl": "https://www.wallisd.net/live_feeds/14006927/",
+      "sourceLabel": "Official school, district, or governing-body mascot evidence",
+      "verifiedAt": "2026-12-17"
+    },
+    "waller": {
+      "slug": "waller",
+      "mascot": "Bulldogs",
+      "sourceUrl": "https://whs.wallerisd.net/",
+      "sourceLabel": "Official school, district, or governing-body mascot evidence",
+      "verifiedAt": "2026-12-17"
+    },
+    "wallis-brazos": {
+      "slug": "wallis-brazos",
+      "mascot": "Cougars",
+      "sourceUrl": "https://www.brazosisd.net/upload/common/02%20Sports%20Schedules%202025-2026/2025%20Football%20Schedule.pdf#page=1",
+      "sourceLabel": "Official school, district, or governing-body mascot evidence",
+      "verifiedAt": "2026-12-17"
+    },
+    "walnut-springs": {
+      "slug": "walnut-springs",
+      "mascot": "Hornets",
+      "sourceUrl": "https://www.walnutspringsisd.net/about",
+      "sourceLabel": "Official school, district, or governing-body mascot evidence",
+      "verifiedAt": "2026-12-17"
+    },
+    "warren": {
+      "slug": "warren",
+      "mascot": "Warriors",
+      "sourceUrl": "https://www.warrenisd.net/live-feed?page_no=3",
+      "sourceLabel": "Official school, district, or governing-body mascot evidence",
+      "verifiedAt": "2026-12-17"
+    },
+    "waskom": {
+      "slug": "waskom",
+      "mascot": "Wildcats",
+      "sourceUrl": "https://www.waskomisd.net/57647_4",
+      "sourceLabel": "Official school, district, or governing-body mascot evidence",
+      "verifiedAt": "2026-12-17"
+    },
+    "water-valley": {
+      "slug": "water-valley",
+      "mascot": "Wildcats",
+      "sourceUrl": "https://www.wvisd.net/article/2600209",
+      "sourceLabel": "Official school, district, or governing-body mascot evidence",
+      "verifiedAt": "2026-12-17"
+    },
+    "waxahachie": {
+      "slug": "waxahachie",
+      "mascot": "Indians",
+      "colors": "Green and White",
+      "sourceUrl": "https://www.wisd.org/departments/public-relations",
+      "sourceLabel": "Waxahachie ISD",
+      "verifiedAt": "2026-09-19"
+    },
+    "waxahachie-life": {
+      "slug": "waxahachie-life",
+      "mascot": "Mustangs",
+      "sourceUrl": "https://lifeschool.net/life-school-news/mustangs-on-the-rise-life-waxahachie-football-builds-a-turnaround-worth-celebrating-builtdifferent",
+      "sourceLabel": "Official school, district, or governing-body mascot evidence",
+      "verifiedAt": "2026-12-17"
+    },
+    "weatherford": {
+      "slug": "weatherford",
+      "mascot": "Kangaroos",
+      "colors": "Roo Blue and White",
+      "sourceUrl": "https://www.weatherfordisd.com/apps/pages/index.jsp?pREC_ID=923739&type=d&uREC_ID=423370",
+      "sourceLabel": "Weatherford ISD mascot history",
+      "verifiedAt": "2026-09-19"
+    },
+    "weimar": {
+      "slug": "weimar",
+      "mascot": "Wildcats",
+      "sourceUrl": "https://www.weimarisd.org/live-feed",
+      "sourceLabel": "Official school, district, or governing-body mascot evidence",
+      "verifiedAt": "2026-12-17"
+    },
+    "welch-dawson": {
+      "slug": "welch-dawson",
+      "mascot": "Dragons",
+      "sourceUrl": "https://www.dawsonisd.us/football-3",
+      "sourceLabel": "Official school, district, or governing-body mascot evidence",
+      "verifiedAt": "2026-12-17"
+    },
+    "wellington": {
+      "slug": "wellington",
+      "mascot": "Skyrockets",
+      "sourceUrl": "https://www.wellingtonisd.net/live-feed?page_no=2",
+      "sourceLabel": "Official school, district, or governing-body mascot evidence",
+      "verifiedAt": "2026-12-17"
+    },
+    "wellman-union": {
+      "slug": "wellman-union",
+      "mascot": "Wildcats",
+      "sourceUrl": "https://wellman.esc17.net/",
+      "sourceLabel": "Official school, district, or governing-body mascot evidence",
+      "verifiedAt": "2026-12-17"
+    },
+    "weslaco": {
+      "slug": "weslaco",
+      "mascot": "Panthers",
+      "sourceUrl": "https://www.wisd.us/about-us/history",
+      "sourceLabel": "Official school, district, or governing-body mascot evidence",
+      "verifiedAt": "2026-12-17"
+    },
+    "weslaco-east": {
+      "slug": "weslaco-east",
+      "mascot": "Wildcats",
+      "sourceUrl": "https://www.wisd.us/about-us/history",
+      "sourceLabel": "Official school, district, or governing-body mascot evidence",
+      "verifiedAt": "2026-12-17"
+    },
+    "west": {
+      "slug": "west",
+      "mascot": "Trojans",
+      "sourceUrl": "https://hs.westisd.net/trojan-academy",
+      "sourceLabel": "Official school, district, or governing-body mascot evidence",
+      "verifiedAt": "2026-12-17"
+    },
+    "west-columbia-columbia": {
+      "slug": "west-columbia-columbia",
+      "mascot": "Roughnecks",
+      "sourceUrl": "https://www.cbisd.com/live_feeds/12407063",
+      "sourceLabel": "Official school, district, or governing-body mascot evidence",
+      "verifiedAt": "2026-12-17"
+    },
+    "west-mesquite": {
+      "slug": "west-mesquite",
+      "mascot": "Wranglers",
+      "colors": "Burnt Orange and White",
+      "sourceUrl": "https://westmesquitehighschool.mesquiteisd.org/who-we-are",
+      "sourceLabel": "West Mesquite High School",
+      "verifiedAt": "2026-09-19"
+    },
+    "west-orange-stark": {
+      "slug": "west-orange-stark",
+      "mascot": "Mustangs",
+      "sourceUrl": "https://www.woccisd.net/o/hs/article/3150847",
+      "sourceLabel": "Official school, district, or governing-body mascot evidence",
+      "verifiedAt": "2026-12-17"
+    }
+  },
+  "eligible": [
+    "waco",
+    "waco-connally",
+    "waco-midway",
+    "waco-university",
+    "wall",
+    "waller",
+    "warren",
+    "waskom",
+    "water-valley",
+    "waxahachie",
+    "waxahachie-life",
+    "weatherford",
+    "weimar",
+    "welch-dawson",
+    "weslaco",
+    "weslaco-east",
+    "west",
+    "west-columbia-columbia",
+    "west-mesquite",
+    "west-orange-stark"
+  ],
+  "staged": [
+    "waco-la-vega",
+    "wallis-brazos",
+    "walnut-springs",
+    "wellington",
+    "wellman-union"
+  ],
+  "sourceBlobs": {
+    ".github/workflows/check-football-authority-official-sources.yml": "a4139be1ba9c7379ee55712f11e96116d7a0fe72",
+    ".github/workflows/deploy-production.yml": "e167ea117c3edc4bb943f19a4f084ffab0bdb536",
+    ".github/workflows/football-b051-parallel-draft.yml": "2073780fd98a3b19fd35fbd880a657aef52b9062",
+    ".github/workflows/verify-football-b051-production.yml": "0549e4603e93d2f99b85bafa3eb1735e0210f23d",
+    "docs/football-authority/REGISTRY.json": "b4b381180891d1b204128b5781db05cae46c65e0",
+    "docs/football-authority/official-source-watch.json": "29f3a591541f39bf249225282f27c9cb56f24ed1",
+    "docs/football-authority/preparation/BATCH051-SOURCE-RESERVATION.json": "5a5dac85fba49a0bc2d2fffd88915c55a569c8f4",
+    "docs/football-authority/preparation/BATCH051-SOURCE-WATCH-PROPOSAL.json": "bb279bbd3344500bb8964adffff5bd91e5fe653e",
+    "scripts/ci/football-b035-allen-score-control.mjs": "c9cfc3188e5632593a0a56eed01eb8f59cad9978",
+    "scripts/ci/football-b041-intake.test.mjs": "c855d14dd60840b2cd198e4c3dce36f126e83a92",
+    "scripts/ci/football-b047-formal-intake.test.mjs": "5b3441c90d5f4e5ef129b8a17ff16177c7481fa0",
+    "scripts/ci/football-b048-parallel-route.test.mjs": "851c90711e26429174194a1484a81b7289e2ecb4",
+    "scripts/ci/football-b049-formal-intake.test.mjs": "3889470da98939c880bde4b8bb185c3287530931",
+    "scripts/ci/football-b050-formal-intake.test.mjs": "e2965dccb0110ecbba045df0badc81108a23855c",
+    "scripts/ci/football-b050-graduation.test.mjs": "e966f41cad94d0f130f5e64f5ac01ec1bcbe037f",
+    "scripts/ci/football-b050-intake.mjs": "ffab57fc1828ab95b8d5db23effe6ea658e4bf13",
+    "scripts/ci/football-b051-authority-depth.test.mjs": "3e4a8f9eb04fd7bbdfe8225b48d58a317bdabcbd",
+    "scripts/ci/football-b051-draft-scope.test.mjs": "b66e5b54d60a6f03045a7593030e345d672f2bfd",
+    "scripts/ci/football-b051-formal-intake.test.mjs": "dff51d81c26bb4ff68b414f82d2b76de19a93c16",
+    "scripts/ci/football-b051-intake.mjs": "05cf295ca398c535c3ca2ec03f30bbfaec6543cc",
+    "scripts/ci/football-b051-runtime-prep.test.mjs": "f4c3287c364af859523e09135895dd3c92af57ef",
+    "scripts/ci/football-b051-title-control.mjs": "dd88e65e264c66fbf840717b6aba48a58e8b7cad",
+    "scripts/ci/verify-football-b019-25-source-wiring.mjs": "3b622a8bd224af82d7f6c02ac88a9ea4ecbac167",
+    "scripts/ci/verify-football-b020-25-source-wiring.mjs": "b9f773577da62721b0534e8b7a5f510b408fa0bd",
+    "scripts/ci/verify-football-b021-25-source-wiring.mjs": "cec19c5b1319820023bf4b78ffb13ac402f5280a",
+    "scripts/ci/verify-football-b022-25-source-wiring.mjs": "02cfe1584feb4839cfcbe21cf1cc0ad417b6ec7b",
+    "scripts/ci/verify-football-b023-25-source-wiring.mjs": "f52784a1950c4acca6dc178af81ba1be293cccbd",
+    "scripts/ci/verify-football-b024-25-source-wiring.mjs": "b2f4e42e416e6c31949345c000b8a2005be240b6",
+    "scripts/ci/verify-football-b025-25-source-wiring.mjs": "447e8601d2641b38c7f4dc4f2fcdf0bc59cfc1bc",
+    "scripts/ci/verify-football-b026-25-source-wiring.mjs": "b587a3e89d292d04397f6f86891b68b2ef31c686",
+    "scripts/ci/verify-football-b027-25-source-wiring.mjs": "57c848434dbc244339e915958d99277c0e65d807",
+    "scripts/ci/verify-football-b051-draft-browser.mjs": "a563e039a3df4473772d9d7438da3f20cf571d1c",
+    "scripts/ci/verify-football-b051-production.mjs": "5e731ed0e1a202c11c83e5b331f20240fc0983fc",
+    "scripts/data/check-football-authority-official-sources.mjs": "2ae2bd1ac42a5e6ecc3960dd9805cce93016bf80",
+    "scripts/data/check-football-authority-official-sources.test.mjs": "4b9125114d112819491290460896b61949f004b1",
+    "scripts/data/validate-high-school-football-platform.mjs": "90b2ee71f1052a5aa0c043d498aee4ff9f2d9e7e",
+    "src/data/high-school-football/batch051-authority-fifth-five.ts": "d1e3779ddf80420c87cbcf320334f03486327856",
+    "src/data/high-school-football/batch051-authority-first-five.ts": "d110d4f2e8da02d7ca7cadece698cb9a1241f165",
+    "src/data/high-school-football/batch051-authority-fourth-five.ts": "b01eb6f96e316c03d4dc91512200cff06e50163f",
+    "src/data/high-school-football/batch051-authority-second-five.ts": "0c775b652ee1436e48bb93976ec36dd6d02bd31a",
+    "src/data/high-school-football/batch051-authority-third-five.ts": "8499506ac04d0f8e994ba40ec0407e8b84f83666",
+    "src/data/high-school-football/batch051-county-edges.ts": "2d4b177d9b4368af38a776e34de6c1dd563f31b8",
+    "src/data/high-school-football/batch051-runtime-prep.ts": "1037405423b7a1e187c82744415eb0319247455a",
+    "src/data/high-school-football/football-manually-verified-finals-2026.snapshot.json": "0afceb186bf2106f4cbf0977c159697c70021732",
+    "src/data/high-school-football/football-program-profile.server.ts": "cdc224a4a9ea066fc9998afaba14a366a4557b2e",
+    "src/data/high-school-football/google-index-eligibility.generated.json": "32f88377aecb637eda76323869aab5f061bce5e0",
+    "src/data/high-school-football/school-identities.ts": "1a2e4b43e453b8c987ea1fbaf67eb6a5592f60da",
+    "src/routes/$kind.$slug.lazy.tsx": "7e232641533828e936f65709edb09f762b01e00e",
+    "src/routes/texas-high-school-football-teams_.$slug.lazy.tsx": "8132a703e7afc0c07cf462a269f472e9a13ec9bd"
+  }
+}
