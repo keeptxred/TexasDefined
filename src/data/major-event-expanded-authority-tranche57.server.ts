@@ -203,6 +203,7 @@ const records: ChristmasAuthorityRecord[] = [
   {
     slug: "santas-wonderland-college-station",
     name: "Santa's Wonderland Christmas Experience 2026–27",
+    seoTitle: "Santa's Wonderland 2026–27: Tickets & Hours",
     city: "College Station",
     countySlug: "brazos",
     countyName: "Brazos County",
@@ -236,7 +237,7 @@ const records: ChristmasAuthorityRecord[] = [
     planningSections: [
       {
         title: "Check which nights actually operate",
-        body: "The operating windows are November 13–15, November 20–29 and December 2–January 3. Thanksgiving opens at 6 p.m.; Christmas Eve and Christmas Day open at 4 p.m. Weekend opening times can be earlier. Choose an operating date before buying parking."
+        body: "The operating windows are November 13–15, November 20–29 and December 2–January 3. The operator’s attendance calendar checked December 23 lists December 24 as 4–11 p.m., December 25 as 4 p.m.–midnight, December 26 as 3 p.m.–midnight, December 27 as 3–11 p.m., December 28–31 as 5–11 p.m., January 1 as 4 p.m.–midnight, January 2 as 3 p.m.–midnight and January 3 as 3–11 p.m. These are posted Central-time hours, not a promise that every activity or ticket remains available. Choose a date before buying parking."
       },
       {
         title: "Understand admission versus add-ons",
@@ -248,15 +249,15 @@ const records: ChristmasAuthorityRecord[] = [
       },
       {
         title: "Plan for outdoor terrain and changing weather",
-        body: "Wear layers and walking shoes for an outdoor evening. Outside food and drinks are restricted, with exceptions for infant needs and food allergies; only service animals are permitted. Obtain a hand stamp before leaving if you intend to return. Weather can affect operations; check accessibility and weather notices for your chosen visit."
+        body: "Wear layers and walking shoes for an outdoor evening. Outside food and drinks are restricted, with exceptions for infant needs and food allergies; only service animals are permitted. Obtain a hand stamp before leaving if you intend to return. The park’s December 23 rain-policy review confirms a conditional same-season general-admission raincheck for eligible paid, redeemed admissions when management verifies at least 60 consecutive minutes of rainfall during operating hours. Request within 48 hours; no cash refund, parking or premium experiences included. Late-season guests should consider the limited remaining operating dates; severe weather may suspend attractions."
       },
       {
         title: "Build the College Station itinerary realistically",
         body: "An evening at Santa's Wonderland can consume most of the night. Put Texas A&M-area landmarks, Bryan restaurants or museums earlier in the day and consider nearby lodging if driving from Houston or Austin with small children."
       },
       {
-        title: "Avoid outdated historical price claims",
-        body: "On November 21, the operator listed gate tickets at $59.95 for adults and $54.95 for children ages 3–12. Its online any-day prices were $51.20 and $41 including ticket fees, before sales tax. A separate Super Saver offer ($40 adult, $35 child) was advertised through November 22 for eligible dates only; do not assume it is still available."
+        title: "Compare the remaining 2026–27 ticket windows",
+        body: "The operator’s December 23 pricing page advertised Christmas Savings single-day admission for December 21–30: $42.20 adult or $37.20 child age 3–12, including the $2.25 ticket fee but excluding tax; the advertised sale ends December 27 at 11:59 p.m. For December 31–January 3 it listed $33.20 adult and $28.20 child, including that fee before tax. Gate listings remain $59.95 adult and $54.95 child. These dated offers are not guaranteed current prices or ticket inventory; use official checkout and do not assume a past sale remains active."
       }
     ],
     relatedLinks: [
@@ -285,7 +286,8 @@ const records: ChristmasAuthorityRecord[] = [
         url: "https://www.santas-wonderland.com/attendance-forecast"
       },
       { label: "Official parking and arrival guidance", url: "https://www.santas-wonderland.com/parking" },
-      { label: "Official visitor FAQ", url: "https://www.santas-wonderland.com/faqs" }
+      { label: "Official visitor FAQ", url: "https://www.santas-wonderland.com/faqs" },
+      { label: "Official rain policy (checked December 23, 2026)", url: "https://www.santas-wonderland.com/rain-policy" }
     ],
     occurrenceWindows: [
       { label: "Opening weekend", startDate: "2026-11-13", endDate: "2026-11-15" },
@@ -303,7 +305,7 @@ const records: ChristmasAuthorityRecord[] = [
     category: "seasonal",
     startDate: "2026-11-19",
     endDate: "2027-01-03",
-    dateNote: "Houston Zoo Lights operates select nights November 19, 2026–January 3, 2027, 5:30–10:30 p.m. (last entry 9:30). Zoo Lights is closed December 9 and 24, OPEN Christmas night December 25 while daytime zoo admission is closed, and closes early at 9:30 p.m. on New Year’s Eve December 31.",
+    dateNote: "Houston Zoo Lights operates select nights November 19, 2026–January 3, 2027, 5:30–10:30 p.m. (last entry 9:30). Zoo Lights is closed December 9 and 24, OPEN Christmas night December 25 while daytime zoo admission is closed, and closes early at 9:30 p.m. on New Year’s Eve December 31; the usual final-entry time does not establish the cutoff on that shorter night.",
     venue: "Houston Zoo, Hermann Park",
     officialUrl: "https://www.houstonzoo.org/events/zoolights/",
     sourceCheckedAt: "2026-11-21",
@@ -341,11 +343,11 @@ const records: ChristmasAuthorityRecord[] = [
       },
       {
         title: "Know the 2026 hours and exceptions",
-        body: "Zoo Lights runs on selected nights from November 19 through January 3, generally 5:30–10:30 p.m. with last entry at 9:30 p.m. December 9 and Christmas Eve are closed. On Thanksgiving and Christmas Day, the daytime zoo is closed but Zoo Lights opens at 5:30 p.m. New Year’s Eve December 31 has an earlier 9:30 p.m. closing, so check the date-specific event calendar."
+        body: "Zoo Lights runs on selected nights from November 19 through January 3, generally 5:30–10:30 p.m. with last entry at 9:30 p.m. December 9 and Christmas Eve are closed. On Thanksgiving and Christmas Day, the daytime zoo is closed but Zoo Lights opens at 5:30 p.m. New Year’s Eve December 31 has an earlier 9:30 p.m. closing. Do not assume the usual final-entry time applies to that shorter event; check date-specific tickets."
       },
       {
         title: "Choose your sensory experience",
-        body: "November 30 is a designated Sensory Inclusive Night with reduced volume and fewer flashing effects. Quiet spaces are available during the evening; visitors who prefer lower stimulation can plan around the designated November 30 program."
+        body: "November 30 was the designated sensory-friendly event for the 2026 season, with softer music and fewer flashing effects; it is a past date. The operator’s December 23 FAQ describes quiet spaces and trained personnel, but does not announce another dedicated sensory night. Contact the zoo for date-specific accommodations."
       },
       {
         title: "Expect thematic changes, not a carbon copy of last year",
@@ -357,7 +359,7 @@ const records: ChristmasAuthorityRecord[] = [
       },
       {
         title: "Pair with Houston without rushing",
-        body: "Use a museum or garden in daylight, have dinner, then take the separate evening walk. The zoo lists designated appreciation nights December 14 for seniors age 65+, December 15 for first responders and service members, December 16 for college students and December 17 for educators. Check eligibility, identification and admission terms before choosing a date."
+        body: "Use a museum or garden in daylight, have dinner, then take the separate evening walk. The December 14–17 appreciation events are past dates. The December 23 operator FAQ still describes a season-long 10% discount for military, emergency responders and educators with identification, up to five tickets. Santa’s Workshop was listed only through December 23; do not expect it on Christmas night or later. The zoo’s ticket portal lists a separate December 25 Christmas Night Package; verify its price, inclusions and actual availability directly before purchase."
       }
     ],
     relatedLinks: [
@@ -386,7 +388,8 @@ const records: ChristmasAuthorityRecord[] = [
         label: "Houston Zoo October 14 release",
         url: "https://www.houstonzoo.org/about/newsroom/txu-energy-presents-zoo-lights-tickets-now-available/"
       },
-      { label: "Houston Zoo operating hours and holiday exceptions", url: "https://www.houstonzoo.org/plan-your-visit/hours/" }
+      { label: "Houston Zoo operating hours and holiday exceptions (checked December 23, 2026)", url: "https://www.houstonzoo.org/plan-your-visit/hours/" },
+      { label: "Official Zoo Lights ticket portal and Christmas Night Package listing (checked December 23, 2026)", url: "https://ticket.houstonzoo.org/zoolights" }
     ],
     // The operator separately calls out Dec 9 and Dec 24 closures; do
     // not count those days as operating nights in the shared calendar.

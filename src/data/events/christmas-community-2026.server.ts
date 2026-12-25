@@ -603,7 +603,7 @@ const verifiedOccurrences: ReadonlyArray<Pick<TexasEventRecord,
     "venueName": "Lynn Creek Park · Joe Pool Lake",
     "officialEventUrl": "https://www.gptx.org/Community-Calendar/Prairie-Lights-2026",
     "sourceName": "City of Grand Prairie",
-    "summary": "Drive-through light display open nightly from 6–10 p.m. November 26–December 31. Check the city link for current pricing and ticket options.",
+    "summary": "Drive-through season November 26–December 31; gates open 6 p.m., but the entry line closes at 10 p.m. or capacity, whichever comes first. Check the operator status before leaving; Santa photos ended December 23.",
     "endDate": "2026-12-31"
   },
   {
@@ -3569,7 +3569,7 @@ const verifiedOccurrences: ReadonlyArray<Pick<TexasEventRecord,
     "venueName": "Dallas Zoo",
     "officialEventUrl": "https://www.dallaszoo.com/event/lights/",
     "sourceName": "Dallas Zoo",
-    "summary": "The last date-by-date published Zoo Lights window runs December 26–January 3, 5:30–9 p.m. Verify specific holiday hours with the ticketing calendar before traveling."
+    "summary": "The last published Zoo Lights window runs December 26–January 3, generally 5:30–9 p.m. The December 30 calendar has conflicting closing hours; confirm actual hours and your ticket before travel."
   },
   {
     "slug": "grapevine-north-pole-express-final",

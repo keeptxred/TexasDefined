@@ -51,6 +51,10 @@
       "url": "https://www.vanalstyneisd.org/apps/pages/index.jsp?pREC_ID=945460&type=d&uREC_ID=435073"
     },
     {
+      "slug": "van-horn",
+      "url": "https://www.fabensisd.net/departments/athletics/sports/football/schedule"
+    },
+    {
       "slug": "van-vleck",
       "url": "https://high-school.vvisd.org/vvhs-athletic-schedules-info"
     },
@@ -93,8 +97,7 @@
   ],
   "excluded": [
     "uplift-hampton-prep",
-    "utopia",
-    "van-horn"
+    "utopia"
   ],
   "requirements": "Rebind to then-current certified predecessor; merge these exact rows into existing scheduled source watch only upon protected intake after source revalidation; no watch changes yet."
 }

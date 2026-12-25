@@ -140,8 +140,8 @@ export const BATCH050_RUNTIME = [
     "countySource": "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=481599001171",
     "name": "Van Horn Eagles",
     "mascot": "Eagles",
-    "sourceUrl": "https://www.ccaisd.net/athletic-handbook-2025-26",
-    "verifiedAt": "2026-12-20",
+    "sourceUrl": "https://ccaisd.net/athletic-handbook-2025-26",
+    "verifiedAt": "2026-12-24",
     "schedule": "https://www.fabensisd.net/departments/athletics/sports/football/schedule"
   },
   {
@@ -257,7 +257,6 @@ export const BATCH050_RUNTIME = [
 ] as const;
 export const BATCH050_PRESERVED_IDENTITY_SLUGS = ["tyler","tyler-legacy"] as const;
 
-// Draft runtime excludes all unresolved participation/placement/mascot cases.
-// The 23-row source candidate remains intact for later evidence reconciliation.
-export const BATCH050_DRAFT_RUNTIME = BATCH050_RUNTIME.filter(({slug}) => slug !== 'van-horn');
+// Van Horn current mascot proof recovered; other two holds are still outside the 23-row draft.
+export const BATCH050_DRAFT_RUNTIME = BATCH050_RUNTIME;
 export const BATCH050_COUNTY_EDGES = BATCH050_DRAFT_RUNTIME.map(({slug, county, name}) => ({slug, county, name, context: 'Verified school campus in this county; confirm the game venue separately.'}));

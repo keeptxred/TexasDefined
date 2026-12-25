@@ -51,11 +51,11 @@ export const BATCH050_VAN_HORN_AUTHORITY = {
     "description": "Identify the Van Horn Eagles, current UIL district and official varsity matchup evidence, including the Fabens schedule listing."
   },
   "overview": [
-    "Van Horn School is the Culberson County-Allamoore ISD campus at 200 West Seventh Street. Its official federal identifier is 481599001171. The district’s name, the campus address and the Van Horn UIL label describe the same program, not three schools. The district’s published 2026–27 athletic handbook explicitly calls the school team the Van Horn Eagles and includes football among its fall sports. Valentine ISD's January 2022 school report independently uses that same mascot; it concerns basketball, not football results.",
+    "Van Horn School is the Culberson County-Allamoore ISD campus at 200 West Seventh Street. Its official federal identifier is 481599001171. The district’s name, the campus address and the Van Horn UIL label describe the same program, not three schools. The district’s published 2026–27 athletic handbook, independently downloaded on December 24, identifies the team as the Van Horn Eagles and lists football among its fall sports. Valentine ISD's January 2022 school report independently uses that same mascot; it concerns basketball, not football results.",
     "The UIL football sheet revised October 19, 2026 lists Van Horn in 2A Division II District 4 with Eldorado, McCamey, Wink and Iraan. The previous cycle also included Sterling City, which is why prior opponent lists should not be substituted for the current district membership.",
     "Culberson County-Allamoore’s own calendar labels the August 14 2026 football trip to Alpine a scrimmage. This proves a scheduled activity and where the announcement directs readers, not a varsity regular-season result. Keep scrimmages separate when putting together any season timeline or account of district play.",
-    "Fabens ISD’s own 2026 varsity football schedule lists an August 28 game away at Van Horn High School, at 6 p.m. Mountain Time. This is affirmative evidence of a regular-season varsity fixture scheduled for Van Horn; it does not by itself document a final score. By contrast, a McCamey calendar entry located at Van Horn School names Anthony and McCamey as the teams, so that entry is not evidence of an Eagles game.",
-    "Start with the district’s calendar, the UIL alignment and the dated schedule supplied by the opposing school. The August 28 Fabens listing is one verified matchup, not a promise of a complete Van Horn schedule or a current gate/ticket arrangement. The campus address identifies the school, but check each host's event and local time before planning a visit."
+    "Fabens ISD’s 2026 varsity football schedule, previously checked December 20 and December 24, lists an August 28 game away at Van Horn High School, at 6 p.m. Mountain Time. This is affirmative evidence of a regular-season varsity fixture scheduled for Van Horn; it does not by itself document a final score. By contrast, a McCamey calendar entry located at Van Horn School names Anthony and McCamey as the teams, so that entry is not evidence of an Eagles game.",
+    "Start with the district’s calendar, the UIL alignment and the dated schedule supplied by the opposing school. The August 28 Fabens listing is dated evidence; later retrieval returned HTTP 403, so reconfirm current access before treating it as an active source. It is one verified scheduled matchup, not a promise of a complete Van Horn schedule or a current gate/ticket arrangement. The campus address identifies the school, but check each host's event and local time before planning a visit."
   ],
   "faq": [
     {
@@ -88,7 +88,7 @@ export const BATCH050_VAN_HORN_AUTHORITY = {
       "date": "2026–27",
       "title": "District handbook names the Van Horn Eagles",
       "body": "The athletic handbook establishes the official team name and identifies football as a fall sport.",
-      "sourceUrl": "https://www.ccaisd.net/athletic-handbook-2025-26",
+      "sourceUrl": "https://ccaisd.net/athletic-handbook-2025-26",
       "sourceLabel": "Culberson County-Allamoore ISD athletic handbook"
     },
     {
@@ -113,8 +113,8 @@ export const BATCH050_VAN_HORN_AUTHORITY = {
     "https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=481599001171",
     "https://realignment.uiltexas.org/alignments/2024/2AD2FB2024.pdf",
     "https://realignment.uiltexas.org/alignments/2026/2AD2FB2026.pdf",
-    "https://www.ccaisd.net/athletic-handbook-2025-26",
-    "https://drive.google.com/uc?export=download&id=1uoWlP6Xq8BvWDQrXOdOBcy9rKDWwAgGF",
+    "https://ccaisd.net/athletic-handbook-2025-26",
+    "https://drive.google.com/file/d/1uoWlP6Xq8BvWDQrXOdOBcy9rKDWwAgGF/view?usp=sharing",
     "https://www.fabensisd.net/departments/athletics/sports/football/schedule",
     "https://www.uiltexas.org/files/alignments/FB2AD2_Rvsd10-19.pdf",
     "https://www.valentineisd.com/article/622084",

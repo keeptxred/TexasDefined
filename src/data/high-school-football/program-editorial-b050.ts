@@ -19,7 +19,7 @@ for (const row of BATCH050_RUNTIME) {
 }
 export function getBatch050FootballEditorial(slug: string) { return profiles.get(slug); }
 
-// Draft entry point: historical Van Horn candidate has no freshly accessible written mascot proof.
+// Van Horn's written current mascot proof was physically recovered on December 24. Hampton and Utopia remain held.
 export function getBatch050DraftFootballEditorial(slug: string) {
- return slug === 'van-horn' ? undefined : getBatch050FootballEditorial(slug);
+ return getBatch050FootballEditorial(slug);
 }

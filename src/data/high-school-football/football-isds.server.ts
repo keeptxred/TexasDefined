@@ -1,4 +1,5 @@
 import { isB039PathwayRemovedSlug } from './b039-held-football-status';
+import { isB050NotCurrentUil } from './batch050-program-status';
 import { MESQUITE_PTAA_FOOTBALL_SLUG } from './mesquite-ptaa-football-status';
 import {
   loadAllFootballProgramsWithDirectory,
@@ -86,7 +87,7 @@ async function assembleFootballIsdDirectory(): Promise<BuiltFootballIsdDirectory
       heldProgramCount += 1;
       continue;
     }
-    if (isB039PathwayRemovedSlug(uilProgram.profilePath.split('/').at(-1))) {
+    if (isB039PathwayRemovedSlug(uilProgram.profilePath.split('/').at(-1)) || isB050NotCurrentUil(uilProgram.profilePath.split('/').at(-1))) {
       heldProgramCount += 1;
       continue;
     }
@@ -195,7 +196,7 @@ function verifiedGscFootballIsdProfile(slug: string): FootballIsdProfile | null 
   const evidence = verifiedFootballIsdAuthority(slug);
   if (!evidence) return null;
   const matched = UIL_FOOTBALL_PROGRAMS_2026.filter((program) =>
-    !isB039PathwayRemovedSlug(footballProgramProfilePath(program.schoolName).split('/').at(-1)) && verifiedFootballIsdBridge(program)?.districtName === evidence.districtName);
+    !isB039PathwayRemovedSlug(footballProgramProfilePath(program.schoolName).split('/').at(-1)) && !isB050NotCurrentUil(footballProgramProfilePath(program.schoolName).split('/').at(-1)) && verifiedFootballIsdBridge(program)?.districtName === evidence.districtName);
   if (matched.length !== 1) return null;
   const uilProgram = matched[0];
   const exact = UIL_FOOTBALL_EXACT_ENROLLMENTS_2026_28[uilProgram.sourceSchoolName];

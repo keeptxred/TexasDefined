@@ -26,7 +26,7 @@ function verifyRows(input){
  assert.ok(!guide.evidenceHold);
  if(keep){assert.deepEqual({slug:row.slug,mascot:row.mascot,sourceUrl:row.sourceUrl,verifiedAt:row.verifiedAt},keep);assert.equal(row.mascot,id.mascot);}
  else if(row.slug==='van-horn'){
- assert.deepEqual([row.mascot,row.sourceUrl,row.verifiedAt],['Eagles','https://www.ccaisd.net/athletic-handbook-2025-26','2026-12-20']);
+ assert.deepEqual([row.mascot,row.sourceUrl,row.verifiedAt],['Eagles','https://ccaisd.net/athletic-handbook-2025-26','2026-12-24']);
  assert.ok(guide.sources.includes(row.sourceUrl));
  assert.ok(guide.sources.includes('https://www.uiltexas.org/files/alignments/FB2AD2_Rvsd10-19.pdf'));
  assert.equal(row.schedule,'https://www.fabensisd.net/departments/athletics/sports/football/schedule');

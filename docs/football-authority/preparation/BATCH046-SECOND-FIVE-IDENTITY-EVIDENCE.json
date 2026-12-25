@@ -1,0 +1,40 @@
+{
+  "status": "SOURCE_PREP_ONLY",
+  "records": [
+    {
+      "slug": "savoy",
+      "mascot": "Cardinals",
+      "identitySource": "https://www.savoyisd.org/athletics",
+      "watch": "https://www.savoyisd.org/schedules",
+      "held": false
+    },
+    {
+      "slug": "schertz-clemens",
+      "mascot": "Buffaloes",
+      "identitySource": "https://www.scucisd.org/o/chs/page/athletics/",
+      "watch": "https://www.scucisd.org/o/chs/page/athletics/",
+      "held": false
+    },
+    {
+      "slug": "schertz-john-paul-ii",
+      "mascot": "Guardians",
+      "identitySource": "https://www.johnpaul2chs.org/athletics",
+      "watch": "https://www.johnpaul2chs.org/athletics",
+      "held": false
+    },
+    {
+      "slug": "schulenburg",
+      "mascot": "Shorthorns",
+      "identitySource": "https://www.schulenburgisd.net/78579_2",
+      "watch": "https://www.schulenburgisd.net/51301_3",
+      "held": false
+    },
+    {
+      "slug": "scurry-rosser",
+      "mascot": "Wildcats",
+      "identitySource": "https://srhs.scurry-rosser.com/o/srhs/live_feeds/12777603/",
+      "watch": "https://www.scurry-rosser.com/live-feed/",
+      "held": false
+    }
+  ]
+}

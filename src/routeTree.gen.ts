@@ -32,6 +32,7 @@ import { Route as TexasUniqueLodgingRouteImport } from './routes/texas-unique-lo
 import { Route as TexasUnemploymentRouteImport } from './routes/texas-unemployment'
 import { Route as TexasTwoStepRouteImport } from './routes/texas-two-step'
 import { Route as TexasTollTagsRouteImport } from './routes/texas-toll-tags'
+import { Route as TexasTitleInsuranceCalculatorRouteImport } from './routes/texas-title-insurance-calculator'
 import { Route as TexasTallTalesFolkloreRouteImport } from './routes/texas-tall-tales-folklore'
 import { Route as TexasTailgatingGuideRouteImport } from './routes/texas-tailgating-guide'
 import { Route as TexasSymbolsRouteImport } from './routes/texas-symbols'
@@ -39,6 +40,7 @@ import { Route as TexasStateFairRouteImport } from './routes/texas-state-fair'
 import { Route as TexasStargazingGuideRouteImport } from './routes/texas-stargazing-guide'
 import { Route as TexasSnakesGuideRouteImport } from './routes/texas-snakes-guide'
 import { Route as TexasSlangExplainedRouteImport } from './routes/texas-slang-explained'
+import { Route as TexasSellerNetProceedsCalculatorRouteImport } from './routes/texas-seller-net-proceeds-calculator'
 import { Route as TexasSecretaryOfStateRouteImport } from './routes/texas-secretary-of-state'
 import { Route as TexasScienceTechnologyIndustryRouteImport } from './routes/texas-science-technology-industry'
 import { Route as TexasSchoolDistrictPropertyTaxComparisonRouteImport } from './routes/texas-school-district-property-tax-comparison'
@@ -50,6 +52,7 @@ import { Route as TexasRockRockabillyRouteImport } from './routes/texas-rock-roc
 import { Route as TexasRockClimbingBoulderingGuideRouteImport } from './routes/texas-rock-climbing-bouldering-guide'
 import { Route as TexasRoadsideOdditiesRouteImport } from './routes/texas-roadside-oddities'
 import { Route as TexasResourcesRouteImport } from './routes/texas-resources'
+import { Route as TexasRentalPropertyCalculatorRouteImport } from './routes/texas-rental-property-calculator'
 import { Route as TexasRentVsBuyCalculatorRouteImport } from './routes/texas-rent-vs-buy-calculator'
 import { Route as TexasRefinanceSavingsCalculatorRouteImport } from './routes/texas-refinance-savings-calculator'
 import { Route as TexasRanchWaterGuideRouteImport } from './routes/texas-ranch-water-guide'
@@ -80,12 +83,15 @@ import { Route as TexasMortgageCalculatorRouteImport } from './routes/texas-mort
 import { Route as TexasLivingRouteImport } from './routes/texas-living'
 import { Route as TexasJobsWithoutFourYearDegreeRouteImport } from './routes/texas-jobs-without-four-year-degree'
 import { Route as TexasJazzRouteImport } from './routes/texas-jazz'
+import { Route as TexasInvestorPropertyScreenerRouteImport } from './routes/texas-investor-property-screener'
+import { Route as TexasInvestorMarketFinderRouteImport } from './routes/texas-investor-market-finder'
 import { Route as TexasIndustriesRouteImport } from './routes/texas-industries'
 import { Route as TexasIconsRouteImport } from './routes/texas-icons'
 import { Route as TexasHorsebackRidingGuideRouteImport } from './routes/texas-horseback-riding-guide'
 import { Route as TexasHomesteadSavingsCalculatorRouteImport } from './routes/texas-homestead-savings-calculator'
 import { Route as TexasHomeownershipCostCalculatorRouteImport } from './routes/texas-homeownership-cost-calculator'
 import { Route as TexasHomecomingMumsRouteImport } from './routes/texas-homecoming-mums'
+import { Route as TexasHomeRenovationRoiCalculatorRouteImport } from './routes/texas-home-renovation-roi-calculator'
 import { Route as TexasHomeInsuranceCalculatorRouteImport } from './routes/texas-home-insurance-calculator'
 import { Route as TexasHomeEquityGrowthCalculatorRouteImport } from './routes/texas-home-equity-growth-calculator'
 import { Route as TexasHomeEquityCalculatorRouteImport } from './routes/texas-home-equity-calculator'
@@ -123,6 +129,7 @@ import { Route as TexasConjuntoTejanoRouteImport } from './routes/texas-conjunto
 import { Route as TexasComptrollerRouteImport } from './routes/texas-comptroller'
 import { Route as TexasCollegeTownsRouteImport } from './routes/texas-college-towns'
 import { Route as TexasClosingCostCalculatorRouteImport } from './routes/texas-closing-cost-calculator'
+import { Route as TexasCityPropertyTaxRatesRouteImport } from './routes/texas-city-property-tax-rates'
 import { Route as TexasCitiesNatureJobsRouteImport } from './routes/texas-cities-nature-jobs'
 import { Route as TexasChiliConCarneHistoryRouteImport } from './routes/texas-chili-con-carne-history'
 import { Route as TexasChickenFriedSteakGuideRouteImport } from './routes/texas-chicken-fried-steak-guide'
@@ -130,6 +137,7 @@ import { Route as TexasCareerTrainingOptionsRouteImport } from './routes/texas-c
 import { Route as TexasCapitalDesignationsRouteImport } from './routes/texas-capital-designations'
 import { Route as TexasByTexasTxtRouteImport } from './routes/texas-by-texas-txt'
 import { Route as TexasBudgetPlannerRouteImport } from './routes/texas-budget-planner'
+import { Route as TexasBrrrrCalculatorRouteImport } from './routes/texas-brrrr-calculator'
 import { Route as TexasBreakfastTacoGuideRouteImport } from './routes/texas-breakfast-taco-guide'
 import { Route as TexasBrandOriginStoriesRouteImport } from './routes/texas-brand-origin-stories'
 import { Route as TexasBluesRouteImport } from './routes/texas-blues'
@@ -137,6 +145,7 @@ import { Route as TexasBlueNortherWeatherGuideRouteImport } from './routes/texas
 import { Route as TexasBirdsGuideRouteImport } from './routes/texas-birds-guide'
 import { Route as TexasAttorneyGeneralRouteImport } from './routes/texas-attorney-general'
 import { Route as TexasAgriculturalValuationCalculatorRouteImport } from './routes/texas-agricultural-valuation-calculator'
+import { Route as TexasAcreageConverterRouteImport } from './routes/texas-acreage-converter'
 import { Route as TaxCalculatorRouteImport } from './routes/tax-calculator'
 import { Route as StartABusinessInTexasRouteImport } from './routes/start-a-business-in-texas'
 import { Route as SportsVenuesRouteImport } from './routes/sports-venues'
@@ -707,6 +716,16 @@ const TexasTollTagsRoute = TexasTollTagsRouteImport.update({
   path: '/texas-toll-tags',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TexasTitleInsuranceCalculatorRoute =
+  TexasTitleInsuranceCalculatorRouteImport.update({
+    id: '/texas-title-insurance-calculator',
+    path: '/texas-title-insurance-calculator',
+    getParentRoute: () => rootRouteImport,
+  } as any).lazy(() =>
+    import('./routes/texas-title-insurance-calculator.lazy').then(
+      (d) => d.Route,
+    ),
+  )
 const TexasTallTalesFolkloreRoute = TexasTallTalesFolkloreRouteImport.update({
   id: '/texas-tall-tales-folklore',
   path: '/texas-tall-tales-folklore',
@@ -754,6 +773,16 @@ const TexasSlangExplainedRoute = TexasSlangExplainedRouteImport.update({
 } as any).lazy(() =>
   import('./routes/texas-slang-explained.lazy').then((d) => d.Route),
 )
+const TexasSellerNetProceedsCalculatorRoute =
+  TexasSellerNetProceedsCalculatorRouteImport.update({
+    id: '/texas-seller-net-proceeds-calculator',
+    path: '/texas-seller-net-proceeds-calculator',
+    getParentRoute: () => rootRouteImport,
+  } as any).lazy(() =>
+    import('./routes/texas-seller-net-proceeds-calculator.lazy').then(
+      (d) => d.Route,
+    ),
+  )
 const TexasSecretaryOfStateRoute = TexasSecretaryOfStateRouteImport.update({
   id: '/texas-secretary-of-state',
   path: '/texas-secretary-of-state',
@@ -835,6 +864,16 @@ const TexasResourcesRoute = TexasResourcesRouteImport.update({
 } as any).lazy(() =>
   import('./routes/texas-resources.lazy').then((d) => d.Route),
 )
+const TexasRentalPropertyCalculatorRoute =
+  TexasRentalPropertyCalculatorRouteImport.update({
+    id: '/texas-rental-property-calculator',
+    path: '/texas-rental-property-calculator',
+    getParentRoute: () => rootRouteImport,
+  } as any).lazy(() =>
+    import('./routes/texas-rental-property-calculator.lazy').then(
+      (d) => d.Route,
+    ),
+  )
 const TexasRentVsBuyCalculatorRoute =
   TexasRentVsBuyCalculatorRouteImport.update({
     id: '/texas-rent-vs-buy-calculator',
@@ -1048,6 +1087,24 @@ const TexasJazzRoute = TexasJazzRouteImport.update({
   path: '/texas-jazz',
   getParentRoute: () => rootRouteImport,
 } as any).lazy(() => import('./routes/texas-jazz.lazy').then((d) => d.Route))
+const TexasInvestorPropertyScreenerRoute =
+  TexasInvestorPropertyScreenerRouteImport.update({
+    id: '/texas-investor-property-screener',
+    path: '/texas-investor-property-screener',
+    getParentRoute: () => rootRouteImport,
+  } as any).lazy(() =>
+    import('./routes/texas-investor-property-screener.lazy').then(
+      (d) => d.Route,
+    ),
+  )
+const TexasInvestorMarketFinderRoute =
+  TexasInvestorMarketFinderRouteImport.update({
+    id: '/texas-investor-market-finder',
+    path: '/texas-investor-market-finder',
+    getParentRoute: () => rootRouteImport,
+  } as any).lazy(() =>
+    import('./routes/texas-investor-market-finder.lazy').then((d) => d.Route),
+  )
 const TexasIndustriesRoute = TexasIndustriesRouteImport.update({
   id: '/texas-industries',
   path: '/texas-industries',
@@ -1091,6 +1148,16 @@ const TexasHomecomingMumsRoute = TexasHomecomingMumsRouteImport.update({
 } as any).lazy(() =>
   import('./routes/texas-homecoming-mums.lazy').then((d) => d.Route),
 )
+const TexasHomeRenovationRoiCalculatorRoute =
+  TexasHomeRenovationRoiCalculatorRouteImport.update({
+    id: '/texas-home-renovation-roi-calculator',
+    path: '/texas-home-renovation-roi-calculator',
+    getParentRoute: () => rootRouteImport,
+  } as any).lazy(() =>
+    import('./routes/texas-home-renovation-roi-calculator.lazy').then(
+      (d) => d.Route,
+    ),
+  )
 const TexasHomeInsuranceCalculatorRoute =
   TexasHomeInsuranceCalculatorRouteImport.update({
     id: '/texas-home-insurance-calculator',
@@ -1357,6 +1424,14 @@ const TexasClosingCostCalculatorRoute =
   } as any).lazy(() =>
     import('./routes/texas-closing-cost-calculator.lazy').then((d) => d.Route),
   )
+const TexasCityPropertyTaxRatesRoute =
+  TexasCityPropertyTaxRatesRouteImport.update({
+    id: '/texas-city-property-tax-rates',
+    path: '/texas-city-property-tax-rates',
+    getParentRoute: () => rootRouteImport,
+  } as any).lazy(() =>
+    import('./routes/texas-city-property-tax-rates.lazy').then((d) => d.Route),
+  )
 const TexasCitiesNatureJobsRoute = TexasCitiesNatureJobsRouteImport.update({
   id: '/texas-cities-nature-jobs',
   path: '/texas-cities-nature-jobs',
@@ -1408,6 +1483,13 @@ const TexasBudgetPlannerRoute = TexasBudgetPlannerRouteImport.update({
 } as any).lazy(() =>
   import('./routes/texas-budget-planner.lazy').then((d) => d.Route),
 )
+const TexasBrrrrCalculatorRoute = TexasBrrrrCalculatorRouteImport.update({
+  id: '/texas-brrrr-calculator',
+  path: '/texas-brrrr-calculator',
+  getParentRoute: () => rootRouteImport,
+} as any).lazy(() =>
+  import('./routes/texas-brrrr-calculator.lazy').then((d) => d.Route),
+)
 const TexasBreakfastTacoGuideRoute = TexasBreakfastTacoGuideRouteImport.update({
   id: '/texas-breakfast-taco-guide',
   path: '/texas-breakfast-taco-guide',
@@ -1455,6 +1537,13 @@ const TexasAgriculturalValuationCalculatorRoute =
     path: '/texas-agricultural-valuation-calculator',
     getParentRoute: () => rootRouteImport,
   } as any)
+const TexasAcreageConverterRoute = TexasAcreageConverterRouteImport.update({
+  id: '/texas-acreage-converter',
+  path: '/texas-acreage-converter',
+  getParentRoute: () => rootRouteImport,
+} as any).lazy(() =>
+  import('./routes/texas-acreage-converter.lazy').then((d) => d.Route),
+)
 const TaxCalculatorRoute = TaxCalculatorRouteImport.update({
   id: '/tax-calculator',
   path: '/tax-calculator',
@@ -4078,6 +4167,7 @@ export interface FileRoutesByFullPath {
   '/sports-venues': typeof SportsVenuesRouteWithChildren
   '/start-a-business-in-texas': typeof StartABusinessInTexasRoute
   '/tax-calculator': typeof TaxCalculatorRoute
+  '/texas-acreage-converter': typeof TexasAcreageConverterRoute
   '/texas-agricultural-valuation-calculator': typeof TexasAgriculturalValuationCalculatorRoute
   '/texas-attorney-general': typeof TexasAttorneyGeneralRoute
   '/texas-birds-guide': typeof TexasBirdsGuideRoute
@@ -4085,6 +4175,7 @@ export interface FileRoutesByFullPath {
   '/texas-blues': typeof TexasBluesRoute
   '/texas-brand-origin-stories': typeof TexasBrandOriginStoriesRoute
   '/texas-breakfast-taco-guide': typeof TexasBreakfastTacoGuideRoute
+  '/texas-brrrr-calculator': typeof TexasBrrrrCalculatorRoute
   '/texas-budget-planner': typeof TexasBudgetPlannerRoute
   '/texas-by-texas-txt': typeof TexasByTexasTxtRoute
   '/texas-capital-designations': typeof TexasCapitalDesignationsRoute
@@ -4092,6 +4183,7 @@ export interface FileRoutesByFullPath {
   '/texas-chicken-fried-steak-guide': typeof TexasChickenFriedSteakGuideRoute
   '/texas-chili-con-carne-history': typeof TexasChiliConCarneHistoryRoute
   '/texas-cities-nature-jobs': typeof TexasCitiesNatureJobsRoute
+  '/texas-city-property-tax-rates': typeof TexasCityPropertyTaxRatesRoute
   '/texas-closing-cost-calculator': typeof TexasClosingCostCalculatorRoute
   '/texas-college-towns': typeof TexasCollegeTownsRoute
   '/texas-comptroller': typeof TexasComptrollerRoute
@@ -4129,12 +4221,15 @@ export interface FileRoutesByFullPath {
   '/texas-home-equity-calculator': typeof TexasHomeEquityCalculatorRoute
   '/texas-home-equity-growth-calculator': typeof TexasHomeEquityGrowthCalculatorRoute
   '/texas-home-insurance-calculator': typeof TexasHomeInsuranceCalculatorRoute
+  '/texas-home-renovation-roi-calculator': typeof TexasHomeRenovationRoiCalculatorRoute
   '/texas-homecoming-mums': typeof TexasHomecomingMumsRoute
   '/texas-homeownership-cost-calculator': typeof TexasHomeownershipCostCalculatorRoute
   '/texas-homestead-savings-calculator': typeof TexasHomesteadSavingsCalculatorRoute
   '/texas-horseback-riding-guide': typeof TexasHorsebackRidingGuideRoute
   '/texas-icons': typeof TexasIconsRoute
   '/texas-industries': typeof TexasIndustriesRoute
+  '/texas-investor-market-finder': typeof TexasInvestorMarketFinderRoute
+  '/texas-investor-property-screener': typeof TexasInvestorPropertyScreenerRoute
   '/texas-jazz': typeof TexasJazzRoute
   '/texas-jobs-without-four-year-degree': typeof TexasJobsWithoutFourYearDegreeRoute
   '/texas-living': typeof TexasLivingRoute
@@ -4165,6 +4260,7 @@ export interface FileRoutesByFullPath {
   '/texas-ranch-water-guide': typeof TexasRanchWaterGuideRoute
   '/texas-refinance-savings-calculator': typeof TexasRefinanceSavingsCalculatorRoute
   '/texas-rent-vs-buy-calculator': typeof TexasRentVsBuyCalculatorRoute
+  '/texas-rental-property-calculator': typeof TexasRentalPropertyCalculatorRoute
   '/texas-resources': typeof TexasResourcesRoute
   '/texas-roadside-oddities': typeof TexasRoadsideOdditiesRoute
   '/texas-rock-climbing-bouldering-guide': typeof TexasRockClimbingBoulderingGuideRoute
@@ -4176,6 +4272,7 @@ export interface FileRoutesByFullPath {
   '/texas-school-district-property-tax-comparison': typeof TexasSchoolDistrictPropertyTaxComparisonRoute
   '/texas-science-technology-industry': typeof TexasScienceTechnologyIndustryRoute
   '/texas-secretary-of-state': typeof TexasSecretaryOfStateRoute
+  '/texas-seller-net-proceeds-calculator': typeof TexasSellerNetProceedsCalculatorRoute
   '/texas-slang-explained': typeof TexasSlangExplainedRoute
   '/texas-snakes-guide': typeof TexasSnakesGuideRoute
   '/texas-stargazing-guide': typeof TexasStargazingGuideRoute
@@ -4183,6 +4280,7 @@ export interface FileRoutesByFullPath {
   '/texas-symbols': typeof TexasSymbolsRouteWithChildren
   '/texas-tailgating-guide': typeof TexasTailgatingGuideRoute
   '/texas-tall-tales-folklore': typeof TexasTallTalesFolkloreRoute
+  '/texas-title-insurance-calculator': typeof TexasTitleInsuranceCalculatorRoute
   '/texas-toll-tags': typeof TexasTollTagsRoute
   '/texas-two-step': typeof TexasTwoStepRoute
   '/texas-unemployment': typeof TexasUnemploymentRoute
@@ -4622,6 +4720,7 @@ export interface FileRoutesByTo {
   '/sports-venues': typeof SportsVenuesRouteWithChildren
   '/start-a-business-in-texas': typeof StartABusinessInTexasRoute
   '/tax-calculator': typeof TaxCalculatorRoute
+  '/texas-acreage-converter': typeof TexasAcreageConverterRoute
   '/texas-agricultural-valuation-calculator': typeof TexasAgriculturalValuationCalculatorRoute
   '/texas-attorney-general': typeof TexasAttorneyGeneralRoute
   '/texas-birds-guide': typeof TexasBirdsGuideRoute
@@ -4629,6 +4728,7 @@ export interface FileRoutesByTo {
   '/texas-blues': typeof TexasBluesRoute
   '/texas-brand-origin-stories': typeof TexasBrandOriginStoriesRoute
   '/texas-breakfast-taco-guide': typeof TexasBreakfastTacoGuideRoute
+  '/texas-brrrr-calculator': typeof TexasBrrrrCalculatorRoute
   '/texas-budget-planner': typeof TexasBudgetPlannerRoute
   '/texas-by-texas-txt': typeof TexasByTexasTxtRoute
   '/texas-capital-designations': typeof TexasCapitalDesignationsRoute
@@ -4636,6 +4736,7 @@ export interface FileRoutesByTo {
   '/texas-chicken-fried-steak-guide': typeof TexasChickenFriedSteakGuideRoute
   '/texas-chili-con-carne-history': typeof TexasChiliConCarneHistoryRoute
   '/texas-cities-nature-jobs': typeof TexasCitiesNatureJobsRoute
+  '/texas-city-property-tax-rates': typeof TexasCityPropertyTaxRatesRoute
   '/texas-closing-cost-calculator': typeof TexasClosingCostCalculatorRoute
   '/texas-college-towns': typeof TexasCollegeTownsRoute
   '/texas-comptroller': typeof TexasComptrollerRoute
@@ -4673,12 +4774,15 @@ export interface FileRoutesByTo {
   '/texas-home-equity-calculator': typeof TexasHomeEquityCalculatorRoute
   '/texas-home-equity-growth-calculator': typeof TexasHomeEquityGrowthCalculatorRoute
   '/texas-home-insurance-calculator': typeof TexasHomeInsuranceCalculatorRoute
+  '/texas-home-renovation-roi-calculator': typeof TexasHomeRenovationRoiCalculatorRoute
   '/texas-homecoming-mums': typeof TexasHomecomingMumsRoute
   '/texas-homeownership-cost-calculator': typeof TexasHomeownershipCostCalculatorRoute
   '/texas-homestead-savings-calculator': typeof TexasHomesteadSavingsCalculatorRoute
   '/texas-horseback-riding-guide': typeof TexasHorsebackRidingGuideRoute
   '/texas-icons': typeof TexasIconsRoute
   '/texas-industries': typeof TexasIndustriesRoute
+  '/texas-investor-market-finder': typeof TexasInvestorMarketFinderRoute
+  '/texas-investor-property-screener': typeof TexasInvestorPropertyScreenerRoute
   '/texas-jazz': typeof TexasJazzRoute
   '/texas-jobs-without-four-year-degree': typeof TexasJobsWithoutFourYearDegreeRoute
   '/texas-living': typeof TexasLivingRoute
@@ -4709,6 +4813,7 @@ export interface FileRoutesByTo {
   '/texas-ranch-water-guide': typeof TexasRanchWaterGuideRoute
   '/texas-refinance-savings-calculator': typeof TexasRefinanceSavingsCalculatorRoute
   '/texas-rent-vs-buy-calculator': typeof TexasRentVsBuyCalculatorRoute
+  '/texas-rental-property-calculator': typeof TexasRentalPropertyCalculatorRoute
   '/texas-resources': typeof TexasResourcesRoute
   '/texas-roadside-oddities': typeof TexasRoadsideOdditiesRoute
   '/texas-rock-climbing-bouldering-guide': typeof TexasRockClimbingBoulderingGuideRoute
@@ -4720,6 +4825,7 @@ export interface FileRoutesByTo {
   '/texas-school-district-property-tax-comparison': typeof TexasSchoolDistrictPropertyTaxComparisonRoute
   '/texas-science-technology-industry': typeof TexasScienceTechnologyIndustryRoute
   '/texas-secretary-of-state': typeof TexasSecretaryOfStateRoute
+  '/texas-seller-net-proceeds-calculator': typeof TexasSellerNetProceedsCalculatorRoute
   '/texas-slang-explained': typeof TexasSlangExplainedRoute
   '/texas-snakes-guide': typeof TexasSnakesGuideRoute
   '/texas-stargazing-guide': typeof TexasStargazingGuideRoute
@@ -4727,6 +4833,7 @@ export interface FileRoutesByTo {
   '/texas-symbols': typeof TexasSymbolsRouteWithChildren
   '/texas-tailgating-guide': typeof TexasTailgatingGuideRoute
   '/texas-tall-tales-folklore': typeof TexasTallTalesFolkloreRoute
+  '/texas-title-insurance-calculator': typeof TexasTitleInsuranceCalculatorRoute
   '/texas-toll-tags': typeof TexasTollTagsRoute
   '/texas-two-step': typeof TexasTwoStepRoute
   '/texas-unemployment': typeof TexasUnemploymentRoute
@@ -5168,6 +5275,7 @@ export interface FileRoutesById {
   '/sports-venues': typeof SportsVenuesRouteWithChildren
   '/start-a-business-in-texas': typeof StartABusinessInTexasRoute
   '/tax-calculator': typeof TaxCalculatorRoute
+  '/texas-acreage-converter': typeof TexasAcreageConverterRoute
   '/texas-agricultural-valuation-calculator': typeof TexasAgriculturalValuationCalculatorRoute
   '/texas-attorney-general': typeof TexasAttorneyGeneralRoute
   '/texas-birds-guide': typeof TexasBirdsGuideRoute
@@ -5175,6 +5283,7 @@ export interface FileRoutesById {
   '/texas-blues': typeof TexasBluesRoute
   '/texas-brand-origin-stories': typeof TexasBrandOriginStoriesRoute
   '/texas-breakfast-taco-guide': typeof TexasBreakfastTacoGuideRoute
+  '/texas-brrrr-calculator': typeof TexasBrrrrCalculatorRoute
   '/texas-budget-planner': typeof TexasBudgetPlannerRoute
   '/texas-by-texas-txt': typeof TexasByTexasTxtRoute
   '/texas-capital-designations': typeof TexasCapitalDesignationsRoute
@@ -5182,6 +5291,7 @@ export interface FileRoutesById {
   '/texas-chicken-fried-steak-guide': typeof TexasChickenFriedSteakGuideRoute
   '/texas-chili-con-carne-history': typeof TexasChiliConCarneHistoryRoute
   '/texas-cities-nature-jobs': typeof TexasCitiesNatureJobsRoute
+  '/texas-city-property-tax-rates': typeof TexasCityPropertyTaxRatesRoute
   '/texas-closing-cost-calculator': typeof TexasClosingCostCalculatorRoute
   '/texas-college-towns': typeof TexasCollegeTownsRoute
   '/texas-comptroller': typeof TexasComptrollerRoute
@@ -5219,12 +5329,15 @@ export interface FileRoutesById {
   '/texas-home-equity-calculator': typeof TexasHomeEquityCalculatorRoute
   '/texas-home-equity-growth-calculator': typeof TexasHomeEquityGrowthCalculatorRoute
   '/texas-home-insurance-calculator': typeof TexasHomeInsuranceCalculatorRoute
+  '/texas-home-renovation-roi-calculator': typeof TexasHomeRenovationRoiCalculatorRoute
   '/texas-homecoming-mums': typeof TexasHomecomingMumsRoute
   '/texas-homeownership-cost-calculator': typeof TexasHomeownershipCostCalculatorRoute
   '/texas-homestead-savings-calculator': typeof TexasHomesteadSavingsCalculatorRoute
   '/texas-horseback-riding-guide': typeof TexasHorsebackRidingGuideRoute
   '/texas-icons': typeof TexasIconsRoute
   '/texas-industries': typeof TexasIndustriesRoute
+  '/texas-investor-market-finder': typeof TexasInvestorMarketFinderRoute
+  '/texas-investor-property-screener': typeof TexasInvestorPropertyScreenerRoute
   '/texas-jazz': typeof TexasJazzRoute
   '/texas-jobs-without-four-year-degree': typeof TexasJobsWithoutFourYearDegreeRoute
   '/texas-living': typeof TexasLivingRoute
@@ -5255,6 +5368,7 @@ export interface FileRoutesById {
   '/texas-ranch-water-guide': typeof TexasRanchWaterGuideRoute
   '/texas-refinance-savings-calculator': typeof TexasRefinanceSavingsCalculatorRoute
   '/texas-rent-vs-buy-calculator': typeof TexasRentVsBuyCalculatorRoute
+  '/texas-rental-property-calculator': typeof TexasRentalPropertyCalculatorRoute
   '/texas-resources': typeof TexasResourcesRoute
   '/texas-roadside-oddities': typeof TexasRoadsideOdditiesRoute
   '/texas-rock-climbing-bouldering-guide': typeof TexasRockClimbingBoulderingGuideRoute
@@ -5266,6 +5380,7 @@ export interface FileRoutesById {
   '/texas-school-district-property-tax-comparison': typeof TexasSchoolDistrictPropertyTaxComparisonRoute
   '/texas-science-technology-industry': typeof TexasScienceTechnologyIndustryRoute
   '/texas-secretary-of-state': typeof TexasSecretaryOfStateRoute
+  '/texas-seller-net-proceeds-calculator': typeof TexasSellerNetProceedsCalculatorRoute
   '/texas-slang-explained': typeof TexasSlangExplainedRoute
   '/texas-snakes-guide': typeof TexasSnakesGuideRoute
   '/texas-stargazing-guide': typeof TexasStargazingGuideRoute
@@ -5273,6 +5388,7 @@ export interface FileRoutesById {
   '/texas-symbols': typeof TexasSymbolsRouteWithChildren
   '/texas-tailgating-guide': typeof TexasTailgatingGuideRoute
   '/texas-tall-tales-folklore': typeof TexasTallTalesFolkloreRoute
+  '/texas-title-insurance-calculator': typeof TexasTitleInsuranceCalculatorRoute
   '/texas-toll-tags': typeof TexasTollTagsRoute
   '/texas-two-step': typeof TexasTwoStepRoute
   '/texas-unemployment': typeof TexasUnemploymentRoute
@@ -5717,6 +5833,7 @@ export interface FileRouteTypes {
     | '/sports-venues'
     | '/start-a-business-in-texas'
     | '/tax-calculator'
+    | '/texas-acreage-converter'
     | '/texas-agricultural-valuation-calculator'
     | '/texas-attorney-general'
     | '/texas-birds-guide'
@@ -5724,6 +5841,7 @@ export interface FileRouteTypes {
     | '/texas-blues'
     | '/texas-brand-origin-stories'
     | '/texas-breakfast-taco-guide'
+    | '/texas-brrrr-calculator'
     | '/texas-budget-planner'
     | '/texas-by-texas-txt'
     | '/texas-capital-designations'
@@ -5731,6 +5849,7 @@ export interface FileRouteTypes {
     | '/texas-chicken-fried-steak-guide'
     | '/texas-chili-con-carne-history'
     | '/texas-cities-nature-jobs'
+    | '/texas-city-property-tax-rates'
     | '/texas-closing-cost-calculator'
     | '/texas-college-towns'
     | '/texas-comptroller'
@@ -5768,12 +5887,15 @@ export interface FileRouteTypes {
     | '/texas-home-equity-calculator'
     | '/texas-home-equity-growth-calculator'
     | '/texas-home-insurance-calculator'
+    | '/texas-home-renovation-roi-calculator'
     | '/texas-homecoming-mums'
     | '/texas-homeownership-cost-calculator'
     | '/texas-homestead-savings-calculator'
     | '/texas-horseback-riding-guide'
     | '/texas-icons'
     | '/texas-industries'
+    | '/texas-investor-market-finder'
+    | '/texas-investor-property-screener'
     | '/texas-jazz'
     | '/texas-jobs-without-four-year-degree'
     | '/texas-living'
@@ -5804,6 +5926,7 @@ export interface FileRouteTypes {
     | '/texas-ranch-water-guide'
     | '/texas-refinance-savings-calculator'
     | '/texas-rent-vs-buy-calculator'
+    | '/texas-rental-property-calculator'
     | '/texas-resources'
     | '/texas-roadside-oddities'
     | '/texas-rock-climbing-bouldering-guide'
@@ -5815,6 +5938,7 @@ export interface FileRouteTypes {
     | '/texas-school-district-property-tax-comparison'
     | '/texas-science-technology-industry'
     | '/texas-secretary-of-state'
+    | '/texas-seller-net-proceeds-calculator'
     | '/texas-slang-explained'
     | '/texas-snakes-guide'
     | '/texas-stargazing-guide'
@@ -5822,6 +5946,7 @@ export interface FileRouteTypes {
     | '/texas-symbols'
     | '/texas-tailgating-guide'
     | '/texas-tall-tales-folklore'
+    | '/texas-title-insurance-calculator'
     | '/texas-toll-tags'
     | '/texas-two-step'
     | '/texas-unemployment'
@@ -6261,6 +6386,7 @@ export interface FileRouteTypes {
     | '/sports-venues'
     | '/start-a-business-in-texas'
     | '/tax-calculator'
+    | '/texas-acreage-converter'
     | '/texas-agricultural-valuation-calculator'
     | '/texas-attorney-general'
     | '/texas-birds-guide'
@@ -6268,6 +6394,7 @@ export interface FileRouteTypes {
     | '/texas-blues'
     | '/texas-brand-origin-stories'
     | '/texas-breakfast-taco-guide'
+    | '/texas-brrrr-calculator'
     | '/texas-budget-planner'
     | '/texas-by-texas-txt'
     | '/texas-capital-designations'
@@ -6275,6 +6402,7 @@ export interface FileRouteTypes {
     | '/texas-chicken-fried-steak-guide'
     | '/texas-chili-con-carne-history'
     | '/texas-cities-nature-jobs'
+    | '/texas-city-property-tax-rates'
     | '/texas-closing-cost-calculator'
     | '/texas-college-towns'
     | '/texas-comptroller'
@@ -6312,12 +6440,15 @@ export interface FileRouteTypes {
     | '/texas-home-equity-calculator'
     | '/texas-home-equity-growth-calculator'
     | '/texas-home-insurance-calculator'
+    | '/texas-home-renovation-roi-calculator'
     | '/texas-homecoming-mums'
     | '/texas-homeownership-cost-calculator'
     | '/texas-homestead-savings-calculator'
     | '/texas-horseback-riding-guide'
     | '/texas-icons'
     | '/texas-industries'
+    | '/texas-investor-market-finder'
+    | '/texas-investor-property-screener'
     | '/texas-jazz'
     | '/texas-jobs-without-four-year-degree'
     | '/texas-living'
@@ -6348,6 +6479,7 @@ export interface FileRouteTypes {
     | '/texas-ranch-water-guide'
     | '/texas-refinance-savings-calculator'
     | '/texas-rent-vs-buy-calculator'
+    | '/texas-rental-property-calculator'
     | '/texas-resources'
     | '/texas-roadside-oddities'
     | '/texas-rock-climbing-bouldering-guide'
@@ -6359,6 +6491,7 @@ export interface FileRouteTypes {
     | '/texas-school-district-property-tax-comparison'
     | '/texas-science-technology-industry'
     | '/texas-secretary-of-state'
+    | '/texas-seller-net-proceeds-calculator'
     | '/texas-slang-explained'
     | '/texas-snakes-guide'
     | '/texas-stargazing-guide'
@@ -6366,6 +6499,7 @@ export interface FileRouteTypes {
     | '/texas-symbols'
     | '/texas-tailgating-guide'
     | '/texas-tall-tales-folklore'
+    | '/texas-title-insurance-calculator'
     | '/texas-toll-tags'
     | '/texas-two-step'
     | '/texas-unemployment'
@@ -6806,6 +6940,7 @@ export interface FileRouteTypes {
     | '/sports-venues'
     | '/start-a-business-in-texas'
     | '/tax-calculator'
+    | '/texas-acreage-converter'
     | '/texas-agricultural-valuation-calculator'
     | '/texas-attorney-general'
     | '/texas-birds-guide'
@@ -6813,6 +6948,7 @@ export interface FileRouteTypes {
     | '/texas-blues'
     | '/texas-brand-origin-stories'
     | '/texas-breakfast-taco-guide'
+    | '/texas-brrrr-calculator'
     | '/texas-budget-planner'
     | '/texas-by-texas-txt'
     | '/texas-capital-designations'
@@ -6820,6 +6956,7 @@ export interface FileRouteTypes {
     | '/texas-chicken-fried-steak-guide'
     | '/texas-chili-con-carne-history'
     | '/texas-cities-nature-jobs'
+    | '/texas-city-property-tax-rates'
     | '/texas-closing-cost-calculator'
     | '/texas-college-towns'
     | '/texas-comptroller'
@@ -6857,12 +6994,15 @@ export interface FileRouteTypes {
     | '/texas-home-equity-calculator'
     | '/texas-home-equity-growth-calculator'
     | '/texas-home-insurance-calculator'
+    | '/texas-home-renovation-roi-calculator'
     | '/texas-homecoming-mums'
     | '/texas-homeownership-cost-calculator'
     | '/texas-homestead-savings-calculator'
     | '/texas-horseback-riding-guide'
     | '/texas-icons'
     | '/texas-industries'
+    | '/texas-investor-market-finder'
+    | '/texas-investor-property-screener'
     | '/texas-jazz'
     | '/texas-jobs-without-four-year-degree'
     | '/texas-living'
@@ -6893,6 +7033,7 @@ export interface FileRouteTypes {
     | '/texas-ranch-water-guide'
     | '/texas-refinance-savings-calculator'
     | '/texas-rent-vs-buy-calculator'
+    | '/texas-rental-property-calculator'
     | '/texas-resources'
     | '/texas-roadside-oddities'
     | '/texas-rock-climbing-bouldering-guide'
@@ -6904,6 +7045,7 @@ export interface FileRouteTypes {
     | '/texas-school-district-property-tax-comparison'
     | '/texas-science-technology-industry'
     | '/texas-secretary-of-state'
+    | '/texas-seller-net-proceeds-calculator'
     | '/texas-slang-explained'
     | '/texas-snakes-guide'
     | '/texas-stargazing-guide'
@@ -6911,6 +7053,7 @@ export interface FileRouteTypes {
     | '/texas-symbols'
     | '/texas-tailgating-guide'
     | '/texas-tall-tales-folklore'
+    | '/texas-title-insurance-calculator'
     | '/texas-toll-tags'
     | '/texas-two-step'
     | '/texas-unemployment'
@@ -7354,6 +7497,7 @@ export interface RootRouteChildren {
   SportsVenuesRoute: typeof SportsVenuesRouteWithChildren
   StartABusinessInTexasRoute: typeof StartABusinessInTexasRoute
   TaxCalculatorRoute: typeof TaxCalculatorRoute
+  TexasAcreageConverterRoute: typeof TexasAcreageConverterRoute
   TexasAgriculturalValuationCalculatorRoute: typeof TexasAgriculturalValuationCalculatorRoute
   TexasAttorneyGeneralRoute: typeof TexasAttorneyGeneralRoute
   TexasBirdsGuideRoute: typeof TexasBirdsGuideRoute
@@ -7361,6 +7505,7 @@ export interface RootRouteChildren {
   TexasBluesRoute: typeof TexasBluesRoute
   TexasBrandOriginStoriesRoute: typeof TexasBrandOriginStoriesRoute
   TexasBreakfastTacoGuideRoute: typeof TexasBreakfastTacoGuideRoute
+  TexasBrrrrCalculatorRoute: typeof TexasBrrrrCalculatorRoute
   TexasBudgetPlannerRoute: typeof TexasBudgetPlannerRoute
   TexasByTexasTxtRoute: typeof TexasByTexasTxtRoute
   TexasCapitalDesignationsRoute: typeof TexasCapitalDesignationsRoute
@@ -7368,6 +7513,7 @@ export interface RootRouteChildren {
   TexasChickenFriedSteakGuideRoute: typeof TexasChickenFriedSteakGuideRoute
   TexasChiliConCarneHistoryRoute: typeof TexasChiliConCarneHistoryRoute
   TexasCitiesNatureJobsRoute: typeof TexasCitiesNatureJobsRoute
+  TexasCityPropertyTaxRatesRoute: typeof TexasCityPropertyTaxRatesRoute
   TexasClosingCostCalculatorRoute: typeof TexasClosingCostCalculatorRoute
   TexasCollegeTownsRoute: typeof TexasCollegeTownsRoute
   TexasComptrollerRoute: typeof TexasComptrollerRoute
@@ -7405,12 +7551,15 @@ export interface RootRouteChildren {
   TexasHomeEquityCalculatorRoute: typeof TexasHomeEquityCalculatorRoute
   TexasHomeEquityGrowthCalculatorRoute: typeof TexasHomeEquityGrowthCalculatorRoute
   TexasHomeInsuranceCalculatorRoute: typeof TexasHomeInsuranceCalculatorRoute
+  TexasHomeRenovationRoiCalculatorRoute: typeof TexasHomeRenovationRoiCalculatorRoute
   TexasHomecomingMumsRoute: typeof TexasHomecomingMumsRoute
   TexasHomeownershipCostCalculatorRoute: typeof TexasHomeownershipCostCalculatorRoute
   TexasHomesteadSavingsCalculatorRoute: typeof TexasHomesteadSavingsCalculatorRoute
   TexasHorsebackRidingGuideRoute: typeof TexasHorsebackRidingGuideRoute
   TexasIconsRoute: typeof TexasIconsRoute
   TexasIndustriesRoute: typeof TexasIndustriesRoute
+  TexasInvestorMarketFinderRoute: typeof TexasInvestorMarketFinderRoute
+  TexasInvestorPropertyScreenerRoute: typeof TexasInvestorPropertyScreenerRoute
   TexasJazzRoute: typeof TexasJazzRoute
   TexasJobsWithoutFourYearDegreeRoute: typeof TexasJobsWithoutFourYearDegreeRoute
   TexasLivingRoute: typeof TexasLivingRoute
@@ -7441,6 +7590,7 @@ export interface RootRouteChildren {
   TexasRanchWaterGuideRoute: typeof TexasRanchWaterGuideRoute
   TexasRefinanceSavingsCalculatorRoute: typeof TexasRefinanceSavingsCalculatorRoute
   TexasRentVsBuyCalculatorRoute: typeof TexasRentVsBuyCalculatorRoute
+  TexasRentalPropertyCalculatorRoute: typeof TexasRentalPropertyCalculatorRoute
   TexasResourcesRoute: typeof TexasResourcesRoute
   TexasRoadsideOdditiesRoute: typeof TexasRoadsideOdditiesRoute
   TexasRockClimbingBoulderingGuideRoute: typeof TexasRockClimbingBoulderingGuideRoute
@@ -7452,6 +7602,7 @@ export interface RootRouteChildren {
   TexasSchoolDistrictPropertyTaxComparisonRoute: typeof TexasSchoolDistrictPropertyTaxComparisonRoute
   TexasScienceTechnologyIndustryRoute: typeof TexasScienceTechnologyIndustryRoute
   TexasSecretaryOfStateRoute: typeof TexasSecretaryOfStateRoute
+  TexasSellerNetProceedsCalculatorRoute: typeof TexasSellerNetProceedsCalculatorRoute
   TexasSlangExplainedRoute: typeof TexasSlangExplainedRoute
   TexasSnakesGuideRoute: typeof TexasSnakesGuideRoute
   TexasStargazingGuideRoute: typeof TexasStargazingGuideRoute
@@ -7459,6 +7610,7 @@ export interface RootRouteChildren {
   TexasSymbolsRoute: typeof TexasSymbolsRouteWithChildren
   TexasTailgatingGuideRoute: typeof TexasTailgatingGuideRoute
   TexasTallTalesFolkloreRoute: typeof TexasTallTalesFolkloreRoute
+  TexasTitleInsuranceCalculatorRoute: typeof TexasTitleInsuranceCalculatorRoute
   TexasTollTagsRoute: typeof TexasTollTagsRoute
   TexasTwoStepRoute: typeof TexasTwoStepRoute
   TexasUnemploymentRoute: typeof TexasUnemploymentRoute
@@ -7869,6 +8021,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TexasTollTagsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/texas-title-insurance-calculator': {
+      id: '/texas-title-insurance-calculator'
+      path: '/texas-title-insurance-calculator'
+      fullPath: '/texas-title-insurance-calculator'
+      preLoaderRoute: typeof TexasTitleInsuranceCalculatorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/texas-tall-tales-folklore': {
       id: '/texas-tall-tales-folklore'
       path: '/texas-tall-tales-folklore'
@@ -7916,6 +8075,13 @@ declare module '@tanstack/react-router' {
       path: '/texas-slang-explained'
       fullPath: '/texas-slang-explained'
       preLoaderRoute: typeof TexasSlangExplainedRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/texas-seller-net-proceeds-calculator': {
+      id: '/texas-seller-net-proceeds-calculator'
+      path: '/texas-seller-net-proceeds-calculator'
+      fullPath: '/texas-seller-net-proceeds-calculator'
+      preLoaderRoute: typeof TexasSellerNetProceedsCalculatorRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/texas-secretary-of-state': {
@@ -7993,6 +8159,13 @@ declare module '@tanstack/react-router' {
       path: '/texas-resources'
       fullPath: '/texas-resources'
       preLoaderRoute: typeof TexasResourcesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/texas-rental-property-calculator': {
+      id: '/texas-rental-property-calculator'
+      path: '/texas-rental-property-calculator'
+      fullPath: '/texas-rental-property-calculator'
+      preLoaderRoute: typeof TexasRentalPropertyCalculatorRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/texas-rent-vs-buy-calculator': {
@@ -8205,6 +8378,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TexasJazzRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/texas-investor-property-screener': {
+      id: '/texas-investor-property-screener'
+      path: '/texas-investor-property-screener'
+      fullPath: '/texas-investor-property-screener'
+      preLoaderRoute: typeof TexasInvestorPropertyScreenerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/texas-investor-market-finder': {
+      id: '/texas-investor-market-finder'
+      path: '/texas-investor-market-finder'
+      fullPath: '/texas-investor-market-finder'
+      preLoaderRoute: typeof TexasInvestorMarketFinderRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/texas-industries': {
       id: '/texas-industries'
       path: '/texas-industries'
@@ -8245,6 +8432,13 @@ declare module '@tanstack/react-router' {
       path: '/texas-homecoming-mums'
       fullPath: '/texas-homecoming-mums'
       preLoaderRoute: typeof TexasHomecomingMumsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/texas-home-renovation-roi-calculator': {
+      id: '/texas-home-renovation-roi-calculator'
+      path: '/texas-home-renovation-roi-calculator'
+      fullPath: '/texas-home-renovation-roi-calculator'
+      preLoaderRoute: typeof TexasHomeRenovationRoiCalculatorRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/texas-home-insurance-calculator': {
@@ -8506,6 +8700,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TexasClosingCostCalculatorRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/texas-city-property-tax-rates': {
+      id: '/texas-city-property-tax-rates'
+      path: '/texas-city-property-tax-rates'
+      fullPath: '/texas-city-property-tax-rates'
+      preLoaderRoute: typeof TexasCityPropertyTaxRatesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/texas-cities-nature-jobs': {
       id: '/texas-cities-nature-jobs'
       path: '/texas-cities-nature-jobs'
@@ -8555,6 +8756,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TexasBudgetPlannerRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/texas-brrrr-calculator': {
+      id: '/texas-brrrr-calculator'
+      path: '/texas-brrrr-calculator'
+      fullPath: '/texas-brrrr-calculator'
+      preLoaderRoute: typeof TexasBrrrrCalculatorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/texas-breakfast-taco-guide': {
       id: '/texas-breakfast-taco-guide'
       path: '/texas-breakfast-taco-guide'
@@ -8602,6 +8810,13 @@ declare module '@tanstack/react-router' {
       path: '/texas-agricultural-valuation-calculator'
       fullPath: '/texas-agricultural-valuation-calculator'
       preLoaderRoute: typeof TexasAgriculturalValuationCalculatorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/texas-acreage-converter': {
+      id: '/texas-acreage-converter'
+      path: '/texas-acreage-converter'
+      fullPath: '/texas-acreage-converter'
+      preLoaderRoute: typeof TexasAcreageConverterRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/tax-calculator': {
@@ -12242,6 +12457,7 @@ const rootRouteChildren: RootRouteChildren = {
   SportsVenuesRoute: SportsVenuesRouteWithChildren,
   StartABusinessInTexasRoute: StartABusinessInTexasRoute,
   TaxCalculatorRoute: TaxCalculatorRoute,
+  TexasAcreageConverterRoute: TexasAcreageConverterRoute,
   TexasAgriculturalValuationCalculatorRoute:
     TexasAgriculturalValuationCalculatorRoute,
   TexasAttorneyGeneralRoute: TexasAttorneyGeneralRoute,
@@ -12250,6 +12466,7 @@ const rootRouteChildren: RootRouteChildren = {
   TexasBluesRoute: TexasBluesRoute,
   TexasBrandOriginStoriesRoute: TexasBrandOriginStoriesRoute,
   TexasBreakfastTacoGuideRoute: TexasBreakfastTacoGuideRoute,
+  TexasBrrrrCalculatorRoute: TexasBrrrrCalculatorRoute,
   TexasBudgetPlannerRoute: TexasBudgetPlannerRoute,
   TexasByTexasTxtRoute: TexasByTexasTxtRoute,
   TexasCapitalDesignationsRoute: TexasCapitalDesignationsRoute,
@@ -12257,6 +12474,7 @@ const rootRouteChildren: RootRouteChildren = {
   TexasChickenFriedSteakGuideRoute: TexasChickenFriedSteakGuideRoute,
   TexasChiliConCarneHistoryRoute: TexasChiliConCarneHistoryRoute,
   TexasCitiesNatureJobsRoute: TexasCitiesNatureJobsRoute,
+  TexasCityPropertyTaxRatesRoute: TexasCityPropertyTaxRatesRoute,
   TexasClosingCostCalculatorRoute: TexasClosingCostCalculatorRoute,
   TexasCollegeTownsRoute: TexasCollegeTownsRoute,
   TexasComptrollerRoute: TexasComptrollerRoute,
@@ -12298,12 +12516,15 @@ const rootRouteChildren: RootRouteChildren = {
   TexasHomeEquityCalculatorRoute: TexasHomeEquityCalculatorRoute,
   TexasHomeEquityGrowthCalculatorRoute: TexasHomeEquityGrowthCalculatorRoute,
   TexasHomeInsuranceCalculatorRoute: TexasHomeInsuranceCalculatorRoute,
+  TexasHomeRenovationRoiCalculatorRoute: TexasHomeRenovationRoiCalculatorRoute,
   TexasHomecomingMumsRoute: TexasHomecomingMumsRoute,
   TexasHomeownershipCostCalculatorRoute: TexasHomeownershipCostCalculatorRoute,
   TexasHomesteadSavingsCalculatorRoute: TexasHomesteadSavingsCalculatorRoute,
   TexasHorsebackRidingGuideRoute: TexasHorsebackRidingGuideRoute,
   TexasIconsRoute: TexasIconsRoute,
   TexasIndustriesRoute: TexasIndustriesRoute,
+  TexasInvestorMarketFinderRoute: TexasInvestorMarketFinderRoute,
+  TexasInvestorPropertyScreenerRoute: TexasInvestorPropertyScreenerRoute,
   TexasJazzRoute: TexasJazzRoute,
   TexasJobsWithoutFourYearDegreeRoute: TexasJobsWithoutFourYearDegreeRoute,
   TexasLivingRoute: TexasLivingRoute,
@@ -12337,6 +12558,7 @@ const rootRouteChildren: RootRouteChildren = {
   TexasRanchWaterGuideRoute: TexasRanchWaterGuideRoute,
   TexasRefinanceSavingsCalculatorRoute: TexasRefinanceSavingsCalculatorRoute,
   TexasRentVsBuyCalculatorRoute: TexasRentVsBuyCalculatorRoute,
+  TexasRentalPropertyCalculatorRoute: TexasRentalPropertyCalculatorRoute,
   TexasResourcesRoute: TexasResourcesRoute,
   TexasRoadsideOdditiesRoute: TexasRoadsideOdditiesRoute,
   TexasRockClimbingBoulderingGuideRoute: TexasRockClimbingBoulderingGuideRoute,
@@ -12349,6 +12571,7 @@ const rootRouteChildren: RootRouteChildren = {
     TexasSchoolDistrictPropertyTaxComparisonRoute,
   TexasScienceTechnologyIndustryRoute: TexasScienceTechnologyIndustryRoute,
   TexasSecretaryOfStateRoute: TexasSecretaryOfStateRoute,
+  TexasSellerNetProceedsCalculatorRoute: TexasSellerNetProceedsCalculatorRoute,
   TexasSlangExplainedRoute: TexasSlangExplainedRoute,
   TexasSnakesGuideRoute: TexasSnakesGuideRoute,
   TexasStargazingGuideRoute: TexasStargazingGuideRoute,
@@ -12356,6 +12579,7 @@ const rootRouteChildren: RootRouteChildren = {
   TexasSymbolsRoute: TexasSymbolsRouteWithChildren,
   TexasTailgatingGuideRoute: TexasTailgatingGuideRoute,
   TexasTallTalesFolkloreRoute: TexasTallTalesFolkloreRoute,
+  TexasTitleInsuranceCalculatorRoute: TexasTitleInsuranceCalculatorRoute,
   TexasTollTagsRoute: TexasTollTagsRoute,
   TexasTwoStepRoute: TexasTwoStepRoute,
   TexasUnemploymentRoute: TexasUnemploymentRoute,

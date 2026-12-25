@@ -6,10 +6,10 @@ import {getBatch050DraftFootballEditorial as get} from '../../src/data/high-scho
 import {getVerifiedFootballSchoolIdentity,VERIFIED_FOOTBALL_SCHOOL_IDENTITIES} from '../../src/data/high-school-football/school-identities.ts';
 import {BATCH050_SOURCE_ROSTER as roster} from '../../src/data/high-school-football/batch050-prepared-evidence.ts';
 const read=p=>readFileSync(p,'utf8');
-const excluded=["uplift-hampton-prep","utopia","van-horn"];
-test('draft exact 22 reader paths use sourced editorial, existing identities and reciprocal campus links',()=>{
+const excluded=["uplift-hampton-prep","utopia"];
+test('draft exact 23 reader paths use sourced editorial, existing identities and reciprocal campus links',()=>{
  assert.deepEqual(runtime.map(r=>r.slug),roster.filter(r=>!excluded.includes(r.slug)).map(r=>r.slug));
- assert.equal(runtime.length,22);assert.equal(new Set(runtime.map(r=>r.nces)).size,22);
+ assert.equal(runtime.length,23);assert.equal(new Set(runtime.map(r=>r.nces)).size,23);
  const watch=JSON.parse(read('docs/football-authority/preparation/BATCH050-DRAFT-SOURCE-WATCH.json'));
  assert.equal(watch.status,'DRAFT_NOT_ENROLLED');assert.deepEqual(watch.observations,runtime.map(r=>({slug:r.slug,url:r.schedule})));
  for(const r of runtime){const g=get(r.slug);assert.equal(g.slug,r.slug);assert.equal(g.schedule.sourceUrl,r.schedule);
@@ -21,7 +21,7 @@ test('draft exact 22 reader paths use sourced editorial, existing identities and
  assert.match(read('src/routes/$kind.$slug.lazy.tsx'),/BATCH050_COUNTY_EDGES\.filter\(\(edge\) => edge\.county === entity\.slug\)/);
  for(const slug of excluded){assert.equal(get(slug),undefined);assert.ok(!edges.some(e=>e.slug===slug));assert.ok(!watch.observations.some(e=>e.slug===slug));}
 });
-test('draft neither assigns nor graduates the exact future cohort',()=>{
- const r=JSON.parse(read('docs/football-authority/REGISTRY.json'));assert.deepEqual(r.counts,{uil:1268,other:24,total:1292,VERIFIED:1099,IMPLEMENTED:0,NOT_REVIEWED:193});assert.equal(r.batch.number,45);
- for(const x of roster){const row=r.schoolRecords.find(s=>s.slug===x.slug);assert.equal(row.status,'NOT_REVIEWED');assert.equal(row.batch,null);}
+test('formal intake assigns but does not graduate exact cohort',()=>{
+ const r=JSON.parse(read('docs/football-authority/REGISTRY.json'));assert.deepEqual(r.counts,{uil:1268,other:24,total:1292,VERIFIED:1199,IMPLEMENTED:0,NOT_REVIEWED:93});assert.equal(r.batch.number,50);
+ for(const x of roster){const row=r.schoolRecords.find(s=>s.slug===x.slug);assert.equal(row.status,'NOT_REVIEWED');assert.equal(row.batch,50);}
 });

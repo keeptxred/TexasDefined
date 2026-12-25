@@ -1,0 +1,94 @@
+name: Quarterly statewide municipal geometry source correction
+on:
+  workflow_run:
+    workflows: ['Statewide Texas municipality authority coverage']
+    branches: [main]
+    types: [completed]
+permissions:
+  contents: read
+concurrency:
+  group: statewide-municipality-geometry-quarterly
+  cancel-in-progress: false
+jobs:
+  source-correction:
+    if: github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.head_repository.full_name == github.repository && (github.event.workflow_run.event == 'schedule' || github.event.workflow_run.event == 'workflow_dispatch')
+    permissions:
+      contents: write
+      pull-requests: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+      - name: Use the existing scheduled audit's quarter, no extra cadence
+        id: quarter
+        env:
+          AUDIT_CREATED: ${{ github.event.workflow_run.created_at }}
+        run: |
+          set -euo pipefail
+          month=$(date -u -d "$AUDIT_CREATED" +%m)
+          case "$month" in 01|04|07|10) echo 'due=true' >> "$GITHUB_OUTPUT";; *) echo 'due=false' >> "$GITHUB_OUTPUT";; esac
+      - uses: actions/setup-node@v4
+        if: steps.quarter.outputs.due == 'true'
+        with:
+          node-version: '22'
+      - name: Prove exact current official source pins
+        if: steps.quarter.outputs.due == 'true'
+        id: pins
+        run: |
+          set -euo pipefail
+          asset=src/data/statewide-municipality-county-geometry.json
+          place='https://www2.census.gov/geo/tiger/TIGER2026/PLACE/tl_2026_48_place.zip'
+          county='https://www2.census.gov/geo/tiger/TIGER2026/COUNTY/tl_2026_us_county.zip'
+          test "$(jq -r .source "$asset")" = "$place"
+          test "$(jq -r .countySource "$asset")" = "$county"
+          curl --fail --silent --show-error --max-time 180 "$place" --output "$RUNNER_TEMP/tiger-place.zip"
+          curl --fail --silent --show-error --max-time 180 "$county" --output "$RUNNER_TEMP/tiger-county.zip"
+          ph=$(sha256sum "$RUNNER_TEMP/tiger-place.zip"|cut -d' ' -f1)
+          ch=$(sha256sum "$RUNNER_TEMP/tiger-county.zip"|cut -d' ' -f1)
+          if [ "$ph" = "$(jq -r .placeSha256 "$asset")" ] && [ "$ch" = "$(jq -r .countySha256 "$asset")" ]; then
+            echo 'changed=false' >> "$GITHUB_OUTPUT"
+          else
+            echo 'changed=true' >> "$GITHUB_OUTPUT"
+            echo "CHECKED_PLACE_SHA=$ph" >> "$GITHUB_ENV"
+            echo "CHECKED_COUNTY_SHA=$ch" >> "$GITHUB_ENV"
+          fi
+      - name: Reproduce changed official geometry with GDAL
+        if: steps.pins.outputs.changed == 'true'
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y python3-gdal
+          /usr/bin/python3 scripts/data/research-statewide-municipality-county-geometry-2026.py > "$RUNNER_TEMP/tiger-research.log"
+          tail -1 "$RUNNER_TEMP/tiger-research.log" > "$RUNNER_TEMP/tiger-research.json"
+          node scripts/data/statewide-municipality-geometry-refresh.mjs "$RUNNER_TEMP/tiger-research.json"
+      - name: Publish exact candidate as a protected draft only
+        if: steps.pins.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          AUDIT_SHA: ${{ github.event.workflow_run.head_sha }}
+          AUDIT_RUN_ID: ${{ github.event.workflow_run.id }}
+        run: |
+          set -euo pipefail
+          if git diff --quiet HEAD; then exit 0; fi
+          expected=$(printf '%s\n' 'scripts/data/validate-statewide-municipality-county-geometry.test.mjs' 'src/data/statewide-municipality-county-geometry.json'|sort)
+          test "$(git diff --name-only HEAD|sort)" = "$expected"
+          pending=$(gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/pulls?base=main&state=open&per_page=100")
+          test "$(jq '[.[][]|select(.head.ref|startswith("automation/municipality-geometry-"))]|length' <<< "$pending")" = 0
+          git fetch --no-tags origin main
+          test "$(git rev-parse HEAD)" = "$AUDIT_SHA"
+          test "$(git rev-parse origin/main)" = "$AUDIT_SHA"
+          branch="automation/municipality-geometry-$AUDIT_RUN_ID"
+          git switch -c "$branch"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- src/data/statewide-municipality-county-geometry.json scripts/data/validate-statewide-municipality-county-geometry.test.mjs
+          git commit -m "data: reconcile verified official municipal geometry source change"
+          git push origin "$branch"
+          gh pr create --draft --base main --head "$branch" --title "Reconcile verified municipal TIGER geography" --body "Quarterly official source bytes changed; exact current-source polygon computation reconciled all 1230 GEOIDs, no uncovered/repair/discrepancy. Candidate preserves source vintage and existing local caveat assertions; review actual geometry and source proofs before native tests and any protected merger. No direct publication."
+      - uses: actions/upload-artifact@v4
+        if: always() && steps.pins.outputs.changed == 'true'
+        with:
+          name: municipality-geometry-source-research
+          path: ${{ runner.temp }}/tiger-research.json
