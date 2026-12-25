@@ -49,6 +49,12 @@ try{
    assert.match(await cards.first().innerText(),/Cameron County/);
    await cards.first().getByText('More historical ACS facts').click();assert.match(await cards.first().locator('[data-neutral-acs]').innerText(),/Historical population estimate\s+Not available/);
    await query.fill('4808800');await cards.first().getByText('More historical ACS facts').click();assert.match(await cards.first().locator('[data-neutral-acs]').innerText(),/Historical population estimate\s+Not available/);
+   await query.fill(''); await root.getByLabel('Maximum historical monthly gross rent').selectOption('1500');
+   await root.getByLabel('Maximum historical owner home value').selectOption('250000');
+   await root.getByLabel('Maximum historical mean one-way commute').selectOption('30');
+   assert.ok(await cards.count()>0);assert.doesNotMatch(await root.getByRole('status').innerText(),/1,230 matching/);
+   await query.fill('4870070');assert.equal(await cards.count(),0);
+   await root.getByRole('button',{name:'Clear planning limits'}).click();assert.equal(await cards.count(),1);
    await query.fill('4835000');await cards.first().getByText('More historical ACS facts').click();assert.match(await cards.first().locator('[data-neutral-acs]').innerText(),/2,328,253/);
    assert.match(await cards.first().locator('[data-neutral-acs]').innerText(),/27.2 minutes/);
    await cards.first().getByRole('button',{name:/Compare Houston/}).click();

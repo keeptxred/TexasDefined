@@ -85,3 +85,18 @@ test('neutral actual ACS exact incorporated joins preserve historical CDP exclus
  const bad={...neutral,rows:{...neutral.rows,'1600000US4835000':[...h.neutral.slice(0,4),1,...h.neutral.slice(5)]}};
  assert.throws(()=>buildMunicipalities(roster.rows,TEXAS_COUNTIES,{housing,neutral:bad}));
 });
+
+test('explicit statewide planning thresholds combine inclusively and fail closed for missing data',()=>{
+ const housing=JSON.parse(readFileSync('src/data/texas-investor-market.snapshot.json','utf8'));
+ const neutral=JSON.parse(readFileSync('src/data/acs-2024-neutral-aggregates.json','utf8'));
+ const r=buildMunicipalities(roster.rows,TEXAS_COUNTIES,{housing,neutral});
+ const all=filterMunicipalities(r,filter);assert.equal(all.length,1230);
+ const matched=filterMunicipalities(r,{...filter,maxRent:1500,maxValue:250000,maxCommute:30});
+ assert.ok(matched.length>0&&matched.length<all.length);
+ for(const x of matched){assert.ok(x.housing[3]<=1500&&x.housing[5]<=250000);assert.ok(x.neutral&&x.neutral[10]>0&&x.neutral[12]/x.neutral[10]<=30);}
+ const f=make({housing:fakeHousing});
+ assert.deepEqual(filterMunicipalities(f,{...filter,maxRent:1800,maxValue:400000}).map(x=>x.geoid),['4845744']);
+ assert.equal(filterMunicipalities(f,{...filter,maxCommute:60}).length,0);
+ for(const invalid of [NaN,Infinity,-1])assert.equal(filterMunicipalities(f,{...filter,maxRent:invalid}).length,0);
+ assert.equal(filterMunicipalities(f,{...filter,maxRent:0}).length,0);
+});
