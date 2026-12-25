@@ -1,12 +1,12 @@
 import test from 'node:test';import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';
-import {assignBatch053,batch053PreAssignmentView,batch053LiveEvidenceScope,B053_ROWS,B053_PRIOR_HOLDS} from './football-b053-intake.mjs';
+import {batch053PendingView,assignBatch053,batch053PreAssignmentView,batch053LiveEvidenceScope,B053_ROWS,B053_PRIOR_HOLDS} from './football-b053-intake.mjs';
 import {certifiedBatch052} from './football-b052-intake.mjs';
 import {BATCH053_RUNTIME,BATCH053_COUNTY_EDGES} from '../../src/data/high-school-football/batch053-county-edges.ts';
 import {getBatch053FootballEditorial} from '../../src/data/high-school-football/program-editorial-b053.ts';
 import {getVerifiedFootballSchoolIdentity} from '../../src/data/high-school-football/school-identities.ts';
 import {B053_EXPECTED_TITLES,batch053ExpectedFromAuthored,assertBatch053SearchTitle} from './football-b053-title-control.mjs';
 import {validateLedger,selectSourceCohort} from '../data/check-football-authority-official-sources.mjs';
-const read=p=>JSON.parse(readFileSync(p,'utf8')),reg=read('docs/football-authority/REGISTRY.json'),prior=batch053PreAssignmentView(reg);
+const read=p=>JSON.parse(readFileSync(p,'utf8')),reg=batch053PendingView(read('docs/football-authority/REGISTRY.json')),prior=batch053PreAssignmentView(reg);
 test('exact certified B052 partial graduation; final twelve pending rows; eight earlier holds unchanged',()=>{
  assert.ok(certifiedBatch052(prior));assert.deepEqual(assignBatch053(prior),reg);assert.ok(batch053LiveEvidenceScope(reg));assert.deepEqual(reg.counts,prior.counts);assert.equal(reg.completedBatches.length,52);
  assert.equal(reg.schoolRecords.filter((r,i)=>JSON.stringify(r)!==JSON.stringify(prior.schoolRecords[i])).length,12);

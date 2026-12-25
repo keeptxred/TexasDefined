@@ -27,7 +27,10 @@ jobs:
           node scripts/data/validate-high-school-football-platform.mjs
       - name: Apply temporary draft-only local reader adapters
         run: |
-          if [ "$(node -p "require('./docs/football-authority/REGISTRY.json').batch.number")" = 53 ]; then
+          if [ "$(node -p "require('./docs/football-authority/REGISTRY.json').batch.state")" = VERIFIED_BATCH_053_COMPLETE ]; then
+            node --input-type=module -e "import {certifiedBatch053} from './scripts/ci/football-b053-intake.mjs';import {readFileSync} from 'node:fs';if(!certifiedBatch053(JSON.parse(readFileSync('docs/football-authority/REGISTRY.json','utf8'))))process.exit(1)"
+            echo 'Exact completed B053 projection verified; no temporary overlay required.'
+          elif [ "$(node -p "require('./docs/football-authority/REGISTRY.json').batch.number")" = 53 ]; then
             node --experimental-strip-types scripts/ci/verify-football-b053-production.mjs --check-bootstrap
             echo 'Exact formal B053 registry and integrated reader code verified; do not apply temporary overlay twice.'
           else
