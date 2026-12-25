@@ -26,7 +26,13 @@ jobs:
           node --test scripts/ci/football-b053-*.test.mjs
           node scripts/data/validate-high-school-football-platform.mjs
       - name: Apply temporary draft-only local reader adapters
-        run: node scripts/ci/football-b053-preview-overlay.mjs --apply-preview
+        run: |
+          if [ "$(node -p "require('./docs/football-authority/REGISTRY.json').batch.number")" = 53 ]; then
+            node --experimental-strip-types scripts/ci/verify-football-b053-production.mjs --check-bootstrap
+            echo 'Exact formal B053 registry and integrated reader code verified; do not apply temporary overlay twice.'
+          else
+            node scripts/ci/football-b053-preview-overlay.mjs --apply-preview
+          fi
       - name: Install locked dependencies and compile local preview
         run: |
           npm ci --no-audit --no-fund

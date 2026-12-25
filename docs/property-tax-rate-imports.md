@@ -479,3 +479,7 @@ not a substitute or a revision of Texas Comptroller published historical workboo
   Review the scheduled workflow's logs, resulting PR, deployment pipeline,
   and live SSR data before certifying a newly published year. A PR with
   pending checks is **not certified**.
+
+## Municipal taxing-unit city comparison
+
+The dedicated /texas-city-property-tax-rates tool uses official city workbooks from 2021 onward, without extending the existing database schema. Its static route-scoped snapshots join Summary and Detail by the full stable municipal ID prefix, preserve raw reported adopted/NNR/voter-approval/M&O/I&S values, retain county memberships and flag starred, zero-ambiguous or disagreeing values. Raw workbook bytes and SHA-256 remain in the exported source provenance. No estimate is generated for an unavailable/ambiguous adopted rate. The latest statewide publication is not necessarily a newer municipal adoption. The existing monthly synchronization workflow adds a bounded city-only projection refresh and proposes exact generated-data corrections via protected validate/merge gate. The independent daily/post-deploy tax verification includes real Chrome city search, rate estimate, mobile width, CSV and historical-year tests. No separate schedule or database write was added for this tool.

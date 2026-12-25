@@ -1,0 +1,33 @@
+name: Rent versus buy trajectory draft verification
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'src/lib/rent-vs-buy-trajectory.ts'
+      - 'src/components/calculators/RentVsBuyTrajectory.tsx'
+      - 'scripts/ci/rent-vs-buy-trajectory*.mjs'
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: node --experimental-strip-types --test scripts/ci/rent-vs-buy-trajectory.test.mjs
+      - run: npm run calculators:validate
+      - run: npm run build
+      - run: |
+          CHROME_BIN="$(command -v google-chrome || command -v chromium || command -v chromium-browser)"
+          test -n "$CHROME_BIN"
+          echo "CHROME_BIN=$CHROME_BIN" >> "$GITHUB_ENV"
+          npm install --prefix /tmp/texasdefined-rvb-qa --no-save --no-package-lock --ignore-scripts playwright-core@1.56.1
+      - run: node --experimental-strip-types scripts/ci/rent-vs-buy-trajectory-browser.mjs

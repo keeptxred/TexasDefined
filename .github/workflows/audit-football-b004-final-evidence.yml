@@ -6,6 +6,8 @@ on:
       - 'scripts/ci/verify-football-b004-austin-gis.mjs'
       - 'scripts/ci/audit-football-b004-sources.mjs'
       - 'scripts/ci/review-football-b004-mobile-contrast.mjs'
+      - 'scripts/ci/b004-contrast-document-guard.mjs'
+      - 'scripts/ci/b004-contrast-document-guard.test.mjs'
       - 'scripts/ci/should-run-football-b004.mjs'
       - 'scripts/ci/should-run-football-b004.test.mjs'
       - 'src/routes/$kind.$slug.lazy.tsx'
@@ -19,6 +21,8 @@ on:
       - 'scripts/ci/verify-football-b004-austin-gis.mjs'
       - 'scripts/ci/audit-football-b004-sources.mjs'
       - 'scripts/ci/review-football-b004-mobile-contrast.mjs'
+      - 'scripts/ci/b004-contrast-document-guard.mjs'
+      - 'scripts/ci/b004-contrast-document-guard.test.mjs'
       - 'scripts/ci/should-run-football-b004.mjs'
       - 'scripts/ci/should-run-football-b004.test.mjs'
       - 'src/routes/$kind.$slug.lazy.tsx'
@@ -84,7 +88,9 @@ jobs:
         with:
           node-version: '22'
       - name: Node syntax
-        run: node --check scripts/ci/review-football-b004-mobile-contrast.mjs
+        run: |
+          node --check scripts/ci/review-football-b004-mobile-contrast.mjs
+          node --test scripts/ci/b004-contrast-document-guard.test.mjs
       - name: Install isolated Chromium accessibility tooling
         run: |
           CHROME_BIN="$(command -v google-chrome || command -v chromium || command -v chromium-browser)"

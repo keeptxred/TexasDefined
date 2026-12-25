@@ -94,6 +94,7 @@ const records: MajorEventAuthorityRecord[] = [
   {
     slug: "johnson-city-christmas-lights-spectacular",
     name: "Johnson City Christmas Lights Spectacular 2026–27",
+    seoTitle: "Johnson City Christmas Lights Spectacular 2026–27",
     city: "Johnson City",
     countySlug: "blanco",
     countyName: "Blanco County",
@@ -101,27 +102,27 @@ const records: MajorEventAuthorityRecord[] = [
     category: "seasonal",
     startDate: "2026-11-27",
     endDate: "2027-01-03",
-    dateNote: "The organizer confirms free Johnson City Lights Spectacular nightly from November 27, 2026 through January 3, 2027; lighting is from dusk (about 5:45 p.m.) until midnight. Courthouse and PEC lights run throughout the season, while Santa, rides and weekend programs have separately announced dates and weather limits.",
+    dateNote: "The organizer confirms free Johnson City Lights Spectacular nightly from November 27, 2026 through January 3, 2027; general lighting is from about 5:45 p.m. until midnight; the PEC headquarters display has its own 6 p.m.–midnight hours. Courthouse and PEC lights run throughout the season, while Santa, rides and weekend programs have separately announced dates and weather limits.",
     venue: "Downtown Johnson City",
     officialUrl: "https://lightsspectacular.com/faqs",
-    sourceCheckedAt: "2026-11-21",
+    sourceCheckedAt: "2026-12-23",
     whyItMatters: "Christmas Lights Spectacular transforms Johnson City's compact downtown into a multi-week Hill Country holiday destination, combining nightly light displays with Santa visits, live entertainment, markets, hay rides, movies, church programs, Science Mill activities and year-end events.",
     planningSections: [
       {
         title: "The lights are the nightly constant",
-        body: "The free nightly display runs November 27–January 3, with lights around 5:45 p.m. until midnight. See the illuminated Blanco County Courthouse and the Pedernales Electric Cooperative oak trees. Allow roughly two to three hours for the main displays; rides and entertainment can extend the outing.",
+        body: "The free nightly display runs November 27–January 3, with general lights around 5:45 p.m. until midnight. The Blanco County Courthouse is at 101 E. Pecan Drive; the separate Pedernales Electric Cooperative headquarters oak-tree display is at 201 S. Avenue F, open free nightly 6 p.m.–midnight through January 3, 2027. Allow roughly two to three hours for the main displays; rides and entertainment can extend the outing.",
       },
       {
         title: "Opening weekend has the biggest kickoff programming",
-        body: "Opening weekend festivities are scheduled November 27–28, 1–10 p.m. The nightly lights continue beyond the opening program. Check the current event calendar for the specific parade, market and Santa activities you want to attend.",
+        body: "The November 27–28 opening weekend was scheduled for 1–10 p.m. and is now past. The nightly lights continue beyond the opening program. Check the current event calendar for the specific parade, market and Santa activities you want to attend.",
       },
       {
         title: "Choose a weekend by the special happenings",
-        body: "Hayrides, carriage rides, ice skating and Santa visits follow separate schedules. The organizer suggests allowing four to six hours for a visit with food, rides and entertainment. Check the individual listing before committing to an activity; the lights season alone does not establish its operating hours.",
+        body: "Hayrides, carriage rides, ice skating and Santa visits follow separate schedules. The organizer suggests allowing four to six hours for a visit with food, rides and entertainment. The dated hayride calendar lists December 23 and December 26–31 within its posted 6–9 p.m. window, not December 24–25. The separately weather-dependent rides may change at the operator’s discretion; check the listing before committing.",
       },
       {
         title: "An overnight stay changes the experience",
-        body: "For a quieter visit, choose a weeknight rather than opening weekend. Use the nonresidential street parking near the PEC display at 101 E. Pecan Drive and allow time to walk between that display and the courthouse. An overnight stay lets you combine daytime museums and shops with the evening lights without a late drive home.",
+        body: "For a quieter visit, choose a weeknight rather than opening weekend. Use the organizer’s nonresidential downtown street parking guidance near the courthouse at 101 E. Pecan Drive and allow time to walk to the separate PEC display at 201 S. Avenue F. Do not assume parking at the PEC headquarters is available. An overnight stay lets you combine daytime museums and shops with the evening lights without a late drive home.",
       },
     ],
     relatedLinks: [
@@ -135,6 +136,7 @@ const records: MajorEventAuthorityRecord[] = [
       { label: "Lights Spectacular organizer — 2026 season FAQs", url: "https://lightsspectacular.com/faqs" },
       { label: "Lights Spectacular organizer — event calendar", url: "https://lightsspectacular.com/events-calendar" },
       { label: "Explore Johnson City — signature events", url: "https://explorejctx.com/" },
+      { label: "Pedernales Electric Cooperative — official holiday display information (see PEC Holiday Lights)", url: "https://mypec.com/" },
     ],
   },
 ];

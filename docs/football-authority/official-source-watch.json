@@ -13,6 +13,9 @@
       "athletics.c-isd.com",
       "athletics.calallen.org",
       "athletics.jasperisd.net",
+      "athletics.ucisd.net",
+      "athletics.wsisd.com",
+      "athletics.wylieisd.net",
       "austin.houstonisd.org",
       "bears.psjaisd.us",
       "bellaire.houstonisd.org",
@@ -46,8 +49,10 @@
       "crhs.katyisd.org",
       "csa.springbranchisd.com",
       "cshs.csisd.org",
+      "cvjshs.cityview-isd.net",
       "dhs.comalisd.org",
       "dhs.fortbendisd.gov",
+      "dhs.springisd.org",
       "echs.ecisd.net",
       "ehs.fortbendisd.gov",
       "evhs.georgetownisd.org",
@@ -55,6 +60,7 @@
       "fbacademy.com",
       "fhs.bcisd.us",
       "fhs.forneyisd.net",
+      "fhs.frenship.net",
       "fhs.katyisd.org",
       "fhs.myfisd.com",
       "files-backend.assets.thrillshare.com",
@@ -91,14 +97,20 @@
       "hhs.fortbendisd.gov",
       "hhs.hendersonisd.org",
       "hhs.pfisd.net",
+      "high-school.vvisd.org",
+      "high.troupisd.org",
       "highislandisd.com",
       "highschool.farmersvilleisd.net",
       "hillsboroisdtx.sites.thrillshare.com",
       "hmstc.houstonisd.org",
+      "hornethq.my.canva.site",
+      "howell.visd.net",
       "hs.llanoisd.org",
       "hs.pilotpointisd.com",
       "hs.rockdaleisd.net",
       "hs.sabineisd.org",
+      "hs.westisd.net",
+      "hs.whitesboroisd.org",
       "hsikaty.harmonytx.org",
       "hsisl.harmonytx.org",
       "ihs.italyisd.org",
@@ -128,6 +140,7 @@
       "lhs.leanderisd.org",
       "lhs.lexingtonisd.net",
       "lhs.lisd.net",
+      "lifeschool.net",
       "livingstonisd.com",
       "lkcisd.net",
       "lpisdathletics.com",
@@ -164,6 +177,7 @@
       "randlehs.lcisd.org",
       "reagan.neisd.net",
       "realignment.uiltexas.org",
+      "resources.finalsite.net",
       "rgchs.myrgcgisd.org",
       "rgcole.fshisd.net",
       "rhs.romaisd.com",
@@ -174,41 +188,72 @@
       "rphs.fortbendisd.gov",
       "sbhs.sbcisd.net",
       "scarboroughhs.houstonisd.org",
+      "schools.jimned.esc14.net",
       "schools.saisd.net",
       "sdhs.sdisd.us",
       "secondary.iolaisd.net",
       "sfhs.sfisd.org",
+      "sgphs.gpisd.org",
       "sharpstown.houstonisd.org",
+      "shs.santoisd.net",
+      "shs.shepherdisd.net",
+      "shs.smithvilleisd.org",
+      "shs.springisd.org",
       "sites.google.com",
+      "slatonisd.net",
       "slhs.katyisd.org",
       "smhs.smcisd.net",
+      "smhs.smisd.net",
       "southsideisd.org",
+      "sphsathletics.sharylandisd.org",
+      "ssahs.southsanisd.net",
       "ssh.springbranchisd.com",
+      "stbobcats.net",
       "sterling.houstonisd.org",
+      "stockdaleisd.org",
       "stonypoint.roundrockisd.org",
+      "stratfordisd.net",
       "svhs.comalisd.org",
+      "svilleathletics.rankone.com",
       "swh.springbranchisd.com",
+      "taylorducks.org",
       "tchs.kellerisd.net",
       "tchs.lisd.net",
+      "tchs.tcisd.org",
+      "texascharter.org",
       "ths.fortbendisd.gov",
       "ths.katyisd.org",
+      "ths.trinityisd.net",
+      "ths.troyisd.org",
       "tigersjags.fisd.us",
       "tms.tapps.biz",
       "tomashs.lcisd.org",
       "twhs.conroeisd.net",
       "uhs.uisd.net",
+      "uhs.wacoisd.org",
       "ushs.uisd.net",
+      "vehs.visd.net",
       "veteransmemorial.judsonisd.org",
+      "vhs.vernonisd.org",
+      "vvisd.net",
       "wagner.judsonisd.org",
       "waltrip.houstonisd.org",
       "washington.houstonisd.org",
+      "wellman.esc17.net",
       "westbury.houstonisd.org",
+      "westmesquitehighschool.mesquiteisd.org",
       "westside.houstonisd.org",
       "wheatley.houstonisd.org",
+      "whitedeerisd.net",
+      "whitharralisd.org",
       "whs.fortbendisd.gov",
       "whs.pfisd.net",
+      "whs.springisd.org",
+      "whs.wacoisd.org",
+      "wildoradoisd.org",
       "wisdom.houstonisd.org",
       "wolverines.psjaisd.us",
+      "woodsonisd.net",
       "worthing.houstonisd.org",
       "www.academyisd.net",
       "www.aldineisd.org",
@@ -217,17 +262,21 @@
       "www.birdvilleschools.net",
       "www.bolesisd.com",
       "www.boswellathletics.com",
+      "www.brazosisd.net",
       "www.brazosportisd.net",
       "www.bvisd.net",
+      "www.cadetathletics.org",
       "www.calcoisd.org",
       "www.carlisleisd.org",
       "www.castleberryathletics.com",
+      "www.cbisd.com",
       "www.cchs-satx.org",
       "www.ccity.esc14.net",
       "www.centerisd.org",
       "www.centerville.k12.tx.us",
       "www.centralbobcats.org",
       "www.cfisd.net",
+      "www.chapelhillisd.org",
       "www.charlotteisd.net",
       "www.cherokeeisd.net",
       "www.chesterisd.com",
@@ -256,6 +305,7 @@
       "www.coppellisd.com",
       "www.cpcisd.net",
       "www.cvisd.org",
+      "www.dawsonisd.us",
       "www.eisd.net",
       "www.fabensisd.net",
       "www.fairfieldeagles.net",
@@ -337,6 +387,7 @@
       "www.gunterisd.org",
       "www.guthriejags.com",
       "www.gwisd.us",
+      "www.hachiesports.org",
       "www.hamiltonisd.org",
       "www.happyisd.net",
       "www.hardinisd.net",
@@ -378,6 +429,7 @@
       "www.huntingtonisd.com",
       "www.huntsville-isd.org",
       "www.idalouisd.net",
+      "www.industrialisd.org",
       "www.inglesideisd.org",
       "www.ingramisd.net",
       "www.ipcisd.net",
@@ -393,6 +445,7 @@
       "www.jeffersonisd.org",
       "www.jisdtx.us",
       "www.joaquinisd.net",
+      "www.johnpaul2chs.org",
       "www.jonesboroisd.net",
       "www.joshuaisd.org",
       "www.junctionisd.net",
@@ -432,6 +485,7 @@
       "www.leakeyisd.org",
       "www.leanderisd.org",
       "www.leforsisd.net",
+      "www.leisd.net",
       "www.leonardisd.net",
       "www.leonisd.net",
       "www.levellandathletics.com",
@@ -455,10 +509,14 @@
       "www.lrhsathletics.net",
       "www.lvisd.org",
       "www.mcneilmavericks.org",
+      "www.midwayisd.org",
       "www.navarroisd.us",
+      "www.northsideisd.us",
       "www.paintcreek.esc14.net",
+      "www.pcreek.net",
       "www.pearceathletics.org",
       "www.pettusisd.org",
+      "www.pgisd.net",
       "www.pi-isd.net",
       "www.pisd.us",
       "www.plainsisd.net",
@@ -473,6 +531,7 @@
       "www.princetonisd.net",
       "www.progresoedu.net",
       "www.prosper-isd.net",
+      "www.pspcisd.net",
       "www.ptisd.org",
       "www.qcisd.net",
       "www.qisd.net",
@@ -481,10 +540,12 @@
       "www.rallsisd.org",
       "www.raymondvilleisd.org",
       "www.rcisd.org",
+      "www.realignment.uiltexas.org",
       "www.reddevilsportsnetwork.com",
       "www.redoakisd.org",
       "www.redwaterisd.org",
       "www.refugioisd.net",
+      "www.rfisd.net",
       "www.rfisd.us",
       "www.rhs.ranger.esc14.net",
       "www.rice-isd.org",
@@ -519,24 +580,140 @@
       "www.san-saba.net",
       "www.sangerisd.net",
       "www.santaannaisd.net",
+      "www.savoyisd.org",
+      "www.schulenburgisd.net",
       "www.scucisd.org",
+      "www.scurry-rosser.com",
+      "www.seagravesisd.net",
+      "www.sealytigers.com",
+      "www.seguin.k12.tx.us",
       "www.seisd.net",
+      "www.seminoleathletics.org",
+      "www.seymour-isd.net",
       "www.sfisd.net",
+      "www.sgisd.net",
+      "www.shallowaterathletics.com",
+      "www.shamrockisd.net",
+      "www.shelbyville.k12.tx.us",
+      "www.sheldonisd.com",
+      "www.shermanisd.net",
+      "www.shinerisd.net",
+      "www.sidney.esc14.net",
+      "www.sierrablancaisd.net",
+      "www.silsbeeisd.org",
+      "www.silvertonisd.net",
+      "www.simmsisd.net",
+      "www.sintonisd.net",
+      "www.sisdk12.net",
+      "www.smyer-isd.org",
+      "www.snookisd.org",
+      "www.snyderisd.net",
+      "www.somervilleisd.org",
+      "www.sonoraisd.net",
+      "www.southlandisd.net",
+      "www.spearmanisd.net",
       "www.spisd.org",
+      "www.splendoraisd.org",
+      "www.springtownisd.net",
+      "www.spurbulldogs.com",
+      "www.srtx.org",
       "www.sscisd.net",
+      "www.sswildcats.com",
+      "www.staffordmsd.org",
+      "www.stamfordisd.net",
+      "www.stanton.esc18.net",
+      "www.sterlingcityisd.net",
+      "www.stjflyers.com",
       "www.strakejesuit.org",
+      "www.strawnschool.net",
+      "www.sundownathletics.com",
+      "www.sunnyvaleisd.com",
+      "www.sunrayisd.org",
+      "www.sweenyisd.org",
+      "www.sweetwaterisd.net",
       "www.swisd.net",
+      "www.taftisd.net",
+      "www.tahokaisd.org",
       "www.tarkingtonisd.net",
+      "www.tatumisd.org",
       "www.tcisd.org",
+      "www.teagueisd.org",
+      "www.templewildcats.com",
+      "www.tenahaisd.com",
       "www.terrell.esc18.net",
+      "www.terrellisd.org",
+      "www.thorndale.txed.net",
+      "www.thrallisd.org",
+      "www.throck.org",
+      "www.timpsonisd.com",
+      "www.tiogaisd.net",
       "www.tlca-sanangelo.com",
+      "www.tmi-sa.org",
+      "www.tomballcougars.com",
+      "www.tomballmemorialwildcats.com",
+      "www.tombeanathletics.com",
       "www.torathletics.net",
+      "www.trentisd.org",
+      "www.trentonisd.org",
+      "www.trinidadisd.com",
+      "www.trinityleadership.net",
+      "www.tuliaisd.net",
+      "www.twisd.us",
+      "www.txkisd.net",
+      "www.txwindathletics.net",
       "www.ugisd.org",
       "www.uhisd.com",
       "www.uisd.net",
+      "www.valleypatriots.com",
+      "www.vanalstyneisd.org",
+      "www.vancoevents.com",
+      "www.vanisd.org",
+      "www.vegalonghorn.com",
+      "www.venusisd.net",
+      "www.veribestisd.net",
+      "www.vidorisd.org",
+      "www.vmisd.net",
       "www.vviewisd.net",
+      "www.wallerisd.net",
+      "www.wallisd.net",
+      "www.walnutspringsisd.net",
+      "www.warrenisd.net",
+      "www.waskomisd.net",
+      "www.wcisd.net",
+      "www.weatherfordisdkangaroos.com",
+      "www.weimarisd.org",
+      "www.wellingtonisd.net",
+      "www.westbrookisd.com",
+      "www.westhardin.org",
+      "www.westsabineisd.net",
       "www.westwoodwarriorsfb.com",
+      "www.wflegacyleopards.com",
+      "www.wfmemorialmavericks.com",
+      "www.whartonisd.net",
+      "www.wheelerschools.net",
+      "www.whitefaceschool.net",
+      "www.whitehousewildcats.com",
+      "www.whiteoakathletics.com",
+      "www.whitewrightisd.com",
+      "www.whitneyisd.org",
+      "www.willisisd.org",
+      "www.wilson.esc17.net",
+      "www.wimberleyisd.net",
+      "www.windthorstisd.com",
+      "www.winnsboroisd.org",
+      "www.winonaisd.org",
+      "www.wintersisd.org",
+      "www.wisd.net",
+      "www.wisd.us",
+      "www.wlisd.net",
+      "www.woccisd.net",
+      "www.woodvilleeagles.org",
+      "www.worthamisd.org",
+      "www.wvisd.net",
+      "www.yoakumisd.net",
+      "www.zcisd.org",
       "yates.houstonisd.org",
+      "yisd.org",
       "zephyrisd.net"
     ],
     "sourceCountCap": 1500,
@@ -4477,6 +4654,1308 @@
       "slug": "santa-fe",
       "url": "https://sfhs.sfisd.org/about/athletics",
       "reviewAfter": "2027-03-23",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "santa-gertrudis-acad",
+      "url": "https://www.sgisd.net/apps/pages/index.jsp?pREC_ID=1264427&type=d&uREC_ID=930817",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "santa-maria",
+      "url": "https://smhs.smisd.net/departments/athletics-07",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "santa-rosa",
+      "url": "https://www.srtx.org/departments/athletics",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "santo",
+      "url": "https://shs.santoisd.net/student-life/athletics/football",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "saratoga-west-hardin",
+      "url": "https://www.westhardin.org/68208_3",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "savoy",
+      "url": "https://www.savoyisd.org/schedules",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "schertz-clemens",
+      "url": "https://www.scucisd.org/o/chs/page/athletics/",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "schertz-john-paul-ii",
+      "url": "https://www.johnpaul2chs.org/athletics",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "schulenburg",
+      "url": "https://www.schulenburgisd.net/51301_3",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "scurry-rosser",
+      "url": "https://www.scurry-rosser.com/live-feed/",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "seagraves",
+      "url": "https://www.seagravesisd.net/page/high-school-athletic-dept",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "sealy",
+      "url": "https://www.sealytigers.com/sport/football/boys/",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "seguin",
+      "url": "https://www.seguin.k12.tx.us/page/athletics.home",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "seminole",
+      "url": "https://www.seminoleathletics.org/sport/football/boys/",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "seymour",
+      "url": "https://www.seymour-isd.net/high-school",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "shallowater",
+      "url": "https://www.shallowaterathletics.com/sport/football/boys/?tab=schedule",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "shamrock",
+      "url": "https://www.shamrockisd.net/34143_3",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "sharyland-pioneer",
+      "url": "https://sphsathletics.sharylandisd.org/sport/football/boys",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "shelbyville",
+      "url": "https://www.shelbyville.k12.tx.us/98277_2",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "sheldon-king",
+      "url": "https://www.sheldonisd.com/departments/athletics/khs-sports/football",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "shepherd",
+      "url": "https://shs.shepherdisd.net/athletics",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "sherman",
+      "url": "https://www.shermanisd.net/athletics",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "shiner",
+      "url": "https://www.shinerisd.net/calendar-1",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "sidney",
+      "url": "https://www.sidney.esc14.net/page/homepage",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "sierra-blanca",
+      "url": "https://www.sierrablancaisd.net/athletics/football",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "silsbee",
+      "url": "https://www.silsbeeisd.org/athletics",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "silverton",
+      "url": "https://www.silvertonisd.net/vnews/display.v/ART/6970e3960b4e1",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "simms-bowie",
+      "url": "https://www.simmsisd.net/88515_1",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "sinton",
+      "url": "https://www.sintonisd.net/football",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "skidmore-tynan",
+      "url": "https://stbobcats.net/en-US/athletics-6baa8bc1",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "slaton",
+      "url": "https://slatonisd.net/36266_3",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "smithville",
+      "url": "https://shs.smithvilleisd.org/o/shs/page/athletics",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "smyer",
+      "url": "https://www.smyer-isd.org/37055_2",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "snook",
+      "url": "https://www.snookisd.org/athletics-2",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "snyder",
+      "url": "https://www.snyderisd.net/page/athletics",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "somerset",
+      "url": "https://www.sisdk12.net/o/shs/athletics",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "somerville",
+      "url": "https://www.somervilleisd.org/o/shs/athletics",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "sonora",
+      "url": "https://www.sonoraisd.net/district/calendars__schedules/athletic_page",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "south-garland",
+      "url": "https://www.garlandisdschools.net/sghs/athletics/mens-football",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "south-grand-prairie",
+      "url": "https://sgphs.gpisd.org/athletics/printable-schedules-and-additional-sport-information",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "south-san-antonio",
+      "url": "https://ssahs.southsanisd.net/calendar",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "southland",
+      "url": "https://www.southlandisd.net/227147_3",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "spearman",
+      "url": "https://www.spearmanisd.net/live-feed/",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "splendora",
+      "url": "https://www.splendoraisd.org/250976_3",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "spring",
+      "url": "https://shs.springisd.org/page/athletics",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "spring-dekaney",
+      "url": "https://dhs.springisd.org/o/dhs/athletics",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "spring-westfield",
+      "url": "https://whs.springisd.org/athletics",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "springtown",
+      "url": "https://www.springtownisd.net/o/shs/athletics",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "spur",
+      "url": "https://www.spurbulldogs.com/athletics",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "st-joseph-victoria",
+      "url": "https://www.stjflyers.com/athletics/football.cfm",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "stafford",
+      "url": "https://www.staffordmsd.org/activities-athletics/teams/individual-team/~athletics-team-id/124",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "stamford",
+      "url": "https://www.stamfordisd.net/apps/pages/index.jsp?pREC_ID=2682218&type=d&uREC_ID=4444084",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "stanton",
+      "url": "https://www.stanton.esc18.net/o/shs/athletics/",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "stephenville",
+      "url": "https://svilleathletics.rankone.com/Website/Sports/Schedule/947149e7-5fe1-46ae-a5b9-744a66ac459a/3/a6555f5e-70d4-42de-ba60-d8f85bd04734",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "sterling-city",
+      "url": "https://www.sterlingcityisd.net/page/football",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "stinnett-west-texas",
+      "url": "https://www.pspcisd.net/athletics",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "stockdale",
+      "url": "https://stockdaleisd.org/apps/pages/index.jsp?uREC_ID=4397814&type=d&pREC_ID=2618691",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "stratford",
+      "url": "https://stratfordisd.net/page/page_calendar?accessibility=enabled&calID=140707",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "strawn",
+      "url": "https://www.strawnschool.net/boys-athletics",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "sudan",
+      "url": "https://hornethq.my.canva.site/",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "sulphur-springs",
+      "url": "https://www.sswildcats.com/sport/football/boys/?tab=schedule",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "sundown",
+      "url": "https://www.sundownathletics.com/sport/football/boys/",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "sunnyvale",
+      "url": "https://www.sunnyvaleisd.com/o/shs/live-feed/",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "sunray",
+      "url": "https://www.sunrayisd.org/documents/athletics/printable-sports-schedules/20127338",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "sweeny",
+      "url": "https://www.sweenyisd.org/departments/athletics/football",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "sweetwater",
+      "url": "https://www.sweetwaterisd.net/o/highschool/live-feed",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "taft",
+      "url": "https://www.taftisd.net/page/athletic-schedules",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "tahoka",
+      "url": "https://www.tahokaisd.org/athletics",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "tatum",
+      "url": "https://www.tatumisd.org/o/ths/events",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "taylor",
+      "url": "https://taylorducks.org/",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "teague",
+      "url": "https://www.teagueisd.org/athletics",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "temple",
+      "url": "https://www.templewildcats.com/sport/football/boys/?tab=schedule",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "tenaha",
+      "url": "https://www.tenahaisd.com/o/tenahaisd/page/athletics",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "terrell",
+      "url": "https://www.terrellisd.org/o/ths/athletics/",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "texarkana-liberty-eylau",
+      "url": "https://www.leisd.net/football",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "texarkana-pleasant-grove",
+      "url": "https://www.pgisd.net/athletics-home",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "texarkana-texas",
+      "url": "https://www.txkisd.net/athletics",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "texas-city",
+      "url": "https://tchs.tcisd.org/o/tchs/live-feed",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "texas-wind-waco",
+      "url": "https://www.txwindathletics.net/team/275554/games",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "thorndale",
+      "url": "https://www.thorndale.txed.net/63101_1",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "thrall",
+      "url": "https://www.thrallisd.org/athletics",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "three-rivers",
+      "url": "https://www.vancoevents.com/us/eventlist/trisd",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "three-way-school",
+      "url": "https://www.twisd.us/athletics",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "throckmorton",
+      "url": "https://www.throck.org/page/athletics/",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "timpson",
+      "url": "https://www.timpsonisd.com/athletics",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "tioga",
+      "url": "https://www.tiogaisd.net/vnews/display.v/SEC/Schools/Departments%7CAthletics%3E%3EFootball",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "tmi-episcopal",
+      "url": "https://www.tmi-sa.org/athletics/teams-rosters/~athletics-team-id/133",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "tolar",
+      "url": "https://resources.finalsite.net/images/v1787154034/tolarisdorg/nzomla5uiaoecui4ef5p/Full2026TolarFootballCompositeSchedule.pdf",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "tom-bean",
+      "url": "https://www.tombeanathletics.com/sport/football/boys/",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "tomball",
+      "url": "https://www.tomballcougars.com/sport/football/boys/?tab=schedule",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "tomball-memorial",
+      "url": "https://www.tomballmemorialwildcats.com/sport/football/boys/?tab=schedule",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "trent",
+      "url": "https://www.trentisd.org/athletics?page_no=2",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "trenton",
+      "url": "https://www.trentonisd.org/page/athletics",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "trinidad",
+      "url": "https://www.trinidadisd.com/live-feed",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "trinity",
+      "url": "https://ths.trinityisd.net/athletics",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "trinity-leadership-cedar-hill",
+      "url": "https://www.trinityleadership.net/athletics/schedules-information",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "troup",
+      "url": "https://high.troupisd.org/apps/pages/index.jsp?pREC_ID=1782378&type=d&uREC_ID=1639544",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "troy",
+      "url": "https://ths.troyisd.org/37175_2",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "tulia",
+      "url": "https://www.tuliaisd.net/page/athletics/",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "turkey-valley",
+      "url": "https://www.valleypatriots.com/251067_3",
+      "reviewAfter": "2027-03-25",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "tuscola-jim-ned",
+      "url": "https://schools.jimned.esc14.net/page/jnhs.athletic_calendars",
+      "reviewAfter": "2027-03-25",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "tyler",
+      "url": "https://fan.hudl.com/usa/tx/tyler/organization/6473/tyler-high-school/team/16810/boys-varsity-football",
+      "reviewAfter": "2027-03-25",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "tyler-chapel-hill",
+      "url": "https://www.chapelhillisd.org/o/chhs/page/athletic-department",
+      "reviewAfter": "2027-03-25",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "tyler-legacy",
+      "url": "https://fan.hudl.com/usa/tx/tyler/organization/7125/tyler-legacysc-high-school/team/91426/boys-varsity-football",
+      "reviewAfter": "2027-03-25",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "universal-city-randolph",
+      "url": "https://www.rfisd.net/apps/events/2026/11/?id=0&id=3&id=4",
+      "reviewAfter": "2027-03-25",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "uvalde",
+      "url": "https://athletics.ucisd.net/o/athletics/page/schedules",
+      "reviewAfter": "2027-03-25",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "valera-panther-creek",
+      "url": "https://www.pcreek.net/en-US/football-7219de03",
+      "reviewAfter": "2027-03-25",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "valley-mills",
+      "url": "https://www.vmisd.net/athletics?page_no=2",
+      "reviewAfter": "2027-03-25",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "valley-view",
+      "url": "https://vvisd.net/athleticschedules",
+      "reviewAfter": "2027-03-25",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "van",
+      "url": "https://www.vanisd.org/o/athletics/page/footballschedule",
+      "reviewAfter": "2027-03-25",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "van-alstyne",
+      "url": "https://www.vanalstyneisd.org/apps/pages/index.jsp?pREC_ID=945460&type=d&uREC_ID=435073",
+      "reviewAfter": "2027-03-25",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "van-horn",
+      "url": "https://www.fabensisd.net/departments/athletics/sports/football/schedule",
+      "reviewAfter": "2027-03-25",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "van-vleck",
+      "url": "https://high-school.vvisd.org/vvhs-athletic-schedules-info",
+      "reviewAfter": "2027-03-25",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "vanderbilt-industrial",
+      "url": "https://www.industrialisd.org/en-US/calendar",
+      "reviewAfter": "2027-03-25",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "vega",
+      "url": "https://www.vegalonghorn.com/page/athletics",
+      "reviewAfter": "2027-03-25",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "venus",
+      "url": "https://www.venusisd.net/en-US/athletics",
+      "reviewAfter": "2027-03-25",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "veribest",
+      "url": "https://www.veribestisd.net/events",
+      "reviewAfter": "2027-03-25",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "vernon",
+      "url": "https://vhs.vernonisd.org/live-feed/",
+      "reviewAfter": "2027-03-25",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "vernon-northside",
+      "url": "https://www.northsideisd.us/athletics",
+      "reviewAfter": "2027-03-25",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "victoria-east",
+      "url": "https://vehs.visd.net/o/vehs/page/football",
+      "reviewAfter": "2027-03-25",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "victoria-west",
+      "url": "https://howell.visd.net/o/vwhs/page/football",
+      "reviewAfter": "2027-03-25",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "vidor",
+      "url": "https://www.vidorisd.org/70287_2",
+      "reviewAfter": "2027-03-25",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "uplift-hampton-prep",
+      "url": "https://texascharter.org/tc_team/26-27-uplift-hampton-varsity-tackle-11-man/",
+      "reviewAfter": "2027-03-25",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "utopia",
+      "url": "https://www.realignment.uiltexas.org/alignments/2026/Alpha_26-28.pdf",
+      "reviewAfter": "2027-03-25",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "waco",
+      "url": "https://whs.wacoisd.org/whs-athletics/sports/football",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "waco-connally",
+      "url": "https://www.cadetathletics.org/sport/football/boys/?tab=schedule",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "waco-la-vega",
+      "url": "https://fan.hudl.com/lavegapirates",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "waco-midway",
+      "url": "https://www.midwayisd.org/programs-services/football",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "waco-university",
+      "url": "https://uhs.wacoisd.org/uhs-athletics/sports/football",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "wall",
+      "url": "https://www.wallisd.net/live-feed",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "waller",
+      "url": "https://www.wallerisd.net/departments/athletics-home/schedules",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "wallis-brazos",
+      "url": "https://www.brazosisd.net/page/athletic.department",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "walnut-springs",
+      "url": "https://www.walnutspringsisd.net/athletics-1",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "warren",
+      "url": "https://www.warrenisd.net/documents/departments/athletics/athletics-sport-schedules/21593499",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "waskom",
+      "url": "https://www.waskomisd.net/waskom-isd-composite-football-sched",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "water-valley",
+      "url": "https://www.wvisd.net/athletics",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "waxahachie",
+      "url": "https://www.hachiesports.org/sport/football/boys/?tab=schedules",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "waxahachie-life",
+      "url": "https://lifeschool.net/athletics/life-school-athletics",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "weatherford",
+      "url": "https://www.weatherfordisdkangaroos.com/sport/football/boys/?tab=schedule",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "weimar",
+      "url": "https://www.weimarisd.org/o/weimarhs/events",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "welch-dawson",
+      "url": "https://www.dawsonisd.us/football-3",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "wellington",
+      "url": "https://www.wellingtonisd.net/athletics/",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "wellman-union",
+      "url": "https://wellman.esc17.net/page/dis.athletics",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "weslaco",
+      "url": "https://www.wisd.us/departments/athletics",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "weslaco-east",
+      "url": "https://www.wisd.us/parentsstudents",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "west",
+      "url": "https://hs.westisd.net/316089_2",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "west-columbia-columbia",
+      "url": "https://www.cbisd.com/o/cbisd/page/football",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "west-mesquite",
+      "url": "https://westmesquitehighschool.mesquiteisd.org/227688_2",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "west-orange-stark",
+      "url": "https://www.woccisd.net/page/sports-schedules",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "west-sabine",
+      "url": "https://www.westsabineisd.net/page/athletics",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "westbrook",
+      "url": "https://www.westbrookisd.com/apps/pages/index.jsp?pREC_ID=201728&type=d&uREC_ID=95723",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "wharton",
+      "url": "https://www.whartonisd.net/departments/department/whs-tiger-football",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "wheeler",
+      "url": "https://www.wheelerschools.net/athletics",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "white-deer",
+      "url": "https://whitedeerisd.net/140713_2",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "white-oak",
+      "url": "https://www.whiteoakathletics.com/sport/football/boys/",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "white-settlement-brewer",
+      "url": "https://athletics.wsisd.com/sports-schedules/brewer-high-school",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "whiteface",
+      "url": "https://www.whitefaceschool.net/athletics",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "whitehouse",
+      "url": "https://www.whitehousewildcats.com/sport/football/boys/?tab=schedule",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "whitesboro",
+      "url": "https://hs.whitesboroisd.org/apps/pages/index.jsp?type=d&uREC_ID=334382",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "whitewright",
+      "url": "https://www.whitewrightisd.com/114058_2",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "whitharral",
+      "url": "https://whitharralisd.org/athletic-schedules",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "whitney",
+      "url": "https://www.whitneyisd.org/departments/athletics/sports-schedules",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "wichita-falls-city-view",
+      "url": "https://cvjshs.cityview-isd.net/football",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "wichita-falls-legacy",
+      "url": "https://www.wflegacyleopards.com/sport/football/boys/?tab=schedule",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "wichita-falls-memorial",
+      "url": "https://www.wfmemorialmavericks.com/sport/football/boys/?tab=schedule",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "wildorado",
+      "url": "https://wildoradoisd.org/athletics",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "willis",
+      "url": "https://www.willisisd.org/about/departments/athletics",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "wilson",
+      "url": "https://www.wilson.esc17.net/page/wilsonathletics",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "wimberley",
+      "url": "https://www.wimberleyisd.net/departments1/athletics/schedules",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "windthorst",
+      "url": "https://www.windthorstisd.com/athletics",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "wink",
+      "url": "https://www.wlisd.net/departments/athletics",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "winnsboro",
+      "url": "https://www.winnsboroisd.org/athletics/",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "winona",
+      "url": "https://www.winonaisd.org/o/whs/athletics",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "winters",
+      "url": "https://www.wintersisd.org/athletics",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "wolfe-city",
+      "url": "https://www.wcisd.net/page/football/",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "wolfforth-frenship",
+      "url": "https://fhs.frenship.net/apps/pages/index.jsp?pREC_ID=2212895&type=d&uREC_ID=772256",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "woodsboro",
+      "url": "https://www.wisd.net/departments/athletics/eagle-athletics",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "woodson",
+      "url": "https://woodsonisd.net/athletics",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "woodville",
+      "url": "https://www.woodvilleeagles.org/page/sports-schedules",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "wortham",
+      "url": "https://www.worthamisd.org/page/bulldogs-athletics",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "wylie",
+      "url": "https://athletics.wylieisd.net/schools/whs/mens-football/whs-football-calendar",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "wylie-east",
+      "url": "https://athletics.wylieisd.net/schools/wehs/mens-football/wehs-football-calendar",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "yoakum",
+      "url": "https://www.yoakumisd.net/athletics/athletics-calendar",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "yorktown",
+      "url": "https://yisd.org/en-US/athletics-af1ffc62",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "zapata",
+      "url": "https://www.zcisd.org/athletics",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "zephyr",
+      "url": "https://zephyrisd.net/schedules/",
+      "reviewAfter": "2027-03-24",
       "contentFingerprint": null,
       "lastObservedAt": null
     }

@@ -1,3 +1,4 @@
+import {batch053PreAssignmentView} from './football-b053-intake.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
@@ -19,7 +20,7 @@ async function read(path) {
   return fs.readFile(new URL(path,root), 'utf8');
 }
 const manifest = JSON.parse(await read(prep));
-const registry = JSON.parse(await read('docs/football-authority/REGISTRY.json'));
+const registry = batch053PreAssignmentView(JSON.parse(await read('docs/football-authority/REGISTRY.json')));
 const {roster} = manifest;
 const profiles = [];
 const visitedWatch = new Set(), allQuestions = new Set(), allAnswers = new Set(), allParagraphs = new Set();

@@ -21,11 +21,39 @@ const pages = [
   { key:'austin-powwow', route:'/event/austin-powwow', sourceHostname:'austinpowwow.net' },
   { key:'houston-art-car-parade', route:'/event/houston-art-car-parade', sourceHostname:'thehoustonartcarparade.com' },
   { key:'main-st-fort-worth-arts-festival', route:'/event/main-st-fort-worth-arts-festival', sourceHostname:'mainstreetartsfest.org' },
+  { key:'east-texas-yamboree', route:'/event/east-texas-yamboree', title:'East Texas Yamboree', sourceHostname:'yamboree.com' },
 ];
 const viewports = [
   { key:'desktop', width:1440, height:900, mobile:false },
   { key:'mobile', width:390, height:844, mobile:true },
+  { key:'yamboree-narrow', width:320, height:760, mobile:true, exactTarget:'east-texas-yamboree' },
 ];
+function assertYamboreeEvidence(d, expectedWorker, viewportWidth, origin) {
+  assert.ok(expectedWorker, 'Yamboree exact deployed Worker pin required');
+  assert.equal(d.worker,expectedWorker,'Yamboree Worker mismatch');
+  assert.equal(d.width,viewportWidth,'Yamboree viewport mismatch');
+  assert.ok(d.overflow<=0,'Yamboree horizontal overflow');
+  assert.equal(d.h1Count,1,'Yamboree H1 count');
+  assert.equal(d.canonical,origin+'/event/east-texas-yamboree','Yamboree canonical');
+  assert.ok(d.robots.split(',').map(x=>x.trim()).includes('index')&&!/noindex/i.test(d.robots),'Yamboree governed image eligibility changed');
+  assert.equal(d.images.length,1,'Yamboree exact archival venue image missing or duplicated');
+  const im=d.images[0];
+  assert.equal(im.src,'https://commons.wikimedia.org/wiki/Special:Redirect/file/Gilmer_September_2018_05_%28Upshur_County_Courthouse%29.jpg?width=1600');
+  assert.ok(im.complete&&im.width>0&&im.height>0&&im.visible&&im.inBounds,'Yamboree image not decoded or visible');
+  assert.match(im.alt,/September 2018 architectural photograph, not a Yamboree event photo/);
+  assert.ok(d.credit.visible&&d.credit.inBounds&&d.credit.fontSize>=12,'Yamboree readable visible credit');
+  assert.match(d.credit.text,/Michael Barera, September 1, 2018; Wikimedia Commons, CC BY-SA 4.0/);
+  assert.match(d.credit.text,/not a photograph of the Yamboree, its participants or current courthouse conditions/);
+  assert.match(d.credit.text,/resize and responsive crop/);
+  assert.ok(d.credit.links.includes('https://creativecommons.org/licenses/by-sa/4.0/'));
+  assert.ok(d.credit.links.includes('https://commons.wikimedia.org/wiki/File:Gilmer_September_2018_05_(Upshur_County_Courthouse).jpg'));
+  assert.ok(d.links.includes('https://www.yamboree.com/events-attractions/school-parade/'));
+  assert.ok(d.links.includes(origin+'/county/upshur'));
+  assert.ok(d.schema.includes('WebPage')&&d.schema.includes('BreadcrumbList')&&!d.schema.some(x=>/Event$/.test(x)),'Yamboree ended occurrence must not emit Event schema');
+  assert.equal(d.anyOffers,false,'Yamboree unverified offer');
+  assert.match(d.readerText,/Latest confirmed occurrence has ended/);
+  assert.match(d.readerText,/check back in 2027 for details about the 90th Yamboree/);
+}
 const browser = await chromium.launch({
   headless:true,
   executablePath:process.env.CHROME_BIN || '/usr/bin/google-chrome',
@@ -40,6 +68,7 @@ try {
     await context.route(/(?:google-analytics|googletagmanager|connect\.facebook\.net|facebook\.com\/tr|\/api\/analytics|\/api\/track)/i, request=>request.abort());
     try {
       for(const target of pages){
+        if(viewport.exactTarget && target.key!==viewport.exactTarget)continue;
         const page=await context.newPage();
         const runtimeErrors=[];
         page.on('pageerror',error=>runtimeErrors.push(error.message));
@@ -170,7 +199,27 @@ try {
             assert.ok(item.partner,'Commercial partner missing');
             assert.ok(item.rel.includes('sponsored'),'Commercial CTA missing sponsored rel');
           }
-          await page.screenshot({path:`${root}/${target.key}-${viewport.key}.png`});
+          if(target.key==='east-texas-yamboree'){
+            const figure=page.locator('figure').filter({hasText:'Michael Barera, September 1, 2018'});
+            await figure.scrollIntoViewIfNeeded({timeout:15000});
+            await page.waitForFunction(()=>[...document.images].some(i=>i.alt.includes('September 2018 architectural photograph')&&i.complete&&i.naturalWidth>0),{},{timeout:15000});
+            const y=await page.evaluate(()=>{
+              const images=[...document.images].filter(i=>i.alt.includes('September 2018 architectural photograph'));
+              const credit=images[0]?.closest('figure')?.querySelector('figcaption');
+              const visible=e=>!!e&&e.getBoundingClientRect().width>0&&e.getBoundingClientRect().height>0&&getComputedStyle(e).visibility==='visible'&&getComputedStyle(e).display!=='none';
+              const inBounds=e=>!!e&&e.getBoundingClientRect().left>=-1&&e.getBoundingClientRect().right<=innerWidth+1;
+              const schema=[],stack=[...document.querySelectorAll('script[type="application/ld+json"]')].map(e=>JSON.parse(e.textContent));
+              let anyOffers=false;
+              while(stack.length){const v=stack.pop();if(!v||typeof v!=='object')continue;if(Array.isArray(v)){stack.push(...v);continue;}schema.push(...[v['@type']].flat().filter(x=>typeof x==='string'));if(v.offers)anyOffers=true;if(v['@graph'])stack.push(v['@graph']);}
+              return {width:innerWidth,overflow:document.documentElement.scrollWidth-innerWidth,h1Count:document.querySelectorAll('h1').length,canonical:document.querySelector('link[rel="canonical"]')?.href,robots:document.querySelector('meta[name="robots"]')?.content||'',images:images.map(i=>({src:i.currentSrc,alt:i.alt,complete:i.complete,width:i.naturalWidth,height:i.naturalHeight,visible:visible(i),inBounds:inBounds(i)})),credit:{visible:visible(credit),inBounds:inBounds(credit),fontSize:credit?parseFloat(getComputedStyle(credit).fontSize):0,text:credit?.innerText||'',links:[...(credit?.querySelectorAll('a[href]')||[])].map(x=>x.href)},links:[...document.querySelectorAll('a[href]')].map(x=>x.href),schema,anyOffers,readerText:document.body.innerText};
+            });
+            y.worker=response.headers()['x-texasdefined-worker-version'];
+            assertYamboreeEvidence(y,process.env.EXPECTED_EVENT_WORKER_VERSION,viewport.width,origin);
+            assert.deepEqual(runtimeErrors,[],'Yamboree browser runtime errors');
+            const {readerText,links,...receipt}=y;
+            await writeFile(`${root}/yamboree-${viewport.key}.json`,JSON.stringify({...receipt,officialParade:true,countyOutbound:true,endedOccurrence:true,nextOccurrencePending:true},null,2)+'\n');
+          }
+          await page.screenshot({path:`${root}/${target.key}-${viewport.key}.png`,...(target.key==='east-texas-yamboree'?{fullPage:true}:{})});
           console.log('EVENT_MOBILE_ACCEPTANCE '+JSON.stringify({page:target.key,viewport:viewport.key,...d,impact:d.impact.length}));
         }finally{await page.close()}
       }
@@ -180,4 +229,4 @@ try {
 await writeFile(root+'/recovered-transient-5xx.json',JSON.stringify({
   observed:recoveredServerResponses.length,attempts:recoveredServerResponses,
 },null,2)+'\n');
-console.log('PASS: three event hubs plus five reviewed festival guides validated at 1440px and 390px; no ticket purchases or unsupported inventory claims.');
+console.log('PASS: three event hubs plus six reviewed festival guides validated at 1440px and 390px, plus Yamboree at 320px; no ticket purchases or unsupported inventory claims.');

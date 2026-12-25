@@ -1,0 +1,47 @@
+name: Football Batch051 draft source and local reader preview
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths:
+      - '**/*b051*'
+      - '**/*BATCH051*'
+permissions:
+  contents: read
+jobs:
+  draft-preview:
+    if: github.event.pull_request.draft == true
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Verify 25 exact pending schools and preserved prior certification
+        run: |
+          node --test scripts/ci/football-b051-*.test.mjs
+          node scripts/data/validate-high-school-football-platform.mjs
+      - name: Install locked dependencies and compile local preview
+        run: |
+          npm ci --no-audit --no-fund
+          npm run build
+      - name: Prepare runner Chrome and isolated driver
+        run: |
+          CHROME_BIN="$(command -v google-chrome || command -v chromium || command -v chromium-browser)"
+          test -n "$CHROME_BIN"
+          echo "CHROME_BIN=$CHROME_BIN" >> "$GITHUB_ENV"
+          npm install --prefix /tmp/td-b051-qa --no-save --no-package-lock --ignore-scripts playwright-core@1.56.1
+      - name: Test 25 prepared campus pages at three widths in local Chrome
+        run: node scripts/ci/verify-football-b051-draft-browser.mjs
+      - name: Retain local preview report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: b051-draft-local-reader-preview
+          path: artifacts/b051-draft-preview/
+          if-no-files-found: warn
+          retention-days: 14
