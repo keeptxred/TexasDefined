@@ -136,7 +136,7 @@ export const BATCH052_RUNTIME = [
     "address": "1600 City View Drive, Wichita Falls",
     "source": "https://services1.arcgis.com/Ua5sjt3LWTPigjyD/ArcGIS/rest/services/Public_School_Locations_Current/FeatureServer/0/query?where=NCESSCH%3D%27481413008954%27&outFields=*&outSR=4326&f=json",
     "name": "City View Mustangs",
-    "schedule": "https://events.hometownticketing.com/boxoffice/cityviewisd/entity/schools/2",
+    "schedule": "https://cvjshs.cityview-isd.net/football",
     "mascot": "Mustangs"
   },
   {

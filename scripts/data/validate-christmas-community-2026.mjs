@@ -499,6 +499,14 @@ assert.ok(bySlug.get("tpwd-abilene-fa-la-la-forest-2026").summary.includes("$5 C
   "Do not misrepresent the Abilene state park holiday drive as free");
 check("wimberley-trail-of-lights", "2026-11-28", "2026-12-26");
 check("grand-prairie-prairie-lights", "2026-11-26", "2026-12-31");
+assert.match(bySlug.get("grand-prairie-prairie-lights").summary, /10 p\.m\. or capacity, whichever comes first/);
+assert.match(bySlug.get("grand-prairie-prairie-lights").summary, /Santa photos ended December 23/);
+assert.match(bySlug.get("dallas-zoo-lights-final").summary, /December 30 calendar has conflicting closing hours/);
+const prairieRecord=authority.slice(authority.indexOf('slug: "grand-prairie-prairie-lights"'),authority.indexOf('slug: "moody-gardens-holiday-in-the-gardens"'));
+const dallasRecord=authority.slice(authority.indexOf('slug: "dallas-zoo-lights"'),authority.indexOf('slug: "christmas-in-gusherville"'));
+for(const marker of ["$50 general admission", "$149 for a dated Fast Pass", "does not guarantee entry", "have expired", "prairielights.org/hours-pricing/status/", "November 26–December 23 only"])assert.ok(prairieRecord.includes(marker),marker);
+assert.ok(dallasRecord.includes("5:30 p.m.–5 p.m.")&&dallasRecord.includes("no corrected closing hour is assumed"));
+assert.ok(!prairieRecord.includes("EARLY26"),"expired promo must not be advertised");
 check("georgetown-christmas-stroll", "2026-12-04", "2026-12-06");
 check("marble-falls-walkway-of-lights", "2026-11-29", "2027-01-02");
 check("abilene-winter-lightfest-opening", "2026-11-28");

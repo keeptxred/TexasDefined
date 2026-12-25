@@ -262,7 +262,7 @@ export const BATCH052_AUTHORITY_FIRST_FIVE = {
     "overview": [
       "The Wheeler Mustangs represent Wheeler School in Wheeler County. The federal school point and district address both identify 1 Mustang Drive. Keep Wheeler separate from other Panhandle schools when looking up schedules, and do not mistake an opponent with West Texas in its school name for a general regional reference.",
       "The district athletics page separates high-school schedules from its younger Colts teams. Search the event text for “varsity,” particularly for a week when both ages face the same opponent. A ticket announcement for the Colts tells you about that event only and should not be used to settle admission to a Mustangs varsity game.",
-      "The current UIL football sheet has Wheeler in 2A Division II District 5 for 2026–28. The school's September 18, 2026 calendar entry identifies West Texas High as the homecoming varsity opponent. That is evidence of a dated event on the schedule, not a result or a standing. Follow the host's most recent notice for late changes.",
+      "The current UIL football sheet has Wheeler in 2A Division II District 5 for 2026–28. The school's September 18, 2026 calendar entry identifies West Texas High as the homecoming varsity opponent. The linked 2026 schedule PDF lists ten varsity regular-season fixtures, separate JV and JH tables, two varsity scrimmages and an open week October 2. The homecoming listing and PDF are published schedule evidence, not a result or a standing. Follow the host's most recent notice for late changes.",
       "Wheeler's historical championships have a useful distinction from today's 2A program. The UIL historical results list Lone Oak in 1977 and High Island in 1979 under the old Class B label, and Bremond in 1987 under 1A. The UIL's separate game recap explains how the 1987 final turned on a last-play field goal.",
       "For a visit today, read the varsity calendar for opponent and host first. The physical campus and the event's visitor entrance serve different purposes; rely on the school's exact ticket notice when one exists. To look up an older game, search by season and opponent as well as Wheeler, since the class names and postseason brackets have changed."
     ],
@@ -319,9 +319,11 @@ export const BATCH052_AUTHORITY_FIRST_FIVE = {
     "schedule": {
       "label": "Wheeler official athletics and football information",
       "sourceUrl": "https://www.wheelerschools.net/athletics",
-      "verifiedAt": "2026-12-18"
+      "verifiedAt": "2026-12-24",
+      "officialScheduleUrl": "https://drive.google.com/file/d/1ACQQCrBRuGVBMuMwfr3bEZ_7F-KwpioZ/view"
     },
     "sources": [
+      "https://drive.google.com/file/d/1ACQQCrBRuGVBMuMwfr3bEZ_7F-KwpioZ/view",
       "https://www.wheelerschools.net/athletics",
       "https://www.wheelerisd.net/",
       "https://services1.arcgis.com/Ua5sjt3LWTPigjyD/ArcGIS/rest/services/Public_School_Locations_Current/FeatureServer/0/query?where=NCESSCH%3D%27484542005168%27&outFields=*&outSR=4326&f=json",

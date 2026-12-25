@@ -398,7 +398,13 @@
       "identitySource": "https://www.wheelerisd.net/",
       "countySource": "https://services1.arcgis.com/Ua5sjt3LWTPigjyD/ArcGIS/rest/services/Public_School_Locations_Current/FeatureServer/0/query?where=NCESSCH%3D%27484542005168%27&outFields=*&outSR=4326&f=json",
       "watch": "https://www.wheelerschools.net/athletics",
-      "sourceScope": "Official district watch and current UIL varsity alignment."
+      "sourceScope": "Official district athletics page with distinct 2026 varsity, JV and JH schedule original, directly reviewed December 24. Published fixtures only, no finals.",
+      "scheduleEvidence": {
+        "url": "https://drive.google.com/file/d/1ACQQCrBRuGVBMuMwfr3bEZ_7F-KwpioZ/view",
+        "downloadSha256": "3d38498b88c58b8152d2f151e8ea25e684d88f410eb8637c43f10e1cc76c00f2",
+        "bytes": 18412,
+        "reviewedAt": "2026-12-24"
+      }
     },
     {
       "slug": "white-deer",
@@ -511,8 +517,17 @@
       "mascot": "Mustangs",
       "identitySource": "https://cvjshs.cityview-isd.net/",
       "countySource": "https://services1.arcgis.com/Ua5sjt3LWTPigjyD/ArcGIS/rest/services/Public_School_Locations_Current/FeatureServer/0/query?where=NCESSCH%3D%27481413008954%27&outFields=*&outSR=4326&f=json",
-      "watch": "https://events.hometownticketing.com/boxoffice/cityviewisd/entity/schools/2",
-      "sourceScope": "Official district watch and current UIL varsity alignment."
+      "watch": "https://cvjshs.cityview-isd.net/football",
+      "sourceScope": "Official campus football page links a 2026 schedule image with separate varsity, JV and JH tables. Direct original image reviewed December 24; inaccurate 2016 image alt text is superseded by the printed 2026 heading and dates. Ticket vendor returned 403, district ticket policy remains accessible. Fixtures only.",
+      "scheduleEvidence": {
+        "url": "https://files.smartsites.parentsquare.com/12646/_variants/contain-2048w/2026%20FB_1789412282.png",
+        "downloadSha256": "95559381c9fb1977759988f7216ce5d6e8096a0daa29586883383eaeee969af5",
+        "bytes": 255063,
+        "reviewedAt": "2026-12-24",
+        "districtTickets": "https://www.cityview-isd.net/athletic-tickets",
+        "previousWatch": "https://events.hometownticketing.com/boxoffice/cityviewisd/entity/schools/2",
+        "previousWatchStatus": 403
+      }
     },
     {
       "slug": "wichita-falls-legacy",

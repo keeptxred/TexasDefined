@@ -1,0 +1,40 @@
+{
+  "status": "SOURCE_PREP_ONLY",
+  "records": [
+    {
+      "slug": "shepherd",
+      "mascot": "Pirates",
+      "identitySource": "https://www.shepherdisd.net/page/shs-athletics",
+      "watch": "https://shs.shepherdisd.net/athletics",
+      "held": false
+    },
+    {
+      "slug": "sherman",
+      "mascot": "Bearcats",
+      "identitySource": "https://www.shermanisd.net/athletics/stadium-guidelines/tommy-hudspeth-athletic-complex",
+      "watch": "https://www.shermanisd.net/athletics",
+      "held": false
+    },
+    {
+      "slug": "shiner",
+      "mascot": "Comanches",
+      "identitySource": "https://www.shinerisd.net/about-shiner-isd",
+      "watch": "https://www.shinerisd.net/calendar-1",
+      "held": false
+    },
+    {
+      "slug": "sidney",
+      "mascot": "Eagles",
+      "identitySource": "https://www.sidney.esc14.net/page/Athletics_old",
+      "watch": "https://www.sidney.esc14.net/page/homepage",
+      "held": false
+    },
+    {
+      "slug": "sierra-blanca",
+      "mascot": "Vaqueros",
+      "identitySource": "https://www.sierrablancaisd.net/athletics/football",
+      "watch": "https://www.sierrablancaisd.net/athletics/football",
+      "held": false
+    }
+  ]
+}

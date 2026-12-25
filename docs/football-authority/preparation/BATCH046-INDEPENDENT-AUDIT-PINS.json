@@ -1,0 +1,324 @@
+{
+  "sl": [
+    "santa-gertrudis-acad",
+    "santa-maria",
+    "santa-rosa",
+    "santo",
+    "saratoga-west-hardin",
+    "savoy",
+    "schertz-clemens",
+    "schertz-john-paul-ii",
+    "schulenburg",
+    "scurry-rosser",
+    "seagraves",
+    "sealy",
+    "seguin",
+    "seminole",
+    "seymour",
+    "shallowater",
+    "shamrock",
+    "sharyland-pioneer",
+    "shelbyville",
+    "sheldon-king",
+    "shepherd",
+    "sherman",
+    "shiner",
+    "sidney",
+    "sierra-blanca"
+  ],
+  "county": {
+    "santa-gertrudis-acad": "kleberg",
+    "santa-maria": "cameron",
+    "santa-rosa": "cameron",
+    "santo": "palo-pinto",
+    "saratoga-west-hardin": "hardin",
+    "savoy": "fannin",
+    "schertz-clemens": "guadalupe",
+    "schertz-john-paul-ii": "comal",
+    "schulenburg": "fayette",
+    "scurry-rosser": "kaufman",
+    "seagraves": "gaines",
+    "sealy": "austin",
+    "seguin": "guadalupe",
+    "seminole": "gaines",
+    "seymour": "baylor",
+    "shallowater": "lubbock",
+    "shamrock": "wheeler",
+    "sharyland-pioneer": "hidalgo",
+    "shelbyville": "shelby",
+    "sheldon-king": "harris",
+    "shepherd": "san-jacinto",
+    "sherman": "grayson",
+    "shiner": "lavaca",
+    "sidney": "comanche",
+    "sierra-blanca": "hudspeth"
+  },
+  "ids": {
+    "santa-gertrudis-acad": {
+      "slug": "santa-gertrudis-acad",
+      "mascot": "Lions",
+      "sourceUrl": "https://www.sgisd.net/apps/pages/index.jsp?pREC_ID=1264427&type=d&uREC_ID=930817",
+      "sourceLabel": "Official school or district mascot evidence",
+      "verifiedAt": "2026-12-17"
+    },
+    "santa-maria": {
+      "slug": "santa-maria",
+      "mascot": "Cougars",
+      "sourceUrl": "https://smhs.smisd.net/departments/athletics-07",
+      "sourceLabel": "Official school or district mascot evidence",
+      "verifiedAt": "2026-12-17"
+    },
+    "santa-rosa": {
+      "slug": "santa-rosa",
+      "mascot": "Warriors",
+      "sourceUrl": "https://www.srtx.org/departments/athletics",
+      "sourceLabel": "Official school or district mascot evidence",
+      "verifiedAt": "2026-12-17"
+    },
+    "santo": {
+      "slug": "santo",
+      "mascot": "Wildcats",
+      "sourceUrl": "https://shs.santoisd.net/",
+      "sourceLabel": "Official school or district mascot evidence",
+      "verifiedAt": "2026-12-17"
+    },
+    "saratoga-west-hardin": {
+      "slug": "saratoga-west-hardin",
+      "mascot": "Oilers",
+      "sourceUrl": "https://www.westhardin.org/68219_3",
+      "sourceLabel": "Official school or district mascot evidence",
+      "verifiedAt": "2026-12-17"
+    },
+    "savoy": {
+      "slug": "savoy",
+      "mascot": "Cardinals",
+      "sourceUrl": "https://www.savoyisd.org/athletics",
+      "sourceLabel": "Official school or district mascot evidence",
+      "verifiedAt": "2026-12-17"
+    },
+    "schertz-clemens": {
+      "slug": "schertz-clemens",
+      "mascot": "Buffaloes",
+      "sourceUrl": "https://www.scucisd.org/o/chs/page/athletics/",
+      "sourceLabel": "Official school or district mascot evidence",
+      "verifiedAt": "2026-12-17"
+    },
+    "schertz-john-paul-ii": {
+      "slug": "schertz-john-paul-ii",
+      "mascot": "Guardians",
+      "sourceUrl": "https://www.johnpaul2chs.org/athletics",
+      "sourceLabel": "Official school or district mascot evidence",
+      "verifiedAt": "2026-12-17"
+    },
+    "schulenburg": {
+      "slug": "schulenburg",
+      "mascot": "Shorthorns",
+      "sourceUrl": "https://www.schulenburgisd.net/78579_2",
+      "sourceLabel": "Official school or district mascot evidence",
+      "verifiedAt": "2026-12-17"
+    },
+    "scurry-rosser": {
+      "slug": "scurry-rosser",
+      "mascot": "Wildcats",
+      "sourceUrl": "https://srhs.scurry-rosser.com/o/srhs/live_feeds/12777603/",
+      "sourceLabel": "Official school or district mascot evidence",
+      "verifiedAt": "2026-12-17"
+    },
+    "seagraves": {
+      "slug": "seagraves",
+      "mascot": "Eagles",
+      "sourceUrl": "https://www.seagravesisd.net/",
+      "sourceLabel": "Official school or district mascot evidence",
+      "verifiedAt": "2026-12-17"
+    },
+    "sealy": {
+      "slug": "sealy",
+      "mascot": "Tigers",
+      "sourceUrl": "https://www.sealytigers.com/sport/football/boys/",
+      "sourceLabel": "Official school or district mascot evidence",
+      "verifiedAt": "2026-12-17"
+    },
+    "seguin": {
+      "slug": "seguin",
+      "mascot": "Matadors",
+      "sourceUrl": "https://www.seguin.k12.tx.us/page/aboutus",
+      "sourceLabel": "Official school or district mascot evidence",
+      "verifiedAt": "2026-12-17"
+    },
+    "seminole": {
+      "slug": "seminole",
+      "mascot": "Indians",
+      "sourceUrl": "https://www.seminoleathletics.org/news/120161",
+      "sourceLabel": "Official school or district mascot evidence",
+      "verifiedAt": "2026-12-17"
+    },
+    "seymour": {
+      "slug": "seymour",
+      "mascot": "Panthers",
+      "sourceUrl": "https://www.seymour-isd.net/",
+      "sourceLabel": "Official school or district mascot evidence",
+      "verifiedAt": "2026-12-23"
+    },
+    "shallowater": {
+      "slug": "shallowater",
+      "mascot": "Mustangs",
+      "sourceUrl": "https://www.shallowaterathletics.com/calendar",
+      "sourceLabel": "Official school or district mascot evidence",
+      "verifiedAt": "2026-12-17"
+    },
+    "shamrock": {
+      "slug": "shamrock",
+      "mascot": "Fighting Irish",
+      "sourceUrl": "https://www.shamrockisd.net/34144_3",
+      "sourceLabel": "Shamrock ISD Fighting Irish coaching staff",
+      "verifiedAt": "2026-10-09"
+    },
+    "sharyland-pioneer": {
+      "slug": "sharyland-pioneer",
+      "mascot": "Diamondbacks",
+      "sourceUrl": "https://www.sharylandisd.org/departments/athletics",
+      "sourceLabel": "Official school or district mascot evidence",
+      "verifiedAt": "2026-12-17"
+    },
+    "shelbyville": {
+      "slug": "shelbyville",
+      "mascot": "Dragons",
+      "sourceUrl": "https://www.shelbyville.k12.tx.us/98277_2",
+      "sourceLabel": "Official school or district mascot evidence",
+      "verifiedAt": "2026-12-17"
+    },
+    "sheldon-king": {
+      "slug": "sheldon-king",
+      "mascot": "Panthers",
+      "colors": "Panther Blue and White",
+      "sourceUrl": "https://www.sheldonisd.com/departments/athletics/logos-branding",
+      "sourceLabel": "Sheldon ISD athletics branding",
+      "verifiedAt": "2026-09-19"
+    },
+    "shepherd": {
+      "slug": "shepherd",
+      "mascot": "Pirates",
+      "sourceUrl": "https://www.shepherdisd.net/page/shs-athletics",
+      "sourceLabel": "Official school or district mascot evidence",
+      "verifiedAt": "2026-12-17"
+    },
+    "sherman": {
+      "slug": "sherman",
+      "mascot": "Bearcats",
+      "sourceUrl": "https://shs.shermanisd.net/newsroom/~board/homepage/post/stadium-groundbreaking",
+      "sourceLabel": "Sherman High School",
+      "verifiedAt": "2026-09-19"
+    },
+    "shiner": {
+      "slug": "shiner",
+      "mascot": "Comanches",
+      "sourceUrl": "https://www.shinerisd.net/about-shiner-isd",
+      "sourceLabel": "Official school or district mascot evidence",
+      "verifiedAt": "2026-12-17"
+    },
+    "sidney": {
+      "slug": "sidney",
+      "mascot": "Eagles",
+      "sourceUrl": "https://www.sidney.esc14.net/page/Athletics_old",
+      "sourceLabel": "Official school or district mascot evidence",
+      "verifiedAt": "2026-12-17"
+    },
+    "sierra-blanca": {
+      "slug": "sierra-blanca",
+      "mascot": "Vaqueros",
+      "sourceUrl": "https://www.sierrablancaisd.net/athletics/football",
+      "sourceLabel": "Official school or district mascot evidence",
+      "verifiedAt": "2026-12-17"
+    }
+  },
+  "eligible": [
+    "santo",
+    "savoy",
+    "schertz-clemens",
+    "schertz-john-paul-ii",
+    "schulenburg",
+    "scurry-rosser",
+    "seagraves",
+    "sealy",
+    "seguin",
+    "shallowater",
+    "shamrock",
+    "sharyland-pioneer",
+    "shepherd",
+    "sherman"
+  ],
+  "staged": [
+    "santa-gertrudis-acad",
+    "santa-maria",
+    "santa-rosa",
+    "saratoga-west-hardin",
+    "seminole",
+    "seymour",
+    "shelbyville",
+    "sheldon-king",
+    "shiner",
+    "sidney",
+    "sierra-blanca"
+  ],
+  "manifestBlob": "32f88377aecb637eda76323869aab5f061bce5e0",
+  "sourceCommit": "10b282fdc2de0eb68c16a22fed9c81cbbc0faa0d",
+  "workerVersion": "697e2450-9161-45d5-b387-3b0abcc978a8",
+  "ledgerId": 8820229044,
+  "deployRun": 51580499021,
+  "deployAttempt": 1,
+  "evidenceRun": 51585955747,
+  "evidenceAttempt": 1,
+  "chromeJobId": 159439297780,
+  "artifactId": 17768941865,
+  "bytes": 72183884,
+  "sha256": "a1ee4aaeb7b3452bcce7c35ca1d6a971f17a69da68a49e4ecad4a5e26a2b5433",
+  "sourceBlobs": {
+    ".github/workflows/verify-football-b046-production.yml": "30c9558c1675020eeebee4b8c33b6c2ef8bf1d89",
+    "docs/football-authority/REGISTRY.json": "6c5ffc460ad77feb15899dc17e831e134fff71f1",
+    "docs/football-authority/official-source-watch.json": "3597d0279bd2b8a6f73871431e7c1acc69089767",
+    "docs/football-authority/preparation/BATCH046-FIFTH-FIVE-IDENTITY-EVIDENCE.json": "d4e908df8372e9808603b11da2beb2bfda8e8c5b",
+    "docs/football-authority/preparation/BATCH046-FIRST-FIVE-IDENTITY-EVIDENCE.json": "a6a08d18a13b5896c705c2c803ef0069fbc56b99",
+    "docs/football-authority/preparation/BATCH046-FOURTH-FIVE-IDENTITY-EVIDENCE.json": "b2641679567a4731d49e0d11982ae18edd915676",
+    "docs/football-authority/preparation/BATCH046-INTEGRATION.md": "f912b85260edf3dafc58e459696942e461b7f70d",
+    "docs/football-authority/preparation/BATCH046-SECOND-FIVE-IDENTITY-EVIDENCE.json": "ffd4cd31bb531fdad54d7c89561296f02e112810",
+    "docs/football-authority/preparation/BATCH046-THIRD-FIVE-IDENTITY-EVIDENCE.json": "8271f7e50dfc50344e0cb868ac7f53ebda31f63c",
+    "scripts/ci/football-b041-intake.test.mjs": "3a1a450ef85410978cdc11b7ae4cecc208b97c0f",
+    "scripts/ci/football-b044-formal-intake.test.mjs": "a00618639ece8286a315ce57c8e9d5b457323b73",
+    "scripts/ci/football-b045-formal-intake.test.mjs": "73fd472830bdf5f2748192fe0d835b795ae28d43",
+    "scripts/ci/football-b045-intake.mjs": "7a08419242008d4086f578225e71d6fabcd725b7",
+    "scripts/ci/football-b046-authority-depth.test.mjs": "6b8fab5ca66a1544640d2135507c8dfc21aeef78",
+    "scripts/ci/football-b046-fifth-five-identity.test.mjs": "853cfff9a087c2d43edb2d7acb4147f5c178ff8b",
+    "scripts/ci/football-b046-first-five-identity.test.mjs": "9324b03609d4a2b375cf6891c74df8ff805eb01e",
+    "scripts/ci/football-b046-formal-intake.test.mjs": "bd4b01c59af2ca749e9b56e038caca00b885aff5",
+    "scripts/ci/football-b046-fourth-five-identity.test.mjs": "d83accd661bec78ecbc81c6cc6f74a32471b8b7f",
+    "scripts/ci/football-b046-intake.mjs": "ec18179b97037d377cc0d11ea7ddcfb13312a152",
+    "scripts/ci/football-b046-runtime.test.mjs": "51812f7d0c737a5ffb3457354310bb64e390d835",
+    "scripts/ci/football-b046-second-five-identity.test.mjs": "911c2e3c06dd44cfc15d7f2970a30e60b1dfd27d",
+    "scripts/ci/football-b046-third-five-identity.test.mjs": "bd241562d7d33531bea1bbe6f276c4ca9bdf52c0",
+    "scripts/ci/football-b046-title-control.mjs": "591f02b68ecc769ee26cf7125b972aac4fd4a643",
+    "scripts/ci/verify-football-b011-fifth-five-source.test.mjs": "937099062e275e5bcb7c13dbe3e4af09647f2ad6",
+    "scripts/ci/verify-football-b046-production.mjs": "8966a368d882a8b1af8c3f8bc6ee2f2841f1e9b3",
+    "scripts/data/validate-high-school-football-platform.mjs": "4a3574ac2bf986c0c63ce5f55d70400e71efa718",
+    "src/data/high-school-football/batch046-authority-fifth-five.ts": "4d3f52fe22cb60e14e774a8e94e8fab8d41b9651",
+    "src/data/high-school-football/batch046-authority-first-five.ts": "cd051ca4d22fae3a4492c3ceab1bd5631140efb8",
+    "src/data/high-school-football/batch046-authority-fourth-five.ts": "8fa72496121f84e0a4ae7d6ee0ce51167d3d02a2",
+    "src/data/high-school-football/batch046-authority-second-five.ts": "41de41fcc45ca76831e8343ce98bf5d887557dbe",
+    "src/data/high-school-football/batch046-authority-third-five.ts": "1a474fb285dfd36c5f26abef453f76daf0996237",
+    "src/data/high-school-football/batch046-campus-identity-candidates.ts": "95ba4ee7fe172e6becda651fe19221c8faaa693a",
+    "src/data/high-school-football/batch046-county-edges.ts": "2c830fb4d4520af1063209a24e35f170742799a8",
+    "src/data/high-school-football/batch046-prepared-evidence.ts": "cc3b6770d8cbebeb13135974c8ba3ea167c1b8fb",
+    "src/data/high-school-football/football-program-profile.server.ts": "2a8eabc336a0e6dcff69f4ae21fc305fe36e83a3",
+    "src/data/high-school-football/program-editorial-b046.ts": "bb9d2959c7bbac707115514c725963a8e04dc240",
+    "src/data/high-school-football/school-identities.ts": "04eae2a5141091b527ac4462c80ae9946d268a42",
+    "src/routes/$kind.$slug.lazy.tsx": "320f87a2bb48f6274cadcf03ce0ff0f338e2597e",
+    "src/routes/texas-high-school-football-teams_.$slug.lazy.tsx": "fa6e718f4e34d6e831a1b2c53ff498090959f2c7",
+    ".github/workflows/check-football-authority-official-sources.yml": "b9378fb84df0b672896075683bd93b11b1b02f39",
+    "docs/football-authority/OFFICIAL_SOURCE_ROTATION.md": "7af48d5b47030ce15fbd4ea3e8071c721ad3bd9e",
+    "src/data/high-school-football/google-index-eligibility.generated.json": "32f88377aecb637eda76323869aab5f061bce5e0",
+    "scripts/data/check-football-authority-official-sources.mjs": "2ae2bd1ac42a5e6ecc3960dd9805cce93016bf80",
+    "scripts/data/check-football-authority-official-sources.test.mjs": "d4b818f3fe1e4bc2f01f84e3e32846095394c2df",
+    "src/data/high-school-football/program-editorial.ts": "761709feab6d7ce2b557897ca3718fa7bbe58906",
+    "src/data/high-school-football/football-manually-verified-final-overlay.ts": "4796b4fad16183246b882c19b81bff04571246af",
+    "src/data/high-school-football/football-manually-verified-finals-2026.snapshot.json": "0afceb186bf2106f4cbf0977c159697c70021732"
+  }
+}

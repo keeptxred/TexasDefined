@@ -261,7 +261,7 @@ export const BATCH052_AUTHORITY_THIRD_FIVE = {
     },
     "overview": [
       "The City View Mustangs represent City View Junior/Senior High, not a Wichita Falls ISD campus. NCES and a UIL school listing put the combined junior/senior high at 1600 City View Drive in Wichita County. The district office uses a nearby address with an A suffix. Identify the school and event rather than resolving the venue from the office address.",
-      "The district's school-branded ticket service lists City View Junior/Senior High specifically. An all-sports pass at that site is not a dated varsity-competition notice. When there is no specific game listed, use the school's current event announcement or the host's schedule for opponent and level, and do not assume that admittance to another prominent Wichita Falls program is included.",
+      "The campus football page publishes a schedule image printed 2026, despite its incorrect 2016 image description. Separate varsity, JV and junior-high tables identify ten varsity regular-season fixtures; the August 28 Whitesboro game is at Veterans Field. The image shows planned games, not results. The old ticket vendor returned 403 on December 24; start with the district's accessible ticket-policy page for event-specific admission.",
       "The City View district board's 2023 minutes document a school-colors decision: gray and black were added to blue and white. This is campus athletics context, not permission to use school artwork or claim a particular uniform in a current game. The written record is a better authority than reading school colors from a logo image without provenance.",
       "In 2026–28 the UIL football sheet identifies Wichita Falls City View in 3A Division II District 4. Wichita Falls Legacy and Memorial are separate campuses whose listings sit in a different classification and school system. Check the complete UIL club name rather than matching any line that begins with Wichita Falls.",
       "Vernon ISD has also published a dated road-game notice identifying City View as the Mustangs in Wichita Falls and linking to City View ticketing. A visitor's announcement can help settle which program a matchup names, but it does not determine current kickoffs for other years. Use today's host or current season schedule rather than passing an archived ticket link off as valid."
@@ -277,7 +277,7 @@ export const BATCH052_AUTHORITY_THIRD_FIVE = {
       },
       {
         "question": "Where can I start for City View school-event tickets?",
-        "answer": "Use the City View ISD ticket outlet specifically labeled City View Junior/Senior High."
+        "answer": "Start with the district athletic tickets page and confirm the exact event."
       },
       {
         "question": "Is a City View sports pass a varsity game schedule?",
@@ -315,14 +315,18 @@ export const BATCH052_AUTHORITY_THIRD_FIVE = {
         "sourceLabel": "University Interscholastic League"
       }
     ],
-    "watch": "https://events.hometownticketing.com/boxoffice/cityviewisd/entity/schools/2",
+    "watch": "https://cvjshs.cityview-isd.net/football",
     "schedule": {
       "label": "City View official athletics and football information",
-      "sourceUrl": "https://events.hometownticketing.com/boxoffice/cityviewisd/entity/schools/2",
-      "verifiedAt": "2026-12-18"
+      "sourceUrl": "https://cvjshs.cityview-isd.net/football",
+      "verifiedAt": "2026-12-24",
+      "officialScheduleUrl": "https://files.smartsites.parentsquare.com/12646/_variants/contain-2048w/2026%20FB_1789412282.png",
+      "ticketUrl": "https://www.cityview-isd.net/athletic-tickets"
     },
     "sources": [
-      "https://events.hometownticketing.com/boxoffice/cityviewisd/entity/schools/2",
+      "https://files.smartsites.parentsquare.com/12646/_variants/contain-2048w/2026%20FB_1789412282.png",
+      "https://www.cityview-isd.net/athletic-tickets",
+      "https://cvjshs.cityview-isd.net/football",
       "https://cvjshs.cityview-isd.net/",
       "https://services1.arcgis.com/Ua5sjt3LWTPigjyD/ArcGIS/rest/services/Public_School_Locations_Current/FeatureServer/0/query?where=NCESSCH%3D%27481413008954%27&outFields=*&outSR=4326&f=json",
       "https://realignment.uiltexas.org/alignments/2026/3AD2FB2026.pdf",

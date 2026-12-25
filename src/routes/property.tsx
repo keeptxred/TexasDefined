@@ -37,10 +37,19 @@ const calculators = [
   { to: '/texas-property-tax-estimator', label: 'Official-Rate Property Tax Estimator', body: 'Build a parcel tax scenario from finalized county, school-district, city and special-district rates.' },
   { to: '/texas-property-tax-bill-breakdown', label: 'Tax Bill Breakdown', body: 'See what share of a combined rate comes from each selected taxing unit.' },
   { to: '/texas-property-tax-county-comparison-calculator', label: 'Location Comparison', body: 'Compare two exact local taxing-unit scenarios instead of county averages.' },
+  { to: '/texas-city-property-tax-rates', label: 'City Tax Rate Comparison', body: 'Search official municipal rates by city and county with no-new-revenue benchmarks, five-year history and source-linked CSV downloads.' },
   { to: '/texas-property-tax-rate-history', label: 'Rate History Explorer', body: 'Track counties, cities, school districts, municipal utility districts and other taxing units across retained annual files.' },
   { to: '/texas-mud-tax-impact-calculator', label: 'Utility / Special-District Impact', body: 'Measure the annual, monthly and long-term impact of a special-district rate.' },
   { to: '/texas-homeownership-cost-calculator', label: 'Homeownership Cost Calculator', body: 'Add official-rate property taxes, insurance, financing and recurring ownership costs.' },
   { to: '/texas-home-affordability-calculator', label: 'Home Affordability Calculator', body: 'Test home price, income and recurring costs before comparing a purchase scenario.' },
+  { to: '/texas-title-insurance-calculator', label: "Estimate Texas title insurance", body: "Model the regulated basic premium from an entered policy amount and specified eligibility; confirm final charges with your title provider." },
+  { to: '/texas-acreage-converter', label: "Convert land area and dimensions", body: "Convert acreage into square feet, hectares and other units; estimate dimensions only for an explicitly assumed shape." },
+  { to: '/texas-seller-net-proceeds-calculator', label: "Estimate seller net proceeds", body: "Model a sale price, payoff, costs, credits and other entered seller assumptions." },
+  { to: '/texas-home-renovation-roi-calculator', label: "Compare renovation scenarios", body: "Test renovation cost and estimated resale value changes without assuming a guaranteed return." },
+  { to: '/texas-rental-property-calculator', label: "Analyze a rental property", body: "Compare entered rent, operating costs, financing and vacancy to estimate cash flow and investment metrics." },
+  { to: '/texas-brrrr-calculator', label: "Plan a BRRRR property scenario", body: "Explore buy, rehab, rent, refinance and repeat assumptions, including cash required and refinance risks." },
+  { to: '/texas-investor-property-screener', label: "Screen multiple property scenarios", body: "Compare your entered property scenarios in one place, not a listing database or investment recommendation." },
+  { to: '/texas-investor-market-finder', label: "Compare Texas housing markets", body: "Compare official historical housing estimates for places and counties with margins of error, separately from your property assumptions." },
 ] as const;
 
 const localPlanning = [
