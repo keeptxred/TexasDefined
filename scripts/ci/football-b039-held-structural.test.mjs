@@ -84,7 +84,7 @@ test('five exact current UIL exclusions count without changing the 1268 raw UIL 
 });
 test('exact page selection, WebPage only, Pathway global noindex, Pawnee existing Google policy and no sponsor lookup',()=>{
  const head=read(route+'.tsx'),lazy=read(route+'.lazy.tsx');
- assert.match(head,/profile.slug === MESQUITE_PTAA_FOOTBALL_SLUG \|\| getB039HeldFootballStatus\(profile.slug\) \|\| getB050ProgramStatus\(profile.slug\) \|\| profile.editorial\?\.notice/);
+ assert.match(head,/profile.slug === MESQUITE_PTAA_FOOTBALL_SLUG \|\| getB039HeldFootballStatus\(profile.slug\) \|\| getB050ProgramStatus\(profile.slug\) \|\| getB052ProgramStatus\(profile.slug\) \|\| profile.editorial\?\.notice/);
  const status=head.slice(head.indexOf('const status = getB039HeldFootballStatus(slug)'),head.indexOf('if (slug === MESQUITE_PTAA_FOOTBALL_SLUG)'));
  assert.match(status,/WebPage/);assert.doesNotMatch(status,/SportsTeam|FAQPage/);assert.match(status,/isB039PathwayRemovedSlug\(slug\).*noindex, follow.*: statusMeta/);assert.match(status,/isFootballTeamGoogleIndexReady\(slug\)/);
  assert.match(lazy,/if \(status\) return <B039HeldStatus status=\{status\} \/>/);
@@ -95,6 +95,6 @@ test('exact page selection, WebPage only, Pathway global noindex, Pawnee existin
 test('county reciprocal context and five directory-card qualifiers are scoped only to Pawnee',()=>{
  for(const [county,slug] of [['bee','pawnee'],['howard','pathway-academy']]){const c=getB039StatusCountyLink(county);assert.equal(c.href,'/texas-high-school-football-teams/'+slug);assert.ok(getB039HeldFootballStatus(slug).internal.some(([,href])=>href==='/county/'+county));}
  assert.equal(getB039StatusCountyLink('dallas'),null);assert.equal(getB039StatusCountyLink('__proto__'),null);
- const county=read('src/routes/$kind.$slug.lazy.tsx');assert.match(county,/entity.kind === 'county' \? \(getB039StatusCountyLink\(entity.slug\) \?\? getB050StatusCountyLink\(entity.slug\)\)/);assert.match(county,/href=\{heldFootballLink.href\}/);
+ const county=read('src/routes/$kind.$slug.lazy.tsx');assert.match(county,/entity.kind === 'county' \? \(getB039StatusCountyLink\(entity.slug\) \?\? getB050StatusCountyLink\(entity.slug\) \?\? getB052StatusCountyLink\(entity.slug\)\)/);assert.match(county,/href=\{heldFootballLink.href\}/);
  for(const path of ['src/components/sports/UilFootballProgramDirectory.tsx','src/components/sports/HighSchoolFootballLookup.tsx','src/routes/texas-high-school-football-districts_.$slug.lazy.tsx','src/routes/texas-high-school-football-isds_.$slug.lazy.tsx',route+'.lazy.tsx'])assert.match(read(path),/getB039ListedActivityNote\((program|peer).profilePath\)/);
 });

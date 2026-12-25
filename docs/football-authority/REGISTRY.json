@@ -15,76 +15,48 @@
     "NOT_REVIEWED": 44
   },
   "batch": {
-    "number": 51,
+    "number": 52,
     "slugs": [
-      "waco",
-      "waco-connally",
-      "waco-la-vega",
-      "waco-midway",
-      "waco-university",
-      "wall",
-      "waller",
-      "wallis-brazos",
-      "walnut-springs",
-      "warren",
-      "waskom",
-      "water-valley",
-      "waxahachie",
-      "waxahachie-life",
-      "weatherford",
-      "weimar",
-      "welch-dawson",
-      "wellington",
-      "wellman-union",
-      "weslaco",
-      "weslaco-east",
-      "west",
-      "west-columbia-columbia",
-      "west-mesquite",
-      "west-orange-stark"
+      "west-sabine",
+      "westbrook",
+      "wharton",
+      "wheeler",
+      "white-deer",
+      "white-oak",
+      "white-settlement-brewer",
+      "whiteface",
+      "whitehouse",
+      "whitesboro",
+      "whitewright",
+      "whitharral",
+      "whitney",
+      "wichita-falls-city-view",
+      "wichita-falls-legacy",
+      "wichita-falls-memorial",
+      "wildorado",
+      "willis",
+      "wilson",
+      "wimberley",
+      "windthorst",
+      "wink",
+      "winnsboro",
+      "winona",
+      "winters"
     ],
-    "state": "VERIFIED_BATCH_051_COMPLETE",
+    "state": "ASSIGNED_BATCH_052",
     "dateAssigned": "2026-12-25",
-    "selectionRule": "First 25 unreserved NOT_REVIEWED schools from exact certified Batch050 partial graduation",
-    "individuallyVerified": 25,
-    "remainingAssigned": 0,
-    "assignmentBranch": "draft/football-b051-parallel-implementation-20261224",
+    "selectionRule": "First 25 unreserved NOT_REVIEWED schools from exact certified Batch051 graduation",
+    "individuallyVerified": 0,
+    "remainingAssigned": 25,
+    "assignmentBranch": "draft/football-b052-parallel-preview-20261224",
     "maxSchoolsPerBatch": 25,
     "currentSchool": null,
-    "nextSchool": null,
-    "implementedOnBranch": 25,
-    "remainingToImplement": 0,
-    "remainingToVerify": 0,
-    "notes": "Protected technical certification of exactly 25 ordinary schools after independent original signed Chrome ZIP audit. Preserve seven earlier NOT_REVIEWED holds; no Google indexing, manual accessibility, school photo rights, editorial human signoff or next assignment claim. Source-watch enrollment is source-code evidence.",
-    "noNextBatchAssigned": true,
-    "technicalAcceptance": {
-      "sourceCommit": "0e862225cbc4b7eca7fb71a1fa325b25a45661ee",
-      "deploymentRunId": 51716734246,
-      "deploymentRunAttempt": 1,
-      "ledgerId": 8835850948,
-      "worker": "e6017e12-d720-4c21-895e-257c9eb39017",
-      "chromeRunId": 51719235275,
-      "chromeRunAttempt": 1,
-      "chromeJobId": 159881626099,
-      "artifactId": 17823215457,
-      "artifactBytes": 69628303,
-      "artifactSha256": "4023acae9b40d7ff24e1016d47174d9e8462bb7453ae3e58feea83e38557e96a",
-      "schoolCount": 25,
-      "viewports": [
-        1366,
-        390,
-        320
-      ],
-      "schoolCasesPassed": 75,
-      "countyCasesPassed": 25,
-      "associationCasesPassed": 0,
-      "independentPngDecodes": 75,
-      "googleSitemapEligible": 20,
-      "googlebotStagedBingOnly": 5,
-      "manifestGitBlob": "32f88377aecb637eda76323869aab5f061bce5e0",
-      "officialSourceWatchGitBlob": "29f3a591541f39bf249225282f27c9cb56f24ed1",
-      "officialSourceWatchWorkflowGitBlob": "a4139be1ba9c7379ee55712f11e96116d7a0fe72"
-    }
+    "nextSchool": "west-sabine",
+    "implementedOnBranch": 24,
+    "remainingToImplement": 1,
+    "remainingToVerify": 25,
+    "notes": "24 ordinary source-backed campus programs, Wilson current varsity participation unresolved and status-only. All 25 NOT_REVIEWED; preserve seven earlier reserves. Separate signed Chrome, independent original audit, and exact owner partial approval before any graduation.",
+    "noNextBatchAssigned": true
   },
   "statusValues": [
     "NOT_REVIEWED",
@@ -36845,7 +36817,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/2AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/west-sabine",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 52
     },
     {
       "id": "uil:westbrook",
@@ -36859,7 +36831,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/1AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/westbrook",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 52
     },
     {
       "id": "uil:wharton",
@@ -36873,7 +36845,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/3AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/wharton",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 52
     },
     {
       "id": "uil:wheeler",
@@ -36887,7 +36859,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/2AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/wheeler",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 52
     },
     {
       "id": "uil:white-deer",
@@ -36901,7 +36873,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/1AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/white-deer",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 52
     },
     {
       "id": "uil:white-oak",
@@ -36915,7 +36887,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/3AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/white-oak",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 52
     },
     {
       "id": "uil:white-settlement-brewer",
@@ -36929,7 +36901,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/5AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/white-settlement-brewer",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 52
     },
     {
       "id": "uil:whiteface",
@@ -36943,7 +36915,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/1AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/whiteface",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 52
     },
     {
       "id": "uil:whitehouse",
@@ -36957,7 +36929,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/5AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/whitehouse",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 52
     },
     {
       "id": "uil:whitesboro",
@@ -36971,7 +36943,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/3AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/whitesboro",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 52
     },
     {
       "id": "uil:whitewright",
@@ -36985,7 +36957,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/2AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/whitewright",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 52
     },
     {
       "id": "uil:whitharral",
@@ -36999,7 +36971,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/1AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/whitharral",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 52
     },
     {
       "id": "uil:whitney",
@@ -37013,7 +36985,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/3AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/whitney",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 52
     },
     {
       "id": "uil:wichita-falls-city-view",
@@ -37027,7 +36999,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/3AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/wichita-falls-city-view",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 52
     },
     {
       "id": "uil:wichita-falls-legacy",
@@ -37041,7 +37013,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/5AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/wichita-falls-legacy",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 52
     },
     {
       "id": "uil:wichita-falls-memorial",
@@ -37055,7 +37027,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/5AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/wichita-falls-memorial",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 52
     },
     {
       "id": "uil:wildorado",
@@ -37069,7 +37041,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/1AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/wildorado",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 52
     },
     {
       "id": "uil:willis",
@@ -37083,7 +37055,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/6ABBFB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/willis",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 52
     },
     {
       "id": "uil:wills-point",
@@ -37166,7 +37138,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/1AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/wilson",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 52
     },
     {
       "id": "uil:wimberley",
@@ -37180,7 +37152,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/4AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/wimberley",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 52
     },
     {
       "id": "uil:windthorst",
@@ -37194,7 +37166,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/2AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/windthorst",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 52
     },
     {
       "id": "uil:wink",
@@ -37208,7 +37180,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/2AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/wink",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 52
     },
     {
       "id": "uil:winnsboro",
@@ -37222,7 +37194,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/3AD1FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/winnsboro",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 52
     },
     {
       "id": "uil:winona",
@@ -37236,7 +37208,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/3AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/winona",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 52
     },
     {
       "id": "uil:winters",
@@ -37250,7 +37222,7 @@
       "source": "https://realignment.uiltexas.org/alignments/2026/2AD2FB2026.pdf",
       "url": "https://texasdefined.com/texas-high-school-football-teams/winters",
       "status": "NOT_REVIEWED",
-      "batch": null
+      "batch": 52
     },
     {
       "id": "uil:wolfe-city",

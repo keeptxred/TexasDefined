@@ -14,6 +14,7 @@
       "athletics.calallen.org",
       "athletics.jasperisd.net",
       "athletics.ucisd.net",
+      "athletics.wsisd.com",
       "austin.houstonisd.org",
       "bears.psjaisd.us",
       "bellaire.houstonisd.org",
@@ -47,6 +48,7 @@
       "crhs.katyisd.org",
       "csa.springbranchisd.com",
       "cshs.csisd.org",
+      "cvjshs.cityview-isd.net",
       "dhs.comalisd.org",
       "dhs.fortbendisd.gov",
       "dhs.springisd.org",
@@ -106,6 +108,7 @@
       "hs.rockdaleisd.net",
       "hs.sabineisd.org",
       "hs.westisd.net",
+      "hs.whitesboroisd.org",
       "hsikaty.harmonytx.org",
       "hsisl.harmonytx.org",
       "ihs.italyisd.org",
@@ -239,10 +242,13 @@
       "westmesquitehighschool.mesquiteisd.org",
       "westside.houstonisd.org",
       "wheatley.houstonisd.org",
+      "whitedeerisd.net",
+      "whitharralisd.org",
       "whs.fortbendisd.gov",
       "whs.pfisd.net",
       "whs.springisd.org",
       "whs.wacoisd.org",
+      "wildoradoisd.org",
       "wisdom.houstonisd.org",
       "wolverines.psjaisd.us",
       "worthing.houstonisd.org",
@@ -673,9 +679,28 @@
       "www.weatherfordisdkangaroos.com",
       "www.weimarisd.org",
       "www.wellingtonisd.net",
+      "www.westbrookisd.com",
       "www.westhardin.org",
+      "www.westsabineisd.net",
       "www.westwoodwarriorsfb.com",
+      "www.wflegacyleopards.com",
+      "www.wfmemorialmavericks.com",
+      "www.whartonisd.net",
+      "www.wheelerschools.net",
+      "www.whitefaceschool.net",
+      "www.whitehousewildcats.com",
+      "www.whiteoakathletics.com",
+      "www.whitewrightisd.com",
+      "www.whitneyisd.org",
+      "www.willisisd.org",
+      "www.wilson.esc17.net",
+      "www.wimberleyisd.net",
+      "www.windthorstisd.com",
+      "www.winnsboroisd.org",
+      "www.winonaisd.org",
+      "www.wintersisd.org",
       "www.wisd.us",
+      "www.wlisd.net",
       "www.woccisd.net",
       "www.wvisd.net",
       "yates.houstonisd.org",
@@ -5661,6 +5686,181 @@
     {
       "slug": "west-orange-stark",
       "url": "https://www.woccisd.net/page/sports-schedules",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "west-sabine",
+      "url": "https://www.westsabineisd.net/page/athletics",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "westbrook",
+      "url": "https://www.westbrookisd.com/apps/pages/index.jsp?pREC_ID=201728&type=d&uREC_ID=95723",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "wharton",
+      "url": "https://www.whartonisd.net/departments/department/whs-tiger-football",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "wheeler",
+      "url": "https://www.wheelerschools.net/athletics",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "white-deer",
+      "url": "https://whitedeerisd.net/140713_2",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "white-oak",
+      "url": "https://www.whiteoakathletics.com/sport/football/boys/",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "white-settlement-brewer",
+      "url": "https://athletics.wsisd.com/sports-schedules/brewer-high-school",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "whiteface",
+      "url": "https://www.whitefaceschool.net/athletics",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "whitehouse",
+      "url": "https://www.whitehousewildcats.com/sport/football/boys/?tab=schedule",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "whitesboro",
+      "url": "https://hs.whitesboroisd.org/apps/pages/index.jsp?type=d&uREC_ID=334382",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "whitewright",
+      "url": "https://www.whitewrightisd.com/114058_2",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "whitharral",
+      "url": "https://whitharralisd.org/athletic-schedules",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "whitney",
+      "url": "https://www.whitneyisd.org/departments/athletics/sports-schedules",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "wichita-falls-city-view",
+      "url": "https://cvjshs.cityview-isd.net/football",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "wichita-falls-legacy",
+      "url": "https://www.wflegacyleopards.com/sport/football/boys/?tab=schedule",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "wichita-falls-memorial",
+      "url": "https://www.wfmemorialmavericks.com/sport/football/boys/?tab=schedule",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "wildorado",
+      "url": "https://wildoradoisd.org/athletics",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "willis",
+      "url": "https://www.willisisd.org/about/departments/athletics",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "wilson",
+      "url": "https://www.wilson.esc17.net/page/wilsonathletics",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "wimberley",
+      "url": "https://www.wimberleyisd.net/departments1/athletics/schedules",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "windthorst",
+      "url": "https://www.windthorstisd.com/athletics",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "wink",
+      "url": "https://www.wlisd.net/departments/athletics",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "winnsboro",
+      "url": "https://www.winnsboroisd.org/athletics/",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "winona",
+      "url": "https://www.winonaisd.org/o/whs/athletics",
+      "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "winters",
+      "url": "https://www.wintersisd.org/athletics",
       "reviewAfter": "2027-03-24",
       "contentFingerprint": null,
       "lastObservedAt": null

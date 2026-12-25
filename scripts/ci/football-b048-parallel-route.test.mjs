@@ -8,7 +8,7 @@ import {getBatch048FootballEditorial as get} from '../../src/data/high-school-fo
 import {getVerifiedFootballSchoolIdentity} from '../../src/data/high-school-football/school-identities.ts';
 const read=p=>readFileSync(p,'utf8'), reg=batch048PendingView(JSON.parse(read('docs/football-authority/REGISTRY.json')));
 test('exact formal intake enrolls 25 pending rows without changing certification',()=>{
-  const full=JSON.parse(read('docs/football-authority/official-source-watch.json'));const watch=[661,686,711].includes(full.sources.length)?{...full,sources:full.sources.slice(0,636),nextSourceIndex:full.nextSourceIndex%636}:full;
+  const full=JSON.parse(read('docs/football-authority/official-source-watch.json'));const watch=[661,686,711,736].includes(full.sources.length)?{...full,sources:full.sources.slice(0,636),nextSourceIndex:full.nextSourceIndex%636}:full;
   const candidate=JSON.parse(read('docs/football-authority/preparation/BATCH048-PARALLEL-SOURCE-WATCH.json'));
   assert.deepEqual(candidate.sources,BATCH048_RUNTIME.map(r=>({slug:r.slug,url:r.schedule})));
   assert.equal(new Set(candidate.sources.map(x=>x.url)).size,25);
