@@ -1,3 +1,11 @@
+import {batch049PreAssignmentView} from '../ci/football-b049-intake.mjs';
+import {certifiedBatch048} from '../ci/football-b048-intake.mjs';
+import {batch048PreAssignmentView} from '../ci/football-b048-intake.mjs';
+import {certifiedBatch047} from '../ci/football-b047-intake.mjs';
+import {batch047PreAssignmentView} from '../ci/football-b047-intake.mjs';
+import {certifiedBatch046} from '../ci/football-b046-intake.mjs';
+import {batch046PreAssignmentView} from '../ci/football-b046-intake.mjs';
+import {certifiedBatch045} from '../ci/football-b045-intake.mjs';
 import {batch043PreAssignmentView,certifiedBatch043} from '../ci/football-b043-intake.mjs';
 import {batch044PreAssignmentView,certifiedBatch044} from '../ci/football-b044-intake.mjs';
 import {batch045PreAssignmentView} from '../ci/football-b045-intake.mjs';
@@ -2829,7 +2837,11 @@ for (const cohort of ['first','second','third','fourth','fifth']) {
     if(prior===batch009Certification||!certifiedBatch044(prior))errors.push('Batch045 requires exact pending intake projected from immutable Batch044 certification');
     for(const required of ['scripts/ci/verify-football-b045-production.mjs','.github/workflows/verify-football-b045-production.yml'])if(!fs.existsSync(path.join(root,required)))errors.push('Batch045 requires a signed production verifier: '+required);
   }
-  if(batch009Certification.batch.number>45)errors.push('Later football intake requires independently audited immutable Batch045 completion before assignment');
+  if(batch009Certification.batch.number===46){const prior=batch046PreAssignmentView(batch009Certification);if(prior===batch009Certification||!certifiedBatch045(prior))errors.push('Batch046 requires exact pending intake projected from immutable Batch045 certification');for(const required of ['scripts/ci/verify-football-b046-production.mjs','.github/workflows/verify-football-b046-production.yml'])if(!fs.existsSync(path.join(root,required)))errors.push('Batch046 requires a signed production verifier: '+required);}
+  if(batch009Certification.batch.number===47){const prior=batch047PreAssignmentView(batch009Certification);if(prior===batch009Certification||!certifiedBatch046(prior))errors.push('Batch047 requires exact pending intake projected from immutable Batch046 certification');for(const required of ['scripts/ci/verify-football-b047-production.mjs','.github/workflows/verify-football-b047-production.yml'])if(!fs.existsSync(path.join(root,required)))errors.push('Batch047 requires a signed production verifier: '+required);}
+  if(batch009Certification.batch.number===48){const prior=batch048PreAssignmentView(batch009Certification);if(prior===batch009Certification||!certifiedBatch047(prior))errors.push('Batch048 requires exact pending intake projected from immutable Batch047 certification');for(const required of ['scripts/ci/verify-football-b048-production.mjs','.github/workflows/verify-football-b048-production.yml'])if(!fs.existsSync(path.join(root,required)))errors.push('Batch048 requires a signed production verifier: '+required);}
+  if(batch009Certification.batch.number===49){const prior=batch049PreAssignmentView(batch009Certification);if(prior===batch009Certification||!certifiedBatch048(prior))errors.push('Batch049 requires exact pending intake projected from immutable Batch048 certification');for(const required of ['scripts/ci/verify-football-b049-production.mjs','.github/workflows/verify-football-b049-production.yml'])if(!fs.existsSync(path.join(root,required)))errors.push('Batch049 requires a signed production verifier: '+required);}
+  if(batch009Certification.batch.number>49)errors.push('Later football intake requires independently audited immutable Batch047 completion before assignment');
   if(batch009Certification.batch.number===33){
     const r=batch009Certification;
     if(r.batch.state==='VERIFIED_BATCH_033_COMPLETE'?!certifiedBatch033(r):batch033PreAssignmentView(r)===r)errors.push('Batch033 requires an exact source assignment or independently audited immutable completion');

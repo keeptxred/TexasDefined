@@ -2,8 +2,9 @@ import assert from 'node:assert/strict';
 import {mkdir,writeFile} from 'node:fs/promises';
 import {spawn} from 'node:child_process';
 import {createRequire} from 'node:module';
-import { BATCH049_RUNTIME, BATCH049_HOLDS } from '../../src/data/high-school-football/batch049-county-edges.ts';
-import { getBatch049FootballEditorial } from '../../src/data/high-school-football/program-editorial-b049.ts';
+import { BATCH049_CANDIDATES, BATCH049_HOLDS } from '../../src/data/high-school-football/batch049-county-edges.ts';
+import { getBatch049AcceptedFootballEditorial, BATCH049_ACCEPTED_COUNTY_EDGES } from '../../src/data/high-school-football/batch049-program-scope.ts';
+const BATCH049_RUNTIME=BATCH049_CANDIDATES.map(r=>({...r,county:BATCH049_ACCEPTED_COUNTY_EDGES.find(x=>x.slug===r.slug).county}));
 const require=createRequire(import.meta.url),{chromium}=require('/tmp/td-b049-qa/node_modules/playwright-core');
 const origin='http://127.0.0.1:8798',output='artifacts/b049-draft-preview';
 await mkdir(output,{recursive:true});
@@ -21,7 +22,7 @@ try{
   for(const row of BATCH049_RUNTIME){
    const page=await ctx.newPage(),errors=[];page.on('pageerror',e=>errors.push(String(e)));
    try{
-    const path='/texas-high-school-football-teams/'+row.slug,ed=getBatch049FootballEditorial(row.slug);
+    const path='/texas-high-school-football-teams/'+row.slug,ed=getBatch049AcceptedFootballEditorial(row.slug);
     const res=await page.goto(origin+path,{waitUntil:'domcontentloaded',timeout:35000});
     assert.equal(res?.status(),200);
     await page.waitForFunction(()=>document.documentElement.dataset.tdRootHydrated==='1',null,{timeout:30000});
@@ -34,7 +35,7 @@ try{
   }
   await ctx.close()
  }
- assert.equal(results.length,69);
+ assert.equal(results.length,75);
  // Independently exercise the reverse edge on the actual county reader, not a static map.
  const countyContext=await browser.newContext({viewport:{width:1366,height:900}});
  for(const county of new Set(BATCH049_RUNTIME.map(row=>row.county))){
@@ -59,10 +60,10 @@ try{
   finally{await page.close()}
  }
  await countyContext.close();
- assert.equal(reverseCountyResults.length,23);
- assert.equal(new Set(reverseCountyResults.map(row=>row.slug)).size,23);
+ assert.equal(reverseCountyResults.length,25);
+ assert.equal(new Set(reverseCountyResults.map(row=>row.slug)).size,25);
  assert.equal(BATCH049_HOLDS.length,2);
- for(const h of BATCH049_HOLDS)assert.equal(getBatch049FootballEditorial(h.slug),undefined);
+ for(const h of BATCH049_HOLDS)assert.ok(getBatch049AcceptedFootballEditorial(h.slug));
  assert.deepEqual(failures,[]);
 }finally{
  await writeFile(output+'/report.json',JSON.stringify({draftOnly:true,results,reverseCountyResults},null,2));

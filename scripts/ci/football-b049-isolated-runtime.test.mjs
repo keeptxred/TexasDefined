@@ -53,10 +53,10 @@ for(let i=0;i<groups.length;i++)test(`B049 group ${i+1} exact prepared runtime a
    assert.deepEqual(g.seo,x.seo);assert.deepEqual(g.overview,x.overview);assert.deepEqual(g.faq,x.faq);assert.deepEqual(g.milestones,x.milestones);
    assert.deepEqual([g.schedule.sourceUrl,row.schedule],[x.watch,x.watch]);assert.equal(x.schedule.sourceUrl,x.watch);
    for(const f of ['association','classification','division','district','format'])assert.equal(x[f],r[f],x.slug);
-   assert.deepEqual([g.overview.length,g.faq.length,g.milestones.length],[5,6,3]);
+   assert.deepEqual([g.overview.length,g.faq.length,g.milestones.length],[5,6,x.slug==='texas-wind-waco'?5:3]);
    assert.ok(g.overview.join(' ').split(/\s+/).length>=225,x.slug);
    assert.ok(x.sources.every(s=>new URL(s).protocol==='https:')&&x.sources.includes(x.watch));
-   assert.equal(new Set(x.milestones.map(m=>m.date)).size,3);
+   assert.equal(new Set(x.milestones.map(m=>m.date)).size,x.slug==='texas-wind-waco'?5:3);
    assert.ok(x.milestones.every(m=>/^\d{4}/.test(m.date)&&m.title&&x.sources.includes(m.sourceUrl)&&m.sourceLabel));
    assert.ok(g.seo.title.length<=65&&g.seo.description.length>=75&&g.seo.description.length<=160,x.slug);
    for(const f of ['season','photo','coach','venue'])assert.ok(!(f in g)&&!(f in x),x.slug);
@@ -79,7 +79,7 @@ test('Texas Wind non-campus program, current association and 2025 historical tit
  assert.match(g.overview.join(' '),/homeschool athletes, not a conventional high school/);
  assert.match(g.overview.join(' '),/2025 Division I varsity six-man champion/);
  assert.ok(g.milestones.some(x=>x.date==='2025'&&x.sourceUrl===BATCH049_TEXAS_WIND_ASSOCIATION.historic2025.sourceUrl));
- assert.deepEqual([BATCH049_TEXAS_WIND_ASSOCIATION.association,BATCH049_TEXAS_WIND_ASSOCIATION.format,BATCH049_TEXAS_WIND_ASSOCIATION.currentPrimaryDivision,BATCH049_TEXAS_WIND_ASSOCIATION.currentPrimaryDistrict],['TAIAO','6-Man',null,null]);
+ assert.deepEqual([BATCH049_TEXAS_WIND_ASSOCIATION.association,BATCH049_TEXAS_WIND_ASSOCIATION.format,BATCH049_TEXAS_WIND_ASSOCIATION.currentPrimaryDivision,BATCH049_TEXAS_WIND_ASSOCIATION.currentPrimaryDistrict],['TAIAO','6-Man','Division 1',null]);assert.equal(BATCH049_TEXAS_WIND_ASSOCIATION.currentPrimaryRegion,'North');assert.equal(BATCH049_TEXAS_WIND_ASSOCIATION.currentPlacementSource,'https://taiao.org/football/playoffs');
  assert.ok(!('season' in g)&&!('venue' in g));
  assert.equal(getBatch049FootballEditorial(h.slug),undefined);
 });

@@ -21,12 +21,10 @@ jobs:
         with:
           node-version: '24'
           cache: npm
-      - name: Verify 25 school source candidates and existing protected registry
+      - name: Verify 25 exact pending programs and preserved prior certification
         run: |
           node --test scripts/ci/football-b049-*.test.mjs
           node scripts/data/validate-high-school-football-platform.mjs
-      - name: Apply temporary draft-only local reader adapters
-        run: node scripts/ci/football-b049-preview-overlay.mjs --apply-preview
       - name: Install locked dependencies and compile local preview
         run: |
           npm ci --no-audit --no-fund
@@ -37,7 +35,7 @@ jobs:
           test -n "$CHROME_BIN"
           echo "CHROME_BIN=$CHROME_BIN" >> "$GITHUB_ENV"
           npm install --prefix /tmp/td-b049-qa --no-save --no-package-lock --ignore-scripts playwright-core@1.56.1
-      - name: Test 23 prepared campus pages at three widths in local Chrome
+      - name: Test 25 prepared program pages at three widths in local Chrome
         run: node scripts/ci/verify-football-b049-draft-browser.mjs
       - name: Retain local preview report
         if: always()

@@ -94,6 +94,7 @@ const records: MajorEventAuthorityRecord[] = [
   {
     slug: "johnson-city-christmas-lights-spectacular",
     name: "Johnson City Christmas Lights Spectacular 2026–27",
+    seoTitle: "Johnson City Christmas Lights Spectacular 2026–27",
     city: "Johnson City",
     countySlug: "blanco",
     countyName: "Blanco County",

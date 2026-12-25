@@ -11,7 +11,8 @@ import {BATCH049_AUTHORITY_FOURTH_FIVE} from '../../src/data/high-school-footbal
 import {BATCH049_AUTHORITY_FIFTH_FIVE} from '../../src/data/high-school-football/batch049-authority-fifth-five.ts';
 const groups=[BATCH049_AUTHORITY_FIRST_FIVE, BATCH049_AUTHORITY_SECOND_FIVE, BATCH049_AUTHORITY_THIRD_FIVE, BATCH049_AUTHORITY_FOURTH_FIVE, BATCH049_AUTHORITY_FIFTH_FIVE];
 const actual=Object.values(Object.assign({},...groups));
-const reg=JSON.parse(fs.readFileSync(new URL('../../docs/football-authority/REGISTRY.json',import.meta.url),'utf8'));
+import {batch049PreAssignmentView} from './football-b049-intake.mjs';
+const reg=batch049PreAssignmentView(JSON.parse(fs.readFileSync(new URL('../../docs/football-authority/REGISTRY.json',import.meta.url),'utf8')));
 test('B049 exact 25 prior-unreviewed canonicals and physical campus county evidence',()=>{
  assert.equal(roster.length,25);
  assert.equal(new Set(roster.map(r=>r.slug)).size,25);
@@ -39,8 +40,8 @@ test('B049 prepared slices retain exact depth, provenance and no guessed game cl
    assert.equal(x.overview.length,5);
    assert.ok(x.overview.join(' ').split(/\s+/).length>=225,x.slug);
    assert.equal(x.faq.length,6);
-   assert.equal(x.milestones.length,3);
-   assert.equal(new Set(x.milestones.map(m=>m.date)).size,3,x.slug);
+   assert.equal(x.milestones.length,x.slug==='texas-wind-waco'?5:3);
+   assert.equal(new Set(x.milestones.map(m=>m.date)).size,x.slug==='texas-wind-waco'?5:3,x.slug);
    assert.ok(x.sources.every(s=>new URL(s).protocol==='https:'));
    assert.ok(x.milestones.every(m=>/^\d{4}/.test(m.date)&&m.title&&x.sources.includes(m.sourceUrl)&&m.sourceLabel));
    assert.ok(x.sources.includes(x.watch)&&x.schedule.sourceUrl===x.watch,x.slug);
@@ -73,7 +74,7 @@ assert.match(actual.find(x=>x.slug==='texas-city').milestones.find(x=>x.date==='
 assert.equal(county.find(x=>x.slug==='texas-city').nces,'484251004865');
 const wind=county.find(x=>x.slug==='texas-wind-waco');
 assert.equal(wind.county,null);assert.equal(wind.address,null);assert.equal(wind.nces,null);assert.ok(wind.evidenceHold);
-const p=actual.find(x=>x.slug==='texas-wind-waco');assert.equal(p.verifiedFootballAssociation.name,'TAIAO');assert.equal(p.verifiedFootballAssociation.division,null);
+const p=actual.find(x=>x.slug==='texas-wind-waco');assert.equal(p.verifiedFootballAssociation.name,'TAIAO');assert.equal(p.verifiedFootballAssociation.division,'Division 1');assert.equal(p.verifiedFootballAssociation.currentRegion,'North');assert.equal(p.verifiedFootballAssociation.currentDistrict,null);assert.ok(p.milestones.some(x=>x.date==='2026-11-14'&&x.body.includes('45–0')&&x.sourceUrl==='https://taiao.org/football/playoffs'));assert.ok(p.milestones.some(x=>x.date==='2026-11-20'&&x.body.includes('46–54')&&x.sourceUrl==='https://taiao.org/football/playoffs'));
 });
 
 test('B049 distinct rivalry levels, live field notices and physical Erath campus',()=>{const x=Object.fromEntries(actual.map(x=>[x.slug,x]));assert.equal(x.thorndale.classification,'2A');assert.equal(x.thrall.classification,'3A');assert.match(x['three-rivers'].milestones[0].body,/Furlow-Johanson Field/);assert.equal(county.find(c=>c.slug==='three-way-school').county,'erath');assert.match(x['three-way-school'].milestones[0].body,/54–8/);assert.match(x.throckmorton.milestones[0].body,/scrimmage/);});

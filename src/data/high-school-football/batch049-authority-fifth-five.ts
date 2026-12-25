@@ -93,7 +93,7 @@ export const BATCH049_AUTHORITY_FIFTH_FIVE = {
       "description": "Find Trinity Leadership Cedar Hill Tigers football, the Dallas County site, shared accountability identity and UIL 3A DII District 6."
     },
     "overview": [
-      "Trinity Leadership Cedar Hill’s public charter secondary site is at 1231 East Pleasant Run Road in Dallas County. The charter’s distinct Arlington site is at 2001 Brown Boulevard; the readily available federal record uses the Arlington address. The district accountability page combines Arlington and Cedar Hill and links the TEA federal report for Trinity Leadership, number 226801003. That is shared accountability reporting, not a Cedar Hill-specific NCES identifier.",
+      "Trinity Leadership Cedar Hill’s public charter secondary site is at 1231 East Pleasant Run Road in Dallas County. The charter’s distinct Arlington site at 2001 Brown Boulevard is identified by its official Arlington page as PK4–8th; the readily available federal record uses the Arlington address. Cedar Hill is the distinct secondary site and exact UIL varsity program name. The district accountability page combines Arlington and Cedar Hill and links the TEA federal report for Trinity Leadership, number 226801003. That is shared accountability reporting, not a Cedar Hill-specific NCES identifier.",
       "The Cedar Hill Tigers are not Cedar Hill High School’s Longhorns, and not Trinity ISD’s Tigers in Trinity. The district’s Cedar Hill transportation page directly uses the Tiger name. The varsity video provider still displays an older Trinity Christian label in places; the actual team title and broadcast identify Cedar Hill.",
       "The current UIL 3A Division II District 6 football list specifically names Trinity Leadership Cedar Hill. The school’s own athletics page identifies eleven-man UIL football. This is not a private-league placement carried forward from an old school name, nor is it a claim that every charter-network campus has a separate varsity team.",
       "The program’s varsity Hudl account identifies the September 4, 2026 Life Oak Cliff fixture and the October 16 Inspired Vision recap. The school-origin broadcast for the latter shows Cedar Hill winning 44–6. Its player timestamp crosses into October 17 in UTC, so keep the October 16 local archive date.",
@@ -154,6 +154,7 @@ export const BATCH049_AUTHORITY_FIFTH_FIVE = {
       "https://www.trinityleadership.net/cedar-hill/transportation",
       "https://www.texasleadership.net/family-resources/student-health-information",
       "https://www.trinityleadership.net/cedar-hill/secondary-campus",
+      "https://www.trinityleadership.net/arlington",
       "https://fan.hudl.com/usa/tx/cedar-hill/organization/13277/trinity-christian-high-school/team/29883/boys-varsity-football",
       "https://fan.hudl.com/usa/tx/dallas/organization/46141/inspired-vision-acad-high-school/watch?b=QnJvYWRjYXN0NDE1MDA4NA%3D%3D",
       "https://realignment.uiltexas.org/alignments/2026/3AD2FB2026.pdf",

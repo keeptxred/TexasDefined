@@ -319,10 +319,11 @@ export const BATCH049_TEXAS_WIND_ASSOCIATION = {
   format:'6-Man',
   sourceUrl:'https://www.txwindathletics.net/program/football/21173',
   sourceLabel:'Official Texas Wind varsity and JV football program',
-  verifiedAt:'2026-12-20',
-  // Main's September 19 current-secondary Division I claim is not new primary proof.
-  currentPrimaryDivision:null,
+  verifiedAt:'2026-12-24',
+  currentPrimaryDivision:'Division 1',
   currentPrimaryDistrict:null,
+  currentPrimaryRegion:'North',
+  currentPlacementSource:'https://taiao.org/football/playoffs',
   historic2025:{divisionLabel:'Division I',result:'Champion',sourceUrl:'https://taiao.org/champions?sport=football'},
 } as const;
 export const BATCH049_TMI_EXISTING_ALIGNMENT = {

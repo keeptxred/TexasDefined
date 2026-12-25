@@ -343,7 +343,7 @@ export const BATCH049_AUTHORITY_FIRST_FIVE = {
     },
     "overview": [
       "Texas Wind Athletics describes itself as a Waco sports organization for homeschool athletes, not a conventional high school. It calls the team the Skyhawks and fields separate varsity, JV, junior-high and younger programs. Readers looking for varsity tackle should select the high-school varsity team instead of using the broader organization calendar.",
-      "The organization explains that varsity and JV play six-man tackle and identifies its football program with the Texas Association of Independent Athletic Organizations. TAIAO’s official championship history records Waco Texas Wind as the 2025 Division I varsity six-man champion, defeating BVCHEA 56–44. That is evidence of the historical title and format, not a new season’s numeric alignment or district.",
+      "The organization explains that varsity and JV play six-man tackle and identifies its football program with the Texas Association of Independent Athletic Organizations. TAIAO’s official championship history records Waco Texas Wind as the 2025 Division I varsity six-man champion, defeating BVCHEA 56–44. The association’s rendered 2026 playoff table now places Texas Wind in Division 1 North, seeded first. The official 2026 bracket records a 45–0 quarterfinal win over Lubbock Titans on November 14 in Baird and a 46–54 semifinal loss to Austin Royals on November 20 at Texas Wind Stadium in Waco. Those are two verified playoff finals, not a complete regular-season record.",
       "Texas Wind lists 1100 East Lake Shore Drive as its home game field and practice location. That is not a school campus. The 2026 varsity calendar even posts a contest tagged vs. Methodist Children’s Home at the other organization’s Herring Avenue location, so use the address in each dated entry.",
       "The September 19 varsity listing named Founders Classical Academy at the Waco field. The October 9 listing named Wise County Homeschool Athletics at the same field. These entries identify the scheduled opponents and venue; they do not establish the final score, any playoff advancement or whether a later notice changed an event.",
       "Open Texas Wind’s official current varsity schedule, then compare the listing with the latest event or ticket notice if traveling. A program may play an opponent from another association without joining that opponent’s district. Search the full Skyhawks program name rather than assuming a conventional Waco enrollment boundary or a school conference. Use the program’s own varsity rules and current Skyhawks schedule for its homeschool competition identity. The field named for an event is not an academic campus or district boundary."
@@ -367,7 +367,7 @@ export const BATCH049_AUTHORITY_FIRST_FIVE = {
       },
       {
         "question": "Which association and title does the primary record verify?",
-        "answer": "Texas Wind’s football page identifies TAIAO membership; the association’s championship archive credits Waco Texas Wind with the 2025 Division I title. A new season’s division or district requires a separate current record."
+        "answer": "Texas Wind’s football page identifies TAIAO membership and the association’s 2025 archive records its Division I title. The 2026 association’s playoff bracket specifically places Texas Wind in Division 1 North and confirms the two November playoff finals; North is a region, not a UIL district."
       },
       {
         "question": "Where can I check the exact Skyhawks fixture?",
@@ -395,6 +395,20 @@ export const BATCH049_AUTHORITY_FIRST_FIVE = {
         "body": "The team’s current-season entry identifies Wise County Homeschool Athletics and gives its East Lake Shore Drive game field.",
         "sourceUrl": "https://www.txwindathletics.net/team/275554/games",
         "sourceLabel": "Official school district or state football record"
+      },
+      {
+        "date": "2026-11-14",
+        "title": "TAIAO Division 1 quarterfinal",
+        "body": "Texas Wind defeated Lubbock Titans 45–0 at Baird Bears Den in the official association bracket.",
+        "sourceUrl": "https://taiao.org/football/playoffs",
+        "sourceLabel": "TAIAO official 2026 playoff bracket"
+      },
+      {
+        "date": "2026-11-20",
+        "title": "TAIAO Division 1 semifinal",
+        "body": "Texas Wind lost 46–54 to Austin Royals at Texas Wind Stadium; this is the final in the official crossover semifinal bracket.",
+        "sourceUrl": "https://taiao.org/football/playoffs",
+        "sourceLabel": "TAIAO official 2026 playoff bracket"
       }
     ],
     "watch": "https://www.txwindathletics.net/team/275554/games",
@@ -405,7 +419,8 @@ export const BATCH049_AUTHORITY_FIRST_FIVE = {
       "https://www.txwindathletics.net/program/football/21173",
       "https://www.txwindathletics.net/about/about-us/90428",
       "https://taiao.org/champions?sport=football",
-      "https://taiao.org/news/2026-taiao-steering-committee-nominees"
+      "https://taiao.org/news/2026-taiao-steering-committee-nominees",
+      "https://taiao.org/football/playoffs"
     ],
     "association": "NON_UIL_UNVERIFIED",
     "classification": null,
@@ -421,12 +436,14 @@ export const BATCH049_AUTHORITY_FIRST_FIVE = {
     "verifiedFootballAssociation": {
       "name": "TAIAO",
       "format": "Six-man tackle",
-      "division": null,
+      "division": "Division 1",
       "district": null,
       "source": "https://www.txwindathletics.net/program/football/21173",
-      "currentDivision": null,
+      "currentDivision": "Division 1",
       "currentDistrict": null,
-      "verifiedAt": "2026-12-20",
+      "currentRegion": "North",
+      "currentPlacementSource": "https://taiao.org/football/playoffs",
+      "verifiedAt": "2026-12-24",
       "history": {
         "season": "2025",
         "division": "Division I",

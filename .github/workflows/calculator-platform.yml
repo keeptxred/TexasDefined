@@ -10,6 +10,13 @@ on:
       - 'src/components/property/PropertyCalculatorFramework.tsx'
       - 'src/routes/texas-*calculator*.tsx'
       - 'scripts/data/validate-calculator-platform.ts'
+      - 'scripts/ci/statewide-consolidated-calculators*.mjs'
+      - 'src/data/acs-county-home-value-bands.snapshot.json'
+      - 'src/data/acs-2024-neutral-aggregates.json'
+      - 'src/data/texas-investor-market.snapshot.json'
+      - 'src/routes/decide.financial-tools.tsx'
+      - 'src/routes/property.tsx'
+      - 'src/lib/public-routes.ts'
       - 'scripts/data/validate-local-salary-needed-seo.mjs'
       - 'scripts/ci/run-premerge-validation.mjs'
       - 'package.json'
@@ -27,7 +34,7 @@ jobs:
   targeted:
     name: Calculator math and build
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -47,6 +54,14 @@ jobs:
         run: node scripts/data/validate-local-salary-needed-seo.mjs
       - name: Build production application
         run: npm run build
+      - name: Validate shared statewide route and source contracts
+        run: node --test scripts/ci/statewide-consolidated-calculators.test.mjs
+      - name: Check compiled statewide tools at three viewport widths
+        run: |
+          export CHROME_BIN="$(command -v google-chrome || command -v chromium || command -v chromium-browser)"
+          test -n "$CHROME_BIN"
+          npm install --prefix /tmp/td-combined-calculators --no-save --no-package-lock --ignore-scripts playwright-core@1.56.1
+          node --experimental-strip-types scripts/ci/statewide-consolidated-calculators-browser.mjs
       - name: Validate client performance budget
         run: npm run performance:validate > calculator-performance-budget.log 2>&1 || (cat calculator-performance-budget.log && exit 1)
       - name: Upload calculator performance report
