@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
 const allowed = Object.freeze({
  'uil:mesquite-ptaa':{slug:'mesquite-ptaa',batch:34,disposition:'VERIFIED_REVISED_ALIGNMENT_REMOVAL',fullSeasonParticipation:'UNKNOWN',roles:{'original-alignment':'https://realignment.uiltexas.org/alignments/2026/3AD2FB2026.pdf','revision-date':'https://www.uiltexas.org/football/alignments/archives','revised-alignment':'https://www.uiltexas.org/files/alignments/3AD2FB_Rvsd3-31.pdf','campus':'https://texas.ptaa.org/mesquite/','federal-campus':'https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=480145113251&Search=1','corroborating-report-not-full-season':'https://sports.yahoo.com/articles/big-spring-pathway-cancels-football-205240857.html'}},
  'featured:san-antonio-legacy':{slug:'san-antonio-legacy',batch:45,disposition:'VERIFIED_ARCHIVED_DUPLICATE_ALIAS',fullSeasonParticipation:'NOT_A_SEPARATE_TEAM',roles:{'campus':'https://swlhs.swisd.net/apps/news/article/1560216?categoryId=18910','federal-campus':'https://nces.ed.gov/ccd/schoolsearch/school_detail.asp?ID=484095012867&Search=1','current-uil':'https://www.uiltexas.org/files/alignments/6abb.pdf','district-athletics':'https://www.swisd.net/apps/pages/index.jsp?pREC_ID=2318366&type=d&uREC_ID=2624505','distinct-legacy-christian-campus':'https://lcasa.org/contact_us'}},
@@ -72,4 +73,19 @@ export function validateSignedHeldDispositionReceipt(reg, overlay, receipt) {
  }
  assert.deepEqual(receipt.dispositions,overlay.cases.map(c=>({id:c.id,disposition:c.disposition,resolutionScope:c.resolutionScope,countsAsOrdinaryVerified:false,varsityGames:null})));
  return Object.freeze({...initial,signedTerminalStatusDispositions:2,signedPartialStatusDispositions:1,signedStatusDispositions:3,unresolvedTechnicalStatus:6});
+}
+
+// The completed B053 source rotation later enrolled three exact held-status
+// monitoring endpoints. Keep every historical cohort projection at its original
+// count; accept this later extension only on the completed registry.
+export function validatePostFinalHeldWatchEnrollment(watch,registry){
+ assert.equal(registry.batch.number,53);assert.equal(registry.batch.state,'VERIFIED_BATCH_053_COMPLETE');
+ assert.equal(registry.counts.VERIFIED,1284);assert.equal(registry.counts.NOT_REVIEWED,8);
+ assert.equal(watch.sources.length,751);assert.equal(watch.safety.perRunSourceCap,25);
+ assert.equal(new Set(watch.sources.map(r=>r.slug)).size,751);assert.ok(Number.isInteger(watch.nextSourceIndex)&&watch.nextSourceIndex>=0&&watch.nextSourceIndex<751);
+ const exact=[['mesquite-ptaa','https://texas.ptaa.org/mesquite/'],['pawnee','https://pawneeisd.net/athletics'],['pathway-academy','https://www.pathwayhc.org/athletics']];
+ assert.equal(createHash('sha1').update(JSON.stringify(watch.sources.slice(0,748).map(r=>[r.slug,r.url]))).digest('hex'),'633e1ba8ea533ac256824b4df9ec1a58c71fd77d','Original 748 ordered slug/URL identities unchanged');
+ assert.deepEqual(watch.sources.slice(748).map(r=>[r.slug,r.url]),exact);
+ for(const [slug,url] of exact){assert.ok(watch.safety.approvedDomains.includes(new URL(url).hostname));assert.equal(registry.schoolRecords.filter(r=>r.slug===slug&&r.status==='NOT_REVIEWED').length,1);}
+ return 751;
 }

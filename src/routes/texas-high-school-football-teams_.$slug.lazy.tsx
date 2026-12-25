@@ -1,5 +1,5 @@
 import { getB039HeldFootballStatus, getB039ListedActivityNote } from '@/data/high-school-football/b039-held-football-status';
-import { getB050ProgramStatus } from '@/data/high-school-football/batch050-program-status';
+import { getB050ReaderProgramStatus as getB050ProgramStatus } from '@/data/high-school-football/b050-utopia-reader-status';
 import { getB052ProgramStatus } from '@/data/high-school-football/batch052-program-status';
 import { BATCH035_COUNTY_EDGES } from '@/data/high-school-football/batch035-county-edges';
 import { BATCH036_COUNTY_EDGES } from '@/data/high-school-football/batch036-county-edges';

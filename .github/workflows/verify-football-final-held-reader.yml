@@ -10,6 +10,7 @@ on:
       - '.github/workflows/verify-football-final-held-reader.yml'
       - 'src/data/high-school-football/b039-held-football-status.ts'
       - 'src/data/high-school-football/batch050-program-status.ts'
+      - 'src/data/high-school-football/b050-utopia-reader-status.ts'
       - 'src/data/high-school-football/batch052-program-status.ts'
       - 'src/data/high-school-football/mesquite-ptaa-football-status.ts'
       - 'src/routes/texas-high-school-football-teams_.$slug.lazy.tsx'
@@ -64,7 +65,7 @@ jobs:
           if [[ "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)" != "$SOURCE_SHA" ]]; then
             echo 'active=false' >> "$GITHUB_OUTPUT"; echo 'Superseded source; current release owns validation.'; exit 0
           fi
-          if git diff --name-only HEAD^ HEAD | grep -Eq '^(scripts/ci/verify-football-final-held-reader[.]mjs|[.]github/workflows/verify-football-final-held-reader[.]yml|src/data/high-school-football/(b039-held-football-status|batch050-program-status|batch052-program-status|mesquite-ptaa-football-status)[.]ts|src/routes/(texas-high-school-football-teams_\.[\$]slug[.]lazy|[\$]kind[.][\$]slug[.]lazy)[.]tsx)$'; then
+          if git diff --name-only HEAD^ HEAD | grep -Eq '^(scripts/ci/verify-football-final-held-reader[.]mjs|[.]github/workflows/verify-football-final-held-reader[.]yml|src/data/high-school-football/(b039-held-football-status|batch050-program-status|b050-utopia-reader-status|batch052-program-status|mesquite-ptaa-football-status)[.]ts|src/routes/(texas-high-school-football-teams_\.[\$]slug[.]lazy|[\$]kind[.][\$]slug[.]lazy)[.]tsx)$'; then
             echo 'active=true' >> "$GITHUB_OUTPUT"
           else
             echo 'active=false' >> "$GITHUB_OUTPUT"

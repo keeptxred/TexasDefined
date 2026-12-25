@@ -5,7 +5,7 @@ import {createRequire} from 'node:module';
 import {mkdirSync,writeFileSync,readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {getB039HeldFootballStatus} from '../../src/data/high-school-football/b039-held-football-status.ts';
-import {getB050ProgramStatus} from '../../src/data/high-school-football/batch050-program-status.ts';
+import {getB050ReaderProgramStatus as getB050ProgramStatus} from '../../src/data/high-school-football/b050-utopia-reader-status.ts';
 import {getB052ProgramStatus} from '../../src/data/high-school-football/batch052-program-status.ts';
 import {MESQUITE_PTAA_FOOTBALL_STATUS} from '../../src/data/high-school-football/mesquite-ptaa-football-status.ts';
 const root='https://texasdefined.com',direct='https://texasdefined-site.freddy-coppola.workers.dev',prefix='/texas-high-school-football-teams/';
