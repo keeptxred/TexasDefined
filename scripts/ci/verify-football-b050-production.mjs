@@ -43,7 +43,7 @@ preflight('registry and source boundary',()=>{
  assert.equal(reg.schoolRecords.filter(s=>s.status==='VERIFIED').length,1199);
  assert.equal(reg.schoolRecords.filter(s=>s.status==='NOT_REVIEWED').length,93);
  assert.ok(getBatch050AcceptedFootballEditorial('mesquite-ptaa')===undefined);
- assert.ok(readFileSync('src/data/high-school-football/football-program-profile.server.ts','utf8').includes('getBatch050AcceptedFootballEditorial(canonicalSlug)'));
+ assert.ok(readFileSync('src/data/high-school-football/football-program-profile.server.ts','utf8').includes('getBatch050DraftFootballEditorial(canonicalSlug)'));
 });
 preflight('exact school mascot identities',()=>{
  assert.equal(new Set(BATCH050_RUNTIME.map(row=>row.nces)).size,23);
