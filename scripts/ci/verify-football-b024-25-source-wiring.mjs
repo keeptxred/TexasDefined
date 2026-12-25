@@ -65,7 +65,7 @@ for(const slug of B024_SLUGS){
  assert.ok(rows[0].reviewAfter<='2027-03-03','Review must be no later than quarter boundary '+slug);
 }
 const monitor=read('.github/workflows/check-football-authority-official-sources.yml');
-assert.deepEqual([...monitor.matchAll(/^    - cron: '([^']+)'$/gm)].map(match=>match[1]),["43 12 * * 2","53 12 * * 4","23 12 * * 6"],'Preserve exact year-round Tuesday/Saturday refresh and bounded Thursday extension; no duplicates');
+assert.deepEqual([...monitor.matchAll(/^    - cron: '([^']+)'$/gm)].map(match=>match[1]),["43 11 * * 1","43 12 * * 2","53 12 * * 4","23 12 * * 6"],'Preserve exact year-round Tuesday/Saturday refresh, bounded Monday/Thursday extensions; no duplicates');
 const server=read('src/data/high-school-football/football-program-profile.server.ts');
 const schoolRoute=read('src/routes/texas-high-school-football-teams_.$slug.lazy.tsx');
 const countyRoute=read('src/routes/$kind.$slug.lazy.tsx');
