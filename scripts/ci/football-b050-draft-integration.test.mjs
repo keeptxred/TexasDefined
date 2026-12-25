@@ -1,3 +1,4 @@
+import {batch050PendingView} from './football-b050-intake.mjs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -22,6 +23,6 @@ test('draft exact 23 reader paths use sourced editorial, existing identities and
  for(const slug of excluded){assert.equal(get(slug),undefined);assert.ok(!edges.some(e=>e.slug===slug));assert.ok(!watch.observations.some(e=>e.slug===slug));}
 });
 test('formal intake assigns but does not graduate exact cohort',()=>{
- const r=JSON.parse(read('docs/football-authority/REGISTRY.json'));assert.deepEqual(r.counts,{uil:1268,other:24,total:1292,VERIFIED:1199,IMPLEMENTED:0,NOT_REVIEWED:93});assert.equal(r.batch.number,50);
+ const r=batch050PendingView(JSON.parse(read('docs/football-authority/REGISTRY.json')));assert.deepEqual(r.counts,{uil:1268,other:24,total:1292,VERIFIED:1199,IMPLEMENTED:0,NOT_REVIEWED:93});assert.equal(r.batch.number,50);
  for(const x of roster){const row=r.schoolRecords.find(s=>s.slug===x.slug);assert.equal(row.status,'NOT_REVIEWED');assert.equal(row.batch,50);}
 });
