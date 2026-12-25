@@ -2235,7 +2235,7 @@ export const COUNTY_PROPERTY_SUPPLEMENT: Record<string, CountyPropertyEnrichment
       appraisalDistrict: '2026-08-24',
       taxOffice: '2025-02-19'
     },
-    lastVerifiedAt: '2026-11-09',
+    lastVerifiedAt: '2026-12-25',
     sourceUrls: ['https://comptroller.texas.gov/taxes/property-tax/county-directory/throckmorton.php', 'https://www.throckmortoncad.org/', 'https://www.throckmortoncounty.org/']
   },
   tyler: {
