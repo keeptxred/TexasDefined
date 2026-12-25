@@ -71,11 +71,11 @@ jobs:
           if [ "$state" != VERIFIED_BATCH_053_COMPLETE ]; then
             exit 0
           fi
-          pins=docs/football-authority/preparation/BATCH052-INDEPENDENT-AUDIT-PINS.json
+          pins=docs/football-authority/preparation/BATCH053-INDEPENDENT-AUDIT-PINS.json
           repo="$GITHUB_REPOSITORY"
           test "$repo" = keeptxred/TexasDefined
           source=$(jq -er .sourceCommit "$pins")
-          node --input-type=module -e "import {certifiedBatch052} from './scripts/ci/football-b053-intake.mjs';import {readFileSync} from 'node:fs';if(!certifiedBatch052(JSON.parse(readFileSync('docs/football-authority/REGISTRY.json','utf8'))))process.exit(1)"
+          node --input-type=module -e "import {certifiedBatch053} from './scripts/ci/football-b053-intake.mjs';import {readFileSync} from 'node:fs';if(!certifiedBatch053(JSON.parse(readFileSync('docs/football-authority/REGISTRY.json','utf8'))))process.exit(1)"
           gh api "repos/$repo/branches/main" > /tmp/b053-main.json
           test "$(jq -er .commit.sha /tmp/b053-main.json)" = "$source"
           for pair in deploy:deployRun chrome:evidenceRun chromeJob:chromeJobId ledger:ledgerId artifact:artifactId; do
