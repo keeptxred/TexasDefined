@@ -49,7 +49,7 @@ const expandedDetails: ExpandedDetails[] = [
     planningSections: [
       { title: "Separate BBQ weekend from fair week", body: "The organizer lists BBQ weekend on September 18-19, while the fair and rodeo schedule begins September 24 and runs through October 4. Plan around the portion you actually want to attend." },
       { title: "Choose rodeo nights deliberately", body: "PRCA rodeo performances run October 1-4, while other roping, ranch-rodeo and livestock events occur earlier in the fair. Use the official schedule for the exact competition." },
-      { title: "Confirm gate and carnival hours", body: "Opening times change by day. Check the published hours and ticket details before committing to an arrival time." },
+      { title: "Confirm gate and carnival hours", body: "Opening times change by day. Check the published hours and ticket details before committing to an arrival time. For directions to the fairgrounds, use 4310 Hwy. 36 South, Rosenberg, TX 77471." },
     ],
     relatedLinks: [{ href: "/browse/counties#county-fort-bend", label: "Explore Fort Bend County", description: "Plan more stops around Rosenberg and Fort Bend County." }, { href: "/events", label: "Texas events calendar", description: "Compare other Texas fairs and rodeos." }],
     sources: [{ label: "Fort Bend County Fair official hours", url: "https://www.fortbendcountyfair.com/directions.aspx" }, { label: "Fort Bend County Fair official rodeo schedule", url: "https://www.fortbendcountyfair.com/events/rodeo" }, { label: "Fort Bend County Fair official tickets", url: "https://www.fortbendcountyfair.com/p/tickets--deals" }],
