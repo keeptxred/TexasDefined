@@ -82,13 +82,17 @@ async function assembleFootballIsdDirectory(): Promise<BuiltFootballIsdDirectory
   let unmatchedProgramCount = 0;
 
   let heldProgramCount = 0;
+  const heldProgramSlugs = new Set<string>();
+  const expectedHeldProgramSlugs = ['mesquite-ptaa','pathway-academy','priddy','san-perlita','uplift-hampton-prep'];
   for (const uilProgram of programs) {
     if (uilProgram.profilePath.split('/').at(-1) === MESQUITE_PTAA_FOOTBALL_SLUG) {
       heldProgramCount += 1;
+      heldProgramSlugs.add(uilProgram.profilePath.split('/').at(-1)!);
       continue;
     }
     if (isB039PathwayRemovedSlug(uilProgram.profilePath.split('/').at(-1)) || isB050NotCurrentUil(uilProgram.profilePath.split('/').at(-1))) {
       heldProgramCount += 1;
+      heldProgramSlugs.add(uilProgram.profilePath.split('/').at(-1)!);
       continue;
     }
     const program = reconcileVerifiedFootballIsdBridge(uilProgram);
@@ -150,7 +154,7 @@ async function assembleFootballIsdDirectory(): Promise<BuiltFootballIsdDirectory
   }).sort((left, right) => left.districtName.localeCompare(right.districtName));
 
   const matchedProgramCount = isds.reduce((sum, district) => sum + district.programCount, 0);
-  if (heldProgramCount !== 4 || matchedProgramCount + unmatchedProgramCount + heldProgramCount !== 1268) {
+  if (heldProgramCount !== 5 || heldProgramSlugs.size !== expectedHeldProgramSlugs.length || !expectedHeldProgramSlugs.every(slug => heldProgramSlugs.has(slug)) || matchedProgramCount + unmatchedProgramCount + heldProgramCount !== 1268) {
     throw new Error(
       `Football ISD directory expected 1,268 UIL programs; matched ${matchedProgramCount} left ${unmatchedProgramCount} unmatched, and held ${heldProgramCount}.`,
     );

@@ -1,3 +1,4 @@
+import {batch050PreAssignmentView} from './football-b050-intake.mjs';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -11,7 +12,7 @@ import {BATCH050_AUTHORITY_FOURTH_FIVE} from '../../src/data/high-school-footbal
 import {BATCH050_AUTHORITY_FIFTH_FIVE} from '../../src/data/high-school-football/batch050-authority-fifth-five.ts';
 const groups=[BATCH050_AUTHORITY_FIRST_FIVE, BATCH050_AUTHORITY_SECOND_FIVE, BATCH050_AUTHORITY_THIRD_FIVE, BATCH050_AUTHORITY_FOURTH_FIVE, BATCH050_AUTHORITY_FIFTH_FIVE];
 const actual=Object.values(Object.assign({},...groups));
-const reg=JSON.parse(fs.readFileSync(new URL('../../docs/football-authority/REGISTRY.json',import.meta.url),'utf8'));
+const raw=JSON.parse(fs.readFileSync(new URL('../../docs/football-authority/REGISTRY.json',import.meta.url),'utf8'));const reg=batch050PreAssignmentView(raw);
 test('B050 exact 25 prior-unreviewed canonicals and physical campus county evidence',()=>{
  assert.equal(roster.length,25);
  assert.equal(new Set(roster.map(r=>r.slug)).size,25);
