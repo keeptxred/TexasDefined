@@ -1,0 +1,325 @@
+{
+  "sourceCommit": "98cd1be00768d6f49e4cfeae0c612ec192cfe0cb",
+  "workerVersion": "d618ec36-080f-4317-90ab-9598fa43ba06",
+  "deployRun": 51694546313,
+  "deployAttempt": 1,
+  "ledgerId": 8833437318,
+  "evidenceRun": 51697198607,
+  "evidenceAttempt": 1,
+  "chromeJobId": 159809672788,
+  "artifactId": 17813119218,
+  "bytes": 71328936,
+  "sha256": "116b188f9699931b3425e6bc5851037d9a91a1ce412058d580242fbfdcbd601f",
+  "sl": [
+    "texarkana-liberty-eylau",
+    "texarkana-pleasant-grove",
+    "texarkana-texas",
+    "texas-city",
+    "texas-wind-waco",
+    "thorndale",
+    "thrall",
+    "three-rivers",
+    "three-way-school",
+    "throckmorton",
+    "timpson",
+    "tioga",
+    "tmi-episcopal",
+    "tolar",
+    "tom-bean",
+    "tomball",
+    "tomball-memorial",
+    "trent",
+    "trenton",
+    "trinidad",
+    "trinity",
+    "trinity-leadership-cedar-hill",
+    "troup",
+    "troy",
+    "tulia"
+  ],
+  "county": {
+    "texarkana-liberty-eylau": "bowie",
+    "texarkana-pleasant-grove": "bowie",
+    "texarkana-texas": "bowie",
+    "texas-city": "galveston",
+    "texas-wind-waco": "mclennan",
+    "thorndale": "milam",
+    "thrall": "williamson",
+    "three-rivers": "live-oak",
+    "three-way-school": "erath",
+    "throckmorton": "throckmorton",
+    "timpson": "shelby",
+    "tioga": "grayson",
+    "tmi-episcopal": "bexar",
+    "tolar": "hood",
+    "tom-bean": "grayson",
+    "tomball": "harris",
+    "tomball-memorial": "harris",
+    "trent": "taylor",
+    "trenton": "fannin",
+    "trinidad": "henderson",
+    "trinity": "trinity",
+    "trinity-leadership-cedar-hill": "dallas",
+    "troup": "smith",
+    "troy": "bell",
+    "tulia": "swisher"
+  },
+  "ids": {
+    "texarkana-liberty-eylau": {
+      "slug": "texarkana-liberty-eylau",
+      "mascot": "Leopards",
+      "sourceUrl": "https://www.leisd.net/football",
+      "sourceLabel": "Official school or district mascot evidence",
+      "verifiedAt": "2026-12-17"
+    },
+    "texarkana-pleasant-grove": {
+      "slug": "texarkana-pleasant-grove",
+      "mascot": "Hawks",
+      "colors": "Black and Gold",
+      "sourceUrl": "https://hs.pgisd.net/about-pghs-home",
+      "sourceLabel": "Pleasant Grove High School",
+      "verifiedAt": "2026-09-19"
+    },
+    "texarkana-texas": {
+      "slug": "texarkana-texas",
+      "mascot": "Tigers",
+      "sourceUrl": "https://www.txkisd.net/athletics",
+      "sourceLabel": "Official school or district mascot evidence",
+      "verifiedAt": "2026-12-17"
+    },
+    "texas-city": {
+      "slug": "texas-city",
+      "mascot": "Stingarees",
+      "sourceUrl": "https://www.tcisd.org/live_feeds/13827451",
+      "sourceLabel": "Official school or district mascot evidence",
+      "verifiedAt": "2026-12-24"
+    },
+    "texas-wind-waco": {
+      "slug": "texas-wind-waco",
+      "mascot": "Skyhawks",
+      "sourceUrl": "https://windathletics.sportngin.com/",
+      "sourceLabel": "Official Texas Wind athletics program",
+      "verifiedAt": "2026-12-17"
+    },
+    "thorndale": {
+      "slug": "thorndale",
+      "mascot": "Bulldogs",
+      "sourceUrl": "https://www.thorndale.txed.net/116623?articleID=74011",
+      "sourceLabel": "Official school or district mascot evidence",
+      "verifiedAt": "2026-12-17"
+    },
+    "thrall": {
+      "slug": "thrall",
+      "mascot": "Tigers",
+      "sourceUrl": "https://www.thrallisd.org/page/athletic-tickets/",
+      "sourceLabel": "Official school or district mascot evidence",
+      "verifiedAt": "2026-12-17"
+    },
+    "three-rivers": {
+      "slug": "three-rivers",
+      "mascot": "Bulldogs",
+      "sourceUrl": "https://www.vancoevents.com/us/eventlist/trisd",
+      "sourceLabel": "Official school or district mascot evidence",
+      "verifiedAt": "2026-12-17"
+    },
+    "three-way-school": {
+      "slug": "three-way-school",
+      "mascot": "Braves",
+      "sourceUrl": "https://www.twisd.us/index.php?articleID=85713739&pageID=smartSiteFeed&psqFeed=true",
+      "sourceLabel": "Official school or district mascot evidence",
+      "verifiedAt": "2026-12-17"
+    },
+    "throckmorton": {
+      "slug": "throckmorton",
+      "mascot": "Greyhounds",
+      "sourceUrl": "https://www.throck.org/",
+      "sourceLabel": "Official school or district mascot evidence",
+      "verifiedAt": "2026-12-17"
+    },
+    "timpson": {
+      "slug": "timpson",
+      "mascot": "Bears",
+      "sourceUrl": "https://www.timpsonisd.com/",
+      "sourceLabel": "Official school or district mascot evidence",
+      "verifiedAt": "2026-12-17"
+    },
+    "tioga": {
+      "slug": "tioga",
+      "mascot": "Bulldogs",
+      "sourceUrl": "https://www.tiogaisd.net/vnews/display.v/SEC/Schools/Departments%7CAthletics%3E%3EFootball",
+      "sourceLabel": "Official school or district mascot evidence",
+      "verifiedAt": "2026-12-17"
+    },
+    "tmi-episcopal": {
+      "slug": "tmi-episcopal",
+      "mascot": "Panthers",
+      "sourceUrl": "https://www.tmi-sa.org/athletics",
+      "sourceLabel": "Official school or district mascot evidence",
+      "verifiedAt": "2026-12-17"
+    },
+    "tolar": {
+      "slug": "tolar",
+      "mascot": "Rattlers",
+      "sourceUrl": "https://www.uiltexas.org/football/state-team-mp-archive/tolar-2023-2024-football",
+      "sourceLabel": "Official school or district mascot evidence",
+      "verifiedAt": "2026-12-17"
+    },
+    "tom-bean": {
+      "slug": "tom-bean",
+      "mascot": "Tomcats",
+      "sourceUrl": "https://tbhs.tbisd.org/",
+      "sourceLabel": "Official school or district mascot evidence",
+      "verifiedAt": "2026-12-17"
+    },
+    "tomball": {
+      "slug": "tomball",
+      "mascot": "Cougars",
+      "sourceUrl": "https://ths.tomballisd.net/our-school",
+      "sourceLabel": "Official school or district mascot evidence",
+      "verifiedAt": "2026-12-17"
+    },
+    "tomball-memorial": {
+      "slug": "tomball-memorial",
+      "mascot": "Wildcats",
+      "sourceUrl": "https://tmhs.tomballisd.net/",
+      "sourceLabel": "Official school or district mascot evidence",
+      "verifiedAt": "2026-12-17"
+    },
+    "trent": {
+      "slug": "trent",
+      "mascot": "Gorillas",
+      "sourceUrl": "https://www.trentisd.org/live-feed/",
+      "sourceLabel": "Official school or district mascot evidence",
+      "verifiedAt": "2026-12-17"
+    },
+    "trenton": {
+      "slug": "trenton",
+      "mascot": "Tigers",
+      "sourceUrl": "https://www.trentonisd.org/page/athletics",
+      "sourceLabel": "Official school or district mascot evidence",
+      "verifiedAt": "2026-12-17"
+    },
+    "trinidad": {
+      "slug": "trinidad",
+      "mascot": "Trojans",
+      "sourceUrl": "https://www.trinidadisd.com/",
+      "sourceLabel": "Official school or district mascot evidence",
+      "verifiedAt": "2026-12-17"
+    },
+    "trinity": {
+      "slug": "trinity",
+      "mascot": "Tigers",
+      "sourceUrl": "https://www.trinityisd.net/about",
+      "sourceLabel": "Official school or district mascot evidence",
+      "verifiedAt": "2026-12-17"
+    },
+    "trinity-leadership-cedar-hill": {
+      "slug": "trinity-leadership-cedar-hill",
+      "mascot": "Tigers",
+      "sourceUrl": "https://www.trinityleadership.net/cedar-hill/transportation",
+      "sourceLabel": "Official Trinity Leadership Cedar Hill campus",
+      "verifiedAt": "2026-12-17"
+    },
+    "troup": {
+      "slug": "troup",
+      "mascot": "Tigers",
+      "sourceUrl": "https://high.troupisd.org/apps/news/article/2096895",
+      "sourceLabel": "Official school or district mascot evidence",
+      "verifiedAt": "2026-12-17"
+    },
+    "troy": {
+      "slug": "troy",
+      "mascot": "Trojans",
+      "sourceUrl": "https://ths.troyisd.org/37175_2",
+      "sourceLabel": "Official school or district mascot evidence",
+      "verifiedAt": "2026-12-17"
+    },
+    "tulia": {
+      "slug": "tulia",
+      "mascot": "Hornets",
+      "sourceUrl": "https://www.tuliaisd.net/page/athletics/",
+      "sourceLabel": "Official school or district mascot evidence",
+      "verifiedAt": "2026-12-17"
+    }
+  },
+  "eligible": [
+    "texarkana-liberty-eylau",
+    "texarkana-pleasant-grove",
+    "texas-city",
+    "thorndale",
+    "thrall",
+    "three-rivers",
+    "three-way-school",
+    "tioga",
+    "tmi-episcopal",
+    "tolar",
+    "tom-bean",
+    "tomball",
+    "tomball-memorial",
+    "trenton",
+    "trinity",
+    "trinity-leadership-cedar-hill",
+    "troup",
+    "troy"
+  ],
+  "staged": [
+    "texarkana-texas",
+    "texas-wind-waco",
+    "throckmorton",
+    "timpson",
+    "trent",
+    "trinidad",
+    "tulia"
+  ],
+  "sourceBlobs": {
+    ".github/workflows/check-football-authority-official-sources.yml": "f5dd70f1d7747ddc46e1a0ab6bca88e5b84804e1",
+    ".github/workflows/deploy-production.yml": "e167ea117c3edc4bb943f19a4f084ffab0bdb536",
+    ".github/workflows/verify-football-b049-draft-preview.yml": "bf15c77cb485564cd1b42822fd170023d50a13b8",
+    ".github/workflows/verify-football-b049-production.yml": "0cecb2648dc19b88711c7b58e45c2863f2d100b5",
+    "docs/football-authority/REGISTRY.json": "b7664831db2db08e8ff68a90c198e7329914cfcc",
+    "docs/football-authority/official-source-watch.json": "b4ef7a7cb717dfba122681731272cfce2d092c13",
+    "docs/football-authority/preparation/BATCH049-FIFTH-FIVE-IDENTITY-EVIDENCE.json": "4b8f7309e53d4645ac933d072051482a5a38112a",
+    "docs/football-authority/preparation/BATCH049-FIRST-FIVE-IDENTITY-EVIDENCE.json": "c7931c246fc298cffafb80c528eaec62f0aa1b9c",
+    "docs/football-authority/preparation/BATCH049-FOURTH-FIVE-IDENTITY-EVIDENCE.json": "cb470894a9ce2c9a4024bb870b5c115c1b4e82a4",
+    "docs/football-authority/preparation/BATCH049-INTEGRATION.md": "49d2d5556de4ab15d3041f626528b3ebe39816e8",
+    "docs/football-authority/preparation/BATCH049-SECOND-FIVE-IDENTITY-EVIDENCE.json": "170c3412ce1da1c02a5bcefc8aafb78f3e72d2b2",
+    "docs/football-authority/preparation/BATCH049-THIRD-FIVE-IDENTITY-EVIDENCE.json": "9c22b576d2dc32e3b7832f5111c958011d6c8a23",
+    "scripts/ci/football-b035-allen-score-control.mjs": "c9cfc3188e5632593a0a56eed01eb8f59cad9978",
+    "scripts/ci/football-b041-intake.test.mjs": "92ef521b2c84df63fd3b119270f74066a0194a8b",
+    "scripts/ci/football-b047-formal-intake.test.mjs": "8cedf9c33d4efc01194f0558256911e0b1d9052a",
+    "scripts/ci/football-b048-graduation.test.mjs": "bd4140c95805558b8018659fa84b6611b041658f",
+    "scripts/ci/football-b048-intake.mjs": "db63af0417cfab08234dfbc5f01a4994d98feb9a",
+    "scripts/ci/football-b048-parallel-route.test.mjs": "1dfee49eda5ca487103299147659d4cae916c5c3",
+    "scripts/ci/football-b049-authority-depth.test.mjs": "ecd8440988b387cc49391df1193505d6aa4f1c00",
+    "scripts/ci/football-b049-fifth-five-identity.test.mjs": "025b03125c07013dc6a53a1679bfa0e5515ece09",
+    "scripts/ci/football-b049-first-five-identity.test.mjs": "c09d04d0f95c5cffe1aaa422748d2944db65be30",
+    "scripts/ci/football-b049-formal-intake.test.mjs": "ed9c1276001bd4787c8fbd400bb8be13c570f156",
+    "scripts/ci/football-b049-fourth-five-identity.test.mjs": "9af0b53cd463f7a345a28ef19da0196bacef7927",
+    "scripts/ci/football-b049-intake.mjs": "4a21d584d87e02fa9b0536835e781f038bc594ac",
+    "scripts/ci/football-b049-isolated-runtime.test.mjs": "400de888519ba8ac1d3d147d0bb24e1ad545e0f9",
+    "scripts/ci/football-b049-second-five-identity.test.mjs": "76c32de1852b15c75be837f6cb14c4c07a7a7f4d",
+    "scripts/ci/football-b049-third-five-identity.test.mjs": "723989777acbcec6bdec276439443a5cb3637c64",
+    "scripts/ci/football-b049-title-control.mjs": "dd0840889e6bc45d6a4ad28955399f05e2ea9e28",
+    "scripts/ci/verify-football-b011-fifth-five-source.test.mjs": "2d7a25de359277371320c2307f176a9f9388f83f",
+    "scripts/ci/verify-football-b049-draft-browser.mjs": "0f6238280267ff6dccb2144c36037b5e2925558c",
+    "scripts/ci/verify-football-b049-production.mjs": "ef92a133e7d595a9cf71b194a9dd0d00537ff002",
+    "scripts/data/check-football-authority-official-sources.mjs": "2ae2bd1ac42a5e6ecc3960dd9805cce93016bf80",
+    "scripts/data/validate-high-school-football-platform.mjs": "c67fb11095751631faaa11c47fbea67b3b361586",
+    "src/data/high-school-football/batch049-authority-fifth-five.ts": "3a697756f2b042c94425a1b47ac520aff14f09c3",
+    "src/data/high-school-football/batch049-authority-first-five.ts": "16ae45f9acb306d5f90ef427f231595682c6efad",
+    "src/data/high-school-football/batch049-authority-fourth-five.ts": "daea20aa20eb1098c3d47ba8e456810de0c30b23",
+    "src/data/high-school-football/batch049-authority-second-five.ts": "020675bd2888895ee6eac7bee6ff8c30d60498be",
+    "src/data/high-school-football/batch049-authority-third-five.ts": "92ea11b3192b932588ad46246c94cb36078dae1c",
+    "src/data/high-school-football/batch049-campus-identity-candidates.ts": "9e97ddb8b5e05cb02ba57bda65ab369fcb916453",
+    "src/data/high-school-football/batch049-county-edges.ts": "da1aeffbad8943c8555b204f190533f945303e3d",
+    "src/data/high-school-football/batch049-prepared-evidence.ts": "16ec6a63fda8ea7f6fb7d028fd709a16637bca97",
+    "src/data/high-school-football/batch049-program-scope.ts": "aeedaced0da2c136e06c2a9f62fa1357672070e3",
+    "src/data/high-school-football/football-manually-verified-finals-2026.snapshot.json": "0afceb186bf2106f4cbf0977c159697c70021732",
+    "src/data/high-school-football/football-program-profile.server.ts": "aa4afe3af4ef9af09fb4f4f9e8006a2d53ee1110",
+    "src/data/high-school-football/google-index-eligibility.generated.json": "32f88377aecb637eda76323869aab5f061bce5e0",
+    "src/data/high-school-football/program-editorial-b049.ts": "5df31720c2f226edf0d3f3f1d2c1b8168fdacf4e",
+    "src/data/high-school-football/school-identities.ts": "1bdd9029d47ea5832f25b5c6a41bf50e62ab2ddb",
+    "src/routes/$kind.$slug.lazy.tsx": "f9559636aa20e6c2437642e1ff393d6135ad1a7d",
+    "src/routes/texas-high-school-football-teams_.$slug.lazy.tsx": "bdb1289ae92894a0fbd3000bc524aa50f82df825"
+  }
+}
