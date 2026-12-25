@@ -254,6 +254,7 @@ const prebuildChecks = [
   ['CI/GOVERNANCE', 'Validate direct-main writer inventory', 'node', ['scripts/ci/validate-direct-main-writer-inventory.mjs']],
   ['CI/GOVERNANCE', 'Validate consolidated county certifiers', 'node', ['scripts/ci/validate-county-certifier-consolidation.mjs']],
   ['CI/GOVERNANCE', 'Validate automation main-write policy', 'node', ['scripts/ci/validate-automation-main-write-policy.mjs']],
+  ['CI/GOVERNANCE', 'Protect ready exact football intake reservations in both automated finishers', 'node', ['--test', 'scripts/ci/editorial-football-release-fence.test.mjs']],
   ['CI/GOVERNANCE', 'Validate retired one-time certifications', 'node', ['scripts/ci/validate-retired-one-time-certifications.mjs']],
   ['CI/DEPLOYMENT', 'Validate provenance-scoped Discover build cache', 'node', ['scripts/data/validate-discover-build-cache.mjs']],
   ['CI/DEPLOYMENT', 'Validate production rollback safety', 'node', ['scripts/data/validate-production-deployment-safety.mjs']],
