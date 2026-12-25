@@ -1167,7 +1167,7 @@ function StandardFootballPage() {
             </div>
           </>}
           <div className="mt-5 flex flex-wrap gap-x-6 gap-y-3 text-sm font-semibold">
-            {countyPath && <a href={countyPath} className="text-primary">Open {(batch044PrivateBexar || (!program && slug === 'tmi-episcopal' && researchedCountyLink === 'bexar')) ? 'Bexar County' : schoolName === 'Katy' ? 'Fort Bend County' : schoolName === 'Abbott' ? 'Hill County' : slug === 'texas-wind-waco' ? 'McLennan County (home football venue)' : program?.countyName} guide →</a>}
+            {countyPath && <a href={countyPath} className="text-primary">Open {batch044PrivateBexar ? 'Bexar County' : (!program && slug === 'tmi-episcopal' && researchedCountyLink === 'bexar') ? 'Bexar County' : schoolName === 'Katy' ? 'Fort Bend County' : schoolName === 'Abbott' ? 'Hill County' : slug === 'texas-wind-waco' ? 'McLennan County (home football venue)' : program?.countyName} guide →</a>}
             {cityGuide && <a href={'/city/' + cityGuide.slug} className="text-primary">Explore {cityGuide.name} city guide →</a>}
             {program && <a href="/find-my-school-district" className="text-primary">Verify a school district by address →</a>}
             {program?.sourceUrl && <a href={program.sourceUrl} target="_blank" rel="noreferrer noopener" className="text-primary">Official UIL alignment ↗</a>}
