@@ -226,7 +226,7 @@ const CANYON_LAKE: FootballProgramEditorial = {
     },
     {
       "question": "What happened in Canyon Lake's regional semifinal?",
-      "answer": "Davenport defeated Canyon Lake 58–21 at Warrior Coliseum on November 27, ending the Hawks’ season at 9–3. The November 20 La Grange host notice is archived, not a current ticket offer."
+      "answer": "Comal Davenport defeated Canyon Lake 58–21 at Warrior Coliseum on November 27, ending the Hawks’ season at 9–3. The November 20 La Grange host notice is archived, not a current ticket offer."
     },
     {
       "question": "What happened in Canyon Lake's first playoff game?",
