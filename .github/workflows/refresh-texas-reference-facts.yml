@@ -4,6 +4,13 @@ on:
   schedule:
     - cron: '19 13 10 * *'
   workflow_dispatch:
+  pull_request:
+    paths:
+      - '.github/workflows/refresh-texas-reference-facts.yml'
+      - 'scripts/data/property-location-handoffs*.mjs'
+      - 'src/routes/property.tsx'
+      - 'scripts/data/validate-texas-homebuyer-journey.mjs'
+      - 'scripts/editorial/sitewide-rewrite-target.mjs'
   push:
     branches: [main]
     paths:
@@ -22,6 +29,7 @@ concurrency:
 
 jobs:
   refresh:
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     timeout-minutes: 18
     steps:
@@ -78,3 +86,65 @@ jobs:
             --title "Refresh verified Texas homestead and TxDOT reference facts" \
             --body "Scheduled official Texas Comptroller mandatory school-homestead and TxDOT traffic-program reference facts refresh. Government-source wording, identity, threshold bounds and both sources are validated; no effective tax year is invented and historic figures are preserved. The owner-side GitHub finisher validates the exact PR head against current main and protected CI before merging; no user approval is needed."
           echo "Refresh PR opened; protected GitHub finisher handles merging." >> "$GITHUB_STEP_SUMMARY"
+
+
+  property-location-contract:
+    permissions:
+      contents: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: node --test scripts/data/property-location-handoffs.test.mjs
+      - run: node scripts/data/validate-texas-homebuyer-journey.mjs
+
+  property-location-action-queue:
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+    needs: property-location-contract
+    permissions:
+      contents: read
+      issues: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Verify bounded official property handoffs
+        run: node scripts/data/property-location-handoffs.mjs "$RUNNER_TEMP/property-location-handoffs.json"
+      - name: Preserve precise unresolved property correction work
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const {readFileSync}=require('node:fs');
+            const {pathToFileURL}=require('node:url');
+            const {resolve}=require('node:path');
+            const {QUEUE_TITLE,queueLines,mergeQueue}=await import(pathToFileURL(resolve('scripts/data/property-location-handoffs.mjs')).href);
+            const report=JSON.parse(readFileSync(process.env.RUNNER_TEMP+'/property-location-handoffs.json','utf8'));
+            if(report.version!==1)throw Error('Unknown location report version');
+            const lines=queueLines(report.observations);
+            if(!lines.length){core.info('No new source exceptions. Existing unresolved work remains open; no restamp.');return}
+            const {owner,repo}=context.repo;
+            const items=await github.paginate(github.rest.issues.listForRepo,{owner,repo,state:'all',per_page:100});
+            const matches=items.filter(i=>!i.pull_request&&i.title===QUEUE_TITLE);
+            if(matches.length>1)throw Error('Duplicate location queue; reconcile first');
+            const issue=matches[0],run=context.serverUrl+'/'+owner+'/'+repo+'/actions/runs/'+context.runId;
+            const body=mergeQueue(issue?.body,lines,run);
+            if(!issue){
+              await github.rest.issues.create({owner,repo,title:QUEUE_TITLE,body});
+            }else{
+              if(issue.user?.login!=='github-actions[bot]')throw Error('Unexpected location queue owner');
+              if(body||issue.state==='closed'){
+                const reopened=issue.state==='closed'&&!body;
+                await github.rest.issues.update({owner,repo,issue_number:issue.number,state:'open',body:body??issue.body});
+                if(reopened)await github.rest.issues.createComment({owner,repo,issue_number:issue.number,body:'Previously resolved exception recurred in '+run+'. Reverify and correct via the protected lane.'});
+              }
+            }
+            core.summary.addHeading('Property location handoff correction queue').addRaw(lines.join('\n'));
+            await core.summary.write();
