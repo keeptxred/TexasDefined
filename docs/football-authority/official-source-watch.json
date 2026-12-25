@@ -165,6 +165,7 @@
       "orhs.conroeisd.net",
       "oths.katyisd.org",
       "paintcreek.esc14.net",
+      "pawneeisd.net",
       "pesh.pisd.edu",
       "phs.comalisd.org",
       "phs.katyisd.org",
@@ -220,6 +221,7 @@
       "tchs.kellerisd.net",
       "tchs.lisd.net",
       "tchs.tcisd.org",
+      "texas.ptaa.org",
       "texascharter.org",
       "ths.fortbendisd.gov",
       "ths.katyisd.org",
@@ -513,6 +515,7 @@
       "www.navarroisd.us",
       "www.northsideisd.us",
       "www.paintcreek.esc14.net",
+      "www.pathwayhc.org",
       "www.pcreek.net",
       "www.pearceathletics.org",
       "www.pettusisd.org",
@@ -5956,6 +5959,27 @@
       "slug": "zephyr",
       "url": "https://zephyrisd.net/schedules/",
       "reviewAfter": "2027-03-24",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "mesquite-ptaa",
+      "url": "https://texas.ptaa.org/mesquite/",
+      "reviewAfter": "2027-01-25",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "pawnee",
+      "url": "https://pawneeisd.net/athletics",
+      "reviewAfter": "2027-01-25",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "pathway-academy",
+      "url": "https://www.pathwayhc.org/athletics",
+      "reviewAfter": "2027-01-25",
       "contentFingerprint": null,
       "lastObservedAt": null
     }
