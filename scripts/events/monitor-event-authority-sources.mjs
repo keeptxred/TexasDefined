@@ -23,6 +23,7 @@ export const OFFICIAL_EVENT_SOURCE_FALLBACKS = Object.freeze({
   '/event/gaylord-texan-ice': ['https://tickets.gaylordtexan.com/eventperformances.asp?evt=243'],
   '/event/houston-ballet-nutcracker-market': ['https://www.reliantpark.com/event/nutcracker-market/'],
   '/event/texas-jazz-festival': ['https://www.visitcorpuschristi.com/texas-jazz-festival/'],
+  '/event/sandhills-stock-show-rodeo': ['https://ectorcountycoliseum.com/event/sandhills-stock-show-rodeo-2027/'],
 });
 const dayMs = 86400000;
 const dayNumber = date => Math.floor(Date.parse(date.slice(0, 10) + 'T00:00:00Z') / dayMs);

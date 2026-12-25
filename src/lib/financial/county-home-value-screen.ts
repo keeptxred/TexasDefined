@@ -38,3 +38,26 @@ export function hypotheticalGrossYield(purchasePrice:number,monthlyRent:number):
  const result=1200*monthlyRent/purchasePrice;
  return Number.isFinite(result)?result:null;
 }
+
+/** Counts for [minimum, maximum), using only complete or intersecting published
+ * bands. Partial bands are never interpolated; MOEs apply to sums, not bounds. */
+export function summarizeValueRange(row:CountyValueRow,minimum:number,maximum:number){
+ if(!Number.isSafeInteger(minimum)||minimum<0||!Number.isSafeInteger(maximum)||maximum<=minimum||maximum>1_000_000_000)return null;
+ if(minimum===0)return summarizeValueThreshold(row,maximum);
+ const full:number[]=[],possible:number[]=[];
+ for(let i=0;i<VALUE_BAND_UPPERS.length;i++){
+  const lo=i===0?0:VALUE_BAND_UPPERS[i-1]!;
+  const hi=VALUE_BAND_UPPERS[i]??Infinity;
+  if(lo>=minimum&&hi<=maximum)full.push(i+1);
+  if(lo<maximum&&hi>minimum)possible.push(i+1);
+ }
+ const sum=(indices:number[]):Count=>{
+  const counts=indices.map(i=>row[2][i]),margins=indices.map(i=>row[3][i]);
+  const count=counts.every(validCount)?counts.reduce<number>((a,b)=>a+(b??0),0):null;
+  const moe=margins.every(validCount)?Math.ceil(Math.sqrt(margins.reduce<number>((a,b)=>a+(b??0)**2,0))):null;
+  const total=row[2][0];
+  return {count,moe,share:count!==null&&total!==null&&total>0?100*count/total:null};
+ };
+ const lower=sum(full),exact=full.length===possible.length,upper=exact?lower:sum(possible);
+ return {threshold:maximum,exact,lower,upper,total:row[2][0],totalMoe:row[3][0],medianGrossRent:row[4],medianHomeValue:row[5]};
+}

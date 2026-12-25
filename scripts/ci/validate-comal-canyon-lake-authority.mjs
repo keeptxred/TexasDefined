@@ -89,7 +89,9 @@ if(hasAreaFinal){
   assert.match(team.season.sourceLabel,/Port Lavaca Calhoun/);
   assert.match(team.intro,/independently corroborated final/);
   assert.match(team.faq[2].answer,/Comal Davenport/);
-  assert.match(team.faq[2].answer,/verify date, kickoff, venue and tickets/);
+  // The underlying authored November 21 snapshot remains intact; the separately reviewed final is now explicitly in the overlay.
+  assert.match(team.faq[2].answer,/58–21.*November 27.*9–3/);
+  assert.match(team.intro,/2026.*9–3.*21–58.*November 27/);
 }else{
   assert.equal(team.season.verifiedAt,'2026-11-19');
   assert.match(team.season.sourceLabel,/schedule updated Nov\. 19, 2026 at 15:58 UTC/);
@@ -164,6 +166,14 @@ assert.equal(f.length,1,'Exactly one Comal Canyon Lake official-source monitor, 
 assert.equal(f[0].reviewAfter,'2026-11-28', 'Post-playoff review must be scheduled immediately');
 assert.ok(ui.includes("nextListedFixture?.date === '2026-11-27' && nextListedFixture.opponent === 'Comal Davenport' ? 'Warrior Coliseum, San Antonio'"),'Use the venue associated with the dated semifinal, not the prior round');
 assert.ok(!ui.includes("{slug === 'comal-canyon-lake' ? ' · Leopard Stadium, La Grange' : ''}"),'Never reuse the November 20 venue for later games');
-assert.match(team.milestones.find(m=>m.title==='Regional semifinal: Davenport rematch').sourceUrl,/houstonchronicle\.com/);
-assert.match(team.faq[2].answer,/November 27, 2026 at 3 p\.m\. Central at Warrior Coliseum/);
+const regionalReview=JSON.parse(read('src/data/high-school-football/football-manually-verified-finals-2026.snapshot.json')).verifiedFinals.filter(r=>r.slug===team.slug&&r.date===regional.date);
+assert.equal(regionalReview.length,1,'Exactly one independently reviewed regional final');
+const final=regionalReview[0];
+assert.deepEqual([final.opponent,final.pointsFor,final.pointsAgainst,final.verifiedAt,final.verificationMethod],['Comal Davenport',21,58,'2026-12-24','manual-editorial-review']);
+assert.equal(final.primarySourceUrl,'https://www.expressnews.com/sports/high-school/article/football-playoffs-davenport-canyon-lake-score-22552744.php');
+assert.equal(final.secondarySourceUrl,'https://www.maxpreps.com/tournament/T9IzeuJN60OqN3mH1cM0qw/JKMjB4e-2kmUYUBjwilOkA/football-26/2026-uil-texas-football-state-championships-2026-football-conference-4a-d1.htm');
+assert.equal(team.milestones.find(m=>m.title==='Regional semifinal: Davenport rematch').sourceUrl,final.primarySourceUrl);
+assert.match(team.faq[2].answer,/58–21.*Warrior Coliseum.*November 27.*9–3/);
+assert.deepEqual([actualFor+final.pointsFor,actualAgainst+final.pointsAgainst,wins.length,losses.length+1],[567,391,9,3],'Verified postseason final extends original eleven-game historical totals');
+assert.ok(!/regional semifinal.{0,100}(?:scheduled|listed for)|next playoff game/i.test(team.intro+' '+team.faq[2].answer),'No outdated trip-planning claim');
 console.log('PASS: Canyon Lake Hawks authority contract, records, score math, coach, colors, original graphic, SEO and source watch');

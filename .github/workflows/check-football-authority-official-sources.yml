@@ -3,6 +3,8 @@ name: Check football official sources and season dates
 on:
   workflow_dispatch:
   schedule:
+    # Monday: add bounded missed-run slack once the inventory exceeds the three-day capacity; log-only evidence on public runners.
+    - cron: '43 11 * * 1'
     # Tuesday: verify school/UIL source changes year-round.
     - cron: '43 12 * * 2'
     # Thursday: reserve missed-run slack for the expanded B047 source inventory.
@@ -64,8 +66,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
-      - name: Require existing public log retention before extra Thursday probe
-        if: github.event_name == 'schedule' && github.event.schedule == '53 12 * * 4'
+      - name: Require existing public log retention before extra Monday or Thursday probe
+        if: github.event_name == 'schedule' && (github.event.schedule == '53 12 * * 4' || github.event.schedule == '43 11 * * 1')
         shell: bash
         run: |
           set -euo pipefail
@@ -87,15 +89,15 @@ jobs:
             fi
           fi
           node scripts/data/check-football-authority-official-sources.mjs --probe
-      - name: Preserve exact Thursday public report in retained workflow log without extra artifact storage
-        if: always() && github.event_name == 'schedule' && github.event.schedule == '53 12 * * 4'
+      - name: Preserve exact Monday or Thursday public report in retained workflow log without extra artifact storage
+        if: always() && github.event_name == 'schedule' && (github.event.schedule == '53 12 * * 4' || github.event.schedule == '43 11 * * 1')
         shell: bash
         run: |
           set -euo pipefail
           [[ "${GITHUB_RETENTION_DAYS:-}" =~ ^[0-9]+$ ]] && (( GITHUB_RETENTION_DAYS >= 30 ))
           node scripts/data/football-source-report-log.mjs encode artifacts/football-source-watch/report.json
       - name: Preserve official-source change evidence
-        if: always() && github.event_name != 'pull_request' && !(github.event_name == 'schedule' && github.event.schedule == '53 12 * * 4')
+        if: always() && github.event_name != 'pull_request' && !(github.event_name == 'schedule' && (github.event.schedule == '53 12 * * 4' || github.event.schedule == '43 11 * * 1'))
         uses: actions/upload-artifact@v4
         with:
           name: football-official-source-review-${{ github.run_id }}

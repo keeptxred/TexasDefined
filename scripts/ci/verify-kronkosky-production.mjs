@@ -8,6 +8,8 @@ import path from "node:path";
  */
 const slug = "albert-bessie-kronkosky-state-natural-area";
 const route = "/destination/" + slug;
+const expectedLastmod = fs.readFileSync("src/data/kronkosky-state-natural-area-authority.ts", "utf8").match(/const CHECKED = "(\d{4}-\d{2}-\d{2})"/)?.[1];
+if (!expectedLastmod) throw new Error("Missing reviewed Kronkosky source date");
 const origins = [
   "https://texasdefined.com",
   "https://texasdefined-site.freddy-coppola.workers.dev",
@@ -64,6 +66,7 @@ function validatePage(html, label) {
   check(html.includes("December 15"), label + ": overnight opening");
   check(html.includes("26 miles of trails"), label + ": documented trail mileage");
   check(html.includes("7754 State Highway 46"), label + ": official entrance");
+  check(html.includes("Current trail restriction") && html.includes("Madrone Trail") && html.includes("Pipe Creek Loop"), label + ": current trail closure");
   check(html.includes("Red Bluff"), label + ": researched camping");
   check(html.includes("Extreme Motus"), label + ": accessibility evidence");
   check(html.includes("ABK_SNA_Entrance_2026.jpg"), label + ": exact-site Commons photograph");
@@ -100,7 +103,8 @@ for (const origin of origins) {
     try {
       const sitemap = await request(origin, "/sitemap-explore.xml", bust);
       check(sitemap.includes("<loc>https://texasdefined.com" + route + "</loc>"), label + ": canonical URL missing");
-      check(sitemap.includes("2026-11-18") || sitemap.includes("2026-11-19"), label + ": source-dated lastmod missing");
+      const entry = [...sitemap.matchAll(/<url>([\s\S]*?)<\/url>/g)].map(m => m[1]).filter(row => row.includes("<loc>https://texasdefined.com" + route + "</loc>"));
+      check(entry.length === 1 && entry[0].includes("<lastmod>" + expectedLastmod), label + ": exact canonical source-dated lastmod missing");
     } catch (error) {
       report.failures.push(label + ": " + String(error));
     }

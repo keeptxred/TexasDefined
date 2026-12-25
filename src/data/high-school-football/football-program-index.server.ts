@@ -1,4 +1,5 @@
 import { isB039PathwayRemovedSlug } from './b039-held-football-status';
+import { isB050NotCurrentUil } from './batch050-program-status';
 import { MESQUITE_PTAA_FOOTBALL_SLUG } from './mesquite-ptaa-football-status';
 import { footballClassificationRank, footballProgramProfilePath, footballProgramSlug } from './program-slugs';
 import { UIL_FOOTBALL_EXACT_ENROLLMENTS_2026_28 } from './uil-football-enrollments-2026.generated';
@@ -79,5 +80,5 @@ function assertFootballProgramIndexInvariant() {
 assertFootballProgramIndexInvariant();
 
 export function getAllUilFootballProgramIndexEntries(): FootballProgramIndexEntry[] {
-  return ALL_UIL_FOOTBALL_PROGRAMS.filter((program) => program.slug !== MESQUITE_PTAA_FOOTBALL_SLUG && !isB039PathwayRemovedSlug(program.slug));
+  return ALL_UIL_FOOTBALL_PROGRAMS.filter((program) => program.slug !== MESQUITE_PTAA_FOOTBALL_SLUG && !isB039PathwayRemovedSlug(program.slug) && !isB050NotCurrentUil(program.slug));
 }

@@ -96,7 +96,7 @@ jobs:
           [[ -n "$changed" ]] || { echo '::error::Empty generated snapshot'; exit 1; }
           while IFS= read -r file; do
             case "$file" in
-              src/data/property/county-property-enrichment.generated.ts|src/data/property/county-property-supplement.server.ts) ;;
+              src/data/property/county-property-enrichment.generated.ts|src/data/property/county-property-supplement.server.ts|src/data/property/county-appraisal-directory.generated.json) ;;
               *) echo "::error::Unapproved county refresh file $file"; exit 1 ;;
             esac
           done <<< "$changed"
@@ -125,31 +125,24 @@ jobs:
           import assert from 'node:assert/strict';
           import {execFileSync} from 'node:child_process';
           import {readFileSync} from 'node:fs';
-          import {parseExistingCountySnapshot} from './scripts/data/county-property-snapshot-codec.mjs';
+          import {parseExistingCountySnapshot,validateVerifiedCountyInventory} from './scripts/data/county-property-snapshot-codec.mjs';
+          import {canonicalCountySlugs,validateCountyMap,MAP_PATH} from './scripts/data/county-appraisal-directory.mjs';
+          const slugs=canonicalCountySlugs(readFileSync('src/data/texas-places.ts','utf8'));
+          const officialMap=validateCountyMap(JSON.parse(readFileSync(MAP_PATH,'utf8')),slugs);
           const paths=[
             ['src/data/property/county-property-enrichment.generated.ts','COUNTY_PROPERTY_ENRICHMENT'],
             ['src/data/property/county-property-supplement.server.ts','COUNTY_PROPERTY_SUPPLEMENT'],
           ];
-          const readSnapshot=(read)=>Object.assign({},...paths.map(([p,name])=>
-            parseExistingCountySnapshot(read(p),name)));
-          const previous=readSnapshot(p=>execFileSync('git',['show','origin/main:'+p],{encoding:'utf8'}));
-          const next=readSnapshot(p=>readFileSync(p,'utf8'));
+          const readSnapshot=(read)=>paths.map(([p,name])=>parseExistingCountySnapshot(read(p),name));
+          const priorParts=readSnapshot(p=>execFileSync('git',['show','origin/main:'+p],{encoding:'utf8'}));
+          const nextParts=readSnapshot(p=>readFileSync(p,'utf8'));
+          const priorMap=validateCountyMap(JSON.parse(execFileSync('git',['show','origin/main:'+MAP_PATH],{encoding:'utf8'})),slugs);
+          const previous=validateVerifiedCountyInventory(...priorParts,priorMap);
+          const next=validateVerifiedCountyInventory(...nextParts,officialMap,Object.keys(priorParts[0]),Object.keys(priorParts[1]));
           assert.ok(Object.keys(previous).length>=100,'Previous verified county inventory unexpectedly small');
           assert.ok(Object.keys(next).length>=Object.keys(previous).length &&
             Object.keys(next).length<=254,'Automated refresh cannot delete source-backed county contacts');
-          // Official Comptroller filenames omit hyphens for five multiword counties.
-          // Keep this a strict county-by-county allowlist; do not loosen domain,
-          // path, county identity, or the verified-source provenance check.
-          const officialDirectorySlugs = new Map([
-            ['deaf-smith','deafsmith'],
-            ['fort-bend','fortbend'],
-            ['jim-hogg','jimhogg'],
-            ['san-augustine','sanaugustine'],
-            ['san-patricio','sanpatricio'],
-          ]);
-          const officialSourceUrl = slug =>
-            'https://comptroller.texas.gov/taxes/property-tax/county-directory/'+
-            (officialDirectorySlugs.get(slug) ?? slug)+'.php';
+          const officialSourceUrl = slug => officialMap[slug];
           const utcToday=new Date().toISOString().slice(0,10);
           let retained=0, updated=0;
           for(const [slug,old] of Object.entries(previous)){
@@ -179,7 +172,12 @@ jobs:
             Object.keys(previous).length+' next='+Object.keys(next).length+
             ' unchanged='+retained+' updated='+updated);
           NODE
-          node --test scripts/data/county-property-snapshot-codec.test.mjs
+          node --test scripts/data/county-property-snapshot-codec.test.mjs scripts/data/county-appraisal-directory.test.mjs
+          if ! git diff --quiet origin/main HEAD -- src/data/property/county-appraisal-directory.generated.json; then
+            node scripts/data/verify-county-appraisal-directory.mjs --live
+          else
+            node scripts/data/verify-county-appraisal-directory.mjs
+          fi
           node scripts/data/validate-county-property-enrichment.mjs
           }
           # Bound all GitHub validation attempts. If main keeps changing shared
@@ -215,7 +213,7 @@ jobs:
               case "$file" in
                 # Source data and source-run authority cannot change beneath a
                 # bot refresh, even with another validation pass.
-                src/data/property/*|scripts/data/county-*|scripts/data/sync-county-property-data.mjs|.github/workflows/finish-county-property-refresh.yml|.github/workflows/sync-county-property-data.yml)
+                src/data/property/*|scripts/data/county-*|scripts/data/verify-county-appraisal-directory.mjs|scripts/data/sync-county-property-data.mjs|.github/workflows/finish-county-property-refresh.yml|.github/workflows/sync-county-property-data.yml)
                   echo "::error::Main changed trusted county source/data after checks: $file"; exit 1
                   ;;
                 # These isolated B009/B010 football helpers are not invoked
@@ -225,7 +223,7 @@ jobs:
                   ;;
                 # Shared CI/lockfiles or county page contracts require a new
                 # exact-head gate on a freshly rebased data-only branch.
-                src/routes/property-tax*|src/components/property/*|src/components/content/*Property*|src/data/local-government-profile.ts|src/data/texas-data-center*|scripts/data/validate-county-property-enrichment.mjs|scripts/ci/*|.github/workflows/validate.yml|.github/workflows/merge-gate.yml|package.json|package-lock.json|pnpm-lock.yaml)
+                src/routes/learn.appraisal-districts.tsx|src/routes/property-tax*|src/components/property/*|src/components/content/*Property*|src/data/local-government-profile.ts|src/data/texas-data-center*|scripts/data/validate-county-property-enrichment.mjs|scripts/ci/*|.github/workflows/validate.yml|.github/workflows/merge-gate.yml|package.json|package-lock.json|pnpm-lock.yaml)
                   needs_revalidation=true
                   ;;
               esac
@@ -258,5 +256,16 @@ jobs:
             -f target_url="$url" >/dev/null
           gh pr merge "$url" --repo "$REPOSITORY" --merge --auto --match-head-commit "$validated_sha"
           echo "Protected county source data merge enabled after attempt $attempt: $url" >> "$GITHUB_STEP_SUMMARY"
+          COUNTY_SOURCE_RUN_ID="$run_id" COUNTY_PR="$number" COUNTY_VALIDATED_SHA="$validated_sha" \
+            node scripts/ci/handoff-county-protected-production.mjs --produce
           break
           done
+
+      - name: Preserve immutable protected county merge handoff
+        if: success() && hashFiles('county-handoff.json') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: county-protected-merge-handoff-${{ github.run_id }}-${{ github.run_attempt }}
+          path: county-handoff.json
+          if-no-files-found: error
+          retention-days: 7

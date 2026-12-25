@@ -1,3 +1,14 @@
+import {batch051PreAssignmentView,certifiedBatch051} from '../ci/football-b051-intake.mjs';
+import {batch052PreAssignmentView,certifiedBatch052} from '../ci/football-b052-intake.mjs';
+import {batch053PreAssignmentView} from '../ci/football-b053-intake.mjs';
+import {certifiedBatch050} from '../ci/football-b050-intake.mjs';
+import {batch050PreAssignmentView,hasBatch050CertifiedProgramScopedIdentity} from '../ci/football-b050-intake.mjs';
+import {getB050ProgramStatus,getB050ProgramProfile} from '../../src/data/high-school-football/batch050-program-status.ts';
+import {certifiedBatch049} from '../ci/football-b049-intake.mjs';
+import {batch049PreAssignmentView} from '../ci/football-b049-intake.mjs';
+import {certifiedBatch048} from '../ci/football-b048-intake.mjs';
+import {batch048PreAssignmentView} from '../ci/football-b048-intake.mjs';
+import {certifiedBatch047} from '../ci/football-b047-intake.mjs';
 import {batch047PreAssignmentView} from '../ci/football-b047-intake.mjs';
 import {certifiedBatch046} from '../ci/football-b046-intake.mjs';
 import {batch046PreAssignmentView} from '../ci/football-b046-intake.mjs';
@@ -285,9 +296,16 @@ const footballTeamSeasonOverlay = read(footballTeamSeasonOverlayPath);
   if (duplicates.length) {
     errors.push('Football identities duplicate canonical school slugs: ' + duplicates.join(', '));
   }
-  if (researchedProgramsMissingVerifiedIdentity.length) {
+  // The normal identity validator still reports every absent mascot record.
+  // Only a separately proven B050 status program may satisfy that result,
+  // using its exact signed primary-source evidence and certificate.
+  const b050SignedStatusSource = read('src/data/high-school-football/batch050-program-status.ts');
+  const unresolvedIdentity = researchedProgramsMissingVerifiedIdentity.filter(slug =>
+    !hasBatch050CertifiedProgramScopedIdentity(footballAuthorityRegistry, slug,
+      getB050ProgramStatus(slug), getB050ProgramProfile(slug), b050SignedStatusSource));
+  if (unresolvedIdentity.length) {
     errors.push(
-      `Researched/deployed football programs missing verified mascot identity records: ${researchedProgramsMissingVerifiedIdentity.join(', ')}`,
+      `Researched/deployed football programs missing verified mascot identity records: ${unresolvedIdentity.join(', ')}`,
     );
   }
   // NCES campus 481206000703 is in Cherokee County, not the default
@@ -2835,7 +2853,13 @@ for (const cohort of ['first','second','third','fourth','fifth']) {
   }
   if(batch009Certification.batch.number===46){const prior=batch046PreAssignmentView(batch009Certification);if(prior===batch009Certification||!certifiedBatch045(prior))errors.push('Batch046 requires exact pending intake projected from immutable Batch045 certification');for(const required of ['scripts/ci/verify-football-b046-production.mjs','.github/workflows/verify-football-b046-production.yml'])if(!fs.existsSync(path.join(root,required)))errors.push('Batch046 requires a signed production verifier: '+required);}
   if(batch009Certification.batch.number===47){const prior=batch047PreAssignmentView(batch009Certification);if(prior===batch009Certification||!certifiedBatch046(prior))errors.push('Batch047 requires exact pending intake projected from immutable Batch046 certification');for(const required of ['scripts/ci/verify-football-b047-production.mjs','.github/workflows/verify-football-b047-production.yml'])if(!fs.existsSync(path.join(root,required)))errors.push('Batch047 requires a signed production verifier: '+required);}
-  if(batch009Certification.batch.number>47)errors.push('Later football intake requires independently audited immutable Batch047 completion before assignment');
+  if(batch009Certification.batch.number===48){const prior=batch048PreAssignmentView(batch009Certification);if(prior===batch009Certification||!certifiedBatch047(prior))errors.push('Batch048 requires exact pending intake projected from immutable Batch047 certification');for(const required of ['scripts/ci/verify-football-b048-production.mjs','.github/workflows/verify-football-b048-production.yml'])if(!fs.existsSync(path.join(root,required)))errors.push('Batch048 requires a signed production verifier: '+required);}
+  if(batch009Certification.batch.number===49){const prior=batch049PreAssignmentView(batch009Certification);if(prior===batch009Certification||!certifiedBatch048(prior))errors.push('Batch049 requires exact pending intake projected from immutable Batch048 certification');for(const required of ['scripts/ci/verify-football-b049-production.mjs','.github/workflows/verify-football-b049-production.yml'])if(!fs.existsSync(path.join(root,required)))errors.push('Batch049 requires a signed production verifier: '+required);}
+  if(batch009Certification.batch.number===50){const prior=batch050PreAssignmentView(batch009Certification);if(prior===batch009Certification||!certifiedBatch049(prior))errors.push('Batch050 requires exact pending intake projected from immutable Batch049 certification');for(const required of ['scripts/ci/verify-football-b050-production.mjs','.github/workflows/verify-football-b050-production.yml'])if(!fs.existsSync(path.join(root,required)))errors.push('Batch050 requires a signed production verifier: '+required);}
+  if(batch009Certification.batch.number===51){const prior=batch051PreAssignmentView(batch009Certification);if(prior===batch009Certification||!certifiedBatch050(prior))errors.push('Batch051 requires exact pending intake projected from immutable Batch050 partial certification');for(const required of ['scripts/ci/verify-football-b051-production.mjs','.github/workflows/verify-football-b051-production.yml'])if(!fs.existsSync(path.join(root,required)))errors.push('Batch051 requires a signed production verifier: '+required);}
+  if(batch009Certification.batch.number===52){const prior=batch052PreAssignmentView(batch009Certification);if(prior===batch009Certification||!certifiedBatch051(prior))errors.push('Batch052 requires exact pending intake projected from immutable Batch051 certification');for(const required of ['scripts/ci/verify-football-b052-production.mjs','.github/workflows/verify-football-b052-production.yml'])if(!fs.existsSync(path.join(root,required)))errors.push('Batch052 requires a signed production verifier: '+required);}
+  if(batch009Certification.batch.number===53){const prior=batch053PreAssignmentView(batch009Certification);if(prior===batch009Certification||!certifiedBatch052(prior))errors.push('Batch053 requires exact final pending intake projected from immutable Batch052 partial certification');for(const required of ['scripts/ci/verify-football-b053-production.mjs','.github/workflows/verify-football-b053-production.yml'])if(!fs.existsSync(path.join(root,required)))errors.push('Batch053 requires a signed production verifier: '+required);}
+  if(batch009Certification.batch.number>53)errors.push('Later football intake requires independently audited immutable Batch053 completion before assignment');
   if(batch009Certification.batch.number===33){
     const r=batch009Certification;
     if(r.batch.state==='VERIFIED_BATCH_033_COMPLETE'?!certifiedBatch033(r):batch033PreAssignmentView(r)===r)errors.push('Batch033 requires an exact source assignment or independently audited immutable completion');

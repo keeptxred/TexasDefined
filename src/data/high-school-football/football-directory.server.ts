@@ -1,4 +1,5 @@
 import { isB039PathwayRemovedSlug, B039_PAWNEE_REVISED_ALIGNMENT } from './b039-held-football-status';
+import { isB050NotCurrentUil } from './batch050-program-status';
 import { MESQUITE_PTAA_FOOTBALL_SLUG } from './mesquite-ptaa-football-status';
 import { footballIsdProfilePath } from './football-isd-slugs';
 import { footballProgramProfilePath } from './program-slugs';
@@ -498,7 +499,7 @@ export async function searchFootballPrograms(options: {
   }
 
   let candidates: readonly UilFootballProgram[] = UIL_FOOTBALL_PROGRAMS_2026.filter(
-    (program) => footballProgramProfilePath(program.schoolName).split('/').at(-1) !== MESQUITE_PTAA_FOOTBALL_SLUG && !isB039PathwayRemovedSlug(footballProgramProfilePath(program.schoolName).split('/').at(-1)),
+    (program) => footballProgramProfilePath(program.schoolName).split('/').at(-1) !== MESQUITE_PTAA_FOOTBALL_SLUG && !isB039PathwayRemovedSlug(footballProgramProfilePath(program.schoolName).split('/').at(-1)) && !isB050NotCurrentUil(footballProgramProfilePath(program.schoolName).split('/').at(-1)),
   );
 
   if (county || district) {

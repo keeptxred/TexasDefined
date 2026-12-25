@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import {clean,readSection,reconcile,yearAt,seasonUrl} from './refresh-hunting-species-seasons.mjs';
+import {clean,readSection,reconcile,yearAt,seasonUrl,fetchOfficialSeasonHtml} from './refresh-hunting-species-seasons.mjs';
 const seed=JSON.parse(fs.readFileSync('src/data/hunting/species-season-calendar.json','utf8'));
 const esc=s=>s.replace(/&/g,'&amp;');
 function mock(year=2026){
@@ -43,4 +43,20 @@ test('zone, missing species, duplicate source headings and bad dates stop update
 });
 test('source parsing decodes HTML entities without treating formatting as rules',()=>{
   assert.equal(clean('<strong>North</strong>&nbsp;&amp; South &ndash; Zone'),'North & South - Zone');
+});
+
+const source=seasonUrl(2026),good=()=>({ok:true,status:200,url:source,headers:new Headers({'content-type':'text/html'}),text:async()=>'<html>'+'x'.repeat(6000)+'</html>'});
+const transport=code=>new TypeError('fetch failed',{cause:Object.assign(new Error(code),{code})});
+test('one recognized transient retry is exact same official URL, bounded',async()=>{
+ const attempts=[],warnings=[],waits=[];const html=await fetchOfficialSeasonHtml(source,{fetchImpl:async(url,options)=>{attempts.push([url,options.headers['user-agent'],Boolean(options.signal)]);if(attempts.length===1)throw transport('ECONNRESET');return good();},wait:async ms=>waits.push(ms),log:m=>warnings.push(m)});
+ assert.equal(html.length,6013);assert.deepEqual(attempts,[[source,'TexasDefined-species-seasons/1.0',true],[source,'TexasDefined-species-seasons/1.0',true]]);
+ assert.deepEqual(waits,[1500]);assert.match(warnings[0],/ECONNRESET.*same-source retry/);
+});
+test('repeated transport error remains a hard source failure after exactly two calls',async()=>{
+ let calls=0;await assert.rejects(fetchOfficialSeasonHtml(source,{fetchImpl:async()=>{calls++;throw transport('UND_ERR_CONNECT_TIMEOUT')},wait:async()=>{},log:()=>{}}),/attempt 2\/2.*UND_ERR_CONNECT_TIMEOUT/);assert.equal(calls,2);
+});
+test('unknown transport, HTTP denial, untrusted redirect, non-HTML and short response never retry',async()=>{
+ for(const [fn,re] of [[async()=>{throw transport('ENOTFOUND')},/ENOTFOUND/],[async()=>({...good(),ok:false,status:403}),/HTTP 403/],[async()=>({...good(),url:'https://example.test/'}),/untrusted/],[async()=>({...good(),headers:new Headers({'content-type':'application/json'})}),/untrusted/],[async()=>({...good(),text:async()=>'<html/>'}),/Short TPWD response/]]){
+  let calls=0;await assert.rejects(fetchOfficialSeasonHtml(source,{fetchImpl:async()=>{calls++;return fn()},wait:async()=>assert.fail('unexpected retry'),log:()=>assert.fail('unexpected warning')}),re);assert.equal(calls,1);
+ }
 });

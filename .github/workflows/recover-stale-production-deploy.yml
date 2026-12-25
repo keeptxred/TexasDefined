@@ -4,25 +4,95 @@ on:
   workflow_run:
     workflows:
       - Deploy TexasDefined production
+      - Finish County Property Refresh Validation
     types:
       - completed
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/recover-stale-production-deploy.yml'
+      - '.github/workflows/finish-county-property-refresh.yml'
+      - 'scripts/ci/handoff-county-protected-production*.mjs'
 
 permissions:
   contents: read
   actions: write
 
-concurrency:
-  group: texasdefined-stale-production-recovery
-  cancel-in-progress: true
-
 jobs:
+  county-handoff-contract:
+    if: github.event_name == 'pull_request'
+    permissions:
+      contents: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node --test scripts/ci/handoff-county-protected-production.test.mjs
+
+  county-handoff-scope:
+    if: github.event_name == 'workflow_run' && github.event.workflow_run.name == 'Finish County Property Refresh Validation' && github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.head_repository.full_name == github.repository && github.event.workflow_run.conclusion == 'success'
+    permissions:
+      contents: read
+      actions: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    outputs:
+      ready: ${{ steps.scope.outputs.ready }}
+      artifact_id: ${{ steps.scope.outputs.artifact_id }}
+      digest: ${{ steps.scope.outputs.digest }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Locate exact successful source artifact without dispatch
+        id: scope
+        env:
+          GH_TOKEN: ${{ github.token }}
+          COUNTY_FINISHER_RUN: ${{ github.event.workflow_run.id }}
+          COUNTY_FINISHER_ATTEMPT: ${{ github.event.workflow_run.run_attempt }}
+        run: |
+          node --test scripts/ci/handoff-county-protected-production.test.mjs
+          node scripts/ci/handoff-county-protected-production.mjs --scope
+
   recover-current-main:
-    if: ${{ github.event.workflow_run.head_branch == 'main' }}
+    needs: [county-handoff-scope]
+    if: always() && github.event_name == 'workflow_run' && github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.head_repository.full_name == github.repository && (github.event.workflow_run.name == 'Deploy TexasDefined production' || (github.event.workflow_run.name == 'Finish County Property Refresh Validation' && needs.county-handoff-scope.result == 'success' && needs.county-handoff-scope.outputs.ready == 'true'))
+    concurrency:
+      group: texasdefined-stale-production-recovery
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     timeout-minutes: 5
 
     steps:
+      - uses: actions/checkout@v4
+        if: github.event.workflow_run.name == 'Finish County Property Refresh Validation'
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        if: github.event.workflow_run.name == 'Finish County Property Refresh Validation'
+        with:
+          node-version: 22
+      - name: Recover exact current protected county merge through ordinary deploy
+        if: github.event.workflow_run.name == 'Finish County Property Refresh Validation'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          COUNTY_FINISHER_RUN: ${{ github.event.workflow_run.id }}
+          COUNTY_FINISHER_ATTEMPT: ${{ github.event.workflow_run.run_attempt }}
+          COUNTY_ARTIFACT_ID: ${{ needs.county-handoff-scope.outputs.artifact_id }}
+          COUNTY_ARTIFACT_DIGEST: ${{ needs.county-handoff-scope.outputs.digest }}
+        run: node scripts/ci/handoff-county-protected-production.mjs
       - name: Compare completed deploy with current main
+        if: github.event.workflow_run.name == 'Deploy TexasDefined production'
         id: freshness
         shell: bash
         env:
