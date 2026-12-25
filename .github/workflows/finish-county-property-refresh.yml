@@ -256,5 +256,16 @@ jobs:
             -f target_url="$url" >/dev/null
           gh pr merge "$url" --repo "$REPOSITORY" --merge --auto --match-head-commit "$validated_sha"
           echo "Protected county source data merge enabled after attempt $attempt: $url" >> "$GITHUB_STEP_SUMMARY"
+          COUNTY_SOURCE_RUN_ID="$run_id" COUNTY_PR="$number" COUNTY_VALIDATED_SHA="$validated_sha" \
+            node scripts/ci/handoff-county-protected-production.mjs --produce
           break
           done
+
+      - name: Preserve immutable protected county merge handoff
+        if: success() && hashFiles('county-handoff.json') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: county-protected-merge-handoff-${{ github.run_id }}-${{ github.run_attempt }}
+          path: county-handoff.json
+          if-no-files-found: error
+          retention-days: 7
