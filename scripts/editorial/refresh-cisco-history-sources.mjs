@@ -1,4 +1,5 @@
 import { sourceEvidence } from "./refresh-texas-flag-sources.mjs";
+import { readCiscoUntOcr, UNT_READER, UNT_ANCHORS } from "./cisco-unt-ocr-source.mjs";
 import { mkdir,readFile,writeFile } from "node:fs/promises";
 import assert from "node:assert/strict";
 import { pathToFileURL } from "node:url";
@@ -8,7 +9,7 @@ const watched=[
  {id:"cisco-history",url:"https://www.tshaonline.org/handbook/entries/cisco-tx",anchors:["Red Gap","railroad","oil boom"],sections:"Why this railroad town mattered"},
  {id:"handbook",url:"https://www.tshaonline.org/handbook/entries/santa-claus-bank-robbery",anchors:["Cisco","Bedford","Carmichael"],sections:"Remember the people, not the spectacle"},
  {id:"prison-archive",url:"https://www.tsl.texas.gov/exhibits/prisons/inquiry/henry_helms_sep6_1929_1.html",anchors:["Henry Helms","Cisco","1929"],sections:"The aftermath belongs to legal history"},
- {id:"newspaper",url:"https://texashistory.unt.edu/ark:/67531/metapth1927584/m1/1/",anchors:["Galveston Tribune","1927","Cisco"],sections:"How to work with the original archive"},
+ {id:"newspaper",url:UNT_READER,anchors:UNT_ANCHORS,fetchMode:"unt-iiif",sections:"How to work with the original archive"},
  {id:"district",url:"https://npgallery.nps.gov/AssetDetail/NRIS/84000334",anchors:["Cisco Historic District","84000334"],sections:"Where to find the historic landmark"},
  {id:"photo-rights",url:"https://commons.wikimedia.org/wiki/File:Downtown_Cisco_1.jpg",anchors:["Downtown Cisco 1.jpg","Renelibrary","CC BY-SA 4.0"],sections:"2015 streetscape, exact creator and license"},
  {id:"hilton-operator",url:"https://www.conradhiltoncenter.com/",anchors:["309 Conrad Hilton Blvd.","(254) 442-2537"],sections:"Conrad Hilton Center operator contact and visitor access"},
@@ -26,6 +27,9 @@ try{old=JSON.parse(await readFile(state,"utf8"));}catch(e){if(e.code!=="ENOENT")
 assert.equal(old.schemaVersion,1);assert.ok(Array.isArray(old.sources));
 const checks=[],failures=[];for(const item of watched){
  try{
+  if(item.fetchMode==="unt-iiif"){
+   const e=await readCiscoUntOcr();checks.push({id:item.id,url:item.url,hash:e.hash,sections:item.sections,archive:e});continue;
+  }
   const r=await fetch(item.url,{headers:{"User-Agent":"TexasDefined-Source-Monitor/1.0 (+https://texasdefined.com/editorial-policy)"},signal:AbortSignal.timeout(25000)});
   if(!r.ok)throw Error("HTTP "+r.status);
   const e=sourceEvidence(await r.text(),item.anchors);checks.push({id:item.id,url:item.url,hash:e.hash,sections:item.sections});

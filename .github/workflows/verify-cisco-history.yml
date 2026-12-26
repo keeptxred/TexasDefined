@@ -9,6 +9,8 @@ on:
       - 'src/data/fixtures/eastland-county-eastland-cisco-ranger-oil-cross-timbers.ts'
       - 'src/routes/texas-history.lazy.tsx'
       - 'scripts/editorial/refresh-cisco-history-sources.mjs'
+      - 'scripts/editorial/cisco-unt-ocr-source.mjs'
+      - 'scripts/editorial/cisco-unt-ocr-source.test.mjs'
       - '.github/workflows/cisco-history-quarterly.yml'
       - 'ops/editorial/discovery-duplicate-review-ledger.json'
   workflow_run:
@@ -36,6 +38,7 @@ jobs:
           node --check scripts/ci/verify-cisco-history.mjs
           node scripts/ci/verify-cisco-history.mjs --check-bootstrap
           node scripts/editorial/refresh-cisco-history-sources.mjs --self-test
+          node --test scripts/editorial/cisco-unt-ocr-source.test.mjs
   chrome:
     if: github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_repository.full_name == github.repository
     runs-on: ubuntu-latest

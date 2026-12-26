@@ -22,6 +22,7 @@ jobs:
       - run: |
           node scripts/ci/verify-cisco-history.mjs --check-bootstrap
           node scripts/editorial/refresh-cisco-history-sources.mjs --self-test
+          node --test scripts/editorial/cisco-unt-ocr-source.test.mjs
       - id: source
         continue-on-error: true
         run: node scripts/editorial/refresh-cisco-history-sources.mjs
