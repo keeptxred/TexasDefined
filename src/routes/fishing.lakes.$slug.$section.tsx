@@ -46,7 +46,11 @@ export const Route = createFileRoute("/fishing/lakes/$slug/$section")({
       return { kind: "conroe" as const, reports, guides, pageData, section: params.section, liveLakeLevel: pageData.liveLakeLevel };
     }
     if (!isShowcaseLakeSlug(params.slug) || !isShowcaseLakeSection(params.section)) throw notFound();
-    const pageData = await getShowcaseLakePageData({ data: { slug: params.slug } });
+    // The official TPWD report remains SSR data. Only this report route's
+    // separately refreshed water-level reading is redundant on the critical path.
+    const pageData = params.slug === "lake-weatherford" && params.section === "reports"
+      ? await getShowcaseLakePageData({ data: { slug: params.slug, section: params.section } })
+      : await getShowcaseLakePageData({ data: { slug: params.slug } });
     if (!pageData) throw notFound();
     // Editorial showcase sections are fully sourced by pageData. Loading
     // fishingLakeQuery on every visitor request imports the entire statewide

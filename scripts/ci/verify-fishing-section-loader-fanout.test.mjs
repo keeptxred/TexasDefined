@@ -139,3 +139,19 @@ test('Stamford, Falcon and Abilene editorial SSR do not await the optional live-
   assert.ok(strip.includes('getLiveLakeLevel({ data: { sourceUrl } })'), 'keep current readings after hydration');
   assert.ok(strip.includes('href={sourceUrl}'), 'official source remains visible even when live data fails');
 });
+
+
+test('Weatherford report SSR alone defers redundant optional lake-level reading, not official reports', () => {
+  const functions = readFileSync('src/data/fishing/showcase-lakes-page-data.functions.ts', 'utf8');
+  const strip = readFileSync('src/components/fishing/LiveLakeLevelStrip.tsx', 'utf8');
+  assert.ok(functions.includes('|| (data.slug === "lake-weatherford" && data.section === "reports")'));
+  assert.ok(source.includes('params.slug === "lake-weatherford" && params.section === "reports"'));
+  assert.ok(source.includes('? await getShowcaseLakePageData({ data: { slug: params.slug, section: params.section } })'));
+  assert.ok(source.includes(': await getShowcaseLakePageData({ data: { slug: params.slug } })'));
+  assert.ok(source.includes('params.section === "reports" ? context.queryClient.ensureQueryData(fishingReportsQuery({ lakeId: lake.id, limit: 20 }, lake)) : Promise.resolve([])'));
+  assert.ok(source.includes('(loaderData.section === "reports" && loaderData.reports.length === 0)'));
+  assert.ok(source.includes('unfilledSection || !hasStandaloneAuthority ? "noindex, follow" : undefined'));
+  assert.ok(source.includes('isLiveLakeLevelSource(data.pageData.sources.liveLevel.url) && <LiveLakeLevelStrip'));
+  assert.ok(strip.includes('getLiveLakeLevel({ data: { sourceUrl } })'));
+  assert.ok(strip.includes('Checking current reading…') && strip.includes('href={sourceUrl}'));
+});
