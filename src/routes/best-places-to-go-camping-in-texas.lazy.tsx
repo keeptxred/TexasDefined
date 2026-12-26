@@ -1,4 +1,5 @@
 import { createLazyFileRoute, Link } from "@tanstack/react-router";
+import { useEffect, useRef } from "react";
 
 import { CampingDiscovery } from "@/components/camping/CampingDiscovery";
 import { KingsCamoGearOffers } from "@/components/hunting/KingsCamoGearOffers";
@@ -64,7 +65,17 @@ export const Route = createLazyFileRoute("/best-places-to-go-camping-in-texas")(
 
 function CampingGuidePage() {
   const { entries } = Route.useLoaderData();
-  return <main>
+  const guideRef = useRef<HTMLDivElement>(null);
+  // The root shell can hydrate before this lazy finder. First-party lodging
+  // scripts must wait until this exact outlet owns its DOM.
+  useEffect(() => {
+    const guide = guideRef.current;
+    if (!guide) return;
+    guide.dataset.tdCampingGuideHydrated = "1";
+    window.dispatchEvent(new Event("texasdefined:camping-guide-hydrated"));
+    return () => { delete guide.dataset.tdCampingGuideHydrated; };
+  }, []);
+  return <div ref={guideRef}>
     <section className="border-b border-border bg-muted/30">
       <Container className="py-10 md:py-16">
         <nav aria-label="Breadcrumb" className="text-xs uppercase tracking-[0.13em] text-muted-foreground"><Link to="/">Home</Link> · <Link to="/explore">Explore</Link> · Camping</nav>
@@ -149,7 +160,7 @@ function CampingGuidePage() {
       </Container>
     </section>
 
-    <div data-stay-nearby-slot aria-label="Places to stay before or after a Texas camping trip" />
+    <div data-stay-nearby-slot role="group" aria-label="Places to stay before or after a Texas camping trip" />
 
     <section id="camping-seasons" className="scroll-mt-24 py-12 md:py-16">
       <Container>
@@ -229,5 +240,5 @@ function CampingGuidePage() {
       </Container>
     </section>
     <KingsCamoGearOffers context="camping" pathname="/best-places-to-go-camping-in-texas" />
-  </main>;
+  </div>;
 }

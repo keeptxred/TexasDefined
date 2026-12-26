@@ -837,8 +837,15 @@
     return guardedRoute && document.documentElement.dataset.tdFootballCountyHydrated !== "1";
   }
 
+  function campingOutletPending() {
+    return window.location.pathname.replace(/\/+$/, "") === "/best-places-to-go-camping-in-texas" &&
+      !document.querySelector('[data-td-camping-guide-hydrated="1"]');
+  }
+
   function sync() {
     scheduled = false;
+    // Never mutate the booking DOM before the lazy camping finder commits.
+    if (campingOutletPending()) return;
     if (window.location.pathname.replace(/\/+$/, "") === "/events" && document.documentElement.dataset.tdEventsLandingHydrated !== "1") return;
     if (/^\/sports\/teams\/[a-z0-9-]+\/?$/.test(window.location.pathname) && !document.querySelector('[data-pro-team-hydrated="true"]')) return;
     if (waitingForFootballCountyHydration()) return;
@@ -867,6 +874,7 @@
     window.addEventListener("texasdefined:mcallen-day-trips-hydrated", scheduleSync);
     window.addEventListener("texasdefined:battleship-article-hydrated", scheduleSync);
     window.addEventListener("texasdefined:tierra-blanca-hydrated", scheduleSync);
+    window.addEventListener("texasdefined:camping-guide-hydrated", scheduleSync);
   }
 
   window.TexasDefinedStayAffiliateOptions = {

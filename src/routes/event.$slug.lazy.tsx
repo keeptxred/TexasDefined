@@ -60,18 +60,21 @@ function MajorEventGuidePage() {
   const eventHtml = injectStayNearbySlot(normalizeVisitorHeadings(stabilizeEventHtml(page.slug, page.html)));
   const { beforeParking, afterParking } = splitEventHtmlForParking(eventHtml);
   const breadcrumbs = eventBreadcrumbJsonLd(page.slug, page.title);
+  // RootShell already owns the main landmark. Correct this reviewed event
+  // without reclassifying unreviewed event route markup in the same release.
+  const VisitorContainer = page.slug === "concho-christmas-tour-of-lights" ? "div" : "main";
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: page.jsonLd }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: breadcrumbs }} />
-      <main className="mx-auto max-w-4xl px-5 pb-20 pt-12 sm:px-8" onErrorCapture={(event) => {
+      <VisitorContainer className="mx-auto max-w-4xl px-5 pb-20 pt-12 sm:px-8" onErrorCapture={(event) => {
         const image = event.target;
         if (image instanceof HTMLImageElement && image.dataset.majorEventEnrichmentImage === "true") hideFailedImageContainer(image);
       }}>
         <article dangerouslySetInnerHTML={{ __html: beforeParking }} />
         <ParkingMapPanel map={parkingMap} contextName={page.venue ?? page.title} />
         {afterParking ? <article dangerouslySetInnerHTML={{ __html: afterParking }} /> : null}
-      </main>
+      </VisitorContainer>
     </>
   );
 }
