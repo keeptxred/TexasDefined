@@ -70,7 +70,7 @@ export function StatewideMunicipalityExplorer(){
       <p className="eyebrow text-primary">Statewide municipal data</p>
       <h2 id="statewide-municipality-heading" className="mt-2 font-display text-3xl leading-tight sm:text-4xl">Search every Texas incorporated municipality</h2>
       <p className="mt-4 max-w-4xl leading-7">Search by legal place name or seven-digit Census GEOID, then compare up to four places. This is a statewide factual directory, not a ranking of cities or neighborhoods. It covers incorporated cities, towns and villages, not every postal community, neighborhood or census-designated place.</p>
-      <div className="mt-5 grid gap-2 border-y border-border py-4 sm:grid-cols-3" aria-label="Municipality roster counts">
+      <div className="mt-5 grid gap-2 border-y border-border py-4 sm:grid-cols-3" role="group" aria-label="Municipality roster counts">
         <p><strong className="block text-2xl">{records.length.toLocaleString('en-US')}</strong> Legal place records</p>
         <p><strong className="block text-2xl">{active.toLocaleString('en-US')}</strong> Active functional status</p>
         <p><strong className="block text-2xl">{records.length-active}</strong> Inactive functional status</p>
@@ -101,7 +101,7 @@ export function StatewideMunicipalityExplorer(){
         <p role="status" aria-live="polite">{results.length.toLocaleString('en-US')} matching legal places · displaying {visible.length?shownPage*pageSize+1:0}–{shownPage*pageSize+visible.length}.</p>
         <button type="button" className={actionClass} disabled={!hydrated||!results.length} onClick={()=>download(results)}>Download filtered CSV ({results.length})</button>
       </div>
-      <div className="mt-4 border border-border p-4" aria-labelledby="compare-municipalities-heading">
+      <div className="mt-4 border border-border p-4" role="group" aria-labelledby="compare-municipalities-heading">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h3 id="compare-municipalities-heading" className="font-display text-2xl">Selected places ({compare.length}/{compareLimit})</h3>
           <button type="button" className={actionClass} disabled={!hydrated||!compare.length} onClick={()=>setSelected([])}>Clear selections</button>
@@ -127,7 +127,7 @@ export function StatewideMunicipalityExplorer(){
           {r.guideSlug?<p className="mt-3 text-sm"><Link className={linkClass} to="/$kind/$slug" params={{kind:'city',slug:r.guideSlug}}>Open existing city guide</Link></p>:null}
           <button type="button" className={'mt-4 '+actionClass} aria-label={(isSelected?'Remove ':'Compare ')+r.legalName+' '+r.geoid} aria-pressed={isSelected} disabled={!hydrated||(!isSelected&&selected.length>=compareLimit)} onClick={()=>setSelected(s=>toggleMunicipality(s,r.geoid,validIds))}>{isSelected?'Remove from comparison':'Compare place'}</button>
         </li>})}</ul>:<p className="mt-6 border-y border-border py-5">No legal municipality matched. Clear a filter or try the exact Census GEOID.</p>}
-      <div aria-label="Municipality result pagination" className="mt-4 flex flex-wrap items-center gap-3">
+      <div role="group" aria-label="Municipality result pagination" className="mt-4 flex flex-wrap items-center gap-3">
         <button type="button" className={actionClass} disabled={!hydrated||shownPage===0} onClick={()=>setPage(shownPage-1)}>Previous</button>
         <span>Page {shownPage+1} of {pages}</span>
         <button type="button" className={actionClass} disabled={!hydrated||shownPage>=pages-1} onClick={()=>setPage(shownPage+1)}>Next</button>

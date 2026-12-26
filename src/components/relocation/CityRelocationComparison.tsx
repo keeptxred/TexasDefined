@@ -83,7 +83,7 @@ export function CityRelocationComparison() {
           </div>
 
           <div>
-            <div className="grid gap-4 border-y border-border py-6 sm:grid-cols-2 xl:grid-cols-4" aria-label="City relocation comparison filters">
+            <div className="grid gap-4 border-y border-border py-6 sm:grid-cols-2 xl:grid-cols-4" role="group" aria-label="City relocation comparison filters">
               <FilterSelect label="Region" value={region} onChange={setRegion} options={regions} />
               <FilterSelect label="Setting" value={setting} onChange={setSetting} options={["urban", "suburban", "small-city"]} labels={settingLabels} />
               <FilterSelect label="Commute pattern" value={commute} onChange={setCommute} options={["core", "corridor", "regional"]} labels={commuteLabels} />
