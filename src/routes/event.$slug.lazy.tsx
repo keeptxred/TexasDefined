@@ -62,7 +62,7 @@ function MajorEventGuidePage() {
   const breadcrumbs = eventBreadcrumbJsonLd(page.slug, page.title);
   // RootShell already owns the main landmark. Correct this reviewed event
   // without reclassifying unreviewed event route markup in the same release.
-  const VisitorContainer = page.slug === "concho-christmas-tour-of-lights" ? "div" : "main";
+  const VisitorContainer = page.slug === "concho-christmas-tour-of-lights" || page.slug === "fulton-oysterfest" ? "div" : "main";
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: page.jsonLd }} />
