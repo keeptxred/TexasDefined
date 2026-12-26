@@ -46,6 +46,30 @@ assert.deepEqual(duplicate[0].aliases,[]);
 assert.ok(["repositoryCatalog","remoteCatalog","articleAndLodgingInventory","redirectHistory","productionRoutes","productionSitemaps","intentOverlap"].every(k=>duplicate[0].checks[k]==="reviewed"));
 console.log("Cisco historical authority source/bootstrap, duplicate clearance and five negative controls passed.");
 if(process.argv.includes("--check-bootstrap"))process.exit(0);
+if(process.argv.includes("--check-live")){
+ const origins=["https://texasdefined.com","https://texasdefined-site.freddy-coppola.workers.dev"];
+ const report=[];const failures=[];
+ for(const origin of origins){
+  for(const route of [path,"/county/eastland","/texas-history","/sitemap.xml"]){
+   try{
+    const response=await fetch(origin+route,{redirect:"manual",headers:{"Cache-Control":"no-cache"},signal:AbortSignal.timeout(25000)});
+    assert.equal(response.status,200);
+    const html=await response.text();
+    if(route===path){
+     assert.ok(html.includes(canonical)&&html.includes(article.title)&&html.includes("708 Avenue D")&&html.includes("Sources and further reading"));
+     assert.match(html,/<meta[^>]+name="robots"[^>]+content="[^"]*\bindex\b[^"]*"/i);
+     assert.doesNotMatch(html,/<meta[^>]+name="(?:robots|googlebot)"[^>]+content="[^"]*noindex/i);
+     for(const source of sources)assert.ok(html.includes(source.url),source.url);
+     assert.ok(html.includes("https://creativecommons.org/licenses/by-sa/4.0/"));
+    }else if(route==="/sitemap.xml")assert.equal(html.split("<loc>"+canonical+"</loc>").length-1,1);
+    else assert.ok(html.includes('href="'+path+'"'),route+" lacks reciprocal link");
+    report.push({origin,route,status:response.status,worker:response.headers.get("x-texasdefined-worker-version"),pass:true});
+   }catch(error){failures.push({origin,route,error:String(error).slice(0,250)});}
+  }
+ }
+ mkdirSync("artifacts/cisco-source",{recursive:true});writeFileSync("artifacts/cisco-source/live.json",JSON.stringify({checkedAt:new Date().toISOString(),report,failures},null,2)+"\n");
+ assert.equal(failures.length,0,"Quarterly live reader check failed");process.exit(0);
+}
 const worker=process.env.CISCO_WORKER,sha=process.env.CISCO_SOURCE_SHA,ledger=process.env.CISCO_LEDGER;
 assert.match(worker,/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/);
 assert.match(sha,/^[a-f0-9]{40}$/);assert.match(ledger,/^[1-9][0-9]*$/);
@@ -62,7 +86,7 @@ try{
  report.opening=await proof();
  for(const [i,o] of origins.entries()){
   const xml=await (await get(o,"/sitemap.xml")).text();assert.equal(xml.split("<loc>"+canonical+"</loc>").length-1,1);report.sitemaps.push({o,occurrences:1});
-  const bot=await (await get(o,path,"Googlebot")).text();assert.ok(bot.includes(canonical));assert.ok(bot.includes(article.title));
+  const bot=await (await get(o,path,"Googlebot")).text();assert.ok(bot.includes(canonical));assert.ok(bot.includes(article.title));assert.match(bot,/<meta[^>]+name="robots"[^>]+content="[^"]*\bindex\b[^"]*"/i);assert.doesNotMatch(bot,/<meta[^>]+name="(?:robots|googlebot)"[^>]+content="[^"]*noindex/i);
   for(const width of [1366,390,320]){
    const ctx=await browser.newContext({viewport:{width,height:900},extraHTTPHeaders:{"Cache-Control":"no-cache"}});
    const page=await ctx.newPage(),errors=[];page.on("pageerror",e=>errors.push(String(e).slice(0,150)));

@@ -8,6 +8,9 @@ on:
       - 'src/data/fixtures/lazy-historic-supporting.ts'
       - 'src/data/fixtures/eastland-county-eastland-cisco-ranger-oil-cross-timbers.ts'
       - 'src/routes/texas-history.lazy.tsx'
+      - 'scripts/editorial/refresh-cisco-history-sources.mjs'
+      - '.github/workflows/cisco-history-quarterly.yml'
+      - 'ops/editorial/discovery-duplicate-review-ledger.json'
   workflow_run:
     workflows: ['Deploy TexasDefined production']
     types: [completed]

@@ -9,7 +9,8 @@ const watched=[
  {id:"handbook",url:"https://www.tshaonline.org/handbook/entries/santa-claus-bank-robbery",anchors:["Cisco","Bedford","Carmichael"],sections:"Remember the people, not the spectacle"},
  {id:"prison-archive",url:"https://www.tsl.texas.gov/exhibits/prisons/inquiry/henry_helms_sep6_1929_1.html",anchors:["Henry Helms","Cisco","1929"],sections:"The aftermath belongs to legal history"},
  {id:"newspaper",url:"https://texashistory.unt.edu/ark:/67531/metapth1927584/m1/1/",anchors:["Galveston Tribune","1927","Cisco"],sections:"How to work with the original archive"},
- {id:"district",url:"https://npgallery.nps.gov/AssetDetail/NRIS/84000334",anchors:["Cisco Historic District","84000334"],sections:"Where to find the historic landmark"}
+ {id:"district",url:"https://npgallery.nps.gov/AssetDetail/NRIS/84000334",anchors:["Cisco Historic District","84000334"],sections:"Where to find the historic landmark"},
+ {id:"photo-rights",url:"https://commons.wikimedia.org/wiki/File:Downtown_Cisco_1.jpg",anchors:["Downtown Cisco 1.jpg","Renelibrary","CC BY-SA 4.0"],sections:"2015 streetscape, exact creator and license"}
 ];
 function compare(previous,checks){assert.equal(new Set(checks.map(x=>x.id)).size,checks.length);return checks.filter(x=>previous.find(p=>p.id===x.id)?.hash!==x.hash);}
 if(process.argv.includes("--self-test")){
@@ -20,12 +21,15 @@ if(process.argv.includes("--self-test")){
 let old={schemaVersion:1,sources:[]};
 try{old=JSON.parse(await readFile(state,"utf8"));}catch(e){if(e.code!=="ENOENT")throw e;}
 assert.equal(old.schemaVersion,1);assert.ok(Array.isArray(old.sources));
-const checks=[];for(const item of watched){
- const r=await fetch(item.url,{headers:{"User-Agent":"TexasDefined-Source-Monitor/1.0 (+https://texasdefined.com/editorial-policy)"},signal:AbortSignal.timeout(25000)});
- if(!r.ok)throw Error(item.id+": HTTP "+r.status);
- const e=sourceEvidence(await r.text(),item.anchors);checks.push({id:item.id,url:item.url,hash:e.hash,sections:item.sections});
+const checks=[],failures=[];for(const item of watched){
+ try{
+  const r=await fetch(item.url,{headers:{"User-Agent":"TexasDefined-Source-Monitor/1.0 (+https://texasdefined.com/editorial-policy)"},signal:AbortSignal.timeout(25000)});
+  if(!r.ok)throw Error("HTTP "+r.status);
+  const e=sourceEvidence(await r.text(),item.anchors);checks.push({id:item.id,url:item.url,hash:e.hash,sections:item.sections});
+ }catch(error){failures.push({id:item.id,url:item.url,error:String(error).slice(0,250)});}
 }
-const changes=compare(old.sources,checks);await mkdir("artifacts/cisco-source",{recursive:true});await writeFile("artifacts/cisco-source/report.json",JSON.stringify({checkedAt:new Date().toISOString(),checks,changed:changes.map(x=>x.id)},null,2)+"\n");
+const changes=compare(old.sources,checks);await mkdir("artifacts/cisco-source",{recursive:true});await writeFile("artifacts/cisco-source/report.json",JSON.stringify({checkedAt:new Date().toISOString(),checks,failures,changed:changes.map(x=>x.id)},null,2)+"\n");
+if(failures.length)throw Error("Cisco source observation incomplete: "+failures.map(x=>x.id+" "+x.error).join("; "));
 if(changes.length){
  await writeFile(state,JSON.stringify({schemaVersion:1,sources:checks.map(({id,url,hash})=>({id,url,hash}))},null,2)+"\n");
  await writeFile(proposal,["# Cisco historical authority source refresh","","Monitored contextual fingerprints changed or were initialized. A drift is not a factual change.","",...changes.map(x=>"- "+x.url+" — review "+x.sections),"","Research the complete original record, cross-check material changes against independent sources, correct affected copy and reciprocal links in a protected separate PR, and repeat native and signed browser acceptance. Do not restamp the article on a routine source check. Do not turn historical violence into an operational narrative. No automatic reader-content edits were made."].join("\n")+"\n");

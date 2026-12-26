@@ -164,10 +164,10 @@ const ciscoSantaClausBankRobberyStub: Article = {
   "dek": "Explore Cisco’s 1927 Santa Claus bank robbery, its impact on Eastland County, original historical records and the preserved downtown landmark.",
   "category": "texas-history",
   "hero": {
-    "src": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Downtown_Cisco_1.jpg?width=1600",
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Downtown_Cisco_1.jpg/1280px-Downtown_Cisco_1.jpg",
     "alt": "Downtown Cisco in 2015, including the former First National Bank building",
-    "width": 4272,
-    "height": 2848,
+    "width": 1280,
+    "height": 853,
     "credit": "Renelibrary · November 22, 2015 · CC BY-SA 4.0 · Wikimedia Commons · may be resized or cropped for display"
   },
   "authorId": "a-marisol",
