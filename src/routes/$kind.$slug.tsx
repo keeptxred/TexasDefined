@@ -104,6 +104,9 @@ export const Route = createFileRoute('/$kind/$slug')({
     if (loaderData.entity.kind === 'county' && loaderData.entity.slug === 'guadalupe') {
       description = 'Explore Guadalupe County through Seguin’s Walnut Springs origins, the Klein Opera House, the Magnolia Hotel, and the communities of Cibolo and Schertz.';
     }
+    if (loaderData.entity.kind === 'county' && loaderData.entity.slug === 'collin') {
+      description = 'Explore Collin County, Texas, through McKinney’s historic courthouse, Blackland Prairie history, growing communities and practical address research.';
+    }
     const indexable = isIndexableEntityPage(loaderData.entity);
     return {
       meta: buildMeta(texasDefinedBrand, {
