@@ -7,6 +7,7 @@
 type HeritagePhotoRights = { sourceUrl: string; licenseUrl: string };
 
 const rightsByPath: Record<string, HeritagePhotoRights> = {
+  "/article/cisco-santa-claus-bank-robbery": { sourceUrl: "https://commons.wikimedia.org/wiki/File:Downtown_Cisco_1.jpg", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/" },
   "/destination/van-area-oil-and-historical-museum": { sourceUrl: "https://commons.wikimedia.org/wiki/File:In_the_East_Texas_Oil_Fields,_Turner,_Tex._in_Background_(7795790938).jpg", licenseUrl: "https://flickr.com/commons/usage/" },
   "/article/salary-needed-to-buy-a-house-in-texas": {
     sourceUrl: "https://commons.wikimedia.org/wiki/File:Independence_Heights_Residential_HIstoric_District_Houston_(HDR).jpg",

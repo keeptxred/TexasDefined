@@ -1,0 +1,86 @@
+import assert from "node:assert/strict";
+import { readFileSync, mkdirSync, writeFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { createRequire } from "node:module";
+import { ciscoSantaClausBankRobberyArticle as article } from "../../src/data/fixtures/cisco-santa-claus-bank-robbery.ts";
+import { isArticleIndexReady, articleBodyWordCount } from "../../src/data/fixtures/texas-gateway-index-readiness.ts";
+import { localArticleAuthoritySources } from "../../src/data/local-article-authority-sources.ts";
+const canonical = "https://texasdefined.com/article/cisco-santa-claus-bank-robbery";
+const path = new URL(canonical).pathname;
+const sources = localArticleAuthoritySources[article.slug];
+const read = p => readFileSync(p,"utf8");
+const check = a => {
+ assert.equal(a.slug,article.slug);
+ assert.ok(isArticleIndexReady(a));
+ assert.ok(articleBodyWordCount(a)>=1200);
+ assert.equal(a.readingMinutes,Math.ceil(articleBodyWordCount(a)/220));
+ assert.ok(a.dek.length>=120 && a.dek.length<=160);
+ assert.ok(a.title.length<=48);
+ assert.ok(a.body.filter(b=>b.type==="heading").length>=8);
+ assert.ok(a.internalLinks.some(l=>l.href==="/county/eastland"));
+ assert.ok(a.internalLinks.some(l=>l.href==="/texas-history"));
+ assert.match(a.hero.credit,/Renelibrary.*CC BY-SA 4.0/);
+ assert.match(a.hero.alt,/2015/);
+ assert.match(a.hero.src,/Downtown_Cisco_1[.]jpg/);
+ assert.ok(sources.length>=8 && new Set(sources.map(s=>s.url)).size===sources.length);
+ assert.ok(sources.some(s=>s.url.includes("atlas.thc.texas.gov/Details/5133001782")));
+ assert.ok(sources.some(s=>s.url.includes("texashistory.unt.edu/ark:/67531/metapth1927584")));
+ assert.ok(sources.some(s=>s.url.includes("tsl.texas.gov/exhibits/prisons")));
+};
+check(article);
+for(const mutate of [a=>a.body=[],a=>a.internalLinks=[],a=>a.hero.credit="",a=>a.dek="Too short",a=>a.readingMinutes=99]){
+ const c=structuredClone(article);mutate(c);assert.throws(()=>check(c));
+}
+for(const [file,token] of [
+ ["src/data/fixtures/lazy-historic-supporting.ts", 'import("./cisco-santa-claus-bank-robbery")'],
+ ["src/routes/texas-history.lazy.tsx",'slug: "cisco-santa-claus-bank-robbery"'],
+ ["src/data/fixtures/eastland-county-eastland-cisco-ranger-oil-cross-timbers.ts",path],
+ ["src/data/heritage-photo-license-links.ts",path],
+ ["src/data/image-rights.ts","Downtown_Cisco_1.jpg"],
+ ["scripts/ci/verify-production-surfaces.mjs",path]
+])assert.ok(read(file).includes(token),file);
+console.log("Cisco historical authority source/bootstrap and five negative controls passed.");
+if(process.argv.includes("--check-bootstrap"))process.exit(0);
+const worker=process.env.CISCO_WORKER,sha=process.env.CISCO_SOURCE_SHA,ledger=process.env.CISCO_LEDGER;
+assert.match(worker,/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/);
+assert.match(sha,/^[a-f0-9]{40}$/);assert.match(ledger,/^[1-9][0-9]*$/);
+const require=createRequire(import.meta.url),{chromium}=require("/tmp/td-cisco-chrome/node_modules/playwright-core"),axe=require("/tmp/td-cisco-chrome/node_modules/axe-core");
+const browser=await chromium.launch({executablePath:process.env.CHROME_BIN,headless:true,args:["--no-sandbox","--disable-dev-shm-usage"]});
+const origins=["https://texasdefined.com","https://texasdefined-site.freddy-coppola.workers.dev"];
+const out="artifacts/cisco-history";mkdirSync(out,{recursive:true});
+const report={sourceCommit:sha,workerVersion:worker,ledgerId:ledger,deployRun:process.env.CISCO_DEPLOY_RUN,deployAttempt:process.env.CISCO_DEPLOY_ATTEMPT,opening:[],closing:[],cases:[],reciprocals:[],sitemaps:[],failures:[]};
+const save=()=>writeFileSync(out+"/report.json",JSON.stringify(report,null,2)+"\n");
+const digest=b=>createHash("sha256").update(b).digest("hex");
+async function get(o,p,agent){const r=await fetch(o+p,{redirect:"manual",headers:{"Cache-Control":"no-cache",...(agent?{"User-Agent":agent}:{})},signal:AbortSignal.timeout(25000)});assert.equal(r.status,200);assert.equal(r.headers.get("x-texasdefined-worker-version"),worker);return r;}
+async function proof(){return Promise.all(origins.map(async o=>{const r=await get(o,path);await r.body?.cancel();return {o,worker,status:200};}));}
+try{
+ report.opening=await proof();
+ for(const [i,o] of origins.entries()){
+  const xml=await (await get(o,"/sitemap.xml")).text();assert.equal(xml.split("<loc>"+canonical+"</loc>").length-1,1);report.sitemaps.push({o,occurrences:1});
+  const bot=await (await get(o,path,"Googlebot")).text();assert.ok(bot.includes(canonical));assert.ok(bot.includes(article.title));
+  for(const width of [1366,390,320]){
+   const ctx=await browser.newContext({viewport:{width,height:900},extraHTTPHeaders:{"Cache-Control":"no-cache"}});
+   const page=await ctx.newPage(),errors=[];page.on("pageerror",e=>errors.push(String(e).slice(0,150)));
+   const row={o,width,pass:false};try{
+    const resp=await page.goto(o+path,{waitUntil:"domcontentloaded",timeout:45000});assert.equal(resp.status(),200);assert.equal(resp.headers()["x-texasdefined-worker-version"],worker);
+    await page.locator("main h1").first().waitFor({state:"visible"});await page.waitForFunction(()=>document.documentElement.dataset.tdRootHydrated==="1",null,{timeout:40000});
+    const d=await page.evaluate(()=>({title:document.title,h1:[...document.querySelectorAll("main h1")].map(x=>x.innerText),canonical:[...document.querySelectorAll('link[rel=canonical]')].map(x=>x.href),description:document.querySelector('meta[name=description]')?.content,robots:document.querySelector('meta[name=robots]')?.content,main:document.querySelector("main")?.innerText,scroll:document.documentElement.scrollWidth,links:[...document.querySelectorAll("main a[href]")].map(x=>x.getAttribute("href")),alt:[...document.querySelectorAll("main img")].filter(x=>!x.hasAttribute("alt")).length,schema:[...document.querySelectorAll('script[type="application/ld+json"]')].map(x=>JSON.parse(x.textContent))}));
+    assert.deepEqual(d.h1,[article.title]);assert.deepEqual(d.canonical,[canonical]);assert.ok(d.title.includes(article.title));assert.equal(d.description,article.dek);assert.match(d.robots,/\bindex\b/i);assert.doesNotMatch(d.robots,/noindex/i);
+    assert.ok(d.main.includes("708 Avenue D")&&d.main.includes("1967")&&d.main.includes("Frequently asked questions")&&d.main.includes("Sources and further reading"));assert.ok(d.scroll<=width+1);assert.equal(d.alt,0);assert.match(JSON.stringify(d.schema),/"Article"/);
+    for(const l of article.internalLinks)assert.ok(d.links.includes(l.href)||d.links.includes(origins[0]+l.href),l.href);
+    for(const s of sources)assert.ok(d.links.includes(s.url),s.url);
+    assert.ok(d.links.includes("https://creativecommons.org/licenses/by-sa/4.0/"));
+    const hero=page.locator('main img[alt="'+article.hero.alt+'"]').first();await hero.waitFor({state:"visible"});await hero.evaluate(n=>n.decode());assert.ok(await hero.evaluate(n=>n.naturalWidth>0));
+    const link=page.locator('main a[href="/county/eastland"]').first();await link.focus();await page.keyboard.press("Shift+Tab");await page.keyboard.press("Tab");assert.ok(await link.evaluate(n=>document.activeElement===n));
+    await page.addScriptTag({content:axe.source});const ax=await page.evaluate(async()=>await axe.run(document,{runOnly:{type:"tag",values:["wcag2a","wcag2aa","wcag21a","wcag21aa"]}}));assert.deepEqual(ax.violations.map(v=>v.id),[]);assert.deepEqual(errors,[]);
+    const screenshot=i+"-cisco-"+width+".png",png=await page.screenshot({path:out+"/"+screenshot,fullPage:true});Object.assign(row,{pass:true,title:d.title,canonical:d.canonical,description:d.description,robots:d.robots,noOverflow:true,keyboard:true,axeViolations:[],axeIncomplete:ax.incomplete.map(v=>v.id),screenshot,screenshotSha256:digest(png),bodyTextSha256:digest(d.main)});
+   }catch(e){row.error=String(e).slice(0,350);report.failures.push(row);}finally{report.cases.push(row);await ctx.close();save();}
+  }
+  for(const p of ["/county/eastland","/texas-history"]){
+   const ctx=await browser.newContext({viewport:{width:390,height:900}}),page=await ctx.newPage();
+   const row={o,path:p,pass:false};try{const r=await page.goto(o+p,{waitUntil:"domcontentloaded",timeout:45000});assert.equal(r.status(),200);assert.equal(r.headers()["x-texasdefined-worker-version"],worker);const l=page.locator('main a[href="'+path+'"]').first();await l.waitFor({state:"visible"});await l.focus();await page.keyboard.press("Shift+Tab");await page.keyboard.press("Tab");assert.ok(await l.evaluate(n=>document.activeElement===n));row.pass=true;}catch(e){row.error=String(e).slice(0,350);report.failures.push(row);}finally{report.reciprocals.push(row);await ctx.close();save();}
+  }
+ }
+ report.closing=await proof();
+}finally{await browser.close();save();}
+assert.equal(report.failures.length,0);assert.equal(report.cases.length,6);assert.equal(report.reciprocals.length,4);

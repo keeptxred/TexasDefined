@@ -11,6 +11,53 @@ export interface LocalArticleAuthoritySource {
  * "Sources and further reading" panel.
  */
 export const localArticleAuthoritySources: Readonly<Record<string, readonly LocalArticleAuthoritySource[]>> = {
+  "cisco-santa-claus-bank-robbery": [
+    {
+        "label": "Texas Historical Commission — First National Bank marker",
+        "url": "https://atlas.thc.texas.gov/Details/5133001782",
+        "scope": "Official landmark identity, address, 1967 designation, community losses and recovery."
+    },
+    {
+        "label": "Texas State Historical Association — Santa Claus Bank Robbery",
+        "url": "https://www.tshaonline.org/handbook/entries/santa-claus-bank-robbery",
+        "scope": "Historical synthesis, public consequences, differing court outcomes and local folklore."
+    },
+    {
+        "label": "Texas State Historical Association — Cisco, Texas",
+        "url": "https://www.tshaonline.org/handbook/entries/cisco-tx",
+        "scope": "Railroad junction, oil-era growth, commercial setting and later community history."
+    },
+    {
+        "label": "University of North Texas Libraries — Galveston Tribune front page, 1927",
+        "url": "https://texashistory.unt.edu/ark:/67531/metapth1927584/m1/1/",
+        "scope": "Original contemporary newspaper scan; reports were preliminary and subject to correction."
+    },
+    {
+        "label": "Texas State Library and Archives Commission — Henry Helms death row file",
+        "url": "https://www.tsl.texas.gov/exhibits/prisons/inquiry/henry_helms_sep6_1929_1.html",
+        "scope": "Original state prison archive with editorial context on the court outcomes and extrajudicial killing."
+    },
+    {
+        "label": "National Park Service — Cisco Historic District",
+        "url": "https://npgallery.nps.gov/AssetDetail/NRIS/84000334",
+        "scope": "National Register documentation for the surrounding commercial district."
+    },
+    {
+        "label": "Texas Historical Commission — Cisco Historic District nomination",
+        "url": "https://www.thc.texas.gov/public/upload/preserve/survey/highway/Cisco%20Historic%20District%20Cisco.pdf",
+        "scope": "Architectural and civic context, commercial development and historic buildings."
+    },
+    {
+        "label": "Texas Register — memorial recognition of fallen Texas officers",
+        "url": "https://texashistory.unt.edu/ark:/67531/metapth114030/m2/1/high_res_d/0511is.pdf#page=121",
+        "scope": "State publication recognizing Cisco officers George Bedford and George Carmichael."
+    },
+    {
+        "label": "Texas Highways — Cisco historic collections",
+        "url": "https://texashighways.com/culture/history/sinister-santa-a-look-at-the-1927-cisco-bank-robbery/",
+        "scope": "Historical account of local museum interpretation; not current hours or artifact-display confirmation."
+    }
+],
   "indigenous-texas-history-native-nations": [
     {
       label: "Texas Historical Commission — Indigenous Texas and Exploration",

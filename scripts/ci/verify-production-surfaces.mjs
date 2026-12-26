@@ -9,6 +9,10 @@ const runId = process.env.GITHUB_RUN_ID ?? Date.now().toString();
 const summaryPath = process.env.GITHUB_STEP_SUMMARY;
 
 const surfaces = [
+  ['cisco-history-article', '/article/cisco-santa-claus-bank-robbery', 'What happened in Cisco in 1927?'],
+  ['cisco-history-countylink', '/county/eastland', '/article/cisco-santa-claus-bank-robbery'],
+  ['cisco-history-hublink', '/texas-history', '/article/cisco-santa-claus-bank-robbery'],
+  ['cisco-history-sitemap', '/sitemap.xml', '/article/cisco-santa-claus-bank-robbery'],
   // THC National Register acceptance: live, cache-busted SSR after canonical Worker deploy.
   // Listing dates, individual nomination stages and review date must ship together.
   ['thc-landmark-heading', '/texas-historic-landmarks', 'newly recognized historic places'],

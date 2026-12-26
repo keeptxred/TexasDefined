@@ -5,6 +5,7 @@
  */
 const COMMONS_CC_BY_SA_4 = "https://creativecommons.org/licenses/by-sa/4.0/";
 const commonsRights = [
+  { file: "Downtown_Cisco_1.jpg", creator: "Renelibrary" },
   { file: "Celina_High_School,_Friday_Night_Football.jpg", creator: "Heidi Knapp" },
   { file: "Bart_Coan_Field_from_west.jpg", creator: "Fortguy" },
   { file: "Panna_Maria_(1_of_1).jpg", creator: "Renelibrary" },

@@ -156,7 +156,42 @@ for (const slug of [
   }
 }
 
+const ciscoSantaClausBankRobberyStub: Article = {
+  "id": "evergreen-cisco-santa-claus-bank-robbery",
+  "brandId": "texasdefined",
+  "slug": "cisco-santa-claus-bank-robbery",
+  "title": "Cisco Santa Claus Bank Robbery: 1927 History",
+  "dek": "Explore Cisco’s 1927 Santa Claus bank robbery, its impact on Eastland County, original historical records and the preserved downtown landmark.",
+  "category": "texas-history",
+  "hero": {
+    "src": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Downtown_Cisco_1.jpg?width=1600",
+    "alt": "Downtown Cisco in 2015, including the former First National Bank building",
+    "width": 4272,
+    "height": 2848,
+    "credit": "Renelibrary · November 22, 2015 · CC BY-SA 4.0 · Wikimedia Commons · may be resized or cropped for display"
+  },
+  "authorId": "a-marisol",
+  "publishedAt": "2026-12-26",
+  "updatedAt": "2026-12-26",
+  "readingMinutes": 7,
+  "tags": [
+    "Cisco Texas",
+    "Eastland County",
+    "Santa Claus bank robbery",
+    "Texas history",
+    "historic landmarks",
+    "Texas archives"
+  ],
+  "featured": false,
+  "sourceName": "Texas Historical Commission — First National Bank marker",
+  "sourceUrl": "https://atlas.thc.texas.gov/Details/5133001782",
+  "body": [],
+  "relatedCollections": [],
+  "relatedDestinations": []
+};
+
 export const historicSupportingStubs: Article[] = [
+  ciscoSantaClausBankRobberyStub,
   indigenousTexasHistoryNativeNationsStub,
   texasBeforeUnitedStatesStub,
   texasCattleRanchingHistoryGuideStub,
@@ -166,6 +201,7 @@ export const historicSupportingStubs: Article[] = [
 
 export async function loadHistoricSupportingArticle(brandId: string, slug: string): Promise<Article | null> {
   if (brandId !== "texasdefined") return null;
+  if (slug === ciscoSantaClausBankRobberyStub.slug) return import("./cisco-santa-claus-bank-robbery").then((module) => module.ciscoSantaClausBankRobberyArticle);
   if (slug === indigenousTexasHistoryNativeNationsStub.slug) return import("./indigenous-texas-history-native-nations").then((module) => module.indigenousTexasHistoryNativeNationsArticle);
   if (slug === texasBeforeUnitedStatesStub.slug) return import("./texas-before-united-states-how-texas-began").then((module) => module.texasBeforeUnitedStatesArticle);
   if (slug === texasCattleRanchingHistoryGuideStub.slug) return import("./texas-cattle-ranching-history-guide").then((module) => module.texasCattleRanchingHistoryGuideArticle);
