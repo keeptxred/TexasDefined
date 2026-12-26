@@ -306,7 +306,7 @@ const TEXASDEFINED_GSC_SSR_OVERRIDES: Record<string, TechnicalSeoOverride> = imp
     description: "LJT Fest returns to Stephenville April 19-24, 2027. Find official ticket and camping links plus Melody Mountain Ranch and Erath County planning details.",
   },
   "/event/fulton-oysterfest": {
-    title: "Fulton Oysterfest 2027: Dates, Tickets & Guide",
+    title: "Fulton Oysterfest 2027: Dates & Visitor Guide",
     description: "Plan Fulton Oysterfest March 4–7, 2027: daily festival hours, $2/$5 admission, cash-only food vendors and visitor tips for Fulton, Texas.",
   },
   "/article/texas-colorado-river-guide": {
