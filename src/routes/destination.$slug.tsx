@@ -497,6 +497,10 @@ const indexable = audit.readyForIndexing && (isPrimaryTripPlannerDestination(des
           ? "Explore Comanche, Texas: Old Cora Courthouse, Fleming Oak, the Bull Durham mural, Frisco depot, county museum and practical walking tips."
           : destination.slug === "albert-bessie-kronkosky-state-natural-area"
           ? "Plan Kronkosky State Natural Area: opening dates, 26 miles of trails, cabin and camping choices, $6 day use, accessible exhibits and TPWD alerts."
+          : destination.slug === "cooper-lake-state-park"
+          ? "Plan Cooper Lake State Park visits: choose Doctors Creek or South Sulphur, compare camping and boat ramps, and check TPWD closures and fire rules."
+          : destination.slug === "lake-mineral-wells-state-park"
+          ? "Plan Lake Mineral Wells State Park and Trailway: explore climbing, camping and trails, and check TPWD access notices and primitive fire restrictions."
           : destination.slug === "martin-creek-lake-state-park-rv-area"
           ? "Compare 56 Martin Creek Lake State Park RV sites, 30/50-amp hookups, $17–$20 rates, park rules, campsite photos and reservations."
           : isGainesvilleMedalMuseum

@@ -110,6 +110,8 @@ for (const token of [
 for (const [route, description, terms] of [
   ['Naskila Leggett', casinoSnippetRoute.match(/const seoDescription = guide\.slug === "naskila-leggett"\s*\?\s*"([^"]*)"/)?.[1], ['24/7', '10314 US 59 N', 'temporary casino', '300+ electronic bingo machines']],
   ['Galveston Bay', destinationSnippetRoute.match(/destination\.slug === "galveston-bay"\s*\?\s*"([^"]*)"/)?.[1], ['largest estuary', 'shoreline access', 'Seabrook and Texas City.']],
+  ['Cooper Lake State Park', destinationSnippetRoute.match(/destination\.slug === "cooper-lake-state-park"\s*\?\s*"([^"]*)"/)?.[1], ['Doctors Creek or South Sulphur', 'camping and boat ramps', 'TPWD closures and fire rules.']],
+  ['Lake Mineral Wells State Park', destinationSnippetRoute.match(/destination\.slug === "lake-mineral-wells-state-park"\s*\?\s*"([^"]*)"/)?.[1], ['climbing, camping and trails', 'TPWD access notices', 'primitive fire restrictions.']],
 ]) {
   if (!description || cleanMetaDescription(description) !== description || !terms.every((term) => description.includes(term)) || !description.endsWith('.')) {
     failures.push(route + ' GSC description must retain its full verified wording within the published snippet budget.');
