@@ -56,7 +56,7 @@ export function validateOutletContracts(read=path=>readFileSync(path,'utf8')){
   assert.match(text,/window\.addEventListener\("texasdefined:camping-guide-hydrated", scheduleSync\)/);
   if(path==='public/expedia-travel.js'){
    assert.match(text,/async function syncSurface\(\) \{[\s\S]*?if \(campingOutletPending\(\)\) return;[\s\S]*?const version = \+\+syncVersion;/);
-   assert.match(text,/async function mountStayNearby\(context, target\) \{\s*if \(campingOutletPending\(\) \|\| !isMonetizationEligible\(\)\) return false;[\s\S]*?if \(!selection\.length \|\| campingOutletPending\(\) \|\| !isMonetizationEligible\(\)\) return false;/);
+   assert.match(text,/async function mountStayNearby\(context, target\) \{\s*if \(!isMonetizationEligible\(\)\) return false;\s*if \(campingOutletPending\(\)\) return false;[\s\S]*?if \(!selection\.length \|\| !isMonetizationEligible\(\)\) return false;\s*if \(campingOutletPending\(\)\) return false;/);
   }else{
    assert.match(text,/function sync\(\) \{[\s\S]*?if \(campingOutletPending\(\)\) return;[\s\S]*?addStyles\(\);\s*syncBookingChoice\(\);\s*syncOwnerReferral\(\);/);
   }
