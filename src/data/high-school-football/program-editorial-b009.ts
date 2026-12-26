@@ -2005,13 +2005,13 @@ const BATCH009_EDITORIAL: Record<string, FootballProgramEditorial> = {
         {
           "date": "2026-11-12",
           "opponent": "Ysleta",
-          "site": "Home",
+          "site": "Neutral",
           "result": "W 86-0"
         },
         {
           "date": "2026-11-19",
           "opponent": "Springtown",
-          "site": "Away",
+          "site": "Neutral",
           "result": "L 23-41"
         }
       ]
@@ -2037,6 +2037,20 @@ const BATCH009_EDITORIAL: Record<string, FootballProgramEditorial> = {
         "body": "Canyon ISD promoted Lofton after Cummings entered district administration.",
         "sourceUrl": "https://www.presspass.news/2026/05/12/canyon-isd-announces-jeff-lofton-as-the-new-west-plains-head-football-coach/",
         "sourceLabel": "Press Pass Sports board decision"
+      },
+      {
+        "date": "2026-11-12",
+        "title": "Bi-district playoff in Midland",
+        "body": "West Plains beat Ysleta 86-0 in Midland. The game was at a neutral site, not West Plains' regular home field.",
+        "sourceUrl": "https://www.myplainview.com/canyon/sports/article/west-plains-shuts-ep-ysleta-86-0-class-4a-div-22529663.php",
+        "sourceLabel": "Local game report confirms the Midland playoff location"
+      },
+      {
+        "date": "2026-11-19",
+        "title": "Area playoff in Sweetwater",
+        "body": "The season ended with a 23-41 loss to Springtown. West Plains High's official event calendar places the varsity playoff in Sweetwater, so the game is recorded at a neutral site.",
+        "sourceUrl": "https://wphs.canyonisd.net/event_view?calIDref=webcal.wphs%40canyonisd.net&eventDate=2026-11-19&event_id=_8p1jcd256d1jiba58l24cb9k8cs46ba28cs3eb9i6h13ac9o6ss48e1m84&feed_type=google",
+        "sourceLabel": "West Plains High official November 19 playoff event"
       }
     ],
     "overview": [

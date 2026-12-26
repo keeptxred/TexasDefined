@@ -3659,6 +3659,38 @@ for (const marker of [
   'All UIL 6A football districts',
 ]) requireText(districtDetailBody, marker, 'Specific 6A district-to-statewide-list contextual navigation');
 
+// Exact historical neutral-site correction: designated playoff home/away does not establish physical venue.
+{
+  const source = read('src/data/high-school-football/program-editorial-b009.ts');
+  const dossier = read('docs/football-authority/schools/canyon-west-plains.md');
+  const mainRoute = read('src/routes/texas-high-school-football-teams_.$slug.lazy.tsx');
+  const countyRoute = read('src/routes/$kind.$slug.lazy.tsx');
+  try {
+    const block = source.split('const BATCH009_EDITORIAL: Record<string, FootballProgramEditorial> = ')[1];
+    const school = JSON.parse(block.split('\n};')[0]+'\n}')['canyon-west-plains'];
+    const expected = [
+      ['2026-11-12','Ysleta','W 86-0','https://www.myplainview.com/canyon/sports/article/west-plains-shuts-ep-ysleta-86-0-class-4a-div-22529663.php'],
+      ['2026-11-19','Springtown','L 23-41','https://wphs.canyonisd.net/event_view?calIDref=webcal.wphs%40canyonisd.net&eventDate=2026-11-19&event_id=_8p1jcd256d1jiba58l24cb9k8cs46ba28cs3eb9i6h13ac9o6ss48e1m84&feed_type=google','https://www.myplainview.com/canyon/sports/article/springtown-uses-strong-second-half-eliminate-west-22541687.php'],
+    ];
+    for (const [date,opponent,result,...sources] of expected) {
+      const matches = school.season.games.filter(game => game.date === date);
+      if (matches.length !== 1 || matches[0].opponent !== opponent || matches[0].result !== result ||
+          matches[0].site !== 'Neutral' || matches[0].district === true)
+        errors.push('West Plains historical neutral playoff row mismatch: '+date);
+      if (!school.milestones.some(m => m.date === date && m.sourceUrl === sources[0]) ||
+          !sources.every(url => dossier.includes(url)))
+        errors.push('West Plains exact playoff venue evidence missing: '+date);
+    }
+    if (school.slug !== 'canyon-west-plains' ||
+        !mainRoute.includes("'canyon-west-plains': 'randall'") ||
+        !countyRoute.includes("slug: 'canyon-west-plains'"))
+      errors.push('West Plains campus identity/reciprocal county changed');
+  } catch (error) {
+    errors.push('West Plains exact neutral-playoff source guard could not parse editorial: '+String(error));
+  }
+}
+
+
 if (errors.length) {
   console.error('High-school football platform validation failed:');
   for (const error of errors) console.error(`- ${error}`);
