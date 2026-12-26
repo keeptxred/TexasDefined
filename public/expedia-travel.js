@@ -676,7 +676,14 @@
       document.documentElement.dataset.tdStateFairHydrated !== "1";
   }
 
+  function campingOutletPending() {
+    return normalizePath() === "/best-places-to-go-camping-in-texas" &&
+      !document.querySelector('[data-td-camping-guide-hydrated="1"]');
+  }
+
   async function syncSurface() {
+    // The camping finder is a lazy outlet; root readiness alone is too early.
+    if (campingOutletPending()) return;
     // EventsLandingPage is lazy; the root-ready event can precede its hydration.
     if (normalizePath() === "/events" && document.documentElement.dataset.tdEventsLandingHydrated !== "1") return;
     if (/^\/sports\/teams\/[a-z0-9-]+\/?$/.test(window.location.pathname) && !document.querySelector('[data-pro-team-hydrated="true"]')) return;
@@ -764,10 +771,10 @@
   }
 
   async function mountStayNearby(context, target) {
-    if (!isMonetizationEligible()) return false;
+    if (campingOutletPending() || !isMonetizationEligible()) return false;
     const data = await loadStayData();
     const selection = selectStayNearby(data, context);
-    if (!selection.length || !isMonetizationEligible()) return false;
+    if (!selection.length || campingOutletPending() || !isMonetizationEligible()) return false;
     const node = typeof target === "string" ? document.querySelector(target) : target;
     if (!node) return false;
     const surface = buildStaySurface(context, selection);
@@ -807,6 +814,7 @@
     window.addEventListener("texasdefined:mcallen-day-trips-hydrated", scheduleSync);
     window.addEventListener("texasdefined:battleship-article-hydrated", scheduleSync);
     window.addEventListener("texasdefined:tierra-blanca-hydrated", scheduleSync);
+    window.addEventListener("texasdefined:camping-guide-hydrated", scheduleSync);
     for (const method of ["pushState", "replaceState"]) {
       const original = history[method];
       history[method] = function (...args) {
