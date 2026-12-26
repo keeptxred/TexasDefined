@@ -94,7 +94,10 @@ function parseTPWDClosures(text, park) {
 const SOMERVILLE_SLUG = "lake-somerville-state-park";
 const SOMERVILLE_DELIMITER = "\n=== SOMERVILLE DATED OPERATOR RECORD ===\n";
 function verifiedSomervilleWindows(text) {
-  const blocks = text.split(SOMERVILLE_DELIMITER);
+  // TPWD emits literal numeric CR/LF entities in its formatted closure list.
+  // Normalize only presentation whitespace in this source-specific contract.
+  const blocks = text.split(SOMERVILLE_DELIMITER).map(block =>
+    block.replace(/&#(?:13|10);|&#x(?:d|a);/gi, " ").replace(/\s+/g, " ").trim());
   if (blocks.length !== 4 || /\b(?:cancelled|canceled|reopened|no longer closed)\b/i.test(blocks.slice(1).join(" "))) return false;
   const [alert, birch, trail, nails] = blocks;
   const section = /Unit Closures\s+([\s\S]*?)Only permitted hunters will be allowed on these dates\./i.exec(alert)?.[1];
@@ -268,6 +271,18 @@ if (process.argv.includes("--self-test")) {
   ];
   const somerville = sources.find(x => x.destinationSlug === SOMERVILLE_SLUG);
   const somervilleFixture = fixtures[5];
+  const parts = somervilleFixture.split(SOMERVILLE_DELIMITER);
+  // Actual Dec26 TPWD alert serialized each unit-list line with numeric CRs.
+  const actualFormat = [parts[0].replace("Unit Closures ", "Unit Closures &#13; ")
+    .replaceAll("following dates: ", "following dates: &#13; &#13; ")
+    .replaceAll(" The ", " &#13; The ")
+    .replaceAll(" 4 p.m.", " &#13; 4 p.m.")
+    .replace(" Only permitted hunters", " &#13; Only permitted hunters"), ...parts.slice(1)].join(SOMERVILLE_DELIMITER);
+  assert.equal(isVerified(somerville, actualFormat), true);
+  assert.equal(isVerified(somerville, actualFormat.replaceAll("&#13;", "&#xD;")), true);
+  assert.equal(isVerified(somerville, actualFormat.replace("&#13;", "&#9999;")), false);
+  assert.equal(isVerified(somerville, actualFormat.replace("Jan. 8 to 5 p.m. on Jan. 10", "Jan. 8 to 5 p.m. on Jan. 11")), false);
+
   for (const [oldPart,newPart] of [
     ["January 05, 2027","January 05, 2028"],
     ["4 p.m. on Jan. 12 to 5 p.m. on Jan. 15","4 p.m. on Jan. 12 to noon on Jan. 15"],

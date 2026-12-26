@@ -1,0 +1,98 @@
+name: Texas title and acreage calculator authority
+on:
+  schedule:
+    - cron: '17 12 1 * *'
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'src/lib/financial/texas-title-premium.ts'
+      - 'src/lib/financial/texas-acre-conversion.ts'
+      - 'src/routes/texas-title-insurance-calculator*.tsx'
+      - 'src/routes/texas-acreage-converter*.tsx'
+      - 'src/data/property/title-premium-source.receipt.json'
+      - 'scripts/data/refresh-texas-title-premium.py'
+      - 'scripts/data/refresh-texas-title-premium.test.py'
+      - 'scripts/data/texas-title-acreage-authority.test.mjs'
+      - '.github/workflows/texas-title-acreage-authority.yml'
+permissions:
+  contents: read
+jobs:
+  focused:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node --experimental-strip-types --test scripts/data/texas-title-acreage-authority.test.mjs
+      - run: python3 scripts/data/refresh-texas-title-premium.test.py
+      - name: Reconcile exact official rate schedule
+        if: github.event_name == 'pull_request'
+        run: |
+          if ! command -v pdftotext >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends poppler-utils
+          fi
+          command -v pdftotext
+          python3 scripts/data/refresh-texas-title-premium.py --verify-current
+  refresh:
+    if: github.event_name != 'pull_request' && github.ref_name == 'main'
+    needs: focused
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    concurrency:
+      group: texas-title-premium-maintenance
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Reconcile current effective TDI HTML, chart PDF, commissioner order and existing rules
+        id: official
+        run: |
+          set -o pipefail
+          if ! command -v pdftotext >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends poppler-utils
+          fi
+          command -v pdftotext
+          python3 scripts/data/refresh-texas-title-premium.py 2>&1 | tee title-source-maintenance.log
+      - name: Validate old frozen examples and current official exact chart
+        run: node --experimental-strip-types --test scripts/data/texas-title-acreage-authority.test.mjs
+      - name: Open protected corrective PR only for exact material change
+        uses: peter-evans/create-pull-request@v7
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          branch: automation/texas-title-premium-source-refresh
+          commit-message: 'Update verified current Texas title insurance premium schedule'
+          title: 'Refresh verified Texas title insurance premium schedule'
+          body: 'Deterministic update only after locating the current effective TDI chart from the official landing, reconciling all 151 small brackets, seven bands and seven worked examples against the original PDF, corroborating the commissioner order, and retaining unchanged existing rules and fee evidence. Protected review, native verification and signed deployment remain required.'
+          add-paths: |
+            src/data/property/title-premium-source.receipt.json
+            src/lib/financial/texas-title-premium.ts
+      - name: Preserve durable corrective review if current source/rules cannot be safely reconciled
+        if: failure() && steps.official.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          title='Texas title rate source needs corrective review'
+          n=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "$title in:title" --json title --jq '[.[]|select(.title=="Texas title rate source needs corrective review")]|length')
+          if [ "$n" = 0 ]; then
+            gh issue create --repo "$GITHUB_REPOSITORY" --title "$title" --body "Exact official reconciliation failed in https://github.com/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID. Investigate and repair parser/source/rates/rules/fee with original documents and a protected corrective PR; no automatic rate or verification-date restamp occurred."
+          fi
+      - name: Preserve original-source reconciliation receipt or failure
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: texas-title-source-maintenance
+          path: title-source-maintenance.log
+          if-no-files-found: warn
+          retention-days: 7

@@ -580,16 +580,19 @@ test('Armed Forces Bowl December 2026 reader update retains exact edition and op
   assert.match(row, /endDate: "2026-12-23"/);
   assert.match(row, /UTSA Roadrunners and Air Force Falcons/);
   assert.match(row, /11–2 and Air Force at 9–3/);
-  assert.match(row, /Air Force is the home team on the east sideline; UTSA is on the west/);
-  assert.match(row, /gate guidance is 2:30–3 p\.m\., while the stadium FAQ specifies 3 p\.m\.; these are not guaranteed gate-access times/);
+  assert.match(row, /Air Force was listed as the home team on the east sideline and UTSA on the west/);
+  assert.match(row, /gate guidance was 2:30–3 p\.m\., while the stadium FAQ specified 3 p\.m\.; neither guaranteed individual access/);
   const visiblePlanning = row.slice(row.indexOf("planningNotes: ["), row.indexOf("officialUrl:"));
-  assert.match(visiblePlanning, /Kickoff is scheduled for 4:30 p\.m\. Central on December 23, 2026, with ESPN coverage\./);
-  assert.match(row, /dedicated fan-fest timeline lists parking opening at 12:30 p\.m\. Central and the Tailgate Outpost running 1–4 p\.m\. in Lot 6 east of the stadium/);
-  assert.match(row, /relative parking and fan-fest times imply different openings/);
-  assert.match(row, /official game-day parking map and confirm your specific lot and gate time/);
+  assert.match(visiblePlanning, /For the December 23 edition, kickoff was scheduled for 4:30 p\.m\. Central with ESPN coverage\./);
+  assert.match(row, /dedicated fan-fest schedule listed parking at 12:30 p\.m\. Central and the Tailgate Outpost from 1–4 p\.m\. in Lot 6 east of the stadium/);
+  assert.match(row, /general FAQ implied different parking and fan-fest times/);
+  assert.match(row, /Do not treat these past-edition details as next-edition instructions/);
   assert.doesNotMatch(row, /parking opening at noon|Tailgate Outpost at 1:30 p\.m\./i);
-  assert.match(row, /cashless.*clear bags.*does not allow strollers/);
-  assert.match(row, /up to four complimentary tickets.*verify status and availability/);
+  assert.match(row, /cashless.*clear bags.*no strollers/);
+  assert.match(row, /up to four complimentary tickets.*eligible veterans and military members/);
+  assert.match(row, /That kickoff time has passed; consult the official game centers for the result/);
+  assert.match(row, /Next edition|next edition’s date and matchup have not been verified/i);
+  assert.doesNotMatch(row, /Kickoff is scheduled|before leaving|before travel|final score|won the game/i);
   assert.match(row, /sourceCheckedAt: "2026-12-22"/);
   assert.doesNotMatch(row, /plans to announce the teams|participating teams remain unannounced|guaranteed tickets/i);
   const authority = fs.readFileSync(path.join(process.cwd(), 'src/data/major-event-authority.server.ts'), 'utf8');
@@ -597,11 +600,15 @@ test('Armed Forces Bowl December 2026 reader update retains exact edition and op
   assert.ok(sourceStart >= 0);
   const sources = authority.slice(sourceStart, authority.indexOf('\n  ],', sourceStart));
   for (const url of ['/new-and-media/utsa-and-air-force-to-meet-in-24th-annual-lockheed-martin-armed-forces-bowl','/faqs','/amon-g-carter-stadium/faqs','/ticket-options','/tailgate-outpost','/game-day-parking']) assert.ok(sources.includes('https://www.armedforcesbowl.com'+url));
+  assert.ok(sources.includes('https://goutsa.com/boxscore/9183'));
+  assert.ok(sources.includes('https://goairforcefalcons.com/game-center/27496'));
+  assert.match(authority,/profile\.slug === "the-armed-forces-bowl" && profile\.startDate === "2026-12-23"/);
 });
 
 
-test('Moody holiday search titles remain intact without changing visitor-facing event names', () => {
+test('Holiday search titles remain intact without changing visitor-facing event names', () => {
   const cases = [
+    ['src/data/major-event-expanded-authority-tranche45.server.ts','johnson-city-christmas-lights-spectacular','Johnson City Christmas Lights Spectacular 2026–27','Johnson City Christmas Lights Spectacular 2026–27'],
     ['src/data/major-event-expanded-authority-tranche57.server.ts','moody-gardens-ice-land','Moody Gardens ICE LAND: Caribbean Christmas 2026–27','Moody Gardens ICE LAND 2026–27: Visitor Guide'],
     ['src/data/major-event-expanded-authority-tranche59.server.ts','moody-gardens-holiday-in-the-gardens','Moody Gardens Holiday in the Gardens 2026–27','Moody Gardens Holiday in the Gardens 2026–27'],
   ];
@@ -615,4 +622,74 @@ test('Moody holiday search titles remain intact without changing visitor-facing 
     assert.ok((title+' | Texas Defined').length <= 68);
     assert.doesNotMatch(title, /[:,&]$/);
   }
+});
+
+test('December 2026 Cotton, Sun and Texas Bowl guides use confirmed matchup, local clock and specific arrival evidence', () => {
+  const profiles = fs.readFileSync('src/data/tournaments/verified-profiles.ts', 'utf8');
+  const authority = fs.readFileSync('src/data/major-event-authority.server.ts', 'utf8');
+  const slice = (s, key, end) => {
+    const start = s.indexOf(key);
+    assert.ok(start >= 0, key);
+    return s.slice(start, s.indexOf(end, start));
+  };
+  const row = slug => slice(profiles, 'slug: "' + slug + '"', '\n  },');
+  const linked = slug => slice(authority, '"' + slug + '": [', '\n  ],');
+  const c = row('the-cotton-bowl-classic'), s = row('the-sun-bowl'), t = row('the-texas-bowl');
+  for(const [record, date, home] of [[c,'2027-01-01','https://cottonbowl.com/'],[s,'2026-12-31','https://sunbowl.org/'],[t,'2026-12-31','https://www.kinderstexasbowl.com/']]) {
+    assert.ok(record.includes('startDate: "' + date + '"'));
+    assert.ok(record.includes('endDate: "' + date + '"'));
+    assert.ok(record.includes('sourceCheckedAt: "2026-12-23"'));
+    assert.ok(record.includes('officialUrl: "' + home + '"'));
+    assert.doesNotMatch(record, /teams (?:are not yet confirmed|still unannounced)|not confirmed teams|unannounced kickoff|guaranteed admission rates/i);
+  }
+  for (const phrase of ['No. 11 seed Iowa (11–2) against No. 3 seed Notre Dame (11–1)','11 a.m. Central on January 1, 2027','8 a.m. Central in the East and West Plazas','A game ticket is required','reported a sellout December 19','not guaranteed admission','not a confirmed stadium gate opening']) assert.ok(c.includes(phrase), phrase);
+  for (const phrase of ['SMU (7–5) against No. 15 UCLA (10–3)','noon Mountain Standard Time, 1 p.m. Central','December 30, 4–10 p.m. Mountain','December 31, 8:30–11:30 a.m. Mountain','Game admission is separate','6 a.m. Mountain','requires purchase by December 30','no game-day parking permit sales']) assert.ok(s.includes(phrase), phrase);
+  assert.doesNotMatch(s, /Glory Field/);
+  for (const phrase of ['Baylor (6–6) against Missouri (7–5)','6:30 p.m. Central','venue: "Reliant Stadium"','original name returned in August 2026','former name NRG Stadium and the address 1 NRG Parkway','2:30 p.m. Central','do not rely on event-day availability','Yellow Lot 35 via Gate 16B','proper placard and paid pass','12 × 6 × 12 inches','requires a free RSVP','included with a game ticket']) assert.ok(t.includes(phrase), phrase);
+  assert.match(authority, /const venue = profile\.venue;/);
+  assert.doesNotMatch(authority, /const venue = profile\.slug === "the-texas-bowl"/);
+  for (const url of ["https://cottonbowl.com/news/2026/12/19/football-iowa-notre-dame-set-for-the-2027-cfp-quarterfinal-at-the-91st-goodyear-cotton-bowl-classic","https://attstadium.com/events/2027-cfp-quarterfinal-at-the-91st-goodyear-cotton-bowl-classic/"]) assert.ok(linked('the-cotton-bowl-classic').includes(url),url);
+  for (const url of ["https://sunbowl.org/news-and-media/news/sun-bowl-association-selects-smu-and-no-15-ucla-to-play-in-the-93rd-annual-old-el-paso-sun-bowl","https://sunbowl.org/events/old-el-paso-sun-bowl-fan-fiesta-presented-by-el-paso-live","https://sunbowl.org/events/sun-bowl-pregame-fan-party-presented-by-visit-el-paso","https://sunbowl.org/plan-your-game-day/parking-and-tailgating","https://sunbowl.org/plan-your-game-day/stadium-policies"]) assert.ok(linked('the-sun-bowl').includes(url),url);
+  for (const url of ["https://www.kinderstexasbowl.com/insider/2026-kinders-texas-bowl-team-announcement","https://www.kinderstexasbowl.com/parking-arrival-texas-bowl","https://www.kinderstexasbowl.com/tickets","https://www.kinderstexasbowl.com/bowl-week","https://www.houstontexans.com/stadium/"]) assert.ok(linked('the-texas-bowl').includes(url),url);
+});
+
+test('First Responder, Alamo and Johnson City Lights exact late-December 2026 reader corrections', () => {
+  const row = (file, slug) => {
+    const content = fs.readFileSync(file, 'utf8');
+    const i = content.indexOf('slug: "'+slug+'"');
+    assert.ok(i >= 0, slug);
+    return content.slice(i, content.indexOf('\n  },', i));
+  };
+  const f = row('src/data/tournaments/verified-profiles.ts','the-first-responder-bowl');
+  const a = row('src/data/major-event-expanded-authority-tranche36.server.ts','valero-alamo-bowl');
+  const j = row('src/data/major-event-expanded-authority-tranche45.server.ts','johnson-city-christmas-lights-spectacular');
+  for (const s of [f,a,j]) assert.match(s,/sourceCheckedAt: "2026-12-23"/);
+  for (const [s,dates] of [[f,['2027-01-02','2027-01-02']],[a,['2026-12-29','2026-12-29']],[j,['2026-11-27','2027-01-03']]]) {
+    assert.ok(s.includes('startDate: "'+dates[0]+'"'));
+    assert.ok(s.includes('endDate: "'+dates[1]+'"'));
+  }
+  for(const phrase of ['Memphis (8–4) against Louisiana Tech (9–4)','2:30 p.m. Central','Louisiana Tech is the home team on the east sideline','11:30 a.m.','Fan Zone at noon','12:30 p.m.','gates at 1 p.m.','no campus RV lot','subject to current availability','ticket policy requires admission tickets for all ages','exception for lap children under age two','published provisions conflict','verify the child’s admission directly']) assert.ok(f.includes(phrase),phrase);
+  assert.match(f,/summary: "Memphis and Louisiana Tech meet .* January 2, 2027 at 2:30 p\.m\. Central on ABC\."/);
+  assert.doesNotMatch(f,/Participating teams remain unannounced|ticket launch are pending/);
+  const authority=fs.readFileSync('src/data/major-event-authority.server.ts','utf8');
+  const index=authority.indexOf('"the-first-responder-bowl": [');
+  const links=authority.slice(index,authority.indexOf('\n  ],',index));
+  for(const suffix of ['/faqs','/tickets','/game-day-parking','/news/2026/12/6/memphis-and-louisiana-tech-to-meet-in-servpro-first-responder-bowl']) assert.ok(links.includes('https://www.firstresponderbowl.com'+suffix));
+  for(const phrase of ['No. 18 Houston (9–3) against No. 17 Oregon (8–4)','8 p.m. Central','5 p.m. general box-office opening','6 p.m. stadium doors','including children, needs a digital ticket','no onsite sales','free Ricos River Rally on December 27 at 5 p.m.','ticketed kickoff luncheon on December 28 at noon','free public Fan Zone on December 29, 4–7:30 p.m.','Sideline Party at The Espee requires a ticket','not assume public access to media-only activities','/18-houston-to-face-17-oregon-in-2026-valero-alamo-bowl/','/celebrate-the-holidays-in-san-antonio/']) assert.ok(a.includes(phrase),phrase);
+  assert.doesNotMatch(a,/Wait for the December 6|Week 13 projections/);
+  for(const phrase of ['general lighting is from about 5:45 p.m. until midnight','PEC headquarters display has its own 6 p.m.–midnight hours','Courthouse is at 101 E. Pecan Drive','headquarters oak-tree display is at 201 S. Avenue F','open free nightly 6 p.m.–midnight through January 3, 2027','December 23 and December 26–31','not December 24–25','Do not assume parking at the PEC headquarters is available']) assert.ok(j.includes(phrase),phrase);
+  assert.doesNotMatch(j,/PEC display at 101 E\. Pecan/);
+});
+
+test('December 24 source reconciliation keeps full and targeted reviews distinct', () => {
+  const inventory = collectEventPageRefreshInventory();
+  const bySlug = new Map(inventory.permanent.map(e => [e.slug, e]));
+  assert.ok(bySlug.get('johnson-city-christmas-lights-spectacular').sourceCheckedAt >= '2026-12-23');
+  assert.ok(bySlug.get('concho-christmas-tour-of-lights').sourceCheckedAt >= '2026-12-24');
+  const holiday = fs.readFileSync('src/data/major-event-expanded-authority-tranche57.server.ts','utf8');
+  const concho = holiday.slice(holiday.indexOf('slug: "concho-christmas-tour-of-lights"'), holiday.indexOf('\n  },',holiday.indexOf('slug: "concho-christmas-tour-of-lights"')));
+  for(const phrase of ['December 31 as 6–9 p.m.', 'Thursday until 10 p.m.', 'both dates are past', 'no admission fee', 'suggested $8 donation','community-hosts']) assert.ok(concho.includes(phrase),phrase);
+  const sand = fs.readFileSync('src/data/major-event-expanded-authority-tranche15.server.ts','utf8');
+  for(const phrase of ['official 2027 event page confirmed January 7–16','Etix ticket seller','individual ticket inventory, prices','https://ectorcountycoliseum.com/event/sandhills-stock-show-rodeo-2027/','An AXS listing for January 17']) assert.ok(sand.includes(phrase),phrase);
+  assert.ok(bySlug.get('sandhills-stock-show-rodeo').sourceUrl === 'https://sandhillsstockshow.com/' || bySlug.get('sandhills-stock-show-rodeo').sourceUrl === 'https://sandhillsssr.com/');
 });

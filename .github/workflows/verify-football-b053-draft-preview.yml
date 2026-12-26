@@ -1,0 +1,58 @@
+name: Football Batch053 draft source and local reader preview
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths:
+      - '**/*b053*'
+      - '**/*BATCH053*'
+permissions:
+  contents: read
+jobs:
+  draft-preview:
+    if: github.event.pull_request.draft == true
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Verify 12 school source candidates and existing protected registry
+        run: |
+          node --test scripts/ci/football-b053-*.test.mjs
+          node scripts/data/validate-high-school-football-platform.mjs
+      - name: Apply temporary draft-only local reader adapters
+        run: |
+          if [ "$(node -p "require('./docs/football-authority/REGISTRY.json').batch.state")" = VERIFIED_BATCH_053_COMPLETE ]; then
+            node --input-type=module -e "import {certifiedBatch053} from './scripts/ci/football-b053-intake.mjs';import {readFileSync} from 'node:fs';if(!certifiedBatch053(JSON.parse(readFileSync('docs/football-authority/REGISTRY.json','utf8'))))process.exit(1)"
+            echo 'Exact completed B053 projection verified; no temporary overlay required.'
+          elif [ "$(node -p "require('./docs/football-authority/REGISTRY.json').batch.number")" = 53 ]; then
+            node --experimental-strip-types scripts/ci/verify-football-b053-production.mjs --check-bootstrap
+            echo 'Exact formal B053 registry and integrated reader code verified; do not apply temporary overlay twice.'
+          else
+            node scripts/ci/football-b053-preview-overlay.mjs --apply-preview
+          fi
+      - name: Install locked dependencies and compile local preview
+        run: |
+          npm ci --no-audit --no-fund
+          npm run build
+      - name: Prepare runner Chrome and isolated driver
+        run: |
+          CHROME_BIN="$(command -v google-chrome || command -v chromium || command -v chromium-browser)"
+          test -n "$CHROME_BIN"
+          echo "CHROME_BIN=$CHROME_BIN" >> "$GITHUB_ENV"
+          npm install --prefix /tmp/td-b053-qa --no-save --no-package-lock --ignore-scripts playwright-core@1.56.1
+      - name: Test 12 prepared campus pages at three widths in local Chrome
+        run: node scripts/ci/verify-football-b053-draft-browser.mjs
+      - name: Retain local preview report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: b053-draft-local-reader-preview
+          path: artifacts/b053-draft-preview/
+          if-no-files-found: warn
+          retention-days: 14

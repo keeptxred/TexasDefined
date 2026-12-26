@@ -96,6 +96,22 @@ for (const row of followUp.approvals) {
   reviewedSources.set(row.url, {...row, reviewedAt: followUp.reviewedAt});
 }
 assert.equal(followUpUrls.size, 0);
+// Independently rechecked exact December 24 artifact and current source bytes.
+const december24 = approvedSourceEvidence.december24;
+assert.equal(december24.reviewedAt, "2026-12-24");
+assert.equal(december24.researchIssue, 8008);
+assert.equal(december24.proof.runId, 51654470745);
+assert.equal(december24.proof.artifactId, 17794874876);
+assert.equal(december24.proof.sha256, "500fee33411225d1c7de263b5c2d0558743a9e5c60507fcf0775081c04f34501");
+assert.equal(december24.approvals.length, 2);
+const december24Urls = new Set(["https://tpwd.texas.gov/state-parks/lake-mineral-wells","https://tpwd.texas.gov/state-parks/cooper-lake/alert"]);
+for (const row of december24.approvals) {
+  assert.ok(december24Urls.delete(row.url) && reviewedSources.has(row.url)
+    && /^[a-f0-9]{64}$/.test(row.sha256) && row.comparison?.length > 60,
+    "Unreviewed or duplicated December 24 camping source");
+  reviewedSources.set(row.url, {...row, reviewedAt: december24.reviewedAt});
+}
+assert.equal(december24Urls.size, 0);
 const hasExactReviewedSource = (url, digest) =>
   Boolean(digest && reviewedSources.get(url)?.sha256 === digest &&
     reviewedSources.get(url).reviewedAt <= new Date().toISOString().slice(0, 10));
@@ -137,6 +153,19 @@ if (process.argv.includes("--self-test")) {
     "A newer changed official source must still fail closed");
   assert.equal(hasExactReviewedSource("https://example.com/no-research", reviewedWitness.sha256), false,
     "A digest cannot authorize a different official URL");
+  for (const row of december24.approvals) {
+    assert.equal(hasExactReviewedSource(row.url, row.sha256), true);
+    assert.equal(hasExactReviewedSource(row.url, "0".repeat(64)), false);
+    assert.equal(hasExactReviewedSource("https://example.com/no-research", row.sha256), false);
+  }
+  assert.equal(hasExactReviewedSource(december24.approvals[0].url, "3a7a4e030528eaa94a625c2bd72af1e0278d2bf771757ac82cfc4ce1cb8d1e3a"), false);
+  const mineral = fs.readFileSync(path.join(directory, "profiles-wave7.ts"), "utf8");
+  const cooper = fs.readFileSync(path.join(directory, "profiles-wave9.ts"), "utf8");
+  assert.ok(mineral.includes("does not lift the primitive-area ground-fire rule"));
+  assert.ok(cooper.includes("Doctors Creek (Dec. 13) permits only contained-fuel fires"));
+  assert.ok(cooper.includes("the park remains open; reserve online or use the self-pay station"));
+  assert.ok(cooper.includes("The Coyote Run scheduled hunt closure ended Dec. 21"));
+  assert.ok(cooper.includes("10 p.m. Jan. 8 to 8 a.m. Jan. 11, 2027"));
   const editorialFixture = 'const EDITORIAL_UPDATED_AT = "2026-11-04";';
   assert.equal(/const EDITORIAL_UPDATED_AT = "(\d{4}-\d{2}-\d{2})";/.exec(editorialFixture)?.[1], "2026-11-04");
   assert.equal((Date.parse("2027-02-03T00:00:00Z")-Date.parse("2026-11-04T00:00:00Z"))/86400000 > 90, true,

@@ -1,0 +1,373 @@
+{
+  "status": "DRAFT_PREVIEW_ONLY",
+  "baseline": "7f4a2f7484c8c1e10a871ba39b2e79caa888f420",
+  "registryBlob": "8eb8e44625673345c1555b9d2d398c8ac7182831",
+  "registryCounts": {
+    "VERIFIED": 1099,
+    "NOT_REVIEWED": 193
+  },
+  "conditional": [],
+  "holds": [],
+  "existingHolds": [
+    "mesquite-ptaa",
+    "pathway-academy",
+    "pawnee",
+    "priddy",
+    "san-antonio-legacy",
+    "san-perlita"
+  ],
+  "sharedIntegration": {
+    "src/data/high-school-football/football-program-profile.server.ts": {
+      "preimage": "685c890721f83e4434d17854bffdaa9564e33539",
+      "replacements": [
+        [
+          "import { getBatch045FootballEditorial } from './program-editorial-b045';",
+          "import { getBatch053FootballEditorial } from './program-editorial-b053';\nimport { getBatch045FootballEditorial } from './program-editorial-b045';"
+        ],
+        [
+          "?? getBatch045FootballEditorial(canonicalSlug)",
+          "?? getBatch053FootballEditorial(canonicalSlug) ?? getBatch045FootballEditorial(canonicalSlug)"
+        ]
+      ]
+    },
+    "src/routes/texas-high-school-football-teams_.$slug.lazy.tsx": {
+      "preimage": "f7c04df639232ceb071a5e3882eed6dfe4240973",
+      "replacements": [
+        [
+          "import { BATCH045_COUNTY_EDGES } from '@/data/high-school-football/batch045-county-edges';",
+          "import { BATCH053_COUNTY_EDGES } from '@/data/high-school-football/batch053-county-edges';\nimport { BATCH045_COUNTY_EDGES } from '@/data/high-school-football/batch045-county-edges';"
+        ],
+        [
+          "...Object.fromEntries(BATCH045_COUNTY_EDGES.map(({ slug, county }) => [slug, county])),",
+          "...Object.fromEntries(BATCH053_COUNTY_EDGES.map(({ slug, county }) => [slug, county])), ...Object.fromEntries(BATCH045_COUNTY_EDGES.map(({ slug, county }) => [slug, county])),"
+        ]
+      ]
+    },
+    "src/routes/$kind.$slug.lazy.tsx": {
+      "preimage": "96bc0ceb9fb9c91727b5e356253b9d698468d938",
+      "replacements": [
+        [
+          "import { BATCH045_COUNTY_EDGES } from '@/data/high-school-football/batch045-county-edges';",
+          "import { BATCH053_COUNTY_EDGES } from '@/data/high-school-football/batch053-county-edges';\nimport { BATCH045_COUNTY_EDGES } from '@/data/high-school-football/batch045-county-edges';"
+        ],
+        [
+          "...BATCH045_COUNTY_EDGES.filter((edge) => edge.county === entity.slug).map(({ name, slug, context }) => ({ name, slug, context })),",
+          "...BATCH053_COUNTY_EDGES.filter((edge) => edge.county === entity.slug).map(({ name, slug, context }) => ({ name, slug, context })), ...BATCH045_COUNTY_EDGES.filter((edge) => edge.county === entity.slug).map(({ name, slug, context }) => ({ name, slug, context })),"
+        ]
+      ]
+    },
+    "src/data/high-school-football/school-identities.ts": {
+      "preimage": "26b7f43354b2ced2a3837b6d94ace48935300ee8",
+      "replacements": [
+        [
+          "  // Batch045 ordinary source-backed identities; two held rows excluded.",
+          "  // Draft Batch053 source-backed identity candidates; keep prior exact identities.\n  {\"slug\":\"wolfe-city\",\"mascot\":\"Wolves\",\"sourceUrl\":\"https://www.wcisd.net/o/wchs/live-feed\",\"sourceLabel\":\"Official school or district mascot evidence\",\"verifiedAt\":\"2026-12-18\"},\n  {\"slug\":\"woodsboro\",\"mascot\":\"Eagles\",\"sourceUrl\":\"https://www.wisd.net/our-district/about-our-district\",\"sourceLabel\":\"Official school or district mascot evidence\",\"verifiedAt\":\"2026-12-18\"},\n  {\"slug\":\"woodson\",\"mascot\":\"Cowboys\",\"sourceUrl\":\"https://woodsonisd.net/\",\"sourceLabel\":\"Official school or district mascot evidence\",\"verifiedAt\":\"2026-12-18\"},\n  {\"slug\":\"woodville\",\"mascot\":\"Eagles\",\"sourceUrl\":\"https://www.woodvilleeagles.org/documents/athletics/20909\",\"sourceLabel\":\"Official school or district mascot evidence\",\"verifiedAt\":\"2026-12-18\"},\n  {\"slug\":\"wortham\",\"mascot\":\"Bulldogs\",\"sourceUrl\":\"https://www.worthamisd.org/page/bulldogs-athletics\",\"sourceLabel\":\"Official school or district mascot evidence\",\"verifiedAt\":\"2026-12-18\"},\n  {\"slug\":\"yoakum\",\"mascot\":\"Bulldogs\",\"sourceUrl\":\"https://highschool.yoakumisd.net/about-us/welcome\",\"sourceLabel\":\"Official school or district mascot evidence\",\"verifiedAt\":\"2026-12-18\"},\n  {\"slug\":\"yorktown\",\"mascot\":\"Wildcats\",\"sourceUrl\":\"https://yisd.org/en-US\",\"sourceLabel\":\"Official school or district mascot evidence\",\"verifiedAt\":\"2026-12-18\"},\n  {\"slug\":\"zapata\",\"mascot\":\"Hawks\",\"sourceUrl\":\"https://zhs.zcisd.org/campus-profile\",\"sourceLabel\":\"Official school or district mascot evidence\",\"verifiedAt\":\"2026-12-18\"},\n  {\"slug\":\"zephyr\",\"mascot\":\"Bulldogs\",\"sourceUrl\":\"https://zephyrisd.net/athletics/\",\"sourceLabel\":\"Official school or district mascot evidence\",\"verifiedAt\":\"2026-12-18\"},\n  // Batch045 ordinary source-backed identities; two held rows excluded."
+        ]
+      ]
+    }
+  },
+  "cohort": [
+    {
+      "slug": "wolfe-city",
+      "id": "uil:wolfe-city",
+      "classification": "2A",
+      "division": 1,
+      "district": 9,
+      "format": "11-Man"
+    },
+    {
+      "slug": "wolfforth-frenship",
+      "id": "uil:wolfforth-frenship",
+      "classification": "5A",
+      "division": 1,
+      "district": 2,
+      "format": "11-Man"
+    },
+    {
+      "slug": "woodsboro",
+      "id": "uil:woodsboro",
+      "classification": "2A",
+      "division": 2,
+      "district": 16,
+      "format": "11-Man"
+    },
+    {
+      "slug": "woodson",
+      "id": "uil:woodson",
+      "classification": "1A",
+      "division": 2,
+      "district": 10,
+      "format": "6-Man"
+    },
+    {
+      "slug": "woodville",
+      "id": "uil:woodville",
+      "classification": "3A",
+      "division": 2,
+      "district": 12,
+      "format": "11-Man"
+    },
+    {
+      "slug": "wortham",
+      "id": "uil:wortham",
+      "classification": "2A",
+      "division": 2,
+      "district": 8,
+      "format": "11-Man"
+    },
+    {
+      "slug": "wylie",
+      "id": "uil:wylie",
+      "classification": "6A",
+      "division": null,
+      "district": 9,
+      "format": "11-Man"
+    },
+    {
+      "slug": "wylie-east",
+      "id": "uil:wylie-east",
+      "classification": "6A",
+      "division": null,
+      "district": 9,
+      "format": "11-Man"
+    },
+    {
+      "slug": "yoakum",
+      "id": "uil:yoakum",
+      "classification": "3A",
+      "division": 1,
+      "district": 13,
+      "format": "11-Man"
+    },
+    {
+      "slug": "yorktown",
+      "id": "uil:yorktown",
+      "classification": "2A",
+      "division": 2,
+      "district": 15,
+      "format": "11-Man"
+    },
+    {
+      "slug": "zapata",
+      "id": "uil:zapata",
+      "classification": "4A",
+      "division": 1,
+      "district": 16,
+      "format": "11-Man"
+    },
+    {
+      "slug": "zephyr",
+      "id": "uil:zephyr",
+      "classification": "1A",
+      "division": 2,
+      "district": 12,
+      "format": "6-Man"
+    }
+  ],
+  "candidates": [
+    {
+      "slug": "wolfe-city",
+      "nces": "484635005280",
+      "county": "hunt",
+      "mascot": "Wolves",
+      "identity": "https://www.wcisd.net/o/wchs/live-feed",
+      "verifiedAt": "2026-12-18",
+      "watch": "https://www.wcisd.net/page/football/"
+    },
+    {
+      "slug": "wolfforth-frenship",
+      "nces": "481983001945",
+      "county": "lubbock",
+      "mascot": "Tigers",
+      "identity": "https://www.frenship.net/apps/pages/index.jsp?uREC_ID=837036&type=d&pREC_ID=1166210",
+      "verifiedAt": "2026-09-19",
+      "watch": "https://fhs.frenship.net/apps/pages/index.jsp?pREC_ID=2212895&type=d&uREC_ID=772256"
+    },
+    {
+      "slug": "woodsboro",
+      "nces": "484638005282",
+      "county": "refugio",
+      "mascot": "Eagles",
+      "identity": "https://www.wisd.net/our-district/about-our-district",
+      "verifiedAt": "2026-12-18",
+      "watch": "https://www.wisd.net/departments/athletics/eagle-athletics"
+    },
+    {
+      "slug": "woodson",
+      "nces": "484641005285",
+      "county": "throckmorton",
+      "mascot": "Cowboys",
+      "identity": "https://woodsonisd.net/",
+      "verifiedAt": "2026-12-18",
+      "watch": "https://woodsonisd.net/athletics"
+    },
+    {
+      "slug": "woodville",
+      "nces": "484644005286",
+      "county": "tyler",
+      "mascot": "Eagles",
+      "identity": "https://www.woodvilleeagles.org/documents/athletics/20909",
+      "verifiedAt": "2026-12-18",
+      "watch": "https://www.woodvilleeagles.org/page/sports-schedules"
+    },
+    {
+      "slug": "wortham",
+      "nces": "484647005290",
+      "county": "freestone",
+      "mascot": "Bulldogs",
+      "identity": "https://www.worthamisd.org/page/bulldogs-athletics",
+      "verifiedAt": "2026-12-18",
+      "watch": "https://www.worthamisd.org/page/bulldogs-athletics"
+    },
+    {
+      "slug": "wylie",
+      "nces": "484653005295",
+      "county": "collin",
+      "mascot": "Pirates",
+      "identity": "https://www.wylieisd.net/our-community/bonds/bond-2019/floor-plan-maps",
+      "verifiedAt": "2026-09-20",
+      "watch": "https://athletics.wylieisd.net/schools/whs/mens-football/whs-football-calendar"
+    },
+    {
+      "slug": "wylie-east",
+      "nces": "484653011511",
+      "county": "collin",
+      "mascot": "Raiders",
+      "identity": "https://wehs.wylieisd.net/our-school/about-us/school-songs",
+      "verifiedAt": "2026-09-20",
+      "watch": "https://athletics.wylieisd.net/schools/wehs/mens-football/wehs-football-calendar"
+    },
+    {
+      "slug": "yoakum",
+      "nces": "484662005299",
+      "county": "dewitt",
+      "mascot": "Bulldogs",
+      "identity": "https://highschool.yoakumisd.net/about-us/welcome",
+      "verifiedAt": "2026-12-18",
+      "watch": "https://www.yoakumisd.net/athletics/athletics-calendar"
+    },
+    {
+      "slug": "yorktown",
+      "nces": "484665005303",
+      "county": "dewitt",
+      "mascot": "Wildcats",
+      "identity": "https://yisd.org/en-US",
+      "verifiedAt": "2026-12-18",
+      "watch": "https://yisd.org/en-US/athletics-af1ffc62"
+    },
+    {
+      "slug": "zapata",
+      "nces": "484671005351",
+      "county": "zapata",
+      "mascot": "Hawks",
+      "identity": "https://zhs.zcisd.org/campus-profile",
+      "verifiedAt": "2026-12-18",
+      "watch": "https://www.zcisd.org/athletics"
+    },
+    {
+      "slug": "zephyr",
+      "nces": "484677005356",
+      "county": "brown",
+      "mascot": "Bulldogs",
+      "identity": "https://zephyrisd.net/athletics/",
+      "verifiedAt": "2026-12-18",
+      "watch": "https://zephyrisd.net/schedules/"
+    }
+  ],
+  "watchBlob": "239fab92a8de7b22423311bcb048b68b2c756c28",
+  "watchEnrollment": "PROPOSED_ONLY; formal intake must rebind to current watch, append exact sources, allowlist exact domains, preserve historical pins and schedule capacity/active correction workflow. Never deploy a draft. With accrued successor cohorts, check planned 25-probe weekly rotation capacity; a third weekly run may be required for the quarterly cadence. Do not alter active monitor or trigger a dispatch in this preview.",
+  "sourceWatchProposal": [
+    {
+      "slug": "wolfe-city",
+      "url": "https://www.wcisd.net/page/football/",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "wolfforth-frenship",
+      "url": "https://fhs.frenship.net/apps/pages/index.jsp?pREC_ID=2212895&type=d&uREC_ID=772256",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "woodsboro",
+      "url": "https://www.wisd.net/departments/athletics/eagle-athletics",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "woodson",
+      "url": "https://woodsonisd.net/athletics",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "woodville",
+      "url": "https://www.woodvilleeagles.org/page/sports-schedules",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "wortham",
+      "url": "https://www.worthamisd.org/page/bulldogs-athletics",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "wylie",
+      "url": "https://athletics.wylieisd.net/schools/whs/mens-football/whs-football-calendar",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "wylie-east",
+      "url": "https://athletics.wylieisd.net/schools/wehs/mens-football/wehs-football-calendar",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "yoakum",
+      "url": "https://www.yoakumisd.net/athletics/athletics-calendar",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "yorktown",
+      "url": "https://yisd.org/en-US/athletics-af1ffc62",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "zapata",
+      "url": "https://www.zcisd.org/athletics",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    },
+    {
+      "slug": "zephyr",
+      "url": "https://zephyrisd.net/schedules/",
+      "contentFingerprint": null,
+      "lastObservedAt": null
+    }
+  ],
+  "expectedExistingIdentities": [
+    {
+      "slug": "wolfforth-frenship",
+      "match": true,
+      "source": "https://www.frenship.net/apps/pages/index.jsp?uREC_ID=837036&type=d&pREC_ID=1166210",
+      "verifiedAt": "2026-09-19"
+    },
+    {
+      "slug": "wylie",
+      "match": true,
+      "source": "https://www.wylieisd.net/our-community/bonds/bond-2019/floor-plan-maps",
+      "verifiedAt": "2026-09-20"
+    },
+    {
+      "slug": "wylie-east",
+      "match": true,
+      "source": "https://wehs.wylieisd.net/our-school/about-us/school-songs",
+      "verifiedAt": "2026-09-20"
+    }
+  ]
+}

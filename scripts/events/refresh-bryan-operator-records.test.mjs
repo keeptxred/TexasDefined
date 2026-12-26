@@ -12,3 +12,17 @@ test('unchanged official structured event does not restamp; reinstatement requir
 test('unrelated main notice cannot cancel a non-visible edition',()=>{assert.equal(evaluate(row,html().replace('<h1>'+pin.name+'</h1>','<h1>Another event</h1>'),pin.url).state,'review');});
 
 test('a separate structured event on the page prevents an inferred cancellation',()=>{assert.equal(evaluate(row,html([event,{...event,name:'Unrelated event'}]),pin.url).state,'review');});
+
+test('Station 36 general operator listing cannot imply cancellation or date rollover',()=>{const key='bryan-station-36-christmas-eve-dinner:2026-12-24',source=exactSources[key].url;const row={slug:'bryan-station-36-christmas-eve-dinner',startDate:'2026-12-24',startTime:'4:00 PM',endTime:'9:00 PM',status:'scheduled',summary:'Original',lastVerifiedAt:'2026-12-23'};const listed='<main><h2>Christmas Eve Dinner</h2><p>Dec 24, 4:00PM - 9:00PM</p><p>120 S. Main St.</p></main>';assert.equal(evaluate(row,listed,source).state,'review');assert.equal(evaluate(row,listed.replace('Dec 24','Dec 25'),source).state,'review');const raw='const operatorRecords: TexasEventRecord[] = '+JSON.stringify([row])+';';assert.deepEqual(reconcile(raw,{[key]:evaluate(row,listed,source)},'2026-12-24'),{changed:0,content:raw});});
+
+test('exact church non-main adapter confirms unchanged only with matching structured, visible and map evidence',()=>{
+ const key='bryan-st-andrews-music-play:2027-01-08',p=exactSources[key],u=p.url;
+ const row={slug:'bryan-st-andrews-music-play',startDate:'2027-01-08',startTime:'9:30 AM',endTime:'10:30 AM',status:'scheduled'};
+ const e={'@type':'Event',name:p.name,url:u,eventStatus:'https://schema.org/EventScheduled',startDate:'2027-01-08T09:30:00-06:00',endDate:'2027-01-08T10:30:00-06:00',location:{name:'Saint Andrew&#8217;s Episcopal Church',address:{streetAddress:p.address,addressLocality:'Bryan',postalCode:'77803'}},offers:{price:'0',priceCurrency:'USD'}};
+ const markers=JSON.stringify([{title:'Saint Andrew’s Episcopal Church',address:'217 W. 26th Street\nBryan,\nTX\n77803\nUnited States'}]).replaceAll('"','&quot;');
+ const html=(event=e)=>'<h1 class="entry-title">'+p.name+'</h1><article id="event_article_event_article_abc_10000444"><div class="ecs-event-description">Class information</div><span class="decm_date">January 8, 2027</span><span class="decm_date">9:30 am</span><span class="decm_venue">Saint Andrew&#8217;s Episcopal Church</span><span class="decm_price">Free</span></article><article id="event_article_event_article_def_10000444"><div class="wt26-tec-leaflet-map" data-markers="'+markers+'"></div></article><script type="application/ld+json">'+JSON.stringify(event)+'</script>';
+ assert.equal(evaluate(row,html(),u).state,'unchanged');
+ for(const h of [html().replace(p.name+'</h1>','Other event</h1>'),html().replace('January 8, 2027</span>','January 1, 2027</span>'),html().replace('9:30 am</span>','10:30 am</span>'),html().replace('decm_price">Free','decm_price">Paid'),html().replace('Street\\nBryan','Street\\nDallas'),html().replace('abc_10000444','abc_999'),html().replace('Class information','This event has been cancelled'),html({...e,eventStatus:'https://schema.org/EventCancelled'}),html({...e,endDate:'2027-01-08T10:45:00-06:00'}),html({...e,offers:{price:'5',priceCurrency:'USD'}}),html([e,e]),html([e,{...e,name:'Other event'}])])assert.equal(evaluate(row,h,u).state,'review');
+ assert.equal(evaluate({...row,status:'cancelled'},html(),u).state,'review');
+ assert.equal(evaluate(row,html(),'https://example.org/').state,'review');
+});

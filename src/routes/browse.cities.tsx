@@ -5,7 +5,7 @@ import { CITY_AUTHORITY_SLUGS, cityAuthorityPath } from "@/data/city-authority-i
 import { absoluteUrl, buildMeta, canonicalLink, jsonLd } from "@/lib/seo";
 
 const description =
-  "Browse Texas cities and towns by county and region, compare source-backed relocation context for cities and suburbs, then verify exact-address details with official school, tax, utility, flood, insurance and transportation sources.";
+  "Browse Texas cities and towns by county and region. Search 1,230 legal municipalities and compare historical Census housing and household data.";
 const cityAnchor = (slug: string) => `city-${slug}`;
 
 export const Route = createFileRoute("/browse/cities")({

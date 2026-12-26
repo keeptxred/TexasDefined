@@ -1,3 +1,4 @@
+import {batch046PreAssignmentView} from './football-b046-intake.mjs';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 export const B045_BASE_BLOB='7cbcf573e35b022ba7263d566caccaa1275b4ee4';
@@ -15,11 +16,31 @@ export function assignBatch045(reg){
  for(const [slug,batch] of [['mesquite-ptaa',34],['pathway-academy',39],['pawnee',39],['priddy',41]]){const hold=reg.schoolRecords.filter(x=>x.slug===slug);assert.equal(hold.length,1);assert.equal(hold[0].batch,batch);assert.equal(hold[0].status,'NOT_REVIEWED');}
  return {...reg,batch:B045_ASSIGNMENT,schoolRecords:reg.schoolRecords.map(r=>ids.has(r.id)?{...r,batch:45}:r)};
 }
-export function batch045PreAssignmentView(reg){
+function pendingPreAssignmentView(reg){
  if(!same(reg?.batch,B045_ASSIGNMENT)||!Array.isArray(reg?.schoolRecords)||reg.completedBatches?.length!==44)return reg;
  const rows=reg.schoolRecords.filter(r=>r.batch===45);
  if(!same(rows.map(r=>[r.id,r.slug,r.url]),B045_ROWS)||rows.some(r=>r.status!=='NOT_REVIEWED'||r.actualProductionVerified===true))return reg;
  const prior={...reg,batch:reg.completedBatches.at(-1),schoolRecords:reg.schoolRecords.map(r=>ids.has(r.id)?{...r,batch:null}:r)};
  try{return blob(prior)===B045_BASE_BLOB&&same(assignBatch045(prior),reg)?prior:reg;}catch{return reg;}
 }
-export function batch045LiveEvidenceScope(reg){if(reg?.batch?.number!==45)return false;assert.notEqual(batch045PreAssignmentView(reg),reg,'invalid exact B045 assignment');return true;}
+export function batch045PreAssignmentView(reg){return pendingPreAssignmentView(batch045PendingView(reg));}
+export function batch045LiveEvidenceScope(reg){if(reg?.batch?.number!==45||certifiedBatch045(reg))return false;assert.notEqual(pendingPreAssignmentView(reg),reg,'invalid exact B045 assignment');return true;}
+
+export const B045_CERTIFIED_STATE='VERIFIED_BATCH_045_COMPLETE_WITH_TWO_RESERVED_HOLDS';
+const APPROVAL=Object.freeze({"questionMessageId": "Sentinel_fcb89c6d2d1c819191468568173c5a2a", "responseMessageId": "Sentinel_45c8ba795930819180cd132e9fb5a6e4"});
+const READY=B045_ASSIGNMENT.slugs.filter(s=>!B045_HELD_SLUGS.includes(s));
+const CLAIMS=Object.freeze({"status":"VERIFIED","implementationEvidence":"Exact signed Chrome and independent original ZIP audit","actualProductionVerified":true,"manualAccessibilityAccepted":false,"schoolPhotoReuseRightsAccepted":false,"editorialHumanSignoff":false,"technicalBrowserRun":51452220936,"acceptanceEvidenceArtifact":17712188912,"productionWorkerVersion":"feeddd3e-d075-462c-838d-c4c47b6ec2a3","verifiedDeploymentGitSha":"58aa0637c675d08404f9b3e23f563f2a4301051c","verifiedGithubWorkerLedgerDeploymentId":8805063777});
+const PROOF=Object.freeze({"sourceCommit":"58aa0637c675d08404f9b3e23f563f2a4301051c","deploymentRunId":51447871169,"deploymentRunAttempt":1,"ledgerId":8805063777,"worker":"feeddd3e-d075-462c-838d-c4c47b6ec2a3","chromeRunId":51452220936,"chromeRunAttempt":1,"chromeJobId":158996280051,"artifactId":17712188912,"artifactBytes":127192776,"artifactSha256":"05f30c9325aecd75485ac5237fe5d61d00d191a1599765cd05ac167783045e69","schoolCount":23,"viewports":[1366,390,320],"schoolCasesPassed":69,"countyCasesPassed":23,"heldStatusCasesPassed":12,"supportCasesPassed":24,"independentPngDecodes":105,"googleSitemapEligible":15,"googlebotStagedBingOnly":8,"manifestGitBlob":"32f88377aecb637eda76323869aab5f061bce5e0","officialSourceWatchGitBlob":"239fab92a8de7b22423311bcb048b68b2c756c28","officialSourceWatchWorkflowGitBlob":"b9378fb84df0b672896075683bd93b11b1b02f39"});
+const COMPLETE=Object.freeze({...B045_ASSIGNMENT,state:B045_CERTIFIED_STATE,selectionRule:'Exactly 23 ordinary technical certifications from Batch045, with two reserved holds, authorized for this batch only',individuallyVerified:23,remainingAssigned:2,currentSchool:null,nextSchool:null,implementedOnBranch:23,remainingToImplement:2,remainingToVerify:2,notes:'San Antonio Legacy duplicate alias and San Perlita unverified varsity remain reserved in Batch045 and NOT_REVIEWED. No next assignment or Google indexing, manual accessibility, photo rights or human editorial signoff claims.',heldNotReviewed:B045_HELD_SLUGS,oneTimeApproval:APPROVAL,technicalAcceptance:PROOF});
+export function graduateBatch045(reg){
+ assert.match(APPROVAL.responseMessageId,/^Sentinel_[a-f0-9]+$/,'exact affirmative owner response required');assert.notEqual(APPROVAL.responseMessageId,APPROVAL.questionMessageId);
+ assert.equal(blob(reg),'f7fb2ebf535c37210dc50c2d5da384e076821756','exact pending B045');assert.notEqual(pendingPreAssignmentView(reg),reg,'exact pending source required');
+ return {...reg,counts:{...reg.counts,VERIFIED:1099,NOT_REVIEWED:193},batch:COMPLETE,schoolRecords:reg.schoolRecords.map(row=>row.batch===45&&READY.includes(row.slug)?{...row,...CLAIMS}:row),completedBatches:[...reg.completedBatches,COMPLETE]};
+}
+export function batch045PendingView(reg){
+ const successor=batch046PreAssignmentView(reg);if(successor!==reg)reg=successor;
+ if(!same(reg?.batch,COMPLETE)||!same(reg?.completedBatches?.at(-1),COMPLETE))return reg;
+ try{const pending={...reg,counts:{...reg.counts,VERIFIED:1076,NOT_REVIEWED:216},batch:B045_ASSIGNMENT,schoolRecords:reg.schoolRecords.map(row=>{if(row.batch!==45||!READY.includes(row.slug))return row;const restored={...row};for(const k of Object.keys(CLAIMS))if(k!=='status')delete restored[k];restored.status='NOT_REVIEWED';return restored;}),completedBatches:reg.completedBatches.slice(0,-1)};
+ return blob(pending)==='f7fb2ebf535c37210dc50c2d5da384e076821756'&&same(graduateBatch045(pending),reg)?pending:reg;}catch{return reg;}
+}
+export const certifiedBatch045=reg=>reg?.batch?.number===45&&batch045PendingView(reg)!==reg;

@@ -75,12 +75,12 @@ const records: MajorEventAuthorityRecord[] = [
     endDate: "2026-12-29",
     venue: "Alamodome",
     officialUrl: "https://www.alamobowl.com/",
-    sourceCheckedAt: "2026-11-27",
+    sourceCheckedAt: "2026-12-23",
     whyItMatters: "The Valero Alamo Bowl is one of San Antonio's largest annual sports-travel events, bringing a nationally televised postseason college football matchup to the Alamodome and surrounding it with Bowl Week fan programming downtown.",
     planningSections: [
-      { title: "Anchor the trip on December 29", body: "The Valero Alamo Bowl organization confirms the 2026 game for Tuesday, December 29 at 8 p.m. Central at the Alamodome, with national television coverage on ESPN." },
+      { title: "Anchor the trip on December 29", body: "The organizer’s December 11 matchup announcement confirms No. 18 Houston (9–3) against No. 17 Oregon (8–4) in the 34th Valero Alamo Bowl, Tuesday, December 29, 2026 at 8 p.m. Central at the Alamodome, on ESPN. Houston occupies the west sideline as the away team; Oregon is the home team on the east sideline." },
       { title: "Treat game day as a downtown event district", body: "The December 29 FAQ gives a 5 p.m. general box-office opening and 6 p.m. stadium doors. Everyone entering, including children, needs a digital ticket; parking permits are also digital and prepaid, with no onsite sales. Lots open at 10 a.m., except separately permitted Tailgate Town setup at 9 a.m. Confirm current parking availability and digital-wallet instructions." },
-      { title: "Wait for the December 6 team announcement before finalizing fan events", body: "The organizer's 2026 media schedule tentatively places the team announcement on Sunday, December 6 at 3 p.m. Central, with a head-coaches press conference at 4 p.m. The tentative calendar also lists a December 27 River Rally at 5 p.m. at Arneson River Theatre. The November Week 13 projections are not a finalized matchup. Confirm the public-access event schedule after December 6 rather than treating media-only sessions or projected teams as confirmed." },
+      { title: "Choose public Bowl Week events separately", body: "The organizer confirms the free Ricos River Rally on December 27 at 5 p.m. at Arneson River Theatre, a ticketed kickoff luncheon on December 28 at noon at Grand Hyatt San Antonio, and the free public Fan Zone on December 29, 4–7:30 p.m. in the Alamodome’s H-E-B North Plaza. The separate Sideline Party at The Espee requires a ticket. All times are Central; do not assume public access to media-only activities. Game admission and these separate events have their own terms." },
     ],
     relatedLinks: [
       { href: "/browse/counties#county-bexar", label: "Explore Bexar County", description: "Build more San Antonio stops around the bowl game." },
@@ -91,7 +91,10 @@ const records: MajorEventAuthorityRecord[] = [
       { label: "Valero Alamo Bowl 2026 game-date announcement", url: "https://www.alamobowl.com/gamedate2026/" },
       { label: "Valero Alamo Bowl official home page", url: "https://www.alamobowl.com/" },
       { label: "Valero Alamo Bowl game-day FAQ", url: "https://www.alamobowl.com/faqs/" },
-      { label: "Valero Alamo Bowl tentative 2026 media and team-announcement schedule", url: "https://www.alamobowl.com/media/media-schedule-information/" },
+      { label: "Official December 2026 matchup announcement", url: "https://www.alamobowl.com/18-houston-to-face-17-oregon-in-2026-valero-alamo-bowl/" },
+      { label: "Official public Bowl Week event schedule", url: "https://www.alamobowl.com/celebrate-the-holidays-in-san-antonio/" },
+      { label: "Official game-day transportation guidance", url: "https://www.alamobowl.com/game-day/transportation/" },
+      { label: "Valero Alamo Bowl December 21 media schedule (not public-admission guidance)", url: "https://www.alamobowl.com/media/media-schedule-information/" },
     ],
   },
 ];

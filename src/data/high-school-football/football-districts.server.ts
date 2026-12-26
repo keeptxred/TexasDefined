@@ -1,4 +1,5 @@
 import { isB039PathwayRemovedSlug, B039_PATHWAY_REVISED_ALIGNMENT } from './b039-held-football-status';
+import { isB050NotCurrentUil } from './batch050-program-status';
 import { MESQUITE_PTAA_FOOTBALL_SLUG, MESQUITE_PTAA_FOOTBALL_STATUS } from './mesquite-ptaa-football-status';
 import { footballClassificationRank, footballProgramProfilePath } from './program-slugs';
 import { UIL_FOOTBALL_PROGRAMS_2026, type UilFootballProgram } from './uil-football-alignments-2026.server';
@@ -60,7 +61,7 @@ const DISTRICT_BY_SLUG = new Map<string, UilFootballDistrictProfile>();
 
 for (const program of UIL_FOOTBALL_PROGRAMS_2026) {
   if (footballProgramProfilePath(program.schoolName).endsWith('/' + MESQUITE_PTAA_FOOTBALL_SLUG)) continue;
-  if (isB039PathwayRemovedSlug(footballProgramProfilePath(program.schoolName).split('/').at(-1))) continue;
+  if (isB039PathwayRemovedSlug(footballProgramProfilePath(program.schoolName).split('/').at(-1)) || isB050NotCurrentUil(footballProgramProfilePath(program.schoolName).split('/').at(-1))) continue;
   const slug = footballDistrictSlug(program.classification, program.division, program.district);
   const existing = DISTRICT_BY_SLUG.get(slug);
   const exactEnrollment = UIL_FOOTBALL_EXACT_ENROLLMENTS_2026_28[program.sourceSchoolName];
@@ -111,6 +112,7 @@ if (DISTRICT_BY_SLUG.size !== 192) {
 for (const district of DISTRICT_BY_SLUG.values()) {
   if (district.slug === '3a-division-ii-district-6') district.sourceUrl = MESQUITE_PTAA_FOOTBALL_STATUS.revisedAlignment;
   if (district.slug === '2a-division-ii-district-3') district.sourceUrl = B039_PATHWAY_REVISED_ALIGNMENT;
+  if (district.slug === '4a-division-ii-district-5') district.sourceUrl = 'https://www.uiltexas.org/files/alignments/4AD2FB_Rvsd2-27.pdf';
   if (district.slug === '1a-division-ii-district-12' || district.slug === '1a-division-ii-district-16') district.sourceUrl = 'https://www.uiltexas.org/files/alignments/1AD2FB_Rvsd6-15.pdf';
   district.programs.sort((left, right) => left.schoolName.localeCompare(right.schoolName));
 }

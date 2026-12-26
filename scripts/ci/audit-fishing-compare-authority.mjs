@@ -3,6 +3,7 @@
  * Scheduled by the existing fishing-lakes-directory-refresh GitHub workflow.
  * Never silently rewrites grades, advisories or source review dates.
  */
+import { fishingSourceError } from "./fishing-source-error.mjs";
 import fs from "node:fs";
 
 const network = fs.readFileSync("src/data/fishing/statewide-lake-network.ts", "utf8");
@@ -71,7 +72,7 @@ async function checkTpWd(entry) {
     }
     checks.push({ kind: "tpwd-fishery", lake: entry.slug, url, status: mismatches.length ? "review_required" : "matched", mismatches });
     errors.push(...mismatches.map((message) => entry.slug + ": " + message));
-  } catch (error) { checks.push({ kind: "tpwd-fishery", lake: entry.slug, url, status: "review_required", error: String(error) }); errors.push(entry.slug + ": " + String(error)); }
+  } catch (error) { checks.push({ kind: "tpwd-fishery", lake: entry.slug, url, status: "review_required", error: fishingSourceError(error, true) }); errors.push(entry.slug + ": " + fishingSourceError(error, true)); }
 }
 if (process.argv.includes("--remote")) {
   for (const entry of expected) await checkTpWd(entry);
@@ -80,7 +81,7 @@ if (process.argv.includes("--remote")) {
     const text = await readOfficial(url);
     if (!/Boat Ramp Status|boat ramps/i.test(text) || !/Diablo East/i.test(text)) throw new Error("NPS status headings changed");
     checks.push({ kind: "nps-access", lake: "amistad-reservoir", url, status: "source-reachable-not-live-status-certified" });
-  } catch (error) { checks.push({ kind: "nps-access", url, status: "review_required", error: String(error) }); errors.push("Amistad NPS: " + String(error)); }
+  } catch (error) { checks.push({ kind: "nps-access", url, status: "review_required", error: fishingSourceError(error, true) }); errors.push("Amistad NPS: " + fishingSourceError(error, true)); }
 }
 fs.mkdirSync(".artifacts", { recursive: true });
 const report = { checkedAt: at, mode: process.argv.includes("--remote") ? "remote" : "local", scope: "Three TPWD fishery baseline profiles and NPS Amistad source identity, plus source-contract checks. The existing 72-lake rotation separately checks official URLs. No claim of full 72-lake grade recertification or live ramp monitoring.", checks, errors };

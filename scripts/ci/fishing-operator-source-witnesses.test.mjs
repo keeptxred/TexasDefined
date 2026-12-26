@@ -84,8 +84,29 @@ test("government licensed fishing guide must match all identity clues in ONE off
 
 test("Adventure Texoma is distinct from similarly named Adventure Texoma Outdoors", () => {
   const proof = sourceForFishingGuideReview(guides.find(g => g.slug === "adventure-texoma-guide")).identity;
-  const matching = "<tr><td>Adventure Texoma</td><td>(903)744-6169</td><td>Lake Texoma</td></tr>";
+  const matching = "<tr><td>Adventure Texoma</td><td><a href=\"tel:(903)744-6169\">(903)744-6169</a></td><td>Texoma</td></tr>";
   const unrelated = "<tr><td>Adventure Texoma Outdoors</td><td>(903)814-5566</td><td>Lake Texoma</td></tr>";
   assert.equal(officialFishingGuideSingleRowMatches(matching + unrelated, proof), true);
   assert.equal(officialFishingGuideSingleRowMatches(unrelated, proof), false);
+});
+
+test("ODWC current witness matches exact aligned cells, not a partial or mixed row", () => {
+  const proof = sourceForFishingGuideReview(guides.find(g => g.slug === "adventure-texoma-guide")).identity;
+  assert.deepEqual(proof, ["Adventure Texoma", "(903)744-6169", "Texoma"]);
+  const row = "<tr><td>Adventure Texoma</td><td>(903)744-6169</td><td>Texoma</td></tr>";
+  assert.equal(officialFishingGuideSingleRowMatches(row, proof), true);
+  for (const bad of [
+    row.replace("Adventure Texoma", "Adventure Texoma Outdoors"),
+    row.replace("(903)744-6169", "(903)814-5566"),
+    row.replace("<td>Texoma</td>", "<td>Lake Texoma</td>"),
+    row.replace("<td>Texoma</td>", "<td>Texoma Marina</td>"),
+    "<tr><td>Texoma</td><td>(903)744-6169</td><td>Adventure Texoma</td></tr>",
+    "<tr><td>Adventure Texoma (903)744-6169 Texoma</td><td></td><td></td></tr>",
+    row.replace("</tr>", "<td>extra</td></tr>"),
+    row + row,
+    "<!--" + row + "-->",
+    "<script>" + row + "</script>",
+    "<template>" + row + "</template>",
+  ]) assert.equal(officialFishingGuideSingleRowMatches(bad, proof), false, bad);
+  assert.equal(officialFishingGuideSingleRowMatches(row, ["", proof[1], proof[2]]), false);
 });

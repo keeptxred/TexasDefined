@@ -5,6 +5,11 @@ on:
     branches:
       - main
   workflow_dispatch:
+    inputs:
+      expected_source_sha:
+        description: Optional exact current-main source SHA for guarded internal recovery
+        type: string
+        required: false
 
 permissions:
   actions: read
@@ -50,9 +55,17 @@ jobs:
 
       - name: Refuse obsolete source before expensive validation
         if: success()
+        env:
+          EXPECTED_SOURCE_SHA: ${{ inputs.expected_source_sha }}
         shell: bash
         run: |
           set -euo pipefail
+          if [[ -n "$EXPECTED_SOURCE_SHA" ]]; then
+            [[ "$EXPECTED_SOURCE_SHA" =~ ^[a-f0-9]{40}$ && "$EXPECTED_SOURCE_SHA" == "$GITHUB_SHA" ]] || {
+              echo '::error::Guarded recovery resolved a different source SHA; refusing Worker replacement.'
+              exit 1
+            }
+          fi
           latest_main="$(git ls-remote --exit-code origin refs/heads/main | awk '{print $1}')"
           if [[ ! "$latest_main" =~ ^[0-9a-f]{40}$ ]]; then
             echo '::error title=Cannot determine current main::Refusing Worker replacement without a verified main SHA.'
@@ -1392,6 +1405,7 @@ jobs:
         if: ${{ always() && steps.live_christmas_12_calendar.outcome == 'success' && steps.district5_browser_deps.outcome == 'success' && steps.change_scope.outputs.events == 'true' }}
         env:
           PRODUCTION_ORIGIN: https://texasdefined.com
+          EXPECTED_EVENT_WORKER_VERSION: ${{ steps.deployed_worker_version.outputs.version_id }}
         run: node scripts/ci/verify-events-mobile-browser.mjs
 
       - name: Preserve bounded event browser verification screenshots

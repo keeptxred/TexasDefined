@@ -143,3 +143,22 @@ test('repeated rate limiting stops that provider instead of hammering it',async(
   await assert.rejects(download('https://news.google.com/rss/search?q=b'),/paused/);
   assert.equal(calls,2);
 });
+
+test('HTTP 429 defers unsent logical lookups without miscounting requests or clearing incomplete coverage',async()=>{
+  let time=100000,calls=[];
+  const getText=createRssDownloader({now:()=>time,wait:async ms=>{time+=ms;},fetchImpl:async url=>{
+    calls.push(url);
+    return url.includes('google.com')?new Response('rate limited',{status:429,headers:{'Retry-After':'120'}}):new Response(xml);
+  }});
+  const state={today:'2026-11-20',summary:{affectedPages:2,overduePages:0,datedScoreReviewPages:2,unverifiedFixtures:1},
+    fixtures:[fixture],pages:['sample-one','sample-two'].map(slug=>({slug,kind:'team',reason:'dated-score-review',overdue:[],page:'https://texasdefined.com/texas-high-school-football-teams/'+slug,sourceFile:'test'}))};
+  const r=await conductResearch(state,{getText});
+  assert.equal(calls.length,2,'one actual request to each provider, no bypass');
+  assert.deepEqual([r.queryScheduled,r.queryAttempts,r.queryCompleted,r.queryFailures,r.queryAttemptFailures,r.queryProviderDeferred],[4,2,1,3,1,2]);
+  assert.equal(r.researchedGames[0].failures[0].providerDeferred,false);
+  assert.ok(r.additionalResearch.every(x=>x.failures.length===1&&x.failures[0].providerDeferred===true));
+  assert.match(reportMarkdown(r),/Scheduled|scheduled/);
+  assert.match(reportMarkdown(r),/\*\*Attempted:\*\* 2/);
+  assert.match(reportMarkdown(r),/\*\*Provider-deferred before request:\*\* 2/);
+  assert.equal(r.publication,false);
+});

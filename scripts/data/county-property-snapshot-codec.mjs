@@ -133,3 +133,12 @@ export function applyQuarantinedCountyRefresh(previous, results, quarantinedSlug
   }
   return next;
 }
+
+// Historical identity preservation, disjoint split and exact official map provenance.
+export function validateVerifiedCountyInventory(first,second,officialMap,requiredFirst=[],requiredSecond=[]) {
+  for(const slug of Object.keys(first)) if(Object.hasOwn(second,slug)) throw Error('duplicate county snapshot identity: '+slug);
+  for(const [rows,required] of [[first,requiredFirst],[second,requiredSecond]]) for(const slug of required) if(!Object.hasOwn(rows,slug)) throw Error('historical county identity missing: '+slug);
+  const merged={...first,...second};
+  for(const [slug,row] of Object.entries(merged)) if(!Object.hasOwn(officialMap,slug)||row.sourceUrls?.[0]!==officialMap[slug]) throw Error('county official provenance mismatch: '+slug);
+  return merged;
+}

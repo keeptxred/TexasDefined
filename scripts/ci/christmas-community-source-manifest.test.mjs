@@ -220,3 +220,135 @@ test("indexed TPWD coverage preserves exact prefix/date and sequential deduplica
   assert.deepEqual(expected.slice(rows.length).map(row => row.id),
     ["before", "after", "similar", "other", "parent", "child-after"]);
 });
+
+test("eight reviewed First Day activities enrich existing exact generated identities without adding or extending occurrences", () => {
+  const loader = readFileSync("src/data/events/tpwd-event-records.server.ts", "utf8")
+    .replace(/^import .*$/gm, "")
+    .replace(/^type TpwdItem = .*$/m, "")
+    .replace(" as const;", ";").replaceAll(" as const", "")
+    .replace("(item: TpwdItem): string | undefined", "(item)")
+    .replace("function matchPark(key: string)", "function matchPark(key)")
+    .replace("key as keyof typeof verifiedTpwdVisitorCenters", "key")
+    .replace("export function loadTpwdEventRecordsServer(now = new Date()): TexasEventRecord[]", "function loadTpwdEventRecordsServer(now = new Date())")
+    .replace("const result: TexasEventRecord[]", "const result")
+    .replace("catalog.events as TpwdItem[]", "catalog.events");
+  const dates = readFileSync("src/data/tpwd-calendar.ts", "utf8");
+  const matchPark = dates.slice(dates.indexOf("export function matchesTpwdPark("), dates.indexOf("export function getTpwdActivitiesForDestination("))
+    .replace("export function", "function").replace("destination: ParkIdentity, eventParkKey: string", "destination, eventParkKey");
+  const texasDay = dates.slice(dates.indexOf("export function texasLocalDate("), dates.indexOf("export function isTpwdCalendarFresh("))
+    .replace("export function", "function").replace("type: \"year\" | \"month\" | \"day\"", "type");
+  const url = readFileSync("src/data/tpwd-calendar-url.ts", "utf8").replace("export function", "function")
+    .replace("(occurrenceUrl: string): string | undefined", "(occurrenceUrl)");
+  const compile = new Function("catalog", "preservedExploreDestinations", matchPark + texasDay + url + loader + "\nreturn loadTpwdEventRecordsServer;");
+  const rows = [
+  [
+    "caprock-canyons",
+    "First Day Hikes",
+    "2027-01-01",
+    "https://tpwd.texas.gov/calendar/caprock-canyons/first-day-hikes/2027-01-01",
+    "Briscoe",
+    "9 and 11"
+  ],
+  [
+    "davis-mountains",
+    "Mile-High First Day Hike",
+    "2027-01-01",
+    "https://tpwd.texas.gov/calendar/davis-mountains/mile-high-1st-day-hike/2027-01-01",
+    "Jeff Davis",
+    "9 a.m."
+  ],
+  [
+    "fort-boggy",
+    "First Day Hikes",
+    "2027-01-01",
+    "https://tpwd.texas.gov/calendar/fort-boggy/first-day-hikes/2027-01-01",
+    "Leon",
+    "1.17-mile"
+  ],
+  [
+    "falcon",
+    "First Day Bird Walk",
+    "2027-01-01",
+    "https://tpwd.texas.gov/calendar/falcon/copy4_of_first-day-nature-hike/2027-01-01",
+    "Starr",
+    "1.5-mile"
+  ],
+  [
+    "south-llano-river",
+    "First Day Educational Hike!",
+    "2027-01-01",
+    "https://tpwd.texas.gov/calendar/south-llano-river/copy_of_first-day-hike-at-south-llano-river-state-park/2027-01-01",
+    "Kimble",
+    "1.6-mile"
+  ],
+  [
+    "lake-casa-blanca",
+    "First Day Hike - Osprey Hill",
+    "2027-01-01",
+    "https://tpwd.texas.gov/calendar/lake-casa-blanca/first-day-hikes/2027-01-01",
+    "Webb",
+    "10–11"
+  ],
+  [
+    "palo-duro-canyon",
+    "First Day Hike - Self Guided",
+    "2027-01-01",
+    "https://tpwd.texas.gov/calendar/palo-duro-canyon/copy2_of_first-day-hike-self-guided/2027-01-01",
+    "Randall",
+    "6 a.m."
+  ],
+  [
+    "seminole-canyon",
+    "First Day Hike 2027 (Self-Guided)",
+    "2027-01-01",
+    "https://tpwd.texas.gov/calendar/seminole-canyon/first-day-hike-2027-1/2027-01-01",
+    "Val Verde",
+    "0.75-mile"
+  ]
+];
+  const events = rows.map(([parkKey,title,startDate,officialUrl])=>({parkKey,title,startDate,officialUrl}));
+  const parks = rows.map(([park,,,,county])=>({slug:park+"-state-park", name:park, county:county+" County", officialUrl:"https://tpwd.texas.gov/state-parks/"+park, nearestTown:park==="seminole-canyon"?"Comstock":"Fixture town"}));
+  const now = new Date("2027-01-01T12:00:00Z");
+  const catalog = {generatedAt:"2027-01-01T08:00:00Z",events};
+  const actual = compile(catalog, parks)(now);
+  assert.equal(actual.length, rows.length);
+  assert.equal(new Set(actual.map(x=>x.id)).size, rows.length);
+  for (const [i, row] of rows.entries()) {
+    const e = actual[i];
+    assert.equal(e.id, "tpwd:"+row[3]);
+    assert.equal(e.startDate,row[2]);
+    assert.equal(e.countySlug,row[4].toLowerCase().replace(/ /g,"-"));
+    assert.ok(e.summary.includes(row[5]), e.title);
+    assert.equal(e.officialEventUrl,row[3].replace(/\/2027-01-01$/,""));
+    assert.equal(e.lastVerifiedAt,catalog.generatedAt);
+    const changed = {...events[i],title:"Different program"};
+    assert.match(compile({...catalog,events:[changed]},parks)(now)[0].summary,/Check the official TPWD listing/);
+    const nextDay={...events[i],startDate:"2027-01-02",officialUrl:events[i].officialUrl.replace(/2027-01-01$/,"2027-01-02")};
+    assert.match(compile({...catalog,events:[nextDay]},parks)(now)[0].summary,/Check the official TPWD listing/);
+    const otherUrl={...events[i],officialUrl:events[i].officialUrl.replace(/\/2027-01-01$/,"-different/2027-01-01")};
+    assert.match(compile({...catalog,events:[otherUrl]},parks)(now)[0].summary,/Check the official TPWD listing/);
+    assert.equal(compile({...catalog,events:[events[i]]},[...parks,{...parks[i],slug:parks[i].slug+"-other-unit"}])(now).length,0,
+      "Ambiguous park aliases cannot be published");
+  }
+  // Actual preserved catalog retains the long-form curated source and short
+  // published primary as separate slug keys sharing one official TPWD park.
+  const redirectFile = readFileSync("src/lib/legacy-editorial-redirects.ts", "utf8");
+  assert.ok(redirectFile.includes('"seminole-canyon-state-park-and-historic-site": "seminole-canyon-state-park"'));
+  const primary = parks[7];
+  const aliases = ["seminole-canyon-state-park-and-historic-site","seminole-canyon-state-park-state-historic-site","seminole-canyon-state-park-historic-site"].map(slug=>({...primary,slug}));
+  const one = {...catalog,events:[events[7]]};
+  for (const variants of [[primary,aliases[0]],[aliases[0],primary], [primary,...aliases]]) {
+    const resolved = compile(one,variants)(now);
+    assert.equal(resolved.length,1);
+    assert.equal(resolved[0].venuePath,"/destination/seminole-canyon-state-park");
+    assert.equal(resolved[0].countySlug,"val-verde");
+    assert.equal(resolved[0].id,"tpwd:"+rows[7][3]);
+    assert.match(resolved[0].summary,/0.75-mile/);
+  }
+  for (const variants of [[aliases[0]],[primary,{...aliases[0],county:"Other"}],[primary,{...aliases[0],nearestTown:"Other"}],[primary,{...aliases[0],slug:"unreviewed-seminole-campus"}]]) {
+    assert.equal(compile(one,variants)(now).length,0);
+  }
+  assert.equal(compile({...catalog,generatedAt:"2026-12-23T08:00:00Z"},parks)(now).length,0);
+  assert.equal(compile(catalog,parks)(new Date("2027-01-02T12:00:00Z")).length,0);
+  assert.equal(compile({...catalog,events:[]},parks)(now).length,0);
+});
