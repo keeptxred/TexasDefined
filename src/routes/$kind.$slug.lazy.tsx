@@ -1,3 +1,4 @@
+import { entityMapSearchHref } from '@/lib/entity-map-search';
 import { getB039StatusCountyLink } from '@/data/high-school-football/b039-held-football-status';
 import { getB050StatusCountyLink } from '@/data/high-school-football/batch050-program-status';
 import { getB052StatusCountyLink } from '@/data/high-school-football/batch052-program-status';
@@ -599,6 +600,7 @@ export const Route = createLazyFileRoute('/$kind/$slug')({ component: EntityPage
 
 function EntityPage() {
   const { entity, related, countyProfile, localGovernment, countySeriesArticle, countySportsVenues, foodDestinations, countyStateParks, countyWaterParks, countyHistoricSites } = Route.useLoaderData();
+  const openInMapsHref = entityMapSearchHref(entity);
   // All canonical city and county routes wait for React hydration before
   // first-party affiliate scripts modify the route's DOM. Preserve the
   // established readiness signal for backward compatibility with county QA.
@@ -780,7 +782,7 @@ function EntityPage() {
 
         <div className="flex flex-wrap gap-x-7 gap-y-3 border-b border-border py-5 text-sm font-semibold">
           {entity.officialUrl && <a className="underline decoration-primary/50 underline-offset-4 hover:text-primary" href={entity.officialUrl} target="_blank" rel="noreferrer">{officialLinkLabel(entity.kind)} ↗</a>}
-          {entity.coordinates && <a className="underline decoration-primary/50 underline-offset-4 hover:text-primary" href={`https://www.google.com/maps/search/?api=1&query=${entity.coordinates.latitude},${entity.coordinates.longitude}`} target="_blank" rel="noreferrer">Open in maps ↗</a>}
+          {openInMapsHref && <a className="underline decoration-primary/50 underline-offset-4 hover:text-primary" href={openInMapsHref} target="_blank" rel="noreferrer">Open in maps ↗</a>}
         </div>
 
         {entity.kind === 'county' && entity.slug === 'hays' ? <BudaWienerDogSpotlight /> : null}
