@@ -1,0 +1,81 @@
+name: Van Zandt exact compiled map candidate
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+    paths:
+      - 'src/routes/$kind.$slug.lazy.tsx'
+      - 'src/lib/entity-map-search.ts'
+      - 'scripts/ci/entity-map-search.test.mjs'
+      - 'scripts/ci/verify-van-zandt-map-candidate.mjs'
+      - '.github/workflows/verify-van-zandt-map-candidate.yml'
+permissions:
+  contents: read
+jobs:
+  candidate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - name: Verify named fallback and original county map removal contracts
+        run: |
+          node --experimental-strip-types --test scripts/ci/entity-map-search.test.mjs scripts/ci/county-no-map-section.test.mjs
+          node --check scripts/ci/verify-van-zandt-map-candidate.mjs
+      - name: Compile exact candidate locally using locked dependencies
+        run: |
+          test "$(git rev-parse HEAD)" = "${{ github.event.pull_request.head.sha }}"
+          npm ci --no-audit --no-fund
+          npm run build
+      - name: Prepare runner Chrome driver
+        run: |
+          CHROME_BIN="$(command -v google-chrome || command -v chromium || command -v chromium-browser)"
+          test -n "$CHROME_BIN"
+          echo "CHROME_BIN=$CHROME_BIN" >> "$GITHUB_ENV"
+          npm install --prefix /tmp/td-van-zandt-map --no-save --no-package-lock --ignore-scripts playwright-core@1.56.1
+      - name: Verify actual normal candidate map link at three widths (not production)
+        env:
+          CANDIDATE_SOURCE_SHA: ${{ github.event.pull_request.head.sha }}
+          MAP_FIXTURE_MODE: normal
+        run: node scripts/ci/verify-van-zandt-map-candidate.mjs
+      - name: Compile isolated missing-coordinate data variant and verify named fallback
+        env:
+          CANDIDATE_SOURCE_SHA: ${{ github.event.pull_request.head.sha }}
+          MAP_FIXTURE_MODE: missing-coordinates
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$CANDIDATE_SOURCE_SHA"
+          file=src/data/knowledge-graph/index.ts
+          tmp=$(mktemp)
+          cp "$file" "$tmp"
+          trap 'cp "$tmp" "$file"; cmp "$tmp" "$file"; rm -f "$tmp"; git diff --exit-code -- "$file"' EXIT
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict'
+          import {readFileSync,writeFileSync} from 'node:fs'
+          const path='src/data/knowledge-graph/index.ts'
+          const source=readFileSync(path,'utf8')
+          const old='coordinates: profile.latitude != null && profile.longitude != null'
+          assert.equal(source.split(old).length,2)
+          const next=source.replace(old,"coordinates: entity.kind === 'county' && entity.slug === 'van-zandt' ? undefined : profile.latitude != null && profile.longitude != null")
+          assert.equal(next.replace("coordinates: entity.kind === 'county' && entity.slug === 'van-zandt' ? undefined : profile.latitude != null && profile.longitude != null",old),source)
+          writeFileSync(path,next)
+          JS
+          npm run build
+          node scripts/ci/verify-van-zandt-map-candidate.mjs
+          cp "$tmp" "$file"
+          cmp "$tmp" "$file"
+          git diff --exit-code -- "$file"
+      - name: Preserve candidate reader proof
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: van-zandt-map-candidate-${{ github.run_id }}
+          path: artifacts/van-zandt-map-candidate/
+          if-no-files-found: error
+          retention-days: 14
