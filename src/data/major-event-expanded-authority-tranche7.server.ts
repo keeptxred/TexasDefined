@@ -26,7 +26,7 @@ const expandedDetails: ExpandedDetails[] = [
     whyItMatters: "Fulton Oysterfest is a long-running Rockport-Fulton coastal festival built around local seafood culture, live entertainment, carnival attractions, vendors and oyster-themed competitions over four days.",
     planningSections: [
       { title: "Plan for March 4-7, 2027", body: "The official Oysterfest site publishes March 4 through March 7, 2027 for the next festival in Fulton. Current Rockport-Fulton tourism information independently points visitors to the same annual event." },
-      { title: "Check the daily entertainment schedule", body: "Music, contests, carnival activity and vendor hours vary across the four days. Use the organizer's current schedule rather than assuming every attraction runs continuously from Thursday through Sunday." },
+      { title: "Check the daily entertainment schedule", body: "Music, contests, carnival activity and vendor hours vary across the four days. Use the organizer's current schedule rather than assuming every attraction runs continuously from Thursday through Sunday. Bring cash if you plan to eat at the festival because food vendors accept cash only." },
       { title: "Pair the festival with a coastal stay", body: "The event is concentrated around Fulton Harbor, making Rockport-Fulton lodging and nearby coastal attractions practical additions. Reserve early if the festival is the anchor for a weekend trip." },
     ],
     relatedLinks: [{ href: "/browse/counties#county-aransas", label: "Explore Aransas County", description: "Add Rockport-Fulton and coastal stops." }, { href: "/events", label: "Texas events calendar", description: "Compare other Gulf Coast festivals." }],
