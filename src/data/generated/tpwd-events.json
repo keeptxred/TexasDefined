@@ -1,13 +1,7 @@
 {
-  "generatedAt": "2026-12-25T17:49:50.145Z",
+  "generatedAt": "2026-12-26T06:01:24.536Z",
   "sourceUrl": "https://tpwd.texas.gov/calendar",
   "events": [
-    {
-      "title": "Meet The Longhorns",
-      "startDate": "2026-12-25",
-      "parkKey": "copper-breaks",
-      "officialUrl": "https://tpwd.texas.gov/calendar/copper-breaks/copy_of_meet-the-longhorns-march-23/2026-12-25"
-    },
     {
       "title": "\"Where's Santa?\" Scavenger Hunt",
       "startDate": "2026-12-26",
@@ -2597,6 +2591,12 @@
     {
       "title": "Star Party",
       "startDate": "2027-01-09",
+      "parkKey": "albert-bessie-kronkosky-state-natural-area",
+      "officialUrl": "https://tpwd.texas.gov/calendar/albert-bessie-kronkosky-state-natural-area/star-party-2/2027-01-09"
+    },
+    {
+      "title": "Star Party",
+      "startDate": "2027-01-09",
       "parkKey": "lake-brownwood",
       "officialUrl": "https://tpwd.texas.gov/calendar/lake-brownwood/star-party-3/2027-01-09"
     },
@@ -2923,6 +2923,12 @@
       "startDate": "2027-01-16",
       "parkKey": "tyler",
       "officialUrl": "https://tpwd.texas.gov/calendar/tyler/barks-n-rec/2027-01-16"
+    },
+    {
+      "title": "Bean Mountain Loop Hike",
+      "startDate": "2027-01-16",
+      "parkKey": "albert-bessie-kronkosky-state-natural-area",
+      "officialUrl": "https://tpwd.texas.gov/calendar/albert-bessie-kronkosky-state-natural-area/bean-mountain-loop-hike-1/2027-01-16"
     },
     {
       "title": "Bentsen Birds",
@@ -3495,6 +3501,12 @@
       "officialUrl": "https://tpwd.texas.gov/calendar/goliad/copy_of_aranama-nature-trail-hike/2027-01-23"
     },
     {
+      "title": "Bean Mountain Loop Hike",
+      "startDate": "2027-01-23",
+      "parkKey": "albert-bessie-kronkosky-state-natural-area",
+      "officialUrl": "https://tpwd.texas.gov/calendar/albert-bessie-kronkosky-state-natural-area/bean-mountain-loop-hike-1/2027-01-23"
+    },
+    {
       "title": "Bentsen Birds",
       "startDate": "2027-01-23",
       "parkKey": "bentsen-rio-grande-valley",
@@ -4027,6 +4039,12 @@
       "startDate": "2027-01-30",
       "parkKey": "mission-tejas",
       "officialUrl": "https://tpwd.texas.gov/calendar/mission-tejas/beads-trade-and-play/2027-01-30"
+    },
+    {
+      "title": "Bean Mountain Loop Hike",
+      "startDate": "2027-01-30",
+      "parkKey": "albert-bessie-kronkosky-state-natural-area",
+      "officialUrl": "https://tpwd.texas.gov/calendar/albert-bessie-kronkosky-state-natural-area/bean-mountain-loop-hike-1/2027-01-30"
     },
     {
       "title": "Bentsen Birds",
@@ -5263,6 +5281,18 @@
       "startDate": "2027-03-25",
       "parkKey": "caprock-canyons",
       "officialUrl": "https://tpwd.texas.gov/calendar/caprock-canyons/log-in-and-learn-2/2027-03-25"
+    },
+    {
+      "title": "Guided Geology Hike",
+      "startDate": "2027-03-26",
+      "parkKey": "caprock-canyons",
+      "officialUrl": "https://tpwd.texas.gov/calendar/caprock-canyons/guided-geology-hike-2/2027-03-26"
+    },
+    {
+      "title": "Reading with a Ranger at Pioneer Memorial Library",
+      "startDate": "2027-03-26",
+      "parkKey": "enchanted-rock",
+      "officialUrl": "https://tpwd.texas.gov/calendar/enchanted-rock/offsite-programs/reading-with-a-ranger-at-pioneer-memorial-library-1/2027-03-26"
     }
   ]
 }
