@@ -187,6 +187,9 @@ export const CAMPING_DISCOVERY_PROFILES_WAVE7: CampingDiscoveryProfile[] = CAMPI
   siteLengthNote: profile.siteLengthNote,
   whyCampHere: profile.campingNotes?.[0],
   planningDetail: profile.campingNotes?.[1],
+  ...(profile.destinationSlug === "lake-mineral-wells-state-park"
+    ? { planningDetail: [profile.campingNotes?.[1], profile.campingNotes?.[2]].filter(Boolean).join(" ") }
+    : {}),
   searchTerms: profile.searchTerms,
   generatorRules: profile.generatorRules,
   verifiedAt: profile.verifiedAt,

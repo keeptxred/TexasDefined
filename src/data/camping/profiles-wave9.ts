@@ -168,6 +168,9 @@ export const CAMPING_DISCOVERY_PROFILES_WAVE9: CampingDiscoveryProfile[] = CAMPI
   reservationPolicy: profile.reservationPolicy,
   whyCampHere: profile.campingNotes[0],
   planningDetail: profile.campingNotes[1],
+  ...(profile.destinationSlug === "cooper-lake-state-park" && profile.profileSlug === "cooper-lake-state-park-camping"
+    ? { planningDetail: [profile.campingNotes[1], profile.campingNotes[4]].join(" ") }
+    : {}),
   reservationUrl: profile.reservationUrl,
   siteLengthNote: profile.siteLengthNote,
   generatorRules: profile.generatorRules,

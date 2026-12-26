@@ -58,4 +58,38 @@ assert.ok(ninth.includes('CAMPING_PROFILES_WAVE9.map'), "lean client projection 
 assert.ok(!/nightly|\$\d+/i.test(ninth), "live campground prices must not be frozen into evergreen profiles");
 assert.ok(!route.includes("destinationsQuery({ limit: 5000 })"), "do not restore heavyweight statewide destination resolver");
 assert.ok(verifier.includes("count < 72"), "production acceptance must reject a stale 57-profile guide");
+
+/* Execute the exact public discovery projections, not merely stored notes.
+ * Only these two previously reviewed safety notes must reach the expandable card. */
+const asPublicModule = async (text) => {
+  const { stripTypeScriptTypes } = await import("node:module");
+  const code = stripTypeScriptTypes(text, { mode: "strip" });
+  return import("data:text/javascript;base64," + Buffer.from(code).toString("base64"));
+};
+const wave7 = await asPublicModule(read(path + "profiles-wave7.ts"));
+const wave9 = await asPublicModule(ninth);
+for (const [full, projected, target, alertIndex, required, source] of [
+  [wave7.CAMPING_PROFILES_WAVE7, wave7.CAMPING_DISCOVERY_PROFILES_WAVE7, "lake-mineral-wells-state-park", 2, ["December 16, 2026", "prohibits ground fires", "does not lift the primitive-area ground-fire rule"], "https://tpwd.texas.gov/state-parks/lake-mineral-wells"],
+  [wave9.CAMPING_PROFILES_WAVE9, wave9.CAMPING_DISCOVERY_PROFILES_WAVE9, "cooper-lake-state-park", 4, ["Doctors Creek (Dec. 13) permits only contained-fuel fires", "headquarters-only holiday notice", "10 p.m. Jan. 8 to 8 a.m. Jan. 11, 2027", "Check the official alert"], "https://tpwd.texas.gov/state-parks/cooper-lake/alert"],
+]) {
+  assert.equal(full.length, projected.length);
+  const targets = projected.filter((profile) => profile.destinationSlug === target);
+  assert.equal(targets.length, 1, target);
+  for (const [i, profile] of full.entries()) {
+    const card = projected[i];
+    assert.equal(card.destinationSlug, profile.destinationSlug);
+    assert.equal(card.verifiedAt, profile.verifiedAt, "never silently restamp inventory");
+    const expected = profile.destinationSlug === target
+      ? [profile.campingNotes[1], profile.campingNotes[alertIndex]].join(" ")
+      : profile.campingNotes?.[1];
+    assert.equal(card.planningDetail, expected, profile.destinationSlug + " exact public planning detail");
+    if (profile.destinationSlug === target) {
+      assert.ok(required.every(marker => card.planningDetail.includes(marker)), target + " current safety note missing");
+      assert.ok(card.sources.some(item => item.url === source), target + " official safety source missing");
+    }
+  }
+}
+const discoveryComponent = read("src/components/camping/CampingDiscovery.tsx");
+assert.ok(discoveryComponent.includes("{profile.planningDetail}"), "expanded card must still render public planning detail");
+
 console.log("Camping Wave 9 recovery contract passed: 57 preserved + 9 distinct profiles, current operator sources, safety exclusions and 66-profile SSR acceptance.");
