@@ -1,0 +1,126 @@
+name: Frisco and McKinney staged reader verification
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/verify-frisco-mckinney-staged-live.yml'
+      - 'scripts/ci/verify-frisco-mckinney-staged-live.mjs'
+      - 'src/data/frisco-mckinney-city-authority-profiles.ts'
+      - 'src/data/staged-dfw-relocation-links.ts'
+      - 'src/components/content/CountyTownAuthorityLinks.tsx'
+      - 'src/routes/browse.cities.lazy.tsx'
+  workflow_run:
+    workflows: ['Deploy TexasDefined production']
+    types: [completed]
+    branches: [main]
+permissions:
+  contents: read
+  actions: read
+  deployments: read
+jobs:
+  bootstrap:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: |
+          node --check scripts/ci/verify-frisco-mckinney-staged-live.mjs
+          node scripts/ci/verify-frisco-mckinney-staged-live.mjs --check-bootstrap
+  chrome:
+    if: github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_repository.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    concurrency:
+      group: texasdefined-frisco-mckinney-staged-only
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Confirm two-city staged changed scope and current main
+        id: scope
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SOURCE_SHA: ${{ github.event.workflow_run.head_sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$SOURCE_SHA" =~ ^[a-f0-9]{40}$ ]]
+          test "$GITHUB_REPOSITORY" = keeptxred/TexasDefined
+          test "$(git rev-parse HEAD)" = "$SOURCE_SHA"
+          if [[ "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)" != "$SOURCE_SHA" ]]; then
+            echo 'active=false' >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          if git diff --name-only HEAD^ HEAD | grep -Eq '^(scripts/ci/verify-frisco-mckinney-staged-live[.]mjs|[.]github/workflows/verify-frisco-mckinney-staged-live[.]yml|src/data/frisco-mckinney-city-authority-profiles[.]ts|src/data/staged-dfw-relocation-links[.]ts)$'; then
+            echo 'active=true' >> "$GITHUB_OUTPUT"
+          else
+            echo 'active=false' >> "$GITHUB_OUTPUT"
+          fi
+      - name: Pin exact signed ordinary deployment
+        if: steps.scope.outputs.active == 'true'
+        id: signed
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TRIGGER_DEPLOY_SHA: ${{ github.event.workflow_run.head_sha }}
+          TRIGGER_DEPLOY_RUN: ${{ github.event.workflow_run.id }}
+          TRIGGER_DEPLOY_ATTEMPT: ${{ github.event.workflow_run.run_attempt }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$TRIGGER_DEPLOY_SHA" =~ ^[a-f0-9]{40}$ ]]
+          [[ "$TRIGGER_DEPLOY_RUN" =~ ^[1-9][0-9]*$ ]]
+          [[ "$TRIGGER_DEPLOY_ATTEMPT" =~ ^[1-9][0-9]*$ ]]
+          node scripts/ci/pin-football-b010-production-release.mjs
+          grep -qx 'ready=true' "$GITHUB_OUTPUT"
+          sha=$(sed -n 's/^sha=//p' "$GITHUB_OUTPUT" | tail -1); ledger=$(sed -n 's/^ledger_id=//p' "$GITHUB_OUTPUT" | tail -1); worker=$(sed -n 's/^worker=//p' "$GITHUB_OUTPUT" | tail -1)
+          [[ "$ledger" =~ ^[1-9][0-9]*$ ]]
+          [[ "$worker" =~ ^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$ ]]
+          test "$sha" = "$TRIGGER_DEPLOY_SHA"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$TRIGGER_DEPLOY_RUN" | jq -e --arg sha "$sha" --arg repo "$GITHUB_REPOSITORY" --arg run "$TRIGGER_DEPLOY_RUN" --arg attempt "$TRIGGER_DEPLOY_ATTEMPT" '.name=="Deploy TexasDefined production" and .head_sha==$sha and .head_branch=="main" and .head_repository.full_name==$repo and (.id|tostring)==$run and (.run_attempt|tostring)==$attempt and .conclusion=="success" and .status=="completed"' >/dev/null
+          gh api "repos/$GITHUB_REPOSITORY/deployments/$ledger" | jq -e --arg sha "$sha" --arg worker "$worker" --arg run "$TRIGGER_DEPLOY_RUN" --arg attempt "$TRIGGER_DEPLOY_ATTEMPT" '.sha==$sha and .environment=="texasdefined-verified-worker" and .task=="verified-worker-ledger" and ((.payload|if type=="string" then fromjson else . end)|.commit_sha==$sha and .worker_version==$worker and (.source_run_id|tostring)==$run and (.source_run_attempt|tostring)==$attempt)' >/dev/null
+          gh api "repos/$GITHUB_REPOSITORY/deployments/$ledger/statuses?per_page=1" | jq -e '.[0] | .state=="success" and .description=="Complete TexasDefined production verification passed" and .environment_url=="https://texasdefined-site.freddy-coppola.workers.dev"' >/dev/null
+          test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)" = "$sha"
+      - name: Prepare bounded Chrome and axe driver
+        if: steps.scope.outputs.active == 'true'
+        run: |
+          set -euo pipefail
+          node scripts/ci/verify-frisco-mckinney-staged-live.mjs --check-bootstrap
+          CHROME_BIN="$(command -v google-chrome || command -v chromium || command -v chromium-browser)"
+          test -n "$CHROME_BIN"
+          echo "CHROME_BIN=$CHROME_BIN" >> "$GITHUB_ENV"
+          npm install --prefix /tmp/td-staged-city-chrome --no-save --no-package-lock --ignore-scripts playwright-core@1.56.1 axe-core@4.10.3
+      - name: Verify exact two staged cities and three reciprocal surfaces on both origins
+        if: steps.scope.outputs.active == 'true'
+        env:
+          CITY_SOURCE_SHA: ${{ steps.signed.outputs.sha }}
+          CITY_WORKER: ${{ steps.signed.outputs.worker }}
+          CITY_LEDGER: ${{ steps.signed.outputs.ledger_id }}
+          CITY_DEPLOY_RUN: ${{ github.event.workflow_run.id }}
+          CITY_DEPLOY_ATTEMPT: ${{ github.event.workflow_run.run_attempt }}
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)" = "$CITY_SOURCE_SHA"
+          node scripts/ci/verify-frisco-mckinney-staged-live.mjs
+          test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)" = "$CITY_SOURCE_SHA"
+          gh api "repos/$GITHUB_REPOSITORY/deployments/$CITY_LEDGER/statuses?per_page=1" | jq -e '.[0] | .state=="success" and .description=="Complete TexasDefined production verification passed"' >/dev/null
+      - name: Preserve original bounded reader evidence
+        if: always() && steps.scope.outputs.active == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: frisco-mckinney-staged-chrome-${{ github.run_id }}
+          path: artifacts/frisco-mckinney-staged-chrome/
+          retention-days: 21
+          if-no-files-found: error

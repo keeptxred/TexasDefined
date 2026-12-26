@@ -1,0 +1,97 @@
+name: Frisco and McKinney verified municipal rate corrective refresh
+on:
+  schedule:
+    - cron: '17 14 * * 1'
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'scripts/data/refresh-frisco-municipal-tax*'
+      - 'scripts/data/refresh-mckinney-municipal-tax*'
+      - 'src/data/frisco-mckinney-city-authority-profiles.ts'
+      - '.github/workflows/frisco-municipal-rate-refresh.yml'
+permissions:
+  contents: read
+concurrency:
+  group: frisco-rate-refresh-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  controls:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test scripts/data/refresh-frisco-municipal-tax.test.mjs scripts/data/refresh-mckinney-municipal-tax.test.mjs
+      - name: Ensure official PDF text extractor is available
+        if: github.event_name == 'pull_request'
+        shell: bash
+        run: |
+          set -euo pipefail
+          if ! command -v pdftotext >/dev/null; then
+            sudo apt-get update -q
+            sudo apt-get install -y --no-install-recommends poppler-utils
+          fi
+          command -v pdftotext
+      - name: Verify original public source transports without editing data
+        if: github.event_name == 'pull_request'
+        run: |
+          command -v pdftotext
+          node scripts/data/refresh-frisco-municipal-tax.mjs
+          node scripts/data/refresh-mckinney-municipal-tax.mjs
+  corrective-draft:
+    needs: controls
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+    permissions:
+      contents: write
+      pull-requests: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Ensure official PDF text extractor is available
+        shell: bash
+        run: |
+          set -euo pipefail
+          if ! command -v pdftotext >/dev/null; then
+            sudo apt-get update -q
+            sudo apt-get install -y --no-install-recommends poppler-utils
+          fi
+          command -v pdftotext
+      - name: Fetch exact official rate and plan only supported changes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          file=src/data/frisco-mckinney-city-authority-profiles.ts
+          command -v pdftotext
+          # Each source validates before writing. A failure stops both from publishing
+          # a combined draft, while repository main remains untouched.
+          node scripts/data/refresh-frisco-municipal-tax.mjs --apply-verified | tee "$RUNNER_TEMP/frisco-rate-receipt.json"
+          node scripts/data/refresh-mckinney-municipal-tax.mjs --apply-verified | tee "$RUNNER_TEMP/mckinney-rate-receipt.json"
+          if git diff --quiet HEAD; then exit 0; fi
+          test "$(git diff --name-only HEAD)" = "$file"
+          pending=$(gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/pulls?base=main&state=open&per_page=100")
+          jq -e 'type=="array" and all(.[];type=="array")' <<< "$pending" >/dev/null
+          count=$(jq '[.[][]|select(.head.ref|startswith("automation/frisco-rate-"))]|length' <<< "$pending")
+          if [ "$count" != 0 ]; then
+            echo "::error::Existing corrective draft; preserve it for exact source reconciliation rather than duplicate or overwrite"
+            exit 1
+          fi
+          git fetch --no-tags origin main
+          test "$(git rev-parse origin/main)" = "$GITHUB_SHA"
+          branch="automation/frisco-rate-$GITHUB_RUN_ID"
+          git switch -c "$branch"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- "$file"
+          git commit -m "data: correct verified DFW municipal tax examples"
+          git push origin "$branch"
+          { printf '%s\n' "Exact independently verified Frisco two-county adopted fiscal-year rate and/or McKinney Collin County published tax-year collection rate changed. Only the applicable two city-specific rate/example slots updated; no new index eligibility, full-bill claim, city adoption inference from county data, guide-wide date or unrelated source changes. Review both original official receipts and protected checks before merge."; cat "$RUNNER_TEMP/frisco-rate-receipt.json" "$RUNNER_TEMP/mckinney-rate-receipt.json"; } > "$RUNNER_TEMP/frisco-pr.md"
+          gh pr create --draft --base main --head "$branch" --title "Correct verified DFW municipal tax rates and examples" --body-file "$RUNNER_TEMP/frisco-pr.md"
