@@ -609,6 +609,7 @@ test('Armed Forces Bowl December 2026 reader update retains exact edition and op
 test('Holiday search titles remain intact without changing visitor-facing event names', () => {
   const cases = [
     ['src/data/major-event-expanded-authority-tranche45.server.ts','johnson-city-christmas-lights-spectacular','Johnson City Christmas Lights Spectacular 2026–27','Johnson City Christmas Lights Spectacular 2026–27'],
+    ['src/data/major-event-expanded-authority-tranche57.server.ts','concho-christmas-tour-of-lights','Concho Christmas Celebration Tour of Lights 2026','Concho Christmas Celebration Tour of Lights 2026'],
     ['src/data/major-event-expanded-authority-tranche57.server.ts','moody-gardens-ice-land','Moody Gardens ICE LAND: Caribbean Christmas 2026–27','Moody Gardens ICE LAND 2026–27: Visitor Guide'],
     ['src/data/major-event-expanded-authority-tranche59.server.ts','moody-gardens-holiday-in-the-gardens','Moody Gardens Holiday in the Gardens 2026–27','Moody Gardens Holiday in the Gardens 2026–27'],
   ];

@@ -106,12 +106,12 @@ const PARK_UPDATES: Readonly<Record<string, ParkUpdate>> = {
     "South Sulphur's 10.5-mile Buggy Whip Equestrian Trail",
     "Unit-specific cabins, screened shelters and electric sites"
   ],
-  "entryNote": "October 17, 2026 TPWD alerts: South Sulphur bans wood fires but allows charcoal on supervised grills; Honey Creek launch closed for low water, Lone Pine ramp closes October 31 for an event, Coyote Run partially closes in December and the entire park closes January 8–11, 2027 to ordinary visitors.",
+  "entryNote": "TPWD park alerts rechecked December 25, 2026: both Cooper units prohibit wood fires. South Sulphur permits supervised charcoal cooking and contained-fuel stoves; Doctors Creek permits only contained-fuel fires. The entire park is scheduled to close to ordinary visitors from 10 p.m. January 8 to 8 a.m. January 11, 2027; only permitted hunters are admitted during the closure.",
   "body": [
     "Cooper State Park is a two-unit system on Jim Chapman Lake, not one campground on a single road. Doctors Creek lies to the north and South Sulphur to the south. That distinction changes the visitor's drive, the correct trailhead, which cabins and campsite categories are available and whether a particular boat ramp works. Pick the exact unit before following directions or choosing an online campground reservation.",
     "On the water, both units provide access for fishing, swimming and paddling, and TPWD says single and double kayaks may be rented at either unit. There are shore, pier and boat fishing options; the Texas state-park fishing license exemption differs by where the angler fishes. South Sulphur also has screened shelters, cabins with kitchens and bathrooms, and a distinct equestrian campground. None of those should be assumed available at Doctors Creek without confirming the specific listing.",
-    "An equestrian weekend is different from a swimming outing. TPWD's 10.5-mile Buggy Whip Trail at South Sulphur crosses wooded hills and creek gullies, requires negative Coggins documentation for horses and may close after rain. The park's Coyote Run Trail has a separate December hunting-period closure; that is not interchangeable with the horseback trail. Consult the unit's trail map and current conditions before packing animals or planning a long route.",
-    "The TPWD alert reviewed October 17, 2026 says South Sulphur prohibits wood fires, while charcoal grilling under safe supervision and containerized stoves remain allowed. Honey Creek ramp is closed for low lake levels; TPWD distinguishes other open launch ramps and announces a special Lone Pine ramp closure October 31. Coyote Run closes December 4–21, while ordinary access to the entire park closes January 8–11, 2027. These are date- and unit-specific restrictions, not evidence that every Cooper Lake visitor activity is unavailable."
+    "An equestrian weekend is different from a swimming outing. TPWD's 10.5-mile Buggy Whip Trail at South Sulphur crosses wooded hills and creek gullies, requires negative Coggins documentation for horses and may close after rain. The Coyote Run Trail's scheduled December 4–21, 2026 hunting closure has elapsed; TPWD specified that equestrian trails were excluded from that notice. Do not infer today's trail condition from an expired closure. Consult the unit's trail map and current conditions before packing animals or planning a long route.",
+    "TPWD's November 25, 2026 South Sulphur burn notice and December 13 Doctors Creek notice were rechecked December 25: no wood fires at either unit. South Sulphur allows supervised charcoal cooking or contained-fuel stoves in a safe cleared area; Doctors Creek allows only contained-fuel fires. Honey Creek ramp remains listed closed for low water; Gulls Bluff, Tira Satellite and Lone Pine are listed open, with extreme caution advised for non-flat-bottom boats. Horseback trails close after rainfall. The entire park is scheduled to close to ordinary visitors from 10 p.m. January 8 to 8 a.m. January 11, 2027 for permitted hunting; confirm before travel."
   ],
   "visitorFaqs": [
     {
@@ -121,12 +121,17 @@ const PARK_UPDATES: Readonly<Record<string, ParkUpdate>> = {
     },
     {
       "question": "Can I use a charcoal grill during the South Sulphur burn ban?",
-      "answer": "As checked October 17, TPWD restricts wood fires, but allows charcoal on safely supervised grills and containerized fuel stoves.",
+      "answer": "South Sulphur allows supervised charcoal cooking and contained-fuel stoves in safe cleared areas under the November 25, 2026 notice. Doctors Creek has a different December 13 restriction: contained-fuel fires only. Both prohibit wood fires. TPWD alert rechecked December 25, 2026; confirm current restrictions before cooking.",
       "sourceUrl": "https://tpwd.texas.gov/state-parks/cooper-lake/alert"
     },
     {
       "question": "Is Honey Creek boat ramp open?",
-      "answer": "The Honey Creek ramp at South Sulphur was closed for low water; check the current TPWD alert for which alternate ramps remain open.",
+      "answer": "TPWD's alert rechecked December 25 lists Honey Creek closed for low water and Gulls Bluff, Tira Satellite and Lone Pine open. The December 13 warning advises extreme caution with non-flat-bottom boats. Confirm the ramp before towing or launching.",
+      "sourceUrl": "https://tpwd.texas.gov/state-parks/cooper-lake/alert"
+    },
+    {
+      "question": "When is the next full Cooper State Park closure?",
+      "answer": "TPWD lists a full park closure for permitted hunting from 10 p.m. January 8 to 8 a.m. January 11, 2027. Ordinary visitors cannot enter either unit during that window. The December Coyote Run closure was separate and has elapsed; check the official alert for current access.",
       "sourceUrl": "https://tpwd.texas.gov/state-parks/cooper-lake/alert"
     }
   ]
