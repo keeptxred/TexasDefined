@@ -3,6 +3,8 @@
 import assert from 'node:assert/strict';
 import {createRequire} from 'node:module';
 import {mkdir,writeFile} from 'node:fs/promises';
+import {readFileSync} from 'node:fs';
+import {runInNewContext} from 'node:vm';
 import {createHash} from 'node:crypto';
 const root='https://texasdefined.com', direct='https://texasdefined-site.freddy-coppola.workers.dev';
 const origins=[root,direct], widths=[1366,390,320];
@@ -10,7 +12,7 @@ const camp='/best-places-to-go-camping-in-texas', cooper='/destination/cooper-la
 const cooperSource='https://tpwd.texas.gov/state-parks/cooper-lake/alert', mineralSource='https://tpwd.texas.gov/state-parks/lake-mineral-wells';
 const cases=[
  {path:cooper,title:'Cooper Lake State Park | Texas State Park Guide | Texas Defined',description:'Plan Cooper Lake State Park visits: choose Doctors Creek or South Sulphur, compare camping and boat ramps, and check TPWD closures and fire rules.',heading:/Cooper Lake State Park/i,noindex:false,source:cooperSource,county:'/county/hopkins',markers:[/Doctors Creek/i,/South Sulphur/i,/January 8|Jan\.?\s*8/i,/January 11|Jan\.?\s*11/i,/2027/,/charcoal/i,/contained.fuel/i]},
- {path:mineral,title:'Lake Mineral Wells State Park & Trailway | Texas State Park Guide',description:'Plan Lake Mineral Wells State Park and Trailway: explore climbing, camping and trails, and check TPWD access notices and primitive fire restrictions.',heading:/Lake Mineral Wells State Park/i,noindex:false,source:mineralSource,county:'/county/parker',markers:[/December 16, 2026/i,/December 25, 2026/i,/ground fires?/i,/primitive/i,/burn ban/i]},
+ {path:mineral,title:'Lake Mineral Wells State Park & Trailway | Texas State Park Guide',description:'Plan Lake Mineral Wells State Park and Trailway: explore climbing, camping and trails, and check TPWD access notices and primitive fire restrictions.',heading:/Lake Mineral Wells State Park/i,noindex:false,source:mineralSource,county:'/county/parker',markers:[/December 16, 2026/i,/rechecked December 25\b/i,/ground fires?/i,/primitive/i,/burn ban/i]},
  {path:concho,title:'Concho Christmas Celebration Tour of Lights 2026 | Texas Defined',description:'Concho Christmas Celebration Tour of Lights 2026 in San Angelo, Texas: dates, official sources and practical trip planning.',heading:/Concho Christmas Celebration Tour of Lights/i,noindex:true,source:'https://www.conchochristmascelebration.com/tour-of-lights',county:'/county/tom-green',markers:[/December 31|Dec\.?\s*31/i,/2026/,/\$8/,/voluntary|donation/i]},
  {path:camp,title:'Best Places to Go Camping in Texas | Parks, Beaches & Campgrounds',description:'Find the best places to go camping in Texas, from Hill Country rivers and Gulf beaches to canyon, forest and desert campsites. Compare verified campgrounds.',heading:/^Best Places to Go Camping in Texas$/,noindex:false,source:cooperSource,markers:[/72 researched campground profiles|72 verified profiles/i,/separate Birch Creek, Nails Creek and Trailway/i,/official sources/i,/Editorial comparison updated November 4, 2026/i]}
 ];
@@ -31,13 +33,43 @@ export function validate(d,s,w){
  if(s.path===camp){assert.equal(d.cardCount,72);assert.equal(d.cards.length,2);for(const c of cards){const a=d.cards.find(x=>x.name===c.name);assert.ok(a);assert.ok(a.visible);assert.ok(a.links.includes(c.source));for(const m of c.markers)assert.ok(normalize(a.text).includes(m),m);}}
 
 }
+export function validateOutletContracts(read=path=>readFileSync(path,'utf8')){
+ const camping=read('src/routes/best-places-to-go-camping-in-texas.lazy.tsx'), event=read('src/routes/event.$slug.lazy.tsx'), rootSource=read('src/routes/__root.tsx');
+ assert.match(rootSource,/<main id="main"/);
+ assert.doesNotMatch(camping,/<\/?main(?:\s|>)/);
+ assert.match(camping,/<div ref=\{guideRef\}>/);
+ assert.match(camping,/useEffect\(\(\) => \{[\s\S]*?guide\.dataset\.tdCampingGuideHydrated = "1";[\s\S]*?window\.dispatchEvent\(new Event\("texasdefined:camping-guide-hydrated"\)\);[\s\S]*?delete guide\.dataset\.tdCampingGuideHydrated;[\s\S]*?\}, \[\]\);/);
+ assert.match(camping,/<div data-stay-nearby-slot role="group" aria-label="Places to stay before or after a Texas camping trip" \/>/);
+ assert.match(event,/const VisitorContainer = page\.slug === "concho-christmas-tour-of-lights" \? "div" : "main";/);
+ assert.match(event,/<VisitorContainer className=/);assert.match(event,/<\/VisitorContainer>/);
+ for(const path of ['public/expedia-travel.js','public/stay-affiliate-options.js']){
+  const text=read(path), guard=text.match(/  function campingOutletPending\(\) \{[\s\S]*?\n  \}/)?.[0];
+  assert.ok(guard,path+' exact readiness guard missing');
+  for(const [pathname,ready,expected] of [
+   [camp,false,true],[camp,true,false],[camp+'/',false,true],[camp+'/',true,false],
+   ['/destination/cooper-lake-state-park',false,false],['/event/concho-christmas-tour-of-lights',false,false],['/county/hopkins',false,false],['/events',false,false]]) {
+   const value=runInNewContext(guard+'\ncampingOutletPending()',{
+    normalizePath:()=>pathname.replace(/\/+$/,''),
+    window:{location:{pathname}},document:{querySelector:q=>q==='[data-td-camping-guide-hydrated="1"]'&&ready?{}:null}});
+   assert.equal(value,expected,path+' '+pathname+' ready='+ready);
+  }
+  assert.match(text,/window\.addEventListener\("texasdefined:camping-guide-hydrated", scheduleSync\)/);
+  if(path==='public/expedia-travel.js'){
+   assert.match(text,/async function syncSurface\(\) \{[\s\S]*?if \(campingOutletPending\(\)\) return;[\s\S]*?const version = \+\+syncVersion;/);
+   assert.match(text,/async function mountStayNearby\(context, target\) \{\s*if \(campingOutletPending\(\) \|\| !isMonetizationEligible\(\)\) return false;[\s\S]*?if \(!selection\.length \|\| campingOutletPending\(\) \|\| !isMonetizationEligible\(\)\) return false;/);
+  }else{
+   assert.match(text,/function sync\(\) \{[\s\S]*?if \(campingOutletPending\(\)\) return;[\s\S]*?addStyles\(\);\s*syncBookingChoice\(\);\s*syncOwnerReferral\(\);/);
+  }
+ }
+}
 function bootstrap(){
  assert.deepEqual(widths,[1366,390,320]);assert.equal(cases.length,4);assert.equal(new Set(cases.map(s=>s.path)).size,4);assert.equal(origins.length,2);
  const s=cases[3],w=320,token='d0dab876-5239-4560-94fd-170270f2099e';
  const d={status:200,worker:token,expectedWorker:token,width:w,h1:['Best Places to Go Camping in Texas'],title:s.title,description:s.description,canonical:[root+s.path],robots:'index, follow',overflow:0,mainCount:1,hydrated:true,pageErrors:[],violations:[],main:'72 researched campground profiles separate Birch Creek, Nails Creek and Trailway official sources Editorial comparison updated November 4, 2026 '+ 'A'.repeat(900),links:[cooperSource],cardCount:72,cards:cards.map(c=>({name:c.name,visible:true,links:[c.source],text:c.markers.join(' ')}))};
  validate(d,s,w);
  for(const mutate of [x=>x.status=500,x=>x.worker='wrong',x=>x.width=390,x=>x.h1.push('duplicate'),x=>x.title='wrong',x=>x.description='cut',x=>x.canonical=[],x=>x.robots='noindex, follow',x=>x.overflow=2,x=>x.hydrated=false,x=>x.pageErrors=['error'],x=>x.violations=[{id:'contrast'}],x=>x.main='thin',x=>x.links=[],x=>x.cardCount=71,x=>x.cards[0].visible=false,x=>x.cards[0].links=[],x=>x.cards[0].text=x.cards[0].text.replace(cards[0].markers[8],''),x=>x.cards[1].text=x.cards[1].text.replace(cards[1].markers[5],'')]){const test=structuredClone(d);mutate(test);assert.throws(()=>validate(test,s,w));}
- console.log('PASS exact 24 case matrix and 19 fail-closed controls');
+ validateOutletContracts();
+ console.log('PASS exact 24 case matrix, 19 fail-closed controls and 16 exact outlet guard cases');
 }
 if(process.argv.includes('--self-test')){bootstrap();process.exit(0)}
 bootstrap();
@@ -64,8 +96,11 @@ try{
    await page.locator('main h1').first().waitFor({state:'visible',timeout:20000});
    await page.waitForFunction(text=>document.querySelector('meta[name=description]')?.content===text,s.description,{timeout:15000});
    const cardProof=[];
-   if(s.path===camp){for(const c of cards){const card=page.getByRole('article').filter({hasText:c.name});assert.equal(await card.count(),1);await card.getByText('Facilities, reservations & site rules',{exact:true}).click();const detail=card.getByText(c.markers[2],{exact:false});await detail.first().waitFor({state:'visible',timeout:20000});const cardImage=await card.screenshot();const cardName=(o===root?'apex':'worker')+'-camp-card-'+(c.source===cooperSource?'cooper':'mineral')+'-'+width+'.png';await writeFile(output+'/'+cardName,cardImage);cardProof.push({name:c.name,visible:await detail.first().isVisible(),text:await card.innerText(),links:await card.locator('a[href]').evaluateAll(xs=>xs.map(x=>x.getAttribute('href'))),screenshot:cardName,sha256:createHash('sha256').update(cardImage).digest('hex')})}}
-   else {await page.waitForFunction(patterns=>patterns.every(x=>new RegExp(x[0],x[1]).test(document.querySelector('main')?.innerText||'')),s.markers.map(x=>[x.source,x.flags]),{timeout:25000})}
+   if(s.path===camp){await page.locator('[data-td-camping-guide-hydrated="1"]').waitFor({state:'attached',timeout:20000});for(const c of cards){const card=page.getByRole('article').filter({hasText:c.name});assert.equal(await card.count(),1);await card.getByText('Facilities, reservations & site rules',{exact:true}).click();const detail=card.getByText(c.markers[2],{exact:false});await detail.first().waitFor({state:'visible',timeout:20000});const cardImage=await card.screenshot();const cardName=(o===root?'apex':'worker')+'-camp-card-'+(c.source===cooperSource?'cooper':'mineral')+'-'+width+'.png';await writeFile(output+'/'+cardName,cardImage);cardProof.push({name:c.name,visible:await detail.first().isVisible(),text:await card.innerText(),links:await card.locator('a[href]').evaluateAll(xs=>xs.map(x=>x.getAttribute('href'))),screenshot:cardName,sha256:createHash('sha256').update(cardImage).digest('hex')})}}
+   else {
+    try{await page.waitForFunction(patterns=>patterns.every(x=>new RegExp(x[0],x[1]).test(document.querySelector('main')?.innerText||'')),s.markers.map(x=>[x.source,x.flags]),{timeout:25000})}
+    catch(e){row.markerDiagnostic=await page.evaluate(patterns=>patterns.map(x=>({pattern:x[0],matched:new RegExp(x[0],x[1]).test(document.querySelector('main')?.innerText||'')})),s.markers.map(x=>[x.source,x.flags]));throw e}
+   }
    await page.addScriptTag({path:axe});
    const axeResult=await page.evaluate(()=>window.axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa']}}));
    const snapshot=await page.evaluate(()=>({width:innerWidth,overflow:document.documentElement.scrollWidth-innerWidth,mainCount:document.querySelectorAll('main').length,h1:[...document.querySelectorAll('h1')].map(e=>e.innerText.trim()),title:document.title,description:document.querySelector('meta[name=description]')?.content,canonical:[...document.querySelectorAll('link[rel=canonical]')].map(e=>e.href),robots:document.querySelector('meta[name=robots]')?.content,main:document.querySelector('main')?.innerText.replace(/\s+/g,' ').trim()||'',links:[...document.querySelectorAll('main a[href]')].map(a=>a.getAttribute('href')),cardCount:document.querySelectorAll('#camping-results article').length,hydrated:!document.querySelector('button[aria-controls="mobile-main-menu"]')?.disabled}));
