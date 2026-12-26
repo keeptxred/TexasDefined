@@ -1,0 +1,107 @@
+{
+  "status": "FORMAL_PENDING_BRANCH",
+  "sourceBaseline": "239fab92a8de7b22423311bcb048b68b2c756c28",
+  "policy": "Current 562 rows have zero slug or URL overlap. 25 distinct future watches, no addition; later formal authorized intake require exact allowlist host www.wisd.us and other new exact hosts, preserving prior watch bytes, existing cadence, no automatic score inference.",
+  "sources": [
+    {
+      "slug": "waco",
+      "url": "https://whs.wacoisd.org/whs-athletics/sports/football"
+    },
+    {
+      "slug": "waco-connally",
+      "url": "https://www.cadetathletics.org/sport/football/boys/?tab=schedule"
+    },
+    {
+      "slug": "waco-la-vega",
+      "url": "https://fan.hudl.com/lavegapirates"
+    },
+    {
+      "slug": "waco-midway",
+      "url": "https://www.midwayisd.org/programs-services/football"
+    },
+    {
+      "slug": "waco-university",
+      "url": "https://uhs.wacoisd.org/uhs-athletics/sports/football"
+    },
+    {
+      "slug": "wall",
+      "url": "https://www.wallisd.net/live-feed"
+    },
+    {
+      "slug": "waller",
+      "url": "https://www.wallerisd.net/departments/athletics-home/schedules"
+    },
+    {
+      "slug": "wallis-brazos",
+      "url": "https://www.brazosisd.net/page/athletic.department"
+    },
+    {
+      "slug": "walnut-springs",
+      "url": "https://www.walnutspringsisd.net/athletics-1"
+    },
+    {
+      "slug": "warren",
+      "url": "https://www.warrenisd.net/documents/departments/athletics/athletics-sport-schedules/21593499"
+    },
+    {
+      "slug": "waskom",
+      "url": "https://www.waskomisd.net/waskom-isd-composite-football-sched"
+    },
+    {
+      "slug": "water-valley",
+      "url": "https://www.wvisd.net/athletics"
+    },
+    {
+      "slug": "waxahachie",
+      "url": "https://www.hachiesports.org/sport/football/boys/?tab=schedules"
+    },
+    {
+      "slug": "waxahachie-life",
+      "url": "https://lifeschool.net/athletics/life-school-athletics"
+    },
+    {
+      "slug": "weatherford",
+      "url": "https://www.weatherfordisdkangaroos.com/sport/football/boys/?tab=schedule"
+    },
+    {
+      "slug": "weimar",
+      "url": "https://www.weimarisd.org/o/weimarhs/events"
+    },
+    {
+      "slug": "welch-dawson",
+      "url": "https://www.dawsonisd.us/football-3"
+    },
+    {
+      "slug": "wellington",
+      "url": "https://www.wellingtonisd.net/athletics/"
+    },
+    {
+      "slug": "wellman-union",
+      "url": "https://wellman.esc17.net/page/dis.athletics"
+    },
+    {
+      "slug": "weslaco",
+      "url": "https://www.wisd.us/departments/athletics"
+    },
+    {
+      "slug": "weslaco-east",
+      "url": "https://www.wisd.us/parentsstudents"
+    },
+    {
+      "slug": "west",
+      "url": "https://hs.westisd.net/316089_2"
+    },
+    {
+      "slug": "west-columbia-columbia",
+      "url": "https://www.cbisd.com/o/cbisd/page/football"
+    },
+    {
+      "slug": "west-mesquite",
+      "url": "https://westmesquitehighschool.mesquiteisd.org/227688_2"
+    },
+    {
+      "slug": "west-orange-stark",
+      "url": "https://www.woccisd.net/page/sports-schedules"
+    }
+  ]
+}

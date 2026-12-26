@@ -50,11 +50,34 @@ export function reconcile(stored,html,date){
   if(stored.seasonYear===updated.seasonYear&&sections.every((s,i)=>s.rows.every((r,j)=>r.dates===stored.sections[i].rows[j].dates)))return null;
   return updated;
 }
+const transientTransportCodes=new Set(['EAI_AGAIN','ECONNRESET','ETIMEDOUT','UND_ERR_CONNECT_TIMEOUT','UND_ERR_HEADERS_TIMEOUT','UND_ERR_BODY_TIMEOUT','UND_ERR_SOCKET']);
+export async function fetchOfficialSeasonHtml(url,{fetchImpl=fetch,wait=ms=>new Promise(resolve=>setTimeout(resolve,ms)),log=message=>console.warn(message)}={}){
+  // Only the identical official URL and one additional bounded attempt on a named
+  // transient transport error. Do not retry status denials or semantic failures.
+  for(let attempt=1;attempt<=2;attempt++){
+    const started=Date.now();
+    let resp,html;
+    try{
+      resp=await fetchImpl(url,{signal:AbortSignal.timeout(30000),headers:{'user-agent':'TexasDefined-species-seasons/1.0'}});
+      if(!resp.ok||new URL(resp.url).hostname!=='tpwd.texas.gov'||!(resp.headers.get('content-type')||'').includes('text/html'))throw Error('TPWD official source unreachable or untrusted: HTTP '+resp.status+'; source '+url);
+      html=await resp.text();
+    }catch(error){
+      const code=error?.cause?.code??error?.code??error?.name??'unknown';
+      const transient=error?.name==='TimeoutError'||transientTransportCodes.has(code);
+      const detail='TPWD season source '+url+' attempt '+attempt+'/2 after '+(Date.now()-started)+'ms: '+String(code)+' '+String(error?.message??error);
+      if(!transient||attempt===2)throw Error(detail,{cause:error});
+      log(detail+'; making one same-source retry');
+      await wait(1500);
+      continue;
+    }
+    if(html.length<6000)throw Error('Short TPWD response; no changes allowed');
+    return html;
+  }
+  throw Error('TPWD transport attempts exhausted');
+}
 export async function main(){
   const stored=JSON.parse(fs.readFileSync(FILE,'utf8')),date=new Date().toISOString().slice(0,10),url=seasonUrl(yearAt(date));
-  const resp=await fetch(url,{signal:AbortSignal.timeout(30000),headers:{'user-agent':'TexasDefined-species-seasons/1.0'}});
-  if(!resp.ok||new URL(resp.url).hostname!=='tpwd.texas.gov'||!(resp.headers.get('content-type')||'').includes('text/html'))throw Error('TPWD official source unreachable or untrusted');
-  const html=await resp.text();if(html.length<6000)throw Error('Short TPWD response; no changes allowed');
+  const html=await fetchOfficialSeasonHtml(url);
   const updated=reconcile(stored,html,date);
   if(!updated){console.log('17 TPWD species groups: no verified calendar changes');return;}
   if(!process.argv.includes('--write'))throw Error('Verified calendar changed; --write and protected PR required');

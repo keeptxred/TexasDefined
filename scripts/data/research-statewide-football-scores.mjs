@@ -69,15 +69,18 @@ export function createRssDownloader({fetchImpl=fetch,wait=ms=>new Promise(resolv
     const host=new URL(url).hostname;
     if(!providers.has(host))providers.set(host,{next:0,cooldown:0,stopped:false,limited:0});
     const state=providers.get(host);
+    let sent=false;
+    const paused=message=>Object.assign(Error(message),{providerDeferred:!sent});
     for(let attempt=0;attempt<2;attempt++){
       for(;;){
-        if(state.stopped)throw Error('HTTP 429 — provider paused for this run');
+        if(state.stopped)throw paused('HTTP 429 — provider paused for this run');
         const delay=Math.max(state.next,state.cooldown)-now();
-        if(delay>MAX_WAIT){state.stopped=true;throw Error('HTTP 429 — Retry-After exceeds run wait budget');}
+        if(delay>MAX_WAIT){state.stopped=true;throw paused('HTTP 429 — Retry-After exceeds run wait budget');}
         if(delay>0){await wait(delay);continue;}
         state.next=now()+SPACING;
         break;
       }
+      sent=true;
       const r=await fetchImpl(url,{redirect:'error',headers:{accept:'application/rss+xml, application/xml, text/xml'},
         signal:AbortSignal.timeout(REQUEST_TIMEOUT)});
       if(r.status===429){
@@ -222,7 +225,7 @@ export async function conductResearch(state,{getText=download,max=MAX_QUERIES}={
       const i=at++;if(i>=tasks.length)return;
       const t=tasks[i];
       try{results[i].articles=parseNews(await getText(t.url),t.f,t.provider,state.today);}
-      catch(e){results[i].error=String(e?.message||e).slice(0,180);}
+      catch(e){results[i].error=String(e?.message||e).slice(0,180);results[i].providerDeferred=e?.providerDeferred===true;}
     }
   };
   await Promise.all(Array.from({length:Math.min(WORKERS,tasks.length)},worker));
@@ -232,7 +235,7 @@ export async function conductResearch(state,{getText=download,max=MAX_QUERIES}={
       const i=extraAt++;if(i>=extraTasks.length)return;
       const t=extraTasks[i];
       try{extraResults[i].articles=parseExtraNews(await getText(t.url),t.target,t.provider,state.today);}
-      catch(e){extraResults[i].error=String(e?.message||e).slice(0,180);}
+      catch(e){extraResults[i].error=String(e?.message||e).slice(0,180);extraResults[i].providerDeferred=e?.providerDeferred===true;}
     }
   };
   await Promise.all(Array.from({length:Math.min(WORKERS,extraTasks.length)},extraWorker));
@@ -240,23 +243,28 @@ export async function conductResearch(state,{getText=download,max=MAX_QUERIES}={
     target:{kind:target.kind,page:target.page,label:target.label,sourceUrl:target.sourceUrl},
     articles:extraResults.filter(x=>x.target.page===target.page).flatMap(x=>x.articles)
       .filter((item,i,all)=>all.findIndex(a=>a.title.toLowerCase()===item.title.toLowerCase())===i).slice(0,10),
-    failures:extraResults.filter(x=>x.target.page===target.page&&x.error).map(x=>({provider:x.provider,error:x.error}))
+    failures:extraResults.filter(x=>x.target.page===target.page&&x.error).map(x=>({provider:x.provider,error:x.error,providerDeferred:x.providerDeferred===true}))
   }));
   const byGame=new Map();
   for(const x of results){
     const key=x.f.date+'|'+x.f.away+'|'+x.f.home;
     if(!byGame.has(key))byGame.set(key,{fixture:x.f,articles:[],failures:[]});
     const g=byGame.get(key);
-    if(x.error)g.failures.push({provider:x.provider,error:x.error});
+    if(x.error)g.failures.push({provider:x.provider,error:x.error,providerDeferred:x.providerDeferred===true});
     else for(const a of x.articles)if(!g.articles.some(old=>old.title.toLowerCase()===a.title.toLowerCase()))
       g.articles.push(a);
   }
   const games=[...byGame.values()].map(g=>({...g,articles:g.articles.slice(0,12)}));
-  const errors=results.filter(r=>r.error).length,leads=games.filter(g=>g.articles.length).length;
+  const all=[...results,...extraResults],errors=all.filter(r=>r.error).length,providerDeferred=all.filter(r=>r.providerDeferred).length;
+  const leads=games.filter(g=>g.articles.length).length;
   return {schemaVersion:1,checkedAt:new Date().toISOString(),today:state.today,inventory:state,
     researchedGames:games,additionalResearch,
-    queryAttempts:tasks.length+extraTasks.length,
-    queryFailures:errors+extraResults.filter(x=>x.error).length,
+    // Logical queries, not individual HTTP retries: a provider-cooled lookup
+    // which never reached fetch is deferred, not a transport attempt. Keep the
+    // total incomplete count so no enrolled query silently becomes a success.
+    queryScheduled:all.length,queryAttempts:all.length-providerDeferred,
+    queryFailures:errors,queryAttemptFailures:errors-providerDeferred,
+    queryProviderDeferred:providerDeferred,queryCompleted:all.length-errors,
     gamesWithPublicReportingLeads:leads,deferredFixtures:deferred,
     publication:false,policy:'Public RSS metadata and linked publisher reports need editorial verification before any site score or W-L update. No live scores, paid feeds, scraped score tables or unattended publication.'};
 }
@@ -270,7 +278,8 @@ export function reportMarkdown(r){
     '**Affected pages with published score, dated record or standings:** '+s.affectedPages,
     '**Overdue-fixture pages:** '+s.overduePages+' · **Dated score/standings review:** '+s.datedScoreReviewPages,
     '**Distinct past fixtures awaiting final-score verification:** '+s.unverifiedFixtures,
-    '**Public research queries attempted (games + standings + dated records):** '+r.queryAttempts+' · **Failures:** '+r.queryFailures,
+    '**Public research queries scheduled (games + standings + dated records):** '+r.queryScheduled+' · **Attempted:** '+r.queryAttempts+' · **Completed:** '+r.queryCompleted,
+    '**Incomplete lookups:** '+r.queryFailures+' · **Attempt failures:** '+r.queryAttemptFailures+' · **Provider-deferred before request:** '+r.queryProviderDeferred,
     '**Fixtures with RSS reporting leads:** '+r.gamesWithPublicReportingLeads+' · **Deferred by budget:** '+r.deferredFixtures.length,'',
     '## Pages currently needing specific overdue or dated-record review',''];
   for(const p of r.inventory.pages){
@@ -286,7 +295,7 @@ export function reportMarkdown(r){
     if(row.target.sourceUrl&&safeLink(row.target.sourceUrl))lines.push('Published results/standings reference: '+row.target.sourceUrl);
     if(!row.articles.length)lines.push('No relevant recent RSS headline; inspect the cited current source directly before updating.');
     for(const a of row.articles)lines.push('- '+flat(a.publishedAt.slice(0,10)+' · '+a.source+' · '+a.title)+' — '+a.url+' (unverified source lead)');
-    if(row.failures.length)lines.push('RSS errors: '+row.failures.map(e=>flat(e.provider+': '+e.error)).join('; '));
+    if(row.failures.length)lines.push('Incomplete RSS lookups: '+row.failures.map(e=>flat(e.provider+': '+(e.providerDeferred?'deferred before request — ':'')+e.error)).join('; '));
     lines.push('');
   }
   lines.push('','## Public reporting leads for overdue fixtures','');
@@ -295,7 +304,7 @@ export function reportMarkdown(r){
     lines.push('Affected: '+g.fixture.pages.map(p=>'['+flat(p.replace(SITE_PREFIX,''))+']('+p+')').join(', '));
     if(!g.articles.length)lines.push('No usable recent headline lead; score remains unverified.');
     for(const a of g.articles)lines.push('- '+flat(a.publishedAt.slice(0,10)+' · '+a.source+' · '+a.title)+' — '+a.url+' (headline lead only)');
-    if(g.failures.length)lines.push('RSS lookup errors: '+g.failures.map(e=>flat(e.provider+': '+e.error)).join('; '));
+    if(g.failures.length)lines.push('Incomplete RSS lookups: '+g.failures.map(e=>flat(e.provider+': '+(e.providerDeferred?'deferred before request — ':'')+e.error)).join('; '));
     lines.push('');
   }
   if(r.deferredFixtures.length){
@@ -327,7 +336,7 @@ async function main(){
       g.articles.slice(0,2).map(a=>a.url).join(' ; '));
   }
   if(r.queryFailures){
-    condensed.push('','## Failed public-source lookups (remain enrolled)');
+    condensed.push('','## Incomplete public-source lookups (failures and provider-deferred; remain enrolled)');
     for(const row of r.researchedGames)for(const e of row.failures)
       condensed.push('- '+flat(row.fixture.date+' '+row.fixture.away+' vs '+row.fixture.home)+' · '+flat(e.provider+': '+e.error));
     for(const row of r.additionalResearch)for(const e of row.failures)
@@ -341,7 +350,8 @@ async function main(){
   }
   writeFileSync(join(OUT,'issue.md'),condensed.join('\n')+'\n');
   console.log(JSON.stringify({pages:state.summary.affectedPages,fixtures:state.summary.unverifiedFixtures,
-    attempted:r.queryAttempts,errors:r.queryFailures,leads:r.gamesWithPublicReportingLeads,
+    scheduled:r.queryScheduled,attempted:r.queryAttempts,completed:r.queryCompleted,
+    errors:r.queryFailures,attemptFailures:r.queryAttemptFailures,providerDeferred:r.queryProviderDeferred,leads:r.gamesWithPublicReportingLeads,
     deferred:r.deferredFixtures.length}));
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href)await main();

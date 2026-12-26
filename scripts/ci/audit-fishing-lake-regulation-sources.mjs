@@ -8,6 +8,7 @@
  * resolves to the correct lake. It cannot determine whether limits changed.
  * An operational status or content mismatch requires a dated editorial review.
  */
+import { fishingSourceError } from "./fishing-source-error.mjs";
 import fs from "node:fs";
 import path from "node:path";
 import { matchesTpwdLakeHeading } from "./tpwd-lake-source-identity.mjs";
@@ -90,7 +91,7 @@ async function one(item) {
         http: response.status, heading, checkedAt });
       return;
     } catch (error) {
-      lastError = String(error?.message ?? error);
+      lastError = fishingSourceError(error);
       if (attempt === 1) await new Promise((resolve) => setTimeout(resolve, 1200));
     }
   }

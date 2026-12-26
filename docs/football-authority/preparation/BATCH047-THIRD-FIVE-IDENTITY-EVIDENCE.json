@@ -1,0 +1,40 @@
+{
+  "status": "SOURCE_PREP_ONLY",
+  "records": [
+    {
+      "slug": "somerset",
+      "mascot": "Bulldogs",
+      "identitySource": "https://www.somersettx.gov/bulldog-football",
+      "watch": "https://www.sisdk12.net/o/shs/athletics",
+      "held": false
+    },
+    {
+      "slug": "somerville",
+      "mascot": "Yeguas",
+      "identitySource": "https://www.somervilleisd.org/live-feed?page_no=8",
+      "watch": "https://www.somervilleisd.org/o/shs/athletics",
+      "held": false
+    },
+    {
+      "slug": "sonora",
+      "mascot": "Broncos",
+      "identitySource": "https://cdnsm5-ss5.sharpschool.com/UserFiles/Servers/Server_3114456/File/CalendarsandSchedules/Athletic/2026-2027/2026%20Football%20Schedule.pdf#page=1",
+      "watch": "https://www.sonoraisd.net/district/calendars__schedules/athletic_page",
+      "held": false
+    },
+    {
+      "slug": "south-garland",
+      "mascot": "Titans",
+      "identitySource": "https://www.garlandisdschools.net/sghs/about/spirit-history",
+      "watch": "https://www.garlandisdschools.net/sghs/athletics/mens-football",
+      "held": false
+    },
+    {
+      "slug": "south-grand-prairie",
+      "mascot": "Warriors",
+      "identitySource": "https://sgphs.gpisd.org/school-news",
+      "watch": "https://sgphs.gpisd.org/athletics/printable-schedules-and-additional-sport-information",
+      "held": false
+    }
+  ]
+}

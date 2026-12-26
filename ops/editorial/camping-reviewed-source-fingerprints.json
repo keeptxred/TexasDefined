@@ -99,5 +99,26 @@
         "comparison": "November 25 notice now permits charcoal or contained-fuel cooking while prohibiting wood fires. Low-water ramp notice and hunt restrictions remain listed; no reopening inferred."
       }
     ]
+  },
+  "december24": {
+    "reviewedAt": "2026-12-24",
+    "researchIssue": 8008,
+    "proof": {
+      "runId": 51654470745,
+      "artifactId": 17794874876,
+      "sha256": "500fee33411225d1c7de263b5c2d0558743a9e5c60507fcf0775081c04f34501"
+    },
+    "approvals": [
+      {
+        "url": "https://tpwd.texas.gov/state-parks/lake-mineral-wells",
+        "sha256": "487c1e01e5b62ddce3f019f746a5329e1a1d088598923d598f19a76554d005b8",
+        "comparison": "Official dated December 16 park status lists primitive camping and trails open, no burn ban; campsite detail retains ground-fire prohibition. Digest exactly matches November 19 historical approved source."
+      },
+      {
+        "url": "https://tpwd.texas.gov/state-parks/cooper-lake/alert",
+        "sha256": "48a44715135f4cb7c1abaff1e6e0a647e939043201fa2f9701b95d0831c87cf2",
+        "comparison": "Both unit-specific burn bans, Christmas headquarters hours and park access, ramp restrictions, expired Coyote Run closure and January permitted hunt independently checked against current first-party alert."
+      }
+    ]
   }
 }

@@ -1,3 +1,4 @@
+import { fishingSourceError } from "./fishing-source-error.mjs";
 import fs from "node:fs";
 import path from "node:path";
 
@@ -50,7 +51,7 @@ if (!plan) {
       if (!matched) errors.push(`${slug}: the TPWD advisory table no longer contains the reviewed waterbody reference; investigate before changing the warning`);
     }
   } catch (error) {
-    errors.push(`Official fish consumption source could not be reviewed: ${String(error?.message ?? error)}`);
+    errors.push(`Official fish consumption source could not be reviewed: ${fishingSourceError(error)}`);
   }
   try {
     const text = await getOfficialPage(reportsUrl);
@@ -58,7 +59,7 @@ if (!plan) {
     checks.push({ source: "TPWD weekly report status", sourceUrl: reportsUrl, stillPaused });
     if (!stillPaused) errors.push("TPWD report publication status may have changed; review planner text, freshness and report import before removing the hiatus notice.");
   } catch (error) {
-    errors.push(`Official fishing report status could not be reviewed: ${String(error?.message ?? error)}`);
+    errors.push(`Official fishing report status could not be reviewed: ${fishingSourceError(error)}`);
   }
 }
 

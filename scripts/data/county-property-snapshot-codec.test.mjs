@@ -1,17 +1,20 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {parseExistingCountySnapshot, preserveSourcedCountyLinks, isAmbiguousCountyWithdrawal, applyQuarantinedCountyRefresh} from './county-property-snapshot-codec.mjs';
+import {parseExistingCountySnapshot, preserveSourcedCountyLinks, isAmbiguousCountyWithdrawal, applyQuarantinedCountyRefresh, validateVerifiedCountyInventory} from './county-property-snapshot-codec.mjs';
 
+import {canonicalCountySlugs,validateCountyMap,MAP_PATH} from './county-appraisal-directory.mjs';
+const officialMap=validateCountyMap(JSON.parse(readFileSync(MAP_PATH,'utf8')),canonicalCountySlugs(readFileSync('src/data/texas-places.ts','utf8')));
+const historicalCurated=["angelina","bee","bell","bexar","collingsworth","comal","denton","fisher","hays","hidalgo","leon","lubbock","sabine","smith","terrell","travis","washington"];
+const historicalSupplement=["anderson","aransas","bandera","bastrop","baylor","bosque","brazoria","brewster","burnet","caldwell","cameron","camp","carson","cochran","coke","collin","comanche","coryell","culberson","dawson","deaf-smith","eastland","ellis","fayette","foard","fort-bend","franklin","garza","grayson","hardeman","hardin","harris","henderson","hill","hood","hopkins","hutchinson","jack","jim-hogg","johnson","kaufman","kimble","kleberg","lamb","lampasas","liberty","loving","lynn","matagorda","mcculloch","mcmullen","midland","milam","mills","mitchell","montgomery","moore","navarro","newton","nolan","nueces","ochiltree","oldham","panola","parker","polk","potter","rains","real","reeves","robertson","rockwall","rusk","san-augustine","san-patricio","schleicher","shackelford","stephens","stonewall","sutton","tarrant","taylor","throckmorton","tyler","uvalde","victoria","waller","wheeler","wise","young","zapata"];
 const curated=readFileSync('src/data/property/county-property-enrichment.generated.ts','utf8');
 const extra=readFileSync('src/data/property/county-property-supplement.server.ts','utf8');
 
 test('the split official county directory decodes all historical contacts without a data-loss fallback',()=>{
   const first=parseExistingCountySnapshot(curated);
   const second=parseExistingCountySnapshot(extra,'COUNTY_PROPERTY_SUPPLEMENT');
-  assert.equal(Object.keys(first).length,17);
-  assert.equal(Object.keys(second).length,91);
-  assert.equal(new Set([...Object.keys(first),...Object.keys(second)]).size,108);
+  validateVerifiedCountyInventory(first,second,officialMap,historicalCurated,historicalSupplement);
+  assert.deepEqual(Object.keys(first).sort(),historicalCurated.slice().sort());
   assert.equal(first.bell.links.propertySearchUrl,'https://esearch.bellcad.org/');
   assert.ok(second.anderson.sourceUrls.some(url=>url.endsWith('/anderson.php')));
 });
@@ -150,7 +153,8 @@ test('every previously fresh verified source refuses a contradictory stale-page 
     const falselyStale={county:{slug},fetched:true,enrichment:null,
       audit:{appraisalSourceUpdated:'2023-01-01',taxOfficeSourceUpdated:'2025-01-01',
         appraisalCurrent:false,taxOfficeCurrent:true}};
-    assert.equal(isAmbiguousCountyWithdrawal(prior,falselyStale,'2026-10-28'),true,
+    const sourceDay=[prior.sourceUpdatedAt.appraisalDistrict,prior.sourceUpdatedAt.taxOffice].sort().at(-1);
+    assert.equal(isAmbiguousCountyWithdrawal(prior,falselyStale,sourceDay),true,
       'Current Comptroller source-backed county must not disappear on contradictory date: '+slug);
   }
 });
@@ -163,29 +167,24 @@ test('scheduled importer permanently invokes quarantined non-destructive reconci
   assert.doesNotMatch(importer,/else if \(fetched\) delete merged\[county\.slug\]/);
 });
 
-test('protected finisher pins the exact official Comptroller source path for all 108 existing county records',()=>{
-  const current={...parseExistingCountySnapshot(curated),
-    ...parseExistingCountySnapshot(extra,'COUNTY_PROPERTY_SUPPLEMENT')};
-  const officialExceptions={
-    'deaf-smith':'deafsmith',
-    'fort-bend':'fortbend',
-    'jim-hogg':'jimhogg',
-    'san-augustine':'sanaugustine',
-    'san-patricio':'sanpatricio',
-  };
+test('protected finisher and inventory bind all retained and new records to the exact official 254-county map',()=>{
+  const first=parseExistingCountySnapshot(curated), second=parseExistingCountySnapshot(extra,'COUNTY_PROPERTY_SUPPLEMENT');
+  const current=validateVerifiedCountyInventory(first,second,officialMap,historicalCurated,historicalSupplement);
+  assert.equal(Object.keys(current).length,Object.keys(first).length+Object.keys(second).length);
+  assert.equal(officialMap['jim-wells'],'https://comptroller.texas.gov/taxes/property-tax/county-directory/jimwells.php');
   const finisher=readFileSync('.github/workflows/finish-county-property-refresh.yml','utf8');
-  assert.match(finisher,/const officialSourceUrl = slug =>/);
-  assert.equal((finisher.match(/officialSourceUrl\(slug\)/g)??[]).length,2,
-    'Both retained and newly added county records require exact source identity');
-  for(const [slug,record] of Object.entries(current)){
-    const expected='https://comptroller.texas.gov/taxes/property-tax/county-directory/'+
-      (officialExceptions[slug]??slug)+'.php';
-    assert.equal(record.sourceUrls[0],expected,'County provenance mismatch: '+slug);
-  }
-  for(const [slug,path] of Object.entries(officialExceptions)){
-    assert.ok(finisher.includes("['"+slug+"','"+path+"']"),
-      'Finisher must preserve official directory exception: '+slug);
-  }
+  assert.match(finisher,/const officialSourceUrl = slug => officialMap\[slug\]/);
+  assert.equal((finisher.match(/officialSourceUrl\(slug\)/g)??[]).length,2);
+  assert.match(finisher,/validateCountyMap\(JSON\.parse\(readFileSync\(MAP_PATH/);
+  const extraSlugs=Object.keys(officialMap).filter(slug=>!current[slug]).slice(0,4);
+  assert.equal(extraSlugs.length,4);
+  const added=Object.fromEntries(extraSlugs.map(slug=>[slug,{...second.anderson,sourceUrls:[officialMap[slug]]}]));
+  assert.equal(Object.keys(validateVerifiedCountyInventory(first,{...second,...added},officialMap,historicalCurated,historicalSupplement)).length,Object.keys(current).length+4);
+  const missing={...second};delete missing.anderson;
+  assert.throws(()=>validateVerifiedCountyInventory(first,missing,officialMap,historicalCurated,historicalSupplement),/historical/);
+  assert.throws(()=>validateVerifiedCountyInventory(first,{...second,bell:first.bell},officialMap,historicalCurated,historicalSupplement),/duplicate/);
+  assert.throws(()=>validateVerifiedCountyInventory(first,{...second,[extraSlugs[0]]:{...added[extraSlugs[0]],sourceUrls:[officialMap.anderson]}},officialMap,historicalCurated,historicalSupplement),/provenance/);
+  assert.throws(()=>validateVerifiedCountyInventory(first,{...second,'not-a-county':second.anderson},officialMap,historicalCurated,historicalSupplement),/provenance/);
 });
 
 test('county finisher does not abandon a fully validated bot PR for unrelated protected main commits',()=>{

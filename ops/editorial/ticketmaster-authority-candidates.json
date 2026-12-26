@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-22T18:00:38.970Z",
+  "fetchedAt": "2026-12-25T17:49:50.200Z",
   "candidates": [
     {
       "name": "15th Annual Hip Hop Cowboys Spring Rodeo",
@@ -178,28 +178,6 @@
         "https://www.ticketmaster.com/festival-of-black-dance-student-performance-dallas-texas-02-25-2027/event/0C006542BB01A8FB",
         "https://www.ticketmaster.com/festival-of-black-dance-student-performance-dallas-texas-02-26-2027/event/0C006542BB04A903"
       ],
-      "status": "requires-organizer-verification",
-      "evidence": {
-        "organizerUrl": null,
-        "recurrenceVerified": false,
-        "currentScheduleVerified": false,
-        "imageRightsVerified": false
-      },
-      "publicationAllowed": false
-    },
-    {
-      "name": "Fresh Faces Fest",
-      "city": "Addison",
-      "dates": [
-        "2026-12-23"
-      ],
-      "venues": [
-        "Addison Improv"
-      ],
-      "ticketmasterIds": [
-        "rZ7HnEZ1Afo8ZV"
-      ],
-      "officialTicketUrls": [],
       "status": "requires-organizer-verification",
       "evidence": {
         "organizerUrl": null,

@@ -126,8 +126,27 @@ test('a season before the slug belongs to its own school, never the preceding sc
 });
 
 
-test('statewide monitor adds the new Canyon Lake semifinal to next-day review, never before kickoff day ends',()=>{
-  const due=(today)=>inventory({today}).pages.find(p=>p.slug==='comal-canyon-lake')?.overdue??[];
+test('statewide monitor retains historical unreviewed semifinal until review and clears only source-verified finals',()=>{
+  const path=join(ROOT,'src/data/high-school-football/football-manually-verified-finals-2026.snapshot.json');
+  const snapshot=JSON.parse(readFileSync(path,'utf8'));
+  const historical=(today)=>inventory({today,read:p=>p.endsWith('/football-manually-verified-finals-2026.snapshot.json')?JSON.stringify({...snapshot,verifiedFinals:snapshot.verifiedFinals.filter(row=>row.date<=today&&(row.playedDate??row.date)<=today&&row.verifiedAt<=today)}):readFileSync(p,'utf8')});
+  const due=(today)=>historical(today).pages.find(p=>p.slug==='comal-canyon-lake')?.overdue??[];
   assert.ok(!due('2026-11-27').some(g=>g.date==='2026-11-27'));
-  assert.ok(due('2026-11-28').some(g=>g.date==='2026-11-27'),'Newly scheduled semifinal must enter the public-source next-day research queue');
+  assert.ok(due('2026-11-28').some(g=>g.date==='2026-11-27'),'The semifinal is due before editorial verification');
+  const current=historical('2026-12-24');
+  for(const [slug,date,opponent,pf,pa] of [
+    ['amarillo','2026-11-28','Fort Worth Arlington Heights',35,28],
+    ['angleton','2026-11-27','La Porte',30,37],
+    ['austin-westlake','2026-11-27','Edinburg Vela',65,7],
+    ['cameron-yoe','2026-11-27','Lorena',21,62],
+    ['comal-canyon-lake','2026-11-27','Comal Davenport',21,58],
+  ]){
+    const row=snapshot.verifiedFinals.find(r=>r.slug===slug&&r.date===date);
+    assert.deepEqual([row.opponent,row.pointsFor,row.pointsAgainst,row.verifiedAt],[opponent,pf,pa,'2026-12-24']);
+    assert.ok(!current.pages.find(p=>p.slug===slug)?.overdue.some(g=>g.date===date),slug);
+  }
+  const iowa=snapshot.verifiedFinals.find(r=>r.slug==='alvin-iowa-colony'&&r.date==='2026-10-23');
+  assert.equal(iowa.outcome,'score-disputed-win');
+  assert.deepEqual(iowa.reportedScores,['48–8','42–8']);
+  assert.ok(current.pages.find(p=>p.slug==='alvin-iowa-colony')?.overdue.some(g=>g.date==='2026-10-23'),'Disputed numerical score stays in the research queue');
 });

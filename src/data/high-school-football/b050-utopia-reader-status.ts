@@ -1,0 +1,44 @@
+// Utopia reader-only source update, deliberately separate from the immutable
+// Batch050 Hampton technical identity proof and historical status source file.
+import {getB050ProgramStatus} from './batch050-program-status.ts';
+const utopiaStatus=getB050ProgramStatus('utopia')!;
+const UTOPIA_READER_STATUS={
+  ...utopiaStatus,
+  sections:[
+  [
+    "What does the official UIL alphabetical listing show?",
+    "The 2026–28 UIL alphabetical listing, page 30, records Utopia as 1A with enrollment 71, volleyball district 30 and basketball district 31. Its football district and division columns are blank and FB Type is None. That is explicit evidence of no UIL football assignment in that listing, not evidence of no sports or no activity in every association."
+  ],
+  [
+    "Is there a current varsity football schedule?",
+    "Utopia ISD’s current athletics page lists separate high-school schedules for volleyball, cross country, tennis, girls’ and boys’ basketball, track and golf; its junior-high schedules cover volleyball, cross country, tennis, basketball and track. Neither published list includes football. The linked high-school volleyball schedule is dated 2026, and the 2026–27 Athletic Handbook addresses UIL eligibility and general athletic conduct but does not expressly state whether another football program exists. Together with the UIL record, these sources establish no listed current football assignment or schedule, not universal nonparticipation. No game, cancellation, forfeit or score is verified."
+  ],
+  [
+    "What would establish a future change?",
+    "Check an official updated UIL football assignment, another governing association or a school-issued varsity schedule or result. TexasDefined does not infer a future season from the 2026–28 alphabetical listing."
+  ]
+],
+  sources:[
+  [
+    "UIL 2026–28 alphabetical listing (PDF, page 30)",
+    "https://www.realignment.uiltexas.org/alignments/2026/Alpha_26-28.pdf#page=30"
+  ],
+  [
+    "Utopia ISD athletics",
+    "https://www.utopiaisd.net/page/athletics"
+  ],
+  [
+    "Utopia ISD public events",
+    "https://www.utopiaisd.net/events"
+  ],
+  [
+    "Utopia ISD 2026–27 Athletic Handbook",
+    "https://drive.google.com/file/d/1eGsSHimeB60gEgSWFlJxDvhqU7zZ81HX/view?usp=sharing"
+  ],
+  [
+    "Utopia ISD 2026 high-school volleyball schedule",
+    "https://docs.google.com/spreadsheets/d/1JFiswJorUaxT3bEP6hrRNrFzQ9JL-p_qlWIhN3XLENQ/edit#gid=0"
+  ]
+],
+} as const;
+export function getB050ReaderProgramStatus(slug:string){return slug==='utopia'?UTOPIA_READER_STATUS:getB050ProgramStatus(slug);}

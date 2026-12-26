@@ -127,8 +127,8 @@ const records: ChristmasExtendedRecord[] = [
     "officialUrl": "https://www.gptx.org/Community-Calendar/Prairie-Lights-2026",
     "sourceCheckedAt": "2026-11-24",
     "seoTitle": "Prairie Lights 2026 Grand Prairie: Dates, Drive-Through & Parking",
-    "seoDescription": "Prairie Lights at Lynn Creek Park runs nightly Nov. 26–Dec. 31, 2026, 6–10 p.m. Plan drive-through admission, peak holiday traffic and a DFW light-filled day trip.",
-    "whyItMatters": "Grand Prairie's Prairie Lights is a signature two-mile drive-through light park at Lynn Creek Park, with millions of lights arranged along the vehicle route. Unlike a downtown free-to-walk display, admission and the driving queue are part of the experience. The city confirms nightly 6–10 p.m. operation from Thanksgiving through New Year's Eve 2026.",
+    "seoDescription": "Prairie Lights in Grand Prairie runs nightly Nov. 26–Dec. 31, 2026. Gates open at 6 p.m.; the line closes by 10 p.m. or at capacity.",
+    "whyItMatters": "Grand Prairie's Prairie Lights is a signature two-mile drive-through light park at Lynn Creek Park, with millions of lights arranged along the vehicle route. Unlike a downtown free-to-walk display, admission and the driving queue are part of the experience. The city confirms nightly operation from Thanksgiving through New Year's Eve 2026; the operator’s entry-line cutoff is 10 p.m. or capacity, whichever comes first.",
     "quickFacts": [
       {
         "label": "2026 season",
@@ -136,7 +136,7 @@ const records: ChristmasExtendedRecord[] = [
       },
       {
         "label": "Nightly hours",
-        "value": "6–10 p.m."
+        "value": "Gates 6 p.m.; entry-line cutoff 10 p.m. or capacity reached, whichever comes first"
       },
       {
         "label": "Location",
@@ -148,21 +148,21 @@ const records: ChristmasExtendedRecord[] = [
       },
       {
         "label": "Admission",
-        "value": "Ticketed per current city/operator checkout; check vehicle category and current price"
+        "value": "$50 standard car general admission; $149 standard car Fast Pass; check date and vehicle category"
       }
     ],
     planningSections: [
       {
         title: "Treat this as a car-based evening",
-        "body": "This display is primarily experienced by driving through a controlled light route. Confirm any pedestrian or midway activities on the current event site before planning to park and walk. The route length and slow moving cars require more time than a typical park drive."
+        "body": "At the designated halfway Holiday Village, park where directed and enjoy the included carnival rides and walk-through light forest. Stay in your vehicle along driving lanes. Santa photos were available for an extra fee November 26–December 23 only; do not plan on Santa during the remaining nights."
       },
       {
         title: "Choose arrival timing before deciding on dinner",
-        "body": "Entry lanes can be busy around holiday weekends. Allow extra time for the drive-in queue, food stops and the actual circuit; do not combine the night with another timed DFW performance unless the gap is generous."
+        "body": "The operator cuts off the general-admission line at 10 p.m. or whenever the evening limit is reached, whichever comes first. Vehicles ahead of the marked staff vehicle are admitted; arriving before 10 does not guarantee entry. Check current park status before driving and allow up to about three hours in line on busy nights. The operator recommends early arrival or Fast Pass through December 25."
       },
       {
         title: "Check the ticket's vehicle terms",
-        "body": "The city lists a $50 regular general-admission car pass and conditional $35 early-week admission November 30–December 4 with code EARLY26. That is not an all-season price. The city also advertises special theme nights: Nov. 30 first 200 arriving vehicles receive a tree ornament; Dec. 1 is a children’s bike-donation drive (first 100 contributing guests through the gate receive free admission, and other new-bike donors receive $30 off); Dec. 2 is dog night at Holiday Village; Dec. 3 features live reindeer. These offers apply only on their stated dates and can depend on capacity, vehicle type and the city’s event rules. Verify current tickets before driving."
+        "body": "Checked December 24, 2026: standard cars cost $50 general admission, valid for one visit on any remaining 2026 operating night, or $149 for a dated Fast Pass. Limos and shuttle vans/buses (9–30 passenger capacity for shuttles) are $150 regular/$259 Fast Pass; commercial buses (31+) are $200/$319. Buy available Fast Passes before 3 p.m. on the visit date and use the dedicated entrance. The earlier $35 code and November 30–December 3 theme offers have expired. Food and shopping are extra."
       },
       {
         title: "Do not confuse walk-through previews with drive-through nights",
@@ -215,9 +215,13 @@ const records: ChristmasExtendedRecord[] = [
       {
         "label": "City of Grand Prairie — November 2026 special previews and season announcement",
         "url": "https://www.gptx.org/Newsroom/Special-Events-at-Prairie-Lights-2026"
-      }
+      },
+      {"label":"Prairie Lights operator — admission and Fast Pass","url":"https://prairielights.org/tickets/"},
+      {"label":"Prairie Lights operator — gate hours and capacity","url":"https://prairielights.org/hours-pricing/"},
+      {"label":"Prairie Lights operator — current park status and weather","url":"https://prairielights.org/hours-pricing/status/"},
+      {"label":"Prairie Lights operator — Holiday Village features and Santa dates","url":"https://prairielights.org/things-to-do/"}
     ],
-    "dateNote": "The City of Grand Prairie confirms every night November 26–December 31, 6–10 p.m.; recheck weather, traffic and ticket details."
+    "dateNote": "The 2026 event runs nightly November 26–December 31. On December 24 the operator confirms gates open at 6 p.m.; new vehicles may join the line until 10 p.m. or capacity is reached. Check current status and tickets before leaving. No 2027 schedule is assumed."
   },
   {
     slug: "moody-gardens-holiday-in-the-gardens",
@@ -488,7 +492,7 @@ const records: ChristmasExtendedRecord[] = [
       },
       {
         "label": "Evening hours",
-        "value": "5:30–9 p.m. on confirmed dates"
+        "value": "Generally 5:30–9 p.m.; December 30 calendar time conflicts, reconfirm before travel"
       },
       {
         "label": "Ticket type",
@@ -506,7 +510,7 @@ const records: ChristmasExtendedRecord[] = [
     planningSections: [
       {
         title: "Use the dated Zoo Lights calendar, not the continuous range",
-        "body": "Use the public-night calendar instead of treating the seasonal range as continuous. December 1 is a separate members-only event, and December 24–25 are closed. The November 17 sensory-friendly event is already past, not a general-public operating night. For a future sensory-friendly visit, ask the Zoo about any additional sessions rather than assuming another date."
+        "body": "Use the public-night calendar instead of treating the seasonal range as continuous. December 1 is a separate members-only event, and December 24–25 are closed. The November 17 sensory-friendly event is already past, not a general-public operating night. For a future sensory-friendly visit, ask the Zoo about any additional sessions rather than assuming another date. On the December 24, 2026 source recheck, the organizer lists December 26–31 and January 1–3 as the remaining dates. Its December 30 calendar row gives 5:30 p.m.–5 p.m., inconsistent with the general 5:30–9 p.m. schedule. Verify that date’s actual closing and ticket window with the Zoo before travel; no corrected closing hour is assumed."
       },
       {
         title: "Understand the evening ticket",
@@ -569,7 +573,7 @@ const records: ChristmasExtendedRecord[] = [
         "url": "https://www.dallaszoo.com/plan-your-visit/general-information/"
       }
     ],
-    "dateNote": "The official Dallas Zoo 2026–27 calendar lists select evenings November 13–January 3, 5:30–9 p.m. General admission begins at $19 and public parking is $15; December 24 and 25 are CLOSED. Do not treat the broad seasonal range as daily operation or mistake daytime zoo tickets for evening admission.",
+    "dateNote": "The official Dallas Zoo 2026–27 calendar lists select evenings November 13–January 3, 5:30–9 p.m. General admission begins at $19 and public parking is $15; December 24 and 25 are CLOSED. Do not treat the broad seasonal range as daily operation or mistake daytime zoo tickets for evening admission. The December 30 event calendar conflicts with the published evening hours; follow the exact ticketed time and confirm closing with the Zoo.",
     "occurrenceWindows": [
       {
         "label": "Nov 13–15",

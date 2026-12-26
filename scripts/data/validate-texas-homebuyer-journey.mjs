@@ -100,6 +100,22 @@ for (const [file, source] of [
 }
 
 for (const marker of [
+  'property-location-checks',
+  '/find-my-school-district',
+  'https://tea.texas.gov/families-and-students/school-district-locator/geographic-data',
+  'https://tea.texas.gov/families-and-students/finding-school-your-child/finding-school',
+  'https://www.txdot.gov/projects/project-tracker.html',
+  'https://drivetexas.org/',
+  'https://www.txdot.gov/discover/texas-transit-agencies.html',
+  'historical mean commute cannot predict your trip',
+  'do not identify school attendance zones',
+  'does not guarantee service at the property',
+  '/browse/cities',
+]) {
+  if (!propertyHub.includes(marker)) failures.push(`Property location research missing ${marker}`);
+}
+
+for (const marker of [
   'Texas First-Time Homebuyer Programs & Down-Payment Help',
   'Texas first-time homebuyer programs & down-payment help',
   'Texas Department of Housing and Community Affairs homebuyer programs',

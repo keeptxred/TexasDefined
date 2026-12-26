@@ -1,0 +1,405 @@
+{
+  "schemaVersion": 1,
+  "registryGitBlob": "ea1322df4c5055b0bb62c40317b668050db9a65d",
+  "sourceCommit": "bb7bf7d8e91352bb7935577f0ad4b3b935a91fde",
+  "sourceRelease": {
+    "runId": 51807704834,
+    "attempt": 1,
+    "jobIds": [
+      160165273441,
+      160173890995
+    ],
+    "ledgerId": 8846111739,
+    "statusId": 25823005073,
+    "worker": "8eefd815-7e4d-48de-bd23-50e4a5947c28",
+    "status": "success",
+    "bothJobsPassed": true,
+    "verifiedAt": "2026-12-25T15:54:43.521Z"
+  },
+  "observationMethod": "INDEPENDENT_NO_CACHE_HTTP_SSR",
+  "observedDate": "2026-12-25",
+  "scope": "Eight status pages and distinct canonical Southwest Legacy active campus on both origins; no actual browser, rights, indexing, ordinary active-team graduation or certified season record claim. Raw-body SHA-256 records actual observations, not byte-stability guarantee.",
+  "readers": [
+    {
+      "host": "https://texasdefined.com",
+      "slug": "mesquite-ptaa",
+      "status": 200,
+      "worker": "8eefd815-7e4d-48de-bd23-50e4a5947c28",
+      "h1": [
+        "Mesquite PTAA football"
+      ],
+      "canonical": [
+        "https://texasdefined.com/texas-high-school-football-teams/mesquite-ptaa"
+      ],
+      "robots": {
+        "googlebot": "noindex, follow",
+        "robots": "noindex, follow"
+      },
+      "sha256": "7de0b51192576cce9eff4d99799d184e31ac4403945e51d118af25c693e00bf3",
+      "errors": [],
+      "sourceLinks": 3,
+      "visibleWords": 475
+    },
+    {
+      "host": "https://texasdefined-site.freddy-coppola.workers.dev",
+      "slug": "mesquite-ptaa",
+      "status": 200,
+      "worker": "8eefd815-7e4d-48de-bd23-50e4a5947c28",
+      "h1": [
+        "Mesquite PTAA football"
+      ],
+      "canonical": [
+        "https://texasdefined.com/texas-high-school-football-teams/mesquite-ptaa"
+      ],
+      "robots": {
+        "googlebot": "noindex, follow",
+        "robots": "noindex, follow"
+      },
+      "sha256": "1aa205dc52ea424a87ad68ac25dc074437a76e75082c19ba3a37f2cfebce05d6",
+      "errors": [],
+      "sourceLinks": 3,
+      "visibleWords": 475
+    },
+    {
+      "host": "https://texasdefined.com",
+      "slug": "pathway-academy",
+      "status": 200,
+      "worker": "8eefd815-7e4d-48de-bd23-50e4a5947c28",
+      "h1": [
+        "Pathway Academy football"
+      ],
+      "canonical": [
+        "https://texasdefined.com/texas-high-school-football-teams/pathway-academy"
+      ],
+      "robots": {
+        "googlebot": "noindex, follow",
+        "robots": "noindex, follow"
+      },
+      "sha256": "1e05ea41d5fb7c7d76c3a1ef62e01aa88a9929d85d7603a3d0500a3725435b4a",
+      "errors": [],
+      "sourceLinks": 2,
+      "visibleWords": 804
+    },
+    {
+      "host": "https://texasdefined-site.freddy-coppola.workers.dev",
+      "slug": "pathway-academy",
+      "status": 200,
+      "worker": "8eefd815-7e4d-48de-bd23-50e4a5947c28",
+      "h1": [
+        "Pathway Academy football"
+      ],
+      "canonical": [
+        "https://texasdefined.com/texas-high-school-football-teams/pathway-academy"
+      ],
+      "robots": {
+        "googlebot": "noindex, follow",
+        "robots": "noindex, follow"
+      },
+      "sha256": "41f1bfea4e7c3e8ba40ce2e38a564520362b4eef1b8a50a31a5f8d207b69a000",
+      "errors": [],
+      "sourceLinks": 2,
+      "visibleWords": 804
+    },
+    {
+      "host": "https://texasdefined.com",
+      "slug": "pawnee",
+      "status": 200,
+      "worker": "8eefd815-7e4d-48de-bd23-50e4a5947c28",
+      "h1": [
+        "Pawnee football"
+      ],
+      "canonical": [
+        "https://texasdefined.com/texas-high-school-football-teams/pawnee"
+      ],
+      "robots": {
+        "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+        "googlebot": "noindex, follow"
+      },
+      "sha256": "4bac1b2b1b8e728db439f49ced48af3910747443274918a13a01c49627f66691",
+      "errors": [],
+      "sourceLinks": 2,
+      "visibleWords": 571
+    },
+    {
+      "host": "https://texasdefined-site.freddy-coppola.workers.dev",
+      "slug": "pawnee",
+      "status": 200,
+      "worker": "8eefd815-7e4d-48de-bd23-50e4a5947c28",
+      "h1": [
+        "Pawnee football"
+      ],
+      "canonical": [
+        "https://texasdefined.com/texas-high-school-football-teams/pawnee"
+      ],
+      "robots": {
+        "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+        "googlebot": "noindex, follow"
+      },
+      "sha256": "850678fe84c3f9bf81d07df772f9442c09733e98940da7a0a91f634b4939b976",
+      "errors": [],
+      "sourceLinks": 2,
+      "visibleWords": 571
+    },
+    {
+      "host": "https://texasdefined.com",
+      "slug": "priddy",
+      "status": 200,
+      "worker": "8eefd815-7e4d-48de-bd23-50e4a5947c28",
+      "h1": [
+        "Priddy football"
+      ],
+      "canonical": [
+        "https://texasdefined.com/texas-high-school-football-teams/priddy"
+      ],
+      "robots": {
+        "googlebot": "noindex, follow",
+        "robots": "noindex, follow"
+      },
+      "sha256": "0a723ff3314cbf81a2fff37fa7de52736feb4a4ed2460d3cfd038114b8840d48",
+      "errors": [],
+      "sourceLinks": 2,
+      "visibleWords": 536
+    },
+    {
+      "host": "https://texasdefined-site.freddy-coppola.workers.dev",
+      "slug": "priddy",
+      "status": 200,
+      "worker": "8eefd815-7e4d-48de-bd23-50e4a5947c28",
+      "h1": [
+        "Priddy football"
+      ],
+      "canonical": [
+        "https://texasdefined.com/texas-high-school-football-teams/priddy"
+      ],
+      "robots": {
+        "googlebot": "noindex, follow",
+        "robots": "noindex, follow"
+      },
+      "sha256": "02307dca88fe2963dc5c7f711e708b6d3b1bcd9ad8161371b1d8d6b53a84cdd0",
+      "errors": [],
+      "sourceLinks": 2,
+      "visibleWords": 536
+    },
+    {
+      "host": "https://texasdefined.com",
+      "slug": "san-antonio-legacy",
+      "status": 200,
+      "worker": "8eefd815-7e4d-48de-bd23-50e4a5947c28",
+      "h1": [
+        "San Antonio Legacy football"
+      ],
+      "canonical": [
+        "https://texasdefined.com/texas-high-school-football-teams/san-antonio-legacy"
+      ],
+      "robots": {
+        "googlebot": "noindex, follow",
+        "robots": "noindex, follow"
+      },
+      "sha256": "da4281a9adb31af15def0312fb8ab6a36e9ee336b84737c01f1bdd7597982ffb",
+      "errors": [],
+      "sourceLinks": 2,
+      "visibleWords": 483
+    },
+    {
+      "host": "https://texasdefined-site.freddy-coppola.workers.dev",
+      "slug": "san-antonio-legacy",
+      "status": 200,
+      "worker": "8eefd815-7e4d-48de-bd23-50e4a5947c28",
+      "h1": [
+        "San Antonio Legacy football"
+      ],
+      "canonical": [
+        "https://texasdefined.com/texas-high-school-football-teams/san-antonio-legacy"
+      ],
+      "robots": {
+        "googlebot": "noindex, follow",
+        "robots": "noindex, follow"
+      },
+      "sha256": "5af788966bf6003c7ff5f621d35936773e7231c60f69a544d7c1455e7225d848",
+      "errors": [],
+      "sourceLinks": 2,
+      "visibleWords": 483
+    },
+    {
+      "host": "https://texasdefined.com",
+      "slug": "san-perlita",
+      "status": 200,
+      "worker": "8eefd815-7e4d-48de-bd23-50e4a5947c28",
+      "h1": [
+        "San Perlita football"
+      ],
+      "canonical": [
+        "https://texasdefined.com/texas-high-school-football-teams/san-perlita"
+      ],
+      "robots": {
+        "googlebot": "noindex, follow",
+        "robots": "noindex, follow"
+      },
+      "sha256": "bbc465d1b9193c3cd36bf233d1d5a9e1f2780d62cc56e7010c187b9db51df486",
+      "errors": [],
+      "sourceLinks": 2,
+      "visibleWords": 474
+    },
+    {
+      "host": "https://texasdefined-site.freddy-coppola.workers.dev",
+      "slug": "san-perlita",
+      "status": 200,
+      "worker": "8eefd815-7e4d-48de-bd23-50e4a5947c28",
+      "h1": [
+        "San Perlita football"
+      ],
+      "canonical": [
+        "https://texasdefined.com/texas-high-school-football-teams/san-perlita"
+      ],
+      "robots": {
+        "googlebot": "noindex, follow",
+        "robots": "noindex, follow"
+      },
+      "sha256": "43673927b26c7ca84636c653a6fa51ed26bc134b5af0bd31d063e16b3cd1663b",
+      "errors": [],
+      "sourceLinks": 2,
+      "visibleWords": 474
+    },
+    {
+      "host": "https://texasdefined.com",
+      "slug": "utopia",
+      "status": 200,
+      "worker": "8eefd815-7e4d-48de-bd23-50e4a5947c28",
+      "h1": [
+        "Utopia football"
+      ],
+      "canonical": [
+        "https://texasdefined.com/texas-high-school-football-teams/utopia"
+      ],
+      "robots": {
+        "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+        "googlebot": "noindex, follow"
+      },
+      "sha256": "f35639b9c8a0c8912bed1f04b1d24cf70e4aaef1f6dccadb5eb5d419d5bcba6c",
+      "errors": [],
+      "sourceLinks": 2,
+      "visibleWords": 461
+    },
+    {
+      "host": "https://texasdefined-site.freddy-coppola.workers.dev",
+      "slug": "utopia",
+      "status": 200,
+      "worker": "8eefd815-7e4d-48de-bd23-50e4a5947c28",
+      "h1": [
+        "Utopia football"
+      ],
+      "canonical": [
+        "https://texasdefined.com/texas-high-school-football-teams/utopia"
+      ],
+      "robots": {
+        "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+        "googlebot": "noindex, follow"
+      },
+      "sha256": "10abb369504b3432824289cb7d34908187d5ffd579ea317fc389581495cddd74",
+      "errors": [],
+      "sourceLinks": 2,
+      "visibleWords": 461
+    },
+    {
+      "host": "https://texasdefined.com",
+      "slug": "wilson",
+      "status": 200,
+      "worker": "8eefd815-7e4d-48de-bd23-50e4a5947c28",
+      "h1": [
+        "Wilson football"
+      ],
+      "canonical": [
+        "https://texasdefined.com/texas-high-school-football-teams/wilson"
+      ],
+      "robots": {
+        "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+        "googlebot": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+      },
+      "sha256": "121c5ba64a8aa62f169de5ddbdc62448385921983589088f2140f66869bc738c",
+      "errors": [],
+      "sourceLinks": 2,
+      "visibleWords": 558
+    },
+    {
+      "host": "https://texasdefined-site.freddy-coppola.workers.dev",
+      "slug": "wilson",
+      "status": 200,
+      "worker": "8eefd815-7e4d-48de-bd23-50e4a5947c28",
+      "h1": [
+        "Wilson football"
+      ],
+      "canonical": [
+        "https://texasdefined.com/texas-high-school-football-teams/wilson"
+      ],
+      "robots": {
+        "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+        "googlebot": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+      },
+      "sha256": "671ec2ea66201de579ffdc1619e47fc1178838560212f37003ed6aede4b4c926",
+      "errors": [],
+      "sourceLinks": 2,
+      "visibleWords": 558
+    }
+  ],
+  "canonicalControls": [
+    {
+      "host": "https://texasdefined.com",
+      "canonicalControl": "southwest-legacy",
+      "worker": "8eefd815-7e4d-48de-bd23-50e4a5947c28",
+      "status": 200,
+      "h1": [
+        "Southwest Legacy Titans Football"
+      ],
+      "canonical": [
+        "https://texasdefined.com/texas-high-school-football-teams/southwest-legacy"
+      ],
+      "robots": {
+        "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+        "googlebot": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+      },
+      "sportsTeam": true,
+      "sha256": "d2b75a43126f3e1011307b9b4ef3cdf6f89338bc43812dc7da7daa8f5c8444b5"
+    },
+    {
+      "host": "https://texasdefined-site.freddy-coppola.workers.dev",
+      "canonicalControl": "southwest-legacy",
+      "worker": "8eefd815-7e4d-48de-bd23-50e4a5947c28",
+      "status": 200,
+      "h1": [
+        "Southwest Legacy Titans Football"
+      ],
+      "canonical": [
+        "https://texasdefined.com/texas-high-school-football-teams/southwest-legacy"
+      ],
+      "robots": {
+        "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+        "googlebot": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+      },
+      "sportsTeam": true,
+      "sha256": "7ca6aabecc522afc76f654356ae43f70d5c735d950fc06ba0adbdd1fa65b5c98"
+    }
+  ],
+  "dispositions": [
+    {
+      "id": "uil:mesquite-ptaa",
+      "disposition": "VERIFIED_REVISED_ALIGNMENT_REMOVAL",
+      "resolutionScope": "PARTIAL_ALIGNMENT_ONLY_PARTICIPATION_UNRESOLVED",
+      "countsAsOrdinaryVerified": false,
+      "varsityGames": null
+    },
+    {
+      "id": "featured:san-antonio-legacy",
+      "disposition": "VERIFIED_ARCHIVED_DUPLICATE_ALIAS",
+      "resolutionScope": "TERMINAL_HISTORICAL_STATUS_ONLY",
+      "countsAsOrdinaryVerified": false,
+      "varsityGames": null
+    },
+    {
+      "id": "uil:pathway-academy",
+      "disposition": "VERIFIED_SCHOOL_ANNOUNCED_SEASON_CONCLUSION",
+      "resolutionScope": "TERMINAL_HISTORICAL_STATUS_ONLY",
+      "countsAsOrdinaryVerified": false,
+      "varsityGames": null
+    }
+  ]
+}

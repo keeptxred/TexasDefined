@@ -7,6 +7,7 @@
  * --plan is offline and requires no dependencies; network runs need esbuild
  * from the project's locked npm dependencies to read the actual catalog.
  */
+import { fishingSourceError } from "./fishing-source-error.mjs";
 import fs from "node:fs";
 import { parseTpwdGrades } from "./tpwd-fishery-grades.mjs";
 import { writeFileSync, mkdirSync } from "node:fs";
@@ -97,7 +98,7 @@ const batch=Array.from({length:Math.min(3,selected.length)},async()=>{
       }
       if(!matched.length)inconclusive.push(slug+": TPWD ratings exist but none could be matched safely by exact species/category name");
       checks.push({slug,url:source.url,agencyRows:rows.length,comparisons:matched.length,matched});
-    }catch(e){errors.push(slug+": official fishery review unavailable: "+String(e?.message??e))}
+    }catch(e){errors.push(slug+": official fishery review unavailable: "+fishingSourceError(e))}
   }
 });
 await Promise.all(batch);
