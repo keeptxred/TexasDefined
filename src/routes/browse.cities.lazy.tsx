@@ -1,9 +1,10 @@
 import { lazy, Suspense } from "react";
-import { createLazyFileRoute } from "@tanstack/react-router";
+import { createLazyFileRoute, Link } from "@tanstack/react-router";
 
 import { AnswerSummary } from "@/components/content/AnswerSummary";
 import { TexasPlaceDirectory } from "@/components/directories/TexasPlaceDirectory";
 import { TEXAS_CITIES } from "@/data/texas-places";
+import { stagedDfwRelocationLinks } from "@/data/staged-dfw-relocation-links";
 
 const StatewideMunicipalityExplorer = lazy(() => import("@/components/directories/StatewideMunicipalityExplorer").then((module) => ({ default: module.StatewideMunicipalityExplorer })));
 const CityRelocationComparison = lazy(() => import("@/components/relocation/CityRelocationComparison").then((module) => ({ default: module.CityRelocationComparison })));
@@ -24,6 +25,14 @@ function CitiesDirectoryPage() {
       ]}
     />
     <Suspense fallback={<p className="mx-auto max-w-6xl px-5 py-8" role="status">Loading statewide municipal data…</p>}><StatewideMunicipalityExplorer /></Suspense>
+    <section aria-labelledby="dfw-address-research" className="mx-auto max-w-6xl px-5 py-8">
+      <p className="eyebrow text-primary">Local relocation research examples</p>
+      <h2 id="dfw-address-research" className="mt-2 font-display text-3xl">Compare an address, not just a city name</h2>
+      <p className="mt-3 max-w-3xl text-sm leading-7 text-muted-foreground">Two source-review guides in the Dallas–Fort Worth area illustrate why legal city and county boundaries matter. Use the statewide tool for comparable Census data, then follow official address-specific records.</p>
+      <ul className="mt-5 grid gap-4 sm:grid-cols-2">
+        {stagedDfwRelocationLinks("directory", "cities").map(item => <li key={item.slug} className="border-t border-border pt-4"><Link to="/$kind/$slug" params={{kind:"city",slug:item.slug}} className="font-semibold text-primary underline underline-offset-4">{item.name} address-level relocation guide</Link><p className="mt-2 text-sm leading-6 text-muted-foreground">{item.description}</p></li>)}
+      </ul>
+    </section>
     <Suspense fallback={null}><CityRelocationComparison /></Suspense>
     <TexasPlaceDirectory mode="cities" />
   </>;
