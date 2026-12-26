@@ -164,21 +164,37 @@ export function quarterlyProjection(content){
   mckinneyParks:by(b.featured,'title','Municipal parks and trails')
  };
 }
+// Each exact original is read at most once; any incomplete set blocks all planning/writes.
+export async function observeOfficialSources(fetcher=fetch){
+ const observed={},receipts=[],failures=[];
+ for(const [key,url] of Object.entries(SOURCES)){
+  let stage='transport',status;
+  try{
+   const r=await fetcher(url,{headers:{Accept:'text/html','User-Agent':'TexasDefined source verification; editorial use only'},redirect:'error',signal:AbortSignal.timeout(25000)});
+   stage='http-status';status=r.status;assert.equal(status,200,'Official HTTP 200 required');
+   stage='source-identity';assert.equal(r.url,url,'Exact original URL required');
+   stage='content-type';assert.match(r.headers.get('content-type')||'',/^text\/html\b/i,'Official HTML required');
+   stage='body-read';const html=await r.text();
+   stage='body-size';assert.ok(html.length>1000&&html.length<2_000_000,'Official HTML size bounds');
+   stage='semantic-contract';observed[key]=parseSource(key,html,url);
+   receipts.push({key,url,sha256:createHash('sha256').update(html).digest('hex'),facts:observed[key]});
+  }catch(error){
+   const f={key,stage};if(stage==='http-status'&&Number.isInteger(status)&&status>=100&&status<=599)f.status=status;
+   // Never emit arbitrary transport messages, redirect locations, headers or HTML.
+   if(stage==='transport'&&['AbortError','TimeoutError','TypeError'].includes(error?.name))f.kind=error.name;
+   failures.push(f);
+  }
+ }
+ return {observed,receipts,failures};
+}
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
  if(process.argv.includes('--scope-changed')){
   const args=process.argv.slice(2);assert.equal(args.length,2);assert.equal(args[0],'--scope-changed');
   const base=readFileSync(args[1],'utf8'),current=readFileSync(FILE,'utf8');
   console.log(same(quarterlyProjection(base),quarterlyProjection(current))?'unchanged':'changed');process.exit(0);
  }
- const observed={},receipts=[];
- for(const [key,url] of Object.entries(SOURCES)){
-  try{
-  const r=await fetch(url,{headers:{Accept:'text/html','User-Agent':'TexasDefined source verification; editorial use only'},redirect:'error',signal:AbortSignal.timeout(25000)});
-  assert.equal(r.status,200);assert.equal(r.url,url);assert.match(r.headers.get('content-type')||'',/^text\/html\b/i);
-  const html=await r.text();assert.ok(html.length>1000&&html.length<2_000_000);
-  observed[key]=parseSource(key,html,url);receipts.push({key,url,sha256:createHash('sha256').update(html).digest('hex'),facts:observed[key]});
-  }catch(error){throw new Error('Quarterly official source '+key+' requires review: '+String(error.message||error).split('\n')[0].slice(0,180));}
- }
+ const {observed,receipts,failures}=await observeOfficialSources();
+ if(failures.length){console.log(JSON.stringify({checkedAt:new Date().toISOString(),receipts,failures,changes:[],noWrite:true}));throw new Error('Quarterly original source gate failed: '+failures.map(f=>f.key+':'+f.stage+(f.status!==undefined?' HTTP '+f.status:'')).join('; '));}
  const plan=planRefresh(readFileSync(FILE,'utf8'),observed);
  console.log(JSON.stringify({checkedAt:new Date().toISOString(),receipts,changes:plan.changes}));
  if(process.argv.includes('--require-current'))assert.deepEqual(plan.changes,[],'Official quarterly facts drifted; candidate must be corrected before release');
