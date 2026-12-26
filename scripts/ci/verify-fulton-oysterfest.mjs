@@ -16,7 +16,7 @@ const index=read("src/data/major-event-index.ts").split("\n").filter(x=>x.includ
 assert.equal(index.length,1);assert.ok(index[0].includes('sourceCheckedAt: "2026-12-26"')&&index[0].includes('venue: "Fulton Festival Grounds (Paws & Taws)"'));
 const seo=read("src/lib/seo.ts");assert.ok(seo.includes(title)&&seo.includes(description));assert.ok(description.length>=120&&description.length<=160);
 const lazy=read("src/routes/event.$slug.lazy.tsx");assert.ok(lazy.includes('page.slug === "fulton-oysterfest"'));
-for(const x of facts)assert.throws(()=>check(record.replace(x,"")),x);
+for(const x of facts)assert.throws(()=>check(record.replaceAll(x,"")),undefined,"missing fact must fail: "+x);
 function selectReciprocal(rows){const matches=rows.map((r,i)=>({...r,i})).filter(r=>r.tab===0&&r.text.includes("Fulton Oysterfest"));assert.ok(matches.length>=1,"no named keyboard-reachable Fulton link");return matches[0].i}
 assert.equal(selectReciprocal([{text:"",tab:-1},{text:"Fulton Oysterfest",tab:0}]),1);
 for(const bad of [[],[{text:"Fulton Oysterfest",tab:-1}],[{text:"Another event",tab:0}]])assert.throws(()=>selectReciprocal(bad));
