@@ -771,10 +771,12 @@
   }
 
   async function mountStayNearby(context, target) {
-    if (campingOutletPending() || !isMonetizationEligible()) return false;
+    if (!isMonetizationEligible()) return false;
+    if (campingOutletPending()) return false;
     const data = await loadStayData();
     const selection = selectStayNearby(data, context);
-    if (!selection.length || campingOutletPending() || !isMonetizationEligible()) return false;
+    if (!selection.length || !isMonetizationEligible()) return false;
+    if (campingOutletPending()) return false;
     const node = typeof target === "string" ? document.querySelector(target) : target;
     if (!node) return false;
     const surface = buildStaySurface(context, selection);
