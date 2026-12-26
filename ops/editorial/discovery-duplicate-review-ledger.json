@@ -8,6 +8,36 @@
   ],
   "reviews": [
     {
+      "entityKey": "cisco-1927-santa-claus-bank-robbery-history",
+      "canonicalPath": "/article/cisco-santa-claus-bank-robbery",
+      "decision": "new-canonical",
+      "checkedAt": "2026-12-26",
+      "evidenceUrl": "https://github.com/keeptxred/TexasDefined/issues/8512#issuecomment-8097599029",
+      "reason": "Current main exact repository review, published and held remote metadata exact matching, legacy redirects, bounded public aliases, all five advertised sitemap child files and public search reviewed. No subject duplicate or verified redirect alias. Existing Eastland County and statewide rail history are broader distinct intents. This is historical editorial coverage, not lodging or listing inventory.",
+      "checks": {
+        "repositoryCatalog": "reviewed",
+        "remoteCatalog": "reviewed",
+        "articleAndLodgingInventory": "reviewed",
+        "redirectHistory": "reviewed",
+        "productionRoutes": "reviewed",
+        "productionSitemaps": "reviewed",
+        "intentOverlap": "reviewed"
+      },
+      "aliases": [],
+      "overlapResolutions": [
+        {
+          "existingPathOrDraft": "/county/eastland",
+          "action": "distinct-intent",
+          "reason": "County overview covers railroad towns, oil and civic history; this dedicated article covers one historical event and its documentary record."
+        },
+        {
+          "existingPathOrDraft": "/article/texas-railroads-town-growth-explained",
+          "action": "distinct-intent",
+          "reason": "Statewide transportation history and community development is broader than the Cisco historical episode."
+        }
+      ]
+    },
+    {
       "entityKey": "austin-congress-avenue-bridge-bats",
       "canonicalPath": "/destination/congress-avenue-bridge-bats",
       "decision": "new-canonical",

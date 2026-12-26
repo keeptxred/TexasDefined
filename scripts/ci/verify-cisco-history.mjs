@@ -39,7 +39,12 @@ for(const [file,token] of [
  ["src/data/image-rights.ts","Downtown_Cisco_1.jpg"],
  ["scripts/ci/verify-production-surfaces.mjs",path]
 ])assert.ok(read(file).includes(token),file);
-console.log("Cisco historical authority source/bootstrap and five negative controls passed.");
+const reviews=JSON.parse(read("ops/editorial/discovery-duplicate-review-ledger.json")).reviews;
+const duplicate=reviews.filter(r=>r.canonicalPath===path);
+assert.equal(duplicate.length,1);assert.equal(duplicate[0].decision,"new-canonical");assert.equal(duplicate[0].evidenceUrl,"https://github.com/keeptxred/TexasDefined/issues/8512#issuecomment-8097599029");
+assert.deepEqual(duplicate[0].aliases,[]);
+assert.ok(["repositoryCatalog","remoteCatalog","articleAndLodgingInventory","redirectHistory","productionRoutes","productionSitemaps","intentOverlap"].every(k=>duplicate[0].checks[k]==="reviewed"));
+console.log("Cisco historical authority source/bootstrap, duplicate clearance and five negative controls passed.");
 if(process.argv.includes("--check-bootstrap"))process.exit(0);
 const worker=process.env.CISCO_WORKER,sha=process.env.CISCO_SOURCE_SHA,ledger=process.env.CISCO_LEDGER;
 assert.match(worker,/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/);
