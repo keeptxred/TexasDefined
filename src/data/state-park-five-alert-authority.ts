@@ -59,15 +59,15 @@ const FIVE_PARKS: Readonly<Record<string, { entryNote: string; body: string[]; v
   ]
 },
   "lake-mineral-wells-state-park": {
-  "entryNote": "Check the current TPWD Lake Mineral Wells State Park page for live burn-ban and stove restrictions before cooking. Dated bans can expire; primitive sites also have their own ground-fire rules.",
+  "entryNote": "TPWD's December 16, 2026 status, rechecked December 25, lists NO BURN BAN, primitive camping, Cross Timber Trails and the Trailway open. Check the current park panel before cooking or travel; primitive sites separately prohibit ground fires.",
   "body": [
     "Lake Mineral Wells State Park and its Trailway present different experiences: the lake and park campsites are clustered around the developed recreation area, while the longer linear former-railway corridor serves riders, hikers and cyclists beyond the ordinary park loop. TPWD lists Live Oak and Plateau electric camps, Post Oak water-only sites, a Cross Timbers equestrian campground and remote primitive camps that require a significant walk. Do not confuse a trailway destination with the campground's main entrance or assume every camping area has drinking water.",
-    "The earlier August 30, 2026 park fire restriction must not be presented as a permanent or currently effective prohibition. TPWD's official Lake Mineral Wells park page stated 'NO BURN BAN' on November 2, 2026. That report can change, so verify the latest official on-page conditions on the day of travel before using wood, charcoal or containerized fuel stoves. Primitive campsites separately prohibit ground fires regardless of a parkwide burn-ban notice."
+    "The earlier August 30, 2026 park fire restriction must not be presented as a permanent or currently effective prohibition. TPWD's official December 16, 2026 park status panel, rechecked December 25, lists NO BURN BAN and primitive camping, Cross Timber Trails and Trailway open. The December 4–11 scheduled hunt closure shown on the alert page has elapsed; neither notice guarantees current access or reservation availability. Verify the latest on-page conditions on the day of travel before using wood, charcoal or contained-fuel stoves. Primitive campsites separately prohibit ground fires regardless of a parkwide burn-ban notice."
   ],
   "visitorFaqs": [
     {
       "question": "Are propane stoves, charcoal, or campfires currently permitted at Lake Mineral Wells?",
-      "answer": "TPWD's November 2, 2026 park status showed 'NO BURN BAN,' but restrictions can change without notice. Check the official park page before cooking; primitive sites prohibit ground fires independently.",
+      "answer": "TPWD's December 16, 2026 park status, rechecked December 25, showed NO BURN BAN. Restrictions can change without notice; check the current official park panel before cooking. Primitive sites prohibit ground fires independently.",
       "sourceUrl": "https://tpwd.texas.gov/state-parks/lake-mineral-wells"
     },
     {

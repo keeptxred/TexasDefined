@@ -357,14 +357,27 @@ for (const [slug, markers] of [
 }
 
 // Lake Mineral Wells: the August 30 all-fire and propane ban is now stale.
-// TPWD live official Nov 2 panel said NO BURN BAN, while primitive sites still
+// TPWD's Dec 16 panel, rechecked Dec 25 Central, said NO BURN BAN; primitive sites still
 // independently prohibit ground fires. Never regress to the expired notice.
+// Current Cooper restrictions must remain unit-specific and date-qualified in both layers.
+const cooperStart = authority.indexOf('"cooper-lake-state-park": {');
+const cooperEnd = authority.indexOf('"davis-mountains-state-park": {', cooperStart);
+const cooperBase = cooperStart >= 0 && cooperEnd > cooperStart ? authority.slice(cooperStart, cooperEnd) : "";
+const cooperGuideStart = sixAuthority.indexOf('"cooper-lake-state-park": {');
+const cooperGuideEnd = sixAuthority.indexOf('"lake-bob-sandlin-state-park": {', cooperGuideStart);
+const cooperGuide = cooperGuideStart >= 0 && cooperGuideEnd > cooperGuideStart ? sixAuthority.slice(cooperGuideStart, cooperGuideEnd) : "";
+for (const [layer,block] of [["base",cooperBase],["visitor",cooperGuide]]) {
+  for (const marker of ["December 25, 2026","Doctors Creek","South Sulphur","contained-fuel","10 p.m. January 8 to 8 a.m. January 11, 2027","Lone Pine","non-flat-bottom boats","closure has elapsed"]) {
+    if (!block.includes(marker)) failures.push("Cooper " + layer + " current alert detail missing: " + marker);
+  }
+  if (/Lone Pine ramp (?:closes|is specifically closed) October 31|Coyote Run closes December 4/i.test(block)) failures.push("Cooper " + layer + " contains past closure as active");
+}
 const mineralStart = fiveParkGuide.indexOf('"lake-mineral-wells-state-park": {');
 const mineralEnd = fiveParkGuide.indexOf('"lake-somerville-state-park": {', mineralStart);
 const mineralOverlay = mineralStart >= 0 && mineralEnd > mineralStart
   ? fiveParkGuide.slice(mineralStart, mineralEnd) : "";
 for (const required of [
-  "NO BURN BAN", "November 2, 2026", "Primitive campsites separately prohibit ground fires",
+  "NO BURN BAN", "December 16, 2026", "rechecked December 25", "Primitive campsites separately prohibit ground fires",
   '"sourceUrl": "https://tpwd.texas.gov/state-parks/lake-mineral-wells"',
   'sourceCheckedAt: destination.slug === "lake-mineral-wells-state-park" ? "2026-11-02" : "2026-10-17"',
 ]) {
@@ -378,6 +391,8 @@ for (const marker of [
   'checkedAt: "2026-11-02"',
   'supplementalSourceUrl: "https://tpwd.texas.gov/state-parks/lake-mineral-wells"',
   'NO BURN BAN',
+  'December 16, 2026',
+  'rechecked December 25',
   'primitive campsite rules prohibit ground fires',
 ]) if (!baseMineral.includes(marker)) failures.push(`Lake Mineral Wells base park source fact missing: ${marker}`);
 if (baseMineral.includes("NO FIRES OF ANY KIND") ||

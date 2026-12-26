@@ -688,6 +688,7 @@ const records: ChristmasAuthorityRecord[] = [
   {
     slug: "concho-christmas-tour-of-lights",
     name: "Concho Christmas Celebration Tour of Lights 2026",
+    seoTitle: "Concho Christmas Celebration Tour of Lights 2026",
     city: "San Angelo",
     countySlug: "tom-green",
     countyName: "Tom Green County",
