@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {FILE,SOURCES,parseSource,planRefresh,quarterlyProjection} from './refresh-dfw-quarterly-city-sources.mjs';
+import {FILE,SOURCES,parseSource,planRefresh,quarterlyProjection,observeOfficialSources} from './refresh-dfw-quarterly-city-sources.mjs';
 const fixtures={"frisco-schools":"<h1>Resident Guide</h1><h2>Education</h2>Four school districts serve residents in Frisco: <a href='https://www.friscoisd.org'>Frisco Independent School District</a> <a href='https://www.lisd.net'>Lewisville Independent School District</a> <a href='https://www.littleelmisd.net'>Little Elm Independent School District</a> <a href='https://www.prosper-isd.net'>Prosper Independent School District</a> Frisco is also home to the Frisco Campus","frisco-transit":"<h1>Transit</h1>Rail District Boxcar DCTA GoZone On-Demand service Demand Response - Paratransit","frisco-parks":"<h1>Parks &amp; Trails</h1>water fountains at our parks are turned off on December 1 and they remain off until March.","frisco-downtown":"<h1>Downtown Rail District Redevelopment</h1>Construction is now complete 4th Street Plaza Parking Garage","frisco-gis":"<h1>GIS</h1>Map Portal","mckinney-transit":"<h1>Transit Services</h1>Collin County Transit (CCT) contracts with DART to provide a subsidized, on-demand share ride service. Riders must be over the age of 18 and meet eligibility in at least one of the following categories: Senior (65+) Individual with a disability Low income","mckinney-parks":"<h1>Parks &amp; Trails</h1>Park Hours : 5:30 a.m. and 11 p.m.* *Erwin Park Hours: 7 a.m. - 10 p.m. Snakes in City Parks","mckinney-walking":"<head><title>Walking Tours | McKinney, TX - Official Website</title></head><h2>Put on Your Walking Shoes and Step Back Into History</h2>Residential Historic Walking Tour Historic Building Walking Tour Downtown Historic Walking Tour","mckinney-preservation":"<h1>Historic Preservation Resources</h1>Certificate of Appropriateness Researching Historic Properties","mckinney-gis":"<h1>GIS Maps &amp; Data Sets</h1>","mckinney-services":"<h1>Public Works Contact Information</h1>Utility Billing Pay bill or start services for water, sewer, and trash"};
 const observed=()=>Object.fromEntries(Object.entries(fixtures).map(([k,v])=>[k,parseSource(k,v)]));
 function minimal(){
@@ -84,3 +84,20 @@ test('quarterly source scope detects relevant changes but not weekly tax-only or
  const acs=content.replace(/median value of owner-occupied units \$[\d,]+/,m=>m.endsWith('$643,100')?'median value of owner-occupied units $644,100':'median value of owner-occupied units $643,100');assert.notEqual(acs,content);assert.deepEqual(quarterlyProjection(acs),p);
  const changed=content.replace(/from [A-Z][a-z]+ \d{1,2} until [A-Z][a-z]+\./,m=>m==='from November 15 until April.'?'from December 1 until March.':'from November 15 until April.');assert.notEqual(changed,content);assert.notDeepEqual(quarterlyProjection(changed),p);
 });
+
+ test('original read reports bounded stage and safe HTTP status for every distinct source, never partial planning',async()=>{
+ const keys=Object.keys(SOURCES),calls=[];
+ const response=(key,overrides={})=>({status:200,url:SOURCES[key],headers:{get:()=> 'text/html; charset=UTF-8'},text:async()=>fixtures[key]+' '.repeat(1500),...overrides});
+ const good=await observeOfficialSources(async (url,options)=>{const key=keys.find(k=>SOURCES[k]===url);calls.push(key);assert.equal(options.redirect,'error');return response(key);});
+ assert.deepEqual(calls,keys);assert.equal(good.receipts.length,11);assert.deepEqual(good.failures,[]);
+ const bad=await observeOfficialSources(async url=>{const key=keys.find(k=>SOURCES[k]===url);if(key==='frisco-schools')throw new TypeError('private transient URL');
+ if(key==='frisco-transit')return response(key,{status:403});
+ if(key==='frisco-parks')return response(key,{url:'https://example.org/redirect'});
+ if(key==='frisco-downtown')return response(key,{headers:{get:()=> 'application/json'}});
+ if(key==='frisco-gis')return response(key,{text:async()=>{throw Error('secret');}});
+ if(key==='mckinney-transit')return response(key,{text:async()=> 'too short'});
+ if(key==='mckinney-parks')return response(key,{text:async()=> 'no source '+ ' '.repeat(2000)});
+ return response(key);});
+ assert.deepEqual(bad.failures.map(x=>[x.key,x.stage,x.status]),[['frisco-schools','transport',undefined],['frisco-transit','http-status',403],['frisco-parks','source-identity',undefined],['frisco-downtown','content-type',undefined],['frisco-gis','body-read',undefined],['mckinney-transit','body-size',undefined],['mckinney-parks','semantic-contract',undefined]]);
+ assert.equal(bad.receipts.length,4);assert.throws(()=>planRefresh(minimal(),bad.observed));assert.doesNotMatch(JSON.stringify(bad.failures),/private transient URL|example\.org|secret/);
+ });
