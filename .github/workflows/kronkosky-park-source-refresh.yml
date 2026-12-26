@@ -41,6 +41,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p .artifacts
+          node scripts/data/monitor-kronkosky-sources.mjs --self-test
           node scripts/data/monitor-kronkosky-sources.mjs | tee .artifacts/kronkosky-source-watch.log
       - name: Preserve source-review evidence
         if: always()
