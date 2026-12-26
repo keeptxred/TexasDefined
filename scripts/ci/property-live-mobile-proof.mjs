@@ -21,6 +21,7 @@ try{
     assert.equal(await page.locator('link[rel=canonical]').count(),1);assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),publicOrigin+path);
     const directRes=width===320?await context.request.get(direct+path,{timeout:20000,maxRedirects:0}):null;
     if(directRes){assert.equal(directRes.status(),200);assert.equal(directRes.headers()['x-texasdefined-worker-version'],worker);}
+    if(path===paths[0]||path===paths[1]){const expected=path===paths[0]?"Find official appraisal-district contacts for all 254 Texas counties. Check property records, appraisal notices, exemptions and protest deadlines.":"Browse Texas cities and towns by county and region. Search 1,230 legal municipalities and compare historical Census housing and household data.";assert.equal(await page.locator('meta[name="description"]').count(),1);assert.equal(await page.locator('meta[name="description"]').getAttribute('content'),expected);}
     if(path===paths[0])assert.equal(await page.getByRole('link',{name:/^Official .* County appraisal-district contact directory \(Texas Comptroller\)$/}).count(),254);
     if(path===paths[1]){
      const root=page.locator('[data-statewide-municipality-explorer][data-hydrated="true"]');await root.waitFor({timeout:45000});
