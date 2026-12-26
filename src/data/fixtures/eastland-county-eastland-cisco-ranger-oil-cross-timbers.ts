@@ -35,6 +35,7 @@ export const eastlandCountyEastlandCiscoRangerOilCrossTimbersArticle: Article = 
   ],
   featured: false,
   internalLinks: [
+    { href: "/article/cisco-santa-claus-bank-robbery", label: "Cisco’s 1927 Santa Claus bank robbery", description: "Explore primary records, civic consequences and the historic landmark in Cisco." },
     { href: "/browse/counties", label: "Browse Texas counties", description: "Explore all 254 Texas county references and county guides." },
     { href: "/county/erath", label: "Explore Erath County", description: "Continue east toward Stephenville, Dublin and the Cross Timbers." },
     { href: "/county/comanche", label: "Explore Comanche County", description: "Head south toward Comanche, De Leon and Proctor Lake." },

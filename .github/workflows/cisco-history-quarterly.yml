@@ -1,0 +1,62 @@
+name: Cisco history quarterly source and repair review
+on:
+  schedule:
+    - cron: '39 15 15 1,4,7,10 *'
+  workflow_dispatch:
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+concurrency:
+  group: cisco-history-source-review
+  cancel-in-progress: false
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: |
+          node scripts/ci/verify-cisco-history.mjs --check-bootstrap
+          node scripts/editorial/refresh-cisco-history-sources.mjs --self-test
+          node --test scripts/editorial/cisco-unt-ocr-source.test.mjs
+      - id: source
+        continue-on-error: true
+        run: node scripts/editorial/refresh-cisco-history-sources.mjs
+      - id: reader
+        continue-on-error: true
+        run: node scripts/ci/verify-cisco-history.mjs --check-live
+      - name: Open isolated evidence and repair proposal
+        if: steps.source.outcome == 'success' && steps.reader.outcome == 'success'
+        uses: peter-evans/create-pull-request@v7
+        with:
+          token: ${{ github.token }}
+          branch: automation/cisco-history-source-review
+          delete-branch: true
+          add-paths: |
+            ops/editorial/cisco-history-source-state.json
+            ops/editorial/cisco-history-refresh-proposal.md
+          commit-message: 'chore(history): review Cisco primary-source drift'
+          title: 'Review Cisco source drift and correct verified historical facts'
+          body: 'Evidence-only proposal. Research actual material changes before protected page edits, then repeat source validation and signed reader acceptance. Do not restamp routine source checks.'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cisco-source-review-${{ github.run_id }}
+          path: artifacts/cisco-source
+          if-no-files-found: warn
+          retention-days: 30
+      - name: Escalate deduplicated actionable source failure
+        if: always() && (failure() || steps.source.outcome == 'failure' || steps.reader.outcome == 'failure')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          title="Cisco historical authority quarterly source repair"
+          issue="$(gh issue list --state open --search '"Cisco historical authority quarterly source repair" in:title' --json number --jq '.[0].number // empty')"
+          body="Inspect the exact failed source and independently research a replacement or correction before protected publication. Never substitute an unsupported fact. Run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          if [[ -n "$issue" ]]; then gh issue comment "$issue" --body "$body"; else gh issue create --title "$title" --body "$body"; fi
+          exit 1
