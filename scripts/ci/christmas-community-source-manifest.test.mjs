@@ -307,7 +307,7 @@ test("eight reviewed First Day activities enrich existing exact generated identi
   ]
 ];
   const events = rows.map(([parkKey,title,startDate,officialUrl])=>({parkKey,title,startDate,officialUrl}));
-  const parks = rows.map(([park,,,,county])=>({slug:park+"-state-park", name:park, county:county+" County", officialUrl:"https://tpwd.texas.gov/state-parks/"+park, nearestTown:"Fixture town"}));
+  const parks = rows.map(([park,,,,county])=>({slug:park+"-state-park", name:park, county:county+" County", officialUrl:"https://tpwd.texas.gov/state-parks/"+park, nearestTown:park==="seminole-canyon"?"Comstock":"Fixture town"}));
   const now = new Date("2027-01-01T12:00:00Z");
   const catalog = {generatedAt:"2027-01-01T08:00:00Z",events};
   const actual = compile(catalog, parks)(now);
@@ -329,6 +329,24 @@ test("eight reviewed First Day activities enrich existing exact generated identi
     assert.match(compile({...catalog,events:[otherUrl]},parks)(now)[0].summary,/Check the official TPWD listing/);
     assert.equal(compile({...catalog,events:[events[i]]},[...parks,{...parks[i],slug:parks[i].slug+"-other-unit"}])(now).length,0,
       "Ambiguous park aliases cannot be published");
+  }
+  // Actual preserved catalog retains the long-form curated source and short
+  // published primary as separate slug keys sharing one official TPWD park.
+  const redirectFile = readFileSync("src/lib/legacy-editorial-redirects.ts", "utf8");
+  assert.ok(redirectFile.includes('"seminole-canyon-state-park-and-historic-site": "seminole-canyon-state-park"'));
+  const primary = parks[7];
+  const aliases = ["seminole-canyon-state-park-and-historic-site","seminole-canyon-state-park-state-historic-site","seminole-canyon-state-park-historic-site"].map(slug=>({...primary,slug}));
+  const one = {...catalog,events:[events[7]]};
+  for (const variants of [[primary,aliases[0]],[aliases[0],primary], [primary,...aliases]]) {
+    const resolved = compile(one,variants)(now);
+    assert.equal(resolved.length,1);
+    assert.equal(resolved[0].venuePath,"/destination/seminole-canyon-state-park");
+    assert.equal(resolved[0].countySlug,"val-verde");
+    assert.equal(resolved[0].id,"tpwd:"+rows[7][3]);
+    assert.match(resolved[0].summary,/0.75-mile/);
+  }
+  for (const variants of [[aliases[0]],[primary,{...aliases[0],county:"Other"}],[primary,{...aliases[0],nearestTown:"Other"}],[primary,{...aliases[0],slug:"unreviewed-seminole-campus"}]]) {
+    assert.equal(compile(one,variants)(now).length,0);
   }
   assert.equal(compile({...catalog,generatedAt:"2026-12-23T08:00:00Z"},parks)(now).length,0);
   assert.equal(compile(catalog,parks)(new Date("2027-01-02T12:00:00Z")).length,0);

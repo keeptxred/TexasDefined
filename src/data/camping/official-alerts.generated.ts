@@ -39,5 +39,13 @@ export const CAMPING_OPERATIONAL_ALERTS = [
     "notice": "Previously listed closure windows have elapsed; check the latest TPWD park alerts before making plans. Check current alerts before visiting.",
     "checkedAt": "2026-12-18",
     "status": "confirmed"
+  },
+  {
+    "destinationSlug": "lake-somerville-state-park",
+    "parkName": "Lake Somerville State Park & Trailway",
+    "sourceUrl": "https://tpwd.texas.gov/state-parks/lake-somerville/alert",
+    "notice": "TPWD lists separate Birch Creek, Nails Creek and Trailway wildlife-management hunt closures. Confirm the exact unit, dated window, Trailway exceptions and reopening with the official park before traveling.",
+    "checkedAt": "2026-12-23",
+    "status": "confirmed"
   }
 ] as const;

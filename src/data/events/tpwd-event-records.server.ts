@@ -99,6 +99,18 @@ function matchPark(key: string) {
   // canonical existing destination unambiguously identifies the TPWD venue,
   // omit it rather than advertising a ranger activity in the wrong park.
   const matches = parkDestinations.filter(place => matchesTpwdPark(place, key));
+  // Seminole Canyon has one published short canonical and retained long-form
+  // curation/import aliases of that exact same TPWD site. Resolve this one
+  // independently governed identity, never a generic same-URL park collision.
+  if (key === "seminole-canyon") {
+    const primary = matches.find(place => place.slug === "seminole-canyon-state-park");
+    const known = new Set(["seminole-canyon-state-park", "seminole-canyon-state-park-and-historic-site",
+      "seminole-canyon-state-park-state-historic-site", "seminole-canyon-state-park-historic-site"]);
+    const exact = matches.every(place => known.has(place.slug) &&
+      place.county?.replace(/\s+County$/i, "").toLowerCase() === "val verde" &&
+      place.nearestTown === "Comstock");
+    return primary && exact ? primary : undefined;
+  }
   if (matches.length === 1) return matches[0];
   if (matches.length > 1) return undefined;
   return verifiedTpwdVisitorCenters[key as keyof typeof verifiedTpwdVisitorCenters];
