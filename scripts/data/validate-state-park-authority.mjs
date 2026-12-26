@@ -343,7 +343,7 @@ for (const [slug, markers] of [
   ["bastrop-state-park", ["Lake Mina", "wood and charcoal"]],
   ["cedar-hill-state-park", ["Argentine ants", "trail-status"]],
   ["lake-livingston-state-park", ["stumps", "December 2026"]],
-  ["lake-mineral-wells-state-park", ["NO BURN BAN", "ground fires", "November 2, 2026"]],
+  ["lake-mineral-wells-state-park", ["NO BURN BAN", "ground fires", "December 16, 2026", "rechecked December 25"]],
   ["lake-somerville-state-park", ["Birch Creek", "Flag Pond", "charcoal"]],
 ]) {
   const start = authority.indexOf(`  "${slug}": {`);
