@@ -35,6 +35,47 @@ const normalize = html => html
   .replace(/&nbsp;|&#160;/gi, " ")
   .replace(/&amp;/gi, "&")
   .replace(/\s+/g, " ").trim();
+// Compare the single operator notice, not page titles/breadcrumbs. TPWD's
+// literal numeric CR entities are presentation whitespace, not changed facts.
+function matchesReviewedAlert(html) {
+  const main = [...html.matchAll(/<main\b[^>]*\bid\s*=\s*(['"])content\1[^>]*>([\s\S]*?)<\/main>/gi)];
+  if (main.length !== 1) return false;
+  const content = main[0][2];
+  const blocks = [...content.matchAll(/<div\b[^>]*\bclass\s*=\s*(['"])([^'"]*)\1[^>]*>/gi)];
+  const withClass = token => blocks.filter(x => x[2].split(/\s+/).includes(token));
+  if (withClass("alert").length !== 1 || withClass("notice-message").length !== 1) return false;
+  const block = withClass("notice-message")[0];
+  const rest = content.slice(block.index + block[0].length);
+  const close = rest.search(/<\/div\s*>/i);
+  if (close < 0 || /<div\b/i.test(rest.slice(0, close))) return false;
+  const notice = normalize(rest.slice(0, close).replace(/&#(?:13|10);|&#x(?:d|a);/gi, " ")).replace(/[–—]/g, "-");
+  return notice === "Trail Closure Nov. 30, 2026 - The southern part of Pipe Creek Loop is closed for construction. If you are travelling to Madrone Trail, stay on the north side of the Pipe Creek Loop. Check back for updates.";
+}
+if (process.argv.includes("--self-test")) {
+  const { default: assert } = await import("node:assert/strict");
+  const fixture = '<title>Park Alert — TPWD</title><nav>Park Alert</nav><main id="content"><h1>Park Alert</h1><div class="alert"><div class="notice-blurb"></div><div class="notice-message"><h3>Trail Closure</h3>&#13;<p>Nov. 30, 2026 - The southern part of Pipe Creek Loop is closed for construction. If you are travelling to Madrone Trail, stay on the north side of the Pipe Creek Loop.</p>&#13;<hr />&#13;<p>Check back for updates.</p></div></div></main>';
+  assert.equal(matchesReviewedAlert(fixture), true);
+  assert.equal(matchesReviewedAlert(fixture.replaceAll("&#13;", "&#xD;")), true);
+  assert.equal(matchesReviewedAlert(fixture.replace("2026 -", "2026 —")), true);
+  const negatives = [
+    fixture.replace("southern part", "northern part"),
+    fixture.replace("Nov. 30, 2026", "Dec. 1, 2026"),
+    fixture.replace("stay on the north side", "stay on the south side"),
+    fixture.replace("closed for construction", "reopened"),
+    fixture.replace("Check back for updates.", "Additional closure. Check back for updates."),
+    fixture.replace("notice-message", "notice-message-missing"),
+    fixture.replace("</main>", '<div class="notice-message extra"><h3>Second closure</h3></div></main>'),
+    fixture.replace("</main>", '<div class="alert extra">Second closure</div></main>'),
+    fixture.replace("&#13;", "&#9999;"),
+    fixture.replace("The southern part", "The northern and southern part"),
+    fixture.replace('id="content"', 'id="other"'),
+    fixture.replace("Check back for updates.</p>", "Check back for updates.</p><div>New closure</div>"),
+    fixture.replace("Check back for updates.</p>", "Check back for updates.</p><p>New closure</p>")
+  ];
+  for (const changed of negatives) assert.equal(matchesReviewedAlert(changed), false);
+  console.log("Kronkosky reviewed notice: 3 positive and 13 fail-closed parser controls passed");
+  process.exit(0);
+}
 async function load(name, url) {
   let lastError;
   for (let attempt = 1; attempt <= 3; attempt++) {
@@ -78,13 +119,8 @@ if (press && !/Dec\.?\s*1\b/i.test(press)) add("SOURCE_CHANGED", "TPWD_RELEASE m
 if (press && !/Dec\.?\s*15\b/i.test(press)) add("SOURCE_CHANGED", "TPWD_RELEASE missing scheduled December 15");
 if (press && !/37\s+reservable sites/i.test(press)) add("SOURCE_CHANGED", "TPWD_RELEASE overnight site count changed");
 if (press && !/26\s+miles/i.test(press)) add("SOURCE_CHANGED", "TPWD_RELEASE missing 26-mile network");
-if (alert) {
-  const notice = alert.match(/Park Alert\s+(.{1,3000}?)\s+Check back for updates/i)?.[1] ?? "";
-  const expected = "Trail Closure Nov. 30, 2026 - The southern part of Pipe Creek Loop is closed for construction. If you are travelling to Madrone Trail, stay on the north side of the Pipe Creek Loop.";
-  const cleaned = value => value.replace(/\s+/g, " ").trim().replace(/[–—]/g, "-");
-  if (!notice || cleaned(notice) !== cleaned(expected)) {
-    add("SOURCE_CHANGED", "TPWD_ALERT differs from December 24 review of the active Pipe Creek Loop restriction");
-  }
+if (alert && !matchesReviewedAlert(seen.TPWD_ALERT.html)) {
+  add("SOURCE_CHANGED", "TPWD_ALERT differs from December 24 review of the active Pipe Creek Loop restriction");
 }
 if (park && !/Hours Open daily Gate hours:\s*7 a\.m\. to 10 p\.m\. Office hours:\s*8:30 a\.m\. to 4:30 p\.m\./i.test(park)) add("SOURCE_CHANGED", "TPWD_PARK operating hours changed");
 if (booking && (!/Status:\s*Open year round/i.test(booking) || !/Daily Entrance/i.test(booking) || !/Booking Window/i.test(booking) || !/Cabin/i.test(booking) || !/Campsite Primitive/i.test(booking) || !/Campsite with Water/i.test(booking) || !/Screened Shelters/i.test(booking))) add("SOURCE_CHANGED", "Booking provider operating or inventory-category witness changed");
