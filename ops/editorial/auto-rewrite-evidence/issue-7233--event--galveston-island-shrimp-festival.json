@@ -1,0 +1,17 @@
+{
+  "issue": 7233,
+  "page": "/event/galveston-island-shrimp-festival",
+  "updatedAt": "2026-12-26T20:31:37.275Z",
+  "facts": [
+    {
+      "sourceUrl": "https://galvestonislandshrimpfestival.com/",
+      "sourceQuote": "the cook-off will be held in the Historic Strand District beginning at 10 a.m. on Saturday, September 25, 2027.",
+      "newCopy": "the shrimp gumbo cook-off starting at 10 a.m."
+    },
+    {
+      "sourceUrl": "https://galvestonislandshrimpfestival.com/",
+      "sourceQuote": "This ticket will allow guests to sample gumbo from cook-off teams.",
+      "newCopy": "A Gumbo Stroll ticket lets you sample gumbo from competing teams."
+    }
+  ]
+}
