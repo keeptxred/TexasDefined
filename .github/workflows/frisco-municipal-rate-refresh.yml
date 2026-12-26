@@ -25,6 +25,16 @@ jobs:
         with:
           node-version: '22'
       - run: node --test scripts/data/refresh-frisco-municipal-tax.test.mjs scripts/data/refresh-mckinney-municipal-tax.test.mjs
+      - name: Ensure official PDF text extractor is available
+        if: github.event_name == 'pull_request'
+        shell: bash
+        run: |
+          set -euo pipefail
+          if ! command -v pdftotext >/dev/null; then
+            sudo apt-get update -q
+            sudo apt-get install -y --no-install-recommends poppler-utils
+          fi
+          command -v pdftotext
       - name: Verify original public source transports without editing data
         if: github.event_name == 'pull_request'
         run: |
@@ -44,6 +54,15 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Ensure official PDF text extractor is available
+        shell: bash
+        run: |
+          set -euo pipefail
+          if ! command -v pdftotext >/dev/null; then
+            sudo apt-get update -q
+            sudo apt-get install -y --no-install-recommends poppler-utils
+          fi
+          command -v pdftotext
       - name: Fetch exact official rate and plan only supported changes
         env:
           GH_TOKEN: ${{ github.token }}
