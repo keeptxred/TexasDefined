@@ -46,6 +46,20 @@ assert.equal(duplicate.length,1);assert.equal(duplicate[0].decision,"new-canonic
 assert.deepEqual(duplicate[0].aliases,[]);
 assert.ok(["repositoryCatalog","remoteCatalog","articleAndLodgingInventory","redirectHistory","productionRoutes","productionSitemaps","intentOverlap"].every(k=>duplicate[0].checks[k]==="reviewed"));
 console.log("Cisco historical authority source/bootstrap, duplicate clearance and five negative controls passed.");
+// Match a visible named contextual, sequentially keyboard-focusable link.
+// History hub also deliberately contains a decorative card image link with
+// tabindex=-1. Never use that duplicate as the keyboard acceptance target.
+function reciprocalIndex(rows,route){
+ const marker=route==="/texas-history"?"Open history guide":"Cisco’s 1927 Santa Claus bank robbery";
+ const candidates=rows.map((r,i)=>({...r,i})).filter(r=>r.tabIndex===0&&r.text.includes(marker));
+ assert.equal(candidates.length,1,"expected exact unique tabbable contextual reciprocal on "+route);
+ return candidates[0].i;
+}
+const hubFixture=[{text:"",tabIndex:-1},{text:article.title,tabIndex:0},{text:article.title+" Open history guide",tabIndex:0}];
+assert.equal(reciprocalIndex(hubFixture,"/texas-history"),2);
+assert.equal(reciprocalIndex([{text:"Cisco’s 1927 Santa Claus bank robbery",tabIndex:0}],"/county/eastland"),0);
+for(const bad of [[hubFixture[0]],[hubFixture[1]],[{...hubFixture[2],tabIndex:-1}],[hubFixture[2],hubFixture[2]]])assert.throws(()=>reciprocalIndex(bad,"/texas-history"));
+console.log("Cisco exact reciprocal selector: 2 positive and 4 negative controls passed.");
 if(process.argv.includes("--check-bootstrap"))process.exit(0);
 if(process.argv.includes("--check-live")){
  const origins=["https://texasdefined.com","https://texasdefined-site.freddy-coppola.workers.dev"];
@@ -108,7 +122,7 @@ try{
   }
   for(const p of ["/county/eastland","/texas-history"]){
    const ctx=await browser.newContext({viewport:{width:390,height:900}}),page=await ctx.newPage();
-   const row={o,path:p,pass:false};try{const r=await page.goto(o+p,{waitUntil:"domcontentloaded",timeout:45000});assert.equal(r.status(),200);assert.equal(r.headers()["x-texasdefined-worker-version"],worker);const l=page.locator('main a[href="'+path+'"]').first();await l.waitFor({state:"visible"});await l.focus();await page.keyboard.press("Shift+Tab");await page.keyboard.press("Tab");assert.ok(await l.evaluate(n=>document.activeElement===n));row.pass=true;}catch(e){row.error=String(e).slice(0,350);report.failures.push(row);}finally{report.reciprocals.push(row);await ctx.close();save();}
+   const row={o,path:p,pass:false};try{const r=await page.goto(o+p,{waitUntil:"domcontentloaded",timeout:45000});assert.equal(r.status(),200);assert.equal(r.headers()["x-texasdefined-worker-version"],worker);await page.waitForFunction(()=>document.documentElement.dataset.tdRootHydrated==="1",null,{timeout:40000});const links=page.locator('main a[href="'+path+'"]');await links.first().waitFor({state:"visible"});const candidates=await links.evaluateAll(nodes=>nodes.map(n=>({text:n.innerText,tabIndex:n.tabIndex})));row.candidates=candidates;const selected=reciprocalIndex(candidates,p),l=links.nth(selected);await l.waitFor({state:"visible"});assert.equal(await l.evaluate(n=>n.tabIndex),0);await l.focus();assert.ok(await l.evaluate(n=>document.activeElement===n));await page.keyboard.press("Shift+Tab");assert.ok(!(await l.evaluate(n=>document.activeElement===n)));await page.keyboard.press("Tab");assert.ok(await l.evaluate(n=>document.activeElement===n));const screenshot=i+"-reciprocal-"+(p==="/texas-history"?"history":"eastland")+"-390.png",png=await page.screenshot({path:out+"/"+screenshot});Object.assign(row,{pass:true,selected,keyboard:true,tabIndex:0,screenshot,screenshotSha256:digest(png)});}catch(e){row.error=String(e).slice(0,350);report.failures.push(row);}finally{report.reciprocals.push(row);await ctx.close();save();}
   }
  }
  report.closing=await proof();
