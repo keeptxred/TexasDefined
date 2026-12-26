@@ -11,6 +11,7 @@ on:
     paths:
       - '.github/workflows/verify-camping-authority-production.yml'
       - 'scripts/ci/verify-camping-authority-production.mjs'
+      - 'scripts/ci/verify-visitor-safety-chrome.mjs'
 
 permissions:
   contents: read
@@ -30,6 +31,10 @@ jobs:
           node-version: '22'
       - run: node --check scripts/ci/verify-camping-authority-production.mjs
       - run: node scripts/ci/verify-camping-authority-production.mjs --self-test
+      - name: Verify bounded visitor safety browser contract
+        run: |
+          node --check scripts/ci/verify-visitor-safety-chrome.mjs
+          node scripts/ci/verify-visitor-safety-chrome.mjs --self-test
 
   live:
     needs: contract
@@ -116,3 +121,99 @@ jobs:
       - name: Fail if production is stale
         if: steps.verify.outcome == 'failure'
         run: exit 1
+
+  visitor-safety-browser:
+    # One exact verifier-change release only. Existing camping schedule and
+    # public source checks are untouched; no recurring new browser sweep.
+    if: github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.head_repository.full_name == github.repository && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 70
+    permissions:
+      contents: read
+      actions: read
+      deployments: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Select exact current four-route verifier release
+        id: scope
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SOURCE_SHA: ${{ github.event.workflow_run.head_sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$SOURCE_SHA" =~ ^[a-f0-9]{40}$ ]]
+          test "$GITHUB_REPOSITORY" = keeptxred/TexasDefined
+          test "$(git rev-parse HEAD)" = "$SOURCE_SHA"
+          if [[ "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)" != "$SOURCE_SHA" ]]; then
+            echo 'active=false' >> "$GITHUB_OUTPUT"
+            echo 'Superseded source; preserve prior verified checkpoint.'
+            exit 0
+          fi
+          if git diff --name-only HEAD^ HEAD | grep -Eq '^(scripts/ci/verify-visitor-safety-chrome[.]mjs|[.]github/workflows/verify-camping-authority-production[.]yml)$'; then
+            echo 'active=true' >> "$GITHUB_OUTPUT"
+          else
+            echo 'active=false' >> "$GITHUB_OUTPUT"
+          fi
+      - name: Bind ordinary deployment and immutable verified-Worker ledger
+        if: steps.scope.outputs.active == 'true'
+        id: signed
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SOURCE_SHA: ${{ github.event.workflow_run.head_sha }}
+          DEPLOY_RUN: ${{ github.event.workflow_run.id }}
+          DEPLOY_ATTEMPT: ${{ github.event.workflow_run.run_attempt }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$SOURCE_SHA" =~ ^[a-f0-9]{40}$ ]]
+          [[ "$DEPLOY_RUN" =~ ^[1-9][0-9]*$ ]]
+          [[ "$DEPLOY_ATTEMPT" =~ ^[1-9][0-9]*$ ]]
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$DEPLOY_RUN" | jq -e --arg sha "$SOURCE_SHA" --arg repo "$GITHUB_REPOSITORY" --arg run "$DEPLOY_RUN" --arg attempt "$DEPLOY_ATTEMPT" '.name=="Deploy TexasDefined production" and .head_sha==$sha and .head_branch=="main" and .head_repository.full_name==$repo and (.id|tostring)==$run and (.run_attempt|tostring)==$attempt and .conclusion=="success" and .status=="completed"' >/dev/null
+          row="$(gh api "repos/$GITHUB_REPOSITORY/deployments?environment=texasdefined-verified-worker&sha=$SOURCE_SHA&per_page=100" | jq -ce --arg sha "$SOURCE_SHA" --arg run "$DEPLOY_RUN" --arg attempt "$DEPLOY_ATTEMPT" '[.[] | select(.sha==$sha and .environment=="texasdefined-verified-worker" and .task=="verified-worker-ledger") | (.payload|if type=="string" then fromjson else . end) as $p | select($p.commit_sha==$sha and ($p.source_run_id|tostring)==$run and ($p.source_run_attempt|tostring)==$attempt) | {id,worker:$p.worker_version}] | if length == 1 then .[0] else error("Missing or ambiguous exact ledger") end')"
+          ledger="$(jq -r .id <<<"$row")"; worker="$(jq -r .worker <<<"$row")"
+          [[ "$ledger" =~ ^[1-9][0-9]*$ ]]
+          [[ "$worker" =~ ^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$ ]]
+          gh api "repos/$GITHUB_REPOSITORY/deployments/$ledger/statuses?per_page=1" | jq -e '.[0] | .state=="success" and .description=="Complete TexasDefined production verification passed" and .environment_url=="https://texasdefined-site.freddy-coppola.workers.dev"' >/dev/null
+          test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)" = "$SOURCE_SHA"
+          echo "sha=$SOURCE_SHA" >> "$GITHUB_OUTPUT"
+          echo "worker=$worker" >> "$GITHUB_OUTPUT"
+          echo "ledger=$ledger" >> "$GITHUB_OUTPUT"
+      - name: Install isolated exact Chrome and axe drivers
+        if: steps.scope.outputs.active == 'true'
+        run: |
+          set -euo pipefail
+          node scripts/ci/verify-visitor-safety-chrome.mjs --self-test
+          CHROME_BIN="$(command -v google-chrome || command -v chromium || command -v chromium-browser)"
+          test -n "$CHROME_BIN"
+          echo "CHROME_BIN=$CHROME_BIN" >> "$GITHUB_ENV"
+          npm install --prefix /tmp/td-visitor-safety-chrome --no-save --no-package-lock --ignore-scripts playwright-core@1.56.1 axe-core@4.10.3
+      - name: Verify four routes, both origins and three real viewport widths
+        if: steps.scope.outputs.active == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VISITOR_SOURCE_SHA: ${{ steps.signed.outputs.sha }}
+          VISITOR_WORKER: ${{ steps.signed.outputs.worker }}
+          VISITOR_LEDGER_ID: ${{ steps.signed.outputs.ledger }}
+          VISITOR_DEPLOY_RUN: ${{ github.event.workflow_run.id }}
+          VISITOR_DEPLOY_ATTEMPT: ${{ github.event.workflow_run.run_attempt }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          node scripts/ci/verify-visitor-safety-chrome.mjs
+          test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)" = "$VISITOR_SOURCE_SHA"
+      - name: Preserve original actual screenshots and machine-readable results
+        if: always() && steps.scope.outputs.active == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: visitor-safety-chrome-${{ github.run_id }}
+          path: artifacts/visitor-safety-chrome/
+          retention-days: 14
+          if-no-files-found: error
