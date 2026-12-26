@@ -116,7 +116,7 @@ export const ciscoSantaClausBankRobberyArticle: Article = {
     },
     {
       "type": "paragraph",
-      "text": "If you want to see an interior collection, verify the institution's operating schedule, admission arrangements, accessibility and exhibit status directly before making a special trip. There is no independently confirmed current admission or staffed-tour schedule in the sources used here. A visit limited to the public streetscape is an alternative that does not depend on museum access."
+      "text": "If you want to see an interior collection, start with the Conrad Hilton Center’s own website, which lists the center at 309 Conrad Hilton Boulevard, Cisco, and its main office telephone as 254-442-2537. The Chamber museum directory and the Texas Historical Commission's museum listing publish different opening schedules, and the operator’s home page does not confirm either one. Sources checked December 26, 2026; call the operator before making a special trip. Ask about current hours, admission, accessibility and whether specific historical objects are on display. A public streetscape visit does not depend on museum access."
     },
     {
       "type": "paragraph",
@@ -156,7 +156,7 @@ export const ciscoSantaClausBankRobberyArticle: Article = {
     },
     {
       "type": "paragraph",
-      "text": "Can I see the original artifacts today? Historical travel writing describes local collections, but this guide cannot verify the current display status of individual objects. Ask the relevant museum before traveling expressly to see them."
+      "text": "Can I see the original artifacts today? Historical travel writing describes local collections, but this guide cannot verify the current display status of individual objects. The Conrad Hilton Center lists 254-442-2537 as its main office number. Ask the operator before traveling expressly to see an object."
     },
     {
       "type": "paragraph",

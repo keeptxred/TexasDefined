@@ -10,7 +10,10 @@ const watched=[
  {id:"prison-archive",url:"https://www.tsl.texas.gov/exhibits/prisons/inquiry/henry_helms_sep6_1929_1.html",anchors:["Henry Helms","Cisco","1929"],sections:"The aftermath belongs to legal history"},
  {id:"newspaper",url:"https://texashistory.unt.edu/ark:/67531/metapth1927584/m1/1/",anchors:["Galveston Tribune","1927","Cisco"],sections:"How to work with the original archive"},
  {id:"district",url:"https://npgallery.nps.gov/AssetDetail/NRIS/84000334",anchors:["Cisco Historic District","84000334"],sections:"Where to find the historic landmark"},
- {id:"photo-rights",url:"https://commons.wikimedia.org/wiki/File:Downtown_Cisco_1.jpg",anchors:["Downtown Cisco 1.jpg","Renelibrary","CC BY-SA 4.0"],sections:"2015 streetscape, exact creator and license"}
+ {id:"photo-rights",url:"https://commons.wikimedia.org/wiki/File:Downtown_Cisco_1.jpg",anchors:["Downtown Cisco 1.jpg","Renelibrary","CC BY-SA 4.0"],sections:"2015 streetscape, exact creator and license"},
+ {id:"hilton-operator",url:"https://www.conradhiltoncenter.com/",anchors:["309 Conrad Hilton Blvd.","(254) 442-2537"],sections:"Conrad Hilton Center operator contact and visitor access"},
+ {id:"hilton-chamber",url:"https://ciscochamberofcommerce.com/cisco-museums/",anchors:["Conrad Hilton Museum","309 Conrad Hilton","254-442-2537"],sections:"Conflicting published museum schedule; verify operator before change"},
+ {id:"hilton-state",url:"https://atlas.thc.texas.gov/Details/4200000722",anchors:["Conrad Hilton Center and Museum","4200000722","Hours and Admission"],sections:"Conflicting published museum schedule; verify operator before change"}
 ];
 function compare(previous,checks){assert.equal(new Set(checks.map(x=>x.id)).size,checks.length);return checks.filter(x=>previous.find(p=>p.id===x.id)?.hash!==x.hash);}
 if(process.argv.includes("--self-test")){

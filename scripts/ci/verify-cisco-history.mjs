@@ -17,6 +17,7 @@ const check = a => {
  assert.ok(a.dek.length>=120 && a.dek.length<=160);
  assert.ok(a.title.length<=48);
  assert.ok(a.body.filter(b=>b.type==="heading").length>=8);
+ assert.ok(a.body.some(b=>b.type==="paragraph"&&b.text.includes("254-442-2537")&&b.text.includes("different opening schedules")));
  assert.ok(a.internalLinks.some(l=>l.href==="/county/eastland"));
  assert.ok(a.internalLinks.some(l=>l.href==="/texas-history"));
  assert.match(a.hero.credit,/Renelibrary.*CC BY-SA 4.0/);

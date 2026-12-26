@@ -56,6 +56,21 @@ export const localArticleAuthoritySources: Readonly<Record<string, readonly Loca
         "label": "Texas Highways — Cisco historic collections",
         "url": "https://texashighways.com/culture/history/sinister-santa-a-look-at-the-1927-cisco-bank-robbery/",
         "scope": "Historical account of local museum interpretation; not current hours or artifact-display confirmation."
+    },
+    {
+        "label": "Conrad Hilton Center — official operator contact",
+        "url": "https://www.conradhiltoncenter.com/",
+        "scope": "Operator’s published street address and main office telephone; currently no confirmed regular hours."
+    },
+    {
+        "label": "Cisco Chamber of Commerce — local museum directory",
+        "url": "https://ciscochamberofcommerce.com/cisco-museums/",
+        "scope": "Published local museum listing; its Hilton opening schedule differs from the state museum listing."
+    },
+    {
+        "label": "Texas Historical Commission — Conrad Hilton Center and Museum",
+        "url": "https://atlas.thc.texas.gov/Details/4200000722",
+        "scope": "State museum inventory and published hours that differ from the Chamber listing; neither is an operator-confirmed opening schedule."
     }
 ],
   "indigenous-texas-history-native-nations": [
