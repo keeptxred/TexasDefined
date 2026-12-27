@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import {
-  loadCountyNames, validateRegistry, allowedByRobots, extractEventLeads, extractCalendarLinks, auditChamberSources as auditChamberSourcesRaw, createExtensionCourtesyFetch,
+  loadCountyNames, validateRegistry, allowedByRobots, extractEventLeads, extractCalendarLinks, auditChamberSources as auditChamberSourcesRaw, createExtensionCourtesyFetch, fetchPublicCalendar,
 } from "./audit-chamber-event-sources.mjs";
 
 // Every mock audit uses a deterministic monotonic clock instead of real sleeping.
@@ -1868,4 +1868,93 @@ test("Extension courtesy pacing applies to all same-origin starts without changi
  assert.deepEqual(starts.map(x=>x.ms),[0,10000,10025,20000]);
  assert.ok(starts.filter(x=>x.url.startsWith(origin)).every(x=>x.options.signal!==opts.signal&&x.options.headers===headers));
  assert.equal(starts[2].options,opts);
+});
+
+// Exact manual redirect controls: record every mock network request, never contact
+// an unapproved origin, and preserve ordinary direct/404/403 evidence semantics.
+function redirectFixture(routes) {
+ const origin="https://source.example.org";
+ const calls=[];
+ const fetchImpl=async (url,options)=>{
+   calls.push([url,options.redirect]);
+   assert.equal(options.redirect,"manual");
+   assert.ok(url.startsWith(origin+"/"), "unauthorized network request: "+url);
+   const r=routes[new URL(url).pathname+new URL(url).search];
+   assert.ok(r,"unexpected network request: "+url);
+   return {status:r.status,ok:r.status>=200&&r.status<300,url:r.url??url,
+     headers:{get:name=>name==="location"?r.location??null:name==="content-type"?"text/html":null},
+     text:async()=>r.body??""};
+ };
+ return {origin,calls,fetchImpl,source:{homeUrl:origin+"/home",calendarUrl:origin+"/events",calendarType:"html"}};
+}
+const paths=f=>f.calls.map(([url])=>new URL(url).pathname+new URL(url).search);
+test("calendar cross-origin redirect is reviewed from 302 without contacting target",async()=>{
+ const f=redirectFixture({"/robots.txt":{status:404},"/events":{status:302,location:"https://elsewhere.example.org/events"}});
+ const got=await fetchPublicCalendar(f.source,f.fetchImpl);
+ assert.equal(got.state,"cross-origin-redirect-review");assert.equal(got.http,302);assert.equal(got.redirectStage,"calendar");assert.deepEqual(got.leads,[]);
+ assert.deepEqual(paths(f),["/robots.txt","/events"]);
+});
+test("robots cross-origin redirect prevents all calendar and target calls",async()=>{
+ const f=redirectFixture({"/robots.txt":{status:301,location:"https://elsewhere.example.org/robots.txt"}});
+ const got=await fetchPublicCalendar(f.source,f.fetchImpl);
+ assert.equal(got.state,"cross-origin-redirect-review");assert.equal(got.redirectStage,"robots");assert.equal(got.http,301);
+ assert.deepEqual(paths(f),["/robots.txt"]);
+});
+test("same-origin robots chain then same-origin calendar chain checks policy at each hop",async()=>{
+ const f=redirectFixture({"/robots.txt":{status:308,location:"/rules.txt"},"/rules.txt":{status:200,body:"User-agent: *\nDisallow: /private"},"/events":{status:301,location:"/public"},"/public":{status:307,location:"festival"},"/festival":{status:200,body:'<a href="/fair">Christmas Fair</a>'}});
+ const got=await fetchPublicCalendar(f.source,f.fetchImpl);
+ assert.equal(got.state,"reachable-discovery-only");assert.equal(got.http,200);assert.equal(got.leads.length,1);assert.equal(got.leads[0].publishable,false);
+ assert.deepEqual(paths(f),["/robots.txt","/rules.txt","/events","/public","/festival"]);
+});
+test("same-origin robots-disallowed redirect target is never requested",async()=>{
+ const f=redirectFixture({"/robots.txt":{status:200,body:"User-agent: *\nDisallow: /private"},"/events":{status:302,location:"/private/path?x=1"}});
+ const got=await fetchPublicCalendar(f.source,f.fetchImpl);
+ assert.equal(got.state,"robots-disallowed");assert.deepEqual(paths(f),["/robots.txt","/events"]);
+});
+test("invalid/unsafe/missing redirect Location never sends target or leaks it",async()=>{
+ for(const location of [undefined,"","http://source.example.org/events","https://source.example.org:8443/events","https://user:secret@source.example.org/events","https://127.0.0.1/private","https://doublemountainchronicle.com/events","javascript:alert(1)"]){
+   const f=redirectFixture({"/robots.txt":{status:404},"/events":{status:303,location}});
+   const got=await fetchPublicCalendar(f.source,f.fetchImpl);
+   assert.equal(got.state,"redirect-review");assert.equal(got.redirectReason,"invalid-location");assert.deepEqual(paths(f),["/robots.txt","/events"]);assert.ok(!JSON.stringify(got).includes("secret"));
+ }
+});
+test("cycle and maximum three follow-ups fail closed before another request",async()=>{
+ for(const [routes,reason,expected] of [
+  [{"/robots.txt":{status:404},"/events":{status:302,location:"/second"},"/second":{status:302,location:"/events#anchor"}},"cycle",["/robots.txt","/events","/second"]],
+  [{"/robots.txt":{status:404},"/events":{status:302,location:"/one"},"/one":{status:302,location:"/two"},"/two":{status:302,location:"/three"},"/three":{status:302,location:"/four"}},"hop-limit",["/robots.txt","/events","/one","/two","/three"]]
+ ]){
+ const f=redirectFixture(routes);const got=await fetchPublicCalendar(f.source,f.fetchImpl);
+ assert.equal(got.state,"redirect-review");assert.equal(got.redirectReason,reason);assert.deepEqual(paths(f),expected);
+ }
+});
+test("ordinary robots404/calendar403/404 and robots403 remain exact fail-closed states",async()=>{
+ for(const status of [403,404]){
+ const f=redirectFixture({"/robots.txt":{status:404},"/events":{status}});
+ const got=await fetchPublicCalendar(f.source,f.fetchImpl);assert.equal(got.state,"http-error");assert.equal(got.http,status);assert.deepEqual(paths(f),["/robots.txt","/events"]);
+ }
+ const f=redirectFixture({"/robots.txt":{status:403}});
+ const got=await fetchPublicCalendar(f.source,f.fetchImpl);assert.equal(got.state,"robots-unavailable");assert.equal(got.http,403);assert.deepEqual(paths(f),["/robots.txt"]);
+});
+test("unexpected response URL fails closed, no untrusted Location in result",async()=>{
+ const f=redirectFixture({"/robots.txt":{status:404},"/events":{status:200,url:"https://elsewhere.example.org/secret"}});
+ const got=await fetchPublicCalendar(f.source,f.fetchImpl);assert.equal(got.state,"cross-origin-redirect-review");assert.deepEqual(paths(f),["/robots.txt","/events"]);assert.ok(!JSON.stringify(got).includes("secret"));
+});
+test("same-origin redirects preserve contact-discovery path and no sending",async()=>{
+ const f=redirectFixture({"/robots.txt":{status:404},"/home":{status:302,location:"/welcome"},"/welcome":{status:200,body:'<a href="/events">Events Calendar</a><a href="/contact">Contact</a>'}});
+ const got=await fetchPublicCalendar(f.source,f.fetchImpl,{discoverOnly:true});assert.equal(got.state,"contact-discovery-only");assert.deepEqual(got.leads,[]);assert.ok(got.calendarCandidates.every(x=>!x.publishable));assert.ok(got.contactPageCandidates.every(x=>!x.sendable));assert.deepEqual(paths(f),["/robots.txt","/home","/welcome"]);
+});
+test("extension courtesy wait applies to every allowed redirect hop",async()=>{
+ const origin="https://agrilifeextension.tamu.edu";let clock=0;
+ const requests=[];
+ const fetchImpl=async (href,options)=>{
+  assert.equal(options.redirect,"manual");requests.push([href,clock]);
+  const path=new URL(href).pathname;
+  if(path==="/robots.txt")return {status:302,ok:false,url:href,headers:{get:()=>"/robot-rules"}};
+  if(path==="/robot-rules")return {status:200,ok:true,url:href,text:async()=>"User-agent: *"};
+  if(path==="/events")return {status:302,ok:false,url:href,headers:{get:()=>"/public"}};
+  return {status:200,ok:true,url:href,headers:{get:()=>"text/html"},text:async()=>""};
+ };
+ const paced=createExtensionCourtesyFetch(fetchImpl,{nowMs:()=>clock,wait:async ms=>{clock+=ms}});
+ const got=await fetchPublicCalendar({calendarUrl:origin+"/events",calendarType:"html"},paced);
+ assert.equal(got.state,"reachable-discovery-only");assert.deepEqual(requests.map(x=>x[1]),[0,10000,20000,30000]);
 });
