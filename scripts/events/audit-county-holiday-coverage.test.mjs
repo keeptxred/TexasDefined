@@ -81,3 +81,56 @@ test("all counties receive holiday research status and past events do not become
     fs.rmSync(root, { recursive: true, force: true });
   }
 });
+
+test("statewide issue stays within the existing byte cap without dropping county work or source links", () => {
+  const counties = Array.from({ length: 254 }, (_, i) => ({
+    name: "Fixture " + i, slug: "fixture-" + i,
+    status: i < 103 ? "holiday-source-discovery-needed"
+      : i < 226 ? "historical-next-date-pending" : "upcoming-verified",
+    sourceLeads: i < 103 ? [{
+      organization: "Fixture " + i + " Chamber",
+      calendarUrl: "https://example.org/calendar/" + i + "/" + "a".repeat(65),
+      sourceKind: "public-calendar",
+    }, ...(i < 37 ? [{
+      organization: "Fixture " + i + " City",
+      calendarUrl: "https://example.org/city/" + i + "/" + "b".repeat(65),
+      sourceKind: "contact-only",
+    }] : [])] : [],
+    lastConfirmed: i >= 103 && i < 226 ? [{
+      name: "Fixture " + i + " Historical Holiday Celebration",
+      lastConfirmedStart: "2026-12-01",
+    }, {
+      name: "Fixture " + i + " Historical Community Festival",
+      lastConfirmedStart: "2026-11-30",
+    }] : [],
+    upcoming: i >= 226 ? [{ lastConfirmedStart: "2027-01-01" }] : [],
+  }));
+  const report = { generatedAt: "2026-12-27T10:30:51.973Z", texasDate: "2026-12-27",
+    summary: { counties: 254, withUpcomingVerified: 28, withHistoricalOnly: 123,
+      withoutVerifiedHolidayEvidence: 103 }, counties };
+  const before = JSON.stringify(report);
+  const output = formatCountyHolidayIssue(report);
+  assert.equal(JSON.stringify(report), before);
+  assert.ok(Buffer.byteLength(output) <= 60000);
+  assert.match(output, /Counties: 254; with upcoming verified events: 28; with only past editions: 123; without holiday evidence: 103/);
+  const rows = output.split("\n").filter(line => /^- \[[ x]\]/.test(line));
+  assert.equal(rows.length, 254);
+  for (const county of counties) {
+    const matches = rows.filter(row => row.includes("https://texasdefined.com/county/" + county.slug + ")"));
+    assert.equal(matches.length, 1, county.slug);
+    const row = matches[0];
+    assert.ok(row.startsWith(county.status === "upcoming-verified" ? "- [x]" : "- [ ]"));
+    for (const lead of county.sourceLeads) {
+      assert.ok(row.includes(lead.organization));
+      assert.ok(row.includes(lead.calendarUrl));
+    }
+    for (const edition of county.lastConfirmed) {
+      assert.ok(row.includes(edition.name + " (" + edition.lastConfirmedStart + ")"));
+    }
+  }
+  assert.match(output, /not date evidence/);
+  assert.match(output, /Do not close until every county/);
+  // An unbounded future source entry must still fail closed, not silently disappear.
+  counties[0].sourceLeads[0].calendarUrl += "é".repeat(31000);
+  assert.throws(() => formatCountyHolidayIssue(report), /exceed GitHub body size/);
+});

@@ -220,27 +220,30 @@ export function formatCountyHolidayIssue(report) {
       + "; without holiday evidence: " + report.summary.withoutVerifiedHolidayEvidence + ".",
     "",
     "### Research new official city / chamber / tourism calendars for these counties",
+    "Each unchecked county below has no indexed holiday event yet. Confirm dates, venue and organizer from original sources. Linked leads are research leads only, not date evidence. The full county inventory and all source details are in this run’s JSON artifact.",
     ...report.counties.filter(c => c.status === "holiday-source-discovery-needed")
       .map(c => "- [ ] [" + c.name + " County](https://texasdefined.com/county/" + c.slug
-        + ") — no indexed holiday event yet; confirm dates, venue and organizer from original sources"
-        + (c.sourceLeads.length ? "; research leads: " + c.sourceLeads.map(lead =>
+        + ")"
+        + (c.sourceLeads.length ? " — " + c.sourceLeads.map(lead =>
           "[" + lead.organization.replace(/[\[\]]/g, "") + "](" + lead.calendarUrl + ")"
           + " (" + (lead.sourceKind === "public-calendar" ? "public calendar"
             : lead.sourceKind === "annual-events-list" ? "annual list; dates unverified"
             : lead.sourceKind === "empty-calendar" ? "calendar empty; seek source update"
             : lead.sourceKind === "contact-only" ? "contact/landing page only"
             : "source page; date not independently verified") + ")").join("; ")
-          : "; local source not yet registered")),
+          : " — local source not yet registered")),
     "",
     "### Verify next year's dates for established traditions",
+    "Each unchecked row lists the two most recent verified past editions, if available.",
     ...report.counties.filter(c => c.status === "historical-next-date-pending")
       .map(c => "- [ ] [" + c.name + " County](https://texasdefined.com/county/" + c.slug
-        + ") — most recent: " + c.lastConfirmed.slice(0, 2)
+        + ") — " + c.lastConfirmed.slice(0, 2)
           .map(e => e.name + " (" + e.lastConfirmedStart + ")").join("; ")),
     "",
     "### Verified future holiday events currently represented",
     ...report.counties.filter(c => c.status === "upcoming-verified")
-      .map(c => "- [x] " + c.name + " County — " + c.upcoming.length + " upcoming verified occurrence(s)"),
+      .map(c => "- [x] [" + c.name + " County](https://texasdefined.com/county/" + c.slug
+        + ") — " + c.upcoming.length + " upcoming verified occurrence(s)"),
     "",
     "Do not close until every county has been researched against local first-party sources. Counties without a public event should be explicitly marked 'no verified event' rather than padded with a fabricated listing. Recheck at least weekly during the fall/holiday season; the existing daily event source workflow governs all registered permanent guides.",
   ];
