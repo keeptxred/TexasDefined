@@ -1526,6 +1526,37 @@ jobs:
           if-no-files-found: error
           retention-days: 14
 
+      # Exact reader-SEO release acceptance, independent of the generic page budget.
+      - name: Verify scoped reader SEO in current signed Chrome
+        id: live_reader_seo_browser
+        if: ${{ always() && steps.live_base.outcome == 'success' }}
+        env:
+          EXPECTED_DEPLOYED_WORKER_VERSION: ${{ steps.deployed_worker_version.outputs.version_id }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if node --input-type=module -e 'import fs from "node:fs"; import {readerSeoPaths} from "./scripts/ci/reader-seo-release-scope.mjs"; import assert from "node:assert/strict"; const p=JSON.parse(fs.readFileSync(".artifacts/production-change-plan.json","utf8")); assert.equal(p.head,process.env.GITHUB_SHA); assert.deepEqual(p.readerSeoPages,readerSeoPaths(p.changedFiles)); assert.ok(p.readerSeoPages.length<=15); process.exit(p.readerSeoPages.length?0:10)'; then
+            echo "required=true" >> "$GITHUB_OUTPUT"
+          else
+            code=$?
+            if [[ "$code" != 10 ]]; then exit "$code"; fi
+            echo "required=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          export CHROME_BIN="$(command -v google-chrome || command -v chromium || command -v chromium-browser)"
+          test -n "$CHROME_BIN"
+          if [ ! -d /tmp/texasdefined-five-hub-qa/node_modules/playwright-core ]; then npm install --prefix /tmp/texasdefined-five-hub-qa --no-save --no-package-lock --ignore-scripts playwright-core@1.56.1; fi
+          timeout --signal=TERM --kill-after=15s 600s node scripts/ci/verify-reader-seo-production.mjs
+
+      - name: Preserve exact scoped reader SEO browser evidence
+        if: ${{ always() && steps.live_reader_seo_browser.outputs.required == 'true' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: scoped-reader-seo-responsive-${{ github.run_id }}
+          path: artifacts/scoped-reader-seo-responsive/
+          if-no-files-found: error
+          retention-days: 14
+
       # Dedicated rail authority acceptance: this route must be a real,
       # indexable 200-page on both public origins, beyond just compiling a bundle.
       - name: Verify Texas State Railroad authority on both production origins

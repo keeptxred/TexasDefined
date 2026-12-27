@@ -2,6 +2,7 @@ import { execFileSync } from 'node:child_process';
 import { readFileSync, writeFileSync, mkdirSync, appendFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import ts from 'typescript';
+import { readerSeoPaths } from './reader-seo-release-scope.mjs';
 
 export const PAGE_BUDGET = 40;
 const FNL_ROUTE = '/sports/friday-night-lights';
@@ -748,7 +749,7 @@ export function buildChangePlan({ changedFiles, sources = {}, baseline = null, h
   // Verify their actual 301 response whenever their route or this planner
   // changes, using the existing deploy smoke instead of a new full crawl.
   const redirectChecks = [
-    ...(changedFiles.some(path => path === 'src/routes/texas-vs.$state.tsx' || path === 'scripts/ci/production-change-scope.mjs')
+    ...(changedFiles.some(path => path === 'src/routes/texas-vs.$state.tsx' || path === 'scripts/ci/production-change-scope.mjs' || path === 'scripts/ci/reader-seo-release-scope.mjs' || path === 'scripts/ci/verify-reader-seo-production.mjs')
       ? [
         { path: '/texas-vs/california', target: '/article/texas-vs-california-differences' },
         { path: '/texas-vs/florida', target: '/article/texas-vs-florida-differences' },
@@ -769,6 +770,7 @@ export function buildChangePlan({ changedFiles, sources = {}, baseline = null, h
   const selectedExpectedHrefs = Object.fromEntries(selectedPaths.filter(p => expectedHrefsByPage[p]).map(p => [p, expectedHrefsByPage[p]]));
   const candidateCount = allPaths.length + redirectChecks.length;
   return { baseline, head, changedFiles, shared, selectedPaths, expectedHrefsByPage: selectedExpectedHrefs,
+    readerSeoPages: readerSeoPaths(changedFiles),
     fridayNightLightsPages: selectedPaths.filter(p => fridayNightLightsPages.has(p)),
     alvinAuthorityPages: selectedPaths.filter(p => alvinAuthorityPages.has(p)),
     texasDataPages: selectedPaths.filter(p => texasDataPages.has(p)),
