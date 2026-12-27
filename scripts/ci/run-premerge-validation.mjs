@@ -144,6 +144,7 @@ const prebuildChecks = [
   ['COMMERCE/SEO', 'Verify accurate Merchant delivery and variant photo signals', 'node', ['--experimental-strip-types', '--test', 'scripts/data/merchant-quality-signals.test.mjs']],
   ['COMMERCE/SEO', 'Ensure all published shop products appear in one canonical sitemap with pagination and resilient Merchant feed', 'node', ['scripts/data/validate-active-shop-sitemap.mjs']],
   ['SEO/CTR', 'Protect readable truncated meta descriptions', 'node', ['--experimental-strip-types','--test','src/lib/seo-snippet-trim.test.ts']],
+  ['SEO/READER', 'Guard scoped complete search descriptions and one shared reader landmark', 'node', ['--experimental-strip-types', '--test', 'scripts/data/scoped-reader-seo.test.mjs']],
   ['SEO/CTR', 'Detect stale edition claims in finished major-event snippets', 'node', ['--test', 'scripts/ci/expired-event-snippet.test.mjs']],
   ['SEO/CTR', 'Guard expiration of year-specific event search snippets', 'node', ['--experimental-strip-types', '--test', 'src/data/event-snippet-lifecycle.test.ts']],
   ['SEO/SITEMAP', 'Reject escaped and literal route-template tokens in crawlable paths', 'node', ['--experimental-strip-types', '--test', 'src/lib/public-route-tokens.test.ts']],

@@ -8,6 +8,7 @@ import assert from "node:assert/strict";
 import { mkdir, writeFile } from "node:fs/promises";
 import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
+import { parseFishingReceipt, observeFishingDocuments, verifyFishingDocuments } from "./fishing-worker-witness.mjs";
 
 const { chromium } = createRequire(import.meta.url)(
   process.env.PLAYWRIGHT_CORE_PATH || "/tmp/texasdefined-fishing-lakes-qa/node_modules/playwright-core",
@@ -24,6 +25,7 @@ const browser = await chromium.launch({
 });
 const failures = [];
 const results = [];
+const receipt=parseFishingReceipt(process.env),documentObservations=[];
 // The published restriction registry is the only reviewed list. A second
 // operator-backed closure was added after the initial single-lake browser test.
 // Assert all of its entries, not a stale hard-coded count of one.
@@ -85,6 +87,7 @@ for (const { name, viewport, mobile } of [
   });
   await context.route(/google-analytics|googletagmanager|connect\.facebook\.net|facebook\.com\/tr|\/api\/analytics|\/api\/track/i, route => route.abort());
   const page = await context.newPage();
+  const documents=observeFishingDocuments(page,origin,receipt);documentObservations.push({name,documents});
   const pageErrors = [];
   page.on("pageerror", error => pageErrors.push(String(error)));
   try {
@@ -377,7 +380,8 @@ for (const { name, viewport, mobile } of [
     assert.equal(widthAfter.keyboard, true, name + ": the comparison scroll region must be keyboard focusable");
     if (mobile) assert.ok(widthAfter.scrollableWidth > widthAfter.scrollableClient,
       name + ": three-lake table must scroll *inside its region* rather than widen the document");
-    results.push({ name, canonical: initial.canonical, guides: initial.itemCount, initialCards: 12, progressiveCardsVerified: 36, allGuideLinks: 72, retiredFaqSchemaAbsent: true, visibleQuickAnswers: 4, sourceVerifiedTripFilters: true,
+    const documentWitness=verifyFishingDocuments(documents,origin,receipt,["/fishing/lakes"]);
+    results.push({ name, documentWitness, canonical: initial.canonical, guides: initial.itemCount, initialCards: 12, progressiveCardsVerified: 36, allGuideLinks: 72, retiredFaqSchemaAbsent: true, visibleQuickAnswers: 4, sourceVerifiedTripFilters: true,
       search: true, region: true, species: true, restriction: { sourceReviewed: flaggedLakeSlugs, included: filteredRestricted.shown, excluded: filteredExcluded.shown }, sorting: { largest, smallest },
       compare: true, noDocumentOverflow: true, errors: pageErrors });
     console.log("PASS fishing-lakes " + name + ": 72 crawlable lake guide links, 12-card progressive rendering, FAQ parity, filters/sort/restrictions, cross-filter comparison and layout");
@@ -389,8 +393,8 @@ for (const { name, viewport, mobile } of [
   }
 }
 await browser.close();
-const report = { checkedAt: new Date().toISOString(), origin, canonical, results, failures,
-  constraints: "Two bounded viewport visits; ordinary public URL, not cached search snippets; no external booking links clicked" };
+const report = { checkedAt: new Date().toISOString(), origin, canonical, receipt, documentObservations, results, failures,
+  constraints: "Two bounded viewport visits; ordinary public URL; observed apex document responses are Worker-bound, no separate closing request or direct-origin claim; no external booking links clicked" };
 await writeFile(output + "/report.json", JSON.stringify(report, null, 2) + "\n");
 console.log(JSON.stringify(report));
 assert.deepEqual(failures, [], "Live fishing-lakes directory browser acceptance failed");

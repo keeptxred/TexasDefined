@@ -1,10 +1,12 @@
 /**
  * Wait for a protected deploy that includes this fishing-access change.
- * A prior deploy can be superseded before release. We only accept SUCCESS
- * on current main after proving ancestry from the exact source commit.
+ * A prior deploy can be superseded before release. Accept SUCCESS on current
+ * main or its successful protected ancestor after proving source ancestry.
  * Real Chrome checks the ordinary public URL after this gate.
  */
-import { compareIncludesSource, protectedProductionState } from "./fishing-access-deployment-source.mjs";
+import { compareIncludesSource, protectedProductionState, shouldScanProtectedAncestor } from "./fishing-access-deployment-source.mjs";
+import { resolveFishingWorkerReceipt } from "./fishing-worker-witness.mjs";
+import { appendFileSync } from "node:fs";
 
 const sha = process.env.PRODUCTION_COMMIT_SHA || process.env.GITHUB_SHA;
 const repository = process.env.GITHUB_REPOSITORY;
@@ -37,14 +39,40 @@ async function findSuccessfulProtectedAncestor(main, source) {
   for (const commit of commits) {
     const candidate = commit.sha;
     if (candidate === source || compareIncludesSource(await github("/compare/" + source + "..." + candidate))) {
-      const state = protectedProductionState(await github("/commits/" + candidate + "/status"));
-      if (state === "success") return candidate;
+      const commitStatus = await github("/commits/" + candidate + "/status");
+      const state = protectedProductionState(commitStatus);
+      if (state === "success") return {candidate,commitStatus};
     } else {
       // First commit older than the source: no older ancestor can include it.
       break;
     }
   }
   return null;
+}
+async function bindRelease(main,candidate,commitStatus,expectedCall=null){
+  const receipt=await resolveFishingWorkerReceipt(repository,candidate,commitStatus,github,expectedCall);
+  if(expectedCall&&(receipt.sourceSha!==expectedCall.sha||receipt.deployRun!==expectedCall.run||receipt.deployAttempt!==expectedCall.attempt))throw new Error("Reused fishing caller does not match exact signed ordinary identity.");
+  const confirmedMain=(await github("/branches/main")).commit?.sha;
+  if(confirmedMain!==main)throw new Error("Main changed during exact Worker receipt binding; refuse stale browser evidence.");
+  if(!process.env.GITHUB_ENV)throw new Error("Missing runner environment for signed fishing receipt.");
+  const witness={requestedSourceSha:sha,acceptanceMainSha:main,...receipt};
+  appendFileSync(process.env.GITHUB_ENV,"FISHING_WORKER_RECEIPT="+JSON.stringify(witness)+"\n");
+  console.log("Exact fishing Worker witness "+JSON.stringify(witness));
+}
+// An ordinary workflow call starts only after its deploy job succeeds. Do not
+// compete with the deployment or wait for a newer source in this mode.
+const calledSource=process.env.FISHING_PROTECTED_CALL_SHA;
+if(process.env.GITHUB_EVENT_NAME==='push'&&!calledSource)throw new Error("Missing exact reusable ordinary fishing caller source.");
+if(calledSource){
+  const run=process.env.GITHUB_RUN_ID,attempt=process.env.GITHUB_RUN_ATTEMPT;
+  if(repository!=="keeptxred/TexasDefined"||calledSource!==sha||calledSource!==process.env.GITHUB_SHA||process.env.GITHUB_REF!=="refs/heads/main"||!["push","workflow_dispatch"].includes(process.env.GITHUB_EVENT_NAME)||!(/^[1-9][0-9]*$/.test(run||""))||!(/^[1-9][0-9]*$/.test(attempt||"")))throw new Error("Invalid reusable ordinary fishing caller identity.");
+  const current=(await github("/branches/main")).commit?.sha;
+  if(current!==calledSource)throw new Error("Main superseded this exact ordinary fishing caller; no stale browser check.");
+  const status=await github("/commits/"+calledSource+"/status");
+  if(protectedProductionState(status)!=="success")throw new Error("Ordinary caller has no successful protected production status.");
+  await bindRelease(current,calledSource,status,{sha:calledSource,run,attempt});
+  console.log("Exact signed ordinary fishing caller accepted: "+calledSource);
+  process.exit(0);
 }
 const maxAttempts = 144; // 24 minutes of bounded serial deployment queue time.
 for (let attempt = 1; attempt <= maxAttempts; attempt++) {
@@ -58,29 +86,25 @@ for (let attempt = 1; attempt <= maxAttempts; attempt++) {
     }
     previousMain = main;
   }
-  const state = protectedProductionState(await github("/commits/" + main + "/status"));
+  const commitStatus = await github("/commits/" + main + "/status");
+  const state = protectedProductionState(commitStatus);
   last = main + ":" + state;
   console.log("Fishing access protected production " + attempt + "/" + maxAttempts + ": source=" + sha + " main=" + last);
   if (state === "success") {
-    const confirmedMain = (await github("/branches/main")).commit?.sha;
-    if (confirmedMain === main) {
-      console.log("Protected production descendant accepted: source=" + sha + ", deployed=" + main);
-      process.exit(0);
-    }
-    console.log("Main changed during acceptance; re-evaluating latest main.");
+    await bindRelease(main,main,commitStatus);
+    console.log("Protected production descendant accepted: source=" + sha + ", deployed=" + main);
+    process.exit(0);
   } else if (state === "pending" || state === "missing") {
     // Do not strand a source-specific browser gate behind unrelated newer
     // merges. Require an actual successful protected descendant, never a
     // pending/failed status; downstream Chrome independently pins live release.
-    const deployed = (attempt === 1 || attempt - lastAncestorScan >= 6)
-      ? await findSuccessfulProtectedAncestor(main, sha) : null;
-    if (attempt === 1 || attempt - lastAncestorScan >= 6) lastAncestorScan = attempt;
+    const scanAncestor = shouldScanProtectedAncestor(attempt, lastAncestorScan, maxAttempts);
+    const deployed = scanAncestor ? await findSuccessfulProtectedAncestor(main, sha) : null;
+    if (scanAncestor) lastAncestorScan = attempt;
     if (deployed) {
-      const confirmedMain = (await github("/branches/main")).commit?.sha;
-      if (confirmedMain === main) {
-        console.log("Protected successful deployed ancestor accepted for release-pinned Chrome: source=" + sha + ", protected=" + deployed + ", main=" + main);
-        process.exit(0);
-      }
+      await bindRelease(main,deployed.candidate,deployed.commitStatus);
+      console.log("Protected successful deployed ancestor accepted for release-pinned Chrome: source=" + sha + ", protected=" + deployed.candidate + ", main=" + main);
+      process.exit(0);
     }
   } else if (state === "failure" || state === "error") {
     console.error("The current main " + main + " failed protected production; do not mask deployment failure.");

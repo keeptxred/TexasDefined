@@ -2,8 +2,36 @@ import { execFileSync } from 'node:child_process';
 import { readFileSync, writeFileSync, mkdirSync, appendFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import ts from 'typescript';
+import { readerSeoPaths } from './reader-seo-release-scope.mjs';
 
 export const PAGE_BUDGET = 40;
+const FNL_ROUTE = '/sports/friday-night-lights';
+const FNL_REGISTRY = 'ops/editorial/five-authority-refresh-groups.json';
+const FNL_OWNERS = Object.freeze([
+  'src/routes/sports.friday-night-lights.tsx',
+  'src/routes/sports.friday-night-lights.lazy.tsx',
+  'src/data/friday-night-lights-structured-data.functions.ts',
+  'src/data/friday-night-lights-structured-data.server.ts',
+  'scripts/data/validate-sports-editorial-authority.mjs',
+  'scripts/ci/verify-five-authority-responsive.mjs',
+  'scripts/ci/production-change-scope.mjs',
+]);
+function footballPostseasonGroup(source) {
+  const groups = JSON.parse(source).groups;
+  if (!Array.isArray(groups)) throw new Error('Missing five-hub source registry groups');
+  const matched = groups.filter(group => group.id === 'football-postseason' && group.path === FNL_ROUTE);
+  if (matched.length !== 1 || matched[0].maxReviewAgeDays !== 7)
+    throw new Error('Invalid Friday Night Lights registry owner');
+  return matched[0];
+}
+function fridayNightLightsChanged(changedFiles, sources) {
+  if (changedFiles.some(path => FNL_OWNERS.includes(path))) return true;
+  if (!changedFiles.includes(FNL_REGISTRY)) return false;
+  const { before, after } = sources[FNL_REGISTRY] || {};
+  // A missing diff is conservatively one route, not a reason to omit acceptance.
+  if (!before || !after) return true;
+  return JSON.stringify(footballPostseasonGroup(before)) !== JSON.stringify(footballPostseasonGroup(after));
+}
 export const TEXAS_CULTURE_AUTHORITY_PAGES = Object.freeze([
   "/things-unique-to-texas/landmarks",
   "/things-unique-to-texas/roadside-small-towns",
@@ -133,6 +161,13 @@ export function buildChangePlan({ changedFiles, sources = {}, baseline = null, h
     }
   }
   const expectedHrefsByPage = {};
+  // Lazy route declarations and registry-owned factual reviews are not inferred
+  // by createFileRoute-only extraction. Preserve the exact one-reader acceptance.
+  const fridayNightLightsPages = new Set();
+  if (fridayNightLightsChanged(changedFiles, sources)) {
+    candidates.add(FNL_ROUTE);
+    fridayNightLightsPages.add(FNL_ROUTE);
+  }
   // A researched RV campground lives behind the shared destination slug route and
   // shared curation registry. Changes there must smoke/purge this exact public URL;
   // otherwise deploy planning can silently omit the only affected visitor page.
@@ -714,7 +749,7 @@ export function buildChangePlan({ changedFiles, sources = {}, baseline = null, h
   // Verify their actual 301 response whenever their route or this planner
   // changes, using the existing deploy smoke instead of a new full crawl.
   const redirectChecks = [
-    ...(changedFiles.some(path => path === 'src/routes/texas-vs.$state.tsx' || path === 'scripts/ci/production-change-scope.mjs')
+    ...(changedFiles.some(path => path === 'src/routes/texas-vs.$state.tsx' || path === 'scripts/ci/production-change-scope.mjs' || path === 'scripts/ci/reader-seo-release-scope.mjs' || path === 'scripts/ci/verify-reader-seo-production.mjs')
       ? [
         { path: '/texas-vs/california', target: '/article/texas-vs-california-differences' },
         { path: '/texas-vs/florida', target: '/article/texas-vs-florida-differences' },
@@ -729,10 +764,14 @@ export function buildChangePlan({ changedFiles, sources = {}, baseline = null, h
   const boundedEventAuthorityPages = new Set([...eventAuthorityPages].slice(0, 8));
   const allPaths = [...candidates].sort();
   // A deploy smoke is explicitly a bounded sample, never a full-content certification.
-  const selectedPaths = [...new Set([...REPRESENTATIVE_PATHS.filter(p => candidates.has(p)), ...soft404RecoveryPages, ...alvinAuthorityPages, ...texasCultureAuthorityPages, ...huntingAuthorityPages, ...corporateEventPages, ...battleshipVisitorPages, ...fredericksburgSitemapPaths, ...magoffinHomePages, ...moodyGardensPages, ...davisHillPages, ...imageRightsPages, ...texasDataPages, ...mardiGrasHubPages, ...katyFootballPages, ...loneStarFootballPages, ...boundedEventAuthorityPages, ...allPaths])].slice(0, PAGE_BUDGET - redirectChecks.length);
+  const selectedPaths = [...new Set([...REPRESENTATIVE_PATHS.filter(p => candidates.has(p)), ...soft404RecoveryPages, ...alvinAuthorityPages, ...texasCultureAuthorityPages, ...huntingAuthorityPages, ...corporateEventPages, ...battleshipVisitorPages, ...fredericksburgSitemapPaths, ...magoffinHomePages, ...moodyGardensPages, ...davisHillPages, ...imageRightsPages, ...texasDataPages, ...mardiGrasHubPages, ...katyFootballPages, ...loneStarFootballPages, ...boundedEventAuthorityPages, ...fridayNightLightsPages, ...allPaths])].slice(0, PAGE_BUDGET - redirectChecks.length);
+  if (fridayNightLightsPages.size && !selectedPaths.includes(FNL_ROUTE))
+    throw new Error('Friday Night Lights required acceptance omitted by production page budget');
   const selectedExpectedHrefs = Object.fromEntries(selectedPaths.filter(p => expectedHrefsByPage[p]).map(p => [p, expectedHrefsByPage[p]]));
   const candidateCount = allPaths.length + redirectChecks.length;
   return { baseline, head, changedFiles, shared, selectedPaths, expectedHrefsByPage: selectedExpectedHrefs,
+    readerSeoPages: readerSeoPaths(changedFiles),
+    fridayNightLightsPages: selectedPaths.filter(p => fridayNightLightsPages.has(p)),
     alvinAuthorityPages: selectedPaths.filter(p => alvinAuthorityPages.has(p)),
     texasDataPages: selectedPaths.filter(p => texasDataPages.has(p)),
     corporateEventPages: selectedPaths.filter(p => corporateEventPages.has(p)),
@@ -782,7 +821,7 @@ async function main() {
   const baseline = await baselineFromLedger();
   const changedFiles = (baseline ? git(['diff', '--name-only', baseline, head]) : git(['ls-files'])).trim().split('\n').filter(Boolean);
   const sources = {};
-  for (const path of changedFiles.filter(p => /^src\//.test(p) && /\.[cm]?[jt]sx?$/.test(p))) {
+  for (const path of changedFiles.filter(p => p === FNL_REGISTRY || (/^src\//.test(p) && /\.[cm]?[jt]sx?$/.test(p)))) {
     let after = '';
     try { after = git(['show', `${head}:${path}`]); } catch {}
     let before = '';

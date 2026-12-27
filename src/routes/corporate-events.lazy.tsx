@@ -257,7 +257,7 @@ function CorporateEventsPage() {
     },
   });
 
-  return <main id="main" data-corporate-hydrated={clientReady ? 'true' : 'false'}>
+  return <div data-corporate-hydrated={clientReady ? 'true' : 'false'}>
     <style>{`@media print {
       body:has(#proposal) * { visibility: hidden !important; }
       body:has(#proposal) #proposal, body:has(#proposal) #proposal * { visibility: visible !important; }
@@ -445,5 +445,5 @@ function CorporateEventsPage() {
         <p className="mt-6 text-xs leading-6 text-muted-foreground">Editorial methodology: independently curated entries from linked official venue pages. Individual cards show the last source-review date; capacities and formats may change. Published capacity is venue-specific; event availability, accessibility, cost and group format require direct confirmation. Request a correction through <a className="underline" href="/corrections-policy">our corrections policy</a>.</p>
       </Container>
     </section>
-  </main>;
+  </div>;
 }

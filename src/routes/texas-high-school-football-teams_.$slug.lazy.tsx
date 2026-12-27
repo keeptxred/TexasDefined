@@ -970,8 +970,8 @@ function StandardFootballPage() {
             {!!editorial.season.resultEvidence?.length && <section aria-label="Additional reviewed football outcome sources" className="mt-5">
               <h3 className="font-semibold">Additional reviewed outcome sources</h3>
               <ul className="mt-2 space-y-3 text-sm">{editorial.season.resultEvidence.map(row => <li key={row.listedDate} data-football-outcome-evidence={row.listedDate}>
-                <p><time dateTime={row.outcomeDate}>{formatFootballDate(row.outcomeDate)}</time> · {row.opponent}: {row.outcome}{row.listedDate !== row.outcomeDate ? ` (originally listed ${formatFootballDate(row.listedDate)})` : ''}. Reviewed <time dateTime={row.verifiedAt}>{formatFootballDate(row.verifiedAt)}</time>.</p>
-                <div className="flex flex-wrap gap-3"><a href={row.primarySourceUrl} target="_blank" rel="noreferrer noopener" aria-label={`First source for ${row.opponent}, ${row.outcomeDate}`} className="text-primary underline">First source ↗</a><a href={row.secondarySourceUrl} target="_blank" rel="noreferrer noopener" aria-label={`Second source for ${row.opponent}, ${row.outcomeDate}`} className="text-primary underline">Second source ↗</a></div>
+                <p><time dateTime={row.outcomeDate}>{formatFootballDate(row.outcomeDate)}</time> · {row.opponent}: {row.outcome}{row.listedDate !== row.outcomeDate ? ' (originally listed ' + formatFootballDate(row.listedDate) + ')' : ''}. Reviewed <time dateTime={row.verifiedAt}>{formatFootballDate(row.verifiedAt)}</time>.</p>
+                <div className="flex flex-wrap gap-3"><a href={row.primarySourceUrl} target="_blank" rel="noreferrer noopener" aria-label={"First source for " + row.opponent + ", " + row.outcomeDate} className="text-primary underline">First source ↗</a><a href={row.secondarySourceUrl} target="_blank" rel="noreferrer noopener" aria-label={"Second source for " + row.opponent + ", " + row.outcomeDate} className="text-primary underline">Second source ↗</a></div>
               </li>)}</ul>
             </section>}
           </> : <p className="max-w-4xl text-sm leading-7 text-muted-foreground">{slug === 'frisco-lone-star'
