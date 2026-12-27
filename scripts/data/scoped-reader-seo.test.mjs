@@ -9,8 +9,8 @@ const cases = [
   [
     "corporate events",
     "src/routes/corporate-events.tsx",
-    "description: 'Find source-backed corporate event venues across Texas. Compare group size, budget and activities in Houston, DFW, Austin, San Antonio and beyond.'",
-    "Find source-backed corporate event venues across Texas. Compare group size, budget and activities in Houston, DFW, Austin, San Antonio and beyond."
+    "description: 'Find source-backed Texas corporate event venues in Houston, DFW, Austin, San Antonio, Bryan–College Station and more. Compare group size and budget.'",
+    "Find source-backed Texas corporate event venues in Houston, DFW, Austin, San Antonio, Bryan–College Station and more. Compare group size and budget."
   ],
   [
     "Old West",
