@@ -1,0 +1,94 @@
+{
+  "issue": 7233,
+  "page": "/event/galveston-island-shrimp-festival",
+  "updatedAt": "2026-12-27T01:03:59.276Z",
+  "facts": [
+    {
+      "sourceUrl": "https://galvestonislandshrimpfestival.com/",
+      "sourceQuote": "the cook-off will be held in the Historic Strand District beginning at 10 a.m. on Saturday, September 25, 2027.",
+      "newCopy": "the shrimp gumbo cook-off starting at 10 a.m."
+    },
+    {
+      "sourceUrl": "https://galvestonislandshrimpfestival.com/",
+      "sourceQuote": "This ticket will allow guests to sample gumbo from cook-off teams.",
+      "newCopy": "A Gumbo Stroll ticket covers tasting from participating cook teams"
+    },
+    {
+      "sourceUrl": "https://galvestonislandshrimpfestival.com/faqs/",
+      "sourceQuote": "Friday Kick-Off Party | September 24, 2027",
+      "newCopy": "The organizer’s current FAQ also identifies September 24–25, 2027"
+    },
+    {
+      "sourceUrl": "https://galvestonislandshrimpfestival.com/tickets/",
+      "sourceQuote": "Day-of tickets can be purchased at the event at 12:00 pm on Sept. 25th, 2027 while supplies last.",
+      "newCopy": "Day-of tasting tickets are planned for noon while supplies last, not guaranteed."
+    },
+    {
+      "sourceUrl": "https://galvestonislandshrimpfestival.com/faqs/",
+      "sourceQuote": "Shrimp Scamper 5k Fun Run – Beerfoot Brewery, 2816 Avenue R 1/2, Galveston, TX 77550:",
+      "newCopy": "near Beerfoot Craft & Draft (2816 Avenue R 1/2)"
+    },
+    {
+      "sourceUrl": "https://galvestonislandshrimpfestival.com/5k-fun-run/",
+      "sourceQuote": "Famous Gumbo Stroll Ticket Not Included! REGISTRATION Coming 2027",
+      "newCopy": "Solo 5K registration excludes the Stroll"
+    },
+    {
+      "sourceUrl": "https://galvestonislandshrimpfestival.com/gumbo-stroll/",
+      "sourceQuote": "Tickets Coming 2027 Day-of tickets can be purchased at the event at 12:00 pm while supplies last.",
+      "newCopy": "Day-of tasting tickets are planned for noon while supplies last, not guaranteed."
+    }
+  ],
+  "originalBotFacts": [
+    {
+      "sourceUrl": "https://galvestonislandshrimpfestival.com/",
+      "sourceQuote": "the cook-off will be held in the Historic Strand District beginning at 10 a.m. on Saturday, September 25, 2027.",
+      "newCopy": "the shrimp gumbo cook-off starting at 10 a.m."
+    },
+    {
+      "sourceUrl": "https://galvestonislandshrimpfestival.com/",
+      "sourceQuote": "This ticket will allow guests to sample gumbo from cook-off teams.",
+      "newCopy": "A Gumbo Stroll ticket lets you sample gumbo from competing teams."
+    }
+  ],
+  "reviewMode": "manual-protected-direct-source-recheck",
+  "reviewNote": "The earlier automated copy is retained in originalBotFacts and Git history. Independently rechecked organizer pages support the corrected record; the current FAQ supersedes the older 2026 wording. Do not infer ticket availability, new prices, image rights or indexability. Source date records the original full Dec26 checked edition; Dec27 bytes independently match.",
+  "sourceProof": [
+    {
+      "url": "https://galvestonislandshrimpfestival.com/",
+      "bytes": 186941,
+      "sha256": "7c3d955a80256c247e819fbb3642144b794cba1945b202ea174de4fa01972c5f",
+      "summary": "Sept25 2027 10am cook-off and Gumbo Stroll samples participating teams"
+    },
+    {
+      "url": "https://galvestonislandshrimpfestival.com/schedule/",
+      "bytes": 185747,
+      "sha256": "0a0c1830838e08f5ae95f4c1194bbc0badb8c97a845745e7fb97a879faf30ffa",
+      "summary": "Sept24/25 2027 schedule, 9am 5K, 10am vendors, 11:30 ticket pickup, noon Stroll, awards5:30pm"
+    },
+    {
+      "url": "https://galvestonislandshrimpfestival.com/tickets/",
+      "bytes": 210989,
+      "sha256": "6eae5dc54e1034c784c44ebb40fafb2ebb3b6c374e28333f9d510d79b4ba64f8",
+      "summary": "All three public ticket products coming2027, 5K registrations coming2027, day-of noon while supplies last, shrimp dinner plate separate"
+    },
+    {
+      "url": "https://galvestonislandshrimpfestival.com/faqs/",
+      "bytes": 211312,
+      "sha256": "fb651af07ef36afa421f91c0b764723790d09918788d4e793163b7ac700bac6d",
+      "summary": "Current FAQ Sept24–25 2027, public festival attendance separate from tasting ticket, 2302 Strand, parking, 5K address2816 Avenue R1/2"
+    },
+    {
+      "url": "https://galvestonislandshrimpfestival.com/5k-fun-run/",
+      "bytes": 253078,
+      "sha256": "7d4a8188ee74e6a5179c49160636dbb4bdbc9e54903c4599204c97d71bf08576",
+      "summary": "Sept25 2027 9am, solo excludes and combo includes Stroll, separate check-in"
+    },
+    {
+      "url": "https://galvestonislandshrimpfestival.com/gumbo-stroll/",
+      "bytes": 232460,
+      "sha256": "0a90b25bde91c6dea517b34152dae6431664a1a8e77f4cf300d80f33639916f2",
+      "summary": "Sept25 2027 noon–4pm, coming2027, day-of noon conditional"
+    }
+  ]
+}
