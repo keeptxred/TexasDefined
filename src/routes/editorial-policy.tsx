@@ -7,6 +7,7 @@ import { absoluteUrl, buildMeta, canonicalLink, jsonLd } from "@/lib/seo";
 const canonicalPath = "/editorial-policy";
 const reviewedAt = "2026-11-03";
 const description = "Read the Texas Defined editorial policy covering bylines, sourcing, verification, updates, independence, automated tools, visual media, and the distinction between editorial guidance and official authority.";
+const searchDescription = "Texas Defined's editorial policy explains bylines, sourcing, verification, corrections, independence, automated tools and the limits of editorial guidance.";
 
 export const Route = createFileRoute(canonicalPath)({
   head: () => {
@@ -15,7 +16,7 @@ export const Route = createFileRoute(canonicalPath)({
       meta: buildMeta(texasDefinedBrand, {
         canonicalPath,
         title: "Editorial Policy",
-        description,
+        description: searchDescription,
       }),
       links: [canonicalLink(texasDefinedBrand, canonicalPath)],
       scripts: [jsonLd({

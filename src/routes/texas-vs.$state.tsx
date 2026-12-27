@@ -34,8 +34,8 @@ export const Route = createFileRoute("/texas-vs/$state")({
       ? `Moving from ${loaderData.name} to Texas: Cost, Taxes, Jobs & Life`
       : `Texas vs ${loaderData.name}: Cost, Taxes, Jobs, Climate & Living`;
     const description = priorityMoveIntent
-      ? `Planning a move from ${loaderData.name} to Texas? Compare housing, taxes, jobs, climate, transportation and everyday costs with state-specific official-source context and Texas planning tools.`
-      : `Compare Texas with ${loaderData.name} across taxes, housing, jobs, cost of living, climate, transportation and everyday life, with state-specific context and links to current official data.`;
+      ? `Moving from ${loaderData.name} to Texas? Compare housing, taxes, jobs, climate, transportation and everyday costs using official sources and planning tools.`
+      : `Compare Texas and ${loaderData.name} on taxes, housing, jobs, living costs, climate, transportation and everyday life using official state-specific data.`;
     const pageUrl = absoluteUrl(texasDefinedBrand, canonicalPath);
     const faq = [
       { q: `Is Texas cheaper than ${loaderData.name}?`, a: `There is no reliable statewide yes-or-no answer for every household. Compare the actual Texas city or county with the actual ${loaderData.name} community, including housing, insurance, utilities, transportation and taxes.` },
@@ -87,7 +87,7 @@ function TexasVsStatePage() {
     { q: "Does Texas have an individual state income tax?", a: "Texas does not impose an individual state income tax, but that fact alone does not determine total household cost. Sales taxes, property taxes, insurance, housing and local costs still matter." },
   ];
 
-  return <main>
+  return <div>
     <TexasComparedHero state={name} reviewedAt={evidence?.reviewedAt} />
 
     {snapshot && <section className="border-b border-border bg-surface py-12 md:py-16">
@@ -193,5 +193,5 @@ function TexasVsStatePage() {
     <section className="border-t border-border bg-muted/30 py-10">
       <Container><div className="flex flex-wrap gap-x-7 gap-y-3 text-sm"><Link to="/texas-vs-every-state" className="font-semibold text-primary">All 49 state comparisons</Link><Link to="/moving-to-texas" className="font-semibold text-primary">Moving to Texas</Link><Link to="/browse/cities" className="font-semibold text-primary">Texas city guides</Link><Link to="/browse/counties" className="font-semibold text-primary">Texas county guides</Link></div></Container>
     </section>
-  </main>;
+  </div>;
 }

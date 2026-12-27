@@ -5,7 +5,7 @@ import { buildMeta, canonicalLink } from "@/lib/seo";
 
 const canonicalPath = "/texas-old-west";
 const title = "Texas Old West: Ranches, Forts, Rodeo & Cowboy Heritage";
-const description = "Explore Texas ranching, cattle trails, frontier forts, Buffalo Soldiers, Native history, rodeo, longhorns, dance halls and western heritage without reducing the story to cowboy mythology.";
+const description = "Explore Texas ranching, cattle trails, frontier forts, Buffalo Soldiers, Native history, longhorns, rodeo and dance halls beyond the cowboy myth.";
 const collectionItems = [
   ["Texas frontier forts road trip", "/article/texas-frontier-forts-road-trip"],
   ["Buffalo Soldiers in Texas", "/article/buffalo-soldiers-texas-frontier-guide"],

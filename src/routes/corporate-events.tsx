@@ -9,7 +9,7 @@ export const Route = createFileRoute('/corporate-events')({
     meta: buildMeta(texasDefinedBrand, {
       canonicalPath,
       title: 'Texas Corporate Events & Team Building Finder',
-      description: 'Find source-backed Texas corporate event venues in Houston, DFW, Austin, San Antonio, Bryan–College Station, Tyler, Beaumont and more. Compare by group size and budget.',
+      description: 'Find source-backed Texas corporate event venues in Houston, DFW, Austin, San Antonio, Bryan–College Station and more. Compare group size and budget.',
     }),
     links: [canonicalLink(texasDefinedBrand, canonicalPath)],
   }),
