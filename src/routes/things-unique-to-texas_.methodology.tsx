@@ -53,7 +53,7 @@ export const Route = createFileRoute("/things-unique-to-texas/methodology")({
 
 function ThingsThatDefineTexasMethodology() {
   return (
-    <main>
+    <div>
       <Container className="py-12 sm:py-16">
         <nav aria-label="Breadcrumb" className="text-sm text-muted-foreground">
           <Link to="/">Home</Link><span className="mx-2">/</span>
@@ -137,7 +137,7 @@ function ThingsThatDefineTexasMethodology() {
           </aside>
         </div>
       </Container>
-    </main>
+    </div>
   );
 }
 
