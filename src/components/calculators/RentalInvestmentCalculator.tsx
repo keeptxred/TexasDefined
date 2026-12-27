@@ -1,4 +1,5 @@
 import { useEffect,useState } from 'react';
+import { RentalHoldProjection } from './RentalHoldProjection';
 import { calculateRental,calculateBrrrr,rentalDefaults,brrrrDefaults,parseRentalFields } from '@/lib/financial/rental-investment';
 const commonFields = {
  monthlyRent:['Expected monthly rent ($)','Enter a comparable lease or your own scenario.'],vacancy:['Vacancy / collection loss (%)','Percent of potential annual rent not collected.'],
@@ -52,5 +53,7 @@ export function RentalInvestmentCalculator({mode}:{mode:'rental'|'brrrr'}){
  <dl className="mt-4 grid gap-3 sm:grid-cols-2">{metrics.map(([label,value])=><div className="min-w-0 border border-border p-3" key={label}><dt className="text-sm font-medium">{label}</dt><dd className="mt-1 break-words text-xl font-semibold">{value}</dd>{saved&&<dd className="text-sm text-muted-foreground">Saved: {saved.find(x=>x[0]===label)?.[1]??'Not applicable'}</dd>}</div>)}</dl>
  {stress&&<section className="mt-8 border-t border-border pt-5"><h3 className="text-lg font-semibold">Downside sensitivity (illustration, not a forecast)</h3><p>Reduce expected rent 10%, increase vacancy five percentage points (up to 100%) and interest one percentage point (up to 100%). {isBrrrr?'The estimated after-repair value also falls 10%, so refinance proceeds are smaller.':''}</p><p>Monthly cash flow: <strong>{fmt(stress.monthlyCashFlow)}</strong>; operating DSCR: <strong>{fmt(stress.operatingDscr,'ratio')}</strong>.</p>{brrrr?.stress&&<p>Net refinance proceeds: <strong>{fmt(brrrr.stress.netProceeds)}</strong>; cash remaining in project: <strong>{fmt(brrrr.stress.remainingCash)}</strong>.</p>}</section>}
  </>}
- </section></section>;
+ </section>
+ {!isBrrrr&&<RentalHoldProjection key={String(mode)} input={parseRentalFields(rentalDefaults,raw)} hydrated={hydrated}/>}
+ </section>;
 }
