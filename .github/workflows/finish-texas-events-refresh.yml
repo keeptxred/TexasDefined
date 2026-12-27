@@ -62,6 +62,15 @@ jobs:
             exit 1
           fi
 
+          # The manual input must authenticate a successful original source run,
+          # just like workflow_run. A canceled source cannot be called successful
+          # merely because separately dispatched validation completed later.
+          source_run="$(gh api "repos/$REPOSITORY/actions/runs/$sync_run_id")"
+          if ! jq -e --arg repo "$REPOSITORY" --arg id "$sync_run_id" '.id == ($id|tonumber) and .repository.full_name == $repo and .head_repository.full_name == $repo and .name == "Sync Texas Events" and .path == ".github/workflows/sync-texas-events.yml" and .status == "completed" and .conclusion == "success" and .head_branch == "main" and (.event == "schedule" or .event == "push" or .event == "workflow_dispatch")' <<<"$source_run" >/dev/null; then
+            echo "::error title=Unverified sync source::Only a successful Sync Texas Events run on main can be finished."
+            exit 1
+          fi
+
           branch="automation/texas-events-sync-${sync_run_id}"
           pr_json="$(gh pr list \
             --repo "$REPOSITORY" \
