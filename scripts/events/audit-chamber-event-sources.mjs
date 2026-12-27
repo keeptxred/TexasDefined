@@ -274,21 +274,68 @@ export function extractContactPageLinks(html, pageUrl) {
   return candidates;
 }
 
-async function fetchPublicCalendar(source, fetchImpl, { discoverOnly = false } = {}) {
+const REDIRECT_STATUSES = new Set([301, 302, 303, 307, 308]);
+const MAX_SOURCE_REDIRECTS = 3;
+
+// Fetch only within the registry-approved source origin. Never send a request
+// to a redirect target before validating its origin and applicable robots path.
+async function fetchWithinSourceOrigin(initial, fetchImpl, options, {stage, robots = null}) {
+  const origin = initial.origin;
+  const seen = new Set();
+  let current = new URL(initial.href);
+  current.hash = "";
+  for (let hops = 0; hops <= MAX_SOURCE_REDIRECTS; hops++) {
+    if (seen.has(current.href)) return { review: {state:"redirect-review", http:null, leads:[], redirectStage:stage, redirectReason:"cycle"} };
+    if (robots !== null && !allowedByRobots(robots, current.pathname + current.search))
+      return { review: {state:"robots-disallowed", http:null, leads:[], redirectStage:stage} };
+    seen.add(current.href);
+    const response = await fetchImpl(current.href, {...options, redirect:"manual"});
+    // The native manual redirect is never followed. A noncompliant fetch
+    // adapter must not allow a different final origin/path to become evidence.
+    if (response.url) {
+      let observed;
+      try { observed = checkedPublicUrl(response.url); observed.hash = ""; }
+      catch { return {review:{state:"redirect-review",http:response.status,leads:[],redirectStage:stage,redirectReason:"invalid-response-url"}}; }
+      if (observed.origin !== origin) return {review:{state:"cross-origin-redirect-review",http:response.status,leads:[],redirectStage:stage}};
+      if (observed.href !== current.href) return {review:{state:"redirect-review",http:response.status,leads:[],redirectStage:stage,redirectReason:"unexpected-response-url"}};
+    }
+    if (!REDIRECT_STATUSES.has(response.status)) return {response, final:current};
+    if (hops === MAX_SOURCE_REDIRECTS) return {review:{state:"redirect-review",http:response.status,leads:[],redirectStage:stage,redirectReason:"hop-limit"}};
+    const location = response.headers?.get?.("location");
+    let target;
+    try {
+      if (typeof location !== "string" || !location.trim()) throw new Error("missing");
+      target = checkedPublicUrl(new URL(location, current.href).href);
+      target.hash = "";
+    } catch {
+      // The untrusted Location can contain private query data or credentials.
+      // Do not put it in a public artifact/tracker.
+      return {review:{state:"redirect-review",http:response.status,leads:[],redirectStage:stage,redirectReason:"invalid-location"}};
+    }
+    if (target.origin !== origin) return {review:{state:"cross-origin-redirect-review",http:response.status,leads:[],redirectStage:stage}};
+    current = target;
+  }
+  return {review:{state:"redirect-review",http:null,leads:[],redirectStage:stage,redirectReason:"hop-limit"}};
+}
+
+export async function fetchPublicCalendar(source, fetchImpl, { discoverOnly = false } = {}) {
   const url = checkedPublicUrl(discoverOnly ? source.homeUrl : source.calendarUrl);
   const options = { headers: { "User-Agent": BOT, Accept: "text/html,application/ld+json,text/calendar,application/rss+xml" },
-    redirect: "follow", signal: AbortSignal.timeout(12000) };
+    redirect: "manual", signal: AbortSignal.timeout(12000) };
   try {
-    const robotResponse = await fetchImpl(url.origin + "/robots.txt", options);
+    const robotFetch = await fetchWithinSourceOrigin(new URL(url.origin + "/robots.txt"), fetchImpl, options, {stage:"robots"});
+    if (robotFetch.review) return robotFetch.review;
+    const robotResponse = robotFetch.response;
+    let robots = "";
     if (robotResponse.status !== 404) {
       if (!robotResponse.ok) return { state: "robots-unavailable", http: robotResponse.status, leads: [] };
-      const robots = (await robotResponse.text()).slice(0, 300000);
-      if (!allowedByRobots(robots, url.pathname + url.search))
-        return { state: "robots-disallowed", http: null, leads: [] };
+      robots = (await robotResponse.text()).slice(0, 300000);
     }
-    const response = await fetchImpl(url.href, options);
-    const final = checkedPublicUrl(response.url || url.href);
-    if (final.origin !== url.origin) return { state: "cross-origin-redirect-review", http: response.status, leads: [] };
+    // Preserve the existing no-Location 404 robots behavior and publisher-specific
+    // rule parser; recheck the same policy for every permitted redirect target.
+    const calendarFetch = await fetchWithinSourceOrigin(url, fetchImpl, options, {stage:"calendar", robots});
+    if (calendarFetch.review) return calendarFetch.review;
+    const {response, final} = calendarFetch;
     if (!response.ok) return { state: "http-error", http: response.status, leads: [] };
     const contentType = response.headers.get("content-type") || "";
     if (!/html|calendar|rss|xml/i.test(contentType))
