@@ -1,8 +1,8 @@
 {
   "issue": 7233,
   "page": "/event/gaylord-texan-ice",
-  "updatedAt": "2026-12-27T01:58:53.990Z",
-  "facts": [
+  "reviewMode": "manual-protected-source-review",
+  "originalBotFacts": [
     {
       "sourceUrl": "https://tickets.gaylordtexan.com/eventperformances.asp?evt=243",
       "sourceQuote": "Saturday, December 26, 2026 to Sunday, January 3, 2027 Christmas Village",
@@ -18,5 +18,46 @@
       "sourceQuote": "Guests must arrive to attraction entrance at their scheduled time. No early or late admission will be permitted.",
       "newCopy": "Arrive at the entrance at your scheduled time. Early and late entry are prohibited."
     }
-  ]
+  ],
+  "facts": [
+    {
+      "sourceUrl": "https://www.marriott.com/en-us/hotels/dalgt-gaylord-texan-resort-and-convention-center/overview/",
+      "sourceQuote": "November 13, 2026 – January 3, 2027",
+      "newCopy": "The resort publishes the full November 13, 2026–January 3, 2027 season."
+    },
+    {
+      "sourceUrl": "https://tickets.gaylordtexan.com/eventperformances.asp?evt=243",
+      "sourceQuote": "Pricing: Select your desired date and time to see pricing.",
+      "newCopy": "select a date and entry time to check current availability and pricing."
+    },
+    {
+      "sourceUrl": "https://tickets.gaylordtexan.com/eventperformances.asp?evt=243",
+      "sourceQuote": "Guests must arrive to attraction entrance at their scheduled time. No early or late admission will be permitted.",
+      "newCopy": "Arrive at your scheduled time because early or late entry is not permitted."
+    },
+    {
+      "sourceUrl": "https://www.marriott.com/en-us/hotels/dalgt-gaylord-texan-resort-and-convention-center/overview/",
+      "sourceQuote": "Cyber Sale Extended to Dec. 2",
+      "newCopy": "The earlier holiday Cyber Sale has ended"
+    }
+  ],
+  "sourceProof": [
+    {
+      "url": "https://tickets.gaylordtexan.com/eventperformances.asp?evt=243",
+      "bytes": 343671,
+      "sha256": "ddb285f5d916e03d9ee7f01c9291825dccf5c8cdbdfda5dba2d61916835b5771"
+    },
+    {
+      "url": "https://www.marriott.com/en-us/hotels/dalgt-gaylord-texan-resort-and-convention-center/overview/",
+      "bytes": 539894,
+      "sha256": "9e99b5f1f36ba9cb3362a94185330986a5888403e45cc46ca3caefa80ee12583"
+    }
+  ],
+  "note": "Independent direct physical receipt 2026-12-27. Ticket calendar starting date is rolling, never season or availability certification; future raw bytes may differ, native semantic validation must confirm exact event identity, season and terms, record raw digest and current rolling start. Record source date applies to full operator/resort verified material facts; native independent verification is mandatory before release.",
+  "updatedAt": "2026-12-27T02:34:23.399Z",
+  "previousBotReceipt": {
+    "updatedAt": "2026-12-27T01:58:53.990Z",
+    "sourceCommit": "4d6034fe2468e62d177142a78c5215e5138e6a27",
+    "sourceBlob": "fe564682b9d9ba7e11e910c779e8e896b69d6bb5"
+  }
 }
