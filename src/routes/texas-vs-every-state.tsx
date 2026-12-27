@@ -6,7 +6,7 @@ import { absoluteUrl, buildMeta, canonicalLink, jsonLd } from "@/lib/seo";
 
 const canonicalPath = "/texas-vs-every-state";
 const title = "Texas vs Every Other State: 49 State-by-State Comparisons";
-const description = "Compare Texas with every other U.S. state across cost of living, housing, taxes, jobs, climate, geography and everyday life, with a consistent comparison framework.";
+const description = "Compare Texas with all 49 other U.S. states across living costs, housing, taxes, jobs, climate, geography and everyday life in one consistent guide.";
 const pageUrl = absoluteUrl(texasDefinedBrand, canonicalPath);
 
 const faq = [

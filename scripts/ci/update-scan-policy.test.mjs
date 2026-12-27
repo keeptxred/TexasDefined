@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { baselineFromLedger, buildChangePlan, REPRESENTATIVE_PATHS, PAGE_BUDGET, TEXAS_CULTURE_AUTHORITY_PAGES } from './production-change-scope.mjs';
+import { readerSeoDescriptionValid, READER_SEO_DESCRIPTIONS } from './reader-seo-release-scope.mjs';
 import { verifyChangedPages, assertKatyFootballContents, assertLoneStarFootballContents, assertPortArthurFestivalGateFacts, assertCompleted2026EventFacts, galvestonFactsDate, galvestonEditorialDate } from './verify-changed-production-pages.mjs';
 import { createProductionPageFetch } from './reuse-production-page.mjs';
 const policy = JSON.parse(readFileSync('scripts/ci/update-scan-policy.json', 'utf8'));
@@ -414,6 +415,7 @@ test('planner corrections retest previously missed editorial SSR links, not enti
     '/destination/moody-gardens', '/destination/davis-hill-state-park',
     '/texas-data', '/texas-data/texas-homeowners-premium-history',
     '/texas-data/texas-metro-payrolls-august-2026', '/texas-data/texas-metro-payrolls-june-2026',
+    '/sports/friday-night-lights',
     '/article/texas-cultural-regions-explained', '/article/texas-regions-explained',
     '/destination/martin-creek-lake-state-park', '/destination/martin-creek-lake-state-park-rv-area', '/explore/road-trips',
     '/fishing/species/black-crappie', '/fishing/species/bluegill',
@@ -426,6 +428,67 @@ test('planner corrections retest previously missed editorial SSR links, not enti
   assert.deepEqual(plan.regionGuidePages, ['/article/texas-regions-explained']);
   assert.equal(plan.expectedHrefsByPage['/article/texas-regions-explained'][0], '/article/texas-gulf-coast-erosion-shoreline-retreat-guide');
   assert.equal(plan.expectedHrefsByPage['/article/texas-cultural-regions-explained'][0], '/article/texas-oil-boom-wichita-falls-west-texas-rigs');
+});
+
+test('scoped reader SEO keeps exact changed pages outside the existing generic smoke budget', () => {
+  const baseline='a'.repeat(40),head='b'.repeat(40);
+  const all=buildChangePlan({baseline,head,changedFiles:['scripts/ci/reader-seo-release-scope.mjs']});
+  assert.equal(all.readerSeoPages.length,15);
+  for(const [path,description] of Object.entries(READER_SEO_DESCRIPTIONS)){if(description!==null){assert.ok(readerSeoDescriptionValid(path,description));assert.ok(!readerSeoDescriptionValid(path,description+' wrong'));}}
+  assert.ok(readerSeoDescriptionValid('/explore/near/dallas/things-to-do','Choose Dallas museums, skyline views and family attractions. Compare 30 researched places, free or paid outings, parks and nearby day trips.'));
+  assert.ok(!readerSeoDescriptionValid('/explore/near/dallas/things-to-do','Choose Dallas museums, skyline views and family attractions. Compare 30 researched places, free or paid outings, parks and nearby.'));
+  assert.ok(!readerSeoDescriptionValid('/texas-vs/california',undefined));
+  assert.equal(new Set(all.readerSeoPages).size,15);
+  assert.ok(!all.readerSeoPages.includes('/texas-vs/california')&&!all.readerSeoPages.includes('/texas-vs/florida'));
+  const dallas=buildChangePlan({baseline,head,changedFiles:['src/data/metro-proximity-page-data.server.ts'],sources:{'src/data/metro-proximity-page-data.server.ts':{before:'',after:''}}});
+  assert.deepEqual(dallas.readerSeoPages,['/explore/near/dallas/things-to-do']);
+  const states=buildChangePlan({baseline,head,changedFiles:['src/routes/texas-vs.$state.tsx'],sources:{'src/routes/texas-vs.$state.tsx':{before:'',after:''}}});
+  assert.deepEqual(states.readerSeoPages,['/texas-vs/oklahoma','/texas-vs/massachusetts','/texas-vs/new-york']);
+  assert.equal(states.redirectChecks.filter(x=>x.path.startsWith('/texas-vs/')).length,2);
+  const unrelated=buildChangePlan({baseline,head,changedFiles:['src/routes/sports.friday-night-lights.lazy.tsx'],sources:{'src/routes/sports.friday-night-lights.lazy.tsx':{before:'',after:''}}});
+  assert.deepEqual(unrelated.readerSeoPages,[]);
+  assert.ok(all.selectedPaths.length+all.redirectChecks.length<=PAGE_BUDGET);
+});
+
+test('Friday Night Lights exact lazy owner and factual registry change retain required production scope', () => {
+  const route = '/sports/friday-night-lights';
+  const registry = 'ops/editorial/five-authority-refresh-groups.json';
+  const group = { id: 'football-postseason', path: route, maxReviewAgeDays: 7, lastFactReviewAt: '2026-12-19' };
+  const other = { id: 'sports-current', path: '/sports', lastFactReviewAt: '2026-12-20' };
+  const doc = (football, sports = other) => JSON.stringify({groups: [football, sports]});
+  const files = ['src/routes/sports.friday-night-lights.lazy.tsx', registry, 'scripts/data/validate-sports-editorial-authority.mjs'];
+  const actual = buildChangePlan({baseline, head, changedFiles: files, enforceCriticalCanaries: true,
+    sources: {[registry]: {before: doc(group), after: doc({...group, lastFactReviewAt: '2026-12-27'})}}});
+  assert.deepEqual(actual.fridayNightLightsPages, [route]);
+  assert.deepEqual(actual.selectedPaths, ['/texas-data', '/texas-data/texas-homeowners-premium-history',
+    '/texas-data/texas-metro-payrolls-august-2026', '/texas-data/texas-metro-payrolls-june-2026', route]);
+  for (const path of ['src/routes/sports.friday-night-lights.tsx', 'src/routes/sports.friday-night-lights.lazy.tsx',
+    'src/data/friday-night-lights-structured-data.functions.ts', 'src/data/friday-night-lights-structured-data.server.ts',
+    'scripts/data/validate-sports-editorial-authority.mjs', 'scripts/ci/verify-five-authority-responsive.mjs']) {
+    const plan = buildChangePlan({baseline, head, changedFiles: [path]});
+    assert.deepEqual(plan.fridayNightLightsPages, [route], path);
+    assert.ok(plan.selectedPaths.includes(route));
+  }
+  const registryOnly = buildChangePlan({baseline, head, changedFiles:[registry],
+    sources:{[registry]:{before:doc(group),after:doc({...group,lastFactReviewAt:'2026-12-27'})}}});
+  assert.deepEqual(registryOnly.fridayNightLightsPages,[route]);
+  const unrelated = buildChangePlan({baseline, head, changedFiles:[registry],
+    sources:{[registry]:{before:doc(group),after:doc(group,{...other,lastFactReviewAt:'2026-12-27'})}}});
+  assert.deepEqual(unrelated.fridayNightLightsPages,[]);
+  assert.deepEqual(unrelated.selectedPaths,[]);
+  const missing = buildChangePlan({baseline,head,changedFiles:[registry]});
+  assert.deepEqual(missing.fridayNightLightsPages,[route]);
+  for (const path of ['src/routes/sports.lazy.tsx','scripts/ci/verify-msr-houston-browser.mjs',
+    'src/routes/texas-high-school-football-teams_.$slug.lazy.tsx']) {
+    assert.deepEqual(buildChangePlan({baseline,head,changedFiles:[path]}).fridayNightLightsPages,[], path);
+  }
+  assert.throws(()=>buildChangePlan({baseline,head,changedFiles:[registry],
+    sources:{[registry]:{before:doc(group),after:doc({...group,maxReviewAgeDays:14})}}}), /Invalid Friday Night Lights registry owner/);
+  const previous = buildChangePlan({baseline,head,changedFiles:['src/data/texas-data-center.server.ts']});
+  const mixed = buildChangePlan({baseline,head,changedFiles:['src/data/texas-data-center.server.ts',files[0]]});
+  assert.ok(previous.selectedPaths.every(path=>mixed.selectedPaths.includes(path)), 'retain existing data canaries');
+  assert.equal(mixed.selectedPaths.length,previous.selectedPaths.length+1);
+  assert.ok(mixed.selectedPaths.length+mixed.redirectChecks.length<=PAGE_BUDGET);
 });
 
 test('Martin Creek RV edits select exact canonical page for live smoke and cache purge', () => {
