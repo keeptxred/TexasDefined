@@ -1,13 +1,44 @@
 name: Batch 006 targeted school Chrome acceptance
 on:
   workflow_dispatch:
+    inputs:
+      scope:
+        description: Exact B006 acceptance scope
+        type: choice
+        required: true
+        default: historical25
+        options: [historical25, four-reader]
+      source_sha:
+        description: Four-reader signed current main SHA (required for four-reader only)
+        type: string
+        required: false
+      worker:
+        description: Four-reader signed current Worker version
+        type: string
+        required: false
+      ledger_id:
+        description: Four-reader verified deployment ledger ID
+        type: string
+        required: false
+      deploy_run:
+        description: Four-reader successful ordinary deployment run ID
+        type: string
+        required: false
+      deploy_attempt:
+        description: Four-reader ordinary deployment attempt
+        type: string
+        required: false
   pull_request:
     branches: [main]
     paths:
       - 'scripts/ci/verify-football-b006-targeted-production.mjs'
+      - 'scripts/ci/verify-football-b006-four-reader.mjs'
+      - 'scripts/ci/select-football-b006-reader-scope.mjs'
       - '.github/workflows/verify-football-b006-targeted-production.yml'
 permissions:
   contents: read
+  actions: read
+  deployments: read
 concurrency:
   group: football-b006-targeted-school-acceptance
   cancel-in-progress: false
@@ -25,23 +56,83 @@ jobs:
     timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
       - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Select exact B006 scope without querying production
+        id: scope
+        env:
+          B006_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          B006_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          B006_SCOPE: ${{ inputs.scope }}
+          B006_SOURCE_SHA: ${{ inputs.source_sha }}
+          B006_WORKER: ${{ inputs.worker }}
+          B006_LEDGER_ID: ${{ inputs.ledger_id }}
+          B006_DEPLOY_RUN: ${{ inputs.deploy_run }}
+          B006_DEPLOY_ATTEMPT: ${{ inputs.deploy_attempt }}
+        run: node scripts/ci/select-football-b006-reader-scope.mjs --select
+      - uses: actions/setup-node@v4
+        if: steps.scope.outputs.mode == 'historical25'
         with:
           node-version: '22'
       - name: Verify bounded script syntax
         run: node --check scripts/ci/verify-football-b006-targeted-production.mjs
+      - name: Exact corrective scope native controls (no browser or production)
+        if: steps.scope.outputs.mode == 'four-native' || steps.scope.outputs.mode == 'four-reader'
+        run: |
+          node --check scripts/ci/verify-football-b006-four-reader.mjs
+          node --check scripts/ci/select-football-b006-reader-scope.mjs
+          node scripts/ci/select-football-b006-reader-scope.mjs --self-test
+          node scripts/ci/verify-football-b006-targeted-production.mjs --four-reader-self-test
       - name: Install isolated Chrome driver
+        if: steps.scope.outputs.mode == 'historical25'
         run: |
           CHROME_BIN="$(command -v google-chrome || command -v chromium || command -v chromium-browser)"
           test -n "$CHROME_BIN"
           echo "CHROME_BIN=$CHROME_BIN" >> "$GITHUB_ENV"
           npm install --prefix /tmp/td-b006-chrome --no-save --no-package-lock --ignore-scripts playwright-core@1.56.1
       - name: Run 25-school targeted production Chrome at three widths
+        if: steps.scope.outputs.mode == 'historical25'
         run: node scripts/ci/verify-football-b006-targeted-production.mjs
-      - if: always()
+      - if: always() && steps.scope.outputs.mode == 'historical25'
         uses: actions/upload-artifact@v4
         with:
           name: football-b006-targeted-chrome-evidence
           path: artifacts/b006-targeted-browser/
           if-no-files-found: warn
+          retention-days: 21
+      - name: Refuse duplicate or replayed four-school dispatch
+        if: steps.scope.outputs.mode == 'four-reader'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          B006_SCOPE: ${{ inputs.scope }}
+          B006_SOURCE_SHA: ${{ inputs.source_sha }}
+        run: node scripts/ci/select-football-b006-reader-scope.mjs --one-shot
+      - name: Install isolated signed four-school Chrome and axe
+        if: steps.scope.outputs.mode == 'four-reader'
+        run: |
+          CHROME_BIN="$(command -v google-chrome || command -v chromium || command -v chromium-browser)"
+          test -n "$CHROME_BIN"
+          echo "CHROME_BIN=$CHROME_BIN" >> "$GITHUB_ENV"
+          npm install --prefix /tmp/td-b006-chrome --no-save --no-package-lock --ignore-scripts playwright-core@1.56.1 axe-core@4.10.3
+      - name: Verify exact signed four-school scope on both origins
+        if: steps.scope.outputs.mode == 'four-reader'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          B006_SOURCE_SHA: ${{ inputs.source_sha }}
+          B006_WORKER: ${{ inputs.worker }}
+          B006_LEDGER_ID: ${{ inputs.ledger_id }}
+          B006_DEPLOY_RUN: ${{ inputs.deploy_run }}
+          B006_DEPLOY_ATTEMPT: ${{ inputs.deploy_attempt }}
+        run: node scripts/ci/verify-football-b006-targeted-production.mjs --four-reader
+      - if: always() && steps.scope.outputs.mode == 'four-reader'
+        uses: actions/upload-artifact@v4
+        with:
+          name: football-b006-four-reader-signed-evidence
+          path: artifacts/b006-four-reader/
+          if-no-files-found: error
           retention-days: 21

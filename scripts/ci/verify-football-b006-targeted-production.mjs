@@ -3,6 +3,14 @@
 import assert from 'node:assert/strict';
 import {readFile,mkdir,writeFile} from 'node:fs/promises';
 import {createRequire} from 'node:module';
+// Explicit corrective mode; the historical 25-school implementation below stays unchanged.
+if(process.argv[2]?.startsWith('--four-reader')){
+  assert.equal(process.argv.length,3,'Exactly one four-school mode');
+  assert.ok(['--four-reader','--four-reader-self-test'].includes(process.argv[2]),'Unknown four-school mode');
+  const {runFour}=await import('./verify-football-b006-four-reader.mjs');
+  await runFour({selfTestOnly:process.argv[2]==='--four-reader-self-test'});
+  process.exit(0);
+}
 const require=createRequire(import.meta.url);
 const {chromium}=require('/tmp/td-b006-chrome/node_modules/playwright-core');
 const root='https://texasdefined.com',out='artifacts/b006-targeted-browser';
