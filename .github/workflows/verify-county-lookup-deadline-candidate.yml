@@ -1,0 +1,53 @@
+name: County lookup exact compiled deadline candidate
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+    paths:
+      - 'src/components/property/CountyTaxRateSection.tsx'
+      - 'src/components/sports/HighSchoolFootballLookup.tsx'
+      - 'src/lib/county-lookup-deadline.ts'
+      - 'scripts/ci/county-lookup-deadline.test.mjs'
+      - 'scripts/ci/verify-county-lookup-deadline-candidate.mjs'
+      - '.github/workflows/verify-county-lookup-deadline-candidate.yml'
+permissions:
+  contents: read
+jobs:
+  candidate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - name: Verify exact timer, late outcomes, disposal and immediate paths
+        run: |
+          node --experimental-strip-types --test scripts/ci/county-lookup-deadline.test.mjs
+          node --check scripts/ci/verify-county-lookup-deadline-candidate.mjs
+      - name: Compile candidate locally with locked dependencies
+        run: |
+          test "$(git rev-parse HEAD)" = "${{ github.event.pull_request.head.sha }}"
+          npm ci --no-audit --no-fund
+          npm run build
+      - name: Prepare isolated actual Chrome
+        run: |
+          CHROME_BIN="$(command -v google-chrome || command -v chromium || command -v chromium-browser)"
+          test -n "$CHROME_BIN"
+          echo "CHROME_BIN=$CHROME_BIN" >> "$GITHUB_ENV"
+          npm install --prefix /tmp/td-county-deadline --no-save --no-package-lock --ignore-scripts playwright-core@1.56.1
+      - name: Verify held and late response, unaffected success and immediate failure
+        env:
+          CANDIDATE_SOURCE_SHA: ${{ github.event.pull_request.head.sha }}
+        run: node scripts/ci/verify-county-lookup-deadline-candidate.mjs
+      - name: Preserve candidate reader timelines and original screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: county-lookup-deadline-candidate-${{ github.run_id }}
+          path: artifacts/county-lookup-deadline-candidate/
+          if-no-files-found: error
+          retention-days: 14

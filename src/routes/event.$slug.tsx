@@ -20,7 +20,7 @@ export const Route = createFileRoute("/event/$slug")({
     return {
       meta: buildMeta(texasDefinedBrand, {
         canonicalPath,
-        title: page.title.replace("Texas Travel Guide", `${page.city} Guide`),
+        title: page.slug === "fulton-oysterfest" ? "Fulton Oysterfest 2027: Dates & Visitor Guide" : page.title.replace("Texas Travel Guide", `${page.city} Guide`),
         description: page.description,
         eventOccurrenceEndDate: page.eventOccurrenceEndDate,
         eventName: page.name,

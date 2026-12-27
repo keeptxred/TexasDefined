@@ -131,6 +131,7 @@ export function CountyGuideSections({ entity, profile, localGovernment, related,
 
   return <>
     {entity.slug === 'van-zandt' ? <VanZandtCountySpotlight /> : null}
+    {entity.slug === 'aransas' ? <section className="border-b border-border py-12" aria-labelledby="aransas-fulton-oysterfest"><p className="eyebrow text-primary">Coastal events</p><h2 id="aransas-fulton-oysterfest" className="mt-2 font-display text-3xl">Plan a visit to Fulton Oysterfest</h2><p className="mt-3 max-w-3xl leading-7">Fulton Oysterfest is a community fundraiser for the Fulton Volunteer Fire Department, held at the festival grounds on North Fulton Beach Road. Our guide explains the confirmed event window, admission, food payment and accessible arrival details; verify current arrangements directly before travel.</p><div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold"><a href="/event/fulton-oysterfest" className="underline decoration-primary/40 underline-offset-4 hover:text-primary">Fulton Oysterfest visitor guide</a><a href="https://fultonoysterfest.org/" target="_blank" rel="noreferrer" className="underline decoration-primary/40 underline-offset-4 hover:text-primary">Official Fulton Oysterfest organizer ↗</a></div></section> : null}
     {/* Expedia and CJ must mount outside the two-column essentials grid.
         Without an explicit slot the affiliate script inserts its surface into
         the narrow section-heading column, creating hundreds of empty pixels. */}

@@ -1,4 +1,5 @@
 import { getB039ListedActivityNote } from '@/data/high-school-football/b039-held-football-status';
+import { createCountyLookupDeadline } from '@/lib/county-lookup-deadline';
 import { type FormEvent, useCallback, useEffect, useMemo, useState } from 'react';
 
 type FootballProgram = {
@@ -97,9 +98,11 @@ export function HighSchoolFootballLookup({
   useEffect(() => {
     if (!countyName) return;
     const controller = new AbortController();
-    let cancelled = false;
-    let timedOut = false;
-    const deadline = setTimeout(() => { timedOut = true; controller.abort(); }, 16000);
+    const deadline = createCountyLookupDeadline(controller, () => {
+      setError('The county football lookup timed out. Use the statewide finder or a school guide while the directory recovers.');
+      setPrograms([]);
+      setLoading(false);
+    }, 16000);
 
     async function loadCounty() {
       setLoading(true);
@@ -109,6 +112,7 @@ export function HighSchoolFootballLookup({
         const response = await fetch(`/api/high-school-football?${params.toString()}`, { signal: controller.signal });
         const payload = await response.json() as LookupResponse;
         if (!response.ok || !payload.ok) throw new Error(payload.error || 'Football programs could not be loaded.');
+        if (!deadline.settle()) return;
         setPrograms(payload.programs ?? []);
         setMatchedTotal(payload.matchedTotal ?? payload.programs?.length ?? 0);
         setDirectoryAvailable(payload.directoryAvailable !== false);
@@ -116,20 +120,17 @@ export function HighSchoolFootballLookup({
         setAllTimeHistoryAvailable(payload.allTimeHistoryAvailable !== false);
         setSelectedKeys([]);
         setShowAllMatches(showAllByDefault);
+        setLoading(false);
       } catch (cause) {
-        if (cancelled) return;
-        setError(timedOut
-          ? 'The county football lookup timed out. Use the statewide finder or a school guide while the directory recovers.'
-          : cause instanceof Error ? cause.message : 'Football programs could not be loaded.');
+        if (!deadline.settle()) return;
+        setError(cause instanceof Error ? cause.message : 'Football programs could not be loaded.');
         setPrograms([]);
-      } finally {
-        clearTimeout(deadline);
-        if (!cancelled) setLoading(false);
+        setLoading(false);
       }
     }
 
     void loadCounty();
-    return () => { cancelled = true; clearTimeout(deadline); controller.abort(); };
+    return () => deadline.dispose();
   }, [countyName, showAllByDefault]);
 
   const runQuery = useCallback(async (value: string) => {

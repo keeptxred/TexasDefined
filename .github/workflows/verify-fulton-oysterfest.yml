@@ -8,6 +8,8 @@ on:
       - 'src/data/major-event-index.ts'
       - 'src/lib/seo.ts'
       - 'src/routes/event.$slug.lazy.tsx'
+      - 'src/routes/event.$slug.tsx'
+      - 'src/components/content/CountyGuideSections.tsx'
   workflow_run:
     workflows: ['Deploy TexasDefined production']
     types: [completed]
