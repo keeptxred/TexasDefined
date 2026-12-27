@@ -1,0 +1,216 @@
+{
+  "schemaVersion": 1,
+  "name": "Texas housing and rental-inventory research table, 2020–2024 ACS",
+  "canonical": "https://texasdefined.com/texas-investor-market-finder",
+  "compiledBy": "Texas Defined",
+  "sourceAgency": "U.S. Census Bureau, American Community Survey",
+  "surveyPeriod": {
+    "startYear": 2020,
+    "endYear": 2024
+  },
+  "release": "2020–2024 ACS 5-Year Estimates",
+  "sourcePage": "https://www.census.gov/programs-surveys/acs/data/summary-file.2024.html",
+  "geographyCounts": {
+    "state": 1,
+    "county": 254,
+    "incorporated": 1228,
+    "cdp": 635
+  },
+  "totalRows": 2118,
+  "derivedRateStatusCounts": {
+    "available": 1408,
+    "missing-estimate": 0,
+    "zero-denominator": 248,
+    "missing-moe": 0,
+    "unstable-denominator": 462
+  },
+  "csv": {
+    "url": "https://texasdefined.com/data/texas-housing-market-2020-2024.csv",
+    "encoding": "UTF-8",
+    "mediaType": "text/csv",
+    "lineEndings": "CRLF",
+    "bytes": 443412,
+    "sha256": "d5b5e1cf1109fa15b26c6841bd133e0aca83797ee181b1fbe8cd3ac6703e7c02"
+  },
+  "citation": "Texas Defined, Texas housing and rental-inventory research table, 2020–2024 ACS, derived from U.S. Census Bureau ACS five-year tables B25064, B25077, B25003 and B25004 and the same-vintage geography file. Derived rates and exclusions are Texas Defined calculations, not Census Bureau estimates.",
+  "sourceCitationPolicy": "https://www.census.gov/about/policies/citation.html",
+  "sourceAccessPolicy": "https://www.census.gov/topics/research/research-transparency-public-access/open-data.html",
+  "sources": {
+    "geo": {
+      "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/documentation/Geos20245YR.txt",
+      "bytes": 90707242,
+      "sha256": "b87a1d1a4db9f826d0d133d20cbf7d011932f9ec2cfa74eacf8c9cf387aea344"
+    },
+    "rent": {
+      "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25064.dat",
+      "bytes": 17272062,
+      "sha256": "b36e6dc1fcef36b8b307d31b37517b64c80d8b9c70d48c9b1894242860f42eb0"
+    },
+    "value": {
+      "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25077.dat",
+      "bytes": 18496426,
+      "sha256": "89eb2153764a2330b23959d8bbc29b3a8f3016f087b990f2a8ea0d5096d9a816"
+    },
+    "tenure": {
+      "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25003.dat",
+      "bytes": 26901770,
+      "sha256": "68e963e1ed60fcf6b0658579cefc6498b7a9eb780b9f3e87fd1b9775c4d4ac6c"
+    },
+    "vacancy": {
+      "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b25004.dat",
+      "bytes": 35329608,
+      "sha256": "cbc82f087ece808cf269ce8e9eb1c3227c28d82206726339a9a34dda8398ec49"
+    }
+  },
+  "columnDefinitions": [
+    {
+      "name": "geoid",
+      "meaning": "Exact full Census geographic identifier. Use this as the join key."
+    },
+    {
+      "name": "geography_type",
+      "meaning": "state, county, incorporated (city/town/village), or cdp (Census-designated place)."
+    },
+    {
+      "name": "geography_name",
+      "meaning": "Exact same-vintage Census geography name."
+    },
+    {
+      "name": "acs_end_year",
+      "meaning": "2024; estimates cover calendar years 2020–2024."
+    },
+    {
+      "name": "B25064_E001",
+      "meaning": "median monthly gross rent",
+      "unit": "2024 USD",
+      "missing": "Blank means unavailable, not zero."
+    },
+    {
+      "name": "B25064_E001_source_code",
+      "meaning": "Original Census negative annotation code when present; otherwise blank. Never interpret the code as a numeric estimate."
+    },
+    {
+      "name": "B25064_M001",
+      "meaning": "median gross rent 90% margin of error",
+      "unit": "2024 USD",
+      "missing": "Blank means unavailable, not zero."
+    },
+    {
+      "name": "B25064_M001_source_code",
+      "meaning": "Original Census negative annotation code when present; otherwise blank. Never interpret the code as a numeric estimate."
+    },
+    {
+      "name": "B25077_E001",
+      "meaning": "median owner-occupied home value",
+      "unit": "2024 USD",
+      "missing": "Blank means unavailable, not zero."
+    },
+    {
+      "name": "B25077_E001_source_code",
+      "meaning": "Original Census negative annotation code when present; otherwise blank. Never interpret the code as a numeric estimate."
+    },
+    {
+      "name": "B25077_M001",
+      "meaning": "median owner-occupied home value 90% margin of error",
+      "unit": "2024 USD",
+      "missing": "Blank means unavailable, not zero."
+    },
+    {
+      "name": "B25077_M001_source_code",
+      "meaning": "Original Census negative annotation code when present; otherwise blank. Never interpret the code as a numeric estimate."
+    },
+    {
+      "name": "B25003_E003",
+      "meaning": "renter-occupied housing units",
+      "unit": "housing units",
+      "missing": "Blank means unavailable, not zero."
+    },
+    {
+      "name": "B25003_E003_source_code",
+      "meaning": "Original Census negative annotation code when present; otherwise blank. Never interpret the code as a numeric estimate."
+    },
+    {
+      "name": "B25003_M003",
+      "meaning": "renter-occupied housing units 90% margin of error",
+      "unit": "housing units",
+      "missing": "Blank means unavailable, not zero."
+    },
+    {
+      "name": "B25003_M003_source_code",
+      "meaning": "Original Census negative annotation code when present; otherwise blank. Never interpret the code as a numeric estimate."
+    },
+    {
+      "name": "B25004_E002",
+      "meaning": "vacant for rent",
+      "unit": "housing units",
+      "missing": "Blank means unavailable, not zero."
+    },
+    {
+      "name": "B25004_E002_source_code",
+      "meaning": "Original Census negative annotation code when present; otherwise blank. Never interpret the code as a numeric estimate."
+    },
+    {
+      "name": "B25004_M002",
+      "meaning": "vacant-for-rent units 90% margin of error",
+      "unit": "housing units",
+      "missing": "Blank means unavailable, not zero."
+    },
+    {
+      "name": "B25004_M002_source_code",
+      "meaning": "Original Census negative annotation code when present; otherwise blank. Never interpret the code as a numeric estimate."
+    },
+    {
+      "name": "B25004_E003",
+      "meaning": "rented, not occupied",
+      "unit": "housing units",
+      "missing": "Blank means unavailable, not zero."
+    },
+    {
+      "name": "B25004_E003_source_code",
+      "meaning": "Original Census negative annotation code when present; otherwise blank. Never interpret the code as a numeric estimate."
+    },
+    {
+      "name": "B25004_M003",
+      "meaning": "rented-but-unoccupied units 90% margin of error",
+      "unit": "housing units",
+      "missing": "Blank means unavailable, not zero."
+    },
+    {
+      "name": "B25004_M003_source_code",
+      "meaning": "Original Census negative annotation code when present; otherwise blank. Never interpret the code as a numeric estimate."
+    },
+    {
+      "name": "derived_inventory_units",
+      "meaning": "Renter-occupied + vacant-for-rent + rented-but-unoccupied estimates; shown only with a qualified rate."
+    },
+    {
+      "name": "derived_inventory_moe90_units",
+      "meaning": "Approximate 90% margin of error, sum in quadrature, housing units."
+    },
+    {
+      "name": "derived_vacancy_rate_pct",
+      "meaning": "Texas Defined derived percentage: vacant-for-rent / derived inventory × 100."
+    },
+    {
+      "name": "derived_vacancy_moe90_percentage_points",
+      "meaning": "Approximate 90% margin of error in percentage points; subset-proportion formula or ratio fallback."
+    },
+    {
+      "name": "derived_vacancy_method",
+      "meaning": "proportion or ratio-fallback; blank when rate withheld."
+    },
+    {
+      "name": "derived_vacancy_status",
+      "meaning": "available, missing-estimate, zero-denominator, missing-moe, or unstable-denominator."
+    }
+  ],
+  "method": {
+    "join": "Exact same-vintage full GEO_ID only. All Texas counties and all Census published incorporated/CDP places. No imputation, ZIP aggregation, property matching or ranking.",
+    "vacancy": "N = renter-occupied + vacant-for-rent + rented-but-unoccupied. D = sqrt(sum of squared three published count MOEs). p = vacant-for-rent / N. Rate = 100p; approximate 90% MOE = 100 sqrt(vacant-for-rent MOE^2 - p^2 D^2)/N, using plus instead of minus when the radicand is negative. All derived decimals are rounded to six places; calculation uses unrounded inputs.",
+    "exclusion": "Blank all derived numbers and method when a count estimate or count MOE is missing, denominator is zero, or N <= D (lower 90% bound includes zero). This is a conservative Texas Defined display policy, not Census suppression.",
+    "caveats": "Historical survey period, not live property listings, signed contracts, appraisal, investment yield, forecasts, or the Census Data Profile DP04 published vacancy estimate or exact MOE. Counts and medians have different populations; state, counties and places overlap and must not be summed. Do not infer significance from overlapping intervals or a reported zero count.",
+    "definitions": "https://www2.census.gov/programs-surveys/acs/tech_docs/subject_definitions/2024_ACSSubjectDefinitions.pdf",
+    "statisticalTesting": "https://www2.census.gov/programs-surveys/acs/tech_docs/statistical_testing/2025_Instructions_for_Stat_Testing_ACS.pdf",
+    "annotations": "https://www.census.gov/data/developers/data-sets/acs-1year/data-notes.html"
+  }
+}
