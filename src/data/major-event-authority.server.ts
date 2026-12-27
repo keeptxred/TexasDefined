@@ -79,6 +79,8 @@ const majorEventAuthorityDetails: MajorEventAuthorityDetails[] = [
       { title: "Plan for families and non-drinkers too", body: "GrapeFest also brings food, performers and downtown atmosphere. Wine tastings are age-restricted, but a family visit may focus on live entertainment or the Main Street environment. The organizer lists water, restrooms and diaper changing stations at the Rest Station at The Post. The Post is at 113 E. Texas St. Confirm specific children's programming and festival accessibility details before setting your schedule." },
     ],
     relatedLinks: [
+      { href: "/destination/grapevine", label: "Grapevine visitor guide", description: "Plan Main Street, rail connections, downtown parking and off-festival sightseeing before booking your trip." },
+      { href: "/event/grapevine-main-street-fest", label: "Grapevine Main Street Fest", description: "Compare the separate spring festival in the same historic downtown, with its own dates and admission." },
       { href: "/event/texas-rose-festival", label: "Texas Rose Festival", description: "Compare another major North and East Texas fall festival weekend." },
       { href: "/event/wurstfest", label: "Wurstfest", description: "Compare another destination-scale Texas fall festival." },{ href: "/events", label: "Texas events calendar", description: "Compare other fall events." }, { href: "/browse/counties#county-tarrant", label: "Explore Tarrant County", description: "Plan more of the North Texas trip." }],
     sources: [{ label: "GrapeFest official general information", url: "https://www.grapevinetexasusa.com/grapefest/general-information/" }],
