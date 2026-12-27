@@ -18,7 +18,7 @@ export const Route = createFileRoute("/texas-by-texas-txt")({
   head: ({ loaderData }) => loaderData ? buildPrioritySearchHead({
     canonicalPath,
     title: "What Is Texas by Texas (TxT)?",
-    description: loaderData.intro,
+    description: "Learn how Texas by Texas (TxT) supports state government transactions, linked services and reminders through one official account and dashboard.",
     data: loaderData,
     about: ["Texas by Texas", "TxT", "Texas.gov", "Texas government services"],
   }) : {},
