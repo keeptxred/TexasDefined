@@ -8,31 +8,22 @@ on:
       - 'scripts/ci/wait-for-fishing-access-protected-production.mjs'
       - 'scripts/ci/fishing-access-deployment-source.mjs'
       - 'scripts/ci/fishing-access-deployment-source.test.mjs'
-      - '.github/workflows/verify-fishing-lakes-directory-browser.yml'
-  push:
-    branches: [main]
-    paths:
-      - 'src/components/fishing/FishingLakesDirectory.tsx'
-      - 'src/components/fishing/FishingLakeDecisionGuide.tsx'
-      - 'src/routes/fishing.lakes.tsx'
-      - 'src/lazy/fishing-compare.tsx'
-      - 'src/data/fishing/lake-directory-advisories.json'
-      - 'src/data/fishing/lake-directory-answers.ts'
-      - 'src/data/fishing/fixtures.ts'
-      - 'src/data/fishing/slugs.ts'
-      - 'scripts/ci/verify-fishing-lakes-directory-browser.mjs'
-      - 'scripts/ci/wait-for-fishing-access-protected-production.mjs'
-      - 'scripts/ci/fishing-access-deployment-source.mjs'
-      - 'scripts/ci/fishing-access-deployment-source.test.mjs'
-      - '.github/workflows/verify-fishing-lakes-directory-browser.yml'
-      # A production deploy-system repair must re-certify the exact deployed SHA,
-      # even when the fishing directory's source code itself is unchanged.
+      - 'scripts/ci/fishing-worker-witness.mjs'
+      - 'scripts/ci/fishing-postsign-scope.mjs'
       - '.github/workflows/deploy-production.yml'
+      - '.github/workflows/verify-fishing-lakes-directory-browser.yml'
+  workflow_call:
+    inputs:
+      protected_source_sha:
+        description: Exact signed source from the successful ordinary production job
+        type: string
+        required: true
   workflow_dispatch:
 
 permissions:
   contents: read
   actions: read
+  deployments: read
   statuses: write
 
 concurrency:
@@ -54,6 +45,7 @@ jobs:
           node-version: "22"
       - run: node --check scripts/ci/verify-fishing-lakes-directory-browser.mjs
       - run: node --check scripts/ci/wait-for-fishing-access-protected-production.mjs
+      - run: node --check scripts/ci/fishing-postsign-scope.mjs
       - run: node --test scripts/ci/fishing-access-deployment-source.test.mjs
 
   browser:
@@ -74,6 +66,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           PRODUCTION_COMMIT_SHA: ${{ github.sha }}
+          FISHING_PROTECTED_CALL_SHA: ${{ inputs.protected_source_sha }}
         # Reuse the tested fail-closed ancestry + protected-status gate already used by fishing access.
         run: node scripts/ci/wait-for-fishing-access-protected-production.mjs
       - name: Install isolated Chrome driver without changing repository dependencies

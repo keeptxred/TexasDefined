@@ -19,6 +19,9 @@ permissions:
 
 jobs:
   deploy:
+    outputs:
+      fishing_lakes: ${{ steps.fishing_postsign_scope.outputs.lakes }}
+      fishing_access: ${{ steps.fishing_postsign_scope.outputs.access }}
     # Keep every Worker publish and its blocking runtime checks serialized.
     # The separately queued GSC follow-up must not hold this lock and suppress
     # subsequent main-branch releases after the Worker is already verified.
@@ -87,6 +90,10 @@ jobs:
       - name: Plan change-scoped production verification
         id: change_scope
         run: node scripts/ci/production-change-scope.mjs
+
+      - name: Resolve exact fishing post-signing scope
+        id: fishing_postsign_scope
+        run: node scripts/ci/fishing-postsign-scope.mjs
 
       - name: Preserve production change plan
         uses: actions/upload-artifact@v4
@@ -2079,3 +2086,29 @@ jobs:
     uses: ./.github/workflows/verify-gsc-manual-next-production.yml
     permissions:
       contents: read
+
+  verify-fishing-lakes-postsign:
+    name: Verify changed fishing lakes after signed production
+    needs: deploy
+    if: ${{ needs.deploy.result == 'success' && github.ref == 'refs/heads/main' && needs.deploy.outputs.fishing_lakes == 'true' }}
+    uses: ./.github/workflows/verify-fishing-lakes-directory-browser.yml
+    with:
+      protected_source_sha: ${{ github.sha }}
+    permissions:
+      contents: read
+      actions: read
+      deployments: read
+      statuses: write
+
+  verify-fishing-access-postsign:
+    name: Verify changed fishing access after signed production
+    needs: deploy
+    if: ${{ needs.deploy.result == 'success' && github.ref == 'refs/heads/main' && needs.deploy.outputs.fishing_access == 'true' }}
+    uses: ./.github/workflows/verify-fishing-access-browser.yml
+    with:
+      protected_source_sha: ${{ github.sha }}
+    permissions:
+      contents: read
+      actions: read
+      deployments: read
+      statuses: read
