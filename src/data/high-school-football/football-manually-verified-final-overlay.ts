@@ -10,6 +10,12 @@ type Verified = {
 } & ({pointsFor: number; pointsAgainst: number; outcome?: never} |
   {outcome: 'forfeit-win' | 'forfeit-loss' | 'not-played' | 'score-disputed-win'; pointsFor?: never; pointsAgainst?: never});
 const registry = snapshot.verifiedFinals as readonly Verified[];
+const B006_HISTORICAL_RECORD_QUESTIONS: Readonly<Record<string,string>> = {
+  blanco: "What was Blanco's varsity football record through October 9, 2026?",
+  blanket: "What is Blanket's football record as of October 8, 2026?",
+  'blooming-grove': "What was Blooming Grove's varsity record through October 9, 2026?",
+  bloomington: "What was Bloomington's 2026 varsity football record through October 9?",
+};
 function validOutcome(row: Verified): boolean {
   return row.outcome !== undefined ?
     ['forfeit-win','forfeit-loss','not-played','score-disputed-win'].includes(row.outcome) && row.pointsFor === undefined && row.pointsAgainst === undefined && (row.outcome==='score-disputed-win'?row.reportedScores?.length===2&&new Set(row.reportedScores).size===2&&row.reportedScores.every(s=>{const m=/^(\d+)–(\d+)$/.exec(s);return !!m&&Number(m[1])>Number(m[2]);}):row.reportedScores===undefined) :
@@ -76,8 +82,9 @@ export function applyManuallyVerifiedFootballFinals(editorial: Editorial, slug: 
   const districtGames=completed.filter(game=>game.district);
   const districtWins=districtGames.filter(game=>game.result?.startsWith('W ')).length;
   const districtLosses=districtGames.filter(game=>game.result?.startsWith('L ')).length;
+  const scopedB006=Object.hasOwn(B006_HISTORICAL_RECORD_QUESTIONS,slug);
   const record=won+'–'+lost+(tied?'–'+tied:'')+' in '+completed.length+
-    ' individually verified listed final'+(completed.length===1?'':'s')+
+    (scopedB006 && slug==='blooming-grove' ? ' documented outcomes (nine played scores, one administrative forfeit)' : ' individually verified listed final'+(completed.length===1?'':'s'))+
     ' (partial season snapshot'+(districtGames.length?'; '+districtWins+'–'+districtLosses+' among listed district finals':'')+')';
   const mostRecent=updates.reduce((latest,row)=>(row.playedDate??row.date)>(latest.playedDate??latest.date)?row:latest);
   const recentResult=resultText(mostRecent);
@@ -95,14 +102,15 @@ export function applyManuallyVerifiedFootballFinals(editorial: Editorial, slug: 
     overview:[updateNotice,...conflictNotices,...(editorial.overview??[])],
     season:{
       ...original,games:games.sort((a,b)=>fixtureDate(a.date).localeCompare(fixtureDate(b.date))),record,
-      recordLabel:'Partial 2026 scorecard from independently verified final results, NOT full-season standings',
+      recordLabel:scopedB006 && slug==='blooming-grove'?'Partial 2026 scorecard from documented outcomes including an administrative forfeit, NOT full-season standings':'Partial 2026 scorecard from independently verified final results, NOT full-season standings',
+      ...(scopedB006 ? {resultEvidence:updates.map(row=>({listedDate:row.date,outcomeDate:row.playedDate??row.date,opponent:row.playedOpponent??row.opponent,outcome:resultText(row),verifiedAt:row.verifiedAt,primarySourceUrl:row.primarySourceUrl,secondarySourceUrl:row.secondarySourceUrl})).sort((a,b)=>a.outcomeDate.localeCompare(b.outcomeDate))} : {}),
       verifiedAt:mostRecent.verifiedAt>original.verifiedAt?mostRecent.verifiedAt:original.verifiedAt,
       latestResultSourceUrl:mostRecent.primarySourceUrl,
     },
     seo:editorial.seo?{...editorial.seo,description:
       displayedName+' football 2026: '+headline+' against '+(mostRecent.playedOpponent??mostRecent.opponent)+' on '+gameDate+'. '+completed.length+
-      ' independently checked reported scores.'}:editorial.seo,
-    faq:editorial.faq?.map(entry=>/(2026.*record|record.*2026)/i.test(entry.question)
+      (scopedB006 && slug==='blooming-grove'?' documented outcomes (one administrative forfeit).':' independently checked reported scores.')}:editorial.seo,
+    faq:editorial.faq?.map(entry=>entry.question===B006_HISTORICAL_RECORD_QUESTIONS[slug]?entry:/(2026.*record|record.*2026)/i.test(entry.question)
       ?{...entry,answer:record+'. Additional dated results require independently published sources.'}
       :entry)??[],
   };

@@ -11,8 +11,8 @@ const legacy='scripts/ci/verify-football-b006-targeted-production.mjs';
 const reader='scripts/ci/verify-football-b006-four-reader.mjs';
 const selector='scripts/ci/select-football-b006-reader-scope.mjs';
 const editorial='src/data/high-school-football/program-editorial.ts';
-export const exactPaths=Object.freeze([workflow,legacy,reader,selector,editorial]);
-const approved=Object.freeze({[editorial]:'85a0d2a88f341f9056ea474f9955b3edfc09d996',[legacy]:'6afce84f0af495653959d2c48565ca6156d39a10',[reader]:'5387c1d29682b97871504c97b0b3212666afd952'});
+export const exactPaths=Object.freeze(["src/data/high-school-football/program-editorial.ts","src/data/high-school-football/football-manually-verified-final-overlay.ts","src/routes/texas-high-school-football-teams_.$slug.lazy.tsx","scripts/ci/verify-football-b006-four-reader.mjs","scripts/ci/select-football-b006-reader-scope.mjs"]);
+const approved=Object.freeze({"src/data/high-school-football/program-editorial.ts":"56e52e3ea40c55d24d7a03678671cf58a4043f48","src/data/high-school-football/football-manually-verified-final-overlay.ts":"f1127ecc97af94350d21a1171943998d293b2a3a","src/routes/texas-high-school-football-teams_.$slug.lazy.tsx":"836a8d90e374df005d7d84a210e6b8bcfcdea2e5","scripts/ci/verify-football-b006-four-reader.mjs":"f1db7a333e28c7a254403cb89f9acb98b38e4b17","scripts/ci/verify-football-b006-targeted-production.mjs":"6afce84f0af495653959d2c48565ca6156d39a10","src/data/high-school-football/football-manually-verified-finals-2026.snapshot.json":"240e66ca044b12469be21b3c42ba5c5b0da85d0e","src/data/high-school-football/football-matchups.snapshot.json":"60b70198cb03e4f08560b97cc411c63fe2005375","src/data/high-school-football/football-district-game-week.ts":"b73dc3d20097e478916307d0dbf18ff8de0284b5","src/data/high-school-football/football-program-profile.server.ts":"797576da747ff9733a53ff1e18273244e0176fbb"});
 const sha=/^[a-f0-9]{40}$/,worker=/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/,positive=/^[1-9][0-9]*$/;
 const slugs=['blanco','blanket','blooming-grove','bloomington'];
 function requireFour(reg,pins){assert.equal(reg.batch.number,53);assert.equal(reg.schoolRecords.length,1292);assert.equal(reg.counts.VERIFIED,1284);assert.equal(reg.counts.NOT_REVIEWED,8);for(const slug of slugs){const rows=reg.schoolRecords.filter(x=>x.slug===slug);assert.equal(rows.length,1);assert.equal(rows[0].id,'uil:'+slug);assert.equal(rows[0].status,'VERIFIED');assert.equal(rows[0].batch,6);}assert.deepEqual(pins,approved);}
@@ -25,7 +25,7 @@ export function selectScope(x,reg,pins){
   assert.ok(Array.isArray(x.changed)&&x.changed.length&&new Set(x.changed).size===x.changed.length,'exact unique changes required');
   const fourRequested=x.changed.includes(reader)||x.changed.includes(selector)||x.changed.includes(editorial);
   if(fourRequested){
-   assert.deepEqual([...x.changed].sort(),[...exactPaths].sort(),'Only exact five-path initial corrective candidate may select four-reader native');
+   assert.deepEqual([...x.changed].sort(),[...exactPaths].sort(),'Only exact five-path effective outcome correction may select four-reader native');
    requireFour(reg,pins);return 'four-native';
   }
   assert.ok(x.changed.every(p=>p===legacy||p===workflow),'Historical verifier scope only');
