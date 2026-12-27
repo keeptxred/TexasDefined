@@ -34,7 +34,7 @@ const surfaceChecks = [
   {
     file: 'src/routes/event.$slug.lazy.tsx',
     forbidden: ['data-stay-nearby-slot class="my-10"'],
-    required: ['data-stay-nearby-slot aria-label="Places to stay near this event"'],
+    required: ['data-stay-nearby-slot role="group" aria-label="Places to stay near this event"'],
   },
   {
     file: 'src/components/relocation/LazyRelocationUtilityPage.tsx',
