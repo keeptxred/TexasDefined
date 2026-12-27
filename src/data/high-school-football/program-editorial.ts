@@ -6140,7 +6140,7 @@ const PROGRAM_EDITORIAL: Record<string, FootballProgramEditorial> = {
       "verifiedAt": "2026-10-15"
     },
     "season": {
-      "record": "5–3 through October 16, 2026 (source-dated reported finals; season ongoing)",
+      "record": "5–3 through October 16, 2026 (source-dated reported finals; partial historical snapshot; later listed finals not verified here)",
       "verifiedAt": "2026-10-17",
       "sourceUrl": "https://www.maxpreps.com/tx/football/game/blanco-vs-stockdale/10-9-2026/?c=275828a1-57ab-4ea1-b665-46f19f8faaf6",
       "sourceLabel": "MaxPreps October 9 Blanco–Stockdale game final 37–28 and updated Blanco 4–3; prior season fixture list Oct 3 is stale Latest completed match verified October 17 against Houston Chronicle October 16 statewide football finals.",
@@ -6259,7 +6259,7 @@ const PROGRAM_EDITORIAL: Record<string, FootballProgramEditorial> = {
     "overview": [
       "Blanco High School's Panthers represent Blanco ISD in Blanco County, Texas. The 2026–28 UIL official football realignment places Blanco in eleven-man Class 3A Division II, District 15 with Comfort, Karnes City, Nixon-Smiley, Poth, San Antonio Young Men's Leadership Academy and Stockdale. The classification is specific to the current cycle and must not be confused with the school's title-winning era.",
       "Blanco's signature championship season was 2001. In the Class 2A Division I state championship game, the Panthers shut out Van Alstyne 16–0, per the official UIL history. The year before, Blanco had reached the 2000 2A Division I title game but lost 27–24 to Sonora. That chronology is important: one state title and one prior runner-up, not two championships and not a present-day 3A title.",
-      "In 2026, a dated seven-game review through October 9 places the Panthers 4–3, including wins over Crockett, Llano, Burnet and Nixon-Smiley. Blanco lost its October 9 district trip to Stockdale 37–28, reported both in the MaxPreps game box and the Texas Prep Football current-season summary. A separately cached MaxPreps fixture list showed 4–2 because it was updated before that October 9 match; it must not override the completed result. Blanco subsequently defeated Karnes City 54–6 on October 16, improving to a reported 5–3; its October 23 Young Men's Leadership Academy and November 6 Comfort games remain scheduled fixtures, not predicted results.",
+      "In 2026, a dated seven-game review through October 9 places the Panthers 4–3, including wins over Crockett, Llano, Burnet and Nixon-Smiley. Blanco lost its October 9 district trip to Stockdale 37–28, reported both in the MaxPreps game box and the Texas Prep Football current-season summary. A separately cached MaxPreps fixture list showed 4–2 because it was updated before that October 9 match; it must not override the completed result. Blanco subsequently defeated Karnes City 54–6 on October 16, improving to a reported 5–3; its October 23 Young Men's Leadership Academy and November 6 Comfort games were listed fixtures; their finals are not verified in this dated snapshot.",
       "Blanco ISD provides unusually useful official game-day routing: Panther Stadium is at 604 Terri Lane in Blanco. Blanco ISD's high-school campus is at 1215 Fourth Street; 814 11th Street belongs to the district and elementary campus. Neither is the stadium. The district also directs fans to Home Town Ticketing and specifies online-only athletic tickets. For event-specific stadium gate, ticket price, accessible parking and seating, check the current official listing before travel; those details have not been independently certified here.",
       "Blanco ISD Athletics names Kent Walker athletic director, and a separately dated 2026 MaxPreps varsity coaching roster identifies him as head football coach. The athletic-director title alone does not prove the coaching appointment; the specific 2026 football staff listing is the independent supporting evidence. Confirm any subsequent staff changes directly with Blanco ISD Athletics.",
       "Blanco defeated Karnes City 54–6 on October 16. This dated result comes from Houston Chronicle October 16 statewide football finals, not a first-party UIL results certification."
@@ -6315,10 +6315,10 @@ const PROGRAM_EDITORIAL: Record<string, FootballProgramEditorial> = {
     },
     "coach": {
       "name": "Jalen Helms",
-      "title": "Blanket Tigers head football coach (identified in September 11, 2026 local game reporting; later changes unverified)",
-      "sourceUrl": "https://www.brownwoodnews.com/wpb_gallery/blanket-rebounds-from-first-loss-hands-brookesmith-initial-defeat-66-34/",
-      "sourceLabel": "Brownwood News Sept 11 firsthand Blanket–Brookesmith game report quoting coach Jalen Helms",
-      "verifiedAt": "2026-10-15"
+      "title": "Blanket Tigers head football coach (Blanket ISD staff listing checked October 20, 2026; later changes unverified)",
+      "sourceUrl": "https://www.blanketisd.org/high-school-sports",
+      "sourceLabel": "Blanket ISD High School Sports staff directory explicitly lists Jalen Helms as High School Head Football; September 11 Brownwood News game report independently corroborates",
+      "verifiedAt": "2026-10-20"
     },
     "campus": {
       "address": "901 Avenue H, Blanket, TX 76432",
@@ -6341,7 +6341,7 @@ const PROGRAM_EDITORIAL: Record<string, FootballProgramEditorial> = {
       "verifiedAt": "2026-10-15"
     },
     "season": {
-      "record": "4–3 through October 8, 2026 (Brownwood News contemporaneous game reports; season ongoing)",
+      "record": "4–3 through October 8, 2026 (Brownwood News contemporaneous game reports; partial historical snapshot; later listed finals not verified here)",
       "verifiedAt": "2026-10-15",
       "sourceUrl": "https://www.brownwoodnews.com/2026/10/10/local-high-school-football-standings-after-week-7/",
       "sourceLabel": "Brownwood News Oct10 District 12 official-style local sports table and corresponding individual game reports, not an official UIL season certification",
@@ -6448,10 +6448,10 @@ const PROGRAM_EDITORIAL: Record<string, FootballProgramEditorial> = {
     ],
     "overview": [
       "Blanket High School's Tigers represent Blanket Independent School District in Blanket, Brown County, Texas. This is a six-player program: the official UIL 2026–28 football alignment places Blanket in Class 1A Division II, District 12 with Gustine, Mullin, Priddy and Zephyr. Do not substitute a third-party directory's longer pooled standings for the official five-school UIL assignment. Participation changes and cancellations need direct school/UIL announcements; a preseason forum claimed Priddy might not field a varsity team.",
-      "The 2026 Tigers are not well described by the stale MaxPreps and DCTF season tiles. Firsthand regional reporting establishes seven outcomes through October 8: victories at Panther Creek, against Brookesmith and Sidney, and over late-added Abilene X-Dot Academy, plus defeats against Rocksprings, Rochelle and Iredell. The Brownwood News District 12 table confirms a 4–3 record entering the October 16 week. Scheduled district games later in October and November are not final scores.",
+      "The 2026 Tigers are not well described by the stale MaxPreps and DCTF season tiles. Firsthand regional reporting establishes seven outcomes through October 8: victories at Panther Creek, against Brookesmith and Sidney, and over late-added Abilene X-Dot Academy, plus defeats against Rocksprings, Rochelle and Iredell. The Brownwood News District 12 table confirms a 4–3 record entering the October 16 week. Later October and November dates were listed district fixtures; the finals are not verified in this dated snapshot.",
       "One distinctive chapter came on September 10, when Blanket bounced back from a shutout against Rocksprings to beat an unbeaten Brookesmith team 66–34. Brownwood News recorded seven Leo Valdes rushing touchdowns in that win and quoted Blanket head coach Jalen Helms. The September 18 50–48 escape against Sidney was another competitive highlight, with Brownwood News reporting 396 Blanket yards. These are event-specific contemporary reports rather than generic season phrases.",
       "Transparency matters because competing score indexes get Blanket badly wrong. A MaxPreps Sept29 snapshot inverted the Brookesmith final, listing a Blanket 34–66 loss where local eyewitness reporting and Six-Man Football record a 66–34 Blanket win; it also showed a 28–0 Rochelle result instead of the locally verified 68–22 Rochelle victory. An early October schedule listed a bye, but an added October 8 home game against Abilene X-Dot Academy ended Blanket 65–13. Some local game copy called the opponent X-Plus Academy; the region's October standings and the match preview use X-Dot, and the discrepancy is acknowledged.",
-      "For visitors, Blanket ISD lists its school at 901 Avenue H in Blanket and publishes 325-748-5311 as the main phone. A separate football directory calls the home venue Switzer Field, but the district-owned stadium entrance, wheelchair/ADA access, current ticket terms and photo rights have not been independently verified here. Use the district events calendar and office for actual game-day arrival instructions, particularly because late schedule changes occurred in October."
+      "Blanket ISD lists its school at 901 Avenue H in Blanket and publishes 325-748-5311 as the main phone. Its October 22, 2026 junior-high football calendar names Tiger Stadium and maps it to 901 Avenue H; a separate football directory calls the venue Switzer Field. These differently named records do not establish the exact varsity spectator gate, wheelchair access, parking, current ticket terms or photo rights. Confirm the venue and entrance for the specific varsity event with Blanket ISD."
     ],
     "faq": [
       {
@@ -6468,7 +6468,7 @@ const PROGRAM_EDITORIAL: Record<string, FootballProgramEditorial> = {
       },
       {
         "question": "Where is Blanket's stadium and is accessible parking available?",
-        "answer": "Blanket ISD's official contact address is 901 Avenue H, Blanket, TX 76432, phone 325-748-5311. A third-party sports directory identifies the football venue as Switzer Field, but the current gate location and accessible parking or seating have not been independently certified. Check with the district before traveling."
+        "answer": "Blanket ISD lists Tiger Stadium and maps it to 901 Avenue H for its October 22, 2026 junior-high football event; a third-party directory calls the football venue Switzer Field. The school contact is 325-748-5311. Confirm the specific varsity venue, gate, parking and accessible seating directly with the district; the dated junior-high notice does not establish those arrangements."
       },
       {
         "question": "Why did Blanket play Abilene X-Dot Academy on October 8 after a listed bye?",
@@ -6476,7 +6476,7 @@ const PROGRAM_EDITORIAL: Record<string, FootballProgramEditorial> = {
       },
       {
         "question": "Who was coaching Blanket football in September 2026?",
-        "answer": "A September 11, 2026 Brownwood News firsthand game report directly quotes Jalen Helms as Blanket's head football coach following the Brookesmith victory. Any subsequent appointment change should be checked with Blanket ISD."
+        "answer": "Blanket ISD's High School Sports staff directory, checked October 20, 2026, explicitly listed Jalen Helms as High School Head Football. A September 11 Brownwood News firsthand report quoted him as head coach after the Brookesmith victory. Confirm any later staff changes with Blanket ISD."
       }
     ]
   },
@@ -6511,7 +6511,7 @@ const PROGRAM_EDITORIAL: Record<string, FootballProgramEditorial> = {
       "verifiedAt": "2026-10-15"
     },
     "season": {
-      "record": "0–7 through October 16, 2026 (Elkhart 40–0 reported final; season ongoing)",
+      "record": "0–7 through October 16, 2026 (Elkhart 40–0 reported final; partial historical snapshot; later listed finals not verified here)",
       "verifiedAt": "2026-10-19",
       "sourceUrl": "https://www.maxpreps.com/news/s1pJrwmNrkCdU5qR8UOdtw/football-recap-tough-loss-for-blooming-grove.htm",
       "sourceLabel": "MaxPreps October 16 Elkhart 40–0 Blooming Grove completed result and 0–7 record; earlier six results in Pigskin Prep ledger",
@@ -6582,18 +6582,18 @@ const PROGRAM_EDITORIAL: Record<string, FootballProgramEditorial> = {
       "latestResultSourceUrl": "https://www.maxpreps.com/news/s1pJrwmNrkCdU5qR8UOdtw/football-recap-tough-loss-for-blooming-grove.htm"
     },
     "notice": {
-      "title": "Lion Stadium is listed for homecoming; its vehicle entrance is not verified",
-      "body": "Blooming Grove ISD's October 12, 2026 calendar names Lion Stadium as the homecoming parade/pep rally destination. The high school's official address is 212 West Grady Street, which is a contact address and does not establish the stadium parking gate, ADA entrance, tickets or exact accessible seating. Confirm any event-specific venue with Blooming Grove ISD.",
-      "sourceUrl": "https://www.bgisd.org/apps/events/2026/10/?id=0&id=2",
-      "sourceLabel": "Blooming Grove ISD first-party 2026 school and athletics events, including October12 homecoming at Lion Stadium",
-      "verifiedAt": "2026-10-15"
+      "title": "Lion Stadium home tickets and dated visitor guidance",
+      "body": "Blooming Grove ISD's athletics ticket page lists varsity football admission at $6 for adults and $4 for students, no ticket for children age four or younger, and free home admission with a senior pass for people age 62 and above. Its home-game ticket policy is online sales only; no cash tickets. The school contact address is 212 West Grady Street, not a verified spectator gate. Recheck prices, access and event-specific arrangements before attending.",
+      "sourceUrl": "https://www.bgisd.org/apps/pages/index.jsp?uREC_ID=424977&type=d&pREC_ID=927170",
+      "sourceLabel": "Blooming Grove ISD official athletics tickets and season passes",
+      "verifiedAt": "2026-12-27"
     },
     "venue": {
       "name": "Lion Stadium",
       "sourceUrl": "https://www.bgisd.org/apps/events/2026/10/?id=0&id=2",
       "sourceLabel": "Blooming Grove ISD official October 2026 homecoming event calendar",
       "verifiedAt": "2026-10-15",
-      "note": "Blooming Grove ISD's October 2026 calendar names Lion Stadium as a homecoming parade and pep-rally venue. That first-party naming supports the venue identity, but it does not establish a football gate, current parking plan, ticket procedure, accessible-seating route or that every Lions home game uses the same entrance."
+      "note": "Blooming Grove ISD's October 2026 calendar names Lion Stadium as a homecoming parade and pep-rally venue. Its September 10, 2026 Silver Lion Express notice describes assistance between the south parking area and the stands, arranged through the school office. Confirm service availability, exact spectator gate, accessible parking/seating and event-specific arrival instructions with the district; no continuing accessibility guarantee is made."
     },
     "development": {
       "title": "A 2026 coaching rebuild after a 2025 playoff appearance",
@@ -6630,14 +6630,49 @@ const PROGRAM_EDITORIAL: Record<string, FootballProgramEditorial> = {
         "body": "The school calendar placed the Lions at Teague October 9, and both the game box and regional district ledger record Teague 68, Blooming Grove 0, with Blooming Grove 0–6 through that date.",
         "sourceUrl": "https://www.maxpreps.com/tx/football/game/blooming-grove-vs-teague/10-9-2026/?c=d1242195-6367-4fae-933a-04df9f472e74",
         "sourceLabel": "MaxPreps October 9 completed conference box corroborated by Pigskin Prep District11 2026 ledger"
+      },
+      {
+        "date": "2026-09-08",
+        "title": "Dated football-field vehicle restriction",
+        "body": "The district's September 8 notice reserved the area behind the football field for school personnel and buses. Confirm current spectator routing before traveling.",
+        "sourceUrl": "https://www.bgisd.org/apps/news/article/2229105?categoryId=6258",
+        "sourceLabel": "Blooming Grove ISD September 8 football field traffic notice"
+      },
+      {
+        "date": "2026-09-10",
+        "title": "Dated Silver Lion Express assistance",
+        "body": "The school announced assistance from the south parking area to the stands and back. The notice directs anyone needing the service to contact the school office at 903-695-2541. This is dated guidance, not certification of universal ADA access or future availability.",
+        "sourceUrl": "https://www.bgisd.org/apps/news/article/2230399?categoryId=6258",
+        "sourceLabel": "Blooming Grove ISD September 10 Silver Lion Express announcement"
+      },
+      {
+        "date": "2026-10-15",
+        "title": "Weather changed homecoming-week activities",
+        "body": "The district's October 15 notice moved the tailgate indoors and the district-wide pep rally to October 30 due to weather concerns. This is an example of why dated event plans should be rechecked rather than treated as permanent amenities.",
+        "sourceUrl": "https://el.bgisd.org/apps/news/article/2244598?categoryId=6057",
+        "sourceLabel": "Blooming Grove ISD October 15 pep rally and tailgate change"
+      },
+      {
+        "date": "2026-10-23",
+        "title": "Official Rice district fixture listing",
+        "body": "The district listed Lions football at Rice at 7 PM on October 23. The event record establishes a scheduled district fixture, not a final.",
+        "sourceUrl": "https://www.bgisd.org/apps/events/2026/10/23/47719570/?id=0&id=4&id=5",
+        "sourceLabel": "Blooming Grove ISD October 23 athletic calendar event"
+      },
+      {
+        "date": "2026-11-06",
+        "title": "Official Buffalo district fixture listing",
+        "body": "The school calendar listed Lions football at Buffalo at 7 PM on November 6. No final is established by the event listing.",
+        "sourceUrl": "https://hs.bgisd.org/apps/events/2026/11/6/47719631/?id=0",
+        "sourceLabel": "Blooming Grove High School November 6 athletic calendar event"
       }
     ],
     "overview": [
       "Blooming Grove High School's Lions represent Blooming Grove ISD in Navarro County, Texas. For the 2026–28 UIL realignment, the team is in eleven-man Class 3A Division II, District 11 with Buffalo, Elkhart, Mildred, Rice and Teague. Although Teague also calls its team the Lions, the two school districts and game-day destinations are different. The UIL alignment governs this season rather than prior-cycle districts.",
       "A major recent change was Blooming Grove ISD's announcement that Kevin Sherrill would become its athletic director and head football coach for 2026. The district highlighted rebuilding accomplishments at his previous employer, Vernon ISD, including 10–3 in 2025 and 9–4 in 2024. Those numbers are **Vernon's** results and should not be misrepresented as Blooming Grove achievements. The Lions' 2025 season was 3–8 and included a first-round playoff appearance against Blue Ridge, per the completed game ledger.",
       "The 2026 Lions have experienced a challenging start in their own program. Pigskin Prep's District 11 game ledger lists losses to Frost, Eustace, Wortham, Valley Mills, Hillsboro and Teague through October 9, putting the team 0–6. Teague beat Blooming Grove 68–0 in the October 9 conference opener, independently documented by a completed MaxPreps match and each district's official event schedule. A MaxPreps season index last updated September 1 still showed 0–1 and should not override later games.",
-      "For visitors, the district identifies Blooming Grove High School at 212 West Grady Street with a high-school office phone of 903-695-2541, extension 1013. This is not the elementary school or junior-high address. An October 12 official homecoming-parade calendar names Lion Stadium, but the location of the actual vehicle entrance, accessible spectator access, stadium photo rights and current admission terms were not independently confirmed; call the school for match-specific arrangements.",
-      "October 16 against Elkhart ended in a reported 0–40 home defeat; October 23 at Rice, October 30 against Mildred and November 6 at Buffalo are future fixtures as of October 19. Consult Blooming Grove ISD's event calendar for kickoff, changes and ticket arrangements; a missing result in old third-party calendar pages should not be mistaken for a cancellation or a win."
+      "Blooming Grove ISD places its high school at 212 West Grady Street, with the school office at 903-695-2541 extension 1013. This contact address is separate from any verified spectator entrance. The district's October 12 homecoming calendar names Lion Stadium. Its athletics ticket page lists online-only home admission, with varsity football prices of $6 adult and $4 student as reviewed December 27, 2026. The September 10 Silver Lion Express notice describes assistance between the south parking area and stands; the September 8 school notice reserves the area behind the football field for personnel and buses. Confirm current event-specific entrance, availability and access directly with the district.",
+      "October 16 against Elkhart ended in a reported 0–40 home defeat; October 23 at Rice, October 30 against Mildred and November 6 at Buffalo were listed fixtures as of October 19; their finals are not verified in this dated snapshot. Consult Blooming Grove ISD's event calendar for kickoff, changes and ticket arrangements; a missing result in old third-party calendar pages should not be mistaken for a cancellation or a win."
     ],
     "faq": [
       {
@@ -6658,11 +6693,11 @@ const PROGRAM_EDITORIAL: Record<string, FootballProgramEditorial> = {
       },
       {
         "question": "Where is Blooming Grove High School versus Lion Stadium?",
-        "answer": "Blooming Grove ISD lists the high school at 212 West Grady Street, Blooming Grove, TX 76626, phone 903-695-2541 extension 1013. The district calendar calls the homecoming venue Lion Stadium, but the exact current football stadium gate, parking and accessible seating are not independently verified here."
+        "answer": "The district lists Blooming Grove High School at 212 West Grady Street and its office at 903-695-2541 extension 1013. Lion Stadium is named in the district's homecoming calendar. A September 10, 2026 district notice describes assistance from the south parking area to the stands via Silver Lion Express; ask the district about current availability, exact spectator gate and accessible parking or seating."
       },
       {
-        "question": "Where can I find Blooming Grove football kickoff and ticket updates?",
-        "answer": "Check Blooming Grove ISD's official athletics and school events calendar for the specific game. Elkhart beat Blooming Grove 40–0 on October 16; upcoming trips to Rice and Buffalo still require school event confirmation, and ticketing and access can change."
+        "question": "How can I check Blooming Grove football dates and home-game tickets?",
+        "answer": "Use Blooming Grove ISD's event calendar for game dates and its tickets and season passes page for admission. Reviewed December 27, 2026, the district listed varsity football at $6 adult and $4 student, with online-only home-game ticket sales. The Rice and Buffalo October 23 and November 6 dates were listed district fixtures; their finals are not verified here. Confirm current admission and any event changes before traveling."
       }
     ]
   },
@@ -6704,14 +6739,14 @@ const PROGRAM_EDITORIAL: Record<string, FootballProgramEditorial> = {
       "note": "Official Vanco listing places October 16, 2026 Bloomington versus Danbury varsity football at Bobcat Stadium at 7 PM and says no cash accepted at the gate. District high-school office address 2781 FM 616 may be a contact landmark, but exact stadium vehicle entrance, wheelchair access, parking and live ticket inventory have not been independently certified."
     },
     "notice": {
-      "title": "Online tickets: no cash at the gate",
+      "title": "October 16, 2026 Danbury ticket policy",
       "body": "Bloomington ISD's own Vanco ticket listing for the October 16, 2026 home matchup against Danbury gives varsity kickoff 7:00 PM at Bobcat Stadium and explicitly states NO CASH IS ACCEPTED AT THE GATE. Confirm current tickets, game postponements, gate and accessible parking with the district. Bloomington ISD's directory identifies Lane Shands as athletics director; Dave Campbell's February 5, 2026 coaching analysis separately names him head football coach, corroborated by 2026 MaxPreps program history. These distinct roles have distinct sources.",
       "sourceUrl": "https://www.vancoevents.com/us/eventlist/bisdevents",
       "sourceLabel": "First-party Bloomington ISD Vanco ticket event October 16, 2026",
       "verifiedAt": "2026-10-15"
     },
     "season": {
-      "record": "3–5 through October 16, 2026 (source-dated reported finals; season ongoing)",
+      "record": "3–5 through October 16, 2026 (source-dated reported finals; partial historical snapshot; later listed finals not verified here)",
       "verifiedAt": "2026-10-17",
       "sourceUrl": "https://www.pigskinprep.com/showfreeschedules.asp?distID=112&yr=2026",
       "sourceLabel": "Pigskin Prep 2026 2A Division I District15 opponents; October9 Shiner 43–3 corroborated by Shiner Comanche Sports and MaxPreps box, despite other feeds' 43–0 inconsistency Latest completed match verified October 17 against Houston Chronicle October 16 statewide football finals.",
@@ -6836,10 +6871,10 @@ const PROGRAM_EDITORIAL: Record<string, FootballProgramEditorial> = {
     ],
     "overview": [
       "Bloomington High School's Bobcats represent Bloomington Independent School District in Victoria County, Texas. This is not Bloomington High School of Illinois, California or Indiana, and the team's athletics is not a college program. UIL's official 2026–28 eleven-man football alignment places the Bobcats in Class 2A Division I, District 15 with Danbury, Flatonia, Ganado, Kenedy, Shiner and Weimar. District membership reflects the current cycle; older sources may still show another alignment.",
-      "Bloomington's 2026 season through October 9 is dated at 2–5 by the Pigskin Prep District15 game ledger, featuring shutout victories against Woodsboro (33–0) and Karnes City (34–0) but losses to several teams including a narrow 36–35 defeat against Kenedy. The October 9 away result at Shiner was a defeat, 43–3 in Shiner's locally maintained sports site, Pigskin Prep and MaxPreps' completed game box. The Shiner result has a 43–0 variation in some syndicated recaps, so the as-of-date evidence and discrepancy remain transparent. Bloomington then defeated Danbury 42–0 on October 16 according to the Houston Chronicle statewide result list, improving to a reported 3–5 through that date. The Weimar and Ganado dates remain upcoming fixtures.",
+      "Bloomington's 2026 season through October 9 is dated at 2–5 by the Pigskin Prep District15 game ledger, featuring shutout victories against Woodsboro (33–0) and Karnes City (34–0) but losses to several teams including a narrow 36–35 defeat against Kenedy. The October 9 away result at Shiner was a defeat, 43–3 in Shiner's locally maintained sports site, Pigskin Prep and MaxPreps' completed game box. The Shiner result has a 43–0 variation in some syndicated recaps, so the as-of-date evidence and discrepancy remain transparent. Bloomington then defeated Danbury 42–0 on October 16 according to the Houston Chronicle statewide result list, improving to a reported 3–5 through that date. The Weimar and Ganado dates were listed fixtures; their finals are not verified in this dated snapshot.",
       "An August 2026 independent Shiner preview describes Bloomington as 4–6 in 2025 after a rebuilding phase; its claim that the Bobcats last made the playoffs in 1998 is context attributed to that local preview, not separately certified by a UIL archive. The visitor page does not invent state championships or a district-issued new-coach hiring announcement. Bloomington ISD lists Lane Shands athletic director, while Dave Campbell's February 5, 2026 coaching analysis and the 2026 MaxPreps season history independently identify him as Bloomington head football coach. Cite these football-specific sources for the coaching title rather than inferring it solely from district athletic leadership.",
       "Bloomington ISD publishes 2781 FM 616, Victoria TX 77905 as its campus/district contact, while the official handbook gives Bloomington High School's phone as 361-333-8011 and the postal community Bloomington TX 77951. The third-party MaxPreps listing's 2785 FM616 should not supersede the original district details. The high-school address is not automatically a validated Bobcat Stadium vehicle entrance; check with the district for spectator parking, ADA access and seating.",
-      "For the October 16, 2026 home game against Danbury, Bloomington ISD's own Vanco ticket page says varsity starts at 7 PM at Bobcat Stadium and accepts no cash at the gate. The online listing is useful game-day guidance but neither an independent stadium map nor a guarantee that tickets remain available. Bloomington subsequently defeated Danbury 42–0 on October 16, as shown in the sourced results. The October 23 Weimar away game and November 6 Ganado home finale remain scheduled fixtures without asserted results; verify kickoff and ticket arrangements with Bloomington ISD.",
+      "For the October 16, 2026 home game against Danbury, Bloomington ISD's own Vanco ticket page says varsity starts at 7 PM at Bobcat Stadium and accepts no cash at the gate. The online listing is useful game-day guidance but neither an independent stadium map nor a guarantee that tickets remain available. Bloomington subsequently defeated Danbury 42–0 on October 16, as shown in the sourced results. The October 23 Weimar away game and November 6 Ganado home finale were listed fixtures without verified results in this dated snapshot; verify kickoff and ticket arrangements with Bloomington ISD.",
       "Bloomington beat Danbury 42–0 in its October 16 home football game. This dated result comes from Houston Chronicle October 16 statewide football finals, not a first-party UIL results certification."
     ],
     "faq": [
@@ -6853,11 +6888,11 @@ const PROGRAM_EDITORIAL: Record<string, FootballProgramEditorial> = {
       },
       {
         "question": "Where is Bobcat Stadium and how can I buy Bloomington football tickets?",
-        "answer": "Bloomington ISD's own Vanco listing calls the venue Bobcat Stadium and identifies the October 16 Danbury match at 7 PM. Its event portal says no cash is accepted at the gate. The district contact is 2781 FM 616 in Victoria County; the exact stadium vehicle gate, parking and accessible seating need confirmation from the district."
+        "answer": "Bloomington ISD's October 16, 2026 Vanco listing for the Danbury game named Bobcat Stadium, gave 7 PM kickoff and stated that no cash was accepted at the gate for that event. Check the current official ticket portal for later games; the district contact at 2781 FM 616 is not a verified spectator gate. Confirm parking and accessible seating with the district."
       },
       {
         "question": "What was Bloomington's 2026 varsity football record through October 9?",
-        "answer": "Pigskin Prep's 2026 District15 results list Bloomington at 2–5 through the October 9 away defeat at Shiner. The October 16 Danbury game is now a reported 42–0 Bloomington victory; later matches remain scheduled."
+        "answer": "Pigskin Prep's 2026 District15 results list Bloomington at 2–5 through the October 9 away defeat at Shiner. The October 16 Danbury game is now a reported 42–0 Bloomington victory; later listed fixtures have no verified finals in this snapshot."
       },
       {
         "question": "Was Bloomington's October 9 game against Shiner 43–3 or 43–0?",
