@@ -44,6 +44,24 @@ try{
   }else if(path==='/texas-investor-market-finder'){
    await p.locator('[aria-labelledby="market-data-title"][data-hydrated="true"]').waitFor({timeout:90000});const search=p.getByLabel(/Search place name or Census GEOID/);await search.focus();await search.pressSequentially('0500000US48201');assert.ok((await p.locator('table').first().innerText()).includes('Harris County'));
    assert.ok(await p.locator('a[href="/browse/cities"]').count());
+   // Rental inventory panel is lazy and remains independent of deal inputs and the HUD/FHFA panel.
+   const stock=p.locator('details[data-rental-stock-context]');
+   assert.equal(await stock.locator('[data-rental-stock-ready]').count(),0);
+   await stock.locator('summary').click();await stock.locator('[data-rental-stock-ready="true"]').waitFor();
+   const stateStock=stock.locator('[data-rental-stock-geoid="0400000US48"]');await stateStock.waitFor();
+   assert.match(await stateStock.locator('[data-rental-vacancy-rate]').innerText(),/7\.67%/);
+   await p.getByRole('button',{name:'Compare Harris County, Texas',exact:true}).click();
+   const harrisStock=stock.locator('[data-rental-stock-geoid="0500000US48201"]');await harrisStock.waitFor();
+   assert.match(await harrisStock.locator('[data-rental-vacancy-rate]').innerText(),/9\.28%/);
+   assert.match(await harrisStock.innerText(),/795,727/);
+   assert.equal(await stateStock.count(),0);
+   await p.getByRole('button',{name:'Clear comparison',exact:true}).click();await stateStock.waitFor();
+   await search.fill('0500000US48301');await p.getByRole('button',{name:'Compare Loving County, Texas',exact:true}).click();
+   const heldStock=stock.locator('[data-rental-stock-geoid="0500000US48301"]');await heldStock.waitFor();
+   assert.equal(await heldStock.locator('[data-rental-vacancy-rate]').getAttribute('data-rental-vacancy-rate'),'unstable-denominator');
+   await p.getByRole('button',{name:'Clear comparison',exact:true}).click();await stateStock.waitFor();
+   await search.fill('0500000US48201');
+   assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
    // Add to actual compiled market finder browser test after hydration, for widths 320,390,1366.
 const context=p.locator('details[data-market-context]');
 await context.locator('summary').click();

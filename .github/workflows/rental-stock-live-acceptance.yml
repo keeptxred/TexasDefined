@@ -1,0 +1,96 @@
+name: Exact signed rental stock reader acceptance
+on:
+  workflow_dispatch:
+    inputs:
+      source_sha:
+        description: Exact protected main commit
+        type: string
+        required: true
+      deploy_run:
+        description: Exact successful ordinary deployment run
+        type: string
+        required: true
+      deploy_attempt:
+        description: Exact successful ordinary deployment attempt
+        type: string
+        required: true
+      ledger_id:
+        description: Exact signed verified Worker ledger
+        type: string
+        required: true
+      worker_version:
+        description: Exact current Worker version
+        type: string
+        required: true
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/rental-stock-live-acceptance.yml'
+      - 'scripts/ci/rental-stock-live-*.mjs'
+permissions:
+  contents: read
+jobs:
+  bootstrap:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test scripts/ci/property-live-mobile-pins.test.mjs scripts/ci/rental-stock-live-proof.test.mjs
+      - run: node --check scripts/ci/rental-stock-live-proof.mjs
+  live:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      actions: read
+      deployments: read
+    env:
+      EXPECTED_SOURCE_SHA: ${{ inputs.source_sha }}
+      EXPECTED_DEPLOY_RUN: ${{ inputs.deploy_run }}
+      EXPECTED_DEPLOY_ATTEMPT: ${{ inputs.deploy_attempt }}
+      EXPECTED_LEDGER: ${{ inputs.ledger_id }}
+      EXPECTED_WORKER: ${{ inputs.worker_version }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify selected current-main ordinary signed Worker
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SOURCE_SHA"
+          node --test scripts/ci/property-live-mobile-pins.test.mjs scripts/ci/rental-stock-live-proof.test.mjs
+          mkdir -p artifacts/rental-stock-live
+          node scripts/ci/property-live-mobile-pins.mjs | tee artifacts/rental-stock-live/opening.json
+      - name: Render exact rental reader cases with existing free Chrome
+        run: |
+          set -euo pipefail
+          export CHROME_BIN="$(command -v google-chrome || command -v chromium || command -v chromium-browser)"
+          test -n "$CHROME_BIN"
+          npm install --prefix /tmp/td-rental-stock-live --no-save --no-package-lock --ignore-scripts playwright-core@1.56.1 axe-core@4.10.3
+          node --experimental-strip-types scripts/ci/rental-stock-live-proof.mjs
+      - name: Recheck exact signed main and Worker after reader evidence
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          node scripts/ci/property-live-mobile-pins.mjs | tee artifacts/rental-stock-live/closing.json
+          cmp artifacts/rental-stock-live/opening.json artifacts/rental-stock-live/closing.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: exact-rental-stock-live-${{ github.run_id }}
+          path: artifacts/rental-stock-live
+          if-no-files-found: error
+          retention-days: 7
