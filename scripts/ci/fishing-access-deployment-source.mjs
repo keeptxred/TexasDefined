@@ -9,3 +9,8 @@ export function compareIncludesSource(compare) {
 export function protectedProductionState(commitStatus) {
   return commitStatus?.statuses?.find(s => s.context === "texasdefined-production")?.state ?? "missing";
 }
+
+/** Keep the existing cadence, but never miss the final observation boundary. */
+export function shouldScanProtectedAncestor(attempt, lastAncestorScan, maxAttempts) {
+  return attempt === 1 || attempt === maxAttempts || attempt - lastAncestorScan >= 6;
+}

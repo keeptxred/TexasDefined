@@ -273,7 +273,7 @@ export async function loadMetroProximityCollectionPageDataServer(metroSlug: stri
         ? `${presentation.titlePrefix} ${metro.name}, Texas`
         : metroProximityTitle(metro, collection);
   const description = isDallasThingsToDo
-    ? `Plan things to do in Dallas and nearby: ${optionCount} researched attractions including museums, parks, skyline stops and family activities, plus day-trip ideas, local guides and current driving-route links.`
+    ? `Choose Dallas museums, skyline views and family attractions. Compare ${optionCount} researched places, free or paid outings, parks and nearby day trips.`
     : isTexarkanaDayTrips
     ? `Compare ${optionCount} source-backed day-trip destinations from Texarkana, including parks, towns, lakes and historic sites. Distances are geographic estimates; check actual routes and travel times.`
     : isMcAllenDayTrips

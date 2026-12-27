@@ -5,6 +5,7 @@
 import assert from "node:assert/strict";
 import { mkdir, writeFile } from "node:fs/promises";
 import { createRequire } from "node:module";
+import { parseFishingReceipt, observeFishingDocuments, verifyFishingDocuments } from "./fishing-worker-witness.mjs";
 
 const require = createRequire(import.meta.url);
 const { chromium } = require(process.env.PLAYWRIGHT_CORE_PATH || "/tmp/texasdefined-fishing-access-qa/node_modules/playwright-core");
@@ -17,6 +18,7 @@ const browser = await chromium.launch({
   headless: true, args: ["--no-sandbox", "--disable-dev-shm-usage"],
 });
 const results = [], failures = [];
+const receipt=parseFishingReceipt(process.env),documentObservations=[];let nativeDocumentWitness=null;
 const cases = [
   { name: "desktop", viewport: { width: 1366, height: 900 }, mobile: false },
   { name: "mobile", viewport: { width: 390, height: 844 }, mobile: true },
@@ -69,6 +71,7 @@ for (const { name, viewport, mobile } of cases) {
   const context = await browser.newContext({ viewport, isMobile: mobile, hasTouch: mobile });
   await context.route(/googletagmanager|google-analytics|facebook\.com\/tr|\/api\/track/i, route => route.abort());
   const page = await context.newPage();
+  const documents=observeFishingDocuments(page,origin,receipt);documentObservations.push({name,documents});
   await page.addInitScript(() => {
     // Simulate a visitor choosing a pier in the real SSR form, before React
     // can replace the control. Seed only the first visit of this viewport.
@@ -165,7 +168,8 @@ for (const { name, viewport, mobile } of cases) {
         "the directory form must not mount for its access detail child");
     }
     assert.deepEqual(jsErrors, [], name + ": uncaught JavaScript exceptions");
-    results.push({ viewport: name, renderedFacilities: before.count, canonical, browserFilters: true, earlySelectionPreserved: true, sourceLinks: true, noOverflow: true, errors: jsErrors });
+    const documentWitness=verifyFishingDocuments(documents,origin,receipt,["/fishing/access",...(!mobile?["/fishing/access/lake-lavon-clear-lake-park"]:[])]);
+    results.push({ viewport: name, documentWitness, renderedFacilities: before.count, canonical, browserFilters: true, earlySelectionPreserved: true, sourceLinks: true, noOverflow: true, errors: jsErrors });
   } catch (error) {
     failures.push(name + ": " + String(error) + "; errors=" + jsErrors.join(";"));
     try { await page.screenshot({ path: output + "/" + name + "-failure.png", fullPage: false }); } catch {}
@@ -178,6 +182,7 @@ const plainContext = await browser.newContext({
   viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, javaScriptEnabled: false,
 });
 const plain = await plainContext.newPage();
+const plainDocuments=observeFishingDocuments(plain,origin,receipt);documentObservations.push({name:"native-no-JavaScript",documents:plainDocuments});
 try {
   const response = await plain.goto(origin + "/fishing/access", { waitUntil: "domcontentloaded", timeout: 45000 });
   assert.equal(response?.status(), 200, "native directory HTTP status");
@@ -196,6 +201,9 @@ try {
   ]);
   assert.equal(await plain.getByLabel("Access type", { exact: true }).inputValue(), "");
   await plain.getByRole("heading", { name: "Arkansas Bend", exact: true }).waitFor();
+  nativeDocumentWitness=verifyFishingDocuments(plainDocuments,origin,receipt,["/fishing/access"]);
+  assert.ok(plainDocuments.some(x=>x.status===200&&x.path==="/fishing/access"&&new URLSearchParams(x.query).get("kind")==="pier"),"Native filtered document witness");
+  assert.equal(nativeDocumentWitness.closingObservedDocument.query,"","Native clear document witness");
   nativeNoJavaScript = true;
 } catch (error) {
   failures.push("native no-JavaScript form: " + String(error));
@@ -203,7 +211,7 @@ try {
   await plainContext.close();
 }
 await browser.close();
-const report = { checkedAt: new Date().toISOString(), origin, canonical, results, nativeNoJavaScript, failures, conditions: "Ordinary public URL; real desktop/mobile Chrome; retained streamed select, source-labeled access rows, four filters, detail isolation and native form submission without JavaScript" };
+const report = { checkedAt: new Date().toISOString(), origin, canonical, receipt, documentObservations, results, nativeNoJavaScript, nativeDocumentWitness, failures, conditions: "Ordinary public URL; observed apex document responses are Worker-bound, no separate closing request or direct-origin claim; real desktop/mobile Chrome; retained streamed select, source-labeled access rows, four filters, detail isolation and native form submission without JavaScript" };
 await writeFile(output + "/report.json", JSON.stringify(report, null, 2) + "\n");
 console.log(JSON.stringify(report));
 assert.deepEqual(failures, [], "Fishing access real-browser acceptance failed");

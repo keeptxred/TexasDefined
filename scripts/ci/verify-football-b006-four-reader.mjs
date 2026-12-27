@@ -940,10 +940,11 @@ export function classifyFocusedContrast(measurement){
  if(measurement.pass===1&&measurement.violation===0&&measurement.incomplete===0&&Number.isFinite(measurement.ratio)&&measurement.ratio>=4.5)return 'PASS';
  return 'UNRESOLVED';
 }
+const allReportedContrastPassed=rows=>rows.length>0&&rows.every(x=>x.status==='PASS');
 export function focusedContrastControls(){
  const ok={unique:true,visible:true,resolvedBackground:true,sameTarget:true,pass:1,violation:0,incomplete:0,ratio:5.5};assert.equal(classifyFocusedContrast(ok),'PASS');assert.equal(classifyFocusedContrast({...ok,pass:0,violation:1}),'VIOLATION');
  for(const bad of [{unique:false},{visible:false},{resolvedBackground:false},{sameTarget:false},{pass:0},{pass:2},{incomplete:1},{violation:2},{ratio:null},{ratio:4.49}])assert.equal(classifyFocusedContrast({...ok,...bad}),'UNRESOLVED');
- assert.equal(classifyFocusedContrast(null),'UNRESOLVED');return 11;
+ assert.equal(classifyFocusedContrast(null),'UNRESOLVED');assert.equal(allReportedContrastPassed([]),false);assert.equal(allReportedContrastPassed([{status:'PASS'}]),true);assert.equal(allReportedContrastPassed([{status:'PASS'},{status:'UNRESOLVED'}]),false);return 11;
 }
 async function reviewContrastNodes(page,a11y){
  const raw=a11y.incomplete.filter(r=>r.id==='color-contrast').flatMap(r=>r.nodes);
@@ -988,7 +989,7 @@ async function reviewContrastNodes(page,a11y){
    row.status=classifyFocusedContrast(row.measurement);
   }catch(error){row.error=String(error).slice(0,300);}
  }
- return {rows,allReportedColorContrastNodesPassed:rows.every(x=>x.status==='PASS'),violations:rows.filter(x=>x.status==='VIOLATION').length};
+ return {rows,allReportedColorContrastNodesPassed:allReportedContrastPassed(rows),violations:rows.filter(x=>x.status==='VIOLATION').length};
 }
 
 export async function runFour({selfTestOnly=false}={}){

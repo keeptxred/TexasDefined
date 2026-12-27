@@ -7,30 +7,26 @@ on:
       - 'scripts/ci/wait-for-fishing-access-protected-production.mjs'
       - 'scripts/ci/fishing-access-deployment-source.mjs'
       - 'scripts/ci/fishing-access-deployment-source.test.mjs'
+      - 'scripts/ci/fishing-worker-witness.mjs'
+      - 'scripts/ci/fishing-postsign-scope.mjs'
+      - '.github/workflows/deploy-production.yml'
       - '.github/workflows/verify-fishing-access-browser.yml'
-  push:
-    branches: [main]
-    paths:
-      - 'src/data/fishing/curated-access-sites.json'
-      - 'src/data/fishing/statewide-lake-network.ts'
-      - 'src/data/fishing/reused-statewide-access.ts'
-      - 'src/data/fishing/access-kind.ts'
-      - 'src/data/fishing/curated-inventory.ts'
-      - 'src/components/fishing/FishingAccessDirectory.tsx'
-      - 'scripts/ci/verify-fishing-access-browser.mjs'
-      - 'scripts/ci/wait-for-fishing-access-protected-production.mjs'
-      - 'scripts/ci/fishing-access-deployment-source.mjs'
-      - 'scripts/ci/fishing-access-deployment-source.test.mjs'
-      - '.github/workflows/verify-fishing-access-browser.yml'
+  workflow_call:
+    inputs:
+      protected_source_sha:
+        description: Exact signed source from the successful ordinary production job
+        type: string
+        required: true
   workflow_dispatch:
 
 permissions:
   contents: read
   actions: read
+  deployments: read
   statuses: read
 
 concurrency:
-  group: fishing-access-live-chrome-${{ github.event.pull_request.number || github.ref }}
+  group: fishing-access-live-chrome-${{ github.event.pull_request.number || github.sha }}
   cancel-in-progress: true
 
 jobs:
@@ -45,6 +41,7 @@ jobs:
           node-version: '22'
       - run: node --check scripts/ci/verify-fishing-access-browser.mjs
       - run: node --check scripts/ci/wait-for-fishing-access-protected-production.mjs
+      - run: node --check scripts/ci/fishing-postsign-scope.mjs
       - run: node --test scripts/ci/fishing-access-deployment-source.test.mjs
 
   browser:
@@ -60,6 +57,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           PRODUCTION_COMMIT_SHA: ${{ github.sha }}
+          FISHING_PROTECTED_CALL_SHA: ${{ inputs.protected_source_sha }}
         run: node scripts/ci/wait-for-fishing-access-protected-production.mjs
       - name: Install isolated Chrome driver without changing app dependencies
         run: |

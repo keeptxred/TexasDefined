@@ -9,6 +9,7 @@ import { absoluteUrl, buildMeta, canonicalLink, jsonLd } from '@/lib/seo';
 const canonicalPath = '/citation-guide';
 const pageUrl = absoluteUrl(texasDefinedBrand, canonicalPath);
 const description = 'How to cite TexasDefined county, property-tax, data, travel and sports reference pages, Painted Churches resources and other maintained guides, including canonical URLs, source precedence, date context and machine-readable resources.';
+const searchDescription = 'Learn how to cite Texas Defined guides and datasets using canonical URLs, source precedence, dates and machine-readable reference resources.';
 const completeFishingLakeGuideCount = COMPLETE_FISHING_LAKE_SLUGS.length;
 
 const GROUPS = [
@@ -120,7 +121,7 @@ const GROUPS = [
 
 export const Route = createFileRoute('/citation-guide')({
   head: () => ({
-    meta: buildMeta(texasDefinedBrand, { canonicalPath, title: 'How to Cite TexasDefined References & Data', description }),
+    meta: buildMeta(texasDefinedBrand, { canonicalPath, title: 'How to Cite TexasDefined References & Data', description: searchDescription }),
     links: [canonicalLink(texasDefinedBrand, canonicalPath)],
     scripts: [jsonLd({
       '@context': 'https://schema.org',
