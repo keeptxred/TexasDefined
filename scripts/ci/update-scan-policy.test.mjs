@@ -414,6 +414,7 @@ test('planner corrections retest previously missed editorial SSR links, not enti
     '/destination/moody-gardens', '/destination/davis-hill-state-park',
     '/texas-data', '/texas-data/texas-homeowners-premium-history',
     '/texas-data/texas-metro-payrolls-august-2026', '/texas-data/texas-metro-payrolls-june-2026',
+    '/sports/friday-night-lights',
     '/article/texas-cultural-regions-explained', '/article/texas-regions-explained',
     '/destination/martin-creek-lake-state-park', '/destination/martin-creek-lake-state-park-rv-area', '/explore/road-trips',
     '/fishing/species/black-crappie', '/fishing/species/bluegill',
@@ -426,6 +427,47 @@ test('planner corrections retest previously missed editorial SSR links, not enti
   assert.deepEqual(plan.regionGuidePages, ['/article/texas-regions-explained']);
   assert.equal(plan.expectedHrefsByPage['/article/texas-regions-explained'][0], '/article/texas-gulf-coast-erosion-shoreline-retreat-guide');
   assert.equal(plan.expectedHrefsByPage['/article/texas-cultural-regions-explained'][0], '/article/texas-oil-boom-wichita-falls-west-texas-rigs');
+});
+
+test('Friday Night Lights exact lazy owner and factual registry change retain required production scope', () => {
+  const route = '/sports/friday-night-lights';
+  const registry = 'ops/editorial/five-authority-refresh-groups.json';
+  const group = { id: 'football-postseason', path: route, maxReviewAgeDays: 7, lastFactReviewAt: '2026-12-19' };
+  const other = { id: 'sports-current', path: '/sports', lastFactReviewAt: '2026-12-20' };
+  const doc = (football, sports = other) => JSON.stringify({groups: [football, sports]});
+  const files = ['src/routes/sports.friday-night-lights.lazy.tsx', registry, 'scripts/data/validate-sports-editorial-authority.mjs'];
+  const actual = buildChangePlan({baseline, head, changedFiles: files, enforceCriticalCanaries: true,
+    sources: {[registry]: {before: doc(group), after: doc({...group, lastFactReviewAt: '2026-12-27'})}}});
+  assert.deepEqual(actual.fridayNightLightsPages, [route]);
+  assert.deepEqual(actual.selectedPaths, ['/texas-data', '/texas-data/texas-homeowners-premium-history',
+    '/texas-data/texas-metro-payrolls-august-2026', '/texas-data/texas-metro-payrolls-june-2026', route]);
+  for (const path of ['src/routes/sports.friday-night-lights.tsx', 'src/routes/sports.friday-night-lights.lazy.tsx',
+    'src/data/friday-night-lights-structured-data.functions.ts', 'src/data/friday-night-lights-structured-data.server.ts',
+    'scripts/data/validate-sports-editorial-authority.mjs', 'scripts/ci/verify-five-authority-responsive.mjs']) {
+    const plan = buildChangePlan({baseline, head, changedFiles: [path]});
+    assert.deepEqual(plan.fridayNightLightsPages, [route], path);
+    assert.ok(plan.selectedPaths.includes(route));
+  }
+  const registryOnly = buildChangePlan({baseline, head, changedFiles:[registry],
+    sources:{[registry]:{before:doc(group),after:doc({...group,lastFactReviewAt:'2026-12-27'})}}});
+  assert.deepEqual(registryOnly.fridayNightLightsPages,[route]);
+  const unrelated = buildChangePlan({baseline, head, changedFiles:[registry],
+    sources:{[registry]:{before:doc(group),after:doc(group,{...other,lastFactReviewAt:'2026-12-27'})}}});
+  assert.deepEqual(unrelated.fridayNightLightsPages,[]);
+  assert.deepEqual(unrelated.selectedPaths,[]);
+  const missing = buildChangePlan({baseline,head,changedFiles:[registry]});
+  assert.deepEqual(missing.fridayNightLightsPages,[route]);
+  for (const path of ['src/routes/sports.lazy.tsx','scripts/ci/verify-msr-houston-browser.mjs',
+    'src/routes/texas-high-school-football-teams_.$slug.lazy.tsx']) {
+    assert.deepEqual(buildChangePlan({baseline,head,changedFiles:[path]}).fridayNightLightsPages,[], path);
+  }
+  assert.throws(()=>buildChangePlan({baseline,head,changedFiles:[registry],
+    sources:{[registry]:{before:doc(group),after:doc({...group,maxReviewAgeDays:14})}}}), /Invalid Friday Night Lights registry owner/);
+  const previous = buildChangePlan({baseline,head,changedFiles:['src/data/texas-data-center.server.ts']});
+  const mixed = buildChangePlan({baseline,head,changedFiles:['src/data/texas-data-center.server.ts',files[0]]});
+  assert.ok(previous.selectedPaths.every(path=>mixed.selectedPaths.includes(path)), 'retain existing data canaries');
+  assert.equal(mixed.selectedPaths.length,previous.selectedPaths.length+1);
+  assert.ok(mixed.selectedPaths.length+mixed.redirectChecks.length<=PAGE_BUDGET);
 });
 
 test('Martin Creek RV edits select exact canonical page for live smoke and cache purge', () => {
