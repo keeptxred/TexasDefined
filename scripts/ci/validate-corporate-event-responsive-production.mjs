@@ -112,7 +112,9 @@ assert(existing.includes("id=\"proposal\"") && existing.includes("id=\"planning-
 assert(existing.includes("data-corporate-hydrated={clientReady ? 'true' : 'false'}")
   && existing.includes('setClientReady(true);'),
   'Corporate SSR must expose a post-mount client readiness marker without PII');
-assert(browser.includes('main#main[data-corporate-hydrated="true"]')
+assert(browser.includes('main#main [data-corporate-hydrated="true"]')
   && browser.includes(".waitFor({ state: 'visible', timeout: 25_000 })"),
   'Real Chrome must confirm hydrated interactions before filling controlled inputs');
+assert(!/<main\b/i.test(existing) && !/id=["']main["']/i.test(existing), 'Corporate reader uses the shared root main; do not duplicate the skip-link target');
+assert(browser.includes("page.locator('main').count()") && browser.includes("page.locator('[id=\"main\"]').count()") && browser.includes("head meta[name=\"description\"]"), 'Corporate Chrome must assert rendered landmark and complete description');
 console.log('Corporate events read-only Chrome mobile/tablet/desktop acceptance contract PASS');

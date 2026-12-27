@@ -78,9 +78,13 @@ try {
       // React event handlers are bound. Never fill a controlled input until
       // the page's existing mount/URL-restore effect confirms readiness.
       // This marker contains no user or organizer information.
-      await page.locator('main#main[data-corporate-hydrated="true"]')
+      await page.locator('main#main [data-corporate-hydrated="true"]')
         .waitFor({ state: 'visible', timeout: 25_000 });
+      assert.equal(await page.locator('main').count(), 1, view.name + ': exactly one main landmark is required');
+      assert.equal(await page.locator('[id="main"]').count(), 1, view.name + ': skip-link target must be unique');
+      assert.equal(await page.locator('head meta[name="description"]').getAttribute('content'), 'Find source-backed corporate event venues across Texas. Compare group size, budget and activities in Houston, DFW, Austin, San Antonio and beyond.', view.name + ': complete corporate search description required');
       result.checks.push('Live hydrated public finder and six-type educational guides');
+      result.checks.push('Single root main landmark and complete search description');
 
       const horizontalOverflow = await page.evaluate(() => ({
         documentWidth: document.documentElement.scrollWidth,
