@@ -1,0 +1,55 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {isRentalStockSnapshot,rentalVacancy,rentalStockFields} from '../../src/lib/financial/texas-rental-stock.ts';
+const read=p=>JSON.parse(readFileSync(p,'utf8'));
+const stock=read('src/data/texas-rental-stock.snapshot.json');
+const market=read('src/data/texas-investor-market.snapshot.json');
+const neutral=read('src/data/acs-2024-neutral-aggregates.json');
+const ids=market.rows.map(r=>r[0]);
+test('exact complete same-vintage state, 254 counties and all published Census places; reuses exact retained tenure',()=>{
+ assert.ok(isRentalStockSnapshot(stock,market.year,ids));
+ assert.deepEqual(stock.fields,rentalStockFields);
+ assert.deepEqual(stock.rows.map(r=>r[0]).sort(),ids.slice().sort());
+ assert.equal(stock.rows.filter(r=>r[0].startsWith('050')).length,254);
+ assert.equal(stock.rows.filter(r=>r[0].startsWith('040')).length,1);
+ assert.equal(stock.rows.length,2118);
+ for(const field of ['url','bytes','sha256'])assert.equal(stock.sources.tenure[field],neutral.sources.B25003[field]);
+ for(const r of stock.rows.filter(x=>!x[0].startsWith('040')))assert.deepEqual(r.slice(1,3),neutral.rows[r[0]].slice(8,10),r[0]);
+});
+test('no missing and zero conflation; exact Census subset and ratio fallback',()=>{
+ const a=rentalVacancy(['0400000US48',100,10,20,5,10,4]);
+ assert.equal(a.kind,'available');assert.equal(a.denominator,130);assert.equal(a.rate,20/130*100);
+ const d=Math.hypot(10,5,4);assert.equal(a.denominatorMoe,d);
+ assert.ok(Math.abs(a.moe-Math.sqrt(25-(20/130)**2*d*d)/130*100)<1e-12);assert.equal(a.method,'proportion');
+ const fallback=rentalVacancy(['0400000US48',100,10,20,0,10,4]);assert.equal(fallback.kind,'available');assert.equal(fallback.method,'ratio-fallback');assert.ok(Math.abs(fallback.moe-Math.sqrt((20/130)**2*Math.hypot(10,0,4)**2)/130*100)<1e-12);
+ const zero=rentalVacancy(['0400000US48',100,10,0,5,0,4]);assert.equal(zero.kind,'available');assert.equal(zero.rate,0);assert.equal(zero.moe,5);
+ assert.deepEqual(rentalVacancy(['0400000US48',0,15,0,15,0,15]),{kind:'unavailable',reason:'zero-denominator'});
+ assert.deepEqual(rentalVacancy(['0400000US48',10,15,0,15,0,15]),{kind:'unavailable',reason:'unstable-denominator'});
+ assert.deepEqual(rentalVacancy(['0400000US48',null,15,0,15,0,15]),{kind:'unavailable',reason:'missing-estimate'});
+ assert.deepEqual(rentalVacancy(['0400000US48',100,null,10,3,0,4]),{kind:'unavailable',reason:'missing-moe'});
+ assert.deepEqual(rentalVacancy(['0400000US48',100,10,-666666666,3,0,4]),{kind:'unavailable',reason:'missing-estimate'});
+ assert.deepEqual(rentalVacancy(['0400000US48',100,10,10,-555555555,0,4]),{kind:'unavailable',reason:'missing-moe'});
+});
+test('unknown geography, duplicate IDs, mismatched vintage/sources, unknown sentinel are fail-closed',()=>{
+ const variant=(row)=>({...stock,rows:[row,...stock.rows.slice(1)]});
+ assert.ok(!isRentalStockSnapshot(stock,2025,ids));
+ assert.ok(!isRentalStockSnapshot(stock,2024,ids.slice(1)));
+ assert.ok(!isRentalStockSnapshot({...stock,fields:['wrong']},2024,ids));
+ assert.ok(!isRentalStockSnapshot({...stock,sources:{...stock.sources,vacancy:{...stock.sources.vacancy,url:'https://example.invalid'}}},2024,ids));
+ assert.ok(!isRentalStockSnapshot(variant(stock.rows[1]),2024,ids));
+ assert.ok(!isRentalStockSnapshot(variant(['0500000US48000',0,0,0,0,0,0]),2024,ids));
+ assert.ok(!isRentalStockSnapshot(variant([stock.rows[0][0],-1,0,0,0,0,0]),2024,ids));
+ assert.ok(isRentalStockSnapshot(variant([stock.rows[0][0],-666666666,0,0,0,0,0]),2024,ids));
+});
+test('actual current county availability and withheld examples are determined by source counts, not guesswork',()=>{
+ const h=stock.rows.find(r=>r[0]==='0500000US48201');
+ const l=stock.rows.find(r=>r[0]==='0500000US48301');
+ assert.ok(h&&l);
+ assert.equal(rentalVacancy(h).kind,'available');
+ assert.deepEqual(rentalVacancy(l),{kind:'unavailable',reason:'unstable-denominator'});
+ const state=stock.rows.find(r=>r[0]==='0400000US48');
+ const r=rentalVacancy(state);
+ assert.equal(r.kind,'available');
+ assert.equal(r.rate,state[3]/(state[1]+state[3]+state[5])*100);
+});
