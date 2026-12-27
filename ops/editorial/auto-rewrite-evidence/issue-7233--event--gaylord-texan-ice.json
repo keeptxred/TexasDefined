@@ -1,12 +1,22 @@
 {
   "issue": 7233,
   "page": "/event/gaylord-texan-ice",
-  "updatedAt": "2026-12-06T22:59:15.928Z",
+  "updatedAt": "2026-12-27T01:58:53.990Z",
   "facts": [
     {
       "sourceUrl": "https://tickets.gaylordtexan.com/eventperformances.asp?evt=243",
-      "sourceQuote": "Sunday, December 6, 2026 to Sunday, January 3, 2027 Christmas Village",
-      "newCopy": "Gaylord’s ticket page lists December 6, 2026 through January 3, 2027 for ICE! at Christmas Village."
+      "sourceQuote": "Saturday, December 26, 2026 to Sunday, January 3, 2027 Christmas Village",
+      "newCopy": "Gaylord’s ticket calendar for ICE! at Christmas Village shows December 26, 2026 through January 3, 2027."
+    },
+    {
+      "sourceUrl": "https://tickets.gaylordtexan.com/eventperformances.asp?evt=243",
+      "sourceQuote": "Pricing: Select your desired date and time to see pricing.",
+      "newCopy": "Select a date and entry time to see the ticket price."
+    },
+    {
+      "sourceUrl": "https://tickets.gaylordtexan.com/eventperformances.asp?evt=243",
+      "sourceQuote": "Guests must arrive to attraction entrance at their scheduled time. No early or late admission will be permitted.",
+      "newCopy": "Arrive at the entrance at your scheduled time. Early and late entry are prohibited."
     }
   ]
 }
