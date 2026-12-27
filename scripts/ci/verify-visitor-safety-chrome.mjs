@@ -33,6 +33,26 @@ export function validate(d,s,w){
  if(s.path===camp){assert.equal(d.cardCount,72);assert.equal(d.cards.length,2);for(const c of cards){const a=d.cards.find(x=>x.name===c.name);assert.ok(a);assert.ok(a.visible);assert.ok(a.links.includes(c.source));for(const m of c.markers)assert.ok(normalize(a.text).includes(m),m);}}
 
 }
+export function validateVisitorContainerContract(event){
+ // Exactly four named, reviewed event routes share the root main. Any
+ // future addition must also update this exact contract with fresh proof.
+ const lines=[...event.matchAll(/^\s*const VisitorContainer = ([^\r\n]+);$/gm)];
+ assert.equal(lines.length,1,'Expected one named event container selection');
+ const expression=lines[0][1];
+ const grammar=/^(page\.slug === "[a-z0-9]+(?:-[a-z0-9]+)*")(?: \|\| page\.slug === "[a-z0-9]+(?:-[a-z0-9]+)*")* \? "div" : "main"$/;
+ assert.match(expression,grammar,'Only explicit named div exclusions and default main are permitted');
+ const slugs=[...expression.matchAll(/page\.slug === "([^"]+)"/g)].map(m=>m[1]);
+ const expected=['concho-christmas-tour-of-lights','fulton-oysterfest','galveston-island-shrimp-festival','gaylord-texan-ice'];
+ assert.deepEqual([...slugs].sort(),[...expected].sort(),'Exactly four previously reviewed named event exceptions required');
+ for(const slug of expected){
+  assert.ok(slugs.includes(slug),'Missing previously accepted event landmark exclusion: '+slug);
+  assert.equal(runInNewContext(expression,{page:{slug}}),'div');
+ }
+ for(const slug of ['unrelated-event-contract-control','concho-christmas-tour-of-lights-extra','gaylord-texan-ice-extra']){
+  assert.ok(!slugs.includes(slug),'Control must remain unrelated');
+  assert.equal(runInNewContext(expression,{page:{slug}}),'main');
+ }
+}
 export function validateOutletContracts(read=path=>readFileSync(path,'utf8')){
  const camping=read('src/routes/best-places-to-go-camping-in-texas.lazy.tsx'), event=read('src/routes/event.$slug.lazy.tsx'), rootSource=read('src/routes/__root.tsx');
  assert.match(rootSource,/<main id="main"/);
@@ -40,7 +60,7 @@ export function validateOutletContracts(read=path=>readFileSync(path,'utf8')){
  assert.match(camping,/<div ref=\{guideRef\}>/);
  assert.match(camping,/useEffect\(\(\) => \{[\s\S]*?guide\.dataset\.tdCampingGuideHydrated = "1";[\s\S]*?window\.dispatchEvent\(new Event\("texasdefined:camping-guide-hydrated"\)\);[\s\S]*?delete guide\.dataset\.tdCampingGuideHydrated;[\s\S]*?\}, \[\]\);/);
  assert.match(camping,/<div data-stay-nearby-slot role="group" aria-label="Places to stay before or after a Texas camping trip" \/>/);
- assert.match(event,/const VisitorContainer = page\.slug === "concho-christmas-tour-of-lights" \? "div" : "main";/);
+ validateVisitorContainerContract(event);
  assert.match(event,/<VisitorContainer className=/);assert.match(event,/<\/VisitorContainer>/);
  for(const path of ['public/expedia-travel.js','public/stay-affiliate-options.js']){
   const text=read(path), guard=text.match(/  function campingOutletPending\(\) \{[\s\S]*?\n  \}/)?.[0];
@@ -69,7 +89,20 @@ function bootstrap(){
  validate(d,s,w);
  for(const mutate of [x=>x.status=500,x=>x.worker='wrong',x=>x.width=390,x=>x.h1.push('duplicate'),x=>x.title='wrong',x=>x.description='cut',x=>x.canonical=[],x=>x.robots='noindex, follow',x=>x.overflow=2,x=>x.hydrated=false,x=>x.pageErrors=['error'],x=>x.violations=[{id:'contrast'}],x=>x.main='thin',x=>x.links=[],x=>x.cardCount=71,x=>x.cards[0].visible=false,x=>x.cards[0].links=[],x=>x.cards[0].text=x.cards[0].text.replace(cards[0].markers[8],''),x=>x.cards[1].text=x.cards[1].text.replace(cards[1].markers[5],'')]){const test=structuredClone(d);mutate(test);assert.throws(()=>validate(test,s,w));}
  validateOutletContracts();
- console.log('PASS exact 24 case matrix, 19 fail-closed controls and 16 exact outlet guard cases');
+ const event=readFileSync('src/routes/event.$slug.lazy.tsx','utf8');
+ const line=event.match(/^\s*const VisitorContainer = ([^\r\n]+);$/m)[0];
+ const extended=event.replace(line,line.replace(' ? "div"',' || page.slug === "reviewed-additional-event" ? "div"'));assert.throws(()=>validateVisitorContainerContract(extended));
+ for(const mutate of [
+  x=>x.replace(' || page.slug === "fulton-oysterfest"',''),
+  x=>x.replace(' || page.slug === "galveston-island-shrimp-festival"',''),
+  x=>x.replace(' || page.slug === "gaylord-texan-ice"',''),
+  x=>x.replace('page.slug === "concho-christmas-tour-of-lights"','page.slug === "unrelated-event-contract-control"'),
+  x=>x.replace(' ? "div" : "main"',' ? "main" : "div"'),
+  x=>x.replace(' ? "div"',' || true ? "div"'),
+  x=>x.replace(' ? "div"',' || page.slug === "fulton-oysterfest" ? "div"'),
+  x=>x.replace(' ? "div"',' || page.slug.startsWith("concho") ? "div"'),
+  x=>x+'\n'+x])assert.throws(()=>validateVisitorContainerContract(event.replace(line,()=>mutate(line))));
+ console.log('PASS exact 24 case matrix, 19 fail-closed controls, 16 exact outlet guard cases and ten event landmark mutation negatives');
 }
 if(process.argv.includes('--self-test')){bootstrap();process.exit(0)}
 bootstrap();
