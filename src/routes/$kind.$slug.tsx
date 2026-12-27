@@ -107,6 +107,9 @@ export const Route = createFileRoute('/$kind/$slug')({
     if (loaderData.entity.kind === 'county' && loaderData.entity.slug === 'collin') {
       description = 'Explore Collin County, Texas, through McKinney’s historic courthouse, Blackland Prairie history, growing communities and practical address research.';
     }
+    if (loaderData.entity.kind === 'county' && loaderData.entity.slug === 'aransas') {
+      description = 'Explore Rockport, Fulton and Aransas Bay in Aransas County, Texas. Find local history, museums, coastal attractions, county facts and visitor links.';
+    }
     const indexable = isIndexableEntityPage(loaderData.entity);
     return {
       meta: buildMeta(texasDefinedBrand, {
@@ -139,6 +142,7 @@ function sportsVenuePriority(entity: TexasEntityRecord) {
 }
 
 function searchIntentTitle(entity: TexasEntityRecord) {
+  if (entity.kind === 'county' && entity.slug === 'aransas') return 'Aransas County, Texas: Rockport, Fulton & Bays';
   if (entity.kind === 'county' && entity.slug === 'guadalupe') return 'Guadalupe County, Texas: Seguin History & Landmarks';
   if (entity.kind === 'county' && entity.slug === 'mitchell') return 'Mitchell County: Colorado City & Local History';
   if (entity.kind === 'county' && entity.slug === 'navarro') return 'Navarro County, Texas: Corsicana, Oil History & Lakes';
