@@ -56,7 +56,9 @@ concurrency:
 jobs:
   sync:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    # Both exact-branch canonical gates are sequential; the Dec 26 run needed
+    # >31 minutes including queue time. Keep both checks bounded, not skipped.
+    timeout-minutes: 60
     steps:
       - name: Check out current main
         uses: actions/checkout@v4
