@@ -50,7 +50,7 @@ async function findSuccessfulProtectedAncestor(main, source) {
   return null;
 }
 async function bindRelease(main,candidate,commitStatus,expectedCall=null){
-  const receipt=await resolveFishingWorkerReceipt(repository,candidate,commitStatus,github);
+  const receipt=await resolveFishingWorkerReceipt(repository,candidate,commitStatus,github,expectedCall);
   if(expectedCall&&(receipt.sourceSha!==expectedCall.sha||receipt.deployRun!==expectedCall.run||receipt.deployAttempt!==expectedCall.attempt))throw new Error("Reused fishing caller does not match exact signed ordinary identity.");
   const confirmedMain=(await github("/branches/main")).commit?.sha;
   if(confirmedMain!==main)throw new Error("Main changed during exact Worker receipt binding; refuse stale browser evidence.");
