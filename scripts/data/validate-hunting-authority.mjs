@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import { verifyPermitNavigationSelfTest } from './monitor-hunting-live-freshness.mjs';
+import { permitBrowserScopeSelfTest } from '../ci/verify-hunting-permit-navigation-browser.mjs';
 
 const read = (path) => fs.readFileSync(path, 'utf8');
 const requireText = (source, text, label) => {
@@ -300,6 +301,7 @@ for (const [slug, label] of [
 requireText(huntingHub, 'to="/hunting/annual-public-hunting-permit" data-hunting-aph-context="true"', 'first permit decision needs a direct internal guide');
 requireText(huntingHub, 'Texas Annual Public Hunting Permit guide</Link><ResourceLink link={HUNTING_OFFICIAL_SOURCES.aph}', 'permit context must preserve the official TPWD source alongside the explanatory guide');
 verifyPermitNavigationSelfTest();
+permitBrowserScopeSelfTest();
 for (const slug of ['public-hunting', 'annual-public-hunting-permit', 'drawn-hunts']) requireText(huntingTopicPage, `"${slug}"`, `WMA discovery missing from ${slug}`);
 requireText(huntingTopicPage, 'https://tpwd.texas.gov/huntwild/hunt/public/annual_public_hunting/search.phtml', 'WMA discovery must use official legal-game finder');
 if (huntingTopicPage.includes('/search?q=Wildlife%20Management%20Area')) throw new Error('Misleading broad WMA search was reintroduced.');

@@ -7,6 +7,7 @@ import { absoluteUrl, buildMeta, canonicalLink, jsonLd } from "@/lib/seo";
 const canonicalPath = "/sourcing-methodology";
 const reviewedAt = "2026-09-01";
 const description = "How Texas Defined selects official, primary, institutional, archival, and secondary sources; records verification dates; and separates source facts from editorial assessments.";
+const searchDescription = "How Texas Defined evaluates official, primary, archival and secondary sources, records verification dates and separates documented facts from analysis.";
 
 const SOURCE_LEVELS = [
   {
@@ -38,7 +39,7 @@ export const Route = createFileRoute(canonicalPath)({
       meta: buildMeta(texasDefinedBrand, {
         canonicalPath,
         title: "Sourcing Methodology",
-        description,
+        description: searchDescription,
       }),
       links: [canonicalLink(texasDefinedBrand, canonicalPath)],
       scripts: [jsonLd({

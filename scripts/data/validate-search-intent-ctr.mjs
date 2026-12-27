@@ -107,6 +107,22 @@ for (const token of [
   if (!destinationSnippetRoute.includes(token)) failures.push('Galveston Bay GSC CTR snippet lost: ' + token);
 }
 
+// Dallas's generated description must survive the shared 160-character cleaner.
+const dallasSnippetSource = fs.readFileSync('src/data/metro-proximity-page-data.server.ts', 'utf8');
+const dallasSnippetTemplate = dallasSnippetSource.match(/const description = isDallasThingsToDo\s*\?\s*\x60([^\x60]+)\x60/)?.[1];
+const dallasIntentTerms = ['Dallas museums', 'skyline views', 'family attractions', 'researched places', 'free or paid outings', 'parks and nearby day trips.'];
+if (!dallasSnippetTemplate || dallasSnippetTemplate.split('${optionCount}').length !== 2
+  || !dallasIntentTerms.every((term) => dallasSnippetTemplate.includes(term))) {
+  failures.push('Dallas search-intent description lost the exact generated count or reader choices.');
+} else {
+  for (const count of [0, 1, 9, 30, 99, 100, 999, 9999]) {
+    const description = dallasSnippetTemplate.replace('${optionCount}', String(count));
+    if (description.length > 160 || cleanMetaDescription(description) !== description || !description.endsWith('.')) {
+      failures.push('Dallas generated search description is incomplete at option count ' + count + '.');
+    }
+  }
+}
+
 for (const [route, description, terms] of [
   ['Naskila Leggett', casinoSnippetRoute.match(/const seoDescription = guide\.slug === "naskila-leggett"\s*\?\s*"([^"]*)"/)?.[1], ['24/7', '10314 US 59 N', 'temporary casino', '300+ electronic bingo machines']],
   ['Galveston Bay', destinationSnippetRoute.match(/destination\.slug === "galveston-bay"\s*\?\s*"([^"]*)"/)?.[1], ['largest estuary', 'shoreline access', 'Seabrook and Texas City.']],

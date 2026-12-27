@@ -5,7 +5,7 @@
  */
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
-import { mkdir, writeFile } from "node:fs/promises";
+import { mkdir, writeFile, readFile } from "node:fs/promises";
 
 const origin="https://texasdefined.com";
 const cases=[
@@ -24,45 +24,115 @@ const cases=[
 ];
 const viewports=[{name:"mobile-320",width:320,height:720,isMobile:true},
   {name:"desktop-1440",width:1440,height:900,isMobile:false}];
+const fnlOnly=process.argv.includes("--friday-night-lights-only");
+const fnlPath="/sports/friday-night-lights";
+const fnlOrigins=[origin,"https://texasdefined-site.freddy-coppola.workers.dev"];
+const fnlSources=["https://www.uiltexas.org/football","https://www.uiltexas.org/football/playoff-brackets",
+  "https://www.uiltexas.org/football/state","https://www.uiltexas.org/football/state/football-state-championships-spectator-information"];
+function fnlReviewLabel(day){
+  if(typeof day!=="string"||!/^\d{4}-\d{2}-\d{2}$/.test(day))throw Error("Invalid FNL source review date");
+  const d=new Date(day+"T00:00:00Z");
+  if(!Number.isFinite(d.getTime())||d.toISOString().slice(0,10)!==day)throw Error("Invalid FNL source review date");
+  return new Intl.DateTimeFormat("en-US",{timeZone:"UTC",month:"long",day:"numeric",year:"numeric"}).format(d);
+}
+function fnlFactMarkers(day){return [
+  "The 2026 UIL postseason is complete: the official championship schedule now reports results for all 12 divisions",
+  "November 12–14, November 19–21, November 26–28, December 3–5 and December 10–12",
+  "2A Division II to play December 9",
+  "the two larger-enrollment schools enter Division I, and the other two Division II",
+  "6A Division I on December 19 at AT&T Stadium",
+  "leaving meant buying another ticket to return",
+  "on the event day, by credit card",
+  "clear-bag policy",
+  "check the next edition's own admission, parking and bag rules before committing.",
+  "reviewed "+fnlReviewLabel(day)+"."
+];}
+function fnlEvidence(text,hrefs,day){return {facts:fnlFactMarkers(day).filter(marker=>!text.includes(marker)),sources:fnlSources.filter(url=>!hrefs.includes(url))};}
+const activeCases=fnlOnly?cases.filter(c=>c.path===fnlPath):cases;
+const activeOrigins=fnlOnly?fnlOrigins:[origin];
 if(process.argv.includes("--self-test")){
   assert.equal(cases.length,6);
   assert.deepEqual(viewports.map(v=>v.width),[320,1440]);
   assert.equal(new Set(cases.map(c=>c.path)).size,6);
   assert.ok(cases.every(c=>c.heading&&c.marker&&c.minimumSources>0));
-  console.log("PASS all five hubs + sports original article targeted Chrome contract");
+  assert.equal(activeCases.length,fnlOnly?1:6);
+  assert.equal(activeOrigins.length,fnlOnly?2:1);
+  assert.equal(fnlOrigins.length*viewports.length,4);
+  const day="2026-12-27",facts=fnlFactMarkers(day),complete=facts.join(" ");
+  assert.deepEqual(fnlEvidence(complete,fnlSources,day),{facts:[],sources:[]});
+  for(const fact of facts)assert.deepEqual(fnlEvidence(complete.replace(fact,""),fnlSources,day).facts,[fact]);
+  for(const source of fnlSources)assert.deepEqual(fnlEvidence(complete,fnlSources.filter(x=>x!==source),day).sources,[source]);
+  assert.throws(()=>fnlReviewLabel("2026-02-30"));
+  assert.equal(fnlEvidence(complete,fnlSources,"2026-12-28").facts.length,1);
+  console.log("PASS all five hubs + exact four-case FNL Chrome contract and source/date negatives");
   process.exit(0);
 }
 const require=createRequire(import.meta.url);
 const {chromium}=require(process.env.PLAYWRIGHT_CORE_PATH||
   "/tmp/texasdefined-five-hub-qa/node_modules/playwright-core");
-const base="artifacts/five-hub-responsive";
+const base=fnlOnly?"artifacts/friday-night-lights-responsive":"artifacts/five-hub-responsive";
+let reviewDay=null,expectedWorker=null;
+if(fnlOnly){
+  expectedWorker=process.env.EXPECTED_DEPLOYED_WORKER_VERSION||"";
+  if(!/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i.test(expectedWorker))throw Error("FNL expected deployed Worker is required");
+  if(!/^[a-f0-9]{40}$/i.test(process.env.GITHUB_SHA||""))throw Error("FNL exact deployment source SHA is required");
+  const registry=JSON.parse(await readFile("ops/editorial/five-authority-refresh-groups.json","utf8"));
+  const groups=registry.groups.filter(g=>g.id==="football-postseason"&&g.path===fnlPath);
+  if(groups.length!==1||groups[0].maxReviewAgeDays!==7)throw Error("FNL missing strict source registry owner");
+  reviewDay=groups[0].lastFactReviewAt;fnlReviewLabel(reviewDay);
+}
 await mkdir(base,{recursive:true});
 const report={runAt:new Date().toISOString(),sha:process.env.GITHUB_SHA||"",checks:[],
-  failures:[],versions:[],urls:[]};
+  failures:[],versions:[],urls:[],...(fnlOnly?{scope:"fnl-only",expectedWorker,reviewDay}:{})};
 const browser=await chromium.launch({
   executablePath:process.env.CHROME_BIN||"/usr/bin/google-chrome",headless:true,
   args:["--no-sandbox","--disable-dev-shm-usage"]
 });
+async function fnlBoundaryProof(phase){
+  const proof=[];
+  for(const activeOrigin of fnlOrigins){
+    const context=await browser.newContext();
+    try{
+      const response=await context.request.get(activeOrigin+fnlPath+"?__td_fnl_boundary="+
+        encodeURIComponent(process.env.GITHUB_RUN_ID+"-"+phase),{timeout:15000,maxRedirects:0,headers:{"cache-control":"no-cache"}});
+      const worker=response.headers()["x-texasdefined-worker-version"]||null;
+      const cache=response.headers()["cf-cache-status"]||"",age=response.headers()["age"];
+      const pass=response.status()===200&&worker===expectedWorker&&new URL(response.url()).origin===activeOrigin&&
+        !["HIT","STALE","UPDATING"].includes(cache.toUpperCase())&&(!age||Number(age)===0);
+      proof.push({origin:activeOrigin,status:response.status(),worker,cache,age:age||null,pass});
+      if(!pass)report.failures.push({label:"FNL "+phase+" exact fresh Worker",origin:activeOrigin});
+    }catch(e){proof.push({origin:activeOrigin,pass:false});report.failures.push({label:"FNL "+phase+" boundary",origin:activeOrigin,evidence:String(e).slice(0,350)});}
+    finally{await context.close();}
+  }
+  return proof;
+}
 try{
-  for(const spec of cases) for(const viewport of viewports){
+  if(fnlOnly)report.openingOriginProof=await fnlBoundaryProof("opening");
+  for(const activeOrigin of activeOrigins) for(const spec of activeCases) for(const viewport of viewports){
     const context=await browser.newContext({viewport:{width:viewport.width,height:viewport.height},
       isMobile:viewport.isMobile,hasTouch:viewport.isMobile,deviceScaleFactor:1});
     await context.route(/googletagmanager|google-analytics|doubleclick\.net|facebook\.com\/tr|\/api\/analytics|\/api\/track/i,r=>r.abort());
     const page=await context.newPage();
     const errors=[];page.on("pageerror",e=>errors.push(e.message.slice(0,250)));
-    const rec={path:spec.path,viewport:viewport.name,width:viewport.width,checks:[],screenshot:null,workerVersion:null};
+    const rec={path:spec.path,viewport:viewport.name,width:viewport.width,checks:[],screenshot:null,workerVersion:null,...(fnlOnly?{origin:activeOrigin}:{})};
     const verify=(label,pass,evidence="")=>{
       rec.checks.push({label,pass:Boolean(pass),evidence:String(evidence).slice(0,200)});
       if(!pass)report.failures.push({path:spec.path,viewport:viewport.name,label,evidence:String(evidence).slice(0,300)});
     };
     try{
-      const url=origin+spec.path+"?__td_browser_authority="+encodeURIComponent(
+      const url=activeOrigin+spec.path+"?__td_browser_authority="+encodeURIComponent(
         (process.env.GITHUB_RUN_ID||"manual")+"-"+viewport.name+"-"+spec.path.replace(/\W+/g,"-"));
       const response=await page.goto(url,{waitUntil:"domcontentloaded",timeout:45000});
       rec.workerVersion=response?.headers()["x-texasdefined-worker-version"]??null;
       report.versions.push(rec.workerVersion);
       report.urls.push(response?.url());
       verify("HTTP 200",response?.status()===200,response?.status());
+      if(fnlOnly){
+        verify("exact response origin",new URL(response?.url()||origin).origin===activeOrigin,response?.url());
+        verify("exact deployed Worker",rec.workerVersion===expectedWorker,rec.workerVersion);
+        const cache=response?.headers()["cf-cache-status"]||"",age=response?.headers()["age"];
+        verify("fresh document",!["HIT","STALE","UPDATING"].includes(cache.toUpperCase())&&(!age||Number(age)===0),cache+" age="+(age||"none"));
+      }
       // The shared header's mobile toggle is disabled during SSR and becomes
       // enabled only after React hydrates. Don't certify an SSR-only pre-hydration
       // snapshot that is about to be replaced by a route Suspense boundary.
@@ -83,6 +153,15 @@ try{
       verify("specific heading",spec.heading.test(h1),h1);
       const visible=await page.locator("main").innerText();
       verify("source-backed editorial module visible",visible.includes(spec.marker),spec.marker);
+      if(fnlOnly){
+        const hrefs=await page.locator('main a[href]').evaluateAll(els=>els.map(el=>el.getAttribute("href")));
+        const missing=fnlEvidence(visible,hrefs,reviewDay);
+        verify("exact completed-season and dated source facts",missing.facts.length===0,JSON.stringify(missing.facts));
+        verify("all four official UIL source links",missing.sources.length===0,JSON.stringify(missing.sources));
+        verify("sports breadcrumb reciprocal context",hrefs.includes("/sports"));
+        verify("exact descriptive metadata",await page.title()==="Texas High School Football: Friday Night Lights, Traditions & Game-Day Guide"&&
+          await page.locator('meta[name="description"]').getAttribute("content")==="Explore Texas high school football traditions, six-man and 11-man games, homecoming, playoffs, stadiums and practical game-day planning.");
+      }
       if(spec.anchor)verify("specific section anchored",await page.locator(spec.anchor).count()===1,spec.anchor);
       const canonical=await page.locator('link[rel="canonical"]').getAttribute("href");
       verify("canonical exact",canonical===origin+spec.path,canonical);
@@ -173,7 +252,7 @@ try{
         JSON.stringify(dimensions));
       verify("no uncaught runtime JS errors",errors.length===0,errors.join(" | "));
       rec.screenshot=base+"/"+spec.path.replace(/^\/|\/$/g,"").replaceAll("/","-")+
-        "-"+viewport.name+".png";
+        "-"+(fnlOnly?(activeOrigin===origin?"apex-":"worker-"):"")+viewport.name+".png";
       await page.screenshot({path:rec.screenshot,animations:"disabled",fullPage:false});
     }catch(e){
       report.failures.push({path:spec.path,viewport:viewport.name,label:"Chrome execution",evidence:String(e).slice(0,350)});
@@ -182,11 +261,21 @@ try{
       await context.close();
     }
   }
+  if(fnlOnly)report.closingOriginProof=await fnlBoundaryProof("closing");
 }finally{await browser.close();}
 const versions=[...new Set(report.versions.filter(Boolean))];
 if(report.versions.some(v=>!v)||versions.length!==1)
-  report.failures.push({label:"single immutable Worker version across all 12 Chrome cases",
+  report.failures.push({label:"single immutable Worker version across all Chrome cases",
     evidence:JSON.stringify(report.versions)});
+if(fnlOnly){
+  const expectedPairs=new Set(fnlOrigins.flatMap(o=>viewports.map(v=>o+"|"+v.width)));
+  const pairs=new Set(report.checks.map(c=>c.origin+"|"+c.width));
+  if(![report.openingOriginProof,report.closingOriginProof].every(rows=>rows?.length===2&&rows.every(r=>r.pass)&&new Set(rows.map(r=>r.origin)).size===2)||
+     report.checks.length!==4||report.versions.length!==4||versions[0]!==expectedWorker||
+     pairs.size!==4||[...expectedPairs].some(x=>!pairs.has(x))||
+     report.checks.some(c=>c.path!==fnlPath||!c.screenshot||c.checks.length<10||c.checks.some(check=>!check.pass)))
+    report.failures.push({label:"strict four-case FNL exact source/Worker/screenshots contract"});
+}
 await writeFile(base+"/report.json",JSON.stringify(report,null,2)+"\n");
 console.log("FIVE_HUB_CHROME_SUMMARY "+JSON.stringify({cases:report.checks.length,
   assertions:report.checks.reduce((n,x)=>n+x.checks.length,0),failures:report.failures,

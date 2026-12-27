@@ -19,6 +19,9 @@ permissions:
 
 jobs:
   deploy:
+    outputs:
+      fishing_lakes: ${{ steps.fishing_postsign_scope.outputs.lakes }}
+      fishing_access: ${{ steps.fishing_postsign_scope.outputs.access }}
     # Keep every Worker publish and its blocking runtime checks serialized.
     # The separately queued GSC follow-up must not hold this lock and suppress
     # subsequent main-branch releases after the Worker is already verified.
@@ -87,6 +90,10 @@ jobs:
       - name: Plan change-scoped production verification
         id: change_scope
         run: node scripts/ci/production-change-scope.mjs
+
+      - name: Resolve exact fishing post-signing scope
+        id: fishing_postsign_scope
+        run: node scripts/ci/fishing-postsign-scope.mjs
 
       - name: Preserve production change plan
         uses: actions/upload-artifact@v4
@@ -1492,6 +1499,71 @@ jobs:
           node scripts/ci/verify-el-paso-fredericksburg-release.mjs 2>&1 | tee -a .artifacts/city-sitemap-live-evidence.log
           node scripts/ci/verify-authority-category-live.mjs 2>&1 | tee -a .artifacts/city-sitemap-live-evidence.log
 
+      # The previous signed Friday Night Lights release selected only critical
+      # Texas Data canaries. Require the exact affected reader in ordinary Chrome
+      # on both public origins; never rerun the broad five-hub review.
+      - name: Verify changed Friday Night Lights reader on both origins in Chrome
+        id: live_fnl_browser
+        if: ${{ always() && steps.live_base.outcome == 'success' }}
+        env:
+          EXPECTED_DEPLOYED_WORKER_VERSION: ${{ steps.deployed_worker_version.outputs.version_id }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if node --input-type=module -e 'import fs from "node:fs"; const p=JSON.parse(fs.readFileSync(".artifacts/production-change-plan.json","utf8")); const r="/sports/friday-night-lights"; if(p.head!==process.env.GITHUB_SHA||!Array.isArray(p.fridayNightLightsPages)||!Array.isArray(p.selectedPaths)||p.fridayNightLightsPages.length>1||p.fridayNightLightsPages.some(x=>x!==r||!p.selectedPaths.includes(x)))process.exit(1); process.exit(p.fridayNightLightsPages.length===1?0:10)'; then
+            echo "required=true" >> "$GITHUB_OUTPUT"
+          else
+            code=$?
+            if [[ "$code" != 10 ]]; then exit "$code"; fi
+            echo "required=false" >> "$GITHUB_OUTPUT"
+            echo "No Friday Night Lights source change in the current production plan."
+            exit 0
+          fi
+          export CHROME_BIN="$(command -v google-chrome || command -v chromium || command -v chromium-browser)"
+          test -n "$CHROME_BIN"
+          npm install --prefix /tmp/texasdefined-five-hub-qa --no-save --no-package-lock --ignore-scripts playwright-core@1.56.1
+          timeout --signal=TERM --kill-after=15s 300s node scripts/ci/verify-five-authority-responsive.mjs --friday-night-lights-only
+
+      - name: Preserve exact four-case Friday Night Lights browser evidence
+        if: ${{ always() && steps.live_fnl_browser.outputs.required == 'true' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: friday-night-lights-responsive-${{ github.run_id }}
+          path: artifacts/friday-night-lights-responsive/
+          if-no-files-found: error
+          retention-days: 14
+
+      # Exact reader-SEO release acceptance, independent of the generic page budget.
+      - name: Verify scoped reader SEO in current signed Chrome
+        id: live_reader_seo_browser
+        if: ${{ always() && steps.live_base.outcome == 'success' }}
+        env:
+          EXPECTED_DEPLOYED_WORKER_VERSION: ${{ steps.deployed_worker_version.outputs.version_id }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if node --input-type=module -e 'import fs from "node:fs"; import {readerSeoPaths} from "./scripts/ci/reader-seo-release-scope.mjs"; import assert from "node:assert/strict"; const p=JSON.parse(fs.readFileSync(".artifacts/production-change-plan.json","utf8")); assert.equal(p.head,process.env.GITHUB_SHA); assert.deepEqual(p.readerSeoPages,readerSeoPaths(p.changedFiles)); assert.ok(p.readerSeoPages.length<=15); process.exit(p.readerSeoPages.length?0:10)'; then
+            echo "required=true" >> "$GITHUB_OUTPUT"
+          else
+            code=$?
+            if [[ "$code" != 10 ]]; then exit "$code"; fi
+            echo "required=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          export CHROME_BIN="$(command -v google-chrome || command -v chromium || command -v chromium-browser)"
+          test -n "$CHROME_BIN"
+          if [ ! -d /tmp/texasdefined-five-hub-qa/node_modules/playwright-core ]; then npm install --prefix /tmp/texasdefined-five-hub-qa --no-save --no-package-lock --ignore-scripts playwright-core@1.56.1; fi
+          timeout --signal=TERM --kill-after=15s 600s node scripts/ci/verify-reader-seo-production.mjs
+
+      - name: Preserve exact scoped reader SEO browser evidence
+        if: ${{ always() && steps.live_reader_seo_browser.outputs.required == 'true' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: scoped-reader-seo-responsive-${{ github.run_id }}
+          path: artifacts/scoped-reader-seo-responsive/
+          if-no-files-found: error
+          retention-days: 14
+
       # Dedicated rail authority acceptance: this route must be a real,
       # indexable 200-page on both public origins, beyond just compiling a bundle.
       - name: Verify Texas State Railroad authority on both production origins
@@ -1550,6 +1622,8 @@ jobs:
       - name: Verify hunting hub and turkey guide in desktop/mobile Chrome
         id: live_hunting_visual
         if: ${{ always() && steps.live_base.outcome == 'success' }}
+        env:
+          EXPECTED_DEPLOYED_WORKER_VERSION: ${{ steps.deployed_worker_version.outputs.version_id }}
         shell: bash
         run: |
           set -euo pipefail
@@ -1581,6 +1655,14 @@ jobs:
           # Exact live XML lastmod plus both canonical and cache-bypassed deer SSR.
           # Bounded to hunting release scope under the existing single deploy lock.
           node scripts/data/verify-hunting-production.mjs
+          # Only the exact permit-navigation owners require these three detail readers.
+          if node scripts/ci/verify-hunting-permit-navigation-browser.mjs --scope-only; then
+            CHROME_BIN="$CHROME_BIN" timeout --signal=TERM --kill-after=15s 300s node scripts/ci/verify-hunting-permit-navigation-browser.mjs
+          else
+            decision=$?
+            if [[ "$decision" != 10 ]]; then exit "$decision"; fi
+            echo 'No permit-navigation owner changed; skip exact detail readers.'
+          fi
 
       - name: Preserve hunting desktop and mobile visual proof
         if: ${{ always() && steps.live_hunting_visual.outcome != 'skipped' }}
@@ -2014,3 +2096,29 @@ jobs:
     uses: ./.github/workflows/verify-gsc-manual-next-production.yml
     permissions:
       contents: read
+
+  verify-fishing-lakes-postsign:
+    name: Verify changed fishing lakes after signed production
+    needs: deploy
+    if: ${{ needs.deploy.result == 'success' && github.ref == 'refs/heads/main' && needs.deploy.outputs.fishing_lakes == 'true' }}
+    uses: ./.github/workflows/verify-fishing-lakes-directory-browser.yml
+    with:
+      protected_source_sha: ${{ github.sha }}
+    permissions:
+      contents: read
+      actions: read
+      deployments: read
+      statuses: write
+
+  verify-fishing-access-postsign:
+    name: Verify changed fishing access after signed production
+    needs: deploy
+    if: ${{ needs.deploy.result == 'success' && github.ref == 'refs/heads/main' && needs.deploy.outputs.fishing_access == 'true' }}
+    uses: ./.github/workflows/verify-fishing-access-browser.yml
+    with:
+      protected_source_sha: ${{ github.sha }}
+    permissions:
+      contents: read
+      actions: read
+      deployments: read
+      statuses: read
