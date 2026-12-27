@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import { verifyPermitNavigation, verifyPermitNavigationSelfTest } from './monitor-hunting-live-freshness.mjs';
 
 const speciesSeasons = JSON.parse(fs.readFileSync('src/data/hunting/species-season-calendar.json', 'utf8'));
 const deerSeasons = JSON.parse(fs.readFileSync('src/data/hunting/deer-season-dates.json', 'utf8'));
@@ -26,10 +27,19 @@ const userAgent = 'TexasDefined-Hunting-Production-Smoke/3.1';
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 const cacheBypass = process.env.GITHUB_SHA || Date.now().toString(36);
 
+const rawPermitPaths = new Set(['/hunting/public-hunting', '/hunting/annual-public-hunting-permit', '/hunting/drawn-hunts']);
 const representativeTopics = [
   {
     path: '/hunting/public-hunting',
     needles: ['Where Can You Hunt on Public Land in Texas?', 'TPWD season source', 'Texas Parks and Wildlife', 'Current official sources'],
+  },
+  {
+    path: '/hunting/annual-public-hunting-permit',
+    needles: ['Texas Annual Public Hunting Permit (APH) Guide', 'TPWD season source', 'Current official sources'],
+  },
+  {
+    path: '/hunting/drawn-hunts',
+    needles: ['Texas Drawn Hunts Guide', 'TPWD season source', 'Current official sources'],
   },
   {
     path: '/hunting/texas-hunting-license',
@@ -136,6 +146,7 @@ function findDeerHeroImageTag(html) {
 }
 
 if (process.argv.includes('--self-test')) {
+  verifyPermitNavigationSelfTest();
   const fullAlt = '<img src="/white-tail.jpg" width="1000" alt="Close view of a white-tailed buck standing in tall grass" loading="eager" fetchpriority="high">';
   const reordered = '<IMG loading="eager" ALT="Close view of a white-tailed buck standing in tall grass" fetchPriority="high" src="/white-tail.jpg">';
   assert.equal(findDeerHeroImageTag(fullAlt), fullAlt);
@@ -207,11 +218,13 @@ function requireText(body, needle, label) {
 }
 
 async function verify() {
-  const [hub, sitemap, ...topicBodies] = await Promise.all([
-    fetchDocument('/hunting'),
+  const [hubHtml, sitemap, ...topicBodies] = await Promise.all([
+    fetchDocument('/hunting', true, true),
     fetchDocument('/sitemap.xml'),
-    ...representativeTopics.map(({ path }) => fetchDocument(path)),
+    ...representativeTopics.map(({ path }) => fetchDocument(path, true, rawPermitPaths.has(path))),
   ]);
+  verifyPermitNavigation(hubHtml, '/hunting', 'protected release');
+  const hub = extractVisibleText(hubHtml);
 
   requireText(hub, 'Hunting Texas: licenses, public land, species and season planning', 'Hunting hub');
   requireText(hub, 'Texas Parks and Wildlife', 'Hunting hub');
@@ -232,7 +245,8 @@ async function verify() {
   requireText(hub, 'White-tailed deer', 'Hunting hub');
 
   representativeTopics.forEach((topic, index) => {
-    const visibleText = topicBodies[index];
+    if (rawPermitPaths.has(topic.path)) verifyPermitNavigation(topicBodies[index], topic.path, 'protected release');
+    const visibleText = rawPermitPaths.has(topic.path) ? extractVisibleText(topicBodies[index]) : topicBodies[index];
     for (const needle of topic.needles) requireText(visibleText, needle, topic.path);
   });
 
