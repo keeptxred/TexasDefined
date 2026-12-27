@@ -39,7 +39,37 @@ const revisedDistrictSixPrograms = [
   'Maypearl', 'Scurry-Rosser', 'Trinity Leadership Cedar Hill',
 ];
 
+// Exact B006 outcome source labels must survive the built Worker renderer, not just a JS fixture.
+const b006OutcomeRenderChecks = new Map([
+  ['/texas-high-school-football-teams/blanco', {opponent:"San Antonio Young Men's Leadership Academy",date:'2026-10-23'}],
+  ['/texas-high-school-football-teams/blanket', {opponent:'Mullin',date:'2026-10-22',original:'(originally listed Oct 23, 2026)'}],
+  ['/texas-high-school-football-teams/blooming-grove', {opponent:'Buffalo',date:'2026-11-06'}],
+  ['/texas-high-school-football-teams/bloomington', {opponent:'Ganado',date:'2026-11-06'}],
+]);
+function b006ExactRenderedLabels(body, check) {
+  const anchors=body.match(/<a\b[^>]*>/gi)||[];
+  const decode=value=>value.replace(/&#x27;|&#39;|&apos;/gi,"'").replace(/&quot;/gi,'"').replace(/&amp;/gi,'&');
+  const labels=anchors.map(tag=>tag.match(/\baria-label="([^"]*)"/i)?.[1]).filter(Boolean).map(decode);
+  return ['First','Second'].every(kind=>labels.filter(value=>value===kind+' source for '+check.opponent+', '+check.date).length===1)
+    && !labels.some(value=>/^(First|Second) source for .*\$\{/.test(value))
+    && (!check.original||body.replace(/<!--[^]*?-->/g,'').includes(check.original));
+}
+const b006Fixture={opponent:"San Antonio Young Men's Leadership Academy",date:'2026-10-23'};
+const b006Good='<a aria-label="First source for San Antonio Young Men&#x27;s Leadership Academy, 2026-10-23">First</a><a aria-label="Second source for San Antonio Young Men&#x27;s Leadership Academy, 2026-10-23">Second</a>';
+const b006Literal='<a aria-label="First source for ${row.opponent}, ${row.outcomeDate}">First</a><a aria-label="Second source for ${row.opponent}, ${row.outcomeDate}">Second</a>';
+const b006Mullin={opponent:'Mullin',date:'2026-10-22',original:'(originally listed Oct 23, 2026)'};
+const b006MullinGood='<a aria-label="First source for Mullin, 2026-10-22">First</a><a aria-label="Second source for Mullin, 2026-10-22">Second</a> (originally listed Oct 23, 2026)';
+if (!b006ExactRenderedLabels(b006Good,b006Fixture)||b006ExactRenderedLabels(b006Literal,b006Fixture)
+  || b006ExactRenderedLabels(b006Good.replace('Second source','Wrong source'),b006Fixture)
+  || b006ExactRenderedLabels(b006Good+b006Good,b006Fixture)
+  || !b006ExactRenderedLabels(b006MullinGood,b006Mullin)
+  || b006ExactRenderedLabels(b006MullinGood.replace('Oct 23, 2026','Oct 22, 2026'),b006Mullin)) throw Error('B006 rendered label fixture failed');
+
 const smokeTargets = [
+  { path: '/texas-high-school-football-teams/blanco', requiredText: 'Additional reviewed outcome sources', label: 'B006 blanco exact source-pair rendered group' },
+  { path: '/texas-high-school-football-teams/blanket', requiredText: 'Additional reviewed outcome sources', label: 'B006 blanket exact source-pair rendered group' },
+  { path: '/texas-high-school-football-teams/blooming-grove', requiredText: 'Additional reviewed outcome sources', label: 'B006 blooming-grove exact source-pair rendered group' },
+  { path: '/texas-high-school-football-teams/bloomington', requiredText: 'Additional reviewed outcome sources', label: 'B006 bloomington exact source-pair rendered group' },
   { path: heldMesquitePtaaPath, requiredText: 'not a current assignment', label: 'held Mesquite PTAA serves factual current status instead of active team copy' },
   { path: revisedDistrictSixPath, requiredText: 'https://www.uiltexas.org/files/alignments/3AD2FB_Rvsd3-31.pdf', label: 'District 6 renders the revised official UIL alignment' },
   { path: '/explore/painted-churches/people', requiredText: 'Artists, architects, restorers and researchers.', label: 'Painted Church people hub' },
@@ -518,6 +548,8 @@ async function checkRenderRoute(group, attemptToken, timeoutMs = requestTimeoutM
       if (missingChecks.length) {
         return `${group.path} returned HTTP 200 without required marker(s): ${missingChecks.map((check) => `${check.label}=${check.requiredText}`).join(', ')}`;
       }
+      const b006Evidence = b006OutcomeRenderChecks.get(group.path);
+      if (b006Evidence && !b006ExactRenderedLabels(body,b006Evidence)) return group.path+' did not render exact contextual B006 source-pair labels and date';
       // The Bing-only XML must contain the exact evolving Google-staged cohort,
       // not merely the expected example URL. Fail BEFORE deploying any mismatch.
       if (group.path === '/sitemap-bing-football.xml') {
