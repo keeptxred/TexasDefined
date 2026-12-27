@@ -22,8 +22,8 @@ if(process.argv.includes("--check-bootstrap"))process.exit(0);
 if(process.argv.includes("--check-source")){
  const rows=[];
  for(const pin of ledgerEvidence.sourceProof){
-  const r=await fetch(pin.url,{redirect:"manual",headers:{Accept:"text/html","User-Agent":"Mozilla/5.0"},signal:AbortSignal.timeout(25000)});assert.equal(r.status,200,pin.url);assert.equal(r.url,pin.url);assert.match(r.headers.get("content-type")||"",/text\/html/i);
-  const b=Buffer.from(await r.arrayBuffer());assert.ok(b.length<=850000);assert.equal(b.length,pin.bytes,pin.url);assert.equal(digest(b),pin.sha256,pin.url);
+  const r=await fetch(pin.url,{redirect:"manual",headers:{Accept:"text/html","User-Agent":"Mozilla/5.0","Accept-Encoding":"identity"},signal:AbortSignal.timeout(25000)});assert.equal(r.status,200,pin.url);assert.equal(r.url,pin.url);assert.match(r.headers.get("content-type")||"",/text\/html/i);
+  const b=Buffer.from(await r.arrayBuffer());assert.ok(b.length<=850000);const raw=b.toString("utf8");console.log(JSON.stringify({source:pin.url,status:r.status,contentType:r.headers.get("content-type"),contentEncoding:r.headers.get("content-encoding"),bytes:b.length,sha256:digest(b),expectedBytes:pin.bytes,hasHtmlTitle:/<title\b/i.test(raw),hasEventIdentity:/Galveston Island Shrimp Festival/i.test(raw),hasChallengeMarker:/cf-chl-|Just a moment|captcha/i.test(raw),gzipMagic:b[0]===31&&b[1]===139}));assert.equal(b.length,pin.bytes,pin.url);assert.equal(digest(b),pin.sha256,pin.url);
   const plain=b.toString("utf8").replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi," ").replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi," ").replace(/<[^>]+>/g," ").replace(/&nbsp;|&#160;/g," ").replace(/&amp;/g,"&").replace(/&quot;/g,'"').replace(/&#8211;|&ndash;/g,"–").replace(/\s+/g," ").trim();
   for(const fact of ledgerEvidence.facts.filter(x=>x.sourceUrl===pin.url))assert.ok(plain.includes(fact.sourceQuote),"exact official quoted fragment missing: "+fact.sourceUrl+": "+fact.sourceQuote);
   rows.push({url:pin.url,bytes:b.length,sha256:digest(b)});
