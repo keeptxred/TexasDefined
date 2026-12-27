@@ -19,7 +19,7 @@ const records: ChristmasExtendedRecord[] = [
     "endDate": "2027-01-03",
     "venue": "Gaylord Texan Resort & Convention Center · Lake Grapevine",
     "officialUrl": "https://tickets.gaylordtexan.com/eventperformances.asp?evt=243",
-    "sourceCheckedAt": "2026-11-24",
+    "sourceCheckedAt": "2026-12-27",
     "seoTitle": "Gaylord Texan ICE! 2026: Harry Potter, Tickets & Grapevine Christmas",
     "seoDescription": "Plan Gaylord Texan ICE! featuring Harry Potter, Nov. 13, 2026–Jan. 3, 2027: timed tickets, cold-room advice, resort attractions and a Grapevine holiday weekend.",
     "whyItMatters": "ICE! is a ticketed resort attraction, not the free historic Grapevine Main Street Christmas experience. In the 2026–27 season, Gaylord Texan displays ice-carved scenes themed to Harry Potter in a temperature-controlled cold room with ice slides, with separate resort holiday offerings. It is especially worthwhile for travelers who want to pair a centerpiece indoor experience with a full Grapevine Christmas trip.",
@@ -48,7 +48,7 @@ const records: ChristmasExtendedRecord[] = [
     planningSections: [
       {
         title: "Book the exact ICE! time, not just the holiday resort visit",
-        "body": "Gaylord’s ticket calendar for ICE! at Christmas Village shows December 26, 2026 through January 3, 2027. Select a date and entry time to see the ticket price. Arrive at the entrance at your scheduled time. Early and late entry are prohibited. Children ages three and under enter free; guests under 18 must be accompanied by a paid adult. Tickets are non-refundable, and parking charges and taxes are additional. A resort hotel reservation is not by itself an ICE! ticket."
+        "body": "The resort publishes the full November 13, 2026–January 3, 2027 season. The ticket calendar displays a rolling window for remaining dates; select a date and entry time to check current availability and pricing. Arrive at your scheduled time because early or late entry is not permitted. Children ages three and under enter free; guests under 18 must be accompanied by a paid adult. Tickets are non-refundable, and parking charges and taxes are additional. A resort hotel reservation is not by itself an ICE! ticket."
       },
       {
         title: "Prepare for the cold-room experience",
@@ -68,7 +68,7 @@ const records: ChristmasExtendedRecord[] = [
       },
       {
         title: "Compare lodging without implying event access",
-        "body": "Hotel stays may simplify an evening visit but are optional. The resort has a time-limited Cyber Sale for eligible room/ICE! holiday packages with a November 30 booking deadline and travel dates through January 3; do not assume every room rate includes admission. Compare the package’s explicit ICE! tickets and restrictions against separate tickets plus non-resort lodging. General hotel affiliate links elsewhere on TexasDefined are not ICE! admission."
+        "body": "Hotel stays may simplify an evening visit but are optional. The earlier holiday Cyber Sale has ended; do not assume its advertised discount or package availability is still offered, or that every room rate includes admission. Compare the package’s explicit ICE! tickets and restrictions against separate tickets plus non-resort lodging. General hotel affiliate links elsewhere on TexasDefined are not ICE! admission."
       }
     ],
     relatedLinks: [
@@ -101,10 +101,6 @@ const records: ChristmasExtendedRecord[] = [
       {
         "label": "Gaylord Texan direct dated ICE! tickets, entry rules and 2026–27 calendar",
         "url": "https://tickets.gaylordtexan.com/eventperformances.asp?evt=243"
-      },
-      {
-        "label": "Gaylord Texan November 30 booking-deadline package",
-        "url": "https://www.marriott.com/offers/cyber-sale-on-ice-packages-holiday-stays-off-260149/dalgt-gaylord-texan-resort-and-convention-center"
       },
       {
         "label": "Gaylord Hotels 2026 ICE! themed announcements",
