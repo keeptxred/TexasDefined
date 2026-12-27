@@ -1,6 +1,9 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { compareIncludesSource, protectedProductionState } from "./fishing-access-deployment-source.mjs";
+import { spawnSync } from "node:child_process";
+import { fishingPostsignScope, FISHING_SCOPE } from "./fishing-postsign-scope.mjs";
+import { resolveFishingWorkerReceipt, requireFishingDocument, parseFishingReceipt, observeFishingDocuments, verifyFishingDocuments } from "./fishing-worker-witness.mjs";
+import { compareIncludesSource, protectedProductionState, shouldScanProtectedAncestor } from "./fishing-access-deployment-source.mjs";
 
 test("only same or ahead commits qualify as source descendants", () => {
   assert.equal(compareIncludesSource({ status: "ahead", ahead_by: 1 }), true);
@@ -16,3 +19,167 @@ test("never mistake unrelated or incomplete checks for protected production", ()
   assert.equal(protectedProductionState({statuses:[{context:"texasdefined-production",state:"failure"}]}), "failure");
   assert.equal(protectedProductionState({statuses:[{context:"texasdefined-production",state:"success"}]}), "success");
 });
+
+test("the final bounded observation checks a successful source ancestor", () => {
+  const scans=[];let last=0;
+  for(let attempt=1;attempt<=144;attempt++){
+    if(shouldScanProtectedAncestor(attempt,last,144)){scans.push(attempt);last=attempt;}
+  }
+  assert.deepEqual(scans,[...Array.from({length:24},(_,i)=>1+6*i),144]);
+  assert.equal(shouldScanProtectedAncestor(143,139,144),false);
+  assert.equal(shouldScanProtectedAncestor(144,139,144),true);
+  assert.equal(shouldScanProtectedAncestor(145,144,150),false);
+  const source="source", main="main";
+  const receipt=(candidate,status,compare)=>({candidate,status:protectedProductionState(status),includes:candidate===source||compareIncludesSource(compare)});
+  const success={statuses:[{context:"texasdefined-production",state:"success"}]};
+  const pending={statuses:[{context:"texasdefined-production",state:"pending"}]};
+  const unsigned={statuses:[{context:"unrelated",state:"success"}]};
+  const qualifies=x=>x.includes&&x.status==="success";
+  assert.ok(qualifies(receipt(source,success,null)));
+  assert.ok(qualifies(receipt(main,success,{status:"ahead"})));
+  assert.ok(!qualifies(receipt(source,pending,null)));
+  assert.ok(!qualifies(receipt(main,unsigned,{status:"ahead"})));
+  assert.ok(!qualifies(receipt(main,success,{status:"behind"})));
+  assert.ok(!qualifies(receipt(main,success,{status:"diverged"})));
+});
+
+test("actual bounded waiter observes signed ancestor at final scan without accepting late, unsigned or unrelated status", () => {
+ const waiterUrl=new URL("./wait-for-fishing-access-protected-production.mjs",import.meta.url).href;
+ const cases=[
+  ["final",0,/Protected successful deployed ancestor accepted/],
+  ["late",1,/No successful protected descendant deployment after 144 attempts/],
+  ["unsigned",1,/No successful protected descendant deployment after 144 attempts/],
+  ["diverged",1,/is not a descendant/],
+  ["tip-failed",1,/failed protected production/],
+  ["main-drift",1,/Main changed during exact Worker receipt binding/],
+  ["wrong-ledger",1,/AssertionError/],
+ ];
+ for(const [mode,code,marker] of cases){
+  const child=spawnSync(process.execPath,["--input-type=module","--eval",mockWaiterSource(waiterUrl,mode)],{encoding:"utf8",timeout:10000});
+  assert.equal(child.status,code,mode+" "+child.stderr);
+  assert.match(child.stdout+child.stderr,marker,mode);
+  if(mode==="final"){assert.match(child.stdout,/144\/144/);assert.match(child.stdout,/BOUND_RECEIPT /);assert.match(child.stdout,/metadataReads=3/);}else assert.doesNotMatch(child.stdout,/BOUND_RECEIPT /);
+ }
+});
+function mockWaiterSource(waiterUrl,mode){
+ return `
+ const source="a".repeat(40),main="b".repeat(40),older="c".repeat(40),drift="d".repeat(40);
+ delete process.env.FISHING_PROTECTED_CALL_SHA;process.env.GITHUB_EVENT_NAME="workflow_dispatch";process.env.PRODUCTION_COMMIT_SHA=source;process.env.GITHUB_REPOSITORY="fixture/repo";process.env.GH_TOKEN="fixture-only";process.env.GITHUB_ENV="fixture-env";
+ const fs=(await import("node:fs")).default;const {syncBuiltinESMExports}=await import("node:module");fs.appendFileSync=(path,text)=>{if(path!=="fixture-env")throw Error("unexpected env path");const value=JSON.parse(text.slice("FISHING_WORKER_RECEIPT=".length));if(value.sourceSha!==source||value.workerVersion!==worker||value.ledgerId!=="12")throw Error("invalid fixture receipt");console.log("BOUND_RECEIPT "+value.sourceSha+" metadataReads="+metadataReads);};syncBuiltinESMExports();
+ const worker="93b6f68e-c0eb-4a8e-8fe1-38a74ae1fc81",environment="texasdefined-verified-worker";let metadataReads=0;
+ const mode=${JSON.stringify(mode)};let attempt=0,sourceSeen=false;
+ globalThis.setTimeout=(fn)=>{queueMicrotask(fn);return 0;};
+ const status=(state,s)=>({sha:s,statuses:state==="missing"?[]:[{context:state==="unsigned"?"unrelated":"texasdefined-production",state:state==="unsigned"?"success":state,target_url:"https://github.com/fixture/repo/actions/runs/11"}]});
+ globalThis.fetch=async url=>{
+  const path=new URL(url).pathname.replace("/repos/fixture/repo","");
+  let payload;
+  if(path==="/branches/main") payload={commit:{sha:mode==="main-drift"&&sourceSeen?drift:main}};
+  else if(path.startsWith("/compare/")) payload={status:mode==="diverged"||path.endsWith(older)?"diverged":"ahead"};
+  else if(path==="/commits") payload=[{sha:main},{sha:source},{sha:older}];
+  else if(path==="/commits/"+main+"/status"){
+   // The main status is read once by the loop and sometimes again by ancestor scan.
+   // Branch call counter is authoritative; only one branch call per iteration until a candidate is accepted.
+   payload=status(mode==="tip-failed"&&branchCalls===144?"failure":"missing",main);
+  }
+  else if(path==="/commits/"+source+"/status"){
+   const ready=branchCalls>=144&&(mode==="final"||mode==="main-drift"||mode==="wrong-ledger");
+   if(ready)sourceSeen=true;
+   payload=status(mode==="unsigned"?"unsigned":ready?"success":"pending",source);
+  }
+  else if(path==="/actions/runs/11"){metadataReads++;payload={id:11,head_sha:source,head_branch:"main",head_repository:{full_name:"fixture/repo"},name:"Deploy TexasDefined production",event:"push",status:"completed",conclusion:"success",run_attempt:1};}
+  else if(path==="/deployments"){metadataReads++;payload=[{id:12,sha:source,ref:source,task:"verified-worker-ledger",environment,payload:{commit_sha:source,worker_version:mode==="wrong-ledger"?"mismatch":worker,source_run_id:"11",source_run_attempt:"1",verified_at:"2026-12-27T18:28:46.705Z"}}];}
+  else if(path==="/deployments/12/statuses"){metadataReads++;payload=[{state:"success",environment,environment_url:"https://texasdefined-site.freddy-coppola.workers.dev",description:"Complete TexasDefined production verification passed"}];}
+  else throw new Error("Unexpected mock request "+path);
+  return {ok:true,json:async()=>payload};
+ };
+ let branchCalls=0;const fetchBase=globalThis.fetch;
+ globalThis.fetch=async url=>{if(new URL(url).pathname.endsWith("/branches/main"))branchCalls++;return fetchBase(url);};
+ await import(${JSON.stringify(waiterUrl)});
+ `;
+}
+
+test('exact Worker ledger and document header positive/negative controls', async()=>{
+const repo='keeptxred/TexasDefined',source='a'.repeat(40),worker='93b6f68e-c0eb-4a8e-8fe1-38a74ae1fc81',env='texasdefined-verified-worker',direct='https://texasdefined-site.freddy-coppola.workers.dev';
+const good={commit:{sha:source,statuses:[{context:'other',state:'success'},{context:'texasdefined-production',state:'success',target_url:'https://github.com/'+repo+'/actions/runs/11'}]},run:{id:11,head_sha:source,head_branch:'main',head_repository:{full_name:repo},name:'Deploy TexasDefined production',event:'push',status:'completed',conclusion:'success',run_attempt:1},rows:[{id:12,sha:source,ref:source,task:'verified-worker-ledger',environment:env,payload:{commit_sha:source,worker_version:worker,source_run_id:'11',source_run_attempt:'1',verified_at:'2026-12-27T18:28:46.705Z'}}],status:[{state:'success',environment:env,environment_url:direct,description:'Complete TexasDefined production verification passed'}]};
+async function go(f){const calls=[];const receipt=await resolveFishingWorkerReceipt(repo,source,f.commit,async path=>{calls.push(path);if(path==='/actions/runs/11')return f.run;if(path.startsWith('/deployments?'))return f.rows;if(path==='/deployments/12/statuses?per_page=1')return f.status;throw Error('unexpected '+path)});assert.equal(calls.length,3);return receipt;}
+const receipt=await go(good);assert.deepEqual(receipt,{sourceSha:source,workerVersion:worker,ledgerId:'12',deployRun:'11',deployAttempt:'1',verifiedAt:'2026-12-27T18:28:46.705Z',ordinaryCompleted:true});
+const running=structuredClone(good);running.run.status='in_progress';running.run.conclusion=null;assert.equal((await go(running)).ordinaryCompleted,false);
+const string=structuredClone(good);string.rows[0].payload=JSON.stringify(string.rows[0].payload);assert.deepEqual(await go(string),receipt);
+const mutations=[x=>x.commit.sha='b'.repeat(40),x=>x.commit.statuses[1].state='pending',x=>x.commit.statuses[1].target_url='https://evil.example/actions/runs/11',x=>x.commit.statuses[1].target_url+='?attempt=2',x=>x.run.head_sha='b'.repeat(40),x=>x.run.head_branch='draft',x=>x.run.head_repository.full_name='fork/repo',x=>x.run.name='Other',x=>x.run.event='pull_request',x=>x.run.conclusion='failure',x=>x.run.run_attempt=2,x=>x.rows=[],x=>x.rows.push(x.rows[0]),x=>x.rows[0].sha='b'.repeat(40),x=>x.rows[0].ref='main',x=>x.rows[0].environment='other',x=>x.rows[0].task='other',x=>x.rows[0].payload.commit_sha='b'.repeat(40),x=>x.rows[0].payload.worker_version='bad',x=>x.rows[0].payload.verified_at='bad',x=>x.rows[0].payload='bad',x=>x.status[0].state='failure',x=>x.status[0].environment_url='https://evil.example/',x=>x.status[0].description='Other',x=>x.status=[]];
+for(const mutate of mutations){const f=structuredClone(good);mutate(f);await assert.rejects(()=>go(f));}
+assert.equal(requireFishingDocument(worker,{'x-texasdefined-worker-version':worker}),worker);
+assert.throws(()=>requireFishingDocument(worker,{}));assert.throws(()=>requireFishingDocument(worker,{'x-texasdefined-worker-version':'other'}));assert.throws(()=>requireFishingDocument('bad',{}));console.log('source/run/ledger fixture positives3, negatives'+mutations.length+'; document header 1 positive/3 negatives');
+
+});
+
+test('observed opening and closing documents preserve actual apex navigation evidence without requests',()=>{
+ const ww='93b6f68e-c0eb-4a8e-8fe1-38a74ae1fc81',origin='https://texasdefined.com',receipt={workerVersion:ww},ok={origin,path:'/fishing/lakes',status:200,worker:ww,query:''};
+ const first={...ok},last={...ok,path:'/fishing/compare'};const verified=verifyFishingDocuments([first,last],origin,receipt,['/fishing/lakes']);assert.deepEqual(verified.openingObservedDocument,first);assert.deepEqual(verified.closingObservedDocument,last);
+ for(const rows of [[],[{...ok,worker:null}],[{...ok,worker:'other'}],[{...ok,status:503}],[{...ok,origin:'https://wrong.example'}],[{...ok,path:'/other'}],[ok,{...last,status:302}],[{...ok,status:302,worker:"other"},last],[{...ok,path:"/other"},ok]])assert.throws(()=>verifyFishingDocuments(rows,origin,receipt,['/fishing/lakes']));
+ const full={requestedSourceSha:'a'.repeat(40),sourceSha:'a'.repeat(40),acceptanceMainSha:'b'.repeat(40),workerVersion:ww,ledgerId:'12',deployRun:'11',deployAttempt:'1',verifiedAt:'2026-12-27T18:28:46.705Z',ordinaryCompleted:true};
+ assert.deepEqual(parseFishingReceipt({FISHING_WORKER_RECEIPT:JSON.stringify(full),GITHUB_SHA:full.requestedSourceSha}),full);
+ assert.throws(()=>parseFishingReceipt({FISHING_WORKER_RECEIPT:JSON.stringify(full),GITHUB_SHA:'c'.repeat(40)}));assert.throws(()=>parseFishingReceipt({}));
+});
+
+test('event observation records only actual main-frame documents and rejects an unreadable observation',()=>{
+ const frame={},subframe={};let listen;const page={mainFrame:()=>frame,on:(event,fn)=>{assert.equal(event,'response');listen=fn;}};
+ const origin='https://texasdefined.com',ww='93b6f68e-c0eb-4a8e-8fe1-38a74ae1fc81',r={workerVersion:ww};const docs=observeFishingDocuments(page,origin,r);
+ const response=(path,type='document',f=frame)=>({request:()=>({resourceType:()=>type,frame:()=>f}),url:()=>origin+path,status:()=>200,headers:()=>({'x-texasdefined-worker-version':ww})});
+ listen(response('/fishing/lakes'));listen(response('/asset.js','script'));listen(response('/iframe','document',subframe));listen(response('/fishing/compare?a=1'));
+ assert.equal(docs.length,2);assert.equal(verifyFishingDocuments(docs,origin,r,['/fishing/lakes']).closingObservedDocument.query,'?a=1');
+ listen({request:()=>({resourceType:()=> 'document',frame:()=>{throw Error('unreadable frame')}})});
+ assert.throws(()=>verifyFishingDocuments(docs,origin,r,['/fishing/lakes']));
+});
+
+test('post-signing scope exactly preserves prior path-owned fishing coverage, including inherited changes',()=>{
+ const base='a'.repeat(40),head='b'.repeat(40);
+ const decide=changedFiles=>fishingPostsignScope({baseline:base,head,changedFiles},head);
+ const actual=[[".github/workflows/deploy-production.yml","scripts/ci/production-change-scope.mjs","scripts/ci/update-scan-policy.test.mjs","scripts/ci/verify-five-authority-responsive.mjs"],[".github/workflows/deploy-production.yml","scripts/ci/production-change-scope.mjs","scripts/ci/reader-seo-release-scope.mjs","scripts/ci/update-scan-policy.test.mjs","scripts/ci/verify-reader-seo-production.mjs"],["ops/editorial/event-ticketing-verification-ledger.json","ops/editorial/ticketmaster-authority-candidates.json","src/data/generated/ticketmaster-events.json"]];
+ assert.deepEqual(decide(actual[0]),{lakes:true,access:false},'actual #8550 change plan');
+ assert.deepEqual(decide(actual[1]),{lakes:true,access:false},'actual #8552 change plan');
+ assert.deepEqual(decide(actual[2]),{lakes:false,access:false},'actual unrelated Ticketmaster change plan');
+ assert.deepEqual(decide([...new Set([...actual[0],...actual[2]])]),{lakes:true,access:false},'inherited production scope');
+ for(const [kind,paths] of Object.entries(FISHING_SCOPE))for(const path of paths) {
+  assert.equal(decide([path])[kind],true,path);
+  const other=kind==='lakes'?'access':'lakes';
+  assert.equal(decide([path])[other],FISHING_SCOPE[other].includes(path),path);
+ }
+ assert.deepEqual(decide([]),{lakes:false,access:false});
+ assert.deepEqual(decide(['src/routes/fishing.lakes.tsx.bak','scripts/ci/fishing-worker-witness.mjs.old']),{lakes:false,access:false});
+ for(const plan of [null,{head},{head,baseline:'bad',changedFiles:[]},{head:'c'.repeat(40),baseline:base,changedFiles:[]},{head,baseline:base,changedFiles:['src/a','src/a']},{head,baseline:base,changedFiles:['../escape']},{head,baseline:base,changedFiles:[null]},{head,baseline:base,changedFiles:['/src/a']}])assert.throws(()=>fishingPostsignScope(plan,head));
+ assert.deepEqual(fishingPostsignScope({baseline:null,head,changedFiles:[...new Set([...FISHING_SCOPE.lakes,...FISHING_SCOPE.access])]},head),{lakes:true,access:true});
+});
+
+test('actual reusable ordinary waiter accepts only exact successful current caller without polling',()=>{
+ const waiterUrl=new URL("./wait-for-fishing-access-protected-production.mjs",import.meta.url).href;
+ const cases=[['good',0,/Exact signed ordinary fishing caller accepted/],['queued',0,/Exact signed ordinary fishing caller accepted/],['waiting',0,/Exact signed ordinary fishing caller accepted/],['pending-run',0,/Exact signed ordinary fishing caller accepted/],['requested',0,/Exact signed ordinary fishing caller accepted/],['unknown-lifecycle',1,/Ineligible ordinary lifecycle/],['failed-parent',1,/Ineligible ordinary lifecycle/],['wrong-job',1,/Exactly one ordinary deployment job required/],['duplicate-job',1,/Exactly one ordinary deployment job required/],['partial-jobs',1,/Incomplete ordinary attempt job evidence/],['wrong-job-source',1,/AssertionError/],['wrong-job-run',1,/AssertionError/],['wrong-job-attempt',1,/AssertionError/],['failed-job',1,/AssertionError/],['pending-job',1,/AssertionError/],['bad-step',1,/AssertionError/],['missing-step',1,/Missing exact protected deployment step/],['job-before-ledger',1,/newer than its completed deployment job/],['superseded',1,/Main superseded/],['drift',1,/Main changed during/],['pending',1,/no successful protected/],['failed',1,/no successful protected/],['cancelled',1,/AssertionError/],['wrong-run',1,/caller does not match/],['wrong-attempt',1,/caller does not match/],['wrong-source',1,/Invalid reusable ordinary/],['wrong-ref',1,/Invalid reusable ordinary/],['wrong-event',1,/Invalid reusable ordinary/],['missing-run',1,/Invalid reusable ordinary/],['missing-source',1,/Missing exact reusable ordinary/],['wrong-repo',1,/Invalid reusable ordinary/]];
+ for(const [mode,code,marker] of cases){
+  const child=spawnSync(process.execPath,['--input-type=module','--eval',mockOrdinaryCall(waiterUrl,mode)],{encoding:'utf8',timeout:10000});
+  assert.equal(child.status,code,mode+' '+child.stderr);
+  assert.match(child.stdout+child.stderr,marker,mode);
+  if(['good','queued','waiting','pending-run','requested'].includes(mode)){assert.match(child.stdout,/CALL_RECEIPT reads=7/);assert.doesNotMatch(child.stdout,/attempts|144\//);}
+  else assert.doesNotMatch(child.stdout,/CALL_RECEIPT/);
+ }
+});
+function mockOrdinaryCall(waiterUrl,mode){
+ return `
+ const mode=${JSON.stringify(mode)},source='a'.repeat(40),other='b'.repeat(40),worker='93b6f68e-c0eb-4a8e-8fe1-38a74ae1fc81',env='texasdefined-verified-worker';
+ Object.assign(process.env,{FISHING_PROTECTED_CALL_SHA:mode==='wrong-source'?other:mode==='missing-source'?'':source,PRODUCTION_COMMIT_SHA:source,GITHUB_SHA:source,GITHUB_REF:mode==='wrong-ref'?'refs/heads/draft':'refs/heads/main',GITHUB_EVENT_NAME:mode==='wrong-event'?'pull_request':'push',GITHUB_RUN_ID:mode==='wrong-run'?'13':mode==='missing-run'?'':'11',GITHUB_RUN_ATTEMPT:mode==='wrong-attempt'?'3':'1',GITHUB_REPOSITORY:mode==='wrong-repo'?'fixture/repo':'keeptxred/TexasDefined',GH_TOKEN:'fixture-only',GITHUB_ENV:'fixture-env'});
+ const fs=(await import('node:fs')).default;const {syncBuiltinESMExports}=await import('node:module');let reads=0,branches=0;
+ fs.appendFileSync=(path,text)=>{if(path!=='fixture-env')throw Error('wrong env');const r=JSON.parse(text.slice('FISHING_WORKER_RECEIPT='.length));if(r.requestedSourceSha!==source||r.acceptanceMainSha!==source||r.sourceSha!==source||r.workerVersion!==worker||r.ledgerId!=='12'||r.protectedDeployJobId!=='14'||r.ordinaryCompleted!==false)throw Error('wrong receipt');console.log('CALL_RECEIPT reads='+reads);};syncBuiltinESMExports();
+ globalThis.setTimeout=()=>{throw Error('a reusable caller must never poll');};
+ globalThis.fetch=async url=>{reads++;const path=new URL(url).pathname.replace('/repos/keeptxred/TexasDefined','');let p;
+ if(path==='/branches/main'){branches++;p={commit:{sha:mode==='superseded'||mode==='drift'&&branches===2?other:source}};}
+ else if(path==='/commits/'+source+'/status')p={sha:source,statuses:[{context:'texasdefined-production',state:mode==='pending'?'pending':mode==='failed'?'failure':'success',target_url:'https://github.com/keeptxred/TexasDefined/actions/runs/11'}]};
+ else if(path==='/actions/runs/11')p={id:11,head_sha:source,head_branch:'main',head_repository:{full_name:'keeptxred/TexasDefined'},name:'Deploy TexasDefined production',event:'push',status:mode==='cancelled'||mode==='failed-parent'?'completed':mode==='pending-run'?'pending':['queued','waiting','requested'].includes(mode)?mode:mode==='unknown-lifecycle'?'not-a-real-state':'in_progress',conclusion:mode==='cancelled'?'cancelled':mode==='failed-parent'?'failure':null,run_attempt:1};
+ else if(path==='/actions/runs/11/attempts/1/jobs'){
+ const j={id:14,run_id:mode==='wrong-job-run'?13:11,run_attempt:mode==='wrong-job-attempt'?2:1,head_sha:mode==='wrong-job-source'?other:source,name:mode==='wrong-job'?'other':'deploy',status:mode==='pending-job'?'in_progress':'completed',conclusion:mode==='failed-job'?'failure':'success',completed_at:mode==='job-before-ledger'?'2026-12-27T18:00:00Z':'2026-12-27T18:28:48.000Z',steps:[{name:'Record verified Worker recovery target',status:'completed',conclusion:mode==='bad-step'?'failure':'success'},...(mode==='missing-step'?[]:[{name:'Publish final production status',status:'completed',conclusion:'success'}])]};
+ const jobs=mode==='duplicate-job'?[j,j]:[j];p={total_count:mode==='partial-jobs'?2:jobs.length,jobs};}
+
+ else if(path==='/deployments')p=[{id:12,sha:source,ref:source,task:'verified-worker-ledger',environment:env,payload:{commit_sha:source,worker_version:worker,source_run_id:'11',source_run_attempt:'1',verified_at:'2026-12-27T18:28:46.705Z'}}];
+ else if(path==='/deployments/12/statuses')p=[{state:'success',environment:env,environment_url:'https://texasdefined-site.freddy-coppola.workers.dev',description:'Complete TexasDefined production verification passed'}];
+ else throw Error('Unexpected caller request '+path);
+ return {ok:true,json:async()=>p};};
+ await import(${JSON.stringify(waiterUrl)});
+ `;
+}

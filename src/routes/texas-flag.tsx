@@ -24,7 +24,7 @@ export const Route = createFileRoute("/texas-flag")({
     canonicalPath,
     includeFaqSchema: false,
     title: "Texas Flag: 1836 Burnet Flag, 1839 Lone Star, Meaning and Rules",
-    description: loaderData.intro,
+    description: "Compare the 1836 Burnet flag and the 1839 Lone Star flag, with primary records, design meaning, adoption history and Texas display rules.",
     data: loaderData,
     about: ["Texas flag", "Burnet flag of 1836", "Lone Star flag of 1839", "Republic of Texas", "Texas Flag Code", "Texas history"],
   }) : {},
