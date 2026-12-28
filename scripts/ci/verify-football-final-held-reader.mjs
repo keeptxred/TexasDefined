@@ -34,26 +34,39 @@ export function validateStatusSnapshot(d,c,width){
   }else{
    assert.equal(c.slug,'mesquite-ptaa');assert.equal(d.h1[0].trim(),'Mesquite PTAA football');
    assert.equal(d.description,MESQUITE_PTAA_FOOTBALL_STATUS.description);assert.ok(d.title.includes(MESQUITE_PTAA_FOOTBALL_STATUS.title));
-   for(const u of ['originalAlignment','alignmentRevisionIndex','revisedAlignment','schoolSource','schoolDirectory','reporting','volleyballBracket','volleyballResults','boardArchive'])assert.ok(link(MESQUITE_PTAA_FOOTBALL_STATUS[u]),u);
-   assert.match(d.main,/April 1 revision/);assert.match(d.main,/do not establish every 2026 game/);assert.match(d.main,/separate volleyball record is not football participation/);
+   for(const u of ['originalAlignment','alignmentRevisionIndex','revisedAlignment','schoolSource','schoolDirectory','reporting','volleyballBracket','volleyballResults','boardArchive','campusContact'])assert.ok(link(MESQUITE_PTAA_FOOTBALL_STATUS[u]),u);
+   assert.match(d.main,/April 1 revision/);assert.match(d.main,/do not establish every 2026 game/);assert.match(d.main,/separate volleyball record is not football participation/);assert.match(d.main,/No school-issued varsity game record confirms either date/);assert.match(d.main,/campus address is not a confirmed football stadium/);
   }
   if(['mesquite-ptaa','pathway-academy','pawnee','priddy','san-antonio-legacy','san-perlita','utopia'].includes(c.slug))assert.match(d.main,/evidence reviewed: December 25, 2026 UTC/);
+  if(c.held)assert.match(d.main,/Targeted visitor and source review: December 27, 2026 UTC/);
   if(c.slug==='san-antonio-legacy')assert.ok(link(prefix+'southwest-legacy'));
  }else{
   assert.match(d.h1[0],/Southwest Legacy Titans Football/i);assert.equal(d.title,'Southwest Legacy Titans Football: UIL & Schedule | Texas Defined');assert.ok(d.schema.includes('SportsTeam'));
  }
 }
+const district16Path='/texas-high-school-football-districts/1a-division-ii-district-16';
+const district16Description='District 16-1A Division II football: four schools in UIL’s June 15 revised alignment, three linked profiles, and clear limits on unverified game records.';
+const district16Links=['benavides','pawnee','runge'].map(s=>prefix+s);
+export function validateDistrict16Reader(d){
+ assert.equal(d.canonical,root+district16Path);assert.equal(d.description,district16Description);assert.equal(d.linked,'3');assert.equal(d.uil,'4');assert.deepEqual(d.activeLinks.slice().sort(),district16Links.slice().sort());assert.match(d.note,/Westhoff Academy/);assert.match(d.note,/San Perlita was omitted/);assert.ok(d.statusLink);assert.equal(d.schemaCount,3);assert.equal(d.schemaLinks,3);assert.ok(d.scroll<=391);
+}
+export function validateDistrict16Directory(d){assert.match(d.card,/3 linked profiles \(4 UIL-listed\)/);assert.equal(d.cardCount,1);assert.ok(d.scroll<=391);}
 export function bootstrap(){
  const reg=JSON.parse(readFileSync('docs/football-authority/REGISTRY.json','utf8'));assert.equal(reg.counts.VERIFIED,1284);assert.equal(reg.counts.NOT_REVIEWED,8);assert.equal(reg.batch.number,53);assert.equal(reg.schoolRecords.filter(x=>x.status==='NOT_REVIEWED').length,8);
  for(const c of cases){const r=reg.schoolRecords.filter(x=>x.slug===c.slug);assert.equal(r.length,1);assert.equal(r[0].status,c.held?'NOT_REVIEWED':'VERIFIED');if(c.held)assert.ok(c.slug==='mesquite-ptaa'||statusFor(c.slug));}
  assert.equal(new Set(cases.map(x=>x.slug)).size,9);assert.deepEqual(widths,[1366,390,320]);
- const c=cases[1],s=statusFor(c.slug);const d={h1:[s.heading],canonical:[root+prefix+c.slug],scroll:320,viewport:320,mainCount:1,brokenImages:0,title:s.title+' | Texas Defined',description:s.description,robots:'noindex, follow',googlebot:'noindex, follow',schema:'WebPage',activeSeason:0,main:normalize([s.identity,...s.sections.flat(),'Targeted evidence reviewed: December 25, 2026 UTC'].join(' ')),links:[...s.sources,...s.internal].map(x=>x[1])};validateStatusSnapshot(d,c,320);
- for(const mutate of [x=>x.scroll=400,x=>x.viewport=390,x=>x.h1.push('duplicate'),x=>x.canonical=[],x=>x.schema+=' SportsTeam',x=>x.activeSeason=1,x=>x.robots='index',x=>x.googlebot='index',x=>x.links.pop(),x=>x.description='',x=>x.main='fake',x=>x.mainCount=0,x=>x.brokenImages=1]){const b=structuredClone(d);mutate(b);assert.throws(()=>validateStatusSnapshot(b,c,320));}
+ const c=cases[1],s=statusFor(c.slug);const d={h1:[s.heading],canonical:[root+prefix+c.slug],scroll:320,viewport:320,mainCount:1,brokenImages:0,title:s.title+' | Texas Defined',description:s.description,robots:'noindex, follow',googlebot:'noindex, follow',schema:'WebPage',activeSeason:0,main:normalize([s.identity,...s.sections.flat(),'Targeted evidence reviewed: December 25, 2026 UTC','Targeted visitor and source review: December 27, 2026 UTC'].join(' ')),links:[...s.sources,...s.internal].map(x=>x[1])};validateStatusSnapshot(d,c,320);
+ for(const mutate of [x=>x.scroll=400,x=>x.viewport=390,x=>x.h1.push('duplicate'),x=>x.canonical=[],x=>x.schema+=' SportsTeam',x=>x.activeSeason=1,x=>x.robots='index',x=>x.googlebot='index',x=>x.links.pop(),x=>x.description='',x=>x.main='fake',x=>x.main=x.main.replace('Targeted visitor and source review: December 27, 2026 UTC',''),x=>x.mainCount=0,x=>x.brokenImages=1]){const b=structuredClone(d);mutate(b);assert.throws(()=>validateStatusSnapshot(b,c,320));}
  const alias=statusFor('san-antonio-legacy');assert.ok(alias.sections.some(([,p])=>p.includes('not a varsity schedule, verified win–loss record, or certification of a second team')));
  const lazy=readFileSync('src/routes/texas-high-school-football-teams_.$slug.lazy.tsx','utf8');const mesquite=lazy.slice(lazy.indexOf('function MesquitePtaaStatus()'),lazy.indexOf('function StandardFootballPage()'));assert.match(mesquite,/<article className=/);assert.doesNotMatch(mesquite,/<\/?main(?:\s|>)/);
  const head=readFileSync('src/routes/texas-high-school-football-teams_.$slug.tsx','utf8');assert.ok(head.includes('title: editorial?.seo?.title ?? defaultTitle'));assert.ok(!head.includes("slug === 'southwest-legacy' ?"));
  const authored=readFileSync('src/data/high-school-football/batch047-authority-fourth-five.ts','utf8');assert.ok(authored.includes('"title": "Southwest Legacy Titans Football: UIL & Schedule"'));
- console.log('Exact nine cases, three widths, thirteen fail-closed snapshot controls and three reader repairs passed; no production access.');
+ const districtHead=readFileSync('src/routes/texas-high-school-football-districts_.$slug.tsx','utf8'),districtBody=readFileSync('src/routes/texas-high-school-football-districts_.$slug.lazy.tsx','utf8'),districtDirectory=readFileSync('src/routes/texas-high-school-football-districts.lazy.tsx','utf8');
+ assert.ok(districtHead.includes(district16Description));assert.match(districtHead,/numberOfItems: loaderData.programCount/);assert.match(districtBody,/Linked school profiles/);assert.match(districtBody,/UIL-listed schools/);assert.match(districtBody,/not a current district member link/);assert.match(districtDirectory,/linked profiles \(4 UIL-listed\)/);
+ const districtFixture={canonical:root+district16Path,description:district16Description,linked:'3',uil:'4',activeLinks:district16Links,note:'Westhoff Academy; San Perlita was omitted',statusLink:true,schemaCount:3,schemaLinks:3,scroll:390};validateDistrict16Reader(districtFixture);
+ for(const alter of [x=>x.linked='4',x=>x.uil='3',x=>x.description='3 teams',x=>x.activeLinks=x.activeLinks.concat(prefix+'san-perlita'),x=>x.note='four teams',x=>x.statusLink=false,x=>x.schemaCount=4,x=>x.schemaLinks=4,x=>x.scroll=450]){const bad=structuredClone(districtFixture);alter(bad);assert.throws(()=>validateDistrict16Reader(bad));}
+ validateDistrict16Directory({card:'District 16 3 linked profiles (4 UIL-listed)',cardCount:1,scroll:390});assert.throws(()=>validateDistrict16Directory({card:'3 programs',cardCount:1,scroll:390}));
+ console.log('Exact nine cases, three widths, fourteen fail-closed snapshot controls, reader repairs and District 16 count controls passed; no production access.');
 }
 if(process.argv.includes('--check-bootstrap')){bootstrap();process.exit(0);}
 bootstrap();
@@ -61,7 +74,7 @@ const source=process.env.HELD_SOURCE_SHA||'',worker=process.env.HELD_WORKER||'',
 assert.match(source,/^[a-f0-9]{40}$/);assert.match(worker,/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/);for(const x of [ledger,deployRun,deployAttempt])assert.match(x,/^[1-9][0-9]*$/);
 const require=createRequire(import.meta.url);const {chromium}=require('/tmp/td-held-final-chrome/node_modules/playwright-core');const axe=require('/tmp/td-held-final-chrome/node_modules/axe-core');
 const browser=await chromium.launch({executablePath:process.env.CHROME_BIN,headless:true,args:['--no-sandbox','--disable-dev-shm-usage']});
-const out='artifacts/held-final-chrome';mkdirSync(out,{recursive:true});const report={scope:'all-eight-held-status-plus-distinct-canonical',sourceCommit:source,workerVersion:worker,ledgerId:ledger,deployRun,deployAttempt,opening:[],closing:[],cases:[],countySupport:[],failures:[],noGraduation:true};
+const out='artifacts/held-final-chrome';mkdirSync(out,{recursive:true});const report={scope:'all-eight-held-status-plus-distinct-canonical',sourceCommit:source,workerVersion:worker,ledgerId:ledger,deployRun,deployAttempt,opening:[],closing:[],cases:[],countySupport:[],districtSupport:[],failures:[],noGraduation:true};
 const save=()=>writeFileSync(out+'/report.json',JSON.stringify(report,null,2)+'\n');
 async function proof(){const results=[];for(const o of [root,direct]){const r=await fetch(o+prefix+'pathway-academy',{redirect:'manual',headers:{'Cache-Control':'no-cache'},signal:AbortSignal.timeout(25000)});assert.equal(r.status,200);assert.equal(r.headers.get('x-texasdefined-worker-version'),worker);await r.body?.cancel();results.push({origin:o,status:200,worker});}return results;}
 try{
@@ -83,5 +96,21 @@ try{
   const p=await browser.newPage({viewport:{width:390,height:900},extraHTTPHeaders:{'Cache-Control':'no-cache'}});
   try{const r=await p.goto(root+'/county/'+county,{waitUntil:'domcontentloaded',timeout:45000});assert.equal(r.status(),200);assert.equal(r.headers()['x-texasdefined-worker-version'],worker);await p.waitForFunction(()=>document.documentElement.dataset.tdRootHydrated==='1',null,{timeout:40000});const need=cases.filter(c=>c.county===county);for(const c of need){const link=p.locator('main a[href="'+prefix+c.slug+'"]').first();assert.ok(await link.count(),c.slug+' county reciprocal missing');}report.countySupport.push({county,slugCount:need.length,pass:true});}catch(e){report.failures.push({county,error:String(e).slice(0,320)});}finally{await p.close();save();}
  }
- report.closing=await proof();assert.equal(report.cases.length,27);assert.equal(report.countySupport.length,8);assert.deepEqual(report.failures,[]);
+ // One exact district detail and one static directory observation: the linked
+ // profile count must never be presented as the revised UIL member count.
+ for(const kind of ['detail','directory']){
+  const p=await browser.newPage({viewport:{width:390,height:900},extraHTTPHeaders:{'Cache-Control':'no-cache'}});
+  try{const path=kind==='detail'?district16Path:'/texas-high-school-football-districts';const r=await p.goto(root+path,{waitUntil:'domcontentloaded',timeout:45000});assert.equal(r.status(),200);assert.equal(r.headers()['x-texasdefined-worker-version'],worker);await p.waitForFunction(()=>document.documentElement.dataset.tdRootHydrated==='1',null,{timeout:40000});
+   const result=await p.evaluate(({kind,path})=>{
+    if(kind==='directory'){const cards=[...document.querySelectorAll('main a[href="'+path+'"]')];return {card:cards[0]?.innerText||'',cardCount:cards.length,scroll:document.documentElement.scrollWidth};}
+    const facts=Object.fromEntries([...document.querySelectorAll('main dt')].map(el=>[el.textContent.trim().toLowerCase(),el.nextElementSibling?.textContent.trim()||'']));
+    const note=document.querySelector('[data-b045-district-membership-note]');
+    const schema=[...document.querySelectorAll('script[type="application/ld+json"]')].flatMap(el=>{try{const j=JSON.parse(el.textContent||'{}');return j['@graph']||[j];}catch{return []}}).find(j=>j['@type']==='CollectionPage');
+    return {canonical:document.querySelector('link[rel=canonical]')?.href,description:document.querySelector('meta[name=description]')?.content,linked:facts['linked school profiles'],uil:facts['uil-listed schools'],activeLinks:[...document.querySelectorAll('nav[aria-labelledby="football-district-team-directory"] a')].map(el=>el.getAttribute('href')),note:note?.innerText||'',statusLink:!!note?.querySelector('a[href="/texas-high-school-football-teams/san-perlita"]'),schemaCount:schema?.numberOfItems,schemaLinks:schema?.mainEntity?.itemListElement?.length,scroll:document.documentElement.scrollWidth};
+   },{kind,path:district16Path});
+   if(kind==='detail')validateDistrict16Reader(result);else validateDistrict16Directory(result);
+   const screenshot='district16-'+kind+'-390.png';await p.screenshot({path:out+'/'+screenshot,fullPage:true,timeout:30000});report.districtSupport.push({kind,pass:true,screenshot,worker,...result});
+  }catch(e){report.failures.push({district:'1a-division-ii-district-16',kind,error:String(e).slice(0,320)});}finally{await p.close();save();}
+ }
+ report.closing=await proof();assert.equal(report.cases.length,27);assert.equal(report.countySupport.length,8);assert.equal(report.districtSupport.length,2);assert.deepEqual(report.failures,[]);
 }finally{save();await browser.close();}

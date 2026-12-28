@@ -92,7 +92,7 @@ function Page() {
           <div className="mt-6 grid gap-px border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
             {entries.map((district) => <a key={district.slug} href={district.profilePath} className="group bg-background p-5 hover:bg-surface">
               <p className="text-xs font-semibold uppercase tracking-[0.1em] text-primary">District {district.district}</p>
-              <h3 className="mt-2 font-display text-2xl group-hover:text-primary">{district.programCount} {district.programCount === 1 ? 'program' : 'programs'}</h3>
+              <h3 className="mt-2 font-display text-2xl group-hover:text-primary">{district.programCount} {district.slug === '1a-division-ii-district-16' ? 'linked profiles (4 UIL-listed)' : district.programCount === 1 ? 'program' : 'programs'}</h3>
               <p className="mt-2 text-xs text-muted-foreground">Open current district →</p>
             </a>)}
           </div>
