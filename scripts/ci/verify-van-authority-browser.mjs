@@ -37,6 +37,17 @@ try {
         const archival=page.getByRole('img',{name:/Historic oil-field scene near Turner/});
         assert.equal(await archival.getAttribute('src'),'/images/van-zandt-turner-oilfield-context.webp');
         await page.waitForFunction(()=>[...document.images].some(i=>i.alt.includes('Historic oil-field scene near Turner')&&i.complete&&i.naturalWidth===1000),undefined,{timeout:15000});
+        const illustration=page.locator('[data-van-museum-editorial-illustration="true"]');
+        assert.equal(await illustration.count(),1);
+        assert.match(await illustration.textContent(),/AI-generated illustration — not an actual museum photograph/);
+        const image=illustration.getByRole('img',{name:/AI-generated illustration of a weathered sheet-metal/});
+        assert.equal(await image.getAttribute('src'),'/images/van-area-oil-museum-editorial-illustration.webp');
+        await image.scrollIntoViewIfNeeded();
+        await page.waitForFunction(()=>[...document.images].some(i=>i.alt.startsWith('AI-generated illustration of a weathered sheet-metal')&&i.complete&&i.naturalWidth===1200&&i.naturalHeight===800),undefined,{timeout:15000});
+        assert.equal(await illustration.locator('a[href="https://www.vantx.gov/2314/Van-Area-Oil-and-Historical-Museum"]').count(),1);
+        assert.equal(await illustration.locator('a[href="https://aoghs.org/texas-petroleum-museums/"]').count(),1);
+        assert.equal(await page.locator('script[type="application/ld+json"]').evaluateAll(nodes=>nodes.some(n=>n.textContent.includes('/images/van-area-oil-museum-editorial-illustration.webp'))),false);
+
       }
       if(index===2){
         const photo=page.getByRole('img',{name:'Van Zandt County Courthouse in Canton, Texas'});

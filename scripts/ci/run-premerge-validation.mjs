@@ -174,6 +174,7 @@ const prebuildChecks = [
   ['RAILROAD/AUTHORITY', 'Validate Texas State Railroad sources and reciprocal links', 'node', ['scripts/data/validate-texas-state-railroad-authority.mjs']],
   ['RAILROAD/BROWSER', 'Validate exact licensed responsive image delivery and reject unreviewed candidates', 'node', ['--test', 'scripts/ci/railroad-reviewed-delivery.test.mjs']],
   ['MUSEUM/AUTHORITY', 'Validate museum visitor research, references, new museum requirements and reciprocal links', 'node', ['scripts/data/validate-museum-authority.mjs']],
+  ['VAN/AUTHORITY', 'Verify Van guide reciprocity, archival distinction and disclosed synthetic illustration provenance', 'node', ['scripts/data/verify-van-authority.mjs']],
   ['CONTENT/VERNON', 'Validate Vernon city authority, source attribution and reciprocal links', 'node', ['scripts/data/verify-vernon-authority.mjs']],
   ['CONTENT/RUSK-SYRUP', 'Protect Rusk County Syrup Capital, concluded 2026 festival, museum photo rights, sitemap and reciprocal links', 'node', ['scripts/data/validate-rusk-syrup-heritage.mjs']],
   ['SOFTBALL/PUBLISH', 'Reject thin or unapproved UIL softball team pages', 'npm', ['run', 'softball:authority:validate']],

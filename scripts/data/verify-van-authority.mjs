@@ -24,6 +24,22 @@ assert.ok(museum.bodyReferences[8].some(x=>x.href === paths[2]));
 assert.match(museum.entryNote,/directory lists Saturday only/i);
 assert.match(museum.hero.alt,/not Van museum/);
 assert.equal(museum.hero.src, '/images/van-zandt-turner-oilfield-context.webp');
+const illustration = JSON.parse(read('src/data/van-museum-editorial-illustration.ts').split('= ')[1].trim().replace(/ as const;$/, ''));
+assert.equal(illustration.src, '/images/van-area-oil-museum-editorial-illustration.webp');
+assert.match(illustration.alt, /^AI-generated illustration.*not a photograph of the museum/);
+assert.match(illustration.caption, /not a photograph, a verified view of the current museum, or a wayfinding image/);
+assert.equal(illustration.width,1200); assert.equal(illustration.height,800);
+assert.equal(illustration.referenceUrl,'https://aoghs.org/texas-petroleum-museums/');
+assert.equal(illustration.operatorUrl,'https://www.vantx.gov/2314/Van-Area-Oil-and-Historical-Museum');
+assert.ok(!museum.gallery?.some(x=>x.image.src===illustration.src));
+assert.notEqual(museum.hero.src,illustration.src);
+const illustrationBytes=readFileSync('public'+illustration.src);
+assert.equal(illustrationBytes.toString('ascii',8,12),'WEBP');
+assert.ok(illustrationBytes.length<250000);
+assert.ok(illustrationBytes.includes(Buffer.from('trainedAlgorithmicMedia')));
+includes('src/routes/destination.$slug.tsx','data-van-museum-editorial-illustration="true"');
+includes('src/routes/destination.$slug.tsx','AI-generated illustration — not an actual museum photograph');
+
 assert.ok(museum.bodyReferences[4].some(x=>x.href.includes('THC_Quarterly_HPD_Jan2024')));
 assert.ok(museum.bodyReferences[5].some(x=>x.href==='/destination/east-texas-oil-museum-kilgore'));
 includes('src/data/city-authority-index.ts', "slug: 'van'");
@@ -79,7 +95,7 @@ await Promise.all([
     assert.equal((html.match(/<h1\b/gi)||[]).length,1,'exactly one H1');
     const t=plain(html);
     if(i===0){assert.match(t,/Piney Woods/i);assert.match(t,/2,664/);assert.ok(html.includes(paths[1]));}
-    if(i===1){assert.match(t,/Jarman/i);assert.match(t,/903-216-1765/);assert.match(t,/warehouse/i);assert.match(t,/miniature pump/i);assert.match(t,/Four newspapers in the Portal to Texas History/i);for(const id of newspaperSources)assert.ok(html.includes(id),'Missing live archival reference '+id);assert.ok(html.includes(paths[0]));assert.ok(html.includes(paths[2]));}
+    if(i===1){assert.match(t,/Jarman/i);assert.match(t,/903-216-1765/);assert.match(t,/warehouse/i);assert.match(t,/miniature pump/i);assert.match(t,/Four newspapers in the Portal to Texas History/i);assert.match(t,/AI-generated illustration — not an actual museum photograph/i);assert.ok(html.includes(illustration.src));assert.ok(html.includes(illustration.operatorUrl));assert.ok(html.includes(illustration.referenceUrl));assert.ok(![...html.matchAll(/<script[^>]+type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)].some(m=>m[1].includes(illustration.src)),'Synthetic illustration must not enter documentary JSON-LD');for(const id of newspaperSources)assert.ok(html.includes(id),'Missing live archival reference '+id);assert.ok(html.includes(paths[0]));assert.ok(html.includes(paths[2]));}
     if(i===2){assert.ok(html.includes(paths[0]));assert.ok(html.includes(paths[1]));}
   })),
   verify('Historic sites inbound link',async()=>{const html=await fetchText(origin+'/explore/historic-sites');assert.ok(html.includes('href="'+paths[1]+'"'));}),
