@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { baselineFromLedger, buildChangePlan, REPRESENTATIVE_PATHS, PAGE_BUDGET, TEXAS_CULTURE_AUTHORITY_PAGES } from './production-change-scope.mjs';
-import { readerSeoDescriptionValid, READER_SEO_DESCRIPTIONS } from './reader-seo-release-scope.mjs';
+import { readerSeoDescriptionValid, READER_SEO_DESCRIPTIONS, READER_SEO_LANDMARKS, readerSeoPaths, readerSeoBrowserSpecs } from './reader-seo-release-scope.mjs';
+import { PROACTIVE_SCOPE_FILE, PROACTIVE_READER_GROUPS } from './reader-seo-proactive-scope.mjs';
 import { verifyChangedPages, assertKatyFootballContents, assertLoneStarFootballContents, assertPortArthurFestivalGateFacts, assertCompleted2026EventFacts, galvestonFactsDate, galvestonEditorialDate } from './verify-changed-production-pages.mjs';
 import { createProductionPageFetch } from './reuse-production-page.mjs';
 const policy = JSON.parse(readFileSync('scripts/ci/update-scan-policy.json', 'utf8'));
@@ -1326,4 +1327,49 @@ test('unrelated football-only deploys cannot multiply expensive fishing and Aust
     assert.ok(source.includes('steps.acceptance_scope.outputs.run'));
     assert.ok(source.includes('scope-repeated-content-acceptance.mjs'));
   }
+});
+
+
+test('proactive civic reader SEO selects exact owners and bounded same-ordinary desktop/mobile cases', () => {
+  const group=PROACTIVE_READER_GROUPS['civic-and-vehicle'];
+  const paths=Object.keys(group.descriptions), owners=Object.keys(group.owners);
+  const legacyVerifier='scripts/ci/verify-reader-seo-production.mjs';
+  const legacyScope='scripts/ci/reader-seo-release-scope.mjs';
+  const initial=[...owners,PROACTIVE_SCOPE_FILE,legacyVerifier,legacyScope];
+  assert.equal(paths.length,12);
+  assert.deepEqual(readerSeoPaths(initial),paths);
+  assert.deepEqual(readerSeoPaths([...initial].reverse()),paths);
+  assert.deepEqual(readerSeoPaths([...owners,PROACTIVE_SCOPE_FILE]),paths);
+  const specs=readerSeoBrowserSpecs(paths);
+  assert.equal(specs.length,14);
+  assert.deepEqual(specs.filter(x=>x.width===390).map(x=>x.path),group.landmarks);
+  assert.equal(new Set(specs.map(x=>x.path+'|'+x.origin+'|'+x.width)).size,14);
+  for(const [owner,expected] of Object.entries(group.owners)){
+    assert.deepEqual(readerSeoPaths([owner]),expected);
+  }
+  for(const [path,description] of Object.entries(group.descriptions)){
+    if(description===null){
+      assert.ok(READER_SEO_LANDMARKS.includes(path));
+      assert.ok(readerSeoDescriptionValid(path,'An unchanged description.'));
+    } else {
+      assert.ok(description.length<=160 && readerSeoDescriptionValid(path,description));
+      assert.ok(!readerSeoDescriptionValid(path,description+' wrong'));
+    }
+    for(const missing of [undefined,null,'',' ']) assert.ok(!readerSeoDescriptionValid(path,missing));
+  }
+  assert.deepEqual(readerSeoPaths(['src/routes/unrelated.tsx']),[]);
+  assert.deepEqual(readerSeoPaths([legacyVerifier]),Object.keys(READER_SEO_DESCRIPTIONS));
+  assert.deepEqual(readerSeoPaths([legacyScope]),Object.keys(READER_SEO_DESCRIPTIONS));
+  assert.equal(readerSeoBrowserSpecs(Object.keys(READER_SEO_DESCRIPTIONS)).length,18);
+  assert.throws(()=>readerSeoPaths([PROACTIVE_SCOPE_FILE]),/complete group/);
+  assert.throws(()=>readerSeoPaths([PROACTIVE_SCOPE_FILE,owners[0]]),/complete group/);
+  assert.throws(()=>readerSeoPaths(initial.filter(x=>x!==owners[0])),/complete group/);
+  assert.throws(()=>readerSeoPaths([...initial,'src/routes/corporate-events.tsx']),/legacy reader owners/);
+  assert.throws(()=>readerSeoPaths([legacyVerifier,owners[0]]),/budget/);
+  assert.throws(()=>readerSeoBrowserSpecs([...paths,...paths]),/budget/);
+  assert.throws(()=>readerSeoBrowserSpecs(['/unknown']),/not registered/);
+  assert.ok(!paths.includes('/texas-vs/california')&&!paths.includes('/texas-vs/florida'));
+  const plan=buildChangePlan({baseline,head,changedFiles:initial,sources:Object.fromEntries(owners.map(path=>[path,{before:'',after:text(path)}]))});
+  assert.deepEqual(plan.readerSeoPages,paths);
+  assert.ok(plan.selectedPaths.length+plan.redirectChecks.length<=PAGE_BUDGET);
 });

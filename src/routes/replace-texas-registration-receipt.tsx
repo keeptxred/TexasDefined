@@ -18,7 +18,7 @@ export const Route = createFileRoute("/replace-texas-registration-receipt")({
   head: ({ loaderData }) => loaderData ? buildPrioritySearchHead({
     canonicalPath,
     title: "How to Replace a Lost Texas Vehicle Registration Receipt",
-    description: loaderData.intro,
+    description: "Lost your Texas vehicle registration receipt? Learn the TxDMV duplicate-receipt process, Form VTR-275, identification and where to confirm the fee.",
     data: loaderData,
     about: ["Texas registration receipt", "Form VTR-275", "TxDMV", "vehicle registration"],
   }) : {},
