@@ -922,6 +922,10 @@ export const ownerReviewedUrbanDestinations: Destination[] = [
         {
           "href": "https://downtownhouston.org/do/petite-lucie-grand-opening",
           "label": "Petite Lucie grand opening"
+        },
+        {
+          "href": "https://downtownhouston.org/about/news",
+          "label": "Downtown news archive for restaurant and neighborhood updates"
         }
       ],
       "7": [
