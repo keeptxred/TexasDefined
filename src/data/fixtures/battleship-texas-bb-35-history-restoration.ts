@@ -60,6 +60,12 @@ export const battleshipTexasBB35HistoryRestorationArticle: Article = {
     { href: "/texas-history", label: "Texas History", description: "Continue into the people, conflicts, communities and industries that shaped Texas." },
     { href: "/destination/galveston-island-historic-pleasure-pier", label: "Galveston Island Historic Pleasure Pier", description: "Pair a future Battleship Texas visit with the island's Gulf-front amusement landmark." },
     { href: "/destination/moody-gardens", label: "Moody Gardens", description: "Add an all-weather family attraction to a Galveston history weekend." },
+    // Preserve the SSR order of the existing supplement registries without
+    // depending on their lazy module execution during client hydration.
+    { href: "/article/texas-world-war-i-history-guide", label: "Texas in World War I", description: "Connect border mobilization, Camp Logan, the 36th and 90th Divisions, military aviation and the wartime Texas home front." },
+    { href: "/article/women-in-texas-military-history", label: "Women in Texas military history", description: "Follow Army nurses, Oveta Culp Hobby, the WASP at Avenger Field and the expansion of women's military roles." },
+    { href: "/destination/uss-lexington-museum-corpus-christi", label: "Visit USS Lexington", description: "Walk the flight and hangar decks of the World War II Essex-class aircraft carrier preserved in Corpus Christi." },
+    { href: "/article/texas-military-museums-historic-sites-guide", label: "Texas military museums & historic sites", description: "Turn the statewide military chronology into visits to ships, aviation museums, battlefields, frontier forts and Camp Mabry." },
   ],
   relatedCollections: [],
   relatedDestinations: [
