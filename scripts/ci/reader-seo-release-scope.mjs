@@ -1,5 +1,6 @@
 // Exact reader-SEO acceptance, separate from generic 40-page smoke to preserve its existing budget.
 import { PROACTIVE_READER_DESCRIPTIONS, PROACTIVE_READER_LANDMARKS, proactiveReaderScope } from './reader-seo-proactive-scope.mjs';
+import { ARTICLE_META, articleReaderScope, isArticleProof, articleProofSpecs } from './reader-article-metadata-scope.mjs';
 export const READER_SEO_DESCRIPTIONS = Object.freeze({
   "/corporate-events": "Find source-backed Texas corporate event venues in Houston, DFW, Austin, San Antonio, Bryan–College Station and more. Compare group size and budget.",
   "/texas-old-west": "Explore Texas ranching, cattle trails, frontier forts, Buffalo Soldiers, Native history, longhorns, rodeo and dance halls beyond the cowboy myth.",
@@ -76,29 +77,32 @@ const MAPPING = Object.freeze({
 const ALL = Object.keys(READER_SEO_DESCRIPTIONS);
 export function readerSeoPaths(changedFiles) {
   const proactive=proactiveReaderScope(changedFiles);
+  const article=articleReaderScope(changedFiles);
   const found = new Set(changedFiles.flatMap(p => MAPPING[p] || []));
   const legacyVerifierChanged=changedFiles.some(p => p === 'scripts/ci/reader-seo-release-scope.mjs' || p === 'scripts/ci/verify-reader-seo-production.mjs');
   if(proactive.manifestChanged && found.size) throw Error('Proactive reader group must not mix unrelated legacy reader owners');
   // Initial registration changes the shared verifier, but exercises it with the
   // complete new owning group. Legacy verifier-only changes still run all prior
   // cases; subsequent group additions require the exact manifest and ownership.
-  const legacy=legacyVerifierChanged&&!proactive.manifestChanged ? ALL.slice() : ALL.filter(path => found.has(path));
-  const paths=[...legacy,...proactive.paths];
+  if(article.registration&&(found.size||proactive.manifestChanged||proactive.paths.length))throw Error('Article registration cannot mix existing reader owners');
+  const legacy=legacyVerifierChanged&&!proactive.manifestChanged&&!article.registration ? ALL.slice() : ALL.filter(path => found.has(path));
+  const paths=[...legacy,...proactive.paths,...article.paths];
   if(new Set(paths).size!==paths.length||paths.length>15||readerSeoCaseCount(paths)>18) throw Error('Reader SEO scope exceeds its exact bounded browser budget');
   return paths;
 }
 function readerSeoCaseCount(paths) {
-  return paths.length+(paths.includes('/corporate-events')?3:0)+paths.filter(path=>PROACTIVE_READER_LANDMARKS.includes(path)).length;
+  return paths.length+(paths.includes('/corporate-events')?3:0)+paths.filter(path=>PROACTIVE_READER_LANDMARKS.includes(path)).length+paths.filter(isArticleProof).reduce((n,p)=>n+articleProofSpecs(p).length-1,0);
 }
 export function readerSeoBrowserSpecs(paths) {
   const apex='https://texasdefined.com', worker='https://texasdefined-site.freddy-coppola.workers.dev';
-  if(paths.some(path=>!Object.hasOwn(READER_SEO_DESCRIPTIONS,path)&&!Object.hasOwn(PROACTIVE_READER_DESCRIPTIONS,path))||new Set(paths).size!==paths.length||paths.length>15||readerSeoCaseCount(paths)>18) throw Error('Reader SEO browser cases exceed their exact bounded budget or are not registered');
-  const specs=paths.map(path=>({path,origin:apex,width:1366}));
+  if(paths.some(path=>!Object.hasOwn(READER_SEO_DESCRIPTIONS,path)&&!Object.hasOwn(PROACTIVE_READER_DESCRIPTIONS,path)&&!isArticleProof(path))||new Set(paths).size!==paths.length||paths.length>15||readerSeoCaseCount(paths)>18) throw Error('Reader SEO browser cases exceed their exact bounded budget or are not registered');
+  const specs=paths.flatMap(path=>isArticleProof(path)?articleProofSpecs(path):[{path,origin:apex,width:1366}]);
   if(paths.includes('/corporate-events')) specs.push({path:'/corporate-events',origin:apex,width:390},{path:'/corporate-events',origin:worker,width:1366},{path:'/corporate-events',origin:worker,width:390});
   for(const path of paths.filter(p=>PROACTIVE_READER_LANDMARKS.includes(p))) specs.push({path,origin:apex,width:390});
   return specs;
 }
 export function readerSeoDescriptionValid(path, description) {
+  if(isArticleProof(path))return description===ARTICLE_META[path].description;
   if (path === '/explore/near/dallas/things-to-do') return /^Choose Dallas museums, skyline views and family attractions\. Compare (?:0|[1-9]\d{0,3}) researched places, free or paid outings, parks and nearby day trips\.$/.test(description) && description.length <= 160;
   if(Object.hasOwn(PROACTIVE_READER_DESCRIPTIONS,path)) {
     const expected=PROACTIVE_READER_DESCRIPTIONS[path];

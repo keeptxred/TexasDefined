@@ -5,6 +5,7 @@ import { execFileSync } from 'node:child_process';
 import { baselineFromLedger, buildChangePlan, REPRESENTATIVE_PATHS, PAGE_BUDGET, TEXAS_CULTURE_AUTHORITY_PAGES } from './production-change-scope.mjs';
 import { readerSeoDescriptionValid, READER_SEO_DESCRIPTIONS, READER_SEO_LANDMARKS, readerSeoPaths, readerSeoBrowserSpecs } from './reader-seo-release-scope.mjs';
 import { PROACTIVE_SCOPE_FILE, PROACTIVE_READER_GROUPS } from './reader-seo-proactive-scope.mjs';
+import { ARTICLE_PROOF_FILE, ARTICLE_PROOF_REGISTRATION, ARTICLE_META, ARTICLE_SOURCE, validateArticleProof } from './reader-article-metadata-scope.mjs';
 import { verifyChangedPages, assertKatyFootballContents, assertLoneStarFootballContents, assertPortArthurFestivalGateFacts, assertCompleted2026EventFacts, galvestonFactsDate, galvestonEditorialDate } from './verify-changed-production-pages.mjs';
 import { createProductionPageFetch } from './reuse-production-page.mjs';
 const policy = JSON.parse(readFileSync('scripts/ci/update-scan-policy.json', 'utf8'));
@@ -1372,4 +1373,29 @@ test('proactive civic reader SEO selects exact owners and bounded same-ordinary 
   const plan=buildChangePlan({baseline,head,changedFiles:initial,sources:Object.fromEntries(owners.map(path=>[path,{before:'',after:text(path)}]))});
   assert.deepEqual(plan.readerSeoPages,paths);
   assert.ok(plan.selectedPaths.length+plan.redirectChecks.length<=PAGE_BUDGET);
+});
+
+test('exact isolated article reader registration has 12 paths and 18 bounded cases',()=>{
+  const paths=Object.keys(ARTICLE_META);
+  assert.equal(paths.length,12);assert.deepEqual(readerSeoPaths(ARTICLE_PROOF_REGISTRATION),paths);
+  assert.deepEqual(readerSeoPaths([...ARTICLE_PROOF_REGISTRATION].reverse()),paths);
+  for(const p of ARTICLE_PROOF_REGISTRATION.filter(x=>x!==ARTICLE_PROOF_FILE))assert.throws(()=>readerSeoPaths(ARTICLE_PROOF_REGISTRATION.filter(x=>x!==p)),/isolated four-path/);
+  assert.throws(()=>readerSeoPaths([...ARTICLE_PROOF_REGISTRATION,'src/routes/corporate-events.tsx']),/isolated four-path/);
+  assert.deepEqual(readerSeoPaths(['src/routes/article.$slug.tsx','src/lib/seo.ts']),[]);
+  assert.deepEqual(readerSeoPaths(['scripts/ci/verify-reader-seo-production.mjs']),Object.keys(READER_SEO_DESCRIPTIONS));
+  for(const [path,row] of Object.entries(ARTICLE_SOURCE))assert.deepEqual(readerSeoPaths([row.owner]),[path]);
+  const cases=readerSeoBrowserSpecs(paths);assert.equal(cases.length,18);assert.equal(new Set(cases.map(x=>x.path+'|'+x.origin+'|'+x.width)).size,18);
+  assert.equal(cases.filter(x=>x.width===390).length,6);
+  assert.equal(cases.filter(x=>x.origin.includes('workers.dev')).length,2);
+  assert.ok(!paths.includes('/article/newmans-castle-bellville-texas'));
+  for(const [p,row] of Object.entries(ARTICLE_META)){assert.ok(readerSeoDescriptionValid(p,row.description));assert.ok(!readerSeoDescriptionValid(p,row.description+' wrong'));}
+});
+test('article reader receipt denies metadata, missing source, date, landmarks and overflow errors',()=>{
+  for(const [p,e] of Object.entries(ARTICLE_META)){
+    const source=ARTICLE_SOURCE[p];
+    const d={title:e.title,descriptions:[[e.description],[e.description],[e.description]],titles:[[e.title],[e.title]],main:1,overflow:false,pageErrors:[],published:source?.published,hrefs:source?.sourceUrls??[]};
+    assert.doesNotThrow(()=>validateArticleProof(p,d));
+    for(const bad of [{title:'wrong'},{descriptions:[]},{titles:[]},{main:2},{overflow:true},{pageErrors:['failure']}])assert.throws(()=>validateArticleProof(p,{...d,...bad}));
+    if(source){assert.throws(()=>validateArticleProof(p,{...d,published:'2026-12-28'}));assert.throws(()=>validateArticleProof(p,{...d,hrefs:[]}));}
+  }
 });
