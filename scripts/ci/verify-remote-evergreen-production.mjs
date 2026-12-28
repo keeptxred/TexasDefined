@@ -1,4 +1,6 @@
 import { parseReaderReceipt, requireReaderWorker, SignedReaderWorkerMismatch } from "./reader-postsign-worker.mjs";
+import {readFileSync} from "node:fs";
+import {verifyStaticEvergreenSitemap} from "./evergreen-static-sitemap-witness.mjs";
 const signedReaderReceipt = parseReaderReceipt(process.env);
 const ORIGIN = "https://texasdefined.com";
 const SITEMAP = `${ORIGIN}/sitemap-evergreen.xml`;
@@ -73,7 +75,15 @@ async function verifyPage(slug) {
 for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt += 1) {
   let sitemap = "";
   let sitemapStatus = 0;
-  try { const response = await fetchWithTimeout(SITEMAP); requireReaderWorker(signedReaderReceipt,response.headers,response.url); sitemapStatus = response.status; sitemap = await response.text(); }
+  try {
+    const response = await fetchWithTimeout(SITEMAP);
+    if(signedReaderReceipt){
+      const expectedBytes=readFileSync(new URL("../../public/sitemap-evergreen.xml",import.meta.url));
+      const verified=await verifyStaticEvergreenSitemap(signedReaderReceipt,response,expectedBytes);
+      sitemapStatus=response.status;sitemap=verified.xml;
+      console.log("Exact evergreen static sitemap evidence "+JSON.stringify(verified.evidence));
+    } else {sitemapStatus=response.status;sitemap=await response.text();}
+  }
   catch (error) { if(error instanceof SignedReaderWorkerMismatch) throw error; console.log(`WAIT evergreen-sitemap=request-error ${error instanceof Error ? error.message : String(error)}`); }
   let failures = 0;
   for (const slug of slugs) {
