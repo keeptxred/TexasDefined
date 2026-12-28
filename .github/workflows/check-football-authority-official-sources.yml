@@ -7,6 +7,8 @@ on:
     - cron: '43 11 * * 1'
     # Tuesday: verify school/UIL source changes year-round.
     - cron: '43 12 * * 2'
+    # Wednesday: retain quarterly full endpoint coverage plus at least ten missed-run slack; public log-only evidence.
+    - cron: '13 12 * * 3'
     # Thursday: reserve missed-run slack for the expanded B047 source inventory.
     - cron: '53 12 * * 4'
     # Saturday year-round: bounded 25-source rotation must complete within the quarterly review horizon.
@@ -18,6 +20,13 @@ on:
       - 'scripts/data/validate-frisco-lone-star-authority.mjs'
       - 'scripts/data/check-football-authority-official-sources.mjs'
       - 'scripts/data/check-football-authority-official-sources.test.mjs'
+      - 'scripts/data/football-authority-association-watch.mjs'
+      - 'scripts/data/football-authority-page-coverage.mjs'
+      - 'docs/football-authority/REGISTRY.json'
+      - 'src/data/high-school-football/uil-football-alignments-2026.server.ts'
+      - 'src/data/high-school-football/football-districts.server.ts'
+      - 'src/data/high-school-football/featured-programs.ts'
+      - 'src/data/high-school-football/football-matchups.snapshot.json'
       - 'scripts/data/football-source-report-log.mjs'
       - 'scripts/data/football-source-report-log.test.mjs'
       - '.github/workflows/check-football-authority-official-sources.yml'
@@ -48,6 +57,8 @@ jobs:
           node scripts/data/check-football-authority-official-sources.mjs --validate
           node --test scripts/data/check-football-authority-official-sources.test.mjs scripts/data/football-source-report-log.test.mjs
           node scripts/data/validate-frisco-lone-star-authority.mjs
+          node scripts/data/football-authority-page-coverage.mjs --validate
+          node scripts/data/validate-high-school-football-isds.mjs
   review:
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     needs: validate
@@ -66,8 +77,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
-      - name: Require existing public log retention before extra Monday or Thursday probe
-        if: github.event_name == 'schedule' && (github.event.schedule == '53 12 * * 4' || github.event.schedule == '43 11 * * 1')
+      - name: Require existing public log retention before extra Monday, Wednesday or Thursday probe
+        if: github.event_name == 'schedule' && (github.event.schedule == '53 12 * * 4' || github.event.schedule == '43 11 * * 1' || github.event.schedule == '13 12 * * 3')
         shell: bash
         run: |
           set -euo pipefail
@@ -88,16 +99,17 @@ jobs:
               echo 'TAPPS browser prerequisites failed; source observation will enter the existing corrective action queue.'
             fi
           fi
+          node scripts/data/football-authority-page-coverage.mjs --report artifacts/football-source-watch/page-coverage.json
           node scripts/data/check-football-authority-official-sources.mjs --probe
-      - name: Preserve exact Monday or Thursday public report in retained workflow log without extra artifact storage
-        if: always() && github.event_name == 'schedule' && (github.event.schedule == '53 12 * * 4' || github.event.schedule == '43 11 * * 1')
+      - name: Preserve exact Monday, Wednesday or Thursday public report in retained workflow log without extra artifact storage
+        if: always() && github.event_name == 'schedule' && (github.event.schedule == '53 12 * * 4' || github.event.schedule == '43 11 * * 1' || github.event.schedule == '13 12 * * 3')
         shell: bash
         run: |
           set -euo pipefail
           [[ "${GITHUB_RETENTION_DAYS:-}" =~ ^[0-9]+$ ]] && (( GITHUB_RETENTION_DAYS >= 30 ))
           node scripts/data/football-source-report-log.mjs encode artifacts/football-source-watch/report.json
       - name: Preserve official-source change evidence
-        if: always() && github.event_name != 'pull_request' && !(github.event_name == 'schedule' && (github.event.schedule == '53 12 * * 4' || github.event.schedule == '43 11 * * 1'))
+        if: always() && github.event_name != 'pull_request' && !(github.event_name == 'schedule' && (github.event.schedule == '53 12 * * 4' || github.event.schedule == '43 11 * * 1' || github.event.schedule == '13 12 * * 3'))
         uses: actions/upload-artifact@v4
         with:
           name: football-official-source-review-${{ github.run_id }}
@@ -119,10 +131,13 @@ jobs:
           node --input-type=module <<'NODE' > /tmp/football-official-sources-issue.md
           import { readFileSync } from 'node:fs';
           const r = JSON.parse(readFileSync('artifacts/football-source-watch/report.json','utf8'));
+          const coverage = JSON.parse(readFileSync('artifacts/football-source-watch/page-coverage.json','utf8'));
+          const sourceOwnerCommit=process.env.GITHUB_SHA;
           console.log('# Official football source changes and calendar review');
           console.log('');
           console.log('Automated observation on '+r.checkedAt+' (UTC). **Do not interpret document changes as verified scores or coaching changes.**');
           console.log('Do not copy from an unauthorized provider, invent results, replace official photos, or bypass protected checks.');
+          console.log('Permanent static route enrollment: '+coverage.summary.uniqueStaticUrls+' exact football URLs or held dispositions; '+coverage.summary.schoolSourceAcquisitionRequired.length+' school-specific official source gaps remain. Review exact sourceIds in this run’s static page-coverage report (or reconstruct from the immutable source commit on log-only days), implement factual fixes under the existing protected release. Dynamic ISD details retain their separate static source-owner validation; no live statewide directory pull. Source commit '+sourceOwnerCommit+'.');
           console.log('');
           const heldActions = Object.freeze({
             'mesquite-ptaa':'Locate an official campus varsity participation decision or current game record; UIL removal is alignment only, never assume a full-season cancellation.',
@@ -138,7 +153,7 @@ jobs:
             console.log('');
             const items=r[key];
             if(!items.length){console.log('None.');console.log('');continue;}
-            for(const item of items){ if(item.slug==='tapps-2026-27-football-alignment') { if(tappsQueued)continue; tappsQueued=true; console.log('- TAPPS 2026/27 Football activity 14 — '+item.url+' — ACTION: review exact year and district rows against https://tapps.biz/home/tapps-26-28-alignment/ and applicable school schedules; reconcile all current TAPPS Football guides including Antonian, Central Catholic, San Antonio Christian, Holy Cross, and New Braunfels Christian. Independently verify changed assignments or withdrawals, preserve separate six-man activity 15 and do not infer format or scores. Implement only evidence-backed scoped corrections in existing dossiers, protected test/merge/deploy, then verify public pages and regrade; keep this action open until resolved.'); continue; } if(item.slug==='san-antonio-legacy' && item.url==='https://www.swisd.net/apps/pages/index.jsp?pREC_ID=2318366&type=d&uREC_ID=2624505') console.log('- https://texasdefined.com/texas-high-school-football-teams/southwest-legacy — '+item.url+' — '+label+' — ACTION: one physical Southwest Legacy campus NCES 484095012867, source observation remains under held historical alias san-antonio-legacy; independently verify canonical dossier, no additional fetch, no alias certification.'); const canonical=item.slug==='uil-2026-alignment'?'Statewide UIL alignment evidence':'https://texasdefined.com/texas-high-school-football-teams/'+item.slug; if(Object.hasOwn(heldActions,item.slug)) console.log('- Held status evidence '+item.slug+' — '+heldActions[item.slug]+' Verify changed primary evidence, amend the existing status page with exact sources, protected tests/merge/deploy/live regrade, or retain unresolved status. No new external contact, no score feed, and no ordinary registry graduation.'); console.log('- '+canonical+' — '+item.url+' — '+label+' — '+(item.message||item.error||(item.reviewAfter?'Review date '+item.reviewAfter:'Check source and cross-verify data.'))+' — ACTION: inspect source facts, implement verified correction or original addition in existing school dossier, protected test/merge/deploy and live regrade; record independent evidence or blocker.'); }
+            for(const item of items){ if(item.slug==='tapps-2026-27-football-alignment') { if(tappsQueued)continue; tappsQueued=true; console.log('- TAPPS 2026/27 Football activity 14 — '+item.url+' — ACTION: review exact year and district rows against https://tapps.biz/home/tapps-26-28-alignment/ and applicable school schedules; reconcile all current TAPPS Football guides including Antonian, Central Catholic, San Antonio Christian, Holy Cross, and New Braunfels Christian. Independently verify changed assignments or withdrawals, preserve separate six-man activity 15 and do not infer format or scores. Implement only evidence-backed scoped corrections in existing dossiers, protected test/merge/deploy, then verify public pages and regrade; keep this action open until resolved.'); continue; } if(item.slug==='san-antonio-legacy' && item.url==='https://www.swisd.net/apps/pages/index.jsp?pREC_ID=2318366&type=d&uREC_ID=2624505' && !items.some(other=>other.slug==='southwest-legacy'&&other.url===item.url)) console.log('- https://texasdefined.com/texas-high-school-football-teams/southwest-legacy — '+item.url+' — '+label+' — ACTION: one physical Southwest Legacy campus NCES 484095012867, source observation remains under held historical alias san-antonio-legacy; independently verify canonical dossier, no additional fetch, no alias certification.'); const governed=coverage.pages.filter(page=>page.sourceIds.includes(item.slug)); if(item.slug==='uil-2026-alignment'||item.slug.startsWith('uil-district-')||item.slug.startsWith('uil-football-')||item.slug==='uil-2026-alpha-alignment'){ if(!governed.length)throw Error('Missing governing page owner '+item.slug); console.log('- '+item.slug+' — '+item.url+' — '+label+' — '+governed.length+' exact affected static routes/dispositions in sourceIds of page-coverage.json (source owner scripts/data/football-authority-page-coverage.mjs). ACTION: independently reconcile changed official alignment, enrollment, history or brackets with each affected source-owner route, correct facts/links where verified, protected test/merge/deploy and live regrade. Never infer scores or change held/indexing decisions.'); continue;} const canonical='https://texasdefined.com/texas-high-school-football-teams/'+item.slug; if(Object.hasOwn(heldActions,item.slug)) console.log('- Held status evidence '+item.slug+' — '+heldActions[item.slug]+' Verify changed primary evidence, amend the existing status page with exact sources, protected tests/merge/deploy/live regrade, or retain unresolved status. No new external contact, no score feed, and no ordinary registry graduation.'); console.log('- '+canonical+' — '+item.url+' — '+label+' — '+(item.message||item.error||(item.reviewAfter?'Review date '+item.reviewAfter:'Check source and cross-verify data.'))+' — ACTION: inspect source facts, implement verified correction or original addition in existing school dossier, protected test/merge/deploy and live regrade; record independent evidence or blocker.'); }
             console.log('');
           }
           console.log('Canonical school dossiers require independent factual verification. The authorized score workflow can propose checked PRs only when an approved score feed is configured.');
@@ -146,18 +161,25 @@ jobs:
           current="$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "$title in:title" --json number,title --limit 100 --jq '.[] | select(.title == "'"$title"'") | .number' | head -n 1)"
           if [[ -n "$current" ]]; then
             gh issue view "$current" --repo "$GITHUB_REPOSITORY" --json body --jq '.body' > /tmp/football-existing-queue.md
+            : > /tmp/football-existing-comments.md
+            if grep -q 'Additional unresolved source work in comments' /tmp/football-existing-queue.md; then
+              gh api "repos/$GITHUB_REPOSITORY/issues/$current/comments?per_page=100" --paginate --jq '.[].body' > /tmp/football-existing-comments.md
+            fi
             node --input-type=module <<'NODE'
           import {readFileSync,writeFileSync} from 'node:fs';
+          import {mergeFootballSourceActionQueue} from './scripts/data/football-authority-association-watch.mjs';
           const prior=readFileSync('/tmp/football-existing-queue.md','utf8');
+          const priorComments=readFileSync('/tmp/football-existing-comments.md','utf8');
           const incoming=readFileSync('/tmp/football-official-sources-issue.md','utf8');
-          const known=new Set(prior.split(/\r?\n/));
-          const delta=incoming.split(/\r?\n/).filter(line=>line.startsWith('- ')&&!known.has(line));
-          const body=delta.length?prior.trimEnd()+'\n\n## Additional unresolved source work\n'+delta.join('\n')+'\n':prior;
-          if(body.length>60000)throw Error('Action queue is full: reconcile completed and unresolved work before append. No unresolved work erased.');
+          const {body,comment}=mergeFootballSourceActionQueue(prior,priorComments,incoming);
           writeFileSync('/tmp/football-merged-queue.md',body);
+          writeFileSync('/tmp/football-next-queue-comment.md',comment);
           NODE
             if ! cmp -s /tmp/football-existing-queue.md /tmp/football-merged-queue.md; then
               gh issue edit "$current" --repo "$GITHUB_REPOSITORY" --body-file /tmp/football-merged-queue.md
+            fi
+            if [[ -s /tmp/football-next-queue-comment.md ]]; then
+              gh issue comment "$current" --repo "$GITHUB_REPOSITORY" --body-file /tmp/football-next-queue-comment.md
             fi
           else
             gh issue create --repo "$GITHUB_REPOSITORY" --title "$title" --body-file /tmp/football-official-sources-issue.md

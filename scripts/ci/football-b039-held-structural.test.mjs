@@ -31,6 +31,8 @@ test('Pathway removed from current active discovery, Pawnee remains listed and q
  assert.equal(getB039ListedActivityNote('/texas-high-school-football-teams/pathway-academy'),null);
  assert.match(getB039ListedActivityNote('/texas-high-school-football-teams/pawnee'),/activity and record unverified/);
  assert.equal(getB039ListedActivityNote('/texas-high-school-football-teams/benavides'),null);
+ assert.match(getB039ListedActivityNote('/texas-high-school-football-teams/wilson'),/conflicting 2026 varsity participation and results remain unverified/);
+ assert.equal(getB039ListedActivityNote('/texas-high-school-football-teams/priddy'),null);
  for(const p of ['football-program-profile.server.ts','football-program-index.server.ts','football-directory.server.ts','football-districts.server.ts','football-isds.server.ts','football-sitemap.server.ts'])assert.match(read(d+p),/isB039PathwayRemovedSlug/);
  assert.match(read(d+'football-districts.server.ts'),/district.slug === '2a-division-ii-district-3'\) district.sourceUrl = B039_PATHWAY_REVISED_ALIGNMENT/);
  assert.equal((read(d+'football-sitemap.server.ts').match(/!isB039PathwayRemovedSlug/g)??[]).length,3);
@@ -98,7 +100,7 @@ test('exact page selection, WebPage only, Pathway global noindex, Pawnee existin
  const panel=lazy.slice(lazy.indexOf('function B039HeldStatus'),lazy.indexOf('function MesquitePtaaStatus'));
  assert.match(panel,/<h1[^>]*>\{status.heading\}<\/h1>/);assert.match(panel,/status.sources, \.\.\.status.internal/);assert.doesNotMatch(panel,/Sponsor|SportsTeam|FootballMonetizationSlot|Shop/);
 });
-test('county reciprocal context and five directory-card qualifiers are scoped only to Pawnee',()=>{
+test('county reciprocal context and directory-card qualifiers are scoped only to Pawnee and Wilson',()=>{
  for(const [county,slug] of [['bee','pawnee'],['howard','pathway-academy']]){const c=getB039StatusCountyLink(county);assert.equal(c.href,'/texas-high-school-football-teams/'+slug);assert.ok(getB039HeldFootballStatus(slug).internal.some(([,href])=>href==='/county/'+county));}
  assert.equal(getB039StatusCountyLink('dallas'),null);assert.equal(getB039StatusCountyLink('__proto__'),null);
  const county=read('src/routes/$kind.$slug.lazy.tsx');assert.match(county,/entity.kind === 'county' \? \(getB039StatusCountyLink\(entity.slug\) \?\? getB050StatusCountyLink\(entity.slug\) \?\? getB052StatusCountyLink\(entity.slug\)\)/);assert.match(county,/href=\{heldFootballLink.href\}/);
@@ -129,4 +131,65 @@ test('Pawnee and San Perlita primary evidence does not certify varsity participa
 
 test('Dallas county retains Hampton and separately links the distinct Mesquite campus status',()=>{
  const c=read('src/routes/$kind.$slug.lazy.tsx');assert.match(c,/showMesquitePtaaCountyStatus = entity.kind === 'county' && entity.slug === 'dallas'/);assert.match(c,/href=\{heldFootballLink.href\}/);assert.equal((c.match(/href="\/texas-high-school-football-teams\/mesquite-ptaa"/g)??[]).length,1);assert.match(c,/Mesquite PTAA Oates campus football status/);assert.match(c,/current varsity participation remains unverified/);
+});
+
+test('targeted four-school reader evidence keeps attributed reports, travel guidance and unknown records distinct',()=>{
+ const p=getB039HeldFootballStatus('pathway-academy'),w=getB039HeldFootballStatus('pawnee'),r=getB039HeldFootballStatus('priddy');
+ assert.match(p.identity,/grades 7–11 for 2026–27/);
+ assert.match(p.sections[1][1],/first varsity season after junior varsity competition in 2025/);
+ assert.match(p.sections[1][1],/Both local reports give Lockney a 60–0 win in the Friday contest/);
+ assert.match(p.sections[1][1],/photo captions use that date; its game account refers to Friday/);
+ assert.match(p.sections[1][1],/scheduled October 9 contest, not an official district certification/);
+ assert.match(p.sections[2][1],/four matchups it had played, with four remaining fixtures not to be played/);
+ assert.match(p.sections[2][1],/not an official final season table or assignment of administrative forfeits/);
+ assert.match(p.sections[3][1],/No 2027 fixture or venue is verified here/);
+ assert.equal(p.sources.filter(([,u])=>u==='https://www.pathwayhc.org/enrollment').length,1);
+ assert.equal(p.sources.filter(([,u])=>u==='https://www.kcbd.com/2026/08/13/pigskin-preview-pathway-academy-warriors/').length,1);
+ assert.match(w.sections[2][1],/Associated Press September 18 roundup reported Pawnee as the forfeit winner/);
+ assert.match(w.sections[2][1],/MaxPreps recap instead reports a 2–0 Benavides win/);
+ assert.match(w.sections[2][1],/not independent eyewitness reporting/);
+ assert.match(w.sections[3][1],/separate Stinger listing also cannot be used as a varsity result/);
+ assert.equal(w.sources.filter(([,u])=>u==='https://www.maxpreps.com/news/cQEQk-h2XkaajajAutvfGA/football-recap-pawnee-falls-in-a-tight-one-to-benavides.htm').length,1);
+ assert.match(r.identity,/1375 SH 16/);assert.match(r.sections[2][1],/athletic handbook but does not publish a 2026 varsity football schedule/);
+ assert.match(r.sections[2][1],/withhold game listings, results, and future restart claims/);
+ assert.match(r.sections[3][1],/campus address is not a verified stadium entrance/);
+ for(const url of ['https://www.priddyisd.net/athletics','https://www.priddyisd.net/','https://zephyrisd.net/wp-content/uploads/2026/08/Copy-of-Zephyr-Football-Schedules-2026.pdf'])assert.equal(r.sources.filter(([,u])=>u===url).length,1);
+ for(const slug of ['pathway-academy','pawnee','priddy']){
+  const status=getB039HeldFootballStatus(slug),profile=getB039HeldFootballProfile(slug);
+  assert.ok(status.description.length<=160&&status.description.endsWith('.'));assert.equal(new Set(status.sources.map(([,u])=>u)).size,status.sources.length);
+  assert.equal(profile.program,null);assert.equal(profile.editorial,null);assert.deepEqual(profile.quickFacts,[]);assert.deepEqual(profile.faq,[]);assert.deepEqual(profile.venueLinks,[]);
+ }
+ const heldPage=read(route+'.lazy.tsx');const mes=heldPage.slice(heldPage.indexOf('function MesquitePtaaStatus'),heldPage.indexOf('function StandardFootballPage'));
+ assert.match(mes,/Are the October 2 or October 30 dates verified/);
+ assert.match(mes,/No school-issued varsity game record confirms either date/);
+ assert.match(mes,/separate from its Mesquite Elementary location/);
+ assert.match(mes,/campus address is not a confirmed football stadium/);
+ assert.match(mes,/href=\{campusContact\}/);
+ assert.match(mes,/Targeted visitor and source review: December 27, 2026 UTC/);
+ assert.equal(getHeldMesquitePtaaProfile('mesquite-ptaa').program,null);
+});
+
+test('new targeted status assertions reject fabricated results or missing source distinctions',()=>{
+ const validate=(slug,x)=>{
+   const has=(url)=>x.sources.filter(([,u])=>u===url).length===1;
+   if(slug==='pathway-academy'){
+    assert.ok(has('https://www.pathwayhc.org/enrollment')&&has('https://www.kcbd.com/2026/08/13/pigskin-preview-pathway-academy-warriors/'));
+    assert.match(x.sections[1][1],/60–0 win in the Friday contest/);assert.match(x.sections[1][1],/not an official district certification/);
+    assert.match(x.sections[2][1],/not an official final season table/);assert.match(x.sections[3][1],/No 2027 fixture or venue is verified/);
+   }else if(slug==='pawnee'){
+    assert.ok(has('https://www.maxpreps.com/news/cQEQk-h2XkaajajAutvfGA/football-recap-pawnee-falls-in-a-tight-one-to-benavides.htm'));
+    assert.match(x.sections[2][1],/not independent eyewitness reporting/);assert.match(x.sections[2][1],/do not publish a winner, score, forfeit/);
+   }else if(slug==='priddy'){
+    assert.ok(has('https://www.priddyisd.net/athletics')&&has('https://zephyrisd.net/wp-content/uploads/2026/08/Copy-of-Zephyr-Football-Schedules-2026.pdf'));
+    assert.match(x.sections[2][1],/does not publish a 2026 varsity football schedule/);assert.match(x.sections[3][1],/not a verified stadium entrance/);
+   }else assert.fail('unexpected held slug');
+ };
+ for(const [slug,mutations] of [
+  ['pathway-academy',[x=>x.sources.splice(x.sources.findIndex(([,u])=>u.includes('/enrollment')),1),x=>x.sections[1][1]=x.sections[1][1].replace('60–0','59–0'),x=>x.sections[1][1]=x.sections[1][1].replace('not an official district certification','an official district certification'),x=>x.sections[2][1]=x.sections[2][1].replace('not an official final season table','official final season table'),x=>x.sections[3][1]='2027 confirmed']],
+  ['pawnee',[x=>x.sources.pop(),x=>x.sections[2][1]=x.sections[2][1].replace('not independent eyewitness reporting','independent eyewitness reporting'),x=>x.sections[2][1]='Pawnee won']],
+  ['priddy',[x=>x.sources.splice(x.sources.findIndex(([,u])=>u.includes('/athletics')),1),x=>x.sources.splice(x.sources.findIndex(([,u])=>u.includes('zephyrisd')),1),x=>x.sections[2][1]='A 2026 varsity schedule confirmed',x=>x.sections[3][1]='Confirmed stadium entrance']]
+ ]){
+   const good=structuredClone(getB039HeldFootballStatus(slug));validate(slug,good);
+   for(const mutate of mutations){const bad=structuredClone(good);mutate(bad);assert.throws(()=>validate(slug,bad));}
+ }
 });

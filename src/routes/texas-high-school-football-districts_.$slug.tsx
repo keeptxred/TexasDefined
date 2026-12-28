@@ -35,7 +35,9 @@ export const Route = createFileRoute('/texas-high-school-football-districts/$slu
     const district11Pilot = loaderData.slug === '4a-division-i-district-11';
     const canonicalPath = loaderData.profilePath;
     const url = `${siteUrl}${canonicalPath}`;
-    const description = district9Pilot
+    const description = loaderData.slug === '1a-division-ii-district-16'
+      ? 'District 16-1A Division II football: four schools in UIL’s June 15 revised alignment, three linked profiles, and clear limits on unverified game records.'
+      : district9Pilot
       ? 'District 9-6A football: eight UIL teams in Garland and Wylie, 2026–28 alignment, varsity calendars, official tickets, stadium guides and playoff rules. Automatic standings deferred.'
       : katyPilot
       ? 'Katy ISD District 22-6A football: 2026 varsity matchups, source-checked reported final scores, upcoming fixtures, nine UIL teams and playoff rules. Scores are not live standings.'
