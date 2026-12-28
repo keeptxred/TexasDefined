@@ -51,7 +51,7 @@ function exactUrl(value) {
   if(parsed.protocol!=='https:'||parsed.username||parsed.password||/[\r\n|]/.test(value)||value.length>2000) throw Error('Unsafe exact source URL');
   return value;
 }
-export function resolveStaticIcons(inputs) {
+export function resolveStaticIcons(inputs, onHeadInput) {
   const {roster,normalize,correctionSourceSlug,correctedResearch,applyCorrection,research,baseTalents,maps,readiness,isPublishable,majorVenues,authority,authorityDate}=inputs;
   const add=(map,key,value)=>{const n=normalize(key);if(!n)return;const seen=map.get(n)??[];if(!seen.includes(value))seen.push(value);map.set(n,seen)};
   const unique=(map,keys)=>{const matches=new Set(keys.flatMap(key=>map.get(normalize(key))??[]));if(matches.size>1)throw Error('Ambiguous static icon narrative: '+keys.join('/'));return [...matches][0]??null};
@@ -90,6 +90,13 @@ export function resolveStaticIcons(inputs) {
     }
     const context=authority[slug];
     for(const note of context?.notes??[]){if(!note.source?.url)throw Error('Authority source note missing exact URL');sources.push({url:exactUrl(note.source.url),role:'authority-context',checked:authorityDate});}
+    if (onHeadInput) {
+      const narrative = kind === 'talent' || !context ? profile : {...profile, authorityContext: {...context, reviewedAt: authorityDate}};
+      // Mirrors the public route's actual head inputs; no graph/network needed.
+      // Correction summary is the actual roster-correction output for Matt Stone.
+      const icon = {...corrected, summary: kind === 'corrected' ? corrected.summary : profile.dek};
+      onHeadInput({icon, talentProfile: kind === 'talent' ? narrative : null, researchProfile: kind === 'talent' ? null : narrative});
+    }
     output.push({path:'/texas-icons/'+slug,profileSlug:profile.slug,kind,baseReviewedAt:baseProfile?.lastReviewedAt??profile.lastReviewedAt,finalReviewedAt:profile.lastReviewedAt,baseUrls:baseProfile?.sources.map(s=>s.url)??profile.sources.map(s=>s.url),finalUrls:profile.sources.map(s=>s.url),sources});
   }
   equalSet(output.map(r=>r.path.slice('/texas-icons/'.length)),EXPECTED_CANONICAL_SLUGS,'Archived 220 exact public canonical identities');
@@ -97,7 +104,7 @@ export function resolveStaticIcons(inputs) {
   equalSet(Object.keys(authority),output.filter(r=>r.sources.some(s=>s.role==='authority-context')).map(r=>r.path.slice('/texas-icons/'.length)),'Existing authority 25 scope');
   return {records:output.sort((a,b)=>a.path.localeCompare(b.path)),excluded};
 }
-export async function readStaticIcons(readText=defaultReadText) {
+export async function readStaticIcons(readText=defaultReadText, onHeadInput) {
   assertCurrentComposition(readText);
   const hook=registerHooks({resolve(specifier,context,next){
     if(context.parentURL?.startsWith(dataRoot)){
@@ -117,7 +124,7 @@ export async function readStaticIcons(readText=defaultReadText) {
     const authorityDate=readText('texas-icons-authority-20261217.server.ts').match(/const REVIEWED_AT = "(\d{4}-\d{2}-\d{2})";/)?.[1];
     if(!authorityDate||Object.keys(authority).length!==25)throw Error('Existing authority cohort changed; explicit reconciliation required');
     const readiness=Object.assign({},...READINESS_KEYS.map(key=>maps[key]));
-    return resolveStaticIcons({roster:roster.TEXAS_ICON_ROSTER,normalize:roster.normalizeTexasIconKey,correctionSourceSlug:correction.texasIconCorrectionSourceSlug,correctedResearch:correction.texasIconCorrectedResearchProfile,applyCorrection:correction.applyTexasIconRosterCorrection,research:RESEARCH_IMPORTS.flatMap(([key])=>researchMaps[key]),baseTalents:TALENT_BASES.flatMap(key=>maps[key]),maps,readiness,isPublishable:launch.isTexasTalentPublishable,majorVenues:venues.MAJOR_TEXAS_SPORTS_VENUES,authority,authorityDate});
+    return resolveStaticIcons({roster:roster.TEXAS_ICON_ROSTER,normalize:roster.normalizeTexasIconKey,correctionSourceSlug:correction.texasIconCorrectionSourceSlug,correctedResearch:correction.texasIconCorrectedResearchProfile,applyCorrection:correction.applyTexasIconRosterCorrection,research:RESEARCH_IMPORTS.flatMap(([key])=>researchMaps[key]),baseTalents:TALENT_BASES.flatMap(key=>maps[key]),maps,readiness,isPublishable:launch.isTexasTalentPublishable,majorVenues:venues.MAJOR_TEXAS_SPORTS_VENUES,authority,authorityDate}, onHeadInput);
   }finally{hook.deregister()}
 }
 export function buildQueue(records,asOf,previousCursor=null,expected=220,maxPerBatch=MAX_PER_BATCH) {

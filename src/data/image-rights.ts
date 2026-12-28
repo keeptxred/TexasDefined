@@ -5,7 +5,6 @@
  */
 const COMMONS_CC_BY_SA_4 = "https://creativecommons.org/licenses/by-sa/4.0/";
 const commonsRights = [
-  { file: "Downtown_Cisco_1.jpg", creator: "Renelibrary" },
   { file: "Celina_High_School,_Friday_Night_Football.jpg", creator: "Heidi Knapp" },
   { file: "Bart_Coan_Field_from_west.jpg", creator: "Fortguy" },
   { file: "Panna_Maria_(1_of_1).jpg", creator: "Renelibrary" },
@@ -99,8 +98,34 @@ function decodedImageSource(src: string): string {
   return value;
 }
 
+// Cisco's published 2015 thumbnail has an individual Commons licence record.
+const CISCO_HERO_SOURCE = "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Downtown_Cisco_1.jpg/1280px-Downtown_Cisco_1.jpg";
+function ciscoImageRights(src: string) {
+  if (!src.includes("Downtown_Cisco_1.jpg")) return null;
+  let candidate = src;
+  for (let depth = 0; depth < 4; depth += 1) {
+    if (candidate === CISCO_HERO_SOURCE) return {
+      license: COMMONS_CC_BY_SA_4,
+      creator: { "@type": "Person" as const, name: "Renelibrary" },
+      acquireLicensePage: "https://commons.wikimedia.org/wiki/File:Downtown_Cisco_1.jpg",
+      copyrightNotice: "© Renelibrary",
+    } as const;
+    let parsed: URL;
+    try { parsed = new URL(candidate, "https://texasdefined.com"); }
+    catch { return null; }
+    if (parsed.origin !== "https://texasdefined.com" || parsed.username || parsed.password
+      || !/^\/(?:media\/)?remote$/.test(parsed.pathname)) return null;
+    const nested = parsed.searchParams.getAll("url");
+    if (nested.length !== 1) return null;
+    candidate = nested[0];
+  }
+  return null;
+}
+
 /** Wikimedia attribution for historically verified seasonal photos and Guadalupe River. */
 export const imageRightsFor = (src: string) => {
+  const ciscoRights = ciscoImageRights(src);
+  if (ciscoRights) return ciscoRights;
   const reviewedRights = reviewedAttractionImageRights(src);
   if (reviewedRights) return reviewedRights;
   const source = decodedImageSource(src);

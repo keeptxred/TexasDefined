@@ -9,6 +9,7 @@ on:
       - "src/routes/sitemap-texas-icons*xml.ts"
       - "scripts/data/validate-texas-icons-authority-20261217.mjs"
       - "scripts/ci/build-texas-icons-maintenance*.mjs"
+      - "scripts/ci/validate-texas-icons-meta.test.mjs"
       - ".github/workflows/texas-icons-authority-source-review.yml"
   # Recurring 90-day source checks use the existing Supabase authority registry.
   # Manual dispatch is available for a bounded supplemental editorial review.
@@ -31,6 +32,8 @@ jobs:
         run: node scripts/data/validate-texas-icons-authority-20261217.mjs
       - name: Validate exact all-220 no-paid static source queue
         run: node --experimental-strip-types --test scripts/ci/build-texas-icons-maintenance.test.mjs
+      - name: Validate exact all-220 search metadata with real SEO builder
+        run: node --experimental-strip-types --test scripts/ci/validate-texas-icons-meta.test.mjs
       - name: Flag evidence link changes and editorial review due date
         if: github.event_name == 'workflow_dispatch'
         run: node scripts/data/validate-texas-icons-authority-20261217.mjs --watch
