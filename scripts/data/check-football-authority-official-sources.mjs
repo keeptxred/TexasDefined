@@ -7,6 +7,7 @@ import { createHash } from 'node:crypto';
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { EXTRA_FOOTBALL_ASSOCIATION_SOURCES } from './football-authority-association-watch.mjs';
 
 export const CONFIG_PATH = 'docs/football-authority/official-source-watch.json';
 export const REPORT_PATH = process.env.FOOTBALL_SOURCE_REVIEW_REPORT || 'artifacts/football-source-watch/report.json';
@@ -108,7 +109,7 @@ export function normalizeVisibleText(html) {
 export function validateLedger(data, registry, today) {
   assert.equal(data.schemaVersion, 1);
   assert.ok(Array.isArray(data.sources) && data.sources.length >= 10 && data.sources.length <= 1500);
-  assert.ok(Number.isInteger(data.nextSourceIndex) && data.nextSourceIndex >= 0 && data.nextSourceIndex < data.sources.length,
+  assert.ok(Number.isInteger(data.nextSourceIndex) && data.nextSourceIndex >= 0 && data.nextSourceIndex < sourceGroups(data).length,
     'Rotating football review cursor must reference a real source');
   assert.ok(Number.isInteger(data.safety.perRunSourceCap) && data.safety.perRunSourceCap >= 1 && data.safety.perRunSourceCap <= 25,
     'Never check more than 25 official sources in one scheduled run');
@@ -122,15 +123,23 @@ export function validateLedger(data, registry, today) {
   for (const row of data.sources) {
     assert.ok(typeof row.slug === 'string' && !names.has(row.slug), 'Unique source ID');
     names.add(row.slug);
-    assert.ok(registryNames.has(row.slug) || row.slug === 'uil-2026-alignment' || row.slug === TAPPS_ALIGNMENT_ID, 'Canonical researched school or exact association marker only');
+    assert.ok(registryNames.has(row.slug) || row.slug === 'uil-2026-alignment' || row.slug === TAPPS_ALIGNMENT_ID || Object.hasOwn(EXTRA_FOOTBALL_ASSOCIATION_SOURCES,row.slug), 'Canonical researched school or exact association marker only');
+    if (Object.hasOwn(EXTRA_FOOTBALL_ASSOCIATION_SOURCES,row.slug)) {
+      const marker=EXTRA_FOOTBALL_ASSOCIATION_SOURCES[row.slug];
+      assert.equal(row.url,marker.url,'Exact authorized governing source');
+      if(row.slug==='uil-2026-alpha-alignment') assert.deepEqual(row.affectedSchoolSlugs,['utopia']);
+      else assert.equal(row.watchScope,marker.scope,'Exact governing source ownership');
+    }
     assert.ok(typeof row.url === 'string' && row.url.startsWith('https://'));
     const url = new URL(row.url);
     if (row.slug === TAPPS_ALIGNMENT_ID || url.hostname === 'tms.tapps.biz')
       assert.ok(row.slug === TAPPS_ALIGNMENT_ID && row.url === TAPPS_ALIGNMENT_URL, 'Exact unique TAPPS Football alignment source only');
-    assert.ok(allowed.has(url.hostname) && !url.username && !url.password && !url.hash, 'Explicitly authorized official host only');
+    assert.ok(allowed.has(url.hostname) && !url.username && !url.password && !url.hash && !url.port, 'Explicitly authorized official host only');
+    if(row.watchScope==='association-only-school-source-needed') assert.ok(registryNames.has(row.slug) && (url.hostname==='realignment.uiltexas.org' || url.hostname==='www.uiltexas.org'), 'School-source gap must use exact existing governing evidence, not fabricated URL');
     isDue(row.reviewAfter, today);
     assert.ok(row.contentFingerprint === null || /^[a-f0-9]{64}$/.test(row.contentFingerprint));
     assert.ok(row.lastObservedAt === null || DATE.test(row.lastObservedAt));
+    assert.equal(row.contentFingerprint===null,row.lastObservedAt===null,'Fingerprint and observed-date evidence must be paired');
   }
   return names.size;
 }
@@ -138,10 +147,18 @@ export function validateLedger(data, registry, today) {
 // Deterministic persistent rolling source selection: after a successful run,
 // the protected fingerprint PR moves nextSourceIndex forward. No entire-site
 // crawl, no Cloudflare Worker schedule and no unbounded background scanning.
-export function selectSourceCohort(data) {
+export function sourceGroups(data) {
+  const grouped=new Map();
+  for(const row of data.sources) {
+    if(!grouped.has(row.url)) grouped.set(row.url,{representative:row,rows:[]});
+    grouped.get(row.url).rows.push(row);
+  }
+  return [...grouped.values()];
+}
+export function selectSourceCohort(data, groups=sourceGroups(data)) {
   const start = data.nextSourceIndex;
-  const count = Math.min(data.safety.perRunSourceCap, data.sources.length);
-  return Array.from({ length: count }, (_, offset) => data.sources[(start + offset) % data.sources.length]);
+  const count = Math.min(data.safety.perRunSourceCap, groups.length);
+  return Array.from({ length: count }, (_, offset) => groups[(start + offset) % groups.length].representative);
 }
 
 export async function probeSource(row, opts) {
@@ -195,6 +212,62 @@ export async function probeSource(row, opts) {
     httpStatus: res.status, finalUrl: res.url, contentType: contentType.split(';')[0], bytes: data.length };
 }
 
+export async function observeSourceCohort(ledger,today,probe=probeSource) {
+  const groups=sourceGroups(ledger);
+  const groupsByUrl=new Map(groups.map(group=>[group.representative.url,group.rows]));
+  const selected = selectSourceCohort(ledger,groups);
+  const startingIndex = ledger.nextSourceIndex;
+  const summary = { checkedAt: today, sourceCount: ledger.sources.length,
+    checkedSourceCount: selected.length, uniqueEndpointCount:groups.length,
+    checkedSourceRowCount:selected.reduce((n,row)=>n+groupsByUrl.get(row.url).length,0),
+    startingIndex, nextSourceIndex: null,
+    baselineInitialized:[],
+    sourceChanges:[], reviewDue:[], failures:[], unchanged:[], associationObservations:[], policy:
+    'Hashes and HTTP availability are not verified score results, coaching changes or permission to reuse source text.' };
+  const allowed = new Set(ledger.safety.approvedDomains);
+  let dirty = false;
+  // Serial bounded requests: no broad search or site-wide crawl.
+  for (const representative of selected) {
+    const rows=groupsByUrl.get(representative.url);
+    for(const row of rows) {
+      const missingSchoolSource=row.watchScope==='association-only-school-source-needed';
+      if(isDue(row.reviewAfter,today)||missingSchoolSource) summary.reviewDue.push({slug:row.slug,reviewAfter:row.reviewAfter,url:row.url,
+        ...(missingSchoolSource?{message:'Current school-specific official athletics or campus evidence still required; governing source only.'}:{})});
+    }
+    try {
+      const observed = await probe(representative,{
+        allowed, timeoutMs:ledger.safety.perSourceTimeoutMs, maxBytes:ledger.safety.maxBodyBytes
+      });
+      for(const row of rows) {
+        if (row.slug === TAPPS_ALIGNMENT_ID) summary.associationObservations.push({slug:row.slug,url:row.url,httpStatus:observed.httpStatus,finalUrl:observed.finalUrl,fingerprint:observed.fingerprint,bytes:observed.bytes,year:observed.year,activity:observed.activity,tableCount:observed.tableCount,schoolCount:observed.schoolCount});
+        if (!row.contentFingerprint) {
+          row.contentFingerprint = observed.fingerprint;
+          summary.baselineInitialized.push({slug:row.slug,url:row.url});
+          dirty = true;
+        } else if (row.contentFingerprint !== observed.fingerprint) {
+          summary.sourceChanges.push({slug:row.slug,url:row.url,
+            message:'Source document changed; editorial facts and dates need independent human/source review. Do not automatically copy scores.'});
+          row.contentFingerprint = observed.fingerprint;
+          dirty = true;
+        } else summary.unchanged.push(row.slug);
+        // A successful unchanged observation is not a factual editorial review,
+        // but the technical last-observed date must not remain misleadingly stale.
+        if(row.lastObservedAt!==today){row.lastObservedAt=today;dirty=true;}
+      }
+    } catch(error) {
+      for(const row of rows) summary.failures.push({slug:row.slug,url:row.url,
+        error:String(error?.message||error).slice(0,180)});
+    }
+  }
+  const nextIndex = (startingIndex + selected.length) % groups.length;
+  summary.nextSourceIndex = nextIndex;
+  if (nextIndex !== startingIndex) {
+    ledger.nextSourceIndex = nextIndex;
+    dirty = true;
+  }
+  return {summary,dirty};
+}
+
 async function main() {
   const today = new Date().toISOString().slice(0,10);
   const ledger = JSON.parse(await readFile(CONFIG_PATH, 'utf8'));
@@ -205,51 +278,12 @@ async function main() {
     return;
   }
   if (!process.argv.includes('--probe')) throw Error('Pass --validate or --probe (explicit network opt-in)');
-  const selected = selectSourceCohort(ledger);
-  const startingIndex = ledger.nextSourceIndex;
-  const summary = { checkedAt: today, sourceCount: ledger.sources.length,
-    checkedSourceCount: selected.length, startingIndex, nextSourceIndex: null,
-    baselineInitialized:[],
-    sourceChanges:[], reviewDue:[], failures:[], unchanged:[], associationObservations:[], policy:
-    'Hashes and HTTP availability are not verified score results, coaching changes or permission to reuse source text.' };
-  const allowed = new Set(ledger.safety.approvedDomains);
-  let dirty = false;
-  // Serial bounded requests: no broad search or site-wide crawl.
-  for (const row of selected) {
-    if (isDue(row.reviewAfter,today)) summary.reviewDue.push({slug:row.slug,reviewAfter:row.reviewAfter,url:row.url});
-    try {
-      const observed = await probeSource(row,{
-        allowed, timeoutMs:ledger.safety.perSourceTimeoutMs, maxBytes:ledger.safety.maxBodyBytes
-      });
-      if (row.slug === TAPPS_ALIGNMENT_ID) summary.associationObservations.push({slug:row.slug,url:row.url,httpStatus:observed.httpStatus,finalUrl:observed.finalUrl,fingerprint:observed.fingerprint,bytes:observed.bytes,year:observed.year,activity:observed.activity,tableCount:observed.tableCount,schoolCount:observed.schoolCount});
-      if (!row.contentFingerprint) {
-        row.contentFingerprint = observed.fingerprint;
-        row.lastObservedAt = today;
-        dirty = true;
-        summary.baselineInitialized.push({slug:row.slug,url:row.url});
-      } else if (row.contentFingerprint !== observed.fingerprint) {
-        summary.sourceChanges.push({slug:row.slug,url:row.url,
-          message:'Source document changed; editorial facts and dates need independent human/source review. Do not automatically copy scores.'});
-        row.contentFingerprint = observed.fingerprint;
-        row.lastObservedAt = today;
-        dirty = true;
-      } else summary.unchanged.push(row.slug);
-    } catch(error) {
-      summary.failures.push({slug:row.slug,url:row.url,
-        error:String(error?.message||error).slice(0,180)});
-    }
-  }
-  const nextIndex = (startingIndex + selected.length) % ledger.sources.length;
-  summary.nextSourceIndex = nextIndex;
-  if (nextIndex !== startingIndex) {
-    ledger.nextSourceIndex = nextIndex;
-    dirty = true;
-  }
+  const {summary,dirty}=await observeSourceCohort(ledger,today);
   if (dirty) await writeFile(CONFIG_PATH,JSON.stringify(ledger,null,2)+'\n');
   await mkdir(dirname(REPORT_PATH),{recursive:true});
   await writeFile(REPORT_PATH,JSON.stringify(summary,null,2)+'\n');
   console.log('Football official source freshness',JSON.stringify({
-    sources:summary.sourceCount, checked:summary.checkedSourceCount,
+    sourceRows:summary.sourceCount, uniqueEndpoints:summary.uniqueEndpointCount, checkedEndpoints:summary.checkedSourceCount, checkedRows:summary.checkedSourceRowCount,
     nextCursor:summary.nextSourceIndex, initialized:summary.baselineInitialized.length,
     changes:summary.sourceChanges.length, due:summary.reviewDue.length,
     inaccessible:summary.failures.length, ledgerChanged:dirty }));

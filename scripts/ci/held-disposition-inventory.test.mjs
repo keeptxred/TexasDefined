@@ -25,8 +25,8 @@ test('signed historical-status acceptance remains separate from ordinary certifi
 });
 test('held watcher retains exact official source enrollment and bounded action criteria',()=>{
  const l=JSON.parse(readFileSync('docs/football-authority/official-source-watch.json','utf8'));
- assert.equal(l.safety.perRunSourceCap,25);assert.ok(l.sources.length>=751&&l.sources.length<=1025);
- for(const [slug,url] of [['mesquite-ptaa','https://texas.ptaa.org/mesquite/'],['pawnee','https://pawneeisd.net/athletics'],['pathway-academy','https://www.pathwayhc.org/athletics'],['priddy','https://zephyrisd.net/wp-content/uploads/2026/08/Copy-of-Zephyr-Football-Schedules-2026.pdf'],['san-perlita','https://www.spisd.org/65621_3'],['utopia','https://www.realignment.uiltexas.org/alignments/2026/Alpha_26-28.pdf'],['wilson','https://www.wilson.esc17.net/page/wilsonathletics']]){
+ assert.equal(validatePostFinalHeldWatchEnrollment(l,reg),1314);
+ for(const [slug,url] of [['mesquite-ptaa','https://texas.ptaa.org/mesquite/'],['pawnee','https://pawneeisd.net/athletics'],['pathway-academy','https://www.pathwayhc.org/athletics'],['priddy','https://www.priddyisd.net/athletics'],['san-perlita','https://www.spisd.org/65621_3'],['utopia','https://www.utopiaisd.net/page/athletics'],['uil-2026-alpha-alignment','https://www.realignment.uiltexas.org/alignments/2026/Alpha_26-28.pdf'],['wilson','https://www.wilson.esc17.net/page/wilsonathletics']]){
   assert.equal(l.sources.filter(s=>s.slug===slug&&s.url===url).length,1);assert.ok(l.safety.approvedDomains.includes(new URL(url).hostname));
  }
  const workflow=readFileSync('.github/workflows/check-football-authority-official-sources.yml','utf8');
@@ -45,8 +45,30 @@ test('Mesquite volleyball source cannot prove football or broad UIL withdrawal',
  for(const k of ['volleyballBracket','volleyballResults','boardArchive'])assert.ok(held.includes('href={'+k+'}'));
 });
 
-test('exact post-final three held source watches do not relax historical cohort or participation gates',()=>{
- const w=JSON.parse(readFileSync('docs/football-authority/official-source-watch.json','utf8'));assert.equal(validatePostFinalHeldWatchEnrollment(w,reg),751);
- for(const mutate of [x=>x.sources.pop(),x=>x.sources.push(structuredClone(x.sources.at(-1))),x=>x.sources[0].url='https://texas.ptaa.org/',x=>{[x.sources[0],x.sources[1]]=[x.sources[1],x.sources[0]]},x=>x.sources[748].url='https://texas.ptaa.org/',x=>x.sources[749].slug='mesquite-ptaa',x=>x.safety.approvedDomains=x.safety.approvedDomains.filter(h=>h!=='pawneeisd.net'),x=>x.safety.perRunSourceCap=26,x=>x.nextSourceIndex=751]){const b=structuredClone(w);mutate(b);assert.throws(()=>validatePostFinalHeldWatchEnrollment(b,reg));}
+test('full reviewed source coverage preserves exact post-final three held watches and historical cohort/participation gates',()=>{
+ const w=JSON.parse(readFileSync('docs/football-authority/official-source-watch.json','utf8'));assert.equal(validatePostFinalHeldWatchEnrollment(w,reg),1314);
+ const observed=w.sources.findIndex(r=>r.lastObservedAt!==null);
+ assert.ok(observed>=0);
+ for(const mutate of [
+  x=>x.sources.pop(),x=>x.sources.push(structuredClone(x.sources.at(-1))),
+  x=>x.sources[observed].url='https://texas.ptaa.org/',
+  x=>{[x.sources[0],x.sources[1]]=[x.sources[1],x.sources[0]]},
+  x=>x.sources[748].url='https://texas.ptaa.org/',x=>x.sources[749].slug='mesquite-ptaa',
+  x=>x.safety.approvedDomains=x.safety.approvedDomains.filter(h=>h!=='pawneeisd.net'),
+  x=>x.safety.perRunSourceCap=26,x=>x.safety.sourceCountCap=1501,x=>x.nextSourceIndex=1261,
+  x=>x.sources[438].priorEvidenceUrl='https://zephyrisd.net/',
+  x=>x.sources[685].url='https://www.utopiaisd.net/',
+  x=>x.sources.find(r=>r.slug==='uil-2026-alpha-alignment').url='https://www.uiltexas.org/files/alignments/Alpha_26-28.pdf',
+  x=>x.sources.find(r=>r.slug==='uil-2026-alpha-alignment').affectedSchoolSlugs=['priddy'],
+  x=>x.sources[751].slug='not-a-registered-school',
+  x=>x.sources[751].url=x.sources[752].url,
+  x=>x.sources[751].url='https://www.abbottisd.org/other',
+  x=>x.sources[observed].contentFingerprint=null,
+  x=>x.sources[observed].lastObservedAt=null,
+ ]){const b=structuredClone(w);mutate(b);assert.throws(()=>validatePostFinalHeldWatchEnrollment(b,reg));}
  for(const mutate of [r=>r.batch.number=52,r=>r.batch.state='ASSIGNED_BATCH_053',r=>r.counts.VERIFIED++,r=>r.schoolRecords.find(x=>x.slug==='pawnee').status='VERIFIED']){const b=structuredClone(reg);mutate(b);assert.throws(()=>validatePostFinalHeldWatchEnrollment(w,b));}
+ // The normal bounded monitor may record legitimate new observations without
+ // changing enrollment or pretending that historical source-review dates moved.
+ const fresh=structuredClone(w);fresh.sources[observed].contentFingerprint='a'.repeat(64);fresh.sources[observed].lastObservedAt='2027-01-01';
+ assert.equal(validatePostFinalHeldWatchEnrollment(fresh,reg),1314);
 });
