@@ -1,4 +1,7 @@
 import { readFileSync } from "node:fs";
+import assert from "node:assert/strict";
+import {verifyStaticEvergreenSitemap,EVERGREEN_SITEMAP_URL} from "./evergreen-static-sitemap-witness.mjs";
+import {requireReaderWorker,SignedReaderWorkerMismatch} from "./reader-postsign-worker.mjs";
 
 const REQUIRED_SLUGS = [
   "sam-houston-texas-life-legacy",
@@ -137,3 +140,20 @@ if (articleRouteText.includes('useSuspenseQuery(articleQuery(')) {
 }
 
 console.log(`Validated ${REQUIRED_SLUGS.length} audited authority records, exact compact synchronous fallbacks, all article delivery paths, and SSR source rendering.`);
+
+// Public-directory XML is an immutable asset, not an HTML Worker document.
+// The native fixture uses the actual checked-out bytes and exact 19-key inventory.
+const exactStaticBytes = readFileSync(new URL("../../public/sitemap-evergreen.xml", import.meta.url));
+const exactStaticPaths = [...exactStaticBytes.toString("utf8").matchAll(/<loc>([^<]+)<\/loc>/g)].map(match=>match[1]);
+assert.deepEqual(exactStaticPaths,REQUIRED_SLUGS.map(slug=>"https://texasdefined.com/article/"+slug));
+const witnessReceipt={sourceSha:"4b8a07b05f1652fa3cdd61a2357f6c24aa375239",workerVersion:"7957efc2-922c-4075-8f8d-0e9f935572cf"};
+const response=(over={})=>({url:EVERGREEN_SITEMAP_URL,redirected:false,status:200,headers:new Headers({"content-type":"application/xml"}),arrayBuffer:async()=>exactStaticBytes,...over});
+const exact=await verifyStaticEvergreenSitemap(witnessReceipt,response(),exactStaticBytes);
+assert.equal(exact.xml,exactStaticBytes.toString());assert.equal(exact.evidence.worker,null);assert.equal(exact.evidence.bytes,exactStaticBytes.length);assert.equal(exact.evidence.witness,"exact-static-source-bytes");
+const present=await verifyStaticEvergreenSitemap(witnessReceipt,response({headers:new Headers({"content-type":"text/xml; charset=utf-8","x-texasdefined-worker-version":witnessReceipt.workerVersion})}),exactStaticBytes);
+assert.equal(present.evidence.worker,witnessReceipt.workerVersion);
+for(const over of [{status:503},{status:204},{url:EVERGREEN_SITEMAP_URL+"?wrong=1"},{url:"https://other.example/sitemap-evergreen.xml"},{redirected:true},{headers:new Headers({"content-type":"text/html"})},{headers:new Headers({"content-type":"application/xml","x-texasdefined-worker-version":"wrong"})},{arrayBuffer:async()=>Buffer.concat([exactStaticBytes,Buffer.from(" ")])},{arrayBuffer:async()=>Buffer.alloc(0)}])await assert.rejects(verifyStaticEvergreenSitemap(witnessReceipt,response(over),exactStaticBytes),SignedReaderWorkerMismatch);
+await assert.rejects(verifyStaticEvergreenSitemap(null,response(),exactStaticBytes),SignedReaderWorkerMismatch);
+await assert.rejects(verifyStaticEvergreenSitemap(witnessReceipt,response(),Buffer.alloc(0)),SignedReaderWorkerMismatch);
+assert.throws(()=>requireReaderWorker(witnessReceipt,{},"https://texasdefined.com/article/example"),SignedReaderWorkerMismatch);
+console.log("Exact static sitemap source-byte fixture passed: 19 canonical URLs, two positive identity cases, 12 negative controls; HTML Worker identity unchanged.");
