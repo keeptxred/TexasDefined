@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import { assertEvergreenPostsignContract } from './reader-postsign-contract.mjs';
 const failures = [];
 const workflow = (name) => fs.readFileSync(`.github/workflows/${name}.yml`, 'utf8');
 // This user-authorized cost policy retires blanket feature triggers. Preserve
@@ -153,7 +154,16 @@ const pathFilteredLive = [
 for (const name of pathFilteredLive) {
   const source = workflow(name);
   requireMarker(source, '  pull_request:', `${name} must retain PR source validation`);
-  requireMarker(source, '  push:', `${name} must retain existing path-filtered push validation`);
+  if (name === 'verify-remote-evergreen-production') {
+    try {
+      assertEvergreenPostsignContract({ receiver: source, ordinary: workflow('deploy-production'),
+        selector: fs.readFileSync('scripts/ci/reader-postsign-scope.mjs', 'utf8') });
+    } catch (error) {
+      failures.push(`${name} signed same-ordinary scope contract: ${error.message}`);
+    }
+  } else {
+    requireMarker(source, '  push:', `${name} must retain existing path-filtered push validation`);
+  }
   requireMarker(source, 'statuses: read', `${name} must have read-only GitHub status access`);
   const live = source.slice(source.indexOf('  verify-production:'));
   requireMarker(live, "github.event_name != 'pull_request'", `${name} must never live-check on PR`);
@@ -391,6 +401,44 @@ for(const part of ['registry.completedBatches', 'item.number === 3', 'assert.ok(
   requireMarker(batch3BrowserSource, part, `Batch 003 immutable historical roster contract lost: ${part}`);
 if (batch3BrowserSource.includes('assert.deepEqual(registry.batch.slugs'))
   failures.push('Batch 003 production Chrome cannot assert against the mutable active batch roster');
+
+// A pre-checkout cancellation has no available repository publisher and must
+// never be diagnosed as a successful Cloudflare deployment.
+const checkoutDiagnosticDeploy = workflow('deploy-production');
+const checkoutStepSlice = (source, name) => {
+  const marker = '      - name: ' + name + '\n';
+  const start = source.indexOf(marker);
+  if (start === -1 || source.indexOf(marker, start + marker.length) !== -1) return '';
+  const rest = source.slice(start);
+  return rest.split(/\n      - name: |\n  [a-z][a-z0-9-]+:\s*\n/, 1)[0];
+};
+const checkoutDiagnosticErrors = (source) => {
+  const errors = [];
+  const checkout = checkoutStepSlice(source, 'Check out repository');
+  if (!checkout.includes('id: checkout_repository') || !checkout.includes('fetch-depth: 0')) errors.push('checkout identity/history');
+  const pubs = ["Publish validation result","Publish build result","Publish bundle budget result","Publish built Worker SSR smoke result","Publish current production health result","Publish Cloudflare deploy result","Publish live verification result","Publish IndexNow advisory result","Publish final production status"];
+  for (const name of pubs) {
+    const step = checkoutStepSlice(source, name);
+    if (!step.includes("if: always() && steps.checkout_repository.outcome == 'success'") || !step.includes('node scripts/ci/publish-github-status.mjs')) errors.push(name);
+  }
+  const summary = checkoutStepSlice(source, 'Summarize production pipeline');
+  const first = summary.indexOf('if [[ "$CHECKOUT_OUTCOME" != \'success\' ]]');
+  const second = summary.indexOf('elif [[ "$INSTALL_OUTCOME" == \'failure\' ]]');
+  const incomplete = summary.indexOf('elif [[ "$CLOUDFLARE_OUTCOME" != \'success\' ]]');
+  const live = summary.indexOf('elif [[ "$LIVE_OUTCOME" != \'success\' ]]');
+  if (!summary.includes('CHECKOUT_OUTCOME: ${{ steps.checkout_repository.outcome }}') || !summary.includes('CHECKOUT / TRANSPORT') || first < 0 || second <= first || incomplete < second || live <= incomplete || !summary.includes('PREDEPLOY / INCOMPLETE')) errors.push('checkout/incomplete summary precedence');
+  return errors;
+};
+for (const detail of checkoutDiagnosticErrors(checkoutDiagnosticDeploy)) failures.push('Production checkout diagnostic contract lost: ' + detail);
+// The fixture must reject missing checkout guards and a false live classification.
+for (const [before,after] of [
+  ['id: checkout_repository', 'id: wrong_checkout'],
+  ["if: always() && steps.checkout_repository.outcome == 'success'", 'if: always()'],
+  ['if [[ "$CHECKOUT_OUTCOME" != \'success\' ]]', 'if [[ "$CHECKOUT_OUTCOME" == \'success\' ]]'],
+  ['elif [[ "$CLOUDFLARE_OUTCOME" != \'success\' ]]', 'elif [[ "$CLOUDFLARE_OUTCOME" == \'success\' ]]'],
+]) {
+  if (!checkoutDiagnosticDeploy.includes(before) || !checkoutDiagnosticErrors(checkoutDiagnosticDeploy.replace(before, after)).length) failures.push('Production checkout diagnostic negative control failed: ' + before);
+}
 
 if (failures.length) { for (const failure of failures) console.error('FAIL: '+failure); process.exit(1); }
 console.log('Scoped post-deploy verifier safety passed: deploy-success gating, immutable checkout, cache bypass, manual feature acceptance and change-scoped native sports smoke.');

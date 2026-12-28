@@ -26,7 +26,7 @@ export const stepNames = [
 
 export const Route = createFileRoute('/find-my-dmv')({
   head: () => ({
-    meta: buildMeta(texasDefinedBrand, { canonicalPath, title: pageTitle, description }),
+    meta: buildMeta(texasDefinedBrand, { canonicalPath, title: pageTitle, description: 'Find the Texas office for vehicle registration, title or plates. Most work goes through the county tax office; DPS handles driver licenses.' }),
     links: [canonicalLink(texasDefinedBrand, canonicalPath)],
     scripts: [jsonLd({
       '@context': 'https://schema.org',

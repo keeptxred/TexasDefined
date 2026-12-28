@@ -75,17 +75,47 @@ export function validateSignedHeldDispositionReceipt(reg, overlay, receipt) {
  return Object.freeze({...initial,signedTerminalStatusDispositions:2,signedPartialStatusDispositions:1,signedStatusDispositions:3,unresolvedTechnicalStatus:6});
 }
 
-// The completed B053 source rotation later enrolled three exact held-status
-// monitoring endpoints. Keep every historical cohort projection at its original
-// count; accept this later extension only on the completed registry.
+// Completed B053 enrolled three exact held-status endpoints. Preserve their
+// historical identity projection and explicitly account for the later full
+// coverage enrollment. Future endpoint-identity changes require a reviewed
+// update to this pin; routine fingerprints and dates are not frozen.
 export function validatePostFinalHeldWatchEnrollment(watch,registry){
  assert.equal(registry.batch.number,53);assert.equal(registry.batch.state,'VERIFIED_BATCH_053_COMPLETE');
  assert.equal(registry.counts.VERIFIED,1284);assert.equal(registry.counts.NOT_REVIEWED,8);
- assert.equal(watch.sources.length,751);assert.equal(watch.safety.perRunSourceCap,25);
- assert.equal(new Set(watch.sources.map(r=>r.slug)).size,751);assert.ok(Number.isInteger(watch.nextSourceIndex)&&watch.nextSourceIndex>=0&&watch.nextSourceIndex<751);
+ assert.equal(registry.schoolRecords.length,1292);
+ assert.equal(watch.sources.length,1314);assert.equal(watch.safety.perRunSourceCap,25);assert.equal(watch.safety.sourceCountCap,1500);
+ const schoolIds=registry.schoolRecords.map(r=>r.slug);
+ assert.equal(new Set(schoolIds).size,1292);
+ assert.equal(watch.sources.filter(r=>schoolIds.includes(r.slug)).length,1292);
+ assert.equal(new Set(watch.sources.map(r=>r.slug)).size,1314);
+ const groups=new Set(watch.sources.map(r=>r.url));
+ assert.equal(groups.size,1261);assert.ok(Number.isInteger(watch.nextSourceIndex)&&watch.nextSourceIndex>=0&&watch.nextSourceIndex<groups.size);
  const exact=[['mesquite-ptaa','https://texas.ptaa.org/mesquite/'],['pawnee','https://pawneeisd.net/athletics'],['pathway-academy','https://www.pathwayhc.org/athletics']];
- assert.equal(createHash('sha1').update(JSON.stringify(watch.sources.slice(0,748).map(r=>[r.slug,r.url]))).digest('hex'),'633e1ba8ea533ac256824b4df9ec1a58c71fd77d','Original 748 ordered slug/URL identities unchanged');
- assert.deepEqual(watch.sources.slice(748).map(r=>[r.slug,r.url]),exact);
+ const exactTransitions=[
+  [438,'priddy','https://zephyrisd.net/wp-content/uploads/2026/08/Copy-of-Zephyr-Football-Schedules-2026.pdf','https://www.priddyisd.net/athletics'],
+  [685,'utopia','https://www.realignment.uiltexas.org/alignments/2026/Alpha_26-28.pdf','https://www.utopiaisd.net/page/athletics']
+ ];
+ const original=watch.sources.slice(0,748).map(r=>[r.slug,r.url]);
+ for(const [index,slug,prior,current] of exactTransitions){
+  const row=watch.sources[index];assert.equal(row.slug,slug);assert.equal(row.url,current);assert.equal(row.priorEvidenceUrl,prior);
+  assert.equal(row.watchScope,'school-identity-or-athletics-source');
+  assert.ok(watch.safety.approvedDomains.includes(new URL(prior).hostname));
+  assert.equal(registry.schoolRecords.filter(r=>r.slug===slug&&r.status==='NOT_REVIEWED').length,1);
+  original[index]=[slug,prior];
+ }
+ assert.equal(createHash('sha1').update(JSON.stringify(original)).digest('hex'),'633e1ba8ea533ac256824b4df9ec1a58c71fd77d','Original 748 ordered slug/URL identities unchanged, except two explicitly validated source transitions');
+ assert.deepEqual(watch.sources.slice(748,751).map(r=>[r.slug,r.url]),exact);
  for(const [slug,url] of exact){assert.ok(watch.safety.approvedDomains.includes(new URL(url).hostname));assert.equal(registry.schoolRecords.filter(r=>r.slug===slug&&r.status==='NOT_REVIEWED').length,1);}
- return 751;
+ const alpha=watch.sources.find(r=>r.slug==='uil-2026-alpha-alignment');
+ assert.equal(alpha.url,exactTransitions[1][2]);assert.equal(alpha.watchScope,'governing-alignment-exact-supplement');assert.deepEqual(alpha.affectedSchoolSlugs,['utopia']);
+ // Exact approved ordered IDs and endpoint groups, including all 22 governing
+ // rows, complement registry coverage; no same-host substitutions or duplicates.
+ assert.equal(createHash('sha1').update(JSON.stringify(watch.sources.map(r=>[r.slug,r.url]))).digest('hex'),'b092bb7ddca5024190041085b2e642f9f7a5220d','Exact full reviewed source enrollment');
+ for(const row of watch.sources){
+  const url=new URL(row.url);assert.ok(url.protocol==='https:'&&!url.username&&!url.password&&!url.hash&&!url.port&&watch.safety.approvedDomains.includes(url.hostname));
+  assert.ok(row.contentFingerprint===null||/^[a-f0-9]{64}$/.test(row.contentFingerprint));
+  assert.ok(row.lastObservedAt===null||/^\d{4}-\d{2}-\d{2}$/.test(row.lastObservedAt));
+  assert.equal(row.contentFingerprint===null,row.lastObservedAt===null);
+ }
+ return 1314;
 }

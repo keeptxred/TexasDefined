@@ -22,6 +22,9 @@ jobs:
     outputs:
       fishing_lakes: ${{ steps.fishing_postsign_scope.outputs.lakes }}
       fishing_access: ${{ steps.fishing_postsign_scope.outputs.access }}
+      reader_river: ${{ steps.reader_postsign_scope.outputs.river }}
+      reader_newmans: ${{ steps.reader_postsign_scope.outputs.newmans }}
+      reader_evergreen: ${{ steps.reader_postsign_scope.outputs.evergreen }}
     # Keep every Worker publish and its blocking runtime checks serialized.
     # The separately queued GSC follow-up must not hold this lock and suppress
     # subsequent main-branch releases after the Worker is already verified.
@@ -43,6 +46,7 @@ jobs:
 
     steps:
       - name: Check out repository
+        id: checkout_repository
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
@@ -95,6 +99,10 @@ jobs:
         id: fishing_postsign_scope
         run: node scripts/ci/fishing-postsign-scope.mjs
 
+      - name: Resolve exact river, castle and evergreen post-signing scope
+        id: reader_postsign_scope
+        run: node scripts/ci/reader-postsign-scope.mjs
+
       - name: Preserve production change plan
         uses: actions/upload-artifact@v4
         with:
@@ -135,7 +143,7 @@ jobs:
           node --check scripts/ci/verify-authority-category-live.mjs
 
       - name: Publish validation result
-        if: always()
+        if: always() && steps.checkout_repository.outcome == 'success'
         env:
           STAGE_OUTCOME: ${{ steps.validation.outcome }}
         run: node scripts/ci/publish-github-status.mjs texasdefined-validation "$STAGE_OUTCOME" "Pre-deploy authority validation passed" "Pre-deploy authority validation failed"
@@ -294,7 +302,7 @@ jobs:
           fi
 
       - name: Publish build result
-        if: always()
+        if: always() && steps.checkout_repository.outcome == 'success'
         env:
           STAGE_OUTCOME: ${{ steps.build.outcome }}
         run: node scripts/ci/publish-github-status.mjs texasdefined-build "$STAGE_OUTCOME" "Production bundle build passed" "Production bundle build failed"
@@ -347,7 +355,7 @@ jobs:
         run: npm run performance:validate
 
       - name: Publish bundle budget result
-        if: always()
+        if: always() && steps.checkout_repository.outcome == 'success'
         env:
           STAGE_OUTCOME: ${{ steps.budget.outcome }}
         run: node scripts/ci/publish-github-status.mjs texasdefined-bundle-budget "$STAGE_OUTCOME" "Client bundle budget passed" "Client bundle budget exceeded"
@@ -362,7 +370,7 @@ jobs:
         run: node scripts/ci/verify-built-worker-ssr.mjs
 
       - name: Publish built Worker SSR smoke result
-        if: always()
+        if: always() && steps.checkout_repository.outcome == 'success'
         env:
           STAGE_OUTCOME: ${{ steps.runtime_smoke.outcome }}
         run: node scripts/ci/publish-github-status.mjs texasdefined-runtime-smoke "$STAGE_OUTCOME" "Built Worker SSR smoke passed" "Built Worker SSR smoke failed before deploy"
@@ -429,7 +437,7 @@ jobs:
           echo 'Current direct Worker and canonical domain are healthy; replacement may proceed.'
 
       - name: Publish current production health result
-        if: always()
+        if: always() && steps.checkout_repository.outcome == 'success'
         env:
           STAGE_OUTCOME: ${{ steps.predeploy_health.outcome }}
         run: node scripts/ci/publish-github-status.mjs texasdefined-predeploy-health "$STAGE_OUTCOME" "Current production is healthy; deploy may proceed" "Current production health failed; deploy blocked"
@@ -783,7 +791,7 @@ jobs:
           npx wrangler deploy --secrets-file .artifacts/texasdefined-worker-secrets.json
 
       - name: Publish Cloudflare deploy result
-        if: always()
+        if: always() && steps.checkout_repository.outcome == 'success'
         env:
           STAGE_OUTCOME: ${{ steps.cloudflare.outcome }}
         run: node scripts/ci/publish-github-status.mjs texasdefined-cloudflare "$STAGE_OUTCOME" "Cloudflare Worker deployment passed" "Cloudflare Worker deployment failed"
@@ -1960,7 +1968,7 @@ jobs:
         if: ${{ success() && steps.cloudflare.outcome == 'success' && steps.live_district5_browser.outcome == 'success' && steps.live_district16.outcome == 'success' && steps.live_district16_browser.outcome == 'success' && steps.live_district21.outcome == 'success' }}
         run: echo 'All blocking production verifiers passed natively.'
       - name: Publish live verification result
-        if: always()
+        if: always() && steps.checkout_repository.outcome == 'success'
         env:
           STAGE_OUTCOME: ${{ steps.live.outcome == 'success' && 'success' || 'failure' }}
         run: node scripts/ci/publish-github-status.mjs texasdefined-live "$STAGE_OUTCOME" "Production surface verification passed" "Production surface verification failed"
@@ -1974,7 +1982,7 @@ jobs:
         run: node scripts/seo/submit-indexnow.mjs
 
       - name: Publish IndexNow advisory result
-        if: always()
+        if: always() && steps.checkout_repository.outcome == 'success'
         env:
           STAGE_OUTCOME: ${{ steps.indexnow.outcome }}
         run: node scripts/ci/publish-github-status.mjs texasdefined-indexnow "$STAGE_OUTCOME" "IndexNow gate completed" "IndexNow gate or submission failed"
@@ -2010,6 +2018,7 @@ jobs:
         if: always()
         shell: bash
         env:
+          CHECKOUT_OUTCOME: ${{ steps.checkout_repository.outcome }}
           INSTALL_OUTCOME: ${{ steps.install.outcome }}
           VALIDATION_OUTCOME: ${{ steps.validation.outcome }}
           BUILD_OUTCOME: ${{ steps.build.outcome }}
@@ -2028,6 +2037,7 @@ jobs:
             echo
             echo '| Stage | Failure class | Outcome |'
             echo '|---|---|---|'
+            echo "| Repository checkout | CHECKOUT / TRANSPORT | ${CHECKOUT_OUTCOME:-not-run} |"
             echo "| Dependency install | DEPENDENCY / INSTALL | ${INSTALL_OUTCOME:-not-run} |"
             echo "| Pre-deploy validation | CODE / CONTENT / SEO / DATA | ${VALIDATION_OUTCOME:-not-run} |"
             echo "| Production build | BUILD | ${BUILD_OUTCOME:-not-run} |"
@@ -2042,7 +2052,9 @@ jobs:
             echo "| Verified Worker recovery ledger | RECOVERY / STATE | ${RECOVERY_LEDGER_OUTCOME:-not-run} |"
           } >> "$GITHUB_STEP_SUMMARY"
 
-          if [[ "$INSTALL_OUTCOME" == 'failure' ]]; then
+          if [[ "$CHECKOUT_OUTCOME" != 'success' ]]; then
+            echo '::error title=Pipeline failure class: CHECKOUT / TRANSPORT::Repository checkout did not complete successfully; no protected deployment or reader verification was attempted.'
+          elif [[ "$INSTALL_OUTCOME" == 'failure' ]]; then
             echo '::error title=Pipeline failure class: DEPENDENCY / INSTALL::npm ci failed before application validation.'
           elif [[ "$VALIDATION_OUTCOME" == 'failure' ]]; then
             echo '::error title=Pipeline failure class: VALIDATION::A code/content/SEO/data validator failed; the exact check is in the validation-suite summary.'
@@ -2064,6 +2076,8 @@ jobs:
             echo '::error title=Pipeline failure class: CLOUDFLARE / DEPLOYMENT::Code validation, build and bundle budget passed; Cloudflare deployment failed.'
           elif [[ '${{ steps.postbuild_supersession.outcome }}' == 'failure' ]]; then
             echo '::error title=Pipeline failure class: STALE SOURCE::Postbuild revision guard refused a superseded main SHA; no Worker deploy or live verifier ran.'
+          elif [[ "$CLOUDFLARE_OUTCOME" != 'success' ]]; then
+            echo '::error title=Pipeline failure class: PREDEPLOY / INCOMPLETE::No successful Cloudflare deployment was recorded by this run; inspect the first incomplete stage.'
           elif [[ "$LIVE_OUTCOME" != 'success' ]]; then
             echo '::error title=Pipeline failure class: LIVE PRODUCTION::Cloudflare deployment passed; a raw production verifier failed. The exact child outcome is listed above.'
           elif [[ "$RECOVERY_LEDGER_OUTCOME" == 'failure' ]]; then
@@ -2073,7 +2087,7 @@ jobs:
           fi
 
       - name: Publish final production status
-        if: always()
+        if: always() && steps.checkout_repository.outcome == 'success'
         env:
           PIPELINE_OUTCOME: ${{ job.status }}
         run: node scripts/ci/publish-github-status.mjs texasdefined-production "$PIPELINE_OUTCOME" "Production deploy and blocking runtime verification passed" "Production pipeline failed; see the GitHub job summary"
@@ -2105,6 +2119,45 @@ jobs:
     needs: deploy
     if: ${{ needs.deploy.result == 'success' && github.ref == 'refs/heads/main' && needs.deploy.outputs.fishing_access == 'true' }}
     uses: ./.github/workflows/verify-fishing-access-browser.yml
+    with:
+      protected_source_sha: ${{ github.sha }}
+    permissions:
+      contents: read
+      actions: read
+      deployments: read
+      statuses: read
+
+  verify-river-postsign:
+    name: Verify changed river authority after signed production
+    needs: deploy
+    if: ${{ needs.deploy.result == 'success' && github.ref == 'refs/heads/main' && needs.deploy.outputs.reader_river == 'true' }}
+    uses: ./.github/workflows/verify-live-river-authority.yml
+    with:
+      protected_source_sha: ${{ github.sha }}
+    permissions:
+      contents: read
+      actions: read
+      deployments: read
+      statuses: read
+
+  verify-newmans-postsign:
+    name: Verify changed Newman's Castle after signed production
+    needs: deploy
+    if: ${{ needs.deploy.result == 'success' && github.ref == 'refs/heads/main' && needs.deploy.outputs.reader_newmans == 'true' }}
+    uses: ./.github/workflows/verify-newmans-castle-browser.yml
+    with:
+      protected_source_sha: ${{ github.sha }}
+    permissions:
+      contents: read
+      actions: read
+      deployments: read
+      statuses: read
+
+  verify-evergreen-postsign:
+    name: Verify changed remote evergreen after signed production
+    needs: deploy
+    if: ${{ needs.deploy.result == 'success' && github.ref == 'refs/heads/main' && needs.deploy.outputs.reader_evergreen == 'true' }}
+    uses: ./.github/workflows/verify-remote-evergreen-production.yml
     with:
       protected_source_sha: ${{ github.sha }}
     permissions:

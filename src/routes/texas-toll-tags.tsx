@@ -18,7 +18,7 @@ export const Route = createFileRoute("/texas-toll-tags")({
   head: ({ loaderData }) => loaderData ? buildPrioritySearchHead({
     canonicalPath,
     title: "EZ TAG vs. TxTag vs. TollTag: Which Texas Toll Tag Do You Need?",
-    description: loaderData.intro,
+    description: "Compare Texas toll-tag interoperability and account management across Houston, Austin and Dallas, including HCTRA-serviced migrated TxTag accounts.",
     data: loaderData,
     about: ["EZ TAG", "TxTag", "TollTag", "Texas toll roads", "toll tag interoperability"],
   }) : {},

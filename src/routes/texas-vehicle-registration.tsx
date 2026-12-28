@@ -20,7 +20,7 @@ export const Route = createFileRoute("/texas-vehicle-registration")({
   head: ({ loaderData }) => loaderData ? buildPrioritySearchHead({
     canonicalPath,
     title: "Texas Vehicle Registration: Renewals, County Offices & TxDMV",
-    description: loaderData.intro,
+    description: "Learn Texas vehicle registration, online renewal, county tax offices, notices, inspections and the distinction between TxDMV and DPS.",
     data: loaderData,
     about: ["Texas vehicle registration", "TxDMV", "vehicle registration renewal", "county tax assessor-collector"],
   }) : {},

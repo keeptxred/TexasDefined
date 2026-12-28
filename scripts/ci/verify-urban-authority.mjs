@@ -32,6 +32,17 @@ for(const r of records){
  assert.ok(r.visitorFaqs.length>=8&&r.authorityGuide.sources.length>=10&&r.authorityGuide.itineraries.length===3,path+" visitor depth");
  assert.ok(Object.keys(r.bodyReferences).length>=8,path+" contextual citations");
  for(const refs of Object.values(r.bodyReferences))for(const ref of refs)assert.ok(r.authorityGuide.sources.some(s=>s.url===ref.href),ref.href);
+ // The already-reviewed Downtown Houston+ archive is a contextual reading
+ // link beside the changing food kiosk history, not an extra factual claim.
+ if(r.slug==="houston-market-square-park"){
+  assert.ok(r.body[6].includes("The food kiosk and café have changed over time."));
+  assert.deepEqual(r.bodyReferences["6"].map(x=>x.href),[
+   "https://downtownhouston.org/go/petite-lucie",
+   "https://downtownhouston.org/do/petite-lucie-grand-opening",
+   "https://downtownhouston.org/about/news",
+  ]);
+  assert.ok(r.authorityGuide.sources.some(x=>x.url==="https://downtownhouston.org/about/news"&&x.scope==="2026 restaurant reporting and neighborhood news"));
+ }
  assert.equal(r.hero.src,m.photos[0].url); assert.equal(r.gallery[0].sourceUrl,m.photos[1].source);
  assert.ok(read("src/data/image-rights.ts").includes(m.photos[0].file)); assert.ok(read("src/lib/reviewed-attraction-gallery-rights.ts").includes(m.photos[1].source));
  assert.ok(read("src/routes/destination.$slug.tsx").includes("data-urban-metro-return-link"),"SSR metro return link");
