@@ -76,7 +76,17 @@ try{
 if(dev){
  const clientJs=[];
  const collect=(dir)=>{for(const f of readdirSync(dir,{withFileTypes:true})){const p=path.join(dir,f.name);if(f.isDirectory())collect(p);else if(f.name.endsWith(".js"))clientJs.push(p)}};
- collect(assetDir);assert.ok(clientJs.some(f=>readFileSync(f,"utf8").includes("Hydration failed because the server rendered HTML didn't match")),"Actual dev React hydration text absent; do not claim dev reproduction");
+ collect(assetDir);
+ // React 19 forms the hydration diagnostic using a dynamically selected
+ // HTML/text suffix; requiring one uninterrupted HTML literal is incorrect.
+ const hydrationPrefix="Hydration failed because the server rendered ";
+ const hydrationHelp="https://react.dev/link/hydration-mismatch";
+ const hasDiagnostic=(source)=>source.includes(hydrationPrefix)&&source.includes(hydrationHelp);
+ const lockedDev=readFileSync("node_modules/react-dom/cjs/react-dom-client.development.js","utf8");
+ assert.ok(hasDiagnostic(lockedDev),"Locked React development hydration diagnostic absent");
+ const witnesses=clientJs.filter(f=>hasDiagnostic(readFileSync(f,"utf8")));
+ assert.ok(witnesses.length>0,"Actual dev React hydration diagnostic absent; do not claim dev reproduction");
+ report.devHydrationWitnesses=witnesses.map(f=>path.relative(assetDir,f).split(path.sep).join("/"));
 }
 let browser;
 try{
