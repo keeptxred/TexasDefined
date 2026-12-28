@@ -1410,7 +1410,7 @@ test('Battleship hydration failure diagnostics retain lifecycle and errors witho
   let callback,options,clock=0;
   class MutationObserver{constructor(f){callback=f;}observe(_,o){options=o;}}
   new Function('document','window','MutationObserver','performance',raw+'\ninstallBattleshipHydrationTrace();')(document,window,MutationObserver,{now:()=>++clock});
-  assert.deepEqual(options.attributeFilter,['data-td-root-hydrated','data-td-battleship-article-hydrated']);
+  assert.deepEqual(options.attributeFilter,['data-td-root-hydrated','data-td-battleship-article-hydrated','data-td-article-hydrated-path','id','class','style','src','href','hidden']);
   const target={nodeType:1,tagName:'DIV',id:'main',className:'',closest:()=>true},added={nodeType:1,tagName:'SECTION',id:'td-stay-nearby',className:'stay'};
   document.documentElement.dataset.tdRootHydrated='1';listeners['texasdefined:root-hydrated']();
   callback([{type:'childList',target,addedNodes:[added],removedNodes:[]}]);
@@ -1462,4 +1462,29 @@ test('unsigned Angi hydration repair retains original 18 article cases with exac
   for(const extra of ['src/routes/corporate-events.tsx',ANGI_CUMULATIVE_REGISTRATION[0]])assert.throws(()=>readerSeoPaths([...ANGI_CUMULATIVE_REGISTRATION,extra]),/exact cumulative/);
   assert.deepEqual(readerSeoPaths(BATTLESHIP_CUMULATIVE_REGISTRATION),plan.readerSeoPages);
   assert.deepEqual(readerSeoPaths(BATTLESHIP_DIAGNOSTIC_REGISTRATION),['/article/battleship-texas-bb-35-history-restoration']);
+});
+
+test('Battleship diagnostic drains queued records at event boundaries and retains only structural evidence',()=>{
+  const raw=readFileSync('scripts/ci/battleship-hydration-diagnostic.mjs','utf8').replace(/^export /,'');
+  const listeners={},body={nodeType:1,tagName:'BODY',id:'',className:'',closest:()=>null};
+  const main={nodeType:1,tagName:'MAIN',id:'main',className:'',parentElement:body,closest:()=>main,childNodes:[]};
+  const target={nodeType:1,tagName:'DIV',id:'article',className:'',parentElement:main,closest:()=>main};
+  const txt={nodeType:3,nodeName:'#text',parentElement:target,nodeValue:'not retained'};
+  const html={nodeType:1,tagName:'HTML',dataset:{},id:''};
+  const document={documentElement:html,readyState:'complete',getElementById:()=>main},window={addEventListener:(n,f)=>listeners[n]=f};
+  let callback,options,clock=0,queue=[];
+  class MutationObserver{constructor(f){callback=f;}observe(_,o){options=o;}takeRecords(){const q=queue;queue=[];return q;}}
+  new Function('document','window','MutationObserver','performance',raw+'\ninstallBattleshipHydrationTrace();')(document,window,MutationObserver,{now:()=>++clock});
+  assert.equal(options.characterData,true);assert.ok(options.attributeFilter.includes('data-td-article-hydrated-path'));
+  queue=[{type:'childList',target:body,addedNodes:[{nodeType:1,tagName:'SCRIPT',id:'new-script'}],removedNodes:[]}];
+  html.dataset.tdRootHydrated='1';listeners['texasdefined:root-hydrated']();
+  const t=window.__tdBattleshipHydrationTrace;
+  assert.equal(t.events[0].kind,'document-childlist');assert.equal(t.events[0].observedAt,'root-event');assert.equal(t.events[1].kind,'root-event');assert.deepEqual(t.events[1].snapshot.mainChildren,[]);
+  queue=[{type:'attributes',target,attributeName:'style'},{type:'characterData',target:txt}];
+  listeners.error({message:'React418 fixture',error:{stack:'synthetic'}});
+  assert.equal(t.events[2].kind,'main-attribute');assert.equal(t.events[3].kind,'main-characterdata');assert.equal(t.events[3].observedAt,'error-event');assert.equal(t.events[4].kind,'error');
+  assert.ok(!JSON.stringify(t).includes('not retained'));assert.equal(t.errors[0].article,false);assert.equal(t.milestones.length,1);
+  html.dataset.tdBattleshipArticleHydrated='1';listeners['texasdefined:battleship-article-hydrated']();assert.equal(t.milestones[1].kind,'article-event');
+  for(let i=0;i<150;i++)callback([{type:'childList',target,addedNodes:[target],removedNodes:[]}]);
+  assert.equal(t.events.length,120);assert.equal(t.errors.length,1);assert.equal(t.milestones.length,2);
 });
