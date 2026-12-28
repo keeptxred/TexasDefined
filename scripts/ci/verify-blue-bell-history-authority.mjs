@@ -6,6 +6,8 @@
  */
 import { readFileSync } from "node:fs";
 import assert from "node:assert/strict";
+import { parseReaderReceipt, requireReaderWorker } from "./reader-postsign-worker.mjs";
+const signedReaderReceipt = parseReaderReceipt(process.env);
 
 const slug = "blue-bell-ice-cream-brenham-texas-history";
 const path = `/article/${slug}`;
@@ -39,6 +41,7 @@ if (process.argv.includes("--live")) {
       signal: AbortSignal.timeout(20000),
     });
     assert.equal(response.status, 200, `${url} returned HTTP ${response.status}`);
+    requireReaderWorker(signedReaderReceipt,response.headers,response.url);
     assert.match(response.headers.get("content-type") || "", /text\/html/i, `${url} content type`);
     return await response.text();
   }
@@ -67,5 +70,6 @@ if (process.argv.includes("--live")) {
   // properties, source URL and visible attribution—not just raw source strings.
   const { assertGscImageRights } = await import("./verify-changed-production-pages.mjs");
   assertGscImageRights(page, path, "quarterly Blue Bell authority verification");
+  if(signedReaderReceipt) console.log("Exact Blue Bell document evidence "+JSON.stringify(signedReaderReceipt));
   console.log("Live Blue Bell canonical, historical narrative, sources, CC BY, author archive and indexability passed");
 }

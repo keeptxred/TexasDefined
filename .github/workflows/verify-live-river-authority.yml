@@ -4,30 +4,44 @@ on:
   workflow_dispatch:
   schedule:
     - cron: '19 9 * * *'
-  push:
+  pull_request:
     branches: [main]
     paths:
-      - 'src/data/river-authority-relations.ts'
-      - 'src/data/fixtures/texas-river-authority-remaining.ts'
-      - 'src/data/fixtures/texas-river-authority-extensions.ts'
-      - 'src/data/fixtures/texas-river-recreation-guides.ts'
-      - 'src/components/content/TexasRiversAuthorityHub.tsx'
-      - 'src/components/content/CountyGuideSections.tsx'
-      - 'src/components/editorial/TexasRiverValleysLandscapePage.tsx'
-      - 'src/components/fishing/FishingHub.tsx'
-      - 'src/routes/article.$slug.tsx'
-      - 'src/routes/destination.$slug.tsx'
-      - 'src/data/fixtures/texas-explained-river-profiles-remaining.ts'
-      - 'src/data/fixtures/texas-explained-river-profiles-remaining-stubs.ts'
       - 'scripts/ci/verify-live-river-authority.mjs'
       - '.github/workflows/verify-live-river-authority.yml'
+      - 'scripts/ci/reader-postsign-scope.mjs'
+      - 'scripts/ci/reader-postsign-worker.mjs'
+      - 'scripts/ci/reader-postsign.test.mjs'
+  workflow_call:
+    inputs:
+      protected_source_sha:
+        description: Exact signed source from successful ordinary production
+        type: string
+        required: true
 
 permissions:
   contents: read
   statuses: read
+  deployments: read
+  actions: read
 
 jobs:
+  syntax:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          node --check scripts/ci/verify-live-river-authority.mjs
+          node --test scripts/ci/reader-postsign.test.mjs
   public-acceptance:
+    env:
+      POSTSIGN_REQUIRED: ${{ inputs.protected_source_sha != '' }}
+    if: github.event_name != 'pull_request'
     name: Verify all published river guides and reciprocal links
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -38,14 +52,19 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Wait for exact protected deployment on main push
-        if: ${{ github.event_name == 'push' }}
+      - name: Bind exact signed ordinary Worker receipt
+        if: inputs.protected_source_sha != ''
         env:
           GH_TOKEN: ${{ github.token }}
-          PRODUCTION_COMMIT_SHA: ${{ github.sha }}
-        run: node scripts/ci/wait-for-protected-production.mjs
+          POST_SIGN_SOURCE_SHA: ${{ inputs.protected_source_sha }}
+        run: node scripts/ci/reader-postsign-worker.mjs --bind
       - name: Test every published river and curated backlink
         run: node scripts/ci/verify-live-river-authority.mjs
+      - name: Confirm exact signed source still current
+        if: inputs.protected_source_sha != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/ci/reader-postsign-worker.mjs --close
       - name: Upload acceptance evidence
         if: always()
         uses: actions/upload-artifact@v4

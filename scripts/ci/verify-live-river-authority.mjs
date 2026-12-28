@@ -1,5 +1,7 @@
 /** Dynamic production acceptance. HTTP evidence does not replace factual or rights review. */
 import fs from "node:fs";
+import { parseReaderReceipt, requireReaderWorker, SignedReaderWorkerMismatch } from "./reader-postsign-worker.mjs";
+const signedReaderReceipt = parseReaderReceipt(process.env);
 const source=fs.readFileSync("src/data/river-authority-relations.ts","utf8");
 const pattern=/slug:\s*"(texas-[a-z0-9-]+-(?:river|river-basin)-guide)"[\s\S]*?"?counties"?:\s*(\[[^\]]*\])[\s\S]*?"?destinations"?:\s*(\[[^\]]*\])/g;
 const rivers=[...source.matchAll(pattern)].map(m=>({slug:m[1],counties:JSON.parse(m[2]),destinations:JSON.parse(m[3])}));
@@ -49,15 +51,17 @@ for(const path of ["/article/texas-rivers-explained","/explore/landscapes/rivers
 add("/best-places-to-go-camping-in-texas","camping",["/article/texas-frio-river-guide"]);
 const checks=[...planned.values()],passed=[],failed=[];
 const origin=(process.env.TEXASDEFINED_PRODUCTION_ORIGIN||"https://texasdefined.com").replace(/\/$/,"");
-let next=0;
+let next=0,identityFailed=false;
 async function worker(){
  for(;;){
+  if(identityFailed)return;
   const i=next++;if(i>=checks.length)return;
   const row=checks[i];
   try{
    const strictlyCanonical = canonicalDestinations.has(row.path);
    const requestedUrl = origin+row.path;
    const response=await fetch(requestedUrl,{redirect:strictlyCanonical?"manual":"follow",headers:{"user-agent":"TexasDefined-River-Authority-Production/1.0","cache-control":"no-cache"},signal:AbortSignal.timeout(20000)});
+   const observedWorker= requireReaderWorker(signedReaderReceipt,response.headers,response.url);
    if(response.status!==200){failed.push({...row,status:response.status,issue:strictlyCanonical?"canonical destination redirected or returned non-200":"non-200",finalUrl:response.url});continue;}
    if(strictlyCanonical&&(response.redirected||response.url!==requestedUrl)){
      failed.push({...row,status:200,issue:"canonical destination is not the exact requested URL",finalUrl:response.url});continue;
@@ -76,6 +80,7 @@ async function worker(){
          headers: { "user-agent": "TexasDefined-River-Authority-Production/1.0", "cache-control": "no-cache" },
          signal: AbortSignal.timeout(20000),
        });
+       requireReaderWorker(signedReaderReceipt,fresh.headers,fresh.url);
        const freshHtml = await fresh.text();
        cacheProbe = {
          status: fresh.status,
@@ -85,6 +90,7 @@ async function worker(){
          originalCfCacheStatus: response.headers.get("cf-cache-status"),
        };
      } catch (error) {
+       if(error instanceof SignedReaderWorkerMismatch)throw error;
        cacheProbe = { error: String(error).slice(0, 160) };
      }
    }
@@ -94,12 +100,12 @@ async function worker(){
     if(!html.includes("Frequently asked questions")&&!html.includes("Visitor questions"))missing.push("river FAQ");
    }
    if(missing.length)failed.push({...row,status:200,issue:"missing published content or backlinks",missing,...(cacheProbe ? { cacheProbe } : {})});
-   else passed.push({path:row.path,kind:row.kind,status:200});
-  }catch(e){failed.push({...row,issue:"network",error:String(e).slice(0,160)});}
+   else passed.push({path:row.path,kind:row.kind,status:200,...(observedWorker?{worker:observedWorker}:{})});
+  }catch(e){if(e instanceof SignedReaderWorkerMismatch)identityFailed=true;failed.push({...row,issue:e instanceof SignedReaderWorkerMismatch?"signed-worker-mismatch":"network",error:String(e).slice(0,160)});}
  }
 }
 await Promise.all(Array.from({length:5},worker));
-const summary={checkedAt:new Date().toISOString(),origin,registeredRivers:rivers.length,routesChecked:checks.length,passed:passed.length,failed:failed.length,note:"HTTP/HTML route verification does not substitute for individual factual, license, or current-water safety certification."};
+const summary={...(signedReaderReceipt?{signedReaderReceipt}:{}),checkedAt:new Date().toISOString(),origin,registeredRivers:rivers.length,routesChecked:checks.length,passed:passed.length,failed:failed.length,note:"HTTP/HTML route verification does not substitute for individual factual, license, or current-water safety certification."};
 fs.mkdirSync(".artifacts",{recursive:true});
 fs.writeFileSync(".artifacts/river-authority-production-acceptance.json",JSON.stringify({summary,failed,passed},null,2)+"\n");
 console.log(JSON.stringify(summary,null,2));

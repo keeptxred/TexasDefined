@@ -9,20 +9,19 @@ on:
       - 'src/routes/article.$slug.tsx'
       - 'src/data/image-rights.ts'
       - 'src/styles.css'
-  push:
-    branches: [main]
-    paths:
-      - 'scripts/ci/verify-newmans-castle-browser.mjs'
-      - '.github/workflows/verify-newmans-castle-browser.yml'
-      - 'src/data/fixtures/newmans-castle-bellville-texas.ts'
-      - 'src/routes/article.$slug.tsx'
-      - 'src/data/image-rights.ts'
-      - 'src/styles.css'
+  workflow_call:
+    inputs:
+      protected_source_sha:
+        description: Exact signed source from successful ordinary production
+        type: string
+        required: true
+
   workflow_dispatch:
 permissions:
   contents: read
   actions: read
   statuses: read
+  deployments: read
 concurrency:
   group: newmans-castle-browser-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
@@ -37,6 +36,8 @@ jobs:
           node-version: '22'
       - run: node --check scripts/ci/verify-newmans-castle-browser.mjs
   verify:
+    env:
+      POSTSIGN_REQUIRED: ${{ inputs.protected_source_sha != '' }}
     if: ${{ github.event_name != 'pull_request' }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -45,7 +46,14 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Bind exact signed ordinary Worker receipt
+        if: inputs.protected_source_sha != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          POST_SIGN_SOURCE_SHA: ${{ inputs.protected_source_sha }}
+        run: node scripts/ci/reader-postsign-worker.mjs --bind
       - name: Wait for exact protected deployment
+        if: inputs.protected_source_sha == ''
         env:
           GH_TOKEN: ${{ github.token }}
           PRODUCTION_COMMIT_SHA: ${{ github.sha }}
@@ -60,6 +68,11 @@ jobs:
         env:
           PRODUCTION_ORIGIN: https://texasdefined.com
         run: node scripts/ci/verify-newmans-castle-browser.mjs
+      - name: Confirm exact signed source still current
+        if: inputs.protected_source_sha != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/ci/reader-postsign-worker.mjs --close
       - name: Retain screenshots and accessibility evidence
         if: always()
         uses: actions/upload-artifact@v4
