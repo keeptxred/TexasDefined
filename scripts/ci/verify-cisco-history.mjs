@@ -4,10 +4,69 @@ import { createHash } from "node:crypto";
 import { createRequire } from "node:module";
 import { ciscoSantaClausBankRobberyArticle as article } from "../../src/data/fixtures/cisco-santa-claus-bank-robbery.ts";
 import { isArticleIndexReady, articleBodyWordCount } from "../../src/data/fixtures/texas-gateway-index-readiness.ts";
+import { imageRightsFor } from "../../src/data/image-rights.ts";
 import { localArticleAuthoritySources } from "../../src/data/local-article-authority-sources.ts";
 const canonical = "https://texasdefined.com/article/cisco-santa-claus-bank-robbery";
 const path = new URL(canonical).pathname;
 const sources = localArticleAuthoritySources[article.slug];
+// Bind machine-readable rights to the same exact primary hero that is shown
+// and credited on this article. A visible link alone is not ImageObject rights.
+const expectedHeroRights = {
+  license: "https://creativecommons.org/licenses/by-sa/4.0/",
+  creator: { "@type": "Person", name: "Renelibrary" },
+  acquireLicensePage: "https://commons.wikimedia.org/wiki/File:Downtown_Cisco_1.jpg",
+  copyrightNotice: "© Renelibrary",
+};
+const primaryImageId = canonical + "#primaryimage";
+// The established delivery adapter rewrites this exact Commons URL to our
+// own /media/remote endpoint. Verify the delivered URL rather than the raw fixture.
+const deliveredHeroUrl = "https://texasdefined.com/media/remote?url=" + encodeURIComponent(article.hero.src);
+const expectedHeroImage = {
+  "@type": "ImageObject", "@id": primaryImageId, url: deliveredHeroUrl,
+  contentUrl: deliveredHeroUrl, caption: article.hero.alt, width: 1280, height: 853,
+  representativeOfPage: true, creditText: article.hero.credit, ...expectedHeroRights,
+};
+const expectedOg = { image: deliveredHeroUrl, width: "1280", height: "853" };
+function verifyHeroSchema(schemas) {
+  const graph = schemas.flatMap(s => Array.isArray(s["@graph"]) ? s["@graph"] : [s]);
+  const images = graph.filter(s => s["@id"] === primaryImageId);
+  assert.equal(images.length, 1, "one exact article primary ImageObject");
+  for (const [key, value] of Object.entries(expectedHeroImage)) {
+    assert.deepEqual(images[0][key], value, "primary ImageObject " + key);
+  }
+  const articles = graph.filter(s => s["@id"] === canonical + "#article");
+  assert.equal(articles.length, 1);
+  assert.deepEqual(articles[0].image, [{ "@id": primaryImageId }]);
+}
+function verifyHeroOg(og, robots) {
+  assert.deepEqual(og, expectedOg);
+  assert.ok(robots.split(",").map(v=>v.trim()).includes("max-image-preview:large"));
+}
+for (const src of [article.hero.src, "/remote?url="+encodeURIComponent(article.hero.src), "/media/remote?url="+encodeURIComponent("/remote?url="+encodeURIComponent(article.hero.src))]) assert.deepEqual(imageRightsFor(src), expectedHeroRights);
+for (const src of [
+  article.hero.src.replace("thumb.wikimedia.org", "thumb.wikimedia.org.example.com"),
+  article.hero.src.replace("1280px-Downtown", "640px-Downtown"),
+  article.hero.src+"?replacement=true", "https://example.com/Downtown_Cisco_1.jpg?source=thumb.wikimedia.org",
+  "/images/Downtown_Cisco_1.jpg", "/remote?url="+encodeURIComponent("https://example.com/Downtown_Cisco_1.jpg"),
+  "/remote?url="+encodeURIComponent(article.hero.src)+"&url="+encodeURIComponent("https://example.com"),
+  "https://evil.example/remote?url="+encodeURIComponent(article.hero.src),
+]) assert.equal(imageRightsFor(src), null, src);
+const heroGraph = [{"@graph":[expectedHeroImage, {"@id":canonical+"#article", image:[{"@id":primaryImageId}]}]}];
+verifyHeroSchema(heroGraph);
+for (const mutate of [
+  g=>delete g[0]["@graph"][0].license,
+  g=>g[0]["@graph"][0].creator.name="Other",
+  g=>g[0]["@graph"][0].contentUrl="https://example.com/Downtown_Cisco_1.jpg",
+  g=>g[0]["@graph"][0].acquireLicensePage="https://example.com/",
+  g=>g[0]["@graph"][0].width=640,
+  g=>g[0]["@graph"][1].image=[],
+  g=>g[0]["@graph"].push(g[0]["@graph"][0]),
+]) { const bad=structuredClone(heroGraph);mutate(bad);assert.throws(()=>verifyHeroSchema(bad)); }
+verifyHeroOg(expectedOg, "index, follow, max-image-preview:large");
+assert.throws(()=>verifyHeroOg({...expectedOg,width:"640"}, "index, follow, max-image-preview:large"));
+assert.throws(()=>verifyHeroOg(expectedOg, "index, follow"));
+console.log("Cisco exact primary ImageObject, preview and source rights: 5 positive, 17 negative controls passed.");
+
 const read = p => readFileSync(p,"utf8");
 const check = a => {
  assert.equal(a.slug,article.slug);
@@ -76,6 +135,8 @@ if(process.argv.includes("--check-live")){
      assert.doesNotMatch(html,/<meta[^>]+name="(?:robots|googlebot)"[^>]+content="[^"]*noindex/i);
      for(const source of sources)assert.ok(html.includes(source.url),source.url);
      assert.ok(html.includes("https://creativecommons.org/licenses/by-sa/4.0/"));
+     const graphs = [...html.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi)].map(m=>JSON.parse(m[1]));
+     verifyHeroSchema(graphs);
     }else if(route==="/sitemap.xml")assert.equal(html.split("<loc>"+canonical+"</loc>").length-1,1);
     else assert.ok(html.includes('href="'+path+'"'),route+" lacks reciprocal link");
     report.push({origin,route,status:response.status,worker:response.headers.get("x-texasdefined-worker-version"),pass:true});
@@ -108,16 +169,16 @@ try{
    const row={o,width,pass:false};try{
     const resp=await page.goto(o+path,{waitUntil:"domcontentloaded",timeout:45000});assert.equal(resp.status(),200);assert.equal(resp.headers()["x-texasdefined-worker-version"],worker);
     await page.locator("main h1").first().waitFor({state:"visible"});await page.waitForFunction(()=>document.documentElement.dataset.tdRootHydrated==="1",null,{timeout:40000});
-    const d=await page.evaluate(()=>({title:document.title,h1:[...document.querySelectorAll("main h1")].map(x=>x.innerText),canonical:[...document.querySelectorAll('link[rel=canonical]')].map(x=>x.href),description:document.querySelector('meta[name=description]')?.content,robots:document.querySelector('meta[name=robots]')?.content,main:document.querySelector("main")?.innerText,scroll:document.documentElement.scrollWidth,links:[...document.querySelectorAll("main a[href]")].map(x=>x.getAttribute("href")),alt:[...document.querySelectorAll("main img")].filter(x=>!x.hasAttribute("alt")).length,schema:[...document.querySelectorAll('script[type="application/ld+json"]')].map(x=>JSON.parse(x.textContent))}));
+    const d=await page.evaluate(()=>({title:document.title,og:{image:document.querySelector('meta[property="og:image"]')?.content,width:document.querySelector('meta[property="og:image:width"]')?.content,height:document.querySelector('meta[property="og:image:height"]')?.content},h1:[...document.querySelectorAll("main h1")].map(x=>x.innerText),canonical:[...document.querySelectorAll('link[rel=canonical]')].map(x=>x.href),description:document.querySelector('meta[name=description]')?.content,robots:document.querySelector('meta[name=robots]')?.content,main:document.querySelector("main")?.innerText,scroll:document.documentElement.scrollWidth,links:[...document.querySelectorAll("main a[href]")].map(x=>x.getAttribute("href")),alt:[...document.querySelectorAll("main img")].filter(x=>!x.hasAttribute("alt")).length,schema:[...document.querySelectorAll('script[type="application/ld+json"]')].map(x=>JSON.parse(x.textContent))}));
     assert.deepEqual(d.h1,[article.title]);assert.deepEqual(d.canonical,[canonical]);assert.ok(d.title.includes(article.title));assert.equal(d.description,article.dek);assert.match(d.robots,/\bindex\b/i);assert.doesNotMatch(d.robots,/noindex/i);
-    assert.ok(d.main.includes("708 Avenue D")&&d.main.includes("1967")&&d.main.includes("Frequently asked questions")&&d.main.includes("Sources and further reading"));assert.ok(d.scroll<=width+1);assert.equal(d.alt,0);assert.match(JSON.stringify(d.schema),/"Article"/);
+    assert.ok(d.main.includes("708 Avenue D")&&d.main.includes("1967")&&d.main.includes("Frequently asked questions")&&d.main.includes("Sources and further reading"));assert.ok(d.scroll<=width+1);assert.equal(d.alt,0);assert.match(JSON.stringify(d.schema),/"Article"/);verifyHeroSchema(d.schema);verifyHeroOg(d.og,d.robots);
     for(const l of article.internalLinks)assert.ok(d.links.includes(l.href)||d.links.includes(origins[0]+l.href),l.href);
     for(const s of sources)assert.ok(d.links.includes(s.url),s.url);
     assert.ok(d.links.includes("https://creativecommons.org/licenses/by-sa/4.0/"));
     const hero=page.locator('main img[alt="'+article.hero.alt+'"]').first();await hero.waitFor({state:"visible"});await hero.evaluate(n=>n.decode());assert.ok(await hero.evaluate(n=>n.naturalWidth>0));
     const link=page.locator('main a[href="/county/eastland"]').first();await link.focus();await page.keyboard.press("Shift+Tab");await page.keyboard.press("Tab");assert.ok(await link.evaluate(n=>document.activeElement===n));
     await page.addScriptTag({content:axe.source});const ax=await page.evaluate(async()=>await axe.run(document,{runOnly:{type:"tag",values:["wcag2a","wcag2aa","wcag21a","wcag21aa"]}}));assert.deepEqual(ax.violations.map(v=>v.id),[]);assert.deepEqual(errors,[]);
-    const screenshot=i+"-cisco-"+width+".png",png=await page.screenshot({path:out+"/"+screenshot,fullPage:true});Object.assign(row,{pass:true,title:d.title,canonical:d.canonical,description:d.description,robots:d.robots,noOverflow:true,keyboard:true,axeViolations:[],axeIncomplete:ax.incomplete.map(v=>v.id),screenshot,screenshotSha256:digest(png),bodyTextSha256:digest(d.main)});
+    const screenshot=i+"-cisco-"+width+".png",png=await page.screenshot({path:out+"/"+screenshot,fullPage:true});Object.assign(row,{pass:true,title:d.title,canonical:d.canonical,description:d.description,robots:d.robots,primaryImageRights:expectedHeroRights,og:d.og,noOverflow:true,keyboard:true,axeViolations:[],axeIncomplete:ax.incomplete.map(v=>v.id),screenshot,screenshotSha256:digest(png),bodyTextSha256:digest(d.main)});
    }catch(e){row.error=String(e).slice(0,350);report.failures.push(row);}finally{report.cases.push(row);await ctx.close();save();}
   }
   for(const p of ["/county/eastland","/texas-history"]){
