@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { readFileSync } from 'node:fs';
+import { assertEvergreenPostsignContract } from './reader-postsign-contract.mjs';
 import { readerPostsignScope, PRIOR_PUSH_PATHS } from './reader-postsign-scope.mjs';
 import { bindExactReaderReceipt, closeExactReaderReceipt, parseReaderReceipt, requireReaderWorker, SignedReaderWorkerMismatch } from './reader-postsign-worker.mjs';
 const source='8fca565d52bfd46897ce0da37f01eb5e04250853',base='85059425299d243ae12386eead2a8cb7f2dd45d8',run='52197373088',attempt='1',worker='1c73f7a2-0caf-456a-aa28-067d2d300fa8';
@@ -13,6 +15,50 @@ test('exact prior push paths, Cisco and inherited baseline, unrelated and invali
  for(const path of ['src/routes/sub/sitemap-foo.ts','src/routes/sitemap-foo.tsx','src/routes/sitemap/foo.ts','src/routes/articleXslug.tsx','docs/editorial.md','.github/workflows/deploy-production.yml'])assert.deepEqual(readerPostsignScope(p([path]),source),{river:false,newmans:false,evergreen:false},path);
  assert.deepEqual(readerPostsignScope(p(['scripts/ci/reader-postsign-worker.mjs']),source),{river:true,newmans:true,evergreen:true});
  for(const q of [{...p([]),head:base},{...p([]),baseline:'bad'},p(['a','a']),p(['/a']),p(['x/../b']),p(['x//y']),p(['x\\y'])])assert.throws(()=>readerPostsignScope(q,source));
+});
+test('exact former evergreen main push and PR scope moves only to same successful signed ordinary',()=>{
+ const receiver=readFileSync('.github/workflows/verify-remote-evergreen-production.yml','utf8');
+ const ordinary=readFileSync('.github/workflows/deploy-production.yml','utf8');
+ const selector=readFileSync('scripts/ci/reader-postsign-scope.mjs','utf8');
+ const input={receiver,ordinary,selector};
+ assert.equal(assertEvergreenPostsignContract(input),true);
+ for(const [from,to] of [
+  ["  workflow_call:","  push:"],
+  ["  workflow_dispatch:","  workflow_dispatch:\n  push:"],
+  ["        required: true","        required: false"],
+  ["    - cron: '17 14 1 1,4,7,10 *'","    - cron: '18 14 1 1,4,7,10 *'"],
+  ["      - 'src/routes/authors.$author.tsx'","      - 'src/routes/authors-other.tsx'"],
+  ["    if: ${{ github.event_name != 'pull_request' }}","    if: ${{ always() }}"],
+  ["        if: inputs.protected_source_sha != ''","        if: inputs.protected_source_sha == ''"],
+  ["        if: inputs.protected_source_sha == ''","        if: inputs.protected_source_sha != ''"],
+  ["          POST_SIGN_SOURCE_SHA: ${{ inputs.protected_source_sha }}","          POST_SIGN_SOURCE_SHA: ${{ github.sha }}"],
+  ["        run: node scripts/ci/reader-postsign-worker.mjs --close","        run: node scripts/ci/reader-postsign-worker.mjs --bind"],
+  ["          PRODUCTION_COMMIT_SHA: ${{ github.sha }}","          PRODUCTION_COMMIT_SHA: main"],
+  ["        run: node scripts/ci/verify-blue-bell-history-authority.mjs --live","        run: node scripts/ci/verify-blue-bell-history-authority.mjs"],
+ ]){assert.ok(receiver.includes(from),from);assert.throws(()=>assertEvergreenPostsignContract({...input,receiver:receiver.replace(from,to)}),from);}
+ for(const [from,to] of [
+  ["      reader_evergreen: ${{ steps.reader_postsign_scope.outputs.evergreen }}","      reader_evergreen: ${{ steps.reader_postsign_scope.outputs.river }}"],
+  ["        id: reader_postsign_scope","        id: unrelated_scope"],
+  ["        run: node scripts/ci/reader-postsign-scope.mjs","        run: node scripts/ci/fishing-postsign-scope.mjs"],
+  ["    if: ${{ needs.deploy.result == 'success' && github.ref == 'refs/heads/main' && needs.deploy.outputs.reader_evergreen == 'true' }}","    if: ${{ needs.deploy.outputs.reader_evergreen == 'true' }}"],
+  ["    uses: ./.github/workflows/verify-remote-evergreen-production.yml","    uses: ./.github/workflows/verify-live-river-authority.yml"],
+  ["  verify-evergreen-postsign:","  verify-evergreen-other:"],
+ ]){assert.ok(ordinary.includes(from),from);assert.throws(()=>assertEvergreenPostsignContract({...input,ordinary:ordinary.replace(from,to)}),from);}
+ const currentJob=ordinary.slice(ordinary.indexOf('  verify-evergreen-postsign:'));
+ for(const [from,to] of [["    needs: deploy","    needs: gsc"],["      protected_source_sha: ${{ github.sha }}","      protected_source_sha: main"],["      statuses: read","      statuses: write"]]){
+  assert.ok(currentJob.includes(from),from);
+  assert.throws(()=>assertEvergreenPostsignContract({...input,ordinary:ordinary.replace(currentJob,currentJob.replace(from,to))}),from);
+ }
+ for(const [from,to] of [[".artifacts/production-change-plan.json",".artifacts/unrelated-plan.json"],["process.env.GITHUB_SHA","process.env.UNRELATED_SHA"],["process.env.GITHUB_OUTPUT","process.env.UNRELATED_OUTPUT"],["appendFileSync(process.env.GITHUB_OUTPUT","appendFileSync(process.env.UNRELATED_OUTPUT"]]){
+  assert.ok(selector.includes(from),from);
+  assert.throws(()=>assertEvergreenPostsignContract({...input,selector:selector.replace(from,to)}),from);
+ }
+ const paths=PRIOR_PUSH_PATHS.evergreen;
+ for(const bad of [paths.slice(1),[...paths,'src/routes/authors.$author.tsx'],paths.map(x=>x==='src/routes/sitemap*.ts'?'src/routes/sitemap*':x)]){
+  assert.throws(()=>assertEvergreenPostsignContract({...input,priorPaths:{...PRIOR_PUSH_PATHS,evergreen:bad}}));
+ }
+ assert.throws(()=>assertEvergreenPostsignContract({...input,selectScope:()=>({evergreen:false})}));
+ assert.throws(()=>assertEvergreenPostsignContract({...input,selectScope:()=>({evergreen:true})}));
 });
 function fixture(overrides={}){
  const ledgerId=123,job=456,verifiedAt='2026-12-28T00:29:11.704Z',completed='2026-12-28T00:29:12Z',calls=[];

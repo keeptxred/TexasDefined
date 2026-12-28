@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import { assertEvergreenPostsignContract } from './reader-postsign-contract.mjs';
 const failures = [];
 const workflow = (name) => fs.readFileSync(`.github/workflows/${name}.yml`, 'utf8');
 // This user-authorized cost policy retires blanket feature triggers. Preserve
@@ -153,7 +154,16 @@ const pathFilteredLive = [
 for (const name of pathFilteredLive) {
   const source = workflow(name);
   requireMarker(source, '  pull_request:', `${name} must retain PR source validation`);
-  requireMarker(source, '  push:', `${name} must retain existing path-filtered push validation`);
+  if (name === 'verify-remote-evergreen-production') {
+    try {
+      assertEvergreenPostsignContract({ receiver: source, ordinary: workflow('deploy-production'),
+        selector: fs.readFileSync('scripts/ci/reader-postsign-scope.mjs', 'utf8') });
+    } catch (error) {
+      failures.push(`${name} signed same-ordinary scope contract: ${error.message}`);
+    }
+  } else {
+    requireMarker(source, '  push:', `${name} must retain existing path-filtered push validation`);
+  }
   requireMarker(source, 'statuses: read', `${name} must have read-only GitHub status access`);
   const live = source.slice(source.indexOf('  verify-production:'));
   requireMarker(live, "github.event_name != 'pull_request'", `${name} must never live-check on PR`);
