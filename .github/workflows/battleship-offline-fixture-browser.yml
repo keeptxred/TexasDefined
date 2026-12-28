@@ -1,0 +1,57 @@
+name: Battleship exact offline fixture browser
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths:
+      - 'scripts/ci/battleship-offline-fixtures.mjs'
+      - 'scripts/ci/battleship-offline-fixtures.test.mjs'
+      - 'scripts/ci/verify-battleship-offline-browser.mjs'
+      - 'scripts/ci/run-battleship-offline-browser.sh'
+      - '.github/workflows/battleship-offline-fixture-browser.yml'
+permissions:
+  contents: read
+jobs:
+  local-fixture:
+    if: github.event.pull_request.draft == true
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Install existing locked dependencies and free runner browser
+        shell: bash
+        run: |
+          npm ci --no-audit --no-fund
+          CHROME_BIN="$(command -v google-chrome || command -v chromium || command -v chromium-browser)"
+          test -n "$CHROME_BIN"
+          echo "CHROME_BIN=$CHROME_BIN" >> "$GITHUB_ENV"
+          npm install --prefix /tmp/td-bb35-driver --no-save --no-package-lock --ignore-scripts playwright-core@1.56.1
+      - name: Prove fixture matcher and exact isolated local browser
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "${{ github.event.pull_request.head.sha }}"
+          mkdir -p artifacts/bb35-offline /tmp/td-bb35-clean-home
+          # The privileged shell only enables loopback, verifies isolation, and
+          # immediately drops privileges to the existing runner user.
+          sudo unshare --net -- bash -euc '
+            ip link set lo up
+            test "$(ls -1 /sys/class/net | tr -d "\\n")" = lo
+            test -z "$(ip -4 route show)"
+            test -z "$(ip -6 route show default)"
+            exec runuser -u "$1" -- env -i PATH="$2" HOME=/tmp/td-bb35-clean-home CI=true GITHUB_ACTIONS=true BB35_SOURCE="$3" CHROME_BIN="$4" PLAYWRIGHT_CORE_PATH=/tmp/td-bb35-driver/node_modules/playwright-core bash scripts/ci/run-battleship-offline-browser.sh
+          ' bash "$(id -un)" "$PATH" "${{ github.event.pull_request.head.sha }}" "$CHROME_BIN"
+      - name: Retain synthetic local results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: battleship-isolated-local-fixture
+          path: artifacts/bb35-offline/
+          retention-days: 7
+          if-no-files-found: warn
