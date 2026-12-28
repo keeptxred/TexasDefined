@@ -135,6 +135,11 @@
 
   function render() {
     const pathname = window.location.pathname;
+    const normalizedPath = pathname.replace(/\/+$/, "");
+    // Do not append or remove nodes inside an SSR article until its own
+    // React component has committed. Root readiness and timers are insufficient.
+    if (/^\/article\/[a-z0-9-]+$/.test(normalizedPath) &&
+        document.documentElement.dataset.tdArticleHydratedPath !== normalizedPath) return;
     const existing = document.getElementById(MODULE_ID);
 
     if (!commercialPath.test(pathname)) {
@@ -167,6 +172,7 @@
     timer = window.setTimeout(render, 120);
   }
   window.addEventListener("popstate", scheduleRender);
+  window.addEventListener("texasdefined:article-hydrated", scheduleRender);
   document.addEventListener("DOMContentLoaded", scheduleRender, { once: true });
   new MutationObserver(scheduleRender).observe(document.documentElement, { childList: true, subtree: true });
   scheduleRender();
