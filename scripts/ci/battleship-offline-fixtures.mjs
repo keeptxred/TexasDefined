@@ -17,11 +17,20 @@ const json=(value,kind)=>({kind,status:200,type:"application/json",body:JSON.str
 function exact(u,expected){const entries=[...u.searchParams.entries()]; return entries.length===Object.keys(expected).length&&new Set(entries.map(([k])=>k)).size===entries.length&&entries.every(([k,v])=>expected[k]===v)}
 function eqSlug(v){return typeof v==="string"&&/^eq\.[a-z0-9][a-z0-9-]{0,179}$/.test(v)}
 function n(v,max){return typeof v==="string"&&/^(0|[1-9]\d*)$/.test(v)&&Number(v)<=max}
+// Exact image paths observed in the isolated browser artifact (not live source checks).
+// Preserve the original synthetic 599 response byte-for-byte; classification only.
+const knownUnavailableImages=new Set(["USS_Texas_%28BB-35%29_underway_off_San_Pedro%2C_California_%28USA%29%2C_in_December_1944_%2880-G-288338%29.jpg","USS%20Texas%20(1895-1911).jpg","A%20US%20Navy%20destroyer%20bombards%20the%20coast%20near%20Pointe%20du%20Hoc%2C%20France%2C%206%20June%201944%20(80-G-352840).jpg","USS%20Texas%20(BB-35)%201914.jpg","USS%20Texas%20recognition%20photo.jpg","USS%20Texas%20(BB-35)-%20Booklet%20of%20General%20Plans%20-%20Half%20%26%20Berth%20Decks%20-%20Third%20Deck%20-%20First%20Platform%20-%20DPLA%20-%202d62172122677e32447c33e6597a7543.jpg","Texas%20%28unnumbered%29%2C%20renamed%20the%20San%20Marcos.%20Port%20bow%2C%20underway%2C%20ca.%201900%20-%20NARA%20-%20512957.jpg","US%20Battleship%20Texas.jpg","PostcardChesapeakeBayUSSTexasCloseupDamage1911.jpg","USSTexas(1892)Diagram.png","USS%20Texas%20in%20Cuba%20waters.jpg","USS%20Texas%20in%201898.jpg","United%20States%20Battleship%20Texas%20while%20coaling.jpg"].map(x=>"/wiki/Special:Redirect/file/"+x));
 export function outboundFixture(raw,method){
  const u=new URL(raw);
  if(method!=="GET"||u.username||u.password||u.hash) return null;
  if(u.origin==="https://www.tsl.texas.gov"&&u.pathname==="/ref/abouttx/countyseats.html"&&!u.search) return {kind:"county-seats",status:200,type:"text/html",body:seatHtml};
  if(u.origin==="https://tigerweb.geo.census.gov"&&u.pathname==="/arcgis/rest/services/Census2020/State_County/MapServer/1/query"&&exact(u,{where:"STATE='48'",outFields:"COUNTY,POP100,AREALAND,AREAWATER,INTPTLAT,INTPTLON",returnGeometry:"false",f:"json"}))return json(censusJson,"county-census");
+ if(u.origin==="https://commons.wikimedia.org"&&knownUnavailableImages.has(u.pathname)){
+   const q=[...u.searchParams.entries()];
+   // The actual broker bounds Wikimedia width to 1200 and can retry the original.
+   if(q.length===0||(q.length===1&&q[0][0]==="width"&&/^[1-9]\d{0,3}$/.test(q[0][1])&&Number(q[0][1])<=1600))return {kind:"known-image-unavailable",status:599,type:"text/plain",body:"denied"};
+   return null;
+ }
  if(u.origin!==base)return null;
  const p=Object.fromEntries(u.searchParams);
  const graph={select:graphSelect,visibility:"eq.public",status:"in.(published,verified)",order:"featured.desc,popularity_score.desc,name.asc",offset:"0",limit:"500"};
