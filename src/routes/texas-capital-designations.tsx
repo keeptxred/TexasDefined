@@ -65,7 +65,7 @@ function TexasCapitalDesignationsPage() {
     return matchesSearch && (statusFilter === "all" || item.status === statusFilter);
   });
   return (
-    <main>
+    <div>
       <section className="border-b border-border bg-muted/30 py-16 sm:py-24">
         <Container>
           <nav aria-label="Breadcrumb" className="mb-8 text-sm text-muted-foreground">
@@ -162,7 +162,7 @@ function TexasCapitalDesignationsPage() {
           </div>
         </Container>
       </section>
-    </main>
+    </div>
   );
 }
 

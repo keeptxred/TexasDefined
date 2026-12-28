@@ -20,7 +20,7 @@ export const Route = createFileRoute("/texas-dmv")({
   head: ({ loaderData }) => loaderData ? buildPrioritySearchHead({
     canonicalPath,
     title: "Texas DMV: Registration, Titles & TxDMV Services",
-    description: loaderData.intro,
+    description: "Understand TxDMV services and how they differ from DPS. Find Texas registration, title, dealer and motor-carrier resources and the right office.",
     data: loaderData,
     about: ["Texas DMV", "TxDMV", "vehicle registration", "vehicle titles", "Texas motor vehicles"],
   }) : {},

@@ -284,10 +284,12 @@ try {
       const hero = page.locator('img[alt*="autumn maple leaves"]').first();
       await hero.waitFor({ state: "attached", timeout: 15000 });
       await hero.scrollIntoViewIfNeeded();
-      await hero.evaluate(image => image.decode().catch(() => {}));
-      if (await hero.evaluate(image => image.naturalWidth) < 300) throw new Error("Lost Maples hero did not load");
       const heroSrc = await hero.getAttribute("src");
-      if (!heroSrc?.includes("The_Lost_Maples_State_Park_-_Fall_Colors_in_Texas_")) throw new Error("Wrong Hill Country autumn hero: " + heroSrc);
+      const expectedHero = new URL("/images/editorial/The_Lost_Maples_State_Park_-_Fall_Colors_in_Texas_29567585500.webp", origin).href;
+      if (!heroSrc || new URL(heroSrc, origin).href !== expectedHero) throw new Error("Wrong Hill Country autumn hero: " + heroSrc);
+      await hero.evaluate(image => image.decode());
+      const heroIdentity = await hero.evaluate(image => ({ width: image.naturalWidth, height: image.naturalHeight, currentSrc: image.currentSrc }));
+      if (heroIdentity.width !== 960 || heroIdentity.height !== 540 || heroIdentity.currentSrc !== expectedHero) throw new Error("Lost Maples exact local hero did not load: " + JSON.stringify(heroIdentity));
       await page.getByRole("heading", { name: "Lost Maples foliage updates and photo credits" }).waitFor({ state: "visible" });
       const tpwd = await page.getByRole("link", { name: /Official Lost Maples foliage report/ }).getAttribute("href");
       if (tpwd !== "https://tpwd.texas.gov/state-parks/lost-maples/foliage-reports") throw new Error("Incorrect official foliage report link");

@@ -18,7 +18,7 @@ export const Route = createFileRoute("/everything-bigger-in-texas")({
   head: ({ loaderData }) => loaderData ? buildPrioritySearchHead({
     canonicalPath,
     title: "Is Everything Really Bigger in Texas? Famous Claims Fact-Checked",
-    description: loaderData.intro,
+    description: "Fact-check Texas size claims about King Ranch, bat colonies, the Capitol and the state's vast territory using measurable definitions and sources.",
     data: loaderData,
     about: ["everything is bigger in Texas", "Texas facts", "King Ranch", "Bracken Cave", "Texas superlatives"],
   }) : {},

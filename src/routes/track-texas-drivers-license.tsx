@@ -18,7 +18,7 @@ export const Route = createFileRoute("/track-texas-drivers-license")({
   head: ({ loaderData }) => loaderData ? buildPrioritySearchHead({
     canonicalPath,
     title: "How to Track Your Texas Driver License or ID Card",
-    description: loaderData.intro,
+    description: "Use the official Texas DPS mailing-status tool to check whether a newly issued, renewed or replaced driver license or ID card has been mailed.",
     data: loaderData,
     about: ["Texas driver license status", "Texas DPS", "driver license mailing status", "Texas identification card"],
   }) : {},

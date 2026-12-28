@@ -1,4 +1,5 @@
 import fs from "node:fs";
+import { createHash } from "node:crypto";
 
 const read = (path) => fs.readFileSync(path, "utf8");
 const authority = read("src/data/fixtures/seasonal-authority-articles.ts");
@@ -72,6 +73,18 @@ for (const [name, source] of [["full article", intents], ["discovery stub", inte
 for (const marker of ["The_Lost_Maples_State_Park_-_Fall_Colors_in_Texas", "Golden-orange and rust-red autumn", "G. Lamar", "24 Nov 2012", "CC BY 2.0"]) {
   if (!hillCountryFallHero.includes(marker) && !hillCountryFallHero.includes(marker.toLowerCase())) fail(`Hill Country autumn hero missing ${marker}`);
 }
+const lostMaplesLocalPath = "/images/editorial/The_Lost_Maples_State_Park_-_Fall_Colors_in_Texas_29567585500.webp";
+if (!hillCountryFallHero.includes(`src: "${lostMaplesLocalPath}"`)) fail("Hill Country historical hero must use the licensed local copy");
+const lostMaplesBytes = fs.readFileSync("public" + lostMaplesLocalPath);
+const isExactLostMaplesWebp = (bytes) => bytes.length === 317096 &&
+  bytes.toString("ascii", 0, 4) === "RIFF" &&
+  bytes.toString("ascii", 8, 16) === "WEBPVP8 " &&
+  bytes.readUInt32LE(4) + 8 === bytes.length &&
+  bytes.subarray(23, 26).toString("hex") === "9d012a" &&
+  (bytes.readUInt16LE(26) & 0x3fff) === 960 &&
+  (bytes.readUInt16LE(28) & 0x3fff) === 540 &&
+  createHash("sha256").update(bytes).digest("hex") === "1a398115bc9740afbb016f0fc9c01d2b7ad099b88b0ca5db090ce299df402fe0";
+if (!isExactLostMaplesWebp(lostMaplesBytes)) fail("Hill Country historical local hero bytes or decoded dimensions do not match the exact credited photo");
 for (const marker of ["Hero photo: G. Lamar, November 2012", "CC BY 2.0 license", "foliageHeroRights?.license", "not a verified report of current foliage"]) {
   if (!articleRoute.includes(marker)) fail(`Hill Country hero credit or historical caveat missing: ${marker}`);
 }
