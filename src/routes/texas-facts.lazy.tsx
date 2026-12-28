@@ -9,7 +9,7 @@ function TexasFactsPage() {
   const { facts: provenancedFacts } = Route.useLoaderData();
 
   return (
-    <main>
+    <div>
       <section className="border-b border-border bg-muted/30 py-16 sm:py-24">
         <Container>
           <nav aria-label="Breadcrumb" className="mb-8 text-sm text-muted-foreground">
@@ -85,7 +85,7 @@ function TexasFactsPage() {
           </div>
         </Container>
       </section>
-    </main>
+    </div>
   );
 }
 

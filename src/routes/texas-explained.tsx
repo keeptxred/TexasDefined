@@ -6,7 +6,7 @@ import { buildEditorialCollectionHead, buildMeta, canonicalLink } from "@/lib/se
 
 const canonicalPath = "/texas-explained";
 const questionCount = 140;
-const description = `Ten deeply reported Texas Defined guides, twenty-five focused supporting explainers and ${questionCount} plain-English answers connecting the roads, water, government, food, traditions, landscapes, homes and local systems that make Texas work the way it does.`;
+const description = `Explore 10 Texas guides, 25 supporting explainers and ${questionCount} answers on roads, water, government, food, traditions, landscapes, homes and local systems.`;
 
 export const Route = createFileRoute("/texas-explained")({
   head: ({ loaderData }: { loaderData?: TexasExplainedLoaderData | null }) => {
