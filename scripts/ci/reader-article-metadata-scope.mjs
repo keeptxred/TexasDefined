@@ -1,5 +1,8 @@
 export const ARTICLE_PROOF_FILE='scripts/ci/reader-article-metadata-scope.mjs';
 export const ARTICLE_PROOF_REGISTRATION=Object.freeze([ARTICLE_PROOF_FILE,'scripts/ci/reader-seo-release-scope.mjs','scripts/ci/verify-reader-seo-production.mjs','scripts/ci/update-scan-policy.test.mjs']);
+export const BATTLESHIP_DIAGNOSTIC_FILE='scripts/ci/battleship-hydration-diagnostic.mjs';
+export const BATTLESHIP_DIAGNOSTIC_REGISTRATION=Object.freeze([ARTICLE_PROOF_FILE,BATTLESHIP_DIAGNOSTIC_FILE,'scripts/ci/verify-reader-seo-production.mjs','scripts/ci/update-scan-policy.test.mjs']);
+export const BATTLESHIP_CUMULATIVE_REGISTRATION=Object.freeze([...ARTICLE_PROOF_REGISTRATION,BATTLESHIP_DIAGNOSTIC_FILE]);
 export const ARTICLE_META=Object.freeze({
   "/article/best-native-plants-texas-yard": {
     "title": "The Best Native Plants for a Texas Yard | Texas Defined",
@@ -106,6 +109,12 @@ export const ARTICLE_SOURCE=Object.freeze({
 });
 export function articleReaderScope(files){
   const registration=files.includes(ARTICLE_PROOF_FILE);
+  if(files.includes(BATTLESHIP_DIAGNOSTIC_FILE)){
+    const exact=expected=>files.length===expected.length&&new Set(files).size===files.length&&expected.every(p=>files.includes(p));
+    if(exact(BATTLESHIP_CUMULATIVE_REGISTRATION))return {registration:true,paths:Object.keys(ARTICLE_META)};
+    if(exact(BATTLESHIP_DIAGNOSTIC_REGISTRATION))return {registration:true,paths:['/article/battleship-texas-bb-35-history-restoration']};
+    throw Error('Battleship diagnostic registration requires exact cumulative five-path or isolated four-path scope');
+  }
   if(registration){
     if(files.length!==ARTICLE_PROOF_REGISTRATION.length||new Set(files).size!==files.length||ARTICLE_PROOF_REGISTRATION.some(p=>!files.includes(p)))throw Error('Exact article registration must be its isolated four-path scope');
     return {registration,paths:Object.keys(ARTICLE_META)};

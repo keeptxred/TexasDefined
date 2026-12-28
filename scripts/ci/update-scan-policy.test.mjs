@@ -5,7 +5,7 @@ import { execFileSync } from 'node:child_process';
 import { baselineFromLedger, buildChangePlan, REPRESENTATIVE_PATHS, PAGE_BUDGET, TEXAS_CULTURE_AUTHORITY_PAGES } from './production-change-scope.mjs';
 import { readerSeoDescriptionValid, READER_SEO_DESCRIPTIONS, READER_SEO_LANDMARKS, readerSeoPaths, readerSeoBrowserSpecs } from './reader-seo-release-scope.mjs';
 import { PROACTIVE_SCOPE_FILE, PROACTIVE_READER_GROUPS } from './reader-seo-proactive-scope.mjs';
-import { ARTICLE_PROOF_FILE, ARTICLE_PROOF_REGISTRATION, ARTICLE_META, ARTICLE_SOURCE, validateArticleProof } from './reader-article-metadata-scope.mjs';
+import { ARTICLE_PROOF_FILE, ARTICLE_PROOF_REGISTRATION, ARTICLE_META, ARTICLE_SOURCE, validateArticleProof, BATTLESHIP_DIAGNOSTIC_FILE, BATTLESHIP_DIAGNOSTIC_REGISTRATION, BATTLESHIP_CUMULATIVE_REGISTRATION } from './reader-article-metadata-scope.mjs';
 import { verifyChangedPages, assertKatyFootballContents, assertLoneStarFootballContents, assertPortArthurFestivalGateFacts, assertCompleted2026EventFacts, galvestonFactsDate, galvestonEditorialDate } from './verify-changed-production-pages.mjs';
 import { createProductionPageFetch } from './reuse-production-page.mjs';
 const policy = JSON.parse(readFileSync('scripts/ci/update-scan-policy.json', 'utf8'));
@@ -1398,4 +1398,47 @@ test('article reader receipt denies metadata, missing source, date, landmarks an
     for(const bad of [{title:'wrong'},{descriptions:[]},{titles:[]},{main:2},{overflow:true},{pageErrors:['failure']}])assert.throws(()=>validateArticleProof(p,{...d,...bad}));
     if(source){assert.throws(()=>validateArticleProof(p,{...d,published:'2026-12-28'}));assert.throws(()=>validateArticleProof(p,{...d,hrefs:[]}));}
   }
+});
+
+test('Battleship hydration failure diagnostics retain lifecycle and errors without suppressing strict reader acceptance',()=>{
+  const source=readFileSync('scripts/ci/verify-reader-seo-production.mjs','utf8');
+  const diagnostic=readFileSync('scripts/ci/battleship-hydration-diagnostic.mjs','utf8');
+  const raw=diagnostic.replace(/^export /,'');assert.ok(raw.startsWith('function installBattleshipHydrationTrace()'));
+  const listeners={},document={documentElement:{dataset:{}},readyState:'complete'},window={addEventListener:(n,f)=>listeners[n]=f};
+  let callback,options,clock=0;
+  class MutationObserver{constructor(f){callback=f;}observe(_,o){options=o;}}
+  new Function('document','window','MutationObserver','performance',raw+'\ninstallBattleshipHydrationTrace();')(document,window,MutationObserver,{now:()=>++clock});
+  assert.deepEqual(options.attributeFilter,['data-td-root-hydrated','data-td-battleship-article-hydrated']);
+  const target={nodeType:1,tagName:'DIV',id:'main',className:'',closest:()=>true},added={nodeType:1,tagName:'SECTION',id:'td-stay-nearby',className:'stay'};
+  document.documentElement.dataset.tdRootHydrated='1';listeners['texasdefined:root-hydrated']();
+  callback([{type:'childList',target,addedNodes:[added],removedNodes:[]}]);
+  const before=window.__tdBattleshipHydrationTrace.events.at(-1);assert.equal(before.kind,'main-childlist');assert.equal(before.root,true);assert.equal(before.article,false);assert.equal(before.added[0].id,'td-stay-nearby');
+  listeners.error({message:'React418 fixture',error:{stack:'synthetic stack'}});
+  document.documentElement.dataset.tdBattleshipArticleHydrated='1';listeners['texasdefined:battleship-article-hydrated']();
+  for(let i=0;i<150;i++)callback([{type:'childList',target,addedNodes:[added],removedNodes:[]}]);
+  const trace=window.__tdBattleshipHydrationTrace;
+  assert.equal(trace.events.length,120);assert.equal(trace.errors.length,1);assert.equal(trace.errors[0].message,'React418 fixture');assert.equal(trace.errors[0].article,false);
+  assert.deepEqual(trace.milestones.map(x=>[x.kind,x.article]),[['root-event',false],['article-event',true]]);
+  assert.ok(source.includes('assert.equal(rec.pageErrors.length,0)'));
+  assert.ok(source.includes('rec.pass=false;report.failures.push'));
+  assert.ok(source.includes("if(spec.path==='/article/battleship-texas-bb-35-history-restoration')await page.addInitScript(installBattleshipHydrationTrace)"));
+});
+
+test('unsigned article registration retains all 18 cases while exact isolated Battleship diagnostic selects only one',async()=>{
+  const verified='e335d822478e5e6fe9df3322668e10c40e6c70c7',failed='5afa00981348dae095a912ade411a0fb54235c6c',head='a'.repeat(40);
+  // Exact recorded first successful verified ledger; failed production has no accepted ledger.
+  const baseline=await baselineFromLedger({repo:'keeptxred/TexasDefined',token:'synthetic-test-only',fetchImpl:async url=>({ok:true,json:async()=>url.includes('/statuses?')?[{state:'success'}]:[{id:8901788805,sha:verified}]})});
+  assert.equal(baseline,verified);
+  const p=buildChangePlan({baseline,head,changedFiles:BATTLESHIP_CUMULATIVE_REGISTRATION});
+  assert.deepEqual(p.readerSeoPages,Object.keys(ARTICLE_META));assert.equal(readerSeoBrowserSpecs(p.readerSeoPages).length,18);
+  const later=buildChangePlan({baseline:failed,head,changedFiles:BATTLESHIP_DIAGNOSTIC_REGISTRATION});
+  assert.deepEqual(later.readerSeoPages,['/article/battleship-texas-bb-35-history-restoration']);assert.equal(readerSeoBrowserSpecs(later.readerSeoPages).length,1);
+  assert.deepEqual(readerSeoPaths([...BATTLESHIP_CUMULATIVE_REGISTRATION].reverse()),p.readerSeoPages);
+  assert.deepEqual(readerSeoPaths([...BATTLESHIP_DIAGNOSTIC_REGISTRATION].reverse()),later.readerSeoPages);
+  for(const files of [BATTLESHIP_CUMULATIVE_REGISTRATION,BATTLESHIP_DIAGNOSTIC_REGISTRATION]){
+    assert.throws(()=>readerSeoPaths([...files,'src/routes/corporate-events.tsx']),/exact cumulative/);
+    assert.throws(()=>readerSeoPaths([...files,files[0]]),/exact cumulative/);
+  }
+  assert.throws(()=>readerSeoPaths([BATTLESHIP_DIAGNOSTIC_FILE]),/exact cumulative/);
+  assert.deepEqual(readerSeoPaths(['scripts/ci/verify-reader-seo-production.mjs','scripts/ci/update-scan-policy.test.mjs']),Object.keys(READER_SEO_DESCRIPTIONS));
 });
