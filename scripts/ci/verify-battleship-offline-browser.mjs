@@ -40,10 +40,14 @@ function walk(base){
  for(const n of readdirSync(base)){
    const f=path.join(base,n),stat=lstatSync(f); assert.ok(!stat.isSymbolicLink(),"Symlink prohibited in built server");
    if(stat.isDirectory()){walk(f);continue}
-   if(f===configPath||f.endsWith(".map"))continue;
-   const ext=path.extname(f);const type={".js":"esm",".mjs":"esm",".cjs":"cjs",".wasm":"wasm",".json":"json",".txt":"text",".bin":"data"}[ext];
-   if(!type)fail("Unknown server module extension "+ext);
    const name=path.relative(root,f).split(path.sep).join("/");
+   // Vite/Cloudflare emit local configuration and static resources beside the
+   // Worker bundle. None is a Worker module. Never read .dev.vars: the only
+   // runtime bindings are the explicitly constructed synthetic fixture env.
+   if(f===configPath||name===".dev.vars"||name===".vite/manifest.json"||f.endsWith(".map"))continue;
+   if(/^assets\/[^/]+\.(svg|webp|jpg|css)$/.test(name)||/^images\/discover\/[^/]+\.webp$/.test(name))continue;
+   const ext=path.extname(f);const type={".js":"esm",".mjs":"esm",".cjs":"cjs",".wasm":"wasm",".json":"json",".txt":"text",".bin":"data"}[ext];
+   if(!type)fail("Unknown server module path "+name+" (extension "+ext+")");
    modules[name]={type,contents:["wasm","data"].includes(type)?new Uint8Array(readFileSync(f)):readFileSync(f,"utf8")};
  }
 }
