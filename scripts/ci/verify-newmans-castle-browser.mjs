@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
 import { mkdir, writeFile } from "node:fs/promises";
 import { createRequire } from "node:module";
+import { parseReaderReceipt, requireReaderWorker, SignedReaderWorkerMismatch } from "./reader-postsign-worker.mjs";
+const signedReaderReceipt = parseReaderReceipt(process.env);
 
 const require = createRequire(import.meta.url);
 const { chromium } = require(process.env.PLAYWRIGHT_CORE_PATH || "/tmp/texasdefined-castle-qa/node_modules/playwright-core");
@@ -8,7 +10,7 @@ const origin = (process.env.PRODUCTION_ORIGIN || "https://texasdefined.com").rep
 const route = "/article/newmans-castle-bellville-texas";
 const url = origin + route;
 const out = "artifacts/newmans-castle-browser";
-const report = { url, checkedAt: new Date().toISOString(), viewports: [], crossLink: null, errors: [] };
+const report = { ...(signedReaderReceipt?{signedReaderReceipt}:{}),url, checkedAt: new Date().toISOString(), viewports: [], crossLink: null, errors: [] };
 await mkdir(out, { recursive: true });
 const browser = await chromium.launch({ headless: true, executablePath: process.env.CHROME_BIN, args: ["--no-sandbox"] });
 
@@ -56,6 +58,7 @@ try {
     try {
       const response = await page.goto(url + "?qa=newmans-castle-" + label + "-" + Date.now(), { waitUntil: "domcontentloaded", timeout: 60000 });
       assert.equal(response?.status(), 200, label + ": article HTTP status");
+      const observedWorker=requireReaderWorker(signedReaderReceipt,response.headers(),response.url());if(observedWorker)entry.worker=observedWorker;
       await page.locator("article h1").waitFor({ state: "visible", timeout: 30000 });
       await page.waitForFunction(() => document.documentElement.dataset.tdRootHydrated === "1", null, { timeout: 25000 });
       await page.waitForFunction(() => {
@@ -132,13 +135,15 @@ try {
       entry.errors.push(error.message || String(error));
       report.errors.push(label + ": " + (error.message || String(error)));
       await page.screenshot({ path: out + "/" + label + "-failure.png" }).catch(() => {});
+      if(error instanceof SignedReaderWorkerMismatch)throw error;
     } finally { await context.close(); }
   }
   const page = await browser.newPage();
   try {
     const response = await page.goto(origin + "/article/unusual-texas-businesses-services?qa=castle-hub", { waitUntil: "domcontentloaded", timeout: 60000 });
     const count = await page.locator('article a[href*="/article/newmans-castle-bellville-texas"]').count();
-    report.crossLink = { http: response?.status(), links: count };
+    const observedWorker=requireReaderWorker(signedReaderReceipt,response?.headers(),response?.url());
+    report.crossLink = { http: response?.status(), links: count, ...(observedWorker?{worker:observedWorker}:{}) };
     assert.ok(response?.status() === 200 && count > 0, "hub must link to Newman's Castle");
   } catch (error) { report.errors.push("hub link: " + (error.message || String(error))); }
   finally { await page.close(); }

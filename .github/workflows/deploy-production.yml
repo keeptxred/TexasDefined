@@ -22,6 +22,9 @@ jobs:
     outputs:
       fishing_lakes: ${{ steps.fishing_postsign_scope.outputs.lakes }}
       fishing_access: ${{ steps.fishing_postsign_scope.outputs.access }}
+      reader_river: ${{ steps.reader_postsign_scope.outputs.river }}
+      reader_newmans: ${{ steps.reader_postsign_scope.outputs.newmans }}
+      reader_evergreen: ${{ steps.reader_postsign_scope.outputs.evergreen }}
     # Keep every Worker publish and its blocking runtime checks serialized.
     # The separately queued GSC follow-up must not hold this lock and suppress
     # subsequent main-branch releases after the Worker is already verified.
@@ -94,6 +97,10 @@ jobs:
       - name: Resolve exact fishing post-signing scope
         id: fishing_postsign_scope
         run: node scripts/ci/fishing-postsign-scope.mjs
+
+      - name: Resolve exact river, castle and evergreen post-signing scope
+        id: reader_postsign_scope
+        run: node scripts/ci/reader-postsign-scope.mjs
 
       - name: Preserve production change plan
         uses: actions/upload-artifact@v4
@@ -2105,6 +2112,45 @@ jobs:
     needs: deploy
     if: ${{ needs.deploy.result == 'success' && github.ref == 'refs/heads/main' && needs.deploy.outputs.fishing_access == 'true' }}
     uses: ./.github/workflows/verify-fishing-access-browser.yml
+    with:
+      protected_source_sha: ${{ github.sha }}
+    permissions:
+      contents: read
+      actions: read
+      deployments: read
+      statuses: read
+
+  verify-river-postsign:
+    name: Verify changed river authority after signed production
+    needs: deploy
+    if: ${{ needs.deploy.result == 'success' && github.ref == 'refs/heads/main' && needs.deploy.outputs.reader_river == 'true' }}
+    uses: ./.github/workflows/verify-live-river-authority.yml
+    with:
+      protected_source_sha: ${{ github.sha }}
+    permissions:
+      contents: read
+      actions: read
+      deployments: read
+      statuses: read
+
+  verify-newmans-postsign:
+    name: Verify changed Newman's Castle after signed production
+    needs: deploy
+    if: ${{ needs.deploy.result == 'success' && github.ref == 'refs/heads/main' && needs.deploy.outputs.reader_newmans == 'true' }}
+    uses: ./.github/workflows/verify-newmans-castle-browser.yml
+    with:
+      protected_source_sha: ${{ github.sha }}
+    permissions:
+      contents: read
+      actions: read
+      deployments: read
+      statuses: read
+
+  verify-evergreen-postsign:
+    name: Verify changed remote evergreen after signed production
+    needs: deploy
+    if: ${{ needs.deploy.result == 'success' && github.ref == 'refs/heads/main' && needs.deploy.outputs.reader_evergreen == 'true' }}
+    uses: ./.github/workflows/verify-remote-evergreen-production.yml
     with:
       protected_source_sha: ${{ github.sha }}
     permissions:
