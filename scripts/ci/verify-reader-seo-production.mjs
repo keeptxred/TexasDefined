@@ -3,6 +3,8 @@ import { readFileSync, mkdirSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { readerSeoPaths, readerSeoDescriptionValid, READER_SEO_LANDMARKS, readerSeoBrowserSpecs } from './reader-seo-release-scope.mjs';
 import { ARTICLE_SOURCE, isArticleProof, validateArticleProof } from './reader-article-metadata-scope.mjs';
+import { installBattleshipHydrationTrace } from './battleship-hydration-diagnostic.mjs';
+
 const require=createRequire(import.meta.url);
 const plan=JSON.parse(readFileSync('.artifacts/production-change-plan.json','utf8'));
 const sha=process.env.GITHUB_SHA, expectedWorker=process.env.EXPECTED_DEPLOYED_WORKER_VERSION;
@@ -24,9 +26,11 @@ try {
     const context=await browser.newContext({viewport:{width:spec.width,height:900},serviceWorkers:'block',...(article?{extraHTTPHeaders:{'Cache-Control':'no-cache'}}:{})});
     const rec={...spec,checks:[],...(article?{documentAttempts:0,documents:[],pageErrors:[]}: {})};
     await context.route('**/*',route=>{const req=route.request(),u=new URL(req.url());if(article){const kind=req.resourceType();if(kind==='document')rec.documentAttempts++;const allowed=['GET','HEAD'].includes(req.method())&&u.origin===spec.origin&&(kind==='document'?rec.documentAttempts===1&&u.pathname===spec.path:['script','stylesheet','image','font','media','manifest'].includes(kind));return allowed?route.continue():route.abort();}return (u.origin===spec.origin||u.origin===apex)?route.continue():route.abort();});
+    let page;
     try {
-      const page=await context.newPage();
-      if(article){page.on('pageerror',e=>rec.pageErrors.push(String(e).slice(0,250)));page.on('response',response=>{const req=response.request();if(req.resourceType()==='document'&&req.frame()===page.mainFrame())rec.documents.push({url:response.url(),status:response.status(),worker:response.headers()['x-texasdefined-worker-version']??null});});}
+      page=await context.newPage();
+      if(spec.path==='/article/battleship-texas-bb-35-history-restoration')await page.addInitScript(installBattleshipHydrationTrace);
+      if(article){page.on('pageerror',e=>{rec.pageErrors.push(String(e).slice(0,250));if(spec.path==='/article/battleship-texas-bb-35-history-restoration'){(rec.pageErrorStacks??=[]).push(String(e.stack||'').slice(0,1800));}});page.on('response',response=>{const req=response.request();if(req.resourceType()==='document'&&req.frame()===page.mainFrame())rec.documents.push({url:response.url(),status:response.status(),worker:response.headers()['x-texasdefined-worker-version']??null});});}
       const res=await page.goto(spec.origin+spec.path+'?__td_reader_seo='+sha,{waitUntil:'domcontentloaded',timeout:30000});
       assert.ok(res); assert.equal(res.status(),200); assert.equal(new URL(res.url()).origin,spec.origin);assert.equal(new URL(res.url()).pathname,spec.path);
       rec.worker=res.headers()['x-texasdefined-worker-version'];assert.equal(rec.worker,expectedWorker);
@@ -51,7 +55,9 @@ try {
       rec.checks=['exact Worker and URL','HTTP 200','one H1/title','canonical and robots','exact scoped search description or nonempty unchanged description','required landmark and corporate hydration when applicable','screenshot'];
       if(article){assert.equal(rec.documentAttempts,1);assert.deepEqual(rec.documents,[{url:res.url(),status:200,worker:expectedWorker}]);assert.equal(rec.pageErrors.length,0);rec.checks.push('single exact Worker document','exact title/social metadata and original source dates/links where pinned','one main/no overflow');}
       rec.pass=true;
-    }catch(e){rec.pass=false;report.failures.push({...spec,error:String(e).slice(0,400)});}
+    }catch(e){rec.pass=false;report.failures.push({...spec,error:String(e).slice(0,400)});
+      if(page&&spec.path==='/article/battleship-texas-bb-35-history-restoration')try{rec.hydrationTrace=await page.evaluate(()=>window.__tdBattleshipHydrationTrace??null);}catch(traceError){rec.hydrationTraceError=String(traceError).slice(0,250);}
+    }
     finally{report.cases.push(rec);await context.close();}
   }
 }finally{await browser.close();writeFileSync(out+'/report.json',JSON.stringify(report,null,2));}
