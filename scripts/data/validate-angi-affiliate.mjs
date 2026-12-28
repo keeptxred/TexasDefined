@@ -152,4 +152,5 @@ if (errors.length) {
   process.exit(1);
 }
 
+await import('../ci/angi-article-hydration.test.mjs');
 console.log('Angi affiliate validation passed.');

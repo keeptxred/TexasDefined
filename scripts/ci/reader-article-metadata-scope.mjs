@@ -3,6 +3,8 @@ export const ARTICLE_PROOF_REGISTRATION=Object.freeze([ARTICLE_PROOF_FILE,'scrip
 export const BATTLESHIP_DIAGNOSTIC_FILE='scripts/ci/battleship-hydration-diagnostic.mjs';
 export const BATTLESHIP_DIAGNOSTIC_REGISTRATION=Object.freeze([ARTICLE_PROOF_FILE,BATTLESHIP_DIAGNOSTIC_FILE,'scripts/ci/verify-reader-seo-production.mjs','scripts/ci/update-scan-policy.test.mjs']);
 export const BATTLESHIP_CUMULATIVE_REGISTRATION=Object.freeze([...ARTICLE_PROOF_REGISTRATION,BATTLESHIP_DIAGNOSTIC_FILE]);
+export const ANGI_HYDRATION_REPAIR_FILES=Object.freeze(["src/routes/article.$slug.tsx","public/angi-home-services.js","scripts/ci/angi-article-hydration.test.mjs","scripts/data/validate-angi-affiliate.mjs"]);
+export const ANGI_CUMULATIVE_REGISTRATION=Object.freeze([...BATTLESHIP_CUMULATIVE_REGISTRATION,...ANGI_HYDRATION_REPAIR_FILES]);
 export const ARTICLE_META=Object.freeze({
   "/article/best-native-plants-texas-yard": {
     "title": "The Best Native Plants for a Texas Yard | Texas Defined",
@@ -111,9 +113,10 @@ export function articleReaderScope(files){
   const registration=files.includes(ARTICLE_PROOF_FILE);
   if(files.includes(BATTLESHIP_DIAGNOSTIC_FILE)){
     const exact=expected=>files.length===expected.length&&new Set(files).size===files.length&&expected.every(p=>files.includes(p));
+    if(exact(ANGI_CUMULATIVE_REGISTRATION))return {registration:true,paths:Object.keys(ARTICLE_META)};
     if(exact(BATTLESHIP_CUMULATIVE_REGISTRATION))return {registration:true,paths:Object.keys(ARTICLE_META)};
     if(exact(BATTLESHIP_DIAGNOSTIC_REGISTRATION))return {registration:true,paths:['/article/battleship-texas-bb-35-history-restoration']};
-    throw Error('Battleship diagnostic registration requires exact cumulative five-path or isolated four-path scope');
+    throw Error('Battleship diagnostic registration requires exact cumulative five-path, exact cumulative nine-path Angi repair, or isolated four-path scope');
   }
   if(registration){
     if(files.length!==ARTICLE_PROOF_REGISTRATION.length||new Set(files).size!==files.length||ARTICLE_PROOF_REGISTRATION.some(p=>!files.includes(p)))throw Error('Exact article registration must be its isolated four-path scope');

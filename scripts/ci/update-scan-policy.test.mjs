@@ -5,9 +5,11 @@ import { execFileSync } from 'node:child_process';
 import { baselineFromLedger, buildChangePlan, REPRESENTATIVE_PATHS, PAGE_BUDGET, TEXAS_CULTURE_AUTHORITY_PAGES } from './production-change-scope.mjs';
 import { readerSeoDescriptionValid, READER_SEO_DESCRIPTIONS, READER_SEO_LANDMARKS, readerSeoPaths, readerSeoBrowserSpecs } from './reader-seo-release-scope.mjs';
 import { PROACTIVE_SCOPE_FILE, PROACTIVE_READER_GROUPS } from './reader-seo-proactive-scope.mjs';
-import { ARTICLE_PROOF_FILE, ARTICLE_PROOF_REGISTRATION, ARTICLE_META, ARTICLE_SOURCE, validateArticleProof, BATTLESHIP_DIAGNOSTIC_FILE, BATTLESHIP_DIAGNOSTIC_REGISTRATION, BATTLESHIP_CUMULATIVE_REGISTRATION } from './reader-article-metadata-scope.mjs';
+import { ARTICLE_PROOF_FILE, ARTICLE_PROOF_REGISTRATION, ARTICLE_META, ARTICLE_SOURCE, validateArticleProof, BATTLESHIP_DIAGNOSTIC_FILE, BATTLESHIP_DIAGNOSTIC_REGISTRATION, BATTLESHIP_CUMULATIVE_REGISTRATION, ANGI_HYDRATION_REPAIR_FILES, ANGI_CUMULATIVE_REGISTRATION } from './reader-article-metadata-scope.mjs';
 import { verifyChangedPages, assertKatyFootballContents, assertLoneStarFootballContents, assertPortArthurFestivalGateFacts, assertCompleted2026EventFacts, galvestonFactsDate, galvestonEditorialDate } from './verify-changed-production-pages.mjs';
 import { createProductionPageFetch } from './reuse-production-page.mjs';
+await import('./angi-article-hydration.test.mjs');
+
 const policy = JSON.parse(readFileSync('scripts/ci/update-scan-policy.json', 'utf8'));
 const text = file => readFileSync(file, 'utf8');
 const head = 'a'.repeat(40), baseline = 'b'.repeat(40);
@@ -1441,4 +1443,23 @@ test('unsigned article registration retains all 18 cases while exact isolated Ba
   }
   assert.throws(()=>readerSeoPaths([BATTLESHIP_DIAGNOSTIC_FILE]),/exact cumulative/);
   assert.deepEqual(readerSeoPaths(['scripts/ci/verify-reader-seo-production.mjs','scripts/ci/update-scan-policy.test.mjs']),Object.keys(READER_SEO_DESCRIPTIONS));
+});
+
+test('unsigned Angi hydration repair retains original 18 article cases with exact nine-file registration',()=>{
+  assert.equal(ANGI_HYDRATION_REPAIR_FILES.length,4);
+  assert.equal(ANGI_CUMULATIVE_REGISTRATION.length,9);
+  assert.equal(new Set(ANGI_CUMULATIVE_REGISTRATION).size,9);
+  const articleRoute='src/routes/article.$slug.tsx';
+  const after=text(articleRoute);
+  const before=after.replace(/  \/\/ The root shell can commit before this lazy article\.[\s\S]*?\}, \[article\.slug\]\);\n/,'');
+  assert.notEqual(before,after);
+  const plan=buildChangePlan({baseline,head,changedFiles:ANGI_CUMULATIVE_REGISTRATION,sources:{[articleRoute]:{before,after}}});
+  assert.deepEqual(plan.readerSeoPages,Object.keys(ARTICLE_META));
+  assert.equal(readerSeoBrowserSpecs(plan.readerSeoPages).length,18);
+  assert.deepEqual(readerSeoPaths([...ANGI_CUMULATIVE_REGISTRATION].reverse()),plan.readerSeoPages);
+  for(const f of ANGI_HYDRATION_REPAIR_FILES)assert.throws(()=>readerSeoPaths(ANGI_CUMULATIVE_REGISTRATION.filter(x=>x!==f)),/exact cumulative/);
+  for(const f of BATTLESHIP_CUMULATIVE_REGISTRATION.filter(x=>x!==BATTLESHIP_DIAGNOSTIC_FILE&&x!==ARTICLE_PROOF_FILE))assert.throws(()=>readerSeoPaths(ANGI_CUMULATIVE_REGISTRATION.filter(x=>x!==f)),/exact cumulative/);
+  for(const extra of ['src/routes/corporate-events.tsx',ANGI_CUMULATIVE_REGISTRATION[0]])assert.throws(()=>readerSeoPaths([...ANGI_CUMULATIVE_REGISTRATION,extra]),/exact cumulative/);
+  assert.deepEqual(readerSeoPaths(BATTLESHIP_CUMULATIVE_REGISTRATION),plan.readerSeoPages);
+  assert.deepEqual(readerSeoPaths(BATTLESHIP_DIAGNOSTIC_REGISTRATION),['/article/battleship-texas-bb-35-history-restoration']);
 });
