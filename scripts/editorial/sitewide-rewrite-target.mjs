@@ -300,15 +300,55 @@ async function loadPendingSourceIssues(fetcher = fetch) {
   }
   return pendingSourceLocks(relevant);
 }
-function sourceText(html) {
-  return html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, ' ')
-    .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, ' ')
-    .replace(/<!--[\s\S]*?-->/g, ' ')
-    .replace(/<[^>]+>/g, ' ').replace(/&nbsp;|&#160;/g, ' ')
-    .replace(/&amp;/g, '&').replace(/&quot;/g, '"')
-    .replace(/\s+/g, ' ').trim();
+// Prefer literal event/article text over a city's potentially enormous global
+// navigation. Keep source text in document order; never synthesize or rewrite it.
+export function sourceText(html, contentType='text/html') {
+  const cleaned=String(html).replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi,' ')
+    .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi,' ')
+    .replace(/<!--[^]*?-->/g,' ');
+  const normalize=value=>value.replace(/<[^>]+>/g,' ').replace(/&nbsp;|&#160;/g,' ')
+    .replace(/&amp;/g,'&').replace(/&quot;/g,'"').replace(/\s+/g,' ').trim();
+  if(!/text\/html/i.test(contentType))return normalize(cleaned);
+  // A bounded markup tokenizer, not a renderer. Track explicit semantic main
+  // and enclosing navigation/header/footer roles, without executing scripts.
+  const stack=[],mainBlocks=[],articleBlocks=[],fallback=[];
+  let fallbackHeading=false,fallbackContent=false;
+  const voidTags=new Set(['area','base','br','col','embed','hr','img','input','link','meta','param','source','track','wbr']);
+  const tokens=cleaned.match(/<(?:"[^"]*"|'[^']*'|[^'"<>])*>|[^<]+|</g)||[];
+  for(const token of tokens){
+    if(token[0]!=='<'){
+      if(stack.some(x=>x.skip))continue;
+      const main=stack.find(x=>x.main!==null),article=stack.find(x=>x.article!==null);
+      if(main)mainBlocks[main.main].push(token);
+      if(article)articleBlocks[article.article].push(token);
+      fallback.push(token);continue;
+    }
+    const closing=token.match(/^<\s*\/\s*([a-z][\w:-]*)/i);
+    if(closing){const idx=stack.findLastIndex(x=>x.tag===closing[1].toLowerCase());if(idx>=0)stack.length=idx;continue;}
+    const opening=token.match(/^<\s*([a-z][\w:-]*)\b/i);if(!opening)continue;
+    const tag=opening[1].toLowerCase();
+    if(voidTags.has(tag)||/\/\s*>$/.test(token))continue;
+    const role=(token.match(/\brole\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/i)||[]).slice(1).find(Boolean)?.toLowerCase();
+    const inContent=stack.some(x=>x.main!==null||x.article!==null);
+    const skip=['head','template','noscript'].includes(tag)||(!inContent&&(['nav','header','footer','aside'].includes(tag)||['navigation','banner','contentinfo','complementary'].includes(role)));
+    const semanticMain=tag==='main'||role==='main',semanticArticle=tag==='article'||role==='article';
+    let main=null,article=null;
+    if(!skip&&!stack.some(x=>x.skip)){
+      if(semanticMain&&!stack.some(x=>x.main!==null)){main=mainBlocks.length;mainBlocks.push([]);}
+      if(semanticArticle&&!stack.some(x=>x.article!==null)){article=articleBlocks.length;articleBlocks.push([]);}
+    }
+    if(!skip&&!stack.some(x=>x.skip)){if(tag==='h1')fallbackHeading=true;if(['p','table','dl'].includes(tag))fallbackContent=true;}
+    if(stack.length>=256)return ''; // Fail closed on malformed/deep markup, keep extraction bounded.
+    stack.push({tag,skip,main,article});
+  }
+  // Multiple disjoint main regions are ambiguous; do not send global chrome to
+  // the writing agent. A present but short main is also not replaced by nav.
+  if(mainBlocks.length>1||(!mainBlocks.length&&articleBlocks.length>1))return '';
+  if(!mainBlocks.length&&!articleBlocks.length&&!(fallbackHeading&&fallbackContent))return '';
+  const chosen=mainBlocks[0]??articleBlocks[0]??fallback;
+  return normalize(chosen.join(' '));
 }
-async function officialExcerpt(url, fetcher = fetch) {
+export async function officialExcerpt(url, fetcher = fetch) {
   const response = await fetcher(url, {
     headers: {Accept: 'text/html,text/plain', 'User-Agent': 'TexasDefinedEditorialRefresh/1.0'},
     redirect: 'manual', signal: AbortSignal.timeout(12000),
@@ -317,7 +357,7 @@ async function officialExcerpt(url, fetcher = fetch) {
   if (Number(response.headers.get('content-length') || 0) > MAX_HTML) return null;
   const html = await response.text();
   if (Buffer.byteLength(html, 'utf8') > MAX_HTML) return null;
-  const excerpt = sourceText(html).slice(0, 7000);
+  const excerpt = sourceText(html,response.headers.get('content-type')||'').slice(0, 7000);
   return excerpt.length >= 250 ? {url, excerpt} : null;
 }
 async function main() {
