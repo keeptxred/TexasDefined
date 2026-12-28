@@ -725,6 +725,18 @@ function ArticlePage() {
     const image = castleHeroImage.current;
     setCastleHeroFailed(Boolean(image?.complete && image.naturalWidth === 0));
   }, [isNewmansCastleRemoteHero, article.hero.src]);
+  // The root shell can commit before this lazy article. External DOM
+  // integrations must match the actual mounted article, including SPA changes.
+  useEffect(() => {
+    const path = `/article/${article.slug}`;
+    document.documentElement.dataset.tdArticleHydratedPath = path;
+    window.dispatchEvent(new Event("texasdefined:article-hydrated"));
+    return () => {
+      if (document.documentElement.dataset.tdArticleHydratedPath === path) {
+        delete document.documentElement.dataset.tdArticleHydratedPath;
+      }
+    };
+  }, [article.slug]);
   // BB-35's long lazy article hydrates after the root shell. Third-party
   // lodging integrations must not mutate this React-owned subtree until mount.
   useEffect(() => {
