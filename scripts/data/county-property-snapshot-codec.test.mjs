@@ -231,5 +231,12 @@ test('county finisher does not abandon a fully validated bot PR for unrelated pr
     'Main changes in official source or county records must fail closed');
   assert.ok(finisher.includes('git push --force-with-lease="refs/heads/$branch:$validated_sha"'),
     'Data-only refresh must never overwrite a concurrent bot branch update');
-  assert.ok(finisher.includes('gh pr merge "$url" --repo "$REPOSITORY" --merge --auto --match-head-commit "$validated_sha"'));
+  assert.ok(finisher.includes('gh pr merge "$url" --repo "$REPOSITORY" --disable-auto'),
+    'Existing deferred auto-merge must be disabled');
+  assert.match(finisher, /defer_if_ordinary_reserved\s*\n\s*gh pr merge "\$url" --repo "\$REPOSITORY" --merge --match-head-commit "\$validated_sha"\s*\n\s*\[\[ "\$\(gh api "repos\/\$REPOSITORY\/pulls\/\$number" --jq '\.merged'\)" == true \]\]/,
+    'Recheck the ordinary reservation immediately before exact-head direct merge and prove merged state');
+  assert.doesNotMatch(finisher, /^\s*gh pr merge[^\n]*\s--auto(?:\s|$)/m,
+    'Generated county PRs must never queue auto-merge outside the fence');
+  assert.ok(finisher.includes('node scripts/ci/handoff-county-protected-production.mjs --produce'),
+    'Completed merge retains its immutable production handoff');
 });

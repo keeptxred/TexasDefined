@@ -237,9 +237,17 @@ for (const feature of [
   'dispatch-validate-branch.sh "$branch" validate.yml',
   'dispatch-validate-branch.sh "$branch" merge-gate.yml',
   'git merge-base --is-ancestor origin/main',
-  'gh pr merge "$url" --repo "$REPOSITORY" --merge --auto --match-head-commit',
+  'git show "$trusted_main:scripts/ci/generated-ordinary-release-fence.mjs"',
+  'gh pr merge "$url" --repo "$REPOSITORY" --disable-auto',
+  'gh pr merge "$url" --repo "$REPOSITORY" --merge --match-head-commit "$validated_sha"',
+  'Protected county merge not complete; no queued auto-merge',
+  'node scripts/ci/handoff-county-protected-production.mjs --produce',
 ]) {
   if (!countyFinisher.includes(feature)) failures.push('County finisher missing protected zero-loss feature '+feature);
+}
+if (!/defer_if_ordinary_reserved\s*\n\s*gh pr merge "\$url" --repo "\$REPOSITORY" --merge --match-head-commit "\$validated_sha"\s*\n\s*\[\[ "\$\(gh api "repos\/\$REPOSITORY\/pulls\/\$number" --jq '\.merged'\)" == true \]\]/.test(countyFinisher) ||
+    /^\s*gh pr merge[^\n]*\s--auto(?:\s|$)/m.test(countyFinisher)) {
+  failures.push('County finisher must recheck the ordinary release fence immediately before the exact-head direct merge, prove merged state, and never queue auto-merge.');
 }
 if (!refreshWorkflow.includes("'.github/workflows/finish-county-property-refresh.yml'")) {
   failures.push('County finisher changes must trigger a fresh official source-run');
