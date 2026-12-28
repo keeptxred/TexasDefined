@@ -19,7 +19,7 @@ permissions:
   statuses: write
 
 concurrency:
-  group: texas-events-refresh-finisher
+  group: texasdefined-generated-refresh-merge-fence
   cancel-in-progress: false
 
 jobs:
@@ -39,6 +39,9 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: "22"
+
+      - name: Test exact ordinary release reservation
+        run: node --test scripts/ci/generated-ordinary-release-fence.test.mjs
 
       - name: Resolve exact generated refresh PR
         id: target
@@ -226,6 +229,27 @@ jobs:
             }
           }
 
+          # Fence against superseding an exact ordinary production before its
+          # signed child readers have completed. A generated PR remains open.
+          defer_if_ordinary_reserved() {
+            local trusted_main fence decision
+            git fetch --no-tags origin main
+            trusted_main="$(git rev-parse origin/main)"
+            fence="$(mktemp --suffix=.mjs)"
+            git show "$trusted_main:scripts/ci/generated-ordinary-release-fence.mjs" > "$fence" || { rm -f -- "$fence"; exit 1; }
+            decision="$(node "$fence")" || { rm -f -- "$fence"; exit 1; }
+            rm -f -- "$fence"
+            case "$decision" in
+              "allow:$trusted_main")
+                if [[ "$(git ls-remote --exit-code origin refs/heads/main | cut -f1)" != "$trusted_main" ]]; then
+                  echo "::notice::Main advanced after the ordinary acceptance check; leaving generated PR open."
+                  exit 0
+                fi ;;
+              defer:*) echo "::notice::$decision; leaving generated PR open."; exit 0 ;;
+              *) echo "::error::Unexpected ordinary release fence decision"; exit 1 ;;
+            esac
+          }
+
           git config user.name "Texas Defined Event Refresh Finisher"
           git config user.email "actions@users.noreply.github.com"
 
@@ -242,6 +266,7 @@ jobs:
               *) echo "::error title=Invalid auto-merge readback::$auto_merge"; exit 1 ;;
             esac
             defer_if_football_reserved
+            defer_if_ordinary_reserved
 
             remote_head="$(git rev-parse "origin/$BRANCH")"
             api_head="$(gh api "repos/$REPOSITORY/pulls/$PR_NUMBER" --jq '.head.sha')"
@@ -320,6 +345,7 @@ jobs:
             # before requesting a normal synchronous protected merge. Never
             # enable deferred auto-merge which could execute after this check.
             defer_if_football_reserved
+            defer_if_ordinary_reserved
             if ! gh pr merge "$PR_URL" \
               --repo "$REPOSITORY" \
               --merge \

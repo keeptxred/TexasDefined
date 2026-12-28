@@ -60,6 +60,31 @@ test('exact former evergreen main push and PR scope moves only to same successfu
  assert.throws(()=>assertEvergreenPostsignContract({...input,selectScope:()=>({evergreen:false})}));
  assert.throws(()=>assertEvergreenPostsignContract({...input,selectScope:()=>({evergreen:true})}));
 });
+
+// Carry the exact three signed post-deploy reader checks displaced by the
+// superseding generated-only merges #8571/#8572, without replaying old main.
+// Original plan artifact 18091278286 (sha256:0c59cc54e645cb8e27d791a2cdf21be674533406082dd078e3ed45456779b467).
+// Descendant plan artifact 18093232001 (sha256:ed3c76ec62f16f17b1f951cd80e8a2a558f576df3c4ab813d201aa36508ed232).
+// Run 52394459970 failed exact-current bind in jobs 162081650055,
+// 162081650792 and 162081970254; no public reader probes ran in those jobs.
+// This shared selector-contract test path is already an ordinary release
+// trigger for all three readers. Its one protected release must bind a fresh
+// signed Worker receipt and pass all three existing unmodified readers.
+test('exact 8570 displaced readers are carried on the next protected selector-contract release',()=>{
+ const old={"head":"1b4afb7d4dc480337ab0f272343d9f38f422410d","baseline":"e335d822478e5e6fe9df3322668e10c40e6c70c7","changedFiles":["public/angi-home-services.js","scripts/ci/angi-article-hydration.test.mjs","scripts/ci/battleship-hydration-diagnostic.mjs","scripts/ci/reader-article-metadata-scope.mjs","scripts/ci/reader-seo-release-scope.mjs","scripts/ci/update-scan-policy.test.mjs","scripts/ci/verify-reader-seo-production.mjs","scripts/data/validate-angi-affiliate.mjs","scripts/data/validate-military-history-expansion.mjs","src/data/fixtures/battleship-texas-bb-35-history-restoration.ts","src/routes/article.$slug.tsx"]};
+ const descendant={"head":"4b9fd7cac5e148d2235ecccd11171202c92fa323","baseline":"1b4afb7d4dc480337ab0f272343d9f38f422410d","changedFiles":["ops/editorial/event-ticketing-verification-ledger.json","ops/editorial/ticketmaster-authority-candidates.json","src/data/generated/ticketmaster-events.json","src/data/property/county-property-enrichment.generated.ts","src/data/property/county-property-supplement.server.ts"]};
+ const all={river:true,newmans:true,evergreen:true},none={river:false,newmans:false,evergreen:false};
+ assert.deepEqual(readerPostsignScope(old,old.head),all);
+ assert.equal(descendant.baseline,old.head);
+ assert.deepEqual(readerPostsignScope(descendant,descendant.head),none);
+ const contractPath='scripts/ci/reader-postsign.test.mjs';
+ const carried={...descendant,changedFiles:[...descendant.changedFiles,contractPath]};
+ assert.deepEqual(readerPostsignScope(carried,carried.head),all);
+ // The trigger is change-scoped, not a permanent all-reader policy.
+ assert.deepEqual(readerPostsignScope(descendant,descendant.head),none);
+ assert.throws(()=>readerPostsignScope({...carried,head:old.head},descendant.head));
+});
+
 function fixture(overrides={}){
  const ledgerId=123,job=456,verifiedAt='2026-12-28T00:29:11.704Z',completed='2026-12-28T00:29:12Z',calls=[];
  const status={sha:source,statuses:[{context:'texasdefined-production',state:'success',target_url:'https://github.com/keeptxred/TexasDefined/actions/runs/'+run}]};
