@@ -1,3 +1,5 @@
+import { parseReaderReceipt, requireReaderWorker, SignedReaderWorkerMismatch } from "./reader-postsign-worker.mjs";
+const signedReaderReceipt = parseReaderReceipt(process.env);
 const ORIGIN = "https://texasdefined.com";
 const SITEMAP = `${ORIGIN}/sitemap-evergreen.xml`;
 const USER_AGENT = "Mozilla/5.0 TexasDefinedProductionVerifier/1.0";
@@ -40,6 +42,7 @@ async function verifyPage(slug) {
   const url = `${ORIGIN}/article/${slug}`;
   try {
     const response = await fetchWithTimeout(url);
+    requireReaderWorker(signedReaderReceipt,response.headers,response.url);
     if (response.status !== 200) return console.log(`WAIT page=${response.status} ${url}`), false;
     const html = await response.text();
     if (/Story unavailable|This story is no longer available|page not found|404[^0-9].*not found/i.test(html)) return console.log(`WAIT fallback-page ${url}`), false;
@@ -61,6 +64,7 @@ async function verifyPage(slug) {
     console.log(`PASS page=200 canonical=indexable schema=Article sources=https hero=200 ${url} source=${source}`);
     return true;
   } catch (error) {
+    if(error instanceof SignedReaderWorkerMismatch) throw error;
     console.log(`WAIT request-error ${url}: ${error instanceof Error ? error.message : String(error)}`);
     return false;
   }
@@ -69,8 +73,8 @@ async function verifyPage(slug) {
 for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt += 1) {
   let sitemap = "";
   let sitemapStatus = 0;
-  try { const response = await fetchWithTimeout(SITEMAP); sitemapStatus = response.status; sitemap = await response.text(); }
-  catch (error) { console.log(`WAIT evergreen-sitemap=request-error ${error instanceof Error ? error.message : String(error)}`); }
+  try { const response = await fetchWithTimeout(SITEMAP); requireReaderWorker(signedReaderReceipt,response.headers,response.url); sitemapStatus = response.status; sitemap = await response.text(); }
+  catch (error) { if(error instanceof SignedReaderWorkerMismatch) throw error; console.log(`WAIT evergreen-sitemap=request-error ${error instanceof Error ? error.message : String(error)}`); }
   let failures = 0;
   for (const slug of slugs) {
     const url = `${ORIGIN}/article/${slug}`;
@@ -78,6 +82,7 @@ for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt += 1) {
     if (!(await verifyPage(slug))) failures += 1;
   }
   if (!failures) {
+    if(signedReaderReceipt) console.log("Exact remote evergreen document evidence "+JSON.stringify(signedReaderReceipt));
     console.log("All 19 remote evergreen articles are live, canonical, indexable, sourced, image-backed, structured, and discoverable in the resilient evergreen sitemap.");
     process.exit(0);
   }

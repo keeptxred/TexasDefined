@@ -25,30 +25,20 @@ on:
       - 'src/data/heritage-photo-license-links.ts'
       - 'scripts/ci/verify-blue-bell-history-authority.mjs'
       - 'src/routes/sitemap*.ts'
-  push:
-    branches:
-      - main
-    paths:
-      - '.github/workflows/verify-remote-evergreen-production.yml'
-      - 'scripts/ci/validate-remote-evergreen-authority-sources.mjs'
-      - 'scripts/ci/verify-remote-evergreen-production.mjs'
-      - 'src/data/remote-evergreen-authority-sources.ts'
-      - 'src/data/remote-evergreen-authority-sources.test.ts'
-      - 'src/data/remote-evergreen-source-fallbacks.ts'
-      - 'src/data/articles-remote.ts'
-      - 'src/data/queries.ts'
-      - 'src/domain/utils/format.ts'
-      - 'src/lib/editorial-image-delivery.ts'
-      - 'src/lib/remote-image-fetch-policy.ts'
-      - 'src/lib/remote-image-fetch-policy.test.ts'
-      - 'src/server.ts'
-      - 'src/routes/article.$slug.tsx'
-      - 'src/routes/sitemap*.ts'
+  workflow_call:
+    inputs:
+      protected_source_sha:
+        description: Exact signed source from successful ordinary production
+        type: string
+        required: true
+
   workflow_dispatch:
 
 permissions:
   contents: read
   statuses: read
+  deployments: read
+  actions: read
 
 concurrency:
   group: remote-evergreen-production-${{ github.ref }}
@@ -71,6 +61,8 @@ jobs:
         run: node scripts/ci/verify-blue-bell-history-authority.mjs
 
   verify-production:
+    env:
+      POSTSIGN_REQUIRED: ${{ inputs.protected_source_sha != '' }}
     name: Verify 19 canonical evergreen pages on texasdefined.com
     if: ${{ github.event_name != 'pull_request' }}
     needs: validate-cohort
@@ -81,7 +73,14 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Bind exact signed ordinary Worker receipt
+        if: inputs.protected_source_sha != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          POST_SIGN_SOURCE_SHA: ${{ inputs.protected_source_sha }}
+        run: node scripts/ci/reader-postsign-worker.mjs --bind
       - name: Wait for this commit's protected production deployment
+        if: inputs.protected_source_sha == ''
         env:
           GH_TOKEN: ${{ github.token }}
           PRODUCTION_COMMIT_SHA: ${{ github.sha }}
@@ -90,3 +89,8 @@ jobs:
         run: node scripts/ci/verify-remote-evergreen-production.mjs
       - name: Recheck Blue Bell history, image license, author archive and live source links
         run: node scripts/ci/verify-blue-bell-history-authority.mjs --live
+      - name: Confirm exact signed source still current
+        if: inputs.protected_source_sha != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/ci/reader-postsign-worker.mjs --close
