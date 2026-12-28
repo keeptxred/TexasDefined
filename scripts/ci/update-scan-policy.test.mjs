@@ -5,7 +5,7 @@ import { execFileSync } from 'node:child_process';
 import { baselineFromLedger, buildChangePlan, REPRESENTATIVE_PATHS, PAGE_BUDGET, TEXAS_CULTURE_AUTHORITY_PAGES } from './production-change-scope.mjs';
 import { readerSeoDescriptionValid, READER_SEO_DESCRIPTIONS, READER_SEO_LANDMARKS, readerSeoPaths, readerSeoBrowserSpecs } from './reader-seo-release-scope.mjs';
 import { PROACTIVE_SCOPE_FILE, PROACTIVE_READER_GROUPS } from './reader-seo-proactive-scope.mjs';
-import { ARTICLE_PROOF_FILE, ARTICLE_PROOF_REGISTRATION, ARTICLE_META, ARTICLE_SOURCE, validateArticleProof, BATTLESHIP_DIAGNOSTIC_FILE, BATTLESHIP_DIAGNOSTIC_REGISTRATION, BATTLESHIP_CUMULATIVE_REGISTRATION, ANGI_HYDRATION_REPAIR_FILES, ANGI_CUMULATIVE_REGISTRATION } from './reader-article-metadata-scope.mjs';
+import { ARTICLE_PROOF_FILE, ARTICLE_PROOF_REGISTRATION, ARTICLE_META, ARTICLE_SOURCE, validateArticleProof, BATTLESHIP_DIAGNOSTIC_FILE, BATTLESHIP_DIAGNOSTIC_REGISTRATION, BATTLESHIP_CUMULATIVE_REGISTRATION, ANGI_HYDRATION_REPAIR_FILES, ANGI_CUMULATIVE_REGISTRATION, BATTLESHIP_RELATED_REPAIR_FILES, BATTLESHIP_RELATED_CUMULATIVE_REGISTRATION } from './reader-article-metadata-scope.mjs';
 import { verifyChangedPages, assertKatyFootballContents, assertLoneStarFootballContents, assertPortArthurFestivalGateFacts, assertCompleted2026EventFacts, galvestonFactsDate, galvestonEditorialDate } from './verify-changed-production-pages.mjs';
 import { createProductionPageFetch } from './reuse-production-page.mjs';
 await import('./angi-article-hydration.test.mjs');
@@ -1487,4 +1487,20 @@ test('Battleship diagnostic drains queued records at event boundaries and retain
   html.dataset.tdBattleshipArticleHydrated='1';listeners['texasdefined:battleship-article-hydrated']();assert.equal(t.milestones[1].kind,'article-event');
   for(let i=0;i<150;i++)callback([{type:'childList',target,addedNodes:[target],removedNodes:[]}]);
   assert.equal(t.events.length,120);assert.equal(t.errors.length,1);assert.equal(t.milestones.length,2);
+});
+
+
+test('exact cumulative eleven-path Battleship related reading repair keeps all 18 cases and standalone fixture remains scoped',()=>{
+  const files=BATTLESHIP_RELATED_CUMULATIVE_REGISTRATION;
+  assert.equal(files.length,11);assert.equal(new Set(files).size,11);
+  const expected=Object.keys(ARTICLE_META);
+  assert.deepEqual(readerSeoPaths(files),expected);
+  assert.deepEqual(readerSeoPaths([...files].reverse()),expected);
+  assert.equal(readerSeoBrowserSpecs(expected).length,18);
+  assert.deepEqual(readerSeoPaths(ANGI_CUMULATIVE_REGISTRATION),expected);
+  for(const x of BATTLESHIP_RELATED_REPAIR_FILES)assert.throws(()=>readerSeoPaths(files.filter(f=>f!==x)),/exact cumulative/);
+  for(const x of ['src/routes/corporate-events.tsx',files[0]])assert.throws(()=>readerSeoPaths([...files,x]),/exact cumulative/);
+  assert.deepEqual(readerSeoPaths(BATTLESHIP_RELATED_REPAIR_FILES),['/article/battleship-texas-bb-35-history-restoration']);
+  assert.deepEqual(readerSeoPaths([BATTLESHIP_RELATED_REPAIR_FILES[0]]),['/article/battleship-texas-bb-35-history-restoration']);
+  assert.deepEqual(readerSeoPaths([BATTLESHIP_RELATED_REPAIR_FILES[1]]),[]);
 });

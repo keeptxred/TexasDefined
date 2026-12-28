@@ -5,6 +5,8 @@ export const BATTLESHIP_DIAGNOSTIC_REGISTRATION=Object.freeze([ARTICLE_PROOF_FIL
 export const BATTLESHIP_CUMULATIVE_REGISTRATION=Object.freeze([...ARTICLE_PROOF_REGISTRATION,BATTLESHIP_DIAGNOSTIC_FILE]);
 export const ANGI_HYDRATION_REPAIR_FILES=Object.freeze(["src/routes/article.$slug.tsx","public/angi-home-services.js","scripts/ci/angi-article-hydration.test.mjs","scripts/data/validate-angi-affiliate.mjs"]);
 export const ANGI_CUMULATIVE_REGISTRATION=Object.freeze([...BATTLESHIP_CUMULATIVE_REGISTRATION,...ANGI_HYDRATION_REPAIR_FILES]);
+export const BATTLESHIP_RELATED_REPAIR_FILES=Object.freeze(["src/data/fixtures/battleship-texas-bb-35-history-restoration.ts","scripts/data/validate-military-history-expansion.mjs"]);
+export const BATTLESHIP_RELATED_CUMULATIVE_REGISTRATION=Object.freeze([...ANGI_CUMULATIVE_REGISTRATION,...BATTLESHIP_RELATED_REPAIR_FILES]);
 export const ARTICLE_META=Object.freeze({
   "/article/best-native-plants-texas-yard": {
     "title": "The Best Native Plants for a Texas Yard | Texas Defined",
@@ -113,17 +115,20 @@ export function articleReaderScope(files){
   const registration=files.includes(ARTICLE_PROOF_FILE);
   if(files.includes(BATTLESHIP_DIAGNOSTIC_FILE)){
     const exact=expected=>files.length===expected.length&&new Set(files).size===files.length&&expected.every(p=>files.includes(p));
+    if(exact(BATTLESHIP_RELATED_CUMULATIVE_REGISTRATION))return {registration:true,paths:Object.keys(ARTICLE_META)};
     if(exact(ANGI_CUMULATIVE_REGISTRATION))return {registration:true,paths:Object.keys(ARTICLE_META)};
     if(exact(BATTLESHIP_CUMULATIVE_REGISTRATION))return {registration:true,paths:Object.keys(ARTICLE_META)};
     if(exact(BATTLESHIP_DIAGNOSTIC_REGISTRATION))return {registration:true,paths:['/article/battleship-texas-bb-35-history-restoration']};
-    throw Error('Battleship diagnostic registration requires exact cumulative five-path, exact cumulative nine-path Angi repair, or isolated four-path scope');
+    throw Error('Battleship diagnostic registration requires exact cumulative five-path, exact cumulative nine-path Angi repair, exact cumulative eleven-path Battleship related-reading repair, or isolated four-path scope');
   }
   if(registration){
     if(files.length!==ARTICLE_PROOF_REGISTRATION.length||new Set(files).size!==files.length||ARTICLE_PROOF_REGISTRATION.some(p=>!files.includes(p)))throw Error('Exact article registration must be its isolated four-path scope');
     return {registration,paths:Object.keys(ARTICLE_META)};
   }
   // Avoid turning an unrelated shared article route edit into a broad 18-case replay.
-  return {registration,paths:Object.keys(ARTICLE_SOURCE).filter(p=>files.includes(ARTICLE_SOURCE[p].owner))};
+  const paths=Object.keys(ARTICLE_SOURCE).filter(p=>files.includes(ARTICLE_SOURCE[p].owner));
+  if(files.includes(BATTLESHIP_RELATED_REPAIR_FILES[0]))paths.push('/article/battleship-texas-bb-35-history-restoration');
+  return {registration,paths};
 }
 export function isArticleProof(p){return Object.hasOwn(ARTICLE_META,p);}
 export function articleProofSpecs(p){
