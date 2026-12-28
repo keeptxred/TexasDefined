@@ -8,14 +8,19 @@ on:
       - "src/routes/texas-icons_.$slug.tsx"
       - "src/routes/sitemap-texas-icons*xml.ts"
       - "scripts/data/validate-texas-icons-authority-20261217.mjs"
+      - "scripts/ci/build-texas-icons-maintenance*.mjs"
+      - "scripts/ci/validate-texas-icons-meta.test.mjs"
       - ".github/workflows/texas-icons-authority-source-review.yml"
   # Recurring 90-day source checks use the existing Supabase authority registry.
   # Manual dispatch is available for a bounded supplemental editorial review.
   workflow_dispatch:
+  schedule:
+    - cron: '11 14 * * 2'
 permissions:
   contents: read
 jobs:
   authority:
+    if: github.event_name != 'schedule'
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:
@@ -25,6 +30,76 @@ jobs:
           node-version: 22
       - name: Validate exact cohort source and route contract
         run: node scripts/data/validate-texas-icons-authority-20261217.mjs
+      - name: Validate exact all-220 no-paid static source queue
+        run: node --experimental-strip-types --test scripts/ci/build-texas-icons-maintenance.test.mjs
+      - name: Validate exact all-220 search metadata with real SEO builder
+        run: node --experimental-strip-types --test scripts/ci/validate-texas-icons-meta.test.mjs
       - name: Flag evidence link changes and editorial review due date
-        if: github.event_name != 'pull_request'
+        if: github.event_name == 'workflow_dispatch'
         run: node scripts/data/validate-texas-icons-authority-20261217.mjs --watch
+  maintenance-queue:
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: read
+      issues: write
+    concurrency:
+      group: texas-icons-no-paid-maintenance
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Read one exact existing issue cursor without external source requests
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('node:fs');
+            const {owner,repo}=context.repo;
+            const title='Texas Icons maintenance — no-paid operations queue';
+            const existing=[]; let pages=0;
+            for await (const {data} of github.paginate.iterator(github.rest.issues.listForRepo,{owner,repo,state:'open',per_page:100})) {
+              if (++pages>25) throw Error('Open issue pagination cap; preserve existing queue');
+              existing.push(...data.filter(i=>!i.pull_request&&i.title===title));
+            }
+            if(existing.length>1)throw Error('Duplicate exact icon maintenance queues; reconcile first');
+            fs.mkdirSync('.artifacts',{recursive:true});
+            const i=existing[0];
+            fs.writeFileSync('.artifacts/icons-prior-issue.json',JSON.stringify(i?{number:i.number,body:i.body??''}:{number:null,body:null}));
+      - name: Reconcile exact static source ownership and advance one bounded queue batch
+        run: node --experimental-strip-types scripts/ci/build-texas-icons-maintenance.mjs --prior=.artifacts/icons-prior-issue.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: texas-icons-maintenance-queue
+          path: .artifacts/texas-icons-maintenance.*
+          include-hidden-files: true
+          if-no-files-found: error
+      - name: Deliver exact no-paid issue and persist cursor only on successful handoff
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs=require('node:fs');
+            const {owner,repo}=context.repo;
+            const title='Texas Icons maintenance — no-paid operations queue';
+            const prior=JSON.parse(fs.readFileSync('.artifacts/icons-prior-issue.json','utf8'));
+            const r=JSON.parse(fs.readFileSync('.artifacts/texas-icons-maintenance.json','utf8'));
+            const body=fs.readFileSync('.artifacts/texas-icons-maintenance.md','utf8')+'\nActions artifact: '+context.serverUrl+'/'+owner+'/'+repo+'/actions/runs/'+context.runId+'\n';
+            if(r.title!==title||r.scope.length!==220||r.sourceRequests!==0||r.batch.length>100||Buffer.byteLength(body)>56000)throw Error('Invalid exact maintenance receipt');
+            if(prior.number){
+              if(!Number.isInteger(prior.number)||prior.number<1)throw Error('Invalid issue identity');
+              const {data:i}=await github.rest.issues.get({owner,repo,issue_number:prior.number});
+              if(i.title!==title||i.state!=='open'||(i.body??'')!==prior.body||i.pull_request)throw Error('Queue changed since cursor read; preserve it');
+              await github.rest.issues.update({owner,repo,issue_number:prior.number,body});
+            }else if(r.batch.length){
+              const matching=[];let pages=0;
+              for await(const {data} of github.paginate.iterator(github.rest.issues.listForRepo,{owner,repo,state:'open',per_page:100})){
+                if(++pages>25)throw Error('Open issue pagination cap');
+                matching.push(...data.filter(i=>!i.pull_request&&i.title===title));
+              }
+              if(matching.length)throw Error('Queue appeared since cursor read; preserve it');
+              await github.rest.issues.create({owner,repo,title,body});
+            }
