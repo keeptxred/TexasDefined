@@ -129,6 +129,18 @@ try{
    await page.waitForFunction(slug=>document.documentElement.dataset.tdArticleHydratedPath==="/article/"+slug,spec.slug,{timeout:60000});
    row.actual=await page.evaluate(()=>({root:document.documentElement.dataset.tdRootHydrated,article:document.documentElement.dataset.tdArticleHydratedPath,h1:document.querySelector("main article h1")?.textContent??document.querySelector("main h1")?.textContent,main:document.querySelectorAll("main").length}));
    assert.equal(row.actual.root,"1");assert.equal(row.actual.main,1);assert.ok(row.actual.h1);if(spec.h1)assert.equal(row.actual.h1,spec.h1);
+   // Compare the original SSR rail to the mounted rail without another GET.
+   const expectedRelated = spec.slug === "battleship-texas-bb-35-history-restoration"
+     ? ["/article/uss-lexington-cv16-history-visitor-guide","/article/uss-texas-1895-original-battleship","/article/republic-of-texas-navy-history","/destination/battleship-texas","/article/texas-world-war-ii-historic-sites-guide","/county/galveston","/explore/historic-sites","/texas-history","/destination/galveston-island-historic-pleasure-pier","/destination/moody-gardens","/article/texas-world-war-i-history-guide","/article/women-in-texas-military-history","/destination/uss-lexington-museum-corpus-christi","/article/texas-military-museums-historic-sites-guide"]
+     : ["/article/uss-lexington-cv16-history-visitor-guide","/article/battleship-texas-bb-35-history-restoration","/destination/battleship-texas","/article/republic-of-texas-navy-history","/article/texas-military-history-timeline","/article/texas-world-war-ii-historic-sites-guide","/texas-history","/article/texas-military-museums-historic-sites-guide","/destination/uss-lexington-museum-corpus-christi"];
+   row.relatedReading=await page.evaluate(html=>{
+     const read=(doc)=>[...doc.querySelectorAll('aside[aria-label="Related reading"] > ul > li > a')].map(a=>({href:a.getAttribute("href"),text:a.textContent}));
+     const rail=html.match(/<aside\b[^>]*aria-label="Related reading"[^>]*>[\s\S]*?<\/aside>/)?.[0];
+     if(!rail)throw Error("Related reading missing from SSR document");
+     return {ssr:read(new DOMParser().parseFromString(rail,"text/html")),mounted:read(document)};
+   },html);
+   assert.deepEqual(row.relatedReading.ssr.map(x=>x.href),expectedRelated,"Exact SSR related reading order");
+   assert.deepEqual(row.relatedReading.mounted,row.relatedReading.ssr,"Related reading must survive hydration unchanged");
    assert.equal(row.documentCount,1);
    for(const k of ["graph","county-seats","county-census"])assert.ok(row.serverFixtures.includes(k),"Required real Worker fixture not observed: "+k);
    assert.equal(row.denials.length,0,"Unrecognized request; fixture result withheld");
