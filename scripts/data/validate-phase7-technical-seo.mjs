@@ -59,7 +59,7 @@ const gscIntentTargets = [
   [
     '/article/texas-septic-systems-homeowner-guide',
     'Texas Septic System Design & OSSF Guide',
-    'Texas septic system design guide covering OSSF site evaluation, permits, conventional and aerobic systems, drainfields, approved plans and homeowner maintenance.',
+    'Texas septic system design: OSSF site evaluation, permits, conventional and aerobic systems, drainfields, approved plans and homeowner maintenance.',
   ],
   [
     '/article/texas-rio-grande-river-guide',

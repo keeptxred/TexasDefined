@@ -1,0 +1,176 @@
+name: TD35–41 article maintenance assignments
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'ops/editorial/article-maintenance-td35-38.json'
+      - 'ops/editorial/article-maintenance-evidence/*.json'
+      - 'scripts/ci/build-article-maintenance-td35-38*.mjs'
+      - 'scripts/editorial/sitewide-rewrite-target.mjs'
+      - '.github/workflows/article-maintenance-td35-38.yml'
+      - 'src/data/fixtures/authority-legacy-food-culture.ts'
+      - 'src/data/fixtures/authority-legacy-travel.ts'
+      - 'src/data/fixtures/battleship-texas-bb-35-history-restoration.ts'
+      - 'src/data/fixtures/brazoria-plantations-slavery-emancipation-history.ts'
+      - 'src/data/fixtures/buffalo-soldiers-texas-frontier-guide.ts'
+      - 'src/data/fixtures/chip-joanna-gaines-magnolia-waco.ts'
+      - 'src/data/fixtures/fredericksburg-history-weekend-guide.ts'
+      - 'src/data/fixtures/goliad-history-weekend-guide.ts'
+      - 'src/data/fixtures/hogg-family-heritage-trail-texas.ts'
+      - 'src/data/fixtures/hogg-family-texas-legacy.ts'
+      - 'src/data/fixtures/hogg-foundation-mental-health-texas-history.ts'
+      - 'src/data/fixtures/horses-on-the-beach-corpus-christi.ts'
+      - 'src/data/fixtures/ima-hogg-texas-legacy.ts'
+      - 'src/data/fixtures/indigenous-texas-history-native-nations.ts'
+      - 'src/data/fixtures/kolache-or-klobasnek.ts'
+      - 'src/data/fixtures/lighthouse-deep-dive-articles.ts'
+      - 'src/data/fixtures/mum-queen-spring-texas-homecoming-mums.ts'
+      - 'src/data/fixtures/newmans-castle-bellville-texas.ts'
+      - 'src/data/fixtures/phenix-knives-bellville.ts'
+      - 'src/data/fixtures/prepare-texas-house-freeze.ts'
+      - 'src/data/fixtures/presidential-texas-historic-homes.ts'
+      - 'src/data/fixtures/relocation-authority-wave5.ts'
+      - 'src/data/fixtures/rio-grande-wild-scenic-river-authority.ts'
+      - 'src/data/fixtures/river-oaks-hogg-brothers-houston-planning-history.ts'
+      - 'src/data/fixtures/sallie-hogg-texas-legacy.ts'
+      - 'src/data/fixtures/san-antonio-military-aviation-history.ts'
+      - 'src/data/fixtures/six-flags-over-texas-meaning.ts'
+      - 'src/data/fixtures/spanish-texas-military-battle-medina.ts'
+      - 'src/data/fixtures/stock-tank-name-depth.ts'
+      - 'src/data/fixtures/texas-backup-power-generator-guide.ts'
+      - 'src/data/fixtures/texas-before-united-states-how-texas-began.ts'
+      - 'src/data/fixtures/texas-borderlands-historic-sites-guide.ts'
+      - 'src/data/fixtures/texas-cattle-ranching-history-guide.ts'
+      - 'src/data/fixtures/texas-cold-war-military-history.ts'
+      - 'src/data/fixtures/texas-core-depth.ts'
+      - 'src/data/fixtures/texas-courthouses-town-square.ts'
+      - 'src/data/fixtures/texas-dance-hall-preservation.ts'
+      - 'src/data/fixtures/texas-dogs-evergreen-wave2.ts'
+      - 'src/data/fixtures/texas-dogs-practical-wave2.ts'
+      - 'src/data/fixtures/texas-dogs-practical-wave3.ts'
+      - 'src/data/fixtures/texas-explained-support-articles-2.ts'
+      - 'src/data/fixtures/texas-flag-history.ts'
+      - 'src/data/fixtures/texas-native-plants-yard.ts'
+      - 'src/data/fixtures/texas-nps-historic-trail-guides.ts'
+      - 'src/data/fixtures/texas-dogs-practical.ts'
+      - 'src/data/fixtures/texas-explained-road-systems.ts'
+      - 'src/data/fixtures/texas-farm-to-market-roads-explained.ts'
+      - 'src/data/fixtures/texas-flag-etiquette.ts'
+      - 'src/data/fixtures/texas-foundation-care-clay-drought.ts'
+      - 'src/data/fixtures/texas-frontier-forts-road-trip.ts'
+      - 'src/data/fixtures/texas-hill-country-what-makes-it.ts'
+      - 'src/data/fixtures/texas-home-maintenance-calendar.ts'
+      - 'src/data/fixtures/texas-homeowner-field-manual.ts'
+      - 'src/data/fixtures/texas-hurricane-preparation-guide.ts'
+      - 'src/data/fixtures/texas-medal-of-honor-heroes.ts'
+      - 'src/data/fixtures/texas-military-history-timeline.ts'
+      - 'src/data/fixtures/texas-military-museums-historic-sites-guide.ts'
+      - 'src/data/fixtures/texas-national-cemeteries-guide.ts'
+      - 'src/data/fixtures/texas-national-guard-history.ts'
+      - 'src/data/fixtures/authority-legacy-life.ts'
+      - 'src/data/fixtures/texas-pool-owner-guide.ts'
+      - 'src/data/fixtures/texas-recent-wars-military-history.ts'
+      - 'src/data/fixtures/texas-revolution-historic-sites-road-trip.ts'
+      - 'src/data/fixtures/texas-road-trip-rules.ts'
+      - 'src/data/fixtures/texas-roofs-hail-wind-heat.ts'
+      - 'src/data/fixtures/texas-school-districts-explained.ts'
+      - 'src/data/fixtures/texas-septic-systems-homeowner-guide.ts'
+      - 'src/data/fixtures/texas-explained-support-articles.ts'
+      - 'src/data/fixtures/texas-spanish-american-war-guide.ts'
+      - 'src/data/fixtures/texas-trees-around-home-guide.ts'
+      - 'src/data/fixtures/texas-trees-guide.ts'
+      - 'src/data/fixtures/texas-us-mexican-war-palo-alto-guide.ts'
+      - 'src/data/fixtures/texas-wildflowers-guide.ts'
+      - 'src/data/fixtures/texas-wildlife-guide.ts'
+      - 'src/data/fixtures/texas-world-war-i-history-guide.ts'
+      - 'src/data/fixtures/texas-world-war-ii-bases-pow-camps.ts'
+      - 'src/data/fixtures/texas-world-war-ii-historic-sites-guide.ts'
+      - 'src/data/fixtures/texas-dogs-evergreen.ts'
+      - 'src/data/fixtures/uss-lexington-cv16-history-visitor-guide.ts'
+      - 'src/data/fixtures/uss-texas-1895-original-battleship.ts'
+      - 'src/data/fixtures/washington-on-the-brazos-weekend-guide.ts'
+      - 'src/data/fixtures/why-texas-has-254-counties.ts'
+      - 'src/data/fixtures/will-hogg-texas-legacy.ts'
+  schedule:
+    - cron: '37 15 * * 5'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: article-maintenance-td35-38-${{ github.event_name == 'pull_request' && github.event.pull_request.number || 'schedule' }}
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node --test scripts/ci/build-article-maintenance-td35-38.test.mjs
+      - name: Generate bounded static assignments; no source, paid or DB calls
+        if: github.event_name == 'schedule'
+        run: node scripts/ci/build-article-maintenance-td35-38.mjs
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'schedule'
+        with:
+          name: article-maintenance-td35-38
+          path: .artifacts/article-maintenance-td35-38.*
+          include-hidden-files: true
+          if-no-files-found: error
+
+  handoff:
+    needs: validate
+    if: github.event_name == 'schedule' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: article-maintenance-td35-38
+          path: .artifacts
+      - name: Deliver one exact durable no-paid assignment queue
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs=require('node:fs');
+            const {owner,repo}=context.repo;
+            const title='Article maintenance TD35–38 — no-paid operations queue';
+            const marker='<!-- td-article-maintenance-owner: td35-38-v1 -->';
+            const r=JSON.parse(fs.readFileSync('.artifacts/article-maintenance-td35-38.json','utf8'));
+            const body=fs.readFileSync('.artifacts/article-maintenance-td35-38.md','utf8');
+            if(r.title!==title||r.marker!==marker||!body.startsWith(marker)||r.rows.length!==95||r.selected.length>25||r.sourceRequests!==0||r.paidRequests!==0||r.dbRequests!==0||Buffer.byteLength(body)>40000)throw Error('Invalid exact maintenance receipt');
+            async function openMatches(){
+              const matches=[];let pages=0;
+              for await(const {data} of github.paginate.iterator(github.rest.issues.listForRepo,{owner,repo,state:'open',per_page:100})){
+                if(++pages>25)throw Error('Open issue pagination cap; preserve the queue');
+                matches.push(...data.filter(i=>!i.pull_request&&i.title===title));
+              }
+              if(matches.length>1||matches.some(i=>!(i.body??'').startsWith(marker)))throw Error('Duplicate or wrong-owner assignment issue');
+              return matches;
+            }
+            const existing=await openMatches();
+            if(existing.length){
+              const prior=existing[0];
+              const {data:i}=await github.rest.issues.get({owner,repo,issue_number:prior.number});
+              if(i.state!=='open'||i.title!==title||i.pull_request||i.body!==prior.body)throw Error('Assignment queue changed; preserve it');
+              await github.rest.issues.update({owner,repo,issue_number:i.number,body});
+            }else if(r.rows.some(row=>row.due)){
+              // A maintenance issue is persistent, never automatically closed. Detect a
+              // prior manual closure before creating another issue; leave it for owner
+              // reconciliation rather than overwrite or silently create a duplicate.
+              const q='repo:'+owner+'/'+repo+' is:issue is:closed in:title "Article maintenance TD35–38"';
+              const {data:closed}=await github.rest.search.issuesAndPullRequests({q,per_page:100});
+              if(closed.incomplete_results||closed.total_count>100)throw Error('Incomplete historical assignment search');
+              if(closed.items.some(i=>i.title===title))throw Error('Closed prior article maintenance queue; restore exact ownership before creating another');
+              if((await openMatches()).length)throw Error('Queue appeared before create; preserve it');
+              await github.rest.issues.create({owner,repo,title,body});
+            }

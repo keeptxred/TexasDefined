@@ -1,7 +1,7 @@
 import { reviewedPalestineRailroadImage } from "@/lib/palestine-railroad-reviewed-images";
 import { ElPasoAreaCrossLinks } from '@/components/content/ElPasoAreaAuthority';
 import { createFileRoute, notFound, Link } from "@tanstack/react-router";
-import { lazy, Suspense, useEffect } from "react";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
 
 import { texasDefinedBrand } from "@/brand/texasdefined";
 import { heritagePhotoRightsForPath } from "@/data/heritage-photo-license-links";
@@ -84,6 +84,105 @@ const TexasRiverBasinReference = lazy(() =>
 );
 
 const siteUrl = `https://${texasDefinedBrand.identity.domain}`;
+// Exact complete search metadata. Preserve article titles, narrative deks, rights and dates.
+const ARTICLE_SEARCH_OVERRIDES: Readonly<Record<string, { title?: string; description: string }>> = {
+  "battleship-texas-bb-35-history-restoration": {"title":"Battleship Texas (BB-35): History & Restoration","description":"Follow Battleship Texas BB-35 from World War I and World War II service through preservation, dry-dock work, restoration and its Texas legacy."},
+  "best-native-plants-texas-yard": {"description":"Choose Texas native flowers, grasses, shrubs and trees suited to your region’s soils, heat and wildlife. Explore native planting and habitat choices."},
+  "big-bend-in-winter": {"description":"Plan a winter Big Bend trip around milder desert afternoons, freezing nights, scarce services, elevation-driven weather and long drives."},
+  "big-dogs-texas-sized-problems": {"description":"Explore the practical and funny logistics of life with a giant dog, from couches and truck space to doorways and lap-dog ambitions."},
+  "bluebonnet-season-field-guide": {"description":"Follow Texas bluebonnet bloom timing, rain, soils and safe roadside photography, with responsible planting and trip-planning tips."},
+  "brazoria-plantations-slavery-emancipation-history": {"title":"Brazoria Plantation History: Slavery & Emancipation","description":"Explore Levi Jordan and Varner-Hogg for Brazoria County’s history of enslavement, emancipation, Reconstruction, sharecropping and archaeology."},
+  "buffalo-soldiers-texas-frontier-guide": {"title":"Buffalo Soldiers in Texas: The Black Regulars & Frontier History","description":"Explore the history of Buffalo Soldiers in Texas after the Civil War through Fort Davis, Fort Concho, Fort McKavett and Fort Lancaster."},
+  "butterfield-overland-national-historic-trail": {"description":"Trace the 1858–1861 Butterfield mail route in Texas, visit the Pinery ruins in Guadalupe Mountains National Park, and respect private-land access."},
+  "camping-in-texas-with-your-dog": {"title":"Camping in Texas With Your Dog: Rules, Heat & Safety","description":"Plan camping with your dog in Texas around the exact campsite, pet rules, heat, wildlife and overnight setup before arrival."},
+  "chip-and-joanna-gaines-magnolia-waco": {"description":"Follow Chip and Joanna Gaines’ Magnolia story in Waco, from Baylor and their first store to the Silos, Magnolia Table and Hotel 1928."},
+  "el-camino-real-de-los-tejas-national-historic-trail": {"title":"El Camino Real de los Tejas: Texas Trail Guide","description":"Explore Caddo roads, Spanish mission history and public visitor stops along El Camino Real de los Tejas, a historic Texas–Louisiana corridor."},
+  "el-camino-real-de-tierra-adentro-national-historic-trail": {"title":"El Camino Real de Tierra Adentro: El Paso Missions","description":"Explore the historic Mexico City–Santa Fe road through El Paso and the nine-mile Ysleta–Socorro–San Elizario mission corridor."},
+  "fredericksburg-history-weekend-guide": {"description":"Plan a history-first Fredericksburg weekend with the National Museum of the Pacific War, Fort Martin Scott and the town’s German-Texas heritage."},
+  "friday-night-and-the-texas-town": {"description":"Explore why the Texas high-school football stadium is a bandstand, reunion, civic stage, student workplace and mirror of the surrounding town."},
+  "goliad-history-weekend-guide": {"description":"Follow the Goliad campaign from the Coleto battlefield to Presidio La Bahía and explore the area’s Spanish, Mexican and Republic-era history."},
+  "hiking-texas-trails-with-your-dog": {"description":"Check each Texas trail’s pet access, leash rules, heat, water, closures and route before bringing your dog on a hike."},
+  "hill-country-two-lane-loop": {"description":"Plan a flexible Texas Hill Country road trip through granite country, rivers, ranch roads and small towns, with room to change course safely."},
+  "history-of-the-texas-flag": {"description":"Trace the Lone Star flag from revolution-era proposals and the Burnet flag through the Republic redesign, annexation and modern Texas Flag Code."},
+  "hogg-family-heritage-trail-texas": {"description":"Follow the Hogg family from East Texas through Austin, Houston, Brazoria County and Winedale in a six-place heritage trail."},
+  "hogg-family-texas-legacy": {"title":"The Hogg Family in Texas: Politics & Philanthropy","description":"Explore the Hogg family’s Texas legacy in political reform, oil wealth, mental-health philanthropy, River Oaks, Bayou Bend and preservation."},
+  "hogg-foundation-mental-health-texas-history": {"description":"Learn how Will Hogg’s estate, Ima and Mike Hogg, and the University of Texas established a statewide mental-health institution in 1940."},
+  "horses-on-the-beach-corpus-christi": {"description":"Plan a guided horseback ride along the Padre Island shoreline near Corpus Christi and pair it with a North Padre Island or Coastal Bend trip."},
+  "ima-hogg-texas-legacy": {"description":"Explore Ima Hogg’s legacy in Houston music, Texas mental-health philanthropy, decorative arts, Bayou Bend, Varner-Hogg and historic preservation."},
+  "indigenous-texas-history-native-nations": {"title":"Indigenous Texas History: Native Nations & Homelands","description":"Explore Texas’s Native peoples, homelands, trade networks and living nations before and after European colonization."},
+  "kolache-or-klobasnek-texas-story": {"description":"Fruit-filled kolaches and sausage-filled klobasneks share Czech roots but are different pastries. Learn how Texas traditions blurred the two names."},
+  "live-2026-06-29-the-history-behind-the-texas-stock-tank-name-bxkvg7": {"description":"Learn why Texans call a pond a stock tank, from livestock water and ranch infrastructure to a term that spread beyond the pasture."},
+  "military-family-moving-to-texas": {"description":"Plan a Texas PCS move around installation resources, housing, schools, TRICARE, household goods, spouse employment and arrival tasks."},
+  "mum-queen-spring-texas-homecoming-mums": {"description":"Explore Spring’s Mum Queen, Elizabeth Cleaver, custom homecoming mums and garters, ordering and consultation options, and the Texas tradition."},
+  "newmans-castle-bellville-texas": {"description":"Explore the history of Mike Newman’s medieval-style Bellville castle, the Welty family’s role, its drawbridge and how to plan a visit."},
+  "palo-duro-lighthouse-walk": {"description":"Plan Palo Duro Canyon’s Lighthouse Trail around its distance, canyon-floor heat, limited shade, water needs and the final climb."},
+  "phenix-knives-bellville": {"title":"Phenix Knives in Bellville: Blacksmith Shop & History","description":"Explore Phenix Knives, a working bladesmith shop in Bellville, with visitor demonstrations and connections to Austin County’s small-town history."},
+  "point-bolivar-lighthouse-history": {"description":"Explore the cast-iron Point Bolivar Lighthouse, its Galveston Bay navigation history, hurricane survival and location by the ferry approach."},
+  "prepare-texas-house-freeze": {"description":"Prepare a Texas house before a freeze with practical steps for pipes, plants, pools, pets and easily overlooked parts of the home."},
+  "presidential-texas-historic-homes": {"title":"Historic Texas Homes: Eisenhower, Bush & Sam Rayburn","description":"Explore three modest Texas homes revealing Eisenhower, Bush and Sam Rayburn’s ties to railroad towns, oil-boom neighborhoods and rural North Texas."},
+  "rio-grande-wild-and-scenic-river": {"title":"Rio Grande Wild & Scenic River: Texas Visit Guide","description":"Plan a visit to the 196-mile protected Rio Grande corridor, from Big Bend canyon views to remote floats, with NPS permit and safety guidance."},
+  "river-oaks-hogg-brothers-houston-planning-history": {"description":"Explore Will and Mike Hogg’s role in River Oaks, Houston’s planned landscape, private controls, civic ambition and historic exclusion."},
+  "sallie-hogg-texas-legacy": {"description":"Explore Sallie Stinson Hogg’s role in the Hogg family’s education, music, social life and Texas public-service legacy before her death in 1895."},
+  "san-antonio-military-aviation-history": {"description":"Explore San Antonio’s military aviation history through Kelly Field, Brooks Field, Randolph, Lackland and Fort Sam Houston."},
+  "six-flags-over-texas-meaning": {"description":"Learn what the six flags over Texas represent, the governments that claimed Texas across centuries and why the phrase still matters."},
+  "small-dogs-big-texas-attitude": {"description":"Enjoy the outsized personality of little Texas dogs, from porch ownership and household antics to the comedy of their big attitudes."},
+  "spanish-texas-military-battle-medina": {"description":"Explore the 1813 Battle of Medina south of San Antonio, its revolutionary coalition, Spanish Royalist opposition and place in Texas history."},
+  "taking-your-dog-to-the-texas-coast": {"title":"Taking Your Dog to the Texas Coast: Beach Rules & Safety","description":"Plan a Texas beach trip with your dog around exact pet rules, heat, water quality, wildlife and vehicle access before arrival."},
+  "texas-aquifers-springs-explained": {"description":"Explore how Texas aquifers store groundwater, how springs bring it to the surface and why both shape cities, farms, wildlife and land decisions."},
+  "texas-backup-power-generator-guide": {"description":"Compare Texas home backup power options, essential loads, generators, transfer switches, carbon monoxide safety, fuel and freeze outages."},
+  "texas-before-united-states-how-texas-began": {"description":"Trace Texas from Indigenous homelands through Spanish, French and Mexican eras, the Texas Revolution, the Republic and U.S. statehood."},
+  "texas-borderlands-historic-sites-guide": {"description":"Explore Texas borderlands history at Old Socorro Mission, Magoffin Home, Casa Navarro, Lipantitlán and Mission Dolores."},
+  "texas-cattle-ranching-history-guide": {"description":"Follow Texas cattle history through the Official State Longhorn Herd, Fort Griffin, Goodnight Ranch, cattle drives and trail towns."},
+  "texas-cold-war-military-history": {"description":"Explore Texas’s Cold War military history through Fort Worth, Abilene, Laughlin and Pantex, and the state’s role in national defense."},
+  "texas-courthouses-town-square": {"description":"Explore how Texas courthouse architecture, politics and geography shaped county seats and why historic town squares still anchor public life."},
+  "texas-dance-hall-survival": {"description":"Explore how historic Texas dance halls survive through preservation, working floors, live music and communities that keep their traditions useful."},
+  "texas-dog-friendly-patios-law": {"description":"Learn how Texas law lets qualifying outdoor dining areas allow dogs, why individual businesses may choose differently and what to check."},
+  "texas-dog-heat-safety": {"description":"Plan Texas dog walks, trails and park days around pavement heat, shade, water, timing and your dog’s limits with a practical go-or-no-go routine."},
+  "texas-dog-lake-river-safety": {"description":"Plan safer Texas lake and river trips with dogs: check access, water conditions, heat, currents, algae and the exact shoreline entry."},
+  "texas-farm-to-market-roads-explained": {"description":"Learn how Texas Farm-to-Market roads connect rural communities to schools, towns and markets, and what the black-and-white FM shields mean."},
+  "texas-flag-etiquette-display-guide": {"description":"Follow the Texas Flag Code for Lone Star flag position, vertical display, half-staff, U.S. flag placement, state pledge, folding and retirement."},
+  "texas-foundation-care-clay-soil-drought": {"title":"Texas Foundation Care: Clay Soil, Heat & Drought","description":"Explore how expansive clay, drought, rain, drainage, plumbing, trees and moisture affect Texas slab foundations and when to seek help."},
+  "texas-frontier-forts-road-trip": {"title":"Texas Frontier Forts Road Trip: Four Historic Posts","description":"Visit Fort Martin Scott, Fort Griffin, Fort McKavett and Fort Lancaster to explore soldiers, settlers, ranchers and Native nations on the Texas frontier."},
+  "texas-hill-country-what-makes-it": {"description":"Explore what defines the Texas Hill Country: limestone, spring-fed rivers, live oaks, ranch roads, small towns and its distinctive mix of cultures."},
+  "texas-historic-memorial-highways-explained": {"title":"Texas Historic Routes & Memorial Highway Names","description":"Learn how TxDOT records historic routes and memorial highway names separately from official numbered Texas highway designations."},
+  "texas-home-maintenance-calendar": {"description":"Plan seasonal Texas home maintenance around freezes, extreme heat, hail, drought and tropical rain to catch small problems before severe weather."},
+  "texas-homeowner-field-manual": {"description":"Explore Texas homeownership systems: storms, foundations, roofs, utilities, insurance, water, pests, pools, records and seasonal maintenance."},
+  "texas-hurricane-preparation-homeowners-renters": {"description":"Prepare a Texas hurricane plan for evacuation, outages, flooding, pets, medications, insurance records and the first days after a storm."},
+  "texas-loops-spurs-explained": {"description":"Learn what Texas Loop and Spur road signs mean, why loops often grew from bypasses, and how official route designations differ from road shape."},
+  "texas-main-street-downtowns-guide": {"description":"Explore how Texas Main Streets, storefronts, depots, courthouse squares and civic buildings shaped historic downtowns and community growth."},
+  "texas-medal-of-honor-heroes": {"title":"Texas Medal of Honor Heroes: Murphy, Garcia & Benavidez","description":"Explore the Texas lives and military service of Audie Murphy, Macario Garcia and Roy Benavidez, from World War II to Vietnam."},
+  "texas-military-history-timeline": {"description":"Trace Texas military history from the Revolution through frontier forts, state forces, naval history, border mobilizations and global wars."},
+  "texas-military-museums-historic-sites-guide": {"description":"Explore Texas military history at aircraft carriers, battlefields, frontier forts, WASP hangars, glider training sites and Pacific War museums."},
+  "texas-national-cemeteries-guide": {"title":"Texas National Cemeteries: Houston, DFW & Fort Sam","description":"Explore the Fort Sam Houston, Houston and Dallas–Fort Worth VA national cemeteries, their visitor information, landscapes and veteran history."},
+  "texas-national-guard-history": {"title":"Texas National Guard: Militia to Modern Guard","description":"Trace Texas National Guard history from militia traditions and Camp Mabry to the 36th Infantry Division, world wars and disaster response."},
+  "texas-native-garden-that-survives-august": {"description":"Plan a Texas garden for late-summer heat with regionally appropriate native plants, soil, roots, shade and irrigation before August arrives."},
+  "texas-park-recreational-roads-explained": {"description":"Learn what Texas PR and RE highway shields mean: Park Roads serve recognized parks, while Recreational Roads connect recreation areas."},
+  "texas-pool-owner-guide": {"description":"Plan year-round Texas pool maintenance: water chemistry, circulation, filters, pumps, evaporation, leaks, storms, freeze protection and safety."},
+  "texas-recent-wars-military-history": {"title":"Texas in Recent Wars: Desert Storm to Modern Guard","description":"Explore the history of Texas installations and Guard service in Desert Storm, Balkan peacekeeping, Afghanistan, Iraq and later missions."},
+  "texas-revolution-historic-sites-road-trip": {"description":"Follow the Texas Revolution through historic sites where colonists organized, delegates declared independence and the campaign ended at San Jacinto."},
+  "texas-road-trip-rules": {"description":"Plan a Texas drive around passing lanes, emergency vehicles, flooded crossings, electronic tolls and long stretches between services."},
+  "texas-roofs-hail-wind-heat": {"description":"Explore how hail, wind, hurricanes, sun and heat affect Texas roofs, and what homeowners should inspect before damage becomes a leak."},
+  "texas-spanish-american-war-guide": {"description":"Explore Texas’s role in the 1898 Spanish-American War, from San Antonio and the Rough Riders to Texas volunteer regiments and overseas service."},
+  "texas-trees-around-home-guide": {"description":"Care for trees near Texas homes with guidance on storms, oak wilt, roots, drought, pruning, utility conflicts and when to consult an arborist."},
+  "texas-prairies-grasslands-guide": {"title":"Texas Prairies & Grasslands: Regions, Plants & Wildlife","description":"Explore Texas prairies and grasslands, including Blackland Prairie, coastal prairie and High Plains habitats, with plants, wildlife and landscape context."},
+  "texas-railroads-town-growth-explained": {"title":"Texas Railroad Towns: How Rail Lines Shaped City Growth","description":"See how railroads shaped Texas town growth, depot districts, commerce and settlement patterns as rail lines redirected travel and trade across the state."},
+  "texas-ranch-to-market-roads-explained": {"title":"What Does RM Mean on Texas Roads? Ranch-to-Market Roads","description":"RM means Ranch-to-Market Road in Texas. Learn how RM roads differ from FM roads, where they are used and how TxDOT designates them."},
+  "texas-school-districts-explained": {"title":"What Does ISD Stand For in Texas? School District Guide","description":"ISD stands for Independent School District in Texas. See why city limits and ZIP codes do not control school boundaries—and how to find your ISD by address."},
+  "texas-settlement-patterns-explained": {"title":"Texas Settlement Patterns: How Geography Shaped Towns","description":"See how rivers and reliable water drew early Texas settlement, while rainfall and fertile soils supported denser farm communities than drier ranch country."},
+  "texas-trees-guide": {"title":"Texas Trees Guide: Oak, Pecan, Mesquite & Pine","description":"Explore Texas trees by region, from live oaks and Hill Country junipers to East Texas pines, river pecans and dry-country mesquite."},
+  "texas-us-mexican-war-palo-alto-guide": {"description":"Explore the U.S.–Mexican War through Palo Alto, Resaca de la Palma, annexation, the disputed border and the Treaty of Guadalupe Hidalgo."},
+  "texas-wildflowers-guide": {"description":"Follow Texas wildflower seasons from early desert blooms and Hill Country bluebonnets to summer prairie color and fall sunflowers."},
+  "texas-wildlife-guide": {"description":"Discover Texas wildlife and habitats, from deer, armadillos, coyotes and bats to feral hogs, snakes, alligators, javelinas and bobcats."},
+  "texas-world-war-i-history-guide": {"description":"Trace Texas in World War I through border mobilization, training camps, airfields, the 36th and 90th Divisions and home-front social change."},
+  "texas-world-war-ii-bases-pow-camps": {"description":"Explore how Texas World War II camps, airfields, depots and prisoner-of-war facilities reshaped towns, transportation and postwar growth."},
+  "texas-world-war-ii-historic-sites-guide": {"description":"Explore five Texas World War II historic places, including Battleship Texas, Eisenhower’s birthplace, Pacific War museum and Iwo Jima monument."},
+  "the-unofficial-job-description-of-a-texas-porch-dog": {"description":"Enjoy the Texas porch dog’s unofficial duties as security department, weather station and neighborhood gossip desk, taken entirely seriously."},
+  "uss-lexington-cv16-history-visitor-guide": {"title":"USS Lexington CV-16: Blue Ghost, WWII & Museum","description":"Explore USS Lexington CV-16’s Pacific service, Blue Ghost story and Corpus Christi museum, with original photos, hours and admission guidance."},
+  "uss-texas-1895-original-battleship": {"title":"Original USS Texas (1895): Santiago, San Marcos & Photos","description":"Explore the first USS Texas, its Spanish–American War service at Santiago de Cuba, later San Marcos identity and original archival photographs."},
+  "washington-on-the-brazos-weekend-guide": {"description":"Plan a Washington-on-the-Brazos history weekend around Independence Hall, the Star of the Republic Museum and Barrington Living History Farm."},
+  "why-texas-has-254-counties": {"title":"Why Does Texas Have 254 Counties? History & County Seats","description":"Texas has more counties than any other state. See how distance, settlement, county seats and 19th-century travel created the 254-county map."},
+  "will-hogg-texas-legacy": {"description":"Explore Will Hogg’s Texas legacy in Houston business, River Oaks, city planning, university advocacy, arts and mental-health philanthropy."},
+};
 // Primary-record citations appear next to the historical sections they support.
 const BLUE_BELL_SECTION_REFERENCES: Record<string, ReadonlyArray<{ label: string; url: string }>> = {
   "A creamery built around Washington County dairies": [{ label: "Handbook of Texas", url: "https://www.tshaonline.org/handbook/entries/blue-bell-creameries" }, { label: "Texas Historical Commission", url: "https://thc.texas.gov/blog/little-creamery-ice-cream-dreams-come-true-blue-bell" }],
@@ -567,8 +666,8 @@ export const Route = createFileRoute("/article/$slug")({
 
     return {
       meta: buildMeta(texasDefinedBrand, {
-        title: article.title,
-        description: article.dek,
+        title: ARTICLE_SEARCH_OVERRIDES[article.slug]?.title ?? article.title,
+        description: ARTICLE_SEARCH_OVERRIDES[article.slug]?.description ?? article.dek,
         ...(article.slug === "texas-first-year-acreage" ? acreageSearchMetadata : {}),
         type: "article",
         canonicalPath,
@@ -611,6 +710,21 @@ function ArticlePage() {
   const { article, graph, categories, destinations, authors, related, imageRights } = Route.useLoaderData();
   const railroadHero = article.slug === "texas-state-railroad-rusk-palestine-history-guide" ? reviewedPalestineRailroadImage(article.hero.src) : undefined;
   const culturalHero = culturalRegionsResponsiveHero(article.slug);
+  // Do not suppress this licensed hero on subsequent visits. Only display the
+  // notice after this page's original image request actually fails.
+  const isNewmansCastleRemoteHero = article.slug === "newmans-castle-bellville-texas" && article.hero.src === "https://live.staticflickr.com/5526/10611367506_e2b11e7f30_h.jpg";
+  const castleHeroImage = useRef<HTMLImageElement>(null);
+  const [castleHeroFailed, setCastleHeroFailed] = useState(false);
+  const castleHeroSourceUnavailable = isNewmansCastleRemoteHero && castleHeroFailed;
+  useEffect(() => {
+    if (!isNewmansCastleRemoteHero) {
+      setCastleHeroFailed(false);
+      return;
+    }
+    // A remote image can fail before React attaches its onError handler.
+    const image = castleHeroImage.current;
+    setCastleHeroFailed(Boolean(image?.complete && image.naturalWidth === 0));
+  }, [isNewmansCastleRemoteHero, article.hero.src]);
   // BB-35's long lazy article hydrates after the root shell. Third-party
   // lodging integrations must not mutate this React-owned subtree until mount.
   useEffect(() => {
@@ -695,12 +809,13 @@ function ArticlePage() {
       </nav>
     </Container>
     <section className="relative isolate mt-4 overflow-hidden bg-ink text-ink-foreground">
-      {culturalHero ? <picture><source media="(max-width: 639px)" srcSet={culturalHero.mobileSrcSet} sizes="100vw" /><img src={culturalHero.large} srcSet={culturalHero.srcSet} sizes="100vw" alt={article.hero.alt} width={1280} height={844} fetchPriority="high" decoding="async" className="absolute inset-0 size-full object-cover opacity-60" onError={(event) => { if (railroadHero || culturalHero) { event.currentTarget.removeAttribute("srcset"); event.currentTarget.parentElement?.querySelector("source")?.removeAttribute("srcset"); } recoverOrHideImage(event.currentTarget, railroadHero || culturalHero ? { src: article.hero.src, alt: article.hero.alt } : undefined); }} /></picture> : <img src={railroadHero?.src ?? article.hero.src} srcSet={railroadHero?.srcSet} sizes={railroadHero?.sizes} alt={article.hero.alt} width={railroadHero?.width ?? article.hero.width} height={railroadHero?.height ?? article.hero.height} fetchPriority="high" decoding="async" className="absolute inset-0 size-full object-cover opacity-60" onError={(event) => { if (railroadHero) event.currentTarget.removeAttribute("srcset"); recoverOrHideImage(event.currentTarget, railroadHero ? { src: article.hero.src, alt: article.hero.alt } : undefined); }} />}
+      {culturalHero ? <picture><source media="(max-width: 639px)" srcSet={culturalHero.mobileSrcSet} sizes="100vw" /><img src={culturalHero.large} srcSet={culturalHero.srcSet} sizes="100vw" alt={article.hero.alt} width={1280} height={844} fetchPriority="high" decoding="async" className="absolute inset-0 size-full object-cover opacity-60" onError={(event) => { if (railroadHero || culturalHero) { event.currentTarget.removeAttribute("srcset"); event.currentTarget.parentElement?.querySelector("source")?.removeAttribute("srcset"); } recoverOrHideImage(event.currentTarget, railroadHero || culturalHero ? { src: article.hero.src, alt: article.hero.alt } : undefined); }} /></picture> : <img ref={isNewmansCastleRemoteHero ? castleHeroImage : undefined} src={railroadHero?.src ?? article.hero.src} srcSet={railroadHero?.srcSet} sizes={railroadHero?.sizes} alt={article.hero.alt} width={railroadHero?.width ?? article.hero.width} height={railroadHero?.height ?? article.hero.height} fetchPriority="high" decoding="async" className={castleHeroSourceUnavailable ? "hidden" : "absolute inset-0 size-full object-cover opacity-60"} onLoad={isNewmansCastleRemoteHero ? () => setCastleHeroFailed(false) : undefined} onError={(event) => { if (isNewmansCastleRemoteHero) { setCastleHeroFailed(true); return; } if (railroadHero) event.currentTarget.removeAttribute("srcset"); recoverOrHideImage(event.currentTarget, railroadHero ? { src: article.hero.src, alt: article.hero.alt } : undefined); }} />}
       <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/70 to-ink/25" />
       <Container className="relative flex flex-col justify-end pb-10 pt-24 sm:pb-14 sm:pt-28" style={{ minHeight: "clamp(24rem, 48vw, 34rem)" }}>
         <p className="eyebrow text-ink-foreground/80">{isTexasExplainedCollectionArticle ? "Texas Explained" : categoryName}</p>
         <h1 className="mt-4 max-w-4xl font-display text-4xl leading-[1] sm:text-6xl lg:text-7xl">{articleDisplayTitle}</h1>
         {!isTexasExplainedPillar && <p className="mt-5 max-w-2xl text-base leading-7 text-ink-foreground/86 sm:mt-6 sm:text-lg sm:leading-8">{article.dek}</p>}
+        {castleHeroSourceUnavailable && <p data-newmans-hero-unavailable="true" role="status" className="mt-4 max-w-2xl rounded-md border px-4 py-3 text-sm leading-6 text-ink-foreground" style={{ borderColor: "rgb(255 255 255 / 30%)", backgroundColor: "color-mix(in oklab, var(--ink) 80%, transparent)" }}>The licensed opening photograph is temporarily unavailable. Other separately credited historical photographs are included below.</p>}
       </Container>
     </section>
     <Container className="relative max-w-3xl py-10 sm:py-16">
@@ -787,7 +902,7 @@ function ArticlePage() {
       ) : null}
       {hasSchoolSupplyRail ? <><style>{`@media(min-width:1536px){.school-supply-responsive{position:absolute;left:calc(100% + 2rem);top:2.5rem;width:18rem;margin-top:0}}`}</style><Suspense fallback={null}><SchoolSupplyPartners className="school-supply-responsive mt-8 border border-border bg-surface p-5" /></Suspense></> : null}
       {guest && <aside className="mt-10 border-y border-border py-6" aria-label="About the contributor"><h2 className="font-display text-2xl">About {guest.name}</h2><p className="mt-3 text-sm leading-7 text-muted-foreground">{guest.bio}</p><p className="mt-3 text-sm"><a href={guest.commercialUrl} target="_blank" rel="nofollow noopener noreferrer" className="font-semibold underline underline-offset-4">{guest.company} website</a> · Commercial website; no paid placement.</p></aside>}
-      {article.hero.credit && <p className="mt-10 break-words text-xs text-muted-foreground">Image credit: {article.slug === "texas-high-school-football-playoffs-explained" ? <>
+      {article.hero.credit && <p className="mt-10 break-words text-xs text-muted-foreground">{castleHeroSourceUnavailable ? "Unavailable opening photograph credit: " : "Image credit: "}{article.slug === "texas-high-school-football-playoffs-explained" ? <>
         <a href="https://commons.wikimedia.org/wiki/File:Celina_High_School,_Friday_Night_Football.jpg" target="_blank" rel="noopener noreferrer" className="font-semibold text-primary underline underline-offset-2">Heidi Knapp · original photograph</a>
         {" · "}
         <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">CC BY-SA 4.0 license</a>

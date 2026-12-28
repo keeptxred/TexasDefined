@@ -166,7 +166,7 @@ const TEXASDEFINED_TECHNICAL_SEO_OVERRIDES: Record<string, TechnicalSeoOverride>
     ["@texas-regions-explained", "Texas Landforms & Regions: Mountains, Plains, Coast & More", "Explore Texas landforms and regions, from the Hill Country and Piney Woods to the Gulf Coast, High Plains, Big Bend mountains, basins and South Texas."],
     ["@texas-farm-to-market-roads-explained", "Texas Farm-to-Market Roads Explained"],
     ["@beginners-guide-ordering-texas-barbecue", "How to Order Texas Barbecue"],
-    ["@texas-septic-systems-homeowner-guide", "Texas Septic System Design & OSSF Guide", "Texas septic system design guide covering OSSF site evaluation, permits, conventional and aerobic systems, drainfields, approved plans and homeowner maintenance."],
+    ["@texas-septic-systems-homeowner-guide", "Texas Septic System Design & OSSF Guide", "Texas septic system design: OSSF site evaluation, permits, conventional and aerobic systems, drainfields, approved plans and homeowner maintenance."],
     ["@texas-rio-grande-river-guide", "Rio Grande in Texas: Basin, Border, Reservoirs & River Guide", "Guide to the Rio Grande in Texas, from desert canyons and the border to Amistad, Falcon, water treaties, irrigation and the river's Gulf outlet."],
     ["@texas-major-cities-regional-differences", "Major Texas Cities Compared: Houston, DFW, Austin & San Antonio", "Compare Houston, Dallas-Fort Worth, Austin, San Antonio and Texas regions on climate, culture, jobs, driving and daily life before choosing where to live."],
     ["@texas-national-parks-big-bend-guadalupe-guide", "Big Bend & Guadalupe Mountains National Parks: Texas Guide", "Compare Big Bend National Park and Guadalupe Mountains National Park in Texas, including landscapes, hiking, access, seasons and which park fits your trip."],
@@ -268,11 +268,11 @@ const TEXASDEFINED_GSC_SSR_OVERRIDES: Record<string, TechnicalSeoOverride> = imp
   },
   "/article/uss-lexington-cv16-history-visitor-guide": {
     title: "USS Lexington CV-16: Blue Ghost, WWII & Museum",
-    description: "Discover USS Lexington CV-16's Pacific combat, Blue Ghost story, flight-deck history and the Corpus Christi museum. Original ship photos, admissions, hours, parking and access.",
+    description: "Explore USS Lexington CV-16’s Pacific service, Blue Ghost story and Corpus Christi museum, with original photos, hours and admission guidance.",
   },
     "/article/uss-texas-1895-original-battleship": {
     title: "Original USS Texas (1895): Santiago, San Marcos & Photos",
-    description: "Meet the first USS Texas: a Spanish–American War battleship, veteran of Santiago de Cuba and later target ship San Marcos. Timeline, design, original archival photographs and historical sources.",
+    description: "Explore the first USS Texas, its Spanish–American War service at Santiago de Cuba, later San Marcos identity and original archival photographs.",
   },
   "/article/battleship-texas-bb-35-history-restoration": {
     title: "Battleship Texas (BB-35): History & Restoration",

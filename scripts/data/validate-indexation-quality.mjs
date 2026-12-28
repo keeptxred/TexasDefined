@@ -70,9 +70,6 @@ for (const path of ['/tax-calculator', '/texas-financial-tools', '/texas-propert
 for (const feature of [
   'const canonicalPath = `/article/${params.slug}`',
   'canonicalLink(texasDefinedBrand, canonicalPath)',
-  'title: article.title',
-  'description: article.dek',
-  'publishedTime: article.publishedAt',
 ]) {
   if (!articleRoute.includes(feature)) failures.push(`Evergreen article indexation contract missing: ${feature}`);
 }
@@ -83,6 +80,18 @@ const articleMetaBlock = articleRoute.match(/meta: buildMeta\(texasDefinedBrand,
 const readinessRobotsContract = 'robots: shouldNoindexTexasGatewayArticle(article) ? "noindex, follow, max-image-preview:large" : undefined';
 if (!articleMetaBlock) failures.push('Could not parse normal article buildMeta block.');
 else {
+  // Validate the actual normal head assignments and their original-field fallbacks.
+  const articleMetadataContracts = {
+    title: 'title: ARTICLE_SEARCH_OVERRIDES[article.slug]?.title ?? article.title,',
+    description: 'description: ARTICLE_SEARCH_OVERRIDES[article.slug]?.description ?? article.dek,',
+    publishedTime: 'publishedTime: article.publishedAt,',
+  };
+  for (const [field, expected] of Object.entries(articleMetadataContracts)) {
+    const assignments = articleMetaBlock.split('\n').map((line) => line.trim()).filter((line) => line.startsWith(field + ':'));
+    if (assignments.length !== 1 || assignments[0] !== expected) {
+      failures.push(`Evergreen article indexation contract missing or ambiguous: ${expected}`);
+    }
+  }
   const robotsEntries = articleMetaBlock.match(/\brobots\s*:[^\n]+/g) ?? [];
   if (robotsEntries.length > 1 || (robotsEntries.length === 1 && !articleMetaBlock.includes(readinessRobotsContract))) {
     failures.push('Loaded evergreen articles must use the strict full-article readiness robots override.');
