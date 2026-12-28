@@ -815,7 +815,7 @@ function ArticlePage() {
         <p className="eyebrow text-ink-foreground/80">{isTexasExplainedCollectionArticle ? "Texas Explained" : categoryName}</p>
         <h1 className="mt-4 max-w-4xl font-display text-4xl leading-[1] sm:text-6xl lg:text-7xl">{articleDisplayTitle}</h1>
         {!isTexasExplainedPillar && <p className="mt-5 max-w-2xl text-base leading-7 text-ink-foreground/86 sm:mt-6 sm:text-lg sm:leading-8">{article.dek}</p>}
-        {castleHeroSourceUnavailable && <p data-newmans-hero-unavailable="true" role="status" className="mt-4 max-w-2xl rounded-md border border-white/30 bg-ink/80 px-4 py-3 text-sm leading-6 text-ink-foreground">The licensed opening photograph is temporarily unavailable. Other separately credited historical photographs are included below.</p>}
+        {castleHeroSourceUnavailable && <p data-newmans-hero-unavailable="true" role="status" className="mt-4 max-w-2xl rounded-md border px-4 py-3 text-sm leading-6 text-ink-foreground" style={{ borderColor: "rgb(255 255 255 / 30%)", backgroundColor: "color-mix(in oklab, var(--ink) 80%, transparent)" }}>The licensed opening photograph is temporarily unavailable. Other separately credited historical photographs are included below.</p>}
       </Container>
     </section>
     <Container className="relative max-w-3xl py-10 sm:py-16">

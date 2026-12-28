@@ -166,7 +166,7 @@ const TEXASDEFINED_TECHNICAL_SEO_OVERRIDES: Record<string, TechnicalSeoOverride>
     ["@texas-regions-explained", "Texas Landforms & Regions: Mountains, Plains, Coast & More", "Explore Texas landforms and regions, from the Hill Country and Piney Woods to the Gulf Coast, High Plains, Big Bend mountains, basins and South Texas."],
     ["@texas-farm-to-market-roads-explained", "Texas Farm-to-Market Roads Explained"],
     ["@beginners-guide-ordering-texas-barbecue", "How to Order Texas Barbecue"],
-    ["@texas-septic-systems-homeowner-guide", "Texas Septic System Design & OSSF Guide", "Explore Texas OSSF site evaluation, permits, conventional and aerobic septic systems, drainfields, approved plans and maintenance."],
+    ["@texas-septic-systems-homeowner-guide", "Texas Septic System Design & OSSF Guide", "Texas septic system design: OSSF site evaluation, permits, conventional and aerobic systems, drainfields, approved plans and homeowner maintenance."],
     ["@texas-rio-grande-river-guide", "Rio Grande in Texas: Basin, Border, Reservoirs & River Guide", "Guide to the Rio Grande in Texas, from desert canyons and the border to Amistad, Falcon, water treaties, irrigation and the river's Gulf outlet."],
     ["@texas-major-cities-regional-differences", "Major Texas Cities Compared: Houston, DFW, Austin & San Antonio", "Compare Houston, Dallas-Fort Worth, Austin, San Antonio and Texas regions on climate, culture, jobs, driving and daily life before choosing where to live."],
     ["@texas-national-parks-big-bend-guadalupe-guide", "Big Bend & Guadalupe Mountains National Parks: Texas Guide", "Compare Big Bend National Park and Guadalupe Mountains National Park in Texas, including landscapes, hiking, access, seasons and which park fits your trip."],
