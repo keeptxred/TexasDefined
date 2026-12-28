@@ -49,6 +49,8 @@ export const texasHomeMaintenanceCalendarArticle: Article = {
       label: "The true cost of owning a home in Texas",
       description: "See how maintenance, insurance, utilities and repairs fit into the real cost of ownership.",
     },
+    { href: "/article/prepare-texas-house-freeze", label: "Prepare a Texas house for a freeze", description: "Use the dedicated freeze checklist before a cold-weather warning." },
+    { href: "/article/texas-homeowner-field-manual", label: "Texas homeowner field manual", description: "Connect monthly checks to the larger systems, emergency records and household decisions." },
     {
       href: "/texas-living",
       label: "Living Here",
@@ -57,6 +59,15 @@ export const texasHomeMaintenanceCalendarArticle: Article = {
   ],
   relatedCollections: [],
   relatedDestinations: [],
+  sourceName: "National Weather Service — lightning safety",
+  sourceUrl: "https://www.weather.gov/safety/lightning-tips",
+  sources: [
+    { label: "National Weather Service — lightning safety", url: "https://www.weather.gov/safety/lightning-tips" },
+    { label: "U.S. Fire Administration — smoke alarm maintenance", url: "https://www.usfa.fema.gov/prevention/home-fires/prepare-for-fire/smoke-alarms/" },
+    { label: "U.S. Department of Energy — Home Cooling 101 maintenance guide", url: "https://www.energy.gov/sites/prod/files/HomeCooling101-final.pdf#page=1" },
+    { label: "Texas Department of Insurance — homeowners insurance and disaster claims", url: "https://www.tdi.texas.gov/consumer/storms/home-damaged-faq.html" },
+    { label: "National Weather Service — cold weather safety", url: "https://www.weather.gov/safety/cold" },
+  ],
   body: [
     p("A Texas house does not experience four tidy seasons. It experiences whatever Texas decides to do next: a hard freeze after a warm week, spring hail, a month of thunderstorms, a long dry spell, triple-digit afternoons or a tropical system pushing rain inland from the Gulf."),
     p("That makes home maintenance less about following a national checklist and more about preparing the house for the next likely stress. Air conditioning matters before summer. Drainage matters before storm season. Hose bibs matter before a freeze. Roofs, caulk, irrigation and trees need attention before weather exposes a weakness."),
@@ -65,6 +76,9 @@ export const texasHomeMaintenanceCalendarArticle: Article = {
     h("The Texas rule: maintain before the weather changes"),
     p("Most emergency repairs feel sudden even when the underlying problem was not. An air conditioner that quits in August may have been struggling in May. A roof leak that appears during a thunderstorm may have started with damaged flashing months earlier. A burst exterior pipe may have been preventable before the first freeze warning."),
     p("The useful rhythm is simple: inspect, clean, test and repair during the mild window before each system reaches its peak season."),
+    h("Recurring safety checks are not seasonal chores"),
+    p("The U.S. Fire Administration recommends testing smoke alarms monthly, regardless of the season. Check the manufacture date: standard smoke alarms have a ten-year replacement interval, and sealed-battery models must be replaced according to the manufacturer's instructions. Use the alarm's test procedure and follow the separate carbon-monoxide alarm instructions for your specific device. If a smoke alarm fails the test, do not postpone replacement until December."),
+    p("Keep a simple home record with the date, system, observation and next action. A clean filter can be a routine note; recurring water staining, poor cooling or a failed safety alarm goes on the action list immediately. Record the model and filter size rather than buying by guesswork."),
 
     h("January: recover from cold weather and watch for hidden leaks"),
     p("January is a good month to look for damage after freezes, especially if temperatures dropped hard enough to stress plumbing, irrigation or exterior materials."),
@@ -97,6 +111,7 @@ export const texasHomeMaintenanceCalendarArticle: Article = {
       "Inspect visible condensate drain areas for signs of backup or overflow.",
     ),
     p("Do not wait for a 100-degree afternoon to discover that the system has been struggling since spring."),
+    p("The Department of Energy's Home Cooling 101 guide calls for routine filter care, clearance around outdoor equipment and attention to drain problems. A homeowner can observe the filter, vents, accessible drain area and thermostat. Refrigerant leaks, electrical faults, blocked internal components and inaccessible ductwork belong with a qualified technician; the calendar is not a repair manual."),
 
     h("April: roof, gutters and storm readiness"),
     p("Spring storm season makes April a natural month to look up. Hail, high wind and heavy rain can expose roofing and drainage problems quickly."),
@@ -107,7 +122,7 @@ export const texasHomeMaintenanceCalendarArticle: Article = {
       "Watch the yard during a hard rain and note where water ponds or flows toward the foundation.",
       "Review trees for broken limbs after strong storms.",
     ),
-    p("The best time to learn where water goes is while it is raining. A five-minute walk under an umbrella can reveal more about drainage than a dry-weather inspection."),
+    p("Observe drainage from a safe indoor location only if weather conditions permit, then walk the yard after the storm has cleared. Never go outside to inspect drainage during a thunderstorm or rely on an umbrella for protection. The National Weather Service advises remaining sheltered for at least 30 minutes after the last thunder; stay away from windows and doors during lightning."),
 
     h("May: irrigation, sprinklers and the yard before summer"),
     p("May is a useful transition month. Plants are growing, but the worst heat may still be ahead. That makes it a good time to tune irrigation and correct waste before summer water use climbs."),
@@ -183,7 +198,7 @@ export const texasHomeMaintenanceCalendarArticle: Article = {
       "Check weatherstripping and obvious drafts around exterior doors.",
       "Confirm fireplaces, space-heating equipment and carbon-monoxide alarms are safe and ready before use.",
     ),
-    p("Freeze preparation should be tailored to the actual house. Pier-and-beam homes, slab homes, exposed backflow devices and outdoor kitchens do not share the same vulnerabilities."),
+    p("Freeze preparation should be tailored to the actual house. Pier-and-beam homes, slab homes, exposed backflow devices and outdoor kitchens do not share the same vulnerabilities. NWS describes frost as possible even with air temperatures in the mid-30s on a calm, clear night, so use the actual forecast and the equipment manual rather than assuming the calendar month or one thermometer reading settles the risk."),
 
     h("December: test the emergency basics"),
     p("December is a good month to check the quiet systems you hope not to need."),
@@ -203,7 +218,8 @@ export const texasHomeMaintenanceCalendarArticle: Article = {
       "Trees, fences and exterior structures for movement or breakage.",
       "Interior ceilings, attic areas and windows for new water staining.",
     ),
-    p("Document storm damage with photos before temporary repairs when it is safe to do so, and avoid climbing onto a wet or damaged roof."),
+    p("Document storm damage with photos before temporary repairs when it is safe to do so, and avoid climbing onto a wet or damaged roof. Texas Department of Insurance advises speaking with your insurer before permanent repairs. Keep repair receipts and photos together; temporary work to prevent additional damage is different from authorizing a permanent replacement. Actual coverage depends on your policy, and gradual leakage and flooding may be treated differently from sudden damage."),
+    p("Make the first inspection a safety decision, not a checklist race: wait until severe weather ends, avoid damaged or electrified structures, and use a qualified professional for roofing or electrical hazards."),
 
     h("The systems that deserve their own long-term replacement plan"),
     p("Seasonal maintenance helps equipment last, but no amount of maintenance makes a roof, water heater or air conditioner permanent. Homeowners should keep a separate list of major systems, their approximate age and likely replacement exposure."),

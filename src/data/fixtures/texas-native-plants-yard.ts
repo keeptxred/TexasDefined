@@ -35,6 +35,21 @@ export const texasNativePlantsYardArticle: Article = {
   featured: true,
   relatedCollections: [],
   relatedDestinations: [],
+  sourceName: "TPWD Wildscapes — regional native planting guidance",
+  sourceUrl: "https://tpwd.texas.gov/wildlife/wildlife-diversity/wildscapes/wildscapes-plant-guidance-by-ecoregion/",
+  sources: [
+    { label: "TPWD Wildscapes — regional native planting guidance", url: "https://tpwd.texas.gov/wildlife/wildlife-diversity/wildscapes/wildscapes-plant-guidance-by-ecoregion/" },
+    { label: "TPWD — Blackland Prairies", url: "https://tpwd.texas.gov/wildlife/wildlife-diversity/wildscapes/wildscapes-plant-guidance-by-ecoregion/the-blackland-prairies/" },
+    { label: "TPWD — Edwards Plateau", url: "https://tpwd.texas.gov/wildlife/wildlife-diversity/wildscapes/wildscapes-plant-guidance-by-ecoregion/edwards-plateau/" },
+    { label: "TPWD — South Texas Brush Country", url: "https://tpwd.texas.gov/wildlife/wildlife-diversity/wildscapes/wildscapes-plant-guidance-by-ecoregion/south-texas-brush-country/" },
+    { label: "TPWD — Gulf Coast Prairies and Marshes", url: "https://tpwd.texas.gov/wildlife/wildlife-diversity/wildscapes/wildscapes-plant-guidance-by-ecoregion/gulf-coast-prairies-and-marshes/" },
+    { label: "TPWD — Trans-Pecos", url: "https://tpwd.texas.gov/wildlife/wildlife-diversity/wildscapes/wildscapes-plant-guidance-by-ecoregion/the-trans-pecos/" },
+    { label: "Native Plant Society of Texas — searchable plant database", url: "https://www.npsot.org/resources/native-plants/native-plants-database/" },
+    { label: "TxDOT — planting bluebonnets", url: "https://www.txdot.gov/about/campaigns-outreach/bluebonnets-wildflowers/planting-bluebonnets.html" },
+    { label: "Texas A&M AgriLife — expert seasonal wildflower advice", url: "https://stories.tamu.edu/news/2024/09/04/when-to-plant-wildflower-seeds-for-stunning-spring-blooms/" },
+    { label: "TPWD Wildscapes — Firewise planting", url: "https://tpwd.texas.gov/wildlife/wildlife-diversity/wildscapes/wildscape-certification/" },
+    { label: "Poison Control — Texas mountain laurel seed toxicity", url: "https://www.poison.org/articles/mescal-bean-toxicity-212" },
+  ],
   body: [
     p("A lot of Texas landscaping begins with the wrong question: What can survive here? A better question is: What already belongs here?"),
     p("Native plants evolved with Texas soils, rainfall patterns, heat, wind and wildlife. That does not mean every native plant can thrive in every Texas yard—the state stretches across deserts, pine forests, prairies, coastal marshes and limestone hills—but it does mean homeowners have a deep bench of plants that can look good through a Texas summer without requiring spring-like conditions."),
@@ -110,7 +125,7 @@ export const texasNativePlantsYardArticle: Article = {
     h("14. Texas mountain laurel"),
     p("Texas mountain laurel is an evergreen small tree or large shrub known for glossy leaves and clusters of purple spring flowers with a famously sweet fragrance often compared to grape candy."),
     p("It is especially at home in Central and South Texas landscapes with alkaline soils and good drainage. Growth can be slow, which is not necessarily a drawback; a plant that takes its time is often easier to live with near patios and smaller yards."),
-    p("One caution matters: the bright red seeds are toxic if chewed. Homeowners with children or pets should understand that before choosing where to plant it."),
+    p("One caution matters: the conspicuous red seeds of Texas mountain laurel are not edible and ingesting them can be toxic. Do not treat this tree as a child- or pet-safe choice simply because it is native. Poison Control’s clinical guidance recommends contacting 1-800-222-1222 for suspected human ingestion; for a pet, contact a veterinarian. Choose the planting site with children and pets in mind."),
 
     h("15. Desert willow"),
     p("For hot, sunny parts of Texas, desert willow offers the grace of a flowering small tree without demanding a lush lawn climate. Narrow leaves and trumpet-shaped pink to lavender flowers give it a light, airy look, while hummingbirds are frequent visitors."),
@@ -119,11 +134,23 @@ export const texasNativePlantsYardArticle: Article = {
     h("Bluebonnets belong in the yard too—just not everywhere"),
     p("Texas bluebonnets are the obvious native wildflower choice, but they are not a plug-and-play bedding annual. They grow on a seasonal schedule, generally germinating in cooler weather, developing rosettes and flowering in spring before setting seed and fading."),
     p("The easiest way to use them is to accept that rhythm. Give them sun, drainage and enough open ground for seed to reach soil. Do not expect a bluebonnet patch to behave like a year-round border of nursery annuals."),
+    p("For a fall planting, TxDOT gives September 1 through December 15 as its sowing window, with better results before mid-November. Use a sunny, well-drained bed and ensure the seed makes contact with the soil. The hard seed coat can delay germination, so a sparse first spring is not necessarily a failed bed. Texas A&M horticulturist Michael Arnold also recommends planting earlier in fall in the northern part of the state and letting flowers set seed before cutting them back."),
     p("A successful native landscape often looks best when bluebonnets are one chapter rather than the whole book. Follow them with warm-season perennials and grasses so the bed has something to say after April."),
 
     h("Build for your part of Texas, not just the word 'Texas'"),
     p("A Houston yard, a Lubbock yard and a Fredericksburg yard may all be in Texas, but they do not share the same climate, soils or rainfall. The Gulf Coast has humidity and heavier rainfall. North Texas often deals with alkaline clay and temperature swings. The Hill Country brings limestone and thin soils. West Texas rewards plants that can handle aridity and intense sun."),
     p("That is why local native plant lists are more useful than a single statewide shopping list. The Native Plant Society of Texas organizes recommendations by local chapters and ecoregions, and local extension offices and public gardens can help narrow the choices further."),
+
+    h("Five starting combinations from the regional plant guides"),
+    p("Use these combinations as a shortlist, not a shopping prescription. Texas Parks and Wildlife Department publishes separate Wildscapes lists for ten ecoregions, and the Native Plant Society of Texas database lets you filter by region, light, water, soil and mature dimensions. A plant on a regional list may still be wrong for the drainage or exposure of a particular bed."),
+    list(
+      "Blackland Prairies: start with little bluestem for structure and purple coneflower for color; check the drainage of the actual clay bed before adding autumn sage.",
+      "Edwards Plateau: compare yaupon as a woody anchor with autumn sage and little bluestem in open positions; the same limestone region has both dry slopes and wetter river corridors.",
+      "South Texas Brush Country: shortlist cenizo and desert willow for a dry part of the yard; reserve the more sheltered planting position for Turk's cap or inland sea oats if the site's light and moisture suit them.",
+      "Gulf Coast Prairies and Marshes: compare yaupon, inland sea oats and Turk's cap, then narrow choices according to drainage and salt exposure. A residential bed inland is not the same environment as a dune or tidal marsh.",
+      "Trans-Pecos: compare flame acanthus with sideoats grama as a possible shrub-and-grass pairing, rather than assuming a humid-coast plant list works in desert conditions.",
+    ),
+    p("For each plant you buy, write down the botanical name from the nursery label. Similar common names can refer to different species, and knowing which one you have makes it possible to check the local database rather than guessing from a flower photograph."),
 
     h("A simple native planting formula that works"),
     p("You do not have to rip out an entire yard. Start with one bed and give it structure."),
@@ -136,6 +163,7 @@ export const texasNativePlantsYardArticle: Article = {
       "Leave enough room for mature size so the bed does not become overcrowded in two years.",
     ),
     p("Repeating a smaller palette usually looks more designed than collecting twenty unrelated species. A yard can be wildlife-friendly and still look intentional from the street."),
+    p("If your home borders unmanaged grassland or brush, plan the bed with wildfire risk in mind. TPWD's Firewise guidance specifically advises against placing yaupon, possumhaw or ornamental grasses directly around a home's foundation in this setting, even though they can provide wildlife habitat farther away. Keep that distinction in your design: native plant selection and safe placement are separate decisions."),
 
     h("What to do before buying a plant"),
     list(

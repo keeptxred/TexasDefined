@@ -41,6 +41,7 @@ async function snapshot(page) {
       sourceLinks: [...(sources?.querySelectorAll("a[href]") || [])].map((el) => el.href),
       credit: [...(article?.querySelectorAll("p") || [])].map((el) => el.innerText).find((s) => s.includes("Image credit:")) || "",
       hero: hero ? { alt: hero.alt, width: hero.naturalWidth, height: hero.naturalHeight, src: hero.currentSrc } : null,
+      heroUnavailable: article?.querySelector("[data-newmans-hero-unavailable=\"true\"]")?.textContent?.trim() || "",
       faq: one("FAQPage"), imageSchema: one("ImageObject"), articleSchema: one("Article"),
       scrollWidth: document.documentElement.scrollWidth, width: window.innerWidth,
     };
@@ -92,7 +93,7 @@ try {
         photo.credit.includes("CC BY 2.0") && photo.credit.includes("flickr.com/photos/57412095")),
         label + ": photo identity or per-image reuse attribution missing");
       const data = await snapshot(page);
-      entry.metadata = { h1: data.heading, canonical: data.canonical, hero: data.hero, sourceCount: data.sourceLinks.length, overflow: data.scrollWidth - data.width };
+      entry.metadata = { h1: data.heading, canonical: data.canonical, hero: data.hero, heroUnavailable: data.heroUnavailable || null, sourceCount: data.sourceLinks.length, overflow: data.scrollWidth - data.width };
       assert.equal(data.heading.length, 1, label + ": require exactly one H1");
       assert.match(data.heading[0], /Newman's Castle in Bellville/i);
       assert.equal(data.mainCount, 1, label + ": require one main landmark");
@@ -104,7 +105,7 @@ try {
       assert.ok(data.body.includes("alligator") && data.body.includes("unconfirmed"), label + ": unqualified alligator folklore");
       assert.ok(data.body.includes("1041 Old Highway 36") && data.body.includes("check in at the castle"), label + ": current tour guidance absent");
       assert.ok(data.body.includes("Chad Welty") && data.body.includes("Amanda"), label + ": family heritage missing");
-      assert.ok(data.hero?.width > 0 && data.hero?.height > 0 && data.hero.alt.includes("Castle"), label + ": hero photograph not loaded");
+      assert.ok(!data.heroUnavailable && data.hero?.width > 0 && data.hero?.height > 0 && data.hero.alt.includes("Castle"), label + ": hero photograph not loaded" + (data.heroUnavailable ? " — documented source failure; no photo acceptance" : ""));
       assert.ok(data.credit.includes("A Yee") && data.credit.includes("CC BY 2.0"), label + ": visible photo attribution missing");
       assert.ok(data.sourceLinks.length >= 16, label + ": source citations not visible");
       assert.ok(data.sourceLinks.every((link) => link.startsWith("https://")), label + ": invalid source URL");
