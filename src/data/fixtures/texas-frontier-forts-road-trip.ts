@@ -35,6 +35,10 @@ export const texasFrontierFortsRoadTripArticle: Article = {
     { href: "/destination/fort-griffin", label: "Fort Griffin", description: "See the ruins, ranch-country setting and state longhorn herd near Albany." },
     { href: "/destination/fort-mckavett", label: "Fort McKavett", description: "Walk one of Texas's most extensive surviving frontier-post landscapes." },
     { href: "/destination/fort-lancaster", label: "Fort Lancaster", description: "Read the San Antonio-El Paso road from a remote West Texas military post." },
+    // Preserve the full SSR related-reading rail before lazy module hydration.
+    { href: "/article/buffalo-soldiers-texas-frontier-guide", label: "Buffalo Soldiers in Texas", description: "Follow the Black Regulars through Fort Davis, Fort Concho, Fort McKavett and Fort Lancaster while holding military service, citizenship and Native dispossession in the same history." },
+    { href: "/article/texas-red-river-war-guide", label: "The Red River War in Texas", description: "Follow the 1874–1875 campaign from Adobe Walls through Palo Duro Canyon and into the rapid ranching transformation of the Panhandle." },
+    { href: "/article/texas-military-museums-historic-sites-guide", label: "Texas military museums & historic sites", description: "Turn the statewide military chronology into visits to ships, aviation museums, battlefields, frontier forts and Camp Mabry." },
   ],
   relatedCollections: [],
   relatedDestinations: ["fort-martin-scott", "fort-griffin", "fort-mckavett", "fort-lancaster", "official-texas-longhorn-herd", "fort-davis-national-historic-site"],
