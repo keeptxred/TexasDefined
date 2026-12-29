@@ -50,7 +50,9 @@ test('nested fishing routes skip heavyweight parent overview loaders and pass th
   assert.ok(directory.includes('if (loaderData && "nested" in loaderData) return { meta: [] }'));
   assert.ok(overview.includes('if (loaderData.kind === "nested") return { meta: [] }'));
   assert.ok(overview.includes('const overviewPath = canonicalFishingPath("lake", params.slug)'));
-  assert.ok(hub.includes('component: lazyRouteComponent(() => import("@/components/fishing/FishingHub"), "FishingHubRoutePage")'));
+  assert.ok(hub.includes('import { FishingHubRouteComponent } from "@/lib/fishing-hub-route-module"'));
+  assert.ok(hub.includes('component: FishingHubRouteComponent'));
+  for (const marker of ["const loadFishingHubModule = () => fishingHubPromise ??= import(\"@/components/fishing/FishingHub\")","export const FishingHubRouteComponent = Object.assign(FishingHubPreloadedPage, { preload: preloadFishingHubRoute })"]) assert.ok(readFileSync("src/lib/fishing-hub-route-module.tsx","utf8").includes(marker));
   assert.ok(hubReader.includes('<FishingHub lakes={lakes} species={species} lakeSpecies={lakeSpecies} resourceAvailability={resourceAvailability} />'));
   assert.ok(directory.includes('<FishingLakesDirectory rows={rows} latestReview={latestReview} />'));
   assert.ok(overview.includes('<ShowcaseLakeGuide reports={data.reports} guides={data.guides} businesses={data.businesses} placements={data.placements} pageData={data.pageData} />'));

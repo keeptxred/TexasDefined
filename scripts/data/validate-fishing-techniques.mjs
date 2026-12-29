@@ -292,7 +292,9 @@ if (files.server.includes(". sponsorship")) throw new Error("Fishing authority v
 
 for (const forbidden of ["guaranteed catch","today's best technique","affiliate pick","sponsored ranking","buy this lure"]) if (`${files.directoryRoute}\n${files.profileRoute}\n${files.directoryComponent}\n${files.profileComponent}`.toLowerCase().includes(forbidden)) throw new Error(`Fishing Batch 13 validation failed: unsupported technique claim leaked (${forbidden}).`);
 
-requireText(files.hubRoute, 'component: lazyRouteComponent(() => import("@/components/fishing/FishingHub"), "FishingHubRoutePage")', "statewide hub UI split missing");
+requireText(files.hubRoute, 'import { FishingHubRouteComponent } from "@/lib/fishing-hub-route-module"', "statewide fishing hub actual module split and preload contract missing");
+requireText(files.hubRoute, 'component: FishingHubRouteComponent', "statewide fishing hub actual module split and preload contract missing");
+for (const marker of ["const loadFishingHubModule = () => fishingHubPromise ??= import(\"@/components/fishing/FishingHub\")","export const FishingHubRouteComponent = Object.assign(FishingHubPreloadedPage, { preload: preloadFishingHubRoute })"]) requireText(read("src/lib/fishing-hub-route-module.tsx"), marker, "Statewide fishing hub actual module cache and dynamic import missing");
 for (const token of ['beforeLoad: ({ location })','getFishingTechniquePathNormalizationRedirect(location.pathname, location.searchStr)','throw redirect(redirectOptions)']) requireText(files.hubRoute, token, `duplicate fishing technique route hook missing ${token}`);
 for (const token of ['DUPLICATED_FISHING_TECHNIQUE_PREFIX = "/fishing/fishing/techniques/"','fishingTechniqueCanonicalPath(slug)','searchStr || ""','statusCode: 301 as const']) requireText(files.redirects, token, `duplicate fishing technique normalization policy missing ${token}`);
 if (`${files.routing}\n${files.sitemap}\n${files.publicRoutes}`.includes("/fishing/fishing/")) throw new Error("Fishing Batch 13 validation failed: malformed duplicated fishing prefix entered canonical discovery.");
