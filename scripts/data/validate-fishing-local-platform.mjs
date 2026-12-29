@@ -46,6 +46,26 @@ if (!failures.length) {
   const publicRoutes = read("src/lib/public-routes.ts");
   const hub = read("src/routes/fishing.tsx");
   const pkg = JSON.parse(read("package.json"));
+  // Execute the exact hub resource selector under both availability states;
+  // a transient availability result must not orphan a public canonical route.
+  try {
+    const hubUi=read("src/components/fishing/FishingHub.tsx");
+    const start=hubUi.indexOf("function fishingAccessHubResources(");
+    const end=hubUi.indexOf("function Resource(",start);
+    if(start<0||end<=start)throw new Error("hub access resource selector missing");
+    const getResources=new Function(hubUi.slice(start,end).replace("hasVerifiedAccess: boolean","hasVerifiedAccess")+"\nreturn fishingAccessHubResources;")();
+    const assert=(await import("node:assert/strict")).default;
+    const available=getResources(true),unavailable=getResources(false);
+    assert.deepEqual(available.map(x=>x.href),["/fishing/access"]);
+    assert.deepEqual(unavailable.map(x=>x.href),["/fishing/access","/fishing/lakes/lake-conroe/access"]);
+    assert.equal(available[0].copy,"Explore documented ramps and marinas with official source links.");
+    assert.match(unavailable[0].copy,/when available/);
+    assert.match(unavailable[0].copy,/Confirm conditions with the site operator/);
+    assert.equal(unavailable[1].copy,"Explore the source-backed access guide for Lake Conroe.");
+    assert.ok(hubUi.includes('fishingAccessHubResources(resourceAvailability.access).map((resource) => <Resource key={resource.href} {...resource} />)'));
+    assert.ok(hubUi.includes('<a href={href}'));
+    assert.ok(accessRoute.includes('items.length && hasMultiLakeCoverage ? undefined : "noindex, follow"'));
+  }catch(error){failures.push("Fishing hub canonical access navigation regression: "+String(error));}
 
   if (!routing.includes('FISHING_ACCESS_DIRECTORY_PATH = "/fishing/access"') || !routing.includes('FISHING_SERVICES_DIRECTORY_PATH = "/fishing/services"') || !routing.includes("fishingAccessCanonicalPath") || !routing.includes("fishingServiceCanonicalPath")) failures.push("Canonical access/services routing contract incomplete.");
   for (const source of [accessServer, accessProfile, servicesServer, serviceProfile]) if (!source.includes("isFishingRecordVerified")) failures.push("A fishing-local public server loader is missing the verified/source-backed publication gate.");
