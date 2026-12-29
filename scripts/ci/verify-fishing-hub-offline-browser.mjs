@@ -103,6 +103,11 @@ try{
      row.denials.push({where:"client",origin:u.origin,path:u.pathname,method:req.method()});return route.abort();
    });
    const page=await context.newPage();
+   await page.addInitScript(()=>{
+     const records=[];window.__tdFishingOfflineDomTrace=records;
+     const snapshot=()=>{const main=document.querySelector("main");const row={ms:Math.round(performance.now()),root:document.documentElement?.dataset.tdRootHydrated??null,h1:main?.querySelector("h1")?.textContent??null,pending:main?.querySelector("[role=status]")?.textContent??null};const old=records.at(-1);if(!old||old.root!==row.root||old.h1!==row.h1||old.pending!==row.pending){if(records.length<100)records.push(row);}};
+     const obs=new MutationObserver(snapshot);obs.observe(document,{subtree:true,childList:true,attributes:true,attributeFilter:["data-td-root-hydrated"]});window.addEventListener("texasdefined:root-hydrated",snapshot);window.addEventListener("load",snapshot);window.setTimeout(()=>{snapshot();obs.disconnect()},30000);
+   });
    page.on("pageerror",e=>row.errors.push({message:e.message,stack:e.stack?.slice(0,6000)}));
    page.on("console",m=>{if(m.type()==="error"&&row.console.length<30)row.console.push(m.text().slice(0,2000))});
    row.assets=[];page.on("response",r=>{const u=new URL(r.url());if(u.origin===origin&&(/\\.js$/.test(u.pathname)||u.pathname.startsWith("/_serverFn/")))row.assets.push({path:u.pathname,status:r.status(),type:r.request().resourceType()})});
@@ -114,7 +119,7 @@ try{
    await page.waitForLoadState("load",{timeout:30000});
    const html=await res.text();
    const paths=["/fishing/access","/fishing/lakes","/fishing/plan","/fishing/regulations","/corrections-policy"];
-   const witness=()=>page.evaluate(({html,paths})=>{const counts=doc=>Object.fromEntries(paths.map(p=>[p,[...doc.querySelectorAll("a[href]")].filter(a=>new URL(a.getAttribute("href"),location.origin).pathname===p&& !new URL(a.getAttribute("href"),location.origin).search&&!new URL(a.getAttribute("href"),location.origin).hash).length]));return {root:document.documentElement.dataset.tdRootHydrated,original:counts(new DOMParser().parseFromString(html,"text/html")),mounted:counts(document),pending:document.querySelector("main [role=status]")?.textContent??null,h1:document.querySelector("main h1")?.textContent??null,routerTrace:window.__tdFishingOfflineRouterTrace??[],scripts:[...document.scripts].map(s=>s.src?new URL(s.src).pathname:null).filter(Boolean),readyState:document.readyState};},{html,paths});
+   const witness=()=>page.evaluate(({html,paths})=>{const counts=doc=>Object.fromEntries(paths.map(p=>[p,[...doc.querySelectorAll("a[href]")].filter(a=>new URL(a.getAttribute("href"),location.origin).pathname===p&& !new URL(a.getAttribute("href"),location.origin).search&&!new URL(a.getAttribute("href"),location.origin).hash).length]));return {root:document.documentElement.dataset.tdRootHydrated,original:counts(new DOMParser().parseFromString(html,"text/html")),mounted:counts(document),pending:document.querySelector("main [role=status]")?.textContent??null,h1:document.querySelector("main h1")?.textContent??null,routerTrace:window.__tdFishingOfflineRouterTrace??[],moduleTrace:window.__tdFishingOfflineModuleTrace??[],domTrace:window.__tdFishingOfflineDomTrace??[],resources:performance.getEntriesByType("resource").filter(e=>{const u=new URL(e.name);return u.origin===location.origin&&(u.pathname.endsWith(".js")||u.pathname.startsWith("/_serverFn/"))}).map(e=>({path:new URL(e.name).pathname,start:Math.round(e.startTime),end:Math.round(e.responseEnd),encoded:e.encodedBodySize})),scripts:[...document.scripts].map(s=>s.src?new URL(s.src).pathname:null).filter(Boolean),readyState:document.readyState};},{html,paths});
    row.initial=await witness();
    await page.waitForFunction(paths=>paths.every(p=>[...document.querySelectorAll("a[href]")].some(a=>new URL(a.getAttribute("href"),location.origin).pathname===p&&!new URL(a.getAttribute("href"),location.origin).search&&!new URL(a.getAttribute("href"),location.origin).hash)),paths,{timeout:4000}).catch(()=>{});
    row.afterFourSeconds=await witness();

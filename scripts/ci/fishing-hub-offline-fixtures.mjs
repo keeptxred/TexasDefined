@@ -31,6 +31,9 @@ export function outboundFixture(raw,method){
    if(q.length===0||(q.length===1&&q[0][0]==="width"&&/^[1-9]\d{0,3}$/.test(q[0][1])&&Number(q[0][1])<=1600))return {kind:"known-image-unavailable",status:599,type:"text/plain",body:"denied"};
    return null;
  }
+ // This exact optional merchandise read was denied in both initial isolated cases.
+ // Preserve the original unavailable response byte-for-byte; this is not a claim of an empty shop.
+ if(u.origin==="https://keeptxred.com"&&u.pathname==="/api/public/store-products"&&exact(u,{site:"texasdefined",collection:"fishing-shirts",limit:"24"}))return {kind:"known-merch-unavailable",status:599,type:"text/plain",body:"denied"};
  if(u.origin!==base)return null;
  const p=Object.fromEntries(u.searchParams);
  const graph={select:graphSelect,visibility:"eq.public",status:"in.(published,verified)",order:"featured.desc,popularity_score.desc,name.asc",offset:"0",limit:"500"};

@@ -41,3 +41,5 @@ test("exact previously unavailable Commons image requests keep 599 and unknowns 
  for(const suffix of ["?width=1601","?width=0","?width=1200&width=1200","?x=1","?width=1200#other","?width=1e3"]){assert.equal(outboundFixture(u+suffix,"GET"),null);} assert.equal(outboundFixture(u,"POST"),null);assert.equal(outboundFixture(u.replace("commons.wikimedia.org","unknown.invalid"),"GET"),null);}
  assert.equal(outboundFixture("https://commons.wikimedia.org/wiki/Special:Redirect/file/unlisted.jpg?width=1200","GET"),null);
 });
+
+test("exact optional fishing merch unavailable classification preserves deny bytes and rejects other reads",()=>{const u="https://keeptxred.com/api/public/store-products?site=texasdefined&collection=fishing-shirts&limit=24";assert.deepEqual(outboundFixture(u,"GET"),{kind:"known-merch-unavailable",status:599,type:"text/plain",body:"denied"});for(const x of [u+"&limit=24",u.replace("24","25"),u.replace("fishing-shirts","shirts"),u.replace("keeptxred.com","other.invalid")])assert.equal(outboundFixture(x,"GET"),null);assert.equal(outboundFixture(u,"POST"),null);});
