@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { spawnSync } from "node:child_process";
-import { fishingPostsignScope, FISHING_SCOPE } from "./fishing-postsign-scope.mjs";
+import { fishingPostsignScope, FISHING_SCOPE, carryFishingPostsignScope, resolveFishingPostsignScope } from "./fishing-postsign-scope.mjs";
 import { resolveFishingWorkerReceipt, requireFishingDocument, parseFishingReceipt, observeFishingDocuments, verifyFishingDocuments } from "./fishing-worker-witness.mjs";
 import { compareIncludesSource, protectedProductionState, shouldScanProtectedAncestor } from "./fishing-access-deployment-source.mjs";
 
@@ -340,4 +340,47 @@ test("hub accepts only observed hydrated content and never forgets transient pos
  assert.ok(source.includes('await page.addInitScript(installHubHydrationWitness'));
  assert.ok(source.includes('assert.equal(links.rootHydrated,"1"'));
  assert.ok(source.includes('assert.equal(attempt.hydrationTrace.lossCount,0'));
+});
+
+test("unfinished fishing Chrome obligations survive unrelated signed descendants without weakening receipt",async()=>{
+ const head="2".repeat(40),baseline="1".repeat(40),id=123,attempt=1,repo="keeptxred/TexasDefined";
+ const plan={baseline,head,changedFiles:["src/data/hunting/deer-season-dates.json"]};
+ const run={id,run_attempt:attempt,head_sha:baseline,head_branch:"main",head_repository:{full_name:repo},name:"Deploy TexasDefined production",event:"workflow_dispatch",status:"completed",conclusion:"failure"};
+ const step=name=>({name,status:"completed",conclusion:"success"});
+ const meta={head_sha:baseline,run_id:id,run_attempt:attempt,status:"completed"};
+ const deploy={...meta,name:"deploy",conclusion:"success",steps:[step("Record verified Worker recovery target"),step("Publish final production status")]};
+ const access={...meta,name:"Verify changed fishing access after signed production / browser",conclusion:"success",steps:[step("Inspect ordinary access page in desktop/mobile real Chrome")]};
+ const lake={...meta,name:"Verify changed fishing lakes after signed production / Live desktop and mobile fishing lakes directory acceptance",conclusion:"success",steps:[step("Check real visitor filters, sorting, comparison, safety notices and SEO metadata")]};
+ const pack=(...jobs)=>({total_count:jobs.length,jobs});
+ const local={lakes:false,access:false};
+ assert.deepEqual(fishingPostsignScope(plan,head),local);
+ assert.deepEqual(carryFishingPostsignScope(local,baseline,run,pack(deploy,{...access,conclusion:"failure"},{...lake,conclusion:"failure"})),{lakes:true,access:true});
+ assert.deepEqual(carryFishingPostsignScope(local,baseline,run,pack(deploy,access,lake)),local);
+ assert.deepEqual(carryFishingPostsignScope(local,baseline,run,pack(deploy,access,{...lake,status:"queued",conclusion:null})),{lakes:true,access:false});
+ assert.deepEqual(carryFishingPostsignScope(local,baseline,run,pack(deploy,{...access,conclusion:"skipped"},{...lake,conclusion:"skipped"})),local);
+ const parentAccess={...access,name:"Verify changed fishing access after signed production",conclusion:"skipped",steps:[]};
+ const parentLake={...lake,name:"Verify changed fishing lakes after signed production",conclusion:"skipped",steps:[]};
+ assert.deepEqual(carryFishingPostsignScope(local,baseline,{...run,conclusion:"success"},pack(deploy,parentAccess,parentLake)),local);
+ assert.deepEqual(carryFishingPostsignScope(local,baseline,{...run,conclusion:"success"},pack(deploy,parentAccess,lake)),local);
+ assert.deepEqual(carryFishingPostsignScope(local,baseline,run,pack(deploy,{...parentAccess,conclusion:"success"},lake)),{lakes:false,access:true});
+ assert.deepEqual(carryFishingPostsignScope(local,baseline,{...run,conclusion:"cancelled"},pack(deploy,parentAccess,parentLake)),{lakes:true,access:true});
+ assert.throws(()=>carryFishingPostsignScope(local,baseline,run,pack(deploy,parentAccess,access,lake)));
+ assert.deepEqual(carryFishingPostsignScope(local,baseline,run,pack(deploy,{...access,steps:[]},lake)),{lakes:false,access:true});
+ assert.deepEqual(carryFishingPostsignScope(local,baseline,{...run,status:"completed",conclusion:"cancelled"},pack(deploy,{...access,conclusion:"skipped"},lake)),{lakes:false,access:true});
+ assert.deepEqual(carryFishingPostsignScope(local,baseline,{...run,status:"in_progress",conclusion:null},pack(deploy)),{lakes:true,access:true});
+ assert.throws(()=>carryFishingPostsignScope(local,baseline,run,pack(deploy,{...access,head_sha:head},lake)));
+ assert.throws(()=>carryFishingPostsignScope(local,baseline,run,pack({...deploy,conclusion:"failure"},access,lake)));
+ assert.throws(()=>carryFishingPostsignScope(local,baseline,run,{total_count:4,jobs:[deploy,access,lake]}));
+ let requested=[];
+ const request=async path=>{requested.push(path);
+  if(path==="/commits/"+baseline+"/status")return {sha:baseline,statuses:[{context:"texasdefined-production",state:"success",target_url:"https://github.com/"+repo+"/actions/runs/"+id}]};
+  if(path==="/actions/runs/"+id)return run;
+  if(path==="/actions/runs/"+id+"/attempts/"+attempt+"/jobs?per_page=100")return pack(deploy,{...access,conclusion:"failure"},lake);
+  throw Error("unexpected API path");
+ };
+ assert.deepEqual(await resolveFishingPostsignScope(plan,head,request),{lakes:false,access:true});assert.equal(requested.length,3);
+ requested=[];assert.deepEqual(await resolveFishingPostsignScope({...plan,changedFiles:["scripts/ci/fishing-postsign-scope.mjs"]},head,request),{lakes:true,access:true});assert.equal(requested.length,0);
+ assert.deepEqual(await resolveFishingPostsignScope(plan,head,async()=>{throw Error("transport failure")}),{lakes:true,access:true});
+ assert.deepEqual(await resolveFishingPostsignScope({...plan,baseline:head},head,request),{lakes:true,access:true});
+ assert.deepEqual(await resolveFishingPostsignScope(plan,head,async()=>({sha:baseline,statuses:[{context:"texasdefined-production",state:"pending"}]})),{lakes:true,access:true});
 });
