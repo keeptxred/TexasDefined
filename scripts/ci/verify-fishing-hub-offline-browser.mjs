@@ -70,6 +70,15 @@ try{
  assert.deepEqual(hit,["https://fishing-hub-fixture.invalid/control","https://fishing-hub-denied.invalid/forbidden"]);
  report.preflight=true;
 }finally{await probe?.dispose()}
+// Record bounded snippets from the actual compiled local route/module assets.
+const compiled=[];
+for(const n of readdirSync(path.join(assetDir,"assets")).filter(n=>/^(?:main-|fishing-|FishingHub-).*\.js$/.test(n))){
+ const code=readFileSync(path.join(assetDir,"assets",n),"utf8");
+ const needles=["actual-route-module-cache-set","route-component-render","pending-render","hub-route-render","Loading Texas fishing guide","FishingHubRoutePage","FishingHub-"];
+ const snippets=needles.flatMap(x=>{const i=code.indexOf(x);return i<0?[]:[{needle:x,offset:i,snippet:code.slice(Math.max(0,i-200),i+500)}]});
+ if(snippets.length)compiled.push({file:n,bytes:Buffer.byteLength(code),snippets});
+}
+report.compiled=compiled;
 let browser;
 try{
  browser=await chromium.launch({headless:true,executablePath:process.env.CHROME_BIN,args:["--no-sandbox","--disable-dev-shm-usage","--disable-background-networking","--disable-quic"]});
@@ -120,7 +129,7 @@ try{
    await page.waitForLoadState("load",{timeout:30000});
    const html=await res.text();
    const paths=["/fishing/access","/fishing/lakes","/fishing/plan","/fishing/regulations","/corrections-policy"];
-   const witness=()=>page.evaluate(({html,paths})=>{const counts=doc=>Object.fromEntries(paths.map(p=>[p,[...doc.querySelectorAll("a[href]")].filter(a=>new URL(a.getAttribute("href"),location.origin).pathname===p&& !new URL(a.getAttribute("href"),location.origin).search&&!new URL(a.getAttribute("href"),location.origin).hash).length]));return {root:document.documentElement.dataset.tdRootHydrated,original:counts(new DOMParser().parseFromString(html,"text/html")),mounted:counts(document),pending:document.querySelector("main [role=status]")?.textContent??null,h1:document.querySelector("main h1")?.textContent??null,routerTrace:window.__tdFishingOfflineRouterTrace??[],moduleTrace:window.__tdFishingOfflineModuleTrace??[],domTrace:window.__tdFishingOfflineDomTrace??[],resources:performance.getEntriesByType("resource").filter(e=>{const u=new URL(e.name);return u.origin===location.origin&&(u.pathname.endsWith(".js")||u.pathname.startsWith("/_serverFn/"))}).map(e=>({path:new URL(e.name).pathname,start:Math.round(e.startTime),end:Math.round(e.responseEnd),encoded:e.encodedBodySize})),scripts:[...document.scripts].map(s=>s.src?new URL(s.src).pathname:null).filter(Boolean),readyState:document.readyState};},{html,paths});
+   const witness=()=>page.evaluate(({html,paths})=>{const counts=doc=>Object.fromEntries(paths.map(p=>[p,[...doc.querySelectorAll("a[href]")].filter(a=>new URL(a.getAttribute("href"),location.origin).pathname===p&& !new URL(a.getAttribute("href"),location.origin).search&&!new URL(a.getAttribute("href"),location.origin).hash).length]));return {root:document.documentElement.dataset.tdRootHydrated,original:counts(new DOMParser().parseFromString(html,"text/html")),mounted:counts(document),pending:document.querySelector("main [role=status]")?.textContent??null,h1:document.querySelector("main h1")?.textContent??null,storeObserved:window.__tdFishingOfflineStoreObserved??false,routerTrace:window.__tdFishingOfflineRouterTrace??[],moduleTrace:window.__tdFishingOfflineModuleTrace??[],domTrace:window.__tdFishingOfflineDomTrace??[],resources:performance.getEntriesByType("resource").filter(e=>{const u=new URL(e.name);return u.origin===location.origin&&(u.pathname.endsWith(".js")||u.pathname.startsWith("/_serverFn/"))}).map(e=>({path:new URL(e.name).pathname,start:Math.round(e.startTime),end:Math.round(e.responseEnd),encoded:e.encodedBodySize})),scripts:[...document.scripts].map(s=>s.src?new URL(s.src).pathname:null).filter(Boolean),readyState:document.readyState};},{html,paths});
    row.initial=await witness();
    await page.waitForFunction(paths=>paths.every(p=>[...document.querySelectorAll("a[href]")].some(a=>new URL(a.getAttribute("href"),location.origin).pathname===p&&!new URL(a.getAttribute("href"),location.origin).search&&!new URL(a.getAttribute("href"),location.origin).hash)),paths,{timeout:4000}).catch(()=>{});
    row.afterFourSeconds=await witness();

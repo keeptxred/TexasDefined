@@ -48,6 +48,10 @@ export const getRouter = () => {
       }
     }
     snap("router-created");
+    const rawRouter=router as any;
+    const store=rawRouter.__store??rawRouter.store;
+    if(typeof store?.subscribe==="function"){const unsubscribe=store.subscribe(()=>snap("store-update"));window.setTimeout(()=>{if(typeof unsubscribe==="function")unsubscribe();else unsubscribe?.unsubscribe?.()},30000);}
+    w.__tdFishingOfflineStoreObserved=typeof store?.subscribe==="function";
     for(const e of ["onBeforeNavigate","onBeforeLoad","onLoad","onBeforeRouteMount","onResolved","onRendered"])(router as any).subscribe(e,()=>snap(e));
     const interval=window.setInterval(()=>snap("sample"),100);
     window.setTimeout(()=>{snap("final");window.clearInterval(interval)},30000);

@@ -261,7 +261,7 @@ test("fishing hub uses the router-owned preload before hydration and keeps desce
  // require the router await to remain pending until that actual import.
  const {stripTypeScriptTypes}=await import("node:module");
  const moduleStart=route.indexOf("type FishingHubModule ="),moduleEnd=route.indexOf("export const Route",moduleStart);
- const moduleCode=stripTypeScriptTypes(route.slice(moduleStart,moduleEnd),{mode:"strip"}).replace("export async function","async function").replace('import("@/components/fishing/FishingHub")',"loadModule()");
+ const moduleCode=stripTypeScriptTypes(route.slice(moduleStart,moduleEnd),{mode:"strip"}).replace("export async function","async function").replace("import.meta.url",'"fixture-route-module"').replace('import("@/components/fishing/FishingHub")',"loadModule()");
  const build=new Function("loadModule","createElement","lazyRouteComponent",moduleCode+"\nreturn {preloadFishingHubRoute,FishingHubRouteComponent};");
  let loadCalls=0,resolveModule,fallbackCalls=0;
  const delayed=new Promise(resolve=>{resolveModule=resolve});
@@ -283,7 +283,7 @@ test("fishing hub uses the router-owned preload before hydration and keeps desce
  assert.ok(start>=0&&end>start);
  const code=leaf.slice(start,end).replace("route: any","route")
    .replace(" as PreloadableRouteComponent | undefined","").replace(" as ((context: any) => unknown) | undefined","").replace("(context: any)","(context)")
-   .replaceAll("<Outlet />","createElement(Outlet)");
+   .replaceAll("<Outlet />","createElement(Outlet)").replaceAll("(window as any)","window");
  let childMatches=[],preloads=0,release;
  const pending=new Promise(resolve=>{release=resolve;});
  const actualHubPreload=()=>{preloads++;return pending;};

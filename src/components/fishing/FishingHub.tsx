@@ -22,6 +22,7 @@ function traceFishingHubOffline(event:string) {
 }
 traceFishingHubOffline("hub-module-evaluated");
 export function FishingHubRoutePage() {
+  if(typeof traceFishingHubOffline==="function")traceFishingHubOffline("hub-route-render");
   const data = hubRoute.useLoaderData();
   if ("nested" in data) return <Outlet />;
   const { lakes, species, lakeSpecies, resourceAvailability } = data;

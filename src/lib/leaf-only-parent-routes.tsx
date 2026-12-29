@@ -45,6 +45,10 @@ function makeLeafOnlyParent(route: any) {
 
   function LeafOnlyParentRoute() {
     const childMatches = useChildMatches();
+    if (typeof window !== "undefined" && window.location.hostname === "127.0.0.1" && route === fishingRoute) {
+      const trace=(window as any).__tdFishingOfflineModuleTrace??=[];(window as any).__tdFishingOfflineModuleTrace=trace;
+      if(trace.length<150)trace.push({event:"leaf-wrapper-render",ms:Math.round(performance.now()),children:childMatches.length,originalName:OriginalComponent?.name});
+    }
     if (childMatches.length > 0) return <Outlet />;
     return OriginalComponent ? createElement(OriginalComponent) : <Outlet />;
   }
