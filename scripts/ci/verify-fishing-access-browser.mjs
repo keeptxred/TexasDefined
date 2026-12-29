@@ -60,6 +60,47 @@ function hubLinkWitness({html,expected,canonical,mountedBase}) {
     scripts:[...document.querySelectorAll("script[src],link[rel=modulepreload][href]")].map(x=>x.getAttribute("src")||x.getAttribute("href")).filter(Boolean).slice(0,100),
     rootHydrated:document.documentElement.dataset.tdRootHydrated??null};
 }
+// Observe the existing root hydration marker rather than accepting only streamed SSR.
+// Mutation callbacks and the root event are observations, not a claim about every
+// unobservable intermediate React operation. Retain counters beyond the sample cap.
+function installHubHydrationWitness({expected,canonical}) {
+  const report={rootSeen:false,afterRootSamples:0,lossCount:0,samples:[]};
+  let previous="";
+  function sample(){
+    const root=document.documentElement?.dataset.tdRootHydrated==="1";
+    const main=document.getElementById("main");
+    const counts=Object.fromEntries(expected.map(path=>[path,0]));
+    let primary=0;
+    for(const anchor of document.querySelectorAll("a[href]")){
+      let target;
+      try{target=new URL(anchor.getAttribute("href"),document.baseURI).href;}catch{continue;}
+      for(const path of expected){
+        if(target!==new URL(path,canonical).href)continue;
+        counts[path]++;
+        if(path==="/fishing/access"&&anchor.getAttribute("data-fishing-access-hub-entry")==="primary")primary++;
+      }
+    }
+    const h1=main?.querySelector("h1")?.textContent?.trim()??null;
+    const pending=main?.querySelector('[role="status"]')?.textContent?.trim()??null;
+    const row={root,h1,pending,counts,primary};
+    const key=JSON.stringify(row);
+    if(key===previous)return;
+    previous=key;
+    if(root){
+      report.rootSeen=true;report.afterRootSamples++;
+      if(h1!=="Fishing in Texas"||pending==="Loading Texas fishing guide…"||expected.some(path=>counts[path]===0)||primary===0)report.lossCount++;
+    }
+    if(report.samples.length<100)report.samples.push({ms:Math.round(performance.now()),...row});
+  }
+  const observer=new MutationObserver(sample);
+  observer.observe(document,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:["data-td-root-hydrated","href","data-fishing-access-hub-entry","role"]});
+  window.addEventListener("texasdefined:root-hydrated",sample);
+  window.__tdFishingHubHydrationWitness={
+    report,
+    finish(){sample();observer.disconnect();window.removeEventListener("texasdefined:root-hydrated",sample);return report;}
+  };
+  sample();
+}
 const origin = (process.env.PRODUCTION_ORIGIN || "https://texasdefined.com").replace(/\/$/, "");
 const canonical = "https://texasdefined.com/fishing/access";
 const output = "artifacts/fishing-access-browser";
@@ -271,11 +312,13 @@ try {
   await plainContext.close();
 }
 const hubReaders=[],hubAttempts=[];
+const hubExpected=["/fishing/access","/fishing/lakes","/fishing/plan","/fishing/regulations","/corrections-policy"];
 for(const {name,viewport,mobile} of cases){
   const context=await browser.newContext({viewport,isMobile:mobile,hasTouch:mobile});
   await context.route(/googletagmanager|google-analytics|facebook\.com\/tr|\/api\/track/i,route=>route.abort());
   const page=await context.newPage(), docs=observeFishingDocuments(page,origin,receipt),errors=[];
   documentObservations.push({name:"hub-"+name,documents:docs});
+  await page.addInitScript(installHubHydrationWitness,{expected:hubExpected,canonical:origin+"/fishing"});
   page.on("pageerror",e=>errors.push(String(e)));
   try{
     const response=await page.goto(origin+"/fishing",{waitUntil:"commit",timeout:45000});
@@ -286,12 +329,14 @@ for(const {name,viewport,mobile} of cases){
     await assertSettledResponsiveLayout(page,viewport.width,"hub "+name);
     await assertIndexableDocument(page,response,"https://texasdefined.com/fishing");
     const measured=await measureFishingDocument(page,response);
-    const expected=["/fishing/access","/fishing/lakes","/fishing/plan","/fishing/regulations","/corrections-policy"];
+    const expected=hubExpected;
+    await page.waitForFunction(()=>document.documentElement.dataset.tdRootHydrated==="1",{},{timeout:30000});
     // Allow existing streamed hydration to settle; no extra navigation/request.
     // The witness still requires exactly the canonical URL (no query, hash or alias).
     await page.waitForFunction(({expected,canonical})=>expected.every(path=>[...document.querySelectorAll("a[href]")].some(a=>a.href===new URL(path,canonical).href)),{expected,canonical:origin+"/fishing"},{timeout:4000}).catch(()=>{});
     const links=await page.evaluate(hubLinkWitness,{html:measured.html,expected,canonical:origin+"/fishing"});
-    hubAttempts.push({viewport:name,htmlBytes:measured.htmlBytes,navigationSizes:measured.navigationSizes,linkWitness:links});
+    const attempt={viewport:name,htmlBytes:measured.htmlBytes,navigationSizes:measured.navigationSizes,linkWitness:links};hubAttempts.push(attempt);
+    assert.equal(links.rootHydrated,"1","missing actual root hydration marker");
     for(const path of expected){
       assert.ok(links.mounted.counts[path]>0,"missing mounted hub link "+path);
       assert.ok(links.original.counts[path]>0,"missing SSR hub link "+path);
@@ -306,8 +351,17 @@ for(const {name,viewport,mobile} of cases){
     hubReaders.push({viewport:name,htmlBytes:measured.htmlBytes,navigationSizes:measured.navigationSizes,links:expected,a11y,errors,witness});
     if(a11y.violations.length||errors.length)failures.push("hub "+name+" WCAG/browser defects "+JSON.stringify({a11y,errors}));
     await page.screenshot({path:output+"/hub-"+name+".png",fullPage:false,animations:"disabled"});
+    attempt.hydrationTrace=await page.evaluate(()=>window.__tdFishingHubHydrationWitness.finish());
+    assert.equal(attempt.hydrationTrace.rootSeen,true,"actual root event/marker missing");
+    assert.ok(attempt.hydrationTrace.afterRootSamples>0,"no observed hydrated DOM state");
+    assert.equal(attempt.hydrationTrace.lossCount,0,"post-root hub content or canonical link loss");
   }catch(error){
     failures.push("hub "+name+": "+String(error));
+    try{
+      const hydrationTrace=await page.evaluate(()=>window.__tdFishingHubHydrationWitness?.finish());
+      let attempt=hubAttempts.find(a=>a.viewport===name);if(!attempt){attempt={viewport:name};hubAttempts.push(attempt);}
+      attempt.hydrationTrace=hydrationTrace;
+    }catch{}
     try{await page.screenshot({path:output+"/hub-"+name+"-failure.png",fullPage:false,animations:"disabled"});}catch{}
   }
   finally{await context.close();}

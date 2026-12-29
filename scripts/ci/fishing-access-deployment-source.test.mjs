@@ -309,3 +309,35 @@ test("fishing hub uses the router-owned preload before hydration and keeps desce
  assert.deepEqual(fishing.options.component(),{kind:"outlet"});
  assert.deepEqual(fishing.options.head({match:{id:"hub"},matches:[{id:"hub"},{id:"child"}]}),{});
 });
+
+test("hub accepts only observed hydrated content and never forgets transient post-root link loss",async()=>{
+ const {readFileSync}=await import("node:fs");
+ const source=readFileSync(new URL("./verify-fishing-access-browser.mjs",import.meta.url),"utf8");
+ const start=source.indexOf("function installHubHydrationWitness("),end=source.indexOf("const origin =",start);
+ assert.ok(start>=0&&end>start);
+ const expected=["/fishing/access","/fishing/lakes","/fishing/plan","/fishing/regulations","/corrections-policy"],canonical="https://texasdefined.com/fishing";
+ const fixture=()=>{
+  const state={root:false,heading:"Fishing in Texas",pending:null,paths:[...expected],primary:true};
+  let listener,callback,disconnected=false,removed=false;
+  const document={get documentElement(){return {dataset:{tdRootHydrated:state.root?"1":undefined}};},baseURI:canonical,
+    getElementById:()=>({querySelector:sel=>{const text=sel==="h1"?state.heading:state.pending;return text===null?null:{textContent:text}}}),
+    querySelectorAll:()=>state.paths.map(path=>({getAttribute:key=>key==="href"?path:key==="data-fishing-access-hub-entry"&&path==="/fishing/access"&&state.primary?"primary":null}))};
+  const window={addEventListener:(name,f)=>{assert.equal(name,"texasdefined:root-hydrated");listener=f;},removeEventListener:(name,f)=>{assert.equal(f,listener);removed=true}};
+  class Observer{constructor(f){callback=f}observe(){}disconnect(){disconnected=true}}
+  const install=new Function("document","window","MutationObserver","performance",source.slice(start,end)+"\nreturn installHubHydrationWitness;")(document,window,Observer,{now:()=>1});
+  install({expected,canonical});
+  return {state,mutate:()=>callback(),hydrate:()=>{state.root=true;listener()},finish:()=>{const r=window.__tdFishingHubHydrationWitness.finish();assert.ok(disconnected&&removed);return r}};
+ };
+ const good=fixture();good.state.heading=null;good.state.paths=[];good.mutate();
+ good.state.heading="Fishing in Texas";good.state.paths=[...expected];good.hydrate();
+ let report=good.finish();assert.equal(report.rootSeen,true);assert.ok(report.afterRootSamples>0);assert.equal(report.lossCount,0);
+ const lost=fixture();lost.hydrate();lost.state.heading=null;lost.state.pending="Loading Texas fishing guide…";lost.state.paths=[];lost.mutate();
+ lost.state.heading="Fishing in Texas";lost.state.pending=null;lost.state.paths=[...expected];lost.mutate();
+ report=lost.finish();assert.equal(report.lossCount,1);
+ const alias=fixture();alias.hydrate();alias.state.paths=expected.map(p=>p==="/fishing/access"?p+"?kind=pier":p);alias.mutate();assert.equal(alias.finish().lossCount,1);
+ const noPrimary=fixture();noPrimary.hydrate();noPrimary.state.primary=false;noPrimary.mutate();assert.equal(noPrimary.finish().lossCount,1);
+ const notHydrated=fixture();report=notHydrated.finish();assert.equal(report.rootSeen,false);assert.equal(report.afterRootSamples,0);
+ assert.ok(source.includes('await page.addInitScript(installHubHydrationWitness'));
+ assert.ok(source.includes('assert.equal(links.rootHydrated,"1"'));
+ assert.ok(source.includes('assert.equal(attempt.hydrationTrace.lossCount,0'));
+});
