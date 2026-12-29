@@ -1,4 +1,5 @@
 import { classifyAIReferral } from './ai-referral';
+import { classifyAcquisitionSource } from './acquisition-source';
 import { isTexasDefinedAnalyticsHost } from './analytics-host';
 import { recordInternalLinkExposure } from './internal-link-memory';
 import { UNUSUAL_BUSINESS_ANALYTICS_KIND, unusualBusinessPageResource } from '../lib/unusual-business-analytics';
@@ -78,23 +79,9 @@ function safeSessionStorage(): Storage | undefined {
   try { return window.sessionStorage; } catch { return undefined; }
 }
 
-function classifyAcquisitionSource() {
-  const ai = classifyAIReferral(document.referrer, window.location.search);
-  if (ai) return ai.platform;
-  const utm = new URLSearchParams(window.location.search).get('utm_source')?.trim().toLowerCase() || '';
-  const host = (() => { try { return new URL(document.referrer).hostname.toLowerCase().replace(/^www\./, ''); } catch { return ''; } })();
-  if (/(^|\.)google\./.test(host) || utm === 'google') return 'google';
-  if (/(^|\.)bing\.com$/.test(host) || utm === 'bing') return 'bing';
-  if (/(^|\.)search\.yahoo\.com$/.test(host) || utm === 'yahoo') return 'yahoo';
-  if (host === 'duckduckgo.com' || utm === 'duckduckgo') return 'duckduckgo';
-  if (host === 'ecosia.org' || host.endsWith('.ecosia.org') || utm === 'ecosia') return 'ecosia';
-  if (host === 'search.brave.com' || utm === 'brave') return 'brave';
-  return '';
-}
-
 function acquisitionSource() {
   const storage = safeSessionStorage();
-  const detected = classifyAcquisitionSource();
+  const detected = classifyAcquisitionSource(document.referrer, window.location.search);
   if (detected) {
     storage?.setItem(ACQUISITION_SOURCE_KEY, detected);
     return detected;
