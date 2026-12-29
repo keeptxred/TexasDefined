@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import * as partnerSourceContract from '../../src/lib/partner-search.ts';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 
@@ -120,7 +121,19 @@ test('football monetization is shared, disclosed, source-preserving, and payment
   assert.match(partnerHead, /validateSearch: parsePartnerSearch/);
   assert.match(partnerQuery, /texas-high-school-football-\(\?:teams\|districts\)/);
   assert.match(partnerQuery, /source: typeof incomingSource === 'string' \? sanitizePartnerSource\(incomingSource\)/);
-  assert.match(inquiry, /texas-high-school-football-\(\?:teams\|districts\)/);
+  assert.ok(inquiry.includes("import { isPartnerSourcePath } from '@/lib/partner-search'") &&
+    inquiry.includes("sourcePath: z.string().trim().max(500).refine(isPartnerSourcePath).default('/partner-with-us')"),
+    'Server must validate the shared strict partner source predicate, not rely on browser sanitization');
+  // Exercise the same pure predicate used by the server (never submit a real inquiry).
+  const { isPartnerSourcePath, parsePartnerSearch } = partnerSourceContract;
+  for (const path of ['/texas-high-school-football-teams/katy', '/texas-high-school-football-districts/6a-19']) {
+    assert.equal(isPartnerSourcePath(path), true);
+    assert.equal(parsePartnerSearch({ source: path }).source, path);
+  }
+  for (const path of ['/texas-high-school-football-teams/katy?source=evil', '/texas-high-school-football-districts/../private', '/texas-high-school-football-teams/', 'https://example.com/texas-high-school-football-teams/katy']) {
+    assert.equal(isPartnerSourcePath(path), false);
+    assert.equal(parsePartnerSearch({ source: path }).source, '/partner-with-us');
+  }
   assert.match(prices, /footballFoundingPackages/);
   assert.match(panel, /Founding placements start at \$9\/month/);
   assert.match(prices, /Never change an existing signed price/);
