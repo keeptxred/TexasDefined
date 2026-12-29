@@ -11,7 +11,18 @@ import type { FishSpecies, FishingLake, LakeSpeciesProfile } from "@/data/fishin
 
 const hubRoute = getRouteApi("/fishing");
 
+// Offline diagnostic branch only; preserve actual component and imports unchanged.
+function traceFishingHubOffline(event:string) {
+  if(typeof window!=="undefined"&&window.location.hostname==="127.0.0.1"){
+    const w=window as any;
+    const trace=w.__tdFishingOfflineModuleTrace??=[];
+    if(trace.length<100)trace.push({event,ms:Math.round(performance.now())});
+    w.__tdFishingOfflineModuleTrace=trace;
+  }
+}
+traceFishingHubOffline("hub-module-evaluated");
 export function FishingHubRoutePage() {
+  if(typeof traceFishingHubOffline==="function")traceFishingHubOffline("hub-route-render");
   const data = hubRoute.useLoaderData();
   if ("nested" in data) return <Outlet />;
   const { lakes, species, lakeSpecies, resourceAvailability } = data;
@@ -26,6 +37,7 @@ interface FishingHubProps {
 }
 
 export function FishingHub({ lakes, species, lakeSpecies, resourceAvailability }: FishingHubProps) {
+  traceFishingHubOffline("hub-component-render");
   const speciesById = new Map(species.map((row) => [row.id, row]));
   const featuredSpecies = [...species]
     .sort((a, b) => Number(Boolean(b.featured)) - Number(Boolean(a.featured)) || a.commonName.localeCompare(b.commonName))

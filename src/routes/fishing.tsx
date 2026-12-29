@@ -1,8 +1,9 @@
-import { createFileRoute, lazyRouteComponent, redirect } from "@tanstack/react-router";
+import { createFileRoute, redirect } from "@tanstack/react-router";
 
 import { texasDefinedBrand } from "@/brand/texasdefined";
 import { getFishingTechniquePathNormalizationRedirect } from "@/data/fishing/technique-redirects";
 import { buildMeta, canonicalLink } from "@/lib/seo";
+import { FishingHubRouteComponent } from "@/lib/fishing-hub-route-module";
 
 /*
  * Legacy fishing validators historically inspected this route before the UI was split.
@@ -14,6 +15,16 @@ import { buildMeta, canonicalLink } from "@/lib/seo";
  * to="/fishing/plan" · to="/fishing/compare" · to="/fishing/seasons" · to="/fishing/techniques"
  * to="/fishing/guides" · to="/fishing/access" · to="/fishing/services"
  */
+
+function traceFishingPendingOffline() {
+  if(typeof window!=="undefined"&&window.location.hostname==="127.0.0.1"){
+    const w=window as any;
+    const trace=w.__tdFishingOfflineModuleTrace??=[];
+    if(trace.length<150)trace.push({event:"pending-render",ms:Math.round(performance.now()),stack:new Error().stack?.slice(0,2000)});
+    w.__tdFishingOfflineModuleTrace=trace;
+  }
+  return undefined;
+}
 
 export const Route = createFileRoute("/fishing")({
   beforeLoad: ({ location }) => {
@@ -70,7 +81,7 @@ export const Route = createFileRoute("/fishing")({
   },
   // Router-owned preload is awaited by TanStack before hydration; a nested
   // React.lazy/Suspense boundary could replace the complete SSR hub on mobile.
-  component: lazyRouteComponent(() => import("@/components/fishing/FishingHub"), "FishingHubRoutePage"),
-  pendingComponent: () => <div className="mx-auto max-w-6xl px-5 py-12 text-sm text-muted-foreground" role="status">Loading Texas fishing guide…</div>,
+  component: FishingHubRouteComponent,
+  pendingComponent: () => <div data-td-offline-pending={traceFishingPendingOffline()} className="mx-auto max-w-6xl px-5 py-12 text-sm text-muted-foreground" role="status">Loading Texas fishing guide…</div>,
 });
 
