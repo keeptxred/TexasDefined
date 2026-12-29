@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, mkdirSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { readerSeoPaths, readerSeoDescriptionValid, READER_SEO_LANDMARKS, readerSeoBrowserSpecs } from './reader-seo-release-scope.mjs';
-import { ARTICLE_SOURCE, isArticleProof, validateArticleProof } from './reader-article-metadata-scope.mjs';
+import { ARTICLE_SOURCE, ADSENSE_ARTICLE_PROOF, isArticleProof, validateArticleProof } from './reader-article-metadata-scope.mjs';
 import { installBattleshipHydrationTrace } from './battleship-hydration-diagnostic.mjs';
 
 const require=createRequire(import.meta.url);
@@ -44,8 +44,9 @@ try {
       rec.description=description;
       if(article){
         assert.equal(res.request().redirectedFrom(),null);assert.ok(!/noindex/i.test(res.headers()['x-robots-tag']||''));
-        const sources=ARTICLE_SOURCE[spec.path];if(sources){for(const href of sources.sourceUrls)await page.locator('a[href='+JSON.stringify(href)+']').first().waitFor({state:'visible',timeout:10000});}
-        const evidence=await page.evaluate(()=>{const m=q=>[...document.querySelectorAll(q)].map(e=>e.content);return {title:document.title,descriptions:[m('meta[name="description"]'),m('meta[property="og:description"]'),m('meta[name="twitter:description"]')],titles:[m('meta[property="og:title"]'),m('meta[name="twitter:title"]')],main:document.querySelectorAll('main').length,overflow:document.documentElement.scrollWidth>innerWidth+1,published:m('meta[property="article:published_time"]')[0],hrefs:[...document.querySelectorAll('a[href]')].filter(e=>e.getClientRects().length>0).map(e=>e.getAttribute('href'))};});
+        const sources=ARTICLE_SOURCE[spec.path]||ADSENSE_ARTICLE_PROOF[spec.path];if(sources){for(const href of sources.sourceUrls)await page.locator('a[href='+JSON.stringify(href)+']').first().waitFor({state:'visible',timeout:10000});}
+        const ads=ADSENSE_ARTICLE_PROOF[spec.path];if(ads)await page.getByRole('heading',{name:ads.heading,exact:true}).waitFor({state:'visible',timeout:10000});
+        const evidence=await page.evaluate(()=>{const m=q=>[...document.querySelectorAll(q)].map(e=>e.content);return {title:document.title,descriptions:[m('meta[name="description"]'),m('meta[property="og:description"]'),m('meta[name="twitter:description"]')],titles:[m('meta[property="og:title"]'),m('meta[name="twitter:title"]')],main:document.querySelectorAll('main').length,overflow:document.documentElement.scrollWidth>innerWidth+1,published:m('meta[property="article:published_time"]')[0],hrefs:[...document.querySelectorAll('a[href]')].filter(e=>e.getClientRects().length>0).map(e=>e.getAttribute('href')),headings:[...document.querySelectorAll('main h2,main h3,main h4')].filter(e=>e.getClientRects().length>0).map(e=>e.innerText.trim()),footerHrefs:[...document.querySelectorAll('footer a[href]')].filter(e=>e.getClientRects().length>0).map(e=>e.getAttribute('href'))};});
         rec.article={...evidence,pageErrors:rec.pageErrors};validateArticleProof(spec.path,rec.article);
       }
       if(READER_SEO_LANDMARKS.includes(spec.path)){rec.mainCount=await page.locator('main').count();rec.skipTargetCount=await page.locator('[id="main"]').count();assert.equal(rec.mainCount,1);assert.equal(rec.skipTargetCount,1);}

@@ -111,6 +111,137 @@ export const ARTICLE_SOURCE=Object.freeze({
     "published": "2026-08-07"
   }
 });
+export const ADSENSE_ARTICLE_PROOF=Object.freeze({
+  "/article/beginners-guide-ordering-texas-barbecue": {
+    "owner": "src/data/fixtures/ordering-texas-barbecue.ts",
+    "heading": "Read the unit before doing the math",
+    "sourceUrls": [
+      "https://franklinbbq.com/menu",
+      "https://www.kreuzmarket.com/menu"
+    ],
+    "published": "2026-08-07",
+    "desktop": true
+  },
+  "/article/rodeo-101-guide-events-rules-traditions": {
+    "owner": "src/data/fixtures/rodeo-101.ts",
+    "heading": "Watch the scoreboard, not just the clock",
+    "sourceUrls": [
+      "https://www.rodeohouston.com/rodeohouston/rodeo-101/",
+      "https://texasprorodeocircuit.com/"
+    ],
+    "published": "2026-08-07",
+    "desktop": true
+  },
+  "/article/texas-towns-german-czech-mexican-roots": {
+    "owner": "src/data/fixtures/texas-town-cultural-roots.ts",
+    "heading": "Three practical ways to read the evidence on the ground",
+    "sourceUrls": [
+      "https://thc.texas.gov/blog/finding-fayette-county",
+      "https://www.tsl.texas.gov/lobbyexhibits/struggles-tejano"
+    ],
+    "published": "2026-08-07",
+    "desktop": false
+  },
+  "/article/prepare-texas-house-freeze": {
+    "owner": "src/data/fixtures/prepare-texas-house-freeze.ts",
+    "heading": "A freeze decision card for different homes",
+    "sourceUrls": [
+      "https://www.tdi.texas.gov/tips/winter-safety.html",
+      "https://www.cpsc.gov/safety-education/safety-guides/carbon-monoxide/carbon-monoxide-fact-sheet",
+      "https://www.weather.gov/safety/cold-during",
+      "https://tdem.texas.gov/prepare",
+      "https://www.weather.gov/safety/cold",
+      "https://www.cdc.gov/carbon-monoxide/about/"
+    ],
+    "published": "2026-08-07",
+    "desktop": true
+  },
+  "/article/texas-farm-to-market-roads-explained": {
+    "owner": "src/data/fixtures/texas-farm-to-market-roads-explained.ts",
+    "heading": "How to verify a route number before a trip",
+    "sourceUrls": [
+      "https://www.txdot.gov/about/newsroom/stories/2025/fm-vs-rm-and-other-uniquely-texan-highways.html",
+      "https://drivetexas.org/",
+      "https://www.txdot.gov/about/newsroom/stories/be-your-own-traffic-reporter.html",
+      "https://ftp.txdot.gov/pub/txdot-info/tpp/2050/meeting-materials/round-02/rural-transportation.pdf",
+      "https://www.txdot.gov/projects/planning/highway-designations/glossary.html",
+      "https://www.txdot.gov/data-maps/roadway-inventory.html"
+    ],
+    "published": "2026-08-13",
+    "desktop": true
+  },
+  "/article/texas-courthouses-town-square": {
+    "owner": "src/data/fixtures/texas-courthouses-town-square.ts",
+    "heading": "Compare two courthouse restorations, not just two facades",
+    "sourceUrls": [
+      "https://thc.texas.gov/preserve/preservation-programs/courthouse-preservation/restored-historic-courthouses/fayette-county",
+      "https://thc.texas.gov/preserve/preservation-programs/courthouse-preservation/restored-historic-courthouses/wharton-county"
+    ],
+    "published": "2026-08-13",
+    "desktop": true
+  },
+  "/article/texas-national-cemeteries-guide": {
+    "owner": "src/data/fixtures/texas-national-cemeteries-guide.ts",
+    "heading": "Find one person's grave before you travel",
+    "sourceUrls": [
+      "https://cem.va.gov/nationwide-gravesite-locator/",
+      "https://www.cem.va.gov/cems/nchp/dallasftworth.asp",
+      "https://www.cem.va.gov/CEM/cems/nchp/houston.asp",
+      "https://www.cem.va.gov/cems/nchp/FtSamHouston.asp"
+    ],
+    "published": "2026-08-21",
+    "desktop": false
+  },
+  "/article/texas-frontier-forts-road-trip": {
+    "owner": "src/data/fixtures/texas-frontier-forts-road-trip.ts",
+    "heading": "Choose a fort by terrain and visitor needs",
+    "sourceUrls": [
+      "https://thc.texas.gov/state-historic-sites/fort-martin-scott/plan-your-visit-fort-martin-scott",
+      "https://thc.texas.gov/historic-sites/fort-martin-scott",
+      "https://thc.texas.gov/state-historic-sites/fort-lancaster/plan-your-visit-fort-lancaster"
+    ],
+    "published": "2026-08-19",
+    "desktop": true
+  },
+  "/article/washington-on-the-brazos-weekend-guide": {
+    "owner": "src/data/fixtures/washington-on-the-brazos-weekend-guide.ts",
+    "heading": "Budget the day around the parts that close first",
+    "sourceUrls": [
+      "https://thc.texas.gov/washington-brazos-complex/explore-washington-brazos-complex",
+      "https://thc.texas.gov/historic-sites/star-republic-museum"
+    ],
+    "published": "2026-08-19",
+    "desktop": false
+  },
+  "/article/fredericksburg-history-weekend-guide": {
+    "owner": "src/data/fixtures/fredericksburg-history-weekend-guide.ts",
+    "heading": "For a Saturday–Sunday trip, put the fort first",
+    "sourceUrls": [
+      "https://www.pacificwarmuseum.org/visit/ticket-prices",
+      "https://www.pacificwarmuseum.org/accessibility",
+      "https://thc.texas.gov/historic-sites/fort-martin-scott",
+      "https://thc.texas.gov/state-historic-sites/fort-martin-scott/plan-your-visit-fort-martin-scott"
+    ],
+    "published": "2026-08-19",
+    "desktop": true
+  },
+  "/article/goliad-history-weekend-guide": {
+    "owner": "src/data/fixtures/goliad-history-weekend-guide.ts",
+    "heading": "Three properties, three different visitor decisions",
+    "sourceUrls": [
+      "https://thc.texas.gov/state-historic-sites/fannin-battleground/plan-your-visit-fannin-battleground",
+      "https://thc.texas.gov/state-historic-sites/presidio-la-bahia/plan-your-visit-presidio-la-bahia",
+      "https://tpwd.texas.gov/state-parks/goliad"
+    ],
+    "published": "2026-08-19",
+    "desktop": false
+  }
+});
+export const ADSENSE_ARTICLE_FOOTER=Object.freeze(["/privacy","/editorial-policy","/corrections-policy","/citation-guide"]);
+export const ADSENSE_ARTICLE_REGISTRATION=Object.freeze([...ARTICLE_PROOF_REGISTRATION,...Object.values(ADSENSE_ARTICLE_PROOF).map(row=>row.owner),"ops/editorial/article-maintenance-td35-38.json","scripts/ci/build-article-maintenance-td35-38.mjs","scripts/ci/build-article-maintenance-td35-38.test.mjs",".github/workflows/article-maintenance-td35-38.yml"]);
+// Exact cumulative predeploy scope when Frontier hydration repair follows the
+// still-unverified AdSense registration. Its article owner is already registered.
+export const ADSENSE_FRONTIER_CUMULATIVE_REGISTRATION=Object.freeze([...ADSENSE_ARTICLE_REGISTRATION,'scripts/data/validate-military-history-expansion.mjs']);
 export function articleReaderScope(files){
   const registration=files.includes(ARTICLE_PROOF_FILE);
   if(files.includes(BATTLESHIP_DIAGNOSTIC_FILE)){
@@ -122,21 +253,33 @@ export function articleReaderScope(files){
     throw Error('Battleship diagnostic registration requires exact cumulative five-path, exact cumulative nine-path Angi repair, exact cumulative eleven-path Battleship related-reading repair, or isolated four-path scope');
   }
   if(registration){
+    const exact=expected=>files.length===expected.length&&new Set(files).size===files.length&&expected.every(p=>files.includes(p));
+    if(exact(ADSENSE_ARTICLE_REGISTRATION)||exact(ADSENSE_FRONTIER_CUMULATIVE_REGISTRATION))return {registration:true,paths:Object.keys(ADSENSE_ARTICLE_PROOF)};
     if(files.length!==ARTICLE_PROOF_REGISTRATION.length||new Set(files).size!==files.length||ARTICLE_PROOF_REGISTRATION.some(p=>!files.includes(p)))throw Error('Exact article registration must be its isolated four-path scope');
     return {registration,paths:Object.keys(ARTICLE_META)};
   }
   // Avoid turning an unrelated shared article route edit into a broad 18-case replay.
   const paths=Object.keys(ARTICLE_SOURCE).filter(p=>files.includes(ARTICLE_SOURCE[p].owner));
+  paths.push(...Object.keys(ADSENSE_ARTICLE_PROOF).filter(p=>files.includes(ADSENSE_ARTICLE_PROOF[p].owner)));
   if(files.includes(BATTLESHIP_RELATED_REPAIR_FILES[0]))paths.push('/article/battleship-texas-bb-35-history-restoration');
   return {registration,paths};
 }
-export function isArticleProof(p){return Object.hasOwn(ARTICLE_META,p);}
+export function isArticleProof(p){return Object.hasOwn(ARTICLE_META,p)||Object.hasOwn(ADSENSE_ARTICLE_PROOF,p);}
 export function articleProofSpecs(p){
   if(!isArticleProof(p))throw Error('Unregistered article proof');
   const apex='https://texasdefined.com',worker='https://texasdefined-site.freddy-coppola.workers.dev';
+  const ads=ADSENSE_ARTICLE_PROOF[p];if(ads)return [...(ads.desktop?[{path:p,origin:apex,width:1366}]:[]),{path:p,origin:apex,width:390}];
   return [{path:p,origin:apex,width:1366},...(Object.hasOwn(ARTICLE_SOURCE,p)?[{path:p,origin:apex,width:390}]:[]),...(['/article/texas-septic-systems-homeowner-guide','/article/uss-lexington-cv16-history-visitor-guide'].includes(p)?[{path:p,origin:worker,width:390}]:[])];
 }
 export function validateArticleProof(path,d){
+  const ads=ADSENSE_ARTICLE_PROOF[path];
+  if(ads){
+    // Content refresh, not metadata rewrite; require intact, coherent current metadata.
+    const description=d.descriptions?.[0]?.[0];
+    if(typeof d.title!=='string'||!d.title.trim()||typeof description!=='string'||!description.trim()||d.descriptions.length!==3||d.titles?.length!==2||d.descriptions.some(x=>x.length!==1||x[0]!==description)||d.titles.some(x=>x.length!==1||x[0]!==d.title)||d.main!==1||d.overflow||d.pageErrors.length)throw Error('AdSense article metadata/structure mismatch '+path);
+    if(d.published!==ads.published||ads.sourceUrls.some(u=>!d.hrefs.includes(u))||!d.headings?.includes(ads.heading)||!ADSENSE_ARTICLE_FOOTER.every(u=>d.footerHrefs?.includes(u)))throw Error('AdSense article content/source/trust mismatch '+path);
+    return;
+  }
   const e=ARTICLE_META[path];if(!e)throw Error('Missing article scope');
   if(d.title!==e.title||d.descriptions.length!==3||d.titles.length!==2||d.descriptions.some(x=>x.length!==1||x[0]!==e.description)||d.titles.some(x=>x.length!==1||x[0]!==e.title)||d.main!==1||d.overflow||d.pageErrors.length)throw Error('Article metadata/structure mismatch '+path);
   const s=ARTICLE_SOURCE[path];if(s){if(d.published!==s.published||s.sourceUrls.some(u=>!d.hrefs.includes(u)))throw Error('Article source/date mismatch '+path);}

@@ -128,6 +128,39 @@ for (const [needle, label] of [
   ['node scripts/data/validate-outcome-analytics.mjs', 'outcome analytics validator invocation'],
 ]) requireText(workflow, needle, label);
 
+
+// Existing KeepTXRed cross-property links deliberately carry utm_source=keeptxred.
+// Referrer/UTM signals are acquisition labels, never external booking or sales evidence.
+const { classifyAcquisitionSource } = await import('../../src/platform/acquisition-source.ts');
+for (const [referrer, search, expected] of [
+  ['https://keeptxred.com/news/texas-property-tax', '?utm_source=keeptxred&utm_medium=referral&utm_campaign=ktr-homeowner-resources', 'keeptxred'],
+  ['', '?utm_source=keeptxred&utm_medium=referral&utm_campaign=ktr-energy-resources', 'keeptxred'],
+  ['', '?utm_source=KEEPTXRED', 'keeptxred'],
+  ['https://www.keeptxred.com/sports', '', 'keeptxred'],
+  ['https://keeptxred.com.example.org/', '', ''],
+  ['https://example.org/keeptxred.com', '', ''],
+  ['', '?utm_source=keeptxred.example', ''],
+  ['', '', ''],
+  ['https://texasdefined.com/property-tax-calculators', '', ''],
+  ['https://www.google.com/', '?utm_source=keeptxred', 'google'],
+  ['https://chatgpt.com/', '?utm_source=keeptxred', 'chatgpt'],
+  ['https://gemini.google.com/', '', 'gemini'],
+  ['https://www.google.com/', '', 'google'],
+  ['', '?utm_source=bing', 'bing'],
+  ['https://search.yahoo.com/', '', 'yahoo'],
+  ['https://duckduckgo.com/', '', 'duckduckgo'],
+  ['https://ecosia.org/', '', 'ecosia'],
+  ['https://search.brave.com/', '', 'brave'],
+]) {
+  const actual = classifyAcquisitionSource(referrer, search);
+  if (actual !== expected) errors.push('Unexpected source classification: ' + JSON.stringify({referrer, search, expected, actual}));
+}
+if (!client.includes("classifyAcquisitionSource(document.referrer, window.location.search)") ||
+    !client.includes("storage?.setItem(ACQUISITION_SOURCE_KEY, detected)") ||
+    !client.includes("storage?.getItem(ACQUISITION_SOURCE_KEY) || ''")) {
+  errors.push('Exact acquisition classifier must remain connected to existing tab-session persistence.');
+}
+
 if (errors.length) {
   console.error('First-party outcome analytics validation failed:');
   for (const error of errors) console.error(`- ${error}`);

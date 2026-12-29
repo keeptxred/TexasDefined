@@ -16,6 +16,11 @@ for (const [source, snippet, label] of [
   [entry, 'await import("./lib/cj-account-sync.server")', 'Lazy private-only bundle'],
   [oidc, 'verifyCjGitHubOidc', 'Exact RSA-signed GitHub OIDC'],
   [oidc, 'RS256', 'RSA signature restriction'],
+  [oidc, "REPOSITORY_OWNER_ID = '297184890'", 'Exact immutable repository owner ID'],
+  [oidc, "REPOSITORY_ID = '1322492268'", 'Exact immutable repository ID'],
+  [oidc, 'claim.sub !== IMMUTABLE_SUB', 'Immutable GitHub subject required'],
+  [oidc, 'claim.repository_owner_id !== REPOSITORY_OWNER_ID', 'Owner ID claim required'],
+  [oidc, 'claim.repository_id !== REPOSITORY_ID', 'Repository ID claim required'],
   [oidc, 'crypto.subtle.verify(', 'Cryptographic verification'],
   [oidc, "refs/heads/main", 'Protected main branch'],
   [oidc, 'sync-partner-referral-analytics.yml@refs/heads/main', 'Named workflow only'],
@@ -37,6 +42,10 @@ for (const [source, snippet, label] of [
   [workflow, 'needs: authorize', 'Protected publication authorization'],
   [workflow, "23 18 * * *", 'Daily bounded schedule'],
   [workflow, 'ACTIONS_ID_TOKEN_REQUEST_TOKEN', 'GitHub OIDC short-lived token retrieval'],
+  [workflow, 'GitHub OIDC token request failed before Worker call.', 'Separate OIDC issuance failure diagnostic'],
+  [workflow, 'GitHub OIDC response was not a bounded JWT.', 'Redacted token format diagnostic'],
+  [workflow, 'authenticated Worker request failed after GitHub token receipt.', 'Separate Worker request failure diagnostic'],
+  [workflow, 'Worker did not return a valid success receipt.', 'Redacted receipt validation diagnostic'],
 ]) requireText(source, snippet, label);
 
 if (entry.includes('CJ_PERSONAL_ACCESS_TOKEN') || core.includes('CJ_PERSONAL_ACCESS_TOKEN')) failures.push('CJ PAT must not be read in a client-importable module.');

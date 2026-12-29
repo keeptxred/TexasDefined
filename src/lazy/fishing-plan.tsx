@@ -5,7 +5,7 @@ import { Container } from "@/components/layout/Container";
 import consumptionAdvisories from "@/data/fishing/consumption-advisories.json";
 import { FishingResultsMap } from "@/components/fishing/FishingResultsMap";
 import { FISHING_LAKE_COMPARE_PATH, FISHING_TRIP_PLANNER_PATH } from "@/data/fishing/planner-routing";
-import type { FishSpecies, FishingLake } from "@/data/fishing/types";
+import type { FishingLake } from "@/data/fishing/types";
 
 type PlannerSearch = {
   q?: string;
@@ -45,7 +45,7 @@ function FishingTripPlannerPage() {
   const [locationError, setLocationError] = useState("");
   const selectedSpecies = (search.species ?? [])
     .map((slug) => data.species.find((fish) => fish.slug === slug))
-    .filter((fish): fish is FishSpecies => Boolean(fish));
+    .filter((fish): fish is NonNullable<typeof fish> => Boolean(fish));
   const locationQuery = search.q?.trim() ?? "";
   const origin = data.resolvedOrigin;
   const activeSort = search.sort ?? (origin ? "closest" : "best");
@@ -290,7 +290,7 @@ function roundCoordinate(value: number) {
 
 function scoreTarget(quality?: string) { return quality === "excellent" ? 4 : quality === "good" ? 3 : quality === "fair" ? 2 : quality === "poor" ? 1 : 0; }
 
-function scoreLocation(lake: FishingLake, query: string) {
+function scoreLocation(lake: Pick<FishingLake, "name" | "aliases" | "region" | "counties" | "nearestCities">, query: string) {
   if (!query) return { score: 0, label: "" };
   const normalized = query.toLowerCase().replace(/\s+/g, " ").trim();
   const values = [

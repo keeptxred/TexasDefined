@@ -80,6 +80,44 @@ requireTokens('Partner inquiry server function', inquiryFn, [
   "if (data.addressLine2.trim()) return { ok: true }",
   'requested_tier: data.requestedTier', 'billing_cycle: data.billingCycle', 'await savePartnerInquiry',
 ]);
+
+// The public sponsorship source must survive the exact server intake validation.
+// No production form submission or database insert is performed by these checks.
+const { isPartnerSourcePath, parsePartnerSearch } = await import('../../src/lib/partner-search.ts');
+const acceptedPartnerPaths = [
+  '/partner-with-us', '/horse-racing', '/sports-venues', '/sports-venue/texas-motor-speedway',
+  '/things-unique-to-texas/texas-brands', '/events/christmas-events',
+  '/texas-high-school-football-teams/katy', '/texas-high-school-football-districts/6a-19',
+  '/explore/near/dallas/day-trips', '/explore/near/houston/day-trips',
+];
+const rejectedPartnerPaths = [
+  'https://external.example/horse-racing', '//external.example/horse-racing',
+  '/explore/near/dallas/weekend-trips', '/explore/near/dallas/day-trips?secret=1',
+  '/explore/near/dallas/day-trips#fragment', '/explore/near/../day-trips',
+  '/explore/near/dallas%2fhouston/day-trips', '/admin', '/api/analytics',
+  '/horse-racing/', '/horse-racing\n', '/explore/near/' + 'x'.repeat(501) + '/day-trips',
+];
+for (const source of acceptedPartnerPaths) {
+  if (!isPartnerSourcePath(source) || parsePartnerSearch({ source }).source !== source) {
+    errors.push('Approved partner landing attribution was rejected: ' + source);
+  }
+  if (parsePartnerSearch({ sourcePath: source }).source !== source) {
+    errors.push('Legacy approved landing attribution was rejected: ' + source);
+  }
+}
+for (const source of rejectedPartnerPaths) {
+  if (isPartnerSourcePath(source) || parsePartnerSearch({ source }).source !== '/partner-with-us') {
+    errors.push('Unapproved partner landing attribution was accepted: ' + JSON.stringify(source));
+  }
+}
+if (parsePartnerSearch({}).source !== undefined || isPartnerSourcePath(null)) {
+  errors.push('Missing or invalid attribution must not become an approved noncanonical source.');
+}
+requireTokens('Shared partner inquiry validation', inquiryFn, [
+  "import { isPartnerSourcePath } from '@/lib/partner-search'",
+  "sourcePath: z.string().trim().max(500).refine(isPartnerSourcePath).default('/partner-with-us')",
+]);
+
 if (inquiryFn.includes('client.server') || inquiryFn.includes('supabaseAdmin')) errors.push('Partner inquiry function wrapper must not import privileged database code directly.');
 
 requireTokens('Advertiser agreement base migration', agreementMigration, [
