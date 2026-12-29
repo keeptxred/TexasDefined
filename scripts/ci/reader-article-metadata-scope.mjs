@@ -239,6 +239,9 @@ export const ADSENSE_ARTICLE_PROOF=Object.freeze({
 });
 export const ADSENSE_ARTICLE_FOOTER=Object.freeze(["/privacy","/editorial-policy","/corrections-policy","/citation-guide"]);
 export const ADSENSE_ARTICLE_REGISTRATION=Object.freeze([...ARTICLE_PROOF_REGISTRATION,...Object.values(ADSENSE_ARTICLE_PROOF).map(row=>row.owner),"ops/editorial/article-maintenance-td35-38.json","scripts/ci/build-article-maintenance-td35-38.mjs","scripts/ci/build-article-maintenance-td35-38.test.mjs",".github/workflows/article-maintenance-td35-38.yml"]);
+// Exact cumulative predeploy scope when Frontier hydration repair follows the
+// still-unverified AdSense registration. Its article owner is already registered.
+export const ADSENSE_FRONTIER_CUMULATIVE_REGISTRATION=Object.freeze([...ADSENSE_ARTICLE_REGISTRATION,'scripts/data/validate-military-history-expansion.mjs']);
 export function articleReaderScope(files){
   const registration=files.includes(ARTICLE_PROOF_FILE);
   if(files.includes(BATTLESHIP_DIAGNOSTIC_FILE)){
@@ -250,7 +253,8 @@ export function articleReaderScope(files){
     throw Error('Battleship diagnostic registration requires exact cumulative five-path, exact cumulative nine-path Angi repair, exact cumulative eleven-path Battleship related-reading repair, or isolated four-path scope');
   }
   if(registration){
-    if(files.length===ADSENSE_ARTICLE_REGISTRATION.length&&new Set(files).size===files.length&&ADSENSE_ARTICLE_REGISTRATION.every(p=>files.includes(p)))return {registration:true,paths:Object.keys(ADSENSE_ARTICLE_PROOF)};
+    const exact=expected=>files.length===expected.length&&new Set(files).size===files.length&&expected.every(p=>files.includes(p));
+    if(exact(ADSENSE_ARTICLE_REGISTRATION)||exact(ADSENSE_FRONTIER_CUMULATIVE_REGISTRATION))return {registration:true,paths:Object.keys(ADSENSE_ARTICLE_PROOF)};
     if(files.length!==ARTICLE_PROOF_REGISTRATION.length||new Set(files).size!==files.length||ARTICLE_PROOF_REGISTRATION.some(p=>!files.includes(p)))throw Error('Exact article registration must be its isolated four-path scope');
     return {registration,paths:Object.keys(ARTICLE_META)};
   }
