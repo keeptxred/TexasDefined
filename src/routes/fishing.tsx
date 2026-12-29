@@ -1,11 +1,8 @@
-import { createFileRoute, Outlet, redirect } from "@tanstack/react-router";
-import { lazy, Suspense } from "react";
+import { createFileRoute, lazyRouteComponent, redirect } from "@tanstack/react-router";
 
 import { texasDefinedBrand } from "@/brand/texasdefined";
 import { getFishingTechniquePathNormalizationRedirect } from "@/data/fishing/technique-redirects";
 import { buildMeta, canonicalLink } from "@/lib/seo";
-
-const FishingHub = lazy(() => import("@/components/fishing/FishingHub").then((module) => ({ default: module.FishingHub })));
 
 /*
  * Legacy fishing validators historically inspected this route before the UI was split.
@@ -71,16 +68,9 @@ export const Route = createFileRoute("/fishing")({
       scripts: [{ type: "application/ld+json", children: JSON.stringify(schema) }],
     };
   },
-  component: FishingPage,
+  // Router-owned preload is awaited by TanStack before hydration; a nested
+  // React.lazy/Suspense boundary could replace the complete SSR hub on mobile.
+  component: lazyRouteComponent(() => import("@/components/fishing/FishingHub"), "FishingHubRoutePage"),
+  pendingComponent: () => <div className="mx-auto max-w-6xl px-5 py-12 text-sm text-muted-foreground" role="status">Loading Texas fishing guide…</div>,
 });
 
-function FishingPage() {
-  const data = Route.useLoaderData();
-  if ("nested" in data) return <Outlet />;
-  const { lakes, species, lakeSpecies, resourceAvailability } = data;
-  return (
-    <Suspense fallback={<div className="mx-auto max-w-6xl px-5 py-12 text-sm text-muted-foreground" role="status">Loading Texas fishing guide…</div>}>
-      <FishingHub lakes={lakes} species={species} lakeSpecies={lakeSpecies} resourceAvailability={resourceAvailability} />
-    </Suspense>
-  );
-}

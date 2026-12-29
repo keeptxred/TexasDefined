@@ -233,3 +233,50 @@ test("fishing hub canonical target accepts relative or absolute equivalent ancho
  const good=fixtureWitness(fresh,fresh);
  assert.equal(good.original.counts[path],1);assert.equal(good.mounted.counts[path],1);assert.equal(good.original.primary,1);assert.equal(good.mounted.primary,1);
 });
+
+test("fishing hub uses the router-owned preload before hydration and keeps descendant Outlet isolation",async()=>{
+ const {readFileSync}=await import("node:fs");
+ const read=path=>readFileSync(new URL("../../"+path,import.meta.url),"utf8");
+ const route=read("src/routes/fishing.tsx"),hub=read("src/components/fishing/FishingHub.tsx"),leaf=read("src/lib/leaf-only-parent-routes.tsx");
+ assert.ok(route.includes('component: lazyRouteComponent(() => import("@/components/fishing/FishingHub"), "FishingHubRoutePage")'));
+ assert.ok(!route.includes('import { lazy, Suspense }')&&!route.includes('<Suspense'));
+ assert.ok(route.includes('pendingComponent: () => <div')&&route.includes('role="status">Loading Texas fishing guide…</div>'));
+ assert.ok(route.indexOf('if (location.pathname !== "/fishing" && location.pathname !== "/fishing/") return { nested: true as const };')<route.indexOf('const { fishSpeciesQuery'));
+ assert.ok(route.includes('head: ({ loaderData })')&&route.includes('if (loaderData && "nested" in loaderData) return { meta: [] };'));
+ assert.ok(hub.includes('const hubRoute = getRouteApi("/fishing");'));
+ assert.ok(hub.includes('if ("nested" in data) return <Outlet />;'));
+ assert.ok(hub.includes('<FishingHub lakes={lakes} species={species} lakeSpecies={lakeSpecies} resourceAvailability={resourceAvailability} />'));
+ let hubData={nested:true};const hubStart=hub.indexOf("export function FishingHubRoutePage()"),hubEnd=hub.indexOf("interface FishingHubProps",hubStart);
+ assert.ok(hubStart>=0&&hubEnd>hubStart);
+ const hubCode=hub.slice(hubStart,hubEnd).replace("export function","function").replace("<Outlet />","Outlet()")
+   .replace("<FishingHub lakes={lakes} species={species} lakeSpecies={lakeSpecies} resourceAvailability={resourceAvailability} />","FishingHub({lakes,species,lakeSpecies,resourceAvailability})");
+ const page=new Function("hubRoute","Outlet","FishingHub",hubCode+"\nreturn FishingHubRoutePage;")({useLoaderData:()=>hubData},()=>({kind:"outlet"}),data=>({kind:"hub",data}));
+ assert.deepEqual(page(),{kind:"outlet"});
+ hubData={lakes:[1],species:[2],lakeSpecies:[3],resourceAvailability:{access:true}};
+ assert.deepEqual(page(),{kind:"hub",data:hubData});
+ const start=leaf.indexOf("function makeLeafOnlyParent("),end=leaf.indexOf("const LEAF_ONLY_PARENT_ROUTES",start);
+ assert.ok(start>=0&&end>start);
+ const code=leaf.slice(start,end).replace("route: any","route")
+   .replace(" as PreloadableRouteComponent | undefined","").replace(" as ((context: any) => unknown) | undefined","").replace("(context: any)","(context)")
+   .replaceAll("<Outlet />","createElement(Outlet)");
+ let childMatches=[],preloads=0,release;
+ const pending=new Promise(resolve=>{release=resolve;});
+ const original=()=>({kind:"hub"});
+ original.preload=()=>{preloads++;return pending;};
+ const make=()=>({options:{component:original,head:()=>({title:"hub"})},update(options){Object.assign(this.options,options);}});
+ const fishing=make(),access=make(),other=make(),patched=new WeakSet();
+ const outlet=()=>({kind:"outlet"}),createElement=component=>component();
+ const patch=new Function("patchedRoutes","fishingRoute","fishingAccessRoute","Outlet","useChildMatches","createElement",code+"\nreturn makeLeafOnlyParent;")(patched,fishing,access,outlet,()=>childMatches,createElement);
+ patch(fishing);patch(access);patch(other);patch(fishing);
+ assert.equal(fishing.options.component.preload,original.preload);
+ assert.equal(access.options.component.preload,original.preload);
+ assert.equal(other.options.component.preload,undefined);
+ let settled=false;const awaiting=fishing.options.component.preload().then(()=>{settled=true;});
+ await Promise.resolve();assert.equal(settled,false);assert.equal(preloads,1);
+ release();await awaiting;assert.equal(settled,true);
+ assert.deepEqual(fishing.options.component(),{kind:"hub"});
+ assert.deepEqual(fishing.options.head({match:{id:"hub"},matches:[{id:"hub"}]}),{title:"hub"});
+ childMatches=[{id:"child"}];
+ assert.deepEqual(fishing.options.component(),{kind:"outlet"});
+ assert.deepEqual(fishing.options.head({match:{id:"hub"},matches:[{id:"hub"},{id:"child"}]}),{});
+});

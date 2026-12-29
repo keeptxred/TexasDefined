@@ -1,4 +1,4 @@
-import { Link } from "@tanstack/react-router";
+import { getRouteApi, Link, Outlet } from "@tanstack/react-router";
 
 import { TexasExplainedContextLinks } from "@/components/editorial/TexasExplainedContextLinks";
 import { FishingPhoto } from "@/components/fishing/FishingPhoto";
@@ -8,6 +8,15 @@ import { getFishingFishImage, getFishingLakeImage } from "@/data/fishing/image-l
 import { fishingFoundationAnchor, isCompleteFishingLakeSlug } from "@/data/fishing/slugs";
 import { RIVER_AUTHORITY_RELATIONS } from "@/data/river-authority-relations";
 import type { FishSpecies, FishingLake, LakeSpeciesProfile } from "@/data/fishing/types";
+
+const hubRoute = getRouteApi("/fishing");
+
+export function FishingHubRoutePage() {
+  const data = hubRoute.useLoaderData();
+  if ("nested" in data) return <Outlet />;
+  const { lakes, species, lakeSpecies, resourceAvailability } = data;
+  return <FishingHub lakes={lakes} species={species} lakeSpecies={lakeSpecies} resourceAvailability={resourceAvailability} />;
+}
 
 interface FishingHubProps {
   lakes: FishingLake[];
