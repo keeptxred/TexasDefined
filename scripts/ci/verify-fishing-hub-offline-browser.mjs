@@ -72,7 +72,7 @@ try{
 }finally{await probe?.dispose()}
 // Record bounded snippets from the actual compiled local route/module assets.
 const compiled=[];
-for(const n of readdirSync(path.join(assetDir,"assets")).filter(n=>/^(?:main-|fishing-|FishingHub-).*\.js$/.test(n))){
+for(const n of readdirSync(path.join(assetDir,"assets")).filter(n=>/^(?:main-|fishing-|FishingHub-|fishing-hub-route-module-).*\.js$/.test(n))){
  const code=readFileSync(path.join(assetDir,"assets",n),"utf8");
  const needles=["actual-route-module-cache-set","route-component-render","pending-render","hub-route-render","Loading Texas fishing guide","FishingHubRoutePage","FishingHub-"];
  const snippets=needles.flatMap(x=>{const i=code.indexOf(x);return i<0?[]:[{needle:x,offset:i,snippet:code.slice(Math.max(0,i-200),i+500)}]});

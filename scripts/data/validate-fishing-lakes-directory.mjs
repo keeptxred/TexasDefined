@@ -164,9 +164,9 @@ assert(statewideCompleteSlugs.length === 57, `Fishing lakes directory must inclu
 assert(new Set(completeSlugs).size === 72, `Fishing lakes directory must expose exactly 72 currently validated complete lake guides; found ${new Set(completeSlugs).size}.`);
 assert(legacyExpectedCompleteSlugs.every((slug) => completeSlugs.includes(slug)), "Fishing lakes complete-guide registry no longer contains the original validated fifteen-lake collection.");
 
-assert(hubRoute.includes('const loadFishingHubModule = () => fishingHubPromise ??= import("@/components/fishing/FishingHub")'), "Fishing hub actual module split/preload contract is missing.");
+assert(hubRoute.includes('import { FishingHubRouteComponent } from "@/lib/fishing-hub-route-module"'), "Fishing hub actual module split/preload contract is missing.");
 assert(hubRoute.includes('component: FishingHubRouteComponent'), "Fishing hub actual module split/preload contract is missing.");
-assert(hubRoute.includes('const FishingHubRouteComponent = Object.assign(FishingHubPreloadedPage, { preload: preloadFishingHubRoute })'), "Fishing hub actual module split/preload contract is missing.");
+for (const marker of ["const loadFishingHubModule = () => fishingHubPromise ??= import(\"@/components/fishing/FishingHub\")","export const FishingHubRouteComponent = Object.assign(FishingHubPreloadedPage, { preload: preloadFishingHubRoute })"]) assert((await read("src/lib/fishing-hub-route-module.tsx")).includes(marker), "Fishing hub actual import/cache contract is missing.");
 assert(authorityWorkflow.includes("FISHING_AUDIT_FULL: ${{ github.event_name == 'workflow_dispatch' && inputs.full == true && '1' || '0' }}"), "Fishing full URL audit must require manual dispatch; no broad scan on every fishing production deployment.");
 assert(authorityWorkflow.includes('FISHING_AUDIT_BATCH_SIZE: "120"'), "Bounded daily fishing URL audit batch limit must be retained.");
 // The visitor-facing title and introduction must remain in the route itself,

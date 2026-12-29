@@ -1,7 +1,8 @@
 import { createElement, type ComponentType } from "react";
 import { Outlet, useChildMatches } from "@tanstack/react-router";
 
-import { Route as fishingRoute, preloadFishingHubRoute } from "@/routes/fishing";
+import { Route as fishingRoute } from "@/routes/fishing";
+import { preloadFishingHubRoute } from "@/lib/fishing-hub-route-module";
 import { Route as fishingAccessRoute } from "@/routes/fishing.access";
 import { Route as fishingGuidesRoute } from "@/routes/fishing.guides";
 import { Route as fishingLakesRoute } from "@/routes/fishing.lakes";
@@ -58,7 +59,15 @@ function makeLeafOnlyParent(route: any) {
   // Without this hook the wrapper hides the preload, and a slow client
   // can replace already-rendered SSR content with a pending fallback.
   if (route === fishingRoute) {
-    Object.assign(LeafOnlyParentRoute, { preload: preloadFishingHubRoute });
+    // The build wraps the file-route component in its own split preload;
+    // await that outer route component AND the actual inner hub module.
+    const outerPreload = OriginalComponent?.preload;
+    Object.assign(LeafOnlyParentRoute, { preload: () => {
+      const hubReady = preloadFishingHubRoute();
+      return outerPreload && outerPreload !== preloadFishingHubRoute
+        ? Promise.all([hubReady, outerPreload()]).then(() => undefined)
+        : hubReady;
+    } });
   } else if (route === fishingAccessRoute && OriginalComponent?.preload) {
     Object.assign(LeafOnlyParentRoute, { preload: OriginalComponent.preload });
   }

@@ -73,7 +73,8 @@ if (!failures.length) {
     if (!slugs.includes(signal)) failures.push(`Complete species routing gate missing: ${signal}`);
   }
   if (!slugs.includes('isCompleteFishingSpeciesSlug(canonicalSlug)') || !slugs.includes('/fishing/species#species-')) failures.push("Species canonical/detail-versus-directory anchor policy is broken.");
-  for (const marker of ["const loadFishingHubModule = () => fishingHubPromise ??= import(\"@/components/fishing/FishingHub\")","component: FishingHubRouteComponent","const FishingHubRouteComponent = Object.assign(FishingHubPreloadedPage, { preload: preloadFishingHubRoute })"]) if (!fishingRoute.includes(marker)) failures.push("Fishing hub actual module split/preload contract is missing.");
+  for (const marker of ['component: FishingHubRouteComponent','import { FishingHubRouteComponent } from "@/lib/fishing-hub-route-module"']) if (!fishingRoute.includes(marker)) failures.push("Fishing hub actual module split/preload contract is missing.");
+  for (const marker of ["const loadFishingHubModule = () => fishingHubPromise ??= import(\"@/components/fishing/FishingHub\")","export const FishingHubRouteComponent = Object.assign(FishingHubPreloadedPage, { preload: preloadFishingHubRoute })"]) if (!read("src/lib/fishing-hub-route-module.tsx").includes(marker)) failures.push("Fishing hub actual dynamic import/cache contract is missing.");
   if (!hubUi.includes('to="/fishing/species"') || !hubUi.includes('fishingFoundationAnchor("species", fish.slug)')) failures.push("Fishing hub does not discover the species directory and canonical species targets.");
   if (!search.includes('fishingFoundationAnchor("species", row.slug)')) failures.push("Global fishing search does not use canonical species targets.");
   if (!internalLinks.includes('fishingFoundationAnchor("species", row.slug)')) failures.push("Fishing internal linking does not use canonical species targets.");

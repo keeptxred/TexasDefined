@@ -237,10 +237,11 @@ test("fishing hub canonical target accepts relative or absolute equivalent ancho
 test("fishing hub uses the router-owned preload before hydration and keeps descendant Outlet isolation",async()=>{
  const {readFileSync}=await import("node:fs");
  const read=path=>readFileSync(new URL("../../"+path,import.meta.url),"utf8");
- const route=read("src/routes/fishing.tsx"),hub=read("src/components/fishing/FishingHub.tsx"),leaf=read("src/lib/leaf-only-parent-routes.tsx");
- assert.ok(route.includes('const loadFishingHubModule = () => fishingHubPromise ??= import("@/components/fishing/FishingHub")'));
+ const route=read("src/routes/fishing.tsx"),helper=read("src/lib/fishing-hub-route-module.tsx"),hub=read("src/components/fishing/FishingHub.tsx"),leaf=read("src/lib/leaf-only-parent-routes.tsx");
+ assert.ok(route.includes('import { FishingHubRouteComponent } from "@/lib/fishing-hub-route-module"'));
  assert.ok(route.includes('component: FishingHubRouteComponent'));
- assert.ok(route.includes('const FishingHubRouteComponent = Object.assign(FishingHubPreloadedPage, { preload: preloadFishingHubRoute })'));
+ assert.ok(helper.includes('const loadFishingHubModule = () => fishingHubPromise ??= import("@/components/fishing/FishingHub")'));
+ assert.ok(helper.includes("export const FishingHubRouteComponent = Object.assign(FishingHubPreloadedPage, { preload: preloadFishingHubRoute })"));
  assert.ok(!route.includes('import { lazy, Suspense }')&&!route.includes('<Suspense'));
  assert.ok(route.includes('pendingComponent: () => <div')&&route.includes('role="status">Loading Texas fishing guide…</div>'));
  assert.ok(route.indexOf('if (location.pathname !== "/fishing" && location.pathname !== "/fishing/") return { nested: true as const };')<route.indexOf('const { fishSpeciesQuery'));
@@ -260,8 +261,8 @@ test("fishing hub uses the router-owned preload before hydration and keeps desce
  // the wrapper's stale preload marker. Resolve the real module late and
  // require the router await to remain pending until that actual import.
  const {stripTypeScriptTypes}=await import("node:module");
- const moduleStart=route.indexOf("type FishingHubModule ="),moduleEnd=route.indexOf("export const Route",moduleStart);
- const moduleCode=stripTypeScriptTypes(route.slice(moduleStart,moduleEnd),{mode:"strip"}).replace("export async function","async function").replace("import.meta.url",'"fixture-route-module"').replace('import("@/components/fishing/FishingHub")',"loadModule()");
+ const moduleStart=helper.indexOf("type FishingHubModule ="),moduleEnd=helper.length;
+ const moduleCode=stripTypeScriptTypes(helper.slice(moduleStart,moduleEnd),{mode:"strip"}).replace("export async function","async function").replace("export const FishingHubRouteComponent","const FishingHubRouteComponent").replace("import.meta.url",'"fixture-route-module"').replace('import("@/components/fishing/FishingHub")',"loadModule()");
  const build=new Function("loadModule","createElement","lazyRouteComponent",moduleCode+"\nreturn {preloadFishingHubRoute,FishingHubRouteComponent};");
  let loadCalls=0,resolveModule,fallbackCalls=0;
  const delayed=new Promise(resolve=>{resolveModule=resolve});
@@ -284,22 +285,24 @@ test("fishing hub uses the router-owned preload before hydration and keeps desce
  const code=leaf.slice(start,end).replace("route: any","route")
    .replace(" as PreloadableRouteComponent | undefined","").replace(" as ((context: any) => unknown) | undefined","").replace("(context: any)","(context)")
    .replaceAll("<Outlet />","createElement(Outlet)").replaceAll("(window as any)","window");
- let childMatches=[],preloads=0,release;
+ let childMatches=[],preloads=0,release,releaseOuter;
  const pending=new Promise(resolve=>{release=resolve;});
  const actualHubPreload=()=>{preloads++;return pending;};
+ const outerPending=new Promise(resolve=>{releaseOuter=resolve;});
  const original=()=>({kind:"hub"});
- original.preload=()=>{preloads++;return pending;};
+ original.preload=()=>{preloads++;return outerPending;};
  const make=()=>({options:{component:original,head:()=>({title:"hub"})},update(options){Object.assign(this.options,options);}});
  const fishing=make(),access=make(),other=make(),patched=new WeakSet();
  const outlet=()=>({kind:"outlet"}),createElement=component=>component();
  const patch=new Function("patchedRoutes","fishingRoute","fishingAccessRoute","preloadFishingHubRoute","Outlet","useChildMatches","createElement",code+"\nreturn makeLeafOnlyParent;")(patched,fishing,access,actualHubPreload,outlet,()=>childMatches,createElement);
  patch(fishing);patch(access);patch(other);patch(fishing);
- assert.equal(fishing.options.component.preload,actualHubPreload);
+ assert.notEqual(fishing.options.component.preload,actualHubPreload);
  assert.equal(access.options.component.preload,original.preload);
  assert.equal(other.options.component.preload,undefined);
  let settled=false;const awaiting=fishing.options.component.preload().then(()=>{settled=true;});
- await Promise.resolve();assert.equal(settled,false);assert.equal(preloads,1);
- release();await awaiting;assert.equal(settled,true);
+ await Promise.resolve();assert.equal(settled,false);assert.equal(preloads,2);
+ release();await Promise.resolve();await Promise.resolve();assert.equal(settled,false);
+ releaseOuter();await awaiting;assert.equal(settled,true);
  assert.deepEqual(fishing.options.component(),{kind:"hub"});
  assert.deepEqual(fishing.options.head({match:{id:"hub"},matches:[{id:"hub"}]}),{title:"hub"});
  childMatches=[{id:"child"}];
