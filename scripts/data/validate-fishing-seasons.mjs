@@ -106,7 +106,7 @@ for (const forbidden of ["the best season is", "guaranteed catch", "today's best
   if (`${route}\n${component}`.toLowerCase().includes(forbidden)) throw new Error(`Fishing Batch 12 validation failed: live/predictive claim leaked into evergreen season route (${forbidden}).`);
 }
 
-requireText(hubRoute, 'lazy(() => import("@/components/fishing/FishingHub")', "statewide fishing hub lazy boundary missing");
+requireText(hubRoute, 'component: lazyRouteComponent(() => import("@/components/fishing/FishingHub"), "FishingHubRoutePage")', "statewide fishing hub lazy boundary missing");
 requireText(hubComponent, 'href="/fishing/seasons"', "statewide fishing hub does not expose seasons engine");
 requireText(sitemap, "FISHING_SEASONS_PATH", "seasons sitemap entry missing");
 requireText(search, "fishing-directory:texas-fishing-seasons", "seasons global-search document missing");

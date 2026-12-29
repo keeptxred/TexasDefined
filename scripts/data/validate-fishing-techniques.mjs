@@ -292,7 +292,7 @@ if (files.server.includes(". sponsorship")) throw new Error("Fishing authority v
 
 for (const forbidden of ["guaranteed catch","today's best technique","affiliate pick","sponsored ranking","buy this lure"]) if (`${files.directoryRoute}\n${files.profileRoute}\n${files.directoryComponent}\n${files.profileComponent}`.toLowerCase().includes(forbidden)) throw new Error(`Fishing Batch 13 validation failed: unsupported technique claim leaked (${forbidden}).`);
 
-requireText(files.hubRoute, 'lazy(() => import("@/components/fishing/FishingHub")', "statewide hub UI split missing");
+requireText(files.hubRoute, 'component: lazyRouteComponent(() => import("@/components/fishing/FishingHub"), "FishingHubRoutePage")', "statewide hub UI split missing");
 for (const token of ['beforeLoad: ({ location })','getFishingTechniquePathNormalizationRedirect(location.pathname, location.searchStr)','throw redirect(redirectOptions)']) requireText(files.hubRoute, token, `duplicate fishing technique route hook missing ${token}`);
 for (const token of ['DUPLICATED_FISHING_TECHNIQUE_PREFIX = "/fishing/fishing/techniques/"','fishingTechniqueCanonicalPath(slug)','searchStr || ""','statusCode: 301 as const']) requireText(files.redirects, token, `duplicate fishing technique normalization policy missing ${token}`);
 if (`${files.routing}\n${files.sitemap}\n${files.publicRoutes}`.includes("/fishing/fishing/")) throw new Error("Fishing Batch 13 validation failed: malformed duplicated fishing prefix entered canonical discovery.");

@@ -73,7 +73,7 @@ if (!failures.length) {
     if (!slugs.includes(signal)) failures.push(`Complete species routing gate missing: ${signal}`);
   }
   if (!slugs.includes('isCompleteFishingSpeciesSlug(canonicalSlug)') || !slugs.includes('/fishing/species#species-')) failures.push("Species canonical/detail-versus-directory anchor policy is broken.");
-  if (!fishingRoute.includes('lazy(() => import("@/components/fishing/FishingHub")')) failures.push("Fishing hub lazy boundary is missing.");
+  if (!fishingRoute.includes('component: lazyRouteComponent(() => import("@/components/fishing/FishingHub"), "FishingHubRoutePage")')) failures.push("Fishing hub lazy boundary is missing.");
   if (!hubUi.includes('to="/fishing/species"') || !hubUi.includes('fishingFoundationAnchor("species", fish.slug)')) failures.push("Fishing hub does not discover the species directory and canonical species targets.");
   if (!search.includes('fishingFoundationAnchor("species", row.slug)')) failures.push("Global fishing search does not use canonical species targets.");
   if (!internalLinks.includes('fishingFoundationAnchor("species", row.slug)')) failures.push("Fishing internal linking does not use canonical species targets.");

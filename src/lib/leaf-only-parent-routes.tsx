@@ -49,10 +49,11 @@ function makeLeafOnlyParent(route: any) {
     return OriginalComponent ? createElement(OriginalComponent) : <Outlet />;
   }
 
-  // Forward TanStack's production split-component preload for the access
-  // directory. Keep the existing Outlet/head behavior and other routes intact.
-  // Without this hook, hydration mounts a pending fallback over the SSR form.
-  if (route === fishingAccessRoute && OriginalComponent?.preload) {
+  // Forward router-owned preloads for the fishing hub and access directory.
+  // TanStack awaits matched-route component preloads before hydration.
+  // Without this hook the wrapper hides the preload, and a slow client
+  // can replace already-rendered SSR content with a pending fallback.
+  if ((route === fishingRoute || route === fishingAccessRoute) && OriginalComponent?.preload) {
     Object.assign(LeafOnlyParentRoute, { preload: OriginalComponent.preload });
   }
 
