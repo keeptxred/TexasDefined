@@ -3,7 +3,7 @@ import type { Article } from "../types";
 /**
  * Editorial record backed by first-party operator history, family obituary,
  * county chamber, a 2025 interview with the current keepers and 2026 reporting.
- * The hero is an unaltered photograph by A Yee, IMG_2330 (2013),
+ * The hero is the full-frame photograph by A Yee, IMG_2330 (2013), re-encoded as WebP without cropping or retouching,
  * used under Creative Commons Attribution 2.0 with an explicit credit.
  * Original: https://www.flickr.com/photos/57412095@N05/10611367506/
  * License: https://creativecommons.org/licenses/by/2.0/
@@ -23,11 +23,11 @@ export const newmansCastleBellvilleArticle: Article = {
     travelRegionIds: ["gulf-coast"],
   },
   hero: {
-    src: "https://live.staticflickr.com/5526/10611367506_e2b11e7f30_h.jpg",
+    src: "/images/newmans-castle-bellville-2013-1600.webp",
     alt: "Newman's Castle outside Bellville, Texas, reflected in the moat, with corner towers and battlements; photograph taken in 2013",
     width: 1600,
     height: 1067,
-    credit: "A Yee (Arturo Yee) · IMG_2330 · 2013 · CC BY 2.0 · Flickr · https://www.flickr.com/photos/57412095@N05/10611367506/ · https://creativecommons.org/licenses/by/2.0/ · original Flickr 1600px derivative",
+    credit: "A Yee (Arturo Yee) · IMG_2330 · 2013 · CC BY 2.0 · Flickr · https://www.flickr.com/photos/57412095@N05/10611367506/ · https://creativecommons.org/licenses/by/2.0/ · Flickr 1600px rendition re-encoded as WebP, no crop or retouch",
   },
   authorId: "a-marisol",
   publishedAt: "2026-10-11",
