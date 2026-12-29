@@ -239,7 +239,8 @@ test("fishing hub uses the router-owned preload before hydration and keeps desce
  const read=path=>readFileSync(new URL("../../"+path,import.meta.url),"utf8");
  const route=read("src/routes/fishing.tsx"),hub=read("src/components/fishing/FishingHub.tsx"),leaf=read("src/lib/leaf-only-parent-routes.tsx");
  assert.ok(route.includes('component: lazyRouteComponent(() => import("@/components/fishing/FishingHub"), "FishingHubRoutePage")'));
- assert.ok(!route.includes('import { lazy, Suspense }')&&!route.includes('Loading Texas fishing guide')&&!route.includes('<Suspense'));
+ assert.ok(!route.includes('import { lazy, Suspense }')&&!route.includes('<Suspense'));
+ assert.ok(route.includes('pendingComponent: () => <div')&&route.includes('role="status">Loading Texas fishing guide…</div>'));
  assert.ok(route.indexOf('if (location.pathname !== "/fishing" && location.pathname !== "/fishing/") return { nested: true as const };')<route.indexOf('const { fishSpeciesQuery'));
  assert.ok(route.includes('head: ({ loaderData })')&&route.includes('if (loaderData && "nested" in loaderData) return { meta: [] };'));
  assert.ok(hub.includes('const hubRoute = getRouteApi("/fishing");'));

@@ -71,5 +71,6 @@ export const Route = createFileRoute("/fishing")({
   // Router-owned preload is awaited by TanStack before hydration; a nested
   // React.lazy/Suspense boundary could replace the complete SSR hub on mobile.
   component: lazyRouteComponent(() => import("@/components/fishing/FishingHub"), "FishingHubRoutePage"),
+  pendingComponent: () => <div className="mx-auto max-w-6xl px-5 py-12 text-sm text-muted-foreground" role="status">Loading Texas fishing guide…</div>,
 });
 
