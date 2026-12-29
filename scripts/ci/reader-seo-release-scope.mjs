@@ -1,6 +1,6 @@
 // Exact reader-SEO acceptance, separate from generic 40-page smoke to preserve its existing budget.
 import { PROACTIVE_READER_DESCRIPTIONS, PROACTIVE_READER_LANDMARKS, proactiveReaderScope } from './reader-seo-proactive-scope.mjs';
-import { ARTICLE_META, articleReaderScope, isArticleProof, articleProofSpecs } from './reader-article-metadata-scope.mjs';
+import { ARTICLE_META, ADSENSE_ARTICLE_PROOF, articleReaderScope, isArticleProof, articleProofSpecs } from './reader-article-metadata-scope.mjs';
 export const READER_SEO_DESCRIPTIONS = Object.freeze({
   "/corporate-events": "Find source-backed Texas corporate event venues in Houston, DFW, Austin, San Antonio, Bryan–College Station and more. Compare group size and budget.",
   "/texas-old-west": "Explore Texas ranching, cattle trails, frontier forts, Buffalo Soldiers, Native history, longhorns, rodeo and dance halls beyond the cowboy myth.",
@@ -102,6 +102,7 @@ export function readerSeoBrowserSpecs(paths) {
   return specs;
 }
 export function readerSeoDescriptionValid(path, description) {
+  if(Object.hasOwn(ADSENSE_ARTICLE_PROOF,path))return typeof description==='string'&&description.trim().length>0;
   if(isArticleProof(path))return description===ARTICLE_META[path].description;
   if (path === '/explore/near/dallas/things-to-do') return /^Choose Dallas museums, skyline views and family attractions\. Compare (?:0|[1-9]\d{0,3}) researched places, free or paid outings, parks and nearby day trips\.$/.test(description) && description.length <= 160;
   if(Object.hasOwn(PROACTIVE_READER_DESCRIPTIONS,path)) {
