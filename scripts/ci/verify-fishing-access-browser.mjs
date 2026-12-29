@@ -32,6 +32,34 @@ async function assertIndexableDocument(page,response,url){
   const robots=await page.locator('meta[name="robots"],meta[name="googlebot"]').evaluateAll(nodes=>nodes.map(x=>x.getAttribute("content")||"").join(" "));
   assert.doesNotMatch(robots+" "+(response.headers()["x-robots-tag"]||""),/noindex/i);
 }
+// Compare actual canonical destinations, not their relative/absolute spelling.
+function hubLinkWitness({html,expected,canonical,mountedBase}) {
+  function hubCanonicalTarget(raw,base,path,canonical) {
+    try{return new URL(raw,base).href===new URL(path,canonical).href;}catch{return false;}
+  }
+  const read=(doc,base)=>{
+    const counts=Object.fromEntries(expected.map(path=>[path,0]));
+    let primary=0;
+    const observed=[];
+    for(const anchor of doc.querySelectorAll("a[href]")){
+      const raw=anchor.getAttribute("href"); let target;
+      try{target=new URL(raw,base);}catch{continue;}
+      for(const path of expected){
+        if(!hubCanonicalTarget(raw,base,path,canonical))continue;
+        counts[path]++;
+        if(path==="/fishing/access"&&anchor.getAttribute("data-fishing-access-hub-entry")==="primary")primary++;
+      }
+      if(target.pathname.startsWith("/fishing")&&observed.length<100)observed.push({raw,target:target.origin+target.pathname+target.search+target.hash,text:(anchor.textContent||"").trim().slice(0,100)});
+    }
+    return {counts,primary,observed};
+  };
+  const original=new DOMParser().parseFromString(html,"text/html");
+  const rawBase=original.querySelector("base[href]")?.getAttribute("href");
+  const originalBase=rawBase?new URL(rawBase,canonical).href:canonical;
+  return {original:read(original,originalBase),mounted:read(document,mountedBase||document.baseURI),
+    scripts:[...document.querySelectorAll("script[src],link[rel=modulepreload][href]")].map(x=>x.getAttribute("src")||x.getAttribute("href")).filter(Boolean).slice(0,100),
+    rootHydrated:document.documentElement.dataset.tdRootHydrated??null};
+}
 const origin = (process.env.PRODUCTION_ORIGIN || "https://texasdefined.com").replace(/\/$/, "");
 const canonical = "https://texasdefined.com/fishing/access";
 const output = "artifacts/fishing-access-browser";
@@ -242,7 +270,7 @@ try {
 } finally {
   await plainContext.close();
 }
-const hubReaders=[];
+const hubReaders=[],hubAttempts=[];
 for(const {name,viewport,mobile} of cases){
   const context=await browser.newContext({viewport,isMobile:mobile,hasTouch:mobile});
   await context.route(/googletagmanager|google-analytics|facebook\.com\/tr|\/api\/track/i,route=>route.abort());
@@ -259,10 +287,16 @@ for(const {name,viewport,mobile} of cases){
     await assertIndexableDocument(page,response,"https://texasdefined.com/fishing");
     const measured=await measureFishingDocument(page,response);
     const expected=["/fishing/access","/fishing/lakes","/fishing/plan","/fishing/regulations","/corrections-policy"];
+    // Allow existing streamed hydration to settle; no extra navigation/request.
+    // The witness still requires exactly the canonical URL (no query, hash or alias).
+    await page.waitForFunction(({expected,canonical})=>expected.every(path=>[...document.querySelectorAll("a[href]")].some(a=>a.href===new URL(path,canonical).href)),{expected,canonical:origin+"/fishing"},{timeout:4000}).catch(()=>{});
+    const links=await page.evaluate(hubLinkWitness,{html:measured.html,expected,canonical:origin+"/fishing"});
+    hubAttempts.push({viewport:name,htmlBytes:measured.htmlBytes,navigationSizes:measured.navigationSizes,linkWitness:links});
     for(const path of expected){
-      assert.ok(await page.locator('a[href="'+path+'"]').count()>0,"missing mounted hub link "+path);
-      assert.ok(measured.html.includes('href="'+path+'"'),"missing SSR hub link "+path);
+      assert.ok(links.mounted.counts[path]>0,"missing mounted hub link "+path);
+      assert.ok(links.original.counts[path]>0,"missing SSR hub link "+path);
     }
+    assert.ok(links.mounted.primary>0&&links.original.primary>0,"missing current primary canonical access navigation witness");
     for(const needle of ["How we research Texas fishing","Texas Parks and Wildlife Department","a measured chance of catching fish","Confirm conditions with the site operator"]){
       assert.ok(measured.html.includes(needle)||measured.html.includes(needle.replaceAll("'","&#x27;")),"missing SSR source/visitor guidance "+needle);
       assert.ok((await page.locator("body").innerText()).includes(needle),"missing visible source/visitor guidance "+needle);
@@ -272,11 +306,14 @@ for(const {name,viewport,mobile} of cases){
     hubReaders.push({viewport:name,htmlBytes:measured.htmlBytes,navigationSizes:measured.navigationSizes,links:expected,a11y,errors,witness});
     if(a11y.violations.length||errors.length)failures.push("hub "+name+" WCAG/browser defects "+JSON.stringify({a11y,errors}));
     await page.screenshot({path:output+"/hub-"+name+".png",fullPage:false,animations:"disabled"});
-  }catch(error){failures.push("hub "+name+": "+String(error));}
+  }catch(error){
+    failures.push("hub "+name+": "+String(error));
+    try{await page.screenshot({path:output+"/hub-"+name+"-failure.png",fullPage:false,animations:"disabled"});}catch{}
+  }
   finally{await context.close();}
 }
 await browser.close();
-const report = { checkedAt: new Date().toISOString(), origin, canonical, receipt, documentObservations, results, hubReaders, nativeNoJavaScript, nativeDocumentWitness, failures, conditions: "Ordinary public URL; observed apex document responses are Worker-bound, no separate closing request or direct-origin claim; real desktop/mobile Chrome; retained streamed select, source-labeled access rows, four filters, detail isolation and native form submission without JavaScript" };
+const report = { checkedAt: new Date().toISOString(), origin, canonical, receipt, documentObservations, results, hubReaders, hubAttempts, nativeNoJavaScript, nativeDocumentWitness, failures, conditions: "Ordinary public URL; observed apex document responses are Worker-bound, no separate closing request or direct-origin claim; real desktop/mobile Chrome; retained streamed select, source-labeled access rows, four filters, detail isolation and native form submission without JavaScript" };
 await writeFile(output + "/report.json", JSON.stringify(report, null, 2) + "\n");
 console.log(JSON.stringify(report));
 assert.deepEqual(failures, [], "Fishing access real-browser acceptance failed");
