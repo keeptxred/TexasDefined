@@ -600,7 +600,16 @@ assert.ok(collection.includes("christmasOfferCities.has(event.city)"), "Limit re
 assert.ok(page.includes("source=%2Fevents%2Fchristmas-events"), "Christmas sponsor inquiry link must carry its origin");
 assert.ok(partnerRoute.includes("validateSearch: parsePartnerSearch") && partnerQuery.includes("sanitizePartnerSource") && partnerQuery.includes("events\\/christmas-events"), "Normalized partner query must explicitly whitelist Christmas sponsor origin");
 assert.ok(partnerForm.includes("const search = Route.useSearch()") && partnerForm.includes("sourcePath: search.source"), "Partner form must preserve router-validated sponsor attribution");
-assert.ok(partnerServer.includes("z.literal('/events/christmas-events')"), "Server must enforce Christmas inquiry source allowlist");
+assert.ok(partnerServer.includes("import { isPartnerSourcePath } from '@/lib/partner-search'") &&
+  partnerServer.includes("sourcePath: z.string().trim().max(500).refine(isPartnerSourcePath).default('/partner-with-us')"),
+  "Server must enforce the shared strict source allowlist");
+const { isPartnerSourcePath, parsePartnerSearch } = await import('../../src/lib/partner-search.ts');
+assert.equal(isPartnerSourcePath('/events/christmas-events'), true);
+assert.equal(parsePartnerSearch({ source: '/events/christmas-events' }).source, '/events/christmas-events');
+for (const unapproved of ['/events/christmas-events/other','/events/christmas-events?private=1','//example.org/events/christmas-events']) {
+  assert.equal(isPartnerSourcePath(unapproved), false);
+  assert.equal(parsePartnerSearch({ source: unapproved }).source, '/partner-with-us');
+}
 assert.ok(!page.includes("adsbygoogle"), "Do not activate unapproved AdSense on Christmas calendars");
 assert.ok(monetizationPolicy.includes("AdSense is not approved"), "Retain actual AdSense approval status in Christmas policy");
 assert.ok(christmasLiveVerifier.includes("expectedActiveCommunityCount") && christmasLiveVerifier.includes("remainingCommunityEvents"), "Live smoke must reconcile source-qualified active Christmas dates, rather than expire on hard-coded past events");

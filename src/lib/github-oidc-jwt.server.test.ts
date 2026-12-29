@@ -22,7 +22,9 @@ test('only an RSA-signed, unexpired, audience-bound, exact protected-main workfl
     repository: 'keeptxred/TexasDefined',
     ref: 'refs/heads/main',
     workflow_ref: 'keeptxred/TexasDefined/.github/workflows/sync-partner-referral-analytics.yml@refs/heads/main',
-    sub: 'repo:keeptxred/TexasDefined:ref:refs/heads/main',
+    sub: 'repo:keeptxred@297184890/TexasDefined@1322492268:ref:refs/heads/main',
+    repository_owner_id: '297184890',
+    repository_id: '1322492268',
     event_name: 'schedule',
     iat: nowS - 10, exp: nowS + 300,
   };
@@ -34,6 +36,14 @@ test('only an RSA-signed, unexpired, audience-bound, exact protected-main workfl
   };
   const valid = await sign();
   assert.equal(await verifyCjGitHubOidc(valid, mockFetch as typeof fetch, now), true);
+  assert.equal(await verifyCjGitHubOidc(await sign({ ...claims, event_name: 'workflow_dispatch' }), mockFetch as typeof fetch, now), true);
+  assert.equal(await verifyCjGitHubOidc(await sign({ ...claims, sub: 'repo:keeptxred/TexasDefined:ref:refs/heads/main' }), mockFetch as typeof fetch, now), false);
+  assert.equal(await verifyCjGitHubOidc(await sign({ ...claims, sub: 'repo:keeptxred@297184891/TexasDefined@1322492268:ref:refs/heads/main' }), mockFetch as typeof fetch, now), false);
+  assert.equal(await verifyCjGitHubOidc(await sign({ ...claims, sub: 'repo:keeptxred@297184890/TexasDefined@1322492269:ref:refs/heads/main' }), mockFetch as typeof fetch, now), false);
+  assert.equal(await verifyCjGitHubOidc(await sign({ ...claims, repository_owner_id: '297184891' }), mockFetch as typeof fetch, now), false);
+  assert.equal(await verifyCjGitHubOidc(await sign({ ...claims, repository_id: '1322492269' }), mockFetch as typeof fetch, now), false);
+  assert.equal(await verifyCjGitHubOidc(await sign({ ...claims, repository_id: undefined }), mockFetch as typeof fetch, now), false);
+  assert.equal(await verifyCjGitHubOidc(await sign({ ...claims, sub: 'repo:keeptxred@297184890/TexasDefined@1322492268:environment:texasdefined-publication' }), mockFetch as typeof fetch, now), false);
   assert.equal(await verifyCjGitHubOidc(await sign({ ...claims, aud: 'another-service' }), mockFetch as typeof fetch, now), false);
   assert.equal(await verifyCjGitHubOidc(await sign({ ...claims, ref: 'refs/heads/attacker' }), mockFetch as typeof fetch, now), false);
   assert.equal(await verifyCjGitHubOidc(await sign({ ...claims, workflow_ref: 'rogue.yml' }), mockFetch as typeof fetch, now), false);

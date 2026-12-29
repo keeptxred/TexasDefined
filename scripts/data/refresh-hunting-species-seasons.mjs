@@ -50,7 +50,7 @@ export function reconcile(stored,html,date){
   if(stored.seasonYear===updated.seasonYear&&sections.every((s,i)=>s.rows.every((r,j)=>r.dates===stored.sections[i].rows[j].dates)))return null;
   return updated;
 }
-const transientTransportCodes=new Set(['EAI_AGAIN','ECONNRESET','ETIMEDOUT','UND_ERR_CONNECT_TIMEOUT','UND_ERR_HEADERS_TIMEOUT','UND_ERR_BODY_TIMEOUT','UND_ERR_SOCKET']);
+const transientTransportCodes=new Set(['EAI_AGAIN','ECONNREFUSED','ECONNRESET','ETIMEDOUT','UND_ERR_CONNECT_TIMEOUT','UND_ERR_HEADERS_TIMEOUT','UND_ERR_BODY_TIMEOUT','UND_ERR_SOCKET']);
 export async function fetchOfficialSeasonHtml(url,{fetchImpl=fetch,wait=ms=>new Promise(resolve=>setTimeout(resolve,ms)),log=message=>console.warn(message)}={}){
   // Only the identical official URL and one additional bounded attempt on a named
   // transient transport error. Do not retry status denials or semantic failures.

@@ -55,6 +55,23 @@ test('one recognized transient retry is exact same official URL, bounded',async(
 test('repeated transport error remains a hard source failure after exactly two calls',async()=>{
  let calls=0;await assert.rejects(fetchOfficialSeasonHtml(source,{fetchImpl:async()=>{calls++;throw transport('UND_ERR_CONNECT_TIMEOUT')},wait:async()=>{},log:()=>{}}),/attempt 2\/2.*UND_ERR_CONNECT_TIMEOUT/);assert.equal(calls,2);
 });
+test('observed ECONNREFUSED permits only one identical official transport retry',async()=>{
+ const attempts=[],warnings=[],waits=[];
+ const html=await fetchOfficialSeasonHtml(source,{fetchImpl:async(url,options)=>{attempts.push([url,options.headers['user-agent'],Boolean(options.signal)]);if(attempts.length===1)throw transport('ECONNREFUSED');return good();},wait:async ms=>waits.push(ms),log:m=>warnings.push(m)});
+ assert.equal(html.length,6013);
+ assert.deepEqual(attempts,[[source,'TexasDefined-species-seasons/1.0',true],[source,'TexasDefined-species-seasons/1.0',true]]);
+ assert.deepEqual(waits,[1500]);assert.match(warnings[0],/ECONNREFUSED.*same-source retry/);
+});
+test('repeated ECONNREFUSED remains a hard source failure after exactly two calls',async()=>{
+ let calls=0;const waits=[];
+ await assert.rejects(fetchOfficialSeasonHtml(source,{fetchImpl:async()=>{calls++;throw transport('ECONNREFUSED')},wait:async ms=>waits.push(ms),log:()=>{}}),/attempt 2\/2.*ECONNREFUSED/);
+ assert.equal(calls,2);assert.deepEqual(waits,[1500]);
+});
+test('ECONNREFUSED followed by HTTP denial still fails closed; no third attempt',async()=>{
+ let calls=0;const waits=[];
+ await assert.rejects(fetchOfficialSeasonHtml(source,{fetchImpl:async()=>{calls++;if(calls===1)throw transport('ECONNREFUSED');return {...good(),ok:false,status:403};},wait:async ms=>waits.push(ms),log:()=>{}}),/attempt 2\/2.*HTTP 403/);
+ assert.equal(calls,2);assert.deepEqual(waits,[1500]);
+});
 test('unknown transport, HTTP denial, untrusted redirect, non-HTML and short response never retry',async()=>{
  for(const [fn,re] of [[async()=>{throw transport('ENOTFOUND')},/ENOTFOUND/],[async()=>({...good(),ok:false,status:403}),/HTTP 403/],[async()=>({...good(),url:'https://example.test/'}),/untrusted/],[async()=>({...good(),headers:new Headers({'content-type':'application/json'})}),/untrusted/],[async()=>({...good(),text:async()=>'<html/>'}),/Short TPWD response/]]){
   let calls=0;await assert.rejects(fetchOfficialSeasonHtml(source,{fetchImpl:async()=>{calls++;return fn()},wait:async()=>assert.fail('unexpected retry'),log:()=>assert.fail('unexpected warning')}),re);assert.equal(calls,1);

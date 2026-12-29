@@ -51,7 +51,7 @@ test("GCM's own admission page must preserve separate holiday closures and 9–1
 
 test("four first-party exhibit and theater claims have bounded regression evidence", () => {
   for (const [url, visible, withdrawn] of [
-    ["https://www.moodygardens.com/attractions/aquarium-pyramid", "Jellyfish Gallery Coral Reef Lab Flower Garden Banks", "Flower Garden Banks"],
+    ["https://www.moodygardens.com/attractions/aquarium-pyramid", "Jellyfish Gallery Coral Reef Lab Flower Garden Banks Public Penguin Encounter Public Jelly Lab Tour Feed the Stingrays", "Flower Garden Banks"],
     ["https://www.moodygardens.com/attractions/rainforest-pyramid", "Giant River Otters Nightfall Sunrise Gallery", "Nightfall"],
     ["https://www.galvestoncm.org/exhibits", "Our Town Room to Grow Tinker Workshop", "Room to Grow"],
   ]) {
@@ -60,6 +60,14 @@ test("four first-party exhibit and theater claims have bounded regression eviden
     assert.deepEqual(validateOperatorEvidence(source, html("<p>" + visible + "</p>")), []);
     const changed = visible.replace(withdrawn, "");
     assert.ok(validateOperatorEvidence(source, html("<p>" + changed + "</p>")).some(e => e.includes(withdrawn)), url);
+    if (url.endsWith("/aquarium-pyramid")) {
+      for (const marker of ["Public Penguin Encounter", "Public Jelly Lab Tour", "Feed the Stingrays"]) {
+        const absent = visible.replace(marker, "");
+        assert.ok(validateOperatorEvidence(source, html("<p>" + absent + "</p>")).some(e => e.includes(marker)), marker);
+        const scriptOnly = html("<p>" + absent + "</p>") + "<script>" + marker + "</script>";
+        assert.ok(validateOperatorEvidence(source, scriptOnly).some(e => e.includes(marker)), marker + " script-only");
+      }
+    }
   }
 });
 

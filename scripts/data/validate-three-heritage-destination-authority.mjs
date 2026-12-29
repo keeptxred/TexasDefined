@@ -89,7 +89,7 @@ includes(monitor, [
   'heritageDestinationMonitorRows', 'https://tspb.texas.gov/plan/tours/tours.html',
   'https://www.lbjlibrary.org/exhibitions',
   'https://www.nps.gov/saan/planyourvisit/guided-programs.htm',
-  'sourceIndex(offers, [...operators, ...reviewedAttractionMonitorRows(reviewed), ...heritageDestinationMonitorRows])',
+  'sourceIndex(offers, [...operators, ...reviewedAttractionMonitorRows(reviewed), ...heritageDestinationMonitorRows, ...magnoliaVisitorMonitorRows])',
 ], "Weekly source-drift review");
 const workflow = read(".github/workflows/destination-visitor-fact-freshness.yml");
 includes(workflow, [
