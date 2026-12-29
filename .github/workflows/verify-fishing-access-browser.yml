@@ -64,7 +64,7 @@ jobs:
           CHROME_BIN="$(command -v google-chrome || command -v chromium || command -v chromium-browser)"
           test -n "$CHROME_BIN"
           echo "CHROME_BIN=$CHROME_BIN" >> "$GITHUB_ENV"
-          npm install --prefix /tmp/texasdefined-fishing-access-qa --no-save --no-package-lock --ignore-scripts playwright-core@1.56.1
+          npm install --prefix /tmp/texasdefined-fishing-access-qa --no-save --no-package-lock --ignore-scripts playwright-core@1.56.1 axe-core@4.10.3
       - name: Inspect ordinary access page in desktop/mobile real Chrome
         run: node scripts/ci/verify-fishing-access-browser.mjs
       - name: Preserve screenshots and machine-readable results
