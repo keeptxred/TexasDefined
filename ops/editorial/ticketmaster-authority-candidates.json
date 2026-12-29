@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-28T21:33:39.726Z",
+  "fetchedAt": "2026-12-29T18:55:12.735Z",
   "candidates": [
     {
       "name": "15th Annual Hip Hop Cowboys Spring Rodeo",
@@ -72,6 +72,33 @@
         "https://www.ticketmaster.com/behind-the-chutes-tour-experience-san-san-antonio-texas-02-24-2027/event/3A00658900378861",
         "https://www.ticketmaster.com/behind-the-chutes-tour-experience-san-san-antonio-texas-02-25-2027/event/3A006589003C8869",
         "https://www.ticketmaster.com/behind-the-chutes-tour-experience-san-san-antonio-texas-02-26-2027/event/3A0065890041887A"
+      ],
+      "status": "requires-organizer-verification",
+      "evidence": {
+        "organizerUrl": null,
+        "recurrenceVerified": false,
+        "currentScheduleVerified": false,
+        "imageRightsVerified": false
+      },
+      "publicationAllowed": false
+    },
+    {
+      "name": "Bell County PRCA Rodeo",
+      "city": "Belton",
+      "dates": [
+        "2027-02-12",
+        "2027-02-13"
+      ],
+      "venues": [
+        "Huntington Bank Expo"
+      ],
+      "ticketmasterIds": [
+        "Z7r9jZ1AAk9k7",
+        "Z7r9jZ1AAk9kA"
+      ],
+      "officialTicketUrls": [
+        "https://www.ticketmaster.com/event/Z7r9jZ1AAk9k7",
+        "https://www.ticketmaster.com/event/Z7r9jZ1AAk9kA"
       ],
       "status": "requires-organizer-verification",
       "evidence": {
