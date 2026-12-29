@@ -139,6 +139,25 @@ for (const marker of ['historicAuthorityGuides', '{historicAuthorityGuides.lengt
     if (!same(dedup([...embedded, ...supplement]), intended))
       failures.push('BB35 related-reading href/label/description depends on registry load order');
   }
+  // Frontier Forts failed both desktop and mobile production hydration with
+  // different related-reading lists; preserve existing unique links in SSR order.
+  const fortsKey = 'texas-frontier-forts-road-trip';
+  const forts = readEmbedded(fs.readFileSync(fixtureRoot + fortsKey + '.ts', 'utf8'));
+  const fortsExpansion = ['buffaloSoldiersLink','redRiverWarLink'].map((name) => named(lazy, name));
+  const fortsMuseum = [named(museum, 'visitorGuide')];
+  if (!lazy.includes('"' + fortsKey + '": [buffaloSoldiersLink, redRiverWarLink]') ||
+      !museum.includes('"' + fortsKey + '": [visitorGuide]') ||
+      !repositories.includes('const standaloneArticle = await loadStandaloneEvergreenArticle') ||
+      fs.readFileSync('src/data/article-internal-links.ts', 'utf8').includes('"' + fortsKey + '"'))
+    failures.push('Frontier forts supplemental registry changed; re-evaluate first-render links');
+  const fortsOriginal = forts.slice(0, 9);
+  const fortsIntended = dedup([...fortsOriginal, ...fortsExpansion, ...fortsMuseum]);
+  if (fortsOriginal.length !== 9 || forts.length !== 12 || !same(forts, fortsIntended))
+    failures.push('Frontier forts must embed all three unique supplemental links in existing SSR order');
+  for (const supplement of [[], fortsExpansion, fortsMuseum, [...fortsExpansion, ...fortsMuseum], [...fortsMuseum, ...fortsExpansion]]) {
+    if (!same(dedup([...forts, ...supplement]), fortsIntended))
+      failures.push('Frontier forts related-reading href/label/description depends on registry load order');
+  }
   const healthy = readEmbedded(uss);
   if (healthy.length !== 8 || dedup([...healthy, ...museums]).length !== 9)
     failures.push('USS 1895 healthy control link contract changed');

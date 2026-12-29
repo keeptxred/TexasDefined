@@ -5,7 +5,7 @@ import { execFileSync } from 'node:child_process';
 import { baselineFromLedger, buildChangePlan, REPRESENTATIVE_PATHS, PAGE_BUDGET, TEXAS_CULTURE_AUTHORITY_PAGES } from './production-change-scope.mjs';
 import { readerSeoDescriptionValid, READER_SEO_DESCRIPTIONS, READER_SEO_LANDMARKS, readerSeoPaths, readerSeoBrowserSpecs } from './reader-seo-release-scope.mjs';
 import { PROACTIVE_SCOPE_FILE, PROACTIVE_READER_GROUPS } from './reader-seo-proactive-scope.mjs';
-import { ARTICLE_PROOF_FILE, ARTICLE_PROOF_REGISTRATION, ARTICLE_META, ARTICLE_SOURCE, ADSENSE_ARTICLE_PROOF, ADSENSE_ARTICLE_REGISTRATION, ADSENSE_ARTICLE_FOOTER, validateArticleProof, BATTLESHIP_DIAGNOSTIC_FILE, BATTLESHIP_DIAGNOSTIC_REGISTRATION, BATTLESHIP_CUMULATIVE_REGISTRATION, ANGI_HYDRATION_REPAIR_FILES, ANGI_CUMULATIVE_REGISTRATION, BATTLESHIP_RELATED_REPAIR_FILES, BATTLESHIP_RELATED_CUMULATIVE_REGISTRATION } from './reader-article-metadata-scope.mjs';
+import { ARTICLE_PROOF_FILE, ARTICLE_PROOF_REGISTRATION, ARTICLE_META, ARTICLE_SOURCE, ADSENSE_ARTICLE_PROOF, ADSENSE_ARTICLE_REGISTRATION, ADSENSE_FRONTIER_CUMULATIVE_REGISTRATION, ADSENSE_ARTICLE_FOOTER, validateArticleProof, BATTLESHIP_DIAGNOSTIC_FILE, BATTLESHIP_DIAGNOSTIC_REGISTRATION, BATTLESHIP_CUMULATIVE_REGISTRATION, ANGI_HYDRATION_REPAIR_FILES, ANGI_CUMULATIVE_REGISTRATION, BATTLESHIP_RELATED_REPAIR_FILES, BATTLESHIP_RELATED_CUMULATIVE_REGISTRATION } from './reader-article-metadata-scope.mjs';
 import { verifyChangedPages, assertKatyFootballContents, assertLoneStarFootballContents, assertPortArthurFestivalGateFacts, assertCompleted2026EventFacts, galvestonFactsDate, galvestonEditorialDate } from './verify-changed-production-pages.mjs';
 import { createProductionPageFetch } from './reuse-production-page.mjs';
 await import('./angi-article-hydration.test.mjs');
@@ -1514,6 +1514,14 @@ test('eleven article AdSense content refresh is an exact separate 18-case regist
   assert.equal(cases.filter(c=>c.width===390).length,11);
   assert.equal(cases.filter(c=>c.width===1366).length,7);
   assert.ok(cases.every(c=>c.origin==='https://texasdefined.com'));
+  const combined=ADSENSE_FRONTIER_CUMULATIVE_REGISTRATION;
+  assert.equal(combined.length,20);
+  assert.deepEqual(readerSeoPaths(combined),paths);
+  assert.deepEqual(readerSeoPaths([...combined].reverse()),paths);
+  assert.deepEqual(readerSeoBrowserSpecs(readerSeoPaths(combined)),cases);
+  for(const f of ADSENSE_ARTICLE_REGISTRATION.filter(x=>x!==ARTICLE_PROOF_FILE))assert.throws(()=>readerSeoPaths(combined.filter(x=>x!==f)),/isolated four-path/);
+  for(const f of ['src/routes/corporate-events.tsx','scripts/ci/production-change-scope.mjs',combined[0]])assert.throws(()=>readerSeoPaths([...combined,f]),/isolated four-path/);
+  assert.deepEqual(readerSeoPaths([combined.at(-1)]),[]);
   for(const f of ADSENSE_ARTICLE_REGISTRATION.filter(x=>x!==ARTICLE_PROOF_FILE))assert.throws(()=>readerSeoPaths(ADSENSE_ARTICLE_REGISTRATION.filter(x=>x!==f)),/isolated four-path/);
   assert.throws(()=>readerSeoPaths([...ADSENSE_ARTICLE_REGISTRATION,'src/routes/corporate-events.tsx']),/isolated four-path/);
   for(const [p,row] of Object.entries(ADSENSE_ARTICLE_PROOF)){
