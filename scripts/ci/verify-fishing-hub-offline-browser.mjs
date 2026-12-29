@@ -84,6 +84,7 @@ try{
    await context.route("**/*",async route=>{
      const req=route.request(),u=new URL(req.url()),type=req.resourceType();
      if(u.origin===origin){
+      if(spec.mobile&&req.method()==="GET"&&/^\/assets\/FishingHub-[A-Za-z0-9_-]+\.js$/.test(u.pathname)){row.delayedHubAssets=(row.delayedHubAssets??[]);row.delayedHubAssets.push(u.pathname);await new Promise(resolve=>setTimeout(resolve,600));}
       // Never submit application telemetry or commerce. Real reads/routes remain.
       if(req.method()==="GET"||req.method()==="HEAD"||u.pathname.startsWith("/_serverFn/"))return route.continue();
       if(/^\/api\/(analytics|track)(\/|$)/.test(u.pathname)){row.blockedResources.push(type);return route.abort();}
@@ -130,7 +131,15 @@ try{
    assert.equal(row.documentCount,1);
    assert.equal(row.denials.length,0,"Unrecognized request; fixture result withheld");
    assert.ok(row.afterNineteenSeconds.routerTrace.length,"Actual client router trace unavailable");
-   row.state=row.afterNineteenSeconds.root==="1"&&paths.every(p=>row.afterFourSeconds.mounted[p]>0&&row.afterNineteenSeconds.mounted[p]>0)&&!row.errors.length?"passed":"hydration-failure";
+   const moduleTrace=row.afterNineteenSeconds.moduleTrace,domTrace=row.afterNineteenSeconds.domTrace;
+   const start=moduleTrace.find(x=>x.event==="preload-start"),evaluated=moduleTrace.find(x=>x.event==="hub-module-evaluated"),resolved=moduleTrace.find(x=>x.event==="preload-resolved");
+   row.preloadCausality={start:start?.ms,moduleEvaluated:evaluated?.ms,resolved:resolved?.ms};
+   const rootReady=domTrace.find(x=>x.root==="1");
+   const postHydrationLoss=domTrace.filter(x=>x.root==="1"&&(!x.h1||x.pending));
+   row.postHydrationLoss=postHydrationLoss;
+   const goodTiming=start&&evaluated&&resolved&&start.ms<=resolved.ms&&evaluated.ms<=resolved.ms&&rootReady&&resolved.ms<=rootReady.ms;
+   const delayObserved=spec.mobile?(row.delayedHubAssets?.length===1):!row.delayedHubAssets?.length;
+   row.state=row.afterNineteenSeconds.root==="1"&&paths.every(p=>row.afterFourSeconds.mounted[p]>0&&row.afterNineteenSeconds.mounted[p]>0)&&!row.errors.length&&!postHydrationLoss.length&&goodTiming&&delayObserved?"passed":"hydration-failure";
 
   }catch(e){row.state="fixture-or-runtime-blocked";row.failure=String(e).slice(0,1500)}
   finally{await context?.close();await mf?.dispose()}

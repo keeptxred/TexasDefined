@@ -1,3 +1,4 @@
+import { createElement } from "react";
 import { createFileRoute, lazyRouteComponent, redirect } from "@tanstack/react-router";
 
 import { texasDefinedBrand } from "@/brand/texasdefined";
@@ -14,6 +15,30 @@ import { buildMeta, canonicalLink } from "@/lib/seo";
  * to="/fishing/plan" · to="/fishing/compare" · to="/fishing/seasons" · to="/fishing/techniques"
  * to="/fishing/guides" · to="/fishing/access" · to="/fishing/services"
  */
+
+// One real dynamic module promise shared by the router preload and the reader.
+// A resolved TanStack preload marker is not proof of this separate module being
+// evaluated. Keep a synchronously renderable component after that actual import.
+type FishingHubModule = typeof import("@/components/fishing/FishingHub");
+let fishingHubModule: FishingHubModule | undefined;
+let fishingHubPromise: Promise<FishingHubModule> | undefined;
+const loadFishingHubModule = () => fishingHubPromise ??= import("@/components/fishing/FishingHub").then(module => {
+  fishingHubModule = module;
+  return module;
+});
+const FishingHubLazyFallback = lazyRouteComponent(loadFishingHubModule, "FishingHubRoutePage");
+export async function preloadFishingHubRoute() {
+  try {
+    await loadFishingHubModule();
+  } catch {
+    // Retain the standard TanStack module/error recovery on genuine failure.
+    await FishingHubLazyFallback.preload?.();
+  }
+}
+function FishingHubPreloadedPage() {
+  return createElement(fishingHubModule?.FishingHubRoutePage ?? FishingHubLazyFallback);
+}
+const FishingHubRouteComponent = Object.assign(FishingHubPreloadedPage, { preload: preloadFishingHubRoute });
 
 export const Route = createFileRoute("/fishing")({
   beforeLoad: ({ location }) => {
@@ -70,7 +95,7 @@ export const Route = createFileRoute("/fishing")({
   },
   // Router-owned preload is awaited by TanStack before hydration; a nested
   // React.lazy/Suspense boundary could replace the complete SSR hub on mobile.
-  component: lazyRouteComponent(() => import("@/components/fishing/FishingHub"), "FishingHubRoutePage"),
+  component: FishingHubRouteComponent,
   pendingComponent: () => <div className="mx-auto max-w-6xl px-5 py-12 text-sm text-muted-foreground" role="status">Loading Texas fishing guide…</div>,
 });
 
