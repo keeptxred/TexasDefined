@@ -2,6 +2,7 @@ import { createServerFn } from '@tanstack/react-start';
 import { z } from 'zod';
 
 import { savePartnerInquiry } from '@/data/partner-inquiry.server';
+import { isPartnerSourcePath } from '@/lib/partner-search';
 
 const partnerInquirySchema = z.object({
   contactName: z.string().trim().min(2).max(120),
@@ -16,11 +17,7 @@ const partnerInquirySchema = z.object({
   desiredStartDate: z.union([z.literal(''), z.string().regex(/^\d{4}-\d{2}-\d{2}$/)]).default(''),
   objectives: z.string().trim().min(20).max(3000),
   notes: z.string().trim().max(3000).default(''),
-  sourcePath: z.union([
-    z.string().trim().max(500).regex(/^\/(?:partner-with-us|sports-venues|sports-venue\/[a-z0-9-]+|texas-high-school-football-(?:teams|districts)\/[a-z0-9-]+)$/),
-    z.literal('/things-unique-to-texas/texas-brands'),
-    z.literal('/events/christmas-events'),
-  ]).default('/partner-with-us'),
+  sourcePath: z.string().trim().max(500).refine(isPartnerSourcePath).default('/partner-with-us'),
   addressLine2: z.string().max(200).default(''),
 });
 
