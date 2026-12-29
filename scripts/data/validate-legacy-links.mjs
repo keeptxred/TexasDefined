@@ -70,6 +70,15 @@ function isIntentionalCrossSiteReference(file) {
   return ALLOWED_FILES.has(file) || ALLOWED_PREFIXES.some((prefix) => file.startsWith(prefix));
 }
 
+// Permit exactly the existing non-display acquisition classifier statement.
+// This is a privacy-safe cohort label, not a link, page brand, or permission
+// for any other reference in this file or any other file.
+function isIntentionalAcquisitionAttribution(file, label, line) {
+  return file === "src/platform/acquisition-source.ts" &&
+    (label === "KeepTXRed domain" || label === "KeepTXRed brand") &&
+    line.trim() === "if (host === 'keeptxred.com' || utm === 'keeptxred') return 'keeptxred';";
+}
+
 async function collectFiles(directory) {
   const entries = await readdir(directory, { withFileTypes: true });
   const files = [];
@@ -100,7 +109,7 @@ for (const file of files) {
     pattern.lastIndex = 0;
     for (let index = 0; index < lines.length; index += 1) {
       pattern.lastIndex = 0;
-      if (pattern.test(lines[index])) {
+      if (pattern.test(lines[index]) && !isIntentionalAcquisitionAttribution(relativeFile, label, lines[index])) {
         failures.push({
           file: relativeFile,
           line: index + 1,
