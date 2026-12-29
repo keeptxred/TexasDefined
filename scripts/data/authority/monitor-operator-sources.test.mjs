@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {
-  sourceIndex, normalizedSourceFingerprint, reconcile, sourceByteLimit, readBoundedHtml, reviewedAttractionMonitorRows, heritageDestinationMonitorRows, heritageExhibitionDeadlineAlerts, sutiQuarterlyReviewDue, sanAugustineQuarterlyReviewDue,
+  sourceIndex, normalizedSourceFingerprint, reconcile, magnoliaVisitorMonitorRows, sourceByteLimit, readBoundedHtml, reviewedAttractionMonitorRows, heritageDestinationMonitorRows, heritageExhibitionDeadlineAlerts, sutiQuarterlyReviewDue, sanAugustineQuarterlyReviewDue,
 } from "./monitor-operator-sources.mjs";
 
 const html = (text) => "<html><body><main><h1>Operator experience</h1><p>" +
@@ -135,7 +135,11 @@ test("Alvin museum and shared city/county visitor sources retain bounded weekly 
   const offers = await read("../../../src/data/authority/experience-offers.json");
   const operators = await read("../../../src/data/authority/independent-operators.json");
   const attraction = reviewedAttractionMonitorRows(await readFile(new URL("../../../src/data/reviewed-attraction-authorities.ts", import.meta.url), "utf8"));
-  assert.ok(sourceIndex(offers, [...operators, ...attraction, ...heritageDestinationMonitorRows]).length <= 50);
+  const baseline = sourceIndex(offers, [...operators, ...attraction, ...heritageDestinationMonitorRows]);
+  const withMagnolia = sourceIndex(offers, [...operators, ...attraction, ...heritageDestinationMonitorRows, ...magnoliaVisitorMonitorRows]);
+  assert.equal(baseline.length, 49); assert.equal(withMagnolia.length, 51);
+  assert.deepEqual(withMagnolia.filter(row=>!baseline.some(prior=>prior.url===row.url)).map(row=>row.url).sort(), magnoliaVisitorMonitorRows.map(row=>row.sourceUrl).sort());
+  assert.throws(()=>sourceIndex(offers,[...operators,...attraction,...heritageDestinationMonitorRows,...magnoliaVisitorMonitorRows,{sourceUrl:"https://example.org/unapproved",checkedAt:"2026-12-29"}]),/bounded scope/);
 });
 
 

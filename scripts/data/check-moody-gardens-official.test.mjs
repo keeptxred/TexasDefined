@@ -187,6 +187,11 @@ test("Moody Gardens editorial consolidates museum tickets into one sourced decis
   assert.match(guide, /9 to 10 AM is reserved for museum members/);
   assert.match(guide, /Two adults and two children ages 4–12 would pay \$60 before discounts/);
   assert.match(guide, /Thanksgiving Day/);
+  assert.match(guide, /Aquarium admission or an animal encounter\?/);
+  assert.match(guide, /Do not assume an attraction pass reserves an encounter/);
+  const aquarium = targetSources.find(row=>row.url.includes("/attractions/aquarium-pyramid"));
+  assert.ok(aquarium);
+  for (const marker of ["Public Penguin Encounter","Public Jelly Lab Tour","Feed the Stingrays"]) assert.ok(aquarium.markers.includes(marker));
   assert.doesNotMatch(guide, /const currentNotes/);
   assert.doesNotMatch(curation, /According to Moody Gardens, guests age 2 and older need/);
   assert.match(route, /showEntryPlanning && destination.slug !== "moody-gardens"/);

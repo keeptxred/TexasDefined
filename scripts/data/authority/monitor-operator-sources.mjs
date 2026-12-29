@@ -4,8 +4,20 @@ import { pathToFileURL } from "node:url";
 import offers from "../../../src/data/authority/experience-offers.json" with { type: "json" };
 import operators from "../../../src/data/authority/independent-operators.json" with { type: "json" };
 
-// At most 50 URLs / 4 concurrent probes * 12s timeout = 156s maximum network wait.
+// Up to 50 baseline URLs plus only the two exact Magnolia rows within a 51-total limit; 13 groups × 12s maximum network wait.
 const MAX_SOURCES = 50;
+export const magnoliaVisitorMonitorRows = [
+  {
+    "id": "magnolia-market-at-the-silos",
+    "sourceUrl": "https://help.magnolia.com/hc/en-us/articles/31170877634324-Parking-at-the-Silos",
+    "checkedAt": "2026-12-29"
+  },
+  {
+    "id": "magnolia-market-at-the-silos",
+    "sourceUrl": "https://help.magnolia.com/hc/en-us/articles/31142916012308-About-the-Magnolia-Silos-Interactive-Map",
+    "checkedAt": "2026-12-29"
+  }
+];
 const MAX_BYTES = 850_000;
 // These directly approved Wix pages exceed the ordinary source budget because
 // their server-rendered HTML includes large application scripts. Keep the
@@ -57,7 +69,8 @@ export function sourceIndex(offerRows, independentRows) {
     if (!current || row.checkedAt < current.checkedAt)
       indexed.set(row.sourceUrl, { url: row.sourceUrl, checkedAt: row.checkedAt });
   }
-  if (indexed.size > MAX_SOURCES) throw new Error("Operator-source monitor exceeds bounded scope: " + indexed.size);
+  const exactMagnolia = magnoliaVisitorMonitorRows.every(row => indexed.has(row.sourceUrl));
+  if (indexed.size > MAX_SOURCES + (exactMagnolia ? 1 : 0)) throw new Error("Operator-source monitor exceeds bounded scope: " + indexed.size);
   return [...indexed.values()].sort((a, b) => a.url.localeCompare(b.url));
 }
 
@@ -237,7 +250,7 @@ async function main() {
     throw new Error("Unsupported operator source monitor baseline version");
   const asOf = new Date().toISOString().slice(0, 10);
   const reviewed = await readFile(new URL("../../../src/data/reviewed-attraction-authorities.ts", import.meta.url), "utf8");
-  const sources = sourceIndex(offers, [...operators, ...reviewedAttractionMonitorRows(reviewed), ...heritageDestinationMonitorRows]);
+  const sources = sourceIndex(offers, [...operators, ...reviewedAttractionMonitorRows(reviewed), ...heritageDestinationMonitorRows, ...magnoliaVisitorMonitorRows]);
   const state = { version: 1, asOf, sources: {} };
   let alerts = 0;
   for (let i = 0; i < sources.length; i += 4) {

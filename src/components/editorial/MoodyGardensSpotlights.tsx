@@ -120,6 +120,11 @@ export function MoodyGardensSpotlights() {
               Buy for the itinerary you can actually complete. Moody Gardens offers individual-attraction admission, a combined Aquarium + Rainforest ticket and a broader Value Pass. Compare the eligible attractions and date-specific checkout totals before you pay: a Value Pass is not automatically the best deal for a shorter stop.
             </p>
             <div className="mt-6 border-t border-border pt-5">
+              <h3 className="font-display text-xl">Aquarium admission or an animal encounter?</h3>
+              <p className="mt-2 text-sm leading-6 text-muted-foreground">For penguins, seals, sharks and the Caribbean tunnel, start with ordinary Aquarium Pyramid admission. If your group wants a closer experience, Moody Gardens also lists public and private penguin encounters, a jelly laboratory tour and stingray feeding. These are distinct bookable experiences; check age, group size, admission inclusion, available times and total price before paying. Do not assume an attraction pass reserves an encounter.</p>
+              <a href="https://www.moodygardens.com/attractions/aquarium-pyramid" target="_blank" rel="noreferrer noopener" className="mt-3 inline-block text-sm font-semibold text-primary underline underline-offset-4">Compare official Aquarium Pyramid encounters and tickets</a>
+            </div>
+            <div className="mt-6 border-t border-border pt-5">
               <h3 className="font-display text-xl">Holiday day-of attraction calendar</h3>
               <p className="mt-2 text-sm leading-6 text-muted-foreground">
                 Holiday in the Gardens operates November 21, 2026–January 2, 2027, but the entire campus does not share one schedule. The operator lists ICE LAND from noon to 10 p.m. and the Holiday Lights Trail from 5:30 to 10 p.m. on its daily calendar. The Holiday Evening Pass is valid only after 4 p.m.; ice skate rental is additional. Do not use the evening start time as the opening time for the Aquarium, Rainforest, films or the children's museum.
