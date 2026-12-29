@@ -23,7 +23,7 @@ permissions:
   statuses: write
 
 concurrency:
-  group: finish-county-property-refresh
+  group: texasdefined-generated-refresh-merge-fence
   cancel-in-progress: false
 
 jobs:
@@ -37,6 +37,8 @@ jobs:
         with:
           ref: main
           fetch-depth: 0
+      - name: Test exact ordinary release reservation
+        run: node --test scripts/ci/generated-ordinary-release-fence.test.mjs
       - name: Audit and finish source-verified county office contacts
         env:
           GH_TOKEN: ${{ github.token }}
@@ -85,6 +87,34 @@ jobs:
              "$author" == 'github-actions[bot]' ]] || {
             echo '::error::Unexpected county PR author, title or branch'; exit 1;
           }
+          # Fence against superseding an exact ordinary production before its
+          # signed child readers have completed. A generated PR remains open.
+          defer_if_ordinary_reserved() {
+            local trusted_main fence decision
+            git fetch --no-tags origin main
+            trusted_main="$(git rev-parse origin/main)"
+            fence="$(mktemp --suffix=.mjs)"
+            git show "$trusted_main:scripts/ci/generated-ordinary-release-fence.mjs" > "$fence" || { rm -f -- "$fence"; exit 1; }
+            decision="$(node "$fence")" || { rm -f -- "$fence"; exit 1; }
+            rm -f -- "$fence"
+            case "$decision" in
+              "allow:$trusted_main")
+                if [[ "$(git ls-remote --exit-code origin refs/heads/main | cut -f1)" != "$trusted_main" ]]; then
+                  echo "::notice::Main advanced after the ordinary acceptance check; leaving generated PR open."
+                  exit 0
+                fi ;;
+              defer:*) echo "::notice::$decision; leaving generated PR open."; exit 0 ;;
+              *) echo "::error::Unexpected ordinary release fence decision"; exit 1 ;;
+            esac
+          }
+
+          auto_merge="$(gh api "repos/$REPOSITORY/pulls/$number" --jq '.auto_merge != null')"
+          case "$auto_merge" in
+            true) gh pr merge "$url" --repo "$REPOSITORY" --disable-auto ;;
+            false) ;;
+            *) echo "::error::Invalid county auto-merge readback"; exit 1 ;;
+          esac
+          defer_if_ordinary_reserved
           git config user.name 'Texas Defined Verified County Data Finisher'
           git config user.email 'actions@users.noreply.github.com'
           git fetch --no-tags origin main "$branch"
@@ -254,8 +284,10 @@ jobs:
             -f state=success -f context='Required merge gate' \
             -f description='Protected official county data source and reconciliation checks passed' \
             -f target_url="$url" >/dev/null
-          gh pr merge "$url" --repo "$REPOSITORY" --merge --auto --match-head-commit "$validated_sha"
-          echo "Protected county source data merge enabled after attempt $attempt: $url" >> "$GITHUB_STEP_SUMMARY"
+          defer_if_ordinary_reserved
+          gh pr merge "$url" --repo "$REPOSITORY" --merge --match-head-commit "$validated_sha"
+          [[ "$(gh api "repos/$REPOSITORY/pulls/$number" --jq '.merged')" == true ]] || { echo "::error::Protected county merge not complete; no queued auto-merge"; exit 1; }
+          echo "Protected county source data merged after attempt $attempt: $url" >> "$GITHUB_STEP_SUMMARY"
           COUNTY_SOURCE_RUN_ID="$run_id" COUNTY_PR="$number" COUNTY_VALIDATED_SHA="$validated_sha" \
             node scripts/ci/handoff-county-protected-production.mjs --produce
           break
