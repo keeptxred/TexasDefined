@@ -9,6 +9,8 @@ on:
       - 'src/data/city-social-images.ts'
       - 'src/data/van-city-authority-profile.ts'
       - 'src/data/van-area-oil-museum-authority.ts'
+      - 'src/data/van-museum-editorial-illustration.ts'
+      - 'public/images/van-area-oil-museum-editorial-illustration.webp'
       - 'scripts/data/verify-van-authority.mjs'
       - '.github/workflows/verify-van-authority.yml'
       - 'scripts/ci/verify-van-authority-browser.mjs'
@@ -39,7 +41,7 @@ jobs:
         id: scope
         shell: bash
         run: |
-          if [ "${{ github.event_name }}" != "workflow_run" ] || git diff --name-only HEAD^ HEAD | grep -Eq '^(src/data/van-|src/data/city-social-images[.]ts|src/components/editorial/Destination(VisitPlanner|AuthorityGuide)[.]tsx|src/components/content/(EntityDepthSections|CountyGuideSections)[.]tsx|scripts/(ci/verify-van-authority-browser|data/verify-van-authority)[.]mjs|[.]github/workflows/verify-van-authority[.]yml)'; then
+          if [ "${{ github.event_name }}" != "workflow_run" ] || git diff --name-only HEAD^ HEAD | grep -Eq '^(src/data/van-|public/images/van-area-oil-museum-editorial-illustration[.]webp|src/data/city-social-images[.]ts|src/components/editorial/Destination(VisitPlanner|AuthorityGuide)[.]tsx|src/components/content/(EntityDepthSections|CountyGuideSections)[.]tsx|scripts/(ci/verify-van-authority-browser|data/verify-van-authority)[.]mjs|[.]github/workflows/verify-van-authority[.]yml)'; then
             echo "run=true" >> "$GITHUB_OUTPUT"
           else
             echo "run=false" >> "$GITHUB_OUTPUT"
