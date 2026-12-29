@@ -1,4 +1,4 @@
-name: TD35–41 article maintenance assignments
+name: TD35–42 article maintenance assignments
 on:
   pull_request:
     branches: [main]
@@ -9,6 +9,9 @@ on:
       - 'scripts/editorial/sitewide-rewrite-target.mjs'
       - '.github/workflows/article-maintenance-td35-38.yml'
       - 'src/data/fixtures/authority-legacy-food-culture.ts'
+      - 'src/data/fixtures/ordering-texas-barbecue.ts'
+      - 'src/data/fixtures/rodeo-101.ts'
+      - 'src/data/fixtures/texas-town-cultural-roots.ts'
       - 'src/data/fixtures/authority-legacy-travel.ts'
       - 'src/data/fixtures/battleship-texas-bb-35-history-restoration.ts'
       - 'src/data/fixtures/brazoria-plantations-slavery-emancipation-history.ts'
@@ -147,7 +150,7 @@ jobs:
             const marker='<!-- td-article-maintenance-owner: td35-38-v1 -->';
             const r=JSON.parse(fs.readFileSync('.artifacts/article-maintenance-td35-38.json','utf8'));
             const body=fs.readFileSync('.artifacts/article-maintenance-td35-38.md','utf8');
-            if(r.title!==title||r.marker!==marker||!body.startsWith(marker)||r.rows.length!==95||r.selected.length>25||r.sourceRequests!==0||r.paidRequests!==0||r.dbRequests!==0||Buffer.byteLength(body)>40000)throw Error('Invalid exact maintenance receipt');
+            if(r.title!==title||r.marker!==marker||!body.startsWith(marker)||r.rows.length!==98||r.selected.length>25||r.sourceRequests!==0||r.paidRequests!==0||r.dbRequests!==0||Buffer.byteLength(body)>40000)throw Error('Invalid exact maintenance receipt');
             async function openMatches(){
               const matches=[];let pages=0;
               for await(const {data} of github.paginate.iterator(github.rest.issues.listForRepo,{owner,repo,state:'open',per_page:100})){
