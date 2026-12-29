@@ -477,7 +477,15 @@ export const Route = createFileRoute("/article/$slug")({
           creator: { "@type": "Person" as const, name: "Paul B. Joiner" },
         }
       : null;
-    const imageRights = texasFlagImageRights ?? ((article.slug === "cisco-santa-claus-bank-robbery" || /Nacogdoches(?:%2520|%20| )downtown[.]jpg|29567585500|Daingerfield_sp_reflection|guadalupe-river-state-park[.]jpg|Celina_High_School|Bart_Coan_Field_from_west|Panna_Maria_|Houston_texas_usa_skyline|ray-roberts-lake-isle-du-bois-unit|Modern_Blue_Bell_Creameries_factory_located_in_Brenham|Britten(?:%2520|%20| )USA|Cafe_Table_at_Ocho_Restaurant|State_Fair_of_Texas_September_2019_13|Magoffin_home_2009|Fredericksburg(?:%2520|%20| )July|Lee_Map_of_Texas_1836_UTA|Locomotive_125_Texas_State_Railroad_2024|van-zandt-county-courthouse-2010[.]webp/.test(article.hero.src))
+    const newmansCastleImageRights = article.slug === "newmans-castle-bellville-texas" && article.hero.src === "/images/newmans-castle-bellville-2013-1600.webp"
+      ? {
+          license: "https://creativecommons.org/licenses/by/2.0/",
+          acquireLicensePage: "https://www.flickr.com/photos/57412095@N05/10611367506/",
+          copyrightNotice: "© 2013 A Yee; CC BY 2.0; full-frame WebP re-encoding without cropping or retouching",
+          creator: { "@type": "Person" as const, name: "A Yee" },
+        }
+      : null;
+    const imageRights = texasFlagImageRights ?? newmansCastleImageRights ?? ((article.slug === "cisco-santa-claus-bank-robbery" || /Nacogdoches(?:%2520|%20| )downtown[.]jpg|29567585500|Daingerfield_sp_reflection|guadalupe-river-state-park[.]jpg|Celina_High_School|Bart_Coan_Field_from_west|Panna_Maria_|Houston_texas_usa_skyline|ray-roberts-lake-isle-du-bois-unit|Modern_Blue_Bell_Creameries_factory_located_in_Brenham|Britten(?:%2520|%20| )USA|Cafe_Table_at_Ocho_Restaurant|State_Fair_of_Texas_September_2019_13|Magoffin_home_2009|Fredericksburg(?:%2520|%20| )July|Lee_Map_of_Texas_1836_UTA|Locomotive_125_Texas_State_Railroad_2024|van-zandt-county-courthouse-2010[.]webp/.test(article.hero.src))
       ? (await import("@/data/image-rights")).imageRightsFor(article.hero.src) : null);
     return { article, authors, categories, related, destinations, graph, imageRights };
   },
@@ -711,8 +719,8 @@ function ArticlePage() {
   const railroadHero = article.slug === "texas-state-railroad-rusk-palestine-history-guide" ? reviewedPalestineRailroadImage(article.hero.src) : undefined;
   const culturalHero = culturalRegionsResponsiveHero(article.slug);
   // Do not suppress this licensed hero on subsequent visits. Only display the
-  // notice after this page's original image request actually fails.
-  const isNewmansCastleRemoteHero = article.slug === "newmans-castle-bellville-texas" && article.hero.src === "https://live.staticflickr.com/5526/10611367506_e2b11e7f30_h.jpg";
+  // notice after this page's exact image request actually fails.
+  const isNewmansCastleRemoteHero = article.slug === "newmans-castle-bellville-texas" && ["https://live.staticflickr.com/5526/10611367506_e2b11e7f30_h.jpg", "/images/newmans-castle-bellville-2013-1600.webp"].includes(article.hero.src);
   const castleHeroImage = useRef<HTMLImageElement>(null);
   const [castleHeroFailed, setCastleHeroFailed] = useState(false);
   const castleHeroSourceUnavailable = isNewmansCastleRemoteHero && castleHeroFailed;
