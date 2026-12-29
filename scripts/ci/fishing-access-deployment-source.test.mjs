@@ -202,3 +202,34 @@ test("fishing Script2 measurements and indexability reject missing or noindex do
  const mockAxe=make();mockAxe.evaluate=async()=>({violations:[],incomplete:[{id:"contrast",count:1}]});const result=await inspectA11y(mockAxe);assert.equal(added,1);assert.deepEqual(result,{violations:[],incomplete:[{id:"contrast",count:1}]});
  const head="a".repeat(40);for(const path of ["src/data/fishing/access-directory-data.server.ts","src/routes/fishing.access.tsx","src/routes/fishing.tsx","src/components/fishing/FishingHub.tsx"]){assert.deepEqual(fishingPostsignScope({baseline:null,head,changedFiles:[path]},head),{lakes:false,access:true});assert.deepEqual(fishingPostsignScope({baseline:null,head,changedFiles:[path+".bak"]},head),{lakes:false,access:false});}
 });
+
+test("fishing hub canonical target accepts relative or absolute equivalent anchors, rejects aliases, markup and external targets",async()=>{
+ const {readFileSync}=await import("node:fs");
+ const source=readFileSync(new URL("./verify-fishing-access-browser.mjs",import.meta.url),"utf8");
+ const start=source.indexOf("  function hubCanonicalTarget("),end=source.indexOf("\n  const read=",start);
+ assert.ok(start>=0&&end>start);
+ const matches=new Function(source.slice(start,end)+"\nreturn hubCanonicalTarget;")();
+ const root="https://texasdefined.com/fishing",path="/fishing/access";
+ for(const raw of [path,"https://texasdefined.com/fishing/access","./fishing/access"])assert.equal(matches(raw,root,path,root),true);
+ for(const raw of [path+"/",path+"?kind=pier",path+"#map","https://other.example"+path,"http://texasdefined.com"+path,"javascript:alert(1)","<a href='"+path+"'>"])assert.equal(matches(raw,root,path,root),false);
+ assert.equal(matches(path,"https://other.example/fishing",path,root),false);
+ const hub=readFileSync(new URL("../../src/components/fishing/FishingHub.tsx",import.meta.url),"utf8");
+ assert.ok(hub.includes('<a href="/fishing/access" data-fishing-access-hub-entry="primary"'));
+ assert.ok(hub.includes('<Resource href="/fishing/access" title="Fishing access"'));
+ assert.ok(source.includes('assert.ok(links.mounted.primary>0&&links.original.primary>0'));
+ assert.ok(source.includes('assert.ok(links.mounted.counts[path]>0'));
+ assert.ok(source.includes('assert.ok(links.original.counts[path]>0'));
+ assert.ok(source.includes('hubAttempts.push('));
+ // Execute the actual witness against controlled old/new mounted and original
+ // DOM fixtures. Browser DOMParser/real hydration remain mandatory in CI.
+ const anchor=(href,text,primary=false)=>({getAttribute:key=>key==="href"?href:key==="data-fishing-access-hub-entry"&&primary?"primary":null,textContent:text});
+ const doc=(anchors)=>({querySelectorAll:selector=>selector==="a[href]"?anchors:[],querySelector:()=>null,documentElement:{dataset:{tdRootHydrated:"1"}},baseURI:root});
+ const old=[anchor("https://other.example/fishing/access","Wrong"),anchor("/fishing/access?kind=pier","Filtered")];
+ const fresh=[anchor("https://texasdefined.com/fishing/access","Find fishing access",true)];
+ const sourceStart=source.indexOf("function hubLinkWitness("),sourceEnd=source.indexOf("const origin =",sourceStart);
+ const fixtureWitness=(raw,mount)=>new Function("DOMParser","document",source.slice(sourceStart,sourceEnd)+"\nreturn hubLinkWitness;")(class{parseFromString(){return doc(raw);}},doc(mount))({html:"fixture",expected:[path],canonical:root});
+ assert.deepEqual(fixtureWitness(old,fresh).original.counts,{[path]:0});
+ assert.deepEqual(fixtureWitness(fresh,old).mounted.counts,{[path]:0});
+ const good=fixtureWitness(fresh,fresh);
+ assert.equal(good.original.counts[path],1);assert.equal(good.mounted.counts[path],1);assert.equal(good.original.primary,1);assert.equal(good.mounted.primary,1);
+});

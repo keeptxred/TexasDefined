@@ -35,6 +35,7 @@ export function FishingHub({ lakes, species, lakeSpecies, resourceAvailability }
           <Link to="/fishing/plan" className="border-b border-ink-foreground pb-1 font-semibold text-ink-foreground">Open the full lake finder →</Link>
           <Link to="/texas-fishing-license" className="border-b border-ink-foreground/50 pb-1 text-ink-foreground/75">Texas fishing license →</Link>
           <Link to="/fishing/regulations" className="border-b border-ink-foreground/50 pb-1 text-ink-foreground/75">Fishing regulations →</Link>
+          <a href="/fishing/access" data-fishing-access-hub-entry="primary" className="border-b border-ink-foreground/50 pb-1 text-ink-foreground/75">Find fishing access →</a>
         </div>
       </Container>
     </section>
