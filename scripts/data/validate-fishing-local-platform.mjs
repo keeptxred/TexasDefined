@@ -76,6 +76,32 @@ if (!failures.length) {
   }
   for (const field of ['name="lake"', 'name="kind"', 'name="city"', 'name="county"']) if (!accessUi.includes(field)) failures.push(`Access directory filter missing: ${field}`);
   for (const field of ['name="lake"', 'name="category"', 'name="city"', 'name="county"']) if (!servicesUi.includes(field)) failures.push(`Services directory filter missing: ${field}`);
+  // Execute the exact directory loader with synthetic records. Full source
+  // records must be verified and date-checked before the compact wire projection.
+  try {
+    const assert = (await import("node:assert/strict")).default;
+    const strip = source => source.replace(/^import .*;\n/gm, "").replace("export async function", "async function")
+      .replace(/export type FishingAccessDirectoryData.*;/, "").replace(" as const", "")
+      .replace(" as (typeof SPONSORED_ACCESS_KINDS)[number]", "").replace(/ as string\[\]/g, "")
+      .replace(/lake!/g, "lake").replace("checkedAt: string | undefined", "checkedAt").replace("checkedAt!", "checkedAt").replace(': NonNullable<(typeof access)[number]["lakes"][number]>', "");
+    const lake = { id: "l", name: "Lake", slug: "lake", summary: "unused lake detail ".repeat(100) };
+    const point = { id: "p", name: "Point", slug: "point", kind: "pier", city: "City", county: "County", description: "Source note", lakeIds: ["l"], sources: [{ url: "https://example.invalid/a", checkedAt: "2026-12-01" }, { url: "https://example.invalid/b" }], verifiedAt: "2026-12-01", verified: true, unused: "detail ".repeat(100) };
+    const list = rows => ({ list: async () => rows });
+    const platform = { accessPoints: list([point, {...point, id:"unverified", verified:false}, {...point,id:"orphan",lakeIds:["missing"]}]), lakes: list([lake]), advertisers: list([]), placements: list([]) };
+    const run = new Function("fishingPlatform","fishingScope","FISHING_LOCAL_VERIFIED_AT","fishingAccessCanonicalPath","isFishingRecordVerified","latestFishingSourceReviewDate", strip(accessServer)+"\nreturn loadFishingAccessDirectoryDataServer();");
+    const result = await run(platform,{}, "fallback", slug=>"/fishing/access/"+slug, p=>p.verified, (rows)=>{assert.deepEqual(rows,[point]); return rows[0].verifiedAt;});
+    assert.deepEqual(result.access,[{href:"/fishing/access/point",point:{id:"p",kind:"pier",name:"Point",description:"Source note",city:"City",county:"County",lakeIds:["l"],sources:[{url:"https://example.invalid/a",checkedDay:"2026-12-01"}]},lakes:[{id:"l",name:"Lake",slug:"lake"}]}]);
+    assert.deepEqual(result.filters,{lakes:[{id:"l",name:"Lake",slug:"lake"}],kinds:["pier"],cities:["City"],counties:["County"]});
+    assert.equal(result.verifiedAt,"2026-12-01");
+    for (const checkedAt of [undefined,"2026-02-30","9999-01-01","bad-date"]) {
+      const changed = {...point,sources:[{url:"https://example.invalid/a",checkedAt}]};
+      const bad = await run({...platform,accessPoints:list([changed])},{},"fallback",slug=>"/fishing/access/"+slug,p=>p.verified,()=>point.verifiedAt);
+      assert.equal(bad.access[0].point.sources[0].checkedDay,undefined);
+      assert.equal(bad.verifiedAt,"2026-12-01");
+      assert.equal(bad.access[0].point.sources[0].url,"https://example.invalid/a");
+    }
+    assert.ok(JSON.stringify(result.access).length < JSON.stringify([{point,href:"/fishing/access/point",lakes:[lake]}]).length);
+  } catch (error) { failures.push("Fishing access compact wire projection regression: " + String(error)); }
   if (!accessServer.includes("Sponsorship never changes access ordering") || !servicesServer.includes("Sponsorship never changes service ordering")) failures.push("Editorial independence ordering rule missing.");
   for (const source of [accessUi, servicesUi]) if (!source.includes("Sponsored placement") || !source.includes('rel="noopener sponsored"')) failures.push("Sponsored placement disclosure/link semantics missing.");
   if (!serviceProfileUi.includes("payment can never change") || !accessUi.includes("can never change access recommendations")) failures.push("Paid-placement editorial-independence disclosure missing.");

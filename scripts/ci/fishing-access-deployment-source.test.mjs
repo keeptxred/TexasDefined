@@ -183,3 +183,22 @@ function mockOrdinaryCall(waiterUrl,mode){
  await import(${JSON.stringify(waiterUrl)});
  `;
 }
+
+
+// Exact Script2 browser helper contracts, no extra network or browser invocation.
+test("fishing Script2 measurements and indexability reject missing or noindex documents",async()=>{
+ const {readFileSync}=await import("node:fs");const source=readFileSync(new URL("./verify-fishing-access-browser.mjs",import.meta.url),"utf8");
+ const start=source.indexOf("async function inspectA11y("),end=source.indexOf("const origin =",start);assert.ok(start>=0&&end>start);
+ const {measureFishingDocument,assertIndexableDocument,inspectA11y}=new Function("assert","axePath",source.slice(start,end)+"\nreturn {measureFishingDocument,assertIndexableDocument,inspectA11y}")(assert,"/fixture/axe.js");
+ let added=0;const good={html:"<html>fishing</html>",headers:()=>({})};const response={body:async()=>Buffer.from(good.html),headers:good.headers};
+ const nav={transferSize:123,encodedBodySize:100,decodedBodySize:good.html.length,domContentLoaded:12,load:20};
+ const make=(robots="",canonical="https://texasdefined.com/fishing",timing=nav)=>({evaluate:async()=>timing,locator:sel=>sel.includes("canonical")?{getAttribute:async()=>canonical}:{evaluateAll:async()=>robots},addScriptTag:async({path})=>{assert.equal(path,"/fixture/axe.js");added++}});
+ const page=make();const measurement=await measureFishingDocument(page,response);assert.equal(measurement.htmlBytes,Buffer.byteLength(good.html));assert.deepEqual(measurement.navigationSizes,nav);assert.equal(measurement.html,good.html);
+ await assert.rejects(()=>measureFishingDocument(page,{body:async()=>Buffer.alloc(0)}));await assert.rejects(()=>measureFishingDocument(make("","https://texasdefined.com/fishing",null),response));
+ await assertIndexableDocument(page,response,"https://texasdefined.com/fishing");
+ await assert.rejects(()=>assertIndexableDocument(make("noindex, follow"),response,"https://texasdefined.com/fishing"));
+ await assert.rejects(()=>assertIndexableDocument(page,{headers:()=>({"x-robots-tag":"Googlebot: noindex"})},"https://texasdefined.com/fishing"));
+ await assert.rejects(()=>assertIndexableDocument(make("","https://wrong.example/fishing"),response,"https://texasdefined.com/fishing"));
+ const mockAxe=make();mockAxe.evaluate=async()=>({violations:[],incomplete:[{id:"contrast",count:1}]});const result=await inspectA11y(mockAxe);assert.equal(added,1);assert.deepEqual(result,{violations:[],incomplete:[{id:"contrast",count:1}]});
+ const head="a".repeat(40);for(const path of ["src/data/fishing/access-directory-data.server.ts","src/routes/fishing.access.tsx","src/routes/fishing.tsx","src/components/fishing/FishingHub.tsx"]){assert.deepEqual(fishingPostsignScope({baseline:null,head,changedFiles:[path]},head),{lakes:false,access:true});assert.deepEqual(fishingPostsignScope({baseline:null,head,changedFiles:[path+".bak"]},head),{lakes:false,access:false});}
+});
