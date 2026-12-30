@@ -84,7 +84,7 @@ for (const domain of [
   if (!research.includes(domain)) failures.push(`Music research is missing expected authority domain: ${domain}.`);
 }
 for (const token of [
-  "Frank Beard", "August 17, 2026", "intended to continue", "Dusty Hill",
+  "Frank Beard", "announced Beard's death on August 18, 2026", "intended to continue", "Dusty Hill",
   "exact birthplace remains uncertain", "Texarkana", "Treemonisha", "Maple Leaf Rag",
   "surviving record does not support a single certain birth date", "cause of his blindness is also unknown",
   "Brownsville is the birthplace chapter", "public housing", "1939 tonsillectomy", "Tulsa",

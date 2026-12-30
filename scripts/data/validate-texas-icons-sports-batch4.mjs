@@ -44,7 +44,7 @@ for (let i = 0; i < entries.length; i += 1) {
   const profileUrls = [...block.matchAll(/url: "(https:\/\/[^\"]+)"/g)].map((match) => match[1]);
   if (new Set(profileUrls).size < 3) failures.push(`Sports batch-4 profile ${slug} must retain at least three distinct HTTPS sources.`);
 }
-for (const token of ["Wichita Falls","1986 Slam Dunk Contest","2012 NFL MVP","2026 Dallas Cowboys homecoming","2026 Rams trade","21 PGA Tour wins by August 2026","13 PGA Tour wins through 2026","2,105-yard 1984 season","six NFL passing titles","1948 Heisman Trophy"]) if (!research.includes(token)) failures.push(`Sports batch 4 is missing required editorial context: ${token}.`);
+for (const token of ["Wichita Falls","1986 Slam Dunk Contest","2012 NFL MVP","2026 Dallas Cowboys homecoming","2026 Rams trade","22 PGA Tour wins by December 2026","13 PGA Tour wins through 2026","2,105-yard 1984 season","six NFL passing titles","1948 Heisman Trophy"]) if (!research.includes(token)) failures.push(`Sports batch 4 is missing required editorial context: ${token}.`);
 for (const domain of ["ussoccer.com","nationalsoccerhof.com","nba.com","nfl.com","dallascowboys.com","therams.com","pgatour.com","texaslonghorns.com","profootballhof.com","smumustangs.com","gofrogs.com"]) if (!research.includes(domain)) failures.push(`Sports batch 4 is missing expected authority/source domain: ${domain}.`);
 const miahammSourceBlock = research.slice(research.indexOf('slug: "mia-hamm"'), research.indexOf("\n  },", research.indexOf('slug: "mia-hamm"')));
 const miahammSourceUrls = new Set([...miahammSourceBlock.matchAll(/url: "(https:\/\/[^"]+)"/g)].map(match => match[1]));

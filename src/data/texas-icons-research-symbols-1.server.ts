@@ -76,7 +76,7 @@ export const TEXAS_ICON_RESEARCH_SYMBOLS_BATCH_1: readonly TexasIconResearchProf
     dek: "The Texas Longhorn links cattle-drive history, breed preservation and modern state symbolism; the Legislature designated the longhorn Texas's official large state mammal in 1995.",
     overview: [
       "Longhorn cattle became closely tied to Texas through generations of adaptation to the state's climate, forage and open range. After the Civil War, millions of Texas cattle moved north along major trails, making the longhorn inseparable from the economic history and visual mythology of the cattle-drive era.",
-      "By the twentieth century preservationists feared the breed was disappearing. State and private efforts assembled foundation herds, with animals donated to the Texas Parks Board in 1941 and a permanent home later established at Fort Griffin. The Legislature recognized the official state herd in 1969 and designated the longhorn the official large state mammal in 1995.",
+      "By the twentieth century preservationists feared the breed was disappearing. State and private efforts assembled foundation herds, with animals donated to the Texas Parks Board in 1941 and a permanent home later established at Fort Griffin. The Legislature recognized the Texas Parks and Wildlife Department foundation herd through SCR 79 in 1969 and designated the longhorn the official large state mammal through HCR 178 in 1995.",
     ],
     definingWorks: ["Texas cattle drives", "official large state mammal", "Official State of Texas Longhorn Herd", "Fort Griffin herd", "ranching symbol"],
     timeline: [

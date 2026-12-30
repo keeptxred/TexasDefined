@@ -50,7 +50,8 @@ export const TEXAS_ICON_RESEARCH_MEDIA_BATCH_2: readonly TexasIconResearchProfil
     timeline: [
       { year: "1950", event: "Begins journalism at age 16 at the Marshall News Messenger." },
       { year: "1956", event: "Graduates from the University of Texas at Austin with a journalism degree." },
-      { year: "1960s", event: "Serves in the Peace Corps and Johnson White House, including as press secretary." },
+      { year: "1954", event: "Begins working for U.S. Senator Lyndon B. Johnson as a summer intern." },
+      { year: "1960s", event: "Serves in the Peace Corps and Johnson White House, including as press secretary from 1965 to 1967." },
       { year: "1967", event: "Leaves the White House and returns to journalism." },
       { year: "1986", event: "Establishes Public Affairs Television." },
     ],

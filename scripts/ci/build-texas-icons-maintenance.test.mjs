@@ -127,7 +127,7 @@ test('Kranz oral history points to the actual current NASA transcript, not its g
 test('Ruby Senate service includes January 1874 and uncertain delegate count is not forced',async()=>{
   let profile;
   await readStaticIcons(undefined,({icon,researchProfile})=>{if(icon.slug==='george-t-ruby')profile=researchProfile;});
-  assert.ok(profile && profile.overview.some(t=>t.includes('historical references differ on the total number of Black delegates')));
+  assert.ok(profile && profile.overview.some(t=>t.includes('the Texas State Library identifies ten Black delegates')&&t.includes('other historical references give different totals')));
   assert.ok(profile.timeline.some(t=>t.year==='1870–1874'&&t.event.includes('January 13, 1874')));
   assert.ok(profile.sources.some(s=>s.url==='https://lrl.texas.gov/legeLeaders/members/memberdisplay.cfm?memberID=4382'));
 });
@@ -198,3 +198,59 @@ test('Johnson has separate official Olympic source without duplicate inaccessibl
 test('Kelleher long CEO tenure begins February 1982 per company chronology',async()=>{let p;await readStaticIcons(undefined,({icon,researchProfile})=>{if(icon.slug==='herb-kelleher')p=researchProfile;});assert.ok(p.timeline.some(t=>t.year==='1982'&&t.event.includes('February 23')));assert.ok(!p.timeline.some(t=>t.year==='1981'&&t.event.includes('CEO')));});
 test('Mendoza first family recording year is attributed to NEA 1928 chronology',async()=>{let p;await readStaticIcons(undefined,({icon,researchProfile})=>{if(icon.slug==='lydia-mendoza')p=researchProfile;});assert.ok(p.timeline.some(t=>t.year==='1928'&&t.event.includes('Okeh')));assert.ok(!p.timeline.some(t=>t.year==='1927'));});
 test('Wilson film origins cite Criterion release and short rather than unavailable Chronicle link',async()=>{const {records}=await readStaticIcons();const p=records.find(r=>r.path==='/texas-icons/luke-wilson');assert.ok(p.sources.some(s=>s.url==='https://www.criterion.com/films/594-bottle-rocket'));assert.ok(!p.sources.some(s=>s.url.includes('launching-bottle-rocket-11737070')));});
+
+
+test('source conflict: UFC July result comes from official event, not the contradictory profile summary',async()=>{
+  let p;await readStaticIcons(undefined,({icon,researchProfile})=>{if(icon.slug==='kamaru-usman')p=researchProfile;});
+  assert.ok(p.overview.some(t=>t.includes('official event results record a unanimous-decision loss')&&t.includes('inconsistent athlete-page result label')));
+  assert.ok(p.timeline.some(t=>t.year==='2026'&&t.event.includes('Loses a July middleweight bout')));
+  assert.ok(p.sources.some(s=>s.url==='https://www.ufc.com/news/ufc-oklahoma-city-results'));
+  assert.ok(!p.dek.includes('won at middleweight'));
+  assert.equal(p.lastReviewedAt,'2026-08-26');
+  assert.equal(p.editorialStatus,'researched-staged');
+  assert.ok(p.publicationNote.includes('remains noindex'));
+});
+
+test('source conflict: distinguish death announcement from exact unverified death day, and doping sanction month from conflicting day',async()=>{
+  const profiles=new Map();
+  await readStaticIcons(undefined,({icon,researchProfile})=>{if(['zz-top','lance-armstrong'].includes(icon.slug))profiles.set(icon.slug,researchProfile);});
+  const zz=profiles.get('zz-top'),arm=profiles.get('lance-armstrong');
+  assert.ok(zz.overview.some(t=>t.includes('announced Beard')));
+  assert.ok(zz.timeline.some(t=>t.year==='2026'&&t.event.includes('announces on August 18')));
+  assert.ok(!zz.overview.some(t=>t.includes('died on August 17')));
+  assert.equal(zz.lastReviewedAt,'2026-08-25');
+  assert.ok(arm.overview.some(t=>t.includes('exact effective day awaits direct source rechecking')&&t.includes('August 1998 onward')));
+  assert.ok(arm.overview.some(t=>t.includes('stripped the seven Tour de France titles')));
+  assert.equal(arm.lastReviewedAt,'2026-08-26');
+  assert.ok([zz,arm].every(p=>p.editorialStatus==='researched-staged'&&p.publicationNote.includes('remains noindex')));
+});
+
+test('verified institutional source replacements and exact historical chronology preserve earlier review dates',async()=>{
+  const profiles=new Map();
+  await readStaticIcons(undefined,({icon,researchProfile})=>{if(['sam-rayburn','tom-slick','walter-splawn'].includes(icon.slug))profiles.set(icon.slug,researchProfile);});
+  const ray=profiles.get('sam-rayburn'),slick=profiles.get('tom-slick'),splawn=profiles.get('walter-splawn');
+  assert.ok(ray.sources.some(s=>s.url==='https://thc.texas.gov/state-historic-sites/sam-rayburn-house/sam-rayburn-house-history'));
+  assert.ok(!ray.sources.some(s=>s.url.endsWith('/sam-rayburn-house-state-historic-site')));
+  assert.ok(ray.legacy.some(t=>t.includes('1972')&&t.includes('1975')));
+  assert.ok(slick.sources.some(s=>s.url==='https://www.swri.org/press-release/swri-celebrates-75-years-of-service-humankind'));
+  assert.ok(slick.overview.some(t=>t.includes('Mind Science Foundation')));
+  assert.ok(splawn.overview.some(t=>t.includes('$50,000 legislative allocation')));
+  assert.deepEqual([ray,slick,splawn].map(p=>p.lastReviewedAt),['2026-08-25','2026-08-26','2026-08-26']);
+  assert.ok([ray,slick,splawn].every(p=>p.editorialStatus==='researched-staged'&&p.publicationNote.includes('remains noindex')));
+});
+
+
+test('Talent final overlays retain all six evidence repairs rather than hiding them behind base profiles',async()=>{
+  const profiles=new Map();
+  await readStaticIcons(undefined,({icon,talentProfile})=>{if(['jamie-foxx','eva-longoria','miranda-lambert','roy-orbison','t-bone-walker','george-strait'].includes(icon.slug))profiles.set(icon.slug,talentProfile);});
+  assert.equal(profiles.size,6);
+  const foxx=profiles.get('jamie-foxx');
+  assert.ok(foxx.overview.some(t=>t.includes('Eric Marlon Bishop')&&t.includes('Terrell High School')));
+  assert.ok(foxx.overview.some(t=>t.includes('2005 Academy Awards')&&t.includes('Supporting Actor nomination')));
+  assert.ok(foxx.legacy.some(t=>t.includes('Juan Velazquez')&&t.includes('South Alley')));
+  assert.ok(profiles.get('eva-longoria').overview.some(t=>t.includes('UnbeliEVAble Entertainment')));
+  assert.ok(profiles.get('miranda-lambert').timeline.some(t=>t.year==='2011'&&t.event.includes('first Grammy')));
+  assert.ok(profiles.get('roy-orbison').overview.some(t=>t.includes('Only the Lonely to 1960')&&t.includes('performer induction to 1987')));
+  assert.ok(profiles.get('t-bone-walker').timeline.some(t=>t.year==='1987'&&t.event.includes('Musical Influence')));
+  assert.ok(profiles.get('george-strait').timeline.some(t=>t.year==='2017'&&t.event.includes('official Texas state musician')));
+});

@@ -12,7 +12,7 @@ export const TEXAS_ICON_RESEARCH_MUSIC_BATCH_1: readonly TexasIconResearchProfil
       "ZZ Top turned Houston blues and boogie into one of rock's most durable Texas identities, carrying the Billy Gibbons–Dusty Hill–Frank Beard lineup from Tres Hombres and the Worldwide Texas Tour through Eliminator, the MTV era and Rock & Roll Hall of Fame induction.",
     overview: [
       "ZZ Top formed in Houston in 1969 around guitarist Billy Gibbons, with bassist Dusty Hill and drummer Frank Beard completing the classic trio after their work in Dallas-area band American Blues. The group's early records drew directly from Texas blues, boogie and Gulf Coast musical culture. Tres Hombres in 1973 established the sound nationally through songs such as La Grange, while the band's enormous 1970s tours turned Texas imagery itself into stagecraft — including a Texas-shaped stage and live animals during the Worldwide Texas Tour.",
-      "The group repeatedly changed its production without abandoning the basic blues-rock core. Eliminator in 1983 added synthesizers, sequencers and highly visible music videos, bringing ZZ Top to a new MTV audience while retaining Gibbons's guitar sound and the Hill-Beard rhythm section. The classic personnel remained intact for more than fifty years, an exceptional run for a major rock band. Hill died in 2021 and longtime guitar technician Elwood Francis took over bass at Hill's request. Beard died on August 17, 2026. The band's official site said Gibbons and Francis intended to continue, while Beard's death closed the surviving classic rhythm-section era only days before this profile's review."
+      "The group repeatedly changed its production without abandoning the basic blues-rock core. Eliminator in 1983 added synthesizers, sequencers and highly visible music videos, bringing ZZ Top to a new MTV audience while retaining Gibbons's guitar sound and the Hill-Beard rhythm section. The classic personnel remained intact for more than fifty years, an exceptional run for a major rock band. Hill died in 2021 and longtime guitar technician Elwood Francis took over bass at Hill's request. The band's official website announced Beard's death on August 18, 2026. The band's official site said Gibbons and Francis intended to continue, while Beard's death closed the surviving classic rhythm-section era only days before this profile's review."
     ],
     definingWorks: [
       "Tres Hombres",
@@ -31,7 +31,7 @@ export const TEXAS_ICON_RESEARCH_MUSIC_BATCH_1: readonly TexasIconResearchProfil
       { year: "1983", event: "Eliminator combines blues-rock guitar with electronic production and MTV videos." },
       { year: "2004", event: "ZZ Top is inducted into the Rock & Roll Hall of Fame." },
       { year: "2021", event: "Dusty Hill dies; Elwood Francis assumes bass duties in accordance with Hill's wishes." },
-      { year: "2026", event: "Frank Beard dies at his Richmond, Texas, ranch on August 17; the band announces its intention to continue." },
+      { year: "2026", event: "The band announces on August 18 that Frank Beard had died at his Richmond, Texas, ranch and confirms its intention to continue." },
     ],
     legacy: [
       "ZZ Top made Texas geography, humor and blues lineage part of a global rock brand without remaining musically static. The same group that built its reputation on stripped-down blues boogie later became a model of how an established guitar band could use electronic production and music video without erasing its recognizable sound.",
