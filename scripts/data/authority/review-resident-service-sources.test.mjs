@@ -35,7 +35,7 @@ test('protect high-impact corrections, decision support and readable schema pari
   const common = 'src/data/priority-search-pages.ts';
   const services = 'src/data/priority-search-pages-public-services.ts';
   const checks = [
-    ['track-texas-drivers-license', services, ['eight-digit','MMDDYYYY','mailing, not guaranteed doorstep delivery','dLStatus.aspx','Card status decisions']],
+    ['track-texas-drivers-license', services, ['eight-digit','MMDDYYYY','mailing, not guaranteed doorstep delivery','dLStatus.aspx','Card status decisions','four to five working days','driver-license-eligibility-and-reinstatement','Does a mailed card mean I am eligible to drive?']],
     ['texas-by-texas-txt', services, ['age 18 or older','DPS or TxDMV services until','Account creation and service eligibility are different','i-dont-have-texas-dl-or-id-can-i-still-create-txt-account']],
     ['texas-drivers-license', common, ['December 9, 2026','coming soon','TexasDLDirect','within 30 days']],
     ['texas-dmv', common, ['County tax office versus a TxDMV Regional Service Center','30 days','is not a buyer\'s title application']],
@@ -46,7 +46,7 @@ test('protect high-impact corrections, decision support and readable schema pari
   for (const [slug,file,markers] of checks) {
     const value = entryText(slug,file);
     for (const marker of markers) assert.ok(value.includes(marker), slug + ': ' + marker);
-    assert.match(value,/updated: "December 17, 2026"/);
+    assert.match(value, slug === "track-texas-drivers-license" ? /updated: "December 30, 2026"/ : /updated: "December 17, 2026"/);
     assert.match(value,/"?table"?:/);
   }
   const renewal = read('src/components/editorial/VehicleRegistrationRenewalPage.tsx');
