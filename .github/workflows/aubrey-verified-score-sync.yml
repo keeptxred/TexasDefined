@@ -12,7 +12,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: aubrey-historical-score-tests
+  group: ${{ github.event_name == 'pull_request' && github.event.pull_request.number && format('aubrey-historical-score-tests-pr-{0}', github.event.pull_request.number) || 'aubrey-historical-score-tests' }}
   cancel-in-progress: false
 jobs:
   validate:
