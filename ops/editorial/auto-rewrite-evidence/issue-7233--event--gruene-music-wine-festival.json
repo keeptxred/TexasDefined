@@ -1,0 +1,27 @@
+{
+  "issue": 7233,
+  "page": "/event/gruene-music-wine-festival",
+  "updatedAt": "2026-12-30T12:22:04.019Z",
+  "facts": [
+    {
+      "sourceUrl": "https://gruenemusicandwinefest.org/",
+      "sourceQuote": "KICKOFF PARTY Thursday, October 8 5:30-8:30 pm at The Grapevine FREE ADMISSION",
+      "newCopy": "The 2026 Thursday Kickoff Party at The Grapevine had free admission."
+    },
+    {
+      "sourceUrl": "https://gruenemusicandwinefest.org/",
+      "sourceQuote": "STARS & GUITARS Friday, October 9 5-8:30 pm at Gruene Hall TICKETED EVENT",
+      "newCopy": "Friday’s Stars & Guitars at Gruene Hall required a ticket."
+    },
+    {
+      "sourceUrl": "https://gruenemusicandwinefest.org/",
+      "sourceQuote": "TASTINGS & TUNES Saturday, October 10 12-6 pm at The Grapevine FREE ADMISSION",
+      "newCopy": "Saturday’s Tastings & Tunes at The Grapevine had free admission."
+    },
+    {
+      "sourceUrl": "https://gruenemusicandwinefest.org/",
+      "sourceQuote": "SUNDAY ALL-STAR PLAYLIST Sunday, October 11 1 pm at Gruene Hall TICKETED EVENT",
+      "newCopy": "Sunday’s All-Star Playlist at Gruene Hall required a ticket."
+    }
+  ]
+}
