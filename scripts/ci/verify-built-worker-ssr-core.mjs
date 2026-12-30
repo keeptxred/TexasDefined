@@ -77,6 +77,8 @@ const smokeTargets = [
   { path: '/explore/painted-churches/techniques', requiredText: 'How Texas Painted Churches Were Painted', label: 'Painted Church technique hub' },
   { path: '/explore/painted-churches/techniques/stenciling', requiredText: 'https://texasdefined.com/explore/painted-churches/techniques/stenciling', label: 'Technique self canonical' },
   { path: '/explore/painted-churches/then-and-now', requiredText: 'Coverage accounting:', label: 'Archival and current photo coverage remains visible' },
+  { path: '/track-texas-drivers-license', requiredText: 'data-driver-license-reader="true"', label: 'Driver license actual reader body SSR, not metadata-only' },
+  { path: '/track-texas-drivers-license', requiredText: 'Open official Texas DPS card-status service', label: 'Driver license official CTA delivered in compiled SSR' },
   { path: '/fishing/lakes/lake-conroe/camping', requiredText: 'data-conroe-camping-isolated="true"', label: 'Root-detached Lake Conroe campground SSR bypasses heavyweight fishing parent loaders' },
   { path: '/fishing/lakes/lake-conroe/camping', requiredText: 'Stubblefield', label: 'Lake Conroe source-backed primitive campground text survives isolated SSR' },
   { path: '/fishing/lakes/lake-conroe/camping', requiredText: 'https://texasdefined.com/fishing/lakes/lake-conroe/camping', label: 'Root-detached camping SSR retains self canonical and structured URL' },

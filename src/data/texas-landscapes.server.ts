@@ -70,11 +70,15 @@ function buildLandscapePageHead(item: (typeof enrichedTexasLandscapeProfiles)[nu
   const title = isLandscape
     ? item.slug === 'rivers-and-river-valleys'
       ? 'Texas Rivers & River Valleys: Map, Basins & Geography'
-      : `${item.name}: Texas Landscape Guide`
+      : item.slug === 'gulf-coast'
+        ? 'Texas Gulf Coast: Beaches, Bays & Barrier Islands'
+        : `${item.name}: Texas Landscape Guide`
     : item.title;
   const description = isLandscape && item.slug === 'rivers-and-river-valleys'
     ? 'Explore Texas river basins, valleys, springs, floodplains, reservoirs, major river systems and the geology that shapes waterways from headwaters to the Gulf.'
-    : item.dek;
+    : isLandscape && item.slug === 'gulf-coast'
+      ? 'Understand Texas Gulf Coast beaches, marshes, barrier islands and bays; compare four public park visits, driving access, fees and coastal safety.'
+      : item.dek;
   const readyForIndexing = isTexasLandscapeIndexReady(item);
 
   return {

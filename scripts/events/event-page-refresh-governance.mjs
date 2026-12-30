@@ -20,7 +20,7 @@ const dataDirectory = 'src/data';
 const supplementalPath = 'src/data/major-event-supplemental-registry.server.ts';
 
 export const STATIC_EVENT_PAGES = [
-  { path: '/texas-state-fair', sourceUrl: 'https://bigtex.com/faq/', kind: 'announcement-pending', sourceCheckedAt: '2026-11-07', note: 'Official 2026 edition concluded October 18; do not infer 2027 dates without a current-year announcement' },
+  { path: '/texas-state-fair', sourceUrl: 'https://tickets.bigtex.com/default.asp', kind: 'confirmed-static', startDate: '2027-09-24', endDate: '2027-10-17', sourceCheckedAt: '2026-12-30', note: 'The official ticket portal publishes the 2027 date window; 2026 site banner, pricing and hours remain historical. Check the ticket portal and organizer before changing dates or offers.' },
   { path: '/holiday/enchant-christmas-arlington', sourceUrl: 'https://www.enchantchristmas.com/locations/', kind: 'announcement-pending', sourceCheckedAt: '2026-11-07', note: 'Organizer current 2026 locations exclude all Texas cities; do not advertise 2026 Arlington tickets' },
   { path: '/holiday/magical-winter-lights', sourceUrl: 'https://tickets.magicalwinterlights.com/contact.aspx', kind: 'announcement-pending', sourceCheckedAt: '2026-11-27', note: 'Organizer portal has conflicting venue/date text; Nov 24 local reporting quotes Nov 23 opening-delay announcement; no confirmed new occurrence' },
 ];
