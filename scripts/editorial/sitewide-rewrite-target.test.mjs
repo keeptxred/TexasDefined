@@ -275,3 +275,11 @@ test('dedicated Bryan correction queues never enter the paid source writer',()=>
   assert.equal(sourceReviewEligible({...issue,title:'[Events] Bryan date and venue exception queue'}),false, 'deterministic exception queue is excluded even with matched official sources');
   assert.equal(sourceReviewEligible({...issue,title:'[Events] Bryan museum source review'}),true, 'no broad Bryan or event exclusion');
 });
+
+
+test('exact beach action queue remains no-paid while unrelated beach source work retains prior eligibility',()=>{
+ const body='- /destination/north-packery-beach https://www.corpuschristitx.gov/department-directory/parks-and-recreation/beaches/gulf-beaches/';
+ const issue={state:'open',title:'Texas beach source refresh: no-paid editorial action queue',body};
+ assert.equal(sourceReviewEligible(issue),false);
+ assert.equal(sourceReviewEligible({...issue,title:'Independent beach source review'}),true);
+});

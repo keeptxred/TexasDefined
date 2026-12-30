@@ -29,7 +29,7 @@ export const Route = createFileRoute("/explore/inland-beaches")({
         name:"Texas Inland Swimming Beaches",
         description,
         url,
-        dateModified:"2026-10-17",
+        dateModified:"2026-12-28",
         mainEntity: {
 "@type":"ItemList",
           numberOfItems: beaches.length,
@@ -52,7 +52,7 @@ function TexasInlandBeaches() {
   if (pathname !== canonicalPath && pathname !== `${canonicalPath}/`) return <Outlet />;
   return <main>
     <Container className="py-12 sm:py-16">
-      <p className="eyebrow text-primary">Freshwater · designated swimming areas · source checked October 17, 2026</p>
+      <p className="eyebrow text-primary">Freshwater · designated swimming areas · initial cohort checked October 17, 2026; five Canyon Lake, Grapevine Lake and Waco Lake guides added December 28, 2026</p>
       <h1 className="mt-4 max-w-5xl font-display text-5xl leading-tight sm:text-7xl">Texas lake beaches &amp; inland swimming beaches</h1>
       <p className="mt-6 max-w-3xl text-lg leading-8 text-muted-foreground">
         Texas has real inland beaches, from sandy state-park coves to gravel swimming areas and seasonal U.S. Army Corps of Engineers parks. These are not the same as an entire lake being open for swimming. Each entry below has an agency source explicitly documenting a beach, swim cove or swim-beach parking access.
@@ -83,6 +83,7 @@ function TexasInlandBeaches() {
           <p className="eyebrow text-primary">{beach.lake} · {beach.county} County</p>
           <h2 className="mt-3 font-display text-2xl"><Link to="/explore/inland-beaches/$slug" params={{ slug: beach.slug }} className="underline decoration-border underline-offset-4 hover:text-primary">{beach.name}</Link></h2>
           <p className="mt-3 text-sm leading-7 text-muted-foreground">Officially documented swim-beach access near {beach.nearestTown}. Read the individual page for the correct park unit, current-operator links, parking arrangements, safety considerations and nearby activities.</p>
+          {beach.publicationStatus === "held" && <p className="mt-2 text-sm leading-7"><strong>Research-stage access:</strong> {beach.statusNotice}</p>}
           <div className="mt-4 flex flex-wrap gap-4 text-sm font-semibold">
             <Link to="/explore/inland-beaches/$slug" params={{ slug: beach.slug }} className="underline decoration-primary/40 underline-offset-4 hover:text-primary">Individual beach guide →</Link>
             {beach.county.split(" / ").map((county) => <a key={county} href={`/county/${county.trim().toLowerCase().replace(/\s+/g, "-")}`} className="underline decoration-primary/40 underline-offset-4 hover:text-primary">{county.trim()} County →</a>)}

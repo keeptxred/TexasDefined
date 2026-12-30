@@ -16,6 +16,8 @@ on:
       - 'scripts/data/authority/monitor-operator-sources.mjs'
       - 'scripts/data/authority/monitor-operator-sources.test.mjs'
       - 'scripts/data/validate-destination-visitor-fact-catalog.mjs'
+      - 'src/data/coastal-places.ts'
+      - 'src/data/inland-beach-authority.ts'
       - 'src/data/authority/**'
       - 'scripts/data/authority/**'
       - 'src/data/texas-water-parks.ts'
@@ -45,6 +47,8 @@ jobs:
         run: node --experimental-strip-types scripts/data/validate-kronkosky-authority.mjs
       - name: Validate shared canonical ownership, verified offerings and review dates
         run: node scripts/data/validate-authority-experiences.mjs
+      - name: Validate bounded beach source ownership and closure fingerprints
+        run: node --experimental-strip-types --test scripts/data/authority/monitor-beach-sources.test.mjs
       - name: Verify exact waterpark census and bounded source rotation
         run: |
           node scripts/data/validate-water-parks-authority.mjs
@@ -177,4 +181,66 @@ jobs:
             echo "Updated existing visitor-fact research issue #$issue_number."
           else
             gh issue create --title "$issue_title" --body-file "$RUNNER_TEMP/destination-facts-research.md"
+          fi
+
+  beach-editorial-followup:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    permissions:
+      actions: read
+      contents: read
+      issues: write
+    concurrency:
+      group: texasdefined-beach-source-review
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Retrieve prior bounded beach source fingerprints
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/beach-prior"
+          while read -r run_id; do
+            [[ -n "$run_id" ]] || continue
+            if gh run download "$run_id" --name authority-beach-source-snapshots --dir "$RUNNER_TEMP/beach-prior" >/dev/null 2>&1; then
+              break
+            fi
+          done < <(gh run list --workflow destination-visitor-fact-freshness.yml --status completed --limit 12 --json databaseId --jq '.[].databaseId')
+      - name: Check all enrolled beach sources once, with bounded concurrency
+        run: node --experimental-strip-types scripts/data/authority/monitor-beach-sources.mjs --baseline="$RUNNER_TEMP/beach-prior/authority-beach-sources.json" --output="$RUNNER_TEMP/authority-beach-sources.json" --issue="$RUNNER_TEMP/beach-source-actions.md"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: authority-beach-source-snapshots
+          path: ${{ runner.temp }}/authority-beach-sources.json
+          retention-days: 60
+          if-no-files-found: error
+      - name: Reconcile exact no-paid editorial action queue (one issue)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          title='Texas beach source refresh: no-paid editorial action queue'
+          issue="$(gh issue list --state all --search '"Texas beach source refresh: no-paid editorial action queue" in:title' --limit 100 --json number,title --jq '.[] | select(.title == "Texas beach source refresh: no-paid editorial action queue") | .number' | head -n 1)"
+          if [[ ! -s "$RUNNER_TEMP/beach-source-actions.md" ]]; then
+            if [[ -n "$issue" && "$(gh issue view "$issue" --json state --jq '.state')" == 'OPEN' ]]; then
+              gh issue close "$issue" --comment 'No unresolved beach source actions remain; no editorial dates changed by monitoring.'
+            fi
+            exit 0
+          fi
+          if [[ -n "$issue" ]]; then
+            gh issue edit "$issue" --body-file "$RUNNER_TEMP/beach-source-actions.md"
+            if [[ "$(gh issue view "$issue" --json state --jq '.state')" == 'CLOSED' ]]; then
+              gh issue reopen "$issue"
+            fi
+          else
+            gh issue create --title "$title" --body-file "$RUNNER_TEMP/beach-source-actions.md"
           fi
