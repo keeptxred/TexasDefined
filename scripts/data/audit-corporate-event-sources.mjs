@@ -140,4 +140,7 @@ if (process.argv[1]?.endsWith('audit-corporate-event-sources.mjs')) {
       '- Records needing a human review: ' + report.needsReview + '\n' +
       '- Notes: Network accessibility is not a venue fact check or booking confirmation.\n');
   }
+  // Preserve the report even when the scheduled job needs editorial action.
+  // A flagged row is a review request, not proof of a closed venue or a changed fact.
+  if (report.needsReview > 0 || report.operatorChannelsNeedingReview > 0) process.exitCode = 1;
 }
