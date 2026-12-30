@@ -59,7 +59,7 @@ const requiredFreshnessMarkers = [
   "Official day-by-day attraction and holiday hours",
   "December 22, 2026",
   "December 30, 2026",
-  "extended general admission to 8 p.m.",
+  "Extended general admission to 8 p.m. applies only on selected events or seasonal dates",
   "changed parking procedures after 4 p.m.",
   "moodygardens.com/holiday-season/faq",
 ];

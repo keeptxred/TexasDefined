@@ -644,3 +644,42 @@ test('exact Nov27 homepage cutoff failure supplies only proven original assets a
     assert.throws(()=>qualifyPriorDeployJob(evidence({...exact,...mutation})), /Required published-Worker safety gate not successful|Nov27 original asset handoff rejects altered run\/job\/failure evidence|Failed deploy job includes unapproved or missing failure evidence/);
   }
 });
+
+
+test('Dec30 Moody exact failed publish supplies original assets only when all five safety gates and handoff passed', () => {
+  const exact = { runId: 52813514087, jobId: 163481030255, failure: 'Verify Moody Gardens production authority' };
+  const handoff = 'Preserve old/new asset delivery evidence and next-release handoff';
+  const source = 'df6c2100146aa59191dd8983693767d71f4b9c2a';
+  const make = (overrides = {}) => {
+    const value = evidence({ ...exact, ...overrides });
+    const job = value.jobs[0];
+    job.run_attempt = 1;
+    job.head_sha = source;
+    job.steps.push({ name: handoff, conclusion: 'success' });
+    return value;
+  };
+  const got = qualifyPriorDeployJob(make());
+  assert.equal(got.mode, 'exact-dec30-moody-qualified-hours-original-assets-only');
+  assert.equal(got.exactRun, exact.runId);
+  assert.equal(got.requiredSourceSha, source);
+  assert.equal(got.requiredWorkerVersion, 'f0e8d333-8351-4d93-a861-a87d6d481a28');
+  assert.equal(got.priorReleaseStillFailed, true);
+  assert.equal(got.criticalChecks, 5);
+  assert.deepEqual(got.permittedFailures, [exact.failure]);
+  for (const changed of [{ runId: exact.runId + 1 }, { jobId: exact.jobId + 1 }, { failure: 'Verify base production surfaces' }, { additional: ['Verify base production surfaces'] }, ...required.map(omit => ({ omit }))]) {
+    assert.throws(() => qualifyPriorDeployJob(make(changed)), /Required published-Worker safety gate not successful|Dec30 Moody original assets reject altered/);
+  }
+  for (const mutate of [
+    job => { job.run_attempt = 2; },
+    job => { delete job.run_attempt; },
+    job => { job.head_sha = '0'.repeat(40); },
+    job => { job.conclusion = 'success'; job.steps = job.steps.filter(step => step.conclusion !== 'failure'); },
+    job => { job.steps = job.steps.filter(step => step.name !== handoff); },
+    job => { job.steps.find(step => step.name === handoff).conclusion = 'skipped'; },
+    job => { job.steps.push({ name: handoff, conclusion: 'success' }); },
+  ]) {
+    const value = make(); mutate(value.jobs[0]);
+    assert.throws(() => qualifyPriorDeployJob(value), /Dec30 Moody original assets reject altered/);
+  }
+  assert.throws(() => qualifyPriorDeployJob(make({ runId: 2, jobId: 3 })), /Failed deploy job includes unapproved or missing failure evidence/);
+});
