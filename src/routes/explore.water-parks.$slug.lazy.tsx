@@ -1,12 +1,14 @@
 import { createLazyFileRoute, getRouteApi, Link } from "@tanstack/react-router";
 import { Container } from "@/components/layout/Container";
 import { texasWaterParks } from "@/data/texas-water-parks";
+import { WATER_PARK_FEATURE_EVIDENCE, WATER_PARK_FEATURES } from "@/data/texas-water-park-features";
 
 const routeApi = getRouteApi("/explore/water-parks/$slug");
 export const Route = createLazyFileRoute("/explore/water-parks/$slug")({ component: WaterParkGuidePage });
 
 function WaterParkGuidePage() {
   const park = routeApi.useLoaderData();
+  const features = WATER_PARK_FEATURE_EVIDENCE[park.slug];
   // Prefer truly local same-county alternatives over an arbitrary regional slice.
   const nearby = texasWaterParks
     .filter((item) => item.slug !== park.slug && (item.county === park.county || item.region === park.region))
@@ -27,7 +29,7 @@ function WaterParkGuidePage() {
         <p className="eyebrow mt-9 text-primary">{park.region} · {park.setting} water park</p>
         <h1 className="mt-4 max-w-5xl font-display text-4xl leading-tight sm:text-6xl">{park.name}</h1>
         <p className="mt-5 max-w-4xl text-lg leading-8 text-muted-foreground">{park.summary}</p>
-        <p className="mt-4 text-sm text-muted-foreground">Research-in-progress visitor guide · Operator source links assembled October 17, 2026</p>
+        <p className="mt-4 text-sm text-muted-foreground">Research-in-progress visitor guide · Registry review date: {park.reviewedAt}</p>
         <a className="mt-7 inline-flex bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground hover:opacity-90" href={park.officialUrl} target="_blank" rel="noopener noreferrer">Read the official park or public-agency source ↗</a>
       </Container>
     </header>
@@ -73,6 +75,11 @@ function WaterParkGuidePage() {
             rel="noopener noreferrer"
           >Open map and directions for this venue ↗</a> : null}
         </section>
+        {features ? <section className="mt-12 border-t border-border pt-8" aria-labelledby="documented-water-features">
+          <h2 id="documented-water-features" className="font-display text-3xl">Documented water-play features</h2>
+          <ul className="mt-4 list-disc space-y-2 pl-5">{WATER_PARK_FEATURES.filter(feature => features.features.includes(feature.id)).map(feature => <li key={feature.id}>{feature.label}</li>)}</ul>
+          <p className="mt-4 text-sm text-muted-foreground">Positive features documented on {features.checkedAt}; a feature not listed is unreviewed, not necessarily absent. Confirm operating schedules before visiting. <a className="underline" href={features.source} target="_blank" rel="noopener noreferrer">Official feature source ↗</a></p>
+        </section> : null}
         <section className="mt-12 border-t border-border pt-8">
           <h2 className="font-display text-3xl">What makes this park worth considering</h2>
           <p className="mt-4 leading-8 text-muted-foreground">{park.summary}</p>
