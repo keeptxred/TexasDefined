@@ -89,8 +89,52 @@ includes(monitor, [
   'heritageDestinationMonitorRows', 'https://tspb.texas.gov/plan/tours/tours.html',
   'https://www.lbjlibrary.org/exhibitions',
   'https://www.nps.gov/saan/planyourvisit/guided-programs.htm',
-  'sourceIndex(offers, [...operators, ...reviewedAttractionMonitorRows(reviewed), ...heritageDestinationMonitorRows, ...magnoliaVisitorMonitorRows])',
+  'const baseSources = sourceIndex(offers, [...operators, ...reviewedAttractionMonitorRows(reviewed), ...heritageDestinationMonitorRows])',
+  'const rotation = longviewSourceRotation(baseSources, previous.longviewCursor ?? 0, asOf, plannedReturn, previous.longviewPriorityReturn ?? null)',
+  'const sources = [...baseSources, ...rotation.selected]',
+  'const MAX_SOURCES = 50',
 ], "Weekly source-drift review");
+// Magnolia and Longview use a single shared spare slot. Validate real source
+// identities and rotation behavior, not the superseded 51-URL direct merge.
+const {
+  sourceIndex, reviewedAttractionMonitorRows, heritageDestinationMonitorRows,
+  longviewSourceRows, magnoliaVisitorMonitorRows, supplementalSourceRows, longviewSourceRotation,
+} = await import("./authority/monitor-operator-sources.mjs");
+const offers = JSON.parse(read("src/data/authority/experience-offers.json"));
+const operators = JSON.parse(read("src/data/authority/independent-operators.json"));
+const attractionRows = reviewedAttractionMonitorRows(read("src/data/reviewed-attraction-authorities.ts"));
+const incumbent = sourceIndex(offers, [...operators, ...attractionRows, ...heritageDestinationMonitorRows]);
+assert.equal(incumbent.length, 49, "Retain the 49 exact incumbent source identities");
+assert.equal(longviewSourceRows.length, 4);
+assert.deepEqual(magnoliaVisitorMonitorRows.map(row => row.sourceUrl), [
+  "https://help.magnolia.com/hc/en-us/articles/31170877634324-Parking-at-the-Silos",
+  "https://help.magnolia.com/hc/en-us/articles/31142916012308-About-the-Magnolia-Silos-Interactive-Map",
+]);
+const supplemental = supplementalSourceRows.map(row => row.sourceUrl);
+assert.equal(new Set(supplemental).size, 6);
+assert.ok(supplemental.every(url => !incumbent.some(row => row.url === url)));
+assert.throws(() => sourceIndex(offers, [...operators, ...attractionRows, ...heritageDestinationMonitorRows, ...magnoliaVisitorMonitorRows]), /bounded scope/);
+const dates = ["2027-01-04", "2027-01-11", "2027-01-18", "2027-01-25", "2027-02-01", "2027-02-08", "2027-02-15"];
+for (let start = 0; start < supplemental.length; start += 1) {
+  let cursor = start, priorityServedFor = null;
+  const visited = new Set();
+  for (const asOf of dates) {
+    const result = longviewSourceRotation(incumbent, cursor, asOf, "2027-01-26", priorityServedFor);
+    assert.equal(result.selected.length, 1);
+    assert.equal(result.capacityHeld, false);
+    assert.equal(new Set([...incumbent, ...result.selected].map(row => row.url)).size, 50);
+    if (asOf === "2027-01-25") {
+      assert.equal(result.selected[0].url, "https://gregghistorical.org/");
+      assert.equal(result.priorityServedFor, "2027-01-26");
+    }
+    visited.add(result.selected[0].url);
+    cursor = result.nextCursor;
+    priorityServedFor = result.priorityServedFor;
+  }
+  assert.deepEqual([...visited].sort(), [...supplemental].sort(), "No source starvation from any initial cursor");
+}
+const full = [...incumbent, { url: "https://example.invalid/exact-cap-fixture", checkedAt: "2026-12-29" }];
+assert.deepEqual(longviewSourceRotation(full, 2), { selected: [], nextCursor: 2, capacityHeld: true, priorityServedFor: null });
 const workflow = read(".github/workflows/destination-visitor-fact-freshness.yml");
 includes(workflow, [
   "cron: '31 13 * * 1'", "src/data/museum-expansion-austin.ts",
