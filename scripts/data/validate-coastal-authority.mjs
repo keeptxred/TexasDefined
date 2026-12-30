@@ -23,14 +23,14 @@ const expectedSlugs = [
   'surfside-beach','quintana-beach-county-park','bryan-beach','sargent-beach','matagorda-beach','matagorda-bay-nature-park',
   'palacios-bay-beach','magnolia-beach','lighthouse-beach-port-lavaca','king-fisher-beach','sunday-beach','rockport-beach','fulton-beach-park','goose-island-state-park-coast','san-jose-island',
   'ib-magee-beach-park','port-aransas-beach','tony-amos-city-beach','mustang-island-state-park','north-beach-corpus-christi','mcgee-beach','cole-park-beach','oso-bay-coast',
-  'whitecap-beach','malaquite-beach','padre-island-national-seashore-backcountry','yarborough-pass','south-padre-island-beaches','isla-blanca-park','andy-bowie-county-park','ek-atwood-park','boca-chica-beach',
+  'north-packery-beach','whitecap-beach','malaquite-beach','padre-island-national-seashore-backcountry','yarborough-pass','south-padre-island-beaches','isla-blanca-park','andy-bowie-county-park','ek-atwood-park','boca-chica-beach',
 ];
 
-if (expectedSlugs.length !== 52) errors.push(`Validator inventory drift: expected-slug list has ${expectedSlugs.length} entries instead of 52.`);
+if (expectedSlugs.length !== 53) errors.push(`Validator inventory drift: expected-slug list has ${expectedSlugs.length} entries instead of 53.`);
 for (const slug of expectedSlugs) {
   if (!data.includes(`slug: "${slug}"`)) errors.push(`Research inventory missing protected coastal slug: ${slug}.`);
   if (!directory.includes(`id="${slug}"`)) errors.push(`Visible coast directory missing anchored entry: ${slug}.`);
-  if (!countyComponent.includes(`'${slug}'`)) errors.push(`County reverse-link map missing coastal entry: ${slug}.`);
+  if (slug === 'north-packery-beach' ? !countyComponent.includes('/destination/north-packery-beach') : !countyComponent.includes(`'${slug}'`)) errors.push(`County reverse-link map missing coastal entry: ${slug}.`);
   if (!destinations.includes(`"${slug}": { lat:`)) errors.push(`Destination coordinate map missing ${slug}.`);
   if (!destinations.includes(`"${slug}": "https://`)) errors.push(`Coordinate evidence map missing HTTPS source for ${slug}.`);
 }
@@ -40,10 +40,10 @@ const visibleEntryCount = (directory.match(/<article id="/g) ?? []).length;
 const coordinateCount = (destinations.match(/^\s{2}"[^"]+": \{ lat: /gm) ?? []).length;
 const coordinateSourceSection = destinations.split('export const COASTAL_COORDINATE_SOURCES')[1]?.split('const CANONICAL_SLUG_OVERRIDES')[0] ?? '';
 const coordinateSourceCount = (coordinateSourceSection.match(/^\s{2}"[^"]+": "https:\/\//gm) ?? []).length;
-if (recordCount !== 52) errors.push(`Coastal research inventory must contain exactly 52 records; found ${recordCount}.`);
-if (visibleEntryCount !== 52) errors.push(`Visible coastal directory must contain exactly 52 article entries; found ${visibleEntryCount}.`);
-if (coordinateCount !== 52) errors.push(`Coastal destination coordinate map must contain exactly 52 entries; found ${coordinateCount}.`);
-if (coordinateSourceCount !== 52) errors.push(`Coastal coordinate-evidence map must contain exactly 52 HTTPS sources; found ${coordinateSourceCount}.`);
+if (recordCount !== 53) errors.push(`Coastal research inventory must contain exactly 53 records; found ${recordCount}.`);
+if (visibleEntryCount !== 53) errors.push(`Visible coastal directory must contain exactly 53 article entries; found ${visibleEntryCount}.`);
+if (coordinateCount !== 53) errors.push(`Coastal destination coordinate map must contain exactly 53 entries; found ${coordinateCount}.`);
+if (coordinateSourceCount !== 53) errors.push(`Coastal coordinate-evidence map must contain exactly 53 HTTPS sources; found ${coordinateSourceCount}.`);
 
 for (const marker of [
   'aliases: ["Retillon Beach", "Retillion Beach"]',
@@ -83,6 +83,8 @@ const legacyCatalogPosition = preservedCatalog.indexOf('  legacyExploreDestinati
 if (coastalCatalogPosition < 0 || legacyCatalogPosition < 0 || coastalCatalogPosition > legacyCatalogPosition) errors.push('Coastal destination collection must precede legacy Explore records so curated canonical coast profiles win duplicate slugs.');
 
 if (!imageDelivery.includes('"basemap.nationalmap.gov"')) errors.push('USGS National Map host must be present in the remote-image delivery allowlist.');
+if (!availability.includes('"north-packery-beach"')) errors.push('North Packery guide must remain held from primary Trip Planner and indexing pending full authority acceptance.');
+if (!directory.includes('id="padre-balli-beach-reference"') || !directory.includes('/destination/padre-balli-park-rv-area') || !countyComponent.includes('/explore/beaches-coast#padre-balli-beach-reference')) errors.push('Padre Balli beach reference must reuse its existing RV canonical and match Nueces County.');
 if (!availability.includes('"porretto-beach"')) errors.push('Porretto Beach must remain non-primary while 2026 public access is uncertain.');
 
 for (const marker of [
@@ -94,7 +96,7 @@ for (const marker of [
 ]) if (!destinationTest.includes(marker)) errors.push(`Coastal destination regression test missing: ${marker}.`);
 
 for (const marker of [
-  '52 researched coastal places',
+  '53 researched coastal places',
   'Reviewed September 6, 2026',
   'San José Island is privately owned',
   'does not recommend swimming',
@@ -112,7 +114,7 @@ if (!blankTargets || blankTargets !== safeRels) errors.push(`Coastal directory e
 if (/<script\b/i.test(directory) || /\son\w+\s*=/i.test(directory) || /javascript:/i.test(directory)) errors.push('Coastal authority HTML contains executable markup.');
 
 for (const marker of [
-  'const COASTAL_AUTHORITY_ITEM_COUNT = 52;',
+  'const COASTAL_AUTHORITY_ITEM_COUNT = 53;',
   'const COASTAL_AUTHORITY_PATH = "/content/explore-category-authority/beaches-coast-directory.html";',
   'category.slug === "beaches-coast"',
   'fetch(import.meta.env.SSR ? `${siteUrl}${COASTAL_AUTHORITY_PATH}` : COASTAL_AUTHORITY_PATH)',
@@ -122,7 +124,7 @@ for (const marker of [
 for (const clientSource of [categoryRoute, categoryLazy, countyComponent]) {
   if (clientSource.includes('@/data/coastal-places')) errors.push('Full coastal research dataset must not be imported by a client route/component; it breaches the main-bundle budget.');
   if (clientSource.includes('@/data/coastal-destinations')) errors.push('Full coastal destination dataset must remain behind the existing destination runtime boundary, not enter a client route/component.');
-  if (clientSource.includes('CoastalBeachAuthority')) errors.push('CoastalBeachAuthority client component must remain retired; the 52-place directory is static authority HTML.');
+  if (clientSource.includes('CoastalBeachAuthority')) errors.push('CoastalBeachAuthority client component must remain retired; the 53-place directory is static authority HTML.');
 }
 
 for (const marker of [
@@ -158,4 +160,4 @@ if (runtimeAudit.status !== 0) {
   process.exit(runtimeAudit.status || 1);
 }
 
-console.log('Coastal authority validation passed: 52 researched places have coordinate evidence, substantive destination profiles, unique rights-cleared location imagery, county-to-destination links, runtime destination-audit enforcement, safe static directory delivery and sitemap coverage without entering the main client bundle.');
+console.log('Coastal authority validation passed: 53 researched places have coordinate evidence, substantive destination profiles, unique rights-cleared location imagery, county-to-destination links, runtime destination-audit enforcement, safe static directory delivery and sitemap coverage without entering the main client bundle.');

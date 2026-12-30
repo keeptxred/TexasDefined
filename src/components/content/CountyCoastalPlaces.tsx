@@ -86,7 +86,8 @@ const COUNTY_COASTAL_LINKS: Record<string, readonly CoastalLink[]> = {
 export function CountyCoastalPlaces({ county }: { county: TexasEntityRecord }) {
   const ineligible = new Set(nonPrimaryTripPlannerSlugs());
   const places = (COUNTY_COASTAL_LINKS[county.slug] ?? []).filter(([slug, , destinationSlug]) => !ineligible.has(slug) && (!destinationSlug || !ineligible.has(destinationSlug)));
-  if (!places.length) return null;
+  const nuecesReferences = county.slug === 'nueces';
+  if (!places.length && !nuecesReferences) return null;
 
   return <section className="border-b border-border py-12" aria-labelledby="county-coastal-places-heading">
     <div className="grid gap-8 lg:grid-cols-[14rem_1fr]">
@@ -102,6 +103,14 @@ export function CountyCoastalPlaces({ county }: { county: TexasEntityRecord }) {
             <span className="mt-2 block text-xs font-semibold uppercase tracking-[0.12em] text-primary">Open full destination guide →</span>
           </a>)}
         </div>
+        {nuecesReferences && <div className="mt-6 border-t border-border pt-5">
+          <h3 className="font-semibold">Additional researched beach references</h3>
+          <p className="mt-2 text-sm leading-7 text-muted-foreground">Check the official access sources; the new North Packery guide remains held from search promotion pending authority review.</p>
+          <ul className="mt-3 space-y-2 text-sm font-semibold">
+            <li><a href="/destination/north-packery-beach" className="underline underline-offset-4">North Packery Beach / J.P. Luby — researched guide</a></li>
+            <li><a href="/explore/beaches-coast#padre-balli-beach-reference" className="underline underline-offset-4">Padre Balli Beach — day-use and campground distinction</a> · <a href="/destination/padre-balli-park-rv-area" className="underline underline-offset-4">existing RV-area guide</a></li>
+          </ul>
+        </div>}
         <div className="mt-6 flex flex-wrap gap-x-6 gap-y-3 text-sm font-semibold">
           <a href="/explore/beaches-coast#texas-coast-directory" className="underline decoration-primary/40 underline-offset-4 hover:text-primary">Statewide Texas beaches &amp; coast guide</a>
           <a href="/explore/road-trips" className="underline decoration-primary/40 underline-offset-4 hover:text-primary">Texas road trips</a>

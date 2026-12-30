@@ -52,6 +52,7 @@ export const COASTAL_COORDINATES: Record<string, GeoPoint> = {
   "mcgee-beach": { lat: 27.78589, lng: -97.39332 },
   "cole-park-beach": { lat: 27.77199, lng: -97.38829 },
   "oso-bay-coast": { lat: 27.6688, lng: -97.3315 },
+  "north-packery-beach": { lat: 27.62252, lng: -97.19879 }, // T GLO water-quality monitoring point, not parking
   "whitecap-beach": { lat: 27.588053, lng: -97.217242 },
   "malaquite-beach": { lat: 27.44614, lng: -97.28757 },
   "padre-island-national-seashore-backcountry": { lat: 27.41533, lng: -97.30151 },
@@ -107,6 +108,7 @@ export const COASTAL_COORDINATE_SOURCES: Record<string, string> = {
   "mcgee-beach": "https://www.glo.texas.gov/sites/default/files/coastal-grants/_documents/grant-project/12-139-QAP.pdf",
   "cole-park-beach": "https://www.glo.texas.gov/sites/default/files/coastal-grants/_documents/grant-project/12-139-QAP.pdf",
   "oso-bay-coast": "https://tpwd.texas.gov/huntwild/wildlife/wildlife-trails/ctc/corpus-christi-bay-loop",
+  "north-packery-beach": "https://www.waterqualitydata.us/provider/STORET/21TXBCH/21TXBCH-NUE015/",
   "whitecap-beach": "https://commons.wikimedia.org/wiki/File:Whitecap_Beach_in_Corpus_Christi,_Texas.jpg",
   "malaquite-beach": "https://mapcarta.com/21763442",
   "padre-island-national-seashore-backcountry": "https://home.nps.gov/places/south-beach-0-5.htm",
@@ -212,6 +214,12 @@ function bestSeasonFor(zone: string, kind: CoastalPlaceKind) {
 }
 
 function bodyFor(place: (typeof coastalPlaces)[number], name: string) {
+  if (place.slug === "north-packery-beach") return [
+    "Corpus Christi identifies North Packery Beach and J.P. Luby Beach as one Gulf destination north of Packery Channel. The city's description highlights surfing and kiteboarding. This is not Corpus Christi's bayfront North Beach, nor the separate Whitecap and Padre Balli beach areas.",
+    "The city links its directions and amenities from the Gulf Beaches page. The local visitor bureau locates the shore approach from State Highway 361 via Zahn Road or Newport Pass Road. The city's parking permit guide governs designated permit areas; check the map, signs, and current beach driving and parking rules before arriving. No fee, vehicle access, or lifeguard coverage is promised.",
+    "Use posted swimming-area boundaries and local surf flags, particularly during watersports activity; open Gulf water can have rip currents, changing depths and waves. Check Texas Beach Watch advisories and current operator information rather than treating a monitored location as a safe swimming endorsement.",
+    "The mapped point is the Texas General Land Office J.P. Luby Park #3 monitoring site, which the Water Quality Portal locates in Nueces County at 27.62252 north, 97.19879 west (NAD83). It is a shoreline orientation point, not a legal boundary, vehicle entrance or parking recommendation. Source facts checked December 28, 2026.",
+  ];
   if (place.slug === "tony-amos-city-beach") return [
     "The University of Texas Marine Science Institute documented Port Aransas naming the beach at Access Road 1 for Tony Amos in 2016, recognizing decades of shoreline wildlife and oceanography monitoring. This is a named part of the public Mustang Island Gulf shoreline, not a separate gated resort or bay beach.",
     "Follow Access Road 1 to the beach and obey posted parking and vehicle restrictions. The City of Port Aransas lists a $12 annual vehicle beach-parking sticker for its permit areas, with designated free stretches. The city says the area between dunes and wooden posts functions as a roadway; stay clear of moving vehicles and keep the dune habitat protected.",
@@ -261,7 +269,12 @@ export const coastalDestinations: Destination[] = coastalPlaces.map((place) => {
     nearestTown: place.nearestTown,
     county: place.counties[0],
     coordinates,
-    ...(place.slug === "galveston-pocket-park-1" ? {
+    ...(place.slug === "north-packery-beach" ? {
+      visitorFacts: [
+        { topic: "access" as const, label: "Official beach identity", detail: "City-listed North Packery Beach, also J.P. Luby, north of the channel.", sourceUrl: place.sourceUrl, checkedAt: place.sourceCheckedAt },
+        { topic: "parking" as const, label: "Permitted parking areas", detail: "The city regulates designated beachfront parking areas; consult its current permit map and posted signs.", sourceUrl: "https://www.corpuschristitx.gov/department-directory/parks-and-recreation/beaches/beach-parking-permits", checkedAt: place.sourceCheckedAt },
+      ],
+    } : place.slug === "galveston-pocket-park-1" ? {
       address: "11102 Termini-San Luis Pass Rd, Galveston, TX 77554",
       visitorFacts: [
         { topic: "hours" as const, label: "Published hours", detail: "Daily 8 a.m.–7 p.m.; check current operations.", sourceUrl: place.sourceUrl, checkedAt: place.sourceCheckedAt },
