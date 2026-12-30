@@ -171,14 +171,14 @@ export const TEXAS_ICON_RESEARCH_SPORTS_BATCH_2: readonly TexasIconResearchProfi
     slug: "drew-brees",
     editorialStatus: "researched-staged",
     publicationNote: "The first-pass profile incorporates Brees's August 2026 Pro Football Hall of Fame enshrinement and keeps his Texas identity centered on Austin and Westlake; it remains noindex pending image-rights and internal-link certification.",
-    dek: "Austin-born Drew Brees carried a Westlake championship pedigree through Purdue, San Diego and New Orleans, finishing with 80,358 passing yards before entering the 2026 Pro Football Hall of Fame class.",
+    dek: "Texas-born Drew Brees carried an Austin Westlake championship pedigree through Purdue, San Diego and New Orleans, finishing with 80,358 passing yards before entering the 2026 Pro Football Hall of Fame class.",
     overview: [
-      "Drew Brees was born in Austin in 1979 and became a state-championship quarterback at Westlake before choosing Purdue. At Purdue he developed into a two-time Heisman finalist, Maxwell Award winner and Big Ten champion before beginning a 20-season NFL career with San Diego and New Orleans.",
+      "Drew Brees was born in Texas in 1979 and became a state-championship quarterback at Austin’s Westlake High School before choosing Purdue. His exact birthplace has been reported inconsistently; the current New Orleans Saints biography lists Dallas, while the Texas Sports Hall of Fame identifies him with Austin. At Purdue he developed into a two-time Heisman finalist, Maxwell Award winner and Big Ten champion before beginning a 20-season NFL career with San Diego and New Orleans.",
       "Brees led New Orleans to victory in Super Bowl XLIV and was named the game's MVP. He retired after the 2020 season with 80,358 passing yards and 571 touchdown passes, then was enshrined in the Pro Football Hall of Fame on August 8, 2026. His Texas connection is formative rather than professional-franchise based.",
     ],
     definingWorks: ["Westlake state championship", "Purdue Big Ten championship", "Super Bowl XLIV MVP", "80,358 NFL passing yards", "2026 Pro Football Hall of Fame"],
     timeline: [
-      { year: "1979", event: "Born in Austin, Texas." },
+      { year: "1979", event: "Born in Texas; Austin became the center of his high-school football career." },
       { year: "1990s", event: "Leads Westlake High School during the formative Texas chapter of his football career." },
       { year: "2000", event: "Wins the Maxwell Award and leads Purdue to a Big Ten title and Rose Bowl berth." },
       { year: "2001", event: "Is drafted by the San Diego Chargers." },
@@ -190,12 +190,14 @@ export const TEXAS_ICON_RESEARCH_SPORTS_BATCH_2: readonly TexasIconResearchProfi
       "For Texas, the durable claim is Austin and Westlake: the state shaped his early football identity even though his college and professional careers unfolded elsewhere.",
     ],
     texasPlaces: [
-      { name: "Austin", context: "Birthplace and metropolitan home for Brees's formative football years." },
+      { name: "Austin", context: "Metropolitan home for Brees’s formative football years." },
       { name: "Westlake", context: "High-school program where Brees became a championship quarterback before leaving Texas for Purdue." },
     ],
     sources: [
-      { label: "Purdue Athletics — Drew Brees Hall of Fame enshrinement", url: "https://purduesports.com/news/2026/08/8/brees-enshrined-into-pro-football-hall-of-fame" },
+      { label: "Purdue Athletics — Drew Brees Hall of Fame enshrinement", url: "https://purduesports.com/news/2026/08/08/brees-enshrined-into-pro-football-hall-of-fame" },
       { label: "Purdue Athletics — Drew Brees career profile", url: "https://purduesports.com/drew-brees" },
+      { label: "New Orleans Saints — Drew Brees franchise biography", url: "https://www.neworleanssaints.com/team/history/legends/drew-brees" },
+      { label: "Texas Sports Hall of Fame — Drew Brees", url: "https://tshof.org/inductee/drew-brees/" },
       { label: "Pro Football Hall of Fame — Class of 2026", url: "https://www.profootballhof.com/news/pro-football-hall-of-fame-to-enshrine-five-in-class-of-2026" },
     ],
     lastReviewedAt: reviewed,
@@ -343,7 +345,7 @@ export const TEXAS_ICON_RESEARCH_SPORTS_BATCH_2: readonly TexasIconResearchProfi
     sources: [
       { label: "Texas Athletics — Vince Young Hall of Honor", url: "https://texaslonghorns.com/honors/hall-of-honor/vince-young/880/kiosk" },
       { label: "Texas Athletics — 2005 national championship history", url: "https://texaslonghorns.com/documents/download/2024/8/8/Football_History___Honors.pdf" },
-      { label: "Texas Athletics — Rose Bowl title game recap", url: "https://texaslonghorns.com/documents/download/2017/9/11/texrel17_fb.pdf" },
+      { label: "Texas Athletics — January 4, 2006 Rose Bowl title-game recap", url: "https://texaslonghorns.com/news/2006/1/4/010406aaa_835" },
     ],
     lastReviewedAt: reviewed,
   },

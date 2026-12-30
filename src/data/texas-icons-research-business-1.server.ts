@@ -20,7 +20,7 @@ export const TEXAS_ICON_RESEARCH_BUSINESS_BATCH_1: readonly TexasIconResearchPro
       { label: "University of Texas at Austin — Michael Dell commencement biography", url: "https://news.utexas.edu/2019/03/26/dell-technologies-ceo-michael-dell-to-deliver-keynote-address-at-ut-austin-commencement/" },
       { label: "Dell Technologies — company timeline", url: "https://www.dell.com/en-us/lp/dt/timeline" },
       { label: "Dell Medical School — Michael Dell 2024 keynote", url: "https://dellmed.utexas.edu/news/michael-dell-class-of-2024-keynote-address" },
-      { label: "Dell Medical School — foundation investment", url: "https://dellmed.utexas.edu/news/dells-foundation-invests-50-million-in-ut-med-school" }
+      { label: "UT News — January 2013 foundation investment", url: "https://news.utexas.edu/2013/01/30/dells-foundation-invests-50-million-in-ut-med-school/" }
     ],
     lastReviewedAt: reviewed,
   },
@@ -175,13 +175,13 @@ export const TEXAS_ICON_RESEARCH_BUSINESS_BATCH_1: readonly TexasIconResearchPro
       "Kelleher served as Southwest's longtime legal strategist, president, CEO and chairman. The company became a major influence on low-cost aviation through simple fleets, fast aircraft turns and a distinctive employee culture. His Texas identity is therefore adopted and institutional rather than natal."
     ],
     definingWorks: ["Southwest Airlines co-founding", "Texas triangle route model", "low-cost airline strategy", "2008 National Aviation Hall of Fame"],
-    timeline: [{ year: "1931", event: "Born in New Jersey." }, { year: "1960s", event: "Practices law in San Antonio and develops the Southwest Airlines concept with Rollin King." }, { year: "1971", event: "Southwest begins scheduled service within Texas." }, { year: "1981", event: "Kelleher becomes Southwest president and CEO." }, { year: "2008", event: "Inducted into the National Aviation Hall of Fame and steps down as Southwest chairman." }, { year: "2019", event: "Dies at age 87." }],
+    timeline: [{ year: "1931", event: "Born in New Jersey." }, { year: "1960s", event: "Practices law in San Antonio and develops the Southwest Airlines concept with Rollin King." }, { year: "1971", event: "Southwest begins scheduled service within Texas." }, { year: "1982", event: "Begins his long tenure as Southwest president and CEO on February 23, after a brief prior stint in 1978." }, { year: "2008", event: "Inducted into the National Aviation Hall of Fame and steps down as Southwest chairman." }, { year: "2019", event: "Dies at age 87." }],
     legacy: ["Kelleher helped turn a Texas intrastate carrier into a model studied across the global airline industry.", "His management philosophy made employee culture and operational simplicity central pieces of Southwest's brand and economics."],
     texasPlaces: [{ name: "San Antonio", context: "Legal career and origin of the Southwest Airlines concept." }, { name: "Dallas", context: "Southwest headquarters and Love Field operating base." }, { name: "Houston", context: "One of the carrier's original Texas markets." }],
     sources: [
       { label: "National Aviation Hall of Fame — Herb Kelleher", url: "https://nationalaviation.org/enshrinee/herbert-herb-david-kelleher/" },
       { label: "Southwest Airlines — 2019 One Report", url: "https://www.southwest.com/swa-resources/pdfs/communications/one-reports/2019-Southwest-One-Report.pdf" },
-      { label: "American National Business Hall of Fame — Herb Kelleher", url: "https://www.anbhf.org/laureates/herb-kelleher/" }
+      { label: "Southwest Airlines — Herb and Rollin founding history and executive chronology", url: "https://newsroom.southwest.com/news-and-stories/news-release/herb-rollin-the-birth-of-southwest-airlines-MC3ZAGEOPKJ5EA5JKHV4GNRM7UGI" }
     ],
     lastReviewedAt: reviewed,
   },
@@ -192,17 +192,18 @@ export const TEXAS_ICON_RESEARCH_BUSINESS_BATCH_1: readonly TexasIconResearchPro
     dek: "Galveston-born Tilman Fertitta built a Houston-centered hospitality and entertainment empire, bought the Houston Rockets in 2017 and, as of 2026, serves as U.S. ambassador to Italy and San Marino while retaining major Texas business interests.",
     overview: [
       "Tilman Fertitta was born in Galveston and built his career in the Houston region. Through Fertitta Entertainment and Landry's, he assembled restaurant, hospitality, gaming and entertainment holdings, then purchased the Houston Rockets in 2017 for $2.2 billion.",
-      "Fertitta has also been deeply tied to the University of Houston as an alumnus, donor and former board chairman. His current profile must be date-stamped: by 2026 official Houston Rockets and University of Houston materials identify him as U.S. ambassador to Italy and San Marino while he remains the sole owner of Fertitta Entertainment and the Rockets."
+      "Fertitta has also been deeply tied to the University of Houston as an alumnus, donor and former board chairman. His current profile must be date-stamped: by 2026 the official U.S. Embassy biography identifies him as ambassador to Italy and San Marino and confirms his business ownership. He presented his credentials to Italy’s president on May 6, 2025."
     ],
     definingWorks: ["Fertitta Entertainment", "Landry's", "Houston Rockets ownership", "University of Houston philanthropy", "U.S. ambassador to Italy and San Marino"],
-    timeline: [{ year: "1957", event: "Born in Galveston, Texas." }, { year: "1980s-2000s", event: "Builds Landry's into a large hospitality and restaurant business." }, { year: "2017", event: "Purchases the Houston Rockets for $2.2 billion." }, { year: "2025", event: "University of Houston materials identify Fertitta as U.S. ambassador to Italy and San Marino." }, { year: "2026", event: "Continues in that diplomatic role while retaining major Houston business ownership." }],
+    timeline: [{ year: "1957", event: "Born in Galveston, Texas." }, { year: "1980s-2000s", event: "Builds Landry's into a large hospitality and restaurant business." }, { year: "2017", event: "Purchases the Houston Rockets for $2.2 billion." }, { year: "2025", event: "Presents his credentials to Italy’s president on May 6 as U.S. ambassador to Italy and San Marino." }, { year: "2026", event: "Continues in that diplomatic role while retaining major Houston business ownership." }],
     legacy: ["Fertitta's business footprint spans restaurants, hotels, gaming, entertainment and professional basketball, with Houston as the center of the portfolio.", "His 2026 diplomatic role makes current-status labeling essential; the business and public-service chapters should not be conflated."],
     texasPlaces: [{ name: "Galveston", context: "Birthplace and Gulf Coast roots." }, { name: "Houston", context: "Primary business base and home of the Rockets." }, { name: "University of Houston", context: "Alma mater, philanthropy and former board leadership." }],
     sources: [
       { label: "Houston Rockets — Tilman Fertitta front office biography", url: "https://www.nba.com/rockets/front-office" },
       { label: "University of Houston System — Tilman Fertitta", url: "https://uhsystem.edu/board-of-regents/honorary/chairs/tilman-fertitta/" },
       { label: "Houston Rockets — 2017 ownership announcement", url: "https://www.nba.com/rockets/news/tilman-j-fertitta-new-owner-houston-rockets" },
-      { label: "Texas Business Hall of Fame — Tilman Fertitta", url: "https://texasbusiness.org/about/leadership/tilman-fertitta/" }
+      { label: "Texas Business Hall of Fame — Tilman Fertitta", url: "https://texasbusiness.org/about/leadership/tilman-fertitta/" },
+      { label: "U.S. Embassy in Italy — Ambassador Tilman J. Fertitta", url: "https://it.usembassy.gov/ambassador-tilman-j-fertitta/" }
     ],
     lastReviewedAt: reviewed,
   },

@@ -80,7 +80,7 @@ export const TEXAS_TALENT_PROFILE_CORRECTIONS: Readonly<Record<string, TexasTale
   },
   "don-henley": {
     sources: [
-      { label: "Texas Legislature — Resolution honoring Don Henley", url: "https://capitol.texas.gov/tlodocs/85R/billtext/html/HR01731F.htm" },
+      { label: "Texas Legislature — HR 122 honoring Don Henley (85th Legislature, first called session)", url: "https://capitol.texas.gov/tlodocs/851/billtext/html/HR00122F.htm" },
       { label: "Texas Historical Commission — Don Henley and Caddo Lake", url: "https://www.thc.texas.gov/blog/caddo-lake-state-park-don-henley-and-east-texas-conservation" },
     ],
     lastReviewedAt: reviewed,
