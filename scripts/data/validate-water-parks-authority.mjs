@@ -14,7 +14,18 @@ const countyWidget = readFileSync("src/components/content/CountyWaterParks.tsx",
 const match = source.match(/export const texasWaterParks: WaterParkGuide\[\] = (\[[\s\S]*?\]);\nexport const texasWaterParksBySlug/);
 if (!match) throw new Error("Canonical Texas water-park source registry is missing.");
 const parks = JSON.parse(match[1]);
-if (parks.length < 137) throw new Error(`Water-park census unexpectedly dropped from 137 to ${parks.length} sources.`);
+if (parks.length < 146) throw new Error(`Water-park census unexpectedly dropped from 146 to ${parks.length} sources.`);
+const featureSource = readFileSync("src/data/texas-water-park-features.ts", "utf8");
+const evidenceMatch = featureSource.match(/WATER_PARK_FEATURE_EVIDENCE:[^\n]+ = (\{[\s\S]*?\});\nexport function/);
+if (!evidenceMatch) throw new Error("Feature source evidence is missing.");
+const featureEvidence = JSON.parse(evidenceMatch[1]);
+const featureIds = new Set(["slides","lazy-river","wave-pool","kids-water-play","surf-simulator","inflatable-obstacle"]);
+if (Object.keys(featureEvidence).length < 23) throw new Error("Documented feature census regressed.");
+for (const [slug, witness] of Object.entries(featureEvidence)) {
+  if (!parks.some(park => park.slug === slug) || !/^https:\/\//.test(witness.source) || !/^\d{4}-\d{2}-\d{2}$/.test(witness.checkedAt) || !Array.isArray(witness.features) || witness.features.length === 0 || new Set(witness.features).size !== witness.features.length || witness.features.some(id => !featureIds.has(id))) throw new Error("Invalid feature evidence: " + slug);
+}
+if (parks.some(park => !park.county)) throw new Error("Missing county ownership for venue.");
+if (!hubUi.includes("matchesWaterParkFeatures") || !hubUi.includes('type="checkbox"') || !detailUi.includes("Official feature source") || !detailUi.includes("features.checkedAt")) throw new Error("Documented feature witnesses must be usable and visible.");
 const slugs = new Set();
 const names = new Set();
 for (const park of parks) {
@@ -89,5 +100,7 @@ if (!detailUi.includes("park.visitorFaqs.map") || !detailUi.includes("Official s
 if (!detailUi.includes("Open map and directions for this venue") || !detailUi.includes("encodeURIComponent(park.visitorAddress)")) throw new Error("Exact-address waterpark visitor guides need map directions.");
 if (detailUi.includes("Check official tickets, hours and rules")) throw new Error("Not every official waterpark source is a booking page.");
 if (!countyRoute.includes("countyWaterParksPromise") || !countyRoute.includes("countyWaterParks") || !countyUi.includes("<CountyWaterParks") || !countyWidget.includes("data-county-water-parks") || !countyWidget.includes("/explore/water-parks/")) throw new Error("County waterpark reverse links must remain source-backed and SSR-visible.");
+// Every county venue must be discoverable, including counties above twelve records.
+if (!countyWidget.includes("parks.map(") || /\b(?:parks|displayed)\.slice\s*\(/.test(countyWidget)) throw new Error("County water-park backlinks must not truncate the source-backed venue inventory.");
 if (!explore.includes('to="/explore/water-parks"')) throw new Error("Explore landing must link to the new water-park hub.");
 console.log(`Texas water-park guide contract passed: ${parks.length} unique official-source facilities, primary/fallback sitemaps, venue pages and truthful census scope.`);
