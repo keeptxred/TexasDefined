@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {
-  sourceIndex, normalizedSourceFingerprint, reconcile, sourceByteLimit, readBoundedHtml, reviewedAttractionMonitorRows, heritageDestinationMonitorRows, heritageExhibitionDeadlineAlerts, sutiQuarterlyReviewDue, sanAugustineQuarterlyReviewDue, longviewSourceRows, longviewSourceRotation, longviewDatedReviewFlags,
+  sourceIndex, normalizedSourceFingerprint, reconcile, sourceByteLimit, readBoundedHtml, reviewedAttractionMonitorRows, heritageDestinationMonitorRows, heritageExhibitionDeadlineAlerts, sutiQuarterlyReviewDue, sanAugustineQuarterlyReviewDue, longviewSourceRows, magnoliaVisitorMonitorRows, supplementalSourceRows, longviewSourceRotation, longviewDatedReviewFlags,
 } from "./monitor-operator-sources.mjs";
 
 const html = (text) => "<html><body><main><h1>Operator experience</h1><p>" +
@@ -137,18 +137,26 @@ test("Alvin museum and shared city/county visitor sources retain bounded weekly 
   const attraction = reviewedAttractionMonitorRows(await readFile(new URL("../../../src/data/reviewed-attraction-authorities.ts", import.meta.url), "utf8"));
   const base=sourceIndex(offers,[...operators,...attraction,...heritageDestinationMonitorRows]);
   assert.equal(base.length,49,"Preserve incumbent sources and reserved capacity");
-  let cursor=0;const attempted=[];
-  for(let week=0;week<4;week++){
-    const rotation=longviewSourceRotation(base,cursor);
+  let cursor=0;const attempted=[];let priorityServedFor=null;
+  for (const asOf of ["2027-01-04","2027-01-11","2027-01-18","2027-01-25","2027-02-01","2027-02-08","2027-02-15"]) {
+    const rotation=longviewSourceRotation(base,cursor,asOf,"2027-01-26",priorityServedFor);
     assert.equal(rotation.selected.length,1);
     assert.equal(new Set([...base,...rotation.selected].map(row=>row.url)).size,50);
     assert.equal(rotation.capacityHeld,false);
-    attempted.push(rotation.selected[0].url);cursor=rotation.nextCursor;
+    if(asOf==="2027-01-25"){
+      assert.equal(rotation.selected[0].url,"https://gregghistorical.org/");
+      assert.equal(rotation.nextCursor,cursor);
+      assert.equal(rotation.priorityServedFor,"2027-01-26");
+    }
+    attempted.push(rotation.selected[0].url);cursor=rotation.nextCursor;priorityServedFor=rotation.priorityServedFor;
   }
   assert.equal(cursor,0);
-  assert.deepEqual(attempted,longviewSourceRows.map(row=>row.sourceUrl));
+  assert.deepEqual([...new Set(attempted)],supplementalSourceRows.map(row=>row.sourceUrl));
+  assert.equal(attempted.filter(s=>s==="https://gregghistorical.org/").length,2);
+  assert.equal(magnoliaVisitorMonitorRows.length,2);
+  assert.throws(()=>sourceIndex(offers,[...operators,...attraction,...heritageDestinationMonitorRows,...magnoliaVisitorMonitorRows]),/bounded scope/);
   const full=[...base,{url:"https://example.org/extra",checkedAt:"2026-12-29"}];
-  assert.deepEqual(longviewSourceRotation(full,2),{selected:[],nextCursor:2,capacityHeld:true});
+  assert.deepEqual(longviewSourceRotation(full,2),{selected:[],nextCursor:2,capacityHeld:true,priorityServedFor:null});
   assert.throws(()=>longviewSourceRotation(base,-1),/Invalid/);
   assert.throws(()=>longviewSourceRotation([...base,base[0]],0),/Invalid/);
 });

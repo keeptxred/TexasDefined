@@ -113,9 +113,9 @@ jobs:
           test "$(printf '%s\n' "$comments" | sed '/^$/d' | wc -l)" -le 1
           {
             printf '%s\n\n' "$marker"
-            echo '### Longview museum guides: exact bounded source review'
-            echo 'Research and correct the two retained canonical guide records through the existing no-paid protected remediation owner #4702. Never treat a fingerprint or a planned reopening as current access.'
-            grep -E '^LONGVIEW_' "$RUNNER_TEMP/authority-source-watch.log" | sort -u | sed -n '1,50p' || true
+            echo '### Longview museum and Magnolia visitor guides: exact bounded source review'
+            echo 'Research and correct the two Longview canonical guides and Magnolia visitor decisions through the existing no-paid protected remediation owner #4702. Never treat a fingerprint or a planned reopening as current access.'
+            grep -E '^(LONGVIEW_|MAGNOLIA_)' "$RUNNER_TEMP/authority-source-watch.log" | sort -u | sed -n '1,50p' || true
             echo 'Full current fingerprints and persistent pending source evidence are in the existing authority-operator-source-snapshots artifact; no new monitoring schedule or source-date restamp.'
           } > "$RUNNER_TEMP/longview-owner-comment.md"
           if [[ -n "$comments" ]]; then

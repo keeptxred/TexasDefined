@@ -970,6 +970,7 @@ function DestinationPage() {
           </ul>
         </section>}
         {destination.slug === "magnolia-market-at-the-silos" && <section className="mt-10 border-t border-border pt-8" aria-label="Chip and Joanna Gaines history and Magnolia visitor guide">
+          <p className="text-sm leading-7">Official visitor references: <a className="text-primary underline" href="https://help.magnolia.com/hc/en-us/articles/31170877634324-Parking-at-the-Silos" target="_blank" rel="noopener noreferrer">Parking at the Silos</a> · <a className="text-primary underline" href="https://help.magnolia.com/hc/en-us/articles/31142916012308-About-the-Magnolia-Silos-Interactive-Map" target="_blank" rel="noopener noreferrer">Interactive Silos map</a>.</p>
           <p className="eyebrow text-primary">The people behind Magnolia</p>
           <h2 className="mt-2 font-display text-3xl">Chip and Joanna Gaines: from Fixer Upper to the Silos</h2>
           <p className="mt-3 max-w-3xl text-sm leading-7 text-muted-foreground">Learn how the Baylor graduates built a Waco-based renovation, television, home and hospitality company, then plan the other Magnolia-related stops across town.</p>
