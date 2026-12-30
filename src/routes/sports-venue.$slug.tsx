@@ -195,8 +195,8 @@ export const Route = createFileRoute('/sports-venue/$slug')({
           ? 'Reed Arena Bag Policy: Parking & Visitor Guide'
           : entity.slug === 'msr-houston'
           ? 'MSR Houston Track Guide: Karting Status, Track Days, Rules & Calendar'
-          : sportsVenueSearchTitle(entity.name, enrichment?.city),
-        description: sportsVenueSearchDescription(entity, enrichment),
+          : entity.slug === 'pga-frisco-fields-ranch' ? 'PGA Frisco: Fields Ranch Tee Times & 2027 Championship' : sportsVenueSearchTitle(entity.name, enrichment?.city),
+        description: entity.slug === 'pga-frisco-fields-ranch' ? 'Plan Fields Ranch East or West golf in Frisco: 2027 PGA Championship May 17–23, course closures, caddie and cart rules, tickets and visitor access.' : sportsVenueSearchDescription(entity, enrichment),
         image: photo?.imageUrl,
         imageAlt: photo?.alt,
         imageWidth: photo?.width,
