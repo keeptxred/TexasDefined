@@ -253,3 +253,24 @@ test("production acceptance handles the apostrophes in rendered museum admission
   assert.equal(normalizeMoodyGardensTextEntities(incorrect).includes(original), false);
   assert.throws(() => normalizeMoodyGardensTextEntities(null), /Expected serialized HTML/);
 });
+
+
+test("production museum extended-hours marker matches actual qualified visitor copy", () => {
+  const guide = readFileSync("src/components/editorial/MoodyGardensSpotlights.tsx", "utf8");
+  const verifier = readFileSync("scripts/production/verify-moody-gardens-production.mjs", "utf8");
+  const marker = "Extended general admission to 8 p.m. applies only on selected events or seasonal dates";
+  const publishedParagraph = guide.split("\n").find((line) => line.includes(marker));
+  assert.ok(publishedParagraph, "actual paragraph lost the qualified extended-hours statement");
+  const list = verifier.match(/const requiredFreshnessMarkers = \[([\s\S]*?)\];/)?.[1];
+  assert.ok(list, "production required markers missing");
+  assert.ok(list.includes(JSON.stringify(marker)), "production must require the exact qualified statement");
+  assert.ok(!list.includes('"extended general admission to 8 p.m."'), "old false-positive lowercase marker remains");
+  const accepted = normalizeMoodyGardensTextEntities(publishedParagraph);
+  assert.equal(accepted.includes(marker), true);
+  for (const bad of [
+    accepted.replace(marker, ""),
+    accepted.replace(marker, "Extended general admission to 8 p.m."),
+    accepted.replace(marker, "Extended general admission to 8 p.m. applies every day"),
+    accepted.replace(marker, "Extended general admission to 9 p.m. applies only on selected events or seasonal dates"),
+  ]) assert.equal(bad.includes(marker), false);
+});
