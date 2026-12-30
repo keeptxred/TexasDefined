@@ -5,7 +5,7 @@ export const PUBLIC_SERVICE_PRIORITY_SEARCH_PAGES: Record<string, PrioritySearch
     eyebrow: "Texas driving",
     title: "How to Track Your Texas Driver License or ID Card",
     intro: "Use the official Texas DPS mailing-status system to check whether a newly issued, renewed or replaced driver license or identification card is still being processed or has been mailed.",
-    updated: "December 17, 2026",
+    updated: "December 30, 2026",
     quickAnswer: "Texas DPS says a driver license or ID card usually takes two to three weeks from the transaction date to be mailed. Use the official DPS 'Where's my Driver License or ID card?' status tool to check your card rather than a third-party tracker.",
     sections: [
       {
@@ -46,12 +46,12 @@ export const PUBLIC_SERVICE_PRIORITY_SEARCH_PAGES: Record<string, PrioritySearch
         "heading": "What to do when the system shows no result or the card is overdue",
         "paragraphs": [
           "First check the eight-digit credential number and date of birth against the DPS record. If you renewed recently, keep the transaction confirmation and any temporary card available while processing continues. Do not submit a second paid renewal just because the card has not arrived.",
-          "DPS says mailing ordinarily takes two to three weeks. When the lookup cannot resolve the issue, use the customer-service contact offered on the DPS page. Have your transaction date and reference documents ready, but share sensitive identification only through the official secure government channel. If you have moved since the transaction, ask DPS how to correct the address rather than assuming the postal service will forward the card."
+          "DPS says mailing ordinarily takes two to three weeks. When the lookup cannot resolve the issue, use the official driver-license Customer Service contact; DPS asks people who use email support to allow four to five working days for a response. Have your transaction date and reference documents ready, but share sensitive identification only through the official secure government channel. If you have moved since the transaction, ask DPS how to correct the address rather than assuming the postal service will forward the card."
         ],
         "links": [
           {
-            "label": "DPS official license status and customer service",
-            "href": "https://www.dps.texas.gov/section/driver-license/wheres-my-driver-license-or-id-card",
+            "label": "Official DPS driver-license Customer Service",
+            "href": "https://www.dps.texas.gov/section/driver-license/contact-us",
             "external": true
           },
           {
@@ -74,16 +74,17 @@ export const PUBLIC_SERVICE_PRIORITY_SEARCH_PAGES: Record<string, PrioritySearch
             ["Transaction completed recently", "Check the official lookup; allow normal mailing time", "Transaction date and temporary credential, if issued"],
             ["Tool cannot find your record", "Verify the number and birth date; follow DPS contact instructions", "Transaction confirmation"],
             ["Mailing timeframe passed or mail is missing", "Check status first, then contact DPS; ask about address correction if you moved", "Transaction date and address on file"],
-            ["Question about driving eligibility", "Use DPS driver-license services rather than card tracking", "Official notices and license record"]
+            ["Question about driving eligibility", "Use the separate official DPS eligibility service; mailing status is not eligibility", "Official notices and license record"]
           ]
         },
-        links: [{ label: "DPS driver license services", href: "https://www.dps.texas.gov/section/driver-license", external: true }]
+        links: [{ label: "Texas.gov: driver-license eligibility and reinstatement", href: "https://www.texas.gov/government-information/service/driver-license-eligibility-and-reinstatement", external: true }, { label: "DPS driver license services", href: "https://www.dps.texas.gov/section/driver-license", external: true }]
       },
     ],
     related: [{ label: "Texas driver license", href: "/texas-drivers-license" }, { label: "Texas by Texas (TxT)", href: "/texas-by-texas-txt" }, { label: "Texas DMV", href: "/texas-dmv" }, { label: "Moving to Texas", href: "/moving-to-texas" }],
     faq: [
       { question: "When does DPS usually mail a Texas driver license?", answer: "Texas DPS says it usually takes two to three weeks from the transaction date for a driver license or ID card to be mailed." },
       { question: "Can TexasDefined track my license for me?", answer: "No. Use the official DPS mailing-status tool. TexasDefined does not collect driver-license numbers, dates of birth or other identity information for this purpose." },
+      { question: "Does a mailed card mean I am eligible to drive?", answer: "No. Mailing status is a separate check. Verify your driving eligibility with the official Texas.gov DPS driver-license eligibility and reinstatement service; it handles status and applicable reinstatement fees." },
       { question: "Does TxDMV track driver licenses?", answer: "No. Texas DPS issues driver licenses and state ID cards. TxDMV handles vehicle titles and registration." },
     ],
   },

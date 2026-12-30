@@ -151,6 +151,9 @@ try {
       assert(hallCard?.includes('100-guest venue capacity')
         && hallCard.includes('Source reviewed 2026-10-28'),
         view.name + ': Cypress Event Hall must retain its sourced 100-person limit');
+      const hall = cypressHall.locator('xpath=ancestor::article');
+      assert.equal(await hall.getByRole('link', { name: 'Venue website' }).getAttribute('href'), 'https://www.cypresseventhall.com/Prices.html');
+      assert.equal(await hall.getByRole('link', { name: /Published venue evidence/ }).count(), 0, 'Same official evidence link must not be duplicated');
       await guests.fill('101');
       await cypressHall.waitFor({ state: 'detached', timeout: 12_000 });
 
@@ -190,7 +193,12 @@ try {
       await cityInput.fill('Houston');
       await guests.fill('45');
       await page.getByRole('combobox', { name: 'Event type' }).selectOption('team-building');
-      result.checks.push('Houston Build 2 Cypress, Sugar Land and League City live cards, categories and 32/75/100-person cutoffs');
+      const evidenceCard = page.getByRole('heading', { level: 3, name: 'Beat The Bomb Houston' });
+      await evidenceCard.waitFor({state:'visible',timeout:12_000});
+      const sourceCard = evidenceCard.locator('xpath=ancestor::article');
+      assert.equal(await sourceCard.getByRole('link',{name:'Published venue evidence for Beat The Bomb Houston'}).getAttribute('href'),'https://www.beatthebomb.com/faqs');
+      assert.equal(await sourceCard.getByRole('link',{name:'Venue website'}).getAttribute('href'),'https://www.beatthebomb.com/events');
+      result.checks.push('Houston Build 2 Cypress, Sugar Land and League City live cards, categories and 32/75/100-person cutoffs; separate official evidence link');
 
       // Verify real source-reviewed capacity *by format*, not a fabricated
       // single-room maximum, open time, or quoted corporate package.

@@ -308,6 +308,17 @@ export const TEXAS_EVERGREEN_GUIDES_BATCH2: Record<string, TexasEvergreenGuide> 
         ]
       },
       {
+        heading: "A campus display is different from a wearable mum",
+        body: [
+          "Leander ISD documented a 20-foot homecoming mum displayed in Glenn High School’s Union in its 2024 school report. An attendance clerk made it for a shared school-spirit display, not to be worn by a student. The UTSA Institute of Texan Cultures collected community oral histories and maker stories showing how homecoming mums can also reflect local participation and enterprise.",
+          "Use the distinction when selecting a design: school-display scale cannot establish what a student is allowed to wear. Choose a comfortable wearable size and ask the actual campus about classroom and pep-rally rules; shared display projects may instead require campus approval and a suitable mounting site."
+        ],
+        links: [
+          { href: "https://news.leanderisd.org/glenn-hs-creates-20-foot-mum-to-boost-school-spirit/", label: "Leander ISD’s 2024 Glenn High School display account" },
+          { href: "https://texancultures.utsa.edu/blog/2026-03/keeping-texas-traditions", label: "UTSA Institute of Texan Cultures community and maker histories" }
+        ]
+      },
+      {
         heading: "What all the parts are doing",
         body: [
           "The flower is only the visual center. The backing carries the load, ribbons create the color field, braids add craft detail, and charms turn the piece into a record of the wearer’s school life.",

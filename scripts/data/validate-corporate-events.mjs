@@ -140,7 +140,7 @@ for (const [slug, min, max, formatEvidence, source] of updatedMultiSpaceVenueFac
   assert.equal(venue.maxGroup, max, 'Venue max applies to the documented format, not one room: '+slug);
   assert(venue.capacityDetail.includes(formatEvidence), 'Specify the operator-published multi-space/buyout format: '+slug);
   assert.equal(venue.sourceUrl, source, 'Keep current official venue capacity evidence URL: '+slug);
-  assert.equal(venue.verifiedOn, '2026-10-24', 'Only use actual source-review date: '+slug);
+  assert.equal(venue.verifiedOn, slug === 'pkl-social' ? '2026-12-30' : '2026-10-24', 'Only use actual source-review date: '+slug);
   assert.equal(venue.startingPricePerPerson, null, 'Venue-wide corporate quote requires independent confirmation: '+slug);
 }
 
@@ -181,12 +181,17 @@ assert(puttshackReviewed.capacityDetail.includes('up to 670 people')
 const escapePricing = sourceBySlug.get('the-escape-game-houston');
 assert.equal(escapePricing.maxGroup, null);
 assert.equal(escapePricing.startingPricePerPerson, null,
-  'A rate available only to 25–52 people is not a universal all-group starting rate');
+  'A rate available only to 25–51 people is not a universal all-group starting rate');
 assert(escapePricing.capacityDetail.includes('$34/person')
-  && escapePricing.capacityDetail.includes('25–52')
+  && escapePricing.capacityDetail.includes('25–51')
+  && escapePricing.capacityDetail.includes('At exactly 52 guests the pricing and capacity sections disagree')
   && escapePricing.capacityDetail.includes('CityCentre')
   && escapePricing.capacityDetail.includes('custom full-buyout quote'));
-assert.equal(escapePricing.verifiedOn,'2026-10-24');
+assert.equal(escapePricing.verifiedOn,'2026-12-30');
+const beatTheBomb = sourceBySlug.get('beat-the-bomb-houston');
+assert.equal(beatTheBomb.verifiedOn,'2026-12-30');
+assert.equal(beatTheBomb.maxGroup,200);
+assert(beatTheBomb.capacityDetail.includes('specific confirmation') && beatTheBomb.startingPricePerPerson === null);
 const illusions = sourceBySlug.get('museum-of-illusions-houston-groups');
 assert.equal(illusions.maxGroup,null);
 assert.equal(illusions.startingPricePerPerson,null);

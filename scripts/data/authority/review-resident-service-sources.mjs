@@ -7,6 +7,8 @@ import { pathToFileURL } from 'node:url';
 export const reviewed = '2026-12-17';
 export const manifest = [
   { routes: ['/track-texas-drivers-license'], url: 'https://www.dps.texas.gov/section/driver-license/wheres-my-driver-license-or-id-card', markers: [/two to three|2.*3 weeks/i] },
+  { routes: ['/track-texas-drivers-license'], url: 'https://www.dps.texas.gov/section/driver-license/contact-us', markers: [/four to five working days/i, /Customer Service/i] },
+  { routes: ['/track-texas-drivers-license'], url: 'https://www.texas.gov/government-information/service/driver-license-eligibility-and-reinstatement', markers: [/eligibility/i, /reinstatement fees/i] },
   { routes: ['/texas-by-texas-txt'], url: 'https://www.texas.gov/help-support/frequently-asked-question/i-dont-have-texas-dl-or-id-can-i-still-create-txt-account', markers: [/18/, /TxDMV/i] },
   { routes: ['/texas-by-texas-txt'], url: 'https://www.texas.gov/help-support/frequently-asked-question/what-information-do-i-need-create-txt-account', markers: [/audit/i, /social security/i] },
   { routes: ['/texas-drivers-license'], url: 'https://www.dps.texas.gov/section/driver-license/faq/online-application-and-virtual-issuance-customer-faqs', markers: [/TexasDLDirect/i, /coming soon/i] },
