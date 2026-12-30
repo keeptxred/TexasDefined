@@ -3,6 +3,7 @@ import { readFileSync, mkdirSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { readerSeoPaths, readerSeoDescriptionValid, READER_SEO_LANDMARKS, readerSeoBrowserSpecs } from './reader-seo-release-scope.mjs';
 import { ARTICLE_SOURCE, ADSENSE_ARTICLE_PROOF, isArticleProof, validateArticleProof } from './reader-article-metadata-scope.mjs';
+import { DRIVER_READER_PATH, DRIVER_READER_CTA, validateDriverReaderEvidence } from './driver-license-reader-proof.mjs';
 import { installBattleshipHydrationTrace } from './battleship-hydration-diagnostic.mjs';
 
 const require=createRequire(import.meta.url);
@@ -22,15 +23,15 @@ const report={sha,expectedWorker,planPaths:paths,cases:[],failures:[],note:'Dall
 const browser=await chromium.launch({executablePath:process.env.CHROME_BIN,headless:true,args:['--no-sandbox','--disable-dev-shm-usage']});
 try {
   for(const spec of specs){
-    const article=isArticleProof(spec.path);
-    const context=await browser.newContext({viewport:{width:spec.width,height:900},serviceWorkers:'block',...(article?{extraHTTPHeaders:{'Cache-Control':'no-cache'}}:{})});
-    const rec={...spec,checks:[],...(article?{documentAttempts:0,documents:[],pageErrors:[]}: {})};
-    await context.route('**/*',route=>{const req=route.request(),u=new URL(req.url());if(article){const kind=req.resourceType();if(kind==='document')rec.documentAttempts++;const allowed=['GET','HEAD'].includes(req.method())&&u.origin===spec.origin&&(kind==='document'?rec.documentAttempts===1&&u.pathname===spec.path:['script','stylesheet','image','font','media','manifest'].includes(kind));return allowed?route.continue():route.abort();}return (u.origin===spec.origin||u.origin===apex)?route.continue():route.abort();});
+    const article=isArticleProof(spec.path), driver=spec.path===DRIVER_READER_PATH, safeRead=article||driver;
+    const context=await browser.newContext({viewport:{width:spec.width,height:900},serviceWorkers:'block',...(safeRead?{extraHTTPHeaders:{'Cache-Control':'no-cache'}}:{})});
+    const rec={...spec,checks:[],...(safeRead?{documentAttempts:0,documents:[],pageErrors:[]}: {}),...(driver?{delayedModuleAssets:0}: {})};
+    await context.route('**/*',async route=>{const req=route.request(),u=new URL(req.url());if(safeRead){const kind=req.resourceType();if(kind==='document')rec.documentAttempts++;const allowed=['GET','HEAD'].includes(req.method())&&u.origin===spec.origin&&(kind==='document'?rec.documentAttempts===1&&u.pathname===spec.path:['script','stylesheet','image','font','media','manifest'].includes(kind));if(allowed&&driver&&spec.width===390&&kind==='script'&&/(TrackTexasDriverLicensePage|PrioritySearchPage|driver-license-reader-route-module)/i.test(u.pathname)){rec.delayedModuleAssets++;await new Promise(resolve=>setTimeout(resolve,600));}return allowed?route.continue():route.abort();}return (u.origin===spec.origin||u.origin===apex)?route.continue():route.abort();});
     let page;
     try {
       page=await context.newPage();
       if(spec.path==='/article/battleship-texas-bb-35-history-restoration')await page.addInitScript(installBattleshipHydrationTrace);
-      if(article){page.on('pageerror',e=>{rec.pageErrors.push(String(e).slice(0,250));if(spec.path==='/article/battleship-texas-bb-35-history-restoration'){(rec.pageErrorStacks??=[]).push(String(e.stack||'').slice(0,1800));}});page.on('response',response=>{const req=response.request();if(req.resourceType()==='document'&&req.frame()===page.mainFrame())rec.documents.push({url:response.url(),status:response.status(),worker:response.headers()['x-texasdefined-worker-version']??null});});}
+      if(safeRead){page.on('pageerror',e=>{rec.pageErrors.push(String(e).slice(0,250));if(spec.path==='/article/battleship-texas-bb-35-history-restoration'){(rec.pageErrorStacks??=[]).push(String(e.stack||'').slice(0,1800));}});page.on('response',response=>{const req=response.request();if(req.resourceType()==='document'&&req.frame()===page.mainFrame())rec.documents.push({url:response.url(),status:response.status(),worker:response.headers()['x-texasdefined-worker-version']??null});});}
       const res=await page.goto(spec.origin+spec.path+'?__td_reader_seo='+sha,{waitUntil:'domcontentloaded',timeout:30000});
       assert.ok(res); assert.equal(res.status(),200); assert.equal(new URL(res.url()).origin,spec.origin);assert.equal(new URL(res.url()).pathname,spec.path);
       rec.worker=res.headers()['x-texasdefined-worker-version'];assert.equal(rec.worker,expectedWorker);
@@ -50,10 +51,26 @@ try {
         rec.article={...evidence,pageErrors:rec.pageErrors};validateArticleProof(spec.path,rec.article);
       }
       if(READER_SEO_LANDMARKS.includes(spec.path)){rec.mainCount=await page.locator('main').count();rec.skipTargetCount=await page.locator('[id="main"]').count();assert.equal(rec.mainCount,1);assert.equal(rec.skipTargetCount,1);}
+      if(driver){
+        const reader=page.locator('main#main [data-driver-license-reader="true"][data-driver-license-hydrated="true"]');
+        await reader.waitFor({state:'visible',timeout:15000});
+        await reader.getByRole('link',{name:'Open official Texas DPS card-status service ↗',exact:true}).waitFor({state:'visible',timeout:10000});
+        await reader.getByRole('heading',{name:'What to do when the system shows no result or the card is overdue',exact:true}).waitFor({state:'visible',timeout:10000});
+        const evidence=await page.evaluate(cta=>{
+          const visible=e=>Boolean(e&&e.getClientRects().length&&getComputedStyle(e).visibility!=='hidden');
+          const readers=[...document.querySelectorAll('main#main [data-driver-license-reader="true"]')].filter(visible),root=readers[0];
+          const href=(url)=>[...(root?.querySelectorAll('a[href]')??[])].some(a=>a.getAttribute('href')===url&&visible(a));
+          const text=root?.innerText??'';
+          return {readerCount:readers.length,hydrated:root?.getAttribute('data-driver-license-hydrated')==='true',loading:[...document.querySelectorAll('main [role="status"]')].some(e=>visible(e)&&e.innerText.includes('Loading driver-license guide')),quickAnswer:text.toLowerCase().includes('quick answer')&&text.toLowerCase().includes('two to three weeks'),cta:href(cta),support:href('https://www.dps.texas.gov/section/driver-license/contact-us'),eligibility:href('https://www.texas.gov/government-information/service/driver-license-eligibility-and-reinstatement'),privacy:text.includes('TexasDefined never requests them.'),mainCount:document.querySelectorAll('main').length,skipTargetCount:document.querySelectorAll('[id="main"]').length,h1Count:[...document.querySelectorAll('main h1')].filter(visible).length,privateInputs:root?.querySelectorAll('form,input,textarea').length??-1,overflow:document.documentElement.scrollWidth>innerWidth+1};
+        },DRIVER_READER_CTA);
+        rec.driver={...evidence,pageErrors:rec.pageErrors,delayedModuleAssets:rec.delayedModuleAssets};
+        validateDriverReaderEvidence(rec.driver,spec.width);
+      }
       if(spec.path==='/corporate-events') await page.locator('main#main [data-corporate-hydrated="true"]').waitFor({state:'visible',timeout:15000});
       rec.screenshot=spec.path.slice(1).replaceAll('/','-')+'-'+(spec.origin===apex?'apex':'worker')+'-'+spec.width+'.png';
       await page.screenshot({path:out+'/'+rec.screenshot,animations:'disabled',fullPage:false,timeout:15000});
       rec.checks=['exact Worker and URL','HTTP 200','one H1/title','canonical and robots','exact scoped search description or nonempty unchanged description','required landmark and corporate hydration when applicable','screenshot'];
+      if(driver){assert.equal(rec.documentAttempts,1);assert.deepEqual(rec.documents,[{url:res.url(),status:200,worker:expectedWorker}]);assert.equal(rec.pageErrors.length,0);rec.checks.push('visible hydrated guide, official CTA and privacy guard, one main/no overflow, delayed actual mobile module, single GET-only document');}
       if(article){assert.equal(rec.documentAttempts,1);assert.deepEqual(rec.documents,[{url:res.url(),status:200,worker:expectedWorker}]);assert.equal(rec.pageErrors.length,0);rec.checks.push('single exact Worker document','exact title/social metadata and original source dates/links where pinned','one main/no overflow');}
       rec.pass=true;
     }catch(e){rec.pass=false;report.failures.push({...spec,error:String(e).slice(0,400)});

@@ -120,3 +120,55 @@ test('negative snippet budget control remains fail-closed', () => {
   assert.throws(() => complete('A deliberately overlong sentence '.repeat(10) + '.'));
   assert.throws(() => complete('An incomplete thought'));
 });
+
+test('driver reader rejects a loading-only or metadata-only native receipt and every omitted critical field', async () => {
+  const { validateDriverReaderEvidence, DRIVER_READER_PATH } = await import('../ci/driver-license-reader-proof.mjs');
+  const { readerSeoPaths, readerSeoBrowserSpecs } = await import('../ci/reader-seo-release-scope.mjs');
+  const record = {readerCount:1,hydrated:true,loading:false,quickAnswer:true,cta:true,support:true,eligibility:true,privacy:true,mainCount:1,skipTargetCount:1,h1Count:1,privateInputs:0,overflow:false,pageErrors:[],delayedModuleAssets:1};
+  validateDriverReaderEvidence(record,390);
+  for (const [key,value] of Object.entries({readerCount:0,hydrated:false,loading:true,quickAnswer:false,cta:false,support:false,eligibility:false,privacy:false,mainCount:2,skipTargetCount:0,h1Count:0,privateInputs:1,overflow:true,pageErrors:['hydration failed'],delayedModuleAssets:0})) {
+    assert.throws(()=>validateDriverReaderEvidence({...record,[key]:value},390),key);
+  }
+  assert.throws(()=>validateDriverReaderEvidence({h1Count:1,title:'How to Track Your Texas Driver License or ID Card',canonical:'https://texasdefined.com/track-texas-drivers-license'},1366));
+  const files=["src/routes/track-texas-drivers-license.tsx","src/lib/driver-license-reader-route-module.tsx","src/components/editorial/TrackTexasDriverLicensePage.tsx","scripts/ci/driver-license-reader-proof.mjs","scripts/ci/verify-reader-seo-production.mjs","scripts/ci/reader-seo-release-scope.mjs","scripts/ci/verify-built-worker-ssr-core.mjs","scripts/data/scoped-reader-seo.test.mjs","scripts/ci/update-scan-policy.test.mjs"];
+  assert.deepEqual(readerSeoPaths(files),[DRIVER_READER_PATH]);
+  const specs=readerSeoBrowserSpecs([DRIVER_READER_PATH]);
+  assert.equal(specs.length,4);
+  assert.deepEqual([...new Set(specs.map(s=>s.width))],[1366,390]);
+  assert.equal(new Set(specs.map(s=>s.origin)).size,2);
+  assert.throws(()=>readerSeoPaths([...files,'src/routes/corporate-events.lazy.tsx']));
+  assert.throws(()=>readerSeoPaths([...files,files[0]]));
+  assert.throws(()=>readerSeoPaths(files.filter(path=>path!=='scripts/ci/update-scan-policy.test.mjs')));
+  assert.equal(readerSeoPaths(['scripts/ci/verify-reader-seo-production.mjs']).length,15);
+  const route=read('src/routes/track-texas-drivers-license.tsx');
+  assert.ok(route.includes('component: DriverLicenseReaderRouteComponent'));
+  assert.ok(!route.includes('<Suspense')&&!route.includes('React.lazy'));
+  const module=read('src/lib/driver-license-reader-route-module.tsx');
+  assert.ok(module.includes('readerPromise ??= import(')&&module.includes('preload: preloadDriverLicenseReader')&&module.includes('readerModule?.TrackTexasDriverLicensePage ?? ReaderLazyFallback'));
+  const component=read('src/components/editorial/TrackTexasDriverLicensePage.tsx');
+  assert.ok(component.includes('data-driver-license-reader="true"')&&component.includes('useEffect(() => setHydrated(true), [])')&&component.includes('TexasDefined never requests them.'));
+  assert.ok(!/<(?:form|input|textarea)\b/i.test(component));
+  const browser=read('scripts/ci/verify-reader-seo-production.mjs');
+  assert.ok(browser.includes('validateDriverReaderEvidence(rec.driver,spec.width)')&&browser.includes('rec.delayedModuleAssets++')&&browser.includes("const article=isArticleProof(spec.path), driver=spec.path===DRIVER_READER_PATH, safeRead=article||driver"));
+});
+
+test('driver module shares and awaits the real delayed import before synchronous reader rendering', async () => {
+  const source=read('src/lib/driver-license-reader-route-module.tsx');
+  const executable=source.replace(/^import[^\n]*\n/gm,'').replace(/^export /gm,'').replace(/^type DriverLicenseReaderModule[^\n]*\n/m,'').replace(': DriverLicenseReaderModule | undefined','').replace(': Promise<DriverLicenseReaderModule> | undefined','').replace('import("@/components/editorial/TrackTexasDriverLicensePage")','actualModuleImport()');
+  let imports=0, resolveImport;
+  const delayed=new Promise(resolve=>{resolveImport=resolve;});
+  const realPage=()=>null;
+  const exported=new Function('actualModuleImport','lazyRouteComponent','createElement',executable+'\nreturn {DriverLicenseReaderRouteComponent,preloadDriverLicenseReader};')(
+    ()=>{imports++;return delayed;},
+    load=>Object.assign(function fallback(){return null;},{preload:load}),
+    fn=>fn,
+  );
+  const a=exported.DriverLicenseReaderRouteComponent.preload(),b=exported.preloadDriverLicenseReader();
+  assert.equal(imports,1);
+  assert.notEqual(exported.DriverLicenseReaderRouteComponent(),realPage);
+  resolveImport({TrackTexasDriverLicensePage:realPage});
+  await Promise.all([a,b]);
+  assert.equal(exported.DriverLicenseReaderRouteComponent(),realPage);
+  await exported.preloadDriverLicenseReader();
+  assert.equal(imports,1);
+});
