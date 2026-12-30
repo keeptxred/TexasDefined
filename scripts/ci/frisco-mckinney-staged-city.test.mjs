@@ -4,6 +4,7 @@ import {readFileSync} from 'node:fs';
 import {friscoCityAuthorityProfile as frisco,mckinneyCityAuthorityProfile as mckinney} from '../../src/data/frisco-mckinney-city-authority-profiles.ts';
 import {enrichCityMetroAuthorityEntity} from '../../src/data/city-metro-authority.ts';
 import {stagedDfwRelocationLinks} from '../../src/data/staged-dfw-relocation-links.ts';
+import {FILE,readFriscoSchoolClaims} from '../data/refresh-dfw-quarterly-city-sources.mjs';
 const read=p=>readFileSync(p,'utf8');
 const fixture=slug=>({id:'city:'+slug,kind:'city',slug,name:slug,countySlug:'collin',relationships:[],tags:[],status:'pending-source-verification'});
 test('two exact directory identities only; no index promotion',()=>{
@@ -23,7 +24,13 @@ test('official boundary caveats and dated Census comparability',()=>{
   assert.deepEqual(frisco.jurisdiction.counties,['Collin County','Denton County']);
   assert.deepEqual(mckinney.jurisdiction.counties,['Collin County']);
   assert.match(mckinney.jurisdiction.note,/Trinity Falls as outside/);
-  assert.match(frisco.editorial.faqs[1].answer,/Frisco, Prosper, Little Elm and Lewisville/);
+  // All three roster claims must agree with the exact source parser. The
+  // quarterly PR gate independently fetches the current official roster;
+  // never freeze a historical count when that source legitimately changes.
+  const districts=readFriscoSchoolClaims(read(FILE));
+  assert.ok(districts.count>=2&&districts.count<=10);
+  assert.equal(districts.names.length,districts.count);
+  assert.equal(frisco.editorial.faqs[1].href,'https://www.friscotexas.gov/870/New-Resident-Guide');
   assert.equal(frisco.population2020,200509);
   assert.equal(mckinney.population2020,195308);
   for(const p of [frisco,mckinney]){

@@ -152,7 +152,7 @@ export const friscoCityAuthorityProfile: CityAuthorityProfile = {
     },
     {
       "title": "Commute and mobility",
-      "summary": "Test the same weekday window from the candidate address to your actual destination, using route options and tolls separately. Frisco describes transit and pilot services; check current service coverage instead of assuming DART rail or unlimited first-mile transit.",
+      "summary": "Test the same weekday window from the candidate address to your actual destination, using route options and tolls separately. The city describes the downtown Rail District Boxcar pilot and central-area DCTA GoZone service; check current service coverage and eligibility instead of assuming DART rail or unlimited first-mile transit.",
       "links": [
         {
           "label": "City transit",
@@ -184,7 +184,7 @@ export const friscoCityAuthorityProfile: CityAuthorityProfile = {
     },
     {
       "title": "Parks and public facilities",
-      "summary": "The city manages park and trail facilities with distinct hours and rules; seasonal drinking-water availability and closures can affect a long walk. Use the current park listing and bring water rather than relying on an old photograph.",
+      "summary": "The city manages park and trail facilities with distinct hours and rules; seasonal drinking-water availability and closures can affect a long walk. The city normally switches off park water fountains from December 1 until March. Use the current park listing and bring water rather than relying on an old photograph.",
       "links": [
         {
           "label": "Parks and trails",
@@ -246,7 +246,7 @@ export const mckinneyCityAuthorityProfile: CityAuthorityProfile = {
       },
       {
         "question": "Does McKinney have public transit?",
-        "answer": "The city participates in Collin County Transit, an on-demand shared service with eligibility requirements. Travel coverage, fares and wheelchair-accessible vehicles depend on program rules and availability.",
+        "answer": "The city participates in Collin County Transit, an on-demand shared service with eligibility requirements. The municipal program page requires riders to be over 18 and meet at least one eligibility category: age 65 or older, disability or low income. Travel coverage, fares and wheelchair-accessible vehicles depend on program rules and availability.",
         "href": "https://www.mckinneytexas.org/1944/Transit-Services"
       },
       {
@@ -278,7 +278,7 @@ export const mckinneyCityAuthorityProfile: CityAuthorityProfile = {
   "featured": [
     {
       "title": "Historic walking tours",
-      "summary": "City-produced routes distinguish commercial streets and residential history.",
+      "summary": "City-produced routes distinguish residential architecture, historic buildings and downtown history; use the separate municipal walking-tour maps to plan your route.",
       "href": "https://www.mckinneytexas.org/357/Walking-Tours"
     },
     {
@@ -288,7 +288,7 @@ export const mckinneyCityAuthorityProfile: CityAuthorityProfile = {
     },
     {
       "title": "Municipal parks and trails",
-      "summary": "Check current information for park-specific facilities and access.",
+      "summary": "Check current information for park-specific facilities and access. The city lists general hours of 5:30 a.m.–11 p.m., with Erwin Park 7 a.m.–10 p.m.; confirm the exact park before visiting.",
       "href": "https://www.mckinneytexas.org/612/Parks-Trails"
     },
     {
@@ -359,7 +359,7 @@ export const mckinneyCityAuthorityProfile: CityAuthorityProfile = {
     },
     {
       "title": "Transit and commute",
-      "summary": "Collin County Transit uses shared rides for eligible residents, not a general fixed-route rail promise. Test the actual trip to work, school and services by planned weekday/time and include tolls and parking in the budget.",
+      "summary": "Collin County Transit uses shared rides for eligible residents, not a general fixed-route rail promise. The municipal program page requires riders to be over 18 and meet at least one eligibility category: age 65 or older, disability or low income. Test the actual trip to work, school and services by planned weekday/time and include tolls and parking in the budget.",
       "links": [
         {
           "label": "City transit",
@@ -373,7 +373,7 @@ export const mckinneyCityAuthorityProfile: CityAuthorityProfile = {
     },
     {
       "title": "School and utility decisions",
-      "summary": "Verify a district and assigned campus from the address and confirm utilities with the providers serving that particular location. A city mailing name cannot guarantee a school or utility company.",
+      "summary": "Verify a district and assigned campus from the address and confirm utilities with the providers serving that particular location. The municipal Public Works directory identifies Utility Billing for starting water, sewer and trash services; a city mailing name cannot guarantee a school or utility company.",
       "links": [
         {
           "label": "District research",
@@ -382,6 +382,10 @@ export const mckinneyCityAuthorityProfile: CityAuthorityProfile = {
         {
           "label": "Utility lookup",
           "href": "/find-my-utilities"
+        },
+        {
+          "label": "McKinney Public Works contacts",
+          "href": "https://www.mckinneytexas.org/3570/Public-Works"
         }
       ]
     },
