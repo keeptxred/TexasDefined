@@ -148,6 +148,36 @@ const newlyVerifiedFestivalGuides = [
   ["grapefest", "GrapeFest"],
 ];
 
+// Exact reader-oriented local links; serialized payloads or a generic footer cannot substitute for real anchors.
+function verifyScopedEventLink(html, path, label, context) {
+  const visibleHtml = String(html).replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, ' ').replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, ' ').replace(/<!--[\s\S]*?-->/g, ' ');
+  const anchors = [...visibleHtml.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/gi)];
+  const matching = anchors.filter(a => /(?:^|\s)href=["']([^"']+)["']/i.exec(a[1])?.[1] === path
+    && decode(a[2].replace(/<[^>]*>/g, ' ')).replace(/\s+/g, ' ').trim() === label
+    && !/(?:^|\s)nofollow(?:\s|$)/i.test(/(?:^|\s)rel=["']([^"']*)["']/i.exec(a[1])?.[1] || ''));
+  assert(matching.length === 1, context + ': expected one real link ' + label + ' -> ' + path);
+}
+async function verifyGrapevineLinkPeers(grapefestHtml) {
+  const clean = String(grapefestHtml).replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, ' ').replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, ' ').replace(/<!--[\s\S]*?-->/g, ' ');
+  const tail = /<section\b[^>]*data-event-discovery-tail=["']true["'][^>]*>([\s\S]*?)<\/section>/i.exec(clean)?.[1];
+  assert(tail, 'GrapeFest discovery section missing');
+  verifyScopedEventLink(tail, '/destination/grapevine', 'Grapevine visitor guide', 'GrapeFest discovery');
+  verifyScopedEventLink(tail, '/event/grapevine-main-street-fest', 'Grapevine Main Street Fest', 'GrapeFest discovery');
+  const fetchPeer = async (pathname) => {
+    const response = await fetch(origin + pathname, {
+      redirect: 'manual', cache: 'no-store', signal: AbortSignal.timeout(20000),
+      headers: { 'user-agent': 'TexasDefined-Event-Expansion-Smoke/1.0' },
+    });
+    assert(response.ok && (response.headers.get('content-type') || '').includes('text/html'), pathname + ': exact peer unavailable: ' + response.status);
+    const html = await response.text();
+    assert(canonical(html) === origin + pathname, pathname + ': peer canonical mismatch');
+    return html;
+  };
+  const [town, spring] = await Promise.all([fetchPeer('/destination/grapevine'), fetchPeer('/event/grapevine-main-street-fest')]);
+  verifyScopedEventLink(town, '/event/grapefest', 'GrapeFest fall festival guide', 'Grapevine town guide');
+  verifyScopedEventLink(town, '/event/grapevine-main-street-fest', 'Grapevine Main Street Fest guide', 'Grapevine town guide');
+  verifyScopedEventLink(spring, '/event/grapefest', 'GrapeFest', 'Spring festival return link');
+}
 async function verifyFestivalGuide(slug, name, sitemap) {
   const route = "/event/" + slug;
   const html = await fetchProduction(route, name);
@@ -163,7 +193,10 @@ async function verifyFestivalGuide(slug, name, sitemap) {
   const noindex = /(?:^|[\s,])noindex(?:$|[\s,])/i.test(robots(html));
   assert(indexed !== noindex, name + ": sitemap/noindex contract mismatch");
   if (indexed) assert(hasMeta(html, "property", "og:image"), name + ": indexable guide lacks reviewed social image");
-  if (slug === "grapefest") assert(readable.includes("2027"), "GrapeFest must display the verified 2027 edition");
+  if (slug === "grapefest") {
+    assert(readable.includes("2027"), "GrapeFest must display the verified 2027 edition");
+    await verifyGrapevineLinkPeers(html);
+  }
   console.log("[festival:" + slug + "] canonical, visitor guidance, source and indexing verified");
 }
 

@@ -191,7 +191,9 @@ export const smallTownWave18Destinations: Destination[] = [
       nearbyAttractions: [
         { name: "Grapevine Vintage Railroad", description: "Ticketed heritage excursions from the Cotton Belt Depot, with its own check-in time and train schedules.", proximity: "705 S. Main Street", href: "https://www.grapevinetexasusa.com/gvrr/plan-your-visit/" },
         { name: "Grapevine Main Station", description: "TEXRail stop, dining, visitor information and a separately priced observation tower.", proximity: "815 S. Main Street", href: "https://www.grapevinetexasusa.com/grapevine-main-station/" },
-        { name: "Downtown parking guide", description: "Exact locations, ADA options and garage pricing, which can change for special events.", proximity: "Historic Main Street District", href: "https://www.grapevinetexasusa.com/plan-your-visit/parking/" }
+        { name: "Downtown parking guide", description: "Exact locations, ADA options and garage pricing, which can change for special events.", proximity: "Historic Main Street District", href: "https://www.grapevinetexasusa.com/plan-your-visit/parking/" },
+        { name: "GrapeFest fall festival guide", description: "For a fall festival trip, verify published dates, gate admission, separately scheduled tastings and street access before arranging a downtown visit.", proximity: "Historic Main Street · seasonal event", href: "/event/grapefest" },
+        { name: "Grapevine Main Street Fest guide", description: "Compare the separate spring festival; check its published dates, admission and access information before planning downtown travel.", proximity: "Historic Main Street · seasonal event", href: "/event/grapevine-main-street-fest" }
       ],
       foodAndDrink: [{ name: "Historic Main Street and Harvest Hall", description: "Choose casual food-hall dining or independent restaurants along downtown. Hours and individual operators vary." }],
       lodging: [{ name: "Main Street stays versus lake and airport hotels", description: "Downtown accommodations support a car-light visit; lake and airport properties may need a separate transport plan." }],
