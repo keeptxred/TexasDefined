@@ -25,17 +25,20 @@ async function loadPageLiveLakeLevel(sourceUrl: string) {
 }
 
 export const getShowcaseLakePageData = createServerFn({ method: "GET" })
-  .inputValidator((data: { slug: string }) => data)
+  .inputValidator((data: { slug: string; section?: "reports" }) => data)
   .handler(async ({ data }) => {
     try {
       const lake = loadShowcaseLakesPageDataServer(data.slug)[data.slug];
       if (!lake) return null;
       return {
         ...lake,
-        // These two routes have documented intermittent production HTTP 500s.
-        // Avoid the duplicate remote water-level fetch on their SSR critical path;
-        // LiveLakeLevelStrip already calls the official source after hydration.
+        // Existing incident routes avoid the duplicate optional remote reading.
+        // Weatherford's reports page received HTTP 503 / Worker error 1102
+        // in the signed December 26 audit. Only that report SSR defers the
+        // optional water-level reading; report loading and source rules stay
+        // unchanged. LiveLakeLevelStrip calls the source after hydration.
         liveLakeLevel: DEFERRED_LIVE_LEVEL_SLUGS.has(data.slug)
+          || (data.slug === "lake-weatherford" && data.section === "reports")
           ? null : await loadPageLiveLakeLevel(lake.sources.liveLevel.url),
       };
     } catch (error) {
