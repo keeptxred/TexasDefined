@@ -143,9 +143,20 @@ console.log(`Validated ${REQUIRED_SLUGS.length} audited authority records, exact
 
 // Public-directory XML is an immutable asset, not an HTML Worker document.
 // The native fixture uses the actual checked-out bytes and exact 19-key inventory.
+const heldOriginalValueSlugs = new Set(["james-bowie-texas-alamo-life-legend", "audie-murphy-texas-war-hero-actor"]);
+const readinessPolicy = readFileSync(new URL("../../src/data/fixtures/texas-gateway-index-readiness.ts", import.meta.url),"utf8");
+const exactHoldList=readinessPolicy.match(/ARTICLE_ORIGINAL_VALUE_HOLD_SLUGS = new Set<string>\(\[([\s\S]*?)\]\)/)?.[1] ?? "";
+assert.deepEqual([...exactHoldList.matchAll(/"([^"]+)"/g)].map(m=>m[1]),[...heldOriginalValueSlugs]);
+assert.ok(readinessPolicy.includes("if (ARTICLE_ORIGINAL_VALUE_HOLD_SLUGS.has(article.slug)) return false;"));
+// Run the actual shared TypeScript policy against valid full articles and lazy stubs.
+const {stripTypeScriptTypes}=await import("node:module");
+const actualReadiness=await import("data:text/javascript;base64,"+Buffer.from(stripTypeScriptTypes(readinessPolicy.replace(/^import type[^;]+;\n/m,""))).toString("base64"));
+const readinessFixture={id:"remote-exact",brandId:"texasdefined",title:"Reviewed article",dek:"A sufficiently descriptive original article fixture with enough concrete information to meet the declared baseline requirement.",authorId:"historian",hero:{src:"https://example.org/hero.jpg",alt:"Illustration"},sourceName:"Source",sourceUrl:"https://example.org/source",body:[{type:"paragraph",text:"fixture ".repeat(900)}],readingMinutes:8};
+for(const slug of REQUIRED_SLUGS){const article={...readinessFixture,slug};const held=heldOriginalValueSlugs.has(slug);assert.equal(actualReadiness.isArticleIndexReady(article),!held);assert.equal(actualReadiness.isArticleDiscoveryReady(article),!held);assert.equal(actualReadiness.shouldNoindexTexasGatewayArticle(article),held);assert.equal(actualReadiness.isArticleDiscoveryReady({...article,body:[]}),!held);}
+assert.equal(actualReadiness.isArticleIndexReady({...readinessFixture,slug:"james-bowie-texas-alamo-life-legend-extra"}),true);
 const exactStaticBytes = readFileSync(new URL("../../public/sitemap-evergreen.xml", import.meta.url));
 const exactStaticPaths = [...exactStaticBytes.toString("utf8").matchAll(/<loc>([^<]+)<\/loc>/g)].map(match=>match[1]);
-assert.deepEqual(exactStaticPaths,REQUIRED_SLUGS.map(slug=>"https://texasdefined.com/article/"+slug));
+assert.deepEqual(exactStaticPaths,REQUIRED_SLUGS.filter(slug=>!heldOriginalValueSlugs.has(slug)).map(slug=>"https://texasdefined.com/article/"+slug));
 const witnessReceipt={sourceSha:"4b8a07b05f1652fa3cdd61a2357f6c24aa375239",workerVersion:"7957efc2-922c-4075-8f8d-0e9f935572cf"};
 const response=(over={})=>({url:EVERGREEN_SITEMAP_URL,redirected:false,status:200,headers:new Headers({"content-type":"application/xml"}),arrayBuffer:async()=>exactStaticBytes,...over});
 const exact=await verifyStaticEvergreenSitemap(witnessReceipt,response(),exactStaticBytes);
@@ -156,4 +167,4 @@ for(const over of [{status:503},{status:204},{url:EVERGREEN_SITEMAP_URL+"?wrong=
 await assert.rejects(verifyStaticEvergreenSitemap(null,response(),exactStaticBytes),SignedReaderWorkerMismatch);
 await assert.rejects(verifyStaticEvergreenSitemap(witnessReceipt,response(),Buffer.alloc(0)),SignedReaderWorkerMismatch);
 assert.throws(()=>requireReaderWorker(witnessReceipt,{},"https://texasdefined.com/article/example"),SignedReaderWorkerMismatch);
-console.log("Exact static sitemap source-byte fixture passed: 19 canonical URLs, two positive identity cases, 12 negative controls; HTML Worker identity unchanged.");
+console.log("Exact static sitemap source-byte fixture passed: 17 canonical URLs and two exact original-value holds, two positive identity cases, 12 negative controls; HTML Worker identity unchanged.");
