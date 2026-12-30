@@ -3,6 +3,20 @@ import type { Destination, ImageRef } from "./types";
 
 const SOURCE_CHECKED_AT = "2026-08-31";
 
+// Dated director announcement is not evidence of actual reopening. Central
+// Standard Time at the announced Jan. 26 10 a.m. is 16:00 UTC.
+export const GREGG_MUSEUM_PLANNED_RETURN = "2027-01-26";
+const GREGG_MUSEUM_CLOSURE_START = Date.UTC(2026, 11, 23, 20);
+const GREGG_MUSEUM_PLANNED_RETURN_TIME = Date.UTC(2027, 0, 26, 16);
+export function greggMuseumEntryNote(now = Date.now()): string {
+  const notice = !Number.isFinite(now) ? "Current access unconfirmed."
+    : now < GREGG_MUSEUM_CLOSURE_START ? "A dated renovation closure was announced for 2 p.m. Dec. 23, 2026."
+    : now < GREGG_MUSEUM_PLANNED_RETURN_TIME ? "Dated renovation closure: do not plan a walk-in visit."
+    : "The announced return date has passed; actual reopening is unconfirmed.";
+  return notice + " The museum director told KLTV on Dec. 16, 2026 that renovations close the museum from 2 p.m. Dec. 23, with Jan. 26, 2027 at 10 a.m. planned reopening. Confirm current access and accessibility with the museum; ordinary hours are not proof of access. The operator FAQ reviewed Dec. 30 lists ordinary admission of $5 adult, $2 senior and $1 child, under four free. Downtown street parking has posted time limits; the city lot at Cotton and Fredonia is a free alternative.";
+}
+
+
 function museumPlaceholder(name: string): ImageRef {
   return {
     src: DESTINATION_PHOTO_PLACEHOLDER,
@@ -131,14 +145,17 @@ export const statewideMuseumExpansionWave5Destinations: Destination[] = [
     county: "Gregg County",
     coordinates: { lat: 32.495405, lng: -94.738111 },
     hero: museumPlaceholder("Gregg County Historical Museum"),
-    bestSeason: "Year-round indoor museum; spring and fall pair well with downtown Longview walking and other Gregg County cultural stops.",
-    entryNote: "The museum currently opens Tuesday through Friday from 10 a.m. to 4 p.m. and Saturday from 10 a.m. to 2 p.m. Check current exhibitions and special-event admission before visiting.",
+    bestSeason: "Indoor museum outside dated closures; spring and fall pair well with downtown Longview walking and other Gregg County cultural stops after confirming access.",
+    get entryNote() { return greggMuseumEntryNote(); },
     highlights: ["1910 Everett Building", "East Texas oil and railroad history", "Gregg County community exhibits", "Downtown Longview architecture"],
     body: [
       "Gregg County Historical Museum tells the local story from inside one of downtown Longview's most important surviving early commercial buildings. The Everett Building's original architectural details make the structure itself one of the collection's strongest artifacts.",
       "Permanent and temporary exhibits explain the forces that shaped Gregg County: railroads, timber, agriculture, oil, business, military service and everyday community life. That breadth is especially useful in Longview, where the oil boom and transportation networks changed the city rapidly during the twentieth century.",
       "Longview offers distinct stops for county history and fine art, while nearby Kilgore adds oil and broadcasting museums. Together they create a fuller Gregg County cultural itinerary rather than a set of isolated listings."
     ],
+    bodyReferences: {
+      1: [{ href: "https://gregghistorical.org/faqs", label: "Museum FAQ — ordinary admission, parking and group arrangements (reviewed December 30, 2026)" }, { href: "https://www.kltv.com/2026/12/16/gregg-county-historical-museum-closing-upgrades-new-exhibits/", label: "KLTV December 16, 2026 museum director interview — announced renovation closure and planned return" }],
+    },
     officialUrl: "https://gregghistorical.org/",
     managingAuthority: "Gregg County Historical Museum",
     address: "214 N Fredonia St, Longview, TX 75601",

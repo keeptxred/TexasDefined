@@ -131,6 +131,42 @@ export const heritageDestinationMonitorRows = [
   { id: "mission-san-jose-san-antonio", sourceUrl: "https://www.nps.gov/saan/planyourvisit/physical-mobility.htm", checkedAt: "2026-11-18" },
 ];
 
+/** Longview is one spare request per ordinary weekly owner, never an extra
+ * schedule, nor a reduction in the 49 previously enrolled sources. */
+export const longviewSourceRows = [
+  { id: "longview-museum-of-fine-arts", sourceUrl: "https://www.lmfa.org/visit/", checkedAt: "2026-12-30" },
+  { id: "gregg-county-historical-museum-longview", sourceUrl: "https://gregghistorical.org/", checkedAt: "2026-12-30" },
+  { id: "gregg-county-historical-museum-longview", sourceUrl: "https://gregghistorical.org/faqs", checkedAt: "2026-12-30" },
+  { id: "gregg-county-historical-museum-longview", sourceUrl: "https://www.kltv.com/2026/12/16/gregg-county-historical-museum-closing-upgrades-new-exhibits/", checkedAt: "2026-12-30" },
+];
+export function longviewSourceRotation(baseSources, cursor = 0) {
+  if (!Number.isSafeInteger(cursor) || cursor < 0) throw Error("Invalid Longview rotation cursor");
+  if (baseSources.length > MAX_SOURCES || new Set(baseSources.map(s => s.url)).size !== baseSources.length)
+    throw Error("Invalid existing operator scope");
+  const already = new Set(baseSources.map(s => s.url));
+  const extra = longviewSourceRows.filter(s => !already.has(s.sourceUrl));
+  const slots = Math.min(MAX_SOURCES - baseSources.length, extra.length, 1);
+  const selected = slots ? Array.from({length: slots}, (_, i) => extra[(cursor + i) % extra.length])
+    .map(s => ({url:s.sourceUrl, checkedAt:s.checkedAt})) : [];
+  return { selected, nextCursor: extra.length ? (cursor + slots) % extra.length : 0,
+    capacityHeld: extra.length > 0 && slots === 0 };
+}
+export function longviewDatedReviewFlags(wave5, asOf, capacityHeld = false) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(asOf) || !Number.isFinite(Date.parse(asOf)) ||
+      new Date(asOf + "T00:00:00Z").toISOString().slice(0,10) !== asOf) throw Error("Invalid Longview audit date");
+  const flags = [];
+  const sourceDate = Date.parse("2026-12-30"), day = Date.parse(asOf);
+  if (capacityHeld) flags.push("Longview source rotation capacity held; existing sources retain priority.");
+  if (day - sourceDate >= 30 * 86_400_000) flags.push("Longview editorial fact review due; verify both source-backed visitor guides and update facts, not dates alone.");
+  const planned = wave5.match(/export const GREGG_MUSEUM_PLANNED_RETURN = "(\d{4}-\d{2}-\d{2})";/);
+  if (planned) {
+    const returnDay = Date.parse(planned[1]);
+    if (!Number.isFinite(returnDay)) throw Error("Invalid Gregg planned return date");
+    if (returnDay - day <= 14 * 86_400_000) flags.push("Gregg museum planned reopening " + planned[1] + " requires direct operator review; no reopened claim without new evidence.");
+  }
+  return flags;
+}
+
 /** Alert before the museum's published temporary exhibitions become stale,
  * even when its exhibition page hasn't changed since last week's fingerprint.
  * Remove/revise the dated dossier facts only after direct operator verification.
@@ -237,8 +273,15 @@ async function main() {
     throw new Error("Unsupported operator source monitor baseline version");
   const asOf = new Date().toISOString().slice(0, 10);
   const reviewed = await readFile(new URL("../../../src/data/reviewed-attraction-authorities.ts", import.meta.url), "utf8");
-  const sources = sourceIndex(offers, [...operators, ...reviewedAttractionMonitorRows(reviewed), ...heritageDestinationMonitorRows]);
-  const state = { version: 1, asOf, sources: {} };
+  const baseSources = sourceIndex(offers, [...operators, ...reviewedAttractionMonitorRows(reviewed), ...heritageDestinationMonitorRows]);
+  const rotation = longviewSourceRotation(baseSources, previous.longviewCursor ?? 0);
+  const sources = [...baseSources, ...rotation.selected];
+  const longviewURLs = new Set(longviewSourceRows.map(s => s.sourceUrl));
+  const longviewExtra = new Set(rotation.selected.map(s => s.url));
+  // Preserve unattempted Longview fingerprints across the four-week rotation.
+  const state = { version: 1, asOf, attempted: sources.map(source => source.url),
+    longviewCursor: rotation.nextCursor,
+    sources: Object.fromEntries(Object.entries(previous.sources ?? {}).filter(([url]) => longviewURLs.has(url))) };
   let alerts = 0;
   for (let i = 0; i < sources.length; i += 4) {
     const chunk = sources.slice(i, i + 4);
@@ -253,9 +296,14 @@ async function main() {
       }
     }));
     for (const item of outcomes) {
-      if (item.value) state.sources[item.source.url] = item.value;
+      const longview = longviewURLs.has(item.source.url);
+      if (longview && item.event === "SOURCE_UNAVAILABLE")
+        state.sources[item.source.url] = {...(item.value ?? {}), lastFailure: item.reason};
+      else if (item.value) state.sources[item.source.url] = item.value;
       if (["SOURCE_CHANGED", "SOURCE_REVIEW", "SOURCE_UNAVAILABLE"].includes(item.event)) alerts += 1;
-      console.log(item.event + " " + item.source.url +
+      // Exact additional Longview requests belong to the no-paid guide queue.
+      // Legacy owners retain their unchanged logs if a URL is ever shared.
+      console.log((longviewExtra.has(item.source.url) ? "LONGVIEW_" : "") + item.event + " " + item.source.url +
         (item.reason ? " (" + item.reason + ")" : "") +
         (item.value?.pendingReviewSince ? " pending since " + item.value.pendingReviewSince : ""));
     }
@@ -277,6 +325,17 @@ async function main() {
     console.log("SOURCE_REVIEW " + item.sourceUrl + " (LBJ exhibition " +
       item.title + " closes " + item.endDate + "; research and update dated museum guide)");
   }
+  const longviewWave = await readFile(new URL("../../../src/data/museum-expansion-statewide-wave5.ts", import.meta.url), "utf8");
+  for (const flag of longviewDatedReviewFlags(longviewWave, asOf, rotation.capacityHeld)) {
+    alerts += 1;
+    console.log("LONGVIEW_SOURCE_REVIEW " + flag);
+  }
+  for (const row of longviewSourceRows) {
+    const evidence = state.sources[row.sourceUrl];
+    if (evidence?.lastFailure || evidence?.pendingReviewSince)
+      console.log("LONGVIEW_SOURCE_REVIEW " + row.sourceUrl + " — " + (evidence.lastFailure ?? "pending since " + evidence.pendingReviewSince));
+  }
+  console.log("LONGVIEW_ROTATION " + rotation.selected.length + " of " + longviewSourceRows.length + " sources this week; " + sources.length + "/" + MAX_SOURCES + " existing weekly capacity; next cursor " + rotation.nextCursor);
   await writeFile(args.output, JSON.stringify(state, null, 2) + "\n");
   console.log("Operator source monitor: " + sources.length + " distinct source URLs, " + alerts +
     " review flags. HTTP fingerprints are change signals, never proof of factual accuracy.");
