@@ -6,12 +6,8 @@ name: Sitewide source-backed automatic content refresh
 on:
   schedule:
     - cron: '47 4,10,16,22 * * *'
-  # Prove the selector once when this automation first reaches protected main.
-  push:
-    branches: [main]
-    paths:
-      - '.github/workflows/sitewide-source-backed-rewrite.yml'
-      - 'scripts/editorial/sitewide-rewrite-target.mjs'
+  # Source repair remains on its documented daily windows; protected source
+  # or workflow edits must not trigger an extra paid drafting run.
   workflow_dispatch:
 
 permissions:

@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import assert from 'node:assert/strict';
-import {findPagePaths,findOfficialSourceUrls,findIssuePages,issuePageSourcePairs,evidencePathFor,priorEditorialRewrites,pendingSourceIssueIds,pendingSourceLocks,sourcePairLocked,sourceReviewEligible,scheduledWorkflowInventory,rotateCandidates,loadIssues,reviewCooldownActive}
+import {findPagePaths,findOfficialSourceUrls,findIssuePages,issuePageSourcePairs,evidencePathFor,priorEditorialRewrites,pendingSourceIssueIds,pendingSourceLocks,sourcePairLocked,sourceReviewEligible,scheduledWorkflowInventory,rotateCandidates,loadIssues,reviewCooldownActive,sourceText,officialExcerpt}
   from './sitewide-rewrite-target.mjs';
 
 test('all scheduled GitHub refresh workflows are discovered rather than hardcoded to three guides',()=>{
@@ -281,6 +281,37 @@ test('dedicated Bryan correction queues never enter the paid source writer',()=>
   assert.equal(sourceReviewEligible({...issue,title:'[Events] Destination Bryan daily source watch'}),false, 'recreated discovery queue is excluded');
   assert.equal(sourceReviewEligible({...issue,title:'[Events] Bryan date and venue exception queue'}),false, 'deterministic exception queue is excluded even with matched official sources');
   assert.equal(sourceReviewEligible({...issue,title:'[Events] Bryan museum source review'}),true, 'no broad Bryan or event exclusion');
+});
+
+test('official source excerpt prefers semantic event content over large global navigation',async()=>{
+  const navigation='City Menu Departments Government Services '.repeat(250);
+  const facts='Synthetic event title. '+('Synthetic factual paragraph for this extraction test only. '.repeat(8));
+  const html='<html><head><title>Global chrome</title></head><header>'+navigation+'</header><nav>'+navigation+'</nav><main><article><header><h1>Synthetic event title.</h1></header><p>'+facts.slice('Synthetic event title. '.length)+'</p><aside>Meaningful content aside.</aside><nav>In-article relevant context.</nav></article></main><footer>'+navigation+'</footer></html>';
+  assert.equal(sourceText(html),facts.trim()+' Meaningful content aside. In-article relevant context.');
+  assert.equal(sourceText('<div role="main"><h1>Title</h1><p>Literal &amp; source.</p></div>'),'Title Literal & source.');
+  assert.equal(sourceText('<header>Menu</header><article><header>Actual date heading.</header><p>Literal source.</p></article>'),'Actual date heading. Literal source.');
+  assert.equal(sourceText('<nav>'+navigation+'</nav><div><h1>Title</h1><p>Literal fallback.</p></div>'),'Title Literal fallback.');
+  for(const invalid of ['<nav>'+navigation+'</nav>','<div>'+navigation+'</div>','<main>Short.</main><footer>'+navigation+'</footer>','<main>One</main><main>Two</main>','<article>One</article><article>Two</article>','<div>'.repeat(257)+'text'])assert.ok(sourceText(invalid).length<250);
+  assert.equal(sourceText('Literal official plain text &amp; evidence.','text/plain'),'Literal official plain text & evidence.');
+  const calls=[];const fetcher=async(url,opts)=>{calls.push([url,opts.redirect]);return {status:200,headers:{get:k=>k==='content-type'?'text/html':null},text:async()=>html};};
+  const evidence=await officialExcerpt('https://example.gov/source',fetcher);
+  assert.equal(evidence.excerpt,sourceText(html));assert.deepEqual(calls,[['https://example.gov/source','manual']]);
+  const onlyNav=await officialExcerpt('https://example.gov/source',async()=>({status:200,headers:{get:k=>k==='content-type'?'text/html':null},text:async()=>'<nav>'+navigation+'</nav>'}));
+  assert.equal(onlyNav,null);
+  const shortMain=await officialExcerpt('https://example.gov/source',async()=>({status:200,headers:{get:k=>k==='content-type'?'text/html':null},text:async()=>'<nav>'+navigation+'</nav><main>Short.</main>'}));
+  assert.equal(shortMain,null);
+});
+
+test('sitewide paid draft has only the four documented natural windows and manual trigger',()=>{
+  const workflow=fs.readFileSync(new URL('../../.github/workflows/sitewide-source-backed-rewrite.yml',import.meta.url),'utf8');
+  const events=workflow.match(/^on:\n([\s\S]*?)^permissions:/m)?.[1];assert.ok(events);
+  const uncommented=events.split('\n').filter(line=>line.trim()&&!line.trim().startsWith('#')).join('\n');
+  assert.equal(uncommented,"  schedule:\n    - cron: '47 4,10,16,22 * * *'\n  workflow_dispatch:");
+  assert.ok(!/^\s+(?:push|pull_request|workflow_run|repository_dispatch):/m.test(events));
+  assert.ok(workflow.includes("if: needs.select.outputs.selected == 'true'"));
+  assert.ok(workflow.includes('uses: openai/codex-action@v1'));
+  assert.ok(workflow.includes('group: texasdefined-sitewide-source-backed-rewrite'));
+  assert.ok(workflow.includes('cancel-in-progress: false'));
 });
 
 
