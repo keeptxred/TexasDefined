@@ -1,0 +1,17 @@
+{
+  "issue": 7233,
+  "page": "/event/historic-market-square-car-show",
+  "updatedAt": "2026-12-30T22:33:23Z",
+  "facts": [
+    {
+      "sourceUrl": "https://www.marketsquaresa.com/Events/Event-Details/ArtMID/27526/ArticleID/29116/12th-Annual-Car-Show",
+      "sourceQuote": "Event Details Article does not exist or Permission Denied.",
+      "newCopy": "The official car show link returned a missing article or access error."
+    },
+    {
+      "sourceUrl": "https://www.marketsquaresa.com/Events/Event-Details/ArtMID/27526/ArticleID/29116/12th-Annual-Car-Show",
+      "sourceQuote": "Administrative Offices 210.207.8600 CONNECT",
+      "newCopy": "For current information, call Historic Market Square’s administrative offices at 210.207.8600."
+    }
+  ]
+}
