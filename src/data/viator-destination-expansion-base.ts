@@ -181,6 +181,7 @@ export const viatorDestinationExpansion: Destination[] = [
       "Chip and Joanna Gaines, the Waco-based founders of Magnolia and the television renovation duo behind Fixer Upper, made Magnolia Market at the Silos a cornerstone of Waco tourism. Magnolia transformed a pair of historic grain silos and the surrounding downtown Waco property into one of the city's most recognizable visitor destinations. Magnolia says the Silos have welcomed guests since 2015, and the property now combines retail, food, gardens, play space and preserved or relocated historic structures across about 5.2 acres.",
       "A visit is broader than shopping inside Magnolia Market. The grounds include Silos Baking Co., Magnolia Press, boutique-style shops, the Old Church, gardens, open lawn and other gathering spaces. That mix makes the Silos useful as a half-day Waco anchor, particularly for travelers who want to combine the property with downtown museums, Baylor-area stops or other Waco attractions.",
       "Visitors do not need a tour to explore the public grounds during normal operating hours, but Magnolia also offers its own scheduled workshops and guided experiences. Third-party Waco and Dallas-to-Waco tours can be useful for travelers who prefer transportation or structured sightseeing, while independent visitors should compare the current calendar, parking guidance and any ticketed-event requirements before arrival.",
+      "For a busy weekend, plan a parking fallback rather than circling the Silos. Magnolia lists the municipal garage at Fourth Street and Franklin Avenue as approximately a ten-minute walk and the convention center at Third Street and Franklin as approximately thirteen minutes away. Check current signs and event restrictions. Its interactive Silos map in the Magnolia app also identifies entrances, restrooms, drinking fountains and seating; it does not map every off-site Magnolia property.",
     ],
     managingAuthority: "Magnolia",
     officialUrl: "https://magnolia.com/pages/visit",
@@ -371,3 +372,12 @@ export const viatorDestinationExpansion: Destination[] = [
     sourceCheckedAt: SOURCE_CHECKED_AT,
   },
 ];
+
+/** Exact reader supplement from the local canonical record; never replace remote identity, image, or chronology. */
+export function applyMagnoliaParkingMap(destination: Destination): Destination {
+  if (destination.slug !== "magnolia-market-at-the-silos") return destination;
+  const local = viatorDestinationExpansion.find(row => row.slug === destination.slug);
+  const paragraph = local?.body.find(text => text.startsWith("For a busy weekend, plan a parking fallback"));
+  if (!paragraph || destination.body.includes(paragraph)) return destination;
+  return { ...destination, body: [...destination.body, paragraph] };
+}

@@ -60,6 +60,7 @@ for (const origin of origins) {
     verify(origin.label, "WebPage and TouristAttraction schema", html.includes('"@type":"WebPage"') && html.includes('"@type":["Campground","TouristAttraction"]'));
     verify(origin.label, "reviewed November 18, 2026", visible.includes("november 18, 2026"));
     verify(origin.label, "fire ban rescission qualified by current alerts", visible.includes("rusk county rescinded") && visible.includes("this is not permission to light a fire"));
+    verify(origin.label, "localized park and statewide directory distinction", visible.includes("near tatum in rusk county, east texas") && visible.includes("statewide texas rv park directory") && visible.includes("this guide covers only the campsites at martin creek lake") && html.includes('href="/explore/rv-parks"'));
     verify(origin.label, "three campsite-class selection tools", visible.includes("want a lakefront site?") && visible.includes("need 50-amp electric service?") && visible.includes("prioritizing price?"));
     verify(origin.label, "campground-specific quiet hours and checkout", visible.includes("noon campsite checkout") && visible.includes("quiet hours"));
     verify(origin.label, "site-specific accessibility", visible.includes("accessibility and individual rv pad fit") && visible.includes("does not establish that every electric rv site is accessible"));

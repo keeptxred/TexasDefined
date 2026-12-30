@@ -21,7 +21,7 @@ export const targetSources = [
   {
     name: "Aquarium Pyramid and Coral Reef Lab exhibit claims",
     url: "https://www.moodygardens.com/attractions/aquarium-pyramid",
-    markers: ["Jellyfish Gallery", "Coral Reef Lab", "Flower Garden Banks"],
+    markers: ["Jellyfish Gallery", "Coral Reef Lab", "Flower Garden Banks", "Public Penguin Encounter", "Public Jelly Lab Tour", "Feed the Stingrays"],
   },
   {
     name: "Rainforest Pyramid exhibit sequence",

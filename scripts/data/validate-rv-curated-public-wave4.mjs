@@ -82,7 +82,7 @@ for (const [slug, name, officialUrl] of wave4) {
 
 requireText(destinationRoute, 'destination.slug === "martin-creek-lake-state-park-rv-area"', 'Martin Creek campground guide must be rendered only on its RV page.');
 requireText(destinationRoute, '<MartinCreekRvAuthority />', 'Martin Creek campground guide must be mounted on the destination route.');
-for (const fact of ['lakefront electric', '50-amp electric', 'dump station', 'before 5 p.m.', 'Argentine ants', 'fire restrictions', 'current park alerts', 'noon campsite checkout', 'quiet hours', 'accessibility and individual rv pad fit', 'RESERVE', 'Martin Creek Lake State Park guide', 'official campground map']) {
+for (const fact of ['inside Martin Creek Lake State Park near Tatum in Rusk County, East Texas', 'statewide Texas RV park directory', 'This guide covers only the campsites at Martin Creek Lake', 'lakefront electric', '50-amp electric', 'dump station', 'before 5 p.m.', 'Argentine ants', 'fire restrictions', 'current park alerts', 'noon campsite checkout', 'quiet hours', 'accessibility and individual rv pad fit', 'RESERVE', 'Martin Creek Lake State Park guide', 'official campground map']) {
   requireText(martinCreekGuide.toLowerCase(), fact.toLowerCase(), `Martin Creek campsite guide missing ${fact}`);
 }
 requireText(monitorWorkflow, 'schedule:', 'Martin Creek RV source check must run on GitHub Actions.');

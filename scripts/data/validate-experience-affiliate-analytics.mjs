@@ -1,4 +1,6 @@
 import fs from 'node:fs';
+import assert from 'node:assert/strict';
+import { stripTypeScriptTypes } from 'node:module';
 
 const tracker = fs.readFileSync('src/lib/affiliate-click.ts', 'utf8');
 const citypass = fs.readFileSync('src/components/monetization/CityPassCalloutContent.tsx', 'utf8');
@@ -168,6 +170,25 @@ for (const [source, needle, label] of [
 // enlarging eagerly loaded SEO metadata or weakening affiliate disclosures.
 const magnoliaSeo = fs.readFileSync('src/lib/seo.ts', 'utf8');
 const magnoliaData = fs.readFileSync('src/data/viator-destination-expansion-base.ts', 'utf8');
+const magnoliaModule = await import('data:text/javascript,' + encodeURIComponent(stripTypeScriptTypes(magnoliaData)));
+const magnoliaFixture = magnoliaModule.viatorDestinationExpansion.find(row => row.slug === 'magnolia-market-at-the-silos');
+assert.ok(magnoliaFixture);
+const remoteMagnolia = { ...magnoliaFixture, body: ['Existing valid remote body'], hero: {src:'remote-verified-image'}, sourceCheckedAt: '2026-12-28' };
+const mergedMagnolia = magnoliaModule.applyMagnoliaParkingMap(remoteMagnolia);
+assert.equal(mergedMagnolia.body.length, 2);
+assert.equal(mergedMagnolia.body[0], remoteMagnolia.body[0]);
+assert.match(mergedMagnolia.body[1], /Fourth Street and Franklin Avenue.*interactive Silos map/);
+assert.equal(mergedMagnolia.hero, remoteMagnolia.hero);
+assert.equal(mergedMagnolia.sourceCheckedAt, remoteMagnolia.sourceCheckedAt);
+assert.equal(magnoliaModule.applyMagnoliaParkingMap(mergedMagnolia), mergedMagnolia);
+assert.equal(magnoliaModule.applyMagnoliaParkingMap(magnoliaFixture), magnoliaFixture);
+const otherDestination = {...remoteMagnolia, slug:'another-place'};
+assert.equal(magnoliaModule.applyMagnoliaParkingMap(otherDestination), otherDestination);
+const magnoliaRuntime = fs.readFileSync('src/data/destination-query-runtime.ts', 'utf8');
+requireText(magnoliaRuntime, 'return applyMagnoliaParkingMap(applyRestrictedOwnerDestinationMedia(enhanced));', 'Final exact detail resolver');
+const magnoliaRoute = fs.readFileSync('src/routes/destination.$slug.tsx', 'utf8');
+requireText(magnoliaRoute, 'destination.body.map((paragraph, index)', 'Reader renders resolved paragraph');
+for (const marker of ['31170877634324-Parking-at-the-Silos','31142916012308-About-the-Magnolia-Silos-Interactive-Map']) requireText(magnoliaRoute, marker, 'Reader official source link');
 const magnoliaPlan = fs.readFileSync('scripts/ci/production-change-scope.mjs', 'utf8');
 const magnoliaSmoke = fs.readFileSync('scripts/ci/verify-changed-production-pages.mjs', 'utf8');
 for (const token of [
@@ -182,6 +203,9 @@ if (!(serverSeoStart >= 0 && magnoliaSeoAt > serverSeoStart && magnoliaSeoAt < m
 }
 for (const token of [
   '9th Street and Webster Avenue',
+  'Fourth Street and Franklin Avenue',
+  'Third Street and Franklin',
+  'interactive Silos map',
   'sourceCheckedAt: "2026-10-26"',
   'https://magnolia.com/pages/visit',
 ]) requireText(magnoliaData, token, 'Magnolia current official visitor facts');
