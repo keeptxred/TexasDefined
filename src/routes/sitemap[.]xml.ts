@@ -125,7 +125,7 @@ const STATIC_LASTMOD_BY_PATH: Readonly<Record<string, string>> = {
   "/texas-government-jobs": "2026-11-10",
   "/texas-cities-nature-jobs": "2026-11-10",
   "/best-places-to-go-camping-in-texas": CAMPING_GUIDE_LASTMOD,
-  "/texas-state-fair": PRIORITY_SEO_LASTMOD,
+  "/texas-state-fair": "2026-12-30",
   "/texas-two-step": PRIORITY_SEO_LASTMOD,
   "/texas-fishing-license": PRIORITY_SEO_LASTMOD,
   "/texas-drivers-license": PRIORITY_SEO_LASTMOD,

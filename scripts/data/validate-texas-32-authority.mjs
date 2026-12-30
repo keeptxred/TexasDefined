@@ -49,6 +49,7 @@ const files = {
   stateCompare: read("src/routes/texas-vs-every-state.lazy.tsx"),
   priorityUI: read("src/components/editorial/PrioritySearchPage.tsx"),
   fair: read("src/routes/texas-state-fair.tsx"),
+  fairLazy: read("src/routes/texas-state-fair.lazy.tsx"),
 };
 const problems = [];
 const fail = (msg) => problems.push(msg);
@@ -104,7 +105,9 @@ if (/href:\s*"\/texas-two-step"/.test(westernSwing)) fail("Western swing wrongly
 if (!files.colleges.includes("apply.baylor.edu/portal/visit_experience")) fail("Missing Baylor official campus source");
 if (files.stateCompare.includes("<h2 className=\"font-display text-4xl\">The comparison index</h2>")) fail("Boilerplate 49-state index summaries restored");
 if (!files.stateCompare.includes("Census ACS comparisons") || !files.stateCompare.includes("BEA regional prices")) fail("State-comparison source methodology missing");
-if (!files.fair.includes("concluded October 18")) fail("State Fair past-event status missing");
+// Guard both the announced edition and the archived one; do not require stale upcoming-state copy.
+if (!files.fair.includes('startDate: "2027-09-24"') || !files.fair.includes('endDate: "2027-10-17"') || !files.fair.includes('Date.parse("2027-10-18T00:00:00-05:00")')) fail("State Fair announced occurrence and Texas-local expiry missing");
+if (!files.fairLazy.includes("The 2026 State Fair concluded October 18") || !files.fairLazy.includes("The published 2027 dates have passed") || !files.fairLazy.includes("2026 archive preserves historical costs")) fail("State Fair past-event status or archive distinction missing");
 const fallbackFair = findSection(files.base, "texas-state-fair");
 if (fallbackFair.includes("is now open")) fail("Expired State Fair open-now wording in data fallback");
 

@@ -1,11 +1,22 @@
 // Dedicated State Fair loader data. Keep this route-specific archive out of the global client entry.
 export const stateFairData = {
     eyebrow: "Texas events",
-    title: "State Fair of Texas 2026: Dates, Hours, Tickets, Food, Rides and Fair Park",
-    intro: "An archive of the 2026 State Fair of Texas at Fair Park in Dallas, covering historical hours, admission, parking, DART, coupons, food, award winners, rides, college football and family itineraries.",
-    updated: "September 25, 2026",
-    quickAnswer: "The 2026 State Fair concluded October 18 at Fair Park in Dallas. The hours and admission information below are historical; check the organizer for future Fair dates and prices.",
+    title: "State Fair of Texas: 2027 Dates, Visitor Planning and 2026 Archive",
+    intro: "The official ticketing portal lists September 24–October 17, 2027 at Dallas Fair Park. The completed 2026 archive below preserves historical hours, admission, parking, DART, coupons, food and attractions; its prices are not current 2027 offers.",
+    updated: "December 30, 2026",
+    quickAnswer: "The organizer’s ticket portal lists the 2027 State Fair of Texas for September 24–October 17 at Fair Park, Dallas. As checked December 30, 2026, the main site still shows the 2026 season. The 2026 State Fair concluded October 18; its historical admission prices, hours and food lineup are not confirmed 2027 details.",
     sections: [
+      {
+        heading: "Published 2027 dates and what is still unconfirmed",
+        paragraphs: [
+          "On December 30, 2026, the organizer’s online ticket portal displayed September 24–October 17, 2027. Its main site still showed the previous September 25–October 18 dates. Use the year-specific ticket portal for the published 2027 window; the older main-site banner and prices are historical, not competing 2027 information.",
+          "Before committing to a visit, check the portal for actual admission availability, then recheck the organizer’s schedule, gate policies, accessible facilities and transportation. A date listing alone does not prove a particular ticket is on sale, that football dates have been announced, or that 2026 discounts and ride costs will carry forward."
+        ],
+        links: [
+          { label: "Official ticket portal — 2027 published dates", href: "https://tickets.bigtex.com/default.asp", external: true },
+          { label: "Organizer site — current updates", href: "https://bigtex.com/", external: true }
+        ]
+      },
       {
         heading: "2026 dates, hours and Fair Park location",
         paragraphs: [
@@ -191,6 +202,8 @@ export const stateFairData = {
 };
 
 export const faq = [
+  { question: "What are the published dates of the 2027 State Fair of Texas?", answer: "The organizer’s ticket portal displayed September 24–October 17, 2027, at Fair Park in Dallas when checked December 30, 2026. Verify any schedule changes and ticket availability with the official organizer; the main website still displayed the previous season’s dates." },
+  { question: "Are 2027 admission prices and hours confirmed?", answer: "The dated ticket portal confirmed the published fair window, not the 2027 admission prices, operating hours or daily programs. This guide’s 2026 fees and hours are historical." },
   { question: "When is the 2026 State Fair of Texas?", answer: "The 2026 State Fair of Texas ran September 25 through October 18, 2026, at Fair Park in Dallas." },
   { question: "What are the 2026 State Fair of Texas hours?", answer: "During the 2026 Fair, hours were 10 a.m.–9 p.m. Sundays through Thursdays and 10 a.m.–10 p.m. Fridays and Saturdays. Last entry was at 9 p.m.; parking gates and ticket booths opened at 9:30 a.m." },
   { question: "How much are 2026 State Fair of Texas tickets?", answer: "2026 gate: adults $15 Mon–Thu/$25 Fri–Sun; seniors 60+ $13 Mon–Wed/$7 Thu/$20 Fri–Sun; ages 3–12 $10 daily, 2 and under free. After 5: ages 13+ $10 Mon–Thu/$20 Fri–Sun; Thursday seniors $7. Online fees apply." },

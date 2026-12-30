@@ -9,7 +9,7 @@ const out = 'artifacts/state-fair-browser';
 const viewports = [['mobile', 390, 844], ['tablet', 768, 1024], ['desktop', 1440, 900]];
 await mkdir(out, { recursive: true });
 const parts = Object.fromEntries(new Intl.DateTimeFormat('en-US', { timeZone: 'America/Chicago', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(new Date()).map(x => [x.type, x.value]));
-const seasonOver = (parts.year + '-' + parts.month + '-' + parts.day) > '2026-10-18';
+const seasonOver = (parts.year + '-' + parts.month + '-' + parts.day) > '2027-10-17';
 const results = [];
 const browser = await chromium.launch({ headless: true, executablePath: process.env.CHROME_BIN, args: ['--no-sandbox'] });
 try {
@@ -58,11 +58,11 @@ try {
       row.checks.gallery = initial.galleryPresent;
       row.checks.map = initial.links.includes('https://bigtex.com/plan-your-visit/map/');
       row.checks.ticketInfo = initial.bodyText.includes('2026 ticket prices and admission');
-      row.checks.futureTicketDestination = !seasonOver || (await page.locator('[data-state-fair-official-ticket-cta]').getAttribute('href')) === 'https://bigtex.com/';
+      row.checks.futureTicketDestination = (await page.locator('[data-state-fair-official-ticket-cta]').getAttribute('href')) === (seasonOver ? 'https://bigtex.com/' : 'https://tickets.bigtex.com/default.asp');
       row.checks.includedActivities = initial.bodyText.includes('More than 100 daily activities');
       row.checks.cottonBowlLink = initial.links.includes(origin + '/sports-venue/cotton-bowl');
       row.checks.redRiverLink = initial.links.includes(origin + '/event/red-river-rivalry');
-      row.checks.season = seasonOver ? initial.bodyText.toLowerCase().includes('2026 fair concluded') : initial.bodyText.toLowerCase().includes('2026 fair underway');
+      row.checks.season = initial.bodyText.toLowerCase().includes('2026 fair concluded') && (seasonOver ? initial.bodyText.includes('published 2027 dates have passed') : initial.bodyText.includes('September 24–October 17, 2027')) && initial.bodyText.includes('not confirmed 2027');
       row.checks.schema = seasonOver ? (!initial.jsonTypes.includes('Event') && initial.jsonTypes.includes('WebPage')) : initial.jsonTypes.includes('Event');
       // Fail closed if the new 2026 retrospective loses its official figures
       // or citation; do not conflate annual estimates and 2026 attendance.

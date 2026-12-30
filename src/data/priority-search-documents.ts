@@ -7,7 +7,7 @@ const priorityGuides = [
   ["texas-dmv", "Texas DMV: Vehicle Registration, Titles and TxDMV Services", "What TxDMV handles, including vehicle registration, titles, dealer services and the difference between TxDMV and DPS.", ["Texas DMV", "TxDMV", "vehicle title"]],
   ["texas-vehicle-registration", "Texas Vehicle Registration: Renewals, County Offices and TxDMV", "Texas vehicle-registration renewals, county offices, TxDMV requirements and official services.", ["Texas vehicle registration", "registration renewal", "TxDMV registration"]],
   ["texas-flag", "Texas Flag: History, Meaning, Rules and the Lone Star", "History, meaning, design and display guidance for the Texas Lone Star flag.", ["Texas flag", "Lone Star flag", "Texas flag history", "Texas flag rules"]],
-  ["texas-state-fair", "State Fair of Texas 2026: Dates, Fair Park and Planning", "Plan a 2026 State Fair of Texas visit with dates, Fair Park basics, food, rides, exhibits and official resources.", ["State Fair of Texas", "Texas state fair", "Fair Park", "Big Tex"]],
+  ["texas-state-fair", "State Fair of Texas: Dates, Fair Park and Visitor Planning", "The official ticket portal’s published 2027 dates, Dallas Fair Park visitor planning, historical 2026 details and official resources.", ["State Fair of Texas", "Texas state fair", "Fair Park", "Big Tex"]],
   ["texas-two-step", "Texas Two Step: How the Texas Lottery Game Works", "A plain-English guide to Texas Two Step numbers, drawings, prizes and current official lottery administration.", ["Texas Two Step", "Texas lottery", "Two Step lottery"]],
 ] as const;
 
