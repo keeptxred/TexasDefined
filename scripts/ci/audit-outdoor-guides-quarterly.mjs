@@ -56,7 +56,11 @@ const official = [
   { name: "NPS Meredith ORV permits", url: "https://www.nps.gov/lamr/planyourvisit/ohv-off-highway-vehicles.htm", patterns: [/Blue Creek/i, /Rosita/i, /no-cost NPS ORV permit/i] },
   { name: "TPWD Bortle ratings", url: "https://tpwd.texas.gov/state-parks/parks/things-to-do/stargazing/bortle-ratings", patterns: [/Caprock Canyons/i, /Copper Breaks/i, /South Llano River/i] },
   { name: "TPWD e-bike policy", url: "https://tpwd.texas.gov/state-parks/parks/things-to-do/biking-in-state-parks", patterns: [/E-bikes are allowed/i, /not on park trails/i] },
-  { name: "Barnwell gate fees", url: "https://www.barnwellmountainra.com/calculator", patterns: [/Non-Member Park Usage Fee/i, /\$30/i, /Primitive Camping/i, /\$10/i] },
+  { name: "Barnwell gate fees", url: "https://www.barnwellmountainra.com/policies-fees", patterns: [
+    /<tr\b[^>]*>\s*<t[dh]\b[^>]*>\s*Fee Type\s*<\/t[dh]>\s*<t[dh]\b[^>]*>\s*TMTC Members\s*<\/t[dh]>\s*<t[dh]\b[^>]*>\s*Non-Members\s*<\/t[dh]>/i,
+    /<tr\b[^>]*>\s*<td\b[^>]*>\s*Park Usage Fee Per Day\s*<\/td>\s*<td\b[^>]*>\s*\$15\.00\s*\/\s*Family[^<]*<\/td>\s*<td\b[^>]*>\s*\$30\.00\s*\/\s*Each\s*<\/td>/i,
+    /<tr\b[^>]*>\s*<td\b[^>]*>\s*Primitive Camping Per Night\s*<\/td>\s*<td\b[^>]*>\s*\$10\.00\s*<\/td>\s*<td\b[^>]*>\s*\$10\.00\s*<\/td>/i,
+  ] },
   { name: "Barnwell operator", url: "https://www.barnwellmountainra.com/info_directions", patterns: [/Barnwell/i] },
   { name: "Escondido operator", url: "https://www.escondidodraw.org/policies_fees.html", patterns: [/Escondido/i, /Park Usage Fee Per Day/i, /\$30\.00/i, /\$10\.00/i] },
 ];
