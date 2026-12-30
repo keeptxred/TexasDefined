@@ -216,6 +216,72 @@ requireText(links, "fishing-planner:trip", "internal-link planner target missing
 requireText(links, "fishing-planner:compare", "internal-link comparison target missing");
 requireText(pkg.scripts["fishing:validate"], "validate-fishing-planner-platform.mjs", "Batch 9 validator is not wired into npm run fishing:validate");
 
+
+// Run the actual planner wire loader against controlled in-memory records.
+// This never calls Supabase, official providers, or the deployed Worker.
+const fixtureLake = (id, name) => ({
+  id, slug:id, name, aliases:[name+" alias"], region:"north", counties:["County"],
+  nearestCities:["City"], summary:"Reader summary "+id, surfaceAcres:123, maxDepthFeet:42,
+  sources:[{url:"https://tpwd.texas.gov/fishboat/fish/recreational/lakes/"+id+"/",checkedAt:"2026-12-01"}],
+  verifiedAt:"2026-12-01", unusedCatalogBody:"DO_NOT_SERIALIZE_"+id,
+});
+const fixture = {
+  lakes:[{...fixtureLake("b","Beta"),coordinates:{lat:30,lng:-97}},fixtureLake("a","Alpha"),fixtureLake("c","Unverified")],
+  species:[{id:"fish",slug:"fish",commonName:"Fish",taxonKind:"group",unusedSpeciesBody:"DO_NOT_SERIALIZE_SPECIES"},{id:"second",slug:"second",commonName:"Second",taxonKind:"species"}],
+  lakeSpecies:[
+    {id:"r1",lakeId:"a",speciesId:"fish",quality:"good",prominence:"primary",verifiedAt:"2026-12-02",sources:[{url:"https://example.invalid/first",extra:"DO_NOT_SERIALIZE_SOURCE"},{url:"https://example.invalid/second"}],seasonalPatterns:[{season:"spring",summary:"Seasonal reader fact",details:"DO_NOT_SERIALIZE_SEASON"}]},
+    {id:"r2",lakeId:"a",speciesId:"second",quality:"excellent",prominence:"secondary",verifiedAt:"2026-12-03",sources:[{url:"https://example.invalid/grade"}],seasonalPatterns:[]},
+    {id:"r3",lakeId:"b",speciesId:"fish",quality:"fair",prominence:"primary",verifiedAt:"2026-12-01",sources:[{url:"https://example.invalid/third"}],seasonalPatterns:[]},
+    {id:"r4",lakeId:"c",speciesId:"fish",quality:"excellent",prominence:"primary",sources:[{url:"https://example.invalid/notverified"}],seasonalPatterns:[]},
+  ],
+  reports:[{lakeId:"a",slug:"new",title:"Current",publishedAt:"2026-12-03",freshness:"current",body:"DO_NOT_SERIALIZE_REPORT"},{lakeId:"a",slug:"old",title:"Historic",publishedAt:"2026-11-01",freshness:"older"}],
+  guides:[{slug:"guide",lakeIds:["a","b"],businessName:"Guide name",privateExtra:"DO_NOT_SERIALIZE_GUIDE"}],
+  accessPoints:[{slug:"ramp",lakeIds:["a","b"],kind:"boat-ramp",name:"Ramp",verified:true,verifiedAt:"2026-12-04",unused:"DO_NOT_SERIALIZE_ACCESS"},{slug:"shore",lakeIds:["a"],kind:"shore",name:"Shore",verified:true,verifiedAt:"2026-12-03"},{slug:"unverified",lakeIds:["a"],kind:"pier",name:"Not verified",verified:false}],
+  tackleShops:[{slug:"shop",lakeIds:["a"],name:"Shop",verified:true}],
+  businesses:[{slug:"camp",lakeIds:["a"],name:"Camp",category:"campground",verified:true,unused:"DO_NOT_SERIALIZE_BUSINESS"}],
+};
+const injectPlanner = `
+const catalog = ${JSON.stringify(fixture)};
+const fishingScope={};
+const fishingPlatform=Object.fromEntries(Object.entries(catalog).map(([k,v])=>[k,{list:async()=>v}]));
+const fishingGuideCanonicalPath=s=>"/fishing/guides/"+s;
+const twdbPlannerCoordinates={a:{lat:31,lng:-98,sourceName:"Fixture",sourceUrl:"https://waterdatafortexas.org/reservoirs",reviewedAt:"2026-12-01"}};
+const officialCoordinateFallbacks={};
+const expandedShowcaseLakePrototypes={}, LAKE_AUTHORITY_RESEARCH_WAVE1={}, statewideNetworkLakeDefinitions=[];
+const fishingAccessCanonicalPath=s=>"/fishing/access/"+s, fishingServiceCanonicalPath=s=>"/fishing/services/"+s;
+const FISHING_PLANNER_VERIFIED_AT="2026-12-01";
+const fishingReportCanonicalPath=s=>"/fishing/reports/"+s, fishingReportFreshness=r=>r.freshness;
+const fishingFoundationAnchor=(_,s)=>"/fishing/lakes/"+s, isCompleteFishingLakeSlug=s=>s==="a";
+const isFishingRecordVerified=x=>x.verified===true;
+`;
+const { stripTypeScriptTypes } = await import("node:module");
+const { default: assert } = await import("node:assert/strict");
+const wireModule = stripTypeScriptTypes(server.replace(/^import .*;$/gm,"").replace("function compactFish(", injectPlanner+"\nfunction compactFish("),{mode:"strip"});
+const { loadFishingPlannerDataServer } = await import("data:text/javascript;base64,"+Buffer.from(wireModule).toString("base64"));
+const projected = await loadFishingPlannerDataServer();
+assert.deepEqual(projected.rows.map(r=>r.lake.slug),["a","b"]);
+const [alpha,beta]=projected.rows;
+assert.deepEqual(alpha.lake,{id:"a",slug:"a",name:"Alpha",aliases:["Alpha alias"],region:"north",counties:["County"],nearestCities:["City"],summary:"Reader summary a",surfaceAcres:123,maxDepthFeet:42,coordinates:{lat:31,lng:-98}});
+assert.deepEqual(beta.lake.coordinates,{lat:30,lng:-97});
+assert.equal(alpha.coordinateSource.url,"https://waterdatafortexas.org/reservoirs");
+assert.equal(beta.coordinateSource,null);
+assert.deepEqual(alpha.targets.map(r=>r.relation.id),["r2","r1"]);
+assert.deepEqual(alpha.targets[1].relation.sources,[{url:"https://example.invalid/first"}]);
+assert.deepEqual(alpha.targets[1].relation.seasonalPatterns,[{season:"spring",summary:"Seasonal reader fact"}]);
+assert.equal(alpha.comparisonAuthority.fisheryReviewedAt,"2026-12-03");
+assert.equal(alpha.comparisonAuthority.accessReviewedAt,"2026-12-04");
+assert.equal(alpha.reports.current[0].report.title,"Current");
+assert.equal(alpha.reports.older[0].report.title,"Historic");
+assert.deepEqual(alpha.access.map(r=>r.point.kind),["boat-ramp","shore"]);
+assert.equal(beta.access.length,1);
+assert.equal(alpha.guides.length,1);assert.equal(beta.guides.length,1);
+assert.deepEqual(alpha.services.map(r=>r.category),["campground","tackle-shop"]);
+assert.deepEqual(projected.species.map(r=>[r.slug,r.taxonKind]),[["fish","group"],["second","species"]]);
+assert.ok(projected.rows.every(r=>r.href==="/fishing/lakes/"+r.lake.slug));
+assert.equal(alpha.fullGuide,true);assert.equal(beta.fullGuide,false);
+assert.ok(!JSON.stringify(projected).includes("DO_NOT_SERIALIZE_"));
+console.log("Fishing planner compact wire contract passed: reader and comparison fields, source links, coordinates, counts, verified restrictions and omitted unused payload.");
+
 await import("./validate-fishing-monetization.mjs");
 
 console.log("Fishing Batch 9 planner/comparison validation passed.");

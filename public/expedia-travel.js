@@ -498,6 +498,7 @@
     section.id = SURFACE_ID;
     section.className = "td-stay-nearby border-y border-border py-10";
     section.dataset.surfaceType = "curated";
+    section.dataset.stayPath = normalizePath();
     section.dataset.stayContext = `${context.kind}:${context.key}`;
     section.dataset.monetizationEligible = "true";
     section.setAttribute("aria-labelledby", "stay-nearby-heading");
@@ -575,6 +576,7 @@
     section.className = (normalizePath() === "/destination/fort-mckavett" || normalizePath() === "/destination/mount-bonnell" || normalizePath() === "/best-places-to-go-camping-in-texas")
       ? "py-2" : "border-y border-border py-8";
     section.dataset.surfaceType = "generic";
+    section.dataset.stayPath = normalizePath();
     // On SPA route transitions, do not carry the camping-specific single-panel
     // layout onto unrelated travel guides (or import generic layout into camping).
     section.dataset.stayCamping = String(normalizePath() === "/best-places-to-go-camping-in-texas");
@@ -697,6 +699,7 @@
     if (tierraBlancaHydrationPending()) return;
     if (waitingForFootballCountyHydration()) return;
     const version = ++syncVersion;
+    const path = normalizePath();
     const current = document.getElementById(SURFACE_ID);
 
     if (!isMonetizationEligible()) {
@@ -714,11 +717,11 @@
 
     const context = contextFromPath();
     const expectedContext = context ? `${context.kind}:${context.key}` : "";
-    if (current?.dataset.surfaceType === "curated" && current.dataset.stayContext === expectedContext) return;
+    if (current?.dataset.surfaceType === "curated" && current.dataset.stayContext === expectedContext && current.dataset.stayPath === path) return;
     // When a destination has zero curated stays, keep the same generic surface.
     // Removing/replacing it on every mutation also deletes the independently
     // managed CJ booking choices nested inside it (including Hotel Paso del Norte).
-    if (context && current?.dataset.surfaceType === "generic" && current.dataset.stayContext === expectedContext) {
+    if (context && current?.dataset.surfaceType === "generic" && current.dataset.stayContext === expectedContext && current.dataset.stayPath === path) {
       // A destination can hydrate its explicit slot after the bootstrap first
       // created the fallback at #main's end. Move the existing surface rather
       // than rebuilding it (which would drop the CJ affiliate choices).
@@ -728,7 +731,10 @@
       }
       return;
     }
+    // Generic surfaces also have route-specific headings, widgets and CJ SIDs.
+    // Reuse within the same path only, not across otherwise similar SPA routes.
     if (!context && current?.dataset.surfaceType === "generic"
+        && current.dataset.stayPath === path && current.dataset.stayContext === expectedContext
         && current.dataset.stayCamping === String(normalizePath() === "/best-places-to-go-camping-in-texas")) {
       // The swimming guide can stream/hydrate after the lodging surface mounts.
       // A fallback attached to an initially empty #main must move behind the
@@ -747,7 +753,7 @@
 
     if (context) {
       const data = await loadStayDataForContext(context);
-      if (version !== syncVersion || !document.getElementById("main") || !isMonetizationEligible()) return;
+      if (version !== syncVersion || normalizePath() !== path || document.getElementById("main") !== main || !isMonetizationEligible()) return;
       const selection = selectStayNearby(data, context);
       if (selection.length) {
         placeSurface(buildStaySurface(context, selection), main);
@@ -755,7 +761,7 @@
       }
     }
 
-    if (version !== syncVersion || !isMonetizationEligible()) return;
+    if (version !== syncVersion || normalizePath() !== path || document.getElementById("main") !== main || !isMonetizationEligible()) return;
     const fallback = buildGenericSurface();
     fallback.dataset.stayContext = expectedContext;
     placeSurface(fallback, main);
@@ -773,10 +779,12 @@
   async function mountStayNearby(context, target) {
     if (!isMonetizationEligible()) return false;
     if (campingOutletPending()) return false;
+    const path = normalizePath();
     const data = await loadStayData();
     const selection = selectStayNearby(data, context);
     if (!selection.length || !isMonetizationEligible()) return false;
     if (campingOutletPending()) return false;
+    if (normalizePath() !== path) return false;
     const node = typeof target === "string" ? document.querySelector(target) : target;
     if (!node) return false;
     const surface = buildStaySurface(context, selection);

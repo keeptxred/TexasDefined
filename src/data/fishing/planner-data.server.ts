@@ -11,6 +11,12 @@ import { fishingReportCanonicalPath, fishingReportFreshness } from "./report-rou
 import { fishingFoundationAnchor, isCompleteFishingLakeSlug } from "./slugs";
 import { isFishingRecordVerified } from "./validation";
 
+// Only the finder and comparison consume this wire contract. Full verified
+// records stay available to their independent canonical detail loaders.
+function compactFish(fish: NonNullable<Awaited<ReturnType<typeof fishingPlatform.species.list>>[number]>) {
+  return { id: fish.id, slug: fish.slug, commonName: fish.commonName, taxonKind: fish.taxonKind };
+}
+
 export async function loadFishingPlannerDataServer() {
   const [lakes, species, lakeSpecies, reports, guides, accessPoints, tackleShops, businesses] = await Promise.all([
     fishingPlatform.lakes.list({ ...fishingScope, status: "published", limit: 5000 }),
@@ -65,7 +71,7 @@ export async function loadFishingPlannerDataServer() {
       .map((point) => ({ point, href: fishingAccessCanonicalPath(point.slug) }));
     const serviceRows = [
       ...verifiedShops.filter((shop) => shop.lakeIds.includes(lake.id)).map((service) => ({ service, category: "tackle-shop" as const })),
-      ...verifiedBusinesses.filter((business) => business.lakeIds.includes(lake.id)).map((service) => ({ service, category: business.category })),
+      ...verifiedBusinesses.filter((business) => business.lakeIds.includes(lake.id)).map((service) => ({ service, category: service.category })),
     ]
       .sort((a, b) => a.service.name.localeCompare(b.service.name))
       .map((entry) => ({ ...entry, href: fishingServiceCanonicalPath(entry.service.slug) }));
@@ -86,7 +92,12 @@ export async function loadFishingPlannerDataServer() {
     const source = lake.sources.find((entry) => entry.url.includes("tpwd.texas.gov/fishboat/fish/recreational/lakes/")) ?? lake.sources[0];
 
     return {
-      lake: mappedLake,
+      lake: {
+        id: mappedLake.id, slug: mappedLake.slug, name: mappedLake.name, aliases: mappedLake.aliases,
+        region: mappedLake.region, counties: mappedLake.counties, nearestCities: mappedLake.nearestCities,
+        summary: mappedLake.summary, surfaceAcres: mappedLake.surfaceAcres, maxDepthFeet: mappedLake.maxDepthFeet,
+        coordinates: mappedLake.coordinates,
+      },
       coordinateSource: sourcePoint ? {
         label: twdbPoint ? `Texas Water Development Board — ${twdbPoint.sourceName}` : alternatePoint!.sourceName,
         url: sourcePoint.sourceUrl,
@@ -105,11 +116,21 @@ export async function loadFishingPlannerDataServer() {
       },
       href: fishingFoundationAnchor("lake", lake.slug),
       fullGuide: isCompleteFishingLakeSlug(lake.slug),
-      targets,
-      reports: { current: currentReports, older: staleReports },
-      guides: lakeGuides,
-      access: lakeAccess,
-      services: serviceRows,
+      targets: targets.map(({ relation, species }) => ({
+        relation: {
+          id: relation.id, quality: relation.quality, prominence: relation.prominence,
+          sources: relation.sources.slice(0, 1).map(({ url }) => ({ url })),
+          seasonalPatterns: relation.seasonalPatterns.map(({ season, summary }) => ({ season, summary })),
+        },
+        species: compactFish(species!),
+      })),
+      reports: {
+        current: currentReports.map(({ report, freshness, href }) => ({ report: { title: report.title, publishedAt: report.publishedAt }, freshness, href })),
+        older: staleReports.map(({ report, freshness, href }) => ({ report: { title: report.title, publishedAt: report.publishedAt }, freshness, href })),
+      },
+      guides: lakeGuides.map(({ guide, href }) => ({ guide: { businessName: guide.businessName }, href })),
+      access: lakeAccess.map(({ point, href }) => ({ point: { kind: point.kind, name: point.name }, href })),
+      services: serviceRows.map(({ service, category, href }) => ({ service: { name: service.name }, category, href })),
     };
   })
     .filter((row) => row.targets.length > 0)
@@ -118,7 +139,7 @@ export async function loadFishingPlannerDataServer() {
   return {
     verifiedAt: FISHING_PLANNER_VERIFIED_AT,
     rows,
-    species: species.filter((fish) => rows.some((row) => row.targets.some((target) => target.species?.id === fish.id))).sort((a, b) => a.commonName.localeCompare(b.commonName)),
+    species: species.filter((fish) => rows.some((row) => row.targets.some((target) => target.species?.id === fish.id))).sort((a, b) => a.commonName.localeCompare(b.commonName)).map(compactFish),
     regions: [...new Set(rows.map((row) => row.lake.region))].sort(),
     policy: {
       ranking: "Planner results are sorted by selected-species match and verified lake-to-species quality. Full-guide status can break ties. Sponsorship never changes planner order.",

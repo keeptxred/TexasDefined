@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-27T17:25:27.822Z",
+  "fetchedAt": "2026-12-28T21:33:39.726Z",
   "candidates": [
     {
       "name": "15th Annual Hip Hop Cowboys Spring Rodeo",
@@ -622,16 +622,19 @@
       "name": "NCAA Men's Basketball Championship - South Regional",
       "city": "San Antonio",
       "dates": [
-        "2027-03-25"
+        "2027-03-25",
+        "2027-03-27"
       ],
       "venues": [
         "Frost Bank Center"
       ],
       "ticketmasterIds": [
-        "G5dIZ_CM2Dng7"
+        "G5dIZ_CM2Dng7",
+        "G5dIZ_CM2HQgk"
       ],
       "officialTicketUrls": [
-        "https://www.ticketmaster.com/2027-ncaa-mens-basketball-championship-south-san-antonio-texas-03-25-2027/event/3A0064EDCFEEAD44"
+        "https://www.ticketmaster.com/2027-ncaa-mens-basketball-championship-south-san-antonio-texas-03-25-2027/event/3A0064EDCFEEAD44",
+        "https://www.ticketmaster.com/2027-ncaa-mens-basketball-championship-south-san-antonio-texas-03-27-2027/event/3A0064EDCFF1AD46"
       ],
       "status": "requires-organizer-verification",
       "evidence": {
@@ -1416,7 +1419,6 @@
       "name": "Stockyards Championship Rodeo",
       "city": "Fort Worth",
       "dates": [
-        "2026-12-27",
         "2027-01-01",
         "2027-01-02",
         "2027-01-03",
@@ -1449,18 +1451,19 @@
         "2027-03-13",
         "2027-03-14",
         "2027-03-21",
-        "2027-03-26"
+        "2027-03-26",
+        "2027-03-27"
       ],
       "venues": [
         "Cowtown Coliseum"
       ],
       "ticketmasterIds": [
-        "Z7r9jZ1A7OYpa",
         "Z7r9jZ1AA7-F-",
         "Z7r9jZ1AA7-F0",
         "Z7r9jZ1AA7-F4",
         "Z7r9jZ1AA7-F6",
         "Z7r9jZ1AA7-F9",
+        "Z7r9jZ1AA7-FE",
         "Z7r9jZ1AA7-FF",
         "Z7r9jZ1AA7-FJ",
         "Z7r9jZ1AA7-FK",
@@ -1495,16 +1498,17 @@
         "Z7r9jZ1AA7KqP",
         "Z7r9jZ1AA7z3o",
         "Z7r9jZ1AA7zq4",
+        "Z7r9jZ1AAAf-y",
         "Z7r9jZ1AAvPq3",
         "Z7r9jZ1AAvPqK"
       ],
       "officialTicketUrls": [
-        "https://www.ticketmaster.com/event/Z7r9jZ1A7OYpa",
         "https://www.ticketmaster.com/event/Z7r9jZ1AA7-F-",
         "https://www.ticketmaster.com/event/Z7r9jZ1AA7-F0",
         "https://www.ticketmaster.com/event/Z7r9jZ1AA7-F4",
         "https://www.ticketmaster.com/event/Z7r9jZ1AA7-F6",
         "https://www.ticketmaster.com/event/Z7r9jZ1AA7-F9",
+        "https://www.ticketmaster.com/event/Z7r9jZ1AA7-FE",
         "https://www.ticketmaster.com/event/Z7r9jZ1AA7-FF",
         "https://www.ticketmaster.com/event/Z7r9jZ1AA7-FJ",
         "https://www.ticketmaster.com/event/Z7r9jZ1AA7-FK",
@@ -1539,6 +1543,7 @@
         "https://www.ticketmaster.com/event/Z7r9jZ1AA7KqP",
         "https://www.ticketmaster.com/event/Z7r9jZ1AA7z3o",
         "https://www.ticketmaster.com/event/Z7r9jZ1AA7zq4",
+        "https://www.ticketmaster.com/event/Z7r9jZ1AAAf-y",
         "https://www.ticketmaster.com/event/Z7r9jZ1AAvPq3",
         "https://www.ticketmaster.com/event/Z7r9jZ1AAvPqK"
       ],

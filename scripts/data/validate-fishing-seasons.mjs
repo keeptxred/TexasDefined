@@ -106,7 +106,9 @@ for (const forbidden of ["the best season is", "guaranteed catch", "today's best
   if (`${route}\n${component}`.toLowerCase().includes(forbidden)) throw new Error(`Fishing Batch 12 validation failed: live/predictive claim leaked into evergreen season route (${forbidden}).`);
 }
 
-requireText(hubRoute, 'lazy(() => import("@/components/fishing/FishingHub")', "statewide fishing hub lazy boundary missing");
+requireText(hubRoute, 'import { FishingHubRouteComponent } from "@/lib/fishing-hub-route-module"', "statewide fishing hub actual module split and preload contract missing");
+requireText(hubRoute, 'component: FishingHubRouteComponent', "statewide fishing hub actual module split and preload contract missing");
+for (const marker of ["const loadFishingHubModule = () => fishingHubPromise ??= import(\"@/components/fishing/FishingHub\")","export const FishingHubRouteComponent = Object.assign(FishingHubPreloadedPage, { preload: preloadFishingHubRoute })"]) requireText(read("src/lib/fishing-hub-route-module.tsx"), marker, "Statewide fishing hub actual module cache and dynamic import missing");
 requireText(hubComponent, 'href="/fishing/seasons"', "statewide fishing hub does not expose seasons engine");
 requireText(sitemap, "FISHING_SEASONS_PATH", "seasons sitemap entry missing");
 requireText(search, "fishing-directory:texas-fishing-seasons", "seasons global-search document missing");

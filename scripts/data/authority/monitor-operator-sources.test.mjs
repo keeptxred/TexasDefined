@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {
-  sourceIndex, normalizedSourceFingerprint, reconcile, sourceByteLimit, readBoundedHtml, reviewedAttractionMonitorRows, heritageDestinationMonitorRows, heritageExhibitionDeadlineAlerts, sutiQuarterlyReviewDue, sanAugustineQuarterlyReviewDue,
+  sourceIndex, normalizedSourceFingerprint, reconcile, sourceByteLimit, readBoundedHtml, reviewedAttractionMonitorRows, heritageDestinationMonitorRows, heritageExhibitionDeadlineAlerts, sutiQuarterlyReviewDue, sanAugustineQuarterlyReviewDue, longviewSourceRows, magnoliaVisitorMonitorRows, supplementalSourceRows, longviewSourceRotation, longviewDatedReviewFlags,
 } from "./monitor-operator-sources.mjs";
 
 const html = (text) => "<html><body><main><h1>Operator experience</h1><p>" +
@@ -135,9 +135,46 @@ test("Alvin museum and shared city/county visitor sources retain bounded weekly 
   const offers = await read("../../../src/data/authority/experience-offers.json");
   const operators = await read("../../../src/data/authority/independent-operators.json");
   const attraction = reviewedAttractionMonitorRows(await readFile(new URL("../../../src/data/reviewed-attraction-authorities.ts", import.meta.url), "utf8"));
-  assert.ok(sourceIndex(offers, [...operators, ...attraction, ...heritageDestinationMonitorRows]).length <= 50);
+  const base=sourceIndex(offers,[...operators,...attraction,...heritageDestinationMonitorRows]);
+  assert.equal(base.length,49,"Preserve incumbent sources and reserved capacity");
+  let cursor=0;const attempted=[];let priorityServedFor=null;
+  for (const asOf of ["2027-01-04","2027-01-11","2027-01-18","2027-01-25","2027-02-01","2027-02-08","2027-02-15"]) {
+    const rotation=longviewSourceRotation(base,cursor,asOf,"2027-01-26",priorityServedFor);
+    assert.equal(rotation.selected.length,1);
+    assert.equal(new Set([...base,...rotation.selected].map(row=>row.url)).size,50);
+    assert.equal(rotation.capacityHeld,false);
+    if(asOf==="2027-01-25"){
+      assert.equal(rotation.selected[0].url,"https://gregghistorical.org/");
+      assert.equal(rotation.nextCursor,cursor);
+      assert.equal(rotation.priorityServedFor,"2027-01-26");
+    }
+    attempted.push(rotation.selected[0].url);cursor=rotation.nextCursor;priorityServedFor=rotation.priorityServedFor;
+  }
+  assert.equal(cursor,0);
+  assert.deepEqual([...new Set(attempted)],supplementalSourceRows.map(row=>row.sourceUrl));
+  assert.equal(attempted.filter(s=>s==="https://gregghistorical.org/").length,2);
+  assert.equal(magnoliaVisitorMonitorRows.length,2);
+  assert.throws(()=>sourceIndex(offers,[...operators,...attraction,...heritageDestinationMonitorRows,...magnoliaVisitorMonitorRows]),/bounded scope/);
+  const full=[...base,{url:"https://example.org/extra",checkedAt:"2026-12-29"}];
+  assert.deepEqual(longviewSourceRotation(full,2),{selected:[],nextCursor:2,capacityHeld:true,priorityServedFor:null});
+  assert.throws(()=>longviewSourceRotation(base,-1),/Invalid/);
+  assert.throws(()=>longviewSourceRotation([...base,base[0]],0),/Invalid/);
 });
 
+
+test("Longview dated return stays actionable even after the date passes",async()=>{
+  const {readFile}=await import("node:fs/promises");
+  const wave5=await readFile(new URL("../../../src/data/museum-expansion-statewide-wave5.ts",import.meta.url),"utf8");
+  assert.ok(wave5.includes('GREGG_MUSEUM_PLANNED_RETURN = "2027-01-26"'));
+  assert.ok(wave5.includes('Date.UTC(2027, 0, 26, 16)'));
+  assert.ok(wave5.includes("actual reopening is unconfirmed"));
+  assert.equal(longviewDatedReviewFlags(wave5,"2027-01-11").length,0);
+  assert.match(longviewDatedReviewFlags(wave5,"2027-01-12")[0],/requires direct operator review/);
+  assert.match(longviewDatedReviewFlags(wave5,"2027-01-26")[0],/no reopened claim/);
+  assert.ok(longviewDatedReviewFlags(wave5,"2027-02-01").some(flag=>flag.includes("review due")));
+  assert.ok(longviewDatedReviewFlags(wave5,"2026-12-30",true).some(flag=>flag.includes("capacity held")));
+  assert.throws(()=>longviewDatedReviewFlags(wave5,"2027-02-30"),/Invalid/);
+});
 
 test("operator response budget is scoped and enforces streamed bytes, including absent content length", async () => {
   assert.equal(sourceByteLimit("https://example.org/"), 850_000);

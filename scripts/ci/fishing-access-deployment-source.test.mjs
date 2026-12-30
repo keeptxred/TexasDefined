@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { spawnSync } from "node:child_process";
-import { fishingPostsignScope, FISHING_SCOPE } from "./fishing-postsign-scope.mjs";
+import { fishingPostsignScope, FISHING_SCOPE, carryFishingPostsignScope, resolveFishingPostsignScope } from "./fishing-postsign-scope.mjs";
 import { resolveFishingWorkerReceipt, requireFishingDocument, parseFishingReceipt, observeFishingDocuments, verifyFishingDocuments } from "./fishing-worker-witness.mjs";
 import { compareIncludesSource, protectedProductionState, shouldScanProtectedAncestor } from "./fishing-access-deployment-source.mjs";
 
@@ -183,3 +183,204 @@ function mockOrdinaryCall(waiterUrl,mode){
  await import(${JSON.stringify(waiterUrl)});
  `;
 }
+
+
+// Exact Script2 browser helper contracts, no extra network or browser invocation.
+test("fishing Script2 measurements and indexability reject missing or noindex documents",async()=>{
+ const {readFileSync}=await import("node:fs");const source=readFileSync(new URL("./verify-fishing-access-browser.mjs",import.meta.url),"utf8");
+ const start=source.indexOf("async function inspectA11y("),end=source.indexOf("const origin =",start);assert.ok(start>=0&&end>start);
+ const {measureFishingDocument,assertIndexableDocument,inspectA11y}=new Function("assert","axePath",source.slice(start,end)+"\nreturn {measureFishingDocument,assertIndexableDocument,inspectA11y}")(assert,"/fixture/axe.js");
+ let added=0;const good={html:"<html>fishing</html>",headers:()=>({})};const response={body:async()=>Buffer.from(good.html),headers:good.headers};
+ const nav={transferSize:123,encodedBodySize:100,decodedBodySize:good.html.length,domContentLoaded:12,load:20};
+ const make=(robots="",canonical="https://texasdefined.com/fishing",timing=nav)=>({evaluate:async()=>timing,locator:sel=>sel.includes("canonical")?{getAttribute:async()=>canonical}:{evaluateAll:async()=>robots},addScriptTag:async({path})=>{assert.equal(path,"/fixture/axe.js");added++}});
+ const page=make();const measurement=await measureFishingDocument(page,response);assert.equal(measurement.htmlBytes,Buffer.byteLength(good.html));assert.deepEqual(measurement.navigationSizes,nav);assert.equal(measurement.html,good.html);
+ await assert.rejects(()=>measureFishingDocument(page,{body:async()=>Buffer.alloc(0)}));await assert.rejects(()=>measureFishingDocument(make("","https://texasdefined.com/fishing",null),response));
+ await assertIndexableDocument(page,response,"https://texasdefined.com/fishing");
+ await assert.rejects(()=>assertIndexableDocument(make("noindex, follow"),response,"https://texasdefined.com/fishing"));
+ await assert.rejects(()=>assertIndexableDocument(page,{headers:()=>({"x-robots-tag":"Googlebot: noindex"})},"https://texasdefined.com/fishing"));
+ await assert.rejects(()=>assertIndexableDocument(make("","https://wrong.example/fishing"),response,"https://texasdefined.com/fishing"));
+ const mockAxe=make();mockAxe.evaluate=async()=>({violations:[],incomplete:[{id:"contrast",count:1}]});const result=await inspectA11y(mockAxe);assert.equal(added,1);assert.deepEqual(result,{violations:[],incomplete:[{id:"contrast",count:1}]});
+ const head="a".repeat(40);for(const path of ["src/data/fishing/access-directory-data.server.ts","src/routes/fishing.access.tsx","src/routes/fishing.tsx","src/components/fishing/FishingHub.tsx"]){assert.deepEqual(fishingPostsignScope({baseline:null,head,changedFiles:[path]},head),{lakes:false,access:true});assert.deepEqual(fishingPostsignScope({baseline:null,head,changedFiles:[path+".bak"]},head),{lakes:false,access:false});}
+});
+
+test("fishing hub canonical target accepts relative or absolute equivalent anchors, rejects aliases, markup and external targets",async()=>{
+ const {readFileSync}=await import("node:fs");
+ const source=readFileSync(new URL("./verify-fishing-access-browser.mjs",import.meta.url),"utf8");
+ const start=source.indexOf("  function hubCanonicalTarget("),end=source.indexOf("\n  const read=",start);
+ assert.ok(start>=0&&end>start);
+ const matches=new Function(source.slice(start,end)+"\nreturn hubCanonicalTarget;")();
+ const root="https://texasdefined.com/fishing",path="/fishing/access";
+ for(const raw of [path,"https://texasdefined.com/fishing/access","./fishing/access"])assert.equal(matches(raw,root,path,root),true);
+ for(const raw of [path+"/",path+"?kind=pier",path+"#map","https://other.example"+path,"http://texasdefined.com"+path,"javascript:alert(1)","<a href='"+path+"'>"])assert.equal(matches(raw,root,path,root),false);
+ assert.equal(matches(path,"https://other.example/fishing",path,root),false);
+ const hub=readFileSync(new URL("../../src/components/fishing/FishingHub.tsx",import.meta.url),"utf8");
+ assert.ok(hub.includes('<a href="/fishing/access" data-fishing-access-hub-entry="primary"'));
+ assert.ok(hub.includes('<Resource href="/fishing/access" title="Fishing access"'));
+ assert.ok(source.includes('assert.ok(links.mounted.primary>0&&links.original.primary>0'));
+ assert.ok(source.includes('assert.ok(links.mounted.counts[path]>0'));
+ assert.ok(source.includes('assert.ok(links.original.counts[path]>0'));
+ assert.ok(source.includes('hubAttempts.push('));
+ // Execute the actual witness against controlled old/new mounted and original
+ // DOM fixtures. Browser DOMParser/real hydration remain mandatory in CI.
+ const anchor=(href,text,primary=false)=>({getAttribute:key=>key==="href"?href:key==="data-fishing-access-hub-entry"&&primary?"primary":null,textContent:text});
+ const doc=(anchors)=>({querySelectorAll:selector=>selector==="a[href]"?anchors:[],querySelector:()=>null,documentElement:{dataset:{tdRootHydrated:"1"}},baseURI:root});
+ const old=[anchor("https://other.example/fishing/access","Wrong"),anchor("/fishing/access?kind=pier","Filtered")];
+ const fresh=[anchor("https://texasdefined.com/fishing/access","Find fishing access",true)];
+ const sourceStart=source.indexOf("function hubLinkWitness("),sourceEnd=source.indexOf("const origin =",sourceStart);
+ const fixtureWitness=(raw,mount)=>new Function("DOMParser","document",source.slice(sourceStart,sourceEnd)+"\nreturn hubLinkWitness;")(class{parseFromString(){return doc(raw);}},doc(mount))({html:"fixture",expected:[path],canonical:root});
+ assert.deepEqual(fixtureWitness(old,fresh).original.counts,{[path]:0});
+ assert.deepEqual(fixtureWitness(fresh,old).mounted.counts,{[path]:0});
+ const good=fixtureWitness(fresh,fresh);
+ assert.equal(good.original.counts[path],1);assert.equal(good.mounted.counts[path],1);assert.equal(good.original.primary,1);assert.equal(good.mounted.primary,1);
+});
+
+test("fishing hub uses the router-owned preload before hydration and keeps descendant Outlet isolation",async()=>{
+ const {readFileSync}=await import("node:fs");
+ const read=path=>readFileSync(new URL("../../"+path,import.meta.url),"utf8");
+ const route=read("src/routes/fishing.tsx"),helper=read("src/lib/fishing-hub-route-module.tsx"),hub=read("src/components/fishing/FishingHub.tsx"),leaf=read("src/lib/leaf-only-parent-routes.tsx");
+ assert.ok(route.includes('import { FishingHubRouteComponent } from "@/lib/fishing-hub-route-module"'));
+ assert.ok(route.includes('component: FishingHubRouteComponent'));
+ assert.ok(helper.includes('const loadFishingHubModule = () => fishingHubPromise ??= import("@/components/fishing/FishingHub")'));
+ assert.ok(helper.includes("export const FishingHubRouteComponent = Object.assign(FishingHubPreloadedPage, { preload: preloadFishingHubRoute })"));
+ assert.ok(!route.includes('import { lazy, Suspense }')&&!route.includes('<Suspense'));
+ assert.ok(route.includes('pendingComponent: () => <div')&&route.includes('role="status">Loading Texas fishing guide…</div>'));
+ assert.ok(route.indexOf('if (location.pathname !== "/fishing" && location.pathname !== "/fishing/") return { nested: true as const };')<route.indexOf('const { fishSpeciesQuery'));
+ assert.ok(route.includes('head: ({ loaderData })')&&route.includes('if (loaderData && "nested" in loaderData) return { meta: [] };'));
+ assert.ok(hub.includes('const hubRoute = getRouteApi("/fishing");'));
+ assert.ok(hub.includes('if ("nested" in data) return <Outlet />;'));
+ assert.ok(hub.includes('<FishingHub lakes={lakes} species={species} lakeSpecies={lakeSpecies} resourceAvailability={resourceAvailability} />'));
+ let hubData={nested:true};const hubStart=hub.indexOf("export function FishingHubRoutePage()"),hubEnd=hub.indexOf("interface FishingHubProps",hubStart);
+ assert.ok(hubStart>=0&&hubEnd>hubStart);
+ const hubCode=hub.slice(hubStart,hubEnd).replace("export function","function").replace("<Outlet />","Outlet()")
+   .replace("<FishingHub lakes={lakes} species={species} lakeSpecies={lakeSpecies} resourceAvailability={resourceAvailability} />","FishingHub({lakes,species,lakeSpecies,resourceAvailability})");
+ const page=new Function("hubRoute","Outlet","FishingHub",hubCode+"\nreturn FishingHubRoutePage;")({useLoaderData:()=>hubData},()=>({kind:"outlet"}),data=>({kind:"hub",data}));
+ assert.deepEqual(page(),{kind:"outlet"});
+ hubData={lakes:[1],species:[2],lakeSpecies:[3],resourceAvailability:{access:true}};
+ assert.deepEqual(page(),{kind:"hub",data:hubData});
+ // Exercise the exact source's dynamic module cache rather than only testing
+ // the wrapper's stale preload marker. Resolve the real module late and
+ // require the router await to remain pending until that actual import.
+ const {stripTypeScriptTypes}=await import("node:module");
+ const moduleStart=helper.indexOf("type FishingHubModule ="),moduleEnd=helper.length;
+ const moduleCode=stripTypeScriptTypes(helper.slice(moduleStart,moduleEnd),{mode:"strip"}).replace("export async function","async function").replace("export const FishingHubRouteComponent","const FishingHubRouteComponent").replace('import("@/components/fishing/FishingHub")',"loadModule()");
+ const build=new Function("loadModule","createElement","lazyRouteComponent",moduleCode+"\nreturn {preloadFishingHubRoute,FishingHubRouteComponent};");
+ let loadCalls=0,resolveModule,fallbackCalls=0;
+ const delayed=new Promise(resolve=>{resolveModule=resolve});
+ const mockLazy=()=>Object.assign(()=>({kind:"fallback"}),{preload:async()=>{fallbackCalls++}});
+ const live=()=>({kind:"loaded"});
+ const actual=build(()=>{loadCalls++;return delayed},c=>c(),mockLazy);
+ let actualSettled=false;const p1=actual.preloadFishingHubRoute().then(()=>{actualSettled=true});
+ const p2=actual.FishingHubRouteComponent.preload();
+ await Promise.resolve();assert.equal(loadCalls,1);assert.equal(actualSettled,false);
+ assert.deepEqual(actual.FishingHubRouteComponent(),{kind:"fallback"});
+ resolveModule({FishingHubRoutePage:live});await Promise.all([p1,p2]);
+ assert.equal(actualSettled,true);assert.equal(loadCalls,1);assert.equal(fallbackCalls,0);
+ assert.deepEqual(actual.FishingHubRouteComponent(),{kind:"loaded"});
+ await actual.preloadFishingHubRoute();assert.equal(loadCalls,1);
+ const failed=build(()=>Promise.reject(Error("module unavailable")),c=>c(),mockLazy);
+ await failed.preloadFishingHubRoute();assert.equal(fallbackCalls,1);
+ assert.deepEqual(failed.FishingHubRouteComponent(),{kind:"fallback"});
+ const start=leaf.indexOf("function makeLeafOnlyParent("),end=leaf.indexOf("const LEAF_ONLY_PARENT_ROUTES",start);
+ assert.ok(start>=0&&end>start);
+ const code=leaf.slice(start,end).replace("route: any","route")
+   .replace(" as PreloadableRouteComponent | undefined","").replace(" as ((context: any) => unknown) | undefined","").replace("(context: any)","(context)")
+   .replaceAll("<Outlet />","createElement(Outlet)");
+ let childMatches=[],preloads=0,release,releaseOuter;
+ const pending=new Promise(resolve=>{release=resolve;});
+ const actualHubPreload=()=>{preloads++;return pending;};
+ const outerPending=new Promise(resolve=>{releaseOuter=resolve;});
+ const original=()=>({kind:"hub"});
+ original.preload=()=>{preloads++;return outerPending;};
+ const make=()=>({options:{component:original,head:()=>({title:"hub"})},update(options){Object.assign(this.options,options);}});
+ const fishing=make(),access=make(),other=make(),patched=new WeakSet();
+ const outlet=()=>({kind:"outlet"}),createElement=component=>component();
+ const patch=new Function("patchedRoutes","fishingRoute","fishingAccessRoute","preloadFishingHubRoute","Outlet","useChildMatches","createElement",code+"\nreturn makeLeafOnlyParent;")(patched,fishing,access,actualHubPreload,outlet,()=>childMatches,createElement);
+ patch(fishing);patch(access);patch(other);patch(fishing);
+ assert.notEqual(fishing.options.component.preload,actualHubPreload);
+ assert.equal(access.options.component.preload,original.preload);
+ assert.equal(other.options.component.preload,undefined);
+ let settled=false;const awaiting=fishing.options.component.preload().then(()=>{settled=true;});
+ await Promise.resolve();assert.equal(settled,false);assert.equal(preloads,2);
+ release();await Promise.resolve();await Promise.resolve();assert.equal(settled,false);
+ releaseOuter();await awaiting;assert.equal(settled,true);
+ assert.deepEqual(fishing.options.component(),{kind:"hub"});
+ assert.deepEqual(fishing.options.head({match:{id:"hub"},matches:[{id:"hub"}]}),{title:"hub"});
+ childMatches=[{id:"child"}];
+ assert.deepEqual(fishing.options.component(),{kind:"outlet"});
+ assert.deepEqual(fishing.options.head({match:{id:"hub"},matches:[{id:"hub"},{id:"child"}]}),{});
+});
+
+test("hub accepts only observed hydrated content and never forgets transient post-root link loss",async()=>{
+ const {readFileSync}=await import("node:fs");
+ const source=readFileSync(new URL("./verify-fishing-access-browser.mjs",import.meta.url),"utf8");
+ const start=source.indexOf("function installHubHydrationWitness("),end=source.indexOf("const origin =",start);
+ assert.ok(start>=0&&end>start);
+ const expected=["/fishing/access","/fishing/lakes","/fishing/plan","/fishing/regulations","/corrections-policy"],canonical="https://texasdefined.com/fishing";
+ const fixture=()=>{
+  const state={root:false,heading:"Fishing in Texas",pending:null,paths:[...expected],primary:true};
+  let listener,callback,disconnected=false,removed=false;
+  const document={get documentElement(){return {dataset:{tdRootHydrated:state.root?"1":undefined}};},baseURI:canonical,
+    getElementById:()=>({querySelector:sel=>{const text=sel==="h1"?state.heading:state.pending;return text===null?null:{textContent:text}}}),
+    querySelectorAll:()=>state.paths.map(path=>({getAttribute:key=>key==="href"?path:key==="data-fishing-access-hub-entry"&&path==="/fishing/access"&&state.primary?"primary":null}))};
+  const window={addEventListener:(name,f)=>{assert.equal(name,"texasdefined:root-hydrated");listener=f;},removeEventListener:(name,f)=>{assert.equal(f,listener);removed=true}};
+  class Observer{constructor(f){callback=f}observe(){}disconnect(){disconnected=true}}
+  const install=new Function("document","window","MutationObserver","performance",source.slice(start,end)+"\nreturn installHubHydrationWitness;")(document,window,Observer,{now:()=>1});
+  install({expected,canonical});
+  return {state,mutate:()=>callback(),hydrate:()=>{state.root=true;listener()},finish:()=>{const r=window.__tdFishingHubHydrationWitness.finish();assert.ok(disconnected&&removed);return r}};
+ };
+ const good=fixture();good.state.heading=null;good.state.paths=[];good.mutate();
+ good.state.heading="Fishing in Texas";good.state.paths=[...expected];good.hydrate();
+ let report=good.finish();assert.equal(report.rootSeen,true);assert.ok(report.afterRootSamples>0);assert.equal(report.lossCount,0);
+ const lost=fixture();lost.hydrate();lost.state.heading=null;lost.state.pending="Loading Texas fishing guide…";lost.state.paths=[];lost.mutate();
+ lost.state.heading="Fishing in Texas";lost.state.pending=null;lost.state.paths=[...expected];lost.mutate();
+ report=lost.finish();assert.equal(report.lossCount,1);
+ const alias=fixture();alias.hydrate();alias.state.paths=expected.map(p=>p==="/fishing/access"?p+"?kind=pier":p);alias.mutate();assert.equal(alias.finish().lossCount,1);
+ const noPrimary=fixture();noPrimary.hydrate();noPrimary.state.primary=false;noPrimary.mutate();assert.equal(noPrimary.finish().lossCount,1);
+ const notHydrated=fixture();report=notHydrated.finish();assert.equal(report.rootSeen,false);assert.equal(report.afterRootSamples,0);
+ assert.ok(source.includes('await page.addInitScript(installHubHydrationWitness'));
+ assert.ok(source.includes('assert.equal(links.rootHydrated,"1"'));
+ assert.ok(source.includes('assert.equal(attempt.hydrationTrace.lossCount,0'));
+});
+
+test("unfinished fishing Chrome obligations survive unrelated signed descendants without weakening receipt",async()=>{
+ const head="2".repeat(40),baseline="1".repeat(40),id=123,attempt=1,repo="keeptxred/TexasDefined";
+ const plan={baseline,head,changedFiles:["src/data/hunting/deer-season-dates.json"]};
+ const run={id,run_attempt:attempt,head_sha:baseline,head_branch:"main",head_repository:{full_name:repo},name:"Deploy TexasDefined production",event:"workflow_dispatch",status:"completed",conclusion:"failure"};
+ const step=name=>({name,status:"completed",conclusion:"success"});
+ const meta={head_sha:baseline,run_id:id,run_attempt:attempt,status:"completed"};
+ const deploy={...meta,name:"deploy",conclusion:"success",steps:[step("Record verified Worker recovery target"),step("Publish final production status")]};
+ const access={...meta,name:"Verify changed fishing access after signed production / browser",conclusion:"success",steps:[step("Inspect ordinary access page in desktop/mobile real Chrome")]};
+ const lake={...meta,name:"Verify changed fishing lakes after signed production / Live desktop and mobile fishing lakes directory acceptance",conclusion:"success",steps:[step("Check real visitor filters, sorting, comparison, safety notices and SEO metadata")]};
+ const pack=(...jobs)=>({total_count:jobs.length,jobs});
+ const local={lakes:false,access:false};
+ assert.deepEqual(fishingPostsignScope(plan,head),local);
+ assert.deepEqual(carryFishingPostsignScope(local,baseline,run,pack(deploy,{...access,conclusion:"failure"},{...lake,conclusion:"failure"})),{lakes:true,access:true});
+ assert.deepEqual(carryFishingPostsignScope(local,baseline,run,pack(deploy,access,lake)),local);
+ assert.deepEqual(carryFishingPostsignScope(local,baseline,run,pack(deploy,access,{...lake,status:"queued",conclusion:null})),{lakes:true,access:false});
+ assert.deepEqual(carryFishingPostsignScope(local,baseline,run,pack(deploy,{...access,conclusion:"skipped"},{...lake,conclusion:"skipped"})),local);
+ const parentAccess={...access,name:"Verify changed fishing access after signed production",conclusion:"skipped",steps:[]};
+ const parentLake={...lake,name:"Verify changed fishing lakes after signed production",conclusion:"skipped",steps:[]};
+ assert.deepEqual(carryFishingPostsignScope(local,baseline,{...run,conclusion:"success"},pack(deploy,parentAccess,parentLake)),local);
+ assert.deepEqual(carryFishingPostsignScope(local,baseline,{...run,conclusion:"success"},pack(deploy,parentAccess,lake)),local);
+ assert.deepEqual(carryFishingPostsignScope(local,baseline,run,pack(deploy,{...parentAccess,conclusion:"success"},lake)),{lakes:false,access:true});
+ assert.deepEqual(carryFishingPostsignScope(local,baseline,{...run,conclusion:"cancelled"},pack(deploy,parentAccess,parentLake)),{lakes:true,access:true});
+ assert.throws(()=>carryFishingPostsignScope(local,baseline,run,pack(deploy,parentAccess,access,lake)));
+ assert.deepEqual(carryFishingPostsignScope(local,baseline,run,pack(deploy,{...access,steps:[]},lake)),{lakes:false,access:true});
+ assert.deepEqual(carryFishingPostsignScope(local,baseline,{...run,status:"completed",conclusion:"cancelled"},pack(deploy,{...access,conclusion:"skipped"},lake)),{lakes:false,access:true});
+ assert.deepEqual(carryFishingPostsignScope(local,baseline,{...run,status:"in_progress",conclusion:null},pack(deploy)),{lakes:true,access:true});
+ assert.throws(()=>carryFishingPostsignScope(local,baseline,run,pack(deploy,{...access,head_sha:head},lake)));
+ assert.throws(()=>carryFishingPostsignScope(local,baseline,run,pack({...deploy,conclusion:"failure"},access,lake)));
+ assert.throws(()=>carryFishingPostsignScope(local,baseline,run,{total_count:4,jobs:[deploy,access,lake]}));
+ let requested=[];
+ const request=async path=>{requested.push(path);
+  if(path==="/commits/"+baseline+"/status")return {sha:baseline,statuses:[{context:"texasdefined-production",state:"success",target_url:"https://github.com/"+repo+"/actions/runs/"+id}]};
+  if(path==="/actions/runs/"+id)return run;
+  if(path==="/actions/runs/"+id+"/attempts/"+attempt+"/jobs?per_page=100")return pack(deploy,{...access,conclusion:"failure"},lake);
+  throw Error("unexpected API path");
+ };
+ assert.deepEqual(await resolveFishingPostsignScope(plan,head,request),{lakes:false,access:true});assert.equal(requested.length,3);
+ requested=[];assert.deepEqual(await resolveFishingPostsignScope({...plan,changedFiles:["scripts/ci/fishing-postsign-scope.mjs"]},head,request),{lakes:true,access:true});assert.equal(requested.length,0);
+ assert.deepEqual(await resolveFishingPostsignScope(plan,head,async()=>{throw Error("transport failure")}),{lakes:true,access:true});
+ assert.deepEqual(await resolveFishingPostsignScope({...plan,baseline:head},head,request),{lakes:true,access:true});
+ assert.deepEqual(await resolveFishingPostsignScope(plan,head,async()=>({sha:baseline,statuses:[{context:"texasdefined-production",state:"pending"}]})),{lakes:true,access:true});
+});

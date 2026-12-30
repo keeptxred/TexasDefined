@@ -23,7 +23,8 @@ export const TEXAS_TALENT_PROFILES: readonly TexasTalentProfile[] = [
       { year: "1950s", event: "Works as a musician and radio DJ while writing songs and playing Texas honky-tonks." },
       { year: "1960", event: "Moves to Nashville and establishes himself as a major songwriter." },
       { year: "1970s", event: "Returns to Texas and becomes a defining figure in Austin's progressive-country and outlaw-country scene." },
-      { year: "1993", event: "Inducted into the Country Music Hall of Fame." }
+      { year: "1993", event: "Inducted into the Country Music Hall of Fame." },
+      { year: "2009", event: "Named the official Texas state musician for the year." }
     ],
     legacy: [
       "Nelson helped collapse the boundary between traditional country, western swing, pop phrasing, folk songwriting and the freer musical culture of 1970s Austin.",
@@ -135,7 +136,8 @@ export const TEXAS_TALENT_PROFILES: readonly TexasTalentProfile[] = [
       { year: "1990s", event: "Performs with Houston-based Girls Tyme, which evolves into Destiny's Child." },
       { year: "1997", event: "Destiny's Child signs with Columbia Records and begins its major-label career." },
       { year: "2003", event: "Releases debut solo album Dangerously in Love." },
-      { year: "2025", event: "Cowboy Carter wins Album of the Year at the Grammys; Beyoncé reaches 35 career Grammy wins." }
+      { year: "2025", event: "Cowboy Carter wins Album of the Year at the Grammys; Beyoncé reaches 35 career Grammy wins." },
+      { year: "2026", event: "The Recording Academy announces her 100th career nomination for the 2027 Grammy Awards." }
     ],
     legacy: [
       "Beyoncé's career connects Houston's Black performance culture to one of the largest global pop careers of the modern era.",

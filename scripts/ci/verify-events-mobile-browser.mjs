@@ -1,6 +1,7 @@
 /** Scoped post-deploy event-page browser acceptance; no outbound ticket clicks. */
 import assert from 'node:assert/strict';
-import { mkdir, writeFile } from 'node:fs/promises';
+import { mkdir, writeFile, readFile } from 'node:fs/promises';
+import { expectedPalestineSeason, assertPalestineBrowserSeason } from './event-polar-express-browser-contract.mjs';
 import { createRequire } from 'node:module';
 import { EVENT_NAV_ATTEMPTS, shouldRetryEventNavigationStatus } from './event-navigation-retry.mjs';
 const { chromium } = createRequire(import.meta.url)(
@@ -10,6 +11,7 @@ const origin = (process.env.PRODUCTION_ORIGIN || 'https://texasdefined.com').rep
 const root = 'artifacts/events-mobile-browser';
 await mkdir(root, { recursive:true });
 const recoveredServerResponses = [];
+const palestineManifest = JSON.parse(await readFile(new URL('../../src/data/generated/palestine-polar-express-season.json',import.meta.url),'utf8'));
 const pages = [
   { key:'statewide', route:'/events', title:'Texas' },
   { key:'christmas', route:'/events/christmas-events', title:'Christmas' },
@@ -135,6 +137,13 @@ try {
               mobileViewport:window.innerWidth,viewportHeight:window.innerHeight,
               hasDebug:!!document.querySelector('[data-major-event-snapshot="true"]'),
               officialRailroad:!!document.querySelector('[data-event-official-ticket-cta="true"]'),
+              railroadSource:links.some(a=>a.href==='https://texasstaterailroad.net/the-polar-express/'),
+              bookingSource:links.some(a=>a.matches('[data-event-official-ticket-cta="true"]')&&a.href==='https://texasstaterailroad.net/the-polar-express/'),
+              pendingPanel:!!document.querySelector('section[data-polar-express-season-pending="true"]'),
+              pendingNotice:!!document.querySelector('div[data-polar-express-season-pending="true"]') && document.body.innerText.includes('The prior 2026 season has ended.'),
+              pendingSource:links.some(a=>a.closest('section[data-polar-express-season-pending="true"]') && a.href==='https://texasstaterailroad.net/the-polar-express/' && /schedule announcements/i.test(a.textContent||'')),
+              schedule2026:!!document.querySelector('[data-polar-express-2026-schedule="true"]'),
+              schedule2027:!!document.querySelector('[data-polar-express-season-verified="2027"]'),
               essential:!!document.querySelector('[data-polar-express-editorial-essentials="true"]'),
               ticketLinks:ticket.length,impact:eventId,
               calendarTicketLinks:document.querySelectorAll('#calendar-results .ev-ticket a[href]').length,
@@ -169,8 +178,7 @@ try {
           assert.equal(d.canonical,origin+target.route,target.key+' '+viewport.key+' canonical');
           assert.ok(d.overflow<=8,target.key+' '+viewport.key+' horizontal overflow: '+d.overflow);
           if(target.key==='palestine'){
-            assert.ok(d.essential && d.officialRailroad,target.key+' editorial essentials/official booking missing');
-            assert.ok(!d.hasDebug,'Palestine obsolete dashboard visible');
+            assertPalestineBrowserSeason(d,expectedPalestineSeason(palestineManifest));
           }
           if(target.key==='statewide') {
             assert.ok(d.ticketLinks>0,'Statewide calendar missing all ticket CTAs');

@@ -6454,6 +6454,410 @@ export const texasWaterParks: WaterParkGuide[] = [
         "href": "/destination/mustang-island-state-park"
       }
     ]
+  },
+  {
+    "slug": "chisholm-aquatics-center-hurst",
+    "name": "Chisholm Aquatics Center",
+    "city": "Hurst",
+    "county": "Tarrant",
+    "region": "Dallas–Fort Worth",
+    "setting": "Outdoor",
+    "kind": "Municipal water park",
+    "authorityReady": false,
+    "admission": "Resident and nonresident day passes; seasonal public swimming; confirm the 2027 opening date.",
+    "summary": "Hurst's larger city-owned outdoor aquatic destination combines several waterslides, a lazy river, and children's water-play areas.",
+    "distinctiveNote": "The facility's operator, working with the City of Hurst, reports the 2026 season is over. This is the bigger-slide location, not the separate Central Aquatics Center across town.",
+    "officialUrl": "https://swimhurst.com/chisholm-aquatics-center/",
+    "reviewedAt": "2026-12-28",
+    "visitorAddress": "2200 Norwood Drive, Hurst, TX 76054",
+    "visitorHighlights": [
+      "Float the lazy river or use the deeper and shallower zones in the main pool.",
+      "The operator describes a waterslide tower with several slides; the children's activity pool and smaller toddler area offer a different experience.",
+      "Shaded seating, cabanas and pavilions are available; private rental arrangements and current fees must be confirmed separately.",
+      "The operator lists resident and nonresident daily admission; a family season pass is limited to members of the same household.",
+      "The operator's December 2026 homepage confirms seasonal closure and a return planned for 2027; no exact new opening date was verified."
+    ],
+    "visitorFaqs": [
+      {
+        "question": "Is Chisholm open during the winter?",
+        "answer": "No ordinary swimming dates for winter were verified. Hurst Aquatics reports the 2026 season has ended and visitors should check the operator for the 2027 calendar.",
+        "sourceUrl": "https://swimhurst.com/"
+      },
+      {
+        "question": "Are the large slides at Central or Chisholm?",
+        "answer": "Plan for the larger slide experience at Chisholm, where the operator specifically lists multiple slides and a dedicated floating river. Do not rely on old images of Central's removed tower and berm slides.",
+        "sourceUrl": "https://sportsfacilities.com/portfolio/chisholm-aquatics-center/"
+      },
+      {
+        "question": "Can visitors who live outside Hurst swim here?",
+        "answer": "The operator lists daily admission for nonresidents as well as Hurst residents. The resident discount requires proof of residency, and rates should be checked for the visit date.",
+        "sourceUrl": "https://swimhurst.com/chisholm-aquatics-center/"
+      },
+      {
+        "question": "Are there height or weather restrictions?",
+        "answer": "The operator's published FAQ gives a 40-inch minimum for slides and explains that thunder, lightning or alerts can interrupt water use. Confirm any additional ride requirements on-site.",
+        "sourceUrl": "https://swimhurst.com/faq/"
+      }
+    ]
+  },
+  {
+    "slug": "don-rodenbaugh-aquatics-center-allen",
+    "name": "Don Rodenbaugh Aquatics Center",
+    "city": "Allen",
+    "county": "Collin",
+    "region": "Dallas–Fort Worth",
+    "setting": "Indoor",
+    "kind": "Indoor public park",
+    "authorityReady": false,
+    "admission": "Membership and scheduled public swim; confirm current day-pass rules and swim hours with the center.",
+    "summary": "This indoor Allen recreation facility includes a flume slide, lazy river and interactive water play in a leisure pool, plus a separate competition pool.",
+    "distinctiveNote": "The City of Allen renamed the former Don Rodenbaugh Natatorium in 2023. Indoor recreational swim sessions and fitness hours are not interchangeable.",
+    "officialUrl": "https://visitallentexas.com/directory/don-rodenbaugh-aquatics-center/",
+    "reviewedAt": "2026-12-28",
+    "visitorAddress": "110 East Rivercrest Boulevard, Allen, TX 75002",
+    "visitorHighlights": [
+      "The city's visitor bureau identifies a flume slide, floating river and interactive water play, alongside dedicated fitness lanes.",
+      "A separate competition pool accommodates lap swimming and has two one-meter diving boards.",
+      "The facility also has a fitness space and climbing wall, which are separate activities with their own access rules.",
+      "Earlier city recreation guides advertised day passes, but current prices and the actual open swim calendar were not directly verified; call 214-509-4770 before a visit."
+    ],
+    "visitorFaqs": [
+      {
+        "question": "Is the water recreation indoors and available year-round?",
+        "answer": "Allen's visitor bureau describes year-round aquatic recreation and a leisure pool with a slide, floating river and play elements. Individual features may close for maintenance or classes.",
+        "sourceUrl": "https://visitallentexas.com/directory/don-rodenbaugh-aquatics-center/"
+      },
+      {
+        "question": "Are the natatorium and aquatics center the same place?",
+        "answer": "Yes. The Allen City Council approved the renaming of the Don Rodenbaugh Natatorium to the Don Rodenbaugh Aquatics Center in January 2023; they refer to the same municipal facility.",
+        "sourceUrl": "https://d3n9y02raazwpg.cloudfront.net/cityofallen/b3dc30d0-7259-11ed-9024-005056a89546-fb5124fc-752c-4ab2-82c2-b94dbf49ecf3-1676047418.pdf#page=5"
+      },
+      {
+        "question": "Can a day visitor use the leisure pool at any time?",
+        "answer": "Do not assume building hours are public swimming hours. An earlier city activity guide identifies varying open-swim schedules and resident/nonresident day-pass arrangements; confirm the current schedule and terms.",
+        "sourceUrl": "https://cms3.revize.com/revize/allentx/Documents/Departments/Parks%20Recreation/Activities/Activity%20Guide/Allen%20Parks%20and%20Recreation-WS%202025%20LIFE%20Guide%20FOR%20WEB.pdf#page=53"
+      },
+      {
+        "question": "Can I reserve the pool for a party?",
+        "answer": "Allen Parks and Recreation publishes a reservation listing for the aquatic center pool with separate designated rental windows. Check the current availability and rules without assuming day-swim admission includes an exclusive rental.",
+        "sourceUrl": "https://anc.apm.activecommunities.com/allentxparks/reservation/landing/search/detail/1769?locale=en-US"
+      }
+    ]
+  },
+  {
+    "slug": "mcallen-municipal-pool",
+    "name": "McAllen Municipal Pool",
+    "city": "McAllen",
+    "county": "Hidalgo",
+    "region": "South Texas",
+    "setting": "Outdoor",
+    "kind": "Municipal water park",
+    "authorityReady": false,
+    "admission": "Public swim sessions and separate private group rentals; confirm current hours and admission with McAllen Parks.",
+    "summary": "A McAllen municipal pool near the high school includes a large water slide, diving facilities and covered picnic space.",
+    "distinctiveNote": "The city's aquatic rental inventory identifies a separate 500-person venue at North Bicentennial Boulevard. The 2026 municipal Independence Day program used this pool; that historic special event is not a current recurring opening schedule.",
+    "officialUrl": "https://mcallenparks.net/pool-rental/",
+    "reviewedAt": "2026-12-28",
+    "visitorAddress": "1921 North Bicentennial Boulevard, McAllen, TX",
+    "visitorHighlights": [
+      "McAllen Parks lists this facility with a large waterslide and dedicated diving area.",
+      "The operator describes shaded structures, a sheltered picnic area, restrooms and eight tables.",
+      "This venue is not the city's Cascade, Los Encinos or Boys Club pools; each has a different location and amenity list.",
+      "The city lists separate resident and nonresident private rental rates, and a reservation process; regular swim fees were not confirmed.",
+      "The city hosted a swimming event here on July 4, 2026. Verify the next public recreational schedule and slide operating status before traveling."
+    ],
+    "visitorFaqs": [
+      {
+        "question": "Does McAllen Municipal Pool have a water slide?",
+        "answer": "The city's facility rental inventory specifically identifies a large waterslide and diving area at this pool. The list establishes the facility feature, not a guarantee the slide will operate on your intended visit date.",
+        "sourceUrl": "https://mcallenparks.net/pool-rental/"
+      },
+      {
+        "question": "Can I use the rental fees as ordinary swim admission prices?",
+        "answer": "No. The operator's listed hourly rental fees apply to a reserved facility and are not a general swimming ticket. Public swim sessions and aquatics programs have separate arrangements.",
+        "sourceUrl": "https://mcallenparks.net/pool-rental/"
+      },
+      {
+        "question": "What should families know before a swimming visit?",
+        "answer": "The city requires adult accompaniment for children aged 15 or younger, with additional supervision rules for children six and younger; it also sets rules for swimsuits, equipment and supervision.",
+        "sourceUrl": "https://mcallenparks.net/pool-rules/"
+      },
+      {
+        "question": "Was this pool open for public events in 2026?",
+        "answer": "The city's July 4, 2026 program announced an aquatic celebration at this facility. It confirms that dated program only; consult McAllen Parks for future hours and public swimming availability.",
+        "sourceUrl": "https://mcallenparks.net/97th-annual-independence-day-celebration/"
+      }
+    ]
+  },
+  {
+    "slug": "leonard-park-aquatic-center-gainesville",
+    "name": "Leonard Park Aquatic Center",
+    "city": "Gainesville",
+    "county": "Cooke",
+    "region": "North Texas",
+    "setting": "Outdoor",
+    "kind": "Municipal water park",
+    "authorityReady": false,
+    "admission": "Seasonal public day admission; 2026 season closed; next season schedule and fees subject to city updates.",
+    "summary": "A substantial outdoor water-recreation facility at Leonard Park offers slides, a diving board, a climbing wall and a shallow-entry play area.",
+    "distinctiveNote": "Leonard Park's aquatic facility is separate from the nearby zoo, miniature train and other recreation. Gainesville's current aquatics page marks the 2026 season as finished.",
+    "officialUrl": "https://www.gainesville.tx.us/328/Aquatics",
+    "reviewedAt": "2026-12-28",
+    "visitorAddress": "1000 West California Street, Gainesville, TX 76240",
+    "visitorHighlights": [
+      "The municipal Leonard Park facility page describes an elevated water slide, a drop slide, a diving board and a climbing wall in the water.",
+      "A gradual-entry area with a play structure suits water play that differs from the slide and diving facilities.",
+      "The city lists seasonal daily admission and separate cabana and private party options, with conditions and charges that can vary.",
+      "The park also has a zoo and miniature train; these are separate attractions and are not included in a swimming ticket by default.",
+      "The city explicitly says the 2026 swimming season is over; verify 2027 dates, ride operations and new prices directly."
+    ],
+    "visitorFaqs": [
+      {
+        "question": "Is Leonard Park Aquatic Center currently open?",
+        "answer": "The city's Aquatics page marks the 2026 season as closed. Posted historical general hours are not an active winter timetable; wait for the next announced seasonal schedule.",
+        "sourceUrl": "https://www.gainesville.tx.us/328/Aquatics"
+      },
+      {
+        "question": "What features make it more than a plain pool?",
+        "answer": "Gainesville's facility entry documents multiple types of slides, a diving board, an in-water climbing feature and a gradual-entry play area, alongside shaded seating.",
+        "sourceUrl": "https://www.gainesville.tx.us/Facilities/Facility/Details/Leonard-Park-1"
+      },
+      {
+        "question": "Where can I verify directions and the admission rules?",
+        "answer": "The municipal facility directory identifies 1000 West California Street. Use the separate current Aquatics page before traveling because the general directory can retain old schedules and conflicting age wording.",
+        "sourceUrl": "https://gainesville.tx.us/facilities/facility/details/Leonard-Park-Aquatic-Center-21"
+      },
+      {
+        "question": "Will slides be available during a special event?",
+        "answer": "Not necessarily. The city says aquatic features close while the film is playing during its Dive-In Movie program; ordinary ride operation depends on the particular event and current conditions.",
+        "sourceUrl": "https://gainesville.tx.us/691/Dive-In-Movies"
+      }
+    ]
+  },
+  {
+    "slug": "angleton-recreation-center-aquatics",
+    "name": "Angleton Recreation Center Aquatics",
+    "city": "Angleton",
+    "county": "Brazoria",
+    "region": "Gulf Coast",
+    "setting": "Indoor",
+    "kind": "Indoor public park",
+    "authorityReady": false,
+    "admission": "Day passes and memberships; separate swim and large-slide hours.",
+    "summary": "Angleton's municipal indoor recreation pool includes an extended waterslide, floating river, shallow play equipment and separate fitness lanes.",
+    "distinctiveNote": "The current municipal calendar gives different weekday periods for exercise swimming, recreational swimming and large-slide operation.",
+    "officialUrl": "https://angleton.tx.us/157/Angleton-Recreation-Center",
+    "reviewedAt": "2026-12-28",
+    "visitorAddress": "1601 North Valderas Street, Angleton, TX 77515",
+    "visitorHighlights": [
+      "A long waterslide descends into a designated four-foot-deep landing pool.",
+      "A shallow play structure includes a smaller slide, water toys and a floating river.",
+      "The facility provides a separate 25-yard fitness and swimming area as well as a spa.",
+      "Day visitors can purchase a pass without committing to a membership."
+    ],
+    "visitorFaqs": [
+      {
+        "question": "Can I visit without a membership?",
+        "answer": "The current operator offers front-desk day passes; check the price before visiting, particularly if attending with a larger family.",
+        "sourceUrl": "https://angleton.tx.us/157/Angleton-Recreation-Center"
+      },
+      {
+        "question": "Is the large slide open at every public swim?",
+        "answer": "No. The city's August 2026 to Memorial Day 2027 schedule specifies a later weekday period for the large slide rather than every swimming session.",
+        "sourceUrl": "https://angleton.tx.us/157/Angleton-Recreation-Center"
+      },
+      {
+        "question": "Where can younger children play?",
+        "answer": "The indoor recreation pool includes shallow-water access and an interactive play unit with a miniature slide and bubblers.",
+        "sourceUrl": "https://www.angleton.tx.us/505/Aquatics"
+      },
+      {
+        "question": "Is there swimming during winter?",
+        "answer": "The city maintains its indoor pool throughout the year and has posted a winter schedule, with exceptions for special events and holidays.",
+        "sourceUrl": "https://angleton.tx.us/157/Angleton-Recreation-Center"
+      }
+    ]
+  },
+  {
+    "slug": "landa-park-aquatic-complex",
+    "name": "Landa Park Aquatic Complex",
+    "city": "New Braunfels",
+    "county": "Comal",
+    "region": "Hill Country",
+    "setting": "Outdoor",
+    "kind": "Municipal water park",
+    "authorityReady": false,
+    "admission": "Seasonal public swim; closed for 2026; 2027 opening date not yet announced.",
+    "summary": "New Braunfels combines a historical Comal Springs swimming pool, competition pool, slides and a separate shallow splash pool at its municipal Landa Park site.",
+    "distinctiveNote": "The springs remain cool year-round, but that natural temperature does not mean recreational municipal swimming is available in winter.",
+    "officialUrl": "https://newbraunfels.gov/3376/Landa-Park-Aquatic-Complex",
+    "reviewedAt": "2026-12-28",
+    "visitorAddress": "350 Aquatic Circle, New Braunfels, TX 78130",
+    "visitorHighlights": [
+      "A spring-fed pool features a modest slide, floating platforms and climbing activities.",
+      "The separate shallow children's pool includes a small frog slide and mushroom fountain.",
+      "The Olympic swimming pool offers lap lanes and a lift; the city documents its entry arrangement.",
+      "The city has announced summer 2027 swim-meet interruptions but asks visitors to check for a reopening date."
+    ],
+    "visitorFaqs": [
+      {
+        "question": "Does the pool's constant spring temperature mean winter swimming?",
+        "answer": "No. Although the natural spring water stays near 72 degrees Fahrenheit, the city expressly says this aquatic complex is closed for the season.",
+        "sourceUrl": "https://newbraunfels.gov/3376/Landa-Park-Aquatic-Complex"
+      },
+      {
+        "question": "Can very young children use a different pool?",
+        "answer": "A separate shallow swimming area is intended for young children; families should use the city’s age and supervision rules instead of assuming every ride is suitable.",
+        "sourceUrl": "https://www.newbraunfels.gov/facilities/facility/details/Landa-Park-Aquatic-Complex-99"
+      },
+      {
+        "question": "Can I visit during a swim meet?",
+        "answer": "The city's 2027 schedule identifies dates when public entry starts later. Consult the posted meet timetable rather than assuming normal opening hours.",
+        "sourceUrl": "https://newbraunfels.gov/3376/Landa-Park-Aquatic-Complex"
+      },
+      {
+        "question": "Is this Schlitterbahn?",
+        "answer": "No. Landa Park Aquatic Complex is a distinct city-operated facility at Aquatic Circle with separately managed swimming areas and rental arrangements.",
+        "sourceUrl": "https://www.newbraunfels.gov/facilities/facility/details/Landa-Park-Aquatic-Complex-99"
+      }
+    ]
+  },
+  {
+    "slug": "henderson-harbor-bryan",
+    "name": "Henderson Harbor",
+    "city": "Bryan",
+    "county": "Brazos",
+    "region": "Central Texas",
+    "setting": "Outdoor",
+    "kind": "Municipal water park",
+    "authorityReady": false,
+    "admission": "Seasonal public swimming with separate admission; closed for the season.",
+    "summary": "A smaller municipal aquatic park in Bryan's Henderson Park features a flume slide, splash elements and shallow recreation for families.",
+    "distinctiveNote": "This is the smaller family-oriented pool on Mockingbird Road, separate from the city's Olympic-size Bryan Aquatic Center.",
+    "officialUrl": "https://www.bryantx.gov/parks-and-recreation/pools-aquatic-programs/",
+    "reviewedAt": "2026-12-28",
+    "visitorAddress": "1629 Mockingbird Road, Bryan, TX",
+    "visitorHighlights": [
+      "The facility's shallow entry allows a gradual walk into the pool.",
+      "The city lists one flume slide and splash features in the recreation pool, which reaches four feet at its deepest point.",
+      "The larger park includes trails, ballfields, picnic areas, restrooms and playgrounds separate from the pool.",
+      "The aquatics department says the pool is currently closed for the season."
+    ],
+    "visitorFaqs": [
+      {
+        "question": "Is the pool suitable for small children?",
+        "answer": "The city designed this shallow pool around family play, but children still need to meet the operator's age, supervision and swim-testing rules.",
+        "sourceUrl": "https://www.bryantx.gov/parks-facilities/details/?facilityId=TNT-COB-00000266-7CDC2CA5-BB3C-4118-A130-CA18ACCFB1FD"
+      },
+      {
+        "question": "What are the requirements for using the slide?",
+        "answer": "City pool rules specify a minimum height of four feet and may require a swimming test. Follow lifeguard directions even if a child meets the height limit.",
+        "sourceUrl": "https://www.bryantx.gov/parks-and-recreation/pools-aquatic-programs/"
+      },
+      {
+        "question": "Is Henderson Harbor open in winter?",
+        "answer": "The municipal aquatics listing marks Henderson Harbor closed for the season; call the facility or consult the next seasonal calendar before planning a swim.",
+        "sourceUrl": "https://www.bryantx.gov/parks-and-recreation/pools-aquatic-programs/"
+      },
+      {
+        "question": "What is nearby if the pool is closed?",
+        "answer": "Henderson Park has separate park activities including playgrounds, ballfields, basketball and walking trails. Park access is not an indication that the pool is open.",
+        "sourceUrl": "https://www.bryantx.gov/parks-facilities/details/?facilityId=TNT-COB-00000266-C3560387-D0BC-497E-828E-1BC6303D5482"
+      }
+    ]
+  },
+  {
+    "slug": "montopolis-pool-austin",
+    "name": "Montopolis Pool",
+    "city": "Austin",
+    "county": "Travis",
+    "region": "Central Texas",
+    "setting": "Outdoor",
+    "kind": "Municipal water park",
+    "authorityReady": false,
+    "admission": "Free municipal neighborhood pool when open; citywide winter status currently closed.",
+    "summary": "Austin's renovated Montopolis neighborhood pool now includes a waterslide, accessible shallow entrance and updated poolside facilities.",
+    "distinctiveNote": "The city reopened the renovated pool in 2026 and subsequently repaired lightning damage; the December citywide status lists it closed notwithstanding the dated individual summer timetable.",
+    "officialUrl": "https://www.austintexas.gov/parks/locations/montopolis-pool",
+    "reviewedAt": "2026-12-28",
+    "visitorAddress": "1200 Montopolis Drive, Austin, TX 78741",
+    "visitorHighlights": [
+      "The 2026 renovation introduced a new waterslide and gradual entry.",
+      "New shade and family changing areas are among the municipal improvements.",
+      "The city lists summer swimming schedules separately from recreation-center building hours.",
+      "The citywide current status lists Montopolis closed; consult it before visiting."
+    ],
+    "visitorFaqs": [
+      {
+        "question": "Is the renovated water slide real or just proposed?",
+        "answer": "The summer 2026 municipal ribbon-cutting and August update both describe the completed slide, and the city announced its reopening following later electrical repairs.",
+        "sourceUrl": "https://www.austintexas.gov/parks/news/montopolis-pool-and-playscape-ribbon-cutting-ceremony"
+      },
+      {
+        "question": "Does the individual page mean it is open today?",
+        "answer": "Its individual timetable ends in August 2026, while the citywide current status marks the facility closed. Use the citywide schedule and verify any conflicting information with staff.",
+        "sourceUrl": "https://www.austintexas.gov/parks/locations/pools-and-splash-pads"
+      },
+      {
+        "question": "Is there a charge for swimming?",
+        "answer": "The citywide pool list identifies this neighborhood facility as having no entry fee. Check the next operating schedule and any rules for group visits.",
+        "sourceUrl": "https://www.austintexas.gov/parks/locations/pools-and-splash-pads"
+      },
+      {
+        "question": "Are the changing and seating facilities newer?",
+        "answer": "The City describes the 2026 updates as including family changing and shower facilities, more shaded seating, and a gradual pool entrance.",
+        "sourceUrl": "https://www.austintexas.gov/parks/parks/montopolis-recreation-and-community-center"
+      }
+    ]
+  },
+  {
+    "slug": "das-rec-aquatics-new-braunfels",
+    "name": "Das Rec Aquatics",
+    "city": "New Braunfels",
+    "county": "Comal",
+    "region": "Hill Country",
+    "setting": "Indoor",
+    "kind": "Indoor public park",
+    "authorityReady": false,
+    "admission": "Day passes and memberships available; confirm recreational hours and ride staffing.",
+    "summary": "New Braunfels' Das Rec indoor recreation complex pairs a family leisure pool and waterslide with a separate competitive swimming pool.",
+    "distinctiveNote": "This indoor city facility is a separate venue from the seasonal outdoor Landa Park complex. Exercise, recreation and competition have different access windows.",
+    "officialUrl": "https://www.newbraunfels.gov/3762/Pools",
+    "reviewedAt": "2026-12-28",
+    "visitorAddress": "345 Landa Street, New Braunfels, TX 78130",
+    "visitorHighlights": [
+      "The leisure pool has a waterslide and spray-play structure for younger visitors.",
+      "A resistance channel is used in designated exercise swimming sessions; it is not advertised as a recreational lazy river.",
+      "The second pool has eight competition lanes, with priority periods for swim teams.",
+      "The facility directory confirms parking, lockers and restrooms; the city also offers separate day passes."
+    ],
+    "visitorFaqs": [
+      {
+        "question": "Is there a waterslide inside the facility?",
+        "answer": "Yes. The city's leisure-pool description confirms the slide, but the operator's party rules state that slide operation depends on staffing.",
+        "sourceUrl": "https://www.newbraunfels.gov/3761/Das-Rec-Birthday-Parties"
+      },
+      {
+        "question": "Can I call the exercise channel a lazy river?",
+        "answer": "The official pool page identifies it as a resistance channel during scheduled exercise swims; do not assume recreational floating is permitted or available.",
+        "sourceUrl": "https://www.newbraunfels.gov/3762/Pools"
+      },
+      {
+        "question": "Can someone from outside New Braunfels buy a pass?",
+        "answer": "The city offers day passes and also distinguishes resident and nonresident membership rates. Day visitors should check the account setup and minor-registration requirements.",
+        "sourceUrl": "https://newbraunfels.gov/3831/Membership-Information"
+      },
+      {
+        "question": "Are building hours the same as pool hours?",
+        "answer": "No. The aquatics site separates leisure and competition schedules, including team priority periods. Confirm open swim and any swim-meet closures before visiting.",
+        "sourceUrl": "https://www.newbraunfels.gov/3762/Pools"
+      },
+      {
+        "question": "Does the facility provide parking and changing support?",
+        "answer": "The municipal facility directory specifically lists parking, locker rooms, restrooms and accessibility features; ask staff for individual accommodation details before visiting.",
+        "sourceUrl": "https://newbraunfels.gov/Facilities/Facility/Details/Das-Rec-96"
+      }
+    ]
   }
 ];
 export const texasWaterParksBySlug = new Map(texasWaterParks.map((park) => [park.slug, park]));

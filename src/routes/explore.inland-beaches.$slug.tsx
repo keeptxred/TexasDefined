@@ -21,7 +21,7 @@ export const Route = createFileRoute("/explore/inland-beaches/$slug")({
     const title = `${beach.name}: Visitor Guide`;
     const description = `${beach.name} on ${beach.lake}: verified swim-beach access, ${beach.county} County trip planning, managing-agency source and lake safety.`;
     return {
-      meta: buildMeta(texasDefinedBrand, { canonicalPath, title, description }),
+      meta: buildMeta(texasDefinedBrand, { canonicalPath, title, description, ...(beach.publicationStatus === "held" ? { robots: "noindex, follow" } : {}) }),
       links: [canonicalLink(texasDefinedBrand, canonicalPath)],
       scripts: [jsonLd({
 "@context":"https://schema.org",
@@ -73,6 +73,7 @@ function InlandBeachAuthorityPage() {
           <Link to="/explore/inland-beaches" className="underline decoration-primary/40 underline-offset-4 hover:text-primary">Compare other lake beaches →</Link>
         </div>
       </header>
+      {beach.publicationStatus === "held" && <p className="mt-6 text-sm text-muted-foreground">New location-specific research; independent authority and image review are still pending. No location photograph has been approved for this guide.</p>}
       {beach.statusNotice && <section className="mt-7 border-l-2 border-foreground bg-surface px-5 py-5" aria-label="Important current beach access warning">
         <h2 className="font-semibold">Swimming access alert — verify before traveling</h2>
         <p className="mt-2 text-sm leading-7">{beach.statusNotice}</p>
@@ -95,7 +96,11 @@ function InlandBeachAuthorityPage() {
             <p className="eyebrow text-primary">Access, parking &amp; admission</p>
             <h2 id="beach-getting-there" className="mt-2 font-display text-3xl">How to reach {beach.name}</h2>
             <p className="mt-4 text-base leading-8">{beach.arrival}</p>
-            <p className="mt-4 text-sm leading-7 text-muted-foreground">Do not assume day-use fees, campsite reservations or seasonal operating dates remain unchanged. Use the linked managing agency immediately before departure for current parking, hours, accessibility and any closure instructions.</p>
+            {beach.mapReference && <div className="mt-4 border-l border-border pl-4 text-sm leading-7">
+              <p>Map reference: {beach.mapReference.lat.toFixed(6)}, {beach.mapReference.lng.toFixed(6)}. {beach.mapReference.kind}. The source is a dated orientation document; follow the current on-site directions.</p>
+              <div className="mt-3 flex flex-wrap gap-4 font-semibold"><a href={beach.mapReference.sourceUrl} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">Official coordinate source →</a>{beach.mapReference.parkMapUrl && <a href={beach.mapReference.parkMapUrl} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">Operator map and directions →</a>}</div>
+            </div>}
+          <p className="mt-4 text-sm leading-7 text-muted-foreground">Do not assume day-use fees, campsite reservations or seasonal operating dates remain unchanged. Use the linked managing agency immediately before departure for current parking, hours, accessibility and any closure instructions.</p>
           </section>
           <section aria-labelledby="beach-water-safety" className="mt-10 border-t border-border pt-8">
             <p className="eyebrow text-primary">Swimming conditions</p>

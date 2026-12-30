@@ -14,10 +14,15 @@ export type PartnerSearch = {
 
 const canonicalPath = '/partner-with-us';
 
+/** Strict source-path contract shared by the route and server intake. */
+export function isPartnerSourcePath(value: unknown): value is string {
+  return typeof value === 'string' && value.length <= 500 &&
+    /^\/(?:partner-with-us|horse-racing|sports-venues|things-unique-to-texas\/texas-brands|events\/christmas-events|sports-venue\/[a-z0-9-]+|texas-high-school-football-(?:teams|districts)\/[a-z0-9-]+|explore\/near\/[a-z0-9-]+\/day-trips)$/.test(value) &&
+    !/[\r\n]/.test(value);
+}
+
 function sanitizePartnerSource(value: unknown): string {
-  return typeof value === 'string' &&
-    /^\/(?:horse-racing|sports-venues|things-unique-to-texas\/texas-brands|events\/christmas-events|sports-venue\/[a-z0-9-]+|texas-high-school-football-(?:teams|districts)\/[a-z0-9-]+|explore\/near\/[a-z0-9-]+\/day-trips)$/.test(value)
-    ? value : canonicalPath;
+  return isPartnerSourcePath(value) ? value : canonicalPath;
 }
 
 export function parsePartnerSearch(search: Record<string, unknown>): PartnerSearch {

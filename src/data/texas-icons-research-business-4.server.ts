@@ -50,7 +50,7 @@ export const TEXAS_ICON_RESEARCH_BUSINESS_BATCH_4: readonly TexasIconResearchPro
       { year: "1950s", event: "Builds his career in automobile sales and dealerships." },
       { year: "1970s", event: "Expands into professional sports and media ventures." },
       { year: "2000", event: "Makes the $50 million gift that leads UT's business school to carry the McCombs name." },
-      { year: "2023", event: "Dies in San Antonio at age 95." }
+      { year: "2023", event: "Dies in San Antonio on February 19 at age 95." }
     ],
     legacy: [
       "McCombs linked several industries that became central to modern Texas business: autos, sports ownership, broadcasting, real estate and energy.",
@@ -108,14 +108,14 @@ export const TEXAS_ICON_RESEARCH_BUSINESS_BATCH_4: readonly TexasIconResearchPro
     publicationNote: "The first-pass profile includes the role of slavery and the antebellum plantation economy in Rice's wealth rather than presenting the university bequest as context-free philanthropy; it remains noindex pending image-rights and internal-link certification.",
     dek: "Massachusetts-born merchant William Marsh Rice built a large fortune in nineteenth-century Houston and left the estate that founded Rice University, a legacy now studied alongside his participation in slavery and the antebellum cotton economy.",
     overview: [
-      "William Marsh Rice was born in Springfield, Massachusetts, in 1816 and moved to the Republic of Texas in 1838. He became a Houston merchant, investor, landowner and financier whose businesses grew alongside the cotton and sugar economy. Rice University archival research documents that Rice owned enslaved people and benefited from a regional economy dependent on enslaved labor.",
-      "Rice chartered the William M. Rice Institute for the Advancement of Literature, Science and Art in 1891 and ultimately left most of his estate to the institution. His 1900 murder during a forged-will scheme delayed but did not derail the bequest; the institute opened in Houston in 1912 and later became Rice University."
+      "William Marsh Rice was born in Springfield, Massachusetts, in 1816 and moved to the Republic of Texas in 1838. He became a Houston merchant, investor, landowner and financier whose businesses grew alongside the cotton and sugar economy. Rice University archival research documents that Rice owned enslaved people both personally and through his partnership with Ebenezer Nichols, and benefited from a regional economy dependent on enslaved labor.",
+      "Rice chartered the William M. Rice Institute for the Advancement of Literature, Science and Art in 1891 and ultimately left most of his estate to the institution. His 1900 murder during a forged-will scheme delayed but did not derail the bequest; the institute opened in Houston in 1912 and later became Rice University. In 2024 the university moved his founder's statue during its Academic Quad redesign and reinterred his ashes at Glenwood Cemetery."
     ],
     definingWorks: ["William M. Rice Institute charter", "Rice University endowment", "Houston mercantile fortune", "railroad and land investments", "founder legacy reassessment"],
     timeline: [
       { year: "1816", event: "Born in Springfield, Massachusetts." },
       { year: "1838", event: "Moves to Texas and begins building a Houston business career." },
-      { year: "1891", event: "Charters the William M. Rice Institute in Houston." },
+      { year: "1891", event: "The Rice Institute charter is incorporated in Austin for the institution to be established in Houston." },
       { year: "1900", event: "Is murdered in New York during a scheme to seize his estate." },
       { year: "1912", event: "The Rice Institute opens in Houston using his estate." }
     ],
@@ -141,7 +141,7 @@ export const TEXAS_ICON_RESEARCH_BUSINESS_BATCH_4: readonly TexasIconResearchPro
     dek: "Indiana-born George W. Brackenridge became a San Antonio banker, utility investor, park donor and extraordinarily long-serving University of Texas regent whose Union politics made him unusual in post-Civil-War Texas.",
     overview: [
       "George Washington Brackenridge was born in Indiana in 1832 and came to Texas with his family in 1853. During the Civil War he identified with the Union, participated in the wartime cotton trade and served as a U.S. Treasury agent. After the war he settled into a major San Antonio business career that included banking, railroads and the city's water system.",
-      "Brackenridge donated land that became the core of Brackenridge Park and invested heavily in education. He served more than twenty-five years as a University of Texas regent, supported women's education and offered to cover university expenses when Governor James Ferguson vetoed appropriations. His philanthropy ultimately continued through the Brackenridge Foundation."
+      "As president of the San Antonio Water Works Company, Brackenridge oversaw the company's 1899 donation of 199 acres that became the largest portion of Brackenridge Park, which opened in 1901. He also invested heavily in education. He served more than twenty-five years as a University of Texas regent, supported women's education and offered to cover university expenses when Governor James Ferguson vetoed appropriations. His philanthropy ultimately continued through the Brackenridge Foundation."
     ],
     definingWorks: ["San Antonio National Bank", "Brackenridge Park land gift", "University of Texas regent service", "education philanthropy", "San Antonio Water Works"],
     timeline: [
@@ -174,7 +174,7 @@ export const TEXAS_ICON_RESEARCH_BUSINESS_BATCH_4: readonly TexasIconResearchPro
     dek: "Arlington-born economist Walter Splawn led the University of Texas in the 1920s, served on the Texas Railroad Commission and later shaped federal regulation of railroads and communications during a long public-service career.",
     overview: [
       "Walter Marshall William Splawn was born in Arlington, Texas, in 1883 and studied at Baylor, Yale and the University of Chicago. After law practice and teaching, he joined the University of Texas economics faculty in 1919 and briefly served on the Texas Railroad Commission before becoming UT president in 1924.",
-      "Splawn strengthened graduate education during his university presidency, then moved into national arbitration and regulatory work. His studies of railroads, securities and communications contributed to federal regulatory policy and the Communications Act of 1934; he later served nearly two decades on the Interstate Commerce Commission."
+      "During his three-year UT presidency, Splawn obtained a $50,000 legislative allocation for graduate professorships and reorganized the graduate faculty. He then moved into national arbitration and regulatory work, including the American University graduate deanship from 1929 to 1934. His studies of railroads, securities and communications contributed to federal regulatory policy and the Communications Act of 1934; he later served nearly two decades on the Interstate Commerce Commission."
     ],
     definingWorks: ["9th president of the University of Texas", "Texas Railroad Commission", "Interstate Commerce Commission", "Federal Communications Act policy work", "railroad regulation scholarship"],
     timeline: [
@@ -213,9 +213,11 @@ export const TEXAS_ICON_RESEARCH_BUSINESS_BATCH_4: readonly TexasIconResearchPro
     timeline: [
       { year: "1908", event: "Born in Galveston, Texas." },
       { year: "1935", event: "Joins the University of Texas English faculty." },
+      { year: "1954", event: "Becomes dean of the College of Arts and Sciences." },
       { year: "1957", event: "Founds the Humanities Research Center." },
       { year: "1960", event: "Becomes president of the University of Texas." },
-      { year: "1961", event: "Becomes chancellor of the University of Texas System." }
+      { year: "1961", event: "Becomes chancellor of the University of Texas System." },
+      { year: "1971", event: "Retires as chancellor and becomes director of special collections." }
     ],
     legacy: [
       "Ransom's collecting strategy made Austin an internationally significant center for humanities archives and rare materials.",

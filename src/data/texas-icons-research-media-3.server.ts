@@ -15,7 +15,7 @@ export const TEXAS_ICON_RESEARCH_MEDIA_BATCH_3: readonly TexasIconResearchProfil
     ],
     definingWorks: ["Sicario", "Hell or High Water", "Wind River", "Yellowstone", "1883"],
     timeline: [
-      { year: "1970", event: "Born in Chapel Hill, North Carolina; later raised in Fort Worth, Texas." },
+      { year: "1969", event: "Texas Cowboy Hall of Fame records his birth in Chapel Hill, North Carolina; he was later raised in Fort Worth, Texas." },
       { year: "1978", event: "Family acquires a ranch near Cranfills Gap, where Sheridan learns cowboy skills." },
       { year: "2015", event: "Sicario establishes him as a major screenwriter." },
       { year: "2017", event: "Receives an Academy Award nomination for Hell or High Water." },
@@ -32,6 +32,7 @@ export const TEXAS_ICON_RESEARCH_MEDIA_BATCH_3: readonly TexasIconResearchProfil
     ],
     sources: [
       { label: "Texas Business Hall of Fame — Taylor Sheridan", url: "https://texasbusiness.org/2024-inductees/taylor-sheridan/" },
+      { label: "Texas Cowboy Hall of Fame — Taylor Sheridan (2021)", url: "https://www.tchof.com/post/taylor-sheridan-2021" },
       { label: "Academy Awards — 2017 original screenplay nominees", url: "https://www.oscars.org/oscars/ceremonies/2017/p" },
       { label: "Texas Highways — Sheridan learned to cowboy in Cranfills Gap", url: "https://texashighways.com/culture/people/yellowstone-creator-taylor-sheridan-learned-to-cowboy-small-town-cranfills-gap/" },
     ],
@@ -44,7 +45,7 @@ export const TEXAS_ICON_RESEARCH_MEDIA_BATCH_3: readonly TexasIconResearchProfil
     dek: "Houston-born Jim Parsons carried a University of Houston theater education into a four-Emmy performance as Sheldon Cooper and a career spanning television, Broadway, film and producing.",
     overview: [
       "Jim Parsons was born in Houston and studied theater at the University of Houston, graduating in 1996 before earning an MFA in San Diego. His Texas training preceded years of stage and commercial work before The Big Bang Theory made him internationally recognizable.",
-      "Parsons won four Primetime Emmy Awards for playing Sheldon Cooper and later worked across Broadway, film and producing, including The Normal Heart and projects through That's Wonderful Productions. His Houston connection is both birthplace and formal artistic training.",
+      "Parsons won four Primetime Emmy Awards for playing Sheldon Cooper and later worked across Broadway, film and producing. He played Tommy Boatwright in the 2011 Broadway production of The Normal Heart, reprising the role in HBO's adaptation, and also developed projects through That's Wonderful Productions. His Houston connection is both birthplace and formal artistic training.",
     ],
     definingWorks: ["The Big Bang Theory", "The Normal Heart", "Harvey", "Young Sheldon producing", "four Primetime Emmys"],
     timeline: [
@@ -64,7 +65,7 @@ export const TEXAS_ICON_RESEARCH_MEDIA_BATCH_3: readonly TexasIconResearchProfil
     ],
     sources: [
       { label: "Television Academy — Jim Parsons", url: "https://www.televisionacademy.com/bios/jim-parsons" },
-      { label: "University of Houston — Alumni 1990s", url: "https://uh.edu/class/alumni/1990s/index.php" },
+      { label: "University of Houston — 2014 School of Theatre & Dance alumni context", url: "https://www.uh.edu/news-events/stories/2014/september/0911theatre.php" },
       { label: "Hollywood Walk of Fame — Jim Parsons", url: "https://walkoffame.com/jim-parsons/" },
     ],
     lastReviewedAt: reviewed,
@@ -85,6 +86,7 @@ export const TEXAS_ICON_RESEARCH_MEDIA_BATCH_3: readonly TexasIconResearchProfil
       { year: "2009", event: "Becomes a UNICEF ambassador." },
       { year: "2013", event: "Releases debut solo album Stars Dance." },
       { year: "2021", event: "Only Murders in the Building premieres." },
+      { year: "2022", event: "Revelación is nominated for Best Latin Pop Album at the Grammys." },
     ],
     legacy: [
       "Gomez successfully crossed from child television into sustained adult careers in music, acting, producing and consumer business.",
@@ -172,7 +174,7 @@ export const TEXAS_ICON_RESEARCH_MEDIA_BATCH_3: readonly TexasIconResearchProfil
     dek: "Houston-born Hilary Duff began performing in Texas childhood productions before Lizzie McGuire turned her into a teen star and opened parallel careers in music, film, television and publishing.",
     overview: [
       "Hilary Erhard Duff was born in Houston in 1987 and spent early childhood between Houston and San Antonio. She and her sister Haylie took dance and acting classes, and Hilary performed in a touring Nutcracker production in San Antonio before moving to California with their mother to pursue entertainment work.",
-      "Lizzie McGuire made Duff one of the defining Disney stars of the early 2000s. She followed with films, several commercially successful albums and later adult television roles in Younger and How I Met Your Father. Her Texas connection is concentrated in birth, family business ties and the earliest performing years.",
+      "Lizzie McGuire made Duff one of the defining Disney stars of the early 2000s. She followed with films, several commercially successful albums and later adult television roles in Younger and How I Met Your Father. Atlantic Records released her sixth studio album, luck… or something, on February 20, 2026, marking her return to recorded pop albums after more than a decade. Her Texas connection is concentrated in birth, family business ties and the earliest performing years.",
     ],
     definingWorks: ["Lizzie McGuire", "Metamorphosis", "A Cinderella Story", "Younger", "How I Met Your Father"],
     timeline: [
@@ -181,6 +183,7 @@ export const TEXAS_ICON_RESEARCH_MEDIA_BATCH_3: readonly TexasIconResearchProfil
       { year: "2001", event: "Lizzie McGuire premieres." },
       { year: "2003", event: "Releases the album Metamorphosis." },
       { year: "2015", event: "Begins starring in Younger." },
+      { year: "2026", event: "Releases her sixth studio album, luck… or something, through Atlantic Records on February 20." },
     ],
     legacy: [
       "Duff became an early model for the Disney television-to-pop crossover and later transitioned into adult comedy-drama television.",
@@ -192,6 +195,7 @@ export const TEXAS_ICON_RESEARCH_MEDIA_BATCH_3: readonly TexasIconResearchProfil
     ],
     sources: [
       { label: "Biography — Hilary Duff", url: "https://www.biography.com/actor/hilary-duff" },
+      { label: "Atlantic Records — February 20, 2026 album release", url: "https://press.atlanticrecords.com/sites/g/files/g2000014001/files/2026-02/PR%20-%20HILARY%20DUFF%20LUCK%20OR%20SOMETHING%20RELEASE%20-%202-20-26.docx%20(2).pdf" },
       { label: "Recording Academy — Disney's golden age of pop", url: "https://www.grammy.com/news/disney-pop-songs-playlist-listen-d23-2024-hollywood-records" },
       { label: "TV Guide — Hilary Duff biography", url: "https://www.tvguide.com/celebrities/hilary-duff/bio/3030400699/" },
     ],
@@ -204,7 +208,7 @@ export const TEXAS_ICON_RESEARCH_MEDIA_BATCH_3: readonly TexasIconResearchProfil
     dek: "Dallas-born and Richardson-raised Jensen Ackles built a long television career from soap opera to Supernatural, later expanding into directing, producing, music and Texas-based brewing.",
     overview: [
       "Jensen Ross Ackles was born in Dallas in 1978 and grew up in Richardson. He began modeling and acting while young, then moved into television with roles including Days of Our Lives, Dark Angel and Smallville before Supernatural became the defining long-form role of his career.",
-      "Ackles played Dean Winchester across fifteen seasons of Supernatural and also directed episodes. Later work includes The Boys and producing, while he maintained Texas ties that include family and the Family Business Beer Company venture in Central Texas.",
+      "Ackles played Dean Winchester across fifteen seasons of Supernatural and also directed episodes. Later work includes The Boys and producing, while his Texas ties include the Family Business Beer Company venture near Dripping Springs, opened in 2018. The brewery's current official site states its public taproom is closed and distribution continues; the original site should not be treated as an open visitor attraction.",
     ],
     definingWorks: ["Supernatural", "Days of Our Lives", "The Boys", "Smallville", "Radio Company"],
     timeline: [
@@ -221,11 +225,12 @@ export const TEXAS_ICON_RESEARCH_MEDIA_BATCH_3: readonly TexasIconResearchProfil
     texasPlaces: [
       { name: "Dallas", context: "Birthplace." },
       { name: "Richardson", context: "Childhood and school years." },
-      { name: "Dripping Springs area", context: "Central Texas business connection through Family Business Beer Company." },
+      { name: "Dripping Springs area", context: "Central Texas business connection through Family Business Beer Company; the public taproom is closed." },
     ],
     sources: [
       { label: "TV Guide — Jensen Ackles biography", url: "https://www.tvguide.com/celebrities/jensen-ackles/bio/3030400587/" },
       { label: "Forbes — Jensen Ackles opens Texas brewery", url: "https://www.forbes.com/sites/jimdobson/2018/05/03/supernatural-star-jensen-ackles-opens-a-new-texas-brewery-and-keeps-it-all-in-the-family/" },
+      { label: "Family Business Beer Company — current public taproom status", url: "https://familybusinessbeerco.com/" },
       { label: "Encyclopedia.com — Jensen Ackles", url: "https://www.encyclopedia.com/education/news-wires-white-papers-and-books/ackles-jensen-1978" },
     ],
     lastReviewedAt: reviewed,

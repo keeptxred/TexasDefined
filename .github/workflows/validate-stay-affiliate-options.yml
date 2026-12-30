@@ -5,6 +5,7 @@ on:
     paths:
       - 'public/stay-affiliate-options.js'
       - 'scripts/data/validate-stay-affiliate-options.mjs'
+      - 'scripts/data/stay-affiliate-route-ownership-contract.mjs'
       - 'scripts/data/validate-motel6-affiliate.mjs'
       - 'scripts/ci/expire-motel6-special.mjs'
       - 'scripts/ci/expire-motel6-special.test.mjs'
@@ -17,6 +18,8 @@ on:
       - 'scripts/data/validate-outcome-analytics.mjs'
       - 'scripts/ci/verify-stay-affiliate-production.mjs'
       - 'src/platform/analytics.ts'
+      - 'src/platform/acquisition-source.ts'
+      - 'src/platform/ai-referral.ts'
       - 'src/lib/affiliate-click.ts'
       - 'src/lib/texas-defined-outcome-analytics.server.ts'
       - 'src/lib/texas-defined-outcome-analytics.contract.test.ts'
@@ -39,6 +42,7 @@ on:
     paths:
       - 'public/stay-affiliate-options.js'
       - 'scripts/data/validate-stay-affiliate-options.mjs'
+      - 'scripts/data/stay-affiliate-route-ownership-contract.mjs'
       - 'scripts/data/validate-motel6-affiliate.mjs'
       - 'scripts/ci/expire-motel6-special.mjs'
       - 'scripts/ci/expire-motel6-special.test.mjs'
@@ -51,6 +55,8 @@ on:
       - 'scripts/data/validate-outcome-analytics.mjs'
       - 'scripts/ci/verify-stay-affiliate-production.mjs'
       - 'src/platform/analytics.ts'
+      - 'src/platform/acquisition-source.ts'
+      - 'src/platform/ai-referral.ts'
       - 'src/lib/affiliate-click.ts'
       - 'src/lib/texas-defined-outcome-analytics.server.ts'
       - 'src/lib/texas-defined-outcome-analytics.contract.test.ts'

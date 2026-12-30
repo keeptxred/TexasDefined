@@ -20,7 +20,7 @@ export const TEXAS_ICON_RESEARCH_BUSINESS_BATCH_1: readonly TexasIconResearchPro
       { label: "University of Texas at Austin — Michael Dell commencement biography", url: "https://news.utexas.edu/2019/03/26/dell-technologies-ceo-michael-dell-to-deliver-keynote-address-at-ut-austin-commencement/" },
       { label: "Dell Technologies — company timeline", url: "https://www.dell.com/en-us/lp/dt/timeline" },
       { label: "Dell Medical School — Michael Dell 2024 keynote", url: "https://dellmed.utexas.edu/news/michael-dell-class-of-2024-keynote-address" },
-      { label: "Dell Medical School — foundation investment", url: "https://dellmed.utexas.edu/news/dells-foundation-invests-50-million-in-ut-med-school" }
+      { label: "UT News — January 2013 foundation investment", url: "https://news.utexas.edu/2013/01/30/dells-foundation-invests-50-million-in-ut-med-school/" }
     ],
     lastReviewedAt: reviewed,
   },
@@ -30,16 +30,17 @@ export const TEXAS_ICON_RESEARCH_BUSINESS_BATCH_1: readonly TexasIconResearchPro
     publicationNote: "The first-pass profile credits Kilby for his part in the invention of the integrated circuit at Texas Instruments rather than portraying him as its sole inventor; it remains noindex pending image-rights and internal-link certification.",
     dek: "Jack Kilby developed the first working integrated circuit at Texas Instruments in Dallas in 1958 and later received the 2000 Nobel Prize in Physics for his part in the invention that transformed modern electronics.",
     overview: [
-      "Jack St. Clair Kilby was born in Jefferson City, Missouri, and joined Texas Instruments in Dallas in 1958. That September he demonstrated a working integrated circuit built from a single piece of semiconductor material, a breakthrough that helped launch the microelectronics era.",
+      "Jack St. Clair Kilby was born in 1923 and grew up in Great Bend, Kansas. The Nobel Prize facts page and his University of Wisconsin memorial identify Jefferson City, Missouri, as his birthplace on November 8, 1923; his Nobel autobiographical account says Great Bend. That discrepancy is preserved rather than silently resolved. He joined Texas Instruments in Dallas in 1958. On September 12, 1958 he demonstrated a working integrated circuit built from a single piece of semiconductor material, a breakthrough that helped launch the microelectronics era. Texas Instruments dates his early interest in amateur radio to a severe Kansas ice storm in 1938.",
       "Kilby's achievement should be described precisely. The Nobel committee honored him in 2000 'for his part in the invention of the integrated circuit'; Robert Noyce independently developed a practical integrated-circuit approach at Fairchild. Kilby also contributed to the handheld calculator and thermal printing and later taught at Texas A&M."
     ],
     definingWorks: ["1958 working integrated circuit", "Texas Instruments", "handheld calculator development", "2000 Nobel Prize in Physics"],
-    timeline: [{ year: "1958", event: "Joins Texas Instruments in Dallas and demonstrates a working integrated circuit." }, { year: "1960s", event: "Contributes to Texas Instruments calculator and printing technologies." }, { year: "1978", event: "Begins service as a Distinguished Professor at Texas A&M." }, { year: "2000", event: "Receives the Nobel Prize in Physics for his part in inventing the integrated circuit." }],
+    timeline: [{ year: "1958", event: "Joins Texas Instruments in Dallas and demonstrates a working integrated circuit." }, { year: "1960s", event: "Contributes to Texas Instruments calculator and printing technologies." }, { year: "1978–1984", event: "Works as a Distinguished Professor of Electrical Engineering at Texas A&M." }, { year: "2000", event: "Receives the Nobel Prize in Physics for his part in inventing the integrated circuit." }, { year: "2005", event: "Dies in Dallas on June 20 at age 81." }],
     legacy: ["Kilby's Dallas laboratory work is one of the foundational achievements of the semiconductor age.", "His Texas story links industrial research at Texas Instruments with later teaching at Texas A&M."],
     texasPlaces: [{ name: "Dallas", context: "Texas Instruments laboratory where Kilby demonstrated the integrated circuit." }, { name: "College Station", context: "Texas A&M teaching appointment." }],
     sources: [
       { label: "Nobel Prize — Jack Kilby facts", url: "https://www.nobelprize.org/prizes/physics/2000/kilby/facts/" },
-      { label: "Nobel Prize — Jack Kilby biography", url: "https://www.nobelprize.org/prizes/physics/2000/kilby/biographical/" },
+      { label: "Nobel Prize — Jack Kilby autobiography", url: "https://www.nobelprize.org/prizes/physics/2000/kilby/biographical/" },
+      { label: "UW–Madison — Jack Kilby memorial", url: "https://news.wisc.edu/microchip-inventor-and-uw-engineering-alumnus-kilby-dies/" },
       { label: "Texas Instruments — origin of the integrated circuit", url: "https://www.ti.com/about-ti/behind-chip/articles/from-idea-to-invention-the-origin-story-of-the-tiny-chip-that-changed-the-world.html" },
       { label: "Texas Instruments — company history", url: "https://www.ti.com/about-ti.html" }
     ],
@@ -72,11 +73,11 @@ export const TEXAS_ICON_RESEARCH_BUSINESS_BATCH_1: readonly TexasIconResearchPro
     dek: "Louisiana-born Michael DeBakey built his defining surgical career in Houston, where decades at Baylor College of Medicine helped turn the Texas Medical Center into a world center for cardiovascular surgery.",
     overview: [
       "Michael Ellis DeBakey was born in Lake Charles, Louisiana, and trained at Tulane. He developed the roller pump while still a medical student, an invention later essential to heart-lung machines. In 1948 he moved to Houston to chair surgery at Baylor College of Medicine.",
-      "Over the following decades DeBakey pioneered vascular and cardiovascular procedures, trained generations of surgeons and helped expand Baylor and the Texas Medical Center's international reputation. His Texas importance is institutional and medical rather than biographical shorthand: Houston was the setting for the defining work, not his birthplace."
+      "DeBakey chaired Baylor's surgery department from 1948 through 1993. His work included the successful 1953 carotid endarterectomy and early development of mechanical assistance for failing hearts. Baylor records his 1969 appointment as college president, a 1978 move to the chancellorship and eventual emeritus status in 1996. These institutional roles complemented the surgery training programs that helped establish Houston as a cardiovascular center. His Texas importance is institutional and medical rather than biographical shorthand: Houston was the setting for the defining work, not his birthplace."
     ],
     definingWorks: ["roller pump", "vascular surgery innovations", "Baylor College of Medicine leadership", "Texas Medical Center cardiovascular program"],
-    timeline: [{ year: "1908", event: "Born in Lake Charles, Louisiana." }, { year: "1930s", event: "Develops the roller pump while at Tulane." }, { year: "1948", event: "Becomes chair of surgery at Baylor College of Medicine in Houston." }, { year: "1969", event: "Becomes president of Baylor College of Medicine." }, { year: "2008", event: "Dies in Houston at age 99." }],
-    legacy: ["DeBakey's surgical innovations and training programs helped establish Houston as a global cardiovascular center.", "His work linked engineering, clinical surgery and institution-building across more than half a century in Texas."],
+    timeline: [{ year: "1908", event: "Born in Lake Charles, Louisiana." }, { year: "1930s", event: "Develops the roller pump while at Tulane." }, { year: "1948", event: "Becomes chair of surgery at Baylor College of Medicine in Houston." }, { year: "1969", event: "Becomes president of Baylor College of Medicine." }, { year: "1978", event: "Becomes Baylor chancellor." }, { year: "1993", event: "Concludes his chairship of Baylor surgery." }, { year: "1996", event: "Becomes chancellor emeritus." }, { year: "2008", event: "Dies in Houston at age 99." }],
+    legacy: ["DeBakey's surgical innovations and training programs helped establish Houston as a global cardiovascular center.", "His work linked engineering, clinical surgery and institution-building across more than half a century in Texas. The National Library of Medicine reported holding its inaugural annual Michael E. DeBakey history-of-medicine lecture in 2017."],
     texasPlaces: [{ name: "Houston", context: "Home of DeBakey's Baylor and Texas Medical Center career beginning in 1948." }],
     sources: [
       { label: "Baylor College of Medicine — DeBakey legacy", url: "https://www.bcm.edu/about-us/our-campus/debakey-museum/legacy-of-excellence" },
@@ -91,8 +92,8 @@ export const TEXAS_ICON_RESEARCH_BUSINESS_BATCH_1: readonly TexasIconResearchPro
     publicationNote: "The first-pass profile treats Jones as a Texas sports-business figure through Dallas Cowboys ownership rather than implying Texas birth; it remains noindex pending image-rights and internal-link certification.",
     dek: "Jerry Jones transformed the Dallas Cowboys after buying the franchise in 1989, combining three Super Bowl championships with an aggressive stadium, media, sponsorship and league-business strategy.",
     overview: [
-      "Jerry Jones was born in Los Angeles and raised primarily in Arkansas, where he played football at the University of Arkansas. His Texas identity begins with the Dallas Cowboys: in February 1989 he purchased the team and Texas Stadium interests for roughly $140 million.",
-      "Jones serves as owner, president and general manager. The Cowboys won three Super Bowls in the 1990s, while Jones also became influential in sponsorship, broadcasting and stadium economics. His Hall of Fame case rests as much on changing the business of an NFL franchise as on the championship years."
+      "Jerry Jones was born in Los Angeles and raised primarily in Arkansas, where he played football at the University of Arkansas. His Texas identity begins with the Dallas Cowboys: on February 25, 1989 he purchased the team and Texas Stadium interests for roughly $140 million; NFL owners approved the deal the following week.",
+      "Jones serves as owner, president and general manager. The Cowboys won three Super Bowls in the 1990s, all within his first seven years as owner, while Jones also became influential in sponsorship, broadcasting and stadium economics. His Hall of Fame case rests as much on changing the business of an NFL franchise as on the championship years."
     ],
     definingWorks: ["1989 Dallas Cowboys purchase", "three Super Bowl championships", "AT&T Stadium era", "2017 Pro Football Hall of Fame"],
     timeline: [{ year: "1989", event: "Purchases the Dallas Cowboys and Texas Stadium interests." }, { year: "1993", event: "Cowboys win the first of three Super Bowls under Jones ownership." }, { year: "2009", event: "Cowboys open their new Arlington stadium." }, { year: "2017", event: "Jones is inducted into the Pro Football Hall of Fame." }],
@@ -111,7 +112,7 @@ export const TEXAS_ICON_RESEARCH_BUSINESS_BATCH_1: readonly TexasIconResearchPro
     publicationNote: "The first-pass profile connects Perot's Texarkana upbringing and Dallas technology companies to education reform, philanthropy and national political campaigns; it remains noindex pending image-rights and internal-link certification.",
     dek: "Texarkana-born Ross Perot built Electronic Data Systems into a major Dallas technology company, later founded Perot Systems and became a prominent Texas education reformer, philanthropist and independent presidential candidate.",
     overview: [
-      "Henry Ross Perot was born in Texarkana in 1930, graduated from the U.S. Naval Academy and worked for IBM before founding Electronic Data Systems in Dallas in 1962 with about $1,000. EDS grew into a major data-processing company and was sold to General Motors in 1984.",
+      "Henry Ross Perot was born in Texarkana in 1930, graduated from the U.S. Naval Academy in 1953 and joined IBM as a salesman in 1957 before founding Electronic Data Systems in Dallas in 1962 with about $1,000. EDS grew into a major data-processing company and was sold to General Motors in 1984.",
       "Perot later founded Perot Systems, participated heavily in Texas education-reform debates and ran nationally visible independent presidential campaigns in 1992 and 1996. His profile spans technology, civic activism, philanthropy and politics rather than fitting neatly into a single business label."
     ],
     definingWorks: ["Electronic Data Systems", "Perot Systems", "Texas education reform", "1992 independent presidential campaign"],
@@ -172,16 +173,16 @@ export const TEXAS_ICON_RESEARCH_BUSINESS_BATCH_1: readonly TexasIconResearchPro
     dek: "New Jersey-born Herb Kelleher became a Texas business icon by co-founding Southwest Airlines and building a low-fare, high-frequency carrier around a model first designed for travel among Texas cities.",
     overview: [
       "Herbert David Kelleher was born in New Jersey in 1931, studied law and moved to San Antonio, where his legal practice led to the idea that became Southwest Airlines. He and businessman Rollin King developed a carrier built initially around travel among Dallas, Houston and San Antonio.",
-      "Kelleher served as Southwest's longtime legal strategist, president, CEO and chairman. The company became a major influence on low-cost aviation through simple fleets, fast aircraft turns and a distinctive employee culture. His Texas identity is therefore adopted and institutional rather than natal."
+      "Kelleher served as Southwest's longtime legal strategist, president, CEO and chairman. The company became a major influence on low-cost aviation through simple fleets, fast aircraft turns and a distinctive employee culture. His Texas identity is therefore adopted and institutional rather than natal. Southwest's 2019 One Report records that the company honored his memory through a combined $1 million contribution to an employee-assistance charity and a scholarship fund named for its co-founders."
     ],
     definingWorks: ["Southwest Airlines co-founding", "Texas triangle route model", "low-cost airline strategy", "2008 National Aviation Hall of Fame"],
-    timeline: [{ year: "1931", event: "Born in New Jersey." }, { year: "1960s", event: "Practices law in San Antonio and develops the Southwest Airlines concept with Rollin King." }, { year: "1971", event: "Southwest begins scheduled service within Texas." }, { year: "1981", event: "Kelleher becomes Southwest president and CEO." }, { year: "2008", event: "Inducted into the National Aviation Hall of Fame and steps down as Southwest chairman." }, { year: "2019", event: "Dies at age 87." }],
+    timeline: [{ year: "1931", event: "Born in New Jersey." }, { year: "1960s", event: "Practices law in San Antonio and develops the Southwest Airlines concept with Rollin King." }, { year: "1971", event: "Southwest begins scheduled service within Texas." }, { year: "1982", event: "Begins his long tenure as Southwest president and CEO on February 23, after a brief prior stint in 1978." }, { year: "2008", event: "Inducted into the National Aviation Hall of Fame and steps down as Southwest chairman." }, { year: "2019", event: "Dies at age 87." }],
     legacy: ["Kelleher helped turn a Texas intrastate carrier into a model studied across the global airline industry.", "His management philosophy made employee culture and operational simplicity central pieces of Southwest's brand and economics."],
     texasPlaces: [{ name: "San Antonio", context: "Legal career and origin of the Southwest Airlines concept." }, { name: "Dallas", context: "Southwest headquarters and Love Field operating base." }, { name: "Houston", context: "One of the carrier's original Texas markets." }],
     sources: [
       { label: "National Aviation Hall of Fame — Herb Kelleher", url: "https://nationalaviation.org/enshrinee/herbert-herb-david-kelleher/" },
       { label: "Southwest Airlines — 2019 One Report", url: "https://www.southwest.com/swa-resources/pdfs/communications/one-reports/2019-Southwest-One-Report.pdf" },
-      { label: "American National Business Hall of Fame — Herb Kelleher", url: "https://www.anbhf.org/laureates/herb-kelleher/" }
+      { label: "Southwest Airlines — Herb and Rollin founding history and executive chronology", url: "https://newsroom.southwest.com/news-and-stories/news-release/herb-rollin-the-birth-of-southwest-airlines-MC3ZAGEOPKJ5EA5JKHV4GNRM7UGI" }
     ],
     lastReviewedAt: reviewed,
   },
@@ -192,17 +193,18 @@ export const TEXAS_ICON_RESEARCH_BUSINESS_BATCH_1: readonly TexasIconResearchPro
     dek: "Galveston-born Tilman Fertitta built a Houston-centered hospitality and entertainment empire, bought the Houston Rockets in 2017 and, as of 2026, serves as U.S. ambassador to Italy and San Marino while retaining major Texas business interests.",
     overview: [
       "Tilman Fertitta was born in Galveston and built his career in the Houston region. Through Fertitta Entertainment and Landry's, he assembled restaurant, hospitality, gaming and entertainment holdings, then purchased the Houston Rockets in 2017 for $2.2 billion.",
-      "Fertitta has also been deeply tied to the University of Houston as an alumnus, donor and former board chairman. His current profile must be date-stamped: by 2026 official Houston Rockets and University of Houston materials identify him as U.S. ambassador to Italy and San Marino while he remains the sole owner of Fertitta Entertainment and the Rockets."
+      "Fertitta has also been deeply tied to the University of Houston as an alumnus, donor and former board chairman. His current profile must be date-stamped: by 2026 the official U.S. Embassy biography identifies him as ambassador to Italy and San Marino and confirms his business ownership. He presented his credentials to Italy’s president on May 6, 2025."
     ],
     definingWorks: ["Fertitta Entertainment", "Landry's", "Houston Rockets ownership", "University of Houston philanthropy", "U.S. ambassador to Italy and San Marino"],
-    timeline: [{ year: "1957", event: "Born in Galveston, Texas." }, { year: "1980s-2000s", event: "Builds Landry's into a large hospitality and restaurant business." }, { year: "2017", event: "Purchases the Houston Rockets for $2.2 billion." }, { year: "2025", event: "University of Houston materials identify Fertitta as U.S. ambassador to Italy and San Marino." }, { year: "2026", event: "Continues in that diplomatic role while retaining major Houston business ownership." }],
+    timeline: [{ year: "1957", event: "Born in Galveston, Texas." }, { year: "1980s-2000s", event: "Builds Landry's into a large hospitality and restaurant business." }, { year: "2017", event: "Closes his $2.2 billion purchase of the Houston Rockets on October 6." }, { year: "2025", event: "Presents his credentials to Italy’s president on May 6 as U.S. ambassador to Italy and San Marino." }, { year: "2026", event: "Continues in that diplomatic role while retaining major Houston business ownership." }],
     legacy: ["Fertitta's business footprint spans restaurants, hotels, gaming, entertainment and professional basketball, with Houston as the center of the portfolio.", "His 2026 diplomatic role makes current-status labeling essential; the business and public-service chapters should not be conflated."],
     texasPlaces: [{ name: "Galveston", context: "Birthplace and Gulf Coast roots." }, { name: "Houston", context: "Primary business base and home of the Rockets." }, { name: "University of Houston", context: "Alma mater, philanthropy and former board leadership." }],
     sources: [
       { label: "Houston Rockets — Tilman Fertitta front office biography", url: "https://www.nba.com/rockets/front-office" },
       { label: "University of Houston System — Tilman Fertitta", url: "https://uhsystem.edu/board-of-regents/honorary/chairs/tilman-fertitta/" },
       { label: "Houston Rockets — 2017 ownership announcement", url: "https://www.nba.com/rockets/news/tilman-j-fertitta-new-owner-houston-rockets" },
-      { label: "Texas Business Hall of Fame — Tilman Fertitta", url: "https://texasbusiness.org/about/leadership/tilman-fertitta/" }
+      { label: "Texas Business Hall of Fame — Tilman Fertitta", url: "https://texasbusiness.org/about/leadership/tilman-fertitta/" },
+      { label: "U.S. Embassy in Italy — Ambassador Tilman J. Fertitta", url: "https://it.usembassy.gov/ambassador-tilman-j-fertitta/" }
     ],
     lastReviewedAt: reviewed,
   },

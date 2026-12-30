@@ -40,7 +40,7 @@ export default function CoastalBeachFieldGuide({ destinationSlug }: { destinatio
   if (!place) return null;
   const editorial = COASTAL_BEACH_EDITORIAL[rawSlug] ?? COASTAL_BEACH_EDITORIAL_EXTRA[rawSlug] ?? COASTAL_BEACH_EDITORIAL_SOUTH[rawSlug];
   const neighbors = coastalPlaces
-    .filter((item) => item.slug !== place.slug && item.zone === place.zone)
+    .filter((item) => item.slug !== place.slug && item.zone === place.zone && item.slug !== "north-packery-beach")
     .slice(0, 4);
   return <section className="mt-12 border-t border-border pt-8" aria-labelledby="coastal-field-guide">
     <p className="eyebrow text-primary">Location-specific coastal research</p>
@@ -74,7 +74,7 @@ export default function CoastalBeachFieldGuide({ destinationSlug }: { destinatio
       </div>
       <div className="border-t border-border pt-4">
         <dt className="font-semibold">Location and managing source</dt>
-        <dd className="mt-2 text-sm leading-7 text-muted-foreground">{place.nearestTown}, {place.counties.join(" /")} County · {COASTAL_ZONE_LABELS[place.zone]}. Source: {place.sourceLabel}; last research date {place.sourceCheckedAt}. Coordinates elsewhere on this guide identify a representative arrival area, not precise shoreline boundaries.</dd>
+        <dd className="mt-2 text-sm leading-7 text-muted-foreground">{place.nearestTown}, {place.counties.join(" /")} County · {COASTAL_ZONE_LABELS[place.zone]}. Source: {place.sourceLabel}; last research date {place.sourceCheckedAt}. {place.slug === "north-packery-beach" ? "The map identifies the J.P. Luby Park #3 water-quality monitoring point, not an entrance or parking area." : "Coordinates elsewhere on this guide identify a representative arrival area, not precise shoreline boundaries."}</dd>
       </div>
     </dl>
     {place.correction && <div className="mt-6 border-l-2 border-primary pl-5"><h3 className="font-semibold">Naming or access clarification</h3><p className="mt-2 text-sm leading-7 text-muted-foreground">{place.correction}</p></div>}

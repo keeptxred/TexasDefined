@@ -44,7 +44,7 @@ for (let i = 0; i < entries.length; i += 1) {
   const profileUrls = [...block.matchAll(/url: "(https:\/\/[^\"]+)"/g)].map((match) => match[1]);
   if (new Set(profileUrls).size < 3) failures.push(`Sports batch-3 profile ${slug} must retain at least three distinct HTTPS sources.`);
 }
-for (const token of ["Super Bowl XXX","Cowboys first draft pick","more than $41 million","2024 Pro Football Hall of Fame","3,060 hits","449 home runs","sign-stealing","retire at season's end","four Olympic gold medals","first player signed by the WNBA"]) if (!research.includes(token)) failures.push(`Sports batch 3 is missing required editorial context: ${token}.`);
+for (const token of ["Super Bowl XXX","Cowboys first draft pick","more than $41 million","2024 Pro Football Hall of Fame","3,060 hits","449 home runs","sign-stealing","557th and final major-league start","four Olympic gold medals","first player signed by the WNBA"]) if (!research.includes(token)) failures.push(`Sports batch 3 is missing required editorial context: ${token}.`);
 for (const domain of ["profootballhof.com","dallascowboys.com","baseballhall.org","houstontexans.com","mlb.com","worldathletics.org","baylorbears.com","hoophall.com","wnba.com","texastech.com"]) if (!research.includes(domain)) failures.push(`Sports batch 3 is missing expected authority/source domain: ${domain}.`);
 const talentFiles = fs.readdirSync(dataDir).filter((name) => /^texas-talent-profiles.*\.ts$/.test(name));
 const talentSource = talentFiles.map((name) => fs.readFileSync(`${dataDir}/${name}`, "utf8")).join("\n");

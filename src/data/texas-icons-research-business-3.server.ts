@@ -10,7 +10,7 @@ export const TEXAS_ICON_RESEARCH_BUSINESS_BATCH_3: readonly TexasIconResearchPro
     dek: "Jim 'Mattress Mack' McIngvale built Gallery Furniture into a Houston retail institution and repeatedly turned its stores, trucks and public profile toward local disaster relief and community support.",
     overview: [
       "James Franklin McIngvale became identified with Houston through Gallery Furniture, which he started with a small amount of capital and grew through relentless local advertising, same-day delivery and a highly visible owner-led sales style. The store's identity became inseparable from his 'Mattress Mack' persona, but the business story is broader than the promotional character.",
-      "McIngvale and Gallery Furniture have repeatedly used the company's Houston facilities and logistics for community response, including sheltering or supporting residents during major storms and backing local charitable efforts. His high-profile sports promotions and wagers are part of the modern public image, but this profile centers the durable Texas contribution: a locally built retail company tied unusually closely to civic response."
+      "McIngvale and Gallery Furniture have repeatedly used the company's Houston facilities and logistics for community response, including sheltering or supporting residents during major storms and backing local charitable efforts. Gallery Furniture also documents support for a Houston mobile stroke unit in partnership with Memorial Hermann Hospital and for local youth homelessness services. His high-profile sports promotions and wagers are part of the modern public image, but this profile centers the durable Texas contribution: a locally built retail company tied unusually closely to civic response."
     ],
     definingWorks: ["Gallery Furniture", "Houston disaster relief", "same-day retail model", "community philanthropy", "Mattress Mack public persona"],
     timeline: [
@@ -80,9 +80,10 @@ export const TEXAS_ICON_RESEARCH_BUSINESS_BATCH_3: readonly TexasIconResearchPro
     timeline: [
       { year: "1932", event: "Born in Terrell, Texas." },
       { year: "1954", event: "Earns an electrical-engineering bachelor's degree from SMU." },
+      { year: "1956", event: "Earns an electrical-engineering master’s degree from SMU." },
       { year: "1958", event: "Completes his doctorate and joins IBM Research." },
       { year: "1968", event: "Receives the patent for the one-transistor DRAM cell." },
-      { year: "2024", event: "Dies after a career recognized as foundational to modern computing." }
+      { year: "2024", event: "Dies on April 23 after a career recognized as foundational to modern computing." }
     ],
     legacy: [
       "DRAM's significance is measurable in its persistence as a fundamental form of computer memory across decades of computing hardware.",
@@ -111,10 +112,12 @@ export const TEXAS_ICON_RESEARCH_BUSINESS_BATCH_3: readonly TexasIconResearchPro
     definingWorks: ["Apollo 11 flight director", "Apollo 13 White Team", "Houston Mission Control", "NASA director of mission operations", "Presidential Medal of Freedom team recognition"],
     timeline: [
       { year: "1933", event: "Born in Toledo, Ohio." },
+      { year: "1954", event: "Completes aeronautical-engineering studies at Parks College in St. Louis." },
       { year: "1960", event: "Joins NASA's Space Task Group." },
       { year: "1960s", event: "Moves into Houston-based human-spaceflight operations and becomes a Gemini flight director." },
       { year: "1969", event: "Serves as a flight director during Apollo 11's lunar landing." },
       { year: "1970", event: "Leads a Mission Control team during the Apollo 13 emergency." },
+      { year: "1983", event: "Begins the final phase of his NASA career as Space Transportation System mission operations director." },
       { year: "1994", event: "Retires after serving as director of mission operations." }
     ],
     legacy: [
@@ -128,7 +131,7 @@ export const TEXAS_ICON_RESEARCH_BUSINESS_BATCH_3: readonly TexasIconResearchPro
     sources: [
       { label: "NASA — Gene Kranz birthday profile", url: "https://www.nasa.gov/image-article/happy-birthday-mr-kranz/" },
       { label: "NASA Apollo 11 administrative biographies", url: "https://www.nasa.gov/wp-content/uploads/static/history/ap11ann/adminbios.htm" },
-      { label: "Johnson Space Center Oral History — Eugene F. Kranz", url: "https://historycollection.jsc.nasa.gov/JSCHistoryPortal/history/oral_histories/KranzEF/EFK_4-28-99.pdf" }
+      { label: "Johnson Space Center Oral History — Eugene F. Kranz", url: "https://www.nasa.gov/wp-content/uploads/2025/08/kranzef-4-28-99.pdf" }
     ],
     lastReviewedAt: reviewed,
   },
@@ -148,7 +151,8 @@ export const TEXAS_ICON_RESEARCH_BUSINESS_BATCH_3: readonly TexasIconResearchPro
       { year: "1963", event: "Selected for NASA's third astronaut group." },
       { year: "1969", event: "Walks on the Moon during Apollo 12." },
       { year: "1973", event: "Commands the second crewed Skylab mission." },
-      { year: "1981", event: "Leaves NASA to devote himself full-time to painting." }
+      { year: "1981", event: "Leaves NASA to devote himself full-time to painting." },
+      { year: "2018", event: "Dies in Houston on May 26 at age 86." }
     ],
     legacy: [
       "Bean is one of the clearest Texas-born links between the state's engineering institutions and the Apollo program.",
@@ -181,9 +185,11 @@ export const TEXAS_ICON_RESEARCH_BUSINESS_BATCH_3: readonly TexasIconResearchPro
       { year: "1930", event: "Born in San Francisco, California." },
       { year: "1962", event: "Selected for NASA's second astronaut group." },
       { year: "1972", event: "Commands Apollo 16 and walks on the Moon." },
+      { year: "1973–1987", event: "Leads the Space Shuttle Branch, then the Astronaut Office from January 1974 through May 1987." },
       { year: "1981", event: "Commands STS-1, the first Space Shuttle flight." },
       { year: "1983", event: "Flies STS-9, becoming the first person to fly in space six times from Earth." },
-      { year: "2004", event: "Retires from NASA after decades of Houston-based leadership." }
+      { year: "2004", event: "Retires from NASA on December 31 after decades of Houston-based leadership." },
+      { year: "2018", event: "Dies on January 5." }
     ],
     legacy: [
       "Young's six-flight career links three major eras of U.S. human spaceflight and gives the profile a scale larger than any single mission.",
@@ -215,7 +221,8 @@ export const TEXAS_ICON_RESEARCH_BUSINESS_BATCH_3: readonly TexasIconResearchPro
       { year: "1974", event: "Graduates from Sam Houston High School in San Antonio." },
       { year: "1978", event: "Earns a biology degree from the University of Houston." },
       { year: "1982", event: "Earns an M.D. from Texas Tech University School of Medicine." },
-      { year: "1995", event: "Becomes the first African American to perform a spacewalk during STS-63." }
+      { year: "1995", event: "Becomes the first African American to perform a spacewalk during STS-63." },
+      { year: "1996", event: "Earns a master’s in biomedical science at the University of Texas Medical Branch in Galveston." }
     ],
     legacy: [
       "Harris's spacewalk is a national milestone, but the educational path that led there is unusually Texas-centered across Temple, San Antonio, Houston and Lubbock.",
@@ -225,7 +232,8 @@ export const TEXAS_ICON_RESEARCH_BUSINESS_BATCH_3: readonly TexasIconResearchPro
       { name: "Temple", context: "Birthplace." },
       { name: "San Antonio", context: "High-school education." },
       { name: "Houston", context: "University of Houston education and NASA career region." },
-      { name: "Lubbock", context: "Texas Tech medical education." }
+      { name: "Lubbock", context: "Texas Tech medical education." },
+      { name: "Galveston", context: "UT Medical Branch biomedical-science master’s degree." }
     ],
     sources: [
       { label: "NASA — Bernard Harris first African American spacewalker", url: "https://www.nasa.gov/image-article/bernard-harris-first-african-american-spacewalker/" },
@@ -240,13 +248,13 @@ export const TEXAS_ICON_RESEARCH_BUSINESS_BATCH_3: readonly TexasIconResearchPro
     publicationNote: "The first-pass profile preserves Whitson's Iowa birth while centering Rice, Johnson Space Center and Houston-based Axiom Space; it is date-stamped through Ax-4 and remains noindex pending image-rights and internal-link certification.",
     dek: "Iowa-born biochemist Peggy Whitson built a four-decade Houston spaceflight career through Rice, NASA and Axiom Space, reaching 695 days in space after commanding Axiom Mission 4.",
     overview: [
-      "Peggy Whitson was born in Iowa and earned her doctorate in biochemistry from Rice University in Houston in 1985. She then worked in research roles connected to NASA's Johnson Space Center before becoming an astronaut, later serving as the first woman to command the International Space Station and the first woman, non-military chief of NASA's Astronaut Office.",
-      "Whitson retired from NASA in 2018 but continued human-spaceflight work with Houston-based Axiom Space. After commanding Axiom Mission 2 and Axiom Mission 4, her career time in space reached 695 days. As of the 2026 review, Axiom lists her in senior human-spaceflight training leadership. Her Texas identity is professional and educational rather than natal."
+      "Peggy Whitson was born in Iowa and earned her doctorate in biochemistry from Rice University in Houston. NASA’s 2018 biography dates her graduate work and doctorate to 1985; Rice identifies her as a 1986 doctoral alumna. The sources differ on the degree year. She then worked in research roles connected to NASA's Johnson Space Center before becoming an astronaut, later serving as the first woman to command the International Space Station and the first woman, non-military chief of NASA's Astronaut Office.",
+      "Whitson retired from NASA in 2018 but continued human-spaceflight work with Houston-based Axiom Space. After commanding Axiom Mission 2 and Axiom Mission 4, her career time in space reached 695 days. Axiom's 2026 team biography identifies her as senior vice president of human spaceflight training. Her Texas identity is professional and educational rather than natal."
     ],
     definingWorks: ["695 days in space", "first woman ISS commander", "NASA chief of the Astronaut Office", "Axiom Mission 2 commander", "Axiom Mission 4 commander"],
     timeline: [
       { year: "1960", event: "Born in Mount Ayr, Iowa." },
-      { year: "1985", event: "Earns a Ph.D. in biochemistry from Rice University." },
+      { year: "1985–1986", event: "Completes her Rice biochemistry graduate work in 1985 according to NASA; Rice records her as a 1986 alumna." },
       { year: "2002", event: "Flies her first long-duration ISS mission." },
       { year: "2007", event: "Becomes the first woman to command the International Space Station." },
       { year: "2018", event: "Retires from NASA after 665 cumulative days in space." },
@@ -263,7 +271,8 @@ export const TEXAS_ICON_RESEARCH_BUSINESS_BATCH_3: readonly TexasIconResearchPro
     sources: [
       { label: "Axiom Space — Peggy Whitson", url: "https://www.axiomspace.com/team/peggy-whitson" },
       { label: "NASA — Peggy Whitson biography", url: "https://www.nasa.gov/wp-content/uploads/2016/01/whitson.pdf" },
-      { label: "Rice University — Defying Gravity", url: "https://research.rice.edu/news/defying-gravity" }
+      { label: "Rice University — Defying Gravity", url: "https://research.rice.edu/news/defying-gravity" },
+      { label: "Rice University president — Peggy Whitson, 1986 alumna", url: "https://president.rice.edu/communications/astronaut-rice-alumna-peggy-whitson-86-be-undergraduate-commencement-speaker" }
     ],
     lastReviewedAt: reviewed,
   },
@@ -274,7 +283,7 @@ export const TEXAS_ICON_RESEARCH_BUSINESS_BATCH_3: readonly TexasIconResearchPro
     dek: "Oil heir, philanthropist and inventor Thomas Baker Slick Jr. used his fortune to build San Antonio research institutions, most notably Southwest Research Institute, while pursuing interests ranging from ranch science to exploration.",
     overview: [
       "Thomas Baker Slick Jr. was born in Pennsylvania in 1916 and inherited substantial wealth after his father, oilman Tom Slick Sr., died. His strongest Texas legacy emerged in San Antonio, where he used that wealth to fund scientific and medical research institutions rather than simply operate as an oil heir.",
-      "Slick founded Southwest Research Institute on a South Texas ranch in 1947 and had already helped establish what became Texas Biomedical Research Institute. He also supported ranch science, construction ideas, art and exploration. His later expeditions in search of the Yeti are colorful, but the durable Texas contribution is institutional: independent research organizations that continued long after his 1962 death."
+      "Slick founded Southwest Research Institute on the 1,200-acre Essar Ranch outside San Antonio in 1947, recruiting Harold Vagtborg as its first president, and had already helped establish what became Texas Biomedical Research Institute. He also established the Mind Science Foundation before founding SwRI and supported ranch science, construction ideas, art and exploration. His later expeditions in search of the Yeti are colorful, but the durable Texas contribution is institutional: independent research organizations that continued long after his 1962 death."
     ],
     definingWorks: ["Southwest Research Institute", "Texas Biomedical Research Institute", "Essar Ranch", "lift-slab construction interests", "San Antonio philanthropy"],
     timeline: [
@@ -295,7 +304,7 @@ export const TEXAS_ICON_RESEARCH_BUSINESS_BATCH_3: readonly TexasIconResearchPro
     sources: [
       { label: "Southwest Research Institute — History", url: "https://www.swri.org/about-us/history" },
       { label: "Handbook of Texas — Thomas Baker Slick Jr.", url: "https://www.tshaonline.org/handbook/entries/slick-thomas-baker-jr" },
-      { label: "Southwest Research Institute — 75 years", url: "https://www.swri.org/newsroom/press-releases/swri-celebrates-75-years-of-service-humankind" }
+      { label: "Southwest Research Institute — 75 years", url: "https://www.swri.org/press-release/swri-celebrates-75-years-of-service-humankind" }
     ],
     lastReviewedAt: reviewed,
   },

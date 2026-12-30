@@ -512,6 +512,10 @@ export async function getResolvedDestination(slug: Slug) {
   // omitting owner-supplied gallery media. For the separately governed Olive
   // Co. slug, restore only the exact licensed media after ordinary resolution;
   // all remote editorial fields remain authoritative.
+  if (slug === "magnolia-market-at-the-silos") {
+    const { applyMagnoliaParkingMap } = await import("./viator-destination-expansion-base");
+    return applyMagnoliaParkingMap(applyRestrictedOwnerDestinationMedia(enhanced));
+  }
   return applyRestrictedOwnerDestinationMedia(enhanced);
 }
 

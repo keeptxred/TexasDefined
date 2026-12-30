@@ -646,6 +646,11 @@ for (const path of plan.selectedPaths) {
         if (!html.includes('9th Street and Webster Avenue')) {
           throw new Error('Magnolia Waco verified free parking missing from production');
         }
+        const visitorMarkup = html.replace(/<(script|style|noscript)\b[^>]*>[\s\S]*?<\/\1\s*>/gi, '');
+        const visitorText = visitorMarkup.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ');
+        if (!['Fourth Street and Franklin Avenue', 'Third Street and Franklin', 'interactive Silos map'].every(marker => visitorText.includes(marker)) || !['31170877634324-Parking-at-the-Silos', '31142916012308-About-the-Magnolia-Silos-Interactive-Map'].every(marker => visitorMarkup.includes(marker))) {
+          throw new Error('Magnolia Waco parking and map fallback missing from production');
+        }
       }
       const expectedHrefs = plan.expectedHrefsByPage?.[path] ?? [];
       if (!Array.isArray(expectedHrefs) || expectedHrefs.length > 40) throw new Error('Invalid expected outbound link contract');

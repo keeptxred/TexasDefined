@@ -65,7 +65,7 @@ function officialUrl(value, base) {
     throw new Error('noncanonical official HTTPS destination rejected');
   return url;
 }
-export async function readOfficialTpwdText(input, { headers, timeoutMs, request = fetch, fallback = request === fetch ? curlOfficial : undefined, now = Date.now }) {
+export async function readOfficialTpwdText(input, { headers, timeoutMs, request = fetch, fallback = request === fetch ? curlOfficial : undefined, now = Date.now, returnMetadata = false }) {
   let url = officialUrl(input);
   const deadline = now() + timeoutMs;
   let fallbackUsed = false;
@@ -94,9 +94,28 @@ export async function readOfficialTpwdText(input, { headers, timeoutMs, request 
       await response.body?.cancel();
       throw new Error('HTTP ' + response.status);
     }
-    try { return await response.text(); }
+    try { const content = await response.text(); return returnMetadata ? {status:response.status,url:url.href,content} : content; }
     catch (error) { throw new Error('body transport ' + (causeCodes(error).join(', ') || 'unknown')); }
   }
 }
 
+// Inventory already budgets two attempts per TPWD URL. An eligible failed
+// first Node connection may use the same official verified curl transport on
+// attempt two instead of repeating Node. Never add a third request attempt.
+export function eligibleTpwdInventoryAlternate(input, failure) {
+  try { officialUrl(input); } catch { return false; }
+  const codes=causeCodes(failure);
+  return codes.length > 0 && codes.every(code=>fallbackCodes.has(code));
+}
+export async function readTpwdInventoryAlternate(input, {headers, timeoutMs, failure, now=Date.now, run=execCurl}) {
+  if (!eligibleTpwdInventoryAlternate(input,failure)) throw new Error('ineligible official inventory alternate transport');
+  // Hand the already-observed Node failure to the existing fallback state
+  // machine without issuing a duplicate Node request. Only curl performs I/O.
+  const result=await readOfficialTpwdText(input,{
+    headers,timeoutMs,now,returnMetadata:true,
+    request:async()=>{throw failure;},
+    fallback:(url,options)=>curlOfficial(url,options,run),
+  });
+  return {status:result.status,ok:true,url:result.url,text:async()=>result.content};
+}
 export { curlOfficial };

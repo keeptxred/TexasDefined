@@ -1039,6 +1039,22 @@ export const COUNTY_VISITOR_PLACES: readonly CountyVisitorPlace[] = [
   },
   {
     "county": "gregg",
+    "name": "Gregg County Historical Museum",
+    "category": "History & heritage",
+    "description": "Downtown county-history museum research guide. A dated renovation closure began December 23, 2026; January 26, 2027 was announced as the planned return, not a verified reopening. Check current access before visiting.",
+    "sourceUrl": "https://gregghistorical.org/",
+    "relatedGuideHref": "/destination/gregg-county-historical-museum-longview"
+  },
+  {
+    "county": "gregg",
+    "name": "Longview Museum of Fine Arts",
+    "category": "Arts & culture",
+    "description": "Use the existing research guide for the free Tyler Street exhibitions, separate Fredonia renovation and parking/accessibility information. Verify current holiday and exhibition hours before arrival.",
+    "sourceUrl": "https://www.lmfa.org/visit/",
+    "relatedGuideHref": "/destination/longview-museum-of-fine-arts"
+  },
+  {
+    "county": "gregg",
     "name": "Longview Arboretum and Nature Center",
     "category": "Parks & recreation",
     "description": "Publicly visitable botanical gardens with paths, seasonal blooms, education programs and ticketed garden admission in Longview.",

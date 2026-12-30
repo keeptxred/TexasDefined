@@ -6,7 +6,10 @@ const ISSUER = 'https://token.actions.githubusercontent.com';
 const AUDIENCE = 'texasdefined-cj-reconciliation-v1';
 const WORKFLOW_REF =
   'keeptxred/TexasDefined/.github/workflows/sync-partner-referral-analytics.yml@refs/heads/main';
-const ENVIRONMENT_SUB = 'repo:keeptxred/TexasDefined:ref:refs/heads/main';
+// The repository was created after GitHub's July 15, 2026 immutable-subject rollout.
+const REPOSITORY_OWNER_ID = '297184890';
+const REPOSITORY_ID = '1322492268';
+const IMMUTABLE_SUB = `repo:keeptxred@${REPOSITORY_OWNER_ID}/TexasDefined@${REPOSITORY_ID}:ref:refs/heads/main`;
 const JWKS_URL = 'https://token.actions.githubusercontent.com/.well-known/jwks';
 
 function decodeJwtPart(part: string): unknown {
@@ -42,7 +45,9 @@ export async function verifyCjGitHubOidc(
     if (claim.repository !== 'keeptxred/TexasDefined' ||
         claim.ref !== 'refs/heads/main' ||
         claim.workflow_ref !== WORKFLOW_REF ||
-        claim.sub !== ENVIRONMENT_SUB) return false;
+        claim.repository_owner_id !== REPOSITORY_OWNER_ID ||
+        claim.repository_id !== REPOSITORY_ID ||
+        claim.sub !== IMMUTABLE_SUB) return false;
     if (!['schedule', 'workflow_dispatch'].includes(String(claim.event_name))) return false;
     if (!Number.isInteger(claim.exp) || !Number.isInteger(claim.iat)) return false;
     const issued = Number(claim.iat);

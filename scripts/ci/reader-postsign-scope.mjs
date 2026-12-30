@@ -23,6 +23,8 @@ export const PRIOR_PUSH_PATHS=Object.freeze({
     "scripts/ci/verify-newmans-castle-browser.mjs",
     ".github/workflows/verify-newmans-castle-browser.yml",
     "src/data/fixtures/newmans-castle-bellville-texas.ts",
+    "src/data/fixtures/lazy-newest-evergreen.ts",
+    "public/images/newmans-castle-bellville-2013-1600.webp",
     "src/routes/article.$slug.tsx",
     "src/data/image-rights.ts",
     "src/styles.css"

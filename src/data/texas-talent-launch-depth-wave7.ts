@@ -20,7 +20,7 @@ export const TEXAS_TALENT_LAUNCH_DEPTH_WAVE7: Readonly<Record<string, TexasTalen
       { year: "1983", event: "Born in Longview, Texas, and raised in nearby Lindale." },
       { year: "2003", event: "Finishes third on Nashville Star, bringing her songwriting and performance to a national television audience." },
       { year: "2005", event: "Releases major-label debut Kerosene, establishing the sound and point of view that drive her early career." },
-      { year: "2011", event: "Forms the Pistol Annies with Ashley Monroe and Angaleena Presley and releases Hell on Heels." },
+      { year: "2011", event: "Wins her first Grammy for The House That Built Me, forms the Pistol Annies with Ashley Monroe and Angaleena Presley and releases Hell on Heels." },
       { year: "2014", event: "Releases Platinum, a major commercial and critical milestone in her solo catalog." },
       { year: "2020s", event: "Continues recording and touring while remaining publicly identified with her East Texas roots." },
     ],

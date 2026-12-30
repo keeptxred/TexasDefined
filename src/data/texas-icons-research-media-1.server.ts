@@ -127,7 +127,7 @@ export const TEXAS_ICON_RESEARCH_MEDIA_BATCH_1: readonly TexasIconResearchProfil
     ],
     sources: [
       { label: "Dallas Public Library — notable Dallasites yearbook index", url: "https://dallaslibrary2.org/dallashistory/docs/yearbookNotableDallasites.pdf" },
-      { label: "Austin Chronicle — Launching Bottle Rocket", url: "https://www.austinchronicle.com/screens/launching-bottle-rocket-11737070/" },
+      { label: "Criterion Collection — Bottle Rocket release credits and original 1992 short", url: "https://www.criterion.com/films/594-bottle-rocket" },
       { label: "Off Camera with Sam Jones — Luke Wilson", url: "https://offcamera.vhx.tv/products/luke-wilson" },
     ],
     lastReviewedAt: reviewed,

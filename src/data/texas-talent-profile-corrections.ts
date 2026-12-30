@@ -80,8 +80,8 @@ export const TEXAS_TALENT_PROFILE_CORRECTIONS: Readonly<Record<string, TexasTale
   },
   "don-henley": {
     sources: [
-      { label: "Texas Legislature — Resolution honoring Don Henley", url: "https://capitol.texas.gov/tlodocs/85R/billtext/html/HR01731F.htm" },
-      { label: "Texas Historical Commission — Don Henley and Caddo Lake", url: "https://www.thc.texas.gov/blog/caddo-lake-state-park-don-henley-and-east-texas-conservation" },
+      { label: "Texas Legislature — HR 122 honoring Don Henley (85th Legislature, first called session)", url: "https://capitol.texas.gov/tlodocs/851/billtext/html/HR00122F.htm" },
+      { label: "Texas Historical Commission — Legacy of the Republic Gallery (Don Henley)", url: "https://thc.texas.gov/state-historic-sites/washington-brazos/legacy-republic-gallery" },
     ],
     lastReviewedAt: reviewed,
   },
@@ -97,6 +97,7 @@ export const TEXAS_TALENT_PROFILE_CORRECTIONS: Readonly<Record<string, TexasTale
       { label: "Austin Film Society — Robert Rodriguez", url: "https://www.austinfilm.org/press/austin-film-society-announces-new-board-members-2019/" },
       { label: "UT Austin Radio-Television-Film — Notable alumni", url: "https://rtf.utexas.edu/about/notable-alumni" },
       { label: "Encyclopedia.com — Robert Rodriguez", url: "https://www.encyclopedia.com/books/culture-magazines/rodriguez-robert" },
+      { label: "Sundance Institute — El Mariachi 1993 audience award", url: "https://www.sundance.org/blogs/el-mariachi-at-30-years-looking-back-at-the-scrappy-passion-that-brought-the-film-to-life" },
     ],
     lastReviewedAt: reviewed,
   },

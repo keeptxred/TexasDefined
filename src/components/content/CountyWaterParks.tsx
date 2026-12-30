@@ -13,7 +13,6 @@ export function CountyWaterParks({ countySlug, countyName, parks }: {
   parks: readonly WaterParkSummary[];
 }) {
   if (!parks.length) return null;
-  const displayed = parks.slice(0, 12);
   return <section className="border-b border-border py-10" aria-labelledby="county-water-parks-heading" data-county-water-parks={countySlug}>
     <p className="eyebrow text-primary">Water parks &amp; family aquatics</p>
     <h2 id="county-water-parks-heading" className="mt-2 font-display text-3xl">Water parks in {countyName}</h2>
@@ -23,7 +22,7 @@ export function CountyWaterParks({ countySlug, countyName, parks }: {
       admission eligibility and rides directly before visiting.
     </p>
     <ul className="mt-6 grid gap-x-6 sm:grid-cols-2 lg:grid-cols-3">
-      {displayed.map((park) => <li key={park.slug} className="border-t border-border py-4">
+      {parks.map((park) => <li key={park.slug} className="border-t border-border py-4">
         <a className="font-semibold text-primary underline underline-offset-4" href={`/explore/water-parks/${park.slug}`}>{park.name}</a>
         <p className="mt-2 text-sm leading-6 text-muted-foreground">{park.city} · {park.setting === 'Both' ? 'Indoor & outdoor' : park.setting} · {park.kind}</p>
         <p className="mt-1 text-xs leading-5 text-muted-foreground">{park.admission}</p>

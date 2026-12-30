@@ -32,12 +32,14 @@ export default function MartinCreekRvAuthority() {
         <p className="eyebrow text-primary">Researched RV campground guide · TPWD campsites, rules and alerts reviewed November 18, 2026</p>
         <h2 id="martin-creek-rv-title" className="mt-3 font-display text-3xl sm:text-4xl">Choose the right campsite at Martin Creek Lake</h2>
         <p className="mt-5 max-w-4xl leading-7">
-          The RV campground is <strong>inside Martin Creek Lake State Park</strong>, not a separate resort.
+          The RV campground is <strong>inside Martin Creek Lake State Park near Tatum in Rusk County, East Texas</strong>, not a separate resort.
           Its 56 water-and-electric sites have three different service and pricing classes. Compare Bee Tree and
           Broken Bowl before reserving; a lakeside view, 50-amp service and a sewer connection are not interchangeable.
           The park also lists six walk-in primitive island sites, which are not RV sites. The electric campsites
           have water and power but no individual sewer connection; visitors use the shared dump station.
         </p>
+
+        <p className="mt-3 text-sm leading-6">Looking for camping elsewhere in Texas? Use the <Link to="/explore/rv-parks" className="font-semibold underline underline-offset-4">statewide Texas RV park directory</Link> to choose a different destination. This guide covers only the campsites at Martin Creek Lake.</p>
 
         <div role="region" aria-label="RV campsite comparison table; scroll horizontally on small screens" tabIndex={0} className="mt-7 overflow-x-auto rounded-md border border-border focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
           <table className="w-full min-w-[40rem] text-left text-sm">
@@ -179,7 +181,7 @@ export default function MartinCreekRvAuthority() {
               year-round, making it popular for winter fishing. Fishing from the park shore or pier does not require a
               Texas fishing license; confirm other regulations for boat fishing.
             </p>
-            <p className="mt-3 text-sm leading-7">For swimming, boating, park history and trails rather than RV site comparisons, use our <Link to="/destination/$slug" params={{ slug: "martin-creek-lake-state-park" }} className="font-semibold underline underline-offset-4">Martin Creek Lake State Park guide</Link>. Compare other destinations in <Link to="/explore/rv-parks" className="underline">Texas RV parks</Link> and <Link to="/explore/state-parks" className="underline">state parks</Link>; anglers can consult our <Link to="/fishing/access" className="underline">fishing-access directory</Link> and <Link to="/fishing/regulations" className="underline">fishing regulations guide</Link>. For local context, see <Link to="/$kind/$slug" params={{ kind: "county", slug: "rusk" }} className="font-semibold underline underline-offset-4">Rusk County</Link>.</p>
+            <p className="mt-3 text-sm leading-7">For swimming, boating, park history and trails rather than RV site comparisons, use our <Link to="/destination/$slug" params={{ slug: "martin-creek-lake-state-park" }} className="font-semibold underline underline-offset-4">Martin Creek Lake State Park guide</Link>. Compare other <Link to="/explore/state-parks" className="underline">state parks</Link>; anglers can consult our <Link to="/fishing/access" className="underline">fishing-access directory</Link> and <Link to="/fishing/regulations" className="underline">fishing regulations guide</Link>. For local context, see <Link to="/$kind/$slug" params={{ kind: "county", slug: "rusk" }} className="font-semibold underline underline-offset-4">Rusk County</Link>.</p>
             <figure className="mt-5 overflow-hidden rounded-md border border-border bg-background">
               <img
                 src={DOCKS_PHOTO_PROXY}

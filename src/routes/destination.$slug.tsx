@@ -19,6 +19,7 @@ import { SOMERVILLE_GATE_ANSWER, SOMERVILLE_ALERT_URL, SOMERVILLE_MAP_URL, somer
 import { verifiedReviewedAttractionGalleryRights } from "@/lib/reviewed-attraction-gallery-rights";
 import { reviewedBroadcastArchiveRights } from "@/data/broadcast-museum-archive";
 import { broadcastMuseumEditorialIllustration, broadcastMuseumBuildingRendering } from "@/data/broadcast-museum-editorial-illustration";
+import { vanMuseumEditorialIllustration } from "@/data/van-museum-editorial-illustration";
 import { ArticleCard } from "@/components/editorial/ArticleCard";
 import { DestinationCard } from "@/components/editorial/DestinationCard";
 import { MuseumDossierContent } from "@/components/editorial/MuseumDossierContent";
@@ -201,6 +202,13 @@ const DESTINATION_EDITORIAL_SEO_TITLES: Readonly<Record<string,string>> = {
   "hotel-paso-del-norte": "Hotel Paso del Norte El Paso: History & Stay Guide",
   "franklin-mountains-state-park": "Franklin Mountains State Park: Trails, Fees & Camping",
   "albert-bessie-kronkosky-state-natural-area": "Kronkosky State Natural Area: Trails, Camping & Fees",
+};
+
+/* Keep these three approved attraction descriptions identical during SSR and hydration without importing the full SSR-only recovery registry. */
+const DESTINATION_ATTRACTION_META_DESCRIPTIONS: Readonly<Record<string,string>> = {
+  "texas-freshwater-fisheries-center": "Visit the Texas Freshwater Fisheries Center in Athens for aquariums, beginner fishing and a wetland trail. Check seasonal hours and hatchery tours.",
+  "texas-forestry-museum-lufkin": "Visit Lufkin’s free Texas Forestry Museum for sawmill, logging railroad, paper-mill and conservation exhibits, plus an outdoor interpretive trail.",
+  "national-ranching-heritage-center-lubbock": "Visit Lubbock’s National Ranching Heritage Center for the free ranching museum and outdoor historic ranch buildings. Check hours and photo rules."
 };
 
 function destinationSeoTitle(name: string, categoryName: string) {
@@ -513,7 +521,7 @@ const indexable = audit.readyForIndexing && (isPrimaryTripPlannerDestination(des
           ? "Galveston Bay is Texas’s largest estuary. See fishing, boating, paddling, wildlife and shoreline access guidance for Galveston, Kemah, Seabrook and Texas City."
           : destination.slug === "fort-mckavett"
           ? "Explore Fort McKavett State Historic Site in Menard County: Buffalo Soldier history, restored barracks, admission, accessibility and tour tips."
-          : destination.summary,
+          : (DESTINATION_ATTRACTION_META_DESCRIPTIONS[destination.slug] ?? destination.summary),
         canonicalPath,
         robots: indexable ? undefined : "noindex, follow",
         ...(hasUsableHero ? { image: deliveredHeroSrc, imageAlt: destination.hero.alt, ...(palestineLocalHero ? { imageWidth: palestineLocalHero.width, imageHeight: palestineLocalHero.height, imageType: "image/webp" } : {}) } : {}),
@@ -829,6 +837,18 @@ function DestinationPage() {
           <p className="eyebrow text-primary">{destination.slug === "moody-gardens" ? "Inside the pyramids" : "The experience"}</p>
           <h2 id="why-go" className="mt-3 font-display text-4xl leading-tight">{destination.slug === "moody-gardens" ? "Aquarium, Rainforest or Discovery: how to choose" : destinationExperienceTitle(destination.name, categoryName)}</h2>
           {destination.bodyReferences && <p className="mt-4 text-sm leading-6 text-muted-foreground" data-reviewed-editorial-byline>Researched by the <a href="/authors/a-hollis" className="underline underline-offset-4">Texas Defined Editorial Desk</a> · Updated <time dateTime={destination.updatedAt}>{destination.updatedAt}</time> · <a href="/editorial-policy" className="underline underline-offset-4">Editorial methodology</a> · <a href="/corrections-policy" className="underline underline-offset-4">Corrections</a>. Based on official records and {destination.slug === "wilbarger-county-historical-museum-vernon" ? "an archival map" : "documented photographs"}, not an on-site inspection.</p>}
+          {destination.slug === "van-area-oil-and-historical-museum" && (
+            <figure data-van-museum-editorial-illustration="true" className="mt-7 min-w-0 overflow-hidden border border-border bg-surface">
+              <p className="border-b border-border px-4 py-3 text-sm font-semibold text-foreground">AI-generated illustration — not an actual museum photograph</p>
+              <img src={vanMuseumEditorialIllustration.src} alt={vanMuseumEditorialIllustration.alt} width={vanMuseumEditorialIllustration.width} height={vanMuseumEditorialIllustration.height} loading="lazy" decoding="async" className="h-auto w-full object-contain" onError={(event) => recoverOrHideImage(event.currentTarget)} />
+              <figcaption className="space-y-2 p-4 text-sm leading-6">
+                <p>{vanMuseumEditorialIllustration.caption}</p>
+                <p className="text-xs text-muted-foreground">{vanMuseumEditorialIllustration.credit}</p>
+                <p className="text-xs"><a href={vanMuseumEditorialIllustration.referenceUrl} target="_blank" rel="noopener noreferrer" className="text-primary underline underline-offset-2">{vanMuseumEditorialIllustration.referenceLabel}</a></p>
+                <p className="text-xs"><a href={vanMuseumEditorialIllustration.operatorUrl} target="_blank" rel="noopener noreferrer" className="text-primary underline underline-offset-2">{vanMuseumEditorialIllustration.operatorLabel}</a></p>
+              </figcaption>
+            </figure>
+          )}
           <div className="editorial-body mt-7 text-foreground/90">{destination.body.map((paragraph, index) => <Fragment key={paragraph}>{destination.bodyHeadings?.[index] && <h3 className="mt-8 first:mt-0 font-display text-2xl leading-snug" data-reviewed-body-heading>{destination.bodyHeadings[index]}</h3>}<p className={destination.bodyHeadings?.[index] ? "mt-3" : "mt-6 first:mt-0"}>{destination.bodyReferences ? paragraph : <AutoEntityLinks text={paragraph} entities={graph} maxLinks={spend(4)} policy={destinationPolicy} />}{destination.slug === "la-salle-odyssey-texas-coast" && paragraph.startsWith("Austin is separate from the seven coastal stops.") && <> <a href="/destination/bullock-texas-state-history-museum" className="text-primary underline underline-offset-4">Plan a separate Bullock Museum visit for the original hull.</a></>}{destination.slug === "bullock-texas-state-history-museum" && paragraph.includes("Artifacts from La Belle, the ship lost during La Salle") && <> <a href="/destination/la-salle-odyssey-texas-coast" className="text-primary underline underline-offset-4">Follow the seven coastal museums in our La Salle Odyssey guide.</a></>}{destination.slug === "big-bend-ranch-state-park" && paragraph.includes("Dogs are permitted on only certain park trails;") && <> <a href="https://tpwd.texas.gov/state-parks/big-bend-ranch/dog-policies/" target="_blank" rel="noopener noreferrer" className="text-primary underline underline-offset-4">Check TPWD’s pet-trail policy</a>. <a href="/dogs" className="text-primary underline underline-offset-4">Plan your dog’s heat, rabies and trail safety before this visit</a>.</>}{destination.bodyReferences?.[index]?.length ? <span data-reviewed-paragraph-references className="mt-2 block text-sm leading-6 text-muted-foreground">{destination.bodyReferences[index].map((reference, refIndex) => <span key={reference.href}>{refIndex > 0 && " · "}<a href={reference.href} className="text-primary underline underline-offset-4" {...(reference.href.startsWith("https://") ? { target: "_blank", rel: "noopener noreferrer" } : {})}>{reference.label}</a></span>)}</span> : null}</p></Fragment>)}</div>
           {destination.slug === "heritage-center-cherokee-county-rusk" && <aside aria-label="Rusk prison ironworks and Texas State Railroad historical guide" className="mt-8 rounded-xl border border-border bg-surface p-6">
             <h3 className="font-display text-2xl">Explore Rusk's prison, ironworks and railroad history</h3>
@@ -917,6 +937,7 @@ function DestinationPage() {
         )}
         {dallasHeritage && <Suspense fallback={null}><DallasBlackHistoryAuthority slug={destination.slug} /></Suspense>}
         {(destination.category === "beaches-coast" || destination.slug === "galveston-island-state-park" || destination.slug === "goose-island-state-park") && <Suspense fallback={null}><CoastalBeachFieldGuide destinationSlug={destination.slug} /></Suspense>}
+        {destination.slug === "padre-balli-park-rv-area" && <section className="mt-10 border-t border-border pt-6" aria-labelledby="padre-balli-beach-related"><h2 id="padre-balli-beach-related" className="font-display text-3xl">Padre Balli Beach visits</h2><p className="mt-3 text-sm leading-7 text-muted-foreground">The RV area is part of the county's larger Gulf beach park. For day-use beach access, parking and local shoreline rules, compare the linked beach reference and official operator before traveling.</p><div className="mt-4 flex flex-wrap gap-4 text-sm font-semibold"><a href="/explore/beaches-coast#padre-balli-beach-reference" className="underline underline-offset-4">Padre Balli Beach reference</a><a href="/county/nueces" className="underline underline-offset-4">Nueces County guide</a><a href="https://www.corpuschristitx.gov/department-directory/parks-and-recreation/beaches/gulf-beaches/" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">City beach directions and facilities</a></div></section>}
         <section aria-labelledby="before-you-go" className={isChokeCanyon ? "mt-10 border-t border-border pt-6" : "mt-16 border-t border-border pt-8"}>
           <p className="eyebrow text-primary">{destination.slug === "moody-gardens" ? "Getting there" : "The details"}</p>
           <h2 id="before-you-go" className="mt-3 font-display text-3xl">{destination.slug === "moody-gardens" ? "Address, access and arrival" : "Planning your visit"}</h2>
@@ -949,6 +970,7 @@ function DestinationPage() {
           </ul>
         </section>}
         {destination.slug === "magnolia-market-at-the-silos" && <section className="mt-10 border-t border-border pt-8" aria-label="Chip and Joanna Gaines history and Magnolia visitor guide">
+          <p className="text-sm leading-7">Official visitor references: <a className="text-primary underline" href="https://help.magnolia.com/hc/en-us/articles/31170877634324-Parking-at-the-Silos" target="_blank" rel="noopener noreferrer">Parking at the Silos</a> · <a className="text-primary underline" href="https://help.magnolia.com/hc/en-us/articles/31142916012308-About-the-Magnolia-Silos-Interactive-Map" target="_blank" rel="noopener noreferrer">Interactive Silos map</a>.</p>
           <p className="eyebrow text-primary">The people behind Magnolia</p>
           <h2 className="mt-2 font-display text-3xl">Chip and Joanna Gaines: from Fixer Upper to the Silos</h2>
           <p className="mt-3 max-w-3xl text-sm leading-7 text-muted-foreground">Learn how the Baylor graduates built a Waco-based renovation, television, home and hospitality company, then plan the other Magnolia-related stops across town.</p>

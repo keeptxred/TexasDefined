@@ -52,6 +52,19 @@ describe('unranked county visitor places', () => {
     expect(names.has('collin:Heard Wildlife Sanctuary Nature Trails')).toBe(false);
   });
 
+  it('links the two research-stage Longview museums exactly once without implying reopening', () => {
+    const places = countyVisitorPlaces('gregg');
+    const history = places.filter(place => place.relatedGuideHref === '/destination/gregg-county-historical-museum-longview');
+    const art = places.filter(place => place.relatedGuideHref === '/destination/longview-museum-of-fine-arts');
+    expect(history).toHaveLength(1);
+    expect(art).toHaveLength(1);
+    expect(history[0].description).toContain('not a verified reopening');
+    expect(art[0].description).toContain('free Tyler Street exhibitions');
+    expect(history[0].sourceUrl).toBe('https://gregghistorical.org/');
+    expect(art[0].sourceUrl).toBe('https://www.lmfa.org/visit/');
+    expect(places.some(place=>place.name==='Longview Arboretum and Nature Center')).toBe(true);
+  });
+
   it('shows only county-specific, alphabetically sorted attractions', () => {
     for (const county of TEXAS_COUNTIES) {
       const places = countyVisitorPlaces(county.slug);

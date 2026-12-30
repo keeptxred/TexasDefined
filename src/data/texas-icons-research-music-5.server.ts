@@ -22,6 +22,7 @@ export const TEXAS_ICON_RESEARCH_MUSIC_BATCH_5: readonly TexasIconResearchProfil
       { year: "2020", event: "Collaborates with Leon Bridges on the Texas Sun EP." },
       { year: "2022", event: "The collaboration continues with Texas Moon." },
       { year: "2024", event: "Releases A La Sala, emphasizing the core trio after several collaborative projects." },
+      { year: "2025", event: "Is nominated for Best New Artist at the 67th Grammy Awards." },
     ],
     legacy: [
       "Khruangbin is a useful example of Texas music operating as a launch point for cross-cultural listening rather than a closed stylistic category. Thai funk was an early catalyst, but the trio's catalog also engages soul, surf, dub, Middle Eastern scales, cumbia and other traditions.",
@@ -52,7 +53,8 @@ export const TEXAS_ICON_RESEARCH_MUSIC_BATCH_5: readonly TexasIconResearchProfil
     definingWorks: ["Blak and Blu", "Bright Lights", "Please Come Home", "This Land", "JPEG RAW"],
     timeline: [
       { year: "1984", event: "Born in Austin, Texas." },
-      { year: "1990s", event: "Begins playing guitar and performing in Austin clubs as a teenager." },
+      { year: "1990s", event: "Begins playing guitar at 12 and performs in Austin clubs as a teenager." },
+      { year: "2002", event: "Tours with Jimmie Vaughan after high school, as recalled in his Recording Academy interview." },
       { year: "2011", event: "Bright Lights EP broadens his national audience." },
       { year: "2012", event: "Major-label debut Blak and Blu reaches the Billboard 200 top ten." },
       { year: "2014", event: "Wins his first Grammy for Please Come Home." },
@@ -82,7 +84,7 @@ export const TEXAS_ICON_RESEARCH_MUSIC_BATCH_5: readonly TexasIconResearchProfil
       "Cody Johnson built a traditional-country career out of East Texas, rodeo culture and years of independent touring before crossing into mainstream country success and setting an NRG Stadium concert attendance record in 2026.",
     overview: [
       "Cody Johnson grew up around Sebastopol on the Trinity River in East Texas, a landscape he has continued to reference in his music and visual identity. His background included rodeo and work outside music before a long independent recording and touring period established a Texas audience. That path helped him retain a cowboy-centered public identity even after moving into major-label country distribution.",
-      "Johnson's later career includes major country awards and large-scale touring, but his Houston Livestock Show and Rodeo history is an especially concrete Texas measure. On March 22, 2026, Johnson headlined a concert-only performance with Jon Pardi and Randy Houser that drew 80,203 people, surpassing the previous NRG Stadium concert attendance record. The achievement came after multiple earlier RODEOHOUSTON appearances and reflects the scale of an audience built across both rodeo and country-music circuits.",
+      "Johnson released Banks of the Trinity on June 26, 2026, a collection of 16 tracks produced by Trent Willmon that revisits his East Texas childhood. His Houston Livestock Show and Rodeo history is another especially concrete Texas measure. On March 22, 2026, Johnson headlined a concert-only performance with Jon Pardi and Randy Houser that drew 80,203 people, surpassing the previous NRG Stadium concert attendance record. The achievement came after multiple earlier RODEOHOUSTON appearances and reflects the scale of an audience built across both rodeo and country-music circuits.",
     ],
     definingWorks: ["Ain't Nothin' to It", "Human", "'Til You Can't", "Leather", "Dirt Cheap", "Banks of the Trinity"],
     timeline: [
@@ -92,6 +94,7 @@ export const TEXAS_ICON_RESEARCH_MUSIC_BATCH_5: readonly TexasIconResearchProfil
       { year: "2022", event: "'Til You Can't becomes a major national country hit." },
       { year: "2024", event: "Leather wins CMA Album of the Year." },
       { year: "2026", event: "Draws 80,203 at NRG Stadium on March 22, setting the venue's all-time concert attendance record." },
+      { year: "2026", event: "Releases Banks of the Trinity on June 26." },
     ],
     legacy: [
       "Johnson's career demonstrates that an artist can scale from Texas independent touring into mainstream country without discarding the rodeo, ranch and East Texas references that built the original audience.",
@@ -107,6 +110,7 @@ export const TEXAS_ICON_RESEARCH_MUSIC_BATCH_5: readonly TexasIconResearchProfil
       { label: "RODEOHOUSTON — Attendance records", url: "https://www.rodeohouston.com/about-us/attendance/" },
       { label: "RODEOHOUSTON — 2026 record-book recap", url: "https://www.rodeohouston.com/houston-livestock-show-and-rodeo-rewrites-the-record-books-includes-1-5-million-grand-champion-steer-and-all-time-nrg-stadium-attendance/" },
       { label: "Cody Johnson — Banks of the Trinity announcement", url: "https://www.codyjohnsonmusic.com/news/cody-johnson-to-release-new-album-banks-of-the-trinity-june-26-2026" },
+      { label: "Cody Johnson — June 26 album release", url: "https://www.codyjohnsonmusic.com/news/entertainer-of-the-year-cody-johnson-releases-sixth-album-today-on-cojo-music-warner-records-nashville-banks-of-the-trinity" },
     ],
     lastReviewedAt: reviewed,
   },
@@ -214,7 +218,7 @@ export const TEXAS_ICON_RESEARCH_MUSIC_BATCH_5: readonly TexasIconResearchProfil
     sources: [
       { label: "GRAMMY — The Chicks artist profile", url: "https://www.grammy.com/artists/dixie-chicks/10581/" },
       { label: "GRAMMY — Deep 10: Taking the Long Way", url: "https://www.grammy.com/news/deep-10-dixie-chicks-taking-the-long-way/" },
-      { label: "GRAMMY — 49th Annual Grammy Awards rewind", url: "https://www.grammy.com/news/grammy-rewind-49th-annual-grammy-awards/" },
+      { label: "GRAMMY — 49th Annual Grammy Awards official results", url: "https://www.grammy.com/awards/49th-annual-grammy-awards/" },
     ],
     lastReviewedAt: reviewed,
   },
@@ -236,6 +240,7 @@ export const TEXAS_ICON_RESEARCH_MUSIC_BATCH_5: readonly TexasIconResearchProfil
       { year: "1990", event: "Cowboys from Hell establishes the heavier major-label-era sound." },
       { year: "1992", event: "Vulgar Display of Power becomes a defining 1990s metal album." },
       { year: "1994", event: "Far Beyond Driven debuts at No. 1 in the United States." },
+      { year: "1995–2001", event: "Receives four Best Metal Performance Grammy nominations, beginning with the award presented in 1995." },
       { year: "2003", event: "The classic-era group separates after years of internal strain." },
       { year: "2004", event: "Dimebag Darrell is murdered while performing with Damageplan in Columbus, Ohio." },
       { year: "2018", event: "Vinnie Paul dies at age 54." },

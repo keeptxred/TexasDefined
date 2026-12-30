@@ -5,7 +5,7 @@ import { execFileSync } from 'node:child_process';
 import { baselineFromLedger, buildChangePlan, REPRESENTATIVE_PATHS, PAGE_BUDGET, TEXAS_CULTURE_AUTHORITY_PAGES } from './production-change-scope.mjs';
 import { readerSeoDescriptionValid, READER_SEO_DESCRIPTIONS, READER_SEO_LANDMARKS, readerSeoPaths, readerSeoBrowserSpecs } from './reader-seo-release-scope.mjs';
 import { PROACTIVE_SCOPE_FILE, PROACTIVE_READER_GROUPS } from './reader-seo-proactive-scope.mjs';
-import { ARTICLE_PROOF_FILE, ARTICLE_PROOF_REGISTRATION, ARTICLE_META, ARTICLE_SOURCE, validateArticleProof, BATTLESHIP_DIAGNOSTIC_FILE, BATTLESHIP_DIAGNOSTIC_REGISTRATION, BATTLESHIP_CUMULATIVE_REGISTRATION, ANGI_HYDRATION_REPAIR_FILES, ANGI_CUMULATIVE_REGISTRATION } from './reader-article-metadata-scope.mjs';
+import { ARTICLE_PROOF_FILE, ARTICLE_PROOF_REGISTRATION, ARTICLE_META, ARTICLE_SOURCE, ADSENSE_ARTICLE_PROOF, ADSENSE_ARTICLE_REGISTRATION, ADSENSE_FRONTIER_CUMULATIVE_REGISTRATION, ADSENSE_ARTICLE_FOOTER, validateArticleProof, BATTLESHIP_DIAGNOSTIC_FILE, BATTLESHIP_DIAGNOSTIC_REGISTRATION, BATTLESHIP_CUMULATIVE_REGISTRATION, ANGI_HYDRATION_REPAIR_FILES, ANGI_CUMULATIVE_REGISTRATION, BATTLESHIP_RELATED_REPAIR_FILES, BATTLESHIP_RELATED_CUMULATIVE_REGISTRATION } from './reader-article-metadata-scope.mjs';
 import { verifyChangedPages, assertKatyFootballContents, assertLoneStarFootballContents, assertPortArthurFestivalGateFacts, assertCompleted2026EventFacts, galvestonFactsDate, galvestonEditorialDate } from './verify-changed-production-pages.mjs';
 import { createProductionPageFetch } from './reuse-production-page.mjs';
 await import('./angi-article-hydration.test.mjs');
@@ -1410,7 +1410,7 @@ test('Battleship hydration failure diagnostics retain lifecycle and errors witho
   let callback,options,clock=0;
   class MutationObserver{constructor(f){callback=f;}observe(_,o){options=o;}}
   new Function('document','window','MutationObserver','performance',raw+'\ninstallBattleshipHydrationTrace();')(document,window,MutationObserver,{now:()=>++clock});
-  assert.deepEqual(options.attributeFilter,['data-td-root-hydrated','data-td-battleship-article-hydrated']);
+  assert.deepEqual(options.attributeFilter,['data-td-root-hydrated','data-td-battleship-article-hydrated','data-td-article-hydrated-path','id','class','style','src','href','hidden']);
   const target={nodeType:1,tagName:'DIV',id:'main',className:'',closest:()=>true},added={nodeType:1,tagName:'SECTION',id:'td-stay-nearby',className:'stay'};
   document.documentElement.dataset.tdRootHydrated='1';listeners['texasdefined:root-hydrated']();
   callback([{type:'childList',target,addedNodes:[added],removedNodes:[]}]);
@@ -1462,4 +1462,72 @@ test('unsigned Angi hydration repair retains original 18 article cases with exac
   for(const extra of ['src/routes/corporate-events.tsx',ANGI_CUMULATIVE_REGISTRATION[0]])assert.throws(()=>readerSeoPaths([...ANGI_CUMULATIVE_REGISTRATION,extra]),/exact cumulative/);
   assert.deepEqual(readerSeoPaths(BATTLESHIP_CUMULATIVE_REGISTRATION),plan.readerSeoPages);
   assert.deepEqual(readerSeoPaths(BATTLESHIP_DIAGNOSTIC_REGISTRATION),['/article/battleship-texas-bb-35-history-restoration']);
+});
+
+test('Battleship diagnostic drains queued records at event boundaries and retains only structural evidence',()=>{
+  const raw=readFileSync('scripts/ci/battleship-hydration-diagnostic.mjs','utf8').replace(/^export /,'');
+  const listeners={},body={nodeType:1,tagName:'BODY',id:'',className:'',closest:()=>null};
+  const main={nodeType:1,tagName:'MAIN',id:'main',className:'',parentElement:body,closest:()=>main,childNodes:[]};
+  const target={nodeType:1,tagName:'DIV',id:'article',className:'',parentElement:main,closest:()=>main};
+  const txt={nodeType:3,nodeName:'#text',parentElement:target,nodeValue:'not retained'};
+  const html={nodeType:1,tagName:'HTML',dataset:{},id:''};
+  const document={documentElement:html,readyState:'complete',getElementById:()=>main},window={addEventListener:(n,f)=>listeners[n]=f};
+  let callback,options,clock=0,queue=[];
+  class MutationObserver{constructor(f){callback=f;}observe(_,o){options=o;}takeRecords(){const q=queue;queue=[];return q;}}
+  new Function('document','window','MutationObserver','performance',raw+'\ninstallBattleshipHydrationTrace();')(document,window,MutationObserver,{now:()=>++clock});
+  assert.equal(options.characterData,true);assert.ok(options.attributeFilter.includes('data-td-article-hydrated-path'));
+  queue=[{type:'childList',target:body,addedNodes:[{nodeType:1,tagName:'SCRIPT',id:'new-script'}],removedNodes:[]}];
+  html.dataset.tdRootHydrated='1';listeners['texasdefined:root-hydrated']();
+  const t=window.__tdBattleshipHydrationTrace;
+  assert.equal(t.events[0].kind,'document-childlist');assert.equal(t.events[0].observedAt,'root-event');assert.equal(t.events[1].kind,'root-event');assert.deepEqual(t.events[1].snapshot.mainChildren,[]);
+  queue=[{type:'attributes',target,attributeName:'style'},{type:'characterData',target:txt}];
+  listeners.error({message:'React418 fixture',error:{stack:'synthetic'}});
+  assert.equal(t.events[2].kind,'main-attribute');assert.equal(t.events[3].kind,'main-characterdata');assert.equal(t.events[3].observedAt,'error-event');assert.equal(t.events[4].kind,'error');
+  assert.ok(!JSON.stringify(t).includes('not retained'));assert.equal(t.errors[0].article,false);assert.equal(t.milestones.length,1);
+  html.dataset.tdBattleshipArticleHydrated='1';listeners['texasdefined:battleship-article-hydrated']();assert.equal(t.milestones[1].kind,'article-event');
+  for(let i=0;i<150;i++)callback([{type:'childList',target,addedNodes:[target],removedNodes:[]}]);
+  assert.equal(t.events.length,120);assert.equal(t.errors.length,1);assert.equal(t.milestones.length,2);
+});
+
+
+test('exact cumulative eleven-path Battleship related reading repair keeps all 18 cases and standalone fixture remains scoped',()=>{
+  const files=BATTLESHIP_RELATED_CUMULATIVE_REGISTRATION;
+  assert.equal(files.length,11);assert.equal(new Set(files).size,11);
+  const expected=Object.keys(ARTICLE_META);
+  assert.deepEqual(readerSeoPaths(files),expected);
+  assert.deepEqual(readerSeoPaths([...files].reverse()),expected);
+  assert.equal(readerSeoBrowserSpecs(expected).length,18);
+  assert.deepEqual(readerSeoPaths(ANGI_CUMULATIVE_REGISTRATION),expected);
+  for(const x of BATTLESHIP_RELATED_REPAIR_FILES)assert.throws(()=>readerSeoPaths(files.filter(f=>f!==x)),/exact cumulative/);
+  for(const x of ['src/routes/corporate-events.tsx',files[0]])assert.throws(()=>readerSeoPaths([...files,x]),/exact cumulative/);
+  assert.deepEqual(readerSeoPaths(BATTLESHIP_RELATED_REPAIR_FILES),['/article/battleship-texas-bb-35-history-restoration']);
+  assert.deepEqual(readerSeoPaths([BATTLESHIP_RELATED_REPAIR_FILES[0]]),['/article/battleship-texas-bb-35-history-restoration']);
+  assert.deepEqual(readerSeoPaths([BATTLESHIP_RELATED_REPAIR_FILES[1]]),[]);
+});
+
+test('eleven article AdSense content refresh is an exact separate 18-case registration, not a broad replay',()=>{
+  const paths=Object.keys(ADSENSE_ARTICLE_PROOF);
+  assert.equal(paths.length,11);assert.equal(ADSENSE_ARTICLE_REGISTRATION.length,19);
+  assert.deepEqual(readerSeoPaths(ADSENSE_ARTICLE_REGISTRATION),paths);
+  assert.deepEqual(readerSeoPaths([...ADSENSE_ARTICLE_REGISTRATION].reverse()),paths);
+  const cases=readerSeoBrowserSpecs(paths);assert.equal(cases.length,18);
+  assert.equal(cases.filter(c=>c.width===390).length,11);
+  assert.equal(cases.filter(c=>c.width===1366).length,7);
+  assert.ok(cases.every(c=>c.origin==='https://texasdefined.com'));
+  const combined=ADSENSE_FRONTIER_CUMULATIVE_REGISTRATION;
+  assert.equal(combined.length,20);
+  assert.deepEqual(readerSeoPaths(combined),paths);
+  assert.deepEqual(readerSeoPaths([...combined].reverse()),paths);
+  assert.deepEqual(readerSeoBrowserSpecs(readerSeoPaths(combined)),cases);
+  for(const f of ADSENSE_ARTICLE_REGISTRATION.filter(x=>x!==ARTICLE_PROOF_FILE))assert.throws(()=>readerSeoPaths(combined.filter(x=>x!==f)),/isolated four-path/);
+  for(const f of ['src/routes/corporate-events.tsx','scripts/ci/production-change-scope.mjs',combined[0]])assert.throws(()=>readerSeoPaths([...combined,f]),/isolated four-path/);
+  assert.deepEqual(readerSeoPaths([combined.at(-1)]),[]);
+  for(const f of ADSENSE_ARTICLE_REGISTRATION.filter(x=>x!==ARTICLE_PROOF_FILE))assert.throws(()=>readerSeoPaths(ADSENSE_ARTICLE_REGISTRATION.filter(x=>x!==f)),/isolated four-path/);
+  assert.throws(()=>readerSeoPaths([...ADSENSE_ARTICLE_REGISTRATION,'src/routes/corporate-events.tsx']),/isolated four-path/);
+  for(const [p,row] of Object.entries(ADSENSE_ARTICLE_PROOF)){
+    assert.deepEqual(readerSeoPaths([row.owner]),[p]);
+    const d={title:'Original title',descriptions:[['Original description'],['Original description'],['Original description']],titles:[['Original title'],['Original title']],main:1,overflow:false,pageErrors:[],published:row.published,hrefs:row.sourceUrls,headings:[row.heading],footerHrefs:ADSENSE_ARTICLE_FOOTER};
+    assert.doesNotThrow(()=>validateArticleProof(p,d));
+    for(const bad of [{headings:[]},{footerHrefs:[]},{hrefs:[]},{published:'2026-12-28'},{main:0},{overflow:true},{pageErrors:['React error']},{descriptions:[['a'],['b'],['c']]},{titles:[['wrong'],['Original title']]}])assert.throws(()=>validateArticleProof(p,{...d,...bad}));
+  }
 });

@@ -35,6 +35,21 @@ export const texasFarmToMarketRoadsExplainedArticle: Article = {
   sourceUrl: "https://www.txdot.gov/projects/planning/highway-designations.html",
   internalLinks: [
     {
+      href: "https://www.txdot.gov/about/newsroom/stories/2025/fm-vs-rm-and-other-uniquely-texan-highways.html",
+      label: "TxDOT: FM vs. RM and other uniquely Texan highways",
+      description: "Dated 2025 agency route counts and explanations of FM, RM and business route names.",
+    },
+    {
+      href: "https://drivetexas.org/",
+      label: "DriveTexas highway conditions",
+      description: "Official route conditions, closures, travel impacts and available cameras.",
+    },
+    {
+      href: "https://www.txdot.gov/about/newsroom/stories/be-your-own-traffic-reporter.html",
+      label: "TxDOT guide to using DriveTexas",
+      description: "Agency instructions for using the highway conditions map before traveling.",
+    },
+    {
       href: "/explore/road-trips",
       label: "Explore Texas road trips",
       description: "Build a trip around the slower roads, small towns and landscapes between the big cities.",
@@ -146,6 +161,11 @@ export const texasFarmToMarketRoadsExplainedArticle: Article = {
     p("A route number is an administrative identity, not a promise about width, speed, scenery or traffic. One FM road may be a narrow two-lane strip with no shoulder. Another may be a divided suburban arterial. A third may cross a reservoir on a major bridge or carry heavy oilfield traffic."),
     p("For road-trip planning, that means the letters FM should not automatically translate to slow, quiet or scenic. Check the route, current construction, weather and road conditions just as you would on any other highway. The charm of the system is its variety, but that variety includes serious working roads."),
 
+    h("How to verify a route number before a trip"),
+    p("A route designation answers a different question from the road conditions map. TxDOT provides a Highway Designation Files Search from its highway designations page. Use that official record when two maps disagree about the number or endpoints. The agency glossary distinguishes the original through FM route from a Business FM route (BF) that reconnects with it and a Farm-to-Market Spur (FS) that may not continue to another state highway. An Urban Road (UR) can retain the number of the former FM or RM road in the designation records. Do not assume three map labels with the same digits describe one continuous route."),
+    p("For scale, in a December 18, 2025 explanation TxDOT reported 3,257 FM routes and 176 RM routes. Together these numbered categories total 3,433 routes at that source date. These are counts of routes, not mileage; the yearly Roadway Inventory is the better reference for miles. A redesignation or extension can change the count or length, so this is a dated snapshot rather than an assertion of current totals."),
+    list("When visiting a farm, park or historic site, record the destination’s actual entrance address, county and intersecting road rather than relying on an FM number by itself.", "If the address and map differ, consult the official highway designation and the destination operator’s directions; a business branch, spur or older route can put you in the wrong place.", "Before leaving, consult DriveTexas for closures and travel impacts, especially bridges, ice or flood-prone corridors. If a closure blocks your planned scenic segment, choose an open alternative or postpone rather than following a route around barricades.", "For a trip with an RV or trailer, confirm physical road conditions, reported restrictions and the site's entrance suitability separately. An FM shield alone cannot establish that your vehicle will fit."),
+    p("For example, if your trip planner offers a scenic FM segment and a through state highway, first check whether the places you want to visit are actually on the FM segment. Then compare driving conditions and the available entrances. If you cannot confirm them, the more direct route may make for a better trip. That is a planning example, not a claim that either class is uniformly safer or faster. The official TxDOT designation, glossary and traffic resources were consulted December 28, 2026."),
     h("The roads are a geography lesson"),
     p("The fastest highways often flatten a region into exits. FM and RM roads reveal how the state is actually stitched together. In the Panhandle, they pass grain elevators, cotton fields and ruler-straight horizons. In Central Texas, they climb limestone ridges and cross spring-fed creeks. In East Texas, they bend through pine forest and bottomland. Along the Gulf Coast, they run across rice country, prairie and low river basins. In West Texas, ranch gates and pumpjacks can outnumber houses."),
     p("That is why these roads belong in a Texas travel guide as much as they belong in a transportation manual. They are not attractions by themselves, but they are often the lines that connect the places people came to see."),

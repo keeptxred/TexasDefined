@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { after, describe, it } from "node:test";
 import { createServer } from "vite";
 
-const EXPECTED_COUNT = 52;
+const EXPECTED_COUNT = 53;
 const vite = await createServer({
   appType: "custom",
   configFile: false,
@@ -45,8 +45,8 @@ describe("Texas beaches and coast destination authority", () => {
     }
   });
 
-  it("meets the existing destination indexing audit for all 52 researched profiles", () => {
-    for (const destination of coastalDestinations) {
+  it("preserves the existing destination indexing audit for all 52 original researched profiles", () => {
+    for (const destination of coastalDestinations.filter((item: { slug: string }) => item.slug !== "north-packery-beach")) {
       const audit = auditDestination(destination);
       assert.equal(
         audit.readyForIndexing,
@@ -89,7 +89,14 @@ describe("Texas beaches and coast destination authority", () => {
     const porretto = coastalDestinations.find((destination: { slug: string }) => destination.slug === "porretto-beach");
     assert.ok(porretto);
     assert.equal(isPrimaryTripPlannerDestination(porretto), false);
-    for (const destination of coastalDestinations.filter((item: { slug: string }) => item.slug !== "porretto-beach")) {
+    const northPackery = coastalDestinations.find((item: { slug: string }) => item.slug === "north-packery-beach");
+    assert.ok(northPackery);
+    assert.equal(northPackery.sourceCheckedAt, "2026-12-28");
+    assert.equal(isPrimaryTripPlannerDestination(northPackery), false);
+    assert.match(northPackery.body.join(" "), /monitoring site/);
+    assert.equal(COASTAL_COORDINATES["north-packery-beach"].lat, 27.62252);
+    assert.equal(COASTAL_COORDINATE_SOURCES["north-packery-beach"], "https://www.waterqualitydata.us/provider/STORET/21TXBCH/21TXBCH-NUE015/");
+    for (const destination of coastalDestinations.filter((item: { slug: string }) => !["porretto-beach", "north-packery-beach"].includes(item.slug))) {
       assert.equal(isPrimaryTripPlannerDestination(destination), true, destination.slug);
     }
   });

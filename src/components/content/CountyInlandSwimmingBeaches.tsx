@@ -15,6 +15,7 @@ export function CountyInlandSwimmingBeaches({ countySlug, countyName }: { county
       {beaches.map((beach) => <li key={beach.slug} className="border-t border-border pt-4">
         <a className="font-semibold underline decoration-primary/40 underline-offset-4 hover:text-primary" href={`/explore/inland-beaches/${beach.slug}`}>{beach.name} →</a>
         <p className="mt-2 text-sm leading-6 text-muted-foreground">{beach.lake} · {beach.evidence}</p>
+        {beach.publicationStatus === "held" && <p className="mt-1 text-xs leading-6 text-muted-foreground">{beach.statusNotice}</p>}
       </li>)}
     </ul>
     <a href="/explore/inland-beaches" className="mt-6 inline-block text-sm font-semibold underline decoration-primary/40 underline-offset-4 hover:text-primary">All documented Texas inland swimming beaches →</a>

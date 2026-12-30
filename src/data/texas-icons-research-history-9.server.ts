@@ -72,12 +72,12 @@ export const TEXAS_ICON_RESEARCH_HISTORY_BATCH_9: readonly TexasIconResearchProf
     ],
     timeline: [
       { year: "c. 1819–1820", event: "Born on the southern Great Plains, probably in present-day Kansas or Oklahoma." },
-      { year: "1865", event: "Participates in negotiations surrounding the Little Arkansas Treaty." },
+      { year: "1865", event: "Signs the Little Arkansas Treaty, according to the Oklahoma Historical Society." },
       { year: "1867", event: "Represents the Kiowa at Medicine Lodge and becomes widely associated with the phrase 'Orator of the Plains.'" },
       { year: "1868–1869", event: "Is held by U.S. forces during the winter-campaign period that sought to force Plains peoples onto reservations." },
       { year: "1871", event: "Participates in the Warren Wagontrain Raid and is arrested, tried at Jacksboro and sentenced to death." },
       { year: "1871", event: "Governor Edmund J. Davis commutes Satanta's sentence to life imprisonment." },
-      { year: "1873", event: "Is paroled under conditions tied to Kiowa peace and reservation confinement." },
+      { year: "1873", event: "Is paroled in October under conditions tied to Kiowa peace and reservation confinement." },
       { year: "1874", event: "Is rearrested during the Red River War period and returned to the Texas penitentiary." },
       { year: "1878", event: "Dies by suicide at the Huntsville penitentiary on October 11." },
       { year: "1963", event: "His remains are reinterred at Fort Sill near Satank." },
@@ -108,8 +108,8 @@ export const TEXAS_ICON_RESEARCH_HISTORY_BATCH_9: readonly TexasIconResearchProf
     dek:
       "George T. Ruby became one of Reconstruction Texas's most influential Black political organizers, moving from teaching and Freedmen's Bureau school work into the 1868–69 constitutional convention, the Texas Senate, Republican organizing and Black dockworker organization in Galveston.",
     overview: [
-      "George Thompson Ruby was born free in New York in 1841 and educated in the North. Before settling in Texas he worked as a journalist and spent time in Haiti; after the Civil War he also taught in Louisiana, where a white mob beat him while he attempted to establish a Black school. Ruby moved to Galveston County in 1866 and worked with the Freedmen's Bureau school system. His connection to the Union League quickly made him a major organizer of newly enfranchised Black voters in the Texas Republican Party.",
-      "Ruby was the only Black member of the Texas delegation to the 1868 Republican National Convention and one of ten African American delegates to the Texas Constitutional Convention of 1868–69. Elected to the Texas Senate from a predominantly white district, he served in the Twelfth and Thirteenth Legislatures and became an unusually influential committee member and legislative operator. He advanced railroad, insurance and state geological-and-agricultural-survey measures while also organizing Galveston's first Labor Union of Colored Men, helping Black dockworkers obtain a larger share of waterfront employment. As Reconstruction receded, Ruby left Texas for Louisiana and continued journalism and civic work until his death in 1882."
+      "George Thompson Ruby was born free in New York in 1841 and educated in the North. Before settling in Texas he worked as a journalist and spent time in Haiti; after the Civil War he also taught in Louisiana, where a white mob beat him while he attempted to establish a Black school. Ruby moved to Galveston County in 1866 and worked with the Freedmen's Bureau school system. His connection to the Union League quickly made him a major organizer of newly enfranchised Black voters in the Texas Republican Party. A 2024 Texas Historical Commission proposed marker text records his Union League presidency in 1868, appointment as deputy collector of customs in 1869 and newspaper editing in Galveston.",
+      "Ruby was the only Black member of the Texas delegation to the 1868 Republican National Convention and among the African American delegates to the Texas Constitutional Convention of 1868–69; the Texas State Library identifies ten Black delegates, while other historical references give different totals. Elected to the Texas Senate from a predominantly white district, he served in the Twelfth and Thirteenth Legislatures and became an unusually influential lawmaker. The state archives identify his first-term Judiciary, Militia, Education and State Affairs committee assignments. He advanced railroad, insurance and state geological-and-agricultural-survey measures while also organizing Galveston's first Labor Union of Colored Men, helping Black dockworkers obtain a larger share of waterfront employment. As Reconstruction receded, Ruby left Texas for Louisiana and continued journalism and civic work until his death in 1882."
     ],
     definingWorks: [
       "Freedmen's Bureau education work",
@@ -125,8 +125,8 @@ export const TEXAS_ICON_RESEARCH_HISTORY_BATCH_9: readonly TexasIconResearchProf
       { year: "1866", event: "Moves to Galveston County and joins Freedmen's Bureau education work." },
       { year: "1868", event: "Serves as the only Black member of Texas's delegation to the Republican National Convention." },
       { year: "1868–1869", event: "Serves as a delegate to the Texas Constitutional Convention." },
-      { year: "1869", event: "Wins election to the Texas Senate from a predominantly white district." },
-      { year: "1870–1873", event: "Serves in the Twelfth and Thirteenth Legislatures and becomes one of Reconstruction Texas's most influential Black lawmakers." },
+      { year: "1869", event: "Is appointed deputy collector of customs at Galveston and wins election to the Texas Senate from a predominantly white district." },
+      { year: "1870–1874", event: "Serves in the Twelfth and Thirteenth Legislatures, from February 8, 1870 to January 13, 1874, and becomes one of Reconstruction Texas's most influential Black lawmakers." },
       { year: "1870s", event: "Organizes Black Galveston dockworkers and expands labor access on the waterfront." },
       { year: "1870s", event: "Leaves Texas as Reconstruction collapses and continues journalism and civic work in Louisiana." },
       { year: "1882", event: "Dies in New Orleans." },
@@ -145,6 +145,7 @@ export const TEXAS_ICON_RESEARCH_HISTORY_BATCH_9: readonly TexasIconResearchProf
       { label: "Texas State Library — George T. Ruby", url: "https://www.tsl.texas.gov/exhibits/forever/freedom/page7.html" },
       { label: "Texas State Library — Early African-American Senators", url: "https://www.tsl.texas.gov/treasures/giants/aalege" },
       { label: "Texas Legislative Reference Library — George Thompson Ruby", url: "https://lrl.texas.gov/legeLeaders/members/memberdisplay.cfm?memberID=4382" },
+      { label: "Texas Historical Commission — April 2024 proposed historical marker text for George Thompson Ruby", url: "https://thc.texas.gov/sites/default/files/2024-03/THC_Quarterly_HPD_April2024.pdf" },
       { label: "Handbook of Texas — George Thompson Ruby", url: "https://www.tshaonline.org/handbook/entries/ruby-george-thompson" },
     ],
     lastReviewedAt: reviewed,
@@ -157,7 +158,7 @@ export const TEXAS_ICON_RESEARCH_HISTORY_BATCH_9: readonly TexasIconResearchProf
     dek:
       "Norris Wright Cuney built Galveston waterfront labor power and became the leading Black Republican in late-nineteenth-century Texas, serving as a city alderman, federal customs collector and national party leader while fighting the rise of the lily-white movement.",
     overview: [
-      "Norris Wright Cuney was born near Hempstead in 1846, the son of white planter Philip Minor Cuney and Adeline Stuart, an enslaved Black woman. He attended a Black school in Pittsburgh before the Civil War, later returned to Texas and settled in Galveston, where he became associated with George T. Ruby and the Union League. By the early 1870s Cuney was active in Republican organization, federal customs work and Black political conventions while repeatedly representing Texas at national Republican conventions.",
+      "Norris Wright Cuney was born on May 12, 1846 at Sunnyside Plantation near Hempstead, according to the Texas Historical Commission's marker, the son of white planter Philip Minor Cuney and Adeline Stuart, an enslaved Black woman. He attended a Black school in Pittsburgh before the Civil War, later returned to Texas and settled in Galveston, where he became associated with George T. Ruby and the Union League. By the early 1870s Cuney was active in Republican organization, federal customs work and Black political conventions while repeatedly representing Texas at national Republican conventions.",
       "Cuney's power joined politics, patronage and labor organization. He served as a Galveston alderman, became Texas's Republican national committeeman in 1886 and was appointed collector of customs at Galveston in 1889, then one of the most important federal posts held by a Black southerner. On the waterfront he organized Black dockworkers into the Screwmen's Benevolent Association and pushed them into direct competition for skilled port work. He also supported public education and Prairie View. During the 1890s white Republicans intensified the lily-white effort to remove Black leadership from the party; Cuney lost national-committee control in 1896 and died in 1898."
     ],
     definingWorks: [
@@ -191,6 +192,7 @@ export const TEXAS_ICON_RESEARCH_HISTORY_BATCH_9: readonly TexasIconResearchProf
       { name: "Prairie View", context: "Black state educational institution Cuney supported as part of his broader education advocacy." },
     ],
     sources: [
+      { label: "Texas Historical Commission — Norris Wright Cuney historical marker", url: "https://atlas.thc.texas.gov/Details/5473009378" },
       { label: "Handbook of Texas — Norris Wright Cuney", url: "https://www.tshaonline.org/handbook/entries/cuney-norris-wright" },
       { label: "Texas State Library — Wild West timeline", url: "https://www.tsl.texas.gov/governors/west/index.html" },
       { label: "Handbook of Texas — African Americans and Politics", url: "https://www.tshaonline.org/handbook/entries/african-americans-and-politics" },

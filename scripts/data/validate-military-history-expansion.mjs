@@ -93,6 +93,76 @@ for (const marker of ['The Portal to Texas History', 'Texas Digital Archive', 'L
 for (const marker of ['platform.articles.list(scope)', '.filter((article) => !isLegacyCountySeriesArticle(article.slug) && isArticleIndexReady(article))', '.map((article) => ({ path: `/article/${article.slug}`']) if (!sitemap.includes(marker)) failures.push(`Article sitemap discovery contract missing: ${marker}`);
 for (const marker of ['historicAuthorityGuides', '{historicAuthorityGuides.length} routes into the statewide collection', 'Plan history by story', 'battleship-texas-bb-35-history-restoration']) if (!historyHub.includes(marker)) failures.push(`History hub presentation contract missing: ${marker}`);
 
+
+// BB35's related rail must not depend on lazy supplemental-registry execution.
+// Compare exact source objects and the actual route's first-href-wins ordering.
+{
+  const fixtureRoot = 'src/data/fixtures/';
+  const bb35 = fs.readFileSync(fixtureRoot + 'battleship-texas-bb-35-history-restoration.ts', 'utf8');
+  const uss = fs.readFileSync(fixtureRoot + 'uss-texas-1895-original-battleship.ts', 'utf8');
+  const museum = fs.readFileSync(fixtureRoot + 'military-museum-links.ts', 'utf8');
+  const route = fs.readFileSync('src/routes/article.$slug.tsx', 'utf8');
+  const key = 'battleship-texas-bb-35-history-restoration';
+  const readLink = (source) => Object.fromEntries(['href','label','description'].map((field) => {
+    const match = source.match(new RegExp(field + ': ("(?:[^"\\\\]|\\\\.)*")'));
+    if (!match) throw new Error('Missing link field ' + field);
+    return [field, JSON.parse(match[1])];
+  }));
+  const readEmbedded = (source) => {
+    const match = source.match(/internalLinks: \[([\s\S]*?)\n  \],/);
+    if (!match) throw new Error('Missing embedded links');
+    return [...match[1].matchAll(/\{\s*href:[\s\S]*?\}/g)].map((row) => readLink(row[0]));
+  };
+  const named = (source, name) => readLink(source.match(new RegExp('const ' + name + ' = (\\{[\\s\\S]*?\\});'))[1]);
+  const expansion = ['republicNavyLink','worldWarILink','womenMilitaryLink'].map((name) => named(lazy, name));
+  const museums = ['lexingtonDestination','visitorGuide'].map((name) => named(museum, name));
+  if (!lazy.includes('"' + key + '": [republicNavyLink, worldWarILink, womenMilitaryLink]') ||
+      !museum.includes('"' + key + '": [lexingtonDestination, visitorGuide]') ||
+      !repositories.includes('from "./lazy-military-history-expansion"') ||
+      !repositories.includes('newestEvergreenModulePromise ??= import("./lazy-newest-evergreen")') ||
+      !repositories.includes('const { loadNewestEvergreenArticle } = await loadNewestEvergreenModule()') ||
+      !fs.readFileSync(fixtureRoot + 'lazy-newest-evergreen.ts','utf8').includes('import "./military-museum-links"'))
+    failures.push('BB35 supplemental registry order changed; re-evaluate first-render contract');
+  if (!route.includes('const availableArticleLinks = [...embeddedInternalLinks, ...supplementalInternalLinks, ...topicallyRelevantRiverLinks]') ||
+      !route.includes('(link, index, links) => links.findIndex((item) => item.href === link.href) === index') ||
+      !route.includes('!isTexasRiversArticle && internalLinks.length > 0') ||
+      !route.includes('internalLinks.map((item) => <li key={item.href}'))
+    failures.push('BB35 related-reading renderer contract changed');
+  const dedup = (items) => items.filter((link, index, links) => links.findIndex((item) => item.href === link.href) === index);
+  const same = (a,b) => JSON.stringify(a) === JSON.stringify(b);
+  const embedded = readEmbedded(bb35);
+  const original = embedded.slice(0, 10);
+  const intended = dedup([...original, ...expansion, ...museums]);
+  if (original.length !== 10 || embedded.length !== 14 || !same(embedded, intended))
+    failures.push('BB35 must embed all four unique supplemental links in existing SSR order');
+  for (const supplement of [[], expansion, museums, [...expansion, ...museums], [...museums, ...expansion]]) {
+    if (!same(dedup([...embedded, ...supplement]), intended))
+      failures.push('BB35 related-reading href/label/description depends on registry load order');
+  }
+  // Frontier Forts failed both desktop and mobile production hydration with
+  // different related-reading lists; preserve existing unique links in SSR order.
+  const fortsKey = 'texas-frontier-forts-road-trip';
+  const forts = readEmbedded(fs.readFileSync(fixtureRoot + fortsKey + '.ts', 'utf8'));
+  const fortsExpansion = ['buffaloSoldiersLink','redRiverWarLink'].map((name) => named(lazy, name));
+  const fortsMuseum = [named(museum, 'visitorGuide')];
+  if (!lazy.includes('"' + fortsKey + '": [buffaloSoldiersLink, redRiverWarLink]') ||
+      !museum.includes('"' + fortsKey + '": [visitorGuide]') ||
+      !repositories.includes('const standaloneArticle = await loadStandaloneEvergreenArticle') ||
+      fs.readFileSync('src/data/article-internal-links.ts', 'utf8').includes('"' + fortsKey + '"'))
+    failures.push('Frontier forts supplemental registry changed; re-evaluate first-render links');
+  const fortsOriginal = forts.slice(0, 9);
+  const fortsIntended = dedup([...fortsOriginal, ...fortsExpansion, ...fortsMuseum]);
+  if (fortsOriginal.length !== 9 || forts.length !== 12 || !same(forts, fortsIntended))
+    failures.push('Frontier forts must embed all three unique supplemental links in existing SSR order');
+  for (const supplement of [[], fortsExpansion, fortsMuseum, [...fortsExpansion, ...fortsMuseum], [...fortsMuseum, ...fortsExpansion]]) {
+    if (!same(dedup([...forts, ...supplement]), fortsIntended))
+      failures.push('Frontier forts related-reading href/label/description depends on registry load order');
+  }
+  const healthy = readEmbedded(uss);
+  if (healthy.length !== 8 || dedup([...healthy, ...museums]).length !== 9)
+    failures.push('USS 1895 healthy control link contract changed');
+}
+
 if (failures.length) {
   console.error('Military history expansion validation failed:');
   for (const failure of failures) console.error(`- ${failure}`);

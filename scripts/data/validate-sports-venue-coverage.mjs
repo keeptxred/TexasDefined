@@ -384,8 +384,16 @@ for (const marker of [
   "defaultValue={search.type ?? 'other'}",
 ]) assert(partnerRouteLazy.includes(marker), `Partner form missing attribution/prefill contract: ${marker}`);
 // Preserve exact internal-path attribution and extend only to safe football pages.
-assert(partnerFunctions.includes('regex(/^\\/(?:partner-with-us|sports-venues|sports-venue\\/[a-z0-9-]+|texas-high-school-football-(?:teams|districts)\\/[a-z0-9-]+)$/)'),
-  'Partner server function must independently restrict source attribution to venue and football internal paths.');
+assert(partnerFunctions.includes("import { isPartnerSourcePath } from '@/lib/partner-search'") &&
+  partnerFunctions.includes("sourcePath: z.string().trim().max(500).refine(isPartnerSourcePath).default('/partner-with-us')"),
+  'Partner server function must enforce the shared strict source predicate rather than trust browser sanitization.');
+const { isPartnerSourcePath, parsePartnerSearch } = await import('../../src/lib/partner-search.ts');
+for (const approved of ['/partner-with-us','/sports-venues','/sports-venue/globe-life-field','/texas-high-school-football-teams/katy','/texas-high-school-football-districts/6a-19']) {
+  assert(isPartnerSourcePath(approved) && parsePartnerSearch({ source: approved }).source === approved, 'Server/router rejected approved sports attribution: ' + approved);
+}
+for (const denied of ['/sports-venue/..','/sports-venue/globe-life-field?secret=1','/sports-venue/foo/bar','//example.com/sports-venues','/admin/sports-venue/globe-life-field']) {
+  assert(!isPartnerSourcePath(denied) && parsePartnerSearch({ source: denied }).source === '/partner-with-us', 'Server/router accepted unapproved sports attribution: ' + denied);
+}
 assert(partnerQuery.includes('texas-high-school-football-(?:teams|districts)'), 'Partner source sanitization must cover the same football paths as server validation.');
 assert(partnerRoute.includes('Sports travel / local visitor business'), 'Partner form must expose a human-readable sports-travel option.');
 assert(partnerRoute.includes('Paid relationships do not buy editorial coverage, favorable rankings or changes to factual conclusions.'), 'Partner page must preserve the editorial-independence disclosure.');

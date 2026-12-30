@@ -9,6 +9,98 @@ import { parseFishingReceipt, observeFishingDocuments, verifyFishingDocuments } 
 
 const require = createRequire(import.meta.url);
 const { chromium } = require(process.env.PLAYWRIGHT_CORE_PATH || "/tmp/texasdefined-fishing-access-qa/node_modules/playwright-core");
+const axePath=require.resolve("/tmp/texasdefined-fishing-access-qa/node_modules/axe-core/axe.min.js");
+async function inspectA11y(page){
+  await page.addScriptTag({path:axePath});
+  return page.evaluate(async()=>{
+    const result=await window.axe.run({runOnly:{type:"tag",values:["wcag2a","wcag2aa","wcag21a","wcag21aa"]}});
+    return {violations:result.violations.map(v=>({id:v.id,impact:v.impact,nodes:v.nodes.map(n=>({target:n.target,summary:n.failureSummary}))})),incomplete:result.incomplete.map(v=>({id:v.id,count:v.nodes.length}))};
+  });
+}
+async function measureFishingDocument(page,response){
+  const body=await response.body();
+  assert.ok(body.byteLength>0,"missing original decoded document bytes");
+  const navigationSizes=await page.evaluate(()=>{
+    const n=performance.getEntriesByType("navigation")[0];
+    return n?{transferSize:n.transferSize,encodedBodySize:n.encodedBodySize,decodedBodySize:n.decodedBodySize,domContentLoaded:n.domContentLoadedEventEnd,load:n.loadEventEnd}:null;
+  });
+  assert.ok(navigationSizes,"missing same-navigation performance entry");
+  return {htmlBytes:body.byteLength,navigationSizes,html:body.toString("utf8")};
+}
+async function assertIndexableDocument(page,response,url){
+  assert.equal(await page.locator('link[rel="canonical"]').getAttribute("href"),url);
+  const robots=await page.locator('meta[name="robots"],meta[name="googlebot"]').evaluateAll(nodes=>nodes.map(x=>x.getAttribute("content")||"").join(" "));
+  assert.doesNotMatch(robots+" "+(response.headers()["x-robots-tag"]||""),/noindex/i);
+}
+// Compare actual canonical destinations, not their relative/absolute spelling.
+function hubLinkWitness({html,expected,canonical,mountedBase}) {
+  function hubCanonicalTarget(raw,base,path,canonical) {
+    try{return new URL(raw,base).href===new URL(path,canonical).href;}catch{return false;}
+  }
+  const read=(doc,base)=>{
+    const counts=Object.fromEntries(expected.map(path=>[path,0]));
+    let primary=0;
+    const observed=[];
+    for(const anchor of doc.querySelectorAll("a[href]")){
+      const raw=anchor.getAttribute("href"); let target;
+      try{target=new URL(raw,base);}catch{continue;}
+      for(const path of expected){
+        if(!hubCanonicalTarget(raw,base,path,canonical))continue;
+        counts[path]++;
+        if(path==="/fishing/access"&&anchor.getAttribute("data-fishing-access-hub-entry")==="primary")primary++;
+      }
+      if(target.pathname.startsWith("/fishing")&&observed.length<100)observed.push({raw,target:target.origin+target.pathname+target.search+target.hash,text:(anchor.textContent||"").trim().slice(0,100)});
+    }
+    return {counts,primary,observed};
+  };
+  const original=new DOMParser().parseFromString(html,"text/html");
+  const rawBase=original.querySelector("base[href]")?.getAttribute("href");
+  const originalBase=rawBase?new URL(rawBase,canonical).href:canonical;
+  return {original:read(original,originalBase),mounted:read(document,mountedBase||document.baseURI),
+    scripts:[...document.querySelectorAll("script[src],link[rel=modulepreload][href]")].map(x=>x.getAttribute("src")||x.getAttribute("href")).filter(Boolean).slice(0,100),
+    rootHydrated:document.documentElement.dataset.tdRootHydrated??null};
+}
+// Observe the existing root hydration marker rather than accepting only streamed SSR.
+// Mutation callbacks and the root event are observations, not a claim about every
+// unobservable intermediate React operation. Retain counters beyond the sample cap.
+function installHubHydrationWitness({expected,canonical}) {
+  const report={rootSeen:false,afterRootSamples:0,lossCount:0,samples:[]};
+  let previous="";
+  function sample(){
+    const root=document.documentElement?.dataset.tdRootHydrated==="1";
+    const main=document.getElementById("main");
+    const counts=Object.fromEntries(expected.map(path=>[path,0]));
+    let primary=0;
+    for(const anchor of document.querySelectorAll("a[href]")){
+      let target;
+      try{target=new URL(anchor.getAttribute("href"),document.baseURI).href;}catch{continue;}
+      for(const path of expected){
+        if(target!==new URL(path,canonical).href)continue;
+        counts[path]++;
+        if(path==="/fishing/access"&&anchor.getAttribute("data-fishing-access-hub-entry")==="primary")primary++;
+      }
+    }
+    const h1=main?.querySelector("h1")?.textContent?.trim()??null;
+    const pending=main?.querySelector('[role="status"]')?.textContent?.trim()??null;
+    const row={root,h1,pending,counts,primary};
+    const key=JSON.stringify(row);
+    if(key===previous)return;
+    previous=key;
+    if(root){
+      report.rootSeen=true;report.afterRootSamples++;
+      if(h1!=="Fishing in Texas"||pending==="Loading Texas fishing guide…"||expected.some(path=>counts[path]===0)||primary===0)report.lossCount++;
+    }
+    if(report.samples.length<100)report.samples.push({ms:Math.round(performance.now()),...row});
+  }
+  const observer=new MutationObserver(sample);
+  observer.observe(document,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:["data-td-root-hydrated","href","data-fishing-access-hub-entry","role"]});
+  window.addEventListener("texasdefined:root-hydrated",sample);
+  window.__tdFishingHubHydrationWitness={
+    report,
+    finish(){sample();observer.disconnect();window.removeEventListener("texasdefined:root-hydrated",sample);return report;}
+  };
+  sample();
+}
 const origin = (process.env.PRODUCTION_ORIGIN || "https://texasdefined.com").replace(/\/$/, "");
 const canonical = "https://texasdefined.com/fishing/access";
 const output = "artifacts/fishing-access-browser";
@@ -121,6 +213,14 @@ for (const { name, viewport, mobile } of cases) {
       ["Bear Creek Park", "boat ramp"],
       ["Tailrace public fishing pier", "pier"],
     ]) await listed(page, site, kind);
+    const measured=await measureFishingDocument(page,resp);
+    await assertIndexableDocument(page,resp,canonical);
+    const sourceDates=await page.locator("time[data-fishing-source-date]").evaluateAll(nodes=>nodes.map(x=>({day:x.getAttribute("datetime"),text:x.textContent})));
+    assert.ok(sourceDates.length>0,"expected actual evidenced source dates on stocked directory");
+    assert.ok(sourceDates.every(x=>/^\d{4}-\d{2}-\d{2}$/.test(x.day)&&x.text===x.day&&new Date(x.day).toISOString().slice(0,10)===x.day&&x.day<=new Date().toISOString().slice(0,10)),"invalid visible source date");
+    const ssrDates=[...measured.html.matchAll(/<time\b([^>]*)>(\d{4}-\d{2}-\d{2})<\/time>/gi)].filter(m=>/\bdata-fishing-source-date(?:=|\s|$)/i.test(m[1])).map(m=>({day:m[1].match(/\bdatetime="(\d{4}-\d{2}-\d{2})"/i)?.[1],text:m[2]}));
+    assert.deepEqual(ssrDates,sourceDates,"source evidence dates must survive hydration unchanged");
+    const accessAudit=await inspectA11y(page);
     const before = await page.evaluate(() => ({
       width: document.documentElement.scrollWidth, viewport: window.innerWidth,
       count: document.querySelectorAll("article").length,
@@ -169,7 +269,8 @@ for (const { name, viewport, mobile } of cases) {
     }
     assert.deepEqual(jsErrors, [], name + ": uncaught JavaScript exceptions");
     const documentWitness=verifyFishingDocuments(documents,origin,receipt,["/fishing/access",...(!mobile?["/fishing/access/lake-lavon-clear-lake-park"]:[])]);
-    results.push({ viewport: name, documentWitness, renderedFacilities: before.count, canonical, browserFilters: true, earlySelectionPreserved: true, sourceLinks: true, noOverflow: true, errors: jsErrors });
+    results.push({ viewport: name, documentWitness, renderedFacilities: before.count, htmlBytes:measured.htmlBytes,navigationSizes:measured.navigationSizes,sourceDateCount:sourceDates.length,a11y:accessAudit,canonical, browserFilters: true, earlySelectionPreserved: true, sourceLinks: true, noOverflow: true, errors: jsErrors });
+    if(accessAudit.violations.length) failures.push(name+" access WCAG A/AA automated violations: "+JSON.stringify(accessAudit.violations));
   } catch (error) {
     failures.push(name + ": " + String(error) + "; errors=" + jsErrors.join(";"));
     try { await page.screenshot({ path: output + "/" + name + "-failure.png", fullPage: false }); } catch {}
@@ -210,8 +311,63 @@ try {
 } finally {
   await plainContext.close();
 }
+const hubReaders=[],hubAttempts=[];
+const hubExpected=["/fishing/access","/fishing/lakes","/fishing/plan","/fishing/regulations","/corrections-policy"];
+for(const {name,viewport,mobile} of cases){
+  const context=await browser.newContext({viewport,isMobile:mobile,hasTouch:mobile});
+  await context.route(/googletagmanager|google-analytics|facebook\.com\/tr|\/api\/track/i,route=>route.abort());
+  const page=await context.newPage(), docs=observeFishingDocuments(page,origin,receipt),errors=[];
+  documentObservations.push({name:"hub-"+name,documents:docs});
+  await page.addInitScript(installHubHydrationWitness,{expected:hubExpected,canonical:origin+"/fishing"});
+  page.on("pageerror",e=>errors.push(String(e)));
+  try{
+    const response=await page.goto(origin+"/fishing",{waitUntil:"commit",timeout:45000});
+    assert.equal(response?.status(),200);
+    await page.getByRole("heading",{name:"Fishing in Texas",exact:true}).waitFor({timeout:30000});
+    await page.getByRole("heading",{name:"How we research Texas fishing",exact:true}).waitFor({timeout:45000});
+    await page.waitForLoadState("load",{timeout:30000});
+    await assertSettledResponsiveLayout(page,viewport.width,"hub "+name);
+    await assertIndexableDocument(page,response,"https://texasdefined.com/fishing");
+    const measured=await measureFishingDocument(page,response);
+    const expected=hubExpected;
+    await page.waitForFunction(()=>document.documentElement.dataset.tdRootHydrated==="1",{},{timeout:30000});
+    // Allow existing streamed hydration to settle; no extra navigation/request.
+    // The witness still requires exactly the canonical URL (no query, hash or alias).
+    await page.waitForFunction(({expected,canonical})=>expected.every(path=>[...document.querySelectorAll("a[href]")].some(a=>a.href===new URL(path,canonical).href)),{expected,canonical:origin+"/fishing"},{timeout:4000}).catch(()=>{});
+    const links=await page.evaluate(hubLinkWitness,{html:measured.html,expected,canonical:origin+"/fishing"});
+    const attempt={viewport:name,htmlBytes:measured.htmlBytes,navigationSizes:measured.navigationSizes,linkWitness:links};hubAttempts.push(attempt);
+    assert.equal(links.rootHydrated,"1","missing actual root hydration marker");
+    for(const path of expected){
+      assert.ok(links.mounted.counts[path]>0,"missing mounted hub link "+path);
+      assert.ok(links.original.counts[path]>0,"missing SSR hub link "+path);
+    }
+    assert.ok(links.mounted.primary>0&&links.original.primary>0,"missing current primary canonical access navigation witness");
+    for(const needle of ["How we research Texas fishing","Texas Parks and Wildlife Department","a measured chance of catching fish","Confirm conditions with the site operator"]){
+      assert.ok(measured.html.includes(needle)||measured.html.includes(needle.replaceAll("'","&#x27;")),"missing SSR source/visitor guidance "+needle);
+      assert.ok((await page.locator("body").innerText()).includes(needle),"missing visible source/visitor guidance "+needle);
+    }
+    const a11y=await inspectA11y(page);
+    const witness=verifyFishingDocuments(docs,origin,receipt,["/fishing"]);
+    hubReaders.push({viewport:name,htmlBytes:measured.htmlBytes,navigationSizes:measured.navigationSizes,links:expected,a11y,errors,witness});
+    if(a11y.violations.length||errors.length)failures.push("hub "+name+" WCAG/browser defects "+JSON.stringify({a11y,errors}));
+    await page.screenshot({path:output+"/hub-"+name+".png",fullPage:false,animations:"disabled"});
+    attempt.hydrationTrace=await page.evaluate(()=>window.__tdFishingHubHydrationWitness.finish());
+    assert.equal(attempt.hydrationTrace.rootSeen,true,"actual root event/marker missing");
+    assert.ok(attempt.hydrationTrace.afterRootSamples>0,"no observed hydrated DOM state");
+    assert.equal(attempt.hydrationTrace.lossCount,0,"post-root hub content or canonical link loss");
+  }catch(error){
+    failures.push("hub "+name+": "+String(error));
+    try{
+      const hydrationTrace=await page.evaluate(()=>window.__tdFishingHubHydrationWitness?.finish());
+      let attempt=hubAttempts.find(a=>a.viewport===name);if(!attempt){attempt={viewport:name};hubAttempts.push(attempt);}
+      attempt.hydrationTrace=hydrationTrace;
+    }catch{}
+    try{await page.screenshot({path:output+"/hub-"+name+"-failure.png",fullPage:false,animations:"disabled"});}catch{}
+  }
+  finally{await context.close();}
+}
 await browser.close();
-const report = { checkedAt: new Date().toISOString(), origin, canonical, receipt, documentObservations, results, nativeNoJavaScript, nativeDocumentWitness, failures, conditions: "Ordinary public URL; observed apex document responses are Worker-bound, no separate closing request or direct-origin claim; real desktop/mobile Chrome; retained streamed select, source-labeled access rows, four filters, detail isolation and native form submission without JavaScript" };
+const report = { checkedAt: new Date().toISOString(), origin, canonical, receipt, documentObservations, results, hubReaders, hubAttempts, nativeNoJavaScript, nativeDocumentWitness, failures, conditions: "Ordinary public URL; observed apex document responses are Worker-bound, no separate closing request or direct-origin claim; real desktop/mobile Chrome; retained streamed select, source-labeled access rows, four filters, detail isolation and native form submission without JavaScript" };
 await writeFile(output + "/report.json", JSON.stringify(report, null, 2) + "\n");
 console.log(JSON.stringify(report));
 assert.deepEqual(failures, [], "Fishing access real-browser acceptance failed");
