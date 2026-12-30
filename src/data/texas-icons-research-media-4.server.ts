@@ -44,7 +44,7 @@ export const TEXAS_ICON_RESEARCH_MEDIA_BATCH_4: readonly TexasIconResearchProfil
     dek: "El Paso-born Gene Roddenberry moved from wartime aviation and police work into television writing, ultimately creating Star Trek and one of popular culture's most durable visions of a pluralistic technological future.",
     overview: [
       "Eugene Wesley Roddenberry was born in El Paso, Texas, in 1921. His family moved to Los Angeles while he was young, so the Texas portion of his biography is brief but genuine. During World War II he served as an Army Air Forces B-17 pilot, then flew commercially before joining the Los Angeles Police Department while writing television scripts on the side.",
-      "Roddenberry developed Star Trek after years of western and dramatic television writing. The original series premiered in 1966 and used science fiction to address war, prejudice, political power and social change in ways conventional television often avoided. Later Star Trek series and films expanded that universe far beyond Roddenberry's direct production tenure.",
+      "Roddenberry developed Star Trek after years of western and dramatic television writing, including producing The Lieutenant, a 1963 series that ran for one season. The original series premiered in 1966 and used science fiction to address war, prejudice, political power and social change in ways conventional television often avoided. Later Star Trek series and films expanded that universe far beyond Roddenberry's direct production tenure.",
     ],
     definingWorks: ["Star Trek", "The Lieutenant", "Star Trek: The Next Generation", "Have Gun — Will Travel scripts", "Star Trek franchise concept"],
     timeline: [

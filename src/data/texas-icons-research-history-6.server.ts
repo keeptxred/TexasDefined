@@ -59,7 +59,7 @@ export const TEXAS_ICON_RESEARCH_HISTORY_BATCH_6: readonly TexasIconResearchProf
       "Kingsville attorney and educator Irma Rangel became the first Mexican American woman elected to the Texas Legislature in 1976 and spent more than a quarter century using that seat to expand South Texas higher-education access and representation.",
     overview: [
       "Irma Lerma Rangel was born in Kingsville in 1931. She earned a degree from Texas A&I University, worked as a teacher in Texas, California and Venezuela, and later graduated from St. Mary's University School of Law. After legal work that included service as an assistant district attorney in Corpus Christi, she returned to Kingsville, opened a law practice and entered electoral politics.",
-      "Rangel won election to the Texas House in 1976, becoming the first Mexican American woman elected to the Texas Legislature. She served continuously until her death in 2003. Education became one of her defining policy areas: she helped push the South Texas Border Initiative to expand university programs and funding in historically underserved parts of the state, chaired the House Higher Education Committee and supported the legislation that created the Texas A&M Health Science Center Irma Lerma Rangel College of Pharmacy. She also coauthored the state's Top Ten Percent admissions law after federal litigation altered the use of race in university admissions.",
+      "Rangel won election to the Texas House in 1976, becoming the first Mexican American woman elected to the Texas Legislature. Her continuous service ran from January 11, 1977, to her death on March 18, 2003, as recorded by the Texas Legislative Reference Library. Education became one of her defining policy areas: she helped push the South Texas Border Initiative to expand university programs and funding in historically underserved parts of the state, chaired the House Higher Education Committee and supported the legislation that created the Texas A&M Health Science Center Irma Lerma Rangel College of Pharmacy. She also coauthored the state's Top Ten Percent admissions law after federal litigation altered the use of race in university admissions. Her legislative and legal papers are preserved by Texas A&M University–Kingsville's South Texas Archives, including records of constituent correspondence.",
     ],
     definingWorks: [
       "First Mexican American woman elected to the Texas Legislature",
@@ -93,6 +93,7 @@ export const TEXAS_ICON_RESEARCH_HISTORY_BATCH_6: readonly TexasIconResearchProf
       { label: "Texas Legislative Reference Library — Irma Rangel", url: "https://www.lrl.texas.gov/legeleaders/members/memberdisplay.cfm?memberID=227" },
       { label: "Texas State Cemetery — Irma Lerma Rangel", url: "https://cemetery.texas.gov/locate-a-plot/plotholder/irma-lerma-rangel" },
       { label: "Texas Legislature — House Resolution 1125 honoring Irma Rangel", url: "https://capitol.texas.gov/tlodocs/89R/billtext/html/HR01125I.HTM" },
+      { label: "South Texas Archives — Irma Lerma Rangel collection finding aid", url: "https://archives.tamuk.edu/findingaid/CD30011D-3D9B-1B42-B2F6-F3ED42D415D5/" },
       { label: "Handbook of Texas — Irma Lerma Rangel", url: "https://www.tshaonline.org/handbook/entries/rangel-irma-lerma" },
     ],
     lastReviewedAt: reviewed,
@@ -106,11 +107,11 @@ export const TEXAS_ICON_RESEARCH_HISTORY_BATCH_6: readonly TexasIconResearchProf
       "Houston NAACP organizer Lulu B. White helped destroy Texas's white primary, recruited Heman Sweatt for the university-integration challenge that became Sweatt v. Painter, and built one of the South's strongest local civil-rights organizations.",
     overview: [
       "Lulu Belle Madison White was born in Elmo, Texas, around the turn of the twentieth century; modern institutional sources differ between 1899 and 1900. She attended Butler College and Prairie View College, became a teacher and moved to Houston, where her husband Julius White was already active in voting-rights litigation and the NAACP. She eventually left teaching to work full time in the civil-rights movement.",
-      "White became president of the Houston NAACP in 1939 and its first paid executive secretary in 1943. Under her fundraising and organizing leadership, the branch became one of the largest in the South. She worked against the Texas white primary and, after the Supreme Court's 1944 Smith v. Allwright ruling, helped organize Black voter education. In 1945 White recruited Heman Marion Sweatt as the plaintiff challenging exclusion from the University of Texas School of Law; the resulting Sweatt v. Painter decision became a major constitutional precedent on the path toward Brown v. Board of Education. Her work also included equal teacher pay, statewide chapter organizing and investigations of racial discrimination.",
+      "White became president of the Houston NAACP in 1939 and in 1943 became its first paid female executive secretary, as described by Humanities Texas. Under her fundraising and organizing leadership, the branch became one of the largest in the South. She worked against the Texas white primary and, after the Supreme Court's 1944 Smith v. Allwright ruling, helped organize Black voter education. In 1945 White recruited Heman Marion Sweatt as the plaintiff challenging exclusion from the University of Texas School of Law; the resulting Sweatt v. Painter decision became a major constitutional precedent on the path toward Brown v. Board of Education. Her work also included equal teacher pay, statewide chapter organizing and investigations of racial discrimination.",
     ],
     definingWorks: [
       "Houston NAACP presidency",
-      "First paid executive secretary of the Houston NAACP",
+      "First paid female executive secretary of the Houston NAACP",
       "Campaign against the Texas white primary",
       "Post-Smith v. Allwright voter education",
       "Recruitment and support of Heman Sweatt in Sweatt v. Painter",
@@ -120,7 +121,7 @@ export const TEXAS_ICON_RESEARCH_HISTORY_BATCH_6: readonly TexasIconResearchProf
       { year: "c. 1900", event: "Born in Elmo, Texas; authoritative modern sources differ between 1899 and 1900." },
       { year: "1930s", event: "Leaves teaching for full-time NAACP and voting-rights work." },
       { year: "1939", event: "Becomes president of the Houston NAACP." },
-      { year: "1943", event: "Becomes the Houston branch's first paid executive secretary as the organization expands dramatically." },
+      { year: "1943", event: "Becomes the Houston branch's first paid female executive secretary as the organization expands dramatically." },
       { year: "1944", event: "Smith v. Allwright ends the white primary and White helps organize Black voter participation." },
       { year: "1945", event: "Recruits Heman Sweatt for the University of Texas law-school integration challenge." },
       { year: "1950", event: "The U.S. Supreme Court rules for Sweatt in Sweatt v. Painter." },
@@ -197,7 +198,7 @@ export const TEXAS_ICON_RESEARCH_HISTORY_BATCH_6: readonly TexasIconResearchProf
     dek:
       "Panhandle ranch woman and former teacher Mary Ann 'Molly' Goodnight helped sustain the JA Ranch community and urged Charles Goodnight to save orphaned southern-plains bison calves, creating the nucleus of a herd whose descendants survive today as the Texas State Bison Herd.",
     overview: [
-      "Mary Ann Dyer Goodnight was born in Tennessee in 1839 and came to Texas as a teenager. After the deaths of her parents she helped care for younger siblings and worked as a teacher. She married cattleman Charles Goodnight in 1870, lived for several years in Colorado and moved with him to the Texas Panhandle as the JA Ranch developed in the Palo Duro country. Contemporary and later accounts remembered her as a central social presence in an isolated ranch community, providing education, nursing, hospitality and support to workers and neighboring families.",
+      "Mary Ann Dyer Goodnight was born in Tennessee in 1839 and came to Texas as a teenager. After the deaths of her parents she supported younger brothers through teaching in Weatherford, according to the Texas Historical Commission's ranch history. She married cattleman Charles Goodnight in 1870, lived for several years in Colorado and moved with him to the Texas Panhandle as the JA Ranch developed in the Palo Duro country. Contemporary and later accounts remembered her as a central social presence in an isolated ranch community, providing education, nursing, hospitality and support to workers and neighboring families.",
       "Molly Goodnight also played a documented role in the preservation of southern-plains bison. Texas Parks & Wildlife states that in 1878 she urged Charles Goodnight to capture orphaned calves as commercial hide hunting drove bison toward extermination. The calves formed the nucleus of the Goodnight Herd, which grew into the hundreds. Descendants of that herd later contributed to the Texas State Bison Herd now managed at Caprock Canyons State Park. Conservation involved many people and later state management, but official Texas sources specifically credit Mary Ann Goodnight's urging as a starting point in the Goodnight herd story.",
     ],
     definingWorks: [
@@ -231,6 +232,7 @@ export const TEXAS_ICON_RESEARCH_HISTORY_BATCH_6: readonly TexasIconResearchProf
     sources: [
       { label: "Handbook of Texas — Mary Ann Dyer 'Molly' Goodnight", url: "https://www.tshaonline.org/handbook/entries/goodnight-mary-ann-dyer-molly" },
       { label: "Texas Parks & Wildlife — The Story of the Bison", url: "https://tpwd.texas.gov/state-parks/caprock-canyons/bison/story" },
+      { label: "Texas Historical Commission — Goodnight Ranch History", url: "https://thc.texas.gov/state-historic-sites/goodnight-ranch/goodnight-ranch-history" },
       { label: "Texas Historical Commission — Goodnight Ranch Visitor Guide", url: "https://thc.texas.gov/sites/default/files/2023-12/GoodnightRanch_VisitorsGuide.pdf" },
       { label: "Texas Historical Commission — Charles and Mary Ann Goodnight Ranch House nomination", url: "https://atlas.thc.texas.gov/NR/pdfs/07000988/07000988.pdf" },
     ],

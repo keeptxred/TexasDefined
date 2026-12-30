@@ -240,12 +240,12 @@ export const TEXAS_ICON_RESEARCH_MUSIC_BATCH_4: readonly TexasIconResearchProfil
     dek:
       "Lydia Mendoza carried a twelve-string guitar and a family borderlands repertoire into one of the first sustained solo careers by a Mexican American woman in recorded popular music, becoming La Alondra de la Frontera and a foundational Texas voice.",
     overview: [
-      "Lydia Mendoza was born in Houston in 1916 and grew up in a mobile Mexican American family whose work and music crossed Texas and northern Mexico. Her mother taught the children to read and play music at home, and the Mendoza family performed in restaurants, barbershops and other informal spaces around the Lower Rio Grande Valley before recording together in the late 1920s.",
-      "Mendoza's 1934 solo recording Mal Hombre made her a major Spanish-language recording star. She toured widely for Mexican American audiences and later performed solo with a twelve-string guitar, using fingerstyle techniques that made accompaniment part of her signature. The National Endowment for the Arts included her in the first class of National Heritage Fellows in 1982; she later received the National Medal of Arts and continued to be recognized as La Alondra de la Frontera and La Cancionera de los Pobres.",
+      "Lydia Mendoza was born in Houston in May 1916 (the National Endowment for the Arts records May 13, while Yolanda Broyles-González's Library of Congress registry essay records May 31) and grew up in a mobile Mexican American family whose work and music crossed Texas and northern Mexico. Her mother taught the children to read and play music at home, and the Mendoza family performed in restaurants, barbershops and other informal spaces around the Lower Rio Grande Valley before recording together in the late 1920s.",
+      "Mendoza's 1934 solo recording Mal Hombre made her a major Spanish-language recording star and was selected for the National Recording Registry in 2010. She toured widely for Mexican American audiences and later performed solo with a twelve-string guitar, using fingerstyle techniques that made accompaniment part of her signature. The National Endowment for the Arts included her in the first class of National Heritage Fellows in 1982; she later received the National Medal of Arts and continued to be recognized as La Alondra de la Frontera and La Cancionera de los Pobres.",
     ],
     definingWorks: ["Mal Hombre", "La Alondra de la Frontera", "twelve-string guitar style", "La Familia Mendoza", "National Heritage Fellowship", "Texas-Mexican border repertoire"],
     timeline: [
-      { year: "1916", event: "Born in Houston on May 13." },
+      { year: "1916", event: "Born in Houston in May; NEA and the Library of Congress registry essay differ on the exact day." },
       { year: "1920s", event: "Performs with her family across South Texas and the borderlands." },
       { year: "1928", event: "The Okeh label records La Familia Mendoza in San Antonio, according to the NEA biography." },
       { year: "1934", event: "Records Mal Hombre as a solo artist and becomes a major regional star." },
@@ -268,6 +268,7 @@ export const TEXAS_ICON_RESEARCH_MUSIC_BATCH_4: readonly TexasIconResearchProfil
       { label: "National Endowment for the Arts — Lydia Mendoza", url: "https://www.arts.gov/honors/heritage/lydia-mendoza" },
       { label: "Smithsonian Folkways — First Queen of Tejano Music", url: "https://folkways.si.edu/lydia-mendoza/first-queen-of-tejano-music/latin-world/music/album/smithsonian" },
       { label: "Smithsonian Folkways — Vida Mía 1934–1939", url: "https://folkways.si.edu/lydia-mendoza/vida-mia-1934-1939/latin-world/music/album/smithsonian" },
+      { label: "Library of Congress — Mal Hombre National Recording Registry essay", url: "https://lcweb2.loc.gov/static/programs/national-recording-preservation-board/documents/MalHombre.pdf" },
       { label: "Handbook of Texas — Lydia Mendoza", url: "https://www.tshaonline.org/handbook/entries/mendoza-lydia" },
     ],
     lastReviewedAt: reviewed,

@@ -116,7 +116,15 @@ test('actual all-220 icon route metadata: exact corrected cohort, original head/
       assert(next.result.meta.some(x=>x.name==='robots'&&x.content.startsWith('index, follow')),slug+' original own-route indexing policy');
       if(Object.hasOwn(fullMap,slug)){
         assert.equal(description,fullMap[slug]);
-        assert.notEqual(cleanMetaDescription(prev.raw.description),prev.raw.description,slug+' actual prior clipping');
+        // The factual source repair can itself eliminate an earlier clipped dek.
+        // Prove the historic failure with its exact frozen pre-repair source,
+        // while continuing full parity against today's corrected narrative.
+        if(slug==='kamaru-usman'){
+          const historicalInput={...input,icon:{...input.icon,summary:"Nigeria-born, Dallas-raised Kamaru Usman developed into an elite wrestler before becoming UFC welterweight champion; in July 2026 he remained active and won at middleweight."},researchProfile:{...input.researchProfile,dek:"Nigeria-born, Dallas-raised Kamaru Usman developed into an elite wrestler before becoming UFC welterweight champion; in July 2026 he remained active and won at middleweight."}};
+          const historical=original(historicalInput);
+          assert.notEqual(cleanMetaDescription(historical.raw.description),historical.raw.description,slug+' exact historic clipping');
+          assert.equal(cleanMetaDescription(prev.raw.description),prev.raw.description,slug+' corrected factual dek is complete');
+        }else assert.notEqual(cleanMetaDescription(prev.raw.description),prev.raw.description,slug+' actual prior clipping');
         assert.notEqual(descriptionFor(prev.result,'description'),description,slug+' rendered description repair');
         changed.push(slug);
       }else{

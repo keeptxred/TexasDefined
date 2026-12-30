@@ -61,7 +61,7 @@ export const TEXAS_ICON_RESEARCH_HISTORY_BATCH_5: readonly TexasIconResearchProf
     dek:
       "Quanah Parker emerged from Quahada Comanche resistance on the Southern Plains into a powerful reservation-era political leader who negotiated with federal officials, cattlemen and presidents while defending Comanche interests and maintaining important cultural traditions.",
     overview: [
-      "Quanah Parker was born in the mid-nineteenth century, probably in what is now Oklahoma, to Comanche leader Peta Nocona and Naduah, the Comanche woman born Cynthia Ann Parker. He grew up during the final decades in which Comanche bands controlled large areas of the Southern Plains. As a young Quahada warrior he took part in resistance to U.S. expansion and buffalo-hunter incursions, including the 1874 attack at Adobe Walls during the conflict that became the Red River War.",
+      "Quanah Parker was born in the mid-nineteenth century, probably in what is now Oklahoma (the National Park Service gives about 1848 in the Wichita Mountains; the Oklahoma Historical Society gives about 1852), to Comanche leader Peta Nocona and Naduah, the Comanche woman born Cynthia Ann Parker. He grew up during the final decades in which Comanche bands controlled large areas of the Southern Plains. As a young Quahada warrior he took part in resistance to U.S. expansion and buffalo-hunter incursions, including the 1874 attack at Adobe Walls during the conflict that became the Red River War.",
       "After the Red River War broke the ability of the remaining free-roaming Southern Plains bands to continue armed resistance, Quanah and his people surrendered at Fort Sill in 1875. On the reservation he became an influential intermediary and political leader. He advocated for his people before federal authorities, supported education and economic adaptation, participated in cattle leasing and ranching, and preserved elements of Comanche identity including long hair, plural marriage and peyote religious practice. Federal officials and later Comanche institutions used different leadership titles for him; institutional histories variously describe him as a principal chief, last official principal chief or leading Comanche figure, so this profile does not flatten that complexity into a single uncontested 'last chief' claim.",
     ],
     definingWorks: [
@@ -80,7 +80,7 @@ export const TEXAS_ICON_RESEARCH_HISTORY_BATCH_5: readonly TexasIconResearchProf
       { year: "1875", event: "Quanah and the Quahada surrender at Fort Sill and move onto the reservation." },
       { year: "1880s–1900s", event: "Becomes a nationally known Comanche political leader, rancher and intermediary with federal officials and cattlemen." },
       { year: "1909", event: "Writes Texas Governor Thomas Campbell seeking protection to return for the removal and reburial of his mother's remains." },
-      { year: "1911", event: "Dies at the Star House near Cache, Oklahoma." },
+      { year: "1911", event: "Dies on February 23 at the Star House near Cache, Oklahoma, and is buried at Fort Sill." },
     ],
     legacy: [
       "Quanah Parker's significance lies partly in the dramatic change in the world around him. He was a warrior in a society defending the Comancheria from military conquest and settlement, then became one of the most visible Comanche leaders navigating allotment, reservation government, cattle leases and federal pressure.",
@@ -109,7 +109,7 @@ export const TEXAS_ICON_RESEARCH_HISTORY_BATCH_5: readonly TexasIconResearchProf
       "Lady Bird Johnson turned a lifelong attachment to Texas landscapes into a broad public program of conservation, urban environmental improvement and highway beautification, then continued that work for decades through Austin civic projects and native-plant preservation.",
     overview: [
       "Claudia Alta Taylor, known throughout her life as Lady Bird, was born in Karnack, Texas, in 1912. She earned degrees in history and journalism from the University of Texas and married Lyndon B. Johnson in 1934. She was not simply a ceremonial political spouse: she invested in and managed a successful Austin broadcasting business, campaigned extensively during her husband's career and became one of his closest political and personal advisers.",
-      "As first lady from 1963 to 1969, Johnson made conservation and the quality of the built environment central to her public work. Her beautification campaign included parks, historic preservation, clean water, clean air, urban improvement and roadside landscapes — a broader agenda than the popular image of planting wildflowers alone. The Highway Beautification Act of 1965 became closely associated with her advocacy. After the White House she served on the University of Texas System Board of Regents, helped shape Austin's Town Lake beautification effort and, in 1982, founded the National Wildflower Research Center, later renamed the Lady Bird Johnson Wildflower Center.",
+      "As first lady from 1963 to 1969, Johnson made conservation and the quality of the built environment central to her public work. Her beautification campaign included parks, historic preservation, clean water, clean air, urban improvement and roadside landscapes — a broader agenda than the popular image of planting wildflowers alone. In Washington, D.C., her coalition included neighborhood groups, the Department of the Interior and the Committee for a More Beautiful Capital. The Highway Beautification Act, signed on October 22, 1965, became closely associated with her advocacy. After the White House she served on the University of Texas System Board of Regents, helped shape Austin's Town Lake beautification effort and, in 1982, founded the National Wildflower Research Center, later renamed the Lady Bird Johnson Wildflower Center.",
     ],
     definingWorks: [
       "National beautification and conservation advocacy as first lady",
@@ -128,7 +128,9 @@ export const TEXAS_ICON_RESEARCH_HISTORY_BATCH_5: readonly TexasIconResearchProf
       { year: "1965", event: "Makes national beautification a major agenda as the Highway Beautification Act becomes law." },
       { year: "1969", event: "Leaves the White House and continues conservation, civic and historic-preservation work." },
       { year: "1971", event: "Begins a six-year term on the University of Texas System Board of Regents." },
+      { year: "1977", event: "Receives the Presidential Medal of Freedom." },
       { year: "1982", event: "Founds the National Wildflower Research Center in Austin." },
+      { year: "1988", event: "Receives the Congressional Gold Medal." },
       { year: "2007", event: "Dies in Austin and is buried at the Johnson Family Cemetery at the LBJ Ranch." },
     ],
     legacy: [
@@ -158,7 +160,7 @@ export const TEXAS_ICON_RESEARCH_HISTORY_BATCH_5: readonly TexasIconResearchProf
       "Rick Perry moved from a West Texas farm and Air Force service through the Texas House, agriculture commission and lieutenant governorship to more than fourteen years as governor — still the longest tenure in Texas history — before serving as U.S. secretary of energy.",
     overview: [
       "James Richard Perry was born in Haskell, Texas, in 1950 and graduated from Texas A&M University in 1972. He then served in the U.S. Air Force, flying C-130 transport aircraft, before returning to Texas. Perry entered the Texas House as a Democrat in 1985, changed parties in 1989, won election as agriculture commissioner in 1990 and became lieutenant governor in 1999.",
-      "Perry became governor on December 21, 2000, when George W. Bush resigned to assume the presidency. He subsequently won elections in 2002, 2006 and 2010 and remained governor until January 20, 2015. That span of more than fourteen years remains the longest gubernatorial tenure in Texas history. Perry also sought the Republican presidential nomination in the 2012 and 2016 cycles. In 2017 the U.S. Senate confirmed him as the 14th secretary of energy; he served until December 2019. A neutral historical profile of his Texas tenure requires separating the office chronology and policy era from partisan assessments of his record.",
+      "Perry became governor on December 21, 2000, when George W. Bush resigned to assume the presidency. He subsequently won elections in 2002, 2006 and 2010 and remained governor until January 20, 2015. That span of more than fourteen years remains the longest gubernatorial tenure in Texas history. Perry also sought the Republican presidential nomination in the 2012 and 2016 cycles. The U.S. Senate confirmed him as the 14th secretary of energy on March 2, 2017; Department of Energy records date his term from March 2, 2017 through December 1, 2019. A neutral historical profile of his Texas tenure requires separating the office chronology and policy era from partisan assessments of his record.",
     ],
     definingWorks: [
       "Texas House of Representatives service",
@@ -174,12 +176,12 @@ export const TEXAS_ICON_RESEARCH_HISTORY_BATCH_5: readonly TexasIconResearchProf
       { year: "1985", event: "Begins service in the Texas House of Representatives." },
       { year: "1989", event: "Changes party affiliation from Democratic to Republican." },
       { year: "1991", event: "Begins service as Texas agriculture commissioner." },
-      { year: "1999", event: "Takes office as lieutenant governor of Texas." },
+      { year: "1999", event: "Takes office as lieutenant governor of Texas on January 19." },
       { year: "2000", event: "Succeeds George W. Bush as governor on December 21." },
       { year: "2002–2010", event: "Wins three gubernatorial elections and extends his tenure through January 2015." },
       { year: "2011–2015", event: "Runs in two Republican presidential nomination cycles." },
       { year: "2017", event: "Is sworn in as the 14th U.S. secretary of energy." },
-      { year: "2019", event: "Concludes service as secretary of energy." },
+      { year: "2019", event: "Concludes service as secretary of energy on December 1." },
     ],
     legacy: [
       "Perry's unusually long governorship makes him a central figure in the political transformation of early twenty-first-century Texas. His tenure encompassed repeated legislative sessions, economic and population growth, major debates over education, infrastructure, health policy, criminal justice and state-federal relations, and the consolidation of Republican control of statewide government.",
@@ -207,8 +209,8 @@ export const TEXAS_ICON_RESEARCH_HISTORY_BATCH_5: readonly TexasIconResearchProf
     dek:
       "John Connally rose from Lyndon Johnson's political organization and World War II naval service to secretary of the Navy, three terms as Texas governor and secretary of the Treasury; his wounding in the Kennedy assassination became one dramatic episode in a much longer state and national career.",
     overview: [
-      "John Bowden Connally Jr. was born near Floresville, Texas, in 1917 and earned undergraduate and law degrees at the University of Texas. He began working for Congressman Lyndon B. Johnson before finishing law school and became a major organizer in Johnson's political network. During World War II Connally served as a Navy officer and fighter director aboard aircraft carriers in the Pacific. He later returned to politics and business and briefly served as secretary of the Navy in the Kennedy administration before resigning to run for governor of Texas.",
-      "Connally served as governor from January 1963 to January 1969. He emphasized higher education, state-government modernization, tourism and cultural institutions. On November 22, 1963, he was riding in President John F. Kennedy's limousine in Dallas and was seriously wounded in the same gunfire that killed the president. After leaving the governorship, Connally became secretary of the Treasury under Richard Nixon in 1971, helped organize Democrats for Nixon in 1972 and changed his own party affiliation to Republican in 1973. He later ran unsuccessfully for the 1980 Republican presidential nomination, experienced severe financial reversals during the Texas real-estate collapse and remained a prominent public figure until his death in 1993.",
+      "John Bowden Connally Jr. was born near Floresville, Texas, in 1917 and earned undergraduate and law degrees at the University of Texas. He became UT student body president in 1938 and began working for Congressman Lyndon B. Johnson two years before completing law school in 1941, according to the Texas State Library. During World War II Connally served as a Navy officer and fighter director aboard aircraft carriers in the Pacific and left the service as a lieutenant commander. He later returned to politics and business and briefly served as secretary of the Navy in the Kennedy administration before resigning to run for governor of Texas.",
+      "Connally served as governor from January 1963 to January 1969. He emphasized higher education, state-government modernization, tourism and cultural institutions, including improved university doctoral programs and San Antonio's HemisFair '68. On November 22, 1963, he was riding in President John F. Kennedy's limousine in Dallas and was seriously wounded in the same gunfire that killed the president. After leaving the governorship, Connally became secretary of the Treasury under Richard Nixon in 1971, helped organize Democrats for Nixon in 1972 and changed his own party affiliation to Republican in 1973. He later ran unsuccessfully for the 1980 Republican presidential nomination, experienced severe financial reversals during the Texas real-estate collapse and remained a prominent public figure until his death in 1993.",
     ],
     definingWorks: [
       "Political management for Lyndon B. Johnson",
@@ -243,6 +245,7 @@ export const TEXAS_ICON_RESEARCH_HISTORY_BATCH_5: readonly TexasIconResearchProf
     ],
     sources: [
       { label: "Texas State Library and Archives Commission — John Connally", url: "https://www.tsl.texas.gov/governors/modern/index.html" },
+      { label: "Texas State Library — John Connally student and early political career", url: "https://www.tsl.texas.gov/governors/modern/connally-p11.html" },
       { label: "Handbook of Texas — John Bowden Connally Jr.", url: "https://www.tshaonline.org/handbook/entries/connally-john-bowden-jr" },
       { label: "Texas Legislative Reference Library — Governor John Connally", url: "https://lrl.texas.gov/legeleaders/governors/govPage.cfm?governorID=37" },
       { label: "Texas State Library — John Connally photographs and biography", url: "https://www.tsl.texas.gov/governors/modern/connally-p01.html" },

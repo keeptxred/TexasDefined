@@ -110,7 +110,7 @@ export const TEXAS_ICON_RESEARCH_HISTORY_BATCH_2: readonly TexasIconResearchProf
       "Sam Rayburn rose from a Fannin County farm and the Texas House to forty-eight years in Congress, becoming the longest-serving Speaker in U.S. House history and a central legislative broker from the New Deal through the early Kennedy administration.",
     overview: [
       "Samuel Taliaferro Rayburn was born in Tennessee in 1882, but his family moved to a cotton farm near Windom in Fannin County when he was a child. He attended East Texas Normal College in Commerce, taught school and won election to the Texas House of Representatives in 1906. While serving in Austin, Rayburn studied law at the University of Texas, was admitted to the bar and eventually became speaker of the Texas House before winning election to Congress in 1912.",
-      "Rayburn entered the U.S. House in 1913 and remained there until his death in 1961. He chaired the Interstate and Foreign Commerce Committee, helped move major New Deal-era economic and rural-electrification legislation and became House Democratic leader before first taking the Speaker's chair in 1940. Across three separate periods he served more than seventeen years as Speaker, the longest total tenure in House history. He was known for coalition management and personal persuasion rather than public spectacle, while his Bonham home remained a consistent Texas base throughout his Washington career."
+      "Rayburn entered the U.S. House in 1913 and remained there until his death in 1961. He chaired the Interstate and Foreign Commerce Committee, helped move major New Deal-era economic and rural-electrification legislation and became House Democratic leader before first taking the Speaker's chair in 1940. Across three separate periods he served more than seventeen years as Speaker, the longest total tenure in House history. He was known for coalition management and personal persuasion rather than public spectacle, while Fannin County remained his Texas base. He bought 121 acres west of Bonham in 1914 and completed his family home in 1916."
     ],
     definingWorks: [
       "Texas House speaker",
@@ -134,7 +134,7 @@ export const TEXAS_ICON_RESEARCH_HISTORY_BATCH_2: readonly TexasIconResearchProf
     ],
     legacy: [
       "Rayburn's unusually long congressional tenure placed a Texan at the center of House governance across the New Deal, World War II, the early Cold War and the opening of the Kennedy presidency. His record is less about a single signature law than about the accumulation of procedural authority, committee relationships and coalition-building over decades.",
-      "Bonham remains the principal Texas landscape for interpreting Rayburn's life. His preserved home and papers connect his national legislative career to the rural North Texas community he continued to treat as home even while holding one of Washington's most powerful offices."
+      "Bonham remains the principal Texas landscape for interpreting Rayburn's life. The foundation deeded his home to the state in 1972, and the Texas Historical Commission opened it as a museum in 1975. His preserved home and papers connect his national legislative career to the rural North Texas community he continued to treat as home even while holding one of Washington's most powerful offices."
     ],
     texasPlaces: [
       { name: "Windom", context: "Fannin County community near the farm where Rayburn grew up after his family moved to Texas." },
@@ -145,7 +145,7 @@ export const TEXAS_ICON_RESEARCH_HISTORY_BATCH_2: readonly TexasIconResearchProf
     sources: [
       { label: "U.S. House History, Art & Archives — Speaker Sam Rayburn of Texas", url: "https://history.house.gov/Historical-Highlights/1851-1900/Speaker-of-the-House-Sam-Rayburn-of-Texas/" },
       { label: "Handbook of Texas — Samuel Taliaferro Rayburn", url: "https://www.tshaonline.org/handbook/entries/rayburn-samuel-taliaferro" },
-      { label: "Handbook of Texas — Sam Rayburn House State Historic Site", url: "https://www.tshaonline.org/handbook/entries/sam-rayburn-house-state-historic-site" }
+      { label: "Texas Historical Commission — Sam Rayburn House History", url: "https://thc.texas.gov/state-historic-sites/sam-rayburn-house/sam-rayburn-house-history" }
     ],
     lastReviewedAt: reviewed,
   },

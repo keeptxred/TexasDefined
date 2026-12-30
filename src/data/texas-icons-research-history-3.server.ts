@@ -40,7 +40,7 @@ export const TEXAS_ICON_RESEARCH_HISTORY_BATCH_3: readonly TexasIconResearchProf
     ],
     texasPlaces: [
       { name: "San Antonio", context: "Navarro's birthplace, lifelong political base and the city where his surviving home complex stands." },
-      { name: "Casa Navarro", context: "His 1850s San Antonio residence and office, now a state historic site interpreting his Tejano political and commercial life." },
+      { name: "Casa Navarro", context: "His 1850s San Antonio residence and office, now a state historic site and National Historic Landmark at 228 South Laredo Street." },
       { name: "Washington-on-the-Brazos", context: "Site of the 1836 convention where Navarro signed the Texas Declaration of Independence." },
       { name: "Navarro County", context: "County established in 1846 and named by the Texas Legislature in recognition of Navarro's public service." }
     ],
@@ -154,7 +154,7 @@ export const TEXAS_ICON_RESEARCH_HISTORY_BATCH_3: readonly TexasIconResearchProf
     dek:
       "Dwight D. Eisenhower was born in Denison and later served at Texas Army posts, but grew up in Kansas; his Texas connection is therefore real but bounded within a much larger military career that culminated in Allied command in World War II and two terms as the 34th president.",
     overview: [
-      "Dwight David Eisenhower was born in Denison, Texas, on October 14, 1890, while his father worked in the railroad town. The family returned to Abilene, Kansas, in 1892, and Eisenhower consistently identified that Kansas community as home. He entered West Point in 1911 and, after commissioning in 1915, served part of his early Army career at Fort Sam Houston, Camp Wilson and Leon Springs in Texas. Those connections make him a Texas-born president without justifying a claim that Texas was the main place that formed him.",
+      "Dwight David Eisenhower was born in Denison, Texas, on October 14, 1890, while his father worked in the railroad town. The family returned to Abilene, Kansas, in 1892, and Eisenhower consistently identified that Kansas community as home. He entered West Point in 1911 and, after commissioning in 1915, served part of his early Army career at Fort Sam Houston, Camp Wilson and Leon Springs in Texas. He later returned to Fort Sam Houston from June through December 1941 as chief of staff of the Third Army. Those assignments and his Denison birth do not displace the Kansas upbringing he identified as home.",
       "Eisenhower rose through the Army to become Supreme Commander of the Allied Expeditionary Force in Europe during World War II and directed the coalition that carried out the Normandy invasion and defeated Nazi Germany in the west. After the war he served as Army chief of staff, president of Columbia University and NATO's first supreme commander before winning the presidency in 1952. His two terms included the end of active fighting in Korea, construction of the Interstate Highway System, Cold War nuclear and alliance strategy, and federal enforcement of school desegregation at Little Rock. He left office in 1961 and died in 1969."
     ],
     definingWorks: [
@@ -170,13 +170,14 @@ export const TEXAS_ICON_RESEARCH_HISTORY_BATCH_3: readonly TexasIconResearchProf
       { year: "1892", event: "Moves with his family back to Abilene, Kansas." },
       { year: "1911", event: "Enters the U.S. Military Academy at West Point." },
       { year: "1915–1918", event: "Serves at Fort Sam Houston, Camp Wilson and Leon Springs during early Army assignments." },
+      { year: "1941", event: "Serves as Third Army chief of staff at Fort Sam Houston from June to December." },
       { year: "1942", event: "Takes senior U.S. command responsibility in the European theater." },
       { year: "1944", event: "Commands the Allied expedition that lands in Normandy on D-Day." },
       { year: "1945", event: "Oversees Allied operations through Germany's surrender in Europe." },
       { year: "1953", event: "Is inaugurated as the 34th president of the United States." },
       { year: "1957", event: "Uses federal authority to enforce school desegregation in Little Rock." },
       { year: "1961", event: "Leaves the presidency after two terms." },
-      { year: "1969", event: "Dies in Washington, D.C., and is buried in Abilene, Kansas." }
+      { year: "1969", event: "Dies on March 28 in Washington, D.C., and is buried in Abilene, Kansas." }
     ],
     legacy: [
       "Eisenhower's significance to Texas is narrower than the importance of most people in this roster's top ranks. Denison is his documented birthplace, and Texas also figured in his early Army service, but his childhood, political identity and presidential library are rooted in Kansas. The profile should preserve that distinction rather than inflate a birth certificate into a lifelong Texas identity.",
