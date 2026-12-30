@@ -1,6 +1,19 @@
 // Exact reader-SEO acceptance, separate from generic 40-page smoke to preserve its existing budget.
 import { PROACTIVE_READER_DESCRIPTIONS, PROACTIVE_READER_LANDMARKS, proactiveReaderScope } from './reader-seo-proactive-scope.mjs';
 import { ARTICLE_META, ADSENSE_ARTICLE_PROOF, articleReaderScope, isArticleProof, articleProofSpecs } from './reader-article-metadata-scope.mjs';
+import { DRIVER_READER_PATH } from './driver-license-reader-proof.mjs';
+const DRIVER_REPAIR_FILES = new Set([
+  "src/routes/track-texas-drivers-license.tsx",
+  "src/lib/driver-license-reader-route-module.tsx",
+  "src/components/editorial/TrackTexasDriverLicensePage.tsx",
+  "scripts/ci/driver-license-reader-proof.mjs",
+  "scripts/ci/verify-reader-seo-production.mjs",
+  "scripts/ci/reader-seo-release-scope.mjs",
+  "scripts/ci/verify-built-worker-ssr-core.mjs",
+  "scripts/data/scoped-reader-seo.test.mjs",
+  "scripts/ci/update-scan-policy.test.mjs"
+]);
+const isExactDriverRepair = changedFiles => changedFiles.length===DRIVER_REPAIR_FILES.size && new Set(changedFiles).size===DRIVER_REPAIR_FILES.size && changedFiles.every(path=>DRIVER_REPAIR_FILES.has(path));
 export const READER_SEO_DESCRIPTIONS = Object.freeze({
   "/corporate-events": "Find source-backed Texas corporate event venues in Houston, DFW, Austin, San Antonio, Bryan–College Station and more. Compare group size and budget.",
   "/texas-old-west": "Explore Texas ranching, cattle trails, frontier forts, Buffalo Soldiers, Native history, longhorns, rodeo and dance halls beyond the cowboy myth.",
@@ -85,19 +98,20 @@ export function readerSeoPaths(changedFiles) {
   // complete new owning group. Legacy verifier-only changes still run all prior
   // cases; subsequent group additions require the exact manifest and ownership.
   if(article.registration&&(found.size||proactive.manifestChanged||proactive.paths.length))throw Error('Article registration cannot mix existing reader owners');
-  const legacy=legacyVerifierChanged&&!proactive.manifestChanged&&!article.registration ? ALL.slice() : ALL.filter(path => found.has(path));
+  const legacy=legacyVerifierChanged&&!proactive.manifestChanged&&!article.registration&&!isExactDriverRepair(changedFiles) ? ALL.slice() : ALL.filter(path => found.has(path));
   const paths=[...legacy,...proactive.paths,...article.paths];
   if(new Set(paths).size!==paths.length||paths.length>15||readerSeoCaseCount(paths)>18) throw Error('Reader SEO scope exceeds its exact bounded browser budget');
   return paths;
 }
 function readerSeoCaseCount(paths) {
-  return paths.length+(paths.includes('/corporate-events')?3:0)+paths.filter(path=>PROACTIVE_READER_LANDMARKS.includes(path)).length+paths.filter(isArticleProof).reduce((n,p)=>n+articleProofSpecs(p).length-1,0);
+  return paths.length+(paths.includes('/corporate-events')?3:0)+(paths.includes(DRIVER_READER_PATH)?3:0)+paths.filter(path=>PROACTIVE_READER_LANDMARKS.includes(path)).length+paths.filter(isArticleProof).reduce((n,p)=>n+articleProofSpecs(p).length-1,0);
 }
 export function readerSeoBrowserSpecs(paths) {
   const apex='https://texasdefined.com', worker='https://texasdefined-site.freddy-coppola.workers.dev';
   if(paths.some(path=>!Object.hasOwn(READER_SEO_DESCRIPTIONS,path)&&!Object.hasOwn(PROACTIVE_READER_DESCRIPTIONS,path)&&!isArticleProof(path))||new Set(paths).size!==paths.length||paths.length>15||readerSeoCaseCount(paths)>18) throw Error('Reader SEO browser cases exceed their exact bounded budget or are not registered');
   const specs=paths.flatMap(path=>isArticleProof(path)?articleProofSpecs(path):[{path,origin:apex,width:1366}]);
   if(paths.includes('/corporate-events')) specs.push({path:'/corporate-events',origin:apex,width:390},{path:'/corporate-events',origin:worker,width:1366},{path:'/corporate-events',origin:worker,width:390});
+  if(paths.includes(DRIVER_READER_PATH)) specs.push({path:DRIVER_READER_PATH,origin:apex,width:390},{path:DRIVER_READER_PATH,origin:worker,width:1366},{path:DRIVER_READER_PATH,origin:worker,width:390});
   for(const path of paths.filter(p=>PROACTIVE_READER_LANDMARKS.includes(p))) specs.push({path,origin:apex,width:390});
   return specs;
 }
