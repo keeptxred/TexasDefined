@@ -11,8 +11,8 @@ export const TEXAS_TALENT_READINESS_BATCH4: Readonly<Record<string, TexasTalentR
       status: "reviewed",
       reviewedAt,
       verifiedSources: [
-        "https://capitol.texas.gov/tlodocs/85R/billtext/html/HR01731F.htm",
-        "https://www.thc.texas.gov/blog/caddo-lake-state-park-don-henley-and-east-texas-conservation",
+        "https://capitol.texas.gov/tlodocs/851/billtext/html/HR00122F.htm",
+        "https://thc.texas.gov/state-historic-sites/washington-brazos/legacy-republic-gallery",
       ],
       note: "Texas legislative and Texas Historical Commission sources were rechecked for Gilmer birth, Linden upbringing, North Texas education and Henley's long-running East Texas/Caddo Lake conservation connection.",
     },
@@ -46,7 +46,7 @@ export const TEXAS_TALENT_READINESS_BATCH4: Readonly<Record<string, TexasTalentR
       status: "reviewed",
       reviewedAt,
       verifiedSources: [
-        "https://www.grammy.com/artists/kelly-clarkson/20427",
+        "https://www.grammy.com/artists/kelly-clarkson/11249/",
         "https://www.burlesontx.com/Archive.aspx?ADID=387",
       ],
       note: "GRAMMY's official artist record confirms Fort Worth birth and career milestones, while the City of Burleson's contemporary community report documents Clarkson as one of Burleson's own during her American Idol breakthrough.",
@@ -78,7 +78,7 @@ export const TEXAS_TALENT_READINESS_BATCH4: Readonly<Record<string, TexasTalentR
     sourceReview: {
       status: "reviewed",
       reviewedAt,
-      verifiedSources: ["https://www.grammy.com/artists/kacey-musgraves/18266"],
+      verifiedSources: ["https://www.grammy.com/artists/kacey-musgraves/18025/"],
       note: "GRAMMY's official artist record was rechecked for Golden birthplace, major releases and awards, with the profile retaining East Texas context already documented in its research draft.",
     },
     imageReview: {
@@ -106,8 +106,8 @@ export const TEXAS_TALENT_READINESS_BATCH4: Readonly<Record<string, TexasTalentR
       status: "reviewed",
       reviewedAt,
       verifiedSources: [
-        "https://www.grammy.com/artists/leon-bridges/18743",
-        "https://www.fortworth.com/blog/post/the-fort-worth-five/",
+        "https://www.grammy.com/artists/leon-bridges/18920/",
+        "https://www.fortworth.com/explore/fort-worth-five/leon-bridges/",
       ],
       note: "GRAMMY's artist record establishes Bridges's career and Atlanta birthplace, while Visit Fort Worth documents Fort Worth as the community and creative environment that shaped his sound and identity. The profile therefore remains correctly classified as a raised/career Texas connection rather than Texas-born.",
     },
@@ -136,7 +136,7 @@ export const TEXAS_TALENT_READINESS_BATCH4: Readonly<Record<string, TexasTalentR
       status: "reviewed",
       reviewedAt,
       verifiedSources: [
-        "https://www.grammy.com/artists/erykah-badu/10475",
+        "https://www.grammy.com/artists/erykah-badu/11546/",
         "https://www.dart.org/about/news-and-events/newsreleases/newsrelease-detail/dart-announces-upcoming-partnership-to-get-movin--and-groovin--with-erykah-badu",
         "https://dallasculture.org/2025/07/music-history-across-dallas/",
       ],

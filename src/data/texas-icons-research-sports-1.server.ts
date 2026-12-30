@@ -84,7 +84,7 @@ export const TEXAS_ICON_RESEARCH_SPORTS_BATCH_1: readonly TexasIconResearchProfi
     dek: "Tom Landry brought a Mission, Texas, upbringing and wartime discipline into a 29-season Dallas Cowboys coaching career defined as much by tactical innovation as by two Super Bowl championships and twenty consecutive winning seasons.",
     overview: [
       "Thomas Wade Landry was born in Mission, Texas, in 1924, played at Mission High School and attended the University of Texas. World War II interrupted college: Landry served in the Army Air Forces as a B-17 copilot and flew combat missions in Europe before returning to football. That South Texas and wartime background predates the calm sideline persona that later became nationally recognizable.",
-      "Landry became the Dallas Cowboys' first head coach in 1960 and remained through 1988. His teams recorded twenty consecutive winning seasons, reached five Super Bowls and won two. He also became one of professional football's important systems coaches, associated with the flex defense, multiple offensive formations, revived shotgun concepts and expanded situational substitution. The fedora became the visual symbol; the deeper legacy is organizational and tactical.",
+      "Landry became the Dallas Cowboys' first head coach in 1960 and remained through 1988. His teams recorded twenty consecutive winning seasons, reached five Super Bowls and won two; the Hall of Fame lists his regular-season coaching record as 250–162–6. He also became one of professional football's important systems coaches, associated with the flex defense, multiple offensive formations, revived shotgun concepts and expanded situational substitution. The fedora became the visual symbol; the deeper legacy is organizational and tactical. Mission's high-school stadium has carried his name since 1983, according to the Hall of Fame's 2014 account.",
     ],
     definingWorks: ["Dallas Cowboys first head coach", "20 consecutive winning seasons", "Super Bowls VI and XII", "flex defense", "multiple offense"],
     timeline: [
@@ -118,8 +118,8 @@ export const TEXAS_ICON_RESEARCH_SPORTS_BATCH_1: readonly TexasIconResearchProfi
     publicationNote: "The first-pass profile links Campbell's Tyler, Longhorn and Oilers chapters while treating his bruising style as achievement rather than romanticizing its physical cost; it remains noindex pending image-rights and internal-link certification.",
     dek: "Earl Campbell carried the Tyler Rose identity from East Texas to the University of Texas and Houston Oilers, becoming the Longhorns' first Heisman winner and one of the NFL's most dominant power runners.",
     overview: [
-      "Earl Christian Campbell was born in Tyler in 1955 and became known as the Tyler Rose. At the University of Texas, he developed from a highly recruited East Texas runner into the program's first Heisman Trophy winner in 1977. His combination of speed and contact balance made him a national college star without severing the local identity attached to Tyler.",
-      "The Houston Oilers selected Campbell first overall in the 1978 NFL draft. He immediately won major rookie and most-valuable-player honors, then led the league in rushing in each of his first three seasons. His 1,934 rushing yards in 1980 remain the signature peak of that run. Campbell's punishing style was central to his fame, but a serious profile should describe the production and physical demands without treating accumulated injury as spectacle.",
+      "Earl Christian Campbell was born in Tyler in 1955 and became known as the Tyler Rose. At the University of Texas, he developed from a highly recruited East Texas runner into the program's first Heisman Trophy winner in 1977. His combination of speed and contact balance made him a national college star without severing the local identity attached to Tyler. The Hall of Fame later honored him with a commemorative plaque at John Tyler High School.",
+      "The Houston Oilers selected Campbell first overall in the 1978 NFL draft. He immediately won major rookie and most-valuable-player honors, then led the league in rushing in each of his first three seasons. His 1,934 rushing yards in 1980 remain the signature peak of that run. He finished his eight-season career with 9,407 rushing yards, including his final season and a half with New Orleans. Campbell's punishing style was central to his fame, but a serious profile should describe the production and physical demands without treating accumulated injury as spectacle.",
     ],
     definingWorks: ["1977 Heisman Trophy", "1978 No. 1 NFL draft pick", "Houston Oilers", "1,934 rushing yards in 1980", "1991 Pro Football Hall of Fame"],
     timeline: [
@@ -154,7 +154,7 @@ export const TEXAS_ICON_RESEARCH_SPORTS_BATCH_1: readonly TexasIconResearchProfi
     dek: "Emmitt Smith became a Texas sports icon through the Dallas Cowboys rather than birthplace, anchoring three Super Bowl teams before finishing with NFL career records of 18,355 rushing yards and 164 rushing touchdowns.",
     overview: [
       "Emmitt Smith arrived in Texas as a professional athlete when the Dallas Cowboys selected him in the first round of the 1990 draft. He was not Texas-born, so his place in this roster rests on the scale and duration of his Dallas career. Smith became the rushing centerpiece of the Cowboys team that won three Super Bowls in four seasons during the 1990s.",
-      "In the 1993 season Smith won the NFL Most Valuable Player award and then earned Super Bowl XXVIII MVP honors. On October 27, 2002, he passed Walter Payton to become the league's career rushing leader. Smith played his final two seasons with the Arizona Cardinals, an important endpoint that prevents the profile from falsely treating the entire career as Dallas-only. He retired with 18,355 rushing yards and 164 rushing touchdowns.",
+      "In the 1993 season Smith won the NFL Most Valuable Player award and then earned Super Bowl XXVIII MVP honors. On October 27, 2002, he passed Walter Payton to become the league's career rushing leader. Smith played his final two seasons with the Arizona Cardinals, an important endpoint that prevents the profile from falsely treating the entire career as Dallas-only. He retired with 18,355 rushing yards and 164 rushing touchdowns after a career that included four rushing titles and eleven straight 1,000-yard rushing seasons.",
     ],
     definingWorks: ["18,355 career rushing yards", "164 rushing touchdowns", "three Super Bowl championships", "1993 NFL MVP", "Super Bowl XXVIII MVP"],
     timeline: [
@@ -175,7 +175,7 @@ export const TEXAS_ICON_RESEARCH_SPORTS_BATCH_1: readonly TexasIconResearchProfi
     ],
     sources: [
       { label: "Pro Football Hall of Fame — Emmitt Smith", url: "https://www.profootballhof.com/players/emmitt-smith" },
-      { label: "Pro Football Hall of Fame — 2003 football history", url: "https://www.profootballhof.com/football-history/football-history/2000-2009/2003" },
+      { label: "Pro Football Hall of Fame — NFL history, including Smith’s 2002 rushing record", url: "https://www.profootballhof.com/football-history/football-history/2000-2009/2003" },
       { label: "Pro Football Hall of Fame — Dallas Cowboys history", url: "https://www.profootballhof.com/teams/dallas-cowboys" },
     ],
     lastReviewedAt: reviewed,
@@ -186,8 +186,8 @@ export const TEXAS_ICON_RESEARCH_SPORTS_BATCH_1: readonly TexasIconResearchProfi
     publicationNote: "The first-pass profile distinguishes Aikman's Oklahoma upbringing and UCLA college finish from the Dallas career that made him a Texas sports figure; it remains noindex pending image-rights and internal-link certification.",
     dek: "Troy Aikman became a Texas sports icon through Dallas, not upbringing: the Oklahoma-raised quarterback went first overall to a one-win Cowboys team in 1989 and helped lead its transformation into a three-time Super Bowl champion.",
     overview: [
-      "Troy Aikman was born in California and raised in Oklahoma, where he became a high-school football standout. He began college at Oklahoma before transferring to UCLA, so the formative path to the NFL was outside Texas. The Texas chapter began when Dallas selected him first overall in the 1989 NFL draft.",
-      "Aikman's rookie Cowboys went 1–15, but the franchise changed rapidly around him. With a dominant offensive line, Emmitt Smith, Michael Irvin and a deep defense, Dallas won three Super Bowls in four seasons. Aikman's accuracy and postseason play made him the quarterbacking constant of that run. His later broadcasting career kept him visible nationally, but the historical reason he belongs in a Texas Icons roster is the Cowboys transformation from collapse to 1990s dynasty.",
+      "Troy Aikman was born in California and raised in Oklahoma, where he became a high-school football standout. He began college at Oklahoma before transferring to UCLA, so the formative path to the NFL was outside Texas. The Texas chapter began when Dallas selected him first overall in the 1989 NFL draft, a position the club held after its 3–13 season in 1988.",
+      "Aikman's rookie Cowboys went 1–15, but the franchise changed rapidly around him. With a dominant offensive line, Emmitt Smith, Michael Irvin and a deep defense, Dallas won three Super Bowls in four seasons. Aikman's accuracy and postseason play made him the quarterbacking constant of that run; the Hall of Fame records an NFC-leading 65.3 percent completion rate in 1991. He finished his 12-season NFL career with 32,942 passing yards and six Pro Bowl selections. His later broadcasting career kept him visible nationally, but his Dallas playing years anchor his Texas connection.",
     ],
     definingWorks: ["1989 No. 1 overall draft pick", "three Super Bowl championships", "Super Bowl XXVII MVP", "Dallas Cowboys", "2006 Pro Football Hall of Fame"],
     timeline: [
@@ -221,7 +221,7 @@ export const TEXAS_ICON_RESEARCH_SPORTS_BATCH_1: readonly TexasIconResearchProfi
     dek: "Roger Staubach arrived in Dallas at age 27 after a Heisman-winning Naval Academy career and active-duty Navy service, then became a two-time Super Bowl champion before building a major Dallas real-estate business.",
     overview: [
       "Roger Staubach was born in Cincinnati and won the 1963 Heisman Trophy at the U.S. Naval Academy. His professional football career was delayed by his Navy commitment: he served four years on active duty, including service in Vietnam, before joining the Cowboys as a 27-year-old rookie in 1969. That sequence is central to his biography and distinguishes him from a conventional college-to-NFL path.",
-      "With Dallas, Staubach became known for late-game comebacks and led the franchise to victories in Super Bowls VI and XII, earning MVP honors in Super Bowl VI. After football he built The Staubach Company into a substantial commercial real-estate firm based in Dallas, later associated with Jones Lang LaSalle. His Texas connection therefore spans both a championship sports career and a long post-playing business career in the same metropolitan area.",
+      "With Dallas, Staubach became known for late-game comebacks and led the franchise to victories in Super Bowls VI and XII, earning MVP honors in Super Bowl VI. He became the regular starter in 1971 and finished after the 1979 season with 22,700 passing yards and 153 touchdown passes. After football he built The Staubach Company into a substantial commercial real-estate firm based in Dallas, later associated with Jones Lang LaSalle. His Texas connection therefore spans both a championship sports career and a long post-playing business career in the same metropolitan area.",
     ],
     definingWorks: ["1963 Heisman Trophy", "U.S. Navy service", "Super Bowls VI and XII", "Super Bowl VI MVP", "The Staubach Company"],
     timeline: [
@@ -254,12 +254,12 @@ export const TEXAS_ICON_RESEARCH_SPORTS_BATCH_1: readonly TexasIconResearchProfi
     dek: "Hakeem Olajuwon came from Lagos to the University of Houston, then made the city his professional home as the Rockets center who won back-to-back NBA championships and became the league's career blocked-shots leader.",
     overview: [
       "Hakeem Olajuwon was born in Lagos, Nigeria, and arrived in Houston for college basketball at the University of Houston. Under coach Guy Lewis he became the interior anchor of the Phi Slama Jama era, helping the Cougars reach three consecutive Final Fours from 1982 through 1984. Houston was therefore his adopted basketball home before he ever entered the NBA.",
-      "The Houston Rockets selected Olajuwon first overall in the 1984 draft. His peak came in the mid-1990s: he won the 1994 NBA Most Valuable Player award and led Houston to consecutive championships in 1994 and 1995, earning Finals MVP both times. The Basketball Hall of Fame credits him as the NBA's career leader in blocked shots with 3,830, a record that captures the defensive side of a career often remembered equally for his footwork and Dream Shake scoring repertoire.",
+      "The Houston Rockets selected Olajuwon first overall in the 1984 draft. His peak came in the mid-1990s: he became the first player to earn NBA MVP, Defensive Player of the Year and Finals MVP in the same season, 1993–94, and led Houston to consecutive championships in 1994 and 1995, earning Finals MVP both times. The Basketball Hall of Fame credits him as the NBA's career leader in blocked shots with 3,830, a record that captures the defensive side of a career often remembered equally for his footwork and Dream Shake scoring repertoire.",
     ],
     definingWorks: ["Phi Slama Jama", "1994 NBA MVP", "1994 and 1995 NBA championships", "two Finals MVP awards", "3,830 blocked shots"],
     timeline: [
       { year: "1980", event: "Arrives in Houston from Lagos to join the University of Houston program." },
-      { year: "1982–1984", event: "Helps the Cougars reach three consecutive Final Fours." },
+      { year: "1982–1984", event: "Helps the Cougars reach three consecutive Final Fours and is named Final Four Most Outstanding Player in 1983." },
       { year: "1984", event: "Selected first overall by the Houston Rockets." },
       { year: "1994", event: "Wins NBA MVP and Finals MVP while leading Houston to its first NBA championship." },
       { year: "1995", event: "Leads the Rockets to a second straight title and another Finals MVP award." },
@@ -287,7 +287,7 @@ export const TEXAS_ICON_RESEARCH_SPORTS_BATCH_1: readonly TexasIconResearchProfi
     dek: "Tim Duncan came from St. Croix and Wake Forest to spend his entire NBA career with San Antonio, becoming the stable centerpiece of five Spurs championships across three decades of league change.",
     overview: [
       "Tim Duncan was born on St. Croix in the U.S. Virgin Islands and played four years at Wake Forest before San Antonio selected him first overall in 1997. His Texas identity therefore begins with professional basketball, but few imported athletes became more thoroughly associated with one Texas city: Duncan played every NBA season for the Spurs.",
-      "Across that career he won five NBA championships, two regular-season MVP awards and three Finals MVP awards while making fifteen All-Star teams. The Spurs changed supporting casts and tactical styles around him, from the David Robinson partnership to the Tony Parker–Manu Ginobili era and later motion-heavy teams. Duncan's value as a Texas icon lies in that continuity: San Antonio's most successful professional-sports era was built around a player who stayed with one franchise from draft night through retirement.",
+      "Across that career he won five NBA championships, two regular-season MVP awards and three Finals MVP awards while making fifteen All-Star teams. The Basketball Hall of Fame records ten All-NBA First Team selections and eight All-Defensive First Team selections. The Spurs changed supporting casts and tactical styles around him, from the David Robinson partnership to the Tony Parker–Manu Ginobili era and later motion-heavy teams. Duncan's value as a Texas icon lies in that continuity: San Antonio's most successful professional-sports era was built around a player who stayed with one franchise from draft night through retirement.",
     ],
     definingWorks: ["five NBA championships", "two NBA MVP awards", "three Finals MVP awards", "15 All-Star selections", "San Antonio Spurs"],
     timeline: [
@@ -322,7 +322,7 @@ export const TEXAS_ICON_RESEARCH_SPORTS_BATCH_1: readonly TexasIconResearchProfi
     dek: "George Foreman rose from a Marshall birth and Houston Fifth Ward upbringing to Olympic gold and two heavyweight title reigns, then built a second public life in Houston as a minister, youth advocate and entrepreneur.",
     overview: [
       "George Edward Foreman was born in Marshall, Texas, in 1949 and grew up in Houston's Fifth Ward. After leaving school early, he entered the Job Corps, where boxing coach Charles 'Doc' Broadus helped redirect his athletic ability. Foreman won Olympic heavyweight gold in 1968 and became heavyweight champion in 1973 by defeating Joe Frazier. His 1974 loss to Muhammad Ali in the Rumble in the Jungle became one of boxing's defining events.",
-      "After a 1977 religious experience, Foreman retired from boxing, became an ordained minister and developed a Houston church and youth center. Financial pressure on the youth work helped motivate a comeback, and in 1994 he knocked out Michael Moorer at age 45 to regain a heavyweight title, becoming the oldest heavyweight champion at that time. His later endorsement of the George Foreman Grill made him a major business figure, but the product was only one part of a broader reinvention that also remained rooted in Houston ministry and community work. Foreman died in 2025 at age 76.",
+      "After a 1977 religious experience, Foreman retired from boxing, became an ordained minister and developed a Houston church and youth center. Financial pressure on the youth work helped motivate a comeback, and in 1994 he knocked out Michael Moorer at age 45 to regain a heavyweight title, becoming the oldest heavyweight champion at that time. His later endorsement of the George Foreman Grill made him a major business figure, but the product was only one part of a broader reinvention that also remained rooted in Houston ministry and community work. Foreman died on March 21, 2025 at age 76. The Texas House memorial resolution additionally records his Houston youth and community center in the Aldine area.",
     ],
     definingWorks: ["1968 Olympic heavyweight gold", "1973 heavyweight championship", "1994 heavyweight comeback title", "George Foreman Youth and Community Center", "George Foreman Grill"],
     timeline: [
@@ -331,6 +331,7 @@ export const TEXAS_ICON_RESEARCH_SPORTS_BATCH_1: readonly TexasIconResearchProfi
       { year: "1973", event: "Defeats Joe Frazier to become heavyweight champion." },
       { year: "1974", event: "Loses the heavyweight title to Muhammad Ali in the Rumble in the Jungle." },
       { year: "1977", event: "Retires after a religious experience and turns toward ministry." },
+      { year: "1980", event: "Founds Houston's Church of the Lord Jesus Christ, as documented in the Houston Chronicle's retrospective." },
       { year: "1980s", event: "Builds Houston church and youth-center work and later returns to professional boxing." },
       { year: "1994", event: "At age 45, defeats Michael Moorer to regain a heavyweight title." },
       { year: "2025", event: "Dies on March 21 at age 76." },
@@ -347,6 +348,7 @@ export const TEXAS_ICON_RESEARCH_SPORTS_BATCH_1: readonly TexasIconResearchProfi
     sources: [
       { label: "International Boxing Hall of Fame — George Foreman", url: "https://www.ibhof.com/pages/about/inductees/modern/foreman.html" },
       { label: "International Boxing Hall of Fame — George Foreman memorial", url: "https://www.ibhof.com/pages/news/foreman_george.html" },
+      { label: "Texas House — 89th Legislature HR 677, George Foreman memorial resolution", url: "https://capitol.texas.gov/tlodocs/89R/billtext/html/HR00677F.htm" },
       { label: "Handbook of Texas — George Edward Foreman", url: "https://www.tshaonline.org/handbook/entries/foreman-george-edward-big-george" },
       { label: "Houston Chronicle — Foreman's Houston church and community legacy", url: "https://www.houstonchronicle.com/news/houston-texas/joy-sewing/article/small-houston-church-embodied-george-foreman-s-20237094.php" },
     ],

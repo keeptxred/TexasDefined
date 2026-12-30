@@ -204,6 +204,13 @@ const DESTINATION_EDITORIAL_SEO_TITLES: Readonly<Record<string,string>> = {
   "albert-bessie-kronkosky-state-natural-area": "Kronkosky State Natural Area: Trails, Camping & Fees",
 };
 
+/* Keep these three approved attraction descriptions identical during SSR and hydration without importing the full SSR-only recovery registry. */
+const DESTINATION_ATTRACTION_META_DESCRIPTIONS: Readonly<Record<string,string>> = {
+  "texas-freshwater-fisheries-center": "Visit the Texas Freshwater Fisheries Center in Athens for aquariums, beginner fishing and a wetland trail. Check seasonal hours and hatchery tours.",
+  "texas-forestry-museum-lufkin": "Visit Lufkin’s free Texas Forestry Museum for sawmill, logging railroad, paper-mill and conservation exhibits, plus an outdoor interpretive trail.",
+  "national-ranching-heritage-center-lubbock": "Visit Lubbock’s National Ranching Heritage Center for the free ranching museum and outdoor historic ranch buildings. Check hours and photo rules."
+};
+
 function destinationSeoTitle(name: string, categoryName: string) {
   const category = categoryName.toLowerCase();
   if (category.includes("state park") || category.includes("natural area")) return `${name} | Texas State Park Guide`;
@@ -514,7 +521,7 @@ const indexable = audit.readyForIndexing && (isPrimaryTripPlannerDestination(des
           ? "Galveston Bay is Texas’s largest estuary. See fishing, boating, paddling, wildlife and shoreline access guidance for Galveston, Kemah, Seabrook and Texas City."
           : destination.slug === "fort-mckavett"
           ? "Explore Fort McKavett State Historic Site in Menard County: Buffalo Soldier history, restored barracks, admission, accessibility and tour tips."
-          : destination.summary,
+          : (DESTINATION_ATTRACTION_META_DESCRIPTIONS[destination.slug] ?? destination.summary),
         canonicalPath,
         robots: indexable ? undefined : "noindex, follow",
         ...(hasUsableHero ? { image: deliveredHeroSrc, imageAlt: destination.hero.alt, ...(palestineLocalHero ? { imageWidth: palestineLocalHero.width, imageHeight: palestineLocalHero.height, imageType: "image/webp" } : {}) } : {}),
@@ -930,6 +937,7 @@ function DestinationPage() {
         )}
         {dallasHeritage && <Suspense fallback={null}><DallasBlackHistoryAuthority slug={destination.slug} /></Suspense>}
         {(destination.category === "beaches-coast" || destination.slug === "galveston-island-state-park" || destination.slug === "goose-island-state-park") && <Suspense fallback={null}><CoastalBeachFieldGuide destinationSlug={destination.slug} /></Suspense>}
+        {destination.slug === "padre-balli-park-rv-area" && <section className="mt-10 border-t border-border pt-6" aria-labelledby="padre-balli-beach-related"><h2 id="padre-balli-beach-related" className="font-display text-3xl">Padre Balli Beach visits</h2><p className="mt-3 text-sm leading-7 text-muted-foreground">The RV area is part of the county's larger Gulf beach park. For day-use beach access, parking and local shoreline rules, compare the linked beach reference and official operator before traveling.</p><div className="mt-4 flex flex-wrap gap-4 text-sm font-semibold"><a href="/explore/beaches-coast#padre-balli-beach-reference" className="underline underline-offset-4">Padre Balli Beach reference</a><a href="/county/nueces" className="underline underline-offset-4">Nueces County guide</a><a href="https://www.corpuschristitx.gov/department-directory/parks-and-recreation/beaches/gulf-beaches/" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">City beach directions and facilities</a></div></section>}
         <section aria-labelledby="before-you-go" className={isChokeCanyon ? "mt-10 border-t border-border pt-6" : "mt-16 border-t border-border pt-8"}>
           <p className="eyebrow text-primary">{destination.slug === "moody-gardens" ? "Getting there" : "The details"}</p>
           <h2 id="before-you-go" className="mt-3 font-display text-3xl">{destination.slug === "moody-gardens" ? "Address, access and arrival" : "Planning your visit"}</h2>

@@ -12,7 +12,7 @@ export const TEXAS_ICON_RESEARCH_MUSIC_BATCH_4: readonly TexasIconResearchProfil
       "DJ Screw turned slowed turntables, extended mixtapes and South Houston freestyle sessions into a distinct musical language whose influence made Houston one of American hip-hop's most recognizable regional centers.",
     overview: [
       "Robert Earl Davis Jr., known as DJ Screw, was born in Bastrop, Texas, in 1971 and developed his career in Houston. By manually slowing records, blending them across long tape sides and recording local rappers freestyling over the results, he created the sound commonly called screwed or chopped-and-screwed music. The method was not simply a tempo effect: Screw used sequencing, repetition, pacing and social chemistry to build recordings that documented a local scene in real time.",
-      "His house sessions and tapes helped organize the Screwed Up Click, a network that included artists such as Fat Pat, Big Hawk, Lil' Keke and Big Moe. Screw opened Screwed Up Records & Tapes in Houston in 1996 and distributed hundreds of tapes directly to listeners. He died in Houston in 2000. The University of Houston later acquired the DJ Screw collection and has used it to document both his production work and the wider rise of Houston hip-hop.",
+      "His house sessions and tapes helped organize the Screwed Up Click, a network that included artists such as Fat Pat, Big Hawk, Lil' Keke and Big Moe. Screw opened Screwed Up Records & Tapes in Houston in the late 1990s and distributed hundreds of tapes directly to listeners. The Handbook of Texas dates the opening to 1996, while the University of Houston Libraries finding aid dates it to 1998; the exact year remains unresolved. He died in Houston in 2000. The University of Houston later acquired the DJ Screw collection and has used it to document both his production work and the wider rise of Houston hip-hop.",
     ],
     definingWorks: ["All Screwed Up!", "June 27th", "3 'N the Mornin'", "Screw tapes", "Screwed Up Click", "Screwed Up Records & Tapes"],
     timeline: [
@@ -20,7 +20,7 @@ export const TEXAS_ICON_RESEARCH_MUSIC_BATCH_4: readonly TexasIconResearchProfil
       { year: "1980s", event: "Develops as a DJ while living in the Houston area." },
       { year: "1993", event: "All Screwed Up! helps define the slowed Houston tape style." },
       { year: "mid-1990s", event: "Screwed Up Click freestyle sessions and locally distributed tapes become central to Houston rap culture." },
-      { year: "1996", event: "Opens Screwed Up Records & Tapes in Houston." },
+      { year: "1996–1998", event: "Opens Screwed Up Records & Tapes in Houston; the Handbook of Texas gives 1996 and the University of Houston Libraries finding aid gives 1998." },
       { year: "2000", event: "Dies in Houston on November 16." },
       { year: "2010s", event: "University of Houston archives and exhibitions formalize preservation of his papers, tapes and scene history." },
     ],
@@ -75,7 +75,8 @@ export const TEXAS_ICON_RESEARCH_MUSIC_BATCH_4: readonly TexasIconResearchProfil
     sources: [
       { label: "Handbook of Texas — UGK", url: "https://www.tshaonline.org/handbook/entries/ugk-underground-kingz" },
       { label: "Rice University — Religion and Hip-Hop Culture", url: "https://news2.rice.edu/2015/02/03/bun-b-pinn-available-for-media-interviews-to-discuss-religion-and-hip-hop/" },
-      { label: "Rice University — Bun B returns to campus", url: "https://news.rice.edu/news/2026/professor-bun-b-back-campus-trill-burgers-coming-rice-university" },
+      { label: "Rice University — Bun B returns to campus", url: "https://news.rice.edu/news/2026/bun-b-back-campus-trill-burgers-coming-rice-university" },
+      { label: "Rice University — 2026 Trill Burgers campus opening", url: "https://news.rice.edu/news/2026/social-media-buzzing-bun-bs-trill-burgers-rice-campus" },
       { label: "Rice University — Justice 4 George Floyd march", url: "https://news.rice.edu/news/2020/60000-houstonians-including-rice-students-and-alumni-join-march-george-floyd" },
     ],
     lastReviewedAt: reviewed,
@@ -239,14 +240,14 @@ export const TEXAS_ICON_RESEARCH_MUSIC_BATCH_4: readonly TexasIconResearchProfil
     dek:
       "Lydia Mendoza carried a twelve-string guitar and a family borderlands repertoire into one of the first sustained solo careers by a Mexican American woman in recorded popular music, becoming La Alondra de la Frontera and a foundational Texas voice.",
     overview: [
-      "Lydia Mendoza was born in Houston in 1916 and grew up in a mobile Mexican American family whose work and music crossed Texas and northern Mexico. Her mother taught the children to read and play music at home, and the Mendoza family performed in restaurants, barbershops and other informal spaces around the Lower Rio Grande Valley before recording together in the late 1920s.",
-      "Mendoza's 1934 solo recording Mal Hombre made her a major Spanish-language recording star. She toured widely for Mexican American audiences and later performed solo with a twelve-string guitar, using fingerstyle techniques that made accompaniment part of her signature. The National Endowment for the Arts included her in the first class of National Heritage Fellows in 1982; she later received the National Medal of Arts and continued to be recognized as La Alondra de la Frontera and La Cancionera de los Pobres.",
+      "Lydia Mendoza was born in Houston in May 1916 (the National Endowment for the Arts records May 13, while Yolanda Broyles-González's Library of Congress registry essay records May 31) and grew up in a mobile Mexican American family whose work and music crossed Texas and northern Mexico. Her mother taught the children to read and play music at home, and the Mendoza family performed in restaurants, barbershops and other informal spaces around the Lower Rio Grande Valley before recording together in the late 1920s.",
+      "Mendoza's 1934 solo recording Mal Hombre made her a major Spanish-language recording star and was selected for the National Recording Registry in 2010. She toured widely for Mexican American audiences and later performed solo with a twelve-string guitar, using fingerstyle techniques that made accompaniment part of her signature. The National Endowment for the Arts included her in the first class of National Heritage Fellows in 1982; she later received the National Medal of Arts and continued to be recognized as La Alondra de la Frontera and La Cancionera de los Pobres.",
     ],
     definingWorks: ["Mal Hombre", "La Alondra de la Frontera", "twelve-string guitar style", "La Familia Mendoza", "National Heritage Fellowship", "Texas-Mexican border repertoire"],
     timeline: [
-      { year: "1916", event: "Born in Houston on May 13." },
+      { year: "1916", event: "Born in Houston in May; NEA and the Library of Congress registry essay differ on the exact day." },
       { year: "1920s", event: "Performs with her family across South Texas and the borderlands." },
-      { year: "1927", event: "Begins recording with La Familia Mendoza." },
+      { year: "1928", event: "The Okeh label records La Familia Mendoza in San Antonio, according to the NEA biography." },
       { year: "1934", event: "Records Mal Hombre as a solo artist and becomes a major regional star." },
       { year: "1947", event: "Resumes touring after wartime interruption." },
       { year: "1982", event: "Named an inaugural NEA National Heritage Fellow." },
@@ -267,6 +268,7 @@ export const TEXAS_ICON_RESEARCH_MUSIC_BATCH_4: readonly TexasIconResearchProfil
       { label: "National Endowment for the Arts — Lydia Mendoza", url: "https://www.arts.gov/honors/heritage/lydia-mendoza" },
       { label: "Smithsonian Folkways — First Queen of Tejano Music", url: "https://folkways.si.edu/lydia-mendoza/first-queen-of-tejano-music/latin-world/music/album/smithsonian" },
       { label: "Smithsonian Folkways — Vida Mía 1934–1939", url: "https://folkways.si.edu/lydia-mendoza/vida-mia-1934-1939/latin-world/music/album/smithsonian" },
+      { label: "Library of Congress — Mal Hombre National Recording Registry essay", url: "https://lcweb2.loc.gov/static/programs/national-recording-preservation-board/documents/MalHombre.pdf" },
       { label: "Handbook of Texas — Lydia Mendoza", url: "https://www.tshaonline.org/handbook/entries/mendoza-lydia" },
     ],
     lastReviewedAt: reviewed,
@@ -343,8 +345,8 @@ export const TEXAS_ICON_RESEARCH_MUSIC_BATCH_4: readonly TexasIconResearchProfil
       { name: "Stubb's and Austin festival stages", context: "Representative venues connecting Spoon's national career back to local audiences." },
     ],
     sources: [
-      { label: "Spoon — official site", url: "https://spoontheband.com/" },
-      { label: "Austin Chronicle — Spoon coverage archive", url: "https://www.austinchronicle.com/music/" },
+      { label: "Spoon — official shop and catalog", url: "https://spoontheband.com/" },
+      { label: "Texas Exes — Spoon’s Austin formation and artist/label interviews", url: "https://alcalde.texasexes.org/2022/03/spoon-band-lucifer-on-the-sofa-austin-ut" },
       { label: "Texas State Historical Association — Rock Music in Texas", url: "https://www.tshaonline.org/handbook/entries/rock-music" },
     ],
     lastReviewedAt: reviewed,

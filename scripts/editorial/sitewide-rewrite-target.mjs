@@ -95,6 +95,12 @@ export function findOfficialSourceUrls(value) {
 }
 export function sourceReviewEligible(issue) {
   if (!issue || issue.pull_request || issue.state !== 'open') return false;
+  // Beach visitor facts are owned by the no-paid editorial operations lane.
+  if (String(issue.title || '').trim() === 'Texas beach source refresh: no-paid editorial action queue') return false;
+  // The waterpark statewide census and rotating source watch share existing no-paid owner #5065.
+  if (issue.number === 5065 || String(issue.title || '').trim() === 'Complete Texas statewide water-park authority census and publish verified individual guides') return false;
+  // The all-guide remediation owner also receives the five-family no-paid source-watch marker.
+  if (issue.number === 4702 || String(issue.title || '').trim() === 'TexasDefined: complete all-guide authority remediation') return false;
   // Exact football official-source queue is owned by the scheduled no-paid operations lane.
   if (issue.title === 'Football official sources: date-sensitive changes require verified editorial review') return false;
   // Property location handoff exceptions are owned by the no-paid reference-facts queue.

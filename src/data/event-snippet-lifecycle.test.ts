@@ -164,3 +164,78 @@ test("expired Crossroads preserves its entity title and complete archived descri
   assert.doesNotMatch(faded.title, /:$/);
   assert.doesNotMatch(faded.description, /2026|tickets/i);
 });
+
+
+test("exact expired event snippets retain complete source-backed cautions", () => {
+  const rows = [
+    {
+      "canonicalPath": "/event/austin-trail-of-lights",
+      "title": "Austin Trail of Lights 2026: Dates & Austin Guide",
+      "description": "Austin Trail of Lights 2026 in Austin, Texas: latest confirmed dates, official sources and practical planning while the next occurrence is pending.",
+      "eventName": "Austin Trail of Lights 2026",
+      "eventOccurrenceEndDate": "2026-12-23",
+      "expectedTitle": "Austin Trail of Lights: Visitor Guide & Next Dates",
+      "expectedDescription": "Austin Trail of Lights has ended. Review Zilker Park visitor guidance and confirm the next schedule with the official organizer before traveling."
+    },
+    {
+      "canonicalPath": "/event/bands-of-america-san-antonio-super-regional",
+      "title": "Bands of America San Antonio Super Regional 2026: Nov. 6–7",
+      "description": "Bands of America San Antonio runs Nov. 6–7, 2026 at the Alamodome. Check prelims and finals schedules, ticket options, parking and official event links.",
+      "eventName": "Bands of America San Antonio Super Regional Championship",
+      "eventOccurrenceEndDate": "2026-11-07",
+      "expectedTitle": "Bands of America San Antonio Super Regional Championship: Visitor Guide & Next Dates",
+      "expectedDescription": "Bands of America San Antonio Super Regional has ended. Review Alamodome visitor guidance and confirm the next schedule with the official organizer."
+    },
+    {
+      "canonicalPath": "/event/big-12-football-championship",
+      "title": "Big 12 Football Championship: Dates & Arlington Guide",
+      "description": "Big 12 Football Championship in Arlington, Texas: latest confirmed dates, official sources and practical planning while the next occurrence is pending.",
+      "eventName": "Big 12 Football Championship",
+      "eventOccurrenceEndDate": "2026-12-04",
+      "expectedTitle": "Big 12 Football Championship: Dates & Arlington Guide",
+      "expectedDescription": "The Big 12 announced its final football championship in Arlington. Its published date has passed; review AT&T Stadium and historical event guidance."
+    },
+    {
+      "canonicalPath": "/event/christmas-in-gusherville",
+      "title": "Christmas in Gusherville: Gladewater Holiday Open House & Visitor Guide",
+      "description": "Explore Gladewater's annual Christmas in Gusherville downtown holiday open house, 2026 event highlights, tree lighting, and how to check future dates.",
+      "eventName": "Christmas in Gusherville — Gladewater Holiday Open House",
+      "eventOccurrenceEndDate": "2026-11-14",
+      "expectedTitle": "Christmas in Gusherville — Gladewater Holiday Open House: Visitor Guide & Next Dates",
+      "expectedDescription": "Gladewater’s Christmas in Gusherville has ended. Review the downtown holiday open house and confirm the next schedule with the Chamber."
+    }
+  ];
+  for (const row of rows) {
+    const { expectedTitle, expectedDescription, ...input } = row;
+    assert.deepEqual(resolveEventSnippet(input, row.eventOccurrenceEndDate), {
+      title: input.title, description: input.description,
+    });
+    const expired = resolveEventSnippet(input, "2026-12-29");
+    assert.deepEqual(expired, { title: expectedTitle, description: expectedDescription });
+    assert.equal(cleanMetaDescription(expired.description), expectedDescription);
+    assert.doesNotMatch(expired.description, /tickets|on sale/i);
+    const future = {
+      ...input,
+      title: "A newly documented edition in 2027",
+      description: "The official organizer has newly confirmed a future edition.",
+      eventOccurrenceEndDate: "2027-06-01",
+    };
+    assert.deepEqual(resolveEventSnippet(future, "2026-12-29"), {
+      title: future.title, description: future.description,
+    });
+    const otherHistoricalDate = {
+      ...input,
+      eventOccurrenceEndDate: "2025-12-01",
+      title: input.eventName + " 2025: Dates & Guide",
+      description: "The last edition was in 2025.",
+    };
+    assert.notEqual(resolveEventSnippet(otherHistoricalDate, "2026-12-29").description, expectedDescription);
+    const missing = { ...input, eventOccurrenceEndDate: null };
+    assert.deepEqual(resolveEventSnippet(missing, "2026-12-29"), {
+      title: input.title, description: input.description,
+    });
+  }
+  const finalChampionship = rows.find(row => row.canonicalPath === "/event/big-12-football-championship");
+  assert.ok(finalChampionship);
+  assert.doesNotMatch(resolveEventSnippet(finalChampionship, "2026-12-29").description, /next (?:schedule|occurrence)|2027/i);
+});

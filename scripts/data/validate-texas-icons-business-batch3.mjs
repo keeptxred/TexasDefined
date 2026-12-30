@@ -49,7 +49,11 @@ for (const token of ["industrial agricultural innovator","one-transistor DRAM","
 if (!research.includes("intake note incorrectly described Stallings")) failures.push("Gene Stallings profile must explicitly correct the inaccurate intake description.");
 if (!research.includes("born in Toledo, Ohio") || !research.includes("born in Iowa") || !research.includes("born in Pennsylvania")) failures.push("Business batch 3 must preserve non-Texas origins for Kranz, Whitson and Slick.");
 if (!research.includes("did not invent hydraulic fracturing from scratch")) failures.push("George Mitchell profile must distinguish commercial shale-fracturing development from sole invention mythology.");
-for (const domain of ["galleryfurniture.com", "footballfoundation.org", "invent.org", "ibm.com", "nasa.gov", "historycollection.jsc.nasa.gov", "ntrs.nasa.gov", "axiomspace.com", "rice.edu", "swri.org", "tshaonline.org", "tamu.edu"]) if (!research.includes(domain)) failures.push(`Business batch 3 is missing expected authority/source domain: ${domain}.`);
+for (const domain of ["galleryfurniture.com", "footballfoundation.org", "invent.org", "ibm.com", "nasa.gov", "ntrs.nasa.gov", "axiomspace.com", "rice.edu", "swri.org", "tshaonline.org", "tamu.edu"]) if (!research.includes(domain)) failures.push(`Business batch 3 is missing expected authority/source domain: ${domain}.`);
+const genekranzSourceBlock = research.slice(research.indexOf('slug: "gene-kranz"'), research.indexOf("\n  },", research.indexOf('slug: "gene-kranz"')));
+const genekranzSourceUrls = new Set([...genekranzSourceBlock.matchAll(/url: "(https:\/\/[^"]+)"/g)].map(match => match[1]));
+for (const url of ["https://www.nasa.gov/wp-content/uploads/2025/08/kranzef-4-28-99.pdf"]) if (!genekranzSourceUrls.has(url)) failures.push(`gene-kranz must retain its exact verified substitute source: ${url}`);
+for (const url of ["https://historycollection.jsc.nasa.gov/JSCHistoryPortal/history/oral_histories/KranzEF/EFK_4-28-99.pdf"]) if (genekranzSourceUrls.has(url)) failures.push(`gene-kranz must not restore its contradictory or superseded source: ${url}`);
 
 const slugs = [...research.matchAll(/slug: "([^"]+)"/g)].map((match) => match[1]);
 if (slugs.length !== 10 || new Set(slugs).size !== 10) failures.push(`Business batch 3 must contain exactly 10 unique profile slugs; found ${slugs.length} records and ${new Set(slugs).size} unique.`);

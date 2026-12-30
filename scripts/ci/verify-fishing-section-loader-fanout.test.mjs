@@ -32,6 +32,7 @@ test('showcase inventory branch references only declared fishing model types', (
 
 test('nested fishing routes skip heavyweight parent overview loaders and pass through children', () => {
   const hub = readFileSync('src/routes/fishing.tsx','utf8');
+  const hubReader = readFileSync('src/components/fishing/FishingHub.tsx','utf8');
   const directory = readFileSync('src/routes/fishing.lakes.tsx','utf8');
   const overview = readFileSync('src/routes/fishing.lakes.$slug.tsx','utf8');
   for (const [name, file, routePath, returnMarker] of [
@@ -43,13 +44,16 @@ test('nested fishing routes skip heavyweight parent overview loaders and pass th
     const firstQuery = file.indexOf('await import("@/data/fishing/queries")');
     assert.ok(index > 0 && index < firstQuery, name + ': child pass-through must precede repository import');
     assert.ok(file.includes('location.pathname !== ' + routePath), name + ': explicit own-path comparison missing');
-    assert.ok(file.includes('<Outlet />'), name + ': must render matching child section instead of redundant overview');
+    assert.ok((name === 'fishing hub' ? hubReader : file).includes('<Outlet />'), name + ': must render matching child section instead of redundant overview');
   }
   assert.ok(hub.includes('if (loaderData && "nested" in loaderData) return { meta: [] }'));
   assert.ok(directory.includes('if (loaderData && "nested" in loaderData) return { meta: [] }'));
   assert.ok(overview.includes('if (loaderData.kind === "nested") return { meta: [] }'));
   assert.ok(overview.includes('const overviewPath = canonicalFishingPath("lake", params.slug)'));
-  assert.ok(hub.includes('<FishingHub lakes={lakes} species={species} lakeSpecies={lakeSpecies} resourceAvailability={resourceAvailability} />'));
+  assert.ok(hub.includes('import { FishingHubRouteComponent } from "@/lib/fishing-hub-route-module"'));
+  assert.ok(hub.includes('component: FishingHubRouteComponent'));
+  for (const marker of ["const loadFishingHubModule = () => fishingHubPromise ??= import(\"@/components/fishing/FishingHub\")","export const FishingHubRouteComponent = Object.assign(FishingHubPreloadedPage, { preload: preloadFishingHubRoute })"]) assert.ok(readFileSync("src/lib/fishing-hub-route-module.tsx","utf8").includes(marker));
+  assert.ok(hubReader.includes('<FishingHub lakes={lakes} species={species} lakeSpecies={lakeSpecies} resourceAvailability={resourceAvailability} />'));
   assert.ok(directory.includes('<FishingLakesDirectory rows={rows} latestReview={latestReview} />'));
   assert.ok(overview.includes('<ShowcaseLakeGuide reports={data.reports} guides={data.guides} businesses={data.businesses} placements={data.placements} pageData={data.pageData} />'));
 });

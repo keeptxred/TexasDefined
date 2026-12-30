@@ -30,6 +30,15 @@ export function resolveEventSnippet(input: EventSnippetInput, texasToday: string
   const today = typeof texasToday === "function" ? texasToday() : texasToday;
   if (latestEnd >= today) return original;
 
+  // The organizer explicitly announced the December 4 championship as its final
+  // edition. The existing expired page fallback otherwise implies another occurrence.
+  if (path === "/event/big-12-football-championship" && latestEnd === "2026-12-04") {
+    return {
+      title: original.title,
+      description: "The Big 12 announced its final football championship in Arlington. Its published date has passed; review AT&T Stadium and historical event guidance.",
+    };
+  }
+
   const expiredYear = latestEnd.slice(0, 4);
   const yearToken = new RegExp("\\b" + expiredYear + "\\b");
   if (!yearToken.test(input.title) && !yearToken.test(input.description)) return original;
@@ -49,6 +58,17 @@ export function resolveEventSnippet(input: EventSnippetInput, texasToday: string
     };
   }
   const title = eventName + ": Visitor Guide & Next Dates";
+  // These exact historical editions generated descriptions longer than the 160-character
+  // search cap. Keep the schedule caution visible without changing the title or other events.
+  if (path === "/event/austin-trail-of-lights" && latestEnd === "2026-12-23") {
+    return { title, description: "Austin Trail of Lights has ended. Review Zilker Park visitor guidance and confirm the next schedule with the official organizer before traveling." };
+  }
+  if (path === "/event/bands-of-america-san-antonio-super-regional" && latestEnd === "2026-11-07") {
+    return { title, description: "Bands of America San Antonio Super Regional has ended. Review Alamodome visitor guidance and confirm the next schedule with the official organizer." };
+  }
+  if (path === "/event/christmas-in-gusherville" && latestEnd === "2026-11-14") {
+    return { title, description: "Gladewater’s Christmas in Gusherville has ended. Review the downtown holiday open house and confirm the next schedule with the Chamber." };
+  }
   const description = "The last published dates for " + eventName +
     " have passed. Explore visitor guidance and official organizer links; confirm the next schedule before traveling.";
   return { title, description };

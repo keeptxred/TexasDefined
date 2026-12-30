@@ -29,7 +29,7 @@ export const TEXAS_ICON_RESEARCH_MUSIC_BATCH_3: readonly TexasIconResearchProfil
       { year: "1975", event: "Releases debut album Old No. 1, including Desperados Waiting for a Train and L.A. Freeway." },
       { year: "1980s–1990s", event: "Continues recording while other country and roots artists widely cut his songs." },
       { year: "2004", event: "Is inducted into the Nashville Songwriters Hall of Fame." },
-      { year: "2014", event: "Wins the Grammy for Best Folk Album for My Favorite Picture of You." },
+      { year: "2014", event: "Wins the Grammy for Best Contemporary Folk Album for My Favorite Picture of You." },
       { year: "2016", event: "Dies in Nashville on May 17." },
     ],
     legacy: [
@@ -150,7 +150,7 @@ export const TEXAS_ICON_RESEARCH_MUSIC_BATCH_3: readonly TexasIconResearchProfil
     dek:
       "Travis Scott turned Houston and the memory of the city's lost Astroworld amusement park into a global rap brand built on dense production, large-scale collaborations and spectacle, while the fatal 2021 Astroworld Festival crowd disaster permanently changed the public and civic context around that live-show legacy.",
     overview: [
-      "Jacques Bermon Webster II, known professionally as Travis Scott, was born in Houston in 1991 and grew up largely in Missouri City. His production-heavy rap style blended hip-hop with electronic, psychedelic and melodic approaches, and albums including Rodeo, Birds in the Trap Sing McKnight, Astroworld and Utopia established him as a major international recording and touring artist. The Recording Academy lists ten Grammy nominations through the 2026 awards.",
+      "Jacques Bermon Webster II, known professionally as Travis Scott, was born in Houston in 1991 and grew up largely in Missouri City. His production-heavy rap style blended hip-hop with electronic, psychedelic and melodic approaches, and albums including Rodeo, Birds in the Trap Sing McKnight, Astroworld and Utopia established him as a major international recording and touring artist. The Recording Academy lists ten Grammy nominations through the 2026 awards and an eleventh nomination for the 2027 ceremony as a co-writer of Don Toliver's E85.",
       "Houston is unusually explicit in Scott's branding. The 2018 album Astroworld memorialized the former Six Flags park that closed in 2005, and city leaders publicly recognized his connection to Houston in 2019. The name later became inseparable from tragedy: during Scott's November 5, 2021 Astroworld Festival headline performance at NRG Park, a crowd compression event killed ten people and injured many others. Houston subsequently adopted stricter outdoor-music-event rules and cited the disaster when supporting improved mass-gathering coordination. A responsible profile can document both the artistic Houston mythology and the safety consequences without using the tragedy to make unsupported claims about individual criminal culpability.",
     ],
     definingWorks: [
@@ -170,7 +170,7 @@ export const TEXAS_ICON_RESEARCH_MUSIC_BATCH_3: readonly TexasIconResearchProfil
       { year: "2021", event: "Ten people die in a crowd compression event during the Astroworld Festival at NRG Park on November 5." },
       { year: "2022", event: "Houston adopts stricter rules for outdoor music events, citing lessons from the Astroworld tragedy." },
       { year: "2023", event: "Releases Utopia, another No. 1 album and Grammy-nominated project." },
-      { year: "2026", event: "Recording Academy records show ten career Grammy nominations through the 2026 awards." },
+      { year: "2026", event: "Recording Academy records show ten career Grammy nominations through the 2026 awards; a further nomination is announced for the 2027 ceremony." },
     ],
     legacy: [
       "Scott's Houston identity is not decorative. Astroworld transformed a local memory of a demolished amusement park into album art, festival branding and a recurring claim about restoring spectacle to the city, helping make Houston geography legible to a global audience.",

@@ -4,20 +4,8 @@ import { pathToFileURL } from "node:url";
 import offers from "../../../src/data/authority/experience-offers.json" with { type: "json" };
 import operators from "../../../src/data/authority/independent-operators.json" with { type: "json" };
 
-// Up to 50 baseline URLs plus only the two exact Magnolia rows within a 51-total limit; 13 groups × 12s maximum network wait.
+// At most 50 URLs / 4 concurrent probes * 12s timeout = 156s maximum network wait.
 const MAX_SOURCES = 50;
-export const magnoliaVisitorMonitorRows = [
-  {
-    "id": "magnolia-market-at-the-silos",
-    "sourceUrl": "https://help.magnolia.com/hc/en-us/articles/31170877634324-Parking-at-the-Silos",
-    "checkedAt": "2026-12-29"
-  },
-  {
-    "id": "magnolia-market-at-the-silos",
-    "sourceUrl": "https://help.magnolia.com/hc/en-us/articles/31142916012308-About-the-Magnolia-Silos-Interactive-Map",
-    "checkedAt": "2026-12-29"
-  }
-];
 const MAX_BYTES = 850_000;
 // These directly approved Wix pages exceed the ordinary source budget because
 // their server-rendered HTML includes large application scripts. Keep the
@@ -69,8 +57,7 @@ export function sourceIndex(offerRows, independentRows) {
     if (!current || row.checkedAt < current.checkedAt)
       indexed.set(row.sourceUrl, { url: row.sourceUrl, checkedAt: row.checkedAt });
   }
-  const exactMagnolia = magnoliaVisitorMonitorRows.every(row => indexed.has(row.sourceUrl));
-  if (indexed.size > MAX_SOURCES + (exactMagnolia ? 1 : 0)) throw new Error("Operator-source monitor exceeds bounded scope: " + indexed.size);
+  if (indexed.size > MAX_SOURCES) throw new Error("Operator-source monitor exceeds bounded scope: " + indexed.size);
   return [...indexed.values()].sort((a, b) => a.url.localeCompare(b.url));
 }
 
@@ -143,6 +130,60 @@ export const heritageDestinationMonitorRows = [
   { id: "mission-san-jose-san-antonio", sourceUrl: "https://www.nps.gov/saan/learn/management/superintendent-s-compendium.htm", checkedAt: "2026-11-18" },
   { id: "mission-san-jose-san-antonio", sourceUrl: "https://www.nps.gov/saan/planyourvisit/physical-mobility.htm", checkedAt: "2026-11-18" },
 ];
+
+/** Longview is one spare request per ordinary weekly owner, never an extra
+ * schedule, nor a reduction in the 49 previously enrolled sources. */
+export const longviewSourceRows = [
+  { id: "longview-museum-of-fine-arts", sourceUrl: "https://www.lmfa.org/visit/", checkedAt: "2026-12-30" },
+  { id: "gregg-county-historical-museum-longview", sourceUrl: "https://gregghistorical.org/", checkedAt: "2026-12-30" },
+  { id: "gregg-county-historical-museum-longview", sourceUrl: "https://gregghistorical.org/faqs", checkedAt: "2026-12-30" },
+  { id: "gregg-county-historical-museum-longview", sourceUrl: "https://www.kltv.com/2026/12/16/gregg-county-historical-museum-closing-upgrades-new-exhibits/", checkedAt: "2026-12-30" },
+];
+// Exact two additional source identities from #8584; do not lift the cap.
+export const magnoliaVisitorMonitorRows = [
+  {"id":"magnolia-market-at-the-silos","sourceUrl":"https://help.magnolia.com/hc/en-us/articles/31170877634324-Parking-at-the-Silos","checkedAt":"2026-12-29"},
+  {"id":"magnolia-market-at-the-silos","sourceUrl":"https://help.magnolia.com/hc/en-us/articles/31142916012308-About-the-Magnolia-Silos-Interactive-Map","checkedAt":"2026-12-29"}
+];
+export const supplementalSourceRows = [...longviewSourceRows, ...magnoliaVisitorMonitorRows];
+export function longviewSourceRotation(baseSources, cursor = 0, asOf = "2026-12-30", plannedReturn = null, priorityServedFor = null) {
+  if (!Number.isSafeInteger(cursor) || cursor < 0) throw Error("Invalid supplemental rotation cursor");
+  if (baseSources.length > MAX_SOURCES || new Set(baseSources.map(s => s.url)).size !== baseSources.length)
+    throw Error("Invalid existing operator scope");
+  const already = new Set(baseSources.map(s => s.url));
+  const extra = supplementalSourceRows.filter(s => !already.has(s.sourceUrl));
+  const slots = Math.min(MAX_SOURCES - baseSources.length, extra.length, 1);
+  const normal = slots ? extra[cursor % extra.length] : null;
+  const day = Date.parse(asOf), reopening = plannedReturn ? Date.parse(plannedReturn) : NaN;
+  if (!Number.isFinite(day) || (plannedReturn && !Number.isFinite(reopening))) throw Error("Invalid supplemental source date");
+  // Recheck the controlling operator at most once during the final seven days
+  // before the announced return; do not consume the regular rotation position
+  // if priority replaced another source. At most one extra week per cycle.
+  const official = extra.find(row=>row.sourceUrl==="https://gregghistorical.org/");
+  const nearReturn = Number.isFinite(reopening) && reopening >= day &&
+    reopening-day <= 7*86_400_000 && priorityServedFor !== plannedReturn;
+  const priority = slots && nearReturn && official ? official : null;
+  const next = priority ?? normal;
+  const advance = normal && next?.sourceUrl === normal.sourceUrl ? 1 : 0;
+  const selected = next ? [{url:next.sourceUrl,checkedAt:next.checkedAt}] : [];
+  return {selected, nextCursor:extra.length?(cursor+advance)%extra.length:0,
+    capacityHeld:extra.length>0&&slots===0,
+    priorityServedFor:priority?plannedReturn:priorityServedFor};
+}
+export function longviewDatedReviewFlags(wave5, asOf, capacityHeld = false) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(asOf) || !Number.isFinite(Date.parse(asOf)) ||
+      new Date(asOf + "T00:00:00Z").toISOString().slice(0,10) !== asOf) throw Error("Invalid Longview audit date");
+  const flags = [];
+  const sourceDate = Date.parse("2026-12-30"), day = Date.parse(asOf);
+  if (capacityHeld) flags.push("Longview source rotation capacity held; existing sources retain priority.");
+  if (day - sourceDate >= 30 * 86_400_000) flags.push("Longview editorial fact review due; verify both source-backed visitor guides and update facts, not dates alone.");
+  const planned = wave5.match(/export const GREGG_MUSEUM_PLANNED_RETURN = "(\d{4}-\d{2}-\d{2})";/);
+  if (planned) {
+    const returnDay = Date.parse(planned[1]);
+    if (!Number.isFinite(returnDay)) throw Error("Invalid Gregg planned return date");
+    if (returnDay - day <= 14 * 86_400_000) flags.push("Gregg museum planned reopening " + planned[1] + " requires direct operator review; no reopened claim without new evidence.");
+  }
+  return flags;
+}
 
 /** Alert before the museum's published temporary exhibitions become stale,
  * even when its exhibition page hasn't changed since last week's fingerprint.
@@ -250,8 +291,19 @@ async function main() {
     throw new Error("Unsupported operator source monitor baseline version");
   const asOf = new Date().toISOString().slice(0, 10);
   const reviewed = await readFile(new URL("../../../src/data/reviewed-attraction-authorities.ts", import.meta.url), "utf8");
-  const sources = sourceIndex(offers, [...operators, ...reviewedAttractionMonitorRows(reviewed), ...heritageDestinationMonitorRows, ...magnoliaVisitorMonitorRows]);
-  const state = { version: 1, asOf, sources: {} };
+  const baseSources = sourceIndex(offers, [...operators, ...reviewedAttractionMonitorRows(reviewed), ...heritageDestinationMonitorRows]);
+  const longviewWave = await readFile(new URL("../../../src/data/museum-expansion-statewide-wave5.ts", import.meta.url), "utf8");
+  const plannedReturn = longviewWave.match(/export const GREGG_MUSEUM_PLANNED_RETURN = "(\d{4}-\d{2}-\d{2})";/)?.[1] ?? null;
+  const rotation = longviewSourceRotation(baseSources, previous.longviewCursor ?? 0, asOf, plannedReturn, previous.longviewPriorityReturn ?? null);
+  const sources = [...baseSources, ...rotation.selected];
+  const longviewURLs = new Set(longviewSourceRows.map(s => s.sourceUrl));
+  const magnoliaURLs = new Set(magnoliaVisitorMonitorRows.map(s => s.sourceUrl));
+  const supplementalURLs = new Set(supplementalSourceRows.map(s => s.sourceUrl));
+  const supplementalExtra = new Set(rotation.selected.map(s => s.url));
+  // Preserve unattempted Longview fingerprints across the four-week rotation.
+  const state = { version: 1, asOf, attempted: sources.map(source => source.url),
+    longviewCursor: rotation.nextCursor, longviewPriorityReturn: rotation.priorityServedFor,
+    sources: Object.fromEntries(Object.entries(previous.sources ?? {}).filter(([url]) => supplementalURLs.has(url))) };
   let alerts = 0;
   for (let i = 0; i < sources.length; i += 4) {
     const chunk = sources.slice(i, i + 4);
@@ -266,9 +318,14 @@ async function main() {
       }
     }));
     for (const item of outcomes) {
-      if (item.value) state.sources[item.source.url] = item.value;
+      const supplemental = supplementalURLs.has(item.source.url);
+      if (supplemental && item.event === "SOURCE_UNAVAILABLE")
+        state.sources[item.source.url] = {...(item.value ?? {}), lastFailure: item.reason};
+      else if (item.value) state.sources[item.source.url] = item.value;
       if (["SOURCE_CHANGED", "SOURCE_REVIEW", "SOURCE_UNAVAILABLE"].includes(item.event)) alerts += 1;
-      console.log(item.event + " " + item.source.url +
+      // Exact additional Longview requests belong to the no-paid guide queue.
+      // Legacy owners retain their unchanged logs if a URL is ever shared.
+      console.log((supplementalExtra.has(item.source.url) ? (magnoliaURLs.has(item.source.url) ? "MAGNOLIA_" : "LONGVIEW_") : "") + item.event + " " + item.source.url +
         (item.reason ? " (" + item.reason + ")" : "") +
         (item.value?.pendingReviewSince ? " pending since " + item.value.pendingReviewSince : ""));
     }
@@ -290,6 +347,18 @@ async function main() {
     console.log("SOURCE_REVIEW " + item.sourceUrl + " (LBJ exhibition " +
       item.title + " closes " + item.endDate + "; research and update dated museum guide)");
   }
+  for (const flag of longviewDatedReviewFlags(longviewWave, asOf, rotation.capacityHeld)) {
+    alerts += 1;
+    console.log("LONGVIEW_SOURCE_REVIEW " + flag);
+  }
+  for (const row of supplementalSourceRows) {
+    const evidence = state.sources[row.sourceUrl];
+    if (evidence?.lastFailure || evidence?.pendingReviewSince)
+      console.log((magnoliaURLs.has(row.sourceUrl) ? "MAGNOLIA_" : "LONGVIEW_") + "SOURCE_REVIEW " + row.sourceUrl + " — " + (evidence.lastFailure ?? "pending since " + evidence.pendingReviewSince));
+    if (magnoliaURLs.has(row.sourceUrl) && Date.parse(asOf)-Date.parse(row.checkedAt)>=30*86_400_000)
+      console.log("MAGNOLIA_SOURCE_REVIEW " + row.sourceUrl + " — 30-day editorial fact review due, not a verified change.");
+  }
+  console.log("LONGVIEW_ROTATION " + rotation.selected.length + " of " + supplementalSourceRows.length + " supplemental source identities this week; " + sources.length + "/" + MAX_SOURCES + " existing weekly capacity; next cursor " + rotation.nextCursor);
   await writeFile(args.output, JSON.stringify(state, null, 2) + "\n");
   console.log("Operator source monitor: " + sources.length + " distinct source URLs, " + alerts +
     " review flags. HTTP fingerprints are change signals, never proof of factual accuracy.");

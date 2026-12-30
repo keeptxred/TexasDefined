@@ -115,7 +115,7 @@ for (const domain of [
 for (const contextualToken of [
   "Vietnam", "slaveowner", "enslaved labor", "September 11", "Watergate",
   "end of the Cold War", "women and minority", "longest-serving Speaker", "exact circumstances", "Gulf War",
-  "Tejano citizenship", "slave trading", "Texas-born president", "Joe", "Santa Fe Expedition",
+  "Tejano citizenship", "slave trading", "Denison birth do not displace the Kansas upbringing", "Joe", "Santa Fe Expedition",
   "Yucatán-born", "Supreme Court", "Pacific Ocean Areas", "post-traumatic stress disorder", "first woman senator from Texas",
   "only Mexican Texan", "different leadership titles", "Highway Beautification Act", "more than fourteen years", "Kennedy assassination",
   "first Mexican American from Texas", "first Mexican American woman elected", "differ between 1899 and 1900",

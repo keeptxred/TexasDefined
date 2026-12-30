@@ -256,6 +256,23 @@ test('exact football official source queue stays in its no-paid scheduled remedi
   assert.equal(sourceReviewEligible({...issue,title:'Independent verified school source review'}),true);
 });
 
+test('waterpark authority #5065 stays exclusively in its no-paid source remediation lane',()=>{
+  const issue={state:'open',title:'Independent source review',number:9999,body:'https://texasdefined.com/explore/water-parks/frisco-water-park official source https://www.friscotexas.gov/1254/Frisco-Water-Park'};
+  // Use a recognized canonical page as a positive control so this tests the exclusion, not lack of a route parser.
+  const control={...issue,body:'https://texasdefined.com/city/bryan official source https://www.destinationbryan.com/history/'};
+  assert.equal(sourceReviewEligible(control),true);
+  assert.equal(sourceReviewEligible({...control,number:5065}),false);
+  assert.equal(sourceReviewEligible({...control,title:'Complete Texas statewide water-park authority census and publish verified individual guides'}),false);
+  assert.equal(sourceReviewEligible({...control,title:'Independent water park source review'}),true);
+});
+
+test('existing all-guide remediation owner #4702 remains outside paid source writer',()=>{
+ const control={state:'open',number:9999,title:'Independent source review',body:'https://texasdefined.com/city/bryan official source https://www.destinationbryan.com/history/'};
+ assert.equal(sourceReviewEligible(control),true);
+ assert.equal(sourceReviewEligible({...control,number:4702}),false);
+ assert.equal(sourceReviewEligible({...control,title:'TexasDefined: complete all-guide authority remediation'}),false);
+});
+
 test('dedicated Bryan correction queues never enter the paid source writer',()=>{
   const issue={state:'open',title:'Official source freshness',number:9999,
     body:'https://texasdefined.com/city/bryan official source https://www.destinationbryan.com/history/'};
@@ -264,4 +281,12 @@ test('dedicated Bryan correction queues never enter the paid source writer',()=>
   assert.equal(sourceReviewEligible({...issue,title:'[Events] Destination Bryan daily source watch'}),false, 'recreated discovery queue is excluded');
   assert.equal(sourceReviewEligible({...issue,title:'[Events] Bryan date and venue exception queue'}),false, 'deterministic exception queue is excluded even with matched official sources');
   assert.equal(sourceReviewEligible({...issue,title:'[Events] Bryan museum source review'}),true, 'no broad Bryan or event exclusion');
+});
+
+
+test('exact beach action queue remains no-paid while unrelated beach source work retains prior eligibility',()=>{
+ const body='- /destination/north-packery-beach https://www.corpuschristitx.gov/department-directory/parks-and-recreation/beaches/gulf-beaches/';
+ const issue={state:'open',title:'Texas beach source refresh: no-paid editorial action queue',body};
+ assert.equal(sourceReviewEligible(issue),false);
+ assert.equal(sourceReviewEligible({...issue,title:'Independent beach source review'}),true);
 });

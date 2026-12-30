@@ -10,14 +10,20 @@ on:
       - 'scripts/data/validate-kronkosky-authority.mjs'
       - 'src/data/reviewed-attraction-authorities.ts'
       - 'src/data/museum-expansion-austin.ts'
+      - 'src/data/museum-expansion-statewide-wave4.ts'
+      - 'src/data/museum-expansion-statewide-wave5.ts'
       - 'src/data/museum-authority-network.ts'
       - 'src/data/museum-visitor-faqs.ts'
       - 'src/data/san-antonio-heritage-destinations.ts'
       - 'scripts/data/authority/monitor-operator-sources.mjs'
       - 'scripts/data/authority/monitor-operator-sources.test.mjs'
       - 'scripts/data/validate-destination-visitor-fact-catalog.mjs'
+      - 'src/data/coastal-places.ts'
+      - 'src/data/inland-beach-authority.ts'
       - 'src/data/authority/**'
       - 'scripts/data/authority/**'
+      - 'src/data/texas-water-parks.ts'
+      - 'src/data/texas-water-park-features.ts'
       - 'scripts/data/validate-authority-experiences.mjs'
       - 'src/components/editorial/AuthorityVisitorTools.tsx'
       - 'src/routes/article.$slug.tsx'
@@ -43,6 +49,12 @@ jobs:
         run: node --experimental-strip-types scripts/data/validate-kronkosky-authority.mjs
       - name: Validate shared canonical ownership, verified offerings and review dates
         run: node scripts/data/validate-authority-experiences.mjs
+      - name: Validate bounded beach source ownership and closure fingerprints
+        run: node --experimental-strip-types --test scripts/data/authority/monitor-beach-sources.test.mjs
+      - name: Verify exact waterpark census and bounded source rotation
+        run: |
+          node scripts/data/validate-water-parks-authority.mjs
+          node --experimental-strip-types --test scripts/data/authority/monitor-waterpark-sources.test.mjs
       - name: Verify read-only freshness audit and scheduled follow-up policy
         run: node --test scripts/ci/visitor-fact-followup-contract.test.mjs scripts/data/authority/monitor-operator-sources.test.mjs
 
@@ -87,11 +99,74 @@ jobs:
           node scripts/data/authority/monitor-operator-sources.mjs \
             --baseline="$RUNNER_TEMP/authority-prior/authority-operator-sources.json" \
             --output="$RUNNER_TEMP/authority-operator-sources.json" | tee "$RUNNER_TEMP/authority-source-watch.log"
+      - name: Reconcile existing no-paid all-guide owner #4702 for Longview
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$GH_REPO" = keeptxred/TexasDefined
+          test "$(gh issue view 4702 --json title --jq .title)" = 'TexasDefined: complete all-guide authority remediation'
+          marker='<!-- longview-source-watch -->'
+          comments="$(gh api --paginate "repos/$GH_REPO/issues/4702/comments?per_page=100" --jq '.[] | select(.user.login == "github-actions[bot]" and (.body|startswith("<!-- longview-source-watch -->"))) | .id')"
+          test "$(printf '%s\n' "$comments" | sed '/^$/d' | wc -l)" -le 1
+          {
+            printf '%s\n\n' "$marker"
+            echo '### Longview museum and Magnolia visitor guides: exact bounded source review'
+            echo 'Research and correct the two Longview canonical guides and Magnolia visitor decisions through the existing no-paid protected remediation owner #4702. Never treat a fingerprint or a planned reopening as current access.'
+            grep -E '^(LONGVIEW_|MAGNOLIA_)' "$RUNNER_TEMP/authority-source-watch.log" | sort -u | sed -n '1,50p' || true
+            echo 'Full current fingerprints and persistent pending source evidence are in the existing authority-operator-source-snapshots artifact; no new monitoring schedule or source-date restamp.'
+          } > "$RUNNER_TEMP/longview-owner-comment.md"
+          if [[ -n "$comments" ]]; then
+            old="$(gh api "repos/$GH_REPO/issues/comments/$comments" --jq .body)"
+            if [[ "$old" != "$(cat "$RUNNER_TEMP/longview-owner-comment.md")" ]]; then
+              gh api --method PATCH "repos/$GH_REPO/issues/comments/$comments" -F body=@"$RUNNER_TEMP/longview-owner-comment.md" >/dev/null
+            fi
+          else
+            gh issue comment 4702 --body-file "$RUNNER_TEMP/longview-owner-comment.md"
+          fi
+      - name: Compare bounded rotating waterpark sources for #5065
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --experimental-strip-types scripts/data/authority/monitor-waterpark-sources.mjs \
+            --baseline="$RUNNER_TEMP/authority-prior/waterpark-operator-sources.json" \
+            --output="$RUNNER_TEMP/waterpark-operator-sources.json" | tee "$RUNNER_TEMP/waterpark-source-watch.log"
+      - name: Reconcile the existing no-paid waterpark research owner #5065
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$GH_REPO" = keeptxred/TexasDefined
+          test "$(gh issue view 5065 --json title --jq .title)" = 'Complete Texas statewide water-park authority census and publish verified individual guides'
+          marker='<!-- waterpark-rotation-source-watch -->'
+          comments="$(gh api --paginate "repos/$GH_REPO/issues/5065/comments?per_page=100" --jq '.[] | select(.user.login == "github-actions[bot]" and (.body|startswith("<!-- waterpark-rotation-source-watch -->"))) | .id')"
+          test "$(printf '%s\n' "$comments" | sed '/^$/d' | wc -l)" -le 1
+          {
+            printf '%s\n\n' "$marker"
+            echo '### Existing waterpark authority queue: bounded weekly source evidence'
+            echo 'Research and correct the affected exact visitor records via the existing no-paid protected remediation owner #5065. Never restamp dates from HTTP, imply current availability, or promote indexing from a fingerprint.'
+            grep -E '^(SOURCE_CHANGED|SOURCE_REVIEW|SOURCE_UNAVAILABLE) ' "$RUNNER_TEMP/waterpark-source-watch.log" | sort -u | sed -n '1,80p' || true
+            echo 'Full exact current fingerprints, pending source changes, failed probes and reviewDue rows are in the waterpark-operator-sources.json file of the existing authority-operator-source-snapshots workflow artifact.'
+          } > "$RUNNER_TEMP/waterpark-owner-comment.md"
+          if [[ -n "$comments" ]]; then
+            old="$(gh api "repos/$GH_REPO/issues/comments/$comments" --jq .body)"
+            if [[ "$old" != "$(cat "$RUNNER_TEMP/waterpark-owner-comment.md")" ]]; then
+              gh api --method PATCH "repos/$GH_REPO/issues/comments/$comments" -F body=@"$RUNNER_TEMP/waterpark-owner-comment.md" >/dev/null
+            fi
+          else
+            gh issue comment 5065 --body-file "$RUNNER_TEMP/waterpark-owner-comment.md"
+          fi
       - name: Preserve source fingerprints for next weekly comparison
         uses: actions/upload-artifact@v4
         with:
           name: authority-operator-source-snapshots
-          path: ${{ runner.temp }}/authority-operator-sources.json
+          path: |
+            ${{ runner.temp }}/authority-operator-sources.json
+            ${{ runner.temp }}/waterpark-operator-sources.json
           retention-days: 60
           if-no-files-found: error
       - name: Open or reconcile the one expired-visitor-fact research issue
@@ -135,4 +210,66 @@ jobs:
             echo "Updated existing visitor-fact research issue #$issue_number."
           else
             gh issue create --title "$issue_title" --body-file "$RUNNER_TEMP/destination-facts-research.md"
+          fi
+
+  beach-editorial-followup:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    permissions:
+      actions: read
+      contents: read
+      issues: write
+    concurrency:
+      group: texasdefined-beach-source-review
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Retrieve prior bounded beach source fingerprints
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/beach-prior"
+          while read -r run_id; do
+            [[ -n "$run_id" ]] || continue
+            if gh run download "$run_id" --name authority-beach-source-snapshots --dir "$RUNNER_TEMP/beach-prior" >/dev/null 2>&1; then
+              break
+            fi
+          done < <(gh run list --workflow destination-visitor-fact-freshness.yml --status completed --limit 12 --json databaseId --jq '.[].databaseId')
+      - name: Check all enrolled beach sources once, with bounded concurrency
+        run: node --experimental-strip-types scripts/data/authority/monitor-beach-sources.mjs --baseline="$RUNNER_TEMP/beach-prior/authority-beach-sources.json" --output="$RUNNER_TEMP/authority-beach-sources.json" --issue="$RUNNER_TEMP/beach-source-actions.md"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: authority-beach-source-snapshots
+          path: ${{ runner.temp }}/authority-beach-sources.json
+          retention-days: 60
+          if-no-files-found: error
+      - name: Reconcile exact no-paid editorial action queue (one issue)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          title='Texas beach source refresh: no-paid editorial action queue'
+          issue="$(gh issue list --state all --search '"Texas beach source refresh: no-paid editorial action queue" in:title' --limit 100 --json number,title --jq '.[] | select(.title == "Texas beach source refresh: no-paid editorial action queue") | .number' | head -n 1)"
+          if [[ ! -s "$RUNNER_TEMP/beach-source-actions.md" ]]; then
+            if [[ -n "$issue" && "$(gh issue view "$issue" --json state --jq '.state')" == 'OPEN' ]]; then
+              gh issue close "$issue" --comment 'No unresolved beach source actions remain; no editorial dates changed by monitoring.'
+            fi
+            exit 0
+          fi
+          if [[ -n "$issue" ]]; then
+            gh issue edit "$issue" --body-file "$RUNNER_TEMP/beach-source-actions.md"
+            if [[ "$(gh issue view "$issue" --json state --jq '.state')" == 'CLOSED' ]]; then
+              gh issue reopen "$issue"
+            fi
+          else
+            gh issue create --title "$title" --body-file "$RUNNER_TEMP/beach-source-actions.md"
           fi

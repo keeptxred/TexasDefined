@@ -43,7 +43,7 @@ export const TEXAS_ICON_RESEARCH_SPORTS_BATCH_2: readonly TexasIconResearchProfi
     publicationNote: "The first-pass profile centers Hogan's Dublin/Fort Worth origins, nine majors and 1949 comeback while remaining noindex pending image-rights and internal-link certification.",
     dek: "Dublin-born Ben Hogan turned a Fort Worth caddie-yard apprenticeship into one of golf's most studied careers, winning nine majors and returning from a near-fatal 1949 crash to dominate again.",
     overview: [
-      "Ben Hogan was born in Dublin, Texas, in 1912 and grew up in Fort Worth, where he and Byron Nelson caddied at Glen Garden Country Club. His early professional years were uneven, but relentless practice and precise ball striking eventually produced 64 tournament victories and nine major championships.",
+      "Ben Hogan was born in Dublin, Texas, in 1912 and grew up in Fort Worth, where he and Byron Nelson caddied at Glen Garden Country Club. His early professional years were uneven, but relentless practice and precise ball striking eventually produced 64 career PGA Tour wins and nine major championships. The PGA Tour career-win table records 64; the Texas Golf Hall of Fame's narrative gives inconsistent historical totals of 62 and 63, so the PGA Tour figure is explicitly used here.",
       "A 1949 automobile collision nearly ended his career and left lasting physical limitations. Hogan returned to win the 1950 U.S. Open and, in 1953, captured the Masters, U.S. Open and Open Championship in the same season, making his comeback central to the record rather than a decorative part of the legend.",
     ],
     definingWorks: ["nine major championships", "four U.S. Opens", "1953 three-major season", "Five Lessons: The Modern Fundamentals of Golf"],
@@ -64,6 +64,7 @@ export const TEXAS_ICON_RESEARCH_SPORTS_BATCH_2: readonly TexasIconResearchProfi
     ],
     sources: [
       { label: "World Golf Hall of Fame — Ben Hogan", url: "https://www.worldgolfhalloffame.org/members/ben-hogan.html" },
+      { label: "PGA Tour — official career-win table", url: "https://www.pgatour.com/stats/detail/2-14-727" },
       { label: "Texas Golf Hall of Fame — Ben Hogan", url: "https://www.texasgolfhof.org/exhibit/ben-hogan" },
       { label: "Handbook of Texas — Ben Hogan", url: "https://www.tshaonline.org/handbook/entries/hogan-william-benjamin-ben" },
     ],
@@ -76,9 +77,9 @@ export const TEXAS_ICON_RESEARCH_SPORTS_BATCH_2: readonly TexasIconResearchProfi
     dek: "Waxahachie-area native Byron Nelson reshaped golf with a modern swing, won 11 consecutive tournaments during an 18-win 1945 season and retired early to a ranch near Roanoke.",
     overview: [
       "Byron Nelson was born outside Waxahachie in 1912 and later caddied at Fort Worth's Glen Garden Country Club alongside Ben Hogan. He turned professional in 1932 and won five major championships during a relatively short full-time touring career.",
-      "His 1945 season remains the statistical centerpiece: 18 sanctioned victories, including 11 consecutive tournament wins. Nelson retired from full-time competition in 1946 and returned to Texas ranch life, while his more leg-driven swing was widely treated as an early model for the modern steel-shaft era.",
+      "His 1945 season remains the statistical centerpiece: 18 sanctioned victories, including 11 consecutive tournament wins. The PGA Tour career-win table and Texas Golf Hall of Fame agree on 52 lifetime PGA Tour wins. Nelson retired from full-time competition in 1946 and returned to Texas ranch life, while his more leg-driven swing was widely treated as an early model for the modern steel-shaft era.",
     ],
-    definingWorks: ["11 consecutive tournament wins in 1945", "18 wins in 1945", "five major championships", "54 sanctioned career victories"],
+    definingWorks: ["11 consecutive tournament wins in 1945", "18 wins in 1945", "five major championships", "52 official PGA Tour career wins"],
     timeline: [
       { year: "1912", event: "Born outside Waxahachie, Texas, before the family later moved toward Fort Worth." },
       { year: "1932", event: "Turns professional after learning the game as a Glen Garden caddie." },
@@ -96,6 +97,7 @@ export const TEXAS_ICON_RESEARCH_SPORTS_BATCH_2: readonly TexasIconResearchProfi
     ],
     sources: [
       { label: "World Golf Hall of Fame — Byron Nelson", url: "https://www.worldgolfhalloffame.org/members/byron-nelson.html" },
+      { label: "PGA Tour — official career-win table", url: "https://www.pgatour.com/stats/detail/2-14-727" },
       { label: "Texas Golf Hall of Fame — Byron Nelson", url: "https://www.texasgolfhof.org/exhibit/byron-nelson" },
       { label: "Handbook of Texas — Byron Nelson", url: "https://www.tshaonline.org/handbook/entries/nelson-john-byron-jr" },
     ],
@@ -105,14 +107,14 @@ export const TEXAS_ICON_RESEARCH_SPORTS_BATCH_2: readonly TexasIconResearchProfi
     slug: "lee-trevino",
     editorialStatus: "researched-staged",
     publicationNote: "The first-pass profile preserves Trevino's Garland/east Dallas upbringing, Marine Corps service and Texas pathway to the tour; it remains noindex pending image-rights and internal-link certification.",
-    dek: "Garland-born and east-Dallas-raised Lee Trevino rose from caddie yards and Marine Corps golf to six major championships, becoming one of the game's most distinctive shotmakers and personalities.",
+    dek: "Dallas-area-born and east-Dallas-raised Lee Trevino rose from caddie yards and Marine Corps golf to six major championships, becoming one of the game's most distinctive shotmakers and personalities.",
     overview: [
-      "Lee Trevino was born in Garland in 1939 and grew up in modest circumstances in the Dallas area. He began caddying as a child, left school early to work, and enlisted in the Marine Corps, where military golf gave him another sustained competitive setting.",
+      "Lee Trevino was born in the Dallas area in 1939: the World Golf Hall of Fame narrative identifies Garland, while the PGA Tour and Texas Golf Hall of Fame record Dallas. He grew up in modest circumstances in the Dallas area. He began caddying as a child, left school early to work, and served in the Marine Corps from December 1956 to December 1960. He then worked as a club professional in El Paso and joined the PGA Tour circuit in 1967, according to the Texas Golf Hall of Fame.",
       "Trevino emerged nationally by winning the 1968 U.S. Open and added five more majors. His extraordinary 1971 run included the U.S. Open, Canadian Open and Open Championship within weeks, while later victories included a second Open Championship and two PGA Championships.",
     ],
     definingWorks: ["six major championships", "1971 U.S.-Canadian-Open sweep", "five Vardon Trophies", "1981 World Golf Hall of Fame induction"],
     timeline: [
-      { year: "1939", event: "Born in Garland, Texas, and raised in the east Dallas area." },
+      { year: "1939", event: "Born in the Dallas area; sources differ between Garland and Dallas." },
       { year: "1950s", event: "Serves in the U.S. Marine Corps and continues developing as a golfer." },
       { year: "1968", event: "Wins his first U.S. Open and becomes the first player to post four rounds in the 60s there." },
       { year: "1971", event: "Wins the U.S. Open, Canadian Open and Open Championship in a twenty-day span." },
@@ -124,12 +126,12 @@ export const TEXAS_ICON_RESEARCH_SPORTS_BATCH_2: readonly TexasIconResearchProfi
     ],
     texasPlaces: [
       { name: "Garland", context: "Dallas County birthplace identified in the Hall of Fame narrative for Trevino's early life." },
-      { name: "Dallas", context: "Childhood and caddie environment where Trevino learned the game near Dallas Athletic Club." },
+      { name: "Dallas", context: "The PGA Tour identifies Dallas as his birthplace and Glen Lakes Country Club as the area where he learned golf." },
     ],
     sources: [
       { label: "World Golf Hall of Fame — Lee Trevino", url: "https://www.worldgolfhalloffame.org/members/lee-trevino.html" },
       { label: "Texas Golf Hall of Fame — Lee Trevino", url: "https://www.texasgolfhof.org/exhibit/lee-trevino" },
-      { label: "PGA TOUR — Lee Trevino profile", url: "https://www.pgatour.com/player/02264/lee-trevino/bio" },
+      { label: "PGA TOUR — Lee Trevino profile", url: "https://www.pgatour.com/player/02213/lee-trevino/bio" },
     ],
     lastReviewedAt: reviewed,
   },
@@ -171,14 +173,14 @@ export const TEXAS_ICON_RESEARCH_SPORTS_BATCH_2: readonly TexasIconResearchProfi
     slug: "drew-brees",
     editorialStatus: "researched-staged",
     publicationNote: "The first-pass profile incorporates Brees's August 2026 Pro Football Hall of Fame enshrinement and keeps his Texas identity centered on Austin and Westlake; it remains noindex pending image-rights and internal-link certification.",
-    dek: "Austin-born Drew Brees carried a Westlake championship pedigree through Purdue, San Diego and New Orleans, finishing with 80,358 passing yards before entering the 2026 Pro Football Hall of Fame class.",
+    dek: "Texas-born Drew Brees carried an Austin Westlake championship pedigree through Purdue, San Diego and New Orleans, finishing with 80,358 passing yards before entering the 2026 Pro Football Hall of Fame class.",
     overview: [
-      "Drew Brees was born in Austin in 1979 and became a state-championship quarterback at Westlake before choosing Purdue. At Purdue he developed into a two-time Heisman finalist, Maxwell Award winner and Big Ten champion before beginning a 20-season NFL career with San Diego and New Orleans.",
+      "Drew Brees was born in Texas in 1979 and became a state-championship quarterback at Austin’s Westlake High School before choosing Purdue. His exact birthplace has been reported inconsistently; the current New Orleans Saints biography lists Dallas, while the Texas Sports Hall of Fame identifies him with Austin and the Pro Football Hall of Fame’s 2026 election announcement gives Austin as his birthplace. At Purdue he developed into a two-time Heisman finalist, Maxwell Award winner and Big Ten champion before beginning a 20-season NFL career with San Diego and New Orleans.",
       "Brees led New Orleans to victory in Super Bowl XLIV and was named the game's MVP. He retired after the 2020 season with 80,358 passing yards and 571 touchdown passes, then was enshrined in the Pro Football Hall of Fame on August 8, 2026. His Texas connection is formative rather than professional-franchise based.",
     ],
     definingWorks: ["Westlake state championship", "Purdue Big Ten championship", "Super Bowl XLIV MVP", "80,358 NFL passing yards", "2026 Pro Football Hall of Fame"],
     timeline: [
-      { year: "1979", event: "Born in Austin, Texas." },
+      { year: "1979", event: "Born in Texas; Austin became the center of his high-school football career." },
       { year: "1990s", event: "Leads Westlake High School during the formative Texas chapter of his football career." },
       { year: "2000", event: "Wins the Maxwell Award and leads Purdue to a Big Ten title and Rose Bowl berth." },
       { year: "2001", event: "Is drafted by the San Diego Chargers." },
@@ -190,12 +192,14 @@ export const TEXAS_ICON_RESEARCH_SPORTS_BATCH_2: readonly TexasIconResearchProfi
       "For Texas, the durable claim is Austin and Westlake: the state shaped his early football identity even though his college and professional careers unfolded elsewhere.",
     ],
     texasPlaces: [
-      { name: "Austin", context: "Birthplace and metropolitan home for Brees's formative football years." },
+      { name: "Austin", context: "Metropolitan home for Brees’s formative football years." },
       { name: "Westlake", context: "High-school program where Brees became a championship quarterback before leaving Texas for Purdue." },
     ],
     sources: [
-      { label: "Purdue Athletics — Drew Brees Hall of Fame enshrinement", url: "https://purduesports.com/news/2026/08/8/brees-enshrined-into-pro-football-hall-of-fame" },
+      { label: "Purdue Athletics — Drew Brees Hall of Fame enshrinement", url: "https://purduesports.com/news/2026/08/08/brees-enshrined-into-pro-football-hall-of-fame" },
       { label: "Purdue Athletics — Drew Brees career profile", url: "https://purduesports.com/drew-brees" },
+      { label: "New Orleans Saints — Drew Brees franchise biography", url: "https://www.neworleanssaints.com/team/history/legends/drew-brees" },
+      { label: "Texas Sports Hall of Fame — Drew Brees", url: "https://tshof.org/inductee/drew-brees/" },
       { label: "Pro Football Hall of Fame — Class of 2026", url: "https://www.profootballhof.com/news/pro-football-hall-of-fame-to-enshrine-five-in-class-of-2026" },
     ],
     lastReviewedAt: reviewed,
@@ -246,7 +250,7 @@ export const TEXAS_ICON_RESEARCH_SPORTS_BATCH_2: readonly TexasIconResearchProfi
       { label: "LSU Athletics — Shaquille O'Neal official collegiate career", url: "https://lsusports.net/sports/mb/roster/season/1991-92/player/shaquille-oneal" },
       { label: "Naismith Basketball Hall of Fame — Shaquille O'Neal biography and honors", url: "https://www.hoophall.com/hall-of-famers/shaquille-oneal" },
       { label: "USA Basketball — Shaquille O'Neal collegiate and national-team record", url: "https://www.usab.com/players/shaquille-oneal" },
-      { label: "NBA History — Shaquille O'Neal career profile", url: "https://www.nba.com/history/legends/profiles/shaquille-oneal" },
+      { label: "Los Angeles Lakers — O’Neal’s 2011 retirement and career record", url: "https://www.nba.com/lakers/news/110601shaqretireshtml" },
     ],
     lastReviewedAt: reviewed,
   },
@@ -264,6 +268,7 @@ export const TEXAS_ICON_RESEARCH_SPORTS_BATCH_2: readonly TexasIconResearchProfi
       { year: "1965", event: "Born in Key West, Florida." },
       { year: "1987", event: "Wins major national college awards at the Naval Academy and is drafted first overall by San Antonio." },
       { year: "1989", event: "Begins his Spurs career after completing his initial Naval service commitment." },
+      { year: "1994", event: "Scores 71 points in the final regular-season game to win the NBA scoring title." },
       { year: "1995", event: "Wins NBA Most Valuable Player honors." },
       { year: "1999", event: "Wins his first NBA championship with San Antonio." },
       { year: "2003", event: "Retires after the Spurs win a second championship." },
@@ -278,7 +283,7 @@ export const TEXAS_ICON_RESEARCH_SPORTS_BATCH_2: readonly TexasIconResearchProfi
     sources: [
       { label: "Naismith Hall of Fame — David Robinson", url: "https://www.hoophall.com/hall-of-famers/david-robinson" },
       { label: "Naval Academy Athletics — Robinson Hall of Fame induction", url: "https://navysports.com/news/2009/4/6/Navy_s_Robinson_to_be_Inducted_Into_Naismith_Basketball_Hall_of_Fame.aspx" },
-      { label: "NBA Spurs history — David Robinson Hall of Fame", url: "https://www.nba.com/spurs/history" },
+      { label: "NBA — David Robinson career history", url: "https://www.nba.com/news/history-nba-legend-david-robinson" },
     ],
     lastReviewedAt: reviewed,
   },
@@ -289,7 +294,7 @@ export const TEXAS_ICON_RESEARCH_SPORTS_BATCH_2: readonly TexasIconResearchProfi
     dek: "German-born Dirk Nowitzki spent a record 21 seasons with the Dallas Mavericks, winning the 2007 MVP and leading Dallas to its first NBA championship in 2011.",
     overview: [
       "Dirk Nowitzki was born in Würzburg, Germany, in 1978 and entered the NBA in 1998. His Texas identity is entirely professional but unusually deep: all 21 seasons of his NBA career were spent with the Dallas Mavericks, a league record for seasons with one franchise when he retired.",
-      "Nowitzki won the 2007 regular-season MVP and led Dallas to the franchise's first NBA championship in 2011, earning Finals MVP. He retired with 31,560 regular-season points and entered the Naismith Memorial Basketball Hall of Fame in 2023.",
+      "Nowitzki was a 14-time NBA All-Star, won the 2007 regular-season MVP and led Dallas to the franchise's first NBA championship in 2011, earning Finals MVP. He retired with 31,560 regular-season points and entered the Naismith Memorial Basketball Hall of Fame in 2023.",
     ],
     definingWorks: ["21 seasons with Dallas", "31,560 NBA points", "2007 NBA MVP", "2011 NBA championship", "2011 Finals MVP"],
     timeline: [
@@ -298,6 +303,7 @@ export const TEXAS_ICON_RESEARCH_SPORTS_BATCH_2: readonly TexasIconResearchProfi
       { year: "2007", event: "Wins NBA Most Valuable Player honors." },
       { year: "2011", event: "Leads Dallas to the franchise's first NBA championship and wins Finals MVP." },
       { year: "2019", event: "Retires after a record 21 NBA seasons with the same franchise." },
+      { year: "2022", event: "Dallas unveils his statue outside the American Airlines Center on December 25." },
       { year: "2023", event: "Is inducted into the Naismith Memorial Basketball Hall of Fame." },
     ],
     legacy: [
@@ -343,7 +349,7 @@ export const TEXAS_ICON_RESEARCH_SPORTS_BATCH_2: readonly TexasIconResearchProfi
     sources: [
       { label: "Texas Athletics — Vince Young Hall of Honor", url: "https://texaslonghorns.com/honors/hall-of-honor/vince-young/880/kiosk" },
       { label: "Texas Athletics — 2005 national championship history", url: "https://texaslonghorns.com/documents/download/2024/8/8/Football_History___Honors.pdf" },
-      { label: "Texas Athletics — Rose Bowl title game recap", url: "https://texaslonghorns.com/documents/download/2017/9/11/texrel17_fb.pdf" },
+      { label: "Texas Athletics — January 4, 2006 Rose Bowl title-game recap", url: "https://texaslonghorns.com/news/2006/1/4/010406aaa_835" },
     ],
     lastReviewedAt: reviewed,
   },

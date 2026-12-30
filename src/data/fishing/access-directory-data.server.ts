@@ -27,12 +27,27 @@ export async function loadFishingAccessDirectoryDataServer() {
     .filter((placement) => SPONSORED_ACCESS_KINDS.includes(placement.kind as (typeof SPONSORED_ACCESS_KINDS)[number]))
     .map((placement) => ({ placement, advertiser: advertiserById.get(placement.advertiserId) }))
     .filter((entry) => Boolean(entry.advertiser));
+  // The directory renders only these fields. Keep full records on the server
+  // for verification and dates, and on independent detail loaders for readers.
+  const compactLake = (lake: NonNullable<(typeof access)[number]["lakes"][number]>) => ({ id: lake.id, name: lake.name, slug: lake.slug });
+  const sourceCheckDay = (checkedAt: string | undefined) => {
+    const day = checkedAt?.slice(0, 10);
+    if (!day || !/^\d{4}-\d{2}-\d{2}$/.test(day) || !Number.isFinite(Date.parse(checkedAt!)) || new Date(day).toISOString().slice(0, 10) !== day || day > new Date().toISOString().slice(0, 10)) return undefined;
+    return day;
+  };
+  const directoryAccess = access.map(({ point, href, lakes }) => ({
+    href,
+    point: { id: point.id, kind: point.kind, name: point.name, description: point.description,
+      city: point.city, county: point.county, lakeIds: point.lakeIds,
+      sources: point.sources.slice(0, 1).map(({ url, checkedAt }) => ({ url, checkedDay: sourceCheckDay(checkedAt) })) },
+    lakes: lakes.map(lake => compactLake(lake!)),
+  }));
   return {
     verifiedAt: latestFishingSourceReviewDate(access.map(({ point }) => point), FISHING_LOCAL_VERIFIED_AT),
     editorialOrder: "Alphabetical by verified access-site name. Sponsorship never changes access ordering or recommendations.",
-    access,
+    access: directoryAccess,
     filters: {
-      lakes: [...new Map(access.flatMap((entry) => entry.lakes).map((lake) => [lake!.id, lake!])).values()].sort((a, b) => a.name.localeCompare(b.name)),
+      lakes: [...new Map(directoryAccess.flatMap((entry) => entry.lakes).map((lake) => [lake.id, lake])).values()].sort((a, b) => a.name.localeCompare(b.name)),
       kinds: [...new Set(access.map((entry) => entry.point.kind))].sort(),
       cities: [...new Set(access.map((entry) => entry.point.city).filter(Boolean))].sort() as string[],
       counties: [...new Set(access.map((entry) => entry.point.county).filter(Boolean))].sort() as string[],

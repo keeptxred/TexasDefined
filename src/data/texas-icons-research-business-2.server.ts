@@ -7,9 +7,9 @@ export const TEXAS_ICON_RESEARCH_BUSINESS_BATCH_2: readonly TexasIconResearchPro
     slug: "mark-cuban",
     editorialStatus: "researched-staged",
     publicationNote: "The first-pass profile date-stamps Cuban's current Mavericks role after the 2023 controlling-interest sale and remains noindex pending image-rights and internal-link certification.",
-    dek: "Mark Cuban turned an internet-era fortune into a transformative 24-year run as controlling owner of the Dallas Mavericks; since the 2023 sale he has remained a 27 percent minority owner rather than the franchise governor.",
+    dek: "Mark Cuban turned an internet-era fortune into a transformative 24-year run as controlling owner of the Dallas Mavericks; Mavericks reporting in June 2025 identified him as a 27 percent minority owner rather than the franchise governor.",
     overview: [
-      "Mark Cuban made his fortune in technology before buying the Dallas Mavericks from Ross Perot Jr. in January 2000. His ownership era became closely associated with aggressive use of technology, fan engagement and team investment, and Dallas won the 2011 NBA championship during his tenure.",
+      "Mark Cuban made his fortune in technology before buying the Dallas Mavericks from Ross Perot Jr. for $285 million on January 4, 2000. His ownership era became closely associated with aggressive use of technology, fan engagement and team investment, and Dallas won the 2011 NBA championship during his tenure.",
       "The ownership story changed materially in December 2023, when the Adelson and Dumont families acquired the controlling interest and Patrick Dumont became team governor. Mavericks reporting in 2025 still identified Cuban as a 27 percent owner, so a current profile should not continue calling him the controlling owner or governor."
     ],
     definingWorks: ["Broadcast.com", "Dallas Mavericks ownership from 2000", "2011 NBA championship", "27 percent Mavericks minority stake"],
@@ -19,7 +19,7 @@ export const TEXAS_ICON_RESEARCH_BUSINESS_BATCH_2: readonly TexasIconResearchPro
       { year: "2023", event: "Sells the controlling ownership interest to the Adelson and Dumont families." },
       { year: "2025", event: "Mavericks reporting identifies Cuban as retaining a 27 percent ownership stake." }
     ],
-    legacy: ["Cuban's Texas significance is rooted in Dallas rather than birthplace: he made the Mavericks one of the most visible intersections of technology, marketing and professional sports ownership.", "The post-2023 ownership structure is essential context because Cuban remains connected to the franchise without controlling it."],
+    legacy: ["Cuban's Texas significance is rooted in Dallas rather than birthplace: he made the Mavericks one of the most visible intersections of technology, marketing and professional sports ownership.", "The post-2023 ownership structure is essential context: the team's June 2025 account described Cuban as connected to the franchise through a minority stake, not as its controlling owner."],
     texasPlaces: [{ name: "Dallas", context: "Mavericks ownership, championship and long-term business identity." }],
     sources: [
       { label: "Dallas Mavericks — NBA approves controlling-interest sale", url: "https://www.nba.com/mavs/saleofmavsapproved" },
@@ -35,7 +35,7 @@ export const TEXAS_ICON_RESEARCH_BUSINESS_BATCH_2: readonly TexasIconResearchPro
     dek: "Oklahoma-born T. Boone Pickens became a defining Texas energy entrepreneur through Amarillo and Dallas, building Mesa Petroleum, reshaping corporate takeover tactics and giving major gifts to Texas medical institutions.",
     overview: [
       "Thomas Boone Pickens Jr. was born in Holdenville, Oklahoma, in 1928 and moved with his family to Amarillo while in high school. After earning a geology degree from Oklahoma A&M, he worked for Phillips Petroleum before founding Petroleum Exploration, Inc., the company that evolved into Mesa Petroleum.",
-      "Pickens became nationally known for energy deals and shareholder activism, then increasingly for philanthropy and energy-policy advocacy. His Texas institutional legacy includes major gifts to UT Southwestern and MD Anderson, while his business identity remained strongly tied to Dallas."
+      "Pickens became nationally known for energy deals and shareholder activism, then increasingly for philanthropy and energy-policy advocacy. His Texas institutional legacy includes major gifts to UT Southwestern and MD Anderson; UT Southwestern reports lifetime contributions of more than $53 million by Pickens and his foundation through the Southwestern Medical Foundation, while his business identity remained strongly tied to Dallas."
     ],
     definingWorks: ["Mesa Petroleum", "shareholder activism", "energy advocacy", "$50 million UT Southwestern gift"],
     timeline: [
@@ -43,7 +43,7 @@ export const TEXAS_ICON_RESEARCH_BUSINESS_BATCH_2: readonly TexasIconResearchPro
       { year: "1940s", event: "Moves with his family to Amarillo, Texas." },
       { year: "1950s", event: "Begins the independent energy business that becomes Mesa Petroleum." },
       { year: "2007", event: "T. Boone Pickens Foundation contributes $50 million for UT Southwestern." },
-      { year: "2019", event: "Dies at age 91." }
+      { year: "2019", event: "Dies on September 11 at age 91." }
     ],
     legacy: ["Pickens's reputation spans oil and gas entrepreneurship, contentious corporate takeovers, energy-policy campaigns and large-scale philanthropy.", "His Texas profile should preserve his Oklahoma origins while recognizing that Amarillo and Dallas became central to his public and business identity."],
     texasPlaces: [{ name: "Amarillo", context: "High-school-era Texas home and early regional connection." }, { name: "Dallas", context: "Long-term business and philanthropic base." }, { name: "UT Southwestern", context: "Recipient of a landmark Pickens Foundation gift." }],
@@ -61,7 +61,7 @@ export const TEXAS_ICON_RESEARCH_BUSINESS_BATCH_2: readonly TexasIconResearchPro
     dek: "Houston-born Denton Cooley founded the Texas Heart Institute and helped make the Texas Medical Center a global cardiovascular center, including the first implantation of a total artificial heart in a human in 1969.",
     overview: [
       "Denton Arthur Cooley was born in Houston in 1920 and became one of the city's defining cardiovascular surgeons. In 1962 he founded the Texas Heart Institute, creating an institution that combined clinical care, research and surgical training inside the Texas Medical Center.",
-      "Cooley's team performed major transplant and mechanical-circulatory-support milestones. On April 4, 1969, he implanted a total artificial heart developed by Domingo Liotta as a bridge until a donor heart became available. That event became both a medical landmark and part of the complicated professional history of Houston's heart-surgery pioneers."
+      "Cooley's team performed major transplant and mechanical-circulatory-support milestones. On April 4, 1969, he implanted a total artificial heart developed by Domingo Liotta as a bridge until a donor heart became available. That event became both a medical landmark and part of the complicated professional history of Houston's heart-surgery pioneers. The institute's 2021 annual report records Cooley's American Association for Thoracic Surgery Scientific Achievement Award in 2000."
     ],
     definingWorks: ["Texas Heart Institute founder", "1969 total artificial heart implantation", "heart-transplant surgery", "Houston cardiovascular institution building"],
     timeline: [
@@ -87,7 +87,7 @@ export const TEXAS_ICON_RESEARCH_BUSINESS_BATCH_2: readonly TexasIconResearchPro
     dek: "Dalmatian-born mining engineer Anthony F. Lucas applied salt-dome geology to Spindletop and directed the drilling effort that brought in the 1901 Lucas gusher, transforming Southeast Texas and the modern petroleum industry.",
     overview: [
       "Anthony Francis Lucas was born in Hvar, Dalmatia, and developed expertise in salt and petroleum geology before coming to the Gulf Coast. In 1899 he connected with Pattillo Higgins's Spindletop effort near Beaumont and became convinced that the salt dome could hold petroleum despite skepticism from many contemporary geologists.",
-      "Lucas's first attempt exhausted his resources, so he brought in outside financing and drilling expertise. On January 10, 1901, the well drilled with the Hamill crew erupted into the famous Lucas gusher. The discovery transformed Southeast Texas and accelerated the rise of large-scale petroleum refining, transportation and industry."
+      "Lucas's first attempt exhausted his resources, so he brought in outside financing and drilling expertise. On January 10, 1901, the well drilled with the Hamill crew erupted into the famous Lucas gusher. The 1936 Texas Centennial marker attributes drilling to the Hamill Brothers under Lucas's supervision for Guffey and Galey, and records an original depth of 1,020 feet. The discovery transformed Southeast Texas and accelerated large-scale petroleum refining, transportation and industry."
     ],
     definingWorks: ["Spindletop salt-dome theory", "1901 Lucas gusher", "petroleum engineering", "Anthony F. Lucas Gold Medal legacy"],
     timeline: [
@@ -99,6 +99,7 @@ export const TEXAS_ICON_RESEARCH_BUSINESS_BATCH_2: readonly TexasIconResearchPro
     legacy: ["Lucas helped validate the relationship between Gulf Coast salt domes and petroleum, making geological theory a central part of the Spindletop story.", "The discovery was collaborative: Higgins, Lucas, financiers and the Hamill drilling crew all belong in an accurate account."],
     texasPlaces: [{ name: "Spindletop", context: "Site south of Beaumont where Lucas's salt-dome theory was tested." }, { name: "Beaumont", context: "City transformed by the 1901 petroleum boom." }],
     sources: [
+      { label: "Texas Historical Commission — Lucas Gusher, 1936 historical marker", url: "https://atlas.thc.texas.gov/Details?atlasnumber=5245010540&fn=print" },
       { label: "Handbook of Texas — Anthony Francis Lucas", url: "https://www.tshaonline.org/handbook/entries/lucas-anthony-francis" },
       { label: "Handbook of Texas — Spindletop Oilfield", url: "https://www.tshaonline.org/handbook/entries/spindletop-oilfield" },
       { label: "TSHA Texas Day by Day — Spindletop discovered", url: "https://www.tshaonline.org/texas-day-by-day/entry/212" }
@@ -111,7 +112,7 @@ export const TEXAS_ICON_RESEARCH_BUSINESS_BATCH_2: readonly TexasIconResearchPro
     publicationNote: "The first-pass profile preserves McNair's Florida birth and Cogen Technologies career while centering the Houston NFL franchise and philanthropy; it remains noindex pending image-rights and internal-link certification.",
     dek: "Florida-born Robert C. McNair became a Houston businessman and philanthropist, built Cogen Technologies and secured the NFL's 32nd franchise, returning professional football to Houston with the Texans in 2002.",
     overview: [
-      "Robert C. McNair was born in Tampa, Florida, in 1937 and moved to Houston with his wife Janice in 1960. His business reputation preceded football: he founded Cogen Technologies, which grew into a major privately owned cogeneration company.",
+      "Robert C. McNair was born in Tampa, Florida, in 1937 and moved to Houston with his wife Janice in 1960. His business reputation preceded football: he founded Cogen Technologies, which, according to his official Texans biography, reached 1,400 megawatts of aggregate capacity before its 1999 sale.",
       "After the Oilers left Houston, McNair formed Houston NFL Holdings in 1998. NFL owners awarded him the league's 32nd franchise in 1999, and the Houston Texans began play in 2002. His Houston legacy also includes major philanthropic support for education, medicine, arts and civic institutions."
     ],
     definingWorks: ["Cogen Technologies", "Houston NFL Holdings", "Houston Texans founder", "Houston philanthropy"],
@@ -120,7 +121,7 @@ export const TEXAS_ICON_RESEARCH_BUSINESS_BATCH_2: readonly TexasIconResearchPro
       { year: "1998", event: "Forms Houston NFL Holdings to pursue an expansion franchise." },
       { year: "1999", event: "NFL awards McNair Houston's expansion franchise." },
       { year: "2002", event: "Houston Texans begin play." },
-      { year: "2018", event: "Dies in Houston at age 81." }
+      { year: "2018", event: "Dies in Houston on November 23 at age 81." }
     ],
     legacy: ["McNair's clearest public legacy is returning NFL football to Houston, but his business and philanthropic careers were substantial and predated the Texans.", "His Texas identity is adopted rather than natal: Houston became his home and primary civic arena after 1960."],
     texasPlaces: [{ name: "Houston", context: "Home from 1960, business base, philanthropic center and site of the NFL expansion franchise." }, { name: "NRG Stadium", context: "Home of the Houston Texans franchise McNair secured." }],
@@ -138,7 +139,7 @@ export const TEXAS_ICON_RESEARCH_BUSINESS_BATCH_2: readonly TexasIconResearchPro
     dek: "Arkansas-born Lamar Hunt made Dallas the launch point for the American Football League and the Dallas Texans, helping force the AFL-NFL merger before moving his franchise to Kansas City and becoming one of modern American sports' defining owners.",
     overview: [
       "Lamar Hunt was born in El Dorado, Arkansas, in 1932 but called Dallas home as a young adult. After repeated failures to obtain an NFL franchise, he organized the rival American Football League in 1959 and founded the Dallas Texans.",
-      "The Texans won the 1962 AFL championship before Hunt moved the club to Kansas City in 1963, where it became the Chiefs. Hunt played a major role in the AFL-NFL merger and later became influential in professional soccer as well. His Texas connection is therefore foundational even though the franchise most associated with him today is in Missouri."
+      "The Texans won the 1962 AFL championship against the Houston Oilers in double overtime before Hunt moved the club to Kansas City in 1963, where it became the Chiefs. Hunt had also served as the AFL's first president when its eight teams began play in 1960. Hunt played a major role in the AFL-NFL merger and later became influential in professional soccer as well. His Texas connection is therefore foundational even though the franchise most associated with him today is in Missouri. The Hall of Fame records that Hunt joined its Board of Trustees in 1968, four years before his enshrinement."
     ],
     definingWorks: ["American Football League founder", "Dallas Texans founder", "Kansas City Chiefs owner", "AFL-NFL merger leadership", "professional soccer investment"],
     timeline: [
@@ -189,12 +190,13 @@ export const TEXAS_ICON_RESEARCH_BUSINESS_BATCH_2: readonly TexasIconResearchPro
     dek: "Wichita Falls-born civil engineer Rex Tillerson rose from a Texas Exxon production assignment to chairman and CEO of ExxonMobil before serving as the 69th U.S. secretary of state.",
     overview: [
       "Rex Wayne Tillerson was born in Wichita Falls in 1952 and earned a civil-engineering degree from the University of Texas at Austin in 1975. He joined Exxon immediately after graduation as a production engineer, beginning near Katy before moving through increasingly senior domestic and international assignments.",
-      "Tillerson became ExxonMobil chairman and CEO in 2006 and remained in that role until leaving the company for federal service. He was sworn in as the 69th U.S. secretary of state in February 2017 and served through 2018. His biography is therefore both a Texas engineering/business story and a national diplomatic one."
+      "Tillerson became ExxonMobil chairman and CEO in 2006 and remained in that role until leaving the company for federal service. He was sworn in as the 69th U.S. secretary of state on February 1, 2017 and served through 2018. His biography is therefore both a Texas engineering/business story and a national diplomatic one."
     ],
     definingWorks: ["UT Austin civil engineering", "ExxonMobil chairman and CEO", "69th U.S. secretary of state", "National Academy of Engineering"],
     timeline: [
       { year: "1952", event: "Born in Wichita Falls, Texas." },
       { year: "1975", event: "Graduates from UT Austin and joins Exxon as a production engineer." },
+      { year: "2004", event: "Becomes ExxonMobil president and joins its board of directors." },
       { year: "2006", event: "Becomes chairman and CEO of ExxonMobil." },
       { year: "2017", event: "Sworn in as the 69th U.S. secretary of state." },
       { year: "2018", event: "Concludes his tenure as secretary of state." }

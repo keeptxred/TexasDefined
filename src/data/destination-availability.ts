@@ -74,6 +74,8 @@ const NON_PRIMARY_TRIP_PLANNER_SLUGS = new Set([
   "museum-south-texas-history-edinburg", // Same Edinburg museum as the stronger museum-of- authority guide
   "palo-duro-canyon",
   "porretto-beach",
+  // New source-backed guide; hold search promotion and primary recommendations pending independent authority/photo/live review.
+  "north-packery-beach",
   // Official tourism lists the museum but current operating hours and admission remain unverified.
   "wilbarger-county-historical-museum-vernon",
   "port-isabel-lighthouse-state-park",

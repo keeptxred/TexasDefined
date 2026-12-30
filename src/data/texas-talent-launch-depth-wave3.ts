@@ -17,6 +17,7 @@ export const TEXAS_TALENT_LAUNCH_DEPTH_WAVE3: Readonly<Record<string, TexasTalen
       { year: "1981", event: "Breaks nationally with Unwound and begins a long major-label career built around traditional country." },
       { year: "1992", event: "Stars in Pure Country, further linking his public image with Texas country and western culture." },
       { year: "2006", event: "Inducted into the Country Music Hall of Fame." },
+      { year: "2017", event: "Named the official Texas state musician for the year." },
     ],
     lastReviewedAt: reviewed,
   },

@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import { createLazyFileRoute, Link } from "@tanstack/react-router";
 import { Container } from "@/components/layout/Container";
 import { texasWaterParks, texasWaterParkRegions } from "@/data/texas-water-parks";
+import { WATER_PARK_FEATURES, WATER_PARK_FEATURE_EVIDENCE, matchesWaterParkFeatures, type WaterParkFeature } from "@/data/texas-water-park-features";
 
 const description = "Find Texas water parks by region, indoor or outdoor setting, and admission style. Compare destination parks, public indoor parks, city water parks and resort-only facilities with official links.";
 
@@ -12,15 +13,17 @@ function WaterParkDirectory() {
   const [setting, setSetting] = useState("All settings");
   const [access, setAccess] = useState("All access types");
   const [query, setQuery] = useState("");
+  const [features, setFeatures] = useState<WaterParkFeature[]>([]);
   const results = useMemo(() => texasWaterParks.filter((park) => {
     if (region !== "All Texas" && park.region !== region) return false;
     if (setting === "Indoor" && park.setting === "Outdoor") return false;
     if (setting === "Outdoor" && park.setting === "Indoor") return false;
     if (access === "Public day parks" && /Resort|Campground/.test(park.kind)) return false;
     if (access === "Resorts & campgrounds" && !/Resort|Campground/.test(park.kind)) return false;
+    if (!matchesWaterParkFeatures(park.slug, features)) return false;
     const search = query.trim().toLowerCase();
-    return !search || [park.name, park.city, park.region, park.summary].join(" ").toLowerCase().includes(search);
-  }), [region, setting, access, query]);
+    return !search || [park.name, park.city, park.county, park.region, park.summary, park.distinctiveNote, ...(park.visitorHighlights ?? []), ...(park.visitorFaqs ?? []).map((faq) => `${faq.question} ${faq.answer}`)].join(" ").toLowerCase().includes(search);
+  }), [region, setting, access, query, features]);
 
   return <main>
     <div className="border-b border-border bg-surface">
@@ -30,15 +33,15 @@ function WaterParkDirectory() {
         <h1 className="mt-3 max-w-5xl font-display text-5xl leading-tight sm:text-6xl">Texas water parks, from indoor escapes to summer slides</h1>
         <p className="mt-5 max-w-4xl text-lg leading-8 text-muted-foreground">{description}</p>
         <p className="mt-5 max-w-4xl text-sm leading-7">The guide currently includes <strong>{texasWaterParks.length} separate facilities</strong>. Each location has its own visitor guide; chains count once per physical park. It is an actively researched collection, not a claim that every municipal or resort water-play facility has already been identified.</p>
-        <p className="mt-3 text-sm text-muted-foreground">Operator references assembled October 17, 2026; check each official calendar for current status. Seasonal parks may be closed for fall or winter; see the park's official calendar before departing.</p>
+        <p className="mt-3 text-sm text-muted-foreground">Initial operator references assembled October 17, 2026; individual guides show their own registry review dates. Check each official calendar for current status. Seasonal parks may be closed for fall or winter; see the park's official calendar before departing.</p>
       </Container>
     </div>
     <Container className="py-10 sm:py-14">
       <section aria-labelledby="find-park" className="border-y border-border py-7">
         <h2 id="find-park" className="font-display text-3xl">Find the right park</h2>
         <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <label className="text-sm font-semibold">Park or city
-            <input className="mt-2 w-full border border-border bg-background p-3 font-normal" type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Try Waco or water slides" />
+          <label className="text-sm font-semibold">Park, city or feature
+            <input className="mt-2 w-full border border-border bg-background p-3 font-normal" type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Try Waco, lazy river or slides" />
           </label>
           <label className="text-sm font-semibold">Part of Texas
             <select className="mt-2 w-full border border-border bg-background p-3 font-normal" value={region} onChange={(e) => setRegion(e.target.value)}>
@@ -56,6 +59,13 @@ function WaterParkDirectory() {
             </select>
           </label>
         </div>
+        <fieldset className="mt-6 border-t border-border pt-5">
+          <legend className="font-semibold">Documented attractions &amp; amenities</legend>
+          <p className="mt-1 text-sm text-muted-foreground">Feature filters currently have operator evidence for {Object.keys(WATER_PARK_FEATURE_EVIDENCE).length} of {texasWaterParks.length} venues. Unreviewed facilities may offer these features too. Confirm current operation before visiting. Select all features you want.</p>
+          <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {WATER_PARK_FEATURES.map(({id,label}) => <label key={id} className="flex items-center gap-2 text-sm"><input type="checkbox" checked={features.includes(id)} onChange={(event) => setFeatures((current) => event.target.checked ? [...current,id] : current.filter((value) => value !== id))} />{label}</label>)}
+          </div>
+        </fieldset>
         <p role="status" className="mt-5 text-sm text-muted-foreground">Showing {results.length} of {texasWaterParks.length} park guides</p>
       </section>
       <section className="mt-10" aria-labelledby="all-parks">
