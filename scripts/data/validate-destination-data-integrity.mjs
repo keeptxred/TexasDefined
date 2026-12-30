@@ -244,8 +244,8 @@ const moodyAdditionalDepth = fs.readFileSync(path.join(root, 'src/data/attractio
 const moodySpotlights = fs.readFileSync(path.join(root, 'src/components/editorial/MoodyGardensSpotlights.tsx'), 'utf8');
 const moodyProduction = fs.readFileSync(path.join(root, 'scripts/production/verify-moody-gardens-production.mjs'), 'utf8');
 const moodyDate = moodyCuration.match(/fullGuideReviewed: "(\d{4}-\d{2}-\d{2})"/)?.[1];
-if (!moodyDate || moodyDate !== '2026-11-09' || !moodyCuration.includes('sourceCheckedAt: moodyGardensEditorialDates.fullGuideReviewed')) {
-  errors.push('Moody Gardens must retain its Nov. 9 full-guide review separately from modifications.');
+if (!moodyDate || moodyDate !== '2026-12-30' || !moodyCuration.includes('originalFullGuideReviewed: "2026-11-09"') || !moodyCuration.includes('sourceCheckedAt: moodyGardensEditorialDates.fullGuideReviewed')) {
+  errors.push('Moody Gardens must retain its original Nov. 9 review and the actual Dec. 30 full-guide source recheck separately from modifications.');
 }
 const moodyRoute = fs.readFileSync(path.join(root, 'src/routes/destination.$slug.tsx'), 'utf8');
 const moodySeo = fs.readFileSync(path.join(root, 'src/lib/seo.ts'), 'utf8');
@@ -259,8 +259,9 @@ if (!moodyRoute.includes('"moody-gardens": "' + moodyTitle + '"')
 }
 if (!moodyCuration.includes('museumFactsReviewed: "2026-11-14"')
     || !moodyCuration.includes('holidayFactsReviewed: "2026-12-22"')
-    || !moodyCuration.includes('lastSubstantiveEdit: "2026-12-22"')
-    || !moodySpotlights.includes('<time dateTime={moodyGardensEditorialDates.lastSubstantiveEdit}>December 22, 2026</time>')
+    || !moodyCuration.includes('ticketAndMuseumFollowupReviewed: "2026-12-30"')
+    || !moodyCuration.includes('lastSubstantiveEdit: "2026-12-30"')
+    || !moodySpotlights.includes('<time dateTime={moodyGardensEditorialDates.lastSubstantiveEdit}>December 30, 2026</time>')
     || !moodySpotlights.includes('Official day-by-day attraction and holiday hours')
     || !moodyRoute.includes('moodyGardensEditorialDates.lastSubstantiveEdit')) {
   errors.push('Moody Gardens must separate substantive WebPage dateModified from its older, honest source-review dates.');
@@ -364,6 +365,13 @@ if (moodyCuration.includes("Galveston's strongest all-weather family attraction"
     || moodyCuration.includes('clearest first priority')) {
   errors.push('Moody Gardens must make specific visitor recommendations without unsubstantiated superlatives.');
 }
+for (const marker of ['$226 and the Value Pass totals $272', '$46 difference', '$2 processing fee per ticket', 'the museum charges from age 2']) {
+  if (!moodySpotlights.includes(marker) || !moodyProduction.includes(marker)) errors.push('Moody Gardens lacks precise dated ticket-cost control: ' + marker);
+}
+for (const source of ['https://www.galvestoncm.org/faq', 'https://www.moodygardens.com/attractions/tickets']) {
+  if (!moodyResolver.includes(source) || !moodySpotlights.includes(source)) errors.push('Moody Gardens missing new primary decision source: ' + source);
+}
+if (moodySpotlights.includes('December 18–25 calendar')) errors.push('Moody Gardens retains expired weekly-hours calendar advice');
 if (!moodyProduction.includes('staleClosureMarkers') || !moodyProduction.includes('dateModified')) errors.push('Moody Gardens live acceptance must reject old closures and stale structured dates.');
 if (!moodyProduction.includes('Discovery Museum closure guidance') || !moodyProduction.includes('The Rainforest Pyramid, Discovery Museum, theaters')) {
   errors.push('Moody Gardens live acceptance must reject closure-era text from independently rendered source and directory layers.');

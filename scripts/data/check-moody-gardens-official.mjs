@@ -16,7 +16,17 @@ export const targetSources = [
   {
     name: "Galveston Children's Museum first-party admission and holiday exclusions",
     url: "https://www.galvestoncm.org/general-info-admission",
-    markers: ["GCM Members Only", "10:00 AM", "5:00 PM", "General Admission (Ages 2+)", "$15 per person", "$5 per person for up to 5 guests", "SNAP or Medicaid benefits", "Does not include special events", "Thanksgiving Day", "Christmas Eve", "Sunday after the Momus Parade", "8:00 PM", "parking procedures change after 4:00 PM"],
+    markers: ["GCM Members Only", "10:00 AM", "5:00 PM", "General Admission (Ages 2+)", "$15 per person", "$5 per person for up to 5 guests", "SNAP or Medicaid benefits", "Does not include special events", "Christmas Day", "day of and the day after", "Fairytale Ball", "8:00 PM", "parking procedures change after 4:00 PM", "park behind the Discovery Pyramid"],
+  },
+  {
+    name: "Galveston Children’s Museum visitor FAQ and routine closures",
+    url: "https://www.galvestoncm.org/faq",
+    markers: ["Thanksgiving Day", "Christmas Eve", "Christmas Day", "New Year", "Easter", "Sunday after the Momus Parade", "noise-canceling headphones", "quiet zones", "1.5 to 2 hours"],
+  },
+  {
+    name: "Published online ticket rates and per-ticket processing fee",
+    url: "https://www.moodygardens.com/attractions/tickets",
+    markers: ["One-Day Value Pass", "Adult $70", "Child or Senior $62", "General Admission", "Adult $60", "Child or Senior $49", "Online prices as of December 22, 2026", "$2 processing fee"],
   },
   {
     name: "Aquarium Pyramid and Coral Reef Lab exhibit claims",
@@ -36,7 +46,7 @@ export const targetSources = [
   {
     name: "Admissions and visitor FAQ",
     url: "https://www.moodygardens.com/visitor-info/faq",
-    markers: ["Value Pass", "self-parking", "children", "picnic"],
+    markers: ["Value Pass", "self-parking", "children", "picnic", "Children 3 and under are free", "ages 4 to 12", "Senior tickets are for ages 65", "only accepts credit cards"],
   },
   {
     name: "Accessibility",
@@ -54,6 +64,16 @@ export const targetSources = [
     url: "https://www.moodygardens.com/holiday-season",
     markers: ["Holiday Lights Trail from $25, ICE LAND from $29, Holiday Evening Pass from $45", "Holiday Lights Trail $29, ICE LAND $35"],
     seasonalUntil: "2027-01-03T06:00:00Z",
+  },
+  {
+    name: "Maps and parking",
+    url: "https://www.moodygardens.com/visitor-info/map-directions",
+    markers: ["Directions From Houston", "61st St", "81st St", "Hope Blvd", "Self-parking is free"],
+  },
+  {
+    name: "Palm Beach current seasonal notice",
+    url: "https://www.moodygardens.com/attractions/palmbeach",
+    markers: ["Palm Beach", "reopens Summer 2027"],
   },
   {
     name: "Daily hours",
@@ -87,7 +107,7 @@ export function operatorVisibleText(html) {
 export function validateOperatorEvidence(source, html) {
   const readable = operatorVisibleText(html).toLowerCase();
   const errors = source.markers
-    .filter((marker) => !readable.includes(marker.toLowerCase()))
+    .filter((marker) => { const expected = marker.toLowerCase(); return !readable.includes(expected) && !(expected.includes(" $") && readable.includes(expected.replace(" $", "$"))); })
     .map((marker) => source.name + ": missing operator marker " + marker);
 
   if (source.requiresOpenMuseum) {

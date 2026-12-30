@@ -69,7 +69,7 @@ jobs:
           if [ "$count" = "0" ]; then
             gh issue create --repo "$GITHUB_REPOSITORY" \
               --title "$title" \
-              --body "The bounded Moody Gardens operator-source or post-expiry live HTML check failed. This may indicate the Nov. 16 early closing was CANCELLED, its last-entry time changed, an expired cached warning is still visible, another operator claim drifted, or the editorial review aged past 30 days. Check https://www.moodygardens.com/visitor-info/hours against our published time-boxed advisory. Inspect workflow logs, verify changed facts, then correct the guide and run production acceptance. Do not auto-update sourceCheckedAt without a source-backed review. Page: https://texasdefined.com/destination/moody-gardens"
+              --body "The bounded Moody Gardens operator-source or post-expiry live HTML check found possible drift. Inspect the exact failed sources and distinguish changed ticket rates/fees, museum admission vs its separate FAQ, parking/accessibility, seasonal or dated operating notices, transport failures and overdue editorial rechecks. Verify https://www.moodygardens.com/attractions/tickets and https://www.galvestoncm.org/faq as applicable, correct the affected visitor copy and its native tests, then obtain ordinary signed production acceptance. Do not auto-update sourceCheckedAt without a substantive source-backed review. Page: https://texasdefined.com/destination/moody-gardens"
           fi
       - name: Report validation failure
         if: steps.check.outcome == 'failure' || steps.live_notice.outcome == 'failure'

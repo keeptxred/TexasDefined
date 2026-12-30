@@ -42,7 +42,17 @@ function moodyGardensSources(): DestinationAuthoritySource[] {
     {
       label: "Galveston Children's Museum — own hours and admission",
       url: "https://www.galvestoncm.org/general-info-admission",
-      scope: "First-party museum-specific holiday closures, Galveston Children's Museum-only early member hour, and admission ages; not a generic pyramid schedule.",
+      scope: "Museum-only member hour, admission ages, parking and annual Fairytale Ball closure; not a generic pyramid schedule.",
+    },
+    {
+      label: "Galveston Children’s Museum — visitor FAQ",
+      url: "https://www.galvestoncm.org/faq",
+      scope: "Separate routine holiday closures, typical visit duration, stroller use and sensory accommodations.",
+    },
+    {
+      label: "Moody Gardens — published online ticket prices",
+      url: "https://www.moodygardens.com/attractions/tickets",
+      scope: "Dated online prices, age categories, processing fee and admission package scope; verify actual checkout before purchase.",
     },
     {
       label: "Galveston Children's Museum — named exhibit spaces",
