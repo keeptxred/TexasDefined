@@ -933,9 +933,68 @@ async function verifyEffectiveModels(models){
  const unrelated=apply(fixture,'alief-taylor');assert.equal(unrelated.season.resultEvidence,undefined);assert.equal(unrelated.faq[0].answer,unrelated.season.record+'. Additional dated results require independently published sources.');
  return {authored:40,authoredFinals:30,effectiveOutcomes:40,numericIncludingDisputed:39,administrativeForfeit:1,evidencePairs:10,snapshotBlob:gitBlob(snapshotRaw),matchupsBlob:gitBlob(matchupsRaw)};
 }
+// Focused contrast follow-up keeps raw axe findings and never treats absence as a pass.
+export function classifyFocusedContrast(measurement){
+ if(!measurement||!measurement.unique||!measurement.visible||!measurement.resolvedBackground||!measurement.sameTarget)return 'UNRESOLVED';
+ if(measurement.violation===1)return 'VIOLATION';
+ if(measurement.pass===1&&measurement.violation===0&&measurement.incomplete===0&&Number.isFinite(measurement.ratio)&&measurement.ratio>=4.5)return 'PASS';
+ return 'UNRESOLVED';
+}
+const allReportedContrastPassed=rows=>rows.length>0&&rows.every(x=>x.status==='PASS');
+export function focusedContrastControls(){
+ const ok={unique:true,visible:true,resolvedBackground:true,sameTarget:true,pass:1,violation:0,incomplete:0,ratio:5.5};assert.equal(classifyFocusedContrast(ok),'PASS');assert.equal(classifyFocusedContrast({...ok,pass:0,violation:1}),'VIOLATION');
+ for(const bad of [{unique:false},{visible:false},{resolvedBackground:false},{sameTarget:false},{pass:0},{pass:2},{incomplete:1},{violation:2},{ratio:null},{ratio:4.49}])assert.equal(classifyFocusedContrast({...ok,...bad}),'UNRESOLVED');
+ assert.equal(classifyFocusedContrast(null),'UNRESOLVED');assert.equal(allReportedContrastPassed([]),false);assert.equal(allReportedContrastPassed([{status:'PASS'}]),true);assert.equal(allReportedContrastPassed([{status:'PASS'},{status:'UNRESOLVED'}]),false);return 11;
+}
+async function reviewContrastNodes(page,a11y){
+ const raw=a11y.incomplete.filter(r=>r.id==='color-contrast').flatMap(r=>r.nodes);
+ const rows=[];
+ for(const [i,node] of raw.entries()){
+  const rawTarget=structuredClone(node.target),failureSummary=node.failureSummary||'';
+  const row={rawTarget,failureSummary,status:'UNRESOLVED',measurement:null};rows.push(row);
+  // Preserve unsupported nested frame/shadow targets and over-budget rows as unresolved.
+  if(i>=64||!Array.isArray(rawTarget)||rawTarget.length!==1||typeof rawTarget[0]!=='string')continue;
+  try{
+   row.measurement=await page.evaluate(async selector=>{
+    const nodes=document.querySelectorAll(selector),e=nodes[0];
+    if(nodes.length!==1)return {unique:false};
+    e.scrollIntoView({block:'center',inline:'center',behavior:'instant'});
+    const r=e.getBoundingClientRect(),rect={left:r.left,right:r.right,top:r.top,bottom:r.bottom,width:r.width,height:r.height};
+    let visible=r.width>0&&r.height>0&&r.left>=0&&r.right<=innerWidth&&r.top>=0&&r.bottom<=innerHeight;
+    let resolvedBackground=true,background=null;const st=getComputedStyle(e),foreground=st.color;
+    const cv=document.createElement('canvas');cv.width=cv.height=1;const ctx=cv.getContext('2d',{willReadFrequently:true});
+    function rgba(color){ctx.clearRect(0,0,1,1);ctx.fillStyle=color;ctx.fillRect(0,0,1,1);return [...ctx.getImageData(0,0,1,1).data];}
+    const ancestors=[];
+    for(let p=e;p;p=p.parentElement){
+     const x=getComputedStyle(p),b=p.getBoundingClientRect();
+     if(p!==e&&p!==document.body&&p!==document.documentElement){
+      if(/auto|scroll|hidden|clip/.test(x.overflowX))visible=visible&&r.left>=b.left+p.clientLeft&&r.right<=b.left+p.clientLeft+p.clientWidth;
+      if(/auto|scroll|hidden|clip/.test(x.overflowY))visible=visible&&r.top>=b.top+p.clientTop&&r.bottom<=b.top+p.clientTop+p.clientHeight;
+     }
+     if(x.opacity!=='1'||x.mixBlendMode!=='normal'||x.filter!=='none'||x.backdropFilter!=='none'||x.backgroundImage!=='none'||['::before','::after'].some(k=>!['none','normal'].includes(getComputedStyle(p,k).content)))resolvedBackground=false;
+     const color=rgba(x.backgroundColor);ancestors.push({tag:p.tagName,background:x.backgroundColor,opacity:x.opacity,backgroundImage:x.backgroundImage});
+     if(!background){if(color[3]===255)background=color;else if(color[3]!==0)resolvedBackground=false;}
+    }
+    for(const [x,y] of [[r.left+r.width/2,r.top+r.height/2],[r.left+Math.min(1,r.width/2),r.top+Math.min(1,r.height/2)],[r.right-Math.min(1,r.width/2),r.bottom-Math.min(1,r.height/2)]]){const top=document.elementFromPoint(x,y);if(!top||!e.contains(top))visible=false;}
+    const fg=rgba(foreground);resolvedBackground=resolvedBackground&&Boolean(background)&&fg[3]===255&&st.visibility==='visible'&&st.textShadow==='none';
+    const lum=color=>color.slice(0,3).map(v=>v/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4).reduce((a,v,i)=>a+v*[.2126,.7152,.0722][i],0);
+    const ratio=resolvedBackground?(Math.max(lum(fg),lum(background))+.05)/(Math.min(lum(fg),lum(background))+.05):null;
+    const basic={unique:true,visible,resolvedBackground,rect,foreground,background,ratio,ancestors};
+    if(!visible||!resolvedBackground)return basic;
+    const scan=await axe.run(e,{runOnly:{type:'rule',values:['color-contrast']},resultTypes:['passes','violations','incomplete']});
+    const exact=rows=>rows.filter(x=>x.id==='color-contrast').flatMap(x=>x.nodes).filter(n=>n.target.length===1&&n.target[0]===selector);
+    const pass=exact(scan.passes),violation=exact(scan.violations),incomplete=exact(scan.incomplete);
+    return {...basic,sameTarget:document.querySelectorAll(selector).length===1&&document.querySelector(selector)===e,pass:pass.length,violation:violation.length,incomplete:incomplete.length,focusedReasons:[...violation,...incomplete].map(n=>n.failureSummary||'')};
+   },rawTarget[0]);
+   row.status=classifyFocusedContrast(row.measurement);
+  }catch(error){row.error=String(error).slice(0,300);}
+ }
+ return {rows,allReportedColorContrastNodesPassed:allReportedContrastPassed(rows),violations:rows.filter(x=>x.status==='VIOLATION').length};
+}
+
 export async function runFour({selfTestOnly=false}={}){
  const models=parseModels(readFileSync('src/data/high-school-football/program-editorial.ts','utf8')),reg=JSON.parse(readFileSync('docs/football-authority/REGISTRY.json','utf8'));
- const n=selfTest(reg,models),effectiveProof=await verifyEffectiveModels(models);console.log('B006 exact effective outcomes',JSON.stringify(effectiveProof));console.log('B006 four exact source mode '+n+' negative controls passed');if(selfTestOnly)return;
+ const n=selfTest(reg,models),contrastControls=focusedContrastControls(),effectiveProof=await verifyEffectiveModels(models);console.log('B006 exact effective outcomes',JSON.stringify(effectiveProof));console.log('B006 four exact source mode '+n+' negative controls passed');console.log('B006 focused contrast '+contrastControls+' unresolved controls passed');if(selfTestOnly)return;
  const env=process.env,e={sha:env.B006_SOURCE_SHA||'',worker:env.B006_WORKER||'',ledger:env.B006_LEDGER_ID||'',run:env.B006_DEPLOY_RUN||'',attempt:env.B006_DEPLOY_ATTEMPT||''};
  const out='artifacts/b006-four-reader';mkdirSync(out,{recursive:true});const report={scope:'b006-four-reader',...e,effectiveProof,opening:null,closing:null,cases:[],countyEdges:[],sitemap:[],failures:[],noGraduation:true,editorialAccepted:false};const save=()=>writeFileSync(out+'/report.json',JSON.stringify(report,null,2)+'\n');
  let browser;
@@ -953,7 +1012,7 @@ export async function runFour({selfTestOnly=false}={}){
  const a11y=await page.evaluate(async()=>await axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa']}}));
  const d=await page.evaluate(()=>{const n=x=>String(x??'').replace(/\s+/g,' ').trim(),f=document.querySelector('main figure[aria-label*="dated visual timeline of reported 2026 football finals"]');return {main:n(document.querySelector('main')?.innerText),mainCount:document.querySelectorAll('main').length,h1:[...document.querySelectorAll('main h1')].map(x=>x.innerText),title:document.title,canonical:[...document.querySelectorAll('link[rel=canonical]')].map(x=>x.href),description:document.querySelector('meta[name=description]')?.content||'',robots:document.querySelector('meta[name=robots]')?.content||'',googlebot:document.querySelector('meta[name=googlebot]')?.content||'',schema:[...document.querySelectorAll('script[type="application/ld+json"]')].map(x=>x.textContent).join(''),links:[...document.querySelectorAll('main a[href]')].map(x=>x.getAttribute('href')),scroll:document.documentElement.scrollWidth,bodyWidth:document.body.scrollWidth,viewport:innerWidth,broken:[...document.images].filter(i=>i.getBoundingClientRect().width&&i.complete&&!i.naturalWidth).length,noAlt:[...document.images].filter(i=>i.getBoundingClientRect().width&&!i.hasAttribute('alt')).length,evidence:[...document.querySelectorAll('main [data-football-outcome-evidence]')].map(el=>({listed:el.getAttribute('data-football-outcome-evidence'),dates:[...el.querySelectorAll('time')].map(t=>t.dateTime),text:n(el.querySelector('p')?.innerText),links:[...el.querySelectorAll('a')].map(a=>({href:a.getAttribute('href'),label:a.getAttribute('aria-label')}))})),coaches:[...document.querySelectorAll('main dt')].filter(el=>el.textContent?.trim().toLowerCase()==='head coach').map(el=>el.nextElementSibling?.textContent?.trim()||''),rows:[...document.querySelectorAll('#football-current-season tbody tr')].map(r=>({date:r.querySelector('time')?.dateTime,opponent:n(r.cells[1]?.innerText),site:n(r.cells[2]?.innerText),status:n(r.cells[3]?.innerText)})),graphic:{present:!!f,title:f?.textContent?.includes('The games behind the record')||false,width:f?.getBoundingClientRect().width||0,labels:[...f?.querySelectorAll('ol > li')||[]].map(x=>x.getAttribute('aria-label')),links:[...f?.querySelectorAll('a[href]')||[]].map(x=>x.href)}};});
  Object.assign(d,{axe:a11y.violations.map(x=>x.id),errors,focus});validateCase(d,slug,width);
- const screenshot=(origin===root?'apex':'direct')+'-'+slug+'-'+width+'.png';await page.screenshot({path:out+'/'+screenshot,fullPage:true,timeout:30000});const graphicScreenshot=screenshot.replace('.png','-graphic.png');await page.locator('main figure[aria-label*="dated visual timeline of reported 2026 football finals"]').first().screenshot({path:out+'/'+graphicScreenshot,timeout:20000});assert.deepEqual(errors,[]);report.cases.push({origin,slug,width,pass:true,worker:e.worker,rows:d.rows,graphic:d.graphic,sourceLinks:d.links.filter(x=>expected[slug].links.includes(x)),evidence:d.evidence,exactDescription:d.description,historicalFaq:effective[slug].faq,bodyHash:hash(d.main),canonical:d.canonical[0],axe:d.axe,incomplete:a11y.incomplete.map(x=>({id:x.id,nodes:x.nodes.length})),focus,scroll:d.scroll,coaches:d.coaches,screenshot,graphicScreenshot});
+ const screenshot=(origin===root?'apex':'direct')+'-'+slug+'-'+width+'.png';await page.screenshot({path:out+'/'+screenshot,fullPage:true,timeout:30000});const graphicScreenshot=screenshot.replace('.png','-graphic.png');await page.locator('main figure[aria-label*="dated visual timeline of reported 2026 football finals"]').first().screenshot({path:out+'/'+graphicScreenshot,timeout:20000});assert.deepEqual(errors,[]);const contrastFollowup=await reviewContrastNodes(page,a11y);assert.deepEqual(errors,[]);report.cases.push({origin,slug,width,pass:true,contrastFollowup,worker:e.worker,rows:d.rows,graphic:d.graphic,sourceLinks:d.links.filter(x=>expected[slug].links.includes(x)),evidence:d.evidence,exactDescription:d.description,historicalFaq:effective[slug].faq,bodyHash:hash(d.main),canonical:d.canonical[0],axe:d.axe,incomplete:a11y.incomplete.map(x=>({id:x.id,nodes:x.nodes.length})),focus,scroll:d.scroll,coaches:d.coaches,screenshot,graphicScreenshot});save();assert.equal(contrastFollowup.violations,0,'Focused contrast violation on '+slug+' at '+width);
  }finally{await page.close();save();}}
  for(const slug of slugs){const county=counties[slug],page=await newPage(390);try{await visit(page,origin,'/county/'+county);const link=page.locator('main a[href="'+prefix+slug+'"]').first();await link.waitFor({state:'visible',timeout:25000});const screenshot=(origin===root?'apex':'direct')+'-county-'+county+'.png';await page.screenshot({path:out+'/'+screenshot,fullPage:true,timeout:30000});report.countyEdges.push({origin,slug,county,pass:true,worker:e.worker,screenshot});}finally{await page.close();save();}}
  }
