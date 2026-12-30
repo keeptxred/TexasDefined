@@ -60,7 +60,11 @@ export function evaluateReader(expected,actual,identity){
   const subjects=actual.schemas.filter(s=>s&&['Person','Organization','Thing','Place'].includes(s['@type'])&&s.url===url);
   const crumbs=actual.schemas.filter(s=>s?.['@type']==='BreadcrumbList'&&s.itemListElement?.some(x=>x.item===url));
   checks.schema=actual.schemas.every(Boolean)&&subjects.length===1&&subjects[0].name===expected.name&&subjects[0].description===expected.schemaDescription&&crumbs.length>=1;
-  checks.date=actual.reviewed.some(s=>normal(s)==='Last reviewed '+expected.reviewed);
+  // Tailwind uppercase affects rendered innerText, not the underlying ISO date.
+  // Compare exact normalized phrase case-insensitively, never a date substring.
+  checks.date=actual.reviewed.some(s=>normal(s).toLowerCase()==='last reviewed '+expected.reviewed);
+  checks.styles=actual.styleReady===true;
+  checks.rootHydration=actual.rootHydrated===identity.javascript;
   checks.layout=actual.overflow<=10;
   checks.links=actual.links.includes(ORIGIN+'/texas-icons')&&expected.relatedTargets.every(x=>actual.links.includes(normalizedUrl(x)));
   checks.image=actual.images.every(i=>i.alt&&(!identity.javascript||i.loaded)&&i.rights);
@@ -118,6 +122,9 @@ async function scrape(page,resp){
       links:[...article.querySelectorAll('a[href]')].map(x=>x.href),
       overflow:document.documentElement.scrollWidth-innerWidth,
       images:pics,
+      styleReady:[...document.querySelectorAll('link[rel="stylesheet"]')].some(link=>link.sheet!==null)&&
+        [...(sources?.querySelectorAll('p')??[])].some(p=>/^last reviewed\s/i.test(n(p.textContent))&&getComputedStyle(p).textTransform==='uppercase'),
+      rootHydrated:document.documentElement.dataset.tdRootHydrated==='1',
     };
   },titles);
   return {...actual,status:resp?.status(),worker:resp?.headers()['x-texasdefined-worker-version']??null,robotsHeader:resp?.headers()['x-robots-tag']??null,url:page.url()};
@@ -148,8 +155,22 @@ async function main(){
         // Same-origin navigation only; source anchors are inspected, not followed.
         const response=await page.goto(ORIGIN+r.canonical,{waitUntil:'domcontentloaded',timeout:30000});
         await page.locator('article h1').first().waitFor({state:'visible',timeout:12000});
+        // Capture the exact pre-stylesheet sample: the earlier signed run saw
+        // an intrinsic-width 1825px logo plus 8px UA margin before CSS applied.
+        // Do not certify this intermediate layout; preserve both measurements.
+        const beforeStyle=await page.evaluate(()=>{
+          const review=[...document.querySelectorAll('article p')].find(p=>/^last reviewed\s/i.test(p.textContent.trim()));
+          return {overflow:document.documentElement.scrollWidth-innerWidth,stylesheetReady:[...document.querySelectorAll('link[rel="stylesheet"]')].some(link=>link.sheet!==null),rootHydrated:document.documentElement.dataset.tdRootHydrated==='1',reviewText:review?.innerText??null,reviewTransform:review?getComputedStyle(review).textTransform:null};
+        });
+        row.beforeStyle=beforeStyle;
+        await page.waitForLoadState('load',{timeout:15000});
+        await page.waitForFunction(()=>{
+          const section=[...document.querySelectorAll('article section')].find(s=>[...s.querySelectorAll('h2')].some(h=>h.textContent.trim()==='Research trail'));
+          return [...document.querySelectorAll('link[rel="stylesheet"]')].some(link=>link.sheet!==null)&&[...(section?.querySelectorAll('p')??[])].some(p=>/^last reviewed\s/i.test(p.textContent.trim())&&getComputedStyle(p).textTransform==='uppercase');
+        },undefined,{timeout:12000});
         if(mode.javascript){
-          await page.waitForLoadState('load',{timeout:15000});
+          // Exact existing RootComponent effect marks real client hydration.
+          await page.waitForFunction(()=>document.documentElement.dataset.tdRootHydrated==='1',undefined,{timeout:12000});
           const imgs=page.locator('article figure img');
           for(const img of await imgs.all()){
             await img.evaluate(async i=>{i.loading='eager';await Promise.race([i.decode().catch(()=>{}),new Promise(r=>setTimeout(r,5000))])});
@@ -159,7 +180,7 @@ async function main(){
         const checked=evaluateReader(r,actual,{worker,javascript:mode.javascript});
         row.checks=checked.checks;
         row.evidence=checked.evidence;
-        row.observed={worker:actual.worker,url:actual.url,status:actual.status,title:actual.title,robots:actual.robots,robotsHeader:actual.robotsHeader,canonical:actual.canonical,description:actual.description,h1:actual.h1,reviewed:actual.reviewed,images:actual.images,overflow:actual.overflow,schema:actual.schemas.filter(x=>x?.url===ORIGIN+r.canonical)};
+        row.observed={worker:actual.worker,url:actual.url,status:actual.status,title:actual.title,robots:actual.robots,robotsHeader:actual.robotsHeader,canonical:actual.canonical,description:actual.description,h1:actual.h1,reviewed:actual.reviewed,images:actual.images,beforeStyle,styleReady:actual.styleReady,rootHydrated:actual.rootHydrated,overflow:actual.overflow,schema:actual.schemas.filter(x=>x?.url===ORIGIN+r.canonical)};
         await page.screenshot({path:output+'/'+r.slug+'-'+mode.name+'.png',animations:'disabled',timeout:12000});
         row.checks.javascript=row.errors.length===0;
       }catch(e){row.errors.push(String(e));row.checks.render=false}
