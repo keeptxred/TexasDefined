@@ -40,10 +40,15 @@ test("museum inclusion must be reviewed when the operator no longer confirms it"
 test("GCM's own admission page must preserve separate holiday closures and 9–10 member hour", () => {
   const admission = targetSources.find((source) => source.url === "https://www.galvestoncm.org/general-info-admission");
   assert.ok(admission, "dedicated GCM admission source must remain registered");
-  const page = html("<h2>New Hours at Moody Gardens</h2><p>GCM Members Only 9 to 10 AM; 10:00 AM – 5:00 PM General Admission (Ages 2+) $15 per person. Special Event Hours 10:00 AM to 8:00 PM; parking procedures change after 4:00 PM.</p><p>Everybody Plays: $5 per person for up to 5 guests with SNAP or Medicaid benefits. Does not include special events.</p><p>Closed on Thanksgiving Day, Christmas Eve and the Sunday after the Momus Parade.</p>");
+  const page = html("<h2>New Hours at Moody Gardens</h2><p>GCM Members Only 9 to 10 AM; 10:00 AM – 5:00 PM General Admission (Ages 2+) $15 per person. Special Event Hours 10:00 AM to 8:00 PM; parking procedures change after 4:00 PM.</p><p>Everybody Plays: $5 per person for up to 5 guests with SNAP or Medicaid benefits. Does not include special events.</p><p>Closed Christmas Day and the day of and the day after our Fairytale Ball. Guests can park behind the Discovery Pyramid.</p>");
   assert.deepEqual(validateOperatorEvidence(admission, page), []);
-  const changed = page.replace("Thanksgiving Day", "holiday omitted");
-  assert.ok(validateOperatorEvidence(admission, changed).some((error) => error.includes("Thanksgiving Day")));
+  const changed = page.replace("Fairytale Ball", "event omitted");
+  assert.ok(validateOperatorEvidence(admission, changed).some((error) => error.includes("Fairytale Ball")));
+  const faq = targetSources.find(source => source.url === "https://www.galvestoncm.org/faq");
+  assert.ok(faq);
+  const faqPage = html("<p>" + faq.markers.join(" / ") + "</p>");
+  assert.deepEqual(validateOperatorEvidence(faq, faqPage), []);
+  assert.ok(validateOperatorEvidence(faq, faqPage.replace("Christmas Eve", "withdrawn")).some(error => error.includes("Christmas Eve")));
   assert.ok(validateOperatorEvidence(admission, page.replace("$15 per person", "$18 per person")).some((error) => error.includes("$15 per person")));
   assert.ok(validateOperatorEvidence(admission, page.replace("$5 per person for up to 5 guests", "$8 per person for up to 5 guests")).some((error) => error.includes("$5 per person")));
   assert.ok(validateOperatorEvidence(admission, page.replace("SNAP or Medicaid benefits", "other eligibility")).some((error) => error.includes("SNAP or Medicaid benefits")));
@@ -71,14 +76,16 @@ test("four first-party exhibit and theater claims have bounded regression eviden
   }
 });
 
-test("split editorial review and modification dates keep the older source-review clock", () => {
+test("split editorial review and modification dates preserve historical proof and actual renewed guide review", () => {
   const curation = readFileSync("src/data/destination-curation-moody-gardens.ts", "utf8");
-  assert.deepEqual(validateEditorialReview(curation, Date.parse("2026-11-14T12:00:00Z")), []);
-  assert.ok(validateEditorialReview(curation, Date.parse("2026-12-15T12:00:00Z")).some(e => e.includes("days old")));
-  assert.match(curation, /fullGuideReviewed: "2026-11-09"/);
+  assert.deepEqual(validateEditorialReview(curation, Date.parse("2026-12-30T12:00:00Z")), []);
+  assert.ok(validateEditorialReview(curation, Date.parse("2027-02-01T12:00:00Z")).some(e => e.includes("days old")));
+  assert.match(curation, /originalFullGuideReviewed: "2026-11-09"/);
+  assert.match(curation, /fullGuideReviewed: "2026-12-30"/);
   assert.match(curation, /museumFactsReviewed: "2026-11-14"/);
   assert.match(curation, /holidayFactsReviewed: "2026-12-22"/);
-  assert.match(curation, /lastSubstantiveEdit: "2026-12-22"/);
+  assert.match(curation, /ticketAndMuseumFollowupReviewed: "2026-12-30"/);
+  assert.match(curation, /lastSubstantiveEdit: "2026-12-30"/);
 });
 
 test("holiday source controls fail on changed current price or separate-ticket scope", () => {
@@ -88,7 +95,16 @@ test("holiday source controls fail on changed current price or separate-ticket s
     for (const marker of source.markers) assert.ok(validateOperatorEvidence(source, current.replace(marker, "withdrawn")).length > 0, marker);
   }
   const currentGuide = readFileSync("src/data/destination-curation-moody-gardens.ts", "utf8");
-  assert.ok(validateEditorialReview(currentGuide, Date.parse("2027-01-03T06:00:00Z")).some(e => e.includes("seasonal copy")));
+  assert.ok(!validateEditorialReview(currentGuide, Date.parse("2027-01-03T06:00:00Z")).some(e => e.includes("seasonal copy")), "historically dated season should not be represented as currently active");
+  const ticket = targetSources.find(source => source.url === "https://www.moodygardens.com/attractions/tickets");
+  assert.ok(ticket);
+  const current = html(ticket.markers.join(" / "));
+  assert.deepEqual(validateOperatorEvidence(ticket, current), []);
+  assert.deepEqual(validateOperatorEvidence(ticket, current.replaceAll("Adult $", "Adult$")), []);
+  assert.ok(validateOperatorEvidence(ticket, current.replace("$2 processing fee", "$5 processing fee")).some(e => e.includes("$2 processing fee")));
+  assert.equal(2*60 + 2*49 + 4*2, 226);
+  assert.equal(2*70 + 2*62 + 4*2, 272);
+  assert.equal(272-226, 46);
   assert.ok(!validateEditorialReview(currentGuide, Date.parse("2027-01-03T05:59:00Z")).some(e => e.includes("seasonal copy")));
 });
 
@@ -195,6 +211,12 @@ test("Moody Gardens editorial consolidates museum tickets into one sourced decis
   assert.match(guide, /9 to 10 AM is reserved for museum members/);
   assert.match(guide, /Two adults and two children ages 4–12 would pay \$60 before discounts/);
   assert.match(guide, /Thanksgiving Day/);
+  assert.match(guide, /\$226 and the Value Pass totals \$272, a \$46 difference/);
+  assert.match(guide, /\$2 processing fee per ticket/);
+  assert.match(guide, /the museum charges from age 2/);
+  assert.match(guide, /https:\/\/www\.galvestoncm\.org\/faq/);
+  assert.match(guide, /https:\/\/www\.moodygardens\.com\/attractions\/tickets/);
+  assert.doesNotMatch(guide, /December 18–25 calendar/);
   assert.match(guide, /Aquarium admission or an animal encounter\?/);
   assert.match(guide, /Do not assume an attraction pass reserves an encounter/);
   const aquarium = targetSources.find(row=>row.url.includes("/attractions/aquarium-pyramid"));
@@ -230,4 +252,25 @@ test("production acceptance handles the apostrophes in rendered museum admission
   const incorrect = "<p>a ticket that does not cover the Galveston Children&#x27;s Museum</p>";
   assert.equal(normalizeMoodyGardensTextEntities(incorrect).includes(original), false);
   assert.throws(() => normalizeMoodyGardensTextEntities(null), /Expected serialized HTML/);
+});
+
+
+test("production museum extended-hours marker matches actual qualified visitor copy", () => {
+  const guide = readFileSync("src/components/editorial/MoodyGardensSpotlights.tsx", "utf8");
+  const verifier = readFileSync("scripts/production/verify-moody-gardens-production.mjs", "utf8");
+  const marker = "Extended general admission to 8 p.m. applies only on selected events or seasonal dates";
+  const publishedParagraph = guide.split("\n").find((line) => line.includes(marker));
+  assert.ok(publishedParagraph, "actual paragraph lost the qualified extended-hours statement");
+  const list = verifier.match(/const requiredFreshnessMarkers = \[([\s\S]*?)\];/)?.[1];
+  assert.ok(list, "production required markers missing");
+  assert.ok(list.includes(JSON.stringify(marker)), "production must require the exact qualified statement");
+  assert.ok(!list.includes('"extended general admission to 8 p.m."'), "old false-positive lowercase marker remains");
+  const accepted = normalizeMoodyGardensTextEntities(publishedParagraph);
+  assert.equal(accepted.includes(marker), true);
+  for (const bad of [
+    accepted.replace(marker, ""),
+    accepted.replace(marker, "Extended general admission to 8 p.m."),
+    accepted.replace(marker, "Extended general admission to 8 p.m. applies every day"),
+    accepted.replace(marker, "Extended general admission to 9 p.m. applies only on selected events or seasonal dates"),
+  ]) assert.equal(bad.includes(marker), false);
 });

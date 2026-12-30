@@ -1,4 +1,7 @@
 import { normalizeMoodyGardensTextEntities } from "./moody-gardens-html-entities.mjs";
+import { readFileSync } from "node:fs";
+const expectedDate = readFileSync(new URL("../../src/data/destination-curation-moody-gardens.ts", import.meta.url), "utf8").match(/\blastSubstantiveEdit:\s*"([0-9]{4}-[0-9]{2}-[0-9]{2})"/)?.[1];
+if (!expectedDate) throw new Error("Missing Moody Gardens governed date");
 
 const targets = [
   ["direct-worker", "https://texasdefined-site.freddy-coppola.workers.dev/destination/moody-gardens"],
@@ -18,7 +21,12 @@ const requiredFreshnessMarkers = [
   "Aquarium, Rainforest or Discovery: how to choose",
   "Galveston Children",
   "November 9, 2026",
-  "price the exact attractions you will visit",
+  "$226 and the Value Pass totals $272",
+  "$46 difference",
+  "$2 processing fee per ticket",
+  "the museum charges from age 2",
+  "www.galvestoncm.org/faq",
+  "www.moodygardens.com/attractions/tickets",
   "wheelchairs",
   "accessibility",
   "combined Aquarium + Rainforest ticket",
@@ -50,7 +58,8 @@ const requiredFreshnessMarkers = [
   "Holiday day-of attraction calendar",
   "Official day-by-day attraction and holiday hours",
   "December 22, 2026",
-  "extended general admission to 8 p.m.",
+  "December 30, 2026",
+  "Extended general admission to 8 p.m. applies only on selected events or seasonal dates",
   "changed parking procedures after 4 p.m.",
   "moodygardens.com/holiday-season/faq",
 ];
@@ -153,8 +162,8 @@ for (const [label, rawUrl] of targets) {
   // The original Nov. 9 operator review remains visible, but real editorial
   // additions on Nov. 14 must have their own accurately dated WebPage markup.
   const currentSchemaDate = /"dateModified":"(\d{4}-\d{2}-\d{2})"/.exec(html)?.[1];
-  if (currentSchemaDate !== "2026-12-22") {
-    failures.push(`${label}: WebPage dateModified must reflect Dec. 22 substantive holiday change, found ${currentSchemaDate ?? "missing"}`);
+  if (currentSchemaDate !== expectedDate) {
+    failures.push(`${label}: WebPage dateModified must reflect ${expectedDate}, found ${currentSchemaDate ?? "missing"}`);
   }
   const canonicalLink = (html.match(/<link\b[^>]*>/gi) ?? [])
     .find((tag) => /\brel=["']canonical["']/i.test(tag));

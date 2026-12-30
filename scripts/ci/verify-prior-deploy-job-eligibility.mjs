@@ -479,6 +479,40 @@ export function qualifyPriorDeployJob(payload) {
     }
   }
   const failures = steps.filter((step) => step.conclusion === 'failure').map((step) => step.name);
+  // Exact Dec30 failed Moody visitor marker: published Worker and original-byte
+  // proof passed, but both origins rejected the lowercase (unqualified) assertion.
+  // This can recover immutable source-bound assets only; the prior release remains failed.
+  const dec30Moody = { runId: 52813514087, jobId: 163481030255, attempt: 1,
+    sourceSha: 'df6c2100146aa59191dd8983693767d71f4b9c2a',
+    workerVersion: 'f0e8d333-8351-4d93-a861-a87d6d481a28',
+    failedStep: 'Verify Moody Gardens production authority',
+    handoffStep: 'Preserve old/new asset delivery evidence and next-release handoff' };
+  if (job.run_id === dec30Moody.runId || job.id === dec30Moody.jobId) {
+    if (job.run_id !== dec30Moody.runId || job.id !== dec30Moody.jobId ||
+        job.run_attempt !== dec30Moody.attempt || job.head_sha !== dec30Moody.sourceSha ||
+        job.conclusion !== 'failure' || failures.length !== 1 || failures[0] !== dec30Moody.failedStep ||
+        steps.filter(step => step.name === dec30Moody.handoffStep).length !== 1 ||
+        steps.find(step => step.name === dec30Moody.handoffStep)?.conclusion !== 'success') {
+      throw Error('Dec30 Moody original assets reject altered run/job/attempt/source/failure or handoff evidence');
+    }
+    const verifier = readFileSync('scripts/production/verify-moody-gardens-production.mjs', 'utf8');
+    const guide = readFileSync('src/components/editorial/MoodyGardensSpotlights.tsx', 'utf8');
+    const regression = readFileSync('scripts/data/check-moody-gardens-official.test.mjs', 'utf8');
+    const marker = 'Extended general admission to 8 p.m. applies only on selected events or seasonal dates';
+    const required = verifier.match(/const requiredFreshnessMarkers = \[([\s\S]*?)\];/)?.[1] || '';
+    if (!guide.includes(marker) || !required.includes(JSON.stringify(marker)) ||
+        required.includes('"extended general admission to 8 p.m."') ||
+        !verifier.includes('if (!decodedVisitorCopy.includes(marker))') ||
+        !verifier.includes('normalizeMoodyGardensTextEntities(html)') ||
+        !verifier.includes('direct-worker') || !verifier.includes('canonical-domain') ||
+        !regression.includes('production museum extended-hours marker matches actual qualified visitor copy')) {
+      throw Error('Dec30 Moody exact handoff requires the source-correct qualified assertion and independent next-release checks');
+    }
+    return { eligible: true, mode: 'exact-dec30-moody-qualified-hours-original-assets-only',
+      exactRun: dec30Moody.runId, requiredSourceSha: dec30Moody.sourceSha,
+      requiredWorkerVersion: dec30Moody.workerVersion, criticalChecks: CRITICAL.length,
+      permittedFailures: failures, priorReleaseStillFailed: true };
+  }
   if (job.conclusion === 'success') {
     if (failures.length) throw Error('Success job reports failed substeps');
     return { eligible: true, mode: 'successful-deploy-job', criticalChecks: CRITICAL.length };
