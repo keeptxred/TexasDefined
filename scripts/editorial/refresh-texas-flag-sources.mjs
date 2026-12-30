@@ -87,30 +87,36 @@ export async function refreshTexasFlagSources({
   const previous = new Map(old.sources.map(x => [x.id, x]));
   const changes = [];
   const checks = [];
+  const failures = [];
   for (const source of sourceList) {
-    const response = await fetchImpl(source.url, {
-      headers: { accept: "text/html", "user-agent": "TexasDefined-Source-Monitor/1.0 (+https://texasdefined.com/editorial-policy)" },
-      redirect: "follow",
-      signal: AbortSignal.timeout(25000),
-    });
-    if (!response.ok) throw new Error(source.id + ": source HTTP " + response.status);
-    const evidence = sourceEvidence(await response.text(), source.required);
-    const last = previous.get(source.id)?.hash ?? null;
-    const drift = last !== evidence.hash;
-    checks.push({ id: source.id, url: source.url, hash: evidence.hash,
-      historicalSourceChanged: drift, baselineHash: last, observedSourceChars: evidence.sourceChars,
-      requiredAnchorsVerified: evidence.anchors });
-    if (drift) changes.push({ id: source.id, title: source.title, url: source.url,
-      affected: source.affected, subject: source.subject, type: last ? "changed" : "initial-baseline" });
+    try {
+      const response = await fetchImpl(source.url, {
+        headers: { accept: "text/html", "user-agent": "TexasDefined-Source-Monitor/1.0 (+https://texasdefined.com/editorial-policy)" },
+        redirect: "follow",
+        signal: AbortSignal.timeout(25000),
+      });
+      if (!response.ok) throw new Error("source HTTP " + response.status);
+      const evidence = sourceEvidence(await response.text(), source.required);
+      const last = previous.get(source.id)?.hash ?? null;
+      const drift = last !== evidence.hash;
+      checks.push({ id: source.id, url: source.url, hash: evidence.hash,
+        historicalSourceChanged: drift, baselineHash: last, observedSourceChars: evidence.sourceChars,
+        requiredAnchorsVerified: evidence.anchors });
+      if (drift) changes.push({ id: source.id, title: source.title, url: source.url,
+        affected: source.affected, subject: source.subject, type: last ? "changed" : "initial-baseline" });
+    } catch (error) {
+      failures.push({ id: source.id, url: source.url, message: String(error?.message ?? error) });
+    }
   }
   const report = {
     observedAt: now.toISOString(), reportType: "primary-source-drift-evidence",
     docs: ["/texas-flag", "/article/history-of-the-texas-flag", "/article/texas-flag-etiquette-display-guide"],
     note: "Source context hashes and anchors are not editorial approval of new historical facts. Propose source-backed changes through an independent reviewed PR.",
-    checks, changes,
+    checks, failures, changes: failures.length ? [] : changes,
   };
   await mkdir(dirname(reportPath), { recursive: true });
   await writeFile(reportPath, JSON.stringify(report, null, 2) + "\n");
+  if (failures.length) throw new Error(failures.map(x => `${x.id}: ${x.message}`).join("; "));
   if (changes.length) {
     const state = { schemaVersion: 1, sources: checks.map(x => ({ id: x.id, url: x.url, hash: x.hash })) };
     await mkdir(dirname(statePath), { recursive: true });

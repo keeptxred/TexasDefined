@@ -48,12 +48,12 @@ jobs:
         continue-on-error: true
         run: node scripts/editorial/refresh-texas-flag-sources.mjs
 
-      - name: Verify fresh public flag pages, legal sources, canonicals and both sitemap dates
+      - name: Verify fresh public flag pages, canonicals and both sitemap dates
         id: flag_live
         continue-on-error: true
         env:
           PRODUCTION_RELEASE_PROBE: weekly-flag-${{ github.run_id }}-${{ github.run_attempt }}
-        run: node scripts/ci/verify-texas-flag-live.mjs --sources
+        run: node scripts/ci/verify-texas-flag-live.mjs
 
       - name: Measure exact Texas flag mobile and desktop URL in Google PageSpeed Insights
         id: flag_vitals

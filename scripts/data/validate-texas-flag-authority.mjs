@@ -103,7 +103,11 @@ requireContains("Texas flag scheduled weekly review", files.flagQuarterly, 'cron
 requireContains("Texas flag existing quarterly review", files.flagQuarterly, 'cron: "21 14 15 2,5,8,11 *"');
 requireContains("Texas flag scheduled source update PR", files.flagQuarterly, "peter-evans/create-pull-request@v7");
 requireContains("Texas flag scheduled field vitals", files.flagQuarterly, "node scripts/ci/audit-texas-flag-vitals.mjs");
-requireContains("Texas flag scheduled live uncached SEO", files.flagQuarterly, "node scripts/ci/verify-texas-flag-live.mjs --sources");
+requireContains("Texas flag scheduled independent source refresh", files.flagQuarterly, "        id: source_watch\n        continue-on-error: true\n        run: node scripts/editorial/refresh-texas-flag-sources.mjs\n");
+requireContains("Texas flag scheduled uncached live gate", files.flagQuarterly, "        id: flag_live\n        continue-on-error: true\n        env:\n          PRODUCTION_RELEASE_PROBE:");
+requireContains("Texas flag scheduled first-party-only live probe", files.flagQuarterly, "        run: node scripts/ci/verify-texas-flag-live.mjs\n");
+requireContains("Texas flag scheduled source-success-only proposal", files.flagQuarterly, "if: steps.source_watch.outcome == 'success' && steps.changes.outputs.changed == 'yes'");
+requireContains("Texas flag scheduled all failures tracked", files.flagQuarterly, "steps.source_watch.outcome == 'failure' || steps.flag_live.outcome == 'failure' || steps.flag_vitals.outcome == 'failure'");
 requireContains("Texas flag actual successful protected deploy hook", files.flagQuarterly, 'workflows: ["Deploy TexasDefined production"]');
 requireContains("Texas flag exact deployed status provenance", files.flagQuarterly, 'STATUS_TARGET_SHA:');
 requireContains("Texas flag checkout exact deployed source", files.flagQuarterly, 'ref: ${{ github.event.workflow_run.head_sha }}');
