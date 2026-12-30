@@ -54,7 +54,7 @@ export const TEXAS_ICON_RESEARCH_SPORTS_BATCH_3: readonly TexasIconResearchProfi
     publicationNote: "The first-pass profile centers Watt's Texans career and Hurricane Harvey response while preserving his Wisconsin origin and later Arizona seasons; it remains noindex pending image-rights and internal-link certification.",
     dek: "J.J. Watt became the face of Houston football through three NFL Defensive Player of the Year awards, franchise sack records and a Hurricane Harvey relief campaign that raised more than $41 million.",
     overview: [
-      "J.J. Watt was born in Wisconsin and played college football there before Houston selected him 11th overall in 2011. Over ten Texans seasons he became a three-time NFL Defensive Player of the Year and the franchise's defining defensive player.",
+      "J.J. Watt was born in Wisconsin and played one season at Central Michigan as a tight end before returning home to Wisconsin as a walk-on defensive end; Houston selected him 11th overall in 2011. Over ten Texans seasons he became a three-time NFL Defensive Player of the Year and the franchise's defining defensive player.",
       "Watt's Houston legacy also extends beyond football. After Hurricane Harvey he helped raise more than $41 million for relief and later received the Walter Payton NFL Man of the Year award. He finished his playing career with Arizona and entered the Texans Ring of Honor in 2023."
     ],
     definingWorks: ["three NFL Defensive Player of the Year awards", "Texans franchise sack record", "Hurricane Harvey relief campaign", "2023 Texans Ring of Honor"],
@@ -64,7 +64,7 @@ export const TEXAS_ICON_RESEARCH_SPORTS_BATCH_3: readonly TexasIconResearchProfi
     sources: [
       { label: "Houston Texans — J.J. Watt Ring of Honor", url: "https://www.houstontexans.com/team/ring-of-honor/jj-watt" },
       { label: "Houston Texans — Watt Ring of Honor announcement", url: "https://www.houstontexans.com/news/houston-texans-to-induct-j-j-watt-into-ring-of-honor" },
-      { label: "Wisconsin Athletics — J.J. Watt", url: "https://uwbadgers.com/sports/football/roster/j-j--watt/1318" }
+      { label: "Wisconsin Athletics — J.J. Watt 2023 Hall of Fame career feature", url: "https://uwbadgers.com/news/2023/6/19/general-news-uw-athletic-hall-of-fame-j-j-watt-football" }
     ],
     lastReviewedAt: reviewed,
   },
@@ -186,7 +186,7 @@ export const TEXAS_ICON_RESEARCH_SPORTS_BATCH_3: readonly TexasIconResearchProfi
     sources: [
       { label: "World Athletics — Michael Johnson profile", url: "https://worldathletics.org/athletes/united-states/michael-johnson-14242187" },
       { label: "Baylor Athletics — Michael Johnson", url: "https://baylorbears.com/honors/baylor-athletics-hall-of-fame/michael-johnson/" },
-      { label: "World Athletics — Michael Johnson records", url: "https://worldathletics.org/athletes/-/14242187" }
+      { label: "U.S. Olympic & Paralympic Museum — Michael Johnson and Olympic results", url: "https://usopm.org/michael-johnson/" }
     ],
     lastReviewedAt: reviewed,
   },

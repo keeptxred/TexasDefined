@@ -15,7 +15,7 @@ export const TEXAS_ICON_RESEARCH_MEDIA_BATCH_3: readonly TexasIconResearchProfil
     ],
     definingWorks: ["Sicario", "Hell or High Water", "Wind River", "Yellowstone", "1883"],
     timeline: [
-      { year: "1970", event: "Born in Chapel Hill, North Carolina; later raised in Fort Worth, Texas." },
+      { year: "1969", event: "Texas Cowboy Hall of Fame records his birth in Chapel Hill, North Carolina; he was later raised in Fort Worth, Texas." },
       { year: "1978", event: "Family acquires a ranch near Cranfills Gap, where Sheridan learns cowboy skills." },
       { year: "2015", event: "Sicario establishes him as a major screenwriter." },
       { year: "2017", event: "Receives an Academy Award nomination for Hell or High Water." },
@@ -32,6 +32,7 @@ export const TEXAS_ICON_RESEARCH_MEDIA_BATCH_3: readonly TexasIconResearchProfil
     ],
     sources: [
       { label: "Texas Business Hall of Fame — Taylor Sheridan", url: "https://texasbusiness.org/2024-inductees/taylor-sheridan/" },
+      { label: "Texas Cowboy Hall of Fame — Taylor Sheridan (2021)", url: "https://www.tchof.com/post/taylor-sheridan-2021" },
       { label: "Academy Awards — 2017 original screenplay nominees", url: "https://www.oscars.org/oscars/ceremonies/2017/p" },
       { label: "Texas Highways — Sheridan learned to cowboy in Cranfills Gap", url: "https://texashighways.com/culture/people/yellowstone-creator-taylor-sheridan-learned-to-cowboy-small-town-cranfills-gap/" },
     ],
@@ -64,7 +65,7 @@ export const TEXAS_ICON_RESEARCH_MEDIA_BATCH_3: readonly TexasIconResearchProfil
     ],
     sources: [
       { label: "Television Academy — Jim Parsons", url: "https://www.televisionacademy.com/bios/jim-parsons" },
-      { label: "University of Houston — Alumni 1990s", url: "https://uh.edu/class/alumni/1990s/index.php" },
+      { label: "University of Houston — 2014 School of Theatre & Dance alumni context", url: "https://www.uh.edu/news-events/stories/2014/september/0911theatre.php" },
       { label: "Hollywood Walk of Fame — Jim Parsons", url: "https://walkoffame.com/jim-parsons/" },
     ],
     lastReviewedAt: reviewed,

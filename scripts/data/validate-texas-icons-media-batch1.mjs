@@ -46,7 +46,11 @@ for (const entry of researchEntries) {
   if (new Set(profileUrls).size < 3) failures.push(`Media batch-1 profile ${entry.slug} must retain at least three distinct HTTPS sources.`);
 }
 for (const token of ["born in St. Joseph, Missouri","Houston Press","San Jacinto College","Dirty Dancing","University of Texas at Austin","The Royal Tenenbaums","St. Mark's School of Texas","Bottle Rocket"]) if (!research.includes(token)) failures.push(`Media batch 1 is missing required accuracy/context token: ${token}.`);
-for (const domain of ["utexas.edu", "utpress.utexas.edu", "walkoffame.com", "biography.com", "sanjac.edu", "oscars.org", "dallaslibrary2.org", "austinchronicle.com", "offcamera.vhx.tv"]) if (!research.includes(domain)) failures.push(`Media batch 1 is missing expected authority/source domain: ${domain}.`);
+for (const domain of ["utexas.edu", "utpress.utexas.edu", "walkoffame.com", "biography.com", "sanjac.edu", "oscars.org", "dallaslibrary2.org", "criterion.com", "offcamera.vhx.tv"]) if (!research.includes(domain)) failures.push(`Media batch 1 is missing expected authority/source domain: ${domain}.`);
+const lukewilsonSourceBlock = research.slice(research.indexOf('slug: "luke-wilson"'), research.indexOf("\n  },", research.indexOf('slug: "luke-wilson"')));
+const lukewilsonSourceUrls = new Set([...lukewilsonSourceBlock.matchAll(/url: "(https:\/\/[^"]+)"/g)].map(match => match[1]));
+for (const url of ["https://www.criterion.com/films/594-bottle-rocket"]) if (!lukewilsonSourceUrls.has(url)) failures.push(`luke-wilson must retain its exact verified substitute source: ${url}`);
+for (const url of ["https://www.austinchronicle.com/screens/launching-bottle-rocket-11737070/"]) if (lukewilsonSourceUrls.has(url)) failures.push(`luke-wilson must not restore its contradictory or superseded source: ${url}`);
 
 const talentFiles = fs.readdirSync(dataDir).filter((name) => /^texas-talent-profiles.*\.ts$/.test(name) || name === "texas-talent.ts");
 const talentSource = talentFiles.map((name) => fs.readFileSync(`${dataDir}/${name}`, "utf8")).join("\n");

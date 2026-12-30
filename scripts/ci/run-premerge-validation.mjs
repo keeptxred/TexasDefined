@@ -235,6 +235,7 @@ const prebuildChecks = [
   ['EVENT/CHRISTMAS/EDGE-CACHE', 'Prevent stale dated Christmas calendar HTML after a protected Worker deployment', 'node', ['--test', 'scripts/ci/verify-christmas-canonical-cache.test.mjs']],
   ['EVENT/COUNTY-HOLIDAYS', 'Validate sourced county Christmas additions, exact annual dates, no fabricated recurrence', 'node', ['--test', 'scripts/events/validate-county-holiday-backfill.test.mjs']],
   ['EVENT/SSR-RESILIENCE', 'Bound transient browser HTTP 5xx retries without waiving content checks', 'node', ['--test', 'scripts/ci/event-navigation-retry.test.mjs']],
+  ['EVENT/SEASON-ROLLOVER', 'Require exact Palestine ticket or pending-season reader evidence', 'node', ['--test', 'scripts/ci/event-polar-express-browser-contract.test.mjs']],
   ['EVENT/PROVIDER', 'Validate five source-qualified Choctaw games and exact ticket CTAs', 'node', ['--experimental-strip-types', 'scripts/data/validate-official-venue-ticketing.mjs']],
   ['EVENT/PROVIDER', 'Validate exact Bluebonnet 2027 airshow purchase URL and expiry', 'node', ['scripts/data/validate-official-airshow-ticketing.mjs']],
   ['EVENT/TICKETING', 'Verify cancelled and postponed organizer event guides suppress all ticket CTAs', 'node', ['scripts/data/validate-major-event-ticket-lifecycle.mjs']],
