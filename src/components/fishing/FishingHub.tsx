@@ -1,4 +1,4 @@
-import { Link } from "@tanstack/react-router";
+import { getRouteApi, Link, Outlet } from "@tanstack/react-router";
 
 import { TexasExplainedContextLinks } from "@/components/editorial/TexasExplainedContextLinks";
 import { FishingPhoto } from "@/components/fishing/FishingPhoto";
@@ -8,6 +8,15 @@ import { getFishingFishImage, getFishingLakeImage } from "@/data/fishing/image-l
 import { fishingFoundationAnchor, isCompleteFishingLakeSlug } from "@/data/fishing/slugs";
 import { RIVER_AUTHORITY_RELATIONS } from "@/data/river-authority-relations";
 import type { FishSpecies, FishingLake, LakeSpeciesProfile } from "@/data/fishing/types";
+
+const hubRoute = getRouteApi("/fishing");
+
+export function FishingHubRoutePage() {
+  const data = hubRoute.useLoaderData();
+  if ("nested" in data) return <Outlet />;
+  const { lakes, species, lakeSpecies, resourceAvailability } = data;
+  return <FishingHub lakes={lakes} species={species} lakeSpecies={lakeSpecies} resourceAvailability={resourceAvailability} />;
+}
 
 interface FishingHubProps {
   lakes: FishingLake[];
@@ -35,6 +44,7 @@ export function FishingHub({ lakes, species, lakeSpecies, resourceAvailability }
           <Link to="/fishing/plan" className="border-b border-ink-foreground pb-1 font-semibold text-ink-foreground">Open the full lake finder →</Link>
           <Link to="/texas-fishing-license" className="border-b border-ink-foreground/50 pb-1 text-ink-foreground/75">Texas fishing license →</Link>
           <Link to="/fishing/regulations" className="border-b border-ink-foreground/50 pb-1 text-ink-foreground/75">Fishing regulations →</Link>
+          <a href="/fishing/access" data-fishing-access-hub-entry="primary" className="border-b border-ink-foreground/50 pb-1 text-ink-foreground/75">Find fishing access →</a>
         </div>
       </Container>
     </section>
@@ -129,7 +139,8 @@ export function FishingHub({ lakes, species, lakeSpecies, resourceAvailability }
           <Resource href="/fishing/structure" title="Structure & cover" copy="Learn how points, ledges, channels, brush, timber and docks create fishing targets." />
           <Resource href="/fishing/vegetation" title="Aquatic vegetation" copy="Read grass lines, hydrilla, reeds, flooded plants and vegetation edges." />
           {resourceAvailability.reports ? <Resource href="/fishing/reports" title={resourceAvailability.reportsCurrent ? "Fishing reports" : "Historical fishing reports"} copy={resourceAvailability.reportsCurrent ? "Read dated fishing reports and check their freshness before planning." : "Explore attributable archived observations; TPWD weekly reports are currently on hold, and these reports are not live conditions."} /> : null}
-          {resourceAvailability.access ? <Resource href="/fishing/access" title="Fishing access" copy="Explore documented ramps and marinas with official source links." /> : <Resource href="/fishing/lakes/lake-conroe/access" title="Lake Conroe access" copy="Explore the source-backed access guide for Lake Conroe." />}
+          <Resource href="/fishing/access" title="Fishing access" copy={fishingAccessHubCopy(resourceAvailability.access)} />
+          {!resourceAvailability.access && <Resource href="/fishing/lakes/lake-conroe/access" title="Lake Conroe access" copy="Explore the source-backed access guide for Lake Conroe." />}
           {resourceAvailability.guides ? <Resource href="/fishing/guides" title="Fishing guides" copy="Browse verified local guide profiles connected to the waters they serve." /> : null}
           <Resource href="/shop/fishing-shirts" title="Texas fishing shirts" copy="See Texas Defined bass, lake, tackle and coastal angler graphic tees. Product pages show current options and checkout." />
           <Resource href="/hunting" title="Texas hunting" copy="Explore Texas hunting seasons, species, public-land planning and licensing." />
@@ -160,6 +171,14 @@ export function FishingHub({ lakes, species, lakeSpecies, resourceAvailability }
       <TexasExplainedContextLinks surface="fishing" />
     </Container>
   </>;
+}
+
+// The public directory owns its coverage and indexability policy. A hub-only
+// availability result must never hide navigation to that canonical visitor route.
+function fishingAccessHubCopy(hasVerifiedAccess: boolean) {
+  return hasVerifiedAccess
+    ? "Explore documented ramps and marinas with official source links."
+    : "Find lake access information and official source links when available. Confirm conditions with the site operator.";
 }
 
 function Resource({ href, title, copy }: { href: string; title: string; copy: string }) {
