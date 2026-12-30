@@ -1,0 +1,69 @@
+name: Frontier exact offline fixture browser
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths:
+      - 'scripts/ci/frontier-offline-fixtures.mjs'
+      - 'scripts/ci/frontier-offline-fixtures.test.mjs'
+      - 'scripts/ci/verify-frontier-offline-browser.mjs'
+      - 'scripts/ci/run-frontier-offline-browser.sh'
+      - '.github/workflows/frontier-offline-fixture-browser.yml'
+permissions:
+  contents: read
+jobs:
+  local-fixture:
+    if: github.event.pull_request.draft == true
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+          fetch-depth: 2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Install existing locked dependencies and free runner browser
+        shell: bash
+        run: |
+          npm ci --no-audit --no-fund
+          CHROME_BIN="$(command -v google-chrome || command -v chromium || command -v chromium-browser)"
+          test -n "$CHROME_BIN"
+          echo "CHROME_BIN=$CHROME_BIN" >> "$GITHUB_ENV"
+          npm install --prefix /tmp/td-frontier-driver --no-save --no-package-lock --ignore-scripts playwright-core@1.56.1
+      - name: Prove fixture matcher and exact isolated local browser
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "${{ github.event.pull_request.head.sha }}"
+          test "$(git rev-parse HEAD^)" = "17adbe56e85ef545ef4f37c030404ee8c75dcf1f"
+          test "$(git hash-object src/data/fixtures/texas-frontier-forts-road-trip.ts)" = "eb8ea3576a2e12c95af101a8953807a77c3f56ed"
+          test "$(git hash-object scripts/data/validate-military-history-expansion.mjs)" = "57ec390c2a8f75d99d0e898ae43eaa3348e29117"
+          mkdir -p artifacts/frontier-offline /tmp/td-frontier-clean-home
+          # The privileged shell only enables loopback, verifies isolation, and
+          # immediately drops privileges to the existing runner user.
+          PARENT_NETNS="$(readlink /proc/self/ns/net)"
+          LINK_PREDICATE='length == 1 and .[0].ifname == "lo" and .[0].link_type == "loopback" and (.[0].flags | index("LOOPBACK") != null and index("UP") != null)'
+          sudo unshare --net -- bash -euc '
+            set -o pipefail
+            ISOLATED_NETNS="$(readlink /proc/self/ns/net)"
+            if [ -z "$ISOLATED_NETNS" ] || [ "$ISOLATED_NETNS" = "$5" ]; then echo "Network namespace was not isolated" >&2; exit 1; fi
+            ip link set lo up
+            # Netlink interrogates the current network namespace. The old
+            # /sys/class/net witness belongs to the existing sysfs mount.
+            ip -j link show | jq -e "$6" >/dev/null || { echo "Isolated namespace is not sole UP loopback" >&2; exit 1; }
+            ip -j -4 route show | jq -e "length == 0" >/dev/null || { echo "Unexpected IPv4 route" >&2; exit 1; }
+            ip -j -6 route show default | jq -e "length == 0" >/dev/null || { echo "Unexpected IPv6 default route" >&2; exit 1; }
+            echo "Isolated namespace validated by netlink"
+            exec runuser -u "$1" -- env -i PATH="$2" HOME=/tmp/td-frontier-clean-home CI=true GITHUB_ACTIONS=true FRONTIER_SOURCE="$3" CHROME_BIN="$4" FRONTIER_PARENT_NETNS="$5" FRONTIER_ISOLATED_NETNS="$ISOLATED_NETNS" PLAYWRIGHT_CORE_PATH=/tmp/td-frontier-driver/node_modules/playwright-core bash scripts/ci/run-frontier-offline-browser.sh
+          ' bash "$(id -un)" "$PATH" "${{ github.event.pull_request.head.sha }}" "$CHROME_BIN" "$PARENT_NETNS" "$LINK_PREDICATE"
+      - name: Retain synthetic local results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: frontier-isolated-local-fixture
+          path: artifacts/frontier-offline/
+          retention-days: 7
+          if-no-files-found: warn
