@@ -124,7 +124,7 @@ export const statewideMuseumExpansionWave4Destinations: Destination[] = [
     brandId: "texasdefined",
     slug: "longview-museum-of-fine-arts",
     name: "Longview Museum of Fine Arts",
-    summary: "The Longview Museum of Fine Arts centers East Texas visual culture through a collection of nearly 1,000 works, with particular strength in Texas regional art, changing exhibitions, education and a growing downtown cultural presence.",
+    summary: "The Longview Museum of Fine Arts centers East Texas visual culture through its regional art collection, with particular strength in Texas regional art, changing exhibitions, education and a growing downtown cultural presence.",
     category: "historic-sites",
     region: "piney-woods",
     nearestTown: "Longview",
@@ -132,13 +132,16 @@ export const statewideMuseumExpansionWave4Destinations: Destination[] = [
     coordinates: { lat: 32.49482, lng: -94.7378 },
     hero: museumPlaceholder("Longview Museum of Fine Arts"),
     bestSeason: "Year-round indoor destination; spring and fall are comfortable for combining the galleries with downtown Longview walking and East Texas road trips.",
-    entryNote: "The museum's current public location is 215 E Tyler Street; its 213 N Fredonia facility is temporarily closed for renovations. Confirm current exhibitions and hours before arrival.",
-    highlights: ["Texas regional art", "Nearly 1,000 works", "Downtown Longview", "Changing exhibitions and education"],
+    entryNote: "The operator’s Dec. 30, 2026 visitor information lists free exhibitions at 215 E Tyler Street, Tuesday–Friday 10 a.m.–4 p.m. and Saturday 10 a.m.–5 p.m. The 213 N Fredonia facility has no regular exhibitions during renovation; verify event arrangements separately. Downtown parking is free, with a weekday two-hour Tyler Street limit; most galleries are wheelchair accessible, some areas require assistance. Check holiday hours, program fees and accommodations before travel.",
+    highlights: ["Texas regional art", "Free Tyler Street galleries", "Downtown Longview", "Changing exhibitions and education"],
     body: [
       "Longview Museum of Fine Arts gives East Texas an art collection that is rooted in the region rather than simply replicating a metropolitan encyclopedic museum. Its holdings emphasize Texas artists and regional work while temporary exhibitions bring additional contemporary and national perspectives into downtown Longview.",
       "The institution is in a period of growth and physical transition, so accurate visitor guidance matters. The guide points to the currently operating East Tyler Street location and notes the temporary closure of the separate Fredonia property instead of sending travelers to an outdated entrance.",
       "This destination also complements the oil and broadcast museums already added in nearby Kilgore. Together those pages let Gregg County tell a richer story—energy, media, visual art and East Texas urban development—through connected destinations rather than isolated listings."
     ],
+    bodyReferences: {
+      1: [{ href: "https://www.lmfa.org/visit/", label: "Museum visitor guidance — Tyler Street galleries, Fredonia renovation, parking and accessibility (reviewed December 30, 2026)" }],
+    },
     officialUrl: "https://www.lmfa.org/",
     managingAuthority: "Longview Museum of Fine Arts",
     address: "215 E Tyler St, Longview, TX 75601",

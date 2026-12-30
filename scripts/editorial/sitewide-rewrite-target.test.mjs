@@ -266,6 +266,13 @@ test('waterpark authority #5065 stays exclusively in its no-paid source remediat
   assert.equal(sourceReviewEligible({...control,title:'Independent water park source review'}),true);
 });
 
+test('existing all-guide remediation owner #4702 remains outside paid source writer',()=>{
+ const control={state:'open',number:9999,title:'Independent source review',body:'https://texasdefined.com/city/bryan official source https://www.destinationbryan.com/history/'};
+ assert.equal(sourceReviewEligible(control),true);
+ assert.equal(sourceReviewEligible({...control,number:4702}),false);
+ assert.equal(sourceReviewEligible({...control,title:'TexasDefined: complete all-guide authority remediation'}),false);
+});
+
 test('dedicated Bryan correction queues never enter the paid source writer',()=>{
   const issue={state:'open',title:'Official source freshness',number:9999,
     body:'https://texasdefined.com/city/bryan official source https://www.destinationbryan.com/history/'};

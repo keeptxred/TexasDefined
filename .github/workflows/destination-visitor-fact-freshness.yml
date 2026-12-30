@@ -10,6 +10,8 @@ on:
       - 'scripts/data/validate-kronkosky-authority.mjs'
       - 'src/data/reviewed-attraction-authorities.ts'
       - 'src/data/museum-expansion-austin.ts'
+      - 'src/data/museum-expansion-statewide-wave4.ts'
+      - 'src/data/museum-expansion-statewide-wave5.ts'
       - 'src/data/museum-authority-network.ts'
       - 'src/data/museum-visitor-faqs.ts'
       - 'src/data/san-antonio-heritage-destinations.ts'
@@ -97,6 +99,33 @@ jobs:
           node scripts/data/authority/monitor-operator-sources.mjs \
             --baseline="$RUNNER_TEMP/authority-prior/authority-operator-sources.json" \
             --output="$RUNNER_TEMP/authority-operator-sources.json" | tee "$RUNNER_TEMP/authority-source-watch.log"
+      - name: Reconcile existing no-paid all-guide owner #4702 for Longview
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$GH_REPO" = keeptxred/TexasDefined
+          test "$(gh issue view 4702 --json title --jq .title)" = 'TexasDefined: complete all-guide authority remediation'
+          marker='<!-- longview-source-watch -->'
+          comments="$(gh api --paginate "repos/$GH_REPO/issues/4702/comments?per_page=100" --jq '.[] | select(.user.login == "github-actions[bot]" and (.body|startswith("<!-- longview-source-watch -->"))) | .id')"
+          test "$(printf '%s\n' "$comments" | sed '/^$/d' | wc -l)" -le 1
+          {
+            printf '%s\n\n' "$marker"
+            echo '### Longview museum guides: exact bounded source review'
+            echo 'Research and correct the two retained canonical guide records through the existing no-paid protected remediation owner #4702. Never treat a fingerprint or a planned reopening as current access.'
+            grep -E '^LONGVIEW_' "$RUNNER_TEMP/authority-source-watch.log" | sort -u | sed -n '1,50p' || true
+            echo 'Full current fingerprints and persistent pending source evidence are in the existing authority-operator-source-snapshots artifact; no new monitoring schedule or source-date restamp.'
+          } > "$RUNNER_TEMP/longview-owner-comment.md"
+          if [[ -n "$comments" ]]; then
+            old="$(gh api "repos/$GH_REPO/issues/comments/$comments" --jq .body)"
+            if [[ "$old" != "$(cat "$RUNNER_TEMP/longview-owner-comment.md")" ]]; then
+              gh api --method PATCH "repos/$GH_REPO/issues/comments/$comments" -F body=@"$RUNNER_TEMP/longview-owner-comment.md" >/dev/null
+            fi
+          else
+            gh issue comment 4702 --body-file "$RUNNER_TEMP/longview-owner-comment.md"
+          fi
       - name: Compare bounded rotating waterpark sources for #5065
         shell: bash
         run: |
