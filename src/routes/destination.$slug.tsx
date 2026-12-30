@@ -204,6 +204,13 @@ const DESTINATION_EDITORIAL_SEO_TITLES: Readonly<Record<string,string>> = {
   "albert-bessie-kronkosky-state-natural-area": "Kronkosky State Natural Area: Trails, Camping & Fees",
 };
 
+/* Keep these three approved attraction descriptions identical during SSR and hydration without importing the full SSR-only recovery registry. */
+const DESTINATION_ATTRACTION_META_DESCRIPTIONS: Readonly<Record<string,string>> = {
+  "texas-freshwater-fisheries-center": "Visit the Texas Freshwater Fisheries Center in Athens for aquariums, beginner fishing and a wetland trail. Check seasonal hours and hatchery tours.",
+  "texas-forestry-museum-lufkin": "Visit Lufkin’s free Texas Forestry Museum for sawmill, logging railroad, paper-mill and conservation exhibits, plus an outdoor interpretive trail.",
+  "national-ranching-heritage-center-lubbock": "Visit Lubbock’s National Ranching Heritage Center for the free ranching museum and outdoor historic ranch buildings. Check hours and photo rules."
+};
+
 function destinationSeoTitle(name: string, categoryName: string) {
   const category = categoryName.toLowerCase();
   if (category.includes("state park") || category.includes("natural area")) return `${name} | Texas State Park Guide`;
@@ -514,7 +521,7 @@ const indexable = audit.readyForIndexing && (isPrimaryTripPlannerDestination(des
           ? "Galveston Bay is Texas’s largest estuary. See fishing, boating, paddling, wildlife and shoreline access guidance for Galveston, Kemah, Seabrook and Texas City."
           : destination.slug === "fort-mckavett"
           ? "Explore Fort McKavett State Historic Site in Menard County: Buffalo Soldier history, restored barracks, admission, accessibility and tour tips."
-          : destination.summary,
+          : (DESTINATION_ATTRACTION_META_DESCRIPTIONS[destination.slug] ?? destination.summary),
         canonicalPath,
         robots: indexable ? undefined : "noindex, follow",
         ...(hasUsableHero ? { image: deliveredHeroSrc, imageAlt: destination.hero.alt, ...(palestineLocalHero ? { imageWidth: palestineLocalHero.width, imageHeight: palestineLocalHero.height, imageType: "image/webp" } : {}) } : {}),

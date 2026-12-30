@@ -12,6 +12,11 @@ worker.stdout.on("data", d => { output += d.toString(); process.stdout.write(d);
 worker.stderr.on("data", d => { output += d.toString(); process.stderr.write(d); });
 const sleep = ms => new Promise(resolve => setTimeout(resolve,ms));
 let browser;
+const expectedStableAttractionDescriptions = {
+  "texas-freshwater-fisheries-center": "Visit the Texas Freshwater Fisheries Center in Athens for aquariums, beginner fishing and a wetland trail. Check seasonal hours and hatchery tours.",
+  "texas-forestry-museum-lufkin": "Visit Lufkin’s free Texas Forestry Museum for sawmill, logging railroad, paper-mill and conservation exhibits, plus an outdoor interpretive trail.",
+  "national-ranching-heritage-center-lubbock": "Visit Lubbock’s National Ranching Heritage Center for the free ranching museum and outdoor historic ranch buildings. Check hours and photo rules."
+};
 const targets = [
   {slug:"texas-freshwater-fisheries-center",title:"Texas Freshwater Fisheries Center",credit:"Larry D. Moore",noindex:false,mustSee:["$5.50","pets are not allowed","summer 2027"]},
   {slug:"texas-forestry-museum-lufkin",title:"Texas Forestry Museum",credit:"Billy Hathorn",noindex:false,mustSee:["$3 per person","Angelina County"]},
@@ -45,6 +50,14 @@ try {
         assert.ok(canonical?.endsWith("/destination/"+target.slug),name+" canonical");
         const description=await page.locator('meta[name="description"]').getAttribute("content");
         assert.ok(description && description.length>=90,name+" substantive search description");
+        const stableDescription=expectedStableAttractionDescriptions[target.slug];
+        if(stableDescription){
+          const originalHtml=await response.text();
+          const serverHead=await page.evaluate(html=>{const doc=new DOMParser().parseFromString(html,"text/html");return {descriptions:[...doc.querySelectorAll('meta[name="description"]')].map(n=>n.getAttribute("content")),canonicals:[...doc.querySelectorAll('link[rel="canonical"]')].map(n=>n.getAttribute("href"))};},originalHtml);
+          assert.deepEqual(serverHead.descriptions,[stableDescription],name+" exact singular SSR description");
+          assert.deepEqual(serverHead.canonicals,["https://texasdefined.com/destination/"+target.slug],name+" exact singular SSR canonical");
+          assert.equal(description,stableDescription,name+" initial client description parity");
+        }
         const schema=await page.locator('script[type="application/ld+json"]').allTextContents();
         assert.ok(schema.some(item=>item.includes(target.title) && item.includes("TouristAttraction")),name+" TouristAttraction JSON-LD");
         assert.ok((await page.locator("body").innerText()).toLowerCase().includes(target.credit.toLowerCase()),name+" visible photo credit");
@@ -150,6 +163,10 @@ try {
         assert.ok(overflow<=4,name+" horizontal overflow "+overflow);
         await page.screenshot({path:root+"/"+name+".png",fullPage:true,animations:"disabled"});
         assert.ok(image.loaded,name+" hero image failed to load: "+image.src);
+        if(stableDescription){
+          assert.deepEqual(await page.locator('meta[name="description"]').evaluateAll(nodes=>nodes.map(n=>n.getAttribute("content"))),[stableDescription],name+" exact singular hydrated description");
+          assert.deepEqual(await page.locator('link[rel="canonical"]').evaluateAll(nodes=>nodes.map(n=>n.getAttribute("href"))),["https://texasdefined.com/destination/"+target.slug],name+" exact singular hydrated canonical");
+        }
         results.push({name,status:"pass",image,overflow});
       }catch(error){
         await page.screenshot({path:root+"/"+name+"-failure.png",fullPage:true}).catch(()=>{});
