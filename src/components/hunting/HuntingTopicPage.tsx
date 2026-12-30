@@ -5,7 +5,7 @@ import { HuntingTopicSchema } from "./HuntingSchema";
 import { HuntingRegulationArchiveNotice } from "./HuntingRegulationArchiveNotice";
 import YouthHuntingPage from "./YouthHuntingPage";
 
-function HuntingPublicLandDiscovery() {
+function HuntingPublicLandDiscovery({ currentSlug }: { currentSlug: string }) {
   return <section className="border-y border-border bg-surface py-12 md:py-16" aria-labelledby="hunting-public-land-heading">
     <div className="mx-auto w-full max-w-6xl px-5 sm:px-8">
       <p className="eyebrow text-primary">Official public hunting areas</p>
@@ -17,7 +17,12 @@ function HuntingPublicLandDiscovery() {
         <a className="font-semibold text-primary underline decoration-primary/40 underline-offset-4" href="https://tpwd.texas.gov/huntwild/hunt/public/public_hunt_drawing/" target="_blank" rel="noopener noreferrer">Drawn hunts ↗</a>
         <a className="font-semibold text-primary underline decoration-primary/40 underline-offset-4" href="/explore/outdoors">Explore other outdoors destinations</a>
       </div>
-      <p className="mt-5 max-w-4xl text-sm leading-7 text-muted-foreground">Confirm the exact area's legal game, dates, map, boundaries, license, endorsements, hunter education and required APH, drawn or other permit. Read our <a className="font-semibold text-primary underline" href="/hunting/annual-public-hunting-permit">APH guide</a> or <a className="font-semibold text-primary underline" href="/hunting/public-hunting">public hunting guide</a> for explanations. TPWD's search requires JavaScript and offers a map booklet alternative.</p>
+      <p className="mt-5 max-w-4xl text-sm leading-7 text-muted-foreground">Confirm the exact area's legal game, dates, map, boundaries, license, endorsements, hunter education and required APH, drawn or other permit. TPWD's search requires JavaScript and offers a map booklet alternative.</p>
+      <p className="mt-3 flex flex-wrap gap-x-6 gap-y-2 text-sm" data-hunting-permit-choices="true">
+        {currentSlug !== "public-hunting" && <a className="font-semibold text-primary underline" href="/hunting/public-hunting">Compare Texas public-hunting access programs</a>}
+        {currentSlug !== "annual-public-hunting-permit" && <a className="font-semibold text-primary underline" href="/hunting/annual-public-hunting-permit">Texas Annual Public Hunting Permit guide</a>}
+        {currentSlug !== "drawn-hunts" && <a className="font-semibold text-primary underline" href="/hunting/drawn-hunts">Texas drawn-hunt applications and eligibility</a>}
+      </p>
     </div>
   </section>;
 }
@@ -25,5 +30,5 @@ function HuntingPublicLandDiscovery() {
 export default function HuntingTopicPage({ topic }: { topic: HuntingAuthorityTopic }) {
   if (topic.slug === "youth-hunting") return <><HuntingTopicSchema topic={topic} /><HuntingRegulationArchiveNotice /><YouthHuntingPage topic={topic} /></>;
   const showPublicLandDiscovery = topic.slug === "public-hunting" || topic.slug === "annual-public-hunting-permit" || topic.slug === "drawn-hunts";
-  return <><HuntingTopicSchema topic={topic} /><HuntingRegulationArchiveNotice /><HuntingAuthorityTopicPage topic={topic} />{showPublicLandDiscovery ? <HuntingPublicLandDiscovery /> : null}</>;
+  return <><HuntingTopicSchema topic={topic} /><HuntingRegulationArchiveNotice /><HuntingAuthorityTopicPage topic={topic} />{showPublicLandDiscovery ? <HuntingPublicLandDiscovery currentSlug={topic.slug} /> : null}</>;
 }

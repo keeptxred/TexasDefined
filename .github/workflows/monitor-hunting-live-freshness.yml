@@ -15,6 +15,7 @@ on:
       - '.github/workflows/monitor-hunting-live-freshness.yml'
       - 'scripts/data/monitor-hunting-live-freshness.mjs'
       - 'src/components/hunting/HuntingAuthority.tsx'
+      - 'src/components/hunting/HuntingTopicPage.tsx'
       - 'src/data/hunting/species-season-calendar.json'
       - 'scripts/ci/verify-turkey-hunting-browser.mjs'
 
@@ -41,7 +42,7 @@ jobs:
         run: |
           node --check scripts/data/monitor-hunting-live-freshness.mjs
           node --check scripts/ci/verify-turkey-hunting-browser.mjs
-      - name: Verify 4 canonical + cache-bypassed live hunting pages
+      - name: Verify 6 canonical + cache-bypassed live hunting pages
         id: live
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         continue-on-error: true
