@@ -13,7 +13,8 @@ const allowedUrl=url=>{ const u=new URL(url); if(u.protocol!=='https:' || u.user
 export function beachRows(coast=coastalPlaces,inland=inlandSwimmingBeaches){
   const result=[...coast.map(x=>({page:'/destination/'+x.slug,checkedAt:x.sourceCheckedAt,urls:[x.sourceUrl],cadenceDays:30})),
     ...inland.map(x=>({page:'/explore/inland-beaches/'+x.slug,checkedAt:x.checkedAt,urls:[x.officialUrl,x.statusUrl].filter(Boolean),cadenceDays:30})),
-    {page:'/destination/padre-balli-park-rv-area',checkedAt:'2026-12-28',urls:['https://www.nuecesbeachparks.com/padre-balli-park','https://www.corpuschristitx.gov/department-directory/parks-and-recreation/beaches/gulf-beaches/'],cadenceDays:30}];
+    {page:'/destination/padre-balli-park-rv-area',checkedAt:'2026-12-28',urls:['https://www.nuecesbeachparks.com/padre-balli-park','https://www.corpuschristitx.gov/department-directory/parks-and-recreation/beaches/gulf-beaches/'],cadenceDays:30},
+    {page:'/explore/landscapes/gulf-coast',checkedAt:'2026-12-30',urls:["https://tpwd.texas.gov/education/resources/texas-junior-naturalists/regions/gulf-coast","https://tpwd.texas.gov/fishing/sea-center-texas/flora-fauna-guide/texas-coastal-habitats-overview/","https://tpwd.texas.gov/state-parks/sea-rim/","https://tpwd.texas.gov/state-parks/sea-rim/map","https://tpwd.texas.gov/state-parks/galveston-island/","https://tpwd.texas.gov/state-parks/mustang-island/","https://www.nps.gov/pais/planyourvisit/basicinfo.htm","https://www.nps.gov/pais/planyourvisit/conditions.htm","https://www.nps.gov/pais/planyourvisit/fees.htm"],cadenceDays:30}];
   // Additional directly cited current-access policy sources, not map-photo downloads.
   const extra={
     '/destination/north-packery-beach':['https://www.corpuschristitx.gov/department-directory/parks-and-recreation/beaches/beach-parking-permits'],

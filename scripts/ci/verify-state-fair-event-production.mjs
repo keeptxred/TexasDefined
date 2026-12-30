@@ -1,6 +1,6 @@
 const origin = String(process.env.PRODUCTION_ORIGIN || 'https://texasdefined.com').replace(/\/$/, '');
 const path = '/texas-state-fair';
-const endDate = '2026-10-18';
+const endDate = '2027-10-17';
 
 function decodeHtmlEntities(value) {
   return value
@@ -90,9 +90,9 @@ async function main() {
   const today = currentTexasDateKey();
 
   if (today <= endDate) {
-    const event = eventNodes.find((node) => node.name === '2026 State Fair of Texas') ?? eventNodes[0];
-    assert(event, 'State Fair must expose Event JSON-LD while the confirmed 2026 occurrence is current/upcoming');
-    assert(event.startDate === '2026-09-25', 'State Fair startDate must be 2026-09-25');
+    const event = eventNodes.find((node) => node.name === '2027 State Fair of Texas') ?? eventNodes[0];
+    assert(event, 'State Fair must expose Event JSON-LD while the confirmed 2027 occurrence is current/upcoming');
+    assert(event.startDate === '2027-09-24', 'State Fair startDate must be 2027-09-24');
     assert(event.endDate === endDate, `State Fair endDate must be ${endDate}`);
     assert(event.eventStatus === 'https://schema.org/EventScheduled', 'State Fair must be EventScheduled while current/upcoming');
     assert(event.eventAttendanceMode === 'https://schema.org/OfflineEventAttendanceMode', 'State Fair must be an offline event');
@@ -106,7 +106,7 @@ async function main() {
     return;
   }
 
-  assert(eventNodes.length === 0, 'Expired 2026 State Fair page must not retain stale Event JSON-LD');
+  assert(eventNodes.length === 0, 'Expired 2027 State Fair page must not retain stale Event JSON-LD');
   assert(nodes.some((node) => hasType(node, 'WebPage')), 'Expired State Fair page must expose WebPage schema');
   assert(nodes.some((node) => hasType(node, 'Thing') && node.name === 'State Fair of Texas'), 'Expired State Fair page must retain evergreen Thing identity');
   console.log('Expired State Fair production page correctly suppresses stale Event JSON-LD.');

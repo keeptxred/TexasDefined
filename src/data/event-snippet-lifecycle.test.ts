@@ -68,18 +68,18 @@ test("non-event editorial pages and events without known end dates are untouched
   assert.deepEqual(resolveEventSnippet(missingDate, "2026-10-19"), { title: heart.title, description: heart.description });
 });
 
-test("State Fair standalone route remains correct after October 18", () => {
+test("State Fair standalone route retains officially published 2027 dates until the final day", () => {
   const stateFair = {
     canonicalPath: "/texas-state-fair",
-    title: "State Fair of Texas 2026: Dates, Hours, Schedule & Tickets",
-    description: "State Fair of Texas 2026 runs Sept. 25-Oct. 18.",
+    title: "State Fair of Texas 2027: Dates & Visitor Guide",
+    description: "The official ticket portal lists Sept. 24–Oct. 17, 2027 at Fair Park, Dallas.",
   };
-  assert.deepEqual(resolveEventSnippet(stateFair, "2026-10-18"), {
+  for (const day of ["2026-10-19", "2026-12-30", "2027-10-17"]) assert.deepEqual(resolveEventSnippet(stateFair, day), {
     title: stateFair.title, description: stateFair.description,
   });
-  const ended = resolveEventSnippet(stateFair, "2026-10-19");
+  const ended = resolveEventSnippet(stateFair, "2027-10-18");
   assert.equal(ended.title, "State Fair of Texas: Visitor Guide & Next Dates");
-  assert.doesNotMatch(ended.description, /2026|Sept\. 25-Oct\. 18/);
+  assert.doesNotMatch(ended.description, /2027|Sept\. 24/);
 });
 
 test("ended Texas Rose Festival edition must not keep a 2026 search snippet", () => {

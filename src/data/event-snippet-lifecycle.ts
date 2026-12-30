@@ -7,7 +7,7 @@
  * authority record, so this policy does not maintain a parallel event calendar.
  */
 const staticEventEndDates: Record<string, string> = {
-  "/texas-state-fair": "2026-10-18",
+  "/texas-state-fair": "2027-10-17", // 2026-10-18 is the archived edition
 };
 
 export type EventSnippetInput = {

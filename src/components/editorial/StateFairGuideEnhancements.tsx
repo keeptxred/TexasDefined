@@ -145,7 +145,7 @@ function StateFairLivePanel() {
               <a href="https://bigtex.com/plan-your-visit/getting-here/" target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center rounded-md border border-border px-5 py-3 text-sm font-semibold hover:bg-muted">DART & parking ↗</a>
               <a href="https://bigtex.com/plan-your-visit/" target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center rounded-md border border-border px-5 py-3 text-sm font-semibold hover:bg-muted">Visitor guide ↗</a>
             </div>
-            <p className="mt-4 text-xs leading-5 text-muted-foreground">{fairFinished ? "2026 Fair ended. Confirm future dates." : "Hours can change. Verify before visiting."}</p>
+            <p className="mt-4 text-xs leading-5 text-muted-foreground">{fairFinished ? "2026 Fair ended. The hours above are historical, not confirmed 2027 hours." : "Hours can change. Verify before visiting."}</p>
           </div>
         </div>
       </Container>
@@ -163,7 +163,7 @@ export function StateFairPlanningStrip() {
       delete document.documentElement.dataset.tdStateFairHydrated;
     };
   }, []);
-  const fairFinished = Date.now() >= Date.parse("2026-10-19T00:00:00-05:00");
+  const datesPassed = Date.now() >= Date.parse("2027-10-18T00:00:00-05:00");
   return (
     <>
       <StateFairLivePanel />
@@ -173,9 +173,9 @@ export function StateFairPlanningStrip() {
             <div>
               <p className="eyebrow text-primary">Plan the visit</p>
               <h2 className="mt-2 font-display text-3xl md:text-4xl">Tickets, football and a place to stay</h2>
-              <p className="mt-4 max-w-3xl leading-7 text-muted-foreground">{fairFinished ? "The 2026 Fair ended. Check the organizer for next year's tickets." : "Buy Fair admission officially. Use game guides for Cotton Bowl visits."}</p>
+              <p className="mt-4 max-w-3xl leading-7 text-muted-foreground">{datesPassed ? "The published 2027 dates have passed. Check the organizer for the next announcement." : "The official ticket portal lists September 24–October 17, 2027. Verify admission availability and check game dates separately."}</p>
               <div className="mt-6 flex flex-wrap gap-3">
-                <a href={fairFinished ? "https://bigtex.com/" : "https://bigtex.com/buy-tickets-new/"} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center rounded-md bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground hover:opacity-90" data-state-fair-official-ticket-cta>{fairFinished ? "Future ticket updates ↗" : "Buy State Fair tickets ↗"}</a>
+                <a href={datesPassed ? "https://bigtex.com/" : "https://tickets.bigtex.com/default.asp"} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center rounded-md bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground hover:opacity-90" data-state-fair-official-ticket-cta>{datesPassed ? "Future date updates ↗" : "Official 2027 ticket updates ↗"}</a>
                 <Link to="/event/state-fair-classic" className="inline-flex min-h-11 items-center rounded-md border border-border px-5 py-3 text-sm font-semibold hover:bg-muted">State Fair Classic guide</Link>
                 <Link to="/event/red-river-rivalry" className="inline-flex min-h-11 items-center rounded-md border border-border px-5 py-3 text-sm font-semibold hover:bg-muted">Red River Rivalry guide</Link>
               </div>

@@ -47,10 +47,10 @@ const priorityEventGuides: MajorEventGuideDirectoryItem[] = [
     countyName: "Dallas County",
     region: "prairies-lakes",
     category: "seasonal",
-    detail: "Dallas · Sep 25–Oct 18, 2026 · Fair Park",
-    startDate: "2026-09-25",
-    endDate: "2026-10-18",
-    sourceCheckedAt: "2026-09-01",
+    detail: "Dallas · Sep 24–Oct 17, 2027 · Fair Park (official ticket portal dates)",
+    startDate: "2027-09-24",
+    endDate: "2027-10-17",
+    sourceCheckedAt: "2026-12-30",
   },
 ];
 
