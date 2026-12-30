@@ -130,7 +130,9 @@ for (const [needle, message] of [
   ['eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode"', 'State Fair must publish offline attendance mode.'],
   ['"@type": "PostalAddress"', 'State Fair must publish a PostalAddress.'],
   ['fairConcluded()', 'State Fair guide must check the occurrence expiry.'],
-  ['Date.parse("2026-10-19T00:00:00-05:00")', 'State Fair expiry must use Texas-local midnight.'],
+  ['startDate: "2027-09-24"', 'State Fair must retain the organizer-confirmed start date.'],
+  ['endDate: "2027-10-17"', 'State Fair must retain the organizer-confirmed final date.'],
+  ['Date.parse("2027-10-18T00:00:00-05:00")', 'State Fair expiry must use Texas-local midnight.'],
   ['"@type": "WebPage"', 'Expired State Fair must downgrade to WebPage schema.'],
   ['"@type": "Thing"', 'Expired State Fair must retain its evergreen identity.'],
 ]) requireText(stateFair, needle, message);

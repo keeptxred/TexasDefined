@@ -19,6 +19,7 @@ export const REGIONAL_LANDSCAPE_LINKS: Record<TexasRegion, readonly RegionalLand
     { slug: "texas-geography-explained", label: "Texas geography explained", context: "Compare rainfall, soils and forest patterns with the rest of Texas." },
   ],
   "gulf-coast": [
+    { slug: "gulf-coast", label: "Texas Gulf Coast beaches, bays and barrier islands", context: "Compare coastal habitats and official access, road conditions, park fees and public visitor facilities." },
     { slug: "rivers-and-river-valleys", label: "Rivers meeting the Gulf", context: "Trace watersheds downstream toward deltas, estuaries and the coastal plain." },
     { slug: "most-beautiful-landscapes-in-texas", label: "Compare Texas landscapes", context: "Place marshes, barrier islands and bays beside the state's mountain and inland scenery." },
   ],

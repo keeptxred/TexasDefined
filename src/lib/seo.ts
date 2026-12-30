@@ -532,8 +532,8 @@ const TEXASDEFINED_GSC_SSR_OVERRIDES: Record<string, TechnicalSeoOverride> = imp
     description: "Plan Addison Oktoberfest with the latest confirmed dates, festival hours, tickets, parking, hotel and official planning links while the next occurrence is pending.",
   },
   "/texas-state-fair": {
-    title: "State Fair of Texas 2026: Dates, Hours, Schedule & Tickets",
-    description: "State Fair of Texas 2026 runs Sept. 25-Oct. 18 at Fair Park in Dallas. Check daily hours, schedule, tickets, DART, parking, food, rides and events.",
+    title: "State Fair of Texas 2027: Dates & Visitor Guide",
+    description: "The official ticket portal lists Sept. 24–Oct. 17, 2027 at Fair Park, Dallas. Plan your visit with official links and historical 2026 hours and prices.",
   },
   "/article/el-paso-county-missions-rio-grande-texas": {
     title: "El Paso County Missions & Rio Grande: Borderlands History Guide",
@@ -1150,7 +1150,7 @@ const TEXASDEFINED_GSC_RECOVERY_DESCRIPTIONS: Record<string, string> = import.me
   "/destination/texas-science-natural-history-museum-austin": "Visit Austin’s Texas Science & Natural History Museum at UT for fossils, wildlife and geology. Check closures, including football home-game dates.",
   "/destination/texas-sports-hall-of-fame-waco": "Explore Waco’s Texas Sports Hall of Fame for college, high-school and professional sports history, interactive exhibits and Southwest Conference artifacts.",
   "/destination/texas-state-aquarium": "Visit Corpus Christi’s Texas State Aquarium on North Beach for Gulf marine life, wildlife presentations and conservation. Check tickets and program times.",
-  "/destination/texas-state-capitol": "Visit the Texas State Capitol in Austin for free tours, pink-granite architecture, the rotunda and legislative chambers. Check security and access.",
+  "/destination/texas-state-capitol": "Plan a free Texas State Capitol visit in Austin: guided-tour times, garage fees, accessible entrance, security, holiday closures and legislative chambers.",
   "/destination/texas-transportation-museum-san-antonio": "Explore San Antonio’s Texas Transportation Museum for trains, cars, historic equipment and model railroads. Check operating train-ride schedules.",
   "/destination/the-agricultural-museum-arts-center-boerne": "Visit Boerne’s AgriCultural Museum & Arts Center for farm machinery, pioneer buildings and blacksmithing. Check Saturday openings and special events.",
   "/destination/the-alamo": "Visit the Alamo in San Antonio to explore mission and Texas Revolution history. Historic church entry is free with timed reservations; check availability.",

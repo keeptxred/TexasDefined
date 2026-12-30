@@ -107,11 +107,11 @@ const exactQuerySourceTargets = [
     label: '/texas-state-fair',
     source: stateFairRoute,
     tokens: [
-      '"State Fair of Texas 2026: Dates, Hours, Schedule & Tickets"',
-      '"The 2026 State Fair of Texas concluded October 18 at Fair Park in Dallas. Review historical dates, hours, ticket prices, food, DART and next-date sources."',
+      '"State Fair of Texas 2027: Dates & Visitor Guide"',
+      '"The State Fair ticketing portal lists Sept. 24–Oct. 17, 2027 at Fair Park in Dallas. Find planning links and clearly labeled historical 2026 prices and hours."',
       '...stateFairData',
-      'startDate: "2026-09-25"',
-      'endDate: "2026-10-18"',
+      'startDate: "2027-09-24"',
+      'endDate: "2027-10-17"',
     ],
   },
 ];
