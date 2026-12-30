@@ -36,6 +36,8 @@ export const PRIOR_PUSH_PATHS=Object.freeze({
     "src/data/remote-evergreen-authority-sources.ts",
     "src/data/remote-evergreen-authority-sources.test.ts",
     "src/data/remote-evergreen-source-fallbacks.ts",
+    "src/data/fixtures/texas-gateway-index-readiness.ts",
+    "public/sitemap-evergreen.xml",
     "src/data/articles-remote.ts",
     "src/data/queries.ts",
     "src/domain/utils/format.ts",

@@ -10,6 +10,8 @@ const EXPECTED_PUSH = [
   "src/data/remote-evergreen-authority-sources.ts",
   "src/data/remote-evergreen-authority-sources.test.ts",
   "src/data/remote-evergreen-source-fallbacks.ts",
+  "src/data/fixtures/texas-gateway-index-readiness.ts",
+  "public/sitemap-evergreen.xml",
   "src/data/articles-remote.ts",
   "src/data/queries.ts",
   "src/domain/utils/format.ts",
@@ -28,6 +30,8 @@ const EXPECTED_PR = [
   "src/data/remote-evergreen-authority-sources.test.ts",
   "src/data/remote-evergreen-source-fallbacks.ts",
   "src/data/articles-remote.ts",
+  "src/data/fixtures/texas-gateway-index-readiness.ts",
+  "public/sitemap-evergreen.xml",
   "src/data/queries.ts",
   "src/domain/utils/format.ts",
   "src/lib/editorial-image-delivery.ts",
@@ -69,7 +73,7 @@ export function assertEvergreenPostsignContract({receiver,ordinary,selector,prio
   const path=original.replace('*','-authority');
   assert.equal(selectScope(plan([path]),HEAD).evergreen,true,`Former push path lost signed coverage: ${path}`);
  }
- for(const path of ['docs/editorial.md','src/routes/sub/sitemap-foo.ts','src/routes/sitemap-foo.tsx','src/routes/sitemap/foo.ts','src/routes/articleXslug.tsx','src/routes/authors.$author.tsx']){
+ for(const path of ['docs/editorial.md','src/routes/sub/sitemap-foo.ts','src/routes/sitemap-foo.tsx','src/routes/sitemap/foo.ts','src/routes/articleXslug.tsx','src/routes/authors.$author.tsx','src/data/fixtures/texas-gateway-index-readiness-other.ts','public/sitemap-evergreen-other.xml']){
   assert.equal(selectScope(plan([path]),HEAD).evergreen,false,`Unrelated path gained signed coverage: ${path}`);
  }
  for(const path of ['scripts/ci/reader-postsign-scope.mjs','scripts/ci/reader-postsign-worker.mjs','scripts/ci/reader-postsign.test.mjs'])

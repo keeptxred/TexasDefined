@@ -13,6 +13,8 @@ on:
       - 'src/data/remote-evergreen-authority-sources.test.ts'
       - 'src/data/remote-evergreen-source-fallbacks.ts'
       - 'src/data/articles-remote.ts'
+      - 'src/data/fixtures/texas-gateway-index-readiness.ts'
+      - 'public/sitemap-evergreen.xml'
       - 'src/data/queries.ts'
       - 'src/domain/utils/format.ts'
       - 'src/lib/editorial-image-delivery.ts'
@@ -63,7 +65,7 @@ jobs:
   verify-production:
     env:
       POSTSIGN_REQUIRED: ${{ inputs.protected_source_sha != '' }}
-    name: Verify 19 canonical evergreen pages on texasdefined.com
+    name: Verify 19 canonical evergreen readers including two explicit holds
     if: ${{ github.event_name != 'pull_request' }}
     needs: validate-cohort
     runs-on: ubuntu-latest

@@ -20,6 +20,7 @@ const slugs = [
   "texas-oil-boom-wichita-falls-west-texas-rigs",
 ];
 
+const heldOriginalValueSlugs = new Set(["james-bowie-texas-alamo-life-legend", "audie-murphy-texas-war-hero-actor"]);
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 const fetchWithTimeout = (url) => fetch(url, {
   headers: { "user-agent": USER_AGENT }, redirect: "follow", signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
@@ -51,7 +52,11 @@ async function verifyPage(slug) {
     const canonical = decodeHtml(extractAttribute(html, "rel", "canonical", "href") ?? "");
     if (canonical !== url) return console.log(`WAIT canonical=${JSON.stringify(canonical)} expected=${url}`), false;
     const directives = robots(html);
-    if (!directives.some((d) => d.includes("index") && d.includes("follow")) || directives.some((d) => d.includes("noindex") || d.includes("nofollow")))
+    const held = heldOriginalValueSlugs.has(slug);
+    const tokens = directives.flatMap(d=>d.split(",").map(v=>v.trim()));
+    const headerTokens=(response.headers.get("x-robots-tag")??"").toLowerCase().split(",").map(v=>v.trim());
+    if (held ? headerTokens.includes("index") || headerTokens.includes("nofollow") : headerTokens.includes("noindex") || headerTokens.includes("nofollow")) return console.log(`WAIT conflicting X-Robots-Tag ${url}`),false;
+    if (held ? (!tokens.includes("noindex") || !tokens.includes("follow") || tokens.includes("index") || tokens.includes("nofollow")) : (!tokens.includes("index") || !tokens.includes("follow") || tokens.includes("noindex") || tokens.includes("nofollow")))
       return console.log(`WAIT robots=${directives.join(" | ")} ${url}`), false;
     const decoded = decodeHtml(html);
     if (!/"@type"\s*:\s*"Article"/.test(decoded)) return console.log(`WAIT Article-schema ${url}`), false;
@@ -63,7 +68,7 @@ async function verifyPage(slug) {
     const image = await fetchWithTimeout(hero);
     if (image.status !== 200 || !(image.headers.get("content-type") ?? "").toLowerCase().startsWith("image/"))
       return console.log(`WAIT hero=${image.status} ${hero} (${url})`), false;
-    console.log(`PASS page=200 canonical=indexable schema=Article sources=https hero=200 ${url} source=${source}`);
+    console.log(`PASS page=200 canonical=${held ? "held-noindex" : "indexable"} schema=Article sources=https hero=200 ${url} source=${source}`);
     return true;
   } catch (error) {
     if(error instanceof SignedReaderWorkerMismatch) throw error;
@@ -88,12 +93,19 @@ for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt += 1) {
   let failures = 0;
   for (const slug of slugs) {
     const url = `${ORIGIN}/article/${slug}`;
-    if (sitemapStatus !== 200 || !sitemap.includes(url)) { console.log(`WAIT evergreen-sitemap=${sitemapStatus} missing=${url}`); failures += 1; continue; }
+    if (sitemapStatus !== 200 || sitemap.includes(`<loc>${url}</loc>`) === heldOriginalValueSlugs.has(slug)) { console.log(`WAIT evergreen-sitemap=${sitemapStatus} unexpected-membership=${url}`); failures += 1; continue; }
     if (!(await verifyPage(slug))) failures += 1;
   }
   if (!failures) {
+    // One bounded ordinary primary-sitemap read after cohort checks, not a second crawl.
+    const primary=await fetchWithTimeout(ORIGIN+"/sitemap.xml");
+    requireReaderWorker(signedReaderReceipt,primary.headers,primary.url);
+    if(primary.status!==200) throw Error("Primary sitemap unavailable for exact original-value hold proof");
+    const primaryXml=await primary.text();
+    if(!/<(?:urlset|sitemapindex)\b/.test(primaryXml)) throw Error("Primary sitemap XML witness missing");
+    for(const slug of heldOriginalValueSlugs) if(primaryXml.includes("<loc>"+ORIGIN+"/article/"+slug+"</loc>")) throw Error("Original-value held canonical leaked into primary sitemap: "+slug);
     if(signedReaderReceipt) console.log("Exact remote evergreen document evidence "+JSON.stringify(signedReaderReceipt));
-    console.log("All 19 remote evergreen articles are live, canonical, indexable, sourced, image-backed, structured, and discoverable in the resilient evergreen sitemap.");
+    console.log("All 19 remote evergreen articles are live, canonical, sourced, image-backed and structured; 17 indexable in evergreen sitemap, two exact noindex/follow holds excluded.");
     process.exit(0);
   }
   console.log(`Production is not ready for ${failures} cohort check(s); attempt ${attempt}/${MAX_ATTEMPTS}.`);

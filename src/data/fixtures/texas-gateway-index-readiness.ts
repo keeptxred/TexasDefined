@@ -37,6 +37,13 @@ export const SEASONAL_INTENT_INDEX_READY_SLUGS = new Set<string>([
   "best-texas-state-parks-for-fall-colors",
 ]);
 
+// Exact confirmed original-value review holds; separate signed reader acceptance
+// is required before removing either slug. This does not retire the public URL.
+export const ARTICLE_ORIGINAL_VALUE_HOLD_SLUGS = new Set<string>([
+  "james-bowie-texas-alamo-life-legend",
+  "audie-murphy-texas-war-hero-actor",
+]);
+
 export const ARTICLE_INDEX_MIN_BODY_WORDS = 600;
 export const SEASONAL_INTENT_INDEX_MIN_BODY_WORDS = 400;
 export const ARTICLE_INDEX_MIN_DEK_CHARS = 80;
@@ -81,6 +88,7 @@ function hasValidOptionalSource(article: Pick<Article, "sourceName" | "sourceUrl
 }
 
 function hasArticleReadinessMetadata(article: Article): boolean {
+  if (ARTICLE_ORIGINAL_VALUE_HOLD_SLUGS.has(article.slug)) return false;
   if (!isTexasGatewayIndexReadyArticle(article)) return false;
   if (!article.title.trim() || article.dek.trim().length < ARTICLE_INDEX_MIN_DEK_CHARS) return false;
   if (!article.authorId.trim()) return false;
