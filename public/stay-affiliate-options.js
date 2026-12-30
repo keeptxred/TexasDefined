@@ -715,9 +715,12 @@
     const expediaButton = surface.querySelector('button[data-expedia-stays-search="true"]');
     if (!panel || !actions || !expediaButton) return;
 
-    expediaButton.className = "td-stay-affiliate-button td-stay-affiliate-button--secondary";
-    expediaButton.textContent = "Search Expedia stays";
-    expediaButton.setAttribute("aria-label", "Search for hotel stays on Expedia without leaving this camping guide");
+    const buttonClass = "td-stay-affiliate-button td-stay-affiliate-button--secondary";
+    if (expediaButton.className !== buttonClass) expediaButton.className = buttonClass;
+    // Setting unchanged textContent still produces a childList mutation.
+    if (expediaButton.textContent !== "Search Expedia stays") expediaButton.textContent = "Search Expedia stays";
+    const buttonLabel = "Search for hotel stays on Expedia without leaving this camping guide";
+    if (expediaButton.getAttribute("aria-label") !== buttonLabel) expediaButton.setAttribute("aria-label", buttonLabel);
     if (expediaButton.parentElement !== actions || expediaButton !== actions.lastElementChild)
       actions.appendChild(expediaButton);
 
@@ -759,9 +762,12 @@
   }
 
   function syncBookingChoice() {
+    const path = window.location.pathname.replace(/\/+$/, "") || "/";
     const expediaSurface = document.getElementById(EXPEDIA_SURFACE_ID);
     const existing = document.getElementById(CHOICE_ID);
-    if (!expediaSurface) {
+    // Expedia owns this surface and the indexability/route eligibility policy.
+    // Do not attach current-route links to a retained previous-route surface.
+    if (!expediaSurface || expediaSurface.dataset.stayPath !== path || !window.TexasDefinedStayNearby?.isMonetizationEligible?.()) {
       existing?.remove();
       return;
     }
@@ -771,14 +777,16 @@
     const intent = bookingIntent();
     const choiceMode = exactPropertyFirst ? "after-exact" : "broad";
     const motel6Mode = motel6Eligible() ? "standard" : "none";
-    const casinoPath = window.location.pathname.replace(/\/+$/, "") || "/";
     const resolvedChoiceMode = !exactPropertyFirst && casinoHotelChoices().length
-      ? `casino:${casinoPath}`
+      ? `casino:${path}`
       : (!exactPropertyFirst && hotelPasoStay() ? "hotel-paso-exact" : choiceMode);
     let choice = existing;
-    if (!(choice?.dataset.intent === intent && choice?.dataset.mode === resolvedChoiceMode && choice?.dataset.motel6Mode === motel6Mode && choice.parentElement === expediaSurface)) {
+    // McAllen intentionally nests the choice inside the Expedia container. The
+    // placement helper below owns its exact position and can move an existing node.
+    if (!(choice?.dataset.stayPath === path && choice?.dataset.intent === intent && choice?.dataset.mode === resolvedChoiceMode && choice?.dataset.motel6Mode === motel6Mode && expediaSurface.contains(choice))) {
       choice?.remove();
       choice = createBookingChoice(intent, exactPropertyFirst);
+      choice.dataset.stayPath = path;
       choice.dataset.intent = intent;
       choice.dataset.motel6Mode = motel6Mode;
       choice.dataset.mode = choiceMode;
@@ -798,10 +806,14 @@
       existing?.remove();
       return;
     }
-    if (existing) return;
     const main = document.getElementById("main");
     if (!main) return;
-    main.appendChild(createOwnerReferral());
+    const path = window.location.pathname.replace(/\/+$/, "") || "/";
+    if (existing?.dataset.stayPath === path && existing.parentElement === main) return;
+    existing?.remove();
+    const referral = createOwnerReferral();
+    referral.dataset.stayPath = path;
+    main.appendChild(referral);
   }
 
   // Preserve the linked Van Zandt, Hill, Fort Bend and Jeff Davis County React trees.

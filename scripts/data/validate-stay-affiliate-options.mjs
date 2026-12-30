@@ -1,4 +1,5 @@
 import { expectedCjAccountClick } from '../ci/cj-account-link-contract.mjs';
+import { runStayAffiliateRouteOwnershipTests } from './stay-affiliate-route-ownership-contract.mjs';
 import fs from 'node:fs';
 import vm from 'node:vm';
 
@@ -45,6 +46,11 @@ for (const needle of [
 }
 
 const errors = [];
+try {
+  await runStayAffiliateRouteOwnershipTests(expediaBootstrap, source, stayRegistry);
+} catch (error) {
+  errors.push('Offline stay route-ownership regression: ' + error.message);
+}
 
 function hotelsEvergreenMatches(value, destination, sid) {
   try {
