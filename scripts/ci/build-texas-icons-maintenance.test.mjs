@@ -171,7 +171,11 @@ test('Shiner visitor planning accounts for contradictory published tour times an
 
 test('Keen and Lovett both identify the lost Northgate porch rather than suggesting a surviving visitor site',async()=>{
  const profiles=new Map();await readStaticIcons(undefined,({icon,researchProfile})=>{if(['robert-earl-keen','lyle-lovett'].includes(icon.slug))profiles.set(icon.slug,researchProfile);});
- for(const slug of ['robert-earl-keen','lyle-lovett']){const p=profiles.get(slug);assert.ok(p.overview.some(t=>t.includes('no longer stands')&&t.includes('parking lot behind the Dixie Chicken')));assert.ok(p.sources.some(s=>s.url==='https://www.aggienetwork.com/news/158394/every-location-in-robert-earl-keen-78s-front-porch-song/'));}
+ const identifiesLostNorthgatePorch=t=>/Church Avenue/.test(t)&&/no longer stands/.test(t)&&/city parking lot/.test(t)&&/behind the Dixie Chicken/.test(t);
+ for(const slug of ['robert-earl-keen','lyle-lovett']){const p=profiles.get(slug);assert.ok(p.overview.some(identifiesLostNorthgatePorch));assert.ok(p.sources.some(s=>s.url==='https://www.aggienetwork.com/news/158394/every-location-in-robert-earl-keen-78s-front-porch-song/'));}
+ const positive='On Church Avenue the house no longer stands; behind the Dixie Chicken is now part of a city parking lot.';
+ assert.ok(identifiesLostNorthgatePorch(positive));
+ for(const [wrong,substitute] of [['Church Avenue','University Drive'],['no longer stands','still stands'],['city parking lot','private restaurant'],['behind the Dixie Chicken','behind an unrelated landmark']])assert.equal(identifiesLostNorthgatePorch(positive.replace(wrong,substitute)),false);
 });
 test('Spoon origin narrative cites an exact local firsthand interview instead of a broad music index',async()=>{
  const {records}=await readStaticIcons();const p=records.find(r=>r.path==='/texas-icons/spoon');assert.ok(p.sources.some(s=>s.url==='https://alcalde.texasexes.org/2022/03/spoon-band-lucifer-on-the-sofa-austin-ut'));assert.ok(!p.sources.some(s=>s.url==='https://www.austinchronicle.com/music/'));assert.ok(p.sources.some(s=>s.url==='https://spoontheband.com/'));

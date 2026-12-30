@@ -45,7 +45,11 @@ for (let i = 0; i < entries.length; i += 1) {
   if (new Set(profileUrls).size < 3) failures.push(`Sports batch-4 profile ${slug} must retain at least three distinct HTTPS sources.`);
 }
 for (const token of ["Wichita Falls","1986 Slam Dunk Contest","2012 NFL MVP","2026 Dallas Cowboys homecoming","2026 Rams trade","21 PGA Tour wins by August 2026","13 PGA Tour wins through 2026","2,105-yard 1984 season","six NFL passing titles","1948 Heisman Trophy"]) if (!research.includes(token)) failures.push(`Sports batch 4 is missing required editorial context: ${token}.`);
-for (const domain of ["usopm.org","nationalsoccerhof.com","nba.com","nfl.com","dallascowboys.com","therams.com","pgatour.com","texaslonghorns.com","profootballhof.com","smumustangs.com","gofrogs.com"]) if (!research.includes(domain)) failures.push(`Sports batch 4 is missing expected authority/source domain: ${domain}.`);
+for (const domain of ["ussoccer.com","nationalsoccerhof.com","nba.com","nfl.com","dallascowboys.com","therams.com","pgatour.com","texaslonghorns.com","profootballhof.com","smumustangs.com","gofrogs.com"]) if (!research.includes(domain)) failures.push(`Sports batch 4 is missing expected authority/source domain: ${domain}.`);
+const miahammSourceBlock = research.slice(research.indexOf('slug: "mia-hamm"'), research.indexOf("\n  },", research.indexOf('slug: "mia-hamm"')));
+const miahammSourceUrls = new Set([...miahammSourceBlock.matchAll(/url: "(https:\/\/[^"]+)"/g)].map(match => match[1]));
+for (const url of ["https://www.ussoccer.com/stories/2022/06/uswnt-legend-mia-hamm-named-to-usopc-hall-of-fame-class-of-2022","https://www.ussoccer.com/mnt-travel-roster/2015/02/wnt-heads-to-england-to-continue-world-cup-prep"]) if (!miahammSourceUrls.has(url)) failures.push(`mia-hamm must retain its exact verified substitute source: ${url}`);
+for (const url of ["https://usopm.org/mia-hamm/"]) if (miahammSourceUrls.has(url)) failures.push(`mia-hamm must not restore its contradictory or superseded source: ${url}`);
 const talentFiles = fs.readdirSync(dataDir).filter((name) => /^texas-talent-profiles.*\.ts$/.test(name));
 const talentSource = talentFiles.map((name) => fs.readFileSync(`${dataDir}/${name}`, "utf8")).join("\n");
 for (const [, , slug] of entries) if (talentSource.includes(`slug: "${slug}"`)) failures.push(`Sports batch-4 duplicate detected: ${slug} now exists in Texas Talent and must be reconciled instead of duplicated.`);
