@@ -26,7 +26,7 @@ export const Route = createLazyFileRoute('/corporate-events')({ component: Corpo
 const controlClass = 'min-h-11 w-full rounded-sm border border-border bg-background px-3 py-2 text-sm text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary';
 const categories = corporateEventCategories;
 
-function ProviderCard({ provider, selected, onToggle }: { provider: CorporateEventProvider; selected: boolean; onToggle: () => void }) {
+function ProviderCard({ provider, selected, atLimit, onToggle }: { provider: CorporateEventProvider; selected: boolean; atLimit: boolean; onToggle: () => void }) {
   return (
     <article className="flex h-full flex-col justify-between border border-border bg-background p-5 shadow-sm sm:p-6">
       <div>
@@ -50,8 +50,8 @@ function ProviderCard({ provider, selected, onToggle }: { provider: CorporateEve
         {provider.ageLimit ? <p className="mt-2 text-xs font-semibold text-foreground">Age requirement: {provider.ageLimit}</p> : null}
       </div>
       <div className="mt-6 grid grid-cols-2 gap-2 border-t border-border pt-4">
-        <button type="button" onClick={onToggle} aria-pressed={selected}
-          className={'inline-flex min-h-11 items-center justify-center gap-1.5 px-3 text-sm font-semibold ' + (selected ? 'bg-foreground text-background' : 'border border-primary text-primary')}>
+        <button type="button" onClick={onToggle} aria-pressed={selected} disabled={atLimit && !selected}
+          className={'inline-flex min-h-11 items-center justify-center gap-1.5 px-3 text-sm font-semibold ' + (selected ? 'bg-foreground text-background' : 'border border-primary text-primary disabled:cursor-not-allowed disabled:opacity-60')}>
           {selected ? <Check className="size-4" aria-hidden /> : <ClipboardList className="size-4" aria-hidden />}{selected ? 'Shortlisted' : 'Compare'}
         </button>
         <a href={provider.officialUrl} target="_blank" rel="noopener noreferrer" onClick={() => trackTexasDefinedOutcome('official_resource_visited', { resourceId: provider.slug, entityKind: 'corporate-event-venue', destination: new URL(provider.officialUrl).origin })}
@@ -59,7 +59,8 @@ function ProviderCard({ provider, selected, onToggle }: { provider: CorporateEve
           Venue website <ArrowUpRight className="size-4" aria-hidden />
         </a>
       </div>
-      <p className="mt-3 text-[11px] text-muted-foreground">Source reviewed {provider.verifiedOn}. Capacity is not live availability. No TD partnership or discount is implied.</p>
+      <p className="mt-3 text-xs leading-5 text-muted-foreground">Source reviewed {provider.verifiedOn}. Capacity is not live availability. No TD partnership or discount is implied.</p>
+      {provider.sourceUrl !== provider.officialUrl ? <a href={provider.sourceUrl} target="_blank" rel="noopener noreferrer" aria-label={"Published venue evidence for " + provider.name} className="mt-1 inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-primary underline underline-offset-2">Published venue evidence <ArrowUpRight className="size-4" aria-hidden /></a> : null}
     </article>
   );
 }
@@ -186,6 +187,7 @@ function CorporateEventsPage() {
   ].join('\n'), [city, areaQuery, validHeadcount, headcount, chosenCategoryLabel, priceCeiling, planningAmounts.budgetCeiling, eventDate, shortlist]);
 
   const toggleSelected = (slug: string) => {
+    if (!selected.includes(slug) && selected.length >= 5) return;
     trackTexasDefinedOutcome('resource_saved', { resourceId: slug, entityKind: selected.includes(slug) ? 'corporate-event-shortlist-removed' : 'corporate-event-shortlist-added' });
     setSelected((current) => current.includes(slug) ? current.filter((item) => item !== slug) : current.length < 5 ? [...current, slug] : current);
   };
@@ -341,10 +343,10 @@ function CorporateEventsPage() {
           </div>
           {matches.length ? <>
             <div className="mt-6 grid gap-5 md:grid-cols-2">{visibleMatches.map((provider) =>
-              <ProviderCard key={provider.slug} provider={provider} selected={selected.includes(provider.slug)} onToggle={() => toggleSelected(provider.slug)} />
+              <ProviderCard key={provider.slug} provider={provider} selected={selected.includes(provider.slug)} atLimit={selected.length >= 5} onToggle={() => toggleSelected(provider.slug)} />
             )}</div>
             <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
-              <p role="status" aria-live="polite" className="text-sm text-muted-foreground">Showing {visibleMatches.length} of {matches.length} matched venue options. Compare any venue to add it to your management shortlist.</p>
+              <p role="status" aria-live="polite" className="text-sm text-muted-foreground">Showing {visibleMatches.length} of {matches.length} matched venue options. {selected.length >= 5 ? "Your shortlist has five venues. Remove one before adding another." : "Compare any venue to add it to your management shortlist (up to five)."} </p>
               {visibleMatches.length < matches.length ? <button type="button" onClick={() => setVisibleCount((shown) => nextCorporateEventResultCount(matches.length, shown))}
                 className="min-h-11 border border-primary px-5 py-2 text-sm font-semibold text-primary">
                 Show {Math.min(CORPORATE_EVENT_RESULT_PAGE_SIZE, matches.length - visibleMatches.length)} more venues

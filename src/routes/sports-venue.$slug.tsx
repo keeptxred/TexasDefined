@@ -196,7 +196,7 @@ export const Route = createFileRoute('/sports-venue/$slug')({
           : entity.slug === 'msr-houston'
           ? 'MSR Houston Track Guide: Karting Status, Track Days, Rules & Calendar'
           : entity.slug === 'pga-frisco-fields-ranch' ? 'PGA Frisco: Fields Ranch Tee Times & 2027 Championship' : sportsVenueSearchTitle(entity.name, enrichment?.city),
-        description: entity.slug === 'pga-frisco-fields-ranch' ? 'Plan Fields Ranch East or West golf in Frisco: 2027 PGA Championship May 17–23, course closures, caddie and cart rules, tickets and visitor access.' : sportsVenueSearchDescription(entity, enrichment),
+        description: sportsVenueSearchDescription(entity, enrichment),
         image: photo?.imageUrl,
         imageAlt: photo?.alt,
         imageWidth: photo?.width,
@@ -449,6 +449,7 @@ function sportsVenueSearchDescription(entity: TexasEntityRecord, enrichment: Spo
   // full-entity metadata helper required for other sports venues.
   if (entity.slug === 'reed-arena') return 'Reed Arena in College Station uses Texas A&M’s clear-bag 12-1-1 policy. Check permitted bags, entry rules, parking and official Aggie visitor guidance.';
   if (entity.slug === 'msr-houston') return 'Plan an MSR Houston visit: track-day access, temporary karting closure, race calendar, 2.38-mile circuit, driving schools, guest fees, camping and directions.';
+  if (entity.slug === 'pga-frisco-fields-ranch') return 'Plan Fields Ranch East or West golf in Frisco: 2027 PGA Championship May 17–23, course closures, caddie and cart rules, tickets and visitor access.';
   const editorial = entity.description?.replace(/\s+/g, ' ').trim();
   if (editorial) return truncateMetaDescription(editorial);
 
