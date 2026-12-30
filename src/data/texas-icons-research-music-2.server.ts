@@ -243,7 +243,7 @@ export const TEXAS_ICON_RESEARCH_MUSIC_BATCH_2: readonly TexasIconResearchProfil
     dek:
       "Lyle Lovett carried a Klein upbringing and Texas A&M songwriting apprenticeship into a four-Grammy career that folds country, folk, western swing, jazz, gospel and dry storytelling into a sound difficult to reduce to one genre.",
     overview: [
-      "Lyle Lovett grew up in Klein in the Houston area and arrived at Texas A&M in the 1970s, eventually earning degrees in languages and journalism. College Station became an active music education even without a conventional conservatory path: Lovett worked around student programs, interviewed visiting musicians and wrote songs while in school. His friendship with fellow Aggie Robert Earl Keen produced The Front Porch Song, rooted in the Church Avenue house and porch where the two spent time playing.",
+      "Lyle Lovett grew up in Klein in the Houston area and arrived at Texas A&M in the 1970s, eventually earning degrees in languages and journalism. College Station became an active music education even without a conventional conservatory path: Lovett worked around student programs, interviewed visiting musicians and wrote songs while in school. His friendship with fellow Aggie Robert Earl Keen produced The Front Porch Song, rooted in the rented house on Church Avenue where the two spent time playing. The former house no longer stands; its location behind the Dixie Chicken is now part of a city parking lot.",
       "Lovett's recording career began nationally in the mid-1980s and quickly resisted country-radio boundaries. His bands mixed country and folk songwriting with jazz horns, gospel voices, western swing and blues, while his restrained delivery made humor and narrative detail central to the sound. He has won four Grammy Awards and remained closely connected to Texas A&M, including teaching and residency work in the 2020s. In 2026 the university again highlighted him as both a working artist and former student, reinforcing that the Aggieland link is an active part of the career rather than nostalgia alone.",
     ],
     definingWorks: [
@@ -273,13 +273,14 @@ export const TEXAS_ICON_RESEARCH_MUSIC_BATCH_2: readonly TexasIconResearchProfil
       { name: "Klein", context: "Houston-area community where Lovett grew up and where family stories informed later songs." },
       { name: "College Station", context: "Texas A&M setting where Lovett studied, performed, interviewed musicians and developed as a songwriter." },
       { name: "Texas A&M University", context: "Alma mater and continuing teaching/residency relationship across decades." },
-      { name: "Church Avenue / Northgate", context: "College Station setting associated with the porch culture behind The Front Porch Song." },
+      { name: "Church Avenue / Northgate", context: "Historic setting of The Front Porch Song; the original house and porch are gone, and the site is now part of the city parking lot behind the Dixie Chicken." },
     ],
     sources: [
       { label: "Texas A&M Stories — Lyle Lovett lends his voice to working together", url: "https://stories.tamu.edu/stories/lyle-lovett-lends-his-voice-to-texas-ams-message-of-working-together/" },
       { label: "Recording Academy — Lyle Lovett", url: "https://www.grammy.com/artists/lyle-lovett/11854/" },
       { label: "Texas A&M Hagler Institute — Lyle Lovett", url: "https://hias.tamu.edu/fellow/lyle-lovett/" },
       { label: "Texas A&M — Lovett and Keen at Bush Centennial", url: "https://stories.tamu.edu/news/2024/06/14/lyle-lovett-and-robert-earl-keen-bush-centennial/" },
+      { label: "Texas A&M Association of Former Students — historical porch location", url: "https://www.aggienetwork.com/news/158394/every-location-in-robert-earl-keen-78s-front-porch-song/" },
     ],
     lastReviewedAt: reviewed,
   },
@@ -291,7 +292,7 @@ export const TEXAS_ICON_RESEARCH_MUSIC_BATCH_2: readonly TexasIconResearchProfil
     dek:
       "Robert Earl Keen turned Houston storytelling instincts and a Texas A&M porch-side songwriting education into a road-tested Americana catalog whose characters, humor and regional detail helped define a modern Texas singer-songwriter tradition.",
     overview: [
-      "Robert Earl Keen grew up in Houston, where an interest in reading and poetry preceded serious guitar playing. At Texas A&M he studied English and became friends with Lyle Lovett, then a journalism student. Their College Station years produced The Front Porch Song, inspired by the Church Avenue house near Northgate where Keen lived and where the two played together. After college Keen moved to Austin, worked ordinary jobs and built a living by performing frequently in the city's clubs.",
+      "Robert Earl Keen grew up in Houston, where an interest in reading and poetry preceded serious guitar playing. At Texas A&M he studied English and became friends with Lyle Lovett, then a journalism student. Their College Station years produced The Front Porch Song, inspired by Keen’s rented house on Church Avenue in Northgate where the two played together. The former house at 302 Church Avenue no longer stands; the Association of Former Students identifies the site as part of the city parking lot behind the Dixie Chicken. After college Keen moved to Austin, worked ordinary jobs and built a living by performing frequently in the city's clubs.",
       "Keen self-financed and produced No Kinda Dancer and gradually built a career outside the standard Nashville pipeline. The Road Goes On Forever became his best-known song, while records and touring helped place him among the artists associated with the emerging Americana label. A Nashville move in the mid-1980s proved short-lived, and Keen returned to Texas, eventually building a long Kerrville-centered career. Texas A&M named him a Distinguished Alumnus in 2018 and has repeatedly recognized his role in Texas music and university life. His 2022 farewell from full-time touring did not end his writing, recording or mentoring activity.",
     ],
     definingWorks: [
@@ -328,6 +329,7 @@ export const TEXAS_ICON_RESEARCH_MUSIC_BATCH_2: readonly TexasIconResearchProfil
       { label: "Texas A&M Stories — 2018 Distinguished Alumni", url: "https://stories.tamu.edu/news/2018/06/07/ten-selected-as-2018-distinguished-alumni-of-texas-am-university/" },
       { label: "Texas A&M Stories — Keen opens Aggie Park", url: "https://stories.tamu.edu/news/2022/06/30/robert-earl-keen-78-to-open-aggie-park-with-free-concert/" },
       { label: "Texas A&M — Lovett and Keen at Bush Centennial", url: "https://stories.tamu.edu/news/2024/06/14/lyle-lovett-and-robert-earl-keen-bush-centennial/" },
+      { label: "Texas A&M Association of Former Students — historical porch location", url: "https://www.aggienetwork.com/news/158394/every-location-in-robert-earl-keen-78s-front-porch-song/" },
     ],
     lastReviewedAt: reviewed,
   },

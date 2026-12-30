@@ -48,7 +48,7 @@ export const TEXAS_ICON_RESEARCH_MEDIA_BATCH_2: readonly TexasIconResearchProfil
     ],
     definingWorks: ["White House press secretary", "Bill Moyers Journal", "Joseph Campbell and the Power of Myth", "NOW with Bill Moyers", "Public Affairs Television"],
     timeline: [
-      { year: "1940s", event: "Begins journalism as a teenager at the Marshall News Messenger." },
+      { year: "1950", event: "Begins journalism at age 16 at the Marshall News Messenger." },
       { year: "1956", event: "Graduates from the University of Texas at Austin with a journalism degree." },
       { year: "1960s", event: "Serves in the Peace Corps and Johnson White House, including as press secretary." },
       { year: "1967", event: "Leaves the White House and returns to journalism." },
@@ -65,6 +65,7 @@ export const TEXAS_ICON_RESEARCH_MEDIA_BATCH_2: readonly TexasIconResearchProfil
     ],
     sources: [
       { label: "UT Austin News — Remembering Bill Moyers", url: "https://news.utexas.edu/2025/07/01/remembering-bill-moyers-a-ut-legend-and-national-treasure/" },
+      { label: "PBS — Bill Moyers’s 2007 remarks, recalling his first reporting job", url: "https://www.pbs.org/moyers/journal/blog/2007/08/" },
       { label: "LBJ Presidential Library — Bill Moyers legacy", url: "https://www.lbjlibrary.org/news-and-press/press-releases/bill-moyers-legacy" },
       { label: "UT Austin — Bill Moyers on his second birth at UT", url: "https://www.la.utexas.edu/users/bump/35017/Pages%20from%2035017.pdf" },
     ],

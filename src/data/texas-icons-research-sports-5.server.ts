@@ -13,7 +13,7 @@ export const TEXAS_ICON_RESEARCH_SPORTS_BATCH_5: readonly TexasIconResearchProfi
       "Dallas drafted Nguyen in the third round in 1999. He played all seven of his NFL seasons with the Cowboys, led the club in tackles three times and later entered the College Football Hall of Fame in 2017."
     ],
     definingWorks: ["1998 Lombardi Award", "1998 Bednarik Award", "Texas A&M career tackles leader", "2017 College Football Hall of Fame"],
-    timeline: [{ year: "1975", event: "Born at an Arkansas refugee center; family later settles in Rockport." }, { year: "1995", event: "Begins Texas A&M career." }, { year: "1998", event: "Wins Lombardi and Bednarik awards." }, { year: "1999", event: "Drafted by Dallas." }, { year: "2017", event: "Enters the College Football Hall of Fame." }],
+    timeline: [{ year: "1975", event: "Born at an Arkansas refugee center; family later settles in Rockport." }, { year: "1994", event: "Signs with Texas A&M and redshirts his first year." }, { year: "1995", event: "Begins his on-field Aggies career; he subsequently starts all 51 games he plays." }, { year: "1998", event: "Wins Lombardi and Bednarik awards." }, { year: "1999", event: "Drafted by Dallas." }, { year: "2017", event: "Enters the College Football Hall of Fame." }],
     legacy: ["Nguyen became one of Texas A&M's most decorated defenders and a durable Cowboys fan favorite.", "His Texas identity spans the Gulf Coast, College Station and an entire NFL career in Dallas."],
     texasPlaces: [{ name: "Rockport", context: "Childhood and high-school home." }, { name: "College Station", context: "Texas A&M career." }, { name: "Dallas", context: "Entire NFL playing career." }],
     sources: [
@@ -160,6 +160,7 @@ export const TEXAS_ICON_RESEARCH_SPORTS_BATCH_5: readonly TexasIconResearchProfi
     sources: [
       { label: "Texas Athletics — Colt McCoy Hall of Honor", url: "https://texaslonghorns.com/honors/hall-of-honor/colt-mccoy/971" },
       { label: "Texas Athletics — 2026 commencement announcement", url: "https://texaslonghorns.com/news/2026/3/27/football-longhorn-legend-colt-mccoy-to-deliver-2026-ut-commencement-address" },
+      { label: "UT Austin — May 2026 commencement and delivered keynote", url: "https://news.utexas.edu/2026/05/10/class-of-2026-celebrates-success-at-university-wide-commencement/" },
       { label: "Texas Athletics — 2027 College Football Hall ballot", url: "https://texaslonghorns.com/news/2026/6/1/hampton-mccoy-on-2027-ballot-for-college-football-hall-of-fame" }
     ],
     lastReviewedAt: reviewed,

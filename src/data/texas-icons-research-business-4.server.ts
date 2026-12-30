@@ -115,7 +115,7 @@ export const TEXAS_ICON_RESEARCH_BUSINESS_BATCH_4: readonly TexasIconResearchPro
     timeline: [
       { year: "1816", event: "Born in Springfield, Massachusetts." },
       { year: "1838", event: "Moves to Texas and begins building a Houston business career." },
-      { year: "1891", event: "Charters the William M. Rice Institute in Houston." },
+      { year: "1891", event: "The Rice Institute charter is incorporated in Austin for the institution to be established in Houston." },
       { year: "1900", event: "Is murdered in New York during a scheme to seize his estate." },
       { year: "1912", event: "The Rice Institute opens in Houston using his estate." }
     ],

@@ -12,7 +12,7 @@ export const TEXAS_ICON_RESEARCH_MUSIC_BATCH_4: readonly TexasIconResearchProfil
       "DJ Screw turned slowed turntables, extended mixtapes and South Houston freestyle sessions into a distinct musical language whose influence made Houston one of American hip-hop's most recognizable regional centers.",
     overview: [
       "Robert Earl Davis Jr., known as DJ Screw, was born in Bastrop, Texas, in 1971 and developed his career in Houston. By manually slowing records, blending them across long tape sides and recording local rappers freestyling over the results, he created the sound commonly called screwed or chopped-and-screwed music. The method was not simply a tempo effect: Screw used sequencing, repetition, pacing and social chemistry to build recordings that documented a local scene in real time.",
-      "His house sessions and tapes helped organize the Screwed Up Click, a network that included artists such as Fat Pat, Big Hawk, Lil' Keke and Big Moe. Screw opened Screwed Up Records & Tapes in Houston in 1996 and distributed hundreds of tapes directly to listeners. He died in Houston in 2000. The University of Houston later acquired the DJ Screw collection and has used it to document both his production work and the wider rise of Houston hip-hop.",
+      "His house sessions and tapes helped organize the Screwed Up Click, a network that included artists such as Fat Pat, Big Hawk, Lil' Keke and Big Moe. Screw opened Screwed Up Records & Tapes in Houston in the late 1990s and distributed hundreds of tapes directly to listeners. The Handbook of Texas dates the opening to 1996, while the University of Houston Libraries finding aid dates it to 1998; the exact year remains unresolved. He died in Houston in 2000. The University of Houston later acquired the DJ Screw collection and has used it to document both his production work and the wider rise of Houston hip-hop.",
     ],
     definingWorks: ["All Screwed Up!", "June 27th", "3 'N the Mornin'", "Screw tapes", "Screwed Up Click", "Screwed Up Records & Tapes"],
     timeline: [
@@ -20,7 +20,7 @@ export const TEXAS_ICON_RESEARCH_MUSIC_BATCH_4: readonly TexasIconResearchProfil
       { year: "1980s", event: "Develops as a DJ while living in the Houston area." },
       { year: "1993", event: "All Screwed Up! helps define the slowed Houston tape style." },
       { year: "mid-1990s", event: "Screwed Up Click freestyle sessions and locally distributed tapes become central to Houston rap culture." },
-      { year: "1996", event: "Opens Screwed Up Records & Tapes in Houston." },
+      { year: "1996–1998", event: "Opens Screwed Up Records & Tapes in Houston; the Handbook of Texas gives 1996 and the University of Houston Libraries finding aid gives 1998." },
       { year: "2000", event: "Dies in Houston on November 16." },
       { year: "2010s", event: "University of Houston archives and exhibitions formalize preservation of his papers, tapes and scene history." },
     ],
@@ -75,7 +75,8 @@ export const TEXAS_ICON_RESEARCH_MUSIC_BATCH_4: readonly TexasIconResearchProfil
     sources: [
       { label: "Handbook of Texas — UGK", url: "https://www.tshaonline.org/handbook/entries/ugk-underground-kingz" },
       { label: "Rice University — Religion and Hip-Hop Culture", url: "https://news2.rice.edu/2015/02/03/bun-b-pinn-available-for-media-interviews-to-discuss-religion-and-hip-hop/" },
-      { label: "Rice University — Bun B returns to campus", url: "https://news.rice.edu/news/2026/professor-bun-b-back-campus-trill-burgers-coming-rice-university" },
+      { label: "Rice University — Bun B returns to campus", url: "https://news.rice.edu/news/2026/bun-b-back-campus-trill-burgers-coming-rice-university" },
+      { label: "Rice University — 2026 Trill Burgers campus opening", url: "https://news.rice.edu/news/2026/social-media-buzzing-bun-bs-trill-burgers-rice-campus" },
       { label: "Rice University — Justice 4 George Floyd march", url: "https://news.rice.edu/news/2020/60000-houstonians-including-rice-students-and-alumni-join-march-george-floyd" },
     ],
     lastReviewedAt: reviewed,
@@ -246,7 +247,7 @@ export const TEXAS_ICON_RESEARCH_MUSIC_BATCH_4: readonly TexasIconResearchProfil
     timeline: [
       { year: "1916", event: "Born in Houston on May 13." },
       { year: "1920s", event: "Performs with her family across South Texas and the borderlands." },
-      { year: "1927", event: "Begins recording with La Familia Mendoza." },
+      { year: "1928", event: "The Okeh label records La Familia Mendoza in San Antonio, according to the NEA biography." },
       { year: "1934", event: "Records Mal Hombre as a solo artist and becomes a major regional star." },
       { year: "1947", event: "Resumes touring after wartime interruption." },
       { year: "1982", event: "Named an inaugural NEA National Heritage Fellow." },
@@ -343,8 +344,8 @@ export const TEXAS_ICON_RESEARCH_MUSIC_BATCH_4: readonly TexasIconResearchProfil
       { name: "Stubb's and Austin festival stages", context: "Representative venues connecting Spoon's national career back to local audiences." },
     ],
     sources: [
-      { label: "Spoon — official site", url: "https://spoontheband.com/" },
-      { label: "Austin Chronicle — Spoon coverage archive", url: "https://www.austinchronicle.com/music/" },
+      { label: "Spoon — official shop and catalog", url: "https://spoontheband.com/" },
+      { label: "Texas Exes — Spoon’s Austin formation and artist/label interviews", url: "https://alcalde.texasexes.org/2022/03/spoon-band-lucifer-on-the-sofa-austin-ut" },
       { label: "Texas State Historical Association — Rock Music in Texas", url: "https://www.tshaonline.org/handbook/entries/rock-music" },
     ],
     lastReviewedAt: reviewed,

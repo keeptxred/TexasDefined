@@ -17,7 +17,8 @@ export const TEXAS_ICON_RESEARCH_SPORTS_BATCH_4: readonly TexasIconResearchProfi
     legacy: ["Hamm helped move women's soccer into the American sporting mainstream.", "Her Texas story is formative rather than lifelong, rooted in Wichita Falls youth soccer."],
     texasPlaces: [{ name: "Wichita Falls", context: "Formative childhood and youth-soccer home." }],
     sources: [
-      { label: "U.S. Olympic & Paralympic Museum — Mia Hamm", url: "https://usopm.org/mia-hamm/" },
+      { label: "U.S. Soccer — 2022 Hall of Fame class and Olympic medal chronology", url: "https://www.ussoccer.com/stories/2022/06/uswnt-legend-mia-hamm-named-to-usopc-hall-of-fame-class-of-2022" },
+      { label: "U.S. Soccer — 2015 national-team goal and assist records", url: "https://www.ussoccer.com/mnt-travel-roster/2015/02/wnt-heads-to-england-to-continue-world-cup-prep" },
       { label: "Texas Sports Hall of Fame — Mia Hamm", url: "https://tshof.org/inductee/mia-hamm/" },
       { label: "National Soccer Hall of Fame — Mia Hamm", url: "https://www.nationalsoccerhof.com/players/mia-hamm.html" }
     ],
@@ -34,12 +35,12 @@ export const TEXAS_ICON_RESEARCH_SPORTS_BATCH_4: readonly TexasIconResearchProfi
     ],
     definingWorks: ["1986 Slam Dunk Contest", "12 NBA seasons", "Wilmer-Hutchins", "Midland College"],
     timeline: [{ year: "1963", event: "Born in Dallas." }, { year: "1982", event: "Leads Midland College to a junior-college national title." }, { year: "1985", event: "Begins NBA career." }, { year: "1986", event: "Wins the Slam Dunk Contest in Dallas." }],
-    legacy: ["Webb's dunk-contest win remains one of the NBA's most famous size-defying performances.", "His Texas roots span Dallas high-school basketball and Midland College before national fame."],
+    legacy: ["Webb's dunk-contest win remains one of the NBA's most famous size-defying performances.", "His Texas roots span Dallas high-school basketball and Midland College before national fame. Midland College recognized Webb in its inaugural athletic hall of fame class in 1997."],
     texasPlaces: [{ name: "Dallas", context: "Birthplace, high-school home and site of the 1986 dunk title." }, { name: "Midland", context: "Junior-college development and championship." }],
     sources: [
       { label: "NBA — 1986 All-Star recap", url: "https://www.nba.com/news/history-all-star-recap-1986" },
       { label: "NBA — Slam Dunk Contest winners", url: "https://www.nba.com/news/history-slam-dunk-contest" },
-      { label: "Texas Sports Hall of Fame — inductee roster", url: "https://tshof.org/inductees/" }
+      { label: "Midland College — institutional history and 1997 athletic hall of fame class", url: "https://midland.edu/about/history.php" }
     ],
     lastReviewedAt: reviewed,
   },

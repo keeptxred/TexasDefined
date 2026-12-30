@@ -128,7 +128,7 @@ export const TEXAS_ICON_RESEARCH_BUSINESS_BATCH_3: readonly TexasIconResearchPro
     sources: [
       { label: "NASA — Gene Kranz birthday profile", url: "https://www.nasa.gov/image-article/happy-birthday-mr-kranz/" },
       { label: "NASA Apollo 11 administrative biographies", url: "https://www.nasa.gov/wp-content/uploads/static/history/ap11ann/adminbios.htm" },
-      { label: "Johnson Space Center Oral History — Eugene F. Kranz", url: "https://historycollection.jsc.nasa.gov/JSCHistoryPortal/history/oral_histories/KranzEF/EFK_4-28-99.pdf" }
+      { label: "Johnson Space Center Oral History — Eugene F. Kranz", url: "https://www.nasa.gov/wp-content/uploads/2025/08/kranzef-4-28-99.pdf" }
     ],
     lastReviewedAt: reviewed,
   },
@@ -240,13 +240,13 @@ export const TEXAS_ICON_RESEARCH_BUSINESS_BATCH_3: readonly TexasIconResearchPro
     publicationNote: "The first-pass profile preserves Whitson's Iowa birth while centering Rice, Johnson Space Center and Houston-based Axiom Space; it is date-stamped through Ax-4 and remains noindex pending image-rights and internal-link certification.",
     dek: "Iowa-born biochemist Peggy Whitson built a four-decade Houston spaceflight career through Rice, NASA and Axiom Space, reaching 695 days in space after commanding Axiom Mission 4.",
     overview: [
-      "Peggy Whitson was born in Iowa and earned her doctorate in biochemistry from Rice University in Houston in 1985. She then worked in research roles connected to NASA's Johnson Space Center before becoming an astronaut, later serving as the first woman to command the International Space Station and the first woman, non-military chief of NASA's Astronaut Office.",
+      "Peggy Whitson was born in Iowa and earned her doctorate in biochemistry from Rice University in Houston. NASA’s 2018 biography dates her graduate work and doctorate to 1985; Rice identifies her as a 1986 doctoral alumna. The sources differ on the degree year. She then worked in research roles connected to NASA's Johnson Space Center before becoming an astronaut, later serving as the first woman to command the International Space Station and the first woman, non-military chief of NASA's Astronaut Office.",
       "Whitson retired from NASA in 2018 but continued human-spaceflight work with Houston-based Axiom Space. After commanding Axiom Mission 2 and Axiom Mission 4, her career time in space reached 695 days. As of the 2026 review, Axiom lists her in senior human-spaceflight training leadership. Her Texas identity is professional and educational rather than natal."
     ],
     definingWorks: ["695 days in space", "first woman ISS commander", "NASA chief of the Astronaut Office", "Axiom Mission 2 commander", "Axiom Mission 4 commander"],
     timeline: [
       { year: "1960", event: "Born in Mount Ayr, Iowa." },
-      { year: "1985", event: "Earns a Ph.D. in biochemistry from Rice University." },
+      { year: "1985–1986", event: "Completes her Rice biochemistry graduate work in 1985 according to NASA; Rice records her as a 1986 alumna." },
       { year: "2002", event: "Flies her first long-duration ISS mission." },
       { year: "2007", event: "Becomes the first woman to command the International Space Station." },
       { year: "2018", event: "Retires from NASA after 665 cumulative days in space." },
@@ -263,7 +263,8 @@ export const TEXAS_ICON_RESEARCH_BUSINESS_BATCH_3: readonly TexasIconResearchPro
     sources: [
       { label: "Axiom Space — Peggy Whitson", url: "https://www.axiomspace.com/team/peggy-whitson" },
       { label: "NASA — Peggy Whitson biography", url: "https://www.nasa.gov/wp-content/uploads/2016/01/whitson.pdf" },
-      { label: "Rice University — Defying Gravity", url: "https://research.rice.edu/news/defying-gravity" }
+      { label: "Rice University — Defying Gravity", url: "https://research.rice.edu/news/defying-gravity" },
+      { label: "Rice University president — Peggy Whitson, 1986 alumna", url: "https://president.rice.edu/communications/astronaut-rice-alumna-peggy-whitson-86-be-undergraduate-commencement-speaker" }
     ],
     lastReviewedAt: reviewed,
   },
