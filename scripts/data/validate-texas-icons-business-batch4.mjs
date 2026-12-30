@@ -68,6 +68,8 @@ const researchPrecedence = resolver.indexOf("if (researchProfile)");
 if (talentPrecedence < 0 || researchPrecedence < 0 || talentPrecedence > researchPrecedence) failures.push("Texas Talent must continue to resolve before Texas Icons research profiles.");
 if (!resolver.includes("texasTalentFutureCanonicalPath") || !resolver.includes("indexableAtOwnRoute: true")) failures.push("Business batch 4 must preserve Texas Talent canonical ownership while verified substantive Icons research publishes at its own canonical route.");
 
+const riceReviewedBlock = research.slice(research.indexOf('slug: "william-marsh-rice"'), research.indexOf('slug: "george-w-brackenridge"'));
+if (!riceReviewedBlock.includes('1891", event: "The Rice Institute charter is incorporated in Austin for the institution to be established in Houston.') || !riceReviewedBlock.includes('archives.library.rice.edu/repositories/2/resources/659') || !riceReviewedBlock.includes('owned enslaved people')) failures.push("William Marsh Rice chronology must distinguish the Austin charter filing from the Houston institution, preserve slavery context and the archival source.");
 if (failures.length) fail();
 console.log("Texas Icons Business & Science batch-4 validation passed: ranks 181-190 contain seven verified publishable narrative profiles while Cyrus Vance, James Truett and Margarita Salas remain explicit unresolved roster-only starters.");
 function fail() {

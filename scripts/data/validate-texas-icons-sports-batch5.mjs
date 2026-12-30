@@ -77,6 +77,8 @@ const researchPrecedence = resolver.indexOf("if (researchProfile)");
 if (talentPrecedence < 0 || researchPrecedence < 0 || talentPrecedence > researchPrecedence) failures.push("Texas Talent must continue to resolve before Texas Icons research profiles.");
 if (!resolver.includes('reuseKind: "icon-research-staged"') || !resolver.includes("indexableAtOwnRoute: true")) failures.push("Substantive Sports research profiles must publish at their canonical Texas Icons routes while data-only starter records remain withheld.");
 
+const nguyenReviewedBlock = research.slice(research.indexOf('slug: "dat-nguyen"'), research.indexOf('slug: "kamaru-usman"'));
+if (!nguyenReviewedBlock.includes('1994", event: "Signs with Texas A&M and redshirts his first year.') || !nguyenReviewedBlock.includes('1995", event: "Begins his on-field Aggies career') || !nguyenReviewedBlock.includes('starts all 51 games he plays.') || !nguyenReviewedBlock.includes('nguyen-honored-as-member-of-nffs-college-football-hall-of-fame-class-of-2017')) failures.push("Dat Nguyen chronology must distinguish 1994 signing/redshirt from his 1995 playing career, and retain its A&M source.");
 if (failures.length) fail();
 console.log("Texas Icons Sports completion validation passed: ranks 101-150 are covered by exactly 50 unique substantive sourced research profiles with current-state safeguards, future duplicate detection and canonical written-content publication.");
 function fail() {

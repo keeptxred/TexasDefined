@@ -200,7 +200,7 @@ export const TEXAS_ICON_RESEARCH_HISTORY_BATCH_1: readonly TexasIconResearchProf
       "Barbara Jordan rose from Houston's Fifth Ward and Texas Southern University's debate team to the Texas Senate, the U.S. House and a nationally remembered defense of constitutional government during Watergate before finishing her career as an educator at UT Austin's LBJ School.",
     overview: [
       "Barbara Charline Jordan was born in Houston in 1936 and educated in the city's public schools before earning her bachelor's degree at Texas Southern University and a law degree from Boston University. After returning to Houston to practice law and participate in politics, she won election to the Texas Senate in 1966. Jordan became the first Black state senator in Texas since 1883 and the first Black woman elected to the Texas Legislature, then served as president pro tempore and briefly as acting governor when the governor and lieutenant governor were out of state.",
-      "Jordan won election to the U.S. House in 1972 from a Houston-based district and served three terms. As a member of the House Judiciary Committee, her televised opening statement during the 1974 Nixon impeachment proceedings made her a national figure for the precision and force of her constitutional argument. She later delivered a keynote address at the 1976 Democratic National Convention. After leaving Congress, Jordan joined the LBJ School of Public Affairs at the University of Texas at Austin, where she taught public policy and ethics for the final phase of her career. She received the Presidential Medal of Freedom in 1994 and died in Austin in 1996."
+      "Jordan won election to the U.S. House in 1972 from a Houston-based district and served three terms. As a member of the House Judiciary Committee, her televised opening statement during the 1974 Nixon impeachment proceedings made her a national figure for the precision and force of her constitutional argument. She later delivered a keynote address at the 1976 Democratic National Convention. In 1978, during her final congressional term, Jordan was appointed to a chair at the LBJ School of Public Affairs at the University of Texas at Austin. After Congress, she continued teaching public policy and ethics there and lecturing on national affairs. She received the Presidential Medal of Freedom in 1994 and died in Austin in 1996."
     ],
     definingWorks: [
       "Texas Senate service and legislative firsts",
@@ -218,7 +218,7 @@ export const TEXAS_ICON_RESEARCH_HISTORY_BATCH_1: readonly TexasIconResearchProf
       { year: "1972", event: "Is elected to the U.S. House of Representatives from Houston." },
       { year: "1974", event: "Delivers nationally noted remarks during the House Judiciary Committee's Nixon impeachment proceedings." },
       { year: "1976", event: "Delivers a keynote address at the Democratic National Convention." },
-      { year: "1979", event: "Begins the post-congressional phase of her career teaching at UT Austin's LBJ School." },
+      { year: "1978", event: "Appointed to a chair at UT Austin's LBJ School during her last congressional term; continues as an educator after Congress." },
       { year: "1994", event: "Receives the Presidential Medal of Freedom." },
       { year: "1996", event: "Dies in Austin and is buried in the Texas State Cemetery." }
     ],

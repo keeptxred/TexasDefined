@@ -11,7 +11,7 @@ export const TEXAS_TALENT_READINESS_BATCH4: Readonly<Record<string, TexasTalentR
       status: "reviewed",
       reviewedAt,
       verifiedSources: [
-        "https://capitol.texas.gov/tlodocs/85R/billtext/html/HR01731F.htm",
+        "https://capitol.texas.gov/tlodocs/851/billtext/html/HR00122F.htm",
         "https://www.thc.texas.gov/blog/caddo-lake-state-park-don-henley-and-east-texas-conservation",
       ],
       note: "Texas legislative and Texas Historical Commission sources were rechecked for Gilmer birth, Linden upbringing, North Texas education and Henley's long-running East Texas/Caddo Lake conservation connection.",
