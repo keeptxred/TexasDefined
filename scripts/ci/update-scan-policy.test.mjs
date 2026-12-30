@@ -1344,9 +1344,9 @@ test('proactive civic reader SEO selects exact owners and bounded same-ordinary 
   assert.deepEqual(readerSeoPaths([...initial].reverse()),paths);
   assert.deepEqual(readerSeoPaths([...owners,PROACTIVE_SCOPE_FILE]),paths);
   const specs=readerSeoBrowserSpecs(paths);
-  assert.equal(specs.length,14);
-  assert.deepEqual(specs.filter(x=>x.width===390).map(x=>x.path),group.landmarks);
-  assert.equal(new Set(specs.map(x=>x.path+'|'+x.origin+'|'+x.width)).size,14);
+  assert.equal(specs.length,17);
+  assert.deepEqual(specs.filter(x=>x.width===390).map(x=>x.path),['/track-texas-drivers-license','/track-texas-drivers-license',...group.landmarks]);
+  assert.equal(new Set(specs.map(x=>x.path+'|'+x.origin+'|'+x.width)).size,17);
   for(const [owner,expected] of Object.entries(group.owners)){
     assert.deepEqual(readerSeoPaths([owner]),expected);
   }
