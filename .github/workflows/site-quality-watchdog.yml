@@ -155,6 +155,72 @@ jobs:
       - name: Audit Dallas Black History live pages and sitemap links
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         run: node scripts/ci/check-dallas-black-history-production.mjs
-      - name: Monthly 43 historic museum visitor source drift watch
-        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
-        run: node scripts/ci/watch-two-historic-museum-visitor-sources.mjs
+
+  museum-source-watch:
+    name: Monthly 50 historic museum visitor source drift watch
+    if: github.event_name == 'schedule' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate deterministic source rotation
+        run: node scripts/ci/watch-two-historic-museum-visitor-sources.mjs --self-test
+      - name: Check prior calendar receipts and reserve today's exact source pair
+        id: plan
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/ci/watch-two-historic-museum-visitor-sources.mjs --preflight
+      - name: Preserve coverage evidence even on a missing day
+        if: always() && steps.plan.outputs.day != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: historic-museum-watch-v1-${{ steps.plan.outputs.day }}-coverage-${{ github.run_id }}
+          path: .artifacts/museum-source-coverage.json
+          if-no-files-found: error
+          include-hidden-files: true
+          retention-days: 60
+      - name: Preserve verified full calendar month receipt
+        if: steps.plan.outputs.month != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: historic-museum-watch-v1-${{ steps.plan.outputs.month }}-month-pass
+          path: .artifacts/museum-source-month.json
+          if-no-files-found: error
+          include-hidden-files: true
+          retention-days: 60
+      - name: Reserve exact day's attempted source pair before any request
+        if: steps.plan.outputs.due == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: historic-museum-watch-v1-${{ steps.plan.outputs.day }}-attempt
+          path: .artifacts/museum-source-attempt.json
+          if-no-files-found: error
+          include-hidden-files: true
+          retention-days: 60
+      - name: Read the exact source pair no more than once per UTC day
+        id: source
+        if: steps.plan.outputs.due == 'true'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          WATCH_DATE: ${{ steps.plan.outputs.day }}
+        run: node scripts/ci/watch-two-historic-museum-visitor-sources.mjs --execute
+      - name: Preserve exact source disposition and editorial action queue
+        if: always() && steps.source.outputs.kind != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: historic-museum-watch-v1-${{ steps.plan.outputs.day }}-${{ steps.source.outputs.kind }}
+          path: .artifacts/museum-source-result.json
+          if-no-files-found: error
+          include-hidden-files: true
+          retention-days: 60
+      - name: Fail closed on missing or invalid calendar receipts
+        if: always() && steps.plan.outputs.coverage != 'passed'
+        run: |
+          echo "::error title=Historic museum calendar coverage unproven::Review coverage artifact; no automatic replay or date/claim changes."
+          exit 1

@@ -473,6 +473,27 @@ for (const [slug, marker] of [
  const row=read("src/data/museum-expansion-statewide-wave7.ts").split('slug: "'+slug+'"')[1]?.split('\n  {',1)[0]||"";
  if(!row.includes(marker)||!row.includes("bodyReferences:")) failures.push("Wave7 visitor evidence missing "+slug);
 }
+// Wave 8 source-backed visitor distinctions and bounded natural monthly companion.
+for (const [slug, markers] of [
+  ["childress-county-heritage-museum", ["third Saturday", "940-937-2261", "https://www.childresscountymusem.com/"]],
+  ["northeast-texas-rural-heritage-museum-pittsburg", ["One ticket covers the Depot and Farmstead", "2:30 p.m.", "Adults $10", "two phone numbers", "https://pittsburgtexasmuseum.org/about-us/", "https://pittsburgtexasmuseum.org/contact-us/"]],
+  ["calhoun-county-museum-port-lavaca", ["December 31, 2026 and January 1, 2027", "research library is available by appointment", "https://calhouncountymuseum.org/visit/"]],
+  ["burleson-county-historical-museum-caldwell", ["first-floor courthouse", "by appointment", "https://www.burlesoncountytx.gov/page/gov.bchc"]],
+  ["fort-croghan-museum-grounds-burnet", ["Free parking includes accessible spaces", "half doors limit some wheelchair sightlines", "https://www.fortcroghan.com/about"]],
+  ["bell-county-museum-belton", ["January 1, 2027 closure", "actual archaeological-site tours are arranged separately", "https://www.bellcountymuseum.org/p/visit"]],
+  ["brown-county-museum-history-brownwood", ["confirm current regular rates", "Guided Old Jail tours are included", "https://www.browncountymuseum.org/contact-us"]]
+]) {
+ const row=read("src/data/museum-expansion-statewide-wave8.ts").split('slug: "'+slug+'"')[1]?.split('\n  {',1)[0]||"";
+ for(const marker of [...markers,"bodyReferences:"]) if(!row.includes(marker)) failures.push("Wave8 visitor evidence missing "+slug+": "+marker);
+}
+const bellVisitorDossier=dossier("bell-county-museum-belton");
+if(!bellVisitorDossier.includes("January 1, 2027 closure")||!bellVisitorDossier.includes("Family programs have independent dates")) failures.push("Wave8 Bell dated visitor evidence missing.");
+const museumSourceWatch=read("scripts/ci/watch-two-historic-museum-visitor-sources.mjs");
+const museumSourceWorkflow=read(".github/workflows/site-quality-watchdog.yml");
+for(const marker of ["DAILY_BUDGET = 2","SOURCE_TIMEOUT_MS = 20_000","LAST_SOURCE_DAY = 25",'FIRST_ROTATION_MONTH = "2027-01"',"DAY_PASS_RECEIPT_","requireReservation","workflow_run?.id","SOURCE_CHANGED_REVIEW_REQUIRED"]) if(!museumSourceWatch.includes(marker)) failures.push("Bounded museum source rotation missing "+marker);
+for(const marker of ["37 12 * * *","museum-source-watch:","timeout-minutes: 8","actions: read","github.event_name == 'schedule' && github.run_attempt == 1","--preflight","--execute","--self-test","month-pass"]) if(!museumSourceWorkflow.includes(marker)) failures.push("Bounded museum watch workflow missing "+marker);
+if((museumSourceWorkflow.match(/cron:/g)||[]).length!==1||museumSourceWorkflow.includes("run: node scripts/ci/watch-two-historic-museum-visitor-sources.mjs\n")) failures.push("Museum source check must not duplicate natural schedule or run unbounded.");
+execFileSync(process.execPath, ["scripts/ci/watch-two-historic-museum-visitor-sources.mjs", "--self-test"], { stdio: "inherit" });
 const museumAvailability = read("src/data/destination-availability.ts");
 const museumSeoRoute = read("src/routes/destination.$slug.tsx");
 const museumSitemapRoute = read("src/routes/sitemap-explore[.]xml.ts");
