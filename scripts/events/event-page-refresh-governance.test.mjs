@@ -8,7 +8,7 @@ import {
   refreshCadenceDays, dueForReview, nextSourceReviewAt, STATIC_EVENT_PAGES,
 } from './event-page-refresh-governance.mjs';
 import {
-  evaluateSourceObservation, reviewEventSources, selectSourceReviewTargets,
+  evaluateSourceObservation, reviewEventSources, selectSourceReviewTargets, inspectExactEventDateWitness, EXACT_EVENT_DATE_WITNESSES,
   fullEditorialFreshnessBacklog, formatEventSourceIssue,
 } from './monitor-event-authority-sources.mjs';
 
@@ -693,4 +693,65 @@ test('December 24 source reconciliation keeps full and targeted reviews distinct
   const sand = fs.readFileSync('src/data/major-event-expanded-authority-tranche15.server.ts','utf8');
   for(const phrase of ['official 2027 event page confirmed January 7–16','Etix ticket seller','individual ticket inventory, prices','https://ectorcountycoliseum.com/event/sandhills-stock-show-rodeo-2027/','An AXS listing for January 17']) assert.ok(sand.includes(phrase),phrase);
   assert.ok(bySlug.get('sandhills-stock-show-rodeo').sourceUrl === 'https://sandhillsstockshow.com/' || bySlug.get('sandhills-stock-show-rodeo').sourceUrl === 'https://sandhillsssr.com/');
+});
+
+test('two current 2027 event date/edition witnesses do not create automatic date verification', () => {
+  const now = new Date('2026-12-31T13:07:00Z');
+  const examples = [
+    ['/event/san-antonio-marathon', 'https://sanantoniomarathon.com/', '<h1>December 3&ndash;5, 2027</h1>', '<h1>December 4–6, 2026</h1>'],
+    ['/event/poteet-strawberry-festival', 'https://poteetstrawberryfestival.com/home/', '<h1>80th Annual Festival</h1><h2>April 9-11, 2027 | Poteet, TX</h2>', '<h1>79th Annual Festival</h1><h2>April 9–11, 2027</h2>'],
+  ];
+  assert.equal(Object.keys(EXACT_EVENT_DATE_WITNESSES).length, 2);
+  for (const [path, sourceUrl, valid, stale] of examples) {
+    const marker=inspectExactEventDateWitness(sourceUrl, sourceUrl, valid);
+    assert.equal(marker.state,'present-not-editorial-verified');
+    const target={path,kind:'permanent',sourceUrl,startDate:EXACT_EVENT_DATE_WITNESSES[path].startDate,endDate:EXACT_EVENT_DATE_WITNESSES[path].endDate,sourceCheckedAt:'2026-12-31',sourceAgeDays:0,cadenceDays:7};
+    const good=evaluateSourceObservation(target,{ok:true,status:200,dateWitness:marker},now);
+    assert.equal(good.sourceState,'reachable-not-date-verified');
+    assert.equal(good.editorialSourceCheckedAt,'2026-12-31');
+    assert.deepEqual(good.concerns,[]);
+    assert.ok(evaluateSourceObservation({...target,startDate:'2027-01-01'},{ok:true,status:200,dateWitness:marker},now).concerns.includes('official-date-witness-source-identity-unverified'));
+    assert.ok(evaluateSourceObservation({...target,endDate:null},{ok:true,status:200,dateWitness:marker},now).concerns.includes('official-date-witness-source-identity-unverified'));
+    for(const bad of [stale,'<!--'+valid+'-->','<script>'+valid+'</script>','<template>'+valid+'</template>','<div hidden>'+valid+'</div>','<div aria-hidden="true">'+valid+'</div>']){
+      const result=inspectExactEventDateWitness(sourceUrl,sourceUrl,bad);
+      assert.equal(result.state,'missing-or-changed');
+      assert.ok(evaluateSourceObservation(target,{ok:true,status:200,dateWitness:result},now).concerns.includes('official-date-or-edition-witness-missing-or-changed'));
+    }
+    const wrong=inspectExactEventDateWitness(sourceUrl,'https://example.org/',valid);
+    assert.equal(wrong.state,'unavailable-final-source-identity');
+    assert.ok(evaluateSourceObservation(target,{ok:true,status:200,dateWitness:wrong},now).concerns.includes('official-date-witness-source-identity-unverified'));
+    assert.ok(evaluateSourceObservation(target,{ok:true,status:200},now).concerns.includes('official-date-witness-source-identity-unverified'));
+    const failed=evaluateSourceObservation(target,{ok:false,error:'timeout'},now);
+    assert.deepEqual(failed.concerns,['organizer-source-unavailable']);
+    assert.equal(failed.sourceState,'unavailable');
+  }
+  assert.equal(inspectExactEventDateWitness('https://example.org/','https://example.org/','December 3–5, 2027'),null);
+  assert.equal(inspectExactEventDateWitness('https://poteetstrawberryfestival.com/home/','https://poteetstrawberryfestival.com/','80th Annual April 9–11, 2027').state,'present-not-editorial-verified');
+});
+
+test('exact dated organizer marker comes from same bounded source request', async()=>{
+  const f=fixture();
+  try {
+    f.put('src/data/major-event-index.ts', `export const majorEventIndexRecords=[
+      {slug:"san-antonio-marathon",startDate:"2027-12-03",endDate:"2027-12-05",officialUrl:"https://sanantoniomarathon.com/",sourceCheckedAt:"2026-12-31"},
+      {slug:"poteet-strawberry-festival",startDate:"2027-04-09",endDate:"2027-04-11",officialUrl:"https://poteetstrawberryfestival.com/home/",sourceCheckedAt:"2026-12-31"}];`);
+    for(const [eventPath,owner] of Object.entries(EXACT_EVENT_DATE_WITNESSES)){
+      const calls=new Map();
+      const now=new Date(owner.startDate+'T13:07:00Z');
+      const fetchImpl=async url=>{
+        calls.set(url,(calls.get(url)||0)+1);
+        const marker=Object.values(EXACT_EVENT_DATE_WITNESSES).find(row=>row.url===url);
+        const response=new Response('<main><h1>'+(marker?.expected||'Other official event source')+'</h1><p>'+('Official public organizer information. '.repeat(8))+'</p></main>',{status:200});
+        Object.defineProperty(response,'url',{value:url});
+        return response;
+      };
+      const report=await reviewEventSources({root:f.root,now,fetchImpl,outputPath:path.join(f.root,'event-witness-report.json')});
+      const item=report.observations.find(x=>x.path===eventPath);
+      assert.ok(item);assert.equal(item.dateWitness.state,'present-not-editorial-verified');
+      assert.equal(item.sourceState,'reachable-not-date-verified');
+      assert.equal(item.editorialSourceCheckedAt,'2026-12-31');
+      assert.equal(calls.get(owner.url),1);
+      assert.ok(!item.concerns.includes('official-date-or-edition-witness-missing-or-changed'));
+    }
+  } finally {f.dispose();}
 });
