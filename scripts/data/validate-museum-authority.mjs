@@ -296,6 +296,183 @@ if (base) {
 }
 // A researched closed museum is historical reference content, not a bookable stop.
 const historicalMuseumReferences = ["1940-air-terminal-museum-houston", "elisabet-ney-museum-austin", "buffalo-soldiers-national-museum-houston"];
+// Wave 3 exact visitor-source safeguards.
+const w3seed=read("src/data/museum-expansion-statewide-wave3.ts");
+const w3slice=(s,m,e)=>s.split(m)[1]?.split(e,1)[0]||"";
+for(const [slug,markers] of [["east-texas-oil-museum-kilgore",["January 1, 2027","navigation lists Tuesday–Saturday"]],["texas-transportation-museum-san-antonio",["January 16, 2027","Confirm reopening"]],["texas-cotton-gin-museum-burton",["April 17, 2027","$8"]],["heard-natural-science-museum-wildlife-sanctuary-mckinney",["not wheelchair- or walker-accessible"]],["rosenberg-railroad-museum",["45 minutes","December 31, 2026"]]]) {
+ const row=w3slice(w3seed,'slug: "'+slug+'"','\n  {');
+ for(const marker of markers)if(!row.includes(marker))failures.push("Wave3 visitor evidence missing "+slug+": "+marker);
+}
+for(const [slug,markers] of [["east-texas-oil-museum-kilgore",["January 1, 2027","navigation lists Tuesday–Saturday"]],["texas-transportation-museum-san-antonio",["January 16, 2027","$5"]]]) for(const [s,m] of [[src,'  "'+slug+'": {'],[aamFaqSource,'"'+slug+'": [']]){
+ const row=w3slice(s,m,'\n  "');
+ for(const marker of markers)if(!row.includes(marker))failures.push("Wave3 dossier/FAQ visitor evidence missing "+slug+": "+marker);
+ if(slug==="texas-transportation-museum-san-antonio"&&row.includes("cab rides are suspended"))failures.push("Old cab suspension still claimed.");
+}
+// Source-first statewide museum follow-through: dated statements remain conditional and independently monitored.
+const pphm = src.split('  "panhandle-plains-historical-museum-canyon": {')[1]?.split('\n  "', 1)[0] || "";
+const pphmSeed = read("src/data/museum-expansion-statewide.ts").split('slug: "panhandle-plains-historical-museum-canyon"')[1]?.split('slug: "', 1)[0] || "";
+const pphmFaq = aamFaqSource.split('"panhandle-plains-historical-museum-canyon": [')[1]?.split('\n  "', 1)[0] || "";
+for (const [label, value, markers] of [
+  ["PPHM dossier", pphm, ["December 3, 2026", "2027", "state fire marshal approval", "West Texas A&M University", "Historical Society"]],
+  ["PPHM seed", pphmSeed, ["December 3, 2026", "possible 2027 reopening", "no fixed reopening date"]],
+  ["PPHM FAQ", pphmFaq, ["December 3, 2026", "subject to state fire marshal approval", "No fixed date", "2026-12-31"]],
+  ["Maritime dossier", rockportDossierSource, ["December 31, 2026", "January 4", "January 11", "https://texasmaritimemuseum.org/events/"]],
+  ["Maritime seed", rockportDestinationSource, ["December 31, 2026", "2027", "Monday"]],
+  ["Maritime FAQ", rockportFaqSource, ["December 31, 2026", "January 4 and 11", "not ordinary Monday gallery admission", "https://texasmaritimemuseum.org/events/", "2026-12-31"]],
+  ["Maritime manifest", rockportManifestEntry, ['"faqCount": 8', "https://texasmaritimemuseum.org/events/"]]
+]) {
+  for (const marker of markers) if (!value.includes(marker)) throw new Error(label + " source follow-through missing: " + marker);
+}
+
+// Exact Wave 4–6 source visitor corrections; retain all seed identities and citation connections.
+for (const [path, slug, marker] of [
+  [
+    "src/data/museum-expansion-statewide-wave4.ts",
+    "chisholm-trail-heritage-museum-cuero",
+    "Regular gallery hours are Tuesday–Saturday 10 a"
+  ],
+  [
+    "src/data/museum-expansion-statewide-wave4.ts",
+    "museum-of-the-coastal-bend-victoria",
+    "Regular hours Tuesday–Saturday 10 a"
+  ],
+  [
+    "src/data/museum-expansion-statewide-wave4.ts",
+    "sam-houston-memorial-museum-republic-texas-presidential-library-huntsville",
+    "Museum galleries normally open Tuesday–Saturday 9 a"
+  ],
+  [
+    "src/data/museum-expansion-statewide-wave4.ts",
+    "museum-of-western-art-kerrville",
+    "Regular gallery hours Tuesday–Saturday 10 a"
+  ],
+  [
+    "src/data/museum-expansion-statewide-wave4.ts",
+    "tyler-museum-of-art",
+    "Regular hours Tuesday–Saturday 10 a"
+  ],
+  [
+    "src/data/museum-expansion-statewide-wave4.ts",
+    "texas-heritage-museum-hillsboro",
+    "Gallery hours vary by academic calendar"
+  ],
+  [
+    "src/data/museum-expansion-statewide-wave4.ts",
+    "rockport-center-for-the-arts",
+    "Free gallery admission"
+  ],
+  [
+    "src/data/museum-expansion-statewide-wave4.ts",
+    "harlingen-arts-heritage-museum",
+    "Free public admission, Tuesday–Saturday 10 a"
+  ],
+  [
+    "src/data/museum-expansion-statewide-wave4.ts",
+    "laredo-center-for-the-arts",
+    "Official contact-page snapshots disagree on weekday opening: one lists Tuesday by appointm"
+  ],
+  [
+    "src/data/museum-expansion-statewide-wave5.ts",
+    "fannin-county-museum-of-history-bonham",
+    "The museum opens Tuesday–Saturday noon–4 p"
+  ],
+  [
+    "src/data/museum-expansion-statewide-wave5.ts",
+    "brazoria-county-historical-museum-angleton",
+    "The museum is at 100 E Cedar Street"
+  ],
+  [
+    "src/data/museum-expansion-statewide-wave5.ts",
+    "matagorda-county-museum-bay-city",
+    "The operator lists Wednesday–Saturday 1–4 p"
+  ],
+  [
+    "src/data/museum-expansion-statewide-wave5.ts",
+    "harrison-county-historical-museum-marshall",
+    "Admission by donation"
+  ],
+  [
+    "src/data/museum-expansion-statewide-wave5.ts",
+    "smith-county-historical-society-museum-tyler",
+    "The operator's current site lists Tuesday–Friday 10 a"
+  ],
+  [
+    "src/data/museum-expansion-statewide-wave5.ts",
+    "freestone-county-historical-museum-fairfield",
+    "Public hours Wednesday, Friday and Saturday 10 a"
+  ],
+  [
+    "src/data/museum-expansion-statewide-wave5.ts",
+    "polk-county-memorial-museum-livingston",
+    "The operator's dated holiday notice closes the museum December 24, 2026–January 4, 2027, w"
+  ],
+  [
+    "src/data/museum-expansion-statewide-wave5.ts",
+    "nacogdoches-railroad-depot-museum",
+    "City tours run Thursday–Saturday 10 a"
+  ],
+  [
+    "src/data/museum-expansion-statewide-wave6.ts",
+    "tyler-rose-museum",
+    "The outdoor garden is free"
+  ],
+  [
+    "src/data/museum-expansion-statewide-wave6.ts",
+    "wichita-falls-museum-of-art",
+    "Admission is free, with a voluntary $5 donation per person or family"
+  ],
+  [
+    "src/data/museum-expansion-statewide-wave6.ts",
+    "heritage-house-museum-orange",
+    "Tours are donation-supported Tuesday–Thursday 9 a"
+  ],
+  [
+    "src/data/museum-expansion-statewide-wave6.ts",
+    "sherman-museum",
+    "The museum opens Wednesday–Saturday 10 a"
+  ],
+  [
+    "src/data/museum-expansion-statewide-wave6.ts",
+    "beeville-art-museum",
+    "Admission is free"
+  ],
+  [
+    "src/data/museum-expansion-statewide-wave6.ts",
+    "frontier-times-museum-bandera",
+    "Regular hours are Monday–Saturday 10 a"
+  ]
+]) {
+ const row=read(path).split('slug: "'+slug+'"')[1]?.split('\n  {',1)[0]||"";
+ if(!row.includes(marker)||!row.includes("bodyReferences:")) failures.push("Current museum visitor evidence missing "+slug);
+}
+const edinburghDossier=src.split('  "museum-of-south-texas-history-edinburg": {')[1]?.split('\n  "',1)[0]||"";
+if(!edinburghDossier.includes("December 31, 2026 and January 1, 2027")||!edinburghDossier.includes("new-years-holiday-museum-closed")) failures.push("Current Edinburg dated closure evidence missing");
+// Wave 7 exact source visitor corrections; no indexing or photo-rights promotion.
+for (const [slug, marker] of [
+  [
+    "rockwall-county-historical-foundation-museum",
+    "Free admission"
+  ],
+  [
+    "ellen-noel-art-museum-odessa",
+    "Free admission"
+  ],
+  [
+    "midland-army-air-field-museum",
+    "The High Sky Wing's public visitor listing gives Saturdays 10 a"
+  ],
+  [
+    "fort-worth-aviation-museum",
+    "Regular hours: Wednesday–Friday 9 a"
+  ],
+  [
+    "texas-air-museum-stinson-field-san-antonio",
+    "Tuesday–Saturday 9 a"
+  ]
+]) {
+ const row=read("src/data/museum-expansion-statewide-wave7.ts").split('slug: "'+slug+'"')[1]?.split('\n  {',1)[0]||"";
+ if(!row.includes(marker)||!row.includes("bodyReferences:")) failures.push("Wave7 visitor evidence missing "+slug);
+}
 const museumAvailability = read("src/data/destination-availability.ts");
 const museumSeoRoute = read("src/routes/destination.$slug.tsx");
 const museumSitemapRoute = read("src/routes/sitemap-explore[.]xml.ts");

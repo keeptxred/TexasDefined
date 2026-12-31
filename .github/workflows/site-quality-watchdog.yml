@@ -155,3 +155,6 @@ jobs:
       - name: Audit Dallas Black History live pages and sitemap links
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         run: node scripts/ci/check-dallas-black-history-production.mjs
+      - name: Monthly 43 historic museum visitor source drift watch
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        run: node scripts/ci/watch-two-historic-museum-visitor-sources.mjs
