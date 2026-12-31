@@ -47,5 +47,13 @@ export const CAMPING_OPERATIONAL_ALERTS = [
     "notice": "TPWD lists separate Birch Creek, Nails Creek and Trailway wildlife-management hunt closures. Confirm the exact unit, dated window, Trailway exceptions and reopening with the official park before traveling.",
     "checkedAt": "2026-12-23",
     "status": "confirmed"
+  },
+  {
+    "destinationSlug": "martin-dies-jr-state-park",
+    "parkName": "Martin Dies, Jr. State Park",
+    "sourceUrl": "https://tpwd.texas.gov/state-parks/martin-dies-jr/alert",
+    "notice": "TPWD's December 10, 2026 advisory describes closures beyond the Gun Slough bridge on Hen House Ridge effective December 16, including camping loops 100 and 200. Check the current official advisory and confirm your booked campsite and fire restrictions before traveling; no reopening is assumed.",
+    "checkedAt": "2026-12-31",
+    "status": "confirmed"
   }
 ] as const;

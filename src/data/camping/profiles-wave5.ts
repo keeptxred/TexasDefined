@@ -1,7 +1,7 @@
 import type { CampingDiscoveryProfile } from "./discovery";
 import type { CampingProfile } from "./types";
 
-const VERIFIED_AT = "2026-09-02";
+const VERIFIED_AT = "2026-12-31";
 
 type CampgroundDiscoveryProfile = CampingDiscoveryProfile & { profileSlug: string };
 
@@ -25,12 +25,12 @@ export const CAMPING_PROFILES_WAVE5: CampingProfile[] = [
     campingNotes: [
       "GBRA lists 20 multi-use campsites with water and 20/30/50-amp electrical service plus 59 full-hookup campsites with water, sewer and 20/30/50-amp service.",
       "The park also lists a dump station, five camping cabins, primitive tent camping, restrooms with showers, swimming, fishing and a 1.5-mile hiking and nature trail.",
-      "Primitive camping is tent-only and GBRA states that generators are not allowed in that undeveloped camping area.",
+      "Primitive camping is tent-only and generators are prohibited there. Pets must be leashed or secured in the camping unit, but are not allowed at cabin sites. Ground fires are prohibited; confirm any additional current fire restrictions with the park.",
     ],
     searchTerms: ["Coleto Creek camping", "Coleto Creek RV camping", "GBRA camping", "Victoria Texas camping", "full hookup camping Victoria Texas", "Coleto Creek cabins"],
     generatorRules: "GBRA states that generator use is not allowed in the primitive tent-camping area.",
     verifiedAt: VERIFIED_AT,
-    sources: [{ label: "GBRA Coleto Creek Park", url: "https://www.gbra.org/recreation/coleto-creek-park/", fields: ["20 multi-use sites", "59 full-hookup sites", "20/30/50 amp", "water", "sewer", "dump station", "cabins", "primitive camping", "showers", "swimming", "fishing", "hiking", "generator rule"] }],
+    sources: [{ label: "GBRA Coleto Creek Park", url: "https://www.gbra.org/recreation/coleto-creek-park/", fields: ["20 multi-use sites", "59 full-hookup sites", "20/30/50 amp", "water", "sewer", "dump station", "cabins", "primitive camping", "showers", "swimming", "fishing", "hiking", "generator, pet and fire rules"] }],
   },
   {
     destinationSlug: "brackenridge-park-campground",
@@ -40,20 +40,20 @@ export const CAMPING_PROFILES_WAVE5: CampingProfile[] = [
     region: "gulf-coast",
     managingAgency: "Lavaca-Navidad River Authority",
     styles: ["tent", "rv", "cabin"],
-    amenities: ["electric-20", "electric-30", "electric-50", "water-hookup", "sewer-hookup", "full-hookup", "dump-station", "restrooms", "showers", "ada-site", "lake-access", "hiking"],
+    amenities: ["electric-20", "electric-30", "electric-50", "water-hookup", "sewer-hookup", "full-hookup", "dump-station", "restrooms", "showers", "lake-access", "hiking"],
     reservationPolicy: "LNRA's Brackenridge Recreation Complex offers online campsite reservations for Brackenridge Park. Cabins are reserved through the park office; campsite reservations are generally limited to 90 days in advance and 28 days per reservation.",
     reservationAuthority: "Lavaca-Navidad River Authority",
     reservationUrl: "https://www.brackenridgepark.com/p/accommodations/online-reservations/brackenridge",
     campingNotes: [
-      "Brackenridge Park lists 123 campsites, including full-hookup, partial-hookup and 16 pull-through sites; all campsites provide 20/30/50-amp electrical service.",
-      "Partial-hookup sites include water and electricity, while full-hookup and pull-through sites include water, sewer and electricity.",
-      "Four air-conditioned, handicap-accessible comfort stations provide restrooms and showers; the complex also lists five furnished cabins and hike-and-bike trails.",
+      "The campground booking information lists 123 campsites, while LNRA’s divisional overview lists 134; confirm availability with the park rather than treating either total as guaranteed. The booking information identifies 16 pull-through sites and 20/30/50-amp service.",
+      "Partial-hookup sites have water and electricity; full and pull-through sites also have sewer. Tents are prohibited in Brackenridge’s camping circles because of underground electrical lines. Select an eligible site before reserving.",
+      "Four air-conditioned accessible comfort stations provide restrooms and showers; this does not establish an accessible individual campsite. Five furnished cabins and hike-and-bike trails are listed. Cabin booking and monthly campsite stays require contacting the office.",
     ],
     searchTerms: ["Brackenridge Park camping", "Lake Texana camping", "Lake Texana RV camping", "LNRA camping", "Edna Texas campground", "Brackenridge cabins"],
     verifiedAt: VERIFIED_AT,
     sources: [
-      { label: "Brackenridge Recreation Complex campground information", url: "https://www.brackenridgepark.com/p/accommodations/camping-rates", fields: ["123 campsites", "full and partial hookup", "16 pull-through sites", "20/30/50 amp", "water", "sewer", "comfort stations", "showers", "dump stations"] },
-      { label: "LNRA recreation division", url: "https://www.lnra.org/divisions/", fields: ["LNRA ownership and operation", "Brackenridge Park", "Lake Texana setting", "cabins"] },
+      { label: "Brackenridge Recreation Complex campground information", url: "https://www.brackenridgepark.com/p/accommodations/camping-rates", fields: ["123 listed campsites versus 134 in authority overview", "tent restrictions", "full and partial hookup", "16 pull-through sites", "20/30/50 amp", "water", "sewer", "comfort stations", "showers", "dump stations"] },
+      { label: "LNRA recreation division", url: "https://www.lnra.org/divisions/", fields: ["LNRA ownership and operation", "134 listed campsites versus 123 in booking information", "Brackenridge Park", "Lake Texana setting", "cabins"] },
     ],
   },
   {
@@ -71,13 +71,16 @@ export const CAMPING_PROFILES_WAVE5: CampingProfile[] = [
     campingNotes: [
       "Texana Park lists 141 campsites with full-hookup and partial-hookup options; all campsites offer 20/30/50-amp electrical service.",
       "Partial-hookup sites include water and electricity, while full-hookup sites include water, sewer and electricity. Tent camping is allowed on eligible partial, full and pull-through sites.",
-      "Seven comfort stations serve the campground, including three climate-controlled facilities with showers. The park also lists three fishing piers, more than five miles of nature trails and two furnished cabins.",
+      "Seven comfort stations serve the campground, including three climate-controlled facilities with showers; the other four contain restrooms only. The complex lists three fishing piers, more than five miles of nature trails and two furnished cabins, booked through the park office.",
     ],
     searchTerms: ["Texana Park camping", "Lake Texana campground", "Lake Texana RV camping", "LNRA Texana Park", "Edna Texas RV camping", "Texana Park cabins"],
     verifiedAt: VERIFIED_AT,
     sources: [
       { label: "Brackenridge Recreation Complex campground information", url: "https://www.brackenridgepark.com/p/accommodations/camping-rates", fields: ["141 campsites", "full and partial hookup", "20/30/50 amp", "water", "sewer", "comfort stations", "showers", "dump station"] },
-      { label: "Texana Park online reservations", url: "https://www.brackenridgepark.com/p/accommodations/online-reservations/texana", fields: ["reservations", "141 campsites", "fishing piers", "trails"] },
+      { label: "Texana Park online reservations", url: "https://www.brackenridgepark.com/p/accommodations/online-reservations/texana", fields: ["reservations", "90-day advance limit", "28-day limit", "cabin contact"] },
+      { label: "LNRA recreation division", url: "https://www.lnra.org/divisions/", fields: ["141 campsites", "more than five miles of trails"] },
+      { label: "Brackenridge Recreation Complex accommodations", url: "https://www.brackenridgepark.com/p/accommodations", fields: ["two furnished Texana cabins"] },
+      { label: "Brackenridge Recreation Complex fishing piers", url: "https://www.brackenridgepark.com/p/things-to-do/lake-activities1", fields: ["three Texana fishing piers"] },
     ],
   },
   {
@@ -95,7 +98,7 @@ export const CAMPING_PROFILES_WAVE5: CampingProfile[] = [
     campingNotes: [
       "Lakeview offers 10 camping sites, each with a table, grill, tent pad and garbage can.",
       "Water is supplied from two centrally located hydrants and portable toilet facilities serve the area; these are not represented as individual campsite hookups.",
-      "The campground is a trailhead for the Trail Between the Lakes. The land is owned by the U.S. Forest Service's Sabine National Forest and operated by SRA-TX.",
+      "The campground is a Trail Between the Lakes trailhead on U.S. Forest Service land operated by SRA-TX. The operator closes the park and drains the water system after qualifying storm-related power loss until repairs allow reopening; confirm access and water before departure.",
     ],
     searchTerms: ["Lakeview Campground Toledo Bend", "Toledo Bend tent camping", "Sabine River Authority camping", "Sabine National Forest campground", "Trail Between the Lakes camping"],
     verifiedAt: VERIFIED_AT,

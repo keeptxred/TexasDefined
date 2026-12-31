@@ -2,11 +2,15 @@ name: Texas resident services official source review
 
 on:
   schedule:
+    # Keep the original weekly resident-service source cohort on Tuesday only.
     - cron: '37 13 * * 2'
+    # Existing job: bounded January launch verification days only; ordinary Tuesday source owner remains.
+    - cron: '37 13 1,2,3,8,9,10,11 1 *'
   workflow_dispatch:
   pull_request:
     paths:
       - 'scripts/data/authority/review-resident-service-sources*.mjs'
+      - 'scripts/data/authority/review-flyover-practical-sources*.mjs'
       - '.github/workflows/review-resident-service-sources.yml'
 
 permissions:
@@ -23,19 +27,20 @@ jobs:
     permissions:
       contents: read
       issues: write
+      actions: read
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --test scripts/data/authority/review-resident-service-sources.test.mjs
+      - run: node --test scripts/data/authority/review-resident-service-sources.test.mjs scripts/data/authority/review-flyover-practical-sources.test.mjs
       - name: Check official source markers and monthly editorial review due date
-        if: github.event_name != 'pull_request'
+        if: github.event_name != 'pull_request' && github.event.schedule != '37 13 1,2,3,8,9,10,11 1 *'
         id: sources
         continue-on-error: true
         run: node scripts/data/authority/review-resident-service-sources.mjs
       - name: Preserve source outcomes
-        if: github.event_name != 'pull_request' && always()
+        if: github.event_name != 'pull_request' && github.event.schedule != '37 13 1,2,3,8,9,10,11 1 *' && always()
         uses: actions/upload-artifact@v4
         with:
           name: resident-service-review
@@ -52,6 +57,64 @@ jobs:
           body="Review the scoped 10 resident-service routes and official source evidence. A missing phrase, transport error, or overdue review is not proof of changed rules; verify substantive requirements and forms before editing via a protected PR. Never auto-change public dates on successful HTTP responses. Run: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
           existing="$(gh issue list --state open --search "$title in:title" --json number --jq '.[0].number // empty')"
           if [[ -z "$existing" ]]; then gh issue create --title "$title" --body "$body"; else gh issue comment "$existing" --body "$body"; fi
+      - name: Retrieve last exact practical source artifact (no public fact changes)
+        if: github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/practical-prior"
+          prior="$(gh api --method GET "repos/$GITHUB_REPOSITORY/actions/artifacts" -f name=flyover-practical-source-review -F per_page=10 --jq '[.artifacts[] | select(.expired == false and .workflow_run.head_branch == "main")][0].workflow_run.id // empty')"
+          if [[ -n "$prior" ]]; then
+            gh run download "$prior" --name flyover-practical-source-review --dir "$RUNNER_TEMP/practical-prior"
+            test -s "$RUNNER_TEMP/practical-prior/flyover-practical-source-review.json"
+          fi
+      - name: Verify due practical official sources and record exact repair action
+        if: github.event_name != 'pull_request'
+        id: practical
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -euo pipefail
+          args=()
+          if [[ -s "$RUNNER_TEMP/practical-prior/flyover-practical-source-review.json" ]]; then args+=("--baseline=$RUNNER_TEMP/practical-prior/flyover-practical-source-review.json"); fi
+          node scripts/data/authority/review-flyover-practical-sources.mjs "${args[@]}"
+      - name: Preserve exact bounded practical source evidence
+        if: github.event_name != 'pull_request' && always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: flyover-practical-source-review
+          path: |
+            .artifacts/flyover-practical-source-review.json
+            .artifacts/flyover-practical-source-actions.md
+          if-no-files-found: error
+          retention-days: 30
+      - name: Open or reconcile no-paid practical source action queue
+        if: github.event_name != 'pull_request' && always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          title='Texas practical and deadline source refresh: no-paid editorial action queue'
+          existing="$(gh issue list --state open --search "$title in:title" --json number,title --jq '[.[] | select(.title == "Texas practical and deadline source refresh: no-paid editorial action queue")][0].number // empty')"
+          if [[ ! -s .artifacts/flyover-practical-source-review.json || ! -s .artifacts/flyover-practical-source-actions.md ]]; then
+            echo 'Practical source artifact missing; preserve any existing queue and fail closed.' >&2
+            exit 1
+          fi
+          if [[ "${{ steps.practical.outcome }}" == failure ]]; then
+            if [[ -z "$existing" ]]; then gh issue create --title "$title" --body-file .artifacts/flyover-practical-source-actions.md; else gh issue edit "$existing" --body-file .artifacts/flyover-practical-source-actions.md; fi
+          elif [[ "${{ steps.practical.outcome }}" == success && -n "$existing" ]]; then
+            # A lost artifact must not silently clear a prior unresolved issue.
+            if node -e "process.exit(require('./.artifacts/flyover-practical-source-review.json').previousLoaded ? 0 : 1)"; then
+              gh issue close "$existing" --comment 'All previously pending exact source and date-review actions resolved in protected source records; no public fact date was automatically changed.'
+            else
+              echo 'Prior evidence unavailable; preserve existing action queue.' >&2
+              exit 1
+            fi
+          fi
+      - name: Fail closed for unresolved practical source actions
+        if: github.event_name != 'pull_request' && steps.practical.outcome == 'failure'
+        run: exit 1
       - name: Flag unresolved source or review issue
         if: github.event_name != 'pull_request' && steps.sources.outcome == 'failure'
         run: exit 1

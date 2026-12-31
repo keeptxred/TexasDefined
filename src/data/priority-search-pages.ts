@@ -174,7 +174,7 @@ export const PRIORITY_SEARCH_PAGES: Record<string, PrioritySearchPageData> = {
     eyebrow: "Texas driving",
     title: "Texas Driver License: Renewals, Appointments, REAL ID and Address Changes",
     intro: "A practical Texas driver-license guide covering who runs the system, online services, office appointments, renewals, replacements, REAL ID and address changes.",
-    updated: "December 17, 2026",
+    updated: "December 31, 2026",
     quickAnswer: "Texas driver licenses are issued by the Texas Department of Public Safety, not TxDMV. DPS handles driver-license and ID services; TxDMV handles vehicle titles and registration.",
     sections: [
       {
@@ -327,12 +327,14 @@ export const PRIORITY_SEARCH_PAGES: Record<string, PrioritySearchPageData> = {
         ]
       },
       {
-        heading: "December 2026 update: TexasDLDirect is coming, not universally available",
+        heading: "TexasDLDirect: January 10, 2027 planned launch and eligibility",
         paragraphs: [
-          "DPS published an online application and virtual issuance FAQ on December 9, 2026 describing a forthcoming TexasDLDirect mobile service. DPS labels it coming soon; do not cancel an appointment or assume a first-time application, remote identity check or issuance is already available. Verify the official launch and your own eligibility directly with DPS.",
+          "On December 22, 2026, DPS announced that qualifying Texans are scheduled to gain a virtual renewal or replacement option on January 10, 2027. DPS also says license and ID applications will be paperless: complete the online form before arranging an office appointment. For an appointment already booked for January 10 or later, DPS advises completing the form beforehand. As of December 31 the launch is still prospective; keep your appointment until DPS confirms the correct path for your record.",
+          "The new service is separate from standard online renewal. It is intended for U.S. citizens age 18 or older with an existing REAL ID-compliant record and no additional documents required. The detailed DPS eligibility page specifies a Social Security number on file for renewals; the announcement uses broader wording, so let the online application determine your eligibility. DPS says people 79 and older must renew in person, first-time applicants need office/document review, and CDL virtual transactions are limited to eligible replacements, not renewals.",
+          "For eligible applicants, the official online form should direct you to TexasDLDirect on a mobile device or tablet; the app verifies identity, then connects you with a licensing specialist by video. A successful transaction yields a temporary credential, while the physical card is mailed. If verification fails, an office visit remains necessary. For virtual replacement of a lost card, the FAQ says the audit number is not required. Do not submit sensitive information to unofficial lookalike sites.",
           "For existing online renewal services, check the current credential for the audit number and prepare the requested identity verification details and payment method. If the audit number is unavailable or the verification cannot be completed, use the official DPS replacement or appointment instructions. A Texas residential address change generally must be made within 30 days; use the separate address-change service if renewal is not needed."
         ],
-        links: [{ label: "DPS: online application and virtual issuance FAQ", href: "https://www.dps.texas.gov/section/driver-license/faq/online-application-and-virtual-issuance-customer-faqs", external: true }, { label: "DPS: change information on your driver license or ID card", href: "https://www.dps.texas.gov/section/driver-license/how-change-information-your-driver-license-or-id-card", external: true }]
+        links: [{ label: "DPS December 22 launch announcement", href: "https://www.dps.texas.gov/news/dps-launches-virtual-driver-license-appointments", external: true }, { label: "DPS official virtual issuance eligibility and process", href: "https://www.dps.texas.gov/section/driver-license/oavi", external: true }, { label: "DPS: online application and virtual issuance FAQ", href: "https://www.dps.texas.gov/section/driver-license/faq/online-application-and-virtual-issuance-customer-faqs", external: true }, { label: "DPS: change information on your driver license or ID card", href: "https://www.dps.texas.gov/section/driver-license/how-change-information-your-driver-license-or-id-card", external: true }]
       },
     ],
     related: [{ label: "Texas DMV", href: "/texas-dmv" }, { label: "Texas vehicle registration", href: "/texas-vehicle-registration" }, { label: "Find my DMV", href: "/find-my-dmv" }, { label: "Moving to Texas", href: "/moving-to-texas" }],

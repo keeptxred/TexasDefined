@@ -4,7 +4,7 @@ import type { CampingProfile } from "./types";
 const NPS = "National Park Service";
 const USACE = "U.S. Army Corps of Engineers";
 const USFS = "U.S. Forest Service";
-const VERIFIED_AT = "2026-09-02";
+const VERIFIED_AT = "2026-12-31";
 
 type CampgroundDiscoveryProfile = CampingDiscoveryProfile & { profileSlug: string };
 
@@ -18,10 +18,10 @@ export const CAMPING_PROFILES_WAVE3: CampingProfile[] = [
     managingAgency: NPS,
     styles: ["tent", "rv", "group"],
     amenities: ["dump-station", "restrooms", "shade", "hiking"],
-    reservationPolicy: "Reservations are required. Big Bend currently releases most Chisos Basin sites up to 180 days ahead and the remainder up to 14 days ahead through Recreation.gov.",
+    reservationPolicy: "Reserve on Recreation.gov: some sites release six months ahead and others two weeks ahead. The April 2026 NPS update withdrew the originally planned May closure; check current access and reservation dates.",
     reservationAuthority: "Recreation.gov",
     reservationUrl: "https://www.recreation.gov/camping/campgrounds/234038",
-    siteLengthNote: "Trailers over 20 feet and RVs over 24 feet are not recommended because of the narrow Basin road and small, uneven campsites.",
+    siteLengthNote: "NPS and booking details differ on trailers: use 19 feet as the conservative planning limit and 24 feet for motorhomes, then confirm your vehicle and site. Steep hairpin bends and uneven sites make larger rigs unsuitable.",
     campingNotes: [
       "The campground sits at roughly 5,400 feet in the Chisos Mountains near major trailheads.",
       "No hookups are available. Big Bend identifies a dump station and water for Basin campground users.",
@@ -32,6 +32,8 @@ export const CAMPING_PROFILES_WAVE3: CampingProfile[] = [
     sources: [
       { label: "NPS Chisos Basin Campground", url: "https://www.nps.gov/bibe/planyourvisit/basin_campground.htm", fields: ["reservations", "RV guidance", "group camping", "fire rules", "location"] },
       { label: "NPS Big Bend camping FAQ", url: "https://www.nps.gov/bibe/planyourvisit/faqs.htm", fields: ["dump station", "water", "reservation requirement"] },
+      { label: "NPS Chisos construction update", url: "https://www.nps.gov/bibe/planyourvisit/construction-cancelled.htm", fields: ["withdrawn planned closure", "future work schedule uncertain"] },
+      { label: "Recreation.gov Chisos Basin", url: "https://www.recreation.gov/camping/campgrounds/234038", fields: ["site reservation windows", "vehicle limits", "site amenities"] },
     ],
   },
   {
@@ -43,12 +45,12 @@ export const CAMPING_PROFILES_WAVE3: CampingProfile[] = [
     managingAgency: NPS,
     styles: ["tent", "rv", "group"],
     amenities: ["dump-station", "restrooms", "shade", "river-access", "hiking"],
-    reservationPolicy: "Reservations are required. Big Bend currently releases most Rio Grande Village sites up to 180 days ahead and the remainder up to 14 days ahead through Recreation.gov.",
+    reservationPolicy: "Reservations are required. Recreation.gov releases some sites six months ahead and others two weeks ahead; availability varies by date and site.",
     reservationAuthority: "Recreation.gov",
     reservationUrl: "https://www.recreation.gov/camping/campgrounds/234035",
-    generatorRules: "Generators are prohibited in the separate group campground; check the individual-site rules for the main campground before arrival.",
+    generatorRules: "The separate group campground prohibits generators. Individual sites allowing generators list 8–11 a.m. and 5–8 p.m. November–April, and 8 a.m.–8 p.m. May–October; many individual sites prohibit them entirely. Verify the site rules.",
     campingNotes: [
-      "The NPS campground is set among cottonwoods and acacia near the Rio Grande and has running water and flush toilets.",
+      "The NPS campground is shaded by cottonwoods near the Rio Grande and has water spigots and flush toilets; some sites accept motorhomes up to 40 feet, but low branches and individual site limits matter.",
       "The campground has no individual-site hookups; the separately operated Rio Grande Village RV Park is the full-hookup option in Big Bend.",
       "Big Bend identifies a dump station and water for Rio Grande Village campground users.",
     ],
@@ -57,6 +59,7 @@ export const CAMPING_PROFILES_WAVE3: CampingProfile[] = [
     sources: [
       { label: "NPS Rio Grande Village Campground", url: "https://www.nps.gov/bibe/planyourvisit/rgv_campground.htm", fields: ["reservations", "restrooms", "water", "shade", "group generator rule"] },
       { label: "NPS Big Bend camping FAQ", url: "https://www.nps.gov/bibe/planyourvisit/faqs.htm", fields: ["dump station", "water", "hookup distinction"] },
+      { label: "Recreation.gov Rio Grande Village", url: "https://www.recreation.gov/camping/campgrounds/234035", fields: ["reservation windows", "generator hours", "vehicle fit"] },
     ],
   },
   {
@@ -71,7 +74,7 @@ export const CAMPING_PROFILES_WAVE3: CampingProfile[] = [
     reservationPolicy: "This concession-operated campground is the full-hookup RV option inside Big Bend National Park. Use the current NPS campground page for operating and reservation instructions before booking.",
     reservationAuthority: "Aramark / National Park Service",
     reservationUrl: "https://www.nps.gov/bibe/planyourvisit/rgv_hookups.htm",
-    siteLengthNote: "The current curated Big Bend RV record identifies back-in sites and a 38-foot maximum RV length; verify the current limit before booking.",
+    siteLengthNote: "NPS lists a 38-foot maximum RV length; exact site availability for a rig near that length depends on the parking layout. Confirm by phone at 855-765-1324 before booking.",
     campingNotes: [
       "NPS identifies Rio Grande Village RV Campground as the only full-hookup campground inside Big Bend National Park.",
       "The campground is operated separately from the NPS Rio Grande Village Campground, so hookup availability should not be generalized to the neighboring NPS campground.",
@@ -93,18 +96,21 @@ export const CAMPING_PROFILES_WAVE3: CampingProfile[] = [
     managingAgency: NPS,
     styles: ["tent", "rv", "group"],
     amenities: ["restrooms", "ada-site", "shade"],
-    reservationPolicy: "Reservations are required and are released up to 14 days ahead. Cottonwood is seasonally open from November 1 through April 30 under current NPS operating rules.",
+    reservationPolicy: "Individual-site reservations release up to 14 days ahead. The superintendent’s published rules specify November 1–April 30; check actual availability and seasonal status before travel.",
     reservationAuthority: "Recreation.gov",
     reservationUrl: "https://www.recreation.gov/camping/campgrounds/234078",
     generatorRules: "Generators are not allowed at Cottonwood Campground.",
     campingNotes: [
       "Cottonwood is a small, shady west-side Big Bend campground between the Castolon area and Santa Elena Canyon.",
       "Two campsites have fully accessible paved surfaces and a paved route to the accessible vault toilet.",
-      "The campground is closed during the extreme summer heat under the current seasonal schedule; verify status before travel.",
+      "Plan for the published May–October seasonal closure. No hookups, fill station or dump station are provided, so prepare your RV before arrival.",
     ],
     searchTerms: ["Cottonwood Campground Big Bend", "Big Bend camping Santa Elena Canyon", "quiet Big Bend campground"],
     verifiedAt: VERIFIED_AT,
-    sources: [{ label: "NPS Cottonwood Campground", url: "https://www.nps.gov/bibe/planyourvisit/cottonwood_campground.htm", fields: ["season", "reservations", "generator ban", "ADA sites", "shade", "RV allowance"] }],
+    sources: [{ label: "NPS Cottonwood Campground", url: "https://www.nps.gov/bibe/planyourvisit/cottonwood_campground.htm", fields: ["season", "reservations", "generator ban", "ADA sites", "shade", "RV allowance"] },
+      { label: "NPS 2026 Superintendent’s Compendium", url: "https://www.nps.gov/bibe/learn/management/upload/BIBE-Superintendents-Compendium-2026-1-9-26.pdf", fields: ["published campsite season"] },
+      { label: "Recreation.gov Cottonwood", url: "https://www.recreation.gov/camping/campgrounds/234078", fields: ["individual booking window", "no hookups or dump station"] },
+    ],
   },
   {
     destinationSlug: "guadalupe-mountains-national-park",
@@ -121,7 +127,7 @@ export const CAMPING_PROFILES_WAVE3: CampingProfile[] = [
     siteLengthNote: "The campground has 13 RV sites; RVs and trailers 55 feet or longer are prohibited on the Pine Springs campground road.",
     campingNotes: [
       "Pine Springs has 20 walk-in tent sites and 13 paved RV sites near the visitor center and Guadalupe Peak trail system.",
-      "Potable water and flush toilets are available, but there are no hookups, dump station or showers.",
+      "Drinking water is available for bottles and hydration packs, not RV tank filling; flush toilets are available, but there are no hookups, dump station or showers.",
       "Wood, charcoal and propane firepits are prohibited; cooking is limited to contained fuel stoves under current campground rules.",
     ],
     searchTerms: ["Pine Springs Campground", "Guadalupe Mountains camping", "Guadalupe Peak campground", "West Texas RV camping"],
@@ -129,6 +135,7 @@ export const CAMPING_PROFILES_WAVE3: CampingProfile[] = [
     sources: [
       { label: "NPS Pine Springs Campground", url: "https://www.nps.gov/gumo/planyourvisit/pine_springs_campground.htm", fields: ["site counts", "reservations", "water", "toilets", "no hookups", "no dump station", "fire rules"] },
       { label: "NPS Guadalupe Mountains camping", url: "https://www.nps.gov/gumo/planyourvisit/camping.htm", fields: ["RV length restriction", "ADA RV site", "shade"] },
+      { label: "Recreation.gov Pine Springs", url: "https://www.recreation.gov/camping/campgrounds/258851", fields: ["site counts", "fuel stove restrictions"] },
     ],
   },
   {
@@ -146,12 +153,15 @@ export const CAMPING_PROFILES_WAVE3: CampingProfile[] = [
     siteLengthNote: "Dog Canyon has four RV sites and a 23-foot maximum RV length; there are no hookups or dump station.",
     campingNotes: [
       "Dog Canyon sits at about 6,300 feet on the remote north side of Guadalupe Mountains National Park, roughly a two-hour drive from Pine Springs.",
-      "The campground has nine tent sites, four RV sites and one group site, with drinking water and flush toilets but no showers.",
+      "The campground has nine tent sites, four RV sites and one group site. Drinking water and flush toilets are available, but no showers; sleeping in a vehicle requires an RV site.",
       "Only contained fuel cooking stoves are permitted; wood, charcoal and propane firepits are prohibited.",
     ],
     searchTerms: ["Dog Canyon Campground", "Guadalupe Mountains camping", "remote Texas camping", "cool summer camping Texas"],
     verifiedAt: VERIFIED_AT,
-    sources: [{ label: "NPS Dog Canyon Campground", url: "https://www.nps.gov/gumo/planyourvisit/dog_canyon_campground.htm", fields: ["site counts", "RV maximum", "water", "toilets", "no hookups", "no dump station", "no showers", "fire rules"] }],
+    sources: [{ label: "NPS Dog Canyon Campground", url: "https://www.nps.gov/gumo/planyourvisit/dog_canyon_campground.htm", fields: ["site counts", "RV maximum", "water", "toilets", "no hookups", "no dump station", "no showers", "fire rules"] },
+      { label: "NPS Guadalupe Mountains camping", url: "https://www.nps.gov/gumo/planyourvisit/camping.htm", fields: ["reservation window", "vehicle limit"] },
+      { label: "Recreation.gov Dog Canyon", url: "https://www.recreation.gov/camping/campgrounds/258852", fields: ["group site", "vehicle sleeping rule", "fire rules"] },
+    ],
   },
   {
     destinationSlug: "cedar-breaks-park-lake-georgetown",
@@ -162,17 +172,19 @@ export const CAMPING_PROFILES_WAVE3: CampingProfile[] = [
     managingAgency: USACE,
     styles: ["tent", "rv"],
     amenities: ["electric-hookup", "restrooms", "lake-access", "fishing", "hiking"],
-    reservationPolicy: "Cedar Breaks has 59 reservable campsites through Recreation.gov. Verify the selected site's exact electrical service and equipment limits before booking.",
+    reservationPolicy: "The reservation page lists 59 reservable sites; the Corps describes 64 total sites. Book via Recreation.gov and confirm individual hookup service and equipment limits rather than assuming all physical sites are bookable.",
     reservationAuthority: "Recreation.gov / U.S. Army Corps of Engineers",
     reservationUrl: "https://www.recreation.gov/camping/campgrounds/232544",
     campingNotes: [
       "Cedar Breaks sits on the south side of Georgetown Lake about 25 miles north of Austin.",
-      "Recreation.gov verifies flush toilets and electric hookups at the campground; individual site details should be used for exact amperage and rig fit.",
+      "The Corps describes water and electric hookups, hot showers, flush toilets and a dump station. Its roughly 55-foot back-in pads are not a universal maximum; verify your selected site's actual rig fit and amperage.",
       "The campground connects directly to Georgetown Lake boating and fishing and the lake's broader San Gabriel River trail system.",
     ],
     searchTerms: ["Cedar Breaks Park camping", "Lake Georgetown camping", "USACE camping near Austin", "RV camping near Georgetown Texas"],
     verifiedAt: VERIFIED_AT,
-    sources: [{ label: "Recreation.gov Cedar Breaks Park", url: "https://www.recreation.gov/camping/campgrounds/232544", fields: ["59 reservable sites", "electric hookups", "flush toilets", "lake access", "fishing", "location"] }],
+    sources: [{ label: "Recreation.gov Cedar Breaks Park", url: "https://www.recreation.gov/camping/campgrounds/232544", fields: ["59 reservable sites", "electric hookups", "flush toilets", "lake access", "fishing", "location"] },
+      { label: "Corps of Engineers developed camping", url: "https://www.swf-wc.usace.army.mil/georgetown/Recreation/Camping/Devareas.shtml", fields: ["64 total sites", "water and electric", "showers", "dump station", "approximate pad size"] },
+    ],
   },
   {
     destinationSlug: "russell-park-lake-georgetown",
@@ -188,12 +200,14 @@ export const CAMPING_PROFILES_WAVE3: CampingProfile[] = [
     reservationUrl: "https://www.recreation.gov/camping/campgrounds/234665",
     campingNotes: [
       "Russell Park has 27 primitive campsites with drinking water and flush toilets nearby, including ten screened-shelter sites.",
-      "A swim beach operates seasonally, and the campground provides direct access to Georgetown Lake fishing and the San Gabriel River Trail.",
-      "Recreation.gov verifies shade on individual tent and shelter sites; confirm exact site characteristics before booking.",
+      "The swim beach and day-use area close seasonally November–March. The Corps describes year-round camping, but the booking listing also reports winter campground closure; confirm winter dates with the lake office at 512-930-5253.",
+      "The campground provides access to lake fishing and the San Gabriel River Trail. Some shelters have bunks without bedding; check site shade and group-shelter overnight eligibility, because GS4 and GS5 are day-use only.",
     ],
     searchTerms: ["Russell Park camping", "Lake Georgetown tent camping", "primitive camping near Austin", "USACE camping Georgetown Texas"],
     verifiedAt: VERIFIED_AT,
-    sources: [{ label: "Recreation.gov Russell Park", url: "https://www.recreation.gov/camping/campgrounds/234665", fields: ["primitive sites", "screened shelters", "reservation-only", "tent-only restriction", "flush toilets", "swimming", "fishing", "hiking"] }],
+    sources: [{ label: "Recreation.gov Russell Park", url: "https://www.recreation.gov/camping/campgrounds/234665", fields: ["primitive sites", "screened shelters", "reservation-only", "tent-only restriction", "flush toilets", "swimming", "fishing", "hiking"] },
+      { label: "Corps of Engineers developed camping", url: "https://www.swf-wc.usace.army.mil/georgetown/Recreation/Camping/Devareas.shtml", fields: ["year-round camping statement", "seasonal swim and day-use closure", "lake office"] },
+    ],
   },
   {
     destinationSlug: "ratcliff-lake-recreation-area",
@@ -203,18 +217,18 @@ export const CAMPING_PROFILES_WAVE3: CampingProfile[] = [
     region: "piney-woods",
     managingAgency: USFS,
     styles: ["tent", "rv", "group"],
-    amenities: ["electric-30", "showers", "lake-access", "swimming", "fishing", "hiking"],
-    reservationPolicy: "Some Ratcliff Lake sites are reservable through Recreation.gov; other availability may be handled under current Forest Service operating procedures.",
+    amenities: ["electric-hookup", "showers", "lake-access", "swimming", "fishing", "hiking"],
+    reservationPolicy: "Recreation.gov lists both reservable and first-come sites; confirm your chosen site rather than assuming a walk-up opening.",
     reservationAuthority: "U.S. Forest Service / Recreation.gov",
     reservationUrl: "https://www.recreation.gov/camping/campgrounds/234362",
     campingNotes: [
       "Ratcliff Lake surrounds a 45-acre lake in Davy Crockett National Forest and supports camping, swimming, fishing and hiking.",
-      "The Forest Service lists both non-electric sites and 30-amp electric sites, plus group camping.",
-      "Potable water is available from centrally located campground faucets. Recreation.gov documents flush toilets and hot and cold showers. Accessibility can vary by campsite and facility; confirm specific bathroom accessibility directly with the operator before reserving.",
+      "The reservation system lists non-electric and electric campsites, plus group tent sites. Dogwood Loop has electric sites; check the individual listing for amperage and rig fit.",
+      "Recreation.gov documents flush toilets and hot and cold showers. Confirm drinking-water access, exact hookup service and accessible bathroom details with the operator before reserving. The lake permits only electric boat motors, and the swim area has no lifeguard.",
     ],
     searchTerms: ["Ratcliff Lake camping", "Davy Crockett National Forest camping", "East Texas forest camping", "30 amp camping East Texas"],
     verifiedAt: VERIFIED_AT,
-    sources: [{ label: "U.S. Forest Service Ratcliff Lake", url: "https://www.recreation.gov/camping/campgrounds/234362", fields: ["30-amp sites", "group camping", "reservations", "potable water", "accessible showers", "swimming", "fishing", "hiking"] }],
+    sources: [{ label: "U.S. Forest Service Ratcliff Lake", url: "https://www.recreation.gov/camping/campgrounds/234362", fields: ["electric sites", "group camping", "reservations and walk-up", "showers and toilets", "swimming", "fishing", "hiking", "electric boat motors"] }],
   },
 ];
 

@@ -481,7 +481,7 @@ for(const [slug,clues] of [
  ["lake-casa-blanca-international-state-park",["courtesy dock","concrete boat ramps","shoreline"]],
  ["lake-colorado-city-state-park",["Tuesday","Wednesday","self-pay"]],
  ["purtis-creek-state-park",["Beaver Slide Trail","October 23","primitive"]],
- ["martin-dies-jr-state-park",["Hen House","February 2027","wood and charcoal"]],
+ ["martin-dies-jr-state-park",["Gun Slough bridge","December 16","Slough Trailhead parking","300 and 400 camping loops","Forest Trail","wood and charcoal"]],
 ]){
  const begin=authority.indexOf(`  "${slug}": {`);
  const end=authority.indexOf('\n  "',begin+8);
@@ -491,6 +491,20 @@ for(const [slug,clues] of [
  if(!sixLater.includes(`"${slug}"`)) failures.push(`Park-specific narrative not registered: ${slug}`);
  for(const clue of clues) if(!(unit+" "+sixLater).toLowerCase().includes(clue.toLowerCase())) failures.push(`Lost verified park-specific restriction ${slug}: ${clue}`);
 }
+
+const martinStart = sixLater.indexOf('  "martin-dies-jr-state-park": {');
+const martinEnd = sixLater.indexOf("\n},\n};",martinStart);
+const martin = sixLater.slice(martinStart,martinEnd);
+const martinAuthorityStart = authority.indexOf('  "martin-dies-jr-state-park": {');
+const martinAuthorityEnd = authority.indexOf('\n  "',martinAuthorityStart+8);
+const martinAuthority = authority.slice(martinAuthorityStart,martinAuthorityEnd);
+for (const clue of ["Gun Slough bridge","December 16","swim zone","Slough Trailhead parking","300 and 400 camping loops","Forest Trail"]) {
+ if (!martin.includes(clue) || !martinAuthority.includes(clue)) failures.push("Missing exact Martin Dies closure in both overlays: "+clue);
+}
+for (const clue of ["Hen House day-use remains open","The Hen House DAY-USE area remains open","adjacent Hen House day-use area remains open","anticipated spring 2027 reopening"]) {
+ if (martin.toLowerCase().includes(clue.toLowerCase()) || martinAuthority.toLowerCase().includes(clue.toLowerCase())) failures.push("Superseded Martin Dies opening claim: "+clue);
+}
+if (!martin.includes("float plan") || !martin.includes("20260319b")) failures.push("Current Martin Dies cold-water planning source or action missing");
 
 if (failures.length) {
   for (const problem of failures) process.stderr.write(`FAIL ${problem}\n`);
