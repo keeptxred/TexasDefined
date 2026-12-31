@@ -41,6 +41,26 @@ const primarySource = (html) => {
   try { const url = new URL(decodeHtml(raw), ORIGIN); return url.protocol === "https:" && url.origin !== ORIGIN ? url.href : null; } catch { return null; }
 };
 
+function verifyPrimarySitemap(response, xml, expectedUrl, receipt, cohort, holds) {
+  if (response.status !== 200 || response.redirected || response.url !== expectedUrl)
+    throw Error("Primary sitemap unavailable at exact origin: " + expectedUrl);
+  if (receipt && response.headers.get("x-texasdefined-worker-version") !== receipt.workerVersion)
+    throw new SignedReaderWorkerMismatch("Primary sitemap did not have exact signed Worker identity: " + expectedUrl);
+  if (!/application\/xml|text\/xml/i.test(response.headers.get("content-type") ?? "") || !/<urlset\b/.test(xml))
+    throw Error("Primary sitemap XML witness missing: " + expectedUrl);
+  const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
+  for (const slug of cohort) {
+    const canonical = ORIGIN + "/article/" + slug;
+    const path = "/article/" + slug;
+    const matching = locs.filter(loc => {
+      try { return new URL(loc).pathname === path; } catch { return false; }
+    });
+    if (holds.has(slug) ? matching.length !== 0 : matching.length !== 1 || matching[0] !== canonical)
+      throw Error("Unexpected original-value cohort primary sitemap membership: " + expectedUrl + " " + slug);
+  }
+  return {origin: new URL(expectedUrl).origin, locCount: locs.length};
+}
+
 async function verifyPage(slug) {
   const url = `${ORIGIN}/article/${slug}`;
   try {
@@ -97,13 +117,13 @@ for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt += 1) {
     if (!(await verifyPage(slug))) failures += 1;
   }
   if (!failures) {
-    // One bounded ordinary primary-sitemap read after cohort checks, not a second crawl.
-    const primary=await fetchWithTimeout(ORIGIN+"/sitemap.xml");
-    requireReaderWorker(signedReaderReceipt,primary.headers,primary.url);
-    if(primary.status!==200) throw Error("Primary sitemap unavailable for exact original-value hold proof");
-    const primaryXml=await primary.text();
-    if(!/<(?:urlset|sitemapindex)\b/.test(primaryXml)) throw Error("Primary sitemap XML witness missing");
-    for(const slug of heldOriginalValueSlugs) if(primaryXml.includes("<loc>"+ORIGIN+"/article/"+slug+"</loc>")) throw Error("Original-value held canonical leaked into primary sitemap: "+slug);
+    // One bounded read per origin after cohort checks, not a second crawl.
+    for (const sitemapOrigin of [ORIGIN, "https://texasdefined-site.freddy-coppola.workers.dev"]) {
+      const expectedUrl = sitemapOrigin + "/sitemap.xml";
+      const primary = await fetchWithTimeout(expectedUrl);
+      const proof = verifyPrimarySitemap(primary, await primary.text(), expectedUrl, signedReaderReceipt, slugs, heldOriginalValueSlugs);
+      console.log("Exact original-value primary sitemap evidence " + JSON.stringify(proof));
+    }
     if(signedReaderReceipt) console.log("Exact remote evergreen document evidence "+JSON.stringify(signedReaderReceipt));
     console.log("All 19 remote evergreen articles are live, canonical, sourced, image-backed and structured; 17 indexable in evergreen sitemap, two exact noindex/follow holds excluded.");
     process.exit(0);
