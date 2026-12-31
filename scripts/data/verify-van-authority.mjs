@@ -9,6 +9,39 @@ const slug = 'van-area-oil-and-historical-museum';
 const plain = html=>html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi,' ').replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi,' ').replace(/<[^>]*>/g,' ').replace(/&amp;/g,'&').replace(/&nbsp;|&#160;|&#x0*a0;/gi,' ').replace(/\s+/g,' ');
 assert.match(plain('26 &nbsp;miles northwest of Tyler'), /26\s+miles/i);
 assert.match(plain('Monday&#160;&amp;&#xA0;Wednesday'), /Monday\s*&\s*Wednesday/i);
+
+const decodeContact = value=>value.replace(/&#(x[0-9a-f]+|\d+);/gi,(_,n)=>{const cp=n[0].toLowerCase()==='x'?parseInt(n.slice(1),16):Number(n);return cp>=0&&cp<=0x10ffff?String.fromCodePoint(cp):'';}).replace(/&commat;/gi,'@').replace(/&amp;/gi,'&');
+const validateSecretaryContact = html=>{
+  const safe=html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi,' ').replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi,' ').replace(/<!--[\s\S]*?-->/g,' ');
+  const t=decodeContact(plain(safe));
+  assert.match(t,/Sereca Huff-Huggins\s+City Secretary\s+Email Sereca Huff-Huggins(?:\s*\(\s*shuggins@vantx\.gov\s*\))?\s+Phone:\s*903-963-7216\b/i,'Missing exact named City Secretary, role, contact label or office phone');
+  const addressVisible=/Email Sereca Huff-Huggins\s*\(\s*shuggins@vantx\.gov\s*\)/i.test(t);
+  const exactLink=[...safe.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/gi)].some(([,attrs,label])=>{
+    if(!/^Email Sereca Huff-Huggins$/i.test(decodeContact(plain(label)).trim()))return false;
+    const href=attrs.match(/(?:^|\s)href\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'<>]+))/i);
+    if(!href)return false;
+    let value=decodeContact(href[1]??href[2]??href[3]);
+    try{value=decodeURIComponent(value);}catch{return false;}
+    return /^mailto:shuggins@vantx\.gov(?:\?[^#]*)?$/i.test(value);
+  });
+  assert.ok(addressVisible||exactLink,'Exact City Secretary email not visible or available through the named public mailto link');
+};
+const contactFixture = '<h3>Sereca Huff-Huggins</h3><p>City Secretary</p><a href="mailto:shuggins@vantx.gov">Email Sereca Huff-Huggins</a><p>Phone: 903-963-7216</p>';
+validateSecretaryContact(contactFixture);
+validateSecretaryContact(contactFixture.replace('shuggins@vantx.gov','shuggins&#64;vantx.gov'));
+validateSecretaryContact(contactFixture.replace('shuggins@vantx.gov','shuggins%40vantx.gov'));
+validateSecretaryContact(contactFixture.replace(/<a.*?>(.*?)<\/a>/,'$1 (shuggins@vantx.gov)'));
+for(const bad of [
+ contactFixture.replace('shuggins@vantx.gov','other@vantx.gov'),
+ contactFixture.replace('shuggins@vantx.gov','shuggins@vantx.gov.evil.test'),
+ contactFixture.replace('903-963-7216','903-963-7215'),
+ contactFixture.replace('City Secretary','City Manager'),
+ contactFixture.replace('Sereca Huff-Huggins','Different Person'),
+ contactFixture.replace('mailto:shuggins@vantx.gov','https://example.test/shuggins@vantx.gov'),
+ contactFixture.replace('mailto:shuggins@vantx.gov','mailto:other@vantx.gov')+'<script>shuggins@vantx.gov</script>',
+ contactFixture.replace('mailto:shuggins@vantx.gov','mailto:other@vantx.gov')+'<a href="mailto:shuggins@vantx.gov">Unrelated person</a>'
+]) assert.throws(()=>validateSecretaryContact(bad));
+
 const paths = ['/city/van','/destination/van-area-oil-and-historical-museum','/county/van-zandt'];
 const includes = (path, value) => assert.ok(read(path).includes(value), path + ' missing ' + value);
 assert.equal(city.population2020, 2664);
@@ -88,9 +121,9 @@ await Promise.all([
   verify('Railway marker source',async()=>{const t=plain(await fetchText('https://www.vantx.gov/m/newsflash/home/detail/88')); assert.match(t,/July 1930/i); assert.match(t,/200 VZCR 1501/i);}),
   verify('Van field research (TSHA historical attribution)',async()=>{const url='https://www.tshaonline.org/handbook/entries/van-field';let t;try{t=plain(await fetchText(url));report.sourceAccess.push({url,status:'reachable'});}catch(error){report.sourceAccess.push({url,status:'unavailable',detail:error.message});throw error;}assert.match(t,/first completely unitized field/i);}),
   verify('Van field independent state archive corroboration',async()=>{const t=plain(await fetchText('https://www.tsl.texas.gov/exhibits/railroad/oil/page4.html'));assert.match(t,/voluntary unitization plan at Van Field/i);assert.match(t,/share expenses and profits in proportion/i);assert.match(t,/pressure in the underground reservoir of oil was preserved/i);}),
-  verify('Van field contemporary newspaper historical corroboration',async()=>{const t=plain(await fetchText('https://texashistory.unt.edu/ark:/67531/metapth1585578/m1/1/'));assert.match(t,/first[\s,]{1,12}unitized major oil field/i);assert.match(t,/two decades of orderly development/i);assert.match(t,/Jarman No\. 1/i);}),
+  verify('Van field contemporary newspaper historical corroboration',async()=>{const url='https://texashistory.unt.edu/ark:/67531/metapth1585578/m1/1/';let t;try{t=plain(await fetchText(url));if(/Validating your request|Please do not refresh this page/i.test(t))throw new Error('UNT access challenge returned instead of historical newspaper content; no retry or bypass');report.sourceAccess.push({url,status:'reachable'});}catch(error){report.sourceAccess.push({url,status:'unavailable',detail:error.message});throw error;}assert.match(t,/first[\s,]{1,12}unitized major oil field/i);assert.match(t,/two decades of orderly development/i);assert.match(t,/Jarman No\. 1/i);}),
   verify('Van parks current visitor rules',async()=>{const t=plain(await fetchText('https://vantexas.org/m/faq?cat=67'));assert.match(t,/parks are open dawn to dusk/i);assert.match(t,/No swimming allowed in the lake\. You are allowed to kayak/i);assert.match(t,/Memorial Day Weekend.*last weekend in September/i);assert.match(t,/CLOSED on Mondays for maintenance/i);}),
-  verify('Van City Secretary public contact',async()=>{const t=plain(await fetchText('https://vantexas.org/2251/City-Secretarys-Office'));assert.match(t,/shuggins@vantx\.gov/i);assert.match(t,/903-963-7216/);}),
+  verify('Van City Secretary public contact',async()=>{validateSecretaryContact(await fetchText('https://vantexas.org/2251/City-Secretarys-Office'));}),
   verify('Van Zandt County latest posted burn order and restoration notice',async()=>{const t=plain(await fetchText('https://www.vanzandtcounty.org/'));assert.match(t,/Burn Ban\s*[-–]\s*12\/30\/2026/i,'Current county source changed: independently verify new or removed order, not automatic rescission');assert.match(t,/Courthouse Restoration and Courthouse Annex/i);assert.ok(Date.now()<Date.parse('2027-03-30T05:00:00Z'),'90-day order review due: verify current county order; do not infer expiration or extension');}),
   ...paths.map((path,i)=>verify(path+' canonical, indexability and editorial links',async()=>{
     const html=await fetchText(origin+path);

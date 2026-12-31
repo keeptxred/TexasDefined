@@ -9,6 +9,30 @@ const routes = ['/city/van','/destination/van-area-oil-and-historical-museum','/
 const expected = ['Van, Texas','Van Area Oil and Historical Museum','Van Zandt County'];
 const required = ['Van, Texas: common visitor questions','warehouse','Van Zandt County at a glance'];
 const output = '.artifacts/van-browser';
+
+const summarizeNavigation = nav => {
+  if (!nav) return null;
+  const duration = (start,end)=>Number.isFinite(start)&&Number.isFinite(end)&&end>=start ? Math.round((end-start)*10)/10 : null;
+  return {
+    navigationToFirstByteMs:duration(nav.startTime,nav.responseStart),
+    dnsMs:duration(nav.domainLookupStart,nav.domainLookupEnd),
+    connectMs:duration(nav.connectStart,nav.connectEnd),
+    tlsMs:nav.secureConnectionStart>0?duration(nav.secureConnectionStart,nav.connectEnd):null,
+    requestToFirstByteMs:nav.requestStart>0?duration(nav.requestStart,nav.responseStart):null,
+    responseTransferMs:duration(nav.responseStart,nav.responseEnd),
+    domContentLoadedMs:duration(nav.startTime,nav.domContentLoadedEventEnd),
+    transferSize:Number.isFinite(nav.transferSize)&&nav.transferSize>=0?nav.transferSize:null,
+    encodedBodySize:Number.isFinite(nav.encodedBodySize)&&nav.encodedBodySize>=0?nav.encodedBodySize:null,
+    nextHopProtocol:typeof nav.nextHopProtocol==='string'?nav.nextHopProtocol:null,
+    serverTiming:Array.from(nav.serverTiming??[]).map(({name,duration})=>({name,duration:Number.isFinite(duration)?duration:null})),
+  };
+};
+assert.deepEqual(summarizeNavigation(null),null);
+assert.equal(summarizeNavigation({startTime:0,requestStart:120,responseStart:950}).requestToFirstByteMs,830);
+assert.equal(summarizeNavigation({startTime:0,requestStart:0,responseStart:950}).requestToFirstByteMs,null);
+assert.equal(summarizeNavigation({domainLookupStart:90,domainLookupEnd:20}).dnsMs,null);
+assert.deepEqual(summarizeNavigation({serverTiming:[{name:'cf',duration:8,description:'excluded'}]}).serverTiming,[{name:'cf',duration:8}]);
+
 await mkdir(output,{recursive:true});
 const report = [];
 const browser = await chromium.launch({executablePath:process.env.CHROME_BIN,headless:true,args:['--no-sandbox']});
@@ -28,6 +52,11 @@ try {
       const rendered=await page.evaluate(()=>({width:document.documentElement.clientWidth,scrollWidth:document.documentElement.scrollWidth,robots:document.querySelector('meta[name="robots"]')?.content||'',disclosed:!!document.querySelector('a[rel*="sponsored"]'),links:[...document.querySelectorAll('main a[href]')].map(x=>x.getAttribute('href')),stay:[...document.querySelectorAll('[data-stay-nearby-slot]')].length,sections:[...document.querySelectorAll('.td-stay-nearby')].length}));
       record.rendered=rendered;
       record.seo=await page.evaluate(()=>({title:document.title,description:document.querySelector('meta[name="description"]')?.content||'',canonical:document.querySelector('link[rel="canonical"]')?.href||'',robots:document.querySelector('meta[name="robots"]')?.content||'',ogTitle:document.querySelector('meta[property="og:title"]')?.content||'',ogDescription:document.querySelector('meta[property="og:description"]')?.content||'',jsonLd:[...document.querySelectorAll('script[type="application/ld+json"]')].map(n=>JSON.parse(n.textContent)),navigationTTFB:performance.getEntriesByType('navigation')[0]?.responseStart??null}));
+      const nav=await page.evaluate(()=>{const n=performance.getEntriesByType('navigation')[0];if(!n)return null;return {...n.toJSON(),serverTiming:Array.from(n.serverTiming??[]).map(({name,duration})=>({name,duration}))};});
+      record.navigation=summarizeNavigation(nav);
+      const headerNames=['cf-cache-status','age','content-length','content-encoding'];
+      record.responseHeaders=Object.fromEntries(await Promise.all(headerNames.map(async name=>[name,await response.headerValue(name)])));
+      // One existing navigation only. Browser timings cannot isolate Worker, upstream or origin latency without matching Server-Timing evidence.
       assert.ok(record.seo.title.trim()&&record.seo.description.trim(),'missing title/description');
       assert.equal(record.seo.canonical,origin+path);
       assert.ok(record.seo.jsonLd.length>0,'no structured data');
