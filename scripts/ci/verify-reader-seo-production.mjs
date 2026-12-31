@@ -24,7 +24,8 @@ const report={sha,expectedWorker,planPaths:paths,cases:[],failures:[],note:'Dall
 const browser=await chromium.launch({executablePath:process.env.CHROME_BIN,headless:true,args:['--no-sandbox','--disable-dev-shm-usage']});
 try {
   for(const spec of specs){
-    const article=isArticleProof(spec.path), driver=spec.path===DRIVER_READER_PATH, held=isHeldReaderProof(spec.path), safeRead=article||driver||held;
+    const held=isHeldReaderProof(spec.path);
+    const article=isArticleProof(spec.path), driver=spec.path===DRIVER_READER_PATH, safeRead=article||driver||held;
     const context=await browser.newContext({viewport:{width:spec.width,height:900},serviceWorkers:'block',...(safeRead?{extraHTTPHeaders:{'Cache-Control':'no-cache'}}:{})});
     const rec={...spec,checks:[],...(safeRead?{documentAttempts:0,documents:[],pageErrors:[]}: {}),...(driver?{delayedModuleAssets:0}: {})};
     await context.route('**/*',async route=>{const req=route.request(),u=new URL(req.url());if(safeRead){const kind=req.resourceType();if(kind==='document')rec.documentAttempts++;const allowed=['GET','HEAD'].includes(req.method())&&u.origin===spec.origin&&(kind==='document'?rec.documentAttempts===1&&u.pathname===spec.path:['script','stylesheet','image','font','media','manifest'].includes(kind));if(allowed&&driver&&spec.width===390&&kind==='script'&&/(TrackTexasDriverLicensePage|PrioritySearchPage|driver-license-reader-route-module)/i.test(u.pathname)){rec.delayedModuleAssets++;await new Promise(resolve=>setTimeout(resolve,600));}return allowed?route.continue():route.abort();}return (u.origin===spec.origin||u.origin===apex)?route.continue():route.abort();});
