@@ -80,6 +80,12 @@ async function verifyPage(slug) {
       return console.log(`WAIT robots=${directives.join(" | ")} ${url}`), false;
     const decoded = decodeHtml(html);
     if (!/"@type"\s*:\s*"Article"/.test(decoded)) return console.log(`WAIT Article-schema ${url}`), false;
+    if (slug === "james-bowie-texas-alamo-life-legend") {
+      for (const marker of ["Read the evidence: two letters, eleven days apart","Three kinds of evidence for the business and marriage story","A source-based way to visit or study Bowie","https://www.tsl.texas.gov/sites/default/files/public/tslac/exhibits/homefortexashistory/TravisltrFeb13_transcript.pdf","/treasures/republic/alamo/travis-full-text.html","collections.briscoecenter.org/repositories/2/resources/2048","authority-sources-heading"]) if (!decoded.includes(marker)) return console.log(`WAIT exact Bowie reviewed primary-evidence marker ${marker}`),false;
+    }
+    if (slug === "audie-murphy-texas-war-hero-actor") {
+      for (const marker of ["How to read three different accounts of Murphy","A North Texas research and museum trail","28 medals","33 awards","cottonmuseum.com/visit/","CREC-2024-01-11-pt1-PgE26-4.htm","authority-sources-heading"]) if (!decoded.includes(marker)) return console.log(`WAIT exact Audie reviewed evidence marker ${marker}`),false;
+    }
     const source = primarySource(decoded);
     if (!source || !decoded.includes("Sources and further reading")) return console.log(`WAIT sources ${url}`), false;
     const heroRaw = extractAttribute(html, "property", "og:image", "content");

@@ -1841,6 +1841,7 @@ export const museumAuthorityDossiers: Record<string, MuseumAuthorityDossier> = {
     ],
     connections: [
       { label: "Hunt County", href: "/county/hunt", reason: "Explain Greenville's cotton economy, wartime service and rail connections." },
+      { label: "Audie Murphy: source comparison and North Texas research trail", href: "/article/audie-murphy-texas-war-hero-actor", reason: "Compare the official award citation, conflicting biographical records and the museum research opportunity before your visit." },
       { label: "Texas museums", href: "/explore/museums", reason: "Compare history, agriculture and military museums." },
       { label: "National Museum of the Pacific War", href: "/destination/national-museum-pacific-war", reason: "Complement a local service story with a separate specialist World War II museum." },
     ],

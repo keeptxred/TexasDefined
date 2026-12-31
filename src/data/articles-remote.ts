@@ -1,5 +1,7 @@
 import type { Article, ArticleBlock, CategorySlug, TexasRegion } from "./types";
 import { DEFAULT_EDITORIAL_DESK_ID } from "./editorial-desks";
+import { applyReviewedBowieRemoteCorrection, BOWIE_REVIEWED_AT } from "./bowie-remote-editorial-correction";
+import { applyReviewedAudieRemoteCorrection } from "./audie-murphy-remote-editorial-correction.ts";
 import { applyReviewedSeguinRemoteCorrection } from "./seguin-remote-editorial-correction";
 
 const supabaseUrl = String(import.meta.env.VITE_TEXASDEFINED_SUPABASE_URL || import.meta.env.VITE_SUPABASE_URL || "").replace(/\/$/, "");
@@ -82,11 +84,16 @@ function mapRow(row: RemoteRow, evergreenInternalLinks: RemoteEvergreenInternalL
   const slug = text(row.slug);
   const title = text(row.title);
   const heroUrl = text(row.hero_url);
-  const blocks = applyReviewedSeguinRemoteCorrection(slug, body(row.body_json));
+  const originalBlocks = body(row.body_json);
+  const seguinBlocks = applyReviewedSeguinRemoteCorrection(slug, originalBlocks);
+  const blocks = applyReviewedBowieRemoteCorrection(slug, seguinBlocks);
+  const reviewedBowie = blocks !== seguinBlocks;
+  const storedUpdatedAt = text(row.updated_at);
+  const updatedAt = reviewedBowie && (!storedUpdatedAt || storedUpdatedAt.slice(0,10) < BOWIE_REVIEWED_AT) ? BOWIE_REVIEWED_AT : storedUpdatedAt;
   if (!slug || !title || !heroUrl || blocks.length === 0) return null;
   const mappedRegion = region(row.region);
   const internalLinks = evergreenInternalLinks[slug]?.map(canonicalRemoteInternalLink);
-  return {
+  return applyReviewedAudieRemoteCorrection({
     id: `remote-${String(row.id || slug)}`,
     brandId: "texasdefined",
     slug,
@@ -97,7 +104,7 @@ function mapRow(row: RemoteRow, evergreenInternalLinks: RemoteEvergreenInternalL
     hero: { src: heroUrl, alt: text(row.hero_alt) || title, width: 1600, height: 900, credit: text(row.hero_credit) || undefined },
     authorId: text(row.author_id) || DEFAULT_EDITORIAL_DESK_ID,
     publishedAt: text(row.published_at) || new Date().toISOString(),
-    ...(text(row.updated_at) ? { updatedAt: text(row.updated_at) } : {}),
+    ...(updatedAt ? { updatedAt } : {}),
     readingMinutes: Math.max(1, Math.ceil(JSON.stringify(blocks).split(/\s+/).length / 220)),
     tags: strings(row.tags),
     body: blocks,
@@ -106,7 +113,7 @@ function mapRow(row: RemoteRow, evergreenInternalLinks: RemoteEvergreenInternalL
     ...(internalLinks ? { internalLinks: [...internalLinks] } : {}),
     sourceName: text(row.source_name) || undefined,
     sourceUrl: text(row.source_url) || undefined,
-  };
+  });
 }
 
 async function requestRows(params: URLSearchParams, timeoutMs = ROUTE_REMOTE_TIMEOUT_MS): Promise<RemoteRow[]> {

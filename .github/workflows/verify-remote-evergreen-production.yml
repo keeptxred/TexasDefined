@@ -4,6 +4,8 @@ on:
   schedule:
     # Quarterly evidence and live-page review; detect drift without rewriting facts.
     - cron: '17 14 1 1,4,7,10 *'
+    # Monthly official-source drift review; do not repeat the 19 live reader requests.
+    - cron: '17 14 8 * *'
   pull_request:
     paths:
       - '.github/workflows/verify-remote-evergreen-production.yml'
@@ -13,6 +15,12 @@ on:
       - 'src/data/remote-evergreen-authority-sources.test.ts'
       - 'src/data/remote-evergreen-source-fallbacks.ts'
       - 'src/data/articles-remote.ts'
+      - 'src/data/bowie-remote-editorial-correction.ts'
+      - 'src/data/audie-murphy-remote-editorial-correction.ts'
+      - 'src/data/remote-evergreen-internal-links.ts'
+      - 'scripts/ci/verify-bowie-editorial-correction.mjs'
+      - 'scripts/ci/verify-audie-editorial-correction.mjs'
+      - 'scripts/ci/watch-bowie-audie-original-value-sources.mjs'
       - 'src/data/fixtures/texas-gateway-index-readiness.ts'
       - 'public/sitemap-evergreen.xml'
       - 'src/data/queries.ts'
@@ -43,11 +51,12 @@ permissions:
   actions: read
 
 concurrency:
-  group: remote-evergreen-production-${{ github.ref }}
+  group: remote-evergreen-production-${{ github.ref }}${{ github.event_name == 'schedule' && github.event.schedule == '17 14 8 * *' && '-source-watch' || '' }}
   cancel-in-progress: true
 
 jobs:
   validate-cohort:
+    if: ${{ github.event_name != 'schedule' || github.event.schedule != '17 14 8 * *' }}
     name: Validate remote evergreen cohort
     runs-on: ubuntu-latest
     steps:
@@ -59,8 +68,26 @@ jobs:
       - run: npm ci --no-audit --no-fund
       - name: Validate authority-source coverage
         run: node scripts/ci/validate-remote-evergreen-authority-sources.mjs
+      - name: Validate Bowie preimage-guarded original source comparison
+        run: node scripts/ci/verify-bowie-editorial-correction.mjs
+      - name: Validate Audie preimage-guarded original source comparison
+        run: node scripts/ci/verify-audie-editorial-correction.mjs
+      - name: Validate exact source-watch drift controls (offline)
+        run: node scripts/ci/watch-bowie-audie-original-value-sources.mjs --self-test
       - name: Validate Blue Bell historical evidence, sources and author attribution
         run: node scripts/ci/verify-blue-bell-history-authority.mjs
+
+  monthly-source-watch:
+    name: Source drift watch (Bowie and Audie, 14 exact sources)
+    if: ${{ github.event_name == 'schedule' && github.event.schedule == '17 14 8 * *' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/ci/watch-bowie-audie-original-value-sources.mjs
 
   verify-production:
     env:

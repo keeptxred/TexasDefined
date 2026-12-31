@@ -39,6 +39,7 @@ const historyLinks: Record<string, ArticleInternalLink[]> = {
     { href: "/article/william-barret-travis-alamo-commander", label: "William Barret Travis and Alamo command", description: "See how Travis's role developed during the final defense of the Alamo." },
     { href: "/article/davy-crockett-texas-alamo-legend", label: "Davy Crockett: frontier celebrity and defender", description: "Compare Bowie's mythology with another Alamo defender whose legend often exceeds the surviving evidence." },
     { href: "/destination/the-alamo", label: "Explore the Alamo", description: "Use the canonical destination guide for the site, its history and visitor context." },
+    { href: "/article/juan-seguin-tejano-texas-revolution", label: "Juan Seguín and Tejano military leadership", description: "Compare Bowie’s command story with a Tejano participant whose courier service is documented separately." },
     historyHub,
     iconsHub,
   ],
@@ -61,6 +62,7 @@ const historyLinks: Record<string, ArticleInternalLink[]> = {
     { href: "/article/sam-houston-texas-life-legacy", label: "Sam Houston and the Texas Revolution", description: "Connect Seguín's service with the larger revolutionary command and political story." },
     { href: "/article/stephen-f-austin-father-of-texas", label: "Stephen F. Austin and Mexican Texas", description: "Understand the settlement and political tensions that preceded the revolution." },
     { href: "/destination/the-alamo", label: "The Alamo historic-site guide", description: "Connect Seguín's wartime experience to San Antonio and the Alamo campaign." },
+    { href: "/article/james-bowie-texas-alamo-life-legend", label: "James Bowie and contested Alamo command", description: "Compare the documented command dispute with Seguín’s separate military role." },
     historyHub,
     iconsHub,
   ],
@@ -68,6 +70,9 @@ const historyLinks: Record<string, ArticleInternalLink[]> = {
 
 const militaryLinks: Record<string, ArticleInternalLink[]> = {
   "audie-murphy-texas-war-hero-actor": [
+    { href: "/destination/audie-murphy-american-cotton-museum-greenville", label: "Plan a Greenville museum research visit", description: "Compare Hunt County cotton and military history, the operator’s access information, and the research library." },
+    { href: "/county/hunt", label: "Hunt County and Murphy’s upbringing", description: "Explore the county that connects Kingston, Celeste and Greenville." },
+    { href: "/county/collin", label: "Collin County and Farmersville", description: "Distinguish Hunt County origins from the community where Murphy was honored." },
     { href: "/article/chester-nimitz-texas-fleet-admiral", label: "Fleet Admiral Chester W. Nimitz", description: "Read the story of another Texas-born military figure whose service shaped World War II." },
     { href: "/article/chris-kyle-texas-navy-seal-life-legacy", label: "Chris Kyle: service, fame and legacy", description: "Compare two very different eras of Texas military service and public memory." },
     { href: "/texas-history", label: "Texas military history", description: "Explore the broader wars, installations, museums and service traditions connected to Texas." },
