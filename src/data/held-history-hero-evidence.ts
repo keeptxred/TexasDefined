@@ -44,6 +44,66 @@ export function heldHistoryHeroEvidenceFor(slug: string, source: string) {
   const evidence = reviewed[slug as keyof typeof reviewed];
   return exactOriginalSource(source) === evidence.source ? evidence : null;
 }
+
+// Full-frame byte-verified WebP variants from the exact licensed source above.
+// Resize only, no crop, stock substitution or source-rights claim change.
+const deliveryVariants = {
+  "james-bowie-texas-alamo-life-legend": {
+    "sourceSha256": "ffc48790746b215bd6871b0df8f877d44ac342cd774814d9cf37d94a6a108e2b",
+    "sourceBytes": 777300,
+    "sourceMime": "image/jpeg",
+    "originalWidth": 1920,
+    "originalHeight": 2754,
+    "delivery": [
+      {
+        "path": "/images/editorial/optimized/held-bowie-knife-640.webp",
+        "width": 640,
+        "height": 918,
+        "bytes": 61724,
+        "sha256": "110f20ed2f0817b9c75012fb235a4a333d1f1438457a0ca229ff0a4400d92dfb"
+      },
+      {
+        "path": "/images/editorial/optimized/held-bowie-knife-1200.webp",
+        "width": 1200,
+        "height": 1721,
+        "bytes": 204272,
+        "sha256": "7953ead7f5af9fe7ba398a2ca7a15066878eaf8e81cb46b38bd8571991ede7ab"
+      }
+    ]
+  },
+  "audie-murphy-texas-war-hero-actor": {
+    "sourceSha256": "e7cb771215d3d5b28271f60055dc6c8df0450f5822eaf5555ae037ed216d0537",
+    "sourceBytes": 363882,
+    "sourceMime": "image/jpeg",
+    "originalWidth": 1104,
+    "originalHeight": 1600,
+    "delivery": [
+      {
+        "path": "/images/editorial/optimized/held-audie-murphy-640.webp",
+        "width": 640,
+        "height": 928,
+        "bytes": 97772,
+        "sha256": "c9dd643983492a6287b573f42df4c83c489ff9adf4d73bc2431564038eb6b437"
+      },
+      {
+        "path": "/images/editorial/optimized/held-audie-murphy-1104.webp",
+        "width": 1104,
+        "height": 1600,
+        "bytes": 218602,
+        "sha256": "e38d961616179335d80bf8639467b0adf15ca837d042f419d1ffd8c1c300a1dc"
+      }
+    ]
+  }
+} as const;
+
+export function heldHistoryResponsiveHeroFor(slug: string, source: string) {
+  const evidence = heldHistoryHeroEvidenceFor(slug, source);
+  if (!evidence) return null;
+  const record = deliveryVariants[slug as keyof typeof deliveryVariants];
+  const largest = record.delivery[record.delivery.length-1];
+  return { src: largest.path, srcSet: record.delivery.map(v=>`${v.path} ${v.width}w`).join(", "), sizes: "100vw", ...record };
+}
+
 export function applyReviewedHeldHistoryHeroMetadata(article: Article): Article {
   if (article.brandId !== "texasdefined") return article;
   const evidence = heldHistoryHeroEvidenceFor(article.slug, article.hero.src);

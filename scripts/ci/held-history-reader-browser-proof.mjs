@@ -27,6 +27,44 @@ export const HELD_READER_KEYBOARD_REPAIR = Object.freeze([
 export const HELD_READER_KEYBOARD_CUMULATIVE = Object.freeze([...HELD_READER_BROWSER_COMBINED_REGISTRATION, "src/routes/__root.tsx"]);
 export const HELD_READER_KEYBOARD_RECOVERY = Object.freeze([...HELD_READER_KEYBOARD_REPAIR,"scripts/ci/verify-prior-deploy-job-eligibility.mjs","scripts/ci/verify-prior-deploy-job-eligibility.test.mjs",".github/workflows/deploy-production.yml"]);
 export const HELD_READER_KEYBOARD_RECOVERY_CUMULATIVE = Object.freeze([...HELD_READER_KEYBOARD_CUMULATIVE,"scripts/ci/verify-prior-deploy-job-eligibility.mjs","scripts/ci/verify-prior-deploy-job-eligibility.test.mjs",".github/workflows/deploy-production.yml"]);
+export const HELD_READER_IMAGE_DELIVERY_REPAIR = Object.freeze([
+  "scripts/ci/held-history-reader-browser-proof.mjs",
+  "scripts/ci/update-scan-policy.test.mjs",
+  "scripts/ci/verify-held-history-hero-evidence.mjs",
+  "scripts/ci/verify-reader-seo-production.mjs",
+  "src/data/held-history-hero-evidence.ts",
+  "src/routes/article.$slug.tsx",
+  "public/images/editorial/optimized/held-bowie-knife-640.webp",
+  "public/images/editorial/optimized/held-bowie-knife-1200.webp",
+  "public/images/editorial/optimized/held-audie-murphy-640.webp",
+  "public/images/editorial/optimized/held-audie-murphy-1104.webp"
+]);
+export const HELD_READER_IMAGE_VARIANTS = Object.freeze({
+  "/article/james-bowie-texas-alamo-life-legend": [
+    {
+      "path": "/images/editorial/optimized/held-bowie-knife-640.webp",
+      "width": 640,
+      "height": 918
+    },
+    {
+      "path": "/images/editorial/optimized/held-bowie-knife-1200.webp",
+      "width": 1200,
+      "height": 1721
+    }
+  ],
+  "/article/audie-murphy-texas-war-hero-actor": [
+    {
+      "path": "/images/editorial/optimized/held-audie-murphy-640.webp",
+      "width": 640,
+      "height": 928
+    },
+    {
+      "path": "/images/editorial/optimized/held-audie-murphy-1104.webp",
+      "width": 1104,
+      "height": 1600
+    }
+  ]
+});
 export const HELD_READER_EXPECTED = Object.freeze({
   "/article/james-bowie-texas-alamo-life-legend": {
     "title": "James Bowie: Alamo Biography & Historical Evidence",
@@ -78,7 +116,7 @@ export const isHeldReaderProof = path => Object.hasOwn(HELD_READER_EXPECTED,path
 const exactSet=(files,expected)=>files.length===expected.length&&new Set(files).size===files.length&&expected.every(p=>files.includes(p));
 export function heldReaderScope(files){
   const registration=files.includes(HELD_READER_BROWSER_PROOF_FILE);
-  if(registration&&!exactSet(files,HELD_READER_BROWSER_REGISTRATION)&&!exactSet(files,HELD_READER_BROWSER_COMBINED_REGISTRATION)&&!exactSet(files,HELD_READER_KEYBOARD_REPAIR)&&!exactSet(files,HELD_READER_KEYBOARD_CUMULATIVE)&&!exactSet(files,HELD_READER_KEYBOARD_RECOVERY)&&!exactSet(files,HELD_READER_KEYBOARD_RECOVERY_CUMULATIVE)) throw Error("Held-reader proof registration requires its exact four-path scope or the exact eleven-path metadata and contract combination or exact three-/twelve-path keyboard repair");
+  if(registration&&!exactSet(files,HELD_READER_BROWSER_REGISTRATION)&&!exactSet(files,HELD_READER_BROWSER_COMBINED_REGISTRATION)&&!exactSet(files,HELD_READER_KEYBOARD_REPAIR)&&!exactSet(files,HELD_READER_KEYBOARD_CUMULATIVE)&&!exactSet(files,HELD_READER_KEYBOARD_RECOVERY)&&!exactSet(files,HELD_READER_KEYBOARD_RECOVERY_CUMULATIVE)&&!exactSet(files,HELD_READER_IMAGE_DELIVERY_REPAIR)) throw Error("Held-reader proof registration requires its exact four-path scope or the exact eleven-path metadata and contract combination or exact three-/twelve-path keyboard repair or exact ten-path rights-safe image delivery repair");
   return {registration,paths:registration||files.includes("src/data/held-history-hero-evidence.ts")?[...HELD_READER_PATHS]:[]};
 }
 export function heldReaderSpecs(path){
@@ -92,7 +130,15 @@ export function validateHeldReaderEvidence(path,d){
   assert.equal(d.main,1);assert.equal(d.h1,1);assert.equal(d.skipTarget,1);assert.equal(d.overflow,false);
   assert.equal(d.emptyMainControls,0);assert.equal(d.pageErrors.length,0);
   assert.ok(d.keyboardSkipFocused&&d.keyboardSkipReached,"Keyboard skip link must focus and reach the main reader");
-  assert.equal(d.heroWidth,e.width);assert.equal(d.heroHeight,e.height);assert.ok(d.heroAlt);
+  // The original image metadata stays exact; actual hero must be a pinned same-frame local size.
+  const variants=HELD_READER_IMAGE_VARIANTS[path];
+  assert.equal(d.heroAttrWidth,String(e.width));assert.equal(d.heroAttrHeight,String(e.height));assert.ok(d.heroAlt);
+  const hero=new URL(d.heroCurrentSrc);
+  assert.equal(hero.origin,"https://texasdefined.com");assert.equal(hero.search,"");assert.equal(hero.hash,"");
+  const rendition=variants.find(x=>x.path===hero.pathname);assert.ok(rendition,"Exact local responsive hero required; a remote fallback is not a pass");
+  assert.equal(d.heroSrcSet,variants.map(x=>`${x.path} ${x.width}w`).join(", "));
+  assert.equal(d.heroSizes,"100vw");
+  assert.ok(d.heroWidth>0&&d.heroHeight>0&&Math.abs(d.heroWidth/d.heroHeight-rendition.width/rendition.height)<.004,"Natural image must preserve full-frame aspect ratio");
   assert.equal(d.published,e.published);assert.equal(d.modified,e.modified);
   assert.ok(e.sourceUrls.every(u=>d.hrefs.includes(u)));assert.ok(d.hrefs.includes(e.sourcePage)&&d.hrefs.includes(e.license)&&d.hrefs.includes(e.related));
   assert.ok(d.headings.includes(e.heading));assert.ok(d.headings.includes("Sources and further reading"));
