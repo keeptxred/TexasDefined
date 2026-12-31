@@ -191,7 +191,7 @@ export function EntityDepthSections({ entity, related }: { entity: TexasEntityRe
       <div className="mt-5 grid gap-5 sm:grid-cols-2">
         <article><h3 className="font-display text-xl">Where is Van, Texas?</h3><p className="mt-2 text-sm leading-7 text-muted-foreground">Van is in eastern Van Zandt County on Interstate 20, about 72 miles from Dallas and 26 miles from Tyler according to the city. It is a practical gateway toward the Piney Woods, not an official exclusive designation.</p><a className="text-sm text-primary underline" href="https://www.vantx.gov/">City location source</a></article>
         <article><h3 className="font-display text-xl">What is Van known for?</h3><p className="mt-2 text-sm leading-7 text-muted-foreground">The October 1929 Jarman discovery transformed Van into an oil town. The historic warehouse museum interprets that development and the July 1930 rail spur.</p><a className="text-sm text-primary underline" href="/destination/van-area-oil-and-historical-museum">Oil museum visitor and history guide</a></article>
-        <article><h3 className="font-display text-xl">What can I do on a half-day visit?</h3><p className="mt-2 text-sm leading-7 text-muted-foreground">Call the oil museum first because published weekday hours disagree. Visit the Jarman marker from public space and continue to McMillan Park or Van City Park; allow separate driving time.</p><a className="text-sm text-primary underline" href="https://vantexas.org/2169/Parks-Recreation">City parks source</a></article>
+        <article><h3 className="font-display text-xl">What can I do on a half-day visit?</h3><p className="mt-2 text-sm leading-7 text-muted-foreground">The City Secretary confirmed regular museum hours and its Redwood Street address on December 31, 2026; call before traveling to verify holiday exceptions and entrance details. Visit the Jarman marker from public space and continue to McMillan Park or Van City Park; allow separate driving time.</p><a className="text-sm text-primary underline" href="https://vantexas.org/2169/Parks-Recreation">City parks source</a></article>
         <article><h3 className="font-display text-xl">Can I combine Van with Canton or Tyler?</h3><p className="mt-2 text-sm leading-7 text-muted-foreground">Yes. Canton is a separate westbound stop for First Monday and county history; Tyler is eastbound toward East Texas parks. Check each destination's opening schedule.</p><a className="text-sm text-primary underline" href="/county/van-zandt">Van Zandt County trip guide</a></article>
       </div>
     </section> : null}
@@ -214,7 +214,7 @@ export function EntityDepthSections({ entity, related }: { entity: TexasEntityRe
           <h2 id="city-featured-heading" className="mt-2 font-display text-4xl">Best first stops and planning guides</h2>
         </div>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {cityProfile.featured.map((feature) => <a key={feature.href} href={feature.href} className="overflow-hidden border border-border hover:border-primary/60">
+          {cityProfile.featured.map((feature) => <a key={`${feature.href}:${feature.title}`} href={feature.href} className="overflow-hidden border border-border hover:border-primary/60">
             {feature.image ? <img src={feature.image.src} alt={feature.image.alt} className="aspect-[4/3] w-full object-cover" loading="lazy" decoding="async" /> : null}
             <span className="block p-5">
               {feature.eyebrow ? <span className="eyebrow text-primary">{feature.eyebrow}</span> : null}
@@ -473,6 +473,14 @@ function buildContextItems(entity: TexasEntityRecord, countyName: string | null,
       `${entity.name} is part of TexasDefined's fishing reference system. A useful fishing page should connect species or water-body information with current regulations, access conditions and the larger lake or river context.`,
       placeContext ? `The reference is associated with ${placeContext}. Access points, guide services, ramps and local conditions can vary widely around a large reservoir or river system.` : `Access points and local conditions can vary widely around a large reservoir or river system, so verify where you plan to launch or fish.`,
       `Fishing regulations, harvest rules and license requirements can change. Confirm current Texas Parks and Wildlife Department rules before fishing rather than relying on a static summary.`,
+    ];
+  }
+
+  if (entity.kind === 'city' && entity.slug === 'van') {
+    return [
+      'Plan Van as a three-stop heritage outing: the west-of-town oil museum, downtown Jarman historical marker and one separate city park. The museum and marker are not one walkable grounds; confirm the museum entrance and public hours before driving.',
+      'If the museum is unavailable, use the public marker and choose McMillan Park for a daylight walk or kayaking, not swimming; Van City Park has the seasonal splash pad and a playground. City park notices can change by season and weather.',
+      'For a move rather than a visit, verify the exact Van address, municipal boundary, Van ISD attendance and taxing units separately. The county guide connects Van with Canton, Grand Saline and Wills Point.',
     ];
   }
 

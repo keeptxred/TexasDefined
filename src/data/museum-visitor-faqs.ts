@@ -18,18 +18,18 @@ export const museumVisitorFaqs: Record<string, MuseumVisitorFaq[]> = {
     {
       "questionOrigin": "editorial-research",
       "reviewCycle": "monthly",
-      "reviewed": "2026-12-07",
+      "reviewed": "2026-12-31",
       "question": "When is the Van Area Oil and Historical Museum open?",
-      "answer": "The city museum page lists Monday and Wednesday 1–4 p.m. and Saturday 10 a.m.–2 p.m.; the staff directory lists Saturday only. Call 903-216-1765 to confirm the day.",
+      "answer": "The City Secretary confirmed Monday and Wednesday 1–4 p.m. and Saturday 10 a.m.–2 p.m. on December 31, 2026. The directory lists Saturday only; no holiday guarantee was given. Call 903-216-1765 before departure and use a separate public heritage stop if needed.",
       "verificationUrl": "https://www.vantx.gov/2314/Van-Area-Oil-and-Historical-Museum",
       "questionEvidenceUrl": "https://www.vantx.gov/directory.aspx?did=36"
     },
     {
       "questionOrigin": "editorial-research",
       "reviewCycle": "monthly",
-      "reviewed": "2026-12-07",
+      "reviewed": "2026-12-31",
       "question": "Where is the museum entrance?",
-      "answer": "The main city museum page lists 190 Redwood Street; the 2025 railway marker announcement gives 200 VZCR 1501, west of downtown. Confirm the visitor entrance by phone rather than relying on the approximate map pin.",
+      "answer": "The City Secretary confirmed 190 Redwood Street, Van, TX 75790 on December 31, 2026. The 2025 railway marker announcement used 200 VZCR 1501. The exact entrance was not confirmed; call rather than relying on the approximate map pin.",
       "verificationUrl": "https://www.vantx.gov/2314/Van-Area-Oil-and-Historical-Museum",
       "questionEvidenceUrl": "https://www.vantx.gov/m/newsflash/home/detail/88"
     },
@@ -83,7 +83,7 @@ export const museumVisitorFaqs: Record<string, MuseumVisitorFaq[]> = {
       "reviewCycle": "quarterly",
       "reviewed": "2026-12-07",
       "question": "Would children enjoy the museum?",
-      "answer": "School-age children can connect the history of drilling, equipment and rail transport. For younger children, plan a shorter visit and a separate city park stop. Ask staff about current displays and rules.",
+      "answer": "School-age visitors can connect oil tools to the railway and changing community history. For toddlers, consider a shorter supervised visit only if access suits your group; for teens, compare the warehouse and coordinated field. Staff should confirm current displays, steps, seating and group rules.",
       "verificationUrl": "https://www.geddieconnections.com/wp-content/uploads/2025/01/VZ-Foundation-District-Guide.pdf#page=26",
       "questionEvidenceUrl": "https://vantexas.org/2169/Parks-Recreation"
     },

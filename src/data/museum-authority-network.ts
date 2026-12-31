@@ -40,10 +40,10 @@ export const museumAuthorityDossiers: Record<string, MuseumAuthorityDossier> = {
       "texas-railroads"
     ],
     whyVisit: "The museum occupies a former Pure Oil equipment warehouse built in 1930. Its local focus connects the 1929 Jarman discovery, a coordinated petroleum field, railroad freight and the lives of Van families. The 2022 cultural district guide provides historical exhibit evidence, not a current inventory.",
-    visitorStrategy: "Call 903-216-1765 before departure: the city museum page and directory disagree on weekday hours, and city sources give different entrances. Allow 45–75 minutes as an editorial estimate. Admission, current exhibits, payment, photography and food service require direct confirmation; plan dining separately.",
+    visitorStrategy: "The City Secretary confirmed regular hours (Monday and Wednesday 1–4 p.m.; Saturday 10 a.m.–2 p.m.) and 190 Redwood Street on December 31, 2026. The separate directory lists Saturday only; the 2025 marker event used another address. Call 903-216-1765 before departure for holiday exceptions, current entrance and access. Allow 45–75 minutes as an editorial estimate; if the museum cannot be confirmed, select the public Jarman marker and a separate city park instead. Admission, current exhibits, payment, photography and food service require direct confirmation; plan dining separately.",
     accessibility: "The public sources reviewed do not establish step-free access, accessible parking or restrooms, seating, service animal policy or sensory accommodations. Call before traveling and describe your specific needs; do not assume the warehouse or outdoor industrial structures are fully accessible.",
-    familiesAndGroups: "For younger visitors, use a simple question about what oil crews needed to bring to Van; older children can compare rail freight with trucks and understand shared reservoir development. Verify group arrangements, duration and hands-on policies with the operator; do not climb industrial structures.",
-    researchValue: "Compare the Handbook of Texas account of completion on October 13, 1929 with the marker account of early October 14 production. The 2025 railway dedication and state marker research document the July 10, 1930 opening, warehouse loading dock and decline of the railroad through March 1962 abandonment. The historical district guide records equipment and everyday objects, linking industrial and social history. Four digitized contemporary newspaper reports connect the pre-discovery preparations, construction of storage and pipelines, new arrivals and the progress of additional wells. They are independent research resources, not claims about current displays.",
+    familiesAndGroups: "For younger visitors, use a simple question about what oil crews needed to bring to Van; older children can compare rail freight with trucks and understand shared reservoir development. For toddlers, choose a short, supervised visit only if appropriate; for teens, compare the warehouse and shared-reservoir history. Confirm group timing, hands-on policies, stairs and rest breaks with staff; do not climb industrial structures.",
+    researchValue: "Compare the Handbook of Texas account of completion on October 13, 1929 with the marker account of early October 14 production. The 2025 railway dedication and state marker research document the July 10, 1930 opening, warehouse loading dock and decline of the railroad through March 1962 abandonment. The historical district guide records equipment and everyday objects, linking industrial and social history. Four digitized contemporary newspaper reports connect the pre-discovery preparations, construction of storage and pipelines, new arrivals and the progress of additional wells. They are independent research resources, not claims about current displays. The Texas State Library archive supplies a second explanation of coordinated field operation and pressure conservation, without replacing TSHA's exact regional first distinction.",
     exhibits: [
       {
         heading: "The Pure Oil equipment warehouse",
@@ -80,7 +80,7 @@ export const museumAuthorityDossiers: Record<string, MuseumAuthorityDossier> = {
         steps: [
           "Visit the museum during confirmed hours.",
           "Drive separately to the Jarman marker at Walnut and West Ohio streets; remain in public space.",
-          "Continue to McMillan Park or Van City Park; check current city notices and plan a separate meal."
+          "Continue to McMillan Park for walking or kayaking (no swimming), or Van City Park for a seasonal splash pad and playground; check current city notices and plan a separate meal."
         ]
       }
     ],
@@ -93,7 +93,7 @@ export const museumAuthorityDossiers: Record<string, MuseumAuthorityDossier> = {
       {
         label: "City directory",
         url: "https://www.vantx.gov/directory.aspx?did=36",
-        use: "Separate Saturday-only schedule; resolve conflict by telephone."
+        use: "Separate Saturday-only directory listing; December 31 City Secretary reply confirmed broader regular schedule."
       },
       {
         label: "City railway marker dedication",
@@ -124,7 +124,11 @@ export const museumAuthorityDossiers: Record<string, MuseumAuthorityDossier> = {
         label: "City parks",
         url: "https://vantexas.org/2169/Parks-Recreation",
         use: "Separate family outing."
-      }
+      },
+      { label: "City Secretary’s Office", url: "https://vantexas.org/2251/City-Secretarys-Office", use: "Official public contact; direct December 31 written reply confirmed regular hours and 190 Redwood Street only." },
+      { label: "City parks FAQ", url: "https://vantexas.org/m/faq?cat=67", use: "Daylight hours, swimming prohibition and seasonal splash pad." },
+      { label: "Texas State Library — Van field cooperative development", url: "https://www.tsl.texas.gov/exhibits/railroad/oil/page4.html", use: "Independent historical explanation of coordination and conservation." },
+      { label: "East Texas Oil Museum — visitor information", url: "https://easttexasoilmuseum.kilgore.edu/visit/", use: "Separate operator, regional museum comparison and trip duration." }
     ],
     connections: [
       {

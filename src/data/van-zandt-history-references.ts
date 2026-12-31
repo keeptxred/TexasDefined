@@ -29,6 +29,7 @@ export const VAN_ZANDT_HISTORY_REFERENCES: Record<string, ReadonlyArray<{ label:
   'The county sits on a major east-west corridor': [county, {label: 'U.S. Census Bureau — 2025 county population', url: 'https://www.census.gov/quickfacts/fact/table/vanzandtcountytexas/PST045225'}],
   'Canton, Wills Point, Grand Saline and Van tell four different stories': [county, wills, salt, {label: 'Handbook of Texas — Van', url: 'https://www.tshaonline.org/handbook/entries/van-tx'}],
   'How to explore Van Zandt County': [market, tawakoni, purtis],
-  'A half-day eastern county heritage trip': [{label: 'City museum visitor information', url: 'https://www.vantx.gov/2314/Van-Area-Oil-and-Historical-Museum'}, {label: 'City parks', url: 'https://vantexas.org/2169/Parks-Recreation'}],
+  'A half-day eastern county heritage trip': [{label: 'City museum visitor information', url: 'https://www.vantx.gov/2314/Van-Area-Oil-and-Historical-Museum'}, {label: 'City parks', url: 'https://vantexas.org/2169/Parks-Recreation'}, {label: 'City parks FAQ: swimming restriction and seasonal access', url: 'https://vantexas.org/m/faq?cat=67'}, {label: 'Canton first-time market planning', url: 'https://www.firstmondaycanton.com/post/a-first-timer-s-guide-to-the-world-s-largest-flea-market'}],
+  'What to check before an outdoor or courthouse trip': [{label: 'County outdoor-burning order, December 30, 2026', url: 'https://www.vanzandtcounty.org/upload/page/2685/2026/Dec%202026%20Burn%20Ban.pdf'}, {label: 'County courthouse restoration town hall, December 29, 2026', url: 'https://www.vanzandtcounty.org/upload/page/2685/2026/Townhall%2012292026%20PPT%20color%204.pdf'}],
   'What defines Van Zandt County': [county, courthouse, salt],
 };
