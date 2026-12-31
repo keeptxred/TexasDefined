@@ -17,6 +17,8 @@ on:
       - 'src/data/articles-remote.ts'
       - 'src/data/bowie-remote-editorial-correction.ts'
       - 'src/data/audie-murphy-remote-editorial-correction.ts'
+      - 'src/data/held-history-hero-evidence.ts'
+      - 'scripts/ci/verify-held-history-hero-evidence.mjs'
       - 'src/data/remote-evergreen-internal-links.ts'
       - 'scripts/ci/verify-bowie-editorial-correction.mjs'
       - 'scripts/ci/verify-audie-editorial-correction.mjs'
@@ -72,6 +74,8 @@ jobs:
         run: node scripts/ci/verify-bowie-editorial-correction.mjs
       - name: Validate Audie preimage-guarded original source comparison
         run: node scripts/ci/verify-audie-editorial-correction.mjs
+      - name: Validate two exact held image rights and dimensions (offline)
+        run: node scripts/ci/verify-held-history-hero-evidence.mjs
       - name: Validate exact source-watch drift controls (offline)
         run: node scripts/ci/watch-bowie-audie-original-value-sources.mjs --self-test
       - name: Validate Blue Bell historical evidence, sources and author attribution

@@ -61,6 +61,24 @@ function verifyPrimarySitemap(response, xml, expectedUrl, receipt, cohort, holds
   return {origin: new URL(expectedUrl).origin, locCount: locs.length};
 }
 
+// Assert exact per-file metadata and an actual user-visible source/rights link.
+const exactHeldImageWitness = {
+  "james-bowie-texas-alamo-life-legend": { width:1920, height:2754, license:"https://creativecommons.org/publicdomain/zero/1.0/", source:"https://commons.wikimedia.org/wiki/File:Bowie_knife%2C_blade_marked_G._Wostenholm_%26_Son%2C_Washington_Work%2C_I-XL%2C_the_real_IXL_knife%2C_The_Hunters_Companion_-_Lorenzo_de_Zavala_State_Archives_and_Library_Building_-_Austin%2C_Texas_-_DSC08363.jpg", creator:"Daderot" },
+  "audie-murphy-texas-war-hero-actor": { width:1104, height:1600, license:"https://commons.wikimedia.org/wiki/File:Audie_Murphy.jpg#Licensing", source:"https://commons.wikimedia.org/wiki/File:Audie_Murphy.jpg", creator:"U.S. Army" },
+};
+function verifiedHeldImageWitness(slug, html, url) {
+  const expected=exactHeldImageWitness[slug]; if(!expected) return false;
+  const nodes=[];
+  for(const match of html.matchAll(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)){
+    try { const schema=JSON.parse(match[1]); nodes.push(...(schema["@graph"]||[schema])); } catch { return false; }
+  }
+  const primary=nodes.filter(x=>x["@id"]===url+"#primaryimage"&&x["@type"]==="ImageObject");
+  const image=primary[0];
+  if(primary.length!==1||image.width!==expected.width||image.height!==expected.height||image.license!==expected.license||image.acquireLicensePage!==expected.source||image.creator?.name!==expected.creator) return false;
+  const destinations=[...html.matchAll(/<a\b[^>]*href=["']([^"']+)["']/gi)].map(x=>decodeHtml(x[1]));
+  return destinations.includes(expected.source)&&destinations.includes(expected.license);
+}
+
 async function verifyPage(slug) {
   const url = `${ORIGIN}/article/${slug}`;
   try {
@@ -86,6 +104,7 @@ async function verifyPage(slug) {
     if (slug === "audie-murphy-texas-war-hero-actor") {
       for (const marker of ["How to read three different accounts of Murphy","A North Texas research and museum trail","28 medals","33 awards","cottonmuseum.com/visit/","CREC-2024-01-11-pt1-PgE26-4.htm","authority-sources-heading"]) if (!decoded.includes(marker)) return console.log(`WAIT exact Audie reviewed evidence marker ${marker}`),false;
     }
+    if (held && !verifiedHeldImageWitness(slug,html,url)) return console.log(`WAIT exact held image rights or dimensions ${url}`),false;
     const source = primarySource(decoded);
     if (!source || !decoded.includes("Sources and further reading")) return console.log(`WAIT sources ${url}`), false;
     const heroRaw = extractAttribute(html, "property", "og:image", "content");
