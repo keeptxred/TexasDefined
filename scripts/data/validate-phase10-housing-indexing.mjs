@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import { assertFinancialPostsignContract } from '../ci/financial-postsign-contract.mjs';
 
 const read = (path) => fs.readFileSync(path, 'utf8');
 const failures = [];
@@ -97,9 +98,38 @@ for (const marker of [
 for (const family of ['property-tax-calculator', 'texas-home-affordability-calculator', 'texas-homeownership-cost-calculator', 'texas-home-insurance-calculator', 'texas-mortgage-calculator', 'buying-a-home-in-texas']) {
   if (!productionVerifier.includes(family)) failures.push(`Phase 10 production verifier does not cover ${family}.`);
 }
-for (const marker of ['pull_request:', 'push:', 'branches:', 'main', 'Validate Phase 10 housing index contract', 'Verify 92 live housing planning URLs']) {
+for (const marker of ['Validate Phase 10 housing index contract', 'Verify 92 live housing planning URLs', 'run: node scripts/data/validate-phase10-housing-indexing.mjs', 'needs: validate-contract']) {
   if (!productionWorkflow.includes(marker)) failures.push(`Phase 10 production workflow missing ${marker}.`);
 }
+// The former independent main-push verifier could run before ordinary production
+// finished. Validate the actual replacement, including all exact former path
+// filters, PR-only checks, signed ordinary caller, read-only receipt and closing
+// witness. Do not accept an inert push marker or a generic workflow-run trigger.
+try {
+  assertFinancialPostsignContract({
+    receivers: {
+      housing: productionWorkflow,
+      priority: read('.github/workflows/verify-priority-county-property-production.yml'),
+      mortgage: read('.github/workflows/verify-local-mortgage-production.yml'),
+      insurance: read('.github/workflows/verify-local-home-insurance-production.yml'),
+    },
+    ordinary: read('.github/workflows/deploy-production.yml'),
+    selector: read('scripts/ci/financial-postsign-scope.mjs'),
+    verifiers: {
+      housing: productionVerifier,
+      priority: read('scripts/ci/verify-priority-county-pages.mjs'),
+      mortgage: read('scripts/ci/verify-local-mortgage-pages.mjs'),
+      insurance: read('scripts/ci/verify-local-home-insurance-pages.mjs'),
+    },
+  });
+} catch (error) {
+  failures.push('Phase 10 must use the exact signed same-ordinary financial reader contract: ' + error.message);
+}
+const receiverPermissions = productionWorkflow.match(/^permissions:\n((?:  [^\n]+\n)+)/m)?.[1] || '';
+const expectedPermissions = ['actions: read', 'contents: read', 'deployments: read', 'statuses: read'];
+const permissionLines = receiverPermissions.trim().split('\n').map(line => line.trim()).sort();
+if (JSON.stringify(permissionLines) !== JSON.stringify(expectedPermissions))
+  failures.push('Phase 10 reusable housing verifier must retain exact read-only permissions.');
 
 if (failures.length) {
   console.error('Phase 10 housing index-suppression validation failed:');
