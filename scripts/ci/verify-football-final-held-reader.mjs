@@ -16,11 +16,36 @@ const cases=[
 ].map(([slug,county,globalNoindex,googleNoindex])=>({slug,county,globalNoindex,googleNoindex,held:slug!=='southwest-legacy'}));
 const widths=[1366,390,320], normalize=s=>s.replace(/\s+/g,' ').trim();
 const statusFor=s=>getB039HeldFootballStatus(s)??getB050ProgramStatus(s)??getB052ProgramStatus(s);
+// Update this exact repeated-contact set only from confirmed sent receipts.
+const repeatedContactSlugs=new Set([]);
+const contactFacts={
+ 'mesquite-ptaa':['972-375-9672','infomesquiteoates@ptaa.org','https://texas.ptaa.org/mesquite/contact/'],
+ 'pathway-academy':['432-213-6986','info@pathwayhc.org','https://www.pathwayhc.org/contact-us'],
+ 'pawnee':['361-456-7256','pawnee@pawneeisd.net','https://pawneeisd.net/contact'],
+ 'priddy':['325-966-3323','david.coker@priddyisd.net','https://www.priddyisd.net/page/superintendent'],
+ 'san-perlita':['956-248-5250','asoliz@spisd.org','https://www.spisd.org/29730_1'],
+ 'utopia':['830-333-9989','utopiaisd2@utopiaisd.net','https://www.utopiaisd.net/documents'],
+ 'wilson':['806-628-6261','szaragoza@wilsonisd.org','https://www.wilson.esc17.net/staff?page_no=2']
+};
+export function validateContactNotice(d,c){
+ const facts=contactFacts[c.slug],base='Texas Defined requested clarification';
+ const single=base+' and had not received a response as of December 31, 2026.';
+ const repeated=base+' more than once and had not received a response as of December 31, 2026.';
+ if(!facts){assert.ok(!d.main.includes(base),'Contact notice on unrelated canonical or alias');return;}
+ const expected=repeatedContactSlugs.has(c.slug)?repeated:single;
+ assert.equal(d.main.split(base).length,2,'Exactly one visible contact notice');
+ assert.ok(d.main.includes(expected),'Exact dated, evidence-backed outreach notice');
+ const paragraph=d.main.slice(d.main.indexOf(expected),d.main.indexOf(expected)+600);
+ assert.ok(paragraph.includes(facts[0])&&paragraph.includes(facts[1]),'Public phone and email not visible with notice');
+ assert.ok(d.links.includes(facts[2]),'Official public contact source missing');
+}
+
 export function validateStatusSnapshot(d,c,width){
  assert.equal(d.h1.length,1);assert.deepEqual(d.canonical,[root+prefix+c.slug]);assert.ok(d.scroll<=width+1,'Horizontal document overflow');assert.equal(d.viewport,width);
  assert.equal(d.mainCount,1);assert.equal(d.brokenImages,0);assert.ok(d.title.length<=90&&d.title.includes('Texas Defined'));assert.ok(d.description.length>=50&&d.description.length<=160,'Meta description outside bounds');
  assert.equal(/\bnoindex\b/i.test(d.robots),c.globalNoindex);assert.equal(/\bnoindex\b/i.test(d.googlebot),c.googleNoindex);
  const link=u=>d.links.includes(u)||d.links.includes(root+u);
+ validateContactNotice(d,c);
  assert.ok(link('/county/'+c.county),'County return missing');
  if(c.held){
   assert.equal(d.activeSeason,0);assert.ok(d.schema.includes('WebPage')&&!d.schema.includes('SportsTeam')&&!d.schema.includes('FAQPage'));
@@ -34,8 +59,8 @@ export function validateStatusSnapshot(d,c,width){
   }else{
    assert.equal(c.slug,'mesquite-ptaa');assert.equal(d.h1[0].trim(),'Mesquite PTAA football');
    assert.equal(d.description,MESQUITE_PTAA_FOOTBALL_STATUS.description);assert.ok(d.title.includes(MESQUITE_PTAA_FOOTBALL_STATUS.title));
-   for(const u of ['originalAlignment','alignmentRevisionIndex','revisedAlignment','schoolSource','schoolDirectory','reporting','volleyballBracket','volleyballResults','boardArchive','campusContact'])assert.ok(link(MESQUITE_PTAA_FOOTBALL_STATUS[u]),u);
-   assert.match(d.main,/April 1 revision/);assert.match(d.main,/do not establish every 2026 game/);assert.match(d.main,/separate volleyball record is not football participation/);assert.match(d.main,/No school-issued varsity game record confirms either date/);assert.match(d.main,/campus address is not a confirmed football stadium/);
+   for(const u of ['originalAlignment','alignmentRevisionIndex','revisedAlignment','schoolSource','schoolDirectory','reporting','volleyballBracket','volleyballResults','boardArchive','campusContact','physicalEducation'])assert.ok(link(MESQUITE_PTAA_FOOTBALL_STATUS[u]),u);
+   assert.match(d.main,/April 1 revision/);assert.match(d.main,/do not establish every 2026 game/);assert.match(d.main,/separate volleyball record is not football participation/);assert.match(d.main,/No school-issued varsity game record confirms either date/);assert.match(d.main,/campus address is not a confirmed football stadium/);assert.match(d.main,/physical education curriculum/);assert.match(d.main,/not a campus varsity football schedule or record/);
   }
   if(['mesquite-ptaa','pathway-academy','pawnee','priddy','san-antonio-legacy','san-perlita','utopia'].includes(c.slug))assert.match(d.main,/evidence reviewed: December 25, 2026 UTC/);
   if(c.held)assert.match(d.main,/Targeted visitor and source review: December 27, 2026 UTC/);
@@ -57,6 +82,25 @@ export function bootstrap(){
  assert.equal(new Set(cases.map(x=>x.slug)).size,9);assert.deepEqual(widths,[1366,390,320]);
  const c=cases[1],s=statusFor(c.slug);const d={h1:[s.heading],canonical:[root+prefix+c.slug],scroll:320,viewport:320,mainCount:1,brokenImages:0,title:s.title+' | Texas Defined',description:s.description,robots:'noindex, follow',googlebot:'noindex, follow',schema:'WebPage',activeSeason:0,main:normalize([s.identity,...s.sections.flat(),'Targeted evidence reviewed: December 25, 2026 UTC','Targeted visitor and source review: December 27, 2026 UTC'].join(' ')),links:[...s.sources,...s.internal].map(x=>x[1])};validateStatusSnapshot(d,c,320);
  for(const mutate of [x=>x.scroll=400,x=>x.viewport=390,x=>x.h1.push('duplicate'),x=>x.canonical=[],x=>x.schema+=' SportsTeam',x=>x.activeSeason=1,x=>x.robots='index',x=>x.googlebot='index',x=>x.links.pop(),x=>x.description='',x=>x.main='fake',x=>x.main=x.main.replace('Targeted visitor and source review: December 27, 2026 UTC',''),x=>x.mainCount=0,x=>x.brokenImages=1]){const b=structuredClone(d);mutate(b);assert.throws(()=>validateStatusSnapshot(b,c,320));}
+ // Exact contact evidence, negative controls and alias/canonical exemption.
+ for(const [slug,facts] of Object.entries(contactFacts)){
+  const c=cases.find(x=>x.slug===slug),st=statusFor(slug);
+  const body=st?normalize(st.sections.flat().join(' ')):normalize(readFileSync('src/routes/texas-high-school-football-teams_.$slug.lazy.tsx','utf8').split('function MesquitePtaaStatus()')[1].split('function StandardFootballPage()')[0]);
+  const links=st?st.sources.map(x=>x[1]):[MESQUITE_PTAA_FOOTBALL_STATUS.campusContact];
+  const snapshot={main:body,links};validateContactNotice(snapshot,c);
+  const notice='Texas Defined requested clarification';
+  for(const alter of [
+   x=>x.main=x.main.replace(notice,'Unverified outreach'),
+   x=>x.main=x.main.replaceAll(facts[0],'000-000-0000'),
+   x=>x.main=x.main.replaceAll(facts[1],'wrong@example.invalid'),
+   x=>x.links=x.links.filter(y=>y!==facts[2]),
+   x=>x.main=repeatedContactSlugs.has(slug)?x.main.replace('requested clarification more than once','requested clarification'):x.main.replace('requested clarification and','requested clarification more than once and')
+  ]){const bad=structuredClone(snapshot);alter(bad);assert.throws(()=>validateContactNotice(bad,c));}
+ }
+ for(const slug of ['san-antonio-legacy','southwest-legacy']){
+  const c=cases.find(x=>x.slug===slug),st=statusFor(slug);const d={main:st?normalize(st.sections.flat().join(' ')):'Southwest Legacy Titans Football',links:[]};validateContactNotice(d,c);
+  assert.throws(()=>validateContactNotice({...d,main:d.main+' Texas Defined requested clarification'},c));
+ }
  const alias=statusFor('san-antonio-legacy');assert.ok(alias.sections.some(([,p])=>p.includes('not a varsity schedule, verified win–loss record, or certification of a second team')));
  const lazy=readFileSync('src/routes/texas-high-school-football-teams_.$slug.lazy.tsx','utf8');const mesquite=lazy.slice(lazy.indexOf('function MesquitePtaaStatus()'),lazy.indexOf('function StandardFootballPage()'));assert.match(mesquite,/<article className=/);assert.doesNotMatch(mesquite,/<\/?main(?:\s|>)/);
  const head=readFileSync('src/routes/texas-high-school-football-teams_.$slug.tsx','utf8');assert.ok(head.includes('title: editorial?.seo?.title ?? defaultTitle'));assert.ok(!head.includes("slug === 'southwest-legacy' ?"));
