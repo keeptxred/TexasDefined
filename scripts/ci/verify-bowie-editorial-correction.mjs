@@ -103,6 +103,12 @@ for(const change of [
 const original={slug:BOWIE_REVIEW_SLUG,body:before,updatedAt:"2026-08-27"};
 const fixed=ensureRemoteEvergreenSourceFallback(original);assert.equal(fixed.updatedAt,BOWIE_REVIEWED_AT);assert.deepEqual(fixed.body,correction);assert.equal(ensureRemoteEvergreenSourceFallback(fixed),fixed);
 const future={...original,updatedAt:"2027-01-01"};assert.equal(ensureRemoteEvergreenSourceFallback(future).updatedAt,future.updatedAt);
+const noDate={slug:BOWIE_REVIEW_SLUG,body:before};const noDateFixed=ensureRemoteEvergreenSourceFallback(noDate);assert.equal(noDateFixed.updatedAt,BOWIE_REVIEWED_AT);assert.deepEqual(noDateFixed.body,correction);
+const ordinary={slug:"sam-houston-texas-life-legacy",body:[{type:"paragraph",text:"Existing content"}]};
+const ordinaryFixed=ensureRemoteEvergreenSourceFallback(ordinary);assert.ok(ordinaryFixed.sourceUrl);assert.equal(Object.hasOwn(ordinaryFixed,"updatedAt"),false);assert.equal(ensureRemoteEvergreenSourceFallback(ordinaryFixed),ordinaryFixed);
+const ordinaryDate={...ordinary,updatedAt:"2026-08-27"};assert.equal(ensureRemoteEvergreenSourceFallback(ordinaryDate).updatedAt,ordinaryDate.updatedAt);
+const ordinaryEmptyDate={...ordinary,updatedAt:""};assert.equal(ensureRemoteEvergreenSourceFallback(ordinaryEmptyDate).updatedAt,"");
+const ungoverned={slug:"unrelated-article",body:ordinary.body};assert.equal(ensureRemoteEvergreenSourceFallback(ungoverned),ungoverned);
 const drift=structuredClone(original);drift.body.at(-1).items.push("New source");const retained=ensureRemoteEvergreenSourceFallback(drift);assert.equal(retained.body,drift.body);assert.equal(retained.updatedAt,drift.updatedAt);
 assert.ok(mapper.includes("const blocks = applyReviewedBowieRemoteCorrection(slug, seguinBlocks);"));assert.ok(mapper.includes("const reviewedBowie = blocks !== seguinBlocks;"));
 console.log("Bowie original-reader preimage, primary evidence, source-panel and date guard, idempotence, exact scope, five changed-input negatives verified.");

@@ -103,7 +103,8 @@ for (const marker of [
   'const sourceName = article.sourceName?.trim() || fallback.name;',
   'const sourceUrl = article.sourceUrl?.trim() || fallback.url;',
   '{ type: "heading" as const, text: SOURCES_HEADING }',
-  'return { ...article, sourceName, sourceUrl, body, ...(updatedAt ? { updatedAt } : {}) };',
+  'if (updatedAt !== article.updatedAt) return { ...article, sourceName, sourceUrl, body, updatedAt };',
+  'return { ...article, sourceName, sourceUrl, body };',
 ]) {
   if (!fallbackText.includes(marker)) throw new Error(`Compact evergreen source fallback is missing marker: ${marker}`);
 }

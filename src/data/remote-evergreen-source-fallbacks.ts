@@ -68,5 +68,7 @@ export function ensureRemoteEvergreenSourceFallback(article: Article): Article {
       ];
 
   if (sourceName === article.sourceName && sourceUrl === article.sourceUrl && body === article.body && updatedAt === article.updatedAt) return article;
-  return { ...article, sourceName, sourceUrl, body, ...(updatedAt ? { updatedAt } : {}) };
+  // Only this reviewed content correction can advance the prior modification date.
+  if (updatedAt !== article.updatedAt) return { ...article, sourceName, sourceUrl, body, updatedAt };
+  return { ...article, sourceName, sourceUrl, body };
 }
