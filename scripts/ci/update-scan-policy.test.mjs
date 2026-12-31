@@ -1564,7 +1564,7 @@ test('held reader browser scope is an isolated four-case registration and expect
   }
 });
 
-test('native offline skip-to-content keyboard regression (desktop and mobile)', {skip:process.env.GITHUB_ACTIONS!=='true'||process.env.GITHUB_WORKFLOW!=='Merge Gate',timeout:90000},async()=>{
+test('native offline skip-to-content keyboard regression (desktop and mobile)', {skip:process.env.GITHUB_ACTIONS!=='true'||process.env.GITHUB_WORKFLOW!=='Merge Gate',timeout:150000},async()=>{
   const {spawn}=await import('node:child_process');
   const {createServer}=await import('node:http');
   const {once}=await import('node:events');
@@ -1590,7 +1590,15 @@ test('native offline skip-to-content keyboard regression (desktop and mobile)', 
   const allocator=createServer();allocator.listen(0,'127.0.0.1');await once(allocator,'listening');const driverPort=allocator.address().port;await new Promise(r=>allocator.close(r));
   const driver=spawn(executable,['--port='+driverPort,'--allowed-ips=127.0.0.1'],{stdio:'ignore'});
   const base='http://127.0.0.1:'+driverPort;
-  async function command(path,method='GET',body){const response=await fetch(base+path,{method,headers:{'Content-Type':'application/json'},...(body===undefined?{}:{body:JSON.stringify(body)}),signal:AbortSignal.timeout(10000)});const payload=await response.json();assert.ok(response.ok&&!payload.value?.error,JSON.stringify(payload));return payload.value;}
+  async function command(path,method='GET',body){
+    // Chromium creation is comparatively expensive on loaded hosted runners. Bound only
+    // the initial session handshake separately; all keyboard and assertion calls retain 10s.
+    const timeoutMs=path==='/session'&&method==='POST'?35000:10000;
+    let response;
+    try{response=await fetch(base+path,{method,headers:{'Content-Type':'application/json'},...(body===undefined?{}:{body:JSON.stringify(body)}),signal:AbortSignal.timeout(timeoutMs)});}
+    catch(error){throw new Error(`Offline ChromeDriver ${method} ${path} failed within ${timeoutMs}ms (${error?.name??'Error'}: ${error?.message??'unknown'}; cause ${error?.cause?.code??'none'})`,{cause:error});}
+    const payload=await response.json();assert.ok(response.ok&&!payload.value?.error,JSON.stringify(payload));return payload.value;
+  }
   try{
     let ready=false;
     for(let i=0;i<50;i++){try{if((await command('/status')).ready){ready=true;break;}}catch{}await new Promise(r=>setTimeout(r,100));}
