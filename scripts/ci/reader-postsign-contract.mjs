@@ -10,6 +10,11 @@ const EXPECTED_PUSH = [
   "src/data/remote-evergreen-authority-sources.ts",
   "src/data/remote-evergreen-authority-sources.test.ts",
   "src/data/remote-evergreen-source-fallbacks.ts",
+  "src/data/bowie-remote-editorial-correction.ts",
+  "src/data/audie-murphy-remote-editorial-correction.ts",
+  "src/data/remote-evergreen-internal-links.ts",
+  "scripts/ci/verify-bowie-editorial-correction.mjs",
+  "scripts/ci/verify-audie-editorial-correction.mjs",
   "src/data/fixtures/texas-gateway-index-readiness.ts",
   "public/sitemap-evergreen.xml",
   "src/data/articles-remote.ts",
@@ -30,6 +35,12 @@ const EXPECTED_PR = [
   "src/data/remote-evergreen-authority-sources.test.ts",
   "src/data/remote-evergreen-source-fallbacks.ts",
   "src/data/articles-remote.ts",
+  "src/data/bowie-remote-editorial-correction.ts",
+  "src/data/audie-murphy-remote-editorial-correction.ts",
+  "src/data/remote-evergreen-internal-links.ts",
+  "scripts/ci/verify-bowie-editorial-correction.mjs",
+  "scripts/ci/verify-audie-editorial-correction.mjs",
+  "scripts/ci/watch-bowie-audie-original-value-sources.mjs",
   "src/data/fixtures/texas-gateway-index-readiness.ts",
   "public/sitemap-evergreen.xml",
   "src/data/queries.ts",
@@ -73,7 +84,7 @@ export function assertEvergreenPostsignContract({receiver,ordinary,selector,prio
   const path=original.replace('*','-authority');
   assert.equal(selectScope(plan([path]),HEAD).evergreen,true,`Former push path lost signed coverage: ${path}`);
  }
- for(const path of ['docs/editorial.md','src/routes/sub/sitemap-foo.ts','src/routes/sitemap-foo.tsx','src/routes/sitemap/foo.ts','src/routes/articleXslug.tsx','src/routes/authors.$author.tsx','src/data/fixtures/texas-gateway-index-readiness-other.ts','public/sitemap-evergreen-other.xml']){
+ for(const path of ['docs/editorial.md','src/routes/sub/sitemap-foo.ts','src/routes/sitemap-foo.tsx','src/routes/sitemap/foo.ts','src/routes/articleXslug.tsx','src/routes/authors.$author.tsx','src/data/fixtures/texas-gateway-index-readiness-other.ts','public/sitemap-evergreen-other.xml','scripts/ci/watch-bowie-audie-original-value-sources.mjs']){
   assert.equal(selectScope(plan([path]),HEAD).evergreen,false,`Unrelated path gained signed coverage: ${path}`);
  }
  for(const path of ['scripts/ci/reader-postsign-scope.mjs','scripts/ci/reader-postsign-worker.mjs','scripts/ci/reader-postsign.test.mjs'])
@@ -85,7 +96,7 @@ export function assertEvergreenPostsignContract({receiver,ordinary,selector,prio
  const on=receiver.split(/^permissions:/m)[0].split('on:\n')[1]??'';
  assert.deepEqual([...on.matchAll(/^  ([A-Za-z_]+):/gm)].map(x=>x[1]),['schedule','pull_request','workflow_call','workflow_dispatch'],'Unexpected evergreen trigger or independent push fanout');
  assert.deepEqual(paths(section(receiver,'pull_request')),EXPECTED_PR,'Former evergreen PR coverage changed');
- assert.equal(section(receiver,'schedule').split('\n').filter(x=>/^\s+- cron:/.test(x)).join('\n'),"    - cron: '17 14 1 1,4,7,10 *'",'Quarterly source cadence changed');
+ assert.equal(section(receiver,'schedule').split('\n').filter(x=>/^\s+- cron:/.test(x)).join('\n'),"    - cron: '17 14 1 1,4,7,10 *'\n    - cron: '17 14 8 * *'",'Quarterly reader and monthly source-only cadences changed');
  assert.equal(section(receiver,'workflow_dispatch').trim(),'workflow_dispatch:','Manual entrypoint changed');
  const reusable=section(receiver,'workflow_call');
  for(const line of ["    inputs:","      protected_source_sha:","        type: string","        required: true"])marker(reusable,line,'Exact signed reusable input missing');
@@ -94,6 +105,13 @@ export function assertEvergreenPostsignContract({receiver,ordinary,selector,prio
  marker(preflight,'        run: node scripts/ci/validate-remote-evergreen-authority-sources.mjs','Existing PR source check missing');
  marker(preflight,'        run: node scripts/ci/verify-blue-bell-history-authority.mjs','Existing PR Blue Bell check missing');
  assert.ok(!/--live|verify-remote-evergreen-production\.mjs/.test(preflight),'PR source job must not run production probes');
+ marker(preflight,"    if: ${{ github.event_name != 'schedule' || github.event.schedule != '17 14 8 * *' }}",'Monthly source-only job must not run reader preflight');
+ marker(preflight,'        run: node scripts/ci/watch-bowie-audie-original-value-sources.mjs --self-test','PR source-watch controls missing');
+ marker(receiver,"  group: remote-evergreen-production-${{ github.ref }}${{ github.event_name == 'schedule' && github.event.schedule == '17 14 8 * *' && '-source-watch' || '' }}",'Monthly source-only work must not cancel signed reader verification');
+ const monthly=section(receiver,'monthly-source-watch');
+ marker(monthly,"    if: ${{ github.event_name == 'schedule' && github.event.schedule == '17 14 8 * *' }}",'Source watch must run only its monthly schedule');
+ marker(monthly,'      - run: node scripts/ci/watch-bowie-audie-original-value-sources.mjs','Exact source-watch executable missing');
+ assert.ok(!/verify-remote-evergreen-production|--live|wait-for-protected-production|reader-postsign-worker/.test(monthly),'Monthly source watch must never replay reader verification or production deployment');
  const live=section(receiver,'verify-production');
  marker(live,"    if: ${{ github.event_name != 'pull_request' }}",'Never live-check on PR');
  marker(live,'    needs: validate-cohort','PR/source acceptance dependency lost');

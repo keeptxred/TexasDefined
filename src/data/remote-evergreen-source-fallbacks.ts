@@ -1,5 +1,7 @@
 import type { Article } from "./types";
+import { applyReviewedBowieRemoteCorrection, BOWIE_REVIEWED_AT } from "./bowie-remote-editorial-correction";
 import { applyReviewedSeguinRemoteCorrection } from "./seguin-remote-editorial-correction.ts";
+import { applyReviewedAudieRemoteCorrection } from "./audie-murphy-remote-editorial-correction.ts";
 
 type EvergreenPrimarySource = Readonly<{ name: string; url: string }>;
 
@@ -39,6 +41,7 @@ function hasSourcesSection(article: Article) {
  * source metadata and richer source sections always win.
  */
 export function ensureRemoteEvergreenSourceFallback(article: Article): Article {
+  article = applyReviewedAudieRemoteCorrection(article);
   const fallback = remoteEvergreenPrimarySourceFallbacks[article.slug];
   if (!fallback) return article;
 
@@ -46,12 +49,17 @@ export function ensureRemoteEvergreenSourceFallback(article: Article): Article {
   const sourceUrl = article.sourceUrl?.trim() || fallback.url;
   // Correct this exact reviewed slug at canonical delivery convergence,
   // including legacy/local records that never passed the remote mapper.
-  const reviewedBody = applyReviewedSeguinRemoteCorrection(article.slug, article.body);
+  const seguinBody = applyReviewedSeguinRemoteCorrection(article.slug, article.body);
+  const reviewedBody = applyReviewedBowieRemoteCorrection(article.slug, seguinBody);
+  const reviewedBowie = reviewedBody !== seguinBody;
+  const updatedAt = reviewedBowie && (!article.updatedAt || article.updatedAt.slice(0,10) < BOWIE_REVIEWED_AT) ? BOWIE_REVIEWED_AT : article.updatedAt;
   // Blue Bell and Seguín have governed linked source panels. Never recreate
   // the plain-text heading after removing the reviewed legacy list, because
   // it suppresses the real panel. Keep unrecognized/extra source entries.
   const body = hasSourcesSection(article) || article.slug === "blue-bell-ice-cream-brenham-texas-history"
     || article.slug === "juan-seguin-tejano-texas-revolution"
+    || article.slug === "audie-murphy-texas-war-hero-actor"
+    || article.slug === "james-bowie-texas-alamo-life-legend"
     ? reviewedBody
     : [
         ...reviewedBody,
@@ -59,6 +67,8 @@ export function ensureRemoteEvergreenSourceFallback(article: Article): Article {
         { type: "list" as const, items: [`${sourceName}: ${sourceUrl}`] },
       ];
 
-  if (sourceName === article.sourceName && sourceUrl === article.sourceUrl && body === article.body) return article;
+  if (sourceName === article.sourceName && sourceUrl === article.sourceUrl && body === article.body && updatedAt === article.updatedAt) return article;
+  // Only this reviewed content correction can advance the prior modification date.
+  if (updatedAt !== article.updatedAt) return { ...article, sourceName, sourceUrl, body, updatedAt };
   return { ...article, sourceName, sourceUrl, body };
 }
