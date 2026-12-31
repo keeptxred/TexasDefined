@@ -1228,13 +1228,21 @@ const TexasHighSchoolFootballPlayoffBracketsRoute =
     id: '/texas-high-school-football-playoff-brackets',
     path: '/texas-high-school-football-playoff-brackets',
     getParentRoute: () => rootRouteImport,
-  } as any)
+  } as any).lazy(() =>
+    import('./routes/texas-high-school-football-playoff-brackets.lazy').then(
+      (d) => d.Route,
+    ),
+  )
 const TexasHighSchoolFootballMatchupsRoute =
   TexasHighSchoolFootballMatchupsRouteImport.update({
     id: '/texas-high-school-football-matchups',
     path: '/texas-high-school-football-matchups',
     getParentRoute: () => rootRouteImport,
-  } as any)
+  } as any).lazy(() =>
+    import('./routes/texas-high-school-football-matchups.lazy').then(
+      (d) => d.Route,
+    ),
+  )
 const TexasHighSchoolFootballIsdsRoute =
   TexasHighSchoolFootballIsdsRouteImport.update({
     id: '/texas-high-school-football-isds',
@@ -2113,7 +2121,11 @@ const TexasHighSchoolFootballMatchupsSlugRoute =
     id: '/texas-high-school-football-matchups_/$slug',
     path: '/texas-high-school-football-matchups/$slug',
     getParentRoute: () => rootRouteImport,
-  } as any)
+  } as any).lazy(() =>
+    import('./routes/texas-high-school-football-matchups_.$slug.lazy').then(
+      (d) => d.Route,
+    ),
+  )
 const TexasHighSchoolFootballIsdsSlugRoute =
   TexasHighSchoolFootballIsdsSlugRouteImport.update({
     id: '/texas-high-school-football-isds_/$slug',
