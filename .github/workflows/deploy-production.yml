@@ -620,7 +620,7 @@ jobs:
               # rejected stale-source attempt 2. Only the immutable original
               # attempt 1 job may qualify; never treat a retry as publication.
               # Dec30 Moody 52813514087 likewise requires original attempt 1.
-              if [[ "$prior_run" == '43509240362' || "$prior_run" == '52813514087' ]]; then
+              if [[ "$prior_run" == '43509240362' || "$prior_run" == '52813514087' || "$prior_run" == '52927872404' ]]; then
                 jobs_json="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$prior_run/attempts/1/jobs?per_page=100")"
               else
                 jobs_json="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$prior_run/jobs?per_page=100")"

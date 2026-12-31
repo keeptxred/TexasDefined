@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { baselineFromLedger, buildChangePlan, REPRESENTATIVE_PATHS, PAGE_BUDGET, TEXAS_CULTURE_AUTHORITY_PAGES } from './production-change-scope.mjs';
 import { readerSeoDescriptionValid, READER_SEO_DESCRIPTIONS, READER_SEO_LANDMARKS, readerSeoPaths, readerSeoBrowserSpecs } from './reader-seo-release-scope.mjs';
-import { HELD_READER_BROWSER_REGISTRATION, HELD_READER_BROWSER_COMBINED_REGISTRATION, HELD_READER_KEYBOARD_REPAIR, HELD_READER_KEYBOARD_CUMULATIVE, HELD_READER_EXPECTED, HELD_READER_PATHS, validateHeldReaderEvidence } from './held-history-reader-browser-proof.mjs';
+import { HELD_READER_BROWSER_REGISTRATION, HELD_READER_BROWSER_COMBINED_REGISTRATION, HELD_READER_KEYBOARD_REPAIR, HELD_READER_KEYBOARD_CUMULATIVE, HELD_READER_KEYBOARD_RECOVERY, HELD_READER_KEYBOARD_RECOVERY_CUMULATIVE, HELD_READER_EXPECTED, HELD_READER_PATHS, validateHeldReaderEvidence } from './held-history-reader-browser-proof.mjs';
 import { PROACTIVE_SCOPE_FILE, PROACTIVE_READER_GROUPS } from './reader-seo-proactive-scope.mjs';
 import { ARTICLE_PROOF_FILE, ARTICLE_PROOF_REGISTRATION, ARTICLE_META, ARTICLE_SOURCE, ADSENSE_ARTICLE_PROOF, ADSENSE_ARTICLE_REGISTRATION, ADSENSE_FRONTIER_CUMULATIVE_REGISTRATION, ADSENSE_ARTICLE_FOOTER, validateArticleProof, BATTLESHIP_DIAGNOSTIC_FILE, BATTLESHIP_DIAGNOSTIC_REGISTRATION, BATTLESHIP_CUMULATIVE_REGISTRATION, ANGI_HYDRATION_REPAIR_FILES, ANGI_CUMULATIVE_REGISTRATION, BATTLESHIP_RELATED_REPAIR_FILES, BATTLESHIP_RELATED_CUMULATIVE_REGISTRATION } from './reader-article-metadata-scope.mjs';
 import { verifyChangedPages, assertKatyFootballContents, assertLoneStarFootballContents, assertPortArthurFestivalGateFacts, assertCompleted2026EventFacts, galvestonFactsDate, galvestonEditorialDate } from './verify-changed-production-pages.mjs';
@@ -1534,7 +1534,7 @@ test('eleven article AdSense content refresh is an exact separate 18-case regist
 });
 
 test('held reader browser scope is an isolated four-case registration and expects noindex',()=>{
-  for(const files of [HELD_READER_BROWSER_REGISTRATION,HELD_READER_BROWSER_COMBINED_REGISTRATION,HELD_READER_KEYBOARD_REPAIR,HELD_READER_KEYBOARD_CUMULATIVE]){
+  for(const files of [HELD_READER_BROWSER_REGISTRATION,HELD_READER_BROWSER_COMBINED_REGISTRATION,HELD_READER_KEYBOARD_REPAIR,HELD_READER_KEYBOARD_CUMULATIVE,HELD_READER_KEYBOARD_RECOVERY,HELD_READER_KEYBOARD_RECOVERY_CUMULATIVE]){
     assert.deepEqual(readerSeoPaths(files),HELD_READER_PATHS);
     assert.deepEqual(readerSeoPaths([...files].reverse()),HELD_READER_PATHS);
     assert.throws(()=>readerSeoPaths([...files,'src/routes/corporate-events.tsx']),/exact four-path/);
@@ -1551,6 +1551,8 @@ test('held reader browser scope is an isolated four-case registration and expect
   assert.deepEqual([...HELD_READER_KEYBOARD_CUMULATIVE].sort(),[...cumulativeKeyboard].sort());
   assert.deepEqual(buildChangePlan({baseline:'02bc3fa89e9ef05e5a85267a2ed38e875b1a51b0',head:'2a044d5eb42e9deae9c732f885e7a2d5c06c35f2',changedFiles:cumulativeKeyboard}).readerSeoPages,HELD_READER_PATHS);
   assert.deepEqual(buildChangePlan({changedFiles:HELD_READER_KEYBOARD_REPAIR}).readerSeoPages,HELD_READER_PATHS);
+  const recoveryExtra=["scripts/ci/verify-prior-deploy-job-eligibility.mjs","scripts/ci/verify-prior-deploy-job-eligibility.test.mjs",".github/workflows/deploy-production.yml"];
+  for(const [files,expected] of [[HELD_READER_KEYBOARD_RECOVERY,[...HELD_READER_KEYBOARD_REPAIR,...recoveryExtra]],[HELD_READER_KEYBOARD_RECOVERY_CUMULATIVE,[...cumulativeKeyboard,...recoveryExtra]]]){assert.deepEqual([...files].sort(),[...expected].sort());assert.deepEqual(buildChangePlan({changedFiles:files}).readerSeoPages,HELD_READER_PATHS);}
   const cases=readerSeoBrowserSpecs(HELD_READER_PATHS);assert.equal(cases.length,4);
   assert.equal(cases.filter(c=>c.width===1366).length,2);assert.equal(cases.filter(c=>c.width===390).length,2);
   assert.deepEqual(readerSeoPaths(['src/routes/article.$slug.tsx']),[]);

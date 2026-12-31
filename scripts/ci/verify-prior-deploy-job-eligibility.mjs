@@ -479,6 +479,16 @@ export function qualifyPriorDeployJob(payload) {
     }
   }
   const failures = steps.filter((step) => step.conclusion === 'failure').map((step) => step.name);
+  // Exact Dec31 published held-reader keyboard failure, original assets only.
+  const dec31Held = {runId:52927872404,jobId:163863222644,attempt:1,sourceSha:'2a044d5eb42e9deae9c732f885e7a2d5c06c35f2',workerVersion:'ed73393f-73c5-4f19-87ff-5389d8fc4b90',failedStep:'Verify scoped reader SEO in current signed Chrome',handoff:'Preserve old/new asset delivery evidence and next-release handoff',browser:'Preserve exact scoped reader SEO browser evidence'};
+  if(job.run_id===dec31Held.runId || job.id===dec31Held.jobId){
+    if(job.run_id!==dec31Held.runId || job.id!==dec31Held.jobId || job.run_attempt!==dec31Held.attempt || job.head_sha!==dec31Held.sourceSha || job.conclusion!=='failure' || failures.length!==1 || failures[0]!==dec31Held.failedStep || [dec31Held.handoff,dec31Held.browser].some(name=>steps.filter(s=>s.name===name).length!==1 || steps.find(s=>s.name===name)?.conclusion!=='success')) throw Error('Dec31 held original assets reject altered run/job/attempt/source/failure or handoff evidence');
+    const root=readFileSync('src/routes/__root.tsx','utf8');
+    const proof=readFileSync('scripts/ci/held-history-reader-browser-proof.mjs','utf8');
+    const regression=readFileSync('scripts/ci/update-scan-policy.test.mjs','utf8');
+    if(!root.includes('<main id="main" tabIndex={-1} className="min-h-screen flex-1">') || !proof.includes('assert.ok(d.keyboardSkipFocused&&d.keyboardSkipReached') || !proof.includes('[1366,390].map(width=>({path,origin:') || !regression.includes('native offline skip-to-content keyboard regression (desktop and mobile)') || !regression.includes('OFFLINE_NATIVE_SKIP')) throw Error('Dec31 held original assets require actual keyboard source repair and strict four-case browser proof');
+    return {eligible:true,mode:'exact-dec31-held-keyboard-original-assets-only',exactRun:dec31Held.runId,requiredSourceSha:dec31Held.sourceSha,requiredWorkerVersion:dec31Held.workerVersion,criticalChecks:CRITICAL.length,permittedFailures:failures,priorReleaseStillFailed:true};
+  }
   // Exact Dec30 failed Moody visitor marker: published Worker and original-byte
   // proof passed, but both origins rejected the lowercase (unqualified) assertion.
   // This can recover immutable source-bound assets only; the prior release remains failed.
