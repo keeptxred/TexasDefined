@@ -19,7 +19,7 @@ const B039_HELD_STATUS = {
       ],
       [
         "Can a family plan for Pathway varsity football in 2027?",
-        "Not from the 2026 announcement alone. The school’s athletics page and 2026–27 enrollment and school calendar are useful for campus information, but the prior junior-high schedule and the school’s stated desire to return are not a new varsity schedule. Before traveling, confirm the sport level, kickoff, venue and admission directly with the school or host; the school’s enrollment page lists its public office at 432-213-6986. No 2027 fixture or venue is verified here."
+        "Not from the 2026 announcement alone. The school’s athletics page and 2026–27 enrollment and school calendar are useful for campus information, but the prior junior-high schedule and the school’s stated desire to return are not a new varsity schedule. Before traveling, confirm the sport level, kickoff, venue and admission directly with the school or host; the school’s enrollment page lists its public office at 432-213-6986. No 2027 fixture or venue is verified here. Texas Defined requested clarification and had not received a response as of December 31, 2026. For the latest varsity football information, contact the Pathway Academy office at 432-213-6986 or info@pathwayhc.org."
       ]
     ],
     "sources": [
@@ -42,6 +42,10 @@ const B039_HELD_STATUS = {
       [
         "Pathway Academy 2026–27 official enrollment, grades and campus contact",
         "https://www.pathwayhc.org/enrollment"
+      ],
+      [
+        "Pathway Academy public school contact (office phone and email)",
+        "https://www.pathwayhc.org/contact-us"
       ],
       [
         "KOSA preseason coach and player interviews (August 12, 2026)",
@@ -115,7 +119,7 @@ const B039_HELD_STATUS = {
       ],
       [
         "Is a current school football schedule published?",
-        "Pawnee ISD’s public athletics page, reviewed December 25 and again December 27, 2026 UTC, lists volleyball, cross-country, basketball, track and field, powerlifting, golf and tennis, but does not provide a varsity football schedule. The district's campus calendar and athletics contacts are the appropriate places to check current fixtures. Its August 11, September 8, October 13 and November 10 board agendas contain no explicit varsity football decision; they do not establish what was discussed under general reports. Missing listings or agenda items are not proof of nonparticipation. A Runge ISD 2026 schedule PDF lists a planned away varsity game at Pawnee on October 30 at 7:30 p.m. Central, and lists a separate Stinger game at Pawnee at 5 p.m. These are schedule entries only; they establish neither actual play nor a cancellation, forfeit or score."
+        "Pawnee ISD’s public athletics page, reviewed December 25, 27 and 31, 2026 UTC, lists volleyball, cross-country, basketball, track and field, powerlifting, golf and tennis, but does not provide a varsity football schedule. The district's campus calendar and athletics contacts are the appropriate places to check current fixtures. Its August 11, September 8, October 13, November 10 and December 8 regular board agendas contain no explicit varsity football decision; they do not establish what was discussed under general reports. The December 15 hearing concerned the district’s financial accountability rating, not football. Missing listings or agenda items are not proof of nonparticipation. A Runge ISD 2026 schedule PDF lists a planned away varsity game at Pawnee on October 30 at 7:30 p.m. Central, and lists a separate Stinger game at Pawnee at 5 p.m. These are schedule entries only; they establish neither actual play nor a cancellation, forfeit or score."
       ],
       [
         "What happened on September 18?",
@@ -123,7 +127,7 @@ const B039_HELD_STATUS = {
       ],
       [
         "Can I use the posted October 30 matchup to plan a visit?",
-        "No. The Runge schedule is a past planning document, not confirmation that the varsity game happened. Its separate Stinger listing also cannot be used as a varsity result. Start with Pawnee ISD’s athletics page and public school contact; the linked athletics page currently separates junior-high and high-school schedules for other sports. Ask for an explicit varsity schedule, grade level and host venue before relying on any future matchup. This page does not claim ticket availability or a home field."
+        "No. The Runge schedule is a past planning document, not confirmation that the varsity game happened. Its separate Stinger listing also cannot be used as a varsity result. Texas Defined requested clarification and had not received a response as of December 31, 2026. For the latest varsity football information, contact the Pawnee ISD campus office at 361-456-7256 or pawnee@pawneeisd.net. Its athletics page currently separates junior-high and high-school schedules for other sports. Ask for an explicit varsity schedule, grade level and host venue before relying on any future matchup. This page does not claim ticket availability or a home field."
       ]
     ],
     "sources": [
@@ -143,6 +147,8 @@ const B039_HELD_STATUS = {
         "Pawnee ISD public board agenda archive",
         "https://meetings.boardbook.org/Public/Organization/1961"
       ],
+      ["Pawnee ISD December 8 regular meeting agenda","https://meetings.boardbook.org/Public/Agenda/1961?meeting=776680"],
+      ["Pawnee ISD December 15 financial accountability hearing agenda","https://meetings.boardbook.org/Public/Agenda/1961?meeting=777452"],
       [
         "Benavides ISD athletics (opponent official site)",
         "https://www.benavidesisd.net/departments/athletics"
@@ -195,7 +201,7 @@ const B039_HELD_STATUS = {
       ],
       [
         "What is known about the 2026 season?",
-        "Brownwood News reporter Derrick Stuckly reported in preseason previews of Mullin (August 15, 2026) and Blanket (August 20, updated August 27) that Priddy had canceled its season; the Blanket report attributed the decision to insufficient players. These are reports by the same journalist, not separate school confirmations. Zephyr ISD’s official schedule identifies the other District 12 teams. An indexed secondary schedule nonetheless lists a September 17 Moran fixture with a 1–0 entry. Benjamin ISD’s official calendar instead scheduled Benjamin varsity football at Moran that day at 7:30 p.m. Central, with a separate junior-high contest at 5 p.m. Brownwood News’s September 19 results reported a 55–0 Benjamin win over Moran. The school calendar establishes the planned matchup, not the final score or an official Priddy cancellation. We found no school-issued confirmation of Priddy’s disputed fixture or of the reported season cancellation, and we do not treat the secondary 1–0 listing as a completed game or record."
+        "Brownwood News reporter Derrick Stuckly reported in preseason previews of Mullin (August 15, 2026) and Blanket (August 20, updated August 27) that Priddy had canceled its season; the Blanket report attributed the decision to insufficient players. These are reports by the same journalist, not separate school confirmations. Zephyr ISD’s official schedule identifies the other District 12 teams. An indexed secondary schedule nonetheless lists a September 17 Moran fixture with a 1–0 entry. Benjamin ISD’s official calendar instead scheduled Benjamin varsity football at Moran that day at 7:30 p.m. Central, with a separate junior-high contest at 5 p.m. Brownwood News’s September 19 results and an Associated Press roundup both reported a 55–0 Benjamin win over Moran. NFHS Network’s indexed team listings identify a varsity Benjamin–Moran broadcast at 7:30 p.m. Central on September 17, with a separate earlier middle-school event. We did not view the recording. The school calendar establishes the planned matchup; the broadcast listing and published results support the different opponent, not a complete Priddy season decision. We found no school-issued confirmation of Priddy’s disputed fixture or of the reported season cancellation, and we do not treat the secondary 1–0 listing as a completed game or record."
       ],
       [
         "How can readers verify an update?",
@@ -203,7 +209,7 @@ const B039_HELD_STATUS = {
       ],
       [
         "Where should spectators check before visiting Priddy?",
-        "Use the official school athletics page and district site; Priddy ISD lists its main office at 325-966-3323. Ask for a dated varsity football fixture, location and admission information before making travel plans. Neither a preseason cancellation report nor the disputed Moran listing establishes a current event. The campus address is not a verified stadium entrance."
+        "Texas Defined requested clarification and had not received a response as of December 31, 2026. For the latest varsity football information, contact Priddy ISD’s main office at 325-966-3323 or use its publicly listed superintendent’s institutional email, david.coker@priddyisd.net. Ask for a dated varsity football fixture, location and admission information before making travel plans. Neither a preseason cancellation report nor the disputed Moran listing establishes a current event. The campus address is not a verified stadium entrance."
       ]
     ],
     "sources": [
@@ -220,6 +226,9 @@ const B039_HELD_STATUS = {
       ["Benjamin ISD September 17 varsity calendar event at Moran","https://www.benjaminisd.net/event_view?calIDref=c_9a840a42408579eb60a09588349f86c012b9a4fb2938d0df7d3bfe66e1205f05%40group.calendar.google.com&eventDate=2026-09-17&event_id=087j2ifcpcrs0o465ghb2k4omk&feed_type=google"],
       ["Benjamin ISD September 17 junior-high calendar event at Moran","https://www.benjaminisd.net/event_view?calIDref=c_9a840a42408579eb60a09588349f86c012b9a4fb2938d0df7d3bfe66e1205f05%40group.calendar.google.com&eventDate=2026-09-17&event_id=5fh723m1b072ichm01bc5c3hs3&feed_type=google"],
       ["Brownwood News: September 19 results report","https://www.brownwoodnews.com/2026/09/19/local-high-school-football-standings-after-week-4/"],
+      ["Associated Press September 17–19 results report","https://www.nbcdfw.com/news/sports/hs-sports/big-game-friday-texas-high-school-football-scores-for-sept-17-19/4078611/"],
+      ["NFHS Network Moran football broadcast listing (not a viewed recording)","https://get.nfhsnetwork.com/schools/moran-high-school-el-paso-tx/football"],
+      ["Priddy ISD superintendent’s official contact","https://www.priddyisd.net/page/superintendent"],
       ["Priddy ISD historical schedule, August 6, 2025","https://www.priddyisd.net/article/2341739"],
       ["Priddy ISD current athletics and athletic handbook","https://www.priddyisd.net/athletics"],
       ["Priddy ISD official campus information and office","https://www.priddyisd.net/"]
@@ -304,11 +313,11 @@ const B039_HELD_STATUS = {
       ],
       [
         "Does school information establish a current varsity tackle football season?",
-        "No current varsity tackle football fixture or result has been confirmed. The district athletics directory, checked December 25 and again December 27, 2026 UTC, identifies boys’ and girls’ athletics coordinators but does not publish a varsity tackle football schedule or final result. Flag football material is not evidence of a varsity tackle team. The published June 29 board minutes include an athletics report heading but record no decision about varsity tackle football. The public board archive also lists September 14, October 5, November 9, November 18 and December 7 meeting minutes previously reviewed without a decisive football decision or result. The December 14 entry lists a notice and agenda, not published minutes. These source limitations are not proof of a game cancellation, forfeit or season cancellation."
+        "No current varsity tackle football fixture or result has been confirmed. The district athletics directory, checked December 25 and again December 27, 2026 UTC, identifies boys’ and girls’ athletics coordinators but does not publish a varsity tackle football schedule or final result. Flag football material is not evidence of a varsity tackle team. The published June 29 board minutes include an athletics report heading but record no decision about varsity tackle football. The public board archive also lists September 14, October 5, November 9, November 18 and December 7 meeting minutes previously reviewed without a decisive football decision or result. As of December 31, the December 14 entry still lists a notice and agenda, not published minutes. The agenda includes future athletic tournaments and an athletics extracurricular report, without identifying a varsity tackle football decision. The district home page currently links middle-school and varsity basketball schedules; those separate sports do not establish football participation. These source limitations are not proof of a game cancellation, forfeit or season cancellation."
       ],
       [
         "How should a reader verify future updates?",
-        "Check a revised UIL alignment or an official school-issued varsity record. The district’s high-school listing identifies grades 9–12 at 22987 Trojan Drive, San Perlita, TX 78590; the elementary and middle schools share that address. To avoid confusing grade levels or flag and tackle competition, confirm the varsity tackle team, game date and host venue with the high school at 956-248-5250 before making plans. We withhold schedules, scores, season records and any assertion of a restart until appropriate evidence exists."
+        "Check a revised UIL alignment or an official school-issued varsity record. The district’s high-school listing identifies grades 9–12 at 22987 Trojan Drive, San Perlita, TX 78590; the elementary and middle schools share that address. Texas Defined requested clarification and had not received a response as of December 31, 2026. For the most up-to-date information about grade level, game dates and venues, contact the school office at 956-248-5250 or use the publicly listed campus principal’s school email, asoliz@spisd.org, before making plans. We withhold schedules, scores, season records and any assertion of a restart until appropriate evidence exists."
       ]
     ],
     "sources": [
@@ -337,7 +346,8 @@ const B039_HELD_STATUS = {
         "https://www.spisd.org/"
       ],
       ["UIL alphabetical realignment table (original, page 27)", "https://www.realignment.uiltexas.org/alignments/2026/Alpha_26-28.pdf#page=27"],
-      ["San Perlita ISD public board archive (agendas and minutes)", "https://meetings.boardbook.org/Public/Organization/2203"]
+      ["San Perlita ISD public board archive (agendas and minutes)", "https://meetings.boardbook.org/Public/Organization/2203"],
+      ["December 14 board agenda (not approved minutes)", "https://meetings.boardbook.org/Public/Agenda/2203?meeting=777650"]
     ],
     "internal": [
       [

@@ -259,7 +259,7 @@ function B039HeldStatus({ status }: { status: NonNullable<ReturnType<typeof getB
 }
 
 function MesquitePtaaStatus() {
-  const { description, originalAlignment, alignmentRevisionIndex, revisedAlignment, schoolSource, campusContact, schoolDirectory, reporting, volleyballBracket, volleyballResults, boardArchive } = MESQUITE_PTAA_FOOTBALL_STATUS;
+  const { description, originalAlignment, alignmentRevisionIndex, revisedAlignment, schoolSource, campusContact, schoolDirectory, reporting, volleyballBracket, volleyballResults, boardArchive, physicalEducation } = MESQUITE_PTAA_FOOTBALL_STATUS;
   return (
     <article className="mx-auto max-w-3xl px-4 py-12">
       <p className="eyebrow">2026 varsity football status</p>
@@ -270,11 +270,11 @@ function MesquitePtaaStatus() {
       <h2 className="mt-8 text-xl font-bold">Did Mesquite PTAA play varsity football in 2026?</h2>
       <p className="mt-2 leading-7">The February alignment listed Mesquite PTAA in Class 3A Division II, District 6. UIL’s official archive identifies an April 1 revision; the revised District 6 roster lists six schools and excludes Mesquite PTAA. The original District 6 placement is historical, not a current assignment. A September 1 Abilene Reporter-News report separately says Mesquite PTAA canceled varsity football games. The revised UIL placement is verified; the sources do not establish every 2026 game or confirm a full-season varsity record. We do not publish a schedule, results, record or home venue without confirmation. An opponent’s early listing alone does not establish that a game was played or canceled.</p>
       <h2 className="mt-8 text-xl font-bold">Did Mesquite PTAA leave all UIL athletics?</h2>
-      <p className="mt-2 leading-7">The April revision applies to football, not every sport. UIL’s official 2026 volleyball playoff page links its results partner’s bracket, which lists Pioneer Technology &amp; Arts Academy–Mesquite as District 9 runner-up against Leonard in the October 29–31 bi-district round. That separate volleyball record is not football participation. The school board minutes reviewed from March 30, July 16, August 14, November 12 and December 7 do not independently establish the varsity football season’s status; absence of an item from published minutes is not proof of nonparticipation.</p>
+      <p className="mt-2 leading-7">The April revision applies to football, not every sport. UIL’s official 2026 volleyball playoff page links its results partner’s bracket, which lists Pioneer Technology &amp; Arts Academy–Mesquite as District 9 runner-up against Leonard in the October 29–31 bi-district round. That separate volleyball record is not football participation. The school board minutes reviewed from March 30, July 16, August 14, November 12 and December 7 do not independently establish the varsity football season’s status; absence of an item from published minutes is not proof of nonparticipation. The campus’s Sports link checked December 31 leads to the district’s physical education curriculum; it describes sports and fitness opportunities but is not a campus varsity football schedule or record.</p>
       <h2 className="mt-8 text-xl font-bold">Are the October 2 or October 30 dates verified?</h2>
       <p className="mt-2 leading-7">No school-issued varsity game record confirms either date for this campus. We do not treat an early opponent listing, the original football alignment or a different Mesquite school’s schedule as proof of a game, cancellation or forfeit. Readers should not rely on either date as a verified football event.</p>
       <h2 className="mt-8 text-xl font-bold">Where can visitors confirm a future game?</h2>
-      <p className="mt-2 leading-7">Start with the official PTAA Mesquite Oates contact page, which lists the school office at 972-375-9672. Select the middle/high school, not Mesquite Elementary. Confirm a dated varsity fixture, host venue and admission directly before traveling. The campus address is not a confirmed football stadium and we have not verified a future game or ticket availability.</p>
+      <p className="mt-2 leading-7">Texas Defined requested clarification and had not received a response as of December 31, 2026. For the latest varsity football information, contact the PTAA Mesquite Oates campus office at 972-375-9672 or infomesquiteoates@ptaa.org. Select the middle/high school, not Mesquite Elementary. Confirm a dated varsity fixture, host venue and admission directly before traveling. The campus address is not a confirmed football stadium and we have not verified a future game or ticket availability.</p>
       <p className="mt-4 text-sm text-muted-foreground">Targeted campus identity and UIL revised-alignment evidence reviewed: December 25, 2026 UTC. Full-season football participation remains unverified.</p>
       <p className="mt-2 text-sm text-muted-foreground">Targeted visitor and source review: December 27, 2026 UTC. Prior alignment and season evidence dates are retained.</p>
       <ul className="mt-6 list-disc space-y-2 pl-5">
@@ -284,6 +284,7 @@ function MesquitePtaaStatus() {
         <li><a className="underline" href={schoolDirectory}>NCES Mesquite PTAA campus identity (2025–26 directory)</a></li>
         <li><a className="underline" href={schoolSource}>PTAA Mesquite campus information</a></li>
         <li><a className="underline" href={campusContact}>PTAA Mesquite Oates official middle/high-school contact</a></li>
+        <li><a className="underline" href={physicalEducation}>PTAA district physical education curriculum (not a varsity schedule)</a></li>
         <li><a className="underline" href={reporting}>Abilene Reporter-News report of canceled charter-school varsity games (September 1)</a></li>
         <li><a className="underline" href={volleyballBracket}>UIL official 2026 3A Division II volleyball bracket</a></li>
         <li><a className="underline" href={volleyballResults}>UIL results partner’s volleyball playoff record (separate sport)</a></li>
