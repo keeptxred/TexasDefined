@@ -1,0 +1,55 @@
+name: Draft diagnostic - exact held history postimage four cases
+on:
+  pull_request:
+    types: [opened]
+    branches: [main]
+    paths:
+      - '.github/workflows/draft-held-history-four-case-readonly.yml'
+      - 'scripts/diagnostics/held-history-four-case-readonly.mjs'
+permissions:
+  contents: read
+jobs:
+  diagnostic:
+    if: github.run_attempt == 1 && github.event.pull_request.draft == true && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'diagnostic/held-history-4case-postimage-20261231' && github.event.pull_request.base.sha == '588febd32a5fdcf2b657d61974955f8a24d12c0b'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Exact one-commit draft scope
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = '588febd32a5fdcf2b657d61974955f8a24d12c0b'
+          expected="$(printf '%s\n' '.github/workflows/draft-held-history-four-case-readonly.yml' 'scripts/diagnostics/held-history-four-case-readonly.mjs')"
+          test "$(git diff --name-only HEAD^ HEAD | LC_ALL=C sort)" = "$expected"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Offline exact scope and metrics controls
+        run: node scripts/diagnostics/held-history-four-case-readonly.mjs --self-test
+      - name: Pinned free browser optics in disposable runner only
+        shell: bash
+        run: |
+          set -euo pipefail
+          browser="$(command -v google-chrome || command -v chromium || command -v chromium-browser)"
+          test -n "$browser"
+          "$browser" --version
+          npm install --prefix "$RUNNER_TEMP/td-held-reader-diagnostic" --no-save --no-package-lock --ignore-scripts --no-audit --no-fund playwright-core@1.56.1 axe-core@4.10.3
+      - name: Four exact public page reads and local accessibility diagnostics
+        shell: bash
+        run: |
+          set -euo pipefail
+          browser="$(command -v google-chrome || command -v chromium || command -v chromium-browser)"
+          CHROME_BIN="$browser" PLAYWRIGHT_CORE_PATH="$RUNNER_TEMP/td-held-reader-diagnostic/node_modules/playwright-core" AXE_CORE_PATH="$RUNNER_TEMP/td-held-reader-diagnostic/node_modules/axe-core" node scripts/diagnostics/held-history-four-case-readonly.mjs | tee "$RUNNER_TEMP/held-history-diagnostic-report.json"
+      - name: Preserve diagnostic report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: held-history-four-case-readonly
+          path: ${{ runner.temp }}/held-history-diagnostic-report.json
+          if-no-files-found: warn
+          retention-days: 7
