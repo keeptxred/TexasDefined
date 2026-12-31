@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { baselineFromLedger, buildChangePlan, REPRESENTATIVE_PATHS, PAGE_BUDGET, TEXAS_CULTURE_AUTHORITY_PAGES } from './production-change-scope.mjs';
 import { readerSeoDescriptionValid, READER_SEO_DESCRIPTIONS, READER_SEO_LANDMARKS, readerSeoPaths, readerSeoBrowserSpecs } from './reader-seo-release-scope.mjs';
-import { HELD_READER_BROWSER_REGISTRATION, HELD_READER_BROWSER_COMBINED_REGISTRATION, HELD_READER_EXPECTED, HELD_READER_PATHS, validateHeldReaderEvidence } from './held-history-reader-browser-proof.mjs';
+import { HELD_READER_BROWSER_REGISTRATION, HELD_READER_BROWSER_COMBINED_REGISTRATION, HELD_READER_KEYBOARD_REPAIR, HELD_READER_KEYBOARD_CUMULATIVE, HELD_READER_EXPECTED, HELD_READER_PATHS, validateHeldReaderEvidence } from './held-history-reader-browser-proof.mjs';
 import { PROACTIVE_SCOPE_FILE, PROACTIVE_READER_GROUPS } from './reader-seo-proactive-scope.mjs';
 import { ARTICLE_PROOF_FILE, ARTICLE_PROOF_REGISTRATION, ARTICLE_META, ARTICLE_SOURCE, ADSENSE_ARTICLE_PROOF, ADSENSE_ARTICLE_REGISTRATION, ADSENSE_FRONTIER_CUMULATIVE_REGISTRATION, ADSENSE_ARTICLE_FOOTER, validateArticleProof, BATTLESHIP_DIAGNOSTIC_FILE, BATTLESHIP_DIAGNOSTIC_REGISTRATION, BATTLESHIP_CUMULATIVE_REGISTRATION, ANGI_HYDRATION_REPAIR_FILES, ANGI_CUMULATIVE_REGISTRATION, BATTLESHIP_RELATED_REPAIR_FILES, BATTLESHIP_RELATED_CUMULATIVE_REGISTRATION } from './reader-article-metadata-scope.mjs';
 import { verifyChangedPages, assertKatyFootballContents, assertLoneStarFootballContents, assertPortArthurFestivalGateFacts, assertCompleted2026EventFacts, galvestonFactsDate, galvestonEditorialDate } from './verify-changed-production-pages.mjs';
@@ -1534,12 +1534,12 @@ test('eleven article AdSense content refresh is an exact separate 18-case regist
 });
 
 test('held reader browser scope is an isolated four-case registration and expects noindex',()=>{
-  for(const files of [HELD_READER_BROWSER_REGISTRATION,HELD_READER_BROWSER_COMBINED_REGISTRATION]){
+  for(const files of [HELD_READER_BROWSER_REGISTRATION,HELD_READER_BROWSER_COMBINED_REGISTRATION,HELD_READER_KEYBOARD_REPAIR,HELD_READER_KEYBOARD_CUMULATIVE]){
     assert.deepEqual(readerSeoPaths(files),HELD_READER_PATHS);
     assert.deepEqual(readerSeoPaths([...files].reverse()),HELD_READER_PATHS);
     assert.throws(()=>readerSeoPaths([...files,'src/routes/corporate-events.tsx']),/exact four-path/);
     assert.throws(()=>readerSeoPaths([...files,files[0]]),/exact four-path/);
-    for(const f of files.slice(1))assert.throws(()=>readerSeoPaths(files.filter(x=>x!==f)),/exact four-path/);
+    for(const f of files.slice(1)){if(files===HELD_READER_KEYBOARD_CUMULATIVE&&f==="src/routes/__root.tsx")continue;assert.throws(()=>readerSeoPaths(files.filter(x=>x!==f)),/exact four-path/);}
   }
   // Exact cumulative production diff from the last signed Worker, not a self-referential manifest-only test.
   const deployedFiles=[".github/workflows/verify-remote-evergreen-production.yml","scripts/ci/held-history-reader-browser-proof.mjs","scripts/ci/reader-postsign-contract.mjs","scripts/ci/reader-seo-release-scope.mjs","scripts/ci/update-scan-policy.test.mjs","scripts/ci/verify-held-history-hero-evidence.mjs","scripts/ci/verify-reader-seo-production.mjs","scripts/ci/verify-remote-evergreen-production.mjs","src/data/held-history-hero-evidence.ts","src/data/queries.ts","src/routes/article.$slug.tsx"];
@@ -1547,6 +1547,10 @@ test('held reader browser scope is an isolated four-case registration and expect
   const cumulativePlan=buildChangePlan({baseline:'02bc3fa89e9ef05e5a85267a2ed38e875b1a51b0',head:'837e5f20e53abaa9e3d2a24c26cb1165a212084f',changedFiles:deployedFiles});
   assert.deepEqual(cumulativePlan.readerSeoPages,HELD_READER_PATHS);
   assert.throws(()=>buildChangePlan({changedFiles:deployedFiles.filter(x=>x!=='scripts/ci/reader-postsign-contract.mjs')}),/exact eleven-path/);
+  const cumulativeKeyboard=[...deployedFiles,"src/routes/__root.tsx"];
+  assert.deepEqual([...HELD_READER_KEYBOARD_CUMULATIVE].sort(),[...cumulativeKeyboard].sort());
+  assert.deepEqual(buildChangePlan({baseline:'02bc3fa89e9ef05e5a85267a2ed38e875b1a51b0',head:'2a044d5eb42e9deae9c732f885e7a2d5c06c35f2',changedFiles:cumulativeKeyboard}).readerSeoPages,HELD_READER_PATHS);
+  assert.deepEqual(buildChangePlan({changedFiles:HELD_READER_KEYBOARD_REPAIR}).readerSeoPages,HELD_READER_PATHS);
   const cases=readerSeoBrowserSpecs(HELD_READER_PATHS);assert.equal(cases.length,4);
   assert.equal(cases.filter(c=>c.width===1366).length,2);assert.equal(cases.filter(c=>c.width===390).length,2);
   assert.deepEqual(readerSeoPaths(['src/routes/article.$slug.tsx']),[]);
@@ -1556,4 +1560,58 @@ test('held reader browser scope is an isolated four-case registration and expect
     assert.doesNotThrow(()=>validateHeldReaderEvidence(path,d));
     for(const bad of [{robots:['index, follow']},{keyboardSkipFocused:false},{keyboardSkipReached:false},{overflow:true},{heroHeight:900},{hrefs:[]},{modified:'2026-12-31'},{image:{...d.image,license:'wrong'}},{schemaTypes:[]},{pageErrors:['React error']},{emptyMainControls:1},{socialDescriptions:['wrong','wrong']}])assert.throws(()=>validateHeldReaderEvidence(path,{...d,...bad}));
   }
+});
+
+test('native offline skip-to-content keyboard regression (desktop and mobile)', {skip:process.env.GITHUB_ACTIONS!=='true'||process.env.GITHUB_WORKFLOW!=='Merge Gate',timeout:90000},async()=>{
+  const {spawn}=await import('node:child_process');
+  const {createServer}=await import('node:http');
+  const {once}=await import('node:events');
+  const {existsSync}=await import('node:fs');
+  const {join}=await import('node:path');
+  const main=text('src/routes/__root.tsx').match(/<main id="main" tabIndex=\{-1\} className="min-h-screen flex-1">/g);
+  assert.equal(main?.length,1,'Root must expose one focusable main without adding a sequential tab stop');
+  const header=text('src/components/layout/Header.tsx');
+  assert.match(header,/<a href="#main"[^>]*>[\s\S]*?brand\.copy\.skipToContent/);
+  const fixture=createServer((req,res)=>{
+    assert.equal(req.method,'GET');
+    const valid=req.url==='/corrected', negative=req.url==='/negative';
+    if(!valid&&!negative){res.writeHead(404);res.end();return;}
+    const markup=main[0].replace(' tabIndex={-1}',valid?' tabindex="-1"':'');
+    res.writeHead(200,{'Content-Type':'text/html','Cache-Control':'no-store'});
+    res.end('<!doctype html><html><head><title>Offline keyboard fixture</title></head><body><a href="#main">Skip to content</a><nav><a href="#nav">Navigation</a></nav>'+markup+'<h1>Reader</h1><a href="#reader">Reader link</a></main></body></html>');
+  });
+  fixture.listen(0,'127.0.0.1');await once(fixture,'listening');
+  const port=fixture.address().port;
+  const executable=process.env.CHROMEWEBDRIVER&&existsSync(join(process.env.CHROMEWEBDRIVER,'chromedriver'))?join(process.env.CHROMEWEBDRIVER,'chromedriver'):execFileSync('which',['chromedriver'],{encoding:'utf8'}).trim();
+  const chrome=execFileSync('which',['google-chrome'],{encoding:'utf8'}).trim();
+  // Discover a loopback-only free driver port. No remote browser, network or real website.
+  const allocator=createServer();allocator.listen(0,'127.0.0.1');await once(allocator,'listening');const driverPort=allocator.address().port;await new Promise(r=>allocator.close(r));
+  const driver=spawn(executable,['--port='+driverPort,'--allowed-ips=127.0.0.1'],{stdio:'ignore'});
+  const base='http://127.0.0.1:'+driverPort;
+  async function command(path,method='GET',body){const response=await fetch(base+path,{method,headers:{'Content-Type':'application/json'},...(body===undefined?{}:{body:JSON.stringify(body)}),signal:AbortSignal.timeout(10000)});const payload=await response.json();assert.ok(response.ok&&!payload.value?.error,JSON.stringify(payload));return payload.value;}
+  try{
+    let ready=false;
+    for(let i=0;i<50;i++){try{if((await command('/status')).ready){ready=true;break;}}catch{}await new Promise(r=>setTimeout(r,100));}
+    assert.ok(ready,'ChromeDriver did not become ready');
+    for(const width of [1366,390]){
+      const session=await command('/session','POST',{capabilities:{alwaysMatch:{browserName:'chrome','goog:chromeOptions':{binary:chrome,args:['--headless=new','--no-sandbox','--disable-dev-shm-usage','--disable-background-networking','--disable-extensions','--disable-sync','--no-first-run','--no-default-browser-check']}}}});
+      const prefix='/session/'+session.sessionId;
+      try{
+        await command(prefix+'/window/rect','POST',{width:Math.max(width,500),height:960});
+        await command(prefix+'/goog/cdp/execute','POST',{cmd:'Emulation.setDeviceMetricsOverride',params:{width,height:900,deviceScaleFactor:1,mobile:false}});
+        for(const valid of [false,true]){
+          await command(prefix+'/url','POST',{url:'http://127.0.0.1:'+port+(valid?'/corrected':'/negative')});
+          const evaluate=script=>command(prefix+'/execute/sync','POST',{script,args:[]});
+          assert.equal(await evaluate('return innerWidth'),width);
+          const key=async value=>{await command(prefix+'/actions','POST',{actions:[{type:'key',id:'keyboard',actions:[{type:'keyDown',value},{type:'keyUp',value}]}]});};
+          await key('\uE004');assert.equal(await evaluate("return document.activeElement.getAttribute('href')"),'#main');
+          await key('\uE007');
+          assert.equal(await evaluate('return location.hash'),'#main');
+          assert.equal(await evaluate("return document.activeElement.id==='main'"),valid);
+          if(valid){await key('\uE004');assert.equal(await evaluate("return document.activeElement.getAttribute('href')"),'#reader');}
+          console.log('OFFLINE_NATIVE_SKIP',JSON.stringify({width,corrected:valid,expectedFocusMatched:true}));
+        }
+      }finally{await command(prefix,'DELETE');}
+    }
+  }finally{driver.kill();await new Promise(resolve=>fixture.close(resolve));}
 });
