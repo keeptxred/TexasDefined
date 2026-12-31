@@ -32,7 +32,7 @@ export const statewideMuseumExpansionWave3Destinations: Destination[] = [
     coordinates: { lat: 32.37704, lng: -94.86968 },
     hero: museumPlaceholder("East Texas Oil Museum"),
     bestSeason: "Year-round indoor museum; spring and fall are especially comfortable for combining it with downtown Kilgore and other East Texas oil-history stops.",
-    entryNote: "Kilgore College lists Monday–Saturday 9 a.m.–5 p.m. with final entry at 4 p.m.; closed Sundays. Regular adult admission is $10, children 3–11 $7, and children two and under free; senior and military discounts apply. Admission is purchased at the museum, not online. Check posted holiday closures before travel.",
+    entryNote: "The detailed operator guide/footer lists Monday–Saturday 9 a.m.–5 p.m., while navigation lists Tuesday–Saturday 10 a.m.–5 p.m.; confirm Monday or early-morning access. Last entry is 4 p.m. The holiday notice lists December 31, 2026 and January 1, 2027 as closed. Adults $10, ages 3–11 $7, ages two and under free; tickets sold at the museum.",
     highlights: ["East Texas Oil Field", "1930s boomtown recreation", "Petroleum and drilling history", "Kilgore College campus"],
     body: [
       "The East Texas Oil Museum turns one of the state's biggest economic transformations into a walk-through experience. Rather than explaining the 1930 oil discovery only through text panels, the museum reconstructs the atmosphere of an early boomtown and surrounds visitors with the equipment, businesses, sounds and everyday details that followed the East Texas Oil Field's rapid development.",
@@ -42,7 +42,7 @@ export const statewideMuseumExpansionWave3Destinations: Destination[] = [
     officialUrl: "https://easttexasoilmuseum.kilgore.edu/visit/",
     managingAuthority: "Kilgore College",
     address: "1301 S Henderson Blvd, Kilgore, TX 75662",
-    sourceCheckedAt: "2026-10-17",
+    sourceCheckedAt: "2026-12-31",
   },
   {
     id: "museum-statewide-wave3-prison",
@@ -82,7 +82,7 @@ export const statewideMuseumExpansionWave3Destinations: Destination[] = [
     coordinates: { lat: 30.17987, lng: -96.59389 },
     hero: museumPlaceholder("Texas Cotton Gin Museum"),
     bestSeason: "Fall through spring for comfortable Washington County touring; the annual Cotton Gin Festival adds a special operating-history experience when scheduled.",
-    entryNote: "The museum is currently open Tuesday through Saturday, while guided gin tours run at set times and charge separately from general museum admission. Verify current tour times, engine demonstrations and festival dates before traveling.",
+    entryNote: "Free museum admission Tuesday–Saturday, 10 a.m.–4 p.m. Separate approximately 90-minute gin tours at 10 a.m. or 2 p.m.; adults $8, eligible student/senior/first-responder/veteran rates $6. The 38th annual Cotton Gin Festival is announced April 17, 2027; confirm before travel.",
     highlights: ["1914 Burton Farmers Gin", "Operating cotton-gin machinery", "Texas agricultural history", "National historic engineering landmark"],
     body: [
       "The Texas Cotton Gin Museum is valuable because the central artifact is not a machine removed from its setting: it is the historic Burton Farmers Gin itself. Visitors can see the buildings and equipment where cotton was processed and learn how ginning connected farmers to markets, transportation networks and the wider economy.",
@@ -92,7 +92,7 @@ export const statewideMuseumExpansionWave3Destinations: Destination[] = [
     officialUrl: "https://www.cottonginmuseum.org/",
     managingAuthority: "Texas Cotton Gin Museum / Burton Farmers Gin Association",
     address: "307 N Main St, Burton, TX 77835",
-    sourceCheckedAt: SOURCE_CHECKED_AT,
+    sourceCheckedAt: "2026-12-31",
   },
   {
     id: "museum-statewide-wave3-dairy",
@@ -107,7 +107,7 @@ export const statewideMuseumExpansionWave3Destinations: Destination[] = [
     coordinates: { lat: 33.14079, lng: -95.62048 },
     hero: museumPlaceholder("Southwest Dairy Museum"),
     bestSeason: "Year-round indoor museum; spring and fall are comfortable for combining it with downtown Sulphur Springs and Hopkins County touring.",
-    entryNote: "The museum currently opens to the public on weekdays. Confirm current hours, guided-tour availability and holiday schedules with Southwest Dairy Farmers before making a special trip.",
+    entryNote: "Public museum hours Monday–Friday 9 a.m.–4 p.m. differ from office hours 8 a.m.–5 p.m. Scheduled docent-led tours are available; confirm holiday hours and tour arrangements.",
     highlights: ["Southwestern dairy history", "Pre-electric farm life", "Milk production education", "Hopkins County agriculture"],
     body: [
       "The Southwest Dairy Museum interprets a part of rural Texas history that is easy to overlook once milk reaches a grocery-store cooler. Exhibits show how dairy families worked before widespread rural electrification and explain the tools, routines and processing steps behind milk production.",
@@ -117,7 +117,7 @@ export const statewideMuseumExpansionWave3Destinations: Destination[] = [
     officialUrl: "https://southwestdairyfarmers.com/pages/museum",
     managingAuthority: "Southwest Dairy Farmers",
     address: "1210 Houston St, Sulphur Springs, TX 75482",
-    sourceCheckedAt: SOURCE_CHECKED_AT,
+    sourceCheckedAt: "2026-12-31",
   },
   {
     id: "museum-statewide-wave3-pearce",
@@ -157,7 +157,7 @@ export const statewideMuseumExpansionWave3Destinations: Destination[] = [
     coordinates: { lat: 33.15841, lng: -96.61531 },
     hero: museumPlaceholder("Heard Natural Science Museum & Wildlife Sanctuary"),
     bestSeason: "Fall through spring for the most comfortable trail weather; indoor exhibits keep the destination useful year-round.",
-    entryNote: "The Heard combines indoor museum space with outdoor sanctuary trails, so weather and seasonal programs can affect the experience. Check current hours, trail conditions, admission and special exhibits before visiting.",
+    entryNote: "General admission includes indoor exhibits, gardens and nature trails, but separately ticketed special events are excluded. Indoor exhibits are wheelchair- and stroller-accessible; nature trails are not wheelchair- or walker-accessible. Confirm trail conditions and weather.",
     highlights: ["289-acre nature preserve", "Natural-science exhibits", "Blackland Prairie habitats", "Trails and wildlife viewing"],
     body: [
       "The Heard is not simply a museum building with a nature theme. Its 289-acre sanctuary is part of the institution, allowing visitors to move from exhibits into prairie, wetland, forest and escarpment habitats where conservation becomes something visible rather than abstract.",
@@ -167,7 +167,7 @@ export const statewideMuseumExpansionWave3Destinations: Destination[] = [
     officialUrl: "https://www.heardmuseum.org/",
     managingAuthority: "Heard Natural Science Museum & Wildlife Sanctuary",
     address: "1 Nature Pl, McKinney, TX 75069",
-    sourceCheckedAt: SOURCE_CHECKED_AT,
+    sourceCheckedAt: "2026-12-31",
   },
   {
     id: "museum-statewide-wave3-american-railroad",
@@ -207,7 +207,7 @@ export const statewideMuseumExpansionWave3Destinations: Destination[] = [
     coordinates: { lat: 29.54901, lng: -98.43641 },
     hero: museumPlaceholder("Texas Transportation Museum"),
     bestSeason: "Fall through spring for comfortable outdoor equipment viewing and train rides; indoor displays remain useful year-round.",
-    entryNote: "This volunteer-run museum includes outdoor equipment and operating train experiences, so schedules can vary by day, event and weather. Check the current ticket calendar before arrival.",
+    entryNote: "As checked December 31, 2026, the operator announces closure until planned January 16, 2027 reopening at 9 a.m. Confirm reopening and the date-specific public weekend, weather and train schedule before travel.",
     highlights: ["Operating passenger railroad", "Historic automobiles and fire trucks", "Full-size railroad equipment", "Model railroads"],
     body: [
       "The Texas Transportation Museum treats transportation as a connected technological story. Rail equipment, automobiles, fire trucks, horse-drawn vehicles, tractors and engines show how different forms of mobility overlapped rather than replacing one another overnight.",
@@ -217,7 +217,7 @@ export const statewideMuseumExpansionWave3Destinations: Destination[] = [
     officialUrl: "https://www.txtransportationmuseum.org/",
     managingAuthority: "Texas Transportation Museum",
     address: "11731 Wetmore Rd, San Antonio, TX 78247",
-    sourceCheckedAt: SOURCE_CHECKED_AT,
+    sourceCheckedAt: "2026-12-31",
   },
   {
     id: "museum-statewide-wave3-bosque",
@@ -232,7 +232,7 @@ export const statewideMuseumExpansionWave3Destinations: Destination[] = [
     coordinates: { lat: 31.7766, lng: -97.5857 },
     hero: museumPlaceholder("Bosque Museum"),
     bestSeason: "Year-round museum; spring and fall are particularly comfortable for adding Clifton, Meridian and Bosque County scenic drives.",
-    entryNote: "The museum currently opens Thursday through Sunday with shorter Sunday hours. Confirm current exhibitions, programs and holiday closures before making a special trip.",
+    entryNote: "Operator lists Thursday–Saturday 10 a.m.–5 p.m. and Sunday noon–5 p.m. Confirm current exhibitions and holiday closures.",
     highlights: ["Horn Shelter archaeology", "Norwegian-Texan heritage", "Jacob Olson Log Cabin", "Bosque County history"],
     body: [
       "The Bosque Museum reaches much farther back than the settlement history suggested by many county museums. Archaeological interpretation, including material connected to the Horn Shelter, places Bosque County inside a human story thousands of years old before the galleries move into immigration, settlement and community history.",
@@ -242,7 +242,7 @@ export const statewideMuseumExpansionWave3Destinations: Destination[] = [
     officialUrl: "https://www.bosquemuseum.org/",
     managingAuthority: "Bosque Museum",
     address: "301 S Avenue Q, Clifton, TX 76634",
-    sourceCheckedAt: SOURCE_CHECKED_AT,
+    sourceCheckedAt: "2026-12-31",
   },
   {
     id: "museum-statewide-wave3-czech",
@@ -282,7 +282,7 @@ export const statewideMuseumExpansionWave3Destinations: Destination[] = [
     coordinates: { lat: 32.72295, lng: -99.2947 },
     hero: museumPlaceholder("Old Jail Art Center"),
     bestSeason: "Fall through spring for the easiest Albany and Fort Griffin touring; the galleries themselves are an all-weather stop.",
-    entryNote: "Admission is currently free and the museum closes Sundays, Mondays and major holidays. Verify current exhibitions and public hours before traveling to Albany.",
+    entryNote: "Free admission Tuesday–Saturday 11 a.m.–5 p.m.; Sundays, Mondays and major holidays closed. Public tour requests require operator confirmation.",
     highlights: ["Historic 1878 jail", "Modern and contemporary art", "Asian and Pre-Columbian collections", "Free admission"],
     body: [
       "The Old Jail Art Center is one of the strongest examples in Texas of a small town supporting a museum collection with reach far beyond local history. The original Shackelford County jail remains part of the experience, but later galleries expanded the institution into a serious art center with collections spanning multiple cultures and periods.",
@@ -292,7 +292,7 @@ export const statewideMuseumExpansionWave3Destinations: Destination[] = [
     officialUrl: "https://theojac.org/",
     managingAuthority: "Old Jail Art Center",
     address: "201 S 2nd St, Albany, TX 76430",
-    sourceCheckedAt: SOURCE_CHECKED_AT,
+    sourceCheckedAt: "2026-12-31",
   },
   {
     id: "museum-statewide-wave3-new-braunfels-railroad",
@@ -332,7 +332,7 @@ export const statewideMuseumExpansionWave3Destinations: Destination[] = [
     coordinates: { lat: 29.5605, lng: -95.8076 },
     hero: museumPlaceholder("Rosenberg Railroad Museum"),
     bestSeason: "Fall through spring for comfortable outdoor equipment viewing and historic-district walking; indoor exhibits remain useful year-round.",
-    entryNote: "The museum is an active nonprofit attraction with public programs and events. Confirm current hours, admission and event-related schedule changes on the museum's site before arrival.",
+    entryNote: "Wednesday–Friday 10 a.m.–3 p.m., Saturday 10 a.m.–4 p.m., Sunday 1–4 p.m.; last admission 45 minutes before closing. Published December 31, 2026 closing is 1 p.m.; New Year's Day closed. General admission includes a docent tour; some exhibits are accessible only on that tour. Tickets at museum front desk.",
     highlights: ["Fort Bend railroad history", "Historic rail equipment", "Rosenberg junction history", "Family railroad exhibits"],
     body: [
       "Rosenberg exists where it does largely because of railroads. The museum turns that origin story into a destination, explaining how rail junctions, freight and passenger movement shaped a community that later became part of the rapidly growing Houston metropolitan region.",
@@ -342,7 +342,7 @@ export const statewideMuseumExpansionWave3Destinations: Destination[] = [
     officialUrl: "https://www.rosenbergrrmuseum.org/",
     managingAuthority: "Rosenberg Railroad Museum",
     address: "1921 Avenue F, Rosenberg, TX 77471",
-    sourceCheckedAt: SOURCE_CHECKED_AT,
+    sourceCheckedAt: "2026-12-31",
   },
   {
     id: "museum-statewide-wave3-square-house",
@@ -357,16 +357,16 @@ export const statewideMuseumExpansionWave3Destinations: Destination[] = [
     coordinates: { lat: 35.34611, lng: -101.38028 },
     hero: museumPlaceholder("Carson County Square House Museum"),
     bestSeason: "Spring and fall for the most comfortable outdoor-campus weather; indoor galleries make the museum worthwhile throughout the year.",
-    entryNote: "Texas Historical Commission records list the museum as open daily with shorter Sunday hours. Verify current schedules and gallery access before traveling, particularly around holidays and severe Panhandle weather.",
+    entryNote: "Museum's own notice lists free admission Monday–Saturday 9 a.m.–5 p.m. and Sunday 1–5 p.m. New Year's Day, Easter, Thanksgiving and Christmas closed. Group visits by arrangement; confirm current schedule and weather.",
     highlights: ["Historic Square House", "Panhandle ranching and railroad history", "Multi-building museum campus", "Recorded Texas Historic Landmark"],
     body: [
       "The Square House Museum is much larger in scope than its name suggests. The historic square house is the centerpiece of a campus with additional buildings, galleries and outdoor artifacts that let the institution move from early inhabitants and ranching into railroads, oil development and twentieth-century life on the High Plains.",
       "The preserved buildings make the museum especially valuable for local history because visitors can move through real structures rather than seeing every subject inside a single modern gallery. Art and natural-history material broaden the experience beyond settlement artifacts alone.",
       "Panhandle sits near major east-west travel corridors and Route 66 country, but Carson County can easily be bypassed between Amarillo and farther stops. The museum gives travelers a strong reason to stop in the county and connect local history with a larger Panhandle itinerary."
     ],
-    officialUrl: "https://atlas.thc.texas.gov/Details/4200000323",
+    officialUrl: "https://squarehousemuseum.weebly.com/",
     managingAuthority: "Carson County Square House Museum",
     address: "503 Elsie St, Panhandle, TX 79068",
-    sourceCheckedAt: SOURCE_CHECKED_AT,
+    sourceCheckedAt: "2026-12-31",
   },
 ];
