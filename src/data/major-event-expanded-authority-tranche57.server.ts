@@ -559,7 +559,7 @@ const records: ChristmasAuthorityRecord[] = [
       },
       {
         title: "Understand date-variable tickets",
-        body: "On November 21, the garden listed adult daytime admission at $21.95–$25.95, child ages 3–12 at $17.95–$21.95, and evening general admission at $35–$40 online for ages three and up; under-three admission is free. Evening gate prices are $4 higher. Night Owl entry is $15 from 8:30 to 10 p.m. The $12 online Holiday Cheer evenings are November 26, December 24, 25 and 31, and January 1. Compare admission and available times in official checkout."
+        body: "On November 21, the garden listed adult daytime admission at $21.95–$25.95, child ages 3–12 at $17.95–$21.95, and evening general admission at $35–$40 online for ages three and up; under-three admission is free. Evening gate prices are $4 higher. Night Owl entry is $15 from 8:30 to 10 p.m. The $12 Holiday Cheer rate is available online only for November 26, December 24, 25 and 31, and January 1. Select an eligible date to see the discount at checkout."
       },
       {
         title: "Do not miss the Christmas Village and DeGolyer House",
