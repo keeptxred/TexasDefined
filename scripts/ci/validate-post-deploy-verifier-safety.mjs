@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import { assertEvergreenPostsignContract } from './reader-postsign-contract.mjs';
+import { assertFinancialPostsignContract } from './financial-postsign-contract.mjs';
 const failures = [];
 const workflow = (name) => fs.readFileSync(`.github/workflows/${name}.yml`, 'utf8');
 // This user-authorized cost policy retires blanket feature triggers. Preserve
@@ -162,7 +163,8 @@ for (const name of pathFilteredLive) {
       failures.push(`${name} signed same-ordinary scope contract: ${error.message}`);
     }
   } else {
-    requireMarker(source, '  push:', `${name} must retain existing path-filtered push validation`);
+    noDirectPush(source,name);
+    requireMarker(source, '  workflow_call:', `${name} must use the exact signed ordinary caller`);
   }
   requireMarker(source, 'statuses: read', `${name} must have read-only GitHub status access`);
   const live = source.slice(source.indexOf('  verify-production:'));
@@ -173,6 +175,13 @@ for (const name of pathFilteredLive) {
   const probeAt = live.indexOf('run: node scripts/ci/verify-');
   if (waitAt < 0 || probeAt < 0 || waitAt >= probeAt) failures.push(`${name} must wait *before* probing live production`);
 }
+try {
+  assertFinancialPostsignContract({
+    receivers:{housing:workflow('verify-housing-index-surfaces'),priority:workflow('verify-priority-county-property-production'),mortgage:workflow('verify-local-mortgage-production'),insurance:workflow('verify-local-home-insurance-production')},
+    ordinary:workflow('deploy-production'),selector:fs.readFileSync('scripts/ci/financial-postsign-scope.mjs','utf8'),
+    verifiers:{housing:fs.readFileSync('scripts/ci/verify-housing-index-surfaces.mjs','utf8'),priority:fs.readFileSync('scripts/ci/verify-priority-county-pages.mjs','utf8'),mortgage:fs.readFileSync('scripts/ci/verify-local-mortgage-pages.mjs','utf8'),insurance:fs.readFileSync('scripts/ci/verify-local-home-insurance-pages.mjs','utf8')}
+  });
+} catch(error) { failures.push('Signed same-ordinary financial reader contract: '+error.message); }
 const waitForProduction = fs.readFileSync('scripts/ci/wait-for-protected-production.mjs', 'utf8');
 for (const marker of [
   "context === 'texasdefined-production'",

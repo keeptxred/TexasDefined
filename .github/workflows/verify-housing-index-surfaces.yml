@@ -21,33 +21,19 @@ on:
       - 'src/routes/texas-home-insurance-calculator*.tsx'
       - 'src/data/local-mortgage*'
       - 'src/routes/texas-mortgage-calculator*.tsx'
-  push:
-    branches:
-      - main
-    paths:
-      - '.github/workflows/verify-housing-index-surfaces.yml'
-      - 'scripts/ci/verify-housing-index-surfaces.mjs'
-      - 'scripts/data/validate-phase10-housing-indexing.mjs'
-      - 'src/lib/public-routes.ts'
-      - 'src/routes/sitemap*.ts'
-      - 'src/routes/buying-a-home-in-texas*.tsx'
-      - 'src/data/texas-homebuyer-journey*'
-      - 'src/data/local-property-tax-calculators.ts'
-      - 'src/data/local-property-tax-calculator-page*'
-      - 'src/routes/property-tax-calculator*.tsx'
-      - 'src/data/local-home-affordability*'
-      - 'src/routes/texas-home-affordability-calculator*.tsx'
-      - 'src/data/local-homeownership-cost*'
-      - 'src/routes/texas-homeownership-cost-calculator*.tsx'
-      - 'src/data/local-home-insurance*'
-      - 'src/routes/texas-home-insurance-calculator*.tsx'
-      - 'src/data/local-mortgage*'
-      - 'src/routes/texas-mortgage-calculator*.tsx'
+  workflow_call:
+    inputs:
+      protected_source_sha:
+        description: Exact source SHA from successful ordinary production
+        type: string
+        required: true
   workflow_dispatch:
 
 permissions:
   contents: read
   statuses: read
+  actions: read
+  deployments: read
 
 concurrency:
   group: housing-index-surfaces-${{ github.ref }}
@@ -68,6 +54,8 @@ jobs:
         run: node scripts/data/validate-phase10-housing-indexing.mjs
 
   verify-production:
+    env:
+      POSTSIGN_REQUIRED: ${{ inputs.protected_source_sha != '' }}
     name: Verify 92 live housing planning URLs
     if: ${{ github.event_name != 'pull_request' }}
     needs: validate-contract
@@ -78,10 +66,23 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Bind exact signed ordinary Worker receipt
+        if: inputs.protected_source_sha != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          POST_SIGN_SOURCE_SHA: ${{ inputs.protected_source_sha }}
+        run: node scripts/ci/reader-postsign-worker.mjs --bind
       - name: Wait for this commit's protected production deployment
+        if: inputs.protected_source_sha == ''
         env:
           GH_TOKEN: ${{ github.token }}
           PRODUCTION_COMMIT_SHA: ${{ github.sha }}
         run: node scripts/ci/wait-for-protected-production.mjs
       - name: Verify live HTTP, canonicals, noindex, schema, sitemap and invalid-slug handling
         run: node scripts/ci/verify-housing-index-surfaces.mjs
+      - name: Confirm exact signed source still current
+        if: inputs.protected_source_sha != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          POST_SIGN_SOURCE_SHA: ${{ inputs.protected_source_sha }}
+        run: node scripts/ci/reader-postsign-worker.mjs --close

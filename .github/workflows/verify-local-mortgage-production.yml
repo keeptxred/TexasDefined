@@ -16,28 +16,19 @@ on:
       - 'src/data/local-mortgage-page*.ts'
       - 'src/routes/texas-mortgage-calculator*.tsx'
       - 'src/routes/sitemap*.ts'
-  push:
-    branches:
-      - main
-    paths:
-      - '.github/workflows/verify-local-mortgage-production.yml'
-      - 'scripts/ci/verify-local-mortgage-pages.mjs'
-      - 'scripts/data/validate-local-mortgage-seo.mjs'
-      - 'src/components/calculators/LocalHomeAffordabilityPage.tsx'
-      - 'src/components/calculators/LocalHomeInsurancePage.tsx'
-      - 'src/components/calculators/LocalHomeownershipCostPage.tsx'
-      - 'src/components/calculators/LocalMortgagePage.tsx'
-      - 'src/components/calculators/OfficialMortgageCalculator.tsx'
-      - 'src/data/local-home-affordability.ts'
-      - 'src/data/local-mortgage.ts'
-      - 'src/data/local-mortgage-page*.ts'
-      - 'src/routes/texas-mortgage-calculator*.tsx'
-      - 'src/routes/sitemap*.ts'
+  workflow_call:
+    inputs:
+      protected_source_sha:
+        description: Exact source SHA from successful ordinary production
+        type: string
+        required: true
   workflow_dispatch:
 
 permissions:
   contents: read
   statuses: read
+  actions: read
+  deployments: read
 
 concurrency:
   group: local-mortgage-${{ github.ref }}
@@ -58,6 +49,8 @@ jobs:
         run: node scripts/data/validate-local-mortgage-seo.mjs
 
   verify-production:
+    env:
+      POSTSIGN_REQUIRED: ${{ inputs.protected_source_sha != '' }}
     name: Verify 19 live local mortgage pages
     if: ${{ github.event_name != 'pull_request' }}
     needs: validate-contract
@@ -68,10 +61,23 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Bind exact signed ordinary Worker receipt
+        if: inputs.protected_source_sha != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          POST_SIGN_SOURCE_SHA: ${{ inputs.protected_source_sha }}
+        run: node scripts/ci/reader-postsign-worker.mjs --bind
       - name: Wait for this commit's protected production deployment
+        if: inputs.protected_source_sha == ''
         env:
           GH_TOKEN: ${{ github.token }}
           PRODUCTION_COMMIT_SHA: ${{ github.sha }}
         run: node scripts/ci/wait-for-protected-production.mjs
       - name: Verify local pages, schema, cross-links and sitemap discovery
         run: node scripts/ci/verify-local-mortgage-pages.mjs
+      - name: Confirm exact signed source still current
+        if: inputs.protected_source_sha != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          POST_SIGN_SOURCE_SHA: ${{ inputs.protected_source_sha }}
+        run: node scripts/ci/reader-postsign-worker.mjs --close
