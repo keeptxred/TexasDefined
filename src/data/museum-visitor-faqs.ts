@@ -3941,13 +3941,13 @@ export const museumVisitorFaqs: Record<string, MuseumVisitorFaq[]> = {
   ],
   "texas-maritime-museum-rockport": [
     {
-      "question": "Which Texas Maritime Museum exhibitions were scheduled for fall 2026, and what is offered in early 2027?",
-      "answer": "As checked October 14, 2026, the museum advertises Built for Victory (September 30–December 31, 2026), about World War I wooden shipbuilding along the Texas coast, including Orange, Beaumont, Houston, Aransas Pass and Rockport. The operator says the temporary exhibit is in the Main Exhibit Gallery during regular Tuesday–Saturday hours. The published end date is December 31, 2026; do not assume it continues in 2027. The operator calendar lists free January 4 and 11 Monday noon–1 p.m. Winter Lecture Series programs in the Education Room, not ordinary Monday gallery admission. Confirm the exact event date and current exhibitions.",
-      "verificationUrl": "https://texasmaritimemuseum.org/events/",
+      "question": "Which Texas Maritime Museum exhibitions were scheduled for fall 2026?",
+      "answer": "As checked October 14, 2026, the museum advertises Built for Victory (September 30–December 31, 2026), about World War I wooden shipbuilding along the Texas coast, including Orange, Beaumont, Houston, Aransas Pass and Rockport. The operator says the temporary exhibit is in the Main Exhibit Gallery during regular Tuesday–Saturday hours. The published end date is December 31, 2026; do not assume it continues in 2027. Confirm current exhibitions before traveling.",
+      "verificationUrl": "https://texasmaritimemuseum.org/event/built-for-victory/",
       "questionOrigin": "editorial-research",
-      "questionEvidenceUrl": "https://texasmaritimemuseum.org/events/",
+      "questionEvidenceUrl": "https://texasmaritimemuseum.org/event/built-for-victory/",
       "reviewCycle": "monthly",
-      "reviewed": "2026-12-31"
+      "reviewed": "2026-10-14"
     },
     {
       "question": "What is the museum's 2026 Tides of Freedom exhibition?",
@@ -3987,12 +3987,12 @@ export const museumVisitorFaqs: Record<string, MuseumVisitorFaq[]> = {
     },
     {
       "question": "What are the museum's regular visitor hours?",
-      "answer": "The operator currently lists Tuesday through Saturday, 10 a.m. to 4 p.m. Always recheck for holidays or special-event changes before driving to Rockport.",
-      "verificationUrl": "https://texasmaritimemuseum.org/",
+      "answer": "The operator lists regular gallery hours Tuesday–Saturday 10 a.m.–4 p.m. The operator calendar lists free January 4 and 11 Monday noon–1 p.m. Winter Lecture Series programs in the Education Room, not ordinary Monday gallery admission. Confirm the exact event date, holiday hours and current exhibitions before traveling.",
+      "verificationUrl": "https://texasmaritimemuseum.org/events/",
       "questionOrigin": "editorial-research",
-      "questionEvidenceUrl": "https://texasmaritimemuseum.org/",
+      "questionEvidenceUrl": "https://texasmaritimemuseum.org/events/",
       "reviewCycle": "monthly",
-      "reviewed": "2026-10-12"
+      "reviewed": "2026-12-31"
     },
     {
       "question": "Can a school or group arrange a guided visit?",
