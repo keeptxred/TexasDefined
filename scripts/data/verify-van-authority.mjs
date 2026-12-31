@@ -73,6 +73,20 @@ assert.ok(illustrationBytes.includes(Buffer.from('trainedAlgorithmicMedia')));
 includes('src/routes/destination.$slug.tsx','data-van-museum-editorial-illustration="true"');
 includes('src/routes/destination.$slug.tsx','AI-generated illustration — not an actual museum photograph');
 
+const archivedCongress = 'https://www.govinfo.gov/content/pkg/GPO-CRECB-1932-pt10-v75/pdf/GPO-CRECB-1932-pt10-v75-3.pdf#page=20';
+const archivedCanton1949 = 'https://texashistory.unt.edu/ark:/67531/metapth1585578/m1/1/';
+const assertHistoricalProvenance = dossier=>{
+  for (const source of [archivedCongress, archivedCanton1949]) {
+    assert.equal(dossier.bodyReferences[3].filter(x=>x.href===source).length,1,'Missing or duplicate historic reader source '+source);
+    assert.equal(dossier.authorityGuide.sources.filter(x=>x.url===source).length,1,'Missing or duplicate historical editorial reference '+source);
+  }
+  assert.match(dossier.body[3],/1931 output increased despite unitization and voluntary production limits/);
+  assert.match(dossier.body[3],/Handbook identifies it as the earliest completely unitized petroleum field in Texas and the midcontinent/);
+  assert.match(dossier.body[3],/automated source review could not retrieve the Handbook field entry or the 1949 newspaper/);
+  assert.match(dossier.authorityGuide.sources.find(x=>x.url===archivedCongress).scope,/does not establish first completely unitized field/);
+  assert.match(dossier.authorityGuide.sources.find(x=>x.url===archivedCanton1949).scope,/No fresh full-content or priority claim verification/);
+};
+assertHistoricalProvenance(museum);
 assert.ok(museum.bodyReferences[4].some(x=>x.href.includes('THC_Quarterly_HPD_Jan2024')));
 assert.ok(museum.bodyReferences[5].some(x=>x.href==='/destination/east-texas-oil-museum-kilgore'));
 includes('src/data/city-authority-index.ts', "slug: 'van'");
