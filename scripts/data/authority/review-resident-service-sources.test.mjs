@@ -5,6 +5,9 @@ import { classify, reviewDue, checkEntry, manifest } from './review-resident-ser
 test('exact ten routes and unique official source URLs', () => {
   assert.equal(new Set(manifest.flatMap(row => row.routes)).size, 10);
   assert.equal(new Set(manifest.map(row => row.url)).size, manifest.length);
+  assert.ok(manifest.some(row => row.url.endsWith('/dps-launches-virtual-driver-license-appointments') && row.routes.includes('/texas-drivers-license')));
+  assert.ok(manifest.some(row => row.url.endsWith('/driver-license/oavi') && row.routes.includes('/texas-drivers-license')));
+  assert.ok(manifest.some(row => row.url.endsWith('/photo-id-requirements') && row.routes.includes('/texas-vehicle-registration-renewal')));
   assert.ok(manifest.every(({url}) => ['www.dps.texas.gov','www.texas.gov','www.txdmv.gov','comptroller.texas.gov','www.txdot.gov','gis.puc.texas.gov','opuc.texas.gov','www.puc.texas.gov'].includes(new URL(url).hostname)));
 });
 test('notice changes, source failure and PDF mismatch rather than blindly updating review dates', async () => {
@@ -37,7 +40,7 @@ test('protect high-impact corrections, decision support and readable schema pari
   const checks = [
     ['track-texas-drivers-license', services, ['eight-digit','MMDDYYYY','mailing, not guaranteed doorstep delivery','dLStatus.aspx','Card status decisions','four to five working days','driver-license-eligibility-and-reinstatement','Does a mailed card mean I am eligible to drive?']],
     ['texas-by-texas-txt', services, ['age 18 or older','DPS or TxDMV services until','Account creation and service eligibility are different','i-dont-have-texas-dl-or-id-can-i-still-create-txt-account']],
-    ['texas-drivers-license', common, ['December 9, 2026','coming soon','TexasDLDirect','within 30 days']],
+    ['texas-drivers-license', common, ['December 22, 2026','January 10, 2027','still prospective','paperless','79 and older','CDL virtual transactions','audit number is not required','TexasDLDirect','within 30 days']],
     ['texas-dmv', common, ['County tax office versus a TxDMV Regional Service Center','30 days','is not a buyer\'s title application']],
     ['texas-vehicle-registration', common, ['November 1, 2026','Form 130-U','registration-only option','Texas vehicle record tasks']],
     ['replace-texas-registration-receipt',services,['VTR-275','VTR-60','does not accept emailed','$2 duplicate receipt']],
@@ -46,7 +49,7 @@ test('protect high-impact corrections, decision support and readable schema pari
   for (const [slug,file,markers] of checks) {
     const value = entryText(slug,file);
     for (const marker of markers) assert.ok(value.includes(marker), slug + ': ' + marker);
-    assert.match(value, slug === "track-texas-drivers-license" ? /updated: "December 30, 2026"/ : /updated: "December 17, 2026"/);
+    assert.match(value, slug === "track-texas-drivers-license" ? /updated: "December 30, 2026"/ : slug === "texas-drivers-license" ? /updated: "December 31, 2026"/ : /updated: "December 17, 2026"/);
     assert.match(value,/"?table"?:/);
   }
   const renewal = read('src/components/editorial/VehicleRegistrationRenewalPage.tsx');

@@ -6,7 +6,7 @@ export const parks = [
  {slug:"lake-casa-blanca-international-state-park",name:"Lake Casa Blanca International State Park",facts:["courtesy dock","concrete boat ramps","shoreline"],faq:"Are the concrete boat ramps at Lake Casa Blanca closed?",county:"webb"},
  {slug:"lake-colorado-city-state-park",name:"Lake Colorado City State Park",facts:["Tuesday","Wednesday","self-pay"],faq:"Is Lake Colorado City State Park closed on Tuesdays?",county:"mitchell"},
  {slug:"purtis-creek-state-park",name:"Purtis Creek State Park",facts:["Beaver Slide Trail","primitive","October 23"],faq:"Is Purtis Creek closed entirely for the October and January hunts?",county:"henderson"},
- {slug:"martin-dies-jr-state-park",name:"Martin Dies, Jr. State Park",facts:["Hen House","day-use","charcoal"],faq:"Is the Hen House Ridge boat ramp open?",county:"jasper"},
+ {slug:"martin-dies-jr-state-park",name:"Martin Dies, Jr. State Park",facts:["Gun Slough bridge","December 16","Slough Trail","swim zone","300 and 400 camping loops","Forest Trail","float plan","charcoal"],forbidden:["Hen House day-use remains open","The Hen House DAY-USE area remains open","adjacent Hen House day-use area remains open","anticipated spring 2027 reopening"],faq:"Is the Hen House Ridge boat ramp open?",county:"jasper"},
 ];
 const origins=["https://texasdefined-site.freddy-coppola.workers.dev","https://texasdefined.com"];
 const evidence={version:"tpwd-six-live-v1",sha:process.env.GITHUB_SHA||"",checks:[],failures:[]};
@@ -17,6 +17,7 @@ export function inspectParkHtml(raw,park){
  const h1=decode((html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i)?.[1]||"").replace(/<[^>]*>/g,"")).trim();
  if(h1!==park.name)throw new Error("Wrong or missing park H1: "+h1);
  for(const needle of park.facts)if(!visible.includes(needle.toLowerCase()))throw new Error("Missing current park rule: "+needle);
+ for(const needle of park.forbidden??[])if(visible.includes(needle.toLowerCase()))throw new Error("Obsolete park rule rendered: "+needle);
  if(!visible.includes(park.faq.toLowerCase()))throw new Error("Specific source-linked FAQ not rendered");
  if(!html.includes('href="/county/'+park.county+'"'))throw new Error("Missing county internal link: "+park.county);
  if(!html.includes('href="https://tpwd.texas.gov/state-parks/'))throw new Error("Official TPWD link missing");

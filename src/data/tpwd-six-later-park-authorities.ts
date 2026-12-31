@@ -136,28 +136,34 @@ const PARK_AUTHORITY:Readonly<Record<string,{entryNote:string;body:string[];visi
   ]
 },
   "martin-dies-jr-state-park": {
-  "entryNote": "Hen House boat ramp and its 100/200 campsite loops, restrooms and fish-cleaning station are closed for construction. Hen House day-use remains open. Wood and charcoal fires prohibited; propane cooking allowed.",
+  "entryNote": "As checked December 31, 2026: TPWD closes the area beyond the Hen House Ridge Gun Slough bridge, including the day-use picnic area, swim zone, playground, Slough Trailhead parking, camping loops 100/200, fish-cleaning station and boat ramp. Loops 300/400, Forest Trail, restrooms 3/4, headquarters and store remain open per the notice. Confirm current fire restrictions and launch access with the park.",
   "body": [
     "Martin Dies, Jr. State Park straddles a bayou-and-lake landscape in deep East Texas, where the choice of park unit determines the campground, boat ramp and road approach. Hen House Ridge and Walnut Ridge are not a single undifferentiated lakeshore loop. A visitor planning to paddle or camp needs to select the actual unit and current facility rather than navigate only to a generic 'lake' marker.",
-    "TPWD's September 18, 2026 notice closes the Hen House boat ramp and expects reopening in spring 2027. The same alert says Hen House's 100 and 200 camping loops, restrooms and fish-cleaning station remain closed for construction through February 2027. The adjacent Hen House day-use area remains open. The exact scope matters: the notice does not say the entire state park is unavailable.",
-    "An October 15, 2026 burn ban prohibits wood and charcoal fires but permits containerized cooking fuel stoves such as propane. A visitor with a valid reservation in another open campground must still respect that fire rule. TPWD's campsite categories include full-hookup and electric areas at different locations, and the official inventory includes inconsistent summary totals, so check specific available campsite numbers rather than claim an exact independently reconciled park-wide count.",
-    "For a first trip, choose the intended launch or trail and ask park staff for current conditions at that unit before departure. Historic logging-landscape interpretation, wildlife watching and walks can remain worthwhile while a named boat ramp is closed. Never direct campers toward Hen House construction loops or promise an early reopening on the strength of a projected month."
+    "TPWD's December 10 alert, effective December 16, 2026, extends the closure to the area beyond the Gun Slough bridge on Hen House Ridge. The picnic area, swim zone, playground, roads and Slough Trailhead parking there are unavailable along with the already closed 100 and 200 camping loops, fish-cleaning station and boat ramp. The Slough Trail itself has been closed for repairs since December 1. The park does not say all of Hen House Ridge or the entire state park is closed: the 300 and 400 camping loops, Forest Trail, restrooms 3 and 4, park headquarters and store remain open in that notice. Check before travel; no reopening date appears in the current alert.",
+    "The October 15 wood and charcoal fire restriction was previously published, but it is no longer listed on the December 31 alert page. That omission is not permission to build a fire. Confirm the park's current fire restrictions and cooking equipment rules. Official campsite totals have also conflicted; verify actual reserved site numbers and utility connections rather than inferring site availability from an older park-wide count.",
+    "For a paddling trip, the park's published trail network includes sheltered sloughs, exposed reservoir water and the moving Neches River, so choose a facility and route within the group's experience and verify that the intended launch is open. In cold weather wear a properly fitted life jacket suitable for the conditions, dress for immersion rather than the air temperature, inspect the craft and check currents, wind and water temperature. Leave a float plan with a reliable contact, carry a waterproof means of calling for help and postpone the outing if conditions exceed your skills. TPWD does not rent kayaks or canoes in hazardous conditions. Do not infer a safe winter launch from an old summer map.",
+    "For visitors preferring land, the Forest Trail and available facilities offer an alternative, but verify current maps and alerts before setting out. Ask park staff about current launch status rather than directing campers toward closed Hen House roads. This source check covers the December 31 alert and official paddling guidance, not a fresh reconciliation of older campsite inventory numbers."
   ],
   "visitorFaqs": [
     {
       "question": "Is the Hen House Ridge boat ramp open?",
-      "answer": "No. TPWD lists it closed, with an anticipated spring 2027 reopening rather than a guaranteed date.",
+      "answer": "No. As checked December 31, TPWD includes it in the active closure beyond Gun Slough bridge; the current alert gives no reopening date.",
       "sourceUrl": "https://tpwd.texas.gov/state-parks/martin-dies-jr/alert"
     },
     {
       "question": "Are all Hen House facilities closed?",
-      "answer": "No. The 100 and 200 camping loops, some restrooms and fish-cleaning station are closed, while Hen House day-use remains open.",
+      "answer": "No, but the area beyond Gun Slough bridge is closed, including day-use picnic, swim zone, playground, Slough Trailhead parking, roads, 100/200 camping loops, fish-cleaning station and boat ramp. The 300/400 loops, Forest Trail, restrooms 3/4, headquarters and store remain open in the current notice.",
       "sourceUrl": "https://tpwd.texas.gov/state-parks/martin-dies-jr/alert"
     },
     {
       "question": "Are wood or charcoal campfires permitted?",
-      "answer": "No. The October 15 TPWD burn ban prohibits both; contained cooking fuel stoves are allowed.",
+      "answer": "The October 15 ban appeared in an older notice but is absent from the December 31 alert page. Do not assume it was lifted; contact the park to verify the current fire and cooking restrictions.",
       "sourceUrl": "https://tpwd.texas.gov/state-parks/martin-dies-jr/alert"
+    },
+    {
+      "question": "How should I plan a cold-weather paddle?",
+      "answer": "Use a suitable life jacket, dress for the water temperature, check weather and launch conditions, share a float plan and carry waterproof communication equipment. Choose a route within your skills and avoid closed access; TPWD will not rent craft in hazardous conditions.",
+      "sourceUrl": "https://tpwd.texas.gov/newsmedia/releases/?req=20260319b"
     }
   ]
 },
@@ -165,7 +171,11 @@ const PARK_AUTHORITY:Readonly<Record<string,{entryNote:string;body:string[];visi
 export function applySixLaterTPWDAuthorities(destination:Destination):Destination {
  const patch=PARK_AUTHORITY[destination.slug];
  if(!patch || !/^https:\/\/tpwd\.texas\.gov\/state-parks\//.test(destination.officialUrl??"")) return destination;
- const old=(destination.body??[]).filter(Boolean),combined=old.join(" ");
+ const old=(destination.body??[]).filter(Boolean).filter(text => destination.slug !== "martin-dies-jr-state-park" || ![
+  "TPWD's September 18, 2026 notice closes the Hen House boat ramp and expects reopening in spring 2027. The same alert says Hen House's 100 and 200 camping loops, restrooms and fish-cleaning station remain closed for construction through February 2027. The adjacent Hen House day-use area remains open. The exact scope matters: the notice does not say the entire state park is unavailable.",
+  "An October 15, 2026 burn ban prohibits wood and charcoal fires but permits containerized cooking fuel stoves such as propane. A visitor with a valid reservation in another open campground must still respect that fire rule. TPWD's campsite categories include full-hookup and electric areas at different locations, and the official inventory includes inconsistent summary totals, so check specific available campsite numbers rather than claim an exact independently reconciled park-wide count.",
+  "For a first trip, choose the intended launch or trail and ask park staff for current conditions at that unit before departure. Historic logging-landscape interpretation, wildlife watching and walks can remain worthwhile while a named boat ramp is closed. Never direct campers toward Hen House construction loops or promise an early reopening on the strength of a projected month.",
+ ].includes(text)),combined=old.join(" ");
  return {
   ...destination,
   entryNote:patch.entryNote,
