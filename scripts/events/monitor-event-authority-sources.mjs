@@ -25,6 +25,24 @@ export const OFFICIAL_EVENT_SOURCE_FALLBACKS = Object.freeze({
   '/event/texas-jazz-festival': ['https://www.visitcorpuschristi.com/texas-jazz-festival/'],
   '/event/sandhills-stock-show-rodeo': ['https://ectorcountycoliseum.com/event/sandhills-stock-show-rodeo-2027/'],
 });
+export const EXACT_EVENT_DATE_WITNESSES = Object.freeze({
+  '/event/san-antonio-marathon': {url:'https://sanantoniomarathon.com/', host:'sanantoniomarathon.com', paths:['/'], startDate:'2027-12-03', endDate:'2027-12-05', expected:'December 3–5, 2027', date:/\bDecember\s+3\s*[-–—]\s*5,\s*2027\b/i},
+  '/event/poteet-strawberry-festival': {url:'https://poteetstrawberryfestival.com/home/', host:'poteetstrawberryfestival.com', paths:['/home/','/'], startDate:'2027-04-09', endDate:'2027-04-11', expected:'80th annual / April 9–11, 2027', date:/\bApril\s+9\s*[-–—]\s*11,?\s*2027\b/i, edition:/\b80\s*th\s+annual\b/i},
+});
+// One additional observation from the already fetched same organizer body;
+// never turn a text marker into factual verification or date mutation.
+export function inspectExactEventDateWitness(requestUrl, finalUrl, html) {
+  const owner=Object.values(EXACT_EVENT_DATE_WITNESSES).find(row=>row.url===requestUrl);
+  if(!owner)return null;
+  let final;try{final=new URL(finalUrl);}catch{return {expected:owner.expected,state:'unavailable-final-source-identity'};}
+  if(final.protocol!=='https:'||final.hostname!==owner.host||final.port||final.username||final.password||!owner.paths.includes(final.pathname))return {expected:owner.expected,state:'unavailable-final-source-identity'};
+  const content=html.replace(/<!--[\s\S]*?-->/g,' ').replace(/<(script|style|noscript|template)\b[^>]*>[\s\S]*?<\/\1\s*>/gi,' ')
+    .replace(/<([a-z][a-z0-9]*)\b[^>]*(?:\shidden(?=\s|=|>)|\saria-hidden=["']true["'])[^>]*>[\s\S]*?<\/\1\s*>/gi,' ')
+    .replace(/<[^>]+>/g,' ').replace(/&(?:ndash|mdash);|&#(?:8211|8212);|&#x(?:2013|2014);/gi,'–')
+    .replace(/&nbsp;|&#160;|&#xa0;/gi,' ').replace(/\s+/g,' ').trim();
+  const matched=owner.date.test(content)&&(!owner.edition||owner.edition.test(content));
+  return {expected:owner.expected,state:matched?'present-not-editorial-verified':'missing-or-changed'};
+}
 const dayMs = 86400000;
 const dayNumber = date => Math.floor(Date.parse(date.slice(0, 10) + 'T00:00:00Z') / dayMs);
 const asIso = date => date.toISOString().slice(0, 10);
@@ -91,6 +109,13 @@ export function fullEditorialFreshnessBacklog(inventory, asOf = new Date()) {
 export function evaluateSourceObservation(target, outcome, asOf = new Date()) {
   const errors = [];
   if (!outcome.ok) errors.push('organizer-source-unavailable');
+  const expectedWitness=EXACT_EVENT_DATE_WITNESSES[target.path];
+  if(outcome.ok&&expectedWitness) {
+    if(target.sourceUrl!==expectedWitness.url||target.startDate!==expectedWitness.startDate||target.endDate!==expectedWitness.endDate||outcome.dateWitness?.expected!==expectedWitness.expected||outcome.dateWitness.state==='unavailable-final-source-identity')
+      errors.push('official-date-witness-source-identity-unverified');
+    else if(outcome.dateWitness.state!=='present-not-editorial-verified')
+      errors.push('official-date-or-edition-witness-missing-or-changed');
+  }
   // A page GET is only a source observation. It does not confirm a new
   // occurrence, ticket availability, cancellation status or a date change.
   if (target.sourceAgeDays == null) {
@@ -116,7 +141,7 @@ export function evaluateSourceObservation(target, outcome, asOf = new Date()) {
       outcome.fallbackUrl ? 'official-fallback-reachable-not-date-verified' : 'reachable-not-date-verified',
     fallbackSource: outcome.fallbackUrl ?? null,
     primarySourceError: outcome.primaryError ?? null,
-    sourceError: outcome.error ?? null, concerns: [...new Set(errors)],
+    sourceError: outcome.error ?? null, dateWitness: expectedWitness ? outcome.dateWitness ?? null : null, concerns: [...new Set(errors)],
   };
 }
 
@@ -144,7 +169,7 @@ async function boundedSourceFetch(url, fetchImpl, now, timeoutMs = 12000) {
           .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, ' ')
           .replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
         if (clean.length < 100) { lastError = 'Insufficient public source text'; break; }
-        return { ok: true, status: response.status, fetchedAt: now.toISOString(), attempts: attempt };
+        return { ok: true, status: response.status, fetchedAt: now.toISOString(), attempts: attempt, dateWitness: inspectExactEventDateWitness(url, response.url, html) };
       }
     } catch (error) {
       lastError = String(error);
