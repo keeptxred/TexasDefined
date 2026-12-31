@@ -25,6 +25,10 @@ jobs:
       reader_river: ${{ steps.reader_postsign_scope.outputs.river }}
       reader_newmans: ${{ steps.reader_postsign_scope.outputs.newmans }}
       reader_evergreen: ${{ steps.reader_postsign_scope.outputs.evergreen }}
+      financial_housing: ${{ steps.financial_postsign_scope.outputs.housing }}
+      financial_priority: ${{ steps.financial_postsign_scope.outputs.priority }}
+      financial_mortgage: ${{ steps.financial_postsign_scope.outputs.mortgage }}
+      financial_insurance: ${{ steps.financial_postsign_scope.outputs.insurance }}
     # Keep every Worker publish and its blocking runtime checks serialized.
     # The separately queued GSC follow-up must not hold this lock and suppress
     # subsequent main-branch releases after the Worker is already verified.
@@ -101,6 +105,10 @@ jobs:
       - name: Resolve exact river, castle and evergreen post-signing scope
         id: reader_postsign_scope
         run: node scripts/ci/reader-postsign-scope.mjs
+
+      - name: Resolve exact financial post-signing scope
+        id: financial_postsign_scope
+        run: node scripts/ci/financial-postsign-scope.mjs
 
       - name: Preserve production change plan
         uses: actions/upload-artifact@v4
@@ -2152,6 +2160,58 @@ jobs:
     needs: deploy
     if: ${{ needs.deploy.result == 'success' && github.ref == 'refs/heads/main' && needs.deploy.outputs.reader_evergreen == 'true' }}
     uses: ./.github/workflows/verify-remote-evergreen-production.yml
+    with:
+      protected_source_sha: ${{ github.sha }}
+    permissions:
+      contents: read
+      actions: read
+      deployments: read
+      statuses: read
+
+  verify-financial-housing-postsign:
+    name: Verify changed housing financial readers after signed production
+    needs: deploy
+    if: ${{ needs.deploy.result == 'success' && github.ref == 'refs/heads/main' && needs.deploy.outputs.financial_housing == 'true' }}
+    uses: ./.github/workflows/verify-housing-index-surfaces.yml
+    with:
+      protected_source_sha: ${{ github.sha }}
+    permissions:
+      contents: read
+      actions: read
+      deployments: read
+      statuses: read
+
+  verify-financial-priority-postsign:
+    name: Verify changed priority financial readers after signed production
+    needs: deploy
+    if: ${{ needs.deploy.result == 'success' && github.ref == 'refs/heads/main' && needs.deploy.outputs.financial_priority == 'true' }}
+    uses: ./.github/workflows/verify-priority-county-property-production.yml
+    with:
+      protected_source_sha: ${{ github.sha }}
+    permissions:
+      contents: read
+      actions: read
+      deployments: read
+      statuses: read
+
+  verify-financial-mortgage-postsign:
+    name: Verify changed mortgage financial readers after signed production
+    needs: deploy
+    if: ${{ needs.deploy.result == 'success' && github.ref == 'refs/heads/main' && needs.deploy.outputs.financial_mortgage == 'true' }}
+    uses: ./.github/workflows/verify-local-mortgage-production.yml
+    with:
+      protected_source_sha: ${{ github.sha }}
+    permissions:
+      contents: read
+      actions: read
+      deployments: read
+      statuses: read
+
+  verify-financial-insurance-postsign:
+    name: Verify changed insurance financial readers after signed production
+    needs: deploy
+    if: ${{ needs.deploy.result == 'success' && github.ref == 'refs/heads/main' && needs.deploy.outputs.financial_insurance == 'true' }}
+    uses: ./.github/workflows/verify-local-home-insurance-production.yml
     with:
       protected_source_sha: ${{ github.sha }}
     permissions:

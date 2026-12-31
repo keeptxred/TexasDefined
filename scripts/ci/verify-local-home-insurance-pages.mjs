@@ -1,3 +1,5 @@
+import { parseReaderReceipt, requireReaderWorker, SignedReaderWorkerMismatch } from './reader-postsign-worker.mjs';
+const signedReceipt = parseReaderReceipt(process.env);
 const origin = 'https://texasdefined.com';
 const cases = [
   ['houston', 'Houston'],
@@ -22,10 +24,17 @@ const cases = [
 ];
 
 const pause = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
-const get = (url) => fetch(url, {
+const get = async (url) => {
+  const response = await fetch(url, {
   headers: { 'user-agent': 'TexasDefinedLocalInsuranceVerifier/1.0' },
   signal: AbortSignal.timeout(30000),
 });
+  if(signedReceipt){
+    if(response.redirected||response.url!==url)throw new SignedReaderWorkerMismatch('Observed nonexact financial reader URL');
+    requireReaderWorker(signedReceipt,response.headers,response.url);
+  }
+  return response;
+};
 
 async function check() {
   const sitemapResponse = await get(`${origin}/sitemap.xml`);
@@ -69,6 +78,7 @@ for (let attempt = 1; attempt <= 10; attempt += 1) {
       process.exit(0);
     }
   } catch (error) {
+    if(error instanceof SignedReaderWorkerMismatch)throw error;
     console.log(`WAIT attempt=${attempt}: ${error instanceof Error ? error.message : String(error)}`);
   }
   if (attempt < 10) await pause(30000);

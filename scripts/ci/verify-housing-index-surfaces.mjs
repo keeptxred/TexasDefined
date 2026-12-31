@@ -1,3 +1,5 @@
+import { parseReaderReceipt, requireReaderWorker, SignedReaderWorkerMismatch } from './reader-postsign-worker.mjs';
+const signedReceipt = parseReaderReceipt(process.env);
 const origin = 'https://texasdefined.com';
 
 const sharedLocations = [
@@ -28,11 +30,18 @@ const buyerUrl = `${origin}/buying-a-home-in-texas`;
 if (localUrls.length + 1 !== 92) throw new Error(`Expected 92 governed housing URLs, found ${localUrls.length + 1}`);
 
 const pause = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
-const get = (url) => fetch(url, {
+const get = async (url) => {
+  const response = await fetch(url, {
   redirect: 'manual',
   headers: { 'user-agent': 'TexasDefinedHousingIndexAudit/1.0 (https://texasdefined.com/about)' },
   signal: AbortSignal.timeout(30000),
 });
+  if(signedReceipt){
+    if(response.redirected||response.url!==url)throw new SignedReaderWorkerMismatch('Observed nonexact financial reader URL');
+    requireReaderWorker(signedReceipt,response.headers,response.url);
+  }
+  return response;
+};
 
 function canonicalOf(html) {
   const tags = html.match(/<link\b[^>]*>/gi) ?? [];
@@ -133,6 +142,7 @@ for (let attempt = 1; attempt <= 10; attempt += 1) {
       process.exit(0);
     }
   } catch (error) {
+    if(error instanceof SignedReaderWorkerMismatch)throw error;
     console.log(`WAIT attempt=${attempt}: ${error instanceof Error ? error.message : String(error)}`);
   }
   if (attempt < 10) await pause(30000);
