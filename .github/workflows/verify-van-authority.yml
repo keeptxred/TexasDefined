@@ -51,20 +51,22 @@ jobs:
         with:
           node-version: '22'
       - name: Validate integrated source records
+        id: records
         if: steps.scope.outputs.run == 'true'
         run: node scripts/data/verify-van-authority.mjs
       - name: Verify live canonicals, official visitor sources and quarterly due dates
         if: steps.scope.outputs.run == 'true' && github.event_name != 'pull_request'
         run: node scripts/data/verify-van-authority.mjs --live
       - name: Install isolated Chrome and accessibility tools
-        if: steps.scope.outputs.run == 'true' && github.event_name != 'pull_request'
+        id: chrome_tools
+        if: ${{ !cancelled() && steps.scope.outputs.run == 'true' && steps.records.outcome == 'success' && github.event_name != 'pull_request' }}
         run: |
           CHROME_BIN="$(command -v google-chrome || command -v chromium || command -v chromium-browser)"
           test -n "$CHROME_BIN"
           echo "CHROME_BIN=$CHROME_BIN" >> "$GITHUB_ENV"
           npm install --prefix /tmp/texasdefined-van-authority-qa --no-save --no-package-lock --ignore-scripts playwright-core@1.56.1 axe-core@4.10.3
       - name: Verify three live guides at 320, 390 and 1440px
-        if: steps.scope.outputs.run == 'true' && github.event_name != 'pull_request'
+        if: ${{ !cancelled() && steps.scope.outputs.run == 'true' && steps.records.outcome == 'success' && steps.chrome_tools.outcome == 'success' && github.event_name != 'pull_request' }}
         run: node scripts/ci/verify-van-authority-browser.mjs
       - name: Preserve source and production evidence
         if: always() && steps.scope.outputs.run == 'true' && github.event_name != 'pull_request'

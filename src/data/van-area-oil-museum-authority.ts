@@ -38,7 +38,7 @@ export const vanAreaOilMuseumAuthority: Destination = {
     "credit": "DeGolyer Library, Southern Methodist University · no known copyright restrictions · Turner, not Van museum · WebP delivery derivative"
   },
   "bestSeason": "Year-round during confirmed public hours; spring and fall pair well with outdoor Van parks.",
-  "entryNote": "City museum page: Monday and Wednesday 1–4 p.m.; Saturday 10 a.m.–2 p.m. City directory lists Saturday only. Confirm at 903-216-1765; admission details not published.",
+  "entryNote": "City Secretary confirmed December 31, 2026: Monday and Wednesday 1–4 p.m.; Saturday 10 a.m.–2 p.m. The separate city directory lists Saturday only. Confirm holiday hours, entrance and admission at 903-216-1765; see the visitor information update below.",
   "highlights": [
     "October 1929 Jarman discovery and Van boom",
     "Local oil and community history",
@@ -51,13 +51,13 @@ export const vanAreaOilMuseumAuthority: Destination = {
     "Van's oil museum preserves the history of the community that grew around a productive oil field in eastern Van Zandt County. Rather than presenting petroleum as an abstract statewide industry, its focus is the way a discovery changed a particular farming town: employment, construction, transport and everyday life. State travel-guide coverage describes oil-industry memorabilia and local history as the central subjects. The city does not publish a detailed current exhibit inventory, so this guide does not promise particular artifacts or hands-on displays. The American Oil & Gas Historical Society identifies the building as a former Pure Oil equipment warehouse built in 1930 and documents a relocated derrick on the grounds. A 2022 cultural district guide records warehouse operation until February 1966 and the museum's incorporation in 1987.",
     "Before the boom, the settlement was known by several names, including Swindall. A post office was established in 1894. According to the Handbook of Texas, the name Van honored Vannie Tunnell and postmaster Henry Vance. The oil discovery in October 1929 transformed the town into a construction and commercial center. The Handbook describes dozens of new structures appearing within days; a community that had supported agriculture now needed lodging, roads, schools and services for workers and their families.",
     "Pure Oil began geophysical exploration in the area in 1927. The Texas Historical Commission's marker at Walnut and West Ohio streets records the Jarman No. 1 discovery well on W. T. Jarman's farm. The Handbook dates completion to October 13, 1929; the marker describes oil coming in early October 14. Both dates belong to the same discovery, not competing discoveries. The marker reports that Jarman No. 1 was the first of 591 wells in the Van field and that the field reached 500 million barrels of cumulative production in December 1985.",
-    "The Van field has significance beyond the town's boom years. The Handbook identifies it as the earliest completely unitized petroleum field in Texas and the midcontinent. Unitization means that multiple leaseholders agree to develop and operate the reservoir as a coordinated field rather than each drilling and producing independently. This explains why Van is an important place to learn about conservation-oriented reservoir development as well as the rush for oil.",
+    "The Van field has significance beyond the town's boom years. The Handbook identifies it as the earliest completely unitized petroleum field in Texas and the midcontinent. Unitization means that multiple leaseholders agree to develop and operate the reservoir as a coordinated field rather than each drilling and producing independently. The Texas State Library archives describe how cooperative operation spread shared costs and returns while reducing redundant drilling and preserving reservoir pressure. To understand the difference, imagine two leaseholders drawing from a common reservoir: separate wells compete for the same underground resource, while coordinated development determines the field plan together. This is a historical concept, not a description of today's museum equipment or a claim about present field operations.",
     "Rail transport was another consequence of the discovery. The city and county historical commission dedicated a state historical marker at the museum on May 10, 2025, commemorating a Texas & Pacific Railway spur from Grand Saline to Van. The Texas Historical Commission’s marker research dates the railway application to February 8, 1930 and the opening to July 10, 1930. Before the spur, machinery had to travel roughly ten miles from the Grand Saline railhead over unpaved roads, sometimes drawn by large mule teams. The line followed West Florida Street to the Pure Oil warehouse loading dock; its freight capacity supported oil operations and gave farmers access to more markets. The marker record dates the completion of the improved State Highway 110 in 1937, abandonment of the line in March 1962 and salvage removal of the tracks in 1980. The dedication included a historical photo display; its continued availability has not been confirmed.",
     "For families, the most useful questions are how drilling crews knew where to look, why a shared reservoir needed coordinated development, and how railway shipments changed construction speed. Older children can connect the museum with the discovery-well marker and compare what happened here to other Texas oil communities. The opening archival image shows the oil field near Turner in Van Zandt County, not Van or the museum; it illustrates county oil history. The separately labeled AI-generated warehouse illustration is an approximation based on documented history, not a documentary photograph or proof of the current exterior. The museum and the East Texas Oil Museum at Kilgore are separate institutions: Van interprets its own discovery, community and former warehouse, while Kilgore College’s museum recreates the early 1930s regional boom. Use the operator’s museum page for photographs of the actual Van site; its copyright notice reserves rights, so this guide does not reproduce them.",
-    "Start with the City of Van's museum page before setting out. It gives 190 Redwood Street, Van, Texas 75790 and lists public hours on Mondays and Wednesdays from 1 to 4 p.m. and Saturdays from 10 a.m. to 2 p.m. The city's staff directory lists Saturday only. The 2025 marker announcement uses 200 VZCR 1501, about two miles west of downtown, for the museum site. These published differences are why we recommend calling 903-216-1765 for the current entrance, schedule and group arrangements rather than treating any map pin or weekday as guaranteed.",
-    "The current city information does not establish a regular admission price, payment policy, detailed parking capacity, step-free access, accessible restrooms, photography permissions or an exhibit-by-exhibit list. Ask the museum directly if any matter to your visit. Allow about 45–75 minutes as an editorial planning estimate, longer if a group tour is available. Do not enter active oilfield property or assume historic industrial structures are open to climbing.",
-    "Make this a half-day Van stop rather than driving straight through on Interstate 20. Consider the museum first, then the discovery-well marker and a separate outing at McMillan Park, where the city describes a lake, walking trail and nine-hole disc-golf course at 712 E. Main Street. The county guide connects the oil story to the salt industry in Grand Saline and railroad heritage in Wills Point. Farther east, Tyler and the Piney Woods offer a different kind of day trip, with their own park access and schedules.",
-    "This independent guide was researched from the city's visitor information, state historical marker records and the Handbook of Texas. It is not a claim of a personal visit or an official museum reservation page. Published hours, entrance guidance and exhibit access should be confirmed directly; source-only checks do not change the guide's substantive revision date.",
+    "Start with the City of Van's museum page before setting out. It gives 190 Redwood Street, Van, Texas 75790 and lists public hours on Mondays and Wednesdays from 1 to 4 p.m. and Saturdays from 10 a.m. to 2 p.m. The city's staff directory lists Saturday only. The 2025 marker announcement uses 200 VZCR 1501, about two miles west of downtown, for the museum site. The City Secretary confirmed the museum page’s broader schedule and 190 Redwood Street on December 31, 2026. The directory and 2025 event address remain separate historical or incomplete listings; no holiday opening or particular entrance is guaranteed. Call 903-216-1765 to confirm the actual entrance, date, staffing and parking before leaving. If you cannot reach the museum, plan an outdoor heritage stop rather than arriving at an uncertain private entrance.",
+    "Visitor information update: On December 31, 2026, the City Secretary confirmed the museum’s public hours: Monday and Wednesday 1–4 p.m.; Saturday 10 a.m.–2 p.m. The confirmed visitor address is 190 Redwood Street, Van, TX 75790. The reply did not confirm holiday hours, admission, parking, accessibility or the current entrance. For remaining visitor questions, email shuggins@vantx.gov or call the City Secretary’s office at 903-963-7216 or the museum at 903-216-1765. The City Secretary also recommended the museum’s Facebook page; the city museum page links to it. We will update the guide when further details are confirmed. The current city information does not establish a regular admission price, payment policy, detailed parking capacity, step-free access, accessible restrooms, photography permissions or an exhibit-by-exhibit list. Ask the museum directly if any matter to your visit. Allow about 45–75 minutes as an editorial planning estimate, longer if a group tour is available. Do not enter active oilfield property or assume historic industrial structures are open to climbing.",
+    "Make this a half-day Van stop rather than driving straight through on Interstate 20. Consider the museum first, then the discovery-well marker and a separate outing at McMillan Park, where the city describes a lake, walking trail and nine-hole disc-golf course at 712 E. Main Street. The city permits kayaking at McMillan but prohibits swimming; the parks FAQ lists daylight opening and seasonal splash-pad restrictions at Van City Park. This is a workable alternate outing if the museum is unavailable, not evidence of museum restrooms or accessibility. The county guide connects the oil story to the salt industry in Grand Saline and railroad heritage in Wills Point. Farther east, Tyler and the Piney Woods offer a different kind of day trip, with their own park access and schedules.",
+    "This independent guide was researched from the city's visitor information, state historical marker records and the Handbook of Texas. It is not a claim of a personal visit or an official museum reservation page. Published hours and address were independently confirmed in writing on December 31, 2026; entrance details and exhibit access remain unconfirmed. Source-only checks do not change the guide's substantive revision date.",
     "A 2022 district guide describes earlier displays of oil tools, wooden sucker rods, a miniature pumping model, surveying equipment, household objects and farm equipment. It also records a relocated nineteenth-century log cabin. These are documented historical examples, not a current inventory or a promise of operating demonstrations; ask staff what is displayed and which areas may be entered. The guide dates a former restaurant use of the warehouse to 1971–1982; that is not evidence of present food service.",
     "Four newspapers in the Portal to Texas History let you follow the boom while it was happening. In January 1929, the Mineola Monitor reported that Pure Oil had moved drilling equipment to the lease near Van, months before the discovery. On November 15, the Amarillo Daily News reported that more than 200 workers were building oil storage and pipeline facilities. Five days later, the Cleburne Times-Review reported that at least seven people had left Godley for Van. By January 31, 1930, the Canton Herald was tracking several wells nearing completion and the effects of weather on operations. Read these accounts alongside the museum’s warehouse and railroad story: the discovery created demand for infrastructure and attracted people and businesses, not just more drilling. These reports are historical sources to explore before or after a visit, not evidence that the newspaper pages are exhibited at the museum."
   ],
@@ -96,7 +96,8 @@ export const vanAreaOilMuseumAuthority: Destination = {
       {
         "href": "https://www.tshaonline.org/handbook/entries/van-field",
         "label": "Handbook of Texas: Van Field"
-      }
+      },
+      { "href": "https://www.tsl.texas.gov/exhibits/railroad/oil/page4.html", "label": "Texas State Library — cooperative Van field operation" }
     ],
     "4": [
       {
@@ -135,7 +136,9 @@ export const vanAreaOilMuseumAuthority: Destination = {
       {
         "href": "https://www.vantx.gov/2314/Van-Area-Oil-and-Historical-Museum",
         "label": "Visitor contact"
-      }
+      },
+      { "href": "https://vantexas.org/2251/City-Secretarys-Office", "label": "Official City Secretary’s contact information" },
+      { "href": "https://www.facebook.com/VanMuseumTx", "label": "Museum Facebook page linked by the City of Van (posts not independently checked)" }
     ],
     "8": [
       {
@@ -150,6 +153,7 @@ export const vanAreaOilMuseumAuthority: Destination = {
         "href": "https://vantexas.org/2169/Parks-Recreation",
         "label": "City parks"
       },
+      { "href": "https://vantexas.org/m/faq?cat=67", "label": "City parks FAQ — no swimming and seasonal rules" },
       {
         "href": "/destination/wills-point-depot-museum",
         "label": "Wills Point Depot Museum"
@@ -187,19 +191,19 @@ export const vanAreaOilMuseumAuthority: Destination = {
   "officialUrl": "https://www.vantx.gov/2314/Van-Area-Oil-and-Historical-Museum",
   "managingAuthority": "City of Van",
   "address": "190 Redwood Street, Van, TX 75790",
-  "directions": "The city's museum page lists 190 Redwood Street. Its 2025 marker ceremony announcement identifies 200 VZCR 1501, about two miles west of downtown. Confirm current entrance with 903-216-1765; mapped coordinates are approximate.",
+  "directions": "The City Secretary confirmed 190 Redwood Street on December 31, 2026. The 2025 marker ceremony announcement separately used 200 VZCR 1501, about two miles west of downtown. Confirm current entrance with 903-216-1765; mapped coordinates are approximate.",
   "accessibilityNotes": "Current accessible parking, step-free entry, restroom and seating details are not published on reviewed city pages. Call 903-216-1765 to discuss your needs.",
   "sourceCheckedAt": "2026-12-07",
   "updatedAt": "2026-12-28",
   "visitorFaqs": [
     {
       "question": "Where is the Van Area Oil and Historical Museum?",
-      "answer": "The city's museum page lists 190 Redwood Street, Van, TX 75790. Its 2025 marker announcement gives 200 VZCR 1501, west of downtown. Call 903-216-1765 to confirm the current entrance.",
+      "answer": "The City Secretary confirmed 190 Redwood Street, Van, TX 75790 on December 31, 2026. Its 2025 marker announcement used 200 VZCR 1501, west of downtown. Call 903-216-1765 to confirm the current entrance.",
       "sourceUrl": "https://www.vantx.gov/2314/Van-Area-Oil-and-Historical-Museum"
     },
     {
       "question": "When is it open?",
-      "answer": "The main city page lists Monday and Wednesday 1–4 p.m. and Saturday 10 a.m.–2 p.m. The staff directory lists Saturday hours only; confirm weekday openings and holidays before travel.",
+      "answer": "The City Secretary confirmed Monday and Wednesday 1–4 p.m. and Saturday 10 a.m.–2 p.m. on December 31, 2026. The separate staff directory lists Saturday only; confirm holiday exceptions before travel.",
       "sourceUrl": "https://www.vantx.gov/2314/Van-Area-Oil-and-Historical-Museum"
     },
     {
@@ -242,9 +246,9 @@ export const vanAreaOilMuseumAuthority: Destination = {
     {
       "topic": "hours",
       "label": "Public schedule",
-      "detail": "Main city page: Monday and Wednesday 1–4 p.m.; Saturday 10 a.m.–2 p.m. Directory lists Saturday only. Call to verify.",
+      "detail": "City Secretary confirmed December 31, 2026: Monday and Wednesday 1–4 p.m.; Saturday 10 a.m.–2 p.m. Separate directory lists Saturday only; confirm holiday exceptions.",
       "sourceUrl": "https://www.vantx.gov/2314/Van-Area-Oil-and-Historical-Museum",
-      "checkedAt": "2026-12-06"
+      "checkedAt": "2026-12-31"
     },
     {
       "topic": "reservations",
@@ -275,7 +279,7 @@ export const vanAreaOilMuseumAuthority: Destination = {
       "physicalEffort": "Low to moderate",
       "weatherExposure": "Mixed indoor/outdoor",
       "planningLevel": "Moderate",
-      "familyFit": "Best for school-aged children and adults interested in engineering, industry and community history; call ahead for access needs.",
+      "familyFit": "Best for school-aged children and adults interested in engineering and local history. Shorter visits may suit younger children; walking surfaces, steps and seating are not independently verified. Call ahead for access needs.",
       "firstTimeValue": "Explore the oilfield's local history and connect it with the Jarman discovery marker."
     },
     "itineraries": [
@@ -328,6 +332,10 @@ export const vanAreaOilMuseumAuthority: Destination = {
         "url": "https://www.tshaonline.org/handbook/entries/van-field",
         "scope": "Discovery, geology and unitization."
       },
+      { "label": "Texas State Library — cooperative Van field", "url": "https://www.tsl.texas.gov/exhibits/railroad/oil/page4.html", "scope": "Historical explanation of coordinated operation; no replacement for the TSHA exact historical distinction." },
+      { "label": "City Secretary’s Office", "url": "https://vantexas.org/2251/City-Secretarys-Office", "scope": "Public city office contact; December 31 written response confirmed hours and address only." },
+      { "label": "City parks FAQ", "url": "https://vantexas.org/m/faq?cat=67", "scope": "Alternative outing access, swimming prohibition and splash-pad season." },
+      { "label": "East Texas Oil Museum in Kilgore — visit", "url": "https://easttexasoilmuseum.kilgore.edu/visit/", "scope": "Separate operator, longer regional museum outing; check own schedule." },
       {
         "label": "Texas Historical Commission — Jarman No. 1",
         "url": "https://atlas.thc.texas.gov/Details?atlasnumber=5467011422&fn=print",

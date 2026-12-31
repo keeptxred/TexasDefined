@@ -27,12 +27,19 @@ try {
       assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'),origin+path);
       const rendered=await page.evaluate(()=>({width:document.documentElement.clientWidth,scrollWidth:document.documentElement.scrollWidth,robots:document.querySelector('meta[name="robots"]')?.content||'',disclosed:!!document.querySelector('a[rel*="sponsored"]'),links:[...document.querySelectorAll('main a[href]')].map(x=>x.getAttribute('href')),stay:[...document.querySelectorAll('[data-stay-nearby-slot]')].length,sections:[...document.querySelectorAll('.td-stay-nearby')].length}));
       record.rendered=rendered;
+      record.seo=await page.evaluate(()=>({title:document.title,description:document.querySelector('meta[name="description"]')?.content||'',canonical:document.querySelector('link[rel="canonical"]')?.href||'',robots:document.querySelector('meta[name="robots"]')?.content||'',ogTitle:document.querySelector('meta[property="og:title"]')?.content||'',ogDescription:document.querySelector('meta[property="og:description"]')?.content||'',jsonLd:[...document.querySelectorAll('script[type="application/ld+json"]')].map(n=>JSON.parse(n.textContent)),navigationTTFB:performance.getEntriesByType('navigation')[0]?.responseStart??null}));
+      assert.ok(record.seo.title.trim()&&record.seo.description.trim(),'missing title/description');
+      assert.equal(record.seo.canonical,origin+path);
+      assert.ok(record.seo.jsonLd.length>0,'no structured data');
       assert.ok(!rendered.robots.includes('noindex'));
       assert.ok(rendered.scrollWidth<=rendered.width+2,'horizontal page overflow');
       for(const target of routes.filter(x=>x!==path))assert.ok(rendered.links.includes(target),'missing direct reciprocal link '+target);
       assert.ok(rendered.sections<=1,'duplicate stay-nearby surfaces');
       if(index!==2)assert.equal(rendered.stay,1,'single contextual affiliate slot');
       if(index===1){
+        const mainText=(await page.locator('main').innerText()).replace(/\s+/g,' ');
+        for(const anchor of ["Visitor information update:","On December 31, 2026, the City Secretary confirmed the museum’s public hours","Monday and Wednesday 1–4 p.m.; Saturday 10 a.m.–2 p.m.","190 Redwood Street, Van, TX 75790","The reply did not confirm holiday hours, admission, parking, accessibility or the current entrance.","shuggins@vantx.gov","903-963-7216","903-216-1765"])assert.ok(mainText.includes(anchor),'Museum confirmed visitor information missing '+anchor);
+        assert.ok(rendered.links.includes('https://vantexas.org/2251/City-Secretarys-Office'),'official City Secretary contact link absent');
         assert.equal(await page.getByRole('heading',{name:'Common visitor questions',exact:true}).count(),0,'museum dossier owns visitor questions');
         const archival=page.getByRole('img',{name:/Historic oil-field scene near Turner/});
         assert.equal(await archival.getAttribute('src'),'/images/van-zandt-turner-oilfield-context.webp');

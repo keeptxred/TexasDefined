@@ -38,7 +38,7 @@ export const vanCityAuthorityProfile: CityAuthorityProfile = {
     },
     {
       "name": "East Main Street: McMillan Park",
-      "summary": "The city's 39-acre park at 712 E. Main Street has a lake with a kayak launch, walking trail, nine-hole disc golf, playground and pavilion. Check city rules before bringing pets or launching."
+      "summary": "The city's 39-acre park at 712 E. Main Street has a lake with a kayak launch, walking trail, nine-hole disc golf, playground and pavilion. The city permits kayaking but prohibits swimming in the lake. Check posted conditions before bringing pets or launching."
     },
     {
       "name": "The I-20 gateway",
@@ -50,7 +50,7 @@ export const vanCityAuthorityProfile: CityAuthorityProfile = {
       "title": "Van Area Oil and Historical Museum",
       "eyebrow": "Oil boom history",
       "href": "/destination/van-area-oil-and-historical-museum",
-      "summary": "Discover how the 1929 Jarman well and Van field changed a rural town and why the 1930 railway spur mattered. Check published hours and visitor arrangements before travel."
+      "summary": "Discover how the 1929 Jarman well and Van field changed a rural town and why the 1930 railway spur mattered. The City Secretary confirmed regular hours and the 190 Redwood Street address on December 31, 2026; confirm holiday or access arrangements before travel."
     },
     {
       "title": "Jarman No. 1 Discovery Well",
@@ -97,14 +97,14 @@ export const vanCityAuthorityProfile: CityAuthorityProfile = {
       },
       {
         "title": "Take a lakeside break",
-        "summary": "McMillan Park's walking trail circles the lake; bring disc-golf equipment if you want to play and check weather and park notices.",
+        "summary": "McMillan Park's walking trail circles the lake; bring disc-golf gear if you want to play. The city allows kayaks but bans swimming. Its parks generally open from dawn until dusk; check weather and posted notices.",
         "href": "https://vantexas.org/2169/Parks-Recreation"
       }
     ],
     "stayAreas": [
       {
         "title": "Van / Interstate 20",
-        "summary": "Consider Van as a convenient overnight or rest stop for an I-20 trip; verify actual accommodations and current rates with operators. The museum's weekday hours need direct confirmation."
+        "summary": "Consider Van as a convenient overnight or rest stop for an I-20 trip; verify actual accommodations and current rates with operators. The museum’s regular weekday hours were confirmed December 31, 2026; check holiday exceptions and entrance arrangements."
       },
       {
         "title": "Tyler or Canton",
@@ -136,11 +136,16 @@ export const vanCityAuthorityProfile: CityAuthorityProfile = {
       },
       {
         "title": "Van City Park",
-        "summary": "The city identifies a splash pad, skate park and play areas at 301 Wyoming Street; confirm splash-pad season.",
+        "summary": "The splash pad at 301 Wyoming Street usually operates from Memorial Day weekend through September's last weekend, Tuesday–Sunday, 9 a.m.–8 p.m.; Mondays are maintenance closures and weather or repairs can interrupt service. In winter choose the playground or skate park instead.",
         "href": "https://vantexas.org/2169/Parks-Recreation"
       }
     ],
     "gettingAround": [
+      {
+        "title": "Sports Complex at 310 Chestnut Street",
+        "summary": "The city’s third park has baseball and soccer fields, a trail, picnic tables, a small playground and restrooms. It is a recreation facility, not the oil museum; check event schedules and access.",
+        "href": "https://vantexas.org/2169/Parks-Recreation"
+      },
       {
         "title": "Driving in from Dallas or Tyler",
         "summary": "Use Interstate 20; the city gives approximately 72 miles from Dallas and 26 miles from Tyler. Allow extra travel time from Fort Worth or other DFW suburbs; traffic is variable."
@@ -227,6 +232,11 @@ export const vanCityAuthorityProfile: CityAuthorityProfile = {
           "href": "/property-tax/county/van-zandt"
         }
       ]
+    },
+    {
+      "title": "Park access and seasonal rules",
+      "summary": "The city parks page and its FAQ distinguish a lakeside walk or kayak outing at McMillan from the seasonal splash pad at Van City Park and athletic fields at the Sports Complex. No lake swimming is permitted. The city FAQ gives usual daylight park access and seasonal splash-pad hours; it is not a guarantee of operation on a specific date.",
+      "links": [{ "label": "City of Van recreation facilities", "href": "https://vantexas.org/2169/Parks-Recreation" }, { "label": "City parks FAQ: hours, splash pad and swimming restriction", "href": "https://vantexas.org/m/faq?cat=67" }]
     },
     {
       "title": "Oil industry, schools and railroad",
