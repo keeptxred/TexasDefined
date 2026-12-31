@@ -5,6 +5,7 @@ import { lazy, Suspense, useEffect, useRef, useState } from "react";
 
 import { texasDefinedBrand } from "@/brand/texasdefined";
 import { heritagePhotoRightsForPath } from "@/data/heritage-photo-license-links";
+import { heldHistoryHeroEvidenceFor } from "@/data/held-history-hero-evidence";
 import { SAN_AUGUSTINE_ROAD_TRIP_REFERENCES } from "@/data/san-augustine-road-trip-references";
 import { ArticleBody, Byline } from "@/components/editorial/ArticleBody";
 import { LostMaplesFoliageStatus } from "@/components/editorial/LostMaplesFoliageStatus";
@@ -86,6 +87,8 @@ const TexasRiverBasinReference = lazy(() =>
 const siteUrl = `https://${texasDefinedBrand.identity.domain}`;
 // Exact complete search metadata. Preserve article titles, narrative deks, rights and dates.
 const ARTICLE_SEARCH_OVERRIDES: Readonly<Record<string, { title?: string; description: string }>> = {
+  "james-bowie-texas-alamo-life-legend": {"title":"James Bowie: Alamo Biography & Historical Evidence","description":"Explore James Bowie’s life, land and slavery controversies, contested Alamo command and the two primary Travis letters that illuminate his final months."},
+  "audie-murphy-texas-war-hero-actor": {"description":"Learn about Audie Murphy’s Texas childhood, Medal of Honor, conflicting birth-year and award accounts, film career and Greenville museum trail."},
   "battleship-texas-bb-35-history-restoration": {"title":"Battleship Texas (BB-35): History & Restoration","description":"Follow Battleship Texas BB-35 from World War I and World War II service through preservation, dry-dock work, restoration and its Texas legacy."},
   "best-native-plants-texas-yard": {"description":"Choose Texas native flowers, grasses, shrubs and trees suited to your region’s soils, heat and wildlife. Explore native planting and habitat choices."},
   "big-bend-in-winter": {"description":"Plan a winter Big Bend trip around milder desert afternoons, freezing nights, scarce services, elevation-driven weather and long drives."},
@@ -485,7 +488,7 @@ export const Route = createFileRoute("/article/$slug")({
           creator: { "@type": "Person" as const, name: "A Yee" },
         }
       : null;
-    const imageRights = texasFlagImageRights ?? newmansCastleImageRights ?? ((article.slug === "cisco-santa-claus-bank-robbery" || /Nacogdoches(?:%2520|%20| )downtown[.]jpg|29567585500|Daingerfield_sp_reflection|guadalupe-river-state-park[.]jpg|Celina_High_School|Bart_Coan_Field_from_west|Panna_Maria_|Houston_texas_usa_skyline|ray-roberts-lake-isle-du-bois-unit|Modern_Blue_Bell_Creameries_factory_located_in_Brenham|Britten(?:%2520|%20| )USA|Cafe_Table_at_Ocho_Restaurant|State_Fair_of_Texas_September_2019_13|Magoffin_home_2009|Fredericksburg(?:%2520|%20| )July|Lee_Map_of_Texas_1836_UTA|Locomotive_125_Texas_State_Railroad_2024|van-zandt-county-courthouse-2010[.]webp/.test(article.hero.src))
+    const imageRights = heldHistoryHeroEvidenceFor(article.slug, article.hero.src)?.rights ?? texasFlagImageRights ?? newmansCastleImageRights ?? ((article.slug === "cisco-santa-claus-bank-robbery" || /Nacogdoches(?:%2520|%20| )downtown[.]jpg|29567585500|Daingerfield_sp_reflection|guadalupe-river-state-park[.]jpg|Celina_High_School|Bart_Coan_Field_from_west|Panna_Maria_|Houston_texas_usa_skyline|ray-roberts-lake-isle-du-bois-unit|Modern_Blue_Bell_Creameries_factory_located_in_Brenham|Britten(?:%2520|%20| )USA|Cafe_Table_at_Ocho_Restaurant|State_Fair_of_Texas_September_2019_13|Magoffin_home_2009|Fredericksburg(?:%2520|%20| )July|Lee_Map_of_Texas_1836_UTA|Locomotive_125_Texas_State_Railroad_2024|van-zandt-county-courthouse-2010[.]webp/.test(article.hero.src))
       ? (await import("@/data/image-rights")).imageRightsFor(article.hero.src) : null);
     return { article, authors, categories, related, destinations, graph, imageRights };
   },

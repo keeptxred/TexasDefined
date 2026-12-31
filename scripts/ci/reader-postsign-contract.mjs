@@ -37,6 +37,8 @@ const EXPECTED_PR = [
   "src/data/articles-remote.ts",
   "src/data/bowie-remote-editorial-correction.ts",
   "src/data/audie-murphy-remote-editorial-correction.ts",
+  "src/data/held-history-hero-evidence.ts",
+  "scripts/ci/verify-held-history-hero-evidence.mjs",
   "src/data/remote-evergreen-internal-links.ts",
   "scripts/ci/verify-bowie-editorial-correction.mjs",
   "scripts/ci/verify-audie-editorial-correction.mjs",
@@ -92,10 +94,10 @@ export function assertEvergreenPostsignContract({receiver,ordinary,selector,prio
  marker(selector," const result=readerPostsignScope(JSON.parse(readFileSync('.artifacts/production-change-plan.json','utf8')),process.env.GITHUB_SHA);",'Selector must read exact ordinary plan and triggering source');
  marker(selector,' assert.ok(process.env.GITHUB_OUTPUT);','Selector must require output channel');
  marker(selector," appendFileSync(process.env.GITHUB_OUTPUT,Object.entries(result).map(([k,v])=>k+'='+v+'\\n').join(''));",'Selector must publish exact computed scope outputs');
- // PR-only coverage, schedule and manual entrypoint remain exactly as before.
+ // Preserve the prior PR coverage plus the exact two held rights/offline checks; cadence/manual entrypoint unchanged.
  const on=receiver.split(/^permissions:/m)[0].split('on:\n')[1]??'';
  assert.deepEqual([...on.matchAll(/^  ([A-Za-z_]+):/gm)].map(x=>x[1]),['schedule','pull_request','workflow_call','workflow_dispatch'],'Unexpected evergreen trigger or independent push fanout');
- assert.deepEqual(paths(section(receiver,'pull_request')),EXPECTED_PR,'Former evergreen PR coverage changed');
+ assert.deepEqual(paths(section(receiver,'pull_request')),EXPECTED_PR,'Exact former evergreen plus two held rights/offline PR paths changed');
  assert.equal(section(receiver,'schedule').split('\n').filter(x=>/^\s+- cron:/.test(x)).join('\n'),"    - cron: '17 14 1 1,4,7,10 *'\n    - cron: '17 14 8 * *'",'Quarterly reader and monthly source-only cadences changed');
  assert.equal(section(receiver,'workflow_dispatch').trim(),'workflow_dispatch:','Manual entrypoint changed');
  const reusable=section(receiver,'workflow_call');
@@ -104,6 +106,7 @@ export function assertEvergreenPostsignContract({receiver,ordinary,selector,prio
  const preflight=section(receiver,'validate-cohort');
  marker(preflight,'        run: node scripts/ci/validate-remote-evergreen-authority-sources.mjs','Existing PR source check missing');
  marker(preflight,'        run: node scripts/ci/verify-blue-bell-history-authority.mjs','Existing PR Blue Bell check missing');
+ marker(preflight,'        run: node scripts/ci/verify-held-history-hero-evidence.mjs','Exact held hero offline source check missing');
  assert.ok(!/--live|verify-remote-evergreen-production\.mjs/.test(preflight),'PR source job must not run production probes');
  marker(preflight,"    if: ${{ github.event_name != 'schedule' || github.event.schedule != '17 14 8 * *' }}",'Monthly source-only job must not run reader preflight');
  marker(preflight,'        run: node scripts/ci/watch-bowie-audie-original-value-sources.mjs --self-test','PR source-watch controls missing');

@@ -8,6 +8,7 @@ import { fetchPublishedTexasEvents } from "./events-remote";
 import { isArticleDiscoveryReady } from "./fixtures/texas-gateway-index-readiness";
 import { guideIsAvailable } from "./guide-links";
 import { ensureRemoteEvergreenSourceFallback } from "./remote-evergreen-source-fallbacks";
+import { applyReviewedHeldHistoryHeroMetadata } from "./held-history-hero-evidence";
 import type { ArticleQuery, DestinationQuery } from "./repositories";
 import { fetchAssignedShopProducts } from "./shop-products-remote";
 import { TEXAS_REGION_DEFINITIONS } from "./texas-regions";
@@ -18,6 +19,7 @@ const scope = { brandId: "texasdefined" } as const;
 const loadPlatform = async () => (await import("./index")).platform;
 
 function prepareArticleDetail(article: Article): Article {
+  article = applyReviewedHeldHistoryHeroMetadata(article);
   return prepareArticleForDelivery(ensureRemoteEvergreenSourceFallback(article));
 }
 

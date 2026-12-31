@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { baselineFromLedger, buildChangePlan, REPRESENTATIVE_PATHS, PAGE_BUDGET, TEXAS_CULTURE_AUTHORITY_PAGES } from './production-change-scope.mjs';
 import { readerSeoDescriptionValid, READER_SEO_DESCRIPTIONS, READER_SEO_LANDMARKS, readerSeoPaths, readerSeoBrowserSpecs } from './reader-seo-release-scope.mjs';
+import { HELD_READER_BROWSER_REGISTRATION, HELD_READER_BROWSER_COMBINED_REGISTRATION, HELD_READER_EXPECTED, HELD_READER_PATHS, validateHeldReaderEvidence } from './held-history-reader-browser-proof.mjs';
 import { PROACTIVE_SCOPE_FILE, PROACTIVE_READER_GROUPS } from './reader-seo-proactive-scope.mjs';
 import { ARTICLE_PROOF_FILE, ARTICLE_PROOF_REGISTRATION, ARTICLE_META, ARTICLE_SOURCE, ADSENSE_ARTICLE_PROOF, ADSENSE_ARTICLE_REGISTRATION, ADSENSE_FRONTIER_CUMULATIVE_REGISTRATION, ADSENSE_ARTICLE_FOOTER, validateArticleProof, BATTLESHIP_DIAGNOSTIC_FILE, BATTLESHIP_DIAGNOSTIC_REGISTRATION, BATTLESHIP_CUMULATIVE_REGISTRATION, ANGI_HYDRATION_REPAIR_FILES, ANGI_CUMULATIVE_REGISTRATION, BATTLESHIP_RELATED_REPAIR_FILES, BATTLESHIP_RELATED_CUMULATIVE_REGISTRATION } from './reader-article-metadata-scope.mjs';
 import { verifyChangedPages, assertKatyFootballContents, assertLoneStarFootballContents, assertPortArthurFestivalGateFacts, assertCompleted2026EventFacts, galvestonFactsDate, galvestonEditorialDate } from './verify-changed-production-pages.mjs';
@@ -1529,5 +1530,24 @@ test('eleven article AdSense content refresh is an exact separate 18-case regist
     const d={title:'Original title',descriptions:[['Original description'],['Original description'],['Original description']],titles:[['Original title'],['Original title']],main:1,overflow:false,pageErrors:[],published:row.published,hrefs:row.sourceUrls,headings:[row.heading],footerHrefs:ADSENSE_ARTICLE_FOOTER};
     assert.doesNotThrow(()=>validateArticleProof(p,d));
     for(const bad of [{headings:[]},{footerHrefs:[]},{hrefs:[]},{published:'2026-12-28'},{main:0},{overflow:true},{pageErrors:['React error']},{descriptions:[['a'],['b'],['c']]},{titles:[['wrong'],['Original title']]}])assert.throws(()=>validateArticleProof(p,{...d,...bad}));
+  }
+});
+
+test('held reader browser scope is an isolated four-case registration and expects noindex',()=>{
+  for(const files of [HELD_READER_BROWSER_REGISTRATION,HELD_READER_BROWSER_COMBINED_REGISTRATION]){
+    assert.deepEqual(readerSeoPaths(files),HELD_READER_PATHS);
+    assert.deepEqual(readerSeoPaths([...files].reverse()),HELD_READER_PATHS);
+    assert.throws(()=>readerSeoPaths([...files,'src/routes/corporate-events.tsx']),/exact four-path/);
+    assert.throws(()=>readerSeoPaths([...files,files[0]]),/exact four-path/);
+    for(const f of files.slice(1))assert.throws(()=>readerSeoPaths(files.filter(x=>x!==f)),/exact four-path/);
+  }
+  const cases=readerSeoBrowserSpecs(HELD_READER_PATHS);assert.equal(cases.length,4);
+  assert.equal(cases.filter(c=>c.width===1366).length,2);assert.equal(cases.filter(c=>c.width===390).length,2);
+  assert.deepEqual(readerSeoPaths(['src/routes/article.$slug.tsx']),[]);
+  assert.deepEqual(readerSeoPaths(['src/data/held-history-hero-evidence.ts']),HELD_READER_PATHS);
+  for(const [path,e] of Object.entries(HELD_READER_EXPECTED)){
+    const d={title:e.title+' | Texas Defined',description:e.description,socialDescriptions:[e.description,e.description],socialTitles:[e.title+' | Texas Defined',e.title+' | Texas Defined'],ogWidth:String(e.width),ogHeight:String(e.height),main:1,h1:1,skipTarget:1,overflow:false,emptyMainControls:0,pageErrors:[],keyboardSkipFocused:true,keyboardSkipReached:true,heroWidth:e.width,heroHeight:e.height,heroAlt:'Reviewed source image',published:e.published,modified:e.modified,hrefs:[...e.sourceUrls,e.sourcePage,e.license,e.related],headings:[e.heading,'Sources and further reading'],schemaTypes:['Article','WebPage','BreadcrumbList','ImageObject'],image:{width:e.width,height:e.height,license:e.license,acquireLicensePage:e.sourcePage,creator:{name:e.creator}},robots:['noindex, follow, max-image-preview:large','noindex, follow, max-image-preview:large']};
+    assert.doesNotThrow(()=>validateHeldReaderEvidence(path,d));
+    for(const bad of [{robots:['index, follow']},{keyboardSkipFocused:false},{keyboardSkipReached:false},{overflow:true},{heroHeight:900},{hrefs:[]},{modified:'2026-12-31'},{image:{...d.image,license:'wrong'}},{schemaTypes:[]},{pageErrors:['React error']},{emptyMainControls:1},{socialDescriptions:['wrong','wrong']}])assert.throws(()=>validateHeldReaderEvidence(path,{...d,...bad}));
   }
 });

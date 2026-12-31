@@ -5,6 +5,7 @@ import { readerSeoPaths, readerSeoDescriptionValid, READER_SEO_LANDMARKS, reader
 import { ARTICLE_SOURCE, ADSENSE_ARTICLE_PROOF, isArticleProof, validateArticleProof } from './reader-article-metadata-scope.mjs';
 import { DRIVER_READER_PATH, DRIVER_READER_CTA, validateDriverReaderEvidence } from './driver-license-reader-proof.mjs';
 import { installBattleshipHydrationTrace } from './battleship-hydration-diagnostic.mjs';
+import { HELD_READER_EXPECTED, isHeldReaderProof, validateHeldReaderEvidence } from './held-history-reader-browser-proof.mjs';
 
 const require=createRequire(import.meta.url);
 const plan=JSON.parse(readFileSync('.artifacts/production-change-plan.json','utf8'));
@@ -23,7 +24,8 @@ const report={sha,expectedWorker,planPaths:paths,cases:[],failures:[],note:'Dall
 const browser=await chromium.launch({executablePath:process.env.CHROME_BIN,headless:true,args:['--no-sandbox','--disable-dev-shm-usage']});
 try {
   for(const spec of specs){
-    const article=isArticleProof(spec.path), driver=spec.path===DRIVER_READER_PATH, safeRead=article||driver;
+    const held=isHeldReaderProof(spec.path);
+    const article=isArticleProof(spec.path), driver=spec.path===DRIVER_READER_PATH, safeRead=article||driver||held;
     const context=await browser.newContext({viewport:{width:spec.width,height:900},serviceWorkers:'block',...(safeRead?{extraHTTPHeaders:{'Cache-Control':'no-cache'}}:{})});
     const rec={...spec,checks:[],...(safeRead?{documentAttempts:0,documents:[],pageErrors:[]}: {}),...(driver?{delayedModuleAssets:0}: {})};
     await context.route('**/*',async route=>{const req=route.request(),u=new URL(req.url());if(safeRead){const kind=req.resourceType();if(kind==='document')rec.documentAttempts++;const allowed=['GET','HEAD'].includes(req.method())&&u.origin===spec.origin&&(kind==='document'?rec.documentAttempts===1&&u.pathname===spec.path:['script','stylesheet','image','font','media','manifest'].includes(kind));if(allowed&&driver&&spec.width===390&&kind==='script'&&/(TrackTexasDriverLicensePage|PrioritySearchPage|driver-license-reader-route-module)/i.test(u.pathname)){rec.delayedModuleAssets++;await new Promise(resolve=>setTimeout(resolve,600));}return allowed?route.continue():route.abort();}return (u.origin===spec.origin||u.origin===apex)?route.continue():route.abort();});
@@ -39,7 +41,9 @@ try {
       rec.h1=await page.locator('h1').first().innerText(); rec.h1Count=await page.locator('h1').count();assert.equal(rec.h1Count,1);assert.ok(rec.h1.trim());
       rec.title=await page.title(); assert.ok(rec.title.trim()); assert.equal(await page.locator('head title').count(),1);
       const canonical=await page.locator('head link[rel="canonical"]').all();assert.equal(canonical.length,1);rec.canonical=await canonical[0].getAttribute('href');assert.equal(rec.canonical,apex+spec.path);
-      rec.robots=await page.locator('head meta[name="robots"]').getAttribute('content');assert.ok(rec.robots&&!/noindex|nofollow/i.test(rec.robots));
+      rec.robots=await page.locator('head meta[name="robots"]').getAttribute('content');
+      if(held){assert.equal(rec.robots,'noindex, follow, max-image-preview:large');const t=(res.headers()['x-robots-tag']||'').toLowerCase().split(',').map(x=>x.trim());assert.ok(!t.includes('index')&&!t.includes('nofollow'));}
+      else assert.ok(rec.robots&&!/noindex|nofollow/i.test(rec.robots));
       const description=await page.locator('head meta[name="description"]').getAttribute('content');
       assert.ok(description&&readerSeoDescriptionValid(spec.path,description),spec.path+' exact description mismatch');
       rec.description=description;
@@ -49,6 +53,30 @@ try {
         const ads=ADSENSE_ARTICLE_PROOF[spec.path];if(ads)await page.getByRole('heading',{name:ads.heading,exact:true}).waitFor({state:'visible',timeout:10000});
         const evidence=await page.evaluate(()=>{const m=q=>[...document.querySelectorAll(q)].map(e=>e.content);return {title:document.title,descriptions:[m('meta[name="description"]'),m('meta[property="og:description"]'),m('meta[name="twitter:description"]')],titles:[m('meta[property="og:title"]'),m('meta[name="twitter:title"]')],main:document.querySelectorAll('main').length,overflow:document.documentElement.scrollWidth>innerWidth+1,published:m('meta[property="article:published_time"]')[0],hrefs:[...document.querySelectorAll('a[href]')].filter(e=>e.getClientRects().length>0).map(e=>e.getAttribute('href')),headings:[...document.querySelectorAll('main h2,main h3,main h4')].filter(e=>e.getClientRects().length>0).map(e=>e.innerText.trim()),footerHrefs:[...document.querySelectorAll('footer a[href]')].filter(e=>e.getClientRects().length>0).map(e=>e.getAttribute('href'))};});
         rec.article={...evidence,pageErrors:rec.pageErrors};validateArticleProof(spec.path,rec.article);
+      }
+      if(held){
+        assert.equal(res.request().redirectedFrom(),null);
+        const expected=HELD_READER_EXPECTED[spec.path];
+        for(const href of [...expected.sourceUrls,expected.sourcePage,expected.license,expected.related])await page.locator('main a[href='+JSON.stringify(href)+']').first().waitFor({state:'visible',timeout:10000});
+        await page.getByRole('heading',{name:expected.heading,exact:true}).waitFor({state:'visible',timeout:10000});
+        await page.waitForFunction(()=>{const image=document.querySelector('main img');return image?.complete&&image.naturalWidth>0;},{},{timeout:10000});
+        // Use native keys, not synthetic focus; the first keyboard link must
+        // visibly focus the skip target and activate it within the same document.
+        await page.keyboard.press('Tab');
+        const keyboardSkipFocused=await page.evaluate(()=>{const a=document.activeElement;return a?.tagName==='A'&&a.getAttribute('href')==='#main'&&a.getBoundingClientRect().width>0;});
+        assert.ok(keyboardSkipFocused,'Held reader first keyboard Tab did not focus skip to content');
+        await page.keyboard.press('Enter');
+        const keyboardSkipReached=await page.evaluate(()=>location.hash==='#main'&&(document.activeElement?.id==='main'||document.querySelector('main')?.contains(document.activeElement)));
+        const evidence=await page.evaluate(({origin,path})=>{
+          const root=document.querySelector('main'),image=root?.querySelector('img');
+          const visible=e=>Boolean(e&&e.getClientRects().length&&getComputedStyle(e).visibility!=='hidden');
+          const attr=(n)=>document.querySelector(n)?.content??null;
+          const nodes=[...document.querySelectorAll('script[type="application/ld+json"]')].flatMap(s=>{const j=JSON.parse(s.textContent);return j['@graph']||[j]});
+          const article=nodes.find(n=>n['@type']==='Article'&&n['@id']===origin+path+'#article');
+          return {title:document.title,description:attr('meta[name="description"]'),socialDescriptions:[attr('meta[property="og:description"]'),attr('meta[name="twitter:description"]')],socialTitles:[attr('meta[property="og:title"]'),attr('meta[name="twitter:title"]')],ogWidth:attr('meta[property="og:image:width"]'),ogHeight:attr('meta[property="og:image:height"]'),main:document.querySelectorAll('main').length,skipTarget:document.querySelectorAll('[id="main"]').length,h1:[...(root?.querySelectorAll('h1')||[])].filter(visible).length,overflow:document.documentElement.scrollWidth>innerWidth+1,emptyMainControls:[...(root?.querySelectorAll('button,a[href]')||[])].filter(x=>visible(x)&&!x.innerText.trim()&&!x.getAttribute('aria-label')&&!x.getAttribute('title')&&!x.querySelector('img[alt]')).length,heroWidth:image?.naturalWidth,heroHeight:image?.naturalHeight,heroAlt:image?.alt,published:article?.datePublished,modified:article?.dateModified,hrefs:[...(root?.querySelectorAll('a[href]')||[])].filter(visible).map(x=>x.getAttribute('href')),headings:[...(root?.querySelectorAll('h2,h3')||[])].filter(visible).map(x=>x.innerText.trim()),schemaTypes:nodes.map(x=>x['@type']),image:nodes.find(n=>n['@type']==='ImageObject'&&n['@id']===origin+path+'#primaryimage'),robots:[...document.querySelectorAll('meta[name="robots"],meta[name="googlebot"]')].map(x=>x.content)};
+        },{origin:apex,path:spec.path});
+        rec.held={...evidence,keyboardSkipFocused,keyboardSkipReached,pageErrors:rec.pageErrors};
+        validateHeldReaderEvidence(spec.path,rec.held);
       }
       if(READER_SEO_LANDMARKS.includes(spec.path)){rec.mainCount=await page.locator('main').count();rec.skipTargetCount=await page.locator('[id="main"]').count();assert.equal(rec.mainCount,1);assert.equal(rec.skipTargetCount,1);}
       if(driver){
@@ -71,6 +99,7 @@ try {
       await page.screenshot({path:out+'/'+rec.screenshot,animations:'disabled',fullPage:false,timeout:15000});
       rec.checks=['exact Worker and URL','HTTP 200','one H1/title','canonical and robots','exact scoped search description or nonempty unchanged description','required landmark and corporate hydration when applicable','screenshot'];
       if(driver){assert.equal(rec.documentAttempts,1);assert.deepEqual(rec.documents,[{url:res.url(),status:200,worker:expectedWorker}]);assert.equal(rec.pageErrors.length,0);rec.checks.push('visible hydrated guide, official CTA and privacy guard, one main/no overflow, delayed actual mobile module, single GET-only document');}
+      if(held){assert.equal(rec.documentAttempts,1);assert.deepEqual(rec.documents,[{url:res.url(),status:200,worker:expectedWorker}]);assert.equal(rec.pageErrors.length,0);rec.checks.push('held noindex/follow, keyboard skip focus/activation, exact visible sources and rights, image/schema dimensions, metadata, one main/no overflow, single GET-only document');}
       if(article){assert.equal(rec.documentAttempts,1);assert.deepEqual(rec.documents,[{url:res.url(),status:200,worker:expectedWorker}]);assert.equal(rec.pageErrors.length,0);rec.checks.push('single exact Worker document','exact title/social metadata and original source dates/links where pinned','one main/no overflow');}
       rec.pass=true;
     }catch(e){rec.pass=false;report.failures.push({...spec,error:String(e).slice(0,400)});
