@@ -117,6 +117,22 @@ function verifiedSomervilleWindows(text) {
     && /Only permitted hunters will be allowed on site/i.test(nails)
     && /\(979\) 289-2392/.test(nails);
 }
+const MARTIN_DIES_SLUG = "martin-dies-jr-state-park";
+// A dated, specific closure signal only; never infer opening of other areas,
+// current park-wide availability, or the status of a separate fire restriction.
+function verifiedMartinDiesClosure(text) {
+  const normalized = text.replace(/&#(?:13|10);|&#x(?:d|a);/gi, " ").replace(/\s+/g, " ");
+  const dated = normalized.match(/\b(?:Dec\.|December)\s+10,\s*2026\b[\s\S]{0,1900}/i)?.[0];
+  if (!dated || /\b(?:cancelled|canceled|reopened|no longer closed|closure lifted)\b/i.test(dated)) return false;
+  return /\b(?:Dec\.|December)\s+16\b(?:,?\s*2026\b|(?!,?\s*20\d{2}\b))/i.test(dated)
+    && /Gun Slough bridge/i.test(dated)
+    && /Hen House Ridge/i.test(dated)
+    && /\b(?:closed|closure)\b/i.test(dated)
+    && /\b100\s*(?:and|&|\/)\s*200\b/i.test(dated)
+    && /\bcamping loops?\b/i.test(dated)
+    && /\bboat ramp\b/i.test(dated)
+    && /\b(?:swim zone|swim area|swimming area)\b/i.test(dated);
+}
 const sources = [
   {
     destinationSlug: "goose-island-state-park", parkName: "Goose Island State Park",
@@ -168,6 +184,12 @@ const sources = [
     supplemental: ["https://tpwd.texas.gov/calendar/lake-somerville-birch-creek/birch-creek-closed-for-hunt-1", "https://tpwd.texas.gov/calendar/lake-somerville-state-park-nails-creek-unit/lake-somerville-trailway-closed-for-youth-hunt-1", "https://tpwd.texas.gov/calendar/lake-somerville-state-park-nails-creek-unit/nails-creek-closed-for-hunt"],
     notice: "TPWD lists separate Birch Creek, Nails Creek and Trailway wildlife-management hunt closures. Confirm the exact unit, dated window, Trailway exceptions and reopening with the official park before traveling.",
   },
+  {
+    destinationSlug: MARTIN_DIES_SLUG, parkName: "Martin Dies, Jr. State Park",
+    sourceUrl: "https://tpwd.texas.gov/state-parks/martin-dies-jr/alert",
+    required: [/Martin Dies/i, /Park Alerts?/i],
+    notice: "TPWD's December 10, 2026 advisory describes closures beyond the Gun Slough bridge on Hen House Ridge effective December 16, including camping loops 100 and 200. Check the current official advisory and confirm your booked campsite and fire restrictions before traveling; no reopening is assumed.",
+  },
 ];
 // The entire current NPS road-closure list must match, not merely selected
 // substrings: otherwise additions or removals could silently preserve a
@@ -191,6 +213,7 @@ function verifiedBigBendRoadSet(text) {
 // original date meaning, including year rollovers, or no dated claim ships.
 function isVerified(source, text, asOf = day) {
   if (!source.required.every(pattern => pattern.test(text))) return false;
+  if (source.destinationSlug === MARTIN_DIES_SLUG) return verifiedMartinDiesClosure(text);
   if (source.destinationSlug === SOMERVILLE_SLUG) return verifiedSomervilleWindows(text);
   if (source.destinationSlug === "enchanted-rock-state-natural-area")
     return parseTPWDClosures(text,source.destinationSlug) !== null;
@@ -268,7 +291,24 @@ if (process.argv.includes("--self-test")) {
     "Park Alerts Special Event The Brazos Bend 100 Trail Race will take place in the park Dec. 5 and 6, 2026. Day entrance will be first-come, first-served on Dec. 5, 2026. Day use passes will not be reservable. Park Closures The park will be closed on the following dates: Nov. 17 to Nov. 19 Dec. 15 to Dec. 17 Only permitted hunters will be allowed on these dates",
     "Park Alert Reservations Recommended We often reach capacity and highly recommend reservations for both camping and day use.",
     ["Lake Somerville State Park & Trailway Park Alerts Unit Closures The Birch Creek Unit will be closed on the following dates: 4 p.m. on Dec. 1 to noon on Dec. 4 4 p.m. on Jan. 5 to noon on Jan. 8 The Nails Creek Unit will be closed on the following dates: 4 p.m. on Jan. 12 to 5 p.m. on Jan. 15 The Trailway will be closed on the following dates: 4 p.m. on Dec. 4 to 5 p.m. on Dec. 6 4 p.m. on Jan. 8 to 5 p.m. on Jan. 10 Only permitted hunters will be allowed on these dates.","Birch Creek CLOSED for Hunt 4:00p Tue, January 05, 2027 to 12:00p Fri, January 08, 2027 Lake Somerville State Park - Birch Creek Unit The Birch Creek Unit will be CLOSED to all visitors and campers during this time. Only permitted hunters will be allowed on site at the park during these dates.","Lake Somerville Trailway CLOSED for Youth Hunt Sat, January 09, 2027 to Sun, January 10, 2027 The Lake Somerville State Park Trailway will be CLOSED to all visitors during this time. You can still access the trailway from Nails Creek to the first bridge (~2 miles) and Birch Creek to Wolf Pond (~3 miles). Only permitted hunters will be allowed on the trailway during these dates.","Nails Creek CLOSED for Hunt 4:00p Tue, January 12, 2027 to 12:00p Fri, January 15, 2027 Lake Somerville State Park - Nails Creek Unit The Nails Creek Unit will be CLOSED to all visitors and campers during this time. Only permitted hunters will be allowed on site at the park during these dates. (979) 289-2392"].join(SOMERVILLE_DELIMITER),
+    "Park Alerts Martin Dies, Jr. State Park Dec. 10, 2026 - Beginning Dec. 16, 2026, the area beyond the Gun Slough bridge on Hen House Ridge is closed, including camping loops 100 and 200, the boat ramp and swim zone. Check current official alerts.",
   ];
+  const martin = sources.find(x => x.destinationSlug === MARTIN_DIES_SLUG);
+  const martinFixture = fixtures[6];
+  assert.equal(sourceOutcome(martin, martinFixture).status, "confirmed");
+  for (const [oldPart,newPart] of [
+    ["Dec. 10, 2026","Dec. 10, 2025"], ["Dec. 16, 2026","Dec. 17, 2026"], ["Dec. 16, 2026","Dec. 16, 2027"],
+    ["Gun Slough bridge","another bridge"], ["100 and 200","100 and 300"],
+    ["is closed","is reopened"], ["boat ramp","boat dock"], ["swim zone","picnic shelter"],
+    ["Hen House Ridge","Walnut Ridge"], ["is closed","is no longer closed"],
+  ]) {
+    const changed = sourceOutcome(martin, martinFixture.replace(oldPart,newPart));
+    assert.equal(changed.status,"needs-review",oldPart);
+    assert.equal(changed.notice, REVIEW_NOTICE);
+  }
+  assert.equal(sourceOutcome(martin,"Park Alerts Martin Dies, Jr. State Park").status,"needs-review");
+  assert.match(sourceOutcome(martin,martinFixture).notice,/no reopening is assumed/);
+  assert.ok(!sourceOutcome(martin,martinFixture).notice.includes("85 50-amp"));
   const somerville = sources.find(x => x.destinationSlug === SOMERVILLE_SLUG);
   const somervilleFixture = fixtures[5];
   const parts = somervilleFixture.split(SOMERVILLE_DELIMITER);
@@ -358,7 +398,7 @@ if (process.argv.includes("--self-test")) {
   await assert.rejects(fetchOfficialAlert(transportSource, {fetchFn:async()=>{denied++;throw Object.assign(new Error("unverified certificate"),{code:"CERT_HAS_EXPIRED"});},pause:async()=>assert.fail("Do not retry a certificate failure")}), /CERT_HAS_EXPIRED.*attempt 1/);
   assert.equal(denied,1);
   console.log("Camping transport: same-official-URL bounded retry, fail-closed refusal, and HTTP/certificate rejection guarded.");
-  console.log("Camping advisories: 6 positive source fixtures; changed dates, new closures, withdrawn restrictions, safe downgrades and date rollovers guarded.");
+  console.log("Camping advisories: 7 positive source fixtures; changed dates, new closures, withdrawn restrictions, safe downgrades and date rollovers guarded.");
   process.exit(0);
 }
 

@@ -97,6 +97,7 @@ export function sourceReviewEligible(issue) {
   if (!issue || issue.pull_request || issue.state !== 'open') return false;
   // Beach visitor facts are owned by the no-paid editorial operations lane.
   if (String(issue.title || '').trim() === 'Texas beach source refresh: no-paid editorial action queue') return false;
+  if (String(issue.title || '').trim() === 'Texas practical and deadline source refresh: no-paid editorial action queue') return false;
   // The waterpark statewide census and rotating source watch share existing no-paid owner #5065.
   if (issue.number === 5065 || String(issue.title || '').trim() === 'Complete Texas statewide water-park authority census and publish verified individual guides') return false;
   // The all-guide remediation owner also receives the five-family no-paid source-watch marker.

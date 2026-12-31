@@ -15,13 +15,19 @@ function TexasVehicleRegistrationPage() {
         <div className="mt-6 grid gap-4 md:grid-cols-2">
           <Link to="/texas-vehicle-registration-renewal" className="border border-border p-5 hover:bg-muted/30">
             <span className="font-display text-2xl text-foreground">Renew Texas registration</span>
-            <span className="mt-2 block text-sm leading-6 text-muted-foreground">Online, mail and county-office methods, renewal windows, emissions rules, expired registration and sticker delivery.</span>
+            <span className="mt-2 block text-sm leading-6 text-muted-foreground">Online, mail and county-office methods, January 1, 2027 photo identification rules, emissions and sticker delivery.</span>
           </Link>
           <Link to="/texas-vehicle-registration-fees-taxes" className="border border-border p-5 hover:bg-muted/30">
             <span className="font-display text-2xl text-foreground">Registration fees and vehicle taxes</span>
             <span className="mt-2 block text-sm leading-6 text-muted-foreground">State and county charges, sales and use tax, SPV, new-resident tax, gift tax and electric-vehicle fees.</span>
           </Link>
         </div>
+      </section>
+      <section aria-labelledby="registration-photo-id-heading" className="mx-auto max-w-6xl border-t border-border px-4 py-10 sm:px-6 lg:px-8">
+        <p className="eyebrow text-primary">Renewal eligibility</p>
+        <h2 id="registration-photo-id-heading" className="mt-2 font-display text-3xl">January 1, 2027 photo ID requirements</h2>
+        <p className="mt-3 max-w-3xl leading-7 text-muted-foreground">Most Texas registration renewals require qualifying identification starting January 1, including online, mail and county-office transactions. Standard individual renewals and certain special categories have different requirements. Check the official list before submitting.</p>
+        <div className="mt-5 flex flex-wrap gap-3"><a href="https://www.txdmv.gov/tax-assessor-collectors/photo-id-requirements" target="_blank" rel="noopener noreferrer" className="border border-border px-4 py-2 text-sm font-semibold hover:bg-muted/30">Official TxDMV ID rules</a><Link to="/texas-vehicle-registration-renewal" className="border border-border px-4 py-2 text-sm font-semibold hover:bg-muted/30">Registration renewal guide</Link></div>
       </section>
       <section id="license-plates" className="mx-auto max-w-6xl border-t border-border px-4 py-10 sm:px-6 lg:px-8">
         <p className="eyebrow text-primary">Vehicle ownership</p>

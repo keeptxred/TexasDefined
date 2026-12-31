@@ -8,7 +8,8 @@ const generated = fs.readFileSync("src/data/camping/official-alerts.generated.ts
 const captured = generated.match(/export const CAMPING_OPERATIONAL_ALERTS = (\[[\s\S]*?\]) as const;/);
 if (!captured) throw Error("Official camping advisory snapshot could not be parsed");
 const expectedAlerts = JSON.parse(captured[1]);
-if (expectedAlerts.length !== 6 || expectedAlerts.some(x => !["confirmed", "needs-review"].includes(x.status)))
+const expectedSlugs = ["big-bend-national-park","brazos-bend-state-park","enchanted-rock-state-natural-area","goose-island-state-park","lake-somerville-state-park","martin-dies-jr-state-park","palo-pinto-mountains-state-park"];
+if (JSON.stringify(expectedAlerts.map(x => x.destinationSlug).sort()) !== JSON.stringify(expectedSlugs) || expectedAlerts.some(x => !["confirmed", "needs-review"].includes(x.status)))
   throw Error("Camping advisory snapshot invalid or unexpectedly changed");
 
 function verify(html, { synthetic = false } = {}) {
@@ -163,7 +164,7 @@ if (process.argv.includes("--self-test")) {
       "https://tpwd.texas.gov/state-parks/lake-mineral-wells/fees-facilities/campsites",
     ].map(href => '<a href="' + href + '">Source</a>'),
   ].join("");
-  assert.deepEqual(verify(fixtures, { synthetic: true }), { campgrounds: 72, advisories: 6, specificBookingLinks: 4 });
+  assert.deepEqual(verify(fixtures, { synthetic: true }), { campgrounds: 72, advisories: 7, specificBookingLinks: 4 });
   assert.throws(() => verify(fixtures.replace("Recent official park advisories", "Old alerts"), { synthetic: true }), /missing/);
   assert.throws(() => verify(fixtures.replace("Six Texas camping starting points, by trip", "Old generic list"), { synthetic: true }), /starting points/);
   assert.throws(() => verify(fixtures.replace("Shady Meadows full-hookup sites", "Generic Garner camping"), { synthetic: true }), /Shady Meadows/);
@@ -176,6 +177,9 @@ if (process.argv.includes("--self-test")) {
   assert.throws(() => verify(fixtures.replace('<link rel="canonical"', '<link rel="alternate"'), { synthetic: true }), /canonical/);
   assert.throws(() => verify(fixtures.replace(expectedAlerts[0].notice, "Outdated park information"), { synthetic: true }), /live notice differs/);
   assert.throws(() => verify(fixtures.replace("Showing 72 of 72 verified profiles", "Showing 12 of 12 verified profiles"), { synthetic: true }), /count less/);
+  const martinAlert = expectedAlerts.find(row => row.destinationSlug === "martin-dies-jr-state-park");
+  assert.throws(() => verify(fixtures.replace(martinAlert.notice, "Outdated park information"), { synthetic: true }), /live notice differs/);
+  assert.throws(() => verify(fixtures.replace(martinAlert.sourceUrl, "https://tpwd.texas.gov/state-parks/"), { synthetic: true }), /missing live operator source/);
   console.log("Camping production verifier self-test passed.");
   process.exit(0);
 }

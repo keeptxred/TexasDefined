@@ -15,6 +15,7 @@ function authorityGraph(options: {
   description: string;
   breadcrumbName: string;
   faq: readonly FaqItem[];
+  dateModified?: string;
 }) {
   const pageUrl = `${siteUrl}${options.canonicalPath}`;
 
@@ -29,6 +30,7 @@ function authorityGraph(options: {
         url: pageUrl,
         mainEntityOfPage: pageUrl,
         dateModified: '2026-12-17',
+        ...(options.dateModified ? { dateModified: options.dateModified } : {}),
         author: { '@type': 'Organization', name: 'TexasDefined' },
         publisher: { '@id': `${siteUrl}/#organization` },
         isPartOf: { '@id': `${siteUrl}/#website` },
@@ -60,9 +62,14 @@ export function VehicleRegistrationRenewalSchema() {
   return <JsonLd value={authorityGraph({
     canonicalPath: '/texas-vehicle-registration-renewal',
     headline: 'Texas Vehicle Registration Renewal Guide',
-    description: 'Renew Texas vehicle registration online, by mail or in person. Check renewal timing, emissions rules, expired-registration limits and sticker delivery.',
+    description: 'Renew Texas vehicle registration online, by mail or in person. Check the January 2027 photo ID rule, emissions, timing and sticker delivery.',
     breadcrumbName: 'Registration renewal',
+    dateModified: '2026-12-31',
     faq: [
+      {
+        question: 'Will I need a photo ID to renew Texas vehicle registration in 2027?',
+        answer: 'Beginning January 1, 2027, TxDMV requires eligible identification for most renewals by internet, mail or at a county office. Standard individual registration requires an accepted unexpired ID; nontitled vehicles and certain other registration categories follow different rules. Check the official ID instructions for your transaction.',
+      },
       {
         question: 'How early can I renew Texas vehicle registration?',
         answer: 'TxDMV says online renewal is available beginning 90 days before the registration expiration date.',

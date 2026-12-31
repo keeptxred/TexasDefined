@@ -1,10 +1,15 @@
 import { Link } from '@tanstack/react-router';
 import { Container } from '@/components/layout/Container';
 
-const description = 'Renew Texas vehicle registration online, by mail or in person. Check renewal timing, emissions rules, expired-registration limits and sticker delivery.';
+const description = 'Renew Texas vehicle registration online, by mail or in person. Check the January 2027 photo ID rule, emissions, timing and sticker delivery.';
 const reviewedDate = 'December 17, 2026';
+const photoIdSourceCheckedDate = 'December 31, 2026';
 
 const faq = [
+  {
+    question: 'Will I need a photo ID to renew Texas vehicle registration in 2027?',
+    answer: 'Beginning January 1, 2027, TxDMV requires eligible identification for most renewals by internet, mail or at a county office. Standard individual registration requires an accepted unexpired ID; nontitled vehicles and certain other registration categories follow different rules. Check the official ID instructions for your transaction.',
+  },
   {
     question: 'How early can I renew Texas vehicle registration?',
     answer: 'TxDMV says online renewal is available beginning 90 days before the registration expiration date.',
@@ -42,7 +47,7 @@ export function VehicleRegistrationRenewalPage() {
           </div>
           <div className="border-l border-border pl-6 text-sm leading-6 text-muted-foreground">
             <p className="font-semibold text-foreground">Reviewed {reviewedDate}</p>
-            <p className="mt-2">Registration windows, emissions requirements and county procedures can change. The official links below are the final authority.</p>
+            <p className="mt-2">Photo ID rule checked {photoIdSourceCheckedDate}. Registration windows, emissions requirements and county procedures can change. The official links below are the final authority.</p>
           </div>
         </header>
 
@@ -55,6 +60,20 @@ export function VehicleRegistrationRenewalPage() {
               <a className="rounded-md bg-primary px-4 py-2 font-semibold text-primary-foreground" href="https://txt.texas.gov/dmv/vehicle-registration-renewal" target="_blank" rel="noreferrer noopener">Renew with Texas by Texas ↗</a>
               <a className="rounded-md border border-border px-4 py-2 font-semibold text-foreground" href="https://www.txdmv.gov/motorists/register-your-vehicle" target="_blank" rel="noreferrer noopener">TxDMV renewal guidance ↗</a>
             </div>
+          </div>
+        </section>
+
+        <section aria-labelledby="renewal-photo-id" className="grid gap-8 border-b border-border py-10 lg:grid-cols-[15rem_1fr]">
+          <div><p className="eyebrow text-primary">2027 rule change</p><h2 id="renewal-photo-id" className="mt-2 font-display text-3xl">Photo identification from January 1, 2027</h2></div>
+          <div className="space-y-4 text-base leading-7 text-muted-foreground">
+            <p>TxDMV’s published rule starts January 1, 2027 for most renewals, whether you submit online, by mail or in person. It applies to the renewal transaction date, not only the expiration month. Check whether you have an accepted document before paying or making a trip.</p>
+            <ul className="list-disc space-y-3 pl-5">
+              <li>For a standard individual registration, a valid, unexpired Texas driver’s license or ID is one accepted option. The agency also lists qualifying other-state licenses, U.S. passports, certain foreign passports with supporting documents, and Texas handgun licenses. The exact issuing state and document status can matter; review the six official options.</li>
+              <li>If more than one owner is named, either can renew with qualifying ID. Someone acting through a power of attorney must supply the required documents for both the authorizing person and representative.</li>
+              <li>Vehicles without titles are outside this identification requirement. Business, fee-exempt, commercial and agricultural vehicles may follow different rules, and the basic-ID list for certain categories can allow expired ID up to 12 months. Do not apply that allowance to standard individual renewals.</li>
+            </ul>
+            <p>Prepare the identification alongside insurance and any required emissions record. For online or mail transactions, follow the actual TxDMV or county instructions; TexasDefined does not accept identification, photos or documents. This source was checked December 31, 2026; a legislative request to revise the rule is not itself a change to the published requirement.</p>
+            <p><a className="font-semibold underline decoration-primary/50 underline-offset-4" href="https://www.txdmv.gov/tax-assessor-collectors/photo-id-requirements" target="_blank" rel="noreferrer noopener">Official TxDMV photo identification requirements ↗</a></p>
           </div>
         </section>
 
@@ -107,7 +126,7 @@ export function VehicleRegistrationRenewalPage() {
               <caption className="px-4 py-3 text-left text-xs font-semibold text-muted-foreground">Common registration renewal blockers and the next step</caption>
               <thead className="border-y border-border bg-muted/40"><tr><th scope="col" className="px-4 py-3">Blocker</th><th scope="col" className="px-4 py-3">Action</th></tr></thead>
               <tbody className="divide-y divide-border">
-                <tr><th scope="row" className="px-4 py-3">No renewal notice</th><td className="px-4 py-3">Bring prior receipt, plate number or VIN and current government-issued photo identification to the county office.</td></tr>
+                <tr><th scope="row" className="px-4 py-3">No renewal notice</th><td className="px-4 py-3">Bring prior receipt, plate number or VIN and identification accepted for your registration type to the county office; from January 1, 2027 most renewal methods require qualifying ID.</td></tr>
                 <tr><th scope="row" className="px-4 py-3">Passing emissions record not found</th><td className="px-4 py-3">Take the vehicle inspection report to the county office; a subcontractor may not accept it.</td></tr>
                 <tr><th scope="row" className="px-4 py-3">Expired-registration citation or record hold</th><td className="px-4 py-3">Follow county and citation instructions; do not count the online renewal window as lawful driving time.</td></tr>
                 <tr><th scope="row" className="px-4 py-3">Paid online but sticker missing</th><td className="px-4 py-3">Use TxDMV tracking with plate and last four VIN characters; keep your receipt.</td></tr>

@@ -320,4 +320,6 @@ test('exact beach action queue remains no-paid while unrelated beach source work
  const issue={state:'open',title:'Texas beach source refresh: no-paid editorial action queue',body};
  assert.equal(sourceReviewEligible(issue),false);
  assert.equal(sourceReviewEligible({...issue,title:'Independent beach source review'}),true);
+ assert.equal(sourceReviewEligible({...issue,title:'Texas practical and deadline source refresh: no-paid editorial action queue'}),false);
+ assert.equal(sourceReviewEligible({...issue,title:'Independent practical source review'}),true);
 });
