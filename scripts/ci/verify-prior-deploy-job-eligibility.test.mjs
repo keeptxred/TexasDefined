@@ -683,3 +683,13 @@ test('Dec30 Moody exact failed publish supplies original assets only when all fi
   }
   assert.throws(() => qualifyPriorDeployJob(make({ runId: 2, jobId: 3 })), /Failed deploy job includes unapproved or missing failure evidence/);
 });
+
+
+test('Dec31 exact held keyboard failed publish preserves original assets only',()=>{
+ const baseline={runId:52927872404,jobId:163863222644,failure:'Verify scoped reader SEO in current signed Chrome'};
+ const handoff='Preserve old/new asset delivery evidence and next-release handoff',browser='Preserve exact scoped reader SEO browser evidence';
+ const make=(overrides={})=>{const x=evidence({...baseline,...overrides}),j=x.jobs[0];j.run_attempt=1;j.head_sha='2a044d5eb42e9deae9c732f885e7a2d5c06c35f2';j.steps.push({name:handoff,conclusion:'success'},{name:browser,conclusion:'success'});return x;};
+ const good=qualifyPriorDeployJob(make());assert.equal(good.mode,'exact-dec31-held-keyboard-original-assets-only');assert.equal(good.requiredWorkerVersion,'ed73393f-73c5-4f19-87ff-5389d8fc4b90');assert.equal(good.priorReleaseStillFailed,true);assert.equal(good.criticalChecks,5);
+ for(const mutation of [{runId:52927872405},{jobId:163863222645},{failure:'Verify base production surfaces'},{additional:['Verify base production surfaces']},...required.map(omit=>({omit}))]) assert.throws(()=>qualifyPriorDeployJob(make(mutation)));
+ for(const mutate of [j=>{j.run_attempt=2;},j=>{delete j.run_attempt;},j=>{j.head_sha='0'.repeat(40);},j=>{j.conclusion='success';j.steps=j.steps.filter(s=>s.conclusion!=='failure');},... [handoff,browser].flatMap(name=>[j=>{j.steps=j.steps.filter(s=>s.name!==name);},j=>{j.steps.find(s=>s.name===name).conclusion='skipped';},j=>{j.steps.push({name,conclusion:'success'}); }])]){const x=make();mutate(x.jobs[0]);assert.throws(()=>qualifyPriorDeployJob(x),/Dec31 held original assets reject altered/);}
+});

@@ -19,6 +19,14 @@ export const HELD_READER_BROWSER_COMBINED_REGISTRATION = Object.freeze([
   "scripts/ci/verify-held-history-hero-evidence.mjs",
   "scripts/ci/reader-postsign-contract.mjs"
 ]);
+export const HELD_READER_KEYBOARD_REPAIR = Object.freeze([
+  "scripts/ci/held-history-reader-browser-proof.mjs",
+  "scripts/ci/update-scan-policy.test.mjs",
+  "src/routes/__root.tsx"
+]);
+export const HELD_READER_KEYBOARD_CUMULATIVE = Object.freeze([...HELD_READER_BROWSER_COMBINED_REGISTRATION, "src/routes/__root.tsx"]);
+export const HELD_READER_KEYBOARD_RECOVERY = Object.freeze([...HELD_READER_KEYBOARD_REPAIR,"scripts/ci/verify-prior-deploy-job-eligibility.mjs","scripts/ci/verify-prior-deploy-job-eligibility.test.mjs",".github/workflows/deploy-production.yml"]);
+export const HELD_READER_KEYBOARD_RECOVERY_CUMULATIVE = Object.freeze([...HELD_READER_KEYBOARD_CUMULATIVE,"scripts/ci/verify-prior-deploy-job-eligibility.mjs","scripts/ci/verify-prior-deploy-job-eligibility.test.mjs",".github/workflows/deploy-production.yml"]);
 export const HELD_READER_EXPECTED = Object.freeze({
   "/article/james-bowie-texas-alamo-life-legend": {
     "title": "James Bowie: Alamo Biography & Historical Evidence",
@@ -70,7 +78,7 @@ export const isHeldReaderProof = path => Object.hasOwn(HELD_READER_EXPECTED,path
 const exactSet=(files,expected)=>files.length===expected.length&&new Set(files).size===files.length&&expected.every(p=>files.includes(p));
 export function heldReaderScope(files){
   const registration=files.includes(HELD_READER_BROWSER_PROOF_FILE);
-  if(registration&&!exactSet(files,HELD_READER_BROWSER_REGISTRATION)&&!exactSet(files,HELD_READER_BROWSER_COMBINED_REGISTRATION)) throw Error("Held-reader proof registration requires its exact four-path scope or the exact eleven-path metadata and contract combination");
+  if(registration&&!exactSet(files,HELD_READER_BROWSER_REGISTRATION)&&!exactSet(files,HELD_READER_BROWSER_COMBINED_REGISTRATION)&&!exactSet(files,HELD_READER_KEYBOARD_REPAIR)&&!exactSet(files,HELD_READER_KEYBOARD_CUMULATIVE)&&!exactSet(files,HELD_READER_KEYBOARD_RECOVERY)&&!exactSet(files,HELD_READER_KEYBOARD_RECOVERY_CUMULATIVE)) throw Error("Held-reader proof registration requires its exact four-path scope or the exact eleven-path metadata and contract combination or exact three-/twelve-path keyboard repair");
   return {registration,paths:registration||files.includes("src/data/held-history-hero-evidence.ts")?[...HELD_READER_PATHS]:[]};
 }
 export function heldReaderSpecs(path){
