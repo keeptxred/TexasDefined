@@ -406,22 +406,26 @@ function relatedWithDistinctHeroImages(related: Article[], current: Article): Ar
 function articleText(article: { title: string; dek: string; body: Array<{ type: string; text?: string; items?: string[] }> }) {
   return [article.title, article.dek, ...article.body.flatMap((block) => block.type === "list" ? block.items ?? [] : block.text ? [block.text] : [])].join(" ");
 }
+function articleEntityAppearsInText(entity: Awaited<ReturnType<typeof loadTexasKnowledgeGraph>>[number], text: string) {
+  return [entity.name, ...entity.aliases].some((rawLabel) => {
+    const label = rawLabel.trim();
+    if (label.length < 4) return false;
+    const escaped = label.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    return new RegExp(`(^|\\W)${escaped}(?=$|\\W)`, "i").test(text);
+  });
+}
+
 function articleAutoLinkGraph(
   article: { title: string; dek: string; body: Array<{ type: string; text?: string; items?: string[] }> },
   graph: Awaited<ReturnType<typeof loadTexasKnowledgeGraph>>,
 ) {
   const text = articleText(article);
   if (!text.trim()) return [];
-
-  return graph.filter((entity) =>
-    [entity.name, ...entity.aliases].some((rawLabel) => {
-      const label = rawLabel.trim();
-      if (label.length < 4) return false;
-      const escaped = label.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-      return new RegExp(`(^|\\W)${escaped}(?=$|\\W)`, "i").test(text);
-    }),
-  );
+  return graph.filter((entity) => articleEntityAppearsInText(entity, text));
 }
+
+const isHeldHistoryReader = (slug: string) =>
+  slug === "james-bowie-texas-alamo-life-legend" || slug === "audie-murphy-texas-war-hero-actor";
 
 function wordCount(value: string) {
   return value.trim().split(/\s+/).filter(Boolean).length;
@@ -462,7 +466,13 @@ export const Route = createFileRoute("/article/$slug")({
       // as Austin County; avoid that scan and curate its structured entities.
       (article.slug === "texas-state-railroad-rusk-palestine-history-guide" || article.slug === "texas-first-year-acreage")
         ? Promise.resolve([])
-        : import("@/data/knowledge-graph").then(({ loadTexasKnowledgeGraph }) => loadTexasKnowledgeGraph()),
+        : import("@/data/knowledge-graph").then(({ loadTexasKnowledgeGraph }) => {
+            if (!isHeldHistoryReader(article.slug)) return loadTexasKnowledgeGraph();
+            const text = articleText(article);
+            // County enrichment changes description, coordinates and tags, never
+            // identity. Only matched counties reach article links or schema.
+            return loadTexasKnowledgeGraph({}, "full", (entity) => articleEntityAppearsInText(entity, text));
+          }),
     ]);
     const graph = articleAutoLinkGraph(article, completeGraph);
     // A Wikimedia photo inside /media/remote?url= carries double encoding:
@@ -835,9 +845,17 @@ function ArticlePage() {
       {culturalHero ? <picture><source media="(max-width: 639px)" srcSet={culturalHero.mobileSrcSet} sizes="100vw" /><img src={culturalHero.large} srcSet={culturalHero.srcSet} sizes="100vw" alt={article.hero.alt} width={1280} height={844} fetchPriority="high" decoding="async" className="absolute inset-0 size-full object-cover opacity-60" onError={(event) => { if (railroadHero || culturalHero) { event.currentTarget.removeAttribute("srcset"); event.currentTarget.parentElement?.querySelector("source")?.removeAttribute("srcset"); } recoverOrHideImage(event.currentTarget, railroadHero || culturalHero ? { src: article.hero.src, alt: article.hero.alt } : undefined); }} /></picture> : <img ref={isNewmansCastleRemoteHero ? castleHeroImage : undefined} src={railroadHero?.src ?? article.hero.src} srcSet={railroadHero?.srcSet} sizes={railroadHero?.sizes} alt={article.hero.alt} width={railroadHero?.width ?? article.hero.width} height={railroadHero?.height ?? article.hero.height} fetchPriority="high" decoding="async" className={castleHeroSourceUnavailable ? "hidden" : "absolute inset-0 size-full object-cover opacity-60"} onLoad={isNewmansCastleRemoteHero ? () => setCastleHeroFailed(false) : undefined} onError={(event) => { if (isNewmansCastleRemoteHero) { setCastleHeroFailed(true); return; } if (railroadHero) event.currentTarget.removeAttribute("srcset"); recoverOrHideImage(event.currentTarget, railroadHero ? { src: article.hero.src, alt: article.hero.alt } : undefined); }} />}
       <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/70 to-ink/25" />
       <Container className="relative flex flex-col justify-end pb-10 pt-24 sm:pb-14 sm:pt-28" style={{ minHeight: "clamp(24rem, 48vw, 34rem)" }}>
+        {isHeldHistoryReader(article.slug) ? (
+          <div data-held-history-opaque-title="true" className="max-w-4xl bg-ink p-4 text-ink-foreground sm:p-6">
+            <p className="eyebrow">{categoryName}</p>
+            <h1 className="mt-4 max-w-4xl font-display text-4xl leading-[1] sm:text-6xl lg:text-7xl">{articleDisplayTitle}</h1>
+            <p className="mt-5 max-w-2xl text-base leading-7 sm:mt-6 sm:text-lg sm:leading-8">{article.dek}</p>
+          </div>
+        ) : <>
         <p className="eyebrow text-ink-foreground/80">{isTexasExplainedCollectionArticle ? "Texas Explained" : categoryName}</p>
         <h1 className="mt-4 max-w-4xl font-display text-4xl leading-[1] sm:text-6xl lg:text-7xl">{articleDisplayTitle}</h1>
         {!isTexasExplainedPillar && <p className="mt-5 max-w-2xl text-base leading-7 text-ink-foreground/86 sm:mt-6 sm:text-lg sm:leading-8">{article.dek}</p>}
+        </>}
         {castleHeroSourceUnavailable && <p data-newmans-hero-unavailable="true" role="status" className="mt-4 max-w-2xl rounded-md border px-4 py-3 text-sm leading-6 text-ink-foreground" style={{ borderColor: "rgb(255 255 255 / 30%)", backgroundColor: "color-mix(in oklab, var(--ink) 80%, transparent)" }}>The licensed opening photograph is temporarily unavailable. Other separately credited historical photographs are included below.</p>}
       </Container>
     </section>

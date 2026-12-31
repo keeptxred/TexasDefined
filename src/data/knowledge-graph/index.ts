@@ -77,7 +77,7 @@ export function searchTexasKnowledgeGraph(query: string, limit = 25): TexasEntit
   return scoreEntities(TEXAS_ENTITY_REGISTRY, query, limit).map(currentStaticEntity);
 }
 
-export async function loadTexasKnowledgeGraph(options: { query?: string; limit?: number } = {}, presentation: 'full' | 'identity-only' = 'full'): Promise<TexasEntityRecord[]> {
+export async function loadTexasKnowledgeGraph(options: { query?: string; limit?: number } = {}, presentation: 'full' | 'identity-only' = 'full', countyPresentationFilter?: (entity: TexasEntityRecord) => boolean): Promise<TexasEntityRecord[]> {
   let remote: TexasEntityRecord[] = [];
   let cityMetroAuthority: CityMetroAuthorityModule | undefined;
   let wildlifeSpecies: WildlifeSpeciesModule | undefined;
@@ -137,8 +137,14 @@ export async function loadTexasKnowledgeGraph(options: { query?: string; limit?:
     }
   }
 
+  // A full graph consumer may state which county presentation records reach its
+  // output. Keep every identity and all other enrichment behavior unchanged.
   const countyEntries = graph.filter((entity) => entity.kind === 'county');
-  const enrichedCounties = presentation === 'full' ? await Promise.all(countyEntries.map(enrichCountyGeographyEntity)) : [];
+  const enrichedCounties = presentation === 'full'
+    ? countyPresentationFilter
+      ? await Promise.all(countyEntries.filter(countyPresentationFilter).map(enrichCountyGeographyEntity))
+      : await Promise.all(countyEntries.map(enrichCountyGeographyEntity))
+    : [];
   const enrichedById = new Map(enrichedCounties.map((entity) => [entity.id, entity]));
 
   for (const entity of graph) {
