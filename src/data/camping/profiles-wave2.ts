@@ -3,7 +3,7 @@ import type { CampingDiscoveryProfile } from "./discovery";
 
 const TPWD = "Texas Parks and Wildlife Department";
 const TPWD_RESERVATIONS = "https://tpwd.texas.gov/state-parks/reservations/";
-const VERIFIED_AT = "2026-09-02";
+const VERIFIED_AT = "2026-12-31";
 
 export const CAMPING_PROFILES_WAVE2: CampingProfile[] = [
   {
@@ -23,6 +23,7 @@ export const CAMPING_PROFILES_WAVE2: CampingProfile[] = [
       "The park has 114 water-and-electric sites with 30/50-amp service and multiple wheelchair-accessible sites.",
       "Four walk-in tent-only electric sites include 20-amp service; two are wheelchair accessible.",
       "Nine primitive sites require a 1.58-mile hike and have no water; ground fires and pets are prohibited in that primitive area.",
+      "If considering a longer winter stay, TPWD lists weekly/monthly rates December–February for the 114 electric sites; the water-only loop does not allow generators.",
     ],
     searchTerms: ["Inks Lake camping", "RV camping near Austin", "Hill Country lake camping", "primitive camping", "family camping"],
     verifiedAt: VERIFIED_AT,
@@ -44,6 +45,7 @@ export const CAMPING_PROFILES_WAVE2: CampingProfile[] = [
       "Drive-up primitive sites are 75 to 100 yards from the Colorado River, with potable water in the area but no hookups.",
       "Walk-in primitive sites are tent-only and require carrying gear about 50 yards.",
       "TPWD states the park has no RV sewage-disposal facilities.",
+      "Choose separate backcountry sites for groups of no more than four; the River and Windmill areas have no water or toilets, unlike designated group camping areas.",
     ],
     searchTerms: ["Colorado Bend camping", "primitive camping near Austin", "river camping", "small RV camping", "Hill Country camping"],
     verifiedAt: VERIFIED_AT,
@@ -55,7 +57,7 @@ export const CAMPING_PROFILES_WAVE2: CampingProfile[] = [
     county: "Briscoe",
     region: "panhandle",
     managingAgency: TPWD,
-    styles: ["tent", "rv", "primitive", "backcountry", "group"],
+    styles: ["tent", "rv", "primitive", "backcountry"],
     amenities: ["electric-30", "electric-50", "water-hookup", "restrooms", "shade", "lake-access", "hiking"],
     reservationPolicy: "Developed, walk-in, hike-in and Trailway camping options are listed by TPWD; check the exact site type and current availability before travel.",
     reservationAuthority: TPWD,
@@ -64,6 +66,7 @@ export const CAMPING_PROFILES_WAVE2: CampingProfile[] = [
       "Honey Flat has 30-amp and 50-amp water-and-electric campsites with shade shelters and restrooms nearby.",
       "Lake Theo has walk-in water sites about 200 yards from parking.",
       "Primitive hike-in and Trailway camping require campers to bring drinking water; ground fires are prohibited in the verified hike-in areas.",
+      "Trailway camping requires at least seven miles by foot or bicycle; bring water and use a containerized stove. The current campsite overview does not list a dedicated group camp.",
     ],
     searchTerms: ["Caprock Canyons camping", "Panhandle RV camping", "primitive camping", "backpacking camping", "Lake Theo camping"],
     verifiedAt: VERIFIED_AT,
@@ -77,7 +80,7 @@ export const CAMPING_PROFILES_WAVE2: CampingProfile[] = [
     managingAgency: TPWD,
     styles: ["tent", "rv", "primitive", "group"],
     amenities: ["electric-30", "water-hookup", "river-access", "hiking"],
-    reservationPolicy: "Electric and primitive campsites are offered through TPWD; some group facilities require phone reservations.",
+    reservationPolicy: "Electric and primitive campsites are offered through TPWD; Sauropod and Theropod group camps must be reserved by phone.",
     reservationAuthority: TPWD,
     reservationUrl: TPWD_RESERVATIONS,
     siteLengthNote: "TPWD limits trailers in the electric camping area to 35 feet because of winding roads and trees.",
@@ -85,6 +88,7 @@ export const CAMPING_PROFILES_WAVE2: CampingProfile[] = [
       "The park has 36 electric campsites with water and 30-amp hookups.",
       "Eight primitive walk-in sites require a roughly one-third- to one-half-mile hike and have no water, restrooms or showers at the sites.",
       "The Paluxy River and trail system make this a useful family and hiking campground, but river conditions can affect access to the park's dinosaur tracks.",
+      "Seven additional primitive sites require a 1–2.5 mile hike and wading the river. If water is too high they may be inaccessible; check river conditions before booking.",
     ],
     searchTerms: ["Dinosaur Valley camping", "camping near Glen Rose", "family camping near DFW", "primitive camping", "Paluxy River camping"],
     verifiedAt: VERIFIED_AT,
@@ -105,6 +109,7 @@ export const CAMPING_PROFILES_WAVE2: CampingProfile[] = [
       "The park has 69 developed campsites with water and 30-amp electricity plus restrooms with showers nearby.",
       "Wolf Ridge primitive camping requires a two-mile hike from parking and has no potable water.",
       "Open fires are prohibited in the primitive area; containerized fuel stoves are allowed.",
+      "Wolf Ridge requires daytime office check-in; after-hours arrival is not permitted. It is four miles round trip and is not an area for group camping.",
     ],
     searchTerms: ["Pedernales Falls camping", "camping near Austin", "Hill Country camping", "primitive camping", "river camping"],
     verifiedAt: VERIFIED_AT,
@@ -125,6 +130,7 @@ export const CAMPING_PROFILES_WAVE2: CampingProfile[] = [
       "The Horseshoe loop includes 43 full-hookup sites with water, sewer and 50-amp electricity; tents are allowed with an RV.",
       "Another 31 sites provide water and 50-amp electricity, while 63 additional sites provide water without electric hookups.",
       "Restrooms with showers are near the verified developed camping areas.",
+      "TPWD lists weekly off-peak rates November–February across the three developed categories; verify operating and availability details before travel.",
     ],
     searchTerms: ["Lake Whitney camping", "full hookup campground near Waco", "RV camping near Waco", "lake camping", "fishing camping"],
     verifiedAt: VERIFIED_AT,
@@ -145,6 +151,7 @@ export const CAMPING_PROFILES_WAVE2: CampingProfile[] = [
       "Spring Point includes 16 full-hookup 30/50-amp sites and 16 additional water-and-electric 30/50-amp sites.",
       "White Deer Reach includes 30-amp sites plus dedicated accessible 30- and 50-amp campsites; TPWD identifies nearby restrooms and showers.",
       "The primitive group camp is about a 100-yard hike from parking and does not provide water.",
+      "At the two accessible sites in White Deer Reach, sites 38 and 39, TPWD says the sewer connection requires two 20-foot hoses; ask the park about the individual setup.",
     ],
     searchTerms: ["Lake Tawakoni camping", "RV camping near Dallas", "full hookup campground near Dallas", "lake camping", "family camping"],
     verifiedAt: VERIFIED_AT,

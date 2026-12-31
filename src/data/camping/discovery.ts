@@ -27,7 +27,7 @@ export interface CampingDiscoveryProfile {
 const TPWD = "Texas Parks and Wildlife Department";
 const NPS = "National Park Service";
 const TPWD_RESERVATIONS = "https://tpwd.texas.gov/state-parks/reservations/";
-const VERIFIED_AT = "2026-09-01";
+const VERIFIED_AT = "2026-12-31";
 
 /**
  * Lean browser projection of the richer source-of-truth camping profiles.
@@ -45,6 +45,7 @@ export const CAMPING_DISCOVERY_PROFILES: CampingDiscoveryProfile[] = [
     styles: ["tent", "primitive", "group"],
     amenities: ["restrooms", "showers", "hiking"],
     reservationPolicy: "Reservable walk-in tent sites; designated primitive hike-in camping.",
+    planningDetail: "The 35 walk-in tent sites have nearby water and showers; the 20 primitive sites require a 1–3 mile hike with no water, and ground or charcoal fires are prohibited.",
     whyCampHere: "A tent-first Hill Country option for campers who want walk-in or primitive access close to Enchanted Rock's trail system.",
     reservationUrl: TPWD_RESERVATIONS,
     searchTerms: ["primitive camping", "tent camping", "Hill Country camping", "camping near Fredericksburg", "hiking camping"],
@@ -60,6 +61,7 @@ export const CAMPING_DISCOVERY_PROFILES: CampingDiscoveryProfile[] = [
     styles: ["tent", "rv", "primitive", "group"],
     amenities: ["electric-20", "electric-30", "electric-50", "water-hookup", "restrooms", "showers", "ada-site", "shade", "hiking"],
     reservationPolicy: "Developed sites are reservable; primitive hike-in permits are issued on arrival.",
+    planningDetail: "Choose Fortress Cliff only for tents; water is shared and showers may be up to two miles away. The Wolfberry group area requires phone booking; primitive permits are issued on arrival.",
     whyCampHere: "One of the strongest mixed-format choices in Texas: developed tent and RV camping plus primitive hike-in access inside the canyon.",
     reservationUrl: TPWD_RESERVATIONS,
     siteLengthNote: "Some Mesquite, Sagebrush and Hackberry sites can hold RVs up to 60 feet; verify the individual site.",
@@ -76,10 +78,10 @@ export const CAMPING_DISCOVERY_PROFILES: CampingDiscoveryProfile[] = [
     styles: ["tent", "rv"],
     amenities: ["electric-20", "electric-30", "electric-50", "water-hookup", "sewer-hookup", "full-hookup", "restrooms", "showers", "river-access", "swimming", "hiking"],
     reservationPolicy: "Reservable campsites; choose the exact site type and check seasonal loop availability.",
-    planningDetail: "At Garner, the 12 Shady Meadows full-hookup sites (#144–155) do not allow tents and have no shade. Tent campers must choose an eligible different site type; full-hookup inventory is not a park-wide tent amenity.",
+    planningDetail: "At Garner, the 12 Shady Meadows full-hookup sites (#144–155) do not allow tents and have no shade. Live Oak and Persimmon Hill camping areas close during January and February; choose another eligible loop.",
     whyCampHere: "A Frio River base with swimming, showers and verified full-hookup inventory for campers who want both water recreation and RV convenience.",
     reservationUrl: TPWD_RESERVATIONS,
-    generatorRules: "Generators may not run during specified quiet hours from 10 p.m. to 6 a.m.",
+    generatorRules: "In specified camping areas, generators are prohibited during quiet hours (10 p.m.–6 a.m.).",
     siteLengthNote: "Site lengths vary; some water-only areas are limited to rigs 20 feet or less.",
     searchTerms: ["full hookup public campground", "RV camping", "Frio River camping", "family camping", "Hill Country camping", "river camping"],
     verifiedAt: VERIFIED_AT,
@@ -94,6 +96,7 @@ export const CAMPING_DISCOVERY_PROFILES: CampingDiscoveryProfile[] = [
     styles: ["tent", "rv"],
     amenities: ["electric-20", "electric-30", "electric-50", "water-hookup", "restrooms", "showers", "swimming", "fishing", "hiking"],
     reservationPolicy: "Developed campsites are reservable through TPWD.",
+    planningDetail: "TPWD lists 12 sites with 50/30/20-amp service and 69 with 30/20 amps; choose the correct electrical capacity before booking.",
     whyCampHere: "A practical Austin-area option that combines developed camping with swimming, fishing and hiking without requiring a long drive from the city.",
     reservationUrl: TPWD_RESERVATIONS,
     searchTerms: ["RV camping near Austin", "campgrounds near Austin", "family camping", "swimming camping", "electric campsites"],
@@ -109,6 +112,7 @@ export const CAMPING_DISCOVERY_PROFILES: CampingDiscoveryProfile[] = [
     styles: ["tent", "rv"],
     amenities: ["electric-30", "electric-50", "water-hookup", "sewer-hookup", "full-hookup", "restrooms", "ada-site", "lake-access", "fishing"],
     reservationPolicy: "Developed campsites are reservable; verify the exact loop and site before booking.",
+    planningDetail: "Woodpecker Hollow's eight 50-amp full-hookup sites do not accept tents. The Mill Pond water-only sites exclude motorhomes and trailers; choose an eligible alternative.",
     whyCampHere: "A lake-focused East Texas choice with fishing access and a verified mix that includes full-hookup RV inventory.",
     reservationUrl: TPWD_RESERVATIONS,
     searchTerms: ["lake camping", "East Texas camping", "full hookup public campground", "RV camping", "fishing camping", "Caddo Lake camping"],
@@ -124,6 +128,7 @@ export const CAMPING_DISCOVERY_PROFILES: CampingDiscoveryProfile[] = [
     styles: ["tent", "rv", "primitive", "beach"],
     amenities: ["electric-50", "water-hookup", "restrooms", "showers", "shade", "gulf-access", "swimming", "fishing"],
     reservationPolicy: "Developed electric sites are reservable; primitive beach sites are non-reservable and weather-dependent.",
+    planningDetail: "The 48 developed sites sit behind the dunes about 400 yards from the Gulf. The 50 non-reservable primitive sites are weather-dependent, and there are no Gulf lifeguards.",
     whyCampHere: "Choose it when Gulf access is the priority: developed electric camping behind the dunes or weather-dependent primitive beach camping.",
     reservationUrl: TPWD_RESERVATIONS,
     searchTerms: ["Texas beach camping", "Gulf camping", "primitive beach camping", "RV beach camping", "Port Aransas camping"],
@@ -154,6 +159,7 @@ export const CAMPING_DISCOVERY_PROFILES: CampingDiscoveryProfile[] = [
     styles: ["tent", "rv", "primitive"],
     amenities: ["electric-30", "electric-50", "water-hookup", "restrooms", "showers", "hiking", "fishing"],
     reservationPolicy: "Developed campsites are reservable; primitive walk-in sites are also available.",
+    planningDetail: "Burr Oak offers 40 water/50-amp sites, Red Buckeye has 33 water/30-amp sites, and six primitive sites require carrying gear roughly 35–70 yards.",
     whyCampHere: "A strong Houston-area escape with developed and primitive options, trails and fishing in a wildlife-heavy wetland landscape.",
     reservationUrl: TPWD_RESERVATIONS,
     searchTerms: ["campgrounds near Houston", "RV camping near Houston", "primitive camping", "family camping", "wildlife camping"],
