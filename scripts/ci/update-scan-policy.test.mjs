@@ -1541,6 +1541,12 @@ test('held reader browser scope is an isolated four-case registration and expect
     assert.throws(()=>readerSeoPaths([...files,files[0]]),/exact four-path/);
     for(const f of files.slice(1))assert.throws(()=>readerSeoPaths(files.filter(x=>x!==f)),/exact four-path/);
   }
+  // Exact cumulative production diff from the last signed Worker, not a self-referential manifest-only test.
+  const deployedFiles=[".github/workflows/verify-remote-evergreen-production.yml","scripts/ci/held-history-reader-browser-proof.mjs","scripts/ci/reader-postsign-contract.mjs","scripts/ci/reader-seo-release-scope.mjs","scripts/ci/update-scan-policy.test.mjs","scripts/ci/verify-held-history-hero-evidence.mjs","scripts/ci/verify-reader-seo-production.mjs","scripts/ci/verify-remote-evergreen-production.mjs","src/data/held-history-hero-evidence.ts","src/data/queries.ts","src/routes/article.$slug.tsx"];
+  assert.deepEqual([...HELD_READER_BROWSER_COMBINED_REGISTRATION].sort(),[...deployedFiles].sort());
+  const cumulativePlan=buildChangePlan({baseline:'02bc3fa89e9ef05e5a85267a2ed38e875b1a51b0',head:'837e5f20e53abaa9e3d2a24c26cb1165a212084f',changedFiles:deployedFiles});
+  assert.deepEqual(cumulativePlan.readerSeoPages,HELD_READER_PATHS);
+  assert.throws(()=>buildChangePlan({changedFiles:deployedFiles.filter(x=>x!=='scripts/ci/reader-postsign-contract.mjs')}),/exact eleven-path/);
   const cases=readerSeoBrowserSpecs(HELD_READER_PATHS);assert.equal(cases.length,4);
   assert.equal(cases.filter(c=>c.width===1366).length,2);assert.equal(cases.filter(c=>c.width===390).length,2);
   assert.deepEqual(readerSeoPaths(['src/routes/article.$slug.tsx']),[]);

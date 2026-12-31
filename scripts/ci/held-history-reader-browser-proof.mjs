@@ -16,7 +16,8 @@ export const HELD_READER_BROWSER_COMBINED_REGISTRATION = Object.freeze([
   "src/routes/article.$slug.tsx",
   "scripts/ci/verify-remote-evergreen-production.mjs",
   ".github/workflows/verify-remote-evergreen-production.yml",
-  "scripts/ci/verify-held-history-hero-evidence.mjs"
+  "scripts/ci/verify-held-history-hero-evidence.mjs",
+  "scripts/ci/reader-postsign-contract.mjs"
 ]);
 export const HELD_READER_EXPECTED = Object.freeze({
   "/article/james-bowie-texas-alamo-life-legend": {
@@ -69,7 +70,7 @@ export const isHeldReaderProof = path => Object.hasOwn(HELD_READER_EXPECTED,path
 const exactSet=(files,expected)=>files.length===expected.length&&new Set(files).size===files.length&&expected.every(p=>files.includes(p));
 export function heldReaderScope(files){
   const registration=files.includes(HELD_READER_BROWSER_PROOF_FILE);
-  if(registration&&!exactSet(files,HELD_READER_BROWSER_REGISTRATION)&&!exactSet(files,HELD_READER_BROWSER_COMBINED_REGISTRATION)) throw Error("Held-reader proof registration requires its exact four-path scope or the exact ten-path metadata combination");
+  if(registration&&!exactSet(files,HELD_READER_BROWSER_REGISTRATION)&&!exactSet(files,HELD_READER_BROWSER_COMBINED_REGISTRATION)) throw Error("Held-reader proof registration requires its exact four-path scope or the exact eleven-path metadata and contract combination");
   return {registration,paths:registration||files.includes("src/data/held-history-hero-evidence.ts")?[...HELD_READER_PATHS]:[]};
 }
 export function heldReaderSpecs(path){
