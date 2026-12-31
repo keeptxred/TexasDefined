@@ -108,7 +108,7 @@ export const CAMPING_PROFILES_WAVE3: CampingProfile[] = [
     searchTerms: ["Cottonwood Campground Big Bend", "Big Bend camping Santa Elena Canyon", "quiet Big Bend campground"],
     verifiedAt: VERIFIED_AT,
     sources: [{ label: "NPS Cottonwood Campground", url: "https://www.nps.gov/bibe/planyourvisit/cottonwood_campground.htm", fields: ["season", "reservations", "generator ban", "ADA sites", "shade", "RV allowance"] },
-      { label: "NPS 2026 Superintendent’s Compendium", url: "https://www.nps.gov/bibe/learn/management/upload/BIBE-Superintendents-Compendium-2026-1-9-26.pdf", fields: ["published campsite season"] },
+      { label: "NPS 2026 Superintendent’s Compendium", url: "https://www.nps.gov/bibe/learn/management/superintendents-compendium.htm", fields: ["published campsite season"] },
       { label: "Recreation.gov Cottonwood", url: "https://www.recreation.gov/camping/campgrounds/234078", fields: ["individual booking window", "no hookups or dump station"] },
     ],
   },
