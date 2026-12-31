@@ -31,13 +31,14 @@ export const statewideMuseumExpansionWave9Destinations: Destination[] = [
     coordinates: { lat: 31.343796, lng: -94.725486 },
     hero: museumPlaceholder("Museum of East Texas"),
     bestSeason: "Year-round indoor museum; fall through spring is especially comfortable for pairing the galleries with downtown Lufkin and other Piney Woods stops.",
-    entryNote: "Admission is currently free. The museum lists Tuesday-Friday hours from 10 a.m. to 5 p.m. and Saturday-Sunday from 1 to 5 p.m.; holiday and exhibit-installation schedules can change.",
+    entryNote: "Admission is free; ordinary Tuesday–Friday 10 a.m.–5 p.m., weekend 1–5 p.m. The 2026–27 Festival of Trees runs through January 15 with Monday opening as a seasonal exception and January 1 closed. The main door is on the plaza beside the convention center; use Paul Avenue for the accessible entrance. Educators can book free field trips. Call 936-639-4434 to confirm gallery access after the festival.",
     highlights: ["Free admission", "Historic 1906 church setting", "Rotating art exhibitions", "Family and arts-education programs"],
     body: [
       "The Museum of East Texas grew from a community effort to transform the fire-damaged shell of St. Cyprian's Episcopal Church into a cultural center. Since opening in 1976, it has become a regional arts institution rather than a narrowly local display space.",
       "Its collection and exhibitions balance East Texas artists with broader American, Latin American and European work, while classes, field trips and family programming make education a central part of the museum's role. The historic church architecture gives the galleries a setting that is itself part of the experience.",
       "The museum adds a useful Lufkin cultural stop that complements forestry, regional history and outdoor Piney Woods attractions without duplicating broader Lufkin or East Texas guides."
     ],
+    bodyReferences: { 0: [{"href":"https://www.metlufkin.org/visit","label":"Official visitor information"},{"href":"https://www.metlufkin.org/festival-of-trees","label":"Official visitor information"}] },
     officialUrl: "https://www.metlufkin.org/visit",
     managingAuthority: "Museum of East Texas",
     address: "503 N 2nd St, Lufkin, TX 75901",
@@ -62,7 +63,7 @@ export const statewideMuseumExpansionWave9Destinations: Destination[] = [
       credit: "Michael Barera · Wikimedia Commons · CC BY-SA 4.0 (2017)",
     },
     bestSeason: "Open year-round on regular museum days. November's Heritage Syrup Festival makes the outdoor syrup mill a special destination, but confirm future festival dates before travel.",
-    entryNote: "Free admission; donations appreciated. The museum advertises Monday–Friday 10 a.m.–4 p.m. and Saturday 9 a.m.–1 p.m. Call ahead for holiday closures, school groups and special events.",
+    entryNote: "Free admission, donations welcomed; weekdays 10 a.m.–4 p.m., Saturday 9 a.m.–1 p.m. Start at the Arnold Building (main exhibit hall), then check which outdoor structures are open. The Historical Commission can assist with genealogy and county-history research; ask separately about availability. Call 903-657-4303 for holiday access, education or special-event reservations.",
     highlights: ["Restored 1901 railroad depot", "Rusk County ribbon-cane syrup mill", "Children's Discovery Center", "Cabins, cotton gin, sawmill and caboose", "37th Heritage Syrup Festival held November 14, 2026"],
     body: [
       "The museum began in 1978 with the restoration of Henderson's historic railroad depot. Built in 1901, the depot originally housed local railroad operations and became a local-history museum; the former freight warehouse was adapted for a children's discovery area. In 1994, the principal collections moved into the former Arnold Library building, and the depot remained an important part of the campus.",
@@ -108,6 +109,7 @@ export const statewideMuseumExpansionWave9Destinations: Destination[] = [
         { label: "Historic depot photograph license", url: "https://commons.wikimedia.org/wiki/File:Henderson_July_2017_09_(Depot_Museum).jpg", scope: "Michael Barera, July 2017; CC BY-SA 4.0 attribution and original source" }
       ]
     },
+    bodyReferences: { 0: [{"href":"https://www.ruskcountyhistory.org/contact","label":"Official visitor information"},{"href":"https://www.ruskcountyhistory.org/about-commission","label":"Official visitor information"},{"href":"https://www.ruskcountyhistory.org/arnold-building","label":"Official visitor information"}] },
     officialUrl: "https://www.ruskcountyhistory.org/",
     managingAuthority: "Rusk County Depot Museum & History Center / Rusk County Historical Commission partners",
     address: "514 N High St, Henderson, TX 75652",
@@ -127,13 +129,14 @@ export const statewideMuseumExpansionWave9Destinations: Destination[] = [
     coordinates: { lat: 27.2315, lng: -98.1438 },
     hero: museumPlaceholder("The Heritage Museum at Falfurrias"),
     bestSeason: "Fall through spring for the most comfortable South Texas road trip; the museum itself is primarily an indoor stop.",
-    entryNote: "Admission is currently free. City information lists Tuesday-Friday hours and limited second- and fourth-Saturday access, but locally operated hours vary across current sources; call ahead before making a special trip.",
+    entryNote: "The city lists free entry Tuesday–Friday 10 a.m.–2 p.m., second/fourth Saturdays 10 a.m.–1 p.m. and private tours by appointment; confirm current access at 361-325-2907. Researchers may consult the Carol Dryden photo archive, with reprints offered for a small fee; ask the museum about availability before a dedicated visit.",
     highlights: ["Texas Ranger Room", "Carol Dryden photo-negative archive", "Brooks County ranching history", "Falfurrias pioneer collections"],
     body: [
       "The Heritage Museum gives Falfurrias a locally focused institution whose collections reach beyond pioneer household objects. Ranching, cattle brands, early schools, military service and notable Brooks County residents all appear in displays tied to the development of South Texas.",
       "Its Texas Ranger Room is especially distinctive because Brooks County was named for Ranger captain James A. Brooks and Falfurrias served as a Ranger-area headquarters. The museum also holds the Carol Dryden Collection, roughly 99,000 photographic negatives documenting people and places across Falfurrias and neighboring communities.",
       "The current institution gives visitors a clearer Brooks County museum stop and connects Falfurrias with ranching, South Texas heritage, Texas Ranger history and a broader county trip."
     ],
+    bodyReferences: { 0: [{"href":"https://www.falfurrias.us/175/The-Heritage-Museum","label":"Official visitor information"}] },
     officialUrl: "https://www.falfurrias.us/Directory.aspx?did=8",
     managingAuthority: "The Heritage Museum at Falfurrias / City of Falfurrias-supported museum board",
     address: "415 N St Mary's St, Falfurrias, TX 78355",
@@ -158,7 +161,7 @@ export const statewideMuseumExpansionWave9Destinations: Destination[] = [
       credit: "TexasDefined original editorial illustration, not an actual museum photograph or geographic map",
     },
     bestSeason: "Open year-round for indoor visits; October through April is often more comfortable for pairing the museum with outdoor Zapata County history stops.",
-    entryNote: "Public hours Tuesday–Friday, 10 a.m.–4 p.m.; weekends are group tours by advance appointment. Published adult admission $7. Call (956) 765-8983 to confirm holiday hours, admission and tour arrangements.",
+    entryNote: "Zapata County lists Tuesday–Friday 10 a.m.–4 p.m., 805 N US Highway 83, museum desk 956-765-8983. Confirm current admission, accessibility, weekend/group access and holidays by telephone; the county directory does not publish those details. The separate site linked by the county did not show verified museum visitor information when checked; use the county listing and telephone.",
     highlights: [
       "Old Zapata relocation and the construction of Falcon Reservoir",
       "Ranching, trade and communities along the Rio Grande",
@@ -175,6 +178,7 @@ export const statewideMuseumExpansionWave9Destinations: Destination[] = [
       "Military-history displays bring together local service stories with uniforms, medals and insignia spanning the Spanish Colonial era through recent generations. Religious objects from Old Zapata, including nineteenth-century painted devotional pieces, help explain the region's Catholic and cross-border cultural traditions.",
       "Visitors can explore the regular displays on weekdays; the museum lists docent tours and additional school programming, with group visits requiring advance arrangements. Visit the museum first for context before traveling north to San Ygnacio's historic buildings or around the Falcon Reservoir shoreline.",
     ],
+    bodyReferences: { 0: [{"href":"https://www.co.zapata.tx.us/page/zapata.county.museum","label":"Official visitor information"}] },
     officialUrl: "https://www.co.zapata.tx.us/page/zapata.county.museum",
     managingAuthority: "Zapata County Museum of History / Zapata County",
     address: "805 N US Hwy 83, Zapata, TX 78076",
@@ -193,13 +197,14 @@ export const statewideMuseumExpansionWave9Destinations: Destination[] = [
     coordinates: { lat: 29.352174, lng: -100.89815 },
     hero: museumPlaceholder("Whitehead Memorial Museum"),
     bestSeason: "Fall through spring for the most comfortable movement between the museum's outdoor and indoor exhibit spaces.",
-    entryNote: "The museum's current programming lists Tuesday-Saturday hours from 10 a.m. to 6 p.m. and Sunday from 1 to 5 p.m. Check the official site for admission and special-event schedule changes.",
+    entryNote: "Regular hours Tuesday–Saturday 10 a.m.–6 p.m., Sunday 1–5 p.m.; Monday and New Year's Day closed. Adults $8, military and listed senior rate $6, ages 6–17 $5, under 6 free. The operator's adult/senior age bands overlap, so confirm eligibility. SNAP EBT with ID qualifies for $3 each for up to four. Enter at the stone Perry Mercantile; free street parking and designated accessible parking nearby. Confirm weather/event closures: 830-774-7568.",
     highlights: ["Pioneer-village campus", "Val Verde County artifacts", "Historic San Felipe irrigation canal", "Multiple preserved exhibit buildings"],
     body: [
       "The Whitehead Memorial Museum grew from the donation of the old Perry Mercantile Building in 1962 into a walkable historic campus. Rather than concentrating interpretation in one gallery, it spreads regional history across a collection of structures and exhibit sites.",
       "The museum's subject matter reflects Del Rio's borderlands setting and long economic history, with domestic, ranching, civic and cultural collections alongside the surviving San Felipe irrigation canal system. That variety makes the site more like a compact local-history village than a single-room county museum.",
       "Whitehead offers a clear current Val Verde County museum stop and connects Del Rio with Seminole Canyon-area travel, border history and irrigation heritage without repeating the same local-history material elsewhere."
     ],
+    bodyReferences: { 0: [{"href":"https://whiteheadmuseum.org/plan-your-visit.html","label":"Official visitor information"}] },
     officialUrl: "https://whiteheadmuseum.org/",
     managingAuthority: "Whitehead Memorial Museum",
     address: "1308 S Main St, Del Rio, TX 78840",
@@ -218,13 +223,14 @@ export const statewideMuseumExpansionWave9Destinations: Destination[] = [
     coordinates: { lat: 29.21261, lng: -99.792358 },
     hero: museumPlaceholder("Briscoe-Garner Museum"),
     bestSeason: "Year-round historic-house museum; fall through spring is most comfortable for combining it with downtown Uvalde and Hill Country drives.",
-    entryNote: "The Briscoe Center currently lists Wednesday-Saturday hours from 9 a.m. to 3 p.m. Guided tours are by appointment, and university holiday closures apply.",
+    entryNote: "Free admission and on-site parking; Wednesday–Saturday 9 a.m.–3 p.m. Winter-break dates include December 31 and January 1; the university also announces January 4–5, 2027 closure. Guided tours require an appointment; 830-278-5018. A front ramp, second-floor elevator and accessible restrooms on both levels are listed. Archival research is a separate registered service at the Briscoe Center in Austin.",
     highlights: ["John Nance Garner National Historic Landmark home", "Vice-presidential history", "Dolph Briscoe exhibits", "University of Texas Briscoe Center stewardship"],
     body: [
       "The Briscoe-Garner Museum resolves older Uvalde county-museum wording to a current institution with statewide significance. John Nance Garner lived in the 1920 house for decades, and the home later became a museum dedicated to his political career and personal story.",
       "The University of Texas at Austin's Briscoe Center for American History now operates the site and expanded the interpretation to include Governor Dolph Briscoe, another major Uvalde political figure. The historic home, documents and artifacts turn twentieth-century Texas political history into a place-based visitor experience.",
       "The museum creates a natural connection between Uvalde County travel, Texas political history, historic homes and Hill Country heritage."
     ],
+    bodyReferences: { 0: [{"href":"https://briscoecenter.org/visit/briscoe-garner-museum/","label":"Official visitor information"}] },
     officialUrl: "https://briscoecenter.org/visit/briscoe-garner-museum/",
     managingAuthority: "Dolph Briscoe Center for American History, The University of Texas at Austin",
     address: "333 N Park St, Uvalde, TX 78801",
@@ -243,13 +249,14 @@ export const statewideMuseumExpansionWave9Destinations: Destination[] = [
     coordinates: { lat: 28.887778, lng: -99.093056 },
     hero: museumPlaceholder("Frio Pioneer Jail Museum"),
     bestSeason: "Fall through spring for the most comfortable South Texas travel; the historic building itself is the main destination in any season.",
-    entryNote: "The locally operated museum has limited public hours and volunteer-dependent access. Call ahead before making a special trip; Texas Time Travel currently lists free admission.",
+    entryNote: "The Texas Historical Commission's heritage guide lists free admission and 830-334-4181. TxDOT's Texas Highways directory lists Friday 1–5 p.m., Saturday 10 a.m.–4 p.m.; confirm with the museum before making a special trip. The former sheriff's residence is downstairs and original cells upstairs; no accessible upstairs route is confirmed, so ask about access.",
     highlights: ["1884 Old Frio County Jail", "Original jail cells", "Sheriff's residence exhibits", "Recorded Texas Historic Landmark"],
     body: [
       "The Old Frio County Jail served Pearsall for more than eighty years and remains one of the county's most intact nineteenth-century civic buildings. The museum uses the former sheriff's residence downstairs and the preserved cells upstairs to tell local history in the building where part of that history happened.",
       "Artifacts range from photographs and social ephemera to ranching and drought-era tools, while the jail itself preserves stories of law enforcement and Prohibition. The structure is listed on the National Register of Historic Places and carries Recorded Texas Historic Landmark status.",
       "Frio Pioneer Jail Museum gives Pearsall a clear heritage stop that pairs naturally with South Texas road trips, courthouse history and wider Frio County exploration. Its limited access makes checking current hours especially important."
     ],
+    bodyReferences: { 0: [{"href":"https://texastimetravel.com/directory/frio-pioneer-jail-museum/","label":"Official visitor information"},{"href":"https://texashighways.com/destination/south-texas-plains/","label":"Official visitor information"}] },
     officialUrl: "https://friopioneerjailmuseum.com/",
     managingAuthority: "Frio Pioneer Jail Museum Association",
     address: "E Medina St at S Pecan St, Pearsall, TX 78061",
