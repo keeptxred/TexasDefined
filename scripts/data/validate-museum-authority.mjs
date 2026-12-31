@@ -488,6 +488,82 @@ for (const [slug, markers] of [
 }
 const bellVisitorDossier=dossier("bell-county-museum-belton");
 if(!bellVisitorDossier.includes("January 1, 2027 closure")||!bellVisitorDossier.includes("Family programs have independent dates")) failures.push("Wave8 Bell dated visitor evidence missing.");
+// Wave 9 source-backed visitor decision distinctions. No route or eligibility changes.
+for(const [slug,markers] of [
+  [
+    "museum-of-east-texas-lufkin",
+    [
+      "January 15",
+      "January 1 closed",
+      "Paul Avenue",
+      "free field trips",
+      "https://www.metlufkin.org/visit",
+      "https://www.metlufkin.org/festival-of-trees"
+    ]
+  ],
+  [
+    "rusk-county-depot-museum-history-center-henderson",
+    [
+      "Arnold Building (main exhibit hall)",
+      "genealogy",
+      "903-657-4303",
+      "https://www.ruskcountyhistory.org/contact",
+      "https://www.ruskcountyhistory.org/about-commission",
+      "https://www.ruskcountyhistory.org/arnold-building"
+    ]
+  ],
+  [
+    "heritage-museum-falfurrias",
+    [
+      "second/fourth Saturdays",
+      "Carol Dryden",
+      "361-325-2907",
+      "https://www.falfurrias.us/175/The-Heritage-Museum"
+    ]
+  ],
+  [
+    "zapata-county-museum-history",
+    [
+      "956-765-8983",
+      "does not publish those details",
+      "did not show verified museum visitor information",
+      "https://www.co.zapata.tx.us/page/zapata.county.museum"
+    ]
+  ],
+  [
+    "whitehead-memorial-museum-del-rio",
+    [
+      "age bands overlap",
+      "$3 each for up to four",
+      "stone Perry Mercantile",
+      "weather/event",
+      "https://whiteheadmuseum.org/plan-your-visit.html"
+    ]
+  ],
+  [
+    "briscoe-garner-museum-uvalde",
+    [
+      "January 4–5, 2027 closure",
+      "second-floor elevator",
+      "registered service",
+      "https://briscoecenter.org/visit/briscoe-garner-museum/"
+    ]
+  ],
+  [
+    "frio-pioneer-jail-museum-pearsall",
+    [
+      "830-334-4181",
+      "Friday 1–5 p.m.",
+      "no accessible upstairs route is confirmed",
+      "https://texastimetravel.com/directory/frio-pioneer-jail-museum/",
+      "https://texashighways.com/destination/south-texas-plains/"
+    ]
+  ]
+]) {
+ const row=read("src/data/museum-expansion-statewide-wave9.ts").split('slug: "'+slug+'"')[1]?.split('\n  {',1)[0]||"";
+ for(const marker of [...markers,"bodyReferences:"]) if(!row.includes(marker)) failures.push("Wave9 visitor evidence missing "+slug+": "+marker);
+ if(slug==="zapata-county-museum-history"&&(row.includes('https://www.zapatamuseum.org/')||row.includes("Published adult admission $7"))) failures.push("Zapata unverified admission or questionable linked domain retained.");
+}
 const museumSourceWatch=read("scripts/ci/watch-two-historic-museum-visitor-sources.mjs");
 const museumSourceWorkflow=read(".github/workflows/site-quality-watchdog.yml");
 for(const marker of ["DAILY_BUDGET = 2","SOURCE_TIMEOUT_MS = 20_000","LAST_SOURCE_DAY = 25",'FIRST_ROTATION_MONTH = "2027-01"',"DAY_PASS_RECEIPT_","requireReservation","workflow_run?.id","SOURCE_CHANGED_REVIEW_REQUIRED"]) if(!museumSourceWatch.includes(marker)) failures.push("Bounded museum source rotation missing "+marker);
