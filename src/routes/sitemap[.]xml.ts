@@ -3,6 +3,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { texasDefinedBrand } from "@/brand/texasdefined";
 import { ACREAGE_EDITORIAL_REVISION } from "@/data/fixtures/texas-first-year-acreage-stub";
 import outdoorAdmission from "@/data/outdoor-guide-admission.json";
+import { ARTICLE_ORIGINAL_VALUE_HOLD_SLUGS } from "@/data/fixtures/texas-gateway-index-readiness";
 import { CAMPING_OPERATIONAL_ALERTS } from "@/data/camping/official-alerts.generated";
 import { TEXAS_DEER_AUTHORITY_TOPIC } from "@/data/hunting/authority-deer";
 import { FISHING_TECHNIQUES_DIRECTORY_EDITORIAL_UPDATED_AT, FISHING_TECHNIQUE_EDITORIAL_UPDATED_AT, FISHING_TECHNIQUE_RESEARCH_UPDATED_AT } from "@/data/fishing/technique-routing";
@@ -69,6 +70,9 @@ function primarySitemapCacheRequest(request: Request): Request {
   cacheUrl.searchParams.set("food-brand-editorial-lastmod", [FOOD_BRAND_LASTMOD, BRAND_ORIGINS_LASTMOD, MADE_IN_TEXAS_LASTMOD].join(":"));
   // Supersede XML cached before the acreage article and its material same-day revision.
   cacheUrl.searchParams.set("texas-acreage-editorial", ACREAGE_EDITORIAL_REVISION);
+  // Both origins can retain independent old XML; every exact hold or restoration
+  // must produce a fresh key without changing public lastmod dates or purging caches.
+  cacheUrl.searchParams.set("article-original-value-holds", JSON.stringify([...ARTICLE_ORIGINAL_VALUE_HOLD_SLUGS].sort()));
   cacheUrl.hash = "";
   return new Request(cacheUrl.toString(), { method: "GET" });
 }

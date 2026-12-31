@@ -168,3 +168,41 @@ await assert.rejects(verifyStaticEvergreenSitemap(null,response(),exactStaticByt
 await assert.rejects(verifyStaticEvergreenSitemap(witnessReceipt,response(),Buffer.alloc(0)),SignedReaderWorkerMismatch);
 assert.throws(()=>requireReaderWorker(witnessReceipt,{},"https://texasdefined.com/article/example"),SignedReaderWorkerMismatch);
 console.log("Exact static sitemap source-byte fixture passed: 17 canonical URLs and two exact original-value holds, two positive identity cases, 12 negative controls; HTML Worker identity unchanged.");
+
+
+// Exercise the actual route key function without importing the unrelated router/data graph.
+const primaryRoute = readFileSync(new URL("../../src/routes/sitemap[.]xml.ts", import.meta.url), "utf8");
+assert.ok(primaryRoute.includes('import { ARTICLE_ORIGINAL_VALUE_HOLD_SLUGS } from "@/data/fixtures/texas-gateway-index-readiness";'));
+const keySource = primaryRoute.slice(primaryRoute.indexOf("function primarySitemapCacheRequest("), primaryRoute.indexOf("const PRIORITY_SEO_LASTMOD"));
+const actualCacheKey = new Function("ARTICLE_ORIGINAL_VALUE_HOLD_SLUGS", "TEXAS_DEER_AUTHORITY_TOPIC", "FISHING_TECHNIQUES_DIRECTORY_EDITORIAL_UPDATED_AT", "FISHING_TECHNIQUE_RESEARCH_UPDATED_AT", "FISHING_TECHNIQUE_EDITORIAL_UPDATED_AT", "VAN_CITY_COUNTY_LASTMOD", "OUTDOOR_GUIDES_LASTMOD", "MTB_GUIDE_LASTMOD", "STARGAZING_GUIDE_LASTMOD", "outdoorAdmission", "FOOD_BRAND_LASTMOD", "BRAND_ORIGINS_LASTMOD", "MADE_IN_TEXAS_LASTMOD", "ACREAGE_EDITORIAL_REVISION", stripTypeScriptTypes(keySource) + "\nreturn primarySitemapCacheRequest;")(actualReadiness.ARTICLE_ORIGINAL_VALUE_HOLD_SLUGS, {reviewedOn:"fixture"}, "a","b","c","d","e","f","g",{huntsville:{adult:1},rayRoberts:{adult:2},caprock:{adult:3}},"h","i","j","k");
+const holdKey = (origin) => new URL(actualCacheKey(new Request(origin+"/sitemap.xml?external=1")).url);
+const apexKey=holdKey("https://texasdefined.com"), directKey=holdKey("https://texasdefined-site.freddy-coppola.workers.dev");
+assert.equal(apexKey.search,directKey.search);
+assert.notEqual(apexKey.origin,directKey.origin);
+assert.equal(apexKey.searchParams.has("external"),false);
+assert.deepEqual(JSON.parse(apexKey.searchParams.get("article-original-value-holds")),[...heldOriginalValueSlugs].sort());
+assert.equal(apexKey.searchParams.get("texas-acreage-editorial"),"k");
+const policyHolds=actualReadiness.ARTICLE_ORIGINAL_VALUE_HOLD_SLUGS;
+const oldHolds=[...policyHolds];
+try {
+  policyHolds.clear(); oldHolds.reverse().forEach(slug=>policyHolds.add(slug));
+  assert.equal(holdKey(apexKey.origin).href,apexKey.href);
+  policyHolds.delete(oldHolds[0]);
+  assert.notEqual(holdKey(apexKey.origin).href,apexKey.href);
+  policyHolds.clear();
+  assert.equal(holdKey(apexKey.origin).searchParams.get("article-original-value-holds"),"[]");
+} finally {policyHolds.clear();oldHolds.forEach(slug=>policyHolds.add(slug));}
+const liveVerifier = readFileSync(new URL("./verify-remote-evergreen-production.mjs", import.meta.url),"utf8");
+const primaryWitnessSource=liveVerifier.slice(liveVerifier.indexOf("function verifyPrimarySitemap("),liveVerifier.indexOf("async function verifyPage("));
+const actualPrimaryWitness=new Function("ORIGIN","SignedReaderWorkerMismatch",primaryWitnessSource+"\nreturn verifyPrimarySitemap;")("https://texasdefined.com",SignedReaderWorkerMismatch);
+const primaryXml="<urlset>"+exactStaticPaths.map(loc=>"<url><loc>"+loc+"</loc></url>").join("")+"</urlset>";
+for(const origin of [apexKey.origin,directKey.origin]){
+  const url=origin+"/sitemap.xml";
+  const res={status:200,redirected:false,url,headers:new Headers({"content-type":"application/xml","x-texasdefined-worker-version":witnessReceipt.workerVersion})};
+  assert.equal(actualPrimaryWitness(res,primaryXml,url,witnessReceipt,REQUIRED_SLUGS,heldOriginalValueSlugs).locCount,17);
+  for(const slug of heldOriginalValueSlugs) assert.throws(()=>actualPrimaryWitness(res,primaryXml.replace("</urlset>","<loc>"+origin+"/article/"+slug+"</loc></urlset>"),url,witnessReceipt,REQUIRED_SLUGS,heldOriginalValueSlugs));
+  assert.throws(()=>actualPrimaryWitness(res,primaryXml.replace("<loc>"+exactStaticPaths[0]+"</loc>",""),url,witnessReceipt,REQUIRED_SLUGS,heldOriginalValueSlugs));
+  assert.throws(()=>actualPrimaryWitness({...res,redirected:true},primaryXml,url,witnessReceipt,REQUIRED_SLUGS,heldOriginalValueSlugs));
+  assert.throws(()=>actualPrimaryWitness({...res,headers:new Headers({"content-type":"application/xml","x-texasdefined-worker-version":"wrong"})},primaryXml,url,witnessReceipt,REQUIRED_SLUGS,heldOriginalValueSlugs),SignedReaderWorkerMismatch);
+}
+console.log("Actual original-value hold cache-key and both-origin primary XML witness controls passed.");
