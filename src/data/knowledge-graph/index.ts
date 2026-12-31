@@ -139,8 +139,12 @@ export async function loadTexasKnowledgeGraph(options: { query?: string; limit?:
 
   // A full graph consumer may state which county presentation records reach its
   // output. Keep every identity and all other enrichment behavior unchanged.
-  const countyEntries = graph.filter((entity) => entity.kind === 'county' && (!countyPresentationFilter || countyPresentationFilter(entity)));
-  const enrichedCounties = presentation === 'full' ? await Promise.all(countyEntries.map(enrichCountyGeographyEntity)) : [];
+  const countyEntries = graph.filter((entity) => entity.kind === 'county');
+  const enrichedCounties = presentation === 'full'
+    ? countyPresentationFilter
+      ? await Promise.all(countyEntries.filter(countyPresentationFilter).map(enrichCountyGeographyEntity))
+      : await Promise.all(countyEntries.map(enrichCountyGeographyEntity))
+    : [];
   const enrichedById = new Map(enrichedCounties.map((entity) => [entity.id, entity]));
 
   for (const entity of graph) {

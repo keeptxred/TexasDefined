@@ -13,9 +13,13 @@ const articleHelpers = part(route,"function articleText(","\nfunction wordCount"
 const { articleText,articleEntityAppearsInText,articleAutoLinkGraph,isHeldHistoryReader } = new Function(strip(articleHelpers)+"\nreturn {articleText,articleEntityAppearsInText,articleAutoLinkGraph,isHeldHistoryReader};")();
 const applySource=part(graph,"function applyCountyGeography(","\nfunction applyCountyGovernment");
 const apply=new Function("countyProfileDescription",strip(applySource)+"\nreturn applyCountyGeography")((name)=>name+" verified profile");
-const countyLine=graph.split("\n").find(line=>line.includes("const countyEntries = graph.filter("));
-assert.ok(countyLine.includes("!countyPresentationFilter || countyPresentationFilter(entity)"));
-const selectCounties=new Function("graph","countyPresentationFilter",strip(countyLine)+"\nreturn countyEntries");
+const countySource=part(graph,"  const countyEntries = graph.filter(","\n  const enrichedById");
+assert.ok(countySource.includes("const countyEntries = graph.filter((entity) => entity.kind === 'county')"));
+assert.ok(countySource.includes("Promise.all(countyEntries.map(enrichCountyGeographyEntity))"));
+assert.ok(countySource.includes("countyEntries.filter(countyPresentationFilter).map(enrichCountyGeographyEntity)"));
+const AsyncFunction=Object.getPrototypeOf(async function(){}).constructor;
+const selectCounties=new AsyncFunction("graph","countyPresentationFilter","presentation","enrichCountyGeographyEntity",strip(countySource)+"\nreturn enrichedCounties");
+const selectedCounties = (records, predicate, presentation="full") => selectCounties(records,predicate,presentation,async e=>e);
 const relSubset=part(rel,"const DESTINATION_MIRROR_SLUGS","\nexport function rankRelatedEntities")+part(rel,"export function canonicalEntityPath(","\nconst NON_SPECIFIC_OFFICIAL_URLS");
 const canonicalEntityPath=new Function(strip(relSubset).replace("export function canonicalEntityPath","function canonicalEntityPath")+"\nreturn canonicalEntityPath")();
 const moduleFor= async(path,extra)=>import("data:text/javascript;base64,"+Buffer.from(strip(read(path))+"\n"+extra).toString("base64"));
@@ -47,17 +51,18 @@ const baseline=(article,records)=>{
 };
 const projection=records=>records.map(e=>({id:e.id,href:canonicalEntityPath(e),name:e.name,kind:e.kind}));
 for(const article of [...articles,{slug:bslug,title:"A+B City, Dallaswood",dek:"",body:[]}]){
-  const text=articleText(article), selected=selectCounties(entities,e=>articleEntityAppearsInText(e,text));
+  const text=articleText(article), selected=await selectedCounties(entities,e=>articleEntityAppearsInText(e,text));
   const selectedIds=new Set(selected.map(e=>e.id));
   const narrowed=entities.map(e=>selectedIds.has(e.id)?apply(e,{latitude:31,longitude:-98},true):e);
   const previous=baseline(article,full(entities)), next=articleAutoLinkGraph(article,narrowed);
   assert.deepEqual(next,previous,"matched body/link input parity "+article.slug);
   assert.deepEqual(projection(next),projection(previous),"schema/canonical identity parity");
-  assert.ok(selected.length<selectCounties(entities).length);
+  assert.ok(selected.length<(await selectedCounties(entities)).length);
   assert.ok(next.length>0);
 }
-assert.equal(selectCounties(entities).length,7,"legacy full caller includes every county");
-assert.equal(selectCounties(entities,()=>false).length,0);
+assert.equal((await selectedCounties(entities)).length,7,"legacy full caller includes every county");
+assert.equal((await selectedCounties(entities,()=>false)).length,0);
+assert.equal((await selectedCounties(entities,()=>{throw Error("identity-only must not enrich");},"identity-only")).length,0);
 assert.equal(articleEntityAppearsInText(entities[4],"Dallaswood"),false);
 assert.equal(articleEntityAppearsInText(entities.at(-1),"A+B City"),true);
 assert.ok(isHeldHistoryReader(bslug)&&isHeldHistoryReader(aslug)&&!isHeldHistoryReader("davy-crockett-texas-alamo-legend"));

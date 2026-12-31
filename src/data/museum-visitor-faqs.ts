@@ -1870,12 +1870,12 @@ export const museumVisitorFaqs: Record<string, MuseumVisitorFaq[]> = {
   "east-texas-oil-museum-kilgore": [
     {
         "question": "What are the East Texas Oil Museum's opening hours and final admission?",
-        "answer": "The Kilgore College museum's official visitor page lists Monday–Saturday, 9 a.m.–5 p.m., with last admissions at 4 p.m. It ordinarily closes on Sunday. The operator posts individual 2026 holiday exceptions, so check its visit calendar before setting out.",
+        "answer": "The detailed operator guide/footer lists Monday–Saturday 9 a.m.–5 p.m., while navigation lists Tuesday–Saturday 10 a.m.–5 p.m.; confirm Monday or early-morning access. Last entry is 4 p.m. The holiday notice lists December 31, 2026 and January 1, 2027 as closed. Adults $10, ages 3–11 $7, ages two and under free; tickets sold at the museum.",
         "verificationUrl": "https://easttexasoilmuseum.kilgore.edu/visit/",
         "questionOrigin": "editorial-research",
         "questionEvidenceUrl": "https://easttexasoilmuseum.kilgore.edu/visit/",
         "reviewCycle": "monthly",
-        "reviewed": "2026-10-17"
+        "reviewed": "2026-12-31"
     },
     {
         "question": "How much are adult and child tickets, and can they be bought online?",
@@ -3794,12 +3794,12 @@ export const museumVisitorFaqs: Record<string, MuseumVisitorFaq[]> = {
   "panhandle-plains-historical-museum-canyon": [
     {
       "question": "Is the Panhandle-Plains Historical Museum open for indoor visits?",
-      "answer": "No regular indoor visit should be assumed. The museum currently describes its building as temporarily closed for needed improvements and directs visitors to closure updates; check that notice before traveling to Canyon.",
+      "answer": "No regular indoor visit should be assumed. The December 3, 2026 board update anticipates a possible reopening in 2027, subject to state fire marshal approval. No fixed date or normal admission is confirmed. Check the official notice before traveling to Canyon.",
       "verificationUrl": "https://www.panhandleplains.org/p/about/pphm-temporary-closure-updates",
       "questionOrigin": "editorial-research",
       "questionEvidenceUrl": "https://www.panhandleplains.org/p/about/pphm-temporary-closure-updates",
       "reviewCycle": "monthly",
-      "reviewed": "2026-10-12"
+      "reviewed": "2026-12-31"
     },
     {
       "question": "Can families still attend Panhandle-Plains programs during the closure?",
@@ -3830,12 +3830,12 @@ export const museumVisitorFaqs: Record<string, MuseumVisitorFaq[]> = {
     },
     {
       "question": "Is the museum still operating or permanently closed?",
-      "answer": "The operator explicitly describes a temporary building closure, not dissolution of the institution. Its staff continue education and public programs; reopening depends on improvement planning and future announcements.",
+      "answer": "The operator explicitly describes a temporary building closure, not dissolution of the institution. Its staff continue education and public programs; West Texas A&M University owns the Canyon buildings and is addressing safety work; the Historical Society owns the collection. The December 3 update anticipates a possible 2027 reopening pending the state fire marshal, not a confirmed opening.",
       "verificationUrl": "https://www.panhandleplains.org/p/about/pphm-temporary-closure-updates",
       "questionOrigin": "editorial-research",
       "questionEvidenceUrl": "https://www.panhandleplains.org/p/about/pphm-temporary-closure-updates",
       "reviewCycle": "monthly",
-      "reviewed": "2026-10-12"
+      "reviewed": "2026-12-31"
     },
     {
       "question": "What else should I plan around a future visit to Canyon?",
@@ -3941,8 +3941,8 @@ export const museumVisitorFaqs: Record<string, MuseumVisitorFaq[]> = {
   ],
   "texas-maritime-museum-rockport": [
     {
-      "question": "Which Texas Maritime Museum exhibitions are scheduled for fall 2026?",
-      "answer": "As checked October 14, 2026, the museum advertises Built for Victory (September 30–December 31, 2026), about World War I wooden shipbuilding along the Texas coast, including Orange, Beaumont, Houston, Aransas Pass and Rockport. The operator says the temporary exhibit is in the Main Exhibit Gallery during regular Tuesday–Saturday hours. This is a dated 2026 program, not a permanent exhibit; verify current availability.",
+      "question": "Which Texas Maritime Museum exhibitions were scheduled for fall 2026?",
+      "answer": "As checked October 14, 2026, the museum advertises Built for Victory (September 30–December 31, 2026), about World War I wooden shipbuilding along the Texas coast, including Orange, Beaumont, Houston, Aransas Pass and Rockport. The operator says the temporary exhibit is in the Main Exhibit Gallery during regular Tuesday–Saturday hours. The published end date is December 31, 2026; do not assume it continues in 2027. Confirm current exhibitions before traveling.",
       "verificationUrl": "https://texasmaritimemuseum.org/event/built-for-victory/",
       "questionOrigin": "editorial-research",
       "questionEvidenceUrl": "https://texasmaritimemuseum.org/event/built-for-victory/",
@@ -3987,12 +3987,12 @@ export const museumVisitorFaqs: Record<string, MuseumVisitorFaq[]> = {
     },
     {
       "question": "What are the museum's regular visitor hours?",
-      "answer": "The operator currently lists Tuesday through Saturday, 10 a.m. to 4 p.m. Always recheck for holidays or special-event changes before driving to Rockport.",
-      "verificationUrl": "https://texasmaritimemuseum.org/",
+      "answer": "The operator lists regular gallery hours Tuesday–Saturday 10 a.m.–4 p.m. The operator calendar lists free January 4 and 11 Monday noon–1 p.m. Winter Lecture Series programs in the Education Room, not ordinary Monday gallery admission. Confirm the exact event date, holiday hours and current exhibitions before traveling.",
+      "verificationUrl": "https://texasmaritimemuseum.org/events/",
       "questionOrigin": "editorial-research",
-      "questionEvidenceUrl": "https://texasmaritimemuseum.org/",
+      "questionEvidenceUrl": "https://texasmaritimemuseum.org/events/",
       "reviewCycle": "monthly",
-      "reviewed": "2026-10-12"
+      "reviewed": "2026-12-31"
     },
     {
       "question": "Can a school or group arrange a guided visit?",
@@ -6572,13 +6572,13 @@ export const museumVisitorFaqs: Record<string, MuseumVisitorFaq[]> = {
       "reviewed": "2026-10-13"
     },
     {
-      "question": "Is the Texas Transportation Museum open Fridays?",
-      "answer": "Ordinary public visiting days are selected Saturdays and Sundays, and Fridays are reserved for school or booked groups. Opening hours are date-dependent, so check the live calendar before travelling. Last regular public admission is generally 3 p.m.",
+      "question": "When is the Texas Transportation Museum open?",
+      "answer": "As checked December 31, 2026, the operator announces closure until planned January 16, 2027 reopening at 9 a.m. Confirm reopening and the date-specific public weekend, weather and train schedule before travel. Fridays remain booked school/group visits; last regular admission 3 p.m.",
       "verificationUrl": "https://www.txtransportationmuseum.org/visit-us",
       "questionOrigin": "editorial-research",
       "questionEvidenceUrl": "https://www.txtransportationmuseum.org/visit-us",
       "reviewCycle": "monthly",
-      "reviewed": "2026-10-13"
+      "reviewed": "2026-12-31"
     },
     {
       "question": "How much are tickets to the Texas Transportation Museum?",
@@ -6618,12 +6618,12 @@ export const museumVisitorFaqs: Record<string, MuseumVisitorFaq[]> = {
     },
     {
       "question": "Can visitors ride in the locomotive driver's cab?",
-      "answer": "Current ticket information says diesel cab rides are suspended due to mechanical repairs. This is distinct from ordinary passenger rides and should not be sold or promised until the museum explicitly resumes it.",
+      "answer": "The operator now advertises an optional $5 diesel cab ride on weekends when available, with general admission and signed release. Confirm after planned January 16, 2027 reopening; it is distinct from included passenger rides.",
       "verificationUrl": "https://www.txtransportationmuseum.org/tickets",
       "questionOrigin": "editorial-research",
       "questionEvidenceUrl": "https://www.txtransportationmuseum.org/train-rides",
       "reviewCycle": "monthly",
-      "reviewed": "2026-10-13"
+      "reviewed": "2026-12-31"
     },
     {
       "question": "Can visitors bring food or pets to the Texas Transportation Museum?",

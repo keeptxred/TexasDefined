@@ -238,7 +238,7 @@ export const statewideMuseumExpansionWave2Destinations: Destination[] = [
     coordinates: { lat: 28.02642, lng: -97.04874 },
     hero: museumPlaceholder("Texas Maritime Museum"),
     bestSeason: "Year-round museum; fall through spring is ideal for pairing it with Rockport's waterfront and other outdoor coastal stops.",
-    entryNote: "The operator lists Tuesday–Saturday, 10 a.m.–4 p.m., with pay-what-you-can, donation-based admission. Phone 361-729-1271 for holiday and special-event changes. Two documented 2026 exhibits are scheduled through December 31; check the operator site before travel.",
+    entryNote: "The operator lists Tuesday–Saturday, 10 a.m.–4 p.m., with pay-what-you-can, donation-based admission. Phone 361-729-1271 for holiday and special-event changes. Two dated 2026 exhibits are scheduled to end December 31, 2026; do not assume they continue in 2027. The operator's 2027 winter lecture calendar includes special Monday events (January 4 and 11 noon–1 p.m.) in the Education Room; ordinary galleries are Tuesday–Saturday, so a lecture does not establish Monday gallery hours. Check the current events and exhibit calendars before travel.",
     highlights: ["Texas maritime history", "Shipbuilding and shipwrecks", "2026 wooden shipbuilding and Spain’s American Revolution role", "Fishing and offshore industry", "Rockport waterfront"],
     body: [
       "Texas Maritime Museum broadens the idea of Texas history beyond cattle trails and battlefields by focusing on the Gulf. Shipbuilding, fishing, offshore industry, navigation and maritime trade all shaped coastal communities long before modern beach tourism became the dominant visitor image.",

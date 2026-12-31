@@ -33,7 +33,7 @@ export const statewideMuseumExpansionDestinations: Destination[] = [
     coordinates: { lat: 34.980327, lng: -101.917257 },
     hero: museumPlaceholder("Panhandle-Plains Historical Museum"),
     bestSeason: "The museum building is temporarily closed as of August 2026; follow the official closure-update page for reopening information and off-site programs.",
-    entryNote: "The museum's physical galleries are temporarily closed while building improvements are pursued. The institution and collections remain active, but visitors should not plan an indoor museum visit until the official site announces reopening.",
+    entryNote: "The museum's Canyon galleries remain temporarily closed. The December 3, 2026 board update anticipates a possible 2027 reopening, pending state fire marshal approval; no fixed reopening date or confirmed ordinary admission is given. West Texas A&M University owns the Canyon buildings, the Historical Society owns the collection, and fundraising/collections plans do not establish gallery access. Use the official closure page before setting out.",
     highlights: ["Texas Panhandle history", "Archaeology and paleontology", "Petroleum and ranching collections", "West Texas A&M University"],
     body: [
       "Panhandle-Plains Historical Museum is one of the deepest regional-history institutions in Texas. Its collections range across archaeology, paleontology, Indigenous history, ranching, transportation, petroleum, textiles and fine art, allowing visitors to understand the Panhandle as a cultural and environmental region rather than through a single episode.",
@@ -43,7 +43,7 @@ export const statewideMuseumExpansionDestinations: Destination[] = [
     officialUrl: "https://www.panhandleplains.org/p/about/pphm-temporary-closure-updates",
     managingAuthority: "Panhandle-Plains Historical Museum / West Texas A&M University",
     address: "2503 4th Ave, Canyon, TX 79015",
-    sourceCheckedAt: SOURCE_CHECKED_AT,
+    sourceCheckedAt: "2026-12-31",
   },
   {
     id: "museum-statewide-bush41",

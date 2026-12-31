@@ -2745,9 +2745,9 @@
           "label": "Texas Maritime Museum — exhibitions"
         },
         {
-          "sourceUrl": "https://texasmaritimemuseum.org/events/month/2026-10/",
-          "fetchUrl": "https://texasmaritimemuseum.org/events/month/2026-10/",
-          "label": "Temporary 2026 exhibits and museum calendar"
+          "sourceUrl": "https://texasmaritimemuseum.org/events/",
+          "fetchUrl": "https://texasmaritimemuseum.org/events/",
+          "label": "Current museum calendar and distinct special-event hours"
         }
       ]
     },
