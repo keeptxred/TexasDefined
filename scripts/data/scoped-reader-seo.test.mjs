@@ -172,3 +172,56 @@ test('driver module shares and awaits the real delayed import before synchronous
   await exported.preloadDriverLicenseReader();
   assert.equal(imports,1);
 });
+
+test('Poinsett reader enrolls only its exact four browser cases without widening prior protected scope', async () => {
+  const { POINSETT_READER_PATH, POINSETT_READER_REGISTRATION, poinsettReaderScope, poinsettReaderSpecs }=await import('../ci/poinsett-reader-browser-proof.mjs');
+  const { readerSeoPaths, readerSeoBrowserSpecs, readerSeoDescriptionValid }=await import('../ci/reader-seo-release-scope.mjs');
+  const path=POINSETT_READER_PATH;
+  assert.deepEqual(readerSeoPaths(POINSETT_READER_REGISTRATION),[path]);
+  assert.deepEqual(readerSeoBrowserSpecs([path]),[
+    {path,origin:'https://texasdefined.com',width:1366},
+    {path,origin:'https://texasdefined.com',width:390},
+    {path,origin:'https://texasdefined-site.freddy-coppola.workers.dev',width:1366},
+    {path,origin:'https://texasdefined-site.freddy-coppola.workers.dev',width:390}
+  ]);
+  assert.deepEqual(readerSeoPaths(['src/components/layout/Footer.tsx']),[path]);
+  assert.deepEqual(readerSeoPaths(['src/data/fixtures/texas-before-united-states-how-texas-began.ts']),[path]);
+  assert.deepEqual(poinsettReaderScope(['src/data/local-article-authority-sources.ts']),{registration:false,paths:[]});
+  assert.deepEqual(readerSeoPaths(['scripts/data/validate-layout-dead-space.mjs']),[]);
+  assert.throws(()=>readerSeoPaths([...POINSETT_READER_REGISTRATION,'src/routes/corporate-events.lazy.tsx']));
+  assert.throws(()=>readerSeoPaths([...POINSETT_READER_REGISTRATION,POINSETT_READER_REGISTRATION[0]]));
+  assert.throws(()=>readerSeoPaths(POINSETT_READER_REGISTRATION.slice(0,3)));
+  assert.equal(readerSeoPaths(['scripts/ci/verify-reader-seo-production.mjs']).length,15);
+  assert.throws(()=>readerSeoPaths(['scripts/ci/verify-reader-seo-production.mjs','src/components/layout/Footer.tsx']));
+  assert.throws(()=>readerSeoBrowserSpecs([path,path]));
+  assert.throws(()=>poinsettReaderSpecs('/article/unrelated'));
+  assert.equal(readerSeoDescriptionValid(path,'A complete history guide.'),true);
+  assert.equal(readerSeoDescriptionValid(path,''),false);
+  assert.equal(readerSeoDescriptionValid(path,'x'.repeat(161)),false);
+});
+
+test('Poinsett native reader rejects missing facts, hydration, footer SSR, citation, and responsive proof', async () => {
+  const { POINSETT_READER_PATH, POINSETT_SOURCE_URLS, POINSETT_CLAIMS, poinsettReaderSpecs, isPoinsettHydrationConsole, neutralFooterSSRCount, validatePoinsettReaderEvidence }=await import('../ci/poinsett-reader-browser-proof.mjs');
+  const path=POINSETT_READER_PATH, title='Texas Before the United States: How Texas Began';
+  const fixture={observedAt:Date.parse('2027-01-01T03:02:49Z'),title:title+' | Texas Defined',mainCount:1,skipTargetCount:1,h1Count:1,h1Text:[title],rootHydrated:true,articleHydratedPath:path,overflow:false,loading:false,claimParagraphs:[POINSETT_CLAIMS.join(' — ')],timelineCount:1,visibleSourceHrefs:[...POINSETT_SOURCE_URLS],ssrNeutralCopyrightCount:1,footerNotices:['© 2026 Texas Defined'],pageErrors:[],consoleHydrationMessages:[]};
+  for(const spec of poinsettReaderSpecs(path))validatePoinsettReaderEvidence({...fixture,viewport:spec.width},spec);
+  const spec=poinsettReaderSpecs(path)[1],valid={...fixture,viewport:390};
+  validatePoinsettReaderEvidence({...valid,observedAt:Date.parse('2027-01-01T06:00:00Z'),footerNotices:['© 2027 Texas Defined']},spec);
+  const invalid={viewport:1366,title:'Wrong',mainCount:2,skipTargetCount:0,h1Count:2,h1Text:[],rootHydrated:false,articleHydratedPath:'/article/unrelated',overflow:true,loading:true,claimParagraphs:['No purchase history'],timelineCount:0,visibleSourceHrefs:POINSETT_SOURCE_URLS.slice(1),ssrNeutralCopyrightCount:0,observedAt:NaN,footerNotices:['© 2027 Texas Defined'],pageErrors:['React hydration'],consoleHydrationMessages:['Minified React error #418']};
+  for(const [key,value] of Object.entries(invalid))assert.throws(()=>validatePoinsettReaderEvidence({...valid,[key]:value},spec),key);
+  for(const marker of POINSETT_CLAIMS)assert.throws(()=>validatePoinsettReaderEvidence({...valid,claimParagraphs:[POINSETT_CLAIMS.filter(x=>x!==marker).join(' — ')]},spec),marker);
+  for(const url of POINSETT_SOURCE_URLS)assert.throws(()=>validatePoinsettReaderEvidence({...valid,visibleSourceHrefs:[...POINSETT_SOURCE_URLS,url]},spec),url);
+  assert.equal(neutralFooterSSRCount('<footer class="site"><p>© Texas Defined</p></footer>'),1);
+  assert.equal(neutralFooterSSRCount('<footer><p>&copy; Texas Defined</p></footer>'),1);
+  assert.equal(neutralFooterSSRCount('<footer><p>© 2026 Texas Defined</p></footer>'),0);
+  assert.equal(neutralFooterSSRCount('<footer><p>© Texas Defined</p><p>© Texas Defined</p></footer>'),2);
+  assert.equal(neutralFooterSSRCount('<script>const spoof="<footer><p>© Texas Defined</p></footer>"</script><p>© Texas Defined</p>'),0);
+  assert.equal(neutralFooterSSRCount('<!--<footer><p>© Texas Defined</p></footer>-->'),0);
+  assert.throws(()=>neutralFooterSSRCount('x'.repeat(2500001)));
+  for(const message of ['Minified React error #418','Warning: Text content did not match','Hydration failed because the server rendered HTML did not match'])assert.ok(isPoinsettHydrationConsole('error',message));
+  assert.ok(isPoinsettHydrationConsole('warning','React hydration mismatch'));
+  assert.equal(isPoinsettHydrationConsole('error','Failed to load resource: net::ERR_FAILED'),false);
+  assert.equal(isPoinsettHydrationConsole('log','hydration analytics event'),false);
+  const browser=read('scripts/ci/verify-reader-seo-production.mjs');
+  assert.ok(browser.includes('safeRead=article||driver||held||poinsett')&&browser.includes("timezoneId:'America/Chicago'")&&browser.includes('neutralFooterSSRCount(await res.text())')&&browser.includes("page.on('console'")&&browser.includes('validatePoinsettReaderEvidence(rec.poinsett,spec)')&&browser.includes('assert.equal(rec.documentAttempts,1)'));
+});

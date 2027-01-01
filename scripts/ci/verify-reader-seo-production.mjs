@@ -6,6 +6,7 @@ import { ARTICLE_SOURCE, ADSENSE_ARTICLE_PROOF, isArticleProof, validateArticleP
 import { DRIVER_READER_PATH, DRIVER_READER_CTA, validateDriverReaderEvidence } from './driver-license-reader-proof.mjs';
 import { installBattleshipHydrationTrace } from './battleship-hydration-diagnostic.mjs';
 import { HELD_READER_EXPECTED, isHeldReaderProof, validateHeldReaderEvidence } from './held-history-reader-browser-proof.mjs';
+import { isPoinsettReaderProof, POINSETT_SOURCE_URLS, POINSETT_TIMELINE, isPoinsettHydrationConsole, neutralFooterSSRCount, validatePoinsettReaderEvidence } from './poinsett-reader-browser-proof.mjs';
 
 const require=createRequire(import.meta.url);
 const plan=JSON.parse(readFileSync('.artifacts/production-change-plan.json','utf8'));
@@ -24,14 +25,15 @@ const report={sha,expectedWorker,planPaths:paths,cases:[],failures:[],note:'Dall
 const browser=await chromium.launch({executablePath:process.env.CHROME_BIN,headless:true,args:['--no-sandbox','--disable-dev-shm-usage']});
 try {
   for(const spec of specs){
-    const held=isHeldReaderProof(spec.path);
-    const article=isArticleProof(spec.path), driver=spec.path===DRIVER_READER_PATH, safeRead=article||driver||held;
-    const context=await browser.newContext({viewport:{width:spec.width,height:900},serviceWorkers:'block',...(safeRead?{extraHTTPHeaders:{'Cache-Control':'no-cache'}}:{})});
-    const rec={...spec,checks:[],...(safeRead?{documentAttempts:0,documents:[],pageErrors:[]}: {}),...(driver?{delayedModuleAssets:0}: {})};
+    const held=isHeldReaderProof(spec.path), poinsett=isPoinsettReaderProof(spec.path);
+    const article=isArticleProof(spec.path), driver=spec.path===DRIVER_READER_PATH, safeRead=article||driver||held||poinsett;
+    const context=await browser.newContext({viewport:{width:spec.width,height:900},serviceWorkers:'block',...(poinsett?{timezoneId:'America/Chicago'}:{}),...(safeRead?{extraHTTPHeaders:{'Cache-Control':'no-cache'}}:{})});
+    const rec={...spec,checks:[],...(safeRead?{documentAttempts:0,documents:[],pageErrors:[]}: {}),...(driver?{delayedModuleAssets:0}: {}),...(poinsett?{consoleHydrationMessages:[]}: {})};
     await context.route('**/*',async route=>{const req=route.request(),u=new URL(req.url());if(safeRead){const kind=req.resourceType();if(kind==='document')rec.documentAttempts++;const allowed=['GET','HEAD'].includes(req.method())&&u.origin===spec.origin&&(kind==='document'?rec.documentAttempts===1&&u.pathname===spec.path:['script','stylesheet','image','font','media','manifest'].includes(kind));if(allowed&&driver&&spec.width===390&&kind==='script'&&/(TrackTexasDriverLicensePage|PrioritySearchPage|driver-license-reader-route-module)/i.test(u.pathname)){rec.delayedModuleAssets++;await new Promise(resolve=>setTimeout(resolve,600));}return allowed?route.continue():route.abort();}return (u.origin===spec.origin||u.origin===apex)?route.continue():route.abort();});
     let page;
     try {
       page=await context.newPage();
+      if(poinsett)page.on('console',message=>{if(isPoinsettHydrationConsole(message.type(),message.text()))rec.consoleHydrationMessages.push(message.text().slice(0,500));});
       if(spec.path==='/article/battleship-texas-bb-35-history-restoration')await page.addInitScript(installBattleshipHydrationTrace);
       if(safeRead){page.on('pageerror',e=>{rec.pageErrors.push(String(e).slice(0,250));if(spec.path==='/article/battleship-texas-bb-35-history-restoration'){(rec.pageErrorStacks??=[]).push(String(e.stack||'').slice(0,1800));}});page.on('response',response=>{const req=response.request();if(req.resourceType()==='document'&&req.frame()===page.mainFrame())rec.documents.push({url:response.url(),status:response.status(),worker:response.headers()['x-texasdefined-worker-version']??null});});}
       const res=await page.goto(spec.origin+spec.path+'?__td_reader_seo='+sha,{waitUntil:'domcontentloaded',timeout:30000});
@@ -53,6 +55,36 @@ try {
         const ads=ADSENSE_ARTICLE_PROOF[spec.path];if(ads)await page.getByRole('heading',{name:ads.heading,exact:true}).waitFor({state:'visible',timeout:10000});
         const evidence=await page.evaluate(()=>{const m=q=>[...document.querySelectorAll(q)].map(e=>e.content);return {title:document.title,descriptions:[m('meta[name="description"]'),m('meta[property="og:description"]'),m('meta[name="twitter:description"]')],titles:[m('meta[property="og:title"]'),m('meta[name="twitter:title"]')],main:document.querySelectorAll('main').length,overflow:document.documentElement.scrollWidth>innerWidth+1,published:m('meta[property="article:published_time"]')[0],hrefs:[...document.querySelectorAll('a[href]')].filter(e=>e.getClientRects().length>0).map(e=>e.getAttribute('href')),headings:[...document.querySelectorAll('main h2,main h3,main h4')].filter(e=>e.getClientRects().length>0).map(e=>e.innerText.trim()),footerHrefs:[...document.querySelectorAll('footer a[href]')].filter(e=>e.getClientRects().length>0).map(e=>e.getAttribute('href'))};});
         rec.article={...evidence,pageErrors:rec.pageErrors};validateArticleProof(spec.path,rec.article);
+      }
+      if(poinsett){
+        assert.equal(res.request().redirectedFrom(),null);
+        const robotTokens=rec.robots.toLowerCase().split(',').map(x=>x.trim());assert.ok(robotTokens.includes('index')&&robotTokens.includes('follow'));
+        assert.ok(!/noindex|nofollow/i.test(res.headers()['x-robots-tag']||''));
+        // Read the already-received response, never request a second document.
+        const ssrNeutralCopyrightCount=neutralFooterSSRCount(await res.text());
+        await page.waitForFunction(path=>document.documentElement.dataset.tdRootHydrated==='1'&&document.documentElement.dataset.tdArticleHydratedPath===path&&[...document.querySelectorAll('footer p')].some(e=>/^© \d{4} Texas Defined$/.test(e.innerText.trim())),spec.path,{timeout:15000});
+        await page.getByText('Diplomatic interest in Texas also predated independence.',{exact:false}).first().waitFor({state:'visible',timeout:10000});
+        for(const href of POINSETT_SOURCE_URLS)await page.locator('main a[href='+JSON.stringify(href)+']').first().waitFor({state:'visible',timeout:10000});
+        const evidence=await page.evaluate(({urls,timeline})=>{
+          const visible=e=>Boolean(e&&e.getClientRects().length&&getComputedStyle(e).visibility!=='hidden');
+          const root=document.querySelector('main#main');
+          const h1=[...(root?.querySelectorAll('h1')||[])].filter(visible);
+          const text=e=>e.innerText.trim().replace(/\s+/g,' ');
+          return {
+            observedAt:Date.now(),viewport:innerWidth,title:document.title,
+            mainCount:document.querySelectorAll('main').length,skipTargetCount:document.querySelectorAll('[id="main"]').length,
+            h1Count:h1.length,h1Text:h1.map(text),rootHydrated:document.documentElement.dataset.tdRootHydrated==='1',
+            articleHydratedPath:document.documentElement.dataset.tdArticleHydratedPath??null,
+            overflow:document.documentElement.scrollWidth>innerWidth+1,
+            loading:[...(root?.querySelectorAll('[role="status"]')||[])].some(e=>visible(e)&&/loading.*article/i.test(text(e))),
+            claimParagraphs:[...(root?.querySelectorAll('p')||[])].filter(e=>visible(e)&&text(e).startsWith('Diplomatic interest in Texas also predated independence.')).map(text),
+            timelineCount:[...(root?.querySelectorAll('li')||[])].filter(e=>visible(e)&&text(e)===timeline).length,
+            visibleSourceHrefs:[...(root?.querySelectorAll('a[href]')||[])].filter(a=>visible(a)&&urls.includes(a.getAttribute('href'))).map(a=>a.getAttribute('href')),
+            footerNotices:[...document.querySelectorAll('footer p')].filter(e=>visible(e)&&/^© /.test(text(e))).map(text)
+          };
+        },{urls:POINSETT_SOURCE_URLS,timeline:POINSETT_TIMELINE});
+        rec.poinsett={...evidence,ssrNeutralCopyrightCount,pageErrors:rec.pageErrors,consoleHydrationMessages:rec.consoleHydrationMessages};
+        validatePoinsettReaderEvidence(rec.poinsett,spec);
       }
       if(held){
         assert.equal(res.request().redirectedFrom(),null);
@@ -100,6 +132,7 @@ try {
       rec.checks=['exact Worker and URL','HTTP 200','one H1/title','canonical and robots','exact scoped search description or nonempty unchanged description','required landmark and corporate hydration when applicable','screenshot'];
       if(driver){assert.equal(rec.documentAttempts,1);assert.deepEqual(rec.documents,[{url:res.url(),status:200,worker:expectedWorker}]);assert.equal(rec.pageErrors.length,0);rec.checks.push('visible hydrated guide, official CTA and privacy guard, one main/no overflow, delayed actual mobile module, single GET-only document');}
       if(held){assert.equal(rec.documentAttempts,1);assert.deepEqual(rec.documents,[{url:res.url(),status:200,worker:expectedWorker}]);assert.equal(rec.pageErrors.length,0);rec.checks.push('held noindex/follow, keyboard skip focus/activation, exact visible sources and rights, image/schema dimensions, metadata, one main/no overflow, single GET-only document');}
+      if(poinsett){assert.equal(rec.documentAttempts,1);assert.deepEqual(rec.documents,[{url:res.url(),status:200,worker:expectedWorker}]);validatePoinsettReaderEvidence(rec.poinsett,spec);rec.checks.push('same signed document SSR neutral footer and actual Texas-local hydrated year','seven visible Poinsett claim markers and three exact citations','actual root and article hydration, one main/no overflow, no page/console hydration errors','single GET-only document on both origins at 1366 and 390');}
       if(article){assert.equal(rec.documentAttempts,1);assert.deepEqual(rec.documents,[{url:res.url(),status:200,worker:expectedWorker}]);assert.equal(rec.pageErrors.length,0);rec.checks.push('single exact Worker document','exact title/social metadata and original source dates/links where pinned','one main/no overflow');}
       rec.pass=true;
     }catch(e){rec.pass=false;report.failures.push({...spec,error:String(e).slice(0,400)});
