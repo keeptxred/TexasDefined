@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 export const PRACTICAL_READER_FILE='scripts/ci/flyover-practical-reader-browser-proof.mjs';
 export const PRACTICAL_READER_REGISTRATION=Object.freeze([PRACTICAL_READER_FILE,'scripts/ci/reader-seo-release-scope.mjs','scripts/ci/verify-reader-seo-production.mjs','scripts/data/scoped-reader-seo.test.mjs']);
+export const PRACTICAL_READER_TRACE_REPAIR=Object.freeze([PRACTICAL_READER_FILE,'scripts/ci/verify-reader-seo-production.mjs','scripts/data/scoped-reader-seo.test.mjs']);
 const COUNTY='src/data/fixtures/concho-county-paint-rock-eden-pictographs-ranching-west-central-texas.ts';
 const RELOCATION='src/data/fixtures/relocation-evergreen-depth-2.ts';
 export const PRACTICAL_EXPECTED=Object.freeze({
@@ -25,7 +26,8 @@ export function practicalReaderScope(files){
   const registration=files.includes(PRACTICAL_READER_FILE);
   const paths=Object.keys(PRACTICAL_EXPECTED);
   if(registration){
-    assert.ok(files.length===PRACTICAL_READER_REGISTRATION.length&&new Set(files).size===files.length&&PRACTICAL_READER_REGISTRATION.every(p=>files.includes(p)),'Practical reader registration requires exactly its isolated four paths');
+    const exact=scope=>files.length===scope.length&&new Set(files).size===files.length&&scope.every(p=>files.includes(p));
+    assert.ok(exact(PRACTICAL_READER_REGISTRATION)||exact(PRACTICAL_READER_TRACE_REPAIR),'Practical reader registration requires exactly its isolated four paths or exact three-path landmark trace repair');
     return {registration,paths};
   }
   return {registration,paths:paths.filter((_,i)=>i===0?files.includes(COUNTY):files.includes(RELOCATION))};
@@ -55,4 +57,42 @@ export function validatePracticalEvidence(e,spec){
   assert.equal(e.sourceHrefs.length,expected.sources.length);
   for(const url of expected.links)assert.ok(e.internalHrefs.includes(url),'Missing actual internal link '+url);
   assert.deepEqual(e.pageErrors,[]);assert.deepEqual(e.consoleHydrationMessages,[]);
+}
+
+// Browser init script: no fetching, no DOM modification, and no retry of a document.
+// The first post-ready loss latches permanently even if a later mutation restores it.
+export function installPracticalLandmarkTrace({path,kind}){
+  const trace={armed:false,first:null,last:null,losses:[],samples:0};
+  let mainAtArm=null,guarded=false;
+  function loss(reason,counts){if(trace.losses.length<12)trace.losses.push({reason,...counts});}
+  function sample(reason='sample'){
+    const root=document.documentElement;
+    const rootHydrated=root?.dataset.tdRootHydrated==='1';
+    const routeHydrated=kind==='county'?root?.dataset.tdFootballCountyHydrated==='1':root?.dataset.tdArticleHydratedPath===path;
+    const mainCount=document.querySelectorAll('main').length,skipTargetCount=document.querySelectorAll('[id="main"]').length;
+    const main=document.querySelector('main#main');
+    const counts={rootHydrated,routeHydrated,mainCount,skipTargetCount,hasMain:Boolean(main)};
+    if(!guarded&&rootHydrated&&routeHydrated){guarded=true;trace.first=counts;}
+    if(guarded){
+      trace.samples++;trace.last=counts;
+      if(!rootHydrated||!routeHydrated||mainCount!==1||skipTargetCount!==1||!main)loss(reason,counts);
+      else if(!trace.armed){trace.armed=true;mainAtArm=main;}
+      else if(mainAtArm!==main)loss('root main replaced after readiness',counts);
+    }
+    return {...trace,losses:[...trace.losses]};
+  }
+  const observer=new MutationObserver(records=>{
+    if(trace.armed&&mainAtArm&&records.some(record=>[...record.removedNodes].some(node=>node===mainAtArm||node.contains?.(mainAtArm))))loss('root main removed after readiness',trace.last);
+    sample('mutation');
+  });
+  observer.observe(document,{childList:true,subtree:true,attributes:true,attributeFilter:['id','data-td-root-hydrated','data-td-football-county-hydrated','data-td-article-hydrated-path']});
+  window.__tdPracticalLandmarkTrace=()=>sample('explicit sample');
+  sample('start');
+}
+export function validatePracticalTrace(trace){
+  assert.ok(trace?.armed&&trace.samples>=2,'Landmark trace must observe real route readiness twice');
+  for(const sample of [trace.first,trace.last]){
+    assert.ok(sample?.rootHydrated&&sample.routeHydrated&&sample.mainCount===1&&sample.skipTargetCount===1&&sample.hasMain,'Missing or duplicated ready root main');
+  }
+  assert.deepEqual(trace.losses,[],'Previously observed root landmark loss remains a failure');
 }
