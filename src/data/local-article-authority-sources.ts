@@ -132,6 +132,21 @@ export const localArticleAuthoritySources: Readonly<Record<string, readonly Loca
   ],
   "texas-before-united-states-how-texas-began": [
     {
+      label: "Handbook of Texas — Joel Roberts Poinsett",
+      url: "https://www.tshaonline.org/handbook/entries/poinsett-joel-roberts",
+      scope: "Specialist historical account of the distinct 1827 and 1829 purchase instructions, proposed boundaries and the unpresented second proposal.",
+    },
+    {
+      label: "U.S. Department of State, Office of the Historian — Joel Roberts Poinsett",
+      url: "https://history.state.gov/departmenthistory/people/poinsett-joel-roberts",
+      scope: "Official diplomatic appointment and Mexican government's request for recall on October 17, 1829; not the text of a purchase agreement.",
+    },
+    {
+      label: "Library of Congress — Henry Clay's published recollection of Poinsett's instructions",
+      url: "https://tile.loc.gov/storage-services/public/gdcmassbookdig/worksofhenryclay03clay/worksofhenryclay03clay.pdf#page=36",
+      scope: "Historical scanned source, Clay's own recollection that Poinsett did not make the overture; manually review page 36, not proof of Mexican acceptance.",
+    },
+    {
       label: "Texas Historical Commission — Indigenous Texas and Exploration",
       url: "https://learning.thc.texas.gov/texas-history/indigenous-texas/",
       scope: "Indigenous cultures, early European contact and the exploration context before colonial Texas.",

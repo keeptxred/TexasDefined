@@ -49,6 +49,11 @@ for (const marker of [
   "Spanish Texas",
   "1821",
   "Coahuila y Tejas",
+  "In 1827 the United States authorized",
+  "for $1 million",
+  "A separate 1829 instruction authorized a $5 million proposal",
+  "recalled before presenting it",
+  "Neither proposal transferred Texas to the United States",
   "Law of April 6, 1830",
   "October 2, 1835",
   "March 2, 1836",
@@ -98,6 +103,9 @@ for (const marker of [
 
 
 const requiredAuthoritySourceUrls = [
+  "https://www.tshaonline.org/handbook/entries/poinsett-joel-roberts",
+  "https://history.state.gov/departmenthistory/people/poinsett-joel-roberts",
+  "https://tile.loc.gov/storage-services/public/gdcmassbookdig/worksofhenryclay03clay/worksofhenryclay03clay.pdf#page=36",
   "https://learning.thc.texas.gov/texas-history/indigenous-texas/",
   "https://thc.texas.gov/learn/military-history/military-spanish-texas",
   "https://thc.texas.gov/learn/military-history/military-mexican-texas",
@@ -152,5 +160,5 @@ if (failures.length) {
 }
 
 console.log(
-  `Texas-before-U.S. history authority validation passed: ${paragraphCount} paragraphs, ${headingCount} chronological sections, source/hero provenance, nine visible authority sources, reciprocal history links, related destinations, lazy loading, History hub discovery, quality-gated sitemap publication and live production smoke coverage are protected.`,
+  `Texas-before-U.S. history authority validation passed: ${paragraphCount} paragraphs, ${headingCount} chronological sections, source/hero provenance, twelve visible authority sources, reciprocal history links, related destinations, lazy loading, History hub discovery, quality-gated sitemap publication and live production smoke coverage are protected.`,
 );

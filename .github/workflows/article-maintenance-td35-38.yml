@@ -6,6 +6,7 @@ on:
       - 'ops/editorial/article-maintenance-td35-38.json'
       - 'ops/editorial/article-maintenance-evidence/*.json'
       - 'scripts/ci/build-article-maintenance-td35-38*.mjs'
+      - 'scripts/ci/watch-poinsett-origins-sources*.mjs'
       - 'scripts/editorial/sitewide-rewrite-target.mjs'
       - '.github/workflows/article-maintenance-td35-38.yml'
       - 'src/data/fixtures/authority-legacy-food-culture.ts'
@@ -116,9 +117,13 @@ jobs:
         with:
           node-version: 22
       - run: node --test scripts/ci/build-article-maintenance-td35-38.test.mjs
+      - run: node --test scripts/ci/watch-poinsett-origins-sources.test.mjs
       - name: Generate bounded static assignments; no source, paid or DB calls
         if: github.event_name == 'schedule'
         run: node scripts/ci/build-article-maintenance-td35-38.mjs
+      - name: Observe exact Poinsett witnesses on the existing quarterly review window (two requests maximum)
+        if: github.event_name == 'schedule'
+        run: node scripts/ci/watch-poinsett-origins-sources.mjs .artifacts/article-maintenance-td35-38.poinsett-source.json
       - uses: actions/upload-artifact@v4
         if: github.event_name == 'schedule'
         with:
@@ -149,8 +154,15 @@ jobs:
             const title='Article maintenance TD35–38 — no-paid operations queue';
             const marker='<!-- td-article-maintenance-owner: td35-38-v1 -->';
             const r=JSON.parse(fs.readFileSync('.artifacts/article-maintenance-td35-38.json','utf8'));
-            const body=fs.readFileSync('.artifacts/article-maintenance-td35-38.md','utf8');
+            let body=fs.readFileSync('.artifacts/article-maintenance-td35-38.md','utf8');
             if(r.title!==title||r.marker!==marker||!body.startsWith(marker)||r.rows.length!==98||r.selected.length>25||r.sourceRequests!==0||r.paidRequests!==0||r.dbRequests!==0||Buffer.byteLength(body)>40000)throw Error('Invalid exact maintenance receipt');
+            const p=JSON.parse(fs.readFileSync('.artifacts/article-maintenance-td35-38.poinsett-source.json','utf8'));
+            const pURLs=['https://www.tshaonline.org/handbook/entries/poinsett-joel-roberts','https://history.state.gov/departmenthistory/people/poinsett-joel-roberts'];
+            if(p.version!==1||p.page!=='/article/texas-before-united-states-how-texas-began'||p.factualReviewAdvanced!==false||typeof p.due!=='boolean'||!Array.isArray(p.rows)||p.rows.length!==(p.due?2:0)||p.requests!==p.rows.length||p.rows.some((row,i)=>row.url!==pURLs[i]||!['unavailable','witness-missing','manual-claim-review-required'].includes(row.state)))throw Error('Invalid Poinsett source receipt');
+            if(p.due){
+              body+='\n\n## Texas origins quarterly source review\n- '+p.page+' | '+p.day+' | factual review not advanced.\n'+p.rows.map(row=>'- '+row.url+' | '+row.state).join('\n')+'\n- Review Henry Clay archival page 36 and both official source records; make any factual correction through the protected release. Preserve the review date until independently accepted.\n';
+              if(Buffer.byteLength(body)>40000)throw Error('Combined owner queue exceeds existing bound');
+            }
             async function openMatches(){
               const matches=[];let pages=0;
               for await(const {data} of github.paginate.iterator(github.rest.issues.listForRepo,{owner,repo,state:'open',per_page:100})){
@@ -166,7 +178,7 @@ jobs:
               const {data:i}=await github.rest.issues.get({owner,repo,issue_number:prior.number});
               if(i.state!=='open'||i.title!==title||i.pull_request||i.body!==prior.body)throw Error('Assignment queue changed; preserve it');
               await github.rest.issues.update({owner,repo,issue_number:i.number,body});
-            }else if(r.rows.some(row=>row.due)){
+            }else if(r.rows.some(row=>row.due)||p.due){
               // A maintenance issue is persistent, never automatically closed. Detect a
               // prior manual closure before creating another issue; leave it for owner
               // reconciliation rather than overwrite or silently create a duplicate.
