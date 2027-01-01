@@ -7,6 +7,9 @@
  */
 import { mkdir, writeFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
+import { parseReaderReceipt, SignedReaderWorkerMismatch } from './reader-postsign-worker.mjs';
+import { requireSignedCityDocument } from './city-a11y-postsign-scope.mjs';
+const signedReceipt = parseReaderReceipt(process.env);
 const require = createRequire(import.meta.url);
 const { chromium } = require(process.env.PLAYWRIGHT_CORE_PATH || '/tmp/texasdefined-city-qa/node_modules/playwright-core');
 const axe = require(process.env.AXE_CORE_PATH || '/tmp/texasdefined-city-qa/node_modules/axe-core');
@@ -18,6 +21,7 @@ await mkdir(out,{recursive:true});
 const report = {
   metadata: {schema:'city-authority-independent-v1', origin, capturedAt:new Date().toISOString(),
     commit:process.env.PRODUCTION_COMMIT_SHA || process.env.GITHUB_SHA || null,
+    signedWorker:signedReceipt?.workerVersion ?? null,
     limits:'axe automated WCAG A/AA rules and fetched URL diagnostics, not manual WCAG, relevance, quality or geometry certification'},
   cities:[], linkTargets:[], totals:{cases:0,violations:0,reviewNeeded:0,links:0,unconfirmedLinks:0}
 };
@@ -37,8 +41,10 @@ for (const city of cities) {
     result.viewports.push(row);
     page.on('pageerror',e=>row.errors.push('JS: '+e.message));
     try {
-      const response = await page.goto(origin+'/city/'+city,{waitUntil:'domcontentloaded',timeout:55000});
+      const requestedUrl=origin+'/city/'+city;
+      const response = await page.goto(requestedUrl,{waitUntil:'domcontentloaded',timeout:55000});
       row.httpStatus=response?.status() || null;
+      if(signedReceipt) row.signedWorker=requireSignedCityDocument(signedReceipt,requestedUrl,response?.url(),response?await response.allHeaders():{});
       if(row.httpStatus!==200)throw new Error('Unexpected page HTTP '+row.httpStatus);
       await page.locator('h1').first().waitFor({state:'visible',timeout:20000});
       await page.waitForLoadState('load',{timeout:20000}).catch(()=>{});
@@ -137,6 +143,7 @@ for (const city of cities) {
       }
     } catch (err) {
       row.errors.push(String(err));
+      if(err instanceof SignedReaderWorkerMismatch) throw err;
     } finally {
       await context.close();
     }
