@@ -7,7 +7,7 @@ import { Container } from "@/components/layout/Container";
 import { getFishingFishImage, getFishingLakeImage } from "@/data/fishing/image-library";
 import { fishingFoundationAnchor, isCompleteFishingLakeSlug } from "@/data/fishing/slugs";
 import { RIVER_AUTHORITY_RELATIONS } from "@/data/river-authority-relations";
-import type { FishSpecies, FishingLake, LakeSpeciesProfile } from "@/data/fishing/types";
+import type { FishingHubReaderData } from "@/data/fishing/hub-reader-projection";
 
 const hubRoute = getRouteApi("/fishing");
 
@@ -18,10 +18,7 @@ export function FishingHubRoutePage() {
   return <FishingHub lakes={lakes} species={species} lakeSpecies={lakeSpecies} resourceAvailability={resourceAvailability} />;
 }
 
-interface FishingHubProps {
-  lakes: FishingLake[];
-  species: FishSpecies[];
-  lakeSpecies: LakeSpeciesProfile[];
+interface FishingHubProps extends FishingHubReaderData {
   resourceAvailability: { reports: boolean; reportsCurrent: boolean; guides: boolean; access: boolean };
 }
 

@@ -11,6 +11,28 @@ FIRST_YEAR = 2021
 # Must agree with the independently reviewed statewide publication boundary.
 # Working/unreviewed later year files belong in source-only audit evidence.
 MAX_REVIEWED_PUBLICATION_TAX_YEAR = 2025
+# Exact frozen 2021 city snapshot, independently regenerated from the original
+# on 2026-12-24: PR 8436 / run 51511574204 / job 159194000339.
+# Comptroller's active index rolled to 2022–2026 by 2027-01-01.
+ARCHIVED_2021_BLOB = "948260b6f8e0a62f00dc00516875dc4d16b2d4dd"
+ARCHIVED_2021_ORIGINAL_SHA256 = "57301ebd5ca9f7a7988f58781f7c59b174920d3ae203a0d365d62e67f75fa3ee"
+ARCHIVED_2021_SOURCE = "https://comptroller.texas.gov/taxes/property-tax/docs/2021-city-rates-levies.xlsx"
+def git_blob_sha(data):
+    return hashlib.sha1(b"blob " + str(len(data)).encode("ascii") + b"\0" + data).hexdigest()
+def retain_archived_2021(y, err, raw, prior):
+    # Not a source validation pass: preserve only a previously signed exact blob.
+    if (y != 2021 or err.code != 404 or err.geturl() != ARCHIVED_2021_SOURCE
+            or raw is None or prior is None or git_blob_sha(raw) != ARCHIVED_2021_BLOB
+            or prior.get("year") != 2021 or prior.get("sourceUrl") != ARCHIVED_2021_SOURCE
+            or prior.get("sourceSha256") != ARCHIVED_2021_ORIGINAL_SHA256
+            or prior.get("sourceBytes") != 295767 or prior.get("summaryCount") != 1085
+            or prior.get("detailCount") != 1231 or prior.get("versionDates") != ["2024-10-25"]):
+        raise err
+    print("::warning::2021 official XLSX unavailable (HTTP404); exact archived snapshot retained, NOT freshly reverified")
+    return {"year": 2021, "state": "historical-retained-source-unavailable",
+            "sourceUrl": ARCHIVED_2021_SOURCE, "originalSha256": ARCHIVED_2021_ORIGINAL_SHA256,
+            "snapshotGitBlob": ARCHIVED_2021_BLOB, "freshSourceVerified": False}
+
 RATE_KEYS = ("TOTALTAXRATE", "NO-NEW-REVENUERATE", "VOTER-APPROVALRATE", "M&ORATE", "I&SRATE")
 ID = re.compile(r"\d{3}-\d{3}-03")
 DETAIL_ID = re.compile(r"\d{3}-\d{3}-03(?:-\d{3}-\d{3})?")
@@ -96,6 +118,7 @@ def fetch(y):
         raise ValueError("Tax year held pending independent publication acceptance")
     req=urllib.request.Request(url(y),headers={"User-Agent":"TexasDefined city rate source refresh / official annual workbook","Cache-Control":"no-cache"})
     with urllib.request.urlopen(req,timeout=45) as res:
+        if res.geturl()!=url(y) or res.status!=200: raise ValueError('Unexpected official workbook URL or status')
         data=res.read(4_000_001)
     if len(data)>4_000_000 or not data.startswith(b"PK\x03\x04"): raise ValueError("Invalid workbook payload")
     return parse(data,y)
@@ -108,16 +131,26 @@ def main():
         print(json.dumps(fetch(a.stdout_year),ensure_ascii=False,separators=(",",":")))
         return
     dest=pathlib.Path(a.output); dest.mkdir(parents=True,exist_ok=True)
-    previous={int(f.stem):json.loads(f.read_text()) for f in dest.glob("[0-9][0-9][0-9][0-9].json")}
-    candidates={}
+    previous_raw={int(f.stem):f.read_bytes() for f in dest.glob("[0-9][0-9][0-9][0-9].json")}
+    previous={y:json.loads(raw) for y,raw in previous_raw.items()}
+    candidates={}; observations=[]; retained=set()
     if any(y > MAX_REVIEWED_PUBLICATION_TAX_YEAR for y in previous):
         raise ValueError("Unreviewed city snapshot already present; retain it for protected reconciliation")
     current=min(datetime.datetime.now(datetime.timezone.utc).year, MAX_REVIEWED_PUBLICATION_TAX_YEAR)
     for y in range(FIRST_YEAR,current+1):
         try: candidate=fetch(y)
         except urllib.error.HTTPError as e:
-            if e.code==404 and y not in previous and y>max(previous,default=2025): continue
-            raise
+            observation=retain_archived_2021(y,e,previous_raw.get(y),previous.get(y))
+            observations.append(observation); retained.add(y); candidates[y]=previous[y]
+            continue
+        if y == 2021:
+            regenerated=(json.dumps(candidate,ensure_ascii=False,separators=(",",":"))+"\n").encode("utf-8")
+            if previous_raw.get(y)!=regenerated or git_blob_sha(regenerated)!=ARCHIVED_2021_BLOB:
+                raise ValueError("Historical 2021 source changed; owner review required")
+            retained.add(y)
+            print("::notice::2021 original source returned and matched the archived bytes; review dated reader availability before changing its label")
+        observations.append({"year":y,"state":"original-source-rechecked","sourceUrl":url(y),
+                             "originalSha256":candidate["sourceSha256"],"freshSourceVerified":True})
         if y in previous and candidate["summaryCount"] < previous[y]["summaryCount"]*0.97:
             raise ValueError(f"Unexpected city ID count contraction for {y}")
         candidates[y]=candidate
@@ -125,6 +158,11 @@ def main():
     # No writes until every requested official file validates. Preserve exact
     # workbook content and don't restamp unchanged checks.
     for y,candidate in candidates.items():
+        if y in retained: continue  # no archived snapshot write or date restamp
         (dest/f"{y}.json").write_text(json.dumps(candidate,ensure_ascii=False,separators=(",",":"))+"\n",encoding="utf-8")
-    (dest/"index.json").write_text(json.dumps({"years":sorted(candidates)},separators=(",",":"))+"\n")
+    index_bytes=(json.dumps({"years":sorted(candidates)},separators=(",",":"))+"\n").encode("utf-8")
+    if not (dest/"index.json").exists() or (dest/"index.json").read_bytes()!=index_bytes:
+        (dest/"index.json").write_bytes(index_bytes)
+    print(json.dumps({"citySourceReview": observations},separators=(",",":")))
+
 if __name__=="__main__": main()

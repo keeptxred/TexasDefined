@@ -1,6 +1,8 @@
 export type CityRow = [id: string, name: string, counties: string[], total: number | null, nnr: number | null, voter: number | null, mo: number | null, debt: number | null, flags: string[], unitSlug: string];
 export type CityYear = { year: number; sourceUrl: string; sourceSha256: string; sourceBytes: number; summaryCount: number; detailCount: number; versionDates: string[]; rows: CityRow[] };
 export const rateSource = 'https://comptroller.texas.gov/taxes/property-tax/rates/';
+export const citySourceAvailability = (year:number) => year===2021 ? 'historical-retained-source-unavailable' : 'official-source-reference';
+export const citySourceLink = (snapshot:CityYear) => citySourceAvailability(snapshot.year)==='historical-retained-source-unavailable' ? rateSource+'index.php' : snapshot.sourceUrl;
 export const truthSource = 'https://comptroller.texas.gov/taxes/property-tax/truth-in-taxation/';
 export const slugCounty = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 export const safeRate = (row?: CityRow) => row && !row[8].some(x => ['not-fully-reported','summary-detail-difference','zero-or-missing-adopted'].includes(x)) ? row[3] : null;
@@ -46,9 +48,9 @@ const quote = (v: string | number | null | undefined) => {
 };
 export function cityCsv(snapshot: CityYear, rows: CityRow[], prior?: CityYear) {
   const previous = new Map(prior?.rows.map(r => [r[0],r]) ?? []);
-  const columns = ['tax_year','taxing_unit_id','municipality','counties_in_detail','reported_adopted_per_100','reported_nnr_per_100','reported_voter_approval_per_100','reported_mo_per_100','reported_debt_per_100','prior_year','prior_comparable_adopted_per_100','adopted_change_per_100','adopted_minus_nnr_per_100','source_flags','source_workbook','source_sha256','source_bytes','source_version_dates'];
+  const columns = ['tax_year','taxing_unit_id','municipality','counties_in_detail','reported_adopted_per_100','reported_nnr_per_100','reported_voter_approval_per_100','reported_mo_per_100','reported_debt_per_100','prior_year','prior_comparable_adopted_per_100','adopted_change_per_100','adopted_minus_nnr_per_100','source_flags','source_workbook','source_sha256','source_bytes','source_version_dates','source_availability'];
   return [columns,...rows.map(r => {
     const p=safeRate(previous.get(r[0])); const d=delta(safeRate(r),p); const nd=nnrDelta(r);
-    return [snapshot.year,r[0],r[1],r[2].join('; '),r[3],r[4],r[5],r[6],r[7],prior?.year,p,d==null?null:Number(d.toFixed(8)),nd==null?null:Number(nd.toFixed(8)),r[8].map(flagLabel).join('; '),snapshot.sourceUrl,snapshot.sourceSha256,snapshot.sourceBytes,snapshot.versionDates.join('; ')];
+    return [snapshot.year,r[0],r[1],r[2].join('; '),r[3],r[4],r[5],r[6],r[7],prior?.year,p,d==null?null:Number(d.toFixed(8)),nd==null?null:Number(nd.toFixed(8)),r[8].map(flagLabel).join('; '),snapshot.sourceUrl,snapshot.sourceSha256,snapshot.sourceBytes,snapshot.versionDates.join('; '),citySourceAvailability(snapshot.year)];
   })].map(r=>r.map(quote).join(',')).join('\r\n')+'\r\n';
 }

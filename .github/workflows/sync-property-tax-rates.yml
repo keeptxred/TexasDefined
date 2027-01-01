@@ -18,6 +18,7 @@ on:
       - 'src/routes/texas-city-property-tax-rates*'
       - 'scripts/data/refresh-city-tax-rates.py'
       - 'scripts/data/city-tax-rates.test.mjs'
+      - 'scripts/data/test-city-tax-rates-archive.py'
       - '.github/workflows/sync-property-tax-rates.yml'
   schedule:
     - cron: '23 11 3 * *'
@@ -168,9 +169,11 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install --disable-pip-version-check openpyxl==3.1.5
-      - name: Check city-tax data contract
-        run: node --test scripts/data/city-tax-rates.test.mjs
-      - name: Recheck exact original city workbooks and validate regenerated data
+      - name: Check city-tax data contract and exact archived-source disposition
+        run: |
+          node --test scripts/data/city-tax-rates.test.mjs
+          python -B scripts/data/test-city-tax-rates-archive.py
+      - name: Recheck available original city workbooks and verify unchanged archived 2021 snapshot
         run: |
           python scripts/data/refresh-city-tax-rates.py
           node --test scripts/data/city-tax-rates.test.mjs
@@ -199,9 +202,11 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install --disable-pip-version-check openpyxl==3.1.5
-      - name: Check city-tax data contract
-        run: node --test scripts/data/city-tax-rates.test.mjs
-      - name: Recheck exact original city workbooks and validate regenerated data
+      - name: Check city-tax data contract and exact archived-source disposition
+        run: |
+          node --test scripts/data/city-tax-rates.test.mjs
+          python -B scripts/data/test-city-tax-rates-archive.py
+      - name: Recheck available original city workbooks and verify unchanged archived 2021 snapshot
         run: |
           python scripts/data/refresh-city-tax-rates.py
           node --test scripts/data/city-tax-rates.test.mjs
@@ -217,7 +222,7 @@ jobs:
           title: 'data(tax): refresh verified statewide municipal tax rates'
           commit-message: 'data(tax): refresh exact official city rate snapshots'
           body: |
-            Generated from original Comptroller city workbooks; one Summary record per official municipal ID, county Detail membership, exact source hashes and flags. Historical corrections and newly published contiguous years are allowed only after full validation.
+            Generated from available original Comptroller city workbooks; one Summary record per official municipal ID, county Detail membership, exact source hashes and flags. The exact 2021 historical snapshot is retained without a fresh-source claim when its original URL is unavailable; other source checks remain strict. New years remain held pending protected independent publication approval.
             No database writes, fabricated rates, local adoption claim or manual index submission. Protected CI and ordinary deployment required.
       - name: Validate generated PR at exact head and queue protected merge
         if: github.event_name != 'pull_request' && steps.city_pr.outputs.pull-request-number != ''

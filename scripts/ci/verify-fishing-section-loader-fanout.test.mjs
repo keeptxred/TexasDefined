@@ -58,6 +58,36 @@ test('nested fishing routes skip heavyweight parent overview loaders and pass th
   assert.ok(overview.includes('<ShowcaseLakeGuide reports={data.reports} guides={data.guides} businesses={data.businesses} placements={data.placements} pageData={data.pageData} />'));
 });
 
+test('fishing hub projection preserves native finder, cards, ordered targets and source-backed schema while omitting unused statewide data', async () => {
+  const { projectFishingHubReaderData } = await import('../../src/data/fishing/hub-reader-projection.ts');
+  const sources = [{url:'https://tpwd.texas.gov/fishboat/fish/recreational/lakes/lakelist.phtml', checkedAt:'2026-12-30', notes:'source detail '.repeat(30)}];
+  const lakes = Array.from({length:12}, (_,i)=>({id:'lake'+i, slug:'lake-'+i, name:'Lake '+i, summary:'Reader lake '+i, region:'region', verifiedAt:i===2?undefined:'2026-12-30', sources:i===3?[]:sources, privateUnused:'lake details '.repeat(40)}));
+  const species = Array.from({length:50},(_,i)=>({id:'fish'+i,slug:'fish-'+i,commonName:'Fish '+(50-i),featured:i%4===0, taxonKind:'species', summary:'Reader species '+i,sources,privateUnused:'species details '.repeat(40)}));
+  const relation = (lake,fish,i)=>({id:'relation-'+lake+'-'+i,lakeId:'lake'+lake,speciesId:fish,quality:i%2?'good':'excellent',sources,seasonalPatterns:['season detail '.repeat(30)],notes:'unused relation '.repeat(30)});
+  const lakeSpecies = Array.from({length:72},(_,i)=>[relation(i,'missing-species',0),...Array.from({length:9},(_,k)=>relation(i,'fish'+k,k+1))]).flat();
+  const before={lakes,species,lakeSpecies}, after=projectFishingHubReaderData(lakes,species,lakeSpecies);
+  const semantic = (v)=>({
+    finder:v.species.map(({id,slug,commonName})=>({id,slug,commonName})),
+    featuredSpecies:[...v.species].sort((a,b)=>Number(Boolean(b.featured))-Number(Boolean(a.featured))||a.commonName.localeCompare(b.commonName)).slice(0,8).map(({id,slug,commonName,taxonKind,summary})=>({id,slug,commonName,taxonKind,summary})),
+    cards:v.lakes.slice(0,6).map(({id,slug,name,summary,region})=>({id,slug,name,summary,region,targets:v.lakeSpecies.filter(r=>r.lakeId===id).map(r=>({r,fish:v.species.find(s=>s.id===r.speciesId)})).filter(x=>Boolean(x.fish)).slice(0,4).map(({r,fish})=>({id:r.id,name:fish.commonName,quality:r.quality}))})),
+    schema:v.lakes.slice(0,6).filter(l=>Boolean(l.verifiedAt)&&(l.hasSources??l.sources.length>0)).map(({slug,name})=>({slug,name})),
+  });
+  assert.deepEqual(semantic(after),semantic(before));
+  assert.equal(after.species.length,50);
+  assert.equal(after.lakes.length,6);
+  assert.equal(after.lakeSpecies.length,24);
+  assert.ok(!after.lakeSpecies.some(r=>r.speciesId==='missing-species'));
+  assert.ok(!JSON.stringify(after).includes('unused relation'));
+  const bytes=(x)=>Buffer.byteLength(JSON.stringify(x));
+  assert.ok(bytes(after)<bytes(before));
+  console.log('Synthetic hub fixture route JSON bytes:',bytes(before),'→',bytes(after));
+  assert.deepEqual(projectFishingHubReaderData([],[],[]),{lakes:[],species:[],lakeSpecies:[]});
+  assert.deepEqual(semantic(projectFishingHubReaderData(lakes,species,[])),semantic({...before,lakeSpecies:[]}));
+  const hubRoute=readFileSync('src/routes/fishing.tsx','utf8');
+  assert.ok(hubRoute.includes('...projectFishingHubReaderData(lakes, species, lakeSpecies), resourceAvailability'));
+  assert.ok(hubRoute.includes('Boolean(lake.verifiedAt) && lake.hasSources'));
+});
+
 test('showcase non-inventory tabs avoid the expensive statewide fishing repository on cold SSR', () => {
   const start = source.indexOf('if (!isShowcaseLakeSlug(params.slug) || !isShowcaseLakeSection(params.section))');
   const gate = source.indexOf('if (params.section === "reports" || params.section === "guides")', start);
