@@ -14,7 +14,7 @@ const CONFIG = {
   voter: ['Find your Texas voter-registration path', 'Find county context, then use the Texas Secretary of State tools for official registration status and requirements.'],
   homestead: ['Find where to file a Texas homestead exemption', 'Find the county where the home is located, then use the local appraisal district for official filing instructions.'],
   'property-tax': ['Find your Texas property-tax offices', 'Find county context for appraisal-district, property-search and tax-office research.'],
-  emergency: ['Find Texas emergency and community services', 'Find local context and official community resources. For an immediate emergency call 911.'],
+  emergency: ['Find Texas emergency and community services', 'Prepare for emergencies and find official local community resources. For immediate danger call 911; this tool does not dispatch responders.'],
 } as const;
 
 const OFFICIAL = {
@@ -99,6 +99,25 @@ export function RelocationServiceFinder({ kind }: { kind: RelocationFinderKind }
         <p className="mt-6 max-w-3xl text-lg leading-8 text-muted-foreground">{intro}</p>
       </header>
 
+      {kind === 'emergency' ? <section className="border-b border-border py-8" aria-labelledby="emergency-first">
+        <p className="rounded-md border-2 border-foreground p-4 text-base font-semibold">If there is immediate danger, a fire, a medical emergency or an immediate threat to safety, call <a href="tel:911" className="underline">911</a> now. Do not use the search below for emergency dispatch.</p>
+        <h2 id="emergency-first" className="mt-6 font-display text-3xl">Choose the right service before you search</h2>
+        <p className="mt-2 text-sm text-muted-foreground">Focused source guidance checked January 1, 2027. This is a preparation and referral guide, not live emergency routing, medical advice or a dispatch locator.</p>
+        <dl className="mt-5 grid gap-4 sm:grid-cols-2">
+          <div className="rounded-lg border p-4"><dt className="text-lg font-semibold">911 — immediate emergency</dt><dd className="mt-2 text-sm leading-7">Call <a href="tel:911" className="underline">911</a> for immediate danger, serious medical emergencies or fires. Tell the dispatcher the actual incident address, unit or location, callback number and what has happened; follow their instructions. <a href="https://www.911.gov/calling-911/" target="_blank" rel="noreferrer noopener" className="underline">911.gov calling guidance</a>.</dd></div>
+          <div className="rounded-lg border p-4"><dt className="text-lg font-semibold">988 — emotional or mental-health crisis</dt><dd className="mt-2 text-sm leading-7">Call <a href="tel:988" className="underline">988</a> or text <a href="sms:988" className="underline">988</a> for free crisis support, including mental health, substance-use distress or thoughts of suicide. If there is immediate danger or a medical emergency, call 911 instead. <a href="https://www.hhs.texas.gov/services/mental-health-substance-use/mental-health-crisis-services/988-suicide-crisis-lifeline" target="_blank" rel="noreferrer noopener" className="underline">Texas HHSC crisis guidance</a>.</dd></div>
+          <div className="rounded-lg border p-4"><dt className="text-lg font-semibold">Poison Help — suspected poisoning</dt><dd className="mt-2 text-sm leading-7">Call <a href="tel:18002221222" className="underline">1-800-222-1222</a> promptly for expert advice; do not wait for symptoms. If someone is not breathing or is in immediate danger, call 911 immediately. <a href="https://poisonhelp.hrsa.gov/what-you-can-do" target="_blank" rel="noreferrer noopener" className="underline">Federal Poison Help guidance</a>.</dd></div>
+          <div className="rounded-lg border p-4"><dt className="text-lg font-semibold">2-1-1 — non-emergency local resources</dt><dd className="mt-2 text-sm leading-7">For food, shelter, housing assistance and local services, call <a href="tel:211" className="underline">2-1-1</a> or use the official directory below. It is not a substitute for 911. During a disaster, <a href="https://www.hhs.texas.gov/services/safety/2-1-1-disaster-assistance" target="_blank" rel="noreferrer noopener" className="underline">Texas HHSC disaster assistance</a> explains referral options.</dd></div>
+        </dl>
+        <h3 className="mt-8 font-display text-2xl">Prepare for the exact property before an emergency</h3>
+        <ol className="mt-3 list-decimal space-y-2 pl-6 text-sm leading-7">
+          <li>Use the street address, apartment or gate details and actual county, not the mailing city or ZIP alone. <Link to="/find-my-county" className="underline">Verify county context</Link> separately; it does not establish emergency-service coverage.</li>
+          <li>Use the <a href="https://www.csec.texas.gov/s/9-1-1-program?language=en_US&amp;tabset-44a12=1" target="_blank" rel="noreferrer noopener" className="underline">Texas Commission on State Emergency Communications 9-1-1 program map</a> to identify the responsible regional or local authority. Contact that authority through its published non-emergency contact to confirm your address and local arrangements. Do not call 911 just to test service.</li>
+          <li>Ask the city or county emergency-management office how to receive local alerts, and use <a href="https://www.tdem.texas.gov/preparedness/preparedness-resources" target="_blank" rel="noreferrer noopener" className="underline">TDEM preparedness resources</a> for evacuation and disaster planning. For an ordinary outage, obtain the delivery utility’s published outage line through the <Link to="/find-my-utilities" className="underline">utility finder</Link>; if there is immediate danger call 911.</li>
+        </ol>
+        <p className="mt-4 text-sm leading-7">Example: two homes with the same mailing city may be in different local jurisdictions. Confirm the actual authority and keep its official non-emergency number, the property location details and the household’s alert plan available offline. Our local search below does not identify a responding agency, estimate response time, send requests to responders or transmit saved addresses.</p>
+      </section> : null}
+
       {savedAddresses.length > 0 ? <section className="grid gap-8 border-b border-border bg-surface py-10 lg:grid-cols-[15rem_1fr]" aria-labelledby="saved-relocation-addresses">
         <div>
           <p className="eyebrow text-primary">My Texas Move</p>
@@ -168,9 +187,9 @@ export function RelocationServiceFinder({ kind }: { kind: RelocationFinderKind }
       </section> : null}
 
       <section className="grid gap-8 border-b border-border py-10 lg:grid-cols-[15rem_1fr]">
-        <div><p className="eyebrow text-primary">Source of record</p><h2 className="mt-2 font-display text-3xl">Verify the exact address</h2></div>
+        <div><p className="eyebrow text-primary">Source of record</p><h2 className="mt-2 font-display text-3xl">{kind === 'emergency' ? 'Find non-emergency community services' : 'Verify the exact address'}</h2></div>
         <div>
-          <p className="max-w-3xl text-sm leading-7 text-muted-foreground">{kind === 'utilities' ? 'The utility lookup below is for water and sewer only. For electricity, use the separate sources above and confirm service with the relevant provider.' : 'Texas cities, counties, ZIP codes, school districts, appraisal districts and utility territories are different geographies. TexasDefined organizes the research; the responsible agency remains the source of record.'}</p>
+          <p className="max-w-3xl text-sm leading-7 text-muted-foreground">{kind === 'utilities' ? 'The utility lookup below is for water and sewer only. For electricity, use the separate sources above and confirm service with the relevant provider.' : kind === 'emergency' ? 'The 2-1-1 directory below is for non-emergency community services, not emergency dispatch. Use the 9-1-1 authority and local officials above for advance address and jurisdiction verification.' : 'Texas cities, counties, ZIP codes, school districts, appraisal districts and utility territories are different geographies. TexasDefined organizes the research; the responsible agency remains the source of record.'}</p>
           <a href={url} target="_blank" rel="noreferrer noopener" className="mt-5 inline-flex items-center border border-foreground px-4 py-2 text-sm font-semibold">{label} ↗</a>
         </div>
       </section>

@@ -10,6 +10,10 @@ on:
   pull_request:
     paths:
       - 'scripts/data/authority/review-resident-service-sources*.mjs'
+      - 'scripts/data/authority/review-emergency-reader-sources*.mjs'
+      - 'src/components/relocation/RelocationServiceFinder.tsx'
+      - 'src/routes/find-my-emergency-services.tsx'
+      - 'src/components/relocation/LazyRelocationServiceFinder.tsx'
       - 'scripts/data/authority/review-flyover-practical-sources*.mjs'
       - 'src/data/fixtures/concho-county-paint-rock-eden-pictographs-ranching-west-central-texas.ts'
       - 'src/data/fixtures/relocation-evergreen-depth-2.ts'
@@ -37,6 +41,20 @@ jobs:
         with:
           node-version: '22'
       - run: node --test scripts/data/authority/review-resident-service-sources.test.mjs scripts/data/authority/review-flyover-practical-sources.test.mjs
+      - run: node --test scripts/data/authority/review-emergency-reader-sources.test.mjs
+      - name: Observe exact emergency reader source evidence (Tuesday only)
+        if: github.event_name == 'schedule' && github.event.schedule == '37 13 * * 2'
+        id: emergency
+        continue-on-error: true
+        run: node scripts/data/authority/review-emergency-reader-sources.mjs
+      - name: Preserve bounded emergency reader evidence
+        if: github.event_name == 'schedule' && github.event.schedule == '37 13 * * 2' && always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: emergency-reader-source-review
+          path: .artifacts/emergency-reader-source-review.json
+          if-no-files-found: error
+          retention-days: 30
       - name: Check official source markers and monthly editorial review due date
         if: github.event_name != 'pull_request' && github.event.schedule != '37 13 1,2,3,4,6,8,9,10,11 1 *'
         id: sources
@@ -59,6 +77,16 @@ jobs:
           title='Texas resident service authority: official source review required'
           body="Review the scoped 10 resident-service routes and official source evidence. A missing phrase, transport error, or overdue review is not proof of changed rules; verify substantive requirements and forms before editing via a protected PR. Never auto-change public dates on successful HTTP responses. Run: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
           existing="$(gh issue list --state open --search "$title in:title" --json number --jq '.[0].number // empty')"
+          if [[ -z "$existing" ]]; then gh issue create --title "$title" --body "$body"; else gh issue comment "$existing" --body "$body"; fi
+      - name: Hand off exact emergency source correction for editorial review
+        if: steps.emergency.outcome == 'failure' && always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          title='Texas emergency reader: official source or monthly factual review required'
+          body="Review exact emergency reader sources in $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID. Correct confirmed changed facts through protected release. No automatic factual date advancement or emergency service routing claims."
+          existing="$(gh issue list --state open --search "$title in:title" --json number,title --jq '[.[] | select(.title == "Texas emergency reader: official source or monthly factual review required")][0].number // empty')"
           if [[ -z "$existing" ]]; then gh issue create --title "$title" --body "$body"; else gh issue comment "$existing" --body "$body"; fi
       - name: Retrieve last exact practical source artifact (no public fact changes)
         if: github.event_name != 'pull_request'
@@ -117,6 +145,9 @@ jobs:
           fi
       - name: Fail closed for unresolved practical source actions
         if: github.event_name != 'pull_request' && steps.practical.outcome == 'failure'
+        run: exit 1
+      - name: Flag unresolved emergency source review
+        if: steps.emergency.outcome == 'failure' && always()
         run: exit 1
       - name: Flag unresolved source or review issue
         if: github.event_name != 'pull_request' && steps.sources.outcome == 'failure'

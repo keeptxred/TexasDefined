@@ -1,4 +1,4 @@
 import { lazy, Suspense } from 'react';
 import type { RelocationFinderKind } from './RelocationServiceFinder';
 const Finder=lazy(async()=>{const m=await import('./RelocationServiceFinder');return{default:m.RelocationServiceFinder}});
-export function LazyRelocationServiceFinder({kind}:{kind:RelocationFinderKind}){return <Suspense fallback={<div className="mx-auto max-w-6xl px-4 py-16 text-sm text-muted-foreground">Loading Texas relocation finder…</div>}><Finder kind={kind}/></Suspense>}
+export function LazyRelocationServiceFinder({kind}:{kind:RelocationFinderKind}){return <Suspense fallback={<div className="mx-auto max-w-6xl px-4 py-16 text-sm text-muted-foreground">{kind === "emergency" ? <><p className="rounded-md border-2 border-foreground p-4 font-semibold">Immediate danger, fire or medical emergency? Call <a href="tel:911" className="underline">911</a> now. Do not wait for this tool.</p><p className="mt-4">Loading non-emergency preparation and referral guide…</p></> : "Loading Texas relocation finder…"}</div>}><Finder kind={kind}/></Suspense>}
