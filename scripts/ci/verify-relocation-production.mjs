@@ -45,6 +45,7 @@ const toolkitLinks = routes
     && !path.startsWith('/compare-texas-cities/')
     && !path.startsWith('/texas-vs/')
   );
+const EXACT_ORIGINAL_VALUE_HOLD = '/find-my-emergency-services';
 const RETRY_ATTEMPTS = 6;
 const RETRY_DELAY_MS = 5000;
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -70,7 +71,17 @@ function validatePage(path, needle, response, body) {
   if (response.status !== 200) return `expected HTTP 200, received ${response.status}`;
   if (!body.includes(needle)) return `expected substantive content not found: ${needle}`;
   if (!hasCanonical(body, path)) return `canonical does not resolve to ${origin}${path}`;
-  if (hasRobotsNoindex(body)) return 'robots meta unexpectedly contains noindex';
+  if (path === EXACT_ORIGINAL_VALUE_HOLD) {
+    const metas = body.match(/<meta\b[^>]*>/gi) ?? [];
+    const intended = ['robots', 'googlebot'];
+    for (const name of intended) {
+      const tags = metas.filter(tag => new RegExp('\\bname=["\\\']'+name+'["\\\']', 'i').test(tag));
+      const directives = tags.map(tag => tag.match(/\bcontent=["']([^"']*)["']/i)?.[1]?.toLowerCase().split(/\s*,\s*/) ?? []);
+      if (directives.length !== 1 || !directives[0].includes('noindex') || !directives[0].includes('follow') || directives[0].includes('index') || directives[0].includes('nofollow')) return `missing or contradictory ${name} noindex, follow`;
+    }
+    const xRobots = response.headers.get('x-robots-tag')?.toLowerCase() ?? '';
+    if (/(?:^|[,:\s])(?:index|nofollow|none)(?:$|[,\s])/.test(xRobots)) return 'contradictory X-Robots-Tag for the exact public hold';
+  } else if (hasRobotsNoindex(body)) return 'robots meta unexpectedly contains noindex';
   return null;
 }
 
@@ -191,7 +202,7 @@ for (const [path, needle] of routes) {
       return missing ? `Houston authority article is stale or incomplete: missing ${missing}` : null;
     },
   );
-  console.log(`PASS ${path}: ${response.status}, expected content, canonical, indexable meta`);
+  console.log(`PASS ${path}: ${response.status}, expected content, canonical, ${path === EXACT_ORIGINAL_VALUE_HOLD ? 'exact noindex/follow hold' : 'indexable meta'}`);
 }
 
 const relocationHubNeedles = [
@@ -275,9 +286,10 @@ for (const path of [...routes.map(([routePath]) => routePath), ...redirectRoutes
 
 const { body: sitemap } = await fetchLive('/sitemap.xml', 'sitemap.xml');
 for (const [path] of routes) {
-  if (!sitemap.includes(`<loc>${origin}${path}</loc>`)) {
-    throw new Error(`sitemap.xml missing ${origin}${path}`);
-  }
+  const listed = sitemap.includes(`<loc>${origin}${path}</loc>`);
+  if (path === EXACT_ORIGINAL_VALUE_HOLD) {
+    if (listed) throw new Error(`held original-value route remains in sitemap: ${origin}${path}`);
+  } else if (!listed) throw new Error(`sitemap.xml missing ${origin}${path}`);
 }
 for (const [fromPath] of redirectRoutes) {
   if (sitemap.includes(`<loc>${origin}${fromPath}</loc>`)) {
@@ -286,5 +298,5 @@ for (const [fromPath] of redirectRoutes) {
 }
 
 console.log(
-  `TexasDefined relocation production verification passed for ${routes.length} canonical, indexable relocation URLs and ${redirectRoutes.length} canonical redirects.`,
+  `TexasDefined relocation production verification passed for ${routes.length - 1} indexable relocation URLs, one exact public noindex/follow hold and ${redirectRoutes.length} canonical redirects.`,
 );

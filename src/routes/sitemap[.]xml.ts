@@ -73,6 +73,8 @@ function primarySitemapCacheRequest(request: Request): Request {
   // Both origins can retain independent old XML; every exact hold or restoration
   // must produce a fresh key without changing public lastmod dates or purging caches.
   cacheUrl.searchParams.set("article-original-value-holds", JSON.stringify([...ARTICLE_ORIGINAL_VALUE_HOLD_SLUGS].sort()));
+  // Scope cache invalidation to this explicit reader hold/restoration on each origin.
+  cacheUrl.searchParams.set("emergency-original-value-hold", isIndexablePublicPath("/find-my-emergency-services") ? "eligible" : "held");
   cacheUrl.hash = "";
   return new Request(cacheUrl.toString(), { method: "GET" });
 }

@@ -309,7 +309,6 @@ export const INDEXABLE_STATIC_PATHS = [
   "/texas-high-school-football-championship-history",
   "/moving-to-texas/tools",
   "/compare-texas-cities",
-  "/find-my-emergency-services",
   "/find-my-homestead-exemption",
   "/find-my-property-tax",
   "/find-my-utilities",
@@ -496,6 +495,7 @@ export const REDIRECT_ONLY_PATHS = [
 ] as const;
 
 export const NON_INDEXABLE_PUBLIC_PATHS = [
+  "/find-my-emergency-services", // temporary explicit original-reader-value hold; public, followable; independent rescan required
   "/what-does-chud-mean", // non-Texas internet slang; retained only as a factual archive
   "/business/dashboard",
   "/network/apply",
