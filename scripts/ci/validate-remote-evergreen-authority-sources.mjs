@@ -175,7 +175,18 @@ console.log("Exact static sitemap source-byte fixture passed: 17 canonical URLs 
 const primaryRoute = readFileSync(new URL("../../src/routes/sitemap[.]xml.ts", import.meta.url), "utf8");
 assert.ok(primaryRoute.includes('import { ARTICLE_ORIGINAL_VALUE_HOLD_SLUGS } from "@/data/fixtures/texas-gateway-index-readiness";'));
 const keySource = primaryRoute.slice(primaryRoute.indexOf("function primarySitemapCacheRequest("), primaryRoute.indexOf("const PRIORITY_SEO_LASTMOD"));
-const actualCacheKey = new Function("ARTICLE_ORIGINAL_VALUE_HOLD_SLUGS", "TEXAS_DEER_AUTHORITY_TOPIC", "FISHING_TECHNIQUES_DIRECTORY_EDITORIAL_UPDATED_AT", "FISHING_TECHNIQUE_RESEARCH_UPDATED_AT", "FISHING_TECHNIQUE_EDITORIAL_UPDATED_AT", "VAN_CITY_COUNTY_LASTMOD", "OUTDOOR_GUIDES_LASTMOD", "MTB_GUIDE_LASTMOD", "STARGAZING_GUIDE_LASTMOD", "outdoorAdmission", "FOOD_BRAND_LASTMOD", "BRAND_ORIGINS_LASTMOD", "MADE_IN_TEXAS_LASTMOD", "ACREAGE_EDITORIAL_REVISION", stripTypeScriptTypes(keySource) + "\nreturn primarySitemapCacheRequest;")(actualReadiness.ARTICLE_ORIGINAL_VALUE_HOLD_SLUGS, {reviewedOn:"fixture"}, "a","b","c","d","e","f","g",{huntsville:{adult:1},rayRoberts:{adult:2},caprock:{adult:3}},"h","i","j","k");
+// The primary key now also depends on the actual static public-route hold policy.
+// Import its exact source and genuine token predicate in isolated fixtures; never substitute an always-eligible result.
+const publicRoutesText=readFileSync(new URL("../../src/lib/public-routes.ts",import.meta.url),"utf8");
+const tokenSource=readFileSync(new URL("../../src/lib/public-route-tokens.ts",import.meta.url),"utf8");
+const actualRouteToken=new Function(stripTypeScriptTypes(tokenSource).replaceAll("export ","")+"\nreturn hasUnresolvedPublicRouteToken;")();
+const softballSource=JSON.parse(readFileSync(new URL("../../src/data/softball/published-team-index.json",import.meta.url),"utf8"));
+const publicPolicy=new Function("publishedSoftballIndex","hasUnresolvedPublicRouteToken",stripTypeScriptTypes(publicRoutesText.replace(/^import .*;\n/gm,"")).replaceAll("export ","")+"\nreturn {isIndexablePublicPath,INDEXABLE_STATIC_PATHS,NON_INDEXABLE_PUBLIC_PATHS};")(softballSource,actualRouteToken);
+const emergencyPath="/find-my-emergency-services";
+assert.equal(publicPolicy.isIndexablePublicPath(emergencyPath),false);
+assert.equal(publicPolicy.isIndexablePublicPath(emergencyPath+"/other"),true);
+assert.equal(publicPolicy.INDEXABLE_STATIC_PATHS.includes(emergencyPath),false);
+const actualCacheKey = new Function("isIndexablePublicPath", "ARTICLE_ORIGINAL_VALUE_HOLD_SLUGS", "TEXAS_DEER_AUTHORITY_TOPIC", "FISHING_TECHNIQUES_DIRECTORY_EDITORIAL_UPDATED_AT", "FISHING_TECHNIQUE_RESEARCH_UPDATED_AT", "FISHING_TECHNIQUE_EDITORIAL_UPDATED_AT", "VAN_CITY_COUNTY_LASTMOD", "OUTDOOR_GUIDES_LASTMOD", "MTB_GUIDE_LASTMOD", "STARGAZING_GUIDE_LASTMOD", "outdoorAdmission", "FOOD_BRAND_LASTMOD", "BRAND_ORIGINS_LASTMOD", "MADE_IN_TEXAS_LASTMOD", "ACREAGE_EDITORIAL_REVISION", stripTypeScriptTypes(keySource) + "\nreturn primarySitemapCacheRequest;")(publicPolicy.isIndexablePublicPath, actualReadiness.ARTICLE_ORIGINAL_VALUE_HOLD_SLUGS, {reviewedOn:"fixture"}, "a","b","c","d","e","f","g",{huntsville:{adult:1},rayRoberts:{adult:2},caprock:{adult:3}},"h","i","j","k");
 const holdKey = (origin) => new URL(actualCacheKey(new Request(origin+"/sitemap.xml?external=1")).url);
 const apexKey=holdKey("https://texasdefined.com"), directKey=holdKey("https://texasdefined-site.freddy-coppola.workers.dev");
 assert.equal(apexKey.search,directKey.search);
@@ -183,6 +194,27 @@ assert.notEqual(apexKey.origin,directKey.origin);
 assert.equal(apexKey.searchParams.has("external"),false);
 assert.deepEqual(JSON.parse(apexKey.searchParams.get("article-original-value-holds")),[...heldOriginalValueSlugs].sort());
 assert.equal(apexKey.searchParams.get("texas-acreage-editorial"),"k");
+assert.equal(apexKey.searchParams.get("emergency-original-value-hold"),"held");
+assert.equal(directKey.searchParams.get("emergency-original-value-hold"),"held");
+const emergencyHoldList=publicPolicy.NON_INDEXABLE_PUBLIC_PATHS;
+const emergencyIndex=emergencyHoldList.indexOf(emergencyPath);
+assert.ok(emergencyIndex>=0);
+try {
+  emergencyHoldList.splice(emergencyIndex,1);
+  assert.equal(publicPolicy.isIndexablePublicPath(emergencyPath),true);
+  for(const origin of [apexKey.origin,directKey.origin]){
+    const restoredKey=holdKey(origin);
+    assert.equal(restoredKey.searchParams.get("emergency-original-value-hold"),"eligible");
+    assert.notEqual(restoredKey.search,apexKey.search);
+    assert.equal(restoredKey.searchParams.get("article-original-value-holds"),apexKey.searchParams.get("article-original-value-holds"));
+  }
+  emergencyHoldList.push(emergencyPath+"/other");
+  assert.equal(publicPolicy.isIndexablePublicPath(emergencyPath+"/other"),false);
+  assert.equal(holdKey(apexKey.origin).searchParams.get("emergency-original-value-hold"),"eligible");
+  emergencyHoldList.pop();
+} finally { emergencyHoldList.splice(emergencyIndex,0,emergencyPath); }
+assert.equal(holdKey(apexKey.origin).href,apexKey.href);
+assert.equal(holdKey(directKey.origin).href,directKey.href);
 const policyHolds=actualReadiness.ARTICLE_ORIGINAL_VALUE_HOLD_SLUGS;
 const oldHolds=[...policyHolds];
 try {

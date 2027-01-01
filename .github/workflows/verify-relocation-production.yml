@@ -4,6 +4,8 @@ on:
   pull_request:
     paths:
       - 'scripts/ci/verify-relocation-production.mjs'
+      - 'scripts/ci/verify-emergency-original-value-hold.test.mjs'
+      - 'src/routes/sitemap[.]xml.ts'
       - '.github/workflows/verify-relocation-production.yml'
       - 'src/routes/find-my-*.tsx'
       - 'src/routes/moving-to-texas*.tsx'
@@ -41,6 +43,8 @@ jobs:
           node-version: 22
       - name: Validate relocation production smoke syntax
         run: node --check scripts/ci/verify-relocation-production.mjs
+      - name: Exercise exact emergency hold head, registry and production acceptance contracts
+        run: node --test scripts/ci/verify-emergency-original-value-hold.test.mjs
 
   verify:
     if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
