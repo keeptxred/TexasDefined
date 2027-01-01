@@ -2225,7 +2225,7 @@ jobs:
       deployments: read
       statuses: read
 
-  verify-city-a11y-postsign:
+  verify-city-accessibility-postsign:
     name: Verify changed city accessibility after signed production
     needs: deploy
     if: ${{ needs.deploy.result == 'success' && github.ref == 'refs/heads/main' && needs.deploy.outputs.city_a11y == 'true' }}

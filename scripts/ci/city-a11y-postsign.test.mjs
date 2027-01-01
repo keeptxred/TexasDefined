@@ -60,7 +60,7 @@ test('workflow trigger/caller contracts preserve read-only exact ordinary orderi
   assert.equal((ordinary.match(/uses: \.\/\.github\/workflows\/audit-city-authority-a11y-links\.yml/g)||[]).length,1);
   assert.ok(ordinary.includes('city_a11y: ${{ steps.city_a11y_postsign_scope.outputs.city_a11y }}'));
   assert.ok(ordinary.includes('id: city_a11y_postsign_scope\n        run: node '+scopePath));
-  const caller=ordinary.slice(ordinary.indexOf('  verify-city-a11y-postsign:'));
+  const caller=ordinary.slice(ordinary.indexOf('  verify-city-accessibility-postsign:'));
   for(const text of ['needs: deploy',"needs.deploy.result == 'success'","github.ref == 'refs/heads/main'","needs.deploy.outputs.city_a11y == 'true'","protected_source_sha: ${{ github.sha }}",'contents: read','actions: read','deployments: read','statuses: read'])assert.ok(caller.includes(text),text);
   assert.ok(!caller.includes('secrets:')&&!caller.includes(': write'));
   assert.ok(audit.includes('requireSignedCityDocument(signedReceipt,requestedUrl,response?.url(),response?await response.allHeaders():{})'));
