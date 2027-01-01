@@ -1179,7 +1179,7 @@
     "maxBodyBytes": 1600000,
     "perRunSourceCap": 25
   },
-  "nextSourceIndex": 50,
+  "nextSourceIndex": 75,
   "sources": [
     {
       "slug": "chilton",
@@ -1535,50 +1535,50 @@
       "slug": "conroe-grand-oaks",
       "url": "https://www.conroeisd.net/o/gohs/page/athletics",
       "reviewAfter": "2027-01-29",
-      "contentFingerprint": null,
-      "lastObservedAt": null
+      "contentFingerprint": "7a6d028c957273967b053e84dc508f2f3c1de209401dc7461ad8ba484bec949f",
+      "lastObservedAt": "2026-12-31"
     },
     {
       "slug": "conroe-oak-ridge",
       "url": "https://orhs.conroeisd.net/page/athletics/",
       "reviewAfter": "2027-01-29",
-      "contentFingerprint": null,
-      "lastObservedAt": null
+      "contentFingerprint": "ca04cb7f30037f52af8a8346cd5052c4d09ede76ef6b5e76061e0a483d116022",
+      "lastObservedAt": "2026-12-31"
     },
     {
       "slug": "conroe-the-woodlands",
       "url": "https://twhs.conroeisd.net/o/twhs/page/athletics",
       "reviewAfter": "2027-01-29",
-      "contentFingerprint": null,
-      "lastObservedAt": null
+      "contentFingerprint": "cf15de45a53aaff000633737c57c7dbf0a196d308b368a0758fd606d70271d36",
+      "lastObservedAt": "2026-12-31"
     },
     {
       "slug": "conroe-woodlands-college-park",
       "url": "https://anderson.conroeisd.net/o/twcphs/page/athletics",
       "reviewAfter": "2027-01-29",
-      "contentFingerprint": null,
-      "lastObservedAt": null
+      "contentFingerprint": "8df0a95e6235b80d4eaf016700bc4f0838536ca048db03e4abd28a2a511e6894",
+      "lastObservedAt": "2026-12-31"
     },
     {
       "slug": "converse-judson",
       "url": "https://judsonhs.judsonisd.org/o/judsonhs/live_feeds/11483412",
       "reviewAfter": "2027-01-29",
-      "contentFingerprint": null,
-      "lastObservedAt": null
+      "contentFingerprint": "b882738a1f4954abe3218e3410aa6e074eccfc0ca8188ed4073923a73218257f",
+      "lastObservedAt": "2026-12-31"
     },
     {
       "slug": "coolidge",
       "url": "https://www.coolidgeisd.org/quick_links/athletics",
       "reviewAfter": "2027-01-29",
-      "contentFingerprint": null,
-      "lastObservedAt": null
+      "contentFingerprint": "44db7e4a4ddf23357d94aef648f1caafa62b8aa0eb7e28f8ace42188aa2390ca",
+      "lastObservedAt": "2026-12-31"
     },
     {
       "slug": "cooper",
       "url": "https://www.cooperisd.net/athletics",
       "reviewAfter": "2027-01-29",
-      "contentFingerprint": null,
-      "lastObservedAt": null
+      "contentFingerprint": "9246834aa1c091d953471f092eb145b805f6fd46c7cb22eb4a6806956741d6f5",
+      "lastObservedAt": "2026-12-31"
     },
     {
       "slug": "coppell",
@@ -1591,15 +1591,15 @@
       "slug": "copperas-cove",
       "url": "https://coveathletics.ccisd.com/",
       "reviewAfter": "2027-01-29",
-      "contentFingerprint": null,
-      "lastObservedAt": null
+      "contentFingerprint": "f4e5b8aff7486e014ebf401e844c7e5fe227e907449e18a4498d1beb545ca5ce",
+      "lastObservedAt": "2026-12-31"
     },
     {
       "slug": "cornerstone-christian",
       "url": "https://www.sa-ccs.org/athletics/football",
       "reviewAfter": "2027-01-29",
-      "contentFingerprint": null,
-      "lastObservedAt": null
+      "contentFingerprint": "24007f059556c2df545e9a1f1576939174981c7920fd77e99da36060b135b234",
+      "lastObservedAt": "2026-12-31"
     },
     {
       "slug": "corpus-christi-calallen",
@@ -1612,8 +1612,8 @@
       "slug": "corpus-christi-carroll",
       "url": "https://carroll.ccisd.us/page/athletics/",
       "reviewAfter": "2027-01-29",
-      "contentFingerprint": null,
-      "lastObservedAt": null
+      "contentFingerprint": "7498ede64c190a70f002ef22b367c8802e6dd9510f86d96e9337aa0a277770a9",
+      "lastObservedAt": "2026-12-31"
     },
     {
       "slug": "fabens",
@@ -1647,15 +1647,15 @@
       "slug": "farmersville",
       "url": "https://highschool.farmersvilleisd.net/apps/pages/index.jsp?pREC_ID=1043869&type=d&uREC_ID=456318",
       "reviewAfter": "2027-01-29",
-      "contentFingerprint": null,
-      "lastObservedAt": null
+      "contentFingerprint": "af673b3de035daf016b76ff5f48e69b235ef0848c0fec9b23cfd3cbeaceb3cec",
+      "lastObservedAt": "2026-12-31"
     },
     {
       "slug": "farwell",
       "url": "https://www.farwellschools.org/",
       "reviewAfter": "2027-01-29",
-      "contentFingerprint": null,
-      "lastObservedAt": null
+      "contentFingerprint": "930fa90c0d6f8f50ad306b9177b960fb5fd3d0834296cb32ecb3006493418df9",
+      "lastObservedAt": "2026-12-31"
     },
     {
       "slug": "ferris",
@@ -1668,43 +1668,43 @@
       "slug": "first-baptist-dallas",
       "url": "https://fbacademy.com/athletics/athletics-info/",
       "reviewAfter": "2027-01-29",
-      "contentFingerprint": null,
-      "lastObservedAt": null
+      "contentFingerprint": "0129c3cdfa2a55e99465647e2e3f88182d657d793d06de8a7f8f2bd13c812be7",
+      "lastObservedAt": "2026-12-31"
     },
     {
       "slug": "flatonia",
       "url": "https://www.flatoniaisd.net/athletics",
       "reviewAfter": "2027-01-29",
-      "contentFingerprint": null,
-      "lastObservedAt": null
+      "contentFingerprint": "018aab9522b62946d51dc127a1fd77ce0f00aab2a760838ff5dd8c2f416c2f0d",
+      "lastObservedAt": "2026-12-31"
     },
     {
       "slug": "florence",
       "url": "https://www.florenceisd.net/o/fhs/",
       "reviewAfter": "2027-01-29",
-      "contentFingerprint": null,
-      "lastObservedAt": null
+      "contentFingerprint": "8297e05b8376f0265c34cdb6e92e2a35bae771fcb3568eb49688e3b7d4ba1909",
+      "lastObservedAt": "2026-12-31"
     },
     {
       "slug": "floresville",
       "url": "https://tigersjags.fisd.us/",
       "reviewAfter": "2027-01-29",
-      "contentFingerprint": null,
-      "lastObservedAt": null
+      "contentFingerprint": "19838bed33d6fd6d50b9a5135684b0109331daf0fa0656ecfaec55b497339939",
+      "lastObservedAt": "2026-12-31"
     },
     {
       "slug": "floydada",
       "url": "https://www.floydadaisd.esc17.net/athletics/",
       "reviewAfter": "2027-01-29",
-      "contentFingerprint": null,
-      "lastObservedAt": null
+      "contentFingerprint": "d25acb076c556fb6925e55fa8cb3a400f91d8b80da0166ae2b7421bd22111840",
+      "lastObservedAt": "2026-12-31"
     },
     {
       "slug": "follett",
       "url": "https://www.follettisd.net/page/athletics",
       "reviewAfter": "2027-01-29",
-      "contentFingerprint": null,
-      "lastObservedAt": null
+      "contentFingerprint": "d05728f0d19661ece1faaa5bd75d36c461ba67d5508ce7d81684f746450f537f",
+      "lastObservedAt": "2026-12-31"
     },
     {
       "slug": "forestburg",
