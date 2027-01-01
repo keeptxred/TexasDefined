@@ -91,8 +91,8 @@ const MAPPING = Object.freeze({
   ]
 });
 const ALL = Object.keys(READER_SEO_DESCRIPTIONS);
-export function readerSeoPaths(changedFiles) {
-  const practical=practicalReaderScope(changedFiles);
+export function readerSeoPaths(changedFiles, provenance=null) {
+  const practical=practicalReaderScope(changedFiles,provenance);
   if(practical.registration)return practical.paths; // exact isolated four-file enrollment
   const poinsett=poinsettReaderScope(changedFiles);
   if(poinsett.registration)return poinsett.paths; // exact four-file isolated enrollment

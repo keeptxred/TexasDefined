@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { readFileSync, mkdirSync, writeFileSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
 import { createRequire } from 'node:module';
 import { readerSeoPaths, readerSeoDescriptionValid, READER_SEO_LANDMARKS, readerSeoBrowserSpecs } from './reader-seo-release-scope.mjs';
 import { ARTICLE_SOURCE, ADSENSE_ARTICLE_PROOF, isArticleProof, validateArticleProof } from './reader-article-metadata-scope.mjs';
@@ -15,7 +16,8 @@ const plan=JSON.parse(readFileSync('.artifacts/production-change-plan.json','utf
 const sha=process.env.GITHUB_SHA, expectedWorker=process.env.EXPECTED_DEPLOYED_WORKER_VERSION;
 assert.match(sha||'',/^[a-f0-9]{40}$/i); assert.ok(expectedWorker);
 assert.equal(plan.head,sha);
-const paths=readerSeoPaths(plan.changedFiles);
+assert.equal(plan.parent,execFileSync('git',['rev-parse',sha+'^'],{encoding:'utf8'}).trim());
+const paths=readerSeoPaths(plan.changedFiles,plan);
 assert.deepEqual(plan.readerSeoPages,paths);
 assert.ok(paths.length>0&&paths.length<=15);
 const apex='https://texasdefined.com';

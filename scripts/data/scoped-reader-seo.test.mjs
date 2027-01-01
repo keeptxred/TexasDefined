@@ -351,3 +351,18 @@ test('only two optional county readers are bounded; mandatory main and exact eig
  assert.throws(()=>validatePracticalTrace({armed:true,samples:2,first:good,last:{...good,mainCount:0,hasMain:false},losses:[]}));
  assert.throws(()=>validatePracticalTrace({armed:true,samples:2,first:good,last:good,losses:[{reason:'root main removed'}]}));
 });
+
+test('Only the exact last-signed cumulative optional repair can reuse the eight original reader cases',async()=>{
+ const {PRACTICAL_CUMULATIVE_BASE,PRACTICAL_CUMULATIVE_PARENT,PRACTICAL_CUMULATIVE_RECOVERY,PRACTICAL_READER_REGISTRATION,PRACTICAL_READER_TRACE_REPAIR,PRACTICAL_READER_BOUNDARY_REPAIR}=await import('../ci/flyover-practical-reader-browser-proof.mjs');
+ const {readerSeoPaths,readerSeoBrowserSpecs}=await import('../ci/reader-seo-release-scope.mjs');
+ const context={baseline:PRACTICAL_CUMULATIVE_BASE,parent:PRACTICAL_CUMULATIVE_PARENT,head:'a'.repeat(40)};
+ const files=[...PRACTICAL_CUMULATIVE_RECOVERY];
+ assert.equal(files.length,8);assert.equal(new Set(files).size,8);
+ const expected=readerSeoPaths(PRACTICAL_READER_REGISTRATION);
+ assert.deepEqual(readerSeoPaths(files,context),expected);
+ assert.equal(readerSeoBrowserSpecs(readerSeoPaths(files,context)).length,8);
+ for(const isolated of [PRACTICAL_READER_REGISTRATION,PRACTICAL_READER_TRACE_REPAIR,PRACTICAL_READER_BOUNDARY_REPAIR])assert.deepEqual(readerSeoPaths(isolated),expected);
+ for(const invalid of [null,{}, {...context,baseline:null},{...context,baseline:'b'.repeat(40)},{...context,parent:null},{...context,parent:'c'.repeat(40)},{...context,head:null},{...context,head:'not-a-sha'},{...context,head:PRACTICAL_CUMULATIVE_BASE},{...context,head:PRACTICAL_CUMULATIVE_PARENT}])assert.throws(()=>readerSeoPaths(files,invalid));
+ for(const invalid of [[...files,'src/routes/__root.tsx'],[...files,files[0]],...files.map((_,i)=>files.filter((__,j)=>i!==j))]) assert.throws(()=>readerSeoPaths(invalid,context));
+ for(const exact of [PRACTICAL_READER_REGISTRATION,PRACTICAL_READER_TRACE_REPAIR,PRACTICAL_READER_BOUNDARY_REPAIR]) assert.throws(()=>readerSeoPaths([...exact,'src/routes/__root.tsx'],context));
+});

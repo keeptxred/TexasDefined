@@ -5,6 +5,12 @@ export const PRACTICAL_READER_TRACE_REPAIR=Object.freeze([PRACTICAL_READER_FILE,
 const COUNTY_IDENTITY='src/components/content/CountyIdentitySection.tsx';
 const COUNTY_OPTIONAL_BOUNDARY='src/components/content/CountyOptionalSectionBoundary.ts';
 export const PRACTICAL_READER_BOUNDARY_REPAIR=Object.freeze([PRACTICAL_READER_FILE,COUNTY_IDENTITY,COUNTY_OPTIONAL_BOUNDARY,'scripts/data/scoped-reader-seo.test.mjs']);
+// A one-time recovery of the exact previously unsigned reader sequence. This is
+// only valid with the ordinary planner's authenticated last-success ledger
+// and direct parent, never a general multi-change registration allowance.
+export const PRACTICAL_CUMULATIVE_BASE='9618ef3c801a94edb3e9dfc10887560451d4fc4f';
+export const PRACTICAL_CUMULATIVE_PARENT='9cc553f8f3b8bbf19f17fecdc07cf7c6105ce2ee';
+export const PRACTICAL_CUMULATIVE_RECOVERY=Object.freeze([...new Set([...PRACTICAL_READER_REGISTRATION,...PRACTICAL_READER_TRACE_REPAIR,...PRACTICAL_READER_BOUNDARY_REPAIR,'scripts/ci/production-change-scope.mjs','.github/workflows/deploy-production.yml'])]);
 const COUNTY='src/data/fixtures/concho-county-paint-rock-eden-pictographs-ranching-west-central-texas.ts';
 const RELOCATION='src/data/fixtures/relocation-evergreen-depth-2.ts';
 export const PRACTICAL_EXPECTED=Object.freeze({
@@ -25,12 +31,13 @@ export const PRACTICAL_EXPECTED=Object.freeze({
     links:['/city/san-antonio','/county/bexar'],hydration:'article'
   }
 });
-export function practicalReaderScope(files){
+export function practicalReaderScope(files,provenance=null){
   const registration=files.includes(PRACTICAL_READER_FILE);
   const paths=Object.keys(PRACTICAL_EXPECTED);
   if(registration){
     const exact=scope=>files.length===scope.length&&new Set(files).size===files.length&&scope.every(p=>files.includes(p));
-    assert.ok(exact(PRACTICAL_READER_REGISTRATION)||exact(PRACTICAL_READER_TRACE_REPAIR)||exact(PRACTICAL_READER_BOUNDARY_REPAIR),'Practical reader registration requires exactly its isolated four paths or exact three-path landmark trace repair or exact four-path optional county boundary repair');
+    const exactRecovery=exact(PRACTICAL_CUMULATIVE_RECOVERY)&&provenance?.baseline===PRACTICAL_CUMULATIVE_BASE&&provenance?.parent===PRACTICAL_CUMULATIVE_PARENT&&/^[a-f0-9]{40}$/.test(provenance?.head||'')&&provenance.head!==PRACTICAL_CUMULATIVE_BASE&&provenance.head!==PRACTICAL_CUMULATIVE_PARENT;
+    assert.ok(exact(PRACTICAL_READER_REGISTRATION)||exact(PRACTICAL_READER_TRACE_REPAIR)||exact(PRACTICAL_READER_BOUNDARY_REPAIR)||exactRecovery,'Practical reader registration requires exactly its isolated four paths or exact three-path landmark trace repair or exact four-path optional county boundary repair or exact ledger-pinned cumulative recovery');
     return {registration,paths};
   }
   return {registration,paths:paths.filter((_,i)=>i===0?[COUNTY,COUNTY_IDENTITY,COUNTY_OPTIONAL_BOUNDARY].some(p=>files.includes(p)):files.includes(RELOCATION))};

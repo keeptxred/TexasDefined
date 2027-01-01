@@ -123,7 +123,7 @@ function articleLinkRegistry(source) {
   return records;
 }
 
-export function buildChangePlan({ changedFiles, sources = {}, baseline = null, head = null, enforceCriticalCanaries = false }) {
+export function buildChangePlan({ changedFiles, sources = {}, baseline = null, head = null, parent = null, enforceCriticalCanaries = false }) {
   const shared = baseline === null || changedFiles.some(p => sharedPattern.test(p));
   const candidates = new Set(shared ? REPRESENTATIVE_PATHS : []);
   // Editorial directories and consolidated guide registries do not declare
@@ -769,8 +769,8 @@ export function buildChangePlan({ changedFiles, sources = {}, baseline = null, h
     throw new Error('Friday Night Lights required acceptance omitted by production page budget');
   const selectedExpectedHrefs = Object.fromEntries(selectedPaths.filter(p => expectedHrefsByPage[p]).map(p => [p, expectedHrefsByPage[p]]));
   const candidateCount = allPaths.length + redirectChecks.length;
-  return { baseline, head, changedFiles, shared, selectedPaths, expectedHrefsByPage: selectedExpectedHrefs,
-    readerSeoPages: readerSeoPaths(changedFiles),
+  return { baseline, head, parent, changedFiles, shared, selectedPaths, expectedHrefsByPage: selectedExpectedHrefs,
+    readerSeoPages: readerSeoPaths(changedFiles,{baseline,head,parent}),
     fridayNightLightsPages: selectedPaths.filter(p => fridayNightLightsPages.has(p)),
     alvinAuthorityPages: selectedPaths.filter(p => alvinAuthorityPages.has(p)),
     texasDataPages: selectedPaths.filter(p => texasDataPages.has(p)),
@@ -819,6 +819,8 @@ async function main() {
   const head = process.env.GITHUB_SHA || git(['rev-parse', 'HEAD']).trim();
   if (!/^[a-f0-9]{40}$/i.test(head)) throw new Error('Invalid target SHA');
   const baseline = await baselineFromLedger();
+  const parent = git(['rev-parse', `${head}^`]).trim();
+  if (!/^[a-f0-9]{40}$/i.test(parent)) throw new Error('Invalid target parent SHA');
   const changedFiles = (baseline ? git(['diff', '--name-only', baseline, head]) : git(['ls-files'])).trim().split('\n').filter(Boolean);
   const sources = {};
   for (const path of changedFiles.filter(p => p === FNL_REGISTRY || (/^src\//.test(p) && /\.[cm]?[jt]sx?$/.test(p)))) {
@@ -828,7 +830,7 @@ async function main() {
     if (baseline) { try { before = git(['show', `${baseline}:${path}`]); } catch {} }
     sources[path] = { before, after };
   }
-  const plan = buildChangePlan({ baseline, head, changedFiles, sources, enforceCriticalCanaries: true });
+  const plan = buildChangePlan({ baseline, head, parent, changedFiles, sources, enforceCriticalCanaries: true });
   mkdirSync('.artifacts', { recursive: true });
   writeFileSync('.artifacts/production-change-plan.json', JSON.stringify(plan, null, 2));
   if (process.env.GITHUB_OUTPUT) for (const [group, value] of Object.entries(plan.groups)) appendFileSync(process.env.GITHUB_OUTPUT, `${group}=${value}\n`);

@@ -1563,7 +1563,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          if node --input-type=module -e 'import fs from "node:fs"; import {readerSeoPaths} from "./scripts/ci/reader-seo-release-scope.mjs"; import assert from "node:assert/strict"; const p=JSON.parse(fs.readFileSync(".artifacts/production-change-plan.json","utf8")); assert.equal(p.head,process.env.GITHUB_SHA); assert.deepEqual(p.readerSeoPages,readerSeoPaths(p.changedFiles)); assert.ok(p.readerSeoPages.length<=15); process.exit(p.readerSeoPages.length?0:10)'; then
+          if node --input-type=module -e 'import fs from "node:fs"; import {execFileSync} from "node:child_process"; import {readerSeoPaths} from "./scripts/ci/reader-seo-release-scope.mjs"; import assert from "node:assert/strict"; const p=JSON.parse(fs.readFileSync(".artifacts/production-change-plan.json","utf8")); assert.equal(p.head,process.env.GITHUB_SHA); assert.equal(p.parent,execFileSync("git",["rev-parse",p.head+"^"],{encoding:"utf8"}).trim()); assert.deepEqual(p.readerSeoPages,readerSeoPaths(p.changedFiles,p)); assert.ok(p.readerSeoPages.length<=15); process.exit(p.readerSeoPages.length?0:10)'; then
             echo "required=true" >> "$GITHUB_OUTPUT"
           else
             code=$?
