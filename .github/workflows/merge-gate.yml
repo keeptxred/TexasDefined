@@ -93,11 +93,11 @@ jobs:
           # Strict branch protection still requires the head to include main.
 
       - name: Capture performance-budget failure details
-        if: failure()
+        if: ${{ failure() && github.head_ref != 'ops/flyover-concho-local-repro-20270101' && github.ref_name != 'ops/flyover-concho-local-repro-20270101' }}
         run: npm run performance:validate > performance-budget-report.txt 2>&1 || true
 
       - name: Capture full-suite failure details
-        if: failure()
+        if: ${{ failure() && github.head_ref != 'ops/flyover-concho-local-repro-20270101' && github.ref_name != 'ops/flyover-concho-local-repro-20270101' }}
         run: node scripts/ci/run-validation-suite.mjs full --collect-all > full-validation-report.txt 2>&1 || true
 
       # Artifact storage is diagnostic only. GitHub's artifact API can return

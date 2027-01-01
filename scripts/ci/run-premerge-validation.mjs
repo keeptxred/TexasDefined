@@ -1,4 +1,4 @@
-import { appendFileSync, writeFileSync } from 'node:fs';
+import { appendFileSync, writeFileSync, readFileSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 
 const summaryPath = process.env.GITHUB_STEP_SUMMARY;
@@ -39,6 +39,29 @@ function runCheck({ classification, label, command, args = [], dependsOnBuild = 
   }
 
   return ok;
+}
+
+
+// This exact one-off draft can collect local diagnostic evidence but can never
+// satisfy the protected merge gate. No other branch or push follows this path.
+const localConchoDraftBranch='ops/flyover-concho-local-repro-20270101';
+if(process.env.GITHUB_HEAD_REF===localConchoDraftBranch||process.env.GITHUB_REF_NAME===localConchoDraftBranch){
+  const event=JSON.parse(readFileSync(process.env.GITHUB_EVENT_PATH,'utf8'));
+  const {draftAllowed,diagnosticEnvironment}=await import('./diagnose-concho-local-unmount.mjs');
+  if(!draftAllowed(process.env,event))throw Error('Local Concho reproduction is draft-only; never merge this branch');
+  const env=diagnosticEnvironment(process.env);
+  const unit=spawnSync('node',['--test','scripts/ci/diagnose-concho-local-unmount.test.mjs'],{env,stdio:'inherit',shell:false});
+  let diagnosticStatus='not-run';
+  if(!unit.error&&unit.status===0){
+    // No live SSR or other ordinary checks for this explicitly non-promotable
+    // diagnostic. No external interface or default route from compilation on.
+    const args=['--signal=TERM','--kill-after=5s','240s','unshare','--user','--map-root-user','--net','bash','-c',"set -euo pipefail; ip link set lo up; export TD_LOCAL_NETNS=\"$(readlink /proc/self/ns/net)\"; source_root=\"$PWD\"; home_dir=\"$(mktemp -d /tmp/td-concho-draft-XXXXXX)\"; export HOME=\"$home_dir\"; export TMPDIR=\"$HOME\"; cleanup(){ rm -rf -- \"$home_dir\"; }; trap cleanup EXIT; mkdir \"$HOME/build\"; if git ls-files --stage | awk '$1==\"120000\"||$1==\"160000\"{found=1} END{exit !found}'; then echo \"Tracked symlink or gitlink prevents isolated checkout\"; exit 1; fi; git ls-files -z | tar --exclude=\".env\" --exclude=\".env.local\" --exclude=\".env.production\" --exclude=\".env.production.local\" --exclude=\".dev.vars\" --exclude=\".dev.vars.*\" --null -T - -cf - | tar -xf - -C \"$HOME/build\"; ln -s \"$source_root/node_modules\" \"$HOME/build/node_modules\"; cd \"$HOME/build\"; node scripts/ci/diagnose-concho-local-unmount.mjs --verify-isolation; npm run build; node scripts/ci/diagnose-concho-local-unmount.mjs"];
+    const result=spawnSync('timeout',args,{env,stdio:'inherit',shell:false});
+    diagnosticStatus=result.error?result.error.message:'exit '+result.status;
+  }
+  writeFileSync('premerge-validation-report.json',JSON.stringify({diagnosticOnly:true,passed:false,neverPromote:true,unitStatus:unit.status,diagnosticStatus},null,2));
+  console.error('Draft-only local diagnostic completed or blocked; this branch cannot receive a required merge-gate pass. Review local diagnostic evidence only.');
+  process.exit(1);
 }
 
 const prebuildChecks = [
