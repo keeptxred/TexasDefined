@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import vm from 'node:vm';
 
 const root = process.cwd();
 const read = (file) => fs.readFileSync(path.join(root, file), 'utf8');
@@ -108,10 +109,58 @@ for (const file of lazyRoutes) {
   }
 }
 
+
+// SSR and the first client render must be identical across time zones and
+// even when an otherwise valid cached document spans the Texas year rollover.
+const footerSource = read('src/components/layout/Footer.tsx');
+const requiredFooterTokens = [
+  'const [year, setYear] = useState<string | null>(null);',
+  'useEffect(() => { setYear(currentTexasCopyrightYear()); }, []);',
+  '<p>{copyrightNotice}</p>',
+];
+for (const token of requiredFooterTokens) {
+  if (!footerSource.includes(token)) failures.push(`Footer is missing deterministic hydration safeguard: ${token}`);
+}
+if (footerSource.includes('new Date().getFullYear()') || footerSource.includes('suppressHydrationWarning')) {
+  failures.push('Footer must not read a host-local year while rendering or suppress a hydration mismatch.');
+}
+const yearFunctionSource = footerSource.match(/^function currentTexasCopyrightYear\(now = new Date\(\)\) \{\n[\s\S]*?^\}/m)?.[0];
+const noticeExpression = footerSource.match(/^  const copyrightNotice = (.*);$/m)?.[1];
+try {
+  if (!yearFunctionSource || !noticeExpression) throw new Error('could not extract the actual Footer year/notice logic');
+  const yearAt = vm.runInNewContext(`(${yearFunctionSource})`);
+  const notice = vm.runInNewContext(`(year, brand) => (${noticeExpression})`);
+  const brand = { identity: { wordmark: 'Texas Defined' } };
+  const checks = [
+    ['2026-12-31T23:59:59Z', '2026'],
+    ['2027-01-01T00:00:00Z', '2026'],
+    ['2027-01-01T03:02:49Z', '2026'],
+    ['2027-01-01T05:59:59Z', '2026'],
+    ['2027-01-01T06:00:00Z', '2027'],
+    ['2027-07-01T12:00:00Z', '2027'],
+    ['2028-01-01T05:59:59Z', '2027'],
+    ['2028-01-01T06:00:00Z', '2028'],
+  ];
+  const firstRender = notice(null, brand);
+  if (firstRender !== '© Texas Defined') throw new Error('yearless server/first-client-render notice was not stable');
+  for (const [iso, expectedYear] of checks) {
+    const actualYear = yearAt(new Date(iso));
+    if (actualYear !== expectedYear || notice(actualYear, brand) !== `© ${expectedYear} Texas Defined`) {
+      throw new Error(`Texas-local year or hydrated notice differs at ${iso}`);
+    }
+    if (notice(null, brand) !== firstRender) throw new Error(`initial notice changed at ${iso}`);
+  }
+  if (notice(null, { identity: { wordmark: 'Other Brand' } }) !== '© Other Brand') {
+    throw new Error('footer brand binding changed');
+  }
+} catch (error) {
+  failures.push(`Footer year-boundary hydration regression: ${error.message}`);
+}
+
 if (failures.length) {
   console.error('Sitewide dead-space validation failed:');
   for (const failure of failures) console.error(`- ${failure}`);
   process.exit(1);
 }
 
-console.log('Sitewide dead-space safeguards passed: bounded editorial heroes, zero-margin empty stay slots and compact visible lazy-route fallbacks are intact.');
+console.log('Sitewide dead-space safeguards passed: bounded editorial heroes, zero-margin empty stay slots and compact visible lazy-route fallbacks and year-boundary Footer hydration text are intact.');
