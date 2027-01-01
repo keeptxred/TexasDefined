@@ -6,6 +6,7 @@ import {
   PINNED_FISHING_OPERATOR_SOURCE_SLUGS,
   isSameOperatorOrigin,
   officialFishingGuideSingleRowMatches,
+  isExactSamRayburn2026Archive,
 } from "./fishing-operator-source-witnesses.mjs";
 
 const guides = JSON.parse(fs.readFileSync("src/data/fishing/curated-fishing-guide-businesses.json", "utf8"));
@@ -24,6 +25,8 @@ test("individually researched fishing sources retain strict operator or governme
     } else if (slug === "reel-um-n-sam-rayburn-guide") {
       assert.equal(new URL(result.url).origin, "https://tpwd.texas.gov");
       assert.equal(result.sourceKind, "government-report-identity-only");
+      assert.equal(result.url, "https://tpwd.texas.gov/fishboat/fish/action/reptform2.php?Submit=Go&archive=wholeyear&lake=SAM+RAYBURN&yearcat=2026");
+      assert.ok(result.identity.includes("Feb 25, 2026"));
       assert.ok(result.identity.includes("Report by Captain Lynn Atkinson, Reel Um N Guide Service"));
       assert.ok(result.identity.includes("Sam Rayburn Fishing Report"));
     } else {
@@ -39,6 +42,12 @@ test("individually researched fishing sources retain strict operator or governme
       assert.ok(!result.identity.some(value => digits(value).includes(digits(guide.phone))), "historical government attribution is not a phone verification");
     }
   }
+});
+
+test("Sam Rayburn 2026 historical report is pinned against year rollover and wrong report choices", () => {
+  const pinned = sourceForFishingGuideReview(guides.find(g => g.slug === "reel-um-n-sam-rayburn-guide")).url;
+  assert.equal(isExactSamRayburn2026Archive(pinned), true);
+  for (const wrong of [pinned.replace("yearcat=2026", "yearcat=current"), pinned.replace("yearcat=2026", "yearcat=2027"), pinned.replace("yearcat=2026", "yearcat=2025"), pinned.replace("SAM+RAYBURN", "LAKE+FORK"), pinned.replace("archive=wholeyear", "archive=latest"), pinned.replace("https://tpwd.texas.gov", "https://example.com"), pinned + "&extra=1"]) assert.equal(isExactSamRayburn2026Archive(wrong), false, wrong);
 });
 
 test("changed homepage or untrusted operator identity fails closed", () => {

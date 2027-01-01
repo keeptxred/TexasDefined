@@ -156,7 +156,8 @@ for (const guide of guides) {
   // the agency license roster or attributed historical agency report verifies identity only,
   // NOT current phone, operator site availability, license status from the report, or trip prices.
   sourceTasks.push(() => check(witness.url, [], ["fishing", "guide", "charter", "striper", "crappie", "bass"],
-    witness.identity, witness.identity.length > 0, witness.sourceKind === "government-license", witness.sourceKind ?? "operator-homepage"));
+    witness.identity, witness.identity.length > 0, witness.sourceKind === "government-license", witness.sourceKind ?? "operator-homepage",
+    witness.sourceKind === "government-report-identity-only" ? witness.url : null));
 }
 sourceTasks.push(() => check("https://tpwd.texas.gov/fishboat/fish/recreational/fishreport.phtml", [], ["Weekly Fishing Reports"]));
 
