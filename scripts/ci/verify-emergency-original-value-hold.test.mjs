@@ -37,10 +37,12 @@ test('actual registry and sitemap final policy excludes one exact route, preserv
  assert.equal(registry.isIndexablePublicPath(route+'/'),false);assert.equal(registry.isIndexablePublicPath('/admin'),false);
  assert.ok(sitemap.includes('isIndexablePublicPath(entry.path) && isTexasDefinedOwnedStaticPath(entry.path)'));
  const key=sitemap.split('\n').find(x=>x.includes('cacheUrl.searchParams.set("emergency-original-value-hold"'));
- const entries=[];new Function('cacheUrl','isIndexablePublicPath',key)({searchParams:{set:(k,v)=>entries.push([k,v])}},registry.isIndexablePublicPath);
+ const entries=[];new Function('cacheUrl','canIndexEmergency',key)({searchParams:{set:(k,v)=>entries.push([k,v])}},registry.isIndexablePublicPath(route));
  assert.deepEqual(entries,[['emergency-original-value-hold','held']]);
- const restored=[];new Function('cacheUrl','isIndexablePublicPath',key)({searchParams:{set:(k,v)=>restored.push([k,v])}},()=>true);
+ const restored=[];new Function('cacheUrl','canIndexEmergency',key)({searchParams:{set:(k,v)=>restored.push([k,v])}},true);
  assert.deepEqual(restored,[['emergency-original-value-hold','eligible']]);
+ assert.ok(sitemap.indexOf('const { isIndexablePublicPath } = await import("@/lib/public-routes");') < sitemap.indexOf('primarySitemapCacheRequest(request, isIndexablePublicPath("/find-my-emergency-services"))'));
+ assert.equal((sitemap.match(/const \{ isIndexablePublicPath \} = await import\("@\/lib\/public-routes"\);/g)??[]).length,1);
 });
 test('actual signed smoke validator rejects contradictory or missing robots, preserves other routes',()=>{
  assert.equal(validatePage(route,'content',response(),html(route,exact)),null);
