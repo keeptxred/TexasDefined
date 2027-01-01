@@ -1,4 +1,4 @@
-import { lazy, Suspense } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
 
 import { useBrand } from "@/brand/context";
@@ -9,9 +9,19 @@ const ContextualOfficialSources = lazy(() => import("@/components/authority/Cont
 const NewsletterSignup = lazy(() => import("@/components/editorial/NewsletterSignup").then((module) => ({ default: module.NewsletterSignup })));
 const newsletterSignupEnabled = Boolean(String(import.meta.env.VITE_TEXASDEFINED_NEWSLETTER_SIGNUP_URL || "").trim());
 
+// Texas-local publication year. Read the clock only after hydration because
+// a cached/server-rendered document and its visitor may straddle New Year's.
+function currentTexasCopyrightYear(now = new Date()) {
+  return new Intl.DateTimeFormat("en-US", { timeZone: "America/Chicago", year: "numeric" }).format(now);
+}
+
 export function Footer() {
   const brand = useBrand();
-  const year = new Date().getFullYear();
+  // The server and the client's first render must use identical text, even
+  // when their clocks or cached document dates differ.
+  const [year, setYear] = useState<string | null>(null);
+  useEffect(() => { setYear(currentTexasCopyrightYear()); }, []);
+  const copyrightNotice = `© ${year === null ? "" : `${year} `}${brand.identity.wordmark}`;
   const nonPrivacyLegalItems = brand.legal.filter((item) => item.label !== "Privacy & Site Terms");
 
   return (
@@ -49,7 +59,7 @@ export function Footer() {
         <div className="border-t border-border/70">
           <Container className="flex flex-col gap-4 py-6 text-xs tracking-wide text-muted-foreground sm:flex-row sm:items-start sm:justify-between">
             <div>
-              <p>© {year} {brand.identity.wordmark}</p>
+              <p>{copyrightNotice}</p>
               <p className="mt-2 max-w-xl normal-case leading-5 tracking-normal">
                 AI imagery may be generated or enhanced. <a href="/editorial-policy" className="underline underline-offset-2 transition-colors hover:text-primary">Editorial Policy</a>.
               </p>
