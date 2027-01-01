@@ -8,6 +8,8 @@ import { installBattleshipHydrationTrace } from './battleship-hydration-diagnost
 import { HELD_READER_EXPECTED, isHeldReaderProof, validateHeldReaderEvidence } from './held-history-reader-browser-proof.mjs';
 import { isPoinsettReaderProof, POINSETT_SOURCE_URLS, POINSETT_TIMELINE, isPoinsettHydrationConsole, neutralFooterSSRCount, validatePoinsettReaderEvidence } from './poinsett-reader-browser-proof.mjs';
 
+import { PRACTICAL_EXPECTED, isPracticalReaderProof, validatePracticalEvidence } from './flyover-practical-reader-browser-proof.mjs';
+
 const require=createRequire(import.meta.url);
 const plan=JSON.parse(readFileSync('.artifacts/production-change-plan.json','utf8'));
 const sha=process.env.GITHUB_SHA, expectedWorker=process.env.EXPECTED_DEPLOYED_WORKER_VERSION;
@@ -25,15 +27,15 @@ const report={sha,expectedWorker,planPaths:paths,cases:[],failures:[],note:'Dall
 const browser=await chromium.launch({executablePath:process.env.CHROME_BIN,headless:true,args:['--no-sandbox','--disable-dev-shm-usage']});
 try {
   for(const spec of specs){
-    const held=isHeldReaderProof(spec.path), poinsett=isPoinsettReaderProof(spec.path);
-    const article=isArticleProof(spec.path), driver=spec.path===DRIVER_READER_PATH, safeRead=article||driver||held||poinsett;
+    const held=isHeldReaderProof(spec.path), poinsett=isPoinsettReaderProof(spec.path), practical=isPracticalReaderProof(spec.path);
+    const article=isArticleProof(spec.path), driver=spec.path===DRIVER_READER_PATH, safeRead=article||driver||held||poinsett||practical;
     const context=await browser.newContext({viewport:{width:spec.width,height:900},serviceWorkers:'block',...(poinsett?{timezoneId:'America/Chicago'}:{}),...(safeRead?{extraHTTPHeaders:{'Cache-Control':'no-cache'}}:{})});
-    const rec={...spec,checks:[],...(safeRead?{documentAttempts:0,documents:[],pageErrors:[]}: {}),...(driver?{delayedModuleAssets:0}: {}),...(poinsett?{consoleHydrationMessages:[]}: {})};
+    const rec={...spec,checks:[],...(safeRead?{documentAttempts:0,documents:[],pageErrors:[]}: {}),...(driver?{delayedModuleAssets:0}: {}),...((poinsett||practical)?{consoleHydrationMessages:[]}: {})};
     await context.route('**/*',async route=>{const req=route.request(),u=new URL(req.url());if(safeRead){const kind=req.resourceType();if(kind==='document')rec.documentAttempts++;const allowed=['GET','HEAD'].includes(req.method())&&u.origin===spec.origin&&(kind==='document'?rec.documentAttempts===1&&u.pathname===spec.path:['script','stylesheet','image','font','media','manifest'].includes(kind));if(allowed&&driver&&spec.width===390&&kind==='script'&&/(TrackTexasDriverLicensePage|PrioritySearchPage|driver-license-reader-route-module)/i.test(u.pathname)){rec.delayedModuleAssets++;await new Promise(resolve=>setTimeout(resolve,600));}return allowed?route.continue():route.abort();}return (u.origin===spec.origin||u.origin===apex)?route.continue():route.abort();});
     let page;
     try {
       page=await context.newPage();
-      if(poinsett)page.on('console',message=>{if(isPoinsettHydrationConsole(message.type(),message.text()))rec.consoleHydrationMessages.push(message.text().slice(0,500));});
+      if(poinsett||practical)page.on('console',message=>{if(isPoinsettHydrationConsole(message.type(),message.text()))rec.consoleHydrationMessages.push(message.text().slice(0,500));});
       if(spec.path==='/article/battleship-texas-bb-35-history-restoration')await page.addInitScript(installBattleshipHydrationTrace);
       if(safeRead){page.on('pageerror',e=>{rec.pageErrors.push(String(e).slice(0,250));if(spec.path==='/article/battleship-texas-bb-35-history-restoration'){(rec.pageErrorStacks??=[]).push(String(e.stack||'').slice(0,1800));}});page.on('response',response=>{const req=response.request();if(req.resourceType()==='document'&&req.frame()===page.mainFrame())rec.documents.push({url:response.url(),status:response.status(),worker:response.headers()['x-texasdefined-worker-version']??null});});}
       const res=await page.goto(spec.origin+spec.path+'?__td_reader_seo='+sha,{waitUntil:'domcontentloaded',timeout:30000});
@@ -86,6 +88,25 @@ try {
         rec.poinsett={...evidence,ssrNeutralCopyrightCount,pageErrors:rec.pageErrors,consoleHydrationMessages:rec.consoleHydrationMessages};
         validatePoinsettReaderEvidence(rec.poinsett,spec);
       }
+      if(practical){
+        assert.equal(res.request().redirectedFrom(),null);
+        // Preserve the exact existing policy; these two established routes are indexable.
+        const robotTokens=rec.robots.toLowerCase().split(',').map(x=>x.trim());assert.ok(robotTokens.includes('index')&&robotTokens.includes('follow'));
+        assert.ok(!/noindex|nofollow/i.test(res.headers()['x-robots-tag']||''));
+        const expected=PRACTICAL_EXPECTED[spec.path];
+        await page.waitForFunction(({path,kind})=>document.documentElement.dataset.tdRootHydrated==='1'&&(kind==='county'?document.documentElement.dataset.tdFootballCountyHydrated==='1':document.documentElement.dataset.tdArticleHydratedPath===path),{path:spec.path,kind:expected.hydration},{timeout:15000});
+        await page.getByRole('heading',{name:expected.heading,exact:true}).waitFor({state:'visible',timeout:10000});
+        for(const href of [...expected.sources,...expected.links])await page.locator('main a[href='+JSON.stringify(href)+']').first().waitFor({state:'visible',timeout:10000});
+        const evidence=await page.evaluate(({heading,starts,sources,links})=>{
+          const visible=e=>Boolean(e&&e.getClientRects().length&&getComputedStyle(e).visibility!=='hidden');
+          const root=document.querySelector('main#main'),text=e=>e.innerText.trim().replace(/\s+/g,' ');
+          const paragraphs=starts.flatMap(start=>[...(root?.querySelectorAll('p')||[])].filter(e=>visible(e)&&text(e).startsWith(start)).map(text));
+          const hrefs=[...(root?.querySelectorAll('a[href]')||[])].filter(visible).map(a=>a.getAttribute('href'));
+          return {viewport:innerWidth,title:document.title,mainCount:document.querySelectorAll('main').length,skipTargetCount:document.querySelectorAll('[id="main"]').length,h1Count:root?.querySelectorAll('h1').length??0,h1Text:[...(root?.querySelectorAll('h1')||[])].filter(visible).map(text),rootHydrated:document.documentElement.dataset.tdRootHydrated==='1',countyHydrated:document.documentElement.dataset.tdFootballCountyHydrated==='1',articleHydratedPath:document.documentElement.dataset.tdArticleHydratedPath??null,overflow:document.documentElement.scrollWidth>innerWidth+1,loading:[...(root?.querySelectorAll('[role="status"]')||[])].some(e=>visible(e)&&/loading.*(?:article|county|guide)/i.test(text(e))),headingCount:[...(root?.querySelectorAll('h2,h3,h4')||[])].filter(e=>visible(e)&&text(e)===heading).length,paragraphs,sourceHrefs:hrefs.filter(x=>sources.includes(x)),internalHrefs:hrefs.filter(x=>links.includes(x))};
+        },expected);
+        rec.practical={...evidence,pageErrors:rec.pageErrors,consoleHydrationMessages:rec.consoleHydrationMessages};
+        validatePracticalEvidence(rec.practical,spec);
+      }
       if(held){
         assert.equal(res.request().redirectedFrom(),null);
         const expected=HELD_READER_EXPECTED[spec.path];
@@ -133,6 +154,7 @@ try {
       if(driver){assert.equal(rec.documentAttempts,1);assert.deepEqual(rec.documents,[{url:res.url(),status:200,worker:expectedWorker}]);assert.equal(rec.pageErrors.length,0);rec.checks.push('visible hydrated guide, official CTA and privacy guard, one main/no overflow, delayed actual mobile module, single GET-only document');}
       if(held){assert.equal(rec.documentAttempts,1);assert.deepEqual(rec.documents,[{url:res.url(),status:200,worker:expectedWorker}]);assert.equal(rec.pageErrors.length,0);rec.checks.push('held noindex/follow, keyboard skip focus/activation, exact visible sources and rights, image/schema dimensions, metadata, one main/no overflow, single GET-only document');}
       if(poinsett){assert.equal(rec.documentAttempts,1);assert.deepEqual(rec.documents,[{url:res.url(),status:200,worker:expectedWorker}]);validatePoinsettReaderEvidence(rec.poinsett,spec);rec.checks.push('same signed document SSR neutral footer and actual Texas-local hydrated year','seven visible Poinsett claim markers and three exact citations','actual root and article hydration, one main/no overflow, no page/console hydration errors','single GET-only document on both origins at 1366 and 390');}
+      if(practical){assert.equal(rec.documentAttempts,1);assert.deepEqual(rec.documents,[{url:res.url(),status:200,worker:expectedWorker}]);validatePracticalEvidence(rec.practical,spec);rec.checks.push('exact rendered eligibility and pending dates, official and internal source links, hydrated reader, single GET-only document');}
       if(article){assert.equal(rec.documentAttempts,1);assert.deepEqual(rec.documents,[{url:res.url(),status:200,worker:expectedWorker}]);assert.equal(rec.pageErrors.length,0);rec.checks.push('single exact Worker document','exact title/social metadata and original source dates/links where pinned','one main/no overflow');}
       rec.pass=true;
     }catch(e){rec.pass=false;report.failures.push({...spec,error:String(e).slice(0,400)});

@@ -225,3 +225,30 @@ test('Poinsett native reader rejects missing facts, hydration, footer SSR, citat
   const browser=read('scripts/ci/verify-reader-seo-production.mjs');
   assert.ok(browser.includes('safeRead=article||driver||held||poinsett')&&browser.includes("timezoneId:'America/Chicago'")&&browser.includes('neutralFooterSSRCount(await res.text())')&&browser.includes("page.on('console'")&&browser.includes('validatePoinsettReaderEvidence(rec.poinsett,spec)')&&browser.includes('assert.equal(rec.documentAttempts,1)'));
 });
+
+test('Practical reader exact isolated eight browser cases preserve prior caps and owner scopes',async()=>{
+ const {PRACTICAL_EXPECTED,PRACTICAL_READER_REGISTRATION,practicalReaderSpecs,practicalReaderScope}=await import('../ci/flyover-practical-reader-browser-proof.mjs');
+ const {readerSeoPaths,readerSeoBrowserSpecs,readerSeoDescriptionValid}=await import('../ci/reader-seo-release-scope.mjs');
+ const paths=Object.keys(PRACTICAL_EXPECTED),specs=readerSeoBrowserSpecs(paths);
+ assert.deepEqual(readerSeoPaths(PRACTICAL_READER_REGISTRATION),paths);assert.equal(specs.length,8);
+ assert.deepEqual(specs,paths.flatMap(practicalReaderSpecs));assert.equal(new Set(specs.map(x=>x.path+'|'+x.origin+'|'+x.width)).size,8);
+ assert.deepEqual(readerSeoPaths(['src/data/fixtures/concho-county-paint-rock-eden-pictographs-ranching-west-central-texas.ts']),[paths[0]]);
+ assert.deepEqual(readerSeoPaths(['src/data/fixtures/relocation-evergreen-depth-2.ts']),[paths[1]]);
+ assert.deepEqual(practicalReaderScope(['src/data/fixtures/lazy-migrated-editorial.ts']),{registration:false,paths:[]});
+ assert.throws(()=>readerSeoPaths([...PRACTICAL_READER_REGISTRATION,'src/routes/corporate-events.lazy.tsx']));assert.throws(()=>readerSeoPaths([...PRACTICAL_READER_REGISTRATION,PRACTICAL_READER_REGISTRATION[0]]));assert.throws(()=>readerSeoPaths(PRACTICAL_READER_REGISTRATION.slice(0,3)));
+ assert.equal(readerSeoPaths(['scripts/ci/verify-reader-seo-production.mjs']).length,15);assert.throws(()=>readerSeoPaths(['scripts/ci/verify-reader-seo-production.mjs','src/data/fixtures/relocation-evergreen-depth-2.ts']));
+ assert.throws(()=>readerSeoBrowserSpecs([paths[0],paths[0]]));assert.ok(readerSeoDescriptionValid(paths[0],'Verified county description.'));assert.equal(readerSeoDescriptionValid(paths[0],''),false);
+});
+test('Practical reader actual evidence rejects missing eligibility, source, link, hydration, and layout',async()=>{
+ const {PRACTICAL_EXPECTED,practicalReaderSpecs,validatePracticalEvidence}=await import('../ci/flyover-practical-reader-browser-proof.mjs');
+ for(const [path,x] of Object.entries(PRACTICAL_EXPECTED)){
+  const specs=practicalReaderSpecs(path),e={viewport:390,title:x.title+' | Texas Defined',mainCount:1,skipTargetCount:1,h1Count:1,h1Text:[x.title],rootHydrated:true,countyHydrated:x.hydration==='county',articleHydratedPath:x.hydration==='article'?path:null,overflow:false,loading:false,headingCount:1,paragraphs:x.starts.map((start,i)=>start+' '+x.claims[i].join(' — ')),sourceHrefs:[...x.sources],internalHrefs:[...x.links],pageErrors:[],consoleHydrationMessages:[]};
+  for(const spec of specs)validatePracticalEvidence({...e,viewport:spec.width},spec);
+  const spec=specs[1];
+  for(const [key,value] of Object.entries({viewport:1366,title:'Wrong',mainCount:2,skipTargetCount:0,h1Count:2,h1Text:[],rootHydrated:false,overflow:true,loading:true,headingCount:0,paragraphs:[],sourceHrefs:x.sources.slice(1),pageErrors:['error'],consoleHydrationMessages:['React hydration mismatch']}))assert.throws(()=>validatePracticalEvidence({...e,[key]:value},spec),key);
+  assert.throws(()=>validatePracticalEvidence({...e,...(x.hydration==='county'?{countyHydrated:false}:{articleHydratedPath:'/article/other'})},spec));
+  for(let i=0;i<x.starts.length;i++)for(const marker of x.claims[i])assert.throws(()=>validatePracticalEvidence({...e,paragraphs:e.paragraphs.map((p,j)=>i===j?p.replace(marker,''):p)},spec),marker);
+  for(const url of x.sources)assert.throws(()=>validatePracticalEvidence({...e,sourceHrefs:[...e.sourceHrefs,url]},spec));
+  for(const url of x.links)assert.throws(()=>validatePracticalEvidence({...e,internalHrefs:e.internalHrefs.filter(y=>y!==url)},spec));
+ }
+});
