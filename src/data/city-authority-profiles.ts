@@ -176,7 +176,7 @@ const profiles: Record<string, CityAuthorityProfile> = {
       primaryCounty: 'Harris County',
       counties: ['Harris County', 'Fort Bend County', 'Montgomery County'],
       note: 'Most full-purpose incorporated Houston addresses are in Harris County; full-purpose city limits also extend into Fort Bend and Montgomery counties. The city maps limited-purpose annexation territory separately from full-purpose city limits and from its extraterritorial jurisdiction (ETJ). An October 2026 comparison of city GIS and Census county polygons found a small Waller County overlap in the limited-purpose layer that still needs legal-boundary review; the ETJ also extends into Waller. Neither an ETJ label nor a limited-purpose GIS overlap alone proves full city services, voting status, tax jurisdiction or residency for a particular address. Verify the exact parcel and annexation record before relying on appraisal, school, election, court or utility boundaries.',
-      sourceUrl: 'https://mycity2.houstontx.gov/gisweb01/rest/services/HoustonMap/Administrative_Boundary/MapServer',
+      sourceUrl: 'https://mycity2.houstontx.gov/gisweb02/rest/services/HoustonMap/Administrative_Boundary/MapServer',
     },
     hero: {
       src: 'https://commons.wikimedia.org/wiki/Special:Redirect/file/Houston_texas_usa_skyline.jpg?width=1600',
@@ -903,7 +903,7 @@ const profiles: Record<string, CityAuthorityProfile> = {
       { eyebrow: 'Reservoir & archaeology', title: 'Amistad National Recreation Area', summary: 'Plan from the National Park Service visitor center and check current lake levels, access-point closures, boating permits and separate camping requirements before choosing a shore or ramp.', href: '/destination/amistad-national-recreation-area' },
       { eyebrow: 'Borderlands history', title: 'Whitehead Memorial Museum', summary: 'Visit the outdoor museum campus at 1308 South Main for Del Rio and Val Verde history; check admission, weather closures and the museum’s one-way approach to South Main.', href: '/destination/whitehead-memorial-museum-del-rio' },
       { eyebrow: 'River communities', title: 'Val Verde County', summary: 'Put Del Rio in the larger county context, including Amistad, the Devils River watershed and borderland roads; the city and county are not interchangeable jurisdictions.', href: '/county/val-verde' },
-      { eyebrow: 'Historic region', title: 'Lower Pecos and San Felipe settlements', summary: 'Pair local museum history with the National Park Service’s Lower Pecos cultural interpretation; early river and spring settlement predates the modern border city.', href: '/article/val-verde-county-del-rio-amistad-devils-river-lower-pecos' },
+      { eyebrow: 'Historic region', title: 'Lower Pecos and San Felipe settlements', summary: 'Pair local museum history with the National Park Service’s Lower Pecos cultural interpretation; early river and spring settlement predates the modern border city.', href: '/county/val-verde#the-lower-pecos-holds-one-of-texas-s-deepest-human-records' },
     ],
     tripPlanning: {
       firstTime: [
