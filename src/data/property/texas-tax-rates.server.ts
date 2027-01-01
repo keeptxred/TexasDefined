@@ -1,10 +1,11 @@
 import { supabase } from '@/integrations/supabase/client';
+import { MAX_REVIEWED_PUBLICATION_TAX_YEAR } from './texas-tax-rates.generated';
 import type { TexasTaxRateRecord, TexasTaxRateSourceStatus, TexasTaxingUnitType } from './texas-tax-rates.generated';
 import { cachedPublishedTax } from './published-tax-cache.server';
 
 export const TAX_RATE_SOURCE_NAME = 'Texas Comptroller of Public Accounts — Property Tax Assistance Division';
 export const TAX_RATE_SOURCE_PAGE = 'https://comptroller.texas.gov/taxes/property-tax/rates/';
-const FALLBACK_LATEST_YEAR = 2025;
+const FALLBACK_LATEST_YEAR = MAX_REVIEWED_PUBLICATION_TAX_YEAR;
 const EARLIEST_RETAINED_YEAR = 2021;
 
 type TaxRateRow = {
@@ -73,17 +74,18 @@ export async function getLatestTaxRateYearServer() {
   const { data, error } = await db
     .from('texas_property_tax_rates')
     .select('year')
+    .lte('year', MAX_REVIEWED_PUBLICATION_TAX_YEAR)
     .order('year', { ascending: false })
     .limit(1);
   if (error) throw error;
   const year = Number(data?.[0]?.year);
-  return Number.isInteger(year) ? year : FALLBACK_LATEST_YEAR;
+  return Number.isInteger(year) && year >= EARLIEST_RETAINED_YEAR && year <= MAX_REVIEWED_PUBLICATION_TAX_YEAR ? year : FALLBACK_LATEST_YEAR;
   });
 }
 
 export function availableTaxYears(latestYear: number) {
   const years: number[] = [];
-  for (let year = EARLIEST_RETAINED_YEAR; year <= latestYear; year++) years.push(year);
+  for (let year = EARLIEST_RETAINED_YEAR; year <= Math.min(latestYear, MAX_REVIEWED_PUBLICATION_TAX_YEAR); year++) years.push(year);
   return years;
 }
 
@@ -91,7 +93,7 @@ export function taxRateMetadata(latestYear: number, generatedAt: string | null =
   return {
     sourceName: TAX_RATE_SOURCE_NAME,
     sourcePage: TAX_RATE_SOURCE_PAGE,
-    latestFinalizedYear: latestYear,
+    latestFinalizedYear: Math.min(latestYear, MAX_REVIEWED_PUBLICATION_TAX_YEAR),
     availableYears: availableTaxYears(latestYear),
     generatedAt,
     recordCount,
@@ -100,6 +102,7 @@ export function taxRateMetadata(latestYear: number, generatedAt: string | null =
 }
 
 export async function getCountyTaxRateSummaryServer(countySlug: string, year: number): Promise<{ summary: CountyTaxRateSummary; generatedAt: string | null }> {
+  if (!Number.isInteger(year) || year < EARLIEST_RETAINED_YEAR || year > MAX_REVIEWED_PUBLICATION_TAX_YEAR) throw new Error('Unreviewed statewide tax source year');
   return cachedPublishedTax(`county-tax-summary:${year}:${countySlug}`, async () => {
   const { data, error } = await db
     .from('texas_property_tax_rates')
@@ -127,6 +130,7 @@ export async function getCountyTaxRateSummaryServer(countySlug: string, year: nu
 }
 
 export async function searchTaxingUnitsServer(query: string, year: number, limit = 100, type?: TexasTaxingUnitType): Promise<{ records: TexasTaxRateRecord[]; generatedAt: string | null }> {
+  if (!Number.isInteger(year) || year < EARLIEST_RETAINED_YEAR || year > MAX_REVIEWED_PUBLICATION_TAX_YEAR) return { records: [], generatedAt: null };
   const safeQuery = query.replace(/[%_]/g, ' ').replace(/\s+/g, ' ').trim();
   if (!safeQuery) return { records: [], generatedAt: null };
   let dbQuery = db
@@ -151,7 +155,7 @@ export async function searchTaxingUnitsServer(query: string, year: number, limit
  * county association, and a person's parcel never inherits every district.
  */
 export async function getSchoolDistrictPeerRatesServer(countySlug: string, year: number, currentSlug: string, currentRate: number, timeoutMs?: number) {
-  if (!/^[a-z0-9-]+$/.test(countySlug) || !Number.isInteger(year) || year < 2021 || year > 2100
+  if (!/^[a-z0-9-]+$/.test(countySlug) || !Number.isInteger(year) || year < EARLIEST_RETAINED_YEAR || year > MAX_REVIEWED_PUBLICATION_TAX_YEAR
     || !Number.isFinite(currentRate) || currentRate < 0) return [];
   const rows = await cachedPublishedTax(`isd-peers:${countySlug}:${year}${timeoutMs === undefined ? '' : ':bounded-page'}`, async () => {
     let query = db
@@ -180,6 +184,7 @@ export async function getTaxingUnitRateHistoryServer(slug: string, type?: TexasT
     .from('texas_property_tax_rates')
     .select('*')
     .eq('slug', slug)
+    .lte('year', MAX_REVIEWED_PUBLICATION_TAX_YEAR)
     .order('year', { ascending: true });
   if (type) query = query.eq('type', type);
   if (signal) query = query.abortSignal(signal);
@@ -239,13 +244,14 @@ export async function getTaxingUnitRateHistoryServer(slug: string, type?: TexasT
 }
 
 export async function getTaxRateDatasetCountServer() {
-  const { count, error } = await db.from('texas_property_tax_rates').select('id', { count: 'exact', head: true });
+  const { count, error } = await db.from('texas_property_tax_rates').select('id', { count: 'exact', head: true }).lte('year', MAX_REVIEWED_PUBLICATION_TAX_YEAR);
   if (error) throw error;
   return count ?? 0;
 }
 
 
 export async function getStatewideTaxRateInsightsServer(year: number) {
+  if (!Number.isInteger(year) || year < EARLIEST_RETAINED_YEAR || year > MAX_REVIEWED_PUBLICATION_TAX_YEAR) throw new Error('Unreviewed statewide tax source year');
   return cachedPublishedTax(`statewide-tax-insights:${year}`, async () => {
   const base = () => db
     .from('texas_property_tax_rates')

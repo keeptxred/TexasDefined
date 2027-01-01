@@ -8,6 +8,9 @@ import openpyxl
 
 BASE = "https://comptroller.texas.gov/taxes/property-tax/docs/"
 FIRST_YEAR = 2021
+# Must agree with the independently reviewed statewide publication boundary.
+# Working/unreviewed later year files belong in source-only audit evidence.
+MAX_REVIEWED_PUBLICATION_TAX_YEAR = 2025
 RATE_KEYS = ("TOTALTAXRATE", "NO-NEW-REVENUERATE", "VOTER-APPROVALRATE", "M&ORATE", "I&SRATE")
 ID = re.compile(r"\d{3}-\d{3}-03")
 DETAIL_ID = re.compile(r"\d{3}-\d{3}-03(?:-\d{3}-\d{3})?")
@@ -89,6 +92,8 @@ def parse(data,y):
             "sourceBytes":len(data),"summaryCount":len(out),"detailCount":len(details),
             "versionDates":sorted(dates),"rows":sorted(out,key=lambda a:a[0])}
 def fetch(y):
+    if y > MAX_REVIEWED_PUBLICATION_TAX_YEAR:
+        raise ValueError("Tax year held pending independent publication acceptance")
     req=urllib.request.Request(url(y),headers={"User-Agent":"TexasDefined city rate source refresh / official annual workbook","Cache-Control":"no-cache"})
     with urllib.request.urlopen(req,timeout=45) as res:
         data=res.read(4_000_001)
@@ -105,7 +110,9 @@ def main():
     dest=pathlib.Path(a.output); dest.mkdir(parents=True,exist_ok=True)
     previous={int(f.stem):json.loads(f.read_text()) for f in dest.glob("[0-9][0-9][0-9][0-9].json")}
     candidates={}
-    current=datetime.datetime.now(datetime.timezone.utc).year
+    if any(y > MAX_REVIEWED_PUBLICATION_TAX_YEAR for y in previous):
+        raise ValueError("Unreviewed city snapshot already present; retain it for protected reconciliation")
+    current=min(datetime.datetime.now(datetime.timezone.utc).year, MAX_REVIEWED_PUBLICATION_TAX_YEAR)
     for y in range(FIRST_YEAR,current+1):
         try: candidate=fetch(y)
         except urllib.error.HTTPError as e:
