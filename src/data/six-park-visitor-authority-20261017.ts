@@ -167,16 +167,16 @@ const PARK_GUIDES: Readonly<Record<string,ParkGuide>> = {
   ]
 },
   "fort-parker-state-park": {
-  "entryNote": "Both TPWD fishing piers remain closed under January 2025 notice; road resurfacing from Oct 2026 through May 2027 can temporarily close facilities, campsites and trails, with nature center renovations expected into spring 2027. Wood/charcoal ban, propane allowed.",
+  "entryNote": "TPWD’s December 29, 2026 alert closes the day-use and Navasota River ramps and kayak/canoe rentals due to low lake level. Both fishing piers remain closed. Construction may affect facilities through May 2027; verify current fire restrictions separately.",
   "body": [
     "Fort Parker State Park occupies a green crossroads of the Navasota River and Lake Fort Parker south of Mexia, with camping, small-craft paddling, hiking and Civilian Conservation Corps history. TPWD promotes the 5.3-mile Limestone Bluffs Paddling Trail for suitable paddlers who confirm current river conditions and a legal launch and return. A historic group barracks and cabin accommodation system is not a typical waterfront hotel, so booking rules should be checked before promising beds, showers or pet accommodation.",
-    "Visitors relying on fishing piers need a warning at the top of their trip plan: TPWD's January 2025 alert states both fishing piers are closed. That is not the same as a lakewide fishing ban, and visitors should use only lawful, currently accessible fishing locations. The park still advertises kayak and canoe rentals during suitable weather, but exact launch and rental points can change with event notices and road work.",
+    "Visitors relying on fishing piers need a warning at the top of their trip plan: TPWD's January 2025 alert states both fishing piers are closed. That is not the same as a lakewide fishing ban, and visitors should use only lawful, currently accessible fishing locations. The December 29, 2026 alert closes both boat ramps and kayak/canoe rentals because of low lake level. No reopening date is given; check with the park before planning a paddle.",
     "TPWD announced October 2026 through May 2027 road resurfacing, with possible temporary campsite, trail and facility closures. Other construction is affecting the day-use, cabin, screened-shelter and campground zones, and the Nature Center is undergoing renovations expected into spring 2027. Booking a cabin does not establish a quiet resort-like setting while this work proceeds. Travelers should confirm their exact campground loop and parking route before arriving.",
-    "Camp choices include water/electric spaces, one specialized tent-only electric site, water-only tent sites and a separately supervised youth group area. The fixed site facilities and shower distances vary by loop. The July 28, 2026 burn ban prohibits wood and charcoal fires but allows containerized propane cooking stoves. A responsible visit combines a permitted wooded walk with CCC interpretation or a verified lake activity rather than assuming the closed fishing piers or renovated facilities will be available."
+    "Camp choices include water/electric spaces, one specialized tent-only electric site, water-only tent sites and a separately supervised youth group area. The fixed site facilities and shower distances vary by loop. The July 28, 2026 burn ban was previously reported; its active status is not confirmed by the December 29 alert. Verify the current fire rules before using any fuel. A responsible visit combines a permitted wooded walk with CCC interpretation or a verified lake activity rather than assuming the closed fishing piers or renovated facilities will be available."
   ],
   "highlights": [
-    "750-acre Fort Parker Lake, paddling and Navasota River landscape",
-    "Both park fishing piers currently closed",
+    "750-acre Fort Parker Lake and Navasota River landscape; check access",
+    "Both park fishing piers, boat ramps and rental craft closed under current alerts",
     "CCC history and group barracks campus with distinct booking rules",
     "Road and Nature Center construction through 2027"
   ],
@@ -193,7 +193,7 @@ const PARK_GUIDES: Readonly<Record<string,ParkGuide>> = {
     },
     {
       "question": "Can I use wood or charcoal for a campfire?",
-      "answer": "No. The park's 2026 burn notice prohibits wood and charcoal fires and allows containerized propane cooking.",
+      "answer": "Do not assume it is allowed. The July 2026 burn ban was reported previously; the December 29 alert does not establish whether it remains in force. Check the park's current fire rules before using any fuel.",
       "sourceUrl": "https://tpwd.texas.gov/state-parks/fort-parker/alert/"
     }
   ]

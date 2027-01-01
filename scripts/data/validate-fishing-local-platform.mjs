@@ -130,6 +130,54 @@ if (!failures.length) {
     }
     assert.ok(JSON.stringify(result.access).length < JSON.stringify([{point,href:"/fishing/access/point",lakes:[lake]}]).length);
   } catch (error) { failures.push("Fishing access compact wire projection regression: " + String(error)); }
+
+  // Execute the actual reused-access implementation against the reviewed lake
+  // prototypes. Keep facility identity/date/slug, but require the true alternate
+  // official primary link and retain the original TPWD index as secondary.
+  try {
+    const assert=(await import("node:assert/strict")).default;
+    const { stripTypeScriptTypes }=await import("node:module");
+    const loadPure=(file,symbol,args=[],values=[])=>new Function(...args,
+      stripTypeScriptTypes(read(file),{mode:"strip"}).replace(/^import .*;\n/gm,"").replace(/^export /gm,"")+"\nreturn "+symbol+";")(...values);
+    const witnesses=JSON.parse(read("scripts/ci/fishing-access-source-witnesses.json"));
+    const classify=loadPure("src/data/fishing/access-kind.ts","classifySourceReviewedAccessKind");
+    const derive=loadPure("src/data/fishing/reused-statewide-access.ts","deriveReviewedStatewideAccessPoints",
+      ["officialAccessWitnesses","classifySourceReviewedAccessKind"],[witnesses,classify]);
+    const {statewideNetworkShowcaseLakePrototypes}=await import("../../src/data/fishing/statewide-lake-network.ts");
+    const prototypes=Object.values(statewideNetworkShowcaseLakePrototypes);
+    const seedGroups=JSON.parse(read("src/data/fishing/curated-access-sites.json"));
+    const seed=[...new Set(["lake-conroe",...seedGroups.map(x=>x.lakeId)])].map(lakeId=>({lakeIds:[lakeId],name:"seed"}));
+    const rows=derive(prototypes,seed);
+    const expected=Object.entries(witnesses).flatMap(([lake,entries])=>Object.entries(entries).filter(([,w])=>w.readerUrl||w.url).map(([name,w])=>({lake,name,url:w.readerUrl||w.url,sourceCheckedAt:w.sourceCheckedAt})));
+    assert.ok(expected.length>=23,"reviewed alternate-source cohort cannot shrink");
+    const sourceType=(url)=>new URL(url).hostname==="tpwd.texas.gov"?"state":new URL(url).hostname==="www.swf-wc.usace.army.mil"?"federal":"local";
+    for(const item of expected){
+      const lake=statewideNetworkShowcaseLakePrototypes[item.lake];
+      const matching=rows.filter(r=>r.lakeIds[0]===item.lake&&r.name===item.name);
+      assert.equal(matching.length,1,item.name);
+      const row=matching[0],original=lake.sources.tpwdAccess.url;
+      assert.equal(row.verifiedAt,lake.accessReviewedAt,item.name);
+      assert.equal(row.sources[0].url,item.url,item.name);
+      assert.equal(row.sources[0].sourceType,sourceType(item.url),item.name);
+      assert.equal(row.sources[0].checkedAt,item.sourceCheckedAt??lake.accessReviewedAt,item.name);
+      assert.equal(row.slug,item.lake+"-"+item.name.normalize("NFKD").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,""),item.name);
+      if(item.url!==original){
+        assert.equal(row.sources[1]?.url,original,item.name);
+        assert.equal(row.sources[1]?.checkedAt,lake.accessReviewedAt,item.name);
+        assert.match(row.description,/Reviewed operator:/,item.name);
+        assert.doesNotMatch(row.description,/Operator listed by TPWD:/,item.name);
+      }
+    }
+    const direct=rows.find(r=>r.lakeIds[0]==="lake-abilene"&&r.name==="Lake Abilene Dam ramp — closed under drought alert");
+    assert.ok(direct);
+    assert.equal(direct.sources[0].url,statewideNetworkShowcaseLakePrototypes["lake-abilene"].sources.tpwdAccess.url);
+    assert.equal(direct.sources.length,1);
+    const wrongLake={...statewideNetworkShowcaseLakePrototypes["lake-weatherford"],slug:"wrong-lake",access:[{...statewideNetworkShowcaseLakePrototypes["lake-weatherford"].access.find(r=>r.name==="Floating Boardwalk — East Lake Drive trailhead")}]};
+    const unrelated=derive([wrongLake],[])[0];
+    assert.equal(unrelated.sources.length,1,"same label in unrelated lake must not inherit another facility source");
+    assert.equal(unrelated.sources[0].url,wrongLake.sources.tpwdAccess.url);
+    assert.match(accessUi,/Source and conditions/);
+  } catch(error){failures.push("Fishing facility-level source ownership regression: "+String(error));}
   if (!accessServer.includes("Sponsorship never changes access ordering") || !servicesServer.includes("Sponsorship never changes service ordering")) failures.push("Editorial independence ordering rule missing.");
   for (const source of [accessUi, servicesUi]) if (!source.includes("Sponsored placement") || !source.includes('rel="noopener sponsored"')) failures.push("Sponsored placement disclosure/link semantics missing.");
   if (!serviceProfileUi.includes("payment can never change") || !accessUi.includes("can never change access recommendations")) failures.push("Paid-placement editorial-independence disclosure missing.");

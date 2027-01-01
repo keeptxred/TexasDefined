@@ -298,6 +298,10 @@ for (const { name, viewport, mobile } of [
         name + ": missing visible operator warning for " + slug);
       assert.equal(await card.getByRole("link", { name: "View official park alert" }).getAttribute("href"),
         advisories[slug].sourceUrl, name + ": wrong official TPWD notice for " + slug);
+      if(slug==="fort-parker-state-park-lake"){
+        const notice=await card.innerText();
+        for(const expected of [/December 29, 2026/,/day-use lake boat ramp/,/Navasota River boat ramp/,/closed due to low lake level/,/kayak and canoe rentals/,/Both fishing piers remain closed/,/No reopening date/])assert.match(notice,expected,name+": Fort Parker current closure warning missing");
+      }
     }
     await page.screenshot({ path: output + "/" + name + "-restricted.png", fullPage: false, animations: "disabled" });
     await access.selectOption("exclude-restricted");

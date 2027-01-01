@@ -87,3 +87,50 @@ assert.deepEqual(malformed.issues[0].missingFacilityNames,["Public Ramp"]);
 await scenario({firstError:{cause:{code:"UND_ERR_CONNECT_TIMEOUT"}},expectedNative:2,expectedAlternate:0,expectedIssues:0});
 await scenario({url:"https://operator.invalid/",expectedNative:2,expectedAlternate:0,expectedIssues:0});
 console.log("Actual inventory checker preserves two-attempt budget, official-only alternate and semantic fail-closed behavior.");
+
+const officialAccessWitnesses=JSON.parse(readFileSync(new URL("./fishing-access-source-witnesses.json",import.meta.url),"utf8"));
+const reviewedExactUrls=[
+  "https://www.swf-wc.usace.army.mil/belton/Recreation/Boating/Boatramps.shtml",
+  "https://www.swf-wc.usace.army.mil/belton/Recreation/Boating/Marinas.shtml",
+  "https://tpwd.texas.gov/fishboat/fish/recreational/lakes/lop/access2.phtml",
+  "https://weatherfordtx.gov/3223/The-Boardwalk-at-Lake-Weatherford",
+];
+assert.equal(Object.values(officialAccessWitnesses).flatMap(Object.values).filter(w=>reviewedExactUrls.includes(w.url)).length,17);
+for(const [lake,label,name] of [
+ ["lake-abilene","Lake Abilene Dam ramp — closed under drought alert","A: Dam"],
+ ["lake-abilene","Lake Abilene Creek ramp — closed under drought alert","B: Creek"],
+ ["lake-tyler","Fritz & Opal's Barge (WEST fishing ONLY)","Fritz & Opal's Barge"],
+ ["belton-lake","Live Oak Ridge Park","Live Oake Ridge Park"],
+ ["lake-weatherford","Floating Boardwalk — East Lake Drive trailhead","2864 East Lake Drive"],
+]) {
+ const witness=officialAccessWitnesses[lake][label];
+ assert.equal(witness.name,name);
+ assert.ok(witness.requires.length>0,"Specific source qualifiers required for renamed or alternate identity");
+}
+const exactSetBegin=audit.indexOf("const exactReviewedAlternateUrls = new Set(");
+const exactSetEnd=audit.indexOf(";",exactSetBegin);
+assert.ok(exactSetBegin>=0&&exactSetEnd>exactSetBegin);
+const exactSet=new Function(audit.slice(exactSetBegin,exactSetEnd+1)+"\nreturn exactReviewedAlternateUrls;")();
+assert.deepEqual([...exactSet].sort(),reviewedExactUrls.sort());
+assert.equal(exactSet.has("https://weatherfordtx.gov/other"),false);
+assert.equal(exactSet.has("https://www.swf-wc.usace.army.mil/other"),false);
+async function exactAlternateScenario({responseUrl,content,names,required,issuesExpected}){
+ let requests=0;const issues=[],checked=[];
+ const check=build(async()=>{requests++;return makeResponse(responseUrl,content);},eligibleTpwdInventoryAlternate,
+   async()=>{throw Error("Unexpected alternate transport");},(a,b)=>new URL(a).origin===new URL(b).origin,()=>true,
+   ()=>{throw Error("Unexpected retry");},issues,checked);
+ const url="https://weatherfordtx.gov/3223/The-Boardwalk-at-Lake-Weatherford";
+ await check(url,names,[],required,false,false,"official-alternate",url);
+ assert.equal(requests,1);assert.equal(issues.length,issuesExpected);assert.equal(checked.length,1);
+ return issues;
+}
+const boardwalk=officialAccessWitnesses["lake-weatherford"]["Floating Boardwalk — East Lake Drive trailhead"];
+const exactBoardwalkText="The Boardwalk at Lake Weatherford 2864 East Lake Drive 1198 West Lake Drive "+ "official public park information ".repeat(8);
+await exactAlternateScenario({responseUrl:boardwalk.url,content:exactBoardwalkText,names:[boardwalk.name],required:boardwalk.requires,issuesExpected:0});
+const wrong=await exactAlternateScenario({responseUrl:"https://weatherfordtx.gov/other",content:exactBoardwalkText,names:[boardwalk.name],required:boardwalk.requires,issuesExpected:1});
+assert.match(wrong[0].error,/outside exact reviewed URL/);
+const gone=await exactAlternateScenario({responseUrl:boardwalk.url,content:exactBoardwalkText.replace("2864 East Lake Drive","unrelated trailhead"),names:[boardwalk.name],required:boardwalk.requires,issuesExpected:1});
+assert.deepEqual(gone[0].missingFacilityNames,[boardwalk.name]);
+const qualifierGone=await exactAlternateScenario({responseUrl:boardwalk.url,content:exactBoardwalkText.replace("1198 West Lake Drive","unrelated trailhead"),names:[boardwalk.name],required:boardwalk.requires,issuesExpected:1});
+assert.ok(qualifierGone[0].missingOfficialFacts.includes("1198 West Lake Drive"));
+console.log("Exact official alternate source identity, wrong-location redirects, missing facility and missing qualifiers fail closed.");

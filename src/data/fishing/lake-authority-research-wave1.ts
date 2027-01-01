@@ -939,7 +939,7 @@ export const LAKE_AUTHORITY_RESEARCH_WAVE1: Record<string, LakeAuthorityResearch
       },
       {
         "label": "Current boat ramp and pier closures",
-        "text": "Fort Parker State Park's October 2026 alert says the Navasota River boat ramp is closed October 19, 2026–January 10, 2027 for roadwork, both fishing piers remain closed, and resurfacing may affect park routes and campsites until May 2027. This is an access restriction separate from harvest laws; refer to live alerts before traveling.",
+        "text": "Fort Parker State Park's December 29, 2026 alert closes the day-use lake and Navasota River ramps and kayak/canoe rentals due to low lake level; both fishing piers remain closed under the January 7, 2025 notice. Resurfacing may affect park routes and campsites until May 2027. No reopening date is published. This is an access restriction separate from harvest laws; refer to live alerts before traveling.",
         "sourceUrl": "https://tpwd.texas.gov/state-parks/fort-parker/alert"
       }
     ],
@@ -952,7 +952,7 @@ export const LAKE_AUTHORITY_RESEARCH_WAVE1: Record<string, LakeAuthorityResearch
       },
       {
         "label": "Fort Parker State Park — Limestone Bluffs paddling route",
-        "description": "The official state-park trail guide lists a 10.8-mile round-trip paddle along the Navasota River between Fort Parker and Confederate Reunion Grounds, with scenic limestone bluffs and wildlife habitat. This activity depends on river conditions; October 2026 boat-ramp closures make checking current launch access essential.",
+        "description": "The official state-park trail guide lists a 10.8-mile round-trip paddle along the Navasota River between Fort Parker and Confederate Reunion Grounds, with scenic limestone bluffs and wildlife habitat. This activity depends on river conditions; the December 29, 2026 alert closes the Navasota ramp, the day-use lake ramp and kayak/canoe rentals. Do not plan a launch until confirmed reopened.",
         "href": "https://tpwd.texas.gov/state-parks/fort-parker/trails-info",
         "external": true
       }

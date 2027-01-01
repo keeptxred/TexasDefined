@@ -4,6 +4,11 @@
  * sufficient source evidence; source URL changes require individual review.
  * The public listing's operator homepage is deliberately preserved.
  */
+// A historical attribution must not follow TPWD's rolling current-year selector.
+const archivedSamRayburn2026 = "https://tpwd.texas.gov/fishboat/fish/action/reptform2.php?Submit=Go&archive=wholeyear&lake=SAM+RAYBURN&yearcat=2026";
+export function isExactSamRayburn2026Archive(value) {
+  return value === archivedSamRayburn2026;
+}
 const reviewed = Object.freeze({
   "captain-steve-barnes-texoma": Object.freeze({
     homepage: "https://txfishingguide.com/",
@@ -19,7 +24,7 @@ const reviewed = Object.freeze({
   }),
   "reel-um-n-sam-rayburn-guide": Object.freeze({
     homepage: "https://www.rayburncountry.com/",
-    witness: "https://tpwd.texas.gov/fishboat/fish/action/reptform2.php?Submit=Go&archive=wholeyear&lake=SAM+RAYBURN&yearcat=current",
+    witness: archivedSamRayburn2026,
     sourceKind: "tpwd-attributed-fishing-report",
     identity: Object.freeze(["Sam Rayburn Fishing Report", "Report by Captain Lynn Atkinson, Reel Um N Guide Service", "Feb 25, 2026"]),
   }),
@@ -36,7 +41,7 @@ export function sourceForFishingGuideReview(guide) {
   const governmentLicense = proof.sourceKind === "oklahoma-licensed-guide-list";
   const governmentReport = proof.sourceKind === "tpwd-attributed-fishing-report";
   const approvedOrigin = governmentReport
-    ? (guide.slug === "reel-um-n-sam-rayburn-guide" && witness.origin === "https://tpwd.texas.gov")
+    ? (guide.slug === "reel-um-n-sam-rayburn-guide" && isExactSamRayburn2026Archive(proof.witness))
     : governmentLicense
     ? (["captain-steve-barnes-texoma", "adventure-texoma-guide"].includes(guide.slug) && witness.origin === "https://wildlifedepartment.com")
     : homepage.origin === witness.origin;

@@ -40,7 +40,8 @@ export const Route = createFileRoute("/fishing")({
     const url = `${origin}/fishing`;
     const title = "Texas Fishing Guide — Lakes, Fish Species & Local Fishing";
     const description = "Explore Texas fishing lake by lake, with sourced lake facts, target species, seasonal patterns, access facilities, regulations and trip planning.";
-    const publicLakes = (loaderData?.lakes ?? []).filter((lake) => Boolean(lake.verifiedAt) && lake.sources.length > 0);
+    // Match the six reader-visible featured cards, never the larger loader inventory.
+    const publicLakes = (loaderData?.lakes ?? []).slice(0, 6).filter((lake) => Boolean(lake.verifiedAt) && lake.sources.length > 0);
     const schema = {
       "@context": "https://schema.org",
       "@graph": [

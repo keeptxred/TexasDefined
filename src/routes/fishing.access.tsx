@@ -21,7 +21,7 @@ export const Route = createFileRoute("/fishing/access")({
     // A single-lake pilot is useful to visitors but not yet a statewide index.
     const coveredLakes = new Set(items.flatMap((entry) => entry.lakes.map((lake) => lake?.id).filter(Boolean))).size;
     const hasMultiLakeCoverage = coveredLakes >= 20 && items.length >= 100;
-    const description = "Verified Texas fishing access: boat ramps, marinas, shore sites, piers and kayak launches tied to the lakes they serve, with source dates and changing-condition warnings.";
+    const description = "Find Texas fishing access by lake: boat ramps, marinas, shore sites, piers and kayak launches, with source dates and official condition links.";
     return {
       meta: buildMeta(texasDefinedBrand, { title: "Texas Fishing Access — Ramps, Marinas, Shore & Kayak Launches", description, canonicalPath: FISHING_ACCESS_DIRECTORY_PATH, robots: items.length && hasMultiLakeCoverage ? undefined : "noindex, follow" }),
       links: [canonicalLink(texasDefinedBrand, FISHING_ACCESS_DIRECTORY_PATH)],

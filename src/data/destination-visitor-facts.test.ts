@@ -201,11 +201,11 @@ test("Mother Neff south gate and Lockhart seasonal office schedule remain visibl
   assert.ok(lockhart.visitorFacts?.some((fact) => fact.topic === "hours" && fact.detail.includes("October–February")));
 });
 
-test("nine TPWD destinations use exact operator visitor rules rather than generic park defaults", () => {
+test("eight TPWD destinations use exact operator visitor rules rather than generic park defaults", () => {
   const parks: Array<[string, number]> = [
     ["bastrop-state-park", 2], ["blanco-state-park", 2],
     ["copper-breaks-state-park", 2], ["devils-sinkhole-state-natural-area", 3],
-    ["fort-parker-state-park", 2], ["galveston-island-state-park", 2],
+    ["galveston-island-state-park", 2],
     ["goliad-state-park-and-historic-site", 2], ["hill-country-state-natural-area", 3],
     ["indian-lodge", 3],
   ];
@@ -218,6 +218,39 @@ test("nine TPWD destinations use exact operator visitor rules rather than generi
     assert.ok(fresh.visible.every(({ checkedAt }) => checkedAt === "2026-10-21"), slug);
     assert.equal(reviewDestinationVisitorFacts(destination.visitorFacts, "2027-03-01").visible.length, 0, slug);
   }
+});
+
+test("Fort Parker preserves two historical operator facts and dates the new closure independently", () => {
+  const destination = applyCuratedDestinationBatch6({ slug: "fort-parker-state-park" } as Destination);
+  const facts = destination.visitorFacts ?? [];
+  assert.equal(facts.length, 3);
+  assert.deepEqual(facts.map(({ topic, checkedAt }) => [topic, checkedAt]), [
+    ["admission", "2026-10-21"], ["hours", "2026-10-21"], ["access", "2026-12-29"],
+  ]);
+  const closure = facts[2];
+  assert.equal(closure.sourceUrl, "https://tpwd.texas.gov/state-parks/fort-parker/alert");
+  assert.equal(closure.label, "Current low-water closures");
+  assert.match(closure.detail, /both the day-use and Navasota River boat ramps and kayak\/canoe rentals/);
+  assert.match(closure.detail, /Both fishing piers remain closed/);
+  assert.match(closure.detail, /No reopening date is given/);
+  const historical = reviewDestinationVisitorFacts(facts, "2026-10-21");
+  assert.deepEqual(historical.visible, facts.slice(0, 2));
+  assert.deepEqual(historical.issues.map(({ code, severity }) => [code, severity]), [["visitor-fact-date", "error"]]);
+  const current = reviewDestinationVisitorFacts(facts, "2026-12-29");
+  assert.deepEqual(current.visible, facts);
+  assert.deepEqual(current.issues, []);
+  const later = reviewDestinationVisitorFacts(facts, "2027-03-01");
+  assert.deepEqual(later.visible, [closure]);
+  assert.deepEqual(later.issues.map(({ code, severity }) => [code, severity]), [
+    ["visitor-fact-stale", "warning"], ["visitor-fact-stale", "warning"],
+  ]);
+  // Expiry suppresses an unrefreshed claim without inferring that the ramps reopened.
+  assert.deepEqual(reviewDestinationVisitorFacts(facts, "2027-04-28").visible, [closure]);
+  const expired = reviewDestinationVisitorFacts(facts, "2027-04-29");
+  assert.deepEqual(expired.visible, []);
+  assert.deepEqual(expired.issues.map(({ code, severity }) => [code, severity]), [
+    ["visitor-fact-stale", "warning"], ["visitor-fact-stale", "warning"], ["visitor-fact-stale", "warning"],
+  ]);
 });
 
 test("Devil's Sinkhole remains tour-only and Indian Lodge is treated as lodging rather than day use", () => {
