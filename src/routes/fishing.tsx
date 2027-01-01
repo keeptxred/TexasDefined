@@ -25,14 +25,18 @@ export const Route = createFileRoute("/fishing")({
     // The fishing hub is an overview, not a data dependency of its child guides.
     if (location.pathname !== "/fishing" && location.pathname !== "/fishing/") return { nested: true as const };
     const { fishSpeciesQuery, fishingLakesQuery, lakeSpeciesProfilesQuery } = await import("@/data/fishing/queries");
-    const { getFishingResourceAvailability } = await import("@/data/fishing/resource-availability.functions");
+    const [{ getFishingResourceAvailability }, { projectFishingHubReaderData }] = await Promise.all([
+      import("@/data/fishing/resource-availability.functions"), import("@/data/fishing/hub-reader-projection"),
+    ]);
     const [lakes, species, lakeSpecies, resourceAvailability] = await Promise.all([
       context.queryClient.ensureQueryData(fishingLakesQuery({ featured: true, limit: 12 })),
       context.queryClient.ensureQueryData(fishSpeciesQuery({ limit: 50 })),
       context.queryClient.ensureQueryData(lakeSpeciesProfilesQuery()),
       getFishingResourceAvailability(),
     ]);
-    return { lakes, species, lakeSpecies, resourceAvailability };
+    // Preserve all native finder options and visible card/schema semantics; do not
+    // serialize the unused statewide profile data into this overview route.
+    return { ...projectFishingHubReaderData(lakes, species, lakeSpecies), resourceAvailability };
   },
   head: ({ loaderData }) => {
     if (loaderData && "nested" in loaderData) return { meta: [] };
@@ -41,7 +45,7 @@ export const Route = createFileRoute("/fishing")({
     const title = "Texas Fishing Guide — Lakes, Fish Species & Local Fishing";
     const description = "Explore Texas fishing lake by lake, with sourced lake facts, target species, seasonal patterns, access facilities, regulations and trip planning.";
     // Match the six reader-visible featured cards, never the larger loader inventory.
-    const publicLakes = (loaderData?.lakes ?? []).slice(0, 6).filter((lake) => Boolean(lake.verifiedAt) && lake.sources.length > 0);
+    const publicLakes = (loaderData?.lakes ?? []).slice(0, 6).filter((lake) => Boolean(lake.verifiedAt) && lake.hasSources);
     const schema = {
       "@context": "https://schema.org",
       "@graph": [
