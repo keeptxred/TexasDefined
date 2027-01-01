@@ -20,6 +20,7 @@ export const conchoCountyPaintRockEdenPictographsRanchingWestCentralTexasArticle
   },
   authorId: "a-hollis",
   publishedAt: "2026-08-22",
+  updatedAt: "2026-12-31",
   readingMinutes: 14,
   tags: ["Concho County", "Paint Rock Texas", "Eden Texas", "Paint Rock pictographs", "Concho River", "Texas ranching", "West Central Texas", "Texas counties"],
   featured: false,
@@ -29,6 +30,10 @@ export const conchoCountyPaintRockEdenPictographsRanchingWestCentralTexasArticle
     { href: "/county/mcculloch", label: "Explore McCulloch County", description: "Head east toward Brady and the geographic heart of Texas." },
     { href: "/county/coleman", label: "Explore Coleman County", description: "Follow the Colorado River country northeast toward Coleman and Santa Anna." },
     { href: "/article/why-texas-has-254-counties", label: "Why Texas has 254 counties", description: "See how settlement, travel distance and courthouse access shaped the Texas county map." },
+  ],
+  sources: [
+    { label: "Concho County Hospital District — CCH Wellness Center enrollment, location and eligibility", url: "https://conchocounty.hospital/services/wellness-center/" },
+    { label: "Concho County Hospital District — December 21, 2026 expansion announcement", url: "https://conchocounty.hospital/hospitals-wellness-center-widens-availability/" },
   ],
   relatedCollections: [],
   relatedDestinations: [],
@@ -55,6 +60,10 @@ export const conchoCountyPaintRockEdenPictographsRanchingWestCentralTexasArticle
     h("Eden became the county's southern trade center"),
     p("Eden began in the early 1880s when Frederick Ede set aside land for a townsite and public square. The community's name developed from the Ede family name. Its location on routes through the southern part of the county gave it a practical advantage, and by the early twentieth century Eden had banks, stores, hotels, cotton gins and other services."),
     p("The arrival of the Gulf, Colorado and Santa Fe Railway in 1912 accelerated Eden's growth. As sheep ranching expanded after the 1920s, the town became an important wool-and-mohair center, with livestock sales drawing attention well beyond the county. Eden eventually surpassed Paint Rock in population while Paint Rock retained the courthouse and county-seat role."),
+
+    h("Eden's hospital wellness program is a patient service, not a visitor gym"),
+    p("Concho County Hospital District announced on December 21, 2026 that its wellness center at 614 Eaker Street in Eden is scheduled to broaden fitness access beginning January 4, 2027. The hospital's program is free for district patients and requires a no-charge initial physical through Concho Medical Clinic. Existing clinicians need not be replaced, but people who are not already clinic patients must first enroll for that assessment. This is not a general walk-in fitness facility for everyone in the county."),
+    p("The operator describes initial opening in the early morning and later afternoon or early evening, without exact clock times. Longer opening and separation of fitness from the physical therapy space are planned, not confirmed completed. Before making a trip, call the clinic at (325) 869-9250 to ask about the enrollment assessment and actual opening hours. The clinic and the wellness center are different services; do not assume fitness access because the hospital is open. Source checked December 31, 2026; actual opening still needs confirmation."),
 
     h("Railroads briefly redrew the local map"),
     p("Three railroad lines reached or crossed Concho County between 1910 and 1912. Paint Rock gained a connection from the north, Eden became a rail terminus from the southeast, and another line crossed the county's southeastern corner. The new tracks created shipping opportunities and encouraged small communities along their routes."),

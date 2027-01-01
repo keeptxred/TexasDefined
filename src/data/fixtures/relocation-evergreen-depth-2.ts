@@ -76,6 +76,7 @@ const sanAntonio = base({
   category: "moving-to-texas",
   region: "south-texas",
   publishedAt: "2026-07-23",
+  updatedAt: "2026-12-31",
   readingMinutes: 11,
   tags: ["san antonio", "relocation", "utilities", "commute"],
   internalLinks: [
@@ -87,6 +88,13 @@ const sanAntonio = base({
     { href: "https://www.cpsenergy.com/content/corporate/en/my-home/savings-programs/rate_estimator_residential.html", label: "CPS Energy residential bill estimator", description: "Official San Antonio-area electric and gas bill estimator using expected household usage." },
     { href: "https://www.saws.org/service/water-sewer-rates/", label: "SAWS water and sewer rates", description: "Official 2026 San Antonio Water System residential water, sewer, fees and rate information." },
     { href: "https://www.viainfo.net/", label: "VIA Metropolitan Transit", description: "Official San Antonio transit routes, schedules, trip planning, fares and service information." },
+    { href: "/city/san-antonio", label: "San Antonio city guide", description: "Connect the relocation checklist with local civic and destination information." },
+    { href: "/county/bexar", label: "Bexar County guide", description: "Confirm the county context before comparing resident programs or municipal jurisdictions." },
+  ],
+  sources: [
+    { label: "Senior Planet from AARP — San Antonio program", url: "https://seniorplanet.org/locations/san-antonio" },
+    { label: "Senior Planet — current San Antonio class calendar", url: "https://seniorplanet.org/locations/san-antonio/in-person-classes" },
+    { label: "City of San Antonio — senior center registration and eligibility", url: "https://www.sa.gov/Directory/Departments/DHS/Senior-Services/Senior-Centers/About" },
   ],
   body: [
     p("Moving to San Antonio usually means comparing a regional network of city neighborhoods, military communities and fast-growing suburban corridors rather than choosing one simple urban core. Bexar County dominates the map, but household trips and development extend toward Comal and Guadalupe counties and communities such as Boerne, New Braunfels, Schertz and Cibolo."),
@@ -104,6 +112,9 @@ const sanAntonio = base({
     p("VIA Metropolitan Transit provides route, schedule and trip-planning information across its service area. Use the actual home-to-destination trip rather than judging transit access by the nearest bus stop. Include the walk, wait, transfer and operating-hours portions of the trip."),
     h("Military households need an extra address test"),
     p("For households tied to Joint Base San Antonio, gate access and installation location can matter as much as mileage. Lackland, Fort Sam Houston and Randolph are on different sides of the region. Check the exact daily destination, school and medical needs before choosing a home based only on a generic distance to 'the base.'"),
+    h("Older adults: compare neighborhood learning and senior services"),
+    p("Senior Planet from AARP offers free local learning sessions through San Antonio partner venues including senior centers and libraries. The program's local calendar provides topics such as map use, smartphone skills and online privacy, with some Spanish-language sessions. Check the class listing for the actual venue, language and registration requirements, then call Senior Planet at 888-713-3495 if those details are unclear. Do not plan around a December class that has already passed."),
+    p("City-operated senior-center services have their own rules: the city's regular participation criteria include Bexar County residency and age 60 or older, with specified spouse and meal-program exceptions. Eligibility for a Senior Planet class at a partner venue is not automatically identical to eligibility for municipal meals, exercise programs or transportation. If a household member is younger or moving outside Bexar County, ask the host about class access before traveling. Use the city senior-services line at 210-207-7172 for the center's own program rules."),
     h("A practical San Antonio comparison sheet"),
     list(
       "County, municipality, school district and special districts.",

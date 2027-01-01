@@ -77,9 +77,92 @@ export const ROWS=[
     "copy": [
       "January 10, 2027"
     ]
+  },
+  {
+    "key": "eden-wellness",
+    "page": "/county/concho",
+    "files": [
+      "src/data/fixtures/concho-county-paint-rock-eden-pictographs-ranching-west-central-texas.ts"
+    ],
+    "fact": "Verify Jan4 patient-only program opening and enrollment, fee, exam and actual hours; distinguish clinic, therapy and fitness service",
+    "sources": [
+      [
+        "https://conchocounty.hospital/services/wellness-center/",
+        [
+          "jan. 4, 2027",
+          "district patients",
+          "free physical",
+          "869-9250"
+        ]
+      ],
+      [
+        "https://conchocounty.hospital/hospitals-wellness-center-widens-availability/",
+        [
+          "dec. 21, 2026",
+          "established clinic patients",
+          "the second phase"
+        ]
+      ]
+    ],
+    "milestones": [
+      "2027-01-04"
+    ],
+    "nearDays": 2,
+    "week": true,
+    "requireBaseline": true,
+    "copy": [
+      "January 4, 2027",
+      "district patients",
+      "869-9250",
+      "actual opening still needs confirmation"
+    ]
+  },
+  {
+    "key": "san-antonio-senior-planet",
+    "page": "/article/moving-to-san-antonio-guide",
+    "files": [
+      "src/data/fixtures/relocation-evergreen-depth-2.ts"
+    ],
+    "fact": "Review local free Senior Planet class access and calendar separately from municipal senior-center residency, age and services",
+    "sources": [
+      [
+        "https://seniorplanet.org/locations/san-antonio",
+        [
+          "free in-person classes",
+          "888-713-3495",
+          "local partner organizations"
+        ]
+      ],
+      [
+        "https://seniorplanet.org/locations/san-antonio/in-person-classes",
+        [
+          "san antonio, tx classes",
+          "888-713-3495"
+        ]
+      ],
+      [
+        "https://www.sa.gov/Directory/Departments/DHS/Senior-Services/Senior-Centers/About",
+        [
+          "resident of bexar county",
+          "60 years and older",
+          "210-207-7172"
+        ]
+      ]
+    ],
+    "milestones": [],
+    "nearDays": 0,
+    "week": true,
+    "requireBaseline": true,
+    "copy": [
+      "Senior Planet from AARP",
+      "888-713-3495",
+      "Bexar County residency and age 60",
+      "210-207-7172"
+    ]
   }
 ];
-const MAX_URLS=5, MAX_BYTES=2_000_000, TIMEOUT=12000, CONCURRENCY=4;
+const LEGACY_KEYS=['dps-virtual','txdmv-id'];
+const MAX_INVENTORY_URLS=10, MAX_URLS=5, MAX_BYTES=2_000_000, TIMEOUT=12000, CONCURRENCY=4;
 const day=s=>Date.parse(s+'T00:00:00Z')/86400000;
 const stamp=()=>new Date().toISOString().slice(0,10);
 const normalize=s=>s.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi,' ').replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi,' ').replace(/<!--[^]*?-->/g,' ').replace(/<[^>]*>/g,' ').replace(/&nbsp;|&#160;/gi,' ').replace(/&amp;/gi,'&').replace(/&#(?:39|x27);|&apos;/gi,"'").replace(/&rsquo;|&#8217;/gi,"'").replace(/\s+/g,' ').trim().toLowerCase();
@@ -89,7 +172,7 @@ function tuesday(s){return new Date(day(s)*86400000).getUTCDay()===2;}
 export function validateInventory(rows=ROWS){
  assert.equal(new Set(rows.map(r=>r.key)).size,rows.length);
  assert.equal(new Set(rows.map(r=>r.page)).size,rows.length);
- assert.ok(new Set(rows.flatMap(r=>r.sources.map(s=>s[0]))).size<=MAX_URLS);
+ assert.ok(new Set(rows.flatMap(r=>r.sources.map(s=>s[0]))).size<=MAX_INVENTORY_URLS);
  for(const r of rows){
   assert.match(r.page,/^\/[a-z0-9/-]+$/);
   assert.ok(r.files.length&&r.files.every(f=>/^src\/(?:data|routes|components)\/[A-Za-z0-9._/-]+$/.test(f)&&!f.includes('..')));
@@ -155,9 +238,19 @@ export function queueReport(report,runUrl){
 export async function runReview({date=stamp(),previous=null,fetchFn=fetch,readFn=f=>fs.readFile(f,'utf8')}={}){
  validateInventory();assert.ok(validDate(date));
  assert.ok(ROWS.every(r=>!r.reviewedThrough||r.reviewedThrough<=date),'Future source review forbidden');
- if(previous)assert.ok(previous.version===1&&Array.isArray(previous.rows)&&previous.rows.length===ROWS.length,'Prior exact inventory artifact required');
+ if(previous)assert.ok(previous.version===1&&Array.isArray(previous.rows),'Prior exact inventory artifact required');
  const priorByKey=new Map((previous?.rows??[]).map(r=>[r.key,r]));
- if(previous)assert.deepEqual([...priorByKey.keys()].sort(),ROWS.map(x=>x.key).sort());
+ if(previous){
+  const priorKeys=[...priorByKey.keys()].sort(), currentKeys=ROWS.map(x=>x.key).sort();
+  assert.equal(priorByKey.size,previous.rows.length,'Prior exact inventory contains duplicate keys');
+  assert.ok(JSON.stringify(priorKeys)===JSON.stringify(currentKeys)||JSON.stringify(priorKeys)===JSON.stringify(LEGACY_KEYS),'Prior exact inventory artifact required');
+  for(const old of previous.rows){
+   const current=ROWS.find(r=>r.key===old.key);
+   assert.equal(old.page,current.page,'Prior canonical owner mismatch');
+   assert.deepEqual(old.files,current.files,'Prior canonical source file mismatch');
+   assert.deepEqual(old.sources.map(s=>s.url).sort(),current.sources.map(s=>s[0]).sort(),'Prior exact source URL mismatch');
+  }
+ }
  const selected=ROWS.filter(r=>due(r,date));
  const urls=[...new Set(selected.flatMap(r=>r.sources.map(s=>s[0])))];
  assert.ok(urls.length<=MAX_URLS);
@@ -171,7 +264,9 @@ export async function runReview({date=stamp(),previous=null,fetchFn=fetch,readFn
   for(const file of r.files){try{const text=await readFn(file);for(const marker of r.copy)if(!text.toLowerCase().includes(marker.toLowerCase()))concerns.push('Correction not present in source file '+file+': '+marker);}catch{concerns.push('Canonical owner file unavailable: '+file);}}
   for(const [url,markers] of r.sources){
    const old=prev?.sources.find(s=>s.url===url);
-   if(!fetched.has(url)||!due(r,date)){sources.push(old??{url,observedAt:null,fingerprint:null,accepted:null,concerns:[]});continue;}
+   if(!fetched.has(url)||!due(r,date)){
+    sources.push(old??{url,observedAt:null,fingerprint:null,accepted:null,concerns:r.requireBaseline?['initial scheduled exact source check pending']:[]});continue;
+   }
    const observed=fetched.get(url);
    if(!observed.ok){sources.push({...old,url,observedAt:date,concerns:['official source unavailable: '+observed.error,...(old?.concerns??[]).filter(x=>x.startsWith('source fingerprint changed')||x.startsWith('source fact anchor changed'))]});continue;}
    const outcome=assessSource(r,url,markers,observed.text,old);

@@ -4,13 +4,16 @@ on:
   schedule:
     # Keep the original weekly resident-service source cohort on Tuesday only.
     - cron: '37 13 * * 2'
-    # Existing job: bounded January launch verification days only; ordinary Tuesday source owner remains.
-    - cron: '37 13 1,2,3,8,9,10,11 1 *'
+    # Existing job: bounded January launch verification days only; add Jan4-6 Eden milestone coverage; ordinary Tuesday source owner remains.
+    - cron: '37 13 1,2,3,4,6,8,9,10,11 1 *'
   workflow_dispatch:
   pull_request:
     paths:
       - 'scripts/data/authority/review-resident-service-sources*.mjs'
       - 'scripts/data/authority/review-flyover-practical-sources*.mjs'
+      - 'src/data/fixtures/concho-county-paint-rock-eden-pictographs-ranching-west-central-texas.ts'
+      - 'src/data/fixtures/relocation-evergreen-depth-2.ts'
+      - 'src/data/fixtures/lazy-migrated-editorial.ts'
       - '.github/workflows/review-resident-service-sources.yml'
 
 permissions:
@@ -35,12 +38,12 @@ jobs:
           node-version: '22'
       - run: node --test scripts/data/authority/review-resident-service-sources.test.mjs scripts/data/authority/review-flyover-practical-sources.test.mjs
       - name: Check official source markers and monthly editorial review due date
-        if: github.event_name != 'pull_request' && github.event.schedule != '37 13 1,2,3,8,9,10,11 1 *'
+        if: github.event_name != 'pull_request' && github.event.schedule != '37 13 1,2,3,4,6,8,9,10,11 1 *'
         id: sources
         continue-on-error: true
         run: node scripts/data/authority/review-resident-service-sources.mjs
       - name: Preserve source outcomes
-        if: github.event_name != 'pull_request' && github.event.schedule != '37 13 1,2,3,8,9,10,11 1 *' && always()
+        if: github.event_name != 'pull_request' && github.event.schedule != '37 13 1,2,3,4,6,8,9,10,11 1 *' && always()
         uses: actions/upload-artifact@v4
         with:
           name: resident-service-review
