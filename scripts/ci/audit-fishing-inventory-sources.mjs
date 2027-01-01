@@ -17,7 +17,7 @@ const normalize = (value) => value
   .replace(/&nbsp;/gi, " ")
   .replace(/<[^>]*>/g, " ")
   .normalize("NFKD").toLowerCase().replace(/[^a-z0-9]/g, "");
-async function check(url, names = [], textHints = [], requiredEvidence = [], enforceOperatorOrigin = false, requireGovernmentRow = false, evidenceScope = "direct-source") {
+async function check(url, names = [], textHints = [], requiredEvidence = [], enforceOperatorOrigin = false, requireGovernmentRow = false, evidenceScope = "direct-source", requiredResolvedUrl = null) {
   try {
     // TPWD intermittently resets groups of automated connections. Preserve the
     // source-integrity gate while using a bounded two-attempt backoff: a failed
@@ -38,6 +38,10 @@ async function check(url, names = [], textHints = [], requiredEvidence = [], enf
           await response.body?.cancel();
           if (status === 429 || status >= 500) throw new Error("Retryable HTTP " + status);
           throw Object.assign(new Error("HTTP " + status), { nonRetryable: true });
+        }
+        if (requiredResolvedUrl && response.url !== requiredResolvedUrl) {
+          await response.body?.cancel();
+          throw Object.assign(new Error("Official source redirected outside exact reviewed URL"), { nonRetryable: true });
         }
         if (enforceOperatorOrigin && !isSameOperatorOrigin(url, response.url)) {
           await response.body?.cancel();
@@ -92,6 +96,9 @@ const network = Object.values(statewideNetworkShowcaseLakePrototypes)
 // not arbitrary user URLs or blanket synonyms.
 const networkBySlug = new Map(network.map((lake) => [lake.slug, lake]));
 const approvedAlternateOrigins = new Set(["https://tpwd.texas.gov", "https://www.sweetwatertx.gov"]);
+// Other official providers are pinned to exact independently reviewed URLs,
+// not a hostname wildcard. Keep exact redirects fail-closed for these sources.
+const exactReviewedAlternateUrls = new Set(["https://www.swf-wc.usace.army.mil/belton/Recreation/Boating/Boatramps.shtml","https://www.swf-wc.usace.army.mil/belton/Recreation/Boating/Marinas.shtml","https://tpwd.texas.gov/fishboat/fish/recreational/lakes/lop/access2.phtml","https://weatherfordtx.gov/3223/The-Boardwalk-at-Lake-Weatherford"]);
 for (const [slug, sites] of Object.entries(officialWitnesses)) {
   const lake = networkBySlug.get(slug);
   if (!lake) throw new Error("Official source witnesses refer to an unreviewed/removed lake " + slug);
@@ -102,13 +109,19 @@ for (const [slug, sites] of Object.entries(officialWitnesses)) {
         (witness.requires && (!Array.isArray(witness.requires) || witness.requires.some((fact) => typeof fact !== "string" || fact.length < 4)))) {
       throw new Error(slug + ": ungrounded official source witness " + editorialName);
     }
-    if (witness.url && !approvedAlternateOrigins.has(new URL(witness.url).origin)) {
-      throw new Error(slug + ": witness must cite a verified TPWD or municipal source");
+    for (const url of [witness.url, witness.readerUrl].filter(Boolean)) {
+      if (!approvedAlternateOrigins.has(new URL(url).origin) && !exactReviewedAlternateUrls.has(url)) throw new Error(slug + ": witness must cite an approved exact official source");
     }
+    // The reader-only Fort Parker ramp link carries the current closure alert;
+    // the direct TPWD lake inventory still supplies its physical ramp identity.
+    // The exact public date-only observation is Dec 29 Texas time; the UTC
+    // receipt occurred Dec 30. It does not advance the full dossier date.
+    if (witness.readerUrl && (slug !== "fort-parker-state-park-lake" || editorialName !== "Fort Parker State Park lake boat ramp and dock" || witness.readerUrl !== "https://tpwd.texas.gov/state-parks/fort-parker/alert")) throw new Error(slug + ": unsupported reader-source override");
+    if (witness.sourceCheckedAt && (slug !== "fort-parker-state-park-lake" || !["Fort Parker State Park lake boat ramp and dock","Navasota River ramp — different water access"].includes(editorialName) || (witness.readerUrl || witness.url) !== "https://tpwd.texas.gov/state-parks/fort-parker/alert" || witness.sourceCheckedAt !== "2026-12-29")) throw new Error(slug + ": unsupported source-specific observation date");
   }
 }
 const cohort = new Date().getUTCDay() === 4 ? 1 : 0;
-// On witness changes, PR checks cover all 15 independently researched
+// On witness changes, PR checks cover all independently researched
 // exception groups. Scheduled Mon/Thu scans still cover every existing group.
 const batch = process.env.GITHUB_EVENT_NAME === "pull_request"
   ? network.filter((lake) => Boolean(officialWitnesses[lake.slug]))
@@ -131,7 +144,7 @@ for (const lake of batch) {
   }
   sourceTasks.push(() => check(sourceUrl, direct.names, ["Public Access Facilities"], direct.required));
   for (const [url, group] of alternate) {
-    sourceTasks.push(() => check(url, group.names, [], group.required));
+    sourceTasks.push(() => check(url, group.names, [], group.required, false, false, "official-alternate", exactReviewedAlternateUrls.has(url) ? url : null));
   }
 }
 for (const guide of guides) {

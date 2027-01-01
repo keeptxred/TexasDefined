@@ -4,23 +4,25 @@ import { matchesFortParkerAlertText } from "./fishing-fort-parker-alert-matcher.
 
 const currentAlert = [
   "Boat Ramp Closure",
-  "The Navasota River boat ramp will be closed from Oct. 19, 2026 to Jan. 10, 2027 for road work.",
+  "Dec. 29, 2026 - The day-use boat ramp, Navasota boat ramp, and kayak and canoe rentals are closed due to low lake level.",
   "Fishing Piers Closed",
   "Jan. 7, 2025 - Both fishing piers are closed.",
 ].join(" ");
 
-test("preserves both TPWD Fort Parker closures with exact official dates", () => {
+test("preserves both TPWD Fort Parker ramp closures, rental closure and pier closures with exact official dates", () => {
   assert.equal(matchesFortParkerAlertText(currentAlert), true);
 });
 
 test("missing or changed date, pier closure or wrong river fails closed", () => {
   for (const stale of [
-    currentAlert.replace("Oct. 19, 2026", "Oct. 20, 2026"),
-    currentAlert.replace("Jan. 10, 2027", "Jan. 11, 2027"),
+    currentAlert.replace("Dec. 29, 2026", "Dec. 28, 2026"),
+    currentAlert.replace("day-use boat ramp, ", ""),
+    currentAlert.replace("Navasota boat ramp", "different boat ramp"),
+    currentAlert.replace("kayak and canoe rentals", "kayak rentals"),
+    currentAlert.replace("are closed due to low lake level", "are open"),
+    currentAlert.replace("Jan. 7, 2025", "Jan. 8, 2025"),
     currentAlert.replace("Both fishing piers are closed", "Both fishing piers are now open"),
-    currentAlert.replace("Navasota River boat ramp", "Lake Fort Parker boat ramp"),
+    "The Navasota River boat ramp will be closed from Oct. 19, 2026 to Jan. 10, 2027 for road work. Jan. 7, 2025 - Both fishing piers are closed.",
     "The park is open and fishing is allowed.",
-  ]) {
-    assert.equal(matchesFortParkerAlertText(stale), false, stale);
-  }
+  ]) assert.equal(matchesFortParkerAlertText(stale), false, stale);
 });

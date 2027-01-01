@@ -244,9 +244,9 @@ assert(sourceAudit.includes('Lake Abilene Closures') && sourceAudit.includes('sw
 assert(advisories["lake-abilene"]?.sourceUrl === "https://tpwd.texas.gov/state-parks/abilene/alert/", "Lake Abilene directory warning must point directly to the official TPWD alert.");
 assert(advisories["lake-abilene"]?.verifiedAt && advisories["lake-abilene"]?.notice.includes("fishing"), "Lake Abilene restriction requires a dated, explicit visible warning.");
 assert(advisories["fort-parker-state-park-lake"]?.sourceUrl === "https://tpwd.texas.gov/state-parks/fort-parker/alert", "Fort Parker launch closure must cite the official TPWD alert.");
-assert(advisories["fort-parker-state-park-lake"]?.verifiedAt === "2026-11-26" && /Navasota River boat ramp closed October 19, 2026 through January 10, 2027/.test(advisories["fort-parker-state-park-lake"]?.notice || ""), "Fort Parker advisory must retain the dated river-ramp closure and no unsupported reopening.");
+assert(advisories["fort-parker-state-park-lake"]?.sourcePublishedAt === "2026-12-29" && advisories["fort-parker-state-park-lake"]?.verifiedAt === "2026-12-29" && /day-use lake boat ramp and separate Navasota River boat ramp are closed due to low lake level, along with kayak and canoe rentals/i.test(advisories["fort-parker-state-park-lake"]?.notice || "") && /No reopening date/i.test(advisories["fort-parker-state-park-lake"].notice), "Fort Parker advisory must retain the dated low-water closure of both ramps and rentals, without unsupported reopening.");
 assert(sourceAudit.includes("isFortParker") && sourceAudit.includes("matchesFortParkerAlertText(text)")
-  && fortParkerMatcher.includes("Navasota River boat ramp")
+  && fortParkerMatcher.includes("Navasota boat ramp") && fortParkerMatcher.includes("kayak and canoe rentals")
   && fortParkerMatcher.includes("Both fishing piers are closed")
   && fortParkerTests.includes("missing or changed date, pier closure or wrong river fails closed")
   && refreshWorkflow.includes("node --test scripts/ci/fishing-fort-parker-alert-matcher.test.mjs"),

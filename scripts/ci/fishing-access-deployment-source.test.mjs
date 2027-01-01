@@ -384,3 +384,91 @@ test("unfinished fishing Chrome obligations survive unrelated signed descendants
  assert.deepEqual(await resolveFishingPostsignScope({...plan,baseline:head},head,request),{lakes:true,access:true});
  assert.deepEqual(await resolveFishingPostsignScope(plan,head,async()=>({sha:baseline,statuses:[{context:"texasdefined-production",state:"pending"}]})),{lakes:true,access:true});
 });
+
+
+test("fishing exact metadata accepts object graphs and top-level arrays but rejects invalid SSR or mounted evidence",async()=>{
+ const {readFileSync}=await import("node:fs");
+ const source=readFileSync(new URL("./verify-fishing-access-browser.mjs",import.meta.url),"utf8");
+ const start=source.indexOf("function fishingMetadataWitness("),end=source.indexOf("// Observe the existing root hydration marker",start);
+ assert.ok(start>=0&&end>start);
+ const canonical="https://texasdefined.com/fishing/access",reciprocal="https://texasdefined.com/fishing",prefix=canonical+"/";
+ const title="Texas Fishing Access",description="Find a source-backed fishing access location.",h1="Texas Fishing Access";
+ const expected={canonical,title,description,h1,minItems:1,exactItems:1,breadcrumbCount:2};
+ const collection={"@type":"CollectionPage",url:canonical,description};
+ const items={"@type":"ItemList",itemListElement:[{position:1,name:"Park",url:prefix+"park"}]};
+ const crumbs={"@type":"BreadcrumbList",itemListElement:[{position:1,name:"Fishing",item:reciprocal},{position:2,name:"Access",item:canonical}]};
+ const validArray=[collection,items,crumbs],validGraph={"@context":"https://schema.org","@graph":validArray};
+ const el=(attrs={},content="")=>({getAttribute:n=>attrs[n]??null,textContent:content});
+ function doc(o={}){
+  const head={querySelectorAll:s=>{
+   if(s==="title")return (o.titles??[title]).map(t=>el({},t));
+   if(s.includes('meta[name="description"]'))return (o.descriptions??[description]).map(content=>el({content}));
+   if(s.includes('link[rel="canonical"]'))return (o.canonicals??[canonical]).map(href=>el({href}));
+   if(s.includes('meta[name="robots"]'))return (o.robots??[{name:"robots",content:"index, follow"},{name:"googlebot",content:"index, follow"}]).map(a=>el(a));
+   return [];
+  }};
+  const main={querySelectorAll:s=>s==="h1"?(o.h1s??[h1]).map(t=>el({},t)):s==="article h2 a[href]"?(o.visibleItems??[{url:prefix+"park",name:"Park"}]).map(x=>el({href:x.url},x.name)):(o.links??[reciprocal]).map(href=>el({href}))};
+  return {querySelector:s=>s==="head"?head:main,querySelectorAll:s=>s.includes("application/ld+json")?[el({},o.raw??JSON.stringify(o.schema??validArray))]:[]};
+ }
+ const witness=(original,mounted)=>new Function("DOMParser","document","URL","assert",source.slice(start,end)+"\nreturn {fishingMetadataWitness,assertFishingMetadataEvidence};")(
+   class{parseFromString(){return doc(original);}},doc(mounted),URL,assert);
+ const run=(original,mounted)=>{const f=witness(original,mounted);return f.assertFishingMetadataEvidence(f.fishingMetadataWitness({html:"fixture",canonical,reciprocal,itemPrefix:prefix,itemSelector:"article h2 a[href]"}),expected);};
+ run({schema:validArray},{schema:validGraph});run({schema:validGraph},{schema:validArray});
+ for(const bad of [
+  {titles:[title,title]}, {descriptions:["clipped"]}, {canonicals:[reciprocal]}, {h1s:[]}, {links:[reciprocal+"?alias=1"]},
+  {robots:[{name:"robots",content:"noindex,follow"},{name:"googlebot",content:"index,follow"}]},
+  {raw:"{"}, {schema:[collection,items]}, {schema:[collection,{...items,itemListElement:[{position:1,name:"Park",url:"https://example.invalid/park"}]},crumbs]},
+  {schema:[collection,{...items,numberOfItems:2},crumbs]}, {schema:[collection,items,{...crumbs,itemListElement:[{position:1,name:"Other",item:reciprocal},{position:2,name:"Wrong",item:"https://example.invalid/"}]}]},
+  {visibleItems:[]}, {visibleItems:[{url:prefix+"wrong",name:"Park"}]}, {visibleItems:[{url:prefix+"park",name:"Wrong"}]}, {visibleItems:[{url:prefix+"park?alias=1",name:"Park"}]},
+  {schema:[collection,{...items,itemListElement:[{position:1,name:"Park",url:prefix+"park"},{position:2,name:"Hidden",url:prefix+"hidden"}]},crumbs]},
+ ]){assert.throws(()=>run(bad,{schema:validArray}));assert.throws(()=>run({schema:validGraph},bad));}
+});
+
+test("fishing hub ItemList is limited to the same six featured reader cards and never substitutes a hidden later lake",async()=>{
+ const {readFileSync}=await import("node:fs");
+ const source=readFileSync(new URL("../../src/routes/fishing.tsx",import.meta.url),"utf8");
+ const hub=readFileSync(new URL("../../src/components/fishing/FishingHub.tsx",import.meta.url),"utf8");
+ assert.match(hub,/const featuredLakes = lakes\.slice\(0, 6\);/);
+ const start=source.indexOf("  head: ({ loaderData }) => {"),end=source.indexOf("  // Router-owned preload",start);
+ assert.ok(start>=0&&end>start);
+ const headSource=source.slice(start,end).trim().replace(/^head:\s*/,"").replace(/,$/,"");
+ const brand={identity:{domain:"texasdefined.com"}};
+ const head=new Function("texasDefinedBrand","buildMeta","canonicalLink","return ("+headSource+");")(brand,()=>[],()=>({}));
+ const lakes=Array.from({length:12},(_,i)=>({name:"Lake "+(i+1),slug:"lake-"+(i+1),verifiedAt:"2026-12-31",sources:[{url:"https://example.invalid/source"}]}));
+ const list=rows=>JSON.parse(head({loaderData:{lakes:rows}}).scripts[0].children)["@graph"].find(n=>n["@type"]==="ItemList");
+ const all=list(lakes);assert.equal(all.numberOfItems,6);
+ assert.deepEqual(all.itemListElement,lakes.slice(0,6).map((l,i)=>({"@type":"ListItem",position:i+1,name:l.name,url:"https://texasdefined.com/fishing/lakes/"+l.slug})));
+ const missing=list(lakes.map((lake,i)=>i===1?{...lake,sources:[]}:lake));
+ assert.equal(missing.numberOfItems,5);assert.ok(!missing.itemListElement.some(x=>x.url.endsWith("/lake-2")||x.url.endsWith("/lake-7")));
+});
+
+test("fishing baseline lab observer captures only existing canonical navigation and rejects fake or post-input metrics",async()=>{
+ const {readFileSync}=await import("node:fs");
+ const source=readFileSync(new URL("./verify-fishing-access-browser.mjs",import.meta.url),"utf8");
+ const start=source.indexOf("function installFishingLabWitness()"),end=source.indexOf("// Compare actual canonical destinations",start);
+ assert.ok(start>=0&&end>start);
+ const canonical="https://texasdefined.com/fishing/access",window={},listeners={};
+ const queues={"largest-contentful-paint":[{startTime:2100,size:4200,element:{tagName:"H1"},url:""}],"layout-shift":[{startTime:100,value:.04,hadRecentInput:false},{startTime:500,value:.06,hadRecentInput:false},{startTime:600,value:.8,hadRecentInput:true},{startTime:1800,value:.03,hadRecentInput:false}]};
+ class Observer{
+  static supportedEntryTypes=["largest-contentful-paint","layout-shift"];
+  constructor(callback){this.callback=callback;}
+  observe({type,buffered}){assert.equal(buffered,true);this.type=type;}
+  takeRecords(){const records=queues[this.type];queues[this.type]=[];return records;}
+ }
+ const loc={pathname:"/fishing/access",search:"",href:canonical,origin:"https://texasdefined.com"};
+ const doc={addEventListener(type,cb){listeners[type]=cb;}};
+ const perf={now:()=>3000,getEntriesByType:type=>{assert.equal(type,"navigation");return [{name:canonical,responseStart:100}];}};
+ const f=new Function("window","location","document","performance","PerformanceObserver","innerWidth","URL","assert",source.slice(start,end)+"\nreturn {installFishingLabWitness,assertFishingLabEvidence,readFishingLab};")(window,loc,doc,perf,Observer,390,URL,assert);
+ f.installFishingLabWitness();const lab=window.__tdFishingLabWitness.snapshot();
+ assert.equal(lab.lcp,2100);assert.equal(lab.cls,.1);assert.equal(lab.layoutShiftSamples,4);assert.equal(f.assertFishingLabEvidence(lab,canonical,390),lab);
+ assert.equal(await f.readFishingLab({evaluate:async()=>lab},canonical,390),lab);
+ listeners.keydown({isTrusted:false});assert.equal(window.__tdFishingLabWitness.snapshot().trustedInputObserved,false);
+ listeners.pointerdown({isTrusted:true});assert.throws(()=>f.assertFishingLabEvidence(window.__tdFishingLabWitness.snapshot(),canonical,390));
+ for(const invalid of [
+  null,{...lab,provenance:"field"},{...lab,lcp:NaN},{...lab,lcp:0},{...lab,lcp:null},{...lab,cls:-.1},{...lab,cls:Infinity},
+  {...lab,responseStart:0},{...lab,responseStart:2200},{...lab,observedUntil:2000},{...lab,lcpDetail:{...lab.lcpDetail,size:0}},
+  {...lab,lcpSamples:0},{...lab,layoutShiftSamples:0},{...lab,supported:["layout-shift"]},{...lab,navigationUrl:canonical+"?kind=pier"},
+  {...lab,viewport:1366},{...lab,trustedInputObserved:true},{...lab,fieldCWV:true},{...lab,inp:25}
+ ])assert.throws(()=>f.assertFishingLabEvidence(invalid,canonical,390));
+ delete window.__tdFishingLabWitness;loc.search="?kind=pier";f.installFishingLabWitness();assert.equal(window.__tdFishingLabWitness,undefined);
+});

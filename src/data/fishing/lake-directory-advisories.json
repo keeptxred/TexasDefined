@@ -6,8 +6,9 @@
     "verifiedAt": "2026-11-05"
   },
   "fort-parker-state-park-lake": {
-    "notice": "TPWD lists the Navasota River boat ramp closed October 19, 2026 through January 10, 2027 for road work. Both park fishing piers remain closed. The separate Fort Parker Lake ramp has had low-water restrictions; confirm its current status with the park before launching. Do not treat the two ramps as interchangeable or assume the river ramp reopens automatically on January 11; check the current park alert before travel.",
+    "notice": "TPWD's December 29, 2026 alert says the day-use lake boat ramp and separate Navasota River boat ramp are closed due to low lake level, along with kayak and canoe rentals. Both fishing piers remain closed under the January 7, 2025 notice. No reopening date is given; check the current park alert before travel. The lake and river ramps are different access points.",
     "sourceUrl": "https://tpwd.texas.gov/state-parks/fort-parker/alert",
-    "verifiedAt": "2026-11-26"
+    "sourcePublishedAt": "2026-12-29",
+    "verifiedAt": "2026-12-29"
   }
 }

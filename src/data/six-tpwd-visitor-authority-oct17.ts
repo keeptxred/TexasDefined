@@ -114,11 +114,11 @@ const SIX_PARK_VISITOR_GUIDES: Readonly<Record<string, {
   ]
 },
   "fort-parker-state-park": {
-  "entryNote": "Both fishing piers closed. Low lake water makes motorboat launching inadvisable. Road and nature-center construction may close camping and trail areas through May 2027. Current ban prohibits wood/charcoal but allows propane.",
+  "entryNote": "TPWD’s December 29, 2026 alert closes both boat ramps and kayak/canoe rentals due to low lake level. Both fishing piers remain closed. Construction may close areas through May 2027. Confirm current fire rules separately; the previously reported July 2026 burn ban is not certified current.",
   "body": [
     "Fort Parker State Park surrounds a lake and a wooded historic landscape near Mexia and Groesbeck, with a mixture of lakeside campsites, cabins and paddling opportunities. Some brochures still feature two fishing piers and scenic reservoir boating. Those features do not establish that the piers or a low-water trailer launch are currently usable.",
-    "TPWD's active alert lists both fishing piers closed, warns against launching motorized boats at low lake elevation and describes construction noise and facility interruptions. TxDOT road resurfacing is scheduled from October 2026 through May 2027, with temporary campsite, trail and facility closures possible. Nature Center renovations were expected to extend through spring 2027. A visitor looking for a particular pier, museum program or quiet cabin should confirm access before booking.",
-    "The July 28, 2026 burn ban prohibits wood and charcoal fires but allows propane and other containerized cooking fuel. This matters for visitors expecting a lakeside grill; camping equipment shown in photographs does not override TPWD's actual fire restriction. Park camping distinguishes twenty-four electric/water sites, a separate electric tent-only site and water-only tent spaces with shared spigots.",
+    "TPWD's December 29, 2026 alert closes the day-use and Navasota River boat ramps and kayak/canoe rentals due to low lake level; both fishing piers remain closed. Construction noise and facility interruptions also remain listed. TxDOT road resurfacing is scheduled from October 2026 through May 2027, with temporary campsite, trail and facility closures possible. Nature Center renovations were expected to extend through spring 2027. A visitor looking for a particular pier, museum program or quiet cabin should confirm access before booking.",
+    "A July 28, 2026 burn ban was previously reported; the December 29 alert does not establish whether it remains active or has lifted. Verify current fire rules before using any cooking or camping fuel. Park camping distinguishes twenty-four electric/water sites, a separate electric tent-only site and water-only tent spaces with shared spigots.",
     "Camping and nearby history can still make the trip worthwhile if a planned fishing-pier outing is unavailable. Choose an officially accessible shore location or trail, check whether roadwork affects the reserved area, and use the park's current map to reach the correct entrance. Do not treat the supervised youth-group area as a regular private family campsite."
   ],
   "visitorFaqs": [
@@ -129,7 +129,7 @@ const SIX_PARK_VISITOR_GUIDES: Readonly<Record<string, {
     },
     {
       "question": "Can I launch a motorized boat at Fort Parker?",
-      "answer": "TPWD warns that low lake levels make motorized launching inadvisable; consult the park before towing a boat.",
+      "answer": "No. TPWD's December 29, 2026 alert closes the day-use and Navasota River boat ramps and kayak/canoe rentals due to low lake level. There is no published reopening date; consult the park before towing.",
       "sourceUrl": "https://tpwd.texas.gov/state-parks/fort-parker/alert"
     },
     {

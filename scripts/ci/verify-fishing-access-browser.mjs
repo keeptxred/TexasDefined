@@ -3,7 +3,7 @@
  * Exercise a real form submit and both viewport sizes; no sitewide crawl.
  */
 import assert from "node:assert/strict";
-import { mkdir, writeFile } from "node:fs/promises";
+import { mkdir, writeFile, readFile } from "node:fs/promises";
 import { createRequire } from "node:module";
 import { parseFishingReceipt, observeFishingDocuments, verifyFishingDocuments } from "./fishing-worker-witness.mjs";
 
@@ -31,6 +31,53 @@ async function assertIndexableDocument(page,response,url){
   assert.equal(await page.locator('link[rel="canonical"]').getAttribute("href"),url);
   const robots=await page.locator('meta[name="robots"],meta[name="googlebot"]').evaluateAll(nodes=>nodes.map(x=>x.getAttribute("content")||"").join(" "));
   assert.doesNotMatch(robots+" "+(response.headers()["x-robots-tag"]||""),/noindex/i);
+}
+// One bounded lab sample on each already scheduled canonical reader navigation.
+// Observers start before first paint, and are read before any trusted interaction.
+function installFishingLabWitness(){
+  if(!["/fishing","/fishing/access"].includes(location.pathname)||location.search)return;
+  const types=["largest-contentful-paint","layout-shift"], supported=types.filter(t=>PerformanceObserver.supportedEntryTypes.includes(t));
+  const lcp=[],shifts=[],observers=[];let trustedInputObserved=false;
+  for(const kind of ["pointerdown","keydown","mousedown","touchstart"]){
+    document.addEventListener(kind,e=>{if(e.isTrusted)trustedInputObserved=true;},{capture:true,passive:true});
+  }
+  const collect=(type,entries)=>{
+    for(const e of entries){
+      if(type==="largest-contentful-paint")lcp.push({startTime:e.startTime,size:e.size,tag:e.element?.tagName??null,resource:e.url?new URL(e.url,location.href).origin===location.origin?new URL(e.url,location.href).pathname:"external":null});
+      else shifts.push({startTime:e.startTime,value:e.value,hadRecentInput:e.hadRecentInput});
+    }
+  };
+  for(const type of supported){
+    const observer=new PerformanceObserver(list=>collect(type,list.getEntries()));
+    observer.observe({type,buffered:true});observers.push({type,observer});
+  }
+  window.__tdFishingLabWitness={snapshot(){
+    for(const {type,observer} of observers)collect(type,observer.takeRecords());
+    let max=0,sum=0,first=-Infinity,last=-Infinity;
+    for(const e of shifts.filter(x=>!x.hadRecentInput).sort((a,b)=>a.startTime-b.startTime)){
+      if(e.startTime-last>=1000||e.startTime-first>=5000){sum=0;first=e.startTime;}
+      last=e.startTime;sum+=e.value;max=Math.max(sum,max);
+    }
+    const nav=performance.getEntriesByType("navigation")[0],latest=lcp.at(-1)??null;
+    return {provenance:"single-synthetic-navigation-pre-trusted-input",navigationUrl:nav?.name??null,viewport:innerWidth,observedUntil:performance.now(),responseStart:nav?.responseStart??null,supported,lcp:latest?.startTime??null,lcpDetail:latest,lcpSamples:lcp.length,cls:max,layoutShiftSamples:shifts.length,trustedInputObserved,fieldCWV:false,inp:null};
+  }};
+}
+function assertFishingLabEvidence(lab,canonical,width){
+  assert.ok(lab,"missing baseline lab observation");
+  assert.equal(lab.provenance,"single-synthetic-navigation-pre-trusted-input");
+  assert.equal(lab.navigationUrl,canonical);assert.ok(Math.abs(lab.viewport-width)<=8);
+  assert.deepEqual(lab.supported,["largest-contentful-paint","layout-shift"]);
+  for(const value of [lab.observedUntil,lab.responseStart,lab.lcp,lab.cls])assert.ok(Number.isFinite(value),"non-finite lab metric");
+  assert.ok(lab.responseStart>0&&lab.lcp>=lab.responseStart&&lab.observedUntil>=lab.lcp);
+  assert.ok(lab.cls>=0&&Number.isSafeInteger(lab.layoutShiftSamples)&&lab.layoutShiftSamples>=0);
+  assert.ok(Number.isSafeInteger(lab.lcpSamples)&&lab.lcpSamples>0&&lab.lcpDetail?.startTime===lab.lcp&&Number.isFinite(lab.lcpDetail?.size)&&lab.lcpDetail.size>0);
+  if(lab.layoutShiftSamples===0)assert.equal(lab.cls,0);
+  assert.equal(lab.trustedInputObserved,false,"lab capture must precede trusted input");
+  assert.equal(lab.fieldCWV,false);assert.equal(lab.inp,null);
+  return lab;
+}
+async function readFishingLab(page,canonical,width){
+  return assertFishingLabEvidence(await page.evaluate(()=>window.__tdFishingLabWitness?.snapshot()??null),canonical,width);
 }
 // Compare actual canonical destinations, not their relative/absolute spelling.
 function hubLinkWitness({html,expected,canonical,mountedBase}) {
@@ -60,6 +107,72 @@ function hubLinkWitness({html,expected,canonical,mountedBase}) {
     scripts:[...document.querySelectorAll("script[src],link[rel=modulepreload][href]")].map(x=>x.getAttribute("src")||x.getAttribute("href")).filter(Boolean).slice(0,100),
     rootHydrated:document.documentElement.dataset.tdRootHydrated??null};
 }
+
+/** Inspect the original document and the mounted document, without another navigation. */
+function fishingMetadataWitness({html,canonical,reciprocal,itemPrefix,itemSelector}){
+  const absolute=(raw)=>{try{return new URL(raw,canonical).href;}catch{return "";}};
+  const read=(doc)=>{
+    const head=doc.querySelector("head"),main=doc.querySelector("main");
+    const text=(el)=>(el?.textContent??"").trim();
+    const titles=[...(head?.querySelectorAll("title")??[])].map(text);
+    const descriptions=[...(head?.querySelectorAll('meta[name="description"]')??[])].map(n=>n.getAttribute("content")??"");
+    const canonicals=[...(head?.querySelectorAll('link[rel="canonical"]')??[])].map(n=>n.getAttribute("href")??"");
+    const robots=[...(head?.querySelectorAll('meta[name="robots"],meta[name="googlebot"]')??[])].map(n=>({name:n.getAttribute("name"),content:n.getAttribute("content")??""}));
+    const h1s=[...(main?.querySelectorAll("h1")??[])].map(text);
+    const reciprocalLinks=[...(main?.querySelectorAll("a[href]")??[])].filter(n=>absolute(n.getAttribute("href"))===reciprocal).length;
+    const visibleItems=[...(main?.querySelectorAll(itemSelector)??[])].map(n=>({url:absolute(n.getAttribute("href")),name:text(n)}));
+    const nodes=[],schemaErrors=[];
+    const collect=(value)=>{
+      if(Array.isArray(value)){for(const item of value)collect(item);return;}
+      if(!value||typeof value!=="object"){schemaErrors.push("Non-object JSON-LD root");return;}
+      if(value["@type"])nodes.push(value);
+      if(value["@graph"]!==undefined)collect(value["@graph"]);
+    };
+    for(const n of doc.querySelectorAll('script[type="application/ld+json"]')){
+      try{collect(JSON.parse(n.textContent??""));}catch(error){schemaErrors.push(String(error));}
+    }
+    const types=(node)=>Array.isArray(node["@type"])?node["@type"]:[node["@type"]];
+    const list=(kind)=>nodes.filter(n=>types(n).includes(kind));
+    const collections=list("CollectionPage").map(n=>({url:n.url??"",description:n.description??""}));
+    const itemLists=list("ItemList").map(n=>{
+      const items=Array.isArray(n.itemListElement)?n.itemListElement:[];
+      const urls=items.map(e=>absolute(e?.url));
+      const valid=items.every((e,i)=>typeof e?.name==="string"&&e.name.trim()&&e.position===i+1&&typeof e.url==="string"&&urls[i].startsWith(itemPrefix)&&!new URL(urls[i]).search&&!new URL(urls[i]).hash);
+      return {count:items.length,unique:new Set(urls).size,declared:n.numberOfItems??null,valid,items:items.map((entry,i)=>({url:urls[i],name:entry?.name?.trim()??""}))};
+    });
+    const breadcrumbs=list("BreadcrumbList").map(n=>{
+      const items=Array.isArray(n.itemListElement)?n.itemListElement:[];
+      return {count:items.length,last:items.length?absolute(items.at(-1).item?.["@id"]??items.at(-1).item):"",valid:items.every((e,i)=>e?.position===i+1&&typeof e.name==="string"&&e.name.trim())};
+    });
+    return {titles,descriptions,canonicals,robots,h1s,reciprocalLinks,visibleItems,types:nodes.flatMap(types),collections,itemLists,breadcrumbs,schemaErrors};
+  };
+  return {original:read(new DOMParser().parseFromString(html,"text/html")),mounted:read(document)};
+}
+function assertFishingMetadataEvidence(witness,expected){
+  for(const [view,w] of Object.entries(witness)){
+    assert.deepEqual(w.titles,[expected.title],view+": exact complete search title");
+    assert.deepEqual(w.descriptions,[expected.description],view+": exact complete search description");
+    assert.deepEqual(w.canonicals,[expected.canonical],view+": canonical");
+    assert.deepEqual(w.h1s,[expected.h1],view+": one main H1");
+    assert.equal(w.robots.length,2,view+": explicit robots and googlebot");
+    for(const n of ["robots","googlebot"]){
+      const values=w.robots.filter(r=>r.name===n);assert.equal(values.length,1,view+": duplicate/missing "+n);
+      assert.match(values[0].content,/(^|,\s*)index(,|$)/i);
+      assert.match(values[0].content,/(^|,\s*)follow(,|$)/i);
+      assert.doesNotMatch(values[0].content,/noindex|nofollow/i);
+    }
+    assert.ok(w.reciprocalLinks>0,view+": missing reciprocal main-content link");
+    assert.deepEqual(w.schemaErrors,[],view+": invalid JSON-LD");
+    assert.deepEqual(w.collections,[{url:expected.canonical,description:expected.description}],view+": canonical CollectionPage/description parity");
+    assert.equal(w.itemLists.length,1,view+": one ItemList");
+    const list=w.itemLists[0];assert.ok(list.valid&&list.count>=expected.minItems&&list.unique===list.count&&(list.declared===null||list.declared===list.count),view+": invalid or duplicate canonical ItemList entries");
+    if(expected.exactItems!==undefined)assert.equal(list.count,expected.exactItems,view+": ItemList/live card parity");
+    assert.deepEqual(list.items,w.visibleItems,view+": ItemList must match the reader-visible canonical card identities, names and order");
+    assert.deepEqual(w.breadcrumbs,[{count:expected.breadcrumbCount,last:expected.canonical,valid:true}],view+": Breadcrumb canonical parity");
+  }
+  assert.deepEqual(witness.original.itemLists[0].items,witness.mounted.itemLists[0].items,"SSR to mounted ItemList identities changed");
+}
+
 // Observe the existing root hydration marker rather than accepting only streamed SSR.
 // Mutation callbacks and the root event are observations, not a claim about every
 // unobservable intermediate React operation. Retain counters beyond the sample cap.
@@ -110,6 +223,8 @@ const browser = await chromium.launch({
   headless: true, args: ["--no-sandbox", "--disable-dev-shm-usage"],
 });
 const results = [], failures = [];
+const sourceWitnesses=JSON.parse(await readFile(new URL("./fishing-access-source-witnesses.json",import.meta.url),"utf8"));
+const exactAlternateRows=Object.entries(sourceWitnesses).flatMap(([lake,rows])=>Object.entries(rows).filter(([,w])=>w.readerUrl||w.url).map(([name,w])=>({lake,name,url:w.readerUrl||w.url,sourceCheckedAt:w.sourceCheckedAt})));
 const receipt=parseFishingReceipt(process.env),documentObservations=[];let nativeDocumentWitness=null;
 const cases = [
   { name: "desktop", viewport: { width: 1366, height: 900 }, mobile: false },
@@ -124,7 +239,7 @@ async function listed(page, site, type) {
       [...card.querySelectorAll("h2")].some(h => normalize(h.textContent) === site));
     if (cards.length !== 1) return false;
     const card = cards[0];
-    const source = [...card.querySelectorAll("a")].find(a => /TPWD source and conditions/.test(a.textContent ?? ""));
+    const source = [...card.querySelectorAll("a")].find(a => /Source and conditions/.test(a.textContent ?? ""));
     const kind = normalize(card.querySelector("p.eyebrow")?.textContent).toLowerCase();
     if (!source || !kind) return false;
     return { count: cards.length, kind, source: source.getAttribute("href") };
@@ -164,6 +279,7 @@ for (const { name, viewport, mobile } of cases) {
   await context.route(/googletagmanager|google-analytics|facebook\.com\/tr|\/api\/track/i, route => route.abort());
   const page = await context.newPage();
   const documents=observeFishingDocuments(page,origin,receipt);documentObservations.push({name,documents});
+  await page.addInitScript(installFishingLabWitness);
   await page.addInitScript(() => {
     // Simulate a visitor choosing a pier in the real SSR form, before React
     // can replace the control. Seed only the first visit of this viewport.
@@ -215,18 +331,28 @@ for (const { name, viewport, mobile } of cases) {
     ]) await listed(page, site, kind);
     const measured=await measureFishingDocument(page,resp);
     await assertIndexableDocument(page,resp,canonical);
+    const alternatePrimaryLinks=await page.evaluate(rows=>rows.map(({lake,name,url,sourceCheckedAt})=>{
+      const cards=[...document.querySelectorAll("article")].filter(a=>a.querySelector("h2")?.textContent?.trim()===name&&[...a.querySelectorAll("a[href]")].some(l=>l.getAttribute("href")==="/fishing/lakes/"+lake));
+      return {lake,name,url,sourceCheckedAt,actual:cards.length===1?[...cards[0].querySelectorAll("a[href]")].find(a=>/Source and conditions/.test(a.textContent??""))?.getAttribute("href"):null,count:cards.length,date:cards[0]?.querySelector("time[data-fishing-source-date]")?.getAttribute("datetime")??null,datedClosure:!!cards[0]&&/December 29, 2026/.test(cards[0].innerText)&&/closed due to low lake level/i.test(cards[0].innerText)};
+    }),exactAlternateRows);
+    assert.ok(alternatePrimaryLinks.length>0);
+    for(const row of alternatePrimaryLinks){assert.equal(row.count,1,name+": exact facility row missing or duplicated: "+row.name);assert.equal(row.actual,row.url,name+": wrong reviewed official source: "+row.name);if(row.sourceCheckedAt){assert.equal(row.date,row.sourceCheckedAt,name+": wrong reviewed closure source date: "+row.name);assert.ok(row.datedClosure,name+": missing visible dated low-water closure: "+row.name);}}
     const sourceDates=await page.locator("time[data-fishing-source-date]").evaluateAll(nodes=>nodes.map(x=>({day:x.getAttribute("datetime"),text:x.textContent})));
     assert.ok(sourceDates.length>0,"expected actual evidenced source dates on stocked directory");
     assert.ok(sourceDates.every(x=>/^\d{4}-\d{2}-\d{2}$/.test(x.day)&&x.text===x.day&&new Date(x.day).toISOString().slice(0,10)===x.day&&x.day<=new Date().toISOString().slice(0,10)),"invalid visible source date");
     const ssrDates=[...measured.html.matchAll(/<time\b([^>]*)>(\d{4}-\d{2}-\d{2})<\/time>/gi)].filter(m=>/\bdata-fishing-source-date(?:=|\s|$)/i.test(m[1])).map(m=>({day:m[1].match(/\bdatetime="(\d{4}-\d{2}-\d{2})"/i)?.[1],text:m[2]}));
     assert.deepEqual(ssrDates,sourceDates,"source evidence dates must survive hydration unchanged");
+    const labPerformance=await readFishingLab(page,canonical,viewport.width);
     const accessAudit=await inspectA11y(page);
     const before = await page.evaluate(() => ({
       width: document.documentElement.scrollWidth, viewport: window.innerWidth,
-      count: document.querySelectorAll("article").length,
+      count: document.querySelectorAll("main article h2 a[href]").length,
     }));
     assert.ok(before.width <= before.viewport + 8, name + ": horizontal page overflow");
     assert.ok(before.count >= 300, name + ": unexpectedly small source-backed access directory");
+    assert.equal(sourceDates.length,before.count,name+": every visible access facility must retain its evidenced source date");
+    const metadata=await page.evaluate(fishingMetadataWitness,{html:measured.html,canonical,reciprocal:origin+"/fishing",itemPrefix:canonical+"/",itemSelector:"article h2 a[href]"});
+    assertFishingMetadataEvidence(metadata,{canonical,title:"Texas Fishing Access — Ramps, Marinas, Shore & Kayak Launches",description:"Find Texas fishing access by lake: boat ramps, marinas, shore sites, piers and kayak launches, with source dates and official condition links.",h1:"Texas Fishing Access",minItems:300,exactItems:before.count,breadcrumbCount:3});
     await page.screenshot({ path: output + "/" + name + "-directory.png", fullPage: false, animations: "disabled" });
 
     const tests = [
@@ -269,7 +395,7 @@ for (const { name, viewport, mobile } of cases) {
     }
     assert.deepEqual(jsErrors, [], name + ": uncaught JavaScript exceptions");
     const documentWitness=verifyFishingDocuments(documents,origin,receipt,["/fishing/access",...(!mobile?["/fishing/access/lake-lavon-clear-lake-park"]:[])]);
-    results.push({ viewport: name, documentWitness, renderedFacilities: before.count, htmlBytes:measured.htmlBytes,navigationSizes:measured.navigationSizes,sourceDateCount:sourceDates.length,a11y:accessAudit,canonical, browserFilters: true, earlySelectionPreserved: true, sourceLinks: true, noOverflow: true, errors: jsErrors });
+    results.push({ viewport: name, documentWitness, renderedFacilities: before.count, htmlBytes:measured.htmlBytes,navigationSizes:measured.navigationSizes,sourceDateCount:sourceDates.length,alternatePrimaryLinks,metadata,labPerformance,a11y:accessAudit,canonical, browserFilters: true, earlySelectionPreserved: true, sourceLinks: true, noOverflow: true, errors: jsErrors });
     if(accessAudit.violations.length) failures.push(name+" access WCAG A/AA automated violations: "+JSON.stringify(accessAudit.violations));
   } catch (error) {
     failures.push(name + ": " + String(error) + "; errors=" + jsErrors.join(";"));
@@ -318,6 +444,7 @@ for(const {name,viewport,mobile} of cases){
   await context.route(/googletagmanager|google-analytics|facebook\.com\/tr|\/api\/track/i,route=>route.abort());
   const page=await context.newPage(), docs=observeFishingDocuments(page,origin,receipt),errors=[];
   documentObservations.push({name:"hub-"+name,documents:docs});
+  await page.addInitScript(installFishingLabWitness);
   await page.addInitScript(installHubHydrationWitness,{expected:hubExpected,canonical:origin+"/fishing"});
   page.on("pageerror",e=>errors.push(String(e)));
   try{
@@ -346,9 +473,12 @@ for(const {name,viewport,mobile} of cases){
       assert.ok(measured.html.includes(needle)||measured.html.includes(needle.replaceAll("'","&#x27;")),"missing SSR source/visitor guidance "+needle);
       assert.ok((await page.locator("body").innerText()).includes(needle),"missing visible source/visitor guidance "+needle);
     }
+    const metadata=await page.evaluate(fishingMetadataWitness,{html:measured.html,canonical:origin+"/fishing",reciprocal:origin+"/fishing/access",itemPrefix:origin+"/fishing/lakes/",itemSelector:'section[aria-labelledby="featured-lakes"] article h3 a[href]'});
+    assertFishingMetadataEvidence(metadata,{canonical:origin+"/fishing",title:"Texas Fishing Guide | Lakes & Species | Texas Defined",description:"Explore Texas fishing lake by lake, with sourced lake facts, target species, seasonal patterns, access facilities, regulations and trip planning.",h1:"Fishing in Texas",minItems:6,exactItems:6,breadcrumbCount:2});
+    const labPerformance=await readFishingLab(page,origin+"/fishing",viewport.width);
     const a11y=await inspectA11y(page);
     const witness=verifyFishingDocuments(docs,origin,receipt,["/fishing"]);
-    hubReaders.push({viewport:name,htmlBytes:measured.htmlBytes,navigationSizes:measured.navigationSizes,links:expected,a11y,errors,witness});
+    hubReaders.push({viewport:name,htmlBytes:measured.htmlBytes,navigationSizes:measured.navigationSizes,links:expected,metadata,labPerformance,a11y,errors,witness});
     if(a11y.violations.length||errors.length)failures.push("hub "+name+" WCAG/browser defects "+JSON.stringify({a11y,errors}));
     await page.screenshot({path:output+"/hub-"+name+".png",fullPage:false,animations:"disabled"});
     attempt.hydrationTrace=await page.evaluate(()=>window.__tdFishingHubHydrationWitness.finish());
@@ -366,8 +496,41 @@ for(const {name,viewport,mobile} of cases){
   }
   finally{await context.close();}
 }
+
+const fortParkerReaders=[];
+const fortParkerPaths=["/fishing/lakes/fort-parker-state-park-lake","/destination/fort-parker-state-park"];
+for(const {name,viewport,mobile} of cases){
+  const context=await browser.newContext({viewport,isMobile:mobile,hasTouch:mobile});
+  await context.route(/googletagmanager|google-analytics|facebook\.com\/tr|\/api\/track/i,route=>route.abort());
+  const page=await context.newPage(),docs=observeFishingDocuments(page,origin,receipt),errors=[];
+  documentObservations.push({name:"fort-parker-"+name,documents:docs});
+  page.on("pageerror",e=>errors.push(String(e)));
+  try{
+    const checks=[];
+    for(const path of fortParkerPaths){
+      const response=await page.goto(origin+path,{waitUntil:"domcontentloaded",timeout:45000});
+      assert.equal(response?.status(),200);
+      await page.waitForFunction(()=>document.documentElement.dataset.tdRootHydrated==="1",{},{timeout:30000});
+      await page.waitForFunction(()=>/December 29, 2026/.test(document.querySelector("main")?.innerText??""),{},{timeout:30000});
+      const visible=await page.locator("main").innerText();
+      for(const re of [/December 29, 2026/,/Navasota/i,/kayak/i,/canoe/i,/closed/i,/low lake level/i,/both fishing piers/i]){
+        assert.match(visible,re,path+": missing current visitor safety notice");
+      }
+      const source=await page.locator('main a[href]').evaluateAll(links=>links.some(a=>{try{const u=new URL(a.href);return u.origin==="https://tpwd.texas.gov"&&u.pathname.replace(/\/$/,"")==="/state-parks/fort-parker/alert";}catch{return false;}}));
+      assert.equal(source,true,path+": missing direct primary alert link");
+      assert.equal(await page.locator('link[rel="canonical"]').getAttribute("href"),"https://texasdefined.com"+path);
+      await assertSettledResponsiveLayout(page,viewport.width,"Fort Parker "+name);
+      await page.screenshot({path:output+"/fort-parker-"+name+"-"+(path.startsWith("/fishing")?"lake":"park")+".png",fullPage:false,animations:"disabled"});
+      checks.push({path,source:true,datedLowWaterClosure:true,piersClosed:true});
+    }
+    assert.deepEqual(errors,[]);
+    const witness=verifyFishingDocuments(docs,origin,receipt,fortParkerPaths);
+    fortParkerReaders.push({viewport:name,checks,documentWitness:witness,errors});
+  }catch(error){failures.push("Fort Parker "+name+": "+String(error));}
+  finally{await context.close();}
+}
 await browser.close();
-const report = { checkedAt: new Date().toISOString(), origin, canonical, receipt, documentObservations, results, hubReaders, hubAttempts, nativeNoJavaScript, nativeDocumentWitness, failures, conditions: "Ordinary public URL; observed apex document responses are Worker-bound, no separate closing request or direct-origin claim; real desktop/mobile Chrome; retained streamed select, source-labeled access rows, four filters, detail isolation and native form submission without JavaScript" };
+const report = { checkedAt: new Date().toISOString(), origin, canonical, receipt, documentObservations, results, hubReaders, hubAttempts, fortParkerReaders, nativeNoJavaScript, nativeDocumentWitness, failures, conditions: "Ordinary public URL; observed apex document responses are Worker-bound, no separate closing request or direct-origin claim; real desktop/mobile Chrome; retained streamed select, source-labeled access rows, four filters, detail isolation and native form submission without JavaScript" };
 await writeFile(output + "/report.json", JSON.stringify(report, null, 2) + "\n");
 console.log(JSON.stringify(report));
 assert.deepEqual(failures, [], "Fishing access real-browser acceptance failed");

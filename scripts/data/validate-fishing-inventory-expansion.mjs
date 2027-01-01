@@ -162,6 +162,8 @@ assert.ok(reportRoute.includes('fishingReportFreshness(entry.report) === "curren
 assert.ok(reportSitemap.includes('fishingReportFreshness(report) === "current"'), "Historical report sitemap exclusion missing");
 assert.ok(read("src/components/fishing/FishingReportDirectory.tsx").includes("weekly fishing reports are currently paused"));
 const officialWitnesses = JSON.parse(read("scripts/ci/fishing-access-source-witnesses.json"));
+const exactReviewedAlternateUrls = new Set(["https://www.swf-wc.usace.army.mil/belton/Recreation/Boating/Boatramps.shtml","https://www.swf-wc.usace.army.mil/belton/Recreation/Boating/Marinas.shtml","https://tpwd.texas.gov/fishboat/fish/recreational/lakes/lop/access2.phtml","https://weatherfordtx.gov/3223/The-Boardwalk-at-Lake-Weatherford"]);
+const officialAlternateOrigins = new Set(["https://tpwd.texas.gov", "https://www.sweetwatertx.gov"]);
 assert.ok(Object.keys(officialWitnesses).length >= 15, "Previously detected name-only false positives need exact primary-source witnesses");
 for (const [lakeId, sites] of Object.entries(officialWitnesses)) {
   assert.ok(statewide.includes(`slug: "${lakeId}"`), lakeId + ": reviewed lake missing from source registry");
@@ -169,7 +171,9 @@ for (const [lakeId, sites] of Object.entries(officialWitnesses)) {
     assert.ok(statewide.includes(`name:"${editorialName}"`) || statewide.includes(`name: "${editorialName}"`), lakeId + ": obsolete source identity " + editorialName);
     assert.ok(typeof proof.name === "string" && proof.name.length >= 3, lakeId + ": missing agency's official facility name");
     assert.ok(!proof.requires || proof.requires.every((text) => typeof text === "string" && text.length >= 4), lakeId + ": invalid source fact witness");
-    if (proof.url) assert.ok(["https://tpwd.texas.gov", "https://www.sweetwatertx.gov"].includes(new URL(proof.url).origin), lakeId + ": alternate witness must be an approved official source");
+    for (const url of [proof.url, proof.readerUrl].filter(Boolean)) assert.ok(officialAlternateOrigins.has(new URL(url).origin) || exactReviewedAlternateUrls.has(url), lakeId + ": alternate witness must be an approved official source");
+    if (proof.readerUrl) assert.ok(lakeId === "fort-parker-state-park-lake" && editorialName === "Fort Parker State Park lake boat ramp and dock" && proof.readerUrl === "https://tpwd.texas.gov/state-parks/fort-parker/alert", "Reader-only override must point to the exact specifically reviewed Fort Parker day-use ramp closure.");
+    if (proof.sourceCheckedAt) assert.ok(lakeId === "fort-parker-state-park-lake" && ["Fort Parker State Park lake boat ramp and dock","Navasota River ramp — different water access"].includes(editorialName) && (proof.readerUrl || proof.url) === "https://tpwd.texas.gov/state-parks/fort-parker/alert" && proof.sourceCheckedAt === "2026-12-29", "Only the two verified Fort Parker alert rows receive the new exact source observation date.");
   }
 }
 const inventoryMonitor = read("scripts/ci/audit-fishing-inventory-sources.mjs");

@@ -167,7 +167,7 @@ if (fortParkerStart < 0) fail("Fort Parker Lake must remain independently regist
 const fortParkerEnd = files.network.indexOf("\n  },", fortParkerStart);
 const fortParkerGuide = files.network.slice(fortParkerStart, fortParkerEnd);
 for (const token of [
-  "fort_parker", "2016", "2026", "2027", "motorized launching",
+  "fort_parker", "2016", "2026", "2027", "December 29, 2026", "boat ramps", "kayak/canoe rentals",
   "fishing piers", "burn ban", "Navasota River", "Lake Springfield",
   "campingUrl:", "liveDataNote:",
 ]) requireText(fortParkerGuide, token, "Fort Parker Lake source/access warning missing " + token);
@@ -175,7 +175,7 @@ const parkStart = files.fortParkerPark.indexOf('"fort-parker-state-park": {');
 if (parkStart < 0) fail("Fort Parker park curation missing");
 const parkEnd = files.fortParkerPark.indexOf('"galveston-island-state-park": {', parkStart);
 const fortParkerPark = files.fortParkerPark.slice(parkStart, parkEnd);
-for (const token of ["Fort Parker Lake", "low water", "both fishing piers", "burn ban", "May 2027", "Navasota River"]) {
+for (const token of ["Fort Parker Lake", "low lake level", "Both fishing piers", "burn ban", "May 2027", "Navasota River", "December 29, 2026", "kayak/canoe rentals"]) {
   requireText(fortParkerPark, token, "Fort Parker state-park destination lost its active operator warning " + token);
 }
 

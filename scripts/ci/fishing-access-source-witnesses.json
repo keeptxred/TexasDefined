@@ -103,14 +103,20 @@
       "name": "Fort Parker State Park",
       "requires": [
         "Boat ramp and dock available"
-      ]
+      ],
+      "readerUrl": "https://tpwd.texas.gov/state-parks/fort-parker/alert",
+      "sourceCheckedAt": "2026-12-29"
     },
     "Navasota River ramp — different water access": {
-      "name": "Navasota River boat ramp",
+      "name": "Navasota boat ramp",
       "url": "https://tpwd.texas.gov/state-parks/fort-parker/alert",
       "requires": [
-        "closed from Oct. 19, 2026 to Jan. 10, 2027"
-      ]
+        "Dec. 29, 2026",
+        "day-use boat ramp",
+        "kayak and canoe rentals",
+        "closed due to low lake level"
+      ],
+      "sourceCheckedAt": "2026-12-29"
     },
     "Park lake shoreline / campground bank fishing": {
       "name": "fish from shore on our lakes",
@@ -217,6 +223,369 @@
       "name": "Sunset Park",
       "requires": [
         "Small craft only"
+      ]
+    }
+  },
+  "lake-abilene": {
+    "Lake Abilene Dam ramp — closed under drought alert": {
+      "name": "A: Dam",
+      "requires": [
+        "Lake Abilene",
+        "Dam Take FM 89"
+      ]
+    },
+    "Lake Abilene Creek ramp — closed under drought alert": {
+      "name": "B: Creek",
+      "requires": [
+        "Lake Abilene",
+        "Creek Take FM 89"
+      ]
+    }
+  },
+  "bachman-lake": {
+    "Shorecrest Drive municipal boat ramp": {
+      "name": "Shorecrest Drive ramp",
+      "requires": [
+        "City of Dallas"
+      ]
+    },
+    "Bachman Lake public bank-fishing shoreline": {
+      "name": "Most of the shoreline is available for bank fishing",
+      "requires": [
+        "Bachman Lake",
+        "one public boat ramp"
+      ]
+    }
+  },
+  "lake-bastrop": {
+    "Lake Bastrop North Shore Park": {
+      "name": "North Shore Park",
+      "requires": [
+        "FM 1441",
+        "Lower Colorado River Authority"
+      ]
+    },
+    "Lake Bastrop South Shore Park": {
+      "name": "South Shore Park",
+      "requires": [
+        "South Shore Road",
+        "Lower Colorado River Authority"
+      ]
+    }
+  },
+  "belton-lake": {
+    "Cedar Ridge Park": {
+      "name": "Cedar Ridge Park",
+      "url": "https://www.swf-wc.usace.army.mil/belton/Recreation/Boating/Boatramps.shtml",
+      "requires": [
+        "reserved for campers only"
+      ]
+    },
+    "Temple's Lake Park": {
+      "name": "Temple's Lake Park",
+      "url": "https://www.swf-wc.usace.army.mil/belton/Recreation/Boating/Boatramps.shtml",
+      "requires": [
+        "north and the south ramp"
+      ]
+    },
+    "Arrowhead Point": {
+      "name": "Arrowhead Point",
+      "url": "https://www.swf-wc.usace.army.mil/belton/Recreation/Boating/Boatramps.shtml",
+      "requires": [
+        "Boat ramps at Belton Lake"
+      ]
+    },
+    "Belton Lake Outdoor Recreation Area (BLORA)": {
+      "name": "Belton Lake Outdoor Recreation Area (BLORA)",
+      "url": "https://www.swf-wc.usace.army.mil/belton/Recreation/Boating/Boatramps.shtml",
+      "requires": [
+        "Fort Cavazos MWR"
+      ]
+    },
+    "Iron Bridge Park": {
+      "name": "Iron Bridge Park",
+      "url": "https://www.swf-wc.usace.army.mil/belton/Recreation/Boating/Boatramps.shtml",
+      "requires": [
+        "14 foot flat bottom boat"
+      ]
+    },
+    "Lakeaire Access Point": {
+      "name": "Lakeaire Access Point",
+      "url": "https://www.swf-wc.usace.army.mil/belton/Recreation/Boating/Boatramps.shtml",
+      "requires": [
+        "Lakeaire subdivision",
+        "Bell County"
+      ]
+    },
+    "Live Oak Ridge Park": {
+      "name": "Live Oake Ridge Park",
+      "url": "https://www.swf-wc.usace.army.mil/belton/Recreation/Boating/Boatramps.shtml",
+      "requires": [
+        "reserved for camper use only"
+      ]
+    },
+    "McGregor Park": {
+      "name": "McGregor Park",
+      "url": "https://www.swf-wc.usace.army.mil/belton/Recreation/Boating/Boatramps.shtml",
+      "requires": [
+        "will close during low lake levels"
+      ]
+    },
+    "Owl Creek Park": {
+      "name": "Owl Creek Park",
+      "url": "https://www.swf-wc.usace.army.mil/belton/Recreation/Boating/Boatramps.shtml",
+      "requires": [
+        "shallow area"
+      ]
+    },
+    "Frank's Marina": {
+      "name": "Frank's Marina",
+      "url": "https://www.swf-wc.usace.army.mil/belton/Recreation/Boating/Marinas.shtml",
+      "requires": [
+        "Belton Lakeview Park",
+        "FM 439"
+      ]
+    },
+    "North Point Marina": {
+      "name": "North Point Marina",
+      "url": "https://www.swf-wc.usace.army.mil/belton/Recreation/Boating/Marinas.shtml",
+      "requires": [
+        "Cedar Ridge Park"
+      ]
+    },
+    "Morgan's Point Resort Marina": {
+      "name": "Morgan's Point Resort Marina",
+      "url": "https://www.swf-wc.usace.army.mil/belton/Recreation/Boating/Marinas.shtml",
+      "requires": [
+        "Marinas at Belton Lake"
+      ]
+    },
+    "BLORA Marina": {
+      "name": "Belton Lake Outdoor Recreation Area Marina",
+      "url": "https://www.swf-wc.usace.army.mil/belton/Recreation/Boating/Marinas.shtml",
+      "requires": [
+        "Fort Cavazos"
+      ]
+    }
+  },
+  "brady-creek-reservoir": {
+    "City Park at Dam public boat ramp": {
+      "name": "City Park at Dam",
+      "requires": [
+        "FM 2028",
+        "Boat ramp is good at high water levels"
+      ]
+    }
+  },
+  "lake-bridgeport": {
+    "US 380 Bridge Ramp": {
+      "name": "US 380 Bridge",
+      "requires": [
+        "Runaway Bay",
+        "not usable at high water levels"
+      ]
+    },
+    "Dam Site Ramp": {
+      "name": "Dam Site",
+      "requires": [
+        "FM 1658",
+        "Tarrant Regional Water District"
+      ]
+    }
+  },
+  "lake-casa-blanca": {
+    "Lake Casa Blanca International State Park": {
+      "name": "Lake Casa Blanca State Park",
+      "requires": [
+        "Bob Bullock Loop",
+        "ADA-accessible fishing pier"
+      ]
+    }
+  },
+  "granger-lake": {
+    "San Gabriel Wildlife Management Area launch": {
+      "name": "San Gabriel Wildlife Management Area",
+      "requires": [
+        "suitable for canoes and jon boats only, no trailers"
+      ]
+    }
+  },
+  "lake-o-the-pines": {
+    "Cedar Springs Ramp": {
+      "name": "Cedar Springs Ramp",
+      "url": "https://tpwd.texas.gov/fishboat/fish/recreational/lakes/lop/access2.phtml",
+      "requires": [
+        "Launch fee required",
+        "US Army Corps of Engineers"
+      ]
+    },
+    "Brushy Creek Campground": {
+      "name": "Brushy Creek Park",
+      "url": "https://tpwd.texas.gov/fishboat/fish/recreational/lakes/lop/access2.phtml",
+      "requires": [
+        "FM 3001",
+        "US Army Corps of Engineers"
+      ]
+    }
+  },
+  "medina-lake": {
+    "Red Cove Camp private launch": {
+      "name": "Red Cove Camp",
+      "requires": [
+        "FM 1283",
+        "Privately operated"
+      ]
+    },
+    "Bandera County Park Road 37 launch": {
+      "name": "Park Road 37",
+      "requires": [
+        "Plum Creek Cove",
+        "Bandera County"
+      ]
+    }
+  },
+  "lake-meredith": {
+    "Spring Canyon fishing pier": {
+      "name": "ADA-accessible fishing pier at Spring Canyon",
+      "requires": [
+        "Lake Meredith",
+        "National Park Service"
+      ]
+    }
+  },
+  "ray-roberts-lake": {
+    "Buck Creek Park": {
+      "name": "Buck Creek",
+      "requires": [
+        "US 377",
+        "634.7 ft"
+      ]
+    },
+    "Isle du Bois State Park Unit": {
+      "name": "State Park, Isle du Bois Unit",
+      "requires": [
+        "639.75 ft"
+      ]
+    },
+    "Johnson Branch State Park Unit": {
+      "name": "State Park, Johnson Branch Unit",
+      "requires": [
+        "636.2 ft"
+      ]
+    }
+  },
+  "e-v-spence-reservoir": {
+    "Wildcat Recreation Area historic concrete ramp": {
+      "name": "Wildcat Recreation Area",
+      "requires": [
+        "Wildcat Marina"
+      ]
+    },
+    "Paint Creek Recreation Area historic concrete ramp": {
+      "name": "Paint Creek",
+      "requires": [
+        "Paint Creek Marina"
+      ]
+    },
+    "Rough Creek Recreation Area — closed": {
+      "name": "Rough Creek",
+      "requires": [
+        "Rough Creek CLOSED AT PRESENT"
+      ]
+    },
+    "South End of Robert Lee Dam bank access": {
+      "name": "South End of Dam",
+      "requires": [
+        "Bank access only",
+        "Texas Highway 158"
+      ]
+    },
+    "North End of Robert Lee Dam bank access": {
+      "name": "North End of Dam",
+      "requires": [
+        "Bank access only",
+        "FM 1904"
+      ]
+    }
+  },
+  "lake-stamford": {
+    "Stamford Marina — Stamford Park": {
+      "name": "Stamford Marina",
+      "requires": [
+        "Stamford Park",
+        "FM 2976"
+      ]
+    },
+    "Anchor Marina — Silo Scott Memorial Park": {
+      "name": "Anchor Marina",
+      "requires": [
+        "Silo Scott Memorial Park",
+        "FM 3495"
+      ]
+    }
+  },
+  "lake-tyler": {
+    "Concession #1 / Lake Tyler Marina (WEST)": {
+      "name": "Concession #1 /Lake Tyler Marina",
+      "requires": [
+        "Lake Tyler West",
+        "Tyler West Dam Road"
+      ]
+    },
+    "Hill Creek Park (WEST)": {
+      "name": "Hill Creek Park",
+      "requires": [
+        "South Hill Creek Road"
+      ]
+    },
+    "Old #2 / Chapman Park (WEST)": {
+      "name": "Old #2/Chapman Park",
+      "requires": [
+        "CR 2127"
+      ]
+    },
+    "Fritz & Opal's Barge (WEST fishing ONLY)": {
+      "name": "Fritz & Opal's Barge",
+      "requires": [
+        "Good access for anglers without boats"
+      ]
+    },
+    "East Side Park #4 (WEST bank access)": {
+      "name": "East Side Park #4",
+      "requires": [
+        "eastern shore of Lake Tyler West",
+        "Bank access"
+      ]
+    },
+    "Highway 64 Ramp — EAST": {
+      "name": "Highway 64 Ramp",
+      "requires": [
+        "cross first lake bridge",
+        "parking for 60 vehicles"
+      ]
+    }
+  },
+  "lake-weatherford": {
+    "Weatherford Marina improved trailer ramp": {
+      "name": "Weatherford Marina",
+      "requires": [
+        "Improved ramp suitable for all boat types"
+      ]
+    },
+    "Floating Boardwalk — East Lake Drive trailhead": {
+      "name": "2864 East Lake Drive",
+      "url": "https://weatherfordtx.gov/3223/The-Boardwalk-at-Lake-Weatherford",
+      "requires": [
+        "The Boardwalk at Lake Weatherford",
+        "1198 West Lake Drive"
+      ]
+    },
+    "Floating Boardwalk — West Lake Drive trailhead": {
+      "name": "1198 West Lake Drive",
+      "url": "https://weatherfordtx.gov/3223/The-Boardwalk-at-Lake-Weatherford",
+      "requires": [
+        "The Boardwalk at Lake Weatherford",
+        "2864 East Lake Drive"
       ]
     }
   }
