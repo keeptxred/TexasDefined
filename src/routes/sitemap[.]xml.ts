@@ -32,7 +32,7 @@ function getPrimarySitemapEdgeCache(): EdgeCache | null {
   return (globalThis as unknown as { caches?: { default?: EdgeCache } }).caches?.default ?? null;
 }
 
-function primarySitemapCacheRequest(request: Request): Request {
+function primarySitemapCacheRequest(request: Request, canIndexEmergency: boolean): Request {
   const cacheUrl = new URL(request.url);
   // Use a content-versioned *internal* cache key: otherwise a Worker deploy can
   // serve a previous sitemap edge-cache object with an obsolete deer lastmod.
@@ -74,7 +74,7 @@ function primarySitemapCacheRequest(request: Request): Request {
   // must produce a fresh key without changing public lastmod dates or purging caches.
   cacheUrl.searchParams.set("article-original-value-holds", JSON.stringify([...ARTICLE_ORIGINAL_VALUE_HOLD_SLUGS].sort()));
   // Scope cache invalidation to this explicit reader hold/restoration on each origin.
-  cacheUrl.searchParams.set("emergency-original-value-hold", isIndexablePublicPath("/find-my-emergency-services") ? "eligible" : "held");
+  cacheUrl.searchParams.set("emergency-original-value-hold", canIndexEmergency ? "eligible" : "held");
   cacheUrl.hash = "";
   return new Request(cacheUrl.toString(), { method: "GET" });
 }
@@ -160,8 +160,10 @@ export const Route = createFileRoute("/sitemap.xml")({
   server: {
     handlers: {
       GET: async ({ request }) => {
+        // Resolve the small pure registry before cache lookup; keep the full data graph lazy on cache misses.
+        const { isIndexablePublicPath } = await import("@/lib/public-routes");
         const edgeCache = getPrimarySitemapEdgeCache();
-        const cacheRequest = primarySitemapCacheRequest(request);
+        const cacheRequest = primarySitemapCacheRequest(request, isIndexablePublicPath("/find-my-emergency-services"));
         if (edgeCache) {
           try {
             const cached = await edgeCache.match(cacheRequest);
@@ -203,7 +205,6 @@ export const Route = createFileRoute("/sitemap.xml")({
           isTexasDefinedOwnedStaticPath,
           INDEXABLE_STATIC_PATHS,
           isExploreSitemapOwnedPath,
-          isIndexablePublicPath,
           normalizePublicPath,
         } = await import("@/data/sitemap-dependencies.server");
         const { platform, scope } = await import("@/data");
