@@ -159,12 +159,18 @@ for (const lowValueDependency of ['fetchExploreDestinations', 'fetchCoreExploreD
 for (const feature of [
   'getPrimarySitemapEdgeCache',
   'cacheUrl.search = ""',
-  'primarySitemapCacheRequest(request)',
+  'primarySitemapCacheRequest(request, isIndexablePublicPath("/find-my-emergency-services"))',
+  'function primarySitemapCacheRequest(request: Request, canIndexEmergency: boolean)',
+  'const { isIndexablePublicPath } = await import("@/lib/public-routes");',
   'edgeCache.match(cacheRequest)',
   'edgeCache.put(cacheRequest, response.clone())',
 ]) {
   if (!sitemap.includes(feature)) failures.push(`Primary sitemap explicit edge-cache contract missing: ${feature}`);
 }
+const cachePolicyBinding = sitemap.indexOf('const { isIndexablePublicPath } = await import("@/lib/public-routes");');
+const cacheKeyCall = sitemap.indexOf('primarySitemapCacheRequest(request, isIndexablePublicPath("/find-my-emergency-services"))');
+const cacheMissData = sitemap.indexOf('await import("@/data/sitemap-dependencies.server")');
+if (!(cachePolicyBinding >= 0 && cachePolicyBinding < cacheKeyCall && cacheKeyCall < cacheMissData)) failures.push('Primary sitemap must bind the pure public-route predicate before deriving its key; keep the full sitemap data graph after the cache lookup.');
 if (!sitemap.includes('stale-while-revalidate=86400')) failures.push('Primary sitemap cache policy must preserve a stale response while revalidating.');
 if (!exploreSitemap.includes('"Cache-Control": "no-store"')) failures.push('Explore sitemap cache policy must disable edge storage while crawl consistency is protected.');
 if (exploreSitemap.includes('stale-while-revalidate=')) failures.push('Explore sitemap must not permit stale-while-revalidate while regional stale variants are a GSC risk.');
