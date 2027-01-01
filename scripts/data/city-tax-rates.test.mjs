@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync,readdirSync} from 'node:fs';
-import {safeRate,delta,estimate,findRows,nnrDelta,cityCsv,flagLabel} from '../../src/lib/financial/city-tax-rates.ts';
+import {safeRate,delta,estimate,findRows,nnrDelta,cityCsv,flagLabel,citySourceAvailability,citySourceLink} from '../../src/lib/financial/city-tax-rates.ts';
 const dir='src/data/property/city-rates';
 const index=JSON.parse(readFileSync(dir+'/index.json','utf8'));
 const snapshots=index.years.map(y=>JSON.parse(readFileSync(dir+'/'+y+'.json','utf8')));
@@ -31,6 +31,21 @@ test('current frozen original fixture and independent workbook anchors, not futu
 const example=['001-101-03','Example',['A','B'],.5,.4,.6,.3,.2,[],'example'];
 const missing=['002-101-03','Missing',['B'],0,.4,0,0,0,['not-fully-reported','zero-or-missing-adopted'],'missing'];
 const zeroBenchmark=['003-101-03','Zero benchmark',['C'],.6,0,0,.6,0,['zero-or-missing-nnr','zero-or-missing-voter'],'zero'];
+test('archived 2021 source is visibly distinguished; exact historical origin remains in CSV',()=>{
+ const a=snapshots.find(s=>s.year===2021), b=snapshots.find(s=>s.year===2022);
+ assert.equal(citySourceAvailability(a.year),'historical-retained-source-unavailable');
+ assert.equal(citySourceLink(a),'https://comptroller.texas.gov/taxes/property-tax/rates/index.php');
+ assert.equal(citySourceAvailability(b.year),'official-source-reference');
+ assert.equal(citySourceLink(b),b.sourceUrl);
+ assert.ok(cityCsv(a,[a.rows[0]]).includes(a.sourceUrl));
+ assert.ok(cityCsv(a,[a.rows[0]]).includes('historical-retained-source-unavailable'));
+ assert.ok(cityCsv(b,[b.rows[0]]).includes('official-source-reference'));
+ const page=readFileSync('src/routes/texas-city-property-tax-rates.lazy.tsx','utf8');
+ assert.ok(page.includes('Historical retained snapshot; original source unavailable'));
+ assert.ok(page.includes('Not freshly reverified'));
+ assert.ok(page.includes('Original provenance: {s.sourceUrl}'));
+ assert.doesNotMatch(page,/href=\{(?:snapshot|s)\.sourceUrl\}/);
+});
 test('estimators preserve entered zero, decline ambiguous source, and use per-$100 units',()=>{
  assert.equal(estimate(example,300000),1500);assert.equal(estimate(example,0),0);
  assert.equal(estimate(example,NaN),null);assert.equal(estimate(example,-1),null);assert.equal(estimate(missing,300000),null);
