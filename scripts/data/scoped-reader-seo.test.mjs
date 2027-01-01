@@ -252,3 +252,34 @@ test('Practical reader actual evidence rejects missing eligibility, source, link
   for(const url of x.links)assert.throws(()=>validatePracticalEvidence({...e,internalHrefs:e.internalHrefs.filter(y=>y!==url)},spec));
  }
 });
+
+test('Practical landmark observer latches any actual post-ready disappearance, replacement, or duplicate',async()=>{
+ const {PRACTICAL_READER_TRACE_REPAIR,PRACTICAL_READER_REGISTRATION,practicalReaderScope,installPracticalLandmarkTrace,validatePracticalTrace}=await import('../ci/flyover-practical-reader-browser-proof.mjs');
+ const {readerSeoPaths,readerSeoBrowserSpecs}=await import('../ci/reader-seo-release-scope.mjs');
+ const expected=readerSeoPaths(PRACTICAL_READER_REGISTRATION);
+ assert.deepEqual(readerSeoPaths(PRACTICAL_READER_TRACE_REPAIR),expected);assert.equal(readerSeoBrowserSpecs(expected).length,8);
+ assert.throws(()=>practicalReaderScope([...PRACTICAL_READER_TRACE_REPAIR,'src/routes/__root.tsx']));
+ assert.throws(()=>practicalReaderScope(PRACTICAL_READER_TRACE_REPAIR.slice(0,2)));
+ const simulate=(scenario)=>{
+  const main={id:'main'},different={id:'main'},root={dataset:{}};
+  let mains=[],ids=[],callback,initial=null;
+  const doc={documentElement:root,querySelectorAll:s=>s==='main'?mains:ids,querySelector:()=>mains.find(x=>x.id==='main')||null};
+  const win={};
+  class Observer{constructor(fn){callback=fn;}observe(){}}
+  // Execute the actual standalone init script with fake document and observer; no network.
+  Function('document','window','MutationObserver','return ('+installPracticalLandmarkTrace.toString()+')') (doc,win,Observer)({path:'/county/concho',kind:'county'});
+  root.dataset.tdRootHydrated='1';root.dataset.tdFootballCountyHydrated='1';mains=[main];ids=[main];
+  callback([]);initial=win.__tdPracticalLandmarkTrace();validatePracticalTrace(initial);
+  if(scenario==='loss'){mains=[];ids=[];callback([{removedNodes:[main]}]);mains=[main];ids=[main];callback([]);}
+  if(scenario==='replace'){mains=[different];ids=[different];callback([{removedNodes:[main]}]);}
+  if(scenario==='duplicate'){mains=[main,different];ids=[main,different];callback([]);mains=[main];ids=[main];callback([]);}
+  if(scenario==='same-turn'){callback([{removedNodes:[main]}]);}
+  if(scenario==='marker'){root.dataset.tdFootballCountyHydrated='0';callback([]);root.dataset.tdFootballCountyHydrated='1';callback([]);}
+  const last=win.__tdPracticalLandmarkTrace();return {initial,last};
+ };
+ validatePracticalTrace(simulate('stable').last);
+ for(const type of ['loss','replace','duplicate','same-turn','marker'])assert.throws(()=>validatePracticalTrace(simulate(type).last),type);
+ assert.throws(()=>validatePracticalTrace({armed:false,samples:0,losses:[]}));
+ const browser=read('scripts/ci/verify-reader-seo-production.mjs');
+ assert.ok(browser.includes('addInitScript(installPracticalLandmarkTrace')&&browser.includes('validatePracticalEvidence(rec.practical,spec); // no second try')&&browser.includes('waitForTimeout(300)')&&browser.includes('validatePracticalTrace(rec.practicalLandmarkTrace)')&&browser.includes('validatePracticalEvidence(rec.practicalFinal,spec)')&&browser.includes("page.on('framenavigated'"));
+});

@@ -8,7 +8,7 @@ import { installBattleshipHydrationTrace } from './battleship-hydration-diagnost
 import { HELD_READER_EXPECTED, isHeldReaderProof, validateHeldReaderEvidence } from './held-history-reader-browser-proof.mjs';
 import { isPoinsettReaderProof, POINSETT_SOURCE_URLS, POINSETT_TIMELINE, isPoinsettHydrationConsole, neutralFooterSSRCount, validatePoinsettReaderEvidence } from './poinsett-reader-browser-proof.mjs';
 
-import { PRACTICAL_EXPECTED, isPracticalReaderProof, validatePracticalEvidence } from './flyover-practical-reader-browser-proof.mjs';
+import { PRACTICAL_EXPECTED, isPracticalReaderProof, validatePracticalEvidence, installPracticalLandmarkTrace, validatePracticalTrace } from './flyover-practical-reader-browser-proof.mjs';
 
 const require=createRequire(import.meta.url);
 const plan=JSON.parse(readFileSync('.artifacts/production-change-plan.json','utf8'));
@@ -30,11 +30,15 @@ try {
     const held=isHeldReaderProof(spec.path), poinsett=isPoinsettReaderProof(spec.path), practical=isPracticalReaderProof(spec.path);
     const article=isArticleProof(spec.path), driver=spec.path===DRIVER_READER_PATH, safeRead=article||driver||held||poinsett||practical;
     const context=await browser.newContext({viewport:{width:spec.width,height:900},serviceWorkers:'block',...(poinsett?{timezoneId:'America/Chicago'}:{}),...(safeRead?{extraHTTPHeaders:{'Cache-Control':'no-cache'}}:{})});
-    const rec={...spec,checks:[],...(safeRead?{documentAttempts:0,documents:[],pageErrors:[]}: {}),...(driver?{delayedModuleAssets:0}: {}),...((poinsett||practical)?{consoleHydrationMessages:[]}: {})};
+    const rec={...spec,checks:[],...(safeRead?{documentAttempts:0,documents:[],pageErrors:[]}: {}),...(driver?{delayedModuleAssets:0}: {}),...(practical?{practicalNavigations:[]}: {}),...((poinsett||practical)?{consoleHydrationMessages:[]}: {})};
     await context.route('**/*',async route=>{const req=route.request(),u=new URL(req.url());if(safeRead){const kind=req.resourceType();if(kind==='document')rec.documentAttempts++;const allowed=['GET','HEAD'].includes(req.method())&&u.origin===spec.origin&&(kind==='document'?rec.documentAttempts===1&&u.pathname===spec.path:['script','stylesheet','image','font','media','manifest'].includes(kind));if(allowed&&driver&&spec.width===390&&kind==='script'&&/(TrackTexasDriverLicensePage|PrioritySearchPage|driver-license-reader-route-module)/i.test(u.pathname)){rec.delayedModuleAssets++;await new Promise(resolve=>setTimeout(resolve,600));}return allowed?route.continue():route.abort();}return (u.origin===spec.origin||u.origin===apex)?route.continue():route.abort();});
-    let page;
+    let page, practicalCollect;
     try {
       page=await context.newPage();
+      if(practical){
+        await page.addInitScript(installPracticalLandmarkTrace,{path:spec.path,kind:PRACTICAL_EXPECTED[spec.path].hydration});
+        page.on('framenavigated',frame=>{if(frame===page.mainFrame())rec.practicalNavigations.push(frame.url());});
+      }
       if(poinsett||practical)page.on('console',message=>{if(isPoinsettHydrationConsole(message.type(),message.text()))rec.consoleHydrationMessages.push(message.text().slice(0,500));});
       if(spec.path==='/article/battleship-texas-bb-35-history-restoration')await page.addInitScript(installBattleshipHydrationTrace);
       if(safeRead){page.on('pageerror',e=>{rec.pageErrors.push(String(e).slice(0,250));if(spec.path==='/article/battleship-texas-bb-35-history-restoration'){(rec.pageErrorStacks??=[]).push(String(e.stack||'').slice(0,1800));}});page.on('response',response=>{const req=response.request();if(req.resourceType()==='document'&&req.frame()===page.mainFrame())rec.documents.push({url:response.url(),status:response.status(),worker:response.headers()['x-texasdefined-worker-version']??null});});}
@@ -97,15 +101,18 @@ try {
         await page.waitForFunction(({path,kind})=>document.documentElement.dataset.tdRootHydrated==='1'&&(kind==='county'?document.documentElement.dataset.tdFootballCountyHydrated==='1':document.documentElement.dataset.tdArticleHydratedPath===path),{path:spec.path,kind:expected.hydration},{timeout:15000});
         await page.getByRole('heading',{name:expected.heading,exact:true}).waitFor({state:'visible',timeout:10000});
         for(const href of [...expected.sources,...expected.links])await page.locator('main a[href='+JSON.stringify(href)+']').first().waitFor({state:'visible',timeout:10000});
-        const evidence=await page.evaluate(({heading,starts,sources,links})=>{
+        practicalCollect=({heading,starts,sources,links})=>{
           const visible=e=>Boolean(e&&e.getClientRects().length&&getComputedStyle(e).visibility!=='hidden');
           const root=document.querySelector('main#main'),text=e=>e.innerText.trim().replace(/\s+/g,' ');
           const paragraphs=starts.flatMap(start=>[...(root?.querySelectorAll('p')||[])].filter(e=>visible(e)&&text(e).startsWith(start)).map(text));
           const hrefs=[...(root?.querySelectorAll('a[href]')||[])].filter(visible).map(a=>a.getAttribute('href'));
           return {viewport:innerWidth,title:document.title,mainCount:document.querySelectorAll('main').length,skipTargetCount:document.querySelectorAll('[id="main"]').length,h1Count:root?.querySelectorAll('h1').length??0,h1Text:[...(root?.querySelectorAll('h1')||[])].filter(visible).map(text),rootHydrated:document.documentElement.dataset.tdRootHydrated==='1',countyHydrated:document.documentElement.dataset.tdFootballCountyHydrated==='1',articleHydratedPath:document.documentElement.dataset.tdArticleHydratedPath??null,overflow:document.documentElement.scrollWidth>innerWidth+1,loading:[...(root?.querySelectorAll('[role="status"]')||[])].some(e=>visible(e)&&/loading.*(?:article|county|guide)/i.test(text(e))),headingCount:[...(root?.querySelectorAll('h2,h3,h4')||[])].filter(e=>visible(e)&&text(e)===heading).length,paragraphs,sourceHrefs:hrefs.filter(x=>sources.includes(x)),internalHrefs:hrefs.filter(x=>links.includes(x))};
-        },expected);
+        };
+        const evidence=await page.evaluate(practicalCollect,expected);
         rec.practical={...evidence,pageErrors:rec.pageErrors,consoleHydrationMessages:rec.consoleHydrationMessages};
-        validatePracticalEvidence(rec.practical,spec);
+        rec.practicalLandmarkTrace=await page.evaluate(()=>window.__tdPracticalLandmarkTrace?.());
+        validatePracticalEvidence(rec.practical,spec); // no second try if the first full snapshot is missing
+        validatePracticalTrace(rec.practicalLandmarkTrace);
       }
       if(held){
         assert.equal(res.request().redirectedFrom(),null);
@@ -150,14 +157,25 @@ try {
       if(spec.path==='/corporate-events') await page.locator('main#main [data-corporate-hydrated="true"]').waitFor({state:'visible',timeout:15000});
       rec.screenshot=spec.path.slice(1).replaceAll('/','-')+'-'+(spec.origin===apex?'apex':'worker')+'-'+spec.width+'.png';
       await page.screenshot({path:out+'/'+rec.screenshot,animations:'disabled',fullPage:false,timeout:15000});
+      if(practical){
+        // A valid first snapshot is not enough; do not mask subsequent DOM loss during the screenshot.
+        await page.waitForTimeout(300);
+        rec.practicalLandmarkTrace=await page.evaluate(()=>window.__tdPracticalLandmarkTrace?.());
+        validatePracticalTrace(rec.practicalLandmarkTrace);
+        rec.practicalFinal={...await page.evaluate(practicalCollect,PRACTICAL_EXPECTED[spec.path]),pageErrors:rec.pageErrors,consoleHydrationMessages:rec.consoleHydrationMessages};
+        validatePracticalEvidence(rec.practicalFinal,spec);
+        assert.ok(rec.practicalNavigations.length>=1&&rec.practicalNavigations.length<=4);
+        assert.ok(rec.practicalNavigations.every(value=>{const u=new URL(value);return u.origin===spec.origin&&u.pathname===spec.path;}),'Unexpected browser navigation');
+      }
       rec.checks=['exact Worker and URL','HTTP 200','one H1/title','canonical and robots','exact scoped search description or nonempty unchanged description','required landmark and corporate hydration when applicable','screenshot'];
       if(driver){assert.equal(rec.documentAttempts,1);assert.deepEqual(rec.documents,[{url:res.url(),status:200,worker:expectedWorker}]);assert.equal(rec.pageErrors.length,0);rec.checks.push('visible hydrated guide, official CTA and privacy guard, one main/no overflow, delayed actual mobile module, single GET-only document');}
       if(held){assert.equal(rec.documentAttempts,1);assert.deepEqual(rec.documents,[{url:res.url(),status:200,worker:expectedWorker}]);assert.equal(rec.pageErrors.length,0);rec.checks.push('held noindex/follow, keyboard skip focus/activation, exact visible sources and rights, image/schema dimensions, metadata, one main/no overflow, single GET-only document');}
       if(poinsett){assert.equal(rec.documentAttempts,1);assert.deepEqual(rec.documents,[{url:res.url(),status:200,worker:expectedWorker}]);validatePoinsettReaderEvidence(rec.poinsett,spec);rec.checks.push('same signed document SSR neutral footer and actual Texas-local hydrated year','seven visible Poinsett claim markers and three exact citations','actual root and article hydration, one main/no overflow, no page/console hydration errors','single GET-only document on both origins at 1366 and 390');}
-      if(practical){assert.equal(rec.documentAttempts,1);assert.deepEqual(rec.documents,[{url:res.url(),status:200,worker:expectedWorker}]);validatePracticalEvidence(rec.practical,spec);rec.checks.push('exact rendered eligibility and pending dates, official and internal source links, hydrated reader, single GET-only document');}
+      if(practical){assert.equal(rec.documentAttempts,1);assert.deepEqual(rec.documents,[{url:res.url(),status:200,worker:expectedWorker}]);validatePracticalEvidence(rec.practical,spec);validatePracticalEvidence(rec.practicalFinal,spec);rec.practicalLandmarkTrace=await page.evaluate(()=>window.__tdPracticalLandmarkTrace?.());validatePracticalTrace(rec.practicalLandmarkTrace);rec.checks.push('exact rendered eligibility and pending dates, official and internal source links, hydrated reader, single GET-only document','no post-ready landmark loss and both full evidence snapshots passed');}
       if(article){assert.equal(rec.documentAttempts,1);assert.deepEqual(rec.documents,[{url:res.url(),status:200,worker:expectedWorker}]);assert.equal(rec.pageErrors.length,0);rec.checks.push('single exact Worker document','exact title/social metadata and original source dates/links where pinned','one main/no overflow');}
       rec.pass=true;
     }catch(e){rec.pass=false;report.failures.push({...spec,error:String(e).slice(0,400)});
+      if(page&&practical)try{rec.practicalLandmarkTrace=await page.evaluate(()=>window.__tdPracticalLandmarkTrace?.());}catch(traceError){rec.practicalTraceError=String(traceError).slice(0,250);}
       if(page&&spec.path==='/article/battleship-texas-bb-35-history-restoration')try{rec.hydrationTrace=await page.evaluate(()=>window.__tdBattleshipHydrationTrace??null);}catch(traceError){rec.hydrationTraceError=String(traceError).slice(0,250);}
     }
     finally{report.cases.push(rec);await context.close();}
