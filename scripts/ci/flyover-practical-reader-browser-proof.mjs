@@ -2,6 +2,9 @@ import assert from 'node:assert/strict';
 export const PRACTICAL_READER_FILE='scripts/ci/flyover-practical-reader-browser-proof.mjs';
 export const PRACTICAL_READER_REGISTRATION=Object.freeze([PRACTICAL_READER_FILE,'scripts/ci/reader-seo-release-scope.mjs','scripts/ci/verify-reader-seo-production.mjs','scripts/data/scoped-reader-seo.test.mjs']);
 export const PRACTICAL_READER_TRACE_REPAIR=Object.freeze([PRACTICAL_READER_FILE,'scripts/ci/verify-reader-seo-production.mjs','scripts/data/scoped-reader-seo.test.mjs']);
+const COUNTY_IDENTITY='src/components/content/CountyIdentitySection.tsx';
+const COUNTY_OPTIONAL_BOUNDARY='src/components/content/CountyOptionalSectionBoundary.ts';
+export const PRACTICAL_READER_BOUNDARY_REPAIR=Object.freeze([PRACTICAL_READER_FILE,COUNTY_IDENTITY,COUNTY_OPTIONAL_BOUNDARY,'scripts/data/scoped-reader-seo.test.mjs']);
 const COUNTY='src/data/fixtures/concho-county-paint-rock-eden-pictographs-ranching-west-central-texas.ts';
 const RELOCATION='src/data/fixtures/relocation-evergreen-depth-2.ts';
 export const PRACTICAL_EXPECTED=Object.freeze({
@@ -27,10 +30,10 @@ export function practicalReaderScope(files){
   const paths=Object.keys(PRACTICAL_EXPECTED);
   if(registration){
     const exact=scope=>files.length===scope.length&&new Set(files).size===files.length&&scope.every(p=>files.includes(p));
-    assert.ok(exact(PRACTICAL_READER_REGISTRATION)||exact(PRACTICAL_READER_TRACE_REPAIR),'Practical reader registration requires exactly its isolated four paths or exact three-path landmark trace repair');
+    assert.ok(exact(PRACTICAL_READER_REGISTRATION)||exact(PRACTICAL_READER_TRACE_REPAIR)||exact(PRACTICAL_READER_BOUNDARY_REPAIR),'Practical reader registration requires exactly its isolated four paths or exact three-path landmark trace repair or exact four-path optional county boundary repair');
     return {registration,paths};
   }
-  return {registration,paths:paths.filter((_,i)=>i===0?files.includes(COUNTY):files.includes(RELOCATION))};
+  return {registration,paths:paths.filter((_,i)=>i===0?[COUNTY,COUNTY_IDENTITY,COUNTY_OPTIONAL_BOUNDARY].some(p=>files.includes(p)):files.includes(RELOCATION))};
 }
 export const isPracticalReaderProof=path=>Object.hasOwn(PRACTICAL_EXPECTED,path);
 export function practicalReaderSpecs(path){

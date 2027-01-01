@@ -283,3 +283,71 @@ test('Practical landmark observer latches any actual post-ready disappearance, r
  const browser=read('scripts/ci/verify-reader-seo-production.mjs');
  assert.ok(browser.includes('addInitScript(installPracticalLandmarkTrace')&&browser.includes('validatePracticalEvidence(rec.practical,spec); // no second try')&&browser.includes('waitForTimeout(300)')&&browser.includes('validatePracticalTrace(rec.practicalLandmarkTrace)')&&browser.includes('validatePracticalEvidence(rec.practicalFinal,spec)')&&browser.includes("page.on('framenavigated'"));
 });
+
+test('Concho optional county server-function rejection is isolated, while the original resolved data is preserved',async()=>{
+ const {CountyOptionalSectionBoundary}=await import('../../src/components/content/CountyOptionalSectionBoundary.ts');
+ const {createElement}=await import('react');
+ const {renderToStaticMarkup}=await import('react-dom/server');
+ const {isPoinsettHydrationConsole}=await import('../ci/poinsett-reader-browser-proof.mjs');
+ const actualStatewide=read('src/data/county-statewide-context.remote.ts');
+ const loaderSource=actualStatewide.slice(actualStatewide.indexOf('const countyContextCache')).replace('new Map<string, Promise<TexasCountyStatewideContext>>()','new Map()').replace('export function loadCountyStatewideContext(slug: string): Promise<TexasCountyStatewideContext>','function loadCountyStatewideContext(slug)');
+ const statewide=server=>Function('countyContextServerFn',loaderSource+'\nreturn loadCountyStatewideContext;')(server);
+ const actualHistoric=read('src/components/content/CountyHistoricSites.tsx');
+ const querySource=actualHistoric.slice(actualHistoric.indexOf('function countyHistoricSitesQuery'),actualHistoric.indexOf('export function CountyHistoricSites')).replace('countyName: string','countyName');
+ const historic=server=>Function('normalizeHistoricSiteCounty','queryOptions','getCountyHistoricSites',querySource+'\nreturn countyHistoricSitesQuery;')(value=>value.replace(/ County$/,'').toLowerCase(),options=>options,server);
+ const blocked=new TypeError('Failed to fetch');
+ let attempted=0;
+ const failingStatewide=statewide(()=>{attempted++;return Promise.reject(blocked);});
+ const a=failingStatewide('concho'),b=failingStatewide('concho');
+ assert.equal(a,b);assert.equal(attempted,1);
+ await assert.rejects(a,error=>error===blocked);await assert.rejects(b,error=>error===blocked);
+ const failingHistoric=historic(()=>Promise.reject(blocked))('Concho County');
+ assert.deepEqual(failingHistoric.queryKey,['county-historic-sites','texasdefined','concho']);
+ await assert.rejects(failingHistoric.queryFn(),error=>error===blocked);
+ const rank={population:{rank:17,comparedCount:254},landArea:null,density:null,waterShare:null};
+ const resolved=statewide(()=>Promise.resolve(rank));assert.equal(await resolved('concho'),rank);
+ const sites=[{slug:'test-fixture',name:'Local synthetic historic site',county:'Concho'}];
+ assert.equal(await historic(()=>Promise.resolve(sites))('Concho County').queryFn(),sites);
+ // Healthy child markup remains unchanged during SSR. Only the React error
+ // boundary state chooses unavailable copy; neither source loader is altered.
+ const child=createElement('span',null,'resolved optional source facts');
+ const fallback=createElement('p',{role:'status'},'optional source unavailable');
+ for(const section of ['historic-sites','statewide-context']){
+   const props={section,children:child,fallback};
+   const healthy=renderToStaticMarkup(createElement('main',{id:'main'},createElement('h1',null,'Concho County'),createElement(CountyOptionalSectionBoundary,props)));
+   assert.match(healthy,/main id="main".*Concho County.*resolved optional source facts/);assert.doesNotMatch(healthy,/optional source unavailable/);
+   const instance=new CountyOptionalSectionBoundary(props);
+   assert.equal(instance.render(),child);instance.state=CountyOptionalSectionBoundary.getDerivedStateFromError(blocked);
+   assert.equal(instance.render(),fallback);
+   const failed=renderToStaticMarkup(createElement('main',{id:'main'},createElement('h1',null,'Concho County'),instance.render()));
+   assert.match(failed,/main id="main".*Concho County.*role="status".*optional source unavailable/);assert.doesNotMatch(failed,/resolved optional source facts/);
+   const original=console.error,logs=[];try{console.error=(...args)=>logs.push(args);instance.componentDidCatch(blocked,{componentStack:'x'.repeat(2000)});}finally{console.error=original;}
+   assert.equal(logs.length,1);assert.equal(logs[0][1],section);assert.equal(logs[0][3],blocked.message);assert.equal(logs[0][4].length,1200);assert.equal(isPoinsettHydrationConsole('error',logs[0].join(' ')),false);
+   const actualHydration=[];try{console.error=(...args)=>actualHydration.push(args);instance.componentDidCatch(new Error('Hydration failed because the server rendered HTML did not match'),{componentStack:'component'});}finally{console.error=original;}
+   assert.equal(isPoinsettHydrationConsole('error',actualHydration[0].join(' ')),true);
+ }
+});
+test('only two optional county readers are bounded; mandatory main and exact eight browser gates remain strict',async()=>{
+ const identity=read('src/components/content/CountyIdentitySection.tsx');
+ const generic=read('src/routes/$kind.$slug.tsx');
+ const layout=read('src/routes/__root.tsx');
+ assert.equal((identity.match(/<CountyOptionalSectionBoundary\b/g)||[]).length,2);
+ assert.equal((identity.match(/<\/CountyOptionalSectionBoundary>/g)||[]).length,2);
+ assert.match(identity,/section="historic-sites"[^\n]+temporarily unavailable[^\n]+does not mean the county has no historic places[^\n]+\/explore\/historic-sites/);
+ assert.match(identity,/section="statewide-context"[^\n]+temporarily unavailable[^\n]+No ranking is inferred[^\n]+\/browse\/counties/);
+ assert.match(identity,/section="historic-sites"[\s\S]*?<Suspense fallback=\{null\}><CountyHistoricSites[^\n]+<\/Suspense>\s*<\/CountyOptionalSectionBoundary>/);
+ assert.match(identity,/section="statewide-context"[\s\S]*?<Suspense fallback=\{null\}><CountyStatewideContextSection[^\n]+<\/Suspense>\s*<\/CountyOptionalSectionBoundary>/);
+ assert.ok(identity.indexOf('What the data says about')<identity.indexOf('<CountyOptionalSectionBoundary'));
+ assert.ok(identity.lastIndexOf('<CountyTaxRateSection')>identity.lastIndexOf('</CountyOptionalSectionBoundary>'));
+ assert.ok(!layout.includes('CountyOptionalSectionBoundary')&&!generic.includes('CountyOptionalSectionBoundary'));
+ assert.match(layout,/<main id="main"[^>]*><Outlet\s*\/><\/main>/);
+ const {PRACTICAL_READER_BOUNDARY_REPAIR,PRACTICAL_READER_REGISTRATION,validatePracticalTrace,practicalReaderScope}=await import('../ci/flyover-practical-reader-browser-proof.mjs');
+ const {readerSeoPaths,readerSeoBrowserSpecs}=await import('../ci/reader-seo-release-scope.mjs');
+ assert.deepEqual(readerSeoPaths(PRACTICAL_READER_BOUNDARY_REPAIR),readerSeoPaths(PRACTICAL_READER_REGISTRATION));
+ assert.equal(readerSeoBrowserSpecs(readerSeoPaths(PRACTICAL_READER_BOUNDARY_REPAIR)).length,8);
+ assert.deepEqual(readerSeoPaths(['src/components/content/CountyOptionalSectionBoundary.ts']),['/county/concho']);
+ assert.throws(()=>practicalReaderScope(PRACTICAL_READER_BOUNDARY_REPAIR.slice(0,3)));assert.throws(()=>practicalReaderScope([...PRACTICAL_READER_BOUNDARY_REPAIR,'src/routes/__root.tsx']));
+ const good={rootHydrated:true,routeHydrated:true,mainCount:1,skipTargetCount:1,hasMain:true};
+ assert.throws(()=>validatePracticalTrace({armed:true,samples:2,first:good,last:{...good,mainCount:0,hasMain:false},losses:[]}));
+ assert.throws(()=>validatePracticalTrace({armed:true,samples:2,first:good,last:good,losses:[{reason:'root main removed'}]}));
+});

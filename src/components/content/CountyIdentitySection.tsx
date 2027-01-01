@@ -1,4 +1,5 @@
 import { lazy, Suspense } from 'react';
+import { CountyOptionalSectionBoundary } from '@/components/content/CountyOptionalSectionBoundary';
 
 import { CountyHistoricSites, type CountyHistoricSite } from '@/components/content/CountyHistoricSites';
 import { CountyMadeBuiltBorn } from '@/components/content/CountyMadeBuiltBorn';
@@ -95,10 +96,14 @@ export function CountyIdentitySection({ countyName, region, profile, historicSit
               <p className="mt-3 text-sm leading-7 text-muted-foreground">Tierra Blanca Creek meets Palo Duro Creek east of Canyon, forming the Prairie Dog Town Fork of the Red River. Its upper course passes near Umbarger, where Buffalo Lake National Wildlife Refuge provides managed public trails and viewing. Creek-bank parcels elsewhere are not automatically public land.</p>
               <a href="/explore/tierra-blanca-creek" className="mt-3 inline-block text-sm font-semibold text-primary underline underline-offset-4">Read the Tierra Blanca Creek geography, archaeology and Amarillo travel guide</a>
             </aside>}
-            <Suspense fallback={null}><CountyHistoricSites countyName={countyName} destinations={historicSites} /></Suspense>
+            <CountyOptionalSectionBoundary key={slug + ':historic-sites'} section="historic-sites" fallback={<p role="status" className="border-t border-border pt-5 text-sm leading-6 text-muted-foreground">The county's historic-site references are temporarily unavailable. This does not mean the county has no historic places. <a href="/explore/historic-sites" className="font-semibold text-primary underline underline-offset-4">Browse Texas historic sites</a>.</p>}>
+              <Suspense fallback={null}><CountyHistoricSites countyName={countyName} destinations={historicSites} /></Suspense>
+            </CountyOptionalSectionBoundary>
             <Suspense fallback={null}><CountyWildlifeDestinations countyName={countyName} /></Suspense>
-            {/* This server-backed comparison may suspend during hydration. Keep the county guide, heading and tax content mounted while it resolves. */}
-            <Suspense fallback={null}><CountyStatewideContextSection countyName={countyName} countySlug={slug} /></Suspense>
+            {/* Pending or rejected optional comparison must never replace the county reader. */}
+            <CountyOptionalSectionBoundary key={slug + ':statewide-context'} section="statewide-context" fallback={<p role="status" className="border-t border-border pt-5 text-sm leading-6 text-muted-foreground">Statewide county rankings are temporarily unavailable. No ranking is inferred from missing data. <a href="/browse/counties" className="font-semibold text-primary underline underline-offset-4">Compare Texas counties</a> and check the source dates.</p>}>
+              <Suspense fallback={null}><CountyStatewideContextSection countyName={countyName} countySlug={slug} /></Suspense>
+            </CountyOptionalSectionBoundary>
           </div>
         </div>
       </section>
