@@ -1,10 +1,11 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import * as XLSX from "npm:xlsx@0.18.5";
 import { createClient } from "npm:@supabase/supabase-js@2.112.0";
+import { MAX_REVIEWED_PUBLICATION_TAX_YEAR, inspectTaxWorkbookPublication, taxImportMode, historicalSourceSignatureApproved } from "./source-publication-guard.mjs";
 
 type UnitType = "county" | "city" | "school-district" | "special-district";
 type RawRecord = { type:UnitType; name:string; baseSlug:string; countySlug:string; officialId:string; officialBase:string; unavailable:boolean; totalRate:number|null; moRate:number|null; debtRate:number|null; levy:number|null; sourceUrl:string };
-const supabase=createClient(Deno.env.get("SUPABASE_URL")!,Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,{auth:{persistSession:false,autoRefreshToken:false}});
+// Initialize the writer only after a separately authorized publication passes the source gate.
 const FILES:Record<UnitType,string>={"school-district":"school-district-rates-levies.xlsx",city:"city-rates-levies.xlsx",county:"county-rates-levies.xlsx","special-district":"special-district-rates-levies.xlsx"};
 const TEA_2025_MINIMUM_MCR=0.5689;
 const KNOWN_2025_SCHOOL_RATE_CORRECTIONS:Record<string,{raw:{total:number;mo:number;debt:number};corrected:{total:number;mo:number;debt:number};sourceUrl:string}>={
@@ -82,13 +83,18 @@ const runTaxImport=async(req:Request):Promise<Response>=>{
   const url=new URL(req.url);
   const year=Number(url.searchParams.get("year")??String(new Date().getUTCFullYear()));
   const currentYear=new Date().getUTCFullYear();
+  const mode=taxImportMode({year,currentYear,validateOnly:Deno.env.get("TEXAS_TAX_IMPORT_VALIDATE_ONLY")==="1",allowPublish:Deno.env.get("TEXAS_TAX_IMPORT_ALLOW_PUBLISH")==="1"});
+  if(mode==="unsupported")return json({ok:false,error:"Unsupported tax year"},400);
+  if(mode==="approval-required")return json({ok:false,status:"publication-approval-required",year},409);
+  if(mode==="historical-source-review-required")return json({ok:false,status:"historical-source-review-required",year,reason:"No exact owner-approved historical workbook version/signature"},409);
+  if(mode==="publication-held")return json({ok:false,status:"publication-held",year,reason:"Tax year beyond independently reviewed publication boundary; source-only audit required"},409);
   // Supabase Edge isolates have strict CPU budgets; parsing larger XLSX data
   // must happen on the existing GitHub Actions runner, using THIS SAME importer.
   if(Deno.env.get("TEXAS_TAX_IMPORT_CLI")!=="1"&&year>=2023)
     return json({ok:false,status:"runner-required",year,
       error:"For this tax year run the existing GitHub Actions Sync Texas property tax rates workflow; Edge runtime CPU is insufficient."},409);
   if(!Number.isInteger(year)||year<2021||year>currentYear)return json({ok:false,error:"Unsupported tax year"},400);
-  const diagnostics:Array<{type:UnitType;rawRows:number;sha256:string;sourceUrl:string}>=[];
+  const diagnostics:Array<{type:UnitType;rawRows:number;sha256:string;sourceUrl:string;publication?:unknown}>=[];
   const raw:RawRecord[]=[];
   try{
     for(const type of Object.keys(FILES) as UnitType[]){
@@ -99,16 +105,28 @@ const runTaxImport=async(req:Request):Promise<Response>=>{
       const bytes=new Uint8Array(await response.arrayBuffer());
       if(bytes.byteLength<5000)throw new Error(type+": truncated official workbook");
       const digest=await sha256(bytes);
+      if(year>MAX_REVIEWED_PUBLICATION_TAX_YEAR){
+        // New years are read-only evidence until explicitly reviewed. Never
+        // normalize Working/unknown source rows into reported-final.
+        const wb=XLSX.read(bytes,{type:"array",cellDates:false});
+        const publication=inspectTaxWorkbookPublication(type,year,wb.SheetNames,(sheet:string)=>XLSX.utils.sheet_to_json(wb.Sheets[sheet],{header:1,defval:null,raw:true}));
+        diagnostics.push({type,rawRows:publication.records,sha256:digest,sourceUrl,publication});
+        continue;
+      }
       const records=parseWorkbook(type,sourceUrl,bytes);
       if(!records.length)throw new Error(type+": empty or unparseable workbook");
       raw.push(...records);
       diagnostics.push({type,rawRows:records.length,sha256:digest,sourceUrl});
     }
+    if(year>MAX_REVIEWED_PUBLICATION_TAX_YEAR)return json({ok:true,status:"publication-held",year,reason:"Official workbook is source evidence only; no independently accepted publication authorization for this year",diagnostics,dbRequests:0});
     const normalized=normalizeYear(raw,year);
     validateYear(normalized,raw,year,diagnostics);
     const unresolved=normalized.filter(r=>r.type==="school-district"&&r.source_status==="cross-source-conflict");
     if(year===2025&&unresolved.length)return json({ok:false,status:"validation-failed",year,error:"Unresolved school-source conflicts",conflicts:unresolved.map(r=>({id:r.id,name:r.name}))},422);
     const signature=await sha256(new TextEncoder().encode("normalization-rules-v5|"+year+"|"+diagnostics.map(d=>d.type+":"+d.sha256).sort().join("|")));
+    if(mode==="read-only")return json({ok:true,status:"validated-read-only",year,count:normalized.length,sourceSignature:signature,diagnostics,dbRequests:0});
+    if(mode!=="approved-publication"||year>MAX_REVIEWED_PUBLICATION_TAX_YEAR||!historicalSourceSignatureApproved(year,signature))throw new Error("Database publication fence not satisfied");
+    const supabase=createClient(Deno.env.get("SUPABASE_URL")!,Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,{auth:{persistSession:false,autoRefreshToken:false}});
     const {data:prior,error:priorError}=await supabase.from("texas_tax_import_runs")
       .select("id,source_signature,expected_count").eq("tax_year",year).eq("status","completed")
       .order("finished_at",{ascending:false}).limit(1);

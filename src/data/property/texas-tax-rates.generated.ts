@@ -38,12 +38,15 @@ export type TexasTaxRateRecord = {
   };
 };
 
+// Independently reviewed statewide publication boundary. This does not restrict separately attributed local adoption evidence.
+export const MAX_REVIEWED_PUBLICATION_TAX_YEAR = 2025;
+
 // Retained for compatibility with code that imports the historical static contract.
 // Runtime lookups use src/data/property/texas-tax-rates.server.ts instead.
 export const TEXAS_TAX_RATE_DATASET_META = {
   sourceName: 'Texas Comptroller of Public Accounts — Property Tax Assistance Division',
   sourcePage: 'https://comptroller.texas.gov/taxes/property-tax/rates/',
-  latestFinalizedYear: 2025,
+  latestFinalizedYear: MAX_REVIEWED_PUBLICATION_TAX_YEAR,
   availableYears: [2021, 2022, 2023, 2024, 2025] as number[],
   generatedAt: null as string | null,
   recordCount: 0,

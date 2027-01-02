@@ -1,20 +1,24 @@
 name: Sync Texas property tax rates
 
 on:
-  # Verify the importer once when its source or synchronization workflow changes.
-  # Scheduled monthly checks remain the regular unattended update mechanism.
+  # Source-only checks are safe on push and on the existing monthly cadence.
+  # The protected database publication fence is independent of this workflow.
   push:
     branches: [main]
     paths:
       - 'supabase/functions/import-texas-property-tax-rates/index.ts'
+      - 'supabase/functions/import-texas-property-tax-rates/source-publication-guard.mjs'
       - '.github/workflows/sync-property-tax-rates.yml'
   pull_request:
     paths:
+      - 'supabase/functions/import-texas-property-tax-rates/**'
+      - 'scripts/data/tax-import-publication-guard.test.mjs'
       - 'src/data/property/city-rates/**'
       - 'src/lib/financial/city-tax-rates.ts'
       - 'src/routes/texas-city-property-tax-rates*'
       - 'scripts/data/refresh-city-tax-rates.py'
       - 'scripts/data/city-tax-rates.test.mjs'
+      - 'scripts/data/test-city-tax-rates-archive.py'
       - '.github/workflows/sync-property-tax-rates.yml'
   schedule:
     - cron: '23 11 3 * *'
@@ -44,6 +48,8 @@ jobs:
       RATE_HISTORY_LOOKBACK_YEARS: ${{ vars.RATE_HISTORY_LOOKBACK_YEARS || '5' }}
       FORCE_FULL_TAX_HISTORY: ${{ inputs.full_history || 'false' }}
       TEXAS_TAX_IMPORT_CLI: '1'
+      TEXAS_TAX_IMPORT_VALIDATE_ONLY: '1'
+      TEXAS_TAX_IMPORT_ALLOW_PUBLISH: '0'
     steps:
       - uses: actions/checkout@v4
       - uses: denoland/setup-deno@v2
@@ -56,7 +62,7 @@ jobs:
           test -n "$SUPABASE_URL" || { echo "::error::SUPABASE_URL is not configured"; exit 1; }
           test -n "$SUPABASE_SERVICE_ROLE_KEY" || { echo "::error::Existing Supabase service-role secret is missing"; exit 1; }
 
-      - name: Check every eligible published year, including historic revisions
+      - name: Check every eligible source year read-only, including historic revisions
         shell: bash
         run: |
           set -euo pipefail
@@ -82,7 +88,7 @@ jobs:
             echo "Checking official workbooks for $year"
             # Heavy workbook parsing runs in the GitHub runner, not inside a
             # short-CPU-budget Supabase Edge isolate. Same pinned source module.
-            if TEXAS_TAX_IMPORT_YEAR="$year" deno run --node-modules-dir=none -A \
+            if env -u SUPABASE_URL -u SUPABASE_SERVICE_ROLE_KEY TEXAS_TAX_IMPORT_YEAR="$year" deno run --node-modules-dir=none -A \
               supabase/functions/import-texas-property-tax-rates/index.ts \
               > "$response_file"; then
               status=200
@@ -95,12 +101,11 @@ jobs:
             count="$(jq -r '.count // .normalizedCount // "—"' "$response_file" 2>/dev/null || echo '—')"
             changes="$(jq -r 'if .added != null then "added: \(.added), removed: \(.removed), modified: \(.modified)" else "—" end' "$response_file" 2>/dev/null || echo '—')"
             reason="$(jq -r '.error // .reason // ""' "$response_file" 2>/dev/null | head -c 300 || true)"
-            if [[ "$status" == 2?? && "$good" == true && "$outcome" == imported ]]; then
+            if [[ "$status" == 2?? && "$good" == true && "$outcome" == validated-read-only ]]; then
               published=$((published+1))
-              echo "$year: imported ($count records; $changes)"
-            elif [[ "$status" == 2?? && "$good" == true && "$outcome" == unchanged ]]; then
-              published=$((published+1))
-              echo "$year: unchanged; preserving current records"
+              echo "$year: source validation only ($count candidate records); no database writes"
+            elif [[ "$status" == 2?? && "$good" == true && "$outcome" == publication-held ]]; then
+              echo "$year: official workbooks observed but publication held pending explicit source approval"
             elif [[ "$status" == 2?? && "$good" == true && "$outcome" == unavailable && "$year" == "$current_year" ]]; then
               echo "$year: official current-year workbooks not yet available (expected publication delay)"
             else
@@ -118,7 +123,7 @@ jobs:
             echo "::error::$failures property-tax sync checks failed; see yearly summary"
             exit 1
           fi
-          echo "All eligible tax years checked independently; unchanged datasets retained."
+          echo "Source years audited independently without publication; existing datasets retained."
 
       - name: Verify local government rate source identities and evidence
         shell: bash
@@ -131,6 +136,19 @@ jobs:
       - name: Summarize unresolved official tax-rate gaps for source research
         shell: bash
         run: deno run --allow-env --allow-net --allow-write scripts/ci/report-texas-tax-source-gaps.mjs
+
+  publication-guard-pr:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node --test scripts/data/tax-import-publication-guard.test.mjs
 
   city-comparison-pr:
     if: github.event_name == 'pull_request'
@@ -151,9 +169,11 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install --disable-pip-version-check openpyxl==3.1.5
-      - name: Check city-tax data contract
-        run: node --test scripts/data/city-tax-rates.test.mjs
-      - name: Recheck exact original city workbooks and validate regenerated data
+      - name: Check city-tax data contract and exact archived-source disposition
+        run: |
+          node --test scripts/data/city-tax-rates.test.mjs
+          python -B scripts/data/test-city-tax-rates-archive.py
+      - name: Recheck available original city workbooks and verify unchanged archived 2021 snapshot
         run: |
           python scripts/data/refresh-city-tax-rates.py
           node --test scripts/data/city-tax-rates.test.mjs
@@ -182,9 +202,11 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install --disable-pip-version-check openpyxl==3.1.5
-      - name: Check city-tax data contract
-        run: node --test scripts/data/city-tax-rates.test.mjs
-      - name: Recheck exact original city workbooks and validate regenerated data
+      - name: Check city-tax data contract and exact archived-source disposition
+        run: |
+          node --test scripts/data/city-tax-rates.test.mjs
+          python -B scripts/data/test-city-tax-rates-archive.py
+      - name: Recheck available original city workbooks and verify unchanged archived 2021 snapshot
         run: |
           python scripts/data/refresh-city-tax-rates.py
           node --test scripts/data/city-tax-rates.test.mjs
@@ -200,7 +222,7 @@ jobs:
           title: 'data(tax): refresh verified statewide municipal tax rates'
           commit-message: 'data(tax): refresh exact official city rate snapshots'
           body: |
-            Generated from original Comptroller city workbooks; one Summary record per official municipal ID, county Detail membership, exact source hashes and flags. Historical corrections and newly published contiguous years are allowed only after full validation.
+            Generated from available original Comptroller city workbooks; one Summary record per official municipal ID, county Detail membership, exact source hashes and flags. The exact 2021 historical snapshot is retained without a fresh-source claim when its original URL is unavailable; other source checks remain strict. New years remain held pending protected independent publication approval.
             No database writes, fabricated rates, local adoption claim or manual index submission. Protected CI and ordinary deployment required.
       - name: Validate generated PR at exact head and queue protected merge
         if: github.event_name != 'pull_request' && steps.city_pr.outputs.pull-request-number != ''
